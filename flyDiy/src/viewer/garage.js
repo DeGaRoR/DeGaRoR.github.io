@@ -1543,7 +1543,28 @@ function garageInit(api) {
       () => { b.disabled = false; say('the picture could not be taken', 4000); });
   });
   if ($('gExport')) $('gExport').addEventListener('click', exportFile);
+  // (EXPORT ALL PARKED, WS-551, the user 23 Dec: "Get rid of storage for now (that functionality is dead) and export all":
+  // body.html has no #gExportAll any more, so this binds nothing; exportAllFile stays, GARAGE_SPEC.exportAll with it)
   if ($('gExportAll')) $('gExportAll').addEventListener('click', exportAllFile);
+  // THE FICHE (WS-551, the user 23 Dec: "And add fiche at the bottom"): the fiche of the aeroplane on the stand, opened by
+  // the fiche board's own door (fiche_board.js FICHE_BOARD.show, full screen with WS-550). Greyed, its reason in the title,
+  // while the plane has none: unsaved (a fiche is kept under the build's name), or saved but never certified. Read each
+  // time the menu opens (ficheRefresh, called by menuOpen)
+  const ficheRefresh = () => {
+    const b = $('gFiche'); if (!b) return;
+    const off = why => { b.disabled = true; b.title = why; };
+    const PF = window.PLANE_FICHE;
+    if (!window.FICHE_BOARD || !window.FICHE_BOARD.show || !PF || !PF.names) return off('The fiche is not loaded');
+    if (!slotName) return off('No fiche yet: save this aeroplane, then certify it on the bench');
+    const name = slotName;
+    Promise.resolve(PF.names()).then(a => {
+      if (name !== slotName) return;
+      if (Array.isArray(a) && a.includes(name)) { b.disabled = false; b.title = 'The fiche of ' + name; }
+      else off('No fiche yet: certify ' + name + ' on the bench');
+    }, () => off('The fiche could not be read'));
+  };
+  if ($('gFiche')) $('gFiche').addEventListener('click', () => {
+    try { if (slotName && window.FICHE_BOARD && window.FICHE_BOARD.show) window.FICHE_BOARD.show(slotName); } catch (e) {} });
   // PHONE IMPORT (the user, 11 Nov, three tries: "nothing happens when clicking on import", Chrome on the phone, the
   // picker never opens). On a touch device IMPORT opens a small card at the top edge with the browser's OWN visible
   // file control (no hidden input, no programmatic click, no type filter - Android files a .json under no MIME) and,
@@ -1600,6 +1621,7 @@ function garageInit(api) {
   const menuOpen = on => {
     if (!shelfEl) return;
     shelfEl.hidden = !on;
+    if (on) { try { ficheRefresh(); } catch (e) {} }   // (WS-551: the fiche entry greyed or not, read as the menu opens)
     if (nameEl && nameEl.classList) nameEl.classList.toggle('open', !!on);
     if (nameEl && nameEl.setAttribute)
       nameEl.setAttribute('aria-expanded', on ? 'true' : 'false');

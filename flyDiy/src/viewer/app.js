@@ -13117,6 +13117,8 @@
     flying: () => !inGarage && !!ap,
     inHangar: () => { try { const d = playerLoad(); return inGarage && !!d.sheds[d.here] && d.sheds[d.here].base === stTutHome(); } catch (e) { return false; } },
     storeOpen: () => { const e = document.getElementById('hsStore'); return !!e && !e.hidden; },
+    // WS-551 (storage parked, the user 23 Dec): the swap through the Load screen (fleet_screen.js #flWrap)
+    loadOpen: () => { const e = document.getElementById('flWrap'); return !!e && !e.hidden; },
     clientOnStand: s => !!s.planes.client && slotOnStand() === s.planes.client,
     // T6b: a pilot of your own hired (the companion does not count); no hire screen (no career on) - nothing to wait for
     hiredPilot: () => { try { return !window.FLYDIY_HIRE || pilotsHired(playerLoad()).some(id => id !== PILOTS_COMPANION); } catch (e) { return false; } },
@@ -13130,6 +13132,12 @@
     shed: () => ({ allow: '#bHangar2' }),
     // (Storage lives in the name menu: its opener #fbName and the button - #gStore alone was out of reach, g10 27 Oct)
     store: () => ({ allow: '#fbName, #gStore' }),
+    // WS-551 (storage parked): the name menu and its Load; then the client's tile and the Load on it or on its peek (not its
+    // fiche, its more menu or the screen's close)
+    load: () => ({ allow: '#fbName, #gLoad' }),
+    loadClient: s => { const k = '"mine:' + String(s.planes.client || '').replace(/["\\]/g, '\\$&') + '"';
+      return { allow: '#flWrap .flTile[data-k=' + k + '], #flWrap .flPeekActs[data-k=' + k + '] [data-a="load"]',
+               deny: '#flWrap [data-a="fiche"], #flWrap [data-a="more"], #flWrap .flClose' }; },
     storeClient: s => ({ allow: stTutCard(s.planes.client) + ', #hsStore .hsFloor', deny: '#hsStore .hsFly, #hsStore .hsRoute, #hsStore .hsSend' }),
     storeStarter: s => ({ allow: stTutCard(s.planes.starter) + ', #hsStore .hsCol[data-col="inside"]', deny: '#hsStore .hsFly, #hsStore .hsRoute, #hsStore .hsSend, #hsStore .hsWork' }),
     // TUTORIAL v2 a build row: the part tree, the section heads, the Shape tab and the one row are allowed (the 3D view
