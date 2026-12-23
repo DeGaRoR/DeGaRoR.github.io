@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T23:04:09Z (UTC)
+- updated: 2026-12-23T23:13:23Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY (pavmask1-c here; brutus1-g4 on heads-1; wxre-m and ws553-a15 on roster-cards). Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE. Nothing running HERE; brutus1-g4 on heads-1, wxre-m then ws553-a15 on roster-cards. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -21,13 +21,13 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
-- pavmask1-c (from * World · airfields, WS-579; 40422d6aa = claude/pav-mask-1 on master 9bc7a13a5, built; MICRO, PAVEMENT, PROGRAMS, WORLDRENDER, ROADLOD, COMMITHYGIENE at --jobs=2, all node): baron-1 didn't wake (disconnected), so it was cancelled there and runs HERE right after the STRIPWORKER re-run. out: claude/ci-results-pavmask1-c
 - ws553-a15 (from * A0 Assist, ~3 min; 45753b862 built; PANELRULES --show and dash_layout_dump.js v1/v2 for the DC-3, all node probes): sent 22:0xZ to the roster-cards helper, right after ws553-a14. out: claude/ci-results-ws553-a15
 - wxre-c + wxre-m (from * World · airfields, WS-549: DMGPAGEW, HOUSEWORKER, GPSFACE, JOINPARITY at --jobs=1; card d08f48b61 = claude/wx-menu-2 vs master 30bc6dbc9, both built, so no build; all node): running on the roster-cards helper since ~22:04Z. c then m on that one box, as asked. out: claude/ci-results-wxre-c, claude/ci-results-wxre-m
 - brutus1-g4 (from * A0 Assist; full-battery part 4, card df5e50ba9 built vs master 9bc7a13a5 by row): sent 21:20Z to baron-1, which didn't wake (disconnected), so cancelled there and sent 21:46Z to heads-1. 79 node gates run as the file says; 7 SKIPPED-BROWSER (TREESHEETS, CLOUDSOFT, PHONETAP: page_rig.js; DMGDETERMINISM, DMGGLASS, LAZY: playwright; FLOATDUP: google-chrome --headless). Card reds re-run on master. out: claude/ci-results-brutus1-g4
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- pavmask1-c (from * World · airfields, WS-579; 40422d6aa = claude/pav-mask-1, built; HERE): DONE 23:13Z. 4 PASS, 2 FAIL. WORLDRENDER, ROADLOD, COMMITHYGIENE, PAVEMENT PASS. MICRO FAIL, CARD-ONLY: the new 'pav-mask' row, '... exact - 1470231 pass x pixel checks, every pass the LEAN test keeps has its bit - on: the text moved elsewhere'. PROGRAMS FAIL (1): 'FAIL 3 the rock map's sprite bake and map link each program once (0 links, 0 distinct)', the same row on master 9bc7a13a5, so master's red (extra run; master's MICRO PASSes). out: claude/ci-results-pavmask1-c
 - heatnet-10m (from * Engines · heat, LANDING): DONE 23:1xZ on master 30bc6dbc9 (the 38 gates over here + baron-1 + heads-1). Master 31 FAIL / 7 PASS. Branch-only reds: PARTS, ENGUNITS, SKIS and REALREFS have real rows; PAVEXACT, PATCHWORKER and STRIPWORKER were killed children on heatnet-10's box. See For A0. out: claude/ci-results-heatnet-10m
 - ws553-a14 (from * A0 Assist; 45753b862, built b80a77915bd9; roster-cards helper): DONE 22:03Z. rec.log 'WS553 STOL REC: WROTE cub, jodel, metal' (each 'the join carries systems.layoutV 2, and is the old record to the bit without it'; floats, twinFloats, rufus the record already). GATE STOL: PASS on the re-taken record (worktree only; only its copy is in ci/). ws553-a13 never ran (replaced). out: claude/ci-results-ws553-a14
 - ws553-a12 (from * A0 Assist; df5e50ba9, built; roster-cards helper): DONE 21:57Z. PANELRULES FAIL (2): 'dc3_2026-10: the alt inside the pilot's cluster', '... the vsi inside the pilot's cluster'; ENGN FAIL (1): 'FAIL 1 the linkage: 1 to 4 engines, 400 random steps each = the base to the bit, no drive more or less <- 1 engines, step 0'; GPSFACE, PANEL, DASH, PANELGEAR, COMMITHYGIENE PASS. Selftest 'GATE PANELRULES selftest: PASS (7 broken layouts caught)'. Roster '40 of 40 cards eligible for layoutV 2' (DC-3-alike #12, LS4-alike #97 v2fallback, Risen #111 v2fallback all eligible). Digest 'all 40 the same' (40/40: the roster holds 40 cards, not 36). out: claude/ci-results-ws553-a12
