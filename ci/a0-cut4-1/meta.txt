@@ -35,3 +35,6 @@ L24: 2026-12-23T20:29:12Z -> 2026-12-23T20:33:55Z exit 0: node tools/run_gates_l
 L25: NOT RUN - whole line skipped: TOW (SKIPPED-TIMING): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
 L26: 2026-12-23T20:34:03Z -> 2026-12-23T21:08:12Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
 base verdicts REUSED (same gate, same base 8dec759d6, HEAD checked there): BOOTLIFT from claude/ci-results-a0-hp3-1:ci/a0-hp3-1/B-BOOTLIFT.log | TOUR from claude/ci-results-a0-hp3-1:ci/a0-hp3-1/B-jobs2.log | UNIFY from claude/ci-results-a0-hp3-1:ci/a0-hp3-1/B-jobs2.log | ROUTE from claude/ci-results-a0-hp3-1:ci/a0-hp3-1/B-jobs2.log | CONTACT from claude/ci-results-a0-hp3-1:ci/a0-hp3-1/B-jobs2.log | DESIGNCHECK from claude/ci-results-a0-hp3-1:ci/a0-hp3-1/B-jobs2.log | MISSIONFEAS from claude/ci-results-a0-hp3-1:ci/a0-hp3-1/B-jobs2.log | ENGCONFIG from claude/ci-results-a0-hp3-1:ci/a0-hp3-1/B-jobs2.log | SLOPE from claude/ci-results-a0-cut3-1:ci/a0-cut3-1/B-jobs2.log | MEDIA from claude/ci-results-a0-cut3-1:ci/a0-cut3-1/B-jobs2.log
+base: every red gate's base log REUSED (named above); no base run needed
+rows not word for word on the base: MEDIA (1), CONTACT (4)
+end 2026-12-23T21:08:24Z
