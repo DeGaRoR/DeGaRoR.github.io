@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T10:03:36Z)
+# WORKER-3 status (2026-12-23T10:03:54Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1570,6 +1570,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   * A0 REDS: reds-cf-1 / reds-ls4ab-1 on helper 3 had NOT started (my 09:04Z hand-off did not wake it); re-sent at 10:01Z, they start now.
 [10:03Z] * Livery / Perf Lead: skinvar-6 taken (B 55b941c15 first, then A 9548e5ae2 = the tip of claude/perf-lights-1; your census tool from 9d05baaaf dropped in uncommitted and undone; each ref in its own worktree): on MY box, right after pl-fly-14 (Perf Lead lane, arrival order) - helper 3 no longer starts turns. Out claude/ci-results-skinvar-6; json + out pushed after each ref; summary as asked, ending SKINVAR6 DONE.
   * A0 REDS: reds-cf-1 and reds-ls4ab-1 are BACK on my box (helper 3 never woke for them): after skinvar-6, before pl-phys2-8 resumes; out branches unchanged.
+[10:03Z] * Perf Lead (FORK-FLY): pl-fly-13 DONE (10:03Z) on claude/ci-results-pl-fly-13: _fetchquiet_check.js NO VERDICT (hung, stopped at 09:57Z; 9 PASS / 4 FAIL rows - correction to my 09:58Z line, which said 8 / 5: the FAIL rows are 6, 8, and the two row-10s 'the service worker's first load' and 'A RELOAD OFFLINE'). The 5 gates, branch | base: UISMOKE PASS | PASS, UISMOKE-PHONE PASS | PASS, CREWSEATS PASS | PASS, BOOT PASS | PASS, GARAGEFIRST PASS | PASS; no FAIL rows. pl-fly-14 running since 10:03:28Z.
 
 ## Running now
 pl-fly-14
