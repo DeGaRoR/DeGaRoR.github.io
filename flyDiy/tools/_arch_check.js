@@ -295,11 +295,24 @@ if (!process.argv.includes('--selftest')) {
     if (process.env.ARCH_ALLGAME || (role && role.value === 'glider')) {   // (WS-576 probe, never to land: ARCH_ALLGAME=1 = every card)
       try { const g0 = D.designBake(a.sel, a.over); game = LB.gameSpecFull({ v: g0.v, birth: 1, spec: g0 }).spec; }
       catch (e) { check(false, a.name + ': the game birth (gameSpecFull)', e.message); continue; }
+      // (WS-576 probe 2, never to land) ARCH_GAMETAIL=1: the game birth of the spec this gate flies - the drawn tail's
+      // rows already in - not of a fresh designBake; ARCH_DUMP=<dir>: the three specs per card for diff.js
+      if (process.env.ARCH_GAMETAIL || process.env.ARCH_DUMP) {
+        const gT = LB.gameSpecFull({ v: spec.v, birth: 1, spec: JSON.parse(JSON.stringify(spec)) }).spec;
+        if (process.env.ARCH_DUMP) {
+          const fsx = require('fs'), dd = process.env.ARCH_DUMP; fsx.mkdirSync(dd, { recursive: true });
+          fsx.writeFileSync(path.join(dd, a.key + '_design.json'), JSON.stringify(spec, null, 1));
+          fsx.writeFileSync(path.join(dd, a.key + '_game0.json'), JSON.stringify(game, null, 1));
+          fsx.writeFileSync(path.join(dd, a.key + '_gameT.json'), JSON.stringify(gT, null, 1));
+        }
+        if (process.env.ARCH_GAMETAIL) game = gT;
+      }
       if (!sailplane(game) && !process.env.ARCH_ALLGAME) game = null;
     }
     const fs0 = game || spec, half = fs0.fuel && fs0.fuel.litres > 0 ? genSpecAtFuel(fs0, fs0.fuel.litres / 2) : fs0;
     const r = game && sailplane(game) ? flyWinch(half, maxS) : fly(half, maxS);
-    if (game) console.log('           the game birth (no engine): winch-launched on HOME, ' + r.launch);
+    if (game && sailplane(game)) console.log('           the game birth (no engine): winch-launched on HOME, ' + r.launch);
+    else if (game) console.log('           the game birth (gameSpecFull' + (process.env.ARCH_GAMETAIL ? ' of the tailed spec' : ' of a fresh designBake') + '), flown from the strip');
     checkFlight(a.name, r, maxS);
     // G3914: half tanks hid the radial's take-off: at full tanks its tail is lighter, G3800's wheel broke out on the step to full power and it gave up in ROLL
     if (a.key === 'radial') checkFlight(a.name + ' at full tanks', fly(spec, maxS), maxS);
