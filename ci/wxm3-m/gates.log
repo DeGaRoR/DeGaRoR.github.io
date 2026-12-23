@@ -1,0 +1,6 @@
+=== NIGHTVISIBILITY ===
+GATE NIGHTVISIBILITY: PASS
+=== DAY ===
+  ok   07_day.js has no Date, no THREE, no DOM
+four sites to the minute; the day boots 2026-06-21 10:00:00 AKDT, sun 45.8 deg at 118.3
+GATE DAY: PASS

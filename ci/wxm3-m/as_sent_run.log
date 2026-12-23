@@ -1,0 +1,5 @@
+HEAD checked 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
+##### no build (its own committed build)
+##### gates 2026-12-23T22:22:07Z: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=WXMENU,CLOUD,HONESTY,CLIMATE,WEATHERPLAN,DAY,WEATHER,UISMOKE,NIGHTVISIBILITY,COMMITHYGIENE,BUILT
+##### gates exit 2 2026-12-23T22:22:07Z
+EXIT CODE 0
