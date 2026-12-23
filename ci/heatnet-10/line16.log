@@ -1,0 +1,21 @@
+$ GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TOW,TRAILER,STABILATOR,WINCH,DEFAULT,HONEST
+start 2026-12-23T11:01:43Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
+[run_gates] 0/8 jobs done · running TOW/0 30 s, TOW/1 30 s
+[run_gates] 0/8 jobs done · running TOW/0 60 s, TOW/1 60 s
+[run_gates] 0/8 jobs done · running TOW/0 90 s, TOW/1 90 s
+[run_gates] 0/8 jobs done · running TOW/0 120 s, TOW/1 120 s
+[run_gates] 0/8 jobs done · running TOW/0 150 s, TOW/1 150 s
+[run_gates] 0/8 jobs done · running TOW/0 180 s, TOW/1 180 s
+[run_gates] 0/8 jobs done · running TOW/0 210 s, TOW/1 210 s
+[run_gates] 0/8 jobs done · running TOW/0 240 s, TOW/1 240 s
+[run_gates] 2/8 jobs done · running TOW/2 9 s, WINCH 8 s
+[run_gates] 2/8 jobs done · running TOW/2 39 s, WINCH 38 s
+[run_gates] 2/8 jobs done · running TOW/2 69 s, WINCH 68 s
+[run_gates] 2/8 jobs done · running TOW/2 99 s, WINCH 98 s
+[run_gates] 2/8 jobs done · running TOW/2 129 s, WINCH 128 s
+[run_gates] 2/8 jobs done · running TOW/2 159 s, WINCH 158 s
+[run_gates] 2/8 jobs done · running TOW/2 189 s, WINCH 188 s
+[run_gates] 3/8 jobs done · running TOW/2 219 s, STABILATOR 4 s
+[run_gates] 4/8 jobs done · running TOW/2 249 s, TRAILER 27 s
+[run_gates] 4/8 jobs done · running TOW/2 279 s, TRAILER 57 s
+[run_gates] 4/8 jobs done · running TOW/2 309 s, TRAILER 87 s

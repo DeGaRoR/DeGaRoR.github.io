@@ -243,12 +243,12 @@ VEHICLE          line15  PASS
     GATE VEHICLE: PASS
 DRIVE-TRIP       line15  PASS
     GATE DRIVE-TRIP: PASS
-TOW              line16  PENDING
-TRAILER          line16  PENDING
-STABILATOR       line16  PENDING
-WINCH            line16  PENDING
-DEFAULT          line16  PENDING
-HONEST           line16  PENDING
+TOW              line16  PENDING (line running)
+TRAILER          line16  PENDING (line running)
+STABILATOR       line16  PENDING (line running)
+WINCH            line16  PENDING (line running)
+DEFAULT          line16  PENDING (line running)
+HONEST           line16  PENDING (line running)
 WEIGHT           line17  PENDING
 DRAG             line17  PENDING
 BIPLANE          line17  PENDING
