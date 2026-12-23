@@ -86,3 +86,14 @@
 [run_gates] 8/55 jobs done · running OPENORDER/2 628 s, OPENORDER/3 549 s
 [run_gates] 8/55 jobs done · running OPENORDER/2 658 s, OPENORDER/3 579 s
 [run_gates] 8/55 jobs done · running OPENORDER/2 688 s, OPENORDER/3 609 s
+[run_gates] 8/55 jobs done · running OPENORDER/2 718 s, OPENORDER/3 639 s
+[run_gates] 8/55 jobs done · running OPENORDER/2 748 s, OPENORDER/3 669 s
+[run_gates] 8/55 jobs done · running OPENORDER/2 778 s, OPENORDER/3 699 s
+[run_gates] 8/55 jobs done · running OPENORDER/2 808 s, OPENORDER/3 729 s
+[run_gates] 8/55 jobs done · running OPENORDER/2 838 s, OPENORDER/3 759 s
+[run_gates] 8/55 jobs done · running OPENORDER/2 868 s, OPENORDER/3 789 s
+[run_gates] 8/55 jobs done · running OPENORDER/2 898 s, OPENORDER/3 820 s
+[run_gates] 10/55 jobs done · running PHONEFX 21 s, CTXRESTORE 3 s
+[run_gates] 10/55 jobs done · running PHONEFX 51 s, CTXRESTORE 33 s
+[run_gates] 11/55 jobs done · running PHONEFX 81 s, UISMOKE 16 s
+[run_gates] 11/55 jobs done · running PHONEFX 111 s, UISMOKE 46 s
