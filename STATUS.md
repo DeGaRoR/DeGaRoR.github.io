@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T23:34:44Z (UTC)
+- updated: 2026-12-23T23:41:51Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. Nothing running HERE; brutus1-g4 on heads-1; ws553-a15 sent to roster-cards (not confirmed yet). Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE, BUSY (pavmask2 here; brutus1-g4 on heads-1). Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -20,14 +20,15 @@
 - For "* Planes · fleet fixes", from the roster-cards helper (it ran your job sent to it directly): ws554-g3 DONE on 7578d383 -> claude/ci-results-ws554-g3 (0d2cb926b). DIAG dc3 gearRetFrac 'GATE DIAG: FAIL (1 row(s) differ)', DIFFER 48 + spec f97d38500836abce vs 4b77c1f054050da2: gearRetFrac already differs on this base, before B. PRECISE PASS; GARAGEBUGS PASS (GARAGEBUGS-PAGE SKIPPED-BROWSER); INSTANTREL jobs=2 3/3 shards PASS (gearPos 'wheels moved 50.6 mm' and '156.9 mm'; no gearRetFrac row in INSTANTREL); the master step wasn't needed.
 
 ## Running
+- pavmask2-c + pavmask2-m (from * World · airfields, WS-579; card c3839966c = claude/pav-mask-1 with the MICRO 9h fix, built; vs master 9bc7a13a5, built, so no build): MICRO, PAVEMENT, PROGRAMS, WORLDRENDER, ROADLOD, COMMITHYGIENE at --jobs=2 (all node). HERE side by side since 23:41Z. out: claude/ci-results-pavmask2-c, -m
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
-- ws553-a15 (from * A0 Assist, ~3 min; 45753b862 built; PANELRULES --show and dash_layout_dump.js v1/v2 for the DC-3, all node probes): sent 22:0xZ to the roster-cards helper, right after ws553-a14. out: claude/ci-results-ws553-a15
 - brutus1-g4 (from * A0 Assist; full-battery part 4, card df5e50ba9 built vs master 9bc7a13a5 by row): sent 21:20Z to baron-1, which didn't wake (disconnected), so cancelled there and sent 21:46Z to heads-1. 79 node gates run as the file says; 7 SKIPPED-BROWSER (TREESHEETS, CLOUDSOFT, PHONETAP: page_rig.js; DMGDETERMINISM, DMGGLASS, LAZY: playwright; FLOATDUP: google-chrome --headless). Card reds re-run on master. out: claude/ci-results-brutus1-g4
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- ws553-a15 (from * A0 Assist; 45753b862, built; roster-cards helper; ran 23:3xZ, as the brief reached it late): DONE. PANELRULES --show exit 1 'GATE PANELRULES: FAIL (2)': 'the alt inside the pilot's cluster', 'the vsi inside the pilot's cluster'. DC-3 rows: 'dc3_2026-10: v1 18d/13s/0g lost []  v2 18d/13s/0g lost [] two-seat wide'; 'dial alt x 0.225 y 0.454'; 'dial vsi x 0.225 y 0.363'. From the JSON (not a verdict): v2.zone.pilot = [0.225, 0.775], so alt and vsi sit exactly on the zone's inner edge. Dumps v1 and v2 (exit 0): 18 dials, 13 switches, 0 screens, 14 breakers each, nothing without room, v1 = v2. out: claude/ci-results-ws553-a15
 - wxhw-probe (from * World · airfields, WS-549, a PROBE; 7b9cf1820, built 497688597ddf; HERE): DONE 23:33Z. The whole stdout is in probe_stdout.log. The gate inside gave 'GATE HOUSEWORKER: FAIL (1)' (cold 470 / 508, 8 entries named). The probe finds 38 differing entries (8 items, 30 houses). In ALL 228 part pairs it shows, the attribute digests [position uv aHouseAO aHouseLit aHouseWin normal i] are the same on both sides; only the material digest m= differs (local vs cold part on the MATERIAL, not the geometry). out: claude/ci-results-wxhw-probe
 - wxre-c + wxre-m (from * World · airfields, WS-549; roster-cards helper, one box, c then m, --jobs=1): DONE 23:08Z. c (d08f48b61): 0 PASS / 4 FAIL. m (30bc6dbc9): 3 PASS / 1 FAIL. Red ONLY on c: DMGPAGEW ('THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE: why.tear 36 of 120 frames, 0 of 132 samples still open ...'), HOUSEWORKER (3: cold/warm/partial '470 / 508' bit-identical, 8 houses differ), GPSFACE ('E G2812 ... repaint allocating nothing - 32.31 / 0.31 bytes'). Red on both: JOINPARITY's 3 rows. One run per side. out: claude/ci-results-wxre-c, claude/ci-results-wxre-m
 - pavmask1-c (from * World · airfields, WS-579; 40422d6aa = claude/pav-mask-1, built; HERE): DONE 23:13Z. 4 PASS, 2 FAIL. WORLDRENDER, ROADLOD, COMMITHYGIENE, PAVEMENT PASS. MICRO FAIL, CARD-ONLY: the new 'pav-mask' row, '... exact - 1470231 pass x pixel checks, every pass the LEAN test keeps has its bit - on: the text moved elsewhere'. PROGRAMS FAIL (1): 'FAIL 3 the rock map's sprite bake and map link each program once (0 links, 0 distinct)', the same row on master 9bc7a13a5, so master's red (extra run; master's MICRO PASSes). out: claude/ci-results-pavmask1-c
