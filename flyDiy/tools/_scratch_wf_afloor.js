@@ -98,7 +98,8 @@ function measure(def) {
   for (const i of spar) { const w = strip(+Math.abs(N[i].p[2]).toFixed(3)); if (N[i].tag === 'WF') { sF += w; xF += w * N[i].p[0]; } else { sR += w; xR += w * N[i].p[0]; } }
   xF /= sF || 1; xR /= sR || 1;
   const aF0 = Math.abs(xR - xF) > 1e-6 ? Math.max(0, Math.min(1, (xR - xCG) / (xR - xF))) : 0.5;
-  const aF = REARMIN > 0 ? Math.min(aF0, 1 - REARMIN) : aF0;
+  const CLAMPONLY = process.env.WF_CLAMPONLY === '1';   // the floor only where the CG stands outside the spars (aF0 clamped at 1)
+  const aF = REARMIN > 0 && (!CLAMPONLY || aF0 >= 1) ? Math.min(aF0, 1 - REARMIN) : aF0;
   let wSum = 0; const lp = spar.map(i => { const w = strip(+Math.abs(N[i].p[2]).toFixed(3)) * (N[i].tag === 'WF' ? aF / (sF || 1) : (1 - aF) / (sR || 1)); wSum += w; return [i, w]; });
   const tl = N.map((n, i) => (n.tag === 'HTL' || n.tag === 'HTR') ? i : -1).filter(i => i >= 0);
   const xW = aF * xF + (1 - aF) * xR, xT = tl.length ? tl.reduce((s, i) => s + N[i].p[0], 0) / tl.length : xW;
