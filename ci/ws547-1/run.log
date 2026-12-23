@@ -12,3 +12,14 @@ GATE PLANEFICHE: PASS
 GATE PHYSPAGES: FAIL (4)
 GATE SNAPSHOTS: PASS
 LINE 1 exit 1
+remote: 
+remote: Create a pull request for 'claude/ci-results-ws547-1' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-ws547-1        
+remote: 
+=== CMD exit=0 2026-12-23T02:25:19Z
+=== CMD 2026-12-23T02:25:19Z: O=$PWD/ci/ws547-1; cd flyDiy; echo "LINE 3 start $(date -u +%T): A, from flyDiy/: node tools/fiche_physics_bake.js --perf (stdout: bake_stdout.txt), then every changed media/fiches/**/physics.json and media/fiches/index.json into ci/ws547-1/bake/ with the same paths"; node tools/fiche_physics_bake.js --perf > $O/bake_stdout.txt 2>&1; e=$?; tail -2 $O/bake_stdout.txt; git status --porcelain --untracked-files=all -- media/fiches | awk '{print $2}' | sed 's#^flyDiy/##' | grep -E "(^|/)physics\.json$|^media/fiches/index\.json$" > $O/bake_files.txt; n=0; while read -r f; do mkdir -p $O/bake/$(dirname $f); cp $f $O/bake/$f; n=$((n+1)); done < $O/bake_files.txt; echo "copied $n changed files"; git checkout -q -- media/fiches; git clean -fdq -- media/fiches; echo "LINE 3 exit $e"; bash /tmp/claude-0/s/347597138356/scratchpad/q/w547_push.sh
+LINE 3 start 02:25:19: A, from flyDiy/: node tools/fiche_physics_bake.js --perf (stdout: bake_stdout.txt), then every changed media/fiches/**/physics.json and media/fiches/index.json into ci/ws547-1/bake/ with the same paths
+list_113                             powered  Vy 146 km/h 4.5 m/s, top 215 km/h 16.0 s
+fiche_physics_bake --perf: 43 written, 0 failed
+copied 43 changed files
+LINE 3 exit 0
