@@ -1,4 +1,4 @@
-DONE pl-fly-13 (Perf Lead / FORK-FLY, WS-566): _fetchquiet_check.js: NO VERDICT (no GATE line); the 5 gates: branch / base below
+DONE pl-fly-13 (Perf Lead / FORK-FLY, WS-566): _fetchquiet_check.js: NO VERDICT - it HUNG (9 PASS / 4 FAIL rows within its first seconds, then 44 min at 100% CPU, no output, no GATE line; stopped by WORKER-3 at 09:57Z, exit 143); the 5 gates PASS on both sides; the 5 gates: branch / base below
 
 A = 8b509cd7f7512f226354bb12db006467841ac652 (claude/perf-fetchquiet-1), built here (uncommitted, never pushed; build 6b2d8d4f2697); B = the base 30bc6dbc9c454b9a806e1f44de43fb22984d394e (claude/a0-hp-test-3b), built in its own worktree (build f511611a9496, uncommitted).
 
