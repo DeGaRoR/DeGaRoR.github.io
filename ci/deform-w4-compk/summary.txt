@@ -1,0 +1,41 @@
+DONE-PARTIAL deform-w4-compk - card df0fed83 vs master 8dec759d: (1) census: flight substeps rise on 29 of 31 kFl builds, past 200 on 11, the wing class under master's flight k on 3 Superpetrel builds; (2) moves: no verdict changes on the 31 kFl builds; (3) gates: card PASS 11 / FAIL 2 (DESIGNSIM, WINGFLEX), master PASS 10 / FAIL 3 (DESIGNCHECK, DESIGNSIM, WINGFLEX) of 14; DERIVED still running (this summary is updated when it ends).
+
+(1) THE CENSUS: census.txt (first line there). (2) THE MOVES: moves.txt (first line there).
+
+(3) THE GATES (verdicts from each gate's GATE line; run_gates' table at the end of gates/gates_<side>.log):
+gate           card     master  
+DMGCOMPOSITE   PASS     PASS    
+DMGCERT        PASS     PASS    
+LIGHTWING      PASS     PASS    
+ULTRALIGHT     PASS     PASS    
+SAILPLANE      PASS     PASS    
+BENCH          PASS     PASS    
+PHYSPAGES      PASS     PASS    
+ACCEPT         PASS     PASS    
+DESIGNCHECK    PASS     FAIL    
+DESIGNSIM      FAIL     FAIL    
+DESIGN         PASS     PASS    
+FLEX           PASS     PASS    
+WINGFLEX       FAIL     FAIL    
+LINKFLEX       PASS     PASS    
+DERIVED        running  not yet 
+BENCHTORN: not on this ref nor on master (no such id in either tools/run_gates.js; it is on benchtorn-1, per WORKER-4). No gate id contains LOADTEST on either (checked by grep on run_gates.js); the load test is in (2).
+PHYSPAGES (--selftest, as run_gates runs it) printed no browser line on either side; it ends 'cooling measured, climb 1.3499 x, cdA 0.0228' and GATE PHYSPAGES: PASS on both.
+
+Rows that differ, word for word (FAIL / REPORT / GATE rows; prefix = the gate's section):
+ card only:
+  DESIGNSIM |   FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0231 /s (bank doubling stable vs 30.0 s)
+  WINGFLEX |   FAIL arch archaeopteryx: linear: (2 g - park) / (1 g - park) 2.32 in [1.6, 2.3]  [NEW]
+  WINGFLEX | GATE WINGFLEX: FAIL (2)
+ master only:
+  DESIGNCHECK |   FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  DESIGNCHECK | GATE DESIGNCHECK: FAIL
+  DESIGNSIM |   FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0177 /s (bank doubling stable vs 39.2 s)
+  WINGFLEX | GATE WINGFLEX: FAIL (1)
+ the same on both:
+  DESIGNSIM |   FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+  DESIGNSIM | GATE DESIGNSIM: FAIL
+  DMGCOMPOSITE |   REPORT  trunk25: 149 broken, 0.7 kJ of member work, steel set 4, CRASHED (a wing member broke), back 0.00 m
+  WINGFLEX |   FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  WINGFLEX | GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  WINGFLEX | GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
