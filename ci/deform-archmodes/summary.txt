@@ -1,2 +1,2 @@
-RUNNING deform-archmodes: part 1 done (arch_modes.out); parts 2-4 in progress.
+RUNNING deform-archmodes: parts 1 (arch_modes.out) and 2 (arch_ring_off.out) done; parts 3-4 in progress.
 Side: origin/master 8dec759d69ab, built in a worktree (build f78a66a730ee, uncommitted, not pushed).
