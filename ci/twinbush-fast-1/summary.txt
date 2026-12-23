@@ -1,4 +1,4 @@
-RUNNING twinbush-fast-1 on a5ef7d210: next line 3 (ARCHETYPES, running)
+DONE twinbush-fast-1 on a5ef7d210
 
 line 1 (arch_twinbush.log), every verdict line word for word:
   ok     the stock 'chinook' is its file, verbatim (cage and build)
@@ -20,3 +20,13 @@ GATE NACLAG: PASS
 GATE GAMEPREM: PASS
 
 archetypes.log: GATE lines and FAIL rows word for word:
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (3)
+  FAIL   LS4-alike: the circuit completes — capsized
+GATE ARCHETYPES: FAIL (1)
+
+TWINFAST DONE
