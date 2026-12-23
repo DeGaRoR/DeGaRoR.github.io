@@ -1614,32 +1614,42 @@
  {
   "id": "DMGNOSEOVER",
   "line": 26,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGNOSEOVER: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGSKINGPU",
   "line": 26,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "DMGPAGEW",
   "line": 26,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "DMGWRECK",
   "line": 26,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "DMGWALL",
   "line": 26,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "DMGLOOK",
   "line": 26,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "DMGHEAL",

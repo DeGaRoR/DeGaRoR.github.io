@@ -71,3 +71,4 @@ WITHHELD (17; each gate file and the local scripts it requires / spawns read, br
 2026-12-23T12:53:48Z line24 end rc=1
 2026-12-23T12:53:50Z line25 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGINST,DMGFPS,DMGINTEGRITY,DMGSKIN,DMGSETTLE,DMGDRIVE -> line25.log
 2026-12-23T13:12:15Z line25 end rc=1
+2026-12-23T13:12:17Z line26 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGNOSEOVER,DMGSKINGPU,DMGPAGEW,DMGWRECK,DMGWALL,DMGLOOK -> line26.log
