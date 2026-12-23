@@ -34,8 +34,12 @@ const spec0 = LB.loadBuild(path.join(ROOT, 'builds', 'cub_2026-09-20.json')).spe
 const clone = o => JSON.parse(JSON.stringify(o));
 console.log('B. THE SIGNATURE CARRIES THE RATING');
 { const d = C.buildGen(clone(spec0));
-  const sN = C.genSizeSig(d.beams, null, undefined), sU = C.genSizeSig(d.beams, null, 'utility');
-  ok(sN === C.genSizeSig(d.beams, null, 'normal'), 'B absent = normal');
+  const sN = C.genSizeSig(d.beams, spec0, undefined), sU = C.genSizeSig(d.beams, spec0, 'utility');
+  ok(sN === C.genSizeSig(d.beams, spec0, 'normal'), 'B absent = normal');
+  const sp2 = clone(spec0); sp2.paint = { body: '#123456' }; sp2.aging = { hours: 99 }; sp2._frame = { x: 1 };
+  ok(C.genSizeSig(d.beams, sp2, undefined) === sN, 'B the paint, the wear and the build\'s own keepings leave it alone');
+  const sp3 = clone(spec0); sp3.cage = Object.assign({}, sp3.cage, { certCat: 4 });
+  ok(C.genSizeSig(d.beams, sp3, undefined) !== sN, 'B a design row moves it (the rating row in the spec)');
   ok(sN !== sU, 'B the same frame, normal vs utility: ' + sN + ' / ' + sU);
 }
 
@@ -46,7 +50,7 @@ console.log('C. THE PASS (one round, the Cub)');
   ok(Z && Z.map && typeof Z.kg.total === 'number' && Z.rating === 'normal', `C a map of ${Object.keys(Z.map).length} members, +${Z.kg.total} kg, ${Z.short} short, ${s.toFixed(1)} s`);
   ok(Object.values(Z.map).every(r => r > 1 && r <= Z.pass.cap + 1e-9), 'C every ratio past 1 and under the cap');
   const d0 = C.buildGen(clone(spec0));
-  ok(Z.of === C.genSizeSig(d0.beams, null, d0.spec.category), 'C its signature is the unsized build\'s');
+  ok(Z.of === C.genSizeSig(d0.beams, spec0, d0.spec.category), 'C its signature is the unsized build\'s');
   const sp = clone(spec0); sp.sizing = Z;
   const dS = C.buildGen(sp);
   ok(dS.parts.sizing && dS.parts.sizing.applied, 'C buildGen applies it: ' + JSON.stringify(dS.parts.sizing && { applied: dS.parts.sizing.applied, n: dS.parts.sizing.n, kg: dS.parts.sizing.kg }));
@@ -54,6 +58,10 @@ console.log('C. THE PASS (one round, the Cub)');
   const dU = C.buildGen(su);
   ok(dU.spec.category === 'utility' && dU.parts.sizing && dU.parts.sizing.stale, 'C another rating (utility): stale, the unsized build');
   ok(dU.beams.length === d0.beams.length, 'C the stale build has the frame\'s members');
+  const sr = clone(sp); sr.paint = { body: '#654321' };
+  ok(C.buildGen(sr).parts.sizing.applied, 'C a repaint keeps it applied');
+  const sf = clone(sp); sf._frame = dS.spec._frame;
+  ok(C.buildGen(sf).parts.sizing.applied, 'C the sized build\'s resolved spec re-fed keeps it applied (its _frame moved with the CG)');
 }
 
 console.log('D. THE WIRING');

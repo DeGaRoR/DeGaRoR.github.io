@@ -17148,7 +17148,7 @@
     if (GARAGE_ONLY || curKey !== 'gen' || !def || !def.spec || typeof genSizeSig !== 'function') return null;
     const Z = def.parts && def.parts.sizing;
     if (Z && Z.applied) return null;
-    if (SZS.sigOf !== def) { SZS.sigOf = def; SZS.sig = genSizeSig(def.beams, null, def.spec.category); }   // (once a build: the tick is free in flight)
+    if (SZS.sigOf !== def) { SZS.sigOf = def; SZS.sig = genSizeSig(def.beams, genSpec, def.spec.category); }   // (once a build: the tick is free in flight; genSpec = what built it, as the worker's)
     return SZS.sig;
   }
   function sizeEmit() {

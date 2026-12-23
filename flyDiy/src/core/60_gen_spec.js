@@ -4372,6 +4372,9 @@ const GEN_RULES = {
   // thickness. 1: each fin root node also ties to the last ring's BOTTOM pair, each stab root node to the other side's
   // pair too (both sides of the frame, top and bottom). 0 = every tail as before, to the bit (MEASURING, Deform 23 Dec)
   tailRootFrame: 0,
+  // ...a tie shorter than this (m) is not made (MEASURING, Deform 23 Dec: the LS4's fin sits ON the ring - its ties 0.12-0.17 m
+  // of stiff glass - and its elevator cases stop converging; 0 = every tie)
+  tailRootFrameMinL: 0,
   sparRear:    0.65,   // rear spar. A two-spar wing is 15/65 because that is
                        // where the spars go — NOT, as it was, wherever the
                        // cabin frames happen to be. That coupling is exactly
