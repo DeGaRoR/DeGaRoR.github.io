@@ -12,3 +12,10 @@ L05: 2026-12-23T00:31:51Z -> 2026-12-23T01:04:18Z exit 1: node tools/run_gates_l
 L06: NOT RUN - whole line skipped: BENCHTIME (SKIPPED-TIMING): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BENCHTIME
 L07: 2026-12-23T01:04:26Z -> 2026-12-23T01:04:27Z exit 0: node tools/_mist_default_check.js; echo "mist exit $?"
 L08: 2026-12-23T01:04:30Z -> 2026-12-23T01:04:31Z exit 0: git checkout -q -f 8dec759d6 && node tools/_mist_default_check.js; echo "base mist exit $?"
+B-head: 2026-12-23T01:04:59Z -> 2026-12-23T01:04:59Z exit 0: test "$(git rev-parse --short=9 HEAD)" = "8dec759d6" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+base HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (built as committed, no build)
+B-make: 2026-12-23T01:04:59Z -> 2026-12-23T01:04:59Z exit 0: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+B-jobs2: 2026-12-23T01:04:59Z -> 2026-12-23T01:15:11Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POD,BENCH,FREIGHT,WINGFLEX
+B-TREECRASH: 2026-12-23T01:15:11Z -> 2026-12-23T01:51:39Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREECRASH
+rows not word for word on the base: POD (2), BENCH (1), WINGFLEX (2), TREECRASH (3)
+end 2026-12-23T01:51:39Z

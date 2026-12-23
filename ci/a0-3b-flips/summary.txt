@@ -1,4 +1,4 @@
-RUNNING a0-3b-flips: the 5 red gates on the base 8dec759d6 (0 reused) 2026-12-23T01:04:39Z
+DONE a0-3b-flips on 5a71de4a3: PASS 2 / FAIL 5 / NO VERDICT 0 / SKIPPED 3 (browser 1, timing 2) of 10; red: POD,BENCH,FREIGHT,WINGFLEX,TREECRASH; rows NOT word for word on the base 8dec759d6: POD (2), BENCH (1), WINGFLEX (2), TREECRASH (3)
 counts: PASS 2 / FAIL 5 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 3 / not run yet 0 of 10
 
 == one row per gate (verdict from its own GATE line):
