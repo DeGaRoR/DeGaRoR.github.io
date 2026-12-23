@@ -1,1 +1,29 @@
-RUNNING red-altiport-b (partial push)
+DONE red-altiport-b: ALTIPORT FAIL
+HEAD 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35, checked
+job red-altiport-b gate ALTIPORT
+end 2026-12-23T04:20:35Z exit 1
+B-side build: cd flyDiy && node tools/build.js in the worktree, uncommitted, NOT pushed; sha256 of built files:
+  bcb38230e5906d228175cb154859a8513a6ae5a08746b67c29909ff84994b3bc  index.html
+  5030283de2fbb27da38ec9a9687f1e5a004c5380de13fed022a94eb8acf4d5b9  dev.html
+  b58e4ce268a9dc790894bc383250f2f1a3da6242423b0ce7d7a1068a6c3dcf3a  sw.js
+  041f7226c21dafffa803b674829d15ac131a4c8b1a7fb1e8629da054c19d8132  version.json
+  d32e4de5b44c65000832516d4194dcd2051dafcd16c7772c88b7c9fe90ae636e  tools/flight_core.js
+  965f04ea66f79c3ba2fb4234ab888e1f4e52c78bb033346560d52d97694655c6  career_core.965f04ea.js
+  551be74d2c89e28d436964af38f02214f9637d43a877f9adde0e8582ac5b5654  route_draw.551be74d.js
+
+GATE lines (4 of 4 shards):
+GATE ALTIPORT: FAIL (2)
+GATE ALTIPORT: FAIL (2)
+GATE ALTIPORT: FAIL (3)
+GATE ALTIPORT: PASS
+
+red rows (word for word):
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 828.2 m MSL, 1537.7 m out (119.3 m over the strip's highest ground; the circuit 305 m))
+  FAIL 6 the user's Cub HOME > w17b: the sink across the slope at the touch at most 2.5 m/s  (4.05 m/s on 36.2 %)
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 755.1 m MSL (the strip 687..709 m); no flare-guard said | )
+  6 the user's Cub HOME > w11: FAIL HOME > w11            1112 s | dep: turned 146.3 deg, roll 108.9 m in, lift-off 94.6 m | final 335.6 m / 361.8 m, clear 10.4 m (ground) | td sink 0.76 m/s, 13.8 m/s, run 45 m, off -0.4 m | fuel 25.8 L | FAULTS yield (192 member(s) yielded (first: {"beam":47,"cls":"fus","t":1111.854729714049})); dent (the airframe dented); obstacle (a node inside an obstacle on 2 steps (max 2 nodes)) | phases TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (523 s)
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 192 member(s) yielded (first: {"beam":47,"cls":"fus","t":1111.854729714049}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 2 nodes))
+the metal Cessna: FAIL HOME > tw_ski          995 s | dep: turned 144.3 deg, roll 109.9 m in, lift-off 169.6 m | final 1678 m / 824.4 m, clear 18.1 m (ground) | td - | fuel 16.9 L | warnings go-around at 530.3 s; go-around at 746.1 s | FAULTS off-strip (the landing roll left tw_ski's box); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (1127 member(s) yielded (first: {"beam":443,"cls":"fus","t":995.1722220809759})); break (26 member(s) broke); prop-strike (the propeller struck (ground, t 990.3)); dent (the airframe dented); obstacle (a node inside an obstacle on 5 steps (max 7 nodes)) | phases TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT (527 s)
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1127,"breaks":26,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1127 member(s) yielded (first: {"beam":443,"cls":"fus","t":995.1722220809759}); break: 26 member(s) broke; prop-strike: the propeller struck (ground, t 990.3); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1127 member(s) yielded (first: {"beam":443,"cls":"fus","t":995.1722220809759}); break: 26 member(s) broke; prop-strike: the propeller struck (ground, t 990.3); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1678 m out)
