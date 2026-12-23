@@ -20,3 +20,17 @@ card run_gates --jobs=1 --only=INSTANT (alone) exit 1, 2026-12-23T03:53:38Z - 20
 card run_gates --jobs=2 exit 0, 2026-12-23T04:14:02Z - 2026-12-23T04:29:29Z
 card run_gates --jobs=1 exit 0, 2026-12-23T04:29:29Z - 2026-12-23T04:43:23Z
 card git status --porcelain after (never committed): 4 entries
+master build exit 0, 2026-12-23T04:43:26Z - 2026-12-23T04:43:29Z (not committed)
+master d1 node tools/test_build.js exit 0, 2026-12-23T04:43:29Z - 2026-12-23T04:43:31Z
+master d2 node tools/_commit_hygiene.js exit 0, 2026-12-23T04:43:31Z - 2026-12-23T04:43:32Z
+master d3 node tools/_tanktail_check.js: not on this side
+master d4 node tools/_energy_check.js exit 0, 2026-12-23T04:43:32Z - 2026-12-23T04:43:59Z
+master d5 node tools/test_ui_smoke.js exit 0, 2026-12-23T04:43:59Z - 2026-12-23T04:46:12Z
+master d6 node tools/test_ui_smoke.js --phone exit 0, 2026-12-23T04:46:12Z - 2026-12-23T04:46:28Z
+master d7 node tools/_garagebugs_check.js --only=node exit 0, 2026-12-23T04:46:28Z - 2026-12-23T04:47:29Z
+master d8 node tools/_edbugs_check.js exit 0, 2026-12-23T04:47:29Z - 2026-12-23T04:47:32Z
+master d9 node tools/_garagefirst_check.js exit 0, 2026-12-23T04:47:32Z - 2026-12-23T04:47:32Z
+master run_gates --jobs=1 --only=INSTANT (alone) exit 1, 2026-12-23T04:47:32Z - 2026-12-23T05:06:12Z
+master run_gates --jobs=2 exit 0, 2026-12-23T05:06:12Z - 2026-12-23T05:19:37Z
+master run_gates --jobs=1 exit 0, 2026-12-23T05:19:37Z - 2026-12-23T05:32:19Z
+master git status --porcelain after (never committed): 0 entries

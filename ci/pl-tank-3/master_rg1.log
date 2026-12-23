@@ -1,0 +1,32 @@
+=== WATERTANK ===
+  ok   E the outlet's run judged: {"ok":true,"len":"0.090","why":null}
+  ok   E the shell blue polyethylene (#2f6fd0)
+GATE WATERTANK: PASS
+=== DMGGLASS ===
+         reported: noseover 0 (1 events, 10.6 s); drop6 0 (9 events, 7.7 s); stump 0 (24 events, 10.3 s)
+DMGGLASS wall: 109 s
+GATE DMGGLASS: PASS
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 113 names over 9 layers
+GATE SKINMAT: PASS
+=== LIVERY ===
+292 checks: A -> B and back, the boot, the pool key (11 dials both ways), the source, the struts on every build
+GATE LIVERY: PASS
+=== FLOWNBAKE ===
+FLOWNBAKE: 84 checks
+GATE FLOWNBAKE: PASS
+=== TANKMOUNT ===
+  beaver x0.66       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  beaver x0.45       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+GATE TANKMOUNT: PASS
+
+──────── summary ────────
+WATERTANK PASS   334.6 s
+DMGGLASS  PASS   109.2 s
+SKINMAT   PASS     2.9 s
+LIVERY    PASS    27.2 s
+FLOWNBAKE PASS     0.2 s
+TANKMOUNT PASS   287.9 s
+total            762.0 s
+
+BATTERY: PASS
