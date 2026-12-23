@@ -322913,3 +322913,16 @@ row is red on the old source. Nothing drawn or planted changes; no setting chang
 - The user, 21 Dec, a laptop's first visit: "In a first visit, I'd want the cub latest version to be loaded, not the new plane menu." The garage already stood the plane list's Cub (row 1) on a fresh profile (BETA-TRIAGE, 3 Dec), but the first-launch chooser (new_plane.js, which holds the render loop) opened over it 400 ms after the boot.
 - Now garage.js sets window.GARAGE_FIRST_CUB_P at once on a fresh profile (true: the Cub is coming; false: no list, no row 1, a build saved meanwhile) and design_flow.js's first-launch door opens the chooser only on false. New Aeroplane stays one click away; the story starter, a career and NEWPLANE-LATE still keep it shut as before. ?newplane=1 asks for the Cub as ?firstcub=1 does. A plane list silent for 8 s (a stalled fetch) counts as no Cub: the chooser opens, and a late list stands no Cub under it (Assist).
 - GATE NEWPLANE 5 (new): both blocks lifted from the source and run on stubs. A first visit and a rig with ?newplane=1: the Cub, the chooser closed; no row 1 in the list, or a list that never answers: the chooser opens. On master 28eb53644 the first two are red (the Cub and the chooser both; the rig neither Cub nor closed chooser).
+
+## TANK-TAIL 1: the garage's readouts back on their worker (23 Dec 2026, PERF-LEAD / FORK-TANK; the user: "The slow fuel tank recalculation is also a priority")
+
+- THE CAUSE: _cage_energy.js serialises readoutCompute into its readouts worker. Since CORE-MATH-GREEN (1b31a88b3, 8 Nov) that function calls MathL, the file's own Math binding, which the worker never had.
+  - Every readouts job threw "MathL is not defined" (a console warn only).
+  - The page then declared the worker dead (readWorkerDead).
+  - From the first readout on, the page computed every readout itself (buildGen + the full shakedown + the fill's) on the main thread, and every balance job too (buildGen + the slim shakedown, inside the tank's commit).
+- It bites only where the readouts are requested: the panel open and its readout block on screen (readoutsVisible). On the HP's phone run of 23 Dec they were not, and the worker lived.
+- THE FIX: the worker's source declares `const MathL = Math;`. The same function and the same Math object, so the same numbers, off the page as designed.
+- GATE TANKTAIL (new, core):
+  - 1a-1f: the worker's own blob source runs in a vm with the real balance.js and flight_core.js. A readouts job answers with no error, its shakedown / fill litres / fill shakedown are the core's own byte for byte, and handed to the page's onmessage it leaves the worker alive. Red on the old source.
+  - 2a-2b: the worker's balance answer equals the page's own run of it.
+  - 3: no function serialised into any worker (12 found in src/ and tools/_cage_*.js) reads a global renamed in its file. Red on readoutCompute without the fix; the other workers are clean.

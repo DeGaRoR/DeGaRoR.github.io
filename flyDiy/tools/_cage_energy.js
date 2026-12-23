@@ -3902,6 +3902,11 @@ function readoutWorker() {
       'const BAL = self.module.exports; self.module = { exports: {} };\n' +
       'importScripts(' + JSON.stringify(base + 'tools/flight_core.js') + ');\n' +
       'const CORE = { buildGen, genShakedown, genSpecAtFuel };\n' +
+      // TANK-TAIL (23 Dec): readoutCompute says MathL - this file's own Math binding (MASTER-GREEN, 8 Nov) - and the
+      // worker had none: every readouts job threw "MathL is not defined", the worker was declared dead, and from the
+      // first readout on the page ran every readout (the full shakedown, the fill one) AND every balance job itself,
+      // on the main thread, after each tank edit. The same binding here: the same Math object, the same numbers
+      'const MathL = Math;\n' +
       'const compute = ' + readoutCompute.toString() + ';\n' +
       'const computeBal = ' + balanceCompute.toString() + ';\n' +
       'self.onmessage = e => { const job = e.data; try { const r = job.kind === \'balance\' ? computeBal(job, CORE) : compute(job, CORE, BAL); r.seq = job.seq; postMessage(r); }' +
