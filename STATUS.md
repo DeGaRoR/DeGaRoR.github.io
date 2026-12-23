@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-23 14:58Z
+# WORKER-2 status, 2026-12-23 14:59Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **ws550-3/m2**, started 14:49Z
 - **zones-full-1/L01**, started 14:58Z
 
 ## Waiting beside the queue (side worktrees)
@@ -833,6 +832,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - zones-cook3 DONE 14:48 here: re-cook 2118d5d13 pushed to world/zones as a fast-forward of 3bd1970c8 (no force; 4 files +10/-10: premises_packs.json, city_packs.json, one jolene premises pack replaced and the old pruned; COMMITHYGIENE PASS; built files not committed). premises_cook exit 0 in 412 s, city_cook exit 0 in 19 s. The same 9 'premises dress site' errors (s36 s41 s54 s56 s57 s58 s67 s68 s83, each printed twice). PREMISES, ZONES, CITYCOOK PASS; PREMCOOK FAIL on the 47 mm row (the bumpy strip unparked on this older base, as World expected). Results claude/ci-results-zones-cook3 44fe156f8. ws550-3's master gates (m2) started
 - ws565-g1 p side in (HELPER-A, claude/ci-results-ws565-g1 abcb12546): p 94de2e1c1 PASS 3 / FAIL 6 / NO VERDICT 0, no cut. PASS STOL, PILOT x3, WS109 x4; FAIL TAKEOFF, ARCHETYPES (2 of 4 shards), ALTIPORT (3 of 4), TAILWHEEL (1), PILOTMATRIX (6 regressed), APSMOOTH. Caravan arch check: GATE ARCHETYPES PASS (circuit completes, full stop inside 700 s; 'vref-raised' at 207.6 s). m side (master 30bc6dbc9) started; the NEW-vs-same table after it
 - zones-full-1 (* World under A0: world/zones c383342fa = WS-541 zones re-cooked merged onto master 153f9bd52, for claude/ready/zones-1; --all = 504 gates; then the branch reds on master 153f9bd52) STARTED 14:58 here in the main lane. One --all batch can't fit a 2 h task and a cut loses every verdict, so: 22 balanced lines of ~23 gates (--jobs=2, each its own task, push after each), DERIVED by shard (gate file directly) after, then the reds on master. Many hours on this box; a helper share when one frees. Out claude/ci-results-zones-full-1
+- ws550-3 DONE 14:59 here: claude/ci-results-ws550-3 (DONE). Branch 13 PASS / 4 FAIL; on master 8dec759d6 PLANEFICHE, PLANELISTS, CANDIDATES PASS (so BRANCH ONLY: 'WS-550 its certificate not holding on the stand: nothing drawn, the board says why ("Drawing the fiche of Pipit …")'; 'fleet: a list tile opens through the garage (openListed), behind the spinner'; 'fleet: the Fleet's pool tiles open the candidate'); BETA FAIL on both, the same row (known). Stills and js lines in
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -841,6 +841,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| ws550-3/m2 | 14:58 | end |  |
 | zones-cook3 | 14:48 | end | DONE zones-cook3 (* World, under A0): re-cook 2118d5d1320675056960747f545d99be5155a20c on world/zones (was 3bd1970c8e9285e26e6511eb2109f5340b2d79cf); ref 3bd1970c8e9285e26e6511eb2109f5340b2d79cf (world/zones), HEAD checked; world/zones on origin was 3bd1970c8e9285e26e6511eb2109f5340b2d79cf at start; build: exit 0, wall 4 s (node tools/build.js); premises_cook: exit 0, wall 412 s (node tools/premises_cook.js --island jolene); city_cook: exit 0, wall 19 s (node tools/city_cook.js); re-cook commit 2118d5d1320675056960747f545d99be5155a20c (parent 3bd1970c8e9285e26e6511eb2109f5340b2d79cf); pushed w |
 | reds-cf-3 | 14:30 | end | HEAD e256df149bfe10571c6c04bfc9f32726d7335a7d; build exit 0; jpp exit 0; selftest exit 0; FAIL no tool flies a validated build raw: __selftest_raw_loader.js; PASS selftest: the planted faults were caught (4 FAIL lines); gates exit 1; GATE INSTANT: FAIL (4 row(s) differ); GATE INSTANTREL: PASS; PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel); PASS Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0; PASS Jodel            node = page: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 2.22e-16; PASS metal Cess |
 | ws550-3/b2 | 13:38 | end |  |
