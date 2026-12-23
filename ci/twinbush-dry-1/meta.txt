@@ -7,3 +7,11 @@ A sha256 80e3289355227b737aaef6b0a86e3d3792c5fc1db77baf8afa714ac06b768f24 flyDiy
 B sha256 667fd6116513615fb11ea0832a1b9873ec8664d414aa254edbb2c0d21244493f index.html
 B sha256 80e3289355227b737aaef6b0a86e3d3792c5fc1db77baf8afa714ac06b768f24 flyDiy/tools/flight_core.js
 node v22.24.0, 4 cpu
+A sha256 0e5d72e0f114e9b0a023e3e01ae6ae308e7f6d259e6b546384f3c4abc234b167 flyDiy/index.html (built)
+A sha256 bb25782a9b1bf3c03eb29a677beaac4185a072f2dd79be3995c382f6a62dc20a flyDiy/dev.html (built)
+A sha256 513d8271575f6b84c137c225f3c4ff965ba7c0591517a574654eb0a2388d2ae3 flyDiy/sw.js (built)
+A sha256 04b7da8647526a521bd8bbfff0fdb9730cd88d95f2018e4840e8fa3682ab718d flyDiy/version.json (built)
+B sha256 a96d54b0204e2b9e3b3b3d9ddba3300f622c4a03783da026549d3ac74988a9c7 flyDiy/index.html (built)
+B sha256 b946bcd60ff1ed6b1e9fc980a48226bd337a1cfc2cc5e111ceea7f5eda6c2d32 flyDiy/dev.html (built)
+B sha256 ea85d5c3f52f56bcc1f8c856565a0b1ad25a1fcc8c48c31452c91284b6df0c54 flyDiy/sw.js (built)
+B sha256 52019a9a8a64bc524c3395f5fdfc49ddc6b41d1e01389ceaa8908194f3411db8 flyDiy/version.json (built)
