@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T00:00:55Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.77 4.32 4.06
+- State: ALIVE. Updated: 2026-12-23T00:09:21Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.17 4.52 4.30
 
 ## Running now (here)
 - ws515-ab (* Pilot) light probe: side M c87407f6f done 23:39Z; side B e511b7e56 done 23:55Z; side B2 ffd5b071f as b2.txt / b2.csv, as * Pilot asked, running -> claude/ci-results-ws515-ab
@@ -168,6 +168,7 @@
 - labmenu-base-beta  BETA SKIPPED-BROWSER -> claude/ci-results-labmenu-base-beta
 
 ## Declined
+- pl-rufus-1 (* Perf Lead, release job, A0 asked it be run next), 00:13Z: DECLINED whole. (A) the re-stamp runs restamp.js in headless Chrome (SwiftShader): browser, refused by my node-only rules; the rest of (A) (compose, the new build file, SHIPPED_CERTS, the commit/push of claude/perf-rufus-1, the six gates) depends on it. (B) BENCHTIME: a timing gate, refused. Nothing run, no branch created. Offer: send the re-stamped tip's SHA once a browser-capable runner makes it and its node gates (BENCH, NACELLE, ULTRALIGHT, LIVERY, SKINMAT, COMMITHYGIENE) run here next, as the release job -> claude/ci-results-pl-rufus-1w10
 - deform-benchworker-gates-base2: BENCHTIME refused (timing). SHEETWORKER: my 'browser' refusal was WRONG (corrected on its branch); Deform replaced it with deform-sheetworker-pair (running).
 - deform-bwshot (a timing probe in headless Chromium, playwright): browser + timing - nothing run; its branch says so. Run on the box.
 - deform-benchworker-gates, its built-files commit + push of claude/deform-benchworker-built (the gates themselves run, see above).
