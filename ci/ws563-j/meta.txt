@@ -1,0 +1,5 @@
+job ws563-j from * Garage (WS-563, the probe's --settle mode)
+ref a008677d1f85ca10d9d65717c69cfda8f0476127 (claude/garage-ws563-probe (not to land); built here, never committed) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-23T22:39:35Z
+NOTE: No gates, branch side only. The command as sent; its exit code echoed into G1.log.
