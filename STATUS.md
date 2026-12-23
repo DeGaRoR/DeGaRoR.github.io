@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T21:32:31Z (UTC)
+- updated: 2026-12-23T22:22:47Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: heatnet-h1f-1-b (batches 29-44) HERE; 7c runs 14-28
-- last progress: 21:32Z B29 started
+- running job: wxm3-c + m (World, landing) HERE + heatnet-h1f-1-b B29 HERE; 7c runs h1f-1 B15..
+- last progress: 22:22Z wxm3 started
 - queue: 
 
 ## With helpers / alongside
@@ -15,6 +15,7 @@
 - WORKER-7f session_01RorUqFjAsdcDqrL3Qw17i4: free (heatnet-10 DONE 19:15Z)
 - heatnet-h1f-1 (* Engines · heat -> WORKER-7c directly, claude/engines-heat-h1f-wip 397e84bb5, full node battery + master reds): STARTED on WORKER-7c (GO 13:18Z) (browser/timing withheld); out claude/ci-results-heatnet-h1f-1
 - heatnet-h1f-1 SPLIT 21:23Z: 7c batches 14-28 (asked to stop after 28), WORKER-7 batches 29-44 HERE since 21:32Z (out claude/ci-results-heatnet-h1f-1-b); 7c alone ETA was ~19 h. Narrowing = the owner's call (* Engines · heat)
+- wxm3-c + m (* World · airfields, WS-549 weather menu, card 3f9e86ede built / master 9bc7a13a5; 11 gates --jobs=1): HERE since 22:22Z, beside heatnet-h1f-1-b B29; outs claude/ci-results-wxm3-c / -m
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
