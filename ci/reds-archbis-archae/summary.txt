@@ -1,0 +1,11 @@
+RUNNING reds-archbis-archae: no run.log yet
+reds-archbis-archae (WORKER-2, from * A0 REDS): first-parent bisect of master 4162234b1..8dec759d6 for the Archaeopteryx-alike card (bis.sh on 4a1ac4c74; a build plus the card's flight a step); done = "END n" as run.log's last line
+
+first-bad lines:
+  none yet
+
+steps.txt (one line a step: short SHA, exit 0 good / 125 skip / other bad):
+  (none yet)
+
+run.log, word for word:
+(none yet)

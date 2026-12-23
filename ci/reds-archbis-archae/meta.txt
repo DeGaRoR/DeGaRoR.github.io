@@ -1,0 +1,4 @@
+job: reds-archbis-archae (WORKER-2, from * A0 REDS): first-parent bisect of master for the Archaeopteryx-alike card; worktree /workspace/wtfix (nothing else uses it)
+start: 2026-12-23T06:21:10Z
+history: rev-list --count --first-parent 4162234b1cae1a1ed91526ac5019a6035a3f330e..8dec759d69ab53a0ca2d5745bd10ef3e4429c302 = 94 (want 189); short goods missing: none; shallow file: 37
+STOPPED: the history between the goods and the bad is not all here - nothing run
