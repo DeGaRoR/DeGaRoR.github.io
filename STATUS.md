@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T09:36:25Z (UTC)
+- updated: 2026-12-23T09:44:19Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: a0-reds2-2a (A0 Assist, LANDING: the reds release) HERE - lines 4-5, then master 30bc6dbc9 for its reds; helpers: heatnet-10 on 7f, gliders-ab2 sent to 7b
-- last progress: 09:36Z a0-reds2-2a: 4/5 lines; 12/13 jobs done · running TAXICLEAR/3 423 s · helpers: heatnet-10 7f 9d2798261, gliders-ab2 7b 
+- running job: a0-reds2-2a (A0 Assist, LANDING: the reds release) HERE - lines 4-5, then master 30bc6dbc9 for its reds; helpers: heatnet-10 on 7f, gliders-ab2 then ab3 sent to 7b
+- last progress: 09:44Z a0-reds2-2a: 4/5 lines; 1/11 jobs done · running PILOTMATRIX 135 s · helpers: heatnet-10 7f 9d2798261, gliders-ab2 7b 
 - queue: planes-wfafloor-a2 + m2 (after a0-reds2-2a)
 
 ## With helpers / alongside
@@ -15,6 +15,7 @@
 - heatnet-10 (* Engines · heat, claude/engines-heat-wip b14221be0, build, full core battery in lines, line 1 STOL,HEATNET,COOL,JOIN,BENCH,AUDIO; reds on master 30bc6dbc9): STARTED ~07:5xZ on WORKER-7f (sent 06:29Z); out claude/ci-results-heatnet-10
 - a0-reds2-2a (A0 Assist, LANDING, card 1c9c5bc43: lines 4-5 of a0-reds2-2 + master 30bc6dbc9 for its reds): HERE since 08:57Z; out claude/ci-results-a0-reds2-2a
 - gliders-ab2 (* Pilot, 07e5a2d52 build, as ab1 with VERDICTS in the grep): sent to WORKER-7b 08:57Z; out claude/ci-results-gliders-ab2
+- gliders-ab3 (* Pilot, b15c056ba build, as ab2 + water in the grep): sent to WORKER-7b 09:36Z, after ab2; out claude/ci-results-gliders-ab3
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
