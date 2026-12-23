@@ -613,3 +613,66 @@ GATE PILOTMATRIX: FAIL (6 regressed)
 [run_gates] 20/21 jobs done · running APSMOOTH 370 s
 [run_gates] 20/21 jobs done · running APSMOOTH 400 s
 [run_gates] 20/21 jobs done · running APSMOOTH 430 s
+[run_gates] 20/21 jobs done · running APSMOOTH 460 s
+[run_gates] 20/21 jobs done · running APSMOOTH 490 s
+[run_gates] 20/21 jobs done · running APSMOOTH 520 s
+[run_gates] 20/21 jobs done · running APSMOOTH 550 s
+[run_gates] 20/21 jobs done · running APSMOOTH 580 s
+[run_gates] 20/21 jobs done · running APSMOOTH 610 s
+[run_gates] 20/21 jobs done · running APSMOOTH 640 s
+[run_gates] 20/21 jobs done · running APSMOOTH 670 s
+[run_gates] 20/21 jobs done · running APSMOOTH 700 s
+[run_gates] 20/21 jobs done · running APSMOOTH 730 s
+[run_gates] 20/21 jobs done · running APSMOOTH 760 s
+[run_gates] 20/21 jobs done · running APSMOOTH 790 s
+[run_gates] 20/21 jobs done · running APSMOOTH 820 s
+[run_gates] 20/21 jobs done · running APSMOOTH 850 s
+[run_gates] 20/21 jobs done · running APSMOOTH 880 s
+[run_gates] 20/21 jobs done · running APSMOOTH 910 s
+[run_gates] 20/21 jobs done · running APSMOOTH 940 s
+[run_gates] 20/21 jobs done · running APSMOOTH 970 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1000 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1030 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1060 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1090 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1120 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1150 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1180 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1210 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1240 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1270 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1300 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1330 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1360 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1390 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1420 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1451 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1481 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1511 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1541 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1571 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1601 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1631 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1661 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1691 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1721 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1751 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1781 s
+=== APSMOOTH ===
+
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+──────── summary ────────
+PILOT     PASS   407.5 s  [3 shards]
+TAKEOFF   FAIL   512.9 s
+GLIDE     PASS   389.5 s  [4 shards]
+UNIFY     FAIL  1104.2 s  [4 shards]
+TOW       FAIL   649.5 s  [3 shards]
+WS109     PASS   954.2 s  [4 shards]
+PILOTMATRIX FAIL   842.3 s
+APSMOOTH  FAIL  1800.0 s
+total           6660.1 s
+wall            7105.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

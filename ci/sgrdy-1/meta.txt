@@ -6,6 +6,8 @@ p build rc=0 build 1009e5e28bff
 p gates rc=1 END 2026-12-23T09:24:14Z
 m HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e START 2026-12-23T09:24:14Z
 m build rc=0 build f511611a9496
+m gates rc=1 END 2026-12-23T11:22:43Z
+ALL END 2026-12-23T11:22:43Z
 nproc: 4
 node: v22.24.0
 commands, each side, in flyDiy/ of its own new worktree:

@@ -1,4 +1,4 @@
-PARTIAL - sgrdy-1. p (df891633): 13 PASS, 7 FAIL, 1 CUT; m (master 30bc6dbc): 13 PASS, 7 FAIL, 1 not run / not finished (rows = gate or shard)
+DONE - sgrdy-1. p (df891633): 13 PASS, 7 FAIL, 1 CUT; m (master 30bc6dbc): 13 PASS, 7 FAIL, 1 CUT (rows = gate or shard)
 
 gate            | p                             | m
 --------------------------------------------------------------------------------
@@ -22,7 +22,7 @@ WS109 1/4       | PASS                          | PASS
 WS109 2/4       | PASS                          | PASS
 WS109 3/4       | PASS                          | PASS
 TAKEOFF         | FAIL                          | FAIL
-APSMOOTH        | CUT (timeout)                 | not run / not finished
+APSMOOTH        | CUT (timeout)                 | CUT (timeout)
 
 == FAIL rows by name (numbers stripped; PILOTMATRIX REGRESSED rows counted as its red rows)
 [UNIFY]
