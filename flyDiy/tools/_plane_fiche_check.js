@@ -120,6 +120,28 @@ async function run(S) {
   ok(/window\.BENCH_CERTIFIED\(\); \} catch \(e\) \{\} \}\n[^\n]*\n\s*if \(!wasPassed && passed\(\) && window\.FICHE_BOARD\) \{ try \{ window\.FICHE_BOARD\.certified\(\); \} catch \(e\) \{\} \}/.test(BE), 'bench.js awards the fiche beside BENCH_CERTIFIED');
   ok(!/BENCH_CERTIFIED\s*=/.test(FB), 'the story\'s slot is not taken');
   ok(/PLANE_THUMB\.saved\(name\); \} catch \(e\) \{\}\n[^\n]*\n\s*try \{ if \(window\.FICHE_BOARD\) window\.FICHE_BOARD\.saved\(name\)/.test(G), 'garage.js: a save tells the fiche (an unsaved plane\'s waits for its name)');
+  // WS-551-2 (A0, 23 Dec): THE GARAGE MENU'S FICHE (garage.js ficheMenu, pure, run here on its own): an official plane
+  // opened untouched from the list opens the game's baked fiche; a saved plane opens its own when certified or kept;
+  // greyed with its reason otherwise (a certificate that no longer holds said as such). And the doors: the baked key is
+  // the list row on the stand's (listedRow, only while it is the plane opened), the click opens it through FICHE_BOARD.show
+  {
+    const m = /\n  const ficheMenu = (o => \{[\s\S]*?\n  \});\n/.exec(G);
+    let fm = null; try { fm = m ? vm.runInNewContext('(' + m[1] + ')', {}) : null; } catch (e) { fm = null; }
+    ok(typeof fm === 'function', 'garage.js: the menu fiche\'s rule (ficheMenu) is there and pure');
+    if (typeof fm === 'function') {
+      const at = o => fm(Object.assign({ door: true, slot: '', passed: false, stored: false, plaque: false, baked: null }, o));
+      const r1 = at({ baked: 'list:7' });
+      ok(r1.open === 'baked' && r1.key === 'list:7', 'MENU an official plane opened from the list: its Fiche opens the baked fiche (' + JSON.stringify(r1) + ')');
+      ok(!!at({}).off && /Save it first/.test(at({}).off), 'MENU an unsaved build with no list row: greyed, "Save it first"');
+      ok(at({ slot: 'Mine', passed: true }).open === 'mine' && at({ slot: 'Mine', stored: true }).open === 'mine', 'MENU a saved plane, certified or with a kept fiche: opens its own');
+      ok(at({ slot: 'Mine', baked: 'list:7', passed: true }).open === 'mine', 'MENU a saved plane is the player\'s: its own fiche, never the baked one');
+      ok(/Changed since its certificate/.test(at({ slot: 'Mine', plaque: true }).off || '') && /No airworthiness certificate/.test(at({ slot: 'Mine' }).off || ''),
+        'MENU a certificate that no longer holds is said as such, not "no certificate"');
+      ok(!!at({ door: false, baked: 'list:7' }).off, 'MENU greyed until the full-screen fiche (WS-550) is there');
+    }
+    ok(/row = listedRow && listedRow\.spec === spec \? listedRow\.row : null/.test(G), 'garage.js: the menu\'s baked key is the list row on the stand\'s, only while it is the plane opened');
+    ok(/at\.open === 'baked' && !slotName && typeof FB\.show === 'function'\) FB\.show\(at\.key\)/.test(G), 'garage.js: the menu opens the baked fiche through the board\'s door');
+  }
   // FLEET (13 Nov): Delete and Sell end in ONE door (garage.js forgetSlot), which forgets the fiche; the Fleet's tiles carry
   // the fiche's door (fleet_screen.js: a tile's Fiche opens FICHE_BOARD with the plane's own key)
   const FLT = rd('src/viewer/fleet_screen.js');
@@ -395,6 +417,9 @@ async function run(S) {
     ['MASS: the gear in one piece', 'M', S.M.replace("if (k === 'gear' && Array.isArray(e.nodeM) && e.nodeM.length) {", 'if (0) {')],
     ['MASS: the callouts not pushed apart', 'M', S.M.replace('if (hit(Pl[i], Pl[j])) { L2[i].th -= 0.012; L2[j].th += 0.012; moved = true; }', 'if (0) moved = true;')],
     ['MASS: the seats check without the fuel', 'M', S.M.replace('base = emptyKg + (D.fuelFull || 0)', 'base = emptyKg')],
+    ['MENU: an official plane\'s fiche greyed', 'G', S.G.replace("if (o.baked) return { open: 'baked', key: o.baked, title: 'The fiche of this aeroplane' };", '')],
+    ['MENU: a saved plane gets the baked fiche', 'G', S.G.replace("    if (o.slot) {\n      if (o.passed", "    if (o.slot && !o.baked) {\n      if (o.passed")],
+    ['MENU: the old "no certificate" for a changed plane', 'G', S.G.replace("o.plaque ? 'Changed since its certificate: certify it again and its fiche is drawn' : ", '')],
   ]);
   let bad = 0;
   for (const [nm, k, f2] of BREAKS) { if (f2 === S[k]) { console.log('  selftest ' + nm + ': the break did not apply'); bad++; continue; } const r = await run(Object.assign({}, S, { [k]: f2 })); if (!r.fails.length) { console.log('  selftest ' + nm + ': NOT caught'); bad++; } }

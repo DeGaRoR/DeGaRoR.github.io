@@ -226,7 +226,21 @@ const EDS = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'editor.js'), 'utf8
 let fails = 0;
 const report = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m); if (!c) fails++; };
 const res = run(R, report);
-guideCheck(WIZ, EDS, report);
+guideCheck(WIZ, EDS, report);   // (the guide's lists are the PARKED wizard's, WS-551: they still hold, for the day it comes back)
+// WS-551: THE WIZARD IS PARKED (the user 23 Dec: "Get rid of new from ref under the plane menu, and Park that whole
+// functionality, it did not work well"): no button opens it, open() refuses, and nothing else in the page calls it
+function parkCheck(wizSrc, ok) {
+  const body = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'body.html'), 'utf8');
+  ok(!/id="gNewRef"/.test(body), 'WS-551 parked: the plane menu has no "new from ref" button (no #gNewRef in body.html)');
+  ok(/var REF_WIZARD_PARKED = true;/.test(wizSrc) && /function open\(\) \{\s*if \(REF_WIZARD_PARKED\) return false;/.test(wizSrc),
+    'WS-551 parked: ref_wizard.js stays, REF_WIZARD_PARKED is true and open() refuses while it is');
+  const dir = path.join(ROOT, 'src', 'viewer'), callers = [];
+  const walk = d => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f);
+    if (fs.statSync(p).isDirectory()) walk(p); else if (/\.(js|html)$/.test(f) && f !== 'ref_wizard.js' && /REF_WIZARD\.open\(/.test(fs.readFileSync(p, 'utf8'))) callers.push(path.relative(dir, p)); } };
+  walk(dir);
+  ok(callers.length === 1 && callers[0] === 'garage.js', 'WS-551 parked: the only caller of REF_WIZARD.open is garage.js\'s handler on the absent #gNewRef (' + (callers.join(', ') || 'none') + ')');
+}
+parkCheck(WIZ, report);
 
 if (process.argv.includes('--selftest')) {
   // the conversions broken the ways they could be: a turn's sign, a forgotten size, a nudge the wrong way

@@ -323337,3 +323337,40 @@ The user, via A0: "get Retro and Laptop well under 3 GB of graphics memory". The
 - Moved out: the day panel's conditions select + sun pills (DAY_UI keeps the career's clock and the time card), the clouds panel's decks + sky presets. CLOUDS_UI is the "cloud look" (veil, look, motion, render, the low deck's base override as a render dial): DEV on the flight rail, the bottom fold of the shed's sky.
 - GATE WXMENU (tools/_wxmenu_check.js, core): TABLE, PRESET, SLIDERS (each live row moved one step: only its value and its spec fields change, it reads custom), ROUND TRIP (climate state), RELOAD, JSON (round trip + clamps + refusals), STORY DAY, GAME DAY (showcase preset = GAME_DAY field for field, hour for hour; #selCond's old keys). HONESTY's showcase rows follow USER 23 Dec; CLIMATE, CLOUD, WEATHERPLAN, UISMOKE read the new layout with the same intent.
 - GAME_DAY changed, so gates and benches that fly the game day move (named in the ready's card-vs-master table).
+
+## WS-551: "NEW FROM REF" PARKED (23 Dec 2026, * Planes, claude/ready/planes-ws551-1)
+
+The user, 23 Dec ~04:10: "Get rid of new from ref under the plane menu, and Park that whole functionality, it did not
+work well".
+
+- The plane menu's "✚ new from ref" button (#gNewRef, body.html) is gone. It was the wizard's only player entry point
+  (the welcome menu's row went on 22 Nov; no phone, lite or tutorial route opens it).
+- PARKED, NOT DELETED: src/viewer/ref_wizard.js stays in the tree and in the build behind one switch,
+  `var REF_WIZARD_PARKED = true;` (open() refuses while it is; window.REF_WIZARD.parked). To bring it back: set it to
+  false, restore the button in body.html (garage.js still holds its handler), and run tools/ref_wizard_rig.js --unparked.
+- What stays: the garage's Reference section (ref_block.js: a reference's figures and blueprints over the plane) and the
+  blueprint view never call the wizard. The drafting table's page (drafting.html) and tools/drafting/ are the sessions'
+  tools, not the player's.
+- GATE REFBLOCK pins the park in three rows (no #gNewRef; the switch on and open() refusing; the only REF_WIZARD.open
+  caller is garage.js's handler on the absent button). Its guide-list rows read the parked file and still hold.
+- THE SAME READY, the user's next words (23 Dec): "Get rid of storage for now (that functionality is dead) and export
+  all" / "And add fiche at the bottom. Put new at first and have icons where appropriate, like for new".
+  - The plane menu reads: new, load, save, save as | import, export | fiche, a glyph before each word (.gIco).
+  - FICHE opens the fiche of the plane on the stand (FICHE_BOARD.drawOpen, WS-550; greyed until that lands). Greyed, its reason in
+    the title, while the plane has none (unsaved, or never certified), read each time the menu opens.
+  - STORAGE PARKED: storage_ui.js `const STORAGE_PARKED = true;` at its top (no button binds, STORAGE_UI.open() refuses).
+    The core's moves and the hangar placement the game uses are untouched. EXPORT ALL PARKED: its button gone,
+    exportAllFile kept.
+  - THE TUTORIAL: 79_story.js `STORY_STORAGE_PARKED` picks T2's steps. While parked, the swap goes through the Load screen
+    (wait loadOpen, allow loadClient: the client's tile and its Load) and the "put it INSIDE" step is out; the storage
+    steps stay word for word behind the switch. GATE STORY drives the parked T2 and runs on to the end; GATE UISMOKE checks
+    the parked panel; GATE CANDIDATES pins the missing export all. To un-park storage: both switches to false, the button
+    back in body.html.
+- WS-551-2 (A0, 23 Dec, the same grey the user reported - "On the phone, all my fiches are greyed out"): the menu's FICHE
+  for an OFFICIAL plane opened untouched from the plane list (no save) opens the game's baked fiche (media/fiches, the
+  Fleet tile's own), through FICHE_BOARD.show. Changed since it was opened, it is the player's build: "Save it first".
+  - The rule is one pure function, garage.js ficheMenu: a saved plane opens its own fiche (certified now, or one kept),
+    never the baked one; a saved plane whose certificate no longer holds reads "Changed since its certificate" (the
+    Fleet's words); greyed until WS-550's drawOpen is there. GATE PLANEFICHE runs ficheMenu on its own (6 cases, 3 breaks).
+  - The list row is listedRow (only while the plane on the stand is the one opened, as the fiche's ctx and the retake
+    use it). A candidate from the pool is not a list row: it stays greyed until saved.
