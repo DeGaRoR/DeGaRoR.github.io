@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-23T10:53:21Z
+2026-12-23T11:00:35Z
 RUNNING: reds-r47-c since 09:03Z (master 30bc6dbc9: 19 red names incl. DERIVED x18, OPENORDER x4, INSTANT, ROUNDTRIP; --jobs=2)
 QUEUE PLACES: 1 helper 8: deform-archtie (* Deform; before pc6lock's gates per the owner), then deform-pc6lock's 41 gates ((1)-(3) done) / 2 helper 9: certattach gates, then tailgust / 3 helper 19: deform-ls4repin (* Deform, short), then ninefl-9 (* Pilot; 9ca9ef5df, APSMOOTH alone long) / 4 helper 20: ws547-5 (Livery, not urgent) / 5 helper 23: deform-w4-compk's master DERIVED (18 shards) / 6 helper 25: heatnet-h1d-1 (* Engines · heat; FULL battery, 27/511 at 10:30Z)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -335,3 +335,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - heatnet-h1d-1 (helper 25, 10:30Z): 27/511 jobs after ~1.6 h (heavy gates first; no section printed yet); 2 OOM kills in the first 20 min reported: reruns alone at the end, kill lines into meta
 - ninefl-9 (* Pilot ~10:40Z: 9ca9ef5df claude/nine-strips-flare-m = f66a40914 + master 30bc6dbc9, checked; build; WS109, NINESTRIPS, STOL, PILOTMATRIX, ALTIPORT --jobs=2, then APSMOOTH alone --jobs=1 with its row's timeout 1800_000 -> 10800_000 in a copy run_gates_long.js) -> helper 19 after deform-ls4repin; supersedes my ninefl-8b (dropped unless already running). Timeout literal corrected to 1800_000 (APSMOOTH's own row, line 1176)
 - deform-archtie (* Deform ~10:45Z, 'right after deform-ls4repin, before pc6lock's gates'; USER 23 Dec approved the card: F 3b4d52b49 (claude/deform-stabtie-wip; archaeopteryx file 1 line + _cage_design.js 1 line vs B, checked) vs B 96e30dbcf; 14 card gates both sides, re-pin Archaeopteryx-only F reds (REALBAND --write --only=archaeo, STOL capture) with the owner's reason, re-run; any other card's red reported, not re-pinned) -> helper 8: pc6lock's gate run stopped if under half done (owner's order), else finished first
+- ws547-5 (helper 20, ~10:55Z): A at 38/510 jobs; partials pushed
