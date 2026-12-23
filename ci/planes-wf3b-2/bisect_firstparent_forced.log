@@ -1,0 +1,108 @@
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP 579fb232f6 hp-test-3: GATE POD bytes re-blessed on the cut tree
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[0bd340b5a983a97d026b74cf24cb19ae7a7204ab] hp-test-3b: merge a0-remote-gpu-3 (9a8b15128, WS-523: remote import mark check, tab close on every exit)
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP 0bd340b5a9 hp-test-3b: merge a0-remote-gpu-3 (9a8b15128, WS-523: remote import mark check, 
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[45573ee66d3dcd6688eac57470da7a017c1cdff9] hp-test-3: merge reds-hp3-1 (f020d5a3b: DMGFABRIC re-pinned to AEROSTEP with its reason, WS-491 debris ticks)
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP 45573ee66d hp-test-3: merge reds-hp3-1 (f020d5a3b: DMGFABRIC re-pinned to AEROSTEP with its
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[86206e6c419b9f6a9993734826ebf700824ba5d8] BETA row 13: the STOL Cub's pictures re-baked after engrows-1's battery on the firewall
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP 86206e6c41 BETA row 13: the STOL Cub's pictures re-baked after engrows-1's battery on the f
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[97f148926494bbe82ea8be3914c5ea0d6c5954fb] WIP hp3-skis: SKIS base for cessnaMetal (1) / cessnaFloatsWOrks blessed on the hp-test-3 cut 579fb232f
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP 97f1489264 WIP hp3-skis: SKIS base for cessnaMetal (1) / cessnaFloatsWOrks blessed on the h
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[1fc21c4e9699a3018436d40b176ec5d55e4baf04] hp-test-3: merge a0-slope-1 (535b4692c)
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP 1fc21c4e96 hp-test-3: merge a0-slope-1 (535b4692c)
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[67b49a79e4ea3794b213c89c110e21138ee0fcd1] hp3-skis: GATE SKIS base for cessnaMetal (1) / cessnaFloatsWOrks re-blessed on the hp-test-3 cut - width-1-2's O-540 preset + the dry O-540 row (176 -> 168.7 kg, CG 1.2 cm aft), measured apart; the cut = engrows-1 to the bit; SKIS PASS on the cut (box 12:06)
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP 67b49a79e4 hp3-skis: GATE SKIS base for cessnaMetal (1) / cessnaFloatsWOrks re-blessed on t
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[983b725faaef0f35d65b0e34f606bcf24248b146] hp-test-3b: merge reds-beta-1 (e1b5c2a5b, BETA pictures; media only)
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP 983b725faa hp-test-3b: merge reds-beta-1 (e1b5c2a5b, BETA pictures; media only)
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[338ab9309d5d8fc88cb58ba18398586850cb60f8] hp-test-3 (built): index.html, dev.html, sw.js, version.json, flight_core.js, career_core - build ff02daf9c9f2
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP 338ab9309d hp-test-3 (built): index.html, dev.html, sw.js, version.json, flight_core.js, ca
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[13096de6a06b1202cd1e51b79c398728493e5f7a] hp-test-3: merge a0-remote-gpu-2 (7da6c778c)
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP 13096de6a0 hp-test-3: merge a0-remote-gpu-2 (7da6c778c)
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[0a0975f108d5ef5686df4d7469c4cb2fdfcd7e17] hp-test-3b: merge reds-45-1 (f53238494, REALBAND; tools only)
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP 0a0975f108 hp-test-3b: merge reds-45-1 (f53238494, REALBAND; tools only)
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[653ea66fcfcbdf2562591af2d3167c2f4d4661d7] hp-test-3: merge a0-skis-1 (7972210de, WS-247)
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP 653ea66fcf hp-test-3: merge a0-skis-1 (7972210de, WS-247)
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[90a50484c47f5963d3d0cb2044b0f612e5bfb580] hp-test-3: merge engrows-1 (9aaa36142, WS-425/426; its STOL floats record supersedes width-1-3's)
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP 90a50484c4 hp-test-3: merge engrows-1 (9aaa36142, WS-425/426; its STOL floats record supers
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[9024855c90e11ed1924aea04d8351b702c82cc73] hp-test-3b: merge reds-tw-guard-1 (5e5adb6e5, SPECFIX/CREWSEATS; tools only)
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP 9024855c90 hp-test-3b: merge reds-tw-guard-1 (5e5adb6e5, SPECFIX/CREWSEATS; tools only)
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[7a4bed59873b3eb6c4947bfa9220840919db1b12] hp-test-3: merge a0-sound-lab-1 (b9c44f56b)
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP 7a4bed5987 hp-test-3: merge a0-sound-lab-1 (b9c44f56b)
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[d5989519e3a21a672c71122ddcf755b693fe9dc7] hp-test-3: merge perf-aerostep-3 (2e118528d)
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP d5989519e3 hp-test-3: merge perf-aerostep-3 (2e118528d)
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[af80e7ed210df6fb9e05e019c3329975373fa46f] hp-test-3b: merge reds-47-1 (1a716b8d1, DMGLOOK/HITBOX/PREMCOOK/PREMRASTER/SCENERYED/STORYPACK; tools only)
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP af80e7ed21 hp-test-3b: merge reds-47-1 (1a716b8d1, DMGLOOK/HITBOX/PREMCOOK/PREMRASTER/SCENE
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[0ba475b0dda26aece5a777d3b5408baa3b7f172c] hp-test-3b: merge perf-bootwd-1 (fb1463d5a, WS-525: boot watchdog counts a late tick / pending programs as progress)
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP 0ba475b0dd hp-test-3b: merge perf-bootwd-1 (fb1463d5a, WS-525: boot watchdog counts a late 
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[6121924252186d0451882c5f52e631ddc191ba47] hp-test-3: merge width-1-3 (fe7c6c7bc, STOL record re-taken)
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP 6121924252 hp-test-3: merge width-1-3 (fe7c6c7bc, STOL record re-taken)
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[c3c35c5d26f62899a82f821d7125f88d09131275] hp-test-3: merge the hp-test gate tree (73ecdd7c5)
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP c3c35c5d26 hp-test-3: merge the hp-test gate tree (73ecdd7c5)
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[fc45f5987f2eb0742f2d63e39c166b3a50db10d6] hp-test-3b (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js (+ perf-bootwd-1)
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b2_step.sh'
+STEP fc45f5987f hp-test-3b (built): index.html, dev.html, sw.js, version.json, tools/flight_core
+There are only 'skip'ped commits left to test.
+The first bad commit could be any of:
+579fb232f62113cce0a2ee6207a11171e43aea23
+338ab9309d5d8fc88cb58ba18398586850cb60f8
+97f148926494bbe82ea8be3914c5ea0d6c5954fb
+45573ee66d3dcd6688eac57470da7a017c1cdff9
+67b49a79e4ea3794b213c89c110e21138ee0fcd1
+0a0975f108d5ef5686df4d7469c4cb2fdfcd7e17
+90a50484c47f5963d3d0cb2044b0f612e5bfb580
+7a4bed59873b3eb6c4947bfa9220840919db1b12
+af80e7ed210df6fb9e05e019c3329975373fa46f
+6121924252186d0451882c5f52e631ddc191ba47
+9024855c90e11ed1924aea04d8351b702c82cc73
+13096de6a06b1202cd1e51b79c398728493e5f7a
+983b725faaef0f35d65b0e34f606bcf24248b146
+1fc21c4e9699a3018436d40b176ec5d55e4baf04
+86206e6c419b9f6a9993734826ebf700824ba5d8
+0bd340b5a983a97d026b74cf24cb19ae7a7204ab
+653ea66fcfcbdf2562591af2d3167c2f4d4661d7
+0ba475b0dda26aece5a777d3b5408baa3b7f172c
+d5989519e3a21a672c71122ddcf755b693fe9dc7
+c3c35c5d26f62899a82f821d7125f88d09131275
+fc45f5987f2eb0742f2d63e39c166b3a50db10d6
+5a71de4a3350e84e628c73f1f2b282632b937084
+We cannot bisect more!
+error: bisect run cannot continue any more

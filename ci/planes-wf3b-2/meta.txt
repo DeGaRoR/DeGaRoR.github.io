@@ -1,0 +1,10 @@
+job planes-wf3b-2
+ref 5a71de4a3350e84e628c73f1f2b282632b937084 -> 5a71de4a3350e84e628c73f1f2b282632b937084
+start 2026-12-23T01:22:42Z
+nproc 4
+build 0
+cwd /workspace/wt-job-planes-wf3b-2
+cmd:
+O=$PWD/ci/planes-wf3b-2; mkdir -p $O; echo "LINE 1/1 start $(date -u +%T): the first-parent bisect 5a71de4a3 bad / 8dec759d6 good with Planes' cleaning run script (wf3b2_step.sh, from flyDiy/), a merge bisected inside, then P on the first bad commit and its parent"; bash /tmp/claude-0/s/347597138356/scratchpad/q/wf3b2.sh $O; echo "LINE 1 exit 0"
+HEADCHECK git rev-parse HEAD = 5a71de4a3350e84e628c73f1f2b282632b937084 = the job's ref 5a71de4a3350e84e628c73f1f2b282632b937084
+end 2026-12-23T01:23:46Z

@@ -1,0 +1,56 @@
+DONE planes-wf3b-2: first bad commit none 
+
+planes-wf3b-2 (Planes, WINGFLEX linearity): git bisect start --first-parent 5a71de4a3 8dec759d6 in a scratch worktree, from flyDiy/, your run script word for word in wf3b2_step.sh except one path: git clean -fdq . (from flyDiy/, 'flyDiy/' would name flyDiy/flyDiy/, so the clean would do nothing). Had the plain run stopped again, it would have been re-run with git bisect start --no-checkout and a forced checkout of BISECT_HEAD each step (the summary says if it did). A merge as the first bad commit is bisected inside (merge bad, merge^1 good, all parents). Built files never committed.
+HEADCHECK git rev-parse HEAD = 5a71de4a3350e84e628c73f1f2b282632b937084 = the job's ref 5a71de4a3350e84e628c73f1f2b282632b937084
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T01:22:42Z)
+LINE 1/1 start 01:22:42: the first-parent bisect 5a71de4a3 bad / 8dec759d6 good with Planes' cleaning run script (wf3b2_step.sh, from flyDiy/), a merge bisected inside, then P on the first bad commit and its parent
+LINE 1 exit 0
+
+# the bisect(s), every step:
+== bisect firstparent: bad 5a71de4a3350e84e628c73f1f2b282632b937084 good 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 --first-parent
+  the plain run stopped (exit 2; its log: bisect_firstparent.log): again with git bisect start --no-checkout and a forced checkout of BISECT_HEAD each step
+  STEP 579fb232f6 hp-test-3: GATE POD bytes re-blessed on the cut tree
+  STEP 0bd340b5a9 hp-test-3b: merge a0-remote-gpu-3 (9a8b15128, WS-523: remote import mark check, 
+  STEP 45573ee66d hp-test-3: merge reds-hp3-1 (f020d5a3b: DMGFABRIC re-pinned to AEROSTEP with its
+  STEP 86206e6c41 BETA row 13: the STOL Cub's pictures re-baked after engrows-1's battery on the f
+  STEP 97f1489264 WIP hp3-skis: SKIS base for cessnaMetal (1) / cessnaFloatsWOrks blessed on the h
+  STEP 1fc21c4e96 hp-test-3: merge a0-slope-1 (535b4692c)
+  STEP 67b49a79e4 hp3-skis: GATE SKIS base for cessnaMetal (1) / cessnaFloatsWOrks re-blessed on t
+  STEP 983b725faa hp-test-3b: merge reds-beta-1 (e1b5c2a5b, BETA pictures; media only)
+  STEP 338ab9309d hp-test-3 (built): index.html, dev.html, sw.js, version.json, flight_core.js, ca
+  STEP 13096de6a0 hp-test-3: merge a0-remote-gpu-2 (7da6c778c)
+  STEP 0a0975f108 hp-test-3b: merge reds-45-1 (f53238494, REALBAND; tools only)
+  STEP 653ea66fcf hp-test-3: merge a0-skis-1 (7972210de, WS-247)
+  STEP 90a50484c4 hp-test-3: merge engrows-1 (9aaa36142, WS-425/426; its STOL floats record supers
+  STEP 9024855c90 hp-test-3b: merge reds-tw-guard-1 (5e5adb6e5, SPECFIX/CREWSEATS; tools only)
+  STEP 7a4bed5987 hp-test-3: merge a0-sound-lab-1 (b9c44f56b)
+  STEP d5989519e3 hp-test-3: merge perf-aerostep-3 (2e118528d)
+  STEP af80e7ed21 hp-test-3b: merge reds-47-1 (1a716b8d1, DMGLOOK/HITBOX/PREMCOOK/PREMRASTER/SCENE
+  STEP 0ba475b0dd hp-test-3b: merge perf-bootwd-1 (fb1463d5a, WS-525: boot watchdog counts a late 
+  STEP 6121924252 hp-test-3: merge width-1-3 (fe7c6c7bc, STOL record re-taken)
+  STEP c3c35c5d26 hp-test-3: merge the hp-test gate tree (73ecdd7c5)
+  STEP fc45f5987f hp-test-3b (built): index.html, dev.html, sw.js, version.json, tools/flight_core
+  STEP 579fb232f6 hp-test-3: GATE POD bytes re-blessed on the cut tree
+  STEP 0bd340b5a9 hp-test-3b: merge a0-remote-gpu-3 (9a8b15128, WS-523: remote import mark check, 
+  STEP 45573ee66d hp-test-3: merge reds-hp3-1 (f020d5a3b: DMGFABRIC re-pinned to AEROSTEP with its
+  STEP 86206e6c41 BETA row 13: the STOL Cub's pictures re-baked after engrows-1's battery on the f
+  STEP 97f1489264 WIP hp3-skis: SKIS base for cessnaMetal (1) / cessnaFloatsWOrks blessed on the h
+  STEP 1fc21c4e96 hp-test-3: merge a0-slope-1 (535b4692c)
+  STEP 67b49a79e4 hp3-skis: GATE SKIS base for cessnaMetal (1) / cessnaFloatsWOrks re-blessed on t
+  STEP 983b725faa hp-test-3b: merge reds-beta-1 (e1b5c2a5b, BETA pictures; media only)
+  STEP 338ab9309d hp-test-3 (built): index.html, dev.html, sw.js, version.json, flight_core.js, ca
+  STEP 13096de6a0 hp-test-3: merge a0-remote-gpu-2 (7da6c778c)
+  STEP 0a0975f108 hp-test-3b: merge reds-45-1 (f53238494, REALBAND; tools only)
+  STEP 653ea66fcf hp-test-3: merge a0-skis-1 (7972210de, WS-247)
+  STEP 90a50484c4 hp-test-3: merge engrows-1 (9aaa36142, WS-425/426; its STOL floats record supers
+  STEP 9024855c90 hp-test-3b: merge reds-tw-guard-1 (5e5adb6e5, SPECFIX/CREWSEATS; tools only)
+  STEP 7a4bed5987 hp-test-3: merge a0-sound-lab-1 (b9c44f56b)
+  STEP d5989519e3 hp-test-3: merge perf-aerostep-3 (2e118528d)
+  STEP af80e7ed21 hp-test-3b: merge reds-47-1 (1a716b8d1, DMGLOOK/HITBOX/PREMCOOK/PREMRASTER/SCENE
+  STEP 0ba475b0dd hp-test-3b: merge perf-bootwd-1 (fb1463d5a, WS-525: boot watchdog counts a late 
+  STEP 6121924252 hp-test-3: merge width-1-3 (fe7c6c7bc, STOL record re-taken)
+  STEP c3c35c5d26 hp-test-3: merge the hp-test gate tree (73ecdd7c5)
+  STEP fc45f5987f hp-test-3b (built): index.html, dev.html, sw.js, version.json, tools/flight_core
+FIRST BAD firstparent: none (bisect exit 2)
+FINAL FIRST BAD: none
+
