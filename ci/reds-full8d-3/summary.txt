@@ -175,3 +175,5 @@ OOM kills since the container restart: 3
   [ 7031.819795] Memory cgroup out of memory: Killed process 23669 (node) total-vm:57949920kB, anon-rss:4661668kB, file-rss:33548kB, shmem-rss:0kB, UID:0 pgtables:34128kB oom_score_adj:0
   [ 7407.356923] Memory cgroup out of memory: Killed process 25517 (chrome) total-vm:1529881952kB, anon-rss:1409568kB, file-rss:2136kB, shmem-rss:90760kB, UID:0 pgtables:6644kB oom_score_adj:300
   [ 7483.129124] Memory cgroup out of memory: Killed process 24675 (node) total-vm:58664956kB, anon-rss:5347108kB, file-rss:33040kB, shmem-rss:0kB, UID:0 pgtables:48120kB oom_score_adj:0
+
+REDS FULL 3 DONE: PASS 74 / FAIL 8 / NO VERDICT 0 (82 gates by --only, + DERIVED's planes by row)
