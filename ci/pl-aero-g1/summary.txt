@@ -1,6 +1,7 @@
-PARTIAL - pl-aero-g1, ref bb1d86b64f6341f22e14b76aed957cee148b364b (claude/perf-aerostep-1, built), core tier (456 gates). Rerun batches done: 2 of 10.
+PARTIAL - pl-aero-g1, ref bb1d86b64f6341f22e14b76aed957cee148b364b (claude/perf-aerostep-1, built), core tier (456 gates). Rerun batches done: 3 of 10.
 The first run (2026-12-22T06:31:54Z, node tools/run_gates.js --no-build --jobs=2 --verbose) was KILLED by a container restart at 01:53:30Z at 463/507 jobs; run_gates prints a gate only in list order, so only its first 56 gates got their output. The other 400 core gates are rerun in registry order, 10 batches of 40: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=<40 ids> (batch 00 was killed once more by a 2nd restart at ~02:27Z at 5/58 jobs, no verdict, and restarted).
 Verdicts: from each gate's own 'GATE <ID>:' lines (one per shard). Incidents during batch 00 (02:29-05:06Z): the disk was full 03:48-03:57Z and the kernel OOM-killed one process at ~04:42Z (other jobs ran beside it); batch 00's log holds no ENOSPC, 'no space left', SIGKILL or heap-out-of-memory line, and every one of its 40 gates printed GATE lines.
+Batch 02 (06:36-09:41Z) ran while the kernel OOM-killed processes three times (~04:42Z was before it; 08:19-08:27Z and ~08:3xZ during it; one victim was a DERIVED child of another job running beside it). In batch 02's log every one of its 40 gates printed GATE lines; each count-less FAIL has its own FAIL check rows and '(exit code 1)'; the log holds no 'spawn error', 'exit code null', SIGKILL or heap-out-of-memory line. Batch 01's DMGGEAR has no verdict: '[spawn error] ETIMEDOUT after 1800000 ms' (run_gates' own per-gate limit); it is rerun alone at the end.
 
 == FIRST RUN, 56 gates
 AA	PASS
@@ -144,10 +145,52 @@ WILGAGEAR	PASS
 SKIS	FAIL (7)
 DMGCERTCOST	PASS
 
+== RERUN batch 02 (2026-12-23T06:36:02Z .. end 2026-12-23T09:42:04Z); run_gates' last line: BATTERY: FAIL — never deliver red.
+DMGWIND	PASS
+DMGNOSE	PASS
+DMGFALL	PASS
+DMGCLUSTERS	FAIL
+DMGINST	PASS
+DMGFPS	PASS
+DMGINTEGRITY	PASS
+DMGSKIN	PASS
+DMGSETTLE	FAIL
+DMGDRIVE	FAIL
+DMGNOSEOVER	PASS
+DMGSKINGPU	FAIL
+DMGPAGEW	FAIL
+DMGWRECK	FAIL
+DMGWALL	FAIL
+DMGLOOK	FAIL
+DMGHEAL	PASS
+DMGDAMP	FAIL (4)
+DMGTYRE	FAIL (5)
+DMGFABRIC	FAIL
+DMGCOMPOSITE	PASS
+DMGSCAR	FAIL (2 of 110)
+DMGGLASS	PASS
+DMGOCCUPANT	FAIL
+DMGDETERMINISM	FAIL
+DMGSCUFF	PASS
+GFX	PASS
+BACKGUARD	PASS
+PROGRAMS	PASS
+CUTFOLD	PASS
+COVER	PASS
+COVERGROW	PASS
+COVERBLOCKS	PASS
+WORLDRAIL	PASS
+TREEPACKJS	PASS
+GRASSSIDES	PASS
+GREENGRASS	PASS
+LAWN	PASS
+FRAMECOST	FAIL (10)
+CABINFAR	FAIL (3)
+
 == TOTALS so far
-     20 FAIL
+     36 FAIL
       1 NO VERDICT
-    115 PASS
+    139 PASS
 
 == FAIL rows, word for word
 -- first run
@@ -254,12 +297,80 @@ DMGCERTCOST	PASS
   [SKIS]   FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def 2c9a9cf687e9, sheet dbf5cc78c364, 300 steps 95a27a5a8da4 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)
   [SKIS]   FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def 0d6b6bcd054c, sheet 60872b323ee6, 300 steps 0f4cad15df68 (base 0d6b6bcd054c / 6682c697af89 / 513022955c4e)
   [SKIS]   FAIL builds/candidates/carbon_cub_ss.json: def 951fb723ce84, sheet ff264874bece, 300 steps 454adf12212b (base 951fb723ce84 / 924834f2cdda / fb7e5546378d)
+-- batch 02
+  [DMGCLUSTERS]   FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+  [DMGCLUSTERS]   FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+  [DMGSETTLE]   FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.5, -4.1 cm; within +2 / -25)
+  [DMGDRIVE]   FAIL    ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 15.87 cm, one frame of the shaking hub) stops it 4 frame(s) later (the next frame at the latest)
+  [DMGSKINGPU]   FAIL  the shader's mirror = the CPU's exact riding: positions within 0.0167 mm in the world over 3089088 vertex poses on 432 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":3.933,"mesh":"members","v":12421,"ulpWorld":0.00000381,"drawn":60.7}); the CPU path's own float32 storage up to 0.0021 mm; every one finite; 18972 ambiguous (two turns 180 deg apart: either blend is one)
+  [DMGPAGEW]   FAIL  THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE: why.tear 76 of 120 frames, 119 of 132 samples still open (a loose part's goes with it: app.js brkCage)
+  [DMGPAGEW]   FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 29 of 120 frames (wants half or more); why {"moved":15,"unposed":0,"event":0,"recs":0,"bind":0,"tear":76,"wall":0,"flip":0}
+  [DMGWRECK]   FAIL  the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 25.4 cm of the 60 fps rest
+  [DMGWALL]   FAIL  metal nosein: the wall out past 1 mm 14.304 % <= 2 % (the base 0.55 %)
+  [DMGWALL]   FAIL  metal nosein: past 1 cm 5366 of 871282 (<= 0.1 %)
+  [DMGLOOK] FAIL cub trunk-0 (12 s, broken 66, 219 event frames, slots 12 max 12) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 8.26 ms over 25 events (measure 7.1 ms once); stations {"whole":3,"unparted":5,"station":58}
+  [DMGLOOK] FAIL cub trunk-0 (12 s, broken 66, 219 event frames, slots 12 max 12) d. the pose: 1 slots @82, 12 slots @191 bad 1, 12 slots @300 bad 1 - modes {"0":4,"crack1":6,"stub1":13,"crack3":2} worst {"step":300,"why":"bent: centreline length off its rest","bi":8,"mode":0,"v":0.097}
+  [DMGLOOK] FAIL cub trunk-2.5 (8 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 3.67 ms over 7 events (measure 3.0 ms once); stations {"whole":2,"unparted":2,"station":6}
+  [DMGDAMP] FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+  [DMGDAMP] FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+  [DMGDAMP] FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+  [DMGDAMP] FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+  [DMGTYRE] FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+  [DMGTYRE] FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+  [DMGTYRE] FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+  [DMGTYRE] FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+  [DMGTYRE] FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.7 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+  [DMGFABRIC]   FAIL  cub t25: damage OFF - the base's bits (c539d4d9a315), no tie store
+  [DMGFABRIC]   FAIL  cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (1668a7fcfbf9)
+  [DMGFABRIC]   FAIL  cub t0: damage OFF - the base's bits (eff3b02f15fd), no tie store
+  [DMGFABRIC]   FAIL  cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (0ce9e27d7201)
+  [DMGFABRIC]   FAIL  cub t0: damage ON, no covered panel parted - the base's bits (0ce9e27d7201)
+  [DMGFABRIC]   FAIL  metal t25: damage OFF - the base's bits (2f886ac95c0c), no tie store
+  [DMGFABRIC]   FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (43053cd8e878)
+  [DMGFABRIC]   FAIL  metal t0: damage OFF - the base's bits (1d40de628027), no tie store
+  [DMGFABRIC]   FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (b3f0f787956a)
+  [DMGSCAR]   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  [DMGSCAR]   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  [DMGOCCUPANT]   FAIL  page: child exit null
+  [DMGDETERMINISM]   FAIL  the census: 621 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos (node tools/_core_math_sites.js --apply)
+  [DMGDETERMINISM]   FAIL  cub/taxi/on: Chromium 158.0.8127.88 7d5fe450330affcb (0 broken, 0.0 J) - node 1c8e1d76062898fd (0)
+  [DMGDETERMINISM]   FAIL  cub/noseover/on: Chromium 158.0.8127.88 d4dedc075bb750ff (24 broken, 10802.8 J) - node f59e03e5899f9c52 (24)
+  [DMGDETERMINISM]   FAIL  cub/trunk0/on: Chromium 158.0.8127.88 3e39b04368f7bb2d (101 broken, 21591.1 J) - node 10bb2d19b89c0726 (101)
+  [DMGDETERMINISM]   FAIL  cub/trunk25/on: Chromium 158.0.8127.88 a4010da442d479c6 (55 broken, 13899.5 J) - node 388bd0697afa3914 (55)
+  [DMGDETERMINISM]   FAIL  cub/trunk0/off: Chromium 158.0.8127.88 639b159b47d858fb (0 broken, 0.0 J) - node 554e121f290d475f (0)
+  [DMGDETERMINISM]   FAIL  cub/flight/off: Chromium 158.0.8127.88 2e697ce878b64e7b (0 broken, 0.0 J) - node d4717d9c2c61304c (0)
+  [DMGDETERMINISM]   FAIL  jodel/taxi/on: Chromium 158.0.8127.88 9cc36df568ac033c (0 broken, 0.0 J) - node 3408b0291100d86c (0)
+  [DMGDETERMINISM]   FAIL  jodel/noseover/on: Chromium 158.0.8127.88 dda1aa27637ef3de (17 broken, 721.6 J) - node 6ef29b4c66287823 (17)
+  [DMGDETERMINISM]   FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 f12fc43248337498 (131 broken, 12211.1 J) - node 092ab88a84614cc2 (131)
+  [DMGDETERMINISM]   FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 d81272b18ebc8e7d (53 broken, 4732.8 J) - node 25e7ff120cd32749 (53)
+  [DMGDETERMINISM]   FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 83d76f884cf621b4 (0 broken, 0.0 J) - node e1f875a0bfbe14d0 (0)
+  [DMGDETERMINISM]   FAIL  jodel/flight/off: Chromium 158.0.8127.88 d596ee5b11ee29d7 (0 broken, 0.0 J) - node a9ae950377baac8e (0)
+  [DMGDETERMINISM]   FAIL  metal/taxi/on: Chromium 158.0.8127.88 1564ec03a8888c43 (0 broken, 0.0 J) - node 78255e03bd952b36 (0)
+  [DMGDETERMINISM]   FAIL  metal/noseover/on: Chromium 158.0.8127.88 994be51cf3b2677e (15 broken, 3563.0 J) - node 6917a4e9fef854ea (15)
+  [DMGDETERMINISM]   FAIL  metal/trunk0/on: Chromium 158.0.8127.88 cc199bbd79a61611 (115 broken, 39395.6 J) - node 395e72531307e323 (115)
+  [DMGDETERMINISM]   FAIL  metal/trunk25/on: Chromium 158.0.8127.88 035ccf16b54547d6 (39 broken, 21848.5 J) - node 13444299db6e6041 (39)
+  [DMGDETERMINISM]   FAIL  metal/trunk0/off: Chromium 158.0.8127.88 d03fe5244d340a09 (0 broken, 0.0 J) - node b965bf5746435c31 (0)
+  [DMGDETERMINISM]   FAIL  metal/flight/off: Chromium 158.0.8127.88 58e33af61f7444b0 (0 broken, 0.0 J) - node 6937997281272548 (0)
+  [DMGDETERMINISM]   FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  [FRAMECOST]   FAIL cub: the page booted, rolled out and rendered its views  (exit null:   (framecost: 120 more warm frames for both cover rings to go idle)
+  [FRAMECOST]   FAIL SELF-TEST: the injections ran
+  [FRAMECOST]   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  [FRAMECOST]   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  [FRAMECOST]   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  [FRAMECOST]   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+  [FRAMECOST]   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  [FRAMECOST]   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+  [FRAMECOST]   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  [FRAMECOST]   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  [CABINFAR] FAIL RUN cub_2026-09-20_corrected the two pages ran | on exit null  | off exit 0 
+  [CABINFAR] FAIL RUN cessna172r_2026-11-08 the two pages ran | on exit 0  | off exit null 
+  [CABINFAR] FAIL C15 one of the cards at least has door handles to find
 
 == batches
   batch 00: CLOUD,RADIALDIV,PILOTACT,TAXICLEAR,ALTIPORT,GLIDE,UNIFY,PLAN,LINEUP,SLOPE,SPAWNSEAT,SIMWORKER-START,ONEWAYLAND,TAILWHEEL,LEAVES,MONOWHEEL,HUB,NACELLE,LIGHTWING,RODROW,ULTRALIGHT,ENGINELESS,WATERTANK,FLIGHTQ,SAILPLANE,PROFILE,DESTTO,FINALCLEAR,ROUTE,VEHICLE,DRIVE-TRIP,TOW,TRAILER,STABILATOR,WINCH,DEFAULT,HONEST,WEIGHT,DRAG,BIPLANE - done
   batch 01: MASS,TREE,SKIN,UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,CTXRESTORE,GLLOSS,PHONEFX,PHONEBENCH,PHONETRIP,PHONELAND,PHONETAP,TESTFIELD,BOOT,MAPBAKE,HWCOV,WORLDRENDER,PROPS,LOADS,TOTEM,SCENERY,CARS,NAVAID,ASSETBUDGET,ANIMALS,ANIMOTION,CHARS,CABIN,SEATS,TREES,TREEHIT,TREECRASH,DMGMEMBERS,DMGCERT,DMGGEAR,GEARFALL,WILGAGEAR,SKIS,DMGCERTCOST - done
-  batch 02: DMGWIND,DMGNOSE,DMGFALL,DMGCLUSTERS,DMGINST,DMGFPS,DMGINTEGRITY,DMGSKIN,DMGSETTLE,DMGDRIVE,DMGNOSEOVER,DMGSKINGPU,DMGPAGEW,DMGWRECK,DMGWALL,DMGLOOK,DMGHEAL,DMGDAMP,DMGTYRE,DMGFABRIC,DMGCOMPOSITE,DMGSCAR,DMGGLASS,DMGOCCUPANT,DMGDETERMINISM,DMGSCUFF,GFX,BACKGUARD,PROGRAMS,CUTFOLD,COVER,COVERGROW,COVERBLOCKS,WORLDRAIL,TREEPACKJS,GRASSSIDES,GREENGRASS,LAWN,FRAMECOST,CABINFAR - running
-  batch 03: GAUGECULL,ROUNDTRIP,HOUSEWORKER,PAVEXACT,STRIPWORKER,ROADLOD,SMALLFAR,STRIPINC,PATCHWORKER,COMPSTEPS,GARAGEFIRST,STAND,ROLLANIM,ROLLSND,PWA,WINGSMITH,UPDATE,UILAYER,CARDS,PLANETHUMB,PLANELISTS,BOATLAB,REALREFS,REALBAND,CARDDRAG,FADES,CONTACT,TERRAINMATCH,SHADOWSKY,LOOKS,RWYKIT,RWYLIGHTS,LAKEBED,MEDIA,ASSETS,MATLIB,GEO,SPLAT,GROUNDLIB,KTX2 - pending
+  batch 02: DMGWIND,DMGNOSE,DMGFALL,DMGCLUSTERS,DMGINST,DMGFPS,DMGINTEGRITY,DMGSKIN,DMGSETTLE,DMGDRIVE,DMGNOSEOVER,DMGSKINGPU,DMGPAGEW,DMGWRECK,DMGWALL,DMGLOOK,DMGHEAL,DMGDAMP,DMGTYRE,DMGFABRIC,DMGCOMPOSITE,DMGSCAR,DMGGLASS,DMGOCCUPANT,DMGDETERMINISM,DMGSCUFF,GFX,BACKGUARD,PROGRAMS,CUTFOLD,COVER,COVERGROW,COVERBLOCKS,WORLDRAIL,TREEPACKJS,GRASSSIDES,GREENGRASS,LAWN,FRAMECOST,CABINFAR - done
+  batch 03: GAUGECULL,ROUNDTRIP,HOUSEWORKER,PAVEXACT,STRIPWORKER,ROADLOD,SMALLFAR,STRIPINC,PATCHWORKER,COMPSTEPS,GARAGEFIRST,STAND,ROLLANIM,ROLLSND,PWA,WINGSMITH,UPDATE,UILAYER,CARDS,PLANETHUMB,PLANELISTS,BOATLAB,REALREFS,REALBAND,CARDDRAG,FADES,CONTACT,TERRAINMATCH,SHADOWSKY,LOOKS,RWYKIT,RWYLIGHTS,LAKEBED,MEDIA,ASSETS,MATLIB,GEO,SPLAT,GROUNDLIB,KTX2 - running
   batch 04: BUILD,SKINMAT,TAILSKIN,LIVERYREACH,LIVERY,LIVERYFRAME,STICKERFIT,LIVERYSET,LIVERYTEXT,LIVERYSTICKERS,LIVERYSTROKE,LIVERY10,WEATHER,SURF,LIGHT,CABINLAMP,EDBUGS,GARAGEBUGS,GARAGEBUGS-PAGE,BETA,HISTORY,PRECISE,BUGPILL,GARAGETAPS,REFLOCK,FIT,HANDLE,PILLAR,FITMANUAL,RAYINDEX,INSTANT,DERIVED,PANELGEAR,SHEDSHADOW,ROOMMERGE,HANGARVIEW,GARAGEVIEW,HINGE,CLIP,WINGSPLIT - pending
   batch 05: CAGEFIT,FRAMES,KNIFE,INTERIORCUT,BUGBATCH,DRAFTING,QSPARITY,QSCUT,WORKBENCH,COMMITHYGIENE,QUADWIN,FIN,COWL,NACLAG,ENGMESH,JOIN,GEOPARITY,WINGROWS,TIPROW,DESIGNCHECK,PROPCLEAR,SPECFIX,JOINPARITY,CREWLOAD,CREWSEATS,CREWSYM,ENGINE,ENGID,ENGINEDIALS,STARTER,FLOATKIT,SAVE,BENCH,BENCHTIME,BENCHREPORT,CGBAND,AIDS,COOL,SIMWORKER,SHEETWORKER - pending
   batch 06: POSEBACK,APHONEST,WS087,WS109,GEAR,BRAKEDRAW,RETRACT,HOUSE,LODS,VILLAGE,BAY,BEACON,PARTS,ENGUNITS,SHOULDER,DESIGN,SPITFIX,NEWPLANE,FLEET,STARTCHOOSER,VIEW,STRUT,STRUTOPT,WIRES,PROPFIT,IDLEPROP,DRAGROWS,REF,BLUEPRINT,REFBLOCK,SITE,HONESTY,PREMISES,BLDLIGHT,PARKING,FENCES,ROCKS,WATERRAMP,PIERS,SCENERYED - pending
