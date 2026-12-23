@@ -1,0 +1,16 @@
+RUNNING a0-3b-flips: L01 of L08 started 2026-12-23T00:13:50Z
+counts: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 3 / not run yet 7 of 10
+
+== one row per gate (verdict from its own GATE line):
+  POD              | (not run yet, line 4)
+  GARAGETAPS       | SKIPPED-BROWSER (node-only worker): _garagetaps_check.js:28 boots the real garage in Chrome via tools/plane_shot.js (SwiftShader)
+  ACCEPT           | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _accept_check.js:213-216 ok(ms < 50, 'every static kind on six builds: <ms> ms a pass'), ms measured with process.hrtime
+  SKIS             | (not run yet, line 4)
+  BENCH            | (not run yet, line 4)
+  FREIGHT          | (not run yet, line 4)
+  REALBAND         | (not run yet, line 4)
+  WINGFLEX         | (not run yet, line 4)
+  TREECRASH        | (not run yet, line 5)
+  BENCHTIME        | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _benchtime_check.js:75/76 tShake <= CEIL.shake ms, tDalt <= CEIL.dalt ms (measured with the clock)
+
+== every FAIL / NO VERDICT row, word for word:

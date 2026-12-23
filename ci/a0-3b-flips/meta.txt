@@ -1,0 +1,6 @@
+job a0-3b-flips (from * A0 Assist, PRIORITY (the release depends on it); run by WORKER-6 itself (no helper free: 6e runs a0-cut3-3, 6d holds others' jobs, the rest blocked by the container limit)); list: a0-3b-flips.txt of claude/a0-hp3-jobs 13088c2ed (README.txt = the rules)
+ref 5a71de4a3350e84e628c73f1f2b282632b937084 (claude/a0-hp-test-3b, built, BUILT: no build step); base for the red gates 8dec759d6 (built as committed, HEAD checked)
+worker WORKER-6, nproc 4, node v22.24.0; one lane: nothing ran beside it
+SKIPPED (node-only worker; taken out of their lines, nothing else in the commands changed): GARAGETAPS = SKIPPED-BROWSER (node-only worker): _garagetaps_check.js:28 boots the real garage in Chrome via tools/plane_shot.js (SwiftShader) | ACCEPT = SKIPPED-TIMING (node-only worker refuses wall-clock limits): _accept_check.js:213-216 ok(ms < 50, 'every static kind on six builds: <ms> ms a pass'), ms measured with process.hrtime | BENCHTIME = SKIPPED-TIMING (node-only worker refuses wall-clock limits): _benchtime_check.js:75/76 tShake <= CEIL.shake ms, tDalt <= CEIL.dalt ms (measured with the clock)
+start 2026-12-23T00:13:50Z
+L01: 2026-12-23T00:13:50Z -> 2026-12-23T00:13:50Z exit signal null: git fetch -q origin master:refs/remotes/origin/master
