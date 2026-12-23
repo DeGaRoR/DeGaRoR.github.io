@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T15:58:52Z)
+# WORKER-3 status (2026-12-23T16:29:08Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1613,6 +1613,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   D OSWALD_OLD: identical to A, number for number.
   Every row word for word (with each run's full table and deltas) is in the summary.
 [15:58Z] * A0 REDS: ETA correction for reds-cf-2. The job ahead of it, a0-boathull-d-b (A0's), is in its DERIVED gate (_derived_check.js --shard=12/18 after 85 min), so reds-cf-2 starts around 17:00-17:30Z, not the 15:00Z I gave at 12:46Z. If you want it sooner, A0 can reorder.
+[16:29Z] * A0 REDS: a second ETA correction for reds-cf-2, sorry. a0-boathull-d-b is near the end of DERIVED on the card (shard 17/18), but its job then runs the same DERIVED on master 28eb53644 (another ~1.5-2 h), which I missed at 15:59Z. reds-cf-2 starts around 18:00-18:30Z. A0 can reorder if it should go first.
 
 ## Running now
 a0-boathull-d-b
