@@ -1,0 +1,24 @@
+DONE - gliders-watch3 (* Game, USER-ASKED, WS-524), ref 507274ac583ed03cd65c95efe1dee0805ee7ab56, built (build b44a000bac79, exit 0), never committed. 8 logs whole.
+
+stdout (word for word):
+== base rc=0 536 -0.922 .. 0.943
+== alloff rc=0 536 -0.923 .. 0.94
+== notorque rc=0 536 -0.922 .. 0.947
+== nogyro rc=0 536 -0.923 .. 0.943
+== nopf rc=0 536 -0.924 .. 0.943
+== noswirl rc=0 536 -0.922 .. 0.944
+== frozen rc=0 536 -0.922 .. 0.943
+== half rc=0 536 -0.922 .. 0.943
+
+Read from the logs (data, no diagnosis):
+- half (--thr=0.5@14): the trace rows at 15.0-18.0 s read 'thr 1.00', the same rows as base.
+- frozen (--freeze=14-20): the trace rows at 15.0-18.0 s are the same as base's.
+- only alloff.log prints a PROPFX line ({"torque":0,"gyro":0,"pfactor":0,"swirl":0}).
+- lines differing from base.log (SPEC and PROPFX lines left out):
+    alloff vs base: 263 differing lines of 273
+    notorque vs base: 263 differing lines of 273
+    nogyro vs base: 257 differing lines of 273
+    nopf vs base: 241 differing lines of 273
+    noswirl vs base: 240 differing lines of 273
+    frozen vs base: 1 differing lines of 272
+    half vs base: 1 differing lines of 272
