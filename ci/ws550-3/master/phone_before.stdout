@@ -1,0 +1,7 @@
+[0.7s] nav http://127.0.0.1:33937/flyDiy/index.html?day=afternoon&profile=phone mobile emulation 390x844 @3
+[15.9s] still ci/ws550-3/phone_before_loading.jpg
+[30.8s] garage {"profile":"phone","steps":11,"world":"none","preset":"laptop"}
+[56.4s] js {"name":"ws550-probe","err":null,"ms":20977,"drawMs":20863,"worstTask":["the cutaway, a first small draw",8148,1],"heapMB":[463,501],"pics":["hero","above","side","plan","front","cutaway"],"board":{"w":354,"h":45,"vw":390,"vh":844,"tabs":[]}}
+[59.7s] still ci/ws550-3/phone_before_portrait.jpg
+[64s] still ci/ws550-3/phone_before_landscape.jpg
+PHONE_STILL {"mode":"phone","size":[390,844],"dpr":3,"errors":[],"t":{"garage":30.5,"total":64},"wire":{"world":0,"all":28083067,"n":146},"heap":{"garage":206.5,"peak":323.9},"checks":{},"profile":"phone","htmlPhone":true,"steps":["treeBins","aircraft","garage","editor","seed","snapshot","spec","restore","compile","firstFrame","recheck"],"world":"none","simWorker":false,"preset":"laptop","soft":true,"phoneRows":1289,"stills":["ci/ws550-3/phone_before_portrait.jpg","ci/ws550-3/phone_before_landscape.jpg"]}

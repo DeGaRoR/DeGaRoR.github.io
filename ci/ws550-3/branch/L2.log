@@ -1,0 +1,162 @@
+=== BETA ===
+BETA the beta rows' pictures on disk
+  ok   BETA: every beta row has a baked thumbnail and hero on disk (media/thumbs, media/heroes, its key)  (36 rows)
+  FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+BETA the beta boot (?beta=1)
+  ok   BETA: the garage booted in beta and the probe ran
+  ok   BETA: the page is the beta (?beta=1 / flydiy.beta)
+  ok   BETA: the mode menu holds only Sandbox and Settings (story, career, garage-only, mission editor hidden)  (["sandbox","settings"])
+  ok   BETA: the plane list (Fleet, New Plane's real planes) is exactly official_planes.json's rows, in its order  (list [1,2,8,9,10,12,25,41,47,50,53,54,61,85,97,6,13,17,18,21,22,23,27,26,57,58,102,103,104,105,106,107,108,109,110,111] / file [1,2,8,9,10,12,25,41,47,50,53,54,61,85,97,6,13,17,18,21,22,23,27,26,57,58,102,103,104,105,106,107,108,109,110,111])
+  ok   BETA: the Fleet displays the authored order  (list:1,list:2,list:8,list:9,list:10,list:12,list:25,list:41,list:47,list:50,list:53,list:54,list:61,list:85,list:97,list:6,list:13,list:17,list:18,list:21,list:22,list:23,list:27,list:26,list:57,list:58,list:102,list:103,list:104,list:105,list:106,list:107,list:108,list:109,list:110,list:111)
+  ok   BETA: Risen is displayed as work in progress
+  ok   BETA: neither the plane list nor the Fleet holds a boat-lab row (plane_lists.json has the nine)  (file [114,115,116,117,118,119,120,121,122], list [], Fleet 0)
+  ok   BETA: the candidates picker is empty (no planes in progress)  (candidates 0)
+  ok   BETA: New Plane's official pool is empty and New Plane can ask the flag (its pools and authored recreations hidden)  (pool 0, isBeta true)
+  ok   BETA: a fresh profile stands the plane list's row 1 itself (its own file, through the list's door)  (opened {"n":1,"file":"builds/cub_2026-09-20_corrected.json"} / row 1 "builds/cub_2026-09-20_corrected.json")
+  ok   BETA: every beta row's thumbnail and hero resolve through PLANE_THUMB on the live paths (the lists' own keys)  (36 rows)
+  ok   BETA: the plaque's Retake picture shoots the stand as the row's picture, read first by the lists (thumb and hero)  ({"key":"design:cub","data":true,"hero":true,"changed":true,"bytes":5319,"note":"picture taken - the lists show it now"})
+BETA the normal page (no flag)
+  ok   BETA: the normal garage booted and the probe ran
+  ok   BETA: the normal page is not the beta
+  ok   BETA: the normal mode menu keeps its other rows  (["career","careerSkip","sandbox","garage","missions","settings"])
+  ok   the full list includes reproductions, originals and WIP  (["reproduction","original","story","wip","boatlab"])
+  ok   the full list starts with the same official roster and categorizes extra rows as WIP, the boat lab's nine as their own
+  ok   the boat lab is rows 114-122, all nine and no other row  ([114,115,116,117,118,119,120,121,122])
+  ok   BETA: the normal page offers the candidates and the official pool  (candidates 19, pool 3)
+  ok   BETA (normal): a fresh profile stands the plane list's row 1 itself (its own file, through the list's door)  (opened {"n":1,"file":"builds/cub_2026-09-20_corrected.json"} / row 1 "builds/cub_2026-09-20_corrected.json")
+BETA leaving it (?beta=0, the flag remembered)
+  ok   BETA: the ?beta=0 garage booted and the probe ran
+  ok   BETA: ?beta=0 is the normal game and clears the remembered flag  (beta false, flydiy.beta null)
+  ok   BETA: ...with the player lists and the candidates  (["reproduction","original","story","wip","boatlab"], candidates 19)
+GATE BETA: FAIL
+(exit code 1)
+=== PHYSPAGES ===
+cub   ok   65 checks, data 18 KB
+        load HELD tip 2.2 cm, worst 17 %
+        destroy BROKE AT 6.01 g, first bend 6.01 g, wing0R:strut > wing0L:strut > wing0L:root > wing0R:root
+        drag cruise 113 km/h, 8 parts
+        elec night 19.52 A of 20 A, battery alone 49.3 min
+        cooling measured, climb 2.0756 x, cdA 0.0112
+  c172  ok   65 checks, data 22 KB
+        load HELD — over yield tip 10.5 cm, worst 50 %
+        destroy BROKE AT 6.50 g, first bend 3.85 g, wing0R:strut > wing0L:strut > wing0R:root > wing0L:root
+        drag cruise 192 km/h, 7 parts
+        elec night 22.04 A of 60 A, battery alone 43.6 min
+        cooling measured, climb 1.9904 x, cdA 0.0173
+  twin  ok   65 checks, data 28 KB
+        load HELD tip 1.3 cm, worst 32 %
+        destroy BROKE UP, first bend 6.96 g, 
+        drag cruise 163 km/h, 7 parts
+        elec night 18.9 A of 20 A, battery alone 50.8 min
+        cooling measured, climb 1.3499 x, cdA 0.0228
+  (110 s)
+GATE PHYSPAGES: PASS
+=== GAMEPREM ===
+696 checks
+GATE GAMEPREM: PASS
+=== CANDIDATES ===
+GATE CANDIDATES - the pool: 25 planes offered, 25 read as builds; review/: 0 planes (not offered)
+  stearman_2026-10.json: loaded (chain, join errors 0), built 157 nodes, 1207 kg, wing 27.9 m2, 1 engine(s) (5.6 s)
+  tigermoth_2026-10.json: loaded (chain, join errors 0), built 151 nodes, 768 kg, wing 23.8 m2, 1 engine(s) (6.4 s)
+  camel_2026-10.json: loaded (chain, join errors 0), built 145 nodes, 729 kg, wing 22.1 m2, 1 engine(s) (8.1 s)
+  dc3_2026-10.json: loaded (chain, join errors 0), built 140 nodes, 9856 kg, wing 97.1 m2, 2 engine(s) (13.3 s)
+  NAMED stol_cub_showcase.json: join findings ["tail: the drawn elevChord 0.664 is outside the flown envelope 0.15–0.65 and flies clamped — the drawn tail is not the flown tail"]
+  stol_cub_showcase.json: loaded (chain, join errors 1), built 97 nodes, 502 kg, wing 17.8 m2, 1 engine(s) (7.4 s)
+  Twin_busher_floats_4b.json: loaded (cached, join errors 0), built 158 nodes, 821 kg, wing 14.0 m2, 1 engine(s) (0.2 s)
+  superpetrel_V4_2.json: loaded (chain, join errors 0), built 184 nodes, 605 kg, wing 14.5 m2, 1 engine(s) (11.5 s)
+  ruckus_std_2026-11-09.json: loaded (chain, join errors 0), built 93 nodes, 250 kg, wing 11.3 m2, 1 engine(s) (4.2 s)
+  ruckus_2026-11-09.json: loaded (chain, join errors 0), built 93 nodes, 309 kg, wing 11.3 m2, 1 engine(s) (4.5 s)
+  ugly_bi.json: loaded (chain, join errors 0), built 161 nodes, 671 kg, wing 20.2 m2, 1 engine(s) (7.5 s)
+  mosquito.json: loaded (chain, join errors 0), built 111 nodes, 680 kg, wing 12.2 m2, 1 engine(s) (7.0 s)
+  build_v8_pusher_2026-09-11.json: loaded (chain, join errors 0), built 93 nodes, 340 kg, wing 11.7 m2, 1 engine(s) (6.9 s)
+  flydiy-build (4).json: loaded (chain, join errors 0), built 141 nodes, 435 kg, wing 10.5 m2, 1 engine(s) (6.2 s)
+  B-ITES.json: loaded (chain, join errors 0), built 107 nodes, 573 kg, wing 12.6 m2, 1 engine(s) (7.0 s)
+  pawnee (1).json: loaded (chain, join errors 0), built 97 nodes, 423 kg, wing 15.2 m2, 1 engine(s) (7.5 s)
+  build_v7_ultralight_2026-09-05_floats.json: loaded (chain, join errors 0), built 123 nodes, 475 kg, wing 17.7 m2, 2 engine(s) (9.5 s)
+  carbon_cub_ss.json: loaded (chain, join errors 0), built 95 nodes, 562 kg, wing 16.2 m2, 1 engine(s) (19.1 s)
+  cub_chord160.json: loaded (chain, join errors 0), built 97 nodes, 476 kg, wing 16.6 m2, 1 engine(s) (8.5 s)
+  pa18_floats_chord160.json: loaded (chain, join errors 0), built 122 nodes, 746 kg, wing 16.6 m2, 1 engine(s) (7.7 s)
+  jodel_geo.json: loaded (chain, join errors 0), built 115 nodes, 463 kg, wing 12.8 m2, 1 engine(s) (7.7 s)
+  sailPlane.json: loaded (chain, join errors 0), built 91 nodes, 391 kg, wing 15.5 m2, 1 engine(s) (7.0 s)
+  pc6_drafting_2026-11-11.json: loaded (chain, join errors 0), built 124 nodes, 1692 kg, wing 30.3 m2, 1 engine(s) (8.2 s)
+  pc6_floats_2026-11-13.json: loaded (chain, join errors 0), built 152 nodes, 2101 kg, wing 30.3 m2, 1 engine(s) (16.6 s)
+  ls4_2026-11.json: loaded (chain, join errors 0), built 110 nodes, 482 kg, wing 10.6 m2, 1 engine(s) (10.5 s)
+  electric_trainer.json: loaded (chain, join errors 0), built 115 nodes, 580 kg, wing 9.6 m2, 1 engine(s) (6.9 s)
+  review/ (reported, never red):
+  selftest a listed file missing: red (ok)
+  selftest an orphan file: red (ok)
+  selftest a car file gone from vehicles.json: red (ok)
+  selftest a car listed in the pool too: red (ok)
+  selftest a vehicles row naming no file: red (ok)
+  selftest a car that is not a build: red (ok)
+  selftest a plaque: red (ok)
+  selftest not a build: red (ok)
+  selftest a path in the index: red (ok)
+  selftest the candidate opened with its plaque: red (ok)
+  selftest the candidate opened without its reference: red (ok)
+  selftest a career's row keeps the note: red (ok)
+  selftest a tooltip reads the file: red (ok)
+  selftest a map row without its picture: red (ok)
+  selftest the Fleet pool group gone: red (ok)
+  selftest the core names the pool: red (ok)
+  selftest a review plane offered: red (ok)
+  selftest a review plane with no REVIEW.md row: red (ok)
+  selftest a pool tile without its picture: red (ok)
+  selftest no export all button: red (ok)
+  FAIL fleet: the Fleet's pool tiles open the candidate
+GATE CANDIDATES: FAIL
+(exit code 1)
+=== PAGERIG ===
+ok   1 exports start, cli, parseViews, REAL_GPU, SIMT
+  ok   2a a good views file (array, or { views }) parses
+  ok   2b empty / unsafe name / no position / no yaw / a name twice: refused
+  ok   3 REAL_GPU: NVIDIA / Intel yes; SwiftShader, llvmpipe, none: no
+  ok   4a no Page.captureScreenshot (headless shows the canvas see-through)
+  ok   4b Chrome killed by its own PID tree, never by a pattern
+  ok   4c the flydiy.* localStorage wipe, once per tab
+  ok   4d the hard cap (exit 3), disarmed by close()
+  ok   4e flying = BOOT gone + mode-fly + no rollShot + no mode-ws + the sim's clock
+  ok   4f headless=new, a fresh profile folder of its own
+  ok   4k flyStep: the cover up -> wait (whatever the presses), down -> press until the tries are spent, then stop; flying -> done
+  ok   4l COVER: BOOT not 'gone' or busy() -> up, BOOT.current named; gone and idle -> down; no BOOT -> down
+  ok   4m fly() presses Go only past flyStep's 'wait' (one press site besides the live run's), the cover waited up to 6 min
+  ok   4g the grab: FLYDIY_AA.render wrapped, readPixels after it
+  ok   4h the page-side code (the grab hook, WHY, the flying test) parses
+  ok   7a the anchor is the sim CG, the camera target agreeing
+  ok   7b a camera target far from the CG (stale after fly / place): noted, the CG wins
+  ok   7c a CG at the origin or none: the camera target, said so
+  ok   7d an aim at the world origin (the craft() Group trap) or nothing readable: a MISS, never an eye
+  ok   7e in frame: ahead yes (NDC 0.05, 0.025), behind the eye no, off to the side no, no camera no
+  ok   7f the anchor reads sim.cgPos() + camGet(); nothing aims at FLIGHT_PROBE.craft()
+  ok   7g a near view and eyeNear read the CG now; a near view grabs with the craft check on
+  ok   7h before a plane-relative grab the CG is projected; two misses stop the run
+  ok   7i skipToLineUp clicks the game's own #bSkip (CLI --skip)
+  ok   7j _serve.js by absolute path from the repo served (a copy of page_rig.js elsewhere still serves)
+  ok   7k fly() anchors on the CG and records whether the chase camera has it in frame
+  ok   7l the frame-rate probe parses; the settle floor is 20 frames a second
+  ok   7m place() and every CLI view wait for the frame rate to come back before the grab
+  ok   7n a BLANK grab settles and grabs once more (capped wait), the second frame returned as it is
+  ok   7o the launch dialog: water / trailer clicked when open, nothing when closed or absent (a land build), a missing button named
+  ok   7p fly() answers it after each Go (default 'On the water', fly({ launch: 'trailer' }) / CLI --launch trailer)
+  ok   7q the holds named (fleet screen, new plane; none when absent or throwing); ONE Escape on the page; the AA rate probe parses
+  ok   7r fly() closes an open screen (Escape), wants AA renders > 0 a second, else throws naming the hold; WHY reports uiHolds
+  ok   5 the CLI without arguments: usage, exit 2
+  ok   8a a loss is read while it lasts AND after the restore; another canvas is not the game's
+  ok   8b listened for from before the page loads
+  ok   8c a grab checks before the frame and after its read-back, before the picture is handed over
+  ok   8e a caller that ends with exit(0) after a loss leaves 4; its own failure code stands
+  ok   8d a clean run passes; a loss throws, and keeps throwing after a page reload; allowLoss (a probe that loses it on purpose) only reports
+  ok   4i the grab hook on a fake page: rows flipped upright, alpha opaque, top/bottom means, not blank {"w":4,"h":10,"frame":7,"mean":122,"sd":72.77,"bgShare":0,"blank":false,"topMean":240,"botMean":10,"eye":[1,2,3],"fov":50}
+  ok   4j a frame never drawn: a MISS after 5 s, not a hang
+  (the page half runs by hand in a GPU slot: --gpu)
+GATE PAGERIG: PASS
+
+──────── summary ────────
+BETA      FAIL   364.9 s
+PHYSPAGES PASS   109.9 s
+GAMEPREM  PASS    16.2 s
+CANDIDATES FAIL   205.2 s
+PAGERIG   PASS     5.1 s
+total            701.3 s
+
+BATTERY: FAIL — never deliver red.

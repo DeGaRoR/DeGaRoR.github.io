@@ -1,0 +1,47 @@
+{
+ "mode": "phone",
+ "size": [
+  390,
+  844
+ ],
+ "dpr": 3,
+ "errors": [],
+ "t": {
+  "garage": 22.2,
+  "total": 52
+ },
+ "wire": {
+  "world": 0,
+  "all": 28093463,
+  "n": 146
+ },
+ "heap": {
+  "garage": 233.4,
+  "peak": 297.3
+ },
+ "checks": {},
+ "profile": "phone",
+ "htmlPhone": true,
+ "steps": [
+  "treeBins",
+  "aircraft",
+  "garage",
+  "editor",
+  "seed",
+  "snapshot",
+  "spec",
+  "restore",
+  "compile",
+  "firstFrame",
+  "recheck"
+ ],
+ "world": "none",
+ "simWorker": false,
+ "preset": "laptop",
+ "soft": true,
+ "phoneRows": 1289,
+ "stills": [
+  "ci/ws550-3/phone_fiche_p2_portrait.jpg",
+  "ci/ws550-3/phone_fiche_p2_landscape.jpg"
+ ]
+}

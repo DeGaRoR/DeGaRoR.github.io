@@ -1,0 +1,47 @@
+{
+ "mode": "desktop",
+ "size": [
+  1600,
+  900
+ ],
+ "dpr": 1,
+ "errors": [],
+ "t": {
+  "garage": 107.5,
+  "total": 178.3
+ },
+ "wire": {
+  "world": 154832337,
+  "all": 183697781,
+  "n": 1406
+ },
+ "heap": {
+  "garage": 276.4,
+  "peak": 370.6
+ },
+ "checks": {},
+ "profile": "desktop",
+ "htmlPhone": false,
+ "steps": [
+  "treeBins",
+  "aircraft",
+  "garage",
+  "editor",
+  "seed",
+  "snapshot",
+  "bake",
+  "spec",
+  "restore",
+  "compile",
+  "firstFrame",
+  "recheck"
+ ],
+ "world": "jolene",
+ "simWorker": true,
+ "preset": "potato",
+ "soft": true,
+ "phoneRows": null,
+ "stills": [
+  "ci/ws550-3/desktop_before_desktop.jpg"
+ ]
+}

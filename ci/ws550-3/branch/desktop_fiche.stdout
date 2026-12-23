@@ -1,0 +1,5 @@
+[0.5s] nav http://127.0.0.1:41117/flyDiy/index.html?day=afternoon desktop
+[80.7s] garage {"profile":"desktop","steps":12,"world":"jolene","preset":"potato"}
+[130.6s] js {"name":"ws550-probe","err":null,"ms":38779,"drawMs":38748,"worstTask":["the cutaway, a first small draw",15459,1],"heapMB":[1763,1851],"pics":["hero","above","side","plan","front","cutaway"],"board":{"w":1600,"h":900,"vw":1600,"vh":900,"tabs":[]}}
+[139.4s] still ci/ws550-3/desktop_fiche_desktop.jpg
+PHONE_STILL {"mode":"desktop","size":[1600,900],"dpr":1,"errors":[],"t":{"garage":78.4,"total":139.4},"wire":{"world":154829883,"all":183705678,"n":1405},"heap":{"garage":196.9,"peak":425.1},"checks":{},"profile":"desktop","htmlPhone":false,"steps":["treeBins","aircraft","garage","editor","seed","snapshot","bake","spec","restore","compile","firstFrame","recheck"],"world":"jolene","simWorker":true,"preset":"potato","soft":true,"phoneRows":null,"stills":["ci/ws550-3/desktop_fiche_desktop.jpg"]}

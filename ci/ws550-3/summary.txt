@@ -1,0 +1,69 @@
+PARTIAL ws550-3 (* Planes fleet fixes; WS-550): branch claude/planes-ws550-3 8973bf8e4 (built in the tree only, never committed) vs master 8dec759d6 (its committed build), --jobs=1 (master side of the branch reds still to come)
+PHONETAP left out (needs a real GPU). BUILT not run (not in the list); it would fail as "working tree" here, as expected.
+fleet --selftest: fleet --selftest exit 0
+
+gate             | branch                 | master
+PLANEFICHE       | FAIL                   | (to run)
+FLEET            | PASS                   | -
+CARDDRAG         | PASS                   | -
+MEDIA            | PASS                   | -
+NAMES            | PASS                   | -
+NEWPLANE         | PASS                   | -
+PLANELISTS       | FAIL                   | (to run)
+CANDIDATES       | FAIL                   | (to run)
+BETA             | FAIL                   | (to run)
+GAMEPREM         | PASS                   | -
+PAGERIG          | PASS                   | -
+PHYSPAGES        | PASS                   | -
+UISMOKE          | PASS                   | -
+UISMOKE-PHONE    | PASS                   | -
+GARAGEBUGS       | PASS                   | -
+GARAGEBUGS-PAGE  | PASS                   | -
+COMMITHYGIENE    | PASS                   | -
+
+RED ROWS, word for word:
+  PLANEFICHE (branch):
+    FAIL WS-550 its certificate not holding on the stand: nothing drawn, the board says why ("Drawing the fiche of Pipit …")
+  PLANELISTS (branch):
+    FAIL fleet: a list tile opens through the garage (openListed), behind the spinner
+  CANDIDATES (branch):
+    FAIL fleet: the Fleet's pool tiles open the candidate
+  BETA (branch):
+    FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+
+STILLS (phone_still.js; every js and PHONE_STILL line word for word):
+== branch desktop_fiche
+  [130.6s] js {"name":"ws550-probe","err":null,"ms":38779,"drawMs":38748,"worstTask":["the cutaway, a first small draw",15459,1],"heapMB":[1763,1851],"pics":["hero","above","side","plan","front","cutaway"],"board":{"w":1600,"h":900,"vw":1600,"vh":900,"tabs":[]}}
+  PHONE_STILL {"mode":"desktop","size":[1600,900],"dpr":1,"errors":[],"t":{"garage":78.4,"total":139.4},"wire":{"world":154829883,"all":183705678,"n":1405},"heap":{"garage":196.9,"peak":425.1},"checks":{},"profile":"desktop","htmlPhone":false,"steps":["treeBins","aircraft","garage","editor","seed","snapshot","bake","spec","restore","compile","firstFrame","recheck"],"world":"jolene","simWorker":true,"preset":"potato","soft":true,"phoneRows":null,"stills":["ci/ws550-3/desktop_fiche_desktop.jpg"]}
+== branch phone_fiche
+  [47.2s] js {"name":"ws550-probe","err":null,"ms":17165,"drawMs":17135,"worstTask":["the cutaway, a first small draw",6685,1],"heapMB":[519,478],"pics":["hero","above","side","plan","front","cutaway"],"board":{"w":390,"h":844,"vw":390,"vh":844,"tabs":["Main","Cutaway"]}}
+  PHONE_STILL {"mode":"phone","size":[390,844],"dpr":3,"errors":[],"t":{"garage":24.6,"total":54},"wire":{"world":0,"all":28093463,"n":146},"heap":{"garage":208.1,"peak":324.3},"checks":{},"profile":"phone","htmlPhone":true,"steps":["treeBins","aircraft","garage","editor","seed","snapshot","spec","restore","compile","firstFrame","recheck"],"world":"none","simWorker":false,"preset":"laptop","soft":true,"phoneRows":1289,"stills":["ci/ws550-3/phone_fiche_portrait.jpg","ci/ws550-3/phone_fiche_landscape.jpg"]}
+== branch phone_fiche_p2
+  [46.5s] js {"name":"ws550-probe","err":null,"ms":17191,"drawMs":17150,"worstTask":["the cutaway, a first small draw",6882,1],"heapMB":[493,481],"pics":["hero","above","side","plan","front","cutaway"],"board":{"w":390,"h":844,"vw":390,"vh":844,"tabs":["Main","Cutaway"]}}
+  PHONE_STILL {"mode":"phone","size":[390,844],"dpr":3,"errors":[],"t":{"garage":22.2,"total":52},"wire":{"world":0,"all":28093463,"n":146},"heap":{"garage":233.4,"peak":297.3},"checks":{},"profile":"phone","htmlPhone":true,"steps":["treeBins","aircraft","garage","editor","seed","snapshot","spec","restore","compile","firstFrame","recheck"],"world":"none","simWorker":false,"preset":"laptop","soft":true,"phoneRows":1289,"stills":["ci/ws550-3/phone_fiche_p2_portrait.jpg","ci/ws550-3/phone_fiche_p2_landscape.jpg"]}
+== master desktop_before
+  [167.5s] js {"name":"ws550-probe","err":null,"ms":43838,"drawMs":43810,"worstTask":["the cutaway, a first small draw",17267,1],"heapMB":[1858,1861],"pics":["hero","above","side","plan","front","cutaway"],"board":{"w":760,"h":45,"vw":1600,"vh":900,"tabs":[]}}
+  PHONE_STILL {"mode":"desktop","size":[1600,900],"dpr":1,"errors":[],"t":{"garage":107.5,"total":178.3},"wire":{"world":154832337,"all":183697781,"n":1406},"heap":{"garage":276.4,"peak":370.6},"checks":{},"profile":"desktop","htmlPhone":false,"steps":["treeBins","aircraft","garage","editor","seed","snapshot","bake","spec","restore","compile","firstFrame","recheck"],"world":"jolene","simWorker":true,"preset":"potato","soft":true,"phoneRows":null,"stills":["ci/ws550-3/desktop_before_desktop.jpg"]}
+== master phone_before
+  [56.4s] js {"name":"ws550-probe","err":null,"ms":20977,"drawMs":20863,"worstTask":["the cutaway, a first small draw",8148,1],"heapMB":[463,501],"pics":["hero","above","side","plan","front","cutaway"],"board":{"w":354,"h":45,"vw":390,"vh":844,"tabs":[]}}
+  PHONE_STILL {"mode":"phone","size":[390,844],"dpr":3,"errors":[],"t":{"garage":30.5,"total":64},"wire":{"world":0,"all":28083067,"n":146},"heap":{"garage":206.5,"peak":323.9},"checks":{},"profile":"phone","htmlPhone":true,"steps":["treeBins","aircraft","garage","editor","seed","snapshot","spec","restore","compile","firstFrame","recheck"],"world":"none","simWorker":false,"preset":"laptop","soft":true,"phoneRows":1289,"stills":["ci/ws550-3/phone_before_portrait.jpg","ci/ws550-3/phone_before_landscape.jpg"]}
+
+NOTE: the phone board has 2 tabs (["Main","Cutaway"]), so the p2 probe (tab index 2) found no third button: phone_fiche_p2 shows the same Main tab.
+
+still files:
+  branch/stills/desktop_fiche.json
+  branch/stills/desktop_fiche_desktop.jpg
+  branch/stills/phone_fiche.json
+  branch/stills/phone_fiche_landscape.jpg
+  branch/stills/phone_fiche_loading.jpg
+  branch/stills/phone_fiche_p2.json
+  branch/stills/phone_fiche_p2_landscape.jpg
+  branch/stills/phone_fiche_p2_loading.jpg
+  branch/stills/phone_fiche_p2_portrait.jpg
+  branch/stills/phone_fiche_portrait.jpg
+  master/stills/desktop_before.json
+  master/stills/desktop_before_desktop.jpg
+  master/stills/phone_before.json
+  master/stills/phone_before_landscape.jpg
+  master/stills/phone_before_loading.jpg
+  master/stills/phone_before_portrait.jpg

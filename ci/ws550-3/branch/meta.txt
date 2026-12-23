@@ -1,0 +1,9 @@
+b1: HEAD 8973bf8e435e87e0ff635dbdc16fb6996cd37a29, checked
+build exit 0 (in the tree only; not committed or pushed)
+fleet --selftest exit 0
+L1 (PLANEFICHE,FLEET,CARDDRAG,MEDIA,NAMES,NEWPLANE,PLANELISTS,COMMITHYGIENE): exit 1, wall 149 s (124 = cut at 3000 s)
+L2 (CANDIDATES,BETA,GAMEPREM,PAGERIG,PHYSPAGES): exit 1, wall 702 s (124 = cut at 3000 s)
+L3 (UISMOKE,UISMOKE-PHONE,GARAGEBUGS,GARAGEBUGS-PAGE): exit 0, wall 577 s (124 = cut at 3000 s)
+still phone_fiche: exit 0, wall 54 s (phone_still.js --out ci/ws550-3/phone_fiche --js <the job's probe script>)
+still phone_fiche_p2: exit 0, wall 53 s (phone_still.js --out ci/ws550-3/phone_fiche_p2 --js <the job's probe script>)
+still desktop_fiche: exit 0, wall 139 s (phone_still.js --desktop --size 1600x900 --out ci/ws550-3/desktop_fiche --js <the job's probe script>)
