@@ -330,8 +330,8 @@ console.log('\n3. THE LAWS');
         M.everyN = 3; M.everyC = 0; M.last = { x: 0, y: 2, z: 0, wy: 0, margin: 0.4 }; const jump = W.mirrorEveryKeep({ x: M.jumpM + 1, y: 2, z: 0 }, flat, 0), turn = W.mirrorEveryKeep({ x: 0, y: 2, z: 0 }, () => 1, 0);
         for (const k in sv) M[k] = sv[k];
         const iK = mp4.indexOf('if (live && mirrorEveryKeep(pos, turnOf, waterY)) {'), iP = mp4.indexOf('if (part && halves && part.n === calls0 - 1)');
-        verdict(M.everyN === 1 && parked1 === 30 && parked2 === 15 && parked3 === 10 && kept3 === 20 && rolling3 === 10 && jump === false && turn === false && iK > 0 && iP > iK && /if \(part\) \{ part\.n = calls0; MIR\.part = part; \}/.test(mp4),
-          `mirror every N: 30 frames parked capture ${parked1} / ${parked2} / ${parked3} times at N = 1 / 2 / 3 (${kept3} kept), ${rolling3} rolling at N = 3; a jump or a turn captures at once; the count comes BEFORE the split capture's parts, which wait (Perf Lead's parked finding, 23 Dec); N = 1 by default`); }
+        verdict(M.everyN === 3 && parked1 === 30 && parked2 === 15 && parked3 === 10 && kept3 === 20 && rolling3 === 10 && jump === false && turn === false && iK > 0 && iP > iK && /if \(part\) \{ part\.n = calls0; MIR\.part = part; \}/.test(mp4),
+          `mirror every N: 30 frames parked capture ${parked1} / ${parked2} / ${parked3} times at N = 1 / 2 / 3 (${kept3} kept), ${rolling3} rolling at N = 3; a jump or a turn captures at once; the count comes BEFORE the split capture's parts, which wait (Perf Lead's parked finding, 23 Dec); N = 3 by default (USER 23 Dec: "Let's try N3 in game"; ?mirrorevery=1 = before)`); }
       // LAKE-REACH (the user, 20 Dec: "105 m ok for now. Have an option in the UI"): the menu's row moves the lake's inland fade alone, live
       { const M = W.mirror, l0 = M.lakeIn, r0 = M.ringIn; W.set({ lakeReach: 'far' }); const far = M.lakeIn; W.set({ lakeReach: 'near' }); const near = M.lakeIn;
         W.set({ mirror: M.mode }); const kept = M.lakeIn; M.lakeInQ = true; W.set({ lakeReach: 'far' }); const named = M.lakeIn; M.lakeInQ = false;
