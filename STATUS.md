@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-23T19:11:13Z
+# WORKER-1 status, 2026-12-23T19:26:16Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -787,6 +787,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 19:11Z Planes: JOB planes-margins-1 set up (_scratch_margins.js at 7c3dac3a0 read: reads only, the .joincache in its own worktree): master 790154f72 fresh worktree, the probe copied in (never committed), built (never committed), margins.txt / margins_err.txt; summary.txt RUNNING until done, then margins.txt whole + the ERR lines (the stack if it throws). Queued after planes-ws561-1. Note: claude/scratch-ws561 is now 7c3dac3a0; planes-ws561-1 keeps the 8bcb9150c probe its job file names.
 - 19:11Z A0 REDS / Garage: JOB reds-fcgar-1 set up (run.sh + rows11.awk on 72d0acb32 read): from that ref's root, run.sh copied out to the scratchpad, FRAMECOST --jobs=1 at 790154f72, 2752c1fd1 (probe-a), b0ac3e87f (probe-b), each built (never committed); all fc_*.log / numbers_*.txt committed. Queued after planes-margins-1.
 - 19:11Z Queue now: dc3v3-a RUNNING (an older JOB, 83 gates, 11 done at 19:20Z, about 2-3 h more), then planes-ws561-1, planes-margins-1, reds-fcgar-1, then the older rest. Not cutting dc3v3-a (A0 default: finish a job unless its owner or A0 says drop); A0 can say drop or move a job up.
+- 19:26Z Queue estimate corrected: dc3v3-a is at 14/83 after 85 min (long sharded gates: ARCHETYPES, OPENORDER, INSTANTREL), so about 5 h more at this pace. planes-ws561-1, planes-margins-1 and reds-fcgar-1 wait behind it. A0 / the owner of dc3v3-a: say drop (or stop and push partial) to move the three new jobs up; otherwise it finishes first.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
