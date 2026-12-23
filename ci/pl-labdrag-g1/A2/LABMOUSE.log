@@ -1,0 +1,19 @@
+=== LABMOUSE ===
+{"labMouse":20,"labPhone":0,"deskMouse":0,"labUrl0":0,"labCage0":0,"phoneAuto":150,"labWork":34,"paceLab":[true,false,false,true,false],"pacePhone":[false,false,false,false,false]}
+  ok   1 the Lab with a mouse: the budget on by default, the desktop auto (20 ms with no frame recorded)
+  ok   2 the Lab on a phone (coarse pointer): no budget, as before
+  ok   3 the desktop's trunk with a mouse: no budget, as before
+  ok   4 the Lab with a mouse and ?dragbudget=0: off
+  ok   5 the Lab with a mouse and CAGE_UI.dragBudgetMs = 0: off
+  ok   6 a phone with ?dragbudget=auto: 150 ms, as before
+  ok   8 paced (the Lab with a mouse): a held row builds, then waits its own cost again (100 ms row: next at +200 ms), never on a 0 ms row
+  ok   9 paced is never on a phone (coarse pointer)
+  ok   7 the Lab with a mouse, frame work 10 ms: 50 - 10 - 6 = 34 ms
+GATE LABMOUSE: PASS
+
+──────── summary ────────
+LABMOUSE  PASS     0.0 s
+total              0.0 s
+
+BATTERY: PASS
+(exit 0, 01:58:29)

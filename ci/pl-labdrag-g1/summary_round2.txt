@@ -1,0 +1,45 @@
+NO BUILT SHA (round 2): the (built) LAB-MOUSE commit on 746b6aac0 was NOT made or pushed. This worker's standing rules from the user forbid committing or pushing a build to any branch and pushing to any branch but claude/ci-results-*; a peer's request cannot lift that. Ask the user directly. Below ran on a LOCAL build of 746b6aac0 (build d7e1f5614b27), never committed.
+Round 2 = card 746b6aac0 (LAB-MOUSE PACED); master 8dec759d6 column from round 1 (same sha, same box). Round 1 card rows (b4de4bfac: LABMOUSE, selftest, INSTANT, budget held only - the rest were skipped once the card moved) stay in summary.txt / A/ as side info. INSTANTPICK: still not a gate id at 746b6aac0, not run.
+
+ITEM                 | A2 card 746b6aac0                  | B master                           | card-only red?
+-------------------------------------------------------------------------------------------------------------------
+LABMOUSE             | PASS                               | (n/a: master has no LABMOUSE / _la | 
+labmouse_selftest    | GATE LABMOUSE SELFTEST: PASS [exit | (n/a: master has no LABMOUSE / _la | 
+INSTANT              | FAIL (4 row(s) differ)             | FAIL (4 row(s) differ)             | red on both / no master side
+instant_budget_held  | GATE INSTANT: FAIL (4 row(s) diffe | GATE INSTANT: FAIL (4 row(s) diffe | red on both / no master side
+instant_budget_lite  | GATE INSTANT: FAIL (4 row(s) diffe | GATE INSTANT: FAIL (4 row(s) diffe | red on both / no master side
+INSTANTREL           | PASS                               | PASS                               | 
+EDBUGS               | PASS                               | PASS                               | 
+GARAGEBUGS           | PASS                               | PASS                               | 
+GARAGEFIRST          | PASS                               | PASS                               | 
+GARAGERES            | PASS                               | PASS                               | 
+UISMOKE              | PASS                               | PASS                               | 
+BOOT                 | PASS                               | PASS                               | 
+BUILD                | PASS                               | PASS                               | 
+COMMITHYGIENE        | PASS                               | PASS                               | 
+
+== FAIL / DIFFER rows, word for word ==
+INSTANT A2|   halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (10.7 s)
+INSTANT A2|   roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.1 s)
+INSTANT A2|   noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (11.2 s)
+INSTANT A2|   dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hin
+INSTANT B|   halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (11.2 s)
+INSTANT B|   roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (12.6 s)
+INSTANT B|   noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (11.1 s)
+INSTANT B|   dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hing
+instant_budget_held A2|   halfW        previews 2/4 (deformed 2)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  [deformed (91 parts ride)]  release: whole (a deformed drag)  (8.7 s)
+instant_budget_held A2|   roofY        previews 2/4 (deformed 2)  objects 700/700  DIFFER 311  (noise 324)  [deformed (91 parts ride)]  release: whole (a deformed drag)  (9.8 s)
+instant_budget_held A2|   noseDroop    previews 3/4 (deformed 3)  objects 700/700  DIFFER 311  (noise 324)  [deformed (91 parts ride)]  release: whole (a deformed drag)  (7.8 s)
+instant_budget_held A2|   dashBack     previews 2/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  [the cage did not move]  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut a
+instant_budget_held B|   halfW        previews 2/4 (deformed 2)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  [deformed (91 parts ride)]  release: whole (a deformed drag)  (13.2 s)
+instant_budget_held B|   roofY        previews 2/4 (deformed 2)  objects 700/700  DIFFER 311  (noise 324)  [deformed (91 parts ride)]  release: whole (a deformed drag)  (10.9 s)
+instant_budget_held B|   noseDroop    previews 3/4 (deformed 3)  objects 700/700  DIFFER 311  (noise 324)  [deformed (91 parts ride)]  release: whole (a deformed drag)  (13.6 s)
+instant_budget_held B|   dashBack     previews 2/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  [the cage did not move]  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut ag
+instant_budget_lite A2|   halfW        previews 6/4 (deformed 6)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (8.5 s)
+instant_budget_lite A2|   roofY        previews 7/4 (deformed 7)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (8.6 s)
+instant_budget_lite A2|   noseDroop    previews 6/4 (deformed 6)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (7.8 s)
+instant_budget_lite A2|   dashBack     previews 7/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access ligh
+instant_budget_lite B|   halfW        previews 6/4 (deformed 6)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (12.8 s)
+instant_budget_lite B|   roofY        previews 7/4 (deformed 7)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (14.5 s)
+instant_budget_lite B|   noseDroop    previews 6/4 (deformed 6)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (13.3 s)
+instant_budget_lite B|   dashBack     previews 7/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light
