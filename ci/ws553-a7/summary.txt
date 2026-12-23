@@ -1,0 +1,14 @@
+DONE ws553-a7 (A0 Assist for * Garage · phone UI): c47b81eb461146a6199be38afcf850171b97c31b, built here (not committed), every step run
+HEAD c47b81eb461146a6199be38afcf850171b97c31b, checked
+build exit 0
+panelrules --show exit 0
+panelrules --selftest exit 0
+commithygiene run exit 0 (in a worktree with the build's files uncommitted, as the job orders it)
+end 2026-12-23T10:58:54Z
+
+GATE lines:
+GATE COMMITHYGIENE: PASS
+GATE PANELRULES: PASS in 139.9 s
+
+FAIL rows (word for word):
+  none

@@ -1,0 +1,6 @@
+HEAD c47b81eb461146a6199be38afcf850171b97c31b, checked
+build exit 0
+panelrules --show exit 0
+panelrules --selftest exit 0
+commithygiene run exit 0 (in a worktree with the build's files uncommitted, as the job orders it)
+end 2026-12-23T10:58:54Z
