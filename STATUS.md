@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T02:10:14Z (UTC)
+- updated: 2026-12-23T02:18:07Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: a0-rt-reds-1 (A0 Assist, LANDING) HERE; next: nine64-c TOUR rerun (stopped at 00:54Z for a0-hp3b-bw3), then gliders-p1 if 7b has no container; helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, gliders-p1 sent to 7b
-- last progress: 02:10Z a0-rt-reds-1: 8/12 lines; 
+- running job: a0-rt-reds-1 (A0 Assist, LANDING) HERE; next: nine64-c TOUR rerun (stopped at 00:54Z for a0-hp3b-bw3); helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, gliders-p1 on 7b
+- last progress: 02:18Z a0-rt-reds-1: 9/12 lines; 0/3 jobs done · running FRAMECOST 360 s
 - queue: empty
 
 ## With helpers / alongside
@@ -14,8 +14,8 @@
 - a0-cut4-4 (A0 Assist, LANDING, cut 4, 4320f7a86 built; same list as a0-cut3-4): STARTED ~20:28Z on WORKER-7e (moved there 17:33Z; container refused until then) (cloud session_01RorUqGsUUAt4ahv7C4wt9Y, free after reds-full8d-6; WORKER-7b never woke, dropped there); out claude/ci-results-a0-cut4-4
 - ws522-a (* Garage): CANCELLED 19:56Z by the requester (moved to WORKER-4 as ws522-ab); WORKER-7b told to drop it (it never got a container, so it never started)
 - NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
-- gliders-p1 (* Pilot, sides p dbaec3276 / m 007ca32a1, built each, six glider_probe runs per side): sent to WORKER-7b 01:11Z; HERE after a0-hp3b-bw3 and the nine64-c TOUR rerun (FIFO) if 7b has no container; out claude/ci-results-gliders-p1
-- a0-rt-reds-1 (A0 Assist, LANDING, a97a80985 unbuilt, list 1ddd6a597): HERE, started 01:37Z; then the nine64-c TOUR rerun, then gliders-p1 if 7b has none; out claude/ci-results-a0-rt-reds-1
+- gliders-p1 (* Pilot, sides p dbaec3276 / m 007ca32a1, built each, six glider_probe runs per side): STARTED ~02:1xZ on WORKER-7b (sent 01:11Z); out claude/ci-results-gliders-p1
+- a0-rt-reds-1 (A0 Assist, LANDING, a97a80985 unbuilt, list 1ddd6a597): HERE, started 01:37Z; then the nine64-c TOUR rerun; out claude/ci-results-a0-rt-reds-1
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
