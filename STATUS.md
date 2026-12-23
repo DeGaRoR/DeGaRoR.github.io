@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-23T10:52:58Z
+2026-12-23T10:53:08Z
 RUNNING: reds-r47-c since 09:03Z (master 30bc6dbc9: 19 red names incl. DERIVED x18, OPENORDER x4, INSTANT, ROUNDTRIP; --jobs=2)
-QUEUE PLACES: 1 certattach gates (master ~10:30Z), then tailgust / 2 ninefl-8 / 3 ws547-5 (Livery, not urgent) / 4 deform-w4-compk's master DERIVED (18 shards; car4-h done) / 5 heatnet-h1d-1 (* Engines · heat; b461c3ade FULL battery + master 30bc6dbc9 reds)
+QUEUE PLACES: 1 certattach gates, then tailgust / 2 deform-ls4repin (* Deform, short), then ninefl-9 (* Pilot; 9ca9ef5df, APSMOOTH alone long) / 3 ws547-5 (Livery, not urgent) / 4 deform-w4-compk's master DERIVED (18 shards) / 5 heatnet-h1d-1 (* Engines · heat; FULL battery, 27/511 at 10:30Z)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
