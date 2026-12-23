@@ -20,3 +20,6 @@ bs2 STOPPED 2026-12-23T15:26:35Z on the change from * Pilot (bs1 answered it) - 
 change from * Pilot via WORKER-7 (~15:25Z): stop bs2, run instead (same way, fresh worktree, HEAD check, build, WS109):
   bsA = 8ac2733858c68aaa0e865b5fdb577640c5e24783 (26ee03a39 + pilotreds-1 up to b0569fd78)
   bsB = 5acdf3ade1c1d60e1a8984c333bd6a797ed7b104 (+ up to b180fa2d6)
+bsA 8ac2733858c68aaa0e865b5fdb577640c5e24783: HEAD checked (2026-12-23T15:27:55Z)
+bsA build rc=0 build d3720b18985b (2026-12-23T15:27:57Z)
+bsA WS109 run_gates rc=0 end 2026-12-23T15:41:36Z
