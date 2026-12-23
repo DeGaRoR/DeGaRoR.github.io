@@ -1,0 +1,11 @@
+RUNNING pilot-push2 (running)
+renamed from gliders-push2 at Pilot's word: nothing was ever pushed to claude/ci-results-gliders-push2.
+NOTE: the four commands as written (… to=w23 …) all ended rc=1 in ~6 s: 'Error: no aerodrome to=w23 in the jolene world' - this glider_probe.js takes its third bare word as the aerodrome id (tools/glider_probe.js:10, toId0), though its usage line says [to=w23]. Those logs are kept whole in as_written_to_eq/. The four runs were then made with w23 as a bare word (the form of gliders-ab1..ab4), everything else as written.
+
+== archae_push_w23: node tools/glider_probe.js archae push w23 --T=1200 rc=1
+
+== archae_winch_w23: node tools/glider_probe.js archae winch w23 --T=900 rc=1
+
+== ls4_winch_w23: node tools/glider_probe.js ls4 winch w23 --T=900 rc=1
+
+== ls4_cartow_w23: node tools/glider_probe.js ls4 cartow w23 --T=900 rc=1

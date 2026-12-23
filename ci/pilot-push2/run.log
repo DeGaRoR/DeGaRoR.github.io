@@ -1,0 +1,19 @@
+HEAD checked dbadf79fa1c82660ac36a0c7a22825d81fbce770
+##### build 2026-12-23T13:03:09Z
+##### build exit 0 2026-12-23T13:03:11Z hash a01eb81fd4e9
+##### run archae_push_w23 start 2026-12-23T13:03:11Z: node tools/glider_probe.js archae push to=w23 --T=1200
+##### run archae_winch_w23 start 2026-12-23T13:03:11Z: node tools/glider_probe.js archae winch to=w23 --T=900
+##### run ls4_winch_w23 start 2026-12-23T13:03:11Z: node tools/glider_probe.js ls4 winch to=w23 --T=900
+##### run ls4_cartow_w23 start 2026-12-23T13:03:11Z: node tools/glider_probe.js ls4 cartow to=w23 --T=900
+##### run archae_push_w23 rc=1 2026-12-23T13:03:17Z
+##### run ls4_winch_w23 rc=1 2026-12-23T13:03:17Z
+##### run archae_winch_w23 rc=1 2026-12-23T13:03:17Z
+##### run ls4_cartow_w23 rc=1 2026-12-23T13:03:17Z
+##### (first pass, as written) END 2026-12-23T13:03:17Z
+##### first pass: all 4 rc=1 'Error: no aerodrome to=w23 in the jolene world' (logs in as_written_to_eq/)
+HEAD checked dbadf79fa1c82660ac36a0c7a22825d81fbce770
+##### RERUN with w23 positional (to=w23 is read as the aerodrome id by this glider_probe.js: no aerodrome to=w23) 2026-12-23T13:04:48Z
+##### run ls4_winch_w23 start 2026-12-23T13:04:48Z: node tools/glider_probe.js ls4 winch w23 --T=900
+##### run archae_winch_w23 start 2026-12-23T13:04:48Z: node tools/glider_probe.js archae winch w23 --T=900
+##### run ls4_cartow_w23 start 2026-12-23T13:04:48Z: node tools/glider_probe.js ls4 cartow w23 --T=900
+##### run archae_push_w23 start 2026-12-23T13:04:48Z: node tools/glider_probe.js archae push w23 --T=1200
