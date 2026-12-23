@@ -1,0 +1,8 @@
+floatcg-race-4  HEAD cf3f7168a2f7402d550b1f01684a123fc8fe50d2
+
+step 2: three page captures (twinFloats, --jobs 1); node x 1.21968 / y -0.45508
+capture | spec.gear.floats x / y | early.floats x / y | early.settled | early.why | wall | |early-node| x / y mm
+page_1 | 1.2196775896127239 / -0.45508131381185446 | 1.2196775896127239 / -0.45508131381185446 | 1 | the build kept its CG | 132 s | 0.002 / 0.001
+page_2 | 1.2196775896127239 / -0.45508131381185446 | 1.2196775896127239 / -0.45508131381185446 | 1 | the build kept its CG | 132 s | 0.002 / 0.001
+page_3 | 1.2196775896127239 / -0.45508131381185446 | 1.2196775896127239 / -0.45508131381185446 | 1 | the build kept its CG | 138 s | 0.002 / 0.001
+EXPECTED early = node within 5 mm, settled >= 1: MET on all 3
