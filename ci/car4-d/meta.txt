@@ -1,0 +1,7 @@
+job: car4-d (WORKER-2, from * Garage, asked by A0 Integration)
+DRIVETRAFFIC: unknown on master, skipped
+start: 2026-12-23T01:56:27Z
+side B: ref 24aed1a3ff140d46ba34d0e39e928f4114493ab9; HEAD 24aed1a3ff140d46ba34d0e39e928f4114493ab9, checked; start 2026-12-23T01:56:28Z
+side B: build ===== EXIT 0 2026-12-23T01:56:35Z
+side B: gsel_shot (from flyDiy, cap 15 min): mkdir -p ../ci/car4-d/gsel && node tools/gsel_shot.js ../ci/car4-d/gsel > ../ci/car4-d/gsel/out.txt 2>&1; echo "exit $?" >> ../ci/car4-d/gsel/out.txt; files: chromium.png out.txt 
+side B: end 2026-12-23T02:17:25Z; tree:  M flyDiy/dev.html; M flyDiy/index.html; M flyDiy/sw.js; M flyDiy/tools/flight_core.js; M flyDiy/version.json;?? ci/;

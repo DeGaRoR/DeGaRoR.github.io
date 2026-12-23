@@ -1,0 +1,58 @@
+FAIL car4-d  PASS 9 / FAIL 1 / NO VERDICT 9 (ENV 0)
+car4-d (WORKER-2, from * Garage, asked by A0 Integration): B = garage-car-4 newest, M = origin/master; from flyDiy: node tools/build.js, then run_gates --no-build --verbose --jobs=2 (B.log, M.log); B only: gsel_shot.js (gsel/)
+verdicts from each gate's own GATE lines only; a gate with no GATE line ran once more alone --jobs=1 (<side>_rerun_<GATE>.log); an unknown id or a GPU refusal = ENV
+DRIVETRAFFIC: unknown on master, skipped
+
+Every GATE line:
+B DRIVE-TRIP    PASS       GATE DRIVE-TRIP: PASS
+B DRIVETRAFFIC  PASS       GATE DRIVETRAFFIC: PASS
+B VEHICLE       PASS       GATE VEHICLE: PASS
+B TOW           FAIL       GATE TOW: FAIL / GATE TOW: PASS / GATE TOW: PASS
+B TRAILER       PASS       GATE TRAILER: PASS
+B STARTCHOOSER  PASS       GATE STARTCHOOSER: PASS
+B INPUT         PASS       GATE INPUT: PASS
+B UISMOKE       PASS       GATE UISMOKE: PASS
+B BUGPILL       PASS       GATE BUGPILL: PASS
+B PREMISES      PASS       GATE PREMISES: PASS
+M DRIVETRAFFIC  unknown on master, skipped
+M DRIVE-TRIP    NO VERDICT (no GATE line in M.log: not run)
+M VEHICLE       NO VERDICT (no GATE line in M.log: not run)
+M TOW           NO VERDICT (no GATE line in M.log: not run)
+M TRAILER       NO VERDICT (no GATE line in M.log: not run)
+M STARTCHOOSER  NO VERDICT (no GATE line in M.log: not run)
+M INPUT         NO VERDICT (no GATE line in M.log: not run)
+M UISMOKE       NO VERDICT (no GATE line in M.log: not run)
+M BUGPILL       NO VERDICT (no GATE line in M.log: not run)
+M PREMISES      NO VERDICT (no GATE line in M.log: not run)
+
+===== side B: 24aed1a3ff140d46ba34d0e39e928f4114493ab9 (claude/garage-car-4, newest)
+  TOW FAIL rows, word for word:
+      FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+      FAIL PERF     the glider's frame 4.914 ms without the line, 8.824 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+  HANDS row in full (DRIVETRAFFIC):
+      ok   HANDS     the player drives the van: forward 19.1 m/s after 6 s (> 8), steering right turns it right 78.8 deg, the brake stops it in 2.3 s, held there it backs up -5.9 m/s (gear -1), the throttle then goes forward 16.3 m/s (gear 1), nothing pressed creeps 0.000 m in 3 s; the drive mode steps the hands, app.js hands it the Cars tab's actions (INP.car: a remap drives, the plane's keys act not - GATE INPUT CARS), a hand takes the car, its key gives it back, its view key cycles, the plane's dash and autopilot keys stay out: yes
+  CARPARKS row in full (DRIVE-TRIP):
+      ok   CARPARKS car parks on the map: P terminal (a60, 29.9 km, 18 m off a road); P the ferry dock (a22+a23, 36.1 km, 14 m off a road); P general store (a15, 13.1 km, 31 m off a road); HOME -> P the ferry dock: setDest replan, ARRIVED in 49.2 min, parked 0.60 m from the lot's middle (< 1.5), the body on its paving: yes
+  ZONES row in full (DRIVE-TRIP):
+      ok   ZONES   a record with zones: Ferry dock [Harbour & water], Jolene AFB 13/31 [Airfields], Jolene Island fuel storage [Utilities], Mini-mart [Town & shops], Lighthouse [Harbour & water], Odd lot [Landmarks] (want 6, each named by its zone, no "P "); the plane_park and the bare parking marks left out; its graph: zones true, 6 zone places on the network, 21 field stands kept for the tow (off the menus); the menus read it (drive_mode carDest, the To picker's optgroups, the start chooser's headers): yes; this record (no zones): the parking-marks read as before: yes
+  INPUT FAILED CHECKS block: none in B.log
+
+===== side M: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master)
+  (side not run)
+  HANDS row: (no such row in M.log)
+  CARPARKS row: (no such row in M.log)
+  ZONES row: (no such row in M.log)
+  INPUT FAILED CHECKS block: none in M.log
+
+===== gsel_shot.js on B (gsel/out.txt, word for word; Firefox not installed here, known; the greyed-row check reads a stale state: gsel_shot.js line 47 has its `s = await st();` inside the // comment, still so on this tip, so that check may FAIL for that reason, not gsel.js):
+FAIL firefox: could not launch (browserType.launch: Executable doesn't exist at /opt/pw-browsers/firefox-1543/firefox/firefox)
+ok   chromium: a click opens the game's list - headers ["Airfields","Town & shops","Harbour & water","Utilities","Landmarks"], 12 rows, 1 greyed, its panel rgb(32, 29, 26)
+ok   chromium: a click on a row picks it (Ferry dock, change x1) and shuts the list
+FAIL chromium: a greyed row is not picked (still Ferry dock, the list open)
+ok   chromium: Escape shuts it
+ok   chromium: Enter opens, Down x2 marks Lighthouse, Enter picks it (Lighthouse)
+ok   chromium: a letter jumps (j -> Jolene AFB 13/31)
+ok   chromium: a data-native select keeps the browser's list
+ok   chromium: no page error
+GSEL SHOT: FAIL (stills in /workspace/wt/ci/car4-d/gsel)
+exit 1
