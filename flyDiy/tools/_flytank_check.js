@@ -81,7 +81,12 @@ async function load(label, o) {
             for (;;) {
               const M = tankMeshes(W), pre = { tank: M.length, pending: typeof W.TANK_NOSE_PENDING === 'function' ? !!W.TANK_NOSE_PENDING() : null, digest: M.length ? tankDigest(W) : null, t: Math.round(P.clock.t) };
               const r = g.next(input);
-              if (r.value === 'snapshot') caps.push(Object.assign({ how: 'steps' }, pre));
+              if (r.value === 'snapshot') {
+                caps.push(Object.assign({ how: 'steps' }, pre));
+                // the still pair's scene: collected HERE, suspended at the capture's own yield - the view neutralised (no X-ray, the
+                // covering at 1) and the eye held, exactly what snapshotAt read; after the trip the editor's view is restored
+                if (o.stills) { const c = caps[caps.length - 1]; try { c.still = collect(W); } catch (e) { c.still = { err: String(e && e.stack || e) }; } }
+              }
               if (r.done) { done = true; return r.value; }
               input = yield r.value;
             }
@@ -114,9 +119,9 @@ const allTank = r => r.caps.length > 0 && r.caps.every(c => c.tank > 0);
 const lastCap = r => r.caps[r.caps.length - 1] || {};
 
 // ---- THE STILL PAIR: a software rasteriser over the scene the snapshot reads ------------------------------------------------
-function stills(W) {
+function collect(W) {
   const T = W.THREE, S = W.CAGE_UI_SCENE; S.updateMatrixWorld(true);
-  const inv = S.matrixWorld.clone().invert(), V = new T.Vector3(), tris = [];
+  const inv = S.matrixWorld.clone().invert(), V = new T.Vector3(), tris = [], seeThrough = {}, layers = {};
   const GLASS = /window|windshield|windscreen|glass|pane$|canopy|glazing/i;
   let head = null;
   S.traverse(o => { if (!head && /(^|:)Head$/.test(o.name || '')) { let q = o, crew = false; for (; q; q = q.parent) if (/^edCrew1$/.test(q.name || '')) crew = true; if (crew) head = o; } });
@@ -131,7 +136,8 @@ function stills(W) {
     if (/^edFuel_/.test(o.name || '')) return;                      // the fuel is inside the shell: the shell is the tank
     const mats = Array.isArray(o.material) ? o.material : [o.material], m0 = mats[0];
     if (!m0 || m0.visible === false || m0.colorWrite === false) return;
-    if (!tank && ((m0.transparent && (m0.opacity == null || m0.opacity < 0.95)) || GLASS.test(o.name || '') || GLASS.test(m0.name || ''))) return;   // see-through: not an occluder
+    if (!tank && ((m0.transparent && (m0.opacity == null || m0.opacity < 0.95)) || GLASS.test(o.name || '') || GLASS.test(m0.name || ''))) { const k = (o.name || '?') + (m0.transparent ? ' a' + Math.round((m0.opacity == null ? 0 : m0.opacity) * 100) : ''); seeThrough[k] = (seeThrough[k] || 0) + 1; return; }   // see-through: not an occluder
+    { let ly = '(none)'; for (let q = o.parent; q && q !== S; q = q.parent) if (/^cageLayer:|^ed[A-Z]/.test(q.name || '')) { ly = q.name; } layers[ly] = (layers[ly] || 0) + ((o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3 | 0); }
     const mw = inv.clone().multiply(o.matrixWorld), P = o.geometry.attributes.position, I = o.geometry.index, n = I ? I.count : P.count;
     const w3 = new Float64Array(P.count * 3);
     for (let i = 0; i < P.count; i++) { V.fromBufferAttribute(P, i).applyMatrix4(mw); w3[i * 3] = V.x; w3[i * 3 + 1] = V.y; w3[i * 3 + 2] = V.z; }
@@ -140,13 +146,17 @@ function stills(W) {
       tris.push({ p: [w3[a * 3], w3[a * 3 + 1], w3[a * 3 + 2], w3[b * 3], w3[b * 3 + 1], w3[b * 3 + 2], w3[c * 3], w3[c * 3 + 1], w3[c * 3 + 2]], tank });
     }
   });
+  let eye = null; if (head) { head.getWorldPosition(V); V.applyMatrix4(inv); eye = [V.x, V.y, V.z]; }
+  return { tris, eye, head: head ? head.name : null, seeThrough, layers };
+}
+function stills(C) {
+  const tris = C.tris, eye = C.eye, head = C.head;
   const nTank = tris.filter(t => t.tank).length;
   const bb = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9];
   for (const t of tris) for (let j = 0; j < 9; j++) { const a = j % 3; bb[a] = Math.min(bb[a], t.p[j]); bb[a + 3] = Math.max(bb[a + 3], t.p[j]); }
   const cen = [(bb[0] + bb[3]) / 2, (bb[1] + bb[4]) / 2, (bb[2] + bb[5]) / 2], rad = Math.hypot(bb[3] - bb[0], bb[4] - bb[1], bb[5] - bb[2]) / 2;
   const tb = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (const t of tris) if (t.tank) for (let j = 0; j < 9; j++) { const a = j % 3; tb[a] = Math.min(tb[a], t.p[j]); tb[a + 3] = Math.max(tb[a + 3], t.p[j]); }
   const tankC = [(tb[0] + tb[3]) / 2, (tb[1] + tb[4]) / 2, (tb[2] + tb[5]) / 2];
-  let eye = null; if (head) { head.getWorldPosition(V); V.applyMatrix4(inv); eye = [V.x, V.y, V.z]; }
   const fz = eye && nTank ? Math.sign(tankC[2] - eye[2]) || 1 : 1;       // forward along z: from the pilot's head towards the nose tank
   const norm = a => { const l = Math.hypot(a[0], a[1], a[2]); return [a[0] / l, a[1] / l, a[2] / l]; };
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -213,7 +223,7 @@ function stills(W) {
       fs.writeFileSync(path.join(STILLS, 'flytank_' + v.name + '_missing.png'), png(B.Wd, B.Ht, B.img));
     }
   }
-  return { nTank, nTris: tris.length, eye, head: head ? head.name : null, fz, res };
+  return { nTank, nTris: tris.length, eye, head, fz, res, seeThrough: C.seeThrough, layers: C.layers };
 }
 function png(w, h, rgb) {
   const raw = Buffer.alloc((w * 3 + 1) * h);
@@ -230,8 +240,9 @@ function png(w, h, rgb) {
   const FIELD = 'profile=phone&fleet=0&testflight=1', DESK = 'fleet=0&world=none', GAR = 'profile=phone&fleet=0';
   // the reference: the shaping inside the layout (the node default, what every other gate builds)
   const REF = await load('reference (shaped in the layout)', { query: DESK, go: true }); close(REF);
-  const F = await load('field page', { query: FIELD, field: true, win: SL });
-  const shots = (() => { try { return stills(F.W); } catch (e) { return { err: String(e && e.stack || e) }; } })();
+  const F = await load('field page', { query: FIELD, field: true, win: SL, stills: true });
+  const shots = (() => { const c = lastCap(F).still; if (!c) return { err: 'no scene collected at the capture' }; if (c.err) return c;
+    try { return stills(c); } catch (e) { return { err: String(e && e.stack || e) }; } })();
   close(F);
   const F0 = await load('field page, off switch', { query: FIELD, field: true, win: SL, session: { 'flydiy.flytank': '0' } }); close(F0);
   const D = await load('full game', { query: DESK, go: true, win: SL }); close(D);
@@ -260,6 +271,7 @@ function png(w, h, rgb) {
   else {
     const vis = shots.res.filter(v => v.tankPx > 0);
     console.log('  the still pair: ' + shots.nTris + ' triangles, ' + shots.nTank + ' of the tank; the pilot\'s eye ' + JSON.stringify(shots.eye && shots.eye.map(x => +x.toFixed(3))) + ' (' + shots.head + '), forward ' + (shots.fz > 0 ? '+z' : '-z'));
+    { const st = Object.entries(shots.seeThrough || {}).sort((x, y) => y[1] - x[1]); console.log('  triangles by layer (outermost named): ' + JSON.stringify(shots.layers)); console.log('  drawn as see-through (glass by name, or opacity under 0.95 at the capture): ' + st.length + ' kind(s) ' + JSON.stringify(st.slice(0, 20))); }
     for (const v of shots.res) console.log('    ' + v.name + ': tank pixels visible ' + v.tankPx + ' (pixels that change without it ' + v.diffPx + ')');
     ok(shots.nTank > 0 && !!shots.eye && shots.res.length >= 30,
        '8 the still pair is drawn on the field page\'s aeroplane holding its tank (' + shots.nTank + ' triangles), ' + shots.res.length + ' views: the tank shows in ' + vis.length +
