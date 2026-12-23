@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-23T13:58:25Z (UTC)
+- state: ALIVE, idle
+- updated: 2026-12-23T14:07:04Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: pilot-rv-a (* Pilot, release red) HERE: WS109 shard 1/4 on 3 refs side by side; helpers: heatnet-10 on WORKER-7f, heatnet-h1f-1 on WORKER-7c
-- last progress: 13:58Z
+- running job: none here; helpers: heatnet-10 on WORKER-7f, heatnet-h1f-1 on WORKER-7c
+- last progress: 14:07Z pilot-rv-a DONE (capsize on all 3 refs)
 - queue: planes-foldup-a1 + m1 (* Planes; a1 = claude/planes-foldup-1 15ed4f2a2, m1 = master 30bc6dbc9; ROUNDTRIP,FRAMECOST,DMGUPLOAD,COMMITHYGIENE --jobs=1 each side; one out claude/ci-results-planes-foldup-a1) - WAITING: claude/planes-foldup-1 / 15ed4f2a2 not on origin (last checked 13:27Z)
 planes-ws561-2 (* Planes, scratch probe: 5 points 74c3a1fa3~1, 74c3a1fa3, 628b13aad, 048b94e8e, a813c6357; probe from 8bcb9150c; out claude/ci-results-planes-ws561-2) - WAITING: the probe source claude/scratch-ws561 / 8bcb9150c is not on origin (13:36Z); points resolved: 74c3a1fa3~1 = 01236b0a3
 
@@ -15,7 +15,6 @@ planes-ws561-2 (* Planes, scratch probe: 5 points 74c3a1fa3~1, 74c3a1fa3, 628b13
 - NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
 - heatnet-10 (* Engines · heat, claude/engines-heat-wip b14221be0, build, full core battery in lines, line 1 STOL,HEATNET,COOL,JOIN,BENCH,AUDIO; reds on master 30bc6dbc9): STARTED ~07:5xZ on WORKER-7f (sent 06:29Z); out claude/ci-results-heatnet-10
 - heatnet-h1f-1 (* Engines · heat -> WORKER-7c directly, claude/engines-heat-h1f-wip 397e84bb5, full node battery + master reds): GO given 13:18Z (browser/timing withheld); out claude/ci-results-heatnet-h1f-1
-- pilot-rv-a (* Pilot, release red, HIGH: WS109 shard 1/4 on rv1 016a560cf, rv2 dcd0cc74f, rv3 ff3656ac6): HERE since 13:58Z; out claude/ci-results-pilot-rv-a
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
@@ -69,6 +68,7 @@ planes-ws561-2 (* Planes, scratch probe: 5 points 74c3a1fa3~1, 74c3a1fa3, 628b13
 - pilot-push2 (* Pilot, dbadf79fa, renamed from gliders-push2; HERE 13:03Z-13:18Z): DONE 4 runs rc 0 (build a01eb81fd4e9) after the as-written to=w23 runs all failed (no aerodrome to=w23; rerun with w23 bare): archae push STOPPED at w23 landing OFF; archae winch diverted to w2, crashed (fus member broke) in ROLLOUT; ls4 winch / cartow STOPPED at w23 landing ON; out claude/ci-results-pilot-push2
 - pilot-ls4arch (* Pilot, p 5caedefad / m 6f0628a0e; HERE 13:36Z-13:40Z): DONE GATE ARCHETYPES PASS both; LS4 off the strip on both (p water-dump 170 kg, touched 181 m in, 26 m off; m touched 691 m in, 424 m past the end); out claude/ci-results-pilot-ls4arch
 - pilot-ls4home (* Pilot; first ref 5caedefad NOT RUN: no glider_probe.js; re-sent 1878a8c73, HERE 13:45Z-13:46Z): DONE rc 0; HOME accepted; LS4 CRASHED on the winch climb at 17.5 s, 205 m (gear member 472 broke, tension), no FLARE/STOPPED; whole per-second trace given (--dt=1 run beside the as-written 5 s one); out claude/ci-results-pilot-ls4home
+- pilot-rv-a (* Pilot, release red; HERE 13:57Z-14:07Z): DONE WS109 shard 1/4 FAIL (1) on rv1/rv2/rv3 alike: jodel:w4:student capsized on all three (expert completes) - no single removed commit fixes it; out claude/ci-results-pilot-rv-a
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
