@@ -15,3 +15,4 @@ L08: 2026-12-23T02:52:19Z -> 2026-12-23T02:57:00Z exit 0: node tools/run_gates_l
 L09: 2026-12-23T02:57:04Z -> 2026-12-23T03:18:07Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ONEWAYLAND,DMGFABRIC,SIMWORKER,DMGINTEGRITY,DESIGNSIM,WILGAGEAR,DMGFPS,MICRO,COOL,REALBAND,STICKERFIT,STABILATOR,DMGDAMP,PREMRASTER
 L10: 2026-12-23T03:18:12Z -> 2026-12-23T03:29:35Z exit 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGFALL,ROLLSND,PROCURE,TANKMOUNT,ENGINELESS
 L11: 2026-12-23T03:29:39Z -> 2026-12-23T03:39:07Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,FMIST,LIGHT,NACLAG,CLOCKBAKE,DMGHEAL
+L12: 2026-12-23T03:39:11Z -> 2026-12-23T04:00:44Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMDIVERGE,PATCHWORKER,FRAMECOST
