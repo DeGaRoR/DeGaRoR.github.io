@@ -1,0 +1,24 @@
+JOB heatnet-10 (* Engines · heat, for a PHYSICS ready; via WORKER-7) run by [CLOUD] WORKER-7f
+ref claude/engines-heat-wip: expected b14221be0, tip b14221be009fb1a9b6960da115b8bd01794184bf (= the expected); worktree HEAD b14221be009fb1a9b6960da115b8bd01794184bf, checked
+UNBUILT -> built once: cd flyDiy && node tools/build.js -> build 44ec296c4544 (exit 0; build.log). Never committed or pushed.
+origin/master 30bc6dbc9c454b9a806e1f44de43fb22984d394e (the comparison side for the reds)
+nproc 4; node v22.24.0; RAM 15 GB
+UTC start 2026-12-23T07:53:52Z
+THE BATTERY: the core tier as tools/run_gates.js's GATES rows read it (tier 'core': 460 rows; the run with no --only selects those and sets GATES_CORE=1).
+  Every line runs with GATES_CORE=1 in the environment (what the default core run sets for its gates; an --only run alone would not) and
+  node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=<~6 gates>, in the table's order
+  (run_gates_long.js = run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000', made in the worktree, never committed).
+  Line 1 exactly --only=STOL,HEATNET,COOL,JOIN,BENCH,AUDIO. INSTANT and PARKED alone, --jobs=1 (lines 75, 76). INSTANTREL is tier 'full' since 8 Dec: not in the core battery, not run.
+  76 lines (cmds in each lineN.log's first line). NO VERDICT gates are rerun alone --jobs=1 at the end (lineN-rerun-ID.log).
+WITHHELD (17; each gate file and the local scripts it requires / spawns read, browser markers in code lines, then the hits read by hand):
+  SKIPPED-BROWSER (16): CLOUDSOFT, PHONETAP, NOCONES, TREESHEETS, IMPSHARE (page_rig.js start); UILAYER, LIVERYFRAME, BETA, PRECISE, GARAGETAPS,
+    GARAGEBUGS-PAGE (tools/plane_shot.js, playwright Chromium; GARAGEBUGS --only=node runs); CARDS (spawns /usr/bin/google-chrome --headless, present here);
+    LAZY, DMGCERTCOST, DMGGLASS, DMGDETERMINISM (playwright chromium.launch when playwright is installed, as here).
+  SKIPPED-TIMING (1): BENCHTIME (its verdict is ms ceilings on this box's clock).
+  Read and RUN (no browser on the default run): COOKWAIT, FLIGHTREC, CLOUD, ASSETS, CITYHOST (only read a rig's source), FLIGHTSCRIPT and TUTORWALK --dry
+    (flight_script's page runner not called), GLLOSS (a comment), ASSETBUDGET (python checks), SHEETWORKER (Chrome only with --browser), TUTORLOCK
+    (tutorial_cubs.js's lists only), PAGERIG (Chrome only with --gpu), SPLAT (Chrome only with --gpu), GARAGEBUGS (--only=node).
+  Run, one clock row flagged inside a functional verdict: PILOT (a read < 40 ms), TAKEOFF (< 60 s CPU), PREMISES (200 000 terrainH < 500 ms),
+    SCENERYED (row 9 budgets in ms), FLIGHTREC (recorder cost < 0.02 ms a frame).
+  Chrome watchdog (every 2 s; a chrome under a line's runner -> its gate killed, SKIPPED-BROWSER) on every line.
+2026-12-23T07:53:52Z line1 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STOL,HEATNET,COOL,JOIN,BENCH,AUDIO -> line1.log
