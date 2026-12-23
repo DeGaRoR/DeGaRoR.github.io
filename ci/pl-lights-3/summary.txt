@@ -1,4 +1,5 @@
 DONE pl-lights-3: TOTALS: 7 PASS, 2 FAIL, 0 NO VERDICT, 1 SKIPPED (of 10)
+vs the base pl-lights-4 (55b941c15): the branch adds NO red there is a base to compare with. ROUNDTRIP: the branch shows 3 rows, all among the base's 5. The other 6 shared gates PASS on both. LIGHTONE FAIL (1) is in a gate that is new on the branch (absent on the base), so its row has no base to compare with.
 PROGRAMS SKIPPED-BROWSER: its chain loads master_bench.js (a browser rig). ROUNDTRIP's 3 rows are among the 5 that master 8dec759d6 shows on this box (pl-labdrag-g2, ROUNDTRIP alone); the base (pl-lights-4) is the comparison.
 LIGHTKEY PASS
 LIGHTONE FAIL | first failing line: FAIL P shed: three's light fields of the shed's scene = the world's (one program per material)  (0,3,3,1,0,1,0,0,0,0,0,0|sh0 / 0,2,3,1,0,0,0,0,0,0,0,0|sh0)
