@@ -1,0 +1,42 @@
+DONE pl-labdrag-g2-derived: DERIVED on master 8dec759d6 (committed build): 17 PASS / 1 FAIL / 0 NO VERDICT of 18 shards; the FAIL is shard 17/18, list:106 Spitfire (WIP) (s1X -> 0 DIFFER 3: AEROSKIN_SURF 0 vs 1 on 3 meshes).
+
+cmd (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=DERIVED > derived_master.log 2>&1
+started 06:32Z, ended ~08:50Z; wall 8296.2 s (jobs 2); nothing ran beside it; no process killed (dmesg clean, every shard has its GATE line), so no shard re-run.
+
+PER SHARD (each shard's own final GATE line):
+  --- shard 0/18 (1081.8 s) ---  GATE DERIVED: PASS
+  --- shard 1/18 (954.1 s) ---  GATE DERIVED: PASS
+  --- shard 2/18 (1123.5 s) ---  GATE DERIVED: PASS
+  --- shard 3/18 (906.3 s) ---  GATE DERIVED: PASS
+  --- shard 4/18 (1124.2 s) ---  GATE DERIVED: PASS
+  --- shard 5/18 (946.4 s) ---  GATE DERIVED: PASS
+  --- shard 6/18 (1220.4 s) ---  GATE DERIVED: PASS
+  --- shard 7/18 (563.2 s) ---  GATE DERIVED: PASS
+  --- shard 8/18 (1785.5 s) ---  GATE DERIVED: PASS
+  --- shard 9/18 (579.1 s) ---  GATE DERIVED: PASS
+  --- shard 10/18 (604.2 s) ---  GATE DERIVED: PASS
+  --- shard 11/18 (701.5 s) ---  GATE DERIVED: PASS
+  --- shard 12/18 (799.2 s) ---  GATE DERIVED: PASS
+  --- shard 13/18 (623.9 s) ---  GATE DERIVED: PASS
+  --- shard 14/18 (942.1 s) ---  GATE DERIVED: PASS
+  --- shard 15/18 (578.8 s) ---  GATE DERIVED: PASS
+  --- shard 16/18 (568.4 s) ---  GATE DERIVED: PASS
+  --- shard 17/18 (964.4 s) ---  GATE DERIVED: FAIL
+
+FAIL ROWS, word for word (shard 17/18):
+    == list:106 Spitfire (WIP)  derived reads on: s1X
+       (settled: NOT the same after 6 builds)
+       s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+    FAIL list:106 Spitfire (WIP)
+    2 aeroplanes here: 1 the same in both modes, 1 differ (list:106), 0 without a verdict
+  GATE DERIVED: FAIL
+
+summary block:
+(exit code 1)
+
+──────── summary ────────
+DERIVED   FAIL  1785.5 s  [18 shards]
+total           1785.5 s
+wall            8296.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
