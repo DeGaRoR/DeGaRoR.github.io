@@ -1,0 +1,19 @@
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 155 revisions left to test after this (roughly 7 steps)
+[1562ab501200ffd733371ec797affe92cb19f8d4] train L40U: merge claude/ready/editor-wins-11 (EDITOR-WINS 8/9, 04831b4ef)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 77 revisions left to test after this (roughly 6 steps)
+[0218a86d3e0ba7e46a14a355bbcdf846ccf1b247] train L40N: merge origin/claude/ready/tank-bays-2
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 38 revisions left to test after this (roughly 5 steps)
+[56047b34edd3c7fec344506fdb942d3e6833b6c5] train L40K (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 0717ef4c1
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 19 revisions left to test after this (roughly 4 steps)
+[692192deb11586e5f96c6d50b057f93b383679da] train L40M: merge origin/claude/ready/story-9
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 9 revisions left to test after this (roughly 3 steps)
+[9d2b47fb5e32d552235b2c5ce04fe4e924a11ab6] train L40M: merge origin/claude/ready/perf-lead-2b
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 4 revisions left to test after this (roughly 2 steps)
+[277cf38f54e7442054d1868d521ff94377682ce2] train L40M: merge origin/claude/ready/rain-3
+running 'bash' '/tmp/reds-bis/step.sh'

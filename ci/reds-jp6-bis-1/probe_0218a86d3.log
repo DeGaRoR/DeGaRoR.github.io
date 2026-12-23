@@ -1,0 +1,4 @@
+twinFloats  n 123 nb 500 mass 474.354 kg  (154 s)
+wrote tools/fixtures/join_parity_page.json
+node x 1.21968 y -0.45508 | page x 1.29226 y -0.44231 | page mass 474.35381006686094 build 41d2688b8000
+error: pathspec 'tools/fixtures/join_parity_page.json' did not match any file(s) known to git

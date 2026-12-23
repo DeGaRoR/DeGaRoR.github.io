@@ -1,0 +1,7 @@
+start 2026-12-23T00:36:21Z HEAD c3635acea9375f02e4fcb30916c050d24b2b7644
+PROBE: bash /tmp/reds-bis/jpfloat.sh
+BAD end 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 probe exit 1
+GOOD candidate a8cbe6b81 probe exit 0
+== stage 1: first-parent a8cbe6b81..8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+Bisecting: 312 revisions left to test after this (roughly 8 steps)
+[6fa1b83f922d3e0cc140626cdd0bf3933f9faa06] hotfix 93: merge claude/ready/reds-8

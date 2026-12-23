@@ -1,0 +1,3 @@
+twinFloats  n 123 nb 500 mass 474.525 kg  (391 s)
+wrote tools/fixtures/join_parity_page.json
+node x 1.21939 y -0.45884 | page x 1.21939 y -0.45884 | page mass 474.52540711152074 build 23ed96589acd
