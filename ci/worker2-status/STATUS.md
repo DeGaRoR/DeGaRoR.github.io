@@ -720,6 +720,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - heatadv-2 DONE 01:53 (* Engines heat, e34907ee8 built): claude/ci-results-heatadv-2 829fb962f, HEATNET FAIL (3), COOL PASS. FAIL rows: 'a way out at the firewall end twice as big (ring) passes more air: 0.595 -> 0.595 kg/s'; 'a face and no way out: 0.586 kg/s through the fins, the margin 1.078, the limit engine'; 'NEG (b): the ring zeroed drops the flow (0.595 -> 0.595 kg/s) - the row sees the outlet that is read'. summary.txt has ALL of HEATNET's section (NEG lines included); run.log whole. tracecert2-m next
 - heatadv-3 (* Engines heat, ~3 min: HEATNET,COOL --jobs=1 on 0b780e28c, built) STARTED in the side lane alongside tracecert2-m (light, single-job; report as heatadv-2: verdicts, FAIL rows, ALL of HEATNET's section); out claude/ci-results-heatadv-3
 - * Garage: car3-b NEVER RAN. HELPER-E has been disconnected since 22 Dec 14:01 and never picked up the job (like F). Per Garage's message, the old tip ea07e76f9 was only wanted if it had already run, so it's dropped; car3-c on the new tip is the result. - * World airfields: wxmenu-m1 (10 gates on master 8dec759d6) queued on HELPER-A after a0-rt-fix-4; out claude/ci-results-wxmenu-m1
+- HELPER-A says it never received tracecert-m (01:15) and was idle at 01:58; my a0-rt-fix-4 (01:22) and wxmenu-m1 (01:58) messages may also have missed it, so both were resent at 02:00 in one message (a0-rt-fix-4 first)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
