@@ -1,4 +1,4 @@
-PARTIAL (2026-12-23T23:17:17Z) - steps run one at a time, nothing beside them
+DONE
 JOB ws554-g3 (from * Planes · fleet fixes). ref 7578d383cc31d6bf46588c5da882e9559e907cdb (claude/planes-ws554ae-1), HEAD checked; built in my tree only (build 0d078a850573, never committed)
 nproc 4, node v22.24.0
 NOTE step 3: GARAGEBUGS-PAGE is SKIPPED-BROWSER - its --only=page part opens the real garage through plane_shot's page (Chromium/SwiftShader); this helper runs node gates only. GARAGEBUGS (node) ran.
@@ -28,8 +28,21 @@ GATE GARAGEBUGS: PASS
   (none)
 
 === STEP 4: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=INSTANTREL (from g3/flyDiy)
-    2026-12-23T23:17:10Z -> running exit 
+    2026-12-23T23:17:10Z -> 2026-12-23T23:30:36Z exit 0
 --- GATE line(s):
+--- shard 0/3 (502.1 s) ---
+GATE INSTANTREL: PASS
+--- shard 1/3 (608.6 s) ---
+GATE INSTANTREL: PASS
+--- shard 2/3 (303.8 s) ---
+GATE INSTANTREL: PASS
 --- red rows (word for word):
   (none)
 --- every 'gearRetFrac', 'gearPos', 'wheels moved' line:
+  gearPos      the wheels moved 50.6 mm during the drag (before the release)
+  gearPos      previews 4/4 (deformed 0, posed 4)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (19.1 s)
+  gearPos      the wheels moved 156.9 mm during the drag (before the release)
+  gearPos      previews 4/4 (deformed 0, posed 4)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (20.7 s)
+  gearPos      (no visible slider)
+
+STEP 5 (master 89699ed6c) not run: steps 2-4 all green (PRECISE PASS, GARAGEBUGS PASS, INSTANTREL 3/3 shards PASS); GARAGEBUGS-PAGE was SKIPPED-BROWSER, not red.
