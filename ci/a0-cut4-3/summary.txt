@@ -1,5 +1,5 @@
-RUNNING a0-cut4-3: L15 of L25 started 2026-12-23T09:22:52Z
-counts: PASS 96 / FAIL 6 / NO VERDICT 1 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 9 of 123
+RUNNING a0-cut4-3: L16 of L25 started 2026-12-23T10:18:21Z
+counts: PASS 97 / FAIL 6 / NO VERDICT 1 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 8 of 123
 
 == one row per gate (verdict from its own GATE line):
   NIGHTVISIBILITY  | PASS   [L04.log]
@@ -115,7 +115,7 @@ counts: PASS 96 / FAIL 6 / NO VERDICT 1 / SKIP (gate's own) 0 / SKIPPED by this 
   SKISARDENT       | FAIL (2 FAIL rows)   [L15.log]
   WS109            | PASS [4 shards]   [L15.log]
   TREECRASH        | FAIL [3 shards] (3 FAIL rows)   [L15.log]
-  GAUGECULL        | (not run yet, line 16)
+  GAUGECULL        | PASS   [L16.log]
   PROFILE          | (not run yet, line 17)
   SKIP-AMPHIB      | (not run yet, line 18)
   SKISEL           | (not run yet, line 19)
