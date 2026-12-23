@@ -1,0 +1,23 @@
+CARD rows: wgDx 0.5 hangAt 0.86 s1AxZ -0.06 s1Z 1.13 s2Z 0.45 pilotLen 0.52
+DEF mass 185.69 kg  xCG 0.836 yCG 0.295
+LOW node 99 TW       x -0.175 y -0.808 z 0.000
+LOW node 98 AXLEC    x 1.159 y -0.680 z 0.000
+LOW node 4 S1BL     x 0.620 y -0.020 z -0.360
+LOW node 5 S1BR     x 0.620 y -0.020 z 0.360
+LOW node 8 S2BL     x 1.400 y -0.020 z -0.360
+LOW node 9 S2BR     x 1.400 y -0.020 z 0.360
+LOW node 0 S0BL     x 0.000 y 0.000 z -0.331
+LOW node 1 S0BR     x 0.000 y 0.000 z 0.331
+LOW node 12 S3BL     x 1.892 y 0.035 z -0.295
+LOW node 13 S3BR     x 1.892 y 0.035 z 0.295
+LOW node 16 S4BL     x 2.384 y 0.090 z -0.230
+LOW node 17 S4BR     x 2.384 y 0.090 z 0.230
+GEN xLEmac -0.0237 cBar 0.9128050176345255
+LEVER wheel-CG 0.323 m  wheel-CG height 0.975 m  nose wheel-CG 1.010 m
+MASS S1BL     49.99 kg at x 0.620 y -0.020
+MASS S1BR     49.99 kg at x 0.620 y -0.020
+MASS CGE      7.42 kg at x 1.570 y 0.450
+MASS S2BL     6.54 kg at x 1.400 y -0.020
+MASS S2BR     6.54 kg at x 1.400 y -0.020
+SHAKEDOWN {"mass":185.6854319780948,"W":1821.5740877051103,"engineName":"e-PPG 12 kW direct drive","hp":16.092262303875554,"engineMass":7,"engineFamily":"electric","engineCooling":"air","coolKW":1.32,"burnKgH":0,"drawKW":13.333333333333332,"powerLoad":11.538802218838775,"onWheels":true,"restsOn":"WB","gearStrain":0.004142985043555512,"restChassisStrain":0.006599373592126096,"springStrain":0.0010777283865605152,"susTravel":0.0009968114308800164,"susShift":0.0024201068875983637,"gearFolded":false,"noseOver":-18.380762906538664,"powerOver":0,"groundThrCap":1,"Vs":12.70989155922111,"VCruise":23.2,"LD":8.776777731844001,"LDbest":12.123951626289182,"VbestLD":14.769929091282975,"alphaCruise":2.6463117522884785,"Sw":11.60188596,"wingLoad":16.004762727222566,"xLEmac":-0.0237,"span":13,"braceDCdA":0,"cgX":0.8356349996524376,"npX":0.511771697598995,"staticMargin":-0.3548000896102797,"cBar":0.9128050176345255,"cgEmptyX":0.9988627941489461,"dEpsDa":0.30069743172055524,"cnBeta":0.08783489467349329,"TORun":110,"thrCruise":0.647654340420058,"stabTrim":0.15,"climbGrad":0.10096585859727944,"climbRate":1.787095697171846,"flyableCircuit":true,"AR":14.566597239678435,"deckAngle":1.1999999999999984,"gearType":"tricycle","bracing":"cantilever box","covering":"skin","propClear":0.6800000000000002,"engMount":"pusher","nEngines":1,"mainDrop":0.66,"mainBoundBy":"legDrop","cowlHalfW":0.311328,"cowlTop":0.31959999999999994,"cowlBot":0.3384,"cowlEnclosed":true,"vesselFit":true,"energyKind":"battery","energyMedium":
+ENVELOPE {"corners":[{"label":"solo · full fuel","occupants":1,"litres":0,"mass":185.6854319780948,"cgX":0.8356349996524376,"npX":0.511771697598995,"cgPct":0.941422300547107,"npPct":0.5866222109368274,"staticMargin":-0.3548000896102797},{"label":"solo · reserves","occupants":1,"litres":0,"mass":185.6854319780948,"cgX":0.8356349996524376,"npX":0.511771697598995,"cgPct":0.941422300547107,"npPct":0.5866222109368274,"staticMargin":-0.3548000896102797},{"label":"full cabin · full fuel","occupants":2,"litres":0,"mass":265.68543197809475,"cgX":1.0055697969488417,"npX":0.5763191181385174,"cgPct":1.1275899858834335,"npPct":0.6573354731259342,"staticMargin":-0.47025451275749924},{"label":"full cabin · reserves","occupants":2,"litres":0,"mass":265.68543197809475,"cgX":1.0055697969488417,"npX":0.57631911813851
