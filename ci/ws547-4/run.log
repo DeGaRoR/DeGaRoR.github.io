@@ -1,0 +1,36 @@
+[run_gates] 0/1 jobs done · running PHYSPAGES 30 s
+[run_gates] 0/1 jobs done · running PHYSPAGES 60 s
+[run_gates] 0/1 jobs done · running PHYSPAGES 90 s
+[run_gates] 0/1 jobs done · running PHYSPAGES 120 s
+[run_gates] 0/1 jobs done · running PHYSPAGES 150 s
+=== PHYSPAGES ===
+cub   ok   81 checks, data 24 KB
+        load HELD tip 2.2 cm, worst 17 %
+        destroy BROKE AT 6.01 g, first bend 6.01 g, wing0R:strut > wing0L:strut > wing0L:root > wing0R:root
+        drag cruise 113 km/h, 8 parts
+        elec night 19.52 A of 20 A, battery alone 49.3 min
+        perf Vy 95 km/h 2.32 m/s, top 142 km/h, ceiling 3836 m
+        cooling measured, climb 2.0756 x, cdA 0.0112
+  c172  ok   81 checks, data 29 KB
+        load HELD — over yield tip 10.5 cm, worst 50 %
+        destroy BROKE AT 6.50 g, first bend 3.85 g, wing0R:strut > wing0L:strut > wing0R:root > wing0L:root
+        drag cruise 192 km/h, 7 parts
+        elec night 22.04 A of 60 A, battery alone 43.6 min
+        perf Vy 153 km/h 2.94 m/s, top 231 km/h, ceiling 3739 m
+        cooling measured, climb 1.9904 x, cdA 0.0173
+  twin  ok   81 checks, data 35 KB
+        load HELD tip 1.3 cm, worst 32 %
+        destroy BROKE UP, first bend 6.96 g, 
+        drag cruise 164 km/h, 7 parts
+        elec night 18.9 A of 20 A, battery alone 50.8 min
+        perf Vy 129 km/h 3.98 m/s, top 188 km/h, ceiling 4390 m
+        cooling measured, climb 1.3478 x, cdA 0.0228
+  (161 s)
+GATE PHYSPAGES: PASS
+
+──────── summary ────────
+PHYSPAGES PASS   161.0 s
+total            161.0 s
+wall             161.0 s  (jobs 2)
+
+BATTERY: PASS

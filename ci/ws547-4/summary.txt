@@ -1,0 +1,19 @@
+DONE ws547-4 on 5417de930: GATE PHYSPAGES: PASS
+
+GATE line, word for word:
+GATE PHYSPAGES: PASS
+
+FAIL rows: none (each plane: '81 checks' ok - cub, c172, twin)
+
+PHYSPAGES' per-plane perf lines, word for word, with the plane:
+  [cub]         perf Vy 95 km/h 2.32 m/s, top 142 km/h, ceiling 3836 m
+  [c172]         perf Vy 153 km/h 2.94 m/s, top 231 km/h, ceiling 3739 m
+  [twin]         perf Vy 129 km/h 3.98 m/s, top 188 km/h, ceiling 4390 m
+
+by name against ws547-3 (claude/ci-results-ws547-3, 965a72fbf; its GATE PHYSPAGES: FAIL (4)):
+  gone: all 4 - [c172] FAIL PERF 44 level-flight rows differ from the sweep (drag, thrust, power, climb); [c172] FAIL PERF 46 rows at 2000 m differ (true speed, drag, thrust there); [twin] FAIL PERF 12 level-flight rows differ from the sweep (drag, thrust, power, climb); [twin] FAIL PERF 4 rows at 2000 m differ (true speed, drag, thrust there)
+  still there: none
+  new: none
+  the 3 perf lines are word for word the same as ws547-3's.
+
+WS547D DONE

@@ -1,0 +1,14 @@
+job: ws547-4 (* Livery)
+ref asked: 5417de930f0bd4b655e218db3c01e841617c90b1 (= origin claude/ws547-wip tip at fetch)
+git rev-parse HEAD (git worktree add --detach): 5417de930f0bd4b655e218db3c01e841617c90b1
+build (from the worktree root): node flyDiy/tools/build.js > ci/ws547-4/build.log 2>&1 -> exit=0; UTC 2026-12-23T07:06:39Z -> 2026-12-23T07:06:41Z; not committed
+run (from flyDiy/, detached): node tools/run_gates.js --no-build --jobs=2 --verbose --only=PHYSPAGES > ../ci/ws547-4/run.log 2>&1 -> exit=0; UTC 2026-12-23T07:06:41Z -> 2026-12-23T07:09:22Z
+what ran beside: nothing (heat-impact-7 had finished and was pushed before this started)
+nproc: 4   node -v: v22.24.0
+git status --porcelain after (worktree):
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+?? ci/
