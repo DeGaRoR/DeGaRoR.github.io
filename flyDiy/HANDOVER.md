@@ -323576,3 +323576,24 @@ physics should follow. These are arbitrary limits."), then "Cabin update and rod
 - GATE INSTANT diagnostics (no gate change): --specdiff lists the resolved spec's differing leaf paths on a DIFFER + spec row; --fastoff / --afmemo0 / --nokeep switch RELEASE_FAST_OFF, CAGE_CHAIN.afMemo, CAGE_UI.sheetKeep on both ways (all three ruled out for gearRetFrac). --nopose turns A/B off. INSTANT row "cowl table": the kept table vs a fresh slice after a stand move and back (1e-9 m at nine stations). INSTANTREL adds gearRetFrac and gm1Ang. perf/slider_census.js --profile: a CPU profile round each slider's drag and release (self/inclusive top 30).
 - History: the B commits (da5c7bae6 .. aaf921ff3 on claude/planes-ws554b-2, on 7578d383c) re-laid as one commit on brutus-1, whose REDS c801f81c2 cowl-frame is kept (its header comment); B's cowlMeshes uses the same local-matrix chain.
 - Next for WS-554: C (a deformed drag's release as a plan), D (a release that does not freeze), the gearRetFrac fold preview, the remaining pose rows (seatZ, pedalZ, yokeGap, pilElbows), then the DC-3 re-measure on the HP lab.
+
+
+## PHYS2 - THE SNAPSHOT IN THE CIRCUIT WAS ALMOST A SECOND PHYSICS STEP (23 Dec 2026, Perf Lead's FORK-PHYS)
+The user (23 Dec): the Cub at 100 % real time in the Lab's flight, the DC-3 at 95 %. The HP laptop ran the worker at a dilation of
+0.94 with stepMs 14-16 ms. `tools/perf/phys2_prof.js` (the worker's own host made in node on the test field, makeWorld opts.flat as
+the Lab; per frame H.step, then H.write + H.meta + a structuredClone, as a publish costs; `--prof` an in-process V8 profile with the
+hot lines; `--metasize` the snapshot's biggest keys per phase; `ab` interleaved A/B of two cores and hosts) found, on WORKER-3:
+- in the circuit the SNAPSHOT cost 0.9x the Cub's step (H.meta 0.46 + clone 0.71 ms against 1.33 ms; ground and climb 0.14 ms), the
+  DC-3 0.54x (0.62 + 1.05 against 3.07). ap.intent.path (43_pilot G710: the filleted air path, up to 4000 points) was 78 kB on the
+  Cub's downwind and 120 kB on the DC-3's, copied and cloned on every snapshot; above stepMs 15 ms the worker publishes every step
+  (SLOW-EVEN, WS-391) - stepMs does not show it, the dilation does.
+- PHYS2-SNAP: sim_host.js sends intent.path and intent.taxi as SIM_HOST_SAME while the pilot holds the object it sent last (the rule
+  SIM_HOST_AP_RARE flies ap.path / ap.legs by: a patternPath object is new for a new plan, never changed in place); sim_view.js take
+  puts its copy back at the key's own place. apNew and 'resend' clear it with the rare fields. GATE SNAPSAME (core): every snapshot
+  of the Cub's and DC-3's circuits, a taxi, a reset and a new view, the real view's ap.intent = the full copy, v8.serialize byte for
+  byte; --selftest: a path changed in place is caught. If a pilot ever edits a path IN PLACE, give it a new object (or a version).
+- two solver sweeps that change no number (30_solver.js substep): a held AEROSTEP substep's forces in one sweep (0 + a, G m + a), and
+  out.alt only on the substeps that write the readouts (subOut).
+- ?phys2=0 (FLYDIY_PHYS2 false, page and worker through the init): the old snapshot and the old sweeps, for the A/B on one page.
+- the profile's other costs, for the next pass (Cub, whole run): the WASM beams 17 %, aeroPass 11 % self (21 % incl), substep 8 %,
+  integrate 5 %, GC 3 %, applyInduction 2 %; on the flat field giveWay returns at once (no island) - PHYS-WAY saves nothing in the Lab.
