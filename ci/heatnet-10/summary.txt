@@ -1,4 +1,4 @@
-COUNTS 141 PASS / 20 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 281 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 147 PASS / 20 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 275 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -426,12 +426,18 @@ DMGSCAR          line27  FAIL
     GATE DMGSCAR: FAIL (2 of 111)
     row:   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
     row:   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
-DMGOCCUPANT      line28  PENDING
-DMGSCUFF         line28  PENDING
-GFX              line28  PENDING
-BACKGUARD        line28  PENDING
-PROGRAMS         line28  PENDING
-CUTFOLD          line28  PENDING
+DMGOCCUPANT      line28  PASS
+    GATE DMGOCCUPANT: PASS
+DMGSCUFF         line28  PASS
+    GATE DMGSCUFF: PASS
+GFX              line28  PASS
+    GATE GFX: PASS
+BACKGUARD        line28  PASS
+    GATE BACKGUARD: PASS
+PROGRAMS         line28  PASS
+    GATE PROGRAMS: PASS
+CUTFOLD          line28  PASS
+    GATE CUTFOLD: PASS
 COVER            line29  PENDING
 COVERGROW        line29  PENDING
 COVERBLOCKS      line29  PENDING
