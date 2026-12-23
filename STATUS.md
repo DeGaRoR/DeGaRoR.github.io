@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 09:49Z
+# WORKER-2 status, 2026-12-23 10:01Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -784,6 +784,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-reds2-2 card line MISSIONFEAS..SKISFLY pushed (HELPER-A, claude/ci-results-a0-reds2-2b bc6883024; 1c9c5bc43; 08:04-09:20, no cut): RADIALDIV PASS, SKISFLY PASS; MISSIONFEAS FAIL (2) (TAXI-HOME rows, 914.1 m); UNIFY FAIL/PASS/PASS/PASS ('TAIL the Cessna 172 (list:50) HOME>tw_ski ... FAULTS off'); ALTIPORT FAIL (1)/(2)/(3)/PASS, 6 rows (Cub tw_skib final under circuit height 828.2 m < 946, the doctored arrival guard, Cub w11a 190 members yielded, metal Cessna tw_ski damaged, tw_skia off-strip / broke up, tw_skib final under circuit height 852.7 m); WS109 PASS/FAIL (1)/PASS/PASS ('4 jodel:w4:student completed (no capsize) (capsized)'). SLOPE, PILOT, APSMOOTH running; then the reds on master 30bc6dbc9
 - reds-r47-b share b2 (master 30bc6dbc9): ARCHETYPES FAIL (1) / FAIL (3) / PASS / PASS, FLIGHTQ FAIL (1), SLOPE PASS, BETA PASS; 27 min, no cut; pushed f34ae395f. Share b3 (TOUR, ALTIPORT, DESTTO) started 09:29
 - ws553-a5 (HELPER-D): the 25-gate line wouldn't fit the cap (4/45 jobs in 50 min; OPENORDER's shards 10-17 min each), and a cut loses every verdict; stopped and rerun on the same built+applied tree in 5 lines (OPENORDER alone first), then master likewise. Already in: build 0, panelrules --selftest 0, --show exit 1, roster/digest/apply 0; --apply diffstat 42 files +826/-47 incl. built files (a cards-only diffstat added)
+- a0-reds2-2 card line SLOPE/PILOT/APSMOOTH pushed (HELPER-A ffa117d6e): PILOT PASS x3, SLOPE PASS, APSMOOTH PASS, no FAIL rows. (Note: APSMOOTH FAILs on master 30bc6dbc9 in reds-r47-b share b1.) The card's reds MISSIONFEAS, UNIFY, ALTIPORT, WS109 now running on master 30bc6dbc9
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
