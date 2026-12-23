@@ -28,3 +28,8 @@ tools/flight_core.js (5260.9 KB), index.html (21351.9 KB), dev.html (154.1 KB), 
 --bisect f:floats exit 0
 
 ##### G3 exit 0 (2026-12-23T22:31:25Z)
+
+##### G4 (2026-12-23T22:31:34Z): cd /workspace/wt-ws563-i && cd flyDiy && node --max-old-space-size=4096 tools/_ws563_alone_probe.js --bisect a:pusherPod >> /workspace/worker6/ws563-i-files/bisect.txt; echo "--bisect a:pusherPod exit $?"
+--bisect a:pusherPod exit 0
+
+##### G4 exit 0 (2026-12-23T22:32:14Z)
