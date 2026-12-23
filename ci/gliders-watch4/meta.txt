@@ -1,0 +1,7 @@
+HEAD 3177bef9b19ba96ab4575e2499e6868c2eb122a7
+start 2026-12-23T04:07:23Z
+build: build exit 0, never committed; build b44a000bac79
+end 2026-12-23T04:14:37Z
+nproc 4; node v22.23.5
+ref: 'HEAD of claude/gliders-wip (the commit after 507274ac5)' = 3177bef9b19ba96ab4575e2499e6868c2eb122a7 (wip's head was already 7e016a12e when fetched; the commit after 507274ac5 was taken, as the job says).
+job cmd as sent: cd flyDiy && node tools/build.js >/dev/null && <cmd.txt>; the build ran first in the same throwaway worktree, its output in build.log; nothing committed.

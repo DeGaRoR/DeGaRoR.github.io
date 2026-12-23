@@ -1,0 +1,10 @@
+DONE - gliders-watch4 (* Game, USER-ASKED, WS-524), ref 3177bef9b19ba96ab4575e2499e6868c2eb122a7, built (build b44a000bac79, exit 0), never committed. 5 logs whole.
+
+stdout (word for word):
+== base rc=0 536 -0.922 .. 0.943
+== half rc=0 536 -0.558 .. 0.46
+== quarter rc=0 536 -0.151 .. 0.001
+== zero rc=0 536 -0.119 .. -0.009
+== frozen rc=0 536 -0.967 .. 0.931
+
+Read from the logs: the trace rows at 15-17 s read thr 0.50 (half), 0.25 (quarter), 0.00 (zero), 1.00 (frozen, de held at -0.06).
