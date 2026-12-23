@@ -60,8 +60,53 @@ WEATHERPLAN	PASS
 WINDRASTER	PASS
 
 FAIL rows of those, word for word:
+  [AUDIO]   FAIL NUMBERS: 17 failure(s)
+  [AUDIO]   FAIL SELF-TEST "four-stroke firing at rpm/60 x cyl": NUMBERS is already red on the pristine sources - nothing to prove
+  [AUDIO]   FAIL SELF-TEST "BPF off a blade too many": NUMBERS is already red on the pristine sources - nothing to prove
+  [AUDIO]   FAIL SELF-TEST "the speed of sound mis-constant": NUMBERS is already red on the pristine sources - nothing to prove
+  [AUDIO]   FAIL SELF-TEST "engine rpm = prop rpm": NUMBERS is already red on the pristine sources - nothing to prove
+  [AUDIO]   FAIL SELF-TEST "a switched-off engine pulls": NUMBERS is already red on the pristine sources - nothing to prove
+  [AUDIO]   FAIL SELF-TEST "the two-stroke fallback lost": NUMBERS is already red on the pristine sources - nothing to prove
+  [AUDIO]   FAIL SELF-TEST "the custom count unread": NUMBERS is already red on the pristine sources - nothing to prove
+  [AUDIO]   FAIL SELF-TEST "the stall alpha deaf to the flaps": NUMBERS is already red on the pristine sources - nothing to prove
+  [AUDIO]   FAIL SELF-TEST the restored sources are the ones checked green - red: NUMBERS
+  [AUDIO]   FAIL SELF-TEST 417 / 425 mutations caught
+  [BEAMSIMD]   FAIL Cub, take-off (404 members): two at a time e158f2459555aa3c, flat e158f2459555aa3c, plain 398e45df324ff495
+  [BEAMSIMD]   FAIL Cub, crash (404 members): two at a time 63568d1b3be19b06, flat 63568d1b3be19b06, plain 42e04bb8c1dad8cf
+  [BEAMSIMD]   FAIL Cessna 172, take-off (495 members): two at a time 293a791bc0f6c101, flat 293a791bc0f6c101, plain b1c9a7bfb7fb9570
+  [BEAMSIMD]   FAIL Cessna 172, crash (495 members): two at a time 94d51514cea471c4, flat 94d51514cea471c4, plain 3e796304dba3d5c1
+  [CLOUDSOFT]   FAIL [potato] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+  [CLOUDSOFT]   FAIL [potato] the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const A = window.FLYDIY_AA, t = A && A.target && A.targ
+  [CLOUDSOFT]   FAIL [aaoff] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+  [CLOUDSOFT]   FAIL [aaoff] 5 the scene target at zero samples with a depth texture, the AA tier switched null -> off live, the page not reloaded (before null, after {"tier":"full","mark":0,"rt":{"samples":0,"depth":true,"w":300,"h":675}})
+  [CLOUDSOFT]   FAIL [aaoff] 6 the clouds live, the zero-sample copy ran 0 times in 12 frames, failed 0 (before {"active":true,"ready":true,"copies":0,"err":0,"rebind":0,"dc":1}, after {"active":true,"ready":true,"copies":0,"err":0,"rebind":0,"dc":1})
+  [SOFTGROUND] FAIL A the legacy roll stock:0 ends where master left it - [-23.14935803480735,1.3829161966981824,4.475500146967503] vs [-23.15037761398586,1.3828806457128475,4.471738711860101]
+  [SOFTGROUND]   FAIL A the legacy roll stock:1 ends where master left it - [-21.728290642817104,1.360486450373176,4.200976471817188] vs [-21.7282671902867,1.3604575999417852,4.201785506094915]
+  [SOFTGROUND]   FAIL A the legacy roll stock:2 ends where master left it - [-13.606389450536838,1.3307169997618007,5.820410340563764] vs [-13.606440958461443,1.3307080518741041,5.820174195380537]
+  [SOFTGROUND]   FAIL A the legacy roll stock:3 ends where master left it - [-18.729372163500038,1.3780160127643566,4.491505897811223] vs [-18.72923670033569,1.378012130947012,4.492018321450758]
+  [SOFTGROUND]   FAIL A the legacy roll stock:4 ends where master left it - [-0.6945219714258732,1.2090871789356916,0.3575702916581332] vs [-0.6944923875486265,1.2090871529092622,0.3573939569792884]
+  [SOFTGROUND]   FAIL A the legacy roll stock:5 ends where master left it - [-25.588817334031877,1.2306124879279776,4.6752526079790275] vs [-25.589146142309474,1.230550994604815,4.675246113282375]
+  [SOFTGROUND]   FAIL A the legacy roll stock:6 ends where master left it - [-24.436099518824243,1.4156725266122756,4.90411756102815] vs [-24.43629752818023,1.4156854907069345,4.904050507433613]
+  [SOFTGROUND]   FAIL A the legacy roll stock:7 ends where master left it - [-18.729372163500038,1.3780160127643566,4.491505897811223] vs [-18.72923670033569,1.378012130947012,4.492018321450758]
+  [SOFTGROUND]   FAIL A the legacy roll tri:0 ends where master left it - [-20.153748455570252,1.2813475086246033,16.60018654607999] vs [-20.155953725881947,1.281347527043989,16.598132814001907]
+  [SOFTGROUND]   FAIL A the legacy roll tri:1 ends where master left it - [-19.43436570744995,1.281672420115403,14.866161910109199] vs [-19.436249138098376,1.2816723491092676,14.864224512494346]
+  [SOFTGROUND]   FAIL A the legacy roll tri:2 ends where master left it - [-12.854579605938325,1.2805646001077844,6.602758688397633] vs [-12.855094994348669,1.2805646035274205,6.601869430556451]
+  [SOFTGROUND]   FAIL A the legacy roll tri:3 ends where master left it - [-16.739845668898468,1.2811905160603299,10.837045374288332] vs [-16.741020815841487,1.2811907998947656,10.835558977631072]
+  [SOFTGROUND]   FAIL A the legacy roll tri:4 ends where master left it - [-0.07584836188325418,1.2734406582556126,-0.11258929343182682] vs [-0.07581540431874127,1.2734406552888522,-0.11263526785613587]
+  [SOFTGROUND]   FAIL A the legacy roll tri:5 ends where master left it - [-21.216612867151575,1.3061484676123263,20.59173826605278] vs [-21.220504040557486,1.3059758405004975,20.58868416978552]
+  [SOFTGROUND]   FAIL A the legacy roll tri:6 ends where master left it - [-20.48349134884407,1.2809171202681986,17.820980810603466] vs [-20.486195585855725,1.280917090545182,17.81860624150381]
+  [SOFTGROUND]   FAIL A the legacy roll tri:7 ends where master left it - [-16.739845668898468,1.2811905160603299,10.837045374288332] vs [-16.741020815841487,1.2811907998947656,10.835558977631072]
+  [SOFTGROUND]   FAIL A all 16 legacy rolls bit-identical to 6ccacc63c - 0 / 16
+  [STOL]   FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: cub fly, pietenpol fly, tigermoth fly, stearman fly, camel fly, pittsAlike fly, sesqui fly, jodel fly, c172 fly, chinook fly, caravan fly, rv fly, spitfire fly, roadster fly, savannah fly, ul1 fly, floatplane fly, pusherPod fly, motorglider fly, radial fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly, beaver fly
+  [STOL]   FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+  [STOL]   FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  [STOL]   FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  [STOL]   FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+  [STOL]   FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+  [STOL]   FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+  [TAKEOFF]   FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 
-RERUN (started 2026-12-23T01:56:35Z): the other 400 core gates, in registry order, 10 batches of 40, each: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=<40 ids>; pushed as each batch ends. The two evidence files earlier gates had changed in the worktree (reports/evidence/ACCEPT|TESTFIELD/flights.json) were restored first.
+RERUN (first started 01:56:35Z; a 2nd container restart at ~02:27Z killed batch 00 at 5/58 jobs with no verdict yet; restarted 02:3xZ): the other 400 core gates, in registry order, 10 batches of 40, each: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=<40 ids>; pushed as each batch ends. The two evidence files earlier gates had changed in the worktree (reports/evidence/ACCEPT|TESTFIELD/flights.json) were restored first.
   batch 00: CLOUD,RADIALDIV,PILOTACT,TAXICLEAR,ALTIPORT,GLIDE,UNIFY,PLAN,LINEUP,SLOPE,SPAWNSEAT,SIMWORKER-START,ONEWAYLAND,TAILWHEEL... (40 ids) - pending
   batch 01: MASS,TREE,SKIN,UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,CTXRESTORE,GLLOSS,PHONEFX,PHONEBENCH,PHONETRIP,PHONELAND,PHONETAP,... (40 ids) - pending
   batch 02: DMGWIND,DMGNOSE,DMGFALL,DMGCLUSTERS,DMGINST,DMGFPS,DMGINTEGRITY,DMGSKIN,DMGSETTLE,DMGDRIVE,DMGNOSEOVER,DMGSKINGPU,DMGPAG... (40 ids) - pending
