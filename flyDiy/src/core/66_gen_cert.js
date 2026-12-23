@@ -52,7 +52,9 @@
 // ============================================================
 // THE CATEGORY'S LIMIT (GEN_CATEGORY, 60_gen_spec): the corners at its Nz, the ultimate at GEN_CERT's 1.5 x - a normal
 // build reads GEN_CERT.limit itself (3.8), to the bit
-const genCertLim = def => { const S = def && def.spec; return S && S.category && typeof genCatNz === 'function' ? genCatNz(S) : GEN_CERT.limit; };
+const genCertLim = def => { const S = def && def.spec; return S && S.category && typeof genCatNz === 'function' ? genCatNz(S, def.parts && def.parts.gauge && def.parts.gauge.W0) : GEN_CERT.limit; };
+// the negative limit (as a positive g): GEN_CERT.neg x the limit, or the class's own (the transport's -1.0 g, FAR 25.337(c))
+const genCertNegG = (def, L) => { const C = typeof GEN_CATEGORY !== 'undefined' && def && def.spec ? GEN_CATEGORY[def.spec.category] : null; return C && C.negG != null ? C.negG : GEN_CERT.neg * L; };
 const genCertUlt = def => genCertLim(def) * GEN_CERT.ult / GEN_CERT.limit;
 const GEN_CERT = {
   limit: GEN_LOAD_LIMIT,     // 23.337(a), the normal category's +3.8 g
@@ -1095,7 +1097,7 @@ function* genCertifySteps(def, opt) {
   };
   A('pullA', { V: VS.VA, nz: L, trim: true });                         // A: the stall at the limit
   A('pullD', { V: VS.VD, nz: L, trim: true });                         // D: the limit at the dive speed
-  A('negC', { V: VS.VC, nz: -GEN_CERT.neg * L, trim: true, thr: 0 });  // the negative limit at V_C
+  A('negC', { V: VS.VC, nz: -genCertNegG(def, L), trim: true, thr: 0 });  // the negative limit at V_C
   // the corners WITH the checked manoeuvre's pitching acceleration on top (23.423(b): nose up 39 n (n - 1.5) / V,
   // rad/s2, V in knots - written from the regulation's text as recalled, A0 to open it): a flown pull reaches the limit
   // with the elevator still going (the flown census: the fuselage's bottom member at the strut 1.4 x the trimmed
@@ -1400,7 +1402,7 @@ function* genCertifySteps(def, opt) {
       const f = UG.buildKg / W0;
       def.beams.forEach((b, i) => { if (b.cls === 'gear') { Ft[i] *= f; Fc[i] *= f; } });
     } }
-  return { v: GEN_CERT_V, key: genCertKey(def), nb, nN, limit: L, ult: genCertUlt(def), neg: -GEN_CERT.neg * L, m: GEN_CERT.m,
+  return { v: GEN_CERT_V, key: genCertKey(def), nb, nN, limit: L, ult: genCertUlt(def), neg: -genCertNegG(def, L), m: GEN_CERT.m,
            sink, dropNz: drop ? drop.nz : null, flownNz: flown ? flown.nz : null, flownReached: flown ? flown.reached : null,
            Ft, Fc, byT, byC, names, cases, speeds: VS, aero, nw: ground && ground.nw != null ? ground.nw : null,
            ms: { flight: tF - t0, bench: tB - tF, drop: tD - tB, total: tD - t0, cases: msC, frames: GEN_CERT_HOOK.steps - s0 },

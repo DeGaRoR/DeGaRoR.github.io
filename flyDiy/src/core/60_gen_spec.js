@@ -2105,14 +2105,32 @@ const GEN_OUTFIT = {
 //              builder's risk - +3.0, INFERRED; only the airliners' FAR 25 goes lower (+2.5), and they are not light
 //   sailplane  STRONG - the sailplanes (CS-22.337 utility, +5.3 at VA); a utility aeroplane's +4.4 sits under it
 //   aerobatic  CS-23 aerobatic, +6.0
+// THE RATING (WS-524, the user 23 Dec ~19:45-20:08: "a real G rating ... a list with clear names ... mapping the gs to the
+// aircraft classes", "That should replace the existing list", "map the FAR categories"): the same row, ONE list, the g in
+// each label, the old four at their indices (no saved build moves), two classes added. Read in the regulation text
+// (Deform 23 Dec): 14 CFR 23.337(a) (pre-2017 Part 23): normal n >= 2.1 + 24,000/(W+10,000) "except that n need not be
+// more than 3.8" (the CAP, reached at W <= 4,118 lb: the label's 3.8, flat here as every card flew), utility 4.4,
+// acrobatic 6.0; (b) the negative 0.4 x (0.5 x acrobatic; ours stays GEN_CERT.neg 0.4 for all but the transport, as it
+// flew). 14 CFR 25.337(b): the same formula, "may not be less than 2.5 and need not be greater than 3.8" (the transport's
+// law, on its design gross), (c) the negative -1.0 up to VC. CS-22.337: utility n1 +5.3 (the sailplane; CS-22 A +7.0).
+//   utility    CS-23 / FAR 23 utility +4.4 (the bush and STOL work)
+//   transport  CS-25 / FAR 25 +2.5 to +3.8 by its weight (law 'far25'), its negative -1.0 g (negG)
+// (the microlight's +3.0 is the game's own, above; "unlimited aerobatic" waits for its source)
 const GEN_CATEGORY = {
-  normal:    { nz: 3.8, name: 'normal' },
-  light:     { nz: 3.0, name: 'very light' },
-  sailplane: { nz: 5.3, name: 'strong (sailplanes)' },
-  aerobatic: { nz: 6.0, name: 'aerobatic' },
+  normal:    { nz: 3.8, name: 'normal (CS-23 / FAR 23) +3.8 g' },
+  light:     { nz: 3.0, name: 'microlight +3.0 g' },
+  sailplane: { nz: 5.3, name: 'sailplane (CS-22) +5.3 g' },
+  aerobatic: { nz: 6.0, name: 'aerobatic (CS-23 / FAR 23) +6.0 g' },
+  utility:   { nz: 4.4, name: 'utility (CS-23 / FAR 23) +4.4 g' },
+  transport: { nz: 2.5, law: 'far25', negG: 1.0, name: 'transport (CS-25 / FAR 25) +2.5 to +3.8 g' },
 };
-const GEN_CATEGORY_KEYS = ['normal', 'light', 'sailplane', 'aerobatic'];   // the cage's certCat row, in its order
-function genCatNz(S) { return (GEN_CATEGORY[S && S.category] || GEN_CATEGORY.normal).nz; }
+const GEN_CATEGORY_KEYS = ['normal', 'light', 'sailplane', 'aerobatic', 'utility', 'transport'];   // the cage's certCat row, in its order
+// the rating's limit g; Wkg (the design gross, kg) for a class whose law reads it (the transport's FAR 25.337(b))
+function genCatNz(S, Wkg) {
+  const C = GEN_CATEGORY[S && S.category] || GEN_CATEGORY.normal;
+  if (C.law === 'far25' && Wkg > 0) { const lb = Wkg / 0.45359237; return Math.max(2.5, Math.min(3.8, 2.1 + 24000 / (lb + 10000))); }
+  return C.nz;
+}
 // THE DRAG BUILD-UP'S CONSTANTS (PERF STUDY chantier 2, 2026-09-15; read by
 // 62_gen_aero genFusCdA). Every number is a flat-plate drag AREA in m2 or
 // a factor, with where it comes from. The skin's own coefficient per m2 of
@@ -6881,7 +6899,7 @@ function clampSpec(spec) {
   if (S.gear.towHook == null && S.cage && Math.round(+S.cage.towHook || 0) > 0) S.gear.towHook = ['nose', 'cg'][Math.min(2, Math.round(+S.cage.towHook)) - 1];
   if (!((S.gear.towHook === 'nose' || S.gear.towHook === 'cg') && (S.gear.type === 'taildragger' || S.gear.type === 'tricycle'))) delete S.gear.towHook;
   // (THE CATEGORY, GEN_CATEGORY: the key only off 'normal'; a design bake reads the cage's certCat row, as the tow hook)
-  if (S.category == null && S.cage && Math.round(+S.cage.certCat || 0) > 0) S.category = GEN_CATEGORY_KEYS[Math.min(3, Math.round(+S.cage.certCat))];
+  if (S.category == null && S.cage && Math.round(+S.cage.certCat || 0) > 0) S.category = GEN_CATEGORY_KEYS[Math.min(GEN_CATEGORY_KEYS.length - 1, Math.round(+S.cage.certCat))];
   if (!GEN_CATEGORY[S.category] || S.category === 'normal') delete S.category;
   // MONOWHEEL: THE SUNK MAINS - the share of the wheel's diameter inside the body (the cage's s1Sink, the join's); the
   // drag counts the rest, no leg in the stream. Absent at 0
