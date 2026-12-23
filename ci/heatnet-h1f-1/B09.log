@@ -1,0 +1,8 @@
+### B09 2026-12-23T17:31:20Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=DRAG,BIPLANE,MASS,TREE,SKIN,UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,CTXRESTORE,GLLOSS,PHONEFX,PHONEBENCH
+=== DRAG ===
+  ok     a bubble is cleaner than a flat screen (0.023 -> 0.010 m2)
+         the stock aeroplane's axial row: 0.475 m2 (the fiche read 0.574 with the gear inside it)
+GATE DRAG: PASS
+[run_gates] 1/12 jobs done · running PHONEFX 30 s, CTXRESTORE 8 s
+[run_gates] 1/12 jobs done · running PHONEFX 60 s, CTXRESTORE 38 s
+[run_gates] 2/12 jobs done · running PHONEFX 90 s, UISMOKE 26 s
