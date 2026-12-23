@@ -5,3 +5,88 @@ G2 exit 0: cd flyDiy && PROBE_CLEAR=all node --max-old-space-size=4096 tools/_ws
    PROBE_CLEAR=all --seq exit 0
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching  exit )
 files: ./ (11 files, from /workspace/worker6/ws563-h-files)
+
+== exit codes: PROBE_CLEAR=datum --seq 0; PROBE_CLEAR=all --seq 0
+
+== seq_datum.txt in full:
+a:cub	d351e7867eb0	355.72	0.05675
+a:pietenpol	38b9279851db	342.67	0.03948
+a:tigermoth	4fb90c1971e3	554.86	0.06779
+a:stearman	b43034985ef9	880.63	0
+a:camel	136726267d66	593.84	0.09435
+a:pittsAlike	fd6b64410596	516.15	0.04266
+a:sesqui	b0599b90302a	586.72	0.03948
+a:jodel	beb553074a20	336.86	0.15845
+a:c172	82e8c94e9f9d	642.78	0.09877
+a:chinook	abc13a861448	188.47	0
+a:caravan	1bab4f7a1f44	1140.42	0.06711
+a:rv	b535578c721e	455.82	0.0368
+a:spitfire	f8069d1cb442	1499.46	0.06711
+a:roadster	68f3bf6d4e68	388.00	0.33288
+a:savannah	ebfcde444126	347.04	0.06711
+a:ul1	47b84c2cab37	249.41	0.02871
+a:floatplane	24d723c25fa6	409.55	0.02523
+a:pusherPod	545c0341d5e5	314.09	0
+a:motorglider	55dad45a541d	193.16	0.01956
+a:radial	881b6d95bbf6	534.19	0.06871
+a:etrainer	31dd0d6480ec	265.59	0.06711
+a:ttail	736e4bc47787	556.14	0.08032
+a:vtail	d445f9584596	682.70	0.08032
+a:mw5	90e99c3c9c39	205.59	0
+a:archaeopteryx	debf200ac942	79.67	-
+a:ls4	d58a5e63998e	227.61	-
+a:da62	22aebee8d09c	794.36	0.07993
+a:twinBush	71c89dd55563	1207.32	0.07993
+a:skymaster	3441bed2383d	858.10	0.11853
+a:p38	f08b8c2a10fd	456.02	0.03774
+a:pushPull	62c53e7baec4	849.03	0.11853
+a:trimotor	c1faa4579c42	659.29	0.06711
+a:fourEngine	4a653f006f5c	764.17	0.03774
+a:beaver	8e5d12de2253	1118.20	0.16456
+f:cessna	0afcd6e139ff	653.28	0.07612
+f:floats	e8f28e4bb019	715.85	0.09877
+f:archaeopteryx_file	379fa617780c	79.67	-
+f:dc3	397fbf70c2d8	7560.39	0.47201
+
+== seq_all.txt in full:
+a:cub	d351e7867eb0	355.72	0.05675
+a:pietenpol	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:tigermoth	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:stearman	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:camel	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:pittsAlike	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:sesqui	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:jodel	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:c172	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:chinook	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:caravan	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:rv	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:spitfire	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:roadster	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:savannah	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:ul1	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:floatplane	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:pusherPod	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:motorglider	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:radial	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:etrainer	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:ttail	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:vtail	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:mw5	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:archaeopteryx	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:ls4	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:da62	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:twinBush	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:skymaster	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:p38	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:pushPull	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:trimotor	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:fourEngine	ERR Cannot read properties of undefined (reading 'export')	-	-
+a:beaver	ERR Cannot read properties of undefined (reading 'export')	-	-
+f:cessna	ERR Cannot read properties of undefined (reading 'export')	-	-
+f:floats	ERR Cannot read properties of undefined (reading 'export')	-	-
+f:archaeopteryx_file	ERR Cannot read properties of undefined (reading 'export')	-	-
+f:dc3	ERR Cannot read properties of undefined (reading 'export')	-	-
+
+== added.txt in full:
+ADDED CAGE_ACCESS CAGE_BOOMS CAGE_BRACE CAGE_COOL_HEADS CAGE_COOL_OPEN CAGE_COWL CAGE_COWL_SHELLS CAGE_DATUM CAGE_DOORSWING CAGE_ENG CAGE_ENG_LOST CAGE_FIN CAGE_FIN_SADDLES CAGE_FLOAT CAGE_GEAR CAGE_GEAR_HITCH CAGE_HANG CAGE_HANG_CUTS CAGE_HINGE CAGE_HULL CAGE_IN_GAME CAGE_IV_TIPS CAGE_JOIN CAGE_JOIN_PURE CAGE_JOIN_WING_CUTS CAGE_LIGHT CAGE_MEMBERS CAGE_POD_MESH CAGE_ROD_SOCKET CAGE_STAB CAGE_TIPFLOATS CAGE_TOW_RELEASE CAGE_UI CAGE_UI_LAZY CAGE_WING CAGE_WING_BAY GARAGE_SPEC QS_SEED_ENERGY cageJoinPlane2 cageJoinSpec cagePartMatch cageSkinMatrix cageSurfHinge cageSurfLine cageSurfPlane cageTailCuts cageTailIsV cageWingCuts cageWingStationCut
