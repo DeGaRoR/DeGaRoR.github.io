@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-23 05:55Z
+# WORKER-2 status, 2026-12-23 06:04Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **heatadv-1**, started 01:13Z
-- **tracecert2-m**, started 02:41Z
+- **planes-ws551-m1**, started 06:03Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -750,17 +750,18 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - HELPER-D's container rebooted ~05:11: car4-f (running since 04:13) lost before any push; restarted from scratch 05:13:53, about an hour late. pick_probe.js read by D: reads the card, boots the page in node (_page_node.js), casts rays, writes its JSON: nothing more. ws556-pick-1: EDITOR is not a gate id on 8e52e7504 (listed as missing)
 - ws556-pick-1 DROPPED (* Planes fleet fixes, 05:46: A0 moved it to another worker); HELPER-D told before it started; nothing pushed to claude/ci-results-ws556-pick-1. HELPER-D's queue: car4-f -> reds-rt-noderived -> a0-dc3-m1 -> skinvar-1
 - car4-f DONE on HELPER-D (* Garage, A0's CAR lane; 4491e7d35 vs master 8dec759d6): claude/ci-results-car4-f 9d6292bbc (two summary-correction commits after 963f18151; 9d6292bbc is right). PASS 27 / FAIL 5 (ENV 2). Branch-only red: BENCH 'FAIL every row has an explanation: missing chassis, engine, at the wheels, not carried'. Both sides: BENCHTIME (cessna172r wing loading 8426 ms B / 8838 ms M, limit 8000), DESIGNCHECK ('200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)'), PHONETAP ENV (SwiftShader, no real GPU). DRIVE-TRIP's CAR-CARD row ok on B, absent on M. HELPER-D now on reds-rt-noderived (05:52)
+- tracecert2-m DONE 06:03 here (* Pilot, base side of tracecert2-t, 3def14c76, no build; restarted after the 02:41 container restart): claude/ci-results-tracecert2-m 5a3529696. PASS 10 / FAIL 11 / NO VERDICT 1. FAIL: ALTIPORT, DMGTYRE (5), FLIGHTQ (1), HITBOX, JOINPARITY (3), ROUTE, SLOPE (3), TAXICLEAR, TOUR, UNIFY, WINGFLEX (1). PASS: PILOTCANFLY, CESSNAVREF, DEFAULT, DMGINST, LEAVES, PLAN, PROFILE, SPAWNSEAT, STAGES, WS109. RWYTREES NO VERDICT: shard 1/5 cut (ETIMEDOUT at 1800 s); shards 0, 2, 3, 4 PASS; not rerun yet. CORRECTED after the push: the runner's summary first counted RWYTREES as PASS (it read only the 4 GATE lines and missed the cut shard); fixed in 5a3529696 (4bcb55782 before it is an empty commit from a failed edit). Wall times per gate: run_gates' own table, in summary.txt. Runner bug noted: r1b.sh doesn't flag a cut shard when the gate's other shards print GATE lines; to fix once the Planes runs (which use r1b.sh) are done
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | planes-ws551-m1 |  |
-| 2 | planes-ws551-a2 |  |
+| 1 | planes-ws551-a2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
 | heatadv-3 | 01:59 | end | DONE  PASS 2 / FAIL 0 / NO VERDICT 0; heatadv-3 (* Engines heat (cooling revamp)): ref 0b780e28ce014de7df568e89b8cfe8864c8800e7 (claude/engines-heat-wip 0b780e28c, built here (side lane wtfix)), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 HEATNET        PASS; L01 COOL           PASS; FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:; ALL of HEATNET's lines (its === HEATNET === section of L01.lo |
+| tracecert2-m | 06:03 | end | FAIL  PASS 10 / FAIL 11 / NO VERDICT 1 (corrected by WORKER-2: RWYTREES shard 1/5 was cut, see the note); CORRECTION (WORKER-2, after the run): RWYTREES has 5 shards; shard 1/5 ended '[spawn error] ETIMEDOUT after 1800000 ms (exit code null)' with no GATE line (L01.log line 1334), so RWYTREES is NO VERDICT (cut), not PASS: the 4 PASS lines are shards 0, 2, 3 and 4. The runner missed the cut shard and did not rerun it alone. Its table row 'RWYTREES  FAIL  1800.0 s  [5 shards]' is run_gates' own wall-time row for the cut. Not rerun yet. (Commit 4bcb55782 before this one changed nothing: a failed |
 | heatadv-2 | 01:53 | end | FAIL  PASS 1 / FAIL 1 / NO VERDICT 0; heatadv-2 (* Engines heat (cooling revamp), replaces heatadv-1): ref e34907ee81c44a270f724c6289f2dabdae6b0e38 (claude/engines-heat-wip e34907ee8, built here), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 HEATNET        FAIL (3); L01 COOL           PASS; FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:; ALL of HEATNET's lines (its === HEATNET === section of  |
 | reds-pilotpage-1 | 01:50 | end | reds-pilotpage-1: GATE PILOTPAGE: FAIL (4); PILOTPAGE alone on master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, --jobs=1, no build; verdict from the gate's own GATE line; gates.log whole; FAIL / THROW rows, word for word:; FAIL cabin_expert (w1 circuit, expert, 0.3 min): no report read (    at /workspace/wt/flyDiy/tools/rollout_perf.js:418:19 /     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)); FAIL cub_expert (HOME,w3, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target /     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 /     at proc |
 | car1-a | 01:13 | end | car1-a: branch DRIVE-TRIP: FAIL;VEHICLE: PASS;TOW: FAIL;TRAILER: PASS / master DRIVE-TRIP: PASS;VEHICLE: PASS;TOW: FAIL;TRAILER: PASS; car1-a (* Garage, WS-531): branch 2fe53f33d823f89a654784227d938a96cc545eeb (claude/garage-car-1) vs master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, both built here; verdicts from each check's own GATE line; full logs run.log (branch) and master.log; exits: build exit 0 == _drive_trip_check exit 1 == _vehicle_check exit 0 == _tow_check exit 1 == _trailer_check exit 0; GATE lines:; FAIL rows, word for word:; DRIVE-TRIP's TRIP / LANE / PLAIN / RUNWAY / CARPLACES  |
