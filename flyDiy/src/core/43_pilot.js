@@ -393,6 +393,54 @@ function pilotCanFly(profile, def, strip, wind, opts) {
   return yes(needL);
 }
 
+// WS-546 (the user 23 Dec: the approach "drawn in the editor, and option for drawing them in the live game"): THE LINE OF AN END'S
+// APPROACH, PURE - for * World's editor overlay and the live game's line. planApproach(world, aero, k, def?) -> { path [[x, z, h]...]
+// from the final's start to the aim (world metres, h above the datum), gs (deg), aim (m past threshold k), faf (m out), source
+// ('record' when the end's record sets the slope or the aim, else 'computed'), verdicts [strings] } - k the end flown OVER when landing
+// (end 0: the landing runs along +hdg). The record's values as the pilot flies them (fly.ends[k], kit.papiGs[k]); where it sets
+// nothing, the plan's own rules without an aeroplane's state: the type's slope (def's ap.gs, else 3 deg) raised to the obstacle cone's
+// (siteRunwayModel, +5 %, never past 0.16), the aim at max(60 m, 0.12 len) on a short strip, 40 m on a long one, the final 1500 m.
+// Verdicts: where the line passes under 15 m over the ground and its trees
+function planApproach(world, aero, k, def) {
+  if (!aero || !(aero.len > 0)) return null;
+  const c = Math.cos(aero.hdg), sn = Math.sin(aero.hdg), u = k === 1 ? [-c, -sn] : [c, sn];
+  const thr = [aero.x - u[0] * aero.len / 2, aero.z - u[1] * aero.len / 2];
+  const E = aero.fly && Array.isArray(aero.fly.ends) && aero.fly.ends[k] && typeof aero.fly.ends[k] === 'object' ? aero.fly.ends[k] : {};
+  const num = v => v != null && v !== '' && isFinite(+v) ? +v : null;
+  const kitG = aero.kit && Array.isArray(aero.kit.papiGs) ? num(aero.kit.papiGs[k]) : null;
+  const A = def && def.params && def.params.ap ? def.params.ap : {};
+  let gsT = num(E.gs) ?? kitG, src = gsT != null || num(E.aim) != null ? 'record' : 'computed';
+  const verdicts = [];
+  const hasT = world && typeof world.terrainH === 'function';
+  const groundAt = (x, z) => hasT ? world.terrainH(x, z) : (aero.elev || 0);
+  if (gsT == null) {
+    let g = A.gs || Math.tan(3 / 57.3);
+    if (hasT && typeof siteRunwayModel === 'function') {
+      try { const M = siteRunwayModel(aero, world); const D = M && M.dir ? M.dir[(u[0] * M.dir[1].u[0] + u[1] * M.dir[1].u[1]) > 0 ? 1 : 0] : null;
+            if (D && D.reqGs > 0) { const g2 = Math.min(0.16, Math.max(g, 1.05 * D.reqGs)); if (g2 > g + 1e-4) verdicts.push('the obstacle cone asks ' + (Math.atan(g2) * 57.3).toFixed(1) + ' deg'); g = g2; } } catch (e) {}
+    }
+    gsT = Math.atan(g) * 57.3;
+  }
+  const aim = num(E.aim) != null ? Math.max(0, Math.min(aero.len / 2, +E.aim)) : aero.len < 700 ? Math.max(60, 0.12 * aero.len) : 40;
+  const base = Array.isArray(E.base) && isFinite(+E.base[0]) && isFinite(+E.base[1]) ? [+E.base[0], +E.base[1]] : null;
+  const fafB = base ? (thr[0] - base[0]) * u[0] + (thr[1] - base[1]) * u[1] : null;
+  const faf = Math.max(300, fafB != null && fafB > 0 ? fafB : num(E.faf) ?? 1500);
+  const g = Math.tan(gsT / 57.3), pA = [thr[0] + u[0] * aim, thr[1] + u[1] * aim], hA = groundAt(pA[0], pA[1]);
+  const path = [];
+  const n = Math.max(2, Math.ceil((faf + aim) / 100));
+  let low = null;
+  for (let i = 0; i <= n; i++) {
+    const d = (faf + aim) * (1 - i / n), x = pA[0] - u[0] * d, z = pA[1] - u[1] * d, h = hA + g * d;
+    path.push([+x.toFixed(1), +z.toFixed(1), +h.toFixed(1)]);
+    if (hasT && d > aim + 30) {
+      const gr = groundAt(x, z) + (typeof world.canopyH === 'function' ? world.canopyH(x, z, 20) : 0), cl = h - gr;
+      if (cl < 15 && (!low || cl < low.cl)) low = { cl, d: d - aim };
+    }
+  }
+  if (low) verdicts.push('the line passes ' + low.cl.toFixed(1) + ' m over the ground and its trees ' + Math.round(low.d) + ' m before the threshold');
+  return { path, gs: +gsT.toFixed(2), aim: Math.round(aim), faf: Math.round(faf), source: src, verdicts };
+}
+
 function makePilot(sim, def, world, opts) {
   // (SNOW-MUD LADDER, 15 Nov: an aerodrome's weather look (codes 20-22) is planned on its rung NOW - the world's soil - as
   // its wheels will feel it; a fixed code is itself)
