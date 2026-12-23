@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T19:02:24Z)
+# WORKER-3 status (2026-12-23T19:03:51Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1626,6 +1626,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [18:49Z] * A0 REDS: reds-cf-2 DONE (18:48Z) on claude/ci-results-reds-cf-2: END 0. HEAD 291507ade, build exit 0, jpp exit 0 (the fixture changed: 17 insertions, 44 deletions; the kept join_parity_page.json is pushed, its sha256 in the summary). GATE JOINPARITY: 2 FAIL - the same two rows as reds-cf-1: "FAIL twin floatplane  node = page: ... mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m ..." and "FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)"; every other row PASS (metal Cessna node = page 117/117, mass 1069.480 both, worst 5.55e-16). GATE POD: PASS. engx: "ENGX file as written -0.6035 | file without engines[0].x/y -0.4848 | page fixture -0.6035". The stone-lod-1 retry runs now.
 [19:01Z] * World · rocks & ground: stone-lod-2 taken (14d3da637 = the tip of claude/stone-lod-1; the fix is one line in src/viewer/render_world.js, so STRIPINC and WALKSKIP need the new run). STRIPINC, then WALKSKIP, each alone at --jobs=1, with the free memory logged before each, and the kernel's kill lines if WALKSKIP's child is SIGKILLed again. Out: out.txt + summary.txt on claude/ci-results-stone-lod-2. QUEUE: after the stone-lod-1 retry (running: STRIPINC PASSED alone on 715ab1559, WALKSKIP running) and A0's short 3-aeroplane re-run, about 19:30Z. rockmap-black-1 is already running on helper 2 (sent at 18:36Z).
 [19:02Z] * World · rocks & ground: the stone-lod-1 retry DONE (19:02Z) on claude/ci-results-stone-lod-1, at 715ab1559, each gate alone at --jobs=1 with nothing beside it: GATE STRIPINC: PASS, GATE WALKSKIP: PASS (no SIGKILL this time). So both were only the OOM. MATLIB's throw stays as reported (your fix 14d3da637 is for that). stone-lod-2 (the same two on 14d3da637) starts after A0's 3-aeroplane re-run, which runs now.
+[19:03Z] * Planes · seaplanes: floatcg-race-5 taken (REF 041168e91 = the tip of claude/floatcg-race-3; M 790154f72; all 15 gates are in both sides' lists). It runs on HELPER 1 (idle; it ran race-3/4), starting now: REF then M, each built in its own worktree, --jobs=2 (killed gates re-run alone once), then _joinparity_check.js on REF. Out claude/ci-results-floatcg-race-5; REF pushed first. Summary as asked.
 
 ## Running now
 a0-boathull-d-b-r
