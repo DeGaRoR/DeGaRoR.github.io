@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-23T06:11:16Z
+# WORKER-1 status, 2026-12-23T07:36:00Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -40,6 +40,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-gear-base  ref=14200bc10ce74f763b271b6dec9f18af4c44f389
 - planes-ws551-m2  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302 build
 - planes-ws551-a3  ref=d25fad23074329fdcb4cc27cf7d2cfcea889826b build
+- planes-ws561-1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-wf3b-2  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-cause-m1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 - pl-wslook-g1  ref=7affbc94521190133f5b86f693ccbece188d64f4
@@ -772,6 +773,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 05:55Z Planes: WS-551 jobs. planes-ws551-m2 (8dec759d6) then planes-ws551-a3 (d25fad230) set up, each built, the 26 gates --jobs=2 --verbose (all exist on both; no browser gate SKIPPED, SwiftShader here); a3's summary: the table by gate a3 vs m2 and, for every red on either side, the FAIL lines that differ. They run right after Livery's core run (6-10 h away; say if they should go elsewhere). planes-ws551-b1 DECLINED, as before: this worker never commits built files it regenerates (node tools/build.js on d25fad230 makes the same five).
 - 06:01Z Livery: ws547-1 STOPPED as asked (822c4ab48 stale): pushed PARTIAL to claude/ci-results-ws547-1 - lines 1 and 3 as before, core chunk 1 of 10 whole (43 gates, all PASS), chunk 2 cut mid-run, B not run; the summary says so on its first line. newcards-5-a (a1d3db5e0) moved to the front and STARTED 06:01Z, the sheet as queued. Then Planes' ws551-m2 / -a3.
 - 06:11Z A0 REDS: JOB reds-gear-base set up (gear.sh read first): ref 14200bc10 HEAD checked, gear.sh copied out (scratchpad, not /tmp) and run as sent with OUT=ci/reds-gear-base REF=7187fb26c; summary carries run.txt whole (END 0 last). Queued right after Livery's newcards-5-a (running since 06:01Z, two long gate lines, ~2-4 h) and before Planes' ws551 pair. DMGGEAR alone may take up to its 3 h cap.
+- 07:35Z Planes: JOB planes-ws561-1 set up behind the WS-551 pair: five points (01236b0a3 = 74c3a1fa3~1, 74c3a1fa3, 628b13aad, 048b94e8e, 8dec759d6), each its own fresh worktree, probe written in (never committed), built, _scratch_archcg.js then _arch_check.js --only=archaeopteryx; summary: CARD / DEF / LOW / SHAKEDOWN side by side, the archaeopteryx lines and GATE line per point. HELD for now: 8bcb9150c is not on origin yet (no claude/scratch-ws561, no such object), and this worker reads a probe before running it. Push it and it is released when read.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
