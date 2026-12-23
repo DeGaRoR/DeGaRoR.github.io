@@ -1,0 +1,6 @@
+ref: pl-prelink-8
+sha: 1a2af77a5ba590049b5f991bfcb43c7bd290be05
+cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --only=GROUNDPRELINK,GARAGEFIRST,PROGRAMS,BOOT,ROUNDTRIP,FRAMECOST,LIGHT,GFX,HWCOV,COMMITHYGIENE --jobs=1
+start: 2026-12-23T19:50:44Z
+end: 2026-12-23T20:32:05Z
+node: v22.24.0
