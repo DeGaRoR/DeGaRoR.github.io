@@ -1,1 +1,9 @@
-STARTED 2026-12-23T17:12:50Z: FRAMECOST at 5 steps (run.txt follows as it grows)
+NO VERDICT (stopped): reds-fc92-1 stopped at step 2 of 5 after an OOM kill of a FRAMECOST child (ran beside another battery: WORKER-4's error). Step 1 58785f053: GATE FRAMECOST: FAIL (2), rows in rows_58785f053.txt. The whole job is re-run alone; the results land here, in this folder, replacing this partial.
+
+== 58785f053 hotfix 86-91 (built)
+build exit 0
+FRAMECOST exit 1
+GATE FRAMECOST
+GATE FRAMECOST: FAIL (2)
+== 7da4f5836 hotfix 92: merge claude/ready/editor-wins-29
+build exit 0
