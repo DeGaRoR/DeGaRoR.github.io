@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 11:01Z
+# WORKER-2 status, 2026-12-23 11:02Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -796,6 +796,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws553-a7 (A0 Assist for * Garage · phone UI: c47b81eb4 built, panelrules --show/--selftest, COMMITHYGIENE; ~5 min) RUNNING here since 10:54 in a throwaway worktree (both lanes busy). ws553-a5: OPENORDER moved to WORKER-7 (ws553-a8); HELPER-D told to skip it and go on with branch L3, L5 and master L2-L5
 - ws553-a7 DONE 10:59 here: claude/ci-results-ws553-a7 6915214ef. c47b81eb4 built; panelrules --show exit 0 (GATE PANELRULES: PASS, the cessna172r+navigator row cleared), --selftest 0; COMMITHYGIENE PASS; no FAIL rows. Throwaway worktree removed
 - ws553-a7: A0 Assist dropped it (replaced, the code moved) after it had already finished and been pushed (6915214ef); the result stays on its branch, nothing more to do. ws553-a5's branch L3, L5 and master L2-L5 (minus OPENORDER) still wanted: HELPER-D on it, one line at a time
+- A0 Integration's defaults for cloud workers noted (results to claude/ci-results-<id>; a red matching master = known; OOM/timeout = split and retry once, else 'no verdict'; finish superseded jobs unless dropped). WORKER-2 already works that way. Procedural questions here are settled by the defaults: the local queue stays as background tasks under the 2 h cap (no detaching); PILOTPAGE stays NO VERDICT (no software-GL retry unless its owner asks). Archiving a helper session stays with the user
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
