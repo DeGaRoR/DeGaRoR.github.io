@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 14:49Z
+# WORKER-2 status, 2026-12-23 14:56Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -830,6 +830,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - zones-cook3 (* World under A0: re-cook on world/zones 3bd1970c8, the 02/20 patch 8 m further from the pond; same steps as zones-cook2, FF-push only if world/zones is still 3bd1970c8) QUEUED here in the side worktree right behind reds-cf-3 (running alone, at its last gates). Out claude/ci-results-zones-cook3
 - reds-cf-3 DONE 14:30 here (alone, no OOM, nothing cut): claude/ci-results-reds-cf-3 4d4d4287b, run.txt ends END 0, join_parity_page.json and every log in. jpp (--only metal) exit 0: the fixture 61 lines (+17/-44); JOINPARITY --selftest PASS (4 planted faults caught). GATE INSTANT: FAIL (4 row(s) differ): the CUB's halfW, roofY, noseDroop, dashBack, each 'objects 700/700 DIFFER 311 (noise 324)'; the metal Cessna's wgSpan now 'same' (961/961). INSTANTREL PASS. JOINPARITY 1 FAIL: 'twin floatplane node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598' (metal Cessna node = page PASS). POD PASS. zones-cook3 now running
 - zones-cook3 DONE 14:48 here: re-cook 2118d5d13 pushed to world/zones as a fast-forward of 3bd1970c8 (no force; 4 files +10/-10: premises_packs.json, city_packs.json, one jolene premises pack replaced and the old pruned; COMMITHYGIENE PASS; built files not committed). premises_cook exit 0 in 412 s, city_cook exit 0 in 19 s. The same 9 'premises dress site' errors (s36 s41 s54 s56 s57 s58 s67 s68 s83, each printed twice). PREMISES, ZONES, CITYCOOK PASS; PREMCOOK FAIL on the 47 mm row (the bumpy strip unparked on this older base, as World expected). Results claude/ci-results-zones-cook3 44fe156f8. ws550-3's master gates (m2) started
+- ws565-g1 p side in (HELPER-A, claude/ci-results-ws565-g1 abcb12546): p 94de2e1c1 PASS 3 / FAIL 6 / NO VERDICT 0, no cut. PASS STOL, PILOT x3, WS109 x4; FAIL TAKEOFF, ARCHETYPES (2 of 4 shards), ALTIPORT (3 of 4), TAILWHEEL (1), PILOTMATRIX (6 regressed), APSMOOTH. Caravan arch check: GATE ARCHETYPES PASS (circuit completes, full stop inside 700 s; 'vref-raised' at 207.6 s). m side (master 30bc6dbc9) started; the NEW-vs-same table after it
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
