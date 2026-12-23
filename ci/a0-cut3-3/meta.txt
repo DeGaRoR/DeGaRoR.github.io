@@ -19,3 +19,4 @@ L12: 2026-12-23T02:08:54Z -> 2026-12-23T02:41:03Z exit 1: node tools/run_gates_l
 L13: 2026-12-23T02:41:05Z -> 2026-12-23T02:55:54Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,SOAR,SNOWFLY,PREMCOOK
 L14: 2026-12-23T02:55:56Z -> 2026-12-23T03:46:04Z exit 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INSTANTREL,GEN,FLOATSCLASSIC-WATER,DMGDRIVE
 L15: 2026-12-23T03:46:06Z -> 2026-12-23T04:50:49Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISARDENT,WS109,TREECRASH
+L16: 2026-12-23T04:50:52Z -> 2026-12-23T05:01:14Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL

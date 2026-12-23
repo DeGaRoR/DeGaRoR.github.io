@@ -19,7 +19,7 @@ ok   C6 cessna172r_2026-11-08 the first chase frame after the cockpit hides gaug
 GATE GAUGECULL: PASS
 
 ──────── summary ────────
-GAUGECULL PASS   601.3 s
-total            601.3 s
+GAUGECULL PASS   622.3 s
+total            622.3 s
 
 BATTERY: PASS
