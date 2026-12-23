@@ -1,0 +1,68 @@
+brutus1-heads DONE
+IN SHORT (WORKER-5's reading of the table below): rows NEW on the card: PARTS (2: s1_/s2_ agIn/agOut/agBend/agTilt rows no part claims; root shows 1758 vs 1766), SKINMAT (1: crew material 'tow' with no finish), PROCURE (1: meridian|c172f|engine=io360 eff.toM 21 vs measured 25); and ENGCONFIG's 'the cards' row now also says four: DIFFERS (master: four: the saved file is the bake). Same on both: ENGCONFIG pushpull row, DESIGNCHECK post row, ARCHETYPES Caravan x2 + Archaeopteryx. Only on master: ARCHETYPES LS4-alike capsized. Green gates on the card were not run on master (the job file runs only the card's reds there). No crash, kill or timeout marker in either log.
+
+brutus1-heads - card 97d4274d0 (claude/a0-brutus-1, built here, never committed) vs master 9bc7a13a5 (its own built files, --no-build)
+Each red on the card was run once on master, as the job file says. Gates named by NAME.
+
+GATE lines
+  gate           | card | master
+  ENGHEADS       | PASS | (green on the card: not run on master)
+  ENGHEADS-PAGE  | PASS | (green on the card: not run on master)
+  ENGID          | PASS | (green on the card: not run on master)
+  GARAGEIDS      | PASS; PASS | (green on the card: not run on master)
+  ENGMESH        | PASS | (green on the card: not run on master)
+  ENGINEDIALS    | PASS | (green on the card: not run on master)
+  ENGCONFIG      | FAIL | FAIL
+  DESIGNCHECK    | FAIL | FAIL
+  ARCHETYPES     | PASS; PASS; FAIL (3); PASS | PASS; PASS; FAIL (3); FAIL (1)
+  PARTS          | FAIL | PASS
+  SKINMAT        | FAIL | PASS
+  PROCURE        | FAIL (1 of 3170) | PASS
+  UISMOKE        | PASS | (green on the card: not run on master)
+
+THE TABLE BY ROW (FAIL rows word for word; NEW = on the card only, same = on both, only on master)
+
+-- ENGCONFIG: card 2 FAIL rows, master 2
+  same   FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+  NEW    FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  only on master  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+
+  (the two 'the cards' rows differ only in the four: clause - card 'four: DIFFERS from the saved file (run --write after a deliberate change)', master 'four: the saved file is the bake')
+
+-- DESIGNCHECK: card 1 FAIL rows, master 1
+  same   FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+
+-- ARCHETYPES: card 3 FAIL rows, master 4
+  same   FAIL   Caravan-alike: the circuit completes — null
+  same   FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  same   FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  only on master  FAIL   LS4-alike: the circuit completes — capsized
+
+-- PARTS: card 2 FAIL rows, master 0
+  NEW    FAIL rows the editor renders that no part claims (they would vanish from the part tree) — s1_agIn s1_agOut s1_agBend s1_agTilt s2_agIn s2_agOut s2_agBend s2_agTilt
+  NEW    FAIL selecting the root does not show every row the editor renders — 1758 vs 1766
+
+-- SKINMAT: card 1 FAIL rows, master 0
+  NEW    FAIL crew: 1 material(s) with no finish — tow
+
+-- PROCURE: card 1 FAIL rows, master 0
+  NEW    FAIL  meridian|c172f|engine=io360: eff.toM 21 is the measured 25
+
+meta:
+start 2026-12-23T22:13:04Z
+card end 2026-12-23T23:10:41Z
+card reds: ARCHETYPES
+DESIGNCHECK
+ENGCONFIG
+PARTS
+PROCURE
+SKINMAT
+card gates without a GATE line: 
+master HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (want 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44)
+master run_gates --only=ARCHETYPES,DESIGNCHECK,ENGCONFIG,PARTS,PROCURE,SKINMAT exit 1
+end 2026-12-23T23:37:43Z
+nproc 4; node v22.23.5; card built in its own worktree (node tools/build.js from flyDiy/, as the job file says), never committed; master its own built files, --no-build; both from flyDiy/; job file brutus1-heads.txt (claude/a0-hp3-jobs 865b6f00c). reds-ws582-3 ran beside it (one node process at a time).
+HEAD checked
+build exit 0
+card run_gates exit 1
+

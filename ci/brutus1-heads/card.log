@@ -1,0 +1,1163 @@
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 30 s, GARAGEIDS/1 30 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 60 s, GARAGEIDS/1 60 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 90 s, GARAGEIDS/1 90 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 120 s, GARAGEIDS/1 120 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 150 s, GARAGEIDS/1 150 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 180 s, GARAGEIDS/1 180 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 210 s, GARAGEIDS/1 210 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 240 s, GARAGEIDS/1 240 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 270 s, GARAGEIDS/1 270 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 300 s, GARAGEIDS/1 300 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 330 s, GARAGEIDS/1 330 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 360 s, GARAGEIDS/1 360 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 390 s, GARAGEIDS/1 390 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 420 s, GARAGEIDS/1 420 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 450 s, GARAGEIDS/1 450 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 480 s, GARAGEIDS/1 480 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 511 s, GARAGEIDS/1 510 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 541 s, GARAGEIDS/1 541 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 571 s, GARAGEIDS/1 571 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 601 s, GARAGEIDS/1 601 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 631 s, GARAGEIDS/1 631 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 661 s, GARAGEIDS/1 661 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 691 s, GARAGEIDS/1 691 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 721 s, GARAGEIDS/1 721 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 751 s, GARAGEIDS/1 751 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 781 s, GARAGEIDS/1 781 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 811 s, GARAGEIDS/1 811 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 841 s, GARAGEIDS/1 841 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 871 s, GARAGEIDS/1 871 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 901 s, GARAGEIDS/1 901 s
+[run_gates] 0/17 jobs done · running GARAGEIDS/0 931 s, GARAGEIDS/1 931 s
+[run_gates] 1/17 jobs done · running GARAGEIDS/0 961 s, ENGHEADS-PAGE 27 s
+[run_gates] 1/17 jobs done · running GARAGEIDS/0 991 s, ENGHEADS-PAGE 57 s
+[run_gates] 1/17 jobs done · running GARAGEIDS/0 1021 s, ENGHEADS-PAGE 87 s
+[run_gates] 1/17 jobs done · running GARAGEIDS/0 1051 s, ENGHEADS-PAGE 117 s
+[run_gates] 1/17 jobs done · running GARAGEIDS/0 1081 s, ENGHEADS-PAGE 147 s
+[run_gates] 2/17 jobs done · running ENGHEADS-PAGE 177 s, ARCHETYPES/0 27 s
+[run_gates] 2/17 jobs done · running ENGHEADS-PAGE 207 s, ARCHETYPES/0 57 s
+[run_gates] 2/17 jobs done · running ENGHEADS-PAGE 237 s, ARCHETYPES/0 87 s
+[run_gates] 2/17 jobs done · running ENGHEADS-PAGE 267 s, ARCHETYPES/0 117 s
+[run_gates] 2/17 jobs done · running ENGHEADS-PAGE 297 s, ARCHETYPES/0 147 s
+[run_gates] 2/17 jobs done · running ENGHEADS-PAGE 327 s, ARCHETYPES/0 177 s
+[run_gates] 2/17 jobs done · running ENGHEADS-PAGE 357 s, ARCHETYPES/0 207 s
+[run_gates] 2/17 jobs done · running ENGHEADS-PAGE 387 s, ARCHETYPES/0 237 s
+[run_gates] 2/17 jobs done · running ENGHEADS-PAGE 417 s, ARCHETYPES/0 267 s
+[run_gates] 2/17 jobs done · running ENGHEADS-PAGE 447 s, ARCHETYPES/0 297 s
+[run_gates] 2/17 jobs done · running ENGHEADS-PAGE 478 s, ARCHETYPES/0 328 s
+[run_gates] 2/17 jobs done · running ENGHEADS-PAGE 508 s, ARCHETYPES/0 358 s
+[run_gates] 2/17 jobs done · running ENGHEADS-PAGE 538 s, ARCHETYPES/0 388 s
+[run_gates] 2/17 jobs done · running ENGHEADS-PAGE 568 s, ARCHETYPES/0 418 s
+[run_gates] 2/17 jobs done · running ENGHEADS-PAGE 598 s, ARCHETYPES/0 448 s
+[run_gates] 2/17 jobs done · running ENGHEADS-PAGE 628 s, ARCHETYPES/0 478 s
+[run_gates] 2/17 jobs done · running ENGHEADS-PAGE 658 s, ARCHETYPES/0 508 s
+[run_gates] 2/17 jobs done · running ENGHEADS-PAGE 688 s, ARCHETYPES/0 538 s
+[run_gates] 2/17 jobs done · running ENGHEADS-PAGE 718 s, ARCHETYPES/0 568 s
+[run_gates] 3/17 jobs done · running ARCHETYPES/0 598 s, ARCHETYPES/1 6 s
+[run_gates] 3/17 jobs done · running ARCHETYPES/0 628 s, ARCHETYPES/1 36 s
+[run_gates] 3/17 jobs done · running ARCHETYPES/0 658 s, ARCHETYPES/1 66 s
+[run_gates] 3/17 jobs done · running ARCHETYPES/0 688 s, ARCHETYPES/1 96 s
+[run_gates] 3/17 jobs done · running ARCHETYPES/0 718 s, ARCHETYPES/1 126 s
+[run_gates] 4/17 jobs done · running ARCHETYPES/1 156 s, ARCHETYPES/2 16 s
+[run_gates] 4/17 jobs done · running ARCHETYPES/1 186 s, ARCHETYPES/2 46 s
+[run_gates] 4/17 jobs done · running ARCHETYPES/1 216 s, ARCHETYPES/2 76 s
+[run_gates] 4/17 jobs done · running ARCHETYPES/1 246 s, ARCHETYPES/2 106 s
+[run_gates] 4/17 jobs done · running ARCHETYPES/1 276 s, ARCHETYPES/2 136 s
+[run_gates] 4/17 jobs done · running ARCHETYPES/1 307 s, ARCHETYPES/2 166 s
+[run_gates] 4/17 jobs done · running ARCHETYPES/1 337 s, ARCHETYPES/2 196 s
+[run_gates] 4/17 jobs done · running ARCHETYPES/1 367 s, ARCHETYPES/2 226 s
+[run_gates] 4/17 jobs done · running ARCHETYPES/1 397 s, ARCHETYPES/2 256 s
+[run_gates] 4/17 jobs done · running ARCHETYPES/1 427 s, ARCHETYPES/2 286 s
+[run_gates] 4/17 jobs done · running ARCHETYPES/1 457 s, ARCHETYPES/2 316 s
+[run_gates] 4/17 jobs done · running ARCHETYPES/1 487 s, ARCHETYPES/2 346 s
+[run_gates] 4/17 jobs done · running ARCHETYPES/1 517 s, ARCHETYPES/2 376 s
+[run_gates] 4/17 jobs done · running ARCHETYPES/1 547 s, ARCHETYPES/2 406 s
+[run_gates] 5/17 jobs done · running ARCHETYPES/2 436 s, ARCHETYPES/3 3 s
+[run_gates] 5/17 jobs done · running ARCHETYPES/2 466 s, ARCHETYPES/3 33 s
+[run_gates] 5/17 jobs done · running ARCHETYPES/2 496 s, ARCHETYPES/3 63 s
+[run_gates] 5/17 jobs done · running ARCHETYPES/2 526 s, ARCHETYPES/3 93 s
+[run_gates] 5/17 jobs done · running ARCHETYPES/2 557 s, ARCHETYPES/3 123 s
+[run_gates] 5/17 jobs done · running ARCHETYPES/2 587 s, ARCHETYPES/3 153 s
+[run_gates] 5/17 jobs done · running ARCHETYPES/2 617 s, ARCHETYPES/3 183 s
+[run_gates] 5/17 jobs done · running ARCHETYPES/2 647 s, ARCHETYPES/3 213 s
+[run_gates] 5/17 jobs done · running ARCHETYPES/2 677 s, ARCHETYPES/3 243 s
+[run_gates] 5/17 jobs done · running ARCHETYPES/2 707 s, ARCHETYPES/3 273 s
+[run_gates] 5/17 jobs done · running ARCHETYPES/2 737 s, ARCHETYPES/3 303 s
+[run_gates] 5/17 jobs done · running ARCHETYPES/2 767 s, ARCHETYPES/3 333 s
+[run_gates] 5/17 jobs done · running ARCHETYPES/2 797 s, ARCHETYPES/3 363 s
+[run_gates] 5/17 jobs done · running ARCHETYPES/2 827 s, ARCHETYPES/3 393 s
+[run_gates] 5/17 jobs done · running ARCHETYPES/2 857 s, ARCHETYPES/3 423 s
+[run_gates] 6/17 jobs done · running ARCHETYPES/3 453 s, PROCURE 27 s
+[run_gates] 6/17 jobs done · running ARCHETYPES/3 483 s, PROCURE 57 s
+[run_gates] 6/17 jobs done · running ARCHETYPES/3 513 s, PROCURE 88 s
+[run_gates] 6/17 jobs done · running ARCHETYPES/3 543 s, PROCURE 118 s
+[run_gates] 6/17 jobs done · running ARCHETYPES/3 573 s, PROCURE 148 s
+[run_gates] 7/17 jobs done · running ARCHETYPES/3 603 s, ENGCONFIG 20 s
+[run_gates] 7/17 jobs done · running ARCHETYPES/3 633 s, ENGCONFIG 50 s
+[run_gates] 7/17 jobs done · running ARCHETYPES/3 663 s, ENGCONFIG 80 s
+[run_gates] 7/17 jobs done · running ARCHETYPES/3 693 s, ENGCONFIG 111 s
+[run_gates] 7/17 jobs done · running ARCHETYPES/3 724 s, ENGCONFIG 141 s
+[run_gates] 7/17 jobs done · running ARCHETYPES/3 754 s, ENGCONFIG 171 s
+[run_gates] 7/17 jobs done · running ARCHETYPES/3 784 s, ENGCONFIG 201 s
+[run_gates] 7/17 jobs done · running ARCHETYPES/3 814 s, ENGCONFIG 231 s
+[run_gates] 7/17 jobs done · running ARCHETYPES/3 844 s, ENGCONFIG 261 s
+[run_gates] 7/17 jobs done · running ARCHETYPES/3 874 s, ENGCONFIG 291 s
+[run_gates] 8/17 jobs done · running ARCHETYPES/3 904 s, UISMOKE 8 s
+[run_gates] 8/17 jobs done · running ARCHETYPES/3 934 s, UISMOKE 38 s
+[run_gates] 8/17 jobs done · running ARCHETYPES/3 964 s, UISMOKE 68 s
+[run_gates] 8/17 jobs done · running ARCHETYPES/3 994 s, UISMOKE 98 s
+[run_gates] 8/17 jobs done · running ARCHETYPES/3 1024 s, UISMOKE 128 s
+[run_gates] 9/17 jobs done · running UISMOKE 158 s, DESIGNCHECK 15 s
+=== UISMOKE ===
+the welcome: a rig on localhost and ?mode=sandbox skip every screen, FLYDIY_MODE 'sandbox', nothing held
+the career flag: ?career=1 and ?mode=career -> FLYDIY_MODE 'career' (no screen); ?career=10 / ?career=0 -> the sandbox; the career READY (G2740); ?mode=career chooses a career (FLYDIY_CAREER_ID), ?career=1 none (G3360)
+the career flag in app.js: 36 calls into the career outside its page half, every one behind CAREER_DEV (?career=1 -> flydiy.career.dev; the welcome career -> flydiy.career.<FLYDIY_CAREER_ID>; the sandbox keeps flydiy.player)
+the wallet in app.js: 10 calls into the economy outside its page half, every one behind CAREER_DEV; the save asks first (the sandbox: never)
+the story in app.js: 15 calls into the story outside its page half, every one behind CAREER_DEV; the half behind STORY_PAGE (the player's career; ?career=1 keeps none)
+the loading view in app.js: behind ?career=1 / ?freight=1 (FREIGHT_PAGE), the door and the entry with it; the stop carries the accepted items; freight_load.js lazy
+the strapped load in app.js: behind ?career=1 / ?freight=1, aboard at the roll-out after the fingerprint, off in the shed, the stop's next stage; freight_strap.js lazy
+map: the map screen and its pack are lazy names only (no static tag, nothing inlined)
+map: the MAP entry: none in the sandbox (no flag, ?map=10, ?scenery=1); one with ?map=1 or in the career mode; nothing of the screen fetched before the press, then the pack and the screen
+map: the list is the whole interface (no right panel, no provider tabs; the switch Contracts · Fleet · Pilots · Market on top): 11 rows (type dot, title, pay, mark), the customers the contractor sections (2 + 3 + 2 + 2 + 2 = 11), coloured by type {"survey":2,"cargo":6,"pax":1,"build":2}
+map: every paragraph (11): who + what + the pay, the runways condensed ("Copperhead Mine Street 250 × 18 m gravel, 347 m up → Greywater Dock 1 500 m water lane · 14 km"), the ✗'s reason, ONE button (Track); no per-plane table
+map: ✓ / ✗ only on surface vs gear against the fleet: parts ✗ "No one plane of yours lands on both water and land (Copperhead Mine Street, Greywater Dock)."; payload / seats / runs never move a mark; an amphibian clears them; wheels-only ✗ water, floats-only ✗ land; builds unmarked
+map: the place filter: 31 places (Jolene AFB 8, Fishing Village Strip 2, Greywater Dock 2, Cedar Harbour Seaplane Base 2, Copperhead Mine Street 4, East Point Clearing 1, Skyline Altiport 3, Cannery Runway 0, Old Community Runway 0, New Community Runway 0, Mountainside Strip 0, Hiking Strip 0, Cabin Strip 0, Cabin Lake 0, Ardent Altiport 0, Cove Land 0, Cove Sea 0, Cabin Lake Meadow 0, The Ridge 0, Bear Hilltop 0, Forest Air Club 0, Plateau Wild Strip 0, Top of the World Strip 0, Barely A Strip 0, Sand Bar 0, High Lake 0, Pacific Airfield 0, Pacific Airfield Gravel 0, Long Lake 0, Glider Field 0, Deer's Bar 0), each listing exactly the contracts involving it, under "At <place> ✕"
+map: Track: one gesture accepts and tracks, a second tap untracks; the tracked row starred
+map: the map: a badge per place at the fit (19 px), names + 22 hotspots from the second step (24 px), rings + counts + places + runway facts closer (34 px), close up every runway at true scale (Jolene AFB 13/31 and 02/20 with their designators; the lane buoyed, the gravel edge-marked); the open contract ringed in its type colour
+map: the infrastructure: at the fit 16 settlements, 92 main roads, the tramway (2 stations); from 2x all 138 roads (1 tracks dashed); from 3x 427 houses + 195 site footprints; the bands 0 / 1 / 2 by zoom; the labels from the middle zoom clear of the badges (the town and the cannery named once); nothing of it a tap target, pointer-events none
+map: no auto-zoom: opening a row (any list), the switch, a marker or a place filter leaves the view as it was
+map: the gear rule equals 25_airfield.js stripAllows on the 8 strips x 4 gears
+map: ONE LOOK: the screen reads editor.css's 17 --ed-* tokens (16 used, none restated, no --mm-* left); IBM Plex Sans upright everywhere (33 font rules, no serif face / italic / IM Fell / Georgia); the verbs .verb.pri / .verb, the selects the rows', the switch the segmented control, the zoom and scale the plate; the labels by size and weight (town 700 16 px > village 14 > works 12.5)
+map: NOHOVER: no title= / hover in the map screen or its entry; R1: every target >= 48 px; R20: the map (none) and the list / sheet (pan-y) apart; no image drag or text selection; the picture is the user's AI map (media/map/jolene_art.1b6f317e.jpg)
+map: the real record (a new career, careerNew + careerMapRecord): 20 rows (4 + 4 + 4 + 4 + 4), every paragraph contractPay's pay, both ends, no unresolved key, ONE Track; the voucher's Cub (wheels) marks 3 water jobs ✗, the rest ✓
+map: the real fleet: the Cub judged by its certificate's gear, a kit not read yet left out; both drawn where they stand; the aerobatic box held out
+map: the night line (G2665): 6 night jobs on new careers' maps, each paragraph states its window, every runway lit / unlit and the moon ("arrive 00:00-01:00 · Old Community Runway lit · Copperhead Mine Street lit · crescent moon, down · night pay +15 %, moonless +20 %"); 1 unlit water jobs at night ✓ for a fleet on floats (never a ✗)
+map: MAP-GROUP (G2710): 7872 group x sort x filter views (each filter at each value, every pair, with and without the place filter; the fixture and the real record) deterministic and order-proof; the sections in the legend's / CONTRACT_PROVIDERS' order, shown + hidden = the unfiltered count, each filter's "n hidden" its own; the order monotone, ties by id; the tracked row first and never gone (5024 times outside the filters, marked); ✓ / ✗ unchanged; 4 night jobs tagged; the map's rings and badges follow the list (31 places dimmed by "water")
+map: MAP-EDGE (G2730): the painting's edge sampled as a ring (48 segments a side, the outer 0.3-1.5 %, the img's look saturate(1.08) contrast(1.02) applied; the band's mean exactly, 2.9 levels from the sea under the waves, the land unseen), ONE 374x457 canvas in the stage (the painting's transform; baked once per painting in a worker - the same functions, byte for byte - or after the img's decode, never in place()), faded over 397 px (14 %) with a 43 px rim over the painting; the outer colour = the page's #004279 exactly (max 0 over 5416 texels); the seam <= 1 levels, the fade's steps <= 2, the painting untouched inside the rim; no pointer
+map: the Fleet: 2 rows (✈, the name, the payload), the paragraph "Tied down at Jolene AFB 13/31. 2 seats · 90 kg payload · on wheels · 375 km range · 113 km/h Not certified: run the bench", no button; the place filter; a marker per aeroplane at its base, sized to the zoom (17 -> 31 px)
+map: the Pilots (real record): Brian (hired), Bryce (4000), Remy (1500), Megan (7000); a row each (initials, the name, flights / the fee), the paragraph (the line, flies like, the traits, the place), Hire or Flies next + Fire; kit a marker at HOME; the fixture: with the career
+map: the Market: 4 models of 4 makers (validated builds only; seats, payload, gear, range, the price, the gear chosen here, ONE Buy / Take free in the sandbox; the voucher pays a stock Scout), 4 used listings (where they stand, the facts, the price, Buy where it stands), each a marker at its aerodrome; the drawing board rows
+the loading screen: 25 steps in order, lifted on frame 0
+the sandbox without the flag: no FLYDIY_CAREER, no career plate
+the sandbox without the flags: no FLYDIY_FREIGHT, no LOAD entry
+the sandbox without the flags: no FLYDIY_STRAP, no strap drawing
+the boot without an armed route: the door up (window.ROUTE_DRAW), route_draw.551be74d.js never asked for
+the sandbox without the flag: no FLYDIY_ECON, no wallet line
+the full game's plane shelf: no Test flight (hidden by its markup, never wired: the Lab's alone)
+the Fly button: no pulse untouched; touched, it pulses (an outline while it loads, lit when ready); reduced motion: a still ring
+manual controls: a key flew it, the AP took it back in TAXI
+honest readings: AGL 0.00 m standing, 40.00 m lifted 40 (the pilot's own datum read -0.05); IAS "5" at 5.4 km/h; fly on: a new leg in place (TAXI), not a reset
+one To: taxiing kept, on a leg replan, stopped leg from apron HOME (the From derived), the aeroplane never moved
+the start chooser (FLYDIY_START): a powered plane, 8 of 9 starts usable (field, water), 10 destinations; every start's id parses back to its mode (bare field ids too); go() refused out of the garage ("the chooser starts from the garage")
+the player's To kept through a fit: SEA wanted, the wheels fly the circuit (G3078)
+the clock: both route rows ("20:30 · 21 Jun", no wait select - the time menu's); a wait in flight is refused, the clock unmoved
+PREM-S2: the sandbox's base line "Home base · the WWII hangar"; two hangars -> a select (HOME, A0), picking moves the garage; the Fleet: in the medium hangar at Home Strip / out at Morford Airfield (greyed) / away -> brought home (in the medium hangar at Home Strip); "fly from there" moved the garage to A0
+STORAGE: the view (inside 1/2, outside 1/6, long-term 1) and a refusal with its reason; the panel PARKED (WS-551): no button binds, open() refuses
+PRICE-CAL: the Fleet's Sell - live at its price on the Cub, greyed in the tutorial on the Jodel, none on the Rufus; the sale sells and clears the slot (the tile asks first: GATE FLEET)
+load test: HELD — limit 0.59% ultimate 0.88% of semispan
+bench check: FLIES A CIRCUIT — 460 kg, climb 3.37 m/s, take-off 216 m
+bench density altitude: DA 1614 m — 328 m take-off, 2.51 m/s climb on 83% power, service ceiling 5244 m
+bench crosswind limit: the plaque row reads 2.0 m/s · roll 10.1 m · 13° off, and "> 10 m/s" above the cap
+accept: the plaque has no proved-in-flight rows without a leg, prints the leg (127 km/h TAS, 163.6 min, 346 km), and withdraws it under another fingerprint
+bench wing loading: HELD — limit 0.59% ultimate 0.88% of semispan
+roll out reads the certificate, and is never locked
+mode: workshop in the garage
+editor panel bridge wired; width reaches the inset
+garage -> roll out -> TAXI, mode: flight
+skip to line-up: 125 m from the taxi to the hold, pilot in HOLD, the button stands down
+the autopilot toggle (G3325): in sight, on by default, handed over and back
+the controls strip (CONTROLS-STRIP): in flight by default, AP amber / HAND white, transforms only, throttle 6 % (ctl 6 %), gear cell hidden (fixed gear), the interface switch off and on
+rail fly: route / drawn / start / patterns / engines / controls - 13 rows, 5 pills
+rail view: camera / instruments / map / trace / screen - 22 rows, 11 pills
+rail sky: weather / night / ground - 7 rows, 2 pills
+rail graphics:  - 1 rows, 1 pills
+rail audio: sound - 14 rows, 0 pills
+rail dev (behind the dev toggle): scenery / world / log / overlays / clouds - 6 rows, 3 pills (the covering hidden with #bSkin: no model on the stand here)
+the persona (G3324): DEV off - none, the expert flies; DEV on - 21 rows and pills
+FLY > drawn route opened: route_draw.551be74d.js asked for once (its first demand)
+graphics: 4 rows and 7 pills flat, every one reached through the rail (the door + the map, the meter, the log)
+the graphics screen: 57 options, every one on a page (display ground trees grass plants sky water effects town colour ui)
+the test mode: entered from DEV, the solver held 60 frames, its way out offered, left
+the shed rail: 7 items (camera display night controls graphics audio legend), the clouds a fold of night; both rails' graphics open the one screen
+the seam holds: 22 flight ids, 21 workshop ids, 17 retired
+G1090 the top bar holds one size over 47 texts (29 phase labels): desktop 540 x 143, desktop small 448 x 76, phone screen x 132, phone small screen x 76; the pilot's area 35 px, two lines clamped + the plan line
+ran app block: raf x1987, handlers wired: _ce1001 _ce1009 _ce1012 _ce1018 _ce102 _ce1022 _ce1028 _ce1032 _ce1036 _ce1040 _ce1044 _ce105 _ce1052 _ce1058 _ce1061 _ce1068 _ce1069 _ce1073 _ce1074 _ce1075 _ce1076 _ce1077 _ce1078 _ce108 _ce1098 _ce1103 _ce1104 _ce1105 _ce1106 _ce1107 _ce111 _ce1110 _ce1114 _ce1118 _ce1122 _ce1126 _ce1130 _ce1134 _ce1138 _ce114 _ce1142 _ce1146 _ce1151 _ce1152 _ce1153 _ce1156 _ce1160 _ce1164 _ce1168 _ce1175 _ce1178 _ce1183 _ce1184 _ce1186 _ce1187 _ce1188 _ce1191 _ce1195 _ce1199 _ce1203 _ce1209 _ce1216 _ce1220 _ce1224 _ce1228 _ce1232 _ce1236 _ce124 _ce1240 _ce1244 _ce1248 _ce1252 _ce1256 _ce1262 _ce1266 _ce1270 _ce1273 _ce1279 _ce1282 _ce1283 _ce1284 _ce1287 _ce1297 _ce1298 _ce1302 _ce1305 _ce1313 _ce1316 _ce1320 _ce1324 _ce1328 _ce1334 _ce1339 _ce1340 _ce1342 _ce1343 _ce1344 _ce1347 _ce1351 _ce1355 _ce1359 _ce1363 _ce1367 _ce1371 _ce1375 _ce1386 _ce1390 _ce1394 _ce1398 _ce1406 _ce1412 _ce1415 _ce1419 _ce143 _ce1442 _ce1447 _ce1451 _ce1459 _ce1462 _ce1469 _ce1477 _ce1481 _ce1485 _ce1491 _ce1499 _ce1502 _ce1509 _ce1517 _ce1521 _ce1525 _ce1531 _ce1539 _ce1542 _ce1546 _ce1553 _ce1561 _ce1565 _ce1569 _ce1575 _ce1583 _ce1586 _ce159 _ce1590 _ce1597 _ce1605 _ce1613 _ce1614 _ce1617 _ce1626 _ce1632 _ce164 _ce1640 _ce1643 _ce1647 _ce1654 _ce1662 _ce1666 _ce1670 _ce1676 _ce1684 _ce1687 _ce1694 _ce1702 _ce1706 _ce1710 _ce180 _ce185 _ce201 _ce206 _ce222 _ce227 _ce243 _ce248 _ce264 _ce269 _ce288 _ce307 _ce326 _ce34 _ce345 _ce364 _ce383 _ce39 _ce404 _ce415 _ce423 _ce426 _ce432 _ce436 _ce442 _ce446 _ce450 _ce454 _ce458 _ce466 _ce472 _ce475 _ce482 _ce483 _ce488 _ce491 _ce496 _ce497 _ce499 _ce500 _ce503 _ce507 _ce511 _ce515 _ce521 _ce528 _ce532 _ce536 _ce540 _ce544 _ce548 _ce55 _ce552 _ce556 _ce560 _ce564 _ce568 _ce574 _ce578 _ce582 _ce585 _ce591 _ce594 _ce595 _ce596 _ce599 _ce60 _ce609 _ce610 _ce614 _ce617 _ce640 _ce645 _ce653 _ce654 _ce659 _ce662 _ce668 _ce673 _ce677 _ce681 _ce685 _ce689 _ce693 _ce697 _ce701 _ce705 _ce709 _ce713 _ce717 _ce721 _ce724 _ce732 _ce735 _ce74 _ce742 _ce75 _ce750 _ce758 _ce759 _ce76 _ce762 _ce77 _ce771 _ce777 _ce78 _ce788 _ce79 _ce796 _ce799 _ce80 _ce805 _ce809 _ce81 _ce815 _ce819 _ce823 _ce827 _ce831 _ce839 _ce84 _ce845 _ce848 _ce855 _ce856 _ce861 _ce864 _ce869 _ce87 _ce870 _ce872 _ce873 _ce876 _ce880 _ce884 _ce888 _ce894 _ce90 _ce901 _ce905 _ce909 _ce913 _ce917 _ce921 _ce925 _ce929 _ce93 _ce933 _ce937 _ce941 _ce947 _ce951 _ce955 _ce958 _ce96 _ce964 _ce967 _ce968 _ce969 _ce972 _ce982 _ce983 _ce987 _ce99 _ce990 bAP bArrivalHangar bArrivalKeep bBring bEdit bGo bHangar2 bLog bMood bPause bReset bSkin bSkip bWhy edClose flLine mm pfdFold selAc selCond selDest selPersona selPilot tabBench tabDesign
+GATE UISMOKE: PASS
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 114 names over 9 layers
+  FAIL crew: 1 material(s) with no finish — tow
+GATE SKINMAT: FAIL
+(exit code 1)
+[run_gates] 12/17 jobs done · running DESIGNCHECK 45 s, ENGMESH 6 s
+[run_gates] 12/17 jobs done · running DESIGNCHECK 75 s, ENGMESH 36 s
+=== ENGMESH ===
+ENGINE MESH — health, density, connections
+case                     verts   quads    tris  parts  lines  med/E  p95/E
+------------------------------------------------------------------------
+A-65 (anchor)            56769   53415  102855    147     23   0.46   1.60
+O-200-A                  54639   51391   98835    147     23   0.45   1.59
+IO-360 (injected)        53406   49972   95978    152     27   0.48   1.75
+Jabiru 2200A             62355   58837  113577    147     23   0.51   1.53
+VW 2180                  59074   55665  107609    139     23   0.53   1.56
+flat twin                39883   38457   73739    113     15   0.46   1.24
+flat six                 74501   69123  133459    181     31   0.50   1.85
+flat eight (IO-720-ish)   91069   83559  161436    226     47   0.50   2.09
+collector exhaust        57233   53895  103775    149     23   0.50   1.59
+bare (all dress off)     34324   30271   58984     60      0   0.61   2.32
+coarse q0.6              20146   19143   35256    147     23   0.16   0.99
+fine q1.8                51656   48507   93139    147     23   0.41   1.56
+liquid + geared          46091   45789   86975    167     27   0.50   1.04
+liquid, rad below        45416   45065   85657    164     27   0.50   1.04
+912 twin cones           59339   58947  113252    168     26   0.51   1.05
+flat six twin cones      57826   56842  108432    202     34   0.55   1.04
+ECU + injected           53806   50408   96754    154     27   0.48   1.81
+two-stroke               35426   34533   66269    101     13   0.44   1.09
+rotax 277-ish            40479   40540   78151     96     10   0.41   1.02
+rotax 582-ish            46531   46777   89998    121     16   0.42   1.03
+inline inverted (aim down)   46531   46777   89998    121     16   0.42   1.03
+inline on its side (aim left)   46451   45808   88535    106     13   0.44   1.06
+inline on its side (aim right)   40461   40522   78115     96     10   0.41   1.02
+mikron (4-stroke inline, inverted)   55333   52125  100526    142     22   0.44   1.50
+gipsy (4-stroke inline, upright)   49951   46854   89917    147     23   0.45   1.63
+R-1830-ish              132892  119143  230416    313     60   0.57   2.54
+radial 7 single-row      79484   72809  140754    185     32   0.50   2.25
+V8 60 upright            88004   80948  156409    217     39   0.56   1.91
+HM 508-ish (V8 60 inverted)   87760   80704  155921    217     39   0.56   1.91
+As 10-ish (V8 90 inverted)   82780   75790  146203    215     39   0.53   1.91
+V12 60 inverted         123070  112324  217557    285     55   0.57   1.98
+RC 2212 (electric)       25936   26470   51197     37      9   0.41   1.00
+liquid outrunner         27538   28214   54229     46     11   0.41   1.00
+geared pancake           10145   10614   19696     46      9   0.44   1.03
+FES outrunner             6827    7189   12971     37      9   0.41   1.12
+EMRAX pancake             9779   10222   18968     45      9   0.44   1.02
+E-811 housed liquid      11852   12457   22962     54     11   0.44   1.07
+E-811 in its nacelle (fwShape)    7840    8377   14950     54     11   0.44   1.09
+PT6A-114A (turboprop)    14325   14176   27078     41      4   0.50   1.04
+PT6A-34 (turboprop)      13804   13650   26036     41      4   0.50   1.04
+bare turboprop            8687    8268   16150      9      0   0.88   1.04
+LOD close                14699   14254   26020    147     23   0.19   0.98
+LOD mid                  10010    9793   17910    126     23   0.16   0.98
+LOD far                   5442    5608    9938    104     13   0.14   0.93
+
+GATE ENGMESH: PASS
+=== ENGHEADS ===
+PASS the sourced plate table (COVER_REAL) is exported by _eng_mesh.js
+  PASS the makers' plates are on their presets (Lycoming, Continental, Rotax)
+  PASS lycoming IO-360: 2 a sourced plate is drawn (style 1)
+  PASS lycoming IO-360: 2 the plate is its shape's box across x along
+  PASS lycoming IO-360: 2 the plate stands its shape's depth
+  PASS lycoming IO-360: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 912 (flat): 2 a sourced plate is drawn (style 4)
+  PASS rotax 912 (flat): 2 the plate is its shape's box across x along
+  PASS rotax 912 (flat): 2 the plate stands its shape's depth
+  PASS rotax 912 (flat): A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming O-320: 2 a sourced plate is drawn (style 1)
+  PASS lycoming O-320: 2 the plate is its shape's box across x along
+  PASS lycoming O-320: 2 the plate stands its shape's depth
+  PASS lycoming O-320: A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming O-540: 2 a sourced plate is drawn (style 1)
+  PASS lycoming O-540: 2 the plate is its shape's box across x along
+  PASS lycoming O-540: 2 the plate stands its shape's depth
+  PASS lycoming O-540: A every plate is on its cylinder's axis (1 mm)
+  PASS continental IO-550: 2 a sourced plate is drawn (style 3)
+  PASS continental IO-550: 2 the plate is its shape's box across x along
+  PASS continental IO-550: 2 the plate stands its shape's depth
+  PASS continental IO-550: A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming IO-720: 2 a sourced plate is drawn (style 2)
+  PASS lycoming IO-720: 2 the plate is its shape's box across x along
+  PASS lycoming IO-720: 2 the plate stands its shape's depth
+  PASS lycoming IO-720: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 915 iS: 2 a sourced plate is drawn (style 4)
+  PASS rotax 915 iS: 2 the plate is its shape's box across x along
+  PASS rotax 915 iS: 2 the plate stands its shape's depth
+  PASS rotax 915 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 916 iS: 2 a sourced plate is drawn (style 4)
+  PASS rotax 916 iS: 2 the plate is its shape's box across x along
+  PASS rotax 916 iS: 2 the plate stands its shape's depth
+  PASS rotax 916 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 912 iS: 2 a sourced plate is drawn (style 4)
+  PASS rotax 912 iS: 2 the plate is its shape's box across x along
+  PASS rotax 912 iS: 2 the plate stands its shape's depth
+  PASS rotax 912 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming IO-360: 2 the editor's plate width row moves the plate
+  PASS lycoming O-320: the preset is there
+  PASS lycoming O-320: 1 the dressed width is the maker's
+  PASS lycoming O-320: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming O-320: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS lycoming IO-360: the preset is there
+  PASS lycoming IO-360: 1 the dressed width is the maker's
+  PASS lycoming IO-360: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming IO-360: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS lycoming O-540: the preset is there
+  PASS lycoming O-540: 1 the dressed width is the maker's
+  PASS lycoming O-540: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming O-540: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS continental IO-550: the preset is there
+  PASS continental IO-550: 1 the dressed width is the maker's
+  PASS continental IO-550: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS continental IO-550: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS lycoming IO-720: the preset is there
+  PASS lycoming IO-720: 1 the dressed width is the maker's
+  PASS lycoming IO-720: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming IO-720: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS 5 absent: the heads and their fins wear their own colours, as before
+  PASS 5 absent: the head fins' own colour is the fins' (as they were drawn)
+  PASS 6 the cylinders set, the heads absent: the heads follow the cylinders
+  PASS 7 the heads set: the heads and their fins wear it
+  PASS 7 the heads set: the barrels and the covers keep the cylinders'
+  PASS selftest: the heads' row under the crankcase is caught by 6
+  (selftest: the mesh checks on the generic cover, FAILs expected)
+  PASS selftest generic cover: the sourced plate table (COVER_REAL) is exported by _eng_mesh.js
+  PASS selftest generic cover: the makers' plates are on their presets (Lycoming, Continental, Rotax)
+  FAIL selftest generic cover: lycoming IO-360: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 912 (flat): 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 912 (flat): A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: lycoming O-320: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming O-320: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: lycoming O-540: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming O-540: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: continental IO-550: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: continental IO-550: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: lycoming IO-720: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming IO-720: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 915 iS: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 915 iS: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 916 iS: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 916 iS: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 912 iS: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 912 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest generic cover: lycoming O-320: the preset is there
+  PASS selftest generic cover: lycoming O-320: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming O-320: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming O-320: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: lycoming IO-360: the preset is there
+  PASS selftest generic cover: lycoming IO-360: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming IO-360: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming IO-360: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: lycoming O-540: the preset is there
+  PASS selftest generic cover: lycoming O-540: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming O-540: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming O-540: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: continental IO-550: the preset is there
+  PASS selftest generic cover: continental IO-550: 1 the dressed width is the maker's
+  PASS selftest generic cover: continental IO-550: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: continental IO-550: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: lycoming IO-720: the preset is there
+  PASS selftest generic cover: lycoming IO-720: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming IO-720: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming IO-720: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest: the generic cover is caught by 2
+  (selftest: the parallel-valve plate off its axis, FAILs expected)
+  PASS selftest off axis: the sourced plate table (COVER_REAL) is exported by _eng_mesh.js
+  PASS selftest off axis: the makers' plates are on their presets (Lycoming, Continental, Rotax)
+  PASS selftest off axis: lycoming IO-360: 2 a sourced plate is drawn (style 1)
+  PASS selftest off axis: lycoming IO-360: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming IO-360: 2 the plate stands its shape's depth
+  FAIL selftest off axis: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  PASS selftest off axis: rotax 912 (flat): 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 912 (flat): 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 912 (flat): 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 912 (flat): A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: lycoming O-320: 2 a sourced plate is drawn (style 1)
+  PASS selftest off axis: lycoming O-320: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming O-320: 2 the plate stands its shape's depth
+  FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
+  PASS selftest off axis: lycoming O-540: 2 a sourced plate is drawn (style 1)
+  PASS selftest off axis: lycoming O-540: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming O-540: 2 the plate stands its shape's depth
+  FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  PASS selftest off axis: continental IO-550: 2 a sourced plate is drawn (style 3)
+  PASS selftest off axis: continental IO-550: 2 the plate is its shape's box across x along
+  PASS selftest off axis: continental IO-550: 2 the plate stands its shape's depth
+  PASS selftest off axis: continental IO-550: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: lycoming IO-720: 2 a sourced plate is drawn (style 2)
+  PASS selftest off axis: lycoming IO-720: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming IO-720: 2 the plate stands its shape's depth
+  PASS selftest off axis: lycoming IO-720: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: rotax 915 iS: 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 915 iS: 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 915 iS: 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 915 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: rotax 916 iS: 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 916 iS: 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 916 iS: 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 916 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: rotax 912 iS: 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 912 iS: 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 912 iS: 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 912 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: lycoming O-320: the preset is there
+  PASS selftest off axis: lycoming O-320: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming O-320: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming O-320: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: lycoming IO-360: the preset is there
+  PASS selftest off axis: lycoming IO-360: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming IO-360: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming IO-360: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: lycoming O-540: the preset is there
+  PASS selftest off axis: lycoming O-540: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming O-540: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming O-540: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: continental IO-550: the preset is there
+  PASS selftest off axis: continental IO-550: 1 the dressed width is the maker's
+  PASS selftest off axis: continental IO-550: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: continental IO-550: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: lycoming IO-720: the preset is there
+  PASS selftest off axis: lycoming IO-720: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming IO-720: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming IO-720: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest: a plate off its cylinder's axis is caught by A
+GATE ENGHEADS: PASS
+=== ENGHEADS-PAGE ===
+PASS 8 the engine part claims the heads' section
+  PASS 8 the Finish page's engine block has the heads' own row (engHead), on screen
+  PASS 8 boot 1: the build the page writes back carries the heads' colour
+  PASS 8 boot 2: the build the page writes back carries the heads' colour
+GATE ENGHEADS-PAGE: PASS
+[run_gates] 16/17 jobs done · running DESIGNCHECK 105 s
+[run_gates] 16/17 jobs done · running DESIGNCHECK 135 s
+[run_gates] 16/17 jobs done · running DESIGNCHECK 165 s
+=== DESIGNCHECK ===
+VALIDATED - no FAIL row
+  ok     cub: WARN pitch.sm=0.033(warn) pitch.Vh=0.362 pitch.short=0.66 ctl.elevator=0.166 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.09 roll.clb=-0.038 roll.spiral=15.16(warn) yaw.dutch=0.214 roll.mode=0.08 ctl.aileron=0.265 ctl.rudder=13.6
+           warn pitch.sm: as drawn 0.177, at the worst loading corner (full cabin · reserves) 0.033 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.03 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 15.16 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+  ok     jodel: WARN pitch.sm=0.021(warn) pitch.Vh=0.338 pitch.short=0.7 ctl.elevator=0.269 ctl.flare=1 yaw.Vv=0.032 yaw.cnb=0.115 roll.clb=-0.189 roll.spiral=- yaw.dutch=0.067(warn) roll.mode=0.11 ctl.aileron=0.28 ctl.rudder=16.48
+           warn pitch.sm: as drawn 0.045, at the worst loading corner (solo · reserves) 0.021 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.05 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.dutch: frequency 2.53 rad/s (period 2.48 s), damping 0.067 -> more fin area further aft (yaw damping grows with fin area x arm squared); less dihedral also calms it, at the spiral's expense
+  ok     cessna: PASS pitch.sm=0.281 pitch.Vh=0.593 pitch.short=0.5 ctl.elevator=0.388 ctl.flare=1 yaw.Vv=0.038 yaw.cnb=0.155 roll.clb=-0.075 roll.spiral=- yaw.dutch=0.195 roll.mode=0.1 ctl.aileron=0.196 ctl.rudder=19.22
+  ok     floats: PASS pitch.sm=0.195 pitch.Vh=0.455 pitch.short=0.44 ctl.elevator=0.16 ctl.flare=1 yaw.Vv=0.039 yaw.cnb=0.143 roll.clb=-0.06 roll.spiral=33.31 yaw.dutch=0.184 roll.mode=0.1 ctl.aileron=0.239 ctl.rudder=22.32
+  ok     twinFloats: WARN pitch.sm=0.023(warn) pitch.Vh=0.324 pitch.short=0.78 ctl.elevator=0.148 ctl.flare=1 yaw.Vv=0.019(warn) yaw.cnb=0.054 roll.clb=-0.028 roll.spiral=14.75(warn) yaw.dutch=0.177 roll.mode=0.09 ctl.aileron=0.179 ctl.rudder=13.34
+           warn pitch.sm: as drawn 0.039, at the worst loading corner (solo · reserves) 0.023 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.04 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.Vv: fin area 1.71 m2 on a 2.36 m arm against the wing's 17.7 m2 x 11.8 m span -> the fin is too small or too close: grow it by 0.06 m2, or move it aft by 0.09 m
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 14.75 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+THE USER'S MOSQUITO (the repro builds, joined) - printed
+           mosquito_2: WARN pitch.sm=0.128 pitch.Vh=0.405 pitch.short=0.58 ctl.elevator=0.182 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.071 roll.clb=-0.036 roll.spiral=18.52(warn) yaw.dutch=0.197 roll.mode=0.06 ctl.aileron=0.25 ctl.rudder=15.88
+           mosquito_3: PASS pitch.sm=0.26 pitch.Vh=0.593 pitch.short=0.57 ctl.elevator=0.293 ctl.flare=1 yaw.Vv=0.04 yaw.cnb=0.13 roll.clb=-0.167 roll.spiral=- yaw.dutch=0.174 roll.mode=0.06 ctl.aileron=0.153 ctl.rudder=15.33
+THE USER'S RUFUS (nose-heavy: the elevator runs out before the stall) - ctl.flare catches it
+  ok     rufus: ctl.flare warn (1.08 x Vs; flown 1.16) -> it is nose-heavy for its elevator: the CG 0.13 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+DOCTORED - each defect fails on its own row, with a fix
+  ok     the fin shrunk to 30 %: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 0.58 m2 (moving it aft would take 8 m: the area is what is missing)
+  ok     the fin a sliver (12 %): yaw.Vv fail (0.003) -> the fin is too small or too close: grow it by 0.76 m2 (moving it aft would take 28 m: the area is what is missing)
+  ok     the fin dragged forward to 1.2 m behind the wing: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 1.93 m2 (moving it aft would take 3 m: the area is what is missing)
+  ok     the stab shrunk to 40 %: pitch.Vh fail (0.145) -> grow the stabiliser by 1.07 m2 (moving it aft would take 5 m: the area is what is missing)
+  ok     the tail pulled 1.2 m forward: pitch.sm fail (-0.021) -> move the CG forward by 0.12 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+  ok     no aileron: ctl.aileron fail (0) -> longer or wider ailerons (their span outboard counts most)
+  ok     the wing 0.4 m aft of the CG: ctl.flare fail (1.35) -> it is nose-heavy for its elevator: the CG 0.34 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+  ok     the engine 0.8 m forward: ctl.elevator pass (0.086), ctl.flare warn (1.18 x Vs) -> it is nose-heavy for its elevator: the CG 0.2 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+SWEEPS - the physics points the right way
+  ok     fin area x0.6..1.5 -> yaw stiffness rises: 0.0755 0.0839 0.0902 0.0960 0.1001
+  ok     fin area x0.6..1.5 -> dutch-roll damping (zeta x wn) rises: 0.3935 0.4274 0.4509 0.4702 0.4802
+  ok     fin area x0.6..1.5 -> the spiral root rises (less stable): 0.0438 0.0449 0.0457 0.0465 0.0473
+  ok     dihedral 0..6 deg -> dihedral effect grows (Clb falls): -0.0205 -0.0473 -0.0743 -0.1018 -0.1295
+  ok     dihedral 0..6 deg -> the spiral root falls (more stable): 0.0536 0.0418 0.0299 0.0180 0.0058
+  ok     tail moved -0.6..+0.6 m -> static margin rises: 0.149 0.164 0.177 0.186 0.189
+DATA AND DETERMINISM
+  ok     13 rows, every one with id/group/label/level/limit/why and a fix when not a pass
+  ok     the same build twice: the same check to the bit
+  ok     the bench renders every row (benchDesignHtml)
+THE BOOM - a stressed skin is a shell, a truss a truss
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 618 rad/s)
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 38.2 mm
+  ok     the Cub's tube-and-fabric fuselage stays a truss (no shell)
+THE MARGINS ARE THE GARAGE CG COLOURS
+  ok     cub: pitch.sm warn = the garage CG colour orange (worst corner 0.031, drawn 0.175 green)
+  ok     jodel: pitch.sm warn = the garage CG colour orange (worst corner 0.021, drawn 0.045 orange)
+  ok     cessna: pitch.sm pass = the garage CG colour green (worst corner 0.281, drawn 0.317 green)
+  ok     the Cub row follows GEN_MARGIN_BANDS: the orange edge raised over its margin -> pass becomes warn
+  ok     the pitch.sm row carries no margin number of its own (only GEN_MARGIN_BANDS)
+
+DESIGNCHECK: 31/32 ok, 1 FAIL
+GATE DESIGNCHECK: FAIL
+(exit code 1)
+=== ENGID ===
+ok     CAGE_ENG_FACTS exported
+  ok     the LATENT rows are in no default dict
+  ok     every panel row key has a default in engDefaults()
+  ok     a preset applied after a turbo preset carries no turbo (the audit leaves it alone)
+  ok     untouched 912 preset -> null (certified row flies)
+  ok     the custom engine keeps its saved slot (41): the catalogue before it, the presets added since after it
+  ok     the saved indices hold: 17 the O-320, 18 the O-540, 40 the PT6A-60A, 41 custom, 42 the Clerget, 43 the Merlin
+  ok     a bored-out dial under a CATALOGUE 912 does not fly: the row does
+  ok     the same dials under the custom engine ship facts
+  ok     and are named for what they are (custom Flat (boxer) 4-cyl 4952.6 L)
+  ok     912-derived family/cooling ride (four/liquid)
+  ok     a deviating catalogue build is flipped to the custom engine on load
+  ok     an untouched catalogue build is left alone
+  ok     a dress dial does not flip it
+  ok     more barrel fins is still a 912 -> null
+  ok     layout -> radial leads the list to the first radial (Verner Scarlett 7U)
+  ok     and that catalogue radial flies its own row
+  ok     layout -> V leads to the first V
+  ok     the custom engine follows no list
+  ok     and a custom radial is named for what it is (custom Radial 9-cyl 6.3 L)
+  ok     untouched flat twin -> its own facts (custom Flat (boxer) 2-cyl 1.4 L), not the A-65's
+  ok     untouched EMRAX -> null
+  ok     custom, rpm change -> custom Axial pancake electric 56 kW
+  ok     aspiration rides electric
+  ok     pack volts alone leaves the custom motor's power where it was
+  ok     engine layer off -> null
+  ok     the display order is a permutation of every option, the custom engine included
+  ok     the options read by non-decreasing power
+  ok     and the custom engine is the last option
+  ok     a Rotax 277 reads before a Twin Wasp
+  ok     every non-fantasy preset maps to a registry row
+  ok     CAGE_ENG_PRESET_LABELS exported
+  ok     rotax 582 option quotes its registry row: "rotax 582 · 43 kg · 48 kW"
+  ok     flat twin option quotes its own resolve, marked ≈: "flat twin · ≈41 kg · ≈26 kW"
+  ok     one label per option, the saved order, the custom engine at its slot
+  ok     untouched PT6A-34 -> null (certified row flies)
+  ok     the preset set the powertrain row to turbine
+  ok     custom, margin change -> custom PT6 reverse-flow turboprop 520 kW
+  ok     aspiration/family ride turbine, cooling air
+  ok     and the margin (1.43) and length (1.49 m) ride with it
+  ok     a fatter custom core makes more power (695 kW)
+  ok     powertrain flipped to piston leads the list to the first piston (continental A-65), a catalogue row
+  ok     the stacks are dress: a bare PT6A-114A is still a PT6A-114A -> null
+  ok     GEN_ENG_CG matches the bench for 74 rows
+  ok     a longer core moves the facts' CG aft (0.705 m behind the flange)
+  ok     the layer publishes its installation set and its panel items
+  ok     every installation key is a panel row
+  ok     a catalogue engine shows installation rows and nothing else (but the gearbox ratio and the maximum rpm)
+  ok     a catalogue piston engine shows its gearbox ratio and its maximum rpm (ENGINE ROWS, 21 Dec) — shown: gearRatio, rpmMax
+  ok     a catalogue 912 keeps 'exStyle'
+  ok     a catalogue 912 keeps 'exDrop'
+  ok     a catalogue 912 keeps 'exOut'
+  ok     a catalogue 912 keeps 'exAim'
+  ok     a catalogue 912 keeps 'exOutX'
+  ok     a catalogue 912 keeps 'exOutY'
+  ok     a catalogue 912 keeps 'exOutZ'
+  ok     a catalogue 912 keeps 'radX'
+  ok     a catalogue 912 keeps 'radY'
+  ok     a catalogue 912 keeps 'radZ'
+  ok     a catalogue 912 keeps 'radW'
+  ok     a catalogue 912 keeps 'radH'
+  ok     a catalogue 912 keeps 'radD'
+  ok     a catalogue 912 keeps 'airbox'
+  ok     a catalogue 912 keeps 'airStyle'
+  ok     a catalogue 912 keeps 'genOn'
+  ok     a catalogue 912 keeps 'mags'
+  ok     a catalogue 912 keeps 'leads'
+  ok     a catalogue 912 keeps 'leadR'
+  ok     a catalogue 912 keeps 'starter'
+  ok     a catalogue 912 keeps 'oilFilter'
+  ok     a catalogue 912 keeps 'battOn'
+  ok     a catalogue 912 keeps 'ecuOn'
+  ok     a catalogue 912 keeps 'mount'
+  ok     a catalogue 912 keeps 'mountGap'
+  ok     a catalogue 912 keeps 'fuelX'
+  ok     a catalogue 912 keeps 'thrY'
+  ok     a catalogue 912 offers its cylinder plate row 'coverStyle'
+  ok     a catalogue 912 offers its cylinder plate row 'coverW'
+  ok     a catalogue 912 offers its cylinder plate row 'coverH'
+  ok     a catalogue 912 offers its cylinder plate row 'coverD'
+  ok     a catalogue 912 offers its cylinder plate row 'coverTop'
+  ok     a catalogue 912 offers its cylinder plate row 'coverScrews'
+  ok     and hides 'bore' — that would be another engine
+  ok     and hides 'stroke' — that would be another engine
+  ok     and hides 'cyl' — that would be another engine
+  ok     and hides 'rpm' — that would be another engine
+  ok     and hides 'finN' — that would be another engine
+  ok     and hides 'finR' — that would be another engine
+  ok     and hides 'rodPos' — that would be another engine
+  ok     and hides 'twoStroke' — that would be another engine
+  ok     and hides 'liquid' — that would be another engine
+  ok     and hides 'geared' — that would be another engine
+  ok     and hides 'blower' — that would be another engine
+  ok     and hides 'boost' — that would be another engine
+  ok     and hides 'critAlt' — that would be another engine
+  ok     and hides 'injected' — that would be another engine
+  ok     and hides 'stagger' — that would be another engine
+  ok     and hides 'bmepK' — that would be another engine
+  ok     and hides 'massK' — that would be another engine
+  ok     the custom engine shows 'bore'
+  ok     the custom engine shows 'stroke'
+  ok     the custom engine shows 'cyl'
+  ok     the custom engine shows 'finN'
+  ok     the custom engine shows 'blower'
+  ok     the custom engine shows 'exStyle'
+  ok     the custom engine shows 'radY'
+  ok     a catalogue inline can be clocked (cylinders point)
+  ok     and so can a catalogue V
+  ok     a boxer cannot: the row is not offered
+  ok     nor a radial
+  ok     a turboprop keeps its stacks (the exhaust is the airframe's)
+  ok     an electric keeps its cables, not its can
+  ok     rotax 912 (flat): no installation row moves the facts or the name
+  ok     P&W R-985: no installation row moves the facts or the name
+  ok     DH Gipsy Major: no installation row moves the facts or the name
+  ok     P&W PT6A-34: no installation row moves the facts or the name
+  ok     pipistrel E-811: no installation row moves the facts or the name
+GATE ENGID: PASS
+=== GARAGEIDS ===
+--- shard 0/2 (1083.8 s) ---
+PASS piston (the Christen Eagle, Lycoming IO-360): the page flies the piston engine
+  PASS piston (the Christen Eagle, Lycoming IO-360): the walk reached the garage pages (216 view x part pages)
+  PASS piston (the Christen Eagle, Lycoming IO-360): 1 no id is held by two elements, on any of the 216 pages
+  PASS piston (the Christen Eagle, Lycoming IO-360): 2 no two shared sections on screen share a fold key, on any page
+  PASS piston (the Christen Eagle, Lycoming IO-360): 3 at the root, each of 286 section headings folds its own section only
+  PASS piston (the Christen Eagle, Lycoming IO-360): the engine keys drawn twice are read off the editor (at least six)
+  PASS piston (the Christen Eagle, Lycoming IO-360): 4 each engine key drawn twice gives its id to the family flown (eng_bmepK, eng_massK, eng_rpm, eng_leads, eng_plumb, eng_liquid, eng_geared, eng_gearRatio)
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate id is caught by 1
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a shared section is on screen to copy
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate section ("craft/livery") is caught by 2
+GATE GARAGEIDS: PASS
+[stderr]
+SHARD 0/2: 1 of 2 heavy jobs
+--- shard 1/2 (933.8 s) ---
+PASS electric (the Pipistrel starter): the page flies the electric engine
+  PASS electric (the Pipistrel starter): the walk reached the garage pages (196 view x part pages)
+  PASS electric (the Pipistrel starter): 1 no id is held by two elements, on any of the 196 pages
+  PASS electric (the Pipistrel starter): 2 no two shared sections on screen share a fold key, on any page
+  PASS electric (the Pipistrel starter): 3 at the root, each of 269 section headings folds its own section only
+  PASS electric (the Pipistrel starter): the engine keys drawn twice are read off the editor (at least six)
+  PASS electric (the Pipistrel starter): 4 each engine key drawn twice gives its id to the family flown (eng_bmepK, eng_massK, eng_rpm, eng_leads, eng_plumb, eng_liquid, eng_geared, eng_gearRatio)
+  PASS electric (the Pipistrel starter): selftest - a planted duplicate id is caught by 1
+  PASS electric (the Pipistrel starter): selftest - a shared section is on screen to copy
+  PASS electric (the Pipistrel starter): selftest - a planted duplicate section ("craft/livery") is caught by 2
+GATE GARAGEIDS: PASS
+[stderr]
+SHARD 1/2: 1 of 2 heavy jobs
+=== ENGINEDIALS ===
+1. EVERY REGISTRY ENGINE IS A POINT ON THE DIALS
+  ok     a point for each of the 75 registry engines
+  ok     a65_sensenich74      <- continental A-65: rpm 2300, geared 0, liquid 0, bmepK 0.923533, massK 1.06811  [cg aft 0.199 m, price 13520 vs 11000]
+  ok     r1830_hs23e50        <- P&W R-1830: rpm 2700, geared 1, gearRatio 1.78, cs 1, bmepK 0.863858, massK 1.0587  [cg aft 0.16 m, price 95698 vs 78000]
+  ok     io360_mccauley       <- lycoming IO-360: rpm 2700, geared 0, liquid 0, bore 0.130175, bmepK 1.02726, massK 0.843596  [cg aft 0.243 m, price 49233 vs 52000]
+  ok     rotax277_pusher      <- rotax 277: rpm 6250, geared 1, gearRatio 2.58, liquid 0, bore 0.072, bmepK 0.766484, massK 2.06117  [cg aft 0.113 m, price 4476 vs 5300]
+  ok     rotax185_direct      <- rotax 185: rpm 5800, geared 0, liquid 0, bmepK 0.413899, massK 1.69038  [cg aft 0.106 m, price 1265 vs 1200]
+  ok     pioneer55_chainsaw   <- Pioneer chainsaw 5.5 hp: rpm 7500, geared 0, liquid 0, bmepK 0.465365, massK 1.87005  [cg aft 0.097 m, price 684 vs 450]
+  ok     hirthf33_belt        <- Hirth F-33: rpm 6500, geared 1, gearRatio 2.2, liquid 0, bmepK 0.648775, massK 1.1978  [cg aft 0.116 m, price 4451 vs 5900]
+  ok     thor202_belt         <- Polini Thor 202: rpm 9000, geared 1, gearRatio 3.4, liquid 0, bmepK 0.840991, massK 1.41206  [cg aft 0.109 m, price 5369 vs 5700]
+  ok     thor250_belt         <- Polini Thor 250: rpm 8500, geared 1, gearRatio 3.3, liquid 1, bmepK 0.81515, massK 1.12537  [cg aft 0.113 m, price 5925 vs 6750]
+  ok     thor303_belt         <- Polini Thor 303: rpm 8000, geared 1, gearRatio 3.1, liquid 1, bmepK 0.794356, massK 1.14157  [cg aft 0.116 m, price 6308 vs 7800]
+  ok     simonini_mini3       <- Simonini Mini 3: rpm 7000, geared 1, gearRatio 2.6, liquid 0, bmepK 0.825973, massK 1.40278  [cg aft 0.113 m, price 5369 vs 6750]
+  ok     vw2180_wood          <- VW 2180: rpm 3200, geared 0, liquid 0, bmepK 0.770713, massK 1.09312  [cg aft 0.191 m, price 11913 vs 8700]
+  ok     rotax582_ivo         <- rotax 582: rpm 6500, geared 1, gearRatio 2.62, liquid 1, rpmMax 6800, bmepK 0.803209, massK 1.41802  [cg aft 0.168 m, price 11581 vs 8800]
+  ok     jabiru2200_std       <- jabiru 2200: rpm 3300, geared 0, liquid 0, bore 0.0975, bmepK 1.05777, massK 0.928002  [cg aft 0.198 m, price 18996 vs 21800]
+  ok     rotax912_warp        <- rotax 912 (flat): rpm 5800, geared 1, gearRatio 2.27, liquid 1, bore 0.0795, bmepK 1.03717, massK 1.02257  [cg aft 0.228 m, price 17674 vs 22000]
+  ok     rotax912is_warp      <- rotax 912 iS: rpm 5800, geared 1, gearRatio 2.43, liquid 1, bore 0.084, bmepK 1.14568, massK 1.05429  [cg aft 0.236 m, price 23211 vs 22000]
+  ok     o200_eprops          <- continental O-200: rpm 2750, geared 0, liquid 0, bmepK 1.00891, massK 0.997747  [cg aft 0.206 m, price 23664 vs 43000]
+  ok     r985_hs2b20          <- P&W R-985: rpm 2300, geared 0, bmepK 0.925665, massK 0.803741  [cg aft 0.154 m, price 67918 vs 52000]
+  ok     verner7u_wood        <- Verner Scarlett 7U: rpm 2300, geared 0, bmepK 1.04198, massK 0.697963  [cg aft 0.127 m, price 30639 vs 31900]
+  ok     clerget9b_wood       <- Clerget 9B: rpm 1250, geared 0, bmepK 0.595603, massK 0.495546  [cg aft 0.146 m, price 33291 vs 37700]
+  ok     merlin66_rotol4      <- Rolls-Royce Merlin 66: rpm 3000, geared 1, gearRatio 2.096, liquid 1, bmepK 0.900007, massK 1.08509  [cg aft 0.631 m, price 108554 vs 261000]
+  ok     rotec3600_std        <- Rotec R3600: rpm 3600, geared 1, gearRatio 1.5, bore 0.08, bmepK 1.07454, massK 1.09115  [cg aft 0.119 m, price 40133 vs 43500]
+  ok     rotax912uls_3blade   <- rotax 912 ULS: rpm 5800, geared 1, gearRatio 2.4286, liquid 1, bmepK 1.14756, massK 0.961135  [cg aft 0.236 m, price 23211 vs 24500]
+  ok     c85_wood             <- continental C85: rpm 2575, geared 0, liquid 0, bmepK 0.979103, massK 1.00751  [cg aft 0.206 m, price 19153 vs 19200]
+  ok     c90_wood             <- continental C90: rpm 2625, geared 0, liquid 0, bmepK 1.00311, massK 0.98733  [cg aft 0.206 m, price 22109 vs 22100]
+  ok     o235_mccauley        <- lycoming O-235: rpm 2800, geared 0, liquid 0, bmepK 1.00786, massK 1.00573  [cg aft 0.217 m, price 29332 vs 29300]
+  ok     o360_sensenich       <- lycoming O-360: rpm 2700, geared 0, liquid 0, bmepK 1.02879, massK 0.833884  [cg aft 0.243 m, price 49258 vs 49300]
+  ok     cc363i_catto         <- CubCrafters CC363i: rpm 2700, geared 0, liquid 0, bmepK 1.06329, massK 0.761734  [cg aft 0.243 m, price 49830 vs 49800]
+  ok     aeio360_mt3          <- lycoming AEIO-360: rpm 2700, geared 0, liquid 0, bmepK 1.14225, massK 0.946965  [cg aft 0.243 m, price 51095 vs 51100]
+  ok     io390_hartzell       <- lycoming IO-390: rpm 2700, geared 0, liquid 0, bmepK 1.11738, massK 0.905654  [cg aft 0.25 m, price 52039 vs 52000]
+  ok     io540ab_hartzell3    <- lycoming IO-540 230 hp: rpm 2400, geared 0, liquid 0, bmepK 0.986052, massK 0.777482  [cg aft 0.333 m, price 53673 vs 53700]
+  ok     io540d_hartzell3     <- lycoming IO-540 260 hp: rpm 2700, geared 0, liquid 0, bmepK 0.990971, massK 0.843692  [cg aft 0.333 m, price 56030 vs 56000]
+  ok     io540k_hartzell3     <- lycoming IO-540 300 hp: rpm 2700, geared 0, liquid 0, bore 0.130175, bmepK 1.14327, massK 0.969297  [cg aft 0.333 m, price 58905 vs 58900]
+  ok     aeio540_mt3          <- lycoming AEIO-540: rpm 2700, geared 0, liquid 0, bmepK 1.1448, massK 0.984875  [cg aft 0.333 m, price 58932 vs 58900]
+  ok     aeio580_mt4          <- lycoming AEIO-580: rpm 2700, geared 0, liquid 0, bore 0.135103, bmepK 1.11501, massK 0.922978  [cg aft 0.343 m, price 59929 vs 59900]
+  ok     io360c_mccauley      <- continental IO-360 six: rpm 2800, geared 0, liquid 0, bmepK 1.16495, massK 0.941023  [cg aft 0.296 m, price 52039 vs 52000]
+  ok     ai14ra_us122         <- Ivchenko AI-14RA: rpm 2350, geared 1, gearRatio 1.2706, bore 0.105, bmepK 1.01804, massK 0.740888  [cg aft 0.136 m, price 56030 vs 56000]
+  ok     asz62ir_aw4          <- PZL ASz-62IR: rpm 2200, geared 1, gearRatio 1.4556, bmepK 0.995302, massK 0.837403  [cg aft 0.171 m, price 88724 vs 88700]
+  ok     scarab_wood          <- Warner Scarab: rpm 2050, geared 0, bmepK 0.821706, massK 0.801367  [cg aft 0.138 m, price 31605 vs 31600]
+  ok     superscarab165_wood  <- Warner Super Scarab 165: rpm 2250, geared 0, bmepK 0.88519, massK 0.807754  [cg aft 0.144 m, price 48779 vs 48800]
+  ok     mikron3_wood         <- Walter Mikron III: rpm 2600, geared 0, liquid 0, bmepK 0.954596, massK 1.08982  [cg aft 0.312 m, price 13339 vs 23200]
+  ok     gipsymajor1_wood     <- DH Gipsy Major: rpm 2350, geared 0, liquid 0, bmepK 0.851372, massK 0.917258  [cg aft 0.389 m, price 33291 vs 55000]
+  ok     hirth508_wood        <- Hirth HM 508D: rpm 3000, geared 1, gearRatio 1.5, liquid 0, bmepK 1.10465, massK 0.905329  [cg aft 0.353 m, price 57520 vs 58000]
+  ok     argus10c_wood        <- Argus As 10C: rpm 2000, geared 0, liquid 0, bmepK 0.877546, massK 0.799892  [cg aft 0.394 m, price 54162 vs 55100]
+  ok     o320_mccauley        <- lycoming O-320: rpm 2700, geared 0, liquid 0, bmepK 0.969391, massK 0.833036  [cg aft 0.243 m, price 40133 vs 52000]
+  ok     o540_hartzell        <- lycoming O-540: rpm 2575, geared 0, liquid 0, bmepK 0.937795, massK 0.821297  [cg aft 0.333 m, price 54054 vs 64000]
+  ok     io550_hartzell3      <- continental IO-550: rpm 2700, geared 0, liquid 0, bore 0.13335, bmepK 1.15812, massK 0.931626  [cg aft 0.339 m, price 59570 vs 60900]
+  ok     io720_hartzell3      <- lycoming IO-720: rpm 2650, geared 0, liquid 0, bmepK 1.1638, massK 0.980734  [cg aft 0.422 m, price 65124 vs 65300]
+  ok     rotax915_carbon      <- rotax 915 iS: rpm 5800, geared 1, gearRatio 2.54, liquid 1, bmepK 1.21435, massK 1.24349  [cg aft 0.236 m, price 36903 vs 51600]
+  ok     rotax916_carbon      <- rotax 916 iS: rpm 5800, geared 1, gearRatio 2.54, liquid 1, bore 0.084, bmepK 1.21782, massK 1.30103  [cg aft 0.236 m, price 42478 vs 55300]
+  ok     ranger440_wood       <- Ranger L-440: rpm 2450, geared 0, liquid 0, bmepK 1.06298, massK 0.970759  [cg aft 0.497 m, price 51095 vs 50800]
+  ok     w670_hs2b            <- Continental W-670: rpm 2075, geared 0, bmepK 0.902708, massK 0.855281  [cg aft 0.153 m, price 52840 vs 52200]
+  ok     r755_hs2b            <- Jacobs R-755: rpm 2200, geared 0, bore 0.13335, bmepK 1.02508, massK 0.835019  [cg aft 0.155 m, price 58932 vs 59500]
+  ok     m14p_v530            <- Vedeneyev M-14P: rpm 2900, geared 1, gearRatio 1.52, bmepK 0.844615, massK 0.773867  [cg aft 0.136 m, price 62750 vs 62400]
+  ok     r1340_hs12d40        <- P&W R-1340: rpm 2250, geared 0, bmepK 0.939759, massK 0.846479  [cg aft 0.164 m, price 75054 vs 75400]
+  ok     rotax503_wood        <- rotax 503: rpm 6800, geared 1, gearRatio 2.58, liquid 0, bmepK 0.586142, massK 1.50474  [cg aft 0.163 m, price 8586 vs 4700]
+  ok     emrax268_carbon      <- EMRAX 268: canD 0.3, rpm 2400, geared 0, liquid 0, bmepK 1.15103, massK 0.922247  [cg aft 0.144 m, price 19200 vs 32000]
+  ok     outrunner2212_9x47   <- RC 2212 outrunner: rpm 9000, geared 0, liquid 0, bmepK 1.09078, massK 1.23884  [cg aft 0.025 m, price 13 vs 25]
+  ok     outrunner3548_12x6   <- RC 2212 outrunner: canD 0.035, canL 0.048, volts 14.8, rpm 11000, geared 0, liquid 0, bmepK 1.35547, massK 1.54776  [cg aft 0.045 m, price 49 vs 55]
+  ok     outrunner6374_18x10  <- RC 6374 outrunner: rpm 6300, geared 0, liquid 0, bmepK 1.30298, massK 0.961259  [cg aft 0.069 m, price 122 vs 130]
+  ok     eppg_direct_130      <- e-PPG 12 kW: rpm 2500, geared 0, liquid 0, bmepK 1.05727, massK 0.986922  [cg aft 0.13 m, price 3600 vs 3800]
+  ok     jobyjm1_direct       <- Joby JM1: rpm 4550, geared 0, liquid 0, bmepK 1.03877, massK 0.85531  [cg aft 0.099 m, price 3000 vs 3000]
+  ok     fes_folding_100      <- FES sustainer: rpm 4500, geared 0, liquid 0, bmepK 1.48826, massK 1.37941  [cg aft 0.123 m, price 6600 vs 9500]
+  ok     emrax228_3blade      <- EMRAX 228: canD 0.26, rpm 2400, geared 0, liquid 0, bmepK 1.32614, massK 0.878673  [cg aft 0.13 m, price 14400 vs 11000]
+  ok     e811_velis           <- pipistrel E-811: rpm 2500, geared 0, liquid 1, bmepK 1.0208, massK 1.83069  [cg aft 0.194 m, price 17280 vs 31500]
+  ok     sp260d_class         <- SP260D-class: rpm 2500, geared 0, liquid 0, bmepK 1.5595, massK 0.878656  [cg aft 0.328 m, price 78000 vs 90000]
+  ok     pt6a114a_hartzell3   <- P&W PT6A-114A: tRpm 1900, tCanD 0.4, bmepK 1.00817, massK 1.08392, tCanL 1.192  [cg aft 0.684 m, price 365418 vs 390000]
+  ok     pt6a34_hartzell4     <- P&W PT6A-34: tRpm 2200, bmepK 1.00179, massK 0.923506, tCanL 1.1263  [cg aft 0.68 m, price 411217 vs 420000]
+  ok     pt6a42_hartzell4     <- P&W PT6A-42: tRpm 2000, bmepK 1.00006, massK 1.09143, tCanL 1.24375  [cg aft 0.731 m, price 471371 vs 455000]
+  ok     pt6a60a_hartzell4    <- P&W PT6A-60A: tRpm 1700, bmepK 1.00009, massK 1.17455, tCanL 1.35122  [cg aft 0.796 m, price 594569 vs 590000]
+  ok     pt6a27_hartzell3     <- P&W PT6A-27: tRpm 2200, bmepK 0.999971, massK 1.14111, tCanL 1.20362  [cg aft 0.664 m, price 291934 vs 410000]
+  ok     pt6a20_hartzell3     <- P&W PT6A-20: tRpm 2200, bmepK 1.0003, massK 1.10788, tCanL 1.23907  [cg aft 0.658 m, price 291906 vs 291900]
+  ok     pt6a135a_hartzell3   <- P&W PT6A-135A: tRpm 1900, bmepK 1.00021, massK 1.09667, tCanL 1.17481  [cg aft 0.671 m, price 410410 vs 386000]
+  ok     pt6a140_hartzell3    <- P&W PT6A-140: tRpm 1900, bmepK 1.00001, massK 1.20359, tCanL 1.19825  [cg aft 0.699 m, price 482014 vs 646000]
+  ok     pt6a25c_hartzell3    <- P&W PT6A-25C: tRpm 2200, tCanD 0.3873, bmepK 1.00024, massK 1.13156, tCanL 1.20295  [cg aft 0.68 m, price 410652 vs 410700]
+2. EVERY PROPELLER OFFICIAL CONTENT FLIES IS ON THE EDITOR'S ROWS
+  ok     bugReports/cessnaFloatsWOrks.json: 2.06 m, 2-blade alu, standard pitch
+  ok     builds/candidates/B-ITES.json: 1.69 m, 2-blade alu, standard pitch
+  ok     builds/candidates/Twin_busher_floats_4b.json: 1.91 m, 3-blade carbon, climb pitch
+  ok     builds/candidates/build_v7_ultralight_2026-09-05_floats.json: 1.91 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/build_v8_pusher_2026-09-11.json: 1.59 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/camel_2026-10.json: 2.59 m, 2-blade wood, cruise pitch
+  ok     builds/candidates/carbon_cub_ss.json: 2.03 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/cub_chord160.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/candidates/dc3_2026-10.json: 3 m, 3-blade alu, standard pitch
+  ok     builds/candidates/electric_trainer.json: 1.62 m, 2-blade carbon, climb pitch
+  ok     builds/candidates/flydiy-build (4).json: 1.62 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/jodel_geo.json: 1.83 m, 2-blade wood, cruise pitch
+  ok     builds/candidates/ls4_2026-11.json: D (the powerplant's), 2-blade wood, standard pitch
+  ok     builds/candidates/mosquito.json: 2.34 m, 3-blade wood, standard pitch
+  ok     builds/candidates/pa18_floats_chord160.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/candidates/pawnee (1).json: 1.52 m, 2-blade wood, cruise pitch
+  ok     builds/candidates/pc6_drafting_2026-11-11.json: 2.7 m, 3-blade alu, climb pitch
+  ok     builds/candidates/pc6_floats_2026-11-13.json: 2.7 m, 3-blade alu, climb pitch
+  ok     builds/candidates/ruckus_2026-11-09.json: 1.73 m, 3-blade carbon, standard pitch
+  ok     builds/candidates/ruckus_std_2026-11-09.json: 1.6 m, 2-blade carbon, climb pitch
+  ok     builds/candidates/sailPlane.json: D (the powerplant's), 2-blade wood, standard pitch
+  ok     builds/candidates/stearman_2026-10.json: 2.5 m, 2-blade alu, standard pitch
+  ok     builds/candidates/stol_cub_showcase.json: 1.8 m, 3-blade carbon, standard pitch
+  ok     builds/candidates/superpetrel_V4_2.json: 1.6 m, 3-blade carbon, standard pitch
+  ok     builds/candidates/tigermoth_2026-10.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/candidates/ugly_bi.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/cessna172r_2026-11-08.json: 1.905 m, 2-blade alu, standard pitch
+  ok     builds/cessna_stol_2026-12-07.json: 1.85 m, 3-blade carbon, climb pitch
+  ok     builds/cub_2026-09-20_corrected.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/jodel_2026-09-20_corrected.json: 1.83 m, 2-blade wood, cruise pitch
+  ok     tools/fixtures/build_v7_ultralight_2026-09-05.json: 1.91 m, 2-blade carbon, standard pitch
+  ok     the pitch row offers exactly what the physics flies: auto, climb, standard, cruise, seaplane (GEN_PROP_PITCH + auto)
+  ok     the float kit's pitch list is the row's, in its order
+  ok     the float kit sets the pitch through the row's writer
+3. A CUSTOM ENGINE INHERITS NOTHING FROM ITS FALLBACK KEY
+  ok     rotax582_ivo as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (2 cyl), one wing station, one tech stage, one price
+  ok     verner7u_wood as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (7 cyl), one wing station, one tech stage, one price
+  ok     r1830_hs23e50 as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (14 cyl), one wing station, one tech stage, one price
+  ok     emrax268_carbon as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (4 cyl), one wing station, one tech stage, one price
+  ok     pt6a114a_hartzell3 as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (4 cyl), one wing station, one tech stage, one price
+4. THE LATENT PHYSICS FIELDS: A ROW, OR A CONSTANT THE JOIN WRITES
+  ok     the join's constants are GEN_DEFAULT's: camber 0, crownTop 0.72, crownSide 0.07
+  ok     the mains' stiffness row writes gear.stiffness off its default (1.7 -> 1.7); at 1 it stays absent, the physics' 1
+  ok     the join leaves the camber and the crown absent: the physics flies GEN_DEFAULT's, the constants
+  ok     builds/candidates/dc3_2026-10.json: its stiffness 3 loads onto the row (s1Stiff 3)
+  ok     every official / candidate / validated build (31) carries a stiffness on the row and the constants
+  ok     the row's writer moves the row and writes spec.prop.pitch (GARAGE_SPEC.update, the design tiles' and the kit's call)
+GATE ENGINEDIALS: PASS
+=== PARTS ===
+selftest caught  taper eye test, the inner skin pushed outside the outer (rod + taper panels)
+  selftest caught  taper eye test, the inner skin pushed outside the outer (the Chinook)
+  WS-103 ok   follow = the corners, bit for bit (the Chinook, derived top 0.905)
+  WS-103 ok   top set to 0.655: 154 -> 155 members, 1 across at that height
+  WS-103 ok   the lowered cover faces out: 196 rays, 0 met a back face
+  9 assemblies, 52 parts, 1766 rows, 88 sections over 18 shapes
+  body by zone: tail 752, boom 552, pax 480, cabin 856, nose 544, aftCabin 32, aftDeck 24, front 128
+  joint by zone: pax 30050, cabin 55046, nose 5432, aftCabin 731, aftDeck 411
+  waistband by zone: tail 240, boom 120, pax 168, cabin 292, nose 136, taper 8, aftCabin 16, aftDeck 8, front 36
+  ceilingLoop by zone: tail 240, boom 120, pax 16, taper 8, cabin 12, front 36
+  floorLoop by zone: tail 256, boom 144, pax 168, cabin 292, nose 272, taper 8, aftCabin 16, aftDeck 8, front 36
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — s1_agIn s1_agOut s1_agBend s1_agTilt s2_agIn s2_agOut s2_agBend s2_agTilt
+  FAIL selecting the root does not show every row the editor renders — 1758 vs 1766
+GATE PARTS: FAIL
+(exit code 1)
+=== ARCHETYPES ===
+--- shard 0/4 (731.8 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Cub-alike: flies the DRAWN tail
+  ok     Cub-alike: clamp did not bite the declared span
+  ok     Cub-alike: clamp did not bite the declared chord
+  ok     Cub-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 158.0/180 · Vs 16.0/13 · climbGrad 0.1/0.12
+  ok     Cub-alike: no NaN in flight
+  ok     Cub-alike: the circuit completes
+  ok     Cub-alike: full stop inside 700 s
+  Camel-alike: flies the DRAWN tail
+  ok     Camel-alike: clamp did not bite the declared span
+  ok     Camel-alike: clamp did not bite the declared chord
+  ok     Camel-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 43.3/50 · LD 7.3/12 · TORun 198.0/420
+  ok     Camel-alike: no NaN in flight
+  ok     Camel-alike: the circuit completes
+  ok     Camel-alike: full stop inside 700 s
+  C172-alike: flies the DRAWN tail
+  ok     C172-alike: clamp did not bite the declared span
+  ok     C172-alike: clamp did not bite the declared chord
+  ok     C172-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 53.5/50 · LD 8.8/12 · TORun 309.0/420
+  ok     C172-alike: no NaN in flight
+  ok     C172-alike: the circuit completes
+  ok     C172-alike: full stop inside 700 s
+  SKIP   Spitfire-alike (WIP) — WIP: the Spitfire is half-matched (tools/REF_MATCH.md section 10) and not flown
+  SKIP   Boat-tail roadster (car, WIP) — WIP: a car (CAR-1) - it drives on the ground vehicle's physics (tools/car_sheet.js), it does not fly
+  Savannah-alike: flies the DRAWN tail
+  ok     Savannah-alike: clamp did not bite the declared span
+  ok     Savannah-alike: clamp did not bite the declared chord
+  ok     Savannah-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 168.0/180 · Vs 18.6/13 · climbGrad 0.2/0.12
+  ok     Savannah-alike: no NaN in flight
+  ok     Savannah-alike: the circuit completes
+  ok     Savannah-alike: full stop inside 700 s
+  Motorglider: flies the DRAWN tail
+  ok     Motorglider: clamp did not bite the declared span
+  ok     Motorglider: clamp did not bite the declared chord
+  ok     Motorglider: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 10.5/22 · Vs 15.3/16 · wingLoad 23.6/34
+  ok     Motorglider: no NaN in flight
+  ok     Motorglider: the circuit completes
+  ok     Motorglider: full stop inside 900 s
+  V-tail tourer: flies the DRAWN tail
+  ok     V-tail tourer: clamp did not bite the declared span
+  ok     V-tail tourer: clamp did not bite the declared chord
+  ok     V-tail tourer: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 45.8/50 · LD 8.0/12 · TORun 104.0/420
+  ok     V-tail tourer: no NaN in flight
+  ok     V-tail tourer: the circuit completes
+  ok     V-tail tourer: full stop inside 700 s
+  DA62-alike: flies the DRAWN tail
+  ok     DA62-alike: clamp did not bite the declared span
+  ok     DA62-alike: clamp did not bite the declared chord
+  ok     DA62-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 52.7/50 · LD 8.4/12 · TORun 104.0/420
+  ok     DA62-alike: no NaN in flight
+  ok     DA62-alike: the circuit completes
+  ok     DA62-alike: full stop inside 700 s
+  Push-pull starter: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     Push-pull starter: clamp did not bite the declared span
+  ok     Push-pull starter: clamp did not bite the declared chord
+  ok     Push-pull starter: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 55.0/50 · LD 6.5/12 · TORun 103.0/420
+  ok     Push-pull starter: no NaN in flight
+  ok     Push-pull starter: the circuit completes
+  ok     Push-pull starter: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 0/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+[stderr]
+SHARD 0/4: 8 of 32 heavy jobs
+--- shard 1/4 (573.9 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Air Camper-alike: flies the DRAWN tail
+  ok     Air Camper-alike: clamp did not bite the declared span
+  ok     Air Camper-alike: clamp did not bite the declared chord
+  ok     Air Camper-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 37.7/50 · LD 7.5/12 · TORun 237.0/420
+  ok     Air Camper-alike: no NaN in flight
+  ok     Air Camper-alike: the circuit completes
+  ok     Air Camper-alike: full stop inside 700 s
+  aerobatic biplane: flies the DRAWN tail
+  ok     aerobatic biplane: clamp did not bite the declared span
+  ok     aerobatic biplane: clamp did not bite the declared chord
+  ok     aerobatic biplane: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 45.6/50 · LD 5.2/12 · TORun 206.0/420
+  ok     aerobatic biplane: no NaN in flight
+  ok     aerobatic biplane: the circuit completes
+  ok     aerobatic biplane: full stop inside 700 s
+  Chinook-alike: flies the DRAWN tail
+  ok     Chinook-alike: clamp did not bite the declared span
+  ok     Chinook-alike: clamp did not bite the declared chord
+  ok     Chinook-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.7/15 · TORun 169.0/300 · staticMargin 0.1/0.15
+  ok     Chinook-alike: no NaN in flight
+  ok     Chinook-alike: the circuit completes
+  ok     Chinook-alike: full stop inside 700 s
+  Single-seat ultralight: flies the DRAWN tail
+  ok     Single-seat ultralight: clamp did not bite the declared span
+  ok     Single-seat ultralight: clamp did not bite the declared chord
+  ok     Single-seat ultralight: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 16.3/15 · TORun 135.0/300 · staticMargin 0.2/0.15
+  ok     Single-seat ultralight: no NaN in flight
+  ok     Single-seat ultralight: the circuit completes
+  ok     Single-seat ultralight: full stop inside 700 s
+  Radial tourer: flies the DRAWN tail
+  ok     Radial tourer: clamp did not bite the declared span
+  ok     Radial tourer: clamp did not bite the declared chord
+  ok     Radial tourer: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 46.9/50 · LD 10.1/12 · TORun 147.0/420
+  ok     Radial tourer: no NaN in flight
+  ok     Radial tourer: the circuit completes
+  ok     Radial tourer: full stop inside 700 s
+  ok     Radial tourer at full tanks: no NaN in flight
+  ok     Radial tourer at full tanks: the circuit completes
+  ok     Radial tourer at full tanks: full stop inside 700 s
+  Whittaker-alike: flies the DRAWN tail
+  ok     Whittaker-alike: clamp did not bite the declared span
+  ok     Whittaker-alike: clamp did not bite the declared chord
+  ok     Whittaker-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 15.5/15 · TORun 107.0/300 · staticMargin 0.1/0.15
+  ok     Whittaker-alike: no NaN in flight
+  ok     Whittaker-alike: the circuit completes
+  ok     Whittaker-alike: full stop inside 700 s
+  Twin bush hauler: flies the DRAWN tail
+  ok     Twin bush hauler: clamp did not bite the declared span
+  ok     Twin bush hauler: clamp did not bite the declared chord
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+           role targets (measured/declared): payload 206.4/350 · TORun 74.0/500 · VCruise 42.0/42
+  ok     Twin bush hauler: no NaN in flight
+  ok     Twin bush hauler: the circuit completes
+  ok     Twin bush hauler: full stop inside 700 s
+  Trimotor: flies the DRAWN tail
+  ok     Trimotor: clamp did not bite the declared span
+  ok     Trimotor: clamp did not bite the declared chord
+  ok     Trimotor: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 50.0/50 · LD 7.8/12 · TORun 88.0/420
+  ok     Trimotor: no NaN in flight
+  ok     Trimotor: the circuit completes
+  ok     Trimotor: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 1/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+[stderr]
+SHARD 1/4: 8 of 32 heavy jobs
+--- shard 2/4 (859.3 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Tiger Moth-alike: flies the DRAWN tail
+  ok     Tiger Moth-alike: clamp did not bite the declared span
+  ok     Tiger Moth-alike: clamp did not bite the declared chord
+  ok     Tiger Moth-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.6/15 · TORun 170.0/300 · staticMargin 0.1/0.15
+  ok     Tiger Moth-alike: no NaN in flight
+  ok     Tiger Moth-alike: the circuit completes
+  ok     Tiger Moth-alike: full stop inside 700 s
+  sesquiplane: flies the DRAWN tail
+  ok     sesquiplane: clamp did not bite the declared span
+  ok     sesquiplane: clamp did not bite the declared chord
+  ok     sesquiplane: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 32.7/50 · LD 7.9/12 · TORun 320.0/420
+  ok     sesquiplane: no NaN in flight
+  ok     sesquiplane: the circuit completes
+  ok     sesquiplane: full stop inside 700 s
+  Caravan-alike: flies the DRAWN tail
+  ok     Caravan-alike: clamp did not bite the declared span
+  ok     Caravan-alike: clamp did not bite the declared chord
+  ok     Caravan-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 62.0/50 · LD 11.0/12 · TORun 118.0/420
+  ok     Caravan-alike: no NaN in flight
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  Twin-582 floatplane: flies the DRAWN tail
+  ok     Twin-582 floatplane: clamp did not bite the declared span
+  ok     Twin-582 floatplane: clamp did not bite the declared chord
+  ok     Twin-582 floatplane: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 73.0/300 · staticMargin 0.1/0.15
+  ok     Twin-582 floatplane: no NaN in flight
+  ok     Twin-582 floatplane: the circuit completes
+  ok     Twin-582 floatplane: full stop inside 700 s
+  Electric trainer: flies the DRAWN tail
+  ok     Electric trainer: clamp did not bite the declared span
+  ok     Electric trainer: clamp did not bite the declared chord
+  ok     Electric trainer: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.3/15 · TORun 77.0/300 · staticMargin 0.3/0.15
+  ok     Electric trainer: no NaN in flight
+  ok     Electric trainer: the circuit completes
+  ok     Electric trainer: full stop inside 700 s
+  Archaeopteryx-alike: flies the DRAWN tail
+  ok     Archaeopteryx-alike: clamp did not bite the declared span
+  ok     Archaeopteryx-alike: clamp did not bite the declared chord
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.2/22 · Vs 12.9/16 · wingLoad 16.6/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ok     Archaeopteryx-alike: full stop inside 900 s
+  Skymaster-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     Skymaster-alike: clamp did not bite the declared span
+  ok     Skymaster-alike: clamp did not bite the declared chord
+  ok     Skymaster-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 55.8/50 · LD 5.9/12 · TORun 108.0/420
+  ok     Skymaster-alike: no NaN in flight
+  ok     Skymaster-alike: the circuit completes
+  ok     Skymaster-alike: full stop inside 700 s
+  Four-engine starter: flies the DRAWN tail
+  ok     Four-engine starter: clamp did not bite the declared span
+  ok     Four-engine starter: clamp did not bite the declared chord
+  ok     Four-engine starter: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 53.5/50 · LD 7.0/12 · TORun 85.0/420
+  ok     Four-engine starter: no NaN in flight
+  ok     Four-engine starter: the circuit completes
+  ok     Four-engine starter: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 2/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (3)
+[stderr]
+SHARD 2/4: 8 of 32 heavy jobs
+(exit code 1)
+--- shard 3/4 (1038.8 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Stearman-alike: flies the DRAWN tail
+  ok     Stearman-alike: clamp did not bite the declared span
+  ok     Stearman-alike: clamp did not bite the declared chord
+  ok     Stearman-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 20.4/15 · TORun 177.0/300 · staticMargin 0.1/0.15
+  ok     Stearman-alike: no NaN in flight
+  ok     Stearman-alike: the circuit completes
+  ok     Stearman-alike: full stop inside 700 s
+  Jodel-alike: flies the DRAWN tail
+  ok     Jodel-alike: clamp did not bite the declared span
+  ok     Jodel-alike: clamp did not bite the declared chord
+  ok     Jodel-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 36.0/50 · LD 7.6/12 · TORun 183.0/420
+  ok     Jodel-alike: no NaN in flight
+  ok     Jodel-alike: the circuit completes
+  ok     Jodel-alike: full stop inside 700 s
+  RV-alike: flies the DRAWN tail
+  ok     RV-alike: clamp did not bite the declared span
+  ok     RV-alike: clamp did not bite the declared chord
+  ok     RV-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 52.6/50 · LD 9.5/12 · TORun 147.0/420
+  ok     RV-alike: no NaN in flight
+  ok     RV-alike: the circuit completes
+  ok     RV-alike: full stop inside 700 s
+  Pod-and-boom pusher: flies the DRAWN tail
+  ok     Pod-and-boom pusher: clamp did not bite the declared span
+  ok     Pod-and-boom pusher: clamp did not bite the declared chord
+  ok     Pod-and-boom pusher: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 132.0/300 · staticMargin 0.1/0.15
+  ok     Pod-and-boom pusher: no NaN in flight
+  ok     Pod-and-boom pusher: the circuit completes
+  ok     Pod-and-boom pusher: full stop inside 700 s
+  T-tail tourer: flies the DRAWN tail
+  ok     T-tail tourer: clamp did not bite the declared span
+  ok     T-tail tourer: clamp did not bite the declared chord
+  ok     T-tail tourer: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 47.1/50 · LD 7.9/12 · TORun 109.0/420
+  ok     T-tail tourer: no NaN in flight
+  ok     T-tail tourer: the circuit completes
+  ok     T-tail tourer: full stop inside 700 s
+  LS4-alike: flies the DRAWN tail
+  ok     LS4-alike: clamp did not bite the declared span
+  ok     LS4-alike: clamp did not bite the declared chord
+  ok     LS4-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.8/22 · Vs 24.5/16 · wingLoad 60.4/34
+           the game birth (no engine): winch-launched on HOME, released at 31 s (the top of the launch (the back-release: the line 70° up))
+  ok     LS4-alike: no NaN in flight
+  ok     LS4-alike: the circuit completes
+  ok     LS4-alike: full stop inside 900 s
+  P-38-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     P-38-alike: clamp did not bite the declared span
+  ok     P-38-alike: clamp did not bite the declared chord
+  ok     P-38-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): climbRate 9.3/8 · wingLoad 45.0/60 · staticMargin 0.0/0.08
+  ok     P-38-alike: no NaN in flight
+  ok     P-38-alike: the circuit completes
+  ok     P-38-alike: full stop inside 700 s
+  Beaver-alike: flies the DRAWN tail
+  ok     Beaver-alike: clamp did not bite the declared span
+  ok     Beaver-alike: clamp did not bite the declared chord
+  ok     Beaver-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 134.0/180 · Vs 23.7/13 · climbGrad 0.3/0.12
+  ok     Beaver-alike: no NaN in flight
+  ok     Beaver-alike: the circuit completes
+  ok     Beaver-alike: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 3/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+[stderr]
+SHARD 3/4: 8 of 32 heavy jobs
+=== PROCURE ===
+FAIL  meridian|c172f|engine=io360: eff.toM 21 is the measured 25
+  3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: FAIL (1 of 3170)
+(exit code 1)
+=== ENGCONFIG ===
+1 IDENTITY - the saved builds and the single mounts, digested against master (1bcd01d3e + the landing notch)
+  1 IDENTITY: retired 8 Dec (the build digests; tools/retired/README.md; --pin still prints the table)
+2 CLAMP - the exact lists keep their engines; every other list clamps as before
+  ok    [nose, pusher] keeps both, one engine type, the rear hand mirrored (o200_eprops/1 o200_eprops/-1)
+  ok    [nose, wing, wing] keeps three, the pair mirrored off its port entry
+  ok    [wing x4] keeps four, the outer pair outboard (z 1.5 1.5 3 3)
+  ok    every other list: one engine, or the classic pair (a lone wing entry doubled)
+  ok    genEngLayoutOf: a layout only for the exact lists (the classic pair is not one)
+3 LATTICE / 4 SHAKEDOWN - each layout built, balanced, on paper
+  ok    skymaster: 124 nodes, 531 beams - finite true, no zero member true, mirrored true
+  ok    skymaster: nEngines 2, engineOf [0,0,1,1] - every engine on its own mount nodes
+  ok    skymaster: the extra engines weigh what they weigh (+185 kg for 1 x 121.6 kg dry)
+  ok    skymaster: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    skymaster: static margin 0.214, flyable circuit true (mass 747 kg, Vs 22.3 m/s)
+  ok    skymaster: the rear disc clears the booms by 0.210 m and turns 3.93 m ahead of the stab
+  ok    skymaster: the props counter-rotate (the rear engine turned round) - torque and P-factor cancel in pairs
+  ok    tri: 101 nodes, 423 beams - finite true, no zero member true, mirrored true
+  ok    tri: nEngines 3, engineOf [0,0,1,2] - every engine on its own mount nodes
+  ok    tri: the extra engines weigh what they weigh (+241 kg for 2 x 80 kg dry)
+  ok    tri: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    tri: static margin 0.206, flyable circuit true (mass 701 kg, Vs 21.6 m/s)
+  ok    quad: 100 nodes, 432 beams - finite true, no zero member true, mirrored true
+  ok    quad: nEngines 4, engineOf [0,1,2,3] - every engine on its own mount nodes
+  ok    quad: the extra engines weigh what they weigh (+368 kg for 3 x 80 kg dry)
+  ok    quad: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    quad: static margin 0.153, flyable circuit true (mass 828 kg, Vs 23.5 m/s)
+5 FLIGHT - a straight downwind, wings level; every engine, then one cut (10 s)
+  ok    skymaster level, every engine: beta 0.06 deg, roll 0.51 deg, r 0.15 deg/s, -0.7 m in 10 s at 38.4 m/s
+  ok    tri       level, every engine: beta 0.13 deg, roll 0.32 deg, r 0.08 deg/s, -0.7 m in 10 s at 37.2 m/s
+  ok    quad      level, every engine: beta 0.13 deg, roll 1.04 deg, r 0.31 deg/s, -0.6 m in 10 s at 40.3 m/s
+  ok    CONTROL twin      cut  0: beta 8.25 deg, r 9.75 deg/s, roll 9.4, hdg 5.65 deg, alt -5.0 m, rudder 0.248, thrust [-132 845] N - an asymmetric cut is seen
+  ok    skymaster cut  0: beta 0.08 deg, r 0.17 deg/s, roll 0.6, hdg 0.11 deg, alt -6.9 m, rudder 0.004, thrust [-238 1261] N - centreline: small yaw
+  ok    skymaster cut  1: beta 0.06 deg, r 0.15 deg/s, roll 0.5, hdg 0.06 deg, alt -6.2 m, rudder 0.004, thrust [1270 -236] N - centreline: small yaw
+  ok    REFERENCE single    cut  0: beta 9.03 deg, r 15.27 deg/s, roll 23.4, hdg -48.12 deg, alt -26.0 m, rudder 0.119, thrust [-92] N - a single's own power cut (its torque, P-factor and swirl go)
+  ok    tri       cut  0: beta 1.00 deg, r 1.07 deg/s, roll 0.4, hdg -0.30 deg, alt -4.3 m, rudder 0.048, thrust [-221 600 600] N - the nose engine: no thrust couple, a yaw under the single's power cut (9.03 deg)
+  ok    tri       cut  1: beta 4.39 deg, r 5.65 deg/s, roll 5.6, hdg -0.88 deg, alt -2.8 m, rudder 0.145, thrust [595 -219 595] N - a wing engine: a yaw, under the twin's
+  ok    quad      cut  0: beta 4.38 deg, r 4.66 deg/s, roll 5.6, hdg -0.93 deg, alt -2.1 m, rudder 0.186, thrust [-264 472 472 472] N - an inner engine out flies
+  ok    quad      cut  2: beta 8.26 deg, r 8.84 deg/s, roll 10.0, hdg 3.24 deg, alt -2.6 m, rudder 0.220, thrust [487 487 -263 487] N - an outer engine out flies, and yaws more than an inner
+6 CERTIFY - the certificate and the bench to the ultimate (damage on)
+  ok    skymaster certificate: 531 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (36637 ms)
+  ok    tri       certificate: 423 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (25991 ms)
+  ok    quad      certificate: 432 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (26395 ms)
+7 EDITOR - the join and the design tiles
+  ok    join: engMount 0-3 -> the lists they always were (nose | pusher | wingTop | wing,wing)
+  ok    join: engMount 4 / 5 / 6 -> push-pull / three / four (nose,pusher | nose,wing,wing | wing,wing,wing,wing)
+  ok    join: each push-pull entry carries its own drawn station (nose flange -1.1, pusher 2.9 / 0.50)
+  ok    join -> resolved: pushPull, the pusher at its drawn station, the rear hand the nose's mirror
+  ok    join: the four's pairs each tops-inward (1,-1,1,-1)
+  ok    tile Push-pull: engMount 4, twin booms at 1.24 (the disc's radius + 0.30), the nose cowl on
+  ok    tile Three: engMount 5, the nose keeps its cowl, the nacelles a tail
+  ok    tile Four: engMount 6, the outer pair outboard of the inner
+  ok    tile Single: a layout goes back to the nose
+  ok    the Engines row's Three / Four / Push-pull tiles are live
+  ok    the Engines row reads the layout back
+  ok    designBake (the birth intent) carries the push-pull (nose,pusher)
+8 PHYSICS - the propeller's moments, the wakes, the break groups
+  ok    TORQUE skymaster: reaction 473.9 / -473.9 N.m, net 0.0e+0; angular momentum 186.3 / 186.3 (hands 1,-1), net 0.0e+0 - they cancel in pairs
+  ok    TORQUE tri: every engine's reaction 201.3 N.m the same hand - the sum 604.0 N.m, 3 x a single's
+  ok    TORQUE quad: every engine's reaction 201.3 N.m the same hand - the sum 805.4 N.m, 4 x a single's
+  ok    WAKES tri: the tail in the nose's wake (15 strips), the wing in the nose's or its nacelle's
+  ok    WAKES skymaster: the stab in the centreline's series wake (12 strips), the boom fins out of it (4), no wing strip blown by the pusher
+  ok    WAKES quad: no tail wash (between the nacelles), each of the four discs blows its own wing strips
+  ok    WAKES tri in the solver: every disc 24.2 / 24.2 / 24.2 m/s; the nose off -0.1 / 24.7 / 24.7 (the mean disc would say 19.8 on the tail); a wing off 25.6 / -0.1 / 25.6
+  ok    WAKES skymaster in the solver: the series wake 48.6 m/s over one disc's 33.5; the nose off: the pusher's own 36.3
+  ok    DAMAGE skymaster: a mount break group per engine (eng, engAft), 0 engine issues, 8 other (the twin boom's own: 8)
+  ok    DAMAGE tri: a mount break group per engine (eng, engL, engR), 0 engine issues, 0 other (the twin boom's own: 0)
+  ok    DAMAGE quad: a mount break group per engine (engL, engL2, engR, engR2), 0 engine issues, 0 other (the twin boom's own: 0)
+9 FIXTURES - the example builds (tools/fixtures/build_v10_engcfg_*): loaded as the game loads them, design-checked, flown, certified
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+  ok    trimotor  tri, 3 x rotax912_warp, 814 kg: the game's load is the saved aeroplane true, join errors 0, design PASS (static margin 0.236 as drawn, 0.149 at the worst corner)
+  ok    four      quad, 4 x rotax912_warp, 925 kg: the game's load is the saved aeroplane true, join errors 0, design PASS (static margin 0.222 as drawn, 0.149 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  ok    pushpull  cut  1: beta 0.07 deg, r 0.11 deg/s, roll 0.4, hdg -0.06 deg, alt -6.3 m, rudder 0.003, thrust [1322 -242] N - flies the circuit, one engine cut
+  ok    pushpull  certificate: 552 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    trimotor  cut  0: beta 0.66 deg, r 0.79 deg/s, roll 0.3, hdg -0.09 deg, alt -5.7 m, rudder 0.034, thrust [-265 566 566] N - flies the circuit, one engine cut
+  ok    trimotor  certificate: 408 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    four      cut  2: beta 6.09 deg, r 7.13 deg/s, roll 9.3, hdg 1.48 deg, alt -3.0 m, rudder 0.225, thrust [463 463 -302 463] N - flies the circuit, one engine cut
+  ok    four      certificate: 413 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+FAILED: pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+GATE ENGCONFIG: FAIL
+(exit code 1)
+
+──────── summary ────────
+UISMOKE   PASS   165.1 s
+SKINMAT   FAIL     4.6 s
+ENGMESH   PASS    37.6 s
+ENGHEADS  PASS    13.0 s
+ENGHEADS-PAGE PASS   741.5 s
+DESIGNCHECK FAIL   165.3 s
+ENGID     PASS     0.1 s
+GARAGEIDS PASS  1083.8 s  [2 shards]
+ENGINEDIALS PASS     0.3 s
+PARTS     FAIL    10.3 s
+ARCHETYPES FAIL  1038.8 s  [4 shards]
+PROCURE   FAIL   157.2 s
+ENGCONFIG FAIL   312.5 s
+total           3730.1 s
+wall            3453.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

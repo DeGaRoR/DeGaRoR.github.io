@@ -1,0 +1,16 @@
+start 2026-12-23T22:13:04Z
+card end 2026-12-23T23:10:41Z
+card reds: ARCHETYPES
+DESIGNCHECK
+ENGCONFIG
+PARTS
+PROCURE
+SKINMAT
+card gates without a GATE line: 
+master HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (want 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44)
+master run_gates --only=ARCHETYPES,DESIGNCHECK,ENGCONFIG,PARTS,PROCURE,SKINMAT exit 1
+end 2026-12-23T23:37:43Z
+nproc 4; node v22.23.5; card built in its own worktree (node tools/build.js from flyDiy/, as the job file says), never committed; master its own built files, --no-build; both from flyDiy/; job file brutus1-heads.txt (claude/a0-hp3-jobs 865b6f00c). reds-ws582-3 ran beside it (one node process at a time).
+HEAD checked
+build exit 0
+card run_gates exit 1
