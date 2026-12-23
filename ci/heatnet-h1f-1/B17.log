@@ -1,1 +1,17 @@
 ### B17 2026-12-23T23:22:43Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=STRIPWORKER,ROADLOD,SMALLFAR,STRIPINC,PATCHWORKER,COMPSTEPS,GARAGEFIRST,STAND,ROLLANIM,ROLLSND,PWA,WINGSMITH
+[run_gates] 0/12 jobs done · running STRIPWORKER 30 s, STRIPINC 30 s
+[run_gates] 0/12 jobs done · running STRIPWORKER 60 s, STRIPINC 60 s
+[run_gates] 0/12 jobs done · running STRIPWORKER 90 s, STRIPINC 90 s
+[run_gates] 0/12 jobs done · running STRIPWORKER 120 s, STRIPINC 120 s
+[run_gates] 0/12 jobs done · running STRIPWORKER 150 s, STRIPINC 150 s
+[run_gates] 0/12 jobs done · running STRIPWORKER 180 s, STRIPINC 180 s
+[run_gates] 0/12 jobs done · running STRIPWORKER 210 s, STRIPINC 210 s
+[run_gates] 0/12 jobs done · running STRIPWORKER 240 s, STRIPINC 240 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 270 s, PATCHWORKER 4 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 300 s, PATCHWORKER 34 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 330 s, PATCHWORKER 64 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 360 s, PATCHWORKER 94 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 390 s, PATCHWORKER 124 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 420 s, PATCHWORKER 154 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 450 s, PATCHWORKER 184 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 480 s, PATCHWORKER 214 s
