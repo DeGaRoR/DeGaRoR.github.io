@@ -1,0 +1,11 @@
+job: deform-pc6lock (runner: WORKER-4 HELPER 8)
+B worktree rev-parse e1d7869fe5793e566d6ca0b5dcb5475e0c62d073, build exit 0 (start 2026-12-23T09:22:02Z)
+F worktree rev-parse bfcb7deb43ace6870bea734264df1e0583f49e90, build exit 0 (start 2026-12-23T09:22:02Z)
+probe steps (from each flyDiy/):
+qf pc6 full | exit 0 | 2026-12-23T09:22:38Z | 2026-12-23T09:23:48Z
+qb pc6 full | exit 0 | 2026-12-23T09:22:38Z | 2026-12-23T09:26:01Z
+qf part A | exit 0 | 2026-12-23T09:27:27Z | 2026-12-23T09:58:56Z
+qf part B | exit 0 | 2026-12-23T09:27:27Z | 2026-12-23T10:00:43Z
+qb part B | exit 0 | 2026-12-23T09:27:27Z | 2026-12-23T10:01:08Z
+qb part A | exit 0 | 2026-12-23T09:27:27Z | 2026-12-23T10:04:58Z
+nproc 4, node v22.24.0

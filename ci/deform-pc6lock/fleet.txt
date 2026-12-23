@@ -1,0 +1,6 @@
+files 101; certificate identical (envelope Ft/Fc, stamped fu/fc0, unconv) 98; moved 2; errors 1
+MOVED tools/fixtures/test_copies/pc6_skis.json | twOleo sprung | unconv B 29 -> F 0 | certS 190.1 -> 45.8 | env same False, limits same False
+MOVED builds/candidates/pc6_drafting_2026-11-11.json | twOleo sprung | unconv B 29 -> F 0 | certS 243.2 -> 67.1 | env same False, limits same False
+identical builds with a SPRUNG twOleo: []
+identical builds with a rigid twOleo: []
+ERR ('builds/cessna172r_floats_2026-11-08.json', "ENOENT: no such file or directory, open '/tmp/claude-0/s/234689479037/", "ENOENT: no such file or directory, open '/tmp/claude-0/s/234689479037/")

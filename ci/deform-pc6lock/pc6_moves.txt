@@ -1,0 +1,14 @@
+PC-6 members: 517; fu or fc0 moved (any bit): 173
+the 10 that moved most (relative, max of fu and fc0): beam tags class | fu B -> F kN | fc0 B -> F kN | governing T / C on F (on B)
+  #497 AXLEL-S1BL gear | fu 13.242 -> 13.242 | fc0 4.914 -> 19.732 | F: drop / gBrake (B: drop / taxiRough) | x4.015
+  #500 AXLER-S1BR gear | fu 13.242 -> 13.242 | fc0 4.914 -> 19.732 | F: drop / gBrake (B: drop / taxiRough) | x4.015
+  #147 WR-WR wing | fu 23.581 -> 36.508 | fc0 19.130 -> 47.695 | F: impactNoseR / elevDownDuR (B: dropLevel / flownRud) | x2.493
+  #213 WR-WR wing | fu 23.581 -> 36.508 | fc0 19.130 -> 47.695 | F: impactNoseR / elevDownDuR (B: dropLevel / flownRud) | x2.493
+  #138 WR-S2TR wing | fu 31.614 -> 74.604 | fc0 43.155 -> 43.155 | F: elevUpDuR / dropLevel (B: flownRud / dropLevel) | x2.360
+  #204 WR-S2TL wing | fu 31.614 -> 74.604 | fc0 43.155 -> 43.155 | F: elevUpDuR / dropLevel (B: flownRud / dropLevel) | x2.360
+  #159 WF-WR wing | fu 13.317 -> 13.317 | fc0 10.235 -> 22.068 | F: taxiRough / elevUpD (B: taxiRough / taxiRough) | x2.156
+  #225 WF-WR wing | fu 13.317 -> 13.317 | fc0 10.235 -> 22.068 | F: taxiRough / elevUpD (B: taxiRough / taxiRough) | x2.156
+  #265 WR-WR wing | fu 25.109 -> 53.637 | fc0 27.918 -> 27.918 | F: impactNoseR / taxiRough (B: flownElev / taxiRough) | x2.136
+  #142 WR-WR wing | fu 33.091 -> 66.430 | fc0 33.091 -> 35.378 | F: impactNoseR / elevDownDuR (B: flownElev / flownElev) | x2.007
+members whose governing case on F was UNCONVERGED on B: tension 303, compression 254, either 394 (of 517)
+infinite/non-finite changes: 0
