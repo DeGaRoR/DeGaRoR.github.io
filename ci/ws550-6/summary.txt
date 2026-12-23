@@ -1,0 +1,41 @@
+DONE ws550-6 (* Planes fleet fixes): claude/planes-ws550-3 6d627e3e3 (built in the tree only, never committed) vs master 8dec759d6 (its committed build, only for gates red on the branch), --jobs=1
+branch: HEAD 6d627e3e30daa7f8efc7b9f7476a546c41a94e42, checked
+build exit 0 (in the tree only; never committed or pushed)
+branch gates exit 0, wall 886 s (124 = cut at 4000 s)
+red or no verdict on the branch: none
+
+gate             | branch                   | master
+CANDIDATES       | PASS                     | -
+PLANELISTS       | PASS                     | -
+FLEET            | PASS                     | -
+PLANEFICHE       | PASS                     | -
+NEWPLANE         | PASS                     | -
+UISMOKE          | PASS                     | -
+UISMOKE-PHONE    | PASS                     | -
+GARAGEBUGS-PAGE  | PASS                     | -
+COMMITHYGIENE    | PASS                     | -
+
+RED ROWS, word for word:
+  none
+
+CANDIDATES' "selftest" lines in full (branch):
+  selftest a listed file missing: red (ok)
+  selftest an orphan file: red (ok)
+  selftest a car file gone from vehicles.json: red (ok)
+  selftest a car listed in the pool too: red (ok)
+  selftest a vehicles row naming no file: red (ok)
+  selftest a car that is not a build: red (ok)
+  selftest a plaque: red (ok)
+  selftest not a build: red (ok)
+  selftest a path in the index: red (ok)
+  selftest the candidate opened with its plaque: red (ok)
+  selftest the candidate opened without its reference: red (ok)
+  selftest a career's row keeps the note: red (ok)
+  selftest a tooltip reads the file: red (ok)
+  selftest a map row without its picture: red (ok)
+  selftest the Fleet pool group gone: red (ok)
+  selftest the core names the pool: red (ok)
+  selftest a review plane offered: red (ok)
+  selftest a review plane with no REVIEW.md row: red (ok)
+  selftest a pool tile without its picture: red (ok)
+  selftest no export all button: red (ok)
