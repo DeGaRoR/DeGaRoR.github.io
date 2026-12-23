@@ -17191,7 +17191,8 @@
     return true;
   }
   if (typeof window !== 'undefined') {
-    window.SIZE_STATE = () => { const J = SZS.job; return { pending: !!sizeSigNow(), running: !!J, progress: J ? J.progress : null, waiting: !!SZS.wait,
+    // (pending: to be sized, not yet; failed: the thread could not size it - it flies as drawn, the bar says so)
+    window.SIZE_STATE = () => { const J = SZS.job, sg = sizeSigNow(), bad = !!sg && SZS.bad.has(sg); return { pending: !!sg && !bad, failed: bad, running: !!J, progress: J ? J.progress : null, waiting: !!SZS.wait,
       ms: J ? Math.round(perfNow() - J.t0) : 0, last: SZS.last, cached: SZS.cache.size,
       // the rating's limit g on this build (the transport's by its design gross) and its label, for the bar (* Garage)
       nz: def && def.spec && typeof genCatNz === 'function' ? genCatNz(def.spec, def.parts && def.parts.gauge && def.parts.gauge.W0) : null,
