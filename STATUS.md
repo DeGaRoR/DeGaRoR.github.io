@@ -1,12 +1,13 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-23T23:21:12Z (UTC)
+- updated: 2026-12-23T23:49:10Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: sl-1 (from * Pilot; (A) glider_probe x3 on 3d34a0df3, (B) 11 gates on p e59bd5eac / m 1e8ad5103)
-- last progress: 23:21Z sl-1 (B) m side running; wxmenu retries FINISHED
-- queue: empty
+- running job: reds-fcff-1 (from * A0 REDS for * Garage; 810773782 bis.sh FRAMECOST cessna firstFrame draws.total) + BESIDE IT sl-1 (B) m side
+- last progress: 23:49Z reds-fcff-1 started
+- queue: 1. sl-1 (B) m side - running beside reds-fcff-1
+2. livery-bisect-1b (from * Livery for A0 Assist's morning publish): RUNNING ON HELPER session_01RorUqHArUgt5Ryc4NorQbg (started 23:48Z; it pushes claude/ci-results-livery-bisect-1b after each point). claude/ci-results-livery-bisect-1 was absent at start.
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
