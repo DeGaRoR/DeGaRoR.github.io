@@ -1,2 +1,52 @@
-PARTIAL pl-prelink-5: steps so far (GATE lines):
--- gates.log: GATE BOOT: PASS;GATE HWCOV: PASS;GATE GFX: PASS;GATE FRAMECOST: FAIL (15);GATE ROUNDTRIP: FAIL (5);GATE GARAGEFIRST: PASS;GATE LIGHT: PASS;GATE COMMITHYGIENE: PASS; exit 1
+DONE pl-prelink-5: 6 PASS, 2 FAIL, 0 NO VERDICT. ROUNDTRIP FAIL (5); FRAMECOST FAIL (15)
+ref 55b941c153a8104c298f472ed7ebcbfd2de4dc59 (the base). Built here uncommitted (node tools/build.js); never committed or pushed. Then, from flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=GARAGEFIRST,BOOT,ROUNDTRIP,FRAMECOST,LIGHT,GFX,HWCOV,COMMITHYGIENE
+PROGRAMS: SKIPPED-BROWSER (not run, as told: its chain loads master_bench.js). Node only: no Chrome or headless process appeared (a watcher killed any every 15 s; it never fired).
+ROUNDTRIP: not killed (no "exit null"): its verdict stands, no re-run. FRAMECOST FAIL (15) = master's known boot/garage rows (reds-fcbis-1), word for word.
+
+== each gate: verdict and FAIL rows, word for word ==
+GARAGEFIRST    PASS
+BOOT           PASS
+ROUNDTRIP      FAIL (5)
+     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+FRAMECOST      FAIL (15)
+     FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+     FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+     FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+     FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+     FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+     FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+     FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+     FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+     FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+     FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+     FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+     FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+     FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+     FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+     FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+LIGHT          PASS
+GFX            PASS
+HWCOV          PASS
+COMMITHYGIENE  PASS
+
+== the runner's summary ==
+BOOT      PASS     0.1 s
+HWCOV     PASS     0.2 s
+GFX       PASS     0.9 s
+FRAMECOST FAIL   417.0 s
+ROUNDTRIP FAIL  1515.5 s
+GARAGEFIRST PASS     0.2 s
+LIGHT     PASS    10.6 s
+COMMITHYGIENE PASS     2.9 s
+total           1947.4 s
+wall            1932.6 s  (jobs 2)
+BATTERY: FAIL — never deliver red.
+
+steps:
+build p5 55b941c153a8104c298f472ed7ebcbfd2de4dc59 2026-12-23T22:05:24Z
+### gates tree p5 55b941c153a8104c298f472ed7ebcbfd2de4dc59 start 2026-12-23T22:05:29Z loadavg 2.02 2.59 2.58 free 14G :: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=GARAGEFIRST,BOOT,ROUNDTRIP,FRAMECOST,LIGHT,GFX,HWCOV,COMMITHYGIENE
+### gates end 2026-12-23T22:37:42Z exit 1
