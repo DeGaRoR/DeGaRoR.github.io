@@ -1,0 +1,33 @@
+790154f72e85d7fe1420a704dd7f0cf6c40cad35 (A) master
+048b94e8ea0c7349b556266fc92e950c9fb21019 (A) hotfix 169, WS-134
+0c59fd007f1185a355cfe67b7530305a40fafe3b cabin 10 cm less deep, the fin squared, the twin keel tubes (not yet gated)
+b86a1ea3d674cf21f184a22c7bebdb8632a17194 archaeopteryx: the control surfaces on the drawing (not yet gated)
+a6b66226d5fbc58a5f81a8c1803e1631fb2de3e3 archaeopteryx: the two aft windows, a fifth corner for the free quad, a livery (not yet gated)
+2bb3074cf6368171ba8b6e7bdbd84813adee0802 archaeopteryx: the pilot laid back, a flatter belly, flaps and ailerons as the real one, no lights (not yet gated)
+daab09abce4b40d45981c3eeb13adc3abf76e271 archaeopteryx: a small engine (hub, thin shaft, slim blades), the livery back to white (not yet gated)
+ce73590863e29301d891c9125cab958d4db88dbf archaeopteryx v1: gated; the weight study
+2b4915a0f559fefc6f908d259a6b31c6b9533c21 weight study revision 2: light constructions with a build weight, measured with a prototype
+b27d46db15e8ff233ed13673136027a83b075ce7 the foot-launch D-tube wing and GATE LIGHTWING (weight study phase 1)
+3bf36a4302c987eafd7fcce93d05575c90263b3a archaeopteryx on the foot-launch D-tube wing (the weight path's L1): 169.1 -> 155.0 kg
+a539b19bc9c6004a5944fc3155a706c15305031e the tail follows a chosen wing (the weight path's L2a): 155.0 -> 152.6 kg
+530d6dcbe8bc5a75fced9b57d59db3fb10ee122a the rod row: the rod's material and wall (weight path L2b, for AERO-BODY)
+001e3e61912f090403f1f5b04bed6ce4b4088da7 the fixed items (the weight path's L3): 152.6 -> 133.7 kg
+eced85747c39ba497ecd14404baaa28b408f21bd merge master (train L39b, 23ce68c1f) into the Archaeopteryx branch
+2325826fd57814c70a432fc35cf0162460fd2ec4 the real drive and the motor bolted on the mast (the weight path's L7): 133.7 -> 118.7 kg
+ba864d49c05d0eb87fe01abe66058e5980ef75d1 the soft shell, the hub, the ultralight monowheel (the weight path's L4-L6): 118.7 -> 89.9 kg
+d8dbf5245d832140bad7e2c9194a0482d08a1e2f gates by check name against master: STOL, BUILD, JOIN, RODROW, DESIGN
+ae2290f65b9f02e232438313fe524d3a21cbf259 A0: HANDOVER line endings restored (the merge had normalised all 204733 CRs away; the branch's two additions - GATE MONOWHEEL's line and the MONOWHEEL section - kept, byte for byte)
+f049e71b55afa639ada9dfbe91f93b3caf9ddf5f the pack case scales with the pack, white from the material (the weight path's L8-L9): 89.9 -> 81.9 kg
+8d740daaf2848ff53da94341ff58b0fa83f81e90 the Archaeopteryx flies Pilot's UNIFY ARCH: the save refreshed, the rod springs as its own row
+de91b167146e710fbb6d78bcc6d931cfc397f234 the ultralight monowheel's faired nose skid is its fairing: gear 3.0 -> 2.6 kg, the Archaeopteryx 81.5 kg
+5412adcf6f005e8d6e922bafaf81f5d5d18952bb no dashboard, the gauges on an instrument pod; the tip skids 0.1 kg (the weight path's L10): 81.5 -> 79.7 kg
+25c5908577047b3e1b2a7f34480d524f38112d21 the tow hook: a nose or a CG release, its node for the tow line (the Archaeopteryx first, a CG hook)
+460a44a0fa168db7f84afab911230e9d7f0caa71 LS4: the ultralight monowheel retracts (gear.ul + gearRetract)
+e9aaf6fcb9b8a8657c3a58562d67a84c417eb95f engineless: the sailplane (engines[0].none from the cage's engine switch off)
+80b1759a5b62fe297585b1320979474e89eee12e a sailplane's taper: the small wing envelope to 0.35, the tip chord row from 0.30 m
+0428a9182fab30fe215506d7d84e7eb6ceb4794a LS4 prototype (WIP): its cage rows and the birth script, for the card
+8fcb942db75a64fdb7e825ab78573d701d4df185 the canopy arch drawn clear (canClear, display only); DESIGN's tip-note case at the 0.35 floor; the LS4 prototype's fin, stab, seat, arch, tip skids
+36163b6cd07e7cac79f6110027edebc1b4bb6593 LS4 prototype: the plan read at its true scale - cabin, wing station, stab and fin corrected; the overlay script
+65e6617dcd6c28f28c228c1b80802ede13e29ee6 LS4 (light 15 m, WIP): the prototype saved as a build, its flight test, the handover note
+60793b8259667c31b9ad64e48a1b79152beb20e8 merge origin/master (6a8d705c4, train L40a) into the Archaeopteryx branch
+eeae3944d47bb04271a54d5b3b3ee8e02176d3cc GATE LIGHTWING D: heavier aeroplanes break under the ultimate on the D-tube wing (was the limit)

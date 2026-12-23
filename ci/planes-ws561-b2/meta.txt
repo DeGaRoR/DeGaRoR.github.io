@@ -1,0 +1,4 @@
+job: planes-ws561-b2 (* Planes, scratch)
+probe v2 e35b528f6738011194a6500e0cbdc5d87084bf84:flyDiy/tools/_scratch_archcg.js (never committed)
+commits: b2.queue order (A) then (B), full SHAs in run.log
+utc start 2026-12-23T19:05:09Z; nproc 4; node v22.24.0; runner WORKER-7 (cloud)

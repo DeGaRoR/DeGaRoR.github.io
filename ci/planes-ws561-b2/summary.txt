@@ -1,0 +1,84 @@
+RUNNING (2 of 33 commits measured)
+(A) = master 790154f72 and 048b94e8e (WS-134); (B) = every SOURCE commit of git log --first-parent --reverse 74c3a1fa3..eeae3944d (57 commits, the 26 "(built)" ones skipped = 31), all of them, not every second. Each: a fresh detached worktree, HEAD checked, probe v2 written in from e35b528f6 (never committed), node tools/build.js (not committed), node tools/_scratch_archcg.js, node tools/_arch_check.js --only=archaeopteryx; 3 at a time side by side. Logs whole under steps/<sha9>/.
+columns: sha | subject (60) | GATE ARCHETYPES + reason of "the circuit completes" (PASS if ok; +rejected-takeoff-event if that event is in the log under another outcome) | DEF mass, xCG | GEN xLEmac | LEVER wheel-CG | ENVELOPE first corner cgPct / npPct / staticMargin | SHAKEDOWN hp + engineName
+
+790154f72 (A) master                                                   | FAIL (1) rejected-takeoff | mass 193.21 xCG 0.841 | xLEmac 0.176 | lever 0.323 | ENVELOPE ? | SHAKEDOWN none
+048b94e8e (A) hotfix 169, WS-134                                       | FAIL (1) rejected-takeoff | mass 193.21 xCG 0.841 | xLEmac 0.176 | lever 0.323 | ENVELOPE ? | SHAKEDOWN none
+
+== (A): the full probe + archaeopteryx lines
+-- 790154f72e85d7fe1420a704dd7f0cf6c40cad35 (A) master:
+CARD rows: wgDx 0.3 hangAt 0.8 s1AxZ -0.06 s1Z 1.13 s2Z 0.45 pilotLen 0.52
+DEF mass 193.21 kg  xCG 0.841 yCG 0.285
+LOW node 100 TW       x -0.175 y -0.808 z 0.000
+LOW node 98 AXLEC    x 1.164 y -0.680 z 0.000
+LOW node 99 TOWH     x 0.914 y -0.040 z 0.000
+LOW node 4 S1BL     x 0.620 y -0.020 z -0.360
+LOW node 5 S1BR     x 0.620 y -0.020 z 0.360
+LOW node 8 S2BL     x 1.400 y -0.020 z -0.360
+LOW node 9 S2BR     x 1.400 y -0.020 z 0.360
+LOW node 0 S0BL     x 0.000 y 0.000 z -0.331
+LOW node 1 S0BR     x 0.000 y 0.000 z 0.331
+LOW node 101 VSNL     x -0.060 y 0.000 z -0.331
+LOW node 102 VSNR     x -0.060 y 0.000 z 0.331
+LOW node 12 S3BL     x 1.942 y 0.035 z -0.295
+GEN xLEmac 0.1763 cBar 0.9128050176345255
+LEVER wheel-CG 0.323 m  wheel-CG height 0.965 m  nose wheel-CG 1.016 m
+MASS S1BL     51.77 kg at x 0.620 y -0.020
+MASS S1BR     51.77 kg at x 0.620 y -0.020
+MASS CGE      7.42 kg at x 1.570 y 0.450
+MASS S2BL     5.06 kg at x 1.400 y -0.020
+MASS S2BR     5.06 kg at x 1.400 y -0.020
+SHAKEDOWN {"mass":193.21068928009828,"W":1895.3968618377642,"engineName":"e-PPG 12 kW direct drive","hp":16.092262303875554,"engineMass":7,"engineFamily":"electric","engineCooling":"air","coolKW":1.32,"burnKgH":0,"drawKW":13.333333333333332,"powerLoad":12.006434249680773,"onWheels":true,"restsOn":"WB","gearStrain":0.004224335881623028,"restChassisStrain":0.007691931185464024,"springStrain":0.0012418554848374218,"susTravel":0.0011526168469198608,"susShift":0.004496219398874834,"gearFolded":false,"noseOver":-18.302668606623097,"powerOver":0,"groundThrCap":1,"Vs":12.986445338774352,"VCruise":24.5,"LD":9.199375071654405,"LDbest":14.005819989855038,"VbestLD":15.066246513921808,"alphaCruise":2.2709140711720974,"Sw":11.60188596,"wingLoad":16.653386349963593,"xLEmac":0.1763,"span":13,"braceDCdA":0,"cgX":0.8414661745096021,"npX":0.6987877166409763,"staticMargin":-0.1563077054926448,"cBar":0.9128050176345255,"cgEmptyX":1.0468490713488292,"dEpsDa":0.3146835355056943,"cnBeta":0.09389328925587655,"TORun":119,"thrCruise":0.6673880587654364,"stabTrim":0.10936774069907265,"climbGrad":0.10334536252521206,"climbRate":1.8705510617063386,"flyableCircuit":true,"AR":14.566597239678435,"deckAngle":1.2000000000000006,"gearType":"tricycle","bracing":"cantilever box","covering":"skin","propClear":0.6800000000000002,"engMount":"pusher","nEngines":1,"mainDrop":0.66,"mainBoundBy":"legDrop","cowlHalfW":0.311328,"cowlTop":0.31959999999999994,"cowlBot":0.3384,"cowlEnclosed":true,"vesselFit":true,"energyKind":"battery
+ENVELOPE {"corners":[{"label":"solo · full fuel","occupants":1,"litres":0,"mass":193.21068928009828,"cgX":0.8414661745096021,"npX":0.6987877166409763,"cgPct":0.7287056508884414,"npPct":0.5723979453957966,"staticMargin":-0.1563077054926448},{"label":"solo · reserves","occupants":1,"litres":0,"mass":193.21068928009828,"cgX":0.8414661745096021,"npX":0.6987877166409763,"cgPct":0.7287056508884414,"npPct":0.5723979453957966,"staticMargin":-0.1563077054926448},{"label":"full cabin · full fuel","occupants":2,"litres":0,"mass":273.2106892800983,"cgX":1.0050128723235465,"npX":0.7689423689576538,"cgPct":0.9078750185566483,"npPct":0.6492540657734854,"staticMargin":-0.25862095278316277},{"label":"full cabin · reserves","occupants":2,"litres":0,"mass":273.2106892800983,"cgX":1.0050128723235465,"npX":0.7689423689
+
+Archaeopteryx-alike: flies the DRAWN tail
+  ok     Archaeopteryx-alike: clamp did not bite the declared span
+  ok     Archaeopteryx-alike: clamp did not bite the declared chord
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.2/22 · Vs 12.9/16 · wingLoad 16.6/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ok     Archaeopteryx-alike: full stop inside 900 s
+           17.7 s  rotate-pull  the nose will not come up at 14.4 m/s on the stop - full back stick
+           22.1 s  rejected-takeoff  not accelerating (-0.91 m/s^2 at V=10.4) — thrust is going nowhere
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)
+
+-- 048b94e8ea0c7349b556266fc92e950c9fb21019 (A) hotfix 169, WS-134:
+CARD rows: wgDx 0.3 hangAt 0.8 s1AxZ -0.06 s1Z 1.13 s2Z 0.45 pilotLen 0.52
+DEF mass 193.21 kg  xCG 0.841 yCG 0.285
+LOW node 100 TW       x -0.175 y -0.808 z 0.000
+LOW node 98 AXLEC    x 1.164 y -0.680 z 0.000
+LOW node 99 TOWH     x 0.914 y -0.040 z 0.000
+LOW node 4 S1BL     x 0.620 y -0.020 z -0.360
+LOW node 5 S1BR     x 0.620 y -0.020 z 0.360
+LOW node 8 S2BL     x 1.400 y -0.020 z -0.360
+LOW node 9 S2BR     x 1.400 y -0.020 z 0.360
+LOW node 0 S0BL     x 0.000 y 0.000 z -0.331
+LOW node 1 S0BR     x 0.000 y 0.000 z 0.331
+LOW node 101 VSNL     x -0.060 y 0.000 z -0.331
+LOW node 102 VSNR     x -0.060 y 0.000 z 0.331
+LOW node 12 S3BL     x 1.942 y 0.035 z -0.295
+GEN xLEmac 0.1763 cBar 0.9128050176345255
+LEVER wheel-CG 0.323 m  wheel-CG height 0.965 m  nose wheel-CG 1.016 m
+MASS S1BL     51.77 kg at x 0.620 y -0.020
+MASS S1BR     51.77 kg at x 0.620 y -0.020
+MASS CGE      7.42 kg at x 1.570 y 0.450
+MASS S2BL     5.06 kg at x 1.400 y -0.020
+MASS S2BR     5.06 kg at x 1.400 y -0.020
+SHAKEDOWN {"mass":193.21068928009828,"W":1895.3968618377642,"engineName":"e-PPG 12 kW direct drive","hp":16.092262303875554,"engineMass":7,"engineFamily":"electric","engineCooling":"air","coolKW":1.32,"burnKgH":0,"drawKW":13.333333333333332,"powerLoad":12.006434249680773,"onWheels":true,"restsOn":"WB","gearStrain":0.004224335881623028,"restChassisStrain":0.007691931185464024,"springStrain":0.0012418554848374218,"susTravel":0.0011526168469198608,"susShift":0.004496219398874834,"gearFolded":false,"noseOver":-18.302668606623097,"powerOver":0,"groundThrCap":1,"Vs":12.986445338774352,"VCruise":24.5,"LD":9.199375071654405,"LDbest":14.005819989855038,"VbestLD":15.066246513921808,"alphaCruise":2.2709140711720974,"Sw":11.60188596,"wingLoad":16.653386349963593,"xLEmac":0.1763,"span":13,"braceDCdA":0,"cgX":0.8414661745096021,"npX":0.6987877166409763,"staticMargin":-0.1563077054926448,"cBar":0.9128050176345255,"cgEmptyX":1.0468490713488292,"dEpsDa":0.3146835355056943,"cnBeta":0.09389328925587655,"TORun":119,"thrCruise":0.6673880587654364,"stabTrim":0.10936774069907265,"climbGrad":0.10334536252521206,"climbRate":1.8705510617063386,"flyableCircuit":true,"AR":14.566597239678435,"deckAngle":1.2000000000000006,"gearType":"tricycle","bracing":"cantilever box","covering":"skin","propClear":0.6800000000000002,"engMount":"pusher","nEngines":1,"mainDrop":0.66,"mainBoundBy":"legDrop","cowlHalfW":0.311328,"cowlTop":0.31959999999999994,"cowlBot":0.3384,"cowlEnclosed":true,"vesselFit":true,"energyKind":"battery
+ENVELOPE {"corners":[{"label":"solo · full fuel","occupants":1,"litres":0,"mass":193.21068928009828,"cgX":0.8414661745096021,"npX":0.6987877166409763,"cgPct":0.7287056508884414,"npPct":0.5723979453957966,"staticMargin":-0.1563077054926448},{"label":"solo · reserves","occupants":1,"litres":0,"mass":193.21068928009828,"cgX":0.8414661745096021,"npX":0.6987877166409763,"cgPct":0.7287056508884414,"npPct":0.5723979453957966,"staticMargin":-0.1563077054926448},{"label":"full cabin · full fuel","occupants":2,"litres":0,"mass":273.2106892800983,"cgX":1.0050128723235465,"npX":0.7689423689576538,"cgPct":0.9078750185566483,"npPct":0.6492540657734854,"staticMargin":-0.25862095278316277},{"label":"full cabin · reserves","occupants":2,"litres":0,"mass":273.2106892800983,"cgX":1.0050128723235465,"npX":0.7689423689
+
+Archaeopteryx-alike: flies the DRAWN tail
+  ok     Archaeopteryx-alike: clamp did not bite the declared span
+  ok     Archaeopteryx-alike: clamp did not bite the declared chord
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.2/22 · Vs 12.9/16 · wingLoad 16.6/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ok     Archaeopteryx-alike: full stop inside 900 s
+           17.7 s  rotate-pull  the nose will not come up at 14.4 m/s on the stop - full back stick
+           22.1 s  rejected-takeoff  not accelerating (-0.91 m/s^2 at V=10.4) — thrust is going nowhere
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)
+
