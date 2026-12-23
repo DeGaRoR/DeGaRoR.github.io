@@ -1,0 +1,2 @@
+premises_cook: exit 0, wall 361 s
+city_cook: exit 0, wall 17 s

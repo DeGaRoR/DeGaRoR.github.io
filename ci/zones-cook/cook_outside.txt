@@ -1,0 +1,3 @@
+flyDiy/sw.js
+flyDiy/tools/flight_core.js
+flyDiy/version.json
