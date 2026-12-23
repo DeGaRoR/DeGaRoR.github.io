@@ -111,6 +111,31 @@ async function main() {
   if (FLY) return fly(ccSpec, pcSpec);
 
   console.log('1 ABSENT IS AS TODAY (the core before the skis, to the bit)');
+  // HEAT-NET ADVISORY: the def's digest (tools/_skis_bytes.js) leaves out the advisory air model's measured keys - BY NAME
+  // here (A0 23 Dec: a gate must not follow a core mistake): the core's list is exactly ring, band, gillsPlate and its drop
+  // takes exactly these, on the cowl and each unit, from a block carrying real keys beside them. NEGATIVE-VERIFIED: the
+  // face (a real inlet) slipped into the list turns the row red - and would have hidden a real inlet change from the def
+  {
+    const EXPECT = ['band', 'gillsPlate', 'ring'];
+    const probe = { face: 0.02, exit: 0.01, gills: 0.006, scoop: 0.003, ring: 0.03, band: 0.01, gillsPlate: 0.06,
+                    units: [{ face: 0.01, exit: 0.005, ring: 0.02, band: 0.004, gillsPlate: 0.03 }] };
+    const dropsOnly = () => {
+      if (typeof C.genHeatAdviceOff !== 'function' || !Array.isArray(C.GEN_HEAT_ADVICE_KEYS)) return false;
+      const o = C.genHeatAdviceOff(probe), gone = (b, ob) => Object.keys(b).filter(k => k !== 'units' && !(k in ob)).sort().join();
+      return C.GEN_HEAT_ADVICE_KEYS.slice().sort().join() === EXPECT.join()
+        && gone(probe, o) === EXPECT.join() && gone(probe.units[0], o.units[0]) === EXPECT.join();
+    };
+    const okList = dropsOnly();
+    ok(okList, 'the def\'s digest leaves out only the advisory air model\'s keys (' + EXPECT.join(', ') + '; the core: ' +
+       (Array.isArray(C.GEN_HEAT_ADVICE_KEYS) ? C.GEN_HEAT_ADVICE_KEYS.join(', ') : 'none') + '), on the cowl and each unit');
+    let caught = false;
+    if (okList) {
+      C.GEN_HEAT_ADVICE_KEYS.push('face');
+      caught = !dropsOnly() && JSON.stringify(C.genHeatAdviceOff(probe)) === JSON.stringify(C.genHeatAdviceOff(Object.assign({}, probe, { face: 0.05 })));
+      C.GEN_HEAT_ADVICE_KEYS.pop();
+    }
+    ok(caught && dropsOnly(), 'NEG: the face added to the core\'s list turns the row above red (and would have hidden a real inlet change from the def); restored');
+  }
   {
     const BASE = JSON.parse(fs.readFileSync(BASE_FILE, 'utf8')).builds;
     for (const [f, b] of await bytesAll()) {
