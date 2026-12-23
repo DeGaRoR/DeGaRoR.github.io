@@ -5,3 +5,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 0 revisions left to test after this (roughly 1 step)
 [92d8f2d6cf332c4647eaea67d2bf4b3fa20ea17f] PLANE-FOLD A (built): index.html, dev.html, sw.js, version.json
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[b65d472a9e6cd95a2bf5169f85e50f835e88e2b2] PLANE-FOLD A (track 4.3): the aeroplane's casters folded into one shadow-only SkinnedMesh per depth state
+running 'bash' '/tmp/reds-bis/step.sh'
