@@ -4,3 +4,4 @@ start 2026-12-23T11:39:37Z; nproc 4; node v22.24.0
 ran on WORKER-8 itself (helpers cannot start: session limit)
 cmd (repo root): mkdir -p ci/reds-phonefly-1 && cd flyDiy && (node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY > ../ci/reds-phonefly-1/gates.log 2>&1; echo "run exit $?"; grep -hE "^GATE [A-Z0-9-]+:" ../ci/reds-phonefly-1/gates.log; echo "END 0") > ../ci/reds-phonefly-1/run.txt 2>&1
 Ran BESIDE wxmenu-full-1 (core battery, --jobs=3) on this 4-core box, so as not to stop that battery a second time: REDS keeps its turn, the box has the fourth core free. None of the three gates is a timing gate.
+end 2026-12-23T11:45:35Z
