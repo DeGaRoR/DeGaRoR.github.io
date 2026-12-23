@@ -1,0 +1,52 @@
+pilot-rv-b (* Pilot, release red): WS109 on two refs, each built locally (never pushed). The command as sent: node tools/run_gates.js --only=WS109 --shard=1/4 (+ --no-build after the build, + --verbose).
+NOTE: run_gates.js ignores --shard on its own command line, so all 4 WS109 shards ran on each ref (shards are numbered 0-3 in its output). The jodel:w4 rows are in shard 1, the one --shard=1/4 names.
+
+== rv4: DONE pilot-rv-b-rv4 on e836fb13e: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: WS109
+   shard 0: GATE WS109: PASS
+   shard 1: GATE WS109: FAIL (1)
+   shard 2: GATE WS109: PASS
+   shard 3: GATE WS109: PASS
+  '..' persona lines (all, word for word):
+  .. chinook:w2:expert:w2: completed, 0 GA (156 s)
+  .. chinook:w2:student:w2: rejected-takeoff, 0 GA (68 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (144 s)
+  .. c172:HOME:student: completed, 0 GA (203 s)
+  .. jodel:w4:expert: completed, 0 GA (329 s)
+  .. jodel:w4:student: capsized, 0 GA (331 s)
+  .. jodel:HOME:expert: completed, 0 GA (209 s)
+  .. jodel:tw_ski:expert: completed, 0 GA (255 s)
+  .. jodel:tw_ski:student: completed, 0 GA (194 s)
+  .. cub:HOME:expert: completed, 0 GA (114 s)
+  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (347 s)
+  ok/FAIL lines containing jodel:w4 (word for word):
+      FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
+  FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
+
+== rv5: DONE pilot-rv-b-rv5 on d9aadac93: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: WS109
+   shard 0: GATE WS109: PASS
+   shard 1: GATE WS109: FAIL (1)
+   shard 2: GATE WS109: PASS
+   shard 3: GATE WS109: PASS
+  '..' persona lines (all, word for word):
+  .. chinook:w2:expert:w2: completed, 0 GA (133 s)
+  .. chinook:w2:student:w2: rejected-takeoff, 0 GA (46 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (116 s)
+  .. c172:HOME:student: completed, 0 GA (178 s)
+  .. jodel:w4:expert: completed, 0 GA (286 s)
+  .. jodel:w4:student: capsized, 0 GA (239 s)
+  .. jodel:HOME:expert: completed, 0 GA (185 s)
+  .. jodel:tw_ski:expert: completed, 0 GA (197 s)
+  .. jodel:tw_ski:student: completed, 0 GA (159 s)
+  .. cub:HOME:expert: completed, 0 GA (101 s)
+  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (254 s)
+  ok/FAIL lines containing jodel:w4 (word for word):
+      FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
+  FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
+
+== against rds-slope (a3c909198, claude/a0-reds-2-slope): the same WS109 verdict on all three refs, shard 1 FAIL with the one row 'FAIL 4 jodel:w4:student completed (no capsize)  (capsized)'. Student seconds: rds-slope 259 s, rv4 331 s, rv5 239 s.
