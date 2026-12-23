@@ -951,6 +951,7 @@ function makePilot(sim, def, world, opts) {
   let stabT = 0, stabVf = null, stabSf = 0, stabIn = false, stabAbP = null, stabLowT = 0, stabRegT = 1e9, stabSfP = null;   // (SLOPE-POWER: the height off the slope a step ago, the time low and not closing)   // G2460: the stabilised approach's dwell, its filters, past the gate
   let stabPk = 0, stabWhy = null;                              // G2460: this final's longest dwell and its reason (the tolerated, named)
   let starvedSaid = false, glideTo = null, glideHdg = 0;      // G435: the forced landing
+  let gliderLD = null;   // GLIDER-FIELD: a glider's best L/D measured when the sheet has none (null: not yet)
   let gcirc = null, glideKind = null, unpowT = 0, powerT = 0;   // TOW-LAUNCH: the glider's circuit (GLIDE); the unpowered watch
   // G381: the arc turn in progress, the latched level altitude before the
   // slope, the flare's own integrator / cap / timescale, a three-point flag
@@ -3746,7 +3747,11 @@ function makePilot(sim, def, world, opts) {
       const what = glider ? 'gliding (no engine running)' : (why || 'no power');
       const landingPh = ap.phase === 'FLARE' || ap.phase === 'ROLLOUT' || ap.phase === 'STOPPED' || ap.phase === 'ABORT' || ap.phase === 'PUTDOWN';
       if (!landingPh && !BX.on) {
-        const ld = (SH && SH.LDbest > 0) ? SH.LDbest : glider ? 15 : 8;
+        // (GLIDER-FIELD, 23 Dec - Game's gliders-fix5: the LS4 released at 370 m over HOME chose 02/20 and landed off it, the Glider Field
+        //  8.2 km away out of reach on the 15:1 stand-in - its pilot was made without a shakedown, so the sheet had no LDbest. A glider's
+        //  own polar is measured when the sheet has none: genShakedown's best L/D, once)
+        if (glider && !(SH && SH.LDbest > 0) && gliderLD == null) { gliderLD = 0; try { const shk = typeof genShakedown === 'function' ? genShakedown(def) : null; if (shk && shk.LDbest > 0) gliderLD = shk.LDbest; } catch (e) {} }
+        const ld = (SH && SH.LDbest > 0) ? SH.LDbest : glider && gliderLD > 0 ? gliderLD : glider ? 15 : 8;
         const ok = a => a && !(typeof stripAllows === 'function' && !stripAllows(gearK, a).ok);   // G1375: never on the wrong surface
         const cone = (a, k) => Math.hypot(a.x - cg[0], a.z - cg[2]) < k * ld * Math.max(0, cg[1] - (a.elev || 0));
         const to = ap.route && ap.route.to, from = ap.route && ap.route.from;
