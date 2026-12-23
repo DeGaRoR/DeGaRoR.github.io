@@ -28,6 +28,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = r
 const ROOT = path.join(__dirname, '..');
 const argv = process.argv.slice(2);
 const SPECDIFF = argv.includes('--specdiff');   // WS-554 B: the resolved spec's differing paths (a DIFFER + spec row)
+const FASTOFF = argv.includes('--fastoff'), NOKEEP = argv.includes('--nokeep');   // WS-554 B diag (below, at the boot)
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] !== undefined && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
 const BUILDS = { cub: 'builds/cub_2026-09-20_corrected.json', metal: 'builds/cessna172r_2026-11-08.json', jodel: 'builds/jodel_2026-09-20_corrected.json',
   cessna: 'builds/cessna172r_2026-11-08.json', floats: 'bugReports/cessnaFloatsWOrks.json',
@@ -111,6 +112,12 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     const CGFREE = argv.includes('--cgfree');
     // --nopose (WS-554 diag): the drag ticks never pose or hold (CAGE_UI.poseOn = false) - a row dragged as master drags it
     if (argv.includes('--nopose')) { W.CAGE_UI.poseOn = false; log('pose/hold off (--nopose): every tick builds as on master'); }
+    // WS-554 B diag: which of the long way's switches makes the difference - each also on the SHORT way (the drag and its
+    // release): --fastoff RELEASE_FAST_OFF (the memos G1450-G1455 and the airframe memo), --afmemo0 the airframe memo alone,
+    // --nokeep CAGE_UI.sheetKeep = false (the sheet built every time)
+    if (FASTOFF) { W.RELEASE_FAST_OFF = true; log('RELEASE_FAST_OFF on both ways (--fastoff)'); }
+    if (argv.includes('--afmemo0') && W.CAGE_CHAIN && W.CAGE_CHAIN.afMemo) { W.CAGE_CHAIN.afMemo.on = false; log('the airframe memo off on both ways (--afmemo0)'); }
+    if (NOKEEP) { W.CAGE_UI.sheetKeep = false; log('sheetKeep off on both ways (--nokeep)'); }
     const U = W.CAGE_UI, Ev = W.Event, PE = W.PointerEvent || W.Event;
     // PERF-SLIDERS (23 Nov): --budget held|lite - THE DRAG BUDGET's two ways of a tick over the budget (_cage_ui.js BUDGET:
     // a held tick builds nothing, a lite one the row's own layers; the layers owed and the release's build), forced on
@@ -197,7 +204,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       // the long way: the sheet built, nothing kept (G1450-G1455's caches - the sheet's stages, the cavity bake, the
       // tank soup, the soles - off with it: RELEASE_FAST_OFF)
       const long = () => { U.sheetKeep = false; W.RELEASE_FAST_OFF = true; cgPin = CGFREE ? null : cgUsed;
-        try { U.build(); } finally { U.sheetKeep = true; W.RELEASE_FAST_OFF = false; cgPin = null; } };
+        try { U.build(); } finally { U.sheetKeep = !NOKEEP; W.RELEASE_FAST_OFF = FASTOFF; cgPin = null; } };
       long();
       if (SETTLE > 1500) await P.until(() => false, SETTLE);
       await noseSettled();
@@ -276,7 +283,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
           if (U.releaseFlush) U.releaseFlush();
           const sA = await settle(() => cgBuild0());
           const hA = hash(), A = JSON.parse(run(FP));
-          const longU = () => { U.sheetKeep = false; W.RELEASE_FAST_OFF = true; try { U.build(); } finally { U.sheetKeep = true; W.RELEASE_FAST_OFF = false; } };
+          const longU = () => { U.sheetKeep = false; W.RELEASE_FAST_OFF = true; try { U.build(); } finally { U.sheetKeep = !NOKEEP; W.RELEASE_FAST_OFF = FASTOFF; } };
           longU();
           const sB = await settle(longU);
           const hB = hash(), B = JSON.parse(run(FP));
