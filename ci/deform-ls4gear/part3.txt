@@ -1,0 +1,2 @@
+files: 101  identical (node count, beam count, node masses, nodes p/m/tag, beams JSON): 100  moved: 0  errors: 1
+ERR builds/cessna172r_floats_2026-11-08.json B: ENOENT: no such file or directory, open '/tmp/claude-0/s/234689479037/scratchpad/lb/flyDiy/builds/cessna172r_floats_2026-11-08.json' | F: ENOENT: no such file or directory, open '/tmp/claude-0/s/234689479037/scratchpad/lf/flyDiy/builds/cessna172r_floats_2026-11-08.json'
