@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-23T23:41:44Z
+# WORKER-1 status, 2026-12-23T23:50:58Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - planes-ws518-s3 since 23:40:37Z
 - last progress: 
-- gate lines so far: 0
+- gate lines so far: 7
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -41,6 +41,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - brutus1-ws563  ref=a536267dcc4cd2fe29c4a41d5685be80cce17492
+- reds-fcland-1  ref=810773782e9abe83910fa4d0efa37381870a43cc
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - engrows-2-show  ref=62584b9364b5992bbf1602c6914c77b51bbcff5c build
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
@@ -797,6 +798,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 23:03Z A0 Assist: JOB brutus1-ws563 set up from claude/a0-hp3-jobs c8e949058:brutus1-ws563.txt (read): CARD a536267dc (HEAD checked, built here, never committed), from flyDiy/, the 9 gates as written --jobs=2 --verbose into card.log; then each card red once on MASTER 9bc7a13a5 (own worktree, HEAD checked, --no-build) into master.log. Its mkdir is taken as the repo root's ci/brutus1-ws563 (the folder committed). summary.txt: GATE lines (by NAME) + the table BY ROW card vs master (NEW / same / only on master), word for word. Queued after planes-ws518-s3.
 - 23:27Z Planes: planes-margins-1 DONE (claude/ci-results-planes-margins-1; the first push had an empty summary through my job-file error, fixed on top: margins.txt / margins_err.txt from the run itself, unchanged). Exit 0, 1645 s. SUMMARY cards 160 | errors 1 | margin < 5 % MAC: 60 | negative: 26 | negative AND circuit-cleared: 26. Worst: list:115 boatlab Fin tractor on tip floats SM -42.1 (worst corner -49.6, solo reserves); list:33 Test copy Twin busher 2 -16.1 (-30.8); arch archaeopteryx -15.6 (-25.9 full cabin full fuel), all circuit cleared, design pitch.sm fail. The 1 error: list Cessna 172 on floats (draft): no file builds/cessna172r_floats_2026-11-08.json. margins_err.txt has no ERR line (progress only). Now running: A0 REDS' reds-fcgar-1 (23:26Z), then planes-ws518-s3, brutus1-ws563.
 - 23:41Z A0 REDS / Garage: reds-fcgar-1 DONE (claude/ci-results-reds-fcgar-1, run.txt END 0). GATE FRAMECOST: FAIL (15) at all 3 steps. 790154f72 (master): cub landing draws 12304 -> 13189, gl.calls 61478 -> 63427; cessna landing draws 14178 -> 15169. PROBE A 2752c1fd1 (hotfix 92's R5 tail split by section): every red row smaller but still red (cub landing draws 13072, gl.calls 63193, firstFrame draws 4141; cessna landing draws 15031, restore updateMatrixWorld 954). PROBE B b0ac3e87f (WS-260 CAGE_UI.republish under the cage off): every number identical to master (no effect). NOTE: run.sh left numbers_*.txt EMPTY (it reads ci/reds-fc92/rows11.awk after checking out each step, and no step holds it); refilled from the committed fc logs with the same awk, unchanged, in a commit on top (numbers_filled.txt); nothing re-run. Now running: planes-ws518-s3 (23:40Z), then brutus1-ws563.
+- 23:50Z A0 REDS / Garage: JOB reds-fcland-1 set up (bis.sh, step.sh, p_fcrow.sh on 810773782 read): from that ref's root, your command as sent (ci/reds-bis copied to the scratchpad instead of /tmp/rb; bis.sh makes /tmp/reds-bis itself), THRS also exported; 362 first-parent commits, about 9 steps of build + FRAMECOST, about 1 h. Queued after brutus1-ws563 (planes-ws518-s3 running, its S half pushed).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
