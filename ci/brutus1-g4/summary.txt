@@ -1,0 +1,100 @@
+IN PROGRESS brutus1-g4: card so far 0/0/0 (P/F/NV by gate), NEW rows 0 so far (none)
+card = df5e50ba969b87d2500f7e4d505e6557bae449c3 (built), master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (built). P/F/NV counted by gate over the 79 run (NV includes CUT); 7 SKIPPED-BROWSER, never PASS. Verdict = each gate's / shard's own GATE line; no GATE line = NO VERDICT; ETIMEDOUT = CUT. Rows matched card vs master by text with numbers stripped; each row printed word for word.
+
+==== card vs master BY ROW, per red gate ====
+(no red gate yet)
+
+==== card: every gate / shard ====
+TREESHEETS      | SKIPPED-BROWSER | not run: drives a browser (page_rig.js); this box runs node only
+DMGDETERMINISM  | SKIPPED-BROWSER | not run: drives a browser (playwright chromium.launch); this box runs node only
+DMGNOSE         | RUNNING | 
+CLOUDSOFT       | SKIPPED-BROWSER | not run: drives a browser (page_rig.js); this box runs node only
+COVERBOOT       | RUNNING | 
+SIMWORKER-PAGE  | PENDING | 
+SKISFLY         | PENDING | 
+DMGCRASHUI      | PENDING | 
+SIMDIVERGE      | PENDING | 
+GENFUEL         | PENDING | 
+WINCH           | PENDING | 
+PHONETAP        | SKIPPED-BROWSER | not run: drives a browser (page_rig.js); this box runs node only
+FLYPOSE         | PENDING | 
+MOUNTMATCH      | PENDING | 
+HOUSEWORKER     | PENDING | 
+PLAN            | PENDING | 
+STORESPOT       | PENDING | 
+DMGGLASS        | SKIPPED-BROWSER | not run: drives a browser (playwright chromium.launch); this box runs node only
+LAZY            | SKIPPED-BROWSER | not run: drives a browser (playwright chromium.launch); this box runs node only
+COOKWAIT        | PENDING | 
+GROUNDQUERY     | PENDING | 
+POSTFX          | PENDING | 
+PACE            | PENDING | 
+FMIST           | PENDING | 
+RAIN            | PENDING | 
+PILOTACT        | PENDING | 
+SAILPLANE       | PENDING | 
+PROPS           | PENDING | 
+CARS            | PENDING | 
+TREEHIT         | PENDING | 
+DMGFLOATTO      | PENDING | 
+WORLDRAIL       | PENDING | 
+LAWN            | PENDING | 
+GARAGEFIRST     | PENDING | 
+FLOATDUP        | SKIPPED-BROWSER | not run: drives a browser (google-chrome --headless); this box runs node only
+MEDIA           | PENDING | 
+BUILD           | PENDING | 
+LIGHT           | PENDING | 
+FIT             | PENDING | 
+CAGEFIT         | PENDING | 
+FIN             | PENDING | 
+ENGID           | PENDING | 
+CARDFUZZ        | PENDING | 
+PARTS           | PENDING | 
+NEWPLANE-BUILDS | PENDING | 
+BLDLIGHT        | PENDING | 
+PATCHFAR        | PENDING | 
+METKIT          | PENDING | 
+WATER           | PENDING | 
+GAMEPREM        | PENDING | 
+ACCEPT          | PENDING | 
+PILOTS          | PENDING | 
+ENERGYBASE      | PENDING | 
+HYDRO           | PENDING | 
+HOTHIGH         | PENDING | 
+DMGSKIN         | PENDING | 
+TANKBAYS        | PENDING | 
+NACELLE         | PENDING | 
+PREMCOOK        | PENDING | 
+ROLLSND         | PENDING | 
+INPUT           | PENDING | 
+DMGWRECK        | PENDING | 
+SHEETWORKER     | PENDING | 
+LEAVES          | PENDING | 
+DMGMEMBERS      | PENDING | 
+FENCES          | PENDING | 
+TUTORWALK       | PENDING | 
+PETRELTRIM      | PENDING | 
+SIMWORKER       | PENDING | 
+SLOPE           | PENDING | 
+CARDFUTURE      | PENDING | 
+WHEELSIZE       | PENDING | 
+MUDDEPOSIT      | PENDING | 
+MAPBAKE         | PENDING | 
+INTERIORCUT     | PENDING | 
+CARDNAME        | PENDING | 
+LIVERYSTROKE    | PENDING | 
+MUDCOAT         | PENDING | 
+GARAGEVIEW      | PENDING | 
+PROJECTS        | PENDING | 
+DEPOSITCOST     | PENDING | 
+WEARPRICE       | PENDING | 
+CARDDRAG        | PENDING | 
+WEARTAB         | PENDING | 
+WIRES           | PENDING | 
+BUGPILL         | PENDING | 
+
+==== times ====
+START 2026-12-23T21:46:31Z
+CARD HEAD checked df5e50ba969b87d2500f7e4d505e6557bae449c3
+BUILD exit=0 2026-12-23T21:46:34Z
+LONGCOPY card exit=0
+B01 START 2026-12-23T21:46:34Z DMGNOSE,COVERBOOT

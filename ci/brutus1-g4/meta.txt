@@ -1,0 +1,26 @@
+JOB brutus1-g4 (brutus-1 batch, part 4 of the full battery, CARD vs MASTER by row; from * A0 Assist) — helper heads-1 of WORKER-9
+CARD: df5e50ba969b87d2500f7e4d505e6557bae449c3 (claude/a0-brutus-1 as the job file names it; used by SHA)  worktree HEAD df5e50ba969b87d2500f7e4d505e6557bae449c3  built: build b340fa917953 (node tools/build.js > build.log; never committed)
+MASTER: 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44  worktree HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44  already built, no build
+job file: brutus1-g4.txt on claude/a0-hp3-jobs
+nproc: 4   node: v22.24.0   nothing else running beside it
+RUNNER COPY (from flyDiy/, untracked, deleted after; in each worktree):
+  node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+CHANGE (WORKER-9's rule): 7 browser gates NOT run, SKIPPED-BROWSER: TREESHEETS, CLOUDSOFT, PHONETAP (page_rig.js); DMGDETERMINISM, DMGGLASS, LAZY (playwright chromium.launch); FLOATDUP (google-chrome --headless).
+CARD COMMANDS (from flyDiy/): the other 79 in the file's order, split in batches, each:
+  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=<batch> > card_bNN.log 2>&1
+  batch 01: DMGNOSE,COVERBOOT
+  batch 02: SIMWORKER-PAGE
+  batch 03: SKISFLY,DMGCRASHUI,SIMDIVERGE,GENFUEL,WINCH,FLYPOSE,MOUNTMATCH,HOUSEWORKER,PLAN,STORESPOT,COOKWAIT,GROUNDQUERY
+  batch 04: POSTFX,PACE,FMIST,RAIN,PILOTACT,SAILPLANE,PROPS,CARS,TREEHIT,DMGFLOATTO,WORLDRAIL,LAWN
+  batch 05: GARAGEFIRST,MEDIA,BUILD,LIGHT,FIT,CAGEFIT,FIN,ENGID,CARDFUZZ,PARTS,NEWPLANE-BUILDS,BLDLIGHT
+  batch 06: PATCHFAR,METKIT,WATER,GAMEPREM,ACCEPT,PILOTS,ENERGYBASE,HYDRO,HOTHIGH,DMGSKIN,TANKBAYS,NACELLE
+  batch 07: PREMCOOK,ROLLSND,INPUT,DMGWRECK,SHEETWORKER,LEAVES,DMGMEMBERS,FENCES,TUTORWALK,PETRELTRIM,SIMWORKER,SLOPE
+  batch 08: CARDFUTURE,WHEELSIZE,MUDDEPOSIT,MAPBAKE,INTERIORCUT,CARDNAME,LIVERYSTROKE,MUDCOAT,GARAGEVIEW,PROJECTS,DEPOSITCOST,WEARPRICE,CARDDRAG,WEARTAB,WIRES,BUGPILL
+  a gate killed (exit code null / no GATE line / no section): re-run alone, same form with --jobs=1 --only=<gate> > card_bNN_rerun_<gate>.log
+MASTER COMMAND (from flyDiy/ of the master worktree): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=<every card-red gate> > master.log 2>&1 (same kill re-run rule: master_rerun_<gate>.log)
+UTC:
+START 2026-12-23T21:46:31Z
+CARD HEAD checked df5e50ba969b87d2500f7e4d505e6557bae449c3
+BUILD exit=0 2026-12-23T21:46:34Z
+LONGCOPY card exit=0
+B01 START 2026-12-23T21:46:34Z DMGNOSE,COVERBOOT
