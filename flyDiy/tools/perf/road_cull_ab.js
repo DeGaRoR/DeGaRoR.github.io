@@ -7,8 +7,8 @@
 //   TOWN     the densest road kilometre of the island (read off the road chunks): the ground, 300 m, 1 km
 //   FAR      2.5 km over the island, level and 45 deg down (review point 5: no holes)
 //   WHIP     at TOWN 300 m: composed, then the road tick held (PAVEMENT.roadLodTick a no-op) and the eye turned 180 deg - every draw
-//            from there is a camera the cut was not composed for: the guard must give the FULL index (ROADLOD.cull.fb rises) and the
-//            picture must equal the same view drawn with the full index on purpose (the tick forced to 'full')
+//            from there is a camera the cut was not composed for: the guard must give the UNCUT LAYOUT (master's; ROADLOD.cull.fb rises)
+//            and the picture must equal the same view with the cut off (the tick back, cull.on = false: master's layout composed there)
 // Writes <out>/<view>_{on,off,diff}.png (diff only when pixels differ) and <out>/road_cull_ab.json; exit 0 = every view passes,
 // the cut cut something somewhere, and the whip fell back.
 //   node tools/perf/road_cull_ab.js [--soft] [--size 640x360] [--cap 2400] [--out DIR] [--q world=jolene]
@@ -37,7 +37,7 @@ function diff(a, b, tol) {
   const res = { when: new Date().toISOString(), q: Q, soft: SOFT, gpu: rig.gpu, views: [], ok: false };
   const save = () => fs.writeFileSync(path.join(OUT, 'road_cull_ab.json'), JSON.stringify(res, null, 1));
   const say = s => { console.log(s); };
-  const stat = () => rig.J(`(() => { const R = PAVEMENT.ROADLOD, C = R.cull; return { on: C.on, mode: C.mode, cut: Math.round(C.cut), kept: Math.round(C.kept), live: Math.round(C.live), ucut: Math.round(C.ucut), fb: C.fb, fbU: C.fbU, tris: Math.round(R.tris), sets: R.set.size, err: R.err || null, pavlod: window.GFX && GFX.get ? GFX.get().pavlod : null }; })()`);
+  const stat = () => rig.J(`(() => { const R = PAVEMENT.ROADLOD, C = R.cull; return { on: C.on, mode: C.mode, cut: Math.round(C.cut), kept: Math.round(C.kept), live: Math.round(C.live), ucut: Math.round(C.ucut), fb: C.fb, fbU: C.fbU, laySent: C.laySent, draws: C.draws, tris: Math.round(R.tris), sets: R.set.size, err: R.err || null, pavlod: window.GFX && GFX.get ? GFX.get().pavlod : null }; })()`);
   const setCull = async on => { await rig.ev(`PAVEMENT.ROADLOD.cull.on = ${!!on}`); await rig.frames(6); };
   const SLACK = px => Math.max(150, Math.round(px * 0.0008));
   let bad = 0;
@@ -73,22 +73,22 @@ function diff(a, b, tol) {
       await ab('town_1km', P[0], P[1] + 1000, P[2], 3.6, -0.5);
       await ab('far_2500_level', P[0], P[1] + 2500, P[2], 0.9, 0);
       await ab('far_2500_down45', P[0], P[1] + 2500, P[2], 4.4, -0.785);
-      // THE WHIP: composed at town 300 m looking 1.9 rad; the tick held; the eye turned 180 deg; drawn - against the same view on the full index
+      // THE WHIP: composed at town 300 m looking 1.9 rad; the tick held; the eye turned 180 deg; drawn - against the same view with the cut off (master's layout)
       await setCull(true); await rig.eye(P[0], P[1] + 300, P[2], 1.9, -0.35); await rig.frames(12);
       const w0 = await stat();
       await rig.ev(`(() => { PAVEMENT.__rlt = PAVEMENT.__rlt || PAVEMENT.roadLodTick; PAVEMENT.roadLodTick = () => {}; })()`);
       await rig.eye(P[0], P[1] + 300, P[2], 1.9 + Math.PI, -0.35);
       const wa = await rig.grab({ settle: 4 }), w1 = await stat();
-      await rig.ev(`(() => { const t = PAVEMENT.__rlt; PAVEMENT.roadLodTick = (e, on, d, c) => t(e, false, d, c); })()`); await rig.frames(8);
+      await rig.ev(`(() => { PAVEMENT.roadLodTick = PAVEMENT.__rlt; delete PAVEMENT.__rlt; })()`); await setCull(false); await rig.frames(8);
       const wb = await rig.grab({ settle: 4 }), wb2 = await rig.grab({ settle: 4 });
-      await rig.ev(`(() => { PAVEMENT.roadLodTick = PAVEMENT.__rlt; delete PAVEMENT.__rlt; })()`); await rig.frames(8);
+      await setCull(true); await rig.frames(8);
       const wc = await rig.grab({ settle: 4 }), w2 = await stat();
-      const nW = diff(wa, wb, 12), nN = diff(wb, wb2, 12);   // nN: the noise floor (the full index grabbed twice)
-      fs.writeFileSync(path.join(OUT, 'whip_guard.png'), wa); fs.writeFileSync(path.join(OUT, 'whip_full.png'), wb); fs.writeFileSync(path.join(OUT, 'whip_after.png'), wc);
+      const nW = diff(wa, wb, 12), nN = diff(wb, wb2, 12);   // nN: the noise floor (the cut-off view grabbed twice)
+      fs.writeFileSync(path.join(OUT, 'whip_guard.png'), wa); fs.writeFileSync(path.join(OUT, 'whip_off.png'), wb); fs.writeFileSync(path.join(OUT, 'whip_after.png'), wc);
       if (nW.n > 0) fs.writeFileSync(path.join(OUT, 'whip_diff.png'), PNG.encode(nW.w, nW.h, 3, nW.img));
       const okW = w1.fb > w0.fb && w0.cut > 0 && nW.n >= 0 && nW.n <= Math.max(0, nN.n) + SLACK(nW.px);
       res.whip = { composed: w0, held: w1, after: w2, diffGuardFull: nW.n, noise: nN.n, maxDiff: nW.max, slack: SLACK(nW.px), ok: okW }; save(); if (!okW) bad++;
-      say((okW ? 'PASS ' : 'FAIL ') + 'whip: the tick held, the eye turned 180 deg: fallbacks ' + w0.fb + ' -> ' + w1.fb + ' (the guard gave the full index), against the full index on purpose ' + nW.n + ' px differ (slack ' + SLACK(nW.px) + '); the cut before the turn ' + w0.cut + ' far triangles; after the tick is back: cut ' + w2.cut);
+      say((okW ? 'PASS ' : 'FAIL ') + 'whip: the tick held, the eye turned 180 deg: fallbacks ' + w0.fb + ' -> ' + w1.fb + ' (the guard gave the uncut layout), against the cut off ' + nW.n + ' px differ (slack ' + SLACK(nW.px) + '); the cut before the turn ' + w0.cut + ' far triangles; after the tick is back: cut ' + w2.cut);
     } else { bad++; say('FAIL no road chunks to find a town by'); }
     const anyCut = res.views.some(v => v.cullOn.cut > 0);
     if (!anyCut) { bad++; say('FAIL the cut cut nothing in any view (pavlod ' + st.pavlod + '): nothing proven'); }
