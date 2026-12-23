@@ -674,3 +674,5 @@ total           6422.3 s
 wall            7032.0 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
+
+######## RE-RUN of APSMOOTH alone with --jobs=1 (it was CUT above)

@@ -1,4 +1,4 @@
-DONE - sgrdy-1. p (df891633): 13 PASS, 7 FAIL, 1 CUT; m (master 30bc6dbc): 13 PASS, 7 FAIL, 1 CUT (rows = gate or shard)
+PARTIAL - sgrdy-1. p (df891633): 13 PASS, 7 FAIL, 1 CUT; m (master 30bc6dbc): 13 PASS, 7 FAIL, 1 CUT (rows = gate or shard)
 
 gate            | p                             | m
 --------------------------------------------------------------------------------
