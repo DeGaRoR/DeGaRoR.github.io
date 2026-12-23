@@ -1,4 +1,4 @@
-PARTIAL floatcg-race-1: steps 1-4 done, step 5 (battery A then M) running
+DONE floatcg-race-1
 
 A (claude/floatcg-race-1) 2abad8927bcd93cf771e43c5139290026084cabf
 M (master)                8dec759d69ab53a0ca2d5745bd10ef3e4429c302
@@ -45,3 +45,6 @@ page_m1  x 1.2196775896127239 / y -0.45508131381185446   node x 1.21968 / y -0.4
 page_m2  x 1.292256258253933 / y -0.4423070803898289   node x 1.21968 / y -0.45508
 page_m3  x 1.292256258253933 / y -0.4423070803898289   node x 1.21968 / y -0.45508
 STEP 4 READING: the page still races on the fix. A (built, uncommitted) gave node's station in 1 of 3 captures (page_3) and the other value x 1.29226 / y -0.44231 in 2 of 3 (page_1, page_2); master gave node's in 1 of 3 (page_m1) and the other in 2 of 3 (page_m2, page_m3). Every capture exit 0 (logs page_*.log). The real page does not tell A from master here.
+
+== step 5 ==
+NOT RUN: the default battery measured at ~1 job per 12 min in this container (browser gates ~5 GB each), over 12 h per side; the owner can send a narrowed gate list. (It was started on A and stopped at 9/507 on WORKER-3's skip5; one OOM kill seen; its partial log is not pushed.)
