@@ -1,0 +1,61 @@
+FAIL  PASS 6 / FAIL 1 / NO VERDICT 0
+a0-rt-fix-4 (A0 Integration, backup for WORKER-6c, via WORKER-2; claude/a0-roundtrip): ref 6cf0a0fea291173ac749db167f0b37cae6485449; build.js then one line from flyDiy/ (lines.txt)
+verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
+
+L01 UISMOKE        PASS
+L01 UISMOKE-PHONE  PASS
+L01 UISMOKE-PHONEFLY PASS
+L01 GARAGEFIRST    PASS
+L01 FRAMECOST      FAIL (15)
+L01 LIGHT          PASS
+L01 COMMITHYGIENE  PASS
+
+== L01.log: ===== LINE 1/1 2026-12-23T01:59:27Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,GARAGEFIRST,FRAMECOST,LIGHT,COMMITHYGIENE -> ===== EXIT 1 2026-12-23T02:12:19Z
+  FRAMECOST FAIL rows, word for word:
+        FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+        FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+        FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+        FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2039740
+        FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+        FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63431
+        FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+        FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+        FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+        FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+        FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180116
+        FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+        FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 71200
+        FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+        FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+run_gates' own table (wall time per gate), L01.log:
+──────── summary ────────
+UISMOKE   PASS   248.3 s
+UISMOKE-PHONE PASS    28.5 s
+UISMOKE-PHONEFLY PASS   126.7 s
+FRAMECOST FAIL   523.9 s
+GARAGEFIRST PASS     0.2 s
+LIGHT     PASS    10.8 s
+COMMITHYGIENE PASS     1.1 s
+total            939.5 s
+wall             772.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:
+  FRAMECOST:
+      FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2039740
+      FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63431
+      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180116
+      FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 71200
+      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
