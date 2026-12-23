@@ -1,21 +1,21 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T10:21:52Z (UTC)
+- updated: 2026-12-23T10:47:58Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
+- reds-gear-fix attempt 2 (from * A0 REDS, 14200bc10 -> 419e47b2d, built): DMGGEAR, 3 h runner copy. Attempt 1 was CUT at the 3 h cap at 09:14Z, NO VERDICT. WORKER-9's fault: it was paused 52 min for the landing run. Attempt 2 RUNNING HERE since 10:44Z, never paused, beside heat-impact-8 (one lane). out: claude/ci-results-reds-gear-fix
+- heat-impact-8 (from * Engines · heat, 49f4f2857 = the h1d-wip tip with WS-563, changed from 21a4a9d66 before it started; built): HEATNET, COOL, COWL, JOIN, STOL, BENCH at --jobs=1, then heat_real.js and heat_impact.js (~1.5 h, node). RUNNING HERE since 10:44Z; gates and heat_real are pushed as they finish. out: claude/ci-results-heat-impact-8
 - sgrdy-1 (from * Pilot, a ready's gate table): GLIDE, UNIFY, TOW, PILOT, PILOTMATRIX, WS109, TAKEOFF, APSMOOTH (all node) on side p df891633a and side m 30bc6dbc9, each built, then a by-name FAIL-row comparison. A landing job: RUNNING on the baron-1 helper since ~07:50Z (this box is full with planes-cabin-1-a4 until ~10Z). out: claude/ci-results-sgrdy-1
-- planes-cabin-1-a4 (from * Planes for A0 Assist, 5612afd65 = claude/ready/planes-cabin-1-1, built): a LANDING job (cut 5, Wed midday). RUNNING HERE: part 2 (73 gates) DONE 10:11Z, 61 PASS / 16 FAIL so far, with 2 shards CUT at 1800 s (TAXICLEAR 3/4, OPENORDER 0/4), each re-running once alone with no timeout since 10:14Z. Part 3 DERIVED: shards 0-11 by the runner here; 14-17 on the heads-1 helper (DONE: 14, 15, 16 PASS, 17 FAIL); 12 and 13 directly here since 10:24Z (heads-1 ran 4 shards, not the 6 asked). All end ~12Z. out: claude/ci-results-planes-cabin-1-a4 (helper: claude/ci-results-planes-cabin-1-a4-d, merged in)
+- planes-cabin-1-a4 (from * Planes for A0 Assist, 5612afd65 = claude/ready/planes-cabin-1-1, built): a LANDING job (cut 5, Wed midday). RUNNING HERE, the last shard: every gate has its verdict but OPENORDER 0/4. Part 2 CUT it at 1800 s; WORKER-9's first re-run of it was OOM-killed at 10:41Z (beside DERIVED 12+13), and a second runs since 10:47Z (~10-30 min). DERIVED is complete: 17 PASS, shard 17 FAIL (0-11 here, 12-13 here directly, 14-17 on heads-1). TAXICLEAR 3/4's re-run: PASS. out: claude/ci-results-planes-cabin-1-a4
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 - planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): batch 2 DONE 22:38Z. b1's 13 so far: PASS 10 (COWL, COOL, JOIN, STOL, GEOPARITY, BENCH, UISMOKE, PARTS, GEN, SPECFIX); FAIL: ARCHETYPES (shards 2 and 3: Caravan-alike, Archaeopteryx-alike, LS4-alike circuits) and JOINPARITY (3: metal Cessna / twin floatplane node vs page mass); DERIVED NO VERDICT, shards 6, 8 and 17 CUT at 1800 s. Batch 3 (the other 64) and the DERIVED 6/8/17 re-runs (no timeout) MOVED at 08:00Z to the heads-1 helper (PAUSED there at ~09:35Z for the landing job's DERIVED shards, then resumed) (free after m1), so they don't wait for the landing run here; helper out: claude/ci-results-planes-ws518-b1-b3, merged into b1's summary by WORKER-9 at the end. out: claude/ci-results-planes-ws518-b1
 - cards-m3a (from A0 Integration, master 8dec759d6, built): 52 gates; CARDS SKIPPED-BROWSER. RUNNING on the baron-1 helper since ~19:3xZ (5 of 85 jobs at 19:35Z). out: claude/ci-results-cards-m3a
 - cards-m3b (from A0 Integration, master 8dec759d6, built): 30 damage gates; DMGCERTCOST, DMGDETERMINISM and DMGGLASS SKIPPED-BROWSER. RUNNING on the heads-1 helper since ~19:3xZ. out: claude/ci-results-cards-m3b
 
 ## Queue (in order)
-- reds-gear-fix attempt 2 (from * A0 REDS, 14200bc10 -> 419e47b2d, built): DMGGEAR, 3 h runner copy. Attempt 1 was CUT at the 3 h cap at 09:14Z, NO VERDICT. WORKER-9's fault: it was paused 52 min for the landing run. Attempt 2 starts HERE when the landing run is done (~10-11Z), never paused, beside heat-impact-8 (one lane). out: claude/ci-results-reds-gear-fix
-- heat-impact-8 (from * Engines · heat, 49f4f2857 = the h1d-wip tip with WS-563, changed from 21a4a9d66 before it started; built): HEATNET, COOL, COWL, JOIN, STOL, BENCH at --jobs=1, then heat_real.js and heat_impact.js (~1.5 h, node). Starts HERE when the landing run is done (~12Z): its part 2's two CUT shards re-run first; gates and heat_real are pushed as they finish. out: claude/ci-results-heat-impact-8
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
