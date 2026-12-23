@@ -21,6 +21,13 @@
 //   W7  THE WIRING: the menu's three rows (app.js: Check for update, Clean download & reload, Full screen); phone.css's
 //       installed mode (overscroll-behavior none; display-mode standalone: the tab bar over the gesture bar's inset)
 //
+//   W8  THE LAB'S OWN INSTALL (LAB-MENU, the user 22 Dec: "the lab can be installed as a separate PWA, without carrying the
+//       full game"): lab/manifest.webmanifest - the Lab's name (profile.js EXP.phone), id / start_url / scope './' (lab/),
+//       standalone, landscape, the same icons (../icons, read off the disk); the built lab/index.html links it under
+//       <base href="../"> with FLYDIY_LAB_SITE set; the built lab/sw.js is the game's worker over its own cache
+//       (flydiy-lab-media-v1: "Clean download & reload" still clears it), answering none of the Lab's page URLs and keeping
+//       media/ cache-first; storage.js registers lab/sw.js with scope lab/ on the Lab's address alone
+//
 //   node tools/_pwa_check.js [--verbose]  -> "GATE PWA: PASS|FAIL"
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -153,6 +160,35 @@ function pngSize(file) {
     const wrong = page.filter(p => answered(BASE + p));
     check(!wrong.length, 'W4 the worker answers none of the installed app\'s page URLs (start_url, ?v=, index, dev, version.json, the manifest, the icons)', wrong.join(', '));
     check(answered(BASE + 'media/tex/ground/grass.11223344.ktx2'), 'W4 media/ stays cache-first');
+  }
+  // ---- W8 (LAB-MENU) ---------------------------------------------------------------------------------------------------
+  {
+    let LM = null; try { LM = JSON.parse(read(path.join(ROOT, 'lab', 'manifest.webmanifest'))); } catch (e) { LM = null; }
+    const pw = { location: { search: '' }, localStorage: { getItem: () => null }, document: { documentElement: { classList: { toggle: () => {} } } }, addEventListener: () => {} }; pw.window = pw;
+    let EXPN = null; try { vm.runInNewContext(read(V('profile.js')), { window: pw }); EXPN = pw.PROFILE.EXP.phone; } catch (e) {}
+    check(!!LM && !!EXPN && LM.name === EXPN && LM.short_name === EXPN, 'W8 lab/manifest.webmanifest names the Lab (profile.js EXP.phone)', (LM && LM.name) + ' vs ' + EXPN);
+    check(!!LM && LM.id === './' && LM.start_url === './' && LM.scope === './' && LM.display === 'standalone' && LM.orientation === 'landscape' && LM.theme_color === M.theme_color,
+      'W8 its id, start_url and scope are ./ (lab/: an install of its own), standalone, landscape, the game\'s theme colour');
+    const li = LM && Array.isArray(LM.icons) ? LM.icons : [];
+    const liOk = li.length === icons.length && li.every(i => { const fp = path.join(ROOT, 'lab', i.src || ''); const sz = fs.existsSync(fp) ? pngSize(fp) : null; return !!sz && sz.join('x') === i.sizes && i.type === 'image/png'; });
+    check(liOk, 'W8 its icons are the game\'s (../icons), each a PNG of the size it says');
+    const LX = read(path.join(ROOT, 'lab', 'index.html')) || '';
+    check(/<base href="\.\.\/">\n<script>window\.FLYDIY_LAB_SITE = true;<\/script>\n<link rel="manifest" href="lab\/manifest\.webmanifest">/.test(LX) && theme.test(LX) && !link.test(LX),
+      'W8 the built lab/index.html links its own manifest under <base href="../"> with FLYDIY_LAB_SITE set (not the game\'s manifest)');
+    const LS = read(path.join(ROOT, 'lab', 'sw.js')) || '';
+    const L2 = {}, LBASE = BASE + 'lab/';
+    const self = { addEventListener: (k, fn) => { L2[k] = fn; }, skipWaiting: () => {}, clients: { claim: async () => {} }, location: { origin: ORIGIN }, registration: { scope: LBASE } };
+    const opened = [];
+    const cache = { keys: async () => [], delete: async () => true, match: async () => null, put: async () => {}, add: async () => {} };
+    let ran = true; try { vm.runInNewContext(LS, { self, caches: { open: async n => { opened.push(n); return cache; } }, URL, fetch: () => Promise.resolve({ ok: false, status: 503 }), Response: function () {}, console }); } catch (e) { ran = false; }
+    const answered = u => { let hit = false; if (L2.fetch) L2.fetch({ request: { method: 'GET', url: u, headers: { get: () => null } }, respondWith: () => { hit = true; } }); return hit; };
+    const page = ['', '?v=bbbbbbbbbbbb', 'index.html', 'manifest.webmanifest', 'sw.js'].map(p => LBASE + p).concat([BASE + 'index.html', BASE + 'version.json?t=1', BASE + 'icons/icon-192.png']);
+    const wrong = page.filter(answered);
+    check(ran && /const CACHE = 'flydiy-lab-media-v1';/.test(LS) && !/const CACHE = 'flydiy-media-v1';/.test(LS) && !wrong.length && answered(BASE + 'media/tex/ground/grass.11223344.ktx2'),
+      'W8 the built lab/sw.js: its own cache (flydiy-lab-media-v1), none of the Lab\'s page URLs answered, media/ cache-first', wrong.join(', '));
+    const ST = read(V('storage.js')) || '';
+    check(/const CACHE = LAB \? 'flydiy-lab-media-v1' : 'flydiy-media-v1';/.test(ST) && /register\('lab\/sw\.js', \{ scope: 'lab\/' \}\)/.test(ST) && /const LAB = !!W\.FLYDIY_LAB_SITE;/.test(ST),
+      'W8 storage.js registers lab/sw.js (scope lab/) and measures its cache on the Lab\'s address alone');
   }
   // ---- W5 ------------------------------------------------------------------------------------------------------------
   {

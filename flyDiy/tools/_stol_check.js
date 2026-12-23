@@ -26,6 +26,15 @@
 //     (metal and cub SAME). Re-taken whole on master 99a97bb1b, its lap included; every other record untouched
 //     (the record says what master does, not that the fin is right: the fin flown where it is drawn, * Planes' step 1,
 //     asks/FIN-height-and-jet.md, will move it again)
+// RE-TAKEN 22 Dec (ENGINE ROWS, the user's ENGINE MASS = DRY ruling, 21 Dec: an engine row is the dry engine without its
+//   starter and alternator, those are the electrical ledger's): the 14 cards that fly a changed row (pittsAlike sesqui rv
+//   savannah radial ttail vtail da62 twinBush skymaster p38 pushPull trimotor fourEngine: IO-360-L2A, O-200-A, Rotax 912 UL,
+//   Rotec R3600) and the builds floats (O-540-B2C5) and rufus (912 UL), re-taken whole from a capture on engrows-2 0a27304f3
+//   (/_tmp/engrows/scripts/stol_merge.js: every other record kept as it was). Master 28eb53644 was green here in the same run.
+// RE-TAKEN 22 Dec (2) (ENGINE ROWS on the merge of * Livery's width-1-3): the build floats (cessnaFloatsWOrks, O-540) once
+//   more, on the merged tree 461b19197 - the dry O-540-B2C5 row AND width-1-2's cylK 1.352 (the heads' reach in the wind,
+//   riding in the joined cage) together; it supersedes width-1-3's own floats record (taken there on the old 182 kg row).
+//   Every other record kept (/_tmp/engrows/scripts/stol_merge_floats.js).
 // The spec rows the capture writes differently (cage frLeanCap, boomRound(At), finVentralLand, cw_keel/deck rows at 0
 // dropped; tail.ctl / stabUp / stabDn null) are the absent keys GEN_CAGE_ROW_NEUTRAL already strips: neutral.
 //
@@ -744,6 +753,13 @@ if (!BENCH_ONLY) {
 // section 6's ctl.flare - and a bigger tail is what the real STOL Cubs carry) and a new paint job. Every change is
 // an editor row in spec.cage, JOINED here through the game's load door. Read on the design numbers (the circuits
 // are in reports/evidence/STOL-WING-2/showcase_flown.log: lift-off 46.2 m against the stock 96.1).
+// ITS BATTERY (ENGINE ROWS, 22 Dec 2026): the user's ENGINE MASS = DRY ruling took the starter and alternator out of the
+// 915 iS row (82.2 -> 77.8 kg; the ledger already bills both under the basic fit), so 4.4 kg left the nose and the CG went
+// 1.2 cm aft (x 0.728 -> 0.740): the full-flap approach trim passed its nose-down budget and the build was judged
+// flapless (Vs0 42.5 -> 49.2 km/h). The cure is the builder's, a garage row: the heavy 35 Ah battery (12.5 kg) on the
+// firewall where the 16 Ah sat (systems.elec.battery 'leadHeavy') - x 0.734, 500.6 kg against the old 500.0, flaps back
+// (Vs0 42.5, Vref 55.2 as before). The battery cannot go further forward (battPlace st 0 is the firewall already); moving
+// the engine 5 cm forward on its mount does it too (x 0.729) but redraws the nose.
 if (!BENCH_ONLY) {
   console.log('8. THE SHOWCASE STOL CUB (builds/candidates/stol_cub_showcase.json)');
   const SHOW = JSON.parse(fs.readFileSync(path.join(T, '..', 'builds', 'candidates', 'stol_cub_showcase.json'), 'utf8'));

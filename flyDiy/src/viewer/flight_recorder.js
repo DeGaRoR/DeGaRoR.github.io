@@ -1086,6 +1086,9 @@
         glLoss: typeof GLL !== 'undefined' && (GLL.lost.length || GLL.restored.length || GLL.before) ? { lost: GLL.lost.slice(), restored: GLL.restored.slice(), before: GLL.before } : null,   // GL-LOSS
         seen: typeof VIS !== 'undefined' ? { start: VIS.start, now: seenNow(), hidden: VIS.hidden, blurs: VIS.blur } : null,   // PERF-TRACE: the page's visibility and focus
         workers: typeof WK !== 'undefined' && WK.on ? wkRows(false) : null,   // PERF-TRACE: every Worker made, by name, with its traffic's totals (the buckets are the log's `workers`)
+        // SND-LOG (the user 22 Dec: 'the logs should account for the sound as well'): the sound's whole state at its start (the
+        // gesture's unlock) and now - the context, the worklet (and why not), every volume and switch, the music, the station
+        audio: (() => { try { const A = W.AUDIO; return A && A.logState ? { start: A.logStart || null, now: A.logState() } : null; } catch (e) { return null; } })(),
       };
       const R = rec.renderer;
       if (R && R.domElement) H.canvas = { w: R.domElement.width, h: R.domElement.height, cssW: R.domElement.clientWidth, cssH: R.domElement.clientHeight, pixelRatio: R.getPixelRatio ? R.getPixelRatio() : null };
@@ -1319,6 +1322,10 @@
 
   // ---- the page's events ------------------------------------------------------------------------------------------
   const ev = (k, t, ms, d) => REC.event(k, t, ms, d);
+  // SND-LOG (the user 22 Dec): the sound's buses every 5 s, never per frame - their gains and output levels (audio.js
+  // AUDIO.logSample; null before the gesture's context). The other sound facts come as 'snd' events from audio.js itself
+  // (a page only: a node rig that loads this file gets no timer to keep it alive)
+  if (!OFF && W.document && typeof setInterval === 'function') { const iv = setInterval(() => { try { const A = W.AUDIO, s = A && A.logSample ? A.logSample() : null; if (s) ev('snd', null, null, s); } catch (e) {} }, 5000); if (iv && iv.unref) iv.unref(); }
   // Friendly Welcome (A0, 2026-10-02): a lost / restored WebGL context, logged (the GTX 660 drew 0 frames and the log could
   // not say why); capture on the window catches the canvas's non-bubbling events
   // GL-LOSS (10 Dec, A0: the user tests a GTX 1060): where it happened, on which preset and the browser's own reason beside the
