@@ -1,0 +1,42 @@
+base: cert v 7, 36549 ms (ms {"flight":2974.171414999999,"bench":35.02871700000105,"drop":33526.895064000004,"total":36536.095196,"cases":{"settle":3279.188822,"drop":1504.066128999999,"dropNoseUp":805.0426660000012,"dropOne":942.470863999999,"drop473":912.5094879999997,"taxiRough":14548.200482,"ground":1950.5561260000031,"flown":4831.0529989999995,"flownElev":1681.9193469999955,"flownRud":879.9222910000026,"flownElevF":2191.8970469999986},"frames":2124}), 48 cases; card: v 8, 41560 ms (ms {"flight":4795.1962250000015,"bench":73.43739899999855,"drop":36679.326804,"total":41547.960428,"cases":{"settle":3481.9158910000006,"drop":1407.6050160000013,"dropNoseUp":931.5793689999991,"dropOne":865.1308710000012,"drop473":776.7298149999988,"taxiRough":15336.526816000001,"ground":3004.371033999996,"flown":6023.484811000002,"flownElev":2040.6342080000031,"flownRud":1046.5452609999993,"flownElevF":1764.7069090000005},"frames":2124}), 60 cases
+cases only on the card: gustStabUp, gustStabDn, gustFinR, gustFinL, hookAhead, hookUp, hookDown, hookSideR, hookSideL, winch30, winch60, winch75
+cases only on the base: none
+limit g base 3.8 card 3.8; ult 5.7 / 5.7; unconv base null card null
+members a hook case governs on the card: 11 (tension 5, compression 6); by case {"hookDown":1,"winch75":8,"hookSideL":2}
+beams whose cap changed: 611 of 705; of them governed by a hook case on the card: 11
+the 10 largest cap changes (N): index tags cls seam | cap t/c base -> card | governing t/c base -> card
+  534 HTL-TPB wire fitting | t 25.86k -> 1.53k, c 0.00k -> 0.00k | rudRA/null -> flown/null
+  580 HTR-TPB wire fitting | t 25.86k -> 1.53k, c 0.00k -> 0.00k | rudRA/null -> flown/null
+  533 HTL-TPT wire fitting | t 24.21k -> 1.08k, c 0.00k -> 0.00k | rudLA/null -> flown/null
+  579 HTR-TPT wire fitting | t 24.21k -> 1.08k, c 0.00k -> 0.00k | rudLA/null -> flown/null
+  669 FIN-VR tail - | t 16.26k -> 0.79k, c 0.01k -> 0.01k | rudRA/drop -> rudRA/drop
+  637 VR-VR tail - | t 14.96k -> 0.60k, c 0.02k -> 0.02k | rudRA/drop -> rudRA/drop
+  636 VF-VF tail - | t 14.67k -> 0.52k, c 0.01k -> 0.01k | rudRA/flownRud -> rudRA/flownRud
+  643 VX-VF tail - | t 14.41k -> 0.46k, c 0.01k -> 0.01k | rudRA/flownRud -> rudRA/flownRud
+  647 VX-VF tail - | t 14.41k -> 0.46k, c 0.01k -> 0.01k | rudRA/flownRud -> rudRA/flownRud
+  644 VR-VX tail - | t 14.24k -> 0.48k, c 0.01k -> 0.01k | rudRA/drop -> rudRA/drop
+beam 46 S0TL-S1BL cls fus seam -: base t 2.84k (drop) c 0.61k (drop) -> card t 2.84k (drop) c 0.78k (winch75)
+hook nodes base 0:S0BL 1:S0BR 86:KEELL 87:KEELR 131:TOWH 135:VSNL 136:VSNR | card 0:S0BL 1:S0BR 86:KEELL 87:KEELR 131:TOWH 135:VSNL 136:VSNR; weak 1600 N (towLineN 800 x weakK 2), x1.3 aerotow = 2080 N, x1.2 winch = 1920 N, spread over 7 nodes
+the members a hook case governs on the card (all 11), cap t/c base -> card:
+  0 S0BL-S0BR fus - | t 0.04k -> 0.04k, c 0.01k -> 0.02k | drop/dropNoseUp -> drop/hookDown
+  1 S0TL-S0TR fus - | t 0.16k -> 0.16k, c 0.03k -> 0.05k | dropOne/elevUpD -> dropOne/winch75
+  44 S0TL-S1TL fus opening | t 0.53k -> 0.53k, c 1.05k -> 1.05k | dropNoseUp/dropOne -> winch75/dropOne
+  45 S0TR-S1TR fus opening | t 0.53k -> 0.53k, c 1.05k -> 1.05k | dropNoseUp/dropOne -> winch75/dropOne
+  46 S0TL-S1BL fus - | t 2.84k -> 2.84k, c 0.61k -> 0.78k | drop/drop -> drop/winch75
+  47 S0TR-S1BR fus - | t 2.84k -> 2.84k, c 0.61k -> 0.78k | drop/drop -> drop/winch75
+  682 TW-S0BL gear fitting | t 0.18k -> 0.35k, c 0.56k -> 0.56k | rudLA/drop -> hookSideL/drop
+  683 TW-S0BR gear fitting | t 0.18k -> 0.35k, c 0.56k -> 0.56k | rudLA/drop -> hookSideL/drop
+  697 VSNL-S0TR fus - | t 1.09k -> 1.09k, c 0.20k -> 0.22k | drop/drop -> drop/winch75
+  700 VSNR-S0TL fus - | t 1.09k -> 1.09k, c 0.20k -> 0.22k | drop/drop -> drop/winch75
+  704 VSNL-VSNR fus - | t 0.74k -> 0.31k, c 0.94k -> 0.94k | rudRA/dropOne -> winch75/dropOne
+beams with a cap (t or c) that ROSE: 118; the 10 largest rises (by the rising side):
+  479 ENGL-MST fus fitting | t 6.26k -> 5.14k, c 1.42k -> 2.26k | impactNoseL/dropNoseUp -> impactNoseL/impactNoseL
+  483 ENGR-MST fus fitting | t 6.26k -> 5.14k, c 1.42k -> 2.26k | impactNoseL/dropNoseUp -> impactNoseL/impactNoseL
+  489 CGE-MST fus fitting | t 2.22k -> 2.26k, c 1.35k -> 2.03k | impactNoseL/impactNoseR -> impactNoseR/impactNoseR
+  490 CGE-MST fus fitting | t 2.22k -> 2.26k, c 1.35k -> 2.03k | impactNoseL/impactNoseR -> impactNoseR/impactNoseR
+  353 MST-MST cabane - | t 0.03k -> 0.03k, c 0.71k -> 1.38k | drop/impactNoseL -> drop/impactNoseL
+  477 ENGL-MST fus fitting | t 7.63k -> 5.99k, c 0.98k -> 1.65k | impactNoseL/dropNoseUp -> impactNoseL/impactNoseL
+  481 ENGR-MST fus fitting | t 7.63k -> 5.99k, c 0.98k -> 1.65k | impactNoseL/dropNoseUp -> impactNoseL/impactNoseL
+  440 MST-S2BR cabane - | t 1.17k -> 1.17k, c 0.53k -> 1.14k | drop/flown -> drop/impactNoseR
+  443 MST-S2BL cabane - | t 1.17k -> 1.17k, c 0.53k -> 1.14k | drop/flown -> drop/impactNoseR
+  442 MST-S3BR cabane - | t 1.06k -> 1.06k, c 2.65k -> 3.23k | dropNoseUp/impactNoseR -> dropNoseUp/impactNoseR
