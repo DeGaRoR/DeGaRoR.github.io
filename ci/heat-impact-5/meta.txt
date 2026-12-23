@@ -1,0 +1,10 @@
+job heat-impact-5 (from * Engines · heat)
+ref claude/engines-heat-impact-h1d-wip = d63be13628d9a2903178fe3fa8f8726a95c8bc1e (a test merge)
+HEAD d63be13628d9a2903178fe3fa8f8726a95c8bc1e
+HEAD check: match
+start 2026-12-23T00:16:06Z
+end 2026-12-23T01:28:43Z
+build: node tools/build.js -> exit 0, not committed
+cmd (as sent, from the worktree root; ci/heat-impact-5/ made first; nice 10): cd flyDiy && node tools/build.js && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=HEATNET,COOL ; node --max-old-space-size=6144 tools/heat_impact.js --out=../ci/heat-impact-5/table.md
+superseded by heat-impact-6 after it had started; finished as the sender asked
+nproc 4; node v22.23.5
