@@ -1,0 +1,38 @@
+ls4 winch w23 rc=0
+DEF powerplant e811_velis spec.prop {"pitch":"standard","pitchUsed":"standard","D":1.91,"powerW":0}
+CERT attached, limit 5.30 g, ult 7.95 g, 37291 ms
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 549 kg, Vs 22.7 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+   5.4 LIFT-OFF 29.9 m/s, 63 m from the start
+  30.5 RELEASED 373 m (the top of the launch (the back-release: the line 70° up)), line max 6.46 kN
+ 363.6 PHASE ROLLOUT agl 1 V 31.8
+        at w23 along 389.9 m, across 10.5 m (half-width 2.5)
+ 369.9 BREAK x6 (total 6) agl 0.5 V 21.3 gPeak 3.3 first {"beam":476,"cls":"gear","t":371.9625000090148,"seam":"fitting","grp":5,"how":"tension"}
+       first break beam 476 cap tension 8.41 kN, compression 4.62 kN
+       its ends [105,"AXLEC",[1.5,0.03,0],4,"S1BL",[0.76,-0.02,-0.32]] cls gear L 0.806
+END ls4 winch: phase ROLLOUT, outcome null; at w23 (390 m from its centre), surface 3, wet ?; breaks 6, yields 31, crashed true (a gear member broke), gPeak 3.3; glider Glider Field downwind>base>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+WHERE w23 along 389.9 m, across 10.5 m (half-width 2.5)
+ls4 cartow w23 rc=0
+DEF powerplant e811_velis spec.prop {"pitch":"standard","pitchUsed":"standard","D":1.91,"powerW":0}
+CERT attached, limit 5.30 g, ult 7.95 g, 43298 ms
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 549 kg, Vs 22.7 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+  30.1 LIFT-OFF 28.1 m/s, 313 m from the start
+  78.1 RELEASED 364 m (the top of the launch (the line 65 deg up)), line max 3.78 kN
+ 406.2 PHASE ROLLOUT agl 1 V 31.4
+        at w23 along 451.9 m, across 15.1 m (half-width 2.5)
+ 411.7 BREAK x2 (total 2) agl 0.5 V 21.8 gPeak 5.7 first {"beam":375,"cls":"tail","t":413.67883335084684,"seam":"fitting","grp":4,"how":"tension"}
+       first break beam 375 cap tension 4.30 kN, compression 7.47 kN
+       its ends [93,"VF",[5.18,0.58,0],22,"S5TL",[4.51,0.64,-0.08]] cls tail L 0.685
+END ls4 cartow: phase ROLLOUT, outcome null; at w23 (452 m from its centre), surface 3, wet ?; breaks 2, yields 20, crashed true (a tail member broke), gPeak 5.7; glider Glider Field direct>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+WHERE w23 along 451.9 m, across 15.1 m (half-width 2.5)
+archae winch w23 rc=0
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":10500}
+CERT attached, limit 3.80 g, ult 5.70 g, 57067 ms
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.4 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+   5.0 LIFT-OFF 17.6 m/s, 35 m from the start
+  54.6 RELEASED 235 m (the top of the launch (the back-release: the line 70° up)), line max 1.01 kN
+ 295.1 PHASE ROLLOUT agl 1 V 15.5
+END archae winch: phase STOPPED, outcome completed; at w2 (44 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 2.1; glider Jolene AFB 02/20 downwind>base>final; landing ON  sink 0.38; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w2 along 44.2 m, across 0.0 m (half-width 7.5)
+BEFORE engine {"type":"ruppert_e105","custom":null} engPreset 77
+AFTER  engine {"type":"ruppert_e105","custom":null} engPreset 77
+THE ROWS THE PRESET SET (0): {}

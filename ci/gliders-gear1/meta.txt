@@ -1,0 +1,7 @@
+HEAD 9ffa55a7563121786125f4ebcf1b97befddc55fd
+start 2026-12-23T07:16:27Z
+build: build exit 0, never committed; build e4fcc97bd8c1
+end 2026-12-23T07:45:38Z
+nproc 4; node v22.23.5
+ref 9ffa55a75 = 9ffa55a7563121786125f4ebcf1b97befddc55fd = claude/gliders-ls4gear-trial's head when fetched (trial merge of gliders-wip + claude/deform-ls4gear-wip bf0d329b7).
+job cmd as sent: cd flyDiy && node tools/build.js >/dev/null && <cmd.txt>; the build ran first in the same throwaway worktree, its output in build.log; nothing committed. The preset step's output went to stdout only (as sent), so it is in stdout.txt.
