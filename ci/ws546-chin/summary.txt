@@ -4,18 +4,10 @@ RESULT: the four sides are the SAME flight to the bit - probe.json md5 5b75ce041
 Both personas COMPLETE on every side (0 GA) - final_probe does NOT reproduce WS109's 'rejected-takeoff ... out of runway: 41 m left' (ws546-w2, WS109 shard 0/4) on any side, master included. Whatever brings the rejected take-off is in WS109's own run (its setup or its shard), not in what final_probe flies.
 
 side x cell -> outcome
-  mrg  faf6846cb  expert: done 141
-completed 0 | student: done 143
-completed 0
-  pil  61bb51ac3  expert: done 147
-completed 0 | student: done 157
-completed 0
-  wld  c12a78450  expert: done 172
-completed 0 | student: done 168
-completed 0
-  mst  8dec759d6  expert: done 155
-completed 0 | student: done 136
-completed 0
+  mrg  faf6846cb  expert: completed, 0 GA | student: completed, 0 GA
+  pil  61bb51ac3  expert: completed, 0 GA | student: completed, 0 GA
+  wld  c12a78450  expert: completed, 0 GA | student: completed, 0 GA
+  mst  8dec759d6  expert: completed, 0 GA | student: completed, 0 GA
 
 == mrg (faf6846cba51ecd38ac165aee6db5671fb47dd96) - mrg.txt, word for word (whole file):
   chinook:w2:expert done 141 s: completed, 0 GA
