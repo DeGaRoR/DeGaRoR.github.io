@@ -4751,32 +4751,71 @@
  {
   "id": "MOUNT",
   "line": 73,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE MOUNT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ENGCONFIG",
   "line": 73,
-  "v": "PENDING"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE ENGCONFIG: FAIL"
+  ],
+  "rows": [
+   "  FAIL  quad level: never wings-level on the downwind",
+   "  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies",
+   "  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner",
+   "  FAIL  pushpull  pushPull, 2 x io360_mccauley, 994 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.097 at the worst corner)",
+   "  FAIL  trimotor  tri, 3 x rotax912_warp, 806 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.230 as drawn, 0.148 at the worst corner)",
+   "  FAIL  four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner)",
+   "  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)",
+   "FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 994 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.097 at the worst corner); trimotor  tri, 3 x rotax912_warp, 806 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.230 as drawn, 0.148 at the worst corner); four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)"
+  ]
  },
  {
   "id": "ENGDRAWN",
   "line": 73,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ENGDRAWN: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "AUDIOENG",
   "line": 73,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE AUDIOENG: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "OBSTFRAME",
   "line": 73,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE OBSTFRAME: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SCENES",
   "line": 73,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SCENES: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "STRIPGROUND",

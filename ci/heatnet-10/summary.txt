@@ -1,4 +1,4 @@
-COUNTS 396 PASS / 35 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 11 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 401 PASS / 36 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 5 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -1052,12 +1052,26 @@ WINGFLEX         line72  FAIL
     row:   FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
 LINKFLEX         line72  PASS
     GATE LINKFLEX: PASS
-MOUNT            line73  PENDING
-ENGCONFIG        line73  PENDING
-ENGDRAWN         line73  PENDING
-AUDIOENG         line73  PENDING
-OBSTFRAME        line73  PENDING
-SCENES           line73  PENDING
+MOUNT            line73  PASS
+    GATE MOUNT: PASS
+ENGCONFIG        line73  FAIL
+    GATE ENGCONFIG: FAIL
+    row:   FAIL  quad level: never wings-level on the downwind
+    row:   FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+    row:   FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+    row:   FAIL  pushpull  pushPull, 2 x io360_mccauley, 994 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.097 at the worst corner)
+    row:   FAIL  trimotor  tri, 3 x rotax912_warp, 806 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.230 as drawn, 0.148 at the worst corner)
+    row:   FAIL  four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner)
+    row:   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+    row: FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 994 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.097 at the worst corner); trimotor  tri, 3 x rotax912_warp, 806 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.230 as drawn, 0.148 at the worst corner); four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+ENGDRAWN         line73  PASS
+    GATE ENGDRAWN: PASS
+AUDIOENG         line73  PASS
+    GATE AUDIOENG: PASS
+OBSTFRAME        line73  PASS
+    GATE OBSTFRAME: PASS
+SCENES           line73  PASS
+    GATE SCENES: PASS
 STRIPGROUND      line74  PENDING
 GENPAIRS         line74  PENDING
 BUILT            line74  PENDING
