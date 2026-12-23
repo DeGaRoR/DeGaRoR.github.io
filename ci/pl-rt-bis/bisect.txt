@@ -1,0 +1,15 @@
+== bisect rt ROUNDTRIP over /tmp/claude-0/s/644629377003/scratchpad/bis/built_head.txt #2..#128 rows /no background loading in flight|runs NO step and links nothing/ start 15:42:12
+#2 2a751985a RED  2 rows | GATE ROUNDTRIP: FAIL (6)
+lo #2 not green (r=1): stop
+STOP-LO
+== bisect rt ROUNDTRIP over /tmp/claude-0/s/644629377003/scratchpad/bis/built_head.txt #2..#128 rows /no background loading in flight|roll-out 3 with no change runs NO step/ start 16:11:33
+#65 428e4ab36 GREEN | GATE ROUNDTRIP: FAIL (12)
+#96 3a063a6b5 RED  3 rows | GATE ROUNDTRIP: FAIL (7)
+(resumed after container reclaims: lo/hi from the steps above; the probe at d10ab1d8b was lost)
+== bisect rt ROUNDTRIP over /tmp/claude-0/s/644629377003/scratchpad/bis/built_head.txt #65..#96 rows /no background loading in flight|roll-out 3 with no change runs NO step/ start 15:44:52
+#80 d10ab1d8b RED  4 rows | GATE ROUNDTRIP: FAIL (18)
+#72 ef226e829 GREEN | GATE ROUNDTRIP: FAIL (12)
+#76 7fe030a2a RED  4 rows | GATE ROUNDTRIP: FAIL (18)
+#74 fe6b23783 RED  4 rows | GATE ROUNDTRIP: FAIL (18)
+#73 c2fd5768e GREEN | GATE ROUNDTRIP: FAIL (12)
+RESULT last green #73 c2fd5768e  first red #74 fe6b23783  17:00:35

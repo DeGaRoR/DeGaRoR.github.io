@@ -1,0 +1,5 @@
+job: pl-rt-bis
+gate: ROUNDTRIP
+list: /tmp/claude-0/s/644629377003/scratchpad/bis/built_head.txt
+node: v22.24.0
+end: 2026-12-23T17:00:44Z

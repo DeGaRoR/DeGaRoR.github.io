@@ -1,0 +1,82 @@
+pl-rt-bis: GATE ROUNDTRIP, rows /no background loading in flight|roll-out 3 with no change runs NO step/, over built first-parent master commits (built_head.txt); each probe alone on the box, run_gates --no-build --jobs=1 --only=ROUNDTRIP
+RESULT last green #73 c2fd5768e  first red #74 fe6b23783  17:00:35
+
+first red (built) commit: fe6b23783 2026-12-14 hotfix 175 (built)
+last green (built) commit: c2fd5768e 2026-12-13 hotfix 173 (built)
+
+== the rows on the last green (c2fd5768e) ==
+  ok   roll-out 3 with no change runs NO step and links nothing  (ran none, links 0)
+  ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 7 / 17 / 0 (roll-out 2: the new aeroplane's own))
+  ok   roll-out 3 with no change runs NO step and links nothing  (ran none, links 0)
+  ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 7 / 19 / 0 (roll-out 2: the new aeroplane's own))
+
+== the rows on the first red (fe6b23783) ==
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 20 / 30 / 0 (roll-out 2: the new aeroplane's own))
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 27 / 40 / 0 (roll-out 2: the new aeroplane's own))
+
+== every probe, the matching rows (in the order probed) ==
+-- #2 2a751985a
+   MB row: (MB 8 / 19 / 0 (roll-out 2: the new aeroplane's own)
+   MB row: (MB 8 / 22 / 0 (roll-out 2: the new aeroplane's own)
+-- #65 428e4ab36
+   MB row: (MB 7 / 17 / 0 (roll-out 2: the new aeroplane's own)
+   MB row: (MB 7 / 19 / 0 (roll-out 2: the new aeroplane's own)
+-- #96 3a063a6b5
+     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+   MB row: (MB 15 / 29 / 0 (roll-out 2: the new aeroplane's own)
+   MB row: (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own)
+-- #80 d10ab1d8b
+     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 19 / 30 / 0 (roll-out 2: the new aeroplane's own))
+     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 26 / 40 / 0 (roll-out 2: the new aeroplane's own))
+   MB row: (MB 19 / 30 / 0 (roll-out 2: the new aeroplane's own)
+   MB row: (MB 26 / 40 / 0 (roll-out 2: the new aeroplane's own)
+-- #72 ef226e829
+   MB row: (MB 7 / 17 / 0 (roll-out 2: the new aeroplane's own)
+   MB row: (MB 7 / 19 / 0 (roll-out 2: the new aeroplane's own)
+-- #76 7fe030a2a
+     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 20 / 30 / 0 (roll-out 2: the new aeroplane's own))
+     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 27 / 40 / 0 (roll-out 2: the new aeroplane's own))
+   MB row: (MB 20 / 30 / 0 (roll-out 2: the new aeroplane's own)
+   MB row: (MB 27 / 40 / 0 (roll-out 2: the new aeroplane's own)
+-- #74 fe6b23783
+     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 20 / 30 / 0 (roll-out 2: the new aeroplane's own))
+     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 27 / 40 / 0 (roll-out 2: the new aeroplane's own))
+   MB row: (MB 20 / 30 / 0 (roll-out 2: the new aeroplane's own)
+   MB row: (MB 27 / 40 / 0 (roll-out 2: the new aeroplane's own)
+-- #73 c2fd5768e
+   MB row: (MB 7 / 17 / 0 (roll-out 2: the new aeroplane's own)
+   MB row: (MB 7 / 19 / 0 (roll-out 2: the new aeroplane's own)
+
+== first-parent commits from the last green (excluded) to the first red (included) ==
+fe6b23783 2026-12-14 hotfix 175 (built)
+08039aea8 2026-12-14 hotfix 175 - planes-fold-1 (7604ddfb1, Planes, WS-299/300 track 4.3): the aeroplane's shadow casters folded into one shadow-only mesh per depth state
+e4d80c536 2026-12-14 hotfix 174 - mapreds-r39-fix-2 (7c0810bd6, World map reds): TERRAINMATCH ALLOWs for the ten rev-39 rows the user accepted from the stills (13 Dec)
+aa4c9e6d2 2026-12-14 HANDOVER: hotfix 173
+dcdbcb465 2026-12-13 hotfix 173 - mapreds-r39-fix-1 (17aaa7cf0, World map reds): DRIVE-TRIP TEE measured to r59's drawn line (pin 4.22 -> 3.91, tolerance unchanged)
+
+== files the first red commit touches (vs its first parent 08039aea8) ==
+M	flyDiy/dev.html
+M	flyDiy/index.html
+M	flyDiy/sw.js
+M	flyDiy/version.json
+
+== files changed over the whole range last green..first red ==
+M	flyDiy/HANDOVER.md
+M	flyDiy/dev.html
+M	flyDiy/index.html
+M	flyDiy/src/viewer/app.js
+M	flyDiy/src/viewer/shadow_near.js
+M	flyDiy/sw.js
+M	flyDiy/tools/_drive_trip_check.js
+M	flyDiy/tools/_terrainmatch_check.js
+M	flyDiy/version.json
