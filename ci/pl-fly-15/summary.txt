@@ -1,0 +1,19 @@
+DONE pl-fly-15 (Perf Lead / FORK-FLY, WS-566): GATE FETCHQUIET: FAIL (3); the 5 gates: branch / base below
+
+A = 24b81cef37ee7a7c9fc090ea19e173def4bb8536 (claude/perf-fetchquiet-1), built here (uncommitted, never pushed; build 509bdbce0800); B = the base 30bc6dbc9c454b9a806e1f44de43fb22984d394e (claude/a0-hp-test-3b): its GATE lines from pl-fly-13 (claude/ci-results-pl-fly-13, gates_b.log), not re-run, as asked.
+
+== node tools/_fetchquiet_check.js on A (full stdout in run.log), exit 1:
+  GATE FETCHQUIET: FAIL (3)
+  FAIL rows:
+    FAIL 8 a .gz.bin read in 16 KB chunks is byte-identical to the file gunzipped, and to the off switch's path (ch20.704853cc.gz.bin, 1182560 -> rejected undefined bytes)
+    FAIL 10 the service worker's first load (a miss: the network's answer, cached on the way) reads through the reader, bytes identical, no silence, no retry (rejected undefined, cached 1)
+    FAIL 10 A RELOAD OFFLINE: the cache's stored Response reads through the reader, bytes identical, no silence, no retry (rejected undefined, network asked 1 times)
+
+== the 5 gates, each gate's own GATE line, side by side (A branch | B base):
+  UISMOKE | A: GATE UISMOKE: PASS | B: GATE UISMOKE: PASS
+  UISMOKE-PHONE | A: GATE UISMOKE-PHONE: PASS | B: GATE UISMOKE-PHONE: PASS
+  CREWSEATS | A: GATE CREWSEATS: PASS | B: GATE CREWSEATS: PASS
+  BOOT | A: GATE BOOT: PASS | B: GATE BOOT: PASS
+  GARAGEFIRST | A: GATE GARAGEFIRST: PASS | B: GATE GARAGEFIRST: PASS
+
+== every FAIL row, word for word (A, then B):
