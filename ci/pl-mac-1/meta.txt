@@ -1,0 +1,5 @@
+ref cecb529e937453d08232f9208ae8d1548f7f9eaf (built here with node tools/build.js, uncommitted; never committed or pushed)
+UTC start 2026-12-23T11:35:33Z end 2026-12-23T11:35:37Z
+nproc 4, node v22.24.0
+commands (from flyDiy/):
+  node tools/build.js && node --max-old-space-size=4096 tools/run_gates.js --no-build --only=GFX,EXPERIENCE --jobs=2 --verbose

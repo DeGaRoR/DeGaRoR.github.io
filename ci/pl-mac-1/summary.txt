@@ -1,0 +1,7 @@
+DONE pl-mac-1: TOTALS: 2 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED (of 3)
+BETA SKIPPED-BROWSER (_beta_check.js drives a real browser page; this worker is node only). No row is red, so the base 30bc6dbc9 was not run, as the job says.
+GFX PASS
+BETA NO VERDICT (no section in the log: not run or cut)
+EXPERIENCE PASS
+
+TOTALS: 2 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED (of 3)
