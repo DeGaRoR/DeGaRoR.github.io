@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T02:18:14Z (UTC)
+- updated: 2026-12-23T02:43:19Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-hp3b-bw1 (* A0 Assist; 0ba475b0d; local build; alone)
-- last progress: 2026-12-23T02:18:14Z delayed mail read: pilotreds-6-pilot queued (APSMOOTH only; 16 gates already done on its SHA); Perf Lead's proofs recorded
+- running: a0-hp3b-bw1 (* A0 Assist (list a0-hp3b-bw1.txt on claude/a0-hp3-jobs a6ce1b159); ref 0ba475b0d)
+- last progress: 2026-12-23T02:43:19Z a0-hp3b-bw1: batch 3 done
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-hp3b-bw1 (* A0 Assist; 0ba475b0d, local build), since 02:16Z.
