@@ -5,7 +5,7 @@ MEMORY KILLS HERE: line 3 had 2 kernel memory kills (~20:2x and ~20:3xZ, ROUNDTR
 UISMOKE-PHONEFLY: test_ui_smoke.js --phonefly prints its base id, so its block's own line is "GATE UISMOKE: FAIL", on master (b/line2.log) AND in heatnet-10's line18 log (heatnet-10's summary calls it NO VERDICT (THROW)). Both throw the same "Error: the phone test flight is not on the test field (flat true)". The branch column counts its run and its re-run.
 heatnet-10's own branch-only reds on PATCHWORKER ("FAIL the inline child: exit null") and PAVEXACT ("FAIL the new child: exit null") are killed children too (exit null): look at them before calling them the branch's.
 
-master: 31 FAIL, 6 PASS, 1 NOT of 38 gates
+master: 32 FAIL, 6 PASS of 38 gates
 
 gates with branch-only reds: SKIS, ROUNDTRIP, PAVEXACT, PATCHWORKER, REALREFS, PARTS, ENGUNITS, INSTANT
 
@@ -48,7 +48,7 @@ OBSTACLE          FAIL [FAIL]                 FAIL [FAIL]
 MICRO             FAIL [FAIL]                 FAIL [FAIL]
 WINGFLEX          FAIL [FAIL (3)]             FAIL [FAIL (3)]
 ENGCONFIG         FAIL [FAIL]                 FAIL [FAIL]
-INSTANT           NOT RUN                     FAIL [FAIL (4 row(s) differ)]
+INSTANT           FAIL [FAIL (4 row(s) differ)]  FAIL [FAIL (4 row(s) differ)]
 
 ==== per gate: the branch's red rows against master's, word for word; then by name (numbers stripped)
 
@@ -306,9 +306,15 @@ INSTANT           NOT RUN                     FAIL [FAIL (4 row(s) differ)]
     FAIL  four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner)
     FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
 
-[INSTANT] master NOT RUN | branch FAIL -> BRANCH-ONLY ROWS
-  BRANCH-ONLY (4):
+[INSTANT] master FAIL | branch FAIL -> BRANCH-ONLY ROWS
+  same row, numbers differ (3) - branch, then master:
+    B: roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.0 s)
+    M: roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (19.5 s)
+    B: noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.4 s)
+    M: noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (18.8 s)
+    B: dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (11.1 s)
+    M: dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (23.7 s)
+  BRANCH-ONLY (1):
     halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 8ba25fda4586368b vs 2cd0a1ae4a5baa20  (noise 324)  release: whole (a deformed drag)  (10.5 s)
-    roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.0 s)
-    noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.4 s)
-    dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (11.1 s)
+  only on master (1):
+    halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (20.0 s)
