@@ -323101,3 +323101,28 @@ GATE ENGCONFIG 5 was red: the four-engine plane swung +-40 deg at the bank limit
   - 1a-1f: the worker's own blob source runs in a vm with the real balance.js and flight_core.js. A readouts job answers with no error, its shakedown / fill litres / fill shakedown are the core's own byte for byte, and handed to the page's onmessage it leaves the worker alive. Red on the old source.
   - 2a-2b: the worker's balance answer equals the page's own run of it.
   - 3: no function serialised into any worker (12 found in src/ and tools/_cage_*.js) reads a global renamed in its file. Red on readoutCompute without the fix; the other workers are clean.
+
+## TANK-TAIL 2: one balance job per aeroplane, the posts kept when an answer moves nothing (23 Dec 2026, PERF-LEAD / FORK-TANK)
+
+- After a tank commit the phone's still shed draws for IDLE_HOLD_MS (5 s) after the last change it sees: the scene's children, the renderer's geometries and textures.
+  - Every balance answer rebuilt the CG / NP posts and the aids (a geometry disposed and made again), so each answer woke it for 5 s more.
+  - On the HP's DC-3 an answer takes 3.5-7.9 s in the worker.
+  - A commit that wrote nothing new still asked again while the same spec's job was out.
+- _cage_energy.js balanceDone: a waiting request whose spec IS the one just answered is dropped. The answer is a pure function of the spec. Floatplanes are excluded: their CG handshake reads every answer (G396). CAGE_ENERGY.balance() now says posted / deduped / busy / pending.
+- app.js refreshIndicators: the standing posts are kept (placed again) when the answer's numbers, the def, the sim and its lattice, the aids switched on and the propeller offset are all what they were made from. window.FLYDIY_IND_STAT counts builds and keeps.
+- GATE TANKTAIL 4a-4f: one post and one answer for the same spec asked twice; a newer spec is still asked and lands last. 5a: floats keep their second answer.
+- UISMOKE-PHONE: a new answer builds the posts, the same answer keeps them (CG_READ unchanged), a moved one (cgX +5 cm) builds them again.
+
+## TANK-TAIL 4: a layer made again with the same triangles keeps its soup (23 Dec 2026, PERF-LEAD / FORK-TANK)
+
+- The HP's Cub (hp-test-3b, Lab, the garage's first 13 s): the worst task, 480-565 ms at +1.3 s, is the sliced nose shaping's end. It runs relayout -> placeAll -> noseAuto -> noseAutoGen -> surfAll + obstIndex, all synchronous, before the generator's first yield and its NOSE_AUTO check; obstIndex is most of it.
+  - The soup's key names the layer's mesh OBJECTS (o.id). A layer built again over the same numbers (the engine or the cowl after the first paint) missed it, and the obstacle grid, keyed by the soup object, was dealt again.
+- _cage_energy.js surfAll: on a key miss the soup confirms what it was made of, byte for byte (never a hash):
+  - each mesh's position and index arrays compared as raw bits, plus their layout (count, itemSize, normalized, interleaved stride, offset);
+  - its matrixWorld and the layer frame, element by element with Object.is;
+  - the sheet object, its scale, and the layer each mesh tags.
+  - If all of it matches, the soup stands under the new key a fresh build would carry, so the grid stands too. Anything else is built as before.
+  - window.TANK_SOUP_KEEP_OFF (or RELEASE_FAST_OFF) builds every time. CAGE_ENERGY.index().soup counts built / kept.
+- The NOSE_AUTO key is unchanged (it reads S.sig, set exactly as a fresh build sets it).
+- GATE TANKTAIL 6a-6l (three.js's own objects in a vm): new objects over the same bytes keep the soup and its grid, and the kept soup IS a fresh walk's, byte for byte. A vertex (1 um), a matrix (1 nm), the frame (1 nm), the scale, or the attribute's layout changed means walked again; the switch walks always.
+  - Red both ways: the confirm forced false fails the keep rows (4 FAIL), forced true fails the walk rows (6 FAIL).

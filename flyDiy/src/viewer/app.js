@@ -15800,10 +15800,33 @@
     indStale = true;
     for (const l of gLabels) { if (l.material) { l.material.opacity = 0.4; l.material.needsUpdate = true; } }
   }
+  // TANK-TAIL (PERF-LEAD 23 Dec, the user: "The slow fuel tank recalculation is also a priority"): AN ANSWER THAT MOVES
+  // NOTHING BUILDS NOTHING. Every balance answer made the posts again - their geometry and the aids' disposed and made
+  // anew - and on the phone the still shed reads a geometry come and gone as a change: five more seconds of frames
+  // (IDLE_HOLD_MS) for a picture that had not moved (the HP's DC-3: 53-75 ms a frame, a long task each). The posts are
+  // made from the answer's numbers, this def and sim, the sim's lattice, the aids switched on and the engine's
+  // propeller offset: when all of it is what the standing posts were made from, they stand (placed again, as the build
+  // ends). IND_STAT: builds and stands, for UISMOKE and the probe page.
+  let indFrom = null;
+  const IND_STAT = { builds: 0, kept: 0 };
+  if (typeof window !== 'undefined') window.FLYDIY_IND_STAT = IND_STAT;
+  const BAL_NUMS = ['cgX', 'npX', 'staticMargin', 'cBar', 'xLEmac', 'gearX', 'mass', 'cgMX', 'cgMY'];
+  function indInputs() {
+    let prop = null;
+    try { prop = typeof genAidPropOff === 'function' ? JSON.stringify(genAidPropOff(window.CAGE_ENG)) : null; } catch (e) { prop = 'x'; }
+    let p = null;
+    try { p = sim && sim.p ? Array.prototype.join.call(sim.p, ',') : null; } catch (e) { p = null; }
+    return { def, sim, p, prop, aids: JSON.stringify(aidPref || null), bal: LAST_BAL ? JSON.stringify(BAL_NUMS.map(k => LAST_BAL[k])) : null };
+  }
+  const indSame = (a, b) => !!(a && b && a.def === b.def && a.sim === b.sim && a.p != null && a.p === b.p && a.prop === b.prop &&
+    a.aids === b.aids && a.bal != null && a.bal === b.bal);
   function refreshIndicators(b) {
     if (!b || !isFinite(b.cgX) || !isFinite(b.npX) || !isFinite(b.gearX)) return;
     LAST_BAL = b;
-    if (inGarage && curKey === 'gen') buildIndicators();
+    if (inGarage && curKey === 'gen') {
+      if (!indStale && gInd && indSame(indFrom, indInputs())) { IND_STAT.kept++; placeIndicators(); return; }
+      buildIndicators();
+    }
   }
   window.BALANCE_LISTENERS = window.BALANCE_LISTENERS || [];
   window.BALANCE_LISTENERS.push(refreshIndicators);
@@ -16283,6 +16306,9 @@
     // DESIGN-AIDS: the other aids, off the same balance the posts stand on (b: the balance job's, else the sheet's)
     try { buildAids(b && P.GAL != null && P.GAR != null ? b : shakeOf(), lin); } catch (e) { if (typeof console !== 'undefined') console.warn('aids', e); }
     placeIndicators();
+    // TANK-TAIL: what these posts were made from (an answer's numbers only: a post off the sheet is made again each time)
+    IND_STAT.builds++;
+    indFrom = b && P.GAL != null && P.GAR != null ? indInputs() : null;
   }
 
   // The design lattice is drawn LEVEL — the deck angle is something the
