@@ -1,4 +1,4 @@
-RUNNING a0-cut3-4: 22 of 25 lines done; now: ##### LINE 23/25 2026-12-22T23:16:06Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
+ALL LINES RUN (the base comparison follows)
 JOB a0-cut3-4 on 1bcac9b094a611a7f434e84d58b5aa15277133da (claude/a0-cut3, BUILT, no build), HEAD checked; [CLOUD] WORKER-7, 4 cores, v22.24.0; verdicts from each gate's own GATE line
 
 SCENERYLIGHTS PASS
@@ -147,9 +147,10 @@ PAVEXACT PASS
 HOUSEWORKER PASS
 DMGCRASHUI PASS
 PHONETRIP PASS
-DMGUPLOAD PENDING (not printed yet)
+DMGUPLOAD PASS  [0/3 PASS, 1/3 PASS, 2/3 PASS]
 
-totals: 105 PASS, 11 FAIL, 0 NO VERDICT, 0 SKIPPED, 1 PENDING (run still going) of 117
+totals: 106 PASS, 11 FAIL, 0 NO VERDICT, 0 SKIPPED of 117
+run_gates exit code 0 (all 25 lines run)
 
 PHONETAP SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
 PRECISE SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
