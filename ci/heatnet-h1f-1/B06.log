@@ -1,1 +1,16 @@
 ### B06 2026-12-23T14:53:21Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=TOUR,ALTIPORT,GLIDE,UNIFY,CESSNAVREF,PLAN,LINEUP,SLOPE,SPAWNSEAT,SIMWORKER-START,ONEWAYLAND,TAILWHEEL
+[run_gates] 0/25 jobs done · running TAILWHEEL 30 s
+[run_gates] 0/25 jobs done · running TAILWHEEL 60 s
+[run_gates] 0/25 jobs done · running TAILWHEEL 90 s
+[run_gates] 0/25 jobs done · running TAILWHEEL 120 s
+[run_gates] 0/25 jobs done · running TAILWHEEL 150 s
+[run_gates] 0/25 jobs done · running TAILWHEEL 180 s
+[run_gates] 0/25 jobs done · running TAILWHEEL 210 s
+[run_gates] 0/25 jobs done · running TAILWHEEL 240 s
+[run_gates] 0/25 jobs done · running TAILWHEEL 270 s
+[run_gates] 0/25 jobs done · running TAILWHEEL 300 s
+[run_gates] 0/25 jobs done · running TAILWHEEL 330 s
+[run_gates] 0/25 jobs done · running TAILWHEEL 360 s
+[run_gates] 1/25 jobs done · running PLAN 1 s, TOUR/0 1 s
+[run_gates] 1/25 jobs done · running PLAN 31 s, TOUR/0 31 s
+[run_gates] 1/25 jobs done · running PLAN 61 s, TOUR/0 61 s
