@@ -1,0 +1,8 @@
+FARSLOTS on 4320f7a86 (cut 4): NO VERDICT, twice (L06 at --jobs=2, then alone at --jobs=1, R-FARSLOTS.log). The gate throws before any GATE line:
+    ReferenceError: FSHARE is not defined
+    at buildQuadSlots (eval at <anonymous> (flyDiy/tools/_farslots_check.js:60:14), <anonymous>:74:48)
+    source line: if (old !== geo) { Q.m.geometry = geo; if (FSHARE && old) old.setIndex(null); ...
+FSHARE is new in cut 4: flyDiy/src/viewer/render_world.js:3801 "let FSHARE = null;   // PERF-MEM: the one index buffer of every row (?mem=index)". It is not in 1bcac9b09 (cut 3).
+_farslots_check.js evals buildQuadSlots cut out of the source, and its eval scope does not define FSHARE.
+For comparison: FARSLOTS PASS on cut 3 (claude/ci-results-a0-cut3-3, L06) and on hp3 (claude/ci-results-a0-hp3-3).
+This is a fact read from the logs, not a verdict: the gate gave none. (WORKER-6 edits no gate.)
