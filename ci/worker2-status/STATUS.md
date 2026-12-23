@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 13:25Z
+# WORKER-2 status, 2026-12-23 13:29Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -825,6 +825,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-instcf-1 (* A0 REDS: INSTANT metal wgSpan on COWL-FRAME, both CAGE_JOIN exports dumped and diffed; 4 GB node, alone on the box) QUEUED here: starts in the side worktree as soon as ws550-3's branch gates (stage b1, running) end; ws550-3's L3 + stills wait until it's done. Out claude/ci-results-reds-instcf-1
 - ws550-3 branch L1+L2 (13:06-13:20): FLEET selftest 0; PASS CARDDRAG, MEDIA, COMMITHYGIENE, NEWPLANE, FLEET, NAMES, PHYSPAGES, GAMEPREM, PAGERIG; FAIL PLANELISTS ('fleet: a list tile opens through the garage (openListed), behind the spinner'), PLANEFICHE ('WS-550 its certificate not holding on the stand: nothing drawn, the board says why ("Drawing the fiche of Pipit …")'), BETA (pictures not current), CANDIDATES ('fleet: the Fleet's pool tiles open the candidate'). reds-instcf-1 now running alone; L3 + stills after it
 - reds-instcf-1 DONE 13:25 here (alone, no OOM): claude/ci-results-reds-instcf-1 f6babca29, run.txt ends END 0, both JSON dumps in. GATE INSTANT: FAIL (1 row(s) differ): wgSpan objects 961/961, DIFFER 0, spec 849e8c0bd8be2a0f vs 40e9dd3a4c1d8dd6. The diff of the two CAGE_JOIN exports: ONE field, '.fuselage.cowlDeck: 0.6780604099799512 vs 0.6780604099799511' (the last digit of a float). ws550-3 L3 + stills started
+- reds-cf-3 (* A0 REDS: the JOINPARITY ready's final tree e256df149: build, metal row re-captured with join_parity_page.js and kept, JOINPARITY --selftest, JOINPARITY POD INSTANT INSTANTREL --jobs=1; alone on the box) QUEUED here: starts in the side worktree when ws550-3's stage b2 (branch L3 + stills, running) ends; ws550-3's master gates (m2) after it. Script read. Out claude/ci-results-reds-cf-3
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
