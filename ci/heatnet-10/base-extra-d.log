@@ -187,3 +187,23 @@ GATE DMGGEAR: FAIL
 [run_gates] 2/6 jobs done · running DMGCLUSTERS 60 s
 [run_gates] 2/6 jobs done · running DMGCLUSTERS 90 s
 [run_gates] 2/6 jobs done · running DMGCLUSTERS 120 s
+[run_gates] 2/6 jobs done · running DMGCLUSTERS 150 s
+[run_gates] 2/6 jobs done · running DMGCLUSTERS 181 s
+[run_gates] 2/6 jobs done · running DMGCLUSTERS 211 s
+[run_gates] 2/6 jobs done · running DMGCLUSTERS 241 s
+[run_gates] 2/6 jobs done · running DMGCLUSTERS 271 s
+[run_gates] 2/6 jobs done · running DMGCLUSTERS 301 s
+[run_gates] 2/6 jobs done · running DMGCLUSTERS 331 s
+[run_gates] 2/6 jobs done · running DMGCLUSTERS 361 s
+[run_gates] 2/6 jobs done · running DMGCLUSTERS 391 s
+[run_gates] 2/6 jobs done · running DMGCLUSTERS 421 s
+[run_gates] 2/6 jobs done · running DMGCLUSTERS 451 s
+[run_gates] 2/6 jobs done · running DMGCLUSTERS 481 s
+[run_gates] 3/6 jobs done · running DMGSETTLE 9 s
+[run_gates] 3/6 jobs done · running DMGSETTLE 39 s
+[run_gates] 3/6 jobs done · running DMGSETTLE 69 s
+[run_gates] 4/6 jobs done · running SKIS 12 s, DMGDAMP 12 s
+[run_gates] 4/6 jobs done · running SKIS 42 s, DMGDAMP 42 s
+[run_gates] 4/6 jobs done · running SKIS 72 s, DMGDAMP 72 s
+[run_gates] 5/6 jobs done · running SKIS 102 s
+[run_gates] 5/6 jobs done · running SKIS 132 s
