@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T15:21:49Z (UTC)
+- updated: 2026-12-23T15:29:42Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: a0-reds3-2 (A0 Assist, LANDING) HERE - card ea6330c02 lines, then master 153f9bd52 for its reds; helpers: heatnet-10 on 7f, heatnet-h1f-1 on 7c, pilot-bs-a on 7b
-- last progress: 15:21Z a0-reds3-2: 4/5 lines; 3/17 jobs done · running TOW/2 135 s, MISSIONFEAS 112 s · master: MASTER ROUTE start 2026-12-23T15:12:53Z (HEA
+- last progress: 15:29Z a0-reds3-2: 4/5 lines; 5/17 jobs done · running TOUR/0 282 s, TOUR/1 208 s · master: MASTER TAXICLEAR start 2026-12-23T15:21:51Z 
 - queue: planes-foldup-a1 + m1 (* Planes; a1 = claude/planes-foldup-1 15ed4f2a2, m1 = master 30bc6dbc9; ROUNDTRIP,FRAMECOST,DMGUPLOAD,COMMITHYGIENE --jobs=1 each side; one out claude/ci-results-planes-foldup-a1) - WAITING: claude/planes-foldup-1 / 15ed4f2a2 not on origin (last checked 14:13Z)
 planes-ws561-2 (* Planes, scratch probe: 5 points 74c3a1fa3~1, 74c3a1fa3, 628b13aad, 048b94e8e, a813c6357; probe from 8bcb9150c; out claude/ci-results-planes-ws561-2) - WAITING: the probe source claude/scratch-ws561 / 8bcb9150c is not on origin (last checked 14:13Z); points resolved: 74c3a1fa3~1 = 01236b0a3
 
@@ -16,7 +16,7 @@ planes-ws561-2 (* Planes, scratch probe: 5 points 74c3a1fa3~1, 74c3a1fa3, 628b13
 - heatnet-10 (* Engines · heat, claude/engines-heat-wip b14221be0, build, full core battery in lines, line 1 STOL,HEATNET,COOL,JOIN,BENCH,AUDIO; reds on master 30bc6dbc9): STARTED ~07:5xZ on WORKER-7f (sent 06:29Z); out claude/ci-results-heatnet-10
 - heatnet-h1f-1 (* Engines · heat -> WORKER-7c directly, claude/engines-heat-h1f-wip 397e84bb5, full node battery + master reds): STARTED on WORKER-7c (GO 13:18Z) (browser/timing withheld); out claude/ci-results-heatnet-h1f-1
 - a0-reds3-2 (A0 Assist -> 7c, routed HERE, LANDING, card ea6330c02 vs master 153f9bd52): HERE since 14:17Z; out claude/ci-results-a0-reds3-2
-- pilot-bs-a (* Pilot, release red: WS109 on (bs0 skipped at Pilot's word unless started) bs1 88cb560c7 / bs2 eb951f339): sent to WORKER-7b 14:50Z; out claude/ci-results-pilot-bs-a
+- pilot-bs-a (* Pilot, release red, WS109 bisect: bs1 88cb560c7 done (capsizes); bs2 stopped at Pilot's word; now bsA 8ac273385 / bsB 5acdf3ade): on WORKER-7b; out claude/ci-results-pilot-bs-a
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
