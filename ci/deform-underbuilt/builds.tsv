@@ -1,0 +1,101 @@
+builds/cub_2026-09-20_corrected.json	ok	reproduction	Piper Cub
+builds/jodel_2026-09-20_corrected.json	ok	reproduction	Jodel D112
+builds/player/chinook_modified_2026-12-04.json	ok	original	Chinook
+builds/candidates/stearman_2026-10.json	ok	reproduction	Stearman-alike
+builds/candidates/tigermoth_2026-10.json	ok	reproduction	Tiger Moth-alike
+builds/candidates/camel_2026-10.json	ok	reproduction	Camel-alike
+builds/candidates/dc3_2026-10.json	ok	reproduction	DC-3-alike
+builds/pa18_floats_2026-10-23.json	ok	reproduction	PA-18 on floats
+builds/candidates/superpetrel_V4_2.json	ok	reproduction	Super Petrel LS
+builds/candidates/ruckus_std_2026-11-09.json	ok	reproduction	Ruckus Solo 103
+builds/candidates/ruckus_2026-11-09.json	ok	reproduction	Ruckus Back-Country
+builds/candidates/carbon_cub_ss.json	ok	reproduction	Carbon Cub SS
+builds/cessna172r_2026-11-08.json	ok	reproduction	Cessna 172
+builds/candidates/electric_trainer.json	ok	reproduction	Electric trainer
+bugReports/cessnaFloatsWOrks.json	ok	story	Cessna 172 floats (career)
+builds/rufus_2026-10-18_certified.json	ok	story	Rufus
+builds/cub_2026-09-20.json	ok	story	Client Cub
+tools/fixtures/test_copies/cessnaMetal (1).json	ok	legacy	Test copy: B-CESS, the aluminium C172 (2026-09-26)
+builds/candidates/Twin_busher_floats_4b.json	ok	original	Twin busher floats 4b
+builds/candidates/stol_cub_showcase.json	ok	original	STOL Cub
+builds/candidates/ugly_bi.json	ok	original	ugly bi
+builds/candidates/mosquito.json	ok	original	mosquito
+builds/candidates/build_v8_pusher_2026-09-11.json	ok	original	pusherLight
+builds/candidates/flydiy-build (4).json	ok	original	twinBoomFail
+builds/candidates/B-ITES.json	ok	original	B-ITES
+builds/candidates/build_v7_ultralight_2026-09-05_floats.json	ok	original	Ultralight twin on floats
+builds/candidates/pawnee (1).json	ok	wip	Pawnee
+builds/candidates/sailPlane.json	ok	wip	sailPlane
+builds/cessna172r_floats_2026-11-08.json	MISSING	wip	Cessna 172 on floats (draft)
+builds/candidates/cub_chord160.json	ok	next	Piper Cub, J-3 chord
+builds/candidates/pa18_floats_chord160.json	ok	next	PA-18 floats, PA-18 chord
+builds/archaeopteryx_2026-11-10.json	ok	reproduction	Archaeopteryx-alike
+builds/candidates/jodel_geo.json	ok	next	Jodel D112, the D.112 wing (jodel_geo)
+tools/fixtures/test_copies/cool_heads_out_cub.json	ok	legacy	Test copy: Cub with the heads out (GATE COOL)
+tools/fixtures/test_copies/carbon_cub_ss_pod.json	ok	legacy	Test copy: Carbon Cub SS with the pod (GATE SKIS)
+tools/fixtures/test_copies/carbon_cub_ss_skis.json	ok	legacy	Test copy: Carbon Cub SS on skis (GATE SKIS)
+tools/fixtures/test_copies/pc6_skis.json	ok	legacy	Test copy: PC-6 on skis (GATES SKIS, SNOWFLY)
+tools/fixtures/test_copies/trailer_hull_classic_pylon.json	ok	legacy	Test copy: flying boat on the launch trailer (GATE TRAILER)
+tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json	ok	legacy	Test copy: Wilga-class host (the Sep corrected C172; GATE WILGAGEAR only - its other readers move to list:50 in ONE-CESSNA)
+tools/fixtures/test_copies/stol_cub_kit.json	ok	legacy	Test copy: Cub with the STOL kit
+tools/fixtures/test_copies/cub_quadwin_2026-10.json	ok	legacy	Test copy: Cub with the drawn rear window
+tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json	ok	legacy	Test copy: Birdman (the Chinook as first saved)
+tools/fixtures/test_copies/build_v7_twin_2026-09-04.json	ok	legacy	Test copy: twin ultralight (the red twin)
+tools/fixtures/build_v7_ultralight_2026-09-05.json	ok	legacy	Test copy: twin ultralight, land (the career twin floatplane's file - held until the career flies list:27)
+tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json	ok	legacy	Test copy: twin boom
+tools/fixtures/test_copies/composite_jodel_2026-10-07.json	ok	legacy	Test copy: composite Jodel
+tools/fixtures/test_copies/Twin_busher_floats_2.json	ok	legacy	Test copy: Twin busher 2
+tools/fixtures/test_copies/Twin_busher_floats_3.json	ok	legacy	Test copy: Twin busher 3
+tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json	ok	legacy	Test copy: 172R on Wipline 2350, STC prop (REAL-FIGURES c172rf; retiring: what REAL-FIGURES tests for the floats is decided in ONE-CESSNA, with them)
+tools/fixtures/test_copies/superpetrel_V0.json	ok	legacy	Test copy: Super Petrel V0
+tools/fixtures/test_copies/flydiy-build (3).json	ok	legacy	Test copy: flydiy-build 3
+builds/candidates/pc6_drafting_2026-11-11.json	ok	wip	PC-6 Turbo Porter
+builds/candidates/pc6_floats_2026-11-13.json	ok	wip	PC-6 on Wiplines
+tools/fixtures/test_copies/c172r_wipline2350_landprop_2026-10-20.json	ok	legacy	Test copy: 172R on Wipline 2350, land prop (retiring with c172rf)
+tools/fixtures/test_copies/_bench_fixture_build.json	ok	legacy	Test copy: bench fixture
+tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json	ok	legacy	Test copy: C172 on Wipline 2350, Sep (retiring: to list:4 in ONE-CESSNA)
+tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json	ok	legacy	Test copy: four-engine starter
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json	ok	legacy	Test copy: push-pull starter
+tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json	ok	legacy	Test copy: trimotor starter
+tools/fixtures/test_copies/build_v9_stock_2026-09-15.json	ok	legacy	Test copy: stock, v9 (Sep)
+tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json	ok	legacy	Test copy: career Cessna, pod variant (retiring: to list:50 in ONE-CESSNA)
+tools/fixtures/test_copies/dc3_2026-10.json	ok	legacy	Test copy: DC-3, Oct study
+tools/fixtures/test_copies/dc3_study_2026-10-23.json	ok	legacy	Test copy: DC-3 study
+tools/fixtures/test_copies/dc3_study_fullsize_2026-10-23.json	ok	legacy	Test copy: DC-3 study, full size
+tools/fixtures/test_copies/mosquito.json	ok	legacy	Test copy: Mosquito repro
+tools/fixtures/test_copies/mosquito_1.json	ok	legacy	Test copy: Mosquito repro 1
+tools/fixtures/test_copies/mosquito_2.json	ok	legacy	Test copy: Mosquito repro 2
+tools/fixtures/test_copies/mosquito_3.json	ok	legacy	Test copy: Mosquito repro 3
+tools/fixtures/test_copies/rufus_2026-10-18.json	ok	legacy	Test copy: Rufus as found (Oct 18)
+tools/fixtures/test_copies/rufus_2026-10-18_certified.json	ok	legacy	Test copy: Rufus repro (before its certificate)
+tools/fixtures/test_copies/spitfire_wip_2026-10.json	ok	legacy	Test copy: Spitfire WIP card
+tools/fixtures/test_copies/tigermoth_2026-10.json	ok	legacy	Test copy: Tiger Moth, earlier card
+tools/fixtures/test_copies/superpetrel_V4_1.json	ok	legacy	Test copy: Super Petrel V4.1, the test set
+tools/fixtures/test_copies/ruckus_struts_2026-11-10.json	ok	legacy	Test copy: Ruckus, round struts and jury
+tools/fixtures/test_copies/garage_lag_cub_wip.json	ok	legacy	Test copy: Cub, garage-lag save
+builds/candidates/ls4_2026-11.json	ok	reproduction	LS4-alike
+tools/fixtures/test_copies/cessna172_stol_kit.json	ok	legacy	Test copy: light metal Cessna with the STOL kit
+tools/fixtures/test_copies/cessna172r_stol_kit.json	ok	legacy	Test copy: Cessna 172 with the STOL kit
+tools/fixtures/test_copies/lazair_user_2026-11-24.json	ok	legacy	Test copy: the user's Lazair (Nov 24)
+tools/fixtures/test_copies/minimax_derived_2026-11-24.json	ok	legacy	Test copy: the user's Minimax (Nov 24)
+builds/player/beaver_2026-12-04.json	ok	original	Beaver
+builds/player/christen_eagle_2026-12-04.json	ok	original	Christen Eagle
+builds/player/lazair_2026-12-04.json	ok	original	Lazair
+builds/player/minimax_2026-12-04.json	ok	original	Mini-Max
+builds/player/spitfire_wip_2026-12-04.json	ok	wip	Spitfire (WIP)
+builds/player/chinook_stol_2026-12-04.json	ok	original	Chinook STOL
+builds/player/garage_touring_prototype_2026-12-04.json	ok	original	Garage Touring Prototype
+builds/player/pa28_cherokee_2026-12-04.json	ok	original	PA-28 Cherokee
+builds/player/pipistrel_starter_2026-12-04.json	ok	original	Pipistrel Starter
+builds/player/risen_2026-12-04.json	ok	wip	Risen
+builds/chinook_2026-09-21_corrected.json	ok	legacy	Test copy: Chinook reference
+builds/cessna_stol_2026-12-07.json	ok	story	Cessna STOL
+builds/boatlab/aftBlade.json	ok	boatlab	Boat lab: Aft blade pusher
+builds/boatlab/seawind.json	ok	boatlab	Boat lab: Fin tractor on tip floats
+builds/boatlab/pylonTractor.json	ok	boatlab	Boat lab: Pylon tractor
+builds/boatlab/be103.json	ok	boatlab	Boat lab: Twin on the hull
+builds/boatlab/tandem.json	ok	boatlab	Boat lab: Tandem pylon push-pull
+builds/boatlab/rodBoat.json	ok	boatlab	Boat lab: Rod boat
+builds/boatlab/twoStep.json	ok	boatlab	Boat lab: Two-step hull
+builds/boatlab/fourBare.json	ok	boatlab	Boat lab: Four bare engines
+builds/boatlab/pushAft.json	ok	boatlab	Boat lab: Twin-boom pusher
