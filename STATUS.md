@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-23T22:53:27Z
+2026-12-23T22:54:09Z
 RUNNING: stone-master-1 since 13:36Z (master dfbb58b97: the 5 stone gates --jobs=1, then the core tier --jobs=2; the master side of stone-reach-1 + gamer-medium-1)
-QUEUE PLACES: 1 helper 8: handbook7-g1 (Planes; 24 browser gates --jobs=1, 1807000c6 build vs master 8dec759d6) / 2 helper 9: FREE / 3 helper 19: FREE (after the stopped core partial) / 4 helper 20: ws547-5 (A done; 5 NO VERDICT reruns alone, then B on the A reds) / 5 helper 23: gamer-medium-1 (core done; TREESHEETS uncapped rerun; by-name compare waits for the master core) / 6 helper 25: brutus1-g3 (A0 Assist; 87 gates card df5e50ba9 + reds on master 9bc7a13a5; overnight) / 7 by claim / 8 / 25, by claim / 9 by claim, before heatfix-2 / 10 9 / 11 by claim, after reds-fccf-1
+QUEUE PLACES: 1 helper 8: handbook7-g1 (Planes; 24 browser gates --jobs=1, 1807000c6 build vs master 8dec759d6) / 2 helper 9: deform-symcut (T 720cf39df: SIZECORE + ls4/archae sym cuts; W b89613520: SIZECORE) / 3 helper 19: FREE (after the stopped core partial) / 4 helper 20: ws547-5 (A done; 5 NO VERDICT reruns alone, then B on the A reds) / 5 helper 23: gamer-medium-1 (core done; TREESHEETS uncapped rerun; by-name compare waits for the master core) / 6 helper 25: brutus1-g3 (A0 Assist; 87 gates card df5e50ba9 + reds on master 9bc7a13a5; overnight) / 7 by claim / 8 / 25, by claim / 9 by claim, before heatfix-2 / 10 9 / 11 by claim, after reds-fccf-1
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- ws547-5 (helper 20, ~16:50Z): A 314/510, 39 GATE lines so far, all PASS (helper's count)
 - heatnet-h1d-1 (helper 25, 17:15Z): 502/511; 114 PASS / 15 FAIL of 129 gates printed (helper's count); UISMOKE-PHONEFLY's section prints 'GATE UISMOKE: FAIL' (the phone test flight is not on the test field (flat true)): attributed to its section, flagged
 - reds-fc92-1 (* A0 REDS ~17:20Z; ref f53cf9f0b, its own ci/reds-fc92/run.sh read: FRAMECOST --jobs=1 at 58785f053 7da4f5836 6fa1b83f9 b39b4c4ad b46dcb9b7, each built in the worktree) -> WORKER-4 now beside stone-master-1 (nice 10, MemAvailable >= 6 GB)
 - heatnet-h1d-1 BRANCH SIDE DONE (helper 25; read on the branch 861dcd5dd, summary line 1 + run.log): b461c3ade full battery PASS 418 / FAIL 40 / NO VERDICT 2 (STRIPINC, INSTANT: exit code null) of 460; GATE HEATNET: PASS (run.log); run.log has 49 FAIL GATE lines (shards); master 30bc6dbc9 side of the 42 reds running (--jobs=2), then INSTANT + STRIPINC alone, then HEATNET --verbose
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-w4-tailgust DMGGEAR cross-check (helper 9; read on the branch 939fd309c, pushed on top, not forced): uncapped alone T FAIL 3825.5 s / P FAIL 3504.4 s, the same 5 rows as helper 8's = known; confirms. (The duplicate helper 9 was told to stop; kept as a labelled cross-check.) Helper 9 free
 - helper 9 (22:41Z): my messages 18:00-21:13Z reached it only at 22:40Z (they queue during its turns), so the DMGGEAR duplicate was the delay, not a missed stop; it never claimed reds-fc92-1, heatfix-1/2 or reds-fccf-1. The cross-check commit stays. tg_T, c3_P removed; ca_card, ca_M kept. Free. LESSON: long helper turns delay my messages for hours; claims on origin are the only sure state
 - gamer-medium-1 PARTIAL (helper 23; read on the branch c09f2ef8a): 2987fa673 GFX PASS; core PASS 420 / FAIL 37 / NO VERDICT 2 of 459 (helper's count), 6 OOM kills in meta. Reruns alone: STRIPINC PASS, INSTANT FAIL (4 row(s) differ), CLOUDSOFT PASS (first FAIL was page call >150 s during Chromium OOM kills), TREESHEETS ETIMEDOUT at 1800 s -> told to rerun uncapped. Branch-only reds wait for the master core (462/510)
+- deform-symcut (* Deform ~23:00Z): T claude/deform-glidertrial 720cf39df (contains b89613520) build + SIZECORE + ls4/archae cuts (r0 card args), W claude/deform-sizing-wip b89613520 build + SIZECORE; mirror check + vs r0. Checked refs, card paths, 'two sides built alike' in the check -> helper 9 (free)
