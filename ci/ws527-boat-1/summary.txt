@@ -1,0 +1,23 @@
+PARTIAL ws527-boat-1: 4 boatlab runs done, 3 running
+
+SHA f6ae0aa62ad31602f9f6a5c7843327f743840d06 (claude/scratch-ws527)
+
+== 117 ==
+rc=1
+  (no END line) last line: Node.js v22.24.0
+
+== 117nocap ==
+rc=1
+  (no END line) last line: Node.js v22.24.0
+
+== 122 ==
+rc=1
+  (no END line) last line: Node.js v22.24.0
+
+== 122nocap ==
+rc=1
+  (no END line) last line: Node.js v22.24.0
+
+== 25: not run yet
+== 25nocap: not run yet
+== 6: not run yet
