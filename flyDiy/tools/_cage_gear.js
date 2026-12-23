@@ -4417,7 +4417,7 @@ PAGE.post = ctx => {
         const bx = new THREE.BoxGeometry(w.max[0] - w.min[0], w.max[1] - w.min[1], w.max[2] - w.min[2]);
         const ls = new THREE.LineSegments(new THREE.EdgesGeometry(bx), lm);
         ls.position.set((w.min[0] + w.max[0]) / 2, (w.min[1] + w.max[1]) / 2, (w.min[2] + w.max[2]) / 2);
-        ls.renderOrder = 999; wg.add(ls); bx.dispose();
+        ls.renderOrder = 999; ls.userData.noPick = true; wg.add(ls); bx.dispose();   // WS-556: a design aid drawn over everything, never a click target
       }
       group.add(wg);
     }
