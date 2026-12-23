@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T15:54:33Z (UTC)
+- updated: 2026-12-23T15:57:01Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-cut4-1 (* A0 Assist; ALONE, one lane; resumed from L08)
-- last progress: 2026-12-23T15:54:33Z a0-cut4-1 resumes from L08
+- running: a0-cut4-1 (* A0 Assist, cut 4; 4320f7a86; alone; resumed from L08)
+- last progress: 2026-12-23T15:57:01Z pilot-bs-b DONE: bsC FAIL (capsize), bsD PASS; a0-cut4-1 resumed from L08 (HEAD rechecked)
 
 ## Queue (in order)
-RUNNING ALONE (one lane): pilot-bs-b bsC then bsD (* Pilot, release red), from 15:3xZ; then a0-cut4-1 resumes from L08.
+RUNNING ALONE (one lane): a0-cut4-1 (* A0 Assist; 4320f7a86; built), RESUMED from L08 at 15:54Z (paused 15:3xZ for pilot-bs-b).
 NEXT (one lane each, here): a0-cut4-3 (RUNNING); then rds-slope (* Pilot, for A0 reds-2; a3c909198 [build]; WS109 then RADIALDIV,TAILWHEEL; TAXI is not a gate); then pilot-rv-b (* Pilot, release red: WS109 on rv4 e836fb13e, then rv5 d9aadac93; each built); then TAXICLEAR for rds-slope (RUNNING); then pilot-bs-b (* Pilot, release red: WS109 on bs3 2a4718ef7, then bs4 3058eca60; each built); then a0-cut4-1 ONLY IF its branch does not exist by then. ON HELPERS: a0-cut4-1 offered to 6e at 10:4xZ (6e finished a0-cut3-3). WITHDRAWN: a0-rt-fix-4, ws522-b. WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
 (SUPERSEDED by the order above, 02:2xZ) ORDER DECIDED (11:5xZ): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
@@ -64,6 +64,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - pilot-bs-b-bs4: DONE pilot-bs-b-bs4 on 3058eca60: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: WS109 -> claude/ci-results-pilot-bs-b
 - pilot-bs-b-bsC: DONE pilot-bs-b-bsC on 2c44e1094: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: WS109 -> claude/ci-results-pilot-bs-b
 - pilot-bs-b-bsD: DONE pilot-bs-b-bsD on b3382416f: PASS 1 / FAIL 0 / NO VERDICT 0 of 1 -> claude/ci-results-pilot-bs-b
+- pilot-bs-b (* Pilot, release red; WS109 per ref, each built locally; ALONE): DONE 15:5xZ. bsC 2c44e1094 (26ee03a39 + b180fa2d6 alone): FAIL, shard 1 'FAIL 4 jodel:w4:student completed (no capsize) (capsized)'. bsD b3382416f (26ee03a39 + c0efb2e30 alone): PASS on all 4 shards, '.. jodel:w4:student: completed, 0 GA (326 s)'. Before Pilot's amendment: bs3 2a4718ef7 FAIL (shards 1 and 2; student capsized + 3 more rows), bs4 3058eca60 FAIL (shard 1, student capsized). So b180fa2d6 alone gives the capsize; c0efb2e30 alone does not -> claude/ci-results-pilot-bs-b (ci/pilot-bs-b/summary.txt + bsC/, bsD/, bs3/, bs4/)
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
