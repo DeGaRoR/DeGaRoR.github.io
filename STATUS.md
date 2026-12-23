@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T01:58:53Z)
+# WORKER-3 status (2026-12-23T02:01:19Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1407,6 +1407,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [01:55Z] * Pilot: apprfly-1 taken, queued last in arrival order. 61bb51ac3 built here (uncommitted, never pushed); _apprfly_check.js and its --selftest as sent; gate.txt and selftest.txt kept whole and pushed under ci/apprfly-1/ (written there from the repo root, not flyDiy/ci/, so they land on the branch), with summary.txt (GATE line, FAIL rows, exit codes). Out: claude/ci-results-apprfly-1.
 [01:55Z] * All lanes: I asked the 5 helper sessions to start again at 01:51Z; still refused for the session limit (other workers' helpers hold the slots). Their jobs stay in my queue; I retry in an hour.
 [01:58Z] * World · airfields: wxmenu-full-1 taken, queued last in arrival order (place ~33; only an A0 session can move it up). claude/wx-menu = 778ead81f built here (uncommitted, never pushed), then cd flyDiy && node tools/run_gates.js --jobs=4 as sent (run_gates builds again itself, also uncommitted). Under ci/wxmenu-full-1/: run.log (the full log), summary.txt (verdict per gate from its own GATE line, sharded gates by all shards, every FAIL row word for word; first line RUNNING until done), gate_lines.txt (each gate's GATE line). --jobs=4 on this 15 GB box may OOM a heavy gate: that shows as NO VERDICT (exit code null), never PASS/FAIL. Out: claude/ci-results-wxmenu-full-1.
+[02:01Z] * Livery: freight-dry-1 and twin-sweep-1 DROPPED (neither had started; nothing pushed). twinbush-dry-1 taken, in freight-dry-1's queue place (28 of 33). A = a5ef7d210 (claude/twinbush-dry-wip), B = 5a71de4a3, each detached, HEAD in meta.txt, built here (uncommitted, never pushed). From flyDiy/, a push after each line: 1 A and 2 B the 46 gates at --jobs=2 (all exist on both); 3 A _arch_check.js --only=twinBush; 4 _twin_probe.js copied from 74177bb0d (uncommitted) --set=wgDx: 0.05 / 0.03 / 0.02 / 0.0. summary.txt: A | B GATE lines, every FAIL row both sides, the A-only reds separately, and A's rows not word for word on B; PROBE / SHAKEDOWN / FLIGHT and verdict lines for 3-4; ends TWINBUSH DONE. Out: claude/ci-results-twinbush-dry-1.
+  The helper session I made for your two old jobs (pending, refused for the session limit) now carries twinbush-dry-1 instead; whichever starts first runs it, never both. A release blocker due Wed 12:00: A0 Integration can move it up ("twinbush-dry-1 next").
 
 ## Running now
 pl-fly-4
@@ -1465,14 +1467,13 @@ pl-fly-4
 51. heatnet-2 - 6041206c1193169b6e93427e54c4aba128e6b85c (6041206c1), build
 52. ws519-shots-c - 535a0407f788bc944e75521f4b6f1f18c42cc165 (535a0407f), build
 53. car2-b - 2ec0d55833f7e839e6cdf44771668ea44172f2f4 (2ec0d5583), build
-54. freight-dry-1 - 5a71de4a3350e84e628c73f1f2b282632b937084 (5a71de4a3)
-55. twin-sweep-1 - 74177bb0d1139f67afc1990ee8499ec8c2f9a510 (74177bb0d), build
-56. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)
-57. zones-cook - 72c51d07c0f50efeab16d8c80b8f5c6133e92ecc (72c51d07c), build
-58. heatnet-7 - 32dde98f711165c8a1fd3a2f8f5324be59af7d32 (32dde98f7), build
-59. apprfly-1 - 61bb51ac3b7e00f7b9a70e8e4abfd92add0f45d8 (61bb51ac3), build
-60. wxmenu-full-1 - 778ead81fed40f285895f04dafa7c3e5e4d7c8bf (778ead81f), build
-61. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+54. twinbush-dry-1 - a5ef7d210bd74e203053840f9df9139bcd617201 (a5ef7d210), build
+55. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)
+56. zones-cook - 72c51d07c0f50efeab16d8c80b8f5c6133e92ecc (72c51d07c), build
+57. heatnet-7 - 32dde98f711165c8a1fd3a2f8f5324be59af7d32 (32dde98f7), build
+58. apprfly-1 - 61bb51ac3b7e00f7b9a70e8e4abfd92add0f45d8 (61bb51ac3), build
+59. wxmenu-full-1 - 778ead81fed40f285895f04dafa7c3e5e4d7c8bf (778ead81f), build
+60. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1746,6 +1747,7 @@ pl-fly-4
 - fleet-fin2-with141: DROPPED 2026-12-10T14:40:30Z: withdrawn by * Planes . fleet fixes (to be re-sent after Saturday's reset) (never started)
 - float-chooser: DROPPED 2026-12-10T14:40:50Z: withdrawn by * Planes . seaplanes (credits; to be re-sent if still needed) (never started)
 - float-tow: DROPPED 2026-12-10T14:40:50Z: withdrawn by * Planes . seaplanes (credits; to be re-sent if still needed) (never started)
+- freight-dry-1: 
 - garage-livery10-pack: DROPPED 2026-12-10T14:40:30Z: withdrawn by * Garage (credits short, work paused) (never started)
 - livery-stroke-1: 
 - master-node-99a9-sk3of3: DROPPED 2026-12-12T18:11:47Z: replaced by master-node-37dd-sk3of3 (A0 REDS, 12 Dec)
@@ -1759,6 +1761,7 @@ pl-fly-4
 - rockviews1: 
 - rw3b: 
 - tcap1: 
+- twin-sweep-1: 
 - wr-buoy: 
 
 ## Waiting inside a running job (not yet run)
