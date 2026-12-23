@@ -5574,3 +5574,6 @@ total           1078.5 s
 
 BATTERY: PASS
 ## LINE EXIT CODE 0 at 2026-12-23T01:48:35Z
+=================== line-21.log
+$ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+# UTC start 2026-12-23T01:48:37Z

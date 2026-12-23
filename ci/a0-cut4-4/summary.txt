@@ -177,7 +177,7 @@ PAVEXACT PASS  [GATE PAVEXACT: PASS]
 ## line 20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
 HOUSEWORKER PASS  [GATE HOUSEWORKER: PASS]
 ## line 21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
-   (not run yet)
+DMGCRASHUI (running / not printed yet)
 ## line 22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
    (not run yet)
 ## line 23: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
