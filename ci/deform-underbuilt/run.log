@@ -16,3 +16,21 @@ done builds/candidates/tigermoth_2026-10.json nb 685 cert 31747 ms under 9 (t 2 
 ### node --max-old-space-size=3000 under.js $PWD builds/candidates/camel_2026-10.json builds/candidates__camel_2026-10.json   (03:56:31)
 done builds/candidates/camel_2026-10.json nb 659 cert 31508 ms under 73 (t 18 c 63) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
 # exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/dc3_2026-10.json builds/candidates__dc3_2026-10.json   (03:57:05)
+done builds/candidates/dc3_2026-10.json nb 621 cert 40937 ms under 97 (t 49 c 84) tailJ 24 excl {"gear":15,"engine":2,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/pa18_floats_2026-10-23.json builds/pa18_floats_2026-10-23.json   (03:57:46)
+done builds/pa18_floats_2026-10-23.json nb 486 cert 20375 ms under 81 (t 19 c 74) tailJ 24 excl {"gear":106,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/superpetrel_V4_2.json builds/candidates__superpetrel_V4_2.json   (03:58:07)
+done builds/candidates/superpetrel_V4_2.json nb 845 cert 59435 ms under 26 (t 4 c 25) tailJ 20 excl {"gear":151,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/ruckus_std_2026-11-09.json builds/candidates__ruckus_std_2026-11-09.json   (03:59:06)
+done builds/candidates/ruckus_std_2026-11-09.json nb 383 cert 22517 ms under 10 (t 3 c 7) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/ruckus_2026-11-09.json builds/candidates__ruckus_2026-11-09.json   (03:59:29)
+done builds/candidates/ruckus_2026-11-09.json nb 383 cert 16861 ms under 35 (t 17 c 29) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/carbon_cub_ss.json builds/candidates__carbon_cub_ss.json   (03:59:46)
+done builds/candidates/carbon_cub_ss.json nb 395 cert 31682 ms under 10 (t 1 c 9) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
