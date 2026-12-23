@@ -3663,7 +3663,18 @@ const ARCHETYPES = [
                                                   // climb back to the slope, and the card went
                                                   // around twice for terrain and gave up. Wings
                                                   // 8 cm forward: margin 11.8 %, lands at -25 m.
-                                                  wgDx: 0.08 }),
+                                                  // ENGROWS-1 (WS-425, 23 Dec): the engines weigh DRY now
+                                                  // (the starter and the alternator are the electrical
+                                                  // ledger's) and the user keeps that in the release; the
+                                                  // two IO-360s at the front spar took the CG aft and the
+                                                  // shakedown's static margin fell to 1.9 % MAC: the card
+                                                  // bounced 1 m off its touchdown, went around at 16.6 m/s
+                                                  // and rolled over in GOAROUND (GATE ARCHETYPES capsized).
+                                                  // The wing 4 cm further forward gives the margin back
+                                                  // (2.7 %): it lands and stops at 314 s. At 0.06 it still
+                                                  // capsizes; at 0.04 the elevator already holds the flap
+                                                  // back to 0.75 on final (its verdict, not a failure).
+                                                  wgDx: 0.04 }),
             spec: { finish: { decals: { m1On: 1, m1Pat: 0, m1A: 0xc96f2a,
                                         m1B: 0x1b3a5c, m1D: 0xc96f2a } } } } },
   // TWIN BOOMS (2026-09-04, spec §3): the 337's shape (its rear pusher since

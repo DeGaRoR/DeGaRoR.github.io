@@ -380,10 +380,12 @@ check(/LIGHT_RIG\.groundBounce\(\)/.test(world) &&
 // switch turned on by any line but its own, or a failed hangar answered with
 // anything but the empty room and its console line.
 {
+  // (A0 22 Dec) the default may follow LITE_GARAGE: WS-451 d31527da1, the user on the HD 620 laptop: "the Phone preset's garage
+  // on a PC is the studio". Still ONE switch and its two writes, counted below.
   const studioWrites = (app.match(/\bstudioOn\s*=(?!=)/g) || []).length;
   const studioBuilds = (app.match(/\bSTUDIO\.build\(/g) || []).length;
   check(/const STUDIO_PHONE = [^\n]*PROFILE\.is\('room', 'studio'\)/.test(app) &&
-        /let studioOn = STUDIO_PHONE \|\| prefGet\('flydiy\.garageStudio', '0'\) === '1'/.test(app) &&
+        /let studioOn = STUDIO_PHONE \|\| prefGet\('flydiy\.garageStudio', (?:'0'|LITE_GARAGE \? '1' : '0')\) === '1'/.test(app) &&
         studioWrites === 2 && /function setStudio\(on\) \{[^}]*studioOn = on;/.test(app),
         'the studio is back — a second light rig with no switches, entered by ' +
         'accident when the hangar fails to build (its switch is no longer the ' +

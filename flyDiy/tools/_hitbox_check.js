@@ -14,7 +14,7 @@
 //   1 THE PIECES (pure): a hull is its faces; a point inside goes out through the nearest face; a face shared with the
 //     next piece is no way out; a piece on the ground never pushes a node down; the yaw carries the push to the world
 //   2 EVERY ARCHETYPE (pure): its spec stands a shape (the frame's own map, no capture), the wing's reach IS the
-//     span (half-span to 2 mm), in milliseconds
+//     span (half-span to 2 mm); its time printed
 //   3 THE CAPTURES (the page in node: tools/_page_node.js, the garage boot, PARKED.capture - ~1.5 min, ~3 GB): for
 //     the Jolene keys (arch:cub FIRST, arch:c172, arch:jodel), the shape exactly as render_premises registers it:
 //       a  the WING: every vertex of the wing buckets (surface class 1) inside the shape to 5 mm; the ailerons' and
@@ -167,7 +167,8 @@ console.log('2. every archetype from its spec');
   }
   check(nA >= 20, nA + ' archetypes stand an analytic shape');
   check(worst <= 0.002, 'the wing\'s reach is the spec\'s half-span on every one (to 2 mm: a bowed tip\'s last loft row stands at sin(0.965 x 90 deg) of its radius, as drawn)', 'worst ' + (worst * 1000).toFixed(1) + ' mm, ' + wk);
-  check(tMax < 400, 'each in a fraction of a second', 'slowest ' + tMax.toFixed(0) + ' ms (first calls pay the JIT)');
+  // (the user, 20 Dec 2026, "ok with your suggestions", via A0: a row that only measures time prints it and fails nothing. THIS row was passing that day: it stops counting by the same rule, A0 tells the user)
+  console.log('  time each in a fraction of a second  (slowest ' + tMax.toFixed(0) + ' ms, first calls pay the JIT; 400 ms was the limit)');
 }
 if (PURE) { console.log((n - bad) + '/' + n + ' checks (--pure)'); console.log('GATE HITBOX: ' + (bad ? 'FAIL' : 'PASS')); process.exit(bad ? 1 : 0); }
 
@@ -262,7 +263,8 @@ if (PURE) { console.log((n - bad) + '/' + n + ' checks (--pure)'); console.log('
       check(r.w <= BOUND[nm], key + ' c: ' + nm + ' within ' + cm(BOUND[nm]) + ' of the shape', r.n + ' vertices, worst ' + cm(r.w) + (r.at ? ' at ' + r.at.map(f3).join(',') : '')); }
     // e  the cost
     const bytes = S.pieces.reduce((s, pc) => s + pc.planes.length * 8 + 48, 0), gBytes = G.nx * G.nz * 13;
-    check(tNew < tOld, key + ' e: the spec shape costs less than the raster it replaces', tNew.toFixed(0) + ' ms against ' + tOld.toFixed(0) + ' ms (walk + 0.5 m raster, ' + (idx.length / 3) + ' tris); ' + (bytes / 1024).toFixed(1) + ' KB against ' + (gBytes / 1024).toFixed(1) + ' KB');
+    // (the user, 20 Dec 2026, "ok with your suggestions", via A0: a row that only measures time prints it and fails nothing - it turned with the machine)
+    console.log('  time ' + key + ' e: the spec shape against the raster it replaces  (' + tNew.toFixed(0) + ' ms against ' + tOld.toFixed(0) + ' ms (walk + 0.5 m raster, ' + (idx.length / 3) + ' tris); ' + (bytes / 1024).toFixed(1) + ' KB against ' + (gBytes / 1024).toFixed(1) + ' KB)');
     PARKS.push({ key, S, G, wp });
   }
   // d  THE TAXI PAST: the stock build and the Cub, settled on the flat, rolled rigid past the parked Cub
