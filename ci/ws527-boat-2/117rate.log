@@ -1,0 +1,14 @@
+HEAD {"build":"be103.json","nocap":false,"porp":"rate","mass":1024.4,"staticThrustN":4276,"groundCap":{"ratio":0,"cap":1,"hT":null,"hCg":null,"d":null},"substeps":142,"nodes":142,"refs":{"mains":2,"tw":-1}}
+PHASE {"t":0,"wall":23,"ph":"ROLL","V":0,"vy":-0.16,"pitch":-1.5,"up":1,"agl":-0.06,"thr":0,"cap":1,"de":0.003,"wet":[0,0,0],"bad":false}
+AT {"t":0,"wall":23,"ph":"ROLL","V":0,"vy":-0.16,"pitch":-1.5,"up":1,"agl":-0.06,"thr":0,"cap":1,"de":0.003,"wet":[0,0,0],"bad":false}
+AT {"t":5,"wall":28,"ph":"ROLL","V":3.45,"vy":0.01,"pitch":-8.1,"up":0.993,"agl":-0.39,"thr":0.98,"cap":0.98,"de":0.187,"wet":[3.88,4.94,4.93],"bad":false}
+AT {"t":10,"wall":32.7,"ph":"ROLL","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":1,"de":0.177,"wet":[3.87,4.71,4.71],"bad":false}
+AT {"t":15,"wall":37.6,"ph":"ROLL","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":1,"de":0.226,"wet":[3.88,4.73,4.72],"bad":false}
+AT {"t":20,"wall":42.5,"ph":"ROLL","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":1,"de":0.226,"wet":[3.88,4.73,4.72],"bad":false}
+AT {"t":25,"wall":47.4,"ph":"ROLL","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":1,"de":0.226,"wet":[3.87,4.73,4.72],"bad":false}
+AT {"t":30,"wall":52.4,"ph":"ROLL","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":1,"de":0.226,"wet":[3.87,4.74,4.72],"bad":false}
+AT {"t":35,"wall":57.1,"ph":"ROLL","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":1,"de":0.226,"wet":[3.87,4.74,4.72],"bad":false}
+PHASE {"t":40,"wall":61.4,"ph":"ABORT","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":1,"de":0.226,"wet":[3.87,4.74,4.72],"bad":false}
+END {"t":40,"wall":61.4,"ph":"ABORT","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":1,"de":0.226,"wet":[3.87,4.74,4.72],"bad":false}
+VERDICTS ["40 rejected-takeoff: stuck on the hump at V=3.4 (0.00 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats)"] end=ABORT
+rc=0

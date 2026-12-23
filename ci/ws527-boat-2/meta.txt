@@ -1,0 +1,1 @@
+HEAD 88127c6f8af3d806b2b5214b7e7965ed9d02fc3a, checked (claude/scratch-ws527-2 = 88127c6f8af3d806b2b5214b7e7965ed9d02fc3a); no build (master's committed flight_core.js)

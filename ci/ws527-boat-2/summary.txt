@@ -1,0 +1,60 @@
+DONE ws527-boat-2
+
+SHA 88127c6f8af3d806b2b5214b7e7965ed9d02fc3a (claude/scratch-ws527-2), no build
+
+== 117off ==
+HEAD {"build":"be103.json","nocap":false,"porp":"off","mass":1024.4,"staticThrustN":4276,"groundCap":{"ratio":0,"cap":1,"hT":null,"hCg":null,"d":null},"substeps":142,"nodes":142,"refs":{"mains":2,"tw":-1}}
+END {"t":40,"wall":62.1,"ph":"ABORT","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":1,"de":0.225,"wet":[3.87,4.74,4.72],"bad":false}
+VERDICTS ["40 rejected-takeoff: stuck on the hump at V=3.4 (0.00 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats)"] end=ABORT
+rc=0
+
+== 117rate ==
+HEAD {"build":"be103.json","nocap":false,"porp":"rate","mass":1024.4,"staticThrustN":4276,"groundCap":{"ratio":0,"cap":1,"hT":null,"hCg":null,"d":null},"substeps":142,"nodes":142,"refs":{"mains":2,"tw":-1}}
+END {"t":40,"wall":61.4,"ph":"ABORT","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":1,"de":0.226,"wet":[3.87,4.74,4.72],"bad":false}
+VERDICTS ["40 rejected-takeoff: stuck on the hump at V=3.4 (0.00 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats)"] end=ABORT
+rc=0
+
+== 122off ==
+HEAD {"build":"pushAft.json","nocap":false,"porp":"off","mass":773,"staticThrustN":1466,"groundCap":{"ratio":0,"cap":1,"hT":null,"hCg":null,"d":null},"substeps":124,"nodes":161,"refs":{"mains":2,"tw":-1}}
+END {"t":41.9,"wall":68.7,"ph":"ABORT","V":0.03,"vy":-0.07,"pitch":25.2,"up":-0.91,"agl":-1.34,"thr":1,"cap":1,"de":0.438,"wet":[3.96,1.01,1.01],"bad":false}
+VERDICTS ["2 capsized: on its back in ROLL at 1.1 m/s (bank 171 deg)","42 rejected-takeoff: stuck on the hump at V=0.1 (0.01 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats)"] end=ABORT
+rc=0
+
+== 25rate ==
+HEAD {"build":"pa18_floats_2026-10-23.json","nocap":false,"porp":"rate","mass":753.3,"staticThrustN":2122,"groundCap":{"ratio":0,"cap":1,"hT":null,"hCg":null,"d":null},"substeps":92,"nodes":122,"refs":{"mains":2,"tw":-1}}
+END {"t":33.9,"wall":28.7,"ph":"CLIMB","V":27.15,"vy":0.46,"pitch":0.8,"up":0.997,"agl":22.28,"thr":1,"cap":1,"de":-0.027,"wet":[0,0],"bad":false}
+VERDICTS [] end=CLIMB
+rc=0
+
+== 6rate ==
+HEAD {"build":"Twin_busher_floats_4b.json","nocap":false,"porp":"rate","mass":820.5,"staticThrustN":2561,"groundCap":{"ratio":0,"cap":1,"hT":null,"hCg":null,"d":null},"substeps":161,"nodes":158,"refs":{"mains":2,"tw":-1}}
+END {"t":33.3,"wall":37.1,"ph":"CLIMB","V":33.09,"vy":-0.67,"pitch":2.8,"up":0.994,"agl":26.78,"thr":1,"cap":1,"de":0.063,"wet":[0,0],"bad":false}
+VERDICTS [] end=CLIMB
+rc=0
+
+== 6off ==
+HEAD {"build":"Twin_busher_floats_4b.json","nocap":false,"porp":"off","mass":820.5,"staticThrustN":2561,"groundCap":{"ratio":0,"cap":1,"hT":null,"hCg":null,"d":null},"substeps":161,"nodes":158,"refs":{"mains":2,"tw":-1}}
+END {"t":33.3,"wall":37.9,"ph":"CLIMB","V":33.09,"vy":-0.67,"pitch":2.8,"up":0.994,"agl":26.78,"thr":1,"cap":1,"de":0.063,"wet":[0,0],"bad":false}
+VERDICTS [] end=CLIMB
+rc=0
+
+== AT lines, 117off ==
+AT {"t":0,"wall":22.6,"ph":"ROLL","V":0,"vy":-0.16,"pitch":-1.5,"up":1,"agl":-0.06,"thr":0,"cap":1,"de":0.003,"wet":[0,0,0],"bad":false}
+AT {"t":5,"wall":27.9,"ph":"ROLL","V":3.45,"vy":0,"pitch":-9.4,"up":0.991,"agl":-0.38,"thr":1,"cap":0.61,"de":0.187,"wet":[3.86,4.36,4.35],"bad":false}
+AT {"t":10,"wall":32.8,"ph":"ROLL","V":3.43,"vy":0,"pitch":-8.6,"up":0.992,"agl":-0.39,"thr":1,"cap":0.67,"de":0.179,"wet":[3.87,4.67,4.67],"bad":false}
+AT {"t":15,"wall":37.8,"ph":"ROLL","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":0.68,"de":0.225,"wet":[3.88,4.74,4.72],"bad":false}
+AT {"t":20,"wall":42.6,"ph":"ROLL","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":0.68,"de":0.226,"wet":[3.88,4.73,4.72],"bad":false}
+AT {"t":25,"wall":47.5,"ph":"ROLL","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":0.68,"de":0.226,"wet":[3.87,4.73,4.72],"bad":false}
+AT {"t":30,"wall":52.5,"ph":"ROLL","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":0.68,"de":0.226,"wet":[3.87,4.74,4.72],"bad":false}
+AT {"t":35,"wall":57.3,"ph":"ROLL","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":0.68,"de":0.225,"wet":[3.87,4.74,4.73],"bad":false}
+
+== AT lines, 117rate ==
+AT {"t":0,"wall":23,"ph":"ROLL","V":0,"vy":-0.16,"pitch":-1.5,"up":1,"agl":-0.06,"thr":0,"cap":1,"de":0.003,"wet":[0,0,0],"bad":false}
+AT {"t":5,"wall":28,"ph":"ROLL","V":3.45,"vy":0.01,"pitch":-8.1,"up":0.993,"agl":-0.39,"thr":0.98,"cap":0.98,"de":0.187,"wet":[3.88,4.94,4.93],"bad":false}
+AT {"t":10,"wall":32.7,"ph":"ROLL","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":1,"de":0.177,"wet":[3.87,4.71,4.71],"bad":false}
+AT {"t":15,"wall":37.6,"ph":"ROLL","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":1,"de":0.226,"wet":[3.88,4.73,4.72],"bad":false}
+AT {"t":20,"wall":42.5,"ph":"ROLL","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":1,"de":0.226,"wet":[3.88,4.73,4.72],"bad":false}
+AT {"t":25,"wall":47.4,"ph":"ROLL","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":1,"de":0.226,"wet":[3.87,4.73,4.72],"bad":false}
+AT {"t":30,"wall":52.4,"ph":"ROLL","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":1,"de":0.226,"wet":[3.87,4.74,4.72],"bad":false}
+AT {"t":35,"wall":57.1,"ph":"ROLL","V":3.43,"vy":0,"pitch":-8.5,"up":0.993,"agl":-0.39,"thr":1,"cap":1,"de":0.226,"wet":[3.87,4.74,4.72],"bad":false}
+
