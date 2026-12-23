@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 13:06Z
+# WORKER-2 status, 2026-12-23 13:15Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -822,6 +822,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - wxmenu-tgt-m DONE (HELPER-A): claude/ci-results-wxmenu-tgt-m 478065d2a. Master 30bc6dbc9: PASS 23 / FAIL 3 / NO VERDICT 1 (WXMENU missing on master). The weather-menu card d08f48b61 brings NO NEW reds: TAKEOFF, UNIFY x4 (same 5 rows; the card's TAIL C172 text adds 'FAULTS off-strip'), LINEUP (6, same figures) fail on both; UISMOKE-PHONEFLY NO VERDICT on both (the same throw); the other 23 PASS on both; WXMENU PASS on the card.
 - ws565-g1 STARTED on HELPER-A (p 94de2e1c1, line 1 of 2)
 - ws550-3 (* Planes fleet fixes, moved off W9's helper; WS-550 'on the phone, all my fiches are greyed out'): branch 8973bf8e4 built in the tree only (BUILT expected to fail as 'working tree'), 17 gates in 3 lines (--jobs=1) + fleet --selftest, phone/desktop fiche stills; master 8dec759d6 for branch reds + before stills. STARTED 13:06 here: branch in the main lane, master stills in the side lane. Out claude/ci-results-ws550-3
+- reds-instcf-1 (* A0 REDS: INSTANT metal wgSpan on COWL-FRAME, both CAGE_JOIN exports dumped and diffed; 4 GB node, alone on the box) QUEUED here: starts in the side worktree as soon as ws550-3's branch gates (stage b1, running) end; ws550-3's L3 + stills wait until it's done. Out claude/ci-results-reds-instcf-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -830,6 +831,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| ws550-3/m1 | 13:10 | end |  |
 | zones-cook2-m/widened-a2 | 12:41 | end |  |
 | zones-cook2-m/widened | 12:30 | end |  |
 | zones-cook2-m | 12:19 | end | DONE zones-cook2-m (* World): master 30bc6dbc9c454b9a806e1f44de43fb22984d394e, PREMCOOK + PREMISES (the master side of zones-cook2); ref 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master), HEAD checked; build: exit 0, wall 3 s (not committed); gates: exit 0, wall 620 s (124 = cut at 6000 s); end 2026-12-23T12:19:09Z; GATE lines:; GATE PREMISES: PASS; GATE PREMCOOK: PASS; FAIL rows (word for word):; 'worst 47.0 mm at (49.3, -10603.4)' on master: YES, the same words; premises dress site errors (27 lines): |
