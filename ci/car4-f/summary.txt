@@ -1,42 +1,42 @@
-FAIL car4-f  PASS 27 / FAIL 7 / NO VERDICT 0 (ENV 0)
-car4-f (WORKER-2, from * Garage, asked by A0 Integration): B = garage-car-4 (B.2), M = origin/master; from flyDiy: node tools/build.js, then run_gates --no-build --verbose --jobs=2 (B.log, M.log); each side capped 110 min
-verdicts from each gate's own GATE lines only; a gate with no GATE line ran once more alone --jobs=1 (<side>_rerun_<GATE>.log); an unknown id or a GPU refusal = ENV
+FAIL car4-f  PASS 0 / FAIL 0 / NO VERDICT 32 (ENV 2)
+car4-f (WORKER-2, from * Garage, B.2 approved by A0): B = garage-car-4 (B.2), M = origin/master; from flyDiy: node tools/build.js, then run_gates --no-build --verbose --jobs=2 (B.log, M.log); each side capped 110 min
+verdicts from each gate's own GATE lines only; a gate with no GATE line ran once more alone --jobs=1 (<side>_rerun_<GATE>.log); an unknown id or a GPU refusal = ENV (a gate whose every FAIL row is page_rig's "not on a real GPU" counts ENV; its GATE line is kept word for word)
 
 Every GATE line:
-B DRIVE-TRIP    PASS       GATE DRIVE-TRIP: PASS
-B BENCH         FAIL       GATE BENCH: FAIL
-B BENCHREPORT   PASS       GATE BENCHREPORT: PASS
-B BENCHTIME     FAIL       GATE BENCHTIME: FAIL
-B AIDS          PASS       GATE AIDS: PASS
-B ACCEPT        PASS       GATE ACCEPT: PASS
-B DESIGNCHECK   FAIL       GATE DESIGNCHECK: FAIL
-B PLANEFICHE    PASS       GATE PLANEFICHE: PASS
-B PHONEBENCH    PASS       GATE PHONEBENCH: PASS
-B PHONETAP      FAIL       GATE PHONETAP: FAIL (2)
-B UISMOKE       PASS       GATE UISMOKE: PASS
-B CARDS         PASS       GATE CARDS: PASS
-B SHEETWORKER   PASS       GATE SHEETWORKER: PASS
-B STOL          PASS       GATE STOL: PASS
-B POD           PASS       GATE POD: PASS
-B VEHICLE       PASS       GATE VEHICLE: PASS
-B INPUT         PASS       GATE INPUT: PASS
-M DRIVE-TRIP    PASS       GATE DRIVE-TRIP: PASS
-M BENCH         PASS       GATE BENCH: PASS
-M BENCHREPORT   PASS       GATE BENCHREPORT: PASS
-M BENCHTIME     FAIL       GATE BENCHTIME: FAIL
-M AIDS          PASS       GATE AIDS: PASS
-M ACCEPT        PASS       GATE ACCEPT: PASS
-M DESIGNCHECK   FAIL       GATE DESIGNCHECK: FAIL
-M PLANEFICHE    PASS       GATE PLANEFICHE: PASS
-M PHONEBENCH    PASS       GATE PHONEBENCH: PASS
-M PHONETAP      FAIL       GATE PHONETAP: FAIL (2)
-M UISMOKE       PASS       GATE UISMOKE: PASS
-M CARDS         PASS       GATE CARDS: PASS
-M SHEETWORKER   PASS       GATE SHEETWORKER: PASS
-M STOL          PASS       GATE STOL: PASS
-M POD           PASS       GATE POD: PASS
-M VEHICLE       PASS       GATE VEHICLE: PASS
-M INPUT         PASS       GATE INPUT: PASS
+B DRIVE-TRIP    NO VERDICT GATE DRIVE-TRIP: PASS
+B BENCH         NO VERDICT GATE BENCH: FAIL
+B BENCHREPORT   NO VERDICT GATE BENCHREPORT: PASS
+B BENCHTIME     NO VERDICT GATE BENCHTIME: FAIL
+B AIDS          NO VERDICT GATE AIDS: PASS
+B ACCEPT        NO VERDICT GATE ACCEPT: PASS
+B DESIGNCHECK   NO VERDICT GATE DESIGNCHECK: FAIL
+B PLANEFICHE    NO VERDICT GATE PLANEFICHE: PASS
+B PHONEBENCH    NO VERDICT GATE PHONEBENCH: PASS
+B PHONETAP      ENV        GATE PHONETAP: FAIL (2)
+B UISMOKE       NO VERDICT GATE UISMOKE: PASS
+B CARDS         NO VERDICT GATE CARDS: PASS
+B SHEETWORKER   NO VERDICT GATE SHEETWORKER: PASS
+B STOL          NO VERDICT GATE STOL: PASS
+B POD           NO VERDICT GATE POD: PASS
+B VEHICLE       NO VERDICT GATE VEHICLE: PASS
+B INPUT         NO VERDICT GATE INPUT: PASS
+M DRIVE-TRIP    NO VERDICT GATE DRIVE-TRIP: PASS
+M BENCH         NO VERDICT GATE BENCH: PASS
+M BENCHREPORT   NO VERDICT GATE BENCHREPORT: PASS
+M BENCHTIME     NO VERDICT GATE BENCHTIME: FAIL
+M AIDS          NO VERDICT GATE AIDS: PASS
+M ACCEPT        NO VERDICT GATE ACCEPT: PASS
+M DESIGNCHECK   NO VERDICT GATE DESIGNCHECK: FAIL
+M PLANEFICHE    NO VERDICT GATE PLANEFICHE: PASS
+M PHONEBENCH    NO VERDICT GATE PHONEBENCH: PASS
+M PHONETAP      ENV        GATE PHONETAP: FAIL (2)
+M UISMOKE       NO VERDICT GATE UISMOKE: PASS
+M CARDS         NO VERDICT GATE CARDS: PASS
+M SHEETWORKER   NO VERDICT GATE SHEETWORKER: PASS
+M STOL          NO VERDICT GATE STOL: PASS
+M POD           NO VERDICT GATE POD: PASS
+M VEHICLE       NO VERDICT GATE VEHICLE: PASS
+M INPUT         NO VERDICT GATE INPUT: PASS
 
 ===== side B: 4491e7d3558205f146b5265b805783d7c60b6d8c (claude/garage-car-4)
   BENCH FAIL rows, word for word:
@@ -45,6 +45,9 @@ M INPUT         PASS       GATE INPUT: PASS
         FAIL   cessna172r_2026-11-08: the wing loading, computed, in 8426 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
   DESIGNCHECK FAIL rows, word for word:
         FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  PHONETAP FAIL rows, word for word:
+      [1.3s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+      [1.9s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
   CAR-CARD row in full (DRIVE-TRIP):
       ok   CAR-CARD the roadster: 544.8 kg on the road (empty 389, chassis 120), left out wings 69.6 / bracing 26.8 / tail 22.9 kg; the drive sheet as before (the old loop): yes; the plaque the car's own (its weight, its drive, no wing / speeds / circuit verdict): yes; the bench runs no flight test on a car: yes; no core file reads the car rule (every aeroplane as built): yes
   INPUT FAILED CHECKS block: none in B.log
@@ -54,5 +57,8 @@ M INPUT         PASS       GATE INPUT: PASS
         FAIL   cessna172r_2026-11-08: the wing loading, computed, in 8838 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
   DESIGNCHECK FAIL rows, word for word:
         FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  PHONETAP FAIL rows, word for word:
+      [0.7s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+      [1.2s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
   CAR-CARD row: (no such row in M.log)
   INPUT FAILED CHECKS block: none in M.log
