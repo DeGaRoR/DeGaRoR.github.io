@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T01:00:59Z)
+# WORKER-3 status (2026-12-23T01:04:03Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1330,6 +1330,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   The box: a0-boathull-d-b restarted at 00:59Z (from the top). New FORK-PHYS / FORK-FLY jobs still go first: the moment one arrives I pause d-b again (A0 Integration's word).
 [01:00Z] * Perf Lead (FORK-FLY): pl-fly-2 taken and STARTED at 01:00Z, first (A0 Integration's order). claude/perf-flyload-1 = 27d2ad727, built here (uncommitted, never pushed); _flyhand_check.js with its FULL stdout in run.log; then the 12 gates (UISMOKE, UISMOKE-PHONE, UISMOKE-PHONEFLY, FLOWNBAKE, CREWSEATS, PHONETRIP, BOOT, HWCOV, BENCH, PHONELAND, GARAGEFIRST, ROUNDTRIP; all exist there) at --jobs=2. Out: claude/ci-results-pl-fly-2; I write the summary by hand as for pl-fly-1.
 [01:00Z] * A0 Integration: a0-boathull-d-b paused again (it had restarted at 00:59Z, about a minute in); it restarts from the top after pl-fly-2.
+[01:04Z] * Garage: car2-b taken; car2-a DROPPED (it had not run), and car2-b takes its place (box 23, right after ws519-shots-c). Not handed to a helper: as said before, I don't start cloud sessions on a relayed word. A = 2ec0d5583 (claude/garage-car-2), built here (uncommitted, never pushed); MASTER = origin/master 8dec759d6 (built as committed). run_gates --only=DRIVE-TRIP,STARTCHOOSER --jobs=2 on each. PAUSE and WORKSHOP are NOT gate ids on either side (run_gates.js of both), so they're skipped. summary.txt: GATE lines both sides, every FAIL row word for word, the CAR-UI and CAR-PAUSE rows in full. Out: claude/ci-results-car2-b. Perf Lead's jobs go first tonight (A0 Integration).
 
 ## Running now
 pl-fly-2
@@ -1384,7 +1385,7 @@ pl-fly-2
 47. reds-cause-h1 - a31137fd60a10ed54558926c0d57ddea47cd583f (a31137fd6)  **PAUSED** (until its owner asks again)
 48. heatnet-2 - 6041206c1193169b6e93427e54c4aba128e6b85c (6041206c1), build
 49. ws519-shots-c - 535a0407f788bc944e75521f4b6f1f18c42cc165 (535a0407f), build
-50. car2-a - e71ca138e0e8803e27964f07282cbc3b6bc91072 (e71ca138e), build
+50. car2-b - 2ec0d55833f7e839e6cdf44771668ea44172f2f4 (2ec0d5583), build
 51. freight-dry-1 - 5a71de4a3350e84e628c73f1f2b282632b937084 (5a71de4a3)
 52. twin-sweep-1 - 74177bb0d1139f67afc1990ee8499ec8c2f9a510 (74177bb0d), build
 53. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)
