@@ -1,20 +1,33 @@
-PARTIAL - sgrdy-1. p (df891633): 8 not run / not finished; m (master 30bc6dbc): 8 not run / not finished (rows = gate or shard)
+PARTIAL - sgrdy-1. p (df891633): 6 not run / not finished, 1 -, 3 PASS, 1 FAIL; m (master 30bc6dbc): 8 not run / not finished, 3 - (rows = gate or shard)
 
 gate            | p                             | m
 --------------------------------------------------------------------------------
 GLIDE           | not run / not finished        | not run / not finished
 UNIFY           | not run / not finished        | not run / not finished
 TOW             | not run / not finished        | not run / not finished
-PILOT           | not run / not finished        | not run / not finished
+PILOT           | -                             | not run / not finished
+PILOT 0/3       | PASS                          | -
+PILOT 1/3       | PASS                          | -
+PILOT 2/3       | PASS                          | -
 PILOTMATRIX     | not run / not finished        | not run / not finished
 WS109           | not run / not finished        | not run / not finished
-TAKEOFF         | not run / not finished        | not run / not finished
+TAKEOFF         | FAIL                          | not run / not finished
 APSMOOTH        | not run / not finished        | not run / not finished
 
 == FAIL rows by name (numbers stripped)
+[TAKEOFF]
+  only on p:
+      FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+  only on m:
+    (none)
+  on both:
+    (none)
 
 == GATE lines, p
-
+GATE PILOT: PASS
+GATE PILOT: PASS
+GATE PILOT: PASS
+GATE TAKEOFF: FAIL
 
 == GATE lines, m
 
