@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 11:03Z
+# WORKER-2 status, 2026-12-23 11:08Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -798,6 +798,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws553-a7: A0 Assist dropped it (replaced, the code moved) after it had already finished and been pushed (6915214ef); the result stays on its branch, nothing more to do. ws553-a5's branch L3, L5 and master L2-L5 (minus OPENORDER) still wanted: HELPER-D on it, one line at a time
 - A0 Integration's defaults for cloud workers noted (results to claude/ci-results-<id>; a red matching master = known; OOM/timeout = split and retry once, else 'no verdict'; finish superseded jobs unless dropped). WORKER-2 already works that way. Procedural questions here are settled by the defaults: the local queue stays as background tasks under the 2 h cap (no detaching); PILOTPAGE stays NO VERDICT (no software-GL retry unless its owner asks). Archiving a helper session stays with the user
 - reds-r47-b share b4 (master 30bc6dbc9): UNIFY FAIL x4 (every shard), ROUTE FAIL/FAIL/PASS, LINEUP FAIL (6), MISSIONFEAS FAIL (2); 26 min, 7 shards, no cut; pushed a80263ba7. Last share b5 (PILOTMATRIX, RADIALDIV, TAKEOFF, TOW) started 11:03
+- a0-reds2-2 DONE (HELPER-A): claude/ci-results-a0-reds2-2b 7837a7e90. Card 1c9c5bc43 lines 3+4: PASS 5 / FAIL 4 / NO VERDICT 0; card reds on master 30bc6dbc9 (13 GATE lines, no alone reruns). MISSIONFEAS same rows both (stand 914.1 vs 913.4 m). UNIFY card FAIL/PASS/PASS/PASS vs master FAIL x4 (card better; its one row 'TAIL C172 HOME>tw_ski FAULTS off-strip'). ALTIPORT pre-existing on both. WS109 the ONLY new red on the card: 'jodel:w4:student completed (no capsize)' capsized.
+- wxmenu-tgt-c STARTED on HELPER-A at ~11:08 (card d08f48b61, L1 of 4); then wxmenu-tgt-m; then ws565-g1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
