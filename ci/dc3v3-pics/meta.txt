@@ -8,3 +8,4 @@ S2-head: 2026-12-23T21:10:49Z -> 2026-12-23T21:10:50Z exit 0: test "$(git rev-pa
 HEAD a7ba2a271394e188b4ae023239ec5098ffba8245, checked
 S3-build: 2026-12-23T21:10:50Z -> 2026-12-23T21:10:52Z exit 0: node flyDiy/tools/build.js
 G1: 2026-12-23T21:11:00Z -> 2026-12-23T21:11:28Z exit 1: node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=PLANELISTS,MEDIA,PLANEFICHE
+end 2026-12-23T21:11:32Z
