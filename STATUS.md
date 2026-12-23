@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T15:54:27Z (UTC)
+- updated: 2026-12-23T15:54:33Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none
-- last progress: 2026-12-23T15:54:27Z pilot-bs-b-bsD finished
+- running: a0-cut4-1 (* A0 Assist; ALONE, one lane; resumed from L08)
+- last progress: 2026-12-23T15:54:33Z a0-cut4-1 resumes from L08
 
 ## Queue (in order)
 RUNNING ALONE (one lane): pilot-bs-b bsC then bsD (* Pilot, release red), from 15:3xZ; then a0-cut4-1 resumes from L08.
