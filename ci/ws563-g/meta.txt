@@ -3,3 +3,7 @@ ref 696ed426c45c174e6029bb3ffd97c82f25cd550d (claude/garage-ws563-probe (not to 
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-23T21:56:17Z
 NOTE: No gates. Branch: for f:floats a:stearman a:da62 a:chinook, node tools/_ws563_alone_probe.js --why <id> >> why_branch.txt. Master: 30bc6dbc9c454b9a806e1f44de43fb22984d394e in its own checkout /workspace/wt-ws563-g-master with its own build; the probe from 696ed426c copied to /tmp/claude-0/s/332331117311/scratchpad/ws563_probe_g.js (the scratch folder instead of /tmp/ws563_probe.js), run from master's flyDiy for f:floats and a:stearman >> why_master.txt. Each command's exit code is echoed into the G logs.
+S1-fetch: 2026-12-23T21:56:22Z -> 2026-12-23T21:56:35Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 696ed426c45c174e6029bb3ffd97c82f25cd550d && (git worktree remove --force /workspace/wt-ws563-g 2>/dev/null; git worktree add -q --detach /workspace/wt-ws563-g 696ed426c45c174e6029bb3ffd97c82f25cd550d)
+S2-head: 2026-12-23T21:56:35Z -> 2026-12-23T21:56:35Z exit 0: test "$(git rev-parse HEAD)" = "696ed426c45c174e6029bb3ffd97c82f25cd550d" && echo "HEAD 696ed426c45c174e6029bb3ffd97c82f25cd550d, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 696ed426c45c174e6029bb3ffd97c82f25cd550d, checked
+S3-build: 2026-12-23T21:56:35Z -> 2026-12-23T21:56:38Z exit 0: node flyDiy/tools/build.js
