@@ -371,9 +371,11 @@ function makeSimView(def, opts) {
     axes() {
       const t1 = avgP(def.refs.noseFrame, [0, 0, 0]), t2 = avgP(def.refs.tailMid, [0, 0, 0]);
       // WS-068: a rod boom's frame turns with its box, as the solver's (30_solver genAttFrame); absent: the line below
-      const xAft = ATT ? genAttXAft(ATT, p, [0, 0, 0]) : norm3([t2[0] - t1[0], t2[1] - t1[1], t2[2] - t1[2]]);
+      const AB = ATT ? new Array(9) : null;
+      const xAft = ATT ? genAttXAft(ATT, p, [0, 0, 0], AB) : norm3([t2[0] - t1[0], t2[1] - t1[1], t2[2] - t1[2]]);
       avgP(def.refs.upLo, t1); avgP(def.refs.upHi, t2);
-      const yUp = norm3([t2[0] - t1[0], t2[1] - t1[1], t2[2] - t1[2]]);
+      // (WS-557: a hung pod's up off its wing root box, as the solver's)
+      const yUp = ATT && ATT.u && typeof genAttUpB === 'function' ? genAttUpB(ATT, AB, [0, 0, 0]) : norm3([t2[0] - t1[0], t2[1] - t1[1], t2[2] - t1[2]]);
       const zRt = norm3([yUp[1] * xAft[2] - yUp[2] * xAft[1], yUp[2] * xAft[0] - yUp[0] * xAft[2], yUp[0] * xAft[1] - yUp[1] * xAft[0]]);
       return [xAft, yUp, zRt];
     },

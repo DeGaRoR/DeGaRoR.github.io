@@ -4739,6 +4739,24 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // on the elevator and the glider went to 75 deg. A hung pod keeps noseFrame -> tailMid, every bit as before WS-068
     ...(S.fuse && S.fuse.boom === 'rod' && !S.fuse.hang ? (() => { const iB = ST.findIndex(q => Math.abs(q.x - boxRear) < 1e-6);
       return iB > 0 ? { attAft: [F[iB].BL, F[iB].BR, F[iB].TL, F[iB].TR] } : {}; })() : {}),
+    // WS-557 (Game's gliders-watch1..4, 23 Dec: the Archaeopteryx's stab fittings rang at 9 Hz, +-1 kN, with the motor
+    // running only, growing with the thrust, the controls frozen or not): A HUNG POD'S FRAME OFF ITS WING ROOT BOX. Its axes
+    // ran from the pod (swung under the mast) to the tail post (wagging at the end of the rod), and the thrust is laid along
+    // xAft: the tail's own rocking turned the 400 N with it - a follower force that pumped the mode - and the AP's ailerons
+    // chattered on the same axes (WS-068's signature). The airframe of such an aeroplane is its wing: the root bay's spar
+    // nodes (both spars, their caps, the hub the rod and the mast end in) carry the whole basis - nose: the front spar's
+    // roots, aft: the rear spar's, the second line across the root bay (bay 0's left -> right) - with every axis's rest
+    // direction kept (30_solver genAttFrame's coefficients, the up too), so every reading at rest is the old one. The pod's
+    // own pitch never becomes the hands' (WS-134's trap). Only on a hung pod; every other build adds no key
+    ...(S.fuse && S.fuse.hang && wf.L && wf.R && wf.L.F && wf.R.F ? (() => {
+      const at = (sd, j) => [wf[sd].F[j], wf[sd].R[j], wf[sd].FB ? wf[sd].FB[j] : null, wf[sd].RB ? wf[sd].RB[j] : null].filter(q => q != null);
+      const nose = [...new Set([wf.L.F[0], wf.R.F[0], wf.L.FB ? wf.L.FB[0] : null, wf.R.FB ? wf.R.FB[0] : null].filter(q => q != null))];
+      const aft = [...new Set([wf.L.R[0], wf.R.R[0], wf.L.RB ? wf.L.RB[0] : null, wf.R.RB ? wf.R.RB[0] : null].filter(q => q != null))];
+      const lo = at('L', 0), hi = at('R', 0);
+      const c = ids => { let x = 0, y = 0, z = 0; for (const i of ids) { x += P[i][0]; y += P[i][1]; z += P[i][2]; } return [x / ids.length, y / ids.length, z / ids.length]; };
+      const d = (a, b) => { const A = c(a), B_ = c(b); return Math.hypot(A[0] - B_[0], A[1] - B_[1], A[2] - B_[2]); };
+      return nose.length && aft.length && lo.length && hi.length && d(nose, aft) > 0.15 && d(lo, hi) > 0.15
+        ? { attNose: nose, attAft: aft, attLo: lo, attHi: hi } : {}; })() : {}),
     fusDrag: [F[iCabR].BL, F[iCabR].BR, F[iCabR].TL, F[iCabR].TR],
     fusDragAft: [F[F.length-2].BL, F[F.length-2].BR, F[F.length-2].TL, F[F.length-2].TR],
     ...(strutDragRefs.length ? { strutDrag: strutDragRefs } : {}),   // STRUT-OPTIONS (the key only then)
