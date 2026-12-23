@@ -1,0 +1,5 @@
+branch 2987fa6735dbefe8bdba081e3822988c48e34177, master 30bc6dbc9c454b9a806e1f44de43fb22984d394e (built 10:40Z, uncommitted), merge-check 8323005087ff28b9ebe8de872e2ce89ed6cd38f3
+UTC: branch 14:05:18-14:33:42, merge-check GFX 14:07-14:07:49, master 14:33:42-15:03:02
+nproc 4, node v22.24.0
+commands (from flyDiy/): node tools/build.js; node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ROCKMAP,COVERBOOT,HWCOV,PACE,FMIST,GARAGEFIRST,FRAMECOST,TERRAINMATCH,GFX   (CLOUD, SPLAT left out: browser)
+merge-check: node tools/build.js; node --max-old-space-size=4096 tools/run_gates.js --no-build --only=GFX --verbose

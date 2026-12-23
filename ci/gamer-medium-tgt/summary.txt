@@ -1,5 +1,16 @@
-PARTIAL gamer-medium-tgt: branch done; master 30bc6dbc9 running (started 14:33:42Z).
-branch 2987fa6735dbefe8bdba081e3822988c48e34177 (claude/ready/gamer-medium-1), built here, uncommitted. Branch result: 7 PASS (PACE, FMIST, HWCOV, GFX, GARAGEFIRST, COVERBOOT, ROCKMAP), 2 FAIL (FRAMECOST 15, TERRAINMATCH), 2 SKIPPED-BROWSER (CLOUD, SPLAT: their files load a browser rig; this worker is node only).
-FRAMECOST FAIL (15): the same count as on master 8dec759d6 and 30bc6dbc9 earlier today; the row-by-row comparison follows from master.txt.
-TERRAINMATCH FAIL: rows in branch.txt (gamer AND potato, w16/w17/w18 strip p95, the w17 overrun, the HOME stand/taxi totals vs d1a754b94). The potato rows are identical to the gamer rows, which hints it is not the preset; master.txt will say.
-merged_gfx.txt: origin/claude/merge-check-gamer-medium-1 8323005087 (gamer-medium-1 on hotfix 3 153f9bd52), built, GFX alone: GATE GFX: PASS.
+DONE gamer-medium-tgt: NO branch-only red. The branch and master 30bc6dbc9 give the same verdicts gate by gate: 7 PASS, FRAMECOST FAIL (15), TERRAINMATCH FAIL; CLOUD and SPLAT SKIPPED-BROWSER. merge-check 8323005087 (gamer-medium-1 on hotfix 3 153f9bd52), GFX alone: PASS.
+branch 2987fa6735dbefe8bdba081e3822988c48e34177 (claude/ready/gamer-medium-1) and master 30bc6dbc9c454b9a806e1f44de43fb22984d394e, both built here, uncommitted.
+gate          branch          master          rows
+ROCKMAP       PASS            PASS
+COVERBOOT     PASS            PASS
+HWCOV         PASS            PASS
+PACE          PASS            PASS
+FMIST         PASS            PASS
+GARAGEFIRST   PASS            PASS
+GFX           PASS            PASS
+FRAMECOST     FAIL (15)       FAIL (15)       the same 15 rows (cub/cessna boot/garage firstFrame, landing and restore). Two values differ by 4: cub landing/gl.calls 61478 -> 68401 (branch) vs -> 68405 (master); cessna 69641 -> 77137 vs -> 77141.
+TERRAINMATCH  FAIL            FAIL            the same 15 rows, word for word (gamer AND potato w16/w17/w18 strip p95, the w17 overrun, "every over-run ... 50.6 m and more inside the patch", the HOME stand/taxi totals vs d1a754b94)
+CLOUD         SKIPPED-BROWSER SKIPPED-BROWSER its file loads a browser rig (cloud_shot.js); this worker is node only
+SPLAT         SKIPPED-BROWSER SKIPPED-BROWSER its file loads a browser rig
+totals: branch 7 PASS / 2 FAIL / 0 NO VERDICT / 2 SKIPPED; master the same.
+Files: branch.txt, master.txt (full run_gates --verbose output), merged_gfx.txt, run.log (the lane).

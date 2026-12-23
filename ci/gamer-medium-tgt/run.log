@@ -1,0 +1,23 @@
+### branch start 2026-12-23T14:05:18Z load 2.65 2.96 2.71: cd /workspace/wt/gamer/flyDiy && echo '+ node tools/build.js' && node tools/build.js && echo '+ node tools/run_gates.js --no-build --jobs=2 --verbose --only=ROCKMAP,COVERBOOT,HWCOV,PACE,FMIST,GARAGEFIRST,FRAMECOST,TERRAINMATCH,GFX   (CLOUD, SPLAT: SKIPPED-BROWSER)' && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ROCKMAP,COVERBOOT,HWCOV,PACE,FMIST,GARAGEFIRST,FRAMECOST,TERRAINMATCH,GFX
+### branch exit 1 2026-12-23T14:33:42Z
+GATE PACE: PASS
+GATE FMIST: PASS
+GATE HWCOV: PASS
+GATE GFX: PASS
+GATE FRAMECOST: FAIL (15)
+GATE GARAGEFIRST: PASS
+GATE TERRAINMATCH: FAIL
+GATE COVERBOOT: PASS
+GATE ROCKMAP: PASS
+### master start 2026-12-23T14:33:42Z load 2.53 2.61 2.22: cd /workspace/wt/pace2/flyDiy && echo '+ (built 10:40Z, uncommitted) node tools/run_gates.js --no-build --jobs=2 --verbose --only=ROCKMAP,COVERBOOT,HWCOV,PACE,FMIST,GARAGEFIRST,FRAMECOST,TERRAINMATCH,GFX   (CLOUD, SPLAT: SKIPPED-BROWSER)' && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ROCKMAP,COVERBOOT,HWCOV,PACE,FMIST,GARAGEFIRST,FRAMECOST,TERRAINMATCH,GFX
+### master exit 1 2026-12-23T15:03:02Z
+GATE PACE: PASS
+GATE FMIST: PASS
+GATE HWCOV: PASS
+GATE GFX: PASS
+GATE FRAMECOST: FAIL (15)
+GATE GARAGEFIRST: PASS
+GATE TERRAINMATCH: FAIL
+GATE COVERBOOT: PASS
+GATE ROCKMAP: PASS
+LANE-GAMER DONE 15:03:02
