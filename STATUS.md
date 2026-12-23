@@ -1,19 +1,19 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T08:10:54Z (UTC)
+- updated: 2026-12-23T08:26:40Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: a0-reds2-1 (A0 Assist, LANDING: the reds release) HERE - card lines, then master 30bc6dbc9 for its reds; helpers: heatnet-10 sent to 7f, gliders-ab1 sent to 7b
-- last progress: 08:10Z a0-reds2-1: 6/7 lines; 0/1 jobs done · running BOOTLIFT 390 s · helper: heatnet-10 on 7f 3da256302
-- queue: planes-wfafloor-a1, planes-wfafloor-m1 (after a0-reds2-1, at the requester's word)
+- running job: a0-reds2-1 (A0 Assist, LANDING) HERE: INSTANT rerun alone on the card; helpers: heatnet-10 on 7f, gliders-ab1 sent to 7b
+- last progress: 08:26Z card lines done: 15 PASS / 1 FAIL (DESIGNCHECK, same row on master 30bc6dbc9) / 1 NO VERDICT (INSTANT OOM, rerun alone now) / 1 SKIPPED-BROWSER (GARAGEBUGS)
+- queue: planes-wfafloor-a1, planes-wfafloor-m1 (after a0-reds2-1)
 
 ## With helpers / alongside
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
 - ws522-a (* Garage): CANCELLED 19:56Z by the requester (moved to WORKER-4 as ws522-ab); WORKER-7b told to drop it (it never got a container, so it never started)
 - NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
 - a0-reds2-1 (A0 Assist, LANDING, card 1c9c5bc43 + master 30bc6dbc9 for its reds): HERE since 06:05Z; out claude/ci-results-a0-reds2-1
-- heatnet-10 (* Engines · heat, claude/engines-heat-wip b14221be0, build, full core battery in lines, line 1 STOL,HEATNET,COOL,JOIN,BENCH,AUDIO; reds on master 30bc6dbc9): sent to WORKER-7f 06:29Z; HERE after a0-reds2-1 if 7f has no container; out claude/ci-results-heatnet-10
+- heatnet-10 (* Engines · heat, claude/engines-heat-wip b14221be0, build, full core battery in lines, line 1 STOL,HEATNET,COOL,JOIN,BENCH,AUDIO; reds on master 30bc6dbc9): STARTED ~07:5xZ on WORKER-7f (sent 06:29Z); out claude/ci-results-heatnet-10
 - gliders-ab1 (* Pilot, 3f0ed32de build, ls4 winch/cartow + archae winch, FLYDIY_JOIN_NOCACHE=1): sent to WORKER-7b 08:03Z; HERE after the queue if 7b has no container; out claude/ci-results-gliders-ab1
 
 ## Finished jobs
