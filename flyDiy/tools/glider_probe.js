@@ -38,6 +38,9 @@ console.log('DEF powerplant ' + (def.params && def.params.powerplant) + ' spec.p
 // (the build's certificate attached as the game does - app.js certKick / bench_worker 'cert': without it every member broke at its
 //  bare material cap, beam 46's compression 0.35 kN against 0.61-0.78 certified - * Deform, 23 Dec; --nocert the old way)
 if (!process.argv.includes('--nocert') && typeof C.genCertAttach === 'function') { const t0c = Date.now(); const CC = C.genCertAttach(def); console.log('CERT ' + (CC ? 'attached, limit ' + (+CC.limit).toFixed(2) + ' g, ult ' + (+CC.ult).toFixed(2) + ' g, ' + (Date.now() - t0c) + ' ms' : 'none')); }
+// (--propfx=torque:0,gyro:0,pfactor:0,swirl:0: the propeller's four moments switched off one by one (30_solver PAR.propFx) - which
+//  of them feeds the Archaeopteryx's 9 Hz tail ringing under power, gliders-watch2)
+if (arg('propfx') && C.PAR) { C.PAR.propFx = Object.assign({}, C.PAR.propFx || {}); for (const kv of arg('propfx').split(',')) { const [k, v] = kv.split(':'); C.PAR.propFx[k] = +v; } console.log('PROPFX ' + JSON.stringify(C.PAR.propFx)); }
 const sim = C.makeSim(def, W); sim.reset(0);
 const sheet = C.machineSheet(def);
 { const PRp = def.params && def.params.prop, Sp = def.spec && def.spec.prop, Tv = v => PRp ? Math.max(0, PRp.Tstatic - PRp.kV2 * v * v) : 0;
