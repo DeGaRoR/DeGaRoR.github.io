@@ -1,3 +1,5 @@
 m1: HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked
 still desktop_before: exit 0, wall 179 s (phone_still.js --desktop --size 1600x900 --out ci/ws550-3/desktop_before --js <the job's probe script>)
 still phone_before: exit 0, wall 64 s (phone_still.js --out ci/ws550-3/phone_before --js <the job's probe script>)
+m2: HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked
+M1 (PLANELISTS,PLANEFICHE,BETA,CANDIDATES): exit 1, wall 585 s (124 = cut at 3000 s)

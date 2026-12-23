@@ -1,17 +1,17 @@
-PARTIAL ws550-3 (* Planes fleet fixes; WS-550): branch claude/planes-ws550-3 8973bf8e4 (built in the tree only, never committed) vs master 8dec759d6 (its committed build), --jobs=1 (master side of the branch reds still to come)
+DONE ws550-3 (* Planes fleet fixes; WS-550): branch claude/planes-ws550-3 8973bf8e4 (built in the tree only, never committed) vs master 8dec759d6 (its committed build), --jobs=1
 PHONETAP left out (needs a real GPU). BUILT not run (not in the list); it would fail as "working tree" here, as expected.
 fleet --selftest: fleet --selftest exit 0
 
 gate             | branch                 | master
-PLANEFICHE       | FAIL                   | (to run)
+PLANEFICHE       | FAIL                   | PASS
 FLEET            | PASS                   | -
 CARDDRAG         | PASS                   | -
 MEDIA            | PASS                   | -
 NAMES            | PASS                   | -
 NEWPLANE         | PASS                   | -
-PLANELISTS       | FAIL                   | (to run)
-CANDIDATES       | FAIL                   | (to run)
-BETA             | FAIL                   | (to run)
+PLANELISTS       | FAIL                   | PASS
+CANDIDATES       | FAIL                   | PASS
+BETA             | FAIL                   | FAIL
 GAMEPREM         | PASS                   | -
 PAGERIG          | PASS                   | -
 PHYSPAGES        | PASS                   | -
@@ -21,6 +21,8 @@ GARAGEBUGS       | PASS                   | -
 GARAGEBUGS-PAGE  | PASS                   | -
 COMMITHYGIENE    | PASS                   | -
 
+So: 3 reds are BRANCH ONLY (PLANEFICHE, PLANELISTS, CANDIDATES); BETA is red on master too, with the same row word for word (known).
+
 RED ROWS, word for word:
   PLANEFICHE (branch):
     FAIL WS-550 its certificate not holding on the stand: nothing drawn, the board says why ("Drawing the fiche of Pipit …")
@@ -29,6 +31,8 @@ RED ROWS, word for word:
   CANDIDATES (branch):
     FAIL fleet: the Fleet's pool tiles open the candidate
   BETA (branch):
+    FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+  BETA (master):
     FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
 
 STILLS (phone_still.js; every js and PHONE_STILL line word for word):
