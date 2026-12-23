@@ -1,2 +1,3 @@
 PARTIAL pl-phys2-6 (FORK-PHYS): profiles only, no gates. ref 09ea2b5b2e55dd87cdc39280e0b65b0f39501396 (claude/perf-phys2-1), built here (step 1: node tools/build.js, uncommitted, never pushed; build build d889244fdc37). Steps 2-4 alone on the box; the full stdout of each is in run.log (the tables are the result).
   step 2: node tools/perf/phys2_prof.js --build builds/candidates/dc3_2026-10.json --stand --secs 200 --warm 3 --nometa --prof 50 --lines 15 --linefns 12 -> exit 0
+  step 3: node tools/perf/phys2_prof.js --build builds/candidates/dc3_2026-10.json --secs 150 --warm 3 --nometa --prof 50 --lines 15 --linefns 12 -> exit 0
