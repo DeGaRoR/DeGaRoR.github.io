@@ -168,3 +168,17 @@ PASS the sourced plate table (COVER_REAL) is exported by _eng_mesh.js
   PASS selftest off axis: lycoming IO-720: 4 the plates (box + plate + screws) under 1500 tris a cylinder
   PASS selftest: a plate off its cylinder's axis is caught by A
 GATE ENGHEADS: PASS
+=== ENGHEADS-PAGE ===
+PASS 8 the engine part claims the heads' section
+  PASS 8 the Finish page's engine block has the heads' own row (engHead), on screen
+  PASS 8 boot 1: the build the page writes back carries the heads' colour
+  PASS 8 boot 2: the build the page writes back carries the heads' colour
+GATE ENGHEADS-PAGE: PASS
+
+──────── summary ────────
+ENGHEADS  PASS    13.4 s
+ENGHEADS-PAGE PASS   648.1 s
+total            661.5 s
+
+BATTERY: PASS
+## line 1 exit 0 (19:58:45Z)
