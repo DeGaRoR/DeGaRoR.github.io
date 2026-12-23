@@ -1,0 +1,5 @@
+RUNNING car4-r
+G1 (not run yet)
+G2 (not run yet)
+(no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^GATE |^M GATE |^master (HEAD|side exit))
+files: master/ (0 files, from /workspace/worker6/car4-r-master)
