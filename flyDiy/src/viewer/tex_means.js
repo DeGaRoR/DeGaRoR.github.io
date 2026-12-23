@@ -66,6 +66,7 @@ const TEX_MEANS = {
   "media/tex/ground/sandC_diff_512.c491fcd1.jpg": [94.19, 83.81, 63.69],
   "media/tex/ground/siteDirt_diff_512.d29ff9e3.jpg": [182.5, 139.31, 99.88],
   "media/tex/ground/snowAir_diff_512.ea591acc.jpg": [134.88, 134.44, 147.44],
+  "media/tex/ground/snowNear_diff_512.9a56f0a2.jpg": [185.0, 182.44, 181.12],
   "media/tex/ground/tracksM_diff_512.dd58bb05.jpg": [80.0, 47.25, 27.56],
   "media/tex/ground/trailR_diff_512.a4d7f5c3.jpg": [146.81, 128.38, 106.56],
   "media/tex/house/bark_diff_256.5ca7f47f.jpg": [139.0, 121.38, 79.12],
