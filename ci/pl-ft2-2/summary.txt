@@ -1,0 +1,4 @@
+DONE pl-ft2-2: 4 PASS / 1 FAIL / 0 NO VERDICT; FLYTANK ABSENT. ENERGY PASS, TANKMOUNT PASS, TANKBAYS PASS, CREWSEATS PASS, COMMITHYGIENE FAIL (1).
+ref 53403ca509aa4aafa1c8f449c0ba54a60cb9ac6f (the base), built here (node tools/build.js), uncommitted.
+FLYTANK ABSENT: the first run exited 2, "run_gates: unknown gate id(s) in --only: FLYTANK" (gates_try1_exit2.log); I re-ran it without FLYTANK (gates.log).
+COMMITHYGIENE FAIL row: FAIL built file(s) in source commit ea6330c02 "reds-3 (built, on hotfix 3): index.html, dev.html, sw.js, version.json": flyDiy/dev.html, flyDiy/index.html, flyDiy/lab/index.html, flyDiy/lab/sw.js, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
