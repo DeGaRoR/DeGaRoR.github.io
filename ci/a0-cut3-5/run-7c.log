@@ -1855,3 +1855,4 @@ exit 1
 Mist scopes: selected veil/cloud/card/off paths, unchanged atlas layout, uniforms and no duplicate density library passed.
 exit 0
 ### B05 2026-12-23T03:24:45Z END rc=0
+### B-DERIVED 2026-12-23T03:24:47Z START: for n in 106 27; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done
