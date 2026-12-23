@@ -1,0 +1,5 @@
+DONE a0-reds2-gb - GARAGEBUGS alone, both sides: 2 PASS / 0 FAIL / 0 NO VERDICT (verdict from the gate's own GATE line)
+card   1c9c5bc4399f985fefa7377e210c09844158b615 (claude/a0-reds-2, built, no build, HEAD checked): GATE GARAGEBUGS: PASS
+master 30bc6dbc9c454b9a806e1f44de43fb22984d394e (built, no build, HEAD checked):                   GATE GARAGEBUGS: PASS
+FAIL rows: none on either side.
+Node mode as run_gates runs it (row argv ['--only=node']; the 'page' block with plane_shot.js not run); a watchdog polled for Chrome every 2 s on both runs: none seen.
