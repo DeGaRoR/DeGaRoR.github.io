@@ -65,10 +65,10 @@ const LIST = `JSON.stringify([...document.querySelectorAll('input[type=range]')]
 }))`;
 // the counters before a drag, and what the drag did (the page's own: CAGE_UI.preview / .release / .budget, the recorder)
 const SNAP = `JSON.stringify((() => { const U = window.CAGE_UI || {}, P = U.preview || {}, L = U.release || {}, B = U.budget || {};
-  return { pv: P.n || 0, df: P.deform || 0, rl: L.n || 0, rw: L.whole || 0, held: B.held || 0, lites: B.lites || 0, ev: window.__sc ? window.__sc.ev.length : 0 }; })())`;
+  return { pv: P.n || 0, df: P.deform || 0, ps: P.pose || 0, rl: L.n || 0, rw: L.whole || 0, held: B.held || 0, lites: B.lites || 0, ev: window.__sc ? window.__sc.ev.length : 0 }; })())`;
 const AFTER = s0 => `JSON.stringify((() => { const U = window.CAGE_UI || {}, P = U.preview || {}, L = U.release || {}, B = U.budget || {}, s0 = ${JSON.stringify(s0)};
   const ev = window.__sc ? window.__sc.ev.slice(s0.ev) : [];
-  return { pv: (P.n || 0) - s0.pv, df: (P.deform || 0) - s0.df, rl: (L.n || 0) - s0.rl, rw: (L.whole || 0) - s0.rw, held: (B.held || 0) - s0.held, lites: (B.lites || 0) - s0.lites,
+  return { pv: (P.n || 0) - s0.pv, df: (P.deform || 0) - s0.df, ps: (P.pose || 0) - (s0.ps || 0), rl: (L.n || 0) - s0.rl, rw: (L.whole || 0) - s0.rw, held: (B.held || 0) - s0.held, lites: (B.lites || 0) - s0.lites,
            relLast: L.last ? { why: L.last.why || null, whole: L.last.whole || null, floor: L.last.floor || null } : null, ev }; })())`;
 
 // one slider's verdict from the recorder's events: the drag's long ticks (how 'drag'), the release's event (its ticks ride it)
@@ -79,8 +79,8 @@ function verdict(s, a, extra) {
   const paths = {}; for (const e of ticksLong) { const p = e.d.path || '?'; paths[p] = (paths[p] || 0) + 1; }
   const short = relE && relE.d.ticks ? relE.d.ticks : 0;
   // the ticks under 50 ms carry no path of their own: they are put on the path the counters say (deform / preview+detail)
-  const nPrev = a.pv - a.df;
-  const cls = a.df > 0 && !ticksLong.some(e => /whole/.test(e.d.path || '')) ? 'a deform'
+  const nPrev = a.pv - a.df - (a.ps || 0);
+  const cls = a.ps > 0 && !ticksLong.some(e => /whole/.test(e.d.path || '')) ? 'a pose' : a.df > 0 && !ticksLong.some(e => /whole/.test(e.d.path || '')) ? 'a deform'
     : ticksLong.some(e => /whole/.test(e.d.path || '')) || (a.pv === 0 && (ticksLong.length + short) > 0) ? 'c whole'
     : nPrev > 0 ? (ticksLong.some(e => e.d.path === 'detail') ? 'b detail' : 'b preview') : (a.held ? 'held' : '-');
   const layers = {};

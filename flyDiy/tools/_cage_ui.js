@@ -1877,7 +1877,31 @@ if (typeof window !== 'undefined' && window.addEventListener) {
 let SHEET_KEY = null, SHEET_VAL = null, SHEET_MEMB;
 // G1442: the sheet the stand's fuselage was last built from (a preview needs it on the stand), the previews counted
 let LAST_SHEET = null;
-const PREVIEW = { n: 0, last: null, deform: 0, deformWhy: '' };
+const PREVIEW = { n: 0, last: null, deform: 0, deformWhy: '', pose: 0 };
+// WS-554 A (the user, 23 Dec: "some sliders do not directly trigger a big recalculation, and those are the best. They
+// simply size the part, everything recompiled afterwards"): A POSE ROW'S DRAG TICK. A cockpit control's place - the stick
+// (and the yoke on it), the throttle, the parking brake, the fuel selector, the trim wheel - is a group whose position IS
+// the row's value (_cage_crew.js ctlShift, the 3-axis offsets). The tick sets that group where the row now says and
+// re-aims the occupants' grips with the build's own solver on the build's own jobs (CAGE_CREW.regrip); nothing is built.
+// The census (tools/perf/slider_census.js, the DC-3 in the Lab on the HP) had these rows rebuilding the crew layer on
+// every tick: 350-680 ms, ~1 fps. The release is the WHOLE build, as after a crew that moved in the drag (POSE_DRAG,
+// releaseWhy's crew rule below): the aeroplane that stands after it is the plain build's
+const POSE_KEY = /^(stick|thr|park|fsel|trim)[XYZ]$/;
+let POSE_DRAG = false, POSE_CACHE = null;
+function poseTick(k) {
+  const CH = window.CAGE_CHAIN, seq = CH && CH.seqNow ? CH.seqNow() : -1;
+  if (!POSE_CACHE || POSE_CACHE.seq !== seq || POSE_CACHE.scene !== scene) {
+    const objs = [];
+    scene.traverse(o => { if (o.userData && o.userData.poseKeys) objs.push(o); });
+    POSE_CACHE = { seq, scene, objs };
+  }
+  const hit = POSE_CACHE.objs.filter(o => o.parent && o.userData.poseKeys.includes(k));
+  if (!hit.length) { PREVIEW.deformWhy = 'no posed control for ' + k; return false; }
+  for (const o of hit) { const q = o.userData.poseKeys; o.position.set(P[q[0]] || 0, P[q[1]] || 0, P[q[2]] || 0); o.updateMatrixWorld(true); }
+  const CR = window.CAGE_CREW;
+  if (CR && CR.regrip) for (const f of CR.regrip) { try { f(); } catch (e) { PREVIEW.deformWhy = 'regrip threw: ' + (e && e.message); } }
+  return true;
+}
 let DEFORMED = false;                   // a deformed tick since the last whole build (its sit is the stand's)
 const PREVIEW_OFF = () => /(^|[?&])garage=old(&|$)/.test((typeof location !== 'undefined' && location.search) || '');
 // ?eye=off: G3713's eye sheet held off on this page (GARAGE-LAG's before, one tree; _cage_cowl reads it too)
@@ -2607,6 +2631,17 @@ function* buildSteps() {
       return;
     }
   }
+  // WS-554 A: a pose row's drag tick poses the control where it stands (poseTick, above)
+  if (previewOk && LAST_SHEET && meshObj && GE.key && POSE_KEY.test(GE.key) && !(window.CAGE_UI && window.CAGE_UI.poseOn === false) &&
+      sheetKeyOf(P, { step, level: L }) === SHEET_KEY && poseTick(GE.key)) {
+    GE.path = 'pose';
+    yield 'post';
+    DRAG_LATE = true;
+    if (DRAG_T) { clearTimeout(DRAG_T); DRAG_T = null; }
+    PREVIEW.n++; PREVIEW.pose++; PREVIEW.last = null; POSE_DRAG = true;
+    previewDraw();
+    return;
+  }
   const tSheet = geNow();
   const built = sheetKept(P, { step, level: L });
   GE.sheet += geNow() - tSheet;
@@ -2654,7 +2689,7 @@ function* buildSteps() {
     // the derived read spares the ticks, not the release - GATE DERIVED found the plan's release on those aeroplanes not
     // the whole build's (the DC-3's nacelle wells cut 6 vertices apart, the Super Petrel's float group out of order)
     const derCrew = !!(rplan && CH.derivedMoved && CH.derivedMoved(P).includes('crew'));
-    const crewMoved = !!(rplan && crewL && (crewL.seq > WHOLE_SEQ || derCrew) && !rplan.why.includes('sheet') && !(Array.isArray(RF) && RF.length));
+    const crewMoved = !!(rplan && crewL && (crewL.seq > WHOLE_SEQ || derCrew || POSE_DRAG) && !rplan.why.includes('sheet') && !(Array.isArray(RF) && RF.length));
     // PERF-SLIDERS (23 Nov 2026): ...OR THE WING THAT MOVED IN THE DRAG CARRIES THE ENGINES. A preview runs the wing at the hand's
     // last value, so the release's plan finds the wing's reads as they stand and runs neither it nor its release edge to the
     // engine layer (CAGE_CHAIN REL_FEEDS wing > eng, cowl): the DC-3's wing span ended with its nacelle engines one build
@@ -2967,6 +3002,7 @@ function* buildSteps() {
   // crew's floor, cut round the other layers' meshes), in this same task
   if (!drainLate()) LATE_SECS = new Set();
   if (CH && CH.seqNow) WHOLE_SEQ = CH.seqNow();
+  POSE_DRAG = false;                     // WS-554 A: a whole build stands
   for (const k in SEC_LIVE)
     if (SEC_LIVE[k] !== SEC_EPOCH) { delete SEC_LIVE[k]; delete SEC_CTX[k]; }
   try { buildMatPanel(); } catch (e) {}
