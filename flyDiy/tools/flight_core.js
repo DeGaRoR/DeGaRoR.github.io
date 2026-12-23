@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 7a959df95befc57a
+// body-sha256: 601c08b4d1deb2a3
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -35954,7 +35954,16 @@ function makePilot(sim, def, world, opts) {
             // drove it on off the strip into the trees and it broke up; master closed the throttle there and stopped)
             const nh = Math.hypot(nose[0], nose[1]) || 1, loop = (nose[0] * flatRoll.ux + nose[1] * flatRoll.uz) / nh < CORE_MATH.cos((A.slopeLoopDeg ?? 20) * Math.PI / 180);
             const back = vAl < -0.2, stuck = flatRoll.capT > 2;
-            if ((back || stuck || loop) && dRem >= 3) {
+            // PILOT-REDS (23 Dec, GATE WS109 jodel:w4:student 'capsized, 0 GA'): ...AND JUDGED ON ITS WHEELS ONLY. The push comes in
+            // at the first wheel down (ALTI-ENERGY), and a touch at 16 m/s into Mountainside's 31 % throws the Jodel off it again
+            // (vs +8 m/s at the touch, 2.9 m over the slope, the pitch to 48-51 deg on the wheels' own kick). In that hop the nose
+            // swings with the bank, and the park read it as a ground loop: the throttle shut 2.7 m up at 9 m/s, the stalled wing
+            // dropped the nose with no wash over the elevator, it met the 17 deg grade nose first (9.5 deg against it) and went over
+            // on its back. Off its wheels the push flies the hop down onto the rising ground (WS-112's own word for a hop off an
+            // altiport); the loop, the roll back and the stall are judged once a wheel is down again. (Bisected: b180fa2d6's
+            // continuous path tangent moved the flight's touch by 0.8 s and exposed it; the control parked in its hop too, banked
+            // 19 deg, and survived by luck - 'parked-loop', 94 m short)
+            if ((back || stuck || loop) && dRem >= 3 && onG >= 1) {
               ap.slopePark = true; ap.report.slopeRoll = { end: loop ? 'parked-loop' : back ? 'parked-back' : 'parked-stuck', short: Math.round(dRem) };
               engage('RWY', 'DE', 'SET', { de: A.taxiDe ?? 0.30, thr: 0 }); c.brake = 1;
               say('slope-parked', (loop ? 'the nose swung off the roll' : back ? 'rolling back down the grade' : 'full power will not climb the grade') + ' - stopped on the brakes ' + Math.round(dRem) + ' m short of the top');
