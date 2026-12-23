@@ -1,5 +1,6 @@
 RUNNING ws563-i: batch 1 of 4 since 2026-12-23T22:28:09Z
-G1 (running)
+G1 exit 0: cd flyDiy && node --max-old-space-size=4096 tools/_ws563_alone_probe.js --bisect a:stearman >> /workspace/worker6/ws563-i-files/bisect.txt; echo "--bisect a:stearman exit 0"
+   --bisect a:stearman exit 0
 G2 (not run yet)
 G3 (not run yet)
 G4 (not run yet)
