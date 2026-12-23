@@ -17,3 +17,4 @@
 ##### gates A (06:58:39)
 ##### gates A exit 1
 ##### gates B (07:16:30)
+##### gates B exit 1

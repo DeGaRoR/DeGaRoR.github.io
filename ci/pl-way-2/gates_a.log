@@ -1,0 +1,687 @@
+[run_gates] 0/13 jobs done · running FLIGHTQ 30 s, ACCEPT 30 s
+[run_gates] 0/13 jobs done · running FLIGHTQ 60 s, ACCEPT 60 s
+[run_gates] 1/13 jobs done · running ACCEPT 90 s, HOTHIGH 2 s
+[run_gates] 1/13 jobs done · running ACCEPT 120 s, HOTHIGH 32 s
+[run_gates] 1/13 jobs done · running ACCEPT 150 s, HOTHIGH 62 s
+[run_gates] 1/13 jobs done · running ACCEPT 180 s, HOTHIGH 92 s
+[run_gates] 1/13 jobs done · running ACCEPT 210 s, HOTHIGH 122 s
+[run_gates] 1/13 jobs done · running ACCEPT 240 s, HOTHIGH 152 s
+[run_gates] 2/13 jobs done · running ACCEPT 270 s, SKIS 17 s
+[run_gates] 2/13 jobs done · running ACCEPT 300 s, SKIS 47 s
+[run_gates] 2/13 jobs done · running ACCEPT 330 s, SKIS 77 s
+[run_gates] 2/13 jobs done · running ACCEPT 360 s, SKIS 107 s
+[run_gates] 2/13 jobs done · running ACCEPT 390 s, SKIS 137 s
+[run_gates] 4/13 jobs done · running SOFTGROUND 27 s, BEAMSIMD 25 s
+[run_gates] 4/13 jobs done · running SOFTGROUND 57 s, BEAMSIMD 55 s
+[run_gates] 5/13 jobs done · running BEAMSIMD 85 s, BENCHTIME 14 s
+[run_gates] 5/13 jobs done · running BEAMSIMD 115 s, BENCHTIME 44 s
+[run_gates] 6/13 jobs done · running BEAMSIMD 145 s, SIMWORKER 27 s
+[run_gates] 6/13 jobs done · running BEAMSIMD 175 s, SIMWORKER 57 s
+=== BEAMSIMD ===
+ok   the WebAssembly module builds here (a null would compare the flat loop with itself)
+  ok   Cub, take-off (404 members): two at a time 450adae9b080e1af, flat 450adae9b080e1af, plain 450adae9b080e1af
+  ok   Cub, crash (404 members): two at a time 2fa3a97062f7970d, flat 2fa3a97062f7970d, plain 2fa3a97062f7970d
+  ok   Cub: the crash broke parts (30)
+  ok   Cessna 172, take-off (495 members): two at a time 2154a147a3d77cd7, flat 2154a147a3d77cd7, plain 2154a147a3d77cd7
+  ok   Cessna 172, crash (495 members): two at a time 50e80fe32d38b9b0, flat 50e80fe32d38b9b0, plain 50e80fe32d38b9b0
+  ok   Cessna 172: the crash broke parts (53)
+GATE BEAMSIMD: PASS
+=== PILOTCANFLY ===
+THE SAME JUDGE (the expert vs makePilot departFrom, 4 builds x 18 strips)
+  72 pairs
+THE GEAR
+THE ROW (CONTRACT_FIELDS vs the aerodrome record)
+  396 answers
+THE TECHNIQUE (every PILOT_PROFILES person + the roster as signed on)
+THE WIND
+THE BOUNDARY
+THE WORDS + PURE
+THE TABLE (what each would refuse, strips under 700 m; - = flies it)
+  pilot / build                   w3  mn_strip  nv_strip    tw_ski        w5        w6        w4        w8        w1  mt_strip       w11       w12       w13       w16       w17       w18       w23       w24
+  expert / cub                     -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  expert / jodel                   -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  expert / c172                    -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  expert / c172w                   -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  student / cub                    -         -technique 220         -         -         -technique 220         -         -technique 220         -         -         -technique 220technique 220technique 220         -         -
+  student / jodel                  -technique 273  land 154         -         -         -technique 273         -         -technique 273technique 273         -         -technique 273technique 273  land 154         -technique 273
+  student / c172                   -technique 378  land 242technique 378technique 378technique 378  land 242         -         -  land 242  land 242technique 378technique 378  land 242  land 242  land 242         -technique 378
+  student / c172w                  -technique 347  land 216technique 347technique 347technique 347technique 347         -         -  land 216technique 347technique 347technique 347  land 216technique 347  land 216         -technique 347
+  roster:brian / cub               -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  roster:brian / jodel             -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  roster:brian / c172              -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  roster:brian / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  roster:bryce / cub               -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  roster:bryce / jodel             -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  roster:bryce / c172              -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  roster:bryce / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  roster:remy / cub                -         -technique 220         -         -         -technique 220         -         -technique 220         -         -         -technique 220technique 220technique 220         -         -
+  roster:remy / jodel              -technique 273  land 154         -         -         -technique 273         -         -technique 273technique 273         -         -technique 273technique 273  land 154         -technique 273
+  roster:remy / c172               -technique 378  land 242technique 378technique 378technique 378  land 242         -         -  land 242  land 242technique 378technique 378  land 242  land 242  land 242         -technique 378
+  roster:remy / c172w              -technique 347  land 216technique 347technique 347technique 347technique 347         -         -  land 216technique 347technique 347technique 347  land 216technique 347  land 216         -technique 347
+  roster:megan / cub               -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  roster:megan / jodel             -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  roster:megan / c172              -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  (14.3 s)
+GATE PILOTCANFLY: PASS
+=== SOFTGROUND ===
+(73 s)
+GATE SOFTGROUND: PASS
+=== FLIGHTQ ===
+1. the summary (pilotFqSummary)
+  ok     a steady circuit passes every row: fq.pitch 2, fq.bank 4, fq.vs 0.25, fq.att 24 / 12 / -6, fq.speed 1.2, fq.stops 0 % / 0 s
+  ok     a pitch swing past 8 deg (porpoising): fq.pitch fails, and only it
+  ok     wing rock past 15 deg: fq.bank fails, and only it
+  ok     a vertical speed scatter past 1 m/s: fq.vs fails, and only it
+  ok     a bank of 50 deg: fq.att fails, and only it
+  ok     the nose -25 deg down: fq.att fails, and only it
+  ok     0.95 x the stall speed: fq.speed fails, and only it
+  ok     the elevator on its stop 20 % of the flight: fq.stops fails, and only it
+  ok     between the two bounds: a warning, not a fail (6.5 deg)
+  ok     no settled leg (15 s): said, not judged
+  ok     nothing airborne: no verdict
+2. the judge (bench.js flight)
+  ok     the flight card loaded (bench.js)
+  ok     an arrival that flew well certifies: FLEW THE CIRCUIT
+  ok     an arrival that flew badly does not: ARRIVED, BUT FLEW BADLY - Not certified - it landed, but flew badly: pitch held on the settled leg (15 deg; the nose within 5 deg of its own trend (fails past 8)) - a pitch oscillation: 
+  ok     a warning certifies (FLEW THE CIRCUIT)
+  ok     a hand-flown arrival keeps "a landing is a landing" (ARRIVED, BY HAND)
+  ok     a report from before the measure keeps the arrival's rule
+  ok     no arrival, no certificate (REJECTED TAKEOFF)
+3. the recorder only reads
+  ok     fqStep writes no control, changes no phase, engages no mode (1652 chars scanned)
+  ok     it runs every step and keeps report.quality fresh
+4. flown: the pilot's own circuit on the default field
+  ok     the user's Cub flies a clean circuit - pass: pitch 2.1, bank 4.8, vs 0.25, att 24 / 8 / -12, speed 1.21, stops 0 % / 0 s
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+5. the rudder row (genRudderHold)
+  ok     the Risen's case (Cn_beta -0.001): no steady sideslip to hold: the weathercock stability is -0.0010 per rad (it must be above 0), so the aeroplane does not return to the wind and full rudder starts a yaw that keeps growing
+  ok     Cn_beta exactly 0: no sideslip held, fail
+  ok     a tiny positive Cn_beta: printed capped at the fin's stall - full rudder holds more than 34.38 deg of sideslip at 74.88 km/h (past the fin's stall: counted as 34.38)
+  ok     an ordinary fin: full rudder holds 19.1 deg of sideslip at 74.88 km/h
+  ok     the user's Cub's row is what it was: 13.62 kt, full rudder holds 19.68 deg of sideslip at 74.88 km/h
+GATE FLIGHTQ: FAIL (1)
+(exit code 1)
+=== SKIS ===
+1 ABSENT IS AS TODAY (the core before the skis, to the bit)
+  ok   builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 92c4c3242a44 / 4ca749961afd)
+  ok   builds/cub_2026-09-20_corrected.json: no ski key, no parts.ski
+  ok   builds/jodel_2026-09-20_corrected.json: def 9ea24a29c4b0, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base 9ea24a29c4b0 / c9f7b25e9ea7 / d2c30578b0e1)
+  ok   builds/jodel_2026-09-20_corrected.json: no ski key, no parts.ski
+  ok   tools/fixtures/test_copies/cessnaMetal (1).json: def 7d6cae2bf46c, sheet fba08e64edf5, 300 steps f3042235f18a (base 7d6cae2bf46c / fba08e64edf5 / f3042235f18a)
+  ok   tools/fixtures/test_copies/cessnaMetal (1).json: no ski key, no parts.ski
+  ok   bugReports/cessnaFloatsWOrks.json: def 6a39238b168c, sheet a023941c176e, 300 steps 3aba2179f974 (base 6a39238b168c / a023941c176e / 3aba2179f974)
+  ok   bugReports/cessnaFloatsWOrks.json: no ski key, no parts.ski
+  ok   tools/fixtures/build_v7_ultralight_2026-09-05.json: def 2c9a9cf687e9, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)
+  ok   tools/fixtures/build_v7_ultralight_2026-09-05.json: no ski key, no parts.ski
+  ok   tools/fixtures/test_copies/superpetrel_V4_1.json: def 0d6b6bcd054c, sheet 6682c697af89, 300 steps 513022955c4e (base 0d6b6bcd054c / 6682c697af89 / 513022955c4e)
+  ok   tools/fixtures/test_copies/superpetrel_V4_1.json: no ski key, no parts.ski
+  ok   builds/candidates/carbon_cub_ss.json: def 951fb723ce84, sheet 924834f2cdda, 300 steps fb7e5546378d (base 951fb723ce84 / 924834f2cdda / fb7e5546378d)
+  ok   builds/candidates/carbon_cub_ss.json: no ski key, no parts.ski
+2 THE SPEC: where a ski can be, its bounds, the latent rows
+  ok   a taildragger keeps its plain ski
+  ok   floats: the ski key dropped
+  ok   a merge's null: no key
+  ok   an unknown kind is plain, the bounds hold (L 6 / W 0.08 / ped kept, prot and drop are not a plain ski's): {"kind":"plain","L":6,"W":0.08,"ped":0.3,"third":{"L":0.2}}
+  ok   a wheel-ski: drop and cycle bounded, prot kept, no pedestal row
+  ok   normalising a normalised ski changes nothing
+  ok   the join's nulls drop: {"kind":"plain","L":1.7,"W":0.3}
+  ok   a ski wears no spat (the drawn skis have none)
+  ok   genStolCageOff: the ski rows at "no skis" and the preview are absent (s1R)
+  ok   a ski build keeps its rows, never its preview (gearSki,skiL,s1R)
+  ok   the cage saves no ski row at its default (CAGE_DEFAULT_ABSENT) and never the preview (cageToSpec)
+3 MASS, PRICE AND DRAG PAID
+  ok   plain < penetration < wheel-ski: 13.9 / 18.9 / 29.1 kg, $3890 / 7598 / 17851, CdA 0.114 / 0.131 / 0.173 m2
+  ok   a plain ski replaces its wheel: gear 40.0 kg -> 34.2 (two 9.3 kg tundras off, two 5.6 kg skis on, the tail ski)
+  ok   a wheel-through ski adds to its wheel: gear 59.4 kg
+  ok   the price paid: gear $3848 -> plain $4952, wheel-ski $21732
+  ok   the flown CdA: 0.7814 -> plain 0.6603 (the tundras' drag off) / penetration 0.9120 / wheel-ski 0.9546 m2
+  ok   the aeroplane: 562.1 kg -> plain 555.7, wheel-ski 595.2
+  ok   the PC-6's wheel-ski kit: 145.8 kg (the references: 100-150 kg), $56736
+  ok   an unsized ski is the SS2300 scaled to bear its share at 8000 Pa: 1.21 x 0.275 m, 0.312 m2 bearing, for ~553 kg
+4 WHAT IS DRAWN FLIES (the game's load door: the editor draws, the join measures)
+  ok   the Carbon Cub: the SS2300 as drawn, a wheel-ski - its tyre through the cutout ({"kind":"retract","L":2.007,"W":0.457,"tip":0.09,"at":0.585,"inc":3,"skin":0.051,"skinL":0.025,"beam":0.57,"notchAt":0.49,"mat":null,"ped":null,"prot":0.03,"drop":0.06,"time":15,"third":{"L":0.6,"W":0.17,"tip":0.027,"at":0.55,"skin":0.02,"skinL":0.01,"prot":0.06}})
+  ok   the Carbon Cub: the tyre (0.74 x 0.34 m) passes the cutout at its lowest with 1.5 cm to the outline (the cutout from 39 % of the length, the tyre 0.266 m off the shell's centreline)
+  ok   the PC-6: the tyre (0.69 x 0.29 m) passes the cutout at its lowest with 1.5 cm to the outline (the cutout from 44 % of the length, the tyre 0.275 m off the shell's centreline)
+  ok   the SS2300 weighs its 27 lb with rigging on its own outline (0.930 m2 of skins, fixed beside its wheel); as the Cub's wheel-ski (its slide and jack, the cutout grown for the 31" tyre: 0.889 m2) 15.43 kg a ski
+  ok   the PC-6: a wheel-ski as drawn, its tail ski through its wheel ({"kind":"retract","L":2.9,"W":0.66,"tip":0.131,"at":0.585,"inc":3,"skin":0.07,"skinL":0.035,"beam":0.57,"notchAt":0.49,"mat":"alu","ped":null,"prot":0.03,"drop":0.06,"time":15,"third":{"L":0.95,"W":0.28,"tip":0.043,"at":0.55,"skin":0.02,"skinL":0.01,"prot":0.06}})
+  ok   the flown ski is the drawn one (length, toe)
+  ok   the drawn ski is a flown part (the join's edSki parts, app.js's ski rigs on the solver's pitch and selector)
+5 THE AREA SETS THE PRESSURE (a powder layer over HOME)
+  ok   the sinkage falls as the ski grows: 0.6 x 0.12 m 29.6 cm, 1.1 x 0.2 m 18.7 cm, 1.7 x 0.305 m 11.9 cm
+  ok   a well-sized ski sinks 11.9 cm (< 12), the 0.6 x 0.12 m ski 29.6 (the layer: 30 cm)
+  ok   the Carbon Cub on its drawn skis lifts off in 82 m (9.7 s)
+  ok   ...on 0.6 x 0.12 m skis it never leaves (ABORT at 8.0 s, 1.3 m moved)
+6 NO WHEEL BRAKES ON STRAIGHT SKIS
+  ok   a straight-ski slide-out on packed snow: 60.6 m with the brake held as without - to the bit
+  ok   a wheel-ski with its skis up keeps its wheel brakes: 59.1 m rolled free, 7.1 braked
+7 THE WHEEL-SKI'S SELECTOR
+  ok   unset, the selector follows the surface: skis up on grass, down on powder
+  ok   the drawn ski rides it: -0.090 m up on grass, 0.000 down
+  ok   the pilot lowers them on the grass: down in 15.02 s (the kit's 15 s cycle)
+  ok   ...and the axles rise onto them: +6.0 cm (the ski's 6 cm below the tyre)
+8 THE BELLY POD ON THE CARBON CUB, END TO END (the garage's ventral cargo pod: spec.pod)
+  ok   the pod survives the game's load door and resolves: 2.10 m, 116 L, rated 65 kg, from 1.07 to 3.17 m aft of the firewall
+  ok   mass and balance: the shell 9.77 kg ($2912), 562.1 -> 574.4 kg, CG 20.0 -> 21.7 % MAC, static margin 0.232
+  ok   the pod full (65 kg): CG 30.5 % MAC, static margin 0.147
+  ok   the drag: axial CdA 0.7814 -> 0.8037 m2 (the pod 0.0220), the range -0.0 %
+  ok   the garage's readout: no red, clearances [["level",0.67],["threePoint",0.29]]
+  ok   the freight: without the pod 6 of 8 placed, with it 7 (flat0, flat1 in the pod, 24 of 65 kg)
+  ok   ...strapped onto the pod's own four nodes (2: a pod torn off takes its freight with it)
+  ok   the pod and the skis together: no red ([["level",0.67],["threePoint",0.29]])
+9 ONE SOFT GROUND - SNOW-MUD'S (its SURFACE codes, GROUND_SOFT, GROUND_SKI_MU; no second version)
+  ok   no second soft ground: world.soft and SOFT_GROUND are gone, the skis call SNOW-MUD's groundSinkPlate / groundSinkWheel
+  ok   with no fresh layer the rut is SNOW-MUD's plate law: 7.86 cm, between groundSinkPlate's 7.09 at rest (2.49 kN on 0.86 m2) and 9.10 at the settle's peak (3.72 kN)
+  ok   SNOW-MUD's row drives it: its powder 4 x softer, the ski 24.27 cm deep (n 1.6: x 2.38 expected)
+  ok   the skis write SNOW-MUD's readouts: out.softZ 10.1 cm = the deepest ski's 10.1 (the frame's substeps against its end; the dust's plough reads it)
+  ok   the plume's data (SNOW-MUD owns the plume): def.refs.skis [[92,0.56,2.06,true,"plain"],[93,0.56,2.06,true,"plain"],[94,0.21,0.62,false,"plain"]] in out.skiSink's order; no key without skis
+  ok   the sole slides on GROUND_SKI_MU (the snow rows are GROUND_SOFT's own); no ski row on the mud (no ski belongs there: its selector stays up)
+GATE SKIS: PASS
+[run_gates] 10/13 jobs done · running CONTACT 13 s
+[run_gates] 10/13 jobs done · running CONTACT 43 s
+[run_gates] 10/13 jobs done · running CONTACT 73 s
+[run_gates] 10/13 jobs done · running CONTACT 103 s
+[run_gates] 10/13 jobs done · running CONTACT 133 s
+[run_gates] 10/13 jobs done · running CONTACT 163 s
+[run_gates] 10/13 jobs done · running CONTACT 193 s
+[run_gates] 10/13 jobs done · running CONTACT 223 s
+[run_gates] 10/13 jobs done · running CONTACT 253 s
+[run_gates] 10/13 jobs done · running CONTACT 283 s
+=== CONTACT ===
+ok   SINK.liftIn is a metre or two  (1.5)
+  ok   the side and the edge keep the whole lift
+  ok   from liftIn in the lift is 0 on every class (concrete, grass, gravel)
+  ok   the ground sinks at least what the pavement lost (SINK.pre by the same law), 0..liftIn
+  ok   the deep sink still reaches S past d0 + ramp
+  ok   a strip on the patch pins a row at liftIn inside its edge
+  ok   every strip vertex from liftIn in is AT heightAt  (6.4e-8)
+  ok   off the patch (no sinkD0) a strip keeps its constant lift  (0.0700)
+  ok   Jolene road past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 389993, mean 0, p5 -2.8, p95 2.9 mm)
+  ok   Jolene apron past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 383023, mean 0.5, p5 -6.7, p95 9.9 mm)
+  ok   Jolene strip:concrete past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 97492, mean 0, p5 0, p95 0 mm)
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+  FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+  ok   Jolene road band: pavement points within 5 mm of the ground no more than rev 28's 196 (+ slack)  (212 of 2402698 <= 236)
+  ok   Jolene road edge: pavement points within 5 mm of the ground no more than rev 28's 331 (+ slack)  (302 of 982046 <= 384)
+  FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+  ok   Jolene concrete edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 26498 <= 20)
+  ok   Jolene concrete band: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (6 of 244668 <= 20)
+  ok   Jolene concrete side: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 39793 <= 20)
+  ok   Jolene gravel edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (11 of 30015 <= 20)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  ok   at rest: a blob under each wheel and one under the body  (4 for 3 wheels)
+  ok   at rest the wheels' blobs are at full strength (halo and core, G2055)  (0.80/0.90 0.80/0.90 0.80/0.90 0.24/0.00)
+  ok   each wheel's blob is straight under its node, on the ground
+  ok   20 cm up the blobs are fainter  (0.398)
+  ok   lifted past coreReach: the core is gone, the halo stays  (0.000 / 0.706)
+  ok   lifted, the halo spreads  (0.675 -> 0.703 m)
+  ok   pressed 2 cm in, the footprint lengthens  (0.179 -> 0.266 m)
+  ok   the core is as wide as the drawn tyre
+  ok   past reach: no blob
+  ok   on a floor 3 m up: the same blobs, on the floor  (4)
+  ok   past `reach` the wheels cast no blob  (1 left (the body's fades by bodyReach))
+  ok   on floats (sim.hydro) no blob
+  ok   over drawn water no wheel blob
+  ok   one InstancedMesh, transparent, no depth write, after the pavement (renderOrder 4), casting nothing
+  ok   the shader: pulled toward the eye on its ray, halo and core composed as occlusions, black (the ground multiplied)
+  ok   update writes one instance a blob  (4)
+  ok   the first blob sits on the sloped ground, on its plane  (y 0.0454, tilt 0.000 deg)
+  ok   every instance right-handed, its front face up the normal (G1002's were mirrored and culled)  (4/4 unmirrored, 4 facing up)
+  ok   its halo, core and footprint ride the instance attribute
+  ok   no blob: nothing drawn
+  ok   app.js poses the contact shadows right after poseModel in the frame
+  ok   contact negative: moving contact shadow before pose is rejected
+  ok   contact: removing optional pose timing preserves the wiring
+  ok   build.js ships contact_shadow.js before app.js
+  ok   app.js makes the world's and the shed's blob meshes at load, in their scenes
+  ok   in the shed: the cage's contacts or the flown wheels, on the floor
+  ok   the premises answer pavedNear
+  ok   13/31's centre is 13/31  (HOME)
+  ok   skipped by its own id, 13/31 does not answer for itself  (null)
+  ok   0.3 m off its edge: near within 0.5 m, not on it
+  ok   ...and its own band stones there are not refused by their own strip
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  ok   13/31's gravel shoulders are gone (rev 28): no y_sh surface shipped
+  ok   the pad (a PAVED surface polygon and its look polygon) answers
+  ok   render_world standRocks refuses a stone on or within its size + 0.5 m of another pavement
+  ok   scenery_life: litter never lies on a pavement
+  ok   scenery_life: a road's things keep off every pavement but their road, an apron's off every pavement
+  ok   scenery_life: the apron's clutter and cones stand outside it
+  ok   render_premises hands the life its pavedNear
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH analytic (FLYDIY_GROUND_RASTER unset); 362 pavement meshes, 4987 patch chunks
+  ok   app.js TW_DRAW_DROP is 0 (G1543: the drawn tail gear on its node)
+  ok   render_premises.js drops the patch by patchDrop (G1541), not a flat 2 cm
+  ok   the patch at terrainH on the open grass round Jolene's aerodromes (no drop 3 m and more off a pavement)  (2640 points, 0 dropped)
+  ok   ...and 2 cm under a pavement, where its interior and side are drawn over it (none under a grass road: its own 1 cm, G2115)  (1202 points, 0 not)
+  ok   inside a residential zone (z_village) the lots keep the patch 2 cm under them (G434.2)  (20.0 mm)
+  ok   mn_strip's stand is the start of mn_stand_lane  (0.00 m)
+  ok   mn_strip's stand stands on its drawn pad (mn_y_stand_d)  (paved true)
+  ok   the pad has an open edge (grass 1.5 m out)
+  ok   G1542: 1.5 m off the stand pad's open edge nothing is paved, nothing sunk, the drawn patch within 3 cm of the ground (the side tuck, no pit at the pad's edge)  (-21.2 mm)
+  ok   ...1 m inside the pad the patch takes the edge's 7 cm, not the deep sink  (5.2 cm)
+  ok   ...6 m inside, the deep sink  (0.80 m)
+  ok   HOME: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:concrete 0.7/0.0, apron:concrete 0.5/0.0, apron:concrete -1.3/0.0)
+  ok   w3: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch -1.5/2.0, patch -1.6/2.1, patch -1.2/0.1)
+  ok   mn_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/0.0, apron:gravel -1.3/0.0)
+  ok   nv_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 2.3/-1.6, apron:grass 2.4/-2.0, road -1.3/-0.0)
+  ok   tw_ski: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 0.7/0.0, apron:grass 0.4/0.1, apron:grass -1.4/0.0)
+  ok   w4: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.9/-0.2, apron:gravel 0.9/-0.3, apron:gravel -1.2/-0.2)
+  ok   w1: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/-0.0, apron:gravel -1.3/0.0)
+  ok   mt_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:snow 0.7/0.0, apron:snow 0.5/-0.0, apron:snow -1.3/-0.0)
+  ok   w11: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:dirt 0.7/-0.0, apron:dirt 0.5/-0.0, apron:dirt -1.3/-0.0)
+  ok   w20: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:concrete 0.8/-0.3, apron:concrete 0.9/-0.5, apron:concrete -0.5/-0.4)
+  ok   the metal Cessna (tricycle): stance turns the airframe onto its three wheels (not refused)  (-4.57 deg)
+  ok   the metal Cessna (tricycle): the stance holds - parked 2 s, the third wheel where it stood against the mains  (9.8 mm)
+  ok   the metal Cessna (tricycle): nothing but a wheel within 10 cm of the ground  (48.1 cm the lowest)
+  ok   the metal Cessna (tricycle): the lowest contact no higher than reset left it (no drop at the first step)  (0.0 mm)
+  ok   the Cub (taildragger): stance turns the airframe onto its three wheels (not refused)  (-11.41 deg)
+  ok   the Cub (taildragger): the stance holds - parked 2 s, the third wheel where it stood against the mains  (13.3 mm)
+  ok   the Cub (taildragger): nothing but a wheel within 10 cm of the ground  (28.9 cm the lowest)
+  ok   the Cub (taildragger): the lowest contact no higher than reset left it (no drop at the first step)  (-15.7 mm)
+GATE CONTACT: FAIL
+(exit code 1)
+=== COMMITHYGIENE ===
+note: 1 commit(s) since origin/master (merge-base 8dec759d6)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BENCHTIME ===
+EVERY TEST IS COMPUTED
+  ok     no watched (live) test on the bench
+  ok     the crosswind ladder is gone (its number is the design check's rudder row)
+  ok     USER 6 Dec: one bench check, two stickers - the bench check is the one quick row (the wing solved, the hydroplane run on floats); the four retired rows are its lines
+  ok     the only flown row is the test flight (awarded by the first arrival)
+NOTHING FREEZES THE PAGE
+  ok     a computed row waits for the sheet off the page (api.shakeReady) and shows no freeze card
+  ok     app.js shakeReady asks the sheet thread (the stand's lane, joined) unless the sheet is known
+  ok     the bench api carries shakeReady
+  ok     the wing loading is computed on the worker (loadq)
+  ok     the hydroplane runs in 60 ms slices, the page answering between
+  ok     the cursor spins (body.benchWorking) and so does the computing row
+AS FAST AS THE BENCH CHECK
+  ok     cub_2026-09-20_corrected: the bench check in 2366 ms (<= 6000)
+  ok     cub_2026-09-20_corrected: the density altitude in 77 ms (<= 1000)
+  ok     cub_2026-09-20_corrected: the wing loading, computed, in 2076 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  ok     jodel_2026-09-20_corrected: the bench check in 3319 ms (<= 6000)
+  ok     jodel_2026-09-20_corrected: the density altitude in 74 ms (<= 1000)
+  ok     jodel_2026-09-20_corrected: the wing loading, computed, in 4823 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  ok     cessna172r_2026-11-08: the bench check in 4104 ms (<= 6000)
+  ok     cessna172r_2026-11-08: the density altitude in 25 ms (<= 1000)
+  ok     cessna172r_2026-11-08: the wing loading, computed, in 5263 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
+  ok     rufus_2026-10-18_certified: the bench check in 2249 ms (<= 6000)
+  ok     rufus_2026-10-18_certified: the density altitude in 79 ms (<= 1000)
+  ok     rufus_2026-10-18_certified: the wing loading, computed, in 2235 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  ok     pa18_floats_2026-10-23: the bench check in 3617 ms (<= 6000)
+  ok     pa18_floats_2026-10-23: the density altitude in 16 ms (<= 1000)
+  ok     pa18_floats_2026-10-23: the wing loading, computed, in 2558 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+25 checks, 0 failed
+GATE BENCHTIME: PASS
+=== SIMWORKER ===
+0 THE ROUTE (the worker's divert on the page)
+  ok   the worker's divert is the page's route (the world's own aerodromes: Jumbo Mine Street -> Strip 13); the same ids twice leave a page setTo alone; an unknown id changes nothing
+  ok   the mirror copies it every snapshot (route still out of the field merge), the host sends the two ids every snapshot
+1 THE BLOB (simHostSource in a worker-like global)
+  ok   the Blob imports sim_host.js and the built core by URL next to the page, versioned (src/viewer/sim_host.js?v=B1, tools/flight_core.js?v=c0re)
+  ok   the Blob's host flies 120 steps of the analytic world to the page's bits
+1b THE STALL (the Blob's host on a fake clock: a 60 Hz page, a 60 s freeze, the page back)
+  at the freeze: step 359, 2.064 m/s (60 s of that is 124 m); held after 15 steps, 0.525 m on; the page back: 58 steps in its first second (at most 1 a turn), stalls 1, 59.767 s let go
+  ok   a 60 s page freeze: the host HOLDS 250 ms past the last beat (15 steps), the aeroplane 0.525 m from where the page last drew it (< 3; 124 m unheld)
+  ok   the page back: the flight goes on from where it held at real time (58 steps in the first second, at most 1 a turn) - the 59.767 s lost not owed, no teleport
+the page's world (the whole boot): 6435 ms
+2 LOCKSTEP (600 steps a build, Jolene + premises, HOME's stand)
+  the host: init 6011 ms, the trimmed boot 79.0 MiB
+  ok   stock: the host's aeroplane is the page's (97:cc32d81a, 97 nodes, 70 substeps)
+  ok   stock: every step's FNV(p, v) equal, 0..600 (final 5eae9614, page 3180 ms)
+  ok   stock: the view's p at the newest snapshot is the page's, bit for bit
+  ok   stock: cgPos / cgVel / totalM are the solver's (-147.297, 31.592, 586.648; 497.25 kg)
+  ok   stock: axes and bodyOrigin are the solver's
+  ok   stock: wheels (3) and the strain are the solver's
+  ok   stock: out is the solver's (V 4.273 m/s, thrust -1.576 N)
+  ok   stock: fuel, eng and the levers are the solver's (fuel 32.384 kg, engine running)
+  ok   stock: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   stock: the world-version counter moved with the day (0 -> 1), no command late, step index 600
+  ok   the view interpolates at T less its delay (1.50 steps) in its ring of 5: alpha 0.500 halfway between the two newest, 0.750 between the 4th and 3rd newest 2.25 steps back, clamped to the ring's oldest and the newest snapshot
+  ok   cessnaMetal: the host's aeroplane is the page's (117:5fa5f20c, 117 nodes, 135 substeps)
+  ok   cessnaMetal: every step's FNV(p, v) equal, 0..600 (final d46691bb, page 5246 ms)
+  ok   cessnaMetal: the view's p at the newest snapshot is the page's, bit for bit
+  ok   cessnaMetal: cgPos / cgVel / totalM are the solver's (-147.787, 31.738, 589.334; 1069.44 kg)
+  ok   cessnaMetal: axes and bodyOrigin are the solver's
+  ok   cessnaMetal: wheels (3) and the strain are the solver's
+  ok   cessnaMetal: out is the solver's (V 3.717 m/s, thrust 1845.073 N)
+  ok   cessnaMetal: fuel, eng and the levers are the solver's (fuel 152.601 kg, engine running)
+  ok   cessnaMetal: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   cessnaMetal: the world-version counter moved with the day (1 -> 2), no command late, step index 600
+  ok   cubPod: the host's aeroplane is the page's (101:d259ec85, 101 nodes, 76 substeps)
+  ok   cubPod: every step's FNV(p, v) equal, 0..600 (final 9664dba0, page 3454 ms)
+  ok   cubPod: the view's p at the newest snapshot is the page's, bit for bit
+  ok   cubPod: cgPos / cgVel / totalM are the solver's (-152.094, 31.750, 617.510; 492.00 kg)
+  ok   cubPod: axes and bodyOrigin are the solver's
+  ok   cubPod: wheels (2) and the strain are the solver's
+  ok   cubPod: the pod's 4 nodes are flown (r 0: not wheels) and its lowest is on the ground the mains stand on (-0.017 m)
+  ok   cubPod: out is the solver's (V 0.024 m/s, thrust 597.749 N)
+  ok   cubPod: fuel, eng and the levers are the solver's (fuel 32.383 kg, engine running)
+  ok   cubPod: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   cubPod: the world-version counter moved with the day (2 -> 3), no command late, step index 600
+2c THE LOAD (cessnaMetal, 60 kg of mail + a passenger: 16 nodes, +20.0 kg)
+  ok   cessnaMetal loaded, aboard: every step's FNV(p, v) equal, 0..600 (final 9487c06a)
+  ok   cessnaMetal loaded, aboard: the view's cgPos and totalM are the solver's (1089.44 kg, the load aboard)
+  ok   cessnaMetal loaded, delivered at step 300: every step's FNV(p, v) equal, 0..600 (final 37c077d1)
+  ok   cessnaMetal loaded, delivered at step 300: the view's cgPos and totalM are the solver's (1069.44 kg, nothing aboard)
+3 REAL TIME (3.5 s on the host's own clock, a 60 Hz render loop busy 8 ms a frame)
+  the page frozen 1.5 s: 14 steps while it was (held), 30 in the half second after; 1 stall, 1.264 s let go
+  ok   the worker thread holds through a 1.5 s page freeze (14 steps, <= 21) and goes on after it (30 steps in 0.5 s, 1.264 s let go)
+  transport: a 4.8 KB snapshot buffer there and back (transferred) p50 0.044 / p99 1.412 ms
+  a snapshot's one-way latency (published -> taken; the render loop is busy 8 ms of each frame) p50 2.001 / p90 6.248 / max 11.438 ms
+  the pose age at the render (now less when the host held the drawn state; interpolated at T - 1 step) p50 19.147 / p90 22.222 ms
+  the render thread's physics: take 0.051 / max 0.147 ms a snapshot, frame 0.061 / max 0.184 ms a frame
+  the host: 254 steps in 3.5 s + the freeze, step 4.507 ms (eased), dilation 0.993, dropped 0.000 s (0 turns), 255 snapshots, buffers allocated 0 (0 after the first second), 238 frames drawn
+  ok   the host's clock ran (254 steps, 255 snapshots)
+  ok   every action applied once and logged with its step (start@18, impulse@60, manual@90, hand@90, manual@138, setDay@168)
+  ok   the view: no stray step, the same aeroplane, not diverged
+  ok   the host's log replayed inline reproduces all 255 published snapshots to the bit
+4 THE BOOT
+  ok   the page's fetch path (the manifest, gzip through DecompressionStream) gives island_node's bytes, key for key (565 ms)
+  NB the page's own boot after its makeWorld: grid.ttype stamped in place (27_premises stampTtype) - never hand the host a boot a world was made on
+  ok   the trimmed boot: the height tree + cover / canopy / coast / lake / ttype, no albedo, tint, ori1, ndvi or far tree
+  decoded: trimmed 79.0 MiB of the whole boot's 180.9 MiB (ARCH §1.6 estimated 70-80 MB)
+5 THE BUILD
+  ok   tools/build.js MANIFEST.viewer.scripts carries sim_host.js and sim_view.js
+  ok   index.html publishes SIM_HOST (the starter, the Blob's source) and SIM_VIEW
+  ok   the host's thread raised nothing
+
+52 checks, 0 failed, 57.3 s
+GATE SIMWORKER: PASS
+[run_gates] 11/13 jobs done · running POSEBACK 10 s
+[run_gates] 11/13 jobs done · running POSEBACK 40 s
+=== POSEBACK ===
+GATE POSEBACK: the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline
+  worker 2 fps steady: 28 frames, take-off at 15.25 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 30, clock held 0
+  ok   worker 2 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 2 fps steady: never more than one step ahead of the newest state
+  ok   worker 2 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 2 fps steady: the run flies through the take-off
+  worker 2 fps late: 28 frames, take-off at 15.25 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 28, clock held 0
+  ok   worker 2 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 2 fps late: never more than one step ahead of the newest state
+  ok   worker 2 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 2 fps late: the run flies through the take-off
+  worker 2 fps ragged: 33 frames, take-off at 15.23 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 29, clock held 6
+  ok   worker 2 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 2 fps ragged: never more than one step ahead of the newest state
+  ok   worker 2 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 2 fps ragged: the run flies through the take-off
+  worker 2 fps slowworker: 28 frames, take-off at 15.25 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 30, clock held 0
+  ok   worker 2 fps slowworker: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 2 fps slowworker: never more than one step ahead of the newest state
+  ok   worker 2 fps slowworker: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 2 fps slowworker: the run flies through the take-off
+  worker 5 fps steady: 31 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 5 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 5 fps steady: never more than one step ahead of the newest state
+  ok   worker 5 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 5 fps steady: the run flies through the take-off
+  worker 5 fps late: 32 frames, take-off at 15.25 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 5 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 5 fps late: never more than one step ahead of the newest state
+  ok   worker 5 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 5 fps late: the run flies through the take-off
+  worker 5 fps ragged: 41 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 5 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 5 fps ragged: never more than one step ahead of the newest state
+  ok   worker 5 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 5 fps ragged: the run flies through the take-off
+  worker 5 fps slowworker: 50 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 1, clock held 0
+  ok   worker 5 fps slowworker: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 5 fps slowworker: never more than one step ahead of the newest state
+  ok   worker 5 fps slowworker: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 5 fps slowworker: the run flies through the take-off
+  worker 10 fps steady: 59 frames, take-off at 15.25 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 10 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 10 fps steady: never more than one step ahead of the newest state
+  ok   worker 10 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 10 fps steady: the run flies through the take-off
+  worker 10 fps late: 59 frames, take-off at 15.20 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 10 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 10 fps late: never more than one step ahead of the newest state
+  ok   worker 10 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 10 fps late: the run flies through the take-off
+  worker 10 fps ragged: 69 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 10 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 10 fps ragged: never more than one step ahead of the newest state
+  ok   worker 10 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 10 fps ragged: the run flies through the take-off
+  worker 10 fps slowworker: 96 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 2, clock held 0
+  ok   worker 10 fps slowworker: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 10 fps slowworker: never more than one step ahead of the newest state
+  ok   worker 10 fps slowworker: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 10 fps slowworker: the run flies through the take-off
+  worker 30 fps steady: 155 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 30 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 30 fps steady: never more than one step ahead of the newest state
+  ok   worker 30 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 30 fps steady: the run flies through the take-off
+  worker 30 fps late: 160 frames, take-off at 15.17 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 30 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 30 fps late: never more than one step ahead of the newest state
+  ok   worker 30 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 30 fps late: the run flies through the take-off
+  worker 30 fps ragged: 155 frames, take-off at 15.20 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 30 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 30 fps ragged: never more than one step ahead of the newest state
+  ok   worker 30 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 30 fps ragged: the run flies through the take-off
+  worker 30 fps slowworker: 249 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 2, clock held 2
+  ok   worker 30 fps slowworker: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 30 fps slowworker: never more than one step ahead of the newest state
+  ok   worker 30 fps slowworker: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 30 fps slowworker: the run flies through the take-off
+  inline 2 fps steady: 447 frames, take-off at 15.17 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 2 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 2 fps steady: never more than one step ahead of the newest state
+  ok   inline 2 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 2 fps steady: the run flies through the take-off
+  inline 2 fps late: 447 frames, take-off at 15.17 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 2 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 2 fps late: never more than one step ahead of the newest state
+  ok   inline 2 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 2 fps late: the run flies through the take-off
+  inline 2 fps ragged: 355 frames, take-off at 15.17 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 2 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 2 fps ragged: never more than one step ahead of the newest state
+  ok   inline 2 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 2 fps ragged: the run flies through the take-off
+  inline 5 fps steady: 109 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 5 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 5 fps steady: never more than one step ahead of the newest state
+  ok   inline 5 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 5 fps steady: the run flies through the take-off
+  inline 5 fps late: 109 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 5 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 5 fps late: never more than one step ahead of the newest state
+  ok   inline 5 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 5 fps late: the run flies through the take-off
+  inline 5 fps ragged: 117 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 5 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 5 fps ragged: never more than one step ahead of the newest state
+  ok   inline 5 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 5 fps ragged: the run flies through the take-off
+  inline 10 fps steady: 104 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 10 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 10 fps steady: never more than one step ahead of the newest state
+  ok   inline 10 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 10 fps steady: the run flies through the take-off
+  inline 10 fps late: 105 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 10 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 10 fps late: never more than one step ahead of the newest state
+  ok   inline 10 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 10 fps late: the run flies through the take-off
+  inline 10 fps ragged: 107 frames, take-off at 15.20 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 10 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 10 fps ragged: never more than one step ahead of the newest state
+  ok   inline 10 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 10 fps ragged: the run flies through the take-off
+  inline 30 fps steady: 161 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 30 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 30 fps steady: never more than one step ahead of the newest state
+  ok   inline 30 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 30 fps steady: the run flies through the take-off
+  inline 30 fps late: 157 frames, take-off at 15.17 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 30 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 30 fps late: never more than one step ahead of the newest state
+  ok   inline 30 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 30 fps late: the run flies through the take-off
+  inline 30 fps ragged: 161 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 30 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 30 fps ragged: never more than one step ahead of the newest state
+  ok   inline 30 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 30 fps ragged: the run flies through the take-off
+  THE OLD CLOCK (?poseback=0), worker 2 fps ragged: backward frames 5, worst 1302.99 mm (at 13.03 s 592.34 mm, 14.35 s 422.32 mm, 14.95 s 815.19 mm, 16.77 s 868.92 mm, 17.53 s 1302.99 mm)
+  ok   the instrument sees the bug: the old clock draws the aeroplane backward at 2 fps (worst 1302.99 mm)
+  ok   even 60 fps, worker: the drawn pose the SAME BITS with the G1530 clock and without (2457d5f2:450 / 2457d5f2:450), clock held 0 frames, none backward
+  ok   even 60 fps, inline: the pair never held an alpha (0), none backward - POSE-SMOOTH's draws as they were
+  ok   even 30 fps, worker: the drawn pose the SAME BITS with the G1530 clock and without (9bfbfda5:225 / 9bfbfda5:225), clock held 0 frames, none backward
+  ok   even 30 fps, inline: the pair never held an alpha (0), none backward - POSE-SMOOTH's draws as they were
+  ok   the view on hand-made snapshots (drawn x mm: in the ring, starved, two frames after the host re-anchored): G1530 517 833 833 950 - never back; the old clock 517 833 780 950 - back
+  ok   the view on hand-made snapshots (drawn x mm: in the ring, starved, a PAUSE, two frames after the host re-anchored): G1530 517 833 833 833 950 - never back; the old clock 517 833 667 780 950 - back
+  ok   the inline pair: drawn at 0.8, then asked 0.3 on the same pair -> 0.8 (held 1); a new pair at 0.3 -> 1.3
+  (55.4 s, 35 runs on 3 threads)
+GATE POSEBACK: PASS
+[run_gates] 12/13 jobs done · running WATERDAMP 15 s
+[run_gates] 12/13 jobs done · running WATERDAMP 45 s
+[run_gates] 12/13 jobs done · running WATERDAMP 75 s
+[run_gates] 12/13 jobs done · running WATERDAMP 105 s
+=== WATERDAMP ===
+1 THE DECAY (ditched at 22 m/s, sinking 1 m/s, throttle closed; 1 s windows, the line out)
+PASS the worker steps 1/60 (SIM_HOST_DT) - the page's step; the runs below are both paths'
+   the user's Cub, the floating ditch (damage off): per second 140 311 92 150 121 50 94 31 14 9 12 9 ... mm; under 1 cm p-p from 11 s; 10-30 s at most 12.0 mm (information, WS-174)
+PASS the user's Cub's floating ditch stays finite over 30 s
+   the metal Cessna, the floating ditch (damage off): per second 149 751 334 51 7 4 11 7 7 3 1 2 ... mm; under 1 cm p-p from 18 s; 10-30 s at most 18.5 mm (information, WS-174)
+PASS the metal Cessna's floating ditch stays finite over 30 s
+   the user's Cub: crashed true (an impact of 9 g), over at 1.30 s, sinking from 1.30 s, out of sight at 30.77 s; the solver's median frame 2.48 ms sinking against 1.46 ms floating; the ditch that is no crash: crashed false, its CG -0.68 m over the water at 90 s
+PASS the user's Cub crashed into the sea: the crash over, the wreck SINKING from the over to out of sight, no NaN
+PASS the user's Cub's wreck goes below the surface and out of view 29.5 s after the over (bound 45 s; the user 6 Dec, WS-174)
+PASS the user's Cub: no runaway cost - the median frame sinking 2.48 ms within 2 x the floating ditch's 1.46 ms
+PASS the user's Cub's ditching that is no crash (damage on, 22 m/s, 1 m/s) still floats: no crash, never sinking, afloat at 90 s (CG -0.68 m)
+   the metal Cessna: crashed true (an impact of 9 g), over at 1.42 s, sinking from 1.42 s, out of sight at 21.20 s; the solver's median frame 4.79 ms sinking against 3.82 ms floating; the ditch that is no crash: crashed false, its CG -0.49 m over the water at 90 s
+PASS the metal Cessna crashed into the sea: the crash over, the wreck SINKING from the over to out of sight, no NaN
+PASS the metal Cessna's wreck goes below the surface and out of view 19.8 s after the over (bound 45 s; the user 6 Dec, WS-174)
+PASS the metal Cessna: no runaway cost - the median frame sinking 4.79 ms within 2 x the floating ditch's 3.82 ms
+PASS the metal Cessna's ditching that is no crash (damage on, 22 m/s, 1 m/s) still floats: no crash, never sinking, afloat at 90 s (CG -0.49 m)
+
+2 THE CONTROL (the old law: 32_hydro.js WB_OPT all 0)
+PASS the old law's Cub never settles under 1 cm by 30 s (never; 20-30 s at least 21.5 mm every second - the limit cycle)
+
+3 THE HELD RATE (radiation off: the held compute against the force computed every substep)
+   held, the fixes            10 s windows: 1925.2 / 106.3 / 27.6 mm
+   every substep (old law)    10 s windows: 1928.6 / 95.8 / 28.1 mm
+   held, the old law          10 s windows: 1929.8 / 105.4 / 37.8 mm
+OPEN the held force is the force: the 10-20 / 20-30 s oscillation 106.3 mm / 27.6 mm held against 95.8 mm / 28.1 mm every substep (bound 2 mm) [owner WATER-LOOK: the held rate against the substep once the rocking is not damped by the old rigid damper (DMG-DAMP G1885), opened 2026-10-09]
+OPEN ...and the old law held is not (37.8 mm at 20-30 s: the cap on the buoyancy, the last compute's air share, the held pose) [owner WATER-LOOK: the held rate against the substep once the rocking is not damped by the old rigid damper (DMG-DAMP G1885), opened 2026-10-09]
+
+4 THE PROP (the Cub ditched, the throttle left at 0.6)
+   damage off: the disc wet at 0.40 s, thrust after 0 N, seized false, drowned true; damage on: wet at 0.40 s, {"eng":0,"what":"water","t":0.38333333333334724}
+PASS damage OFF: the disc meets the water at 0.40 s (bound 1 s), the engine stalls - no thrust after it, the starter cannot catch with the disc under, nothing seized, no strike
+PASS damage ON: a prop strike (water at 0.38 s), the engine seized, no thrust after it
+PASS dry on its strip the engine runs (729 N) and `out` never carries propWet
+
+5 THE FLOATS
+PASS the Cessna on floats: no wet body, 8 s on the water at a quarter throttle with the disc never wet and every engine running (749 N)
+PASS the twin on floats: no wet body, 8 s on the water at a quarter throttle with the disc never wet and every engine running (599 N)
+
+6 THE CRASH ENDING CLOSES THE THROTTLE
+PASS the worker's step: the lever at 0.6 stays 0.6 in flight, and is 0 once the crash is over (0.6 -> 0)
+PASS app.js script() (the inline path) closes the throttle on the same condition
+PASS sim_host.js's crash verdict carries the wreck's sinking and sunk (the worker's page sees them)
+PASS app.js's crash watch holds a sinking wreck until it is out of sight (WATCH_SINK at most), hides it sunk and ends the flight
+
+(wall 122 s)
+
+GATE WATERDAMP: PASS
+=== ACCEPT ===
+THE LEGS (5 min, 75 % throttle, HOME + 300 m; TAS calm-air)        TAS km/h  VCruise (clamp)    flow           endurance flown / shakedown   range
+    cub                                                                   124.1   112.7 (129.4)      10.887 kg/h 15.12 L/h 178.6 min / 199 min   338.4 km (shakedown 375)
+    jodel                                                                 133.5   126.4 (150.8)      10.887 kg/h 15.12 L/h 198.4 min / 222 min   408.1 km (shakedown 467)
+    c172                                                                  199.1   192.2 (209.2)      26.569 kg/h 36.9 L/h  344.7 min / 385 min   1094.2 km (shakedown 1233)
+    metal                                                                 199.1   192.2 (209.2)      26.569 kg/h 36.9 L/h  344.7 min / 385 min   1094.2 km (shakedown 1233)
+  (the flights: 361 s wall on 4 processes; reports/evidence/ACCEPT/flights.json)
+  238 checks, 0 failed
+GATE ACCEPT: PASS
+=== HOTHIGH ===
+--- 1. the solver reports its own air ---
+  ok   Tyl Strip exists, 103 m up
+  ok   sigma 0.9216 matches the model at 104 m (0.9216)
+  ok   the hot day is thinner than the datum
+  ok   rho is the datum times sigma
+  ok   easK is sqrt(sigma)
+  ok   density altitude 843 m is above the strip's 103 m
+  ok   the piston makes 91.1% of its rated power
+  ok   a 103 m strip on a standard day is sigma 0.9900 — small, and real
+  ok   and the engine notices
+--- 2. the take-off run, flown ---
+  GEN: 296 m standard -> 352 m hot (DA 845 m, sigma 0.921), ratio 1.190
+  ok   GEN take-off run grows: 1.190 in [1.03, 1.6]
+  ok   GEN unstick EAS is unchanged: 0.994 in [0.94, 1.06]
+  ok   GEN unstick TAS is higher: 1.030 in [1.01, 1.12]
+  ok   GEN TAS 95 > EAS 91 km/h in thin air
+--- 3. electric against piston, in the same thin air ---
+  turbine  ISA 159 m / 4.35 m/s  ->  DA 1614 m: 205 m / 4.00 m/s on 100% power  (x1.289)
+  ok   the turbine custom row reached the solver
+  ok   on the piston's own propeller (1.73 m against 1.73 m)
+  ok   flat-rated: still 100% power at DA 1614 m (sigma 0.854)
+  ok   the turbine loses less field length than the piston (x1.289 against x1.481)
+  ok   at sea level the difference is the kerosene, the installation and the gauge's response: +2.62 kg for 50 L (the fuel +4.00, the install -1.74)
+  ok   and the heavier fuel costs a few metres of sea-level run, no more (158 -> 159 m)
+  ok   above the flat band the turbine lapses with its core: 78% at 5 000 m (sigma 0.601)
+  piston   ISA 158 m / 4.36 m/s  ->  DA 1614 m: 234 m / 3.45 m/s on 83% power  (x1.481), service ceiling 6600 m
+  electric ISA 120 m / 4.59 m/s  ->  DA 1614 m: 153 m / 4.30 m/s on 100% power  (x1.275), service ceiling 6790 m
+  ok   both builds really got the engine they asked for (rotax912_warp / emrax228_3blade)
+  ok   and the solver read the declared aspiration off each
+  ok   the piston is down to 83% power up there
+  ok   the motor is not
+  ok   electric loses less field length (x1.275 against x1.481)
+  ok   and the piston really does lose some
+  ok   piston ISA take-off run is a number
+  ok   piston service ceiling is inside the model
+  ok   piston absolute ceiling is at or above the service ceiling
+  ok   electric ISA take-off run is a number
+  ok   electric service ceiling is inside the model
+  ok   electric absolute ceiling is at or above the service ceiling
+--- 4. a whole circuit, off a hot strip, in sheared wind ---
+t=   0.0 -> ROLL V=2.6 alt=104.5 x=-1895 z=0.9
+t=  18.6 -> LIFTOFF V=25.2 alt=104.6 x=-2156 z=-0.3
+t=  29.8 -> CLIMB V=26.5 alt=128.0 x=-2476 z=1.5
+t=  89.0 -> CROSSWIND V=26.9 alt=287.5 x=-4245 z=-0.5
+t= 124.8 -> DOWNWIND V=26.3 alt=370.7 x=-4755 z=-764.4
+t= 124.8 -> BASE V=26.3 alt=370.7 x=-4756 z=-764.9
+t= 179.3 -> FINAL V=24.0 alt=259.7 x=-4654 z=-194.1
+t= 324.9 -> FLARE V=21.0 alt=109.7 x=-2241 z=0.1
+t= 329.9 -> ROLLOUT V=20.4 alt=104.6 x=-2154 z=-0.1
+t= 342.9 -> STOPPED V=2.9 alt=104.5 x=-2056 z=-0.2
+TOUCHDOWN: sink=1.17 m/s x=-493 z=-0.1 V=74 km/h
+STOP: x=-2056 z=8789.6 rolloutPitchMin=7.9 strain ch=0.7% gr=10%
+WING (hot afternoon, ~100 m gravel strip, wind sheared off a 10 m reference): flap 2.9..3.2 deg | chatter 0.6 deg/s
+air: sigma 0.922 · DA 843 m · power 91%
+wind over the strip: 2.78 m/s at 2 m agl, 3.49 at 10, 4.94 at 120
+GATE HH-GEN: PASS
+flown and computed at 35 C / 1008.00 hPa; 0 checks failed, 0 circuit(s) failed
+GATE HOTHIGH: PASS
+
+──────── summary ────────
+BEAMSIMD  PASS   192.0 s
+PILOTCANFLY PASS    20.8 s
+SOFTGROUND PASS    73.5 s
+FLIGHTQ   FAIL    88.5 s
+SKIS      PASS   139.5 s
+CONTACT   FAIL   302.7 s
+COMMITHYGIENE PASS     0.7 s
+BENCHTIME PASS    46.7 s
+SIMWORKER PASS    57.6 s
+POSEBACK  PASS    55.8 s
+WATERDAMP PASS   122.6 s
+ACCEPT    PASS   395.6 s
+HOTHIGH   PASS   164.9 s
+total           1660.9 s
+wall            1068.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
