@@ -8,3 +8,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 58 revisions left to test after this (roughly 6 steps)
 [a6d3490df069757738764dd8392211ecb010a92b] train L40d: UISMOKE's place list gains Ardent Altiport (mt_strip), OBSERVATORY-SITE's new altiport
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 29 revisions left to test after this (roughly 5 steps)
+[5126023b2496082cbf5ebcdd3de80fff95a0c7a3] train L40c: merge origin/claude/ready/fiche-metal
+running 'bash' '/tmp/reds-bis/step.sh'
