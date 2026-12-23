@@ -1,0 +1,13 @@
+DONE reds-archbis-ls4b: END 2
+
+== run.log ==
+start 2026-12-23T07:39:03Z HEAD 7c0f510c04d519a6f3e7b7b07a10722601e8bed5
+PROBE: ARCH=ls4 NAME=LS4-alike bash /tmp/reds-bis/p_arch.sh
+BAD end 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 probe exit 1
+GOOD candidate 2b2a5277207decd3a30f0ccdb6c65f0900aa69bb probe exit 1
+STOP: no GOOD candidate probes good
+END 2
+
+== steps.txt ==
+8dec759d6 exit 1 | 2026-12-22 Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off swing, * Pilot; tools only)
+2b2a52772 exit 1 | 2026-11-23 train L40K: merge origin/claude/ready/ls4-arch-2

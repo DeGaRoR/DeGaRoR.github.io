@@ -1,0 +1,6 @@
+start 2026-12-23T07:39:03Z HEAD 7c0f510c04d519a6f3e7b7b07a10722601e8bed5
+PROBE: ARCH=ls4 NAME=LS4-alike bash /tmp/reds-bis/p_arch.sh
+BAD end 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 probe exit 1
+GOOD candidate 2b2a5277207decd3a30f0ccdb6c65f0900aa69bb probe exit 1
+STOP: no GOOD candidate probes good
+END 2

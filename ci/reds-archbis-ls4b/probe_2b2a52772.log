@@ -1,0 +1,14 @@
+  LS4-alike: flies the DRAWN tail
+  ok     LS4-alike: clamp did not bite the declared span
+  ok     LS4-alike: clamp did not bite the declared chord
+  ok     LS4-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.5/22 · Vs 24.4/16 · wingLoad 60.4/34
+  ok     LS4-alike: no NaN in flight
+  FAIL   LS4-alike: the circuit completes — capsized
+  ok     LS4-alike: full stop inside 900 s
+           87 s  wont-climb  airborne 62 s and still at -0.3 m with -1789 m of strip left — cannot climb out, putting it back down
+           87.2 s  capsized  on its back in PUTDOWN at 18.5 m/s (bank -169 deg)
+           88.9 s  out-of-energy  the engine drowned at t=89 s — engines stopped
+           109.1 s  in-the-water  under the water at t=109 s — the flight is over
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)

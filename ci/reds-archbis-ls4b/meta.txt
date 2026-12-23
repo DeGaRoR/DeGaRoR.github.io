@@ -1,0 +1,8 @@
+job: reds-archbis-ls4b (* A0 REDS)
+ref asked: 7c0f510c04d519a6f3e7b7b07a10722601e8bed5; git rev-parse HEAD (own worktree add --detach, nothing else uses it) before the script: 7c0f510c04d519a6f3e7b7b07a10722601e8bed5 (checked); clone not shallow (unshallowed earlier); GOOD 2b2a52772 checked a master ancestor of BAD
+command, from that worktree's root, detached:
+  OUT=ci/reds-archbis-ls4b GOODS="2b2a5277207decd3a30f0ccdb6c65f0900aa69bb" BAD=8dec759d69ab53a0ca2d5745bd10ef3e4429c302 PROBE="ARCH=ls4 NAME=LS4-alike bash /tmp/reds-bis/p_arch.sh" bash ci/reds-bis/bis.sh
+UTC start 2026-12-23T07:39:03Z -> end 2026-12-23T07:42:14Z; sh_exit=0
+builds at each step by the script (never committed); results copied out of the bisect worktree
+what ran beside: nothing (ws547-5's A battery was stopped before this started, at 1/510 jobs; nothing pushed for it)
+nproc: 4   node -v: v22.24.0
