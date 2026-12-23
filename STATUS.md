@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T14:28:48Z (UTC)
+- updated: 2026-12-23T14:28:55Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none
-- last progress: 2026-12-23T14:28:48Z pilot-rv-b-rv4 finished
+- running: pilot-rv-b-rv5 (alone, one lane)
+- last progress: 2026-12-23T14:28:55Z pilot-rv-b-rv5 starts
 
 ## Queue (in order)
 RUNNING ALONE (one lane): pilot-rv-b rv4 (* Pilot; e836fb13e [build]), from 14:1xZ; then rv5.
