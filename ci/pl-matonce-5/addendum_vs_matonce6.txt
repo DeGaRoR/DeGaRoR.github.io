@@ -1,0 +1,5 @@
+pl-matonce-5 addendum (card 2248ffe5a vs base pl-matonce-6 d1238e814, same box, both --jobs=1):
+- MATONCE (new on the card): every row 'ok' and the check exits 0, but it prints 'MATONCE: PASS' with no 'GATE ' prefix (log line 734), and the runner's table says 'MATONCE   FAIL     0.1 s'. The runner reads a missing 'GATE MATONCE:' line as red. To fix it on the card, print 'GATE MATONCE: PASS'. As run: red (runner), checks green.
+- FRAMECOST FAIL (15) and ROUNDTRIP FAIL (2): the 17 FAIL rows are the same rows on card and base (numbers masked) = known, not the card's.
+- UISMOKE, BOOT, GARAGEFIRST, LIGHT, WATER, COMMITHYGIENE: PASS on both.
+- So: no card-only red row, apart from the runner's MATONCE verdict above.
