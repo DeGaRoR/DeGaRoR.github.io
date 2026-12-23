@@ -1,1 +1,2 @@
 branch exit 1
+master exit 1
