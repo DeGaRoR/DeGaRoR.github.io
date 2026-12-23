@@ -11,6 +11,7 @@ master build last line: tools/flight_core.js (5228.3 KB), index.html (21224.4 KB
 UTC start (branch build): 2026-12-22T18:05:19Z
 attempt 1 (killed): attempt 1: started 2026-12-22T18:05:19Z, killed by a container restart between 01:09 and 01:33 UTC 2026-12-23; last progress line: [run_gates] 187/508 jobs done · running MICRO 71 s, FLOATSCLASSIC 13 s; no gate section printed (run_gates prints in GATES order)
 UTC start attempt 2 (same gates command, same build, no rebuild): 2026-12-23T01:33:38Z
+STOPPED at: 2026-12-23T06:23:45Z (owner dropped the job; processes killed by this helper)
 UTC end (branch run): (still running)
 nproc: 4   node -v: v22.24.0   memory: 16087 MB
 note: the container's kernel OOM-killed at least one process during the run (harness notice); the 2 jobs run Chromium with SwiftShader software GL
