@@ -1,0 +1,18 @@
+DONE  page exit 0   END 0   (8dec759d69ab53a0ca2d5745bd10ef3e4429c302, no build)
+
+page.log, whole:
+twinFloats  n 123 nb 500 mass 474.573 kg  (1061 s)
+wrote tools/fixtures/join_parity_page.json
+page exit 0
+END 0
+
+diffstat (the page's fixture against the committed one, before the restore):
+ flyDiy/tools/fixtures/join_parity_page.json | 38 ++++++++++++++++-------------
+ 1 file changed, 21 insertions(+), 17 deletions(-)
+
+WORKER-5's comparison of the captured join_parity_page.json (key by key, flattened) with reds-jp5-2's capture and master's committed fixture:
+keys that differ between reds-jp5-2 and reds-jp5-3: 1 (at)
+keys that differ between reds-jp5-3 and master: 20
+builds.twinFloats.spec.gear.floats.x  master=1.2193896189374214  jp5-2=1.292256258253933  jp5-3=1.292256258253933
+builds.twinFloats.spec.gear.floats.y  master=-0.4588431549583768  jp5-2=-0.4423070803898289  jp5-3=-0.4423070803898289
+So the page's float station repeats: x 1.292256258253933 in both captures (master's fixture 1.2193896189374214).

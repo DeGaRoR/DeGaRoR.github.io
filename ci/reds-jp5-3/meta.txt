@@ -1,0 +1,9 @@
+job reds-jp5-3 (from * A0 REDS)
+HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start 2026-12-22T23:59:36Z
+end 2026-12-23T00:17:22Z
+HEAD check: match
+no build (none asked); cmd (from the worktree root, nice 5): mkdir -p ci/reds-jp5-3 && cd flyDiy && node tools/join_parity_page.js --only twinFloats --jobs 1 > ../ci/reds-jp5-3/page.log 2>&1; echo "page exit $?" >> ../ci/reds-jp5-3/page.log; cp tools/fixtures/join_parity_page.json ../ci/reds-jp5-3/; git diff --stat > ../ci/reds-jp5-3/diffstat.txt; git checkout -q -- tools/fixtures/join_parity_page.json; echo "END 0" >> ../ci/reds-jp5-3/page.log
+added by WORKER-5: git diff --stat before the restore (diffstat.txt); after the restore git status shows only the untracked ci/ (the fixture is back as committed)
+network: the proxy refused one connection, redirector.gvt1.com (Chromium's update check); the capture ran to its end
+nproc 4; node v22.23.5
