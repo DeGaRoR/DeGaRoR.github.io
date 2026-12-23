@@ -1,0 +1,10 @@
+heat-impact-7 on fa4bcd3c0: gates PASS 5 / FAIL 0 / NO VERDICT 0 of 5; table.md: pending (heat_impact.js running)
+
+GATE STOL: PASS
+GATE COWL: PASS
+GATE JOIN: PASS
+GATE COOL: PASS
+GATE HEATNET: PASS
+
+FAIL rows: none (no FAIL row in gates.log)
+BATTERY: PASS (run_gates exit 0)
