@@ -3315,9 +3315,32 @@ const dispose = o => {
 // (window.CAGE_COWL_SHELLS, built by _cage_cowl.js's post just before this one): every mesh under them, in the scene's
 // frame (metres, the frame the body table is in), sliced like the body (GEAR_GEN.meshAirframe). The composite answers
 // with the cowl for a station ahead of the body's front, the body otherwise; null pieces give the body back unchanged.
+// WS-554 B: THE TABLE KEPT WHILE THE COWL STANDS. The census (DC-3, Lab, HP) found this slice in every gear build - ~60 ms
+// a build there, the gear layer's largest single cost, on every drag tick of a gear row - while the cowl layer had not run
+// (its shells the same meshes, the same geometry, the same place). The key is exactly what the slice reads: each shell
+// mesh's geometry (uuid, position and index versions) and its world matrix, in order; any change slices again. The
+// table is read-only (meshAirframe's closures over its own arrays), so the kept one answers to the bit
+let COWL_TAB = null;
 function cowlTable() {
   const sh = typeof window !== 'undefined' && window.CAGE_COWL_SHELLS;
   if (!sh || !sh.length || !GG.meshAirframe || typeof THREE === 'undefined') return null;
+  let key = '';
+  for (const s of sh) {
+    if (!s || !s.traverse) continue;
+    let root = s; while (root.parent) root = root.parent;
+    root.updateMatrixWorld(true);
+    s.traverse(o => {
+      if (!o.isMesh || !o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return;
+      const g = o.geometry;
+      key += g.uuid + ':' + g.attributes.position.version + ':' + g.attributes.position.count + ':' + (g.index ? g.index.version + '/' + g.index.count : '-') + ':' + o.matrixWorld.elements.join(',') + ';';
+    });
+  }
+  if (COWL_TAB && COWL_TAB.key === key) return COWL_TAB.AF;
+  const AF = cowlSlice(sh);
+  COWL_TAB = { key, AF };
+  return AF;
+}
+function cowlSlice(sh) {
   const V = [], F = [], q = new THREE.Vector3();
   for (const s of sh) {
     if (!s || !s.traverse) continue;
