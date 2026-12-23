@@ -696,3 +696,5 @@ DMGGEAR GATE DMGGEAR: FAIL   [retry_DMGGEAR.log, exit 1]
       FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
       FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
       FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+
+CARD vs MASTER: see cmp_master.txt (gates whose verdict differs, FAIL rows shared / card-only / master-only). Differing verdicts: DERIVED[0/18] card FAIL (an OOM-killed row) / master PASS; DMGPAGEW, GPSFACE, HOUSEWORKER card FAIL / master PASS; REALREFS, ROLLANIM, WINCH card PASS / master FAIL; DMGGEAR card retry FAIL = master FAIL (same rows).

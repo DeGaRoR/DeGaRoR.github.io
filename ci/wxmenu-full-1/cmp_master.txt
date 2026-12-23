@@ -1,0 +1,127 @@
+CARD (wxmenu-full-1, claude/wx-menu-2 d08f48b61) vs MASTER (wxmenu-full-m1, 30bc6dbc9, run by W8's helper session_01RorUqFCui9LgLAoFtbC3uV, the same 440 node-only core rows + WXMENU on the card; both --jobs=3, both 4-core boxes).
+Both sides' verdicts read by the same reader (W8's gsum.js) from each gate's own GATE line, per shard. Card retries applied (DMGGEAR, INSTANT, STRIPINC); master retries NOT yet run (W8 runs INSTANT and STRIPINC alone on master next).
+
+1. GATES WHOSE VERDICT DIFFERS (per shard):
+   DERIVED [shard 0/18]     card FAIL        master PASS
+   DMGGEAR                  card NO VERDICT  master FAIL
+   DMGPAGEW                 card FAIL        master PASS
+   GPSFACE                  card FAIL        master PASS
+   HOUSEWORKER              card FAIL        master PASS
+   REALREFS                 card PASS        master FAIL
+   ROLLANIM                 card PASS        master FAIL
+   WINCH                    card PASS        master FAIL
+   WXMENU                   card PASS        master MISSING
+   DMGGEAR: the card's battery cut it at 1800 s (NO VERDICT); its retry alone, uncapped: FAIL, and its FAIL rows equal master's word for word.
+   UISMOKE-PHONEFLY: on BOTH sides its own line reads 'GATE UISMOKE: FAIL' after 'Error: the phone test flight is not on the test field (flat true)' (test_ui_smoke.js:584) - the same on both (REDS' reds-phonefly-1 fixes it on master).
+   JOINPARITY: 'GATE JOINPARITY: 3 FAIL' on both sides, the same rows (the helper's own summary.txt calls it NO VERDICT: its reader missed that form).
+   INSTANT, STRIPINC: OOM-killed on BOTH sides' batteries; card retries INSTANT FAIL (4 rows differ) / STRIPINC PASS; master retries to come.
+
+2. FAIL ROWS, per gate red on either side (shards merged): shared / card-only / master-only; 'KNOWN' = the same rows word for word on master.
+   ALTIPORT: shared 0, card-only 10, master-only 10
+      card-only   | FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":0,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+      card-only   | FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 823.2 m MSL, 1404.5 m out (114.3 m over the strip's highest ground; the circuit 305 m))
+      card-only   | FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.2 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.5 m/s for 18.3) but committed - landing it)
+      card-only   | 6 the user's Cub HOME > w11: FAIL HOME > w11            1139 s | dep: turned 254.7 deg (U-turn), roll 200.5 m in, lift-off 105 m | final 335.7 m / 362.6 m, clear 10.6 m (ground) | td sink 0.57 m/s, 13.7 m/s, run 43 m, off -0.2 m | fuel 25.7 L | FAULTS yield (211 member(s) yielded (first: {"beam":47,"cls":"fus","t":1138.1445945785313})); dent (the airframe dented); obstacle (a node inside an obstacle on 2 steps (max 2 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (369 s)
+      card-only   | FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 211 member(s) yielded (first: {"beam":47,"cls":"fus","t":1138.1445945785313}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 2 nodes))
+      card-only   | the metal Cessna: FAIL HOME > tw_ski          833 s | dep: turned 127.1 deg, roll 109.6 m in, lift-off 163.2 m | final 1647.2 m / 812.8 m, clear 18.4 m (ground) | td sink 2.17 m/s, 32.8 m/s, run 262 m, off 4.1 m | fuel 18 L | warnings go-around at 424.4 s; go-around at 612.3 s | FAULTS off-strip (the landing roll left tw_ski's box); prop-strike (the propeller struck (ground, t 820.3)) | phases TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED (363 s)
+      card-only   | FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":0,"dirDeg":131,"gust":0,"refH":10},"mass":877.8,"fuel":25})
+      card-only   | FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 820.3))
+      card-only   | FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":262,"sink":2.17,"V":32.8,"offCentre":4.1,"pastAim":27,"k":1,"three":false,"onStrip":true,"tdIn":37,"stopLeft":35}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 820.3))
+      card-only   | FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 851.4 m MSL, 1647.2 m out)
+      master-only | FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+      master-only | FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+      master-only | FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+      master-only | 6 the user's Cub HOME > w11: FAIL HOME > w11            1141 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 335.8 m / 362.6 m, clear 10.3 m (ground) | td sink 0.76 m/s, 13.8 m/s, run 46 m, off -0.4 m | fuel 25.8 L | FAULTS yield (190 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.9479729568834})); dent (the airframe dented); obstacle (a node inside an obstacle on 2 steps (max 2 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (513 s)
+      master-only | FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 190 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.9479729568834}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 2 nodes))
+      master-only | the metal Cessna: FAIL HOME > tw_ski         1137 s | dep: turned 294.2 deg (U-turn), roll 109.8 m in, lift-off 165.5 m | final 1666.8 m / 824.6 m, clear 18.8 m (ground) | td - | fuel 16.5 L | warnings lineup-timeout at 284.9 s; go-around at 673.3 s; go-around at 889.2 s | FAULTS off-strip (the landing roll left tw_ski's box); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (823 member(s) yielded (first: {"beam":443,"cls":"fus","t":1137.0770831435598})); break (18 member(s) broke); prop-strike (the propeller struck (ground, t 1132.1)); dent (the airframe dented); obstacle (a node inside an obstacle on 4 steps (max 9 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT (695 s)
+      master-only | FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":877.8,"fuel":25})
+      master-only | FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":823,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 823 member(s) yielded (first: {"beam":443,"cls":"fus","t":1137.0770831435598}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 4 steps (max 9 nodes))
+      master-only | FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 823 member(s) yielded (first: {"beam":443,"cls":"fus","t":1137.0770831435598}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 4 steps (max 9 nodes))
+      master-only | FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1666.8 m out)
+   BIOME: shared 1, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   CONTACT: shared 7, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   DERIVED: shared 1, card-only 1, master-only 0
+      card-only   | FAIL list:12 DC-3-alike: NO VERDICT, its process ended first (signal SIGKILL)
+   DESIGNCHECK: shared 3, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   DESTTO: shared 1, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   DMGCLUSTERS: shared 3, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   DMGDAMP: shared 4, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   DMGGEAR: shared 0, card-only 0, master-only 6
+      master-only | FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+      master-only | FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+      master-only | FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+      master-only | FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+      master-only | FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+      master-only | FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+   DMGPAGEW: shared 0, card-only 1, master-only 0
+      card-only   | FAIL  THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE: why.tear 36 of 120 frames, 0 of 132 samples still open (a loose part's goes with it: app.js brkCage)
+   DMGSCAR: shared 2, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   DMGSETTLE: shared 2, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   DMGTYRE: shared 5, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   DMGWALL: shared 2, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   ENGCONFIG: shared 8, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   FLIGHTQ: shared 1, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   FRAMECOST: shared 11, card-only 12, master-only 4
+      card-only   | FAIL cub stand/world.terrainH rose 137.5 -> 149 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+      card-only   | FAIL cub boot/garage:compile/bytes.uniforms rose 990844 -> 1024952
+      card-only   | FAIL cub boot/garage:compile/draws.total rose 6367 -> 6609
+      card-only   | FAIL cub boot/garage:compile/three.frustumTests rose 11006 -> 11231
+      card-only   | FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2042220
+      card-only   | FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68620
+      card-only   | FAIL cessna stand/world.terrainH rose 137.5 -> 149 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+      card-only   | FAIL cessna boot/garage:compile/bytes.uniforms rose 990844 -> 1023700
+      card-only   | FAIL cessna boot/garage:compile/draws.total rose 6367 -> 6607
+      card-only   | FAIL cessna boot/garage:compile/three.frustumTests rose 11006 -> 11231
+      card-only   | FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2182528
+      card-only   | FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77362
+      master-only | FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+      master-only | FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+      master-only | FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+      master-only | FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+   GPSFACE: shared 0, card-only 1, master-only 0
+      card-only   | FAIL   E G2812: the track-up map and the nav page repaint allocating nothing - 16.31 / 0.31 bytes
+   HOUSEWORKER: shared 0, card-only 3, master-only 0
+      card-only   | FAIL cold: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
+      card-only   | FAIL warm: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
+      card-only   | FAIL partial: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
+   JOINPARITY: shared 4, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   LINEUP: shared 6, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   MICRO: shared 1, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   OBSTACLE: shared 1, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   PATCHWORKER: shared 1, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   PAVEXACT: shared 1, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   RADIALDIV: shared 3, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   REALREFS: shared 0, card-only 0, master-only 1
+      master-only | FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
+   ROLLANIM: shared 0, card-only 0, master-only 1
+      master-only | FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+   ROUNDTRIP: shared 3, card-only 3, master-only 0
+      card-only   | FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+      card-only   | FAIL GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)  (door {"row":true,"pill":true,"item":true}; on no page none; still on the panel rain)
+      card-only   | FAIL the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["weather","night"]},{"k":"graphics","secs":["graphics"]},{"k":"audio","secs":["sound"]}])
+   ROUTE: shared 3, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   TAILWHEEL: shared 0, card-only 1, master-only 1
+      card-only   | FAIL I down & out: takes off, flies HOME's circuit and lands (18.93 m/s), the roll-out 0 deg (< 20)
+      master-only | FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+   TAKEOFF: shared 1, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   TAXICLEAR: shared 11, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   TERRAINMATCH: shared 15, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   TOW: shared 1, card-only 1, master-only 0
+      card-only   | FAIL PERF     the glider's frame 4.684 ms without the line, 7.570 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+   TREECRASH: shared 3, card-only 0, master-only 0  (same rows word for word = KNOWN)
+   UNIFY: shared 4, card-only 1, master-only 1
+      card-only   | FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] FAULTS off-strip | judged NO
+      master-only | FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+   WINCH: shared 0, card-only 0, master-only 1
+      master-only | FAIL PERF      the glider's frame 3.899 ms without the line, 6.492 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
+   WINGFLEX: shared 3, card-only 0, master-only 0  (same rows word for word = KNOWN)
+
+3. W8 NOTES on the card-only rows (reading only, no verdict changed):
+   - UNIFY card-only: 'GRAPHICS is the door to the one graphics screen ... still on the panel rain' and 'the setup screen's sections: FLY ..., VIEW, SKY & WORLD time/weather, GRAPHICS' - both name the setup screen the weather menu changes.
+   - ALTIPORT: the same 10 rows red on both sides; their numbers differ (the game day's wind reads {"kts":0,...} on the card, {"kts":1,...} on master; the Cessna's tw_ski: card off-strip/undamaged-fail, master broke up).
+   - FRAMECOST card-only: stand/world.terrainH 137.5 -> 149 (cub, cessna) and boot/garage:compile rises (uniform bytes, draws, frustum tests); garage:landing rises are on both sides with other numbers.
+   - HOUSEWORKER card-only: cold/warm/partial 'every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, ... s_strip/hut)'.
+   - ROUNDTRIP card-only: 'the first 40 frames of each flight link nothing ... (links 3 / 0 / 0)'.
+   - DERIVED shard 0 card-only row: 'FAIL list:12 DC-3-alike: NO VERDICT, its process ended first (signal SIGKILL)' - an OOM kill, not a measured red: W8 retries DERIVED alone on the card.
+   - Wall-clock rows (measured on a loaded 4-core box; a TIMING reading, not a verdict on the card): TOW 'PERF the glider's frame ... ms' (card), WINCH 'PERF ... ms' (master), GPSFACE 'allocating nothing - 16.31 / 0.31 bytes' (card), ROLLANIM '64.1 bytes / frame (bound 64)' (master).
+   - REALREFS master-only: 'PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final' (reads a branch).
