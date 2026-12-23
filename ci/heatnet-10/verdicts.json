@@ -3589,32 +3589,62 @@
  {
   "id": "PREMISES",
   "line": 54,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PREMISES: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "BLDLIGHT",
   "line": 54,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE BLDLIGHT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PARKING",
   "line": 54,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PARKING: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "FENCES",
   "line": 54,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FENCES: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ROCKS",
   "line": 54,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ROCKS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WATERRAMP",
   "line": 54,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WATERRAMP: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PIERS",

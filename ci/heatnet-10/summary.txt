@@ -1,4 +1,4 @@
-COUNTS 285 PASS / 32 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 125 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 291 PASS / 32 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 119 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -813,12 +813,18 @@ SITE             line53  PASS
     GATE SITE: PASS
 HONESTY          line53  PASS
     GATE HONESTY: PASS
-PREMISES         line54  PENDING
-BLDLIGHT         line54  PENDING
-PARKING          line54  PENDING
-FENCES           line54  PENDING
-ROCKS            line54  PENDING
-WATERRAMP        line54  PENDING
+PREMISES         line54  PASS
+    GATE PREMISES: PASS
+BLDLIGHT         line54  PASS
+    GATE BLDLIGHT: PASS
+PARKING          line54  PASS
+    GATE PARKING: PASS
+FENCES           line54  PASS
+    GATE FENCES: PASS
+ROCKS            line54  PASS
+    GATE ROCKS: PASS
+WATERRAMP        line54  PASS
+    GATE WATERRAMP: PASS
 PIERS            line55  PENDING
 SCENERYED        line55  PENDING
 PATCHFAR         line55  PENDING
