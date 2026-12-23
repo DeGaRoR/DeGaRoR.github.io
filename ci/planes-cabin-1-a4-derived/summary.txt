@@ -1,3 +1,40 @@
-IN PROGRESS — [run_gates] 13/18 jobs done · running DERIVED/13 142 s, DERIVED/14 32 s
-GATE lines so far:
+DONE — planes-cabin-1-a4-derived, ref 5612afd65adce5abc8e7f7bb6348f7a50dc4d0b6 (build 17ad0f7f2b99, built here).
+Counts: 17 shards PASS, 1 shard FAIL (17/18), 0 CUT, 0 NO VERDICT, no OOM kill. DERIVED: FAIL.
 
+shard | GATE line
+0/18 | GATE DERIVED: PASS
+1/18 | GATE DERIVED: PASS
+2/18 | GATE DERIVED: PASS
+3/18 | GATE DERIVED: PASS
+4/18 | GATE DERIVED: PASS
+5/18 | GATE DERIVED: PASS
+6/18 | GATE DERIVED: PASS
+7/18 | GATE DERIVED: PASS
+8/18 | GATE DERIVED: PASS
+9/18 | GATE DERIVED: PASS
+10/18 | GATE DERIVED: PASS
+11/18 | GATE DERIVED: PASS
+12/18 | GATE DERIVED: PASS
+13/18 | GATE DERIVED: PASS
+14/18 | GATE DERIVED: PASS
+15/18 | GATE DERIVED: PASS
+16/18 | GATE DERIVED: PASS
+17/18 | GATE DERIVED: FAIL
+
+Every FAIL row, word for word (shard 17/18):
+  FAIL list:106 Spitfire (WIP)
+  with its lines:
+    == list:106 Spitfire (WIP)  derived reads on: s1X
+       called in one plain build: derived 2, over 0
+       (settled: NOT the same after 6 builds)
+       the stand   objects 779/779  same  (noise 4)  layers that read every row: on [], off []
+       s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+       s1X        -> 2        objects 779/779  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+       s1X        -> 3.2      objects 779/779  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+    1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 1 failures; crew runs saved in the ticks: 8
+    FAIL list:106 Spitfire (WIP)
+    2 aeroplanes here: 1 the same in both modes, 1 differ (list:106), 0 without a verdict
+  GATE DERIVED: FAIL
+  (the three DIFFER objects at @1, @559 (edWellWing) and @637 differ only in AEROSKIN_SURF 0 vs 1, s1X -> 0; full lines in run.log)
+
+Totals: DERIVED FAIL 1631.9 s [18 shards], wall 7548.7 s (jobs 2), BATTERY: FAIL, exit 1.
