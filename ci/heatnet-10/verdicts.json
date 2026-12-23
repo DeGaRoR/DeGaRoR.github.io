@@ -1412,38 +1412,77 @@
  {
   "id": "DMGCERT",
   "line": 23,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGCERT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGGEAR",
   "line": 23,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE DMGGEAR: FAIL"
+  ],
+  "rows": [
+   "  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)",
+   "  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)",
+   "  FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)",
+   "  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)",
+   "  FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)",
+   "  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke"
+  ]
  },
  {
   "id": "GEARFALL",
   "line": 23,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE GEARFALL: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WILGAGEAR",
   "line": 23,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WILGAGEAR: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SKIS",
   "line": 23,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE SKIS: FAIL (7)"
+  ],
+  "rows": [
+   "  FAIL builds/cub_2026-09-20_corrected.json: def 4f568e062d9f, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 92c4c3242a44 / 4ca749961afd)",
+   "  FAIL builds/jodel_2026-09-20_corrected.json: def d0da4394d5bc, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base 9ea24a29c4b0 / c9f7b25e9ea7 / d2c30578b0e1)",
+   "  FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def 0772f3fabc28, sheet 9e05ebe66589, 300 steps 9d2f1c78cee2 (base 2338b1dd0e7f / 9e05ebe66589 / 9d2f1c78cee2)",
+   "  FAIL bugReports/cessnaFloatsWOrks.json: def 81b8e686ae71, sheet cf274d3c334c, 300 steps 84d8e4a015f8 (base d007f378c201 / cf274d3c334c / 84d8e4a015f8)",
+   "  FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def cbf5b643abce, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)",
+   "  FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def 0802e007e052, sheet 92c375c98868, 300 steps c23f52c66f3b (base ca02248bb6d2 / 92c375c98868 / c23f52c66f3b)",
+   "  FAIL builds/candidates/carbon_cub_ss.json: def 253f2cd8daa1, sheet 924834f2cdda, 300 steps fb7e5546378d (base 951fb723ce84 / 924834f2cdda / fb7e5546378d)"
+  ]
  },
  {
   "id": "WORKSHOP",
   "line": 23,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WORKSHOP: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "EXPERIENCE",
