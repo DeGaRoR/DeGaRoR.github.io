@@ -199,3 +199,152 @@ GATE FLIGHTQ: FAIL (1)
 [run_gates] 7/14 jobs done · running DESTTO/1 812 s, ROUTE/0 218 s
 [run_gates] 7/14 jobs done · running DESTTO/1 843 s, ROUTE/0 248 s
 [run_gates] 7/14 jobs done · running DESTTO/1 873 s, ROUTE/0 278 s
+[run_gates] 7/14 jobs done · running DESTTO/1 903 s, ROUTE/0 308 s
+[run_gates] 8/14 jobs done · running DESTTO/1 933 s, ROUTE/1 18 s
+[run_gates] 8/14 jobs done · running DESTTO/1 963 s, ROUTE/1 48 s
+[run_gates] 8/14 jobs done · running DESTTO/1 993 s, ROUTE/1 78 s
+[run_gates] 8/14 jobs done · running DESTTO/1 1023 s, ROUTE/1 108 s
+[run_gates] 8/14 jobs done · running DESTTO/1 1053 s, ROUTE/1 138 s
+[run_gates] 8/14 jobs done · running DESTTO/1 1083 s, ROUTE/1 168 s
+[run_gates] 8/14 jobs done · running DESTTO/1 1113 s, ROUTE/1 198 s
+[run_gates] 8/14 jobs done · running DESTTO/1 1143 s, ROUTE/1 228 s
+=== DESTTO ===
+--- shard 0/3 (401.8 s) ---
+ltd:cub: ok (219 s) [shard 0/3]
+  air:cub: ok (53 s) [shard 0/3]
+  air:metal: ok (124 s) [shard 0/3]
+DESTTO: 0 failure(s), 401 s [shard 0/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (1164.3 s) ---
+ltd:metal: ok (745 s) [shard 1/3]
+  ltd:jodel: ok (281 s) [shard 1/3]
+  store:cub: 1 failed (138 s) [shard 1/3]
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+DESTTO: 1 failure(s), 1164 s [shard 1/3]
+GATE DESTTO: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (441.4 s) ---
+ltd:floats: ok (249 s) [shard 2/3]
+  ltd:twinFloats: ok (192 s) [shard 2/3]
+DESTTO: 0 failure(s), 441 s [shard 2/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+[run_gates] 9/14 jobs done · running ROUTE/1 258 s, ROUTE/2 9 s
+[run_gates] 9/14 jobs done · running ROUTE/1 288 s, ROUTE/2 39 s
+[run_gates] 9/14 jobs done · running ROUTE/1 318 s, ROUTE/2 69 s
+[run_gates] 10/14 jobs done · running ROUTE/2 99 s
+[run_gates] 10/14 jobs done · running ROUTE/2 129 s
+[run_gates] 10/14 jobs done · running ROUTE/2 159 s
+[run_gates] 10/14 jobs done · running ROUTE/2 189 s
+[run_gates] 10/14 jobs done · running ROUTE/2 219 s
+=== ROUTE ===
+--- shard 0/3 (320.1 s) ---
+model: ok
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 944 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:cub: ok (92 s) [shard 0/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 985 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:dest: ok (115 s) [shard 0/3]
+  fly:cub/student: WP1 89 m of 174, +3.9 m
+  fly:cub/student: WP2 165 m of 258, -5.9 m
+  fly:cub/student: WP3 33 m of 150, -0.1 m
+  fly:cub/student: WP4 21 m of 150, -0.8 m
+  fly:cub/student: WP5 0 m of 150, +1.7 m
+  fly:cub/student: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 952 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.17 m/s past); route 80-632 s, min 151 m agl, reversals 52.5/45.6
+  persona:student: ok (98 s) [shard 0/3]
+ROUTE: 0 failure(s), 320 s [shard 0/3]
+GATE ROUTE: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (319.9 s) ---
+fly:jodel: WP1 63 m of 150, +3.5 m
+  fly:jodel: WP2 142 m of 232, -6.0 m
+  fly:jodel: WP3 30 m of 150, -0.3 m
+  fly:jodel: WP4 20 m of 150, -0.5 m
+  fly:jodel: WP5 0 m of 150, +1.3 m
+  fly:jodel: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>LOITER in 759 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.56 m/s past); route 102-609 s, min 151 m agl, reversals 2.0/15.2
+  fly:jodel: 1 failed (134 s) [shard 1/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 985 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:dest-air: ok (97 s) [shard 1/3]
+  fly:cub/hamfist: WP1 76 m of 150, +4.5 m
+  fly:cub/hamfist: WP2 114 m of 201, -5.6 m
+  fly:cub/hamfist: WP3 26 m of 150, +0.5 m
+  fly:cub/hamfist: WP4 17 m of 150, -1.5 m
+  fly:cub/hamfist: WP5 0 m of 150, +2.6 m
+  fly:cub/hamfist: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.1 s (worst 0.51, the hand-over's first 10 s -0.36 m/s past); route 82-632 s, min 149 m agl, reversals 103.0/87.7
+  persona:hamfist: ok (89 s) [shard 1/3]
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+ROUTE: 1 failure(s), 320 s [shard 1/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (225.6 s) ---
+fly:metal: WP1 113 m of 183, +5.2 m
+  fly:metal: WP2 324 m of 433, -9.5 m
+  fly:metal: WP3 63 m of 150, -1.2 m
+  fly:metal: WP4 38 m of 150, -1.4 m
+  fly:metal: WP5 0 m of 150, +1.9 m
+  fly:metal: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 710 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.50 m/s past); route 84-428 s, min 151 m agl, reversals 2.3/23.9
+  fly:metal: 2 failed (134 s) [shard 2/3]
+  fly:cub/club: WP1 76 m of 156, +4.0 m
+  fly:cub/club: WP2 128 m of 216, -5.7 m
+  fly:cub/club: WP3 27 m of 150, -0.5 m
+  fly:cub/club: WP4 17 m of 150, -1.0 m
+  fly:cub/club: WP5 0 m of 150, +1.3 m
+  fly:cub/club: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.10 m/s past); route 80-630 s, min 151 m agl, reversals 5.6/4.8
+  persona:club: ok (92 s) [shard 2/3]
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
+ROUTE: 2 failure(s), 225 s [shard 2/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+(exit code 1)
+=== TOW ===
+--- shard 0/3 (250.1 s) ---
+ok   LAUNCH   the motorglider (engine off, 304 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 13.1 s, 24.7 m/s, 175 m down the runway; released at 364 m, 47 s (the top of the launch (the line 65 deg up)); 370 m at most; the line 4.88 kN at most (weak link 6.0 kN, k 2500 N/m, c 872 N s/m); the car on the runway (0 corner samples off it)
+ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.2-34.4 m/s, bank 0.7 deg at most, 353 m at the end
+ok   RELEASE  the key at 100 m: off at 100.1 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
+ok   WEAK     a 1.2 kN weak link: the weak link broke (3.6 kN) at 1.6 s, 1.0 m up - the glider let go, never dragged past its link
+ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 49 s: CLIMB -> GLIDE; 40 s after the release 301 m up at 24.9 m/s
+ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.3 (0.0), 0.8 deg (13.1 s at 24.7 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 2.9 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.7 (0.7), 3.4 deg (15.0 s at 26.5 m/s); archaeopteryx - CG release: at rest -7.9 deg; to 10 m/s: pitch -10.8 at its lowest (2.9 under its base), bank 4.4 deg; to the lift-off: -10.8 (2.9), 4.4 deg (8.8 s at 16.9 m/s) | the nose hook (before): at rest -7.9 deg; to 10 m/s: pitch -8.4 at its lowest (0.5 under its base), bank 6.9 deg; to the lift-off: -8.4 (0.5), 6.9 deg (8.8 s at 17.2 m/s)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+ok   PERF     the glider's frame 3.672 ms without the line, 5.689 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+[stderr]
+SHARD 0/3: 2 of 5 heavy jobs
+(exit code 1)
+--- shard 1/3 (236.8 s) ---
+ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.3: burn 357 m, downwind 191 m, base 102 m, final 66 m; landed on the runway, 878 m in (364 past the aim), 2.4 m off the centreline, sink 0.24 m/s, 1037 m left (completed)
+ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
+GATE TOW: PASS
+[stderr]
+SHARD 1/3: 2 of 5 heavy jobs
+--- shard 2/3 (312.0 s) ---
+ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 15.5: burn 344 m, downwind 122 m, base 78 m, final 63 m; landed on the runway, 909 m in (395 past the aim), 0.0 m off the centreline, sink 0.37 m/s, 1307 m left (completed)
+GATE TOW: PASS
+[stderr]
+SHARD 2/3: 1 of 5 heavy jobs
+[run_gates] 11/14 jobs done · running TREECRASH/0 23 s
+[run_gates] 11/14 jobs done · running TREECRASH/0 53 s
+[run_gates] 11/14 jobs done · running TREECRASH/0 83 s

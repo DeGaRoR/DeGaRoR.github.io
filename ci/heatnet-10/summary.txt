@@ -1291,44 +1291,44 @@ BENCHTIME        line0  SKIPPED-TIMING (withheld by the runner: its verdict is w
   PER ROW: 1 same word for word / 0 NEW (card only) / 0 only on master
     [same]     FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
 
-### DESTTO: ours FAIL | master PENDING [base log: base.log]
+### DESTTO: ours FAIL | master FAIL [base log: base-extra-b.log (see summary head)]
   ours GATE: [shard 0/3] GATE DESTTO: PASS | [shard 1/3] GATE DESTTO: FAIL | [shard 2/3] GATE DESTTO: PASS
-  base GATE: 
+  base GATE: [shard 0/3] GATE DESTTO: PASS | [shard 1/3] GATE DESTTO: FAIL | [shard 2/3] GATE DESTTO: PASS
   OUR ROWS (1):
       FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
-  MASTER ROWS (0):
-  OUR ROWS NOT WORD FOR WORD ON MASTER (1):
+  MASTER ROWS (1):
       FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
-  PER ROW: 0 same word for word / 1 NEW (card only) / 0 only on master
-    [NEW]      FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+  OUR ROWS NOT WORD FOR WORD ON MASTER (0):
+  PER ROW: 1 same word for word / 0 NEW (card only) / 0 only on master
+    [same]     FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
 
-### ROUTE: ours FAIL | master PENDING [base log: base.log]
+### ROUTE: ours FAIL | master FAIL [base log: base-extra-b.log (see summary head)]
   ours GATE: [shard 0/3] GATE ROUTE: PASS | [shard 1/3] GATE ROUTE: FAIL | [shard 2/3] GATE ROUTE: FAIL
-  base GATE: 
+  base GATE: [shard 0/3] GATE ROUTE: PASS | [shard 1/3] GATE ROUTE: FAIL | [shard 2/3] GATE ROUTE: FAIL
   OUR ROWS (3):
       FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
       FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
       FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
-  MASTER ROWS (0):
-  OUR ROWS NOT WORD FOR WORD ON MASTER (3):
+  MASTER ROWS (3):
       FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
       FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
       FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
-  PER ROW: 0 same word for word / 3 NEW (card only) / 0 only on master
-    [NEW]      FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
-    [NEW]      FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
-    [NEW]      FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
+  OUR ROWS NOT WORD FOR WORD ON MASTER (0):
+  PER ROW: 3 same word for word / 0 NEW (card only) / 0 only on master
+    [same]     FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+    [same]     FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+    [same]     FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
 
-### TOW: ours FAIL | master PENDING [base log: base.log]
+### TOW: ours FAIL | master FAIL [base log: base-extra-b.log (see summary head)]
   ours GATE: [shard 0/3] GATE TOW: FAIL | [shard 1/3] GATE TOW: PASS | [shard 2/3] GATE TOW: PASS
-  base GATE: 
+  base GATE: [shard 0/3] GATE TOW: FAIL | [shard 1/3] GATE TOW: PASS | [shard 2/3] GATE TOW: PASS
   OUR ROWS (1):
     FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
-  MASTER ROWS (0):
-  OUR ROWS NOT WORD FOR WORD ON MASTER (1):
+  MASTER ROWS (1):
     FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
-  PER ROW: 0 same word for word / 1 NEW (card only) / 0 only on master
-    [NEW]    FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+  OUR ROWS NOT WORD FOR WORD ON MASTER (0):
+  PER ROW: 1 same word for word / 0 NEW (card only) / 0 only on master
+    [same]   FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
 
 ### UISMOKE-PHONEFLY: ours NO VERDICT (THROW) | master PENDING [base log: base.log]
   ours GATE: (no GATE line: THROW)
