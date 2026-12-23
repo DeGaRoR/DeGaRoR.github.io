@@ -1,0 +1,198 @@
+[run_gates] 0/9 jobs done · running LABEND 30 s, TAKEOFF 30 s
+[run_gates] 0/9 jobs done · running LABEND 60 s, TAKEOFF 60 s
+[run_gates] 0/9 jobs done · running LABEND 90 s, TAKEOFF 90 s
+[run_gates] 0/9 jobs done · running LABEND 120 s, TAKEOFF 120 s
+[run_gates] 1/9 jobs done · running TAKEOFF 150 s, UNIFY/0 19 s
+[run_gates] 1/9 jobs done · running TAKEOFF 180 s, UNIFY/0 49 s
+[run_gates] 1/9 jobs done · running TAKEOFF 210 s, UNIFY/0 79 s
+[run_gates] 1/9 jobs done · running TAKEOFF 240 s, UNIFY/0 109 s
+[run_gates] 1/9 jobs done · running TAKEOFF 270 s, UNIFY/0 139 s
+[run_gates] 1/9 jobs done · running TAKEOFF 300 s, UNIFY/0 169 s
+[run_gates] 1/9 jobs done · running TAKEOFF 330 s, UNIFY/0 199 s
+[run_gates] 1/9 jobs done · running TAKEOFF 360 s, UNIFY/0 229 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.76 m at the limit; first failure 4.5 m/s, 19.55 m) in 14.6 s CPU, 14.1 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.4 Vr 24.7 Vlof 28.3 (1.16 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax 9.1 deg/s  run 355 m  to 15 m 520 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.8 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+[run_gates] 2/9 jobs done · running UNIFY/0 259 s, UNIFY/1 14 s
+[run_gates] 2/9 jobs done · running UNIFY/0 289 s, UNIFY/1 44 s
+[run_gates] 2/9 jobs done · running UNIFY/0 319 s, UNIFY/1 74 s
+[run_gates] 2/9 jobs done · running UNIFY/0 349 s, UNIFY/1 104 s
+[run_gates] 2/9 jobs done · running UNIFY/0 379 s, UNIFY/1 134 s
+[run_gates] 2/9 jobs done · running UNIFY/0 409 s, UNIFY/1 164 s
+[run_gates] 2/9 jobs done · running UNIFY/0 439 s, UNIFY/1 194 s
+[run_gates] 2/9 jobs done · running UNIFY/0 469 s, UNIFY/1 224 s
+[run_gates] 2/9 jobs done · running UNIFY/0 499 s, UNIFY/1 254 s
+[run_gates] 2/9 jobs done · running UNIFY/0 529 s, UNIFY/1 284 s
+[run_gates] 3/9 jobs done · running UNIFY/0 559 s, UNIFY/2 26 s
+[run_gates] 3/9 jobs done · running UNIFY/0 589 s, UNIFY/2 56 s
+[run_gates] 3/9 jobs done · running UNIFY/0 619 s, UNIFY/2 86 s
+[run_gates] 3/9 jobs done · running UNIFY/0 649 s, UNIFY/2 116 s
+[run_gates] 3/9 jobs done · running UNIFY/0 679 s, UNIFY/2 146 s
+[run_gates] 4/9 jobs done · running UNIFY/0 709 s, UNIFY/3 21 s
+[run_gates] 5/9 jobs done · running UNIFY/3 51 s, LINEUP 18 s
+[run_gates] 5/9 jobs done · running UNIFY/3 81 s, LINEUP 48 s
+[run_gates] 5/9 jobs done · running UNIFY/3 111 s, LINEUP 78 s
+[run_gates] 5/9 jobs done · running UNIFY/3 141 s, LINEUP 108 s
+[run_gates] 5/9 jobs done · running UNIFY/3 171 s, LINEUP 138 s
+=== UNIFY ===
+--- shard 0/4 (721.0 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.0 m off, sink 1.79, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (288.6 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.0 m off, sink 0.40, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.3 m off, sink 0.37, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: FAIL
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (154.4 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.5 m off, sink 0.29, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (175.5 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 3.6 m off, sink 1.71, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+(exit code 1)
+[run_gates] 6/9 jobs done · running LINEUP 168 s, TESTFIELD 26 s
+[run_gates] 6/9 jobs done · running LINEUP 198 s, TESTFIELD 56 s
+[run_gates] 6/9 jobs done · running LINEUP 228 s, TESTFIELD 86 s
+[run_gates] 7/9 jobs done · running LINEUP 258 s, ONEWAYLAND 21 s
+[run_gates] 7/9 jobs done · running LINEUP 288 s, ONEWAYLAND 51 s
+[run_gates] 7/9 jobs done · running LINEUP 318 s, ONEWAYLAND 81 s
+[run_gates] 8/9 jobs done · running LINEUP 348 s
+=== LINEUP ===
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.26 m, 3.53 deg
+GATE LINEUP: FAIL (6)
+(exit code 1)
+=== ONEWAYLAND ===
+4680 of 4680 land the named way
+  no way out on the record (the pilot chooses): xw_rough 0 back the way it came, 10 on ahead; w3 0 back the way it came, 10 on ahead; mn_strip 8 back the way it came, 2 on ahead; w12 10 back the way it came, 0 on ahead; w13 2 back the way it came, 8 on ahead; w14 6 back the way it came, 4 on ahead; w15 8 back the way it came, 2 on ahead; w23 8 back the way it came, 2 on ahead; w24 8 back the way it came, 2 on ahead
+  180 of 180 leave by the strip's own way out
+GATE ONEWAYLAND: PASS
+=== TESTFIELD ===
+THE WORLD
+  made in 18 ms, 0.4 MB of heap (the analytic world: 3344 ms)
+  ok   world.flat: true on the test field, false on the analytic world
+  ok   the test field is made in < 100 ms (18)
+  ok   the test field takes < 8 MB of heap (0.4)
+  ok   the ground is 0 at the strip, the old peak, the old sea, the corners and past them
+  ok   no water anywhere (waterH -Infinity)
+  ok   HOME alone in the registry (HOME)
+  ok   HOME is the analytic record at its apron end (place, line, heading, width, elevation), 2325 m long (13/31), touchdown 20 % in (1100 -> 2325 m)
+  ok   HOME is paved on the test field (surface 5)
+  ok   its site: the hangar, the one building
+  ok   no tree (0)
+  ok   no settlement, road or building box
+  ok   no generated strip, no river, no lake
+  ok   grass everywhere off the strip, paved on it
+THE TRUNK
+  ok   without the switch the analytic world stands whole (SEA, 24686 trees, 528 reaches, the peak)
+  ok   makeWorld(0, {}) is the analytic world
+THE PAGE
+  ok   the loader publishes the Test field in FLYDIY_WORLDS
+  ok   the loader boots the test field (no island fetched)
+  ok   the world's boot passes flat on the test field
+  ok   the physics worker makes the same flat world
+  ok   the phone's flight variant boots the test field (the sessionStorage intent)
+THE CIRCUITS
+  cub: STOPPED completed at HOME, 356 s, touchdown 0.96 m/s at 56 km/h (47 s wall)
+  ok   cub flies the circuit on the test field and arrives
+  jodel: STOPPED completed at HOME, 384 s, touchdown 1.38 m/s at 67 km/h (85 s wall)
+  ok   jodel flies the circuit on the test field and arrives
+  c172: STOPPED completed at HOME, 367 s, touchdown 1.13 m/s at 85 km/h (93 s wall)
+  ok   c172 flies the circuit on the test field and arrives
+  cub on the analytic world: STOPPED completed at HOME, 363 s
+  cub on the test field, analytic strip: STOPPED completed at HOME, 366 s
+  ok   the Cub flies the same circuit on the analytic world as on the flat field, same strip (363 s vs 366 s, the same phases)
+  ok   the 2325 m circuit has the same phases as the analytic one (356 s vs 363 s)
+  25 checks, 0 failed
+GATE TESTFIELD: PASS
+=== LABEND ===
+GATE LABEND: the Lab test field, the take-off way from the stand
+  cub:calm: wind 0.0 m/s -> toward -x (near end), roll from x -79, taxi 152 m, lift-off at 53 s, CLIMB [calm 0.0 m/s, taxi 152 m] (18 s wall)
+  ok   cub:calm a: the take-off toward -x, from the end beside the parking
+  ok   cub:calm b: the roll starts at that end  (109 m from the +x end)
+  ok   cub:calm c: it climbs away  (CLIMB)
+  cub:1.0: wind 1.0 m/s -> toward -x (near end), roll from x -79, taxi 152 m, lift-off at 54 s, CLIMB [calm 1.0 m/s, taxi 152 m] (6 s wall)
+  ok   cub:1.0 a: the take-off toward -x, from the end beside the parking
+  ok   cub:1.0 b: the roll starts at that end  (109 m from the +x end)
+  ok   cub:1.0 c: it climbs away  (CLIMB)
+  cub:1.4d: wind 1.4 m/s -> toward -x (near end), roll from x -79, taxi 152 m, lift-off at 54 s, CLIMB [calm 1.4 m/s, taxi 152 m] (7 s wall)
+  ok   cub:1.4d a: the take-off toward -x, from the end beside the parking
+  ok   cub:1.4d b: the roll starts at that end  (109 m from the +x end)
+  ok   cub:1.4d c: it climbs away  (CLIMB)
+  cub:3.0: wind 3.0 m/s -> toward +x (far end), roll from x -2186, taxi 2448 m, lift-off at 355 s, CLIMB [wind 3.0, taxi 2450 m] (38 s wall)
+  ok   cub:3.0 a: the take-off toward +x, into the wind from the far end
+  ok   cub:3.0 b: the roll starts at that end  (109 m from the far end)
+  ok   cub:3.0 c: it climbs away  (CLIMB)
+  cub:1.6: wind 1.6 m/s -> toward +x (far end), roll from x -2186, taxi 2448 m, lift-off at 356 s, CLIMB [wind 1.6, taxi 2450 m] (33 s wall)
+  ok   cub:1.6 a: the take-off toward +x, into the wind from the far end
+  ok   cub:1.6 b: the roll starts at that end  (109 m from the far end)
+  ok   cub:1.6 c: it climbs away  (CLIMB)
+  c172:1.0: wind 1.0 m/s -> toward -x (near end), roll from x -79, taxi 149 m, lift-off at 60 s, CLIMB [calm 1.0 m/s, taxi 153 m] (30 s wall)
+  ok   c172:1.0 a: the take-off toward -x, from the end beside the parking
+  ok   c172:1.0 b: the roll starts at that end  (109 m from the +x end)
+  ok   c172:1.0 c: it climbs away  (CLIMB)
+GATE LABEND: PASS
+
+──────── summary ────────
+TAKEOFF   FAIL   376.5 s
+UNIFY     FAIL   721.0 s  [4 shards]
+LINEUP    FAIL   366.8 s
+ONEWAYLAND PASS   108.4 s
+TESTFIELD PASS    94.6 s
+LABEND    PASS   131.5 s
+total           1798.8 s
+wall            1219.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+rc=1

@@ -1,0 +1,1 @@
+COMMITHYGIENE: history deepened (git fetch --depth=200 of the sha and master) so origin/master (30bc6dbc9 at fetch) and HEAD have a merge-base (73ecdd7c5); a depth-1 clone fails it with 'no merge-base'.
