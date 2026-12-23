@@ -23,3 +23,5 @@ WITHHELD (17; each gate file and the local scripts it requires / spawns read, br
   Chrome watchdog (every 2 s; a chrome under a line's runner -> its gate killed, SKIPPED-BROWSER) on every line.
 2026-12-23T07:53:52Z line1 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STOL,HEATNET,COOL,JOIN,BENCH,AUDIO -> line1.log
 2026-12-23T08:04:57Z line1 end rc=0
+2026-12-23T08:04:59Z line2 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERIDLE,NIGHTVISIBILITY,NIGHTEXPOSURE,INTROSCENE,INTROSTATE,PACKINPUTS -> line2.log
+2026-12-23T08:05:22Z line2 end rc=0

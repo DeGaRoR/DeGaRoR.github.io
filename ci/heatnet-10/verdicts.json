@@ -62,32 +62,62 @@
  {
   "id": "COVERIDLE",
   "line": 2,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE COVERIDLE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "NIGHTVISIBILITY",
   "line": 2,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE NIGHTVISIBILITY: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "NIGHTEXPOSURE",
   "line": 2,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE NIGHTEXPOSURE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "INTROSCENE",
   "line": 2,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE INTROSCENE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "INTROSTATE",
   "line": 2,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE INTROSTATE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PACKINPUTS",
   "line": 2,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PACKINPUTS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HULLWARM",
