@@ -1,0 +1,8 @@
+job: ws547-3 (Livery)
+ref: 965a72fbfae5f584f59f2d8d536c48ade1a8a718 (claude/ws547-wip; origin tip at fetch: the same)
+HEAD (git rev-parse, detached worktree): 965a72fbfae5f584f59f2d8d536c48ade1a8a718
+build: node flyDiy/tools/build.js exit 0, UTC 2026-12-23T06:22:26Z -> 2026-12-23T06:22:29Z (build 6488a3264f4a); not committed
+run (from flyDiy/): node tools/run_gates.js --no-build --jobs=2 --verbose --only=PHYSPAGES,PLANEFICHE,MEDIA > run.log 2>&1   UTC 2026-12-23T06:22:29Z -> 2026-12-23T06:24:22Z; EXIT=1
+beside: ws554a-g1 R2 (run_gates --jobs=2, DERIVED shards)
+nproc: 4
+node -v: v22.24.0
