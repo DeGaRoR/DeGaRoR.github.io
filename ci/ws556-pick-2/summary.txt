@@ -1,4 +1,4 @@
-RUNNING ws556-pick-2
+RUNNING ws556-pick-2: batch 1 of 2 since 2026-12-23T12:59:53Z
 G1 (not run yet)
 G2 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^== side|^side |DIED|^not run|^all probes)
