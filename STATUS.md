@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T00:13:55Z (UTC)
+- updated: 2026-12-23T00:21:54Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nine64-c reruns HERE (RADIALDIV alone, then TOUR --jobs=4)
-- last progress: 00:13Z a0-cut3-4 DONE (base compared), a0-bisect-twin DONE (first red at 90a50484c engrows-1); a0-reds-1, a0-cut4-8 DONE on helpers
-- queue: empty (helpers: a0-cut3-5 7c, a0-cut4-4 7e, a0-cut4-5 7d, ninefl-5 7f)
+- running job: nine64-c reruns (* Pilot) HERE: RADIALDIV alone --jobs=1, then TOUR --jobs=4; helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, a0-cut4-5 on 7d, ninefl-5 on 7f
+- last progress: 00:21Z nine64-c reruns: RADIALDIV --jobs=1 (run_gate · 
+- queue: empty
 
 ## With helpers / alongside
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
