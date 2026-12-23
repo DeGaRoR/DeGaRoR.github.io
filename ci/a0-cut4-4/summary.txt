@@ -171,7 +171,7 @@ ARCHETYPES FAIL  shards: 0/4 PASS, 1/4 PASS, 2/4 FAIL, 3/4 FAIL
 ## line 17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
 WS087 PASS  [GATE WS087: PASS]
 ## line 18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
-   (not run yet)
+STRIPINC (running / not printed yet)
 ## line 19: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
    (not run yet)
 ## line 20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
