@@ -1,4 +1,5 @@
 DONE a0-bisect-twin: ARCHETYPES twinBush card per commit (the first-parent chain of claude/a0-hp-test-3b, oldest first), then FREIGHT on 13096de6a and 612192425; each commit built locally (never committed)
+FINDING: the twinBush card ("Twin bush hauler: the circuit completes - capsized", "full stop inside 700 s - FLARE at 700 s", GATE ARCHETYPES: FAIL (2)) PASSES on 8dec759d6 and on every step up to 7a4bed598 (+ a0-sound-lab-1), and FIRST FAILS at 90a50484c (+ engrows-1, 9aaa36142); it stays red on 45573ee66 (+ reds-hp3-1) and on fc45f5987 (3b built: confirmed). FREIGHT PASSES on both 13096de6a and 612192425 (the width-1-3 step).
 verdict per commit = FAIL if any card row is FAIL, else PASS; the rows below are the card's own lines word for word
 
 8dec759d6  Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off  PASS

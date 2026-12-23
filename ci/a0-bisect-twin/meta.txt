@@ -3,7 +3,7 @@ runner: WORKER-7 (cloud) itself - no fresh helper could be made (all 5 helper se
 worktree: a detached worktree of this repo; every list line run from its flyDiy/ with bash, in order (run.log heads each with "##### LINE n/N")
 builds: local only (node tools/build.js per commit); never committed or pushed; the worktree is force-checked-out back to 8dec759d6 at the end
 utc start: 2026-12-22T23:46:14Z
-utc end: (running)
+utc end: 2026-12-23T00:12:55Z
 nproc: 4
 node: v22.24.0
 beside it at the start: the last line of a0-cut3-4 (DMGUPLOAD, node-only) on the same 4-CPU container
