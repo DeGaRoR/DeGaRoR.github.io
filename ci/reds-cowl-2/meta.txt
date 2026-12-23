@@ -1,0 +1,7 @@
+job: reds-cowl-2 (* A0 REDS)
+ref asked: eba7fb0ce3a21a87ad153b73061364bd070f3ece; git rev-parse HEAD (worktree add --detach) before the script: eba7fb0ce3a21a87ad153b73061364bd070f3ece (checked); the script then checked out master 8dec759d6 itself (run.txt's HEAD line)
+command, from that worktree's root, detached: OUT=ci/reds-cowl-2 CHROME=/opt/pw-browsers/chromium bash ci/reds-cowl/run.sh
+CHROME=/opt/pw-browsers/chromium (a link to /opt/pw-browsers/chromium-1243/chrome-linux64/chrome; the probe's first choice chromium-1194 is not on this machine); no Playwright/Chromium install
+UTC 2026-12-23T07:11:27Z -> 2026-12-23T07:13:52Z; script exit 0; run.txt ends END 0; node exit 0, page exit 0
+what ran beside: nothing
+nproc: 4   node -v: v22.24.0
