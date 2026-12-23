@@ -1,4 +1,4 @@
-RUNNING a0-rt-reds-1 (a97a80985, built locally after COMMITHYGIENE, HEAD checked) - verdicts from each gate's own GATE line
+DONE a0-rt-reds-1: PASS 7 / FAIL 2 / NO VERDICT 0 / SKIPPED 0 (of 9 gates; UISMOKE PASS x3). Reds ROUNDTRIP FAIL (1) and FRAMECOST FAIL (15) are master's: no row red here that is not red on 8dec759d6 (ROUNDTRIP: the base has 2 more FAIL rows; FRAMECOST: same 15 rows, 4 with lower figures here). BOOTLIFT PASS (red on master).
 
 per line (each gate's own GATE line(s) in that line; UISMOKE's three runs separately):
   L1/12  exit 0 | (no GATE line) | git fetch -q origin master:refs/remotes/origin/master
@@ -52,3 +52,11 @@ FRAMECOST: base = the full FRAMECOST log on exactly 8dec759d6 in claude/ci-resul
     cessna landing/gl.calls       here 69641 -> 71200     | base 69641 -> 77141
   rows red here and not on the base: none.
 BOOTLIFT: PASS here (master's row 'hard ... hard timeout' FAILs on 8dec759d6 - see claude/ci-results-a0-hp3b-bw3 / pl-bootwd-g1 side B): no base run needed for a green gate.
+ROUNDTRIP: no master log existed, so run here on 8dec759d6 as committed (built, no build, HEAD checked), alone: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP -> base_ROUNDTRIP.log, GATE ROUNDTRIP: FAIL (5), 03:14Z-03:30Z.
+  ours FAIL (1): the one row is on the base too (same check, other figure):
+    here: FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+    base: FAIL no background loading in flight: ... (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+  base-only FAIL rows (green here):
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  rows red here and not on the base: none.
