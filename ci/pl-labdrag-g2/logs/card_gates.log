@@ -315,3 +315,14 @@ GATE AUDIO: PASS
 [run_gates] 17/55 jobs done · running DERIVED/2 902 s, DERIVED/3 780 s
 [run_gates] 18/55 jobs done · running DERIVED/2 932 s, DERIVED/4 8 s
 [run_gates] 18/55 jobs done · running DERIVED/2 962 s, DERIVED/4 38 s
+[run_gates] 19/55 jobs done · running DERIVED/4 68 s, DERIVED/5 13 s
+[run_gates] 19/55 jobs done · running DERIVED/4 98 s, DERIVED/5 43 s
+[run_gates] 19/55 jobs done · running DERIVED/4 128 s, DERIVED/5 73 s
+[run_gates] 19/55 jobs done · running DERIVED/4 158 s, DERIVED/5 103 s
+[run_gates] 19/55 jobs done · running DERIVED/4 188 s, DERIVED/5 133 s
+[run_gates] 19/55 jobs done · running DERIVED/4 218 s, DERIVED/5 163 s
+[run_gates] 19/55 jobs done · running DERIVED/4 248 s, DERIVED/5 193 s
+[run_gates] 19/55 jobs done · running DERIVED/4 278 s, DERIVED/5 223 s
+[run_gates] 19/55 jobs done · running DERIVED/4 308 s, DERIVED/5 253 s
+[run_gates] 19/55 jobs done · running DERIVED/4 338 s, DERIVED/5 283 s
+[run_gates] 19/55 jobs done · running DERIVED/4 368 s, DERIVED/5 313 s
