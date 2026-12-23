@@ -4,7 +4,7 @@ UTC start 2026-12-23T02:28:29Z
 UTC end 
 nproc 4
 node v22.24.0
-memory peak used 838 MB of 16087 MB; browser processes seen: 0
+memory peak used 1073 MB of 16087 MB; browser processes seen: 0
 no build in this command (as given). Committed outputs at this ref checked WITHOUT touching the tree: `node flyDiy/tools/build.js --out=<scratch dir>` (build.js has no --check; --out writes only to that dir) gives build b35399d85536 = the committed version.json's build id; index.html, dev.html, sw.js, tools/flight_core.js byte-identical to the committed copies; career_core.17fcaf6d.js present in both. So the committed built files are current for this ref's sources.
 orphan watch: --part children with ppid 1 (of a cut gate) are killed by the poller and listed in run.log
 command (from the repo root, exactly):
