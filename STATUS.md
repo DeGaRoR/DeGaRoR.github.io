@@ -1,8 +1,9 @@
-# WORKER-2 status, 2026-12-23 23:45Z
+# WORKER-2 status, 2026-12-23 23:49Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **reds-ws582-2**, started 23:45Z: RUNNING (partial; a/split.txt as it stands) reds-ws582-2 (* A0 REDS, WS-582 split): run4.sh's two split.js calls on d953d9338, master 30bc6dbc9's built files, no build.; Run across 2 h background tasks (this session's cap): split.js is replayed from the top each task with a resume shim (/tmp/claude-
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -866,6 +867,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-ws582-2 slot 2 ended 23:19 (partial 1ff0ffbd1, 78 runs kept). Split a so far: da62 MINIMAL SET (4): cabin.h, cabin.halfW, cabin.len, cabin.noseGap (designBake undefined vs game birth 1.3155 / 0.6525 / 2.4212 / 1.043); twinBush MINIMAL SET (1): cabin.len (undefined vs 3.2035). The union on the 6 other cards (cross) is next; slot 3 STARTED 23:19
 - 23:32 check: HELPER-A a2 4faa67e3e, 8 of 13: OPENORDER shards 0/1/2 rerun clean = FAIL (2)/(3)/(1) (exit 1, own GATE lines), RWYTREES 1/5 PASS, DERIVED 9-12 PASS. Here DERIVED 0-2 PASS (~15 min each), 3 running. HELPER-D at 8a1f577e1 (L19+). brutus1-g1/g5 still queued
 - livery-bisect-1 (* Livery, urgent) received 23:3x and DROPPED before starting at their word: moved to WORKER-8 as livery-bisect-1b; nothing run, no claude/ci-results-livery-bisect-1 pushed. reds-ws582-2 (paused for it, its 93 kept runs intact) resumed 23:45
+- zones-full-1 DERIVED shards 0-4 PASS here (b43698ef0, ~13 min each); 5-8 STARTED 23:49
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -877,7 +879,6 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | zones-full-1/L08 | 22:39 | end |  |
 | zones-full-1/L07 | 22:09 | end |  |
 | zones-full-1/L06 | 20:47 | end |  |
-| reds-ws582-2 | 23:45 | stopped | RUNNING (partial; a/split.txt as it stands) reds-ws582-2 (* A0 REDS, WS-582 split): run4.sh's two split.js calls on d953d9338, master 30bc6dbc9's built files, no build.; Run across 2 h background tasks (this session's cap): split.js is replayed from the top each task with a resume shim (/tmp/claude-0/s/227682572163/scratchpad/split_resume_shim.js, loaded only into split.js's process by 'node -r'; your files untouched) that reads back an _arch_check run already flown for the same card + the same paths put back, so each run is flown once. a/split.txt and b/split.txt are the last, complete replay |
 | reds-ws582-1/D | 19:43 | end |  |
 | reds-ws582-1/C | 19:06 | end |  |
 | zones-full-1/L05 | 20:10 | end |  |
