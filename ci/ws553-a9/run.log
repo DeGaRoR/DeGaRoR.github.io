@@ -1,0 +1,7 @@
+##### LINE 1/9 2026-12-23T11:10:28Z: test "$(git rev-parse --short=10 HEAD)" = "00dc573261" || { echo WRONG HEAD; exit 9; }
+##### END LINE 1 exit 0 2026-12-23T11:10:28Z
+##### LINE 2/9 2026-12-23T11:10:28Z: mkdir -p ci/ws553-a9 && node tools/build.js > ci/ws553-a9/build.log 2>&1
+##### END LINE 2 exit 0 2026-12-23T11:10:30Z
+##### LINE 3/9 2026-12-23T11:10:30Z: node tools/_panelrules_check.js --show > ci/ws553-a9/panelrules_show.log 2>&1 ; node tools/_panelrules_check.js --selftest > ci/ws553-a9/panelrules_selftest.log 2>&1
+##### END LINE 3 exit 0 2026-12-23T11:12:00Z
+##### LINE 4/9 2026-12-23T11:12:00Z: node tools/ws553_roster_v2.js ci/ws553-a9/roster.json > ci/ws553-a9/roster.log 2>&1

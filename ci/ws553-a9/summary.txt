@@ -1,0 +1,23 @@
+RUNNING ws553-a9: progress 11:18Z
+ref 00dc5732617f36e918927e2b32c95abb0868614a (claude/ws553-dash-a-r1, HEAD checked), built locally (never committed); master 30bc6dbc9 (committed build). ALONE on the container, --jobs=1.
+CARDS: SKIPPED-BROWSER (its part D spawns headless Chrome: _cards_check.js runDom); dropped from line 6's --only list, the rest of the line as written.
+
+per line (run.log):
+  LINE 1/9 2026-12-23T11:10:28Z: test "$(git rev-parse --short=10 HEAD)" = "00dc573261" || { echo WRONG HEAD; exit 9; }
+  END LINE 1 exit 0 2026-12-23T11:10:28Z
+  LINE 2/9 2026-12-23T11:10:28Z: mkdir -p ci/ws553-a9 && node tools/build.js > ci/ws553-a9/build.log 2>&1
+  END LINE 2 exit 0 2026-12-23T11:10:30Z
+  LINE 3/9 2026-12-23T11:10:30Z: node tools/_panelrules_check.js --show > ci/ws553-a9/panelrules_show.log 2>&1 ; node tools/_panelrules_check.js --selftest > ci/ws553-a9/panelrules_selftest.log 2>&1
+  END LINE 3 exit 0 2026-12-23T11:12:00Z
+  LINE 4/9 2026-12-23T11:12:00Z: node tools/ws553_roster_v2.js ci/ws553-a9/roster.json > ci/ws553-a9/roster.log 2>&1
+
+gates_branch.log (PANELRULES,GPSFACE,PANEL,DASH,COMMITHYGIENE):
+
+panelrules selftest:
+    GATE PANELRULES selftest: PASS (7 broken layouts caught)
+
+OPENORDER branch (openorder_branch.log):
+
+OPENORDER master 30bc6dbc9 (openorder_master.log):
+
+apply diffstat (cards changed by --apply, NOT committed):

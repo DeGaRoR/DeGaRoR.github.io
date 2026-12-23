@@ -1,0 +1,8 @@
+job: ws553-a9 (A0 Assist for * Garage · phone UI; ws553-a9.txt on claude/a0-hp3-jobs f504098f8; replaces ws553-a7/a8)
+ref: 00dc5732617f36e918927e2b32c95abb0868614a, detached worktree, lines run with bash from its flyDiy/ (run.log "##### LINE n/9")
+lines 1-8: the job file's command lines word for word, except line 6 without CARDS (browser); line 9: master side (worktree at 30bc6dbc9c454b9a806e1f44de43fb22984d394e, HEAD checked, committed build): node tools/run_gates.js --no-build --jobs=1 --verbose --only=OPENORDER
+committed: the ci/ws553-a9 folder only (no built files, not the applied cards)
+utc start: 2026-12-23T11:10:28Z
+utc end: (running)
+nproc: 4
+node: v22.24.0
