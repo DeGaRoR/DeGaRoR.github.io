@@ -17,3 +17,4 @@ L10: 2026-12-23T03:18:12Z -> 2026-12-23T03:29:35Z exit 0: node tools/run_gates_l
 L11: 2026-12-23T03:29:39Z -> 2026-12-23T03:39:07Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,FMIST,LIGHT,NACLAG,CLOCKBAKE,DMGHEAL
 L12: 2026-12-23T03:39:11Z -> 2026-12-23T04:00:44Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMDIVERGE,PATCHWORKER,FRAMECOST
 L13: 2026-12-23T04:00:48Z -> 2026-12-23T04:25:44Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,GLIDE,TERRAINMATCH,DMGNOSE
+L14: 2026-12-23T04:25:48Z -> 2026-12-23T04:48:01Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCLUSTERS,PLAN,LINEUP,STOL
