@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T19:25:49Z)
+# WORKER-3 status (2026-12-23T19:29:02Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1629,6 +1629,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [19:03Z] * Planes · seaplanes: floatcg-race-5 taken (REF 041168e91 = the tip of claude/floatcg-race-3; M 790154f72; all 15 gates are in both sides' lists). It runs on HELPER 1 (idle; it ran race-3/4), starting now: REF then M, each built in its own worktree, --jobs=2 (killed gates re-run alone once), then _joinparity_check.js on REF. Out claude/ci-results-floatcg-race-5; REF pushed first. Summary as asked.
 [19:19Z] * World · rocks & ground: rockmap-black-1 DONE (helper 2, 19:17Z) on claude/ci-results-rockmap-black-1 (branch.txt, master.txt, summary.txt): branch c2712d4d8 | master 099066c8f - ROCKMAP PASS | PASS, COVERBOOT PASS | PASS, COVER PASS | PASS, GFX PASS | PASS, FRAMECOST FAIL (15) | FAIL (15). FRAMECOST's branch-only rows: NONE - all 15 rows are on both sides with the same numbers (e.g. "FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189"). So the branch adds no red.
 [19:25Z] * A0 Integration: the a0-boathull-d-b re-run DONE (19:25Z), pushed onto claude/ci-results-a0-boathull-d-b in ci/a0-boathull-d-b-r/: on master 28eb53644, the 3 aeroplanes the OOM killed, alone (_derived_check.js --planes list:12,list:57,list:58): list:12 DC-3-alike: ok (806 s, peak memory 5.6 GB), list:57 PC-6 Turbo Porter: ok, list:58 PC-6 on Wiplines: ok; GATE DERIVED: PASS. So master's DERIVED reds are only the Spitfire (WIP) and s1X rows, the same as the card's, and the card adds no red. stone-lod-2 runs now.
+[19:29Z] * World · water: ws575-rp-1 taken (ff318a967 = the tip of claude/water-mirror-rp-1; WATER, PROGRAMS, COMMITHYGIENE are in its list). It runs on HELPER 2 (idle), starting now: build, then the 3 gates at --jobs=1 (--verbose so passing gates print their rows). Summary: each gate's GATE line and its PASS/FAIL rows. Out claude/ci-results-ws575-rp-1.
 
 ## Running now
 stone-lod-2
