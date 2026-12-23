@@ -1,10 +1,11 @@
-RUNNING heatnet-8: L01 of 20 done, PASS 24 / FAIL 0 / NO VERDICT 0 so far
+RUNNING heatnet-8: L02 of 20 done, PASS 46 / FAIL 2 / NO VERDICT 0 so far
 heatnet-8 (* Engines · heat): B = 0b780e28ce014de7df568e89b8cfe8864c8800e7 (claude/engines-heat-wip), the 457 tier:core gates in 20 lines (heatnet8_lines.txt); reds then on M = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master)
-ENV / other verdicts (not counted above, not red): 0; gates not run yet on B: 433
+ENV / other verdicts (not counted above, not red): 0; gates not run yet on B: 409
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), never FAIL; the latest log with a GATE line for a gate wins (a cut gate rerun in a smaller line, then alone)
 
 == THE RED TABLE (red on B = FAIL or NO VERDICT; M = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302)
-  none
+  AUDIO              B: FAIL (2) [B_L02.log]  |  M not run yet
+  STOL               B: FAIL [B_L02.log]  |  M not run yet
 
 == EVERY GATE ON B (table order)
   COVERIDLE          PASS  [B_L01.log]
@@ -31,30 +32,30 @@ verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason
   ATMOS              PASS  [B_L01.log]
   HYPOT              PASS  [B_L01.log]
   BEAMSIMD           PASS  [B_L01.log]
-  SUBSTEP            not run yet
-  PACE               not run yet
-  FLIGHTREC          not run yet
-  AUDIO              not run yet
-  BOOMBOX            not run yet
-  MIXLEAD            not run yet
-  DAY                not run yet
-  CLOCK              not run yet
-  CLOCKBAKE          not run yet
-  CLIMATE            not run yet
-  WEATHERPLAN        not run yet
-  SOILWET            not run yet
-  FOG                not run yet
-  ATMO               not run yet
-  FMIST              not run yet
-  CLOUD              not run yet
-  CLOUDSOFT          not run yet
-  CLOUDGHOST         not run yet
-  FARSLOTS           not run yet
-  RAIN               not run yet
-  SWAY               not run yet
-  GE                 not run yet
-  FLAPS              not run yet
-  STOL               not run yet
+  SUBSTEP            PASS  [B_L02.log]
+  PACE               PASS  [B_L02.log]
+  FLIGHTREC          PASS  [B_L02.log]
+  AUDIO              FAIL (2)  [B_L02.log]
+  BOOMBOX            PASS  [B_L02.log]
+  MIXLEAD            PASS  [B_L02.log]
+  DAY                PASS  [B_L02.log]
+  CLOCK              PASS  [B_L02.log]
+  CLOCKBAKE          PASS  [B_L02.log]
+  CLIMATE            PASS  [B_L02.log]
+  WEATHERPLAN        PASS  [B_L02.log]
+  SOILWET            PASS  [B_L02.log]
+  FOG                PASS  [B_L02.log]
+  ATMO               PASS  [B_L02.log]
+  FMIST              PASS  [B_L02.log]
+  CLOUD              PASS  [B_L02.log]
+  CLOUDSOFT          PASS  [B_L02.log]
+  CLOUDGHOST         PASS  [B_L02.log]
+  FARSLOTS           PASS  [B_L02.log]
+  RAIN               PASS  [B_L02.log]
+  SWAY               PASS  [B_L02.log]
+  GE                 PASS  [B_L02.log]
+  FLAPS              PASS  [B_L02.log]
+  STOL               FAIL  [B_L02.log]
   STRESS             not run yet
   FLIGHTSCRIPT       not run yet
   GEN                not run yet
@@ -466,6 +467,16 @@ verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason
   LAZY               not run yet
 
 == FAIL / THROW ROWS, word for word, per gate (B; then M for the reds)
+  B AUDIO (B_L02.log):
+        FAIL SELF-TEST "the loading keeps the 10 s rule (WS-104)" turns RADIO_LIVE red - MISSED
+        FAIL SELF-TEST 424 / 425 mutations caught
+  B STOL (B_L02.log):
+        FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+        FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+        FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+        FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+        FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
 
 == LOGS
   B_L01.log
+  B_L02.log
