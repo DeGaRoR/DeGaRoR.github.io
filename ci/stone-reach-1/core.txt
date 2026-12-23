@@ -1140,3 +1140,197 @@ GATE FMIST: PASS
 [run_gates] 314/510 jobs done · running CLOUD 574 s, COVERGROW 53 s
 [run_gates] 314/510 jobs done · running CLOUD 604 s, COVERGROW 83 s
 [run_gates] 314/510 jobs done · running CLOUD 634 s, COVERGROW 113 s
+[run_gates] 314/510 jobs done · running CLOUD 664 s, COVERGROW 143 s
+[run_gates] 314/510 jobs done · running CLOUD 694 s, COVERGROW 173 s
+[run_gates] 314/510 jobs done · running CLOUD 724 s, COVERGROW 203 s
+[run_gates] 314/510 jobs done · running CLOUD 754 s, COVERGROW 233 s
+[run_gates] 314/510 jobs done · running CLOUD 784 s, COVERGROW 263 s
+[run_gates] 314/510 jobs done · running CLOUD 814 s, COVERGROW 293 s
+[run_gates] 314/510 jobs done · running CLOUD 844 s, COVERGROW 323 s
+[run_gates] 314/510 jobs done · running CLOUD 874 s, COVERGROW 353 s
+[run_gates] 314/510 jobs done · running CLOUD 904 s, COVERGROW 383 s
+[run_gates] 314/510 jobs done · running CLOUD 934 s, COVERGROW 413 s
+[run_gates] 314/510 jobs done · running CLOUD 964 s, COVERGROW 443 s
+[run_gates] 314/510 jobs done · running CLOUD 994 s, COVERGROW 473 s
+[run_gates] 314/510 jobs done · running CLOUD 1024 s, COVERGROW 503 s
+[run_gates] 314/510 jobs done · running CLOUD 1054 s, COVERGROW 534 s
+[run_gates] 314/510 jobs done · running CLOUD 1084 s, COVERGROW 564 s
+[run_gates] 314/510 jobs done · running CLOUD 1115 s, COVERGROW 594 s
+[run_gates] 314/510 jobs done · running CLOUD 1145 s, COVERGROW 624 s
+[run_gates] 314/510 jobs done · running CLOUD 1175 s, COVERGROW 654 s
+[run_gates] 314/510 jobs done · running CLOUD 1205 s, COVERGROW 684 s
+[run_gates] 314/510 jobs done · running CLOUD 1235 s, COVERGROW 714 s
+[run_gates] 315/510 jobs done · running CLOUD 1265 s, COVERBLOCKS 17 s
+[run_gates] 315/510 jobs done · running CLOUD 1295 s, COVERBLOCKS 47 s
+[run_gates] 315/510 jobs done · running CLOUD 1325 s, COVERBLOCKS 77 s
+[run_gates] 315/510 jobs done · running CLOUD 1355 s, COVERBLOCKS 107 s
+[run_gates] 315/510 jobs done · running CLOUD 1385 s, COVERBLOCKS 137 s
+[run_gates] 315/510 jobs done · running CLOUD 1415 s, COVERBLOCKS 167 s
+[run_gates] 315/510 jobs done · running CLOUD 1445 s, COVERBLOCKS 197 s
+[run_gates] 315/510 jobs done · running CLOUD 1475 s, COVERBLOCKS 227 s
+[run_gates] 315/510 jobs done · running CLOUD 1505 s, COVERBLOCKS 257 s
+=== CLOUD ===
+  ok   the resolve is in the warm list
+257 checks, 0 failed
+GATE CLOUD: PASS
+=== CLOUDSOFT ===
+ok   1 clouds.js: an unlinked depth texture (the scene's or the copy's) re-bound before the copy, a throwing copy caught (depthCopyErr), a good one counted (depthCopies), draw() skips the clouds on a null depth
+  ok   2 page_rig.js: start({ args }) reaches Chrome's command line
+  ---- potato: ?gfx=potato
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:46779/flyDiy/index.html?gfx=potato
+  .    boot gone after 123 s
+  .    PAGE_RIG ok
+  ok   [potato] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: premises: a site"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground"}
+  FAIL [potato] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+  FAIL [potato] the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const A = window.FLYDIY_AA, t = A && A.target && A.targ
+    at Timeout.<anonymous> (/tmp/claude-0/s/624836643916/scratchpad/s3/flyDiy/tools/page_rig.js:244:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+  .    [potato] 512 s
+  ---- aaoff: ?gfx=potato
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:46135/flyDiy/index.html?gfx=potato
+  .    boot gone after 116 s
+  .    PAGE_RIG ok
+  ok   [aaoff] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its rail"}
+  .    the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: rig"}
+  FAIL [aaoff] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+  FAIL [aaoff] the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const A = window.FLYDIY_AA, t = A && A.target && A.targ
+    at Timeout.<anonymous> (/tmp/claude-0/s/624836643916/scratchpad/s3/flyDiy/tools/page_rig.js:244:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+  .    [aaoff] 828 s
+GATE CLOUDSOFT: FAIL
+(exit code 1)
+=== CLOUDGHOST ===
+  ok   a cloud IN FRONT (mean 1 km, the ridge 3 km): the whole share by the ridge's distance, as on 19 Dec
+37/37 checks
+GATE CLOUDGHOST: PASS
+=== FARSLOTS ===
+ok   7 checks
+GATE FARSLOTS: PASS
+=== RAIN ===
+  ok    12a the streaks are made on a day that rains somewhere (while it is still dry here), never on a dry day
+  ok    12b linked off the frame (compileAsync), hidden until the link lands - no draw links it in the frame
+GATE RAIN: PASS
+=== SWAY ===
+  ok    5d still and swaying are ONE program (the same text, the same cache key): no compile more on a first visit
+  ok    5a' (the detector: a loader that does not mark the rigid kinds is caught)  (16 of 16 sway)
+GATE SWAY: PASS
+=== GE ===
+island ceiling: 2797 rectangles, 6172540 points, 0 above it; 0 without one; mean slack 13.55 m
+island ceiling A/B 30 s taxi out of HOME: identical | 55.0 % of node samples skipped (TAXI)
+GATE GE: PASS
+=== FLAPS ===
+GEN : clean CLmax=1.53 Vs=17.6 | flapped CLmax=2.09 Vs=15.0 | ratio=0.856 | drag x3.45
+AP servo: flap after 1 s = 0.200 (rate 0.2/s) | full at t=5 s
+GATE FLAPS: PASS
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(134 checks)
+GATE STOL: PASS
+=== STRESS ===
+GEN   full-deflection abuse: flap 3.0..3.4 deg  strain 0%  NaN=false  OK
+GATE STRESS: PASS
+=== FLIGHTSCRIPT ===
+  ok   5 a sample a second, each with its phase, height and speed  (669 samples for 669.5 s)
+every check passed
+GATE FLIGHTSCRIPT: PASS
+=== GEN ===
+--- shard 0/4 (314.8 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 1/4 (273.4 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 77/77 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 2/4 (267.1 s) ---
+WING (strut-braced, dihedral 3): flap 3.0..3.2 deg | chatter 0.1 deg/s
+QC: 76/76 checks
+GATE GEN: PASS
+--- shard 3/4 (250.5 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+=== PILOT ===
+--- shard 0/3 (241.1 s) ---
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 34 s wall]
+GATE PILOT: PASS
+--- shard 1/3 (206.8 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+--- shard 2/3 (291.8 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+=== PILOTCANFLY ===
+  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  (20.8 s)
+GATE PILOTCANFLY: PASS
+=== NAV ===
+  ok     units: 100 m = 328.1 ft
+  ok     units: degrees wrap and difference
+GATE NAV: PASS
+=== STRIPSURF ===
+(16.3 s)
+GATE STRIPSURF: PASS
+=== SOFTGROUND ===
+(127 s)
+GATE SOFTGROUND: PASS
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 26.5 s CPU, 26.1 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.2 Vr 24.5 Vlof 28.1 (1.16 Vs)  lifts 1 (first at 28.1)  touch-after 0  qMax 9.2 deg/s  run 339 m  to 15 m 504 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+GATE RADIALDIV: FAIL (3)
+(exit code 1)
+[run_gates] 318/510 jobs done · running COVERBLOCKS 287 s, GRASSSIDES 12 s
+[run_gates] 319/510 jobs done · running COVERBLOCKS 317 s, GREENGRASS 23 s
+[run_gates] 320/510 jobs done · running COVERBLOCKS 347 s, LAWN 2 s
+[run_gates] 320/510 jobs done · running COVERBLOCKS 377 s, LAWN 32 s
+[run_gates] 330/510 jobs done · running COVERBLOCKS 407 s, CONTACT 3 s
+[run_gates] 330/510 jobs done · running COVERBLOCKS 437 s, CONTACT 33 s
+[run_gates] 330/510 jobs done · running COVERBLOCKS 467 s, CONTACT 63 s
+[run_gates] 330/510 jobs done · running COVERBLOCKS 497 s, CONTACT 93 s
+[run_gates] 330/510 jobs done · running COVERBLOCKS 527 s, CONTACT 123 s
+[run_gates] 330/510 jobs done · running COVERBLOCKS 557 s, CONTACT 153 s
+[run_gates] 330/510 jobs done · running COVERBLOCKS 587 s, CONTACT 183 s
+[run_gates] 330/510 jobs done · running COVERBLOCKS 617 s, CONTACT 213 s
+[run_gates] 330/510 jobs done · running COVERBLOCKS 647 s, CONTACT 243 s
+[run_gates] 330/510 jobs done · running COVERBLOCKS 677 s, CONTACT 273 s
+[run_gates] 330/510 jobs done · running COVERBLOCKS 707 s, CONTACT 303 s
+[run_gates] 330/510 jobs done · running COVERBLOCKS 737 s, CONTACT 333 s
+[run_gates] 330/510 jobs done · running COVERBLOCKS 767 s, CONTACT 363 s
+[run_gates] 330/510 jobs done · running COVERBLOCKS 797 s, CONTACT 393 s
+[run_gates] 330/510 jobs done · running COVERBLOCKS 827 s, CONTACT 423 s
+[run_gates] 330/510 jobs done · running COVERBLOCKS 857 s, CONTACT 453 s
