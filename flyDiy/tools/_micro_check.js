@@ -486,6 +486,26 @@ const W8 = world(withMicro('w7', MICRO8));
   if (D.P.ZERO() || !O.P.ZERO()) bad.push('the switch');
   verdict(!bad.length, 'pav-zero: off by default with no line; ?pavzero=1 discards an exact-0 alpha right where it is set (both paths, never under a debug view), its own key, nothing else moved, the blend normal and straight' + (bad.length ? ' - ' + bad.join('; ') : ''));
 }
+// ---- 9f. PAV-CEIL (WS-579, 23 Dec: a measurement - the most a mesh trim could save) -------------------------------------------------
+// ?pavceil=1 sends every grass pixel out at the early exit. Pinned: never in the default text; on, that one condition on both paths, a key of its own
+{
+  const file = require.resolve('../src/viewer/pavement.js'), was = require.cache[file], hadLoc = 'location' in global, loc = global.location, THREE = require('../vendor/three.min.js');
+  const inc = ['begin_vertex', 'map_fragment', 'roughnessmap_fragment', 'normal_fragment_maps', 'lights_fragment_end', 'dithering_fragment'].map(x => '#include <' + x + '>').join('\n');
+  const got = {}, bad = [], A = '    if (out0) { diffuseColor = vec4(0.0);', B = '    if (out0 || grassy) { diffuseColor = vec4(0.0);';
+  for (const q of ['', '?pavceil=1']) {
+    delete require.cache[file]; global.location = { search: q }; const P = require(file);
+    const tx = hk => { const sh = { uniforms: {}, _pavU: {}, vertexShader: inc, fragmentShader: inc }; hk(sh); return sh.fragmentShader; };
+    got[q] = { k: P.tableMat(THREE).customProgramCacheKey(), t: tx(P.hookT), s: tx(P.hook) };
+  }
+  delete require.cache[file]; if (was) require.cache[file] = was; if (hadLoc) global.location = loc; else delete global.location;
+  const D = got[''], O = got['?pavceil=1'];
+  for (const k of ['t', 's']) {
+    if (D[k].indexOf(B) >= 0 || D[k].split(A).length !== 2) bad.push(k + ' off: not the shipped exit');
+    if (O[k].split(B).length !== 2 || O[k].replace(B, A) !== D[k]) bad.push(k + ' on: not the one condition');
+  }
+  if (/:ceil/.test(D.k) || !/:ceil/.test(O.k)) bad.push('the key');
+  verdict(!bad.length, 'pav-ceil: never in the default text; ?pavceil=1 sends every grass pixel out at the exit (both paths), its own key, nothing else moved' + (bad.length ? ' - ' + bad.join('; ') : ''));
+}
 // ---- 6. THE EDITOR'S BUMP ROWS (WS-133, the user 30 Nov 13:10: "I can't set the bumpiness through the editor, I should be able") --
 // the inspector writes the strip's micro through PG.microSet; an edited knob moves the ground under a wheel (world.terrainH, what the
 // solver's wheels stand on) and survives the editor's save -> load with the same ground; bumpiness 0 takes the field away
