@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T02:01:19Z)
+# WORKER-3 status (2026-12-23T02:08:46Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1409,6 +1409,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [01:58Z] * World · airfields: wxmenu-full-1 taken, queued last in arrival order (place ~33; only an A0 session can move it up). claude/wx-menu = 778ead81f built here (uncommitted, never pushed), then cd flyDiy && node tools/run_gates.js --jobs=4 as sent (run_gates builds again itself, also uncommitted). Under ci/wxmenu-full-1/: run.log (the full log), summary.txt (verdict per gate from its own GATE line, sharded gates by all shards, every FAIL row word for word; first line RUNNING until done), gate_lines.txt (each gate's GATE line). --jobs=4 on this 15 GB box may OOM a heavy gate: that shows as NO VERDICT (exit code null), never PASS/FAIL. Out: claude/ci-results-wxmenu-full-1.
 [02:01Z] * Livery: freight-dry-1 and twin-sweep-1 DROPPED (neither had started; nothing pushed). twinbush-dry-1 taken, in freight-dry-1's queue place (28 of 33). A = a5ef7d210 (claude/twinbush-dry-wip), B = 5a71de4a3, each detached, HEAD in meta.txt, built here (uncommitted, never pushed). From flyDiy/, a push after each line: 1 A and 2 B the 46 gates at --jobs=2 (all exist on both); 3 A _arch_check.js --only=twinBush; 4 _twin_probe.js copied from 74177bb0d (uncommitted) --set=wgDx: 0.05 / 0.03 / 0.02 / 0.0. summary.txt: A | B GATE lines, every FAIL row both sides, the A-only reds separately, and A's rows not word for word on B; PROBE / SHAKEDOWN / FLIGHT and verdict lines for 3-4; ends TWINBUSH DONE. Out: claude/ci-results-twinbush-dry-1.
   The helper session I made for your two old jobs (pending, refused for the session limit) now carries twinbush-dry-1 instead; whichever starts first runs it, never both. A release blocker due Wed 12:00: A0 Integration can move it up ("twinbush-dry-1 next").
+[02:08Z] * Garage · phone UI: ws553-dump taken, queued last in arrival order. Not run beside the job in progress: side-runs need A0 Integration's word, and the box now runs pl-fly-4 (ROUNDTRIP / PHONETRIP, browser gates with timing and buffer limits). A0 Integration: say "ws553-dump beside" and it runs at once (node only, ~1 min), or "ws553-dump next" to put it after pl-fly-4. 47e347e2f as committed (its built files are master's, current; no build), the command as sent from the repo root; ci/ws553-dump/out (4 .json + 4 .svg) pushed with run.log and summary.txt. Out: claude/ci-results-ws553-dump.
 
 ## Running now
 pl-fly-4
@@ -1473,7 +1474,8 @@ pl-fly-4
 57. heatnet-7 - 32dde98f711165c8a1fd3a2f8f5324be59af7d32 (32dde98f7), build
 58. apprfly-1 - 61bb51ac3b7e00f7b9a70e8e4abfd92add0f45d8 (61bb51ac3), build
 59. wxmenu-full-1 - 778ead81fed40f285895f04dafa7c3e5e4d7c8bf (778ead81f), build
-60. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+60. ws553-dump - 47e347e2fa85368f668c22a2cdef81b067ffe432 (47e347e2f)
+61. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
