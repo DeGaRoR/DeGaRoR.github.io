@@ -29,6 +29,6 @@ B vs A UNSIZED (does the frame alone change today's planes?):
     spitfire HB-HB 6.35->4.95  HF-S6T 2.80->2.05  VX-S6T 0.71->0.81  VX-TPB 0.57->0.21  VX-TPT 0.41->0.24
     cub      all below 1 except HB-HB 1.55->1.19
   members past 1, unsized, A -> B: ls4 116->56, beaver 166->158, dc3 97->100, c172r 97->107, pc6 147->155, spitfire 161->155, cub 20->20.
-atCap totals over the 7 planes: A 25 / B 9 / C 7 / D 3. What is left in D: beaver HB-HB, HR-HR (tail members, not fittings, so --capfit cannot reach them).
+atCap totals over the 7 planes: A 25 / B 9 / C 7 / D 3. What is left in D: beaver HB-HB and HR-HR, pc6 HB-HB. All are tail members, not fittings, so --capfit cannot reach them.
   Converged in 5 rounds: c172r B/D (A/C 12 left), spitfire B/D (A/C 3), cub (all).
 Notes: "map" next to a first-broken member is that member's factor in the variant's final map. cert time per variant is in tables.txt.
