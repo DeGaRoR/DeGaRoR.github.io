@@ -1,5 +1,5 @@
-RUNNING a0-cut3-3: L23 of L25 started 2026-12-23T06:45:36Z
-counts: PASS 102 / FAIL 9 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 1 of 123
+RUNNING a0-cut3-3: L24 of L25 started 2026-12-23T07:03:39Z
+counts: PASS 102 / FAIL 10 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 0 of 123
 
 == one row per gate (verdict from its own GATE line):
   NIGHTVISIBILITY  | PASS   [L04.log]
@@ -123,7 +123,7 @@ counts: PASS 102 / FAIL 9 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this
   SIMWORKER-EDGES  | PASS   [L21.log]
   PILOTMATRIX      | FAIL   [L22.log]
   INSTANT          | FAIL   [L23.log]
-  OPENORDER        | (not run yet, line 24)
+  OPENORDER        | FAIL (9 FAIL rows)   [L24.log]
   DMGDETERMINISM   | SKIPPED-BROWSER (node-only worker): _dmg_determinism_check.js launches Chromium/Playwright
 
 == every FAIL / NO VERDICT row, word for word:
@@ -178,3 +178,14 @@ counts: PASS 102 / FAIL 9 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this
         4 row(s) differ
       GATE INSTANT: FAIL (4 row(s) differ)
       (exit code 1)
+--- OPENORDER: FAIL
+   GATE OPENORDER: FAIL (9)
+      FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+      FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 4 differ
+      FAIL 102 Beaver: the same after PC-6 on Wiplines and after Christen Eagle - spec 1, errors 0, notes 0, drawn 2 differ
+      FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+      FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+      FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+      FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+      FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+      FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ

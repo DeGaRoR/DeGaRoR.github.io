@@ -27,3 +27,4 @@ L20: 2026-12-23T05:38:09Z -> 2026-12-23T05:57:09Z exit 1: node tools/run_gates_l
 L21: 2026-12-23T05:57:12Z -> 2026-12-23T06:30:37Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
 L22: 2026-12-23T06:30:39Z -> 2026-12-23T06:45:34Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
 L23: 2026-12-23T06:45:36Z -> 2026-12-23T07:03:37Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
+L24: 2026-12-23T07:03:39Z -> 2026-12-23T07:47:53Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
