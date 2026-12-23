@@ -792,3 +792,10 @@ L22 SOFTGPU        not run yet
       FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
   WS109 FAIL rows, word for word:
         FAIL 1 at least one Chinook persona flew the approach to 02/20  (0 of 2)
+
+=== DERIVED by shard (WORKER-2 shards 0-8; HELPER-A 9-17 on claude/ci-results-zones-full-1-a2) ===
+DERIVED shard 0/18  PASS  (exit 0)
+DERIVED shard 1/18  PASS  (exit 0)
+DERIVED shard 2/18  PASS  (exit 0)
+DERIVED shard 3/18  PASS  (exit 0)
+DERIVED shard 4/18  PASS  (exit 0)
