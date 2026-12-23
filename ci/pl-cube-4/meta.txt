@@ -1,0 +1,6 @@
+ref: pl-cube-4
+sha: 099066c8f57582858efb8130f9151e255a528e32
+cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --only=PROGRAMS,GARAGEFIRST,BOOT,UISMOKE,ROUNDTRIP,COMMITHYGIENE --jobs=1
+start: 2026-12-23T18:20:34Z
+end: 2026-12-23T18:37:32Z
+node: v22.24.0
