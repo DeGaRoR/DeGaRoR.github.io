@@ -1,0 +1,4 @@
+branch f9aa08876397b402972c87c7a22c2108de520f58 (origin/claude/v2-noisetex-1), built here, uncommitted; master 099066c8f57582858efb8130f9151e255a528e32, built here 17:35Z, uncommitted
+UTC: branch 20:03:26-~20:07, master ~20:07-20:10:23 (run beside the reds-pmbis-2 bisect, at --jobs=1)
+nproc 4, node v22.24.0
+commands (from flyDiy/): node tools/build.js; node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=1 --only=GFX,GROUNDLIB,LOOKS,GREENGRASS,PAVEMENT,KTX2   (PROGRAMS left out: browser)

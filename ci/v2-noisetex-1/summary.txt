@@ -1,0 +1,10 @@
+DONE v2-noisetex-1: NO branch-only red, no red at all. The branch f9aa088763 and master 099066c8f5 each give 6 PASS (GFX, GROUNDLIB, LOOKS, GREENGRASS, PAVEMENT, KTX2); PROGRAMS SKIPPED-BROWSER on both (its chain loads master_bench.js, a browser rig; this worker is node only).
+gate        branch           master
+PROGRAMS    SKIPPED-BROWSER  SKIPPED-BROWSER
+GFX         PASS             PASS
+GROUNDLIB   PASS             PASS
+LOOKS       PASS             PASS
+GREENGRASS  PASS             PASS
+PAVEMENT    PASS             PASS
+KTX2        PASS             PASS
+totals: branch 6 PASS / 0 FAIL / 0 NO VERDICT / 1 SKIPPED; master the same.

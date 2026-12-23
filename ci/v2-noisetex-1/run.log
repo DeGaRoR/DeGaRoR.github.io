@@ -1,0 +1,17 @@
+### branch start 2026-12-23T20:03:26Z load 2.16 2.06 2.06: cd /workspace/wt/v2n/flyDiy && echo "HEAD $(git rev-parse HEAD)" && echo '+ node tools/build.js' && node tools/build.js && echo '+ node tools/run_gates.js --no-build --verbose --jobs=1 --only=GFX,GROUNDLIB,LOOKS,GREENGRASS,PAVEMENT,KTX2   (PROGRAMS: SKIPPED-BROWSER)' && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=1 --only=GFX,GROUNDLIB,LOOKS,GREENGRASS,PAVEMENT,KTX2
+### branch exit 0 2026-12-23T20:06:49Z
+GATE GFX: PASS
+GATE GREENGRASS: PASS
+GATE LOOKS: PASS
+GATE GROUNDLIB: PASS
+GATE KTX2: PASS
+GATE PAVEMENT: PASS
+### master start 2026-12-23T20:06:49Z load 3.28 2.73 2.34: cd /workspace/wt/cube2/flyDiy && echo "HEAD $(git rev-parse HEAD) (built 17:35Z, uncommitted)" && echo '+ node tools/run_gates.js --no-build --verbose --jobs=1 --only=GFX,GROUNDLIB,LOOKS,GREENGRASS,PAVEMENT,KTX2   (PROGRAMS: SKIPPED-BROWSER)' && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=1 --only=GFX,GROUNDLIB,LOOKS,GREENGRASS,PAVEMENT,KTX2
+### master exit 0 2026-12-23T20:10:23Z
+GATE GFX: PASS
+GATE GREENGRASS: PASS
+GATE LOOKS: PASS
+GATE GROUNDLIB: PASS
+GATE KTX2: PASS
+GATE PAVEMENT: PASS
+LANE-V2N DONE 20:10:23
