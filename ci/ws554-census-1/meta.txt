@@ -1,0 +1,14 @@
+job: ws554-census-1 (Planes, fleet fixes, WS-554)
+ref: 291b7e1801819c7e8fc4782a92abc39f9b3a36c5 (claude/planes-ws554-1); git rev-parse HEAD (detached worktree): 291b7e1801819c7e8fc4782a92abc39f9b3a36c5; NOT built (the committed build used, as sent)
+run 1, from flyDiy/ (mkdir -p ci/ws554-census-1 first):
+  node --max-old-space-size=4096 tools/perf/slider_census.js --node --build builds/candidates/dc3_2026-10.json --ticks 6 --out ci/ws554-census-1/dc3_desk.json > ci/ws554-census-1/dc3_desk.log 2>&1
+  UTC start 2026-12-23T04:02:12Z; STOPPED 2026-12-23T05:37:55Z (killed by me at the owner's request, relayed by WORKER-4: "the HP census answered it"); no exit code of its own (killed)
+  reached: 530 of 1073 sliders
+runs 2 and 3 (dc3 phone with --query 'fleet=0&profile=phone'; cub desk with --build builds/cub_2026-09-20_corrected.json): SKIPPED, never started
+WINDOWS UNDER LOAD (tick ms in these windows were taken beside other work; paths and labels unaffected):
+  2026-12-23T04:02:12Z - 2026-12-23T04:14:37Z: twinbush-fast-1 line 3 (ARCHETYPES, run_gates --jobs=2); gsel-ff r2 (firefox + chromium) ended just before the start
+  2026-12-23T04:54:37Z - 2026-12-23T05:29:01Z: a0-3b-final-2 (run_gates --jobs=2: BUILT, COMMITHYGIENE, APSMOOTH, then ARCHETYPES)
+  otherwise alone (2026-12-23T04:14:37Z - 2026-12-23T04:54:37Z, and 2026-12-23T05:29:01Z - the stop)
+dc3_desk.json: the script's own output as it stood at the stop (it parses; rows 530, sliders 1073)
+nproc: 4
+node -v: v22.24.0
