@@ -186,7 +186,7 @@ const FIELD_VIEW = (() => {
         const off = (px, pz) => Math.abs((px - a.x) * dz - (pz - a.z) * dx);
         const e0 = alongX ? off(b.x0, cz) : off(cx, b.z0), e1 = alongX ? off(b.x1, cz) : off(cx, b.z1), near0 = e0 < e1;
         const L = alongX ? H : W, at = near0 ? 6 * k : L - 6 * k, sgn = near0 ? 1 : -1;
-        for (let j = 0; j < 4; j++) { const p = at + sgn * j * 0.45 * k, dash = j >= 2;
+        for (let j = 0; j < 4; j++) { const p = at + sgn * j * 0.3 * k, dash = j < 2;   // (the DASHED pair on the runway's side, the solid pair on the taxiway's: crossed solid-first only when cleared - ICAO pattern A, the user 22 Dec 'the hold short marking')
           for (let q = e; q < (alongX ? W : H) - e; q += dash ? 1.8 * k : 1e9) { const len = dash ? 0.9 * k : (alongX ? W : H) - 2 * e;
             if (alongX) line(q, p, len, t); else line(p, q, t, len); } }
       }
@@ -285,7 +285,7 @@ const FIELD_VIEW = (() => {
         const tu = toU(tcx, tcz), tv0 = Math.sign(toV(tcx, tcz)) || 1;                        // the taxiway's place along the strip, and its side
         const apNear = tv0 * (a.wid / 2), farV = toV((ap.x0 + ap.x1) / 2, (ap.z0 + ap.z1) / 2);
         const apU0 = toU(ap.x0, (ap.z0 + ap.z1) / 2), apU1 = toU(ap.x1, (ap.z0 + ap.z1) / 2), standU = (apU0 + apU1) / 2 + (Math.max(apU0, apU1) - (apU0 + apU1) / 2) * 0.45;
-        const R = 9, dir = -1;                                                                  // the take-off runs toward -u (hdg); R the curves' radius
+        const R = 9, dir = 1;                                                                   // the take-off runs toward +u (along hdg, away from the apron's end); R the curves' radius
         const P = [], q = (p0, p1, p2, k) => { for (let i = 1; i <= k; i++) { const t = i / k, m = 1 - t; P.push([m * m * p0[0] + 2 * m * t * p1[0] + t * t * p2[0], m * m * p0[1] + 2 * m * t * p1[1] + t * t * p2[1]]); } };
         // in (u, v): the stand -> along the apron's middle -> the turn into the taxiway -> down its middle -> the turn onto the centreline -> along it
         const st = [standU, farV], tIn = [tu, farV];
@@ -301,7 +301,27 @@ const FIELD_VIEW = (() => {
         const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
         g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('normal', new THREE.Float32BufferAttribute(new Array(pos.length).fill(0).map((x, i) => i % 3 === 1 ? 1 : 0), 3));
         const wc = canvas(4, 4), wg = wc.getContext('2d'); wg.fillStyle = '#ffffff'; wg.fillRect(0, 0, 4, 4);
-        const lm = mat(texOf(THREE, wc, 1, 1, 1), 2), m = new THREE.Mesh(g, lm); m.name = 'field:taxiline'; m.renderOrder = -55; root.add(m);
+        const lm = mat(texOf(THREE, wc, 1, 1, 1), 2); lm.side = THREE.DoubleSide; const m = new THREE.Mesh(g, lm); m.name = 'field:taxiline'; m.renderOrder = -55; root.add(m);   // (both faces: its quads' winding follows the path's turns)
+      }
+    } catch (e) {}
+    // THE RUNWAY HOLDS (the user 22 Dec: "the hold short marking ... on the runway, the one where plane stop before the take off roll"): where the
+    // pilot holds lined up before its roll - the core's hold nodes, GP_HOLD_IN 110 m in from each end (25_airfield.js; kIn shortens it under 380 m,
+    // mirrored here) - a hold-short bar across the strip between its side lines, 4 m ahead of the hold point: the solid pair on the side the
+    // aeroplane waits, the dashed pair beyond it (ICAO pattern A: lines and gaps 15 cm, dashes 1 m). Its own little sheet: the strip's texture is
+    // 1.8 px a metre along, too coarse for 15 cm lines
+    try {
+      const lenR = a.len, kIn = lenR < 300 ? Math.max(0.3, 0.25 * lenR / 110) : Math.min(1, (0.3 * lenR - 4) / 110), IN = 110 * kIn, AHEAD = 4;
+      const D = 1.05, hw = a.wid / 2 - 1.6, CW = 512, CH = 64, cv = canvas(CW, CH), g = cv.getContext('2d'), R = rng(53), ppm = CH / D, ppx = CW / (2 * hw);
+      g.clearRect(0, 0, CW, CH);
+      const Y = '#c9a43a', lineAt = (y0, dash) => { for (let x = 0; x < CW; x += dash ? 2 * ppx : CW) { g.fillStyle = Y; g.fillRect(x, y0, dash ? ppx : CW, 0.15 * ppm); } };
+      lineAt(0, false); lineAt(0.3 * ppm, false); lineAt(0.6 * ppm, true); lineAt(0.9 * ppm, true);          // canvas top = the waiting side
+      g.globalCompositeOperation = 'destination-out'; for (let k = 0; k < 900; k++) { g.fillStyle = 'rgba(0,0,0,' + (0.25 + R() * 0.5).toFixed(2) + ')'; g.fillRect(R() * CW, R() * CH, 1 + R() * 2, 1); }
+      g.globalCompositeOperation = 'source-over';
+      const tex = texOf(THREE, cv, 1, 1, aniso), hm = mat(tex, 2); hm.transparent = true;
+      const c = Math.cos(a.hdg), sn = Math.sin(a.hdg);
+      for (const T of [0, 1]) {                                                                         // T 0: from the -len/2 end, rolling toward +u; T 1 the other way
+        const sg = T === 0 ? 1 : -1, u = sg * (-a.len / 2 + IN + AHEAD + D / 2);
+        const m = sheet(THREE, a.x + u * c, a.z + u * sn, D / 2, hw, a.hdg + (T === 0 ? 0 : Math.PI), 0.02, hm); m.name = 'field:hold' + T; m.renderOrder = -65; root.add(m);
       }
     } catch (e) {}
     // ---- the sky, the sun and the aeroplane's reflections (baked once, off this sky over this ground)

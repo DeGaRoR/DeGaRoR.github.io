@@ -323022,3 +323022,32 @@ GATE REALBAND was red on three planes whose figures moved by landed, meant chang
 - The guard (A0's ask): GATE SPECFIX's TAIL-GUARD rows on the Chinook STOL (tools/_specfix_tw_probe.js, run by tools/_load_build.js FLYDIY_JOIN_PROBE with FLYDIY_PROBE_SEQ; the load chain gives probes the garage's store, W.__store). Base green; `node tools/_specfix_check.js --tail-mutant` (the merge keeps twOleo) is red on "blade -> strut -> blade: the spec as before" (76 fields). Only the spec row sees it: the physics and a reload stay clean because clampSpec drops a stale twOleo on every build and load (TAIL-STRUT) - the leftover is in the saved file, not in the flight. ~22 s added to SPECFIX.
 - (A harness trap found on the way: the crew layer draws the cabin floor LATE - CAGE_PAGE.late, drained by _cage_ui.js right after the build, or a microtask. A probe that rebuilds synchronously and looks at once sees no floor; the TAIL-GUARD probe drains PAGE.late as the page does. The page itself always had its floor.)
 
+## LAB-MENU - THE MAIN MENU IS LAB / SANDBOX / STORY, AND THE LAB HAS ITS OWN ADDRESS (22 Dec 2026, A0)
+
+- **Why** (the user, 22 Dec ~02:10-02:25): "Maybe we should have the lab under the main menu, would be cleaner? All devices
+  launch the menu, we can select lab, sandbox or story. Remove the rest. Story would then show a list of saves or a new
+  carreer ... Anyone can access anything (for now), and we publish a lab only under a new URL too. If minimal settings have
+  been selected, buttons career and sandbox are greyed out. You can still click them, but there is a warning message before.
+  Under the laptop settings, there is a warning, but the buttons aren't greyed out." Then "keep the options under the main
+  menu pls", "We could imagine the lab can be installed as a separate PWA, without carrying the full game", and "Put the
+  mission editor under the dev tab in the menu options for now pls".
+- **What** (welcome.js): the menu's rows are Lab (the phone profile on any device - remembered, flydiy.experience), Sandbox,
+  Story (its own screen: Continue, New career, New career with no tutorial, Careers...) and Settings (the graphics card, plus a
+  developer line: the Mission editor). Every device reaches it, the phone too (G2203's "no menu on the phone" is gone; the
+  phone's Lab row is its garage). Below the full game's minimum (out.below: an integrated / phone part, 2 threads; or a phone)
+  or on the 0 rung, Story and Sandbox are greyed (.wdim) but stay buttons: a warning card first (Open ... anyway / back); on
+  the 1 Laptop rung (or class) a warning line only. WS-455's one-time offer card is gone (the menu is the choice); out.offer
+  no longer exists. Garage only left the menu (the Lab is it); the Mission editor is Settings' developer line and a button in
+  the options' DEV tab (app.js, the editors' section).
+- **The Lab's address** (build.js): lab/index.html is the shipped index.html under `<base href="../">` (every relative URL is
+  the game's own: nothing copied) with `window.FLYDIY_LAB_SITE = true` ahead of profile.js / welcome.js (the phone profile, the
+  garage mode, no card, no menu; the device gate only), its own manifest (lab/manifest.webmanifest, scope lab/, the Lab's name
+  from profile.js EXP) and title; lab/sw.js is sw.js over its own cache (flydiy-lab-media-v1), registered by storage.js with
+  scope lab/ - the same media-only rule (pages never cached, GATE PWA W4), so the install holds what the Lab fetched and never
+  the island. The in-game Main menu row is hidden there; GRAPHICS' "Switch to" opens the full game's folder. Both lab/ files
+  are built outputs (BASE_OUTPUTS, GENERATED, COMMITHYGIENE's BUILT).
+- **Gates**: EXPERIENCE re-pinned (1a/1b/1d/1f hold `below` - the greying - and that no decision carries an offer; 4b every
+  device reaches the menu; 4c the Lab row; 5a-5c the Lab's address); GFX section 11 re-pinned (the rows, the careers one press
+  further inside Story) and extended (the Lab row, the greying, the warning card both ways, the 0 / 1 rungs, Settings'
+  developer line); STORYPACK 18 re-pinned (the Mission editor's two ways in); PWA W8 (the Lab's install). TUTORLOCK 6 holds
+  unchanged (the row moved into Story with its words).

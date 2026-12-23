@@ -797,6 +797,12 @@ console.log('GATE GFX');
 //     graphics card on a first run; ?mode=sandbox on a forced welcome = today's path (the card alone, the pick, no menu);
 //     the localhost skip and the rigs unchanged (nothing shown, nothing held); FLYDIY_MODE written by welcome.js alone;
 //     no new device test anywhere else.
+//     LAB-MENU (A0 22 Dec; the user: "All devices launch the menu, we can select lab, sandbox or story. Remove the rest. Story would
+//     then show a list of saves or a new carreer"; the Mission editor "under the dev tab in the menu options"): RE-PINNED, not
+//     weakened - the menu's rows are now Lab / Sandbox / Story / Settings (Garage only and the Mission editor left it by ruling),
+//     and every career check below runs one press further, inside Story's own screen (the same rows, the same data-mode keys,
+//     the same assertions). New: the Lab row, the greying below the minimum (still a button, a warning card first, back = the
+//     menu), the warning line on the Laptop rung, Settings' developer line (the Mission editor).
 const modes = async () => {
   const wsrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'welcome.js'), 'utf8');
   const ww = { navigator: {} }; ww.window = ww;
@@ -860,9 +866,10 @@ const modes = async () => {
   { const w = await pg('', PAGES, Object.assign({}, seen));
     ok(w.screen() === 'menu' && w.FLYDIY_MODE === null && !!w.FLYDIY_WELCOME, 'Pages, a returning player: the menu first, the load held, the mode not chosen');
     const rows = w.$(x => x.className.split(' ').includes('wmode'));
-    ok(!w.mode('continue') && !w.mode('career').disabled && !/coming/.test(w.mode('career').textContent) && !w.mode('sandbox').disabled &&
-       w.mode('garage').disabled && !w.mode('settings').disabled && /graphics: 4 gamer/.test(w.mode('settings').textContent),
-       'the rows: no Continue (no career saved), New career LIVE (G2740), Sandbox, Garage only disabled, Settings naming the preset');
+    ok(rows.map(b => b.dataset.mode).join() === 'lab,sandbox,story,settings' && !w.mode('story').disabled && !/coming/.test(w.mode('story').textContent) && !w.mode('sandbox').disabled &&
+       !w.mode('lab').disabled && !w.mode('garage') && !w.mode('missions') && !w.mode('continue') && !w.mode('career') && /graphics: 4 gamer/.test(w.mode('settings').textContent) &&
+       !rows.some(b => b.className.split(' ').includes('wdim')) && !w.$(x => x.className === 'wwarn').length,
+       'LAB-MENU: the rows are Lab, Sandbox, Story (LIVE, G2740), Settings naming the preset - no Garage only, no Mission editor, the careers inside Story; a 3080: nothing greyed, no warning');
     ok(rows.every(b => b.getAttribute('title') === null), 'no row says anything in title= (R17: nothing hover-only)');
     let got = 'unresolved'; w.FLYDIY_WELCOME.then(p => { got = p; });
     w.mode('sandbox').onclick(); await tick(); await tick();
@@ -873,7 +880,7 @@ const modes = async () => {
   // Delete (asked inside the menu); a broken document skipped; 'dev' never listed
   const doc = (name, extra) => JSON.stringify(Object.assign({ mode: 'career', v: 3, sheds: {}, career: Object.assign({ id: 'x', name, started: '2026-10-13' }, extra || {}) }));
   const IX = st => { try { return JSON.parse(st['flydiy.careers']); } catch (e) { return null; } };
-  { const w = await pg('', PAGES, Object.assign({}, seen));
+  { const w = await pg('', PAGES, Object.assign({}, seen)); w.mode('story').onclick(); await tick();   // (LAB-MENU: the careers are inside Story)
     ok(!w.mode('continue') && !w.mode('careers'), 'no career saved: no Continue, no Careers... row');
     w.mode('career').onclick(); await tick(); await tick();
     const X = IX(w.store), id = w.FLYDIY_CAREER_ID;
@@ -881,14 +888,14 @@ const modes = async () => {
        'New career (none saved): FLYDIY_MODE career, a new id ' + id + ' named "your career", listed and the last; no fresh flag');
   }
   { const main = doc('your career'), saved = { 'flydiy.career.main': main, 'flydiy.career.fresh': '1' };
-    const w = await pg('', PAGES, Object.assign({}, seen, saved));
+    const w = await pg('', PAGES, Object.assign({}, seen, saved)); w.mode('story').onclick(); await tick();   // (LAB-MENU: the careers are inside Story)
     const X = IX(w.store);
     ok(!!w.mode('continue') && /“your career” · started 2026-10-13/.test(w.mode('continue').textContent) && !!w.mode('careers') && X && X.ids.join() === 'main' && X.last === 'main' && w.store['flydiy.career.main'] === main,
        "G2740's career migrated in place: the index's first entry 'main', its key and bytes kept; Continue names it with a line");
     ok(!('flydiy.career.fresh' in w.store) && !Object.keys(w.store).some(k => /\.prev$/.test(k)), 'the fresh flag retired (cleared), no .prev backup made');
     w.mode('continue').onclick(); await tick(); await tick();
     ok(w.FLYDIY_MODE === 'career' && w.FLYDIY_CAREER_ID === 'main' && w.store['flydiy.career.main'] === main, "Continue: the career 'main', its document untouched");
-    const w2 = await pg('', PAGES, Object.assign({}, seen, { 'flydiy.career.main': main }));
+    const w2 = await pg('', PAGES, Object.assign({}, seen, { 'flydiy.career.main': main })); w2.mode('story').onclick(); await tick();   // (LAB-MENU: the careers are inside Story)
     ok(/beside your other one/.test(w2.mode('career').textContent), 'New career says it starts beside the others (no backup, nothing replaced)');
     w2.mode('career').onclick(); await tick(); await tick();
     const X2 = IX(w2.store), id = w2.FLYDIY_CAREER_ID;
@@ -903,7 +910,7 @@ const modes = async () => {
     'flydiy.career.c3': doc('your career 3', { story: { beat: 'open', open: true } }),
     'flydiy.career.dev': doc('the dev career'),
     'flydiy.careers': JSON.stringify({ ids: ['main', 'c1', 'c2', 'dev', 'c3', 'c9'], last: 'c1' }) });
-  { const w = await pg('', PAGES, many());
+  { const w = await pg('', PAGES, many()); w.mode('story').onclick(); await tick();   // (LAB-MENU: the careers are inside Story)
     ok(/“the floats one” · the story · 3 of 8/.test(w.mode('continue').textContent), 'Continue = the last played (c1), its name and its story step (T2: 3 of 8)');
     const X = IX(w.store);
     ok(X.ids.join() === 'main,c1,c2,c3' && X.last === 'c1' && w.store['flydiy.career.c2'] === '{broken', "the index: 'dev' never listed, an id with no document (c9) gone, the broken c2 kept on its key");
@@ -939,12 +946,12 @@ const modes = async () => {
     act('main', 'continue').onclick(); await tick(); await tick();
     ok(w.FLYDIY_MODE === 'career' && w.FLYDIY_CAREER_ID === 'main' && IX(w.store).last === 'main' && w.screen() === 'none', "the list's Continue: that career, made the last played");
   }
-  { const w = await pg('', PAGES, many());
+  { const w = await pg('', PAGES, many()); w.mode('story').onclick(); await tick();   // (LAB-MENU: the careers are inside Story)
     w.mode('careers').onclick();
     w.$(x => x.className === 'wlink' && x.textContent === 'back')[0].onclick(); await tick(); await tick();
-    ok(w.screen() === 'menu' && !!w.mode('continue') && w.FLYDIY_CAREER_ID === undefined, 'the list\'s back: the menu again, nothing chosen');
+    ok(w.screen() === 'menu' && !!w.mode('continue') && w.FLYDIY_CAREER_ID === undefined, 'the list\'s back: Story\'s screen again (LAB-MENU), nothing chosen');
   }
-  { const w = await pg('', PAGES, Object.assign({}, seen, { 'flydiy.career.main': '{broken' }));
+  { const w = await pg('', PAGES, Object.assign({}, seen, { 'flydiy.career.main': '{broken' })); w.mode('story').onclick(); await tick();   // (LAB-MENU: the careers are inside Story)
     ok(!w.mode('continue') && !w.mode('careers') && !w.mode('career').disabled && w.store['flydiy.career.main'] === '{broken', 'a broken career save: no Continue, the menu still opens, the document kept on its key');
   }
   // ?mode=career (no menu): the last played; none -> a new one
@@ -993,6 +1000,43 @@ const modes = async () => {
   // so the menu follows here; the page boots the phone garage)
   { const w = await pg('', PAGES, {}, { userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) Mobile', userAgentData: { mobile: true } }, 'Adreno (TM) 740');
     ok(w.screen() !== 'card' && !w.$(x => x.className === 'wlink' && /try anyway/.test(x.textContent)).length, 'a phone: no device card, no "try anyway" (screen: ' + w.screen() + ')'); }
+  // LAB-MENU: the Lab row - the garage mode (the phone profile where there is one: this stub has none, profile.js's half is GATE EXPERIENCE's)
+  { const w = await pg('', PAGES, Object.assign({}, seen));
+    let got = 'unresolved'; w.FLYDIY_WELCOME.then(p => { got = p; });
+    w.mode('lab').onclick(); await tick(); await tick();
+    ok(w.FLYDIY_MODE === 'garage' && w.screen() === 'none' && got === null, 'LAB-MENU: the Lab row - the menu gone, FLYDIY_MODE garage (the phone garage)'); }
+  // Story's back: the menu again
+  { const w = await pg('', PAGES, Object.assign({}, seen)); w.mode('story').onclick(); await tick();
+    w.$(x => x.className === 'wlink' && x.textContent === 'back')[0].onclick(); await tick(); await tick();
+    ok(w.screen() === 'menu' && !!w.mode('lab') && !!w.mode('story') && w.FLYDIY_MODE === null, 'LAB-MENU: Story\'s back - the main menu again, nothing chosen'); }
+  // below the minimum (the user's EliteBook, an HD 620): Story and Sandbox greyed, still buttons; a warning card first; back = the menu
+  { const HD = 'ANGLE (Intel, Intel(R) HD Graphics 620 (0x00005916) Direct3D11 vs_5_0 ps_5_0, D3D11)';
+    const w = await pg('', PAGES, { 'flydiy.welcome': JSON.stringify({ gpu: WL.cleanGpu(HD), preset: 'potato' }) }, nav, HD);
+    const dim = k => !!w.mode(k) && w.mode(k).className.split(' ').includes('wdim');
+    ok(w.screen() === 'menu' && dim('sandbox') && dim('story') && !dim('lab') && !dim('settings') && !w.mode('sandbox').disabled && !w.mode('story').disabled &&
+       w.$(x => x.className === 'wwarn').length === 1 && /minimum/.test(w.$(x => x.className === 'wwarn')[0].textContent),
+       'LAB-MENU: an HD 620 - Story and Sandbox greyed but still buttons, the Lab and Settings not; one warning line naming the minimum');
+    w.mode('sandbox').onclick(); await tick();
+    const warn = w.$(x => x.className === 'wplay' && x.dataset.act === 'proceed')[0];
+    ok(w.screen() === 'menu' && !!warn && /anyway/.test(warn.textContent) && w.FLYDIY_MODE === null && !w.mode('sandbox'), 'LAB-MENU: the greyed Sandbox pressed - a warning card first (proceed / back), nothing chosen yet');
+    w.$(x => x.className === 'wlink' && x.dataset.act === 'back')[0].onclick(); await tick(); await tick();
+    ok(w.screen() === 'menu' && !!w.mode('sandbox') && w.FLYDIY_MODE === null, 'LAB-MENU: ...back - the menu again');
+    w.mode('sandbox').onclick(); await tick();
+    w.$(x => x.className === 'wplay' && x.dataset.act === 'proceed')[0].onclick(); await tick(); await tick();
+    ok(w.FLYDIY_MODE === 'sandbox' && w.screen() === 'none', 'LAB-MENU: ...proceed - the sandbox, as asked');
+    const w2 = await pg('', PAGES, { 'flydiy.welcome': JSON.stringify({ gpu: WL.cleanGpu(HD), preset: 'potato' }) }, nav, HD);
+    w2.mode('story').onclick(); await tick(); w2.$(x => x.className === 'wplay' && x.dataset.act === 'proceed')[0].onclick(); await tick(); await tick();
+    ok(!!w2.mode('career') && !!w2.mode('careerSkip') && w2.FLYDIY_MODE === null, 'LAB-MENU: the greyed Story, proceeded - Story\'s own screen (New career, no tutorial ...)'); }
+  // the 0 rung chosen on a strong card: greyed too (the user: "If minimal settings have been selected"); the 1 Laptop rung: a warning line, nothing greyed
+  { const w = await pg('', PAGES, Object.assign({ 'flydiy.gfx': JSON.stringify({ preset: 'laptop' }) }, seen));
+    ok(w.mode('sandbox').className.split(' ').includes('wdim') && w.mode('story').className.split(' ').includes('wdim'), 'LAB-MENU: the 0 rung chosen (a 3080) - Story and Sandbox greyed');
+    const w2 = await pg('', PAGES, Object.assign({ 'flydiy.gfx': JSON.stringify({ preset: 'potato' }) }, seen));
+    ok(!w2.mode('sandbox').className.split(' ').includes('wdim') && !w2.mode('story').className.split(' ').includes('wdim') && w2.$(x => x.className === 'wwarn').length === 1,
+       'LAB-MENU: the 1 Laptop rung - a warning line, nothing greyed'); }
+  // Settings' developer line: the Mission editor (the user: "under the dev tab in the menu options")
+  { const w = await pg('', PAGES, Object.assign({}, seen)); w.mode('settings').onclick();
+    const me = w.$(x => x.className === 'wlink' && x.dataset.act === 'missions')[0];
+    ok(!!me && /Mission editor/.test(me.textContent) && /location\.href = 'tools\/mission_editor\.html'/.test(String(me.onclick)), 'LAB-MENU: Settings carries the developer line - the Mission editor, opening tools/mission_editor.html'); }
   // the CSS: every row a 48 px target or more, three greys and one accent, IBM Plex Sans
   const css = (/const CSS = `([\s\S]*?)`;/.exec(wsrc) || [])[1] || '';
   const mh = /#welcome \.wmode \{[^}]*min-height:(\d+)px/.exec(css);

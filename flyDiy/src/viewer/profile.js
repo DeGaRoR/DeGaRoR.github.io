@@ -231,6 +231,9 @@
   // the switch from the menu: remembered, and the page loaded again in it (a ?profile= dropped, or it would win)
   P.expSwitch = name => {
     if (!P.expSet(name)) return false;
+    // LAB-MENU: THE LAB'S OWN ADDRESS (lab/index.html, FLYDIY_LAB_SITE) is the Lab alone - the full game is the folder above it
+    // (the page's <base> is ../, so './' is the game's index), opened there; the Lab's switch back is the game's menu
+    if (W.FLYDIY_LAB_SITE && name !== 'phone') { try { W.location.assign(new URL('./', W.document.baseURI).href); } catch (e) { return false; } return true; }
     try {
       const L = W.location, q2 = (L.search || '').replace(/([?&])profile=(phone|desktop)(&|$)/, (x, a, b) => (b ? a : '')).replace(/[?&]$/, '');
       if (q2 !== (L.search || '')) L.replace(L.pathname + q2 + (L.hash || '')); else L.reload();
@@ -240,6 +243,8 @@
   let q = '';
   try { q = (W.location && W.location.search) || ''; } catch (e) {}
   const m = /[?&]profile=(phone|desktop)(&|$)/.exec(q);
-  if (m) P.set(m[1], '?profile=' + m[1]);
+  // LAB-MENU: the Lab's own address (lab/index.html sets FLYDIY_LAB_SITE before this block) is the phone profile whatever was asked
+  if (W.FLYDIY_LAB_SITE) P.set('phone', P.EXP.phone + '\'s own address (lab/)');
+  else if (m) P.set(m[1], '?profile=' + m[1]);
   else if (P.expGet() === 'phone') P.set('phone', 'the player chose ' + P.EXP.phone + ' (' + EXP_KEY + ')');
 })();

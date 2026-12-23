@@ -12,6 +12,13 @@
 //   3. the full game's lists: the phone rung out of the welcome's pills and the graphics rungs (shown only while it is the
 //      choice), the runtime step-down never lands on it from the full game (gfx_settings.js HW decide, extracted);
 //   4. the switch in GRAPHICS, either way, and the welcome's offer card.
+// LAB-MENU (A0, 22 Dec, the user the same night: "have the lab under the main menu ... All devices launch the menu, we can select
+// lab, sandbox or story ... If minimal settings have been selected, buttons career and sandbox are greyed out. You can still click
+// them, but there is a warning message before"; "we publish a lab only under a new URL too"): THE OFFER CARD IS GONE BY RULING -
+// the menu's Lab row is the choice. Sections 1 and 4 were re-pinned on it, NOT weakened: the same detection (below the full game's
+// minimum) is held, now as what greys the menu (out.below) instead of what raised the card (out.offer, which must no longer exist);
+// 4b now holds that every device reaches the menu and the Lab row takes the phone profile; section 5 is new: the Lab's own address.
+// The menu's rows, the greying and the warning card are pressed in a DOM by GATE GFX section 11.
 // usage: node tools/_experience_check.js
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
@@ -31,21 +38,21 @@ const ok = (c, what, more) => { console.log((c ? '  ok   ' : '  FAIL ') + what +
   const HD = 'ANGLE (Intel, Intel(R) HD Graphics 620 (0x00005916) Direct3D11 vs_5_0 ps_5_0, D3D11)', G1060 = 'ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 3GB (0x00001C02) Direct3D11 vs_5_0 ps_5_0, D3D11)';
   const seen = JSON.stringify({ gpu: WL.cleanGpu(HD), preset: 'laptop' });
   const a = D(desk(HD)), b = D(desk(HD), { 'flydiy.welcome': seen }), c = D(desk(HD), { 'flydiy.experience': 'desktop' }), d = D(desk(HD), { 'flydiy.experience': 'phone' });
-  ok(a.offer === true && !!a.below && b.offer === true && !c.offer && !d.offer,
-    '1a an HD 620 (the user\'s EliteBook) with no choice is offered the light experience - on a first visit and on a card already seen; a choice made (either way) is never asked again',
-    [a.offer, a.below, b.offer, c.offer, d.offer].join(', '));
+  ok(!!a.below && !!b.below && !!c.below && !!d.below && ![a, b, c, d].some(x => 'offer' in x),
+    '1a an HD 620 (the user\'s EliteBook) is below the full game\'s minimum - first visit, card seen, either choice made (it greys the menu\'s Story and Sandbox); no offer card any more (LAB-MENU)',
+    [a.below, b.below, c.below, d.below, [a, b, c, d].map(x => 'offer' in x).join('/')].join(', '));
   const e = D(desk(G1060)), f = D(desk(G1060, { threads: 2 })), g = D(desk('NVIDIA GeForce RTX 3080', { threads: 16 }));
-  ok(!e.offer && f.offer === true && /2 processor threads/.test(f.below || '') && !g.offer, '1b a GTX 1060 on 4 threads is not offered; on 2 threads it is (the processor); a 3080 is not', [e.offer, f.offer, f.below, g.offer].join(', '));
+  ok(!e.below && /2 processor threads/.test(f.below || '') && !g.below, '1b a GTX 1060 on 4 threads is not below the minimum; on 2 threads it is (the processor); a 3080 is not', [e.below, f.below, g.below].join(', '));
   const ph = { gpu: 'Adreno (TM) 650', webgl2: true, mem: 8, threads: 8, uaMobile: true, ua: 'Mozilla/5.0 (Linux; Android 13) Mobile Chrome/148', coarse: true, fine: false, minSide: 400 };
   ph.mobile = !!WL.mobileWhy(ph);
   const p1 = D(ph), p2 = D(ph, { 'flydiy.experience': 'desktop' });
-  ok(p1.profile === 'phone' && !p1.offer && p2.profile !== 'phone' && !p2.offer, '1c a phone is the phone profile with no card; a phone whose player chose the full game keeps it', [p1.profile, p2.profile].join(', '));
+  ok(p1.profile === 'phone' && p1.screen === 'none' && p2.profile !== 'phone' && !!p1.mobile, '1c a phone is the phone profile with no card (the menu follows: LAB-MENU); a phone whose player chose the full game keeps it', [p1.profile, p1.screen, p2.profile].join(', '));
   const r1 = WL.decide(desk(HD), store({}), '', { userAgent: 'Mozilla/5.0 Chrome/148', webdriver: true }, 'degaror.github.io'), r2 = D(desk(HD), {}, '', 'localhost'),
         r3 = D(desk(HD), {}, '?gfx=laptop'), r4 = D(desk(HD), {}, '?profile=desktop'), r5 = D(desk(HD), {}, '?profile=phone');
-  ok(![r1, r2, r3, r4, r5].some(x => x.offer), '1d never offered to a rig, on localhost, beside ?gfx= or ?profile=', [r1, r2, r3, r4, r5].map(x => !!x.offer).join(', '));
+  ok(![r1, r2, r3, r4, r5].some(x => 'offer' in x) && [r1, r2, r3].every(x => x.screen === 'none'), '1d a rig, localhost and ?gfx= see no screen; no decision carries an offer', [r1, r2, r3, r4, r5].map(x => x.screen).join(', '));
   const lite = JSON.stringify({ gpu: WL.cleanGpu(HD), preset: 'laptop', exp: 'phone' });
   const h1 = D(desk(HD), { 'flydiy.welcome': lite, 'flydiy.experience': 'desktop' }), h2 = D(desk(HD), { 'flydiy.welcome': lite, 'flydiy.experience': 'phone' });
-  ok(h1.screen === 'welcome' && !h1.offer && h2.screen === 'none' && !h2.offer, '1f a player who took the light experience and then switched to the full game is asked its graphics once (the welcome); still in the light one, nothing', [h1.screen, h2.screen].join(', '));
+  ok(h1.screen === 'welcome' && h2.screen === 'none', '1f a player who took the light experience and then switched to the full game is asked its graphics once (the welcome); still in the light one, nothing', [h1.screen, h2.screen].join(', '));
   ok(a.suggest === 'laptop' && e.suggest === 'retro', '1e the class suggestion is unchanged (GATE GFX holds it): the full game\'s welcome lifts its pick to 1 Laptop itself');
 }
 
@@ -97,9 +104,42 @@ ok(/if \(p === 'laptop' && pp !== 'laptop' && S\.preset !== 'laptop' && !\(W\.PR
 // ---- 4. the switch and the offer card ----
 ok(/const to = W\.PROFILE\.name === 'phone' \? 'desktop' : 'phone';/.test(gsrc) && /b\.onclick = \(\) => W\.PROFILE\.expSwitch\(to\);/.test(gsrc) && /#gfxScreen \.gsHead \.gsBtn\.gsExp\{display:inline-block/.test(gsrc),
    '4a GRAPHICS switches the experience either way (remembered, loaded again), on every screen (the sideways phone\'s head keeps it)');
-ok(/const offer = d\.offer \? showExperience\(API\.env, d\)/.test(wsrc) && /if \(x === 'phone' && W\.PROFILE && W\.PROFILE\.name === 'desktop'\) W\.PROFILE\.set\('phone'/.test(wsrc) &&
-   /if \(d\.screen === 'none' && md\.mode && !d\.offer\) return;/.test(wsrc),
-   '4b the welcome offers it first (the light experience at once: its own preset, no menu; the full game goes on to its welcome and menu)');
+ok(!/showExperience|d\.offer/.test(wsrc) && /if \(d\.screen === 'none' && md\.mode\) return;/.test(wsrc) && /return md\.mode \? md\.mode : showMenu\(API\.env, d, W\.localStorage\);/.test(wsrc) &&
+   !/W\.PROFILE\.name === 'phone'\) return 'garage'/.test(wsrc),
+   '4b LAB-MENU: no offer card; every device - the phone too - reaches the menu unless the mode is known (the Lab\'s address, ?mode=, a rig)');
+ok(/row\('lab', [^\n]*\n?[^\n]*takeExp\('phone'\); done\('garage'\);/.test(wsrc) && /if \(P\.name !== x && P\.set\) P\.set\(x, /.test(wsrc) && /full\('Sandbox', \(\) => \{ takeExp\('desktop'\); done\('sandbox'\); \}\)/.test(wsrc),
+   '4c the menu\'s Lab row takes the phone profile (remembered) into the garage mode; Sandbox and Story take the trunk back');
+
+// ---- 5. THE LAB'S OWN ADDRESS (LAB-MENU: lab/index.html sets FLYDIY_LAB_SITE before profile.js and welcome.js) ----
+{
+  const ww = { navigator: {}, FLYDIY_LAB_SITE: true }; ww.window = ww;
+  vm.runInNewContext(wsrc, Object.assign({ window: ww }, ww));
+  const WL = ww.WELCOME, st = { getItem: () => null };
+  const env = { gpu: 'NVIDIA GeForce RTX 3080', webgl2: true, mem: 8, threads: 16, mobile: false, uaMobile: false, ua: 'Mozilla/5.0 Chrome/148', coarse: false, fine: true, minSide: 1080 };
+  const l1 = WL.decide(env, st, '', { userAgent: 'Mozilla/5.0 Chrome/148' }, 'degaror.github.io'), l2 = WL.decide(Object.assign({}, env, { webgl2: false }), st, '', { userAgent: 'Mozilla/5.0 Chrome/148' }, 'degaror.github.io');
+  const m1 = WL.decideMode('', { userAgent: 'Mozilla/5.0 Chrome/148' }, 'degaror.github.io'), m2 = WL.decideMode('?mode=sandbox', { userAgent: 'Mozilla/5.0 Chrome/148' }, 'degaror.github.io');
+  ok(l1.screen === 'none' && l1.profile === 'phone' && l2.screen === 'gate' && m1.mode === 'garage' && m1.lab && m2.mode === 'garage',
+    '5a the Lab\'s address: no graphics card, no menu, the phone profile, the garage mode (whatever ?mode= says); a browser without WebGL2 still gets the device gate',
+    [l1.screen, l1.profile, l2.screen, m1.mode, m2.mode].join(', '));
+  const loc = { search: '?profile=desktop', pathname: '/flyDiy/lab/', hash: '', assigned: null, reload() {}, replace() {}, assign(u) { loc.assigned = u; } };
+  const ls = {}, W = { FLYDIY_LAB_SITE: true, location: loc, localStorage: { getItem: k => (k in ls ? ls[k] : null), setItem: (k, v) => { ls[k] = String(v); } },
+    document: { baseURI: 'https://degaror.github.io/flyDiy/', documentElement: { classList: { toggle: () => {} } }, createElement: () => ({ style: {} }), addEventListener: () => {} },
+    addEventListener: () => {}, matchMedia: () => ({ matches: false }), sessionStorage: null };
+  W.window = W;
+  let err = null; try { vm.runInNewContext(psrc, { window: W, URL }); } catch (e) { err = e.message; }
+  const P = W.PROFILE; if (P) P.expSwitch('desktop');
+  ok(!err && P && P.name === 'phone' && loc.assigned === 'https://degaror.github.io/flyDiy/' && ls['flydiy.experience'] === 'desktop',
+    '5b profile.js on the Lab\'s address: the phone profile even under ?profile=desktop; the switch to the full game opens the folder above (the game\'s menu)', [err, P && P.name, loc.assigned].join(', '));
+  const lab = (() => { try { return fs.readFileSync(path.join(ROOT, 'lab', 'index.html'), 'utf8'); } catch (e) { return ''; } })();
+  ok(/<base href="\.\.\/">\n<script>window\.FLYDIY_LAB_SITE = true;<\/script>\n<link rel="manifest" href="lab\/manifest\.webmanifest">/.test(lab) && lab.indexOf('<title>' + W.PROFILE.EXP.phone + '</title>') >= 0 &&
+     lab.indexOf('window.FLYDIY_LAB_SITE = true') < lab.indexOf('P.EXP = {'),
+    '5c the built lab/index.html: <base href="../">, FLYDIY_LAB_SITE set before profile.js, its own manifest, the Lab\'s name (profile.js EXP) as its title');
+  // the flag's name is its own: window.FLYDIY_LAB is the perf lab's object (app.js, set on every page) - the first cut of
+  // this branch read that one, and the full game took itself for the Lab's address the moment app.js ran
+  const srcAll = ['src/viewer/app.js', 'src/viewer/storage.js', 'src/viewer/update_now.js', 'src/viewer/garage.js'].map(p => { try { return fs.readFileSync(path.join(ROOT, p), 'utf8'); } catch (e) { return ''; } }).join('\n');
+  ok(!/FLYDIY_LAB_SITE\s*=(?!=)/.test(srcAll) && !/FLYDIY_LAB_SITE\s*=(?!=)/.test(wsrc) && !/FLYDIY_LAB_SITE\s*=(?!=)/.test(psrc) && !/W\.FLYDIY_LAB\b(?!_)|window\.FLYDIY_LAB\b(?!_)\s*\)/.test(wsrc + psrc),
+    '5d only lab/index.html sets FLYDIY_LAB_SITE; the welcome and the profile never read the perf lab\'s FLYDIY_LAB');
+}
 
 console.log('GATE EXPERIENCE: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));
 process.exit(bad ? 1 : 0);
