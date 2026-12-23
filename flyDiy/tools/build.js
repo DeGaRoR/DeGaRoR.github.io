@@ -713,6 +713,7 @@ const MANIFEST = {
     // has to be in the page; F8 builds it.
     // gfx_settings.js (G286) before editor.js and app.js: both rails host its
     // menu and app.js applies its saved choice the moment the world exists
+              'gsel.js',   // GSEL (the user 23 Dec, Firefox's destination menu): the game's own open list over every select - before the flyouts and the editor build theirs
               'input.js', 'input_panel.js', 'gfx_settings.js', 'editor.js',
               'edit_history.js',   // EDITOR-WINS 1a (the user 6 Dec): the garage's undo / redo / History (window.EDIT_HISTORY) - after editor.js
               'hangar_switch.js',   // HANGAR-SWITCH (the user 22 Nov): the top bar's hangar icon and its compact list

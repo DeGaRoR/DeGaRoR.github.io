@@ -39,6 +39,8 @@ const VD_JOIN = 25;           // a join from the vehicle goes to the first node 
 const VD_UTURN_COST = 80;     // a U-turn's cost in the router, metres of road
 const VD_JUNCTION_EXTRA = 40; // (TOW-LAUNCH) a U-turn in a side street costs this much more than at an apron
 const VD_TURN_CANDIDATES = 12; // the nearest turning places priced by route()
+const VD_LANE_RAMP = 15;      // (WS-531) the lane's offset changes 1 m in this many metres of road at most
+const VD_LANE_RAMP_END = 10;  // ...and onto the STOP, the leg's last vertex (slow there): a stop 17 m past a junction's turn reaches its lane (DRIVE-TRIP LANE, Cedar Harbour); 10 all along kinked a sharp right turn's way out (CARPLACES' roadster, 1.5 m off)
 
 const vdWrap = a => { a = (a + Math.PI) % (2 * Math.PI); if (a < 0) a += 2 * Math.PI; return a - Math.PI; };
 const vdClamp = (x, a, b) => x < a ? a : x > b ? b : x;
@@ -373,6 +375,119 @@ function vehSiteToWorld(site, X, Z, h) {
   return { x: site.x + c * X - s * Z, z: site.z + s * X + c * Z, hdg: vdWrap(site.hdg + (h || 0)) };
 }
 
+// ---- THE OTHER TRAFFIC (WS-533, the user 22 Dec: "there is no awareness of other AI traffic") ----
+// vehTrafficCap(def, path, loc, uT, others, o): the speed the traffic allows on the path ahead. others: [{ x, z, hx, hz
+// (the way it drives, a unit vector), v (m/s), L, W (its length and width, m) }] in the world frame. o: { aDec, single (the
+// road under the vehicle is single-track), jn (the junctions on the path: [{ s, x, z }]), yieldOff (the yield is waived) }.
+//  - THE ONE AHEAD: a vehicle in the path's corridor ahead (its centre within the two half-widths and 0.4 m of the line) - the
+//    van keeps 2 s + 6 m behind it (v = vLead + (gap - (6 + 2 vLead)) / 2), never more than it can stop for 3 m short of it;
+//    one coming the other way in the corridor is a stopped one (it does not see the van). One coming the other way more
+//    than three quarters of the two half-widths to the left is in its own lane (or squeezing past on a single-track road): not
+//    in the corridor
+//  - MEETING ON A SINGLE-TRACK ROAD (one coming within 60 m): 4 m/s at most, and `bias` 0.9 m to the right (the driver steers
+//    for it): the two squeeze past as on a farm lane
+//  - THE JUNCTION AHEAD (within 40 m): a vehicle that will reach it within 3.5 s from another way (not one driving the van's
+//    way) - the van stops at its stop line (its nose 5 m short); past the stop line it is committed and goes on
+// returns { v, why: 'follow' | 'stop' | 'meet' | 'yield' | null, gap, bias }
+const VT_S0 = 6, VT_TH = 2, VT_STOP = 3, VT_LOOK = 40, VT_YIELD_T = 3, VT_STOPLINE = 5, VT_AYIELD = 3;
+function vehTrafficCap(def, path, loc, uT, others, o) {
+  o = o || {};
+  const P = path.pts, aDec = o.aDec ?? 1.6, half = def.foot.half, front = def.foot.front;
+  const out = { v: Infinity, why: null, gap: Infinity, bias: 0 };
+  if (!others || !others.length || P.length < 2) return out;
+  const look = Math.max(VT_LOOK, uT * uT / (2 * aDec) + 30), me = P[loc.i];
+  // the samples ahead (every second one: the path is sampled at 1 m), the corridor's line
+  const ahead = []; for (let j = loc.i; j < P.length && P[j].s - loc.s < look; j += 2) ahead.push(P[j]);
+  let lead = null, meet = false, meetLat = 0;
+  const bias = o.bias || 0;
+  for (const O of others) {
+    if (Math.abs(O.x - me.x) > look + 10 || Math.abs(O.z - me.z) > look + 10) continue;
+    let bj = null, bd = Infinity;
+    for (const q of ahead) { const d = (O.x - q.x) * (O.x - q.x) + (O.z - q.z) * (O.z - q.z); if (d < bd) { bd = d; bj = q; } }
+    if (!bj) continue;
+    const tx = Math.cos(bj.hdg), tz = Math.sin(bj.hdg);
+    const lat = (O.x - bj.x) * -tz + (O.z - bj.z) * tx;           // + to the right of the path
+    const along = (O.x - bj.x) * tx + (O.z - bj.z) * tz, sO = bj.s + along;
+    const c = (O.hx || 0) * tx + (O.hz || 0) * tz, clear = half + (O.W || 1.8) / 2;
+    if (sO - loc.s <= 0) continue;                                // beside or behind the van's reference point
+    if (c < -0.5 && sO - loc.s < 60) { meet = true; meetLat = Math.min(meetLat, lat); }
+    // (single-track: the van squeezed right by `bias` - a car coming the other way is in the way only if the bodies still overlap)
+    if (o.single && c < -0.5) { if (Math.abs(lat - bias) > clear) continue; }
+    else {
+      // (the van's own line: `bias` off the path - 0 in its lane, the other lane while it overtakes)
+      if (Math.abs(lat - bias) > clear + 0.4) continue;
+      if (c < -0.5 && lat - bias < -0.75 * clear) continue;       // coming the other way in its own lane
+    }
+    const gap = sO - loc.s - front - (O.L || 4.5) / 2;
+    if (o.passing && c > 0.5 && gap > 4 && lat - bias > 0.5) continue;   // (WS-533b: the one being overtaken, to the right of the van's line - not followed while 4 m clear of its tail)
+    if (o.passing && c < -0.5 && gap > 3 * ((o.u || 0) + (O.v || 0))) continue;   // (overtaking: the pass's own law handles one coming; the brake only 3 s from it)
+    if (!lead || gap < lead.gap) lead = { gap, v: c > 0.5 ? Math.max(0, (O.v || 0) * c) : 0, s: sO, L: O.L || 4.5, same: c > 0.5, O };
+  }
+  const cap = (v, why) => { v = Math.max(0, v); if (v < out.v) { out.v = v; out.why = why; } };
+  if (lead) {
+    out.gap = lead.gap; out.lead = lead;
+    cap(Math.min(lead.v + (lead.gap - (VT_S0 + VT_TH * lead.v)) / VT_TH, Math.sqrt(lead.v * lead.v + 2 * aDec * Math.max(0, lead.gap - VT_STOP))), lead.v > 0.3 ? 'follow' : 'stop');
+  }
+  // the squeeze: far enough right that the two bodies clear by 0.25 m (onto the verge: a 3.6 m lane holds no two vehicles), 1.4 m at most
+  if (o.single && meet) { cap(4, 'meet'); out.bias = Math.max(0.5, Math.min(1.4, half + 0.9 + 0.25 + meetLat)); }
+  // the junction ahead: seen as far off as the van needs to stop for it (3 m/s/s); a vehicle from another way that reaches it
+  // before the van is through (its time there < the van's + 3 s) - the van stops at its line. Traffic along the van's own road
+  // (either way) is no conflict; a van that can no longer stop short of the line (at twice that braking) is committed and goes on
+  const lookJ = Math.max(VT_LOOK, uT * uT / (2 * VT_AYIELD) + 25);
+  if (o.jn && !o.yieldOff) for (const J of o.jn) {
+    const dJ = J.s - loc.s; if (dJ < -2) continue; if (dJ > lookJ) break;
+    const stopAt = dJ - front - VT_STOPLINE; if (stopAt < 0 || uT * uT > 2 * 2 * VT_AYIELD * stopAt + 1) break;   // committed (it could not stop short even braking twice as hard)
+    const tV = dJ / Math.max(uT, 3), jh = P[Math.min(P.length - 1, loc.i + Math.max(0, Math.round(dJ - 8)))].hdg, tx = Math.cos(jh), tz = Math.sin(jh);
+    for (const O of others) {
+      const dx = J.x - O.x, dz = J.z - O.z, dO = Math.hypot(dx, dz); if (dO > 200 || dO < 1) continue;
+      if (Math.abs((O.hx || 0) * tx + (O.hz || 0) * tz) > 0.7) continue;   // along the van's road, either way: no conflict
+      const vc = (O.v || 0) * ((O.hx || 0) * dx + (O.hz || 0) * dz) / dO; if (vc < 1) continue;   // not coming to it
+      if ((dO - 4) / vc > tV + VT_YIELD_T) continue;
+      cap(Math.sqrt(2 * VT_AYIELD * Math.max(0, stopAt)), 'yield'); break;
+    }
+    break;   // the nearest junction only
+  }
+  return out;
+}
+
+// (WS-533b, the user 23 Dec: "The car should attempt overtaking when blocked or slowed down too much by another vehicle,
+// it's more fun") IS THE WAY CLEAR TO OVERTAKE `lead` (vehTrafficCap's, a vehicle driving the van's way)? The pass planned:
+// the van gathers speed at VP_ACC up to vPass (its own target, at least the lead's + VP_DV) until its tail is VP_BACK past
+// the lead's nose - d metres of road in t seconds. Clear = the leg goes on past d + VP_MARGIN, no junction and no bend
+// tighter than VP_R on that stretch, the road two-way all along it (o.twoWay(x, z)), and nothing coming the other way that
+// could reach the stretch before the van is back in its lane: one d + its speed x t + VP_MARGIN ahead is too near.
+// returns { ok, why: null | 'slow' | 'end' | 'junction' | 'bend' | 'narrow' | 'oncoming', d, t }
+const VP_HELD_T = 3, VP_DV = 3, VP_ACC = 1.5, VP_BACK = 8, VP_MARGIN = 40, VP_R = 150, VP_LOOK = 600;
+function vehPassClear(def, path, loc, u, lead, others, o) {
+  o = o || {};
+  const P = path.pts, vL = lead.v, vP = Math.max(o.vPass || 0, vL + VP_DV);
+  const rel = Math.max(0, lead.gap) + (lead.L || 4.5) + def.foot.front + def.foot.rear + VP_BACK;
+  let t = 0, x = 0, d = 0, v = Math.max(0, u);
+  while (x < rel && t < 30) { v = Math.min(vP, v + VP_ACC * 0.1); x += (v - vL) * 0.1; d += v * 0.1; t += 0.1; }
+  const R = why => ({ ok: !why, why: why || null, d, t });
+  if (x < rel) return R('slow');
+  const need = d + VP_MARGIN;
+  if (P[P.length - 1].s - loc.s < need + 20) return R('end');
+  if (o.jn) for (const J of o.jn) { const dJ = J.s - loc.s; if (dJ > -5 && dJ < need) return R('junction'); }
+  for (let j = loc.i; j < P.length && P[j].s - loc.s < need; j++) {
+    if (Math.abs(P[j].kap || 0) > 1 / VP_R) return R('bend');
+    if (o.twoWay && (j - loc.i) % 20 === 0 && !o.twoWay(P[j].x, P[j].z)) return R('narrow');
+  }
+  // (the path is a window: one beyond its last sample is placed along that sample's heading - the stretch is straight)
+  const ahead = []; for (let j = loc.i; j < P.length && P[j].s - loc.s < VP_LOOK; j += 4) ahead.push(P[j]);
+  for (const O of others || []) {
+    let bj = null, bd = Infinity;
+    for (const q of ahead) { const dd = (O.x - q.x) * (O.x - q.x) + (O.z - q.z) * (O.z - q.z); if (dd < bd) { bd = dd; bj = q; } }
+    if (!bj) continue;
+    const tx = Math.cos(bj.hdg), tz = Math.sin(bj.hdg), c = (O.hx || 0) * tx + (O.hz || 0) * tz;
+    if (c > -0.5) continue;                                       // not coming the other way
+    if (Math.abs((O.x - bj.x) * -tz + (O.z - bj.z) * tx) > 12) continue;   // not on this road
+    const sO = bj.s + (O.x - bj.x) * tx + (O.z - bj.z) * tz - loc.s;
+    if (sO > 0 && sO < need + (O.v || 0) * t + VP_MARGIN) return R('oncoming');
+  }
+  return R(null);
+}
+
 // ---- THE ROAD GRAPH ----
 // spec: { roads: [{ pts: [[x, z], ...], w: width m, r?: fillet m }], places: [{ id, road, s, kind: 'apron' | 'stop',
 //   side?: +1 right of the road's DRAWN direction / -1, len?, depth? }] }  (futureDesigns/GROUND-VEHICLE-2026-10.md §5:
@@ -551,6 +666,31 @@ function makeDriver(car, G, tune) {
   tune = Object.assign({ vCruise: 20, aLat: 2.2, aDec: 1.6, aStop: 1.4 }, tune || {});
   const manT = Object.assign({ vCruise: 1.5, aDec: 0.8, aStop: 0.6, L0: 2.0, Lt: 0.6, Lmin: 2.0, Lmax: 4, tff: 0.2, stopPad: 0.03, kp: 1.2 }, tune.man || {});
   const def = car.def;
+  // THE LANE (WS-531): tune.lane = the premises' lane rule (27_premises laneOff / laneFits, the AI traffic's own): the leg is
+  // drawn that far to the RIGHT of the road's centreline, 0 on a road too narrow for two (single-track: the middle). Absent
+  // (the tow, the trailer, the vehicle gate's test roads): the centreline, to the bit
+  // (WS-533) tune.traffic(x, z, r): the other vehicles round a point ([{ x, z, hx, hz, v, L, W }], the premises renderer's
+  // trafficNear); absent: no traffic read, the drive as before
+  const trafficOf = typeof tune.traffic === 'function' ? tune.traffic : null;
+  // the width of the road under a point (the nearest edge, on a 32 m grid of the edges built at the first ask)
+  let EGRID = null;
+  function roadWAt(x, z) {
+    if (!EGRID) {
+      EGRID = new Map();
+      G.edges.forEach((E, ei) => { const A = G.nodes[E.a], B = G.nodes[E.b];
+        for (let i = Math.floor((Math.min(A.x, B.x) - 8) / 32); i <= Math.floor((Math.max(A.x, B.x) + 8) / 32); i++)
+          for (let j = Math.floor((Math.min(A.z, B.z) - 8) / 32); j <= Math.floor((Math.max(A.z, B.z) + 8) / 32); j++) { const k = i + ',' + j; let L = EGRID.get(k); if (!L) EGRID.set(k, L = []); L.push(ei); } });
+    }
+    let bw = null, bd = Infinity;
+    for (const ei of (EGRID.get(Math.floor(x / 32) + ',' + Math.floor(z / 32)) || [])) {
+      const E = G.edges[ei], A = G.nodes[E.a], B = G.nodes[E.b], dx = B.x - A.x, dz = B.z - A.z, l2 = dx * dx + dz * dz || 1e-12;
+      const f = vdClamp(((x - A.x) * dx + (z - A.z) * dz) / l2, 0, 1), d = Math.hypot(A.x + dx * f - x, A.z + dz * f - z);
+      if (d < bd) { bd = d; bw = E.w; }
+    }
+    return bw;
+  }
+  const laneOf = tune.lane ? (w => (tune.lane.laneFits(w, def.foot.half) ? tune.lane.laneOff(w) : 0)) : null;
+  const passOn = !!(trafficOf && laneOf && tune.overtake !== false);   // (WS-533b: overtakes on a two-way road; tune.overtake false: never)
   const D = {
     phase: 'IDLE', to: null, plan: null, leg: null, path: null, i: 0, man: null, manI: 0, wait: 0, Sx: {},
     log: [], stats: { xtMax: 0, xtSq: 0, xtN: 0, manXt: 0, uturns: 0, windows: 0 }, queued: null,
@@ -661,14 +801,15 @@ function makeDriver(car, G, tune) {
     return plan ? { site, plan } : null;
   }
   // the road leg's node polyline from the vehicle, the first node a join's length ahead
-  function legPoly(nodes, endPt) {
-    const p = pose(), poly = [[p.x, p.z]];
+  function legPoly(nodes, endPt, wEnd) {
+    const p = pose(), poly = [[p.x, p.z]], wv = [null];   // (wv: each vertex's road width for the lane, null: on the centreline)
     let started = false;
     const fx = Math.cos(p.hdg), fz = Math.sin(p.hdg);
-    for (const n of nodes) {
-      const N = G.nodes[n], ahead = (N.x - p.x) * fx + (N.z - p.z) * fz;
+    for (let k = 0; k < nodes.length; k++) {
+      const n = nodes[k], N = G.nodes[n], ahead = (N.x - p.x) * fx + (N.z - p.z) * fz;
       if (!started && (ahead < VD_JOIN || Math.hypot(N.x - p.x, N.z - p.z) < VD_JOIN)) continue;
       started = true; poly.push([N.x, N.z]);
+      if (laneOf) wv.push(Math.min(edgeW(nodes[k - 1], n), k + 1 < nodes.length ? edgeW(n, nodes[k + 1]) : Infinity));
     }
     // THE LEAD-IN (CAR, 13 Nov: master's HOME-DERELICT moved HOME's stand onto a junction - the route leaves 67 deg off the
     // way the car stands, and from rest it swung 3.7 m wide joining it): when the leg's first run is well off the car's
@@ -680,7 +821,7 @@ function makeDriver(car, G, tune) {
       const th = L > 1e-6 ? Math.acos(vdClamp((dx * fx + dz * fz) / L, -1, 1)) : 0;
       if (th > 20 * Math.PI / 180 && th < 120 * Math.PI / 180) {
         const lin = Math.min(15, 1.15 * def.rMin * Math.tan(th / 2) + 2);
-        if (L > 2.5 * lin) poly.splice(1, 0, [p.x + fx * lin, p.z + fz * lin]);
+        if (L > 2.5 * lin) { poly.splice(1, 0, [p.x + fx * lin, p.z + fz * lin]); if (laneOf) wv.splice(1, 0, wv[1]); }
       }
     }
     if (endPt) {
@@ -689,12 +830,53 @@ function makeDriver(car, G, tune) {
         const a = poly[poly.length - 1], b = poly.length > 1 ? poly[poly.length - 2] : null;
         if (!b) break;
         const dx = a[0] - b[0], dz = a[1] - b[1], f = ((endPt[0] - b[0]) * dx + (endPt[1] - b[1]) * dz) / (dx * dx + dz * dz || 1);
-        if (f < 1 && poly.length > 2) { poly.pop(); continue; }
+        if (f < 1 && poly.length > 2) { poly.pop(); wv.pop(); continue; }
         break;
       }
-      poly.push(endPt);
+      poly.push(endPt); wv.push(wEnd != null ? wEnd : null);
     }
-    return poly;
+    return laneOf ? laneShift(poly, wv) : poly;
+  }
+  // the width of the road between two adjacent nodes (Infinity: none - the vertex takes the other side's)
+  function edgeW(a, b) {
+    if (a == null) { const p = pose(); return G.edges[vehGraphLocate(G, p.x, p.z, p.hdg).e].w; }
+    for (const e of G.nodes[b].adj) { const E = G.edges[e]; if (E.a === a || E.b === a) return E.w; }
+    return Infinity;
+  }
+  // (WS-531) THE LEG MOVED INTO THE LANE: each vertex but the first (where the vehicle stands) laneOf(its road) to the right of
+  // the way it is driven, on the corner's bisector (a mitre, capped; a hairpin takes the way out's side). The offset changes
+  // no faster than 1 m in VD_LANE_RAMP along the leg - onto the lane from where the vehicle stands, onto a single-track road,
+  // and back to the centreline where the leg ends on it (a U-turn's start: the manoeuvre is planned on the road's middle)
+  function laneShift(poly, wv) {
+    const n = poly.length, o = new Float64Array(n), s = new Float64Array(n);
+    for (let i = 1; i < n; i++) { s[i] = s[i - 1] + Math.hypot(poly[i][0] - poly[i - 1][0], poly[i][1] - poly[i - 1][1]); o[i] = wv[i] == null || !isFinite(wv[i]) ? 0 : laneOf(wv[i]); }
+    o[0] = 0;
+    // (a sharp turn - a junction's: from 45 deg the offset shrinks, none from 80 deg - the junction is driven through its middle:
+    // shifted, a turn's corner put the body off the junction's outer corner (a left turn, DRIVE-TRIP's mk_sa17 x mk_sc37, 1.4 m)
+    // or cut its inner one (a right turn); the road's own bends keep their lane)
+    for (let i = 1; i + 1 < n; i++) {
+      const ax = poly[i][0] - poly[i - 1][0], az = poly[i][1] - poly[i - 1][1], bx = poly[i + 1][0] - poly[i][0], bz = poly[i + 1][1] - poly[i][1];
+      const la = Math.hypot(ax, az) || 1e-9, lb = Math.hypot(bx, bz) || 1e-9, cr = (ax * bz - az * bx) / (la * lb), dt = (ax * bx + az * bz) / (la * lb);
+      const th = Math.abs(Math.atan2(cr, dt));
+      if (th > 0.785) o[i] = o[i] * Math.max(0, (1.396 - th) / 0.611);
+      // (a tight bend, under 40 m of radius over the two spans round the vertex: nearer the middle, down to 0.4 of the lane at 22 m - the
+      // body yawed round it sweeps wider than its lane: DRIVE-TRIP's 5.6 m street by HOME, 0.72 m off)
+      const Rb = th > 1e-4 ? (la + lb) / 2 / th : Infinity;
+      if (Rb < 40) o[i] *= Math.max(0.4, Math.min(1, (Rb - 10) / 30));
+    }
+    for (let i = 1; i < n; i++) o[i] = Math.min(o[i], o[i - 1] + (s[i] - s[i - 1]) / (i === n - 1 ? VD_LANE_RAMP_END : VD_LANE_RAMP));
+    for (let i = n - 2; i >= 1; i--) o[i] = Math.min(o[i], o[i + 1] + (s[i + 1] - s[i]) / VD_LANE_RAMP);
+    const nrm = i => { const a = poly[i], b = poly[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1e-9; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; };
+    const out = [poly[0].slice()];
+    for (let i = 1; i < n; i++) {
+      if (!o[i]) { out.push(poly[i].slice()); continue; }
+      const na = nrm(i - 1), nb = i + 1 < n ? nrm(i) : na, c = 1 + na[0] * nb[0] + na[1] * nb[1];
+      let bx, bz;
+      if (c < 0.16) { bx = nb[0]; bz = nb[1]; }
+      else { bx = (na[0] + nb[0]) / c; bz = (na[1] + nb[1]) / c; const m = Math.hypot(bx, bz); if (m > 2.5) { bx *= 2.5 / m; bz *= 2.5 / m; } }
+      out.push([poly[i][0] + bx * o[i], poly[i][1] + bz * o[i]]);
+    }
+    return out;
   }
   // a road leg sampled in a WINDOW (VD_WIN ahead): the GP_MAXPTS fix. A re-plan starts the window at the vertex
   // BEFORE the segment the vehicle is on - the corners it shares with the window before are drawn the same, so the
@@ -720,7 +902,8 @@ function makeDriver(car, G, tune) {
     }
     const last = k >= leg.poly.length - 1;
     D.stats.windows++;
-    return vehPath(out, { stop: last && leg.stop, r: leg.r, w: leg.w, rFloor: 1.15 * def.rMin, dir: 1 });
+    return vehPath(out, Object.assign({ stop: last && leg.stop, r: leg.r, w: leg.w, rFloor: 1.15 * def.rMin, dir: 1 },
+      laneOf ? { dev: Math.max(0.5, leg.w / 2 - 1.3 - laneOf(leg.w)) } : {}));
   }
   // the narrowest road on a route (the corners' fillets are cut to it)
   function legW(nodes) {
@@ -729,7 +912,39 @@ function makeDriver(car, G, tune) {
     if (!isFinite(w)) { const p = pose(), L = vehGraphLocate(G, p.x, p.z, p.hdg); w = G.edges[L.e].w; }
     return w;
   }
+  // (WS-534) INTO A CAR PARK: a place with a lot (vehicle_island.js viCarParks) - past the stop on the road the leg turns off
+  // into the lot: in through the side of its rectangle nearest the road, 4 m inside it, to its middle where the van parks
+  // (the lot's middle the end of the leg: D.stopAt). A place without a lot: the leg as it was
+  // the van's spot in a lot: the zone's first spot (props.zone.spots, * World's WS-541), else the lot's middle
+  const lotSpot = P => { const S = P.lot.spots && P.lot.spots[0]; return S && isFinite(S.x) && isFinite(S.z) ? [S.x, S.z] : [P.lot.c[0], P.lot.c[1]]; };
+  function lotIn(poly, P) {
+    if (!P.lot || poly.length < 2) return poly;
+    const Lt = P.lot, c = Math.cos(Lt.yaw || 0), s = Math.sin(Lt.yaw || 0), e = poly[poly.length - 1];
+    // the stop in the lot's own frame, the nearest point of its rectangle, 4 m in
+    const dx = e[0] - Lt.c[0], dz = e[1] - Lt.c[1], u = dx * c + dz * s, v = -dx * s + dz * c;
+    const hu = Math.max(1, Lt.hw - 4), hv = Math.max(1, Lt.hd - 4), cu = vdClamp(u, -hu, hu), cv = vdClamp(v, -hv, hv);
+    const inPt = [Lt.c[0] + cu * c - cv * s, Lt.c[1] + cu * s + cv * c];
+    const out = poly.slice();
+    const sp = lotSpot(P);
+    if (Math.hypot(inPt[0] - e[0], inPt[1] - e[1]) > 2 && Math.hypot(inPt[0] - sp[0], inPt[1] - sp[1]) > 2) out.push(inPt);
+    out.push(lotSpot(P));
+    return out;
+  }
+  // (WS-533) the junctions a path passes through (G.turns' junctions within 3 m of a sample): [{ s, x, z }] in order
+  function pathJunctions(path) {
+    const P = path.pts, out = []; if (P.length < 2) return out;
+    let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
+    for (const q of P) { if (q.x < x0) x0 = q.x; if (q.x > x1) x1 = q.x; if (q.z < z0) z0 = q.z; if (q.z > z1) z1 = q.z; }
+    for (const id in (G.turns || {})) {
+      const J = G.turns[id]; if (J.kind !== 'junction' || J.x < x0 - 3 || J.x > x1 + 3 || J.z < z0 - 3 || J.z > z1 + 3) continue;
+      let bs = null, bd = 9;
+      for (const q of P) { const d = (q.x - J.x) * (q.x - J.x) + (q.z - J.z) * (q.z - J.z); if (d < bd) { bd = d; bs = q.s; } }
+      if (bs != null) out.push({ s: bs, x: J.x, z: J.z });
+    }
+    return out.sort((a, b) => a.s - b.s);
+  }
   function startLeg(leg) {
+    if (leg.then === 'arrive') D.stopAt = leg.poly[leg.poly.length - 1].slice();   // (WS-531: the stop in the lane - the place is on the road's middle)
     D.leg = leg; D.path = windowPath(leg); D.i = 0; D.phase = 'DRIVE'; D.Sx = {};
   }
   function plan(to, why) {
@@ -737,7 +952,7 @@ function makeDriver(car, G, tune) {
     if (!R) { say('no-route', 'no road to ' + placeName(to)); D.phase = 'IDLE'; return 'none'; }
     if (R.kind === 'drive') {
       const P = G.places[to];
-      startLeg({ poly: legPoly(R.nodes.slice(0, -1), [P.x, P.z]), stop: true, then: 'arrive', w: legW(R.nodes) });
+      startLeg({ poly: lotIn(legPoly(R.nodes.slice(0, -1), [P.x, P.z], P.w), P), stop: true, then: 'arrive', w: legW(R.nodes) });
       say('route', (why || 'route') + ': ' + Math.round(R.cost) + ' m to ' + placeName(to));
       return 'replan';
     }
@@ -749,7 +964,7 @@ function makeDriver(car, G, tune) {
     }
     if (!U && R.drive) {
       const P = G.places[to];
-      startLeg({ poly: legPoly(R.drive.nodes.slice(0, -1), [P.x, P.z]), stop: true, then: 'arrive', w: legW(R.drive.nodes) });
+      startLeg({ poly: lotIn(legPoly(R.drive.nodes.slice(0, -1), [P.x, P.z], P.w), P), stop: true, then: 'arrive', w: legW(R.drive.nodes) });
       say('route', (why || 'route') + ': ' + Math.round(R.drive.cost) + ' m to ' + placeName(to) + ' (no U-turn fits: on the long way)');
       return 'replan';
     }
@@ -803,11 +1018,53 @@ function makeDriver(car, G, tune) {
       return;
     }
     c.gear = dir;
-    const d = vehSteer(def, path, loc, Math.max(0, uT), psiT, T);
+    // (WS-533) the traffic: the cap on the speed, the squeeze to the right meeting one on a single-track road
+    let TC = null;
+    if (!man && trafficOf) {
+      if (!path.jn) path.jn = pathJunctions(path);
+      const wHere = laneOf ? roadWAt(p.x, p.z) : null, single = wHere != null && !(laneOf(wHere) > 0);
+      if (D.yieldT > 10) { D.yieldOffT = car.st.t; D.yieldT = 0; }   // (a junction that never clears: go after 10 s, the way a driver does)
+      const near = trafficOf(p.x, p.z, passOn ? VP_LOOK : 120);
+      TC = vehTrafficCap(def, path, loc, Math.max(0, uT), near, { aDec: T.aDec, single, bias: D.bias || 0, passing: !!D.pass, u: Math.abs(u), jn: path.jn, yieldOff: car.st.t - (D.yieldOffT ?? -1e9) < 5 });
+      // (WS-533b) OVERTAKING: held 3 s by a vehicle going the van's way at least VP_DV under what the van would do there, on a
+      // two-way road -> if the way is clear (vehPassClear) out into the other lane (bias: the lane's width to the left), past
+      // it, back in once VP_BACK clear of its nose. An oncoming one seen before the van is alongside: back in behind it
+      if (passOn) {
+        const L = TC.lead, free = D.spFree ?? uT;
+        if (!D.pass) {
+          D.heldT = L && L.same && !single && TC.why === 'follow' && L.v < free - VP_DV ? (D.heldT || 0) + dt : 0;
+          if (D.heldT > VP_HELD_T && car.st.t - (D.passTryT ?? -1e9) > 1) {
+            D.passTryT = car.st.t;
+            const pc = vehPassClear(def, path, loc, Math.abs(u), L, near, { vPass: free, jn: path.jn, twoWay: (x, z) => { const w = roadWAt(x, z); return w != null && laneOf(w) > 0; } });
+            D.passWhy = pc.why;
+            if (pc.ok) { D.pass = { x: L.O.x, z: L.O.z, hx: L.O.hx || 0, hz: L.O.hz || 0, vL: L.v, L: L.L, t0: car.st.t, tMax: pc.t * 2 + 5, off: -2 * laneOf(wHere) }; D.heldT = 0; D.stats.passes = (D.stats.passes || 0) + 1; say('pass', 'overtaking (' + pc.d.toFixed(0) + ' m, ' + pc.t.toFixed(1) + ' s)'); }
+          }
+        } else {
+          const Pp = D.pass; Pp.x += Pp.hx * Pp.vL * dt; Pp.z += Pp.hz * Pp.vL * dt;
+          // the lead tracked in the world (the path is a window: its s moves with each re-plan): the same-way one nearest where it should be
+          let bm = 8 * 8;
+          for (const O of near) { if ((O.hx || 0) * Pp.hx + (O.hz || 0) * Pp.hz < 0.5) continue; const dd = (O.x - Pp.x) * (O.x - Pp.x) + (O.z - Pp.z) * (O.z - Pp.z); if (dd < bm) { bm = dd; Pp.x = O.x; Pp.z = O.z; Pp.hx = O.hx || 0; Pp.hz = O.hz || 0; Pp.vL = O.v || 0; } }
+          const ch = Math.cos(p.hdg), sh = Math.sin(p.hdg), along = (Pp.x - p.x) * ch + (Pp.z - p.z) * sh;   // its centre ahead of the van's reference point
+          const alongside = def.foot.front > along - Pp.L / 2, past = along + Pp.L / 2 < -(def.foot.rear + VP_BACK);
+          let back = past;
+          if (!alongside) { const pc = vehPassClear(def, path, loc, Math.abs(u), { gap: along - Pp.L / 2 - def.foot.front, v: Pp.vL, L: Pp.L }, near, { vPass: D.spFree ?? uT, jn: path.jn }); if (pc.why === 'oncoming' || pc.why === 'junction') { back = true; D.stats.passAborts = (D.stats.passAborts || 0) + 1; say('pass', 'pass called off: ' + pc.why); } }
+          if (car.st.t - Pp.t0 > Pp.tMax) back = true;
+          if (back) D.pass = null;
+        }
+        if (D.pass) TC.bias = D.pass.off;
+      }
+      D.yieldT = TC.why === 'yield' && Math.abs(u) < 0.3 ? (D.yieldT || 0) + dt : 0;
+      D.bias = (D.bias || 0) + ((TC.bias || 0) - (D.bias || 0)) * Math.min(1, dt * (D.pass || Math.abs(D.bias || 0) > 1.5 ? 1.2 : 0.8));
+      D.traffic = TC.why; D.stats.gapMin = Math.min(D.stats.gapMin ?? Infinity, TC.gap);
+    }
+    const locS = D.bias ? Object.assign({}, loc, { ey: loc.ey - D.bias }) : loc;
+    const d = vehSteer(def, path, locS, Math.max(0, uT), psiT, T);
     c.steer = vdClamp(d / def.steer.dMax, -1, 1);
     if (!man) vehProfile(path, car.world);
     const sp = vehSpeedTarget(path, loc, Math.max(0, uT), T);
-    if (D.vMax != null && D.vMax < sp.v) { sp.v = D.vMax; sp.a = 0; }   // (WS-134: the tow driver's cap, tow.js makeTowDriver; absent on every other trip)
+    if (D.vMax != null && D.vMax < sp.v) { sp.v = D.vMax; sp.a = 0; }
+    D.spFree = sp.v;   // (WS-533b: what the van would do here without the traffic - held when well under it)
+    if (TC && TC.v < sp.v) { sp.v = TC.v; sp.a = TC.v < 0.3 ? -(T.aDec ?? 1.6) : 0; }   // (WS-533: the traffic's cap)   // (WS-134: the tow driver's cap, tow.js makeTowDriver; absent on every other trip)
     const ped = vehPedals(car, dir, uT, sp.v, D.Sx, dt, T, sp.a);
     c.thr = ped.thr; c.brake = ped.brake;
     // the window runs out and the leg goes on: re-sample it from here
@@ -821,7 +1078,7 @@ function makeDriver(car, G, tune) {
       plan(D.to, 'rejoin'); return;
     }
     // STUCK: the pedals down, nothing moving
-    D.stuckT = (c.thr > 0.5 && Math.abs(u) < 0.3) ? (D.stuckT || 0) + dt : 0;
+    D.stuckT = (c.thr > 0.5 && Math.abs(u) < 0.3 && !(TC && TC.why)) ? (D.stuckT || 0) + dt : 0;
     if (D.stuckT > 20) { say('stuck', 'not moving for 20 s on the throttle'); D.phase = 'STUCK'; c.thr = 0; c.brake = 1; return; }
     // the end of a path that stops: stopped on it
     if (path.sStop != null && loc.sRem < 0.35 && Math.abs(u) < 0.08) {
@@ -841,7 +1098,25 @@ function makeDriver(car, G, tune) {
   return D;
 }
 
+// PLAYER DRIVING (the user 23 Dec: "add mapping to user controls for the car, so it can be driven ... Only if easy, with the simple
+// driving model"): the player's hands - acc 0..1, brk 0..1, steer -1..1 (+ right) - as the car's pedals (ctl of vehicle.js), the gear
+// the arcade way: the brake held at a standstill (under VH_STILL for VH_HOLD) puts it in reverse, where the brake pedal drives it back
+// and the throttle brakes; the throttle held at a standstill in reverse puts it back in forward. Nothing pressed at a standstill holds
+// it on the brake (no creep on a slope). h = { gear, t } is the caller's, kept between calls; out is written in place.
+const VH_STILL = 0.5, VH_HOLD = 0.4, VH_PRESS = 0.2, VH_OFF = 0.05;
+function vehHand(h, acc, brk, steer, u, dt, out) {
+  acc = Math.max(0, Math.min(1, +acc || 0)); brk = Math.max(0, Math.min(1, +brk || 0));
+  const still = Math.abs(u) < VH_STILL;
+  const ask = h.gear > 0 ? brk > VH_PRESS && acc < VH_OFF : acc > VH_PRESS && brk < VH_OFF;   // asking for the other way, standing
+  if (still && ask) { h.t += dt; if (h.t >= VH_HOLD) { h.gear = -h.gear; h.t = 0; } } else h.t = 0;
+  const go = h.gear > 0 ? acc : brk, stop = h.gear > 0 ? brk : acc;
+  out.gear = h.gear; out.thr = go; out.steer = Math.max(-1, Math.min(1, +steer || 0));
+  out.brake = still && go < VH_OFF && stop < VH_OFF ? 1 : (ask && still ? 1 : stop);
+  return out;
+}
+
 if (typeof module !== 'undefined') module.exports = {
+  vehHand, VH_STILL, VH_HOLD,
   VD_DS, VD_WIN, vehPath, vehManoeuvrePaths, vehLocate, vehKapAt, vehSteer, vehProfile, vehSpeedTarget, vehPedals,
-  vehUturnPlan, vehSiteToWorld, vehRoadGraph, vehDijkstra, vehGraphLocate, makeDriver, vehWalk, vehClearGrid, vehFaceToward,
+  vehUturnPlan, vehSiteToWorld, vehRoadGraph, vehTrafficCap, vehPassClear, vehDijkstra, vehGraphLocate, makeDriver, vehWalk, vehClearGrid, vehFaceToward,
 };

@@ -25,6 +25,35 @@ const carRows = spec => {
   return r;
 };
 
+// B.2 (WS-542, the user 23 Dec through A0: "no flight verdicts or wing lines on a car"): THE CAR'S OWN LEDGER - the build's
+// ledger less what a car does not carry (NOT_A_CAR, kept apart as 'left'), the chassis it carries that the garage has no
+// row for; one rule for the sheet below, the garage's plaque, its bench and the fiche's mass page (the build underneath
+// is not touched: its frame still draws the card)
+function carLedger(L, spec) {
+  L = L || {};
+  const items = [], left = [];
+  let m = 0, mx = 0, pay = 0;
+  for (const k in L) {
+    if (!(L[k].mass > 0)) continue;
+    if (NOT_A_CAR.includes(k)) { left.push([k, +L[k].mass.toFixed(1)]); continue; }
+    m += L[k].mass; mx += L[k].mx || 0; items.push([k, +L[k].mass.toFixed(1)]);
+    if (L[k].payload) pay += L[k].mass;
+  }
+  const chassisKg = carRows(spec).chassisKg;
+  return { items, left, m, mx, chassisKg, payload: pay, empty: m - pay + chassisKg, total: m + chassisKg,
+           leftKg: left.reduce((s, r) => s + r[1], 0) };
+}
+// ...and ITS ENGINE: a custom engine's own resolved facts (the join's engines[].custom, 60_gen_spec G134), a catalogue one
+// its row; through the gearbox of its drive
+function carEngine(spec, POWERPLANTS) {
+  const E = (spec && spec.engines && spec.engines[0]) || {};
+  const PP = (POWERPLANTS || {})[E.type] || {};
+  const CU = E.custom && E.custom.powerW > 0 ? E.custom : null;
+  const awd = carRows(spec).drive === '4wd';
+  return { E, PP, CU, powerW: CU ? CU.powerW : (PP.engine && PP.engine.powerW) || 0, name: CU ? CU.name : PP.engine ? PP.engine.name : null,
+           awd, driveline: awd ? DRIVELINE_4WD : DRIVELINE };
+}
+
 function sheetFromBake(bj, C, opts) {
   opts = opts || {};
   const W = bj.W, G = W.CAGE_GEAR;
@@ -62,11 +91,8 @@ function sheetFromBake(bj, C, opts) {
     if (Math.max(Math.abs(box.min.x), Math.abs(box.max.x)) > Math.abs(FR.p[0]) - 0.5 * FR.R * 0.32) return;
     grow(box.min.x, box.min.y, box.min.z); grow(box.max.x, box.max.y, box.max.z); });
   // ---- THE MASS: the ledger less the aeroplane, plus the chassis ----
-  const def = C.buildGen(spec), L = def.parts.ledger || {};
-  let m = 0, mx = 0;
-  const items = [];
-  for (const k in L) { if (NOT_A_CAR.includes(k) || !(L[k].mass > 0)) continue;
-    m += L[k].mass; mx += L[k].mx || 0; items.push([k, +L[k].mass.toFixed(1)]); }
+  const def = C.buildGen(spec), CL = carLedger(def.parts.ledger, spec);
+  const m = CL.m, mx = CL.mx, items = CL.items;
   const g = spec.gear || {};
   if (!(typeof g.x === 'number')) throw new Error('car_sheet: the join measured no mains station (gear.x)');
   // the ledger's datum on the drawing: the MAINS' station + gear.x (the join's mains aft of it) - CAR-4: the mains are
@@ -87,12 +113,7 @@ function sheetFromBake(bj, C, opts) {
   const Lx = hi[0] - lo[0], Ly = hi[1] - Math.max(0, lo[1]), Lz = hi[2] - lo[2];
   const I = [mTot * (Ly * Ly + Lz * Lz) / 12, mTot * (Lx * Lx + Lz * Lz) / 12, mTot * (Lx * Lx + Ly * Ly) / 12];
   // ---- THE ENGINE ----
-  const E = (spec.engines && spec.engines[0]) || {};
-  const PP = (C.POWERPLANTS || {})[E.type] || {};
-  // a CUSTOM engine flies its own resolved facts (the join's engines[].custom, 60_gen_spec G134), a catalogue one its row
-  const CU = E.custom && E.custom.powerW > 0 ? E.custom : null;
-  const powerW = CU ? CU.powerW : (PP.engine && PP.engine.powerW) || 0;
-  const engName = CU ? CU.name : PP.engine ? PP.engine.name : null;
+  const EN = carEngine(spec, C.POWERPLANTS), E = EN.E, PP = EN.PP, CU = EN.CU, powerW = EN.powerW, engName = EN.name;
   const sheet = {
     car: opts.key || 'garage', authored: 'MEASURED off the garage drawing by tools/car_sheet.js (CAR-1); the mass, the CG ' +
       'height and the inertia are ESTIMATES (the ledger less the wings and tail, plus a chassis; 40 % of the body height; a uniform box)',
@@ -192,7 +213,7 @@ function carFromGarage(W) {
   return { name: (spec.meta && spec.meta.name) || 'the car', sheet, tune,
            buildRig: (THREE, def) => carRigFromGarage(THREE, root, sheet, def, ground, G.contacts) };
 }
-const CAR_SHEET_API = { sheetFromBake, tuneFor, carRows, carRigFromGarage, carFromGarage, NOT_A_CAR, CHASSIS, DRIVELINE, DRIVELINE_4WD };
+const CAR_SHEET_API = { sheetFromBake, tuneFor, carRows, carLedger, carEngine, carRigFromGarage, carFromGarage, NOT_A_CAR, CHASSIS, DRIVELINE, DRIVELINE_4WD };
 if (typeof module !== 'undefined' && module.exports) module.exports = CAR_SHEET_API;
 if (typeof window !== 'undefined') window.CAR_SHEET = CAR_SHEET_API;
 })();

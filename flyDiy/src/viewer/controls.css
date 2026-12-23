@@ -71,6 +71,13 @@
 #ctlDevs .meter span.on::after { background:var(--ed-acc); }
 #ctlDevs .hint { flex-basis:100%; font:400 10.5px/1.5 'IBM Plex Sans'; color:var(--ed-faint); }
 
+/* CARS (the user 23 Dec): the Planes / Cars tabs over the rows */
+#ctlTabs { display:flex; align-items:flex-end; gap:2px; padding:8px 20px 0; border-bottom:1px solid var(--ed-border); }
+#ctlPanel #ctlTabs button { padding:7px 16px 6px; background:none; border:1px solid transparent; border-bottom:0; border-radius:7px 7px 0 0;
+  font:600 11px/1 'IBM Plex Sans'; letter-spacing:.06em; color:var(--ed-dim); cursor:pointer; margin-bottom:-1px; }
+#ctlPanel #ctlTabs button.on { color:var(--ed-ink); border-color:var(--ed-border); background:rgba(255,255,255,.045); }
+#ctlPanel #ctlTabs button:hover:not(.on) { color:var(--ed-ink); }
+#ctlTabs i { margin-left:auto; padding-bottom:6px; font:400 10px/1 'IBM Plex Sans'; font-style:normal; color:var(--ed-faint); }
 /* ---- the rows ---- */
 #ctlBody { flex:1 1 auto; overflow:auto; padding:6px 20px 12px; }
 #ctlBody h3 { margin:14px 0 6px; font:600 9.5px/1 'IBM Plex Sans'; letter-spacing:.2em;

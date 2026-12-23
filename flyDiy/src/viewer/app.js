@@ -392,7 +392,7 @@
         nav: (typeof navigator !== 'undefined') ? navigator : null })
     : null;
   if (typeof window !== 'undefined') window.FLYDIY_INPUT = INP;
-  let manual = false, inpEv = null;
+  let manual = false, inpEv = null, drvTakeArmed = false;   // (PLAYER DRIVING: the car's takeover, armed once the controls are let go)
   const glareDir = new THREE.Vector3(0, 1, 0);      // SKY S7: the light's direction handed to the flare
   // LOOK-GLINT (13 Nov, water.js GLINT): the share of the sun seen from the water that carries its glitter path. The path's centre is
   // where the mirrored eye's line to the sun meets the water - D = (eye height over the water) / tan(sun elevation) out along the sun's
@@ -11276,7 +11276,8 @@
   // build cannot offer (flEyeWhy says why, exactly as the pill does)
   function flCamNext() {
     if (inGarage || !FL.ready) return;
-    const ks = driveOn() ? ['chase', 'orbit']   // TOW-LAUNCH: driving, the chase and the free orbit (the cockpit is the aeroplane's)
+    const DMn = driveOn();
+    const ks = DMn ? (DMn.eyeLoc && DMn.eyeLoc() ? ['chase', 'cockpit', 'orbit'] : ['chase', 'orbit'])   // TOW-LAUNCH: driving, the chase, the driver's eye (B.1) and the free orbit
       : FL_CAM.map(c => c.k).filter(k => (k !== 'cockpit' || !flEyeWhy()) && (!FL2 || k === 'chase' || k === 'cockpit'));
     flCamMode(ks[(ks.indexOf(cam.mode) + 1) % ks.length]);
     if (flShown.has('camera')) flyOpenSet(flyOpen);
@@ -15448,9 +15449,12 @@
   function drawPlaque() {
     const box = $('plaque');
     if (!box) return;                              // core-only build
-    const on = plaqueLive && curKey === 'gen' && inGarage;
+    // (B.2: a CAR on the stand shows its own sheet at once - measured off the drawing, no flight test to earn it)
+    const car = curKey === 'gen' && inGarage && carBuild();
+    const on = (plaqueLive || car) && curKey === 'gen' && inGarage;
     box.classList.toggle('on', on);
     if (!on) { pqShown = false; box.classList.remove('stale'); return; }
+    if (car) { box.classList.remove('stale'); drawCarPlaque(); return; }
     let s = null;
     if (shakeDeferred()) {                         // G1302: the numbers come post-idle (G2920: off the page's thread)
       // G2920: the numbers up stay, dimmed and the verdict saying so, until this aeroplane's sheet lands - no blank
@@ -15787,6 +15791,43 @@
       s.propName + ' · ' + s.gearType +
       (s.gearFairing ? ' (' + s.gearFairing + ')' : '') + ' · ' + s.bracing +
       ' — measured on this build, not estimated.';
+  }
+
+  // B.2 (WS-542; the user 23 Dec through A0: "no flight verdicts or wing lines on a car"): THE CAR'S PLAQUE - the car's own
+  // ledger (car_sheet_core carLedger: the build's less the wings, bracing and tail, plus the chassis - the sheet the drive
+  // runs on), its engine through its drive; no wing, speeds, field or circuit verdict. The build underneath is untouched
+  function drawCarPlaque() {
+    const C = window.CAR_SHEET;
+    const v = $('pqVerdict');
+    $('pqName').textContent = (def && def.params && def.params.name) || (genSpec && genSpec.meta && genSpec.meta.name) || '';
+    if (!C || !C.carLedger) {
+      v.className = ''; v.textContent = 'A CAR — measuring it';
+      if (window.FLYDIY_LAZY && !drawCarPlaque.asked) { drawCarPlaque.asked = true;
+        window.FLYDIY_LAZY(['vehicle', 'car_sheet_core']).then(() => { drawCarPlaque.asked = false; drawPlaque(); }, () => { drawCarPlaque.asked = false; }); }
+      const PQ0 = window.PLAQUE.sheet(); PQ0.mount($('pqRows')); $('pqNote').textContent = '';
+      pqShown = true; return;
+    }
+    pqShown = true;
+    const n1 = (x, d) => (x == null || !isFinite(x)) ? '—' : x.toFixed(d);
+    const CL = C.carLedger(def && def.parts && def.parts.ledger, genSpec), EN = C.carEngine(genSpec, window.POWERPLANTS);
+    v.className = 'ok';
+    v.textContent = 'A CAR — it drives, it does not fly: roll out to drive it';
+    const PQ = window.PLAQUE.sheet(), H = PQ.H, R = PQ.R;
+    H('weights');
+    R('empty', n1(CL.empty, 0) + ' kg', '', 'the car as it stands, tanks dry and nobody in it: its parts, plus the chassis');
+    R('payload', n1(CL.payload, 0) + ' kg', '', 'the driver, the passengers, the fuel and the luggage the card carries');
+    R('all-up', n1(CL.total, 0) + ' kg', '', 'what the car weighs on the road, loaded as it stands - the mass the drive runs on');
+    R('chassis', n1(CL.chassisKg, 0) + ' kg');
+    H('drive');
+    R('engine', (EN.name || '—') + ' · ' + n1(EN.powerW / 1000, 0) + ' kW');
+    R('at the wheels', n1(EN.powerW * EN.driveline.eta / 1000, 0) + ' kW · ' + (EN.awd ? 'all four wheels' : 'the rear wheels'), '',
+      'through the gearbox and the axles (' + Math.round(EN.driveline.eta * 100) + ' %): the Car part\u2019s drive row');
+    if (CL.left.length) {
+      H('left out');
+      R('not carried', CL.left.map(r => ({ wings: 'wings', bracing: 'struts & bracing', tail: 'tail' }[r[0]] || r[0]) + ' ' + n1(r[1], 1)).join(', ') + ' kg', 'dim');
+    }
+    PQ.mount($('pqRows'));
+    $('pqNote').textContent = 'A car: its weight is the car sheet\u2019s (the drive runs on it) — measured on this build, not estimated.';
   }
 
   let gInd = null, gLabels = [], gLabelsOld = [], gIndMeshMat = null;
@@ -19660,7 +19701,17 @@
     // the aeroplane's again when it leaves
     window.FLYDIY_DEST_REFILL = () => {
       const s = $('selDest'), DM = driveOn();
-      if (DM) { s.innerHTML = ''; for (const c of DM.choices()) { const o = document.createElement('option'); o.value = c.id; o.textContent = c.label; o.disabled = c.ok === false; s.appendChild(o); } s.value = DM.to || ''; }
+      // (the car's places under their groups - the user 23 Dec: "Categorize the car possible locations" - in the drive mode's order)
+      if (DM) {
+        s.innerHTML = ''; const L = DM.choices(), ord = DM.CAT_ORDER || [], gs = {};
+        for (const c of L) { const g = c.group || ''; (gs[g] = gs[g] || []).push(c); }
+        const keys = Object.keys(gs).sort((a, b) => (ord.indexOf(a) + 1 || 99) - (ord.indexOf(b) + 1 || 99));
+        for (const g of keys) {
+          const host = g && keys.length > 1 ? s.appendChild(Object.assign(document.createElement('optgroup'), { label: g })) : s;
+          for (const c of gs[g]) { const o = document.createElement('option'); o.value = c.id; o.textContent = c.label; o.disabled = c.ok === false; host.appendChild(o); }
+        }
+        s.value = DM.to || '';
+      }
       else { fill(s, routeGear(false)); s.value = destId; }
     };
     // G710: a remembered id the world does not have (another island, a strip deleted) is not a route
@@ -22403,10 +22454,11 @@
   const DIM_AXES = ['dimInstrAx', 'dimFloodAx', 'dimPedalAx'];   // HOTAS-2: the dimmers' axes (input.js)
   const HEADCAM_KEYS = new Set(['KeyZ', 'KeyW', 'KeyS', 'KeyQ', 'KeyD', 'KeyR', 'KeyF']);
   // in flight in the cockpit view, or in the shed's interior preset
-  const headCamOn = () => FL.ready && ((!inGarage && cam.mode === 'cockpit' && !!flEyeLoc) ||
+  const headCamOn = () => FL.ready && ((!inGarage && cam.mode === 'cockpit' && (!!flEyeLoc || !!driveOn())) ||   // (B.1: or the driver's)
                                        (inGarage && !!edEye && edSit.visible));
   const HEAD_I = new THREE.Matrix4();
   let HEADCAM_ACTIVE = false;
+  const dmEyeP = new THREE.Vector3(), dmEyeF = new THREE.Vector3();   // B.1: the driver's eye, in the car's frame
   headCam.enter = () => {                 // back to the pilot's own eye, looking ahead
     headCam.off.set(0, 0, 0); headCam.yaw = 0; headCam.pitch = 0;
     headCam.keys.clear(); headCam.last = performance.now();
@@ -22857,6 +22909,15 @@
       FLOWN_BAKE.hybrid(t, tEye);
     } else if (model && model.fold && model.fold.view) model.fold.view(cam.mode === 'cockpit');
     HEADCAM_ACTIVE = false;
+    if (cam.mode === 'cockpit' && DMc) {   // B.1: driving, the driver's eye (drive_mode.js DM.eyeLoc) - the same head, in the car's frame
+      const L = DMc.eyeLoc && DMc.eyeLoc();
+      if (L) {
+        HEADCAM_ACTIVE = true;
+        flyEye = headCam.update(dmEyeP.fromArray(L.p), dmEyeF.fromArray(L.f), L.M);
+        target.copy(flyEye); setNear(EYE_NEAR);
+        return;
+      }
+    }
     if (cam.mode === 'cockpit') {
       const e = flyEyeAt();
       if (e) {
@@ -23568,8 +23629,11 @@
     };
     const photoBegin = () => {
       if (photoOn) return;
-      photoOn = true; photoWas = { mode: cam.mode, fov: cam.fov, held: running, shed: inGarage, shedFov: camera.fov };
-      if (running && !inGarage) gmHold(true);
+      // (WS-532: driving, the photo holds the CAR - the aeroplane's `running` is false the whole drive, so the van drove on
+      //  under the shutter; gmHold holds the drive, photoEnd lets it go as it lets a flight go)
+      const DMp = driveOn(), live = DMp ? !DMp.paused : running;
+      photoOn = true; photoWas = { mode: cam.mode, fov: cam.fov, held: live, shed: inGarage, shedFov: camera.fov };
+      if (live && !inGarage) gmHold(true);
       shotBack.hidden = true; photoIdleArm();
       photoBuild(); pBar.hidden = false;
       if (window.FLYDIY_DRAG) window.FLYDIY_DRAG.register('#photoBar', 'photo', { handle: '.phHead' });
@@ -23646,6 +23710,9 @@
     };
     const tick = () => {
       const mmOff = !!($('mmp') || {}).hidden; if (bMm.hidden !== !mmOff) bMm.hidden = !mmOff;   // the button only while the minimap is away (first: STORY-1)
+      // (WS-541: while it drives the chip reads the car's own From -> To each tick - a loop's leg home, a To set off the
+      //  picker, an arrival: flRender writes it only on the player's picks, and the chip kept the first To after a change)
+      { const DMr = driveOn(), rv = $('flRouteV'); if (DMr && rv) { const tr = DMr.trip(); if (rv.textContent !== tr) rv.textContent = tr; } }
       const r = txt('flRouteV'), d = txt('flDayV');
       if (bRoute.lastChild.textContent !== r) bRoute.lastChild.textContent = r;
       const wc = document.querySelector('#pfdRow .rd[data-i="wind"]'), wOut = !!(wc && wc.classList.contains('fl2Clip'));
@@ -23788,6 +23855,7 @@
     apply(spec) { genSpec = spec; LAST_BAL = null; if (typeof carPreload === 'function') carPreload(); $('selAc').value = 'gen'; if (rolledOut) { specPending = true; return; } setAircraft('gen'); enterGarage(); },
     resolved: () => (curKey === 'gen' ? def.spec : null),
     ledger: () => (curKey === 'gen' && def && def.parts ? def.parts.ledger : null),   // G2806: the bill by section
+    isCar: () => carBuild(),   // B.2 (WS-542): a car on the stand - the bench runs no flight test on it, the plaque is the car's
     shake: () => shakeOf(),
     // G439: the garage's field of view, degrees (the camera flyout's slider)
     garageFov: () => garageFov,
@@ -24355,7 +24423,8 @@
   let frAp = null;
   // WS-160b: the hooks handed to the recorder, kept - endFlight raises the 'flight' event itself for an ending the frame's
   // hook never saw running (a divergence in the flight's first frames)
-  let FR_HOOKS = null, CREWL = null;
+  let FR_HOOKS = null, CREWL = null, frDrive = false;
+  const frCg = cg => { const DMr = driveOn(), dr = DMr && DMr.rec ? DMr.rec() : null; return dr ? dr.pos : cg; };   // B.1: driving, the log's place is the car's
   const FR_R2D = 180 / Math.PI;
   let frStepped = false;   // FR-POSE: a solver step ran since the sim's last reset (the recorder's pose is this flight's)
   const FR = (window.FLIGHT_REC && window.FLIGHT_REC.attach) ? window.FLIGHT_REC.attach(renderer, FR_HOOKS = {
@@ -24389,6 +24458,14 @@
         if (c) { R.ail = +c.da; R.elev = +c.de; R.rud = +c.dr; R.thr = +c.thr; R.brake = +c.brake; R.brd = +c.brakeD; R.flap = +c.flap; }
         else { R.ail = R.elev = R.rud = R.thr = R.brake = R.brd = R.flap = NaN; }
       } else { R.hdg = R.pitch = R.bank = R.beta = R.ias = R.wspd = R.wdir = R.ail = R.elev = R.rud = R.thr = R.brake = R.brd = R.flap = NaN; }
+      // B.1 (the user 23 Dec, the car shares the plane's log): DRIVING, the row is the car's - its speed, heading, height over the
+      // ground, the driver's phase ('drive:<phase>'), its hands (thr, brake, steer in the rudder's column); the place comes in
+      // frCg below. A drive's start is a 'flight' event of its own (flight() says which car, from, to)
+      { const DMr = driveOn(), dr = DMr && DMr.rec ? DMr.rec() : null;
+        if (dr) { R.phase = 'drive:' + dr.phase; R.spd = +dr.V; R.vs = NaN; R.hdg = (+dr.hdg * FR_R2D + 450) % 360; R.pitch = R.bank = R.beta = R.ias = NaN;
+          R.thr = +dr.thr; R.brake = +dr.brake; R.rud = +dr.steer; R.ail = R.elev = R.brd = R.flap = NaN; R.agl = dr.pos[1] - groundH(dr.pos[0], dr.pos[2]);
+          if (!frDrive) { frDrive = true; R.newFlight = true; } }
+        else frDrive = false; }
       R.pilot = ap && typeof ap.profile === 'string' ? ap.profile : '';
       R.windSpec = (world && world.day) ? world.day.wind : null;   // the day's declared wind (a reference; the recorder compares it every 64th frame)
       if (ap && ap !== frAp && running && !inGarage) { frAp = ap; R.newFlight = true; }   // a new pilot flying: the 'flight' event
@@ -24415,6 +24492,7 @@
         pilot: { style: A.style || pilotChoice, profile: A.profile || null, persona: personaChoice,
                  custom: personaChoice === 'custom' ? JSON.parse(JSON.stringify(personaCustom)) : undefined, career: !!CAREER_DEV, manual },
         route: { from: fromId || null, to: destId || null, base: baseId || null, spawn: spawnId || null, ap: r ? { from: rid(r.from), to: rid(r.to) } : null },
+        drive: (() => { const DMr = driveOn(), dr = DMr && DMr.rec ? DMr.rec() : null; return dr ? { car: dr.car, from: dr.from, to: dr.to } : null; })(),   // B.1: a drive's start
         day, world: window.FLYDIY_WORLD || null, simw: !!(SIMW && SIMW.live && SIMW.live()),
       };
     },
@@ -24557,9 +24635,22 @@
     // throttle, until then: only the menu's engines page made them, so the keys did nothing before it was opened once)
     if (INP && INP.engTouched && manual && !inGarage && sim && def && def.params.nEngines > 1 && INP.engTouched() && !Array.isArray(sim.ctl.eng))
       sim.ctl.eng = Array.from({ length: def.params.nEngines }, () => ({ on: 1, thr: 1 }));
-    if (INP && INP.flown) {
+    const DMh = driveOn();
+    if (INP && INP.flown && !DMh) {
       if (!INP.flown()) apTakeArmed = true;
       else if (!manual && apTakeArmed && !inGarage && started && FL.ready) setManual(true, 'takeover');
+    }
+    // PLAYER DRIVING (the user 23 Dec: "add mapping to user controls for the car ... with the simple driving model"): driving, the
+    // flight controls are the car's - the throttle lever or the stick forward goes, the brakes or the stick back brake (held at a
+    // stop: reverse), the stick's roll and the pedals steer (drive_mode.js DM.hands, vehicle_drive.js vehHand); a hand on them takes
+    // the car from the driver as it takes the aeroplane from the autopilot (re-armed once let go), the autopilot key gives it back
+    // (CARS, the user 23 Dec: the controls panel's Cars tab - the car's own actions, input.js INP.car(); the plane's keys act not)
+    if (DMh && INP && DMh.hands && INP.car) {
+      const H = INP.car();
+      DMh.hands(H.acc, H.brk, H.steer);
+      if (!H.take) drvTakeArmed = true;
+      else if (!DMh.manual && drvTakeArmed && !DMh.paused) DMh.setManual(true, 'takeover');
+      if (inpEv && inpEv.fired.indexOf('carHand') >= 0) { DMh.setManual(!DMh.manual, 'key'); drvTakeArmed = false; }
     }
     // THE DAY ADVANCES WITH PLAY (SKY S1, ruling aj): one clock, shed and world; a game pause pauses it
     // (G586: in the shed on the frame's own time; in flight it ticks after the solver, on the sim's)
@@ -24567,12 +24658,12 @@
     if (typeof DAY_CLOCK !== 'undefined' && inGarage && !idleNow) DAY_CLOCK.tick(fdt);
     if ((frame & 63) === 0) clockRowsSync(false);   // G2650: the route rows' clock line, to the minute (a string compare)
     if (inpEv && !inGarage && FL.ready && inpEv.fired.length) {
-      if (inpEv.fired.indexOf('apToggle') >= 0) setManual(!manual, 'key');
-      if (inpEv.fired.indexOf('viewNext') >= 0) flCamNext();
+      if (inpEv.fired.indexOf('apToggle') >= 0 && !driveOn()) setManual(!manual, 'key');   // (driving: the car's, above)
+      if (inpEv.fired.indexOf(driveOn() ? 'carView' : 'viewNext') >= 0) flCamNext();   // (CARS: driving, the Cars tab's view key)
       // WS-496: the tow release as a step (the cockpit's yellow knob, a binding): the page's own R key's act
       if (inpEv.fired.indexOf('towRelease') >= 0 && typeof towOn === 'function' && towOn()) towOn().towRelease();
-      // G442.3: the dash's bindable steps go to the cockpit, as a click would
-      if (CK && CK.dashAction) for (const id of inpEv.fired) CK.dashAction(id);
+      // G442.3: the dash's bindable steps go to the cockpit, as a click would (CARS: not while driving - the plane's keys act not)
+      if (CK && CK.dashAction && !driveOn()) for (const id of inpEv.fired) CK.dashAction(id);
     }
     // HOTAS-3 (A0 2 Dec: "a real sim syncs to the physical position"): the switches' one sync, once the flight is live - the
     // flaps only on the ground and stopped (never mid-roll-out), the lights and the master anywhere
@@ -24724,7 +24815,9 @@
     // PAUSE BUTTON alone (not the roll-out hold, the settle screen, the editor or the scenery mode, which own their
     // clocks) the world is told the frame lasted nothing - everything visual stands still; render_world reads FLYDIY_HELD.
     if (running) userPaused = false;
-    if (typeof window !== 'undefined') window.FLYDIY_HELD = !inGarage && !running && userPaused;
+    // (the user 23 Dec, the car: "Pause should also pause the vehicle" - a paused DRIVE holds the world's clocks too: its traffic, the sea,
+    //  the trees stand still with the car, as round a paused aeroplane; the aeroplane's own run flag says nothing while it drives)
+    { const DMh = driveOn(); if (typeof window !== 'undefined') window.FLYDIY_HELD = !inGarage && (DMh ? !!DMh.paused : !running && userPaused); }
     if (WF && WF.setLampsPrep && !lampsPrepSet) { lampsPrepSet = true; WF.setLampsPrep(lampsPrep); }   // G1340
     // G3380 (STORY-INTRO): a New career's opening draws the WORLD from the shed - its eye this frame, the world's update on
     // the cabin's point (null: no opening, the shed as always)
@@ -25015,7 +25108,7 @@
     if (window.AUDIO) AUDIO.update(sim, camera, fdt, def, cam, inGarage, world);   // G1600: the sound's numbers off the newest step (audio.js; nothing before a gesture)
     if (window.BOOMBOX) BOOMBOX.frame(camera, bbProp);   // G1711: the radio's panel follows the radio - nothing while it is closed
     if (FR && !framePresented && FR.notShown) FR.notShown();   // PERF-TRACE 7: rendered, held by the draw guard, NOT on the screen (the row's notShown flag)
-    if (FR) FR.end(true, cg);          // G620: the glare and the rest to `other`; the row written
+    if (FR) FR.end(true, frCg(cg));    // G620 (B.1: the car's place while driving): the glare and the rest to `other`; the row written
     PACE.end(perfNow() - tLoop0, physMs, pc.steps, typeof ts === 'number' ? ts : perfNow(), simwRan >= 0 ? 0 : ran);   // (G820: the worker's steps are not the page's: their cost is not a page step's)   // G586: auto's reading (G612: and the guard's)
     BOOT.frame();     // the loading screen counts frames: it lifts three quiet ones after the last landing
     if (frameWait && --frameWait.n <= 0) { const r = frameWait.res; frameWait = null; r(); }
@@ -26120,7 +26213,7 @@
       if (startStory()) return [];
       if (startKind() === 'car') {
         await window.FLYDIY_LAZY(CAR_PACK);
-        return window.DRIVE_MODE.placeList(world).map(p => ({ id: 'place:' + p.id, mode: 'place', label: p.name,
+        return window.DRIVE_MODE.placeList(world).map(p => ({ id: 'place:' + p.id, mode: 'place', label: p.name, group: p.cat,
           sub: p.what === 'field' ? 'an aerodrome\'s stand' : p.what === 'town' ? 'the town' : 'a place by the road', ok: true }));
       }
       const gear = routeGear(true);
@@ -26153,7 +26246,7 @@
         // (the user, 13 Nov: a car with no destination - "Surprise me", a reachable place picked at go(); or a loop out to one
         //  and back to the start)
         return [{ id: 'random', label: 'Surprise me - a place its roads reach', ok: any, why: none }, { id: 'LOOP', label: 'A loop out and back here', ok: any, why: none }]
-          .concat(window.DRIVE_MODE.placeList(world).filter(p => p.id !== from).map(p => ({ id: 'place:' + p.id, label: p.name, ok: R.has(p.id), why: R.has(p.id) ? undefined : 'no road from there' })));
+          .concat(window.DRIVE_MODE.placeList(world).filter(p => p.id !== from).map(p => ({ id: 'place:' + p.id, label: p.name, group: p.cat, ok: R.has(p.id), why: R.has(p.id) ? undefined : 'no road from there' })));
       }
       const L = startPlaneFields(routeGear(true), true).map(d => ({ id: d.id, label: d.label, ok: d.ok, why: d.why }));
       return [{ id: 'CIRCUIT', label: 'A circuit, back where it started', ok: true }].concat(L);

@@ -260,6 +260,13 @@ const PLAQUE_WHY = {
   'gear': { what: 'the undercarriage as built.',
     fix: 'FOLDED means it collapsed under its own weight - the legs are too '
       + 'soft, or the aeroplane is too heavy for them.' },
+  // B.2 (WS-542): a CAR card's own rows (app.js drawCarPlaque) - the car sheet's weight and drive
+  'chassis': { what: 'the ladder frame, the axles, the steering box and the differential: the Car part\u2019s '
+      + 'chassis row (a car has no aeroplane row for them).' },
+  'engine': { what: 'the engine on the card, its power at the crank.' },
+  'at the wheels': { what: 'the engine\u2019s power after the gearbox and the axles: the Car part\u2019s drive row.' },
+  'not carried': { what: 'what the garage\u2019s frame builds under the drawing but a car does not carry: left out '
+      + 'of the car\u2019s weight.' },
 };
 
 // a bay row's label is the BAY's own name, so app.js hands its explanation
@@ -280,6 +287,9 @@ const PLAQUE_WHY_VESSEL = {
 // 'at reserves' entry.
 const PLAQUE_SECTIONS = {
   'weights': 'what it weighs, empty and as loaded, and what it cost to build',
+  // B.2 (WS-542): a CAR's plaque (app.js drawCarPlaque) - its drive and what the frame builds that the car leaves out
+  'drive': 'the car\u2019s engine and what reaches the road through its gearbox and axles',
+  'left out': 'what the garage\u2019s frame builds under the car\u2019s drawing but the car does not carry',
   'wing': 'the wing as an aerofoil: how much of it there is and how well it glides',
   'speeds & field': 'how slow it flies, how fast it cruises, and the field it needs at sea level',
   // REF-WIZARD 2: only when the build carries a reference with figures (ref_block.js compare)
