@@ -1,4 +1,4 @@
-RUNNING planes-wfafloor-a1
+DONE planes-wfafloor-a1
 HEAD: d285436cd32a1ac3ef10540ce888c0c3d0726f67
 ##### build exit 0 2026-12-23T08:41:07Z
 
@@ -146,12 +146,26 @@ GATE WINGFLEX: FAIL (1)
   ok   SELFTEST: the offset CG is red on the split without the floor and holds with it (linearity 1.79 without, 1.79 with)
 
 (d) run_gates (--only=WINGFLEX,WINGSTRUCT,FLEX,GEN,COMMITHYGIENE --jobs=2), a1 vs m1:
-  WINGFLEX | a1:  | m1: 
-  WINGSTRUCT | a1:  | m1: 
-  FLEX | a1:  | m1: 
-  GEN | a1:  | m1: 
-  COMMITHYGIENE | a1:  | m1: 
+  WINGFLEX | a1: GATE WINGFLEX: FAIL (1)  | m1: GATE WINGFLEX: FAIL (1) 
+  WINGSTRUCT | a1: GATE WINGSTRUCT: PASS  | m1: GATE WINGSTRUCT: PASS 
+  FLEX | a1: GATE FLEX: PASS GATE FLEX: PASS GATE FLEX: PASS  | m1: GATE FLEX: PASS GATE FLEX: PASS GATE FLEX: PASS 
+  GEN | a1: GATE GEN: PASS GATE GEN: PASS GATE GEN: PASS GATE GEN: PASS  | m1: GATE GEN: PASS GATE GEN: PASS GATE GEN: PASS GATE GEN: PASS 
+  COMMITHYGIENE | a1: GATE COMMITHYGIENE: PASS  | m1: GATE COMMITHYGIENE: PASS 
   a1 table:
+    ──────── summary ────────
+    GEN       PASS   419.0 s  [4 shards]
+    COMMITHYGIENE PASS     0.9 s
+    WINGSTRUCT PASS    12.8 s
+    FLEX      PASS   197.4 s  [3 shards]
+    WINGFLEX  FAIL   286.6 s
+    BATTERY: FAIL — never deliver red.
   m1 table:
+    ──────── summary ────────
+    GEN       PASS   401.3 s  [4 shards]
+    COMMITHYGIENE PASS     1.2 s
+    WINGSTRUCT PASS    15.0 s
+    FLEX      PASS   191.4 s  [3 shards]
+    WINGFLEX  FAIL   270.9 s
+    BATTERY: FAIL — never deliver red.
 
 each side: a fresh worktree, node tools/build.js (never committed), node tools/_wingflex_check.js --verbose (wingflex_verbose.txt, whole), then run_gates (gates.log, whole); the two sides ran side by side on one 4-CPU container

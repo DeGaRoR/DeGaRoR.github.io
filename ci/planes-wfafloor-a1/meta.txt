@@ -3,6 +3,6 @@ ref: d285436cd32a1ac3ef10540ce888c0c3d0726f67 (HEAD checked), a fresh detached w
 commands (from flyDiy/): node tools/build.js; node tools/_wingflex_check.js --verbose > wingflex_verbose.txt; node tools/run_gates.js --no-build --jobs=2 --only=WINGFLEX,WINGSTRUCT,FLEX,GEN,COMMITHYGIENE > gates.log
 runner: WORKER-7 (cloud); a1 and m1 side by side on one container
 utc start: 2026-12-23T08:41:05Z
-utc end: 
+utc end: 2026-12-23T09:04:53Z
 nproc: 4
 node: v22.24.0
