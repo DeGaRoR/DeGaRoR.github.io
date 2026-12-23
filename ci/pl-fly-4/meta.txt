@@ -1,0 +1,14 @@
+origin/master 8dec759d6 (fetched at job start)
+job: pl-fly-4
+ref: 15a723aa3f0ee803231fc16e8a29c91a5db495ad
+sha: 15a723aa3f0ee803231fc16e8a29c91a5db495ad
+start: 2026-12-23T01:31:20Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/plfly4.sh
+branch HEAD 15a723aa3f0ee803231fc16e8a29c91a5db495ad (want 15a723aa3f0ee803231fc16e8a29c91a5db495ad), checked
+base HEAD 7187fb26cceecf366ec325eaeb5ec5a49afb3424 (want 7187fb26cceecf366ec325eaeb5ec5a49afb3424), checked
+base build exit 0 (build b35399d85536)
+out: claude/ci-results-pl-fly-4 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
