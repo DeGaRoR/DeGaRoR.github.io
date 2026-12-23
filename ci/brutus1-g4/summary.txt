@@ -1,4 +1,4 @@
-IN PROGRESS brutus1-g4: card so far 26/1/0 (P/F/NV by gate), NEW rows 0 so far (none)
+IN PROGRESS brutus1-g4: card so far 36/3/0 (P/F/NV by gate), NEW rows 0 so far (none)
 card = df5e50ba969b87d2500f7e4d505e6557bae449c3 (built), master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (built). P/F/NV counted by gate over the 79 run (NV includes CUT); 7 SKIPPED-BROWSER, never PASS. Verdict = each gate's / shard's own GATE line; no GATE line = NO VERDICT; ETIMEDOUT = CUT. Rows matched card vs master by text with numbers stripped; each row printed word for word.
 
 ==== card vs master BY ROW, per red gate ====
@@ -11,6 +11,26 @@ card = df5e50ba969b87d2500f7e4d505e6557bae449c3 (built), master = 9bc7a13a5ca5b3
     card:   FAIL cold: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
     card:   FAIL warm: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
     card:   FAIL partial: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
+  -- same (card and master): 0 --
+  -- only on master: 0 --
+
+### MEDIA
+  card:   MEDIA FAIL
+  master: (not run yet)
+  (master not run yet)
+  -- NEW (card only): 2 --
+    card:   FAIL index.html grew 0.50 MiB over HEAD against the 0.3 MiB one build may add — something heavy moved inside the artifact
+    card:   FAIL index.html names career_core.98c7191e.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+  -- same (card and master): 0 --
+  -- only on master: 0 --
+
+### PARTS
+  card:   PARTS FAIL
+  master: (not run yet)
+  (master not run yet)
+  -- NEW (card only): 2 --
+    card:   FAIL rows the editor renders that no part claims (they would vanish from the part tree) — s1_agIn s1_agOut s1_agBend s1_agTilt s2_agIn s2_agOut s2_agBend s2_agTilt
+    card:   FAIL selecting the root does not show every row the editor renders — 1752 vs 1760
   -- same (card and master): 0 --
   -- only on master: 0 --
 
@@ -49,19 +69,19 @@ TREEHIT         | PASS | GATE TREEHIT: PASS
 DMGFLOATTO      | PASS | GATE DMGFLOATTO: PASS
 WORLDRAIL       | PASS | GATE WORLDRAIL: PASS
 LAWN            | PASS | GATE LAWN: PASS
-GARAGEFIRST     | PENDING | 
+GARAGEFIRST     | PASS | GATE GARAGEFIRST: PASS
 FLOATDUP        | SKIPPED-BROWSER | not run: drives a browser (google-chrome --headless); this box runs node only
-MEDIA           | PENDING | 
-BUILD           | PENDING | 
-LIGHT           | PENDING | 
-FIT             | PENDING | 
-CAGEFIT         | PENDING | 
-FIN             | PENDING | 
-ENGID           | PENDING | 
-CARDFUZZ        | PENDING | 
-PARTS           | PENDING | 
-NEWPLANE-BUILDS | PENDING | 
-BLDLIGHT        | PENDING | 
+MEDIA           | FAIL | GATE MEDIA: FAIL
+BUILD           | PASS | GATE BUILD: PASS
+LIGHT           | PASS | GATE LIGHT: PASS
+FIT             | PASS | GATE FIT: PASS
+CAGEFIT         | PASS | GATE CAGEFIT: PASS
+FIN             | PASS | GATE FIN: PASS
+ENGID           | PASS | GATE ENGID: PASS
+CARDFUZZ        | PASS | GATE CARDFUZZ: PASS
+PARTS           | FAIL | GATE PARTS: FAIL
+NEWPLANE-BUILDS | PASS | GATE NEWPLANE-BUILDS: PASS
+BLDLIGHT        | PASS | GATE BLDLIGHT: PASS
 PATCHFAR        | PENDING | 
 METKIT          | PENDING | 
 WATER           | PENDING | 
@@ -116,3 +136,5 @@ B03 START 2026-12-23T22:21:34Z SKISFLY,DMGCRASHUI,SIMDIVERGE,GENFUEL,WINCH,FLYPO
 B03 END exit=1 2026-12-23T23:32:01Z
 B04 START 2026-12-23T23:32:03Z POSTFX,PACE,FMIST,RAIN,PILOTACT,SAILPLANE,PROPS,CARS,TREEHIT,DMGFLOATTO,WORLDRAIL,LAWN
 B04 END exit=0 2026-12-23T23:41:54Z
+B05 START 2026-12-23T23:41:56Z GARAGEFIRST,MEDIA,BUILD,LIGHT,FIT,CAGEFIT,FIN,ENGID,CARDFUZZ,PARTS,NEWPLANE-BUILDS,BLDLIGHT
+B05 END exit=1 2026-12-23T23:44:26Z
