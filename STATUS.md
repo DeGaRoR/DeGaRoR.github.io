@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, idle
-- updated: 2026-12-23T13:18:51Z (UTC)
+- updated: 2026-12-23T13:27:37Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none here; helpers: heatnet-10 on WORKER-7f, heatnet-h1f-1 on WORKER-7c
-- last progress: 13:18Z heatnet-h1f-1 GO to 7c
-- queue: planes-foldup-a1 + m1 (* Planes; a1 = claude/planes-foldup-1 15ed4f2a2, m1 = master 30bc6dbc9; ROUNDTRIP,FRAMECOST,DMGUPLOAD,COMMITHYGIENE --jobs=1 each side; one out claude/ci-results-planes-foldup-a1) - WAITING: claude/planes-foldup-1 / 15ed4f2a2 not on origin at 11:43Z; checked at each poll
+- running job: none here; helpers: heatnet-10 on WORKER-7f (line 26), heatnet-h1f-1 on WORKER-7c
+- last progress: 13:27Z check-in: foldup ref still absent
+- queue: planes-foldup-a1 + m1 (* Planes; a1 = claude/planes-foldup-1 15ed4f2a2, m1 = master 30bc6dbc9; ROUNDTRIP,FRAMECOST,DMGUPLOAD,COMMITHYGIENE --jobs=1 each side; one out claude/ci-results-planes-foldup-a1) - WAITING: claude/planes-foldup-1 / 15ed4f2a2 not on origin (last checked 13:27Z)
 
 ## With helpers / alongside
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
