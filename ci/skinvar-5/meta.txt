@@ -1,0 +1,7 @@
+HEAD 55b941c153a8104c298f472ed7ebcbfd2de4dc59_B, checked (worktree used instead of checkout)
+census tool from 9d05baaaf3dfbec246b4d61eb46f23f64a1661dc put in the tree uncommitted
+build_B exit 0 (uncommitted, never pushed)
+server_B pid 3637
+census_B exit 0 2026-12-23T08:15:49Z
+server_B pid 3637 stopped
+census tool undone: 0 changes

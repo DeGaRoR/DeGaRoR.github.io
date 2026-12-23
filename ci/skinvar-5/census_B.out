@@ -1,0 +1,74 @@
+program_census: 1 boot(s), linkless, profile /tmp/flydiy_program_census_1798013619570
+  boot 1: the shed at 31 s
+  boot 1: revealed at 128 s, 371 links
+  boot 1: 371 links, 337 programs, 34 re-links; roll-out links by step {"world":6,"restore":9,"town":73,"ring":13,"settle":4,"upload":36,"worldCompile":15,"frames":5,"craft":10}
+  boot 1: 31 sources linked more than once:
+    x2 fs 5258 B, vs 4765 B; garage/compile garage/compile; KEYED APART: "se,false,false,,,false,0,,0,1,1,5" vs "se,false,false,,,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 23478 B, vs 17853 B; garage/compile garage/compile; KEYED APART: "e,false,false,0,,false,0,,0,1,1,5" vs "e,false,false,0,,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 27135 B, vs 1802 B; garage/compile garage/compile; KEYED APART: "se,false,false,,,false,0,,0,1,1,5" vs "se,false,false,,,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 23526 B, vs 17920 B; garage/compile garage/compile; KEYED APART: "e,false,false,0,,false,0,,0,1,1,5" vs "e,false,false,0,,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 23524 B, vs 17895 B; garage/compile garage/compile; KEYED APART: "e,false,false,0,,false,0,,0,1,1,5" vs "e,false,false,0,,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 23505 B, vs 17876 B; garage/compile garage/compile; KEYED APART: "e,false,false,0,,false,0,,0,1,1,5" vs "e,false,false,0,,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 23468 B, vs 17881 B; garage/compile garage/compile; KEYED APART: "e,false,false,0,,false,0,,0,1,1,5" vs "e,false,false,0,,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 40294 B, vs 1802 B; garage/compile garage/compile; KEYED APART: "se,false,false,,,false,0,,0,1,1,5" vs "se,false,false,,,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 3017 B, vs 2043 B; garage/compile garage/compile; KEYED APART: "se,false,false,,,false,0,,0,1,1,5" vs "se,false,false,,,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 24297 B, vs 18025 B; garage/compile garage/compile; KEYED APART: "e,false,false,0,,false,0,,0,1,1,5" vs "e,false,false,0,,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 23478 B, vs 17834 B; garage/compile garage/compile; KEYED APART: "e,false,false,0,,false,0,,0,1,1,5" vs "e,false,false,0,,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 23496 B, vs 17852 B; garage/compile garage/compile; KEYED APART: "se,false,false,,,false,0,,0,1,1,5" vs "se,false,false,,,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 23463 B, vs 17853 B; garage/compile garage/compile; KEYED APART: "e,false,false,0,,false,0,,0,1,1,5" vs "e,false,false,0,,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x3 fs 19863 B, vs 10512 B; garage/compile garage/compile rollout/craft; KEYED APART: "se,false,false,,,false,0,,0,1,1,5" vs "se,false,false,,,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 23507 B, vs 17878 B; garage/compile garage/compile; KEYED APART: "se,false,false,,,false,0,,0,1,1,5" vs "se,false,false,,,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 18745 B, vs 8084 B; garage/compile garage/compile; KEYED APART: "lse,false,false,,,true,0,,0,1,1,5" vs "lse,false,false,,,true,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 23525 B, vs 17881 B; garage/compile garage/compile; KEYED APART: "e,false,false,0,,false,0,,0,1,1,5" vs "e,false,false,0,,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 24281 B, vs 17991 B; garage/compile garage/compile; KEYED APART: "e,false,false,0,,false,0,,0,1,1,5" vs "e,false,false,0,,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 19847 B, vs 10524 B; garage/compile garage/compile; KEYED APART: "lse,false,false,,,true,0,,0,1,1,5" vs "lse,false,false,,,true,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x3 fs 12616 B, vs 14880 B; garage/compile garage/compile garage/recheck; KEYED APART: "lse,false,,false,false,0,,0,1,1,5" vs "lse,false,,false,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.renderBufferDirect (flight_recorder.js:939:24) < at renderer.renderBufferDirect (shader_warm.js:187:19)
+    x2 fs 12614 B, vs 14878 B; garage/compile garage/compile; KEYED APART: "lse,false,,false,false,0,,0,1,1,5" vs "lse,false,,false,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 12630 B, vs 14912 B; garage/compile garage/compile; KEYED APART: "lse,false,,false,false,0,,0,1,1,5" vs "lse,false,,false,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 12632 B, vs 14914 B; garage/compile garage/compile; KEYED APART: "lse,false,,false,false,0,,0,1,1,5" vs "lse,false,,false,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 12611 B, vs 14893 B; garage/compile garage/compile; KEYED APART: "lse,false,,false,false,0,,0,1,1,5" vs "lse,false,,false,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 12595 B, vs 14859 B; garage/compile garage/compile; KEYED APART: "lse,false,,false,false,0,,0,1,1,5" vs "lse,false,,false,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x3 fs 12632 B, vs 14935 B; garage/compile garage/compile garage/recheck; KEYED APART: "lse,false,,false,false,0,,0,1,1,5" vs "lse,false,,false,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.renderBufferDirect (flight_recorder.js:939:24) < at renderer.renderBufferDirect (shader_warm.js:187:19)
+    x2 fs 12616 B, vs 14861 B; garage/compile garage/compile; KEYED APART: "lse,false,,false,false,0,,0,1,1,5" vs "lse,false,,false,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 12652 B, vs 14912 B; garage/compile garage/compile; KEYED APART: "lse,false,,false,false,0,,0,1,1,5" vs "lse,false,,false,false,0,,0,1,3,6"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 27086 B, vs 1753 B; garage/compile rollout/town; KEYED APART: "alse,false,false,false,false,,false,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8388608,8523792" vs "alse,false,false,false,false,,,false,0,,0,1,2,1,0,1,0,0,0,0,0,0,0,1,0,0,0,0,8388608,8523793"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    x2 fs 2099 B, vs 1656 B; garage/- garage/world; same key or gone (gone,1155a8c0): released and made anew
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.renderBufferDirect (flight_recorder.js:939:24) < at renderer.renderBufferDirect (shader_warm.js:187:19)
+    x2 fs 93899 B, vs 19447 B; rollout/upload rollout/frames; same key or gone (ae75a403): released and made anew
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+  boot 1: 29 keyed apart, 2 released and made anew
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+program_census: /tmp/claude-0/s/014439264338/scratchpad/ci/skinvar-5/census_B.json
