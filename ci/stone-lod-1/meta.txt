@@ -1,0 +1,5 @@
+job: stone-lod-1
+ref: 715ab1559bd784021620c761b1319138dbb09d52
+sha: 715ab1559bd784021620c761b1319138dbb09d52
+side run beside a0-boathull-d-b
+out: claude/ci-results-stone-lod-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

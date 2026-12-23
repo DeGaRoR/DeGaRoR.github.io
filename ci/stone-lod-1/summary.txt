@@ -1,0 +1,23 @@
+DONE stone-lod-1 at 715ab1559: GATE MATLIB: FAIL; GATE ROCKDARK: PASS; STRIPINC NO VERDICT (no GATE line); GATE WALKSKIP: FAIL; 
+
+ref 715ab1559bd784021620c761b1319138dbb09d52 (claude/stone-lod-1), built in its own detached worktree (uncommitted, never pushed). run_gates --no-build --only=MATLIB,ROCKDARK,STRIPINC,WALKSKIP --verbose --jobs=1; full output in out.txt.
+
+== MATLIB's WS-577 PER STONE and ?stonelod=cell rows, word for word:
+
+== every FAIL row in full, per gate:
+--- MATLIB
+    FAIL TypeError: Cannot read properties of undefined (reading 'attributes')
+--- WALKSKIP
+    FAIL  page the child ended null SIGKILL
+
+== throws (stack traces), if any:
+  26:    at picOf (/workspace/wt-stonelod1/flyDiy/tools/_matlib_check.js:255:112)
+  27:    at /workspace/wt-stonelod1/flyDiy/tools/_matlib_check.js:263:188
+  28:    at wa.traverse (evalmachine.<anonymous>:3:74167)
+  29:    at ni.traverse (evalmachine.<anonymous>:3:74231)
+  30:    at Ma.traverse (evalmachine.<anonymous>:3:74231)
+  31:    at ya.traverse (evalmachine.<anonymous>:3:74231)
+  32:    at stonesSide (/workspace/wt-stonelod1/flyDiy/tools/_matlib_check.js:260:9)
+  33:    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+  34:    at async /workspace/wt-stonelod1/flyDiy/tools/_matlib_check.js:494:62
+  none
