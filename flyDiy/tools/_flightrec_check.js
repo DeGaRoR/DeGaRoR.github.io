@@ -28,7 +28,10 @@
 //      roll's reference heading, the rudder's reversals, the tail coming up, the lift-off, the veer after it, the
 //      cross wind - and the same log stripped to v1 still reads, off the track (5b); the cost and allocation runs
 //      (6) fill every new field.
-//   node tools/_flightrec_check.js         -> "GATE FLIGHTREC: PASS|FAIL"
+//   SND-LOG (the user 22 Dec): the sound in the log - audio.js on a page that is not secure, with a fake recorder: the settings
+//      old -> new (kept before the recorder), the start's whole state, the 5 s bus sample, the engine voice silent and why,
+//      snd_read.js reading it back, and the wiring (the header, the sampler, music.js's facts and who made them, the readers).
+//   node tools/_flightrec_check.js        -> "GATE FLIGHTREC: PASS|FAIL"
 'use strict';
 const fs = require('fs'), path = require('path'), v8 = require('v8');
 const ROOT = path.join(__dirname, '..');
@@ -608,6 +611,68 @@ function session(script) {
   verdict(/'flight_recorder\.js', 'crew_log\.js',/.test(bj) && /\n      if \(CREWL\) CREWL\.tick\(\);/.test(app) && /CREWL = window\.CREW_LOG\.make\(\{[\s\S]{0,700}event: d => window\.FLIGHT_REC\.event\('crew', null, d\) \}\);/.test(app)
     && /require\('\.\/crew_read\.js'\)\.read\(log\)/.test(fs.readFileSync(path.join(ROOT, 'tools', 'analyze_log.js'), 'utf8')) && /require\('\.\.\/crew_read\.js'\)\.read\(log\)/.test(fs.readFileSync(path.join(ROOT, 'tools', 'perf', 'log_read.js'), 'utf8')),
     'CREW-LOG: wired - crew_log.js in the build after the recorder, its tick in the recorder\'s frame hook, its events as \'crew\', both log readers print the crew');
+}
+
+// SND-LOG (the user 22 Dec: "the logs should account for the sound as well, what's playing, what's been selected, what's been
+// clicked"; WS-467: no engine in the lab, the music's volume in the world). audio.js as it ships on a fake page that is NOT SECURE
+// (no AudioWorklet: the HP over the home network) with a fake recorder: a setting changed before the recorder exists is kept and
+// handed on, the gesture's start carries the whole state (the worklet missing and why), a change logs old -> new, where and by
+// what, an unchanged one nothing; the 5 s sample reads every bus's gain and level; the engine source says its voice is silent and
+// why; snd_read.js reads it back. Then the wiring: the recorder's header and its 5 s sampler, music.js's facts and who made them,
+// both log readers print the sound
+{ const vm = require('vm'), seen = [], store = {}, L = {};
+  const param = v => ({ value: v, setTargetAtTime(x) { this.value = x; }, setValueAtTime(x) { this.value = x; }, linearRampToValueAtTime(x) { this.value = x; }, cancelScheduledValues() {} });
+  const node = () => ({ connect() {}, disconnect() {} });
+  let an = 0;
+  class AC { constructor() { this.currentTime = 0; this.sampleRate = 48000; this.destination = {}; this.state = 'running'; }
+    createGain() { return Object.assign(node(), { gain: param(1) }); }
+    createDynamicsCompressor() { return Object.assign(node(), { threshold: param(0), knee: param(0), ratio: param(0), attack: param(0), release: param(0) }); }
+    createAnalyser() { an++; return Object.assign(node(), { fftSize: 0, getFloatTimeDomainData(b) { for (let i = 0; i < b.length; i++) b[i] = i % 2 ? 0.1 : -0.1; } }); }
+    resume() { return Promise.resolve(); } suspend() { return Promise.resolve(); } close() { return Promise.resolve(); } }
+  const doc = { hidden: false, hasFocus: () => true, addEventListener() {}, removeEventListener() {} };
+  const win = { location: { search: '' }, isSecureContext: false, document: doc, AudioContext: AC, performance: { now: () => 1234 },
+    localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } },
+    addEventListener: (t, f) => { (L[t] = L[t] || []).push(f); }, removeEventListener() {} };
+  const cx = { window: win, document: doc, console: { warn() {}, log() {}, error() {}, info() {} }, URLSearchParams, setTimeout: () => 0, clearTimeout() {} };
+  let err = null, A = null, S = null, eng = [], R = null;
+  try {
+    vm.createContext(cx);
+    vm.runInContext(fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'audio', 'audio.js'), 'utf8'), cx, { filename: 'audio.js' });
+    A = win.AUDIO;
+    A.set('music', 0.3, 'panel');                                   // before the recorder: kept
+    win.FLIGHT_REC = { event: (k, ms, d) => seen.push([k, d]) };
+    for (const f of (L.pointerdown || []).slice()) f({ type: 'pointerdown' });   // the gesture: the context, the 'start' event
+    A.set('musicFlight', 1);                                         // by code
+    A.set('music', 0.3, 'panel');                                    // unchanged: nothing
+    S = A.logSample();
+    // the engine source on the same page, its module answered at once (a synchronous thenable): no worklet -> silent, and why
+    const ecx = { window: { AUDIO: { enabled: true, voices: {}, onEvent() {}, addSource: (n, src) => { ecx.src = src; } } }, console: cx.console };
+    ecx.globalThis = ecx.window; vm.createContext(ecx);
+    vm.runInContext(fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'audio', 'src_engine.js'), 'utf8'), ecx, { filename: 'src_engine.js' });
+    ecx.window.isSecureContext = false;
+    ecx.src.connect({}, { bus: () => node(), module: () => ({ then(f) { f(false); return this; } }), log: (w, d) => eng.push([w, d]) });
+    R = require(path.join(ROOT, 'tools', 'snd_read.js')).read({ header: { audio: { start: A.logStart, now: A.logState() } },
+      events: seen.concat(eng.map(e => ['snd', Object.assign({ what: e[0] }, e[1])])).map((e, i) => [i * 100, e[0], null, e[1]]) });
+  } catch (e) { err = e; }
+  const W0 = seen.map(e => e[1] && e[1].what).join(','), s0 = seen[0] && seen[0][1], st = seen[1] && seen[1][1] && seen[1][1].state, s2 = seen[2] && seen[2][1];
+  verdict(!err && seen.every(e => e[0] === 'snd') && W0 === 'set,start,set' && s0.k === 'music' && s0.from === 0.6 && s0.to === 0.3 && s0.via === 'panel' && s0.where === 'world' && s0.atMs === 1234
+    && st && st.worklet === false && /not a secure page/.test(st.noWorklet) && st.settings.music === 0.3 && st.settings.musicFlight === 0 && st.state === 'running'
+    && s2.k === 'musicFlight' && s2.from === 0 && s2.to === 1 && s2.via === 'code' && A.logStart === st,
+    'SND-LOG: a setting changed before the recorder is kept and handed on (old -> new, where, by what), the gesture logs the whole state at the start (the worklet missing: not a secure page), an unchanged setting logs nothing (' + (err ? err.message : W0 + ' ' + JSON.stringify(seen).slice(0, 300)) + ')');
+  verdict(!err && S && S.what === 'level' && Object.keys(S.gain).length === 7 && S.gain.music === 0.3 && an === 7 && S.rms.master === -20 && S.peak.master === -20,
+    'SND-LOG: the 5 s sample reads the seven buses\' gains and their levels (an analyser each, made once: ' + an + '; ' + JSON.stringify(S) + ')');
+  verdict(!err && eng.length === 1 && eng[0][0] === 'engine' && eng[0][1].voice === 'silent' && /not a secure page/.test(eng[0][1].why),
+    'SND-LOG: the engine source logs its voice silent and why (no AudioWorklet: not a secure page) (' + JSON.stringify(eng) + ')');
+  verdict(!err && R && /^sound: running, NO WORKLET \(not a secure page/.test(R.summary) && /engine voice silent/.test(R.summary) && R.lines.some(l => /set music 60 % -> 30 % in the world \(panel\)/.test(l))
+    && R.lines.some(l => /set musicFlight off -> on in the world \(code\)/.test(l)),
+    'SND-LOG: snd_read.js reads the sound back - the summary says no worklet and the engine silent, the settings old -> new (' + (R ? R.summary + ' | ' + R.lines.slice(0, 4).join(' | ') : '') + ')');
+  const fr = fs.readFileSync(SRC, 'utf8'), mu = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'audio', 'music.js'), 'utf8'), au = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'audio', 'audio.js'), 'utf8');
+  verdict(/audio: \(\(\) => \{ try \{ const A = W\.AUDIO; return A && A\.logState \? \{ start: A\.logStart \|\| null, now: A\.logState\(\) \}/.test(fr)
+    && /setInterval\(\(\) => \{ try \{ const A = W\.AUDIO, s = A && A\.logSample \? A\.logSample\(\) : null; if \(s\) ev\('snd', null, null, s\); \} catch \(e\) \{\} \}, 5000\)/.test(fr)
+    && /slog\('music', \{ track: [^\n]*by: BY \}\)/.test(mu) && /slog\('station', \{ from: station, to: s, by: BY \}\)/.test(mu) && /slog\('skip', \{ by: who \}\)/.test(mu) && /slog\('radio', \{ tuneIn: [^\n]*voiceVol/.test(mu)
+    && /byDo\(e\.code === 'BracketRight' \? 'key \]' : 'key \['/.test(mu) && /api\.set\(k, v \/ 100, 'panel'\)/.test(au) && /slog\('silent', \{ on: want/.test(au)
+    && /require\('\.\/snd_read\.js'\)\.read\(log\)/.test(fs.readFileSync(path.join(ROOT, 'tools', 'analyze_log.js'), 'utf8')) && /require\('\.\.\/snd_read\.js'\)\.read\(log\)/.test(fs.readFileSync(path.join(ROOT, 'tools', 'perf', 'log_read.js'), 'utf8')),
+    'SND-LOG: wired - the recorder\'s header carries the sound at its start and now, its 5 s sampler reads the buses; music.js logs the songs, stations, skips and radio breaks with who made them (the keys [ ], the panel, the boombox); the panel\'s settings say so; both log readers print the sound');
 }
 
 console.log('GATE FLIGHTREC: ' + (fails ? 'FAIL' : 'PASS'));

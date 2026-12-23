@@ -29,6 +29,9 @@
 //                network's verdict rides beside today's (C.advice, the climb row's row.advice) and NO CERTIFICATE MOVES -
 //                every cooling row's level, value and words, the plaque's summary, the margins, the drag and the cockpit's
 //                needle are what they are with the advisory off and the ring and band never measured
+//   ANCHOR (H1f) the real-type check (23 Dec): the fins' drop pinned to Lycoming's IO-360-N1A IOM Fig. C-4 (4.7 in at
+//                1.8 lb/s, 180 hp, 100 F, 500 F CHT) and NACA ARR 3H16 (R-1830-43, 4.5 in), and the air need to the same
+//                chart (0.8165 kg/s at rated power), each within 10 %; each row shown to catch its own planted fault
 //   REPORT       (never ratcheted until H1c's engine data) the hot climb's margin, its limit and the cooling cdA, off and
 //                on, for the cards GATE COOL calibrates on
 //
@@ -199,18 +202,40 @@ console.log('THE FINS\' DROP PER ENGINE (H1c, 5.2-5/6: genHeatDpNeed, at the hot
 {
   const PP = k => C.POWERPLANTS[k], inH2O = Pa => Pa / 249.09;
   const dp = (k, EF) => { const E = PP(k).engine; return C.genHeatDpNeed({ type: k }, E, E.cooling === 'liquid' ? 'liquid' : 'air', EF || {}); };
-  const o320 = dp('o320_mccauley'), io360 = dp('io360_mccauley'), a65 = dp('a65_sensenich74'), r912 = dp('rotax912_warp');
-  ok(o320.src === 'law' && inH2O(o320.dp) > 4.8 && inH2O(o320.dp) < 5.5,
-     'the O-320-E2D (150 hp, 4 cylinders) asks ' + inH2O(o320.dp).toFixed(2) + ' in H2O, under Lycoming\'s 5.5 in for the 160 hp O-320 it is anchored on');
-  ok(Math.abs(inH2O(io360.dp) - 6.5) < 0.65, 'the IO-360 (180 hp) asks ' + inH2O(io360.dp).toFixed(2) + ' in H2O, within 10 % of Lycoming\'s 6.5 in for the 180 hp O-360 (the check on the exponent)');
-  ok(inH2O(a65.dp) > 1.5 && inH2O(a65.dp) < 2.5 && a65.dp < o320.dp && o320.dp < io360.dp,
-     'the A-65 (16 hp a cylinder) asks ' + inH2O(a65.dp).toFixed(2) + ' in H2O; more heat per cylinder, more drop (' + [a65, o320, io360].map(x => Math.round(x.dp)).join(' < ') + ' Pa)');
+  const o320 = dp('o320_mccauley'), io360 = dp('io360_mccauley'), a65 = dp('a65_sensenich74'), r912 = dp('rotax912_warp'), r1830 = dp('r1830_hs23e50');
+  // (H1f, 23 Dec, the real-type check: the law is now the maker's drop at RATED power, anchored on Lycoming's IO-360-N1A
+  // IOM Fig. C-4 - 4.7 in at 1.8 lb/s for 180 hp - and flattened above it to NACA ARR 3H16's R-1830. The rows that pinned
+  // the O-320 under 5.5 in and the IO-360 at 6.5 in read AOPA's secondhand figures, which sit on the same chart's 435 F
+  // CHT, 135 bhp curve, not the climb's 500 F limit: they are replaced by the chart's own point and NACA's, each within
+  // 10 % as before; the A-65's band is the old one x the anchor's 0.751 (1.5-2.5 in -> 1.1-1.9 in), its order kept)
+  ok(io360.src === 'law' && Math.abs(inH2O(io360.dp) - 4.7) < 0.47,
+     'the IO-360 (180 hp, 4 cylinders) asks ' + inH2O(io360.dp).toFixed(2) + ' in H2O at rated power, within 10 % of Lycoming\'s 4.7 in at 1.8 lb/s (IO-360-N1A IOM Fig. C-4, 100 F, 500 F CHT)');
+  ok(r1830.src === 'law' && Math.abs(inH2O(r1830.dp) - 4.5) < 0.45,
+     'the R-1830 (1200 hp, 14 cylinders) asks ' + inH2O(r1830.dp).toFixed(2) + ' in H2O, within 10 % of the 4.5 in NACA ARR 3H16 measured on an R-1830-43 near its rating (the growth flattened above the IO-360\'s cylinder)');
+  ok(inH2O(a65.dp) > 1.1 && inH2O(a65.dp) < 1.9 && a65.dp < o320.dp && o320.dp < io360.dp,
+     'the A-65 (12 kW a cylinder) asks ' + inH2O(a65.dp).toFixed(2) + ' in H2O, the O-320 ' + inH2O(o320.dp).toFixed(2) + '; more heat per cylinder, more drop up to the anchor (' + [a65, o320, io360].map(x => Math.round(x.dp)).join(' < ') + ' Pa)');
+  { // NEGATIVE-VERIFIED: the knee taken away (the old exponent all the way up) must turn the R-1830 row red
+    const keep = K.cylKnee; K.cylKnee = 0; const x = dp('r1830_hs23e50'); K.cylKnee = keep;
+    ok(!(Math.abs(inH2O(x.dp) - 4.5) < 0.45) && Math.abs(dp('r1830_hs23e50').dp - r1830.dp) < 1e-9,
+       'NEG: without the knee the R-1830 would ask ' + inH2O(x.dp).toFixed(1) + ' in - the NACA row catches it (restored)');
+  }
   ok(r912.src === 'liquid' && r912.dp === K.dpLiquid, 'the Rotax 912 (liquid) is its radiator\'s figure, ' + r912.dp + ' Pa, flagged');
   const own = dp('o320_mccauley', { dpNeed: 999 });
   ok(own.src === 'maker' && own.dp === 999, 'an engine row\'s own maker figure wins over the law');
   R.heatNet = true;
   const c = coolOf(defs[0][1]);
-  ok(c.hot.net && c.hot.net.dpSrc === 'law' && Math.abs(c.hot.net.dpNeed - a65.dp) < 1e-9, 'the Cub\'s network runs on its A-65\'s own drop (' + (c.hot.net && Math.round(c.hot.net.dpNeed)) + ' Pa, ' + (c.hot.net && c.hot.net.dpSrc) + ')');
+  const prH = c.hot.Q / c.coolKW;   // (H1f: the rated drop carried down the square law to the hot climb's air)
+  ok(c.hot.net && c.hot.net.dpSrc === 'law' && prH > 0.5 && prH <= 1 && Math.abs(c.hot.net.dpNeed - a65.dp * prH * prH) < 1e-6,
+     'the Cub\'s network runs on its A-65\'s own drop, carried to the hot climb\'s air: ' + Math.round(a65.dp) + ' Pa rated x ' + prH.toFixed(3) + '^2 = ' + (c.hot.net && Math.round(c.hot.net.dpNeed)) + ' Pa (' + (c.hot.net && c.hot.net.dpSrc) + ')');
+  // (H1f) THE AIR NEED, anchored on the same chart: an IO-360 in the Cub's cowl (the need is the engine's, not the
+  // airframe's), its hot-climb need brought back to rated power, within 10 % of Lycoming's 1.8 lb/s = 0.8165 kg/s
+  const io = (nk) => { const keep = K.needAir; if (nk != null) K.needAir = nk;
+    const S = Object.assign({}, defs[0][1].spec, { engines: [Object.assign({}, defs[0][1].spec.engines[0], { type: 'io360_mccauley' })] }); delete S.pplant;
+    try { const x = coolOf(defs[0][1], S); return x.hot && x.hot.Q > 0 ? x.hot.need * x.coolKW / x.hot.Q : null; } finally { K.needAir = keep; } };
+  const n0 = io();
+  ok(n0 != null && Math.abs(n0 - 0.8165) < 0.08165, 'the IO-360\'s air need at the hot climb, at rated power: ' + (n0 != null ? n0.toFixed(3) : '-') + ' kg/s, within 10 % of Lycoming\'s 1.8 lb/s = 0.8165 kg/s (IOM Fig. C-4, 100 F, 180 bhp, 500 F CHT)');
+  const n1 = io(1);
+  ok(n1 != null && !(Math.abs(n1 - 0.8165) < 0.08165) && Math.abs(io() - n0) < 1e-12, 'NEG: without the anchor (needAir 1) the need would be ' + (n1 != null ? n1.toFixed(3) : '-') + ' kg/s - the chart row catches it (restored)');
 }
 
 console.log('SIDES (H1d: where an opening sits decides which side of the fins it feeds)');

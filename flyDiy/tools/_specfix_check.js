@@ -24,6 +24,8 @@
 //   JOIN      (skipped with --no-join) the page's own join, headless (tools/_bake_joined.js): commit the build,
 //             switch a join-owned row ON and commit, switch it back and commit - the file and the resolved spec
 //             equal the never-on commit (every row on the Cub; all rows at once on the other four)
+//   TAIL-GUARD (with the joins) the Chinook STOL's tail wheel, blade -> PC-6 strut -> blade -> strut by the garage's row:
+//             nothing left over (spec, physics, drawn meshes, save + load); --tail-mutant (the merge keeps the strut) is red
 // Tolerance: 1e-9 relative (a derived angle read back through tan/atan moves the last bit).
 // Verdict contract: one final `GATE SPECFIX: PASS|FAIL`, exit code to match. ~1.5 min (the joins); --no-join ~15 s.
 'use strict';
@@ -58,6 +60,50 @@ function diff(a, b, skip) {
 }
 const say = (d, n) => d.length ? ' [' + d.length + ': ' + d.slice(0, n || 4).join('; ') + ']' : '';
 const getP = (o, p) => p.split('.').reduce((x, k) => (x == null ? undefined : x[k]), o);
+
+// ---- TAIL-GUARD (the user, 21 Dec 2026, after the Chinook STOL's stale strut, TAIL-STRUT d613bef0e: "Please check if the PC6 like
+// tailwheel is selected, then put back on a blade, isn't there what causes leftovers?"). The committed Chinook STOL, loaded by the
+// game's own chain (tools/_load_build.js: the editor's layers, the join, genSpecMerge), then the tail wheel's style row changed as
+// the garage's row changes it (tools/_specfix_tw_probe.js: the cage row written through GARAGE_SPEC, the editor built, the join
+// merged): blade -> PC-6 oleo strut -> blade -> strut. Blade after the round equals the blade before it, and the second strut the
+// first - in the spec, the physics (buildGen's nodes and beams), the drawn meshes, and the file saved and loaded again.
+// --tail-mutant runs only these rows with the merge keeping the strut row it should drop (the fault d613bef0e fixed): they go red.
+const TAIL_MUTANT = argv.includes('--tail-mutant');
+function tailGuard() {
+  console.log('-- TAIL-GUARD: the Chinook STOL\'s tail wheel, blade -> PC-6 strut -> blade -> strut, by the garage\'s row' + (TAIL_MUTANT ? ' (THE MUTANT: the merge keeps twOleo)' : '') + ' --');
+  const LB = require('./_load_build.js');
+  const raw = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'builds/player/chinook_stol_2026-12-04.json'), 'utf8'));
+  const keep = ['FLYDIY_JOIN_PROBE', 'FLYDIY_PROBE_SEQ', 'FLYDIY_PROBE_MUT'].map(k => [k, process.env[k]]);
+  process.env.FLYDIY_JOIN_PROBE = path.join(__dirname, '_specfix_tw_probe.js');
+  process.env.FLYDIY_PROBE_SEQ = JSON.stringify([{ label: 'rebuild', set: {} }, { label: 'strut', set: { s2_twStyle: 1 } },
+    { label: 'blade', set: { s2_twStyle: 0 } }, { label: 'strut again', set: { s2_twStyle: 1 } }]);
+  process.env.FLYDIY_PROBE_MUT = TAIL_MUTANT ? 'keepOleo' : '';
+  let snaps;
+  try { snaps = LB.gameSpecFull(raw).probe; } finally { for (const [k, v] of keep) if (v == null) delete process.env[k]; else process.env[k] = v; }
+  if (!Array.isArray(snaps)) { ok(false, 'TAIL-GUARD: the probe ran (' + String(snaps).slice(0, 200) + ')'); return; }
+  const [, blade0, strut1, blade1, strut2] = snaps;
+  const TSKIP = /^cage\.|(^|\.)_/;
+  ok(!blade0.spec.gear.twOleo && !!strut1.spec.gear.twOleo, 'TAIL-GUARD: the row reaches the build (blade: no twOleo; strut: twOleo)');
+  const phys = s => { const d = C.buildGen(cl(s)); return { nodes: d.nodes.map(n => [n.p, n.m]), beams: d.beams }; };
+  const drawnD = (a, b) => { const c = {}; for (const x of a) c[x] = (c[x] || 0) + 1; for (const x of b) c[x] = (c[x] || 0) - 1;
+    return Object.keys(c).filter(k => c[k]).map(k => k + (c[k] > 0 ? ' (gone x' : ' (left x') + Math.abs(c[k]) + ')'); };
+  for (const [nm, ref, x] of [['blade -> strut -> blade', blade0, blade1], ['strut -> blade -> strut', strut1, strut2]]) {
+    const dS = diff(ref.spec, x.spec, TSKIP);
+    ok(!dS.length, 'TAIL-GUARD ' + nm + ': the spec as before' + say(dS, 6));
+    const dP = diff(phys(ref.spec), phys(x.spec));
+    ok(!dP.length, 'TAIL-GUARD ' + nm + ': the physics as before (nodes, beams)' + say(dP, 4));
+    const dD = drawnD(ref.drawn, x.drawn);
+    ok(!dD.length, 'TAIL-GUARD ' + nm + ': the drawn meshes as before' + say(dD, 6));
+    const dR = diff(LB.gameSpec(cl(ref.spec)), LB.gameSpec(cl(x.spec)), TSKIP);
+    ok(!dR.length, 'TAIL-GUARD ' + nm + ': saved and loaded again, as before' + say(dR, 6));
+  }
+}
+if (TAIL_MUTANT) {
+  tailGuard();
+  console.log(fails ? '\n  ' + fails + ' check(s) failed (the mutant is caught)' : '\n  THE MUTANT WENT THROUGH: the guard is blind');
+  console.log('GATE SPECFIX: ' + (fails ? 'FAIL' : 'PASS'));
+  process.exit(fails ? 1 : 0);
+}
 
 // ---- the validated builds (master_bench.js's list; the twin flown on floats as GATE FLOATS flies it) ----
 const BUILDS = [
@@ -353,6 +399,9 @@ else {
     else roundTrip(b.key + ' (every row at once)', A, { skinOn: 0, glazeOn: 0, wgCons: 1, finCons: 2, stCons: 3, stCant: 30 });
   }
   console.log(`  (joins: ${((Date.now() - t0) / 1000).toFixed(1)} s)`);
+  const t1 = Date.now();
+  tailGuard();
+  console.log(`  (tail guard: ${((Date.now() - t1) / 1000).toFixed(1)} s)`);
 }
 
 console.log(fails ? `\n  ${fails} check(s) failed` : '');

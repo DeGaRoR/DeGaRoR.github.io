@@ -1300,7 +1300,7 @@
     "reg": "F-STOL",
     "dims": {
      "span": 10.6,
-     "length": 6.92,
+     "length": 6.9,
      "height": 2.88
     },
     "wings": 1,
@@ -1310,19 +1310,19 @@
     "nEngines": 1,
     "seats": 2,
     "specs": {
-     "empty": 417.0825745370015,
-     "allUp": 525.0825745370016,
-     "Vs": 13.719814384976605,
-     "VCruise": 31,
-     "climb": 5.0403256024964564,
-     "TORun": 58,
+     "empty": 392.56149191482007,
+     "allUp": 500.56149191481984,
+     "Vs": 13.39537369674315,
+     "VCruise": 30.2,
+     "climb": 5.361199241273908,
+     "TORun": 52,
      "engine": "Rotax 915 iS",
      "propD": 1.8,
      "propBlades": 3
     },
     "sea": false,
     "heroProp": "disc",
-    "pxPerM": 84.914,
+    "pxPerM": 84.942,
     "heroWingY": 0.306,
     "mass": {
      "rows": [
@@ -1330,24 +1330,24 @@
        "key": "fuselage",
        "name": "Fuselage",
        "cat": "structure",
-       "kg": 41.71,
-       "x": 1.807,
+       "kg": 41.27,
+       "x": 1.808,
        "payload": false
       },
       {
        "key": "engine",
        "name": "Engine",
        "cat": "engine",
-       "kg": 84,
-       "x": -0.646,
+       "kg": 77.8,
+       "x": -0.647,
        "payload": false
       },
       {
        "key": "install",
        "name": "Installation",
        "cat": "engine",
-       "kg": 10.92,
-       "x": -0.646,
+       "kg": 10.11,
+       "x": -0.647,
        "payload": false
       },
       {
@@ -1355,7 +1355,7 @@
        "name": "Propeller",
        "cat": "engine",
        "kg": 4.31,
-       "x": -0.646,
+       "x": -0.647,
        "payload": false
       },
       {
@@ -1363,14 +1363,14 @@
        "name": "Engine mount",
        "cat": "engine",
        "kg": 3.98,
-       "x": -0.646,
+       "x": -0.647,
        "payload": false
       },
       {
        "key": "wings",
        "name": "Wings",
        "cat": "structure",
-       "kg": 73.85,
+       "kg": 73.04,
        "x": 0.972,
        "payload": false
       },
@@ -1378,7 +1378,7 @@
        "key": "bracing",
        "name": "Struts & bracing",
        "cat": "structure",
-       "kg": 28.23,
+       "kg": 27.66,
        "x": 0.977,
        "payload": false
       },
@@ -1386,15 +1386,15 @@
        "key": "stol",
        "name": "STOL kit",
        "cat": "structure",
-       "kg": 17.84,
-       "x": 0.711,
+       "kg": 13.56,
+       "x": 0.765,
        "payload": false
       },
       {
        "key": "tail",
        "name": "Tail",
        "cat": "structure",
-       "kg": 18.17,
+       "kg": 17.96,
        "x": 4.89,
        "payload": false
       },
@@ -1402,16 +1402,16 @@
        "key": "gearMain",
        "name": "Main gear",
        "cat": "gear",
-       "kg": 49.98,
-       "x": 0.313,
+       "kg": 32.8,
+       "x": 0.306,
        "payload": false
       },
       {
        "key": "gearAux",
        "name": "Tail wheel",
        "cat": "gear",
-       "kg": 8.52,
-       "x": 5.339,
+       "kg": 8.33,
+       "x": 5.34,
        "payload": false
       },
       {
@@ -1450,8 +1450,8 @@
        "key": "elec",
        "name": "Electrics",
        "cat": "systems",
-       "kg": 17.05,
-       "x": -0.435,
+       "kg": 23.92,
+       "x": -0.31,
        "payload": false
       },
       {
@@ -1474,8 +1474,8 @@
        "key": "furnish",
        "name": "Seats & trim",
        "cat": "interior",
-       "kg": 8.86,
-       "x": 1.42,
+       "kg": 8.14,
+       "x": 1.411,
        "payload": false
       },
       {
@@ -1491,52 +1491,52 @@
        "name": "Cargo",
        "cat": "load",
        "kg": 10,
-       "x": 2.153,
+       "x": 2.168,
        "payload": true
       }
      ],
-     "M": 525.1,
-     "cg": 0.7157,
+     "M": 500.56,
+     "cg": 0.7337,
      "steps": [
       [
        "empty",
        {
-        "m": 417.1,
-        "x": 0.7356
+        "m": 392.56,
+        "x": 0.7594
        }
       ],
       [
        "+ crew",
        {
-        "m": 497.1,
-        "x": 0.717
+        "m": 472.56,
+        "x": 0.7358
        }
       ],
       [
        "+ fuel",
        {
-        "m": 515.1,
-        "x": 0.6878
+        "m": 490.56,
+        "x": 0.7045
        }
       ],
       [
        "+ cargo",
        {
-        "m": 525.1,
-        "x": 0.7157
+        "m": 500.56,
+        "x": 0.7337
        }
       ]
      ],
      "noFuel": {
-      "m": 507.1,
-      "x": 0.7453
+      "m": 482.56,
+      "x": 0.7654
      },
-     "mtow": 605.1,
+     "mtow": 580.6,
      "bal": {
-      "npX": 1.0381,
+      "npX": 1.0367,
       "cBar": 1.7,
-      "sm": 0.1897,
-      "cgX": 0.7156
+      "sm": 0.1782,
+      "cgX": 0.7338
      },
      "bands": {
       "comfy": 0.05,
@@ -3704,8 +3704,8 @@
     "reg": "T-RUEX",
     "dims": {
      "span": 11.02,
-     "length": 8.22,
-     "height": 2.55
+     "length": 8,
+     "height": 3.11
     },
     "wings": 1,
     "gear": "tricycle",
@@ -3714,12 +3714,12 @@
     "nEngines": 1,
     "seats": 4,
     "specs": {
-     "empty": 728.976326797326,
-     "allUp": 1081.6163267973245,
-     "Vs": 25.39332697932466,
-     "VCruise": 50.3,
-     "climb": 3.357667975965757,
-     "TORun": 386,
+     "empty": 716.9456789104324,
+     "allUp": 1069.5856789104314,
+     "Vs": 25.803451719117817,
+     "VCruise": 53.4,
+     "climb": 3.6399426659350005,
+     "TORun": 407,
      "engine": "custom Flat (boxer) 4-cyl 5.9 L",
      "propD": 1.905,
      "propBlades": 2
@@ -3727,15 +3727,15 @@
     "sea": false,
     "heroProp": "disc",
     "pxPerM": 81.654,
-    "heroWingY": 0.229,
+    "heroWingY": 0.252,
     "mass": {
      "rows": [
       {
        "key": "fuselage",
        "name": "Fuselage",
        "cat": "structure",
-       "kg": 113.06,
-       "x": 2.038,
+       "kg": 100.81,
+       "x": 1.803,
        "payload": false
       },
       {
@@ -3766,7 +3766,7 @@
        "key": "mount",
        "name": "Engine mount",
        "cat": "engine",
-       "kg": 3.71,
+       "kg": 3.52,
        "x": -0.372,
        "payload": false
       },
@@ -3774,40 +3774,40 @@
        "key": "wings",
        "name": "Wings",
        "cat": "structure",
-       "kg": 138.29,
-       "x": 1.341,
+       "kg": 136.42,
+       "x": 1.289,
        "payload": false
       },
       {
        "key": "bracing",
        "name": "Struts & bracing",
        "cat": "structure",
-       "kg": 33.37,
-       "x": 1.288,
+       "kg": 32.81,
+       "x": 1.154,
        "payload": false
       },
       {
        "key": "tail",
        "name": "Tail",
        "cat": "structure",
-       "kg": 27.99,
-       "x": 5.935,
+       "kg": 26.85,
+       "x": 5.602,
        "payload": false
       },
       {
        "key": "gearMain",
        "name": "Main gear",
        "cat": "gear",
-       "kg": 32.3,
-       "x": 1.628,
+       "kg": 34.72,
+       "x": 1.416,
        "payload": false
       },
       {
        "key": "gearAux",
        "name": "Nose gear",
        "cat": "gear",
-       "kg": 11.22,
-       "x": 0.038,
+       "kg": 12.78,
+       "x": -0.195,
        "payload": false
       },
       {
@@ -3815,7 +3815,7 @@
        "name": "Crew & passengers",
        "cat": "load",
        "kg": 160,
-       "x": 1.001,
+       "x": 1.147,
        "payload": true
       },
       {
@@ -3823,7 +3823,7 @@
        "name": "Tank",
        "cat": "engine",
        "kg": 10.18,
-       "x": 1.227,
+       "x": 1.173,
        "payload": false
       },
       {
@@ -3831,7 +3831,7 @@
        "name": "Fuel",
        "cat": "load",
        "kg": 152.64,
-       "x": 1.227,
+       "x": 1.173,
        "payload": true
       },
       {
@@ -3846,8 +3846,8 @@
        "key": "elec",
        "name": "Electrics",
        "cat": "systems",
-       "kg": 19.1,
-       "x": -0.306,
+       "kg": 19.93,
+       "x": -0.294,
        "payload": false
       },
       {
@@ -3862,24 +3862,24 @@
        "key": "outfit",
        "name": "Cowl, windows, controls",
        "cat": "outfit",
-       "kg": 50.7,
-       "x": 0.663,
+       "kg": 50.95,
+       "x": 0.656,
        "payload": false
       },
       {
        "key": "furnish",
        "name": "Seats & trim",
        "cat": "interior",
-       "kg": 98.76,
-       "x": 1.528,
+       "kg": 98.06,
+       "x": 1.514,
        "payload": false
       },
       {
        "key": "paint",
        "name": "Paint",
        "cat": "finish",
-       "kg": 7.42,
-       "x": 2.438,
+       "kg": 6.96,
+       "x": 2.257,
        "payload": false
       },
       {
@@ -3887,52 +3887,52 @@
        "name": "Cargo",
        "cat": "load",
        "kg": 40,
-       "x": 1.994,
+       "x": 1.8,
        "payload": true
       }
      ],
-     "M": 1081.6,
-     "cg": 1.155,
+     "M": 1069.49,
+     "cg": 1.0899,
      "steps": [
       [
        "empty",
        {
-        "m": 728.96,
-        "x": 1.1277
+        "m": 716.85,
+        "x": 1.0199
        }
       ],
       [
        "+ crew",
        {
-        "m": 888.96,
-        "x": 1.1049
+        "m": 876.85,
+        "x": 1.0431
        }
       ],
       [
        "+ fuel",
        {
-        "m": 1041.6,
-        "x": 1.1228
+        "m": 1029.49,
+        "x": 1.0623
        }
       ],
       [
        "+ cargo",
        {
-        "m": 1081.6,
-        "x": 1.155
+        "m": 1069.49,
+        "x": 1.0899
        }
       ]
      ],
      "noFuel": {
-      "m": 928.96,
-      "x": 1.1432
+      "m": 916.85,
+      "x": 1.0761
      },
-     "mtow": 1241.6,
+     "mtow": 1229.5,
      "bal": {
-      "npX": 1.5324,
-      "cBar": 1.509,
-      "sm": 0.2501,
-      "cgX": 1.155
+      "npX": 1.4079,
+      "cBar": 1.496,
+      "sm": 0.2125,
+      "cgX": 1.0899
      },
      "bands": {
       "comfy": 0.05,
@@ -3943,7 +3943,7 @@
      "fuelFull": 152.64,
      "xNodes": [
       -0.604,
-      6.747
+      6.353
      ],
      "v": 1
     }
@@ -9582,9 +9582,9 @@
     "specs": {
      "empty": 1825.3028929019388,
      "allUp": 2486.9828929019395,
-     "Vs": 33.49124729079793,
+     "Vs": 33.488040908746825,
      "VCruise": 73.9,
-     "climb": 21.927770900240144,
+     "climb": 22.025797638632362,
      "TORun": 167,
      "engine": "Rolls-Royce Merlin 66",
      "propD": 3.11,
@@ -9867,16 +9867,15 @@
     "nEngines": 1,
     "seats": 2,
     "specs": {
-     "empty": 230.06274307540667,
-     "allUp": 353.90274307540636,
-     "Vs": 13.9787418485737,
-     "VCruise": 31.1,
-     "climb": 4.1817588786758275,
-     "TORun": 73,
+     "empty": 220.88105419723794,
+     "allUp": 344.7210541972379,
+     "Vs": 13.796217257178727,
+     "VCruise": 30.7,
+     "climb": 4.319140773935177,
+     "TORun": 70,
      "engine": "Rotax 582 + 2.62 red.",
      "propD": 1.5,
-     "propBlades": 3,
-     "landing": "without its flap (the flap will not trim)"
+     "propBlades": 3
     },
     "sea": false,
     "heroProp": "disc",
@@ -9888,7 +9887,7 @@
        "key": "fuselage",
        "name": "Fuselage",
        "cat": "structure",
-       "kg": 25.21,
+       "kg": 25.06,
        "x": 1.646,
        "payload": false
       },
@@ -9897,7 +9896,7 @@
        "name": "Engine",
        "cat": "engine",
        "kg": 43,
-       "x": 2.367,
+       "x": 2.364,
        "payload": false
       },
       {
@@ -9905,7 +9904,7 @@
        "name": "Installation",
        "cat": "engine",
        "kg": 3.44,
-       "x": 2.367,
+       "x": 2.364,
        "payload": false
       },
       {
@@ -9913,22 +9912,22 @@
        "name": "Propeller",
        "cat": "engine",
        "kg": 2.73,
-       "x": 2.367,
+       "x": 2.364,
        "payload": false
       },
       {
        "key": "mount",
        "name": "Engine mount",
        "cat": "engine",
-       "kg": 4.25,
-       "x": 2.367,
+       "kg": 5.76,
+       "x": 2.364,
        "payload": false
       },
       {
        "key": "wings",
        "name": "Wings",
        "cat": "structure",
-       "kg": 26.69,
+       "kg": 26.52,
        "x": 1.805,
        "payload": false
       },
@@ -9936,7 +9935,7 @@
        "key": "bracing",
        "name": "Struts & bracing",
        "cat": "structure",
-       "kg": 9.53,
+       "kg": 9.43,
        "x": 1.483,
        "payload": false
       },
@@ -9952,7 +9951,7 @@
        "key": "tail",
        "name": "Tail",
        "cat": "structure",
-       "kg": 15.1,
+       "kg": 15.01,
        "x": 4.508,
        "payload": false
       },
@@ -9960,16 +9959,16 @@
        "key": "gearMain",
        "name": "Main gear",
        "cat": "gear",
-       "kg": 29.79,
-       "x": 1.463,
+       "kg": 29.67,
+       "x": 1.464,
        "payload": false
       },
       {
        "key": "gearAux",
        "name": "Tail wheel",
        "cat": "gear",
-       "kg": 17.34,
-       "x": 5.088,
+       "kg": 6.87,
+       "x": 5.012,
        "payload": false
       },
       {
@@ -9995,6 +9994,14 @@
        "kg": 33.84,
        "x": 1.24,
        "payload": true
+      },
+      {
+       "key": "panel",
+       "name": "Instruments",
+       "cat": "systems",
+       "kg": 0.45,
+       "x": 0,
+       "payload": false
       },
       {
        "key": "outfit",
@@ -10029,48 +10036,48 @@
        "payload": true
       }
      ],
-     "M": 353.84,
-     "cg": 1.7939,
+     "M": 344.7,
+     "cg": 1.6916,
      "steps": [
       [
        "empty",
        {
-        "m": 230,
-        "x": 2.2413
+        "m": 220.86,
+        "x": 2.1002
        }
       ],
       [
        "+ crew",
        {
-        "m": 310,
-        "x": 1.8523
+        "m": 300.86,
+        "x": 1.7369
        }
       ],
       [
        "+ fuel",
        {
-        "m": 343.84,
-        "x": 1.792
+        "m": 334.7,
+        "x": 1.6867
        }
       ],
       [
        "+ cargo",
        {
-        "m": 353.84,
-        "x": 1.7939
+        "m": 344.7,
+        "x": 1.6916
        }
       ]
      ],
      "noFuel": {
-      "m": 320,
-      "x": 1.8524
+      "m": 310.86,
+      "x": 1.7408
      },
-     "mtow": 433.9,
+     "mtow": 424.7,
      "bal": {
-      "npX": 1.9441,
+      "npX": 1.9477,
       "cBar": 1.13,
-      "sm": 0.1331,
-      "cgX": 1.7936
+      "sm": 0.2267,
+      "cgX": 1.6915
      },
      "bands": {
       "comfy": 0.05,
