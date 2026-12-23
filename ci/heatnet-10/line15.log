@@ -40,3 +40,206 @@ start 2026-12-23T10:31:29Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
 [run_gates] 5/10 jobs done · running ROUTE/1 38 s, ROUTE/2 20 s
 [run_gates] 5/10 jobs done · running ROUTE/1 69 s, ROUTE/2 50 s
 [run_gates] 5/10 jobs done · running ROUTE/1 99 s, ROUTE/2 80 s
+[run_gates] 5/10 jobs done · running ROUTE/1 129 s, ROUTE/2 110 s
+[run_gates] 5/10 jobs done · running ROUTE/1 159 s, ROUTE/2 140 s
+[run_gates] 5/10 jobs done · running ROUTE/1 189 s, ROUTE/2 170 s
+[run_gates] 5/10 jobs done · running ROUTE/1 219 s, ROUTE/2 200 s
+[run_gates] 6/10 jobs done · running ROUTE/1 249 s, DRIVE-TRIP 5 s
+[run_gates] 6/10 jobs done · running ROUTE/1 279 s, DRIVE-TRIP 35 s
+[run_gates] 6/10 jobs done · running ROUTE/1 309 s, DRIVE-TRIP 65 s
+[run_gates] 9/10 jobs done · running PROFILE 8 s
+[run_gates] 9/10 jobs done · running PROFILE 38 s
+[run_gates] 9/10 jobs done · running PROFILE 68 s
+[run_gates] 9/10 jobs done · running PROFILE 98 s
+[run_gates] 9/10 jobs done · running PROFILE 128 s
+[run_gates] 9/10 jobs done · running PROFILE 158 s
+[run_gates] 9/10 jobs done · running PROFILE 188 s
+[run_gates] 9/10 jobs done · running PROFILE 218 s
+[run_gates] 9/10 jobs done · running PROFILE 248 s
+[run_gates] 9/10 jobs done · running PROFILE 278 s
+[run_gates] 9/10 jobs done · running PROFILE 308 s
+[run_gates] 9/10 jobs done · running PROFILE 338 s
+=== PROFILE ===
+GATE PROFILE - the climb on speed, the planned vertical profile, the rough perception of obstacles
+1 THE CLIMB (HOME, calm; off the wheels to 15 m, then from 15 m to the end of CLIMB)
+  PASS  1 jodel: off the wheels to the screen height (15 m) never under 1.1 Vs - min 1.23 Vs (22.4 m/s)
+  PASS  1 jodel: the climb (from 15 m) never under 1.3 Vs in the flap flown - min 1.42 Vs (25.9 m/s, LIFTOFF 29.8 s), Vs 19, Vy 26.3
+  PASS  1 jodel: the attitude never over the type's cap - max 10.4 deg, cap 18.8
+  PASS  1 jodel: the settled climb attitude inside 2..16 deg - 9.7 deg at 28.9 m/s
+  PASS  1 cub: off the wheels to the screen height (15 m) never under 1.1 Vs - min 1.2 Vs (18.6 m/s)
+  PASS  1 cub: the climb (from 15 m) never under 1.3 Vs in the flap flown - min 1.42 Vs (21.9 m/s, CLIMB 24.2 s), Vs 16, Vy 22.5
+  PASS  1 cub: the attitude never over the type's cap - max 6.3 deg, cap 14.7
+  PASS  1 cub: the settled climb attitude inside 2..16 deg - 5.3 deg at 24.7 m/s
+  PASS  1 cessnaMetal: off the wheels to the screen height (15 m) never under 1.1 Vs - min 1.16 Vs (28.8 m/s)
+  PASS  1 cessnaMetal: the climb (from 15 m) never under 1.3 Vs in the flap flown - min 1.36 Vs (35.1 m/s, CLIMB 43.9 s), Vs 25.8, Vy 36.4
+  PASS  1 cessnaMetal: the attitude never over the type's cap - max 8.1 deg, cap 15.8
+  PASS  1 cessnaMetal: the settled climb attitude inside 2..16 deg - 7 deg at 40 m/s
+2 THE MOUNTAIN TRIP (Jolene, HOME -> Jumbo Mine, 17 km over the 631 m ridge)
+  PASS  2 cessnaMetal: a planned profile on the enroute leg - cruise 791 m, top of climb 8265 m, top of descent 14737 m of 18322 m, plan clears -21 m, climb-limited at 6074 m
+  PASS  2 cessnaMetal: altitude reversals in the cruise near zero - 1 in 403 s (0.15 / min); the reactive guard fired 1x
+  PASS  2 cessnaMetal: the terrain under the aeroplane >= the plan's clearance from the top of climb to the top of descent - 364 m (hClear 130)
+  PASS  2 cessnaMetal: ... and >= the arrival's 2 hSafe after it - 616 m (46)
+  PASS  2 cessnaMetal: landed at Jumbo Mine - completed
+  PASS  2 jodel: a planned profile on the enroute leg - cruise 682 m, top of climb 7077 m, top of descent 15949 m of 17344 m, plan clears 116 m
+  PASS  2 jodel: altitude reversals in the cruise near zero - 1 in 530 s (0.11 / min); the reactive guard fired 0x
+  PASS  2 jodel: the terrain under the aeroplane >= the plan's clearance from the top of climb to the top of descent - 161 m (hClear 130)
+  PASS  2 jodel: ... and >= the arrival's 2 hSafe after it - 196 m (40)
+3 AN APPROACH OVER TREES (Jolene 'today', East Point Clearing, the Cub's circuit to a stop)
+  PASS  3 the Cub flies East Point's circuit (airborne >= 30 m) to a stop and touches no tree - STOPPED at 256 s, highest 282.4 m over the ground, completed, 0 contacts, nearest node to a cylinder 68.3 m; 0 go-arounds; vx-climb@32.9
+  PASS  3 on final the lowest node >= 10 m over every tree top within 15 m of the track - 63.4 m (610 m before the threshold); the approach {"technique":"short","gs":0.099,"reqGs":0.046,"aimIn":10,"displaced":null}
+(357 s)
+GATE PROFILE: PASS
+=== DESTTO ===
+--- shard 0/3 (407.2 s) ---
+ltd:cub: ok (225 s) [shard 0/3]
+  air:cub: ok (55 s) [shard 0/3]
+  air:metal: ok (121 s) [shard 0/3]
+DESTTO: 0 failure(s), 407 s [shard 0/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (1068.3 s) ---
+ltd:metal: ok (681 s) [shard 1/3]
+  ltd:jodel: ok (251 s) [shard 1/3]
+  store:cub: 1 failed (136 s) [shard 1/3]
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+DESTTO: 1 failure(s), 1068 s [shard 1/3]
+GATE DESTTO: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (412.2 s) ---
+ltd:floats: ok (240 s) [shard 2/3]
+  ltd:twinFloats: ok (172 s) [shard 2/3]
+DESTTO: 0 failure(s), 412 s [shard 2/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+=== FINALCLEAR ===
+finals into the ground: none | 7040 plans, 46 s
+GATE FINALCLEAR: PASS
+=== ROUTE ===
+--- shard 0/3 (283.0 s) ---
+model: ok
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 944 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:cub: ok (87 s) [shard 0/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 985 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:dest: ok (96 s) [shard 0/3]
+  fly:cub/student: WP1 89 m of 174, +3.9 m
+  fly:cub/student: WP2 165 m of 258, -5.9 m
+  fly:cub/student: WP3 33 m of 150, -0.1 m
+  fly:cub/student: WP4 21 m of 150, -0.8 m
+  fly:cub/student: WP5 0 m of 150, +1.7 m
+  fly:cub/student: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 952 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.17 m/s past); route 80-632 s, min 151 m agl, reversals 52.5/45.6
+  persona:student: ok (88 s) [shard 0/3]
+ROUTE: 0 failure(s), 283 s [shard 0/3]
+GATE ROUTE: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (310.3 s) ---
+fly:jodel: WP1 63 m of 150, +3.5 m
+  fly:jodel: WP2 142 m of 232, -6.0 m
+  fly:jodel: WP3 30 m of 150, -0.3 m
+  fly:jodel: WP4 20 m of 150, -0.5 m
+  fly:jodel: WP5 0 m of 150, +1.3 m
+  fly:jodel: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>LOITER in 759 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.56 m/s past); route 102-609 s, min 151 m agl, reversals 2.0/15.2
+  fly:jodel: 1 failed (124 s) [shard 1/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 985 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:dest-air: ok (92 s) [shard 1/3]
+  fly:cub/hamfist: WP1 76 m of 150, +4.5 m
+  fly:cub/hamfist: WP2 114 m of 201, -5.6 m
+  fly:cub/hamfist: WP3 26 m of 150, +0.5 m
+  fly:cub/hamfist: WP4 17 m of 150, -1.5 m
+  fly:cub/hamfist: WP5 0 m of 150, +2.6 m
+  fly:cub/hamfist: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.1 s (worst 0.51, the hand-over's first 10 s -0.36 m/s past); route 82-632 s, min 149 m agl, reversals 103.0/87.7
+  persona:hamfist: ok (93 s) [shard 1/3]
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+ROUTE: 1 failure(s), 310 s [shard 1/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (225.5 s) ---
+fly:metal: WP1 113 m of 183, +5.2 m
+  fly:metal: WP2 324 m of 433, -9.5 m
+  fly:metal: WP3 63 m of 150, -1.2 m
+  fly:metal: WP4 38 m of 150, -1.4 m
+  fly:metal: WP5 0 m of 150, +1.9 m
+  fly:metal: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 710 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.50 m/s past); route 84-428 s, min 151 m agl, reversals 2.3/23.9
+  fly:metal: 2 failed (136 s) [shard 2/3]
+  fly:cub/club: WP1 76 m of 156, +4.0 m
+  fly:cub/club: WP2 128 m of 216, -5.7 m
+  fly:cub/club: WP3 27 m of 150, -0.5 m
+  fly:cub/club: WP4 17 m of 150, -1.0 m
+  fly:cub/club: WP5 0 m of 150, +1.3 m
+  fly:cub/club: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.10 m/s past); route 80-630 s, min 151 m agl, reversals 5.6/4.8
+  persona:club: ok (89 s) [shard 2/3]
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
+ROUTE: 2 failure(s), 225 s [shard 2/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+(exit code 1)
+=== VEHICLE ===
+ok   DEF       wb 3.0143 m, track 1.4123 m, r 0.3501 m, 1850 kg (56.0 % front), rMin 5.01 m at the rear axle, steer 31.0 deg (bicycle); parked 2 s: 0.028 mm
+ok   ACCEL     0-100 km/h 11.9 s, 150 km/h at 40 s (80 kW at the wheels, F0 7.2 kN)
+ok   COAST     from 24.7 m/s, the throttle closed: 0.55 m/s2 over 10 s
+ok   BRAKE     from 99 km/h: 47.7 m in 3.48 s (0.81 g), 5 mm off the line
+ok   REVERSE   full throttle in reverse 8 s: -7.38 m/s (the gear 8), -43.1 m
+ok   AIRBORNE  dropped at full throttle: 20 frames off the ground, drive 0 N, dv 0.0 mm/s; the rear axle over a ledge: 8 frames, drive 0 N (the fronts on: 9)
+ok   TURN      full lock at 2.5 m/s: kerb-to-kerb 13.01 m right, 13.01 m left; the rear axle on 5.00 m (kinematic 5.01); inner 35.0 deg, outer 27.8 deg (Ackermann)
+ok   HILL      10 % up: parked 0.08 mm in 10 s, released -0.85 m/s after 1 s; hill start 0 mm back, 5 m/s in 2.5 s; down from 15 m/s: stopped in 16.7 m (2.6 s), held 1.25 mm in 10 s
+ok   ROAD      290 m (R 60 m, R 40 m): 32.4 s, 12.1 m/s at most; cross-track 0.27 m max, 0.14 m rms; stopped 0.05 m from B
+ok   UTURN     3 m road + 9 m apron right: re-routed "uturn", nose-in (2 moves, tracked within 2 cm), body outside the road + apron 0.000 m, home in 51.4 s facing 180.0 deg back, 0.04 m from S | 6 m road + 5 m apron left: re-routed "uturn", back-in (2 moves, tracked within 3 cm), body outside the road + apron 0.000 m, home in 50.3 s facing 180.0 deg back, 0.04 m from S | parked 0.3 m short of / 2.5 m past an apron, a To behind: U-turn, home / U-turn, home
+ok   LONG      road 0 of the world (3957 m, the first 2.6 km, 84 vertices, graded, gravel): 5.02 km in 5.6 min (73 km/h at most); setDest replan / uturn / uturn; U-turns back-in at MID, back-in at HOME; 5 windows (1500 m); cross-track 0.27 m max, 0.04 m rms; at END 0.04 m; body on the ground 0 frames; 4.8 s
+ok   FORD      road 0 s 2 450 -> 2 950 across the stream: ARRIVED at 47.5 s (in the water 249 frames, 6.5 m/s at the least, the body on the ground 0 frames) - never a silent stop: the road's grade must win at a crossing (world)
+ok   TRAPS     a traced road round R 150 m (2.5 m vertices, ~1 deg each): patternPath (bends < 2 deg are dots) strays 62.9 m off it, its curvature 0.0000; vehPath 0.002 m; the world's road 3 (9650 m) as one pattern path: 3196 samples at 3.02 m (GP_MAXPTS) - the driver samples 1500 m windows at 1 m
+ok   BITS      the vehicle is not in MANIFEST.core; tools/flight_core.js fresh from src/core (2e8ac2b71a24ca8f) - the aeroplane's core is not touched
+ok   LIST      every garage-built row in the Vehicles category (4 validated + 2 candidate of 6), each a car by VEHICLE_KIND (car car car car car car)
+ok   LIST      no vehicle among the planes (the candidates index, plane_lists.json)
+ok   LIST      the switches: showVehicles false -> 0 rows; showCandidates false -> 0 candidates, 4 validated kept
+ok   LIST      the user's statuses (15 Nov): van x3 + roadster validated, UTV + Dune Bug candidates, the Conquer selectable with no garage build
+ok   LIST      the Fleet's Vehicles tab (fleet_screen.js) reads the garage's vehicleLists door (VEHICLE_KIND.layers) and heads the layers: Validated, Candidates
+GATE VEHICLE: PASS
+=== DRIVE-TRIP ===
+ok   GRAPH   premises 356 nodes / 423 spans -> 32281 vertices / 32397 edges in 586 ms; HOME and Cedar Harbour on one network by the record's own junctions (r3 x mk_sa01: jd10, the vehicle's joins off: one network); still joined vehicle-side: 95 (drawn crossings / T's the record leaves); 287 spans rebuilt off their waypoints (the premises graph's straight-street bug); the largest network 145.18 km (132 roads), next 7.13 km, 4.97 km; 429 turning places (junctions, road ends); destinations w2, xw_rough, HOME, w3, mk_sea, mn_strip, w5, w6, w7, w4, w8, w1, cb_sea, w11, w12, w14, w16, w20, w21, w23, w24, mk_hall, car:harbour, car:village, car:tramway, car:cannery (Cedar Harbour 15 m off the hall)
+ok   TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 3.9 m off the rounded r59, Pacific Airfield)
+ok   PLAIN   HOME -> Cedar Harbour set off facing the route: setDest replan, ARRIVED in 16.2 min, 0 U-turns (a U-turn is for a new To behind - the TRIP row), 0.63 m from the stop
+ok   TRIP    HOME -> Cedar Harbour: ARRIVED in 16.9 min, 12.08 km, 69 km/h at most, 0.63 m from the stop; setDest replan / uturn / uturn; U-turns: nose-in at the junction, nose-in at the junction (tracked within 5 cm); 13 windows; cross-track 1.86 m max on the streets (the town's 90 deg corners; < 2.5), 1.48 m on the airfield's taxiways (the body on the pavement rules there), 0.233 m rms; the body's corners off the road 0.45 m at most (3 corner-samples past 0.3 m, the worst at -2818, -8533 DRIVE); the body into the ground 0 mm at most (the sheet's box on a junction's crease)
+ok   PERF    a 60 Hz frame: the physics 0.273 ms (4 substeps), the driver 0.005 ms (60903 frames); setDest 126 ms / 280 ms / 57 ms (a route + a U-turn planned)
+ok   RUNWAY  Jolene AFB 13/31 -> Jolene AFB 13/31 · runway 31: replan, ARRIVED 66 s, 0.04 m off, 0 U-turns, x-track 1.48 m; Jolene AFB 13/31 · runway 31 -> Jolene AFB 13/31 · runway 13: replan, ARRIVED 104 s, 0.04 m off, 0 U-turns, x-track 0.01 m; Jolene AFB 13/31 · runway 13 -> Jolene AFB 02/20 · runway 02: replan, ARRIVED 94 s, 0.16 m off, 0 U-turns, x-track 0.79 m; Jolene AFB 13/31 -> Fishing Village Strip · runway 26: replan, ARRIVED 548 s, 0.06 m off, 0 U-turns, x-track 3.69 m; Fishing Village Strip · runway 26 -> Jolene AFB 13/31: replan, ARRIVED 550 s, 0.62 m off, 0 U-turns, x-track 3.53 m; 91 km/h at most, body corners off hard ground on the airfield legs: 0 samples. Runway ends as places: 20 (Jolene AFB 02/20 · runway 20, Jolene AFB 02/20 · runway 02, Jolene AFB 13/31 · runway 13, Jolene AFB 13/31 · runway 31 ...); stands linked: HOME -> r_taxi_ne 55 m, w3 -> r_strip_taxi 8 m, mn_strip -> mn_stand_lane 0 m, nv_strip -> nv_path_strip 5.5 m, tw_ski -> r57 37.8 m, w4 -> r66 20.6 m, w1 -> r46 56.8 m, w11 -> r63 19 m, w20 -> r59 29.2 m. Fishing Village's approach r40: open (an even ramp onto the strip); the steep stretches closed island-wide: 15 roads
+ok   TOWNOFF the town not built (laptop / potato budget, software rendering; 212 entries dropped): the car's places HOME - Cedar Harbour unreachable, the To picker lists it greyed ("not built at this graphics budget"); the town is on by default
+ok   CARPLACES the car's own places on HOME's network: Cedar Harbour harbour front 12.5 km (76 m off a road), the village 8.4 km (8 m off a road), Skyline Tramway valley station 13.1 km (30 m off a road), the cannery at Cannery Runway 14.2 km (47 m off a road) (4 of 4 reachable); the car's To list without the runway ends: yes; drive mode takes a given car (useCar): yes; THE GARAGE ROADSTER (car_roadster.json, its measured sheet) HOME -> the village: ARRIVED in 12.1 min, 0.24 m from the stop, 66 km/h at most, 0.00 m off the road at worst
+ok   CAR-PAUSE menu holds the moving car, resumes it, and preserves a prior pause
+ok   CAR-SWITCH return to the garage drops the drive rig, puts the aircraft and crew back in the shed, and uses the selected aircraft decals
+ok   CAR-LIVERY the normal decal projector uses the moving car mesh in the garage axes
+ok   PAGE    lazy: 5 of 5 files in MANIFEST.lazy, none in MANIFEST.core; app.js hooks 11 of 11 (loop, target, camera, hud, map, trip, picker, pause, restart, refill, ?drive=1)
+GATE DRIVE-TRIP: PASS
+
+──────── summary ────────
+PROFILE   PASS   357.2 s
+DESTTO    FAIL  1068.3 s  [3 shards]
+FINALCLEAR PASS    52.6 s
+ROUTE     FAIL   310.3 s  [3 shards]
+VEHICLE   PASS     9.3 s
+DRIVE-TRIP PASS    87.1 s
+total           1884.8 s
+wall            1790.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

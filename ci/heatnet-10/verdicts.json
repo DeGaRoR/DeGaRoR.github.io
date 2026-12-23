@@ -910,38 +910,72 @@
  {
   "id": "PROFILE",
   "line": 15,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PROFILE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DESTTO",
   "line": 15,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "[shard 0/3] GATE DESTTO: PASS",
+   "[shard 1/3] GATE DESTTO: FAIL",
+   "[shard 2/3] GATE DESTTO: PASS"
+  ],
+  "rows": [
+   "  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF"
+  ]
  },
  {
   "id": "FINALCLEAR",
   "line": 15,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FINALCLEAR: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ROUTE",
   "line": 15,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "[shard 0/3] GATE ROUTE: PASS",
+   "[shard 1/3] GATE ROUTE: FAIL",
+   "[shard 2/3] GATE ROUTE: FAIL"
+  ],
+  "rows": [
+   "  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s",
+   "  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5",
+   "  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s"
+  ]
  },
  {
   "id": "VEHICLE",
   "line": 15,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE VEHICLE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DRIVE-TRIP",
   "line": 15,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DRIVE-TRIP: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "TOW",
