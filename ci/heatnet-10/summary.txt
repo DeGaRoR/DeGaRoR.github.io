@@ -1,4 +1,4 @@
-COUNTS 166 PASS / 25 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 251 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 172 PASS / 25 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 245 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -508,12 +508,18 @@ ROLLANIM         line32  PASS
     GATE ROLLANIM: PASS
 ROLLSND          line32  PASS
     GATE ROLLSND: PASS
-PWA              line33  PENDING
-WINGSMITH        line33  PENDING
-UPDATE           line33  PENDING
-PLANETHUMB       line33  PENDING
-PLANELISTS       line33  PENDING
-BOATLAB          line33  PENDING
+PWA              line33  PASS
+    GATE PWA: PASS
+WINGSMITH        line33  PASS
+    GATE WINGSMITH: PASS
+UPDATE           line33  PASS
+    GATE UPDATE: PASS
+PLANETHUMB       line33  PASS
+    GATE PLANETHUMB: PASS
+PLANELISTS       line33  PASS
+    GATE PLANELISTS: PASS
+BOATLAB          line33  PASS
+    GATE BOATLAB: PASS
 REALREFS         line34  PENDING
 REALBAND         line34  PENDING
 CARDDRAG         line34  PENDING
