@@ -14,9 +14,14 @@
 //     mass (FLYDIY_CG_MODEL / FLYDIY_MASS_MODEL), the bench's state and plaque, the trip keys - all byte-identical
 //   5 A CHANGED BUILD (the same Cub, another registration) with the garage's record: a miss on 'snap', the capture ran, its
 //     visual is not the record's
-// Every field page also prints its trips (which keyed step ran, and why) - a snapshot re-run on a moved key is shown with
-// the first place its key moved (PERF-FLYLOAD (c)).
-// Usage: node --max-old-space-size=8192 tools/_flyhand_check.js     (four boots of the page in node, ~10-15 min)
+// AND PERF-FLYLOAD (c) (app.js seatFresh): the snapshot waited for the pilot's body froze the export read BEFORE the wait; the
+// body's crew build shaped the Cub's nose tank (dims null -> its box) and the next look at the keys (the boot's recheck here,
+// the roll-out on the HP) took the snapshot, spec and craft again. Now the export is read again after the wait:
+//   - both on: one visual set, the boot's recheck runs nothing; (c) alone (the hand-over's flag off): the same
+//   - the page of before (both flags off, 'flydiy.flyhand' and 'flydiy.seatfresh' = '0'): its re-run printed
+//   - IDENTITY across the three arms: the LAST visual set (the one that flies), the spec, CG, mass, bench, plaque, trip keys
+// Every page prints its trips (which keyed step ran, and why; a re-run on a moved key with the first place it moved).
+// Usage: node --max-old-space-size=8192 tools/_flyhand_check.js     (five boots of the page in node, ~6-15 min)
 'use strict';
 const fs = require('fs'), path = require('path'), v8 = require('v8'), vm = require('vm'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..');
@@ -169,38 +174,47 @@ const fh = W => W.FLYDIY_FLYHAND || {};
   const recVis = rec ? digest(rec.visual) : null;
   console.log('  the garage page in ' + wall + ' ms wall; visuals set ' + JSON.stringify(vis));
   trips(W, 'garage');
+  console.log('  the garage\'s seat wait ' + JSON.stringify(W.FLYDIY_CREW_WAIT || null));
   W.PHONE_FLY_UX.ask();
   await P.until(() => R.reload > 0, 30000);
   let intent = null; try { intent = W.sessionStorage.getItem('flydiy.phone.fly'); } catch (e) {}
   ok(R.reload === 1 && !!intent, 'its Fly stores the intent and reloads after the record landed (reload ' + R.reload + ', intent ' + !!intent + ')');
   try { P.close(); } catch (e) {}
   if (!intent) intent = JSON.stringify({ card: null, at: 0 });
-  // 2. THE FIELD PAGE, hand-over ON
-  ({ P, W, R, vis, wall } = await load({ session: { 'flydiy.phone.fly': intent } }));
-  const A = fh(W), stA = state(W), visA = vis.slice();
-  ok(W.PROFILE && W.PROFILE.flight && A.role === 'read' && A.on === true && A.read === 'found', 'the field page reads the record (role ' + A.role + ', read ' + A.read + ')');
-  ok(A.hit === 1 && A.why === 'hit', 'its boot snapshot is the garage\'s (hit ' + A.hit + ', ' + A.why + (A.parts && A.parts.length ? ', parts that differ: ' + A.parts.join(',') : '') + ')');
-  console.log('  the field page (hand-over on) in ' + wall + ' ms wall; visuals set ' + JSON.stringify(visA));
-  trips(W, 'field on');
-  try { P.close(); } catch (e) {}
-  // 3. THE FIELD PAGE, hand-over OFF (the A/B's flag)
-  ({ P, W, R, vis, wall } = await load({ session: { 'flydiy.phone.fly': intent, 'flydiy.flyhand': '0' } }));
-  const B = fh(W), stB = state(W), visB = vis.slice();
-  ok(B.on === false && B.off === true && !B.read && !B.hit, 'the flag turns it off on the field page (on ' + B.on + ', read ' + B.read + ', hit ' + B.hit + ')');
-  console.log('  the field page (hand-over off) in ' + wall + ' ms wall; visuals set ' + JSON.stringify(visB));
-  trips(W, 'field off');
-  try { P.close(); } catch (e) {}
-  // 4. IDENTITY
-  ok(visA.length >= 1 && visB.length >= 1 && visA[0][0] === visB[0][0], 'IDENTITY: the visual the field page flies is byte-identical with and without the hand-over (' + (visA[0] && visA[0][0]) + ' / ' + (visB[0] && visB[0][0]) + ')');
-  ok(recVis && visB[0] && recVis === visB[0][0], 'IDENTITY: the garage\'s record is the field page\'s own capture (' + recVis + ' / ' + (visB[0] && visB[0][0]) + ')');
-  ok(visA.map(x => x[0]).join() === visB.map(x => x[0]).join(), 'IDENTITY: every later visual the same too (' + visA.length + ' / ' + visB.length + ')');
-  for (const k of Object.keys(stB)) ok(stA[k] === stB[k], 'IDENTITY: ' + k + ' the same (' + stA[k] + ' / ' + stB[k] + ')');
-  // 5. A CHANGED BUILD meets the garage's record
+  // the field page's arms: [label, session flags]
+  const recheckRan = W => { const t = (W.FLYDIY_TRIPS || []).find(t => t.kind === 'recheck'); return t ? t.steps.filter(s => s.ran).map(s => s.id) : []; };
+  const arm = async (label, flags) => {
+    const o = await load({ session: Object.assign({ 'flydiy.phone.fly': intent }, flags) });
+    const F = fh(o.W), r = { F: JSON.parse(JSON.stringify(F)), st: state(o.W), vis: o.vis.slice(), recheck: recheckRan(o.W), wait: o.W.FLYDIY_CREW_WAIT || null, flight: !!(o.W.PROFILE && o.W.PROFILE.flight) };
+    console.log('  the field page (' + label + ') in ' + o.wall + ' ms wall; visuals set ' + JSON.stringify(r.vis) + '; the boot\'s recheck ran ' + (r.recheck.join(',') || 'nothing') + '; seat wait ' + JSON.stringify(r.wait));
+    if (F.censusDiff) console.log('  ' + label + ': the census differs - garage only ' + JSON.stringify(F.censusDiff.garage) + ' / field only ' + JSON.stringify(F.censusDiff.field) + ' (objects ' + F.censusDiff.n + ')');
+    trips(o.W, label);
+    try { o.P.close(); } catch (e) {}
+    return r;
+  };
+  // 2. BOTH FIXES ON
+  const A = await arm('both on', {});
+  ok(A.flight && A.F.role === 'read' && A.F.on === true && A.F.read === 'found', 'the field page reads the record (role ' + A.F.role + ', read ' + A.F.read + ')');
+  ok(A.F.hit === 1 && A.F.why === 'hit', '(b) its boot snapshot is the garage\'s (hit ' + A.F.hit + ', ' + A.F.why + (A.F.parts && A.F.parts.length ? ', parts that differ: ' + A.F.parts.join(',') : '') + ')');
+  ok(A.vis.length === 1 && A.recheck.length === 0, '(c) one visual, the boot\'s recheck runs nothing (' + A.vis.length + ' set, recheck ' + (A.recheck.join(',') || 'nothing') + ')');
+  // 3. (c) ALONE: the hand-over off (the A/B's flag), the settled snapshot on
+  const H = await arm('hand-over off', { 'flydiy.flyhand': '0' });
+  ok(H.F.on === false && H.F.off === true && !H.F.read && !H.F.hit, '(b) the flag turns the hand-over off (on ' + H.F.on + ', read ' + H.F.read + ', hit ' + H.F.hit + ')');
+  ok(H.vis.length === 1 && H.recheck.length === 0, '(c) alone: one visual, the recheck runs nothing (' + H.vis.length + ' set, recheck ' + (H.recheck.join(',') || 'nothing') + ', the export moved during the seat wait: ' + !!(H.wait && H.wait.fresh) + ')');
+  // 4. THE PAGE OF BEFORE: both flags off
+  const O = await arm('both off', { 'flydiy.flyhand': '0', 'flydiy.seatfresh': '0' });
+  ok(!O.F.on && O.vis.length >= A.vis.length, 'the page of before (both flags off): ' + O.vis.length + ' visual(s) set, its recheck ran ' + (O.recheck.join(',') || 'nothing'));
+  // 5. IDENTITY
+  const last = r => r.vis.length ? r.vis[r.vis.length - 1][0] : null;
+  ok(!!last(A) && last(A) === last(H) && last(H) === last(O), 'IDENTITY: the visual the field page flies is byte-identical, both on / (c) alone / the page of before (' + [last(A), last(H), last(O)].join(' / ') + ')');
+  ok(!!recVis && H.vis[0] && recVis === H.vis[0][0], 'IDENTITY: the garage\'s record is the field page\'s own capture (' + recVis + ' / ' + (H.vis[0] && H.vis[0][0]) + ')');
+  for (const k of Object.keys(O.st)) ok(A.st[k] === O.st[k] && H.st[k] === O.st[k], 'IDENTITY: ' + k + ' the same (' + [A.st[k], H.st[k], O.st[k]].join(' / ') + ')');
+  // 6. A CHANGED BUILD meets the garage's record
   const j = JSON.parse(WIP); j.spec.meta = Object.assign({}, j.spec.meta, { reg: 'F-BCUC' });
   ({ P, W, R, vis, wall } = await load({ wip: JSON.stringify(j), session: { 'flydiy.phone.fly': intent } }));
   const C = fh(W);
   ok(C.on && C.read === 'found' && C.hit === 0 && C.why === 'inputs differ' && (C.parts || []).indexOf('snap') >= 0, 'a changed build rebuilds (hit ' + C.hit + ', ' + C.why + ', parts ' + (C.parts || []).join(',') + ')');
-  ok(vis.length >= 1 && vis[0][0] !== recVis, 'its visual is its own, not the record\'s (' + (vis[0] && vis[0][0]) + ' / ' + recVis + ')');
+  ok(vis.length >= 1 && vis[vis.length - 1][0] !== recVis, 'its visual is its own, not the record\'s (' + (vis.length && vis[vis.length - 1][0]) + ' / ' + recVis + ')');
   trips(W, 'field changed');
   try { P.close(); } catch (e) {}
   console.log('GATE FLYHAND: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));

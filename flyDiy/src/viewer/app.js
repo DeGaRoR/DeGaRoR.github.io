@@ -18449,6 +18449,25 @@
   // null when nothing is pending (the step runs as before, in the same task); else a promise of { waited, timedOut }
   const CREW_SEAT_CAP_MS = 3000;
   const crewUndressed = () => /:-(,|$)/.test(String(window.CAGE_CREW && window.CAGE_CREW.bodies || ''));
+  // PERF-FLYLOAD (c) (Perf Lead 23 Dec 2026): A WAITED-FOR PILOT IS SNAPSHOTTED ON THE BUILD AS IT SETTLED. The step's key - and
+  // the export it snapshots (tripSync) - was read BEFORE the wait; the body that lands during it rebuilds the crew, and that
+  // very build lets the energy layer shape a body tank it had refused to shape against a crew on the wire (G1985: the Cub's
+  // nose tank, dims null -> its box) and the crew's stamp dresses. The snapshot then froze the old export: the export moved
+  // under it, and the next look at the keys (the boot's recheck, or the roll-out - the HP's first test flight: 6.5 s of a
+  // second snapshot, spec and craft after the field's compile) took it all again, now right. After a wait, the editor's
+  // pending detail layers are built (CAGE_UI.sliceFlush, the snapshot's own first act) and the export is read again: the
+  // ONE snapshot is the settled one, the one the second used to be. r.fresh: whether the export moved meanwhile.
+  // Off for a paired A/B: sessionStorage 'flydiy.seatfresh' = '0' or ?seatfresh=0 (the page of before). GATE FLYHAND
+  const SEAT_FRESH = (() => { try { if (/[?&]seatfresh=0(&|$)/.test(location.search || '')) return false; } catch (e) {}
+    try { if (window.sessionStorage && window.sessionStorage.getItem('flydiy.seatfresh') === '0') return false; } catch (e) {} return true; })();
+  function seatFresh(r) {
+    if (!SEAT_FRESH || !r || !tripSync) return;
+    try {
+      if (window.CAGE_UI && typeof window.CAGE_UI.sliceFlush === 'function') window.CAGE_UI.sliceFlush();
+      const x = tripExport();
+      if (x) { r.fresh = x.key !== tripSync.key || null; tripSync = x; }
+    } catch (e) { console.warn('seat fresh:', e && e.message); }
+  }
   function crewSeatWait(pending, phase, capMs) {
     if (!pending()) return null;
     const t0 = Date.now();
@@ -18510,7 +18529,7 @@
         // true through the roll-out for other bodies (the page proof, 21 Dec: 3.4 s waited with the pilot already dressed)
         const w = crewSeatWait(() => typeof window.CAGE_CREW_PENDING === 'function' && !!window.CAGE_CREW_PENDING() && crewUndressed(),
           f => BOOT.phase('snapshot', 'seating the pilot\u2026', f), CREW_SEAT_CAP_MS);
-        return w ? w.then(r => { window.FLYDIY_CREW_WAIT = r; return tank(); }) : tank();
+        return w ? w.then(r => { window.FLYDIY_CREW_WAIT = r; seatFresh(r); return tank(); }) : tank();   // (PERF-FLYLOAD (c): seatFresh, above)
       } },
     // C4a (G870) / C4b (G875): THE FLOWN BAKE (flown_bake.js) - the snapshot's exterior and cabin baked into their atlases,
     // or read from the IndexedDB cache. G1027: the landed interface, FLOWN_BAKE.step({ payload, spec, phase, rebuild }) ->
@@ -19506,15 +19525,18 @@
         .catch(() => null).then(r => { rec = r && r.v === V && r.visual && r.parts ? r : null; S.read = rec ? 'found' : 'none'; readDone = true; });
     }
     // what the capture reads off the editor, as one short string (FNV-1a over the bits)
+    // (one hash a object - its name, type, visibility, local matrix, position bits, index length - and the list of them: the
+    // record carries the list, so a miss on the census says WHICH objects differ: FLYDIY_FLYHAND.censusDiff)
+    let lastList = null;
     const census = () => {
-      let h = 0x811c9dc5 | 0, n = 0, nv = 0;
-      const u = new Uint32Array(1), f = new Float32Array(u.buffer);
+      let h = 0x811c9dc5 | 0, all = 0x811c9dc5 | 0, n = 0, nv = 0;
+      const u = new Uint32Array(1), f = new Float32Array(u.buffer), list = [];
       const num = x => { f[0] = x; h = Math.imul(h ^ u[0], 16777619); };
       const str = s => { for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h = Math.imul(h ^ 0x2f, 16777619); };
       edSitP.updateMatrixWorld(true);
-      const walk = o => {
+      const walk = (o, path) => {
         if (o.userData && o.userData.edHi) return;   // (the editor's highlight: snapshotAt skips it too)
-        n++; str(o.name || ''); str(o.type || ''); num(o.visible ? 1 : 0);
+        n++; h = 0x811c9dc5 | 0; str(o.name || ''); str(o.type || ''); num(o.visible ? 1 : 0);
         const m = o.matrix && o.matrix.elements; if (m) for (let i = 0; i < 16; i++) num(m[i]);
         const g = o.isMesh && o.geometry, p = g && g.attributes && g.attributes.position;
         if (p) {
@@ -19523,10 +19545,14 @@
           else if (a) for (let i = 0; i < a.length; i++) num(a[i]);
           const ix = g.index && g.index.array; num(ix ? ix.length : -1);
         }
-        for (const c of o.children) walk(c);
+        list.push(path + (o.name || o.type || '?') + ':' + (o.visible ? 1 : 0) + ':' + (p ? p.count : '-') + ':' + (h >>> 0).toString(16));
+        all = Math.imul(all ^ h, 16777619);
+        const pre = path.length < 120 ? path + (o.name || '') + '/' : path;
+        for (const c of o.children) walk(c, pre);
       };
-      walk(edSitP);
-      return n + 'o' + nv + 'v' + (h >>> 0).toString(16);
+      walk(edSitP, '');
+      lastList = list;
+      return n + 'o' + nv + 'v' + (all >>> 0).toString(16);
     };
     // the inputs, part by part (null: the hand-over is off on this page)
     const key = (x, flown) => {
@@ -19547,7 +19573,10 @@
       take: k => {
         if (!k || role !== 'read') return null;
         if (!rec) { if (!S.hit) S.why = readDone ? 'no record' : 'the record not read yet'; return null; }   // (a hit took it: a later capture on this page is its own)
-        if (!same(rec.parts, k)) { S.why = 'inputs differ'; S.parts = Object.keys(k).filter(p => rec.parts[p] !== k[p]); return null; }
+        if (!same(rec.parts, k)) { S.why = 'inputs differ'; S.parts = Object.keys(k).filter(p => rec.parts[p] !== k[p]);
+          if (S.parts.indexOf('census') >= 0 && rec.list && lastList) { const had = new Set(rec.list), now = new Set(lastList);
+            S.censusDiff = { garage: rec.list.filter(e => !now.has(e)).slice(0, 12), field: lastList.filter(e => !had.has(e)).slice(0, 12), n: [rec.list.length, lastList.length] }; }
+          return null; }
         const v = rec.visual; rec = null; S.hit++; S.why = 'hit'; S.parts = [];
         return v;
       },
@@ -19558,7 +19587,7 @@
         // THE COPY IS TAKEN NOW, in the snapshot's task: the spec applied next builds the flown model on these very arrays
         // (mkGeo wraps them) and its poses write into them. IndexedDB's put clones synchronously; before the database is
         // open (a first snapshot racing the open) the copy is a structuredClone of its own, put when the database opens
-        const t0 = perfNow(), rq = { v: V, at: Date.now(), parts: k0, visual: null };
+        const t0 = perfNow(), rq = { v: V, at: Date.now(), parts: k0, list: lastList, visual: null };
         const put = d => new Promise(res => {
           try { const tx = d.transaction(ST, 'readwrite');
             tx.objectStore(ST).put(rq, REC);
