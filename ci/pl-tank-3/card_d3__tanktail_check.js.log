@@ -1,0 +1,49 @@
+  ok   1a the page made its readouts worker from its own source, and the source runs
+  ok   1b a readouts job answers, no error
+  ok   1c its shakedown is the core's own (genShakedown on buildGen), byte for byte (cgX 0.7421588903070208, mass 459.91753442251854)
+  ok   1d its fill litres are the resolved spec's (50)
+  ok   1e its fill shakedown is the core's own, byte for byte
+  ok   1f the page keeps its worker after the readouts answer (workerDead false)
+  ok   2a one answer each way (worker 1, page 1)
+  ok   2b the worker's balance answer is the page's own, every field but the clock (cgX 0.7421588903070208, npX 1.1446550681385013)
+  ok   3 src/core/54_decimate.js meshDecimate(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/bench_worker.js benchWorkerBody(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js toksvig(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js dilate(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js mipSteps(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js wkMain(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packDrawer(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packStack(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packBc7(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/render_world.js ROCK_BIAS(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 tools/_cage_energy.js readoutCompute(): serialised into a worker, reads no renamed global the worker lacks (the file's aliases: MathL)
+  ok   3 tools/_cage_energy.js balanceCompute(): serialised into a worker, reads no renamed global the worker lacks (the file's aliases: MathL)
+  ok   3z the energy layer's two serialised functions were read (readoutCompute, balanceCompute: 2; 12 in all)
+  ok   4a the same spec asked twice while out: one post, the second waiting (posted 1)
+  ok   4b the answer lands: the waiting request is the spec just answered - not posted again (posted 1, deduped 1)
+  ok   4c the posts are told once (1)
+  ok   4d a newer spec while one is out: asked when the answer lands (posted 3)
+  ok   4e the newest aeroplane's answer lands last (answers #1 #2 #3)
+  ok   4f nothing left out or waiting
+  ok   5a floats on: the same-spec request is posted again, as before (posted 2, deduped 0)
+  ok   6a the first walk builds the soup (102 of 102 triangles, built 1)
+  ok   6b the same objects: the key holds, as before
+  ok   6c the layers made again with the same triangles (new objects, new arrays): the soup stands (built 1, kept 1)
+  ok   6d ...and the obstacle grid on it stands
+  ok   6e it stands under the new objects' key: the next ask is the key's own hit
+  ok   6f the kept soup IS a fresh walk's: n, sheet, key, every double and every tag, byte for byte
+  ok   6g one vertex moved by a micrometre: walked again (built 3)
+  ok   6h a mesh moved by a nanometre (its matrixWorld): walked again
+  ok   6i the layer frame moved by a nanometre: walked again
+  ok   6j the plane's scale changed: walked again
+  ok   6k the same floats read another way (interleaved -> plain, the stride gone): walked again
+  ok   6l TANK_SOUP_KEEP_OFF: every new set of objects walked, as before (the A/B)
+  ok   7a the first pass bakes its 12 parts (12 baked, room 52 kB for a pass of 155 kB)
+  ok   7b the same aeroplane built again: every part taken from the first pass (12 taken, 0 baked)
+  ok   7c the taken aCav IS the bake of those arrays, byte for byte (both passes against aeroWxCavity run here)
+  ok   7d ...each a copy of its own (no two geometries share an aCav)
+  ok   7e another group baked between (the editor's): the aeroplane still taken whole (12 taken)
+  ok   7f the room is bounded: the shared room plus the biggest recent pass (164 kB kept, cap 207 kB)
+  ok   7g one vertex moved: that part baked again, from its own arrays; the other 11 taken
+  ok   7h AERO_WX_CAV_PASS_OFF (the old 40 MB rule, here a third of a pass): the aeroplane built again bakes again (12 of 12 baked) - what every tank commit paid
+GATE TANKTAIL: PASS

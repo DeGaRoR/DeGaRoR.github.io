@@ -6,3 +6,17 @@ nproc 4; node v22.23.5; mem 15 GiB, no swap; no real GPU (SwiftShader)
 each side, from flyDiy/, after node tools/build.js (not committed): one at a time: node tools/test_build.js; node tools/_commit_hygiene.js; node tools/_tanktail_check.js; node tools/_energy_check.js; node tools/test_ui_smoke.js; node tools/test_ui_smoke.js --phone; node tools/_garagebugs_check.js --only=node; node tools/_edbugs_check.js; node tools/_garagefirst_check.js; 
 then: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=INSTANT ALONE (in pl-tank-1 at --jobs=2 beside INSTANTREL the kernel OOM-killed INSTANT, a 9 GB node); then --jobs=2 --only=ENERGYBASE,TANKBAYS,INSTANTREL,WEATHER,GFXLOOK,MUDCOAT,RAIN ; and --jobs=1 --only=TANKMOUNT,WATERTANK,SKINMAT,FLOWNBAKE,LIVERY,DMGGLASS (TANKMOUNT, WATERTANK, SKINMAT, FLOWNBAKE, LIVERY, DMGGLASS drive headless Chrome)
 tools/_tanktail_check.js is not on master: that line is 'not on master' there
+card build exit 0, 2026-12-23T03:48:53Z - 2026-12-23T03:48:56Z (not committed)
+card d1 node tools/test_build.js exit 0, 2026-12-23T03:48:56Z - 2026-12-23T03:48:57Z
+card d2 node tools/_commit_hygiene.js exit 0, 2026-12-23T03:48:57Z - 2026-12-23T03:48:59Z
+card d3 node tools/_tanktail_check.js exit 0, 2026-12-23T03:48:59Z - 2026-12-23T03:49:22Z
+card d4 node tools/_energy_check.js exit 0, 2026-12-23T03:49:22Z - 2026-12-23T03:49:52Z
+card d5 node tools/test_ui_smoke.js exit 0, 2026-12-23T03:49:52Z - 2026-12-23T03:52:15Z
+card d6 node tools/test_ui_smoke.js --phone exit 0, 2026-12-23T03:52:15Z - 2026-12-23T03:52:30Z
+card d7 node tools/_garagebugs_check.js --only=node exit 0, 2026-12-23T03:52:30Z - 2026-12-23T03:53:35Z
+card d8 node tools/_edbugs_check.js exit 0, 2026-12-23T03:53:35Z - 2026-12-23T03:53:38Z
+card d9 node tools/_garagefirst_check.js exit 0, 2026-12-23T03:53:38Z - 2026-12-23T03:53:38Z
+card run_gates --jobs=1 --only=INSTANT (alone) exit 1, 2026-12-23T03:53:38Z - 2026-12-23T04:14:02Z
+card run_gates --jobs=2 exit 0, 2026-12-23T04:14:02Z - 2026-12-23T04:29:29Z
+card run_gates --jobs=1 exit 0, 2026-12-23T04:29:29Z - 2026-12-23T04:43:23Z
+card git status --porcelain after (never committed): 4 entries
