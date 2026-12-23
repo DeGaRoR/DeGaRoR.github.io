@@ -6,12 +6,14 @@
 // placed item, what found no room) and <out>/<name>.svg (the plate seen from the pilot's seat: +x cage = the pilot's
 // LEFT, so the drawing's x is -x). A probe, not a gate: nothing is judged.
 //
-//   node tools/dash_layout_dump.js <out dir> <build.json> [<build.json> ...]
+//   node tools/dash_layout_dump.js <out dir> [--v2] <build.json> [<build.json> ...]
+//   --v2: the card laid out with the v2 rules (WS-553 Part A: systems.layoutV 2), written as <name>_v2.json / .svg
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const T = __dirname;
-const [out, ...files] = process.argv.slice(2);
+const V2 = process.argv.includes('--v2');
+const [out, ...files] = process.argv.slice(2).filter(a => a !== '--v2');
 if (!out || !files.length) { console.log('usage: node tools/dash_layout_dump.js <out dir> <build.json> [...]'); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
 const SH = require(path.join(T, '_scene_headless.js'));
@@ -25,12 +27,13 @@ const r3 = v => (typeof v === 'number' ? Math.round(v * 1000) / 1000 : v);
 const rnd = o => JSON.parse(JSON.stringify(o, (k, v) => r3(v)));
 
 for (const file of files) {
-  const name = path.basename(file, '.json');
+  const name = path.basename(file, '.json') + (V2 ? '_v2' : '');
   const t0 = Date.now();
   const s0 = LB.loadBuild(file).spec;
   const cerr = console.error; console.error = () => {};
   const spec = cl(s0);
   if (spec.systems) delete spec.systems.noRoom;
+  if (V2) spec.systems = Object.assign({}, spec.systems || {}, { layoutV: 2 });
   let def = null, args = null, r = null, err = null;
   try {
     def = CC.buildGen(cl(spec));
@@ -56,7 +59,7 @@ for (const file of files) {
     switches: (L.switches || []).map(s => ({ k: s.k, kind: s.kind, x: s.x, y: s.y })),
     screens: (L.screens || []).map(s => ({ k: s.k, x: s.cx, y: s.cy, w: s.w, h: s.h, coaming: !!s.coaming, side: !!s.side, line: s.line })),
     breakers: L.breakers && L.breakers.row ? L.breakers.row.map(b => ({ k: b.k, x: b.x, y: b.y })) : [],
-    gear: L.gear || null, overflow: L.overflow || [], extraOverflow: L.extraOverflow || [],
+    gear: L.gear || null, overflow: L.overflow || [], extraOverflow: L.extraOverflow || [], swLost: L.swLost || [], v2: L.v2 || null,
     dropped: (R && R.dropped) || [],
   });
   fs.writeFileSync(path.join(out, name + '.json'), JSON.stringify(rec, null, 1));
@@ -78,13 +81,14 @@ function svg(q) {
     p.push(`<polygon points="${top.concat(bot).join(' ')}" fill="#2b2e34" stroke="#555"/>`);
   }
   for (const k of q.keepOut) p.push(`<rect x="${X(k.x1)}" y="${Y(k.y1)}" width="${Math.round((k.x1 - k.x0) * 1000)}" height="${Math.round((k.y1 - k.y0) * 1000)}" fill="none" stroke="#a33" stroke-dasharray="4 3"/>`);
+  if (q.v2 && q.v2.zone) for (const [nm, z] of Object.entries(q.v2.zone)) if (z) p.push(`<rect x="${X(z[1])}" y="2" width="${Math.round((z[1] - z[0]) * 1000)}" height="${H - 4}" fill="none" stroke="${nm === 'pilot' ? '#4a7' : '#a7a'}" stroke-opacity="0.35"/>`);
   if (Number.isFinite(q.pilotX)) p.push(`<line x1="${X(q.pilotX)}" y1="0" x2="${X(q.pilotX)}" y2="${H}" stroke="#4a7" stroke-dasharray="2 4"/><text x="${X(q.pilotX) + 3}" y="12" fill="#4a7">pilot</text>`);
   for (const s of q.screens) p.push(`<rect x="${X(s.x + s.w / 2)}" y="${Y(s.y + s.h / 2)}" width="${Math.round(s.w * 1000)}" height="${Math.round(s.h * 1000)}" fill="#123" stroke="#6af"/><text x="${X(s.x) - 12}" y="${Y(s.y) + 4}" fill="#6af">${s.k}</text>`);
   for (const d of q.dials) p.push(`<circle cx="${X(d.x)}" cy="${Y(d.y)}" r="${Math.round(d.r * 1000)}" fill="#101214" stroke="${d.coaming ? '#c90' : '#bbb'}"/><text x="${X(d.x)}" y="${Y(d.y) + 4}" fill="#eee" text-anchor="middle">${d.k}</text>`);
   for (const s of q.switches) p.push(`<rect x="${X(s.x) - 6}" y="${Y(s.y) - 8}" width="12" height="16" fill="#3a3e46" stroke="#999"/><text x="${X(s.x)}" y="${Y(s.y) + 20}" fill="#ccc" font-size="8" text-anchor="middle">${s.k}</text>`);
   for (const b of q.breakers) p.push(`<circle cx="${X(b.x)}" cy="${Y(b.y)}" r="4" fill="#222" stroke="#e8a"/>`);
   if (q.gear && Number.isFinite(q.gear.x)) p.push(`<rect x="${X(q.gear.x) - 12}" y="${Y(q.gear.y) - 33}" width="24" height="66" fill="none" stroke="#7d7"/><text x="${X(q.gear.x)}" y="${Y(q.gear.y)}" fill="#7d7" text-anchor="middle">gear</text>`);
-  const lost = q.overflow.concat(q.extraOverflow);
+  const lost = q.overflow.concat(q.extraOverflow, q.swLost || []);
   p.push(`<text x="6" y="${H + 16}" fill="#ddd">${q.name} · fit ${q.fit} · ${q.dials.length} dials · ${q.screens.length} screens · ${q.switches.length} switches · ${q.breakers.length} breakers</text>`);
   p.push(`<text x="6" y="${H + 32}" fill="${lost.length ? '#e08a5a' : '#8a8'}">${lost.length ? 'no room: ' + lost.join(', ') : 'everything placed'}</text>`);
   p.push('</svg>');
