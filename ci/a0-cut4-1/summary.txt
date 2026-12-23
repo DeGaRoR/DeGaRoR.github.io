@@ -1,4 +1,4 @@
-RUNNING a0-cut4-1: L16 of L26 started 2026-12-23T19:00:05Z
+RUNNING a0-cut4-1: L17 skipped (browser) 2026-12-23T19:30:33Z
 counts: PASS 90 / FAIL 9 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 6 of 123
 
 == one row per gate (verdict from its own GATE line):
