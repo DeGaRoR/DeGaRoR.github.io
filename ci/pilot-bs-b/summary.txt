@@ -1,0 +1,50 @@
+pilot-bs-b (* Pilot, release red): WS109 on bs3 2a4718ef7 and bs4 3058eca60, each built locally (never pushed); node tools/run_gates.js --no-build --verbose --only=WS109. AMENDED by Pilot at ~15:2xZ (bs3/bs4 no longer needed; bsC and bsD instead): both had already finished, so their results are kept below.
+(shards are numbered 0-3 in run_gates' output; each shard's verdict is its own GATE line)
+
+== bs3: DONE pilot-bs-b-bs3 on 2a4718ef7: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: WS109
+  GATE lines:
+   shard 0: GATE WS109: PASS
+   shard 1: GATE WS109: FAIL (1)
+   shard 2: GATE WS109: FAIL (3)
+   shard 3: GATE WS109: PASS
+  '..' persona lines (all, word for word):
+  .. chinook:w2:student:w2: rejected-takeoff, 0 GA (52 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (120 s)
+  .. c172:HOME:student: completed, 0 GA (170 s)
+  .. jodel:w4:expert: completed, 0 GA (267 s)
+  .. jodel:w4:student: capsized, 0 GA (254 s)
+  .. jodel:HOME:expert: completed, 0 GA (179 s)
+  .. jodel:tw_ski:expert: capsized, 0 GA (189 s)
+  .. jodel:tw_ski:student: completed, 0 GA (193 s)
+  .. cub:HOME:expert: completed, 0 GA (100 s)
+  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (268 s)
+  .. chinook:w2:expert:w2: completed, 0 GA (138 s)
+  ok/FAIL lines containing jodel:w4 (word for word):
+  FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
+
+== bs4: DONE pilot-bs-b-bs4 on 3058eca60: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: WS109
+  GATE lines:
+   shard 0: GATE WS109: PASS
+   shard 1: GATE WS109: FAIL (1)
+   shard 2: GATE WS109: PASS
+   shard 3: GATE WS109: PASS
+  '..' persona lines (all, word for word):
+  .. chinook:w2:expert:w2: completed, 0 GA (127 s)
+  .. chinook:w2:student:w2: rejected-takeoff, 0 GA (52 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (129 s)
+  .. c172:HOME:student: completed, 0 GA (176 s)
+  .. jodel:w4:expert: completed, 0 GA (299 s)
+  .. jodel:w4:student: capsized, 0 GA (250 s)
+  .. jodel:HOME:expert: completed, 0 GA (172 s)
+  .. jodel:tw_ski:expert: completed, 0 GA (210 s)
+  .. jodel:tw_ski:student: completed, 0 GA (167 s)
+  .. cub:HOME:expert: completed, 0 GA (97 s)
+  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (285 s)
+  ok/FAIL lines containing jodel:w4 (word for word):
+  FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
