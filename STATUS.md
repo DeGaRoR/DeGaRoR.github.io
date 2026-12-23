@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T11:26:45Z (UTC)
+- updated: 2026-12-23T11:34:35Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: ws553-a9 (A0 Assist for * Garage) HERE, ALONE --jobs=1; helpers: heatnet-10 on 7f, gliders-ab2/ab3/ab4 on 7b
-- last progress: 11:26Z ws553-a9: 6/9 lines; LINE 7/9 2026-;  · helpers: heatnet-10 7f 15fa8af59, gliders-ab2 7b ae5e6224f, ab3 3f0a68907, ab4 
+- last progress: 11:34Z ws553-a9: 7/9 lines; LINE 8/9 2026-;  · helpers: heatnet-10 7f a85b8100e, gliders-ab2 7b ae5e6224f, ab3 3f0a68907, ab4 95f163c45
 - queue: empty
 
 ## With helpers / alongside
@@ -13,8 +13,7 @@
 - ws522-a (* Garage): CANCELLED 19:56Z by the requester (moved to WORKER-4 as ws522-ab); WORKER-7b told to drop it (it never got a container, so it never started)
 - NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
 - heatnet-10 (* Engines · heat, claude/engines-heat-wip b14221be0, build, full core battery in lines, line 1 STOL,HEATNET,COOL,JOIN,BENCH,AUDIO; reds on master 30bc6dbc9): STARTED ~07:5xZ on WORKER-7f (sent 06:29Z); out claude/ci-results-heatnet-10
-- gliders-ab2 (* Pilot, 07e5a2d52 build, as ab1 with VERDICTS in the grep): STARTED on WORKER-7b (sent 08:57Z); out claude/ci-results-gliders-ab2
-- gliders-ab3 (* Pilot, b15c056ba build, as ab2 + water in the grep): sent to WORKER-7b 09:36Z, after ab2; out claude/ci-results-gliders-ab3
+- gliders-ab3 (* Pilot, b15c056ba build, as ab2 + water in the grep): STARTED on WORKER-7b (sent 09:36Z); out claude/ci-results-gliders-ab3
 - gliders-ab4 (* Pilot, ecd422e6c build, as ab3): sent to WORKER-7b 11:02Z, after ab3; out claude/ci-results-gliders-ab4
 - ws553-a9 (A0 Assist for * Garage, 00dc573261, ALONE --jobs=1; CARDS dropped: part D spawns headless Chrome = SKIPPED-BROWSER): HERE since 11:10Z; out claude/ci-results-ws553-a9
 
@@ -60,6 +59,7 @@
 - planes-wfafloor-a1 + m1 (* Planes, d285436cd / 8dec759d6; HERE 08:41Z-09:05Z): DONE; WINGFLEX FAIL (1) on both (the same RED row: arch chinook 1.12 %); 7 card lines differ (the 7 CG-ahead cards: rear spar 20 % on a1); WINGSTRUCT, FLEX, GEN, COMMITHYGIENE PASS on both; outs claude/ci-results-planes-wfafloor-a1 / -m1 (superseded for the ready by a2/m2, queued)
 - a0-reds2-2a (A0 Assist, LANDING, card 1c9c5bc43 lines 4-5; HERE 08:57Z-10:50Z): DONE 5 PASS / 7 FAIL; all 7 reds red on master 30bc6dbc9 too, no NEW check (TOUR: 2 rows other figures); master has 21 more FAIL rows; out claude/ci-results-a0-reds2-2a
 - planes-wfafloor-a2 + m2 (* Planes, 7b9d50ea9 / master 30bc6dbc9; HERE 10:51Z-11:10Z): DONE; WINGFLEX a2 FAIL (1: arch chinook 1.12 %, red on m2 too) vs m2 FAIL (3); WINGSTRUCT/FLEX/GEN/COMMITHYGIENE PASS both; out claude/ci-results-planes-wfafloor-a2
+- gliders-ab2 (* Pilot, 07e5a2d52; WORKER-7b, done 10:23Z): DONE 3 runs rc 0 (build 541ad94cf1de); out claude/ci-results-gliders-ab2
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
