@@ -1,0 +1,11 @@
+RUNNING wxre3-m (queued)
+master 9bc7a13a5 (floats (built): its own committed build); HEAD checked. From flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=DMGPAGEW,HOUSEWORKER,GPSFACE (gates.log whole). The three jobs ran one after the other on one 4-CPU container, alone (order: wxprobe-c, wxre3-c, wxre3-m). All 3 gates node-only; DMGPAGEW and HOUSEWORKER read the clock only to report times (no wall-clock verdict).
+
+per gate, the three runs side by side (own GATE lines): wxprobe-c | wxre3-c | wxre3-m
+  DMGPAGEW                      |                  | 
+  HOUSEWORKER                   |                  | 
+  GPSFACE                       |                  | 
+
+FAIL lines here:
+
+run_gates summary:
