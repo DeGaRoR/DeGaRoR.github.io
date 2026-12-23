@@ -10,3 +10,8 @@
 [run_gates] 0/15 jobs done · running GEN/0 240 s, GEN/1 240 s
 [run_gates] 0/15 jobs done · running GEN/0 270 s, GEN/1 270 s
 [run_gates] 0/15 jobs done · running GEN/0 300 s, GEN/1 300 s
+[run_gates] 0/15 jobs done · running GEN/0 330 s, GEN/1 330 s
+[run_gates] 1/15 jobs done · running GEN/1 360 s, GEN/2 17 s
+[run_gates] 2/15 jobs done · running GEN/2 47 s, GEN/3 5 s
+[run_gates] 2/15 jobs done · running GEN/2 78 s, GEN/3 35 s
+[run_gates] 2/15 jobs done · running GEN/2 108 s, GEN/3 65 s
