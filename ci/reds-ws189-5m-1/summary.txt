@@ -44,6 +44,8 @@ HITBOX | PASS   <GATE HITBOX: PASS>
 COMMITHYGIENE | PASS   <GATE COMMITHYGIENE: PASS>
 totals: PASS 4, FAIL 7, CUT 1
 
+DMGLOOK: no 'worst plan ... ms [over 2 ms, printed only]' row in this run (the worst-plan figures are wall-clock and not judged here)
+
 ## sweep runs
 ### V0_K1_C1_P0_D1.0.log
   GATE OBSTACLE: PASS
