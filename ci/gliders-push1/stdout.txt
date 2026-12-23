@@ -1,0 +1,40 @@
+== ls4 rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 0.01 deg, nose 6.86 deg under its rest (-0.2); lift-off 25.27 s at 16.60 m/s
+  25.3 LIFT-OFF 16.6 m/s, 265 m from the start
+  28.9 BREAK x6 (total 6) agl 0.5 V 17.4 gPeak 2.8 first {"beam":477,"cls":"gear","t":30.964916666458432,"seam":"fitting","grp":5,"how":"tension"}
+       first break beam 477 cap tension 8.20 kN, compression 4.46 kN
+       its ends [105,"AXLEC",[1.5,0.03,0],5,"S1BR",[0.76,-0.02,0.32]] cls gear L 0.806
+END ls4 push: phase ROLL, outcome null; at tw_ski (275 m from its centre), surface 0, wet ?; breaks 6, yields 0, crashed true (a gear member broke), gPeak 2.8; glider -; landing -; phases 
+WHERE tw_ski along -274.5 m, across -18.3 m (half-width 3.0)
+WATER at the end 170.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS []
+TK 0.00 V 0.84 bank -0.0 pitch -0.2 roll 0.0 deg/s line - kN tipL 1.031 tipR 0.929 m
+TK 2.00 V 3.24 bank -0.0 pitch -1.4 roll 0.0 deg/s line - kN tipL 1.065 tipR 0.974 m
+TK 4.00 V 5.99 bank -0.0 pitch -2.7 roll 0.0 deg/s line - kN tipL 1.082 tipR 1.030 m
+TK 6.00 V 7.89 bank -0.0 pitch -6.0 roll 0.0 deg/s line - kN tipL 0.963 tipR 0.933 m
+TK 8.00 V 10.36 bank -0.0 pitch -3.9 roll 0.0 deg/s line - kN tipL 0.955 tipR 0.934 m
+TK 10.00 V 11.78 bank 0.0 pitch -1.1 roll 0.0 deg/s line - kN tipL 1.041 tipR 1.035 m
+TK 12.00 V 12.70 bank 0.0 pitch 0.8 roll 0.0 deg/s line - kN tipL 1.048 tipR 1.027 m
+TK 14.00 V 12.65 bank 0.0 pitch 3.1 roll 0.0 deg/s line - kN tipL 1.042 tipR 1.050 m
+TK 16.00 V 11.91 bank 0.0 pitch 2.8 roll 0.0 deg/s line - kN tipL 1.094 tipR 1.114 m
+TK 18.00 V 11.76 bank -0.0 pitch -0.4 roll 0.0 deg/s line - kN tipL 1.283 tipR 1.253 m
+TK 20.00 V 13.32 bank -0.0 pitch -4.4 roll 0.0 deg/s line - kN tipL 1.099 tipR 1.016 m
+TK 22.00 V 14.05 bank 0.0 pitch 1.8 roll 0.0 deg/s line - kN tipL 0.847 tipR 0.755 m
+TK 24.00 V 15.15 bank 0.1 pitch -7.5 roll 0.0 deg/s line - kN tipL 2.621 tipR 0.603 m
+== archae rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 0.31 deg, nose 3.00 deg under its rest (-12.7); lift-off 19.20 s at 12.48 m/s
+  19.2 LIFT-OFF 12.5 m/s, 217 m from the start
+END archae push: phase STOPPED, outcome completed; at w23 (250 m from its centre), surface 3, wet ?; breaks 0, yields 3613, crashed false, gPeak 3.2; glider Glider Field burn>downwind>base>final; landing OFF  sink 0.39; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along 250.2 m, across 1.5 m (half-width 2.5)
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 30 m up — gliding to Glider Field, 1786 m away - a glider's circuit, left-hand, landing heading 187 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 5 kg, 166 kg aboard"},{"t":93.5,"code":"glider-circuit","note":"burn at 551 m over the aim"},{"t":531.5,"code":"glider-circuit",
+TK 0.00 V 0.97 bank 0.3 pitch -12.7 roll 0.0 deg/s line - kN tipL 1.421 tipR 1.432 m
+TK 2.00 V 6.72 bank -0.3 pitch -14.1 roll 0.0 deg/s line - kN tipL 1.525 tipR 1.463 m
+TK 4.00 V 13.07 bank 0.1 pitch -19.3 roll 0.0 deg/s line - kN tipL 1.307 tipR 1.316 m
+TK 6.00 V 14.23 bank -1.4 pitch -13.9 roll 0.0 deg/s line - kN tipL 1.354 tipR 1.398 m
+TK 8.00 V 14.14 bank -4.8 pitch -13.3 roll 0.0 deg/s line - kN tipL 1.518 tipR 1.140 m
+TK 10.00 V 13.15 bank -4.3 pitch -9.3 roll 0.0 deg/s line - kN tipL 1.475 tipR 1.131 m
+TK 12.00 V 11.75 bank -3.2 pitch -8.0 roll 0.0 deg/s line - kN tipL 1.437 tipR 1.167 m
+TK 14.00 V 10.73 bank -2.5 pitch -9.3 roll 0.0 deg/s line - kN tipL 1.568 tipR 1.244 m
+TK 16.00 V 11.19 bank -0.7 pitch -14.0 roll 0.0 deg/s line - kN tipL 1.423 tipR 1.329 m
+TK 18.00 V 12.49 bank 0.4 pitch -17.2 roll 0.0 deg/s line - kN tipL 1.475 tipR 1.346 m

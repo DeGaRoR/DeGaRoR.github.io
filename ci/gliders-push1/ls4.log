@@ -1,0 +1,85 @@
+SPEC engines [{"type":"e811_velis","mount":"nose","place":{"dx":0,"dy":0},"sense":1,"none":true}] prop {"D":1.91,"blades":2,"material":"wood","pitch":"standard","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 34 engModel undefined cw_propD 1.91
+DEF powerplant e811_velis spec.prop {"pitch":"standard","pitchUsed":"standard","D":1.91,"powerW":0}
+CERT attached, limit 5.30 g, ult 7.95 g, 32498 ms
+PROP standard D 1.91 P 0.0 kW: Tstatic 0 N, kV2 0.0000; T at 10 / 15 / 20.8 m/s 0 / 0 / 0 N; launch wheel none
+WING stall AoA 14.8 deg (incidence 1.5 deg), Vs 22.2 m/s
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 525 kg, Vs 22.2 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+REST lowest node 107 at 0.070 m above the ground; wheels on ground 2; pitch -0.2 deg
+TK 0.00 V 0.84 bank -0.0 pitch -0.2 roll 0.0 deg/s line - kN tipL 1.031 tipR 0.929 m
+   0.0   h 1 V 0.8 vs -0.2 pitch -0 bank -0 aoa 20.9 (141% of stall) V/Vs 0.04 q 0.0 nz 0.91 de 0.00 thr 0.00 to 1909 m
+TK 0.50 V 1.44 bank -0.0 pitch -0.3 roll 0.0 deg/s line - kN tipL 1.084 tipR 0.984 m
+TK 1.00 V 2.01 bank -0.0 pitch -0.6 roll 0.0 deg/s line - kN tipL 1.092 tipR 0.994 m
+TK 1.50 V 2.61 bank -0.0 pitch -1.0 roll 0.0 deg/s line - kN tipL 1.070 tipR 0.975 m
+TK 2.00 V 3.24 bank -0.0 pitch -1.4 roll 0.0 deg/s line - kN tipL 1.065 tipR 0.974 m
+   2.0   h 1 V 3.2 vs -0.3 pitch -1 bank -0 aoa 8.1 (55% of stall) V/Vs 0.15 q -0.1 nz 1.02 de 0.00 thr 0.00 to 1907 m
+TK 2.50 V 3.81 bank 0.0 pitch -1.1 roll 0.0 deg/s line - kN tipL 1.139 tipR 1.054 m
+TK 3.00 V 4.52 bank -0.0 pitch -1.5 roll 0.0 deg/s line - kN tipL 1.136 tipR 1.058 m
+TK 3.50 V 5.27 bank -0.0 pitch -2.7 roll 0.0 deg/s line - kN tipL 1.095 tipR 1.030 m
+TK 4.00 V 5.99 bank -0.0 pitch -2.7 roll 0.0 deg/s line - kN tipL 1.082 tipR 1.030 m
+   4.0   h 1 V 6.0 vs -0.7 pitch -3 bank -0 aoa 8.4 (57% of stall) V/Vs 0.27 q 0.9 nz 0.99 de 0.00 thr 0.00 to 1904 m
+TK 4.50 V 6.37 bank -0.0 pitch -2.8 roll 0.0 deg/s line - kN tipL 1.071 tipR 1.027 m
+TK 5.00 V 6.80 bank -0.0 pitch -3.5 roll 0.0 deg/s line - kN tipL 1.028 tipR 0.988 m
+TK 5.50 V 7.22 bank -0.0 pitch -3.1 roll 0.0 deg/s line - kN tipL 1.109 tipR 1.073 m
+TK 6.00 V 7.89 bank -0.0 pitch -6.0 roll 0.0 deg/s line - kN tipL 0.963 tipR 0.933 m
+   6.0   h 1 V 7.9 vs -1.5 pitch -6 bank -0 aoa 8.8 (60% of stall) V/Vs 0.36 q -3.3 nz 1.00 de 0.00 thr 0.00 to 1899 m
+TK 6.50 V 8.55 bank -0.0 pitch -5.9 roll 0.0 deg/s line - kN tipL 0.952 tipR 0.932 m
+TK 7.00 V 9.26 bank -0.0 pitch -7.1 roll 0.0 deg/s line - kN tipL 0.885 tipR 0.867 m
+TK 7.50 V 9.86 bank -0.0 pitch -5.9 roll 0.0 deg/s line - kN tipL 0.896 tipR 0.880 m
+TK 8.00 V 10.36 bank -0.0 pitch -3.9 roll 0.0 deg/s line - kN tipL 0.955 tipR 0.934 m
+   8.0   h 1 V 10.4 vs -1.5 pitch -4 bank -0 aoa 8.8 (60% of stall) V/Vs 0.47 q 0.5 nz 0.92 de 0.00 thr 0.00 to 1892 m
+TK 8.50 V 10.75 bank -0.0 pitch -2.6 roll 0.0 deg/s line - kN tipL 0.905 tipR 0.897 m
+TK 9.00 V 11.22 bank -0.0 pitch -3.3 roll 0.0 deg/s line - kN tipL 0.904 tipR 0.892 m
+TK 9.50 V 11.51 bank 0.0 pitch -1.3 roll 0.0 deg/s line - kN tipL 1.076 tipR 1.065 m
+TK 10.00 V 11.78 bank 0.0 pitch -1.1 roll 0.0 deg/s line - kN tipL 1.041 tipR 1.035 m
+  10.0   h 1 V 11.8 vs -1.0 pitch -1 bank 0 aoa 8.2 (55% of stall) V/Vs 0.53 q 7.6 nz 1.04 de 0.00 thr 0.00 to 1883 m
+TK 10.50 V 12.06 bank 0.0 pitch -1.5 roll 0.0 deg/s line - kN tipL 1.051 tipR 1.047 m
+TK 11.00 V 12.38 bank -0.0 pitch -1.8 roll 0.0 deg/s line - kN tipL 0.992 tipR 0.980 m
+TK 11.50 V 12.58 bank -0.0 pitch -0.9 roll 0.0 deg/s line - kN tipL 1.017 tipR 1.002 m
+TK 12.00 V 12.70 bank 0.0 pitch 0.8 roll 0.0 deg/s line - kN tipL 1.048 tipR 1.027 m
+  12.0   h 1 V 12.7 vs -0.8 pitch 1 bank 0 aoa 8.9 (60% of stall) V/Vs 0.57 q 2.0 nz 1.00 de 0.00 thr 0.00 to 1875 m
+TK 12.50 V 12.77 bank 0.0 pitch 1.0 roll 0.0 deg/s line - kN tipL 0.986 tipR 0.969 m
+TK 13.00 V 12.77 bank 0.0 pitch 1.9 roll 0.0 deg/s line - kN tipL 1.029 tipR 1.018 m
+TK 13.50 V 12.76 bank 0.0 pitch 1.6 roll 0.0 deg/s line - kN tipL 1.056 tipR 1.058 m
+TK 14.00 V 12.65 bank 0.0 pitch 3.1 roll 0.0 deg/s line - kN tipL 1.042 tipR 1.050 m
+  14.0   h 1 V 12.7 vs -0.2 pitch 3 bank 0 aoa 8.2 (56% of stall) V/Vs 0.57 q 2.6 nz 1.05 de 0.00 thr 0.00 to 1866 m
+TK 14.50 V 12.50 bank -0.0 pitch 3.8 roll 0.0 deg/s line - kN tipL 0.980 tipR 1.009 m
+TK 15.00 V 12.32 bank 0.0 pitch 4.2 roll 0.0 deg/s line - kN tipL 1.032 tipR 1.059 m
+TK 15.50 V 12.08 bank 0.0 pitch 4.1 roll 0.0 deg/s line - kN tipL 1.104 tipR 1.127 m
+TK 16.00 V 11.91 bank 0.0 pitch 2.8 roll 0.0 deg/s line - kN tipL 1.094 tipR 1.114 m
+  16.0   h 1 V 11.9 vs -0.2 pitch 3 bank 0 aoa 8.2 (56% of stall) V/Vs 0.54 q -6.4 nz 1.02 de 0.00 thr 0.00 to 1857 m
+TK 16.50 V 11.78 bank 0.0 pitch 2.5 roll 0.0 deg/s line - kN tipL 1.000 tipR 1.019 m
+TK 17.00 V 11.69 bank 0.0 pitch 3.2 roll 0.0 deg/s line - kN tipL 1.164 tipR 1.165 m
+TK 17.50 V 11.64 bank 0.0 pitch 2.3 roll 0.0 deg/s line - kN tipL 1.169 tipR 1.160 m
+TK 18.00 V 11.76 bank -0.0 pitch -0.4 roll 0.0 deg/s line - kN tipL 1.283 tipR 1.253 m
+  18.0   h 1 V 11.8 vs -1.3 pitch -0 bank -0 aoa 10.0 (68% of stall) V/Vs 0.53 q -16.7 nz 0.81 de 0.00 thr 0.00 to 1850 m
+TK 18.50 V 11.98 bank -0.0 pitch -1.4 roll 0.0 deg/s line - kN tipL 1.370 tipR 1.318 m
+TK 19.00 V 12.40 bank 0.0 pitch -4.8 roll 0.0 deg/s line - kN tipL 1.134 tipR 1.059 m
+TK 19.50 V 12.82 bank -0.0 pitch -4.1 roll 0.0 deg/s line - kN tipL 1.120 tipR 1.048 m
+TK 20.00 V 13.32 bank -0.0 pitch -4.4 roll 0.0 deg/s line - kN tipL 1.099 tipR 1.016 m
+  20.0   h 1 V 13.3 vs -2.1 pitch -4 bank -0 aoa 8.3 (56% of stall) V/Vs 0.60 q -4.5 nz 0.91 de 0.00 thr 0.00 to 1842 m
+TK 20.50 V 13.76 bank 0.0 pitch -5.1 roll 0.0 deg/s line - kN tipL 1.031 tipR 0.958 m
+TK 21.00 V 14.29 bank -0.0 pitch -4.8 roll 0.0 deg/s line - kN tipL 1.155 tipR 1.085 m
+TK 21.50 V 14.68 bank 0.0 pitch -2.6 roll 0.0 deg/s line - kN tipL 1.322 tipR 1.247 m
+TK 22.00 V 14.05 bank 0.0 pitch 1.8 roll 0.0 deg/s line - kN tipL 0.847 tipR 0.755 m
+  22.0   h 0 V 14.0 vs 0.8 pitch 2 bank 0 aoa 2.7 (19% of stall) V/Vs 0.63 q 27.6 nz 1.94 de 0.00 thr 0.00 to 1834 m
+TK 22.50 V 13.93 bank -0.0 pitch 1.0 roll 0.0 deg/s line - kN tipL 1.141 tipR 0.834 m
+TK 23.00 V 13.99 bank -0.0 pitch 0.6 roll 0.0 deg/s line - kN tipL 1.690 tipR 0.903 m
+TK 23.50 V 14.41 bank 0.0 pitch -3.1 roll 0.0 deg/s line - kN tipL 2.037 tipR 0.750 m
+TK 24.00 V 15.15 bank 0.1 pitch -7.5 roll 0.0 deg/s line - kN tipL 2.621 tipR 0.603 m
+  24.0   h 1 V 15.2 vs -3.6 pitch -8 bank 0 aoa 10.1 (68% of stall) V/Vs 0.68 q -16.3 nz 0.64 de 0.00 thr 0.00 to 1825 m
+TK 24.50 V 15.91 bank 0.1 pitch -7.0 roll 0.0 deg/s line - kN tipL 2.756 tipR 0.262 m
+TK 25.00 V 16.27 bank 1.1 pitch -2.4 roll 0.0 deg/s line - kN tipL 2.808 tipR 0.162 m
+TAKEUP (the gate's read, V < 10 m/s): worst bank 0.01 deg, nose 6.86 deg under its rest (-0.2); lift-off 25.27 s at 16.60 m/s
+  25.3 LIFT-OFF 16.6 m/s, 265 m from the start
+  26.0   h 1 V 16.6 vs -2.1 pitch -2 bank 5 aoa 9.4 (64% of stall) V/Vs 0.75 q -16.0 nz 0.72 de 0.34 thr 0.00 to 1816 m
+  28.0   h 1 V 16.8 vs -3.6 pitch -5 bank 3 aoa 11.1 (75% of stall) V/Vs 0.76 q -15.8 nz 0.76 de 0.00 thr 0.00 to 1799 m
+        at tw_ski along -274.5 m, across -18.3 m (half-width 3.0)
+  28.9 BREAK x6 (total 6) agl 0.5 V 17.4 gPeak 2.8 first {"beam":477,"cls":"gear","t":30.964916666458432,"seam":"fitting","grp":5,"how":"tension"}
+       first break beam 477 cap tension 8.20 kN, compression 4.46 kN
+       its ends [105,"AXLEC",[1.5,0.03,0],5,"S1BR",[0.76,-0.02,0.32]] cls gear L 0.806
+  28.9 CRASHED: a gear member broke at 30.966666666458416
+END ls4 push: phase ROLL, outcome null; at tw_ski (275 m from its centre), surface 0, wet ?; breaks 6, yields 0, crashed true (a gear member broke), gPeak 2.8; glider -; landing -; phases 
+WHERE tw_ski along -274.5 m, across -18.3 m (half-width 3.0)
+WATER at the end 170.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS []
+GLIDER null
