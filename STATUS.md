@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T15:26:56Z (UTC)
+- updated: 2026-12-23T15:26:59Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: pilot-bs-b-bsC (* Pilot (release red; bsC = 26ee03a39 + b180fa2d6 cherry-picked ALONE; Pilot's amendment, in place of bs3/bs4); ref 2c44e1094)
-- last progress: 2026-12-23T15:26:56Z pilot-bs-b-bsC: started
+- running: pilot-bs-b bsC (* Pilot, release red; 2c44e1094; local build; alone)
+- last progress: 2026-12-23T15:26:59Z bs3/bs4 DONE (WS109 FAIL both); Pilot's bsC/bsD now; a0-cut4-1 paused at L08, resumes after
 
 ## Queue (in order)
-RUNNING ALONE (one lane): pilot-bs-b bs3 (* Pilot; 2a4718ef7 [build]), from 15:0xZ; then bs4.
+RUNNING ALONE (one lane): pilot-bs-b bsC then bsD (* Pilot, release red), from 15:3xZ; then a0-cut4-1 resumes from L08.
 NEXT (one lane each, here): a0-cut4-3 (RUNNING); then rds-slope (* Pilot, for A0 reds-2; a3c909198 [build]; WS109 then RADIALDIV,TAILWHEEL; TAXI is not a gate); then pilot-rv-b (* Pilot, release red: WS109 on rv4 e836fb13e, then rv5 d9aadac93; each built); then TAXICLEAR for rds-slope (RUNNING); then pilot-bs-b (* Pilot, release red: WS109 on bs3 2a4718ef7, then bs4 3058eca60; each built); then a0-cut4-1 ONLY IF its branch does not exist by then. ON HELPERS: a0-cut4-1 offered to 6e at 10:4xZ (6e finished a0-cut3-3). WITHDRAWN: a0-rt-fix-4, ws522-b. WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
 (SUPERSEDED by the order above, 02:2xZ) ORDER DECIDED (11:5xZ): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
@@ -114,3 +114,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 02:16Z CONTAINER RESTART at ~02:14Z: every process stopped; the disk survived. a0-hp3b-bw1 was cut in its BOOTLIFT batch (NO VERDICT, nothing kept) and was restarted from the beginning at 02:16Z. The chain was restarted (after-v9).
 - 02:16Z ORDER DECIDED again (WORKER-6, on the user's word): here, one lane: 1. a0-hp3b-bw1 (running); 2. a0-cut4-2; 3. a0-cut4-3; 4. a0-cut4-1. Each cut4 list is skipped if a helper starts it first. 5. openfus1-gates-b resumes from batch 2 (main lane), with the side lane beside it: dc3v3-pics, skis2-g1, labback-4, stallg-g1. On helpers: a0-cut3-3 on 6e (restarted ~01:5xZ, L11 of 25 at 02:08Z). Withdrawn: a0-rt-fix-4 (A0 Assist: replaced by a0-rt-reds-1 on W7), ws522-b (Garage: moved to WORKER-4).
 - 02:18Z DELAYED MAIL: 16 notifications from 22nd 10:34Z to 23rd 01:43Z reached WORKER-6 only at 02:17Z, after the container restart. Answers: * Perf Lead's 'is pl-edit-g2 stalled?': NO, it is DONE (6d, 15:45Z; see finished). * Pilot's pilotreds-6-pilot: queued, REDUCED to APSMOOTH (see queue #6). 6b DECLINED a0-cut3-3 (its brief allows one job); 6e runs it.
+- 15:26Z a0-cut4-1 PAUSED at its L08 (started here 15:2xZ, after 6e did not pick it up): * Pilot's release reds pilot-bs-b bsC/bsD (2 x ~10 min) run first. Then a0-cut4-1 RESUMES from L08 (START=8, the same worktree, HEAD checked again). L08's cut log is kept as L08-cut-by-pause.log, and no verdict is taken from it. pilot-bs-b bs3/bs4 had already finished when Pilot's amendment came; their results are kept on the branch.
