@@ -1,14 +1,14 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T02:16:53Z (UTC)
+- updated: 2026-12-23T02:17:01Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: a0-hp3b-bw1 (* A0 Assist; 0ba475b0d; local build; alone)
-- last progress: 2026-12-23T02:16:53Z container restarted ~02:14Z; bw1 re-run from scratch; order decided (bw1, cut4-2, cut4-3, cut4-1, then openfus + side lane)
+- last progress: 2026-12-23T02:17:01Z order decided
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-hp3b-bw1 (* A0 Assist; 0ba475b0d, local build), since 02:16Z.
 NEXT (one lane each, here, in this order): 1. a0-hp3b-bw1 (RUNNING, restarted 02:16Z after the container restart); 2. a0-cut4-2; 3. a0-cut4-3; 4. a0-cut4-1 (each skipped if a helper starts it first). ON HELPERS: a0-cut3-3 on 6e (restarted ~01:5xZ). WITHDRAWN: a0-rt-fix-4, ws522-b. WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
-ORDER DECIDED (11:5xZ, WORKER-6, on the user's word to decide): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
+(SUPERSEDED by the order above, 02:2xZ) ORDER DECIDED (11:5xZ): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
  NEXT, also alone (one lane): a0-hp3b-2 (* A0 Assist, list 04141125d) on 983b725fa (claude/a0-hp-test-3b, built): CABINLAMP,GARAGEBUGS,BUGBATCH,CREWSYM,HULL,TANKBAYS, all node (GARAGEBUGS runs --only=node), nothing skipped; red ones once on master 8dec759d6; out claude/ci-results-a0-hp3b-2.
  then:
