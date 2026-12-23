@@ -429,7 +429,7 @@ console.log('== 7. the page\'s CG handshake whatever the worker\'s timing (WS-55
     ok(!!s && !!nf && Math.abs(s[0] - nf.x) <= FLOAT_TOL && Math.abs(s[1] - nf.y) <= FLOAT_TOL,
       'twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y ' +
       f5(s) + ' vs node ' + (nf ? f5([nf.x, nf.y]) : 'none') + ' (within ' + (FLOAT_TOL * 1000) + ' mm; ' +
-      (e ? 'the handshake settled with ' + e.settled + ' build(s)' : 'no early capture: re-capture with node tools/join_parity_page.js') + ')'); }
+      (e ? 'the handshake settled with ' + e.settled + ' build(s)' + (e.why ? ', ' + e.why : '') : 'no early capture: re-capture with node tools/join_parity_page.js') + ')'); }
   ok(R.slow.answers >= 2 && R.slow.builds === 1, 'twin floatplane, SLOW: the older aeroplane\'s answer was handed in (' + R.slow.answers + ' answers) and built nothing (' + R.slow.builds + ' build, the load\'s own CG rebuild only) - the row tests the race');
 }
 

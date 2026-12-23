@@ -70,7 +70,7 @@ async function capture(key, slot) {
       // without settleFloats (before WS-552) reports the first station unsettled
       early = await ev('(() => { const st = window.GARAGE_SPEC && GARAGE_SPEC.settleFloats ? GARAGE_SPEC.settleFloats() : null;' +
         ' const g = window.CAGE_JOIN && CAGE_JOIN.export ? (CAGE_JOIN.export().gear || {}) : {}, f = g.floats;' +
-        ' return { settled: st, floats: f && typeof f.x === "number" ? [f.x, f.y] : null }; })()');
+        ' return { settled: st, why: GARAGE_SPEC.settleWhy ? GARAGE_SPEC.settleWhy() : null, floats: f && typeof f.x === "number" ? [f.x, f.y] : null }; })()');
     }
     let last = null, same = 0;
     for (let i = 0; i < 900; i++) {

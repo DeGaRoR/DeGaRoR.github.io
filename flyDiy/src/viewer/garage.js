@@ -979,26 +979,37 @@ function garageInit(api) {
   // step on the load's second-round CG (loadSpec below), and the energy layer's CG handshake moves it once the worker's
   // answer lands (_cage_energy.js balanceApply, G396: the twin floatplane's step 7 cm forward, x 1.292 -> 1.220, node's
   // 3c station). A Save or a roll-out before that answer wrote or flew the first station - and a saved station is HELD
-  // on the next load (G3700), so it stayed wrong until an edit. While the handshake is not quiet, its loop runs here at
+  // on the next load (G3700), so it stayed wrong until an edit. The handshake's loop runs here at
   // once: the CG of the spec as the join now reads it (buildGen's nodes, mass-weighted - app.js's and node's own sum)
   // against the CG the step was stood on (CAGE_FLOAT.cgM); moved past the handshake's 2 cm, the editor builds again on
-  // it - the same rule and the same station, without the wait. A floatplane only, never a held station, and nothing
-  // while the handshake is quiet (a load pays nothing: only Save and the roll-out call it)
+  // it - the same rule and the same station, without the wait. A floatplane only, never a held station (a load pays
+  // nothing: only the doors that write or measure the station call it). NOT GATED ON THE HANDSHAKE BEING BUSY: the join
+  // commits ~900 ms after a build, so straight after a load no balance job is out yet and the handshake reads quiet
+  // while the step still stands on the first CG (ci-results-floatcg-race-3: a Save at once settled 0 builds, x 1.292 on
+  // the fix as on master). The loop is its own measure - a settled station costs one buildGen and builds nothing.
+  // settleFloatCg.why: the last call's reason (GATE JOINPARITY's early capture records it)
   function settleFloatCg() {
-    const E = ed(), UI = window.CAGE_UI, P = UI && UI.P, CE = window.CAGE_ENERGY, F = window.CAGE_FLOAT;
-    if (!E || typeof E.build !== 'function' || !P || !(+P.gearFloats > 0) || typeof buildGen !== 'function') return 0;
-    if (!CE || typeof CE.balanceQuiet !== 'function' || CE.balanceQuiet()) return 0;
-    if (typeof window.CAGE_FLOAT_HELD === 'function' && window.CAGE_FLOAT_HELD()) return 0;
+    const E = ed(), UI = window.CAGE_UI, P = UI && UI.P, F = window.CAGE_FLOAT;
+    settleFloatCg.why = 'not a floatplane';
+    if (!E || typeof E.build !== 'function' || !P || !(+P.gearFloats > 0)) return 0;
+    if (typeof buildGen !== 'function') { settleFloatCg.why = 'no buildGen'; return 0; }
+    if (typeof window.CAGE_FLOAT_HELD === 'function' && window.CAGE_FLOAT_HELD()) { settleFloatCg.why = 'held (G3700)'; return 0; }
     let builds = 0;
+    settleFloatCg.why = 'settled';
     for (let it = 0; it < 8; it++) {
-      const J = join(); if (!J) break;
+      const J = join(); if (!J) { settleFloatCg.why = 'no join'; break; }
       let cx = 0, cy = 0, mm = 0;
       try { const d = buildGen(JSON.parse(JSON.stringify(merge(spec, J.export()))));   // (a copy: the merge is shallow, buildGen clamps)
-            for (const n of d.nodes) { cx += n.p[0] * n.m; cy += n.p[1] * n.m; mm += n.m; } } catch (e) { break; }
-      const was = F && F.cgM;
-      if (!(mm > 0) || !was || !(Math.hypot(was[0] - cx / mm, was[1] - cy / mm) > 0.02)) break;
+            for (const n of d.nodes) { cx += n.p[0] * n.m; cy += n.p[1] * n.m; mm += n.m; } } catch (e) { settleFloatCg.why = 'buildGen: ' + e.message; break; }
+      // (the CG the step was stood on, as balanceApply reads it: the float layer's record, else the one published)
+      const was = (F && F.cgM) || window.FLYDIY_CG_MODEL;
+      if (!(mm > 0) || !was) { settleFloatCg.why = 'no CG to compare'; break; }
+      if (!(Math.hypot(was[0] - cx / mm, was[1] - cy / mm) > 0.02)) break;
       window.FLYDIY_CG_MODEL = [cx / mm, cy / mm];
-      try { UI.buildWhy = 'cg'; E.build(); builds++; } catch (e) { break; }
+      try { UI.buildWhy = 'cg'; E.build(); builds++; } catch (e) { settleFloatCg.why = 'build: ' + e.message; break; }
+      // (a build that did not stand the step on this CG - a deferred float layer - is not looped on)
+      const now = F && F.cgM;
+      if (now && Math.hypot(now[0] - cx / mm, now[1] - cy / mm) > 1e-6) { settleFloatCg.why = 'the build kept its CG'; break; }
     }
     return builds;
   }
@@ -1730,7 +1741,8 @@ function garageInit(api) {
     window.GARAGE_SPEC = {
       get: () => JSON.parse(JSON.stringify(spec)),
       // WS-552: the floats' CG handshake settled at once (the roll-out calls it; Save does): the builds it took
-      settleFloats: () => { try { return settleFloatCg(); } catch (e) { return 0; } },
+      settleFloats: () => { try { return settleFloatCg(); } catch (e) { settleFloatCg.why = 'threw: ' + e.message; return 0; } },
+      settleWhy: () => settleFloatCg.why || null,
       // THE DEFAULT AEROPLANE, for whoever compares a build against it (A9:
       // the bench's fingerprint counts only the cage rows a builder moved).
       // The same merge STOCK bakes a page preset over: the template's own
