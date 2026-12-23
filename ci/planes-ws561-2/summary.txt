@@ -1,4 +1,4 @@
-DONE planes-ws561-2
+DONE planes-ws561-2: GATE ARCHETYPES (archaeopteryx): p0 74c3a1fa3~1 PASS (circuit completes) | p1 74c3a1fa3 FAIL (2): capsized in DOWNWIND at 199.5 s, ENROUTE at 900 s | p2 628b13aad, p3 048b94e8e, p4 a813c6357 master FAIL (1): rejected-takeoff, 'the nose will not come up at 14.1/14.4 m/s'. The probe ran at all five (exit 0); its SHAKEDOWN step printed 'Cannot read properties of undefined (reading gen)' where it failed (its own try/catch).
 five points, each a fresh detached worktree (HEAD checked), the probe written in from 8bcb9150c (claude/scratch-ws561; never committed), node tools/build.js (not committed), then from flyDiy/: node tools/_scratch_archcg.js and node tools/_arch_check.js --only=archaeopteryx; run side by side. Logs whole: <p>_probe.log, <p>_arch.log, <p>_build.log, <p>_run.log.
 
 == the probe, per point (CARD / DEF / LOW node / GEN / SHAKEDOWN / ENVELOPE lines, or its error):
