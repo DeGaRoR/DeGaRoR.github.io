@@ -24320,7 +24320,8 @@
   let frAp = null;
   // WS-160b: the hooks handed to the recorder, kept - endFlight raises the 'flight' event itself for an ending the frame's
   // hook never saw running (a divergence in the flight's first frames)
-  let FR_HOOKS = null, CREWL = null;
+  let FR_HOOKS = null, CREWL = null, frDrive = false;
+  const frCg = cg => { const DMr = driveOn(), dr = DMr && DMr.rec ? DMr.rec() : null; return dr ? dr.pos : cg; };   // B.1: driving, the log's place is the car's
   const FR_R2D = 180 / Math.PI;
   let frStepped = false;   // FR-POSE: a solver step ran since the sim's last reset (the recorder's pose is this flight's)
   const FR = (window.FLIGHT_REC && window.FLIGHT_REC.attach) ? window.FLIGHT_REC.attach(renderer, FR_HOOKS = {
@@ -24354,6 +24355,14 @@
         if (c) { R.ail = +c.da; R.elev = +c.de; R.rud = +c.dr; R.thr = +c.thr; R.brake = +c.brake; R.brd = +c.brakeD; R.flap = +c.flap; }
         else { R.ail = R.elev = R.rud = R.thr = R.brake = R.brd = R.flap = NaN; }
       } else { R.hdg = R.pitch = R.bank = R.beta = R.ias = R.wspd = R.wdir = R.ail = R.elev = R.rud = R.thr = R.brake = R.brd = R.flap = NaN; }
+      // B.1 (the user 23 Dec, the car shares the plane's log): DRIVING, the row is the car's - its speed, heading, height over the
+      // ground, the driver's phase ('drive:<phase>'), its hands (thr, brake, steer in the rudder's column); the place comes in
+      // frCg below. A drive's start is a 'flight' event of its own (flight() says which car, from, to)
+      { const DMr = driveOn(), dr = DMr && DMr.rec ? DMr.rec() : null;
+        if (dr) { R.phase = 'drive:' + dr.phase; R.spd = +dr.V; R.vs = NaN; R.hdg = (+dr.hdg * FR_R2D + 450) % 360; R.pitch = R.bank = R.beta = R.ias = NaN;
+          R.thr = +dr.thr; R.brake = +dr.brake; R.rud = +dr.steer; R.ail = R.elev = R.brd = R.flap = NaN; R.agl = dr.pos[1] - groundH(dr.pos[0], dr.pos[2]);
+          if (!frDrive) { frDrive = true; R.newFlight = true; } }
+        else frDrive = false; }
       R.pilot = ap && typeof ap.profile === 'string' ? ap.profile : '';
       R.windSpec = (world && world.day) ? world.day.wind : null;   // the day's declared wind (a reference; the recorder compares it every 64th frame)
       if (ap && ap !== frAp && running && !inGarage) { frAp = ap; R.newFlight = true; }   // a new pilot flying: the 'flight' event
@@ -24380,6 +24389,7 @@
         pilot: { style: A.style || pilotChoice, profile: A.profile || null, persona: personaChoice,
                  custom: personaChoice === 'custom' ? JSON.parse(JSON.stringify(personaCustom)) : undefined, career: !!CAREER_DEV, manual },
         route: { from: fromId || null, to: destId || null, base: baseId || null, spawn: spawnId || null, ap: r ? { from: rid(r.from), to: rid(r.to) } : null },
+        drive: (() => { const DMr = driveOn(), dr = DMr && DMr.rec ? DMr.rec() : null; return dr ? { car: dr.car, from: dr.from, to: dr.to } : null; })(),   // B.1: a drive's start
         day, world: window.FLYDIY_WORLD || null, simw: !!(SIMW && SIMW.live && SIMW.live()),
       };
     },
@@ -24978,7 +24988,7 @@
     if (window.AUDIO) AUDIO.update(sim, camera, fdt, def, cam, inGarage, world);   // G1600: the sound's numbers off the newest step (audio.js; nothing before a gesture)
     if (window.BOOMBOX) BOOMBOX.frame(camera, bbProp);   // G1711: the radio's panel follows the radio - nothing while it is closed
     if (FR && !framePresented && FR.notShown) FR.notShown();   // PERF-TRACE 7: rendered, held by the draw guard, NOT on the screen (the row's notShown flag)
-    if (FR) FR.end(true, cg);          // G620: the glare and the rest to `other`; the row written
+    if (FR) FR.end(true, frCg(cg));    // G620 (B.1: the car's place while driving): the glare and the rest to `other`; the row written
     PACE.end(perfNow() - tLoop0, physMs, pc.steps, typeof ts === 'number' ? ts : perfNow(), simwRan >= 0 ? 0 : ran);   // (G820: the worker's steps are not the page's: their cost is not a page step's)   // G586: auto's reading (G612: and the guard's)
     BOOT.frame();     // the loading screen counts frames: it lifts three quiet ones after the last landing
     if (frameWait && --frameWait.n <= 0) { const r = frameWait.res; frameWait = null; r(); }

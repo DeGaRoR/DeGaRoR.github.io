@@ -29,6 +29,7 @@
     on: false, paused: false, name: "Conquer '89 pickup", chaseDist: 10, to: null, from: null, ms: 0,
   };
   let THREE_ = null, scene_ = null, world_ = null, sheet = null, def = null, car = null, G = null, D = null, rig = null, rep = null;
+  let recPhase = null;   // B.1: the last phase the flight log was told
   let stockSheet = null, carCtx = null;   // the Conquer pickup's sheet (fetched once); the car in use (useCar)
   let start = null, odo = 0, last = null, track = [], hudSaved = null;
   const $ = id => document.getElementById(id);
@@ -361,6 +362,8 @@
       const L = track[track.length - 1]; if (Math.hypot(q[0] - L[0], q[2] - L[1]) > 15) track.push([q[0], q[2]]);
       // (a LOOP - the start chooser's "out and back": arrived at the turning place, the start is the next To, once)
       if (DM.loop && D.phase === 'ARRIVED' && DM.to !== DM.loop.back) { const back = DM.loop.back; DM.loop = null; DM.setDest(back); }
+      // B.1: the driver's phase changes, as 'drive' events in the flight log (a bug mark then reads what the car was doing)
+      if (D.phase !== recPhase) { recPhase = D.phase; const FR = window.FLIGHT_REC; if (FR && FR.event && !FR.off) try { FR.event('drive', null, { phase: D.phase, to: DM.to || null, odo: Math.round(odo) }); } catch (e) {} }
     }
     poseRig();
   };
@@ -620,6 +623,10 @@
   };
   // the graph's report (the joins made vehicle-side, the spans rebuilt): the console and the dev's handle
   DM.report = () => rep;
+  // B.1 (the user 23 Dec, the car shares the plane's log): THE DRIVE IN THE FLIGHT LOG - app.js's recorder hook writes the car's
+  // place, speed, heading and hands into the frame's row while driving (the aeroplane stands parked: its own would say nothing)
+  DM.rec = () => { if (!DM.on || !car || !D) return null; const o = car.out, c = car.ctl;
+    return { pos: car.refPoint(), V: o.V, hdg: o.hdg, phase: D.phase || '', thr: c.thr, brake: c.brake, steer: c.steer, car: DM.name, from: DM.from || null, to: DM.to || null }; };
   DM.car = () => car;
   DM.driver = () => D;
 })();
