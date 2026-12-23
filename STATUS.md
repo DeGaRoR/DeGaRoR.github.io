@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 09:09Z
+# WORKER-2 status, 2026-12-23 09:20Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -781,6 +781,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-r47-b share b1 (APSMOOTH on master 30bc6dbc9, 3 h gate timeout): GATE APSMOOTH: FAIL, in ~45 min, no cut; pushed 372eea006. Share b2 (ARCHETYPES, FLIGHTQ, SLOPE, BETA) started 09:02
 - ws565-g1 (* Pilot WS-565, the Caravan's slip arm: p = claude/ws565-slip-1 94de2e1c1 vs master 30bc6dbc9, 9 gates each in two lines + caravan arch on p; NINESTRIPS and APPROACH are not gate ids on either side) sent to HELPER-A after a0-reds2-2 (this box's main lane is on reds-r47-b, A0's). Out claude/ci-results-ws565-g1
 - boat121-2 DONE (HELPER-D; * Planes seaplanes): claude/ci-results-boat121-2 b857dcbac, first line 'DONE boat121-2: step 1 and step 2 done'. Step 2 (11 gates, 037a461db vs master 8dec759d6): the SAME on both: ENGCONFIG FAIL, JOINPARITY 3 FAIL, ARCHETYPES PASS / PASS / FAIL (3) / FAIL (1), the rest PASS. differs B vs M: none; no B-only FAIL rows. So the 7-line change adds no red and clears master's 8 OPENORDER reds (step 1). HELPER-D on ws553-a5 since 08:53
+- a0-reds2-2 card line MISSIONFEAS..SKISFLY pushed (HELPER-A, claude/ci-results-a0-reds2-2b bc6883024; 1c9c5bc43; 08:04-09:20, no cut): RADIALDIV PASS, SKISFLY PASS; MISSIONFEAS FAIL (2) (TAXI-HOME rows, 914.1 m); UNIFY FAIL/PASS/PASS/PASS ('TAIL the Cessna 172 (list:50) HOME>tw_ski ... FAULTS off'); ALTIPORT FAIL (1)/(2)/(3)/PASS, 6 rows (Cub tw_skib final under circuit height 828.2 m < 946, the doctored arrival guard, Cub w11a 190 members yielded, metal Cessna tw_ski damaged, tw_skia off-strip / broke up, tw_skib final under circuit height 852.7 m); WS109 PASS/FAIL (1)/PASS/PASS ('4 jodel:w4:student completed (no capsize) (capsized)'). SLOPE, PILOT, APSMOOTH running; then the reds on master 30bc6dbc9
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
