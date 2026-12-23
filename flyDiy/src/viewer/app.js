@@ -3521,6 +3521,22 @@
     if (typeof window !== 'undefined') window.FLYDIY_SHADOW_FOLD = { from: out.from, to: out.to, verts: out.verts, skip: Object.assign({}, skip) };
     return out;
   }
+  // THE FOLD'S BUFFERS AT THE HAND-OVER (ROUNDTRIP, A0 REDS 23 Dec: "no background loading in flight" red since PLANE-FOLD A, the first 40
+  // frames of roll-out 1 uploading 7 -> 20 MB, ?planefold=0 the dial): the fold is made at the roll-out, after the crumb rule, and its first
+  // shadow draw sent its whole buffers (the casters' positions copied, the bone indices and weights, the index) in the flight's first frames -
+  // a hitch a player meets too. So the fold is drawn ONCE right where it is made, inside rollOutStand, under the roll-out's screen (the
+  // trip's 'world' phase follows before the reveal; without a screen, the frame before the reveal): warmDrawSliced's ONLY path - a
+  // stand-in of each fold by prototype, one triangle into the frame's target, a first draw uploads the object's whole buffers and its bone
+  // texture. Its programs are already linked (shadowFoldProto, with the craft). Once per fold: a model keeps its fold across trips.
+  function shadowFoldUp(out) {
+    if (!out || !out.folds || !out.folds.length || out.up) return;
+    out.up = 'pending';
+    const t0 = performance.now();
+    const done = n => { out.up = n; out.upMs = +(performance.now() - t0).toFixed(1); if (typeof window !== 'undefined' && window.FLYDIY_SHADOW_FOLD) { window.FLYDIY_SHADOW_FOLD.up = n; window.FLYDIY_SHADOW_FOLD.upMs = out.upMs; } };
+    // (into the frame's own target, as hybridWarm draws: a plain target's output keys another program, a link the roll-out must not make -
+    // ROUNDTRIP's "roll-out 1 links nothing"; the fold's material writes no colour and no depth, so nothing lands in the picture)
+    Promise.resolve(warmDrawSliced(scene, aa && aa.target ? aa.target() : null, null, out.folds.slice(), null)).then(done, e => { out.up = 'failed'; console.warn('plane fold: the buffers up front', e && e.message); });
+  }
   // curDef is only read on the GARAGE path: the generated payload is a function
   // of the very fiche the sim is running, so it must be that object and not a
   // second call to the builder.
@@ -17445,7 +17461,7 @@
     if (window.FLOWN_BAKE && FLOWN_BAKE.withKept) FLOWN_BAKE.withKept(crumbs); else crumbs();
     // PLANE-FOLD A: the casters left after the crumb rule, folded into a handful of shadow draws (shadowFoldBuild)
     // (read buildModel's own answer, model.fbBuilt - never FLOWN_BAKE.forPayload again: that call empties the bake's folds list, GATE DMGUPLOAD)
-    try { if (model && !model.fbBuilt) shadowFoldBuild(model); } catch (e) { console.warn('plane fold: the shadow fold failed', e); }
+    try { if (model && !model.fbBuilt) shadowFoldUp(shadowFoldBuild(model)); } catch (e) { console.warn('plane fold: the shadow fold failed', e); }
     setExp(WORLD_EXPOSURE);
     // THE AEROPLANE FLEW OUT STILL REFLECTING THE SHED (user: "the planes look
     // really washed out when they get out of the garage and into the world").

@@ -323462,3 +323462,16 @@ The user, 21 Dec: "gearbox should be under engine and variable pitch under the p
 - GATE JOINPARITY check 7 (new): the worker FAST, SLOW (an older aeroplane's answer after the load: built nothing - FAILS on master's behaviour, the control), and a SAVE at once on the real page (the fixture's `early`) - each the station within 5 mm of node's. node drives the page's handshake with FLYDIY_LOAD_HANDSHAKE=page and a stand-in worker (tools/_floatcg_race_probe.js). On race-4 with the new row: both twin rows of check 1 and all of check 7 PASS; the 2 FAILs left are the metal Cessna's (REDS, on master too). BOATLAB BUILD GARAGEBUGS COMMITHYGIENE CREWLOAD FLOATKIT SIMWORKER ENERGY GPSFACE PASS; INSTANT's 4 rows = master's.
 - LEARNED: a race fix needs a check that runs AT ONCE after the load, not only after it settles; a settle loop is its own measure and says why it did nothing.
 - ROUND 5 (floatcg-race-3, onto master 790154f72): race-2 turned GATE UISMOKE red (ReferenceError: GARAGE_SPEC is not defined at rollOut) - app.js read a bare GARAGE_SPEC after checking window.GARAGE_SPEC, and UISMOKE's node page has no global window. Both app.js doors (rollOut, the bench sync) and the capture's early read take window.GARAGE_SPEC once into a local. A new page-side door reads window.X, never a bare global.
+
+## PLANE-FOLD UP: THE SHADOW FOLD'S BUFFERS GO UP UNDER THE ROLL-OUT'S SCREEN (23 Dec 2026, * Planes)
+- GATE ROUNDTRIP's "no background loading in flight" row was red since PLANE-FOLD A (b65d472a9, hotfix 175; REDS, 23
+  Dec): the fold is built in rollOutStand and its first shadow draw uploaded its whole buffers after the reveal (roll-out
+  1's first 40 frames 7 -> 20 MB; ?planefold=0 the dial).
+- src/viewer/app.js shadowFoldUp: each fold is drawn once by stand-in (warmDrawSliced's only path) right after it is
+  built, into the frame's own target (no new program key), its material writing nothing - the buffers and the bone
+  texture go up before the trip's 'world' phase and the reveal. Once per fold (a model keeps its fold across trips).
+  FLYDIY_SHADOW_FOLD.up / .upMs say what it drew.
+- GATES (REDS reds-foldup-1, W5; p = 15ed4f2a2 on a0-reds-3 = 7169e9bca, m = a0-reds-3 ea6330c02): ROUNDTRIP p PASS /
+  m FAIL (1) - roll-outs 1 / 2 / 3 upload 1 / 17 / 0 MB and 1 / 19 / 0 MB on p (two runs) against 22 / 40 / 0 on m
+  (bound 16; roll-out 2 is the new aeroplane's own). DMGUPLOAD PASS x3 both sides; FRAMECOST the same 15 rows both
+  sides (Garage's hotfix-92 boot rows, being split). No p-only row.
