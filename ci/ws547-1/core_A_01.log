@@ -1,0 +1,65 @@
+[run_gates] 0/70 jobs done · running TAILWHEEL 30 s
+[run_gates] 0/70 jobs done · running TAILWHEEL 60 s
+[run_gates] 0/70 jobs done · running TAILWHEEL 90 s
+[run_gates] 0/70 jobs done · running TAILWHEEL 120 s
+[run_gates] 0/70 jobs done · running TAILWHEEL 150 s
+[run_gates] 0/70 jobs done · running TAILWHEEL 180 s
+[run_gates] 0/70 jobs done · running TAILWHEEL 210 s
+[run_gates] 0/70 jobs done · running TAILWHEEL 240 s
+[run_gates] 0/70 jobs done · running TAILWHEEL 270 s
+[run_gates] 0/70 jobs done · running TAILWHEEL 300 s
+[run_gates] 0/70 jobs done · running TAILWHEEL 330 s
+[run_gates] 0/70 jobs done · running TAILWHEEL 360 s
+[run_gates] 0/70 jobs done · running TAILWHEEL 390 s
+[run_gates] 1/70 jobs done · running MONOWHEEL 23 s
+[run_gates] 1/70 jobs done · running MONOWHEEL 53 s
+[run_gates] 1/70 jobs done · running MONOWHEEL 83 s
+[run_gates] 1/70 jobs done · running MONOWHEEL 113 s
+[run_gates] 1/70 jobs done · running MONOWHEEL 143 s
+[run_gates] 1/70 jobs done · running MONOWHEEL 173 s
+[run_gates] 1/70 jobs done · running MONOWHEEL 203 s
+[run_gates] 1/70 jobs done · running MONOWHEEL 233 s
+[run_gates] 2/70 jobs done · running FINALCLEAR 27 s, FLIGHTSCRIPT 27 s
+[run_gates] 2/70 jobs done · running FINALCLEAR 57 s, FLIGHTSCRIPT 57 s
+[run_gates] 3/70 jobs done · running FLIGHTSCRIPT 87 s, RADIALDIV 1 s
+[run_gates] 3/70 jobs done · running FLIGHTSCRIPT 117 s, RADIALDIV 31 s
+[run_gates] 3/70 jobs done · running FLIGHTSCRIPT 147 s, RADIALDIV 61 s
+[run_gates] 3/70 jobs done · running FLIGHTSCRIPT 177 s, RADIALDIV 91 s
+[run_gates] 3/70 jobs done · running FLIGHTSCRIPT 207 s, RADIALDIV 121 s
+[run_gates] 3/70 jobs done · running FLIGHTSCRIPT 237 s, RADIALDIV 151 s
+[run_gates] 3/70 jobs done · running FLIGHTSCRIPT 267 s, RADIALDIV 181 s
+[run_gates] 3/70 jobs done · running FLIGHTSCRIPT 298 s, RADIALDIV 211 s
+[run_gates] 3/70 jobs done · running FLIGHTSCRIPT 328 s, RADIALDIV 241 s
+[run_gates] 3/70 jobs done · running FLIGHTSCRIPT 358 s, RADIALDIV 271 s
+[run_gates] 3/70 jobs done · running FLIGHTSCRIPT 388 s, RADIALDIV 301 s
+[run_gates] 3/70 jobs done · running FLIGHTSCRIPT 418 s, RADIALDIV 331 s
+[run_gates] 3/70 jobs done · running FLIGHTSCRIPT 448 s, RADIALDIV 361 s
+[run_gates] 3/70 jobs done · running FLIGHTSCRIPT 478 s, RADIALDIV 391 s
+[run_gates] 4/70 jobs done · running RADIALDIV 421 s, TOW/0 2 s
+[run_gates] 4/70 jobs done · running RADIALDIV 451 s, TOW/0 32 s
+[run_gates] 4/70 jobs done · running RADIALDIV 481 s, TOW/0 62 s
+[run_gates] 4/70 jobs done · running RADIALDIV 511 s, TOW/0 92 s
+[run_gates] 4/70 jobs done · running RADIALDIV 541 s, TOW/0 122 s
+[run_gates] 4/70 jobs done · running RADIALDIV 571 s, TOW/0 152 s
+[run_gates] 4/70 jobs done · running RADIALDIV 601 s, TOW/0 182 s
+[run_gates] 4/70 jobs done · running RADIALDIV 631 s, TOW/0 212 s
+[run_gates] 4/70 jobs done · running RADIALDIV 661 s, TOW/0 242 s
+[run_gates] 4/70 jobs done · running RADIALDIV 691 s, TOW/0 272 s
+[run_gates] 4/70 jobs done · running RADIALDIV 721 s, TOW/0 302 s
+[run_gates] 5/70 jobs done · running RADIALDIV 751 s, TOW/1 26 s
+[run_gates] 5/70 jobs done · running RADIALDIV 781 s, TOW/1 56 s
+[run_gates] 5/70 jobs done · running RADIALDIV 811 s, TOW/1 86 s
+[run_gates] 5/70 jobs done · running RADIALDIV 841 s, TOW/1 116 s
+[run_gates] 5/70 jobs done · running RADIALDIV 871 s, TOW/1 146 s
+[run_gates] 5/70 jobs done · running RADIALDIV 901 s, TOW/1 176 s
+[run_gates] 5/70 jobs done · running RADIALDIV 931 s, TOW/1 206 s
+[run_gates] 5/70 jobs done · running RADIALDIV 961 s, TOW/1 236 s
+[run_gates] 5/70 jobs done · running RADIALDIV 992 s, TOW/1 266 s
+[run_gates] 6/70 jobs done · running RADIALDIV 1022 s, TOW/2 23 s
+[run_gates] 6/70 jobs done · running RADIALDIV 1052 s, TOW/2 53 s
+[run_gates] 6/70 jobs done · running RADIALDIV 1082 s, TOW/2 83 s
+[run_gates] 6/70 jobs done · running RADIALDIV 1112 s, TOW/2 113 s
+[run_gates] 6/70 jobs done · running RADIALDIV 1142 s, TOW/2 143 s
+[run_gates] 6/70 jobs done · running RADIALDIV 1172 s, TOW/2 173 s
+[run_gates] 6/70 jobs done · running RADIALDIV 1202 s, TOW/2 203 s
+[run_gates] 6/70 jobs done · running RADIALDIV 1232 s, TOW/2 233 s

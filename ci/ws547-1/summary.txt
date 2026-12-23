@@ -1,4 +1,4 @@
-RUNNING ws547-1: 1 lines done
+PARTIAL ws547-1, STOPPED by Livery: chunk 1 of 10 whole (43 gates), chunk 2 cut mid-run; nothing more is run (822c4ab48 is stale)
 
 # line 1, A 822c4ab48: PHYSPAGES, PLANEFICHE, MEDIA, COMMITHYGIENE, SNAPSHOTS, SIMWORKER (each GATE line, every FAIL row word for word):
   GATE MEDIA: PASS
@@ -79,7 +79,7 @@ RUNNING ws547-1: 1 lines done
   bake/media/fiches/stock_chinook/physics.json
   (A's built files are NOT copied into ci/: this worker never commits built files it regenerates; node flyDiy/tools/build.js on 822c4ab48 makes them.)
 
-# line 2, A: the core tier (1 chunk logs of 10; the core ids from run_gates.js's text, less line 1's six):
+# line 2, A: the core tier (2 chunk logs of 10; the core ids from run_gates.js's text, less line 1's six):
   GATE COVERIDLE: PASS
   GATE NIGHTVISIBILITY: PASS
   GATE NIGHTEXPOSURE: PASS
