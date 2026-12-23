@@ -1,0 +1,6 @@
+SHA 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (master), HEAD checked; built, no build step
+cmd (in flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=MICRO,PAVEMENT,PROGRAMS,WORLDRENDER,ROADLOD,COMMITHYGIENE
+HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
+start 2026-12-23T23:42:18Z
+exit 0 end 2026-12-23T23:48:06Z
+nproc 4, node v22.24.0; side by side with the other side, --jobs=2 each
