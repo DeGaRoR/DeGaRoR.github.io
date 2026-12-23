@@ -1,5 +1,5 @@
 DONE - gliders-prop6 (* Game, USER-ASKED, WS-524), 7c8ea83af4f72d105af13ec400d05c79feeeef11. 13 cases, logs whole (D<D>_Y<engY>.log).
-Read from the lines: in every case the STRUCTURE header is followed straight by GROUND (no structure row printed within 0.25 m). 'tail down (rotation)' is negative in 11 cases, +0.002 m at D 0.80 engY -0.15; at D 0.80 engY -0.12 the printed lines end at the nose-up touch (20.7 deg) - see its log for the rest.
+Read from the lines: in every case the STRUCTURE header is followed straight by GROUND (no structure row printed within 0.25 m). 'tail down (rotation)' is negative in 11 cases, +0.002 m at D 0.80 engY -0.15 and +0.031 m at D 0.80 engY -0.12 (that last line is in D0.80_Y-0.12.log; the job's grep -A3 printed only three lines after GROUND).
 
 stdout (word for word):
 == D 0.95 engY -0.29
