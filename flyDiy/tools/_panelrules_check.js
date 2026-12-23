@@ -15,7 +15,9 @@
 //   1. ORDER: the v2 layout loses no screen and no control the v1 layout of the same card placed (a screen 1000, a
 //      control 100, a dial 10: the user's priority), and no control at all on these cards
 //   2. SIDES (a side-by-side cabin): the flight group's middle is on the pilot's side of the panel (on a glass panel the
-//      PFD is the flight group: the dials are its standbys, wherever they fit), the engine group's on the passenger's; a glass pair's PFD nearer the pilot's line than its MFD; a navigator in front of the pilot (the 25 Oct ruling, GATE GPSFACE)
+//      PFD is the flight group: the dials are its standbys, wherever they fit), the engine group's on the passenger's; a glass pair's PFD nearer the pilot's line than its MFD, and the MFD and a navigator within 0.30 m of the co-pilot's
+//      line, on his side (the user, 23 Dec ~11:50: "PFD in front of the pilot, MFD in front of co pilot"); a one-seat or
+//      tandem panel's navigator in front of the pilot (no co-pilot: the pilot's own GPS)
 //   3. CONTROLS LOW: the switches sit lower than the dials, on average, and every switch in the plate's lower half
 //      unless the plate is a single short band (under 0.16 m)
 //   4. FLAPS IN REACH: the flap switch within V2.reach of the pilot's line, never past the middle of a two-seat panel
@@ -111,23 +113,23 @@ function judge(name, v1, v2, G) {
   const pfd0 = (L.screens || []).find(q => q.k === 'gps' && !q.coaming && !q.side);
   const asked0 = (o.screens || []).find(S => S.k === 'gps');
   const glassPfd = !!(pfd0 && asked0 && asked0.kind && asked0.kind !== 'panel' && asked0.kind !== 'portable' && (asked0.line || 'pilot') === 'pilot');
-  // a NAVIGATOR on the pilot's line (the 25 Oct ruling) takes the pilot's own place: the flight group then stands RIGHT
-  // BESIDE it - its dial nearest the pilot no further from the navigator's edge than 3 cm (the 172's plate has no room
-  // for the T outboard of a GPS 175: it lands against the unit's inboard edge, 13 cm from the pilot's line)
-  const navOnLine = !!(pfd0 && asked0 && (asked0.kind === 'panel' || asked0.kind === 'portable') && Math.abs(pfd0.cx - info.xP) <= 0.0026);
   if (fb) { /* v1's */ } else if (info.twoSeat) {
     if (glassPfd) bad(sP * pfd0.cx > 0, 'the PFD on the pilot\'s side (x ' + pfd0.cx.toFixed(3) + ')');
-    else if (navOnLine && tD.length) {
-      const gapT = Math.min(...tD.map(d => Math.abs(d.cx - info.xP) - (+d.r || 0.04))) - pfd0.w / 2;
-      bad(gapT <= 0.03, 'the flight group right beside the navigator on the pilot\'s line (its nearest dial ' + gapT.toFixed(3) + ' m from the unit\'s edge)');
-    } else if (tD.length) bad(sP * mean(tD.map(d => d.cx)) > 0, 'the flight group on the pilot\'s side (mean x ' + mean(tD.map(d => d.cx)).toFixed(3) + ', pilot at ' + info.xP.toFixed(3) + ')');
+    else if (tD.length) bad(sP * mean(tD.map(d => d.cx)) > 0, 'the flight group on the pilot\'s side (mean x ' + mean(tD.map(d => d.cx)).toFixed(3) + ', pilot at ' + info.xP.toFixed(3) + ')');
     if (eD.length) bad(sP * mean(eD.map(d => d.cx)) < 0.02, 'the engine group on the passenger\'s side (mean x ' + mean(eD.map(d => d.cx)).toFixed(3) + ')');
     const pfd = (L.screens || []).find(q => q.k === 'gps'), mfd = (L.screens || []).find(q => q.k === 'gps2');
     if (pfd && mfd) bad(Math.abs(pfd.cx - info.xP) <= Math.abs(mfd.cx - info.xP) + 1e-9, 'the PFD nearer the pilot\'s line than the MFD');
+    const xCo = info.xCo != null ? info.xCo : -info.xP;
+    if (mfd) bad(Math.abs(mfd.cx - xCo) <= 0.30 && sP * mfd.cx < 0, 'the MFD in front of the co-pilot, within 0.30 m of his line (x ' + mfd.cx.toFixed(3) + ', co-pilot at ' + xCo.toFixed(3) + ')');
     const asked = (o.screens || []).find(S => S.k === 'gps');
     if (pfd && asked && (asked.kind === 'panel' || asked.kind === 'portable') && !pfd.coaming && !pfd.side)
-      bad(Math.abs(pfd.cx - info.xP) <= 0.0026, 'the navigator in front of the pilot, on the pilot\'s line (x ' + pfd.cx.toFixed(3) + ', pilot at ' + info.xP.toFixed(3) + ')');
-  } else if (tD.length) bad(Math.abs(mean(tD.map(d => d.cx)) - info.xP) < 0.12, 'the flight group in front of the pilot');
+      bad(Math.abs(pfd.cx - xCo) <= 0.30 && sP * pfd.cx < 0, 'the navigator in front of the co-pilot, within 0.30 m of his line (x ' + pfd.cx.toFixed(3) + ', co-pilot at ' + xCo.toFixed(3) + ')');
+  } else {
+    if (tD.length) bad(Math.abs(mean(tD.map(d => d.cx)) - info.xP) < 0.12, 'the flight group in front of the pilot');
+    const pfd = (L.screens || []).find(q => q.k === 'gps' && !q.coaming && !q.side);
+    if (!fb && pfd && asked0 && (asked0.kind === 'panel' || asked0.kind === 'portable'))
+      bad(Math.abs(pfd.cx - info.xP) <= 0.0026, 'a one-seat panel\'s navigator in front of the pilot (x ' + pfd.cx.toFixed(3) + ', pilot at ' + info.xP.toFixed(3) + ')');
+  }
   // 3. CONTROLS LOW
   const sws = L.switches || [];
   if (!fb && sws.length && dials.length)
