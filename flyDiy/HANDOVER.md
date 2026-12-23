@@ -323051,3 +323051,16 @@ GATE REALBAND was red on three planes whose figures moved by landed, meant chang
   further inside Story) and extended (the Lab row, the greying, the warning card both ways, the 0 / 1 rungs, Settings'
   developer line); STORYPACK 18 re-pinned (the Mission editor's two ways in); PWA W8 (the Lab's install). TUTORLOCK 6 holds
   unchanged (the row moved into Story with its words).
+
+## PLANE-FOLD UP: THE SHADOW FOLD'S BUFFERS GO UP UNDER THE ROLL-OUT'S SCREEN (23 Dec 2026, * Planes)
+- GATE ROUNDTRIP's "no background loading in flight" row was red since PLANE-FOLD A (b65d472a9, hotfix 175; REDS, 23
+  Dec): the fold is built in rollOutStand and its first shadow draw uploaded its whole buffers after the reveal (roll-out
+  1's first 40 frames 7 -> 20 MB; ?planefold=0 the dial).
+- src/viewer/app.js shadowFoldUp: each fold is drawn once by stand-in (warmDrawSliced's only path) right after it is
+  built, into the frame's own target (no new program key), its material writing nothing - the buffers and the bone
+  texture go up before the trip's 'world' phase and the reveal. Once per fold (a model keeps its fold across trips).
+  FLYDIY_SHADOW_FOLD.up / .upMs say what it drew.
+- GATES (REDS reds-foldup-1, W5; p = 15ed4f2a2 on a0-reds-3 = 7169e9bca, m = a0-reds-3 ea6330c02): ROUNDTRIP p PASS /
+  m FAIL (1) - roll-outs 1 / 2 / 3 upload 1 / 17 / 0 MB and 1 / 19 / 0 MB on p (two runs) against 22 / 40 / 0 on m
+  (bound 16; roll-out 2 is the new aeroplane's own). DMGUPLOAD PASS x3 both sides; FRAMECOST the same 15 rows both
+  sides (Garage's hotfix-92 boot rows, being split). No p-only row.
