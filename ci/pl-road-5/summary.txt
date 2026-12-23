@@ -1,0 +1,3 @@
+DECLINED pl-road-5: SKIPPED-BROWSER. Nothing was run.
+tools/perf/road_cull_ab.js starts the game's page through page_rig.js (line 36: require('../page_rig.js').start({ soft: SOFT, ... })); with --soft that is Chrome on SwiftShader. This worker's brief is NODE ONLY and names page_rig among the browser runs it refuses, so no PNGs or road_cull_ab.json can come from here. It needs a worker that may run page_rig (the box with a CPU token, or a cloud worker whose brief allows Chrome).
+pl-road-3 and pl-road-4 (the node gates) are queued on WORKER-10's helper session (see claude/ci-results-worker10-status).
