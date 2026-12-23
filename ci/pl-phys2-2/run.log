@@ -410,3 +410,16 @@ PROFILE hot lines (top 12 lines of the top 10 functions by self; % of all sample
       0.03 % L342  if (m !== m || x !== x || y !== y || z !== z) return NaN;
       0.02 % L340  if (x === Infinity || y === Infinity || z === Infinity) return Infinity;
 ##### step 3 exit 0 (00:58:57)
+##### step 4: cd flyDiy && node tools/perf/phys2_prof.js --build builds/cub_2026-09-20_corrected.json --secs 150 --hash (00:58:59)
+builds/cub_2026-09-20_corrected.json · world flat · 97 nodes, 404 beams, substeps 75 · 150 s timed after 5 s
+phase          frames | step med/p90 ms | meta (write+meta) med/p90 ms | clone med/p90 ms
+ROLL              360 | 1.611 2.371 | 0.070 0.104 | 0.045 0.066
+LIFTOFF           556 | 0.995 1.285 | 0.066 0.100 | 0.044 0.060
+CLIMB            3476 | 1.122 1.262 | 0.061 0.087 | 0.048 0.063
+CROSSWIND        1328 | 1.288 1.570 | 0.437 0.661 | 0.679 0.830
+DOWNWIND         3280 | 1.240 1.762 | 0.423 0.768 | 0.657 1.003
+GROUP ground     916 frames | step med 1.089 ms | meta med 0.068 ms | clone med 0.045 ms
+GROUP air       8084 frames | step med 1.215 ms | meta med 0.369 ms | clone med 0.570 ms
+GROUP all       9000 frames | step med 1.214 ms | meta med 0.337 ms | clone med 0.510 ms
+HASH 97ecfde2 phase DOWNWIND cg -665.952711,305.386042,555.278172
+##### step 4 exit 0 (00:59:19)
