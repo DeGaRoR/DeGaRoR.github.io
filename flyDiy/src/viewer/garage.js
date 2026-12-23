@@ -781,7 +781,7 @@ function garageInit(api) {
   const loadCandidate = c => { const w = waitOn(c.name || c.file); return fetch(CAND_DIR + encodeURIComponent(c.file))
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
     // PC6-LIVERIES: a card's own liveries (the file's { liveries, livery }, 66c_livery.js) come with it; no plaque, an empty log
-    .then(t => { const g = unwrap(t); w.go(() => { loadSpec(g.spec, '', null, null, null, lvOf(g), g.ref); reopen = true; }); })
+    .then(t => { const g = unwrap(t); w.go(() => loadSpec(g.spec, '', null, null, null, lvOf(g), g.ref)); })
     .catch(e => { w.done(); alert('That candidate could not be loaded: ' + c.file + ' (' + ((e && e.message) || e) + ')'); }); };
   // PLANE-LISTS (the user 4 Nov, off the all-planes sheet: "so we have an exhaustive list"): builds/lists/plane_lists.json, every
   // aeroplane we have. PLANE-LIST (the user 10 Nov, the classes): REPRODUCTIONS (the types REAL-FIGURES tests against the real
@@ -849,12 +849,12 @@ function garageInit(api) {
     // a SHAPE ROW (list:55 Spitfire, list:56 Skymaster: `shape`, no file) is built from its chooser shape (new_plane.js openShape)
     if (p.shape) { const why = window.NEW_PLANE && window.NEW_PLANE.openShape ? window.NEW_PLANE.openShape(p.shape) : 'the chooser is not loaded'; if (why) alert(p.name + ': ' + why); return; }
     if (p.stock) { loadStock(p.stock); return; }
-    if (p.gen) { waitOn(p.name).go(() => { loadSpec(api.defaults(), ''); reopen = true; }); return; }
+    if (p.gen) { waitOn(p.name).go(() => loadSpec(api.defaults(), '')); return; }
     const w = waitOn(p.name);
     return fetch(p.file.split('/').map(encodeURIComponent).join('/'))
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
       .then(t => { const g = unwrap(t); for (const k in p.over || {}) g.spec[k] = Object.assign({}, g.spec[k], p.over[k]);
-        w.go(() => { loadSpec(g.spec, '', null, null, null, lvOf(g), g.ref); reopen = true;
+        w.go(() => { loadSpec(g.spec, '', null, null, null, lvOf(g), g.ref);
         // the fiche's rec.listFile / listRow (FICHE_BOARD's ctx): the row this plane was opened from, while it is the one on the stand
         listedRow = { file: p.file, row: p.thumb || (p.n != null ? 'list:' + p.n : ''), spec }; }); })
       .catch(e => { w.done(); alert('That aeroplane could not be loaded: ' + p.file + ' (' + ((e && e.message) || e) + ')'); });
@@ -921,13 +921,13 @@ function garageInit(api) {
   // adopt it as its slot.
   let wipRefused = false;
   // WS-550 (A0, 23 Dec: opening a fiche that loads the plane onto the stand must not lose unsaved work): the build as it
-  // stood after its last load or save - spec, liveries, reference. GARAGE_SPEC.unsaved() is true for a build with no slot,
-  // or one changed since (the WIP keeps it only until another plane is loaded over it)
+  // stood after its last load or save - spec, liveries, reference. GARAGE_SPEC.unsaved() is true for a build changed since,
+  // or a slotless one nothing opens again (the WIP keeps it only until another plane is loaded over it)
   let cleanAt = null;
-  // (reopen: the build came, untouched, from a source that opens it again - a plane-list row, a candidate, a stock design:
-  // with no slot it is still no loss. A slotless build restored from the autosave, or born in the chooser, is the player's
-  // work. Set right after those loads' loadSpec, cleared by every loadSpec. GATE PLANELISTS / CANDIDATES: a list tile or a
-  // pool tile pressed after another opens it, it does not ask)
+  // (reopen: the build came, untouched, from a source that opens it again - a plane-list row, a candidate, a stock design, a
+  // generated row: with no slot it is still no loss. Those loads, and only those, call loadSpec with no name, no plaque and
+  // no log (a slot, a file, GARAGE_SPEC.set - newLog() - and the chooser's births pass one); loadSpec reads it from its own
+  // arguments. A slotless build restored from the autosave (no loadSpec: cleanAt stays null) is the player's work)
   let reopen = false;
   const cleanKey = () => { try { return JSON.stringify([spec, livs || null, refB || null]); } catch (e) { return null; } };
   const writeWip = () => {
@@ -1125,6 +1125,7 @@ function garageInit(api) {
   // picker; GARAGE_SPEC.set itself stays synchronous)
   if (typeof window !== 'undefined') window.GARAGE_LOAD_WAIT = waitOn;
   function loadSpec(s, name, pq, lg, im, lv, rf) {
+    const reopenable = !name && pq == null && lg == null;   // (WS-550: a list / candidate / stock / generated open - above)
     spec = whole(s);
     listedRow = null;                // (RETAKE-PICTURE: a new plane on the stand; openListed sets its row after this)
     slotName = name || '';
@@ -1195,7 +1196,7 @@ function garageInit(api) {
     } catch (e) {}
     if (typeof window.BENCH_RESTORE === 'function') window.BENCH_RESTORE(pq || null);
     renderLog();
-    cleanAt = cleanKey(); reopen = false;   // (WS-550: the build as loaded)
+    cleanAt = cleanKey(); reopen = reopenable;   // (WS-550: the build as loaded)
   }
   // ---- THE LOGBOOK, READ AT LAST (G130) ---------------------------------
   // `log.tests` and `log.flights` have been written since G65 and displayed
@@ -1302,7 +1303,7 @@ function garageInit(api) {
     const st = stockByName(nm);
     // a stock design opens UNNAMED: it is a starting point, and the first
     // Save asks what you have made of it
-    if (st) waitOn(nm).go(() => { loadSpec(JSON.parse(JSON.stringify(st.spec)), ''); reopen = true; });   // (LOAD-WAIT)
+    if (st) waitOn(nm).go(() => loadSpec(JSON.parse(JSON.stringify(st.spec)), ''));   // (LOAD-WAIT)
   };
   // ---- THE FLEET (the user, 13 Nov: "load aircraft" FULL SCREEN, a tile per aeroplane with its picture, Load and Fiche,
   // ordered and filtered; the phone too) ------------------------------------------------------------------------------
