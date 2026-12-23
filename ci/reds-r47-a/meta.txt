@@ -2,11 +2,11 @@ job: reds-r47-a
 job ref (worktree HEAD before run): ccc0aac5835bb84556b87294e9e514b902728776 (git rev-parse HEAD checked equal)
 master tested: 30bc6dbc9c454b9a806e1f44de43fb22984d394e (run.txt HEAD line from the script)
 start UTC: 2026-12-23T08:46:34Z
-end UTC: running
+end UTC: 2026-12-23T10:15:24Z
 nproc: 4
 free -g:
                total        used        free      shared  buff/cache   available
-Mem:              15           3           5           0           7          12
+Mem:              15           0           8           0           7          15
 Swap:              0           0           0
 node: v22.24.0
 command: cd <worktree> && cp ci/reds-r47/r47.sh /tmp/r47.sh && nohup env OUT=ci/reds-r47-a GATES=DMGCLUSTERS,DMGDAMP,DMGGEAR,DMGLOOK,DMGSCAR,DMGSETTLE,DMGTYRE,DMGWALL,OBSTACLE,TAXICLEAR,CONTACT,TAILWHEEL bash /tmp/r47.sh > ../r47_outer.log 2>&1 &
