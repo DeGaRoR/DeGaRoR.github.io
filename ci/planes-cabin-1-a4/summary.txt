@@ -1,5 +1,5 @@
 IN PROGRESS - JOB planes-cabin-1-a4 (5612afd65adce5abc8e7f7bb6348f7a50dc4d0b6, claude/planes-cabin-1 = claude/ready/planes-cabin-1-1), the WS-518 81-gate list (77 run by run_gates, CARDS's node part alone, 3 SKIPPED-BROWSER). Run alone on WORKER-9's box. Verdicts only from each gate's own GATE line (every shard).
-Master side = planes-ws518-m1 (8dec759d6, the same 77), run on a WORKER-9 helper: its run.log from claude/ci-results-planes-ws518-m1 @ 90e838edb - IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 75 PENDING, 8 PASS, 3 SKIPPED-BROWSER (rows = gates and shards).
+Master side = planes-ws518-m1 (8dec759d6, the same 77), run on a WORKER-9 helper: its run.log from claude/ci-results-planes-ws518-m1 @ d30fddf7b - IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 75 PENDING, 8 PASS, 3 SKIPPED-BROWSER (rows = gates and shards).
 
 Rows set by hand (not in run_gates), a4:
 CARDS          PASS - node part only: node tools/_cards_check.js --no-browser (S1 the scan, S2 the cards' own rules); D, the Chrome boxes, not run (cards.log)
