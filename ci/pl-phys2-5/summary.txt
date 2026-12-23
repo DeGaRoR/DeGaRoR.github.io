@@ -7,3 +7,7 @@ ref 09ea2b5b2e55dd87cdc39280e0b65b0f39501396 (claude/perf-phys2-1), built here (
   FAIL 3 the DC-3's circuit: 7200 snapshots, 0 differ; 4464 with a path: marker on 4463, 1 sent whole; bytes 35.95 MB against 568.31 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
   GATE SNAPSAME: FAIL (2)
   ##### step 2 exit 1 (04:08:43)
+
+== step 3: step 3: cd flyDiy && node tools/_snapsame_check.js --selftest (04:08:45)
+  GATE SNAPSAME SELFTEST: PASS
+  ##### step 3 exit 0 (04:08:57)
