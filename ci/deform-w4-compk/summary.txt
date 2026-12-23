@@ -46,4 +46,4 @@ DERIVED (_derived_check.js called directly, per shard, as run_gates does: from f
  card: shards 0-16 GATE DERIVED: PASS; shard 17 GATE DERIVED: FAIL, rows word for word:
   FAIL list:106 Spitfire (WIP)
   2 aeroplanes here: 1 the same in both modes, 1 differ (list:106), 0 without a verdict
- master: running.
+ master: running (helper 23, from 09:47Z): 6 of 18 shards done so far, all GATE DERIVED: PASS; derived/master_shard_*.log, derived/master_steps.txt
