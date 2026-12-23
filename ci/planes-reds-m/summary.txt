@@ -1,0 +1,66 @@
+DONE planes-reds-m on 6167a7873: PASS 5 / FAIL 7 / NO VERDICT 0 (of 12)
+
+run_gates exit code: 1
+
+DERIVED: FAIL  (18 shard GATE lines; FAIL if any shard FAILs)
+SKINMAT: FAIL
+GARAGEBUGS: PASS
+OPENORDER: FAIL  (4 shard GATE lines; FAIL if any shard FAILs)
+FLOATKIT: PASS
+ENGCONFIG: FAIL
+SKIS: PASS
+SKISFLY: PASS
+SNOWFLY: PASS
+SLOPE: FAIL
+TOW: FAIL  (3 shard GATE lines; FAIL if any shard FAILs)
+WINGFLEX: FAIL
+
+FAIL rows (word for word, from run.log):
+[DERIVED]
+  FAIL list:106 Spitfire (WIP)
+[SKINMAT]
+  FAIL rest: the flown model never bakes its rest place before its first flight pose (poseModel head, craftInWorld under the screen)
+[OPENORDER]
+  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+  FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+  FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+  FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+[ENGCONFIG]
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+[SLOPE]
+  FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+  FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+  FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+[TOW]
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+[WINGFLEX]
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
+run_gates' own closing table (copied from run.log):
+──────── summary ────────
+SLOPE     FAIL    80.4 s
+TOW       FAIL   378.8 s  [3 shards]
+SKIS      PASS   120.0 s
+SKISFLY   PASS   258.7 s
+SKINMAT   FAIL     3.5 s
+GARAGEBUGS PASS    63.5 s
+DERIVED   FAIL  1442.2 s  [18 shards]
+OPENORDER FAIL   930.9 s  [4 shards]
+FLOATKIT  PASS    26.9 s
+SNOWFLY   PASS   267.8 s
+WINGFLEX  FAIL   324.8 s
+ENGCONFIG FAIL   177.7 s
+total           4075.2 s
+wall            9408.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

@@ -1,0 +1,14 @@
+job: planes-reds-m (WORKER-4 planes batch-2, job 1 of 4)
+SHA asked: 6167a787396a760ac732577eb109f9374f5ebe45
+git rev-parse HEAD in the worktree: 6167a787396a760ac732577eb109f9374f5ebe45
+worktree: git worktree add --detach /workspace/wt-planes-reds-m 6167a787396a760ac732577eb109f9374f5ebe45
+command (from flyDiy/): node tools/run_gates.js --only=DERIVED,SKINMAT,GARAGEBUGS,OPENORDER,FLOATKIT,ENGCONFIG,SKIS,SKISFLY,SNOWFLY,SLOPE,TOW,WINGFLEX --jobs=2 --verbose > run.log 2>&1
+NODE_OPTIONS: not set
+no --no-build: run_gates rebuilt itself; nothing committed
+attempt 1: started 2026-12-23T00:49:17Z, killed by a container restart at 18/34 gate jobs (DERIVED/6, DERIVED/7 running); its partial log is run_attempt1_killed_by_container_restart.log, no verdicts taken from it
+attempt 2 (the verdicts): UTC start 2026-12-23T02:42:10Z, UTC end 2026-12-23T05:19:06Z, exit code 1
+git status --porcelain after (attempt 2):
+?? flyDiy/run.log
+nproc: 4
+node -v: v22.24.0
+summary parser: a gate is FAIL if any of its shard "GATE <ID>: FAIL" lines says FAIL; it agrees with run_gates' own closing table
