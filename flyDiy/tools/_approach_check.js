@@ -15,7 +15,10 @@
 //   4 THE LINE IS THE RECORD'S: approachPath puts the aim `aim` m past runway END k along the landing direction (not the
 //     displaced threshold), starts at the base point (or faf m out on the extended centreline), rises at the slope;
 //   5 THE EDITOR HAS IT: premises_ui.js has the per-end rows (approachRows), the point pick (T.endPick) and the profile, the
-//     renderer draws the line (R.approach).
+//     renderer draws the line (R.approach);
+//   6 THE LIVE GAME DRAWS IT (the user: "optionally in the live game"): the patterns flyout's "glide slopes" layer (pattern_vis.js)
+//     draws an end the record sets along the pilot's plan (core.planApproach, source 'record'), amber, at the plan's heights, kept
+//     when the active end changes; without a plan (or a computed one) the two generic slopes as before; app.js hands it the planner.
 // `--selftest`: doctored cases, each must go red.
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -26,6 +29,7 @@ const PG = require(path.join(ROOT, 'src/core/27_premises.js'));
 const REC = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/fixtures/island_jolene.json'), 'utf8'));
 const UI = fs.readFileSync(path.join(ROOT, 'src/viewer/premises_ui.js'), 'utf8');
 const RP = fs.readFileSync(path.join(ROOT, 'src/viewer/render_premises.js'), 'utf8');
+const APP = fs.readFileSync(path.join(ROOT, 'src/viewer/app.js'), 'utf8');
 const clone = o => JSON.parse(JSON.stringify(o));
 
 // every runway end gets a block: aim 10 % of the length, end 0 a faf, end 1 a base point 1200 m out and 200 m aside, ga a heading / a point
@@ -40,7 +44,8 @@ function withEnds(rec) {
   }
   return r2;
 }
-function check(rec, ui, rp, recordForCook) {
+function check(rec, ui, rp, recordForCook, app, pvFile) {
+  app = app || APP;
   const fails = [], fail = (n, m) => fails.push(n + ': ' + m);
   const rfc = recordForCook || PG.recordForCook;
   const A = withEnds(rec);
@@ -93,6 +98,20 @@ function check(rec, ui, rp, recordForCook) {
   for (const [re, what] of [[/function approachRows\(/, 'the per-end rows'], [/T\.endPick = \{ id, k, what: 'base' \}/, 'the base point pick'], [/what: 'ga'/, 'the go-around point pick'], [/function approachProfile\(/, 'the profile'], [/approachRows\(insp, e, id, ed\)/, 'the rows shown for every runway']])
     if (!re.test(ui)) fail(5, 'premises_ui.js lacks ' + what);
   if (!/function approach\(paths, margin\)/.test(rp) || !/ghostModel, approach,/.test(rp)) fail(5, 'render_premises.js does not draw the line (R.approach)');
+  // 6 the live game's layer, on a doctored pattern (two opposite approaches) with a stub planner
+  { const PVF = pvFile || require(path.join(ROOT, 'src/viewer/pattern_vis.js'));
+    const THREE = require(path.join(ROOT, 'vendor/three.min.js')), gy = () => 10;
+    const pat = { approaches: [{ k: 0, u: [1, 0], aimAP: [0, 0], td: [0, 0], gs: 0.05 }, { k: 1, u: [-1, 0], aimAP: [500, 0], td: [500, 0], gs: 0.05 }] };
+    const tg = Math.tan(6 * Math.PI / 180), plan = (a, k) => k === 1 ? { source: 'record', path: [[-1500, 0, 10 + 1500 * tg], [0, 0, 10]] } : { source: 'computed', path: [[2000, 0, 0], [500, 0, 0]] };
+    const amb = pv => { const o = []; pv.layers.slope.traverse(q => { if (q.isLineSegments && q.material.color.getHex() === 0xffd27a) o.push(q); }); return o; };
+    const lines = pv => { let n = 0; pv.layers.slope.traverse(q => { if (q.isLineSegments) n++; }); return n; };
+    let pv = PVF.buildPatternVis(THREE, pat, gy, { aero: {} });
+    if (lines(pv) !== 2 || amb(pv).length) fail(6, 'without a plan the layer is not the two generic slopes'); pv.dispose();
+    pv = PVF.buildPatternVis(THREE, pat, gy, { aero: {}, planApproach: plan });
+    const A = amb(pv); if (lines(pv) !== 2 || A.length !== 1) fail(6, 'a record end is not drawn along its plan (' + A.length + ' amber of ' + lines(pv) + ')');
+    else { const p = A[0].geometry.attributes.position.array; if (Math.abs(p[0] + 1500) > 0.5 || Math.abs(p[1] - (10 + 1500 * tg)) > 0.6) fail(6, 'the record line does not start at the plan\'s first point and height'); }
+    pv.setActive(0, 0.12); if (amb(pv).length !== 1) fail(6, 'the record line is redrawn when the active end changes'); pv.dispose();
+    if (!/planApproach: \(typeof planApproach === 'function'\) \? \(a, k\) => planApproach\(world, a, k\) : null/.test(app)) fail(6, 'app.js does not hand the layer the pilot\'s planner'); }
   return { fails, n2 };
 }
 // the kit's papiGs is ground-relevant only through the PAPI's lights; the hash comparison is made with the same kit both sides
@@ -107,6 +126,8 @@ if (SELF) {
     ['the cooks hash fly.ends', () => check(REC, UI, RP, r => r)],
     ['the editor loses its rows', () => check(REC, UI.replace(/function approachRows\(/g, 'function _x('), RP)],
     ['the renderer draws no line', () => check(REC, UI, RP.replace('ghostModel, approach,', 'ghostModel,'))],
+    ['the live game is not handed the planner', () => check(REC, UI, RP, null, APP.replace('planApproach: (typeof planApproach', 'planApproachX: (typeof planApproach'))],
+    ['the live layer ignores the plan', () => check(REC, UI, RP, null, APP, { buildPatternVis: (T, p, g, c) => require(path.join(ROOT, 'src/viewer/pattern_vis.js')).buildPatternVis(T, p, g, Object.assign({}, c, { planApproach: null })) })],
   ];
   for (const [what, fn] of cases) { const r = fn(); const red = r.fails.length > 0; console.log('  selftest ' + (red ? 'red  ' : 'GREEN') + ' ' + what); if (!red) ok = false; }
 }

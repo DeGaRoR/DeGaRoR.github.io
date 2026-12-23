@@ -139,6 +139,29 @@ function buildPatternVis(THREE, pattern, groundY, core) {
 
   // ---- the slopes and the targets --------------------------------------------
   const slopeObjs = [];
+  // (WS-546) the record's planned approaches, both ends, once: [{ path, dir }] where source is 'record'
+  const PLANS = (() => {
+    const out = []; if (!core || typeof core.planApproach !== 'function' || !core.aero) return out;
+    for (const k of [0, 1]) { let p = null; try { p = core.planApproach(core.aero, k); } catch (e) { p = null; }
+      if (!p || p.source !== 'record' || !Array.isArray(p.path) || p.path.length < 2) continue;
+      const a = p.path[0], b = p.path[p.path.length - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; out.push({ path: p.path, dir: [(b[0] - a[0]) / L, (b[1] - a[1]) / L] }); }
+    return out;
+  })();
+  const recordPlan = u => { let best = null, bd = 0.5; for (const P of PLANS) { const d = P.dir[0] * u[0] + P.dir[1] * u[1]; if (d > bd) { bd = d; best = P; } } return best; };
+  // the plan's path dashed: 40 m dashes every 80 m along it, at its own heights
+  const mkPath = path => {
+    const pos = [], cum = [0];
+    for (let i = 1; i < path.length; i++) cum.push(cum[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));
+    const at = s => { let i = 1; while (i < path.length - 1 && cum[i] < s) i++; const a = path[i - 1], b = path[i], t = cum[i] > cum[i - 1] ? Math.min(1, Math.max(0, (s - cum[i - 1]) / (cum[i] - cum[i - 1]))) : 0;
+      return [a[0] + (b[0] - a[0]) * t, (a[2] + (b[2] - a[2]) * t) + LIFT, a[1] + (b[1] - a[1]) * t]; };
+    const T = cum[cum.length - 1];
+    for (let d = 0; d < T; d += 80) { const p0 = at(d), p1 = at(Math.min(T, d + 40)); pos.push(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2]); }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
+    const l = new THREE.LineSegments(g, lineMat(0xffd27a, 0.5));   // (amber: the record's, set by hand - the generic slopes stay blue)
+    l.renderOrder = 8; l.frustumCulled = false;
+    return l;
+  };
   if (pattern && pattern.approaches) {
     for (const ap of pattern.approaches) {
       const u = ap.u, aim = ap.aimAP, td = ap.td;
@@ -157,7 +180,12 @@ function buildPatternVis(THREE, pattern, groundY, core) {
         l.renderOrder = 8; l.frustumCulled = false;
         return l;
       };
-      const so = { k: ap.k, obj: mkSlope(ap.gs || 0.07), gs: ap.gs || 0.07, mk: mkSlope };
+      // WS-546 (the user, 23 Dec: the approaches set in the editor, drawn "optionally in the live game"): an end whose approach the
+      // RECORD sets (fly.ends[k] or the kit's slope) is drawn along the pilot's own plan (core.planApproach: base point or final start
+      // to the aim, [x, z, h] with h above the datum) instead of the generic 2.5 km line; matched by the path's own direction (the
+      // pattern's k and the record's end are opposite conventions). The plan's line is the one flown: setActive leaves it as it is
+      const rec = recordPlan(u);
+      const so = rec ? { k: ap.k, obj: mkPath(rec.path), gs: null, mk: null, rec: true } : { k: ap.k, obj: mkSlope(ap.gs || 0.07), gs: ap.gs || 0.07, mk: mkSlope };
       layers.slope.add(so.obj);
       slopeObjs.push(so);
       // the target: a ring and a chevron pointing the way the landing runs
@@ -284,7 +312,7 @@ function buildPatternVis(THREE, pattern, groundY, core) {
     setActive(k, gsActive) {
       for (const so of slopeObjs) {
         const on = so.k === k;
-        if (on && gsActive && Math.abs(gsActive - so.gs) > 1e-4) {
+        if (on && gsActive && !so.rec && Math.abs(gsActive - so.gs) > 1e-4) {
           layers.slope.remove(so.obj);
           if (so.obj.geometry) so.obj.geometry.dispose();
           so.obj = so.mk(gsActive); so.gs = gsActive;
