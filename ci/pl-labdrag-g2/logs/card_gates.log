@@ -801,3 +801,15 @@ GATE BACKGUARD
   ok   no device test in the module (it asks WELCOME.RIG and html.phone - GATE GFX's rule)
 GATE BACKGUARD: PASS
 [run_gates] 43/55 jobs done · running DERIVED/17 746 s, LIVERY 16 s
+[run_gates] 45/55 jobs done · running DERIVED/17 776 s, CABINLAMP 6 s
+[run_gates] 45/55 jobs done · running DERIVED/17 806 s, CABINLAMP 36 s
+[run_gates] 45/55 jobs done · running DERIVED/17 836 s, CABINLAMP 66 s
+[run_gates] 47/55 jobs done · running DERIVED/17 866 s, FIT 6 s
+[run_gates] 50/55 jobs done · running FLOATKIT 28 s, STORAGE 1 s
+[run_gates] 52/55 jobs done · running TANKMOUNT 29 s
+[run_gates] 52/55 jobs done · running TANKMOUNT 59 s
+[run_gates] 52/55 jobs done · running TANKMOUNT 89 s
+[run_gates] 52/55 jobs done · running TANKMOUNT 119 s
+[run_gates] 52/55 jobs done · running TANKMOUNT 149 s
+[run_gates] 52/55 jobs done · running TANKMOUNT 179 s
+[run_gates] 52/55 jobs done · running TANKMOUNT 209 s
