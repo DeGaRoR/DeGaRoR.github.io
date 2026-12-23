@@ -22596,7 +22596,7 @@
   // the eye is published in the shed's frame and has to be walked into the
   // flying model's; see flyEyeAt().
   function flEyeWhy() {
-    if (PHONE_FLY) return 'No cockpit view in the phone’s test flight.';   // PHONE-LIGHT: its cabin is not drawn
+    if (PHONE_FLY) return 'No cockpit view in ' + ((window.PROFILE && window.PROFILE.EXP && window.PROFILE.EXP.phone) || 'the light experience') + '’s test flight.';   // PHONE-LIGHT: its cabin is not drawn
     if (curKey !== 'gen') return 'The cockpit view is your own build’s.';
     if (!window.CAGE_CREW_EYE)
       return 'No pilot in this build — turn the crew layer on (Cabin fit → fitted)';

@@ -27,6 +27,8 @@
 (function () {
   'use strict';
   const W = (typeof window !== 'undefined') ? window : null;
+  // the light experience's name, as the player reads it (profile.js EXP, the one place; the user 22 Dec: no "phone" for it)
+  const LAB = (W && W.PROFILE && W.PROFILE.EXP && W.PROFILE.EXP.phone) || 'the light experience';
   if (!W) return;
   const KEY = 'flydiy.gfx';
   // (G3240 NAMES) the town's shown name is the names table's (src/core/01_names.js, in the BOOT block); a sandbox without it says 'the town'
@@ -313,10 +315,10 @@
     // once a load (aeroskin.js aeroPlaneMat: the hooks' source is the program key), so a change RELOADS the page;
     // ?planemat= a rig over the row. auto = as before: the full skin on a PC, the phone's lite tier on the phone
     { k: 'planeMat', label: 'aircraft detail', free: true, reload: true, def: 'auto', steps: [
-        { v: 'auto', label: 'auto', why: 'full on a computer, simple on the phone (as before) - RELOADS the page' },
+        { v: 'auto', label: 'auto', why: 'full in the full game, simple in ' + LAB + ' (as before) - RELOADS the page' },
         { v: 'full', label: 'full', why: 'the whole skin: paint, decals, weathering (dirt, scuffs, peel), the large-scale field and the ribs, tapes and rivets - RELOADS the page' },
-        { v: 'balanced', label: 'balanced', why: 'the full skin without the weathering - its costliest part (the phone: 109 -> 60 ms) - RELOADS the page' },
-        { v: 'simple', label: 'simple', why: 'the phone’s skin: paint, decals and registration, the detail maps, the lights, reflections and varnish; no weathering, field or ribs - RELOADS the page' } ] },
+        { v: 'balanced', label: 'balanced', why: 'the full skin without the weathering - its costliest part (' + LAB + ': 109 -> 60 ms) - RELOADS the page' },
+        { v: 'simple', label: 'simple', why: LAB + '’s skin: paint, decals and registration, the detail maps, the lights, reflections and varnish; no weathering, field or ribs - RELOADS the page' } ] },
     // CABIN-FAR (WS-299, the user 15 Dec: "it gets a graphics option"): cabin_far.js, live, no reload; ?cabinfar= a rig over the row
     { k: 'cabinOut', label: 'cabin from outside', free: true, def: 'simple', steps: [
         { v: 'simple', label: 'simple', why: 'outside the cockpit view the instruments are one picture on the dash, the seats are simpler and only the stick or yoke, the pedals and the throttle move' },
