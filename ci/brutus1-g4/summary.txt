@@ -1,4 +1,4 @@
-IN PROGRESS brutus1-g4: card so far 3/0/0 (P/F/NV by gate), NEW rows 0 so far (none)
+IN PROGRESS brutus1-g4: card so far 8/0/0 (P/F/NV by gate), NEW rows 0 so far (none)
 card = df5e50ba969b87d2500f7e4d505e6557bae449c3 (built), master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (built). P/F/NV counted by gate over the 79 run (NV includes CUT); 7 SKIPPED-BROWSER, never PASS. Verdict = each gate's / shard's own GATE line; no GATE line = NO VERDICT; ETIMEDOUT = CUT. Rows matched card vs master by text with numbers stripped; each row printed word for word.
 
 ==== card vs master BY ROW, per red gate ====
@@ -11,21 +11,21 @@ DMGNOSE         | PASS | GATE DMGNOSE: PASS
 CLOUDSOFT       | SKIPPED-BROWSER | not run: drives a browser (page_rig.js); this box runs node only
 COVERBOOT       | PASS | GATE COVERBOOT: PASS
 SIMWORKER-PAGE  | PASS | GATE SIMWORKER-PAGE: PASS
-SKISFLY         | PENDING | 
-DMGCRASHUI      | PENDING | 
-SIMDIVERGE      | PENDING | 
-GENFUEL         | PENDING | 
-WINCH           | PENDING | 
+SKISFLY         | PASS | GATE SKISFLY: PASS
+DMGCRASHUI      | RUNNING | 
+SIMDIVERGE      | RUNNING | 
+GENFUEL         | RUNNING | 
+WINCH           | PASS | GATE WINCH: PASS
 PHONETAP        | SKIPPED-BROWSER | not run: drives a browser (page_rig.js); this box runs node only
-FLYPOSE         | PENDING | 
-MOUNTMATCH      | PENDING | 
-HOUSEWORKER     | PENDING | 
-PLAN            | PENDING | 
-STORESPOT       | PENDING | 
+FLYPOSE         | RUNNING | 
+MOUNTMATCH      | RUNNING | 
+HOUSEWORKER     | RUNNING | 
+PLAN            | PASS | GATE PLAN: PASS
+STORESPOT       | RUNNING | 
 DMGGLASS        | SKIPPED-BROWSER | not run: drives a browser (playwright chromium.launch); this box runs node only
 LAZY            | SKIPPED-BROWSER | not run: drives a browser (playwright chromium.launch); this box runs node only
-COOKWAIT        | PENDING | 
-GROUNDQUERY     | PENDING | 
+COOKWAIT        | PASS | GATE COOKWAIT: PASS
+GROUNDQUERY     | PASS | GATE GROUNDQUERY: PASS
 POSTFX          | PENDING | 
 PACE            | PENDING | 
 FMIST           | PENDING | 
@@ -101,3 +101,4 @@ B01 START 2026-12-23T21:46:34Z DMGNOSE,COVERBOOT
 B01 END exit=0 2026-12-23T21:58:03Z
 B02 START 2026-12-23T21:58:06Z SIMWORKER-PAGE
 B02 END exit=0 2026-12-23T22:21:32Z
+B03 START 2026-12-23T22:21:34Z SKISFLY,DMGCRASHUI,SIMDIVERGE,GENFUEL,WINCH,FLYPOSE,MOUNTMATCH,HOUSEWORKER,PLAN,STORESPOT,COOKWAIT,GROUNDQUERY

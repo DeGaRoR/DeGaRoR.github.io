@@ -1,0 +1,136 @@
+[run_gates] 0/13 jobs done · running SKISFLY 30 s, WINCH 30 s
+[run_gates] 0/13 jobs done · running SKISFLY 60 s, WINCH 60 s
+[run_gates] 0/13 jobs done · running SKISFLY 90 s, WINCH 90 s
+[run_gates] 0/13 jobs done · running SKISFLY 120 s, WINCH 120 s
+[run_gates] 0/13 jobs done · running SKISFLY 150 s, WINCH 150 s
+[run_gates] 0/13 jobs done · running SKISFLY 180 s, WINCH 180 s
+[run_gates] 0/13 jobs done · running SKISFLY 210 s, WINCH 210 s
+[run_gates] 0/13 jobs done · running SKISFLY 240 s, WINCH 240 s
+[run_gates] 2/13 jobs done · running FLYPOSE 28 s, MOUNTMATCH 23 s
+[run_gates] 2/13 jobs done · running FLYPOSE 58 s, MOUNTMATCH 53 s
+[run_gates] 2/13 jobs done · running FLYPOSE 88 s, MOUNTMATCH 83 s
+[run_gates] 4/13 jobs done · running HOUSEWORKER 29 s, GENFUEL/0 10 s
+[run_gates] 4/13 jobs done · running HOUSEWORKER 59 s, GENFUEL/0 40 s
+[run_gates] 4/13 jobs done · running HOUSEWORKER 89 s, GENFUEL/0 70 s
+[run_gates] 4/13 jobs done · running HOUSEWORKER 119 s, GENFUEL/0 100 s
+[run_gates] 5/13 jobs done · running HOUSEWORKER 149 s, GENFUEL/1 9 s
+[run_gates] 5/13 jobs done · running HOUSEWORKER 179 s, GENFUEL/1 39 s
+[run_gates] 5/13 jobs done · running HOUSEWORKER 210 s, GENFUEL/1 69 s
+[run_gates] 5/13 jobs done · running HOUSEWORKER 240 s, GENFUEL/1 99 s
+[run_gates] 6/13 jobs done · running HOUSEWORKER 270 s, PLAN 10 s
+[run_gates] 6/13 jobs done · running HOUSEWORKER 300 s, PLAN 40 s
+[run_gates] 6/13 jobs done · running HOUSEWORKER 330 s, PLAN 70 s
+[run_gates] 6/13 jobs done · running HOUSEWORKER 360 s, PLAN 100 s
+[run_gates] 6/13 jobs done · running HOUSEWORKER 390 s, PLAN 130 s
+[run_gates] 6/13 jobs done · running HOUSEWORKER 420 s, PLAN 160 s
+[run_gates] 6/13 jobs done · running HOUSEWORKER 450 s, PLAN 190 s
+[run_gates] 6/13 jobs done · running HOUSEWORKER 480 s, PLAN 220 s
+[run_gates] 6/13 jobs done · running HOUSEWORKER 510 s, PLAN 250 s
+[run_gates] 6/13 jobs done · running HOUSEWORKER 540 s, PLAN 280 s
+[run_gates] 6/13 jobs done · running HOUSEWORKER 570 s, PLAN 310 s
+[run_gates] 6/13 jobs done · running HOUSEWORKER 600 s, PLAN 340 s
+[run_gates] 7/13 jobs done · running HOUSEWORKER 630 s, STORESPOT 5 s
+[run_gates] 7/13 jobs done · running HOUSEWORKER 660 s, STORESPOT 35 s
+[run_gates] 7/13 jobs done · running HOUSEWORKER 690 s, STORESPOT 65 s
+[run_gates] 7/13 jobs done · running HOUSEWORKER 720 s, STORESPOT 95 s
+[run_gates] 7/13 jobs done · running HOUSEWORKER 750 s, STORESPOT 125 s
+[run_gates] 7/13 jobs done · running HOUSEWORKER 780 s, STORESPOT 155 s
+[run_gates] 7/13 jobs done · running HOUSEWORKER 810 s, STORESPOT 185 s
+[run_gates] 7/13 jobs done · running HOUSEWORKER 840 s, STORESPOT 215 s
+[run_gates] 7/13 jobs done · running HOUSEWORKER 870 s, STORESPOT 245 s
+[run_gates] 7/13 jobs done · running HOUSEWORKER 900 s, STORESPOT 275 s
+[run_gates] 7/13 jobs done · running HOUSEWORKER 930 s, STORESPOT 305 s
+[run_gates] 7/13 jobs done · running HOUSEWORKER 960 s, STORESPOT 335 s
+[run_gates] 7/13 jobs done · running HOUSEWORKER 990 s, STORESPOT 365 s
+[run_gates] 7/13 jobs done · running HOUSEWORKER 1020 s, STORESPOT 395 s
+[run_gates] 7/13 jobs done · running HOUSEWORKER 1050 s, STORESPOT 425 s
+=== COOKWAIT ===
+ok   successful CDP response cancels deadline and keeps value
+  ok   CDP rejection preserves failure without pending deadline
+  ok   page exception preserves failure without pending deadline
+  ok   malformed response preserves failure without pending deadline
+  ok   synchronous transport throw preserves failure without pending deadline
+  ok   pending requests retain default/custom timeouts and fail as before
+GATE COOKWAIT: PASS
+=== GROUNDQUERY ===
+ok   Math.hypot: exact end-distance parity on 6984 endpoint/interior/tie/degenerate/closed/fallback samples
+  ok   Math.hypot: nearby long-road query avoids the full scan (8 vs 2500 distance operations)
+  ok   Math.hypot: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  ok   core hyp2: exact end-distance parity on 6984 endpoint/interior/tie/degenerate/closed/fallback samples
+  ok   core hyp2: nearby long-road query avoids the full scan (8 vs 2500 distance operations)
+  ok   core hyp2: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  6 checks
+GATE GROUNDQUERY: PASS
+=== PLAN ===
+stock, HOME (analytic)       legs CROSSWIND 305 m / DOWNWIND 163 m / BASE 113 m / FINAL 0 m · downwind 1.7 m off the plan · terrain lift 142 m
+  Cessna 172 (F-HCSN), Jolene HOME legs CROSSWIND 337 m / DOWNWIND 253 m / BASE 139 m / FINAL 35 m · downwind 0.6 m off the plan · terrain lift 101 m
+GATE PLAN: PASS
+=== WINCH ===
+ok   LAUNCH    the motorglider (motor off, 278 kg; the hook 2 nodes) on 1000 m of cable to the winch, Jolene AFB 13/31 from runway 13's end: lift-off 3.9 s, 24.3 m/s, 30 m; the climb at 24.0-25.1 m/s (the driver holds 24.7, Vs 15.4); released at 245 m, 41 s, 24.0 m/s, 89 m short of the winch (the top of the launch (the back-release: the line 70° up)); the line 3.14 kN at most (weak link 4.4 kN); the drum 28.7 m/s at most
+ok   RUNNER    the LS4 (one wheel, let down on a tip) on the cable: the hand at the tip 51 N at most (without the runner 0); the bank on the ground run 0.4 deg settled, 0.9 as the runner lets go at 6 m/s (without: 1.2), 2.2 at most (without: 2.4); lift-off 6.9 s, 33.5 m/s (without: 6.2 s)
+ok   GLIDE     released, 15 s gliding: 23.2-24.7 m/s, bank 0.5 deg at most, 219 m at the end; the drum braked to 0.00 m/s
+ok   RELEASE   the key at 100 m: off at 100.1 m (released by the pilot); the drum 0.00 m/s 6 s on
+ok   WEAK      a 1.5 kN weak link: the weak link broke (1.5 kN) at 1.5 s, 1.1 m up
+ok   CUT       a back-release that does not let go: the winch driver cut the cable (the guillotine: the line 80° up and still on) at 243 m, 43 m short of the winch
+ok   SHORT     600 m of cable: released at 125 m (the top of the launch (the back-release: the line 70° up)), below the 1000 m launch's 245 m
+ok   AUTOPILOT the launch by the autopilot: released at 245 m, the pilot from 43 s: CLIMB -> GLIDE; 40 s on 174 m up at 23.8 m/s
+ok   CIRCUIT   released at 245 m; left-hand at Jolene AFB 13/31: burn 217 m, downwind 175 m, base 111 m, final 78 m; landed on the runway, 1.2 m off the centreline, sink 0.47 m/s, 1034 m left (completed)
+ok   PERF      the glider's frame 4.114 ms without the line, 4.298 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
+ok   DRAWS     the permanent winch: 239 meshes (0 with an onBeforeRender) merged into 13 (0), 13 materials of 13, 63672 triangles of 63672; the world box moved 0.000 mm, the fairlead 0.0000 mm; aLoc + aBox carried; the LOD at 0 / 300 / 900 m (far: steel, deck, trim, rubber, body, shadows near only); shown: 50 m 13/-/-, 320 m -/5/-, 920 m -/-/0, 2000 m -/-/0; a second apply a no-op; per draw nothing (no onBeforeRender, uniformsNeedUpdate or uWxInv in _winch_weather.js)
+ok   MODULE    winch_mode.js in node: 1000 m of cable to a winch set up at Jolene AFB 13/31's far end; the winch in the scene (239 parts merged into 18 meshes, the club's weathering on 18 of them, the fairlead 999 m from the start), the cable drawn; the launch by the hands: the top of the launch (the back-release: the line 70° up) at 245 m; the plate: "on the winch cable, 1000 m - the winch takes up the slack as you fly (the autopilot flies the launch)" / "on the winch: 2.1 kN, the cable 7° up, reeling 71 km/h (the driver holds 89 km/h) - R to release" / "off the cable: the top of the launch (the back-release: the line 70° up)"; towStop cleared it; a PERMANENT winch 900 m ahead: the cable to it (901 m, 0 built), still standing after the launch
+ok   PLACED    the record's permanent winch (1, the user's: one, at the far end from the usual take-off): xw_winch at (-1164.88, -496.19) yaw -2.2864: station 40 m of 2325 (40 m from the far end), 25.5 m off the centreline, the fairlead 1729 m from the usual line-up (station 1771), facing it 1.000
+ok   PLACED    winchStart from the usual line-up takes xw_winch (1729 m of cable, 0 built); from the other end (the winch behind it) one is set up (1000 m, 1 built) and towStop takes it away (0 left); xw_winch stays
+ok   LONG      the permanent winch's whole cable (1729 m, its length from the usual line-up): lift-off 4.1 s, the climb at 24.0-24.9 m/s, the top of the launch (the back-release: the line 70° up) at 454 m, 69 s; the line 3.14 kN at most (weak link 4.4), the drum 28.0 m/s at most; the pilot CLIMB -> GLIDE
+ok   PLACED    it collides: 84580 triangles in 9 x 18 columns of 0.5 m; a point inside it pushed out yes, 2 m clear of its side clear; its nearest column 24.00 m off the centreline (the paved edge 22.5)
+ok   PLACED    13 materials on a winch, every one a MeshStandardMaterial made by MATLIB (0 with maps in node - the house library's scans are the page's Images, HOUSE_TEX_SETS)
+ok   PLACED    the censuses' box for gen:winch [-1.46, 0, -2.98, 1.19, 4.26, 4.25] holds the built winch [-1.45, -0.00, -2.97 .. 1.18, 4.25, 4.25]
+ok   PLACED    the page stands it: 5 of 5 hooks (render_premises GEN_PROPS / buildGenProp: built, weathered, hitAdd 'prop'; world_boot asks for its files)
+ok   PAGE      4 of 4 winch files lazy (not in MANIFEST.core); the page: 5 of 5 hooks
+GATE WINCH: PASS
+=== SKISFLY ===
+the Carbon Cub on straight skis, off and onto powder
+  t=   0.0 ROLL      V=0.0 alt=1.3 x=0 skis=1.00
+  t=   9.7 LIFTOFF   V=19.8 alt=1.5 x=-82 skis=1.00
+  t=  15.1 CLIMB     V=27.2 alt=17.3 x=-217 skis=1.00
+  t=  38.6 CROSSWIND V=27.5 alt=184.3 x=-852 skis=1.00
+  t=  68.8 DOWNWIND  V=27.5 alt=305.3 x=-1091 skis=1.00
+  t= 154.1 BASE      V=26.8 alt=200.9 x=1107 skis=1.00
+  t= 189.6 FINAL     V=23.8 alt=136.9 x=1294 skis=1.00
+  t= 258.9 FLARE     V=20.7 alt=8.7 x=-44 skis=1.00
+  t= 266.9 ROLLOUT   V=17.1 alt=1.5 x=-189 skis=1.00
+  t= 277.2 STOPPED   V=0.4 alt=1.3 x=-281 skis=1.00
+  touchdown 0.73 m/s, deepest ski 16.7 cm, brake asked 0.30, crashed false
+  ok   the Carbon Cub: a circuit on skis, landed and stopped on the snow
+the PC-6 on wheel-skis (skis down), off and onto powder
+  t=   0.0 ROLL      V=0.0 alt=1.6 x=-0 skis=1.00
+  t=  10.2 LIFTOFF   V=30.9 alt=1.8 x=-136 skis=1.00
+  t=  15.3 CLIMB     V=38.7 alt=23.7 x=-320 skis=1.00
+  t=  30.0 CROSSWIND V=37.9 alt=184.6 x=-860 skis=1.00
+  t=  72.8 DOWNWIND  V=37.1 alt=306.9 x=-1320 skis=1.00
+  t= 147.9 BASE      V=36.6 alt=248.3 x=1286 skis=1.00
+  t= 197.2 FINAL     V=32.6 alt=127.2 x=1642 skis=1.00
+  t= 261.9 FLARE     V=28.4 alt=8.6 x=-22 skis=1.00
+  t= 267.0 ROLLOUT   V=25.1 alt=1.8 x=-156 skis=1.00
+  t= 284.6 STOPPED   V=0.4 alt=1.6 x=-396 skis=1.00
+  touchdown 0.66 m/s, deepest ski 23.3 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its skis, landed and stopped on the snow
+the PC-6 on wheel-skis (skis up: on its wheels), off and onto the grass
+  t=   0.0 ROLL      V=0.0 alt=1.6 x=-0 skis=0.00
+  t=   8.7 LIFTOFF   V=30.7 alt=1.7 x=-125 skis=0.00
+  t=  13.8 CLIMB     V=38.6 alt=23.7 x=-309 skis=0.00
+  t=  28.6 CROSSWIND V=37.9 alt=184.8 x=-851 skis=0.00
+  t=  71.3 DOWNWIND  V=37.1 alt=306.9 x=-1311 skis=0.00
+  t= 146.3 BASE      V=36.6 alt=248.3 x=1286 skis=0.00
+  t= 195.6 FINAL     V=32.6 alt=127.3 x=1642 skis=0.00
+  t= 260.3 FLARE     V=28.4 alt=8.7 x=-22 skis=0.00
+  t= 265.1 ROLLOUT   V=25.2 alt=1.7 x=-149 skis=0.00
+  t= 288.2 STOPPED   V=0.4 alt=1.6 x=-457 skis=0.00
+  touchdown 1.31 m/s, deepest ski 0.0 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its wheels with the skis up
+GATE SKISFLY: PASS
+[run_gates] 10/13 jobs done · running STORESPOT 455 s
+[run_gates] 10/13 jobs done · running STORESPOT 485 s
+[run_gates] 10/13 jobs done · running STORESPOT 515 s
+[run_gates] 10/13 jobs done · running STORESPOT 545 s
+[run_gates] 10/13 jobs done · running STORESPOT 575 s
+[run_gates] 10/13 jobs done · running STORESPOT 605 s
