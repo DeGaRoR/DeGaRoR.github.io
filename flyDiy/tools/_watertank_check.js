@@ -112,6 +112,15 @@ console.log('C. THE DUMP');
   const s0 = C.makeSim(dMG, null); s0.reset(0);
   ok(!('dump' in s0.ctl) && s0.water === null, 'C a build without water: no valve key, no water state'); }
 
+// E's first question is asked HERE, on the fresh layer, before D's card bake (WS-563: a card bake is a LOAD, as the
+// editor's file door; the headless page is one per process, as the page is one per tab, and once a card is loaded its
+// layer KNOWS the water - WATER_KNOWN never goes back to unknown, by design). A fuel list seeded alone on a layer that
+// never saw a spec must leave the water unknown, so the join leaves the card's own.
+const E0 = (() => { const E = SH.context().ctx.CAGE_ENERGY;
+  const A = D.ARCHETYPES.find(x => x.key === 'archaeopteryx');
+  E.fromSpec(C.genNormaliseSpec(D.designBake(A.sel, A.over)).energy);
+  return { tw: E.toWater(), anyW: E.EN.vessels.some(v => v.holds === 'water') }; })();
+
 console.log('D. THE CARD');
 const sA = BJ.bakeCard('archaeopteryx').spec, dA = build(sA);
 { const v = sA.water && sA.water.vessels[0];
@@ -125,12 +134,7 @@ console.log('E. THE GARAGE');
 { const C0 = SH.context(), W = C0.ctx; SH.stubCanvas();
   const E = W.CAGE_ENERGY;
   const A = D.ARCHETYPES.find(x => x.key === 'archaeopteryx'), birth = C.genNormaliseSpec(D.designBake(A.sel, A.over));
-  // (WS-563: D's card bake is a LOAD now - the Archaeopteryx's water tank is on the layer, as the editor's file door leaves
-  //  it; a fuel list alone KEEPS the layer's water by design (fromSpec keepW). This row asks about a layer with no water:
-  //  a build without any is loaded first, the editor's own door)
-  E.fromSpec(null, {});
-  E.fromSpec(birth.energy);
-  ok(E.toWater() === undefined && !E.EN.vessels.some(v => v.holds === 'water'), 'E a fuel list seeded alone: the water unknown (the join leaves the spec\'s)');
+  ok(E0.tw === undefined && !E0.anyW, 'E a fuel list seeded alone: the water unknown (the join leaves the spec\'s)');
   E.fromSpec(birth.energy, birth);
   const wv = E.EN.vessels.filter(v => v.holds === 'water');
   ok(wv.length === 1 && E.EN.vessels.length === 3 && !E.toSpec().vessels.some(v => v.holds) && E.toSpec().vessels.length === 2,
