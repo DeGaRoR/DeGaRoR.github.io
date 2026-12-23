@@ -1,0 +1,2 @@
+pick_probe: TypeError: cam.updateMatrixWorld is not a function
+    at /workspace/wt-ws556-pick-1/flyDiy/tools/perf/pick_probe.js:29:7
