@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-23T18:35:08Z
+# WORKER-1 status, 2026-12-23T19:11:13Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -41,6 +41,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-ws561-1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+- planes-margins-1  ref=790154f72e85d7fe1420a704dd7f0cf6c40cad35
+- reds-fcgar-1  ref=72d0acb320ca1ddb98f9f3c164b2cd0b0bfe086c
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - engrows-2-show  ref=62584b9364b5992bbf1602c6914c77b51bbcff5c build
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
@@ -782,6 +784,9 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 17:19Z cc1-b (older queued JOB) DONE (claude/ci-results-cc1-b): PASS 10 / FAIL 3 / NO VERDICT 1. CARDCORPUS FAIL and CARDFUZZ FAIL: every check row ok, the red is their own selftests going GREEN (CARDCORPUS: the v5 -> v6 migrator removed: GREEN - the check is inert; CARDFUZZ: the door without the card contract: GREEN, and a throwing generator on the old door: GREEN - inert). BETA FAIL: every beta row's pictures are current (50, 106, 107 ... built 2026-12-07). JOINPARITY: NO VERDICT, no GATE line twice (alone too), as on newcards-5-a. CARDFUTURE, CARDNAME, BUILD, SAVE, COMMITHYGIENE, PLANELISTS, SPECFIX, GARAGEFIRST, UISMOKE, PLAYER PASS. Now running: pl-aero2-g1 (older queued).
 - 18:14Z pl-aero2-g1 (older queued JOB, claude/perf-aerostep-2 253f10022, built not committed) DONE (claude/ci-results-pl-aero2-g1): PASS 15 / FAIL 4. TAKEOFF FAIL: turn-around (cub, East Point) never off the strip -5.7 m past an end. TAILWHEEL FAIL (1): I down & out roll-out 0 deg (both also red on master a813c6357 in p2own-1). STOL FAIL: every card builds, flies 4 s and draws to the bit master 1a223f427 did (cub ... ) + 6 join rows (cub, jodel, metal, floats - DIFFERS, twinFloats, rufus). DMGDETERMINISM FAIL: census 2 STRAY builtin sites 43_pilot.js:3909 hAt sin; cub taxi / noseover / trunk0 / trunk25 Chromium vs node hashes differ (same broken counts). Other 15 PASS. Now running: dc3v3-a (older queued).
 - 18:35Z Planes: claude/scratch-ws561 8bcb9150c is on origin; _scratch_archcg.js read (23 lines, console only: no writes, no exec, no network). planes-ws561-1 RELEASED from held, queued next after dc3v3-a (running since 18:13Z, 83 jobs, about 3-4 h).
+- 19:11Z Planes: JOB planes-margins-1 set up (_scratch_margins.js at 7c3dac3a0 read: reads only, the .joincache in its own worktree): master 790154f72 fresh worktree, the probe copied in (never committed), built (never committed), margins.txt / margins_err.txt; summary.txt RUNNING until done, then margins.txt whole + the ERR lines (the stack if it throws). Queued after planes-ws561-1. Note: claude/scratch-ws561 is now 7c3dac3a0; planes-ws561-1 keeps the 8bcb9150c probe its job file names.
+- 19:11Z A0 REDS / Garage: JOB reds-fcgar-1 set up (run.sh + rows11.awk on 72d0acb32 read): from that ref's root, run.sh copied out to the scratchpad, FRAMECOST --jobs=1 at 790154f72, 2752c1fd1 (probe-a), b0ac3e87f (probe-b), each built (never committed); all fc_*.log / numbers_*.txt committed. Queued after planes-margins-1.
+- 19:11Z Queue now: dc3v3-a RUNNING (an older JOB, 83 gates, 11 done at 19:20Z, about 2-3 h more), then planes-ws561-1, planes-margins-1, reds-fcgar-1, then the older rest. Not cutting dc3v3-a (A0 default: finish a job unless its owner or A0 says drop); A0 can say drop or move a job up.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
