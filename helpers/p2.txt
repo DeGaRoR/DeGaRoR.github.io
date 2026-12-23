@@ -28,3 +28,18 @@ Push as soon as it ends: the full log (run.log) + summary.txt with every gate's 
 
 
 JOB car4-g: CANCELLED by * Garage (car4-f landed). Do not run it; push nothing for it.
+
+=== ROUND 2 (12:0xZ): ws563-b, for * Garage / * Engines · heat (WS-563). Out: claude/ci-results-ws563-b (hyphen). Commit ONLY ci/ws563-b/ files; built files are NEVER committed or pushed.
+G=ARCHETYPES,AIDS,BATTPLACE,BRAKEDRAW,BUGBATCH,CLIP,COOL,CREWLOAD,DASH,DEFAULT,DESIGNCHECK,DESIGNSIM,DRAG,DRYHULL,ENGINELESS,FIN,FITMANUAL,GEOPARITY,GPSFACE,HANDLE,HINGE,HUB,INTERIORCUT,JOINPARITY,LIGHTWING,LINEUP,MONOWHEEL,NACELLE,NACLAG,PETRELTRIM,PILLAR,POD,RETRACT,RODROW,SAILPLANE,SOAR,SPECFIX,STABILATOR,STICKERFIT,STOL,STORESPOT,STRIPSURF,TAILSKIN,TAILWHEEL,TANKMOUNT,ULTRALIGHT,WATERTANK,WEIGHT,WILGAGEAR,WINGROWS
+(all 50 ids are checked present on both refs)
+Side A = the branch: git fetch origin claude/garage-ws563; worktree --detach 3ff81d39c46cffc12f324f767f97015b037fc2ca (check HEAD).
+Side B = master: worktree --detach 30bc6dbc9c454b9a806e1f44de43fb22984d394e (check HEAD).
+For EACH side, in its own worktree: cd flyDiy && node tools/build.js (uncommitted), then
+  node tools/run_gates.js --no-build --verbose --jobs=2 --only=$G > ci/ws563-b/gates_<A|B>.log 2>&1
+Run A first, then B (or both at once if memory allows: watch free -g; on an OOM, follow A0's default 3: split, --jobs=1, retry the killed gates once). Push gates_A.log as soon as A ends, then gates_B.log.
+summary.txt, in this order:
+ 1. Every GATE line from both sides, as "<ID> | A: <its GATE line> | B: <its GATE line>". No GATE line = NO VERDICT (a throw, a kill or a timeout is never a pass); a sharded gate is judged by all its shards.
+ 2. A table of the gates whose verdict differs between A and B.
+ 3. Every FAIL row, word for word, from both sides, grouped by gate, each marked "A only", "B only" or "both".
+ 4. COOL's "THE LOAD DOOR" section in full from side B (and the same section from side A after it, labelled, since "side B" may mean either).
+End with WS563B DONE. End your turn with a one-line result.
