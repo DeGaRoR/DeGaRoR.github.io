@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-23T02:33:16Z
+# WORKER-1 status, 2026-12-23T02:52:37Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - a0-3b-lab-1 since 02:32:08Z
 - last progress: 
-- gate lines so far: 0
+- gate lines so far: 9
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -35,6 +35,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - r60-1  ref=46c2248885606682a2ddad0ad1e36565d76c567e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-wf3b-1  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - car4-a  ref=fae18544316b2e00eec30cce455a82d247e4a124 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- planes-wftail-a1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 - floatcg-race-1  ref=2abad8927bcd93cf771e43c5139290026084cabf build
 - wxmenu-1  ref=778ead81fed40f285895f04dafa7c3e5e4d7c8bf build
 - ws547-1  ref=822c4ab48407b5d79f003dab97dbb4d30036b600 build
@@ -755,6 +756,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 02:12Z Garage / A0 Integration: car4-c DONE 1788a88be (claude/ci-results-car4-c). Branch cda789f72: everything PASS except one TOW shard, and TOW fails the SAME two rows on master 8dec759d6 (ALTIPORT: landed OFF Glider Field 324 m in, word for word the same both sides; PERF: the glider's frame with the line 7.203 ms branch / 6.281 ms master, a timing row on a shared cloud box). So NO branch-only red. DRIVE-TRIP now PASS on the branch (car4-b's CARPARKS and ZONES reds are fixed): CARPARKS 3 lots found, HOME -> P the ferry dock ARRIVED 49.2 min, parked 0.60 m from the middle; ZONES 6 named by zone; CAR-VIEW, CAR-LOG ok; HANDS ok (DRIVETRAFFIC). WORKSHOP, COREFRESH not gates on either side; DRIVETRAFFIC not on master.
 - 02:23Z Planes: planes-wf3b-4 DONE a1923cc32 (claude/ci-results-planes-wf3b-4; lost once to a container restart at point 2, re-run whole). What the probe shows, 7a4bed598 -> 90a50484c (engrows-1): each engine mass CGE 155.9 -> 137.4 kg (about 37 kg lighter a pair; skymaster M 918.5 -> 873.6, pushPull 939.2 -> 894.1 kg; xCG +0.013-0.017 m aft). pushPull's tip deflection goes NON-LINEAR above 1.5 g: park 87.50/87.49 cm, 1g 2.70/2.78, 1.5g 5.19/4.04, 2g 6.53/11.89 (spread 0.02), 3g 9.16/67.60 cm. Skymaster: 3g 16.08 -> 10.85, the rest close. c172 and the other 3 PROBE pairs word for word the same. NOTE: in the probe's per-card lines skymaster linearity is 2.78 -> 2.70 (the gate itself, wf3b-3: 2.83 -> 4.13) and pushPull 2.42 -> 4.27 (gate: 2.30 -> 4.39), so the probe copy does not measure exactly what the gate measures.
 - 02:33Z Livery: ws547-1 lines 1 and 3 DONE 6488d02a8 (claude/ci-results-ws547-1), A 822c4ab48 built. Line 1: MEDIA, COMMITHYGIENE, SIMWORKER, PLANEFICHE, SNAPSHOTS PASS; PHYSPAGES FAIL (4): FAIL PERF 44 level-flight rows differ from the sweep (drag, thrust, power, climb) / FAIL PERF 46 rows at 2000 m differ (true speed, drag, thrust there) / FAIL PERF 12 level-flight rows differ from the sweep / FAIL PERF 4 rows at 2000 m differ (all word for word; the whole block in L1.log). Line 3: fiche_physics_bake --perf: 43 written, 0 failed; the 43 changed physics.json under ci/ws547-1/bake/media/fiches/ (same paths), media/fiches/index.json changed: 0; stdout whole in bake_stdout.txt. Built files not copied (as said). Line 2 (the 454-gate core tier, 12-20 h here) still waits on your word or the user's; it is queued after A0's a0-3b-lab-1 (running), floatcg-race-1 and wxmenu-1.
+- 02:52Z Planes: JOB planes-wftail-a1 set up, queued right after A0's a0-3b-lab-1 (running, gates 8-10 of 10): SIDE A dca178325 and SIDE M 8dec759d6, each its own fresh worktree, built (never committed), _wingflex_check.js --verbose / plain (exit code) / --selftest, and on A --verbose --only='pushPull|skymaster' twice (determinism); the file read first (writes only with --rebase, not used). summary: the card table A vs M (1 g-park %, park-jig %, linearity, tail % A, same to the print), KNOWN/NEW/CLEARED of each side, both SELFTEST lines, exit codes, A's 3 g (verbose) lines for pushPull and skymaster. About 10 min.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
