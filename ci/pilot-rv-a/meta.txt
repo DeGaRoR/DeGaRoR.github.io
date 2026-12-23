@@ -1,0 +1,4 @@
+job: pilot-rv-a (* Pilot, a release red)
+rv1 016a560cfce5dd508463482ff8145b7909109a71, rv2 dcd0cc74fab29fea58c74bb437196f7d17bdfb1b, rv3 ff3656ac63e39f87ffeb1a345cbe8fb7bdadf1b9
+each: detached worktree, HEAD checked; from flyDiy/: node tools/build.js > ../ci/pilot-rv-a/<rv>_build.log (not committed); node tools/_ws109_check.js --shard=1/4 > ../ci/pilot-rv-a/<rv>_ws109_shard1of4.log 2>&1
+utc start 2026-12-23T13:57:43Z; nproc 4; node v22.24.0; runner WORKER-7 (cloud)
