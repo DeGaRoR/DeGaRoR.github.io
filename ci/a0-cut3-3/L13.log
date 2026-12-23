@@ -1,26 +1,21 @@
-[run_gates] 0/4 jobs done · running SNOWFLY 30 s, FREIGHT 30 s
-[run_gates] 0/4 jobs done · running SNOWFLY 60 s, FREIGHT 60 s
-[run_gates] 1/4 jobs done · running SNOWFLY 90 s, SOAR 7 s
-[run_gates] 1/4 jobs done · running SNOWFLY 120 s, SOAR 37 s
-[run_gates] 1/4 jobs done · running SNOWFLY 150 s, SOAR 67 s
-[run_gates] 1/4 jobs done · running SNOWFLY 180 s, SOAR 97 s
-[run_gates] 1/4 jobs done · running SNOWFLY 210 s, SOAR 127 s
-[run_gates] 1/4 jobs done · running SNOWFLY 240 s, SOAR 157 s
-[run_gates] 2/4 jobs done · running SOAR 187 s, PREMCOOK 29 s
-[run_gates] 2/4 jobs done · running SOAR 217 s, PREMCOOK 59 s
-[run_gates] 2/4 jobs done · running SOAR 247 s, PREMCOOK 89 s
-[run_gates] 2/4 jobs done · running SOAR 277 s, PREMCOOK 119 s
-[run_gates] 2/4 jobs done · running SOAR 307 s, PREMCOOK 149 s
-[run_gates] 2/4 jobs done · running SOAR 337 s, PREMCOOK 179 s
-[run_gates] 2/4 jobs done · running SOAR 367 s, PREMCOOK 209 s
-[run_gates] 2/4 jobs done · running SOAR 397 s, PREMCOOK 239 s
-[run_gates] 2/4 jobs done · running SOAR 427 s, PREMCOOK 269 s
-[run_gates] 3/4 jobs done · running PREMCOOK 299 s
-[run_gates] 3/4 jobs done · running PREMCOOK 329 s
-[run_gates] 3/4 jobs done · running PREMCOOK 359 s
-[run_gates] 3/4 jobs done · running PREMCOOK 389 s
-[run_gates] 3/4 jobs done · running PREMCOOK 419 s
-[run_gates] 3/4 jobs done · running PREMCOOK 449 s
+[run_gates] 0/4 jobs done · running SOAR 30 s, PREMCOOK 30 s
+[run_gates] 0/4 jobs done · running SOAR 60 s, PREMCOOK 60 s
+[run_gates] 0/4 jobs done · running SOAR 90 s, PREMCOOK 90 s
+[run_gates] 0/4 jobs done · running SOAR 120 s, PREMCOOK 120 s
+[run_gates] 0/4 jobs done · running SOAR 150 s, PREMCOOK 150 s
+[run_gates] 0/4 jobs done · running SOAR 180 s, PREMCOOK 180 s
+[run_gates] 0/4 jobs done · running SOAR 210 s, PREMCOOK 210 s
+[run_gates] 0/4 jobs done · running SOAR 240 s, PREMCOOK 240 s
+[run_gates] 0/4 jobs done · running SOAR 270 s, PREMCOOK 270 s
+[run_gates] 0/4 jobs done · running SOAR 300 s, PREMCOOK 300 s
+[run_gates] 0/4 jobs done · running SOAR 330 s, PREMCOOK 330 s
+[run_gates] 0/4 jobs done · running SOAR 360 s, PREMCOOK 360 s
+[run_gates] 0/4 jobs done · running SOAR 390 s, PREMCOOK 390 s
+[run_gates] 0/4 jobs done · running SOAR 420 s, PREMCOOK 420 s
+[run_gates] 0/4 jobs done · running SOAR 450 s, PREMCOOK 450 s
+[run_gates] 0/4 jobs done · running SOAR 480 s, PREMCOOK 480 s
+[run_gates] 0/4 jobs done · running SOAR 510 s, PREMCOOK 510 s
+[run_gates] 0/4 jobs done · running SOAR 541 s, PREMCOOK 541 s
 === PREMCOOK ===
 GATE PREMCOOK
 1. the manifest
@@ -31,7 +26,7 @@ GATE PREMCOOK
   ok   1160 cell files named, all on disk
      raster 973 cells 131.31 MB; places default 78 cells 299.3 KB, town 107 cells 1068.0 KB (total 135825 KB)
 2. the cook is fresh
-     re-cooked in memory in 288.8 s
+     re-cooked in memory in 361.3 s
   ok   the page's placement code (lifted from render_premises.js) is the one cooked (58cfcffdd1ed0fca / 58cfcffdd1ed0fca)
   ok   default: the record is the one cooked (f76d6c91f19f5f77 / f76d6c91f19f5f77)
   ok   default: the placements hash as cooked - 568 things, 0c758236f5f9b028 / 0c758236f5f9b028
@@ -43,13 +38,13 @@ GATE PREMCOOK
   ok   town: the tallies as cooked, byte for byte (1052 entries, e2e1f7a43790739d)
   ok   every raster cell as cooked: its signature and its bytes (973 cells, 0 differ)
 3. the raster, loaded
-     compose + load: 3186 ms with the cook, 3125 ms without (the difference: the cells' signatures and indexes)
+     compose + load: 3340 ms with the cook, 3251 ms without (the difference: the cells' signatures and indexes)
   ok   default: every cooked cell of the variant taken (776 taken, 115 refused; 776 cooked, 115 of the other variant's to refuse)
   ok   under the cooked cells the ground is the lazy raster's: worst 0.0397 mm on 931200 points
      inside a bumpy strip: worst 142.0 mm at (731.9, -404.1) (<= 120 mm: the bumpiness's named cost)
   FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
-  ok   nothing baked under the cook, only decoded (49561 tiles decoded in 1714 ms, 0.035 ms a tile; 0 baked)
-     the lazy raster on the same points: 49561 tiles baked in 64708 ms (1.306 ms a tile)
+  ok   nothing baked under the cook, only decoded (49561 tiles decoded in 2120 ms, 0.043 ms a tile; 0 baked)
+     the lazy raster on the same points: 49561 tiles baked in 77408 ms (1.562 ms a tile)
   ok   the stand's pad reads its level under the cook (30.600 m): 0.0e+0 m at 400 points
   ok   the ceiling bounds the cooked ground: 44 rectangles, 52555 points, 0 above it
 4. a stale cook is detected
@@ -65,7 +60,7 @@ GATE PREMCOOK
   ok   the page's island loader reads ?raster / flydiy.raster and fetches the raster cells only under the flag (ON unless 0 since 2026-09-27); the places' tallies whatever it says (G841)
 6. the cook's tallies (G841)
   ok   default: the tallies read back (568 entries)
-  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (568 things, hash 0c758236f5f9b028 / 0c758236f5f9b028, 0 cells differ; 19.0 s)
+  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (568 things, hash 0c758236f5f9b028 / 0c758236f5f9b028, 0 cells differ; 22.2 s)
   ok   default: makeTallies.at(rank) is the running sum at every rank (568 ranks, 0 differ)
 GATE PREMCOOK: FAIL
 [stderr]
@@ -97,6 +92,17 @@ premises dress site:s54/i1 Cannot read properties of null (reading '0')
 premises dress site:s41/i1 Cannot read properties of null (reading '0')
 premises dress site:s36/i1 Cannot read properties of null (reading '0')
 (exit code 1)
+[run_gates] 1/4 jobs done · running SOAR 571 s, SNOWFLY 19 s
+[run_gates] 3/4 jobs done · running SNOWFLY 49 s
+[run_gates] 3/4 jobs done · running SNOWFLY 79 s
+[run_gates] 3/4 jobs done · running SNOWFLY 109 s
+[run_gates] 3/4 jobs done · running SNOWFLY 139 s
+[run_gates] 3/4 jobs done · running SNOWFLY 169 s
+[run_gates] 3/4 jobs done · running SNOWFLY 199 s
+[run_gates] 3/4 jobs done · running SNOWFLY 230 s
+[run_gates] 3/4 jobs done · running SNOWFLY 260 s
+[run_gates] 3/4 jobs done · running SNOWFLY 290 s
+[run_gates] 3/4 jobs done · running SNOWFLY 320 s
 === SNOWFLY ===
 ON WHEELS. The pilot's circuit from HOME (take-off roll, outcome) | the no-pilot full-power run (to 0.9 Vs, or the speed it is held at)
   aeroplane               grass               packed snow (8)         powder (9)                  wet snow (10)
@@ -111,10 +117,10 @@ ON WHEELS. The pilot's circuit from HOME (take-off roll, outcome) | the no-pilot
   Cessna 172 (list:50)    powder tyre 2129 (30 cm) / ski 657 (10 cm)   wet tyre 2486 (15 cm) / ski 500 (3 cm)   thrust 1099
   PC-6 (drafting, wheels) powder tyre 3309 (30 cm) / ski 1087 (14 cm)   wet tyre 3864 (15 cm) / ski 812 (4 cm)   thrust 4382
   FLOWN ON SKIS (the PC-6, SKIS' fixture): PENDING - tools/fixtures/test_copies/pc6_skis.json lands with SKIS
-  (242 s)
+  (338 s)
 GATE SNOWFLY: PASS
 === FREIGHT ===
-2570 checks (cards measured)
+2570 checks (cards from the measurement cache)
 GATE FREIGHT: PASS
 === SOAR ===
 the motorglider: mass 273 kg, Vs 15.1, Vbg 20.2 m/s, L/D 17.2, sinkBg 1.18 m/s, sinkMin 1.03
@@ -141,11 +147,11 @@ S3. the thermal
 GATE SOAR: PASS
 
 ──────── summary ────────
-PREMCOOK  FAIL   449.9 s
-SNOWFLY   PASS   241.7 s
-FREIGHT   PASS    83.3 s
-SOAR      PASS   456.7 s
-total           1231.6 s
-wall             691.6 s  (jobs 2)
+PREMCOOK  FAIL   551.2 s
+SNOWFLY   PASS   337.6 s
+FREIGHT   PASS    21.5 s
+SOAR      PASS   574.2 s
+total           1484.5 s
+wall             888.8 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
