@@ -6,7 +6,9 @@ withheld (node-only rule): GARAGEBUGS - SKIPPED-BROWSER: it spawns tools/plane_s
 timing row kept: PAVEMENT has one wall-clock row (_pavement_check.js:323, 100 000 coverAt calls < 2000 ms): run, verdict kept, flagged if it is the red row
 the others read with their requires: node, _page_node.js / virtual clocks; their clock reads only report
 utc start: 2026-12-23T06:03:54Z
-utc end: (running)
+utc end: list 2026-12-23T08:26:31Z; INSTANT rerun 08:39:57Z; master DESIGNCHECK 08:20:50Z
 nproc: 4
 node: v22.24.0
 tools/run_gates_long.js is made by line 3 (in the worktree only; never committed)
+INSTANT rerun (card, alone): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
+master side (the card's only red, DESIGNCHECK): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DESIGNCHECK, on 30bc6dbc9c454b9a806e1f44de43fb22984d394e

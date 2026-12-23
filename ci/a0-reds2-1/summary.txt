@@ -1,4 +1,4 @@
-RUNNING a0-reds2-1 (card 1c9c5bc43, BUILT, no build, HEAD checked) - verdicts from each gate's own GATE line
+DONE a0-reds2-1: PASS 17 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 1 (GARAGEBUGS) of 19. The one red, DESIGNCHECK (1 row), is red on master 30bc6dbc9 with the same row word for word - NEW rows: none. INSTANT: OOM-killed beside INSTANTREL in line 4, PASS alone on rerun (the per-gate table below still shows the line-4 NO VERDICT).
 
 per line (each gate's own GATE line(s) in that line; master side after the list):
   L1/7   exit 0 | (no GATE line) | git fetch -q origin master:refs/remotes/origin/master
@@ -52,4 +52,4 @@ DESIGNCHECK: card GATE DESIGNCHECK: FAIL | master GATE DESIGNCHECK: FAIL
     same (word for word on both): FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
     NEW (card only): none | only on master: none
 
-INSTANT rerun alone on the card:  
+INSTANT rerun alone on the card: GATE INSTANT: PASS ##### END INSTANT exit 0 2026-12-23T08:39:57Z
