@@ -1,0 +1,13 @@
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 159 revisions left to test after this (roughly 7 steps)
+[fd6637a6e1b95b9351ceec9b99eb115d85ac4bec] train L40T (built): the old career core (e12674ff) removed with its rebuild
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 79 revisions left to test after this (roughly 6 steps)
+[6a4e326d7ea8c9f94f11008467190833e80ec5d1] train L40M: late merge origin/claude/ready/garage-view-2
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 39 revisions left to test after this (roughly 5 steps)
+[085a1ffb65dc65540f9ad1a891d82abe5c0ac1e9] train L40K: merge origin/claude/ready/winch
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 19 revisions left to test after this (roughly 4 steps)
+[e558c8b1f833bea57b265368002c2731903d7c86] train L40L: the LS4 archetype's parked footprint row (GATE TAXICLEAR 1, red on master since L40K)
+running 'bash' '/tmp/reds-bis/step.sh'
