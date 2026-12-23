@@ -1,4 +1,4 @@
-RUNNING ws554a-g1 on c3d88c437: R1 done (GATE INSTANT: FAIL (4 row(s) differ)); next R2 (running since 2026-12-23T05:51:47Z), then master for the reds
+RUNNING ws554a-g1 on c3d88c437: R1 done (GATE INSTANT: FAIL (4 row(s) differ)); R2 running (18/35 jobs done at 07:05Z), then master for the reds
 
 built tree = c3d88c437 + an uncommitted build; not committed or pushed: WORKER-4 does not push to lane branches. version.json: {"build":"9aebc77e78ec","date":"2026-12-23T05:38:18.271Z"}
 
