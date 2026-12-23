@@ -49,3 +49,11 @@ GATE INSTANTREL: PASS
 ### master_gates: done before, skipped
 ### master_instantrel: done before, skipped
 LANE-LD DONE 08:06:44
+### card_parked_alone start 08:06:57: cd /workspace/wt/ld-card/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=PARKED
+### card_parked_alone exit 0 (08:14:11)
+GATE PARKED: PASS
+### card_roundtrip_alone start 08:14:11: cd $C/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
+### card_roundtrip_alone exit 1 (08:30:09)
+GATE ROUNDTRIP
+GATE ROUNDTRIP: FAIL (5)
+### master_gates_noderived start 08:30:09: cd /workspace/wt/labdrag-master/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=AUDIO,BOOMBOX,UISMOKE,CTXRESTORE,PHONEFX,PHONETRIP,PHONELAND,BATTPLACE,BACKGUARD,FRAMECOST,ROLLANIM,CARDDRAG,BUILD,SKINMAT,TAILSKIN,LIVERY,WEATHER,CABINLAMP,EDBUGS,NACLAG,WINGROWS,OPENORDER,CREWLOAD,FLOATKIT,SAVE,ENGUNITS,STORAGE,STORY,TANKMOUNT,GPSFACE,HANDLE,FIT
