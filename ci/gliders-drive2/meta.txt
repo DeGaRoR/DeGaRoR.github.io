@@ -1,0 +1,9 @@
+HEAD ba36ee36e2fe4a1b69c72b48918da4e71dab2e4f
+start 2026-12-23T00:28:23Z
+build: build exit 0, never committed; build 9a7796da3705
+end 2026-12-23T00:43:16Z
+HEAD check: match
+ref ba36ee36e (origin/claude/gliders-wip); node tools/build.js in the throwaway worktree (never committed; build.log)
+cmd (from flyDiy/, nice 5): mkdir -p ci/gliders-drive2 && export FLYDIY_JOIN_NOCACHE=1 && node tools/_enginedials_check.js --emit > ci/gliders-drive2/emit.log 2>&1; echo "emit rc=$?"; tail -3 ci/gliders-drive2/emit.log; cp tools/engine_dial_points.json ci/gliders-drive2/engine_dial_points.json; git diff --stat > ci/gliders-drive2/diffstat_after_emit.txt; timeout 600 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ENGINEDIALS > ci/gliders-drive2/gate_ENGINEDIALS.log 2>&1; echo "gate ENGINEDIALS rc=$?"; grep -E "FAIL|GATE" ci/gliders-drive2/gate_ENGINEDIALS.log | tail -5 | cut -c1-240; for v in "HOME --nolw" "HOME" "w23"; do n=$(echo $v | tr " -" "__"); timeout 900 node tools/glider_probe.js archae self $v --T=300 --trace --dt=1 > ci/gliders-drive2/self_$n.log 2>&1; echo "self $v rc=$?"; grep -E "^SPEC|^DEF|^PROP|LIFT|BREAK|END|CRASH|Error" ci/gliders-drive2/self_$n.log | head -7 | cut -c1-300; done
+changes from the command as sent (WORKER-5): run_gates given --no-build --jobs=2 --verbose and --max-old-space-size=4096 (standing worker flags); added git diff --stat after the emit (diffstat_after_emit.txt: the build's files plus the emitted tools/engine_dial_points.json, 14 lines changed)
+nproc 4; node v22.23.5

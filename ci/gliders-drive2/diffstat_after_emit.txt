@@ -1,0 +1,8 @@
+ flyDiy/career_core.965f04ea.js       | 9459 ----------------------------------
+ flyDiy/dev.html                      |   44 +-
+ flyDiy/index.html                    |  246 +-
+ flyDiy/sw.js                         |    4 +-
+ flyDiy/tools/engine_dial_points.json |   14 +-
+ flyDiy/tools/flight_core.js          |  119 +-
+ flyDiy/version.json                  |    2 +-
+ 7 files changed, 354 insertions(+), 9534 deletions(-)

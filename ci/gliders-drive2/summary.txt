@@ -1,0 +1,40 @@
+DONE   emit rc=0 (54 points) / GATE ENGINEDIALS: PASS / self x3 rc=0: each lifts off, then a tail member breaks in the climb   (ba36ee36e2fe4a1b69c72b48918da4e71dab2e4f, built)
+
+GATE line: GATE ENGINEDIALS: PASS   (0 FAIL rows)
+
+self take-off runs (PROP maker D 0.95, 11.8 kW, Tstatic 328 N):
+  HOME___nolw: 29.4 LIFT-OFF 12.8 m/s, 1164 m from the start | 129.9 BREAK x1 (total 1) agl 194.7 V 17.4 gPeak 1.5 first {"beam":536,"cls":"tail","t":131.94008333576107,"seam":"fitting","grp":5,"how":"kink"}
+  HOME: 8.5 LIFT-OFF 12.9 m/s, 1233 m from the start | 108.8 BREAK x1 (total 1) agl 194.3 V 17.4 gPeak 1.5 first {"beam":536,"cls":"tail","t":110.77191666906361,"seam":"fitting","grp":5,"how":"kink"}
+  w23: 16.9 LIFT-OFF 12.5 m/s, 8245 m from the start | 73.5 BREAK x1 (total 1) agl 95.6 V 19.0 gPeak 1.5 first {"beam":582,"cls":"tail","t":75.5338333345605,"seam":"fitting","grp":5,"how":"kink"}
+
+== the command's stdout, unedited:
+emit rc=0
+  pt6a60a_hartzell4   {"tRpm":1700,"bmepK":1.0000925044360793,"massK":1.1745475666776206,"tCanL":1.35122}
+  pt6a27_hartzell3    {"tRpm":2200,"bmepK":0.999971286708567,"massK":1.1411140949321867,"tCanL":1.203616}
+wrote tools/engine_dial_points.json: 54 points
+gate ENGINEDIALS rc=0
+GATE ENGINEDIALS: PASS
+self HOME --nolw rc=0
+SPEC engines [{"type":"a65_sensenich74","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1379111894549565,"y":0.39822142939184174,"z":0,"custom":{"mass":7.07609514901394,"powerW":11803.96754050795,"rpm":2600,"gear":1,"torque":43.35368728080283,"aspiration":"electric","family":"electric","cooling":"air
+DEF powerplant a65_sensenich74 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":11803.96754050795}
+PROP maker D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel none
+  29.4 LIFT-OFF 12.8 m/s, 1164 m from the start
+  29.4 PHASE LIFTOFF agl 1 V 12.8
+ 129.9 BREAK x1 (total 1) agl 194.7 V 17.4 gPeak 1.5 first {"beam":536,"cls":"tail","t":131.94008333576107,"seam":"fitting","grp":5,"how":"kink"}
+ 129.9 CRASHED: a tail member broke at 131.95000000242638
+self HOME rc=0
+SPEC engines [{"type":"a65_sensenich74","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1379111894549565,"y":0.39822142939184174,"z":0,"custom":{"mass":7.07609514901394,"powerW":11803.96754050795,"rpm":2600,"gear":1,"torque":43.35368728080283,"aspiration":"electric","family":"electric","cooling":"air
+DEF powerplant a65_sensenich74 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":11803.96754050795}
+PROP maker D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel fitted
+   8.5 LIFT-OFF 12.9 m/s, 1233 m from the start
+   8.5 PHASE LIFTOFF agl 1 V 12.9
+ 108.8 BREAK x1 (total 1) agl 194.3 V 17.4 gPeak 1.5 first {"beam":536,"cls":"tail","t":110.77191666906361,"seam":"fitting","grp":5,"how":"kink"}
+ 108.8 CRASHED: a tail member broke at 110.78333333573066
+self w23 rc=0
+SPEC engines [{"type":"a65_sensenich74","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1379111894549565,"y":0.39822142939184174,"z":0,"custom":{"mass":7.07609514901394,"powerW":11803.96754050795,"rpm":2600,"gear":1,"torque":43.35368728080283,"aspiration":"electric","family":"electric","cooling":"air
+DEF powerplant a65_sensenich74 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":11803.96754050795}
+PROP maker D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel fitted
+  16.9 LIFT-OFF 12.5 m/s, 8245 m from the start
+  16.9 PHASE LIFTOFF agl 1 V 12.5
+  73.5 BREAK x1 (total 1) agl 95.6 V 19.0 gPeak 1.5 first {"beam":582,"cls":"tail","t":75.5338333345605,"seam":"fitting","grp":5,"how":"kink"}
+  73.5 CRASHED: a tail member broke at 75.5500000012277
