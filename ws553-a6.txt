@@ -1,0 +1,9 @@
+# JOB ws553-a6 (for * Garage · phone UI, queued by A0 Assist on A0's word). ref=claude/ws553-dash-a-r1 20f826e2337f7150f9740b8ff80ba2e13f6b3e62 (on master 30bc6dbc9). out=claude/ci-results-ws553-a6. Run in flyDiy/ of a detached worktree at that SHA; logs in ci/ws553-a6/. Run every step even if one fails. No master side (ws553-a5's master lines cover these gates).
+test "$(git rev-parse --short=10 HEAD)" = "20f826e233" || { echo WRONG HEAD; exit 9; }
+mkdir -p ci/ws553-a6 && node tools/build.js > ci/ws553-a6/build.log 2>&1
+node tools/_panelrules_check.js --show > ci/ws553-a6/panelrules_show.log 2>&1 ; node tools/_panelrules_check.js --selftest > ci/ws553-a6/panelrules_selftest.log 2>&1
+node tools/ws553_roster_v2.js ci/ws553-a6/roster.json > ci/ws553-a6/roster.log 2>&1
+node tools/ws553_roster_v2.js --apply ci/ws553-a6/roster.json > ci/ws553-a6/apply.log 2>&1 ; git diff --stat -- builds > ci/ws553-a6/apply_diffstat_cards.txt
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=PANELRULES,GPSFACE,PANEL,DASH,CARDS > ci/ws553-a6/gates_branch.log 2>&1
+node tools/ws553_roster_v2.js --digest ci/ws553-a6/digest.json > ci/ws553-a6/digest.log 2>&1
+# commit the ci/ws553-a6 folder ONLY (no built files, not the cards --apply edited); push to claude/ci-results-ws553-a6. ~20-30 min.
