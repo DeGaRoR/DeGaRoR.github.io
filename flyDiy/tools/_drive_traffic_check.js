@@ -212,12 +212,13 @@ function graphLong() {
   stop(); const xs = car.refPoint(); run(3, 0, 0, 0); const xe = car.refPoint(), creep = Math.hypot(xe[0] - xs[0], xe[2] - xs[2]);
   const DMs = fs.readFileSync(path.join(ROOT, 'src/viewer/drive_mode.js'), 'utf8'), APPs = fs.readFileSync(path.join(ROOT, 'src/viewer/app.js'), 'utf8');
   const wired = /if \(DM\.manual\) vehHand\(hand, handIn\.acc, handIn\.brk, handIn\.steer, car\.out\.u, 1 \/ 60, car\.ctl\); else D\.step\(1 \/ 60\)/.test(DMs) &&
-    /DMh\.hands\(Math\.max\(INP\.val\('throttle'\), -pv\), Math\.max\(INP\.val\('brake'\), pv\)/.test(APPs) && /DMh\.setManual\(true, 'takeover'\)/.test(APPs) && /DMh\.setManual\(!DMh\.manual, 'key'\)/.test(APPs) &&
+    /const H = INP\.car\(\);\s*DMh\.hands\(H\.acc, H\.brk, H\.steer\)/.test(APPs) && /DMh\.setManual\(true, 'takeover'\)/.test(APPs) && /fired\.indexOf\('carHand'\) >= 0\) \{ DMh\.setManual\(!DMh\.manual, 'key'\)/.test(APPs) &&
+    /fired\.indexOf\(driveOn\(\) \? 'carView' : 'viewNext'\)/.test(APPs) && /CK\.dashAction && !driveOn\(\)/.test(APPs) &&
     /apToggle'\) >= 0 && !driveOn\(\)\) setManual/.test(APPs) && /if \(INP && INP\.flown && !DMh\)/.test(APPs);
   row('HANDS', uGo > 8 && dh > 0.05 && tStop != null && uRev < -1 && gRev === -1 && uFwd > 3 && gFwd === 1 && creep < 0.05 && wired,
     'the player drives the van: forward ' + f(uGo, 1) + ' m/s after 6 s (> 8), steering right turns it right ' + f(dh * 180 / Math.PI, 1) + ' deg, the brake stops it in ' + (tStop == null ? 'NEVER' : f(tStop, 1) + ' s') +
     ', held there it backs up ' + f(uRev, 1) + ' m/s (gear ' + gRev + '), the throttle then goes forward ' + f(uFwd, 1) + ' m/s (gear ' + gFwd + '), nothing pressed creeps ' + f(creep, 3) + ' m in 3 s; ' +
-    'the drive mode steps the hands, app.js hands it the flight controls, a hand takes the car, the key gives it back, the parked aeroplane stays out: ' + (wired ? 'yes' : 'NO'));
+    'the drive mode steps the hands, app.js hands it the Cars tab\'s actions (INP.car: a remap drives, the plane\'s keys act not - GATE INPUT CARS), a hand takes the car, its key gives it back, its view key cycles, the plane\'s dash and autopilot keys stay out: ' + (wired ? 'yes' : 'NO'));
 }
 console.log('GATE DRIVETRAFFIC: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);
