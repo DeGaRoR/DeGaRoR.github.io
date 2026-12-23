@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-23T07:36:00Z
+# WORKER-1 status, 2026-12-23T09:00:56Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -774,6 +774,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 06:01Z Livery: ws547-1 STOPPED as asked (822c4ab48 stale): pushed PARTIAL to claude/ci-results-ws547-1 - lines 1 and 3 as before, core chunk 1 of 10 whole (43 gates, all PASS), chunk 2 cut mid-run, B not run; the summary says so on its first line. newcards-5-a (a1d3db5e0) moved to the front and STARTED 06:01Z, the sheet as queued. Then Planes' ws551-m2 / -a3.
 - 06:11Z A0 REDS: JOB reds-gear-base set up (gear.sh read first): ref 14200bc10 HEAD checked, gear.sh copied out (scratchpad, not /tmp) and run as sent with OUT=ci/reds-gear-base REF=7187fb26c; summary carries run.txt whole (END 0 last). Queued right after Livery's newcards-5-a (running since 06:01Z, two long gate lines, ~2-4 h) and before Planes' ws551 pair. DMGGEAR alone may take up to its 3 h cap.
 - 07:35Z Planes: JOB planes-ws561-1 set up behind the WS-551 pair: five points (01236b0a3 = 74c3a1fa3~1, 74c3a1fa3, 628b13aad, 048b94e8e, 8dec759d6), each its own fresh worktree, probe written in (never committed), built, _scratch_archcg.js then _arch_check.js --only=archaeopteryx; summary: CARD / DEF / LOW / SHAKEDOWN side by side, the archaeopteryx lines and GATE line per point. HELD for now: 8bcb9150c is not on origin yet (no claude/scratch-ws561, no such object), and this worker reads a probe before running it. Push it and it is released when read.
+- 09:00Z Livery: newcards-5-a (a1d3db5e0) line 1 of 2 DONE in 2 h 56 min, pushed as partial (claude/ci-results-newcards-5-a): 44 GATE lines, red: ALTIPORT (3 shards: FAIL 2, 2, 4), APSMOOTH, DESIGNCHECK, DESIGNSIM, DMGGEAR, DMGSCAR (2 of 111), ENGCONFIG; the rest PASS. Line 2 (43 jobs) started 08:57Z, likely ~2-3 h. The final summary compares nothing (as queued); say if you want a master side for these reds.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
