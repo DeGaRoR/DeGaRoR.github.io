@@ -1,4 +1,4 @@
-RUNNING ws565-g1: p PASS 3 / FAIL 6 / NO VERDICT 0; m PASS 3 / FAIL 6 / NO VERDICT 0
+DONE ws565-g1: p PASS 3 / FAIL 6 / NO VERDICT 0; m PASS 3 / FAIL 6 / NO VERDICT 0
 ws565-g1 (* Pilot, WS-565): p = 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3 (claude/ws565-slip-1) vs m = 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master); each built here (never committed); verdicts from each gate's own GATE line only
 
   gate         | p                                        | m
