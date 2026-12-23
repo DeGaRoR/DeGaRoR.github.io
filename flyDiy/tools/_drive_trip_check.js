@@ -454,8 +454,17 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
     let worldHeld = false;
     if (hs) { const f = new Function('inGarage', 'DMh', 'running', 'userPaused', 'return ' + hs[1] + ';');
       worldHeld = f(false, { paused: true }, true, false) === true && f(false, { paused: false }, false, true) === false && f(false, null, false, true) === true && f(false, null, true, false) === false && f(true, { paused: true }, false, true) === false; }
-    row('CAR-UI', !cornOff && held && resumed && keptPause && worldHeld, 'driving, the corner buttons (map, view, photo, minimap) ' + (cornOff ? 'HIDDEN by a driveMode rule' : 'stay') +
-      '; the photo holds the moving car: ' + (held ? 'yes' : 'NO') + ', lets it go after: ' + (resumed ? 'yes' : 'NO') + ', a car the user paused stays paused: ' + (keptPause ? 'yes' : 'NO') + '; a paused drive holds the world (FLYDIY_HELD: its traffic, sea, trees): ' + (worldHeld ? 'yes' : 'NO'));
+    // (the top bar's Route chip follows the car's own From -> To each tick while it drives: run the tick's line on a stand-in
+    //  drive whose To changes without the picker - the loop's leg home - and the chip's value must say the new To)
+    const rs = APP.match(/\{ const DMr = driveOn\(\), rv = \$\('flRouteV'\); if \(DMr && rv\) \{ const tr = DMr\.trip\(\); if \(rv\.textContent !== tr\) rv\.textContent = tr; \} \}/);
+    let routeLive = false;
+    if (rs) { const rv = { textContent: 'Jolene AFB 13/31 → Cedar Harbour' }, dm = { trip: () => 'P the ferry dock → Jolene AFB 13/31' };
+      new Function('driveOn', '$', rs[0])(() => dm, () => rv); const ok1 = rv.textContent === dm.trip();
+      const rv2 = { textContent: 'Home base → Circuit' }; new Function('driveOn', '$', rs[0])(() => null, () => rv2);
+      routeLive = ok1 && rv2.textContent === 'Home base → Circuit'; }
+    row('CAR-UI', !cornOff && held && resumed && keptPause && worldHeld && routeLive, 'driving, the corner buttons (map, view, photo, minimap) ' + (cornOff ? 'HIDDEN by a driveMode rule' : 'stay') +
+      '; the photo holds the moving car: ' + (held ? 'yes' : 'NO') + ', lets it go after: ' + (resumed ? 'yes' : 'NO') + ', a car the user paused stays paused: ' + (keptPause ? 'yes' : 'NO') + '; a paused drive holds the world (FLYDIY_HELD: its traffic, sea, trees): ' + (worldHeld ? 'yes' : 'NO') +
+      '; the Route chip follows the car\'s To while driving (a loop\'s leg home), the flight\'s otherwise: ' + (routeLive ? 'yes' : 'NO'));
   }
   // B.2 (WS-542; the user 23 Dec through A0: "no flight verdicts or wing lines on a car"): A CAR CARD ON THE STAND shows
   // the car's own sheet - the plaque the car's weight (the build's ledger less the wings, bracing and tail, plus the
