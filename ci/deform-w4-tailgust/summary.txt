@@ -86,3 +86,11 @@ From flyDiy/: node --max-old-space-size=6144 tools/run_gates_long.js --no-build 
   FAIL a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
   FAIL the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
   FAIL the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group wing0R:root (WF-WB, tension); then wing1L:root, tw:gear, wing0L:root, wing1R:root, fin:attach, gearR:gear, gearL:gear, stab:attach, wing1R:strut, wing1L:strut, wing1R:interplane, wing1L:interplane, eng:mount; broke up: the fuselage parted (S0TL off the core)
+
+=== DMGGEAR SECOND RE-RUN, uncapped (helper 9, its own container; done before helper 8's claim was seen, kept as a cross-check) ===
+The same method as helper 8's block above: run_gates_long.js with ONLY the DMGGEAR row given "timeout: 10800_000", --jobs=1, --no-build,
+alone on that machine (node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=1 --only=DMGGEAR).
+ T 275d762ee: 20:14:00Z -> 21:17:45Z, exit 1: GATE DMGGEAR: FAIL (3825.5 s)   rerun2_dmggear_t_helper9.log
+ P 6bd15909f: 21:17:45Z -> 22:16:10Z, exit 1: GATE DMGGEAR: FAIL (3504.4 s)   rerun2_dmggear_p_helper9.log
+ The same 5 FAIL rows as helper 8's, word for word, on both sides; the two logs differ only in the header's time. CONFIRMS helper 8:
+ DMGGEAR is red on T and P by the same rows = known; T adds no red row. (The wall time is ~2.7x helper 8's on this container.)
