@@ -1,4 +1,4 @@
-RUNNING skis2-g1: batch 1 of 1 since 2026-12-23T21:12:05Z
+DONE skis2-g1 on ecd0b6e00: PASS 7 / FAIL 5 / NO VERDICT 0 / SKIPPED 1 of 13; red: SKISARDENT,NINESTRIPS,ALTIPORT,UNIFY,WS109
 SKISARDENT FAIL | FAIL POWDER, LANDING uphill: the skis down at the touchdown (), undefined m in at undefined m/s, run undefined m, stopped with null m left, no damage (+2 more FAIL rows in G1.log)
 NINESTRIPS FAIL [10 shards: PASS,PASS,PASS,PASS,FAIL,PASS,PASS,PASS,PASS,PASS] | FAIL stol w16 8/70 a: it stands on the strip or at its stand  (183 of 176 m, -0.3 m across)
 ALTIPORT FAIL [4 shards: FAIL,FAIL,FAIL,FAIL] | FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6}) (+7 more FAIL rows in G1.log)
