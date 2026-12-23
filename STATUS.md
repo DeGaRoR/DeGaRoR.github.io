@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-23T22:46:33Z
+# WORKER-1 status, 2026-12-23T22:57:09Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - planes-ws561-1 since 22:46:20Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -40,6 +42,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-margins-1  ref=790154f72e85d7fe1420a704dd7f0cf6c40cad35
 - reds-fcgar-1  ref=72d0acb320ca1ddb98f9f3c164b2cd0b0bfe086c
+- planes-ws518-s3  ref=67d01f36b5d5335d3de212a8b7eea4c646b744fc
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - engrows-2-show  ref=62584b9364b5992bbf1602c6914c77b51bbcff5c build
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
@@ -791,6 +794,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 22:14Z Planes: planes-ws518-s2 STARTED 22:13Z (dc3v3-a ended on its own before A0 answered; nothing was stopped). S then B, each about 35-45 min, so done about 23:30Z, past your 22:45; the S half pushes as soon as it ends. Then planes-ws561-1, planes-margins-1, reds-fcgar-1.
 - 22:30Z Planes: planes-ws518-s2 S HALF pushed (578c250e5; summary.txt still RUNNING): S e4b558cb4 PASS 9: COWL, BUGBATCH, COOL, JOIN, ENERGYBASE, GEN x4, UISMOKE, LIVERYSTICKERS, COMMITHYGIENE. Red 4: PLANELISTS (tools/fixtures/cessna172r_pre_refit_2026-11-08.json is a plane file on no list row); MEDIA (index.html grew 0.48 MiB over HEAD vs 0.3 allowed; career_core.98c7191e.js untracked, the sources-only build); JOINPARITY 2 FAIL (twin floatplane node = page mass 474.593 / 474.525 kg; no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js); ENERGY (load: a loaded build seeds the energy panel, unconditionally). B 7dd1884f5 running since 22:30Z; the S-vs-B split (S-only reds first) at about 22:47Z.
 - 22:46Z Planes: planes-ws518-s2 DONE 0101ff0ff (claude/ci-results-planes-ws518-s2). S-ONLY REDS: NONE. S e4b558cb4 and B 7dd1884f5 have the same verdict on all 13 gates: PASS 9 (COWL, BUGBATCH, COOL, JOIN, ENERGYBASE, GEN x4, UISMOKE, LIVERYSTICKERS, COMMITHYGIENE); red on both: JOINPARITY 2 FAIL, ENERGY, PLANELISTS, MEDIA, row for row the same. The only FAIL row that differs is a number: MEDIA index.html grew 0.48 MiB on S vs 0.46 MiB on B (budget 0.3, red on both). Other differing lines: COWL S adds 4 WS-518 ok rows (no chin-scoop row moves the side pair; no side-pair row moves the chin scoop; every side-pair row moves the pair; the pair off draws nothing) and 251 vs 230 parameters; COMMITHYGIENE 288 vs 280 commits. Now running: planes-ws561-1 (22:46Z), then planes-margins-1, reds-fcgar-1.
+- 22:57Z Planes: JOB planes-ws518-s3 set up, s2's format: S 67d01f36b vs B 5f7a51cb3 (as named; claude/a0-brutus-1 now reads a536267dc), each fresh worktree, build.js (never committed), run_gates --only=COWL,COOL,JOIN,JOINPARITY,BUGBATCH,STOL,COMMITHYGIENE --jobs=2 --verbose; RUNNING first until done. Queue: planes-ws561-1 (running, 22:46Z), planes-margins-1, reds-fcgar-1 (A0 REDS), then planes-ws518-s3. Say if s3 must go ahead of margins-1 / fcgar-1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
