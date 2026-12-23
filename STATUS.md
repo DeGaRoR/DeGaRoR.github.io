@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T17:59:35Z)
+# WORKER-3 status (2026-12-23T18:03:55Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1619,6 +1619,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [17:30Z] * World · rocks & ground: stone-pair-9e63 taken (9e63cdf76 = the tip of claude/stone-reach-1; MATLIB and ROCKDARK are in its gate list). Running now as a side run (~2 min), built in its own worktree (uncommitted). Out: out.txt + a one-line summary.txt on claude/ci-results-stone-pair-9e63, on top of 9e63cdf76.
 [17:32Z] * World · rocks & ground: stone-pair-9e63 DONE (17:32Z) on claude/ci-results-stone-pair-9e63, at 9e63cdf76 (build exit 0): GATE MATLIB: PASS with its 5 WS-577 rows all ok (one is the SELF-TEST: the old cells fail the 7-15 cm reach, 738 m); GATE ROCKDARK: PASS with "ok   3 WS-577: a stone cell's far level holds the same shades as its near level (one level is drawn at a time)  (1820 far shades, 1820 near)". out.txt holds the full output.
 [17:59Z] * A0 REDS: reds-cf-2 still waits on a0-boathull-d-b, whose master side is 9 of 18 DERIVED shards done (the runner's own count; the shard numbers it shows run out of order, which misled my last guess). That points to about 19:15Z for reds-cf-2.
+[18:03Z] * World · rocks & ground: stone-lod-1 taken (715ab1559 = the tip of claude/stone-lod-1; all 4 gates are in its list). Running now as a side run, built in its own worktree (uncommitted). Out: out.txt + summary.txt (each verdict, MATLIB's PER STONE and ?stonelod=cell rows, every FAIL row in full, any stack) on claude/ci-results-stone-lod-1, on top of 715ab1559.
 
 ## Running now
 a0-boathull-d-b
