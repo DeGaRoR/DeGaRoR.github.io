@@ -1,4 +1,4 @@
-RUNNING zones-full-1-a: 1 of 4 lines in (L09-L12); so far PASS 20 / FAIL 2 / NO VERDICT 0
+RUNNING zones-full-1-a: 2 of 4 lines in (L09-L12); so far PASS 41 / FAIL 4 / NO VERDICT 0
 zones-full-1-a: ref c383342fa7533b54d4aec1e674dc864f0fbd0a6d (world/zones), built here (never committed); lines L09-L12 of zones-full-1 from flyDiy/ (lines.txt; L01-L08 are other shares)
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
@@ -24,29 +24,29 @@ L09 MISSIONFEAS    FAIL (2)
 L09 HANGAR         PASS
 L09 TANKBAYS       PASS
 L09 GPSFACE        PASS
-L10 HULLWARM       not run yet
-L10 INPUT          not run yet
-L10 DAY            not run yet
-L10 HONEST         not run yet
-L10 TREEHIT        not run yet
-L10 TREECRASH      not run yet
-L10 DMGSKINGPU     not run yet
-L10 UPDATE         not run yet
-L10 FLOATDUP       not run yet
-L10 TAILSKIN       not run yet
-L10 LIVERY         not run yet
-L10 CAGEFIT        not run yet
-L10 BENCHREPORT    not run yet
-L10 SIMWORKER-FLOAT not run yet
-L10 SPITFIX        not run yet
-L10 REFBLOCK       not run yet
-L10 DRYHULL        not run yet
-L10 MUDFLY         not run yet
-L10 IMPSHARE       not run yet
-L10 CONTRACTS      not run yet
-L10 PROCURE        not run yet
-L10 TANKMOUNT      not run yet
-L10 MOUNT          not run yet
+L10 HULLWARM       PASS
+L10 INPUT          PASS
+L10 DAY            PASS
+L10 HONEST         PASS
+L10 TREEHIT        PASS
+L10 TREECRASH      PASS / FAIL / FAIL
+L10 DMGSKINGPU     PASS
+L10 UPDATE         PASS
+L10 FLOATDUP       PASS
+L10 TAILSKIN       PASS
+L10 LIVERY         PASS
+L10 CAGEFIT        PASS
+L10 BENCHREPORT    PASS
+L10 SIMWORKER-FLOAT PASS
+L10 SPITFIX        PASS
+L10 REFBLOCK       PASS
+L10 DRYHULL        PASS
+L10 MUDFLY         PASS
+L10 IMPSHARE       FAIL
+L10 CONTRACTS      PASS
+L10 PROCURE        PASS
+L10 TANKMOUNT      PASS
+L10 MOUNT          PASS
 L11 INTROSTATE     not run yet
 L11 EVENWAIT       not run yet
 L11 CLOUDSOFT      not run yet
@@ -101,5 +101,12 @@ L12 DERELICT       not run yet
   MISSIONFEAS FAIL rows, word for word:
       FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
         FAIL 3d ...and stops on the stand  (913.4 m)
+== L10.log: ===== LINE L10 2026-12-23T17:37:37Z: timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=HULLWARM,INPUT,DAY,HONEST,TREEHIT,TREECRASH,DMGSKINGPU,UPDATE,FLOATDUP,TAILSKIN,LIVERY,CA -> ===== EXIT 1 2026-12-23T18:44:52Z
+  TREECRASH FAIL rows, word for word:
+        FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+        FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+        FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+  IMPSHARE FAIL rows, word for word:
+        FAIL the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
 
 SKIP rows, per log:
