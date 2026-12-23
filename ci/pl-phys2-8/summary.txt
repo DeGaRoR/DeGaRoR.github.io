@@ -1,8 +1,8 @@
-DONE pl-phys2-8 (FORK-PHYS)
+DONE pl-phys2-8 (* Perf Lead / FORK-PHYS, the EXPERIMENT: hard-ground taxi runs the air every 3rd substep): ground step 13-37 % cheaper on all 8 cards; 22 gates: 12 PASS / 10 FAIL on the branch; of the 10, SOFTGROUND is BRANCH ONLY (PASS on the base), the other 9 fail on the base too
 
-ref 186744dd2b6962316dec79eb2b0fb983f9ecb0bc (claude/perf-aeroground-x1), built here (step 1, node tools/build.js, uncommitted, never pushed; build 3d418244e5ae). Steps 2-4 from flyDiy/, full stdout in run.log. Each red gate then once on the base 55b941c153a8104c298f472ed7ebcbfd2de4dc59 (built in its own worktree), marked both sides / branch only.
+ref 186744dd2b6962316dec79eb2b0fb983f9ecb0bc (claude/perf-aeroground-x1), built here (uncommitted, never pushed); base 55b941c153a8104c298f472ed7ebcbfd2de4dc59, built in its own worktree (uncommitted). Full stdout in run.log; base in base_reds.log. (Summary written by hand: my script's FAIL-rows step was broken.)
 
-== step 2 (the delta table, word for word; lines over 400 chars, e.g. the JSON, are in run.log only): step 2: cd flyDiy && node tools/perf/aeroground_delta.js --cards cub,jodel,metal,petrel,dc3,pc6,stol,arch --secs 150 --cmp 30 --json (06:17:07)
+== step 2 (aeroground_delta, run 06:17-06:27Z, kept), the table word for word:
   card     | step ms ground A -> B (gain) | HOLD A/B s | LINEUP A/B | ROLL A/B | LIFTOFF A/B | lift-off x A/B m | taxi path dev m | first 30 s: |dHdg| deg, |dVg| m/s, mains load % W (max d; A/B mean), tail/nose % W (max d)
   cub      | 1.779 -> 1.115 (-37.3 %) | 40.73/40.73 | -/- | 42.75/42.75 | 53.25/53.25 | -179.6/-179.6 | 0.000 | 0.003, 0.0003, 0.00 (83.2/83.2), 0.00
   jodel    | 3.474 -> 2.472 (-28.8 %) | 40.45/40.45 | -/- | 42.47/42.47 | 56.77/56.77 | -245.7/-245.7 | 0.005 | 0.003, 0.0002, 0.00 (85.8/85.8), 0.00
@@ -14,38 +14,85 @@ ref 186744dd2b6962316dec79eb2b0fb983f9ecb0bc (claude/perf-aeroground-x1), built 
   arch     | 6.928 -> 5.436 (-21.5 %) | 47.6/47.6 | -/- | 49.62/49.62 | -/- | -/- | 0.000 | 0.001, 0.0001, 0.03 (81.7/81.7), 0.03
   ##### step 2 exit 0 (06:27:32)
 
-== step 3: run_gates --all --no-build --jobs=2 on the 22 gates (nothing re-pinned). Every GATE line word for word (+ the base for reds):
-  GATE TAKEOFF: FAIL | base: FAIL -> both sides
-  GATE LINEUP: FAIL (6) | base: FAIL (6) -> both sides
-  GATE TAILWHEEL: FAIL (1) | base: FAIL (1) -> both sides
+== step 3: run_gates --all --no-build --jobs=2 --verbose on the 22 gates (nothing re-pinned); each gate's GATE line(s), branch | base (the base run only on the red ones):
+  GATE TAKEOFF: FAIL | base: GATE TAKEOFF: FAIL  -> both sides
+  GATE LINEUP: FAIL (6) | base: GATE LINEUP: FAIL (6)  -> both sides
+  GATE TAILWHEEL: FAIL (1) | base: GATE TAILWHEEL: FAIL (1)  -> both sides
   GATE MONOWHEEL: PASS
-  GATE TAXICLEAR: PASS | base: FAIL (shard 0/4 FAIL (9); shard 1/4 FAIL (1); shard 2/4 FAIL (1); 1 shard(s) PASS) -> both sides
-  GATE PILOT: PASS
+  GATE TAXICLEAR: FAIL (9); GATE TAXICLEAR: FAIL (1); GATE TAXICLEAR: FAIL (1); GATE TAXICLEAR: PASS | base: GATE TAXICLEAR: FAIL (9); GATE TAXICLEAR: FAIL (1); GATE TAXICLEAR: FAIL (1); GATE TAXICLEAR: PASS  -> both sides
+  GATE PILOT: PASS; GATE PILOT: PASS; GATE PILOT: PASS
   GATE PILOTCANFLY: PASS
   GATE STOL: PASS
-  GATE SOFTGROUND: FAIL (7) | base: PASS -> branch only
+  GATE SOFTGROUND: FAIL (7) | base: GATE SOFTGROUND: PASS  -> BRANCH ONLY
   GATE SKIS: PASS
-  GATE SKISARDENT: FAIL (1) | base: FAIL (1) -> both sides
+  GATE SKISARDENT: FAIL (1) | base: GATE SKISARDENT: FAIL (1)  -> both sides
   GATE ROUGHWHEEL: PASS
   GATE AFB0220: PASS
-  GATE CONTACT: FAIL | base: FAIL -> both sides
-  GATE DMGGEAR: FAIL | base: FAIL -> both sides
+  GATE CONTACT: FAIL | base: GATE CONTACT: FAIL  -> both sides
+  GATE DMGGEAR: FAIL | base: GATE DMGGEAR: FAIL  -> both sides
   GATE GEAR: PASS
   GATE ULTRALIGHT: PASS
   GATE WILGAGEAR: PASS
   GATE DMGFABRIC: PASS
-  GATE FLIGHTQ: FAIL (1) | base: FAIL (1) -> both sides
-  GATE ROUNDTRIP: FAIL (5) | base: FAIL (5) -> both sides
+  GATE FLIGHTQ: FAIL (1) | base: GATE FLIGHTQ: FAIL (1)  -> both sides
+  GATE ROUNDTRIP: FAIL (5) | base: GATE ROUNDTRIP: FAIL (5)  -> both sides
   GATE SIMWORKER: PASS
 
-== every FAIL row, word for word (branch; then the base's rows for the same gate):
---- TAKEOFF: FAIL
---- LINEUP: FAIL (6)
---- TAILWHEEL: FAIL (1)
---- TAXICLEAR: FAIL (shard 0/4 FAIL (9); shard 1/4 FAIL (1); shard 2/4 FAIL (1); 1 shard(s) PASS)
---- SOFTGROUND: FAIL (7)
---- SKISARDENT: FAIL (1)
---- CONTACT: FAIL
---- DMGGEAR: FAIL
---- FLIGHTQ: FAIL (1)
---- ROUNDTRIP: FAIL (5)
+== every FAIL row, word for word, per red gate; each marked "both" (the same line on the base), "branch only" or "base only":
+--- TAKEOFF
+  [both] FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+--- LINEUP
+  [both] FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  [both] FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  [both] FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  [both] FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  [both] FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  [branch only] FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.26 m, 3.53 deg
+  [base only] FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+--- TAILWHEEL
+  [both] FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+--- TAXICLEAR
+  [both] FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  [both] FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  [both] FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [both] FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [both] FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [both] FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [both] FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [both] FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [both] FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [both] FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  [both] FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+--- SOFTGROUND
+  [branch only] FAIL A the legacy roll stock:1 ends where master left it - [-21.728290642817104,1.360486450373176,4.200976471817188] vs [-21.728368125462055,1.3604396452373677,4.201648028109581]
+  [branch only] FAIL A the legacy roll stock:5 ends where master left it - [-25.588817334031877,1.2306124879279776,4.6752526079790275] vs [-25.589238687637387,1.2305099019811028,4.675159980450238]
+  [branch only] FAIL A the legacy roll stock:6 ends where master left it - [-24.436099518824243,1.4156725266122756,4.90411756102815] vs [-24.436369929459786,1.4156860798047344,4.903915654917129]
+  [branch only] FAIL A the legacy roll tri:1 ends where master left it - [-19.43436570744995,1.281672420115403,14.866161910109199] vs [-19.436283163018974,1.28167234900017,14.864183093464828]
+  [branch only] FAIL A the legacy roll tri:5 ends where master left it - [-21.216612867151575,1.3061484676123263,20.59173826605278] vs [-21.220546702380084,1.3059759948440992,20.588645830665044]
+  [branch only] FAIL A the legacy roll tri:6 ends where master left it - [-20.48349134884407,1.2809171202681986,17.820980810603466] vs [-20.486233107489465,1.2809170904661713,17.81856571609246]
+  [branch only] FAIL A all 16 legacy rolls bit-identical to 6ccacc63c - 10 / 16
+--- SKISARDENT
+  [both] FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+--- CONTACT
+  [both] FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+  [both] FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  [both] FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+  [both] FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+  [both] FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+  [both] FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  [both] FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+--- DMGGEAR
+  [both] FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  [both] FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  [both] FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+  [both] FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+  [both] FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  [both] FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+--- FLIGHTQ
+  [both] FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+--- ROUNDTRIP
+  [both] FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  [both] FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  [both] FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  [both] FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  [both] FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))

@@ -26,3 +26,4 @@ base HEAD 55b941c153a8104c298f472ed7ebcbfd2de4dc59 (want 55b941c153a8104c298f472
 base build exit 0 (build b35399d85536)
 exit: 0
 end: 2026-12-23T14:33:35Z
+summary: written by hand 14:34Z (the script's FAIL-rows step was broken)
