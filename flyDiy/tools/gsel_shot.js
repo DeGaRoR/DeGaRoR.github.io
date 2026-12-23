@@ -5,7 +5,7 @@
 // why; a .fsel box) - each browser: the list opens on a click (ours, not the browser's), the groups are its headers, a click picks
 // (value + 'change'), the keys work (Enter opens, Down x2 + Enter picks, Escape shuts, a letter jumps), a disabled row cannot be
 // picked, a data-native select is left alone; and a still of the open list each (out/<browser>.png).
-//   node tools/gsel_shot.js [outDir]     (exit 1 on a failed check)
+//   node tools/gsel_shot.js [outDir]     (exit 1 on a failed check; GSEL_FIREFOX=<path> a Playwright firefox of its own)
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), OUT = path.resolve(process.argv[2] || path.join(ROOT, '..', '_gsel_shot'));
@@ -28,7 +28,7 @@ const HTML = '<!doctype html><html><head><meta charset="utf-8"><style>body{margi
   const ok = (c, msg) => { console.log((c ? 'ok   ' : 'FAIL ') + msg); if (!c) fails++; };
   for (const name of ['firefox', 'chromium']) {
     let browser;
-    try { browser = await pw[name].launch(); } catch (e) { ok(false, name + ': could not launch (' + String(e.message).split('\n')[0] + ')'); continue; }
+    try { browser = await pw[name].launch(process.env.GSEL_FIREFOX && name === 'firefox' ? { executablePath: process.env.GSEL_FIREFOX } : {}); } catch (e) { ok(false, name + ': could not launch (' + String(e.message).split('\n')[0] + ')'); continue; }
     const page = await browser.newPage({ viewport: { width: 560, height: 560 } });
     const errs = []; page.on('pageerror', e => errs.push(String(e)));
     await page.setContent(HTML);
@@ -44,7 +44,7 @@ const HTML = '<!doctype html><html><head><meta charset="utf-8"><style>body{margi
     await page.click('#gsel .gsO:has-text("Ferry dock")');
     s = await st();
     ok(!s.open && s.value === 'Ferry dock' && s.chg === 1, name + ': a click on a row picks it (' + s.value + ', change x' + s.chg + ') and shuts the list');
-    await page.click('#to'); await page.click('#gsel .gsO.dis'); s = await st();
+    await page.click('#to'); await page.click('#gsel .gsO.dis', { force: true });   // (force: Playwright refuses an aria-disabled row - the click is the test) s = await st();
     ok(s.open && s.value === 'Ferry dock', name + ': a greyed row is not picked (still ' + s.value + ', the list open)');
     await page.keyboard.press('Escape'); s = await st();
     ok(!s.open, name + ': Escape shuts it');
