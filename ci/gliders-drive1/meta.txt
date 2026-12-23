@@ -7,3 +7,7 @@ ref 0e8dcc854 (origin/claude/gliders-wip); node tools/build.js in the throwaway 
 cmd (from flyDiy/, nice 5): mkdir -p ci/gliders-drive1 && for v in "HOME --nolw" "HOME" "w23" "w23 --nolw"; do n=$(echo $v | tr " -" "__"); timeout 900 node tools/glider_probe.js archae self $v --T=420 --trace --dt=1 > ci/gliders-drive1/self_$n.log 2>&1; echo "self $v rc=$?"; grep -E "^PROP|LIFT|BREAK|END|CRASH|REJECT" ci/gliders-drive1/self_$n.log | head -6 | cut -c1-260; done; echo "gate ENGPAGE: skipped - no such gate id in run_gates.js at this SHA (WORKER-5)"; for g in ENGID ENGINEDIALS JOIN; do timeout 900 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=$g > ci/gliders-drive1/gate_$g.log 2>&1; echo "gate $g rc=$?"; grep -E "PASS|FAIL|unknown" ci/gliders-drive1/gate_$g.log | tail -4 | cut -c1-240; done
 changes from the command as sent (WORKER-5): ENGPAGE skipped (no gate id 'ENGPAGE' in run_gates.js at this SHA; the ENG* ids there: ENGINELESS ENGMESH ENGINE ENGID ENGINEDIALS ENGUNITS ENGTORQUE ENGCONFIG ENGDRAWN); run_gates given --no-build --jobs=2 --verbose and --max-old-space-size=4096 (standing worker flags; --only is its own single-gate flag; its usage was not printed, since --help starts the whole battery)
 nproc 4; node v22.23.5
+
+JOIN rerun alone (WORKER-5, NO VERDICT rule): same worktree and build, from flyDiy/, nice 5: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=JOIN (no outer timeout)
+start 2026-12-23T00:23:46Z
+end 2026-12-23T00:28:03Z

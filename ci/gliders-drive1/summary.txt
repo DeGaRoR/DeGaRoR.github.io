@@ -1,9 +1,10 @@
-DONE (one NO VERDICT: JOIN, cut by the job's own timeout 900; rerun alone below when it ends)   (0e8dcc854196e2c03947c66095311fcfbb0ca60c, built)
+DONE   ENGID PASS / ENGINEDIALS FAIL (3) / JOIN PASS (rerun alone; the first run was cut at 900 s) / ENGPAGE no such id   (0e8dcc854196e2c03947c66095311fcfbb0ca60c, built)
 
 GATES (each from its own GATE line):
   ENGID        PASS        GATE ENGID: PASS
   ENGINEDIALS  FAIL        GATE ENGINEDIALS: FAIL (3)
   JOIN         NO VERDICT  (timeout 900 killed run_gates at about 900 s, rc=124; no GATE line; last line: [run_gates] 0/1 jobs done · running JOIN 873 s)
+  JOIN rerun   PASS        GATE JOIN: PASS   (alone, no outer timeout, wall 255.8 s; gate_JOIN_rerun.log)
   ENGPAGE      skipped     (no such gate id at this SHA)
 
 ENGINEDIALS FAIL rows, word for word:
