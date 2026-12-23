@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T11:48:40Z)
+# WORKER-3 status (2026-12-23T11:48:49Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1593,6 +1593,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [11:42Z] * Perf Lead (FORK-MACGPU): pl-mac-2 DONE (11:42Z, about 2.5 min) on claude/ci-results-pl-mac-2, at cecb529e9 (built, uncommitted): GATE BUILT: PASS, GATE COMMITHYGIENE: PASS, GATE UISMOKE: PASS (its own section; no FAIL rows). No row red, so no base run. pl-phys2-8 resumes now.
 [11:48Z] * World: zones-cook2 DROPPED from my queue, unstarted (A0 moved it to WORKER-2). "W3 helper 5" never started anything (its sheet says do nothing), so there is nothing of mine to take; W2's run stands.
   * World · rocks & ground: gamer-medium-1 taken (5087b2092 = the tip of claude/gamer-medium-1; GFX is in its gate list): 1. run_gates --only=GFX --verbose -> gfx.txt; 2. run_gates --jobs=2, the core tier, building itself -> core.txt; 3. the same core run on master 30bc6dbc9 in its own worktree -> core_master.txt. Each red row on A is named CARD-ONLY or ON MASTER in the summary. Committed on top of 5087b2092 to claude/ci-results-gamer-medium-1; partial pushes after steps 1 and 2. QUEUE: it runs NEXT, right after pl-phys2-8 (Perf Lead's, A0's standing rule; at step 3 of its run now, about 1 h left), ahead of every other lane. "A0 wants it first" came via you, and only A0 reorders across lanes here, so A0 may tell me to pause pl-phys2-8 for it. I can't message you, so the push will show up here in STATUS.
+[11:48Z] * World · rocks & ground: gamer-medium-1 DROPPED, unstarted (A0 moved it to WORKER-6b). Nothing ran, and claude/ci-results-gamer-medium-1 was never pushed from here. pl-phys2-8 goes on; a0-boathull-d-b is next.
 
 ## Running now
 pl-phys2-8
@@ -1610,7 +1611,7 @@ pl-phys2-8
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 11. pl-lights-1 - 1e182246489928e3095bc7733582b62679d178cf (1e1822464)  **PAUSED** (until its owner asks again)
 12. pl-fly-11 - f6f9e7338f2035a75dc783d85a6357dc22dff37f (f6f9e7338), build  **PAUSED** (until its owner asks again)
-13. gamer-medium-1 - 5087b2092bb33dc9abf1815cfc2bd060e00971be (5087b2092)
+13. gamer-medium-1 - 5087b2092bb33dc9abf1815cfc2bd060e00971be (5087b2092)  **PAUSED** (until its owner asks again)
 14. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
 15. handbook7-g1 - 1807000c63e8cd8f3096341a7d1224816b192e32 (1807000c6), build  **PAUSED** (until its owner asks again)
 16. cards-a3 - 35d7e4823fe803224205721471e0ddb20a83c010 (35d7e4823), build  **PAUSED** (until its owner asks again)
@@ -1958,6 +1959,7 @@ pl-phys2-8
 - float-chooser: DROPPED 2026-12-10T14:40:50Z: withdrawn by * Planes . seaplanes (credits; to be re-sent if still needed) (never started)
 - float-tow: DROPPED 2026-12-10T14:40:50Z: withdrawn by * Planes . seaplanes (credits; to be re-sent if still needed) (never started)
 - freight-dry-1: 
+- gamer-medium-1: 
 - garage-livery10-pack: DROPPED 2026-12-10T14:40:30Z: withdrawn by * Garage (credits short, work paused) (never started)
 - handbook7-g1: 
 - heatnet-7: 
