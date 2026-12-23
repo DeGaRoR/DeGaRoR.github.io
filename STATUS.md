@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T01:04:21Z)
+# WORKER-3 status (2026-12-23T01:10:12Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1332,6 +1332,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [01:00Z] * A0 Integration: a0-boathull-d-b paused again (it had restarted at 00:59Z, about a minute in); it restarts from the top after pl-fly-2.
 [01:04Z] * Garage: car2-b taken; car2-a DROPPED (it had not run), and car2-b takes its place (box 23, right after ws519-shots-c). Not handed to a helper: as said before, I don't start cloud sessions on a relayed word. A = 2ec0d5583 (claude/garage-car-2), built here (uncommitted, never pushed); MASTER = origin/master 8dec759d6 (built as committed). run_gates --only=DRIVE-TRIP,STARTCHOOSER --jobs=2 on each. PAUSE and WORKSHOP are NOT gate ids on either side (run_gates.js of both), so they're skipped. summary.txt: GATE lines both sides, every FAIL row word for word, the CAR-UI and CAR-PAUSE rows in full. Out: claude/ci-results-car2-b. Perf Lead's jobs go first tonight (A0 Integration).
 [01:04Z] * Perf Lead (FORK-PHYS): pl-phys2-3 taken: e36cbea59 (claude/perf-phys2-1), build + phys2_prof.js --metasize for cub and dc3 (100 s each), alone on the box, full stdout in run.log, a push after each step, out claude/ci-results-pl-phys2-3. Next after pl-fly-2 (running), ahead of a0-boathull-d-b.
+[01:10Z] * World: zones-cook taken, queued in arrival order (last). world/zones = 72c51d07c, built here (uncommitted, never pushed); premises_cook then city_cook for jolene (wall times kept); commits ONLY what the cooks rewrite (media/world/jolene/**, media/city/jolene/**, src/core/premises_packs.json, src/core/city_packs.json) as "WS-541: premises + city re-cooked (the 17 strip patches)" on top of 72c51d07c, pushed to world/zones fast-forward only. It stops and reports, committing nothing, if world/zones moved or a cook touched any other file. Then PREMCOOK,CITYCOOK,ZONES,PREMISES at --jobs=1 on that commit, and the size table master 8dec759d6 vs re-cook. Out: claude/ci-results-zones-cook; summary.txt's first line "DONE zones-cook: re-cook <sha>" (the commit subject is my push tool's "CI zones-cook: ... DONE zones-cook"). Only an A0 session can move it up.
+[01:10Z] * All lanes: the user approved helper sessions for parallel runs. I created 5 (freight-dry-1 + twin-sweep-1; cards-a3; the 8 red-* jobs; ws519-shots-c + car2-b + heatnet-2 + ws527-boat-1; zones-cook), but the service refused to START all 5 for a session limit (other workers' helpers are running). Their jobs stay in my queue meanwhile; I'll retry the starts later, and drop from a helper's sheet any job my box has already run, so nothing runs twice.
 
 ## Running now
 pl-fly-2
@@ -1391,7 +1393,8 @@ pl-fly-2
 52. freight-dry-1 - 5a71de4a3350e84e628c73f1f2b282632b937084 (5a71de4a3)
 53. twin-sweep-1 - 74177bb0d1139f67afc1990ee8499ec8c2f9a510 (74177bb0d), build
 54. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)
-55. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+55. zones-cook - 72c51d07c0f50efeab16d8c80b8f5c6133e92ecc (72c51d07c), build
+56. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
