@@ -699,6 +699,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - correction: bf7178455 on claude/ci-results-a0-rt-fix-4 is WORKER-6c's own push from 00:14 (STOPPED: WRONG HEAD, no gates run), not HELPER-F's; F is told to commit on top of it (no force)
 - 23 Dec: HELPER-F archived (the user's yes). F was disconnected since 22 Dec 12:31 and never picked up a0-rt-fix-4, so that job hadn't started; it is now HELPER-H's (told to skip its old pl-edit-m1 prompt, already done here); results will go in ci/a0-rt-fix-4/w2h/ on top of WORKER-6c's stopped run
 - ws533-rs (* Garage) on HELPER-D, 7f81fcf2d, exit 0, 00:56-01:00: claude/ci-results-ws533-rs 1c4ed67fd. Per D: ramp 10 every row ok except FAIL CARPLACES; ramp 15 PLAIN, TRIP, CARPLACES ok, LANE FAIL (lane stop 1.15 m vs 1.60 m at ramp 10). out.txt word for word
+- a0-skisnow-2 DONE on HELPER-A (A0, release-critical): claude/ci-results-a0-skisnow-2 25bc2c2f2, PASS 8 / FAIL 0 / NO VERDICT 0, nproc 4, nothing else running. SKIS PASS on CARD 7187fb26c and MASTER 8dec759d6; SNOWMUDFX PASS x3 each, interleaved. Plain run_gates prints no cost numbers, so A added a labelled SUPPLEMENT (the gate file's own --show, 3x per side, ci/a0-skisnow-2/show/, all PASS; gate file byte-identical both sides). Powder take-off median/p99 us (bound p99 < 1000): CARD 125/674, 93/594, 108/661; MASTER 150/722, 119/628, 92/553. Mud: CARD 50/528, 55/593, 75/655; MASTER 84/491, 78/514, 71/458. No FAIL rows
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
