@@ -16,3 +16,5 @@
 ##### END LINE 8 exit 1 2026-12-23T11:59:14Z
 ##### LINE 9/9 2026-12-23T11:59:14Z: echo "##### MASTER side"; M=/tmp/claude-0/s/037449165271/scratchpad/jobs/master-30bc/flyDiy; test "$(git -C $M rev-parse HEAD)" = "30bc6dbc9c454b9a806e1f44de43fb22984d394e" || exit 9; git -C $M rev-parse HEAD > ci/ws553-a9/master_sha.txt; (cd $M && node tools/run_gates.js --no-build --jobs=1 --verbose --only=OPENORDER) > ci/ws553-a9/openorder_master.log 2>&1
 ##### MASTER side
+##### 2026-12-23T12:07:12Z line 8 (OPENORDER branch): CUT at run_gates' default 1800 s (exit code null, no verdict line; --jobs=1 runs it unsharded, all 36 rows in one process) - kept as openorder_branch_cut1800.log; line 9 (master) STOPPED by WORKER-7 at 7 min (it would hit the same cap). Retry once, uncapped (A0's default 3): tools/run_gates_long.js (run_gates.js with the 1800 s default raised to 10800 s, uncommitted), --jobs=1 ALONE; branch here, master on helper WORKER-7c (its own container, alone).
+##### RETRY line 8 uncapped start 2026-12-23T12:07:12Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
