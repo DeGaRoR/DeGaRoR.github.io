@@ -1470,7 +1470,9 @@ const fitNote = () => { const B = window.CAGE_ROW_BAD ? window.CAGE_ROW_BAD() : 
 // (GR: any wing - a low wing's mains root on the wing, any other's on the body: the Catalina's hull)
 // (the ULTRALIGHT MONOWHEEL's retraction, the LS4's: one centreline main with the ultralight wheel (s1Ul) swings up into
 //  the belly; the tail wheel stays down - its own unit is not in the swing)
-const MONO_UL = P => !!(+P.s1On && !(+P.s1X > 0.01) && +P.s1Ul);
+// (WS-558: ...or ANY monowheel that retracts - a full-weight sailplane's (the LS4's, 525 kg) swings up the same way; a fixed
+//  full-weight monowheel draws as before)
+const MONO_UL = P => !!(+P.s1On && !(+P.s1X > 0.01) && (+P.s1Ul || +P.gearRetract));
 // TAIL-RETRACT (2026-11-09, the user: "lift the restriction on tail draggers"): a taildragger retracts its MAINS (the DC-3
 // into its nacelles, partly); its tailwheel (s2Leg 3) stays down and fixed, as the DC-3's, the Spitfire's, the Bf 109's
 const GEAR_TAIL = P => Math.round(+P.s2Leg) === 3;

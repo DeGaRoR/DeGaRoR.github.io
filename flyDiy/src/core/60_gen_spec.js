@@ -6876,7 +6876,9 @@ function clampSpec(spec) {
   // down on a tip (the wingtip skid, wings[0].tipSkid, is the wing's own row). The key only when on (a two-wheel build's
   // spec is the bytes it was); no retraction, no trailing link (both are built per side)
   if (S.gear.mono === true && (S.gear.type === 'taildragger' || S.gear.type === 'tricycle')) {
-    if (S.gear.ul !== true) { delete S.gear.retract; delete S.gear.ul; }   // (the ULTRALIGHT monowheel may retract: GEN_RULES.ulGear.retractKg)
+    // (WS-558: any monowheel may retract - a sailplane's, built light or not: the kit is GEN_RULES.ulGear.retractKg; until
+    //  23 Dec only the ULTRALIGHT one could, and the LS4's card took the 250 kg wheel to get it: certified for 250 / 542 kg)
+    if (S.gear.ul !== true) delete S.gear.ul;
     if (S.gear.suspension === 'lever') S.gear.suspension = 'oleo';     // (L6: the ultralight monowheel, GEN_RULES.ulGear - the key only when on)
   } else { delete S.gear.mono; delete S.gear.ul; }
   // (THE TOW HOOK, GEN_RULES.towHook: a nose or a CG release on a wheeled gear - the key only when one is fitted; a spec

@@ -3600,7 +3600,7 @@ const ARCHETYPES = [
                     // pod (the clash check), nothing through the skin. The portable GPS finds no room for its cradle under
                     // the glass: named, not drawn (still billed)
                     dashBack: 0.70, dashCrown: 0.30, dashDepth: 0.12,
-                    noseDome: 0.3, s1Sink: 0.5, finZ: -0.25, s1Ul: 1, hgHorn: 0, hgFamily: 2, towHook: 2, certCat: 2, brkHold: 4,
+                    noseDome: 0.3, s1Sink: 0.5, finZ: -0.25, s1Ul: 0, hgHorn: 0,   /* (WS-558: a 525 kg sailplane's wheel - not the 250 kg ultralight one: its retraction is any monowheel's now) */ hgFamily: 2, towHook: 2, certCat: 2, brkHold: 4,
                     wgBrake: 1, wgBrakeAt: 0.3, wgBrakeLen: 0.16, wgBrakeH: 0.2,
                     },
             // THE KIT (the user 15 Nov: "let's try to bridge the weight gap ... More avionics, heavier batteries? Paint,
