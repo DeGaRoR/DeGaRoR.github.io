@@ -1,10 +1,10 @@
 RUNNING rds-slope: batch 2 of 2 since 2026-12-23T13:43:25Z
 WS109 FAIL [4 shards: PASS,FAIL,PASS,PASS] | FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
-RADIALDIV (not run yet)
-TAILWHEEL (not run yet)
+RADIALDIV PASS
+TAILWHEEL PASS
 TAXI SKIPPED NOT A GATE: no id 'TAXI' in run_gates.js at a3c909198 (nearest: TAXICLEAR); not run, not substituted
 
-totals: PASS 0 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 / not run yet 2 of 4
+totals: PASS 2 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 of 4
 
 == every FAIL / NO VERDICT row, word for word:
 --- WS109: FAIL
