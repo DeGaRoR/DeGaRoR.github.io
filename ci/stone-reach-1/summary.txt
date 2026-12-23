@@ -1,1 +1,22 @@
-CLAIMED by helper 23 2026-12-23T12:39:11Z; RUNNING
+PARTIAL stone-reach-1 on b18317c1f: step 1 done (stones PASS 3 / FAIL 2 / NO VERDICT 0 of 5 after the STRIPINC rerun); steps 2-3 queued after gamer-medium-1 (WORKER-4's order)
+
+stones.txt GATE lines:
+GATE CONTACT: FAIL
+GATE MATLIB: FAIL (1)
+GATE WALKSKIP - ?mwfix=1: the standing scenery out of the matrix walk, everything else as it was (the page in node)
+GATE WALKSKIP: PASS
+GATE ROCKDARK: PASS
+STRIPINC: no GATE line in stones.txt ((exit code null): the kernel OOM-killed a node at 12:43Z, dmesg below) = NO VERDICT there; rerun alone (--only=STRIPINC --jobs=1 --verbose, stones_rerun_STRIPINC.txt):
+GATE STRIPINC: PASS
+
+FAIL rows (stones.txt), word for word:
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+  FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+  FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  FAIL 3 WS-577: the size classes stand the same stones (geometry, matrix, material, caster) as the old cells  (1820 stones, 49 class cells against 9)
+
+dmesg: [41075.209014] Memory cgroup out of memory: Killed process 24831 (node) total-vm:71849208kB, anon-rss:7154808kB, file-rss:35148kB, shmem-rss:0kB, UID:0 pgtables:41144kB oom_score_adj:0
