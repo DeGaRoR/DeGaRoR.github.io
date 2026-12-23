@@ -1,0 +1,6 @@
+# JOB brutus1-ws554: Planes' WS-554 A+E (cockpit rows posed on the drag tick) merged beside WS-493's cockpit spots on the brutus-1 batch. CARD vs MASTER by row. Run from flyDiy/. Out: claude/ci-results-brutus1-ws554 (commit ci/brutus1-ws554 only; never builds).
+# CARD ref=c188bbbbe9d4af2d05ff6ba86d2f4902970b37d8 (claude/a0-brutus-1, SOURCES: build, do not commit). MASTER ref=9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (BUILT, do not build).
+test "$(git rev-parse HEAD)" = "c188bbbbe9d4af2d05ff6ba86d2f4902970b37d8" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+mkdir -p ci/brutus1-ws554; node tools/build.js > ci/brutus1-ws554/build.log 2>&1
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=INSTANT,INSTANTREL,PRECISE,GARAGEBUGS,COCKPITCTL,CREWLOAD,CREWSEATS,DRAGROWS,UISMOKE > ci/brutus1-ws554/card.log 2>&1
+# then each red on the card once on MASTER (worktree, HEAD check, --no-build) into master.log; summary.txt: GATE lines + the table BY ROW (NEW / same / only on master), each row word for word.
