@@ -1,1 +1,4 @@
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 235 revisions left to test after this (roughly 8 steps)
+[d43397f5ed9155147e215acf048f8d37f29b195d] train L40F: merge origin/claude/ready/afb-0220-b3-2
+running 'bash' '/tmp/reds-bis/step.sh'
