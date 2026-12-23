@@ -1,1 +1,6 @@
-HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (pre-run)
+HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked
+job red-taxiclear-m gate TAXICLEAR
+M side: master, already built, no build run
+cmd: cd flyDiy && node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=TAXICLEAR
+start 2026-12-23T06:59:14Z
+end 2026-12-23T07:15:21Z exit 1
