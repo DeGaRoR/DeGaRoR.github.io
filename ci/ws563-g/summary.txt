@@ -1,5 +1,5 @@
-RUNNING ws563-g
+RUNNING ws563-g: batch 1 of 2 since 2026-12-23T21:56:43Z
 G1 (not run yet)
 G2 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching  exit |HEAD)
-files: ./ (3 files, from /workspace/worker6/ws563-g-files)
+files: ./ (6 files, from /workspace/worker6/ws563-g-files)
