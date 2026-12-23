@@ -232,3 +232,21 @@ done tools/fixtures/test_copies/cessna172r_stol_kit.json nb 495 cert 31329 ms un
 ### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/lazair_user_2026-11-24.json builds/tools__fixtures__test_copies__lazair_user_2026-11-24.json   (04:37:46)
 done tools/fixtures/test_copies/lazair_user_2026-11-24.json nb 384 cert 35255 ms under 33 (t 13 c 30) tailJ 4 excl {"gear":25,"engine":2,"noPhysics":0}
 # exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/minimax_derived_2026-11-24.json builds/tools__fixtures__test_copies__minimax_derived_2026-11-24.json   (04:38:24)
+done tools/fixtures/test_copies/minimax_derived_2026-11-24.json nb 457 cert 28654 ms under 0 (t 0 c 0) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/player/beaver_2026-12-04.json builds/player__beaver_2026-12-04.json   (04:38:53)
+done builds/player/beaver_2026-12-04.json nb 465 cert 27112 ms under 168 (t 102 c 152) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/player/christen_eagle_2026-12-04.json builds/player__christen_eagle_2026-12-04.json   (04:39:20)
+done builds/player/christen_eagle_2026-12-04.json nb 646 cert 44261 ms under 23 (t 12 c 14) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/player/lazair_2026-12-04.json builds/player__lazair_2026-12-04.json   (04:40:04)
+done builds/player/lazair_2026-12-04.json nb 456 cert 36037 ms under 6 (t 0 c 6) tailJ 4 excl {"gear":25,"engine":2,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/player/minimax_2026-12-04.json builds/player__minimax_2026-12-04.json   (04:40:41)
+done builds/player/minimax_2026-12-04.json nb 371 cert 23749 ms under 12 (t 0 c 12) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/player/spitfire_wip_2026-12-04.json builds/player__spitfire_wip_2026-12-04.json   (04:41:05)
+done builds/player/spitfire_wip_2026-12-04.json nb 490 cert 35782 ms under 161 (t 107 c 145) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
