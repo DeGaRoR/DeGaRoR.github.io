@@ -44,3 +44,12 @@ JOB labend-5 (from * Garage · lab). Sha c2725ff60e94b2fd788f7475a0780983c770c79
 
 JOB pilotreds-2-master (from * Pilot · reds). Sha 28eb53644d1633992c9a4fd50a2f758dd4221a6e. BUILD. Out: claude/ci-results-pilotreds-2-master.
   node flyDiy/tools/run_gates.js --only=LINEUP,ALTIPORT,TOUR,TAILWHEEL,MISSIONFEAS,DESTTO,PILOT,PILOTACT,RADIALDIV,UNIFY,FLIGHTQ,ROUTE,APSMOOTH,TOW,TAKEOFF,TAXICLEAR
+
+=== ROUND NEXT (19:03Z): floatcg-race-5, for * Planes · seaplanes (WS-552 round 5). Out: claude/ci-results-floatcg-race-5 (hyphen). Commit ONLY ci/floatcg-race-5/ files; built files are NEVER committed or pushed.
+REF = 041168e91a5be11e0b875edce2ab1e4268deb388 (git fetch origin claude/floatcg-race-3). M = 790154f72e85d7fe1420a704dd7f0cf6c40cad35 (master reds-3c). Each in its own detached worktree (check HEAD); fetch deep enough for a merge-base (COMMITHYGIENE): git fetch --deepen=200 origin master if needed. All 15 gate ids are checked present on both refs.
+1. Per side, from flyDiy/: node tools/build.js (uncommitted), then
+   node tools/run_gates.js --no-build --verbose --jobs=2 --only=UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,TANKTAIL,JOINPARITY,ENERGY,FLOATKIT,BOATLAB,SIMWORKER,INSTANT,CREWLOAD,GPSFACE,GARAGEBUGS,BUILD,COMMITHYGIENE > ci/floatcg-race-5/<REF|M>_gates.log 2>&1
+   REF first; push after it. Then M. On an OOM or "(exit code null)": A0 default 3, re-run the killed gates alone at --jobs=1, once (INSTANT is known to need that beside heavy gates).
+2. On REF: FLYDIY_JOIN_NOCACHE=1 node tools/_joinparity_check.js > ci/floatcg-race-5/jp_ref.log 2>&1. Copy check 1's twin floatplane rows and every check 7 row word for word. (Expected by Planes: all PASS incl. "a SAVE at once"; the only expected FAILs are metal Cessna rows, if master still has them.)
+Caution: the UISMOKE-PHONEFLY section prints its GATE line as "GATE UISMOKE: ..." when it throws: read each gate's verdict inside its own === <ID> === section, not by grepping the last "GATE UISMOKE:" line.
+summary.txt: both SHAs; every GATE line REF vs M side by side; the gates whose verdict differs, by name; every FAIL row on REF that M lacks, word for word; UISMOKE's own last lines on REF; the step 2 rows; and "DONE floatcg-race-5" on the last push. Keep your turn open while it runs (poll in ≤10-min steps); end with a one-line result.
