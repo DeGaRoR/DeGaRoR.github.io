@@ -1,0 +1,8 @@
+# bad: [0b7b349fb53d00e896d24dd33713d5d64e4931c3] train L40M: merge origin/claude/ready/audio-robust-2
+# good: [bae984ff852332b9e33fba1d7d2e326aaaf1812d] train L40M: merge origin/claude/ready/perf-sliders-release-2
+git bisect start '0b7b349fb53d00e896d24dd33713d5d64e4931c3' 'bae984ff852332b9e33fba1d7d2e326aaaf1812d'
+# bad: [04d475f472660bd8e54aa20f95cb44b59fe90377] stall_rig --stream <km>: a real streaming freeze in flight (the user 23 Nov: 'loading and freezes') - after the stall test, a 32 s recording while the aircraft jumps <km> ahead without a pause, 300 m over the ground, still at 50 m/s; writes <pass>_stream.wav, the frame gaps over 100 ms, the underruns, the level/pitch analysis
+git bisect bad 04d475f472660bd8e54aa20f95cb44b59fe90377
+# good: [6a769a0191a73d6f3a65f6987d34d4f9ed8c3772] stall_rig: a fresh profile's ?welcome=1 shows the graphics card before the menu - press it (trusted click), then Sandbox; no menu = the plain click (the 09:56 turn lost to it)
+git bisect good 6a769a0191a73d6f3a65f6987d34d4f9ed8c3772
+# first bad commit: [04d475f472660bd8e54aa20f95cb44b59fe90377] stall_rig --stream <km>: a real streaming freeze in flight (the user 23 Nov: 'loading and freezes') - after the stall test, a 32 s recording while the aircraft jumps <km> ahead without a pause, 300 m over the ground, still at 50 m/s; writes <pass>_stream.wav, the frame gaps over 100 ms, the underruns, the level/pitch analysis

@@ -6,3 +6,8 @@ a8cbe6b81 exit 0 | 2026-11-22 LS4-ARCH-1: one LS4 file; the fixtures re-taken on
 56047b34e exit 0 | 2026-11-23 train L40K (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 0717ef4c1
 692192deb exit 1 | 2026-11-24 train L40M: merge origin/claude/ready/story-9
 9d2b47fb5 exit 0 | 2026-11-24 train L40M: merge origin/claude/ready/perf-lead-2b
+277cf38f5 exit 0 | 2026-11-24 train L40M: merge origin/claude/ready/rain-3
+0b7b349fb exit 1 | 2026-11-24 train L40M: merge origin/claude/ready/audio-robust-2
+bae984ff8 exit 0 | 2026-11-24 train L40M: merge origin/claude/ready/perf-sliders-release-2
+04d475f47 exit 1 | 2026-11-23 stall_rig --stream <km>: a real streaming freeze in flight (the user 23 Nov: 'loading and freezes') - after t
+6a769a019 exit 0 | 2026-11-22 stall_rig: a fresh profile's ?welcome=1 shows the graphics card before the menu - press it (trusted click), t

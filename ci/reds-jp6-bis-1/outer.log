@@ -3,3 +3,8 @@ PROBE: bash /tmp/reds-bis/jpfloat.sh
 BAD end 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 probe exit 1
 GOOD candidate a8cbe6b81 probe exit 0
 == stage 1: first-parent a8cbe6b81..8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+stage 1 first bad: 0b7b349fb53d00e896d24dd33713d5d64e4931c3 2026-11-24 train L40M: merge origin/claude/ready/audio-robust-2
+== stage 2: inside the merge, bae984ff852332b9e33fba1d7d2e326aaaf1812d..0b7b349fb53d00e896d24dd33713d5d64e4931c3
+stage 2 first bad: 04d475f472660bd8e54aa20f95cb44b59fe90377 2026-11-23 stall_rig --stream <km>: a real streaming freeze in flight (the user 23 Nov: 'loading and freezes') - after the stall test, a 32 s recording while the aircraft jumps <k
+done 2026-12-23T01:43:11Z
+END 0

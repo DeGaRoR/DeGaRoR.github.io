@@ -1,0 +1,16 @@
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[6a769a0191a73d6f3a65f6987d34d4f9ed8c3772] stall_rig: a fresh profile's ?welcome=1 shows the graphics card before the menu - press it (trusted click), then Sandbox; no menu = the plain click (the 09:56 turn lost to it)
+running 'bash' '/tmp/reds-bis/step.sh'
+04d475f472660bd8e54aa20f95cb44b59fe90377 is the first bad commit
+commit 04d475f472660bd8e54aa20f95cb44b59fe90377
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Mon Nov 23 06:24:17 2026 +0100
+
+    stall_rig --stream <km>: a real streaming freeze in flight (the user 23 Nov: 'loading and freezes') - after the stall test, a 32 s recording while the aircraft jumps <km> ahead without a pause, 300 m over the ground, still at 50 m/s; writes <pass>_stream.wav, the frame gaps over 100 ms, the underruns, the level/pitch analysis
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ flyDiy/tools/audio/stall_rig.js | 30 +++++++++++++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
+bisect found first bad commit

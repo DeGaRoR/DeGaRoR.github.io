@@ -17,3 +17,20 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 4 revisions left to test after this (roughly 2 steps)
 [277cf38f54e7442054d1868d521ff94377682ce2] train L40M: merge origin/claude/ready/rain-3
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 2 revisions left to test after this (roughly 1 step)
+[0b7b349fb53d00e896d24dd33713d5d64e4931c3] train L40M: merge origin/claude/ready/audio-robust-2
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[bae984ff852332b9e33fba1d7d2e326aaaf1812d] train L40M: merge origin/claude/ready/perf-sliders-release-2
+running 'bash' '/tmp/reds-bis/step.sh'
+0b7b349fb53d00e896d24dd33713d5d64e4931c3 is the first bad commit
+commit 0b7b349fb53d00e896d24dd33713d5d64e4931c3
+Merge: bae984ff8 64efe0820
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Tue Nov 24 06:13:23 2026 +0100
+
+    train L40M: merge origin/claude/ready/audio-robust-2
+
+ flyDiy/tools/audio/stall_rig.js | 75 +++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 69 insertions(+), 6 deletions(-)
+bisect found first bad commit
