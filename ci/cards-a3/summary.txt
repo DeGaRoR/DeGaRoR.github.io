@@ -1,4 +1,4 @@
-PARTIAL cards-a3: through batch 2 of 9
+PARTIAL cards-a3: through batch 3 of 9
 
 GATE lines:
   GATE DERIVED: 1 aeroplanes, the derived reads' own rows
@@ -34,7 +34,13 @@ GATE DERIVED: FAIL
 GATE DERIVED: PASS
 GATE DMGPOD: PASS
 GATE ECON: PASS
+GATE ENGCONFIG: FAIL
 GATE ENGINEDIALS: PASS
+GATE ENGUNITS: PASS
+GATE FINALCLEAR: PASS
+GATE FLOATSCLASSIC: PASS
+GATE FREIGHT: PASS
+GATE INSTANT: FAIL (4 row(s) differ)
 GATE NEWPLANE: PASS
 GATE PLANELISTS - 115 rows: reproduction 15, story 4, original 17, wip 9, next 3, legacy 53, boatlab 9, archive 5
 GATE PLANELISTS: PASS
@@ -60,3 +66,20 @@ Red rows:
 860:GATE DERIVED: FAIL
 1379:DERIVED   FAIL  1626.8 s  [18 shards]
 1388:BATTERY: FAIL — never deliver red.
+1450:  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (16.8 s)
+1464:  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (18.9 s)
+1478:  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (17.0 s)
+1495:  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (18.3 s)
+1530:GATE INSTANT: FAIL (4 row(s) differ)
+1626:  FAIL  quad level: never wings-level on the downwind
+1633:  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+1634:  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+1665:  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+1666:  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+1667:  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+1668:  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+1675:FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+1676:GATE ENGCONFIG: FAIL
+1681:INSTANT   FAIL  1446.9 s
+1685:ENGCONFIG FAIL   350.3 s
+1689:BATTERY: FAIL — never deliver red.
