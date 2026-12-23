@@ -1,8 +1,24 @@
-[run_gates] 0/3 jobs done · running DMGCOMPOSITE 30 s
-[run_gates] 0/3 jobs done · running DMGCOMPOSITE 60 s
-[run_gates] 0/3 jobs done · running DMGCOMPOSITE 90 s
+[run_gates] 1/3 jobs done · running MUDFLY 30 s
+[run_gates] 1/3 jobs done · running MUDFLY 60 s
+[run_gates] 1/3 jobs done · running MUDFLY 90 s
+[run_gates] 1/3 jobs done · running MUDFLY 120 s
+[run_gates] 1/3 jobs done · running MUDFLY 150 s
+[run_gates] 1/3 jobs done · running MUDFLY 180 s
+[run_gates] 1/3 jobs done · running MUDFLY 210 s
+[run_gates] 1/3 jobs done · running MUDFLY 240 s
+[run_gates] 1/3 jobs done · running MUDFLY 270 s
+[run_gates] 1/3 jobs done · running MUDFLY 300 s
+[run_gates] 1/3 jobs done · running MUDFLY 330 s
+[run_gates] 1/3 jobs done · running MUDFLY 360 s
+[run_gates] 1/3 jobs done · running MUDFLY 390 s
+[run_gates] 1/3 jobs done · running MUDFLY 420 s
+[run_gates] 2/3 jobs done · running DMGCOMPOSITE 13 s
+[run_gates] 2/3 jobs done · running DMGCOMPOSITE 43 s
+[run_gates] 2/3 jobs done · running DMGCOMPOSITE 73 s
+[run_gates] 2/3 jobs done · running DMGCOMPOSITE 103 s
+[run_gates] 2/3 jobs done · running DMGCOMPOSITE 134 s
 === DMGCOMPOSITE ===
-DMGCOMPOSITE - composite (composite_jodel_2026-10-07.json), damage on, the certificate stamped (24 s, GEN_CERT_V 7)
+DMGCOMPOSITE - composite (composite_jodel_2026-10-07.json), damage on, the certificate stamped (25 s, GEN_CERT_V 7)
   ok    the build: fuselage glass, wing glass, fin glass, stab glass; members {"glass":466,"tubeFabric":36}; laminate seams {"bond":189,"opening":10,"fitting":78} - 490.1 kg, CG 25.3 % MAC, V_S 18.98 m/s
   ok    every laminate member brittle on the stamp: 451 / 451 break at their yield, 451 crushed at once (ecu 0)
   ok    with the layer off every limit is infinite and the certificate is not stamped
@@ -21,17 +37,8 @@ DMGCOMPOSITE - composite (composite_jodel_2026-10-07.json), damage on, the certi
   REPORT  hard: 0 broken, 0.0 kJ of member work, steel set 0
   REPORT  trunk0: 294 broken, 5.7 kJ of member work, steel set 8, CRASHED (broke up: the fuselage parted (TPB off the core)), back 0.00 m
   REPORT  trunk25: 149 broken, 0.7 kJ of member work, steel set 4, CRASHED (a wing member broke), back 0.00 m
-13/13 checks, 109 s
+13/13 checks, 162 s
 GATE DMGCOMPOSITE: PASS
-[run_gates] 2/3 jobs done · running MUDFLY 11 s
-[run_gates] 2/3 jobs done · running MUDFLY 41 s
-[run_gates] 2/3 jobs done · running MUDFLY 71 s
-[run_gates] 2/3 jobs done · running MUDFLY 101 s
-[run_gates] 2/3 jobs done · running MUDFLY 131 s
-[run_gates] 2/3 jobs done · running MUDFLY 161 s
-[run_gates] 2/3 jobs done · running MUDFLY 191 s
-[run_gates] 2/3 jobs done · running MUDFLY 221 s
-[run_gates] 2/3 jobs done · running MUDFLY 251 s
 === MUDFLY ===
 THE CIRCUITS (the pilot, HOME 1100 m): take-off roll / landing roll (m), x grass, outcome
   aeroplane               grass                 firm mud (11)                     soft mud (12)
@@ -43,7 +50,7 @@ THE CIRCUITS (the pilot, HOME 1100 m): take-off roll / landing roll (m), x grass
   Piper Cub (list:1)            80      94  NOMOVE  NOMOVE  NOMOVE  NOMOVE   < 0.50 (stuck at 0.5)        3.3 cm, 3.3 cm, 5.6 cm
   Cessna 172 (list:50)      NOMOVE  NOMOVE  NOMOVE  NOMOVE  NOMOVE  NOMOVE   < 1.00 (stuck at 1)          7.7 cm, 7.8 cm, 4.9 cm
   PC-6 (drafting, wheels)       54      57      60      68      84      95   gets off at every f          4.6 cm, 4.8 cm, 9.9 cm
-  (266 s)
+  (437 s)
 GATE MUDFLY: PASS
 === WIPLINE ===
 CATALOGUE
@@ -73,10 +80,10 @@ PASS level in roll (0.12 deg)
 GATE WIPLINE: PASS
 
 ──────── summary ────────
-DMGCOMPOSITE PASS   108.9 s
-MUDFLY    PASS   265.6 s
-WIPLINE   PASS     7.5 s
-total            382.0 s
-wall             374.5 s  (jobs 2)
+DMGCOMPOSITE PASS   162.0 s
+MUDFLY    PASS   437.0 s
+WIPLINE   PASS    11.1 s
+total            610.1 s
+wall             599.0 s  (jobs 2)
 
 BATTERY: PASS
