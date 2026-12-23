@@ -17889,9 +17889,15 @@
   // PREDICTED from the rig render_world builds (the hemisphere; the sun and the near map's light, both casting with the shadows
   // row on, the sun alone and plain with it off) - GATE LIGHTONE holds the prediction to the built world. A pad adds a loop
   // pass per lit fragment (the A/B's question) and nothing to a colour: its light is 0, and x + 0 = x.
-  // ?lightone=0 = lever 2 alone (as before)
-  const LIGHT_ONE = LIGHT_LAYOUT && !/[?&]lightone=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
-  const LONE = { live: LIGHT_ONE, max: 8, lists: new Map(), seen: new Map(), pads: new Map(), craftList: null, craftN: 0, target: null, why: 'not yet', walks: 0, walkMs: 0 };
+  // TWO RULES FROM THE FIRST CENSUS (the node page, 23 Dec): (1) ONLY WHEN THE SHED BOOTS FIRST (LAB.gf: the real page's
+  // default, the HP's case). Booted world first, the world's programs are linked before the shed has its lights, and the
+  // union then relinks every one of them (266 -> 344 programs). (2) THE TARGET NEVER SHRINKS: a class that drops (the
+  // shed's points 3 -> 2 at the roll-out) gets a pad instead of a new key (else 17 more programs); it grows only when a scene
+  // gains a light, and only while the pads fit (a passing 'pads over' pins nothing).
+  // ?lightone=0 = lever 2 alone (as before); ?lightone=1 = on whatever the boot order (a gate, a look)
+  const LIGHT_ONE_Q = typeof location !== 'undefined' ? location.search : '';
+  const LIGHT_ONE = LIGHT_LAYOUT && !/[?&]lightone=0(?:&|$)/.test(LIGHT_ONE_Q) && (!!(typeof LAB !== 'undefined' && LAB.gf) || /[?&]lightone=1(?:&|$)/.test(LIGHT_ONE_Q));
+  const LONE = { live: LIGHT_ONE, max: 8, hi: null, lists: new Map(), seen: new Map(), pads: new Map(), craftList: null, craftN: 0, target: null, why: 'not yet', walks: 0, walkMs: 0 };
   const LONE_PAD = ['dS', 'd', 'p', 's', 'h'], LONE_MATCH = ['pS', 'sS', 'sM', 'sSM', 'r', 'lp'];
   const loneZero = () => ({ dS: 0, d: 0, pS: 0, p: 0, sS: 0, sM: 0, sSM: 0, s: 0, h: 0, r: 0, lp: 0 });
   // every light under S but the MOVERS - the aircraft's group (it goes between the scenes), lever 2's stand-in groups and the
@@ -17943,7 +17949,7 @@
   }
   if (typeof window !== 'undefined') window.FLYDIY_LIGHT_ONE = { on: LIGHT_ONE, own: S => lightOneOwn(S), guess: () => lightOneWorldGuess(), scenes: () => ({ garage: hangarScene, world: scene }), camera: () => camera,
     set: on => { LONE.live = LIGHT_ONE && !!on; if (!LONE.live) { loneUnpad(hangarScene); loneUnpad(scene); } return LONE.live; },   // (the per-pixel A/B on one page: the pads off and on, live)
-    state: () => ({ target: LONE.target, why: LONE.why, walks: LONE.walks, walkMs: Math.round(LONE.walkMs * 10) / 10, max: LONE.max }) };   // (GATE LIGHTONE's page part reads it)
+    state: () => ({ on: LONE.live, target: LONE.target, why: LONE.why, walks: LONE.walks, walkMs: Math.round(LONE.walkMs * 10) / 10, max: LONE.max }) };   // (GATE LIGHTONE's page part reads it)
   function lonePadsFor(S, need) {
     let g = LONE.pads.get(S); const sig = LONE_PAD.map(k => need[k]).join(',');
     if (g && g.userData.sig === sig) return g;
@@ -17964,13 +17970,14 @@
     const G = hangarScene;
     if (S !== G && S !== scene) return;
     const own = { g: lightOneOwn(G), w: lightOneWorldGuess() };
-    const T = loneZero(); for (const k in T) T[k] = Math.max(own.g[k], own.w[k]);
+    const T = loneZero(), hi = LONE.hi || loneZero(); for (const k in T) T[k] = Math.max(own.g[k], own.w[k], LONE_PAD.indexOf(k) >= 0 ? hi[k] : 0);
     const bad = LONE_MATCH.filter(k => own.g[k] !== own.w[k]);
     const need = sc => { const o = sc === G ? own.g : own.w, n = {}; let t = 0; for (const k of LONE_PAD) { n[k] = T[k] - o[k]; t += n[k]; } n.total = t; return n; };
     const nG = need(G), nW = need(scene);
     LONE.target = T;
     LONE.why = bad.length ? 'differ: ' + bad.map(k => k + ' ' + own.g[k] + '/' + own.w[k]).join(', ') : Math.max(nG.total, nW.total) > LONE.max ? 'pads over ' + LONE.max + ' (' + nG.total + '/' + nW.total + ')' : null;
     if (LONE.why) { loneUnpad(G); loneUnpad(scene); return; }
+    LONE.hi = T;   // (rule 2: pinned only while the pads fit)
     const n = S === G ? nG : nW;
     if (!n.total) { loneUnpad(S); return; }
     const g = lonePadsFor(S, n);

@@ -19,9 +19,10 @@
 //      has) -> no pads in either scene, and the reason said; more than LONE.max pads (the derelict hall's 6 more lamps)
 //      -> none;
 //   U4 THE WORLD BEFORE ITS RIG: the guess (no hemisphere yet) is the built world's own layout, shadows off and on;
-//   U5 THE OFF SWITCH: ?lightone=0 adds nothing.
+//   U5 THE OFF SWITCH: ?lightone=0 adds nothing; booted world first (not LAB.gf) nothing either, ?lightone=1 forces it;
+//   U6 STICKY: a shed light that goes out (the stove hidden) gets a pad; neither key changes.
 // PART P (a child process: the page itself in node, tools/_page_node.js, ~3-4 min, ~3.6 GB): dev.html at the '0 phone'
-// (laptop) preset, booted, rolled out: at the shed (after the boot) and in flight, three's light fields of the shed's
+// (laptop) preset, booted SHED FIRST as the real page boots (?boot=garagefirst: the node page boots world first), rolled out: at the shed (after the boot) and in flight, three's light fields of the shed's
 // scene and of the world's (a probe material compiled against each with renderer.compile's target scene) are EQUAL, the
 // pads are on, and the world's layout the boot guessed is the one it built.
 // SELFTEST (every run): doctored twins must go red - a pad with light, a pad whose shadow updates, two keys that differ,
@@ -29,7 +30,7 @@
 //
 //   node tools/_lightone_check.js                 the gate (U, then P in a child)
 //   node tools/_lightone_check.js --unit          part U only
-//   node tools/_lightone_check.js --census [--q 'lightone=0&lightkey=0'] [--preset laptop]
+//   node tools/_lightone_check.js --census [--q 'boot=garagefirst&lightone=0&lightkey=0'] [--preset laptop]   (give boot=garagefirst: the real page's order)
 //                                                 a measurement: the page booted and rolled out, its programs counted
 //                                                 (after the boot, after the roll-out) and the LIGHT TWINS (programs whose
 //                                                 keys differ only in the light counts / the shadow-map bit) - not a gate
@@ -65,7 +66,7 @@ function twins(keys) {
 // =============================================== PART U ================================================================
 function sliceBlock() {
   const src = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');
-  const a = src.indexOf('  const LIGHT_ONE = LIGHT_LAYOUT'), b = src.indexOf('  // the shed as the roll-out shot draws it', a);
+  const a = src.indexOf('  const LIGHT_ONE_Q = '), b = src.indexOf('  // the shed as the roll-out shot draws it', a);
   if (a < 0 || b < 0) throw Error('the lever A block is not found in app.js');
   return src.slice(a, b);
 }
@@ -94,7 +95,7 @@ function unitWorld(opt) {
   };
   if (!opt.noRig) rig();
   const GFX = { get: () => ({ shadows: opt.shadows ? 'full' : 'off' }), SHADOWS: { off: { on: false }, full: { on: true } } };
-  const ctx = { THREE, LIGHT_LAYOUT: true, location: { search: opt.search || '' }, window: { GFX }, GFX, SHADOW_NEAR: { make() {} },
+  const ctx = { THREE, LIGHT_LAYOUT: true, LAB: { gf: opt.loadfirst ? false : true }, location: { search: opt.search || '' }, window: { GFX }, GFX, SHADOW_NEAR: { make() {} },
     scene, hangarScene, craft, model, camera, LSI, console, Math, Map, Object };
   vm.createContext(ctx);
   const api = vm.runInContext(sliceBlock() + '\n;({ lightOneSync, lightOneOwn, lightOneWorldGuess, LONE })', ctx);
@@ -141,6 +142,12 @@ function partU() {
     const g2 = new W.THREE.Group(); g2.name = 'craftLightStandIns'; for (let i = 0; i < 2; i++) g2.add(new W.THREE.PointLight(0xffffff, 0, 2, 1.6)); { const s = new W.THREE.SpotLight(0xffffff, 0, 120); g2.add(s, s.target); } W.hangarScene.add(g2); W.LSI.by.set(W.hangarScene, g2);
     W.api.lightOneSync(W.scene); W.api.lightOneSync(W.hangarScene);
     sameKeys(keyIn(W, W.hangarScene), keyIn(W, W.scene), 'U1 the aircraft rolled out (its lights in the world, the shed\'s stand-ins up): still one key');
+    // U6: the target never shrinks - a shed light goes out (the stove hidden), a pad takes its place, no key changes
+    const kWas = lightFields(keyIn(W, W.scene)), pWas = pads(W.hangarScene).length;
+    W.stove.visible = false; W.api.lightOneSync(W.hangarScene); W.api.lightOneSync(W.scene);
+    ok(lightFields(keyIn(W, W.hangarScene)) === kWas && lightFields(keyIn(W, W.scene)) === kWas && pads(W.hangarScene).length === pWas + 1,
+      'U6 STICKY: a shed light goes out (the stove hidden): both keys as they were, one more pad in the shed', kWas + ' / ' + lightFields(keyIn(W, W.hangarScene)) + ', pads ' + pWas + ' -> ' + pads(W.hangarScene).length);
+    W.stove.visible = true;
   }
   // U3: what cannot be padded
   {
@@ -164,6 +171,12 @@ function partU() {
     const W = unitWorld({ search: '?lightone=0' });
     W.api.lightOneSync(W.hangarScene); W.api.lightOneSync(W.scene);
     ok(pads(W.hangarScene).length === 0 && pads(W.scene).length === 0, 'U5 ?lightone=0 adds nothing (lever 2 alone)');
+    const LF = unitWorld({ loadfirst: true });
+    LF.api.lightOneSync(LF.hangarScene); LF.api.lightOneSync(LF.scene);
+    ok(pads(LF.hangarScene).length === 0 && pads(LF.scene).length === 0, 'U5 booted world first (not LAB.gf): no pads (the world\'s programs are linked before the shed\'s lights exist)');
+    const L1 = unitWorld({ loadfirst: true, search: '?lightone=1' });
+    L1.api.lightOneSync(L1.hangarScene); L1.api.lightOneSync(L1.scene);
+    ok(pads(L1.hangarScene).length + pads(L1.scene).length > 0, 'U5 ?lightone=1 turns it on whatever the boot order');
   }
   // the selftest's twins on part U's instruments
   {
@@ -213,7 +226,7 @@ function judgePage(rec, say) {
 
 (async () => {
   if (argv.includes('--child')) {   // part P's child: the record on stdout's last line
-    const r = await pageRun(arg('q', ''), arg('preset', 'laptop'));
+    const r = await pageRun(arg('q', 'boot=garagefirst'), arg('preset', 'laptop'));
     process.stdout.write('\nLIGHTONE_PAGE ' + JSON.stringify(r) + '\n'); process.exit(0);
   }
   if (argv.includes('--census')) {
@@ -224,7 +237,7 @@ function judgePage(rec, say) {
   console.log('GATE LIGHTONE');
   partU();
   if (!argv.includes('--unit')) {
-    console.log('  -- part P: the page at the laptop preset (a child process)');
+    console.log('  -- part P: the page at the laptop preset, booted shed first as the real page (a child process)');
     const c = spawnSync(process.execPath, ['--max-old-space-size=6144', __filename, '--child'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28, env: process.env });
     const line = String(c.stdout || '').split('\n').reverse().find(l => l.indexOf('LIGHTONE_PAGE ') === 0);
     if (!ok(!!line, 'P the page child ran and reported', line ? undefined : 'exit ' + c.status + ' ' + String(c.stderr || '').slice(-600))) { /* nothing to judge */ }
