@@ -32,6 +32,9 @@ const alphaFor = V => { let a0 = 0.01, a1 = 0.09, f0 = probeAt(V, a0).Fy - W, f1
 console.log('PLANE ' + plane + ' mass ' + f(sim.totalM, 1) + ' kg, S ' + f(Sw) + ' m^2, span ' + f(b) + ' m, AR ' + f(AR, 1) + ', Vs ' + f(g.Vs) + ' m/s, stall AoA ' + f(C.genStallAngle(def) * 57.3, 1) + ' deg');
 const rows = Object.entries(D).filter(([k, v]) => typeof v === 'number' && v > 0).map(([k, v]) => k + ' ' + f(v, 4)).join(', ');
 console.log('AXIAL ROWS (CdA m^2): ' + rows);
+// (the landing flap's verdict, genTrim's G2034 / G970 / G2810 - why a card lands flapless: the approach trim against its budget, the
+//  flare's elevator at 1.10 Vs of the landing setting against 0.35, the notch landPartial found)
+console.log('LANDING FLAP ' + JSON.stringify({ flaps: def.params.flaps, deAppr: g.deAppr, deFlare: g.deFlare, flareFlapless: g.flareFlapless, landsFlapless: g.landsFlapless, landsPartialFlap: g.landsPartialFlap, flapLdgFull: g.flapLdgFull, apprTrimFail: g.apprTrimFail, VsFlap: g.VsFlap, VsFlapAP: g.VsFlapAP, VAppr: def.params.ap && def.params.ap.VAppr }, (k, v) => typeof v === 'number' ? +v.toFixed(4) : v));
 const sh = C.genShakedown(def, { corners: false }); sim.ctl.flap = FLAP;   // (the shakedown may leave the flap where it measured)
 console.log('FLAP ' + f(FLAP, 2) + (FLAP > 0 ? ' (the card\'s landing setting ' + f(def.params.flaps && def.params.flaps.ldg, 2) + ')' : ' (clean)'));
 console.log('SHAKEDOWN ' + JSON.stringify(Object.fromEntries(Object.entries(sh).filter(([k, v]) => typeof v === 'number' && /LD|sink|Vbest|Vmin|Vs|Vy|Vx/i.test(k)).map(([k, v]) => [k, +v.toFixed(2)]))));
