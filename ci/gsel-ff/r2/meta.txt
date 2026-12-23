@@ -1,0 +1,19 @@
+job: gsel-ff RUN 2 (Garage's gsel-ff re-run)
+ref: 10f9b7c41e059ebf666bbbc3baa186d6ed05aa93, the tip of claude/garage-car-4 as WORKER-4 sent it (not the first run's ee0b6faaa): Garage had fixed the script since - bcfd4dfe6 "the greyed row clicked with force (Playwright refuses an aria-disabled element); GSEL_FIREFOX names a firefox", 0e75f21d0, and 15f79db40 in gsel.js
+  note: at fetch (UTC 2026-12-23T04:01:41Z) the branch's tip had moved on to 4491e7d3558205f146b5265b805783d7c60b6d8c (B.2, a car card); this run used 10f9b7c41 as sent
+git rev-parse HEAD (detached worktree): 10f9b7c41e059ebf666bbbc3baa186d6ed05aa93
+Firefox install, the installed Playwright's own CLI (Playwright 1.63.0 at /opt/node-tools/node_modules/playwright; nothing else reinstalled), UTC 2026-12-23T04:01:20Z -> 2026-12-23T04:01:24Z:
+  node /opt/node-tools/node_modules/playwright/cli.js install firefox
+  its output (progress bars trimmed to the last):
+    Downloading Firefox 155.0 (playwright firefox v1543)[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1543/firefox-ubuntu-24.04.zip[22m
+    Firefox 155.0 (playwright firefox v1543) downloaded to /opt/pw-browsers/firefox-1543
+    install exit 0
+    |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 109.5 MiB
+  Firefox version: 155.0 (playwright firefox v1543), at /opt/pw-browsers/firefox-1543
+command, from the repo root (first try, no retry needed):
+  mkdir -p ci/gsel-ff/r2 && node flyDiy/tools/gsel_shot.js ci/gsel-ff/r2 > ci/gsel-ff/r2/out.txt 2>&1 ; echo "exit $?" >> ci/gsel-ff/r2/meta.txt
+  (run under a 900 s timeout of mine; it finished well inside it)
+UTC 2026-12-23T04:01:41Z -> 2026-12-23T04:01:44Z
+ran beside twinbush-fast-1 line 3 (ARCHETYPES)
+the script's own exit line follows:
+exit 0

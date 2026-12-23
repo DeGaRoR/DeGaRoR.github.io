@@ -1,0 +1,17 @@
+ok   firefox: a click opens the game's list - headers ["Airfields","Town & shops","Harbour & water","Utilities","Landmarks"], 12 rows, 1 greyed, its panel rgb(32, 29, 26)
+ok   firefox: a click on a row picks it (Ferry dock, change x1) and shuts the list
+ok   firefox: a greyed row is not picked (still Ferry dock, the list open)
+ok   firefox: Escape shuts it
+ok   firefox: Enter opens, Down x2 marks Lighthouse, Enter picks it (Lighthouse)
+ok   firefox: a letter jumps (j -> Jolene AFB 13/31)
+ok   firefox: a data-native select keeps the browser's list
+ok   firefox: no page error
+ok   chromium: a click opens the game's list - headers ["Airfields","Town & shops","Harbour & water","Utilities","Landmarks"], 12 rows, 1 greyed, its panel rgb(32, 29, 26)
+ok   chromium: a click on a row picks it (Ferry dock, change x1) and shuts the list
+ok   chromium: a greyed row is not picked (still Ferry dock, the list open)
+ok   chromium: Escape shuts it
+ok   chromium: Enter opens, Down x2 marks Lighthouse, Enter picks it (Lighthouse)
+ok   chromium: a letter jumps (j -> Jolene AFB 13/31)
+ok   chromium: a data-native select keeps the browser's list
+ok   chromium: no page error
+GSEL SHOT: PASS (stills in /tmp/claude-0/s/252488231960/scratchpad/wtgs2/ci/gsel-ff/r2)
