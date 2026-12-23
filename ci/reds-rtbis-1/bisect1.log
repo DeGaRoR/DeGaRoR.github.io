@@ -5,3 +5,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 60 revisions left to test after this (roughly 6 steps)
 [c7c3811ea03214d3d9a29d04fe7ee37f6068067e] AB-SWEEP: the rows go in the menu's way (GFX.set then FLYDIY_SETTLE; 8 quiet polls), the settings screen's seconds in and out logged and read
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 29 revisions left to test after this (roughly 5 steps)
+[4997be724f102c677e0f8655a7fa4907543a1422] hotfix 168 (built)
+running 'bash' '/tmp/reds-bis/step.sh'
