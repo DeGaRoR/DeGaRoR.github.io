@@ -1,0 +1,19 @@
+DONE pl-fly-20: GATE FLYPOSE: PASS.
+Built files: never committed or pushed. The tree was built here uncommitted (node tools/build.js, then: build exit 0). cmd (from flyDiy/): timeout 900 node tools/_flypose_check.js --stills ci_out/flypose
+start 2026-12-23T12:38:14Z HEAD b547334b2023cfe2fff39c672c60b50541a480df nproc 4 node v22.24.0 loadavg 1.01 0.46 0.18; end 2026-12-23T12:39:51Z; exit 0. The jobs ran one after the other with nothing beside them. Node only: no Chrome or headless process appeared (I watched every 20 s).
+
+== GATE line ==
+GATE FLYPOSE: PASS
+
+== FAIL rows, word for word ==
+(none)
+
+== every PASS/FAIL row ==
+PASS 1 two captures 1.3 s apart with the clip mid-play are byte-identical, and the crew layer's every world matrix too (cbff6e4330739f4b99b1 / cbff6e4330739f4b99b1; crew 480a3d1a85e107c812e4 / 480a3d1a85e107c812e4)
+PASS 2 the off switch: the same two captures DIFFER - the clip moves the capture, the row has teeth (5adbae049fe32c3cc1bb / 2ac038eeade964465881; crew 762ca77d7693ff0168d9 / 74a132b865a0b23ed094)
+PASS 3 THE LIVE PILOT IS UNCHANGED: the people record the flight poses it from is the same on and off, at both moments (be208fc80695d60a0ba2 / be208fc80695d60a0ba2 / be208fc80695d60a0ba2 / be208fc80695d60a0ba2); its 7 skinned meshes are live, never baked
+PASS 4 baked passengers are aboard (11 baked skinned meshes, bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42) and the capture put 4 crew on their dressed pose
+
+== stills copied (2) ==
+flypose_pax_after_rest.png
+flypose_pax_before_clip0.8s.png
