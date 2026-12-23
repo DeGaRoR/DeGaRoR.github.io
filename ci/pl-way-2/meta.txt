@@ -1,0 +1,14 @@
+origin/master 30bc6dbc9 (fetched at job start)
+job: pl-way-2
+ref: 555fc1e0311e58b9890a032a6918b2ab7da096af
+sha: 555fc1e0311e58b9890a032a6918b2ab7da096af
+start: 2026-12-23T06:49:24Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/plpway2.sh
+HEAD 555fc1e0311e58b9890a032a6918b2ab7da096af (want 555fc1e0311e58b9890a032a6918b2ab7da096af), checked
+base HEAD 7187fb26cceecf366ec325eaeb5ec5a49afb3424 (want 7187fb26cceecf366ec325eaeb5ec5a49afb3424)
+base build exit 0: build b35399d85536
+out: claude/ci-results-pl-way-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

@@ -1,0 +1,94 @@
+{
+ "VAppr": 31.5,
+ "Vs": 24.8,
+ "VsLanding": 24.8,
+ "activity": {
+  "landing": {
+   "da": 0,
+   "de": 0,
+   "dr": 0,
+   "s": 0
+  },
+  "takeoff": {
+   "da": 7.5,
+   "de": 3,
+   "dr": 6,
+   "s": 40
+  }
+ },
+ "appr": null,
+ "arrivals": [],
+ "bounces": 0,
+ "circuit": null,
+ "climb": {
+  "hTurn": null,
+  "vsMean": null
+ },
+ "day": "2026-06-21 10:00:00 AKDT",
+ "dep": {
+  "Vx": 29.8,
+  "len": 2325,
+  "runNeed": 205,
+  "surface": 5,
+  "technique": "normal"
+ },
+ "final": null,
+ "flare": null,
+ "floats": false,
+ "from": "HOME",
+ "goArounds": 0,
+ "key": "bugReports/cessnaFloatsWOrks.json",
+ "landing": null,
+ "legs": [],
+ "mass": 941,
+ "name": "cessnaFloatsWOrks",
+ "outcome": "rejected-takeoff",
+ "path": true,
+ "phase": "STOPPED",
+ "phases": [
+  "ROLL@0",
+  "ABORT@40",
+  "STOPPED@40"
+ ],
+ "pitchMax": -1.8,
+ "profile": "expert",
+ "rollout": null,
+ "seed": null,
+ "sheet": {
+  "LDGrun": 295.27,
+  "LDbest": 9.44,
+  "TORun": 205,
+  "Vbg": 32.4,
+  "Vcruise": 53.2,
+  "Vms": 24.62,
+  "Vref": 31.5,
+  "Vrot": 24.5,
+  "Vs": 24.23,
+  "Vs0": 24.23,
+  "Vx": 29.75,
+  "Vy": 34.2,
+  "climbMax": 6.58,
+  "mass": 941.44,
+  "sinkMin": 3.01
+ },
+ "slope": 0,
+ "slopeRoll": null,
+ "stab": null,
+ "style": "normal",
+ "surface": null,
+ "t": 40,
+ "tail": "file",
+ "takeoff": null,
+ "taxiIn": null,
+ "tecs": true,
+ "to": "HOME",
+ "track": {
+  "n": 0,
+  "xtRms": null
+ },
+ "verdicts": [
+  "0s wrong-surface: Jolene AFB 13/31 is concrete (floats land on water only) - landing at Greywater Dock instead",
+  "40s rejected-takeoff: stuck on the hump at V=0.1 (0.00 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats)"
+ ],
+ "weather": null
+}

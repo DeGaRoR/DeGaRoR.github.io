@@ -1,0 +1,232 @@
+{
+ "VAppr": 37.8,
+ "Vs": 32.7,
+ "VsLanding": 29,
+ "activity": {
+  "base": {
+   "da": 6.2,
+   "de": 4.6,
+   "dr": 3.1,
+   "s": 39
+  },
+  "climb": {
+   "da": 4,
+   "de": 6,
+   "dr": 0,
+   "s": 22
+  },
+  "downwind": {
+   "da": 2.4,
+   "de": 1.8,
+   "dr": 1.2,
+   "s": 100
+  },
+  "final": {
+   "da": 2.4,
+   "de": 6.1,
+   "dr": 2.4,
+   "s": 49
+  },
+  "landing": {
+   "da": 0,
+   "de": 11.5,
+   "dr": 5.7,
+   "s": 52
+  },
+  "legs": {
+   "da": 6.7,
+   "de": 8.4,
+   "dr": 8.4,
+   "s": 36
+  },
+  "takeoff": {
+   "da": 18.7,
+   "de": 40.8,
+   "dr": 39.1,
+   "s": 35
+  }
+ },
+ "appr": {
+  "Vbase": 37.8,
+  "Vref": 37.8,
+  "aimIn": 514,
+  "flap": 1,
+  "gs": 0.08,
+  "gsWhy": "type",
+  "gust": 0,
+  "len": 2325,
+  "obst": {
+   "d": 175,
+   "h": 9.6
+  },
+  "reqGs": 0.055,
+  "runNeed": 418,
+  "surface": 5,
+  "technique": "normal"
+ },
+ "arrivals": [
+  {
+   "Vbase": 48.8,
+   "baseLost": 115.4,
+   "dw": true,
+   "dwV": 48.6,
+   "dwVoverVref": 1.29,
+   "end": "FLARE",
+   "finalLen": null,
+   "finalT": 49.3,
+   "flapT": 15.6,
+   "lineP50": 2,
+   "lineP95": 7,
+   "lowP50": 2,
+   "lowP95": 7,
+   "rollOut": null,
+   "signedP50": -2
+  }
+ ],
+ "bounces": 0,
+ "circuit": {
+  "declared": null,
+  "hC": 305,
+  "hand": "left",
+  "join": "straight"
+ },
+ "climb": {
+  "hTurn": 183,
+  "vsMean": 7.34
+ },
+ "day": "2026-06-21 10:00:00 AKDT",
+ "dep": {
+  "Vx": 39.2,
+  "len": 2325,
+  "runNeed": 358,
+  "surface": 5,
+  "technique": "normal"
+ },
+ "final": {
+  "aboveRms": 3,
+  "captureT": 236.4,
+  "thrMax": 0.33,
+  "thrMin": 0.04,
+  "vErrMean": -0.14,
+  "vRms": 0.77
+ },
+ "flare": {
+  "dur": 8.7,
+  "entryAgl": 15.4,
+  "entryVs": -3.01,
+  "t0": 280.6666666666667
+ },
+ "floats": false,
+ "from": "HOME",
+ "goArounds": 0,
+ "key": "builds/candidates/dc3_2026-10.json",
+ "landing": {
+  "V": 32.9,
+  "VoverVs": 1.13,
+  "drift": -0.9,
+  "off": -0.8,
+  "pastAim": 139,
+  "run": 755,
+  "sink": 0.75,
+  "three": false
+ },
+ "legs": [
+  {
+   "name": "CROSSWIND",
+   "overshoot": 137,
+   "rollRev": 0.3,
+   "settleT": 16.4
+  },
+  {
+   "name": "DOWNWIND",
+   "overshoot": 20,
+   "rollRev": 0.3,
+   "settleT": 15.5
+  },
+  {
+   "name": "BASE",
+   "overshoot": 5,
+   "rollRev": 0.8,
+   "settleT": 16.1
+  }
+ ],
+ "mass": 9836,
+ "name": "DC-3 (full size)",
+ "outcome": "completed",
+ "path": true,
+ "phase": "STOPPED",
+ "phases": [
+  "ROLL@0",
+  "LIFTOFF@24.8",
+  "CLIMB@35.3",
+  "CROSSWIND@56.9",
+  "DOWNWIND@92.7",
+  "BASE@192.6",
+  "FINAL@231.4",
+  "FLARE@280.7",
+  "ROLLOUT@289.4",
+  "STOPPED@332.9"
+ ],
+ "pitchMax": 13.9,
+ "profile": "expert",
+ "rollout": {
+  "maxDr": 0.37,
+  "maxE": 3,
+  "xtEnd": -0.5,
+  "zeroX": 0
+ },
+ "seed": null,
+ "sheet": {
+  "LDGrun": 417.69,
+  "LDbest": 13.17,
+  "TORun": 358,
+  "Vbg": 45.3,
+  "Vcruise": 71.9,
+  "Vms": 34.43,
+  "Vref": 37.76,
+  "Vrot": 32.4,
+  "Vs": 32.18,
+  "Vs0": 29.05,
+  "Vx": 39.24,
+  "Vy": 45.1,
+  "climbMax": 8.66,
+  "mass": 9856.32,
+  "sinkMin": 3.02
+ },
+ "slope": 0,
+ "slopeRoll": null,
+ "stab": {
+  "committed": null,
+  "finals": 1,
+  "ga": 0,
+  "gateH": 91,
+  "worst": {
+   "dev": 0.44,
+   "sink": 1.08,
+   "vHi": 0.05,
+   "vLo": 0.59,
+   "xt": 0.43
+  }
+ },
+ "style": "normal",
+ "surface": null,
+ "t": 332.9,
+ "tail": "file",
+ "takeoff": {
+  "Vlo": 32.4,
+  "lifts": 3,
+  "qMax": 5.2,
+  "run": 347
+ },
+ "taxiIn": null,
+ "tecs": true,
+ "to": "HOME",
+ "track": {
+  "n": 6190,
+  "xtRms": 23.4
+ },
+ "verdicts": [
+  "24.6s committed-takeoff: past the point of stopping at V=32.0 with 453 m left — Vr in 6 m, continuing"
+ ],
+ "weather": null
+}

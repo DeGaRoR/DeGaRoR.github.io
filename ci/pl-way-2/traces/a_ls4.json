@@ -1,0 +1,93 @@
+{
+ "VAppr": 32,
+ "Vs": 24.7,
+ "VsLanding": 24.7,
+ "activity": {
+  "landing": {
+   "da": 0,
+   "de": 0,
+   "dr": 0,
+   "s": 0
+  },
+  "takeoff": {
+   "da": 31.3,
+   "de": 25.3,
+   "dr": 64.1,
+   "s": 40
+  }
+ },
+ "appr": null,
+ "arrivals": [],
+ "bounces": 0,
+ "circuit": null,
+ "climb": {
+  "hTurn": null,
+  "vsMean": null
+ },
+ "day": "2026-06-21 10:00:00 AKDT",
+ "dep": {
+  "Vx": 29.7,
+  "len": 2325,
+  "runNeed": 374,
+  "surface": 5,
+  "technique": "normal"
+ },
+ "final": null,
+ "flare": null,
+ "floats": false,
+ "from": "HOME",
+ "goArounds": 0,
+ "key": "ls4",
+ "landing": null,
+ "legs": [],
+ "mass": 585,
+ "name": "LS4-alike",
+ "outcome": "rejected-takeoff",
+ "path": true,
+ "phase": "STOPPED",
+ "phases": [
+  "ROLL@0",
+  "ABORT@21.7",
+  "STOPPED@40.3"
+ ],
+ "pitchMax": -99,
+ "profile": "expert",
+ "rollout": null,
+ "seed": null,
+ "sheet": {
+  "LDGrun": 303.79,
+  "LDbest": 19.69,
+  "TORun": 374,
+  "Vbg": 28.45,
+  "Vcruise": 52.3,
+  "Vms": 21.62,
+  "Vref": 31.97,
+  "Vrot": 24.5,
+  "Vs": 24.59,
+  "Vs0": 24.59,
+  "Vx": 29.67,
+  "Vy": 34.1,
+  "climbMax": 4.46,
+  "mass": 584.7,
+  "sinkMin": 1.27
+ },
+ "slope": 0,
+ "slopeRoll": null,
+ "stab": null,
+ "style": "normal",
+ "surface": null,
+ "t": 40.3,
+ "tail": "rule",
+ "takeoff": null,
+ "taxiIn": null,
+ "tecs": true,
+ "to": "HOME",
+ "track": {
+  "n": 0,
+  "xtRms": null
+ },
+ "verdicts": [
+  "21.7s rejected-takeoff: will not reach Vr: 0.10 m/s^2 needs 365 m more, 666 m left"
+ ],
+ "weather": null
+}

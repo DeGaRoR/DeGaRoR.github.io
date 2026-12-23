@@ -1,0 +1,16 @@
+##### pilot_trace a cub: node tools/pilot_trace.js cub --world jolene --quiet (06:49:40)
+##### exit 0
+##### pilot_trace a ls4: node tools/pilot_trace.js ls4 --world jolene --quiet (06:50:45)
+##### exit 0
+##### pilot_trace a dc3: node tools/pilot_trace.js builds/candidates/dc3_2026-10.json --world jolene --quiet (06:51:19)
+##### exit 0
+##### pilot_trace a cfloats: node tools/pilot_trace.js bugReports/cessnaFloatsWOrks.json --world jolene --quiet (06:53:17)
+##### exit 0
+##### pilot_trace b cub: node tools/pilot_trace.js cub --world jolene --quiet (06:54:23)
+##### exit 0
+##### pilot_trace b ls4: node tools/pilot_trace.js ls4 --world jolene --quiet (06:55:13)
+##### exit 0
+##### pilot_trace b dc3: node tools/pilot_trace.js builds/candidates/dc3_2026-10.json --world jolene --quiet (06:55:50)
+##### exit 0
+##### pilot_trace b cfloats: node tools/pilot_trace.js bugReports/cessnaFloatsWOrks.json --world jolene --quiet (06:57:30)
+##### exit 0
