@@ -1,0 +1,14 @@
+BUILD PASS
+SAVE PASS
+COMMITHYGIENE PASS
+PLANELISTS PASS
+SPECFIX PENDING (not run yet)
+JOINPARITY PENDING (not run yet)
+GARAGEFIRST PENDING (not run yet)
+UISMOKE PENDING (not run yet)
+PLAYER PENDING (not run yet)
+BETA PENDING (not run yet)
+SAILPLANE PENDING (not run yet)
+SKIS PENDING (not run yet)
+SKISFLY PENDING (not run yet)
+STOL PENDING (not run yet)

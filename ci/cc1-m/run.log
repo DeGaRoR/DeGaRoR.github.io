@@ -1,0 +1,28 @@
+##### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=BUILD,SAVE,COMMITHYGIENE,PLANELISTS
+=== PLANELISTS ===
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+=== BUILD ===
+  ok     the clock, the date and the run all ride the save envelope
+
+GATE BUILD: PASS
+=== COMMITHYGIENE ===
+note: 0 commit(s) since origin/master (merge-base 28eb53644)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== SAVE ===
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1179 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+
+──────── summary ────────
+PLANELISTS PASS     7.4 s
+BUILD     PASS     1.6 s
+COMMITHYGIENE PASS     0.8 s
+SAVE      PASS     1.2 s
+total             11.0 s
+wall               8.6 s  (jobs 2)
+
+BATTERY: PASS
+batch exit: 0 19:44:58
