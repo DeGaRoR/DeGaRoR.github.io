@@ -2801,8 +2801,10 @@ function genSystemsResolve(S, opts) {
   const battery = !!(S && S.energy && S.energy.kind === 'battery');
   const rowOf = k => (battery && k === 'fuel') ? GEN_INSTR.fuel.charge : GEN_INSTR[k];
   const custom = Array.isArray(sy.items);
-  const src = (custom ? sy.items
-            : (T.items || GEN_SYSTEMS.basic.items)).map(k => (battery && k === 'fuelSight') ? 'fuel' : k);
+  // WS-553 (the user, 23 Dec: the magnetic compass "sticks out too much" - off by default): a fit laid out with the v2
+  // rules (layoutV 2) takes its tier's list without the compass; a list of the player's own keeps whatever it names
+  const tierItems = (T.items || GEN_SYSTEMS.basic.items).filter(k => !(sy.layoutV === 2 && k === 'compass'));
+  const src = (custom ? sy.items : tierItems).map(k => (battery && k === 'fuelSight') ? 'fuel' : k);
   const seen = new Set(), items = [], dropped = [];
   // a bus: a battery, or a self-exciting generator with none (it lives only above its cut-in - the cockpit's bus says
   // so in flight; the dials, the radios and the harness are fitted and billed as on any bus)
@@ -6350,6 +6352,7 @@ function clampSpec(spec) {
       sy.items = sy.items.filter(k => GEN_INSTR[k] && !seen.has(k) && seen.add(k));
     } else sy.items = null;
     if (sy.mount !== 'pod') delete sy.mount;          // (the instrument pod, GEN_INSTR_POD - the key only when on)
+    if (sy.layoutV !== 2) delete sy.layoutV;          // (WS-553: the v2 layout rules - the key only at 2; absent = v1)
     if (sy.fit === 'custom' && !sy.items) sy.items = GEN_SYSTEMS.basic.items.slice();
     if (!sy.elec || typeof sy.elec !== 'object') sy.elec = {};
     for (const k of ['battery', 'alternator', 'starter', 'vac'])
