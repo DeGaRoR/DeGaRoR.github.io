@@ -46,3 +46,4 @@ WITHHELD (17; each gate file and the local scripts it requires / spawns read, br
 2026-12-23T10:02:30Z line12 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PLAN,LINEUP,SLOPE,SPAWNSEAT,SIMWORKER-START,ONEWAYLAND -> line12.log
 2026-12-23T10:09:33Z line12 end rc=1
 2026-12-23T10:09:36Z line13 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,LEAVES,MONOWHEEL,HUB,NACELLE,LIGHTWING -> line13.log
+2026-12-23T10:23:02Z line13 end rc=1

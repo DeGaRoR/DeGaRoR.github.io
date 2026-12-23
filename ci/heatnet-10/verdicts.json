@@ -798,32 +798,52 @@
  {
   "id": "LEAVES",
   "line": 13,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE LEAVES: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "MONOWHEEL",
   "line": 13,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE MONOWHEEL: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HUB",
   "line": 13,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HUB: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "NACELLE",
   "line": 13,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE NACELLE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "LIGHTWING",
   "line": 13,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE LIGHTWING: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "RODROW",
