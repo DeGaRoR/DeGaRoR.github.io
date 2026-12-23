@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T00:45:30Z (UTC)
+- updated: 2026-12-23T00:53:23Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: nine64-c reruns (* Pilot) HERE: RADIALDIV alone --jobs=1, then TOUR --jobs=4; helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, ninefl-5 on 7f
-- last progress: 00:45Z nine64-c reruns: TOUR --jobs=4 (run_gates_lon · 0/4 jobs done · running TOUR/1 30 s, TOUR/0 30 s, TOUR/2 30 s, TOUR/3 30 s
+- last progress: 00:53Z nine64-c reruns: TOUR --jobs=4 (run_gates_lon · 0/4 jobs done · running TOUR/1 510 s, TOUR/0 510 s, TOUR/2 510 s, TOUR/3 510 s
 - queue: empty
 
 ## With helpers / alongside
