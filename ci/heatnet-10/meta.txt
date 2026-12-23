@@ -27,3 +27,5 @@ WITHHELD (17; each gate file and the local scripts it requires / spawns read, br
 2026-12-23T08:05:22Z line2 end rc=0
 2026-12-23T08:05:24Z line3 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLWARM,COOKWAIT,FLIGHTEVIDENCE,WINDRASTER,SCENEDETAIL,GROUNDQUERY -> line3.log
 2026-12-23T08:05:47Z line3 end rc=0
+2026-12-23T08:05:49Z line4 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PLOTQUERY,PATCHBOUNDS,PACECADENCE,EVENWAIT,STEADY20,SCENERYLIGHTS -> line4.log
+2026-12-23T08:06:12Z line4 end rc=0

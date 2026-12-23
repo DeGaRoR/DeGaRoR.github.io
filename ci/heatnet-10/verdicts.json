@@ -182,32 +182,62 @@
  {
   "id": "PLOTQUERY",
   "line": 4,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PLOTQUERY: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PATCHBOUNDS",
   "line": 4,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PATCHBOUNDS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PACECADENCE",
   "line": 4,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PACECADENCE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "EVENWAIT",
   "line": 4,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE EVENWAIT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "STEADY20",
   "line": 4,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STEADY20: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SCENERYLIGHTS",
   "line": 4,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SCENERYLIGHTS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "AA",
