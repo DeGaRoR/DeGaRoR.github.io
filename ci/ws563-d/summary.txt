@@ -5,3 +5,33 @@ G1 exit 1: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --
    GATE CREWLOAD: FAIL (2)
    GATE COOL: PASS
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^GATE )
+
+== every GATE line (G1.log), word for word:
+GATE WATERTANK: FAIL (1)
+GATE CREWLOAD - a failed character retries on a clock, not on every build
+GATE CREWLOAD: FAIL (2)
+GATE COOL: PASS
+
+== every FAIL row word for word, by gate block:
+--- WATERTANK:
+      FAIL E a fuel list seeded alone: the water unknown (the join leaves the spec's)
+--- CREWLOAD:
+      FAIL A: it is retried on the clock (0, +2, +6 s from the first fetch)  (builds at [3782] ms, fetches at [2175,6390,10393] ms)
+      FAIL SELF-TEST the mutant without the guard rebuilds on every build (the old loop) and turns A red  (mutant builds 4 in 9 s)
+
+== COOL's 'THE LOAD DOOR' section in full:
+THE LOAD DOOR (WS-563: a card baked after another engine's card measures its own cowl)
+  ok     list:12 DC-3-alike baked after the C172-alike: its NACA cowl's face 0.47201 m2 = baked again 0.47201 = its open annulus 0.472 (aperture 0.4007, its own 14 lobes and lid 0.17, not the R-1830 preset's)
+  ok     the old door (no load, the C172-alike then the DC-3-alike as slider drags) still gives another cowl: face 0.02348 m2 against its own 0.47201 - the row above tells them apart
+  ok     the load door after the old one: the DC-3-alike reads 0.47201 again (nothing is left behind)
+
+== WATERTANK's section E in full:
+E. THE GARAGE
+  FAIL E a fuel list seeded alone: the water unknown (the join leaves the spec's)
+  ok   E seeded with the spec: 3 vessels (the water tank among them), the energy's own 2
+  ok   E toWater: [["nose",5,1]]
+  ok   E drawn: the shell, the water, the outlet and its valve (edVessel_2_shell edVessel_2_hard edVessel_2_seal edVessel_2_mark edFuel_2 edVessel_2_outlet edVessel_2_valve)
+  ok   E the outlet's run judged: {"ok":true,"len":"0.090","why":null}
+  ok   E the shell blue polyethylene (#2f6fd0)
+
+== skipped: none (node gates only)
