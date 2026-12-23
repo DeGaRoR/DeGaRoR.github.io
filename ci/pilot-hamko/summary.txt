@@ -1,0 +1,78 @@
+PILOTHAMKO: 4 runs done on 4fe74f27d9bc3944815eac81fbca4b2c8c9cf2be (HEAD checked); each run exit 1 = PILOT MATRIX: FAIL (1 bad: cub:HOME:x4).
+The 4-part cell cub:HOME:calm:hamfist parsed (no --set quick fallback needed). Built once with node tools/build.js, uncommitted.
+Observation (no verdict drawn): run D's rows are identical to run A's, number for number. B (IDLEK0) moves hamfist to ok (sink 0.87) and x2 to ok. C (NOPROPFIT) moves hamfist to sink 1.78 and x4 swing to 19.4.
+
+A exit 1 knob=none
+B exit 1 knob=FLYDIY_PROBE_IDLEK0=1
+C exit 1 knob=FLYDIY_PROBE_NOPROPFIT=1
+D exit 1 knob=FLYDIY_PROBE_OSWALD_OLD=1
+
+===== RUN A (A exit 1 knob=none) — A.log word for word:
+PILOT MATRIX: 4 cells, 2 at a time (quick) on core_1798034858804.js
+  ~  cub:HOME:calm:hamfist       completed 350.6 s · sink 2.04 · 1.14 Vs · aim -5 · swing 8.2
+  ok cub:HOME:calm               completed 349 s · sink 0.79 · 1.1 Vs · aim 25 · swing 3.5
+  ~  cub:HOME:x2                 completed 341.5 s · sink 0.81 · 1.14 Vs · aim 30 · swing 6.5
+  X  cub:HOME:x4                 completed 353.5 s · sink 0.99 · 1.15 Vs · aim 33 · swing 27.4
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+ ~cub:HOME:calm:hamfist         completed          0        5 m    7.7/min          —      1.2 m   0.52 m/s  ~2.04 m/s       1.14       -5 m      2.1 m   ~8.2 deg          0 350.6   Δ sink 0.82->2.04, swing 2.6->8.2
+  cub:HOME:calm                 completed          0        6 m    0.9/min    legs 10      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    3.5 deg          0   349
+ ~cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.2 m   0.45 m/s   0.81 m/s       1.14       30 m      0.2 m   ~6.5 deg          0 341.5
+ Xcub:HOME:x4                   completed          0        3 m    0.9/min  ~final 22      1.2 m   0.46 m/s   0.99 m/s       1.15       33 m      0.1 m  *27.4 deg          0 353.5   Δ sink 0.64->0.99, swing 15->27.4
+
+4 cells: 1 good, 2 warn, 1 bad
+wall 146 s
+PILOT MATRIX: FAIL (1 bad)
+
+===== RUN B (B exit 1 knob=FLYDIY_PROBE_IDLEK0=1) — B.log word for word:
+PILOT MATRIX: 4 cells, 2 at a time (quick) on core_1798035020005.js
+  ok cub:HOME:calm:hamfist       completed 355.9 s · sink 0.87 · 1.14 Vs · aim 16 · swing 4.7
+  ok cub:HOME:calm               completed 352.9 s · sink 0.77 · 1.11 Vs · aim 23 · swing 3.5
+  ok cub:HOME:x2                 completed 345.4 s · sink 0.74 · 1.15 Vs · aim 29 · swing 6
+  X  cub:HOME:x4                 completed 359 s · sink 1.01 · 1.15 Vs · aim 31 · swing 16.1
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+  cub:HOME:calm:hamfist         completed          0        9 m    7.7/min          —      1.1 m   0.47 m/s   0.87 m/s       1.14       16 m      2.3 m    4.7 deg          1 355.9
+  cub:HOME:calm                 completed          0        8 m    0.9/min    legs 10      0.7 m   0.31 m/s   0.77 m/s       1.11       23 m        0 m    3.5 deg          0 352.9
+  cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.1 m   0.42 m/s   0.74 m/s       1.15       29 m      0.2 m      6 deg          0 345.4
+ Xcub:HOME:x4                   completed          0        3 m    0.9/min  *final 25        1 m   0.43 m/s   1.01 m/s       1.15       31 m      0.2 m  *16.1 deg          0   359   Δ sink 0.64->1.01
+
+4 cells: 3 good, 0 warn, 1 bad
+wall 141 s
+PILOT MATRIX: FAIL (1 bad)
+
+===== RUN C (C exit 1 knob=FLYDIY_PROBE_NOPROPFIT=1) — C.log word for word:
+PILOT MATRIX: 4 cells, 2 at a time (quick) on core_1798035163270.js
+  ~  cub:HOME:calm:hamfist       completed 350.5 s · sink 1.78 · 1.14 Vs · aim -1 · swing 6.8
+  ok cub:HOME:calm               completed 348.8 s · sink 0.79 · 1.1 Vs · aim 25 · swing 3.5
+  ~  cub:HOME:x2                 completed 341.3 s · sink 0.81 · 1.14 Vs · aim 30 · swing 6.5
+  X  cub:HOME:x4                 completed 353.7 s · sink 0.99 · 1.15 Vs · aim 36 · swing 19.4
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+ ~cub:HOME:calm:hamfist         completed          0        5 m    7.6/min          —      1.2 m   0.53 m/s  ~1.78 m/s       1.14       -1 m      1.9 m   ~6.8 deg          0 350.5   Δ sink 0.82->1.78, swing 2.6->6.8
+  cub:HOME:calm                 completed          0        6 m    0.9/min final 10.1      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    3.5 deg          0 348.8
+ ~cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.2 m   0.45 m/s   0.81 m/s       1.14       30 m      0.2 m   ~6.5 deg          0 341.3
+ Xcub:HOME:x4                   completed          0        3 m    0.9/min~final 21.2      1.2 m   0.45 m/s   0.99 m/s       1.15       36 m      0.2 m  *19.4 deg          0 353.7   Δ sink 0.64->0.99, swing 15->19.4
+
+4 cells: 1 good, 2 warn, 1 bad
+wall 133 s
+PILOT MATRIX: FAIL (1 bad)
+
+===== RUN D (D exit 1 knob=FLYDIY_PROBE_OSWALD_OLD=1) — D.log word for word:
+PILOT MATRIX: 4 cells, 2 at a time (quick) on core_1798035298833.js
+  ok cub:HOME:calm               completed 349 s · sink 0.79 · 1.1 Vs · aim 25 · swing 3.5
+  ~  cub:HOME:calm:hamfist       completed 350.6 s · sink 2.04 · 1.14 Vs · aim -5 · swing 8.2
+  ~  cub:HOME:x2                 completed 341.5 s · sink 0.81 · 1.14 Vs · aim 30 · swing 6.5
+  X  cub:HOME:x4                 completed 353.5 s · sink 0.99 · 1.15 Vs · aim 33 · swing 27.4
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+ ~cub:HOME:calm:hamfist         completed          0        5 m    7.7/min          —      1.2 m   0.52 m/s  ~2.04 m/s       1.14       -5 m      2.1 m   ~8.2 deg          0 350.6   Δ sink 0.82->2.04, swing 2.6->8.2
+  cub:HOME:calm                 completed          0        6 m    0.9/min    legs 10      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    3.5 deg          0   349
+ ~cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.2 m   0.45 m/s   0.81 m/s       1.14       30 m      0.2 m   ~6.5 deg          0 341.5
+ Xcub:HOME:x4                   completed          0        3 m    0.9/min  ~final 22      1.2 m   0.46 m/s   0.99 m/s       1.15       33 m      0.1 m  *27.4 deg          0 353.5   Δ sink 0.64->0.99, swing 15->27.4
+
+4 cells: 1 good, 2 warn, 1 bad
+wall 152 s
+PILOT MATRIX: FAIL (1 bad)
+
+PILOTHAMKO DONE
