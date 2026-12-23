@@ -1,0 +1,3 @@
+31 members with A differing 227 larger on F 0 smaller on F 227 | F/B ratio min 0.299 (32(WF)-36(WR)) max 0.997 (113(FIN)-123(VR)) | by end-tag kind: {'WF-WR': 28, 'VF-VX': 20, 'VR-VX': 20, 'HF-HR': 14, 'HB-HF': 14, 'HB-HR': 14, 'VF-VR': 10, 'WF': 9}
+21 members with A differing 305 larger on F 0 smaller on F 305 | F/B ratio min 0.940 (39(WF)-42(WR)) max 0.998 (5(S1BR)-8(S2BL)) | by end-tag kind: {'WF-WR': 22, 'HF-HR': 20, 'HB-HF': 20, 'HB-HR': 20, 'WB': 16, 'VF-VX': 14, 'VR-VX': 14, 'WF': 7}
+104 members with A differing 285 larger on F 0 smaller on F 285 | F/B ratio min 0.808 (39(WF)-42(WR)) max 0.996 (5(S1BR)-8(S2BL)) | by end-tag kind: {'WF-WR': 22, 'WB': 16, 'HF-HR': 14, 'HB-HF': 14, 'HB-HR': 14, 'VF-VX': 14, 'VR-VX': 14, 'WF': 7}

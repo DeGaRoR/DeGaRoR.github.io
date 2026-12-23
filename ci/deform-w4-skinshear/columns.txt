@@ -1,0 +1,35 @@
+ 1 key
+ 2 name
+ 3 validated set
+ 4 limit g (B | F)
+ 5 destroy verdict (B | F)
+ 6 first break (B | F)
+ 7 cert ms (B | F)
+ 8 destroy ms (B | F)
+ 9 BEFORE (B) cases with conv >= 1e-3
+10 AFTER (F) cert.unconv
+11 solve rounds max / past 60 (F)
+12 envelopes moved > 10 %
+13 destroy g move
+14 limit g same
+15 wing material (genSurfKey; skinShear on F)
+16 composite (glass / carbon / dtube)
+17 empty kg (B | F | F-B)
+18 real empty kg (real_refs.js)
+19 wing row kg (B | F)
+20 wing caps kg (B | F)
+21 wing webs+chordwise kg (B | F)
+22 wing skin kg (B | F)
+23 wing root kg (B | F)
+24 wing ribs kg (B | F)
+25 wing other kg (B | F)
+26 wing kg/m2 (B | F)
+27 bracing row kg (B | F)
+28 members with A differing
+29 members with billed kg differing
+30 def sha256 same
+31 own-cap first wing member, g (B | F)
+32 4-s settled CG height m (B | F)
+33 Vs m/s (B | F)
+34 Vref m/s = VAppr (B | F)
+35 TO roll m = TORun (B | F)
