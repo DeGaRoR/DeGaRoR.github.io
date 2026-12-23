@@ -1,0 +1,10 @@
+job reds-rt-noroad
+ref a7ab1a200df822da4cba2cb1513171e047babe46 -> a7ab1a200df822da4cba2cb1513171e047babe46
+start 2026-12-23T04:25:23Z
+nproc 4
+build 0
+cwd /workspace/wt-job-reds-rt-noroad
+cmd:
+echo "LINE 1/1 start $(date -u +%T): A0 REDS var.sh as sent, VAR=noroad (the script checks out a97a80985 itself, pavement.js + render_world.js back to 7dae9881e, builds, ROUNDTRIP then FRAMECOST --jobs=1, puts the tree back); copied out first into the scratchpad (not /tmp)"; cp ci/reds-rt/var.sh /tmp/claude-0/s/347597138356/scratchpad/q/var_rt.sh && OUT=ci/reds-rt-noroad VAR=noroad bash /tmp/claude-0/s/347597138356/scratchpad/q/var_rt.sh; e=$?; tail -4 ci/reds-rt-noroad/run.txt | cut -c1-160; echo "LINE 1 exit $e"
+HEADCHECK git rev-parse HEAD = a7ab1a200df822da4cba2cb1513171e047babe46 = the job's ref a7ab1a200df822da4cba2cb1513171e047babe46
+end 2026-12-23T04:50:03Z

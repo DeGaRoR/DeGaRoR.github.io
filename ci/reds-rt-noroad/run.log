@@ -1,0 +1,10 @@
+HEADCHECK git rev-parse HEAD = a7ab1a200df822da4cba2cb1513171e047babe46 = the job's ref a7ab1a200df822da4cba2cb1513171e047babe46
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T04:25:24Z)
+=== CMD 2026-12-23T04:25:24Z: echo "LINE 1/1 start $(date -u +%T): A0 REDS var.sh as sent, VAR=noroad (the script checks out a97a80985 itself, pavement.js + render_world.js back to 7dae9881e, builds, ROUNDTRIP then FRAMECOST --jobs=1, puts the tree back); copied out first into the scratchpad (not /tmp)"; cp ci/reds-rt/var.sh /tmp/claude-0/s/347597138356/scratchpad/q/var_rt.sh && OUT=ci/reds-rt-noroad VAR=noroad bash /tmp/claude-0/s/347597138356/scratchpad/q/var_rt.sh; e=$?; tail -4 ci/reds-rt-noroad/run.txt | cut -c1-160; echo "LINE 1 exit $e"
+LINE 1/1 start 04:25:24: A0 REDS var.sh as sent, VAR=noroad (the script checks out a97a80985 itself, pavement.js + render_world.js back to 7dae9881e, builds, ROUNDTRIP then FRAMECOST --jobs=1, puts the tree back); copied out first into the scratchpad (not /tmp)
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (15)
+END 0
+LINE 1 exit 0
+=== CMD exit=0 2026-12-23T04:50:03Z

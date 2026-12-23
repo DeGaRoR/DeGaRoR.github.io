@@ -1,0 +1,37 @@
+DONE reds-rt-noroad: build exit 0 build 06870111412a ROUNDTRIP exit 1|FRAMECOST exit 1 GATE ROUNDTRIP GATE ROUNDTRIP: FAIL (1)|GATE FRAMECOST GATE FRAMECOST: FAIL (15) END 0
+
+reds-rt-noroad (A0 REDS, on A0's order): ref a7ab1a200 (HEAD checked), ci/reds-rt/var.sh copied out and run as sent with OUT=ci/reds-rt-noroad VAR=noroad; it checks out a97a80985, takes pavement.js + render_world.js back to 7dae9881e (uncommitted), builds (never committed), runs ROUNDTRIP and FRAMECOST with --jobs=1, and puts the tree back. Its own run.txt is whole in the folder; the logs whole: roundtrip.log, framecost.log, build.log.
+HEADCHECK git rev-parse HEAD = a7ab1a200df822da4cba2cb1513171e047babe46 = the job's ref a7ab1a200df822da4cba2cb1513171e047babe46
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T04:25:24Z)
+LINE 1/1 start 04:25:24: A0 REDS var.sh as sent, VAR=noroad (the script checks out a97a80985 itself, pavement.js + render_world.js back to 7dae9881e, builds, ROUNDTRIP then FRAMECOST --jobs=1, puts the tree back); copied out first into the scratchpad (not /tmp)
+LINE 1 exit 0
+
+# run.txt, whole:
+  HEAD a97a80985d2789ecd49b5af6e7c3c7a39b8c32f3 VAR noroad
+  M  flyDiy/src/viewer/pavement.js
+  M  flyDiy/src/viewer/render_world.js
+  ?? ci/
+  build exit 0 build 06870111412a
+  ROUNDTRIP exit 1
+  FRAMECOST exit 1
+  GATE ROUNDTRIP
+    FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+  GATE ROUNDTRIP: FAIL (1)
+  GATE FRAMECOST
+    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2039740
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63431
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180116
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 71200
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  GATE FRAMECOST: FAIL (15)
+  END 0
