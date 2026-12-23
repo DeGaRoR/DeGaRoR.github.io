@@ -111,9 +111,16 @@ function judge(name, v1, v2, G) {
   const pfd0 = (L.screens || []).find(q => q.k === 'gps' && !q.coaming && !q.side);
   const asked0 = (o.screens || []).find(S => S.k === 'gps');
   const glassPfd = !!(pfd0 && asked0 && asked0.kind && asked0.kind !== 'panel' && asked0.kind !== 'portable' && (asked0.line || 'pilot') === 'pilot');
+  // a NAVIGATOR on the pilot's line (the 25 Oct ruling) takes the pilot's own place: the flight group then stands RIGHT
+  // BESIDE it - its dial nearest the pilot no further from the navigator's edge than 3 cm (the 172's plate has no room
+  // for the T outboard of a GPS 175: it lands against the unit's inboard edge, 13 cm from the pilot's line)
+  const navOnLine = !!(pfd0 && asked0 && (asked0.kind === 'panel' || asked0.kind === 'portable') && Math.abs(pfd0.cx - info.xP) <= 0.0026);
   if (fb) { /* v1's */ } else if (info.twoSeat) {
     if (glassPfd) bad(sP * pfd0.cx > 0, 'the PFD on the pilot\'s side (x ' + pfd0.cx.toFixed(3) + ')');
-    else if (tD.length) bad(sP * mean(tD.map(d => d.cx)) > 0, 'the flight group on the pilot\'s side (mean x ' + mean(tD.map(d => d.cx)).toFixed(3) + ', pilot at ' + info.xP.toFixed(3) + ')');
+    else if (navOnLine && tD.length) {
+      const gapT = Math.min(...tD.map(d => Math.abs(d.cx - info.xP) - (+d.r || 0.04))) - pfd0.w / 2;
+      bad(gapT <= 0.03, 'the flight group right beside the navigator on the pilot\'s line (its nearest dial ' + gapT.toFixed(3) + ' m from the unit\'s edge)');
+    } else if (tD.length) bad(sP * mean(tD.map(d => d.cx)) > 0, 'the flight group on the pilot\'s side (mean x ' + mean(tD.map(d => d.cx)).toFixed(3) + ', pilot at ' + info.xP.toFixed(3) + ')');
     if (eD.length) bad(sP * mean(eD.map(d => d.cx)) < 0.02, 'the engine group on the passenger\'s side (mean x ' + mean(eD.map(d => d.cx)).toFixed(3) + ')');
     const pfd = (L.screens || []).find(q => q.k === 'gps'), mfd = (L.screens || []).find(q => q.k === 'gps2');
     if (pfd && mfd) bad(Math.abs(pfd.cx - info.xP) <= Math.abs(mfd.cx - info.xP) + 1e-9, 'the PFD nearer the pilot\'s line than the MFD');
