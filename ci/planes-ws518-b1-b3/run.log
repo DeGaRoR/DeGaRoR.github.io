@@ -354,3 +354,14 @@ SHARD 2/3: 4 of 13 heavy jobs
 [run_gates] 29/77 jobs done · running ALTIPORT/2 376 s, DESIGNSIM 85 s
 [run_gates] 30/77 jobs done · running ALTIPORT/2 406 s, LOAD 10 s
 [run_gates] 30/77 jobs done · running ALTIPORT/2 436 s, LOAD 40 s
+[run_gates] 30/77 jobs done · running ALTIPORT/2 466 s, LOAD 70 s
+[run_gates] 30/77 jobs done · running ALTIPORT/2 496 s, LOAD 100 s
+[run_gates] 30/77 jobs done · running ALTIPORT/2 526 s, LOAD 130 s
+[run_gates] 30/77 jobs done · running ALTIPORT/2 556 s, LOAD 161 s
+[run_gates] 31/77 jobs done · running LOAD 191 s, ROLLSND 13 s
+[run_gates] 31/77 jobs done · running LOAD 221 s, ROLLSND 43 s
+[run_gates] 32/77 jobs done · running LOAD 251 s, PROPCLEAR 2 s
+[run_gates] 32/77 jobs done · running LOAD 281 s, PROPCLEAR 32 s
+[run_gates] 32/77 jobs done · running LOAD 311 s, PROPCLEAR 62 s
+[run_gates] 32/77 jobs done · running LOAD 341 s, PROPCLEAR 92 s
+[run_gates] 32/77 jobs done · running LOAD 371 s, PROPCLEAR 122 s
