@@ -1,0 +1,25 @@
+RUNNING stone-master-1 on master dfbb58b97: stones_master.txt: PASS 4 / FAIL 1 / NO VERDICT 0 (of 5 gates so far)
+
+== stones_master.txt: verdict per gate (from each gate's own GATE lines; a missing GATE line = NO VERDICT) ==
+STRIPINC               PASS
+CONTACT                FAIL
+MATLIB                 PASS
+WALKSKIP               PASS
+ROCKDARK               PASS
+
+== stones_master.txt: every GATE line, word for word ==
+GATE STRIPINC: PASS
+GATE CONTACT: FAIL
+GATE MATLIB: PASS
+GATE WALKSKIP: PASS
+GATE ROCKDARK: PASS
+
+== stones_master.txt: FAIL / DIFFER rows, word for word, per gate ==
+-- CONTACT
+   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+   FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+   FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+   FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+   FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+   FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
