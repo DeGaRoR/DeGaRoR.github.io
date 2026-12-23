@@ -3,3 +3,7 @@ ref 17539a3d30a0533bf32236ae47e46afc4ffe00e5 (claude/garage-ws563-probe (not to 
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-23T22:06:33Z
 NOTE: No gates, branch side only. The two commands as sent, output files in /workspace/worker6/ws563-h-files, each exit code echoed into the G logs.
+S1-fetch: 2026-12-23T22:06:39Z -> 2026-12-23T22:06:53Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 17539a3d30a0533bf32236ae47e46afc4ffe00e5 && (git worktree remove --force /workspace/wt-ws563-h 2>/dev/null; git worktree add -q --detach /workspace/wt-ws563-h 17539a3d30a0533bf32236ae47e46afc4ffe00e5)
+S2-head: 2026-12-23T22:06:53Z -> 2026-12-23T22:06:53Z exit 0: test "$(git rev-parse HEAD)" = "17539a3d30a0533bf32236ae47e46afc4ffe00e5" && echo "HEAD 17539a3d30a0533bf32236ae47e46afc4ffe00e5, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 17539a3d30a0533bf32236ae47e46afc4ffe00e5, checked
+S3-build: 2026-12-23T22:06:53Z -> 2026-12-23T22:06:56Z exit 0: node flyDiy/tools/build.js
