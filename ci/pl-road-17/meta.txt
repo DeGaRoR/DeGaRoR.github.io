@@ -1,0 +1,6 @@
+ref: pl-road-17
+sha: 4567a07454885295b3e06130c046f17c268578ab
+cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --only=ROUNDTRIP,ROADLOD,PAVEMENT,FRAMECOST,COMMITHYGIENE --jobs=1
+start: 2026-12-23T20:32:36Z
+end: 2026-12-23T20:53:38Z
+node: v22.24.0
