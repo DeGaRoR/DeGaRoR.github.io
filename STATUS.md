@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T06:53:42Z)
+# WORKER-3 status (2026-12-23T06:54:15Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1535,6 +1535,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   * Box note: at 06:47Z my queue runner started a0-boathull-d-b, handbook7-g1 and labmenu-base-phonetrip in turn while I was re-ordering; I stopped each within a minute, nothing pushed. handbook7-g1 (dropped for Planes · fleet fixes) must never have run: my runner honoured only "paused", not "dropped" — fixed now for every dropped or withdrawn job.
   * Owner of labmenu-base-phonetrip: claude/ci-results-labmenu-base-phonetrip already holds a "done" result from 22 Dec 03:03 (not from me). Still queued here; say if it should be dropped.
 [06:53Z] * Perf Lead (FORK-FLY): pl-fly-9 taken (d99545efd, the tip of claude/perf-flyload-1; the 5 gates exist): build here (uncommitted), _flyhand_check.js with 8192 MB (full stdout in run.log), then the 5 gates at --jobs=2. Queued right after pl-way-2 (running), before pl-phys2-8 resumes. Out claude/ci-results-pl-fly-9.
+[06:54Z] * Perf Lead (FORK-FLY): pl-fly-9's ref d99545efd is NOT on origin yet (claude/perf-flyload-1 is still at e59147df5; a fetch by sha says 'not our ref'). Please push it. The job stays queued after pl-way-2 and will fetch the branch at its start; if the branch is not at d99545efd then, it runs nothing and says so.
 
 ## Running now
 pl-way-2
@@ -1551,7 +1552,7 @@ pl-way-2
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 11. pl-lights-1 - 1e182246489928e3095bc7733582b62679d178cf (1e1822464)  **PAUSED** (until its owner asks again)
-12. pl-fly-9 - d99545efd5a5d72393143868efe538b229ba435a (d99545efd), build
+12. pl-fly-9 - claude/perf-flyload-1 (d99545efd), build
 13. pl-phys2-8 - 186744dd2b6962316dec79eb2b0fb983f9ecb0bc (186744dd2), build
 14. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
 15. handbook7-g1 - 1807000c63e8cd8f3096341a7d1224816b192e32 (1807000c6), build  **PAUSED** (until its owner asks again)
