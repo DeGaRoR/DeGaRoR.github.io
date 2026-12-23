@@ -2,8 +2,8 @@ RUNNING (2 of 33 commits measured)
 (A) = master 790154f72 and 048b94e8e (WS-134); (B) = every SOURCE commit of git log --first-parent --reverse 74c3a1fa3..eeae3944d (57 commits, the 26 "(built)" ones skipped = 31), all of them, not every second. Each: a fresh detached worktree, HEAD checked, probe v2 written in from e35b528f6 (never committed), node tools/build.js (not committed), node tools/_scratch_archcg.js, node tools/_arch_check.js --only=archaeopteryx; 3 at a time side by side. Logs whole under steps/<sha9>/.
 columns: sha | subject (60) | GATE ARCHETYPES + reason of "the circuit completes" (PASS if ok; +rejected-takeoff-event if that event is in the log under another outcome) | DEF mass, xCG | GEN xLEmac | LEVER wheel-CG | ENVELOPE first corner cgPct / npPct / staticMargin | SHAKEDOWN hp + engineName
 
-790154f72 (A) master                                                   | FAIL (1) rejected-takeoff | mass 193.21 xCG 0.841 | xLEmac 0.176 | lever 0.323 | ENVELOPE ? | SHAKEDOWN none
-048b94e8e (A) hotfix 169, WS-134                                       | FAIL (1) rejected-takeoff | mass 193.21 xCG 0.841 | xLEmac 0.176 | lever 0.323 | ENVELOPE ? | SHAKEDOWN none
+790154f72 (A) master                                                   | FAIL (1) rejected-takeoff | mass 193.21 xCG 0.841 | xLEmac 0.176 | lever 0.323 | cgPct 0.729 npPct 0.572 SM -0.156 | hp 16.1 e-PPG 12 kW direct drive
+048b94e8e (A) hotfix 169, WS-134                                       | FAIL (1) rejected-takeoff | mass 193.21 xCG 0.841 | xLEmac 0.176 | lever 0.323 | cgPct 0.729 npPct 0.572 SM -0.156 | hp 16.1 e-PPG 12 kW direct drive
 
 == (A): the full probe + archaeopteryx lines
 -- 790154f72e85d7fe1420a704dd7f0cf6c40cad35 (A) master:
