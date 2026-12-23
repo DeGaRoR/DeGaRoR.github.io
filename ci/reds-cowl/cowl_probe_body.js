@@ -21,6 +21,20 @@ try {
   out.cowlDeck = (sc[1] - yD) / out.cabH;
   var S = window.GARAGE_SPEC && window.GARAGE_SPEC.get ? window.GARAGE_SPEC.get() : null;
   out.specCowlDeck = S && S.fuselage ? S.fuselage.cowlDeck : null;
+
+  try {
+    var sh = window.CAGE_COWL_SHELLS; out.shells = sh ? sh.length : null;
+    if (sh && sh.length && typeof THREE !== "undefined") {
+      var s0 = sh[0], chain = [], o = s0;
+      while (o) { chain.push({ name: o.name || "", type: o.type, p: o.position && o.position.toArray().map(function(v){return +v.toFixed(5)}), q: o.quaternion && o.quaternion.toArray().map(function(v){return +v.toFixed(5)}), s: o.scale && o.scale.toArray().map(function(v){return +v.toFixed(5)}) }); o = o.parent; }
+      out.chain = chain;
+      var q = new THREE.Vector3(), mn = [1e9,1e9,1e9], mx = [-1e9,-1e9,-1e9], n = 0;
+      for (var i = 0; i < sh.length; i++) { var r = sh[i]; while (r.parent) r = r.parent; r.updateMatrixWorld(true);
+        sh[i].traverse(function (m) { if (!m.isMesh || !m.geometry || !m.geometry.attributes.position) return; var pos = m.geometry.attributes.position;
+          for (var k = 0; k < pos.count; k++) { q.fromBufferAttribute(pos, k).applyMatrix4(m.matrixWorld); n++; for (var a = 0; a < 3; a++) { var v = q.getComponent(a); if (v < mn[a]) mn[a] = v; if (v > mx[a]) mx[a] = v; } } }); }
+      out.shellWorldBox = { n: n, min: mn.map(function(v){return +v.toFixed(4)}), max: mx.map(function(v){return +v.toFixed(4)}) };
+    }
+  } catch (e) { out.shellErr = String(e && e.message || e); }
   out.ring = []; for (var k = 0; k <= 8; k++) { var z = AF.z0 + (AF.z1 - AF.z0) * k / 8, a = AF.surf(z, Math.PI), b = AF.surf(z, 0); out.ring.push([+z.toFixed(4), a && +a[1].toFixed(5), b && +b[1].toFixed(5), +AF.halfWAt(z).toFixed(5)]); }
 } catch (e) { out.err = String(e && e.stack || e).slice(0, 400); }
 return out;
