@@ -1,0 +1,39 @@
+ .../world/jolene/premises/r_12_m24.7abde910.bin    | Bin 0 -> 260446 bytes
+ .../world/jolene/premises/r_12_m24.e432a50c.bin    | Bin 244464 -> 0 bytes
+ .../world/jolene/premises/r_17_m64.1809d93c.bin    | Bin 0 -> 221370 bytes
+ .../world/jolene/premises/r_17_m64.f6d58df9.bin    | Bin 191312 -> 0 bytes
+ .../world/jolene/premises/r_31_0.cb08afb8.bin      | Bin 132575 -> 0 bytes
+ .../world/jolene/premises/r_31_0.fd97f4fc.bin      | Bin 0 -> 153937 bytes
+ .../world/jolene/premises/r_41_m23.84ba1d27.bin    | Bin 0 -> 53594 bytes
+ .../world/jolene/premises/r_41_m23.8f3fcc68.bin    | Bin 53512 -> 0 bytes
+ .../world/jolene/premises/r_42_m23.328f728f.bin    | Bin 0 -> 291152 bytes
+ .../world/jolene/premises/r_42_m23.4962a09c.bin    | Bin 252191 -> 0 bytes
+ .../world/jolene/premises/r_4_m36.4c926c81.bin     | Bin 0 -> 347230 bytes
+ .../world/jolene/premises/r_4_m36.9dda3635.bin     | Bin 344366 -> 0 bytes
+ .../world/jolene/premises/r_m12_m93.4020b324.bin   | Bin 0 -> 16018 bytes
+ .../world/jolene/premises/r_m12_m93.cc51d4e9.bin   | Bin 10519 -> 0 bytes
+ .../world/jolene/premises/r_m12_m94.75331fee.bin   | Bin 0 -> 243697 bytes
+ .../world/jolene/premises/r_m12_m94.8c34d64c.bin   | Bin 241411 -> 0 bytes
+ .../world/jolene/premises/r_m13_m93.5fd32cca.bin   | Bin 0 -> 129587 bytes
+ .../world/jolene/premises/r_m13_m93.b6917ced.bin   | Bin 121400 -> 0 bytes
+ .../world/jolene/premises/r_m13_m94.4f87f0c7.bin   | Bin 60960 -> 0 bytes
+ .../world/jolene/premises/r_m13_m94.edb8a08b.bin   | Bin 0 -> 62298 bytes
+ .../world/jolene/premises/r_m16_m62.3ede4638.bin   | Bin 0 -> 352893 bytes
+ .../world/jolene/premises/r_m16_m62.d497b56a.bin   | Bin 336215 -> 0 bytes
+ .../world/jolene/premises/r_m16_m87.b3d046da.bin   | Bin 0 -> 95639 bytes
+ .../world/jolene/premises/r_m16_m87.b47d03ad.bin   | Bin 95554 -> 0 bytes
+ .../world/jolene/premises/r_m17_m87.5394ce26.bin   | Bin 185758 -> 0 bytes
+ .../world/jolene/premises/r_m17_m87.e5d2745a.bin   | Bin 0 -> 213060 bytes
+ .../world/jolene/premises/r_m19_m53.225bff7e.bin   | Bin 297114 -> 0 bytes
+ .../world/jolene/premises/r_m19_m53.3dd563f1.bin   | Bin 0 -> 305550 bytes
+ .../world/jolene/premises/r_m19_m61.9537b954.bin   | Bin 0 -> 266136 bytes
+ .../world/jolene/premises/r_m19_m61.d6e723da.bin   | Bin 230243 -> 0 bytes
+ .../world/jolene/premises/r_m3_m68.665521f2.bin    | Bin 556738 -> 0 bytes
+ .../world/jolene/premises/r_m3_m68.a78cf6ca.bin    | Bin 0 -> 591120 bytes
+ .../world/jolene/premises/r_m7_m32.190f0824.bin    | Bin 0 -> 266669 bytes
+ .../world/jolene/premises/r_m7_m32.e885443a.bin    | Bin 246440 -> 0 bytes
+ ...r_m7_m33.b47b1bdf.bin => r_m7_m33.34ec94ff.bin} | Bin 217392 -> 217398 bytes
+ ...r_m7_m33.839d04f3.bin => r_m7_m33.d7fc5125.bin} | Bin 193494 -> 193499 bytes
+ flyDiy/src/core/city_packs.json                    |   6 +-
+ flyDiy/src/core/premises_packs.json                | 220 ++++++++++-----------
+ 38 files changed, 113 insertions(+), 113 deletions(-)

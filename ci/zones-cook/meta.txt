@@ -12,3 +12,5 @@ HEAD 72c51d07c0f50efeab16d8c80b8f5c6133e92ecc (want 72c51d07c0f50efeab16d8c80b8f
 out: claude/ci-results-zones-cook (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 recook commit cb2cb027fd80bef58827ac8822267f0cfc4fb2c9, pushed to world/zones: yes
 sha: cb2cb027fd80bef58827ac8822267f0cfc4fb2c9
+exit: 0
+end: 2026-12-23T05:46:09Z

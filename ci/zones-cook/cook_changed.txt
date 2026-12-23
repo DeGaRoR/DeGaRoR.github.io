@@ -19,6 +19,3 @@ flyDiy/media/world/jolene/premises/r_m7_m33.34ec94ff.bin
 flyDiy/media/world/jolene/premises/r_m7_m33.d7fc5125.bin
 flyDiy/src/core/city_packs.json
 flyDiy/src/core/premises_packs.json
-flyDiy/sw.js
-flyDiy/tools/flight_core.js
-flyDiy/version.json
