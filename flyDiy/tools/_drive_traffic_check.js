@@ -7,9 +7,14 @@
 //   FOLLOW    a slower car ahead in the van's lane: the van settles behind it at its speed, 2 s + 6 m back, never touching
 //   STOP      a car standing in the lane: the van stops short of it (not STUCK while it waits), and drives on once it is gone
 //   ONCOMING  a car in the other lane coming at it: the van does not slow
-//   YIELD     a car on the crossing road reaching the junction as the van would: the van stops at its line, lets it pass,
+//   YIELD     a car on the crossing road reaching the junction as the van would: the van slows or stops short, lets it pass,
 //             goes on; never within 4 m of it
 //   MEET      a single-track road, a car coming: the van slows to 4 m/s and squeezes right; they pass, no contact
+//   OVERTAKE  (WS-533b, the user 23 Dec: "the car should attempt overtaking when blocked or slowed down too much by another
+//             vehicle") a slow car ahead on a long straight two-way road, nothing coming: the van pulls out into the other
+//             lane, passes it, pulls back into its own; never near it; there well before the follower would be
+//   NOPASS    the same with cars coming the other way: the van is never in the other lane with one of them near, never near
+//             any of them; it passes once the way is clear (FOLLOW runs with tune.overtake false: the follow law alone)
 //   GUEST     the AI side: a car behind the van in the van's lane follows it, a car whose lane the van is in stops short
 //             of it (render_premises.js guestOn + the law, run on stubs); the drive mode hands the van to the traffic and
 //             takes it back (drive_mode.js)
@@ -46,7 +51,7 @@ function trip(G, others, opts) {
   opts = opts || {};
   const car = V.makeVehicle(def, flat), P = G.places.S;
   car.place(P.x, P.z, 0); for (let i = 0; i < 30; i++) car.step(DT);
-  const tune = { vCruise: 25, aLatWide: 3, lane: LANE };
+  const tune = Object.assign({ vCruise: 25, aLatWide: 3, lane: LANE }, opts.tune || {});
   if (others) tune.traffic = (x, z, r) => others.list.filter(o => Math.abs(o.x - x) < r && Math.abs(o.z - z) < r);
   const D = Dr.makeDriver(car, G, tune), a = D.setDest('E');
   const S = [];
@@ -73,7 +78,7 @@ const boxGap = (s, o) => { const gx = Math.abs(s.x - o.x) - (LEN / 2 + o.L / 2),
 {
   const G = graphAB(), L = { x: 120, z: OFF, hx: 1, hz: 0, v: 8, L: 4.5, W: 1.8 };
   const oth = { list: [L], move(t, dt) { L.x += L.v * dt; } };
-  const R = trip(G, oth, { T: 70 });
+  const R = trip(G, oth, { T: 70, tune: { overtake: false } });
   let gMin = Infinity; const late = [];
   oth.list = [L];
   // re-run the leader's track alongside the samples (the leader is kinematic: x = 120 + 8 t)
@@ -107,10 +112,12 @@ const boxGap = (s, o) => { const gx = Math.abs(s.x - o.x) - (LEN / 2 + o.L / 2),
   // a car on B coming up +z, timed to be at the junction then (12 m/s), keeping to its right (x = 400 - OFF heading +z: right = -x)
   const v = 12, C = { x: 400 - OFF, z: -v * tJ, hx: 0, hz: 1, v, L: 4.5, W: 1.8 };
   const R = trip(G, { list: [C], move(t, dt) { C.z += C.v * dt; } });
-  let dMin = Infinity, waitedAt = null;
-  for (const s of R.S) { const cz = -v * tJ + v * s.t; dMin = Math.min(dMin, Math.hypot(s.x - C.x, s.z - cz)); if (s.why === 'yield' && s.u < 0.3 && waitedAt == null) waitedAt = s.x; }
-  row('YIELD', waitedAt != null && waitedAt + def.foot.front < 400 - W2 / 2 && dMin > 4 && R.D.phase === 'ARRIVED',
-    'a car on the crossing road reaching the junction at ' + f(tJ, 1) + ' s, as the van would: the van ' + (waitedAt != null ? 'waited with its nose ' + f(400 - waitedAt - def.foot.front, 1) + ' m short of the junction\'s centre' : 'did NOT wait') +
+  // (it yields: slows or stops for it - 'yield' - and reaches the crossing only once the car is through it)
+  let dMin = Infinity, waitedAt = null, uY = Infinity, vanAt = null;
+  for (const s of R.S) { const cz = -v * tJ + v * s.t; dMin = Math.min(dMin, Math.hypot(s.x - C.x, s.z - cz)); if (s.why === 'yield') { uY = Math.min(uY, s.u); if (waitedAt == null || s.u < uY + 1e-9) waitedAt = s.x; } if (vanAt == null && s.x + def.foot.front > 400 - W2 / 2) vanAt = cz; }
+  const carThrough = vanAt != null && vanAt - 2.25 > W2 / 2;
+  row('YIELD', waitedAt != null && uY < 0.6 * 25 && carThrough && dMin > 4 && R.D.phase === 'ARRIVED',
+    'a car on the crossing road reaching the junction at ' + f(tJ, 1) + ' s, as the van would: the van ' + (waitedAt != null ? 'yielded: down to ' + f(uY, 1) + ' m/s (< 15) with its nose ' + f(400 - waitedAt - def.foot.front, 1) + ' m short of the junction\'s centre, at the crossing once the car was ' + (carThrough ? 'through it' : 'NOT through it') : 'did NOT yield') +
     ', the nearest the two came ' + f(dMin, 1) + ' m (> 4); ' + R.D.phase);
 }
 // ---- MEET ----
@@ -125,6 +132,40 @@ const boxGap = (s, o) => { const gx = Math.abs(s.x - o.x) - (LEN / 2 + o.L / 2),
   }
   row('MEET', uPass < 4.3 && zPass != null && zPass > 0.5 && gMin > 0 && R.D.phase === 'ARRIVED',
     'a single-track road (3.6 m), a car coming at 6 m/s: the van passed it at ' + f(uPass, 1) + ' m/s (<= 4), ' + f(zPass, 2) + ' m right of the middle (> 0.5), the bodies ' + f(gMin, 2) + ' m apart at the nearest (> 0); ' + R.D.phase);
+}
+// ---- OVERTAKE / NOPASS (WS-533b) ----
+function graphLong() {
+  const A = []; for (let x = 0; x <= 2000; x += 10) A.push([x, 0]);
+  return Dr.vehRoadGraph({ roads: [{ pts: A, w: W2 }], places: [{ id: 'S', road: 0, s: 40, kind: 'stop' }, { id: 'E', road: 0, s: 1960, kind: 'stop' }] });
+}
+{
+  const G = graphLong(), mk = () => { const L = { x: 160, z: OFF, hx: 1, hz: 0, v: 8, L: 4.5, W: 1.8 }; return { L, oth: { list: [L], move(tt, dt) { L.x += L.v * dt; } } }; };
+  const A = mk(), R = trip(G, A.oth, { T: 300 }), B = mk(), F = trip(G, B.oth, { T: 300, tune: { overtake: false } });
+  let gMin = Infinity, zMin = Infinity, onRoad = true, ahead = false;
+  for (const s of R.S) { const lx = 160 + 8 * s.t; gMin = Math.min(gMin, boxGap(s, { x: lx, z: OFF, L: 4.5, W: 1.8 })); zMin = Math.min(zMin, s.z); if (Math.abs(s.z) + HALF > W2 / 2 + 0.1) onRoad = false; if (s.x - LEN / 2 > lx + 2.25 + 5) ahead = true; }
+  const tail = R.S.filter(s => s.x > R.S[R.S.length - 1].x - 400 && s.x < R.S[R.S.length - 1].x - 100), zBack = tail.length ? tail.reduce((a, s) => a + s.z, 0) / tail.length : NaN;
+  const passes = R.D.stats.passes || 0;
+  row('OVERTAKE', passes >= 1 && ahead && gMin > 0.5 && zMin < -OFF + 0.4 && onRoad && Math.abs(zBack - OFF) < 0.3 && R.D.phase === 'ARRIVED' && R.t < F.t - 20,
+    'a car at 8 m/s on a straight two-way road, nothing coming: ' + passes + ' pass(es), the van out to ' + f(zMin, 2) + ' m (the other lane ' + f(-OFF, 2) + '), ' + (ahead ? 'past it' : 'NOT past it') + ', back at ' + f(zBack, 2) + ' m (its lane ' + f(OFF, 2) + '), the nearest ' + f(gMin, 2) + ' m (> 0.5), the body ' + (onRoad ? 'on the road' : 'OFF the road') + '; ' + R.D.phase + ' in ' + f(R.t, 0) + ' s vs ' + f(F.t, 0) + ' s behind it');
+}
+{
+  const G = graphLong(), L = { x: 160, z: OFF, hx: 1, hz: 0, v: 8, L: 4.5, W: 1.8 };
+  const O1 = { x: 450, z: -OFF, hx: -1, hz: 0, v: 15, L: 4.5, W: 1.8 }, O2 = { x: 1100, z: -OFF, hx: -1, hz: 0, v: 15, L: 4.5, W: 1.8 };
+  const oth = { list: [L, O1, O2], move(tt, dt) { L.x += L.v * dt; O1.x -= O1.v * dt; O2.x -= O2.v * dt; } };
+  const R = trip(G, oth, { T: 300 });
+  let gL = Infinity, gO = Infinity, bad = 0, firstOut = null, o1By = null;
+  for (const s of R.S) {
+    const lx = 160 + 8 * s.t, o1 = 450 - 15 * s.t, o2 = 1100 - 15 * s.t;
+    gL = Math.min(gL, boxGap(s, { x: lx, z: OFF, L: 4.5, W: 1.8 }));
+    gO = Math.min(gO, boxGap(s, { x: o1, z: -OFF, L: 4.5, W: 1.8 }), boxGap(s, { x: o2, z: -OFF, L: 4.5, W: 1.8 }));
+    // (in the other lane = more than 0.3 m left of the middle; near = closer than 2 s at the two speeds, or 50 m)
+    const near = [o1, o2].some(ox => ox > s.x - 10 && ox - s.x < Math.max(50, 2 * (s.u + 15)));
+    if (s.z < -0.3 && near) bad++;
+    if (firstOut == null && s.z < -0.3) firstOut = s.t;
+    if (o1By == null && o1 < s.x) o1By = s.t;
+  }
+  row('NOPASS', bad === 0 && gL > 0.5 && R.D.phase === 'ARRIVED' && gO > 1 && (R.D.stats.passes || 0) >= 1 && firstOut != null && o1By != null && firstOut > o1By,
+    'a car at 8 m/s ahead, two coming the other way at 15 m/s: ' + bad + ' samples in the other lane with one of them within 2 s (0), the nearest to them ' + f(gO, 1) + ' m (> 1: two lanes side by side), to the car ahead ' + f(gL, 2) + ' m (> 0.5); ' + (R.D.stats.passes || 0) + ' pass(es), first out at ' + (firstOut == null ? '-' : f(firstOut, 0) + ' s') + ' (the first one by at ' + (o1By == null ? '-' : f(o1By, 0) + ' s') + ': it waited for it), aborted ' + (R.D.stats.passAborts || 0) + '; ' + R.D.phase);
 }
 // ---- GUEST: the AI side, run on stubs ----
 {
