@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-23T09:03:08Z
+2026-12-23T09:03:24Z
 RUNNING: reds-r47-c since 09:03Z (master 30bc6dbc9: 19 red names incl. DERIVED x18, OPENORDER x4, INSTANT, ROUNDTRIP; --jobs=2)
 QUEUE PLACES: 1 ninefl-8, then car4-h / 2 ws547-5 (Livery, not urgent) / 3 heatnet-h1d-1 (* Engines · heat; b461c3ade FULL battery + master 30bc6dbc9 reds; moved from WORKER-4) / 4 ls4gear gates on bf0d329b7 vs 30bc6dbc9, deform-pc6conv (A0 priority) on its spare core, then compk master DERIVED / 5 certattach gates (master ~10:30Z), then tailgust
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -319,3 +319,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - helper 25 (~08:49Z): ACCEPTED heatnet-h1d-1 (b461c3ade): worktree, build, the full battery --jobs=2 (4 GiB heap), alone; pushes ~40 min, notes ~1.5 h
 - cards-b3 cards-b3 on 35d7e4823 (claude/a0-dc3-v3): PASS 22 / FAIL 8 / NO VERDICT 0 of 30; red: DMGCLUSTERS,DMGDAMP,DMGDETERMINISM,DMGGEAR,DMGSCAR,DMG -> claude/ci-results-cards-b3
 - after-release: heatnet-h1d-1 starts (2026-12-23T09:02:39Z)
+- cards-b3 verified on the branch 4019bee3c (A0 Integration; 35d7e4823 claude/a0-dc3-v3, built, single-sided): PASS 22 / FAIL 8 / NO VERDICT 0 of 30; FAIL rows word for word in summary.txt (DMGCLUSTERS 3, DMGDAMP 4 (Jodel roll/pitch/yaw, Cessna floats yaw), DMGDETERMINISM (census: 2 STRAY builtin sites 43_pilot.js:3909; 18 Chromium 158 vs node hash rows; core Math page vs node), DMGGEAR 6, DMGSCAR 2 of 111, DMGSETTLE, DMGTYRE 5, DMGWALL). reds-r47-c started on WORKER-4 09:03Z
