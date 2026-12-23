@@ -1,3 +1,10 @@
+DONE - gliders-lam1 (closed): the 2400 s cap cut both sides; the cut gates were finished elsewhere at the owner's word.
+  card side: its reruns moved to gliders-lam2 (claude/ci-results-gliders-lam2 2999d5aa8): DRAG, CARDDRAG, DRAGROWS PASS; DESIGNCHECK FAIL (1 row); WINGFLEX FAIL (1); DERIVED FAIL (1 row, list:106 Spitfire (WIP)).
+  master side (8dec759d6): the five cut gates rerun alone without the cap on a WORKER-5 helper machine (--jobs=2): gates_master_rerun.log here, the same as claude/ci-results-gliders-lam1m cf42a8c82: DESIGNCHECK FAIL, WINGFLEX FAIL (1), DERIVED FAIL (17 PASS, shard 17 FAIL), CARDDRAG PASS, DRAGROWS PASS.
+  By name: the same three FAIL rows on both sides, word for word (see gliders-lam1m's summary). Only on the card side: none. Only on master: none.
+  (gates_master_rerun_stopped.log: my first start of that master rerun here, stopped after 40 s to keep this machine's memory; no verdict in it.)
+
+---- the earlier PARTIAL summary ----
 RUNNING (partial) - gliders-lam1 (* Game, USER-ASKED, WS-558): card 0b15e0942918585023431c3a6d41b850201feaa7 (built, never committed) vs master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (its committed build).
 The job's own 'timeout 2400' cut BOTH gate runs (rc=124) while DERIVED's shards ran:
   gate         card        master
