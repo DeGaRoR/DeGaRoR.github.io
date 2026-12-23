@@ -13,6 +13,8 @@ FLEET            | PASS                     | -
 PLANEFICHE       | PASS                     | -
 COMMITHYGIENE    | PASS                     | -
 
+So: PLANELISTS is now green. CANDIDATES is still red, but for a new reason: its own self-test says the re-pinned check is now inert ("selftest the candidate opened without its reference: GREEN - the check is inert"), branch only (master PASS). The ws550-4 row "fleet: the Fleet's pool tiles open the candidate" is gone.
+
 RED ROWS, word for word:
   CANDIDATES (branch):
     FAIL selftest inert: the candidate opened without its reference
