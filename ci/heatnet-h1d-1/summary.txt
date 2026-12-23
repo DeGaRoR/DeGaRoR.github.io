@@ -1,5 +1,5 @@
 RUNNING heatnet-h1d-1 on b461c3ade (claude/engines-heat-h1d-wip), the FULL battery: PASS 0 / FAIL 0 / NO VERDICT 0 (of 0 gates so far)
 
-as of 2026-12-23T09:11:01Z; runner progress: [run_gates] 4/511 jobs done · running IMPSHARE 321 s, FINALCLEAR 13 s
+as of 2026-12-23T09:49:38Z; runner progress: [run_gates] 15/511 jobs done · running RADIALDIV 938 s, WINCH 60 s
 skip: 0. run_gates prints a gate only when it and every earlier gate in its list are done, so 'so far' lags the job count.
 the full summary (every verdict, HEATNET's section, FAIL rows by side) comes when the run ends.
