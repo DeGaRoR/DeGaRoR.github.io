@@ -1494,6 +1494,8 @@ function garageInit(api) {
   // when you push on the little disk there, it should say new or new from ref"): the drafting table, its own light page
   // REF-WIZARD 2 (the user 28 Nov: "the new plane from reference is crap. It expects a json starting file"): the guided
   // flow in the garage (ref_wizard.js); the light page stays for sessions and for a plane file (drafting.html)
+  // PARKED (WS-551, the user 23 Dec: "Get rid of new from ref under the plane menu, and Park that whole functionality, it did
+  // not work well"): body.html has no #gNewRef any more, so this never binds; kept for the day the wizard is un-parked
   if ($('gNewRef')) $('gNewRef').addEventListener('click', () => {
     try { if (window.REF_WIZARD) window.REF_WIZARD.open(); else location.href = 'drafting.html'; } catch (e) {} });
   if ($('gLoad')) $('gLoad').addEventListener('click', () => openFleet('mine'));

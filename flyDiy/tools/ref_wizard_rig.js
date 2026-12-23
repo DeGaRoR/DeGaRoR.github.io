@@ -11,6 +11,10 @@
 //   node tools/ref_wizard_rig.js [--url http://127.0.0.1:8517/flyDiy/index.html] [--out <dir>] [--mode desktop|phone]
 //                                [--plane builds/chinook_2026-09-21_corrected.json] [--sheet chinook2s] [--base]
 'use strict';
+// PARKED (WS-551, the user 23 Dec: "Get rid of new from ref under the plane menu, and Park that whole functionality, it did
+// not work well"): the shelf has no #gNewRef any more and ref_wizard.js refuses to open, so this rig has nothing to walk.
+// --unparked runs it anyway (after REF_WIZARD_PARKED is set back to false and the button restored).
+if (!process.argv.includes('--unparked')) { console.log('ref_wizard_rig: PARKED (WS-551) - the new-from-ref wizard is parked; nothing to walk'); process.exit(0); }
 const fs = require('fs'), path = require('path'), os = require('os'), http = require('http');
 const { spawn, spawnSync } = require('child_process');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
