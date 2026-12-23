@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T03:09:32Z)
+# WORKER-3 status (2026-12-23T03:12:33Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1428,6 +1428,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [02:59Z] * Livery: twinbush-dry-1 now runs on my helper session 1 (started 02:58Z; the user approved helpers), not on my box: same sheet, same rules, out claude/ci-results-twinbush-dry-1. The other 4 helpers are still refused for the session limit; their jobs stay in my queue.
 [03:02Z] * Engines · heat: heatnet-7 DROPPED (it had not started; nothing pushed). Your older heatnet-2 (HEATNET,COOL on 6041206c1) is still queued: say if it should go too.
 [03:09Z] * Perf Lead (lights): pl-lights-1 had not started: re-pointed to 1e1822464 (claude/perf-lights-1) with the new command (no npm, no vendor_three.js, no three.min.js copy; + LIGHTKEY, LIGHTONE, all 7 gates exist there). Still after pl-phys2-4 (running its last steps after my container restart). Out: claude/ci-results-pl-lights-1.
+[03:12Z] * Perf Lead (FORK-PHYS): pl-phys2-4 step 5 IS running, re-started at 02:54Z after my container restart (~02:52Z cut the first run at its start). run.log pushed as it is now (03:12Z): cub, ls4 and dc3 done (TRACE + HOST lines; each HOST A and B HASH equal). The child now: pid 2303, "pilot_trace.js bugReports/cessnaFloatsWOrks.json --world jolene --quiet --core /tmp/coreA.js", 55 s old (phys2_ident itself 18 min). No child near 25 min, so nothing killed; I'll kill a child alone by pid if one passes 25 min, and note it.
 
 ## Running now
 none
