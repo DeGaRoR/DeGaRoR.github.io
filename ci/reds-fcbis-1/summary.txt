@@ -1,0 +1,13 @@
+DONE reds-fcbis-1: no first bad - the GOOD end 4162234b1 already probes BAD (cub boot/garage:landing/draws.total rose 12304 -> 12933; master 8dec759d6: -> 13189), so bis.sh stopped before stage 1. END 2.
+The rise was already there at 4162234b1. The bisect needs an older GOOD candidate: one where landing/draws.total is at or under the baseline's 12304, or the baseline was pinned at some other commit.
+ref edb0ab1265227aafe75be25e154fc486d9d9eb3e (worktree /workspace/wt/fcb, used by nothing else), started 2026-12-23T09:13:10Z, stopped 2026-12-23T09:30:27Z. nproc 4, node v22.24.0.
+cmd: cd /workspace/wt/fcb && OUT=ci/reds-fcbis-1 GOODS="4162234b1cae1a1ed91526ac5019a6035a3f330e" BAD=8dec759d69ab53a0ca2d5745bd10ef3e4429c302 PROBE="bash /tmp/reds-bis/p_fc.sh" bash ci/reds-bis/bis.sh
+Each step built in place (never committed), then FRAMECOST --jobs=1; it is node only (the page in node, a recording fake WebGL, a virtual clock; no browser, nothing timed). No container restart, so git bisect log replay was not used; git bisect never started.
+
+GATE FRAMECOST at both ends (GATE lines: both FAIL):
+ BAD  8dec759d6: FAIL (15)  - cub landing/draws.total 12304 -> 13189, gl.calls 61478 -> 68405; cessna landing/draws.total 14178 -> 15169
+ GOOD 4162234b1: FAIL (18)  - cub landing/draws.total 12304 -> 12933, gl.calls 61478 -> 65263; cessna landing/draws.total 14178 -> 14913;
+                   plus taxi/tris.main rose 21.9M -> 25.3M (cub) / 22.0M -> 25.4M (cessna), red at 4162234b1 only
+ Rows red at both ends: firstFrame/draws.total (cub 4098 -> 4180, cessna 4726 -> 4840, the same at both), firstFrame/frustumTests, landing/bytes.bufferData (-> 196608), landing/bytes.uniforms, landing/gl.calls, landing/frustumTests, cessna restore/updateMatrixWorld 944 -> 962.
+ So 4162234b1 -> 8dec759d6 adds +256 more landing draws on top of the +629 that 4162234b1 already shows above the baseline.
+Files: run.log (ends END 2), steps.txt, probe_8dec759d6.log, probe_4162234b1.log. No bisect1/2 logs (stage 1 never started).
