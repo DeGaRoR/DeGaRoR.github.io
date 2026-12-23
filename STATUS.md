@@ -1,20 +1,20 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T08:26:40Z (UTC)
+- updated: 2026-12-23T08:41:25Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: a0-reds2-1 (A0 Assist, LANDING) HERE: INSTANT rerun alone on the card; helpers: heatnet-10 on 7f, gliders-ab1 sent to 7b
-- last progress: 08:26Z card lines done: 15 PASS / 1 FAIL (DESIGNCHECK, same row on master 30bc6dbc9) / 1 NO VERDICT (INSTANT OOM, rerun alone now) / 1 SKIPPED-BROWSER (GARAGEBUGS)
-- queue: planes-wfafloor-a1, planes-wfafloor-m1 (after a0-reds2-1)
+- running job: planes-wfafloor-a1 + m1 (* Planes) HERE; helpers: heatnet-10 on 7f, gliders-ab1 on 7b
+- last progress: 08:41Z a0-reds2-1 DONE (17/1/0/1; DESIGNCHECK same on master)
+- queue: empty
 
 ## With helpers / alongside
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
 - ws522-a (* Garage): CANCELLED 19:56Z by the requester (moved to WORKER-4 as ws522-ab); WORKER-7b told to drop it (it never got a container, so it never started)
 - NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
-- a0-reds2-1 (A0 Assist, LANDING, card 1c9c5bc43 + master 30bc6dbc9 for its reds): HERE since 06:05Z; out claude/ci-results-a0-reds2-1
 - heatnet-10 (* Engines · heat, claude/engines-heat-wip b14221be0, build, full core battery in lines, line 1 STOL,HEATNET,COOL,JOIN,BENCH,AUDIO; reds on master 30bc6dbc9): STARTED ~07:5xZ on WORKER-7f (sent 06:29Z); out claude/ci-results-heatnet-10
-- gliders-ab1 (* Pilot, 3f0ed32de build, ls4 winch/cartow + archae winch, FLYDIY_JOIN_NOCACHE=1): sent to WORKER-7b 08:03Z; HERE after the queue if 7b has no container; out claude/ci-results-gliders-ab1
+- gliders-ab1 (* Pilot, 3f0ed32de build, ls4 winch/cartow + archae winch, FLYDIY_JOIN_NOCACHE=1): STARTED on WORKER-7b (sent 08:03Z); out claude/ci-results-gliders-ab1
+- planes-wfafloor-a1 + m1 (* Planes, d285436cd / 8dec759d6, build; _wingflex_check --verbose + WINGFLEX,WINGSTRUCT,FLEX,GEN,COMMITHYGIENE): HERE since 08:41Z, side by side; out claude/ci-results-planes-wfafloor-a1 / -m1
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
@@ -53,6 +53,7 @@
 - a0-cut3-5 (A0 Assist, LANDING, cut 3 1bcac9b09; L1-L9 WORKER-7d, the rest WORKER-7c, done 03:40Z): DONE 63 PASS / 6 FAIL / 4 NO VERDICT; reds DERIVED list:106 Spitfire WIP (master's), list:58 PC-6 on Wiplines and list:27 Ultralight twin on floats - BOTH NEW (PASS on 8dec759d6); NO VERDICT: mist default (master's too), _linkframe_check.js missing (L7, L8), L14 killed and rerun as L14r; out claude/ci-results-a0-cut3-5
 - gliders-p3 (* Pilot, m c05cd1f60 / p 74cef7188; HERE 05:06Z-05:19Z): DONE 4 runs exit 0, VERDICTS + GLIDER lines whole in summary; all 4 glide to the Glider Field (w23) and crash in ROLLOUT (a gear member broke); out claude/ci-results-gliders-p3
 - gliders-p4 (* Pilot, e5d0143f6; HERE 05:30Z-05:37Z): DONE 3 runs exit 0; ls4 cartow/winch to the Glider Field, crashed in ROLLOUT (gear member broke); archae winch diverted to Jolene AFB 02/20, completed; out claude/ci-results-gliders-p4
+- a0-reds2-1 (A0 Assist, LANDING, card 1c9c5bc43; HERE 06:05Z-08:40Z): DONE 17 PASS / 1 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER (GARAGEBUGS); DESIGNCHECK red on master 30bc6dbc9 too, same row; INSTANT OOM-killed beside INSTANTREL, PASS alone; out claude/ci-results-a0-reds2-1
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
