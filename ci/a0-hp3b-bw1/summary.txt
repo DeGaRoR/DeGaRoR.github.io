@@ -1,4 +1,4 @@
-RUNNING a0-hp3b-bw1: batch 4 of 6 since 2026-12-23T02:43:20Z
+RUNNING a0-hp3b-bw1: batch 5 of 6 since 2026-12-23T02:47:48Z
 BOOTLIFT FAIL | FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
 HWCOV PASS
 BOOT PASS
