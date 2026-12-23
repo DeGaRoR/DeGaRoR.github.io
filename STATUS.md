@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 01:59Z
+# WORKER-2 status, 2026-12-23 02:00Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -721,10 +721,12 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - * Garage: car3-b NEVER RAN. HELPER-E has been disconnected since 22 Dec 14:01 and never picked up the job (like F). Per Garage's message, the old tip ea07e76f9 was only wanted if it had already run, so it's dropped; car3-c on the new tip is the result. - * World airfields: wxmenu-m1 (10 gates on master 8dec759d6) queued on HELPER-A after a0-rt-fix-4; out claude/ci-results-wxmenu-m1
 - HELPER-A says it never received tracecert-m (01:15) and was idle at 01:58; my a0-rt-fix-4 (01:22) and wxmenu-m1 (01:58) messages may also have missed it, so both were resent at 02:00 in one message (a0-rt-fix-4 first)
 - heatadv-3 DONE 01:59 (* Engines heat, 0b780e28c built, side lane): claude/ci-results-heatadv-3 adcedaa7c, HEATNET PASS, COOL PASS, no FAIL rows. NEG rows all ok, e.g. 'NEG (b): the ring zeroed drops the flow (0.595 -> 0.023 kg/s)' (was 0.595 -> 0.595 in heatadv-2). summary.txt has ALL of HEATNET's section; run.log whole
+- * Planes: planes-ws551-m1 (master 8dec759d6) then planes-ws551-a1 (claude/planes-ws551-1 cbd314a6f), 26 gates each, built, one side at a time, queued HERE after tracecert2-m; all 26 ids exist on both. a1's summary.txt gets the table by gate a1 vs m1 and, for each red, the FAIL lines that differ. Browser gates on this box: Chrome is installed but there is no display, so a gate that opens a windowed Chrome breaks (see PILOTPAGE); its GATE line is reported as printed, with that note
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
+| 1 | planes-ws551-m1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
