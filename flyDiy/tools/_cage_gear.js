@@ -3315,18 +3315,27 @@ const dispose = o => {
 // (window.CAGE_COWL_SHELLS, built by _cage_cowl.js's post just before this one): every mesh under them, in the scene's
 // frame (metres, the frame the body table is in), sliced like the body (GEAR_GEN.meshAirframe). The composite answers
 // with the cowl for a station ahead of the body's front, the body otherwise; null pieces give the body back unchanged.
+// COWL-FRAME (REDS, 23 Dec; GATE JOINPARITY's metal Cessna): THE SHELLS ARE READ IN THE LAYERS' FRAME (ctx.scene, where
+// the cowl layer adds its group and the body table lives), NOT the scene root's. On a page the layers' scene hangs under the
+// garage stand (a quarter turn, the lift, the sit's pitch): read through matrixWorld alone, the metal Cessna's cowl came out
+// turned 90 degrees (its z span -0.51..0.51 m, behind the body's front at 3.13), withCowl kept the body alone, and the join
+// measured the cowl deck 2 cm aft of the body's closing end (cowlDeck 0.6847 against node's 0.6781, 1069.586 vs 1069.480 kg).
+// Without a stand (node's load, the headless builds) the layers' frame is the identity and the table is the same to the bit.
+let cowlRef = null;                                  // the layers' frame, set by this layer's post (ctx.scene)
 function cowlTable() {
   const sh = typeof window !== 'undefined' && window.CAGE_COWL_SHELLS;
   if (!sh || !sh.length || !GG.meshAirframe || typeof THREE === 'undefined') return null;
-  const V = [], F = [], q = new THREE.Vector3();
+  const V = [], F = [], q = new THREE.Vector3(), inv = new THREE.Matrix4(), M = new THREE.Matrix4();
   for (const s of sh) {
     if (!s || !s.traverse) continue;
     let root = s; while (root.parent) root = root.parent;
     root.updateMatrixWorld(true);
+    if (cowlRef && cowlRef.matrixWorld) inv.copy(cowlRef.matrixWorld).invert(); else inv.identity();
     s.traverse(o => {
       if (!o.isMesh || !o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return;
       const pos = o.geometry.attributes.position, base = V.length, idx = o.geometry.index;
-      for (let i = 0; i < pos.count; i++) { q.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld); V.push([q.x, q.y, q.z]); }
+      M.multiplyMatrices(inv, o.matrixWorld);
+      for (let i = 0; i < pos.count; i++) { q.fromBufferAttribute(pos, i).applyMatrix4(M); V.push([q.x, q.y, q.z]); }
       if (idx) for (let i = 0; i + 2 < idx.count; i += 3) F.push([base + idx.getX(i), base + idx.getX(i + 1), base + idx.getX(i + 2)]);
       else for (let i = 0; i + 2 < pos.count; i += 3) F.push([base + i, base + i + 1, base + i + 2]);
     });
@@ -3367,6 +3376,7 @@ PAGE.post = ctx => {
   const { scene, mesh, P, stat } = ctx;
   dispose(group); group = null;
   cowlAF = null;                                     // (NOSE-ON-COWL: this build's cowl, read fresh)
+  cowlRef = scene || null;                           // (COWL-FRAME: the shells are read in this frame)
   if (!P.gearOn) return;
 
   const FS = (CG2 && CG2.CAGE_UNIT || 1) * (P.planeScale || 1);
