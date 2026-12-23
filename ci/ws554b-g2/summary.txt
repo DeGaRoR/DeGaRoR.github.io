@@ -1,13 +1,28 @@
-PARTIAL (2026-12-23T13:34:13Z) - steps run one at a time, nothing beside them
+PARTIAL (2026-12-23T13:50:04Z) - steps run one at a time, nothing beside them
 JOB ws554b-g2 (from * Planes · fleet fixes), re-pointed from f12704c44 (stopped in step 1, not reported) to:
 ref b8f41f640a0db79b8844f858d9dbb2ee7027e88a (claude/planes-ws554b-2 head), HEAD checked; built in my tree only (build 4559ab7f37b7, not committed or pushed)
 nproc 4, node v22.24.0
 
 === STEP 1: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT (from /tmp/claude-0/s/446937705090/scratchpad/g2/flyDiy)
-    2026-12-23T13:33:45Z -> running exit 
+    2026-12-23T13:33:45Z -> 2026-12-23T13:49:28Z exit 1
 --- its 'cowl table:', 'posed', 'wheels moved', DIFFER, 'pose/hold off' and GATE lines, word for word:
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 2.630..3.295)
+  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (9.6 s)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (8.5 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (9.6 s)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (9.5 s)
+  thrX         previews 4/4 (deformed 0, posed 4)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (6.2 s)
+  stickX       previews 4/4 (deformed 0, posed 4)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (6.4 s)
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 3.132..4.057)
+  thrX         previews 4/4 (deformed 0, posed 4)  objects 961/961  same  (noise 3)  release: whole (the crew moved in the drag)  (11.9 s)
+  stickX       previews 4/4 (deformed 0, posed 4)  objects 961/961  same  (noise 3)  release: whole (the crew moved in the drag)  (12.8 s)
+  4 row(s) differ
+GATE INSTANT: FAIL (4 row(s) differ)
+(exit code 1)
 
-=== STEP 2: (not started)
+=== STEP 2: node _instant_check.js --gate DIAG --builds dc3 --only gearRetFrac (from /tmp/claude-0/s/446937705090/scratchpad/g2/flyDiy/tools)
+    2026-12-23T13:49:28Z -> running exit 
+--- its 'cowl table:', 'posed', 'wheels moved', DIFFER, 'pose/hold off' and GATE lines, word for word:
 
 === STEP 3: (not started)
 
