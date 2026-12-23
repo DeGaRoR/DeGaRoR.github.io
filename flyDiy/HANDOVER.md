@@ -323387,3 +323387,34 @@ The user, 23 Dec (via A0): "On the phone, all my fiches are greyed out. Why can'
 - NO UNSAVED WORK LOST (A0, 23 Dec): the draw needs the plane on the stand (the fiche is the stand's own picture, it cannot be drawn off it), so over unsaved work the Fiche asks first on the tile: "that replaces the changes to X since its last save" (or "the unsaved build on the stand"), with Cancel or Draw now. garage.js GARAGE_SPEC.unsaved(): spec / liveries / reference changed since the last load or save, or a slotless build nothing opens again (restored from the autosave, born in the chooser); a plane-list row, a candidate or a stock design opened untouched is no loss and loads over without a question (GATE PLANELISTS / CANDIDATES press one tile after another). GATE FLEET: rows for the live Fiche, its load and draw, the question over unsaved work, Cancel, Draw now; two selftest breaks (no question; certified greyed) go red.
 - ONE DOOR: FICHE_BOARD.drawOpen(name) is "open this plane's fiche": a stored fiche (current or out of date) is shown as it is, never redrawn by an open (the 7 Nov rule); only a plane with none waits for the stand and draws. GATE PLANEFICHE row: an out-of-date stored fiche opens without a draw. (* Planes' WS-551 garage-menu entry calls it for the plane on the stand.)
 - NO BUILD LOST SILENTLY (A0, 23 Dec: "losing a build silently is a bug"): every load from the Fleet onto the stand (Load, Drive, a list row, a candidate, and the fiche draw) asks ONE question on the tile over unsaved work - fleet_screen.js guarded(): "Loading X replaces the changes to Y since its last save. Save it first, or go on?", Cancel / Load now; the away question carries the same clause (one question). GATE FLEET rows: Load asks, Cancel loads nothing, Load now loads once, a list row asks, the away question says it, nothing unsaved = no question; selftest: the guard removed goes red.
+
+## CABIN-1: A DRAWN CABIN FLIES AT THE SIZE IT IS DRAWN (21 Dec 2026, * Planes, claude/ready/planes-cabin-1-1)
+
+The user, 21 Dec: the cabin planes come first, "the physics follows the drawing" ("The Beaver needed extension and the
+physics should follow. These are arbitrary limits."), then "Cabin update and rodboat ship ASAP."
+
+- What: limits 1a (claude/planes-limits-1a d0c3b2624, 16 Dec: cabin height 0.75-3.60 m, tail arm 2-26 m, tail surface
+  position 2-27 m, body top line 3.60 m) plus the same rule for the cabin's WIDTH (half width 0.28-1.80 m) and LENGTH
+  (0.60-14.0 m). A value the garage DRAWS (a measured cage) is clamped to the big bounds at any span; a value the
+  generator DERIVES keeps its old bound (clampAuto: half width 0.75, length 2.60, height 1.45, tail arm 6.5, 9 m), so a
+  spec that draws nothing past the old bounds keeps its spec, to the bit. Big planes (span > 18 m) are as before.
+- The garage says it when a drawn cabin or fuselage is cut by an UPPER bound (tools/_cage_join.js cageCabinCuts, an ERRS
+  line). A value under its floor (the Rod boat's 0.26 m cabin length, the twin-boom pusher's 1.85 m tail arm) is cut as on
+  master and not said: GATE BOATLAB caught that a join line there makes the bench refuse two flying cards. The floors are
+  FLOWN-LIMITS' step 2.
+- Who moves (every plane-list card + builds/player + the 34 ARCHETYPES cards read through the load door on master
+  6167a7873): from the width/length, only the two DC-3 study test copies (list 73 half width 0.79 / length 2.68; 74, span
+  exactly 18.0 m, 1.26 / 9.76). From 1a's height and tail arm: the Beaver 102 (height 1.64, tail arm 7.23), the PC-6s
+  (1.51, 7.11), the C172 test copies and arch:c172 (1.51), the Spitfire 106 (1.55), the nine boat-lab cards 114-122
+  (1.49), the Rod boat 119 (1.49 and tail arm 6.74).
+- THE ROD BOAT (119), flown as drawn: its own water circuit (SEA to SEA, calm, the game's flight), branch against master:
+  tail arm 6.742 vs 6.50 m, mass 758.6 vs 754.1 kg, lift-off 47.2 s at 23.4 m/s vs 40.5 s at 24.0 m/s, touchdown -1.21
+  vs -1.13 m/s, stopped 442.5 vs 435.9 s: the same outcome. Its static margin goes 0.86 -> 0.12 %. At lift-off the nose
+  moves 1.35 times master's (26.4 vs 19.6 deg range) and the elevator 1.30 times (0.91 vs 0.70); on 16 Dec (rodhold-2) an
+  ordinary day's lift-off went 48.8 -> 63.2 s and the level nose shake 0.5 -> 1.0 deg. No gate pins any of these. THE
+  PITCH TEST IS OWED: the user flies it by hand, without the autopilot's corrections.
+- The nose gap (1.10 m) is NOT lifted here: about 15 cards draw past it (the Beaver, the Chinooks, the Risen, the
+  Archaeopteryx, the Cessna STOL...); it comes with the hopper, next week, with its own sweep. The span floor (4.5 m) is
+  next week too.
+- Gates on the final branch (42b87e25f, cloud job planes-cabin-1-b1, 22 Dec): STOL (re-pinned for the drawn cabins, with
+  reasons), GEN (4 shards), JOIN, SPECFIX, BOATLAB all PASS; built 17ad0f7f2b99 in its own "(built)" commit.
