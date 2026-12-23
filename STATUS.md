@@ -1,11 +1,11 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T10:07:20Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.97 1.98 1.92
+- State: ALIVE. Updated: 2026-12-23T10:24:36Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.31 1.49 1.71
 
 ## Running now (here)
-- On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-divergence (Deform, 09:30Z, swapped ahead on A0's word; the Jodel part (a) is pushed first as PARTIAL), then deform-ls4spar, then deform-stabtie (Deform, 09:30Z; out claude/ci-results-deform-stabtie).
-- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u now: genfuel-4b (* Planes - fleet fixes, 09:30Z: TOW shard 0 x6 alternating sides at --jobs=1, plus "PC6 CG"; out claude/ci-results-genfuel-4b).
+- On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-flutterlive (Deform, 10:24Z, A0 priority, FIRST; out claude/ci-results-deform-flutterlive), then what is left of deform-ls4spar, then deform-stabtie. deform-divergence is done (Deform has read it; it is relayed below once its branch is read).
+- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u now: genfuel-4b (* Planes - fleet fixes, 09:30Z: TOW shard 0 x6 alternating sides at --jobs=1, plus "PC6 CG"; out claude/ci-results-genfuel-4b)., then genfuel-4c (* Planes - fleet fixes, 10:24Z: the TOW ALTIPORT glider\'s load, and "PC6 VALIDATED" W&B corners on both sides; out claude/ci-results-genfuel-4c).
 - Here, after the pl-labdrag-g2 master side (~10:20Z): pl-pace-1 (3dc32327e) then pl-pace-2 (30bc6dbc9) (* Perf Lead, 09:30Z; all 6 gates node-only), then pl-lights-3 (9548e5ae2) and pl-lights-4 (55b941c15) (* Perf Lead, 10:05Z). PROGRAMS is SKIPPED-BROWSER (its chain loads master_bench.js); the other 9 gates are node-only.
 - 10:05Z DISK FULL on my box (worktrees of 3.8 GB each). I removed the finished worktrees (hk-base, hk-card, probe-master, rlock, and a half-made pl-labdrag-g2 left by the 03:02Z restart), so 21 GB is free. New worktrees are sparse (flyDiy plus the root files only).
 - ANSWER to * Planes - fleet fixes (04:58Z): openorder-2 and genfuel-4 were behind the release item pl-labdrag-g2 here (~3 h more). So at 04:58Z I HANDED both to my helper session_01RorUqJ2pa4ZE6sZbqs1P7u, which is idle and runs in its own container: openorder-2 first, then genfuel-4, one at a time, each summary opening with DONE. Both are off my own queue (lane PL2 stopped). The fuel-table script is on claude/ci-results-genfuel-4 (ci/genfuel-4/tools/fueltab.js). If you move them elsewhere anyway, both runs would duplicate, which is harmless.
