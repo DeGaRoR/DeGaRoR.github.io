@@ -1,6 +1,21 @@
-PARTIAL a0-reds3-1: card ea6330c02 done (9 PASS, 3 FAIL: COMMITHYGIENE, ROUNDTRIP 1, FRAMECOST 15); master 153f9bd52 running those since 16:36Z.
-card batch 1: BUILT PASS, MICRO PASS, BOOTLIFT PASS, TANKTAIL PASS, DESIGNSIM PASS, COMMITHYGIENE FAIL:
-  FAIL built file(s) in source commit ea6330c02 "reds-3 (built, on hotfix 3): index.html, dev.html, sw.js, version.json": flyDiy/dev.html, flyDiy/index.html, flyDiy/lab/index.html, flyDiy/lab/sw.js, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
-card INSTANT (alone, --jobs=1): GATE INSTANT: PASS
-card batch 3: UISMOKE PASS, UISMOKE-PHONEFLY PASS, GARAGEFIRST PASS, ROUNDTRIP FAIL (1), FRAMECOST FAIL (15)
-  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+DONE a0-reds3-1: card 9 PASS / 3 FAIL / 0 NO VERDICT. ONE NEW red: COMMITHYGIENE, the card's own built commit is read as a source commit. ROUNDTRIP is down to 1 row, the same row as master's (master 5). FRAMECOST: the same 15 rows as master. Card fixes vs master: INSTANT PASS and UISMOKE-PHONEFLY PASS (master FAILs PHONEFLY).
+card ea6330c02a253cc6b4015b524ab65e9cc6b92313 (claude/a0-reds-3, BUILT as committed, not built here) vs master 153f9bd52628759ed74b64d65c74163074b49a4d (hotfix 3, BUILT as committed). Run with run_gates_long.js (the job's own copy: the per-gate cut is 10800 s).
+gate              card        master       by row
+BUILT             PASS        -
+COMMITHYGIENE     FAIL (1)    PASS         NEW: FAIL built file(s) in source commit ea6330c02 "reds-3 (built, on hotfix 3): index.html, dev.html, sw.js, version.json": flyDiy/dev.html, flyDiy/index.html, flyDiy/lab/index.html, flyDiy/lab/sw.js, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+MICRO             PASS        -
+BOOTLIFT          PASS        -
+TANKTAIL          PASS        -
+DESIGNSIM         PASS        -
+INSTANT (alone)   PASS        -            (master 8dec759d6 and 30bc6dbc9 FAIL 4 rows on this box today: halfW, roofY, noseDroop, dashBack)
+ROUNDTRIP         FAIL (1)    FAIL (5)     same: "no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers" (card MB 22 / 40 / 0, master MB 23 / 40 / 0). Only on master (4 rows, two of each):
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+FRAMECOST         FAIL (15)   FAIL (15)    same 15 rows by name (cub/cessna boot/garage firstFrame, landing and restore). Values: the card's are lower on 4 rows: cub landing/gl.calls 61478 -> 63431 (master -> 68405); cessna landing/gl.calls 69641 -> 71200 (master -> 77141); cub landing/bytes.uniforms -> 2039740 (master 2040196); cessna -> 2180116 (master 2180444).
+GARAGEFIRST       PASS        -
+UISMOKE           PASS        -
+UISMOKE-PHONEFLY  PASS        FAIL         only on master: "Error: the phone test flight is not on the test field (flat true)". Master ran it because my lane's red-list parser misread this gate's GATE line on the card. It is the job's literal "every gate red" plus one, kept because it shows the card fixes it.
+"-" = PASS on the card, so not run on master (the job: master only for the card's reds).
+Logs: card_1.log, card_2_instant.log, card_3.log, master_reds.log, run.log.

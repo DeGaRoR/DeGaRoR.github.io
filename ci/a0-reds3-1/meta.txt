@@ -1,0 +1,4 @@
+card ea6330c02a253cc6b4015b524ab65e9cc6b92313 (HEAD checked), master 153f9bd52628759ed74b64d65c74163074b49a4d (HEAD checked); both as committed (built), no build here
+UTC: card batch 1 15:03:03-15:45:21, INSTANT 15:45:21-16:07:06, batch 3 16:07:06-16:35:56, master 16:35:56-17:01:23
+nproc 4, node v22.24.0
+commands: the job file a0-reds3-1.txt (claude/a0-hp3-jobs 83f6b2d43), each run_gates_long line with --max-old-space-size=4096; master: run_gates_long.js --no-build --jobs=2 --verbose --only=COMMITHYGIENE,ROUNDTRIP,FRAMECOST,UISMOKE-PHONEFLY
