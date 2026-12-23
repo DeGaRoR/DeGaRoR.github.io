@@ -1,5 +1,5 @@
-RUNNING a0-cut3-3: L14 of L25 started 2026-12-23T02:55:56Z
-counts: PASS 96 / FAIL 4 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 12 of 123
+RUNNING a0-cut3-3: L15 of L25 started 2026-12-23T03:46:06Z
+counts: PASS 97 / FAIL 6 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 9 of 123
 
 == one row per gate (verdict from its own GATE line):
   NIGHTVISIBILITY  | PASS   [L04.log]
@@ -112,9 +112,9 @@ counts: PASS 96 / FAIL 4 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   GEN              | PASS [4 shards]   [L14.log]
   FLOATSCLASSIC-WATER | PASS   [L14.log]
   DMGDRIVE         | PASS   [L14.log]
-  SKISARDENT       | (not run yet, line 15)
-  WS109            | (not run yet, line 15)
-  TREECRASH        | (not run yet, line 15)
+  SKISARDENT       | FAIL (2 FAIL rows)   [L15.log]
+  WS109            | PASS [4 shards]   [L15.log]
+  TREECRASH        | FAIL [3 shards] (3 FAIL rows)   [L15.log]
   GAUGECULL        | (not run yet, line 16)
   PROFILE          | (not run yet, line 17)
   SKIP-AMPHIB      | (not run yet, line 18)
@@ -142,3 +142,14 @@ counts: PASS 96 / FAIL 4 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
 --- PREMCOOK: FAIL
    GATE PREMCOOK: FAIL
       FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+--- SKISARDENT: FAIL
+   GATE SKISARDENT: FAIL (2)
+      FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+      FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4579 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+--- TREECRASH: FAIL
+   shard 0: GATE TREECRASH: PASS
+   shard 1: GATE TREECRASH: FAIL
+      FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
+      FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
+   shard 2: GATE TREECRASH: FAIL
+      FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)

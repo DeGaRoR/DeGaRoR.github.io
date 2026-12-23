@@ -1,95 +1,136 @@
-[run_gates] 0/8 jobs done · running SKISARDENT 30 s, WS109/0 30 s
-[run_gates] 0/8 jobs done · running SKISARDENT 60 s, WS109/0 60 s
-[run_gates] 0/8 jobs done · running SKISARDENT 90 s, WS109/0 90 s
-[run_gates] 0/8 jobs done · running SKISARDENT 120 s, WS109/0 120 s
-[run_gates] 0/8 jobs done · running SKISARDENT 150 s, WS109/0 150 s
-[run_gates] 0/8 jobs done · running SKISARDENT 180 s, WS109/0 180 s
-[run_gates] 0/8 jobs done · running SKISARDENT 210 s, WS109/0 210 s
-[run_gates] 0/8 jobs done · running SKISARDENT 240 s, WS109/0 240 s
-[run_gates] 0/8 jobs done · running SKISARDENT 270 s, WS109/0 270 s
-[run_gates] 0/8 jobs done · running SKISARDENT 300 s, WS109/0 300 s
-[run_gates] 0/8 jobs done · running SKISARDENT 330 s, WS109/0 330 s
-[run_gates] 1/8 jobs done · running SKISARDENT 360 s, WS109/1 10 s
-[run_gates] 1/8 jobs done · running SKISARDENT 390 s, WS109/1 40 s
-[run_gates] 1/8 jobs done · running SKISARDENT 420 s, WS109/1 70 s
-[run_gates] 1/8 jobs done · running SKISARDENT 450 s, WS109/1 100 s
-[run_gates] 1/8 jobs done · running SKISARDENT 480 s, WS109/1 130 s
-[run_gates] 1/8 jobs done · running SKISARDENT 510 s, WS109/1 160 s
-[run_gates] 1/8 jobs done · running SKISARDENT 540 s, WS109/1 190 s
-[run_gates] 1/8 jobs done · running SKISARDENT 571 s, WS109/1 220 s
-[run_gates] 1/8 jobs done · running SKISARDENT 601 s, WS109/1 250 s
-[run_gates] 1/8 jobs done · running SKISARDENT 631 s, WS109/1 280 s
-[run_gates] 1/8 jobs done · running SKISARDENT 661 s, WS109/1 310 s
-[run_gates] 1/8 jobs done · running SKISARDENT 691 s, WS109/1 340 s
-[run_gates] 1/8 jobs done · running SKISARDENT 721 s, WS109/1 370 s
-[run_gates] 1/8 jobs done · running SKISARDENT 751 s, WS109/1 400 s
-[run_gates] 1/8 jobs done · running SKISARDENT 781 s, WS109/1 430 s
-[run_gates] 1/8 jobs done · running SKISARDENT 811 s, WS109/1 460 s
-[run_gates] 1/8 jobs done · running SKISARDENT 841 s, WS109/1 490 s
-[run_gates] 2/8 jobs done · running WS109/1 520 s, WS109/2 7 s
-[run_gates] 2/8 jobs done · running WS109/1 550 s, WS109/2 37 s
-[run_gates] 2/8 jobs done · running WS109/1 580 s, WS109/2 67 s
-[run_gates] 2/8 jobs done · running WS109/1 611 s, WS109/2 97 s
-[run_gates] 2/8 jobs done · running WS109/1 641 s, WS109/2 127 s
-[run_gates] 2/8 jobs done · running WS109/1 671 s, WS109/2 157 s
-[run_gates] 2/8 jobs done · running WS109/1 701 s, WS109/2 187 s
-[run_gates] 3/8 jobs done · running WS109/2 217 s, WS109/3 7 s
-[run_gates] 3/8 jobs done · running WS109/2 247 s, WS109/3 37 s
-[run_gates] 3/8 jobs done · running WS109/2 277 s, WS109/3 67 s
-[run_gates] 3/8 jobs done · running WS109/2 307 s, WS109/3 97 s
-[run_gates] 3/8 jobs done · running WS109/2 337 s, WS109/3 127 s
-[run_gates] 3/8 jobs done · running WS109/2 367 s, WS109/3 157 s
-[run_gates] 3/8 jobs done · running WS109/2 397 s, WS109/3 187 s
-[run_gates] 3/8 jobs done · running WS109/2 427 s, WS109/3 217 s
-[run_gates] 3/8 jobs done · running WS109/2 457 s, WS109/3 247 s
-[run_gates] 3/8 jobs done · running WS109/2 487 s, WS109/3 277 s
-[run_gates] 4/8 jobs done · running WS109/3 307 s
-[run_gates] 4/8 jobs done · running WS109/3 337 s
-[run_gates] 5/8 jobs done · running TREECRASH/0 28 s
-[run_gates] 5/8 jobs done · running TREECRASH/0 58 s
-[run_gates] 5/8 jobs done · running TREECRASH/0 88 s
-[run_gates] 5/8 jobs done · running TREECRASH/0 118 s
-[run_gates] 5/8 jobs done · running TREECRASH/0 148 s
-[run_gates] 5/8 jobs done · running TREECRASH/0 178 s
-[run_gates] 5/8 jobs done · running TREECRASH/0 208 s
-[run_gates] 5/8 jobs done · running TREECRASH/0 238 s
-[run_gates] 5/8 jobs done · running TREECRASH/0 268 s
-[run_gates] 5/8 jobs done · running TREECRASH/0 298 s
-[run_gates] 5/8 jobs done · running TREECRASH/0 328 s
-[run_gates] 5/8 jobs done · running TREECRASH/0 358 s
-[run_gates] 5/8 jobs done · running TREECRASH/0 388 s
-[run_gates] 5/8 jobs done · running TREECRASH/0 418 s
-[run_gates] 6/8 jobs done · running TREECRASH/1 24 s
-[run_gates] 6/8 jobs done · running TREECRASH/1 54 s
-[run_gates] 6/8 jobs done · running TREECRASH/1 84 s
-[run_gates] 6/8 jobs done · running TREECRASH/1 114 s
-[run_gates] 6/8 jobs done · running TREECRASH/1 144 s
-[run_gates] 6/8 jobs done · running TREECRASH/1 174 s
-[run_gates] 6/8 jobs done · running TREECRASH/1 204 s
-[run_gates] 6/8 jobs done · running TREECRASH/1 234 s
-[run_gates] 7/8 jobs done · running TREECRASH/2 4 s
-[run_gates] 7/8 jobs done · running TREECRASH/2 34 s
-[run_gates] 7/8 jobs done · running TREECRASH/2 64 s
-[run_gates] 7/8 jobs done · running TREECRASH/2 94 s
-[run_gates] 7/8 jobs done · running TREECRASH/2 124 s
-[run_gates] 7/8 jobs done · running TREECRASH/2 154 s
-[run_gates] 7/8 jobs done · running TREECRASH/2 184 s
-[run_gates] 7/8 jobs done · running TREECRASH/2 214 s
-[run_gates] 7/8 jobs done · running TREECRASH/2 245 s
-[run_gates] 7/8 jobs done · running TREECRASH/2 275 s
-[run_gates] 7/8 jobs done · running TREECRASH/2 305 s
-[run_gates] 7/8 jobs done · running TREECRASH/2 335 s
-[run_gates] 7/8 jobs done · running TREECRASH/2 365 s
-[run_gates] 7/8 jobs done · running TREECRASH/2 395 s
-[run_gates] 7/8 jobs done · running TREECRASH/2 425 s
-[run_gates] 7/8 jobs done · running TREECRASH/2 455 s
-[run_gates] 7/8 jobs done · running TREECRASH/2 485 s
-[run_gates] 7/8 jobs done · running TREECRASH/2 515 s
-[run_gates] 7/8 jobs done · running TREECRASH/2 545 s
+[run_gates] 0/8 jobs done · running SKISARDENT 30 s, WS109/1 30 s
+[run_gates] 0/8 jobs done · running SKISARDENT 60 s, WS109/1 60 s
+[run_gates] 0/8 jobs done · running SKISARDENT 90 s, WS109/1 90 s
+[run_gates] 0/8 jobs done · running SKISARDENT 120 s, WS109/1 120 s
+[run_gates] 0/8 jobs done · running SKISARDENT 150 s, WS109/1 150 s
+[run_gates] 0/8 jobs done · running SKISARDENT 180 s, WS109/1 180 s
+[run_gates] 0/8 jobs done · running SKISARDENT 210 s, WS109/1 210 s
+[run_gates] 0/8 jobs done · running SKISARDENT 240 s, WS109/1 240 s
+[run_gates] 0/8 jobs done · running SKISARDENT 270 s, WS109/1 270 s
+[run_gates] 0/8 jobs done · running SKISARDENT 300 s, WS109/1 300 s
+[run_gates] 0/8 jobs done · running SKISARDENT 330 s, WS109/1 330 s
+[run_gates] 0/8 jobs done · running SKISARDENT 360 s, WS109/1 360 s
+[run_gates] 0/8 jobs done · running SKISARDENT 390 s, WS109/1 390 s
+[run_gates] 0/8 jobs done · running SKISARDENT 420 s, WS109/1 420 s
+[run_gates] 0/8 jobs done · running SKISARDENT 450 s, WS109/1 450 s
+[run_gates] 0/8 jobs done · running SKISARDENT 480 s, WS109/1 480 s
+[run_gates] 0/8 jobs done · running SKISARDENT 510 s, WS109/1 510 s
+[run_gates] 0/8 jobs done · running SKISARDENT 541 s, WS109/1 541 s
+[run_gates] 0/8 jobs done · running SKISARDENT 571 s, WS109/1 571 s
+[run_gates] 0/8 jobs done · running SKISARDENT 601 s, WS109/1 601 s
+[run_gates] 0/8 jobs done · running SKISARDENT 631 s, WS109/1 631 s
+[run_gates] 0/8 jobs done · running SKISARDENT 661 s, WS109/1 661 s
+[run_gates] 0/8 jobs done · running SKISARDENT 691 s, WS109/1 691 s
+[run_gates] 0/8 jobs done · running SKISARDENT 721 s, WS109/1 721 s
+[run_gates] 0/8 jobs done · running SKISARDENT 751 s, WS109/1 751 s
+[run_gates] 0/8 jobs done · running SKISARDENT 781 s, WS109/1 781 s
+[run_gates] 0/8 jobs done · running SKISARDENT 811 s, WS109/1 811 s
+[run_gates] 0/8 jobs done · running SKISARDENT 841 s, WS109/1 841 s
+[run_gates] 0/8 jobs done · running SKISARDENT 871 s, WS109/1 871 s
+[run_gates] 0/8 jobs done · running SKISARDENT 901 s, WS109/1 901 s
+[run_gates] 0/8 jobs done · running SKISARDENT 931 s, WS109/1 931 s
+[run_gates] 0/8 jobs done · running SKISARDENT 961 s, WS109/1 961 s
+[run_gates] 0/8 jobs done · running SKISARDENT 991 s, WS109/1 991 s
+[run_gates] 0/8 jobs done · running SKISARDENT 1021 s, WS109/1 1021 s
+[run_gates] 0/8 jobs done · running SKISARDENT 1051 s, WS109/1 1051 s
+[run_gates] 0/8 jobs done · running SKISARDENT 1081 s, WS109/1 1081 s
+[run_gates] 0/8 jobs done · running SKISARDENT 1111 s, WS109/1 1111 s
+[run_gates] 0/8 jobs done · running SKISARDENT 1141 s, WS109/1 1141 s
+[run_gates] 1/8 jobs done · running SKISARDENT 1171 s, WS109/2 8 s
+[run_gates] 1/8 jobs done · running SKISARDENT 1201 s, WS109/2 38 s
+[run_gates] 1/8 jobs done · running SKISARDENT 1231 s, WS109/2 68 s
+[run_gates] 2/8 jobs done · running WS109/2 98 s, WS109/0 24 s
+[run_gates] 2/8 jobs done · running WS109/2 128 s, WS109/0 54 s
+[run_gates] 2/8 jobs done · running WS109/2 158 s, WS109/0 84 s
+[run_gates] 2/8 jobs done · running WS109/2 188 s, WS109/0 114 s
+[run_gates] 2/8 jobs done · running WS109/2 218 s, WS109/0 144 s
+[run_gates] 2/8 jobs done · running WS109/2 248 s, WS109/0 174 s
+[run_gates] 2/8 jobs done · running WS109/2 278 s, WS109/0 204 s
+[run_gates] 2/8 jobs done · running WS109/2 308 s, WS109/0 235 s
+[run_gates] 2/8 jobs done · running WS109/2 338 s, WS109/0 265 s
+[run_gates] 2/8 jobs done · running WS109/2 368 s, WS109/0 295 s
+[run_gates] 2/8 jobs done · running WS109/2 398 s, WS109/0 325 s
+[run_gates] 2/8 jobs done · running WS109/2 428 s, WS109/0 355 s
+[run_gates] 2/8 jobs done · running WS109/2 458 s, WS109/0 385 s
+[run_gates] 3/8 jobs done · running WS109/2 488 s, WS109/3 20 s
+[run_gates] 3/8 jobs done · running WS109/2 518 s, WS109/3 50 s
+[run_gates] 3/8 jobs done · running WS109/2 548 s, WS109/3 80 s
+[run_gates] 3/8 jobs done · running WS109/2 578 s, WS109/3 110 s
+[run_gates] 3/8 jobs done · running WS109/2 608 s, WS109/3 140 s
+[run_gates] 3/8 jobs done · running WS109/2 638 s, WS109/3 170 s
+[run_gates] 3/8 jobs done · running WS109/2 668 s, WS109/3 200 s
+[run_gates] 3/8 jobs done · running WS109/2 698 s, WS109/3 230 s
+[run_gates] 3/8 jobs done · running WS109/2 728 s, WS109/3 260 s
+[run_gates] 3/8 jobs done · running WS109/2 759 s, WS109/3 290 s
+[run_gates] 4/8 jobs done · running WS109/3 320 s
+[run_gates] 4/8 jobs done · running WS109/3 350 s
+[run_gates] 4/8 jobs done · running WS109/3 380 s
+[run_gates] 4/8 jobs done · running WS109/3 410 s
+[run_gates] 4/8 jobs done · running WS109/3 440 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 28 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 58 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 88 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 118 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 148 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 178 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 208 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 238 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 268 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 298 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 328 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 358 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 388 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 418 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 448 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 478 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 508 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 538 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 568 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 598 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 628 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 658 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 688 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 718 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 748 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 778 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 808 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 838 s
+[run_gates] 5/8 jobs done · running TREECRASH/2 868 s
+[run_gates] 6/8 jobs done · running TREECRASH/0 9 s
+[run_gates] 6/8 jobs done · running TREECRASH/0 39 s
+[run_gates] 6/8 jobs done · running TREECRASH/0 69 s
+[run_gates] 6/8 jobs done · running TREECRASH/0 99 s
+[run_gates] 6/8 jobs done · running TREECRASH/0 129 s
+[run_gates] 6/8 jobs done · running TREECRASH/0 159 s
+[run_gates] 6/8 jobs done · running TREECRASH/0 189 s
+[run_gates] 6/8 jobs done · running TREECRASH/0 219 s
+[run_gates] 6/8 jobs done · running TREECRASH/0 249 s
+[run_gates] 6/8 jobs done · running TREECRASH/0 279 s
+[run_gates] 6/8 jobs done · running TREECRASH/0 309 s
+[run_gates] 6/8 jobs done · running TREECRASH/0 339 s
+[run_gates] 6/8 jobs done · running TREECRASH/0 369 s
+[run_gates] 6/8 jobs done · running TREECRASH/0 399 s
+[run_gates] 6/8 jobs done · running TREECRASH/0 429 s
+[run_gates] 6/8 jobs done · running TREECRASH/0 459 s
+[run_gates] 6/8 jobs done · running TREECRASH/0 489 s
+[run_gates] 6/8 jobs done · running TREECRASH/0 520 s
+[run_gates] 6/8 jobs done · running TREECRASH/0 550 s
+[run_gates] 7/8 jobs done · running TREECRASH/1 9 s
+[run_gates] 7/8 jobs done · running TREECRASH/1 39 s
+[run_gates] 7/8 jobs done · running TREECRASH/1 69 s
+[run_gates] 7/8 jobs done · running TREECRASH/1 99 s
+[run_gates] 7/8 jobs done · running TREECRASH/1 129 s
+[run_gates] 7/8 jobs done · running TREECRASH/1 159 s
+[run_gates] 7/8 jobs done · running TREECRASH/1 189 s
+[run_gates] 7/8 jobs done · running TREECRASH/1 219 s
+[run_gates] 7/8 jobs done · running TREECRASH/1 249 s
+[run_gates] 7/8 jobs done · running TREECRASH/1 279 s
+[run_gates] 7/8 jobs done · running TREECRASH/1 309 s
+[run_gates] 7/8 jobs done · running TREECRASH/1 339 s
 === TREECRASH ===
---- shard 0/3 (424.2 s) ---
-(318 s, 6 of 18 build parts of 2 builds [shard 0/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
-Cub (a 17 s, c 72 s, b 47 s):
+--- shard 0/3 (571.0 s) ---
+(435 s, 6 of 18 build parts of 2 builds [shard 0/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
+Cub (a 25 s, c 126 s, b 60 s):
 1. the table
   ok    404 members, every one with a section and a GEN_CRASH material (tubeFabric, wood)
 2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
@@ -106,7 +147,7 @@ Cub (a 17 s, c 72 s, b 47 s):
   ok    the wing 2.5 m out: CRASHED (a wing member broke at 1.37 s), 54 members broken (36 of the wing), 13.8 kJ of plastic work, 16.05 g; finite; the kinetic energy at most 100.0 % of the impact's
 5. reset heals
   ok    after a crash, reset() and the same taxi: the fresh sim's bits (dcdc962c20ff / dcdc962c20ff)
-Cessna floats (a 62 s, c 318 s, b 33 s):
+Cessna floats (a 99 s, c 435 s, b 40 s):
 1. the table
   ok    543 members, every one with a section and a GEN_CRASH material (alloy, tubeFabric)
 2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
@@ -125,14 +166,14 @@ Cessna floats (a 62 s, c 318 s, b 33 s):
   ok    cub/trunk0 against the reference: broken p 0.910, pieces p 0.766, work p 0.462, mountOff p 1.000, cowlOff p 1.000
   ok    Jodel, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 81 [65-111], pieces 5 [4-8], work 3.8 [2.8-5.0], mountOff 0/16, cowlOff 0/16 (kJ for the work)
   ok    jodel/trunk25 against the reference: broken p 0.836, pieces p 0.969, work p 0.356, mountOff p 1.000, cowlOff p 1.000
-        (the ensembles: 107 s)
+        (the ensembles: 136 s)
   24/24 checks
 GATE TREECRASH: PASS
 [stderr]
 SHARD 0/3: 8 of 24 heavy jobs
---- shard 1/3 (260.1 s) ---
-(148 s, 6 of 18 build parts of 2 builds [shard 1/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
-Jodel (a 37 s, c 148 s, b 41 s):
+--- shard 1/3 (348.4 s) ---
+(211 s, 6 of 18 build parts of 2 builds [shard 1/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
+Jodel (a 52 s, c 211 s, b 56 s):
 1. the table
   ok    502 members, every one with a section and a GEN_CRASH material (wood, tubeFabric)
 2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
@@ -149,7 +190,7 @@ Jodel (a 37 s, c 148 s, b 41 s):
   ok    the wing 2.5 m out: CRASHED (a wing member broke at 1.35 s), 59 members broken (50 of the wing), 4.5 kJ of plastic work, 4.73 g; finite; the kinetic energy at most 100.0 % of the impact's
 5. reset heals
   ok    after a crash, reset() and the same taxi: the fresh sim's bits (8c00a2d72071 / 8c00a2d72071)
-twin floatplane (a 32 s, c 142 s, b 31 s):
+twin floatplane (a 48 s, c 207 s, b 39 s):
 1. the table
   ok    500 members, every one with a section and a GEN_CRASH material (tubeFabric, wood)
 2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
@@ -167,15 +208,15 @@ twin floatplane (a 32 s, c 142 s, b 31 s):
   FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
   ok    metal Cessna, 30 m/s trunk, the centreline: every member crashed, a wing member broken, finite, the energy bounded - broken 145 [117-164], pieces 10 [8-12], work 71.9 [42.2-90.6], mountOff 15/16, cowlOff 15/16 (kJ for the work)
   FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
-        (the ensembles: 112 s)
+        (the ensembles: 137 s)
   21/23 checks
 GATE TREECRASH: FAIL
 [stderr]
 SHARD 1/3: 8 of 24 heavy jobs
 (exit code 1)
---- shard 2/3 (551.7 s) ---
-(415 s, 6 of 18 build parts of 2 builds [shard 2/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
-metal Cessna (a 43 s, c 175 s, b 49 s):
+--- shard 2/3 (889.2 s) ---
+(685 s, 6 of 18 build parts of 2 builds [shard 2/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
+metal Cessna (a 55 s, c 259 s, b 69 s):
 1. the table
   ok    495 members, every one with a section and a GEN_CRASH material (alloy, tubeFabric)
 2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
@@ -192,7 +233,7 @@ metal Cessna (a 43 s, c 175 s, b 49 s):
   ok    the wing 2.5 m out: CRASHED (a gear member broke at 1.23 s), 35 members broken (20 of the wing), 19.4 kJ of plastic work, 7.18 g; finite; the kinetic energy at most 100.0 % of the impact's
 5. reset heals
   ok    after a crash, reset() and the same taxi: the fresh sim's bits (3360c48b5918 / 3360c48b5918)
-Super Petrel (a 102 s, c 415 s, b 120 s):
+Super Petrel (a 154 s, c 685 s, b 184 s):
 1. the table
   ok    845 members, every one with a section and a GEN_CRASH material (carbon, tubeFabric)
 2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
@@ -214,7 +255,7 @@ Super Petrel (a 102 s, c 415 s, b 120 s):
   ok    jodel/trunk0 against the reference: broken p 0.317, pieces p 0.465, work p 0.611, mountOff p 1.000, cowlOff p 1.000
   ok    metal Cessna, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 64 [36-105], pieces 5 [4-8], work 20.1 [7.8-36.0], mountOff 0/16, cowlOff 0/16 (kJ for the work)
   ok    metal/trunk25 against the reference: broken p 0.428, pieces p 0.224, work p 0.638, mountOff p 1.000, cowlOff p 1.000
-        (the ensembles: 136 s)
+        (the ensembles: 204 s)
   25/26 checks
 GATE TREECRASH: FAIL
 [stderr]
@@ -223,10 +264,10 @@ SHARD 2/3: 8 of 24 heavy jobs
 === SKISARDENT ===
 the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
 GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
-  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":1036.9,"maxSkiSinkCm":19.3,"maxSoftZcm":19.3,"skiPos":[1,1],"landing":{"run":89,"sink":-1.36,"V":22,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":27,"stopLeft":93},"stopLeft":35,"wallS":835}
-  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":73.32,"ph":"TAXI","V":0.52,"tail":{"s":69.1,"off":-4,"clr":0.11,"ground":1038.7},"cg":{"s":74.6,"off":-7.3},"reason":null},"damage":{"yields":34,"breaks":0,"over":false,"reason":null},"phase":"TAXI","t":150,"maxSkiSinkCm":21.2,"maxSoftZcm":21.2,"skiPos":[],"roll":null,"vLiftoff":null,"tRoll":null,"holdSlide":null,"to15m":null,"stripLeftAtLiftoff":null,"wallS":388}
-  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":1036.9,"ph":"ROLLOUT","V":6.83,"tail":{"s":195.8,"off":3.1,"clr":0.44,"ground":1053.6},"cg":{"s":202.3,"off":4},"reason":null},"damage":{"yields":4579,"breaks":11,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"ROLLOUT","t":1041.1,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":808}
-  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":135,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"roll":49,"vLiftoff":28,"tRoll":93.2,"holdSlide":29.2,"to15m":215,"stripLeftAtLiftoff":127,"wallS":358}
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":1036.9,"maxSkiSinkCm":19.3,"maxSoftZcm":19.3,"skiPos":[1,1],"landing":{"run":89,"sink":-1.36,"V":22,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":27,"stopLeft":93},"stopLeft":35,"wallS":1212}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":73.32,"ph":"TAXI","V":0.52,"tail":{"s":69.1,"off":-4,"clr":0.11,"ground":1038.7},"cg":{"s":74.6,"off":-7.3},"reason":null},"damage":{"yields":34,"breaks":0,"over":false,"reason":null},"phase":"TAXI","t":150,"maxSkiSinkCm":21.2,"maxSoftZcm":21.2,"skiPos":[],"roll":null,"vLiftoff":null,"tRoll":null,"holdSlide":null,"to15m":null,"stripLeftAtLiftoff":null,"wallS":520}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":1036.9,"ph":"ROLLOUT","V":6.83,"tail":{"s":195.8,"off":3.1,"clr":0.44,"ground":1053.6},"cg":{"s":202.3,"off":4},"reason":null},"damage":{"yields":4579,"breaks":11,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"ROLLOUT","t":1041.1,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":1198}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":135,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"roll":49,"vLiftoff":28,"tRoll":93.2,"holdSlide":29.2,"to15m":215,"stripLeftAtLiftoff":127,"wallS":499}
   ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 27 m in at 22 m/s, run 89 m, stopped with 35 m left, no damage
   ok   ...the skis in powder: a 19.3 cm rut (the fresh top's decimetres, not the layer's bottom)
   FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
@@ -235,11 +276,11 @@ GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), 
 GATE SKISARDENT: FAIL (2)
 (exit code 1)
 === WS109 ===
---- shard 0/4 (350.4 s) ---
+--- shard 0/4 (394.8 s) ---
 WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
-  .. chinook:w2:expert:w2: completed, 0 GA (146 s)
-  .. chinook:w2:student:w2: rejected-takeoff, 0 GA (58 s)
-  .. pa18f:SEA:student:SEA: completed, 0 GA (146 s)
+  .. chinook:w2:expert:w2: completed, 0 GA (178 s)
+  .. chinook:w2:student:w2: rejected-takeoff, 0 GA (54 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (163 s)
   ok   1 chinook:w2:expert:w2 down first time  (completed, 0 GA)
   ok   1 chinook:w2:expert:w2 touched within -30..80 m of the aim  (49 m)
   ok   1 chinook:w2:expert:w2 flared: touchdown sink under 1 m/s  (0.75 m/s)
@@ -251,11 +292,11 @@ WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing
 GATE WS109: PASS
 [stderr]
 SHARD 0/4: 2 of 8 heavy jobs
---- shard 1/4 (723.4 s) ---
+--- shard 1/4 (1163.3 s) ---
 WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
-  .. c172:HOME:student: completed, 0 GA (177 s)
-  .. jodel:w4:expert: completed, 0 GA (287 s)
-  .. jodel:w4:student: completed, 0 GA (260 s)
+  .. c172:HOME:student: completed, 0 GA (289 s)
+  .. jodel:w4:expert: completed, 0 GA (454 s)
+  .. jodel:w4:student: completed, 0 GA (419 s)
   ok   2 c172:HOME:student every final rolled out 30 s or more from the aim  (41.3 s)
   ok   3 c172:HOME:student landed first time  (completed, 0 GA)
   ok   4 the Expert Jodel rolls on power to the top of Mountainside  ({"end":"top","short":2}, completed)
@@ -268,11 +309,11 @@ WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing
 GATE WS109: PASS
 [stderr]
 SHARD 1/4: 2 of 8 heavy jobs
---- shard 2/4 (514.9 s) ---
+--- shard 2/4 (781.9 s) ---
 WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
-  .. jodel:HOME:expert: completed, 0 GA (142 s)
-  .. jodel:tw_ski:expert: completed, 0 GA (197 s)
-  .. jodel:tw_ski:student: completed, 0 GA (177 s)
+  .. jodel:HOME:expert: completed, 0 GA (233 s)
+  .. jodel:tw_ski:expert: completed, 0 GA (302 s)
+  .. jodel:tw_ski:student: completed, 0 GA (247 s)
   ok   2 jodel:HOME:expert every final rolled out 30 s or more from the aim  (53 s)
   ok   3 jodel:HOME:expert landed first time  (completed, 0 GA)
   ok   4 the Expert Jodel rolls on power to the top of Skyline  ({"end":"top","short":2}, completed)
@@ -285,10 +326,10 @@ WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing
 GATE WS109: PASS
 [stderr]
 SHARD 2/4: 2 of 8 heavy jobs
---- shard 3/4 (339.5 s) ---
+--- shard 3/4 (442.7 s) ---
 WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
-  .. cub:HOME:expert: completed, 0 GA (78 s)
-  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (261 s)
+  .. cub:HOME:expert: completed, 0 GA (114 s)
+  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (329 s)
   ok   2 cub:HOME:expert every final rolled out 30 s or more from the aim  (65.1 s)
   ok   3 cub:HOME:expert landed first time  (completed, 0 GA)
   ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
@@ -298,10 +339,10 @@ GATE WS109: PASS
 SHARD 3/4: 2 of 8 heavy jobs
 
 ──────── summary ────────
-TREECRASH FAIL   551.7 s  [3 shards]
-SKISARDENT FAIL   864.0 s
-WS109     PASS   723.4 s  [4 shards]
-total           2139.1 s
-wall            2649.3 s  (jobs 2)
+TREECRASH FAIL   889.2 s  [3 shards]
+SKISARDENT FAIL  1236.9 s
+WS109     PASS  1163.3 s  [4 shards]
+total           3289.4 s
+wall            3883.0 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
