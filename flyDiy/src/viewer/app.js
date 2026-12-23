@@ -20189,9 +20189,21 @@
           const act = ap.frame && ap.frame.k === apr.k && a.id === (ap.route && ap.route.to && ap.route.to.id);
           g.strokeStyle = act ? 'rgba(143,215,255,.95)' : 'rgba(143,215,255,.45)';
           g.lineWidth = (act ? 2 : 1.2) * mk; g.setLineDash([4 * mk, 3 * mk]);
-          g.beginPath(); g.moveTo(PX(apr.aimAP[0], apr.aimAP[1]), PY(apr.aimAP[0], apr.aimAP[1]));
-          g.lineTo(PX(apr.aimAP[0] - apr.u[0] * 2500, apr.aimAP[1] - apr.u[1] * 2500),
-                   PY(apr.aimAP[0] - apr.u[0] * 2500, apr.aimAP[1] - apr.u[1] * 2500));
+          // WS-546: AN END WHOSE APPROACH IS SET (the record: fly.ends[k], kit.papiGs[k]) shows the line the pilot flies - from the
+          // base point (or the set final's start) to the set aim (planApproach, 43_pilot) - in place of the computed slope's 2.5 km
+          const kRec = (apr.u[0] * Math.cos(a.hdg) + apr.u[1] * Math.sin(a.hdg)) > 0 ? 0 : 1;
+          const setEnd = (a.fly && Array.isArray(a.fly.ends) && a.fly.ends[kRec]) || (a.kit && Array.isArray(a.kit.papiGs) && a.kit.papiGs[kRec] != null);
+          let PA = null;
+          if (setEnd && typeof planApproach === 'function') { try { PA = planApproach(world, a, kRec); } catch (e) { PA = null; } }
+          g.beginPath();
+          if (PA && PA.path && PA.path.length > 1) {
+            const p0 = PA.path[0], p1 = PA.path[PA.path.length - 1];
+            g.moveTo(PX(p1[0], p1[1]), PY(p1[0], p1[1])); g.lineTo(PX(p0[0], p0[1]), PY(p0[0], p0[1]));
+          } else {
+            g.moveTo(PX(apr.aimAP[0], apr.aimAP[1]), PY(apr.aimAP[0], apr.aimAP[1]));
+            g.lineTo(PX(apr.aimAP[0] - apr.u[0] * 2500, apr.aimAP[1] - apr.u[1] * 2500),
+                     PY(apr.aimAP[0] - apr.u[0] * 2500, apr.aimAP[1] - apr.u[1] * 2500));
+          }
           g.stroke(); g.setLineDash([]);
           g.beginPath(); g.arc(PX(apr.td[0], apr.td[1]), PY(apr.td[0], apr.td[1]), 3 * mk, 0, 6.283);
           g.fillStyle = act ? '#8fd7ff' : 'rgba(143,215,255,.6)'; g.fill();
