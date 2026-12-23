@@ -1,2 +1,82 @@
 cmd (from flyDiy/): GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TOW
 [run_gates] 0/3 jobs done · running TOW/0 30 s, TOW/1 30 s
+[run_gates] 0/3 jobs done · running TOW/0 60 s, TOW/1 60 s
+[run_gates] 0/3 jobs done · running TOW/0 90 s, TOW/1 90 s
+[run_gates] 0/3 jobs done · running TOW/0 120 s, TOW/1 120 s
+[run_gates] 0/3 jobs done · running TOW/0 150 s, TOW/1 150 s
+[run_gates] 0/3 jobs done · running TOW/0 180 s, TOW/1 180 s
+[run_gates] 0/3 jobs done · running TOW/0 210 s, TOW/1 210 s
+[run_gates] 0/3 jobs done · running TOW/0 240 s, TOW/1 240 s
+[run_gates] 0/3 jobs done · running TOW/0 270 s, TOW/1 270 s
+[run_gates] 0/3 jobs done · running TOW/0 300 s, TOW/1 300 s
+[run_gates] 0/3 jobs done · running TOW/0 330 s, TOW/1 330 s
+[run_gates] 0/3 jobs done · running TOW/0 360 s, TOW/1 360 s
+[run_gates] 0/3 jobs done · running TOW/0 390 s, TOW/1 390 s
+[run_gates] 0/3 jobs done · running TOW/0 420 s, TOW/1 420 s
+[run_gates] 0/3 jobs done · running TOW/0 450 s, TOW/1 450 s
+[run_gates] 0/3 jobs done · running TOW/0 480 s, TOW/1 480 s
+[run_gates] 0/3 jobs done · running TOW/0 510 s, TOW/1 510 s
+[run_gates] 0/3 jobs done · running TOW/0 540 s, TOW/1 540 s
+[run_gates] 0/3 jobs done · running TOW/0 571 s, TOW/1 571 s
+[run_gates] 0/3 jobs done · running TOW/0 601 s, TOW/1 601 s
+[run_gates] 0/3 jobs done · running TOW/0 631 s, TOW/1 631 s
+[run_gates] 0/3 jobs done · running TOW/0 661 s, TOW/1 661 s
+[run_gates] 1/3 jobs done · running TOW/0 691 s, TOW/2 18 s
+[run_gates] 2/3 jobs done · running TOW/2 48 s
+[run_gates] 2/3 jobs done · running TOW/2 78 s
+[run_gates] 2/3 jobs done · running TOW/2 108 s
+[run_gates] 2/3 jobs done · running TOW/2 138 s
+[run_gates] 2/3 jobs done · running TOW/2 168 s
+[run_gates] 2/3 jobs done · running TOW/2 198 s
+[run_gates] 2/3 jobs done · running TOW/2 228 s
+[run_gates] 2/3 jobs done · running TOW/2 258 s
+[run_gates] 2/3 jobs done · running TOW/2 288 s
+[run_gates] 2/3 jobs done · running TOW/2 318 s
+[run_gates] 2/3 jobs done · running TOW/2 348 s
+[run_gates] 2/3 jobs done · running TOW/2 378 s
+[run_gates] 2/3 jobs done · running TOW/2 408 s
+[run_gates] 2/3 jobs done · running TOW/2 438 s
+[run_gates] 2/3 jobs done · running TOW/2 468 s
+[run_gates] 2/3 jobs done · running TOW/2 498 s
+[run_gates] 2/3 jobs done · running TOW/2 529 s
+[run_gates] 2/3 jobs done · running TOW/2 559 s
+[run_gates] 2/3 jobs done · running TOW/2 589 s
+[run_gates] 2/3 jobs done · running TOW/2 619 s
+[run_gates] 2/3 jobs done · running TOW/2 649 s
+[run_gates] 2/3 jobs done · running TOW/2 679 s
+[run_gates] 2/3 jobs done · running TOW/2 709 s
+[run_gates] 2/3 jobs done · running TOW/2 739 s
+[run_gates] 2/3 jobs done · running TOW/2 769 s
+=== TOW ===
+--- shard 0/3 (698.2 s) ---
+ok   LAUNCH   the motorglider (engine off, 304 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 13.1 s, 24.7 m/s, 175 m down the runway; released at 364 m, 47 s (the top of the launch (the line 65 deg up)); 370 m at most; the line 4.88 kN at most (weak link 6.0 kN, k 2500 N/m, c 872 N s/m); the car on the runway (0 corner samples off it)
+ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.2-34.4 m/s, bank 0.7 deg at most, 353 m at the end
+ok   RELEASE  the key at 100 m: off at 100.1 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
+ok   WEAK     a 1.2 kN weak link: the weak link broke (3.6 kN) at 1.6 s, 1.0 m up - the glider let go, never dragged past its link
+ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 49 s: CLIMB -> GLIDE; 40 s after the release 301 m up at 24.9 m/s
+ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.3 (0.0), 0.8 deg (13.1 s at 24.7 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 2.9 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.7 (0.7), 3.4 deg (15.0 s at 26.5 m/s); archaeopteryx - CG release: at rest -7.9 deg; to 10 m/s: pitch -10.8 at its lowest (2.9 under its base), bank 4.4 deg; to the lift-off: -10.8 (2.9), 4.4 deg (8.8 s at 16.9 m/s) | the nose hook (before): at rest -7.9 deg; to 10 m/s: pitch -8.4 at its lowest (0.5 under its base), bank 6.9 deg; to the lift-off: -8.4 (0.5), 6.9 deg (8.8 s at 17.2 m/s)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+FAIL PERF     the glider's frame 8.009 ms without the line, 14.747 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+[stderr]
+SHARD 0/3: 2 of 5 heavy jobs
+(exit code 1)
+--- shard 1/3 (672.6 s) ---
+ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.3: burn 357 m, downwind 191 m, base 102 m, final 66 m; landed on the runway, 878 m in (364 past the aim), 2.4 m off the centreline, sink 0.24 m/s, 1037 m left (completed)
+ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
+GATE TOW: PASS
+[stderr]
+SHARD 1/3: 2 of 5 heavy jobs
+--- shard 2/3 (787.9 s) ---
+ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 15.5: burn 344 m, downwind 122 m, base 78 m, final 63 m; landed on the runway, 909 m in (395 past the aim), 0.0 m off the centreline, sink 0.37 m/s, 1307 m left (completed)
+GATE TOW: PASS
+[stderr]
+SHARD 2/3: 1 of 5 heavy jobs
+
+──────── summary ────────
+TOW       FAIL   787.9 s  [3 shards]
+total            787.9 s
+wall            1460.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+(exit 1)

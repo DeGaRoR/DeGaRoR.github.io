@@ -5,9 +5,9 @@ MEMORY KILLS HERE: line 3 had 2 kernel memory kills (~20:2x and ~20:3xZ, ROUNDTR
 UISMOKE-PHONEFLY: test_ui_smoke.js --phonefly prints its base id, so its block's own line is "GATE UISMOKE: FAIL", on master (b/line2.log) AND in heatnet-10's line18 log (heatnet-10's summary calls it NO VERDICT (THROW)). Both throw the same "Error: the phone test flight is not on the test field (flat true)". The branch column counts its run and its re-run.
 heatnet-10's own branch-only reds on PATCHWORKER ("FAIL the inline child: exit null") and PAVEXACT ("FAIL the new child: exit null") are killed children too (exit null): look at them before calling them the branch's.
 
-master: 26 FAIL, 6 NOT, 6 PASS of 38 gates
+master: 31 FAIL, 6 PASS, 1 NOT of 38 gates
 
-gates with branch-only reds: TOW, SKIS, DMGWALL, DMGDAMP, DMGTYRE, DMGSCAR, ROUNDTRIP, PAVEXACT, PATCHWORKER, REALREFS, PARTS, ENGUNITS, INSTANT
+gates with branch-only reds: SKIS, ROUNDTRIP, PAVEXACT, PATCHWORKER, REALREFS, PARTS, ENGUNITS, INSTANT
 
 gate              master 30bc6dbc9          branch (heatnet-10, b14221be0)
 ------------------------------------------------------------------------------------
@@ -21,17 +21,17 @@ TAILWHEEL         FAIL [FAIL (1)]             FAIL [FAIL (1)]
 FLIGHTQ           FAIL [FAIL (1)]             FAIL [FAIL (1)]
 DESTTO            FAIL [PASS / FAIL / PASS]   FAIL [PASS / FAIL / PASS]
 ROUTE             FAIL [PASS / FAIL / FAIL]   FAIL [PASS / FAIL / FAIL]
-TOW               NOT RUN                     FAIL [FAIL / PASS / PASS]
+TOW               FAIL [FAIL / PASS / PASS]   FAIL [FAIL / PASS / PASS]
 UISMOKE-PHONEFLY  FAIL [FAIL]                 FAIL [FAIL / FAIL]
 TREECRASH         FAIL [PASS / FAIL / FAIL]   FAIL [PASS / FAIL / FAIL]
 DMGGEAR           FAIL [FAIL]                 FAIL [FAIL]
 SKIS              PASS [PASS]                 FAIL [FAIL (7)]
 DMGCLUSTERS       FAIL [FAIL]                 FAIL [FAIL]
 DMGSETTLE         FAIL [FAIL]                 FAIL [FAIL]
-DMGWALL           NOT RUN                     FAIL [FAIL]
-DMGDAMP           NOT RUN                     FAIL [FAIL (4)]
-DMGTYRE           NOT RUN                     FAIL [FAIL (5)]
-DMGSCAR           NOT RUN                     FAIL [FAIL (2 of 111)]
+DMGWALL           FAIL [FAIL]                 FAIL [FAIL]
+DMGDAMP           FAIL [FAIL (4)]             FAIL [FAIL (4)]
+DMGTYRE           FAIL [FAIL (5)]             FAIL [FAIL (5)]
+DMGSCAR           FAIL [FAIL (2 of 111)]      FAIL [FAIL (2 of 111)]
 FRAMECOST         FAIL [FAIL (15)]            FAIL [FAIL (15)]
 ROUNDTRIP         FAIL [FAIL (2)]             FAIL [FAIL (5)]
 PAVEXACT          PASS [PASS]                 FAIL [FAIL]
@@ -122,9 +122,11 @@ INSTANT           NOT RUN                     FAIL [FAIL (4 row(s) differ)]
     FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
     FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
 
-[TOW] master NOT RUN | branch FAIL -> BRANCH-ONLY ROWS
-  BRANCH-ONLY (1):
+[TOW] master FAIL | branch FAIL -> same rows as master (master's red)
+  word for word on both (1):
     FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+  only on master (1):
+    FAIL PERF     the glider's frame 8.009 ms without the line, 14.747 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
 
 [UISMOKE-PHONEFLY] master FAIL | branch FAIL -> same rows as master (master's red)
   word for word on both (2):
@@ -167,28 +169,28 @@ INSTANT           NOT RUN                     FAIL [FAIL (4 row(s) differ)]
     FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
     FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
 
-[DMGWALL] master NOT RUN | branch FAIL -> BRANCH-ONLY ROWS
-  BRANCH-ONLY (2):
+[DMGWALL] master FAIL | branch FAIL -> same rows as master (master's red)
+  word for word on both (2):
     FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
     FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
 
-[DMGDAMP] master NOT RUN | branch FAIL -> BRANCH-ONLY ROWS
-  BRANCH-ONLY (4):
+[DMGDAMP] master FAIL | branch FAIL -> same rows as master (master's red)
+  word for word on both (4):
     FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
     FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
     FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
     FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
 
-[DMGTYRE] master NOT RUN | branch FAIL -> BRANCH-ONLY ROWS
-  BRANCH-ONLY (5):
+[DMGTYRE] master FAIL | branch FAIL -> same rows as master (master's red)
+  word for word on both (5):
     FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
     FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
     FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
     FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
 
-[DMGSCAR] master NOT RUN | branch FAIL -> BRANCH-ONLY ROWS
-  BRANCH-ONLY (2):
+[DMGSCAR] master FAIL | branch FAIL -> same rows as master (master's red)
+  word for word on both (2):
     FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
     FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
 

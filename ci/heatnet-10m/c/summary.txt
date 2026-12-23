@@ -1,4 +1,4 @@
-IN PROGRESS — JOB heatnet-10m part C (LANDING), ref 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master, built). 3 PASS, 7 FAIL, 4 PENDING.
+DONE — JOB heatnet-10m part C (LANDING), ref 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master, built). 3 PASS, 11 FAIL.
 Verdict = each gate's / shard's own GATE line. THROW, kill or missing = NO VERDICT; ETIMEDOUT = CUT. Gate timeout 10800 s (runner copy).
 
 line | gate/shard       | verdict | its own GATE line
@@ -13,10 +13,10 @@ C1   | TAILWHEEL        | FAIL | GATE TAILWHEEL: FAIL (1)
 C2   | DMGGEAR          | FAIL | GATE DMGGEAR: FAIL
 C2   | DMGCLUSTERS      | FAIL | GATE DMGCLUSTERS: FAIL
 C2   | DMGSETTLE        | FAIL | GATE DMGSETTLE: FAIL
-C3   | DMGWALL          | PENDING | (waiting)
-C3   | DMGDAMP          | PENDING | (waiting)
-C3   | DMGTYRE          | PENDING | (waiting)
-C3   | DMGSCAR          | PENDING | (waiting)
+C3   | DMGWALL          | FAIL | GATE DMGWALL: FAIL
+C3   | DMGDAMP          | FAIL | GATE DMGDAMP: FAIL (4)
+C3   | DMGTYRE          | FAIL | GATE DMGTYRE: FAIL (5)
+C3   | DMGSCAR          | FAIL | GATE DMGSCAR: FAIL (2 of 111)
 
 ==== FAIL rows, word for word ====
 -- C1 DESTTO/1 of 3 --
@@ -42,3 +42,20 @@ C3   | DMGSCAR          | PENDING | (waiting)
 -- C2 DMGSETTLE --
   FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
   FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
+-- C3 DMGWALL --
+  FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
+  FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
+-- C3 DMGDAMP --
+FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+-- C3 DMGTYRE --
+FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+-- C3 DMGSCAR --
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar

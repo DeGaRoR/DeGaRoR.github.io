@@ -6,3 +6,5 @@ line 2 end 2026-12-23T20:15:49Z
 line 3 start 2026-12-23T20:15:49Z: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STRIPWORKER,PAVEXACT,ROUNDTRIP,FRAMECOST,TAKEOFF,LINEUP
 line 3 end 2026-12-23T21:10:42Z
 line 4 start 2026-12-23T21:10:42Z: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TOW
+line 4 end 2026-12-23T21:35:03Z
+line 5 start 2026-12-23T21:35:03Z: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
