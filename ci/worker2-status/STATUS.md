@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 23:19Z
+# WORKER-2 status, 2026-12-23 23:32Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -865,6 +865,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - zones-full-1-d (HELPER-D) L16-L18 in: 8a1f577e1, total PASS 133 / FAIL 13 / NV 0, no reruns. New: MAPBAKE, ROUNDTRIP (2), TAILWHEEL (1), FLIGHTQ (1), TAXICLEAR (shards FAIL 17/5/1/PASS), LINEUP (9), DMGSCAR (2 of 111), PILOTPAGE (4); L13 INSTANT's DIFFER rows now in its summary. L19 running
 - zones-full-1 L08 DONE 22:39 (22:09-22:39): 20 of 22 PASS; FAIL: DMGTYRE (5), WS109 (1 of 4 shards); no cut. WORKER-2's lines L01-L08 all in. DERIVED shards 0-4 STARTED 22:39 in the main lane (directly with node, timeout 3000 each, only while it fits the cap; leftovers next task), then 5-8
 - reds-ws582-2 slot 2 ended 23:19 (partial 1ff0ffbd1, 78 runs kept). Split a so far: da62 MINIMAL SET (4): cabin.h, cabin.halfW, cabin.len, cabin.noseGap (designBake undefined vs game birth 1.3155 / 0.6525 / 2.4212 / 1.043); twinBush MINIMAL SET (1): cabin.len (undefined vs 3.2035). The union on the 6 other cards (cross) is next; slot 3 STARTED 23:19
+- 23:32 check: HELPER-A a2 4faa67e3e, 8 of 13: OPENORDER shards 0/1/2 rerun clean = FAIL (2)/(3)/(1) (exit 1, own GATE lines), RWYTREES 1/5 PASS, DERIVED 9-12 PASS. Here DERIVED 0-2 PASS (~15 min each), 3 running. HELPER-D at 8a1f577e1 (L19+). brutus1-g1/g5 still queued
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
