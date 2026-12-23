@@ -173,14 +173,15 @@ async function load(o) {
       if (set) return; set = true;
       installIDB(P);
       // (KEY-BEFORE-BODY rows: o.charFail - every character file's fetch (media/chars/) fails: 'fast' at once, 'slow' once this
-      // page's snapshot is taken or handed (FLYDIY_FLYHAND.hit / capturedOwn), the page's own clock polled)
+      // page's snapshot is taken or handed (FLYDIY_FLYHAND.hit / capturedOwn), the page's own clock polled; 8 s of that clock at
+      // most - pl-fly-10: something in the boot before the snapshot waited on a character file and the page never came up)
       if (o.charFail) for (const nm of ['ASSET_FETCH', 'ASSET_FETCH_FRESH']) { let fn;
         Object.defineProperty(P.win, nm, { configurable: true, enumerable: true, get: () => fn, set: v => {
           fn = typeof v !== 'function' ? v : function (url) {
             if (!/\/chars\//.test(String(url))) return v.apply(this, arguments);
             const PR = P.win.Promise, err = () => new P.win.Error('FLYHAND: the character fetch made to fail (' + o.charFail + ')');
             if (o.charFail === 'fast') return PR.reject(err());
-            return new PR((res, rej) => { const tick = () => { const F = P.win.FLYDIY_FLYHAND; if (F && (F.hit > 0 || F.capturedOwn > 0)) rej(err()); else P.win.setTimeout(tick, 50); }; tick(); });
+            const t0 = P.clock.t; return new PR((res, rej) => { const tick = () => { const F = P.win.FLYDIY_FLYHAND; if (F && (F.hit > 0 || F.capturedOwn > 0)) { (o.failAt = o.failAt || []).push(Math.round(P.clock.t)); rej(err()); } else if (P.clock.t - t0 > 8000) { (o.failAt = o.failAt || []).push('rescue ' + Math.round(P.clock.t)); rej(err()); } else P.win.setTimeout(tick, 50); }; tick(); });
           }; } }); }
       for (const [k, v] of Object.entries(o.session || {})) P.win.sessionStorage.setItem(k, v);
       // THE BEACON'S MIRROR AT REST FOR THE CAPTURE (harness only): it turns with the page's clock (_cage_light.js driveRotor) and
@@ -292,6 +293,7 @@ async function desktop() {
     const o = await load(Object.assign({ session: Object.assign({ 'flydiy.phone.fly': intent }, flags) }, more || {}));
     const F = fh(o.W), r = { F: JSON.parse(JSON.stringify(F)), st: state(o.W), vis: o.vis.slice(), recheck: recheckRan(o.W), bodies: String(o.W.CAGE_CREW && o.W.CAGE_CREW.bodies || ''), last: o.box.last, wait: o.W.FLYDIY_CREW_WAIT || null, flight: !!(o.W.PROFILE && o.W.PROFILE.flight) };
     console.log('  the field page (' + label + ') in ' + o.wall + ' ms wall; visuals set ' + JSON.stringify(r.vis) + '; the boot\'s recheck ran ' + (r.recheck.join(',') || 'nothing') + '; seat wait ' + JSON.stringify(r.wait));
+    if (more && more.charFail) console.log('  ' + label + ': the character fetches made to fail at ' + JSON.stringify(more.failAt || []));
     if (F.censusDiff) console.log('  ' + label + ': the census differs - garage only ' + JSON.stringify(F.censusDiff.garage) + ' / field only ' + JSON.stringify(F.censusDiff.field) + ' (objects ' + F.censusDiff.n + ')');
     trips(o.W, label);
     try { o.P.close(); } catch (e) {}
@@ -368,7 +370,7 @@ async function desktop() {
         st.set('last', v8.serialize(r)); X = await arm('carried, another character', {}, CW); } st.set('last', b0); }
     ok(!!X && X.F.hit === 0 && !X.F.early && /snap or bodies/.test(X.F.earlyWhy || '') && X.F.capturedOwn >= 1 && last(X) === last(CH), 'KBB: another character on the garage\'s seat is a MISS - the page captures its own, the same as the hand-over off (' + (X ? 'hit ' + X.F.hit + ', early ' + X.F.early + ', why ' + X.F.earlyWhy + ', own ' + X.F.capturedOwn + ', ' + last(X) + ' / ' + last(CH) : 'no record to rewrite') + ')'); }
   // a character fetch that FAILS at once: no early take (the seat is not on the wire), a miss after, as the page of before
-  const FF = await arm('carried, fetch fails at once', {}, Object.assign({ charFail: 'fast' }, CW)), FO = await arm('carried, fetch fails at once, hand-over off', { 'flydiy.flyhand': '0' }, Object.assign({ charFail: 'fast' }, CW));
+  const FF = await arm('carried, fetch fails at once', {}, Object.assign({ charFail: 'fast', failAt: [] }, CW)), FO = await arm('carried, fetch fails at once, hand-over off', { 'flydiy.flyhand': '0' }, Object.assign({ charFail: 'fast', failAt: [] }, CW));
   // (a retry of the failed file may put the seat back on the wire before the snapshot step: then the early take happens and the
   // second failure leaves the seat undressed - the recheck's own capture, as in the slow case. Either way the end is a miss)
   ok(FF.F.capturedOwn >= 1 && /:-(,|$)/.test(FF.bodies) && (FF.F.hit === 0 || FF.recheck.indexOf('snapshot') >= 0), 'KBB: a fetch that fails at once ends as a MISS - the undressed seat captured on the page (hit ' + FF.F.hit + ', early ' + FF.F.early + ' ' + (FF.F.earlyWhy || '') + ', own ' + FF.F.capturedOwn + ', bodies ' + FF.bodies + ', recheck ' + (FF.recheck.join(',') || 'nothing') + ')');
@@ -376,7 +378,7 @@ async function desktop() {
   ok(!!RF && (RF.same || (RF.nStruct === 0 && RF.over === 0)), 'KBB: ...and flies what the page of before flies with that fetch failing, ' + (RF && RF.same ? 'byte-identical' : RF ? RF.nNum + ' numbers rounded differently, ' + RF.over + ' past the bound, the largest step ' + RF.maxAbs + ', structure ' + RF.nStruct : 'no copy') + ' (' + last(FO) + ' / ' + last(FF) + ')');
   // a SLOW fetch that fails after the early take: the seat stays undressed, the key differs from the garage's, the boot's
   // recheck captures the page's own - the page of before's undressed result (its capture taken later: the (c) bound)
-  const SF = await arm('carried, fetch fails late', {}, Object.assign({ charFail: 'slow' }, CW)), SO = await arm('carried, fetch fails late, hand-over off', { 'flydiy.flyhand': '0' }, Object.assign({ charFail: 'slow' }, CW));
+  const SF = await arm('carried, fetch fails late', {}, Object.assign({ charFail: 'slow', failAt: [] }, CW)), SO = await arm('carried, fetch fails late, hand-over off', { 'flydiy.flyhand': '0' }, Object.assign({ charFail: 'slow', failAt: [] }, CW));
   ok(SF.F.early === true && SF.F.capturedOwn >= 1 && /-/.test(SF.bodies) && SF.recheck.indexOf('snapshot') >= 0, 'KBB: a fetch that fails AFTER the early take ends as a miss - the recheck takes the page\'s own (early ' + SF.F.early + ', own ' + SF.F.capturedOwn + ', bodies ' + SF.bodies + ', recheck ' + (SF.recheck.join(',') || 'nothing') + ')');
   const RS = dv(SO, SF, 'late failure, hand-over off', 'late failure, key first');
   ok(!!RS && (RS.same || (RS.nStruct === 0 && RS.over === 0)), 'KBB: ...and flies the page of before\'s undressed aeroplane, ' + (RS && RS.same ? 'byte-identical' : RS ? RS.nNum + ' numbers rounded differently, ' + RS.over + ' past the bound, the largest step ' + RS.maxAbs + ', structure ' + RS.nStruct : 'no copy') + ' (' + last(SO) + ' / ' + last(SF) + ')');
