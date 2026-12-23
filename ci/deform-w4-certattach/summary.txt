@@ -1,4 +1,4 @@
-PARTIAL deform-w4-certattach: card 3def14c76 vs master 8dec759d6 - gates RUNNING; tour bits identical yes; strict ok yes
+PARTIAL deform-w4-certattach: card 3def14c76 PASS 4 / FAIL 5 / NO VERDICT 1 (of 10); master RUNNING; tour bits identical yes; strict ok yes
 
 2) BITS (probe only), clean env (FLYDIY_CERT / _STRICT / _CACHE unset; env | grep FLYDIY printed nothing: env_bits.txt), card and master
    side by side, each from its own flyDiy/:
@@ -29,4 +29,8 @@ PARTIAL deform-w4-certattach: card 3def14c76 vs master 8dec759d6 - gates RUNNING
           (2) makeSim WITH the cert: did not throw (as required)
    STRICT OK: yes (throws without, does not throw with; the second attachCert read the disk: 16225 ms -> 9 ms).
 
-1) GATES: running (card, then master, alone, clean env; --verbose). The next push adds them.
+1) GATES, card done (card_run.log; 04:59:16Z -> 08:38:19Z, alone, env | grep FLYDIY empty), master running. Card, each from its GATE lines:
+   TOUR FAIL (shard 0: NO VERDICT - "[spawn error] ETIMEDOUT after 3600000 ms"; shard 1 "GATE TOUR: FAIL (4)"; shard 2 "GATE TOUR: FAIL (1)"; shard 3 PASS)
+   ALTIPORT FAIL | UNIFY FAIL | CESSNAVREF PASS | DMGCERTCOST FAIL | COMMITHYGIENE PASS | JOINPARITY FAIL ("GATE JOINPARITY: 3 FAIL") | SIMWORKER PASS
+   APSMOOTH NO VERDICT ("[spawn error] ETIMEDOUT after 1800000 ms", no GATE line) | BUILT PASS
+   The FAIL rows card vs master come with master's run.

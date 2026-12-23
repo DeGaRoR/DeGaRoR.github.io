@@ -1,0 +1,892 @@
+[run_gates] 0/20 jobs done · running APSMOOTH 30 s
+[run_gates] 0/20 jobs done · running APSMOOTH 60 s
+[run_gates] 0/20 jobs done · running APSMOOTH 90 s
+[run_gates] 0/20 jobs done · running APSMOOTH 120 s
+[run_gates] 0/20 jobs done · running APSMOOTH 150 s
+[run_gates] 0/20 jobs done · running APSMOOTH 180 s
+[run_gates] 0/20 jobs done · running APSMOOTH 210 s
+[run_gates] 0/20 jobs done · running APSMOOTH 240 s
+[run_gates] 0/20 jobs done · running APSMOOTH 270 s
+[run_gates] 0/20 jobs done · running APSMOOTH 300 s
+[run_gates] 0/20 jobs done · running APSMOOTH 330 s
+[run_gates] 0/20 jobs done · running APSMOOTH 360 s
+[run_gates] 0/20 jobs done · running APSMOOTH 390 s
+[run_gates] 0/20 jobs done · running APSMOOTH 420 s
+[run_gates] 0/20 jobs done · running APSMOOTH 450 s
+[run_gates] 0/20 jobs done · running APSMOOTH 480 s
+[run_gates] 0/20 jobs done · running APSMOOTH 510 s
+[run_gates] 0/20 jobs done · running APSMOOTH 541 s
+[run_gates] 0/20 jobs done · running APSMOOTH 571 s
+[run_gates] 0/20 jobs done · running APSMOOTH 601 s
+[run_gates] 0/20 jobs done · running APSMOOTH 631 s
+[run_gates] 0/20 jobs done · running APSMOOTH 661 s
+[run_gates] 0/20 jobs done · running APSMOOTH 691 s
+[run_gates] 0/20 jobs done · running APSMOOTH 721 s
+[run_gates] 0/20 jobs done · running APSMOOTH 751 s
+[run_gates] 0/20 jobs done · running APSMOOTH 781 s
+[run_gates] 0/20 jobs done · running APSMOOTH 811 s
+[run_gates] 0/20 jobs done · running APSMOOTH 841 s
+[run_gates] 0/20 jobs done · running APSMOOTH 871 s
+[run_gates] 0/20 jobs done · running APSMOOTH 901 s
+[run_gates] 0/20 jobs done · running APSMOOTH 931 s
+[run_gates] 0/20 jobs done · running APSMOOTH 961 s
+[run_gates] 0/20 jobs done · running APSMOOTH 991 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1021 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1051 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1081 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1111 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1141 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1171 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1201 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1231 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1261 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1291 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1321 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1351 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1381 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1411 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1441 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1471 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1501 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1531 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1562 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1592 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1622 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1652 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1682 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1712 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1742 s
+[run_gates] 0/20 jobs done · running APSMOOTH 1772 s
+[run_gates] 1/20 jobs done · running TOUR/0 2 s, TOUR/1 2 s
+[run_gates] 1/20 jobs done · running TOUR/0 32 s, TOUR/1 32 s
+[run_gates] 1/20 jobs done · running TOUR/0 62 s, TOUR/1 62 s
+[run_gates] 1/20 jobs done · running TOUR/0 92 s, TOUR/1 92 s
+[run_gates] 1/20 jobs done · running TOUR/0 122 s, TOUR/1 122 s
+[run_gates] 1/20 jobs done · running TOUR/0 152 s, TOUR/1 152 s
+[run_gates] 1/20 jobs done · running TOUR/0 182 s, TOUR/1 182 s
+[run_gates] 1/20 jobs done · running TOUR/0 212 s, TOUR/1 212 s
+[run_gates] 1/20 jobs done · running TOUR/0 242 s, TOUR/1 242 s
+[run_gates] 1/20 jobs done · running TOUR/0 272 s, TOUR/1 272 s
+[run_gates] 1/20 jobs done · running TOUR/0 302 s, TOUR/1 302 s
+[run_gates] 1/20 jobs done · running TOUR/0 332 s, TOUR/1 332 s
+[run_gates] 1/20 jobs done · running TOUR/0 362 s, TOUR/1 362 s
+[run_gates] 1/20 jobs done · running TOUR/0 392 s, TOUR/1 392 s
+[run_gates] 1/20 jobs done · running TOUR/0 422 s, TOUR/1 422 s
+[run_gates] 1/20 jobs done · running TOUR/0 452 s, TOUR/1 452 s
+[run_gates] 1/20 jobs done · running TOUR/0 482 s, TOUR/1 482 s
+[run_gates] 1/20 jobs done · running TOUR/0 512 s, TOUR/1 512 s
+[run_gates] 1/20 jobs done · running TOUR/0 542 s, TOUR/1 542 s
+[run_gates] 1/20 jobs done · running TOUR/0 572 s, TOUR/1 572 s
+[run_gates] 1/20 jobs done · running TOUR/0 602 s, TOUR/1 602 s
+[run_gates] 1/20 jobs done · running TOUR/0 632 s, TOUR/1 632 s
+[run_gates] 1/20 jobs done · running TOUR/0 662 s, TOUR/1 662 s
+[run_gates] 1/20 jobs done · running TOUR/0 692 s, TOUR/1 692 s
+[run_gates] 1/20 jobs done · running TOUR/0 722 s, TOUR/1 722 s
+[run_gates] 1/20 jobs done · running TOUR/0 752 s, TOUR/1 752 s
+[run_gates] 1/20 jobs done · running TOUR/0 782 s, TOUR/1 782 s
+[run_gates] 1/20 jobs done · running TOUR/0 812 s, TOUR/1 812 s
+[run_gates] 1/20 jobs done · running TOUR/0 842 s, TOUR/1 842 s
+[run_gates] 1/20 jobs done · running TOUR/0 873 s, TOUR/1 872 s
+[run_gates] 1/20 jobs done · running TOUR/0 903 s, TOUR/1 903 s
+[run_gates] 1/20 jobs done · running TOUR/0 933 s, TOUR/1 933 s
+[run_gates] 1/20 jobs done · running TOUR/0 963 s, TOUR/1 963 s
+[run_gates] 1/20 jobs done · running TOUR/0 993 s, TOUR/1 993 s
+[run_gates] 1/20 jobs done · running TOUR/0 1023 s, TOUR/1 1023 s
+[run_gates] 1/20 jobs done · running TOUR/0 1053 s, TOUR/1 1053 s
+[run_gates] 1/20 jobs done · running TOUR/0 1083 s, TOUR/1 1083 s
+[run_gates] 1/20 jobs done · running TOUR/0 1113 s, TOUR/1 1113 s
+[run_gates] 1/20 jobs done · running TOUR/0 1143 s, TOUR/1 1143 s
+[run_gates] 1/20 jobs done · running TOUR/0 1173 s, TOUR/1 1173 s
+[run_gates] 1/20 jobs done · running TOUR/0 1203 s, TOUR/1 1203 s
+[run_gates] 1/20 jobs done · running TOUR/0 1233 s, TOUR/1 1233 s
+[run_gates] 1/20 jobs done · running TOUR/0 1263 s, TOUR/1 1263 s
+[run_gates] 1/20 jobs done · running TOUR/0 1293 s, TOUR/1 1293 s
+[run_gates] 1/20 jobs done · running TOUR/0 1323 s, TOUR/1 1323 s
+[run_gates] 1/20 jobs done · running TOUR/0 1353 s, TOUR/1 1353 s
+[run_gates] 1/20 jobs done · running TOUR/0 1383 s, TOUR/1 1383 s
+[run_gates] 1/20 jobs done · running TOUR/0 1413 s, TOUR/1 1413 s
+[run_gates] 1/20 jobs done · running TOUR/0 1443 s, TOUR/1 1443 s
+[run_gates] 1/20 jobs done · running TOUR/0 1473 s, TOUR/1 1473 s
+[run_gates] 1/20 jobs done · running TOUR/0 1503 s, TOUR/1 1503 s
+[run_gates] 1/20 jobs done · running TOUR/0 1533 s, TOUR/1 1533 s
+[run_gates] 1/20 jobs done · running TOUR/0 1563 s, TOUR/1 1563 s
+[run_gates] 1/20 jobs done · running TOUR/0 1593 s, TOUR/1 1593 s
+[run_gates] 1/20 jobs done · running TOUR/0 1623 s, TOUR/1 1623 s
+[run_gates] 1/20 jobs done · running TOUR/0 1653 s, TOUR/1 1653 s
+[run_gates] 1/20 jobs done · running TOUR/0 1683 s, TOUR/1 1683 s
+[run_gates] 1/20 jobs done · running TOUR/0 1713 s, TOUR/1 1713 s
+[run_gates] 1/20 jobs done · running TOUR/0 1743 s, TOUR/1 1743 s
+[run_gates] 1/20 jobs done · running TOUR/0 1773 s, TOUR/1 1773 s
+[run_gates] 1/20 jobs done · running TOUR/0 1803 s, TOUR/1 1803 s
+[run_gates] 1/20 jobs done · running TOUR/0 1833 s, TOUR/1 1833 s
+[run_gates] 1/20 jobs done · running TOUR/0 1863 s, TOUR/1 1863 s
+[run_gates] 1/20 jobs done · running TOUR/0 1893 s, TOUR/1 1893 s
+[run_gates] 1/20 jobs done · running TOUR/0 1923 s, TOUR/1 1923 s
+[run_gates] 1/20 jobs done · running TOUR/0 1954 s, TOUR/1 1954 s
+[run_gates] 1/20 jobs done · running TOUR/0 1984 s, TOUR/1 1984 s
+[run_gates] 1/20 jobs done · running TOUR/0 2014 s, TOUR/1 2014 s
+[run_gates] 1/20 jobs done · running TOUR/0 2044 s, TOUR/1 2044 s
+[run_gates] 1/20 jobs done · running TOUR/0 2074 s, TOUR/1 2074 s
+[run_gates] 1/20 jobs done · running TOUR/0 2104 s, TOUR/1 2104 s
+[run_gates] 1/20 jobs done · running TOUR/0 2134 s, TOUR/1 2134 s
+[run_gates] 1/20 jobs done · running TOUR/0 2164 s, TOUR/1 2164 s
+[run_gates] 1/20 jobs done · running TOUR/0 2194 s, TOUR/1 2194 s
+[run_gates] 1/20 jobs done · running TOUR/0 2224 s, TOUR/1 2224 s
+[run_gates] 1/20 jobs done · running TOUR/0 2254 s, TOUR/1 2254 s
+[run_gates] 1/20 jobs done · running TOUR/0 2284 s, TOUR/1 2284 s
+[run_gates] 1/20 jobs done · running TOUR/0 2314 s, TOUR/1 2314 s
+[run_gates] 1/20 jobs done · running TOUR/0 2344 s, TOUR/1 2344 s
+[run_gates] 1/20 jobs done · running TOUR/0 2374 s, TOUR/1 2374 s
+[run_gates] 1/20 jobs done · running TOUR/0 2404 s, TOUR/1 2404 s
+[run_gates] 1/20 jobs done · running TOUR/0 2434 s, TOUR/1 2434 s
+[run_gates] 1/20 jobs done · running TOUR/0 2464 s, TOUR/1 2464 s
+[run_gates] 1/20 jobs done · running TOUR/0 2494 s, TOUR/1 2494 s
+[run_gates] 1/20 jobs done · running TOUR/0 2524 s, TOUR/1 2524 s
+[run_gates] 1/20 jobs done · running TOUR/0 2554 s, TOUR/1 2554 s
+[run_gates] 1/20 jobs done · running TOUR/0 2584 s, TOUR/1 2584 s
+[run_gates] 1/20 jobs done · running TOUR/0 2614 s, TOUR/1 2614 s
+[run_gates] 1/20 jobs done · running TOUR/0 2644 s, TOUR/1 2644 s
+[run_gates] 1/20 jobs done · running TOUR/0 2674 s, TOUR/1 2674 s
+[run_gates] 1/20 jobs done · running TOUR/0 2704 s, TOUR/1 2704 s
+[run_gates] 1/20 jobs done · running TOUR/0 2734 s, TOUR/1 2734 s
+[run_gates] 1/20 jobs done · running TOUR/0 2764 s, TOUR/1 2764 s
+[run_gates] 1/20 jobs done · running TOUR/0 2794 s, TOUR/1 2794 s
+[run_gates] 1/20 jobs done · running TOUR/0 2824 s, TOUR/1 2824 s
+[run_gates] 1/20 jobs done · running TOUR/0 2854 s, TOUR/1 2854 s
+[run_gates] 1/20 jobs done · running TOUR/0 2884 s, TOUR/1 2884 s
+[run_gates] 1/20 jobs done · running TOUR/0 2914 s, TOUR/1 2914 s
+[run_gates] 1/20 jobs done · running TOUR/0 2944 s, TOUR/1 2944 s
+[run_gates] 1/20 jobs done · running TOUR/0 2974 s, TOUR/1 2974 s
+[run_gates] 1/20 jobs done · running TOUR/0 3004 s, TOUR/1 3004 s
+[run_gates] 2/20 jobs done · running TOUR/0 3035 s, TOUR/2 29 s
+[run_gates] 2/20 jobs done · running TOUR/0 3065 s, TOUR/2 59 s
+[run_gates] 2/20 jobs done · running TOUR/0 3095 s, TOUR/2 89 s
+[run_gates] 2/20 jobs done · running TOUR/0 3125 s, TOUR/2 120 s
+[run_gates] 2/20 jobs done · running TOUR/0 3155 s, TOUR/2 150 s
+[run_gates] 2/20 jobs done · running TOUR/0 3185 s, TOUR/2 180 s
+[run_gates] 2/20 jobs done · running TOUR/0 3215 s, TOUR/2 210 s
+[run_gates] 2/20 jobs done · running TOUR/0 3245 s, TOUR/2 240 s
+[run_gates] 2/20 jobs done · running TOUR/0 3275 s, TOUR/2 270 s
+[run_gates] 2/20 jobs done · running TOUR/0 3305 s, TOUR/2 300 s
+[run_gates] 2/20 jobs done · running TOUR/0 3335 s, TOUR/2 330 s
+[run_gates] 2/20 jobs done · running TOUR/0 3365 s, TOUR/2 360 s
+[run_gates] 2/20 jobs done · running TOUR/0 3395 s, TOUR/2 390 s
+[run_gates] 2/20 jobs done · running TOUR/0 3425 s, TOUR/2 420 s
+[run_gates] 2/20 jobs done · running TOUR/0 3455 s, TOUR/2 450 s
+[run_gates] 2/20 jobs done · running TOUR/0 3485 s, TOUR/2 480 s
+[run_gates] 2/20 jobs done · running TOUR/0 3515 s, TOUR/2 510 s
+[run_gates] 2/20 jobs done · running TOUR/0 3545 s, TOUR/2 540 s
+[run_gates] 2/20 jobs done · running TOUR/0 3575 s, TOUR/2 570 s
+[run_gates] 3/20 jobs done · running TOUR/2 600 s, TOUR/3 5 s
+[run_gates] 3/20 jobs done · running TOUR/2 630 s, TOUR/3 35 s
+[run_gates] 3/20 jobs done · running TOUR/2 660 s, TOUR/3 65 s
+[run_gates] 3/20 jobs done · running TOUR/2 690 s, TOUR/3 95 s
+[run_gates] 3/20 jobs done · running TOUR/2 720 s, TOUR/3 125 s
+[run_gates] 3/20 jobs done · running TOUR/2 750 s, TOUR/3 155 s
+[run_gates] 3/20 jobs done · running TOUR/2 780 s, TOUR/3 185 s
+[run_gates] 3/20 jobs done · running TOUR/2 810 s, TOUR/3 215 s
+[run_gates] 3/20 jobs done · running TOUR/2 840 s, TOUR/3 245 s
+[run_gates] 3/20 jobs done · running TOUR/2 870 s, TOUR/3 275 s
+[run_gates] 3/20 jobs done · running TOUR/2 900 s, TOUR/3 305 s
+[run_gates] 3/20 jobs done · running TOUR/2 930 s, TOUR/3 335 s
+[run_gates] 3/20 jobs done · running TOUR/2 960 s, TOUR/3 365 s
+[run_gates] 3/20 jobs done · running TOUR/2 990 s, TOUR/3 395 s
+[run_gates] 3/20 jobs done · running TOUR/2 1020 s, TOUR/3 425 s
+[run_gates] 3/20 jobs done · running TOUR/2 1050 s, TOUR/3 455 s
+[run_gates] 3/20 jobs done · running TOUR/2 1080 s, TOUR/3 485 s
+[run_gates] 4/20 jobs done · running TOUR/3 515 s, CESSNAVREF/0 6 s
+[run_gates] 4/20 jobs done · running TOUR/3 545 s, CESSNAVREF/0 36 s
+[run_gates] 4/20 jobs done · running TOUR/3 575 s, CESSNAVREF/0 66 s
+[run_gates] 4/20 jobs done · running TOUR/3 605 s, CESSNAVREF/0 96 s
+[run_gates] 4/20 jobs done · running TOUR/3 635 s, CESSNAVREF/0 126 s
+[run_gates] 4/20 jobs done · running TOUR/3 665 s, CESSNAVREF/0 156 s
+[run_gates] 4/20 jobs done · running TOUR/3 695 s, CESSNAVREF/0 186 s
+[run_gates] 4/20 jobs done · running TOUR/3 726 s, CESSNAVREF/0 216 s
+[run_gates] 4/20 jobs done · running TOUR/3 756 s, CESSNAVREF/0 246 s
+[run_gates] 4/20 jobs done · running TOUR/3 786 s, CESSNAVREF/0 276 s
+[run_gates] 4/20 jobs done · running TOUR/3 816 s, CESSNAVREF/0 306 s
+[run_gates] 4/20 jobs done · running TOUR/3 846 s, CESSNAVREF/0 336 s
+[run_gates] 4/20 jobs done · running TOUR/3 876 s, CESSNAVREF/0 366 s
+[run_gates] 4/20 jobs done · running TOUR/3 906 s, CESSNAVREF/0 396 s
+[run_gates] 4/20 jobs done · running TOUR/3 936 s, CESSNAVREF/0 426 s
+[run_gates] 4/20 jobs done · running TOUR/3 966 s, CESSNAVREF/0 456 s
+[run_gates] 4/20 jobs done · running TOUR/3 996 s, CESSNAVREF/0 486 s
+[run_gates] 4/20 jobs done · running TOUR/3 1026 s, CESSNAVREF/0 516 s
+[run_gates] 4/20 jobs done · running TOUR/3 1056 s, CESSNAVREF/0 546 s
+[run_gates] 4/20 jobs done · running TOUR/3 1086 s, CESSNAVREF/0 576 s
+=== TOUR ===
+--- shard 0/4 (3600.2 s) ---
+INFO the strips' block (1-4): ISLAND-TOUR's src and fixture are not on this tree (no C.turnPadNodes, no tp_y_* / mn_y_apron surface) - computed and printed, not judged
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w2 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+14.5 m, tree tree3611 64.7 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w2 approach k1: the 5.7 % final clears everything by 10 m  (3.9 m (tree tree3611 64.7 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w2 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+14.5 m, tree tree3611 64.7 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w2 climb-out T0: the 5.7 % final clears everything by 10 m  (3.9 m (tree tree3611 64.7 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+20.3 m, forest 25 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough approach k0: the 5.7 % final clears everything by 10 m  (-7.9 m (forest 25 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+5.2 m, forest 125 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+20.3 m, forest 25 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough climb-out T1: the 5.7 % final clears everything by 10 m  (-7.9 m (forest 25 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 HOME approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+4.8 m, forest 125 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 HOME approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+5.2 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 HOME climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+5.2 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 HOME climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+4.8 m, forest 125 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w3 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+15 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w3 climb-out T1: the 5.7 % final clears everything by 10 m  (3.3 m (forest 75 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+8.5 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip approach k0: the 5.7 % final clears everything by 10 m  (2.5 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+147.9 m, ground 1475 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip climb-out T0: the 5.7 % final clears everything by 10 m  (-143.3 m (ground 1500 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+8.5 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip climb-out T1: the 5.7 % final clears everything by 10 m  (2.5 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w5 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+12.9 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w5 approach k0: the 5.7 % final clears everything by 10 m  (4.2 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w5 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+12.9 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w5 climb-out T1: the 5.7 % final clears everything by 10 m  (4.2 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+53 m, forest 450 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 approach k0: the 5.7 % final clears everything by 10 m  (-38.4 m (forest 450 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+5.1 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+5.1 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+53 m, forest 450 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 climb-out T1: the 5.7 % final clears everything by 10 m  (-38.4 m (forest 450 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w7 approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+6.3 m, ground 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w7 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+6.9 m, tree 212.5 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w7 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+6.3 m, forest 225 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w7 climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+6.3 m, ground 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w4 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+6.5 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w4 approach k0: the 5.7 % final clears everything by 10 m  (4.5 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w4 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+6.5 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w4 climb-out T1: the 5.7 % final clears everything by 10 m  (4.5 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+160.2 m, forest 875 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 approach k0: the 5.7 % final clears everything by 10 m  (-149.6 m (forest 875 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+13.7 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 approach k1: the 5.7 % final clears everything by 10 m  (-1.3 m (forest 1400 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+13.7 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 climb-out T0: the 5.7 % final clears everything by 10 m  (-1.3 m (forest 1400 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+160.2 m, forest 875 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 climb-out T1: the 5.7 % final clears everything by 10 m  (-149.6 m (forest 875 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w1 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+66.9 m, forest 625 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w1 approach k1: the 5.7 % final clears everything by 10 m  (-53.9 m (forest 625 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w1 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+66.9 m, forest 625 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w1 climb-out T0: the 5.7 % final clears everything by 10 m  (-53.9 m (forest 625 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w9 approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+5.3 m, ground 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w9 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+8.1 m, forest 200 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w9 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+8.1 m, forest 200 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w9 climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+5.3 m, ground 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+375.5 m, forest 1250 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 approach k1: the 5.7 % final clears everything by 10 m  (-368.6 m (forest 1250 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+375.5 m, forest 1250 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 climb-out T0: the 5.7 % final clears everything by 10 m  (-368.6 m (forest 1250 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+5.9 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 approach k1: the 5.7 % final clears everything by 10 m  (5.1 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+5.9 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 climb-out T0: the 5.7 % final clears everything by 10 m  (5.1 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+13.9 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 climb-out T1: the 5.7 % final clears everything by 10 m  (2.7 m (forest 50 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+18.5 m, ground 300 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 approach k1: the 5.7 % final clears everything by 10 m  (-2.5 m (ground 325 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+18.5 m, ground 300 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 climb-out T0: the 5.7 % final clears everything by 10 m  (-2.5 m (ground 325 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+16 m, ground 200 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 climb-out T1: the 5.7 % final clears everything by 10 m  (1 m (ground 200 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+19.8 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 approach k1: the 5.7 % final clears everything by 10 m  (-1.1 m (forest 100 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+19.8 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 climb-out T0: the 5.7 % final clears everything by 10 m  (-1.1 m (forest 100 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+459.4 m, forest 2950 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 climb-out T1: the 5.7 % final clears everything by 10 m  (-420.7 m (forest 2950 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+9.7 m, ground 875 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+9.7 m, ground 875 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+257.9 m, ground 1775 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 climb-out T1: the 5.7 % final clears everything by 10 m  (-227.5 m (ground 1775 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+509.3 m, ground 1025 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 approach k0: the 5.7 % final clears everything by 10 m  (-500.3 m (ground 1025 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+126.4 m, ground 600 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 approach k1: the 5.7 % final clears everything by 10 m  (-113.2 m (ground 600 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+126.4 m, ground 600 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 climb-out T0: the 5.7 % final clears everything by 10 m  (-113.2 m (ground 600 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+509.3 m, ground 1025 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 climb-out T1: the 5.7 % final clears everything by 10 m  (-500.3 m (ground 1025 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+27.5 m, forest 500 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 approach k0: the 5.7 % final clears everything by 10 m  (-13.3 m (forest 500 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+16.9 m, forest 250 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 approach k1: the 5.7 % final clears everything by 10 m  (-0.7 m (forest 325 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+16.9 m, forest 250 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 climb-out T0: the 5.7 % final clears everything by 10 m  (-0.7 m (forest 325 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+27.5 m, forest 500 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 climb-out T1: the 5.7 % final clears everything by 10 m  (-13.3 m (forest 500 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w20 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+21.4 m, forest 350 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w20 approach k1: the 5.7 % final clears everything by 10 m  (-1 m (forest 350 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w20 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+21.4 m, forest 350 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w20 climb-out T0: the 5.7 % final clears everything by 10 m  (-1 m (forest 350 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+2.2 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+13.7 m, forest 275 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 approach k1: the 5.7 % final clears everything by 10 m  (6.2 m (forest 275 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+13.7 m, forest 275 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 climb-out T0: the 5.7 % final clears everything by 10 m  (6.2 m (forest 275 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+2.2 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w23 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+18.6 m, forest 150 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w23 climb-out T1: the 5.7 % final clears everything by 10 m  (-1.1 m (forest 175 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w24 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+140 m, forest 700 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w24 climb-out T1: the 5.7 % final clears everything by 10 m  (-127.7 m (forest 700 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 2 calibration: Jumbo Mine left south has the ridge through its climb-out  (+8.5 m 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 3a no water on a land strip, a turn pad or the mine's apron  (718 wet samples, first w2 (335.7, 440.7))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 3 the turn pads exist on this tree (25_airfield turnPadNodes, ISLAND-TOUR G1965)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 3 the pads: Tamgas Hill, the altiport and East Point, both ends  (0 pads)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 4 the mine's apron: a gravel apron surface with the gravel look  (missing)
+  INFO the strips' block: 169 lines computed, 116 would fail - ISLAND-TOUR's to hold once it lands
+[spawn error] ETIMEDOUT after 3600000 ms
+(exit code null)
+--- shard 1/4 (3005.1 s) ---
+the Cessna 172 (F-HCSN): HOME > w3 > tw_ski > w2 > HOME - NOT DONE, 2 legs, fuel left 206.9 L (2984 s)
+  FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+  FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: a fus member broke; yield: 169 member(s) yielded (first: {"beam":122,"cls":"fus","t":915.8198764625024}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 915.8); dent: the airframe dented)
+  FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
+  FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+  ([shard 1/4])
+GATE TOUR: FAIL (4)
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+(exit code 1)
+--- shard 2/4 (1104.9 s) ---
+the float Cessna: SEA > mk_sea > SEA - DONE, 2 legs, fuel left 14.7 L (1070 s)
+  FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
+  KNOWN 5 the float Cessna SEA > mk_sea: JOIN-PARITY's load-door float Cessna (G1970.4) - vref-raised: the elevator cannot hold 31.7 m/s at this power — flying the approach faster; the touch 36.6 m/s, sink 0.38 m/s, run 370 m; ; no break, no crash (951.3 kg)
+  ([shard 2/4])
+GATE TOUR: FAIL (1)
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+(exit code 1)
+--- shard 3/4 (1113.2 s) ---
+the user's Cub: HOME > nv_strip > mn_strip (1100 s)
+  ([shard 3/4])
+GATE TOUR: PASS
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+(shard partition disagrees: none 1/4 1/4 1/4 — a heavy job was dropped or flown twice)
+[run_gates] 5/20 jobs done · running CESSNAVREF/0 606 s, CESSNAVREF/1 3 s
+[run_gates] 5/20 jobs done · running CESSNAVREF/0 636 s, CESSNAVREF/1 33 s
+[run_gates] 5/20 jobs done · running CESSNAVREF/0 666 s, CESSNAVREF/1 63 s
+[run_gates] 5/20 jobs done · running CESSNAVREF/0 696 s, CESSNAVREF/1 93 s
+[run_gates] 5/20 jobs done · running CESSNAVREF/0 726 s, CESSNAVREF/1 123 s
+[run_gates] 5/20 jobs done · running CESSNAVREF/0 756 s, CESSNAVREF/1 153 s
+[run_gates] 5/20 jobs done · running CESSNAVREF/0 786 s, CESSNAVREF/1 183 s
+[run_gates] 5/20 jobs done · running CESSNAVREF/0 816 s, CESSNAVREF/1 213 s
+[run_gates] 5/20 jobs done · running CESSNAVREF/0 846 s, CESSNAVREF/1 243 s
+[run_gates] 5/20 jobs done · running CESSNAVREF/0 876 s, CESSNAVREF/1 273 s
+[run_gates] 5/20 jobs done · running CESSNAVREF/0 906 s, CESSNAVREF/1 303 s
+[run_gates] 5/20 jobs done · running CESSNAVREF/0 936 s, CESSNAVREF/1 333 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 363 s, UNIFY/0 10 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 393 s, UNIFY/0 40 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 423 s, UNIFY/0 70 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 453 s, UNIFY/0 100 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 483 s, UNIFY/0 130 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 513 s, UNIFY/0 160 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 543 s, UNIFY/0 190 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 573 s, UNIFY/0 220 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 603 s, UNIFY/0 250 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 633 s, UNIFY/0 280 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 663 s, UNIFY/0 310 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 693 s, UNIFY/0 340 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 723 s, UNIFY/0 370 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 753 s, UNIFY/0 400 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 783 s, UNIFY/0 430 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 813 s, UNIFY/0 460 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 843 s, UNIFY/0 490 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 873 s, UNIFY/0 520 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 903 s, UNIFY/0 550 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 934 s, UNIFY/0 580 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 964 s, UNIFY/0 610 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 994 s, UNIFY/0 640 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 1024 s, UNIFY/0 670 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 1054 s, UNIFY/0 700 s
+[run_gates] 6/20 jobs done · running CESSNAVREF/1 1084 s, UNIFY/0 730 s
+[run_gates] 7/20 jobs done · running UNIFY/0 760 s, UNIFY/1 14 s
+[run_gates] 7/20 jobs done · running UNIFY/0 791 s, UNIFY/1 44 s
+[run_gates] 7/20 jobs done · running UNIFY/0 821 s, UNIFY/1 74 s
+[run_gates] 7/20 jobs done · running UNIFY/0 851 s, UNIFY/1 104 s
+[run_gates] 7/20 jobs done · running UNIFY/0 881 s, UNIFY/1 134 s
+[run_gates] 7/20 jobs done · running UNIFY/0 911 s, UNIFY/1 164 s
+[run_gates] 7/20 jobs done · running UNIFY/0 941 s, UNIFY/1 194 s
+[run_gates] 7/20 jobs done · running UNIFY/0 971 s, UNIFY/1 224 s
+[run_gates] 7/20 jobs done · running UNIFY/0 1001 s, UNIFY/1 254 s
+[run_gates] 7/20 jobs done · running UNIFY/0 1031 s, UNIFY/1 284 s
+[run_gates] 7/20 jobs done · running UNIFY/0 1061 s, UNIFY/1 314 s
+[run_gates] 7/20 jobs done · running UNIFY/0 1091 s, UNIFY/1 344 s
+[run_gates] 7/20 jobs done · running UNIFY/0 1121 s, UNIFY/1 374 s
+[run_gates] 7/20 jobs done · running UNIFY/0 1151 s, UNIFY/1 404 s
+[run_gates] 7/20 jobs done · running UNIFY/0 1181 s, UNIFY/1 434 s
+[run_gates] 7/20 jobs done · running UNIFY/0 1211 s, UNIFY/1 464 s
+[run_gates] 7/20 jobs done · running UNIFY/0 1241 s, UNIFY/1 494 s
+[run_gates] 7/20 jobs done · running UNIFY/0 1271 s, UNIFY/1 524 s
+[run_gates] 7/20 jobs done · running UNIFY/0 1301 s, UNIFY/1 554 s
+[run_gates] 7/20 jobs done · running UNIFY/0 1331 s, UNIFY/1 584 s
+[run_gates] 7/20 jobs done · running UNIFY/0 1361 s, UNIFY/1 614 s
+[run_gates] 7/20 jobs done · running UNIFY/0 1391 s, UNIFY/1 644 s
+[run_gates] 7/20 jobs done · running UNIFY/0 1421 s, UNIFY/1 674 s
+[run_gates] 7/20 jobs done · running UNIFY/0 1451 s, UNIFY/1 704 s
+[run_gates] 7/20 jobs done · running UNIFY/0 1481 s, UNIFY/1 734 s
+[run_gates] 7/20 jobs done · running UNIFY/0 1511 s, UNIFY/1 764 s
+[run_gates] 8/20 jobs done · running UNIFY/0 1541 s, UNIFY/2 4 s
+[run_gates] 8/20 jobs done · running UNIFY/0 1571 s, UNIFY/2 34 s
+[run_gates] 8/20 jobs done · running UNIFY/0 1601 s, UNIFY/2 64 s
+[run_gates] 8/20 jobs done · running UNIFY/0 1631 s, UNIFY/2 94 s
+[run_gates] 8/20 jobs done · running UNIFY/0 1661 s, UNIFY/2 124 s
+[run_gates] 8/20 jobs done · running UNIFY/0 1691 s, UNIFY/2 154 s
+[run_gates] 8/20 jobs done · running UNIFY/0 1721 s, UNIFY/2 184 s
+[run_gates] 8/20 jobs done · running UNIFY/0 1751 s, UNIFY/2 214 s
+[run_gates] 9/20 jobs done · running UNIFY/2 244 s, UNIFY/3 6 s
+[run_gates] 9/20 jobs done · running UNIFY/2 274 s, UNIFY/3 36 s
+[run_gates] 9/20 jobs done · running UNIFY/2 304 s, UNIFY/3 66 s
+[run_gates] 9/20 jobs done · running UNIFY/2 334 s, UNIFY/3 96 s
+[run_gates] 9/20 jobs done · running UNIFY/2 364 s, UNIFY/3 126 s
+[run_gates] 9/20 jobs done · running UNIFY/2 394 s, UNIFY/3 156 s
+[run_gates] 9/20 jobs done · running UNIFY/2 424 s, UNIFY/3 186 s
+[run_gates] 9/20 jobs done · running UNIFY/2 454 s, UNIFY/3 216 s
+[run_gates] 9/20 jobs done · running UNIFY/2 484 s, UNIFY/3 246 s
+[run_gates] 10/20 jobs done · running UNIFY/3 276 s, ALTIPORT/0 3 s
+[run_gates] 10/20 jobs done · running UNIFY/3 306 s, ALTIPORT/0 33 s
+[run_gates] 10/20 jobs done · running UNIFY/3 336 s, ALTIPORT/0 63 s
+[run_gates] 10/20 jobs done · running UNIFY/3 366 s, ALTIPORT/0 93 s
+[run_gates] 10/20 jobs done · running UNIFY/3 396 s, ALTIPORT/0 123 s
+[run_gates] 10/20 jobs done · running UNIFY/3 426 s, ALTIPORT/0 153 s
+[run_gates] 10/20 jobs done · running UNIFY/3 456 s, ALTIPORT/0 183 s
+[run_gates] 10/20 jobs done · running UNIFY/3 486 s, ALTIPORT/0 213 s
+[run_gates] 10/20 jobs done · running UNIFY/3 516 s, ALTIPORT/0 243 s
+[run_gates] 10/20 jobs done · running UNIFY/3 546 s, ALTIPORT/0 273 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 303 s, ALTIPORT/1 10 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 333 s, ALTIPORT/1 40 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 363 s, ALTIPORT/1 70 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 393 s, ALTIPORT/1 100 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 423 s, ALTIPORT/1 130 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 453 s, ALTIPORT/1 160 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 483 s, ALTIPORT/1 190 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 514 s, ALTIPORT/1 220 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 544 s, ALTIPORT/1 250 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 574 s, ALTIPORT/1 280 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 604 s, ALTIPORT/1 310 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 634 s, ALTIPORT/1 340 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 664 s, ALTIPORT/1 370 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 694 s, ALTIPORT/1 400 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 724 s, ALTIPORT/1 430 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 754 s, ALTIPORT/1 460 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 784 s, ALTIPORT/1 490 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 814 s, ALTIPORT/1 520 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 844 s, ALTIPORT/1 550 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 874 s, ALTIPORT/1 580 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 904 s, ALTIPORT/1 610 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 934 s, ALTIPORT/1 640 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 964 s, ALTIPORT/1 670 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 994 s, ALTIPORT/1 700 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1024 s, ALTIPORT/1 730 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1054 s, ALTIPORT/1 760 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1084 s, ALTIPORT/1 790 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1114 s, ALTIPORT/1 821 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1144 s, ALTIPORT/1 851 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1174 s, ALTIPORT/1 881 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1204 s, ALTIPORT/1 911 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1234 s, ALTIPORT/1 941 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1264 s, ALTIPORT/1 971 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1294 s, ALTIPORT/1 1001 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1324 s, ALTIPORT/1 1031 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1354 s, ALTIPORT/1 1061 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1384 s, ALTIPORT/1 1091 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1414 s, ALTIPORT/1 1121 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1444 s, ALTIPORT/1 1151 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1474 s, ALTIPORT/1 1181 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1504 s, ALTIPORT/1 1211 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1534 s, ALTIPORT/1 1241 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1564 s, ALTIPORT/1 1271 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1594 s, ALTIPORT/1 1301 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1625 s, ALTIPORT/1 1331 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1655 s, ALTIPORT/1 1361 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1685 s, ALTIPORT/1 1391 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1715 s, ALTIPORT/1 1421 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1745 s, ALTIPORT/1 1451 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1775 s, ALTIPORT/1 1481 s
+[run_gates] 11/20 jobs done · running ALTIPORT/0 1805 s, ALTIPORT/1 1511 s
+[run_gates] 12/20 jobs done · running ALTIPORT/1 1541 s, ALTIPORT/2 30 s
+[run_gates] 12/20 jobs done · running ALTIPORT/1 1571 s, ALTIPORT/2 60 s
+[run_gates] 12/20 jobs done · running ALTIPORT/1 1601 s, ALTIPORT/2 90 s
+[run_gates] 12/20 jobs done · running ALTIPORT/1 1631 s, ALTIPORT/2 120 s
+[run_gates] 12/20 jobs done · running ALTIPORT/1 1661 s, ALTIPORT/2 150 s
+[run_gates] 12/20 jobs done · running ALTIPORT/1 1691 s, ALTIPORT/2 180 s
+[run_gates] 12/20 jobs done · running ALTIPORT/1 1721 s, ALTIPORT/2 210 s
+[run_gates] 12/20 jobs done · running ALTIPORT/1 1751 s, ALTIPORT/2 240 s
+[run_gates] 12/20 jobs done · running ALTIPORT/1 1781 s, ALTIPORT/2 270 s
+[run_gates] 12/20 jobs done · running ALTIPORT/1 1811 s, ALTIPORT/2 300 s
+[run_gates] 13/20 jobs done · running ALTIPORT/2 330 s, ALTIPORT/3 10 s
+[run_gates] 13/20 jobs done · running ALTIPORT/2 360 s, ALTIPORT/3 40 s
+[run_gates] 13/20 jobs done · running ALTIPORT/2 390 s, ALTIPORT/3 70 s
+[run_gates] 13/20 jobs done · running ALTIPORT/2 420 s, ALTIPORT/3 100 s
+[run_gates] 13/20 jobs done · running ALTIPORT/2 450 s, ALTIPORT/3 130 s
+[run_gates] 13/20 jobs done · running ALTIPORT/2 480 s, ALTIPORT/3 160 s
+[run_gates] 13/20 jobs done · running ALTIPORT/2 510 s, ALTIPORT/3 190 s
+[run_gates] 13/20 jobs done · running ALTIPORT/2 540 s, ALTIPORT/3 220 s
+[run_gates] 13/20 jobs done · running ALTIPORT/2 570 s, ALTIPORT/3 250 s
+[run_gates] 13/20 jobs done · running ALTIPORT/2 600 s, ALTIPORT/3 280 s
+[run_gates] 14/20 jobs done · running ALTIPORT/2 630 s, SIMWORKER 24 s
+[run_gates] 14/20 jobs done · running ALTIPORT/2 660 s, SIMWORKER 54 s
+[run_gates] 14/20 jobs done · running ALTIPORT/2 690 s, SIMWORKER 84 s
+[run_gates] 14/20 jobs done · running ALTIPORT/2 720 s, SIMWORKER 114 s
+[run_gates] 14/20 jobs done · running ALTIPORT/2 751 s, SIMWORKER 144 s
+[run_gates] 14/20 jobs done · running ALTIPORT/2 781 s, SIMWORKER 174 s
+[run_gates] 15/20 jobs done · running ALTIPORT/2 811 s, JOINPARITY 29 s
+[run_gates] 15/20 jobs done · running ALTIPORT/2 841 s, JOINPARITY 59 s
+[run_gates] 15/20 jobs done · running ALTIPORT/2 871 s, JOINPARITY 89 s
+[run_gates] 15/20 jobs done · running ALTIPORT/2 901 s, JOINPARITY 119 s
+[run_gates] 15/20 jobs done · running ALTIPORT/2 931 s, JOINPARITY 149 s
+[run_gates] 15/20 jobs done · running ALTIPORT/2 961 s, JOINPARITY 179 s
+[run_gates] 15/20 jobs done · running ALTIPORT/2 991 s, JOINPARITY 209 s
+[run_gates] 15/20 jobs done · running ALTIPORT/2 1021 s, JOINPARITY 239 s
+[run_gates] 15/20 jobs done · running ALTIPORT/2 1051 s, JOINPARITY 269 s
+[run_gates] 15/20 jobs done · running ALTIPORT/2 1081 s, JOINPARITY 299 s
+[run_gates] 15/20 jobs done · running ALTIPORT/2 1111 s, JOINPARITY 329 s
+[run_gates] 18/20 jobs done · running ALTIPORT/2 1141 s
+[run_gates] 18/20 jobs done · running ALTIPORT/2 1171 s
+[run_gates] 18/20 jobs done · running ALTIPORT/2 1201 s
+[run_gates] 18/20 jobs done · running ALTIPORT/2 1231 s
+[run_gates] 18/20 jobs done · running ALTIPORT/2 1261 s
+[run_gates] 18/20 jobs done · running ALTIPORT/2 1291 s
+[run_gates] 18/20 jobs done · running ALTIPORT/2 1321 s
+[run_gates] 18/20 jobs done · running ALTIPORT/2 1351 s
+[run_gates] 18/20 jobs done · running ALTIPORT/2 1381 s
+[run_gates] 18/20 jobs done · running ALTIPORT/2 1411 s
+[run_gates] 18/20 jobs done · running ALTIPORT/2 1441 s
+[run_gates] 18/20 jobs done · running ALTIPORT/2 1471 s
+[run_gates] 18/20 jobs done · running ALTIPORT/2 1501 s
+[run_gates] 18/20 jobs done · running ALTIPORT/2 1531 s
+[run_gates] 18/20 jobs done · running ALTIPORT/2 1561 s
+[run_gates] 18/20 jobs done · running ALTIPORT/2 1591 s
+[run_gates] 18/20 jobs done · running ALTIPORT/2 1621 s
+[run_gates] 18/20 jobs done · running ALTIPORT/2 1651 s
+[run_gates] 18/20 jobs done · running ALTIPORT/2 1681 s
+=== ALTIPORT ===
+--- shard 0/4 (1804.8 s) ---
+the user's Cub: ok   HOME > tw_ski          724 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 1388 m / 736.3 m, clear 21.7 m (ground) | td sink -0.51 m/s, 15.5 m/s, run 0 m, off 0 m | fuel 26.7 L (781 s)
+  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+  6 the user's Cub HOME > w17: ok   HOME > w17            1111 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 341.7 m / 405.4 m, clear 44 m (ground) | td sink -1.16 m/s, 14.7 m/s, run 0 m, off -0.8 m | fuel 25.9 L (1023 s)
+  ([shard 0/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 0/4: 2 of 6 heavy jobs
+(exit code 1)
+--- shard 1/4 (1831.2 s) ---
+doctored: ok   HOME > tw_ski          717 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 1201.4 m / 625.2 m, clear 21.6 m (ground) | td sink -0.44 m/s, 15.6 m/s, run 0 m, off 0 m | fuel 26.7 L (731 s)
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+  6 the user's Cub HOME > w11: FAIL HOME > w11            1141 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 335.8 m / 362.6 m, clear 10.3 m (ground) | td sink 0.75 m/s, 13.8 m/s, run 43 m, off -0.4 m | fuel 25.8 L | FAULTS yield (194 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.909909893821})); dent (the airframe dented); obstacle (a node inside an obstacle on 2 steps (max 1 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (1100 s)
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 194 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.909909893821}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 1 nodes))
+  ([shard 1/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 1/4: 2 of 6 heavy jobs
+(exit code 1)
+--- shard 2/4 (1696.8 s) ---
+the metal Cessna: FAIL HOME > tw_ski         1138 s | dep: turned 294.4 deg (U-turn), roll 109.8 m in, lift-off 169.2 m | final 1677.8 m / 824.4 m, clear 18.4 m (ground) | td - | fuel 16.4 L | warnings lineup-timeout at 284.9 s; go-around at 673.5 s; go-around at 889.4 s | FAULTS off-strip (the landing roll left tw_ski's box); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007})); break (18 member(s) broke); prop-strike (the propeller struck (ground, t 1133.5)); dent (the airframe dented); obstacle (a node inside an obstacle on 5 steps (max 7 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT (1696 s)
+    verdicts lineup-timeout: could not line up in 60 s — stopping to replan | replan: not lined up with a run ahead (1975 m, 6.3 m off) — planning the departure again | rotate-pull: the nose will not come up at 27.5 m/s on the stop - full back stick | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 26.6 m/s at this power — flying the approach faster | slip: high on energy on the short final (+15.4 m at idle) — slipping it down | go-around: unstabilised approach at 58 m: 18 m off the centreline (attempt 1) | go-around: unstabilised approach at 12 m: high 6 m on the slope (attempt 2) | committed-unstable: unstabilised (high 6 m on the slope) but committed - landing it
+  FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":961,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
+  ([shard 2/4])
+GATE ALTIPORT: FAIL (4)
+[stderr]
+SHARD 2/4: 1 of 6 heavy jobs
+(exit code 1)
+--- shard 3/4 (286.3 s) ---
+5 the Cub + 1 passenger (resort.01) (+80 kg flown, the law at +80): brake release 19 m below the top end, 2.5 m up after 159.7 m; the law 209 m (flat 246 m): measured ratio 0.648 vs altiK 0.85
+  5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200): brake release 19 m below the top end, 2.5 m up after 309.9 m; the law 493 m (flat 580 m): measured ratio 0.534 vs altiK 0.85
+  ([shard 3/4])
+GATE ALTIPORT: PASS
+[stderr]
+SHARD 3/4: 1 of 6 heavy jobs
+=== UNIFY ===
+--- shard 0/4 (1775.7 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.0 m off, sink 1.79, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (790.4 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.0 m off, sink 0.40, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.3 m off, sink 0.37, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: FAIL
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (511.3 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.5 m off, sink 0.27, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (566.3 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 3.6 m off, sink 1.69, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+(exit code 1)
+=== CESSNAVREF ===
+--- shard 0/2 (956.6 s) ---
+the metal Cessna (the load door's): ok   HOME > w3              745 s | dep: turned 294.4 deg (U-turn), roll 109.8 m in, lift-off 169.2 m | final 2344.5 m / 159 m, clear 10.9 m (ground) | td sink 0.43 m/s, 30.3 m/s, run 242 m, off -0.4 m | fuel 20.8 L | warnings lineup-timeout at 284.9 s
+    verdicts: lineup-timeout: could not line up in 60 s — stopping to replan | replan: not lined up with a run ahead (1975 m, 6.3 m off) — planning the departure again | rotate-pull: the nose will not come up at 27.5 m/s on the stop - full back stick | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 28.8 m/s at this power — flying the approach faster | held-speed-short-field: the elevator holds 30.0 m/s on this final: the stop from it needs 336 m, 387 m of Fishing Village Strip are left past the aim and the float - landing short-field (aim 33 m in, the brakes from the touch) | slope: rolling up a 3.5 % grade - power on to the top, 130 m | slope-top: at the top of the strip
+    the build: Vs 22.45, Vs0 22.45, landing flap 0 (genTrim: lands flapless), approach trim 0.265 over the 0.18 budget; mass 887.7 kg, 956 s wall
+CESSNAVREF [shard 0/2]: 0 failed
+GATE CESSNAVREF: PASS
+[stderr]
+SHARD 0/2: 1 of 2 heavy jobs
+--- shard 1/2 (1100.0 s) ---
+the C172 file build (the control): ok   HOME > w3              689 s | dep: turned 260.4 deg (U-turn), roll 322.5 m in, lift-off 274.3 m | final 1448.1 m / 131.7 m, clear 15.3 m (ground) | td sink 1.17 m/s, 24.5 m/s, run 217 m, off -1.2 m | fuel 207.9 L
+    verdicts: slope: rolling up a 3.5 % grade - power on to the top, 125 m | slope-top: at the top of the strip
+    the build: Vs 26.41, Vs0 21.84, landing flap 1; mass 1069.5 kg, 1100 s wall
+CESSNAVREF [shard 1/2]: 0 failed
+GATE CESSNAVREF: PASS
+[stderr]
+SHARD 1/2: 1 of 2 heavy jobs
+[run_gates] 19/20 jobs done · running DMGCERTCOST 15 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 45 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 75 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 105 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 135 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 165 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 195 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 225 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 255 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 285 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 315 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 345 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 375 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 405 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 435 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 465 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 495 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 525 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 555 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 585 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 615 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 645 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 675 s
+[run_gates] 19/20 jobs done · running DMGCERTCOST 705 s
+=== DMGCERTCOST ===
+GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store
+Cub:
+  ok   1. 1807 frames stepped (budget 1809; the uncut certificate 2779)
+  FAIL 1. 22.4 s in node (ceiling 18 s; the uncut 32.4 s; the target ~5 s: 17.4 s over) - static 3.5, settle 2.2, drop 0.9, dropLevel 0.5, dropOne 0.4, drop473 0.4, taxiRough 9.1, ground 0.6, flown 1.5, flownElev 1.5, flownRud 0.8, flownElevF 1.0
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Jodel:
+  ok   1. 1797 frames stepped (budget 1797; the uncut certificate 2769)
+  FAIL 1. 43.7 s in node (ceiling 32 s; the uncut 66.1 s; the target ~5 s: 38.7 s over) - static 3.8, settle 5.6, drop 1.6, dropLevel 0.9, dropOne 0.9, drop473 1.5, taxiRough 19.7, ground 0.5, flown 2.4, flownElev 2.8, flownRud 1.5, flownElevF 2.4
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+metal Cessna:
+  ok   1. 1787 frames stepped (budget 1831; the uncut certificate 2759)
+  FAIL 1. 50.6 s in node (ceiling 30 s; the uncut 71.3 s; the target ~5 s: 45.6 s over) - static 3.1, settle 5.2, drop 2.4, dropNoseUp 1.9, dropOne 1.6, drop473 1.1, taxiRough 23.9, ground 0.8, flown 2.6, flownElev 3.0, flownRud 2.1, flownElevF 3.0
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Cessna floats:
+  ok   1. 1762 frames stepped (budget 1797; the uncut certificate 3022)
+  FAIL 1. 88.6 s in node (ceiling 42 s; the uncut 133.5 s; the target ~5 s: 83.6 s over) - static 3.2, settle 13.4, drop 6.9, bow 3.7, dropStep 4.7, dropOne 5.0, dropDriftR 5.9, dropDriftL 5.0, drop473 4.7, wWeave 15.4, ground 1.6, flown 4.6, flownElev 5.7, flownRud 2.4, flownElevF 6.2
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+twin floatplane:
+  ok   1. 1782 frames stepped (budget 1791; the uncut certificate 3042)
+  FAIL 1. 52.3 s in node (ceiling 48 s; the uncut 81.9 s; the target ~5 s: 47.3 s over) - static 6.3, settle 9.3, drop 2.8, bow 2.2, dropStep 2.6, dropOne 2.9, dropDriftR 2.6, dropDriftL 2.4, drop473 2.8, wWeave 9.6, ground 0.6, flown 2.3, flownElev 2.4, flownRud 1.3, flownElevF 2.1
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Super Petrel:
+  ok   1. 1789 frames stepped (budget 1790; the uncut certificate 3049)
+  FAIL 1. 135.8 s in node (ceiling 70 s; the uncut 215.7 s; the target ~5 s: 130.8 s over) - static 20.5, settle 18.1, drop 6.3, bow 5.9, dropStep 7.2, dropOne 6.2, dropDriftR 8.6, dropDriftL 8.4, drop473 9.3, wWeave 18.7, ground 4.6, flown 5.5, flownElev 5.8, flownRud 4.6, flownElevF 5.9
+  ok   2. the envelope against the uncut (computed): equal to the bit
+3. the store (node, an in-memory IndexedDB):
+  ok   a miss reads null
+  ok   kept
+  ok   the second page load stamps from the store in 4.4 ms (< 50), the envelope to the bit
+  ok   a flipped value refused (checksum)
+  ok   another version refused
+  ok   another physics refused
+  ok   another member count refused
+  ok   a NaN refused
+  ok   another key refused
+  ok   the good record passes
+  ok   a corrupt record reads null and is deleted
+3. the store (headless Chromium, the bench worker):
+  ok   page 1: a miss, the worker computed it in 17.5 s and the page kept it
+  ok   the worker's certificate is node's (the same key; worst relative difference 2.2e-8, < 1e-6: the two V8s' last bits)
+  ok   page 2: read from the store and stamped in 10.9 ms (< 50), the same envelope
+  ok   a corrupted record is refused and deleted
+  ok   a stale record (another GEN_CERT_V) is refused and deleted
+GATE DMGCERTCOST: FAIL
+(exit code 1)
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base 8dec759d6)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== JOINPARITY ===
+== 1. node's load path against the page's own spec (tools/fixtures/join_parity_page.json) ==
+PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel)
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+PASS Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0
+PASS Jodel            node = page: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 2.22e-16
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+PASS Cessna floats    the float station (the page's CG handshake, declared): x 1.22720 / page 1.22720, y -1.09042 / page -1.09042 (within 5 mm)
+PASS Cessna floats    node = page: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 1.88e-16
+PASS twin floatplane  the float station (the page's CG handshake, declared): x 1.21968 / page 1.21939, y -0.45508 / page -0.45884 (within 5 mm)
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+PASS Super Petrel     node = page: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 9.16e-16  [chain computed]
+== 2. the file as written is NOT the game's aeroplane (the pre-G1985 loaders) ==
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+PASS Cub: the nose tank's nodes as written 0.924 m over the firewall's foot, in the game 0.924; 476.14 kg as written (box), 477.30 in the game (deck, the tank 45 L)
+== 3. the chain is a pure function of its inputs ==
+PASS metal Cessna: two fresh computations and the cache agree to the byte
+PASS Cub: two fresh computations and the cache agree to the byte
+== 4. the game's spec saved and opened again (question 4) ==
+PASS Cub              save -> open: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0, engines[0].x -0.8920 carried
+PASS Jodel            save -> open: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 0.00e+0, engines[0].x -0.9855 carried
+PASS metal Cessna     save -> open: n 117/117 nb 495/495 mass 1069.480/1069.480 kg, worst 0.00e+0, engines[0].x -0.6035 carried
+PASS Cessna floats    save -> open: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 0.00e+0, engines[0].x -1.1619 carried
+PASS twin floatplane  save -> open: n 123/123 nb 500/500 mass 474.573/474.573 kg, worst 0.00e+0
+PASS Super Petrel     save -> open: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 0.00e+0
+== 5. every loader of a validated build goes through tools/_load_build.js ==
+PASS the legacy list only shrinks: 19 of at most 19, every one still raw (owner Deform)
+PASS the incoming list only shrinks: 5 of at most 5
+  OPEN pod_still.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN pod_trials.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_check.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_fly.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _radialdiv_check.js reads a validated build raw [owner RADIAL-DIVERGE, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+PASS no tool flies a validated build raw (111 declared doors)
+PASS pilot_trace.js loads saved builds through tools/_load_build.js
+PASS _treecrash_lib.js loads saved builds through tools/_load_build.js
+PASS _tour_lib.js loads saved builds through tools/_load_build.js
+== 6. a battery placed by hand rides the load chain (WS-252) ==
+PASS Super Petrel, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: the rows ride node's load chain (carried {"st":0.45,"y":0.5,"x":0.4})
+PASS Super Petrel, battery placed by hand: billed on the same ring on both paths, node 3 (aft fuselage) / page 3 (aft fuselage), moved from the unplaced build
+PASS Super Petrel, battery placed by hand: node = page: n 184/184 nb 845/845 mass 581.573/581.573 kg, worst 9.16e-16
+     (REPORT, not judged - the unplaced build's own gap is check 1's) metal Cessna, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: node vs page n 117/117 nb 495/495 mass 1072.980/1065.303 kg, worst 2.08e-1 - FIRST: node 0 (S0BL).m 4.989240149608551 vs 4.981733003089209, carried {"st":0.45,"y":0.5,"x":0.4}, billed on ring 3 (aft fuselage) / page 3 (aft fuselage)
+GATE JOINPARITY: 3 FAIL
+(exit code 1)
+=== SIMWORKER ===
+0 THE ROUTE (the worker's divert on the page)
+  ok   the worker's divert is the page's route (the world's own aerodromes: Jumbo Mine Street -> Strip 13); the same ids twice leave a page setTo alone; an unknown id changes nothing
+  ok   the mirror copies it every snapshot (route still out of the field merge), the host sends the two ids every snapshot
+1 THE BLOB (simHostSource in a worker-like global)
+  ok   the Blob imports sim_host.js and the built core by URL next to the page, versioned (src/viewer/sim_host.js?v=B1, tools/flight_core.js?v=c0re)
+  ok   the Blob's host flies 120 steps of the analytic world to the page's bits
+1b THE STALL (the Blob's host on a fake clock: a 60 Hz page, a 60 s freeze, the page back)
+  at the freeze: step 359, 2.064 m/s (60 s of that is 124 m); held after 15 steps, 0.525 m on; the page back: 58 steps in its first second (at most 1 a turn), stalls 1, 59.767 s let go
+  ok   a 60 s page freeze: the host HOLDS 250 ms past the last beat (15 steps), the aeroplane 0.525 m from where the page last drew it (< 3; 124 m unheld)
+  ok   the page back: the flight goes on from where it held at real time (58 steps in the first second, at most 1 a turn) - the 59.767 s lost not owed, no teleport
+the page's world (the whole boot): 14708 ms
+2 LOCKSTEP (600 steps a build, Jolene + premises, HOME's stand)
+  the host: init 15024 ms, the trimmed boot 79.0 MiB
+  ok   stock: the host's aeroplane is the page's (97:cc32d81a, 97 nodes, 70 substeps)
+  ok   stock: every step's FNV(p, v) equal, 0..600 (final 5eae9614, page 9534 ms)
+  ok   stock: the view's p at the newest snapshot is the page's, bit for bit
+  ok   stock: cgPos / cgVel / totalM are the solver's (-147.297, 31.592, 586.648; 497.25 kg)
+  ok   stock: axes and bodyOrigin are the solver's
+  ok   stock: wheels (3) and the strain are the solver's
+  ok   stock: out is the solver's (V 4.273 m/s, thrust -1.576 N)
+  ok   stock: fuel, eng and the levers are the solver's (fuel 32.384 kg, engine running)
+  ok   stock: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   stock: the world-version counter moved with the day (0 -> 1), no command late, step index 600
+  ok   the view interpolates at T less its delay (1.50 steps) in its ring of 5: alpha 0.500 halfway between the two newest, 0.750 between the 4th and 3rd newest 2.25 steps back, clamped to the ring's oldest and the newest snapshot
+  ok   cessnaMetal: the host's aeroplane is the page's (117:5fa5f20c, 117 nodes, 135 substeps)
+  ok   cessnaMetal: every step's FNV(p, v) equal, 0..600 (final d46691bb, page 23771 ms)
+  ok   cessnaMetal: the view's p at the newest snapshot is the page's, bit for bit
+  ok   cessnaMetal: cgPos / cgVel / totalM are the solver's (-147.787, 31.738, 589.334; 1069.44 kg)
+  ok   cessnaMetal: axes and bodyOrigin are the solver's
+  ok   cessnaMetal: wheels (3) and the strain are the solver's
+  ok   cessnaMetal: out is the solver's (V 3.717 m/s, thrust 1845.073 N)
+  ok   cessnaMetal: fuel, eng and the levers are the solver's (fuel 152.601 kg, engine running)
+  ok   cessnaMetal: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   cessnaMetal: the world-version counter moved with the day (1 -> 2), no command late, step index 600
+  ok   cubPod: the host's aeroplane is the page's (101:d259ec85, 101 nodes, 76 substeps)
+  ok   cubPod: every step's FNV(p, v) equal, 0..600 (final 9664dba0, page 13972 ms)
+  ok   cubPod: the view's p at the newest snapshot is the page's, bit for bit
+  ok   cubPod: cgPos / cgVel / totalM are the solver's (-152.094, 31.750, 617.510; 492.00 kg)
+  ok   cubPod: axes and bodyOrigin are the solver's
+  ok   cubPod: wheels (2) and the strain are the solver's
+  ok   cubPod: the pod's 4 nodes are flown (r 0: not wheels) and its lowest is on the ground the mains stand on (-0.017 m)
+  ok   cubPod: out is the solver's (V 0.024 m/s, thrust 597.749 N)
+  ok   cubPod: fuel, eng and the levers are the solver's (fuel 32.383 kg, engine running)
+  ok   cubPod: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   cubPod: the world-version counter moved with the day (2 -> 3), no command late, step index 600
+2c THE LOAD (cessnaMetal, 60 kg of mail + a passenger: 16 nodes, +20.0 kg)
+  ok   cessnaMetal loaded, aboard: every step's FNV(p, v) equal, 0..600 (final 9487c06a)
+  ok   cessnaMetal loaded, aboard: the view's cgPos and totalM are the solver's (1089.44 kg, the load aboard)
+  ok   cessnaMetal loaded, delivered at step 300: every step's FNV(p, v) equal, 0..600 (final 37c077d1)
+  ok   cessnaMetal loaded, delivered at step 300: the view's cgPos and totalM are the solver's (1069.44 kg, nothing aboard)
+3 REAL TIME (3.5 s on the host's own clock, a 60 Hz render loop busy 8 ms a frame)
+  the page frozen 1.5 s: 17 steps while it was (held), 30 in the half second after; 1 stall, 1.254 s let go
+  ok   the worker thread holds through a 1.5 s page freeze (17 steps, <= 21) and goes on after it (30 steps in 0.5 s, 1.254 s let go)
+  transport: a 4.8 KB snapshot buffer there and back (transferred) p50 0.065 / p99 1.475 ms
+  a snapshot's one-way latency (published -> taken; the render loop is busy 8 ms of each frame) p50 5.495 / p90 11.449 / max 29.185 ms
+  the pose age at the render (now less when the host held the drawn state; interpolated at T - 1 step) p50 51.553 / p90 62.645 ms
+  the render thread's physics: take 0.078 / max 0.181 ms a snapshot, frame 0.083 / max 0.708 ms a frame
+  the host: 229 steps in 3.5 s + the freeze, step 12.197 ms (eased), dilation 0.977, dropped 0.467 s (20 turns), 196 snapshots, buffers allocated 3 (0 after the first second), 236 frames drawn
+  ok   the host's clock ran (229 steps, 196 snapshots)
+  ok   every action applied once and logged with its step (start@14, impulse@46, manual@66, hand@66, manual@111, setDay@140)
+  ok   the view: no stray step, the same aeroplane, not diverged
+  ok   the host's log replayed inline reproduces all 196 published snapshots to the bit
+4 THE BOOT
+  ok   the page's fetch path (the manifest, gzip through DecompressionStream) gives island_node's bytes, key for key (1149 ms)
+  NB the page's own boot after its makeWorld: grid.ttype stamped in place (27_premises stampTtype) - never hand the host a boot a world was made on
+  ok   the trimmed boot: the height tree + cover / canopy / coast / lake / ttype, no albedo, tint, ori1, ndvi or far tree
+  decoded: trimmed 79.0 MiB of the whole boot's 180.9 MiB (ARCH §1.6 estimated 70-80 MB)
+5 THE BUILD
+  ok   tools/build.js MANIFEST.viewer.scripts carries sim_host.js and sim_view.js
+  ok   index.html publishes SIM_HOST (the starter, the Blob's source) and SIM_VIEW
+  ok   the host's thread raised nothing
+
+52 checks, 0 failed, 175.2 s
+GATE SIMWORKER: PASS
+=== APSMOOTH ===
+
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+=== BUILT ===
+fresh build 3c1a5b47c7c7 (496 named inputs) in /tmp/flydiy-built-YE88gN
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 3def14c766's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+TOUR      FAIL  3600.2 s  [4 shards]
+ALTIPORT  FAIL  1831.2 s  [4 shards]
+UNIFY     FAIL  1775.7 s  [4 shards]
+CESSNAVREF PASS  1100.0 s  [2 shards]
+DMGCERTCOST FAIL   726.4 s
+COMMITHYGIENE PASS     1.9 s
+JOINPARITY FAIL   340.1 s
+SIMWORKER PASS   175.8 s
+APSMOOTH  FAIL  1800.0 s
+BUILT     PASS     4.4 s
+total           11355.7 s
+wall            13143.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+real	219m3.261s
+user	423m56.264s
+sys	1m47.763s
