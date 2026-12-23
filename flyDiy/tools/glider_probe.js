@@ -1,6 +1,6 @@
 // GLIDERS (WS-524) repro probe: the game's own glider files (the plane list's, through _load_build's game chain), each
 // launch the page offers, the pilot to the Glider Field (w23). Mirrors app.js towTick / pushTick / winch and GATE TOW / WINCH.
-// node tools/glider_probe.js <ls4|archae> <cartow|winch|push|self> [to=w23] [--T=900] [--trace] [--sizemap=<file.json>] [--rule=<key>=<v>,..] [--watch=<beam,..>@<t0>]
+// node tools/glider_probe.js <ls4|archae> <cartow|winch|push|self> [to=w23] [--T=900] [--trace] [--build=<file.json>] [--sizemap=<file.json>] [--rule=<key>=<v>,..] [--watch=<beam,..>@<t0>]
 'use strict';
 const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..'), T = __dirname;
@@ -23,7 +23,13 @@ const onStrip = p => { const a = W.aerodromes.map(q => ({ q, d: Math.hypot(p[0] 
 if (!aTo) throw new Error('no aerodrome ' + toId + ' in the jolene world');
 // (--cage=key:value[,..] and --nolw are applied to the FILE's cage BEFORE the load chain's join - after it, the joined spec
 //  had already taken the card's rows: the 1.17 m trials flew 0.95 m, gliders-prop1)
-const RAW = JSON.parse(fs.readFileSync(path.join(ROOT, FILES[plane]), 'utf8')), RS = RAW.spec || RAW;
+// (--build=<file.json> (* Planes 24 Dec, an option table of the Archaeopteryx's margin fixes): the card flown is that file -
+//  a build file, absolute or under flyDiy/ - in place of FILES[plane]; <plane> still picks the launch's kit. A sized map cut on the
+//  card then fails its frame check (the design is in the signature): --sizemap-force flies it marked, the matched count says
+//  whether the node numbering held)
+const CARD = arg('build') ? (path.isAbsolute(arg('build')) ? arg('build') : path.join(ROOT, arg('build'))) : path.join(ROOT, FILES[plane]);
+const RAW = JSON.parse(fs.readFileSync(CARD, 'utf8')), RS = RAW.spec || RAW;
+if (arg('build')) console.log('BUILD ' + arg('build') + ' (in place of ' + FILES[plane] + ')');
 if (arg('cage')) { RS.cage = Object.assign({}, RS.cage); for (const kv of arg('cage').split(',')) { const [k, v] = kv.split(':'); RS.cage[k] = +v; } }
 if (process.argv.includes('--nolw')) RS.cage = Object.assign({}, RS.cage, { s2LaunchWheel: 0 });
 // (--preset=<engine page name>: the Engine model tile's own write before the build - the load chain's 'engPreset:' door)
@@ -91,7 +97,7 @@ const sheet = C.machineSheet(def);
 const PW = def.params && def.params.polarWing, INC = ((def.spec.wing && def.spec.wing.incidence) || 0) * Math.PI / 180, A_ST = PW ? PW.aStall : null;
 const aW = () => (sim.out.alpha || 0) + INC;
 console.log('WING stall AoA ' + (A_ST != null ? (A_ST * 57.3).toFixed(1) : '-') + ' deg (incidence ' + (INC * 57.3).toFixed(1) + ' deg), Vs ' + (sheet.Vs || 0).toFixed(1) + ' m/s');
-console.log('PLANE ' + plane + ' ' + FILES[plane] + ' mass ' + f(sim.totalM, 0) + ' kg, Vs ' + f(sheet.Vs) + ' m/s, engines ' + (sim.eng ? sim.eng.length : 0) + ', damage ' + (sim.damage ? 'on' : 'n/a') + '; to ' + toId + ' ' + aTo.name + ' (' + aTo.len + ' m ' + (aTo.surf || '') + ', elev ' + f(aTo.elev, 0) + ')');
+console.log('PLANE ' + plane + ' ' + (arg('build') || FILES[plane]) + ' mass ' + f(sim.totalM, 0) + ' kg, Vs ' + f(sheet.Vs) + ' m/s, engines ' + (sim.eng ? sim.eng.length : 0) + ', damage ' + (sim.damage ? 'on' : 'n/a') + '; to ' + toId + ' ' + aTo.name + ' (' + aTo.len + ' m ' + (aTo.surf || '') + ', elev ' + f(aTo.elev, 0) + ')');
 
 // the place and the direction (as the page: placeAtLineup on the start field)
 function lineUp(a, x, z, hdg) { sim.reset(0); C.placeAtLineup(sim, a, { x, z, hdg }, W, def.refs); for (let i = 0; i < 120; i++) sim.step(1 / 60); if (typeof watchRest === "function") watchRest(); yldRest(); tkuRest(); }
