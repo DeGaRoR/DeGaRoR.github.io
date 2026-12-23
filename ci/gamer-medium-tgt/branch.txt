@@ -1,0 +1,1219 @@
++ node tools/build.js
+tools/flight_core.js (5260.9 KB), index.html (21352.6 KB), dev.html (154.1 KB), career_core.67203272.js (687.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 7559dc7ec4f0 (496 named inputs), 2677 ms
++ node tools/run_gates.js --no-build --jobs=2 --verbose --only=ROCKMAP,COVERBOOT,HWCOV,PACE,FMIST,GARAGEFIRST,FRAMECOST,TERRAINMATCH,GFX   (CLOUD, SPLAT: SKIPPED-BROWSER)
+[run_gates] 0/9 jobs done · running COVERBOOT 30 s
+[run_gates] 0/9 jobs done · running COVERBOOT 60 s
+[run_gates] 0/9 jobs done · running COVERBOOT 90 s
+[run_gates] 0/9 jobs done · running COVERBOOT 120 s
+[run_gates] 0/9 jobs done · running COVERBOOT 150 s
+[run_gates] 0/9 jobs done · running COVERBOOT 180 s
+[run_gates] 0/9 jobs done · running COVERBOOT 210 s
+[run_gates] 0/9 jobs done · running COVERBOOT 240 s
+[run_gates] 0/9 jobs done · running COVERBOOT 270 s
+[run_gates] 0/9 jobs done · running COVERBOOT 300 s
+[run_gates] 1/9 jobs done · running ROCKMAP 10 s
+[run_gates] 1/9 jobs done · running ROCKMAP 40 s
+[run_gates] 1/9 jobs done · running ROCKMAP 70 s
+[run_gates] 1/9 jobs done · running ROCKMAP 100 s
+[run_gates] 1/9 jobs done · running ROCKMAP 130 s
+[run_gates] 1/9 jobs done · running ROCKMAP 160 s
+[run_gates] 1/9 jobs done · running ROCKMAP 190 s
+[run_gates] 1/9 jobs done · running ROCKMAP 220 s
+[run_gates] 1/9 jobs done · running ROCKMAP 250 s
+[run_gates] 1/9 jobs done · running ROCKMAP 280 s
+[run_gates] 1/9 jobs done · running ROCKMAP 310 s
+[run_gates] 1/9 jobs done · running ROCKMAP 340 s
+[run_gates] 1/9 jobs done · running ROCKMAP 370 s
+[run_gates] 1/9 jobs done · running ROCKMAP 400 s
+[run_gates] 1/9 jobs done · running ROCKMAP 430 s
+=== PACE ===
+PASS the PACE block found in app.js
+PASS the boot default: none stored 30 (cap 30), pv 6 gamer auto -> 30, pv 6 ultra auto -> auto, a picked auto -> auto, a stored 60 -> 60
+PASS 60 Hz capped at 30: 301 frames in 10 s, every one 2 steps
+PASS   the sim ran 10.017 s in 10 s of wall clock
+PASS 60 Hz capped at 60: 601 frames, one step each
+PASS 144 Hz capped at 60: 600 frames (~600), the sim 10.000 s in 10 s
+PASS 144 Hz uncapped: 1440 frames (~1440), the sim 10.000 s in 10 s
+PASS a 50 ms frame owes 3 steps (3), a 200 ms hitch 4 (4, the rest forgotten - today's, dt 0.200), a 900 ms stall 1 (1, dt 16.7 ms: the lost time not owed), the next 60th 1 (1)
+PASS   capped at 30: a 60 s freeze moves the sim 33.3 ms (the cap's one frame), dt 33.3 ms; the next second flies 1.000 s - real time again, nothing owed (stalls 1)
+PASS   capped at 60: a 60 s freeze moves the sim 16.7 ms (the cap's one frame), dt 16.7 ms; the next second flies 1.000 s - real time again, nothing owed (stalls 1)
+PASS auto: 22 ms frames drop it to 30 (cap 30, the scale told 33.3)
+PASS auto at 30, a 9 ms frame: a trial of 60 (cap 60, 1 up)
+PASS   the trial holds at 16.7 ms: it stays at 60
+PASS   a trial that misses (light JavaScript, a 22 ms frame - the GPU's): back to 30, the next trial held 47 s (2 failed)
+PASS a rig: every refresh a frame of one 1/60 step, whatever the cap (121 frames)
+PASS   ?pace=1 turns the clock on in a rig
+PASS a call with no timestamp (the harness): one step of 1/60
+PASS a 120 ms hitch every second at 60: not a reading, it holds 60 (cap 60, 0 down)
+PASS a 2 s burst of 22 ms frames: it holds 60 (cap 60)
+PASS dropped to 30, then 14 ms of one-step work: a trial of 60 that holds (cap 30 -> 60)
+PASS trials that miss (4): the hold doubles past 30 s (G1295), 36 s at most (<= 300)
+PASS the runaway (15 ms + 16 ms a step, capped at 30): 20.1 fps (the unguarded clock ~12), at most 2 steps a frame, 399 frames capped
+PASS   the dilation reported 67 % (the sim ran 67 % of the wall clock), 6.6 s let go, the step read 16.0 ms
+PASS heavy but holdable (15 ms + 9 ms a step): no frame capped, the sim at 100 % of the wall clock (30.0 fps)
+PASS a light 30 (8 ms + 3 ms a step): the dilation 100 %, nothing capped
+PASS a 900 ms freeze stays in the readout's history (max 900 ms) and is counted (1, worst 900 ms)
+PASS   auto at 60 fps with a 600 ms freeze every second: still 60 (0 drops) - a freeze is not a frame rate
+PASS   a 4 s gap with the page hidden (a tab away): not a freeze (1), counted away (1), not in the history
+PASS the latch: dropped to 30, then a 17 ms one-step loop (even at 60) - back to 60 (cap 30 -> 60, 1 up), the next 30 s all at 60 (58.1 fps delivered, work read 17.0 ms)
+PASS the cockpit (11 ms, a 28 ms spike every 8th frame: 52.7 fps while at 60): settles at 30 (3 down), 5 % of the next 60 s at 60 (the trials), the 30 even (0 % uneven)
+PASS   a rare spike (1 frame in 40): it holds 60 (0 down, 59.0 fps delivered)
+PASS   the Cub's 21 ms loop (60 would judder at ~48 fps): a clean 30 - 5 trials in 120 s (<= 6), 6 % of the frames at 60 (the trials, 5 cut short - G1160; < 10, 16 before)
+PASS   a frame that cannot hold 60 (26 ms): 5 trials in 120 s (<= 6, the hold doubling to 30 s), 10 % of the frames at 60, median 33.3 ms
+PASS   the edge swinging over 12 s: 6 ups in 300 s (<= 12; 24 without G990's 20 s rule), 6 counted as missed trials
+PASS the head's block (headCam .. update) and easeK found in app.js
+PASS   the look's pitch under alternating 16.7 / 50 ms frames: 9.900 .. 9.900 deg (spread < 0.01)
+PASS   a tenth of the way to level: 9.90 deg on an aeroplane at 11 (~9.9)
+PASS the POSE_LERP block found in app.js
+PASS 60 Hz, frames alternating 16.7 / 33.3 ms (1 and 2 steps) [steps 1:198 2:198]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 1 then 3 steps (16.7 / 50 ms) [steps 1:198 3:198]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 1 / 2 / 3 steps in turn [steps 1:132 2:132 3:132]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS an uneven 45 fps (22.2 ms +- 3 ms) [steps 1:264 2:132]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 248 mm), restored bit for bit
+PASS a 60 Hz screen capped at 30 (2 steps each) [steps 2:196]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 2x, 1 and 2 frames of steps (2 and 4 steps) [steps 1:198 2:198]: the drawn x 0.000 mm off a straight line at 60.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS   the drawn pose between the last two steps on every frame (0.75 .. 0.75 of a step behind the newest)
+PASS   the sim stepped with the draws and without them: the same positions to the bit (x 300 m)
+PASS   a rig: nothing drawn between steps (0 swaps), the newest step as before
+PASS   the positions moved outside the steps (a reset): the pair dropped, the aeroplane drawn where it now is (x -500)
+GATE PACE: PASS
+=== FMIST ===
+1. off is identical
+  ok   the mist GLSL off carries no pocket code
+  ok   the mist GLSL off declares the 7 lanes it always did
+  ok   the lanes array off is 28 floats (28)
+  ok   atmo.js: every pocket switch is a ternary whose off arm is what was there (4 sites)
+  ok   clouds.js: every pocket switch is a ternary whose off arm is what was there (13 sites)
+2. on
+  ok   ?fmist=ac turns both techniques on
+  ok   the density and the veil live inside MIST_GLSL, 13 lanes
+  ok   the lanes array on is 52 floats
+  ok   an unknown ?fmist value is off
+3. the map (Jolene)
+  ok   two bakes are bit-identical
+  ok   the map in steps is the one-task map bit for bit, map and contours (4593 yields: every row of every pass)
+  ok   every texel finite, the weights in [0, 1]
+  ok   the open sea holds no pool (mean 0.000 - the sea fog is the F2 layer's)
+  ok   the hollows hold the pool, the ridges do not (floor 0.390, ridge 0.000)
+  info the 512^2 bake took 884 ms in node (pool mean 0.054, wisp mean 0.047)
+4. the law
+  ok   dry air (rh 0.5): no pocket of any kind
+  ok   the pool burns off with the lagged sun (1.00 > 0.70 > 0.40 > 0.00)
+  ok   a wind that takes the F2 layer takes the pool
+  ok   the wisps fade with the hours since rain (1.000 > 0.687 > 0.368 > 0.050 > 0.000)
+  ok   the first sun on a wet forest still steams (the burn takes the wisps by half)
+  ok   the cloud on the slopes needs a low base and a covered sky
+  ok   an overcast night keeps the ground warm: little radiation fog under it
+  ok   a dry, breezy day long after rain: no pool, no wisps
+5. the GRAPHICS row
+  ok   the row exists: a free reload row, ON by default (the user 10 Nov; the veil is compiled in at the start)
+  ok   no preset names it: the desktop presets stay frozen (GATE GFX), the player turns it on (0 preset keys)
+  ok   it sits in the sky group
+  ok   the stored choice on a cloud preset compiles the cloud-pass march alone (the user 21 Nov; the cards stay behind ?fmist=)
+  ok   nothing stored, no flag: ON - the cloud-pass march (the user 10 Nov: on by default; 21 Nov: the cloud pass)
+  ok   a cloudless preset (laptop): ON - the veil alone (no cloud pass to ride)
+  ok   the clouds stored off: the veil alone
+  ok   the six presets and their clouds rows read (laptop off, potato half, retro half, current half, gamer half, ultra full)
+  ok   a first visit on laptop (clouds off) takes method c (?gfx= c, the welcome c)
+  ok   a first visit on potato (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on retro (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on current (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on gamer (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on ultra (clouds full) takes method a (?gfx= a, the welcome a)
+  ok   the row stored off: off
+37 of 37 checks
+GATE FMIST: PASS
+=== HWCOV ===
+1 THE WATCHDOG: A {"liftAt":null,"atEnd":"landing","state":"gone","steps":30,"ready":true,"fail":null} | B {"liftAt":120000,"fail":"hard timeout"} | C {"liftAt":30000,"fail":"nothing landed for 30 s"} | D {"liftAt":600000,"fail":"hard timeout"}
+  ok   1A a chain landing a step every 6 s for 180 s is never lifted (all 30 steps ran; it lifts on its own landing frames)
+  ok   1B a step that stopped moving (keys still landing) is lifted on the hard timeout (120 s)
+  ok   1C nothing at all for 30 s: 'nothing landed for 30 s', as before
+  ok   1D a step whose count rises for ever is progress - lifted only at 5x the hard timeout (600 s)
+1 THE WATCHDOG (WS-525): E {"liftAt":null,"atEnd":"landing","state":"gone","held":4,"fail":null} | F {"liftAt":600000,"fail":"hard timeout"}
+  ok   1E four program links holding the page 52/48/45/34 s past the hard timeout are a busy page, not a hang: never lifted, four late ticks logged as held, the chain lands
+  ok   1F a program pending for ever with nothing else moving is still lifted at 5x the hard timeout (600 s)
+2 THE STEP-DOWN: {"table":{"retro4":"potato","potato6":"laptop","laptop3":null,"gamer14":"current","retro16":null,"fewFrames":null,"twice":null,"otherState":"laptop","explicit":null,"custom":null},"off":{"pages":"","localhost":"localhost (a rig or a dev server)","rig":"a rig (a driven or headless browser)","gfxq":"?gfx= chose the preset","off0":"?hwstep=0","forced":""},"explicit":{"welcomeSuggested":"","welcomePicked":"your pick on the welcome screen","own":"your pick in the menu"}}
+  ok   2a one rung down (retro -> potato, potato -> laptop, gamer -> current), never below laptop
+  ok   2b never over 15 fps, never on too few frames
+  ok   2c once per state (the ground again: no; the shed after the ground: yes)
+  ok   2d never an explicit choice, never a custom mix
+  ok   2e on on a player's page; off on localhost, a rig, ?gfx=, ?hwstep=0; ?hwstep=1 forces it
+  ok   2f explicit = the menu's pick (own) or a welcome pick other than its suggestion; the suggestion taken is not
+   loop {"preset":"potato","build":"potato","own":false,"hw":{"from":"retro","to":"potato","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"gpu":"","at":"2026-12-23T14:18:02.250Z","t":31000,"reload":["mipSkip","townBoot","parked","forestK","impTile","aeroAtlas","islandHalf","islandColour","patchTolPx","cabinFar","shedLamps"],"applied":"garage"},"hwclass":"{\"from\":\"retro\",\"to\":\"potato\",\"kind\":\"ground\",\"fps\":4,\"medMs\":250,\"gpuMs\":237.5,\"workMs\":30,\"gpu\":\"\",\"at\":\"2026-12-23T14:18:02.250Z\",\"t\":31000,\"reload\":[\"mipSkip\",\"townBoot\",\"parked\",\"forestK\",\"impTile\",\"aeroAtlas\",\"islandHalf\",\"islandColour\",\"patchTolPx\",\"cabinFar\",\"shedLamps\"],\"applied\":\"garage\"}","saved":"potato","events":1,"settles":["preset"],"state":{"on":true,"why":"","kind":"shed","stepped":["ground"],"last":{"from":"retro","to":"potato","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"gpu":"","at":"2026-12-23T14:18:02.250Z","t":31000,"reload":["mipSkip","townBoot","parked","forestK","impTile","aeroAtlas","islandHalf","islandColour","patchTolPx","cabinFar","shedLamps"],"applied":"garage"},"reading":{"verdict":"already stepped down once in the ground","frames":32,"fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"kind":"ground"},"ticks":33,"explicit":""},"after":"potato","pendingAfter":null}
+   flight {"preset":"retro","pending":{"to":"potato","from":"retro","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"at":"2026-12-23T14:18:02.249Z"},"settles":[],"events":0,"pendingEvents":1,"savedPending":{"to":"potato","from":"retro","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"at":"2026-12-23T14:18:02.249Z"}}
+  ok   2g0 HW-FLIGHT (A0 14 Dec, the user's 1060 log): 4 fps on the ground IN FLIGHT opens no settings screen and keeps retro - the step is recorded (saved, one hwstep-pending event)
+  ok   2g ...and applied at the next garage: retro steps to potato there, saved, not marked as the player's pick, nothing left pending
+  ok   2h ...recorded (S.hw, flydiy.hwclass), logged (one hwstep event), under the settings screen
+  ok   2i ...and not again in the same state (still potato a minute on)
+  ok   2j a 30 fps frame, an explicit pick, the air, the self-test's hold: never a step
+  ok   2l the shed at 4 fps steps when idle, never while the player edits ({"idle":"potato","idleKind":"shed","editing":"retro"})
+  ok   2m one slow reading then a steady 30 fps: no step - the plateau needs two readings running (retro)
+  ok   2k localhost: no timer at all ({"preset":"retro","ticks":0})
+3 THE REVEAL: {"api":true,"events":1,"revealAt":1000,"second":2}
+  ok   3a reveal() marks it with no screen (one event, the header's revealAt); a second within 2 s is the same reveal
+  ok   3b a later roll-out is its own reveal
+  ok   3c app.js flRevealStart calls FLIGHT_REC.reveal (screen or none)
+  ok   3d analyze_log.js infers the reveal of a log that never marked one
+GATE HWCOV: PASS
+=== GFX ===
+GATE GFX
+  ok   every preset resolves every option to a named step (6 presets, 28 options; the free ones apart)
+  ok   the frame rate: auto / 60 / 30 / uncapped, set by no preset
+  ok   the frame rate's default is 30 on gamer (30)
+  ok   picking a preset brings its frame rate: ultra auto, the others 30
+  ok   a 60 cap leaves the preset gamer (gamer) and is the player’s
+  ok   the player's frame rate survives a preset pick
+  ok   a stored frame rate that is not a step reads the preset’s (30 on gamer: 30)
+  ok   pv 6: gamer's stored 'auto' (the old default) becomes 30 (30)
+  ok   pv 6: ultra's stored 'auto' stays auto (auto)
+  ok   pv 6: a custom mix's 'auto' becomes 30 (the user's near-ultra) (30)
+  ok   pv 6: a stored 60 stays (the player’s) (60)
+  ok   pv 6: a stored uncapped stays (off)
+  ok   pv 7: a picked auto stays (auto)
+  ok   an old pref on ultra (no frame rate stored) reads auto (auto)
+  ok   six tiers, laptop .. ultra, gamer the default (laptop,potato,retro,current,gamer,ultra)
+  ok   USER 4 Dec + LADDER-1: gamer retains its full option pin; AA-AUTO (the user 15 Dec): its AA is auto (8x, 4x above 2560 x 1440)
+  ok   a choice saved as medium reads as gamer
+  ok   every tier has its label
+  ok   an old pref saved on medium reads as today's gamer (100 %, soft bloom)
+  ok   an old custom mix keeps its options
+  ok   a pref saved on G528's gamer (auto by default) reads as today's gamer at 100 %
+  ok   a current pref's auto is the player's choice and stays
+  ok   no tier turns the auto render scale on: it is the player's option (G551)
+  ok   the auto render scale is in the menu
+  ok   no first-launch tier probe (G551: start in standard, no wait)
+  ok   no pref boots on gamer (the default tier)
+  ok   a corrupt pref boots on gamer
+  ok   unknown steps in the pref fall back to gamer’s (THE LADDER 0-5, the user 9 Dec: dense forest; AA-AUTO, the user 15 Dec: gamer auto AA)
+  ok   USER 4 Dec + LADDER-1 (the user 9 Dec): gamer at boot: smooth (8x, no supersample), 2048 map, far cascade and world shadows on, floor on
+  ok   the boot did not re-grid a fill already at gamer’s density (0 re-grids)
+  ok   USER 4 Dec + THE LADDER 0-5 + 19 Dec (retro without shadows): retro uses soft AA (4x), 100 fill, near trees, no shadows, no cascade and floor off; the sun casts none
+  ok   TREE-CAP (A0 15 Dec): the mid bands row gives its rung budgets 2 / 3 / 2 M (2000000/3000000/2000000)
+  ok   one option changed under a preset makes it custom (near shadows on retro: the sun casts again)
+  ok   shadows off: the sun stops casting and the cascade is off
+  ok   picking a preset again rewrites every option
+  ok   ultra: the sun casts again, 4096 map, 200, smoothest
+  ok   TREE-CAP (A0 15 Dec, the user's 5K log): the far row keeps its edges 60/270/270 and caps its rungs at 1 / 3 / 2 M triangles (1000000/3000000/2000000)
+  ok   TREE-CAP (A0 15 Dec): the tree budget row off draws the bands row as set (no budget), a free row: the preset stays ultra
+  ok   TREE-CAP: the tree budget row back on auto gives the far row its budget again
+  ok   a retired lighting value changes nothing: the rig stays sunset, the shadow choice stands
+  ok   the saved choice is the choice at the next boot ({"preset":"ultra","build":"ultra","pv":21,"fps":"auto","fpsOwn":false,"steady":"on","ground":"full","scale":1,"cover":"full","scenery":"full","drawDist":"full","terrain":1,"aa":"full","density":200,"bands":"far","shadows":"ultra","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"full","water":"full","mirror":"auto","lighting":"alps","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear","own":false,"hw":null,"hwPending":null,"evenwait":"off","fmist":"on","rain":"auto","lawn":"auto","pavlod":"auto","pavdetail":"auto","bumps":"auto","treecap":"auto","covTufts":1,"covBushes":1,"covSticks":1,"covRocks":1,"covFlowers":1,"fieldSparse":0.1,"fieldClumps":3,"fieldWide":0.35,"rockLook":"new","rockTex":"cliff","planeMat":"auto","cabinOut":"simple","farTrees":"auto","debrisLook":"classic","covReach":1,"town":"all","ctlstrip":"on","lakeReach":"near"})
+  ok   and it is applied to the handles at that boot
+  ok   every option states what changing it costs; nothing needs a restart
+  ok   WS-249: the ambient occlusion row is gone, and a saved ao: on is dropped on load (the user 7 Dec: it fails)
+  ok   every option of the menu as it was regrouped is still an option (30 of 56)
+  ok   every option in exactly one group
+  ok   the screen: every option on exactly one page
+  ok   the screen: no page over nine rows (Display 8, Ground & runways 5, Trees 6, Grass 5, Plants & rocks 9, Sky & light 6, Water 4, Effects 5, Towns 4, Colour 4, Interface 1)
+  ok   the screen: one water row, simple / auto / full (a saved live mirror reads custom)
+  ok   the screen: towns and colour management badged restart, the forest mist restart to turn on
+  ok   the screen: Apply of a whole rung is that rung (ultra, its own frame rate auto), saved
+  ok   the seven groups of PLAYTEST-2026-09-26 §3, in its order, then interface (CONTROLS-STRIP): performance · light & shadows · terrain & vegetation · water · sky · post-fx · town · interface
+  ok   the controls strip: a free row, on by default, set by no preset (CONTROLS-STRIP)
+  ok   the far strips: a free row, auto by default, full and coarse still there, set by no preset (PAV-FAR-LOD, AFB39)
+  ok   ...a 'full' saved at pv 13 was the old default and takes auto (auto), a saved coarse stays (coarse), a 'full' picked from pv 14 on stays (full)
+  ok   the strip bump detail: a free reload row, auto by default, fine / medium / light all selectable, set by no preset, in the terrain fold (WS-298)
+  ok   auto picks the rung by the preset (gamer x1, ultra x1, current x2, retro x4, laptop x4, potato x4); a player's pick stays (gamer + light: x4); ?bumps= rigs over the row (x2)
+  ok   the road and runway detail: a free reload row, auto by default, full / low / min selectable, set by no preset, its text says the wheels still feel what is not drawn (PAVE-MIN)
+  ok   the road and runway detail by preset: min on every preset but ultra, full on ultra (the user, 16 Dec): {"laptop":"min","potato":"min","retro":"min","current":"min","gamer":"min","ultra":"full"}
+  ok   ...a custom mix takes its build preset's (full from ultra, min from gamer)
+  ok   ...a pick stays (full); ?pavdetail= rigs over it (low); a new rung reloads once (1), the same one never (0)
+  ok   performance carries the frame rate, the scale and the smoothing (the preset heads it)
+  ok   the editor and flight rails launch the full-size graphics panel without duplicating its settings
+  ok   welcome.js's preset order is the menu's (laptop,potato,retro,current,gamer,ultra)
+  ok   with no document it shows nothing and holds nothing
+  ok   the GPU table on 41 sample names: Intel HD/UHD, AMD integrated, Mali/Adreno laptop; Iris Xe, GTX 6xx-9xx potato; GTX 10xx, RX 4xx/5xx retro; RTX 20xx / below a 3070 current; 3070+ / RX 6800+ gamer; unknown current
+  ok   the memory class: a phone or 4 GB or less caps at potato; 8 GB, or nothing said, caps nothing
+  ok   the card's memory from its name: a 1060 3GB caps at retro, a 2 GB card at potato; no size in the name caps nothing
+  ok   a first visit on a 3080 with 8 GB: the welcome, gamer suggested
+  ok   the lower wins: a 3080 with 4 GB of memory is potato
+  ok   ...and a GTX 1060 with 8 GB is retro (the card the lower)
+  ok   ...and an Intel UHD with no memory said is laptop (G1524)
+  ok   ...the bench machines: a 4070 Laptop current, a 1060 3GB and an RX 580 retro, an HD 620 laptop
+  ok   remembered per card: the same card (its ANGLE name) is not asked again
+  ok   ...a new card is
+  ok   FIREFOX-NAME: a card hidden behind 'or similar' is the middle and says so; who was given the old answer is asked once more, then never; a real GTX 980 is read as before
+  ok   the player's choice wins: a preset already saved in the menu is kept, no welcome (the card adopted)
+  ok   ?gfx= skips it
+  ok   ?welcome=1 forces it
+  ok   localhost skips it (the rigs, a dev server)
+  ok   ...?welcome=1 still forces it there
+  ok   ...and Pages still shows it
+  ok   the phone / tablet test: userAgentData.mobile, an iPad (a coarse pointer on 820 px, no mouse), Firefox on Android by its UA - and not a touch laptop nor a desktop
+  ok   a phone and a tablet: the phone profile at once, no card (a phone or tablet (the browser says it is a phone or tablet): the phone garage)
+  ok   a browser without WebGL2 gets the device gate
+  ok   an older "try anyway" or "Build on this phone" on a phone: the phone profile too, no card
+  ok   a desktop never gets the phone profile (a phone record included); ?profile=desktop on a phone keeps the trunk, no card
+  ok   ?devgate=1 still shows the device card (for a rig that looks at it)
+  ok   the rigs (navigator.webdriver, HeadlessChrome) never see the welcome nor the gate - a phone or no WebGL2 included
+  ok   the rig test is gfx_settings.js's (G528): webdriver or HeadlessChrome
+  ok   GRASS-TRIO: a tenth of the tufts, three clumps a card for a new player and an old save (its other rows kept); a player's own full carpet or seven clumps stays
+  ok   the welcome's pick is the menu's preset, saved
+  ok   ?gfx= wins over a pick (retro)
+  ok   hardware detection and the full graphics panel share the welcome settings path
+  ok   index.html: welcome.js after boot.js and before the core; the island loader holds on FLYDIY_WELCOME before its first fetch
+  ok   isSoftware: the 5 software renderers yes, the 8 cards (an empty name included) no
+  ok   ...and gpuClass still classes them potato (G1210's table, through isSoftware)
+  ok   GFX.soft() is null on every card (8 names x 6 starts)
+  ok   on a card the resolved options, the saved choice and the presets table are those of a boot without the rung (48 boots compared)
+  ok   on SwiftShader with nothing chosen: the software rung, on potato's options (software, potato)
+  ok   ...and nothing saved for it (the rung is not a player's choice)
+  ok   a saved choice wins over the rung (gamer stays gamer)
+  ok   ?gfx= wins over the rung
+  ok   ?soft=0 turns the rung off (the default preset, as before G1460)
+  ok   ?soft=1 turns it on over a card (A0's A/B on the box)
+  ok   no welcome.js (a harness, an old page): no rung
+  ok   every rung site is a conditional on GFX.soft() (boot.js:496, render_world.js:1541, hangar.js:866, app.js:321, aa_resolve.js:419)
+  ok   DEFAULTS-2: every preset sets what the one table says, row by row (6 presets x 33 rows, 20 rows of the player’s own)
+  ok   ...and their build budgets (none of the new levers; retro: G1529 no flown bake - the user’s laptop load)
+  ok   USER 4 Dec: laptop and potato draw plain ground; USER 16 Dec: retro draws quick+ (v2b)
+  ok   DEFAULTS-1 (the user, 16 Dec): retro on quick+, the new rocks on every preset, the roads on auto; a saved preset takes them once, a custom mix keeps its ground, a later pick stays; Gamer on medium (the user 23 Dec)
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on laptop
+  ok   USER 4 Dec: migrate laptop while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on potato
+  ok   USER 4 Dec: migrate potato while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on retro
+  ok   USER 4 Dec: migrate retro while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on current
+  ok   USER 4 Dec: migrate current while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on gamer
+  ok   USER 4 Dec: migrate gamer while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on ultra
+  ok   USER 4 Dec: migrate ultra while preserving free choices
+  ok   USER 14 Dec ("new hangar windows look ok"): retro and current build the plain shed glass (no transmission); gamer and ultra keep it
+  ok   potato builds: impostor tile 64, aero atlas 2048, no flown bake, no lamp maps, no shed glass, the tier's own MSAA
+  ok   USER 4 Dec + 10 Dec: laptop (0 Phone) flies at 50 % with the tier MSAA; smaller town and forest budgets, both on rough terrain
+  ok   a potato saved at pv 7 reads potato, the plain ground (pv 8)
+  ok   ...a gamer saved at pv 11 takes the ladder's gamer (gamer, density 160, aa auto); a custom mix keeps its density (128)
+  ok   pv 13: a dense lawn saved before is auto again - gamer none, ultra 300@20, a custom mix none
+  ok   ...and nothing else in the saved mix moves
+  ok   ...a custom mix built on ultra has no lawn (custom on ultra: none)
+  ok   pv 13: a player on 0 Phone at 100 % takes its 0.5 (laptop); a custom mix keeps 1; 1 to 5 stay at 1 1 1 1 1
+  ok   the phone profile flies at its preset's 0.5 (its own scale is null); a scale of the profile's own still wins (0.67)
+  ok   ...one picked from now on is the player's own and stays (300@20)
+  ok   ...a gamer saved at pv 7 reads gamer, every row the same
+  ok   ...a custom mix keeps its rows
+  ok   ...a gamer / ultra saved at pv 8 takes the auto mirror (gamer/auto, ultra/auto); a custom mix keeps its 'off' (off) and a saved ON stays on (live); retro stays off (off)
+  ok   the plain ground reaches the splat: potato and laptop plain, gamer not
+  ok   the shed's glass: no transmission on potato, gamer's as it was
+  ok   ...potato -> gamer: the textured ground and the glass back LIVE (no reload, G1531)
+  ok   ...textured -> plain -> textured, live both ways
+  ok   PLAIN-TUFTS: the grass and the lawn are planted again as the plain ground comes or goes, on no other ground step (plain, plain, lean, quick, full, plain: 1/1 1/1 2/2 2/2 2/2 3/3)
+  ok   USER 4 Dec: the budget does not cap laptop, potato or gamer MSAA
+  ok   USER 4 Dec + LADDER-1: laptop to gamer applies smooth AA (8x) without a sample cap
+  ok   PLANE-MAT + ROCK-CLIFF: aircraft detail (auto / full / balanced / simple) and rock texture (cliff / scans) rows, free, a change reloads (1,1), not under ?planemat= / ?rockcliff= (0), not for another row (0)
+  ok   potato's and laptop's budgets cap the town at 'nearby'
+  ok   G1528: potato's and laptop's premises patch at 6 px (the taxi's largest owner: 780 k -> 205 k triangles; the sink and the pavement tolerance in render_premises)
+  ok   ...the row at 'all' builds no Metlakatla on potato or laptop (saved or ?gfx=)
+  ok   ...gamer builds what its row says ('all' on, 'nearby' off)
+  ok   METLA-ON: a fresh player builds Metlakatla (all); a 'nearby' saved at pv 9 takes 'all' (all), one saved at pv 10 stays off (nearby); potato still none
+  ok   METLA-ON: the loader's raster variant reads a 'nearby' saved before pv 10 as the old default (town on)
+  ok   ...the software rung builds none either (a saved gamer + all on SwiftShader)
+  ok   the world's TOWN and the loader's raster variant both read the cap (world_boot.js GFX.townAll, build.js potato / laptop -> 'default')
+  ok   VRAM-3b: picking 'far trees' reloads when it differs from what the forest was built with (512: 1, 1024: 1), not the same (auto: 0)
+  ok   VRAM-3: welcome.js hands out vramGB (the GTX 1060 3GB reads 3)
+  ok   VRAM-3: on a 3 GB card every preset builds the 512 impostor sheet and the 2048 decal atlas (retro 64/2048, current 64/2048, gamer 64/2048, ultra 64/2048)
+  ok   VRAM-3: a card whose name says no memory, or 4 GB, keeps its preset's levers; ?vram=3 forces the small card (a test)
+  ok   VRAM-3: potato / laptop on a 3 GB card are unchanged (already the small levers)
+  ok   VRAM-3b: the 'far trees' row - 1024 picked on a 3 GB card builds the 1024 sheet (128), 512 picked on a 3080 the 512 (64), 1024 on potato the 1024
+  ok   FAR-TREES-2K: 1024 / 1536 / 2048 picked build their own sheet on gamer and on retro ([[128,128],[192,192],[256,256]]); auto is 2048 from current up, 1024 on retro
+  ok   VRAM-3b: the row is free, reloads (the sheets are sized when the forest is built) and the flight log's header says the cards' px, the row and the card's GB
+  ok   VRAM-3: the impostor arrays on a 3 GB card at 74 layers hold 197 MB (<= 200; were 1301 MB at 122 layers of a 1024 sheet)
+  ok   VRAM-3: the count's own controls - each wrong count is seen (14 is right): nothing counted 10, one a series 17, a baked one again 15
+  ok   VRAM-3: the forest grows the impostor arrays once by its DISTINCT parts not baked yet (a series sharing the rungs' parts, or a subject listed twice, takes no layer): 10 held, 8 series of 4 lists, 14 wanted, 13 with the sheets shared ([[[14,true]],[[13,true]]])
+  ok   VRAM-3: the 'impostor atlas settled' event says the layers held next to the layers taken
+  ok   AA-AUTO: gamer at 5120 x 1440 (and 4K) draws 4x (msaa4, msaa4)
+  ok   AA-AUTO: gamer at 2560 x 1440 and 1920 x 1080 keeps 8x (msaa, msaa)
+  ok   AA-AUTO: 'smooth' picked at 5K is 8x, a custom mix, and kept at the next load (msaa, custom, reload msaa)
+  ok   AA-AUTO (pv 15): a gamer saved with gamer's old smooth takes auto (auto, 4x at 5K: msaa4); a custom mix's smooth stays 8x (msaa, msaa)
+  ok   AA-AUTO: the line is 2560 x 1440 drawing-buffer pixels (aa_resolve's canvasPx), the menu's help says it, and only gamer is auto
+  ok   three modes; the sandbox and the career ready (G2740 CAREER-ON), garage-only not yet (MOBILE-GARAGE M1)
+  ok   a real host: the menu at every load (?gfx= picks the preset, not the mode)
+  ok   ?mode=sandbox skips it
+  ok   ?mode=career skips the menu into the career (G2740)
+  ok   ?mode=garage, not built yet: the sandbox, the ask kept for the console
+  ok   an unknown ?mode= is no mode
+  ok   localhost skips it: implicitly the sandbox
+  ok   the rigs skip it anywhere: implicitly the sandbox
+  ok   ?welcome=1 / ?devgate=1 force the menu there; with ?mode=sandbox the mode wins
+  ok   localhost: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   127.0.0.1: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   a rig on Pages: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   ?mode=sandbox on Pages (card seen): no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   Pages, a returning player: the menu first, the load held, the mode not chosen
+  ok   LAB-MENU: the rows are Lab, Sandbox, Story (LIVE, G2740), Settings naming the preset - no Garage only, no Mission editor, the careers inside Story; a 3080: nothing greyed, no warning
+  ok   no row says anything in title= (R17: nothing hover-only)
+  ok   Sandbox: the menu gone, FLYDIY_MODE sandbox, no preset forced (the saved one stands)
+  ok   no career saved: no Continue, no Careers... row
+  ok   New career (none saved): FLYDIY_MODE career, a new id cmy07whtq named "your career", listed and the last; no fresh flag
+  ok   G2740's career migrated in place: the index's first entry 'main', its key and bytes kept; Continue names it with a line
+  ok   the fresh flag retired (cleared), no .prev backup made
+  ok   Continue: the career 'main', its document untouched
+  ok   New career says it starts beside the others (no backup, nothing replaced)
+  ok   New career over a saved one: a NEW id (cmy07whtv), "your career 2", the old document byte for byte (app.js writes the new one)
+  ok   Continue = the last played (c1), its name and its story step (T2: 3 of 8)
+  ok   the index: 'dev' never listed, an id with no document (c9) gone, the broken c2 kept on its key
+  ok   Careers...: one row per career (main, c1, c3): the broken c2 skipped, never a crash; dev not shown
+  ok   each row: Continue, Rename and Delete written on it (nothing hover-only)
+  ok   Rename: an inline field holding the name
+  ok   an empty name is refused (the name kept)
+  ok   Escape leaves it as it was
+  ok   Enter keeps the name (the document's career.name, the rest untouched), the row says it
+  ok   Delete asks inside the row (no confirm()): nothing gone yet
+  ok   "Keep it": nothing deleted
+  ok   confirmed: the document and its index entry gone, the last moved to the newest left (c3); the others and the dev career untouched
+  ok   the list's Continue: that career, made the last played
+  ok   the list's back: Story's screen again (LAB-MENU), nothing chosen
+  ok   a broken career save: no Continue, the menu still opens, the document kept on its key
+  ok   ?mode=career: the last played career (c1), no menu
+  ok   ?mode=career with none saved: a new career
+  ok   ?career=1 (the dev career): nothing chosen here (app.js: flydiy.career.dev)
+  ok   two New careers at the same instant: two ids (crs, crt); dev and main.prev are no ids
+  ok   a first visit: the graphics card first ("Use <preset>": the menu follows)
+  ok   ...then the menu, the pick taken and remembered
+  ok   ...Sandbox: the pick reaches the graphics menu as on the first run today
+  ok   Settings: the card, opened on the saved preset
+  ok   ...back: the menu, nothing chosen (a custom mix in GRAPHICS is kept)
+  ok   ...a preset chosen there is the pick, the row says it
+  ok   ?welcome=1&mode=sandbox: the card as today ("Play on <preset>"), the mode known
+  ok   ...Play: no menu, FLYDIY_WELCOME resolves with the pick (today's boot path)
+  ok   ?welcome=1 alone on localhost: the card, then the menu (the forced screen, whole)
+  ok   ?mode=garage: the sandbox at once, said in the console
+  ok   a phone: no device card, no "try anyway" (screen: menu)
+  ok   LAB-MENU: the Lab row - the menu gone, FLYDIY_MODE garage (the phone garage)
+  ok   LAB-MENU: Story's back - the main menu again, nothing chosen
+  ok   LAB-MENU: an HD 620 - Story and Sandbox greyed but still buttons, the Lab and Settings not; one warning line naming the minimum
+  ok   LAB-MENU: the greyed Sandbox pressed - a warning card first (proceed / back), nothing chosen yet
+  ok   LAB-MENU: ...back - the menu again
+  ok   LAB-MENU: ...proceed - the sandbox, as asked
+  ok   LAB-MENU: the greyed Story, proceeded - Story's own screen (New career, no tutorial ...)
+  ok   LAB-MENU: the 0 rung chosen (a 3080) - Story and Sandbox greyed
+  ok   LAB-MENU: the 1 Laptop rung - a warning line, nothing greyed
+  ok   LAB-MENU: Settings carries the developer line - the Mission editor, opening tools/mission_editor.html
+  ok   the rows: min-height 56 px, 8 px apart (MOBILE-GARAGE R1/R3)
+  ok   the menu: the garage's --ed-* tokens (editor.css's token root names #welcome), IBM Plex Sans upright, no serif, no italics
+  ok   the menu and the careers list: rows min-height 56 px (56, 56)
+  ok   FLYDIY_MODE is written by welcome.js alone (src/viewer/welcome.js)
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+[run_gates] 7/9 jobs done · running TERRAINMATCH 24 s
+[run_gates] 7/9 jobs done · running TERRAINMATCH 54 s
+[run_gates] 7/9 jobs done · running TERRAINMATCH 84 s
+[run_gates] 7/9 jobs done · running TERRAINMATCH 114 s
+[run_gates] 7/9 jobs done · running TERRAINMATCH 144 s
+[run_gates] 7/9 jobs done · running TERRAINMATCH 174 s
+[run_gates] 7/9 jobs done · running TERRAINMATCH 204 s
+[run_gates] 7/9 jobs done · running TERRAINMATCH 234 s
+[run_gates] 7/9 jobs done · running TERRAINMATCH 264 s
+[run_gates] 7/9 jobs done · running TERRAINMATCH 294 s
+[run_gates] 7/9 jobs done · running TERRAINMATCH 324 s
+[run_gates] 7/9 jobs done · running TERRAINMATCH 354 s
+[run_gates] 7/9 jobs done · running TERRAINMATCH 384 s
+[run_gates] 7/9 jobs done · running TERRAINMATCH 414 s
+[run_gates] 7/9 jobs done · running TERRAINMATCH 444 s
+[run_gates] 7/9 jobs done · running TERRAINMATCH 474 s
+[run_gates] 7/9 jobs done · running TERRAINMATCH 504 s
+[run_gates] 7/9 jobs done · running TERRAINMATCH 534 s
+[run_gates] 7/9 jobs done · running TERRAINMATCH 564 s
+[run_gates] 8/9 jobs done · running FRAMECOST 3 s
+[run_gates] 8/9 jobs done · running FRAMECOST 33 s
+[run_gates] 8/9 jobs done · running FRAMECOST 63 s
+[run_gates] 8/9 jobs done · running FRAMECOST 93 s
+[run_gates] 8/9 jobs done · running FRAMECOST 123 s
+[run_gates] 8/9 jobs done · running FRAMECOST 153 s
+[run_gates] 8/9 jobs done · running FRAMECOST 183 s
+[run_gates] 8/9 jobs done · running FRAMECOST 214 s
+[run_gates] 8/9 jobs done · running FRAMECOST 244 s
+[run_gates] 8/9 jobs done · running FRAMECOST 274 s
+[run_gates] 8/9 jobs done · running FRAMECOST 304 s
+[run_gates] 8/9 jobs done · running FRAMECOST 334 s
+=== FRAMECOST ===
+GATE FRAMECOST
+  ok   S3 source: a side hangar is HOME's build - merged by material, its coarse rung and LOD (shedNodeAt), ~ the club shed's draws each
+  ok   S3 source: at most two side sheds, never HOME's twice
+  ok   S3 source: a shed is built again only when its place, dims, shell or dress change (nothing per frame)
+  ok   S3 source: nothing of it runs in the frame loop
+  ok   S3 source: no resident is drawn by the world's sheds (shut doors: premResidentsDrawn is FLEET-PROPS' to call)
+  ok   cub: the page booted, rolled out and rendered its views  (garage 237.0 s, roll-out 44.9 s, total 342.8 s wall; 571 programs; page errors 180)
+       memory after the roll-out (MiB, reported): {"heapUsed":913,"arrayBuffers":3370.2,"external":3437.6,"rss":4857.2}; at the end {"heapUsed":918,"arrayBuffers":3383.7,"external":3451.1,"rss":4848.9}
+  ok   cub: the aeroplane's shadow drawn in the craft-shadow window (G3110)  (craft 94 of 98 shadow draws a frame, map drawn every frame; fold {"from":79,"to":2,"verts":547842,"skip":{"depth":1,"written":43,"hidden":1,"alone":1}})
+       reads (reported): garage 1664 fetches 244.6 MiB, 260 images 55.5 MiB, canvas drawImage 701 / getImageData 645 (663.0 MiB); roll-out 0 fetches 0.0 MiB, 1 images 0.4 MiB, canvas drawImage 7 / getImageData 6 (7.6 MiB)
+       KTX2 (reported): ground packs 3 KTX2 (92 planes transcoded, 0 lent, 21.9 MiB) / 0 raw; fallbacks 0; target format 36492, 892 worker messages
+       crew (reported, AS6): 1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)
+  ok   cub: both views measured (stand, taxi)  (taxi at 263.5 727.6 0.716 route 4.3 m off)
+  info cub stand: the aeroplane draws 154 main + 0 shadow + 0 other (1 skinned), 103 materials, 14 programs, 287 meshes
+  info cub taxi: the aeroplane draws 154 main + 0 shadow + 0 other (1 skinned), 103 materials, 14 programs, 287 meshes
+  ok   cub: the scene is the page's - Jolene, its premises composed with Metlakatla cut, the ground raster on  (world jolene, premises true, 212 mk_ entries cut, raster true, depth reversed)
+  ok   cub: graphics gamer, shadows full  ({"preset":"gamer","shadows":"full"})
+  ok   cub: the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)  ({"n":4,"big":4,"heldAfterRollout":0,"classWeights":false,"rederived":4,"heldAfterRestore":4,"heldAfterReupload":0})
+  ok   cub: no script, timer or frame of the page threw
+  ok   cub: no draw samples a texture attached to the framebuffer it draws into (a feedback loop: GL_INVALID_OPERATION, nothing drawn - G1532)  (0 feedback draws, first [])
+  ok   cessna: the page booted, rolled out and rendered its views  (garage 259.2 s, roll-out 73.1 s, total 352.4 s wall; 580 programs; page errors 144)
+       memory after the roll-out (MiB, reported): {"heapUsed":989.8,"arrayBuffers":3387.5,"external":3454.8,"rss":4925.4}; at the end {"heapUsed":995.8,"arrayBuffers":3401.5,"external":3468.8,"rss":4910.5}
+  ok   cessna: the aeroplane's shadow drawn in the craft-shadow window (G3110)  (craft 90 of 94 shadow draws a frame, map drawn every frame; fold {"from":87,"to":3,"verts":866862,"skip":{"depth":1,"written":41,"hidden":1}})
+       reads (reported): garage 1669 fetches 249.2 MiB, 257 images 55.4 MiB, canvas drawImage 712 / getImageData 649 (679.0 MiB); roll-out 0 fetches 0.0 MiB, 1 images 0.4 MiB, canvas drawImage 7 / getImageData 6 (7.5 MiB)
+       KTX2 (reported): ground packs 3 KTX2 (92 planes transcoded, 0 lent, 21.9 MiB) / 0 raw; fallbacks 0; target format 36492, 900 worker messages
+       crew (reported, AS6): 2 character(s) (ch20, ch22), 3 materials (3 on the budget set), 6 textures (6 KTX2, 0 images, 0 pending): 8.0 MiB on the GPU (ch20 2.7, ch22 5.3)
+  ok   cessna: both views measured (stand, taxi)  (taxi at 263.5 727.6 0.716 route 4 m off)
+  info cessna stand: the aeroplane draws 159 main + 0 shadow + 0 other (7 skinned), 106 materials, 15 programs, 316 meshes
+  info cessna taxi: the aeroplane draws 159 main + 0 shadow + 0 other (7 skinned), 106 materials, 15 programs, 316 meshes
+  ok   cessna: the scene is the page's - Jolene, its premises composed with Metlakatla cut, the ground raster on  (world jolene, premises true, 212 mk_ entries cut, raster true, depth reversed)
+  ok   cessna: graphics gamer, shadows full  ({"preset":"gamer","shadows":"full"})
+  ok   cessna: the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)  ({"n":4,"big":4,"heldAfterRollout":0,"classWeights":false,"rederived":4,"heldAfterRestore":4,"heldAfterReupload":0})
+  ok   cessna: no script, timer or frame of the page threw
+  ok   cessna: no draw samples a texture attached to the framebuffer it draws into (a feedback loop: GL_INVALID_OPERATION, nothing drawn - G1532)  (0 feedback draws, first [])
+  ok   SELF-TEST a_onBeforeRender_x100 turns the gate red  (14 counters: cb.onBeforeRender 4 -> 104)
+  ok   SELF-TEST b_uniformPerFrame_x1092 turns the gate red  (16 counters: bytes.uniforms 316638 -> 322710; gl.uniform1f 419.5 -> 470.5; gl.uniform3f 225.5 -> 257)
+  ok   SELF-TEST c_matrixAutoUpdate_x15902 turns the gate red  (14 counters: three.updateMatrix 4010 -> 4892)
+  ok   SELF-TEST d_foldUndone_x2 turns the gate red  (2 counters: draws 94 -> 206; draws.own 90 -> 206)
+  cub · stand · per frame: counter, baseline, now
+    stand/bytes.bufferSubData                         19072      15296  down
+    stand/bytes.texSubImage2D                        124992      69116  down
+    stand/bytes.uniforms                             414928     316638  down
+    stand/cb.onAfterRender                                2          2  
+    stand/cb.onBeforeRender                               4          4  
+    stand/draws.main                                   1034        846  down
+    stand/draws.other                                    17         17  
+    stand/draws.total                                  1097        886  down
+    stand/gl.bindTexture                                745        651  down
+    stand/gl.bindVertexArray                           1079        871  down
+    stand/gl.bufferSubData                               13         13  
+    stand/gl.calls                                   9033.5       7352  down
+    stand/gl.texSubImage2D                               71         47  down
+    stand/gl.uniform1f                                  498      419.5  down
+    stand/gl.uniform1fv                                  24          6  down
+    stand/gl.uniform1i                                    2          2  
+    stand/gl.uniform2f                                  130        100  down
+    stand/gl.uniform3f                                  128      225.5  ALLOW
+    stand/gl.uniform4f                                  193        133  down
+    stand/gl.uniform4fv                                2268       1690  down
+    stand/gl.uniformMatrix3fv                           140         67  down
+    stand/gl.uniformMatrix4fv                          1222        889  down
+    stand/gl.useProgram                                 169      166.5  down
+    stand/grow.texSubImage2D                      104597104   15940432  down
+    stand/programs                                       96       97.5  
+    stand/three.frustumTests                           1336       1111  down
+    stand/three.renders                                  18         18  
+    stand/three.updateMatrix                           4277       4010  down
+    stand/three.updateMatrixWorld                   10269.5    10042.5  down
+    stand/tris.main                                22692000   16962687  down
+    stand/world.grHeight                                  2          0  
+    stand/world.terrainH                              137.5      135.5  
+  cub · taxi (263.5, 727.6, 0.716, route 4.3 m off) · per frame: counter, baseline, now
+    taxi/bytes.bufferSubData                          19072      15296  down
+    taxi/bytes.texSubImage2D                         129852      87192  down
+    taxi/bytes.uniforms                              451352     312484  down
+    taxi/cb.onAfterRender                                 2          2  
+    taxi/cb.onBeforeRender                                4          4  
+    taxi/draws.main                                    1135        823  down
+    taxi/draws.other                                     16         16  
+    taxi/draws.total                                   1173        861  down
+    taxi/gl.bindTexture                                 925        589  down
+    taxi/gl.bindVertexArray                            1161        851  down
+    taxi/gl.bufferSubData                                13         13  
+    taxi/gl.calls                                     10255       6919  down
+    taxi/gl.texSubImage2D                                87         54  down
+    taxi/gl.uniform1f                                   637        386  down
+    taxi/gl.uniform1fv                                   24          6  down
+    taxi/gl.uniform1i                                     4          4  
+    taxi/gl.uniform2f                                   187         96  down
+    taxi/gl.uniform3f                                   138        105  down
+    taxi/gl.uniform4f                                   194        133  down
+    taxi/gl.uniform4fv                                 2386       1672  down
+    taxi/gl.uniformMatrix3fv                            325         48  down
+    taxi/gl.uniformMatrix4fv                           1377        928  down
+    taxi/gl.useProgram                                168.5      144.5  down
+    taxi/grow.texSubImage2D                        94360952   62567968  down
+    taxi/programs                                      80.5       77.5  down
+    taxi/three.frustumTests                            1376       1094  down
+    taxi/three.renders                                   17         17  
+    taxi/three.updateMatrix                            4294       4378  ALLOW
+    taxi/three.updateMatrixWorld                    10349.5    10471.5  ALLOW
+    taxi/tris.main                                 21913010   15230631  down
+    taxi/world.terrainH                               141.5      138.5  down
+  cub · craftsh · per frame: counter, baseline, now
+    craftsh/draws                                        94         94  
+    craftsh/draws.fold                                    4          4  
+    craftsh/draws.own                                    90         90  
+    craftsh/owner.aircraft / instrument panel / gauge faces          0          2  
+    craftsh/owner.aircraft / instrument panel / label tapes          2          0  
+    craftsh/owner.aircraft / lights / reflector cup and socket          2          2  
+    craftsh/owner.aircraft / model / body groups          2          2  
+    craftsh/owner.aircraft / skin / cabin liner (fabric)          2          2  
+    craftsh/owner.aircraft / skin / structure (fabric) + scuff         18         18  
+    craftsh/owner.aircraft / skin / surface (bareAlu) + scuff         16         16  
+    craftsh/owner.aircraft / skin / surface (rubber) + scuff          6          6  
+    craftsh/owner.aircraft / skin / surface (steelTube) + scuff         40         40  
+    craftsh/owner.aircraft / skin / surface (trim) + scuff          2          2  
+    craftsh/owner.shadow fold                             4          4  
+    craftsh/pass.sunNear:0                               47         47  
+    craftsh/pass.sunNear:1                               47         47  
+  cub · boot steps: counter, baseline, now
+    boot/garage:aircraft/gl.calls                         0          0  
+    boot/garage:bake/gl.calls                          1716       1761  ALLOW
+    boot/garage:bake/links                              109        113  ALLOW
+    boot/garage:compile/gl.calls                      38428      38250  
+    boot/garage:compile/links                            85         64  down
+    boot/garage:craft/bytes.uniforms                 199112     191068  down
+    boot/garage:craft/gl.calls                         2603       2554  down
+    boot/garage:craft/links                               2          7  ALLOW
+    boot/garage:craft/three.updateMatrixWorld         64151      40647  down
+    boot/garage:craft/world.terrainH                     15         27  ALLOW
+    boot/garage:editor/bytes.uniforms                 32304      32664  ALLOW
+    boot/garage:editor/gl.calls                        2483       2521  ALLOW
+    boot/garage:firstFrame/bytes.bufferData        12962792   13135484  ALLOW
+    boot/garage:firstFrame/draws.total                 4098       4180  RED
+    boot/garage:firstFrame/gl.calls                   41889      42853  ALLOW
+    boot/garage:firstFrame/three.frustumTests          4557       4654  RED
+    boot/garage:firstFrame/world.grHeight                 5          0  down
+    boot/garage:frames/bytes.bufferData           644518056  490959522  down
+    boot/garage:frames/bytes.uniforms               2703612    2600760  down
+    boot/garage:frames/draws.total                     8981       9073  ALLOW
+    boot/garage:frames/gl.calls                      136307     131326  down
+    boot/garage:frames/links                              7          7  
+    boot/garage:frames/three.frustumTests              9224       7546  down
+    boot/garage:frames/three.updateMatrixWorld       220745     135243  down
+    boot/garage:frames/world.grHeight                 44822      23944  down
+    boot/garage:frames/world.terrainH                104344      18899  down
+    boot/garage:garage/gl.calls                        2080       2084  
+    boot/garage:garage/links                              2          2  
+    boot/garage:images/gl.calls                          54         71  ALLOW
+    boot/garage:images/three.updateMatrixWorld          262        265  ALLOW
+    boot/garage:images/world.terrainH                    26         21  down
+    boot/garage:landing/bytes.bufferData              83912     196608  RED
+    boot/garage:landing/bytes.uniforms              1949792    2040196  RED
+    boot/garage:landing/draws.total                   12304      13189  RED
+    boot/garage:landing/gl.calls                      61478      68401  RED
+    boot/garage:landing/links                             1          0  
+    boot/garage:landing/three.frustumTests            13681      14602  RED
+    boot/garage:landing/three.updateMatrixWorld       10104       9565  down
+    boot/garage:landing/world.grHeight                    5          1  down
+    boot/garage:parked/gl.calls                           0          0  
+    boot/garage:parking/bytes.bufferData                  0     262144  ALLOW
+    boot/garage:parking/bytes.uniforms                    0      90628  ALLOW
+    boot/garage:parking/draws.total                       0        524  ALLOW
+    boot/garage:parking/gl.calls                          0       4698  ALLOW
+    boot/garage:parking/three.frustumTests                0        512  ALLOW
+    boot/garage:parking/three.updateMatrixWorld        2846       4580  ALLOW
+    boot/garage:recheck/draws.total                    1512       1547  ALLOW
+    boot/garage:recheck/gl.calls                       6548       6727  ALLOW
+    boot/garage:recheck/three.updateMatrixWorld       17173      17379  ALLOW
+    boot/garage:restore/gl.calls                          0          0  
+    boot/garage:restore/three.updateMatrixWorld         684        703  ALLOW
+    boot/garage:ring/bytes.uniforms                   32240      32600  ALLOW
+    boot/garage:ring/gl.calls                          1005       1043  ALLOW
+    boot/garage:ring/three.updateMatrixWorld           6646       6730  ALLOW
+    boot/garage:ring/world.grHeight                  596577     809612  ALLOW
+    boot/garage:ring/world.terrainH                  948144    1477082  ALLOW
+    boot/garage:scripts/gl.calls                         39         39  
+    boot/garage:scripts/world.grHeight                41574       2712  down
+    boot/garage:seed/gl.calls                             0          0  
+    boot/garage:seed/three.updateMatrixWorld          26753      27310  ALLOW
+    boot/garage:settle/bytes.bufferData            18896680   27194656  ALLOW
+    boot/garage:settle/bytes.uniforms                555916     850684  ALLOW
+    boot/garage:settle/draws.total                     6385       7533  ALLOW
+    boot/garage:settle/gl.calls                       40211      55854  ALLOW
+    boot/garage:settle/links                             25         25  
+    boot/garage:settle/three.frustumTests               268        308  ALLOW
+    boot/garage:settle/three.updateMatrixWorld        35814      39545  ALLOW
+    boot/garage:settle/world.grHeight               9117481   11549911  ALLOW
+    boot/garage:settle/world.terrainH               8197637   12090939  ALLOW
+    boot/garage:snapshot/gl.calls                       992       1080  ALLOW
+    boot/garage:snapshot/links                           86         94  ALLOW
+    boot/garage:snapshot/three.updateMatrixWorld      67946       3516  down
+    boot/garage:spec/bytes.bufferData              54012162   54821922  ALLOW
+    boot/garage:spec/bytes.uniforms                  572992     566308  down
+    boot/garage:spec/gl.calls                         20602      21464  ALLOW
+    boot/garage:spec/links                              141        187  ALLOW
+    boot/garage:spec/three.updateMatrixWorld         181334     115147  down
+    boot/garage:town/bytes.uniforms                   32156      32516  ALLOW
+    boot/garage:town/gl.calls                          1982       1921  down
+    boot/garage:town/links                               58         61  ALLOW
+    boot/garage:town/three.updateMatrixWorld           6764       7390  ALLOW
+    boot/garage:town/world.grHeight                  134696     319856  ALLOW
+    boot/garage:town/world.terrainH                  125613     293612  ALLOW
+    boot/garage:treeBins/gl.calls                         0          0  
+    boot/garage:trees/gl.calls                            0          0  
+    boot/garage:upload/gl.calls                        3744       3775  
+    boot/garage:world/bytes.bufferData            581917150  413677916  down
+    boot/garage:world/bytes.uniforms                2063024    1205616  down
+    boot/garage:world/draws.total                     13392       8686  down
+    boot/garage:world/gl.calls                       169866     117637  down
+    boot/garage:world/links                              17         18  
+    boot/garage:world/three.frustumTests              12079       7087  down
+    boot/garage:world/three.updateMatrixWorld        106510      98611  down
+    boot/garage:world/world.grHeight               13366697   20166469  ALLOW
+    boot/garage:world/world.terrainH                4736748    9123626  ALLOW
+    boot/garage:worldCompile/bytes.uniforms            4224        128  down
+    boot/garage:worldCompile/draws.total                 48          3  down
+    boot/garage:worldCompile/gl.calls                   279        110  down
+    boot/garage:worldCompile/links                        4          3  
+    boot/garage:worldCompile/three.updateMatrixWorld        464        265  down
+    boot/garage:worldCompile/world.terrainH              27         21  down
+    boot/rollout:click/bytes.bufferData              147664    6712980  ALLOW
+    boot/rollout:click/bytes.uniforms             346359820  341926012  down
+    boot/rollout:click/draws.total                   950164     976511  ALLOW
+    boot/rollout:click/gl.calls                     6502669    6623072  ALLOW
+    boot/rollout:click/links                              3          1  
+    boot/rollout:click/three.frustumTests            253333     272533  ALLOW
+    boot/rollout:click/three.updateMatrixWorld      1916297    1972273  ALLOW
+    boot/rollout:click/world.grHeight                  2625       2250  down
+    boot/rollout:click/world.terrainH                  5743       5486  down
+    boot/rollout:landing/bytes.bufferData                 0     630592  ALLOW
+    boot/rollout:landing/bytes.uniforms               11104       6612  down
+    boot/rollout:landing/draws.total                     90         48  down
+    boot/rollout:landing/gl.calls                      1162        448  down
+    boot/rollout:landing/three.frustumTests              40          0  down
+    boot/rollout:landing/three.updateMatrixWorld       1844      10689  ALLOW
+    boot/rollout:landing/world.grHeight              132212      20097  down
+    boot/rollout:landing/world.terrainH              219757      48738  down
+    boot/rollout:restore/gl.calls                       116        116  
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68401
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  cessna · stand · per frame: counter, baseline, now
+    stand/bytes.bufferSubData                         19072      15296  down
+    stand/bytes.texSubImage2D                        131392      84252  down
+    stand/bytes.uniforms                             439396     336562  down
+    stand/cb.onAfterRender                                2          2  
+    stand/cb.onBeforeRender                               4          4  
+    stand/draws.main                                   1065        852  down
+    stand/draws.other                                    17         17  
+    stand/draws.total                                  1105        892  down
+    stand/gl.bindTexture                                770        656  down
+    stand/gl.bindVertexArray                           1087        877  down
+    stand/gl.bufferSubData                               13         13  
+    stand/gl.calls                                     9449       7613  down
+    stand/gl.texSubImage2D                               72         48  down
+    stand/gl.uniform1f                                  538      459.5  down
+    stand/gl.uniform1fv                                  24          6  down
+    stand/gl.uniform1i                                    2          2  
+    stand/gl.uniform2f                                  140        110  down
+    stand/gl.uniform3f                                  133      228.5  ALLOW
+    stand/gl.uniform4f                                  208        149  down
+    stand/gl.uniform4fv                                2414       1818  down
+    stand/gl.uniformMatrix3fv                           164         77  down
+    stand/gl.uniformMatrix4fv                          1254        907  down
+    stand/gl.useProgram                               176.5      171.5  down
+    stand/grow.texSubImage2D                      105152112   18595760  down
+    stand/programs                                     99.5       98.5  
+    stand/three.frustumTests                           1335       1108  down
+    stand/three.renders                                  18         18  
+    stand/three.updateMatrix                           5653       5386  down
+    stand/three.updateMatrixWorld                   10851.5    10617.5  down
+    stand/tris.main                                22822489   17051463  down
+    stand/world.terrainH                              137.5      135.5  
+  cessna · taxi (263.5, 727.6, 0.716, route 4 m off) · per frame: counter, baseline, now
+    taxi/bytes.bufferSubData                          19072      15296  down
+    taxi/bytes.texSubImage2D                         136252      93592  down
+    taxi/bytes.uniforms                              475910     332406  down
+    taxi/cb.onAfterRender                                 2          2  
+    taxi/cb.onBeforeRender                                4          4  
+    taxi/draws.main                                    1164        830  down
+    taxi/draws.other                                     16         16  
+    taxi/draws.total                                   1202        868  down
+    taxi/gl.bindTexture                                 942        585  down
+    taxi/gl.bindVertexArray                            1190        858  down
+    taxi/gl.bufferSubData                                13         13  
+    taxi/gl.calls                                   10661.5     7216.5  down
+    taxi/gl.texSubImage2D                                88         55  down
+    taxi/gl.uniform1f                                   671        420  down
+    taxi/gl.uniform1fv                                   24          6  down
+    taxi/gl.uniform1i                                     4          4  
+    taxi/gl.uniform2f                                   197        106  down
+    taxi/gl.uniform3f                                   140        104  down
+    taxi/gl.uniform4f                                   209        149  down
+    taxi/gl.uniform4fv                                 2528       1796  down
+    taxi/gl.uniformMatrix3fv                            352         57  down
+    taxi/gl.uniformMatrix4fv                           1441        942  down
+    taxi/gl.useProgram                                175.5      147.5  down
+    taxi/grow.texSubImage2D                        94918776   69536240  down
+    taxi/programs                                      84.5       78.5  down
+    taxi/three.frustumTests                            1382       1096  down
+    taxi/three.renders                                   17         17  
+    taxi/three.updateMatrix                            5670       5754  ALLOW
+    taxi/three.updateMatrixWorld                    10930.5    11050.5  ALLOW
+    taxi/tris.main                                 22040785   15323509  down
+    taxi/world.terrainH                               141.5      138.5  down
+  cessna · craftsh · per frame: counter, baseline, now
+    craftsh/draws                                        90         90  
+    craftsh/draws.fold                                    6          6  
+    craftsh/draws.own                                    84         84  
+    craftsh/owner.aircraft / instrument panel / gauge faces          0          2  
+    craftsh/owner.aircraft / instrument panel / label tapes          2          0  
+    craftsh/owner.aircraft / lights / reflector cup and socket          2          2  
+    craftsh/owner.aircraft / model / body groups          2          2  
+    craftsh/owner.aircraft / skin / structure (alclad) + scuff         16         16  
+    craftsh/owner.aircraft / skin / surface (alclad) + scuff          4          4  
+    craftsh/owner.aircraft / skin / surface (bareAlu) + scuff         14         14  
+    craftsh/owner.aircraft / skin / surface (rubber) + scuff          2          2  
+    craftsh/owner.aircraft / skin / surface (steelTube) + scuff         36         36  
+    craftsh/owner.aircraft / skin / surface (trim) + scuff          6          6  
+    craftsh/owner.shadow fold                             6          6  
+    craftsh/pass.sunNear:0                               45         45  
+    craftsh/pass.sunNear:1                               45         45  
+  cessna · boot steps: counter, baseline, now
+    boot/garage:aircraft/gl.calls                         0          0  
+    boot/garage:bake/gl.calls                          1793       1794  
+    boot/garage:bake/links                              116        116  
+    boot/garage:compile/gl.calls                      38588      38337  
+    boot/garage:compile/links                            92         66  down
+    boot/garage:craft/bytes.uniforms                 218232     209196  down
+    boot/garage:craft/gl.calls                         2816       2762  down
+    boot/garage:craft/links                               2          7  ALLOW
+    boot/garage:craft/three.updateMatrixWorld         66034      43586  down
+    boot/garage:craft/world.terrainH                     15         27  ALLOW
+    boot/garage:editor/bytes.uniforms                 32304      32664  ALLOW
+    boot/garage:editor/gl.calls                        2483       2521  ALLOW
+    boot/garage:firstFrame/bytes.uniforms            729640     721016  down
+    boot/garage:firstFrame/draws.total                 4726       4840  RED
+    boot/garage:firstFrame/gl.calls                   49052      49751  ALLOW
+    boot/garage:firstFrame/three.frustumTests          5363       5489  RED
+    boot/garage:firstFrame/world.grHeight                 5          0  down
+    boot/garage:frames/bytes.bufferData           647250312  493628802  down
+    boot/garage:frames/bytes.uniforms               2876060    2744108  down
+    boot/garage:frames/gl.calls                      140836     134705  down
+    boot/garage:frames/links                              7          7  
+    boot/garage:frames/three.frustumTests              9224       7546  down
+    boot/garage:frames/three.updateMatrixWorld       222899     137323  down
+    boot/garage:frames/world.grHeight                 44334      25839  down
+    boot/garage:frames/world.terrainH                101079      19495  down
+    boot/garage:garage/gl.calls                        2080       2084  
+    boot/garage:garage/links                              2          2  
+    boot/garage:images/gl.calls                          44         61  ALLOW
+    boot/garage:images/world.terrainH                    26         21  down
+    boot/garage:landing/bytes.bufferData                  0     196608  RED
+    boot/garage:landing/bytes.uniforms              2093728    2180444  RED
+    boot/garage:landing/draws.total                   14178      15169  RED
+    boot/garage:landing/gl.calls                      69641      77137  RED
+    boot/garage:landing/three.frustumTests            16089      17107  RED
+    boot/garage:landing/three.updateMatrixWorld        9804      11293  ALLOW
+    boot/garage:landing/world.grHeight                    5          1  down
+    boot/garage:parked/gl.calls                           0          0  
+    boot/garage:parking/bytes.bufferData                  0     262144  ALLOW
+    boot/garage:parking/bytes.uniforms                    0      90628  ALLOW
+    boot/garage:parking/draws.total                       0        524  ALLOW
+    boot/garage:parking/gl.calls                          0       4698  ALLOW
+    boot/garage:parking/three.frustumTests                0        512  ALLOW
+    boot/garage:parking/three.updateMatrixWorld        2034       3606  ALLOW
+    boot/garage:recheck/gl.calls                       6838       6873  
+    boot/garage:restore/gl.calls                          0          0  
+    boot/garage:restore/three.updateMatrixWorld         944        962  RED
+    boot/garage:ring/gl.calls                             0          0  
+    boot/garage:ring/world.grHeight                  593865     806897  ALLOW
+    boot/garage:ring/world.terrainH                  945196    1474130  ALLOW
+    boot/garage:scripts/gl.calls                         39         39  
+    boot/garage:scripts/world.grHeight                41574       2712  down
+    boot/garage:seed/gl.calls                             0          0  
+    boot/garage:seed/three.updateMatrixWorld          30937      31598  ALLOW
+    boot/garage:settle/bytes.bufferData            18896680   27194656  ALLOW
+    boot/garage:settle/bytes.uniforms                555916     850684  ALLOW
+    boot/garage:settle/draws.total                     6385       7532  ALLOW
+    boot/garage:settle/gl.calls                       40211      55833  ALLOW
+    boot/garage:settle/links                             25         25  
+    boot/garage:settle/three.frustumTests               268        308  ALLOW
+    boot/garage:settle/three.updateMatrixWorld        37089      40837  ALLOW
+    boot/garage:settle/world.grHeight               9117484   11549924  ALLOW
+    boot/garage:settle/world.terrainH               8197637   12090939  ALLOW
+    boot/garage:snapshot/gl.calls                       981       1069  ALLOW
+    boot/garage:snapshot/links                           85         93  ALLOW
+    boot/garage:snapshot/three.updateMatrixWorld      89788       4821  down
+    boot/garage:spec/bytes.uniforms                  628164     603588  down
+    boot/garage:spec/gl.calls                         22822      22931  
+    boot/garage:spec/links                              156        192  ALLOW
+    boot/garage:spec/three.updateMatrixWorld         201771     130456  down
+    boot/garage:town/bytes.uniforms                   32156      32516  ALLOW
+    boot/garage:town/gl.calls                          1982       1921  down
+    boot/garage:town/links                               58         61  ALLOW
+    boot/garage:town/three.updateMatrixWorld          11320      12030  ALLOW
+    boot/garage:town/world.grHeight                  134696     319856  ALLOW
+    boot/garage:town/world.terrainH                  125613     293612  ALLOW
+    boot/garage:treeBins/gl.calls                         0          0  
+    boot/garage:trees/gl.calls                            0          0  
+    boot/garage:upload/gl.calls                        3745       3776  
+    boot/garage:world/bytes.bufferData            581917150  413677916  down
+    boot/garage:world/bytes.uniforms                2063024    1205616  down
+    boot/garage:world/draws.total                     13392       8686  down
+    boot/garage:world/gl.calls                       169866     117637  down
+    boot/garage:world/links                              17         18  
+    boot/garage:world/three.frustumTests              12079       7087  down
+    boot/garage:world/three.updateMatrixWorld        128523     120920  down
+    boot/garage:world/world.grHeight               13366697   20166469  ALLOW
+    boot/garage:world/world.terrainH                4736748    9123626  ALLOW
+    boot/garage:worldCompile/bytes.uniforms            4224        128  down
+    boot/garage:worldCompile/draws.total                 48          3  down
+    boot/garage:worldCompile/gl.calls                   268         99  down
+    boot/garage:worldCompile/links                        3          2  
+    boot/garage:worldCompile/three.updateMatrixWorld        733        534  down
+    boot/garage:worldCompile/world.terrainH              27         21  down
+    boot/rollout:click/bytes.bufferData              147664    6712980  ALLOW
+    boot/rollout:click/bytes.uniforms             386614648  377958264  down
+    boot/rollout:click/draws.total                  1072073    1086308  ALLOW
+    boot/rollout:click/gl.calls                     7325132    7332725  
+    boot/rollout:click/links                              3          1  
+    boot/rollout:click/three.frustumTests            258783     277983  ALLOW
+    boot/rollout:click/three.updateMatrixWorld      2524962    2580591  ALLOW
+    boot/rollout:click/world.grHeight                  2643       2313  down
+    boot/rollout:click/world.terrainH                  5811       5558  down
+    boot/rollout:landing/bytes.bufferData                 0     772836  ALLOW
+    boot/rollout:landing/bytes.uniforms               11104       6612  down
+    boot/rollout:landing/draws.total                     90         48  down
+    boot/rollout:landing/gl.calls                      1162        448  down
+    boot/rollout:landing/three.frustumTests              40          0  down
+    boot/rollout:landing/three.updateMatrixWorld       2425      11396  ALLOW
+    boot/rollout:landing/world.grHeight              131944      20123  down
+    boot/rollout:landing/world.terrainH              219600      48738  down
+    boot/rollout:restore/gl.calls                       116        116  
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77137
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  ok   the baseline exists (tools/perf/framecost_baseline.json; --update writes it)
+  ratchet down: 170 counters fell below the baseline - run `node tools/_framecost_check.js --update` to keep the gain
+  ALLOWED: 100 rises admitted by the ALLOW list
+  wall 352.8 s
+  HINT: stand/taxi draws.shadow/main, uniforms up after an app.js / viewer edit? run `node tools/parked_cook.js --check` first - a STALE cook captures the parked aeroplanes live (re-cook with parked_cook.js; the train re-cooks on its final build)
+GATE FRAMECOST: FAIL (15)
+(exit code 1)
+=== GARAGEFIRST ===
+ok   1a garage first is the default on a real page; ?boot=loadfirst is the one loading screen as it was; the node page (flydiy-node) keeps the old boot
+  ok   1k the clouds' first draw is inside the boot (the recheck step), the page waiting for the GPU there - not behind the garage
+  ok   1b the boot asks one constant (GF_BOOT), false without the switch
+  ok   1c six boot sites leave the world out under it (the world's steps, the parked captures, the settled prelink, images / upload / worldCompile, first light, the craft's programs) and no other  (6 sites)
+  ok   1d the boot list: the world's steps
+  ok   1d the boot list: the parked captures
+  ok   1d the boot list: images / upload / worldCompile
+  ok   1d the boot list: first light
+  ok   1d the boot list: the craft's programs
+  ok   1e the background run is armed only at the boot's done, only under the switch
+  ok   1f the world build's slice is 40 ms unless a background run is live
+  ok   1g first light's key is 'lit' unless a live run left its draws to Go (?gfwarm=0)
+  ok   1h the aeroplane is lent to the world across tasks unless a background run is live
+  ok   1i Go joins a live run, once; Go before the run began begins it and joins it (the same steps, the crash's programs among them)
+  ok   1j a compile behind the live garage puts back the program its frames were drawing (and only a live run does)
+  ok   2a the runner's block is found (GF_IDS .. tripPhase)
+  ok   2b every step of the run is a step of the trips' table (TRIP_STEPS)  (13 steps)
+  ok   2c every world step of the table is in the run (a step added to the world's phase must be added here)  (12 world steps)
+  ok   2d the boot's order: the world compiled before first light, the craft's programs last
+  ok   2e no run: the slice is 40 ms
+  ok   2f a live run at rest: the garage's budget (restMs)
+  ok   2g a live run while the pointer or a key moved: busyMs
+  ok   2h a run Go joined: 40 ms again, and no longer "live"
+  ok   3a a run steps every step once, in order, through tripRun
+  ok   3b the budget's hook (FLYDIY_WORLD_BUDGET.left) is up and the run "live" at every step  (13 / 13)
+  ok   3c at its end: not running, done, the hook gone, a row a step, no error
+  ok   3d a finished run does not start again
+  ok   4a whoever waits on the LAST step finds the run over (a Go joined at that instant cannot find it running with nothing left)
+  ok   5 the join fell mid-run, at or after settle  (settle images upload worldCompile frames craft)
+  ok   5a Go on a live run puts ONE roll-out screen up
+  ok   5b it names exactly the steps left, in order  (settle images upload worldCompile frames craft)
+  ok   5c the run goes fast, and the roll-out goes on once, when the run is over  (cb 1, running at cb false)
+  ok   5d no step ran twice and none was skipped by the join
+  ok   5e the picture's hold is released when the join ends
+  ok   WS-451a the Phone preset (gfx laptop) on the desktop profile is the lite garage; 1 laptop, 2 retro, gamer, ?litegarage=0 and the phone's own profile are not  ([true,false,false,false,false,false])
+  ok   WS-451b its garage is the studio by default; the player's own choice (the pref, MENU > View) wins
+  ok   WS-451c its world is HELD at the arm - nothing built behind the garage - and Go begins and joins it (the roll-out's path, 1-38)
+GATE GARAGEFIRST: PASS
+=== TERRAINMATCH ===
+ok   the bounds: East Point's over-runs as they were are red, and 40 mm on another strip is red
+  ok   gamer: the sites measured (every land strip with a record: stand, strip, lanes, both over-runs)  (103 sites)
+  ok   gamer w2 strip: |drawn - terrainH| p95 5.8 mm (<= 8), worst 80.9 (<= 85) off 217 creased / stepped points [ALLOW: BUMPINESS: 02/20's band at chaos 0.4 (the user 16 Nov), its 1758 m ribbon draped over the bumps; worst 55.5 mm at (567.5, -45.2) on the crumble's dirt apron, which is not refined to the bumps; AFB39: chaos 0.6, worst 80.9 mm at (723.5, -423.1) on the apron's concrete rim - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w2_strip_close.png / _wide.png)]  (worst at 723.5,-423.1 on apron:concrete rim)
+  ok   gamer w2 overrun end: |drawn - terrainH| p95 0.1 mm (<= 5), worst 6.6 (<= 30) off 0 creased / stepped points  (worst at 245.8,675.3 on strip:concrete)
+  ok   gamer w2 overrun start: |drawn - terrainH| p95 2.8 mm (<= 5), worst 27.4 (<= 30) off 4 creased / stepped points  (worst at 990.2,-1020.6 on apron:concrete)
+  ok   gamer xw_rough strip: |drawn - terrainH| p95 3.3 mm (<= 5), worst 10.7 (<= 30) off 178 creased / stepped points  (worst at 507.1,117.8 on strip:gravel)
+  ok   gamer xw_rough overrun end: |drawn - terrainH| p95 3.2 mm (<= 5), worst 9.7 (<= 30) off 2 creased / stepped points  (worst at 395.1,339.4 on apron:concrete rim)
+  ok   gamer xw_rough overrun start: |drawn - terrainH| p95 3.9 mm (<= 5), worst 43.3 (<= 45) off 7 creased / stepped points [ALLOW: BUMPINESS: w2 bumpy beside the lane (the user 16 Nov): 34.7 mm on its dirt apron at (861.6, -702.7); AFB39: band 12, 43.3 mm there - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: xw_rough_overrun_start_close.png / _wide.png)]  (worst at 861.6,-702.7 on apron:dirt)
+  ok   gamer HOME stand: |drawn - terrainH| p95 0.0 mm (<= 5), worst 0.0 (<= 30) off 0 creased / stepped points  (worst at -152.6,626.6 on apron:concrete)
+  ok   gamer HOME strip: |drawn - terrainH| p95 0.0 mm (<= 5), worst 9.7 (<= 30) off 0 creased / stepped points  (worst at 245.8,674.9 on strip:concrete)
+  ok   gamer HOME overrun end: |drawn - terrainH| p95 1.3 mm (<= 5), worst 16.1 (<= 30) off 0 creased / stepped points  (worst at 645.7,1051.7 on apron:concrete)
+  ok   gamer HOME overrun start: |drawn - terrainH| p95 2.1 mm (<= 5), worst 23.3 (<= 30) off 7 creased / stepped points  (worst at -1227.3,-618.3 on apron:concrete)
+  ok   gamer HOME lane: |drawn - terrainH| p95 2.2 mm (<= 5), worst -7.0 (<= 30) off 0 creased / stepped points  (worst at -142.8,394.9 on road)
+  ok   gamer HOME lane 2: |drawn - terrainH| p95 1.2 mm (<= 5), worst -4.8 (<= 30) off 0 creased / stepped points  (worst at 7.1,678 on road)
+  ok   gamer w3 stand: |drawn - terrainH| p95 0.0 mm (<= 5), worst -5.6 (<= 30) off 0 creased / stepped points  (worst at -687.6,-2387.6 on tier (patch))
+  ok   gamer w3 strip: |drawn - terrainH| p95 2.5 mm (<= 5), worst -21.9 (<= 30) off 8 creased / stepped points  (worst at -690.9,-2430.9 on road rim)
+  ok   gamer w3 overrun end: |drawn - terrainH| p95 0.4 mm (<= 5), worst 25.8 (<= 30) off 0 creased / stepped points  (worst at -1076.2,-2322.3 on apron:gravel)
+  ok   gamer w3 overrun start: |drawn - terrainH| p95 5.0 mm (<= 5), worst 19.2 (<= 45) off 40 creased / stepped points [ALLOW: r5's rim where r40's square end meets its side: G1001's side lift over a sliver pavedAt names r40's (so the site's edge filter keeps it); the 0.42 m pit under r40's cap past that end is gone (27_premises pastJoinedEnd, 2 Nov)]  (worst at -499,-2476.2 on road rim)
+  ok   gamer w3 lane: |drawn - terrainH| p95 2.5 mm (<= 5), worst 7.5 (<= 30) off 9 creased / stepped points  (worst at -694,-2427.4 on road)
+  ok   gamer mn_strip stand: |drawn - terrainH| p95 1.2 mm (<= 5), worst 28.5 (<= 30) off 0 creased / stepped points  (worst at 7271,-15323.5 on apron:gravel)
+  ok   gamer mn_strip strip: |drawn - terrainH| p95 1.8 mm (<= 5), worst -10.4 (<= 30) off 2 creased / stepped points  (worst at 7265.1,-15308.6 on road)
+  ok   gamer mn_strip overrun end: |drawn - terrainH| p95 1.7 mm (<= 5), worst 9.9 (<= 30) off 4 creased / stepped points  (worst at 7227.4,-15648.7 on tier (patch))
+  ok   gamer mn_strip overrun start: |drawn - terrainH| p95 5.9 mm (<= 8), worst -16.1 (<= 30) off 144 creased / stepped points [ALLOW: mn_main across its 18 m on the cut past the end: rows across 3 m (REFINE.roadV off: 13 k more over Jolene)]  (worst at 7267.4,-15246.1 on road)
+  ok   gamer mn_strip lane: |drawn - terrainH| p95 2.5 mm (<= 5), worst 7.1 (<= 30) off 0 creased / stepped points  (worst at 7264.5,-15337.4 on road)
+  ok   gamer nv_strip stand: |drawn - terrainH| p95 4.1 mm (<= 15), worst -29.0 (<= 50) off 13 creased / stepped points [ALLOW: nv_meadow: a grass polygon at its 2 m grid - refined it is +27 k triangles at nv_strip, where potato's count would grow (pavement.js REFINE: grass polygons not refined)]  (worst at 10060.4,-11730.3 on apron:grass)
+  ok   gamer nv_strip strip: |drawn - terrainH| p95 9.4 mm (<= 12), worst -12.8 (<= 30) off 156 creased / stepped points [ALLOW: BUMPINESS: nv_strip at chaos 0.4 (the user 16 Nov) under nv_meadow's 2 m grass grid (as nv_strip stand)]  (worst at 10037.6,-11691.1 on apron:grass)
+  ok   gamer nv_strip overrun end: |drawn - terrainH| p95 4.9 mm (<= 5), worst -11.6 (<= 30) off 16 creased / stepped points  (worst at 10001.5,-11562.9 on apron:grass)
+  ok   gamer nv_strip overrun start: |drawn - terrainH| p95 3.7 mm (<= 5), worst 14.6 (<= 30) off 18 creased / stepped points  (worst at 10057.5,-11752.4 on apron:grass)
+  ok   gamer nv_strip lane: |drawn - terrainH| p95 4.8 mm (<= 10), worst -9.1 (<= 30) off 8 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10048.1,-11726.7 on apron:grass)
+  ok   gamer tw_ski stand: |drawn - terrainH| p95 3.6 mm (<= 5), worst 25.7 (<= 30) off 0 creased / stepped points  (worst at 318,-7850.5 on apron:grass rim)
+  ok   gamer tw_ski strip: |drawn - terrainH| p95 7.5 mm (<= 8), worst 9.9 (<= 30) off 30 creased / stepped points [ALLOW: AFB39: the strip moved by the user (Skyline 333.7 m); p95 7.5 mm, worst 9.9 at (255.2, -7711.7) on its grass - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: tw_ski_strip_close.png / _wide.png)]  (worst at 255.2,-7711.7 on strip:grass)
+  ok   gamer tw_ski overrun end: |drawn - terrainH| p95 2.8 mm (<= 5), worst -9.3 (<= 40) off 11 creased / stepped points [ALLOW: its apron's concrete rim at (343, -7877): 34.2 mm, master's own (unmasked by the per-runway sample, AFB-0220)]  (worst at 357.7,-7888.3 on tier (patch))
+  ok   gamer tw_ski overrun start: |drawn - terrainH| p95 0.7 mm (<= 5), worst -9.7 (<= 30) off 7 creased / stepped points  (worst at 127.7,-7511.4 on tier (patch))
+  ok   gamer tw_ski lane: |drawn - terrainH| p95 7.8 mm (<= 8.5), worst 21.1 (<= 30) off 2 creased / stepped points [ALLOW: AFB39 (as tw_ski strip): p95 7.8 mm (9.0 in one earlier run of the same tree), worst 21.1 at (332, -7859.8) on its dirt apron - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: tw_ski_lane_close.png / _wide.png)]  (worst at 332,-7859.8 on apron:dirt)
+  ok   gamer w5 strip: |drawn - terrainH| p95 5.1 mm (<= 6), worst -15.6 (<= 30) off 135 creased / stepped points [ALLOW: BUMPINESS: w5 at chaos 0.4 (the user 16 Nov) under the user's grass apron a11~d at its 2 m grid (as w5 overrun end)]  (worst at 3182.3,-2797.9 on apron:gravel)
+  ok   gamer w5 overrun end: |drawn - terrainH| p95 6.2 mm (<= 15), worst 24.0 (<= 50) off 47 creased / stepped points [ALLOW: a11~d: the user's grass apron across it at its 2 m grid, as nv_meadow (pavement.js REFINE: grass polygons not refined - translucent, the patch seen through it); its gravel apron within 27 mm (2 Nov, master d1a754b94)]  (worst at 2901.6,-2876.7 on apron:gravel)
+  ok   gamer w5 overrun start: |drawn - terrainH| p95 1.4 mm (<= 5), worst -9.5 (<= 30) off 3 creased / stepped points  (worst at 3247.2,-2767.5 on tier (patch))
+  ok   gamer w6 strip: |drawn - terrainH| p95 1.7 mm (<= 5), worst 9.8 (<= 105) off 4 creased / stepped points [ALLOW: BUMPINESS: w6 at chaos 0.8 (the user 16 Nov): 100.9 mm where a road's rim crosses it at (-4248.7, -22120.2) - the road is not draped over the strip's bumps (a visible seam; listed for the roads' owner)]  (worst at -4298.2,-22113.5 on strip:gravel)
+  ok   gamer w6 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst 9.0 (<= 30) off 0 creased / stepped points  (worst at -4329.4,-22124.7 on road)
+  ok   gamer w6 overrun start: |drawn - terrainH| p95 0.9 mm (<= 5), worst 8.7 (<= 30) off 0 creased / stepped points  (worst at -3946.2,-22098.4 on tier (patch))
+  ok   gamer w7 strip: |drawn - terrainH| p95 2.1 mm (<= 5), worst 6.4 (<= 30) off 0 creased / stepped points  (worst at -3836.1,-23660.5 on strip:dirt)
+  ok   gamer w7 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst -7.5 (<= 30) off 7 creased / stepped points  (worst at -4060.4,-23608.2 on tier (patch))
+  ok   gamer w7 overrun start: |drawn - terrainH| p95 0.6 mm (<= 5), worst 2.5 (<= 30) off 0 creased / stepped points  (worst at -3049.4,-23835.7 on tier (patch))
+  ok   gamer w4 stand: |drawn - terrainH| p95 0.4 mm (<= 5), worst 28.0 (<= 30) off 0 creased / stepped points  (worst at -1328.5,-17592.2 on apron:gravel)
+  ok   gamer w4 strip: |drawn - terrainH| p95 2.4 mm (<= 5), worst 8.7 (<= 30) off 0 creased / stepped points  (worst at -1470.8,-17776.2 on strip:gravel)
+  ok   gamer w4 overrun end: |drawn - terrainH| p95 1.6 mm (<= 5), worst -9.5 (<= 30) off 20 creased / stepped points  (worst at -1527.9,-17836.3 on tier (patch))
+  ok   gamer w4 overrun start: |drawn - terrainH| p95 0.3 mm (<= 5), worst 24.4 (<= 30) off 0 creased / stepped points  (worst at -1321.2,-17617.2 on apron:gravel)
+  ok   gamer w4 lane: |drawn - terrainH| p95 1.6 mm (<= 5), worst 6.7 (<= 30) off 0 creased / stepped points  (worst at -1328.1,-17616.9 on apron:gravel)
+  ok   gamer w8 strip: |drawn - terrainH| p95 3.1 mm (<= 5), worst -10.0 (<= 30) off 39 creased / stepped points  (worst at 4412,-16193.6 on strip:dirt)
+  ok   gamer w8 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst 8.3 (<= 30) off 0 creased / stepped points  (worst at 4569.7,-16050.7 on tier (patch))
+  ok   gamer w8 overrun start: |drawn - terrainH| p95 2.9 mm (<= 5), worst 8.5 (<= 30) off 0 creased / stepped points  (worst at 4165.9,-16457 on tier (patch))
+  ok   gamer w1 stand: |drawn - terrainH| p95 0.0 mm (<= 5), worst 0.0 (<= 30) off 0 creased / stepped points  (worst at 2674.5,-15896.3 on apron:gravel)
+  ok   gamer w1 strip: |drawn - terrainH| p95 3.0 mm (<= 5), worst 10.0 (<= 30) off 42 creased / stepped points  (worst at 2569.8,-16209.8 on strip:gravel)
+  ok   gamer w1 overrun end: |drawn - terrainH| p95 0.6 mm (<= 5), worst 8.7 (<= 30) off 0 creased / stepped points  (worst at 2744.2,-15782.8 on tier (patch))
+  ok   gamer w1 overrun start: |drawn - terrainH| p95 0.5 mm (<= 5), worst 7.9 (<= 30) off 1 creased / stepped points  (worst at 2548.8,-16262.6 on tier (patch))
+  ok   gamer w1 lane: |drawn - terrainH| p95 1.1 mm (<= 5), worst 10.0 (<= 30) off 1 creased / stepped points  (worst at 2687.5,-15919.4 on apron:gravel)
+  ok   gamer mt_strip stand: |drawn - terrainH| p95 3.8 mm (<= 5), worst 12.7 (<= 30) off 88 creased / stepped points  (worst at 9224.7,-5961.4 on apron:snow)
+  ok   gamer mt_strip strip: |drawn - terrainH| p95 2.7 mm (<= 5), worst -12.3 (<= 30) off 26 creased / stepped points  (worst at 9241.5,-5963.1 on apron:snow)
+  ok   gamer mt_strip overrun end: |drawn - terrainH| p95 3.1 mm (<= 5), worst 16.0 (<= 30) off 40 creased / stepped points  (worst at 9205.9,-5952.5 on apron:snow rim)
+  ok   gamer mt_strip overrun start: |drawn - terrainH| p95 1.5 mm (<= 5), worst -9.8 (<= 30) off 35 creased / stepped points  (worst at 9486.3,-5951.2 on tier (patch))
+  ok   gamer mt_strip lane: |drawn - terrainH| p95 4.1 mm (<= 5), worst -10.6 (<= 30) off 9 creased / stepped points  (worst at 9241.5,-5962.8 on apron:snow)
+  ok   gamer w9 strip: |drawn - terrainH| p95 1.0 mm (<= 5), worst 9.4 (<= 30) off 1 creased / stepped points  (worst at 3625.1,-20746.7 on strip:gravel)
+  ok   gamer w9 overrun end: |drawn - terrainH| p95 0.3 mm (<= 5), worst -7.4 (<= 30) off 0 creased / stepped points  (worst at 3238.2,-20911.8 on tier (patch))
+  ok   gamer w9 overrun start: |drawn - terrainH| p95 0.1 mm (<= 5), worst 2.1 (<= 30) off 0 creased / stepped points  (worst at 4836.8,-20179.8 on tier (patch))
+  ok   gamer w11 stand: |drawn - terrainH| p95 2.5 mm (<= 5), worst 24.5 (<= 30) off 0 creased / stepped points  (worst at 218.3,-15940.2 on apron:dirt)
+  ok   gamer w11 strip: |drawn - terrainH| p95 3.3 mm (<= 5), worst -16.6 (<= 30) off 17 creased / stepped points  (worst at 209.4,-15824.2 on apron:dirt)
+  ok   gamer w11 overrun end: |drawn - terrainH| p95 2.3 mm (<= 5), worst 12.2 (<= 30) off 1 creased / stepped points  (worst at 205.7,-15807.7 on apron:dirt)
+  ok   gamer w11 overrun start: |drawn - terrainH| p95 1.7 mm (<= 5), worst -9.0 (<= 30) off 5 creased / stepped points  (worst at 170.7,-16071 on tier (patch))
+  ok   gamer w11 lane: |drawn - terrainH| p95 3.4 mm (<= 5), worst 10.2 (<= 30) off 0 creased / stepped points  (worst at 200.4,-15936.3 on apron:dirt)
+  ok   gamer w12 strip: |drawn - terrainH| p95 1.4 mm (<= 5), worst 7.9 (<= 30) off 0 creased / stepped points  (worst at -3869.7,-15774.1 on strip:grass)
+  ok   gamer w12 overrun end: |drawn - terrainH| p95 0.5 mm (<= 5), worst -9.9 (<= 30) off 16 creased / stepped points  (worst at -3872.3,-16047.1 on tier (patch))
+  ok   gamer w12 overrun start: |drawn - terrainH| p95 1.4 mm (<= 5), worst -9.7 (<= 30) off 11 creased / stepped points  (worst at -3876,-15562.7 on tier (patch))
+  ok   gamer w13 strip: |drawn - terrainH| p95 1.7 mm (<= 5), worst 8.8 (<= 30) off 4 creased / stepped points  (worst at 3379,-6283 on strip:grass)
+  ok   gamer w13 overrun end: |drawn - terrainH| p95 0.3 mm (<= 5), worst -5.9 (<= 30) off 0 creased / stepped points  (worst at 3438.7,-6347.7 on tier (patch))
+  ok   gamer w13 overrun start: |drawn - terrainH| p95 0.3 mm (<= 5), worst 7.8 (<= 30) off 0 creased / stepped points  (worst at 3105.3,-6012.7 on tier (patch))
+  ok   gamer w14 strip: |drawn - terrainH| p95 2.3 mm (<= 5), worst 58.8 (<= 62) off 6 creased / stepped points [ALLOW: AFB39: the user's micro and approach on w14 (Forest Air Club); worst 58.8 mm at (-5455.5, -13284.2) on its dirt apron - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w14_strip_close.png / _wide.png)]  (worst at -5455.5,-13284.2 on apron:dirt)
+  ok   gamer w14 overrun end: |drawn - terrainH| p95 2.5 mm (<= 5), worst 12.4 (<= 30) off 4 creased / stepped points  (worst at -4041.5,-13639.5 on apron:dirt)
+  ok   gamer w14 overrun start: |drawn - terrainH| p95 3.3 mm (<= 5), worst 8.4 (<= 30) off 0 creased / stepped points  (worst at -5775.2,-13199 on apron:dirt)
+  ok   gamer w15 strip: |drawn - terrainH| p95 0.9 mm (<= 5), worst -18.2 (<= 30) off 6 creased / stepped points  (worst at 1145.9,-9067.5 on road rim)
+  ok   gamer w15 overrun end: |drawn - terrainH| p95 0.6 mm (<= 5), worst 8.7 (<= 30) off 7 creased / stepped points  (worst at 1222,-9074.7 on tier (patch))
+  ok   gamer w15 overrun start: |drawn - terrainH| p95 0.5 mm (<= 5), worst -7.6 (<= 30) off 6 creased / stepped points  (worst at 326.2,-8931.2 on tier (patch))
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  ok   gamer w16 overrun end: |drawn - terrainH| p95 1.3 mm (<= 5), worst -9.7 (<= 30) off 5 creased / stepped points  (worst at -544,-17084.2 on tier (patch))
+  ok   gamer w16 overrun start: |drawn - terrainH| p95 1.4 mm (<= 5), worst 9.5 (<= 30) off 11 creased / stepped points  (worst at -648.5,-17321.2 on tier (patch))
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  ok   gamer w17 overrun end: |drawn - terrainH| p95 2.7 mm (<= 5), worst -9.7 (<= 30) off 18 creased / stepped points  (worst at 10689.6,-5826.2 on tier (patch))
+  FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  ok   gamer w18 overrun end: |drawn - terrainH| p95 2.0 mm (<= 5), worst 10.0 (<= 30) off 87 creased / stepped points  (worst at 8197.1,20.6 on tier (patch))
+  ok   gamer w18 overrun start: |drawn - terrainH| p95 2.2 mm (<= 5), worst 9.9 (<= 30) off 52 creased / stepped points  (worst at 8041.2,221.3 on tier (patch))
+  ok   gamer w20 stand: |drawn - terrainH| p95 0.5 mm (<= 5), worst -1.8 (<= 30) off 0 creased / stepped points  (worst at -8429,-19258.4 on apron:concrete)
+  ok   gamer w20 strip: |drawn - terrainH| p95 1.5 mm (<= 5), worst 37.0 (<= 40) off 0 creased / stepped points [ALLOW: AFB39, Pacific Airfield: worst 37.0 mm at (-8264.6, -18859.1) under the sand apron a54, 0.5 m from taxiway r59's graded edge - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w20_strip_close.png / _wide.png)]  (worst at -8264.6,-18859.1 on apron:sand)
+  ok   gamer w20 overrun end: |drawn - terrainH| p95 2.6 mm (<= 5), worst 17.0 (<= 30) off 1 creased / stepped points  (worst at -8751.5,-19641.9 on apron:sand)
+  ok   gamer w20 overrun start: |drawn - terrainH| p95 3.0 mm (<= 5), worst 18.5 (<= 30) off 8 creased / stepped points  (worst at -8023.7,-18463.9 on apron:sand)
+  ok   gamer w20 lane: |drawn - terrainH| p95 0.8 mm (<= 5), worst 8.0 (<= 30) off 0 creased / stepped points  (worst at -8081.9,-18561.9 on road)
+  ok   gamer w20 lane 2: |drawn - terrainH| p95 1.4 mm (<= 5), worst 13.0 (<= 30) off 0 creased / stepped points  (worst at -8681,-19566.9 on road)
+  ok   gamer w21 strip: |drawn - terrainH| p95 1.3 mm (<= 5), worst 14.6 (<= 30) off 32 creased / stepped points  (worst at -8137.5,-18593.2 on apron:sand rim)
+  ok   gamer w21 overrun end: |drawn - terrainH| p95 2.4 mm (<= 5), worst 34.5 (<= 37) off 0 creased / stepped points [ALLOW: AFB39, Pacific's gravel strip: worst 34.5 mm at (-8697.9, -19473.3), 1.5 m inside the sand pads a55 / a56 - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w21_overrun_end_close.png / _wide.png)]  (worst at -8697.9,-19473.3 on apron:sand)
+  ok   gamer w21 overrun start: |drawn - terrainH| p95 3.2 mm (<= 5), worst 34.9 (<= 37) off 0 creased / stepped points [ALLOW: AFB39, Pacific's gravel strip: worst 34.9 mm at (-8130.4, -18516.7) on the sand pads' rim - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w21_overrun_start_close.png / _wide.png)]  (worst at -8130.4,-18516.7 on apron:sand rim)
+  ok   gamer w23 strip: |drawn - terrainH| p95 7.4 mm (<= 8), worst -12.9 (<= 30) off 40 creased / stepped points [ALLOW: AFB39, the Glider Field: p95 7.4 mm, worst -12.9 at (-1613.9, -7912.5) on the concrete pad a69 beside the gravel a68 - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w23_strip_close.png / _wide.png)]  (worst at -1613.9,-7912.5 on apron:concrete)
+  ok   gamer w23 overrun end: |drawn - terrainH| p95 0.3 mm (<= 5), worst 4.0 (<= 30) off 0 creased / stepped points  (worst at -1627,-7802.2 on tier (patch))
+  ok   gamer w23 overrun start: |drawn - terrainH| p95 1.8 mm (<= 5), worst 8.6 (<= 30) off 1 creased / stepped points  (worst at -1570.7,-8262.1 on tier (patch))
+  ok   gamer w24 strip: |drawn - terrainH| p95 2.3 mm (<= 5), worst -8.7 (<= 30) off 0 creased / stepped points  (worst at -4694.2,-15534.7 on strip:grass)
+  ok   gamer w24 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst 8.8 (<= 30) off 4 creased / stepped points  (worst at -4561.2,-15538.9 on tier (patch))
+  ok   gamer w24 overrun start: |drawn - terrainH| p95 1.5 mm (<= 5), worst -9.1 (<= 30) off 5 creased / stepped points  (worst at -4876.9,-15536.3 on tier (patch))
+  ok   the wheels: the Cub, the Jodel and the metal Cessna at every stand  (30 placings)
+  ok   the drawn ground under every wheel within 11 mm of terrainH  (worst -2.5 mm, nv_strip cessna on apron:grass)
+  ok   potato: the sites measured (every land strip with a record: stand, strip, lanes, both over-runs)  (103 sites)
+  ok   potato w2 strip: |drawn - terrainH| p95 5.8 mm (<= 8), worst 80.9 (<= 85) off 217 creased / stepped points [ALLOW: BUMPINESS: 02/20's band at chaos 0.4 (the user 16 Nov), its 1758 m ribbon draped over the bumps; worst 55.5 mm at (567.5, -45.2) on the crumble's dirt apron, which is not refined to the bumps; AFB39: chaos 0.6, worst 80.9 mm at (723.5, -423.1) on the apron's concrete rim - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w2_strip_close.png / _wide.png)]  (worst at 723.5,-423.1 on apron:concrete rim)
+  ok   potato w2 overrun end: |drawn - terrainH| p95 0.1 mm (<= 5), worst 6.6 (<= 30) off 0 creased / stepped points  (worst at 245.8,675.3 on strip:concrete)
+  ok   potato w2 overrun start: |drawn - terrainH| p95 2.8 mm (<= 5), worst 27.4 (<= 30) off 4 creased / stepped points  (worst at 990.2,-1020.6 on apron:concrete)
+  ok   potato xw_rough strip: |drawn - terrainH| p95 3.3 mm (<= 5), worst 10.7 (<= 30) off 178 creased / stepped points  (worst at 507.1,117.8 on strip:gravel)
+  ok   potato xw_rough overrun end: |drawn - terrainH| p95 3.2 mm (<= 5), worst 9.7 (<= 30) off 2 creased / stepped points  (worst at 395.1,339.4 on apron:concrete rim)
+  ok   potato xw_rough overrun start: |drawn - terrainH| p95 3.9 mm (<= 5), worst 43.3 (<= 45) off 7 creased / stepped points [ALLOW: BUMPINESS: w2 bumpy beside the lane (the user 16 Nov): 34.7 mm on its dirt apron at (861.6, -702.7); AFB39: band 12, 43.3 mm there - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: xw_rough_overrun_start_close.png / _wide.png)]  (worst at 861.6,-702.7 on apron:dirt)
+  ok   potato HOME stand: |drawn - terrainH| p95 0.0 mm (<= 5), worst 0.0 (<= 30) off 0 creased / stepped points  (worst at -152.6,626.6 on apron:concrete)
+  ok   potato HOME strip: |drawn - terrainH| p95 0.0 mm (<= 5), worst 9.7 (<= 30) off 0 creased / stepped points  (worst at 245.8,674.9 on strip:concrete)
+  ok   potato HOME overrun end: |drawn - terrainH| p95 1.3 mm (<= 5), worst 16.1 (<= 30) off 0 creased / stepped points  (worst at 645.7,1051.7 on apron:concrete)
+  ok   potato HOME overrun start: |drawn - terrainH| p95 2.1 mm (<= 5), worst 23.3 (<= 30) off 7 creased / stepped points  (worst at -1227.3,-618.3 on apron:concrete)
+  ok   potato HOME lane: |drawn - terrainH| p95 2.2 mm (<= 5), worst -7.0 (<= 30) off 0 creased / stepped points  (worst at -142.8,394.9 on road)
+  ok   potato HOME lane 2: |drawn - terrainH| p95 1.2 mm (<= 5), worst -4.8 (<= 30) off 0 creased / stepped points  (worst at 7.1,678 on road)
+  ok   potato w3 stand: |drawn - terrainH| p95 0.0 mm (<= 5), worst -5.6 (<= 30) off 0 creased / stepped points  (worst at -687.6,-2387.6 on tier (patch))
+  ok   potato w3 strip: |drawn - terrainH| p95 2.5 mm (<= 5), worst -21.9 (<= 30) off 8 creased / stepped points  (worst at -690.9,-2430.9 on road rim)
+  ok   potato w3 overrun end: |drawn - terrainH| p95 0.4 mm (<= 5), worst 25.8 (<= 30) off 0 creased / stepped points  (worst at -1076.2,-2322.3 on apron:gravel)
+  ok   potato w3 overrun start: |drawn - terrainH| p95 5.0 mm (<= 5), worst 19.2 (<= 45) off 40 creased / stepped points [ALLOW: r5's rim where r40's square end meets its side: G1001's side lift over a sliver pavedAt names r40's (so the site's edge filter keeps it); the 0.42 m pit under r40's cap past that end is gone (27_premises pastJoinedEnd, 2 Nov)]  (worst at -499,-2476.2 on road rim)
+  ok   potato w3 lane: |drawn - terrainH| p95 2.5 mm (<= 5), worst 7.5 (<= 30) off 9 creased / stepped points  (worst at -694,-2427.4 on road)
+  ok   potato mn_strip stand: |drawn - terrainH| p95 1.2 mm (<= 5), worst 28.5 (<= 30) off 0 creased / stepped points  (worst at 7271,-15323.5 on apron:gravel)
+  ok   potato mn_strip strip: |drawn - terrainH| p95 1.8 mm (<= 5), worst -10.4 (<= 30) off 2 creased / stepped points  (worst at 7265.1,-15308.6 on road)
+  ok   potato mn_strip overrun end: |drawn - terrainH| p95 1.7 mm (<= 5), worst 9.9 (<= 30) off 4 creased / stepped points  (worst at 7227.4,-15648.7 on tier (patch))
+  ok   potato mn_strip overrun start: |drawn - terrainH| p95 5.9 mm (<= 8), worst -16.1 (<= 30) off 144 creased / stepped points [ALLOW: mn_main across its 18 m on the cut past the end: rows across 3 m (REFINE.roadV off: 13 k more over Jolene)]  (worst at 7267.4,-15246.1 on road)
+  ok   potato mn_strip lane: |drawn - terrainH| p95 2.5 mm (<= 5), worst 7.1 (<= 30) off 0 creased / stepped points  (worst at 7264.5,-15337.4 on road)
+  ok   potato nv_strip stand: |drawn - terrainH| p95 4.1 mm (<= 15), worst -29.0 (<= 50) off 13 creased / stepped points [ALLOW: nv_meadow: a grass polygon at its 2 m grid - refined it is +27 k triangles at nv_strip, where potato's count would grow (pavement.js REFINE: grass polygons not refined)]  (worst at 10060.4,-11730.3 on apron:grass)
+  ok   potato nv_strip strip: |drawn - terrainH| p95 9.4 mm (<= 12), worst -12.8 (<= 30) off 156 creased / stepped points [ALLOW: BUMPINESS: nv_strip at chaos 0.4 (the user 16 Nov) under nv_meadow's 2 m grass grid (as nv_strip stand)]  (worst at 10037.6,-11691.1 on apron:grass)
+  ok   potato nv_strip overrun end: |drawn - terrainH| p95 4.9 mm (<= 5), worst -11.6 (<= 30) off 16 creased / stepped points  (worst at 10001.5,-11562.9 on apron:grass)
+  ok   potato nv_strip overrun start: |drawn - terrainH| p95 3.7 mm (<= 5), worst 14.6 (<= 30) off 18 creased / stepped points  (worst at 10057.5,-11752.4 on apron:grass)
+  ok   potato nv_strip lane: |drawn - terrainH| p95 4.8 mm (<= 10), worst -9.1 (<= 30) off 8 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10048.1,-11726.7 on apron:grass)
+  ok   potato tw_ski stand: |drawn - terrainH| p95 3.6 mm (<= 5), worst 25.7 (<= 30) off 0 creased / stepped points  (worst at 318,-7850.5 on apron:grass rim)
+  ok   potato tw_ski strip: |drawn - terrainH| p95 7.5 mm (<= 8), worst 9.9 (<= 30) off 30 creased / stepped points [ALLOW: AFB39: the strip moved by the user (Skyline 333.7 m); p95 7.5 mm, worst 9.9 at (255.2, -7711.7) on its grass - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: tw_ski_strip_close.png / _wide.png)]  (worst at 255.2,-7711.7 on strip:grass)
+  ok   potato tw_ski overrun end: |drawn - terrainH| p95 2.8 mm (<= 5), worst -9.3 (<= 40) off 11 creased / stepped points [ALLOW: its apron's concrete rim at (343, -7877): 34.2 mm, master's own (unmasked by the per-runway sample, AFB-0220)]  (worst at 357.7,-7888.3 on tier (patch))
+  ok   potato tw_ski overrun start: |drawn - terrainH| p95 0.7 mm (<= 5), worst -9.7 (<= 30) off 7 creased / stepped points  (worst at 127.7,-7511.4 on tier (patch))
+  ok   potato tw_ski lane: |drawn - terrainH| p95 7.8 mm (<= 8.5), worst 21.1 (<= 30) off 2 creased / stepped points [ALLOW: AFB39 (as tw_ski strip): p95 7.8 mm (9.0 in one earlier run of the same tree), worst 21.1 at (332, -7859.8) on its dirt apron - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: tw_ski_lane_close.png / _wide.png)]  (worst at 332,-7859.8 on apron:dirt)
+  ok   potato w5 strip: |drawn - terrainH| p95 5.1 mm (<= 6), worst -15.6 (<= 30) off 135 creased / stepped points [ALLOW: BUMPINESS: w5 at chaos 0.4 (the user 16 Nov) under the user's grass apron a11~d at its 2 m grid (as w5 overrun end)]  (worst at 3182.3,-2797.9 on apron:gravel)
+  ok   potato w5 overrun end: |drawn - terrainH| p95 6.2 mm (<= 15), worst 24.0 (<= 50) off 47 creased / stepped points [ALLOW: a11~d: the user's grass apron across it at its 2 m grid, as nv_meadow (pavement.js REFINE: grass polygons not refined - translucent, the patch seen through it); its gravel apron within 27 mm (2 Nov, master d1a754b94)]  (worst at 2901.6,-2876.7 on apron:gravel)
+  ok   potato w5 overrun start: |drawn - terrainH| p95 1.4 mm (<= 5), worst -9.5 (<= 30) off 3 creased / stepped points  (worst at 3247.2,-2767.5 on tier (patch))
+  ok   potato w6 strip: |drawn - terrainH| p95 1.7 mm (<= 5), worst 9.8 (<= 105) off 4 creased / stepped points [ALLOW: BUMPINESS: w6 at chaos 0.8 (the user 16 Nov): 100.9 mm where a road's rim crosses it at (-4248.7, -22120.2) - the road is not draped over the strip's bumps (a visible seam; listed for the roads' owner)]  (worst at -4298.2,-22113.5 on strip:gravel)
+  ok   potato w6 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst 9.0 (<= 30) off 0 creased / stepped points  (worst at -4329.4,-22124.7 on road)
+  ok   potato w6 overrun start: |drawn - terrainH| p95 0.9 mm (<= 5), worst 8.7 (<= 30) off 0 creased / stepped points  (worst at -3946.2,-22098.4 on tier (patch))
+  ok   potato w7 strip: |drawn - terrainH| p95 2.1 mm (<= 5), worst 6.4 (<= 30) off 0 creased / stepped points  (worst at -3836.1,-23660.5 on strip:dirt)
+  ok   potato w7 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst -7.5 (<= 30) off 7 creased / stepped points  (worst at -4060.4,-23608.2 on tier (patch))
+  ok   potato w7 overrun start: |drawn - terrainH| p95 0.6 mm (<= 5), worst 2.5 (<= 30) off 0 creased / stepped points  (worst at -3049.4,-23835.7 on tier (patch))
+  ok   potato w4 stand: |drawn - terrainH| p95 0.4 mm (<= 5), worst 28.0 (<= 30) off 0 creased / stepped points  (worst at -1328.5,-17592.2 on apron:gravel)
+  ok   potato w4 strip: |drawn - terrainH| p95 2.4 mm (<= 5), worst 8.7 (<= 30) off 0 creased / stepped points  (worst at -1470.8,-17776.2 on strip:gravel)
+  ok   potato w4 overrun end: |drawn - terrainH| p95 1.6 mm (<= 5), worst -9.5 (<= 30) off 20 creased / stepped points  (worst at -1527.9,-17836.3 on tier (patch))
+  ok   potato w4 overrun start: |drawn - terrainH| p95 0.3 mm (<= 5), worst 24.4 (<= 30) off 0 creased / stepped points  (worst at -1321.2,-17617.2 on apron:gravel)
+  ok   potato w4 lane: |drawn - terrainH| p95 1.6 mm (<= 5), worst 6.7 (<= 30) off 0 creased / stepped points  (worst at -1328.1,-17616.9 on apron:gravel)
+  ok   potato w8 strip: |drawn - terrainH| p95 3.1 mm (<= 5), worst -10.0 (<= 30) off 39 creased / stepped points  (worst at 4412,-16193.6 on strip:dirt)
+  ok   potato w8 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst 8.3 (<= 30) off 0 creased / stepped points  (worst at 4569.7,-16050.7 on tier (patch))
+  ok   potato w8 overrun start: |drawn - terrainH| p95 2.9 mm (<= 5), worst 8.5 (<= 30) off 0 creased / stepped points  (worst at 4165.9,-16457 on tier (patch))
+  ok   potato w1 stand: |drawn - terrainH| p95 0.0 mm (<= 5), worst 0.0 (<= 30) off 0 creased / stepped points  (worst at 2674.5,-15896.3 on apron:gravel)
+  ok   potato w1 strip: |drawn - terrainH| p95 3.0 mm (<= 5), worst 10.0 (<= 30) off 42 creased / stepped points  (worst at 2569.8,-16209.8 on strip:gravel)
+  ok   potato w1 overrun end: |drawn - terrainH| p95 0.6 mm (<= 5), worst 8.7 (<= 30) off 0 creased / stepped points  (worst at 2744.2,-15782.8 on tier (patch))
+  ok   potato w1 overrun start: |drawn - terrainH| p95 0.5 mm (<= 5), worst 7.9 (<= 30) off 1 creased / stepped points  (worst at 2548.8,-16262.6 on tier (patch))
+  ok   potato w1 lane: |drawn - terrainH| p95 1.1 mm (<= 5), worst 10.0 (<= 30) off 1 creased / stepped points  (worst at 2687.5,-15919.4 on apron:gravel)
+  ok   potato mt_strip stand: |drawn - terrainH| p95 3.8 mm (<= 5), worst 12.7 (<= 30) off 88 creased / stepped points  (worst at 9224.7,-5961.4 on apron:snow)
+  ok   potato mt_strip strip: |drawn - terrainH| p95 2.7 mm (<= 5), worst -12.3 (<= 30) off 26 creased / stepped points  (worst at 9241.5,-5963.1 on apron:snow)
+  ok   potato mt_strip overrun end: |drawn - terrainH| p95 3.1 mm (<= 5), worst 16.0 (<= 30) off 40 creased / stepped points  (worst at 9205.9,-5952.5 on apron:snow rim)
+  ok   potato mt_strip overrun start: |drawn - terrainH| p95 1.5 mm (<= 5), worst -9.8 (<= 30) off 35 creased / stepped points  (worst at 9486.3,-5951.2 on tier (patch))
+  ok   potato mt_strip lane: |drawn - terrainH| p95 4.1 mm (<= 5), worst -10.6 (<= 30) off 9 creased / stepped points  (worst at 9241.5,-5962.8 on apron:snow)
+  ok   potato w9 strip: |drawn - terrainH| p95 1.0 mm (<= 5), worst 9.4 (<= 30) off 1 creased / stepped points  (worst at 3625.1,-20746.7 on strip:gravel)
+  ok   potato w9 overrun end: |drawn - terrainH| p95 0.3 mm (<= 5), worst -7.4 (<= 30) off 0 creased / stepped points  (worst at 3238.2,-20911.8 on tier (patch))
+  ok   potato w9 overrun start: |drawn - terrainH| p95 0.1 mm (<= 5), worst 2.1 (<= 30) off 0 creased / stepped points  (worst at 4836.8,-20179.8 on tier (patch))
+  ok   potato w11 stand: |drawn - terrainH| p95 2.5 mm (<= 5), worst 24.5 (<= 30) off 0 creased / stepped points  (worst at 218.3,-15940.2 on apron:dirt)
+  ok   potato w11 strip: |drawn - terrainH| p95 3.3 mm (<= 5), worst -16.6 (<= 30) off 17 creased / stepped points  (worst at 209.4,-15824.2 on apron:dirt)
+  ok   potato w11 overrun end: |drawn - terrainH| p95 2.3 mm (<= 5), worst 12.2 (<= 30) off 1 creased / stepped points  (worst at 205.7,-15807.7 on apron:dirt)
+  ok   potato w11 overrun start: |drawn - terrainH| p95 1.7 mm (<= 5), worst -9.0 (<= 30) off 5 creased / stepped points  (worst at 170.7,-16071 on tier (patch))
+  ok   potato w11 lane: |drawn - terrainH| p95 3.4 mm (<= 5), worst 10.2 (<= 30) off 0 creased / stepped points  (worst at 200.4,-15936.3 on apron:dirt)
+  ok   potato w12 strip: |drawn - terrainH| p95 1.4 mm (<= 5), worst 7.9 (<= 30) off 0 creased / stepped points  (worst at -3869.7,-15774.1 on strip:grass)
+  ok   potato w12 overrun end: |drawn - terrainH| p95 0.5 mm (<= 5), worst -9.9 (<= 30) off 16 creased / stepped points  (worst at -3872.3,-16047.1 on tier (patch))
+  ok   potato w12 overrun start: |drawn - terrainH| p95 1.4 mm (<= 5), worst -9.7 (<= 30) off 11 creased / stepped points  (worst at -3876,-15562.7 on tier (patch))
+  ok   potato w13 strip: |drawn - terrainH| p95 1.7 mm (<= 5), worst 8.8 (<= 30) off 4 creased / stepped points  (worst at 3379,-6283 on strip:grass)
+  ok   potato w13 overrun end: |drawn - terrainH| p95 0.3 mm (<= 5), worst -5.9 (<= 30) off 0 creased / stepped points  (worst at 3438.7,-6347.7 on tier (patch))
+  ok   potato w13 overrun start: |drawn - terrainH| p95 0.3 mm (<= 5), worst 7.8 (<= 30) off 0 creased / stepped points  (worst at 3105.3,-6012.7 on tier (patch))
+  ok   potato w14 strip: |drawn - terrainH| p95 2.3 mm (<= 5), worst 58.8 (<= 62) off 6 creased / stepped points [ALLOW: AFB39: the user's micro and approach on w14 (Forest Air Club); worst 58.8 mm at (-5455.5, -13284.2) on its dirt apron - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w14_strip_close.png / _wide.png)]  (worst at -5455.5,-13284.2 on apron:dirt)
+  ok   potato w14 overrun end: |drawn - terrainH| p95 2.5 mm (<= 5), worst 12.4 (<= 30) off 4 creased / stepped points  (worst at -4041.5,-13639.5 on apron:dirt)
+  ok   potato w14 overrun start: |drawn - terrainH| p95 3.3 mm (<= 5), worst 8.4 (<= 30) off 0 creased / stepped points  (worst at -5775.2,-13199 on apron:dirt)
+  ok   potato w15 strip: |drawn - terrainH| p95 0.9 mm (<= 5), worst -18.2 (<= 30) off 6 creased / stepped points  (worst at 1145.9,-9067.5 on road rim)
+  ok   potato w15 overrun end: |drawn - terrainH| p95 0.6 mm (<= 5), worst 8.7 (<= 30) off 7 creased / stepped points  (worst at 1222,-9074.7 on tier (patch))
+  ok   potato w15 overrun start: |drawn - terrainH| p95 0.5 mm (<= 5), worst -7.6 (<= 30) off 6 creased / stepped points  (worst at 326.2,-8931.2 on tier (patch))
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  ok   potato w16 overrun end: |drawn - terrainH| p95 1.3 mm (<= 5), worst -9.7 (<= 30) off 5 creased / stepped points  (worst at -544,-17084.2 on tier (patch))
+  ok   potato w16 overrun start: |drawn - terrainH| p95 1.4 mm (<= 5), worst 9.5 (<= 30) off 11 creased / stepped points  (worst at -648.5,-17321.2 on tier (patch))
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  ok   potato w17 overrun end: |drawn - terrainH| p95 2.7 mm (<= 5), worst -9.7 (<= 30) off 18 creased / stepped points  (worst at 10689.6,-5826.2 on tier (patch))
+  FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  ok   potato w18 overrun end: |drawn - terrainH| p95 2.0 mm (<= 5), worst 10.0 (<= 30) off 87 creased / stepped points  (worst at 8197.1,20.6 on tier (patch))
+  ok   potato w18 overrun start: |drawn - terrainH| p95 2.2 mm (<= 5), worst 9.9 (<= 30) off 52 creased / stepped points  (worst at 8041.2,221.3 on tier (patch))
+  ok   potato w20 stand: |drawn - terrainH| p95 0.5 mm (<= 5), worst -1.8 (<= 30) off 0 creased / stepped points  (worst at -8429,-19258.4 on apron:concrete)
+  ok   potato w20 strip: |drawn - terrainH| p95 1.5 mm (<= 5), worst 37.0 (<= 40) off 0 creased / stepped points [ALLOW: AFB39, Pacific Airfield: worst 37.0 mm at (-8264.6, -18859.1) under the sand apron a54, 0.5 m from taxiway r59's graded edge - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w20_strip_close.png / _wide.png)]  (worst at -8264.6,-18859.1 on apron:sand)
+  ok   potato w20 overrun end: |drawn - terrainH| p95 2.6 mm (<= 5), worst 17.0 (<= 30) off 1 creased / stepped points  (worst at -8751.5,-19641.9 on apron:sand)
+  ok   potato w20 overrun start: |drawn - terrainH| p95 3.0 mm (<= 5), worst 18.5 (<= 30) off 8 creased / stepped points  (worst at -8023.7,-18463.9 on apron:sand)
+  ok   potato w20 lane: |drawn - terrainH| p95 0.8 mm (<= 5), worst 8.0 (<= 30) off 0 creased / stepped points  (worst at -8081.9,-18561.9 on road)
+  ok   potato w20 lane 2: |drawn - terrainH| p95 1.4 mm (<= 5), worst 13.0 (<= 30) off 0 creased / stepped points  (worst at -8681,-19566.9 on road)
+  ok   potato w21 strip: |drawn - terrainH| p95 1.3 mm (<= 5), worst 14.6 (<= 30) off 32 creased / stepped points  (worst at -8137.5,-18593.2 on apron:sand rim)
+  ok   potato w21 overrun end: |drawn - terrainH| p95 2.4 mm (<= 5), worst 34.5 (<= 37) off 0 creased / stepped points [ALLOW: AFB39, Pacific's gravel strip: worst 34.5 mm at (-8697.9, -19473.3), 1.5 m inside the sand pads a55 / a56 - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w21_overrun_end_close.png / _wide.png)]  (worst at -8697.9,-19473.3 on apron:sand)
+  ok   potato w21 overrun start: |drawn - terrainH| p95 3.2 mm (<= 5), worst 34.9 (<= 37) off 0 creased / stepped points [ALLOW: AFB39, Pacific's gravel strip: worst 34.9 mm at (-8130.4, -18516.7) on the sand pads' rim - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w21_overrun_start_close.png / _wide.png)]  (worst at -8130.4,-18516.7 on apron:sand rim)
+  ok   potato w23 strip: |drawn - terrainH| p95 7.4 mm (<= 8), worst -12.9 (<= 30) off 40 creased / stepped points [ALLOW: AFB39, the Glider Field: p95 7.4 mm, worst -12.9 at (-1613.9, -7912.5) on the concrete pad a69 beside the gravel a68 - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w23_strip_close.png / _wide.png)]  (worst at -1613.9,-7912.5 on apron:concrete)
+  ok   potato w23 overrun end: |drawn - terrainH| p95 0.3 mm (<= 5), worst 4.0 (<= 30) off 0 creased / stepped points  (worst at -1627,-7802.2 on tier (patch))
+  ok   potato w23 overrun start: |drawn - terrainH| p95 1.8 mm (<= 5), worst 8.6 (<= 30) off 1 creased / stepped points  (worst at -1570.7,-8262.1 on tier (patch))
+  ok   potato w24 strip: |drawn - terrainH| p95 2.3 mm (<= 5), worst -8.7 (<= 30) off 0 creased / stepped points  (worst at -4694.2,-15534.7 on strip:grass)
+  ok   potato w24 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst 8.8 (<= 30) off 4 creased / stepped points  (worst at -4561.2,-15538.9 on tier (patch))
+  ok   potato w24 overrun start: |drawn - terrainH| p95 1.5 mm (<= 5), worst -9.1 (<= 30) off 5 creased / stepped points  (worst at -4876.9,-15536.3 on tier (patch))
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH the premises raster (the page's default); 362 pavement meshes, 4987 patch chunks
+  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+  ok   render_premises: the near level sinks from SINK0_IN = res[0] x sqrt2 further in under a refined pavement (sinkNear; the town's roads keep the line)
+  ok   ...the near level is drawn from Y1, the coarse levels from Y (G660's sink from the opaque line, unchanged)
+  ok   the deep sink is 0 at a vertex SINK0_IN inside the opaque line (only the edge's 7 cm)  (2.828 m)
+  ok   along every strip's edge (the line, 0.5-3 m out) the near level stands within the edge's 7 + 2 cm of the ground - no pocket of the deep sink (was 5-13 cm, 0.4 m at mn_strip)  (15230 points, the deepest -75.0 mm at w16 0 m out)
+  ok   pavement.js liftOver: 1 off another pavement, 0 from liftIn inside it (its own lift law)
+  ok   pavement.js stripGeometry: a row at liftIn inside each end, the strip at the ground from it in (tw_ski's start: +52 mm 1.5 m in)  (at liftIn 0, past it 0)
+  ok   pavement.js REFINE: a strip on a crest gains rows where it curves (its triangles' centres within the tolerance past liftIn); no sinkD0 (the analytic world): its own rows  (41 -> 77 rows along, worst centre 3.86 mm)
+  ok   render_premises: an aerodrome's roads (along) and its opaque aprons refine - the town's, the harbour's and the grass ones do not (a grass one's cells round a strip alone, below)
+  ok   ...but a grass one's cells round a strip split where they stray from their law (polySpec local: the strip's box, its over-runs, 6 m beside)
+  ok   pavement.js localSplit: no box, or none on the polygon - the arrays byte for byte
+  ok   ...a box on it: cells split, every face up, the same ground covered  (4052 -> 6014 triangles, 0 bad, area 0.0000 m2 off)
+  ok   ...no gap at a split cell's edge (its middle on the whole neighbour's chord)  (112 seams, 0.0002 mm)
+  ok   pavement.js translucent: a grass road alone (its tracks drawn, the grass between them the patch)
+  ok   sinkAt under a grass road: 1 cm, no pre-sink  (0.01)
+  ok   ...and the grass road stands 1 cm over the ground on its middle  (0.009999999776482582)
+  ok   render_premises patchDrop: no 2 cm under a grass road (its own margin is the gap)
+  ok   the tier at w3's stand: its edge band ON the patch's near level (its own triangles) and its core ON the law  (band 2016 vertices, 0.0000 mm; core 1089, 0.000000 mm)
+  ok   ...the layer's uniform sinks its vertices more than a cell inside (their triangles within 2 cells: the band) - the core starts after the ramp  ([-680,-2380,14,3])
+  ok   ...one draw of 8192 triangles
+  ok   ...every normal of the tier finite, unit and up (11 Nov, the black bars: its +z edge row was NaN)  (0 bad of 4225)
+  ok   the tier at mn_strip's stand: its edge band ON the patch's near level (its own triangles) and its core ON the law  (band 2016 vertices, 0.0000 mm; core 1089, 0.000000 mm)
+  ok   ...the layer's uniform sinks its vertices more than a cell inside (their triangles within 2 cells: the band) - the core starts after the ramp  ([7280,-15316,14,3])
+  ok   ...one draw of 8192 triangles
+  ok   ...every normal of the tier finite, unit and up (11 Nov, the black bars: its +z edge row was NaN)  (0 bad of 4225)
+  ok   render_world: the ground hook sinks a vertex under the tier by uTier (a vertex test: no discard, early-Z kept)
+  ok   ...off for every ground program (the ring, the far terrain) but the patch's (opts.tierU) and the fine tiles' (TIER_U.fine)
+  ok   ...the tier's own materials: the same program keys as their layer's, their own uniforms (no sink), a polygon offset over the band they share
+  ok   ...worldUpdate drives it (the aeroplane's position), a live edit of the ground drops it
+  ok   build.js ships ground_tier.js before render_world.js
+  ok   potato's patchTolPx (6) has its base here (master d1a754b94)
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3915488 (patch 473472, pavement 3433824, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+  ok   render_premises: no skirt on an edge two chunks of one block share (one LOD: one row of vertices)
+GATE TERRAINMATCH: FAIL
+[stderr]
+cage float layer: gear modules not loaded
+(exit code 1)
+=== COVERBOOT ===
+ok   1 nothing held till after the build threw (WORLD.afterBuildErrs() empty, no 'world: after the build' / 'cover ring:' line)  [0 recorded]
+ok   2 the cover ring's boot block ran to its end (the cliffs' api made) and the stand cards stay off by default (?stands=1 only)  [stand cards off, cliffs made]
+ok   3 the graphics menu reached the ring: GFX.reapply ran once the cover ring was made (G1460)  [1 call(s) after the ring]
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 25096 inst, 203 live cells; rocks' ring 1153 inst, 580 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== ROCKMAP ===
+ok   1 the far rock map is awake by default (no ?rocks=1), map 2048 px, atlas 1024 px, plan budget 1.5 ms a frame  [on true, px 2048, atlas 1024, budget 1.5]
+ok   2 THE SAME ROCKS: every rock the map plans round mt_strip / tw_ski is one the ring plants (same subject, x, z), sqrt(K) wider; a thinned cell keeps about 1 / K of them  [1314 live cells, 28439 map rocks of 56124 ring rocks, K seen 2/1 (subalpine 2, scree 1), stray 0, size off 0; thinned cells keep 28205 of 55890 (1.01 x 1/2)]
+ok   4 NOTHING ON A STRIP round mt_strip / tw_ski: no bush sprite where the world keeps the bushes out (world.bushAeroBlocked - its clearances, and a strip's outline once WS-117 lands), no rock on a strip's surface (wid/2)  [0 inside]
+ok   3 THE COAST UNCHANGED (round nv_strip, the shore): the shingle / shore keep K 1 and their map plans exactly the ring's rocks  [K shingle 1 shore 1; 118 live cells round nv_strip, 118 identical, 0 differ]
+ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 1.31 ms (max 5.9), total 2123 ms, instances 66428]
+ok   6 THE MAP PAINTS at mt_strip: cells planned, rocks in the map, rendered  [planned 8978, rocks 59848, renders 3, sprites 45, last plan 0.01 ms]
+ok   7a NO MAP WITH THE COVER OFF: the menu's cover row on 'off' - nothing planned, rendered or read at a fresh place, no programs warmed  [{"asleep":true,"planned":0,"renders":0,"rect":0,"warm":null}]
+ok   7b ...the row back on (live, no reload): the map plans, renders and is read again  [{"asleep":false,"planned":4489,"renders":1,"rect":1,"warm":true}]
+ok   8a THE ROCKS' RING, ITS GROUND ASKED UNDER THE STONES ONLY: every rock the one planted with every node asked, value for value, round six airfields  [7744 rocks]
+ok   8b ...and at most 40 nodes a cell asked round each (all of them: 289)  [HOME 430 rocks, 8.4 nodes a cell; mt_strip 2540 rocks, 19.9 nodes a cell; nv_strip 965 rocks, 9.5 nodes a cell; w2 407 rocks, 7.6 nodes a cell; w11 1676 rocks, 12.6 nodes a cell; w14 1726 rocks, 14.4 nodes a cell]
+ok   9a THE ROCKS ARE NOT STARVED: 20 s at 55 m/s over HOME with the frame's ledger spent before their turn on every frame, no cell of theirs missing inside 300 m  [0 of 600 frames with a cell missing inside 300 m, at most 220 missing in all, 280 waiting at the end, 125 planted (at least 69), 400 frames on the share, 22 clock calls a cell]
+ok   9b ...and nothing planted on a frame that draws the sun map (one in three)  [0 of 200]
+ok   9c ...for at most the share and the cell it had started: 1.5 ms on any frame, 1.00 on the mean (a cell = 1 ms)  [mean 0.43, most 1.05 ms]
+ok   9d THE SAME FLIGHT SPOILED IS SEEN: without the share rocks are missing inside 300 m  [259 of 600 frames with a cell missing inside 300 m, at most 354 missing in all, 414 waiting at the end, 0 planted]
+ok   9e ...without the sun map's rule something is planted on its frames  [148 of 200]
+ok   9f ...with a share four times too big it costs more than 9c allows  [mean 1.15, most 2.47 ms]
+GATE ROCKMAP: PASS
+
+──────── summary ────────
+PACE      PASS     0.2 s
+FMIST     PASS     3.4 s
+HWCOV     PASS     0.1 s
+GFX       PASS     0.9 s
+FRAMECOST FAIL   352.9 s
+GARAGEFIRST PASS     0.2 s
+TERRAINMATCH FAIL   590.8 s
+COVERBOOT PASS   320.7 s
+ROCKMAP   PASS   436.4 s
+total           1705.6 s
+wall            1700.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
