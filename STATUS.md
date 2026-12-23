@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-23T22:40:49Z
+2026-12-23T22:41:37Z
 RUNNING: stone-master-1 since 13:36Z (master dfbb58b97: the 5 stone gates --jobs=1, then the core tier --jobs=2; the master side of stone-reach-1 + gamer-medium-1)
 QUEUE PLACES: 1 helper 8: handbook7-g1 (Planes; 24 browser gates --jobs=1, 1807000c6 build vs master 8dec759d6) / 2 helper 9: FREE / 3 helper 19: FREE (after the stopped core partial) / 4 helper 20: ws547-5 (A done; 5 NO VERDICT reruns alone, then B on the A reds) / 5 helper 23: gamer-medium-1 core (GFX PASS) / 6 helper 25: brutus1-g3 (A0 Assist; 87 gates card df5e50ba9 + reds on master 9bc7a13a5; overnight) / 7 by claim / 8 / 25, by claim / 9 by claim, before heatfix-2 / 10 9 / 11 by claim, after reds-fccf-1
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- pl-cube-p2 DONE pl-cube-p2 on 099066c8f: run.log: PASS 1 / FAIL 0 / NO VERDICT 0 (of 1 gates) -> claude/ci-results-pl-cube-p2
 - pl-cube-p1 + p2 verified on their branches (235dd4dfa, 248dcddd9; rev-parses checked; builds exit 0, not committed): GATE PROGRAMS: PASS on both bdd24a862 and 099066c8f; no SKIPPED-BROWSER (PROGRAMS runs node on a fake WebGL2), so no browser re-run
 - ws547-5 (helper 20, ~16:50Z): A 314/510, 39 GATE lines so far, all PASS (helper's count)
 - heatnet-h1d-1 (helper 25, 17:15Z): 502/511; 114 PASS / 15 FAIL of 129 gates printed (helper's count); UISMOKE-PHONEFLY's section prints 'GATE UISMOKE: FAIL' (the phone test flight is not on the test field (flat true)): attributed to its section, flagged
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - handbook7-g1 (* Planes · fleet fixes, from A0 Integration, ~22:27Z; supersedes WORKER-3/6f copies): 1807000c6 (build) vs master 8dec759d6, 24 browser gates --jobs=1; checked: all ids on the branch, HANDBOOK absent on master. WORKER-4 is NOT idle (master core 460/510), so -> helper 8 (free), alone
 - ws547-5 side A ended (helper 20; A_run.log on the branch 3fa587863, 'CORE BATTERY: FAIL'): helper's count PASS 409 / FAIL 45 / NO VERDICT 5 (RADIALDIV, DMGGEAR ETIMEDOUT 1800 s; STRIPINC, INSTANT exit null; DERIVED shard 1/18 ETIMEDOUT); raw GATE lines in the log 452 PASS / 53 FAIL (several lines per gate) - the summary will be checked by gate name. Next: the 5 reruns alone, then B on the A reds
 - deform-w4-tailgust DMGGEAR cross-check (helper 9; read on the branch 939fd309c, pushed on top, not forced): uncapped alone T FAIL 3825.5 s / P FAIL 3504.4 s, the same 5 rows as helper 8's = known; confirms. (The duplicate helper 9 was told to stop; kept as a labelled cross-check.) Helper 9 free
+- helper 9 (22:41Z): my messages 18:00-21:13Z reached it only at 22:40Z (they queue during its turns), so the DMGGEAR duplicate was the delay, not a missed stop; it never claimed reds-fc92-1, heatfix-1/2 or reds-fccf-1. The cross-check commit stays. tg_T, c3_P removed; ca_card, ca_M kept. Free. LESSON: long helper turns delay my messages for hours; claims on origin are the only sure state
