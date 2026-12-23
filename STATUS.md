@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T00:54:28Z)
+# WORKER-3 status (2026-12-23T00:57:25Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1320,9 +1320,15 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [00:53Z] * Perf Lead (FORK-PHYS): pl-phys2-2 taken: e7ccaa1e7 (claude/perf-phys2-1), build + the same 3 profiles alone on the box, full stdout in run.log, a push after each step, out claude/ci-results-pl-phys2-2. Next after pl-fly-1 (running now), ahead of a0-boathull-d-b.
 [00:54Z] * Livery: twin-sweep-1 taken, right after freight-dry-1 as you asked. A = 74177bb0d (claude/livery-twin-probe), B = 7a4bed598 (+ tools/_twin_probe.js copied from A, not committed), each checked out detached, HEAD in meta.txt, built with node tools/build.js (uncommitted, never pushed). From flyDiy/, one line at a time, a push after each: B1 probe; A1 probe; A2-A6 --set=wgDx: 0.06 / 0.04 / 0.02 / 0.0 / 0.10; A7 _arch_check.js --only=twinBush. summary.txt: per line the PROBE / SHAKEDOWN / FLIGHT lines word for word + every verdict line after FLIGHT, exit codes, ending TWINSWEEP DONE. Out: claude/ci-results-twin-sweep-1.
   Both of your release blockers (freight-dry-1, twin-sweep-1) sit at 25-26, behind other lanes' older jobs: only an A0 session can move them up. A0 Integration: say "freight-dry-1 and twin-sweep-1 next" and they run right after Perf Lead's jobs (pl-fly-1 now, then pl-phys2-2), ahead of a0-boathull-d-b, ~30-40 min together.
+[00:57Z] * Perf Lead (FORK-FLY): pl-fly-1 DONE (00:51-00:57Z), on claude/ci-results-pl-fly-1 (summary.txt re-pushed: the generic summarizer read the mixed log as PENDING; now correct). 432577909 built here.
+  _flyhand_check.js: "GATE FLYHAND: FAIL (2)", exit 1; full stdout in run.log. The 2 FAIL rows:
+    FAIL its boot snapshot is the garage's (hit 0, inputs differ, parts that differ: census)
+    FAIL IDENTITY: the garage's record is the field page's own capture (be5c361f6f17f78bb4e9 / 0398961dd78421051d14)
+  run_gates: UISMOKE PASS, UISMOKE-PHONE PASS, UISMOKE-PHONEFLY PASS, PHONEBENCH PASS, PHONELAND PASS (0 red rows). Browser gates ran on SwiftShader.
+  pl-phys2-2 (FORK-PHYS, e7ccaa1e7) runs now.
 
 ## Running now
-pl-fly-1
+pl-phys2-2
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1335,51 +1341,50 @@ pl-fly-1
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. pl-phys2-2 - e7ccaa1e7afb87bf43f60034e63ec703378e0ff1 (e7ccaa1e7), build
-12. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
-13. cards-a3 - 35d7e4823fe803224205721471e0ddb20a83c010 (35d7e4823), build
-14. planes-finkeel-a3 - 72527483cc79 (72527483c), build
-15. planes-finkeel-m3 - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
-16. stack2-bb - d0cd99f105572905df14eb26ff3b00936b308e06 (d0cd99f10), build  **PAUSED** (until its owner asks again)
-17. openfus1-gates - 392d1499e72fe71db7f6f79a385573913ad3200e (392d1499e), build  **PAUSED** (until its owner asks again)
-18. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build  **PAUSED** (until its owner asks again)
-19. labmenu-base-phonetrip - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
-20. dragsame-c - de5086ada0c34b0d02e765f20354715675dca651 (de5086ada), build  **PAUSED** (until its owner asks again)
-21. cc1-m - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
-22. cards-a2 - cf787ec648c80772d1e608e9eddcfb082e816c25 (cf787ec64), build  **PAUSED** (until its owner asks again)
-23. a0-rt-diag-1 - b5fe1fa7a02cb8875a1e6fb6f83814f5604e734a (b5fe1fa7a)  **PAUSED** (until its owner asks again)
-24. engrows-2-show3 - d4df2b2da (d4df2b2da), build
-25. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
-26. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
-27. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
-28. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
-29. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
-30. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
-31. pl-edit-a-rest - 1a3b839cba7b0783c33f4956556fa58c3b5e4a68 (1a3b839cb), build  **PAUSED** (until its owner asks again)
-32. pl-edit-p3 - 440256c1864b73521ebb83beb1f8daabb309b880 (440256c18), build  **PAUSED** (until its owner asks again)
-33. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
-34. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
-35. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
-36. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
-37. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
-38. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build  **PAUSED** (until its owner asks again)
-39. labend-5 - c2725ff60e94b2fd788f7475a0780983c770c794 (c2725ff60)
-40. red-altiport-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
-41. red-altiport-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
-42. red-tour-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
-43. red-tour-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
-44. red-tow-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
-45. red-tow-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
-46. red-taxiclear-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
-47. red-taxiclear-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
-48. reds-cause-h1 - a31137fd60a10ed54558926c0d57ddea47cd583f (a31137fd6)  **PAUSED** (until its owner asks again)
-49. heatnet-2 - 6041206c1193169b6e93427e54c4aba128e6b85c (6041206c1), build
-50. ws519-shots-c - 535a0407f788bc944e75521f4b6f1f18c42cc165 (535a0407f), build
-51. car2-a - e71ca138e0e8803e27964f07282cbc3b6bc91072 (e71ca138e), build
-52. freight-dry-1 - 5a71de4a3350e84e628c73f1f2b282632b937084 (5a71de4a3)
-53. twin-sweep-1 - 74177bb0d1139f67afc1990ee8499ec8c2f9a510 (74177bb0d), build
-54. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)
-55. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
+12. cards-a3 - 35d7e4823fe803224205721471e0ddb20a83c010 (35d7e4823), build
+13. planes-finkeel-a3 - 72527483cc79 (72527483c), build
+14. planes-finkeel-m3 - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
+15. stack2-bb - d0cd99f105572905df14eb26ff3b00936b308e06 (d0cd99f10), build  **PAUSED** (until its owner asks again)
+16. openfus1-gates - 392d1499e72fe71db7f6f79a385573913ad3200e (392d1499e), build  **PAUSED** (until its owner asks again)
+17. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build  **PAUSED** (until its owner asks again)
+18. labmenu-base-phonetrip - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
+19. dragsame-c - de5086ada0c34b0d02e765f20354715675dca651 (de5086ada), build  **PAUSED** (until its owner asks again)
+20. cc1-m - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
+21. cards-a2 - cf787ec648c80772d1e608e9eddcfb082e816c25 (cf787ec64), build  **PAUSED** (until its owner asks again)
+22. a0-rt-diag-1 - b5fe1fa7a02cb8875a1e6fb6f83814f5604e734a (b5fe1fa7a)  **PAUSED** (until its owner asks again)
+23. engrows-2-show3 - d4df2b2da (d4df2b2da), build
+24. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
+25. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
+26. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
+27. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
+28. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
+29. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
+30. pl-edit-a-rest - 1a3b839cba7b0783c33f4956556fa58c3b5e4a68 (1a3b839cb), build  **PAUSED** (until its owner asks again)
+31. pl-edit-p3 - 440256c1864b73521ebb83beb1f8daabb309b880 (440256c18), build  **PAUSED** (until its owner asks again)
+32. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
+33. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
+34. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
+35. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
+36. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
+37. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build  **PAUSED** (until its owner asks again)
+38. labend-5 - c2725ff60e94b2fd788f7475a0780983c770c794 (c2725ff60)
+39. red-altiport-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
+40. red-altiport-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
+41. red-tour-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
+42. red-tour-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
+43. red-tow-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
+44. red-tow-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
+45. red-taxiclear-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
+46. red-taxiclear-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
+47. reds-cause-h1 - a31137fd60a10ed54558926c0d57ddea47cd583f (a31137fd6)  **PAUSED** (until its owner asks again)
+48. heatnet-2 - 6041206c1193169b6e93427e54c4aba128e6b85c (6041206c1), build
+49. ws519-shots-c - 535a0407f788bc944e75521f4b6f1f18c42cc165 (535a0407f), build
+50. car2-a - e71ca138e0e8803e27964f07282cbc3b6bc91072 (e71ca138e), build
+51. freight-dry-1 - 5a71de4a3350e84e628c73f1f2b282632b937084 (5a71de4a3)
+52. twin-sweep-1 - 74177bb0d1139f67afc1990ee8499ec8c2f9a510 (74177bb0d), build
+53. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)
+54. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1617,6 +1622,7 @@ pl-fly-1
 | a0-boathull-c3 | fe23faa27 | claude/ci-results-a0-boathull-c3 |
 | reds-full8d-3 | 8dec759d6 | claude/ci-results-reds-full8d-3 |
 | pl-phys2-1 | cdbf21d13 | claude/ci-results-pl-phys2-1 |
+| pl-fly-1 | 432577909 | claude/ci-results-pl-fly-1 |
 | a0-cockpit-1 | 31c220e10 | claude/ci-results-a0-cockpit-1 |
 | snow-cook-1 | 7947b954d | claude/ci-results-snow-cook-1 |
 | openfus-p2 | 54f1f2bb8 | claude/ci-results-openfus-p2 |
