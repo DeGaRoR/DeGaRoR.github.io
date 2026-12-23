@@ -1,4 +1,4 @@
 RUNNING pl-edit-pa3: batch 1 of 1 since 2026-12-22T22:55:07Z
-G1 (not run yet)
+G1 exit 0: cd flyDiy && node tools/build.js && node --max-old-space-size=8192 tools/_instant_pick_check.js --builds cub --all --max 30
+   GATE INSTANTPICK: PASS
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^GATE )
-G1 still running at 2026-12-22T23:56:42Z: instant-pick rows so far: 13

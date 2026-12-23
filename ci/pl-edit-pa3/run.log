@@ -8,3 +8,43 @@
 HEAD 5f3ae2b3fdae2966f9a335c33d2a1c1577b454a5, checked
 
 ##### S2-head exit 0 (2026-12-22T22:55:03Z)
+
+##### G1 (2026-12-22T22:55:11Z): cd /workspace/wt-pl-edit-pa3 && cd flyDiy && node tools/build.js && node --max-old-space-size=8192 tools/_instant_pick_check.js --builds cub --all --max 30
+tools/flight_core.js (5226.1 KB), index.html (21220.7 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 05c42ffc920d (496 named inputs), 2307 ms
+  == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  pick rows: canopy(select) canClear(check) certCat(select) wingOn(check) gearOn(check) crewOn(check) aeroNose(check) hangOn(check) hullOn(check) cowlLoops(step) noseJointOn(check) cpOpen(check) glazeOn(check) glazeMat(select) wsToWaist(check) bubble(check) paxWinShape(select) paxWinQ5On(check) win2N(step) win3N(step) winPilotPanel(check) skylight(check) doorOn(check) doorGone(check) rimDoor(check) seatType(select) seatLayout(check) pilotRear(check) paxSeatType(select) ctlRuns(check)
+  canopy         select now: whole  objects 700/700  same as before  (88 s)
+  canClear       check  now: whole  objects 700/700  same as before  (94 s)
+  certCat        select now: whole  objects 700/700  same as before  (88 s)
+  wingOn         check  now: whole  objects 651/651  same as before  (79 s)
+  gearOn         check  now: whole  objects 663/663  same as before  (87 s)
+  crewOn         check  now: whole  objects 203/203  same as before  (noise 203)  (105 s)
+  aeroNose       check  now: whole  objects 497/497  same as before  (noise 432)  (108 s)
+  hangOn         check  now: whole  objects 704/704  same as before  (147 s)
+  hullOn         check  now: whole  objects 709/709  same as before  (noise 644)  (385 s)
+  cowlLoops      step   now: whole  objects 700/700  same as before  (284 s)
+  noseJointOn    check  now: whole  objects 699/699  same as before  (219 s)
+  cpOpen         check  now: whole  objects 696/696  same as before  (249 s)
+  glazeOn        check  now: whole  objects 699/699  same as before  (noise 634)  (265 s)
+  glazeMat       select now: whole  objects 700/700  same as before  (197 s)
+  wsToWaist      check  now: whole  objects 700/700  same as before  (noise 635)  (285 s)
+  bubble         check  now: whole  objects 700/700  same as before  (noise 635)  (206 s)
+  paxWinShape    select now: whole  objects 700/700  same as before  (190 s)
+  paxWinQ5On     check  now: whole  objects 700/700  same as before  (168 s)
+  win2N          step   now: whole  objects 700/700  same as before  (164 s)
+  win3N          step   now: whole  objects 700/700  same as before  (162 s)
+  winPilotPanel  check  now: whole  objects 687/687  same as before  (172 s)
+  skylight       check  now: whole  objects 696/696  same as before  (160 s)
+  doorOn         check  now: whole  objects 697/697  same as before  (noise 13)  (209 s)
+  doorGone       check  now: whole  objects 684/684  same as before  (noise 619)  (208 s)
+  rimDoor        check  now: whole  objects 700/700  same as before  (157 s)
+  seatType       select now: whole  objects 698/698  same as before  (167 s)
+  seatLayout     check  now: whole  objects 742/742  same as before  (noise 677)  (230 s)
+  pilotRear      check  now: whole  objects 802/802  same as before  (noise 672)  (252 s)
+  paxSeatType    select now: whole  objects 700/700  same as before  (166 s)
+  ctlRuns        check  now: whole  objects 700/700  same as before  (161 s)
+  wall cub: 5729 s
+  every pick (30 rows) landed on the aeroplane it landed on before EDIT-LOCAL
+GATE INSTANTPICK: PASS
+
+##### G1 exit 0 (2026-12-23T00:30:42Z)
