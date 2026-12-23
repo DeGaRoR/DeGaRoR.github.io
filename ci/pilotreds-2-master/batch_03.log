@@ -1,0 +1,220 @@
+tools/flight_core.js (5226.1 KB), index.html (21219.8 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 4d970a251712 (496 named inputs), 3312 ms
+[run_gates] 0/9 jobs done · running TOW/0 30 s, TOW/1 30 s, TOW/2 30 s, TAKEOFF 30 s
+[run_gates] 0/9 jobs done · running TOW/0 60 s, TOW/1 60 s, TOW/2 60 s, TAKEOFF 60 s
+[run_gates] 0/9 jobs done · running TOW/0 90 s, TOW/1 90 s, TOW/2 90 s, TAKEOFF 90 s
+[run_gates] 0/9 jobs done · running TOW/0 120 s, TOW/1 120 s, TOW/2 120 s, TAKEOFF 120 s
+[run_gates] 0/9 jobs done · running TOW/0 150 s, TOW/1 150 s, TOW/2 150 s, TAKEOFF 150 s
+[run_gates] 0/9 jobs done · running TOW/0 180 s, TOW/1 180 s, TOW/2 180 s, TAKEOFF 180 s
+[run_gates] 0/9 jobs done · running TOW/0 210 s, TOW/1 210 s, TOW/2 210 s, TAKEOFF 210 s
+[run_gates] 0/9 jobs done · running TOW/0 240 s, TOW/1 240 s, TOW/2 240 s, TAKEOFF 240 s
+[run_gates] 0/9 jobs done · running TOW/0 270 s, TOW/1 270 s, TOW/2 270 s, TAKEOFF 270 s
+[run_gates] 0/9 jobs done · running TOW/0 300 s, TOW/1 300 s, TOW/2 300 s, TAKEOFF 300 s
+[run_gates] 1/9 jobs done · running TOW/0 330 s, TOW/2 330 s, TAKEOFF 330 s, TAXICLEAR/0 21 s
+[run_gates] 2/9 jobs done · running TOW/2 360 s, TAKEOFF 360 s, TAXICLEAR/0 51 s, TAXICLEAR/1 7 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 18.7 s CPU, 18.8 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.4 Vr 24.7 Vlof 28.3 (1.16 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax 9.1 deg/s  run 355 m  to 15 m 520 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+[run_gates] 3/9 jobs done · running TOW/2 390 s, TAXICLEAR/0 81 s, TAXICLEAR/1 37 s, TAXICLEAR/2 11 s
+[run_gates] 3/9 jobs done · running TOW/2 420 s, TAXICLEAR/0 111 s, TAXICLEAR/1 67 s, TAXICLEAR/2 41 s
+[run_gates] 3/9 jobs done · running TOW/2 450 s, TAXICLEAR/0 141 s, TAXICLEAR/1 97 s, TAXICLEAR/2 71 s
+[run_gates] 4/9 jobs done · running TAXICLEAR/0 171 s, TAXICLEAR/1 127 s, TAXICLEAR/2 101 s, TAXICLEAR/3 6 s
+[run_gates] 4/9 jobs done · running TAXICLEAR/0 201 s, TAXICLEAR/1 157 s, TAXICLEAR/2 131 s, TAXICLEAR/3 36 s
+[run_gates] 4/9 jobs done · running TAXICLEAR/0 231 s, TAXICLEAR/1 187 s, TAXICLEAR/2 161 s, TAXICLEAR/3 66 s
+[run_gates] 4/9 jobs done · running TAXICLEAR/0 261 s, TAXICLEAR/1 217 s, TAXICLEAR/2 191 s, TAXICLEAR/3 96 s
+[run_gates] 4/9 jobs done · running TAXICLEAR/0 291 s, TAXICLEAR/1 247 s, TAXICLEAR/2 221 s, TAXICLEAR/3 126 s
+[run_gates] 4/9 jobs done · running TAXICLEAR/0 321 s, TAXICLEAR/1 277 s, TAXICLEAR/2 251 s, TAXICLEAR/3 156 s
+[run_gates] 4/9 jobs done · running TAXICLEAR/0 351 s, TAXICLEAR/1 307 s, TAXICLEAR/2 281 s, TAXICLEAR/3 186 s
+[run_gates] 6/9 jobs done · running TAXICLEAR/2 311 s, TAXICLEAR/3 216 s
+[run_gates] 6/9 jobs done · running TAXICLEAR/2 341 s, TAXICLEAR/3 246 s
+[run_gates] 7/9 jobs done · running TAXICLEAR/3 276 s
+[run_gates] 7/9 jobs done · running TAXICLEAR/3 306 s
+[run_gates] 7/9 jobs done · running TAXICLEAR/3 336 s
+[run_gates] 7/9 jobs done · running TAXICLEAR/3 366 s
+[run_gates] 7/9 jobs done · running TAXICLEAR/3 396 s
+[run_gates] 7/9 jobs done · running TAXICLEAR/3 426 s
+[run_gates] 7/9 jobs done · running TAXICLEAR/3 456 s
+[run_gates] 7/9 jobs done · running TAXICLEAR/3 486 s
+[run_gates] 7/9 jobs done · running TAXICLEAR/3 516 s
+[run_gates] 7/9 jobs done · running TAXICLEAR/3 546 s
+=== TAXICLEAR ===
+--- shard 0/4 (359.9 s) ---
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Cessna 172 (F-HCSN): not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  11a the Cessna 172 (F-HCSN) 360 turn-around plans, the tightest -1.25 m over its need (w11 end1 -150 m the Cessna 172 (F-HCSN))
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 58 s
+GATE TAXICLEAR: FAIL (9)
+[stderr]
+SHARD 0/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 1/4 (317.1 s) ---
+Jolene: 525 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 0 (), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 11 (aaaaaaaaaaa), w8 12 (aaaaaaarrrrr), w1 4 (saar), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaarrrrrr), w12 0 (), w13 12 (aaaaarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 3 (rrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (), w20 12 (aaaarrrrrrrr), w21 12 (aaaaaarrrrrr), w22 0 (), w23 12 (rrrrrrrrrrrr), w24 1 (r); 51211 rows in 4.5 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 1/4] in 291 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 2/4 (355.4 s) ---
+KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 61 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   360 turn-around plans, the tightest 2.14 m over its need (tw_ski end1 -25 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 99 s, the wing 5.56 m off (prop ob:tw_o19 at (314.7, -7809.3) in TAXI, t 70 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 2/4] in 140 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 2/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 3/4 (564.9 s) ---
+  11 the turn-around [shard 3/4] in 492 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: PASS
+=== TOW ===
+--- shard 0/3 (353.5 s) ---
+ok   LAUNCH   the motorglider (engine off, 304 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 13.1 s, 24.7 m/s, 175 m down the runway; released at 364 m, 47 s (the top of the launch (the line 65 deg up)); 369 m at most; the line 4.83 kN at most (weak link 6.0 kN, k 2500 N/m, c 872 N s/m); the car on the runway (0 corner samples off it)
+ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.2-34.5 m/s, bank 0.6 deg at most, 353 m at the end
+ok   RELEASE  the key at 100 m: off at 100.1 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
+ok   WEAK     a 1.2 kN weak link: the weak link broke (3.6 kN) at 1.6 s, 1.0 m up - the glider let go, never dragged past its link
+ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 49 s: CLIMB -> GLIDE; 40 s after the release 301 m up at 24.9 m/s
+ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.3 (0.0), 0.8 deg (13.1 s at 24.7 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 2.9 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.7 (0.7), 3.4 deg (15.0 s at 26.5 m/s); archaeopteryx - CG release: at rest -7.9 deg; to 10 m/s: pitch -10.8 at its lowest (2.9 under its base), bank 4.4 deg; to the lift-off: -10.8 (2.9), 4.4 deg (8.8 s at 16.9 m/s) | the nose hook (before): at rest -7.9 deg; to 10 m/s: pitch -8.4 at its lowest (0.5 under its base), bank 6.9 deg; to the lift-off: -8.4 (0.5), 6.9 deg (8.8 s at 17.2 m/s)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+FAIL PERF     the glider's frame 5.048 ms without the line, 8.443 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+[stderr]
+SHARD 0/3: 2 of 5 heavy jobs
+(exit code 1)
+--- shard 1/3 (309.2 s) ---
+ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.3: burn 356 m, downwind 191 m, base 102 m, final 65 m; landed on the runway, 877 m in (364 past the aim), 2.4 m off the centreline, sink 0.24 m/s, 1038 m left (completed)
+ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
+GATE TOW: PASS
+--- shard 2/3 (474.5 s) ---
+ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 15.5: burn 344 m, downwind 122 m, base 79 m, final 64 m; landed on the runway, 913 m in (399 past the aim), 0.0 m off the centreline, sink 0.36 m/s, 1303 m left (completed)
+GATE TOW: PASS
+[run_gates] 8/9 jobs done · running APSMOOTH 11 s
+[run_gates] 8/9 jobs done · running APSMOOTH 41 s
+[run_gates] 8/9 jobs done · running APSMOOTH 71 s
+[run_gates] 8/9 jobs done · running APSMOOTH 101 s
+[run_gates] 8/9 jobs done · running APSMOOTH 132 s
+[run_gates] 8/9 jobs done · running APSMOOTH 162 s
+[run_gates] 8/9 jobs done · running APSMOOTH 192 s
+[run_gates] 8/9 jobs done · running APSMOOTH 222 s
+[run_gates] 8/9 jobs done · running APSMOOTH 252 s
+[run_gates] 8/9 jobs done · running APSMOOTH 282 s
+[run_gates] 8/9 jobs done · running APSMOOTH 312 s
+[run_gates] 8/9 jobs done · running APSMOOTH 342 s
+[run_gates] 8/9 jobs done · running APSMOOTH 372 s
+[run_gates] 8/9 jobs done · running APSMOOTH 402 s
+[run_gates] 8/9 jobs done · running APSMOOTH 432 s
+[run_gates] 8/9 jobs done · running APSMOOTH 462 s
+[run_gates] 8/9 jobs done · running APSMOOTH 492 s
+[run_gates] 8/9 jobs done · running APSMOOTH 522 s
+[run_gates] 8/9 jobs done · running APSMOOTH 552 s
+[run_gates] 8/9 jobs done · running APSMOOTH 582 s
+[run_gates] 8/9 jobs done · running APSMOOTH 612 s
+[run_gates] 8/9 jobs done · running APSMOOTH 642 s
+[run_gates] 8/9 jobs done · running APSMOOTH 672 s
+[run_gates] 8/9 jobs done · running APSMOOTH 702 s
+[run_gates] 8/9 jobs done · running APSMOOTH 732 s
+[run_gates] 8/9 jobs done · running APSMOOTH 762 s
+[run_gates] 8/9 jobs done · running APSMOOTH 792 s
+[run_gates] 8/9 jobs done · running APSMOOTH 822 s
+[run_gates] 8/9 jobs done · running APSMOOTH 852 s
+[run_gates] 8/9 jobs done · running APSMOOTH 882 s
+[run_gates] 8/9 jobs done · running APSMOOTH 912 s
+[run_gates] 8/9 jobs done · running APSMOOTH 942 s
+[run_gates] 8/9 jobs done · running APSMOOTH 972 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1002 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1032 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1062 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1092 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1122 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1152 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1183 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1213 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1243 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1273 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1303 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1333 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1363 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1393 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1423 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1453 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1483 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1513 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1543 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1573 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1603 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1633 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1663 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1693 s
+[run_gates] 8/9 jobs done · running APSMOOTH 1723 s
+=== APSMOOTH ===
+APSMOOTH - the game's flight, the game's day; thresholds: roll <= 6 deg (tail-up to lift-off), air (expert) <= 10 deg, level h rms <= 5 m (from the capture; past the plan <= 10 m), hands <= 15 /min, touch <= 1.35 Vs
+  ok   cub expert         roll   1.0 deg (tail-up -> lift-off) | air 15 s   0.6 deg
+  ok   cub club           roll   1.0 deg (tail-up -> lift-off) | air 15 s   0.8 deg (KNOWN: the persona air weave)
+  ok   cub student        roll   0.9 deg (tail-up -> lift-off) | air 15 s   1.5 deg (KNOWN: the persona air weave)
+  FAIL cub level          HOME,w3: completed, h rms 1.32 m (peak 4.99), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.82 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+  ok   jodel expert       roll   0.5 deg (tail-up -> lift-off) | air 15 s   1.3 deg
+  ok   jodel club         roll   0.6 deg (tail-up -> lift-off) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  ok   jodel student      roll   0.5 deg (tail-up -> lift-off) | air 15 s   2.3 deg (KNOWN: the persona air weave)
+  FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.55 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+  ok   c172 expert        roll   3.5 deg (whole roll) | air 15 s   1.2 deg
+  ok   c172 club          roll   3.6 deg (whole roll) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  ok   c172 student       roll   3.6 deg (whole roll) | air 15 s   3.0 deg (KNOWN: the persona air weave)
+  FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+  ok   rufus expert       roll   0.6 deg (tail-up -> lift-off) | air 15 s   4.0 deg
+  ok   rufus club         roll   0.6 deg (tail-up -> lift-off) | air 15 s   4.8 deg (KNOWN: the persona air weave)
+  ok   rufus student      roll   0.6 deg (tail-up -> lift-off) | air 15 s   6.3 deg (KNOWN: the persona air weave)
+  FAIL rufus level        HOME,w3: NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0 m (<= 10)
+  ok   mosquito expert    roll   1.0 deg (tail-up -> lift-off) | air 15 s   1.7 deg
+  ok   mosquito club      roll   1.0 deg (tail-up -> lift-off) | air 15 s   1.9 deg (KNOWN: the persona air weave)
+  ok   mosquito student   roll   1.2 deg (tail-up -> lift-off) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  FAIL mosquito level     HOME,w3: completed, h rms 25.34 m (peak 111.51), hands da/dr/de 73.03/17.62/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.62 s (worst 12.38 m; closing judged), past the plan 2.73 m (<= 10), 12.68 s never captured (judged)
+  INFO jodel HOME,w2      (w2 into the tailwind): completed, h rms 5.43 m, hands da/dr/de 4.74/5.92/2.96 /min, go-arounds 0, touch 1.09 Vs (never judged)
+  failures:
+    cub level: hands 20.54/min
+    jodel level: h rms 50.9
+    c172 level: hands 42.83/min
+    rufus level: not completed
+    mosquito level: h rms 25.34
+    mosquito level: hands 73.03/min
+GATE APSMOOTH: FAIL
+(exit code 1)
+
+──────── summary ────────
+TAKEOFF   FAIL   379.6 s
+TAXICLEAR FAIL   564.9 s  [4 shards]
+TOW       FAIL   474.5 s  [3 shards]
+APSMOOTH  FAIL  1724.2 s
+total           3143.2 s
+wall            2763.6 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.
+rc=1
