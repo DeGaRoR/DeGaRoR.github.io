@@ -17,7 +17,12 @@
   'use strict';
   const W = (typeof window !== 'undefined') ? window : null;
   if (!W) return;
-  const CACHE = 'flydiy-media-v1';
+  // LAB-MENU (the user 22 Dec: "the lab can be installed as a separate PWA, without carrying the full game"): THE LAB'S OWN
+  // ADDRESS (lab/index.html, FLYDIY_LAB_SITE) registers its own worker (lab/sw.js, scope lab/) over its own cache - the same
+  // rule (media only, content-hashed), so it holds exactly what the Lab fetched and never the island; 'flydiy-' leads its
+  // name so "Clean download & reload" (update_now.js: every flydiy* cache) clears it too
+  const LAB = !!W.FLYDIY_LAB_SITE;
+  const CACHE = LAB ? 'flydiy-lab-media-v1' : 'flydiy-media-v1';
   const S = { build: W.FLYDIY_BUILD || null, server: null, serverAt: null, cached: null, cachedMB: null, sw: 'none', error: null };
   const hasSW = () => !!(W.navigator && W.navigator.serviceWorker && /^https?:/.test(W.location.protocol));
   const isDev = () => /dev\.html/.test(W.location.pathname);
@@ -25,7 +30,7 @@
   function register() {
     if (!hasSW() || isDev()) { S.sw = isDev() ? 'off (dev.html)' : 'unavailable'; return; }
     const go = () => {
-      W.navigator.serviceWorker.register('sw.js').then(r => {
+      (LAB ? W.navigator.serviceWorker.register('lab/sw.js', { scope: 'lab/' }) : W.navigator.serviceWorker.register('sw.js')).then(r => {   // (lab/: relative to the page's <base>, ../)
         S.sw = r.active ? 'active' : 'installing';
         r.addEventListener('updatefound', () => { const had = !!r.active; const w = r.installing; S.sw = had ? 'updating' : 'installing';
           if (w) w.addEventListener('statechange', () => { if (w.state === 'activated') S.sw = 'active'; }); });
@@ -57,7 +62,7 @@
   function refresh() {
     const steps = [];
     if (W.caches) steps.push(W.caches.delete(CACHE).catch(() => {}));
-    if (hasSW()) steps.push(W.navigator.serviceWorker.getRegistration().then(r => r ? r.update().catch(() => {}) : null).catch(() => {}));
+    if (hasSW()) steps.push(W.navigator.serviceWorker.getRegistration(W.location.href).then(   /* (LAB-MENU: the page's own worker; the Lab's <base> is ../) */r => r ? r.update().catch(() => {}) : null).catch(() => {}));
     return Promise.all(steps).then(() => { W.location.reload(); });
   }
   // G1535: the page's own build DATE (FLYDIY_BUILD_DATE, the BOOT slot) - the date version.json carries is the

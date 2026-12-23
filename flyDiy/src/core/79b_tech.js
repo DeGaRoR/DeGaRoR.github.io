@@ -71,6 +71,13 @@ const TECH_TABLE = {
   'eng:emrax268_carbon': 3, 'eng:emrax228_3blade': 3, 'eng:e811_velis': 3, 'eng:sp260d_class': 3, 'eng:eppg_direct_130': 3, 'eng:jobyjm1_direct': 3,
   'eng:fes_folding_100': 3, 'eng:outrunner2212_9x47': 3, 'eng:outrunner3548_12x6': 3, 'eng:outrunner6374_18x10': 3,
   'eng:pt6a114a_hartzell3': 3, 'eng:pt6a34_hartzell4': 3, 'eng:pt6a42_hartzell4': 3, 'eng:pt6a60a_hartzell4': 3, 'eng:pt6a27_hartzell3': 3,
+  // ENGINE ROWS (WS-426, 22 Dec 2026): the classic flats and radials as their siblings (the A-65 / O-320 era 1, the
+  // injected and aerobatic Lycomings and the big radial 2), the Rotax 912 ULS as the 912 UL, the small PT6As 3
+  'eng:rotax912uls_3blade': 1, 'eng:c85_wood': 1, 'eng:c90_wood': 1, 'eng:o235_mccauley': 1, 'eng:o360_sensenich': 1,
+  'eng:scarab_wood': 1, 'eng:superscarab165_wood': 1, 'eng:cc363i_catto': 2, 'eng:aeio360_mt3': 2, 'eng:io390_hartzell': 2,
+  'eng:io540ab_hartzell3': 2, 'eng:io540d_hartzell3': 2, 'eng:io540k_hartzell3': 2, 'eng:aeio540_mt3': 2, 'eng:aeio580_mt4': 2,
+  'eng:io360c_mccauley': 2, 'eng:ai14ra_us122': 2, 'eng:asz62ir_aw4': 2,
+  'eng:pt6a20_hartzell3': 3, 'eng:pt6a135a_hartzell3': 3, 'eng:pt6a140_hartzell3': 3, 'eng:pt6a25c_hartzell3': 3,
   'cfg:twin': 2,
   'prop:wood': 1, 'prop:maple': 1, 'prop:walnut': 1, 'prop:alu': 1, 'prop:carbon': 1,
   'pitch:climb': 1, 'pitch:standard': 1, 'pitch:cruise': 1,
