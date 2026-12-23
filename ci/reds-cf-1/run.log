@@ -1,0 +1,23 @@
+worktree HEAD at start c402abd8d056d84230027d4ce93918977e3fe72b (want c402abd8d056d84230027d4ce93918977e3fe72b)
+##### proof.sh exit 0
+##### run.txt:
+HEAD f9bb4cb185f53f97873b351a8aa7976ccdbd0bd5
+build exit 0
+cowl node exit 0
+cowl page exit 0
+metal row swapped, page mass 1069.4800921083477
+JOINPARITY exit 1
+PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel)
+PASS metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1069.480 kg, worst 5.55e-16  [chain computed]
+PASS Cessna floats    the float station (the page's CG handshake, declared): x 1.22720 / page 1.22720, y -1.09042 / page -1.09042 (within 5 mm)
+PASS Cessna floats    node = page: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 1.88e-16  [chain computed]
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+PASS metal Cessna: two fresh computations and the cache agree to the byte
+PASS metal Cessna     save -> open: n 117/117 nb 495/495 mass 1069.480/1069.480 kg, worst 0.00e+0, engines[0].x -0.6035 carried
+PASS Cessna floats    save -> open: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 0.00e+0, engines[0].x -1.1619 carried
+GATE JOINPARITY: 2 FAIL
+POD exit 0
+GATE POD: PASS
+FIN cb7d86fa4^ 2dbb08aec Sv 1.507622129968726 vChord 0.8726764510948722
+FIN cb7d86fa4 cb7d86fa4 Sv 1.4869752760388797 vChord 0.8607251651223412
+END 0
