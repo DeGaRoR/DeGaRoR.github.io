@@ -1,0 +1,21 @@
+tools/flight_core.js (5260.9 KB), index.html (21373.5 KB), dev.html (154.1 KB), career_core.67203272.js (687.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 01e57dada058 (496 named inputs), 2750 ms
+=== ROADLOD ===
+PASS 8i. render_premises passes the road mesh to roadLod; underMerged records the copy's source triangles and links it
+PASS 8i2. the off switch: ?roadcull=0 -> false, sessionStorage flydiy.roadcull=0 -> false, neither -> true
+GATE ROADLOD: PASS
+=== COMMITHYGIENE ===
+note: 126 commit(s) since origin/master (merge-base 8dec759d6)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== PAVEMENT ===
+PASS strip near: 209 k triangles drawn as 10.3 to 208.9 k over 10 eyes, the ground covered once, no seam (12 random grids too), what is left out 0.21 px at most
+PASS strip reach: 121036 triangles left out over 14 grids, none that reaches inside 8 m, none new; a paved, a banded, a snow strip whole; 7.98 m for Plateau
+GATE PAVEMENT: PASS
+
+──────── summary ────────
+ROADLOD   PASS     0.9 s
+COMMITHYGIENE PASS     2.2 s
+PAVEMENT  PASS    22.8 s
+total             25.9 s
+
+BATTERY: PASS

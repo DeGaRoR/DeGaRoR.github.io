@@ -1,0 +1,20 @@
+pl-road-10 at 1089e245c2257b7e63033215b81ff72159c70d63 (rev-parse 1089e245c2257b7e63033215b81ff72159c70d63); local build 01e57dada058, not committed; alone on the box; command run exactly as given
+ROADLOD, PAVEMENT, COMMITHYGIENE are all gate ids in this tree: none dropped.
+ref sha: 1089e245c2257b7e63033215b81ff72159c70d63
+exit code: 0
+build id: 01e57dada058
+
+== GATE lines ==
+GATE ROADLOD: PASS
+GATE COMMITHYGIENE: PASS
+GATE PAVEMENT: PASS
+
+== FAIL rows (all gates) ==
+
+== gate time table ==
+──────── summary ────────
+ROADLOD   PASS     0.9 s
+COMMITHYGIENE PASS     2.2 s
+PAVEMENT  PASS    22.8 s
+total             25.9 s
+BATTERY: PASS
