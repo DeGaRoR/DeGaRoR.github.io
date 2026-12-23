@@ -17183,6 +17183,7 @@
     // they fly to the strip bolted to the wing.
     rigLift = 0; clearLoadViz();
     inGarage = false; rolledOut = true;
+    try { flLayout(); } catch (e) {}   // EDIT-FAST (a): the flight screen laid out on the way out (the loop skips it in the shed)
     if (typeof placeIndicators === 'function') placeIndicators();   // AIDS-GARAGE: the shed's marks stay in the shed
     playerFlightStart();               // PREM-S2: the airframe this flight flies, measured as it rolls out
     fsFlightStart();                   // G2400 (FREIGHT-STRAP): the accepted load aboard (the masses before the reset below)
@@ -24454,7 +24455,13 @@
     if (hudAcc >= 5.999) {
       hudAcc -= 6; if (hudAcc > 6) hudAcc = 0;
       hud();
-      flLayout();
+      // EDIT-FAST (a): THE FLIGHT SCREEN'S LAYOUT IS NOT MEASURED IN THE SHED. flLayout reads the boxes of the map, the top
+      // bar's children, the trace and the rail (getBoundingClientRect), and every read after the frame's DOM writes forces
+      // a layout of the whole page - the editor's columns included - in the middle of the frame: 2-17 ms every 0.1 s on the
+      // HP laptop in the DC-3's garage, 0.37 s of the 4.7 s after an edit (hp_d3_prof, 22 Dec). In the shed #ui is
+      // visibility:hidden (editor.css, body.mode-ws #ui), so nothing it places is seen; the roll-out lays it out once
+      // (below, where inGarage turns false) and the flight's own 0.1 s tick keeps it from there. GATE EDITFAST 1a-1b.
+      if (!inGarage) flLayout();
       if (panels.map) drawMap();
       if (panels.trace) drawTel();
     }
