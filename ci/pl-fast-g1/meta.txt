@@ -1,0 +1,6 @@
+ref: pl-fast-g1
+sha: da94a49ec88cdd7d2d3d5599c3c4f2cfeed86657
+cmd: cd flyDiy && node tools/build.js && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=EDITFAST,EDITFASTEQ,BUILD,COMMITHYGIENE,UISMOKE,BOOT,GARAGEFIRST,GARAGERES,GARAGEBUGS,EDBUGS,INSTANT,INSTANTREL,DERIVED
+ran: all but DERIVED at --jobs=1, then DERIVED alone at --jobs=2
+end: 2026-12-23T07:04:32Z
+node: v22.24.0
