@@ -1,0 +1,107 @@
+[run_gates] 0/23 jobs done · running WINGFLEX 30 s, DRAG 30 s
+=== DRAG ===
+| card | CdS ours / real | band | body | cool+heads | screen | junct | exh | gear | brace | swet m2 | f | FF |
+| cub      | 0.84 / 0.75 (12 %) | +-15 % | 0.277 | 0.011 | 0.023 | 0.017 | 0.006 | 0.202 | 0.023 | 14.9 | 5.4 | 1.40 |
+  ok     cub: CdS 0.843 m2 within 15 % of 0.75 (J-3: 65 hp x 0.75 at 120 km/h)
+  ok     cub: the gear only adds
+  ok     cub: the build-up sums to the axial row
+| jodel    | 0.55 / 0.6 (-8 %) | +-25 % | 0.146 | 0.010 | 0.023 | 0.027 | 0.006 | 0.147 | 0.023 | 13.8 | 4.2 | 1.82 |
+  ok     jodel: CdS 0.555 m2 within 25 % of 0.6 (D.112: 65 hp x 0.75 x eta 0.75 at 150 km/h)
+  ok     jodel: the gear only adds
+  ok     jodel: the build-up sums to the axial row
+| c172     | 0.51 / 0.47 (8 %) | +-25 % | 0.159 | 0.017 | 0.022 | 0.017 | 0.006 | 0.093 | 0.000 | 20.5 | 5.1 | 1.46 |
+  ok     c172: CdS 0.510 m2 within 25 % of 0.47 (172R: 160 hp x 0.75 at 218 km/h)
+  ok     c172: the gear only adds
+  ok     c172: the build-up sums to the axial row
+| rv       | 0.34 / 0.2 (68 %) | +-100 % | 0.092 | 0.000 | 0.010 | 0.027 | 0.006 | 0.063 | 0.000 | 13.8 | 6.2 | 1.27 |
+  ok     rv: CdS 0.336 m2 within 100 % of 0.2 (RV-7: 180 hp x 0.75 at 310 km/h; the wing row's residual is declared)
+  ok     rv: the gear only adds
+  ok     rv: the build-up sums to the axial row
+| beaver   | 0.77 / 0.8 (-3 %) | +-35 % | 0.211 | 0.017 | 0.023 | 0.017 | 0.012 | 0.247 | 0.000 | 26.1 | 4.9 | 1.53 |
+         beaver: reported, not held (DHC-2: 450 hp x 0.75 at 222 km/h)
+| caravan  | 0.67 / 0.57 (17 %) | +-35 % | 0.215 | 0.011 | 0.023 | 0.017 | 0.006 | 0.161 | 0.000 | 30.4 | 5.6 | 1.35 |
+         caravan: reported, not held (208: 675 shp x 0.75 at 324 km/h)
+  ok     the stock body in alloy is cleaner than in fabric (0.207 -> 0.083 m2)
+  ok     a round section is cleaner than a box (0.228 -> 0.185 m2)
+  ok     cylinders outside a narrow cowl cost what a cowled engine does not (0.000 -> 0.094 m2)
+  ok     a bubble is cleaner than a flat screen (0.023 -> 0.010 m2)
+         the stock aeroplane's axial row: 0.475 m2 (the fiche read 0.574 with the gear inside it)
+GATE DRAG: PASS
+[run_gates] 1/23 jobs done · running WINGFLEX 60 s, DESIGNCHECK 26 s
+[run_gates] 1/23 jobs done · running WINGFLEX 90 s, DESIGNCHECK 56 s
+[run_gates] 1/23 jobs done · running WINGFLEX 120 s, DESIGNCHECK 86 s
+[run_gates] 1/23 jobs done · running WINGFLEX 151 s, DESIGNCHECK 116 s
+[run_gates] 1/23 jobs done · running WINGFLEX 181 s, DESIGNCHECK 147 s
+[run_gates] 1/23 jobs done · running WINGFLEX 211 s, DESIGNCHECK 177 s
+[run_gates] 1/23 jobs done · running WINGFLEX 241 s, DESIGNCHECK 207 s
+[run_gates] 1/23 jobs done · running WINGFLEX 271 s, DESIGNCHECK 237 s
+[run_gates] 2/23 jobs done · running WINGFLEX 301 s, DERIVED/0 22 s
+[run_gates] 2/23 jobs done · running WINGFLEX 331 s, DERIVED/0 52 s
+[run_gates] 2/23 jobs done · running WINGFLEX 361 s, DERIVED/0 82 s
+[run_gates] 2/23 jobs done · running WINGFLEX 391 s, DERIVED/0 112 s
+[run_gates] 2/23 jobs done · running WINGFLEX 421 s, DERIVED/0 143 s
+[run_gates] 2/23 jobs done · running WINGFLEX 452 s, DERIVED/0 173 s
+[run_gates] 2/23 jobs done · running WINGFLEX 482 s, DERIVED/0 203 s
+[run_gates] 2/23 jobs done · running WINGFLEX 512 s, DERIVED/0 233 s
+[run_gates] 2/23 jobs done · running WINGFLEX 542 s, DERIVED/0 263 s
+[run_gates] 2/23 jobs done · running WINGFLEX 572 s, DERIVED/0 293 s
+[run_gates] 2/23 jobs done · running WINGFLEX 602 s, DERIVED/0 323 s
+[run_gates] 2/23 jobs done · running WINGFLEX 632 s, DERIVED/0 353 s
+[run_gates] 2/23 jobs done · running WINGFLEX 662 s, DERIVED/0 383 s
+[run_gates] 2/23 jobs done · running WINGFLEX 692 s, DERIVED/0 413 s
+[run_gates] 3/23 jobs done · running DERIVED/0 443 s, DERIVED/1 13 s
+[run_gates] 3/23 jobs done · running DERIVED/0 474 s, DERIVED/1 43 s
+[run_gates] 3/23 jobs done · running DERIVED/0 504 s, DERIVED/1 74 s
+[run_gates] 3/23 jobs done · running DERIVED/0 534 s, DERIVED/1 104 s
+[run_gates] 3/23 jobs done · running DERIVED/0 564 s, DERIVED/1 134 s
+[run_gates] 3/23 jobs done · running DERIVED/0 594 s, DERIVED/1 164 s
+[run_gates] 3/23 jobs done · running DERIVED/0 624 s, DERIVED/1 194 s
+[run_gates] 3/23 jobs done · running DERIVED/0 654 s, DERIVED/1 224 s
+[run_gates] 3/23 jobs done · running DERIVED/0 684 s, DERIVED/1 254 s
+[run_gates] 3/23 jobs done · running DERIVED/0 714 s, DERIVED/1 284 s
+[run_gates] 3/23 jobs done · running DERIVED/0 745 s, DERIVED/1 314 s
+[run_gates] 3/23 jobs done · running DERIVED/0 775 s, DERIVED/1 344 s
+[run_gates] 3/23 jobs done · running DERIVED/0 805 s, DERIVED/1 375 s
+[run_gates] 3/23 jobs done · running DERIVED/0 835 s, DERIVED/1 405 s
+[run_gates] 3/23 jobs done · running DERIVED/0 865 s, DERIVED/1 435 s
+[run_gates] 3/23 jobs done · running DERIVED/0 895 s, DERIVED/1 465 s
+[run_gates] 3/23 jobs done · running DERIVED/0 925 s, DERIVED/1 495 s
+[run_gates] 3/23 jobs done · running DERIVED/0 955 s, DERIVED/1 525 s
+[run_gates] 3/23 jobs done · running DERIVED/0 985 s, DERIVED/1 555 s
+[run_gates] 3/23 jobs done · running DERIVED/0 1015 s, DERIVED/1 585 s
+[run_gates] 3/23 jobs done · running DERIVED/0 1046 s, DERIVED/1 615 s
+[run_gates] 3/23 jobs done · running DERIVED/0 1076 s, DERIVED/1 646 s
+[run_gates] 3/23 jobs done · running DERIVED/0 1106 s, DERIVED/1 676 s
+[run_gates] 3/23 jobs done · running DERIVED/0 1136 s, DERIVED/1 706 s
+[run_gates] 3/23 jobs done · running DERIVED/0 1166 s, DERIVED/1 736 s
+[run_gates] 3/23 jobs done · running DERIVED/0 1196 s, DERIVED/1 766 s
+[run_gates] 3/23 jobs done · running DERIVED/0 1226 s, DERIVED/1 796 s
+[run_gates] 3/23 jobs done · running DERIVED/0 1256 s, DERIVED/1 826 s
+[run_gates] 3/23 jobs done · running DERIVED/0 1286 s, DERIVED/1 856 s
+[run_gates] 3/23 jobs done · running DERIVED/0 1316 s, DERIVED/1 886 s
+[run_gates] 3/23 jobs done · running DERIVED/0 1347 s, DERIVED/1 916 s
+[run_gates] 3/23 jobs done · running DERIVED/0 1377 s, DERIVED/1 947 s
+[run_gates] 3/23 jobs done · running DERIVED/0 1407 s, DERIVED/1 977 s
+[run_gates] 3/23 jobs done · running DERIVED/0 1437 s, DERIVED/1 1007 s
+[run_gates] 4/23 jobs done · running DERIVED/1 1037 s, DERIVED/2 27 s
+[run_gates] 4/23 jobs done · running DERIVED/1 1067 s, DERIVED/2 57 s
+[run_gates] 4/23 jobs done · running DERIVED/1 1097 s, DERIVED/2 87 s
+[run_gates] 4/23 jobs done · running DERIVED/1 1127 s, DERIVED/2 117 s
+[run_gates] 4/23 jobs done · running DERIVED/1 1157 s, DERIVED/2 147 s
+[run_gates] 4/23 jobs done · running DERIVED/1 1187 s, DERIVED/2 177 s
+[run_gates] 5/23 jobs done · running DERIVED/2 207 s, DERIVED/3 13 s
+[run_gates] 5/23 jobs done · running DERIVED/2 238 s, DERIVED/3 43 s
+[run_gates] 5/23 jobs done · running DERIVED/2 268 s, DERIVED/3 73 s
+[run_gates] 5/23 jobs done · running DERIVED/2 298 s, DERIVED/3 103 s
+[run_gates] 5/23 jobs done · running DERIVED/2 328 s, DERIVED/3 133 s
+[run_gates] 5/23 jobs done · running DERIVED/2 358 s, DERIVED/3 163 s
+[run_gates] 5/23 jobs done · running DERIVED/2 388 s, DERIVED/3 194 s
+[run_gates] 5/23 jobs done · running DERIVED/2 418 s, DERIVED/3 224 s
+[run_gates] 5/23 jobs done · running DERIVED/2 448 s, DERIVED/3 254 s
+[run_gates] 5/23 jobs done · running DERIVED/2 478 s, DERIVED/3 284 s
+[run_gates] 5/23 jobs done · running DERIVED/2 508 s, DERIVED/3 314 s
+[run_gates] 5/23 jobs done · running DERIVED/2 539 s, DERIVED/3 344 s
+[run_gates] 5/23 jobs done · running DERIVED/2 569 s, DERIVED/3 374 s
+[run_gates] 5/23 jobs done · running DERIVED/2 599 s, DERIVED/3 404 s
+[run_gates] 5/23 jobs done · running DERIVED/2 629 s, DERIVED/3 434 s
+[run_gates] 5/23 jobs done · running DERIVED/2 659 s, DERIVED/3 464 s

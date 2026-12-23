@@ -1,0 +1,37 @@
+polar ls4 rc=0
+PLANE ls4 mass 542.5 kg, S 10.62 m^2, span 15.00 m, AR 21.2, Vs 22.67 m/s, stall AoA 15.1 deg
+AXIAL ROWS (CdA m^2): swet 9.4851, L 6.0668, frontal 0.5674, vol 1.2372, f 7.1380, FF 1.1828, boxK 1.0582, cdWet 0.0045, body 0.0534, screen 0.0100, junct 0.0126, gear 0.0167, stol 0.0046, axial 0.0928
+SHAKEDOWN {"Vs":22.52,"LD":26.37,"LDbest":27.26,"VbestLD":31.41}
+   V    CL     L/D   sink   CdA total  axial  surfaces  (elliptic induced e0.9)  surf-minus-induced (the profile)
+ 18.0  (past 0.85 of the stall AoA)
+ 20.0  (past 0.85 of the stall AoA)
+ 22.0  (past 0.85 of the stall AoA)
+ 24.0  1.420   22.9   1.05    0.6578  0.0928   0.5650        0.3578          0.2073  (CD0-ish 0.0195)
+ 26.0  1.210   25.3   1.03    0.5079  0.0928   0.4151        0.2597          0.1554  (CD0-ish 0.0146)
+ 28.0  1.043   26.6   1.05    0.4169  0.0928   0.3241        0.1931          0.1310  (CD0-ish 0.0123)
+ 30.0  0.909   27.2   1.10    0.3551  0.0928   0.2623        0.1465          0.1158  (CD0-ish 0.0109)
+ 33.0  0.751   27.0   1.22    0.2950  0.0928   0.2023        0.1001          0.1022  (CD0-ish 0.0096)
+ 36.0  0.631   26.0   1.39    0.2581  0.0928   0.1654        0.0707          0.0947  (CD0-ish 0.0089)
+ 40.0  0.511   23.7   1.68    0.2287  0.0928   0.1359        0.0464          0.0896  (CD0-ish 0.0084)
+polar archae rc=0
+PLANE archae mass 165.9 kg, S 12.81 m^2, span 13.00 m, AR 13.2, Vs 11.57 m/s, stall AoA 15.7 deg
+AXIAL ROWS (CdA m^2): swet 8.2563, L 5.5469, frontal 0.6121, vol 1.1362, f 6.2831, FF 1.2576, boxK 1.0582, cdWet 0.0140, body 0.1538, screen 0.0250, junct 0.0210, gear 0.0182, stol 0.0077, axial 0.2436
+SHAKEDOWN {"Vs":11.44,"LD":15.95,"LDbest":17.28,"VbestLD":15.12,"VsFlap":10.63,"VsRatio":0.92}
+   V    CL     L/D   sink   CdA total  axial  surfaces  (elliptic induced e0.9)  surf-minus-induced (the profile)
+ 18.0  0.640   16.1   1.12    0.5094  0.2436   0.2658        0.1408          0.1250  (CD0-ish 0.0098)
+ 20.0  0.518   13.3   1.51    0.5014  0.2436   0.2578        0.0924          0.1654  (CD0-ish 0.0129)
+ 22.0  0.428   11.0   2.01    0.5014  0.2436   0.2578        0.0631          0.1947  (CD0-ish 0.0152)
+ 24.0  0.360    9.2   2.61    0.5014  0.2436   0.2578        0.0446          0.2132  (CD0-ish 0.0166)
+ 26.0  0.307    7.8   3.32    0.5014  0.2436   0.2578        0.0323          0.2254  (CD0-ish 0.0176)
+ 28.0  0.265    6.8   4.14    0.5014  0.2436   0.2578        0.0240          0.2337  (CD0-ish 0.0182)
+ 30.0  0.230    5.9   5.09    0.5014  0.2436   0.2578        0.0182          0.2395  (CD0-ish 0.0187)
+ 33.0  0.190    4.9   6.78    0.5014  0.2436   0.2578        0.0125          0.2453  (CD0-ish 0.0191)
+ 36.0  0.160    4.1   8.80    0.5014  0.2436   0.2578        0.0088          0.2490  (CD0-ish 0.0194)
+ 40.0  0.130    3.3  12.07    0.5014  0.2436   0.2578        0.0058          0.2520  (CD0-ish 0.0197)
+ls4 winch rc=0
+CERT attached, limit 5.30 g, ult 7.95 g, 35120 ms
+  30.6 RELEASED 369 m (the top of the launch (the back-release: the line 70° up)), line max 6.12 kN
+AOA PEAK on the line: 74% of the stall AoA at t 10.2 s, agl 28 m, V 33.5 m/s (1.49 Vs), pitch 30 deg, line 3.91 kN
+END ls4 winch: phase STOPPED, outcome in-the-water; at w18 (7120 m from its centre), surface 4, wet ?; breaks 0, yields 0, crashed false, gPeak 4.9; glider Glider Field direct; landing -; phases CLIMB>GLIDE>FLARE>STOPPED
+gates card rc=124
+GATE DRAG: PASS
