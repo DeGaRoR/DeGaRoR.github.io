@@ -1,10 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T20:12:23Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.29 2.74 2.50
+- State: ALIVE. Updated: 2026-12-23T20:30:27Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.00 2.07 2.20
 
 ## Running now (here)
-- On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-tfdiag (Deform, 20:03Z, + A0's Spitfire addendum; 07415da7e; out claude/ci-results-deform-tfdiag), then deform-stabtie.
+- On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-tfminl (Deform, 20:31Z: LS4 E/F + Beaver E on 6c2cdc8f1a; out claude/ci-results-deform-tfminl), then deform-stabtie.
 - On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (14:42Z): pl-ft2-1 (4f3fef74d) and pl-ft2-2 (53403ca50, the base) (* Perf Lead, release tree, 14:49Z; FIRST, after its current gate run), then ws554e-g2 (7578d383c vs master 89699ed6c; PRECISE, GARAGEBUGS and GARAGEBUGS-PAGE are SKIPPED-BROWSER), then pl-prelink-7 (1a2af77a5), pl-prelink-5 (55b941c15, the base), pl-prelink-4 (e986283ee). PROGRAMS is SKIPPED-BROWSER.
 - Three helpers (FNgppx, GLRg22, JLK2c) were briefed for one job only and handed back ws554e-g2, pl-prelink-4/5/7 and reds-pmbis-1 untouched; I saw it at 14:41Z. Nothing was run for them before then. The jobs are re-routed: see the lines above and below.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
@@ -84,6 +84,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- deform-tfdiag (helper) -> claude/ci-results-deform-tfdiag: DONE deform-tfdiag: LS4 unconverged 0 -> 3 (elevUpD, elevUpDuL, elevUpDuR); pc6 / beaver / spitfire 0 -> 0. The rule adds 20 members on each plane and makes no new small angle at any tail root. Spitfire: the 5.72 g break-off is a knife-edge in the post-break cascade, not a load path. B lets go at 5.
 - v2-noisetex-1 (* World - rocks & ground) -> claude/ci-results-v2-noisetex-1: DONE 20:13Z, no red on either side. Branch f9aa08876 and master 099066c8f: 6 PASS each; PROGRAMS SKIPPED-BROWSER.
 - deform-tailframe (helper) -> claude/ci-results-deform-tailframe: DONE deform-tailframe: LS4 first break A 6.78 B 7.02 C 7.02 D 7.02 (ult 7.95); atCap A 8 B 0 C 0 D 0; kg A/B/C/D per plane: ls4 +25.1/+19.5/+25.7/+19.5; beaver +14.7/+10.8/+17.1/+10.8; dc3 +47.7/+48.9/+54.8/+50.0; cessna172r +6.9/+6.4/+6.9/+6.4; pc6 +17.7/+17.7/+18.3/+17.7; spitfire +32.6/+31.9/+32.6/+31.9; cub +0.8/+0.8/+0.8/+0.8
 - reds-pmbis-1 (* A0 REDS) -> claude/ci-results-reds-pmbis-1: DONE 18:58Z, END 2. The cause was step.sh's 1500 s cut on the GOOD end's probe (exit 124). On the retry, with a 3000 s cut, the GOOD end 3e2602e8f probes GOOD: PILOTMATRIX PASS, exit 0, 1467 s. The BAD end 30bc6dbc9 is bad (6 REGRESSED cub:HOME). So reds-pmbis-2 runs, per A0 REDS.
