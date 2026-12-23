@@ -323088,3 +323088,16 @@ GATE ENGCONFIG 5 was red: the four-engine plane swung +-40 deg at the bank limit
 
 
 - DERIVED list:106 (22 Dec, * Planes · fleet fixes, for * Planes; WS-374, the fix of 8 Dec that never landed, hotfix 122 reverted 9 Dec): GATE DERIVED shard 17 was red on master 8dec759d6 on the Spitfire (WIP) alone - s1X -> 0 left three meshes (the wing's well edWellWing, the doors' dark backs) on AEROSKIN_SURF 0 in one mode and 1 in the other. _cage_ui.js matOf made a material from matSurf and keyed it without the surface branch, so the first asker won by build order. Re-landed as fresh commits (cherry-picks of e488ae7bd + f9ecda582 from claude/planes-wellmat): the branch joins the key (:F0/:F1), the wells' own meshes and the doors' backs ask for branch 0 by name; test_skinmat's mesh-role row reads the new call. No card touched.
+
+## TANK-TAIL 1: the garage's readouts back on their worker (23 Dec 2026, PERF-LEAD / FORK-TANK; the user: "The slow fuel tank recalculation is also a priority")
+
+- THE CAUSE: _cage_energy.js serialises readoutCompute into its readouts worker. Since CORE-MATH-GREEN (1b31a88b3, 8 Nov) that function calls MathL, the file's own Math binding, which the worker never had.
+  - Every readouts job threw "MathL is not defined" (a console warn only).
+  - The page then declared the worker dead (readWorkerDead).
+  - From the first readout on, the page computed every readout itself (buildGen + the full shakedown + the fill's) on the main thread, and every balance job too (buildGen + the slim shakedown, inside the tank's commit).
+- It bites only where the readouts are requested: the panel open and its readout block on screen (readoutsVisible). On the HP's phone run of 23 Dec they were not, and the worker lived.
+- THE FIX: the worker's source declares `const MathL = Math;`. The same function and the same Math object, so the same numbers, off the page as designed.
+- GATE TANKTAIL (new, core):
+  - 1a-1f: the worker's own blob source runs in a vm with the real balance.js and flight_core.js. A readouts job answers with no error, its shakedown / fill litres / fill shakedown are the core's own byte for byte, and handed to the page's onmessage it leaves the worker alive. Red on the old source.
+  - 2a-2b: the worker's balance answer equals the page's own run of it.
+  - 3: no function serialised into any worker (12 found in src/ and tools/_cage_*.js) reads a global renamed in its file. Red on readoutCompute without the fix; the other workers are clean.
