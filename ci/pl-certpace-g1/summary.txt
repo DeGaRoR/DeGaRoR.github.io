@@ -1,0 +1,6 @@
+CERTPACE NO VERDICT (no GATE line in log: still running)
+DMGCERT NO VERDICT (no GATE line in log: still running)
+DMGCERTCOST NO VERDICT (no GATE line in log: still running)
+FLIGHTREC NO VERDICT (no GATE line in log: still running)
+UISMOKE NO VERDICT (no GATE line in log: still running)
+COMMITHYGIENE; NO VERDICT (no GATE line in log: still running)

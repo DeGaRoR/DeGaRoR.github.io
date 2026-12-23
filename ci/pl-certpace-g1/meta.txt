@@ -1,0 +1,9 @@
+origin/master a6ee96595 (fetched at job start)
+job: pl-certpace-g1
+ref: 3ed39617089e464eb649847d7c7920749e535340
+sha: 3ed39617089e464eb649847d7c7920749e535340
+start: 2026-12-23T20:19:57Z
+nproc: 4
+node: v22.23.5
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=CERTPACE,DMGCERT,DMGCERTCOST,FLIGHTREC,UISMOKE,COMMITHYGIENE; bash /tmp/claude-0/s/289104190658/scratchpad/pltag.sh pl-certpace-g1
+out: claude/ci-results-pl-certpace-g1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
