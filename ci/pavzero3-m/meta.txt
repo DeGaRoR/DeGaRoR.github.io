@@ -1,0 +1,6 @@
+SHA 790154f72e85d7fe1420a704dd7f0cf6c40cad35 (master), HEAD checked; node tools/build.js (build 89a047bd6765, exit 0; not committed)
+cmd (in flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=MICRO,PAVEMENT,PROGRAMS,WORLDRENDER,ROADLOD,COMMITHYGIENE,BUILT   (the job's command with the build done first, as asked, and --no-build)
+HEAD 790154f72e85d7fe1420a704dd7f0cf6c40cad35
+start 2026-12-23T19:04:41Z
+exit 0 end 2026-12-23T19:10:51Z
+nproc 4, node v22.24.0; beside the other side (pavzero3-c / -m), --jobs=2 each
