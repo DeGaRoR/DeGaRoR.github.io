@@ -1,0 +1,44 @@
++ node tools/remote_chrome_unit.js
+VERDICT the remote import
+  ok   the mark gone (the log replaced) = the load ran, whatever the rows
+  ok   the mark still there = the load never ran (a fail)
+  ok   rows: "0 of the 1 rows moved" (a rewritten row) is not a failed import
+  ok   rows: "17 of the 19 moved" (2 rewritten rows) is not a failed import
+  ok   rows: a page that kept its card (0 of the 19 moved) fails
+  ok   rows: a row that changed to its clamped value counts as moved
+  ok   no before (the box's own door): no verdict, the share check stands
+TABS the rig's own, by id
+  ok   sweepOwn refuses without the machine's lock (the 23 Dec guard)
+  ok   openTarget records its tab by id and pid
+  ok   its socket names the remote host
+  ok   closeTarget closes it and drops the record
+  ok   sweepOwn closes a dead run's recorded tab (by id)
+  ok   the user's tab and another session's are never touched
+  ok   the record is empty after (a gone tab's line dropped too)
+  ok   sweepOwn never closes the running process's own tab
+  ok   the last tab is never closed to none (a blank left in its place: closed (an about:blank tab left in its place: the last tab))
+  ok   with its socket, the last tab is left on about:blank (left on about:blank (the last tab))
+LOCK the heartbeat
+  ok   lock() takes the file and starts its heartbeat
+  ok   a lock held past 30 min by a live run is kept fresh by its heartbeat (age 51 ms)
+remote: waiting for the lock /tmp/rc_unit_R5B7Ko/remote_gpu_127.0.0.1.lock (owner=unitA pid=1594 start=2026-12-23T10:04:58.828Z )
+  ok   a second rig does NOT take a live run's lock past 30 min (remote: the lock /tmp/rc_unit_R5B7Ko/remote_gpu_12)
+  ok   the beat leaves a file it no longer owns alone
+  ok   unlock stops the beat and never removes a file that is not its own
+remote: the lock /tmp/rc_unit_R5B7Ko/remote_gpu_127.0.0.1.lock is older than 30 min: taken over (owner=someone-else )
+  ok   a dead run's lock (30 min without a beat) IS taken over
+  ok   unlock removes its own file
+REMOTE_CHROME_UNIT: ok
+(exit 0)
++ node tools/run_gates.js --no-build --only=COMMITHYGIENE --jobs=1
+=== COMMITHYGIENE ===
+note: 119 commit(s) since origin/master (merge-base 8dec759d6)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     6.4 s
+total              6.4 s
+
+BATTERY: PASS
+(exit 0)

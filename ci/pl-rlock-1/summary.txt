@@ -1,0 +1,4 @@
+DONE pl-rlock-1: REMOTE_CHROME_UNIT: ok (24 ok rows, exit 0); COMMITHYGIENE PASS.
+REMOTE_CHROME_UNIT   ok   last line: "REMOTE_CHROME_UNIT: ok" (no real browser: the unit's own fake Chrome /json endpoints on 127.0.0.1)
+COMMITHYGIENE        PASS (note: 119 commit(s) since origin/master, merge-base 8dec759d6)
+totals: 2 run, 2 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED

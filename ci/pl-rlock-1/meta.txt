@@ -1,0 +1,6 @@
+ref c31602d933aa9de9f6a5b84f2f01f6f8db89a03d (no build: the command has none)
+start 2026-12-23T10:04:58Z end 2026-12-23T10:05:06Z
+nproc 4, node v22.24.0
+commands (from flyDiy/):
+  node tools/remote_chrome_unit.js
+  node tools/run_gates.js --no-build --only=COMMITHYGIENE --jobs=1
