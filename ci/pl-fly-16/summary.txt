@@ -1,3 +1,13 @@
-UISMOKE-PHONE PENDING (not run yet)
-UISMOKE-PHONEFLY PENDING (not run yet)
-COMMITHYGIENE PENDING (not run yet)
+DONE pl-fly-16 (Perf Lead / FORK-FLY, claude/perf-flyload-1): GATE FLYHAND: PASS (24 PASS / 0 FAIL rows, exit 0, 11:03:14 -> 11:0xZ); UISMOKE-PHONE PASS, UISMOKE-PHONEFLY PASS, COMMITHYGIENE PASS
+
+ref fbea258da549a804a15ecaacf53132d8a11657fa, built here (node tools/build.js, uncommitted, never pushed; build 35ed321e15de).
+
+== timeout 1800 node --max-old-space-size=8192 tools/_flyhand_check.js (full stdout in run.log):
+  GATE FLYHAND: PASS
+  rows: 24 PASS, 0 FAIL; no HUNG line
+
+== run_gates --no-build --jobs=2 --verbose --only=UISMOKE-PHONE,UISMOKE-PHONEFLY,COMMITHYGIENE:
+  GATE UISMOKE-PHONE: PASS
+  GATE UISMOKE-PHONEFLY: PASS
+  GATE COMMITHYGIENE: PASS
+  FAIL rows: none

@@ -11,3 +11,4 @@ cmd: cd flyDiy && echo "##### _flyhand_check.js ($(date -u +%T), timeout 30 min)
 exit: 0
 end: 2026-12-23T11:07:29Z
 out: claude/ci-results-pl-fly-16 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+summary: written by hand (run2 had marked gates PENDING)
