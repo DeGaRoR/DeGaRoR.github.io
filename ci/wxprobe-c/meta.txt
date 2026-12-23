@@ -1,0 +1,3 @@
+job: wxprobe-c (* World · airfields, WS-549)
+ref: HEAD checked 4bdb1e12d9e8d71240f0cdc6d1f12274645b7c0c
+utc start 2026-12-23T23:13:43Z (the three in sequence); nproc 4; node v22.24.0; runner WORKER-7 (cloud)
