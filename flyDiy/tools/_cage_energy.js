@@ -2466,26 +2466,46 @@ let NOSE_KEY_LAST = null, NOSE_JOB = null;
 window.TANK_NOSE_PENDING = () => !!NOSE_JOB;
 // WS-260b: ...and the write-back a layout asked for and has not made yet (commitLater's 120 ms, a release's commitSoon)
 window.TANK_COMMIT_PENDING = () => !!(laterT || soonT || soonI);
-const noseSliced = () => !window.TANK_AUTO_SYNC && typeof navigator !== 'undefined' && !!navigator.userAgent && navigator.userAgent !== 'node';
+// FLY-TANK: how the shapings ran on this page - at once (in the layout) or sliced, and the last sliced one's frames (GATE FLYTANK)
+const NOSE_STAT = window.TANK_NOSE_STAT = { sync: 0, sliced: 0, syncNow: 0, frames: null, ms: null };
+// FLY-TANK (a): UNDER A LOADING SCREEN THAT NOTHING CAN TOUCH, THE SHAPING RUNS TO THE END AT ONCE. The slicing is for the
+// interactive garage (a frozen phone garage); the page's own `window.TANK_SYNC_NOW()` says when nothing is interactive (app.js:
+// the field page, PHONE_FLY, while its loading screen is up). Sliced there, the tank was neither drawn nor written for the many
+// frames the shaping took on a slow machine, and the field page's snapshot - taken meanwhile - flew the whole flight without the
+// tank's meshes (the HP, 23 Dec: edVessel_0_* and edFuel_0 absent from the capture). `window.TANK_AUTO_SLICED`: a rig's knob, the
+// slicing forced where the user agent is 'node' (GATE FLYTANK's pages), never set by the game.
+const noseSyncNow = () => { try { return typeof window.TANK_SYNC_NOW === 'function' && !!window.TANK_SYNC_NOW(); } catch (e) { return false; } };
+const noseSliced = () => !window.TANK_AUTO_SYNC && !noseSyncNow() &&
+  (!!window.TANK_AUTO_SLICED || (typeof navigator !== 'undefined' && !!navigator.userAgent && navigator.userAgent !== 'node'));
 const noseSchedule = fn => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(fn) : setTimeout(fn, 16));
 function noseAuto(ctx, inv, bay, v, zFw, cache) {
   const g = noseAutoGen(ctx, inv, bay, v, zFw, cache);
   let r = g.next();
   if (r.done) return r.value;                               // cached, or nothing to shape
-  if (!noseSliced()) { while (!r.done) r = g.next(); return r.value; }
+  if (!noseSliced()) {
+    while (!r.done) r = g.next();
+    NOSE_STAT.sync++; if (noseSyncNow()) NOSE_STAT.syncNow++;
+    if (NOSE_JOB && NOSE_JOB.key === NOSE_KEY_LAST) NOSE_JOB = null;   // (FLY-TANK: a sliced job for this same shape is answered now)
+    return r.value;
+  }
   const key = NOSE_KEY_LAST;
   if (NOSE_JOB && NOSE_JOB.key === key) return { pending: true };   // (already on its way: this start is dropped)
   const job = NOSE_JOB = { key, g, r, t0: msNow() };
+  NOSE_STAT.sliced++;
   const tick = () => {
     if (NOSE_JOB !== job) return;                            // a newer body's shaping took over
     const t0 = msNow();
     let st = job.r;
-    try { while (!st.done && msNow() - t0 < 4) st = job.g.next(); }
+    // (a rig's TANK_AUTO_SLICED = n > 1: n pieces a frame, whatever the clock - GATE FLYTANK's pages; the game: 4 ms a frame)
+    const lim = +window.TANK_AUTO_SLICED > 1 ? +window.TANK_AUTO_SLICED : 0;
+    job.frames = (job.frames || 0) + 1;
+    try { let n = 0; while (!st.done && (lim ? n++ < lim : msNow() - t0 < 4)) st = job.g.next(); }
     catch (e) { NOSE_JOB = null; console.error('energy: the nose shaping', e); return; }   // (a throw must not leave this job holding its key: every later start would read pending)
     job.r = st;
     if (!st.done) { noseSchedule(tick); return; }
     NOSE_JOB = null;
     LAST.noseMs = msNow() - job.t0;
+    NOSE_STAT.frames = job.frames; NOSE_STAT.ms = LAST.noseMs;
     try { relayout(); } catch (e) { console.error('energy: the nose shaping', e); }
   };
   noseSchedule(tick);
