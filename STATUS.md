@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-23 08:51Z
+# WORKER-2 status, 2026-12-23 08:52Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **reds-r47-b/b1**, started 08:41Z
+- **ws565-2**, started 08:52Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -776,6 +777,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-r47-b (* A0 REDS, A0's order: 16 of the 47 red names on master 30bc6dbc9 by its r47.sh from ccc0aac58, read first) RUNNING here since 08:41, in 5 shares, each its own background task under the 2 h cap (not detached): b1 APSMOOTH (alone: it was cut at 1800 s twice before), b2 ARCHETYPES FLIGHTQ SLOPE BETA, b3 TOUR ALTIPORT DESTTO, b4 UNIFY ROUTE LINEUP MISSIONFEAS, b5 PILOTMATRIX RADIALDIV TAKEOFF TOW. Pushed after each share; run.txt gets 'END 0' after the 5th. Expect 5-8 h. Out claude/ci-results-reds-r47-b
 - a0-reds2-2: A0 Assist told HELPER-A directly that its other two lines (TAKEOFF..ROUTE, PILOTMATRIX..TOW) go to WORKER-7 (its earlier message said WORKER-6c); HELPER-A's share is unchanged
 - ws553-a5 (A0 Assist on A0's order for * Garage · phone UI: claude/ws553-dash-a-r1 236ed5573 built, panelrules + roster v2 (--apply edits cards) then 25 gates, and master 30bc6dbc9 the same list; PANELRULES doesn't exist on master) sent to HELPER-D after boat121-2 step 2; job file and its two tools read. Out claude/ci-results-ws553-a5
+- ws565-2 (* Pilot WS-565, the Caravan's cross-track on the final: good 2e440349f and bad 367df2e20 built, probe only, tail from 428b0a9b6 (2 lines more than fcef3b8fa, checked)) RUNNING here in the side worktree since 08:52, a background task under the cap; out claude/ci-results-ws565-2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
