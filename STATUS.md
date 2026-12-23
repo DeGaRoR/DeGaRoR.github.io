@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: busy (2 jobs)
-- updated: 2026-12-23T00:58:26Z (UTC)
+- state: busy
+- updated: 2026-12-23T01:07:10Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ws546-1 (from * Pilot; 115f506e9 build + 4 runs) AND reds-pod3b-1 (from * A0 REDS; 3f41ebb31 script on REF 7187fb26c)
-- last progress: 00:58Z both running
+- running job: ws546-1 (from * Pilot; 115f506e9 build + 4 runs)
+- last progress: 01:07Z reds-pod3b-1 FINISHED; ws546-1 run 1/4 (rufus 6 deg) at ~12 min
 - queue: empty
 
 ## Finished jobs
@@ -41,6 +41,7 @@
 - reds-dsim1-m (from * A0 REDS; master 8dec759d6 built f78a66a730ee): direct DESIGNSIM run FAIL (exit 1); gates 2 PASS 2 FAIL: DESIGNSIM FAIL (cub: predicted spiral root 0.0457 /s, flown 0.0953 /s; mosquito_3: predicted -0.0466 /s, flown 0.0177 /s), DESIGNCHECK FAIL (the same post row as dsim1-1), COMMITHYGIENE PASS, BUILT PASS. out: claude/ci-results-reds-dsim1-m @ 3ca86a8e49bd
 - acc3b-1 (from * Pilot, 3b release blocker; 3357b83d4 = 5a71de4a3 + c43ff8171, build b35399d85536, exit 0): GATE ACCEPT: PASS. Whole log in gates.log. out: claude/ci-results-acc3b-1 @ e5e8712a96f2
 - reds-ws189-4ab (from * A0 REDS; B = 7edf76140 built 802c6935bd9c, A = 579fb232f as committed; 11 gates each side): B 3 PASS 11 FAIL, A 3 PASS 11 FAIL. OBSTACLE: B PASS, A FAIL (the wall row cured on B). Only B-only red: DMGLOOK 'cub trunk-0 ... worst plan 4.36 ms' (A 0.86 ms) = a WALL-CLOCK 2 ms limit, measured while reds-ws189-k300 ran beside it; the rest of that row is identical (W8_NOTE_DMGLOOK.txt). Every other red is the same on A and B. out: claude/ci-results-reds-ws189-4ab @ f4b32195d1ea
+- reds-pod3b-1 (from * A0 REDS; 3f41ebb31 podfloats.sh on REF 7187fb26c; builds + blesses exit 0): END 0. floats: committed c3cf46f1:181090 eacab22e:9943 | as is eb71960f:180770 7bf6359a:9942 | o540 at 176 kg c3cf46f1:181090 eacab22e:9943 (= committed). cub, jodel, c172, twinf, metal the same in all three. out: claude/ci-results-reds-pod3b-1 @ 4f5e85b78638
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
