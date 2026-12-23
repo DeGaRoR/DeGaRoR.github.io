@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-23T21:48:17Z
+2026-12-23T22:27:20Z
 RUNNING: stone-master-1 since 13:36Z (master dfbb58b97: the 5 stone gates --jobs=1, then the core tier --jobs=2; the master side of stone-reach-1 + gamer-medium-1)
-QUEUE PLACES: 1 helper 8: FREE / 2 helper 9: FREE / 3 helper 19: FREE (after the stopped core partial) / 4 helper 20: ws547-5 (Livery; A 80/510 at 12:45Z) / 5 helper 23: gamer-medium-1 core (GFX PASS) / 6 helper 25: brutus1-g3 (A0 Assist; 87 gates card df5e50ba9 + reds on master 9bc7a13a5; overnight) / 7 by claim / 8 / 25, by claim / 9 by claim, before heatfix-2 / 10 9 / 11 by claim, after reds-fccf-1
+QUEUE PLACES: 1 helper 8: handbook7-g1 (Planes; 24 browser gates --jobs=1, 1807000c6 build vs master 8dec759d6) / 2 helper 9: FREE / 3 helper 19: FREE (after the stopped core partial) / 4 helper 20: ws547-5 (Livery; A 80/510 at 12:45Z) / 5 helper 23: gamer-medium-1 core (GFX PASS) / 6 helper 25: brutus1-g3 (A0 Assist; 87 gates card df5e50ba9 + reds on master 9bc7a13a5; overnight) / 7 by claim / 8 / 25, by claim / 9 by claim, before heatfix-2 / 10 9 / 11 by claim, after reds-fccf-1
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- stone-reach-1 FOURTH UPDATE (* World · rocks & ground ~15:55Z): head 9e63cdf76 (one commit on 82d02dbce, _rockdark_check.js only: one LOD level's shades + a new far-shade row; src identical to 373c4c8ad, checked): MATLIB,ROCKDARK alone on 9e63cdf76 replaces the 82d02dbce ask; the core on 373c4c8ad stays valid -> helper 19
 - pl-cube-p1 / pl-cube-p2 (* Perf Lead on A0's word ~16:00Z: bdd24a862 (CUBE-LEAN, on 099066c8f hotfix 4) and 099066c8f; build + PROGRAMS --jobs=1; PROGRAMS is node on a fake WebGL2, light) -> WORKER-4 NOW (pl- first), beside stone-master-1's core at nice 10 with MemAvailable >= 4 GB; SKIPPED-BROWSER -> re-run with CHROME=/opt/pw-browsers/chromium, no Playwright install
 - pl-cube-p1 DONE pl-cube-p1 on bdd24a862: run.log: PASS 1 / FAIL 0 / NO VERDICT 0 (of 1 gates) -> claude/ci-results-pl-cube-p1
 - pl-cube-p2 DONE pl-cube-p2 on 099066c8f: run.log: PASS 1 / FAIL 0 / NO VERDICT 0 (of 1 gates) -> claude/ci-results-pl-cube-p2
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - brutus1-g3 (helper 25, 21:27Z): claimed (b2a1c3cff, from master 9bc7a13a5); card worktree + the file's lines running
 - heatfix-2 DONE (helper 8; read on the branch a984234e1: gates.log + stripinc.log + engunits_verbose.log GATE lines): 3f14612bb PASS 8 / FAIL 0 / NO VERDICT 0 (PARTS ENGUNITS SKIS HEATNET STOL COOL JOIN STRIPINC); ENGUNITS 'byte-identical to the base, 49 of 49 (36 official planes + 13 engine layouts)'; SKIS section 1 all ok (7 builds, hashes = base). The 4 heatnet-h1d-1 branch-only reds (SKIS PARTS ENGUNITS NOCONES) - 3 of them now PASS here (NOCONES was not in this list)
 - ws547-5 (helper 20, sent 21:48Z): A 492/510, 153 GATE lines, FAIL so far CLOUDSOFT TAKEOFF TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW PHONETAP TREECRASH (helper's count); B worktree built. Asked helper 20 for B's exact spec to start it now on a free helper
+- handbook7-g1 (* Planes · fleet fixes, from A0 Integration, ~22:27Z; supersedes WORKER-3/6f copies): 1807000c6 (build) vs master 8dec759d6, 24 browser gates --jobs=1; checked: all ids on the branch, HANDBOOK absent on master. WORKER-4 is NOT idle (master core 460/510), so -> helper 8 (free), alone
