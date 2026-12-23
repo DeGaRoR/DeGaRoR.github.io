@@ -786,32 +786,44 @@
  {
   "id": "TAILWHEEL",
   "line": 13,
-  "v": "PENDING"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE TAILWHEEL: FAIL (1)"
+  ],
+  "rows": [
+   "  FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)"
+  ]
  },
  {
   "id": "LEAVES",
   "line": 13,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "MONOWHEEL",
   "line": 13,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "HUB",
   "line": 13,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "NACELLE",
   "line": 13,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "LIGHTWING",
   "line": 13,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "RODROW",

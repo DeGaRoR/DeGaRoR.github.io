@@ -1,4 +1,4 @@
-COUNTS 66 PASS / 6 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 371 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 66 PASS / 7 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 370 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -197,12 +197,14 @@ SIMWORKER-START  line12  PASS
     GATE SIMWORKER-START: PASS
 ONEWAYLAND       line12  PASS
     GATE ONEWAYLAND: PASS
-TAILWHEEL        line13  PENDING
-LEAVES           line13  PENDING
-MONOWHEEL        line13  PENDING
-HUB              line13  PENDING
-NACELLE          line13  PENDING
-LIGHTWING        line13  PENDING
+TAILWHEEL        line13  FAIL
+    GATE TAILWHEEL: FAIL (1)
+    row:   FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+LEAVES           line13  PENDING (line running)
+MONOWHEEL        line13  PENDING (line running)
+HUB              line13  PENDING (line running)
+NACELLE          line13  PENDING (line running)
+LIGHTWING        line13  PENDING (line running)
 RODROW           line14  PENDING
 ULTRALIGHT       line14  PENDING
 ENGINELESS       line14  PENDING
