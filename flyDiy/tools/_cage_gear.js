@@ -4552,6 +4552,9 @@ PAGE.post = ctx => {
         o.matrix.decompose(o.position, o.quaternion, o.scale);
       });
     }
+    // WS-554 A: the same kinematics for the gear position row's drag tick (_cage_ui.js poseTick): the stand's gear posed
+    // where the row says, nothing built (the release is the whole build)
+    if (mech) group.userData.gearPose = { R: mech.R, CM };
   }
   // WILGA-GEAR: THE PREVIEW ROW (gearLvPos 0 extended .. 1 full stroke - the editor's slider, never saved): the arm, the
   // strut's halves and the wheel posed by the core's GEAR_LEVER (62c), the very arithmetic the flight poses them by

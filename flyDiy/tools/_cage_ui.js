@@ -1884,7 +1884,47 @@ if (typeof window !== 'undefined' && window.addEventListener) {
 let SHEET_KEY = null, SHEET_VAL = null, SHEET_MEMB;
 // G1442: the sheet the stand's fuselage was last built from (a preview needs it on the stand), the previews counted
 let LAST_SHEET = null;
-const PREVIEW = { n: 0, last: null, deform: 0, deformWhy: '' };
+const PREVIEW = { n: 0, last: null, deform: 0, deformWhy: '', pose: 0 };
+// WS-554 A (the user, 23 Dec: "some sliders do not directly trigger a big recalculation, and those are the best. They
+// simply size the part, everything recompiled afterwards"): A POSE ROW'S DRAG TICK. A cockpit control's place - the stick
+// (and the yoke on it), the throttle, the parking brake, the fuel selector, the trim wheel - is a group whose position IS
+// the row's value (_cage_crew.js ctlShift, the 3-axis offsets). The tick sets that group where the row now says and
+// re-aims the occupants' grips with the build's own solver on the build's own jobs (CAGE_CREW.regrip); nothing is built.
+// The census (tools/perf/slider_census.js, the DC-3 in the Lab on the HP) had these rows rebuilding the crew layer on
+// every tick: 350-680 ms, ~1 fps. The release is the WHOLE build, as after a crew that moved in the drag (POSE_DRAG,
+// releaseWhy's crew rule below): the aeroplane that stands after it is the plain build's
+const POSE_KEY = /^((stick|thr|park|fsel|trim)[XYZ]|gearPos)$/;
+let POSE_DRAG = false, POSE_CACHE = null;
+function poseTick(k) {
+  const CH = window.CAGE_CHAIN, seq = CH && CH.seqNow ? CH.seqNow() : -1;
+  if (!POSE_CACHE || POSE_CACHE.seq !== seq || POSE_CACHE.scene !== scene) {
+    const objs = [];
+    const gears = [];
+    scene.traverse(o => { if (o.userData && o.userData.poseKeys) objs.push(o); if (o.userData && o.userData.gearPose) gears.push(o); });
+    POSE_CACHE = { seq, scene, objs, gears };
+  }
+  // the gear position (a retractable build's preview row): the units, the brace, the actuator and the doors posed by the one
+  // kinematics the build and the flight pose them by (src/core/62c_gear_mech.js gearMechPose, _cage_gear.js GM3)
+  if (k === 'gearPos') {
+    const gs = POSE_CACHE.gears.filter(o => o.parent);
+    if (!gs.length) { PREVIEW.deformWhy = 'no posed gear'; return false; }
+    const g = Math.max(0, Math.min(1, P.gearPos == null ? 1 : +P.gearPos));
+    for (const grp of gs) {
+      const GP = grp.userData.gearPose, T = GP.CM.gearMechPose(GP.R, g);
+      grp.traverse(o => { const t = o.name && T[o.name]; if (!t) return;
+        o.matrix.set(t[0], t[1], t[2], t[3], t[4], t[5], t[6], t[7], t[8], t[9], t[10], t[11], 0, 0, 0, 1);
+        o.matrix.decompose(o.position, o.quaternion, o.scale); });
+      grp.updateMatrixWorld(true);
+    }
+    return true;
+  }
+  const hit = POSE_CACHE.objs.filter(o => o.parent && o.userData.poseKeys.includes(k));
+  if (!hit.length) { PREVIEW.deformWhy = 'no posed control for ' + k; return false; }
+  for (const o of hit) { const q = o.userData.poseKeys; o.position.set(P[q[0]] || 0, P[q[1]] || 0, P[q[2]] || 0); o.updateMatrixWorld(true); }
+  const CR = window.CAGE_CREW;
+  if (CR && CR.regrip) for (const f of CR.regrip) { try { f(); } catch (e) { PREVIEW.deformWhy = 'regrip threw: ' + (e && e.message); } }
+  return true;
+}
 let DEFORMED = false;                   // a deformed tick since the last whole build (its sit is the stand's)
 const PREVIEW_OFF = () => /(^|[?&])garage=old(&|$)/.test((typeof location !== 'undefined' && location.search) || '');
 // ?eye=off: G3713's eye sheet held off on this page (GARAGE-LAG's before, one tree; _cage_cowl reads it too)
@@ -2616,6 +2656,17 @@ function* buildSteps() {
       return;
     }
   }
+  // WS-554 A: a pose row's drag tick poses the control where it stands (poseTick, above)
+  if (previewOk && LAST_SHEET && meshObj && GE.key && POSE_KEY.test(GE.key) && !(window.CAGE_UI && window.CAGE_UI.poseOn === false) &&
+      sheetKeyOf(P, { step, level: L }) === SHEET_KEY && poseTick(GE.key)) {
+    GE.path = 'pose';
+    yield 'post';
+    DRAG_LATE = true;
+    if (DRAG_T) { clearTimeout(DRAG_T); DRAG_T = null; }
+    PREVIEW.n++; PREVIEW.pose++; PREVIEW.last = null; POSE_DRAG = true;
+    previewDraw();
+    return;
+  }
   const tSheet = geNow();
   const built = sheetKept(P, { step, level: L });
   GE.sheet += geNow() - tSheet;
@@ -2663,7 +2714,7 @@ function* buildSteps() {
     // the derived read spares the ticks, not the release - GATE DERIVED found the plan's release on those aeroplanes not
     // the whole build's (the DC-3's nacelle wells cut 6 vertices apart, the Super Petrel's float group out of order)
     const derCrew = !!(rplan && CH.derivedMoved && CH.derivedMoved(P).includes('crew'));
-    const crewMoved = !!(rplan && crewL && (crewL.seq > WHOLE_SEQ || derCrew) && !rplan.why.includes('sheet') && !(Array.isArray(RF) && RF.length));
+    const crewMoved = !!(rplan && crewL && (crewL.seq > WHOLE_SEQ || derCrew || POSE_DRAG) && !rplan.why.includes('sheet') && !(Array.isArray(RF) && RF.length));
     // PERF-SLIDERS (23 Nov 2026): ...OR THE WING THAT MOVED IN THE DRAG CARRIES THE ENGINES. A preview runs the wing at the hand's
     // last value, so the release's plan finds the wing's reads as they stand and runs neither it nor its release edge to the
     // engine layer (CAGE_CHAIN REL_FEEDS wing > eng, cowl): the DC-3's wing span ended with its nacelle engines one build
@@ -2976,6 +3027,7 @@ function* buildSteps() {
   // crew's floor, cut round the other layers' meshes), in this same task
   if (!drainLate()) LATE_SECS = new Set();
   if (CH && CH.seqNow) WHOLE_SEQ = CH.seqNow();
+  POSE_DRAG = false;                     // WS-554 A: a whole build stands
   for (const k in SEC_LIVE)
     if (SEC_LIVE[k] !== SEC_EPOCH) { delete SEC_LIVE[k]; delete SEC_CTX[k]; }
   try { buildMatPanel(); } catch (e) {}
@@ -3446,10 +3498,17 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
       if (!e.shiftKey && Math.abs(e.clientX - thumbX) > TH) { val = mn + (e.clientX - r.left - TH / 2) / w * span; val = Math.max(mn, Math.min(mx, val)); push(val); }
       try { rng.setPointerCapture(e.pointerId); } catch (er) {}
       try { rng.focus({ preventScroll: true }); } catch (er) {}   // (the arrow keys step it next)
+      // WS-554 E (the user, 23 Dec: "the PC interface needs a precision mode like the lab, holding maj for example when
+      // dragging sliders"): THE CUE - the knob amber while Shift holds it fine (the phone's R9 colour), Shift pressed or let
+      // go with the mouse still as well as moving; the value integrates the travel, so the switch never jumps it
+      const rowEl = rng.closest('.r'), cue = on => { if (rowEl) rowEl.classList.toggle('edFine', !!on); };
+      const key = ev => { if (ev.key === 'Shift') cue(ev.type === 'keydown'); };
+      cue(e.shiftKey); window.addEventListener('keydown', key, true); window.addEventListener('keyup', key, true);
       const mv = ev => { val += (ev.clientX - lastX) / w * span * (ev.shiftKey ? 0.1 : 1); lastX = ev.clientX;
-        val = Math.max(mn, Math.min(mx, val)); push(val); };
+        cue(ev.shiftKey); val = Math.max(mn, Math.min(mx, val)); push(val); };
       const up = () => { rng.removeEventListener('pointermove', mv); rng.removeEventListener('pointerup', up);
-        rng.removeEventListener('lostpointercapture', up); rng.dispatchEvent(new Event('change', { bubbles: true })); };
+        rng.removeEventListener('lostpointercapture', up); window.removeEventListener('keydown', key, true); window.removeEventListener('keyup', key, true);
+        cue(false); rng.dispatchEvent(new Event('change', { bubbles: true })); };
       rng.addEventListener('pointermove', mv); rng.addEventListener('pointerup', up); rng.addEventListener('lostpointercapture', up);
     });
     rng.addEventListener('mousedown', e => { if (e.button === 0) e.preventDefault(); });   // (the native drag never starts beside ours)

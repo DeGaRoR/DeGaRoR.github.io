@@ -232,6 +232,7 @@ if (typeof window !== 'undefined')
 function ctlShift(g, P, kx, ky, kz) {
   const s = new THREE.Group();
   s.position.set(P[kx] || 0, P[ky] || 0, P[kz] || 0);
+  s.userData.poseKeys = [kx, ky, kz];    // WS-554 A: the drag tick sets this group where the row says (_cage_ui.js poseTick)
   g.add(s);
   return s;
 }
@@ -288,6 +289,9 @@ function spotAt(parent, key, p) {
   CTL_SPOTS.push({ key, obj: o });
   return o;
 }
+// WS-554 A: each seated occupant's grips, re-solvable where the controls now stand (a pose row's drag tick: the build's own
+// solver on the build's own jobs, the dress after it; the fists' and soles' fits wait for the release's build)
+let REGRIP = [];
 // a throttle lever's full travel (rad, forward from the drawn idle) and a
 // push-pull rod's, as a fraction of its length
 // (the wall and quadrant levers are DRAWN leaning ~45 deg forward already,
@@ -3718,6 +3722,7 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
   CTL_MOVING = [];                     // G240: this build's moving controls
   CTL_SPOTS = [];                      // WS-493: ...and the static ones the hand takes
   LIVE_CREW = [];                      // live crew: this build's skeletons
+  REGRIP = [];                         // WS-554 A: this build's occupants' grips
   if (window.CAGE_CHAR && window.CAGE_CHAR.clearAnims) window.CAGE_CHAR.clearAnims();
   if (group) {
     // a character's skinned geometry is SHARED across builds (_cage_char.js
@@ -4385,6 +4390,10 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
     // THE BODY AS POSED (G3700): the click, the selection outline's pick and
     // the tank's crew clearance read the character's own skinned vertices
     if (occ.char && window.CAGE_CHAR.pickBody) window.CAGE_CHAR.pickBody(occ.char);
+    REGRIP.push(() => {                // WS-554 A
+      for (const j of jobs) solveGripJob(occ, j, ctx);
+      if (occ.char && window.CAGE_CHAR && window.CAGE_CHAR.dress) window.CAGE_CHAR.dress(occ.char, occ, fistOpts(P, occ));
+    });
     return markLive(occ, CH, role, idx, s, jobs, ctx, job);
   };
   // THE ANCHORS GO OUT WITH IT (G96). The lighting layer needs exactly what
@@ -4405,6 +4414,7 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
     // LIVE CREW: the occupants that fly as skeletons (see markLive), and the
     // solver the flown side runs on them — the editor's own, not a copy
     live: LIVE_CREW,
+    regrip: REGRIP,                    // WS-554 A: the occupants' grips, solved again where the controls stand
     ik: { bareRig, solveGripJob, anchorWorld, CHAINS },
     // G180: `section` (0 the cockpit, n the n-th bay behind it) and `filled`
     // ride out with each seat — the join reads the capacity, the occupancy
