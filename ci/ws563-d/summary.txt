@@ -1,3 +1,7 @@
 RUNNING ws563-d: batch 1 of 1 since 2026-12-23T21:02:54Z
-G1 (not run yet)
+G1 exit 1: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=COOL,WATERTANK,CREWLOAD
+   GATE WATERTANK: FAIL (1)
+   GATE CREWLOAD - a failed character retries on a clock, not on every build
+   GATE CREWLOAD: FAIL (2)
+   GATE COOL: PASS
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^GATE )
