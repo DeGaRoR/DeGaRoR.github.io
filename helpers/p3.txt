@@ -59,3 +59,8 @@ REF: cf3f7168a2f7402d550b1f01684a123fc8fe50d2 (claude/floatcg-race-1). Write "HE
  5. Committed fixture restored: node tools/run_gates.js --no-build --jobs=2 --verbose --only=BOATLAB,BUILD,GARAGEBUGS,INSTANT,COMMITHYGIENE,JOINPARITY,CREWLOAD,FLOATKIT,SIMWORKER,ENERGY,GPSFACE > ci/floatcg-race-4/gates.log
     Compare with race-3's M list (ci/floatcg-race-3/step5.txt on claude/ci-results-floatcg-race-3): name any verdict that differs. COMMITHYGIENE's shallow-clone "no merge-base" is the known env artifact: run git fetch --deepen=200 origin master first if you can.
 summary.txt: the SHA, the step 2 table, the rows of steps 3-4 word for word, the step 5 list (GATE lines word for word, FAIL rows word for word), and "DONE floatcg-race-4" on the last push. Verdicts only from GATE lines.
+
+=== ROUND 5 (added 07:5xZ, after floatcg-race-4) ===
+JOB skinvar-4 (from * Livery). Out: claude/ci-results-skinvar-4 (hyphen). Results in ci/skinvar-4/.
+Ref: 9d05baaaf3dfbec246b4d61eb46f23f64a1661dc (claude/skinvar-wip). The SAME steps as skinvar-3 (ROUND 3) word for word, with ci/skinvar-4/ for the outputs (census.json, about 1-2 MB, and census.out; push both).
+summary.txt: just the census's "boot 1: N links..." line and its "N keyed apart, M released and made anew" line, word for word, plus any error word for word. Last line: SKINVAR4 DONE.
