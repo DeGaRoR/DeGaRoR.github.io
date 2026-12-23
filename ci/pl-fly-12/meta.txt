@@ -1,0 +1,11 @@
+origin/master 30bc6dbc9 (fetched at job start)
+job: pl-fly-12
+ref: 37dd7db9fcaff6ec816d398b41e7bd8dfe8c1842
+sha: 37dd7db9fcaff6ec816d398b41e7bd8dfe8c1842
+start: 2026-12-23T08:28:06Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: cd flyDiy && echo "##### _flyhand_check.js ($(date -u +%T), timeout 45 min)" && { timeout 2700 node --max-old-space-size=8192 tools/_flyhand_check.js; echo "##### _flyhand_check.js exit $?"; }
+out: claude/ci-results-pl-fly-12 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
