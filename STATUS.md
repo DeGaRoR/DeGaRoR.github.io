@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T01:13:11Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.04 4.80 5.13
+- State: ALIVE. Updated: 2026-12-23T01:13:19Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.73 4.71 5.09
 
 ## Running now (here)
 - QUEUE ORDER NOW (01:10Z): lane T3 deform-settle-a (master side, 4/14) -> lane LD pl-labdrag-g2 (* Perf Lead, RELEASE item Wed 12:00, so ahead of non-release work) -> lane PL2 openorder-2, genfuel-4 -> the join gates (monomain/tipfloat) -> ws515-g1 (* Pilot). deform-tailfit (Deform) is HANDED to helper session_01RorUqJ2pa4ZE6sZbqs1P7u at 01:12Z (its own cloud container), out claude/ci-results-deform-tailfit.
@@ -74,7 +74,7 @@
 ## Finished jobs
 - ws534-cabin-b (helper, 66cecc206): STOPPED at the draft: cabin_lot.js threw "ReferenceError: CORE_MATH is not defined" at 27_premises.js:2837 (rectPoly). 0 gates; nothing cooked; claude/garage-car-5-cooked NOT pushed. -> claude/ci-results-ws534-cabin-b
 - ws534-cabin-c (helper, c5892079d): STOPPED at the draft, on the script's own check: "ABORT: the lot is not clear". The planned lot (centre 2190.39, -16691.21, 18x12 m) lies inside a34, an unnamed gravel flatten pad that also holds s42 (the trapper cabin) and s43 (the pilot hut, 5.9 m away). GARAGE MUST DECIDE WHERE THE LOT GOES. 0 gates; claude/garage-car-5-cooked NOT pushed. -> claude/ci-results-ws534-cabin-c
-- deform-hookcase (Deform), probes 00:40-01:20Z -> claude/ci-results-deform-hookcase: cert v7 -> v8, limit 3.8 g both, unconv none; 11 members now set by hook cases (beam 46 c 0.61k -> 0.78k, winch75). The car tow is IDENTICAL on both sides: beam 46 kinks at 49.4 s, because that sim path attaches no certificate (fc0 349 N from the material). genFicheDestroy 6.07 g (card) vs 6.08 g (base). Hook-area peak shares NOT MEASURED (see summary). (A direct reply to Deform was refused by the session service: cloud -> PC messages are not allowed for this session; the branch is the reply.)
+- deform-hookcase (Deform), probes 00:40-01:08Z -> claude/ci-results-deform-hookcase: cert v7 -> v8, limit 3.8 g both, unconv none; 11 members now set by hook cases (beam 46 c 0.61k -> 0.78k, winch75). The car tow is IDENTICAL on both sides: beam 46 kinks at 49.4 s, because that sim path attaches no certificate (fc0 349 N from the material). genFicheDestroy 6.07 g (card) vs 6.08 g (base). Hook-area peak shares NOT MEASURED (see summary). (A direct reply to Deform was refused by the session service: cloud -> PC messages are not allowed for this session; the branch is the reply.)
 - ws515-cd (* Pilot): MF b39d49def flapless GAVE UP (2 go-arounds, no landing); BF 0917a884c flapless completed, landed (V 19.3, VoverVs 1.28, run 75 m); B 0917a884c completed, landed (sink 0.46, run 32 m) -> claude/ci-results-ws515-cd
 - ws515-ab (* Pilot): M c87407f6f completed, 0 go-arounds, landed (sink 0.46, run 32 m); B e511b7e56 CAPSIZED, 1 go-around, no landing; B2 ffd5b071f byte-identical to B (txt and csv) -> claude/ci-results-ws515-ab
 - deform-bt1-five (Deform, landing, CUT 5) card 011e7bda9 vs master 8dec759d6, run 2: PLANEFICHE, FLOWNBAKE, CERTGATES, MEDIA, PHYSPAGES PASS on both; DERIVED FAIL on both, the SAME row on both ("FAIL list:106 Spitfire (WIP)", s1X -> 0 DIFFER 3), card-only reds NONE; master re-run of the two planes without a verdict (list:97 killed by the OOM, list:38 cut) 23:38-23:49Z: both ok, GATE DERIVED PASS. BETA SKIPPED-BROWSER. Run 1 void -> claude/ci-results-deform-bt1-five
