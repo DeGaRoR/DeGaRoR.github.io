@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-23T21:18:48Z
+2026-12-23T21:27:11Z
 RUNNING: stone-master-1 since 13:36Z (master dfbb58b97: the 5 stone gates --jobs=1, then the core tier --jobs=2; the master side of stone-reach-1 + gamer-medium-1)
 QUEUE PLACES: 1 helper 8: heatfix-2 (claim 7e45714c0 on origin) / 2 helper 9: FREE / 3 helper 19: FREE (after the stopped core partial) / 4 helper 20: ws547-5 (Livery; A 80/510 at 12:45Z) / 5 helper 23: gamer-medium-1 core (GFX PASS) / 6 helper 25: brutus1-g3 (A0 Assist; 87 gates card df5e50ba9 + reds on master 9bc7a13a5; overnight) / 7 by claim / 8 / 25, by claim / 9 by claim, before heatfix-2 / 10 9 / 11 by claim, after reds-fccf-1
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- ws547-5 (helper 20, ~15:20Z): A 154/510
 - stone-reach-1 THIRD UPDATE (* World · rocks & ground ~15:15Z): head 82d02dbce (one commit on 373c4c8ad, _matlib_check.js only: the NaN was a '|' in a part's label; checked): MATLIB alone on 82d02dbce (+ ROCKDARK there, same game code), the core continues on 373c4c8ad -> helper 19
 - heatnet-h1d-1 (helper 25, 15:35Z): 469/511; tail one heavy DMG gate at a time (2+ h more); so far 55 PASS / 3 FAIL of 58 gates printed; master 30bc6dbc9 worktree ready for the reds
 - stone-reach-1 FOURTH UPDATE (* World · rocks & ground ~15:55Z): head 9e63cdf76 (one commit on 82d02dbce, _rockdark_check.js only: one LOD level's shades + a new far-shade row; src identical to 373c4c8ad, checked): MATLIB,ROCKDARK alone on 9e63cdf76 replaces the 82d02dbce ask; the core on 373c4c8ad stays valid -> helper 19
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - CLAIM CLASH (21:13Z): helper 25 saw 'CLAIMED by helper 19 21:06:52Z' on reds-fccf-1 and 'CLAIMED by helper 9 21:09:17Z' on heatfix-2, but origin holds only helper 8's claims (3222cea92, 7e45714c0) on top of master; reds-fccf-1 is done by helper 8. Helpers 19/9 told to stop any duplicate and report what their claim pushes returned; helper 8 runs heatfix-2
 - CLAIM CLASH was a false alarm (helper 25 correction 21:13Z: the names it gave were written before reading the branches): no helper 19/9 claims ever existed; helper 8 did reds-fccf-1 and holds heatfix-2. Helpers 9, 19, 25 free
 - brutus1-g3 (* A0 Assist ~21:15Z; job file brutus1-g3.txt on claude/a0-hp3-jobs 5dfa7054f, read: card df5e50ba9 (build) vs master 9bc7a13a5 (built), 87 gates via run_gates_long (cap 10800 s), then card reds on master; checked: all 87 ids on the card, CREWSKIN + PANELRULES absent on master) -> helper 25 (free), alone
+- brutus1-g3 (helper 25, 21:27Z): claimed (b2a1c3cff, from master 9bc7a13a5); card worktree + the file's lines running
