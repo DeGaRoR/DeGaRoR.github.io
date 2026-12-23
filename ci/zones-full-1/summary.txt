@@ -1,5 +1,5 @@
-RUNNING zones-full-1: 6 of 22 lines in (DERIVED by shard and the master side of the reds after)
-zones-full-1 (* World under A0): world/zones c383342fa (WS-541 zones re-cooked, merged onto master 153f9bd52), built here (never committed); --all as 22 lines of run_gates --jobs=2 (lines.txt) + DERIVED by shard; 6 of 22 lines in
+RUNNING zones-full-1: 7 of 22 lines in (DERIVED by shard and the master side of the reds after)
+zones-full-1 (* World under A0): world/zones c383342fa (WS-541 zones re-cooked, merged onto master 153f9bd52), built here (never committed); --all as 22 lines of run_gates --jobs=2 (lines.txt) + DERIVED by shard; 7 of 22 lines in
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
 L01 NIGHTEXPOSURE  PASS
@@ -125,29 +125,29 @@ L06 TECH           PASS
 L06 PAGERIG        PASS
 L06 WINGFLEX       FAIL (3)
 L06 ENGCONFIG      FAIL
-L07 NIGHTVISIBILITY not run yet
-L07 PLOTQUERY      not run yet
-L07 CLOUD          not run yet
-L07 UNIFY          not run yet
-L07 ULTRALIGHT     not run yet
-L07 WATERTANK      not run yet
-L07 HWCOV          not run yet
-L07 BOOTLIFT       not run yet
-L07 SKISFLY        not run yet
-L07 COVER          not run yet
-L07 CONTACT        not run yet
-L07 LIGHT          not run yet
-L07 QUADWIN        not run yet
-L07 DESIGNSIM      not run yet
-L07 SPECFIX        not run yet
-L07 SHEETWORKER    not run yet
-L07 POSEBACK       not run yet
-L07 SHOULDER       not run yet
-L07 PATCHFAR       not run yet
-L07 GFXLOOK        not run yet
-L07 ACCEPT         not run yet
-L07 NAMES          not run yet
-L07 SETTLE         not run yet
+L07 NIGHTVISIBILITY PASS
+L07 PLOTQUERY      PASS
+L07 CLOUD          PASS
+L07 UNIFY          FAIL / FAIL / FAIL / FAIL
+L07 ULTRALIGHT     PASS
+L07 WATERTANK      PASS
+L07 HWCOV          PASS
+L07 BOOTLIFT       FAIL (1)
+L07 SKISFLY        PASS
+L07 COVER          PASS
+L07 CONTACT        FAIL
+L07 LIGHT          PASS
+L07 QUADWIN        PASS
+L07 DESIGNSIM      FAIL
+L07 SPECFIX        PASS
+L07 SHEETWORKER    PASS
+L07 POSEBACK       the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline / PASS
+L07 SHOULDER       PASS
+L07 PATCHFAR       PASS
+L07 GFXLOOK        PASS
+L07 ACCEPT         PASS
+L07 NAMES          PASS
+L07 SETTLE         PASS
 L08 HYPOT          not run yet
 L08 NAV            not run yet
 L08 SIMWORKER-START not run yet
@@ -761,3 +761,25 @@ L22 SOFTGPU        not run yet
         FAIL  trimotor  tri, 3 x rotax912_warp, 806 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.230 as drawn, 0.148 at the worst corner)
         FAIL  four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner)
         FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+== L07.log: ===== LINE 7/22 2026-12-23T20:47:21Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=NIGHTVISIBILITY,PLOTQUERY,CLOUD,UNIFY,ULTRALIGHT,WATERTANK,HWCOV,BOOTLIFT,SKISFLY,COVER,CONTACT,LIGHT -> ===== EXIT 1 2026-12-23T22:09:00Z (124 = cut at 6000 s)
+  UNIFY FAIL rows, word for word:
+      FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+      FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+      FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+      FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+      FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+  BOOTLIFT FAIL rows, word for word:
+        FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+  CONTACT FAIL rows, word for word:
+        FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+        FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+        FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 238460 <= 749)
+        FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 168396 <= 1977)
+        FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13371 of 1473168 <= 8301)
+        FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+        FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+        FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 1290.4/1.5, apron:gravel 1288.3/0.6, apron:gravel 2479.1/0.4)
+        FAIL w17: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:dirt 703.5/2.9, apron:dirt -17.0/-0.0, apron:dirt 22.1/-0.2)
+  DESIGNSIM FAIL rows, word for word:
+        FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+        FAIL   mosquito_3: predicted spiral root -0.0475 /s, flown 0.0175 /s (bank doubling stable vs 39.6 s)
