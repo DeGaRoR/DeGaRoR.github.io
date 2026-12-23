@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T13:23:17Z (UTC)
+- updated: 2026-12-23T13:23:20Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-cut4-3 (* A0 Assist, HOTFIX CANDIDATE a0-cut4 (cut 4 release); run by WORKER-6 itself; ref 4320f7a86, 25 lines, one lane)
-- last progress: 2026-12-23T13:23:17Z DONE
+- running: none
+- last progress: 2026-12-23T13:23:20Z a0-cut4-3 finished
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut4-3 (* A0 Assist; 4320f7a86; built), from 07:02Z.
@@ -52,6 +52,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - a0-cut4-2: DONE a0-cut4-2 on 4320f7a86: PASS 99 / FAIL 14 / NO VERDICT 0 / SKIPPED 10 (browser 4, timing 6) of 123; red: STORYPACK,DESIGNSIM,MICRO,REALBAND,DMGDAMP,PREMRASTER,FRAMECOST,TERRAINMATCH,DMGCLUSTERS,LINEUP,DMGSCAR,RADIALDIV,ALTIPORT,TAXICLEAR; rows NOT word for word on the base 8dec759d6: REALBAND (1), PREMRASTER (1), TERRAINMATCH (4) -> claude/ci-results-a0-cut4-2
 - a0-cut4-2 (* A0 Assist, cut 4; WORKER-6; 4320f7a86, HEAD checked; ALONE): DONE 07:02Z. PASS 99 / FAIL 14 / NO VERDICT 0 / SKIPPED 10 (browser 4, timing 6: HITBOX among them; its extra lone run DECLINED, timing) of 123. Red: STORYPACK, DESIGNSIM, MICRO, REALBAND, DMGDAMP, PREMRASTER, FRAMECOST, TERRAINMATCH, DMGCLUSTERS, LINEUP, DMGSCAR, RADIALDIV, ALTIPORT, TAXICLEAR (the same 14 as cut3-2). ALL 14 ALSO FAIL on the base 8dec759d6. Rows not word for word, each the same check with other numbers: REALBAND 1 (dc3r core hash); PREMRASTER 1 (p99 2.35/p99.9 9.4 mm against the base's 3.07/23.3: smaller); TERRAINMATCH 4 (HOME stand/taxi: the pavement 3.13-3.37 M against the base's 3.43-3.68 M: smaller). Nothing new -> claude/ci-results-a0-cut4-2
 - a0-cut3-3 (* A0 Assist, cut 3; helper 6e; 1bcac9b09, HEAD checked; restarted from L01 at 01:17Z after 6e's worker restart): DONE 10:17Z. PASS 102 / FAIL 10 / NO VERDICT 0 / SKIPPED 11 (browser 5, timing 6) of 123. Red: OBSTACLE, DMGSETTLE, DMGWALL, PREMCOOK, SKISARDENT, TREECRASH, ROUNDTRIP, PILOTMATRIX, INSTANT, OPENORDER; ALL 10 ALSO FAIL on the base 8dec759d6 with the same rows, except OPENORDER 1 row: '104 Lazair ... drawn 4 differ' against the base's 'drawn 2 differ' (slightly worse). PILOTMATRIX and INSTANT: the row parser reads none of their rows (0/0); their gate lines are FAIL on both sides -> claude/ci-results-a0-cut3-3 (7663517c3)
+- a0-cut4-3: DONE a0-cut4-3 on 4320f7a86: PASS 101 / FAIL 10 / NO VERDICT 1 / SKIPPED 11 (browser 5, timing 6) of 123; red: FARSLOTS,OBSTACLE,DMGSETTLE,DMGWALL,PREMCOOK,SKISARDENT,TREECRASH,ROUNDTRIP,PILOTMATRIX,INSTANT,OPENORDER; rows NOT word for word on the base 8dec759d6: PREMCOOK (1) -> claude/ci-results-a0-cut4-3
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
