@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-23T02:58:19Z
+# WORKER-1 status, 2026-12-23T03:04:33Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - planes-wftail-a1 since 02:58:07Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -34,7 +36,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - planes-wf3b-1  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - car4-a  ref=fae18544316b2e00eec30cce455a82d247e4a124 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - floatcg-race-1  ref=2abad8927bcd93cf771e43c5139290026084cabf build
-- wxmenu-1  ref=778ead81fed40f285895f04dafa7c3e5e4d7c8bf build
+- wxmenu-1  ref=778ead81fed40f285895f04dafa7c3e5e4d7c8bf build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws547-1  ref=822c4ab48407b5d79f003dab97dbb4d30036b600 build
 - planes-wf3b-2  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-cause-m1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
@@ -756,6 +758,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 02:52Z Planes: JOB planes-wftail-a1 set up, queued right after A0's a0-3b-lab-1 (running, gates 8-10 of 10): SIDE A dca178325 and SIDE M 8dec759d6, each its own fresh worktree, built (never committed), _wingflex_check.js --verbose / plain (exit code) / --selftest, and on A --verbose --only='pushPull|skymaster' twice (determinism); the file read first (writes only with --rebase, not used). summary: the card table A vs M (1 g-park %, park-jig %, linearity, tail % A, same to the print), KNOWN/NEW/CLEARED of each side, both SELFTEST lines, exit codes, A's 3 g (verbose) lines for pushPull and skymaster. About 10 min.
 - 02:56Z Livery: the USER said yes: ws547-1 line 2 (the 454-gate core tier on A 822c4ab48 in 10 chunks, then B 5a71de4a3 for its reds) WILL run here, 12-20 h, after a0-3b-lab-1 (BETA, last gate), planes-wftail-a1, floatcg-race-1 and wxmenu-1. A push after each chunk; WS547 DONE on the last.
 - 02:58Z A0 Assist: a0-3b-lab-1 DONE 45a84f15b (claude/ci-results-a0-3b-lab-1), 310fc386 built here (not committed): ALL 10 PASS, none skipped (browser gates under SwiftShader): PHONETRIP 396 s, TESTFIELD 182 s, PWA, EXPERIENCE, GFX, STORYPACK 19 s, UISMOKE 156 s, GARAGEFIRST, LIGHT 9 s, BETA 355 s. No FAIL row to compare with the hp3 table. (One summary pass hung on a bad regex mid-run and was fixed; no run was affected.)
+- 03:04Z World airfields: wxmenu-1 DROPPED here before it started (moved to WORKER-8 as wxmenu-1b), as asked.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
