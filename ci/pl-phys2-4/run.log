@@ -5,3 +5,13 @@ HEAD is now at 2de4d8476d Merge remote-tracking branch 'origin/claude/perf-givew
 tools/flight_core.js (5259.2 KB), index.html (21332.1 KB), dev.html (153.6 KB), career_core.17fcaf6d.js (687.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 42e31abd5014 (496 named inputs), 2930 ms
 BASE-READY
 ##### step 1 exit 0 (02:33:52)
+##### step 2: cd flyDiy && node tools/build.js: done by run2 before step 1 (build f7e264d7e595); see build.log
+##### step 3: cd flyDiy && node tools/_snapsame_check.js (02:33:55)
+PASS 1 the marker and the keys agree (host 'sim:same' [path,taxi], view 'sim:same' [path,taxi])
+FAIL 2 the Cub's circuit: 9000 snapshots, 4308 differ (first at 4692 CROSSWIND); 4307 with a path: marker on 4306, 1 sent whole; bytes 40.54 MB against 373.86 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+FAIL 3 the DC-3's circuit: 7200 snapshots, 4465 differ (first at 2735 CROSSWIND); 4464 with a path: marker on 4463, 1 sent whole; bytes 35.95 MB against 568.31 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+FAIL 4 the Cub from HOME's stand (the taxi path): 2700 snapshots, 2700 differ (first at 0 TAXI); 2700 with a path: marker on 2699, 1 sent whole; bytes 10.13 MB against 38.15 MB; phases TAXI STOP HOLD ROLL
+FAIL 5 a reset at 6000 (next: {"marks":0,"equal":true}) and a new view at 5700 (next: {"marks":0,"equal":false,"hasPath":true}): 6600 snapshots, 1308 differ (first at 4692 CROSSWIND); 1307 with a path: marker on 1305, 2 sent whole; bytes 27.62 MB against 128.64 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+FAIL 6 FLYDIY_PHYS2 false: 6000 snapshots, 1308 differ (first at 4692 CROSSWIND); 1307 with a path: marker on 0, 1307 sent whole; bytes 126.53 MB against 126.53 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+GATE SNAPSAME: FAIL (5)
+##### step 3 exit 1 (02:35:48)
