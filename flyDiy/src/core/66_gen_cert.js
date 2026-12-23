@@ -655,39 +655,56 @@ function genLoadStatic(def, cfg) {
         }
         return out ? { out } : { collapse: true, at: nz };
       };
+      // WING-WORDS: one load case, capped - null if every member holds, else the first that goes (or the wing's collapse).
+      // On WS-505: the elastic answer first, then the capped answer by continuation (cappedAt), then the member test; the
+      // step loop and the halving between the last load held and the step it broke at both read it
+      const brokenAt = nz => {
+        const bc = genCertBench(def, nz);
+        const el = genCertForces(sys, bc.F);
+        if (el && el.conv < 1e-3 && !def.beams.some((bm, bi) => el[bi] > cap[bi * 2] || -el[bi] > cap[bi * 2 + 1])) { path.push({ g: nz, out: Object.assign(el, { u: el.u.slice() }) }); return null; }
+        const ca = cappedAt(nz);
+        if (ca.collapse) return { at: nz, bi: -1, cls: 'wing', how: 'collapse', seam: null };
+        const out = ca.out, x = i => b0.pos[i] + out.U(i);
+        let f = null;
+        DS.beams.forEach((b, bi) => {
+          if (f) return;
+          const k = kT(def.beams[bi]); if (!(k > 0)) return;
+          const L0 = S.Lb[bi] * (1 - (def.beams[bi].pre || 0));
+          const L = Math.hypot(x(b.b * 3) - x(b.a * 3), x(b.b * 3 + 1) - x(b.a * 3 + 1), x(b.b * 3 + 2) - x(b.a * 3 + 2));
+          const e = (L - L0) / L0, Fq = out[bi];
+          if (Fq >= cap[bi * 2] && e > 0) {
+            const ep = e - cap[bi * 2] / (k * L0), travel = (b.etu > 0 && b.fu > b.fy0) ? b.etu : 0;
+            if (ep > travel) f = { at: nz, bi, cls: b.cls || (b.gear ? 'gear' : 'chassis'), how: 'tension', seam: b.seam || null };
+          } else if (-Fq >= cap[bi * 2 + 1] && e < 0) {
+            const ep = -e - cap[bi * 2 + 1] / (k * L0), travel = b.ecu > 0 ? b.ecu : 0;
+            if (ep > travel) f = { at: nz, bi, cls: b.cls || (b.gear ? 'gear' : 'chassis'), how: 'compression', seam: b.seam || null };
+          }
+        });
+        return f;
+      };
       if (any) {
         // the ramp in steps (the plastic path depends on the order members reach their caps): the bags from the limit up
         const steps = [LIM, (LIM + ULT) / 2, ULT];
+        let held = 1;
         for (const nz of steps) {
-          const bc = genCertBench(def, nz);
-          // WS-505 (22 Dec, the user's Baron "BROKE UP at 2.2 g, the left engine mount" while the bench to destruction held
-          // 5.96 g): THE ELASTIC ANSWER FIRST. When the plain solve converges with every member inside its own yield and crush
-          // force, it IS the capped problem's answer (nothing yields, nothing goes) - the capped Newton, started from nothing,
-          // can overshoot a cap on its way, take the plastic tangent and wander off unconverged (the Baron at 2.2 g: 38 members
-          // "at their caps" whose true forces were 1-52 kN, the mount fitting at 41.8 kN against its 1.7 kN), and a member was
-          // called torn off that wander. Only a load the elastic frame cannot carry goes to the capped solve
-          const el = genCertForces(sys, bc.F);
-          if (el && el.conv < 1e-3 && !def.beams.some((bm, bi) => el[bi] > cap[bi * 2] || -el[bi] > cap[bi * 2 + 1])) { path.push({ g: nz, out: Object.assign(el, { u: el.u.slice() }) }); continue; }
-          const ca = cappedAt(nz);
-          if (ca.collapse) { first = { at: nz, bi: -1, cls: 'wing', how: 'collapse', seam: null }; break; }
-          const out = ca.out, x = i => b0.pos[i] + out.U(i);
-          DS.beams.forEach((b, bi) => {
-            if (first && first.at <= nz) return;
-            const k = kT(def.beams[bi]); if (!(k > 0)) return;
-            const L0 = S.Lb[bi] * (1 - (def.beams[bi].pre || 0));
-            const L = Math.hypot(x(b.b * 3) - x(b.a * 3), x(b.b * 3 + 1) - x(b.a * 3 + 1), x(b.b * 3 + 2) - x(b.a * 3 + 2));
-            const e = (L - L0) / L0, Fq = out[bi];
-            if (Fq >= cap[bi * 2] && e > 0) {
-              const ep = e - cap[bi * 2] / (k * L0), travel = (b.etu > 0 && b.fu > b.fy0) ? b.etu : 0;
-              if (ep > travel) first = { at: nz, bi, cls: b.cls || (b.gear ? 'gear' : 'chassis'), how: 'tension', seam: b.seam || null };
-            } else if (-Fq >= cap[bi * 2 + 1] && e < 0) {
-              const ep = -e - cap[bi * 2 + 1] / (k * L0), travel = b.ecu > 0 ? b.ecu : 0;
-              if (ep > travel) first = { at: nz, bi, cls: b.cls || (b.gear ? 'gear' : 'chassis'), how: 'compression', seam: b.seam || null };
-            }
-          });
+          first = brokenAt(nz);
           if (first) break;
+          held = nz;
+        }
+        // WING-WORDS (the user, 21 Dec: "it needs to be 1.59 times stronger"): WHERE between the last load it held and the
+        // step it broke at, to 0.1 g - each mid-load walks up from the nearest converged answer below it (WS-505), so the halving changes no verdict;
+        // it only says the g, and the part that went first there (the bench's "broke at 4.2 g, 74 % of the 5.7 g")
+        if (first) {
+          let lo = held, hi = first.at;
+          for (let it = 0; it < 6 && hi - lo > 0.05; it++) {
+            const mid = 0.5 * (lo + hi), f = brokenAt(mid);
+            if (f) { first = f; hi = mid; } else lo = mid;
+          }
+          first.at = Math.round(hi * 10) / 10;
+          first.part = genLoadPartName(def, first);
         }
       }
+      res.ult = ULT; res.tipCap = cfg.tipCap || 15;
       if (first) {
         res.verdict = 'BROKE UP'; res.breakAt = first.at; res.breakFirst = first;
         res.why = first.how === 'collapse' ? 'the wing gives way (no equilibrium) by ' + first.at.toFixed(1) + ' g'
@@ -697,6 +714,28 @@ function genLoadStatic(def, cfg) {
   }
   res.ms = now() - t0;
   return res;
+}
+// WING-WORDS (the user, 21 Dec): the part that let go first, in the garage's words - its side and what it is, read off the
+// member's class and its two nodes' tags (an engine's nodes ENG*, CGE, MNT*: its mount; the wing's root box WB inside the
+// cabin's width: the carry-through beam). Null for the wing's collapse (no one member) or a member the rig did not name
+function genLoadPartName(def, first) {
+  if (!first || !(first.bi >= 0) || !def || !def.beams || !def.beams[first.bi]) return null;
+  const b = def.beams[first.bi], A = def.nodes[b.a], B = def.nodes[b.b];
+  if (!A || !B) return null;
+  const zm = 0.5 * (A.p[2] + B.p[2]), side = zm < -0.05 ? 'left ' : zm > 0.05 ? 'right ' : '';
+  const tg = [String(A.tag || ''), String(B.tag || '')], has = re => tg.some(t => re.test(t));
+  const out = Math.abs(zm);
+  if (has(/^(ENG|CGE|MNT)/)) return 'the ' + side + 'engine mount';
+  const cls = first.cls || b.cls || 'chassis';
+  if (cls === 'wing') {
+    if (tg.every(t => t === 'WB') && Math.max(Math.abs(A.p[2]), Math.abs(B.p[2])) < 1.2) return 'the wing\'s carry-through beam';
+    return 'a ' + side + 'wing member ' + out.toFixed(1) + ' m out';
+  }
+  if (cls === 'strut') return 'the ' + side + 'lift strut';
+  if (cls === 'tail') return 'a tail member';
+  if (cls === 'gear') return 'a ' + side + 'landing gear member';
+  if (cls === 'fus') return 'a fuselage tube';
+  return 'a ' + cls + ' member';
 }
 function genCertBench(def, nz) {
   const n = def.nodes.length, wingTag = {};

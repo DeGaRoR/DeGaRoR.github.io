@@ -323387,3 +323387,28 @@ The user, 23 Dec (via A0): "On the phone, all my fiches are greyed out. Why can'
 - NO UNSAVED WORK LOST (A0, 23 Dec): the draw needs the plane on the stand (the fiche is the stand's own picture, it cannot be drawn off it), so over unsaved work the Fiche asks first on the tile: "that replaces the changes to X since its last save" (or "the unsaved build on the stand"), with Cancel or Draw now. garage.js GARAGE_SPEC.unsaved(): spec / liveries / reference changed since the last load or save, or a slotless build nothing opens again (restored from the autosave, born in the chooser); a plane-list row, a candidate or a stock design opened untouched is no loss and loads over without a question (GATE PLANELISTS / CANDIDATES press one tile after another). GATE FLEET: rows for the live Fiche, its load and draw, the question over unsaved work, Cancel, Draw now; two selftest breaks (no question; certified greyed) go red.
 - ONE DOOR: FICHE_BOARD.drawOpen(name) is "open this plane's fiche": a stored fiche (current or out of date) is shown as it is, never redrawn by an open (the 7 Nov rule); only a plane with none waits for the stand and draws. GATE PLANEFICHE row: an out-of-date stored fiche opens without a draw. (* Planes' WS-551 garage-menu entry calls it for the plane on the stand.)
 - NO BUILD LOST SILENTLY (A0, 23 Dec: "losing a build silently is a bug"): every load from the Fleet onto the stand (Load, Drive, a list row, a candidate, and the fiche draw) asks ONE question on the tile over unsaved work - fleet_screen.js guarded(): "Loading X replaces the changes to Y since its last save. Save it first, or go on?", Cancel / Load now; the away question carries the same clause (one question). GATE FLEET rows: Load asks, Cancel loads nothing, Load now loads once, a list row asks, the away question says it, nothing unsaved = no question; selftest: the guard removed goes red.
+## NEW-CARDS-4: THE USER'S BLUE PLANE, THE BEE AND BARON JOIN THE ROSTER (* Livery, 22 Dec 2026; the user 20-22 Dec)
+- ROWS: 123 Blue Plane (DART20, a twin-boom pusher, Rotax 916), 125 The Bee (D-BEPE, Rotax 915, 6.5 m span) and 126 Baron (W670NR, a light twin, two Rotax 915s on wing mounts), list "original", all three official. The cards are the user's json byte for byte (the Baron less its flight log and blueprint block, which stay private). Row 124 (the DC-3 v3) left this cut: the user's newest DC-3 goes to row 12 in A0's fork ("keep the NC number").
+- THE BARON, AS DRAWN (the user 22 Dec: "Baron as drawn, keep its true certificate"): steel wing, centre section removed. Its CERTIFICATE IS UNDER REVIEW (WS-505): the bench check (genLoadStatic, damage layer on) says BROKE UP at 2.2 g, the left engine mount's tube (CGE-WF) first, but Deform's force probe shows fitting #310 carries only 1.7 kN there (limit 49.5 kN): it looks like a false break in the bench check itself (the capped re-solve / a zero-travel fitting strain); Deform owns the fix (probe deform-capped310-a). The fiche page reads "HELD - over yield, broke at 5.96 g" (the stepped rig, 66c genFicheLoad, no member limits). The card ships as drawn either way. The determinate wing mount (WS-404: the wing first, at 2.6 g) is NOT on this cut - held for the strutted-wing case (the Lazair) and GATE WINGMOUNT.
+- REGISTRATION: the Baron's is the one painted on the user's card (W670NR); its name "Baron" is the lane's default until the user names it.
+- PICTURES: thumbs + heroes (list_123/125/126), fiches + physics (list_126 baked on this tree, A0's GPU slot 22 Dec 08:21: take-off 382 m). Card gates: the cloud roster-cards table (the cards vs the same tree without them).
+## NEW-CARDS-5 (WS-517, 22 Dec): THE USER'S DART 40 JOINS AS ROW 124; ROWS 123 + 124 ARE "DART 20" AND "DART 40"
+- The user (22 Dec 14:10, the second time they asked): "I don't see the red dart 40, only the blue dart 20." Their Blue
+  Plane 4 card (20 Dec) was HELD on 21 Dec on its cooling (the bench then: 0.66 x the air at 38 C, IO-550) and the
+  question never reached them; it sat on claude/newcards3-bp4-local (064cffbd9, now pushed). A0 for the user (22 Dec,
+  "default to all your questions"): AS DRAWN, the user's design untouched; the real fix is the cooling revamp
+  (* Engines · heat, WS-520) and the scoop list (WS-518).
+- The user (22 Dec 14:20): "Blue Plane should be called dart 20 and blue plane 4 dart 40". A name change only: each
+  card's "name" fields, the plane list, GATE PLANELISTS' table keys. File paths and registrations (DART20, DART40)
+  stay; each card is otherwise the user's json byte for byte.
+- Row 124 "Dart 40" (list "original", reg DART40, builds/player/blue_plane_4_2026-12-20.json): the official order
+  123, 124, 125, 126 (only add).
+- ITS COOLING, today's code: cool.climb FAIL 0.66 x the air needed (limit: the outlet, its pusher face round the
+  spinner), cool.taxi WARN 0.69. cool.climb is a SAFE-tier row: the bench reads "FLIES, BUT THE DESIGN FAILS", the
+  airworthiness certificate is WITHHELD and the commercial one fails. It flies. The Dart 20: cool.climb WARN 1.04
+  (certified, with a note).
+- GATE LIVERYSTICKERS: the Dart 40 wears one sticker of its own (vn1), in the table beside the Dart 20 and the Baron
+  (a card-only red, fixed there, nothing re-pinned).
+- PICTURES: thumbs + heroes + fiches + physics for list_123 (its new name) and list_124, on this tree built (A0's GPU
+  slot 22 Dec 14:53): Dart 40 HELD - over yield, breaks at 6.36 g; Dart 20 5.94 g. The built files are newcards-4's
+  byte for byte (b673845fad95: the plane list and the cards are not build inputs).
