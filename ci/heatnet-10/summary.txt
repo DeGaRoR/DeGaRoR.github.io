@@ -1330,16 +1330,16 @@ BENCHTIME        line0  SKIPPED-TIMING (withheld by the runner: its verdict is w
   PER ROW: 1 same word for word / 0 NEW (card only) / 0 only on master
     [same]   FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
 
-### UISMOKE-PHONEFLY: ours NO VERDICT (THROW) | master PENDING [base log: base.log]
+### UISMOKE-PHONEFLY: ours NO VERDICT (THROW) | master NO VERDICT (THROW) [base log: base-extra-c.log (see summary head)]
   ours GATE: (no GATE line: THROW)
-  base GATE: 
+  base GATE: (no GATE line: THROW)
   OUR ROWS (1):
     GATE UISMOKE: FAIL
-  MASTER ROWS (0):
-  OUR ROWS NOT WORD FOR WORD ON MASTER (1):
+  MASTER ROWS (1):
     GATE UISMOKE: FAIL
-  PER ROW: 0 same word for word / 1 NEW (card only) / 0 only on master
-    [NEW]    GATE UISMOKE: FAIL
+  OUR ROWS NOT WORD FOR WORD ON MASTER (0):
+  PER ROW: 1 same word for word / 0 NEW (card only) / 0 only on master
+    [same]   GATE UISMOKE: FAIL
 
 ### TREECRASH: ours FAIL | master FAIL [base log: base-extra-b.log (see summary head)]
   ours GATE: [shard 0/3] GATE TREECRASH: PASS | [shard 1/3] GATE TREECRASH: FAIL | [shard 2/3] GATE TREECRASH: FAIL
