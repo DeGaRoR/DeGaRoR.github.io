@@ -1,13 +1,14 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T20:57:12Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.05 2.04 2.07
+- State: ALIVE. Updated: 2026-12-23T21:24:44Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.00 2.05 2.07
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-tfcap (Deform, 20:58Z: LS4 G/H/I/J + Beaver/C172 H/I on 6c2cdc8f1a; out claude/ci-results-deform-tfcap), then deform-stabtie.
-- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (14:42Z): pl-ft2-1 (4f3fef74d) and pl-ft2-2 (53403ca50, the base) (* Perf Lead, release tree, 14:49Z; FIRST, after its current gate run), then ws554e-g2 (7578d383c vs master 89699ed6c; PRECISE, GARAGEBUGS and GARAGEBUGS-PAGE are SKIPPED-BROWSER), then pl-prelink-7 (1a2af77a5), pl-prelink-5 (55b941c15, the base), pl-prelink-4 (e986283ee). PROGRAMS is SKIPPED-BROWSER.
+- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (14:42Z): ws554e-g2 (7578d383c vs master 89699ed6c; PRECISE, GARAGEBUGS and GARAGEBUGS-PAGE are SKIPPED-BROWSER), then pl-prelink-7 (1a2af77a5), pl-prelink-5 (55b941c15, the base), pl-prelink-4 (e986283ee). PROGRAMS is SKIPPED-BROWSER.
 - Three helpers (FNgppx, GLRg22, JLK2c) were briefed for one job only and handed back ws554e-g2, pl-prelink-4/5/7 and reds-pmbis-1 untouched; I saw it at 14:41Z. Nothing was run for them before then. The jobs are re-routed: see the lines above and below.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
+- ALSO HERE (21:26Z, beside the bisect): pl-ft2-1 (4f3fef74d) and pl-ft2-2 (53403ca50) (* Perf Lead, release tree, 14:49Z). I took them back from the fly helper, which had not reached them in 6.5 h.
 - RUNNING HERE (18:57Z): reds-pmbis-2 (* A0 REDS: the PILOTMATRIX bisect again with STEP_CUT=3600, ref 2d6f3f109; partial pushes every ~20 min). Then snow-detail-1's core (its first chunk was cut twice, 18:32Z and 18:57Z, and restarts after).
 - After the bisect: snow-detail-1's part 3, the core tier on 89a780345 (459 gates; node only, in chunks with partial pushes; browser and timing gates SKIPPED), then the rest of the queue.
 - 10:05Z DISK FULL on my box (worktrees of 3.8 GB each). I removed the finished worktrees (hk-base, hk-card, probe-master, rlock, and a half-made pl-labdrag-g2 left by the 03:02Z restart), so 21 GB is free. New worktrees are sparse (flyDiy plus the root files only).
