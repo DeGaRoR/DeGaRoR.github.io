@@ -4117,8 +4117,13 @@ function make(THREE, scene, world, rec0, opts) {
     const e = grp.matrixWorld.elements;
     return { x: e[12], z: e[14], yaw: Math.atan2(e[8], e[0]), y0: e[13], shape };
   }
+  // CAR-SHAPE (16 Dec 2026): A VEHICLE'S CELL IS 7 CM (OBSTACLES.propCell), wherever it stands - by a house, in a lot, placed by
+  // the editor, on the road. One rule, here, read from the model's own name (props.js propPlace 'prop:<key>'; a traffic car's
+  // hitShare is its key); the callers keep their 0.5 m (their lines are lifted and hashed by the premises cook)
+  const vehCell = (grp, cell) => { const ud = grp.userData, m = /^prop:(.+)$/.exec(grp.name || ''), k = (ud && ud.hitShare) || (m && m[1]); return k && OBSTACLES.propCell(k) < cell ? OBSTACLES.propCell(k) : cell; };
   function hitAdd(grp, tag, cell, then) {
     const R = OBS(); if (!R || !grp) return 0;
+    cell = vehCell(grp, cell || 0.5);
     if (!hitReady(grp)) { PENDING_HIT.push({ grp, tag, cell: cell || 0.5, then }); return 0; }
     let air = null;
     if (tag === 'item' && grp.userData && grp.userData.hitPieces) try { air = piecesOf(grp); } catch (e) { console.warn('obstacle: the pieces of an item', e && e.message); }

@@ -1309,13 +1309,19 @@ const WATER = (() => {
   // the stand with the sea behind a hangar) pays nothing; one where a sliver of water shows draws the last capture for
   // the frames its answer takes. A context with no queries (the node harness's recording GL) answers 'seen' - the
   // capture always runs there.
-  const seen = { frame: 0, pending: [], issued: {}, any: {}, base: 0, lastAnswered: 0, lastTrue: -1, ok: null, mask: 0 };   // (frames up to `base` were never asked: no answer yet)
+  // WS-395 (22 Dec): the 10.5 s freeze of the user's log (3kqf, 2591 s) and the rig's 15-19 s repro of it. The water's hooks asked a query on EVERY
+  // water draw while the reflection was on, but only seenPoll (a capture's waterSeen) read and freed them - and no capture looks above the ceiling or
+  // far from the sea. So a 12-26 min stretch without a capture piled up tens of thousands of queries, and the first capture after it walked and freed
+  // them all: the GPU process busy ~15 s (renderer blocked on a full command buffer). Now a draw asks only while the answers are read (a poll in the
+  // last second) and never past SEEN_CAP pending; the first capture after a gap answers "in doubt" as a fresh start does (seenDoubt: capture).
+  const SEEN_CAP = 512, SEEN_FRESH_MS = 1000;
+  const seen = { frame: 0, pending: [], issued: {}, any: {}, base: 0, lastAnswered: 0, lastTrue: -1, ok: null, mask: 0, pollT: -1e12, dropped: 0 };   // (frames up to `base` were never asked: no answer yet)
   function seenOk() {
     if (seen.ok === null) { const gl = timer.gl; seen.ok = !!(gl && typeof gl.createQuery === 'function' && typeof gl.beginQuery === 'function' && gl.ANY_SAMPLES_PASSED_CONSERVATIVE); }
     return seen.ok;
   }
   function seenPoll() {
-    const gl = timer.gl, keep = [];
+    const gl = timer.gl, keep = []; seen.pollT = performance.now();
     for (const h of seen.pending) {
       if (gl.getQueryParameter(h.q, gl.QUERY_RESULT_AVAILABLE)) { if (gl.getQueryParameter(h.q, gl.QUERY_RESULT)) seen.any[h.f] |= h.k; gl.deleteQuery(h.q); seen.issued[h.f]--; }
       else keep.push(h);
@@ -1992,7 +1998,7 @@ const WATER = (() => {
     // (G2830: the same hooks ask whether the draw left a pixel - THE WATER SEEN - while the mirror is live; one query of a
     // kind at a time, and the two kinds are different targets, so the timer and the occlusion nest freely)
     mesh.onBeforeRender = (r3, s3, c3, g3, m3, group) => {
-      if ((MIR.mode === 'live' || MIR.mode === 'auto') && seenOk()) { const gl = timer.gl; oq = gl.createQuery(); ok = ownBit(kind, group); ot = MIR.own ? gl.ANY_SAMPLES_PASSED : gl.ANY_SAMPLES_PASSED_CONSERVATIVE; gl.beginQuery(ot, oq); }   // (?mirown: the exact answer)
+      if ((MIR.mode === 'live' || MIR.mode === 'auto') && seenOk() && (seen.pending.length < SEEN_CAP && performance.now() - seen.pollT < SEEN_FRESH_MS || (seen.dropped++, false))) { const gl = timer.gl; oq = gl.createQuery(); ok = ownBit(kind, group); ot = MIR.own ? gl.ANY_SAMPLES_PASSED : gl.ANY_SAMPLES_PASSED_CONSERVATIVE; gl.beginQuery(ot, oq); }   // (?mirown: the exact answer)
       // (PERF-1 P1: the timer on the frames the flight recorder gives the subsystems - FLIGHT_REC.gpuMay)
       if (!timer.on || !timer.ext || !(typeof FLIGHT_REC === 'undefined' || !FLIGHT_REC.gpuMay || FLIGHT_REC.gpuMay())) return; q = timer.gl.createQuery(); timer.gl.beginQuery(timer.ext.TIME_ELAPSED_EXT, q); };
     mesh.onAfterRender = (r3, s3, c3, g3, m3, group) => {

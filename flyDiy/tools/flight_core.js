@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 7a959df95befc57a
+// body-sha256: 95a7e78978130e6d
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -7692,28 +7692,26 @@ function siteRunwayModel(aero, world, opts) {
       line.push([d, g, h]);
       if (g > reqGs) { reqGs = g; obst = { d, h: Math.round(h * 10) / 10 }; }
     }
-    let reqClimb = Infinity, climbObst = null, climbTurn = 0, climbNeed = null;
+    let reqClimb = Infinity, climbObst = null, climbTurn = 0;
     const dTurn = 300;
     for (const turn of [0, -1, 1]) {
       const a = turn * 0.5236, ca = CORE_MATH.cos(a), sa = CORE_MATH.sin(a);
       const ut = [u[0] * ca - u[1] * sa, u[0] * sa + u[1] * ca];   // the track, turned
       const P0 = [far.x + u[0] * dTurn, far.z + u[1] * dTurn];     // where the turn begins
       let req = 0, ob = null;
-      const need = [];
       for (const d of ds) {
         if (d > climbReach) break;
         const straight = d <= dTurn;
         const v = straight ? u : ut, o = straight ? [far.x, far.z] : P0, dd = straight ? d : d - dTurn;
         const h = across(o[0], o[1], v, dd);
         const g = (h + clear - screen - farH) / d;
-        need.push([d, h + clear - screen - farH]);
         if (g > req) { req = g; ob = { d, h: Math.round(h * 10) / 10 }; }
       }
       // straight wins a tie (a turn costs height too); a turn only when it clearly pays
-      if (req < reqClimb - (turn ? 0.005 : 0)) { reqClimb = req; climbObst = ob; climbTurn = turn; climbNeed = need; }
+      if (req < reqClimb - (turn ? 0.005 : 0)) { reqClimb = req; climbObst = ob; climbTurn = turn; }
     }
     dir.push({ k, u, thr: [thr.x, thr.z], td: [td.x, td.z], aim: [aim.x, aim.z],
-               reqGs: Math.round(reqGs * 1e4) / 1e4, obst, reqClimb: Math.round(reqClimb * 1e4) / 1e4, climbObst, climbTurn, climbNeed,
+               reqGs: Math.round(reqGs * 1e4) / 1e4, obst, reqClimb: Math.round(reqClimb * 1e4) / 1e4, climbObst, climbTurn,
                grade: Math.round(grade * sg * 1e4) / 1e4, thrH: Math.round(thrH * 10) / 10, farH: Math.round(farH * 10) / 10 });
   }
   // G3914 (PILOT-1 P3): THE SLOPE OVER THE FINAL THAT IS FLOWN. reqGs reads 6 km of ground, and a straight line from the threshold
@@ -7724,7 +7722,7 @@ function siteRunwayModel(aero, world, opts) {
     for (const [d, g, h] of scans[k]) { if (d > dMax) break; if (g > reqGs) { reqGs = g; obst = { d, h: Math.round(h * 10) / 10 }; } }
     return { reqGs: Math.round(reqGs * 1e4) / 1e4, obst };
   };
-  return { R, hAt, grade, dir, ground, floor, reqTo, screen };
+  return { R, hAt, grade, dir, ground, floor, reqTo };
 }
 // THE DIRECTION, SCORED. One number per direction over the model, a wind
 // and the aeroplane's limits (`lim`: gs, gsMax, gammaClimb, LDGrun, TORun,
@@ -7779,29 +7777,12 @@ function siteScoreDirections(model, wind, lim, pref, oneWay) {
     // GO-AROUND. A one-way strip is one because a hill stands past it; the cone's -1000 there outweighed the one-way's -500 and the
     // aeroplane landed the closed way: the C172 and the Jodel at Jolene AFB, the Cub at w4 DOWN 21 %, four at Jumbo Mine (14 of 160
     // cases, GATE ONEWAYLAND). It lands the named way and says what the go-around lacks; a strip with two ways is scored as before
-    // PILOT-REDS (22 Dec, GATE LINEUP's G772 row - "calm air leaves by the V's right arm for 31"): A TAKE-OFF'S CLIMB-OUT BEGINS WHERE IT
-    // REACHES THE SCREEN, NOT AT THE FAR END. The cone above is read from the far end at the screen height, as if the aeroplane left the
-    // ground at the end of the strip: right for a go-around, which begins low over the runway, and for a strip as long as the take-off.
-    // A take-off's flight path begins at the end of its take-off distance (the screen height reached: CS-23 / FAR 23's reference zero), and
-    // on a longer strip every metre left over is climbed too. Jolene AFB's 31: a 12 m tree 162 m past the end (HOME's own clearance runs
-    // 60 m) asked the Cub 6.3 % from the far end and cost 10.7 points - ten times the taxi km G772 weighs - so calm air took the 1.5 km way
-    // round; the Cub is at the screen 2.1 km before that end, and the same tree asks 0.8 %. The distance to the screen is the sheet's own:
-    // TORun (the roll + the air to 2.5 m) and the rest of the screen at the climb the scorer allows (lim.gammaClimb, the short side)
-    let reqClimb = D.reqClimb;
-    if (!land && lim.TORun > 0 && Array.isArray(D.climbNeed) && model.R && climb > 0 && Number.isFinite(climb)) {
-      const run = model.R.len - (lim.TORun + Math.max(0, (model.screen ?? 15) - 2.5) / climb);
-      if (run > 0) {
-        let r = 0;
-        for (const [d, n] of D.climbNeed) r = Math.max(r, (n + (D.grade || 0) * run) / (d + run));
-        reqClimb = Math.min(reqClimb, Math.round(r * 1e4) / 1e4);
-      }
-    }
     if (inWay) { if (D.reqClimb > climb) why.push('the one way in, its go-around needs ' + (D.reqClimb * 100).toFixed(1) + '% climb'); }
     // BOWL-LAND: where the approach itself is past the aeroplane's the final is the short one from inside the hills, committed: no go-around to weigh
     // (Rufus took w11's other way for its climb-out - the way where no circle fits)
-    else if (land && reqGs > gsMax && reqClimb > climb) why.push('go-around needs ' + (reqClimb * 100).toFixed(1) + '% climb, not weighed');
-    else if (reqClimb > climb) { sc -= 1000 + (land ? 0 : 100 * Math.min(50, (reqClimb - climb) / Math.max(1e-3, climb))); why.push((land ? 'go-around' : 'climb-out') + ' needs ' + (reqClimb * 100).toFixed(1) + '% climb'); }
-    else if (reqClimb > 0.5 * climb) { sc -= 100 * (reqClimb - 0.5 * climb) / climb; why.push('climb-out ' + (reqClimb * 100).toFixed(1) + '%' + (D.climbTurn ? (D.climbTurn > 0 ? ' turning right' : ' turning left') : '')); }
+    else if (land && reqGs > gsMax && D.reqClimb > climb) why.push('go-around needs ' + (D.reqClimb * 100).toFixed(1) + '% climb, not weighed');
+    else if (D.reqClimb > climb) { sc -= 1000 + (land ? 0 : 100 * Math.min(50, (D.reqClimb - climb) / Math.max(1e-3, climb))); why.push((land ? 'go-around' : 'climb-out') + ' needs ' + (D.reqClimb * 100).toFixed(1) + '% climb'); }
+    else if (D.reqClimb > 0.5 * climb) { sc -= 100 * (D.reqClimb - 0.5 * climb) / climb; why.push('climb-out ' + (D.reqClimb * 100).toFixed(1) + '%' + (D.climbTurn ? (D.climbTurn > 0 ? ' turning right' : ' turning left') : '')); }
     if (pref) { const pl = Math.hypot(pref[0], pref[1]) || 1, p = (D.u[0] * pref[0] + D.u[1] * pref[1]) / pl; sc += 0.5 * p; if (oneWay && p < 0) { sc -= 500; why.push('one-way'); } }
     out.push({ k: D.k, score: Math.round(sc * 100) / 100, why });
   }
@@ -8006,13 +7987,9 @@ const GP_CLEAR = 1.5, GP_HALF_DEFAULT = 6.0;
 // 5.93, the Four-engine starter 0.51 / 6.01; all inside the table's envelope, so FLEET_SPOT_FOOT does not move)
 // (the Archaeopteryx to 6.5 (L40c, 15 Nov): its 13 m wing since the weight path - 6.50 m drawn; inside the table's
 // envelope, FLEET_SPOT_FOOT does not move)
-// (PILOT-REDS 22 Dec, TAXICLEAR 1: the Chinook-alike's row to its own drawn nodes - designBake on master 28eb53644 draws
-// half 5.30 m (WF, the wing's tip node; span 10.6) and tail 5.46 m against the row's 4.9 / 5.2, short since the stock Chinook
-// was re-imported from its corrected file (8-9 Dec); nose 0.30 m stays inside 0.4. Rounded up: [5.3, 0.4, 5.5]; inside the
-// table's envelope, FLEET_SPOT_FOOT does not move. Its parked o64 on Jolene now plans round its true wing)
 const GP_PARKED_FOOT = {   // [half-span, nose + prop ahead of the mount, tail behind it], metres
   cub: [5.4, 1.3, 5.5], pietenpol: [4.4, 0.9, 5.6], tigermoth: [4.5, 0.9, 5.6], stearman: [4.9, 1.0, 5.5], pittsAlike: [3.3, 0.9, 4.4],
-  sesqui: [5.0, 0.9, 5.6], jodel: [4.2, 1.4, 4.5], c172: [5.5, 1.5, 6.1], chinook: [5.3, 0.4, 5.5], caravan: [7.0, 2.1, 6.6],
+  sesqui: [5.0, 0.9, 5.6], jodel: [4.2, 1.4, 4.5], c172: [5.5, 1.5, 6.1], chinook: [4.9, 0.4, 5.2], caravan: [7.0, 2.1, 6.6],
   rv: [4.9, 0.9, 5.7], savannah: [4.6, 0.9, 5.4], ul1: [4.7, 0.9, 5.4], floatplane: [5.9, 1.2, 5.8], pusherPod: [4.6, 0.6, 5.7],
   motorglider: [6.5, 0.9, 5.0], radial: [5.5, 0.9, 5.8], etrainer: [4.5, 0.9, 5.6], ttail: [5.5, 0.9, 5.8], vtail: [5.5, 0.9, 5.9],
   mw5: [4.7, 0.6, 5.6], archaeopteryx: [6.5, 0.6, 5.5], da62: [7.0, 0.7, 6.1], twinBush: [8.0, 0.7, 7.1], skymaster: [5.5, 0.9, 6.2],
@@ -8212,16 +8189,6 @@ function sitePattern(aero, site, opts) {
       const hs = add('hold0s', at(ex, ez, d, GP_FILLET), 'hold', { hdg: Math.atan2(d[1], d[0]) });
       link(c0, hs);
       routes.out[0] = [st].concat(ids, [c0, hs]);
-    } else if (inEntry > inHold + GP_FILLET) {
-      // PILOT-REDS (22 Dec, GATE DESTTO 'store:cub outside: took off (30 m up)', 300 s): AN ENTRY PAST THE HOLD BACKTRACKS
-      // TO THE END'S U-TURN. HOME's declared way out meets the centreline 1.39 km in from end0, past hold0 (110 m in): out[0]
-      // ran from there straight to hold0 and stopped on it facing end0, the wrong way - the user's Cub, stored on the apron,
-      // then turned on the 45 m runway in a 57 s dance (a circle begun, a pivot 13 m off, a 110 m walk past the hold to the
-      // centreline, two holds) and rolled at 281 s (still air, end0 the way out: a 0.4 % downhill run and a 2.7 % climb-out
-      // against 6.3 %). Such an entry now goes on along the runway to back[0] - the lane U-turn at the end, then lined up
-      // on hold0 - as out[1] always did by back[1]. An entry short of the hold (or within a fillet of it) keeps the route to the bit
-      link(c0, 'l0a');
-      routes.out[0] = [st].concat(ids, [c0]).concat(routes.back[0]);
     } else {
       routes.out[0] = [st].concat(ids, [c0, holds[0]]);
     }
@@ -16475,6 +16442,15 @@ const OBSTACLES = (() => {
   // red). Every index is floor(x / cell) less the grid's integer origin, so a point's column is the same in any grid; SNAP
   // (a millionth of a cell) only absorbs the last bits of two matrices' products for a vertex lying exactly on a line.
   const SNAP = 1e-6;
+  // THE CELL OF A PLACED PROP (CAR-SHAPE, 16 Dec 2026): a VEHICLE is cut in 7 cm cells, everything else in 0.5 m as before.
+  // A 0.5 m cell stood up to half a metre past a car's bodywork: the user's car at HOME was 1.06 m wide to a side and its
+  // shape 1.50 m, a Cessna's tail broke on the 0.44 m between them. The overhang is a cell's diagonal at most: 0.099 m at
+  // 7 cm (A0: no contact further than 0.1 m from a car). Convex slices (the parked aeroplanes' way) were measured on the 59
+  // vehicle models too: 0.34 m off at the median (a car's flanks, arches and cab are not convex) and twice the query. A query
+  // reads one column whatever the cell, so the solver pays nothing; the cost is the raster's build and its bytes
+  // (3 ms, 27 KB a vehicle at the median). GATE OBSTACLE 3b.
+  const VEHICLE = /^(car|auto|truck|machine|tractor)_/, VEHICLE_CELL = 0.07;
+  const propCell = key => (VEHICLE.test(key || '') ? VEHICLE_CELL : 0.5);
   const lattice = (x, cell) => Math.floor(x / cell + SNAP);
   function rasterise(pos, idx, cell, opts) {
     const B = opts && opts.base && opts.base.cell === cell ? opts.base : null;
@@ -16508,14 +16484,14 @@ const OBSTACLES = (() => {
       if (y > hi[k]) hi[k] = y;
     };
     // every triangle sampled on a barycentric lattice at half a cell (its vertices always)
-    const step = cell * 0.5;
+    const step = cell * 0.5, cap = cell < 0.5 ? 512 : 64;   // (CAR-SHAPE: 64 samples left holes in a lorry's side at 7 cm; 64 stays for the 0.5 and 1 m shapes, to the bit)
     for (let t = 0; t < nTri; t++) {
       const a = idx ? idx[t * 3] : t * 3, b = idx ? idx[t * 3 + 1] : t * 3 + 1, c = idx ? idx[t * 3 + 2] : t * 3 + 2;
       const ax = pos[a * 3], ay = pos[a * 3 + 1], az = pos[a * 3 + 2];
       const bx = pos[b * 3], by = pos[b * 3 + 1], bz = pos[b * 3 + 2];
       const cx = pos[c * 3], cy = pos[c * 3 + 1], cz = pos[c * 3 + 2];
       const e1 = Math.hypot(bx - ax, bz - az), e2 = Math.hypot(cx - ax, cz - az), e3 = Math.hypot(cx - bx, cz - bz);
-      const n = Math.min(64, Math.max(1, Math.ceil(Math.max(e1, e2, e3) / step)));
+      const n = Math.min(cap, Math.max(1, Math.ceil(Math.max(e1, e2, e3) / step)));
       for (let u = 0; u <= n; u++) for (let v = 0; v <= n - u; v++) {
         const fu = u / n, fv = v / n, fw = 1 - fu - fv;
         mark(ax * fw + bx * fu + cx * fv, ay * fw + by * fu + cy * fv, az * fw + bz * fu + cz * fv);
@@ -16954,6 +16930,13 @@ const OBSTACLES = (() => {
   // Far off (25 m), the grid's own distance field (the 3-4 chamfer, a cell or so out) + the gap to the grid; nearer, exact:
   // the occupied cells' squares within that estimate (the census's own measure, tools/_taxiclear_lib gridShape); a parked
   // aeroplane's pieces by their plan boxes. 0 on the footprint. The ground planner's question (43_pilot.js), never the solver's
+  // CAR-SHAPE: at 7 cm the window below is thousands of cells. The nearest cell to a point off the footprint is always one of
+  // its rim (an occupied cell with a free neighbour), so a fine shape keeps the list of its rim, made once: the same answer
+  function rimOf(S) {
+    const out = [], occ = (i, j) => i >= 0 && j >= 0 && i < S.nx && j < S.nz && S.hi[j * S.nx + i] >= S.lo[j * S.nx + i];
+    for (let j = 0; j < S.nz; j++) for (let i = 0; i < S.nx; i++) if (occ(i, j) && !(occ(i - 1, j) && occ(i + 1, j) && occ(i, j - 1) && occ(i, j + 1))) out.push(i, j);
+    return Int32Array.from(out);
+  }
   function planDist(rec, px, pz) {
     const S = rec.shape;
     const dx = px - rec.x, dz = pz - rec.z;
@@ -16969,6 +16952,16 @@ const OBSTACLES = (() => {
     const est = S.d[j * S.nx + i] + Math.hypot(lx - cx, lz - cz);
     if (est > 25) return est;
     // near a footprint, exact: the occupied cells (squares) within the field's estimate + 2 cells of the point
+    if (cs < 0.5) {
+      const ii = Math.floor((lx - S.ox) / cs), jj = Math.floor((lz - S.oz) / cs);
+      if (ii >= 0 && jj >= 0 && ii < S.nx && jj < S.nz && S.hi[jj * S.nx + ii] >= S.lo[jj * S.nx + ii]) return 0;
+      const E = S.rim || (S.rim = rimOf(S)); let m = Infinity;
+      for (let n = 0; n < E.length; n += 2) {
+        const ax = S.ox + E[n] * cs, az = S.oz + E[n + 1] * cs, ex = Math.max(ax - lx, lx - ax - cs, 0), ez = Math.max(az - lz, lz - az - cs, 0);
+        const d = ex * ex + ez * ez; if (d < m) m = d;
+      }
+      return Math.sqrt(m);
+    }
     const r = Math.max(0, est) + 2 * cs;
     const i0 = Math.max(0, Math.floor((lx - r - S.ox) / cs)), i1 = Math.min(S.nx - 1, Math.floor((lx + r - S.ox) / cs));
     const j0 = Math.max(0, Math.floor((lz - r - S.oz) / cs)), j1 = Math.min(S.nz - 1, Math.floor((lz + r - S.oz) / cs));
@@ -17032,7 +17025,7 @@ const OBSTACLES = (() => {
     };
     return api;
   }
-  return { rasterise, lattice, box, penetration, planDist, make, BIN, MARGIN, hull, pieces, sdist, aircraftPieces, aircraftShape, parkedDrawn };
+  return { propCell, VEHICLE_CELL, rasterise, lattice, box, penetration, planDist, make, BIN, MARGIN, hull, pieces, sdist, aircraftPieces, aircraftShape, parkedDrawn };
 })();
 
 // ---- TREE_HITS (G1330, TREE-HITBOX) - THE TREES YOU SEE ARE THE TREES YOU HIT ---------------------------------------
@@ -28100,18 +28093,8 @@ function routePerf(sheet, A, bankLim) {
 }
 const routeSpeedOf = (pt, perf) => (pt && pt.V != null) ? Math.max(perf.Vmin, Math.min(perf.Vmax, pt.V)) : perf.V;
 // the capture radius of point i: the fly-by's own miss at that corner (R (1/cos(t/2) - 1), the turn of t rad at
-// the turn radius at the point's speed) plus 80 m, at least 150 m; the last point (no corner) and a fly-over 150 m. WP1's corner is
+// the turn radius at the point's speed) plus 80 m, at least 150 m; the last point (no corner) 150 m. WP1's corner is
 // the join's: `prev` ({ x, z }) is where its leg comes from (the field before the start, the join's start in flight)
-// PILOT-REDS (22 Dec, GATE ROUTE fly:metal, A0's (a')): A DRAWN CORNER SHARPER THAN 120 DEG IS A FLY-OVER. PANS-OPS (ICAO
-// Doc 8168) and the RNAV design rules allow a fly-by up to a 120 deg turn; past that the anticipation runs away (R tan(t/2),
-// 3.7 R at 150 deg) and the turn cuts so far inside that the point is never near: a fly-over is designed. From Jolene AFB's
-// near end (the LINEUP G772 departure, c0efb2e30) the gate route's WP1 asks the metal Cessna ~150 deg: it left the leg
-// 1.76 km short, still +18.6 m on the descent to the point, passed it 1 km off at +33 m, and the switch's climb to WP2 took the
-// vertical speed 0.61 m/s past its limit. The pilot now flies such a leg to the point (no anticipation, no fillet) at the
-// point's own height (the plan arrives there), then turns; its capture is the fly-over's, 150 m. 120 deg and under: as before
-const ROUTE_FLYOVER_T = 2 * Math.PI / 3;
-// the turn (rad, 0..pi) at p from the leg a->p onto p->b ([x, z] each)
-const routeTurnOf = (a, p, b) => { const u1 = Math.atan2(p[1] - a[1], p[0] - a[0]), u2 = Math.atan2(b[1] - p[1], b[0] - p[0]); return Math.abs(Math.atan2(CORE_MATH.sin(u2 - u1), CORE_MATH.cos(u2 - u1))); };
 function routeCaptureR(route, i, perf, prev) {
   const P = route.pts, p = P[i], a = P[i - 1] || (i === 0 ? prev : null), b = P[i + 1];
   if (!p || !a || !b) return 150;
@@ -28119,7 +28102,6 @@ function routeCaptureR(route, i, perf, prev) {
   const t = Math.abs(Math.atan2(CORE_MATH.sin(u2 - u1), CORE_MATH.cos(u2 - u1)));
   const V = Math.min(routeSpeedOf(p, perf), routeSpeedOf(b, perf));
   const R = V * V / (9.81 * Math.tan(perf.bank || 0.30)) * 1.15;
-  if (t > ROUTE_FLYOVER_T) return 150;   // a fly-over (ROUTE_FLYOVER_T): the point itself, 150 m like the last
   return Math.max(150, R * (1 / CORE_MATH.cos(Math.min(t, 2.6) / 2) - 1) + 80);
 }
 
@@ -28658,7 +28640,7 @@ function makeServos(sim, def, opts) {
     thCA: 0, phCA: 0, vsF: 0, thcI: 0.06, Ith: 0, It: 0, thrC: 0.6,
     IthMax: G.IthMax0, IthMaxT: G.IthMax0, IthGain: null, pitchK: 1, pitchDK: 1, deFloor: 0, oscK: 1, oscScore: 0, yawOscK: 1, yawOscScore: 0,
     eTrim: 0, phBias: 0, drTrim: 0, betaIK: 1, gI: 0, gIT: -1e9, bdOn: false, aDe: 0, aDa: 0, aDr: 0, tailUp: false, thrCap: 1,
-    dcI: 0, dcT: -1, xwK: 0, xwV: 1, taxiI: 0, taxiLastT: -1e9, taxiHdgF: null, taxiHdgT: -1e9,
+    dcI: 0, dcT: -1, taxiI: 0, taxiLastT: -1e9, taxiHdgF: null, taxiHdgT: -1e9,
   };
   let init = false, thF = 0, phF = 0, thP = 0, phP = 0, eP = 0, eAP = 0;
   let yawPrev = null, yawDir = 0, yawExt = 0, yawT = -1e9, yawScoreT = -1e9;   // RUDDER-CHATTER: the rudder's, the same way
@@ -29045,29 +29027,8 @@ function makeServos(sim, def, opts) {
     // yaw on the roll; P-D alone held it with a standing error: the metal Cessna rotated 4.1 deg off its heading),
     // forgotten when the steer was not flown a step ago, and handed to the air's slip trim so the lift-off is bumpless
     const t = now();
-    // PILOT-REDS (22 Dec; GATE DMGTYRE's crosswind roll-out = PILOTMATRIX cub:HOME:x4, G1845 "the pilot's P+D rudder has no
-    // anticipation of the weathercock"): A TAILDRAGGER'S ROLL-OUT KEEPS THE CROSSWIND'S RUDDER IT TOUCHED DOWN WITH. The flare's
-    // decrab held the nose on the line against the air's sideslip with a standing rudder (the user's Cub at 5 m/s across:
-    // +0.22 at 17 m/s, 16 deg of sideslip); the ground law began from P+D on the heading alone, so the rudder fell to 0.16 at the
-    // touch, the very moment the fin's weathercock met wheels whose CG is behind them - the nose swung 16 deg in 4 m/s, and in 5
-    // m/s 37 deg with the rudder then on its stop, back through 51 (bars 15). A pilot keeps the downwind rudder through the touch
-    // and adds to it as the speed falls (the sideslip grows: FAA-H-8083-3C ch. 8, the crosswind after-landing roll). Here: at
-    // the first ground frame after the decrab, the decrab's standing rudder (its integral, -dcI: the rudder it holds with the
-    // nose on the line, not the correction of the moment - the filtered command read a flare's last -5 deg catch as 0.08) per
-    // unit of the wind's sideslip (xwK, signed as measured: no sign is assumed), then that rudder on the wind's sideslip asin(wX / V) as the speed falls, faded by
-    // (V / V_touch)^2 (the fin's moment and the rudder's scale with q, the tailwheel's does not: at a walk it steers alone).
-    // A taildragger on its wheels with the throttle closed (a take-off's roll keeps G3077's law); no decrab, no crosswind,
-    // a tricycle (its CG ahead of the mains damps the swing P+D catches) or the water: 0, the old law to the bit
-    if (t - S.gIT > 0.1) {
-      S.gI = 0; S.xwK = 0;
-      if (!trike && !onWater && F && t - S.dcT < 0.1) {
-        const b0 = Math.asin(clamp(servoCrossWind(o, F) / Math.max(V, 1), -1, 1));
-        if (Math.abs(b0) > 0.03) { S.xwK = -S.dcI / b0; S.xwV = Math.max(V, 1); }
-      }
-    }
+    if (t - S.gIT > 0.1) S.gI = 0;
     S.gIT = t;
-    if ((c.thr || 0) > 0.3 || onG === 0) S.xwK = 0;
-    const xwFF = S.xwK && F ? S.xwK * Math.asin(clamp(servoCrossWind(o, F) / Math.max(V, 1), -1, 1)) * Math.min(1, (V / S.xwV) ** 2) : 0;
     // G2450 (EAST-POINT-DEPART): ...UNDER POWER ONLY. The swirl and the P-factor it trims scale with the power; on a
     // landing's roll-out (the throttle closed) there is no standing yaw, and the integral only lagged the heading loop:
     // the user's Cub on 02/20 with 2.4 m/s behind it swung +10 -> -22 -> +49 deg (a ground loop, GATE TOUR's land tour,
@@ -29081,7 +29042,7 @@ function makeServos(sim, def, opts) {
     if ((c.thr || 0) > 0.3) { if (!hold) S.gI = clamp(S.gI + g('steerI') * e * S.dt, -g('steerIMax'), g('steerIMax')); }
     else S.gI -= S.gI * Math.min(1, S.dt / 1.0);
     S.drTrim = clamp(-S.gI, -g('drTrimMax'), g('drTrimMax'));
-    c.dr = clamp(-kP * e - kD * S.eR - S.gI + xwFF, -drMax, drMax);
+    c.dr = clamp(-kP * e - kD * S.eR - S.gI, -drMax, drMax);
     // G3077 (TORQUE-RETUNE-66): THE TOE BRAKE WHEN THE RUDDER RUNS OUT (FAA-H-8083-3: differential braking where the rudder
     // alone cannot hold the direction). Under power on the wheels, the heading demand past the rudder's stop goes to the
     // brake on the side the nose must turn to (G1938's brakeD: > 0 yaws as dr > 0 does), brakeDK per unit of rudder
@@ -30395,7 +30356,7 @@ function makePilot(sim, def, world, opts) {
     const site = (siteOrTaxiOut && !Array.isArray(siteOrTaxiOut)) ? siteOrTaxiOut : null;
     ap.site = site;
     ap.atHold = (opts && opts.atHold) || null;
-    ap.path = null; ap.pathI = 0; ap.stopAfterLineup = false; ap.taxiIn = false; holdN = 0; planN = 0; ap.pivSpot = null; ap.pivSpotT = null; ap.pivSg = 0; ap.holdBack = false; ap.valleyHdg = null; ap.valleyChecked = false; ap.climbHold = null; ap.toWaitT = null; ap.flareGuard = null; ap.flareGuardN = 0;
+    ap.path = null; ap.pathI = 0; ap.stopAfterLineup = false; ap.taxiIn = false; holdN = 0; planN = 0; ap.pivSpot = null; ap.pivSpotT = null; ap.holdBack = false; ap.valleyHdg = null; ap.valleyChecked = false; ap.climbHold = null; ap.toWaitT = null; ap.flareGuard = null; ap.flareGuardN = 0;
     ap.taxiOut = Array.isArray(siteOrTaxiOut) && siteOrTaxiOut.length ? siteOrTaxiOut
                : (site && site.taxiOut) || null;
     to = landable(from, to);
@@ -30584,36 +30545,6 @@ function makePilot(sim, def, world, opts) {
   // G2450: the room a turn on the spot asks from a strip's end - the half-span + 1.5 m (the wing sweeps round the CG),
   // 6 m at least (the tail's swing behind the mains)
   const pivRoom = () => Math.max(6, ((def.params.gen && def.params.gen.span > 0) ? def.params.gen.span / 2 : 5) + 1.5);
-  // PILOT-REDS (22 Dec, GATE TAKEOFF 'turn-around (cub, East Point): never off the strip'): A TAILDRAGGER'S TURN AT THE END,
-  // CENTRED ON THE STRIP. Its pivot is about the inside wheel (G1938: the inside brake locked), so the CG walks one track
-  // toward the inside of the turn - the user's Cub (track 1.78 m) stopped on East Point's centreline 5.7 m from the closed
-  // end, turned left and rolled from 1.9 m off it, on the gravel apron a43 that laps the 6 m strip's left flank there
-  // (7.5 s off the strip's surface before the roll). The pilot sets the turn up as one does: the way round chosen first -
-  // toward the side whose ground at the swing's end (1-2 half-tracks out) is the strip's own, then the side clearer of solid
-  // things, else the shorter way - and the turn's spot moved a half-track to the other side, so the swing runs from one
-  // half-track off the centreline to the other (0.89 m each side for the Cub) and the wheels stay inside the middle 3.6 m
-  const halfTr = (() => {
-    const R = def && def.refs, N = def && def.nodes;
-    if (!R || !R.mains || !R.mains.length || !N) return 0;
-    let lo = Infinity, hi = -Infinity;
-    for (const i of R.mains) if (N[i]) { lo = Math.min(lo, N[i].p[2]); hi = Math.max(hi, N[i].p[2]); }
-    return hi > lo ? (hi - lo) / 2 : 0;
-  })();
-  // the way round (+1 left, pivotFly's piv.sg) for a turn about the spot L (world x, z), the nose `nose`, toward `hdgT`
-  const pivSide = (L, nose, from, hdgT) => {
-    const lf = [-nose[1], nose[0]], own = surfNow(from && from.surface);
-    const ownAt = sg => {
-      if (!(world && typeof world.surface === 'function') || !(from && from.surface != null)) return 0;
-      let n = 0;
-      for (const k of [1, 1.5, 2]) if (world.surface(L[0] + lf[0] * sg * halfTr * k, L[1] + lf[1] * sg * halfTr * k) === own) n++;
-      return n;
-    };
-    const a = ownAt(1), b = ownAt(-1);
-    if (a !== b) return a > b ? 1 : -1;
-    const sa = solidAt(L[0] + lf[0] * 3, L[1] + lf[1] * 3), sb = solidAt(L[0] - lf[0] * 3, L[1] - lf[1] * 3);
-    if (Math.min(sa, sb) < 30 && Math.abs(sa - sb) > 0.5) return sa > sb ? 1 : -1;
-    return wrapPi(hdgT - Math.atan2(nose[1], nose[0])) >= 0 ? 1 : -1;
-  };
   // G1943: THE HUMAN IN THE LOOP (a profile's skill; the expert never enters it) - the reaction's delay line on the
   // stick and pedals, the ham-fist's disturbance (an Ornstein-Uhlenbeck sequence, 0.3 s, from a fixed seed: every
   // flight of a profile is the same flight, the gates stay deterministic)
@@ -31253,38 +31184,17 @@ function makePilot(sim, def, world, opts) {
         for (let q = a0; q <= sThr + to.len; q += 5) { const h = gS(q); if (h > hTop) { hTop = h; sTop = q; } }
         const H = hTop - h0, L = sTop - a0;
         if (H < 2 || H / Math.max(1, L) < 0.03) return null;
-        // ...AND ONLY A HILL FULL POWER CANNOT START THE AEROPLANE UP FROM A STANDSTILL (the grade over its roll, below: static T/W over the
+        // ...AND ONLY A HILL FULL POWER CANNOT START THE AEROPLANE UP FROM A STANDSTILL (its steepest 10 m: static T/W over the
         // grade and 4 % of rolling drag, a 15 % margin - topAhead's own test). Elsewhere the roll up it (topAhead / flatRoll.climb)
         // takes it to the top on power whatever the arrival, and the plan's normal technique only cost the short field: the user's
         // Cub onto Skyline's 8 % (GATE ALTIPORT row 2) flew it high 7-8 m on the slope, went round twice and touched at 18.9 m/s
         // 210 m in, off the end (base: first time, 13 m/s; without the plan 12.9 m/s and rolled to the top). w4's 33 % keeps it
-        // PILOT-REDS (22 Dec, GATE UNIFY - A0's call: "judge upE's stand-start test over the distance the wheels actually cover on
-        // the roll, not the steepest 10 m. NEVER smooth the strip itself: the user wants 02/20 and the bush strips bumpy"): THE GRADE
-        // OVER THE ROLL. Skyline's steepest 10 m read 19.2 % on its 8 % strip (the bumps), so the Cub's arrival (HOME > tw_ski)
-        // was planned 'normal' and fast where the strip asks 'short'. A standstill start climbs what the wheels roll over: the
-        // steepest mean grade over the landing roll's own length (the sheet's LDGrun - the Cub's 114 m -, 100 m without a sheet,
-        // never under 20 m), the rise's whole mean where the rise is shorter than that
-        const Wr = Math.max(20, runNeed != null ? runNeed : 100);
         let gMax = 0;
-        if (L <= Wr) gMax = H / Math.max(1, L);
-        else for (let q = a0; q + Wr <= sTop + 1e-6; q += 5) gMax = Math.max(gMax, (gS(q + Wr) - gS(q)) / Wr);
-        // PILOT-REDS (22 Dec, GATE UNIFY TAIL; A0's rule above kept as it is): ...AND THE PLAN STAYS WHERE THE SHORT ARRIVAL'S
-        // ROUND-OUT ASKS MORE CLIMB THAN THE AEROPLANE HAS. The round-out onto an uphill flies parallel to the slope (GTRAM: the
-        // climb grade x the ground speed), from the short aim (10 m in) to the normal one. The user's Cessna (list:50) onto
-        // Skyline: 14 % there (the threshold's ramp, 20-40 m in) x its short arrival (1.2 Vs0 = 26.2 m/s) asks 3.9 m/s of climb
-        // against the 3.6 its sheet measured at sea level, less at 700 m. Planned short (once the stand-start test let it), it
-        // floated 8.6 s on full power from 27 to 19.5 m/s, fell in at 7.95 m/s (yields, the propeller, a ground loop). The Cub
-        // asks 2.5 of its 2.9 and lands short there (GATE UNIFY STRIP). The test: the steepest grade +-20 m (altiGrade's
-        // window) between the short and the normal aims x VApprShort in true air (/ easK) against the sheet's climbMax x
-        // easK^2 (the density ratio at the aeroplane, a first-order cut of the power). No sheet: A0's test alone
-        let gRo = 0;
-        for (let q = sThr + 10; q <= a0 + 1e-6; q += 5) gRo = Math.max(gRo, (gS(q + 20) - gS(q - 20)) / 40);
-        const shS = sheetOf(), ek = (sim.out && sim.out.easK) || 1, vSh = VApprShort();
-        const roundOK = !(shS && shS.climbMax > 0 && vSh > 0) || gRo * vSh / ek <= shS.climbMax * ek * ek;
-        if (gMax + 0.04 <= 0.85 * T0W * Math.min(1, GP.cap) && roundOK) return null;
+        for (let q = a0; q <= sTop; q += 5) gMax = Math.max(gMax, (gS(q + 5) - gS(q - 5)) / 10);
+        if (gMax + 0.04 <= 0.85 * T0W * Math.min(1, GP.cap)) return null;
         const aPush = 9.81 * (0.70 * T0W * Math.min(1, GP.cap) - 0.05);
         const vT = Math.sqrt(Math.max(0, 2 * (9.81 * H - aPush * L)) + 9);
-        return { H: Math.round(H * 10) / 10, L: Math.round(L), vT: Math.round(vT * 10) / 10, aim: a0, gMax: Math.round(gMax * 1000) / 1000, gRo: Math.round(gRo * 1000) / 1000, roundOK };
+        return { H: Math.round(H * 10) / 10, L: Math.round(L), vT: Math.round(vT * 10) / 10, aim: a0, gMax: Math.round(gMax * 1000) / 1000 };
       })();
       // STOL-PILOT: A WING THE SHEET SAYS CAN (stolSheet) LANDS SHORT ON EVERY LAND STRIP THAT IS NOT SOFT - the short-field
       // technique below and its STOL parts (the steeper power-on slope, the aim at the threshold, the three-point touchdown on
@@ -31673,9 +31583,7 @@ function makePilot(sim, def, world, opts) {
       if (!nodes.length || Math.hypot(nodes[nodes.length - 1].x - L.A[0], nodes[nodes.length - 1].z - L.A[1]) > 1) add(L.A[0], L.A[1], nodes.length ? rOf(speedOf(L), k === 0 && climbMode) : 0);
       // the corner at B turns into N at the speed the SLOWER of the two legs asks
       const Vc = N ? Math.min(speedOf(L), speedOf(N)) : speedOf(L);
-      // PILOT-REDS (A0's (a')): a drawn corner over 120 deg is flown over, not filleted (38c_route ROUTE_FLYOVER_T)
-      const flyOver = !!(N && L.drawn && N.drawn && N.A && N.B && routeTurnOf(L.A, L.B, N.B) > ROUTE_FLYOVER_T);
-      add(L.B[0], L.B[1], N && !flyOver ? rOf(Vc, k === 0 && climbMode) : 0);
+      add(L.B[0], L.B[1], N ? rOf(Vc, k === 0 && climbMode) : 0);
       if (P3_) L.rB = N ? Math.round(rOf(Vc, k === 0 && climbMode)) : 0;   // G3914: the 3-D line's fillet, the path's own
       if (L.bowl) break;
     }
@@ -31746,35 +31654,6 @@ function makePilot(sim, def, world, opts) {
   // clear, the turn here before a roll on, and the centreline before the route's nodes.
   // -> null (no turn-around, or the route clears), else { turn, first (the roll on, or null), then (the path after the
   // turn), at (the path handed to the follower now), hdg, route, pose, why }
-  // PILOT-REDS (22 Dec, GATE TAXICLEAR 11a): THE PATTERN'S U-TURN AT AN END, MOVED IN OFF THE SOLID THINGS THERE. The lane
-  // U-turn (25_airfield sitePattern: la / lb 27 kIn from the end, lc 51 kIn) is drawn from the strip alone; a solid thing ON
-  // the strip's end is met by its footprint, never its centre (the user, 15 Dec: "leave the shed - the plane is wrong").
-  // The metal Cessna on Cabin Lake Meadow (w11, 235 x 7 m) backtracked to end1 and turned 14.4 m from it, where the field
-  // shed s82 covers the strip's last 5.88 m: drawn 3.09 m off the shed, the wheels' widening of a 2 m-wide U-turn 1.24 m
-  // into it (all eight of its poses that ride that U-turn). Swept as turnAtPose sweeps a route (the half-span + the
-  // margin + the wheels' shortfall, bandOf) and fouled there, the U-turn's three corners move in along the strip, 1 m
-  // at a time, until the sweep clears - never past the next node in (d), never over 24 m; nothing near, nothing moves
-  // (the route, to the bit). -> the pattern to build the path on (PN itself, or a copy with the corners moved)
-  const uturnIn = (PN, ids, frm) => {
-    const R = world && world.obstacles;
-    if (!R || !(R.count > 0) || !isFinite(RgMin) || typeof patternPath !== 'function') return PN;
-    const ia = ids.findIndex(id => /^l[01]a$/.test(id));
-    if (ia < 0) return PN;
-    const T = ids[ia][1], byId = {};
-    for (const n of PN.nodes) byId[n.id] = n;
-    const la = byId['l' + T + 'a'], lb = byId['l' + T + 'b'], lc = byId['l' + T + 'c'], dn = byId['d' + T];
-    if (!la || !lb || !lc || !dn || ids[ia + 1] !== lb.id || ids[ia + 2] !== lc.id) return PN;
-    const half = patOpts.half || 6, mk = nodes => { try { return patternPath(Object.assign({}, PN, { nodes }), ids, 1.0, frm); } catch (e) { return null; } };
-    const p0 = mk(PN.nodes);
-    if (!p0 || !p0.pts || sweepOf(p0.pts, bandOf(p0.pts, half)).d >= 0) return PN;
-    const ix = dn.x - lc.x, iz = dn.z - lc.z, il = Math.hypot(ix, iz) || 1e-9, u = [ix / il, iz / il];
-    for (let dd = 1; dd <= Math.min(24, il - 3); dd += 1) {
-      const nodes = PN.nodes.map(n => (n === la || n === lb || n === lc) ? Object.assign({}, n, { x: n.x + u[0] * dd, z: n.z + u[1] * dd }) : n);
-      const p = mk(nodes);
-      if (p && p.pts && sweepOf(p.pts, bandOf(p.pts, half)).d >= 0) return Object.assign({}, PN, { nodes, uturnIn: dd });
-    }
-    return PN;
-  };
   const turnAtPose = (cg, nose, from, route, PN, ids) => {
     const R = world && world.obstacles;
     if (!R || !(R.count > 0) || !route || !route.pts || route.pts.length < 2 || !isFinite(RgMin)) return null;
@@ -32030,7 +31909,7 @@ function makePilot(sim, def, world, opts) {
             }
           }
         }
-        const P2 = onStrip ? uturnIn(Object.assign({}, PAT, { nodes }), ids, [cg[0], cg[2]]) : Object.assign({}, PAT, { nodes });   // PILOT-REDS: uturnIn
+        const P2 = Object.assign({}, PAT, { nodes });
         ap.path = patternPath(P2, ids, 1.0, [cg[0], cg[2]]);
         // G2490 ALTIPORT-TAXI: a turn-around on the strip swept against what stands there (turnAtPose, above)
         if (onStrip) { ap.pivAt = turnAtPose(cg, nose, from, ap.path, P2, ids); if (ap.pivAt) ap.path = ap.pivAt.at; }
@@ -32067,15 +31946,10 @@ function makePilot(sim, def, world, opts) {
       const onC = (x, z) => { const s = (x - from.x) * ux + (z - from.z) * uz; return [from.x + ux * s, from.z + uz * s]; };
       // ALTI-LINEUP: where HOLD's backtrack takes a taildragger on an altiport under 300 m - the turn's spot at the upper end (8 m or more
       // of strip behind the pose): applied to EVERY answer below, so the skip is the taxi's end, never a different start (LINEUP w4)
-      // PILOT-REDS (22 Dec, GATE LINEUP w18 "straight onto the hold - HOLD>TAXI"): ...AND WHERE ITS SHORT-STRIP BACKTRACK TAKES ANY
-      // TAILDRAGGER (PILOT-UNIFY: under 300 m, the take-off not fitting ahead - 0.85 of the sheet's run + the reserve - and 20 m or more to
-      // gain). Only the altiport half was mirrored here: Jolene's w18 (151 m, no stand) was skipped onto the spawn 34 m from its end, and
-      // HOLD at once backtracked the 26 m the skip had not. HOLD's own numbers, so the two never disagree
       const topQ = (q, how, tD) => {
-        if (!trike && !sim.hydro && (from.len || 1100) < 300 && tD) {
+        if (!trike && !sim.hydro && from.altiport && (from.len || 1100) < 300 && tD) {
           const spot = pivRoom(), behind = (q[0] - from.x) * tD[0] + (q[1] - from.z) * tD[1] + from.len / 2;
-          const short = !from.altiport && isFinite(RgMin) && 0.85 * (A.TORun ?? 500) + reserveOf() > from.len - behind;
-          if ((from.altiport || short) && behind - spot >= (from.altiport ? 8 : 20)) return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
+          if (behind - spot >= 8) return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
         }
         return [q, how];
       };
@@ -32300,31 +32174,15 @@ function makePilot(sim, def, world, opts) {
       // damper rang the rudder stop to stop (6 s, the Jolene playtest). The
       // tangent is interpolated between the 5 m samples (a fillet's heading
       // steps 1-2 deg per sample, and the damper differentiates it)
-      // PILOT-REDS (22 Dec, GATE ROUTE 'the hands': the metal Cessna 23.6 rudder reversals a minute, the Jodel 15.2, of 12):
-      // ...BETWEEN THE TWO SAMPLES' OWN NORMALS. The fraction was the distance along the NEAREST sample's heading over the
-      // spacing; off the path (the metal Cessna 24 deg into WP1's intercept) the nearest sample changes where that fraction
-      // is not 0 or 1, so the target ran ahead within a sample and stepped back 0.43 deg at each new one - a sawtooth every
-      // 10 m (0.18 s) that the damper's rate terms turned into a rudder kick of 0.03 each time: 116 reversals in 30 s, the
-      // sideslip 0.04 deg. The fraction is now qa / (qa - qb), qa and qb the CG's distances along each sample's tangent
-      // (from its normal line): 1 on one side of a sample's normal is 0 on the other - continuous across every sample
-      const along = q => (cg[0] - q.x) * CORE_MATH.cos(q.hdg) + (cg[2] - q.z) * CORE_MATH.sin(q.hdg);
-      const q0 = P[L.i], qd = along(q0);
+      const q0 = P[L.i], qd = (cg[0] - q0.x) * CORE_MATH.cos(q0.hdg) + (cg[2] - q0.z) * CORE_MATH.sin(q0.hdg);
       const qa = qd >= 0 ? q0 : P[Math.max(0, L.i - 1)], qb = qd >= 0 ? P[Math.min(P.length - 1, L.i + 1)] : q0;
-      const dA = qa === q0 ? qd : along(qa), dB = qb === q0 ? qd : along(qb);
-      const qf = (qb !== qa && dA - dB > 1e-9) ? clamp(dA / (dA - dB), 0, 1) : 0;
+      const qf = qb.s > qa.s ? clamp((qd >= 0 ? qd : qd + (qb.s - qa.s)) / (qb.s - qa.s), 0, 1) : 0;
       const hT = qa.hdg + qf * wrapPi(qb.hdg - qa.hdg);
       ap.targetDir = [CORE_MATH.cos(hT), 0, CORE_MATH.sin(hT)];
-      // PILOT-REDS (22 Dec, GATE APSMOOTH 'hands', Rufus HOME > w3: 27.5 aileron reversals a minute on the level legs, of 15):
-      // ...AND THE REFERENCE L1 AHEAD IS INTERPOLATED TOO. It was the first SAMPLE L1 past the nearest sample's own s: on an
-      // arc it jumped ahead a whole sample (5-7 m) each time the nearest sample changed - at Rufus's 23 m/s every 0.3 s - and
-      // eta with it (spacing x curvature / 2: 1.5 deg of bank on L1's 92 m), a 3-sample sawtooth of +-0.04 aileron through the
-      // roll loop. The CG's own place along the path (the fraction above) + L1, read between the two samples about it
       let j = L.i;
-      const sR = qa.s + qf * (qb.s - qa.s) + L1;
-      while (j < P.length - 1 && P[j].s < sR) j++;
-      const pj = P[j], pk = P[Math.max(0, j - 1)];
-      const fj = (j > 0 && pj.s > pk.s && pj.s >= sR) ? clamp((sR - pk.s) / (pj.s - pk.s), 0, 1) : 1;
-      const rx = pk.x + fj * (pj.x - pk.x) - cg[0], rz = pk.z + fj * (pj.z - pk.z) - cg[2], rl = Math.hypot(rx, rz) || 1e-9;
+      const s0 = P[L.i].s;
+      while (j < P.length - 1 && P[j].s - s0 < L1) j++;
+      const rx = P[j].x - cg[0], rz = P[j].z - cg[2], rl = Math.hypot(rx, rz) || 1e-9;
       const tx = vcg[0] / Math.max(tl2, 1e-6), tz = vcg[2] / Math.max(tl2, 1e-6);
       const eta = tl2 > 3 ? clamp(Math.atan2(rz * tx - rx * tz, rx * tx + rz * tz), -1.5708, 1.5708) : 0;
       // on a circle of radius R the reference L1 ahead sits at sin(eta) =
@@ -32719,9 +32577,6 @@ function makePilot(sim, def, world, opts) {
         const bA = climbMode ? Math.min(bankLim, A.bankClimb ?? 0.35) : bankLim;
         const Rg = Math.max(Vg, 8) ** 2 / (9.81 * Math.tan(bA));
         ant = Rg * Math.tan(Math.min(Math.acos(dot), 2.6) / 2) + 0.5 * Vg * bA / (A.bankSlew ?? 0.18);
-        // PILOT-REDS (22 Dec, A0's (a')): a drawn corner sharper than 120 deg is a FLY-OVER - the leg is flown to the point
-        // and the turn begins there (38c_route ROUTE_FLYOVER_T, PANS-OPS' fly-by limit)
-        if (L.drawn && nextL.drawn && Math.acos(dot) > ROUTE_FLYOVER_T) ant = 0;
       }
       return { done: rem <= ant, rem, xt: -rx * g.uz + rz * g.ux, s, len: g.len };
     };
@@ -33204,19 +33059,7 @@ function makePilot(sim, def, world, opts) {
         let dJ = Math.max(400, 2.5 * Rj), join45 = wp(FL, sJoin + dJ, side * (P.W + dJ));
         for (let k = 0; k < 3 && Math.hypot(join45[0] - ahead[0], join45[1] - ahead[1]) < 2.5 * Rj; k++) { dJ += 1.5 * Rj; join45 = wp(FL, sJoin + dJ, side * (P.W + dJ)); }
         const legsJ = patternLegs(P, sJoin, side);
-        // PILOT-REDS (22 Dec, GATE DESTTO air:metal): A 45 DEG JOIN THE AEROPLANE IS ALREADY INSIDE IS NOT FLOWN BACK TO. The metal Cessna,
-        // given w2 mid-way down its enroute leg, was already between the join point and the entry (343 m off that line, 21 deg
-        // to it): the legs ran 750 m ahead, back 1.5 km to join45, then back again to the entry - two corners of ~165 deg, their
-        // fillets clamped into a 339 deg loop of 227 m for a turn of 336 m; it circled the enroute leg 265 s, the downwind 300 s
-        // and gave up (from 1.1 km further on, the same: an 80 deg corner out to join45, then 180 back). When the corner AT join45
-        // (ahead > join45 > entry) turns more than 120 deg, the aeroplane is already inside the 45 deg line and the entry is joined
-        // from the point ahead directly - unless that corner onto the downwind is itself nearly head-on (G3914's case, above),
-        // where the 45 deg join stays
-        const turnOf = (a, b, c) => { const ux = b[0] - a[0], uz = b[1] - a[1], vx = c[0] - b[0], vz = c[1] - b[1];
-          return Math.acos(clamp((ux * vx + uz * vz) / ((Math.hypot(ux, uz) * Math.hypot(vx, vz)) || 1e-9), -1, 1)); };
-        const L0J = legsJ[0], joinBehind = P3_ && tl0 > 3 && L0J && L0J.B
-          && turnOf(ahead, join45, entry) > 2.1 && turnOf(ahead, entry, L0J.B) < 2.1;
-        startLegs(P3_ && !joinBehind ? [{ name: 'ENROUTE', A: ahead, B: join45, h: P.hC, V: 'cruise', enroute: true },
+        startLegs(P3_ ? [{ name: 'ENROUTE', A: ahead, B: join45, h: P.hC, V: 'cruise', enroute: true },
                          { name: 'ENROUTE', A: join45, B: entry, h: P.hC, V: 'pattern', prof: true, rest: (sJoin - P.sIaf) + P.W }].concat(legsJ)
                       : [{ name: 'ENROUTE', A: ahead, B: entry, h: P.hC, V: 'cruise', enroute: true }].concat(legsJ));
       }
@@ -33575,28 +33418,19 @@ function makePilot(sim, def, world, opts) {
       // (a tricycle's at 0.6 at most: at 0.75 the C172 swung 5.4 m, at 0.6 4.3 m - scratch trk)
       // (G3480: an airframe whose wheels steer past 13 m - the 8.5 t DC-3 turned 36 deg in 30 s on 0.75 - to full power)
       if (slow) piv.thr = clamp(piv.thr + (r < rT ? 0.15 : -0.30) * dt, 0.15, A.pivotThrMax ?? (trike ? 0.60 : RgMin > (A.taxiBsRg ?? 13) ? 1.0 : 0.75));
-      // PILOT-REDS (22 Dec, GATE RADIALDIV "mosquito: FLIGHT airborne inside 300 s"): A TAILDRAGGER IS NOT PUT ON ITS NOSE BY ITS OWN PIVOT.
-      // The user's Mosquito (a nose-heavy radial taildragger) left HOME's stand at 4.1 m/s; the planned turn on the spot took it at that speed
-      // with the brakes at 0.6 to stop it and the stick let go to neutral - the tail rose 0.09 -> 4 m in 2 s, the propeller struck, the engine
-      // stopped and it sat on its nose to the 300 s (master the same). Two things a pilot does: the stick held back while the brakes stop a
-      // taildragger (the taxi's own taxiDe - the pivot proper, slow, keeps its neutral stick), and the brakes eased the moment the tail comes
-      // up. The tail's guard reads the attitude the pivot began from, on its wheels, until ROLL latches thRest (it was null before a first
-      // take-off, so it never acted on a turn off a stand)
-      if (piv.th0 == null) piv.th0 = th;
-      const noseDown = th < (thRest != null ? thRest : piv.th0) - 0.10;      // the tail coming up: no power, no brake
-      const deP = trike || !slow ? (A.taxiDe ?? 0.30) : 0;
+      const noseDown = thRest != null && th < thRest - 0.10;      // the tail coming up: no power
       // G1949: ON THE HEADING (within the 9 deg the end asks) the power stays off and the brakes stop it - a burst
       // there kept the Cub creeping at 1.2 m/s, never 'done', 6 m along a teardrop's diagonal (ISLAND-TOUR, Jumbo Mine)
-      if (Math.abs(err) < 0.15) { engage('TAXI', 'DE', 'SET', { dr: 0, de: deP, thr: 0 }); c.brakeD = 0; c.brake = noseDown ? 0 : 0.6; c.da = groundAil(0, 0.25); return false; }
+      if (Math.abs(err) < 0.15) { engage('TAXI', 'DE', 'SET', { dr: 0, de: trike ? (A.taxiDe ?? 0.30) : 0, thr: 0 }); c.brakeD = 0; c.brake = 0.6; c.da = groundAil(0, 0.25); return false; }
       // near the heading the power comes off while the nose still swings, and back on (60 %) if it has stopped short
       const thr = (!slow || noseDown || (near && r > rT)) ? 0 : piv.thr;
       // the last 25 deg proportional (bang-bang there hunted +-4 deg about the heading for 60 s)
       const k = near ? clamp(Math.abs(err) / 0.45, 0.25, 1) : 1;
       // the SIGN: e > 0 (the target at a larger atan2(z, x) angle) is turned by NEGATIVE rudder - groundSteer's
       // own -kP x e - and the differential brake turns the aeroplane the way the rudder of its sign does (G1938)
-      engage('TAXI', 'DE', 'SET', { dr: -sg * k, de: deP, thr });
-      c.brakeD = slow && !noseDown ? -sg * k : 0;
-      c.brake = noseDown ? 0 : slow ? (near && r > 0.15 ? 0.3 : 0) : 0.6;
+      engage('TAXI', 'DE', 'SET', { dr: -sg * k, de: trike ? (A.taxiDe ?? 0.30) : 0, thr });
+      c.brakeD = slow ? -sg * k : 0;
+      c.brake = slow ? (near && r > 0.15 ? 0.3 : 0) : 0.6;
       c.da = groundAil(0, 0.25);
       return false;
     };
@@ -34143,12 +33977,6 @@ function makePilot(sim, def, world, opts) {
         // pace that falls to 1 m/s over the last metres, then the pivot below
         if (!piv && ap.pivSpot) {
           const P = ap.pivSpot, dx = P.x - cg[0], dz = P.z - cg[2], dl = Math.hypot(dx, dz) || 1e-9;
-          if (ap.pivSpotT == null && !trike && halfTr > 0 && !P.sg) {
-            // PILOT-REDS (pivSide, above): the way round first, then the spot a half-track to the other side of the centreline
-            const lf = [-nose[1], nose[0]];
-            P.sg = ap.pivSg = pivSide([P.x, P.z], nose, ap.route.from, Math.atan2(-F.uz, -F.ux));
-            P.x -= lf[0] * P.sg * halfTr; P.z -= lf[1] * P.sg * halfTr;
-          }
           if (ap.pivSpotT == null) { ap.pivSpotT = ap.t; say('backtrack', 'rolling on to the end of the strip (' + P.from + ' m from it) to turn round ' + Math.round(P.spot) + ' m from it - the whole strip for the take-off'); }
           if ((dx * nose[0] + dz * nose[1]) > 1.0 && ap.t - ap.pivSpotT < 90) {
             ap.targetDir = [dx / dl, 0, dz / dl]; ap.trackHold = false;
@@ -34198,7 +34026,6 @@ function makePilot(sim, def, world, opts) {
           if (!piv) {
             piv = { hdg: Math.atan2(-F.uz, -F.ux), j: 0, t0: ap.t, thr: 0 };
             if (ap.trkSet) piv.sg = ap.trkSet.sg;
-            else if (!trike && ap.pivSg) piv.sg = ap.pivSg;   // PILOT-REDS: the way round the roll on set the spot for
             // G1949: a TRICYCLE's turn swings its CG ~6-7 m toward the inside of the turn (East Point's gravel: the
             // locked main slides - scratch trk2, the C172 at any throttle); stopped off the centreline it turns the way
             // that swings it back across (sg > 0 turns the nose toward (-nz, nx); the centreline lies at -sCr (-uz, ux))
@@ -35856,15 +35683,6 @@ function makePilot(sim, def, world, opts) {
           // sink to -0.4 at 3.5 m, floated and bled the speed: 1.41-1.82 - the pull alone does not land it: flareNoPushHi above)
           if (highThrust && q <= 0 && th < thC - (A.flareSagTh ?? 0.017) && ev > 0.2) SV.IthGain = Math.max(SV.IthGain ?? 0, A.flareSagIth ?? 10);
           flDbg = { vsC, thC, sinkF, cap: flCap };   // the trace's FLARE columns (pilot_trace: hdotC = vsC, thC)
-          // PILOT-REDS (GATE TOUR 5, the user's Cub w3 > tw_ski, 22 Dec): ...AND NEVER SLOWER THAN THE WING FLIES. The round-out
-          // onto the slope asks the attitude parallel to it on power (SPD at 0.95 VAppr): with the short arrival (WS-112's energy
-          // plan not kept where the round-out's climb fits the sheet's, 4f1063914) the Cub onto Skyline's 14 % at 700 m held
-          // 11.7 -> 17.7 deg asked on the nose-over cap's 0.8 of power, bled 15.6 -> 12.6 m/s (0.88 Vs0), dropped its right wing
-          // to 16 deg against the aileron's stop in the last metre and touched 14.6 deg off the roll - the push up the hill
-          // swung it through 18 deg each way, parked it 135 m short of the top, and the next departure could not line up from
-          // there (three plans, 'taxi-lost'). Under 1.05 Vs0 (flareSlopeFloorK) the attitude asked is held a degree under the
-          // one flown: the slope met a little sooner, on a flying wing - 13.5 m/s, 1.23 m/s, rolled to the top
-          if (altG > 0 && !upF && V < (A.flareSlopeFloorK ?? 1.05) * (sheetOf() && sheetOf().Vs0 ? sheetOf().Vs0 : vr / 0.99)) thC = Math.min(thC, th - 0.017);
           if (altG > 0) engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'SPD', { pitch: thC, bank: 0.10, ias: 0.95 * ap.VAppr });   // GTRAM: the round-out onto the slope is flown on power
           else if (sim.hydro) {
             // G3079 (FLOATS-FIX; PERSONA-2 G2462's law, alone): ON THE WATER THE FLARE IS FLOWN ON POWER (FAA-H-8083-23, the
