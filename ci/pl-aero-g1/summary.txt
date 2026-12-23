@@ -586,6 +586,7 @@ SCENERYED	FAIL (1)
   [BENCHTIME]   FAIL   jodel_2026-09-20_corrected: the wing loading, computed, in 8622 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
   [BENCHTIME]   FAIL   cessna172r_2026-11-08: the wing loading, computed, in 11158 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
 -- batch 06
+  [SCENERYED]   ! 20b ...and with Metlakatla put back under 2500 ms (3168 ms, 442 plots; 3.95 s before G3081 on the flight world)
 
 == batches
   batch 00: CLOUD,RADIALDIV,PILOTACT,TAXICLEAR,ALTIPORT,GLIDE,UNIFY,PLAN,LINEUP,SLOPE,SPAWNSEAT,SIMWORKER-START,ONEWAYLAND,TAILWHEEL,LEAVES,MONOWHEEL,HUB,NACELLE,LIGHTWING,RODROW,ULTRALIGHT,ENGINELESS,WATERTANK,FLIGHTQ,SAILPLANE,PROFILE,DESTTO,FINALCLEAR,ROUTE,VEHICLE,DRIVE-TRIP,TOW,TRAILER,STABILATOR,WINCH,DEFAULT,HONEST,WEIGHT,DRAG,BIPLANE - done
