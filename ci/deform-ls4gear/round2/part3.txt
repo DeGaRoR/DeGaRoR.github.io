@@ -1,0 +1,3 @@
+round 2, B (round 1 outputs, the same SHA and commands) vs F2: files 101  identical: 99  moved: 1  errors: 1
+MOVED builds/candidates/ls4_2026-11.json {"mass": ["45049c7df444567b", "65f7846397073972"], "nodes": ["1cde6b5a2f8e486d", "02783df6d5df6d1b"], "beams": ["d2bde769e23f1c5e", "5b6dc5c54c314a08"], "empty": [481.706, 487.774]}
+ERR builds/cessna172r_floats_2026-11-08.json B: ENOENT: no such file or directory, open '/tmp/claude-0/s/234 | F2: ENOENT: no such file or directory, open '/tmp/claude-0/s/234

@@ -5,3 +5,4 @@ F build: cd flyDiy && node tools/build.js -> exit 0, start 2026-12-23T06:40:14Z 
 (1)+(2): from each flyDiy/: node --max-old-space-size=3500 ls4gear_probe.js card rollout ; ... file rollout ; ... card rollout td   (~06:44-06:52Z, exits 0)
 (3): from each flyDiy/: xargs -d '\n' node --max-old-space-size=3500 defhash.js < files (2 processes a side), 2026-12-23T06:53:09Z - 2026-12-23T07:05:53Z, exits 0
 nproc 4, node v22.24.0
+round 2: F2 worktree rev-parse bf0d329b7bc1ed3d34e0e420d73c4945b4f45e5d; build exit 0 start 2026-12-23T07:52:42Z; round2/steps.txt

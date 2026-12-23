@@ -1,0 +1,13 @@
+ROUND 2 deform-ls4gear (1)-(3): file 468/469 B 4.076 kN -> F2 7.709 kN (fc0 1.970 -> 3.628); card birth 4.076 -> 7.709 (as round 1's F); LS4 mass (sum of node m) B 481.706 -> F2 487.774 kg, file and card birth alike; other builds identical yes (99 of 99 others; only the LS4 file moved; 1 listed file missing on both)
+
+F2 = bf0d329b7bc1ed3d34e0e420d73c4945b4f45e5d (origin/claude/deform-ls4gear-wip = f5ff1a4d5 + builds/candidates/ls4_2026-11.json s1Ul 1 -> 0, the only file changed: git diff --stat), built here (exit 0, not committed). B = 30bc6dbc9 unchanged: B's outputs REUSED from round 1 (same SHA, same commands, same probe files).
+(1) the LS4, B -> F2 (round2/F2_file.json, F2_card.json; B from p1p2_B_file.json / p1p2_B_card.json):
+  FILE (LB.loadBuild): gear mono/ul/retract T/T/manual 3 s -> T/-/manual 3 s; empty 481.706 -> 487.774 kg; gear-class members 20 / 5.173 kg -> 20 / 17.243 kg; Vs 21.361 -> 21.495 m/s; cert limit/ult 5.3/7.95 both, flownNz 4.357 -> 4.613
+   stamped limits fu / fc0 kN: #468/#469 AXLEC-S1BL/R 4.076 / 1.970 -> 7.709 / 3.628; #470/#471 AXLEC-S3BL/R 1.861 / 2.776 -> 3.971 / 5.306; #472/#473 AXLEC-S1TL/R 1.861 / 6.952 -> 3.226 / 13.353
+   #476/#477 (TOWH-S2TL/R, tow-hook members): fu 33.811 / 32.402 -> 33.938 / 32.524 kN
+  CARD birth on F2: every field the same as round 1's F card (the same core; only certS and the roll-out keys differ, F2's card ran without a roll-out): 487.774 kg, 17.243 kg of gear members, 468/469 at 7.709 kN.
+  The F2 file and the F2 card birth now give the same numbers in every field printed.
+(2) the roll-out, the F2 FILE only (variant A: strip centre, 29 m/s, no brake, 6 s, cert attached): clean, v 29 -> 26.95 m/s, nothing broken; worst fitting AXLEC-S1TL C 5.326 / 13.353 kN, AXLEC-S1BR T 1.926 / 7.709 kN.
+   As in round 1, B's roll-out is clean too, so this does not decide the live break: NO VERDICT on the break (Game re-flies the live case).
+(3) every plane_lists file (101), B (round 1's defhash_B.jsonl) vs F2: 99 identical; 1 moved: builds/candidates/ls4_2026-11.json (node masses, nodes, beams; empty 481.706 -> 487.774); 1 error on both (builds/cessna172r_floats_2026-11-08.json does not exist).
+Commands (from F2's flyDiy/, run.sh, steps.txt): node ls4gear_probe.js file rollout ; node ls4gear_probe.js card ; defhash.js over the same files.txt in 2 processes.  2026-12-23T07:52:55Z  ->  2026-12-23T08:06:42Z. Run beside skinshear2's F gates and probe.
