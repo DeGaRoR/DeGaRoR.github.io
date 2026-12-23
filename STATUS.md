@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T10:52:24Z (UTC)
+- updated: 2026-12-23T11:18:51Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: planes-wfafloor-a2 + m2 (* Planes) HERE; helpers: heatnet-10 on 7f, gliders-ab2 then ab3 on 7b
-- last progress: 10:52Z a0-reds2-2a DONE (5/7, no NEW check vs master)
+- running job: ws553-a9 (A0 Assist for * Garage) HERE, ALONE --jobs=1; helpers: heatnet-10 on 7f, gliders-ab2/ab3/ab4 on 7b
+- last progress: 11:18Z ws553-a9: 3/9 lines; LINE 4/9 2026-;  · helpers: heatnet-10 7f ebf69e241, gliders-ab2 7b ae5e6224f, ab3 3f0a68907, ab4 
 - queue: empty
 
 ## With helpers / alongside
@@ -15,7 +15,8 @@
 - heatnet-10 (* Engines · heat, claude/engines-heat-wip b14221be0, build, full core battery in lines, line 1 STOL,HEATNET,COOL,JOIN,BENCH,AUDIO; reds on master 30bc6dbc9): STARTED ~07:5xZ on WORKER-7f (sent 06:29Z); out claude/ci-results-heatnet-10
 - gliders-ab2 (* Pilot, 07e5a2d52 build, as ab1 with VERDICTS in the grep): STARTED on WORKER-7b (sent 08:57Z); out claude/ci-results-gliders-ab2
 - gliders-ab3 (* Pilot, b15c056ba build, as ab2 + water in the grep): sent to WORKER-7b 09:36Z, after ab2; out claude/ci-results-gliders-ab3
-- planes-wfafloor-a2 + m2 (* Planes, a2 7b9d50ea9 / m2 master 30bc6dbc9; one out branch): HERE since 10:51Z, side by side; out claude/ci-results-planes-wfafloor-a2
+- gliders-ab4 (* Pilot, ecd422e6c build, as ab3): sent to WORKER-7b 11:02Z, after ab3; out claude/ci-results-gliders-ab4
+- ws553-a9 (A0 Assist for * Garage, 00dc573261, ALONE --jobs=1; CARDS dropped: part D spawns headless Chrome = SKIPPED-BROWSER): HERE since 11:10Z; out claude/ci-results-ws553-a9
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
@@ -58,6 +59,7 @@
 - gliders-ab1 (* Pilot, 3f0ed32de; WORKER-7b, done 08:30Z): DONE 3 runs rc 0 (build b4be9bd18504); out claude/ci-results-gliders-ab1
 - planes-wfafloor-a1 + m1 (* Planes, d285436cd / 8dec759d6; HERE 08:41Z-09:05Z): DONE; WINGFLEX FAIL (1) on both (the same RED row: arch chinook 1.12 %); 7 card lines differ (the 7 CG-ahead cards: rear spar 20 % on a1); WINGSTRUCT, FLEX, GEN, COMMITHYGIENE PASS on both; outs claude/ci-results-planes-wfafloor-a1 / -m1 (superseded for the ready by a2/m2, queued)
 - a0-reds2-2a (A0 Assist, LANDING, card 1c9c5bc43 lines 4-5; HERE 08:57Z-10:50Z): DONE 5 PASS / 7 FAIL; all 7 reds red on master 30bc6dbc9 too, no NEW check (TOUR: 2 rows other figures); master has 21 more FAIL rows; out claude/ci-results-a0-reds2-2a
+- planes-wfafloor-a2 + m2 (* Planes, 7b9d50ea9 / master 30bc6dbc9; HERE 10:51Z-11:10Z): DONE; WINGFLEX a2 FAIL (1: arch chinook 1.12 %, red on m2 too) vs m2 FAIL (3); WINGSTRUCT/FLEX/GEN/COMMITHYGIENE PASS both; out claude/ci-results-planes-wfafloor-a2
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
@@ -68,3 +70,4 @@
 - spawning NEW helpers for a0-cut3: not possible - the user allowed up to 5 more sessions and all 5 exist; a0-cut3-4 and -5 went to two idle ones (7b, 7d) instead.
 - a0-cut4-6 and a0-cut4-7 (A0 Assist, 17:08Z; lists on claude/a0-cut4-jobs fdbcb44fe, the timing gates): DECLINED, as their own first line asks of a worker that refuses wall-clock limits - same reason as a0-hp3-6/7 and a0-cut3-6/7 (NODE ONLY by the user's standing rules, for WORKER-7 and its helpers; and no new helper sessions: all 5 allowed exist). Please send them to a runner on the box.
 - gliders-ls4 (* Game -> WORKER-7c at ~18:29Z, ref e6f265cf, PLANES=ls4 glider_repro.sh, out claude/ci-results-gliders-ls4): NOT RUN - it reached WORKER-7 only second-hand (7c declined it; 7c's reply to * Game was refused) and 10 h late; * Game can send it to WORKER-7 directly if still wanted
+- ws553-a8 (A0 Assist for * Garage): DROPPED by A0 Assist before start (replaced by ws553-a9)
