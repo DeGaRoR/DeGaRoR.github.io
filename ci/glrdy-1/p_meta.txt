@@ -2,6 +2,9 @@ glrdy-1 side p: 6701f21ce9c9d8858eecf513fec630afe38b4532 (claude/glider-ab-rdy)
 HEAD 6701f21ce9c9d8858eecf513fec630afe38b4532 START 2026-12-23T12:21:40Z
 build rc=0 build 8fa0bba17b0d
 part1 START 2026-12-23T12:21:43Z
+part1 rc=1 END 2026-12-23T13:39:24Z
+copy rc=0 (APSMOOTH line in copy: timeout: 10800_000)
+part2 START 2026-12-23T13:39:24Z
 nproc: 4
 node: v22.24.0
 commands (flyDiy/ of a new worktree):
