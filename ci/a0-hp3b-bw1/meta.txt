@@ -1,8 +1,5 @@
 job a0-hp3b-bw1 from * A0 Assist (list a0-hp3b-bw1.txt on claude/a0-hp3-jobs a6ce1b159)
 ref 0ba475b0dda26aece5a777d3b5408baa3b7f172c (claude/a0-hp-test-3b after perf-bootwd-1, UNBUILT: built locally by the list's own build line, never committed or pushed)
 worker WORKER-6, nproc 4, node v22.24.0
-start 2026-12-23T00:15:06Z
+start 2026-12-23T01:52:10Z
 NOTE: The list's lines are run in order, each from flyDiy/. All 5 gates are node: BOOTLIFT runs the page in node and reads the clock only to print wall seconds (_bootlift_check.js:190/196). HWCOV runs on its own virtual clock (_hwcov_check.js:37/58). The scans found no browser launcher and no verdict on a measured time. The last batch compares by row with claude/ci-results-pl-bootwd-g1 (A = card fb1463d5a, B = master 8dec759d6), with cmp.js.
-S1-fetch: 2026-12-23T00:15:11Z -> 2026-12-23T00:15:33Z exit 128: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 0ba475b0dda26aece5a777d3b5408baa3b7f172c && (git worktree remove --force /workspace/wt-a0-hp3b-bw1 2>/dev/null; git worktree add -q --detach /workspace/wt-a0-hp3b-bw1 0ba475b0dda26aece5a777d3b5408baa3b7f172c)
-S2-head: 2026-12-23T00:15:33Z -> 2026-12-23T00:15:33Z exit signal null: test "$(git rev-parse HEAD)" = "0ba475b0dda26aece5a777d3b5408baa3b7f172c" && echo "HEAD 0ba475b0dda26aece5a777d3b5408baa3b7f172c, checked" || { echo WRONG HEAD; exit 9; }
-end 2026-12-23T00:15:37Z

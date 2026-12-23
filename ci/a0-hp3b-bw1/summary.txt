@@ -1,4 +1,4 @@
-STOPPED a0-hp3b-bw1: WRONG HEAD
+RUNNING a0-hp3b-bw1
 BOOTLIFT (not run yet)
 HWCOV (not run yet)
 BOOT (not run yet)
