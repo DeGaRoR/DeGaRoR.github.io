@@ -11,3 +11,23 @@ G2 exit 0: git -C /workspace/DeGaRoR.github.io fetch -q origin 30bc6dbc9c454b9a8
    master --why a:stearman exit 0
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching  exit |HEAD)
 files: ./ (11 files, from /workspace/worker6/ws563-g-files)
+
+== exit codes: branch --why f:floats 0, a:stearman 0, a:da62 0, a:chinook 0; master build 0; master --why f:floats 0, a:stearman 0
+
+== why_branch.txt in full (696ed426c):
+WHY f:floats: 2 paths differ
+  f:floats.gear.floats.y  alone -1.085223913477394  seq -1.0570337403653456
+  f:floats.gear.floats.x  alone 1.9071213636017466  seq 0.5567033007786633
+WHY a:stearman: 1 paths differ
+  a:stearman.engines.0.y  alone 0.5623524228188647  seq 0.43435242281886466
+WHY a:da62: 2 paths differ
+  a:da62.engines.0.y  alone 0.3892541491210978  seq 0.3892489454175817
+  a:da62.engines.1.y  alone 0.3892541491210978  seq 0.38924894541758526
+WHY a:chinook: 1 paths differ
+  a:chinook.engines.0.y  alone 1.1148844903082218  seq 1.2308844903082217
+
+== why_master.txt in full (30bc6dbc9, the probe from 696ed426c):
+WHY f:floats: 1 paths differ
+  f:floats.cage.eng_cylK  alone undefined  seq 1.352
+WHY a:stearman: 1 paths differ
+  a:stearman.engines.0.y  alone 0.5623524228188647  seq 0.43435242281886466
