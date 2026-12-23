@@ -1,0 +1,1 @@
+builds/candidates/ls4_2026-11.json: beams A 500, frame 508 (+8), K 504; shortest tie 0.121 m; minL 0.18 drops 4: VX-S6BL 0.172, VX-S6BR 0.121, VX-S6BL 0.121, VX-S6BR 0.172

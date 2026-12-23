@@ -1,1 +1,58 @@
-INTERIM
+DONE deform-tfdef: K = tailRootFrame=1 + minL 0.18 vs A (today) on the 21 builds. Sizing kg: validated A +126.66 (+1.03 %) / K +102.76 (+0.84 %); user A +70.47 (+1.18 %) / K +59.78 (+1.00 %). Rule (deform-table's) A PASS 15/21, K PASS 14/21 (K's extra FAIL: minimax, 7.62 -> 7.58 g, still above ult 5.70). atCap total A 25 / K 11. !! minL 0.18 drops ties on 8 planes, not the LS4 only. Glider-trial LS4: A +3.22 kg / K +3.76 kg, none at cap in either; sized first break 6.66 / 6.65 g (ult 7.95).
+
+Side: 04a9abd01e (built, uncommitted), glider trial 6922a4208e (built). Each build x variant, one process per step: rr.js (unsized ratios + certificate, unconverged names at round 0),
+tools/_size_probe.js --tol=1.02 --rounds=5 --cap=8 <rules> --mapdir, sz2t.js --map <rules> (unsized / sized destroy). A reproduces deform-table (b94549179b) on 21/21 builds
+(empty0 / empty1, under-count per round, first breaks unsized / sized, lets go: identical).
+Files: compact.txt (one line per build), tables.txt (all columns, both variants, REALBAND, worst rows), out/ties.txt (+ ties_gt.txt), out/<A|K|GT_A|GT_K>/<card>/.
+
+TIES minL 0.18 drops (out/ties.txt; the frame makes 20 ties on each plane except Lazair and Risen, which get none):
+  ls4 4 (VX-S6B 0.122 / 0.168); cub 2 (HB-S6B 0.146); jodel 2 (HR-S6T 0.153); stearman 2 (HR-S6T 0.164); camel 2 (HB-S6T 0.126); chinook_modified 2 (HR-S6T 0.155);
+  minimax 6 (HF/HR/HB-S6T 0.163-0.177); pipistrel 4 (HF/HB-S6T 0.132-0.137). Kept (shortest tie): christen_eagle 0.182, c172r 0.191, archaeopteryx 0.205, tigermoth 0.206,
+  pa28 0.251, chinook_stol 0.270, beaver 0.293, touring 0.307, pc6 0.356, spitfire 0.383, dc3 0.508. Glider-trial LS4: 4 dropped (VX-S6B 0.121 / 0.172); its frame has only 8 ties.
+
+PER BUILD, A vs K (compact.txt; "frame" = empty0 K - A, the unsized mass the frame alone adds):
+cub_2026-09-20_corrected             frame +1.05 | kg A  +0.79 K  +0.77 | 1st break unsz A 6.01 K 6.01, sized A 6.01 K 6.01 | lets go sized A 6.01 K 6.01 (ult 5.70) | atCap 0/0 stillUnder 0/0 | unconv r0 0/0 max 0/0 | real 345: A +3.1% K +3.4%
+jodel_2026-09-20_corrected           frame +1.08 | kg A  +0.16 K  +0.15 | 1st break unsz A 6.01 K 6.01, sized A 6.01 K 6.01 | lets go sized A 6.08 K 6.07 (ult 5.70) | atCap 0/0 stillUnder 0/0 | unconv r0 0/0 max 0/0 | real 320: A +7.5% K +7.8%
+cessna172r_2026-11-08                frame +0.53 | kg A  +6.85 K  +6.35 | 1st break unsz A 6.46 K 6.48, sized A 6.98 K 6.90 | lets go sized A 7.19 K 7.24 (ult 5.70) | atCap 1/0 stillUnder 12/0 | unconv r0 0/0 max 0/0 | real 736: A -1.7% K -1.7%
+dc3_2026-10                          frame +5.52 | kg A +47.68 K +48.89 | 1st break unsz A 5.71 K 5.72, sized A 5.70 K 5.70 | lets go sized A 14.83 K 14.75 (ult 5.70) | atCap 4/4 stillUnder 4/4 | unconv r0 0/0 max 0/0 | real 7650: A -2.4% K -2.3%
+stearman_2026-10                     frame +2.32 | kg A  +6.63 K  +5.44 | 1st break unsz A 4.04 K 4.04, sized A 6.10 K 6.10 | lets go sized A 6.10 K 6.10 (ult 5.70) | atCap 0/0 stillUnder 0/0 | unconv r0 0/0 max 0/0 | real 876: A +1.4% K +1.6%
+camel_2026-10                        frame +1.07 | kg A +19.64 K  +0.10 | 1st break unsz A 6.55 K 6.17, sized A 6.17 K 6.17 | lets go sized A 6.36 K 6.17 (ult 5.70) | atCap 0/0 stillUnder 0/0 | unconv r0 0/0 max 0/0 | real 421: A +37.0% K +32.6%
+tigermoth_2026-10                    frame +1.08 | kg A  +0.32 K  +0.30 | 1st break unsz A 5.44 K 5.44, sized A 6.08 K 5.95 | lets go sized A 6.09 K 5.99 (ult 5.70) | atCap 0/0 stillUnder 0/0 | unconv r0 0/0 max 0/0 | real 506: A +3.8% K +4.0%
+archaeopteryx_2026-11-10             frame +0.05 | kg A  +1.78 K  +1.75 | 1st break unsz A 6.02 K 6.02, sized A 6.02 K 6.02 | lets go sized A 6.08 K 6.06 (ult 5.70) | atCap 0/0 stillUnder 8/8 | unconv r0 0/0 max 0/0 | real 54: A +53.6% K +53.6%
+pc6_drafting_2026-11-11              frame +1.43 | kg A +17.72 K +17.67 | 1st break unsz A 6.13 K 6.13, sized A 6.12 K 6.12 | lets go sized A 6.16 K 6.16 (ult 5.70) | atCap 3/1 stillUnder 3/9 | unconv r0 0/0 max 0/0 | real 1250: A -4.3% K -4.2%
+ls4_2026-11                          frame +0.74 | kg A +25.09 K +21.34 | 1st break unsz A 3.13 K 3.30, sized A 6.78 K 7.01 | lets go sized A 7.06 K 7.01 (ult 7.95) | atCap 8/2 stillUnder 25/25 | unconv r0 0/0 max 1/1 | real 238: A +2.7% K +1.4%
+beaver_2026-12-04                    frame +0.84 | kg A +14.69 K +10.75 | 1st break unsz A 6.02 K 6.02, sized A 6.02 K 6.02 | lets go sized A 6.02 K 6.02 (ult 5.70) | atCap 8/4 stillUnder 8/4 | unconv r0 0/0 max 0/0
+chinook_modified_2026-12-04          frame +0.78 | kg A  +3.67 K  +3.26 | 1st break unsz A 6.24 K 5.94, sized A 5.94 K 5.94 | lets go sized A 5.94 K 5.94 (ult 5.70) | atCap 0/0 stillUnder 14/12 | unconv r0 0/0 max 3/3
+chinook_stol_2026-12-04              frame +0.95 | kg A  +1.15 K  +2.12 | 1st break unsz A 6.14 K 6.12, sized A 6.12 K 6.08 | lets go sized A 6.12 K 6.08 (ult 5.70) | atCap 0/0 stillUnder 11/19 | unconv r0 0/0 max 0/3
+christen_eagle_2026-12-04            frame +1.83 | kg A  +1.42 K  +1.36 | 1st break unsz A 6.33 K 6.32, sized A 9.35 K 9.35 | lets go sized A 9.50 K 9.49 (ult 9.00) | atCap 0/0 stillUnder 0/2 | unconv r0 0/0 max 0/0
+garage_touring_prototype_2026-12-04  frame +1.31 | kg A +12.12 K  +5.67 | 1st break unsz A 5.72 K 5.84, sized A 5.85 K 5.85 | lets go sized A 5.85 K 5.85 (ult 5.70) | atCap 0/0 stillUnder 0/0 | unconv r0 0/1 max 3/3
+lazair_2026-12-04                    frame +0.00 | kg A  +0.81 K  +0.81 | 1st break unsz A 5.20 K 5.20, sized A 5.20 K 5.20 | lets go sized A 9.63 K 9.63 (ult 4.50) | atCap 0/0 stillUnder 2/2 | unconv r0 0/0 max 0/0
+minimax_2026-12-04                   frame +0.45 | kg A  +0.00 K  +0.00 | 1st break unsz A 7.62 K 7.58, sized A 7.62 K 7.58 | lets go sized A - K - (ult 5.70) | atCap 0/0 stillUnder 0/0 | unconv r0 0/1 max 1/1
+pa28_cherokee_2026-12-04             frame +0.77 | kg A  +3.65 K  +3.59 | 1st break unsz A 6.49 K 6.49, sized A 6.52 K 6.49 | lets go sized A - K - (ult 5.70) | atCap 0/0 stillUnder 0/0 | unconv r0 0/0 max 0/0
+pipistrel_starter_2026-12-04         frame +0.25 | kg A  +0.16 K  +0.15 | 1st break unsz A 5.79 K 5.79, sized A 5.79 K 5.79 | lets go sized A 5.80 K 5.80 (ult 5.70) | atCap 0/0 stillUnder 2/2 | unconv r0 0/0 max 0/0
+risen_2026-12-04                     frame +0.00 | kg A  +0.22 K  +0.22 | 1st break unsz A 6.03 K 6.03, sized A 6.08 K 6.08 | lets go sized A 6.09 K 6.09 (ult 5.70) | atCap 0/0 stillUnder 1/1 | unconv r0 0/0 max 0/0
+spitfire_wip_2026-12-04              frame +1.31 | kg A +32.58 K +31.85 | 1st break unsz A 5.41 K 5.41, sized A 9.52 K 9.52 | lets go sized A 15.99 K 10.07 (ult 9.00) | atCap 1/0 stillUnder 3/0 | unconv r0 0/0 max 0/0
+
+Unconverged: at round 0 none anywhere in A; in K 1 case on the touring prototype and on the minimax (A has those planes unconverged in later rounds too: max per round 3 / 1 in both).
+  K adds an unconverged case where A has none on ONE plane: chinook_stol (max 3 per round from round 1; A 0). LS4: max 1 in both. Every other plane: same max as A.
+What K changes (beyond a few hundredths of a g):
+  - Better: camel kg +19.64 -> +0.10 at the same sized first break 6.17 g (but its UNSIZED first break falls 6.55 -> 6.17, and the sized lets go 6.36 -> 6.17 = first break);
+    touring +12.12 -> +5.67; beaver +14.69 -> +10.75 (atCap 8 -> 4); c172r converges (stillUnder 12 -> 0, atCap 1 -> 0); ls4 +25.09 -> +21.34, atCap 8 -> 2, sized first break 6.78 -> 7.01;
+    spitfire stillUnder 3 -> 0, atCap 1 -> 0; stearman +6.63 -> +5.44.
+  - Worse: chinook_stol stillUnder 11 -> 19, kg +1.15 -> +2.12, unconv 0 -> 3/round, sized first break 6.12 -> 6.08; pc6 stillUnder 3 -> 9 (atCap 3 -> 1); christen_eagle
+    stillUnder 0 -> 2; tigermoth sized first break 6.08 -> 5.95 (still above ult); minimax 7.62 -> 7.58 (the rule's only new FAIL; 6 of its ties dropped);
+    dc3 +47.68 -> +48.89 (frame alone +5.52 kg).
+  - spitfire sized lets go 15.99 -> 10.07: the bistable cascade (deform-tfdiag), not a strength change; first breaks identical.
+REALBAND (validated, after sizing vs real empty): K is within 0.4 % of A everywhere except camel (A +37.0 % -> K +32.6 %) and ls4 (+2.7 % -> +1.4 %). Over real + 3 % in K: cub
+  +3.4, jodel +7.8, camel +32.6, tigermoth +4.0, archaeopteryx +53.6 (the same five as A).
+GLIDER TRIAL LS4 (6922a4208e)   A                      K
+  beams                         500                    504 (+8 ties, 4 dropped)
+  unconv round 0 / per round    none / all 0           none / all 0
+  under per round               39,19,12,7,5,6 (rises r5)  39,32,13,9,5,5
+  stillUnder / atCap            6 / 0                  5 / 0
+  empty0 -> empty1              255.66 -> 258.88 (+3.22)   255.74 -> 259.50 (+3.76)
+  kgByClass wing/fit/tail       2.52/0.55/0.15         3.03/0.51/0.21
+  first break unsized / sized   6.59 / 6.66            6.59 / 6.65
+  lets go unsized / sized       6.84 / 7.04            6.88 / 7.05
+  sized first broken            WB-S2BL 295 fitting    WB-S2BR 204 fitting
+  (A reproduces the "+3.2 kg, none at cap" quoted for that tree.)
