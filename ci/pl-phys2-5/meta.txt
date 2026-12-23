@@ -10,3 +10,6 @@ build exit: 0
 cmd: bash /tmp/claude-0/s/289104190658/scratchpad/plphys25.sh
 HEAD 09ea2b5b2e55dd87cdc39280e0b65b0f39501396 (want 09ea2b5b2e55dd87cdc39280e0b65b0f39501396), checked
 out: claude/ci-results-pl-phys2-5 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+reds for the base: CONTACT,FRAMECOST,ROUNDTRIP,FLIGHTQ,BENCH
+base HEAD 2de4d8476d952ebd9cdc98c3dc8c2c682101adc9 (want 2de4d8476d952ebd9cdc98c3dc8c2c682101adc9), checked
+base build exit 0 (build 42e31abd5014)
