@@ -9,3 +9,47 @@
 [run_gates] 1/12 jobs done · running PHONETRIP 240 s, TESTFIELD 85 s
 [run_gates] 1/12 jobs done · running PHONETRIP 270 s, TESTFIELD 115 s
 [run_gates] 2/12 jobs done · running PHONETRIP 300 s, MAPBAKE 13 s
+[run_gates] 6/12 jobs done · running PHONETRIP 330 s, WORLDRENDER 3 s
+[run_gates] 10/12 jobs done · running PHONETRIP 360 s
+=== PHONETRIP ===
+PASS WS-451: and flies (sim t 0 -> 3.000000000000161)
+PASS WS-451 (the other arm, ?litegarage=0): the shed, and the world built behind the garage as before (studio false, held undefined, running true, done false)
+GATE PHONETRIP: PASS
+=== GARAGERES ===
+PASS the way back (#bHangar2) reaches the garage
+PASS the garage keeps its resolution after the way back (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5 on laptop, buffer 300x150)
+GATE GARAGERES: PASS
+=== PHONELAND ===
+PASS a refused lock is silent, its reason kept (NotSupportedError)
+PASS a throwing lock is caught (boom)
+GATE PHONELAND: PASS
+=== TESTFIELD ===
+  ok   the 2325 m circuit has the same phases as the analytic one (356 s vs 363 s)
+  33 checks, 0 failed
+GATE TESTFIELD: PASS
+=== BOOT ===
+  ok: the shaders' block counts without a total when none is known ("37 shaders ready (the first time on this..."), and caps at a known one
+  ok: the shaders' total never grows during a load: none on a first visit, then the 120 the last load ended on, fixed (61 polls)
+GATE BOOT: PASS
+=== MAPBAKE ===
+  ok   red: the tram's top station 2 px off
+(40.4 s)
+GATE MAPBAKE: PASS
+=== HWCOV ===
+  ok   3c app.js flRevealStart calls FLIGHT_REC.reveal (screen or none)
+  ok   3d analyze_log.js infers the reveal of a log that never marked one
+GATE HWCOV: PASS
+[run_gates] 11/12 jobs done · running BOOTLIFT 11 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 41 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 71 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 101 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 131 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 161 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 191 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 221 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 251 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 281 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 311 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 341 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 371 s
+[run_gates] 11/12 jobs done · running BOOTLIFT 401 s
