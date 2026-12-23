@@ -1,0 +1,1 @@
+side p: HEAD 36e2fce3685b3d5c190ed7fb3a06a1ab9aa1cbb9, checked (claude/glider-ab-rdy2 = 36e2fce3685b3d5c190ed7fb3a06a1ab9aa1cbb9); FLYDIY_STALE_OK=1; built with node tools/build.js (uncommitted, not pushed)
