@@ -374,7 +374,7 @@ console.log('GATE GFX');
     ['AMD Radeon RX 6700 XT', 'current'], ['AMD Radeon RX 6800 XT', 'gamer'], ['AMD Radeon RX 7900 XTX', 'gamer'],
     ['AMD Radeon(TM) Graphics', 'laptop'],
     ['Google SwiftShader', 'potato'], ['ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)', 'potato'],
-    ['Apple M2 Pro', 'current'], ['', 'current'], ['Some Future Card 9000', 'current'],
+    ['Apple M2 Pro', 'retro'], ['', 'current'], ['Some Future Card 9000', 'current'],   // (M2 Pro: 'current' as an unknown name until WS-574 read it)
     // FIREFOX-NAME (WS-382): Firefox names a family by one old model, ", or similar" - an RTX 5060 Ti read as a GTX 600-900
     ['ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar', 'current', 'NVIDIA GeForce GTX 980, or similar'],
     ['GeForce GTX 980, or similar', 'current'], ['ANGLE (AMD, Radeon R9 200 Series Direct3D11 vs_5_0 ps_5_0), or similar', 'current', 'Radeon R9 200 Series, or similar'],
@@ -383,6 +383,38 @@ console.log('GATE GFX');
     ['ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002860) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'current', 'NVIDIA GeForce RTX 4070 Laptop GPU'],
     ['NVIDIA GeForce RTX 3060 Laptop GPU', 'retro'], ['NVIDIA GeForce RTX 4080', 'gamer'],
     ['ANGLE (Intel, Intel(R) HD Graphics 620 (0x00005916) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'laptop'],
+    // WS-574 (MAC-GPU, A0 23 Dec): the Macs. Chrome / Edge's Metal label, Chrome's older OpenGL one, Safari's "Apple GPU",
+    // Firefox's "Apple M1, or similar"; the base M1-M3, Safari and Firefox the HP's rung (laptop), the M4 / M5 base the 1
+    // Laptop rung, the Pro / Max / Ultra by their scores; the Intel Macs' Iris / UHD laptop, their Radeon Pro parts by class
+    ['ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)', 'laptop', 'Apple M1'],
+    ['ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)', 'retro', 'Apple M1 Pro'],
+    ['ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)', 'current', 'Apple M1 Max'],
+    ['ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Ultra, Unspecified Version)', 'current', 'Apple M1 Ultra'],
+    ['ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)', 'laptop', 'Apple M2'],
+    ['ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)', 'retro'],
+    ['ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Max, Unspecified Version)', 'current'],
+    ['ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Ultra, Unspecified Version)', 'gamer'],
+    ['ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)', 'laptop'],
+    ['ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)', 'retro'],
+    ['ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)', 'current'],
+    ['ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Ultra, Unspecified Version)', 'gamer'],
+    ['ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)', 'potato', 'Apple M4'],
+    ['ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)', 'current'],
+    ['ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)', 'current'],
+    ['ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)', 'potato'],
+    ['ANGLE (Apple, Apple M1, OpenGL 4.1)', 'laptop', 'Apple M1'], ['ANGLE (Apple, Apple M1 Pro, OpenGL 4.1)', 'retro', 'Apple M1 Pro'],
+    ['Apple M1', 'laptop'], ['Apple M2 Max', 'current'],
+    ['Apple GPU', 'laptop', 'Apple GPU'], ['Apple M1, or similar', 'laptop', 'Apple M1, or similar'],
+    ['ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics, Unspecified Version)', 'laptop', 'Intel(R) Iris(TM) Plus Graphics'],
+    ['ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630, Unspecified Version)', 'laptop', 'Intel(R) UHD Graphics 630'],
+    ['ANGLE (Intel Inc., Intel(R) Iris(TM) Plus Graphics 655, OpenGL 4.1)', 'laptop'], ['Intel(R) UHD Graphics 617', 'laptop'],
+    ['ANGLE (AMD, ANGLE Metal Renderer: AMD Radeon Pro 5300M, Unspecified Version)', 'retro', 'AMD Radeon Pro 5300M'],
+    ['ANGLE (AMD, ANGLE Metal Renderer: AMD Radeon Pro 5500M, Unspecified Version)', 'retro'],
+    ['ANGLE (AMD, ANGLE Metal Renderer: AMD Radeon Pro 5600M, Unspecified Version)', 'retro'],
+    ['ANGLE (ATI Technologies Inc., AMD Radeon Pro 5500M OpenGL Engine, OpenGL 4.1)', 'retro', 'AMD Radeon Pro 5500M'],
+    ['AMD Radeon Pro 560X', 'potato'], ['AMD Radeon Pro 555X', 'potato'], ['AMD Radeon Pro 580X', 'retro'],
+    ['AMD Radeon Pro Vega 20', 'potato'], ['AMD Radeon Pro Vega 56', 'retro'], ['AMD Radeon Pro 5700 XT', 'current'],
+    ['AMD Radeon Pro W5700X', 'current'], ['AMD Radeon Pro W6800X Duo', 'gamer'],
   ];
   const bad = GPUS.filter(([n, c, clean]) => WL.gpuClass(n).cls !== c || (clean && WL.cleanGpu(n) !== clean));
   for (const [n, c] of bad) console.log('    ' + JSON.stringify(n) + ' -> ' + WL.gpuClass(n).cls + ' (' + WL.cleanGpu(n) + '), want ' + c);
@@ -408,6 +440,27 @@ console.log('GATE GFX');
      D(desk('ANGLE (AMD, Radeon RX 580 Series (0x000067DF) Direct3D11 vs_5_0 ps_5_0, D3D11)', { mem: 8 })).suggest === 'retro' &&
      D(desk('ANGLE (Intel, Intel(R) HD Graphics 620 (0x00005916) Direct3D11 vs_5_0 ps_5_0, D3D11)', { mem: 8 })).suggest === 'laptop',
      '...the bench machines: a 4070 Laptop current, a 1060 3GB and an RX 580 retro, an HD 620 laptop');
+  // WS-574 (MAC-GPU, A0 23 Dec: "steer him directly, like it does my HP laptop"): a base M1-M3, Safari's hidden name and an
+  // Intel Mac's Iris / UHD take the HP's own path - decide's below (belowMin on the 'laptop' class), the Lab first; a Pro does not
+  { const HP = D(desk('ANGLE (Intel, Intel(R) HD Graphics 620 (0x00005916) Direct3D11 vs_5_0 ps_5_0, D3D11)', { mem: 8 }));
+    const MAC = { ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15', mem: 0, threads: 8 };
+    const low = ['ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)', 'ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)',
+      'ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)', 'Apple GPU', 'Apple M1, or similar',
+      'ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics, Unspecified Version)', 'ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630, Unspecified Version)'];
+    const up = ['ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)', 'ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)',
+      'ANGLE (AMD, ANGLE Metal Renderer: AMD Radeon Pro 5500M, Unspecified Version)'];
+    const badLow = low.filter(g => { const d = D(desk(g, MAC)); return !HP.below || !d.below || d.suggest !== 'laptop' || d.screen !== 'welcome'; });
+    const badUp = up.filter(g => !!D(desk(g, MAC)).below);
+    ok(!badLow.length && !badUp.length, "WS-574: the Macs below the minimum take the HP's path (decide's below, laptop suggested): base M1-M3, Safari's \"Apple GPU\", Firefox's \"Apple M1, or similar\", Intel Iris / UHD; an M1 Pro, an M4 and a Radeon Pro 5500M do not",
+      JSON.stringify({ hp: HP.below, low: badLow, up: badUp }));
+    // selftest: the Metal label strip touches no name without it - every sample with no "ANGLE <api> Renderer:" cleans as the
+    // old rule did (the old cleanGpu, inlined), and the test itself can fail (a Metal name under the old rule is 'ANGLE')
+    const oldClean = s => { s = String(s || '').trim(); if (/,\s*or similar\s*$/i.test(s)) return oldClean(s.replace(/,\s*or similar\s*$/i, '')) + ', or similar';
+      const m = /^ANGLE \((.*)\)$/.exec(s); if (m) { const p = m[1].split(', '); s = p.length >= 2 ? p[1] : p[0]; }
+      return s.replace(/\s*\(0x[0-9a-f]+\)/ig, '').replace(/\s+(Direct3D|D3D1|OpenGL|Vulkan|Metal)\S*.*$/i, '').replace(/\s+/g, ' ').trim(); };
+    const plain = GPUS.map(r => r[0]).filter(n => !/ANGLE \w+ Renderer:/i.test(n)), moved = plain.filter(n => oldClean(n) !== WL.cleanGpu(n));
+    ok(!moved.length && oldClean('ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)') === 'ANGLE' && plain.length > 40,
+      "WS-574 selftest: cleanGpu cleans the " + plain.length + " other sample names exactly as before; the old rule turned a Metal name into 'ANGLE'", moved.join(' | ')); }
   const seen = { 'flydiy.welcome': JSON.stringify({ gpu: 'NVIDIA GeForce RTX 3080', preset: 'ultra' }) };
   ok(D(desk('ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002206) Direct3D11 vs_5_0 ps_5_0, D3D11)'), seen).screen === 'none', 'remembered per card: the same card (its ANGLE name) is not asked again');
   ok(D(desk('NVIDIA GeForce RTX 4090'), seen).screen === 'welcome', '...a new card is');

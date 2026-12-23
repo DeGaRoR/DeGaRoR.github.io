@@ -322678,6 +322678,15 @@ The user, 18 Dec: "The loading screens aren't OK yet, and the phone interface is
 - The work is kept whole on claude/ready/builders-handbook-1 (and in 72ca00452). Before it comes back: the phone (stuck on the loading screen), each chapter's pictures loaded before its animation starts (no empty plane), the user's tests.
 - PLANELISTS: its red since 199 (tools/handbook/cub_*.json) leaves with the files.
 
+## HOTFIX WS-574: THE MACS IN THE WELCOME'S GPU TABLE + THE BETA MENU MINUS STORY (23 Dec 2026, Perf Lead; A0 with the user)
+
+A beta tester on a MacBook Pro; the user: "I was expecting the game to steer him directly, like it does my HP laptop"; and "Hotfix the beta. The rule is that it's the normal menu minus the story button".
+
+- welcome.js cleanGpu: Chrome / Edge on a Mac say "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)"; the API strip turned it into 'ANGLE' (an unknown card, 'current'). The "ANGLE <api> Renderer:" label is stripped first; no other name cleans differently (GATE GFX selftest).
+- welcome.js gpuTable, the Mac rows: Safari's "Apple GPU" and Firefox's "Apple M1, or similar" (both hide the chip), the base M1 / M2 / M3 and the Intel Macs' Iris / UHD -> 'laptop', the HP's own path (decide's below: the Lab first, Story / Sandbox greyed, the warning card). M4 / M5 base potato; M1-M3 Pro retro, M4+ Pro current; Max current; M1 Ultra current, M2+ Ultra gamer; Radeon Pro 5300M-5600M / 5300-5500 / 570X-580X / Vega 48-64 retro, 5700 / W5700X current, W6800X+ gamer, 450-560X / Vega 16-20 potato. (The old 'Apple M2 Pro' sample was an unknown name, 'current'; now retro.)
+- welcome.js BETA: the normal menu minus Story (was Sandbox + Settings only); the below-minimum warning and greying shown in the beta too.
+- GATE GFX: 38 Mac names, the below path on 7 of them (and not on 3), the cleanGpu selftest. GATE BETA: the beta menu Lab + Sandbox + Settings, no Story; the warning and greyed Sandbox below the minimum.
+
 ## HOTFIX 202: FIREFOX HIDES THE GRAPHICS CARD'S NAME (19 Dec 2026, A0; WS-382)
 
 The user, 18 Dec, at a tester's (RTX 5060 Ti): Firefox "only detected a gtx600-something"; Edge was right. "yes please" to the fix.
