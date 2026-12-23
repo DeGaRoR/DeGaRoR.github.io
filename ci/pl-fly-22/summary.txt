@@ -1,0 +1,26 @@
+DONE pl-fly-22: GATE FETCHQUIET: PASS.
+Built files: never committed or pushed. The tree was built here uncommitted (node tools/build.js, then: build exit 0). cmd (from flyDiy/): timeout 900 node tools/_fetchquiet_check.js
+start 2026-12-23T12:56:50Z HEAD 065630971bb2a790718517a4ef1276e4ed11f9e3 nproc 4 node v22.24.0 loadavg 0.57 0.87 0.86; end 2026-12-23T12:57:41Z; exit 0. The jobs ran one after the other with nothing beside them. Node only: no Chrome or headless process appeared (I watched every 20 s).
+
+== GATE line ==
+GATE FETCHQUIET: PASS
+
+== FAIL rows, word for word ==
+(none)
+
+== every PASS/FAIL row ==
+PASS 0 the silence clock is 15 s, 3 tries (15000 ms, 3)
+PASS 1 a held request fails at 15 s and the next try delivers the bytes (bytes true, tries 2, at 15000 ms, silent 1, retried 1)
+PASS 2 held on every try: rejected after 3 tries with the failure message ("asset fetch: media/geo/test/thing.bin -> no bytes for 15 s (3 tries)", tries 3, at 45000 ms)
+PASS 3 a body that stops mid-way fails 15 s after its last chunk, the next try delivers (bytes true, tries 2, at 17000 ms)
+PASS 4 A SLOW-BUT-MOVING FETCH IS NOT FAILED: a byte every 10 s, 7 bytes over 80000 ms, delivered whole (tries 1, silent 0)
+PASS 5 a request queued silent while another streams is NOT failed; it fails 15 s after the door went quiet (B done at 70000 ms with 0 silent; A failed once and delivered at 80000 ms, tries 2)
+PASS 6 a hidden page fails nothing (60 s held: still pending); shown again, the held try fails and the next delivers at 60250 ms
+PASS 7 an HTTP error is an error at once, no retry ("asset fetch: media/geo/test/thing.bin -> 404", tries 1, at 0 ms)
+PASS 8 a .gz.bin read in 16 KB chunks is byte-identical to the file gunzipped, and to the off switch's path (ch20.704853cc.gz.bin, 1182560 -> 1732740 bytes)
+PASS 9 an answer with no body reader is read whole, bytes identical (whole 1)
+PASS 10 the service worker's first load (a miss: the network's answer, cached on the way) reads through the reader, bytes identical, no silence, no retry (1732740 bytes, cached 1)
+PASS 10 A RELOAD OFFLINE: the cache's stored Response reads through the reader, bytes identical, no silence, no retry (1732740 bytes, network asked 0 times)
+PASS 10 offline with nothing cached: the network's error at once, no retry, as before (Failed to fetch)
+PASS 11 the off switch: the plain fetch of before - a held request still pends after 120 s (on false, tries 1)
+PASS 12 THE PAGE (its clock 300 ms: 300): the phone garage with its pilot's first character request held - the door's retry dresses the pilot (held 1, ch20 asked 2 times, retried 1, bodies edCrew1:ch20, boot failures none)

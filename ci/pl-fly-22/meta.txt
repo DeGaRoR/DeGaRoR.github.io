@@ -1,0 +1,6 @@
+JOB pl-fly-22 (WORKER-10 helper)
+start 2026-12-23T12:56:50Z HEAD 065630971bb2a790718517a4ef1276e4ed11f9e3 nproc 4 node v22.24.0 loadavg 0.57 0.87 0.86
+cmd (from flyDiy/): timeout 900 node tools/_fetchquiet_check.js
+end 2026-12-23T12:57:41Z
+worktree /workspace/wt/pf22, built uncommitted
+files: run.log (full stdout), run.err (stderr), build.log, start.txt, summary.txt
