@@ -1,11 +1,36 @@
-RUNNING heatnet-8: L02 of 20 done, PASS 46 / FAIL 2 / NO VERDICT 0 so far
+STOPPED heatnet-8: replaced by heatnet-9 after L02 (L03 ran from ~04:46, no GATE lines)
 heatnet-8 (* Engines · heat): B = 0b780e28ce014de7df568e89b8cfe8864c8800e7 (claude/engines-heat-wip), the 457 tier:core gates in 20 lines (heatnet8_lines.txt); reds then on M = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master)
-ENV / other verdicts (not counted above, not red): 0; gates not run yet on B: 409
+L03 (04:46:43Z to 06:21Z) was stopped at "[run_gates] 19/41 jobs done · running ALTIPORT/0 976 s, ALTIPORT/1 765 s"; at 19/41 from about 06:08Z. Its gates count below as NO VERDICT (line not finished); the counts above are for L01-L02 (48 gates) plus those.
+ENV / other verdicts (not counted above, not red): 0; gates not run yet on B: 385
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), never FAIL; the latest log with a GATE line for a gate wins (a cut gate rerun in a smaller line, then alone)
 
 == THE RED TABLE (red on B = FAIL or NO VERDICT; M = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302)
   AUDIO              B: FAIL (2) [B_L02.log]  |  M not run yet
   STOL               B: FAIL [B_L02.log]  |  M not run yet
+  STRESS             B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  FLIGHTSCRIPT       B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  GEN                B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  PILOT              B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  PILOTCANFLY        B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  NAV                B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  STRIPSURF          B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  SOFTGROUND         B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  TAKEOFF            B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  RADIALDIV          B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  PILOTACT           B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  TAXICLEAR          B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  ALTIPORT           B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  GLIDE              B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  UNIFY              B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  PLAN               B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  LINEUP             B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  SLOPE              B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  SPAWNSEAT          B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  SIMWORKER-START    B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  ONEWAYLAND         B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  TAILWHEEL          B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  LEAVES             B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
+  MONOWHEEL          B: NO VERDICT (line not finished) [B_L03.log]  |  M not run yet
 
 == EVERY GATE ON B (table order)
   COVERIDLE          PASS  [B_L01.log]
@@ -56,30 +81,30 @@ verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason
   GE                 PASS  [B_L02.log]
   FLAPS              PASS  [B_L02.log]
   STOL               FAIL  [B_L02.log]
-  STRESS             not run yet
-  FLIGHTSCRIPT       not run yet
-  GEN                not run yet
-  PILOT              not run yet
-  PILOTCANFLY        not run yet
-  NAV                not run yet
-  STRIPSURF          not run yet
-  SOFTGROUND         not run yet
-  TAKEOFF            not run yet
-  RADIALDIV          not run yet
-  PILOTACT           not run yet
-  TAXICLEAR          not run yet
-  ALTIPORT           not run yet
-  GLIDE              not run yet
-  UNIFY              not run yet
-  PLAN               not run yet
-  LINEUP             not run yet
-  SLOPE              not run yet
-  SPAWNSEAT          not run yet
-  SIMWORKER-START    not run yet
-  ONEWAYLAND         not run yet
-  TAILWHEEL          not run yet
-  LEAVES             not run yet
-  MONOWHEEL          not run yet
+  STRESS             NO VERDICT (line not finished)  [B_L03.log]
+  FLIGHTSCRIPT       NO VERDICT (line not finished)  [B_L03.log]
+  GEN                NO VERDICT (line not finished)  [B_L03.log]
+  PILOT              NO VERDICT (line not finished)  [B_L03.log]
+  PILOTCANFLY        NO VERDICT (line not finished)  [B_L03.log]
+  NAV                NO VERDICT (line not finished)  [B_L03.log]
+  STRIPSURF          NO VERDICT (line not finished)  [B_L03.log]
+  SOFTGROUND         NO VERDICT (line not finished)  [B_L03.log]
+  TAKEOFF            NO VERDICT (line not finished)  [B_L03.log]
+  RADIALDIV          NO VERDICT (line not finished)  [B_L03.log]
+  PILOTACT           NO VERDICT (line not finished)  [B_L03.log]
+  TAXICLEAR          NO VERDICT (line not finished)  [B_L03.log]
+  ALTIPORT           NO VERDICT (line not finished)  [B_L03.log]
+  GLIDE              NO VERDICT (line not finished)  [B_L03.log]
+  UNIFY              NO VERDICT (line not finished)  [B_L03.log]
+  PLAN               NO VERDICT (line not finished)  [B_L03.log]
+  LINEUP             NO VERDICT (line not finished)  [B_L03.log]
+  SLOPE              NO VERDICT (line not finished)  [B_L03.log]
+  SPAWNSEAT          NO VERDICT (line not finished)  [B_L03.log]
+  SIMWORKER-START    NO VERDICT (line not finished)  [B_L03.log]
+  ONEWAYLAND         NO VERDICT (line not finished)  [B_L03.log]
+  TAILWHEEL          NO VERDICT (line not finished)  [B_L03.log]
+  LEAVES             NO VERDICT (line not finished)  [B_L03.log]
+  MONOWHEEL          NO VERDICT (line not finished)  [B_L03.log]
   HUB                not run yet
   NACELLE            not run yet
   LIGHTWING          not run yet
@@ -480,3 +505,4 @@ verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason
 == LOGS
   B_L01.log
   B_L02.log
+  B_L03.log
