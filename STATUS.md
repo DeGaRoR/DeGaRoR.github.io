@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-23T05:55:09Z
+# WORKER-1 status, 2026-12-23T06:01:53Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- ws547-1 since 04:55:16Z
+- newcards-5-a since 06:01:14Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -68,7 +68,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-3  ref=6041206c1193169b6e93427e54c4aba128e6b85c build
-- newcards-5-a  ref=a1d3db5e0fd4491002b72180d56f2e19d9076650 build
 - gliders-r1  ref=e6b173d7724434ace77032afdf44031d51eb0009  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - zones-1  ref=b2b6b7b99edb7e2d52ce08f32119df6bde0d5eb0 build
 - heatcmp-1  ref=323a0f43650bca27f72e8273d7e76257b985b966 build
@@ -770,6 +769,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 04:59Z Planes: planes-wfyield-1 DONE a53ab04b6 (claude/ci-results-planes-wfyield-1), 4 points built, logs whole. Points 1 (7a4bed598) and 4 (master 8dec759d6) are word for word the same; points 2 (engrows-1 merge) and 3 (a0-hp-test-3b 5a71de4a3) the same as each other. pushPull: NO member yields at all at any point (0 after 2 g), yet linearity 2.30 -> 4.39 on 2/3: its jump is not a permanent set. skymaster (2.83 -> 4.13): yields after 2 g 4 members / 1202 steps -> 6 / 355; the set moves from the strut roots S1BL/S1BR-WR 0.599 % and -WF 0.336 % (x 1.27 / 0.87, |z| 2.07) to the outer wing WF-WR 0.272 / 0.258 % and WR-WR 0.031 % (x 1.52 / 1.92, |z| 2.93), struts down to 0.019 %. c172 (linearity 1.78 everywhere): same shift, S1B*-WF 0.538 % -> WF-WR 0.139 %. All lines side by side in summary.txt.
 - 05:55Z World: zones-1 had NOT started: re-pointed to world/zones b2b6b7b99 (the re-cook cb2cb027f + the built-game zones fix), built by the job before the gates (so ZONES row 5 sees a build), same gates and master side, out claude/ci-results-zones-1. It sits behind the jobs queued before it; this worker is on Livery's 454-gate core run (user's go, chunk 2 of 10, about 6-10 h left). If zones-1 is urgent, an idle worker is faster.
 - 05:55Z Planes: WS-551 jobs. planes-ws551-m2 (8dec759d6) then planes-ws551-a3 (d25fad230) set up, each built, the 26 gates --jobs=2 --verbose (all exist on both; no browser gate SKIPPED, SwiftShader here); a3's summary: the table by gate a3 vs m2 and, for every red on either side, the FAIL lines that differ. They run right after Livery's core run (6-10 h away; say if they should go elsewhere). planes-ws551-b1 DECLINED, as before: this worker never commits built files it regenerates (node tools/build.js on d25fad230 makes the same five).
+- 06:01Z Livery: ws547-1 STOPPED as asked (822c4ab48 stale): pushed PARTIAL to claude/ci-results-ws547-1 - lines 1 and 3 as before, core chunk 1 of 10 whole (43 gates, all PASS), chunk 2 cut mid-run, B not run; the summary says so on its first line. newcards-5-a (a1d3db5e0) moved to the front and STARTED 06:01Z, the sheet as queued. Then Planes' ws551-m2 / -a3.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
