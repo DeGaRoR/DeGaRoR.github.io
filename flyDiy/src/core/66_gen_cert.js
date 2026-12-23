@@ -1573,21 +1573,32 @@ function genCertDrive(def, item) {
 // unsized and says so (def.parts.sizing.stale): never silent. GEN_SIZE_MAP is the map in force during one genFrame;
 // genSizeMapSet (the probe's, the tools') overrides the card's: a map, null (unsized whatever the card), or undefined
 // (the card's own again)
-const GEN_SIZE_V = 1;
+const GEN_SIZE_V = 2;
 let GEN_SIZE_MAP = null, GEN_SIZE_OVERRIDE;
 function genSizeMapSet(m) { GEN_SIZE_OVERRIDE = m === undefined ? undefined : (m && Object.keys(m).length ? m : null); }
 function genSizeKey(b) { return b.a < b.b ? b.a + ',' + b.b : b.b + ',' + b.a; }
 // the frame a map was cut on AND THE RATING it was cut for (USER 23 Dec: the structure follows the rating and the
 // materials): every member's ends, class, material, seam and UNSIZED section (a sized member's A / r), so the same
 // signature comes from the unsized build and from the sized one; `cat` the resolved spec's category (absent = normal)
-function genSizeSig(beams, map, cat) {
+// GEN_SIZE_V 2 (Deform 23 Dec, W4 deform-sizecore red): the signature named the members' SECTIONS - but a sized build is
+// heavier, its design gross moves and every member's gauge with it, so a card no longer matched its own map. It names
+// now the DESIGN (the spec the build was asked with: genSizeSpecKey) and the FRAME's topology (every member's ends,
+// class, material, seam - no section), and the rating. `spec` the caller's own spec (the raw one buildGen was handed)
+function genSizeSpecKey(spec) {
+  if (!spec || typeof spec !== 'object') return '-';
+  const c = JSON.parse(JSON.stringify(spec));
+  delete c.sizing;
+  for (const k of Object.keys(c)) if (k.charAt(0) === '_') delete c[k];          // (the build's own keepings: _frame, _auto)
+  if (typeof CERT_COSMETIC !== 'undefined') for (const k of CERT_COSMETIC) delete c[k];   // (the paint, the name, the version)
+  if (typeof CERT_CONDITION !== 'undefined') for (const k of CERT_CONDITION) delete c[k]; // (the wear)
+  if (c.cage && typeof c.cage === 'object' && typeof CERT_STATE_ROWS !== 'undefined') for (const k of Object.keys(c.cage)) if (CERT_STATE_ROWS.test(k)) delete c.cage[k];
+  return typeof certCanon === 'function' ? certCanon(c) : JSON.stringify(c);
+}
+function genSizeSig(beams, spec, cat) {
   let h = 0x811c9dc5;
   const mix = s => { for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; };
-  mix('size' + GEN_SIZE_V + ':' + beams.length + ':' + (cat || 'normal'));
-  for (const b of beams) {
-    const r = map ? map[genSizeKey(b)] : 0, A = b.A > 0 ? b.A / (r > 1 ? r : 1) : 0;
-    mix('|' + b.a + ',' + b.b + ',' + (b.cls || '') + ',' + (b.mat || '') + ',' + (b.seam || '') + ',' + (A > 0 ? +A.toPrecision(6) : 0));
-  }
+  mix('size' + GEN_SIZE_V + ':' + beams.length + ':' + (cat || 'normal') + ':' + genSizeSpecKey(spec));
+  for (const b of beams) mix('|' + b.a + ',' + b.b + ',' + (b.cls || '') + ',' + (b.mat || '') + ',' + (b.seam || ''));
   return h.toString(16);
 }
 // THE PASS (the probe's rounds, in the core: the bench's background 'size' job and tools/size_cards.js run the same):
@@ -1643,7 +1654,7 @@ function* genSizeSteps(spec, opt) {
     kg[c] = Object.keys(m).length ? +(empty(bld(m)) - e0).toFixed(2) : 0;
   }
   kg.total = +(empty(Object.keys(map).length ? bld(map) : d0) - e0).toFixed(2);
-  return { v: GEN_SIZE_V, of: genSizeSig(d0.beams, null, d0.spec.category), rating: d0.spec.category || 'normal',
+  return { v: GEN_SIZE_V, of: genSizeSig(d0.beams, spec, d0.spec.category), rating: d0.spec.category || 'normal',
            kg, short, under, rounds, pass: { tol: o.tol, rounds: o.rounds, cap: o.cap, capfit: CAPF }, map };
 }
 function genSize(spec, opt) { const g = genSizeSteps(spec, opt); let r = g.next(); while (!r.done) r = g.next(); return r.value; }

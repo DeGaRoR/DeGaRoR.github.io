@@ -1091,7 +1091,7 @@ function buildGen(specIn) {
   let fr;
   try { fr = genFrame(S); } finally { GEN_SIZE_MAP = null; }
   if (GEN_SIZE_OVERRIDE === undefined && SZ) {
-    const sig = genSizeSig(fr.beams, SZ.map, S.category);
+    const sig = genSizeSig(fr.beams, specIn, S.category);
     if (sig !== SZ.of) {
       const d0 = buildGen(Object.assign({}, specIn, { sizing: Object.assign({}, specIn.sizing, { map: null }) }));
       d0.spec.sizing = specIn.sizing;
