@@ -1,0 +1,4 @@
+job: pl-labdrag-g2-derived (WORKER-10's helper)
+side: origin/master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, fresh detached worktree, its committed build (no build step; git status clean)
+cmd, from flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=DERIVED > derived_master.log 2>&1
+started 2026-12-23T06:32Z; nothing else ran beside it; nproc 4, 15 GB RAM
