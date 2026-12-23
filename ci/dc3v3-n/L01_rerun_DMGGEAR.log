@@ -1,0 +1,13 @@
+===== ALONE AGAIN 2026-12-23T01:37:17Z: node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGGEAR
+=== DMGGEAR ===
+
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+──────── summary ────────
+DMGGEAR   FAIL  1800.1 s
+total           1800.1 s
+
+BATTERY: FAIL — never deliver red.
+Terminated
+===== EXIT 1 2026-12-23T02:07:17Z
