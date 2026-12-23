@@ -1,0 +1,28 @@
+RUNNING (partial) - gliders-lam2 (* Game, USER-ASKED, WS-558), ref c05cd1f6033f101abd3fe95e1370c479d67f6f3b, built, never committed. Gates so far from their own GATE lines; the rest are running one by one.
+
+stdout so far (word for word):
+polar ls4 rc=0
+SHAKEDOWN {"Vs":22.55,"LD":28.22,"LDbest":29.85,"VbestLD":29.63}
+ 30.0  0.909   29.9   1.00    0.3234  0.0928   0.2306        0.1465          0.0841  (CD0-ish 0.0079)
+ 33.0  0.751   29.2   1.13    0.2730  0.0928   0.1802        0.1001          0.0801  (CD0-ish 0.0075)
+polar archae rc=0
+SHAKEDOWN {"Vs":11.44,"LD":15.95,"LDbest":17.28,"VbestLD":15.12,"VsFlap":10.63,"VsRatio":0.92}
+ 30.0  0.230    5.9   5.09    0.5014  0.2436   0.2578        0.0182          0.2395  (CD0-ish 0.0187)
+ 33.0  0.190    4.9   6.78    0.5014  0.2436   0.2578        0.0125          0.2453  (CD0-ish 0.0191)
+ls4 winch w23 rc=0
+CERT attached, limit 5.30 g, ult 7.95 g, 40430 ms
+   5.4 LIFT-OFF 29.7 m/s, 62 m from the start
+  30.5 RELEASED 374 m (the top of the launch (the back-release: the line 70° up)), line max 6.12 kN
+ 365.1 BREAK x6 (total 6) agl 0.5 V 30.4 gPeak 3.2 first {"beam":476,"cls":"gear","t":367.15733334136917,"seam":"fitting","grp":5,"how":"tension"}
+END ls4 winch: phase ROLLOUT, outcome null; at w23 (236 m from its centre), surface 3, wet ?; breaks 6, yields 1511, crashed true (a gear member broke), gPeak 3.2; glider Glider Field downwind>base>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+ls4 cartow w23 rc=0
+CERT attached, limit 5.30 g, ult 7.95 g, 32494 ms
+  29.9 LIFT-OFF 28.0 m/s, 307 m from the start
+  77.2 RELEASED 364 m (the top of the launch (the line 65 deg up)), line max 3.78 kN
+ 406.4 BREAK x6 (total 6) agl 0.5 V 30.2 gPeak 3.4 first {"beam":476,"cls":"gear","t":408.3649166830976,"seam":"fitting","grp":5,"how":"tension"}
+END ls4 cartow: phase ROLLOUT, outcome null; at w23 (392 m from its centre), surface 3, wet ?; breaks 6, yields 75, crashed true (a gear member broke), gPeak 3.4; glider Glider Field direct>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+gate DRAG rc=0 GATE DRAG: PASS
+gate DESIGNCHECK rc=1 GATE DESIGNCHECK: FAIL
+
+DESIGNCHECK FAIL rows, word for word:
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)

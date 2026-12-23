@@ -1,0 +1,4 @@
+HEAD c05cd1f6033f101abd3fe95e1370c479d67f6f3b
+start 2026-12-23T05:28:07Z
+nproc 4; node v22.23.5
+ref c05cd1f60 = c05cd1f6033f101abd3fe95e1370c479d67f6f3b (claude/gliders-wip; descends from 0b15e0942). job cmd as sent (each gate alone, --jobs=1, no cap); the build step's output kept in build.log; nothing committed.
