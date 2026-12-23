@@ -21,3 +21,6 @@ cmd: node flyDiy/tools/build.js
 build exit: 0
 cmd: bash /tmp/claude-0/s/289104190658/scratchpad/plphys28.sh
 HEAD 186744dd2b6962316dec79eb2b0fb983f9ecb0bc (want 186744dd2b6962316dec79eb2b0fb983f9ecb0bc), checked
+reds for the base: TAKEOFF,LINEUP,TAILWHEEL,TAXICLEAR,SOFTGROUND,SKISARDENT,CONTACT,DMGGEAR,FLIGHTQ,ROUNDTRIP
+base HEAD 55b941c153a8104c298f472ed7ebcbfd2de4dc59 (want 55b941c153a8104c298f472ed7ebcbfd2de4dc59), checked
+base build exit 0 (build b35399d85536)
