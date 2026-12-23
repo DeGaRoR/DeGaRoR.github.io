@@ -1,3 +1,24 @@
-COMMITHYGIENE PENDING (not run yet)
-BUILD PENDING (not run yet)
-UISMOKE-PHONEFLY PENDING (not run yet)
+DONE pl-fly-3 (FORK-FLY)
+
+ref 15a723aa3f0ee803231fc16e8a29c91a5db495ad (claude/perf-flyload-1), built here (uncommitted, never pushed). The built files were NOT copied (built files are never pushed); their sha256 open run.log:
+  1031a19e6ec9266955c286cbf0cc66503a766f07ba1af357bb493c8ef2a41ccd  flyDiy/index.html
+  dead6cfb47177d403992dcc521718527dcf1b2d80886304c3529a3c5aad5fed4  flyDiy/dev.html
+  9782bca56928022d42e36fd78a7c32e774e960a2c858c88ce53d224e6cc97e9b  flyDiy/sw.js
+  d1a1fb207b6bad036a5e3e4f4da06d1cbce03f35abf42f2dae59d0154a354f59  flyDiy/version.json
+  80e3289355227b737aaef6b0a86e3d3792c5fc1db77baf8afa714ac06b768f24  flyDiy/tools/flight_core.js
+
+== _flyhand_check.js: GATE line and every FAIL row, word for word (full stdout in run.log):
+  FAIL IDENTITY: the visual the field page flies is byte-identical, both on / (c) alone / the page of before (9f456d95c92596432ec7 / 9f456d95c92596432ec7 / 12a65b76b5ab811c4f31)
+  FAIL its visual is its own, not the record's (9f456d95c92596432ec7 / 9f456d95c92596432ec7)
+  GATE FLYHAND: FAIL (2)
+  ##### _flyhand_check.js exit 1
+
+== _flyhand_check.js --desktop: GATE line and every FAIL row, word for word (full stdout in run.log):
+  FAIL (c) full game: one snapshot at the boot, its recheck runs nothing (1 visual(s), recheck shedWarm; before: 1, recheck shedWarm)
+  GATE FLYHAND-DESKTOP: FAIL (1)
+  ##### _flyhand_check.js --desktop exit 1
+
+== run_gates --jobs=2, each gate's own GATE line + FAIL rows:
+  GATE COMMITHYGIENE: PASS
+  GATE BUILD: PASS
+  GATE UISMOKE-PHONEFLY: PASS
