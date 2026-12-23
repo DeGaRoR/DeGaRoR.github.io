@@ -747,12 +747,12 @@ POSEBACK         line48  PASS
     GATE POSEBACK: PASS
 APHONEST         line48  PASS
     GATE APHONEST: PASS
-WS087            line49  PENDING
-WS109            line49  PENDING
-GEAR             line49  PENDING
-BRAKEDRAW        line49  PENDING
-RETRACT          line49  PENDING
-HOUSE            line49  PENDING
+WS087            line49  PENDING (line running)
+WS109            line49  PENDING (line running)
+GEAR             line49  PENDING (line running)
+BRAKEDRAW        line49  PENDING (line running)
+RETRACT          line49  PENDING (line running)
+HOUSE            line49  PENDING (line running)
 LODS             line50  PENDING
 VILLAGE          line50  PENDING
 BAY              line50  PENDING
