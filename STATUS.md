@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-23T07:02:41Z (UTC)
+- updated: 2026-12-23T07:11:48Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-rtbis-1 (from * A0 REDS; edb0ab126 bisect.sh: ROUNDTRIP 'no background loading in flight', BAD 8dec759d6, ~2 h)
-- last progress: 07:02Z steps 2; run.log: GOOD candidate 4162234b1cae1a1ed91526ac5019a6035a3f330e probe exit 1
+- last progress: 07:11Z steps 3; run.log: GOOD candidate c956af2e7803 probe exit 1
 - queue: 1. wxmenu-full-1 (from * World · airfields; claude/wx-menu fccc4ed38, core tier) - started 05:35Z, stopped at 1/489 at 06:16Z for reds-rtbis-1 (reds-* keep their turn, World's own words); restarts from scratch after it, on the same out branch (its partial push is W8's own)
 2. wxmenu-full-m1 (master 8dec759d6, core tier)
 3. ws546-chin (from * Pilot; 4 sides, final_probe chinook:w2) - FIFO behind the wxmenu-full batteries (several hours each); if it cannot wait, give it to another worker.
