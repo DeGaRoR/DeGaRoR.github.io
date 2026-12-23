@@ -1,0 +1,14 @@
+##### SNAPSAME at 029138d85 (built): node tools/_snapsame_check.js (05:19:02)
+PASS 1 the marker and the keys agree (host 'sim:same' [path,taxi], view 'sim:same' [path,taxi])
+PASS 2 the Cub's circuit: 9000 snapshots, 0 differ; 4307 with a path: marker on 4306, 1 sent whole; bytes 40.54 MB against 373.86 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+PASS 3 the DC-3's circuit: 7200 snapshots, 0 differ; 4464 with a path: marker on 4463, 1 sent whole; bytes 35.95 MB against 568.31 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+PASS 4 the Cub from HOME's stand (the taxi path): 2700 snapshots, 0 differ; 2700 with a path: marker on 2699, 1 sent whole; bytes 10.13 MB against 38.15 MB; phases TAXI STOP HOLD ROLL
+PASS 5 a reset at 6000 (next: {"marks":0,"equal":true}) and a new view at 5700 (next: {"marks":0,"equal":true,"hasPath":true}): 6600 snapshots, 0 differ; 1307 with a path: marker on 1305, 2 sent whole; bytes 27.62 MB against 128.64 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+PASS 6 FLYDIY_PHYS2 false: 6000 snapshots, 0 differ; 1307 with a path: marker on 0, 1307 sent whole; bytes 126.53 MB against 126.53 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+GATE SNAPSAME: PASS
+##### exit 0
+##### node tools/_snapsame_check.js --selftest (05:20:53)
+PASS 1 the marker and the keys agree (host 'sim:same' [path,taxi], view 'sim:same' [path,taxi])
+PASS selftest: a path changed in place is caught (600 snapshots differ)
+GATE SNAPSAME SELFTEST: PASS
+##### exit 0

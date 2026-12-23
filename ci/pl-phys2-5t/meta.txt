@@ -1,0 +1,13 @@
+origin/master 8dec759d6 (fetched at job start)
+job: pl-phys2-5t
+ref: 029138d8563e0ee64423373feefd38a11af55610
+sha: 029138d8563e0ee64423373feefd38a11af55610
+start: 2026-12-23T05:18:59Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: cd flyDiy && echo "##### SNAPSAME at 029138d85 (built): node tools/_snapsame_check.js ($(date -u +%T))" && { node tools/_snapsame_check.js; echo "##### exit $?"; echo "##### node tools/_snapsame_check.js --selftest ($(date -u +%T))"; node tools/_snapsame_check.js --selftest; echo "##### exit $?"; }
+exit: 0
+end: 2026-12-23T05:21:17Z
+out: claude/ci-results-pl-phys2-5 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
