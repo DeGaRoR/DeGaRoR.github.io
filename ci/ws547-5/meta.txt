@@ -6,5 +6,7 @@ A run (from flyDiy/, detached): node --max-old-space-size=4096 tools/run_gates.j
 an earlier start (UTC ~07:31) was stopped at 1/510 jobs for a release job (reds-archbis-ls4b) and nothing was pushed from it; this run is a fresh restart from the build
 a second start (UTC 07:43) was stopped at 1/510 for another release job (reds-ls4pts-1); nothing pushed
 dmesg during this run (about UTC 07:56): Memory cgroup out of memory: Killed process 14843 (chrome) anon-rss:5551080kB (likely CLOUDSOFT's page beside INSTANT; see its section)
+dmesg ~UTC 08:37: Killed process 16917 (chrome) anon-rss:5794232kB
+dmesg ~UTC 11:54: Killed process 23469 (node) anon-rss:7649300kB (near job 59/510, as in heatnet-6)
 what ran beside: nothing
 nproc: 4   node -v: v22.24.0   memory: 16087 MB
