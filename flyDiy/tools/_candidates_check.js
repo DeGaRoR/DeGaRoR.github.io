@@ -115,7 +115,9 @@ function sourceRows(S) {
   // FLEET (13 Nov): the pool is the Fleet's All planes group 'Candidates: built here, not yet certified', its tiles open it
   need('fleet', /'Candidates: built here, not yet certified'/, "the Fleet's pool group (PLANE-LIST: 'built here, not yet certified')");
   need('fleet', /g\.candidates\(\)\.then\(l => \{ cands = l/, 'the Fleet reads the pool through the garage');
-  need('fleet', /if \(t\.kind === 'cand'\) return loadNow\(\(\) => \(g\.openCandidate \? g\.openCandidate\(t\.c\)/, "the Fleet's pool tiles open the candidate");
+  // RE-PINNED (WS-550, 23 Dec): the load may sit inside fleet_screen.js guarded() - ONE question over unsaved work on the stand
+  // (A0: "losing a build silently is a bug"; GATE FLEET runs the question, Cancel and go on) - the same load, behind the spinner
+  need('fleet', /if \(t\.kind === 'cand'\) return (?:guarded\(t, 'Load', \(\) => )?loadNow\(\(\) => \(g\.openCandidate \? g\.openCandidate\(t\.c\)/, "the Fleet's pool tiles open the candidate");
   need('garage', /what: 'flydiy-fleet'/, 'EXPORT ALL writes one flydiy-fleet file');
   need('garage', /\$\('gExportAll'\)\.addEventListener\('click', exportAllFile\)/, 'the ribbon button is wired');
   need('garage', /candidates, openCandidate: loadCandidate, exportAll: exportAllFile/, 'GARAGE_SPEC carries the pool');
