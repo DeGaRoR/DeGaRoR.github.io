@@ -49,7 +49,7 @@ const INSTALL = `(() => {
   return 'ok';
 })()`;
 const LIST = `JSON.stringify([...document.querySelectorAll('input[type=range]')].filter(e => /^p_/.test(e.id)).map(e => {
-  let lab = ''; try { const r = e.parentNode && e.parentNode.parentNode; const k = r && r.querySelector && (r.querySelector('label') || r.querySelector('.k') || r.querySelector('span'));
+  let lab = ''; try { const r = e.parentNode; const k = r && r.querySelector && (r.querySelector('.k') || r.querySelector('label'));   /* the row (.r): its own label span */
     lab = (k && k.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 40); } catch (x) {}
   return { k: e.id.slice(2), lab, lo: +e.min, hi: +e.max, v: +e.value, st: +e.step || 0, vis: e.offsetParent !== null, dis: !!e.disabled };
 }))`;
