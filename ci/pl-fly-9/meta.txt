@@ -11,3 +11,4 @@ cmd: H=$(git rev-parse HEAD); echo "HEAD $H (want d99545efd5a5d72393143868efe538
 exit: 0
 end: 2026-12-23T07:40:59Z
 out: claude/ci-results-pl-fly-9 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+summary: written by hand at 07:41Z (the runner's summary listed the gates as PENDING)

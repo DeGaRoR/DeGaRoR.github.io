@@ -1,5 +1,15 @@
-UISMOKE-PHONE PENDING (not run yet)
-UISMOKE-PHONEFLY PENDING (not run yet)
-CREWSEATS PENDING (not run yet)
-PHONETRIP PENDING (not run yet)
-COMMITHYGIENE PENDING (not run yet)
+DONE pl-fly-9 (Perf Lead / FORK-FLY): FLYHAND PASS; UISMOKE-PHONE, UISMOKE-PHONEFLY, CREWSEATS, PHONETRIP, COMMITHYGIENE all PASS
+
+ref d99545efd5a5d72393143868efe538b229ba435a (claude/perf-flyload-1), HEAD checked; built here (node tools/build.js, uncommitted, never pushed; build a4218c316638).
+
+== node --max-old-space-size=8192 tools/_flyhand_check.js (full stdout in run.log), exit 0:
+GATE FLYHAND: PASS
+
+== run_gates --no-build --jobs=2, each gate's own GATE line:
+GATE UISMOKE-PHONE: PASS
+GATE UISMOKE-PHONEFLY: PASS
+GATE PHONETRIP: PASS
+GATE COMMITHYGIENE: PASS
+GATE CREWSEATS: PASS
+
+FAIL rows: none (no line in run.log matches FAIL, ✗, ! , X  , DIFFER, REGRESSED).
