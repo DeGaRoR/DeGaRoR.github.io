@@ -5,3 +5,4 @@ TOTALS: 0 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED (of 1)
 
 Log section lines:
 ### branch HEAD 122ef0d6f89fece4863d52d8fe45cfa580090642; base HEAD 5a71de4a3350e84e628c73f1f2b282632b937084. No build on either side (the committed tools/flight_core.js, as asked). Updated job (Perf Lead 02:33Z): BENCH and COMMITHYGIENE dropped (passed on the box); PLANELISTS,LIVERYSET,GPSFACE,ENGCONFIG,COOL added to NACELLE,ULTRALIGHT,LIVERY,SKINMAT. BENCHTIME SKIPPED-TIMING. None of the 9 gate files names a browser.
+### branch run_gates exit 1
