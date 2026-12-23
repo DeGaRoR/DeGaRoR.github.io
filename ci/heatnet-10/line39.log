@@ -1,0 +1,89 @@
+$ GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SURF,LIGHT,CABINLAMP,EDBUGS,GARAGEBUGS,HISTORY
+start 2026-12-23T15:46:17Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
+=== SURF ===
+GATE SURF: PASS
+=== LIGHT ===
+sources: shed 7 [key lamps desk stove panels env sky], world 6 [sun hemi env sky runway lamps]; ground bounce 1
+GATE LIGHT: PASS
+[run_gates] 2/6 jobs done · running GARAGEBUGS 30 s, CABINLAMP 21 s
+[run_gates] 2/6 jobs done · running GARAGEBUGS 60 s, CABINLAMP 51 s
+[run_gates] 5/6 jobs done · running CABINLAMP 81 s
+=== CABINLAMP ===
+cub        flood:roof@cloth pax:roof@cloth
+jodel      flood:roof@plywood pax:roof@plywood
+metal      flood:roof@headliner pax:roof@headliner pax:roof@headliner pax:roof@headliner
+floats     flood:bulkhead@bulkhead pax:bulkhead@bulkhead pax:roof@toele pax:roof@toele
+twinFloats flood:roof@cloth
+rufus      flood:roof@cloth
+bubble     flood:bulkhead@bulkhead
+skylight   flood:bulkhead@bulkhead pax:bulkhead@bulkhead pax:roof@toele pax:roof@toele
+twin2      flood:roof@toele pax:roof@toele pax:roof@toele pax:roof@toele
+twin2con   flood:console@headliner pax:console@headliner pax:roof@headliner pax:roof@headliner
+GATE CABINLAMP: PASS
+=== EDBUGS ===
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
+=== GARAGEBUGS ===
+GARAGE-CAM the garage opens with the eye in the room
+  ok   app.js has garageEyeFit, and garageFraming calls it in every room  (found)
+  ok   placeCamera still orbits x on cos(az) and z on sin(az) (the axes this row uses)
+  ok   the eye is 1.2 m or more inside every wall, in every shed  (8845 rooms, 0 outside, nearest eye 4.718 m)
+  ok   the club's own framing is as it was  ({"az":-2.5,"el":0.22,"dist":14})
+  ok   CONTROL the old test leaves the room (the row sees the fault)  (4494 of 8845, worst {"clear":-12.63,"HW":24,"HD":5,"gx":0,"gz":0,"span":29})
+  ok   the roll-out shot's eye is inside the shed, not out beside its door  (24 shots, the nearest to the door plane 0.630 m)
+  ok   the wing goes past that eye at 0.6 m or more (A0: it may pass close, never through the camera)  (the nearest tip 0.800 m)
+WS-148 the yoke's height, the stick's base
+  ok   WS-148: the Cessna's yoke found (its collar on the panel, its wheel)
+  ok   WS-148: yoke height +0.10 m moves the collar and the wheel up together  (collar 0.100 m, wheel 0.100 m (the master: the collar stayed, and no such row))
+  ok   WS-148: ...and nothing else: the same side, the wheel as far off the collar  (collar to wheel -0.198 -> -0.198 m)
+  ok   WS-148: the row unset (the saved card) is the row at 0 - the yoke where it always was
+  ok   WS-148 guard: the Cub's centre stick found
+  ok   WS-148 guard: a centre stick's `stick up` moves its floor fitting with the grip (the whole stick)  (pivot 0.050 m for 0.05)
+WS-129 the Mini-Max's struts to the wheels
+  ok   WS-129: the strut pillar's 'on the main gear' draws the Mini-Max's struts (2 a side) and the frame is braced by them  (4 drawn, frame strut, spec strutAxle true (the master: none drawn - the wing's preview frame never had the axle foot))
+  ok   WS-129: ...each foot on its side's drawn main axle (outboard of the wheel)  (the worst foot at 0.580 of a limit (out -0.000, up 0.055, fore -0.058 m), 2 axles drawn)
+  ok   WS-129: a build saved with the old 'strut foot' row draws the same  (4 drawn, the worst foot at 0.580 of a limit)
+  ok   WS-129: without the pick, nothing moves (a mid wing's fuselage struts stay under GEN_RULES.strutMinOffset - WS-128, parked)  (0 drawn, frame cantilever box)
+GATE GARAGEBUGS: PASS
+=== HISTORY ===
+ok   the core is published (window.EDIT_HISTORY_CORE.makeHistory)
+  ok   THE CAP: 60 edits keep 50 steps  (steps 50)
+  ok   THE CAP: undoing all 50 is the state after edit 10 (the oldest folded into the base)  ({"k0":1,"k9":10,"k10":0,"k59":0})
+  ok   THE CAP: one build per undo  (50 builds for 50 undos)
+  ok   A GROUP: five rows moved by one press are ONE step, named by the press  (1 steps, "Preset Cub (5 rows)")
+  ok   A GROUP: one undo puts all five back  ({"a":1,"b":2,"c":3,"d":4,"e":5,"f":6})
+  ok   A GROUP: ...in ONE build  (1 builds)
+  ok   THE MERGE: the same row three times inside MERGE_MS is one step (0 -> 3)  (1 steps, "row x 0 → 3")
+  ok   THE MERGE: ...and again later is a second step  (2 steps)
+  ok   THE MERGE: another row between them is never merged  (4 steps)
+  ok   REMOVE-MIDDLE: only its row goes back, the later step is kept  ({"k1":1,"k2":0,"k3":3}, 2 steps)
+  ok   REMOVE-MIDDLE: ONE build  (1 builds)
+  ok   REMOVE-MIDDLE: the later step still undoes  ({"k1":1,"k2":0,"k3":0})
+  ok   A CONFLICT: asked (naming the row), refused = nothing moves, no build  (asked "Remove \"row k 1 → 2\"? A later step changed row k again: that row keeps the later value, the rest go back to before this step.", P.k 3)
+  ok   A CONFLICT: accepted = the step goes, the row keeps the later value  (P.k 3, 1 steps)
+  ok   THE JUMP: to the loaded design from 3 steps in ONE build  ({"a":0,"b":0,"c":0}, 1 builds)
+  ok   REDO: forward one step, the rest still to redo  ({"a":1,"b":0,"c":0})
+  ok   A NEW EDIT drops the redo  (2 steps, redo false)
+  ok   VIEW KEYS: the explode is never a step  (0 steps)
+  ok   NO TIMER: the history arms nothing (no interval, no frame callback; one timeout per press only in the page)  (0 timers)
+  ok   THE WIRING: build.js loads edit_history.js right after editor.js
+  ok   THE WIRING: the top bar's undo / redo (QUICK), the long press on undo opens the sheet
+  ok   THE WIRING: the bar repaints when the steps change (EDITOR_QUICK_SYNC)
+  ok   THE WIRING: garage.js - a load starts a fresh history, its commit is the catch-all
+  ok   THE WIRING: Ctrl+Z is never taken from a text field
+  ok   ONE NAME, ONE DECLARATION: no function declared twice in editorInit (the later one wins the hoisting) - the Finish tab reaches the tabs' setView
+  selftest: 12 of 12 caught
+GATE HISTORY: PASS
+
+──────── summary ────────
+SURF      PASS     0.9 s
+LIGHT     PASS     8.6 s
+CABINLAMP PASS    85.5 s
+EDBUGS    PASS     2.8 s
+GARAGEBUGS PASS    67.9 s
+HISTORY   PASS     0.1 s
+total            165.8 s
+wall              95.1 s  (jobs 2)
+
+BATTERY: PASS
+rc=0 end 2026-12-23T15:48:00Z

@@ -1,4 +1,4 @@
-COUNTS 199 PASS / 28 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 215 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 205 PASS / 28 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 209 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -603,12 +603,18 @@ LIVERY10         line38  PASS
     GATE LIVERY10: PASS
 WEATHER          line38  PASS
     GATE WEATHER: PASS
-SURF             line39  PENDING
-LIGHT            line39  PENDING
-CABINLAMP        line39  PENDING
-EDBUGS           line39  PENDING
-GARAGEBUGS       line39  PENDING
-HISTORY          line39  PENDING
+SURF             line39  PASS
+    GATE SURF: PASS
+LIGHT            line39  PASS
+    GATE LIGHT: PASS
+CABINLAMP        line39  PASS
+    GATE CABINLAMP: PASS
+EDBUGS           line39  PASS
+    GATE EDBUGS: PASS
+GARAGEBUGS       line39  PASS
+    GATE GARAGEBUGS: PASS
+HISTORY          line39  PASS
+    GATE HISTORY: PASS
 BUGPILL          line40  PENDING
 REFLOCK          line40  PENDING
 FIT              line40  PENDING

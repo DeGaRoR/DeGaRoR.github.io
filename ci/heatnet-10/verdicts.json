@@ -2469,32 +2469,62 @@
  {
   "id": "SURF",
   "line": 39,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SURF: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "LIGHT",
   "line": 39,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE LIGHT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CABINLAMP",
   "line": 39,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CABINLAMP: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "EDBUGS",
   "line": 39,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE EDBUGS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "GARAGEBUGS",
   "line": 39,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE GARAGEBUGS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HISTORY",
   "line": 39,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HISTORY: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "BUGPILL",
