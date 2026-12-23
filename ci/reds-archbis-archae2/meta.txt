@@ -4,3 +4,5 @@ goods in the clone: missing: none; first-parent distances to BAD: 4dc7bebc2=794 
 HEAD 4a1ac4c74807df0f513235d2e7033d0d99e9d92d, checked (/workspace/wtfix)
 run 1: start 2026-12-23T06:31:45Z GOODS=4dc7bebc2a23dd834ac0ae6831baf4ef40b46e0c 05f95aa76c92813c1acbd5a3e120e4bbaf1d20a3 9b9caf0a5bd1cd6fa0a3d89d8a6f7830daf5d84e 9ded1303f9166231d56aa981faf673279fb74271 BAD=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 07:12:26: the runner's periodic push failed (pushnow lost when the runner was made); pushed by hand with archpush2.sh
+run 1: end 2026-12-23T07:25:16Z, exit 0; last line of run.log: END 0
+end: 2026-12-23T07:25:16Z; worktree HEAD 4a1ac4c74807df0f513235d2e7033d0d99e9d92d; bisect state: none

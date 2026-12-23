@@ -1,0 +1,18 @@
+# bad: [5433722915d1f9aff5ae630589eec5ac9249ca26] train L40c: merge origin/claude/ready/archaeopteryx-2
+# good: [01ef8669008e279a861208561b8f2ff68fa1894b] train L40c: merge origin/claude/ready/chooser-alikes-onfleet3
+git bisect start '5433722915d1f9aff5ae630589eec5ac9249ca26' '01ef8669008e279a861208561b8f2ff68fa1894b'
+# bad: [74c3a1fa3025c485ba76c2380ee5103e65efa51a] reprojection: the card back on the drawing, the mast at the back of the wing (not yet gated)
+git bisect bad 74c3a1fa3025c485ba76c2380ee5103e65efa51a
+# good: [520f9bea292ae5a751576398df4eb07583f0d5c6] gear: the single wheel, the wingtip skid, the nose skid (built)
+git bisect good 520f9bea292ae5a751576398df4eb07583f0d5c6
+# good: [d3fac2961d0e4eef331a6594030bef11d7b8bd1a] hub: the centre section swallows the rod (built)
+git bisect good d3fac2961d0e4eef331a6594030bef11d7b8bd1a
+# good: [5c0e62910fb04a773f72cb2b8de446be1b44860d] archaeopteryx card: on its monowheel, the faired nose skid, the wingtip skids and the hub
+git bisect good 5c0e62910fb04a773f72cb2b8de446be1b44860d
+# good: [9d9eda1e9539c37f2a0cb6e55ca77ab56823b429] keel: the hanging nacelle's keel beam; the card's drive pared down
+git bisect good 9d9eda1e9539c37f2a0cb6e55ca77ab56823b429
+# good: [03397ba8653c9d7b6c76900cf07b669d3e9c73bf] pillar on the CG: the mast at the CG, the engine bolted on it, the keel straight
+git bisect good 03397ba8653c9d7b6c76900cf07b669d3e9c73bf
+# good: [01236b0a3bce7a2bba3439556701ce90e05a977a] pillar on the CG (built)
+git bisect good 01236b0a3bce7a2bba3439556701ce90e05a977a
+# first bad commit: [74c3a1fa3025c485ba76c2380ee5103e65efa51a] reprojection: the card back on the drawing, the mast at the back of the wing (not yet gated)

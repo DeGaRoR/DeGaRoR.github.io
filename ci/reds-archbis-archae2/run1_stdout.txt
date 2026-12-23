@@ -5,3 +5,6 @@ GOOD candidate 4dc7bebc2a23dd834ac0ae6831baf4ef40b46e0c probe exit 0
 == stage 1: first-parent 4dc7bebc2a23dd834ac0ae6831baf4ef40b46e0c..8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 stage 1 first bad: 5433722915d1f9aff5ae630589eec5ac9249ca26 2026-11-15 train L40c: merge origin/claude/ready/archaeopteryx-2
 == stage 2: inside the merge, 01ef8669008e279a861208561b8f2ff68fa1894b..5433722915d1f9aff5ae630589eec5ac9249ca26
+stage 2 first bad: 74c3a1fa3025c485ba76c2380ee5103e65efa51a 2026-11-12 reprojection: the card back on the drawing, the mast at the back of the wing (not yet gated)
+done 2026-12-23T07:25:09Z
+END 0

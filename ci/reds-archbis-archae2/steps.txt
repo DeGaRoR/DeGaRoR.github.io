@@ -13,3 +13,7 @@ ae34dddff exit 1 | 2026-11-15 train L40c: merge origin/claude/ready/floatletters
 74c3a1fa3 exit 1 | 2026-11-12 reprojection: the card back on the drawing, the mast at the back of the wing (not yet gated)
 520f9bea2 exit 0 | 2026-11-11 gear: the single wheel, the wingtip skid, the nose skid (built)
 d3fac2961 exit 0 | 2026-11-11 hub: the centre section swallows the rod (built)
+5c0e62910 exit 0 | 2026-11-11 archaeopteryx card: on its monowheel, the faired nose skid, the wingtip skids and the hub
+9d9eda1e9 exit 0 | 2026-11-12 keel: the hanging nacelle's keel beam; the card's drive pared down
+03397ba86 exit 0 | 2026-11-12 pillar on the CG: the mast at the CG, the engine bolted on it, the keel straight
+01236b0a3 exit 0 | 2026-11-12 pillar on the CG (built)

@@ -1,8 +1,9 @@
-RUNNING reds-archbis-archae2: [74c3a1fa3025c485ba76c2380ee5103e65efa51a] reprojection: the card back on the drawing, the mast at the back of the wing (not yet gated)
+DONE reds-archbis-archae2: END 0
 reds-archbis-archae2 (WORKER-2, from * A0 REDS): first-parent bisect of master, older good ends 4dc7bebc2 / 05f95aa76 / 9b9caf0a5 / 9ded1303f ..8dec759d6 for the Archaeopteryx-alike card (bis.sh on 4a1ac4c74; a build plus the card's flight a step); done = "END n" as run.log's last line
 
 first-bad lines:
   stage 1 first bad: 5433722915d1f9aff5ae630589eec5ac9249ca26 2026-11-15 train L40c: merge origin/claude/ready/archaeopteryx-2
+  stage 2 first bad: 74c3a1fa3025c485ba76c2380ee5103e65efa51a 2026-11-12 reprojection: the card back on the drawing, the mast at the back of the wing (not yet gated)
 
 steps.txt (one line a step: short SHA, exit 0 good / 125 skip / other bad):
 8dec759d6 exit 1 | 2026-12-22 Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off swing, * Pilot; tools only)
@@ -20,6 +21,10 @@ ae34dddff exit 1 | 2026-11-15 train L40c: merge origin/claude/ready/floatletters
 74c3a1fa3 exit 1 | 2026-11-12 reprojection: the card back on the drawing, the mast at the back of the wing (not yet gated)
 520f9bea2 exit 0 | 2026-11-11 gear: the single wheel, the wingtip skid, the nose skid (built)
 d3fac2961 exit 0 | 2026-11-11 hub: the centre section swallows the rod (built)
+5c0e62910 exit 0 | 2026-11-11 archaeopteryx card: on its monowheel, the faired nose skid, the wingtip skids and the hub
+9d9eda1e9 exit 0 | 2026-11-12 keel: the hanging nacelle's keel beam; the card's drive pared down
+03397ba86 exit 0 | 2026-11-12 pillar on the CG: the mast at the CG, the engine bolted on it, the keel straight
+01236b0a3 exit 0 | 2026-11-12 pillar on the CG (built)
 
 run.log, word for word:
 == run 1 (2026-12-23T06:31:45Z) by HELPER-D: GOODS=4dc7bebc2a23dd834ac0ae6831baf4ef40b46e0c 05f95aa76c92813c1acbd5a3e120e4bbaf1d20a3 9b9caf0a5bd1cd6fa0a3d89d8a6f7830daf5d84e 9ded1303f9166231d56aa981faf673279fb74271 BAD=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
@@ -34,3 +39,6 @@ stage 1 first bad: 5433722915d1f9aff5ae630589eec5ac9249ca26 2026-11-15 train L40
 == stage 2: inside the merge, 01ef8669008e279a861208561b8f2ff68fa1894b..5433722915d1f9aff5ae630589eec5ac9249ca26
 Bisecting: 57 revisions left to test after this (roughly 6 steps)
 [74c3a1fa3025c485ba76c2380ee5103e65efa51a] reprojection: the card back on the drawing, the mast at the back of the wing (not yet gated)
+stage 2 first bad: 74c3a1fa3025c485ba76c2380ee5103e65efa51a 2026-11-12 reprojection: the card back on the drawing, the mast at the back of the wing (not yet gated)
+done 2026-12-23T07:25:09Z
+END 0

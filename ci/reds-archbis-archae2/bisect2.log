@@ -8,3 +8,33 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 7 revisions left to test after this (roughly 3 steps)
 [5c0e62910fb04a773f72cb2b8de446be1b44860d] archaeopteryx card: on its monowheel, the faired nose skid, the wingtip skids and the hub
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[9d9eda1e9539c37f2a0cb6e55ca77ab56823b429] keel: the hanging nacelle's keel beam; the card's drive pared down
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[03397ba8653c9d7b6c76900cf07b669d3e9c73bf] pillar on the CG: the mast at the CG, the engine bolted on it, the keel straight
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[01236b0a3bce7a2bba3439556701ce90e05a977a] pillar on the CG (built)
+running 'bash' '/tmp/reds-bis/step.sh'
+74c3a1fa3025c485ba76c2380ee5103e65efa51a is the first bad commit
+commit 74c3a1fa3025c485ba76c2380ee5103e65efa51a
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Nov 12 02:03:07 2026 +0000
+
+    reprojection: the card back on the drawing, the mast at the back of the wing (not yet gated)
+    
+    The user's reprojection on the three-view: the rod 0.20 m, the waist up, more nose and a longer windscreen run (the
+    window's front edge as drawn, 31 deg), the cabin's aft frame at 2.07 m, the wing put back on the drawing, the mast at
+    the back of the wing with the cabin's aft frame on it, the aft section to 3.0 m, the prop just past it, the tail where
+    it was. IoU side 0.805 -> 0.832. The keel beam level at its anchor on the mast's foot. The CG goes aft (static margin
+    -14%): stage 4's masses. Gates to run once the user has validated the build.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01RorUqFUgEZ6KBoWZwWuYeu
+
+ flyDiy/HANDOVER.md           | 14 ++++++++++++++
+ flyDiy/tools/_cage_design.js | 35 +++++++++++++++++++++++++----------
+ flyDiy/tools/_cage_wing.js   | 12 +++++++-----
+ 3 files changed, 46 insertions(+), 15 deletions(-)
+bisect found first bad commit
