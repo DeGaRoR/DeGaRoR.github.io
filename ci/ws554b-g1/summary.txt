@@ -1,4 +1,4 @@
-PARTIAL (2026-12-23T06:14:38Z) - 
+PARTIAL (2026-12-23T06:37:09Z) - 
 JOB ws554b-g1 (from * Planes · fleet fixes). Branch ref b59088e3676bbb231ab13e7a4470f24a2277050b (claude/planes-ws554b-1, re-pointed from e913e72d3; HEAD checked). Master ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302.
 No build (as asked; the refs' committed built files). nproc 4, node v22.24.0.
 Gates found by id containing GEAR/RETRACT/WELL/DOOR/NOSE/COWL: COWL DMGGEAR DMGNOSE DMGNOSEOVER GEAR GEARFALL PANELGEAR RETRACT WILGAGEAR (none with WELL or DOOR). All node (no browser).
@@ -9,18 +9,18 @@ gate | branch b59088e3 | master 8dec759d6
 INSTANT | (pending) | -
 INSTANTREL | (pending) | -
 DERIVED | (pending) | -
-GARAGEBUGS | (pending) | -
+GARAGEBUGS | PASS | -
 UISMOKE | PASS | -
 COMMITHYGIENE | (pending) | -
 COWL | (pending) | -
 DMGGEAR | FAIL | -
-DMGNOSE | (pending) | -
-DMGNOSEOVER | (pending) | -
+DMGNOSE | PASS | -
+DMGNOSEOVER | PASS | -
 GEAR | (pending) | -
 GEARFALL | PASS | -
 PANELGEAR | (pending) | -
 RETRACT | (pending) | -
-WILGAGEAR | (pending) | -
+WILGAGEAR | PASS | -
 
 INSTANT row lines (branch, word for word):
 
