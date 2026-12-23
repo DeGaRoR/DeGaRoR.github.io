@@ -17,3 +17,22 @@ TypeError: Cannot use 'in' operator to search for 'plan' in true
 
 Node.js v22.23.5
 ##### step 2 exit 1 (00:50:53)
+##### step 3: cd flyDiy && node tools/perf/phys2_prof.js --build builds/candidates/dc3_2026-10.json --secs 180 --prof 50 (00:50:56)
+/workspace/wt-pl-phys2-1/flyDiy/tools/flight_core.js:6145
+    if (day.plan || (spec && 'plan' in spec)) { planWindKey = NaN; planWind(); }   // NaN: equal to no key, so this set always takes the wind (a plan lifted gives the declared one back)
+                                    ^
+
+TypeError: Cannot use 'in' operator to search for 'plan' in true
+    at Object.setDay (/workspace/wt-pl-phys2-1/flyDiy/tools/flight_core.js:6145:37)
+    at Object.makeSimHost (/workspace/wt-pl-phys2-1/flyDiy/src/viewer/sim_host.js:495:28)
+    at Object.<anonymous> (/workspace/wt-pl-phys2-1/flyDiy/tools/perf/phys2_prof.js:58:14)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+##### step 3 exit 1 (00:51:10)
