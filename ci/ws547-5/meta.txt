@@ -1,0 +1,9 @@
+job: ws547-5 (* Livery) - PARTIAL
+A asked: 5417de930f0bd4b655e218db3c01e841617c90b1 (= claude/ready/ws547-1); git rev-parse HEAD (A worktree, add --detach): 5417de930f0bd4b655e218db3c01e841617c90b1
+B: 5a71de4a3350e84e628c73f1f2b282632b937084 (A's base; merge-base A / origin master = B); master's tip is now 30bc6dbc9c454b9a806e1f44de43fb22984d394e, not B
+A build (worktree root): node flyDiy/tools/build.js > ci/ws547-5/build_A.log 2>&1 -> exit=0; UTC 2026-12-23T07:55:02Z -> 2026-12-23T07:55:05Z; not committed
+A run (from flyDiy/, detached): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 > ../ci/ws547-5/A_run.log 2>&1 ; started UTC 2026-12-23T07:55:05Z
+an earlier start (UTC ~07:31) was stopped at 1/510 jobs for a release job (reds-archbis-ls4b) and nothing was pushed from it; this run is a fresh restart from the build
+a second start (UTC 07:43) was stopped at 1/510 for another release job (reds-ls4pts-1); nothing pushed
+what ran beside: nothing
+nproc: 4   node -v: v22.24.0   memory: 16087 MB
