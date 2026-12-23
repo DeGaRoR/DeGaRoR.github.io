@@ -1,0 +1,5 @@
+job settle-a from * Garage, for A0 (what a settling headless bake costs)
+ref 55e68663466f1572db51a351e1b8320f0154d1e0 (claude/garage-settle-probe; built here once, never committed) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-23T23:00:17Z
+NOTE: ONE checkout, RUN A (plain) then RUN B (BAKE_SETTLE=1), back to back, nothing else of this job between. LOAD WARNING: this worker's stone-core-a (run_gates --jobs=2, a long node battery for * World) ran on the same 4-CPU machine during BOTH runs, so wall times carry that neighbour's varying load; A and B are not a clean timing pair.
