@@ -1,7 +1,8 @@
-PARTIAL - the first run was KILLED at 2026-12-23T01:53:30Z (the container restarted) at 463/507 jobs done; run_gates prints a gate only in list order, so only the first 56 gates got their output; the rest are rerun in 10 batches of 40 (see below).
-ref bb1d86b64f6341f22e14b76aed957cee148b364b (built), worktree as before; first run started 2026-12-22T06:31:54Z, cmd: node tools/run_gates.js --no-build --jobs=2 --verbose (the core tier: 456 gates).
+PARTIAL - pl-aero-g1, ref bb1d86b64f6341f22e14b76aed957cee148b364b (claude/perf-aerostep-1, built), core tier (456 gates). Rerun batches done: 1 of 10.
+The first run (2026-12-22T06:31:54Z, node tools/run_gates.js --no-build --jobs=2 --verbose) was KILLED by a container restart at 01:53:30Z at 463/507 jobs; run_gates prints a gate only in list order, so only its first 56 gates got their output. The other 400 core gates are rerun in registry order, 10 batches of 40: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=<40 ids> (batch 00 was killed once more by a 2nd restart at ~02:27Z at 5/58 jobs, no verdict, and restarted).
+Verdicts: from each gate's own 'GATE <ID>:' lines (one per shard). Incidents during batch 00 (02:29-05:06Z): the disk was full 03:48-03:57Z and the kernel OOM-killed one process at ~04:42Z (other jobs ran beside it); batch 00's log holds no ENOSPC, 'no space left', SIGKILL or heap-out-of-memory line, and every one of its 40 gates printed GATE lines.
 
-FIRST RUN, the 56 gates with their GATE line (each from its own GATE line(s), every shard):
+== FIRST RUN, 56 gates
 AA	PASS
 ATMO	PASS
 ATMOS	PASS
@@ -25,7 +26,7 @@ FLIGHTSCRIPT	PASS
 FMIST	PASS
 FOG	PASS
 GE	PASS
-GEN	PASS (4 shards)
+GEN	4 x PASS
 GROUNDQUERY	PASS
 HULLWARM	PASS
 HYPOT	PASS
@@ -40,7 +41,7 @@ PACE	PASS
 PACECADENCE	PASS
 PACKINPUTS	PASS
 PATCHBOUNDS	PASS
-PILOT	PASS (3 shards)
+PILOT	3 x PASS
 PILOTCANFLY	PASS
 PLOTQUERY	PASS
 POSTFX	PASS
@@ -59,7 +60,58 @@ TAKEOFF	FAIL
 WEATHERPLAN	PASS
 WINDRASTER	PASS
 
-FAIL rows of those, word for word:
+== RERUN batch 00 (2026-12-23T02:29:54Z .. end 2026-12-23T05:06:51Z); run_gates' last line: BATTERY: FAIL — never deliver red.
+CLOUD	PASS
+RADIALDIV	FAIL (3)
+PILOTACT	PASS
+TAXICLEAR	2 x FAIL (1); FAIL (9); PASS
+ALTIPORT	2 x FAIL (2); FAIL (4); PASS
+GLIDE	4 x PASS
+UNIFY	4 x FAIL
+PLAN	PASS
+LINEUP	FAIL (6)
+SLOPE	FAIL (3)
+SPAWNSEAT	PASS
+SIMWORKER-START	PASS
+ONEWAYLAND	PASS
+TAILWHEEL	FAIL (1)
+LEAVES	PASS
+MONOWHEEL	PASS
+HUB	PASS
+NACELLE	PASS
+LIGHTWING	PASS
+RODROW	PASS
+ULTRALIGHT	PASS
+ENGINELESS	PASS
+WATERTANK	PASS
+FLIGHTQ	FAIL (1)
+SAILPLANE	PASS
+PROFILE	PASS
+DESTTO	FAIL; 2 x PASS
+FINALCLEAR	PASS
+ROUTE	2 x FAIL; PASS
+VEHICLE	PASS
+DRIVE-TRIP	PASS
+TOW	FAIL; 2 x PASS
+TRAILER	PASS
+STABILATOR	PASS
+WINCH	PASS
+DEFAULT	PASS
+HONEST	PASS
+WEIGHT	PASS
+DRAG	PASS
+BIPLANE	PASS
+
+== TOTALS so far
+     17 FAIL
+     79 PASS
+
+== FAIL rows, word for word
+-- first run
+  [BEAMSIMD]   FAIL Cub, take-off (404 members): two at a time e158f2459555aa3c, flat e158f2459555aa3c, plain 398e45df324ff495
+  [BEAMSIMD]   FAIL Cub, crash (404 members): two at a time 63568d1b3be19b06, flat 63568d1b3be19b06, plain 42e04bb8c1dad8cf
+  [BEAMSIMD]   FAIL Cessna 172, take-off (495 members): two at a time 293a791bc0f6c101, flat 293a791bc0f6c101, plain b1c9a7bfb7fb9570
+  [BEAMSIMD]   FAIL Cessna 172, crash (495 members): two at a time 94d51514cea471c4, flat 94d51514cea471c4, plain 3e796304dba3d5c1
   [AUDIO]   FAIL NUMBERS: 17 failure(s)
   [AUDIO]   FAIL SELF-TEST "four-stroke firing at rpm/60 x cyl": NUMBERS is already red on the pristine sources - nothing to prove
   [AUDIO]   FAIL SELF-TEST "BPF off a blade too many": NUMBERS is already red on the pristine sources - nothing to prove
@@ -71,15 +123,20 @@ FAIL rows of those, word for word:
   [AUDIO]   FAIL SELF-TEST "the stall alpha deaf to the flaps": NUMBERS is already red on the pristine sources - nothing to prove
   [AUDIO]   FAIL SELF-TEST the restored sources are the ones checked green - red: NUMBERS
   [AUDIO]   FAIL SELF-TEST 417 / 425 mutations caught
-  [BEAMSIMD]   FAIL Cub, take-off (404 members): two at a time e158f2459555aa3c, flat e158f2459555aa3c, plain 398e45df324ff495
-  [BEAMSIMD]   FAIL Cub, crash (404 members): two at a time 63568d1b3be19b06, flat 63568d1b3be19b06, plain 42e04bb8c1dad8cf
-  [BEAMSIMD]   FAIL Cessna 172, take-off (495 members): two at a time 293a791bc0f6c101, flat 293a791bc0f6c101, plain b1c9a7bfb7fb9570
-  [BEAMSIMD]   FAIL Cessna 172, crash (495 members): two at a time 94d51514cea471c4, flat 94d51514cea471c4, plain 3e796304dba3d5c1
+  [CLOUD]   FAIL retro: the clouds live, the composite drawn, no feedback draw (samples undefined, composite undefined draws, feedbacks undefined, 601 s) - no PROBE line (exit null) 
+  [CLOUD]   FAIL current: the clouds live, the composite drawn, no feedback draw (samples undefined, composite undefined draws, feedbacks undefined, 601 s) - no PROBE line (exit null)
   [CLOUDSOFT]   FAIL [potato] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
   [CLOUDSOFT]   FAIL [potato] the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const A = window.FLYDIY_AA, t = A && A.target && A.targ
   [CLOUDSOFT]   FAIL [aaoff] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
   [CLOUDSOFT]   FAIL [aaoff] 5 the scene target at zero samples with a depth texture, the AA tier switched null -> off live, the page not reloaded (before null, after {"tier":"full","mark":0,"rt":{"samples":0,"depth":true,"w":300,"h":675}})
   [CLOUDSOFT]   FAIL [aaoff] 6 the clouds live, the zero-sample copy ran 0 times in 12 frames, failed 0 (before {"active":true,"ready":true,"copies":0,"err":0,"rebind":0,"dc":1}, after {"active":true,"ready":true,"copies":0,"err":0,"rebind":0,"dc":1})
+  [STOL]   FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: cub fly, pietenpol fly, tigermoth fly, stearman fly, camel fly, pittsAlike fly, sesqui fly, jodel fly, c172 fly, chinook fly, caravan fly, rv fly, spitfire fly, roadster fly, savannah fly, ul1 fly, floatplane fly, pusherPod fly, motorglider fly, radial fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly, beaver fly
+  [STOL]   FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+  [STOL]   FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  [STOL]   FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  [STOL]   FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+  [STOL]   FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+  [STOL]   FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
   [SOFTGROUND] FAIL A the legacy roll stock:0 ends where master left it - [-23.14935803480735,1.3829161966981824,4.475500146967503] vs [-23.15037761398586,1.3828806457128475,4.471738711860101]
   [SOFTGROUND]   FAIL A the legacy roll stock:1 ends where master left it - [-21.728290642817104,1.360486450373176,4.200976471817188] vs [-21.7282671902867,1.3604575999417852,4.201785506094915]
   [SOFTGROUND]   FAIL A the legacy roll stock:2 ends where master left it - [-13.606389450536838,1.3307169997618007,5.820410340563764] vs [-13.606440958461443,1.3307080518741041,5.820174195380537]
@@ -97,23 +154,61 @@ FAIL rows of those, word for word:
   [SOFTGROUND]   FAIL A the legacy roll tri:6 ends where master left it - [-20.48349134884407,1.2809171202681986,17.820980810603466] vs [-20.486195585855725,1.280917090545182,17.81860624150381]
   [SOFTGROUND]   FAIL A the legacy roll tri:7 ends where master left it - [-16.739845668898468,1.2811905160603299,10.837045374288332] vs [-16.741020815841487,1.2811907998947656,10.835558977631072]
   [SOFTGROUND]   FAIL A all 16 legacy rolls bit-identical to 6ccacc63c - 0 / 16
-  [STOL]   FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: cub fly, pietenpol fly, tigermoth fly, stearman fly, camel fly, pittsAlike fly, sesqui fly, jodel fly, c172 fly, chinook fly, caravan fly, rv fly, spitfire fly, roadster fly, savannah fly, ul1 fly, floatplane fly, pusherPod fly, motorglider fly, radial fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly, beaver fly
-  [STOL]   FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
-  [STOL]   FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
-  [STOL]   FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
-  [STOL]   FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
-  [STOL]   FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
-  [STOL]   FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
   [TAKEOFF]   FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+-- batch 00
+  [RADIALDIV] FAIL mosquito: FLIGHT airborne inside 300 s
+  [RADIALDIV]   FAIL mosquito_1: FLIGHT airborne inside 300 s
+  [RADIALDIV]   FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+  [TAXICLEAR] FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  [TAXICLEAR]   FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  [TAXICLEAR]   FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [TAXICLEAR]   FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [TAXICLEAR]   FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [TAXICLEAR]   FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [TAXICLEAR]   FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [TAXICLEAR]   FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [TAXICLEAR]   FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [TAXICLEAR]   FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  [TAXICLEAR]   FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  [ALTIPORT]   FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  [ALTIPORT]   FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+  [ALTIPORT]   FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+  [ALTIPORT]   FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 193 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.9146396235506}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 2 nodes))
+  [ALTIPORT]   FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+  [ALTIPORT]   FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":960,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 960 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.1202775876475}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.2); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  [ALTIPORT]   FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 960 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.1202775876475}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.2); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  [ALTIPORT]   FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.5 m out)
+  [UNIFY] FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+  [UNIFY] FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+  [UNIFY] FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+  [UNIFY] FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+  [UNIFY] FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+  [LINEUP] FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  [LINEUP]   FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  [LINEUP]   FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  [LINEUP]   FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  [LINEUP]   FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  [LINEUP]   FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.26 m, 3.53 deg
+  [SLOPE]   FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+  [SLOPE]   FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+  [SLOPE]   FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+  [TAILWHEEL]   FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+  [FLIGHTQ]   FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+  [DESTTO]   FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+  [ROUTE]   FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+  [ROUTE]   FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  [ROUTE]   FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
+  [TOW] FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+  [TOW] FAIL PERF     the glider's frame 2.654 ms without the line, 4.648 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
 
-RERUN (first started 01:56:35Z; a 2nd container restart at ~02:27Z killed batch 00 at 5/58 jobs with no verdict yet; restarted 02:3xZ): the other 400 core gates, in registry order, 10 batches of 40, each: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=<40 ids>; pushed as each batch ends. The two evidence files earlier gates had changed in the worktree (reports/evidence/ACCEPT|TESTFIELD/flights.json) were restored first.
-  batch 00: CLOUD,RADIALDIV,PILOTACT,TAXICLEAR,ALTIPORT,GLIDE,UNIFY,PLAN,LINEUP,SLOPE,SPAWNSEAT,SIMWORKER-START,ONEWAYLAND,TAILWHEEL... (40 ids) - pending
-  batch 01: MASS,TREE,SKIN,UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,CTXRESTORE,GLLOSS,PHONEFX,PHONEBENCH,PHONETRIP,PHONELAND,PHONETAP,... (40 ids) - pending
-  batch 02: DMGWIND,DMGNOSE,DMGFALL,DMGCLUSTERS,DMGINST,DMGFPS,DMGINTEGRITY,DMGSKIN,DMGSETTLE,DMGDRIVE,DMGNOSEOVER,DMGSKINGPU,DMGPAG... (40 ids) - pending
-  batch 03: GAUGECULL,ROUNDTRIP,HOUSEWORKER,PAVEXACT,STRIPWORKER,ROADLOD,SMALLFAR,STRIPINC,PATCHWORKER,COMPSTEPS,GARAGEFIRST,STAND,R... (40 ids) - pending
-  batch 04: BUILD,SKINMAT,TAILSKIN,LIVERYREACH,LIVERY,LIVERYFRAME,STICKERFIT,LIVERYSET,LIVERYTEXT,LIVERYSTICKERS,LIVERYSTROKE,LIVERY... (40 ids) - pending
-  batch 05: CAGEFIT,FRAMES,KNIFE,INTERIORCUT,BUGBATCH,DRAFTING,QSPARITY,QSCUT,WORKBENCH,COMMITHYGIENE,QUADWIN,FIN,COWL,NACLAG,ENGMES... (40 ids) - pending
-  batch 06: POSEBACK,APHONEST,WS087,WS109,GEAR,BRAKEDRAW,RETRACT,HOUSE,LODS,VILLAGE,BAY,BEACON,PARTS,ENGUNITS,SHOULDER,DESIGN,SPITFI... (40 ids) - pending
-  batch 07: PATCHFAR,GROUNDBOX,PREMRASTER,PREMCOOK,COOKRETRY,TARR,BC7,TOWNKIT,KITHOST,CITYHOST,METKIT,CITYCOOK,PARKED,FLOWNBAKE,OBST... (40 ids) - pending
-  batch 08: IMPHOLD,NOCONES,TREESHEETS,IMPSHARE,LIFE,FLOATS,WIPLINE,HULL,FLOATSCLASSIC,PETRELTRIM,FLOATLETTERS,PLANEFICHE,WINGSTRUCT... (40 ids) - pending
-  batch 09: WEARTAB,WEARPRICE,PROCURE,SNAPSHOTS,FREIGHT,PILOTS,NODUMMY,HANGAR,DERELICT,ENERGYBASE,ENERGY,TANKMOUNT,TANKBAYS,RPM,ENGT... (40 ids) - pending
+== batches
+  batch 00: CLOUD,RADIALDIV,PILOTACT,TAXICLEAR,ALTIPORT,GLIDE,UNIFY,PLAN,LINEUP,SLOPE,SPAWNSEAT,SIMWORKER-START,ONEWAYLAND,TAILWHEEL,LEAVES,MONOWHEEL,HUB,NACELLE,LIGHTWING,RODROW,ULTRALIGHT,ENGINELESS,WATERTANK,FLIGHTQ,SAILPLANE,PROFILE,DESTTO,FINALCLEAR,ROUTE,VEHICLE,DRIVE-TRIP,TOW,TRAILER,STABILATOR,WINCH,DEFAULT,HONEST,WEIGHT,DRAG,BIPLANE - done
+  batch 01: MASS,TREE,SKIN,UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,CTXRESTORE,GLLOSS,PHONEFX,PHONEBENCH,PHONETRIP,PHONELAND,PHONETAP,TESTFIELD,BOOT,MAPBAKE,HWCOV,WORLDRENDER,PROPS,LOADS,TOTEM,SCENERY,CARS,NAVAID,ASSETBUDGET,ANIMALS,ANIMOTION,CHARS,CABIN,SEATS,TREES,TREEHIT,TREECRASH,DMGMEMBERS,DMGCERT,DMGGEAR,GEARFALL,WILGAGEAR,SKIS,DMGCERTCOST - running
+  batch 02: DMGWIND,DMGNOSE,DMGFALL,DMGCLUSTERS,DMGINST,DMGFPS,DMGINTEGRITY,DMGSKIN,DMGSETTLE,DMGDRIVE,DMGNOSEOVER,DMGSKINGPU,DMGPAGEW,DMGWRECK,DMGWALL,DMGLOOK,DMGHEAL,DMGDAMP,DMGTYRE,DMGFABRIC,DMGCOMPOSITE,DMGSCAR,DMGGLASS,DMGOCCUPANT,DMGDETERMINISM,DMGSCUFF,GFX,BACKGUARD,PROGRAMS,CUTFOLD,COVER,COVERGROW,COVERBLOCKS,WORLDRAIL,TREEPACKJS,GRASSSIDES,GREENGRASS,LAWN,FRAMECOST,CABINFAR - pending
+  batch 03: GAUGECULL,ROUNDTRIP,HOUSEWORKER,PAVEXACT,STRIPWORKER,ROADLOD,SMALLFAR,STRIPINC,PATCHWORKER,COMPSTEPS,GARAGEFIRST,STAND,ROLLANIM,ROLLSND,PWA,WINGSMITH,UPDATE,UILAYER,CARDS,PLANETHUMB,PLANELISTS,BOATLAB,REALREFS,REALBAND,CARDDRAG,FADES,CONTACT,TERRAINMATCH,SHADOWSKY,LOOKS,RWYKIT,RWYLIGHTS,LAKEBED,MEDIA,ASSETS,MATLIB,GEO,SPLAT,GROUNDLIB,KTX2 - pending
+  batch 04: BUILD,SKINMAT,TAILSKIN,LIVERYREACH,LIVERY,LIVERYFRAME,STICKERFIT,LIVERYSET,LIVERYTEXT,LIVERYSTICKERS,LIVERYSTROKE,LIVERY10,WEATHER,SURF,LIGHT,CABINLAMP,EDBUGS,GARAGEBUGS,GARAGEBUGS-PAGE,BETA,HISTORY,PRECISE,BUGPILL,GARAGETAPS,REFLOCK,FIT,HANDLE,PILLAR,FITMANUAL,RAYINDEX,INSTANT,DERIVED,PANELGEAR,SHEDSHADOW,ROOMMERGE,HANGARVIEW,GARAGEVIEW,HINGE,CLIP,WINGSPLIT - pending
+  batch 05: CAGEFIT,FRAMES,KNIFE,INTERIORCUT,BUGBATCH,DRAFTING,QSPARITY,QSCUT,WORKBENCH,COMMITHYGIENE,QUADWIN,FIN,COWL,NACLAG,ENGMESH,JOIN,GEOPARITY,WINGROWS,TIPROW,DESIGNCHECK,PROPCLEAR,SPECFIX,JOINPARITY,CREWLOAD,CREWSEATS,CREWSYM,ENGINE,ENGID,ENGINEDIALS,STARTER,FLOATKIT,SAVE,BENCH,BENCHTIME,BENCHREPORT,CGBAND,AIDS,COOL,SIMWORKER,SHEETWORKER - pending
+  batch 06: POSEBACK,APHONEST,WS087,WS109,GEAR,BRAKEDRAW,RETRACT,HOUSE,LODS,VILLAGE,BAY,BEACON,PARTS,ENGUNITS,SHOULDER,DESIGN,SPITFIX,NEWPLANE,FLEET,STARTCHOOSER,VIEW,STRUT,STRUTOPT,WIRES,PROPFIT,IDLEPROP,DRAGROWS,REF,BLUEPRINT,REFBLOCK,SITE,HONESTY,PREMISES,BLDLIGHT,PARKING,FENCES,ROCKS,WATERRAMP,PIERS,SCENERYED - pending
+  batch 07: PATCHFAR,GROUNDBOX,PREMRASTER,PREMCOOK,COOKRETRY,TARR,BC7,TOWNKIT,KITHOST,CITYHOST,METKIT,CITYCOOK,PARKED,FLOWNBAKE,OBSTACLE,HITBOX,HYDRODYN,WATER,DRYHULL,DUST,SNOWMUDFX,SINKVIS,MUDCOAT,DEPOSITCOST,MIRROWN,HULLOVER,MUDDEPOSIT,GFXLOOK,WHEELSIZE,ROUGHWHEEL,MUDLADDER,WATERDAMP,WETFX,PAVEMENT,MICRO,AFB0220,RWYTREES,COVERBOOT,ROCKMAP,ROCKDARK - pending
+  batch 08: IMPHOLD,NOCONES,TREESHEETS,IMPSHARE,LIFE,FLOATS,WIPLINE,HULL,FLOATSCLASSIC,PETRELTRIM,FLOATLETTERS,PLANEFICHE,WINGSTRUCT,PLAYER,GAMEPREM,WS156,STORAGE,STOREDRAW,ACCEPT,POD,PODEDITOR,DMGPOD,CONTRACTS,MISSIONS,PERFBENCH,PROJECTS,STORYPACK,TUTORWALK,MISSIONPROPS,MISSIONLIVE,STAGES,STORY,TUTORLOCK,CANDIDATES,CERTGATES,NAMES,ROUTES,TECH,ECON,PRICE - pending
+  batch 09: WEARTAB,WEARPRICE,PROCURE,SNAPSHOTS,FREIGHT,PILOTS,NODUMMY,HANGAR,DERELICT,ENERGYBASE,ENERGY,TANKMOUNT,TANKBAYS,RPM,ENGTORQUE,HEADING,PANEL,DASH,ELEC,GPSFACE,WORLD,HYDRO,BIOME,SETTLE,AERO,PAGERIG,FLEX,LOAD,WINGFLEX,LINKFLEX,MOUNT,ENGCONFIG,ENGDRAWN,AUDIOENG,OBSTFRAME,SCENES,STRIPGROUND,GENPAIRS,BUILT,LAZY - pending
