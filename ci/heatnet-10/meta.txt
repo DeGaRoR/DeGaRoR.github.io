@@ -185,3 +185,4 @@ WITHHELD (17; each gate file and the local scripts it requires / spawns read, br
 OOMDONE
 2026-12-23T19:44:18Z base worktree HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e, checked (want 30bc6dbc9c454b9a806e1f44de43fb22984d394e)
 2026-12-23T19:44:18Z base start: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAKEOFF,RADIALDIV,TAXICLEAR,ALTIPORT,UNIFY,LINEUP
+2026-12-23T20:39:10Z base end rc=1
