@@ -41,7 +41,8 @@ verdict(out.length === 1 && g && g.index, 'the two roads merge into one mesh (' 
 if (!g) { console.log('GATE ROADLOD: FAIL'); process.exit(1); }
 const grids = g.userData.pavGrids;
 verdict(Array.isArray(grids) && grids.length === 2, 'the merged mesh carries its two parts\' grids (' + (grids ? grids.length : 'none') + ')');
-const L = P.roadLod(THREE, g);
+const MESH = new THREE.Mesh(g, new THREE.MeshBasicMaterial());   // (ROAD-CULL: its draws are guarded - row 8 draws it as three would)
+const L = P.roadLod(THREE, g, MESH);
 // (Assist 13 Dec: +15.7 MB held while the roads are FULL) registered at the merge, NOTHING built until the LOD first turns on
 verdict(!!L && L.far === null && L.ch === null && L.fullAttr === g.index, '1. roadLod registers it and holds no far index while off (' + (L ? 'far ' + L.far + ', chunks ' + L.ch : 'refused') + ')');
 if (!L) { console.log('GATE ROADLOD: FAIL'); process.exit(1); }
@@ -117,7 +118,11 @@ verdict(R.near === 450 && R.auto === 450 && /\{ v: 'full',\s+label: 'full'/.test
 // whatever the throttle; cull.on = false gives the old layout back
 const MODE0 = R.cull && R.cull.mode;
 for (const MODE of ['compact', 'zero']) { R.cull.mode = MODE; const C = R.cull, cam = new THREE.PerspectiveCamera(60, 16 / 9, 1, 50000), at = (x, y, z, tx, ty, tz) => { cam.position.set(x, y, z); cam.lookAt(tx, ty, tz); cam.updateMatrixWorld(); };
-  const wedge = (eyeP, yaw, pitchDown) => { const t = Math.tan(cam.fov * Math.PI / 360) * Math.max(1, cam.aspect), p = Math.max(0, (pitchDown || 0) + C.pitchPad), den = Math.cos(p) - t * Math.sin(p), half = den > 0.02 ? Math.atan(t / den) + C.margin : Math.PI;
+  // the wedge as the compose takes it, off the camera as it stands (roadCullView: its own projection's corners, as is and nodded pitchPad
+  // up and down, + margin; row 8a holds roadCullView against a brute-force sweep of the frustum)
+  const wedgeOf = () => { const V = {}; let w = P.roadCullView(cam, 0, V).half; if (w < Math.PI) w = Math.max(w, P.roadCullView(cam, C.pitchPad, {}).half); if (w < Math.PI) w = Math.max(w, P.roadCullView(cam, -C.pitchPad, {}).half);
+    return { yaw: V.yaw, half: w < Math.PI ? Math.min(Math.PI, w + C.margin) : Math.PI }; };
+  const wedge = eyeP => { const { yaw, half } = wedgeOf();
     return L.ch.filter(c => { const dx = c.x - eyeP.x, dz = c.z - eyeP.z, h = Math.hypot(dx, dz);
     if (Math.hypot(dx, c.y - eyeP.y, dz) - c.r < R.near) return false; if (half >= Math.PI || h <= c.r + C.keepR) return true;
     let a = Math.abs(Math.atan2(dx, dz) - yaw); if (a > Math.PI) a = 2 * Math.PI - a; return a <= half + Math.asin(Math.min(1, c.r / h)); }); };
@@ -147,6 +152,179 @@ for (const MODE of ['compact', 'zero']) { R.cull.mode = MODE; const C = R.cull, 
     verdict(dz > 0 && dz < whole / 2, '7g [zero]. a 12 deg turn sends only the chunks that changed state: ' + dz + ' indices, under half of what compact sends for it (' + whole + ')'); }
   R.every = ev; }
 R.cull.mode = MODE0;
+
+// ---- 8. ROAD-CULL'S GUARD AND ITS PROOFS (airfields' review, 23 Dec). The culled index is shared by every render of the frame: each draw
+// of the road mesh (and of its under copy) asks roadCullSafe whether THIS camera - the one the cut was composed for, by identity, and from
+// its own matrices - can see nothing the cut took out; if not, that one draw takes the mesh's own full index (already on the card, never
+// rewritten: no upload) and the culled one is back after it. The proofs draw the mesh as three.js does (onBeforeRender, read the index and
+// the draw range, onAfterRender) and look for a HOLE: a chunk whose bounding sphere is inside the camera's frustum (THREE.Frustum, nothing
+// of the cut's own geometry) with any vertex of its far triangles referenced by no drawn triangle. 8c turns that checker on a planted hole.
+{ const C = R.cull, MODE1 = C.mode, EV1 = R.every, D2R = Math.PI / 180; C.mode = 'zero'; R.every = 0;
+  const cam = new THREE.PerspectiveCamera(60, 16 / 9, 1, 50000);
+  // bearing b (deg, atan2(x, z) of the view), pitch down d, roll r
+  const put = (c, x, y, z, b, d, r) => { c.rotation.order = 'YXZ'; c.position.set(x, y, z); c.rotation.set(-d * D2R, b * D2R - Math.PI, (r || 0) * D2R); c.updateMatrixWorld(true); };
+  const tick = c => P.roadLodTick(c.position, true, R.near, c);
+  const frus = new THREE.Frustum(), PV = new THREE.Matrix4(), sp = new THREE.Sphere(new THREE.Vector3(), 0);
+  let FULLSEEN = 0;   // draws on the full-resolution index while the LOD is on (8j2: never)
+  // fb: the draw fell back (not the cut index); lay: on the uncut layout; fi: on the full-resolution index; cnt: its draw range; set: (collect) its triangles
+  const look = (c, collect) => {
+    c.updateMatrixWorld(true); MESH.onBeforeRender(null, null, c, g, MESH.material, null);
+    const I = g.index.array, s0 = g.drawRange.start, n = Math.min(g.drawRange.count, g.index.count - s0), fb = g.index !== L.attr, lay = g.index === L.lay, fi = g.index === L.fullAttr, cnt = g.drawRange.count, mark = new Uint8Array(g.attributes.position.count), set = collect ? new Set() : null;
+    if (L.on && fi) FULLSEEN++;
+    for (let k = s0; k + 2 < s0 + n; k += 3) { const a = I[k], b = I[k + 1], d = I[k + 2]; if (a || b || d) { mark[a] = mark[b] = mark[d] = 1; if (set) set.add(a + ',' + b + ',' + d); } }
+    MESH.onAfterRender(null, null, c, g, MESH.material, null);
+    PV.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse); frus.setFromProjectionMatrix(PV);
+    let inView = 0, empty = 0;
+    for (const ch of L.ch) { sp.center.set(ch.x, ch.y, ch.z); sp.radius = ch.r; if (!frus.intersectsSphere(sp)) continue; inView++;
+      for (let k = ch.f0; k < ch.f1; k++) if (!mark[L.far[k]]) { empty++; break; } }
+    return { fb, lay, fi, cnt, set, inView, empty, back: g.index };
+  };
+  // 8a. roadCullView against a brute-force sweep of the frustum (41 x 41 rays through its NDC plane): the half-span of bearings equals the
+  // widest ray's (the corners bound it), and it is PI exactly when the nadir or the zenith projects inside the view
+  { const v = new THREE.Vector3(), q = new THREE.Vector3(), bad = [];
+    const brute = c => { c.updateMatrixWorld(true); c.updateProjectionMatrix(); const f = new THREE.Vector3(0, 0, -1).transformDirection(c.matrixWorld), yaw = Math.atan2(f.x, f.z); let mx = 0, pole = false; const N = 40;
+      for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) { v.set(-1 + 2 * i / N, -1 + 2 * j / N, 0).unproject(c).sub(c.position).normalize();
+        let a = Math.abs(Math.atan2(v.x, v.z) - yaw); if (a > Math.PI) a = 2 * Math.PI - a; mx = Math.max(mx, a); }
+      for (const py of [-1, 1]) { q.set(c.position.x, c.position.y + py * 1000, c.position.z); const z = q.clone().applyMatrix4(c.matrixWorldInverse).z, n = q.clone().project(c); if (z < 0 && Math.abs(n.x) <= 1 && Math.abs(n.y) <= 1) pole = true; }
+      return { mx, pole }; };
+    const cases = [['level', 16 / 9, 0, 0, 0], ['down 30', 16 / 9, 30, 0], ['down 55', 16 / 9, 55, 0], ['down 85 (nadir in view)', 16 / 9, 85, 0], ['up 45', 16 / 9, -45, 0], ['up 75 (zenith in view)', 16 / 9, -75, 0],
+      ['roll 45', 16 / 9, 0, 45], ['roll 90 down 30', 16 / 9, 30, 90], ['zoom 2 down 20', 16 / 9, 20, 0, 2], ['portrait 0.5 down 50', 0.5, 50, 0], ['5K 3.56 down 10 roll 20', 3.56, 10, 20],
+      ['jitter (view offset 0.4, -0.3 px)', 16 / 9, 15, 0, 1, [1920, 1080, 0.4, -0.3, 1920, 1080]], ['a tile (the right half of 3840)', 16 / 9, 25, 10, 1, [3840, 1080, 1920, 0, 1920, 1080]],
+      // THE EDGE (pl-road-6's red, 23 Dec): 60 down + the half-field 30 puts the nadir ON the bottom edge. roadCullView counts the boundary as
+      // inside (PI, nothing cut: the safe side) where the sweep's NDC test (|y| <= 1, in floating point) lands it outside and reads the bottom
+      // corners at bearing 90 (pl-road-6: view 180, sweep 90). Either answer cuts nothing visible; here the row asks only that the view is never NARROWER than the sweep
+      ['down 60: the nadir ON the bottom edge', 16 / 9, 60, 0, 1, null, true]];
+    for (const [name, asp, d, r, zoom, off, edge] of cases) { const c = new THREE.PerspectiveCamera(60, asp, 1, 50000); c.zoom = zoom || 1; if (off) c.setViewOffset(...off); c.updateProjectionMatrix(); put(c, 0, 30, 0, 137, d, r);
+      // safe: never narrower than the sweep (PI whenever the sweep sees a pole); exact: PI exactly when it does, else equal to its widest ray
+      const V = P.roadCullView(c, 0, {}), B = brute(c), safe = V.half >= Math.PI || (!B.pole && V.half >= B.mx - 1e-6);
+      const exact = (V.half >= Math.PI) === B.pole && (V.half >= Math.PI || V.half <= B.mx + 1e-6), ok = edge ? safe : safe && exact;
+      if (!ok) bad.push(name + ': view ' + (V.half * 180 / Math.PI).toFixed(2) + ' deg, sweep ' + (B.mx * 180 / Math.PI).toFixed(2) + (B.pole ? ' (a pole in view)' : '')); }
+    verdict(bad.length === 0, "8a. roadCullView's span = the brute-force sweep's widest ray in " + (cases.length - bad.length) + ' of ' + cases.length + ' views (level, down to the nadir, UP to the zenith, roll, zoom, portrait, 5K, a jitter, a tile: exact; the nadir on the bottom edge: never narrower)' + (bad.length ? ': ' + bad.join('; ') : '')); }
+  // 8b. the composing camera draws its culled index, no hole; a camera turned 180 deg in ONE frame with no compose yet (the WHIP) draws the
+  // full index on that draw (C.fb + 1), no hole, the culled index back after; the next tick composes at once and the draw is culled again
+  put(cam, 0, 30, 0, 90, 0); tick(cam);
+  const r0 = look(cam), cut0 = C.cut;
+  verdict(!r0.fb && r0.empty === 0 && r0.inView > 0 && cut0 > 0 && r0.back === L.attr, '8b. the composing camera (east, level, 30 m): its culled index (' + Math.round(cut0) + ' far triangles cut), ' + r0.inView + ' chunks in view, ' + r0.empty + ' drawn empty');
+  { const fb0 = C.fb, c0 = R.composed; put(cam, 0, 30, 0, 270, 0); const w = look(cam);
+    verdict(w.fb && w.lay && !w.fi && w.cnt === L.layW && w.empty === 0 && C.fb === fb0 + 1 && w.back === L.attr && R.composed === c0, '8d. THE WHIP: turned 180 deg in one frame, no compose yet: that draw takes the UNCUT LAYOUT (master\'s; its range ' + w.cnt + ' = layW, never the full index) (fallbacks ' + fb0 + ' -> ' + C.fb + '), ' + w.inView + ' chunks in view, ' + w.empty + ' empty; the culled index back after the draw');
+    tick(cam); const w2 = look(cam);
+    verdict(R.composed > c0 && !w2.fb && w2.empty === 0 && C.fb === fb0 + 1, '8d2. the next tick composes at once (the throttle aside) and the draw is culled again: ' + w2.inView + ' chunks in view, ' + w2.empty + ' empty'); }
+  // 8c. THE CHECKER'S SELFTEST: the guard made to believe the wedge spans everything (L.W) while a camera looks 90 deg off it - the culled index
+  // is drawn and the checker MUST find the hole; and a chunk in view zeroed by hand in the culled index - found too
+  { put(cam, 0, 30, 0, 90, 0); tick(cam); const W0 = L.W; put(cam, 0, 30, 0, 0, 0); L.W = Math.PI - 1e-3; const h = look(cam); L.W = W0;
+    put(cam, 0, 30, 0, 90, 0); const A = L.attr.array, ch = L.ch.find(c => !c.n && !c.o && (() => { sp.center.set(c.x, c.y, c.z); sp.radius = c.r; PV.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); frus.setFromProjectionMatrix(PV); return frus.intersectsSphere(sp); })());
+    let h2 = { empty: -1 }; if (ch) { const keep = A.slice(ch.f0, ch.f1); A.fill(0, ch.f0, ch.f1); h2 = look(cam); A.set(keep, ch.f0); }
+    verdict(!h.fb && h.empty > 0 && !!ch && h2.empty > 0 && look(cam).empty === 0, '8c. the checker\'s selftest: a guard fooled (the wedge claimed whole) drawing the east cut to a north view -> ' + h.empty + ' chunks in view drawn EMPTY (red, as it must); a far chunk in view zeroed by hand -> ' + h2.empty + ' empty; put back -> 0'); }
+  // 8e. a small turn (6 deg) and a 20 m move, no compose: still the culled index (the margin), no hole - a jitter of the projection too
+  { put(cam, 0, 30, 0, 90, 0); tick(cam); const fb0 = C.fb; put(cam, 20, 30, 0, 96, 3); const a = look(cam);
+    cam.setViewOffset(1920, 1080, 0.4, -0.3, 1920, 1080); cam.updateProjectionMatrix(); const b = look(cam); cam.clearViewOffset(); cam.updateProjectionMatrix();
+    verdict(!a.fb && a.empty === 0 && !b.fb && b.empty === 0 && C.fb === fb0, '8e. a 6 deg turn + 3 deg nod + 20 m move with no compose, and a sub-pixel jitter: the culled index both times, no hole (' + a.empty + ', ' + b.empty + ' empty)'); }
+  // 8f. IDENTITY: a clone of the composing camera (same matrices: worldWarmDraw's), an orthographic camera, a camera never composed for
+  { put(cam, 0, 30, 0, 90, 0); tick(cam); const cl = cam.clone(); cl.updateMatrixWorld(true); const a = look(cl);
+    const o = new THREE.OrthographicCamera(-3000, 3000, 3000, -3000, 1, 20000); o.position.set(0, 5000, 0); o.lookAt(0, 0, 0); o.updateMatrixWorld(true); const b = look(o);
+    verdict(a.fb && a.lay && b.fb && b.lay && a.empty === 0 && b.empty === 0 && look(cam).fb === false, '8f. a clone of the main camera (identical matrices) and an orthographic top view take the uncut layout (identity first), no hole; the main camera itself its culled one'); }
+  // 8g. THE SWEEP (review points 3 and 5): from 30 m and from 2.5 km over the roads, every 30 deg of heading x pitch 60 up .. 85 down x roll
+  // 0 / 40: after its compose the camera draws its culled index with no hole; then the same camera WHIPPED 180 deg with no compose: no hole
+  { let views = 0, holes = 0, falls = 0, whipHoles = 0, cutViews = 0, cutSum = 0; const fails8 = [];
+    for (const y of [30, 2500]) for (let b = 0; b < 360; b += 30) for (const d of [-60, -30, 0, 30, 60, 85]) for (const r of [0, 40]) {
+      put(cam, 0, y, 0, b, d, r); tick(cam); const a = look(cam); views++; if (a.empty) { holes++; fails8.push(y + ' m ' + b + '/' + d + '/' + r); } if (a.fb) falls++; if (C.cut > 0) { cutViews++; cutSum += C.cut / (C.cut + C.kept); }
+      put(cam, 0, y, 0, b + 180, d, r); const w = look(cam); if (w.empty) { whipHoles++; fails8.push('whip ' + y + ' m ' + b + '/' + d + '/' + r); } }
+    verdict(holes === 0 && whipHoles === 0 && falls === 0 && cutViews > views / 3, '8g. the sweep: ' + views + ' views (30 m and 2.5 km; heading x pitch x roll), ' + holes + ' with a hole after the compose, ' + falls + ' fell back, ' + whipHoles + ' holes when whipped 180 deg; ' + cutViews + ' views cut, ' + Math.round(100 * cutSum / Math.max(1, cutViews)) + ' % of their far triangles on average' + (fails8.length ? ': ' + fails8.slice(0, 8).join(', ') : '')); }
+  // 8j. THE FALLBACK IS MASTER'S LAYOUT (airfields' must, 23 Dec): the whip's fallback draws exactly the triangles the cut-off layout draws
+  // at the same eye (master's far LOD: its count, its set), and no draw in 8b-8g took the full-resolution index while the LOD was on
+  { put(cam, 0, 30, 0, 90, 0); tick(cam); put(cam, 0, 30, 0, 270, 0); const w = look(cam, true);
+    C.on = false; P.roadLodTick(cam.position, true, R.near, cam); const ref = drawn(), refLive = L.live; C.on = true; put(cam, 0, 30, 0, 90, 0); tick(cam);
+    verdict(w.fb && w.lay && same(w.set, ref) && Math.abs(L.layLive - refLive) < 1e-9, "8j. the fallback = master's layout at that eye: " + w.set.size + ' triangles drawn, the cut-off layout ' + ref.size + ' (' + (same(w.set, ref) ? 'the same set' : 'NOT the same set') + '), layLive ' + L.layLive + ' = ' + refLive);
+    verdict(FULLSEEN === 0, '8j2. no draw took the full-resolution index while the LOD was on (' + FULLSEEN + ')'); }
+  // 8k. A ROLLANIM-LIKE CAMERA (its own camera, 'rollanim', drawn every frame through the roll-out) orbiting for 60 frames beside the main
+  // camera standing still: 60 fallbacks counted under 'road:rollanim:fb', each the uncut layout's triangles, and NO index sent - the cut,
+  // the uncut layout and the full index keep their versions (an upload is a version change)
+  { put(cam, 0, 30, 0, 90, 0); tick(cam); const ra = new THREE.PerspectiveCamera(50, 16 / 9, 0.5, 20000); ra.name = 'rollanim';
+    const v0 = [L.attr.version, L.lay.version, L.fullAttr.version], k = 'road:rollanim:fb', e0 = C.draws[k] ? { n: C.draws[k].n, tris: C.draws[k].tris } : { n: 0, tris: 0 }, s0 = C.laySent, sent0 = R.sent; let holes = 0;
+    for (let i = 0; i < 60; i++) { const a = i * 6 * D2R; ra.position.set(50 * Math.sin(a), 32, 50 * Math.cos(a)); ra.lookAt(0, 30, 0); ra.updateMatrixWorld(true); tick(cam); look(cam); holes += look(ra).empty; }
+    const e1 = C.draws[k] || { n: 0, tris: 0 }, v1 = [L.attr.version, L.lay.version, L.fullAttr.version];
+    verdict(e1.n - e0.n === 60 && Math.abs((e1.tris - e0.tris) - 60 * L.layLive) < 1e-6 && v1.join() === v0.join() && C.laySent === s0 && R.sent === sent0 && holes === 0,
+      "8k. a 'rollanim' camera over 60 frames: " + (e1.n - e0.n) + ' fallbacks, ' + Math.round(e1.tris - e0.tris) + ' triangles (60 x the uncut layout\'s ' + L.layLive + '), versions ' + v0.join('/') + ' -> ' + v1.join('/') + ' (no upload), ' + holes + ' holes; the main camera counted under road:main (' + ((C.draws['road:main'] || {}).n || 0) + ' draws)'); }
+  // 8l. THE UNCUT LAYOUT SENDS AS MASTER DID: a 12-deg turn composes the cut and sends 0 indices to the uncut layout; a 60 m move sends
+  // exactly the places of the chunks that came or left near, in runs, and the near part after them
+  { put(cam, 0, 30, 0, 90, 0); tick(cam); const s0 = C.laySent, c0 = R.composed; put(cam, 0, 30, 0, 102, 0); tick(cam); const turn = C.laySent - s0;
+    verdict(R.composed > c0 && turn === 0, '8l. a 12 deg turn composes the cut (' + (R.composed - c0) + ' compose) and sends ' + turn + ' indices to the uncut layout');
+    const n0 = L.ch.map(c => !!c.n), s1 = C.laySent; put(cam, 60, 30, 0, 102, 0); tick(cam); const mv = C.laySent - s1;
+    let flips = 0, want = 0; L.ch.forEach((c, i) => { if (!!c.n !== n0[i]) { flips++; want += c.f1 - c.f0; } }); if (flips) want += L.layW - L.far.length;
+    verdict(mv === want, '8l2. a 60 m move: ' + flips + ' chunks came or left near, ' + mv + ' indices sent to the uncut layout = their places + the near part (' + want + ')'); }
+  // 8h. THE UNDER COPY (review point 2): a copy built as underSteps builds it (every 5th source triangle, in order, src recorded), linked as
+  // underMerged links it; a chunk out of the wedge has its run zeroed in the copy's culled index, every other its run whole; its runs hold
+  // exactly its chunk's triangles; a foreign view's draw takes the copy's own index; cull off gives it back
+  { P.roadLodTick(cam.position, false, R.near);   // off: g's own index, as underMerged meets it at the merge
+    const FI = L.fullAttr.array, src = [], pick = []; for (let t = 0; t < FI.length / 3; t++) if (t % 5 === 0) { src.push(t); pick.push(FI[3 * t], FI[3 * t + 1], FI[3 * t + 2]); }
+    const UG = new THREE.BufferGeometry(); UG.setAttribute('position', g.attributes.position); UG.setIndex(new THREE.BufferAttribute(Uint32Array.from(pick), 1));
+    const UM = new THREE.Mesh(UG, new THREE.MeshBasicMaterial()), U = P.roadCullUnderLink(g, UM, UG, src);
+    verdict(!!U && L.under === U && U.full === UG.index, "8h. the under copy links to its road (roadCullUnderLink, underMerged's)");
+    put(cam, 0, 30, 0, 90, 0); tick(cam);
+    let bad = 0, runs = 0, mapBad = 0; const UA = UG.index.array, UF = U.full.array;
+    for (const c of L.ch) { for (let k = c.u0; k < c.u1; k++) if (UA[k] !== (c.o ? 0 : UF[k])) { bad++; break; } if (c.o && c.u1 > c.u0) runs++;
+      for (let k = c.u0; k < c.u1; k += 3) if (!(src[k / 3] >= c.s / 3 && src[k / 3] < c.e / 3)) { mapBad++; break; } }
+    verdict(UG.index === U.attr && bad === 0 && mapBad === 0 && runs > 0 && C.ucut > 0, '8h2. east: ' + runs + ' runs of the copy zeroed (' + Math.round(C.ucut) + ' triangles), every chunk\'s run as its chunk stands (' + bad + ' wrong), every run its own chunk\'s triangles (' + mapBad + ' wrong)');
+    put(cam, 0, 30, 0, 270, 0); const fbU = C.fbU; UM.onBeforeRender(null, null, cam, UG, UM.material, null); const fall = UG.index === U.full; UM.onAfterRender(null, null, cam, UG, UM.material, null);
+    tick(cam); let bad2 = 0; for (const c of L.ch) for (let k = c.u0; k < c.u1; k++) if (UG.index.array[k] !== (c.o ? 0 : UF[k])) { bad2++; break; }
+    verdict(fall && C.fbU === fbU + 1 && bad2 === 0, '8h3. whipped west with no compose, the copy\'s draw takes its own index (fallbacks ' + fbU + ' -> ' + C.fbU + '); after the compose the runs follow the west wedge (' + bad2 + ' wrong)');
+    C.on = false; tick(cam); const offOk = UG.index === U.full; C.on = true; tick(cam);
+    verdict(offOk && UG.index === U.attr, '8h4. cull off: the copy\'s own index; on again: its culled one'); }
+  // 8i. THE WIRING AND THE SWITCH: render_premises hands the merged road's mesh to roadLod; underMerged records the copy's sources and links
+  // it; ?roadcull=0 or sessionStorage 'flydiy.roadcull' = '0' turn the cut off at the load (the module run in a bare context)
+  { const rp = fs.readFileSync(path.join(ROOT, 'src/viewer/render_premises.js'), 'utf8'), ps = fs.readFileSync(path.join(ROOT, 'src/viewer/pavement.js'), 'utf8'), vm = require('vm');
+    verdict(/PAV\.roadLod\(THREE, c\.geo, m\)/.test(rp) && /if \(m && src\) roadCullUnderLink\(g, m, m\.geometry, src\)/.test(ps) && /if \(src\) src\.push\(t \/ 3\)/.test(ps), "8i. render_premises passes the road mesh to roadLod; underMerged records the copy's source triangles and links it");
+    const onOf = ctx => { try { return vm.runInNewContext(ps + '\n;PAVEMENT.ROADLOD.cull.on', Object.assign({ console, performance }, ctx)); } catch (e) { return 'error: ' + e.message; } };
+    const a = onOf({ location: { search: '?roadcull=0' } }), b = onOf({ sessionStorage: { getItem: k => (k === 'flydiy.roadcull' ? '0' : null) } }), c = onOf({ location: { search: '?roadcull=1&x=0' } });
+    verdict(a === false && b === false && c === true, '8i2. the off switch: ?roadcull=0 -> ' + a + ', sessionStorage flydiy.roadcull=0 -> ' + b + ', neither -> ' + c); }
+  C.mode = MODE1; R.every = EV1; }
+
+// ---- 9. ROAD-CULL-4: NO NEW INDEX BUFFER IN FLIGHT (Assist 23 Dec: GATE ROUNDTRIP read 41 MB of bufferData in the first 40 frames after
+// roll-out 1 on reds-3b, 14 before roadcull-3 - the uncut layout and the under copy's cut index were new attributes made at the first cut
+// compose, sent whole on their first draw). Primed (ROADLOD.prime = true here; in the game: the cut on and the gfx row's LOD on), the road's
+// own index is ONE buffer [itself | the layout's room] and the under copy's [itself | its cut copy], both drawn on their first half from the
+// setup on - the load sends them. Counted with a THREE whose BufferAttribute counts its constructions: the setup makes the two, the first
+// compose only the cut index (as master's layout did), and NO compose after it makes any; the layout and the copy stay the same objects,
+// written as ranges; the fallback draws the layout's half with no hole; 'full' puts the first halves back; ?roadcull=0 never primes.
+{ const C = R.cull, MODE2 = C.mode, EV2 = R.every, PR0 = R.prime, D2R = Math.PI / 180; C.mode = 'zero'; R.every = 0;
+  let made = 0; const T2 = Object.create(THREE, { BufferAttribute: { value: class extends THREE.BufferAttribute { constructor(...a) { super(...a); made++; } } } });   // (the module's exports are getters: a shadowing property)
+  const o2 = P.merge(THREE, [mk([[-3000, -200], [-1500, -60], [0, 60], [1500, 220], [3000, 300]], 5), mk([[0, -3000], [80, -1000], [-40, 1000], [0, 3000]], 7)].map(q => ({ geo: q, order: 0 })), null);
+  const g2 = o2[0].geo, own = g2.index.array.slice(), N2 = own.length, M2 = new THREE.Mesh(g2, new THREE.MeshBasicMaterial());
+  R.prime = true; const L2 = P.roadLod(T2, g2, M2);
+  const pick = [], src = []; for (let t = 0; t < N2 / 3; t++) if (t % 5 === 0) { src.push(t); pick.push(own[3 * t], own[3 * t + 1], own[3 * t + 2]); }
+  const UG = new THREE.BufferGeometry(); UG.setAttribute('position', g2.attributes.position); UG.setIndex(new THREE.BufferAttribute(Uint32Array.from(pick), 1));
+  const UM = new THREE.Mesh(UG, new THREE.MeshBasicMaterial()), U2 = P.roadCullUnderLink(g2, UM, UG, src), NU = pick.length;
+  const B = g2.index, UB = UG.index;
+  let same = B.array.length === 2 * N2 && g2.drawRange.start === 0 && g2.drawRange.count === N2 && L2.fullAttr === B && L2.lay === B && L2.layBase === N2;
+  for (let k = 0; k < N2 && same; k++) if (B.array[k] !== own[k]) same = false;
+  let uSame = !!U2 && UB.array.length === 2 * NU && UG.drawRange.start === 0 && UG.drawRange.count === NU && U2.full === UB && U2.attr === UB;
+  for (let k = 0; k < NU && uSame; k++) if (UB.array[k] !== pick[k] || UB.array[NU + k] !== pick[k]) uSame = false;
+  verdict(same && uSame && made === 2, '9a. primed at the setup: the road\'s index = one buffer [its ' + N2 / 3 + ' triangles | the layout\'s room], drawn 0..' + N2 + '; the under copy\'s = [itself | its cut copy] drawn 0..' + NU + '; ' + made + ' attributes made (want 2)');
+  const cam = new THREE.PerspectiveCamera(60, 16 / 9, 1, 50000);
+  const put = (x, y, z, b, d) => { cam.rotation.order = 'YXZ'; cam.position.set(x, y, z); cam.rotation.set(-d * D2R, b * D2R - Math.PI, 0); cam.updateMatrixWorld(true); };
+  const tick = () => P.roadLodTick(cam.position, true, R.near, cam);
+  put(0, 30, 0, 90, 0); const m0 = made; tick(); const m1 = made, A1 = L2.attr;
+  verdict(m1 - m0 === 1 && L2.lay === B && U2.attr === UB && C.cut > 0 && UG.drawRange.start === NU && L2.layW > 0 && (B.updateRanges || []).length > 0 && (B.updateRanges || []).every(r => r.start >= N2),
+    '9b. the first cut compose (' + Math.round(C.cut) + ' far triangles cut) makes ' + (m1 - m0) + ' attribute (the cut index, as master\'s layout did) and writes the layout INTO the room as ' + (B.updateRanges || []).length + ' range(s) past ' + N2 + ' (bufferSubData), the copy drawn on its cut half');
+  // the fallback: a whip draws the layout's half, every in-view chunk's far triangles referenced (no hole)
+  put(0, 30, 0, 270, 0); M2.onBeforeRender(null, null, cam, g2, M2.material, null);
+  const fbIdx = g2.index, fbS = g2.drawRange.start, fbN = g2.drawRange.count, mark = new Uint8Array(g2.attributes.position.count), I2 = g2.index.array;
+  for (let k = fbS; k + 2 < fbS + Math.min(fbN, I2.length - fbS); k += 3) { const a = I2[k], b = I2[k + 1], d = I2[k + 2]; if (a || b || d) mark[a] = mark[b] = mark[d] = 1; }
+  M2.onAfterRender(null, null, cam, g2, M2.material, null);
+  const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)), sp = new THREE.Sphere(new THREE.Vector3(), 0);
+  let inV = 0, holes = 0; for (const ch of L2.ch) { sp.center.set(ch.x, ch.y, ch.z); sp.radius = ch.r; if (!fr.intersectsSphere(sp)) continue; inV++; for (let k = ch.f0; k < ch.f1; k++) if (!mark[L2.far[k]]) { holes++; break; } }
+  UM.onBeforeRender(null, null, cam, UG, UM.material, null); const uf = [UG.index === UB, UG.drawRange.start, UG.drawRange.count]; UM.onAfterRender(null, null, cam, UG, UM.material, null);
+  verdict(fbIdx === B && fbS === N2 && fbN === L2.layW && inV > 0 && holes === 0 && g2.index === A1 && uf[0] && uf[1] === 0 && uf[2] === NU,
+    '9c. a whip with no compose: the road draws the layout\'s half (' + fbS + ', ' + fbN + '), ' + inV + ' chunks in view, ' + holes + ' holes; the copy draws its own half (0, ' + uf[2] + '); the cut index back after');
+  // later composes: turns, a nod, moves near and far - no attribute made, the same objects
+  const m2 = made; for (let i = 0; i < 24; i++) { put(40 * i, 30 + (i % 4) * 40, 25 * (i % 7), (i * 37) % 360, (i % 5) * 8); tick(); }
+  verdict(made === m2 && L2.lay === B && L2.attr === A1 && U2.attr === UB && UG.index === UB && g2.index === A1 && R.composed > 0,
+    '9d. 24 composes after it (turns, nods, moves up to ' + 40 * 23 + ' m): ' + (made - m2) + ' attributes made, the layout, the cut index and the copy the same objects');
+  P.roadLodTick(cam.position, false, R.near); const offOk = g2.index === B && g2.drawRange.start === 0 && g2.drawRange.count === N2 && UG.drawRange.start === 0 && UG.drawRange.count === NU && !U2.cutOn;
+  const m3 = made; put(0, 30, 0, 90, 0); tick(); verdict(offOk && made === m3 && UG.drawRange.start === NU, "9e. 'full': the road and the copy draw their own first halves; on again: no attribute made, the copy's cut half again");
+  R.prime = null; const c0 = C.on; C.on = false; const g3 = P.merge(THREE, [mk([[0, 0], [900, 40]], 3)].map(q => ({ geo: q, order: 0 })), null)[0].geo, i3 = g3.index, L3 = P.roadLod(THREE, g3, null); C.on = c0;
+  verdict(!!L3 && L3.fullN === 0 && g3.index === i3 && L3.lay === null, '9f. ?roadcull=0 (cull off at the setup) never primes: the mesh\'s own index untouched, no layout made (master\'s path)');
+  R.prime = PR0; C.mode = MODE2; R.every = EV2; }
 
 console.log('GATE ROADLOD: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
