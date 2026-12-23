@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T23:52:47Z (UTC)
+- updated: 2026-12-23T00:06:35Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-cut3-2 (* A0 Assist, cut 3; ref 1bcac9b09; ALONE, one lane) - last gate (L22), then its base run
-- last progress: 2026-12-22T23:52:47Z a0-3b-flips (PRIORITY) queued FIRST after cut3-2; no fresh helper possible
+- running: a0-cut3-2 (* A0 Assist, HOTFIX CANDIDATE a0-cut3 (cut 3 release); run by WORKER-6 itself (helpers blocked by the org container limit); ref 1bcac9b09, 26 lines, one lane)
+- last progress: 2026-12-23T00:06:35Z L23 exit 0
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut3-2 (* A0 Assist, cut 3; 1bcac9b09; 26 lines; 4 browser + 6 timing gates SKIPPED, HITBOX among them) since 18:37Z, HERE (no helper got it in time).
