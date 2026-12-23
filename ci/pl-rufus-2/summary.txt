@@ -1,10 +1,26 @@
-DONE 2026-12-23T03:02:12Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
-NONE NO VERDICT (no section in the log: not run or cut)
+DONE pl-rufus-2 (* Perf Lead, release item): BRANCH 122ef0d6f (claude/perf-rufus-1) vs BASE 5a71de4a3 (its parent). The verdicts AND the FAIL rows are IDENTICAL on both sides: 8 PASS, 1 FAIL (ENGCONFIG) each. The Rufus re-stamp changes no gate here.
+No build on either side: the committed tools/flight_core.js, as asked. Node only. 02:34-03:02Z.
+The job as updated by Perf Lead at 02:33Z: BENCH and COMMITHYGIENE were dropped (they passed on the box), and PLANELISTS, LIVERYSET, GPSFACE, ENGCONFIG and COOL were added to NACELLE, ULTRALIGHT, LIVERY and SKINMAT. BENCHTIME: SKIPPED-TIMING (a wall-clock gate; this worker refuses timing gates). None of the 9 gate files names a browser. One run_gates per side, --jobs=2 --verbose (logs pl-rufus-2/branch_gates.log, base_gates.log).
 
-TOTALS: 0 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED (of 1)
+GATE         branch  base
+NACELLE      PASS    PASS
+ULTRALIGHT   PASS    PASS
+PLANELISTS   PASS    PASS
+SKINMAT      PASS    PASS
+LIVERY       PASS    PASS
+LIVERYSET    PASS    PASS
+COOL         PASS    PASS
+GPSFACE      PASS    PASS
+ENGCONFIG    FAIL    FAIL
+BENCHTIME    SKIPPED-TIMING
+totals: branch 8 PASS / 1 FAIL / 0 NO VERDICT / 1 SKIPPED; base the same.
 
-Log section lines:
-### branch HEAD 122ef0d6f89fece4863d52d8fe45cfa580090642; base HEAD 5a71de4a3350e84e628c73f1f2b282632b937084. No build on either side (the committed tools/flight_core.js, as asked). Updated job (Perf Lead 02:33Z): BENCH and COMMITHYGIENE dropped (passed on the box); PLANELISTS,LIVERYSET,GPSFACE,ENGCONFIG,COOL added to NACELLE,ULTRALIGHT,LIVERY,SKINMAT. BENCHTIME SKIPPED-TIMING. None of the 9 gate files names a browser.
-### branch run_gates exit 1
-### base run_gates exit 1
-### command exit 0
+ENGCONFIG's FAIL rows, the same 8 lines word for word on both sides (compared with times masked); the first one: "quad level: never wings-level on the downwind":
+      FAIL  quad level: never wings-level on the downwind
+      FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+      FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+      FAIL  pushpull  pushPull, 2 x io360_mccauley, 994 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.097 at the worst corner)
+      FAIL  trimotor  tri, 3 x rotax912_warp, 806 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.230 as drawn, 0.148 at the worst corner)
+      FAIL  four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner)
+      FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+    FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 994 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.097 at the worst corner); trimotor  tri, 3 x rotax912_warp, 806 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.230 as drawn, 0.148 at the worst corner); four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
