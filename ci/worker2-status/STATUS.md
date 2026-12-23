@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 19:49Z
+# WORKER-2 status, 2026-12-23 19:51Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -856,6 +856,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 19:30 check: zones-full-1 L05 ended 19:29 (alone reruns going). reds-ws582-1 part D: p38 none/z/fuel ok, prop and all FAIL (null, DOWNWIND at 700 s); fourEngine ok under none/prop/z/fuel; page flights next. HELPER-A 99aa64105 (L11 running). HELPER-D 2dc4522e1 after L14: PASS 43 / FAIL 3 / NV 0: INSTANT FAIL (4 rows differ), LAZY FAIL (1) ('default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it'), TREESHEETS FAIL (P0 'page_rig: a page call took over 150 s': box suspect)
 - reds-ws582-1 DONE 19:43 (03dce4d0b, run.txt ends 'END 0'; 40 ab_*.log, 4 page_fly_*.log, page_birth.json, 4 *_page.json, diffs_page.txt). Part D: p38 ok under none/z/fuel, FAIL under prop and all (null, DOWNWIND at 700 s); fourEngine ok under all 5. Page births flown: da62 circuit FAIL (capsized), twinBush both FAIL (capsized, FLARE at 700 s), c172 ok, p38 ok. Note for * A0 REDS (can't be messaged): page_birth --jobs 2 hangs on this box (twice); --jobs 1 does the 4 specs in ~10 min
 - reds-ws582-2 (* A0 REDS, WS-582 split: run4.sh = split.js a (da62, twinBush, cross on 6) then b (pushPull skymaster mw5 pittsAlike); ~40-60 _arch_check runs per card at ~2.7 min each = ~10+ h) STARTED 19:49 here in the side worktree. A 2 h task can't hold one split, so split.js is replayed across tasks with a resume shim (/tmp/claude-0/s/227682572163/scratchpad/split_resume_shim.js, loaded only into split.js by node -r; their files untouched): each run's output is kept, keyed by card + the exact paths put back, and read back on replay. Partial pushed after every ~105 min slot; a/split.txt as it stands
+- zones-full-1-d (HELPER-D) L13-L15 in: 9c140cadc, PASS 66 / FAIL 5 / NV 0, no alone reruns. FAIL: INSTANT (4 rows differ), LAZY (1) (route_draw fetched once and ran), TREESHEETS (page call over 150 s: box suspect), TERRAINMATCH (many stand/strip/lane |drawn - terrainH| p95 > 5 mm or worst > 30 mm rows, gamer and potato; 'the drawn ground under every wheel within 11 mm of terrainH (worst -20.1 mm, w17 jodel on tier (patch))'), JOINPARITY (3 FAIL). L16 started 19:51
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
