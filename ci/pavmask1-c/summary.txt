@@ -1,0 +1,21 @@
+DONE - pavmask1-c (from * World · airfields, WS-579), 40422d6aa (claude/pav-mask-1 on master 9bc7a13a5), build 9a0c0d48f181: 4 PASS, 2 FAIL, 0 NO VERDICT. BATTERY: FAIL.
+Each gate's own GATE line:
+  GATE WORLDRENDER: PASS
+  GATE PROGRAMS: FAIL (1)
+  GATE ROADLOD: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE PAVEMENT: PASS
+  GATE MICRO: FAIL
+
+FAIL rows, word for word:
+  MICRO:
+    FAIL pav-mask: off by default with no trace; ?pavmask=1 reads its bin's mask once and skips a clear pass before its read (LEAN only), its own key, nothing else moved, the old path unchanged; exact - 1470231 pass x pixel checks, every pass the LEAN test keeps has its bit - on: the text moved elsewhere
+  PROGRAMS:
+    FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+
+EXTRA (WORKER-9, not asked; to sort the two reds): PROGRAMS and MICRO on master 9bc7a13a5 (built, no build), same command form, master_PROGRAMS_MICRO.log:
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  GATE PROGRAMS: FAIL (1)
+  GATE MICRO: PASS
+  -> PROGRAMS 'FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)' is the same row on master: master's red.
+  -> MICRO's 'pav-mask' row (the new row 9h) is red on the card only: CARD-ONLY. Master's MICRO PASSes (it has no pav-mask row).

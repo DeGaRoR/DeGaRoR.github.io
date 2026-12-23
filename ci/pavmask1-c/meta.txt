@@ -1,0 +1,10 @@
+SHA 40422d6aa5f7327ec062d1f0b94eb1f46569f7f2 (claude/pav-mask-1), HEAD checked; node tools/build.js (build 9a0c0d48f181, exit 0; not committed)
+cmd (in flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=MICRO,PAVEMENT,PROGRAMS,WORLDRENDER,ROADLOD,COMMITHYGIENE   (the job's command with the build first, and --no-build)
+HEAD 40422d6aa5f7327ec062d1f0b94eb1f46569f7f2
+start 2026-12-23T23:03:30Z
+exit 0 end 2026-12-23T23:08:08Z
+extra: master 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (built), HEAD checked: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=PROGRAMS,MICRO
+HEAD 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
+start 2026-12-23T23:08:39Z
+exit 0 end 2026-12-23T23:12:37Z
+nproc 4, node v22.24.0. baron-1 was sent this job first but never woke; it ran here, alone.
