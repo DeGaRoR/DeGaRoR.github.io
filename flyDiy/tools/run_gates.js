@@ -130,6 +130,9 @@ const GATES = [
   // WEATHER-SEASON (2026-11-03): the career's weather plan - the pack, the blocks, the 42 days' rules, one source, the
   // season walked, the world's air and wind under it, the forecast, the winter layup (a small gate: ~12 s)
   { id: 'WEATHERPLAN', file: '_weatherplan_check.js', tier: 'core', wall: 15 },
+  // WX-MENU (23 Dec): the weather menu - presets round-trip through the sliders, a slider moves only its own fields and reads
+  // custom, a preset gives its day and hour, a reload gives the same day, export -> import round-trips, a story day taken over
+  { id: 'WXMENU', file: '_wxmenu_check.js', tier: 'core', wall: 120 },
   // DIRT-DUST (2026-11-09): the soil's wetness off the plan's last 96 h (07e_soil_wet.js) - the dust and the strip's puddles read it
   { id: 'SOILWET', file: '_soilwet_check.js', tier: 'core' },
   // SKY S3: the atmosphere's model against its numpy mirror, the calibration, the schedule

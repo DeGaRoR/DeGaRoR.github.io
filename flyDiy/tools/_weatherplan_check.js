@@ -192,9 +192,12 @@ console.log('10. the sources');
   yes(/cloudCover: sp\.cloudCover != null \? sp\.cloudCover/.test(dc), 'the pref keeps the sandbox\'s DECLARED decks, never the plan\'s');
   yes(/window\.FLYDIY_FORECAST = d =>/.test(dc) && /forecast: window\.FLYDIY_FORECAST/.test(src('src/viewer/app.js')), 'the TIME menu\'s forecast door is the plan\'s lines');
   yes(/careerSeasonLand/.test(dc) && /'flydiy:layup'/.test(dc), 'a career wait past the close is the layup jump (and its event, for the story)');
-  const cu = src('src/viewer/clouds_ui.js');
-  yes(/const career = !!\(CK\.isCareer && CK\.isCareer\(\)\);/.test(cu) && /if \(career\) \{\s*head\('sky'\);/.test(cu) && /if \(!career\) H\.pills\(host, \[\{ label: 'another sky/.test(cu),
-      'the clouds panel in the career tells the decks and offers neither their rows nor another sky (clouds_ui.js, the guard TIME-CONTROLS left open)');
+  // WX-MENU (23 Dec): the decks and "another sky" are the weather menu's rows now; in the career that menu TELLS the day
+  // (the time menu's weather words, the decks among them) and returns before any row; the cloud look has no deck at all
+  const cu = src('src/viewer/clouds_ui.js'), wu = src('src/viewer/weather_ui.js');
+  const iCar = wu.indexOf('if (CK.isCareer && CK.isCareer()) {'), iRet = wu.indexOf('return;', iCar), iRow = wu.indexOf("head('presets')"), iSky = wu.indexOf("label: 'another sky'");
+  yes(iCar > 0 && iRet > iCar && iRow > iRet && iSky > iRet && /DU\.weatherWords\(d\)/.test(wu.slice(iCar, iRet)) && !/H\.range\(host, 'cover'/.test(cu) && !/another sky/.test(cu),
+      'the career\'s weather menu tells the day (its decks in words) and offers neither the rows nor another sky; the cloud look sets no deck (the guard TIME-CONTROLS left open)');
 }
 
 console.log(checks + ' checks, ' + ((Date.now() - T0) / 1000).toFixed(1) + ' s');
