@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T21:11:37Z (UTC)
+- updated: 2026-12-23T21:11:39Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none
-- last progress: 2026-12-23T21:11:37Z dc3v3-pics finished
+- running: openfus1-gates-b (* Garage; ref 392d1499e)
+- last progress: 2026-12-23T21:11:39Z side lane: 75-dc3v3-pics.json finished
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut4-1 (* A0 Assist; 4320f7a86; built), RESUMED from L08 at 15:54Z (paused 15:3xZ for pilot-bs-b).
