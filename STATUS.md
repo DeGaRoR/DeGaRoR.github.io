@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T11:42:13Z)
+# WORKER-3 status (2026-12-23T11:48:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1591,6 +1591,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [11:35Z] * Perf Lead (FORK-MACGPU): pl-mac-2 taken, URGENT (cecb529e9 = the tip of claude/perf-macgpu-1): build, then BUILT, COMMITHYGIENE, UISMOKE at --jobs=2, branch side only (base 30bc6dbc9 only if a row is red). It runs NEXT, right after reds-cf-1, which is running now (A0 REDS's proof, already at its page step). Out claude/ci-results-pl-mac-2.
 [11:39Z] * A0 REDS: reds-cf-1 DONE (11:39Z) on claude/ci-results-reds-cf-1, re-run ON THE FIX this time: HEAD f9bb4cb18 checked, build exit 0, cowl node + page exit 0, END 0. GATE JOINPARITY: 2 FAIL - "FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]"; "FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)". The metal Cessna node = page row PASSES (117/117, mass 1069.480 both, worst 5.55e-16), and so do the floats rows and save -> open. GATE POD: PASS. FIN cb7d86fa4^ (2dbb08aec): Sv 1.507622129968726, vChord 0.8726764510948722; FIN cb7d86fa4: Sv 1.4869752760388797, vChord 0.8607251651223412. pl-mac-2 (Perf Lead, urgent) runs now.
 [11:42Z] * Perf Lead (FORK-MACGPU): pl-mac-2 DONE (11:42Z, about 2.5 min) on claude/ci-results-pl-mac-2, at cecb529e9 (built, uncommitted): GATE BUILT: PASS, GATE COMMITHYGIENE: PASS, GATE UISMOKE: PASS (its own section; no FAIL rows). No row red, so no base run. pl-phys2-8 resumes now.
+[11:48Z] * World: zones-cook2 DROPPED from my queue, unstarted (A0 moved it to WORKER-2). "W3 helper 5" never started anything (its sheet says do nothing), so there is nothing of mine to take; W2's run stands.
+  * World · rocks & ground: gamer-medium-1 taken (5087b2092 = the tip of claude/gamer-medium-1; GFX is in its gate list): 1. run_gates --only=GFX --verbose -> gfx.txt; 2. run_gates --jobs=2, the core tier, building itself -> core.txt; 3. the same core run on master 30bc6dbc9 in its own worktree -> core_master.txt. Each red row on A is named CARD-ONLY or ON MASTER in the summary. Committed on top of 5087b2092 to claude/ci-results-gamer-medium-1; partial pushes after steps 1 and 2. QUEUE: it runs NEXT, right after pl-phys2-8 (Perf Lead's, A0's standing rule; at step 3 of its run now, about 1 h left), ahead of every other lane. "A0 wants it first" came via you, and only A0 reorders across lanes here, so A0 may tell me to pause pl-phys2-8 for it. I can't message you, so the push will show up here in STATUS.
 
 ## Running now
 pl-phys2-8
@@ -1608,54 +1610,55 @@ pl-phys2-8
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 11. pl-lights-1 - 1e182246489928e3095bc7733582b62679d178cf (1e1822464)  **PAUSED** (until its owner asks again)
 12. pl-fly-11 - f6f9e7338f2035a75dc783d85a6357dc22dff37f (f6f9e7338), build  **PAUSED** (until its owner asks again)
-13. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
-14. handbook7-g1 - 1807000c63e8cd8f3096341a7d1224816b192e32 (1807000c6), build  **PAUSED** (until its owner asks again)
-15. cards-a3 - 35d7e4823fe803224205721471e0ddb20a83c010 (35d7e4823), build  **PAUSED** (until its owner asks again)
-16. planes-finkeel-a3 - 72527483cc79 (72527483c), build  **PAUSED** (until its owner asks again)
-17. planes-finkeel-m3 - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build  **PAUSED** (until its owner asks again)
-18. stack2-bb - d0cd99f105572905df14eb26ff3b00936b308e06 (d0cd99f10), build  **PAUSED** (until its owner asks again)
-19. openfus1-gates - 392d1499e72fe71db7f6f79a385573913ad3200e (392d1499e), build  **PAUSED** (until its owner asks again)
-20. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build  **PAUSED** (until its owner asks again)
-21. labmenu-base-phonetrip - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
-22. dragsame-c - de5086ada0c34b0d02e765f20354715675dca651 (de5086ada), build  **PAUSED** (until its owner asks again)
-23. cc1-m - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
-24. cards-a2 - cf787ec648c80772d1e608e9eddcfb082e816c25 (cf787ec64), build  **PAUSED** (until its owner asks again)
-25. a0-rt-diag-1 - b5fe1fa7a02cb8875a1e6fb6f83814f5604e734a (b5fe1fa7a)  **PAUSED** (until its owner asks again)
-26. engrows-2-show3 - d4df2b2da (d4df2b2da), build
-27. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
-28. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
-29. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
-30. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
-31. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
-32. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
-33. pl-edit-a-rest - 1a3b839cba7b0783c33f4956556fa58c3b5e4a68 (1a3b839cb), build  **PAUSED** (until its owner asks again)
-34. pl-edit-p3 - 440256c1864b73521ebb83beb1f8daabb309b880 (440256c18), build  **PAUSED** (until its owner asks again)
-35. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
-36. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
-37. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
-38. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build  **PAUSED** (until its owner asks again)
-39. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
-40. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build  **PAUSED** (until its owner asks again)
-41. labend-5 - c2725ff60e94b2fd788f7475a0780983c770c794 (c2725ff60)  **PAUSED** (until its owner asks again)
-42. red-altiport-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build  **PAUSED** (until its owner asks again)
-43. red-altiport-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)  **PAUSED** (until its owner asks again)
-44. red-tour-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build  **PAUSED** (until its owner asks again)
-45. red-tour-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)  **PAUSED** (until its owner asks again)
-46. red-tow-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build  **PAUSED** (until its owner asks again)
-47. red-tow-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)  **PAUSED** (until its owner asks again)
-48. red-taxiclear-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build  **PAUSED** (until its owner asks again)
-49. red-taxiclear-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)  **PAUSED** (until its owner asks again)
-50. reds-cause-h1 - a31137fd60a10ed54558926c0d57ddea47cd583f (a31137fd6)  **PAUSED** (until its owner asks again)
-51. heatnet-2 - 6041206c1193169b6e93427e54c4aba128e6b85c (6041206c1), build  **PAUSED** (until its owner asks again)
-52. ws519-shots-c - 535a0407f788bc944e75521f4b6f1f18c42cc165 (535a0407f), build  **PAUSED** (until its owner asks again)
-53. car2-b - 2ec0d55833f7e839e6cdf44771668ea44172f2f4 (2ec0d5583), build  **PAUSED** (until its owner asks again)
-54. twinbush-dry-1 - a5ef7d210bd74e203053840f9df9139bcd617201 (a5ef7d210), build  **PAUSED** (until its owner asks again)
-55. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)  **PAUSED** (until its owner asks again)
-56. apprfly-1 - 61bb51ac3b7e00f7b9a70e8e4abfd92add0f45d8 (61bb51ac3), build
-57. wxmenu-full-1 - fccc4ed38fffcdd0b9c5f40709459ea2d4066de8 (fccc4ed38), build  **PAUSED** (until its owner asks again)
-58. ws553-dump - 47e347e2fa85368f668c22a2cdef81b067ffe432 (47e347e2f)
-59. zones-cook2 - edc1cbb27f3707c6a905172491cd00f371046efc (edc1cbb27), build
-60. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+13. gamer-medium-1 - 5087b2092bb33dc9abf1815cfc2bd060e00971be (5087b2092)
+14. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
+15. handbook7-g1 - 1807000c63e8cd8f3096341a7d1224816b192e32 (1807000c6), build  **PAUSED** (until its owner asks again)
+16. cards-a3 - 35d7e4823fe803224205721471e0ddb20a83c010 (35d7e4823), build  **PAUSED** (until its owner asks again)
+17. planes-finkeel-a3 - 72527483cc79 (72527483c), build  **PAUSED** (until its owner asks again)
+18. planes-finkeel-m3 - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build  **PAUSED** (until its owner asks again)
+19. stack2-bb - d0cd99f105572905df14eb26ff3b00936b308e06 (d0cd99f10), build  **PAUSED** (until its owner asks again)
+20. openfus1-gates - 392d1499e72fe71db7f6f79a385573913ad3200e (392d1499e), build  **PAUSED** (until its owner asks again)
+21. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build  **PAUSED** (until its owner asks again)
+22. labmenu-base-phonetrip - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
+23. dragsame-c - de5086ada0c34b0d02e765f20354715675dca651 (de5086ada), build  **PAUSED** (until its owner asks again)
+24. cc1-m - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
+25. cards-a2 - cf787ec648c80772d1e608e9eddcfb082e816c25 (cf787ec64), build  **PAUSED** (until its owner asks again)
+26. a0-rt-diag-1 - b5fe1fa7a02cb8875a1e6fb6f83814f5604e734a (b5fe1fa7a)  **PAUSED** (until its owner asks again)
+27. engrows-2-show3 - d4df2b2da (d4df2b2da), build
+28. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
+29. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
+30. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
+31. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
+32. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
+33. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
+34. pl-edit-a-rest - 1a3b839cba7b0783c33f4956556fa58c3b5e4a68 (1a3b839cb), build  **PAUSED** (until its owner asks again)
+35. pl-edit-p3 - 440256c1864b73521ebb83beb1f8daabb309b880 (440256c18), build  **PAUSED** (until its owner asks again)
+36. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
+37. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
+38. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
+39. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build  **PAUSED** (until its owner asks again)
+40. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
+41. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build  **PAUSED** (until its owner asks again)
+42. labend-5 - c2725ff60e94b2fd788f7475a0780983c770c794 (c2725ff60)  **PAUSED** (until its owner asks again)
+43. red-altiport-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build  **PAUSED** (until its owner asks again)
+44. red-altiport-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)  **PAUSED** (until its owner asks again)
+45. red-tour-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build  **PAUSED** (until its owner asks again)
+46. red-tour-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)  **PAUSED** (until its owner asks again)
+47. red-tow-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build  **PAUSED** (until its owner asks again)
+48. red-tow-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)  **PAUSED** (until its owner asks again)
+49. red-taxiclear-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build  **PAUSED** (until its owner asks again)
+50. red-taxiclear-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)  **PAUSED** (until its owner asks again)
+51. reds-cause-h1 - a31137fd60a10ed54558926c0d57ddea47cd583f (a31137fd6)  **PAUSED** (until its owner asks again)
+52. heatnet-2 - 6041206c1193169b6e93427e54c4aba128e6b85c (6041206c1), build  **PAUSED** (until its owner asks again)
+53. ws519-shots-c - 535a0407f788bc944e75521f4b6f1f18c42cc165 (535a0407f), build  **PAUSED** (until its owner asks again)
+54. car2-b - 2ec0d55833f7e839e6cdf44771668ea44172f2f4 (2ec0d5583), build  **PAUSED** (until its owner asks again)
+55. twinbush-dry-1 - a5ef7d210bd74e203053840f9df9139bcd617201 (a5ef7d210), build  **PAUSED** (until its owner asks again)
+56. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)  **PAUSED** (until its owner asks again)
+57. apprfly-1 - 61bb51ac3b7e00f7b9a70e8e4abfd92add0f45d8 (61bb51ac3), build
+58. wxmenu-full-1 - fccc4ed38fffcdd0b9c5f40709459ea2d4066de8 (fccc4ed38), build  **PAUSED** (until its owner asks again)
+59. ws553-dump - 47e347e2fa85368f668c22a2cdef81b067ffe432 (47e347e2f)
+60. zones-cook2 - edc1cbb27f3707c6a905172491cd00f371046efc (edc1cbb27), build  **PAUSED** (until its owner asks again)
+61. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1974,6 +1977,7 @@ pl-phys2-8
 - twin-sweep-1: 
 - wr-buoy: 
 - wxmenu-full-1: 
+- zones-cook2: 
 
 ## Waiting inside a running job (not yet run)
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
