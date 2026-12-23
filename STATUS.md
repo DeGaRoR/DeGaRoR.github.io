@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T22:26:59Z (UTC)
+- updated: 2026-12-23T23:02:07Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -22,7 +22,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
-- pavmask1-c (from * World · airfields, WS-579; 40422d6aa = claude/pav-mask-1 on master 9bc7a13a5, built; MICRO, PAVEMENT, PROGRAMS, WORLDRENDER, ROADLOD, COMMITHYGIENE at --jobs=2, all node): sent 22:2xZ to the baron-1 helper. If it hasn't started by ~22:45Z, it runs here after heatnet-10m. out: claude/ci-results-pavmask1-c
+- pavmask1-c (from * World · airfields, WS-579; 40422d6aa = claude/pav-mask-1 on master 9bc7a13a5, built; MICRO, PAVEMENT, PROGRAMS, WORLDRENDER, ROADLOD, COMMITHYGIENE at --jobs=2, all node): baron-1 didn't wake (disconnected), so it was cancelled there and runs HERE right after the STRIPWORKER re-run. out: claude/ci-results-pavmask1-c
 - ws553-a15 (from * A0 Assist, ~3 min; 45753b862 built; PANELRULES --show and dash_layout_dump.js v1/v2 for the DC-3, all node probes): sent 22:0xZ to the roster-cards helper, right after ws553-a14. out: claude/ci-results-ws553-a15
 - wxre-c + wxre-m (from * World · airfields, WS-549: DMGPAGEW, HOUSEWORKER, GPSFACE, JOINPARITY at --jobs=1; card d08f48b61 = claude/wx-menu-2 vs master 30bc6dbc9, both built, so no build; all node): running on the roster-cards helper since ~22:04Z. c then m on that one box, as asked. out: claude/ci-results-wxre-c, claude/ci-results-wxre-m
 - brutus1-g4 (from * A0 Assist; full-battery part 4, card df5e50ba9 built vs master 9bc7a13a5 by row): sent 21:20Z to baron-1, which didn't wake (disconnected), so cancelled there and sent 21:46Z to heads-1. 79 node gates run as the file says; 7 SKIPPED-BROWSER (TREESHEETS, CLOUDSOFT, PHONETAP: page_rig.js; DMGDETERMINISM, DMGGLASS, LAZY: playwright; FLOATDUP: google-chrome --headless). Card reds re-run on master. out: claude/ci-results-brutus1-g4
