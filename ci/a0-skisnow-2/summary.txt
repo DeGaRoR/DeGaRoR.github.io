@@ -25,3 +25,37 @@ run 7  CARD  SNOWMUDFX  7187fb26cceecf366ec325eaeb5ec5a49afb3424  nproc 4  load 
 run 8  MASTER  SNOWMUDFX  8dec759d69ab53a0ca2d5745bd10ef3e4429c302  nproc 4  load 1.39 2.22 1.35 1/156 1361
     verdict: PASS
 
+
+NOTE: the 8 job runs above (plain run_gates) PASS SNOWMUDFX, whose check E gates the cost (bound: the frame's simulation p99 < 1.0 ms = 1000 us, node, and instances <= 1156), but run_gates prints no cost numbers (they show only with the gate file's own --show). For the powder-cost rows, a SUPPLEMENT run straight after (not part of the job's command): node tools/_snowmud_fx_check.js --show, 3x per side, interleaved; the gate file is byte-identical on both sides. Logs in show/.
+
+SUPPLEMENT (not part of the job's command): SNOWMUDFX's cost numbers print only with the gate file's own --show, which run_gates does not pass; the gate file run directly: node tools/_snowmud_fx_check.js --show, interleaved CARD/MASTER x3, 2026-12-23T01:06:17Z
+show 1  CARD  7187fb26cceecf366ec325eaeb5ec5a49afb3424  HEAD 7187fb26cceecf366ec325eaeb5ec5a49afb3424, checked  nproc 4  load 0.48 1.78 1.26 1/151 1630
+    GATE SNOWMUDFX: PASS
+      E cost, a mud take-off (gamer, node): median 50 us, p99 528 us a frame; at most 615 instances in the one draw
+      E cost, a powder take-off (gamer, node): median 125 us, p99 674 us a frame; at most 315 instances in the one draw
+
+show 2  MASTER  8dec759d69ab53a0ca2d5745bd10ef3e4429c302  HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked  nproc 4  load 0.53 1.77 1.26 1/151 1652
+    GATE SNOWMUDFX: PASS
+      E cost, a mud take-off (gamer, node): median 84 us, p99 491 us a frame; at most 619 instances in the one draw
+      E cost, a powder take-off (gamer, node): median 150 us, p99 722 us a frame; at most 315 instances in the one draw
+
+show 3  CARD  7187fb26cceecf366ec325eaeb5ec5a49afb3424  HEAD 7187fb26cceecf366ec325eaeb5ec5a49afb3424, checked  nproc 4  load 0.53 1.77 1.26 1/151 1674
+    GATE SNOWMUDFX: PASS
+      E cost, a mud take-off (gamer, node): median 55 us, p99 593 us a frame; at most 627 instances in the one draw
+      E cost, a powder take-off (gamer, node): median 93 us, p99 594 us a frame; at most 314 instances in the one draw
+
+show 4  MASTER  8dec759d69ab53a0ca2d5745bd10ef3e4429c302  HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked  nproc 4  load 0.53 1.77 1.26 1/152 1697
+    GATE SNOWMUDFX: PASS
+      E cost, a mud take-off (gamer, node): median 78 us, p99 514 us a frame; at most 630 instances in the one draw
+      E cost, a powder take-off (gamer, node): median 119 us, p99 628 us a frame; at most 315 instances in the one draw
+
+show 5  CARD  7187fb26cceecf366ec325eaeb5ec5a49afb3424  HEAD 7187fb26cceecf366ec325eaeb5ec5a49afb3424, checked  nproc 4  load 0.53 1.77 1.26 1/152 1719
+    GATE SNOWMUDFX: PASS
+      E cost, a mud take-off (gamer, node): median 75 us, p99 655 us a frame; at most 620 instances in the one draw
+      E cost, a powder take-off (gamer, node): median 108 us, p99 661 us a frame; at most 313 instances in the one draw
+
+show 6  MASTER  8dec759d69ab53a0ca2d5745bd10ef3e4429c302  HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked  nproc 4  load 0.53 1.77 1.26 1/152 1741
+    GATE SNOWMUDFX: PASS
+      E cost, a mud take-off (gamer, node): median 71 us, p99 458 us a frame; at most 614 instances in the one draw
+      E cost, a powder take-off (gamer, node): median 92 us, p99 553 us a frame; at most 315 instances in the one draw
+

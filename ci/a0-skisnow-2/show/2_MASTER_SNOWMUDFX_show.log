@@ -1,0 +1,24 @@
+===== SHOW 2 MASTER 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 2026-12-23T01:06:18Z: nproc 4, loadavg 0.53 1.77 1.26 1/151 1652: node tools/_snowmud_fx_check.js --show
+  dirtRun    cloud peak   543 (30 s on  31 %)  thrown {"0":4472}  highest 0.21 m  splats max 0
+  snowRun    cloud peak     1 (30 s on   0 %)  thrown {"3":2809}  highest 0.13 m  splats max 0
+  powderRun  cloud peak  1298 (30 s on   4 %)  thrown {"3":60583}  highest 0.13 m  splats max 0
+  powderTo   cloud peak  1227 (30 s on  34 %)  thrown {"3":17171,"4":5285}  highest 0.32 m  splats max 0
+  powderTo0  cloud peak  1222 (30 s on  33 %)  thrown {"3":17178}  highest 0.13 m  splats max 0
+  mudTo      cloud peak     0 (30 s on   0 %)  thrown {"2":28464,"5":54672}  highest 3.18 m  splats max 200
+  mudRun     cloud peak     0 (30 s on   0 %)  thrown {"5":4876}  highest 0.23 m  splats max 106
+  slushTo    cloud peak     0 (30 s on   0 %)  thrown {"2":20505,"5":65075}  highest 3.06 m  splats max 200
+  mudWalk    cloud peak     0 (30 s on   0 %)  thrown {}  highest 0.00 m  splats max 0
+  mudFast    cloud peak     0 (30 s on   0 %)  thrown {"2":9814,"5":19262}  highest 1.24 m  splats max 200
+  mudTaxi    cloud peak     0 (30 s on   0 %)  thrown {"2":11452,"5":25562}  highest 0.89 m  splats max 200
+  mudTaxi0   cloud peak     0 (30 s on   0 %)  thrown {"2":1808,"5":3390}  highest 0.85 m  splats max 105
+  mudStop    cloud peak     0 (30 s on   0 %)  thrown {"2":23522,"5":44857}  highest 1.95 m  splats max 200
+  powderRoll cloud peak    27 (30 s on  98 %)  thrown {"4":5663}  highest 0.32 m  splats max 0
+  powderSki  cloud peak    41 (30 s on 100 %)  thrown {"4":10089}  highest 0.32 m  splats max 0
+  mudFastSki cloud peak     0 (30 s on   0 %)  thrown {}  highest 0.00 m  splats max 0
+  mudTaxiSki cloud peak     0 (30 s on   0 %)  thrown {"2":5649,"5":17081}  highest 0.42 m  splats max 200
+  E skis: powder clumps 10089 (a tyre 5663); mud at 18 m/s 0 (a wheel 29076); a sinking ski on mud 22730
+  E cost, a mud take-off (gamer, node): median 84 us, p99 491 us a frame; at most 619 instances in the one draw
+  E cost, a powder take-off (gamer, node): median 150 us, p99 722 us a frame; at most 315 instances in the one draw
+  (1 s)
+GATE SNOWMUDFX: PASS
+===== EXIT 0 2026-12-23T01:06:19Z
