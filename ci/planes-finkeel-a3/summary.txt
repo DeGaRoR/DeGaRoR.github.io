@@ -1,4 +1,4 @@
-PARTIAL planes-finkeel-a3: PASS 5 / FAIL 7 / NO VERDICT 0
+DONE planes-finkeel-a3: PASS 6 / FAIL 7 / NO VERDICT 0
 
 HEAD 72527483cc79592897c6c7490193d4ed6b298b81, checked
 build: cd flyDiy && node tools/build.js rc=0 (uncommitted, never pushed): tools/flight_core.js (5229.6 KB), index.html (21227.3 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build cac97f40be1d (496 named inputs), 2958 ms
@@ -40,7 +40,8 @@ GEN: PASS
   GATE GEN: PASS
   GATE GEN: PASS
   GATE GEN: PASS
-JOIN: (not run yet)
+JOIN: PASS
+  GATE JOIN: PASS
 
 == FAIL rows, word for word ==
 -- batch_01.log
