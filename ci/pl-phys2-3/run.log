@@ -25,3 +25,30 @@ GROUP ground     916 frames | step med 1.461 ms | meta med 0.090 ms | clone med 
 GROUP air       5084 frames | step med 1.314 ms | meta med 0.100 ms | clone med 0.077 ms
 GROUP all       6000 frames | step med 1.329 ms | meta med 0.096 ms | clone med 0.073 ms
 ##### step 2 exit 0 (01:22:18)
+##### step 3: cd flyDiy && node tools/perf/phys2_prof.js --build builds/candidates/dc3_2026-10.json --secs 100 --metasize (01:22:20)
+METASIZE ROLL t 0.0: all 3827 B | ap 2053, out 1180, fuel 287, ctl 114, eng 107, wheels 32, dmg 3, hydro 3
+   ap: status 426, dbg 233, _m 195, report 191, intent 189, afcs 113, frame 82, dep 68, box 46, route 27, targetDir 13, t 11
+   out: propFx 404, thrustPer 25, rpm 25, rpmEng 25, twF 25, planeFy 16, V 11, alpha 11 (54 keys)
+METASIZE LIFTOFF t 17.1: all 4079 B | ap 2249, out 1229, fuel 287, ctl 121, eng 107, wheels 32, dmg 3, hydro 3
+   ap: status 499, dbg 240, _m 224, report 222, intent 189, afcs 166, frame 82, dep 68, box 46, route 27, targetDir 13, phase 11
+   out: propFx 404, thrustPer 25, rpm 25, rpmEng 25, twF 25, planeFy 16, V 11, alpha 11 (54 keys)
+METASIZE CLIMB t 24.6: all 4445 B | ap 2616, out 1228, fuel 287, ctl 121, eng 107, wheels 32, dmg 3, hydro 3
+   ap: status 511, dbg 392, report 251, afcs 248, _m 224, intent 200, frame 82, climbKit 75, dep 68, box 46, route 27, targetDir 13
+   out: propFx 404, thrustPer 25, rpm 25, rpmEng 25, twF 25, planeFy 16, V 11, alpha 11 (54 keys)
+METASIZE CROSSWIND t 45.6: all 7585 B | ap 5745, out 1235, fuel 287, ctl 121, eng 107, wheels 36, dmg 3, hydro 3
+   ap: report 1507, intent 783, legs 543, status 522, dbg 392, afcs 248, _m 224, plan 216, siteDir 204, appr 154, frame 82, climbKit 75
+   out: propFx 404, thrustPer 25, rpm 25, rpmEng 25, twF 25, planeFy 16, V 11, alpha 11 (54 keys)
+METASIZE DOWNWIND t 78.7: all 126290 B | ap 124450, out 1235, fuel 287, ctl 121, eng 107, wheels 36, dmg 3, hydro 3
+   ap: intent 120074, report 1539, status 609, dbg 399, afcs 283, _m 224, siteDir 204, appr 154, frame 82, climbKit 75, dep 68, box 46
+   out: propFx 404, thrustPer 25, rpm 25, rpmEng 25, twF 25, planeFy 16, V 11, alpha 11 (54 keys)
+builds/candidates/dc3_2026-10.json · world flat · 140 nodes, 621 beams, substeps 120 · 100 s timed after 5 s
+phase          frames | step med/p90 ms | meta (write+meta) med/p90 ms | clone med/p90 ms
+ROLL              726 | 4.015 7.648 | 0.095 0.165 | 0.063 0.103
+LIFTOFF           448 | 2.884 3.366 | 0.093 0.123 | 0.060 0.078
+CLIMB            1261 | 2.875 4.352 | 0.096 0.146 | 0.064 0.097
+CROSSWIND        1988 | 2.914 4.410 | 0.656 1.437 | 1.017 1.562
+DOWNWIND         1577 | 2.843 4.376 | 0.631 1.435 | 0.988 1.548
+GROUP ground    1174 frames | step med 3.407 ms | meta med 0.094 ms | clone med 0.061 ms
+GROUP air       4826 frames | step med 2.887 ms | meta med 0.551 ms | clone med 0.943 ms
+GROUP all       6000 frames | step med 2.932 ms | meta med 0.502 ms | clone med 0.837 ms
+##### step 3 exit 0 (01:23:05)
