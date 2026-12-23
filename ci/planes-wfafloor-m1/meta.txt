@@ -1,0 +1,8 @@
+job: planes-wfafloor-m1 (* Planes)
+ref: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (HEAD checked), a fresh detached worktree, built with node tools/build.js (never committed; force-checked-out after)
+commands (from flyDiy/): node tools/build.js; node tools/_wingflex_check.js --verbose > wingflex_verbose.txt; node tools/run_gates.js --no-build --jobs=2 --only=WINGFLEX,WINGSTRUCT,FLEX,GEN,COMMITHYGIENE > gates.log
+runner: WORKER-7 (cloud); a1 and m1 side by side on one container
+utc start: 2026-12-23T08:41:05Z
+utc end: 
+nproc: 4
+node: v22.24.0
