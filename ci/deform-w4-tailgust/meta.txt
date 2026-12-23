@@ -11,3 +11,6 @@ P 6bd15909f8ade33aeb0de51863436c5f439a59de  git rev-parse HEAD: 6bd15909f8ade33a
 (2) storms: run_storm.sh, from <T>/flyDiy: node finroot_probe.js storm builds/candidates/pc6_drafting_2026-11-11.json <r25|r35|g43|g60>
   r25 2026-12-23T13:23:39Z->2026-12-23T13:34:22Z exit 0; r35 2026-12-23T13:34:22Z->2026-12-23T13:43:53Z exit 0; g43 2026-12-23T13:43:53Z->2026-12-23T13:53:52Z exit 0; g60 2026-12-23T13:53:52Z->2026-12-23T14:02:26Z exit 0
 nproc: 4   node -v: v22.24.0
+(3) gates: run_gates_tg.sh (started after the storms), T then P, alone:
+  T UTC 2026-12-23T14:02:32Z -> 2026-12-23T16:09:09Z, exit 1; P UTC 2026-12-23T16:09:09Z -> 2026-12-23T17:58:09Z, exit 1
+git status --porcelain after: T  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/tools/flight_core.js  M flyDiy/version.json  ; P  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/tools/flight_core.js  M flyDiy/version.json  (build outputs and gate-written files, not committed)
