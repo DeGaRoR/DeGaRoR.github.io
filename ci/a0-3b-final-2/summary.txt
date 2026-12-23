@@ -1,4 +1,5 @@
-RUNNING a0-3b-final-2 on 30bc6dbc9: run1 done (BUILT PASS, COMMITHYGIENE PASS, APSMOOTH FAIL - its 5 FAIL rows are 5 level rows: cub, jodel, c172, rufus, mosquito = the known list); run2 ARCHETYPES running
+DONE a0-3b-final-2 on 30bc6dbc9: PASS 2 / FAIL 2 / NO VERDICT 0 (of 4); FAIL rows beyond the known list: none
+(BUILT PASS, COMMITHYGIENE PASS; APSMOOTH FAIL = the 5 level rows (cub, jodel, c172, rufus, mosquito), as known; ARCHETYPES FAIL (shards PASS; PASS; FAIL (3); FAIL (1)) = Caravan x2, Archaeopteryx, LS4, as known)
 
 known (the job file): ARCHETYPES Caravan x2, Archaeopteryx, LS4 (master's, B16); APSMOOTH 5 level rows (master's)
 
@@ -13,3 +14,11 @@ GATE APSMOOTH: FAIL
 GATE BUILT: PASS
 
 run2.log: GATE lines and FAIL rows word for word:
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (3)
+  FAIL   LS4-alike: the circuit completes — capsized
+GATE ARCHETYPES: FAIL (1)

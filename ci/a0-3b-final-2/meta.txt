@@ -6,7 +6,7 @@ the file's lines, from flyDiy/, exactly; output of the first three (with my "fet
   HEAD checked
   node -e exit 0
   node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE,APSMOOTH > run1.log 2>&1   UTC 2026-12-23T04:54:37Z -> 2026-12-23T05:13:58Z; exit 1
-  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES > run2.log 2>&1   UTC 2026-12-23T05:13:58Z -> running; exit -
+  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES > run2.log 2>&1   UTC 2026-12-23T05:13:58Z -> 2026-12-23T05:29:01Z; exit 1
 tools/run_gates_long.js: a scratch copy in the worktree, never committed
 beside it: only ws554-census-1 (one node page, the slider census; started before this job), nothing else
 nproc: 4
