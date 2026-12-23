@@ -1,4 +1,4 @@
-IN PROGRESS — JOB planes-ws518-b1 batch 3, ref 212015fd840ef0dfc7a92f7be92c7afc028c462a. 60 PASS, 14 FAIL, 6 PENDING (rows = gates and shards; part B = the 3 DERIVED shards re-run alone).
+IN PROGRESS — JOB planes-ws518-b1 batch 3, ref 212015fd840ef0dfc7a92f7be92c7afc028c462a. 62 PASS, 14 FAIL, 4 PENDING (rows = gates and shards; part B = the 3 DERIVED shards re-run alone).
 Verdict = each gate's / shard's own GATE line. THROW, kill or missing GATE line = NO VERDICT; timeout = CUT.
 
 gate/shard                | verdict | its own GATE line
@@ -77,9 +77,9 @@ TAXICLEAR/1 of 4          | FAIL | GATE TAXICLEAR: FAIL (1)
 TAXICLEAR/2 of 4          | FAIL | GATE TAXICLEAR: FAIL (1)
 TAXICLEAR/3 of 4          | PASS | GATE TAXICLEAR: PASS
 TECH                      | PASS | GATE TECH: PASS
-TIPROW                    | PENDING | (no section in run.log)
+TIPROW                    | PASS | GATE TIPROW: PASS
 WINGFLEX                  | PENDING | (no section in run.log)
-WINGSTRUCT                | PENDING | (no section in run.log)
+WINGSTRUCT                | PASS | GATE WINGSTRUCT: PASS
 DERIVED/6 of 18 (part B)  | PENDING | (not run yet)
 DERIVED/8 of 18 (part B)  | PENDING | (not run yet)
 DERIVED/17 of 18 (part B) | PENDING | (not run yet)
@@ -338,4 +338,4 @@ FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.
   FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
 
 ==== totals ====
-PASS: 60, FAIL: 14, PENDING: 6  (80 rows)
+PASS: 62, FAIL: 14, PENDING: 4  (80 rows)
