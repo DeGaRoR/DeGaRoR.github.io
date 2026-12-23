@@ -1,0 +1,28 @@
+===== ALONE AGAIN 2026-12-23T17:51:24Z: node tools/run_gates.js --no-build --verbose --jobs=1 --only=COMPSTEPS
+=== COMPSTEPS ===
+GATE COMPSTEPS - build 1ed294b1e449; inline {"on":false,"used":false}, steps {"on":true,"used":true}
+0. the workers' switches: inline stripw off, patchw off, roadw off | steps stripw off, patchw off, roadw off
+1. the standing premises while the steps ran: looked at 571 yields, 0 without them; swapped at the end
+2. the overlay: aerodromes 33, animals 22, excludes 353, issues 7, items 195, links 1, objects 430, parks 0, plots 427, trees 3557, runways 33 - 11 of 11 hash the same
+   the world's aerodromes: 33 / 33, the same; the zones' memo: inline {"gen":1,"hits":5,"misses":22}, steps {"gen":1,"hits":5,"misses":22}
+3. family           meshes    vertices   triangles   digest inline      digest steps
+   far terrain          16      571428     1078272   fdd7d923028c3720   fdd7d923028c3720
+   pave                 20      705739     1367338   c17056f0a5d0d6f5   c17056f0a5d0d6f5
+   pavement             60     2005836     2144614   45fa8ec6ddfeeb88   45fa8ec6ddfeeb88
+   poles               251      480400      886592   105849a62e36f26e   105849a62e36f26e
+   premises:patch     1437     7236397    13212208   42e8f459064c39d9   42e8f459064c39d9
+   rail                143     3426054     1142018   306b4bf132a4430b   306b4bf132a4430b
+   road                 45     2965259     2159144   4f403ae596feed4a   4f403ae596feed4a
+   town:far             13       12240        6424   fe00afb01e3a1f89   fe00afb01e3a1f89
+   townkit               2     1232338      664232   30bc9202227a2f38   30bc9202227a2f38
+   the build's big texture uploads: 4 / 4, the same bytes (3095x3920 24264800 e3fac2569d0789b2, 3095x3920 48529600 0b4d239846d5b666, 3095x3920 48529600 25808215dbf012ea, 3095x3920 48529600 4f1e60d510fe5e2b)
+4. REPORT (node ms): inline, the one task 9000 ms | in steps: 572 steps, 9602 ms in all, the longest 290 ms (a site), 130 over 20 ms, 19 over 50 ms
+   by label (n, sum, longest): a site 153 / 1975 / 290 | the shelves 1 / 227 / 227 | the roads 1 / 217 / 217 | a station 6 / 938 / 204 | the swap 1 / 138 / 138 | plots 186 / 2042 / 56 | a wood 209 / 3938 / 51 | the overlay 1 / 33 / 33 | the built links 7 / 56 / 17 | the runways 1 / 16 / 16 | the renderer (make) 1 / 14 / 14 | the records 1 / 6 / 6 | the placement 1 / 0 / 0 | the links 1 / 0 / 0 | the wood 1 / 0 / 0 | the parks 1 / 0 / 0
+GATE COMPSTEPS: PASS
+
+──────── summary ────────
+COMPSTEPS PASS   459.1 s
+total            459.1 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-23T17:59:04Z (124 = cut at 1900 s)

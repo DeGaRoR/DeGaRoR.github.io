@@ -1,0 +1,700 @@
+===== LINE 4/22 2026-12-23T16:55:22Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=WINDRASTER,FOG,UISMOKE-PHONEFLY,PHONEBENCH,DMGINST,BACKGUARD,COMPSTEPS,REALREFS,LIVERY10,HANDLE,QSCUT,PROPCLEAR,OPENORDER,BAY,APSMOOTH,PARKING,DEPOSITCOST,MICRO,PETRELTRIM,MISSIONLIVE,WORLD
+[run_gates] 0/24 jobs done · running APSMOOTH 30 s
+[run_gates] 0/24 jobs done · running APSMOOTH 60 s
+[run_gates] 0/24 jobs done · running APSMOOTH 90 s
+[run_gates] 0/24 jobs done · running APSMOOTH 120 s
+[run_gates] 0/24 jobs done · running APSMOOTH 150 s
+[run_gates] 0/24 jobs done · running APSMOOTH 180 s
+[run_gates] 0/24 jobs done · running APSMOOTH 210 s
+[run_gates] 0/24 jobs done · running APSMOOTH 240 s
+[run_gates] 0/24 jobs done · running APSMOOTH 270 s
+[run_gates] 0/24 jobs done · running APSMOOTH 300 s
+[run_gates] 0/24 jobs done · running APSMOOTH 330 s
+[run_gates] 0/24 jobs done · running APSMOOTH 360 s
+[run_gates] 0/24 jobs done · running APSMOOTH 390 s
+[run_gates] 0/24 jobs done · running APSMOOTH 420 s
+[run_gates] 0/24 jobs done · running APSMOOTH 450 s
+[run_gates] 0/24 jobs done · running APSMOOTH 480 s
+[run_gates] 0/24 jobs done · running APSMOOTH 510 s
+[run_gates] 0/24 jobs done · running APSMOOTH 541 s
+[run_gates] 0/24 jobs done · running APSMOOTH 571 s
+[run_gates] 0/24 jobs done · running APSMOOTH 601 s
+[run_gates] 0/24 jobs done · running APSMOOTH 631 s
+[run_gates] 0/24 jobs done · running APSMOOTH 661 s
+[run_gates] 0/24 jobs done · running APSMOOTH 691 s
+[run_gates] 0/24 jobs done · running APSMOOTH 721 s
+[run_gates] 0/24 jobs done · running APSMOOTH 751 s
+[run_gates] 0/24 jobs done · running APSMOOTH 781 s
+[run_gates] 0/24 jobs done · running APSMOOTH 811 s
+[run_gates] 0/24 jobs done · running APSMOOTH 841 s
+[run_gates] 0/24 jobs done · running APSMOOTH 871 s
+[run_gates] 0/24 jobs done · running APSMOOTH 901 s
+[run_gates] 0/24 jobs done · running APSMOOTH 931 s
+[run_gates] 0/24 jobs done · running APSMOOTH 961 s
+[run_gates] 0/24 jobs done · running APSMOOTH 991 s
+[run_gates] 0/24 jobs done · running APSMOOTH 1021 s
+[run_gates] 0/24 jobs done · running APSMOOTH 1051 s
+[run_gates] 0/24 jobs done · running APSMOOTH 1081 s
+[run_gates] 0/24 jobs done · running APSMOOTH 1111 s
+[run_gates] 0/24 jobs done · running APSMOOTH 1141 s
+[run_gates] 0/24 jobs done · running APSMOOTH 1171 s
+[run_gates] 0/24 jobs done · running APSMOOTH 1201 s
+[run_gates] 1/24 jobs done · running HANDLE 11 s, OPENORDER/0 11 s
+[run_gates] 1/24 jobs done · running HANDLE 41 s, OPENORDER/0 41 s
+[run_gates] 1/24 jobs done · running HANDLE 71 s, OPENORDER/0 71 s
+[run_gates] 1/24 jobs done · running HANDLE 101 s, OPENORDER/0 101 s
+[run_gates] 2/24 jobs done · running OPENORDER/0 131 s, OPENORDER/1 16 s
+[run_gates] 2/24 jobs done · running OPENORDER/0 161 s, OPENORDER/1 46 s
+[run_gates] 2/24 jobs done · running OPENORDER/0 191 s, OPENORDER/1 76 s
+[run_gates] 2/24 jobs done · running OPENORDER/0 221 s, OPENORDER/1 106 s
+[run_gates] 2/24 jobs done · running OPENORDER/0 251 s, OPENORDER/1 136 s
+[run_gates] 2/24 jobs done · running OPENORDER/0 281 s, OPENORDER/1 166 s
+[run_gates] 2/24 jobs done · running OPENORDER/0 311 s, OPENORDER/1 197 s
+[run_gates] 2/24 jobs done · running OPENORDER/0 341 s, OPENORDER/1 227 s
+[run_gates] 2/24 jobs done · running OPENORDER/0 371 s, OPENORDER/1 257 s
+[run_gates] 2/24 jobs done · running OPENORDER/0 401 s, OPENORDER/1 287 s
+[run_gates] 2/24 jobs done · running OPENORDER/0 431 s, OPENORDER/1 317 s
+[run_gates] 2/24 jobs done · running OPENORDER/0 461 s, OPENORDER/1 347 s
+[run_gates] 2/24 jobs done · running OPENORDER/0 491 s, OPENORDER/1 377 s
+[run_gates] 2/24 jobs done · running OPENORDER/0 521 s, OPENORDER/1 407 s
+[run_gates] 2/24 jobs done · running OPENORDER/0 551 s, OPENORDER/1 437 s
+[run_gates] 2/24 jobs done · running OPENORDER/0 581 s, OPENORDER/1 467 s
+[run_gates] 3/24 jobs done · running OPENORDER/1 497 s, OPENORDER/2 18 s
+[run_gates] 3/24 jobs done · running OPENORDER/1 527 s, OPENORDER/2 48 s
+[run_gates] 3/24 jobs done · running OPENORDER/1 557 s, OPENORDER/2 78 s
+[run_gates] 3/24 jobs done · running OPENORDER/1 587 s, OPENORDER/2 108 s
+[run_gates] 3/24 jobs done · running OPENORDER/1 617 s, OPENORDER/2 138 s
+[run_gates] 3/24 jobs done · running OPENORDER/1 647 s, OPENORDER/2 168 s
+[run_gates] 3/24 jobs done · running OPENORDER/1 677 s, OPENORDER/2 198 s
+[run_gates] 3/24 jobs done · running OPENORDER/1 707 s, OPENORDER/2 228 s
+[run_gates] 3/24 jobs done · running OPENORDER/1 737 s, OPENORDER/2 258 s
+[run_gates] 3/24 jobs done · running OPENORDER/1 767 s, OPENORDER/2 288 s
+[run_gates] 3/24 jobs done · running OPENORDER/1 797 s, OPENORDER/2 318 s
+[run_gates] 4/24 jobs done · running OPENORDER/2 348 s, OPENORDER/3 23 s
+[run_gates] 4/24 jobs done · running OPENORDER/2 378 s, OPENORDER/3 53 s
+[run_gates] 4/24 jobs done · running OPENORDER/2 408 s, OPENORDER/3 83 s
+[run_gates] 4/24 jobs done · running OPENORDER/2 438 s, OPENORDER/3 113 s
+[run_gates] 5/24 jobs done · running OPENORDER/3 143 s, COMPSTEPS 4 s
+[run_gates] 5/24 jobs done · running OPENORDER/3 173 s, COMPSTEPS 34 s
+[run_gates] 5/24 jobs done · running OPENORDER/3 203 s, COMPSTEPS 64 s
+[run_gates] 5/24 jobs done · running OPENORDER/3 233 s, COMPSTEPS 94 s
+[run_gates] 5/24 jobs done · running OPENORDER/3 263 s, COMPSTEPS 124 s
+[run_gates] 5/24 jobs done · running OPENORDER/3 293 s, COMPSTEPS 154 s
+[run_gates] 5/24 jobs done · running OPENORDER/3 323 s, COMPSTEPS 184 s
+[run_gates] 5/24 jobs done · running OPENORDER/3 353 s, COMPSTEPS 214 s
+[run_gates] 5/24 jobs done · running OPENORDER/3 383 s, COMPSTEPS 244 s
+[run_gates] 5/24 jobs done · running OPENORDER/3 414 s, COMPSTEPS 274 s
+[run_gates] 5/24 jobs done · running OPENORDER/3 444 s, COMPSTEPS 304 s
+[run_gates] 5/24 jobs done · running OPENORDER/3 474 s, COMPSTEPS 334 s
+[run_gates] 5/24 jobs done · running OPENORDER/3 504 s, COMPSTEPS 364 s
+[run_gates] 5/24 jobs done · running OPENORDER/3 534 s, COMPSTEPS 394 s
+[run_gates] 5/24 jobs done · running OPENORDER/3 564 s, COMPSTEPS 424 s
+[run_gates] 5/24 jobs done · running OPENORDER/3 594 s, COMPSTEPS 454 s
+[run_gates] 5/24 jobs done · running OPENORDER/3 624 s, COMPSTEPS 484 s
+[run_gates] 6/24 jobs done · running OPENORDER/3 654 s, DMGINST 12 s
+[run_gates] 6/24 jobs done · running OPENORDER/3 684 s, DMGINST 42 s
+[run_gates] 6/24 jobs done · running OPENORDER/3 714 s, DMGINST 72 s
+[run_gates] 6/24 jobs done · running OPENORDER/3 744 s, DMGINST 102 s
+[run_gates] 6/24 jobs done · running OPENORDER/3 774 s, DMGINST 132 s
+[run_gates] 8/24 jobs done · running PROPCLEAR 27 s, UISMOKE-PHONEFLY 24 s
+[run_gates] 8/24 jobs done · running PROPCLEAR 57 s, UISMOKE-PHONEFLY 54 s
+[run_gates] 9/24 jobs done · running PROPCLEAR 87 s, PETRELTRIM 25 s
+[run_gates] 9/24 jobs done · running PROPCLEAR 117 s, PETRELTRIM 55 s
+[run_gates] 10/24 jobs done · running PROPCLEAR 147 s, MICRO 13 s
+[run_gates] 10/24 jobs done · running PROPCLEAR 177 s, MICRO 43 s
+[run_gates] 10/24 jobs done · running PROPCLEAR 207 s, MICRO 73 s
+[run_gates] 10/24 jobs done · running PROPCLEAR 237 s, MICRO 103 s
+[run_gates] 10/24 jobs done · running PROPCLEAR 267 s, MICRO 133 s
+=== WINDRASTER ===
+GATE WINDRASTER: PASS
+=== FOG ===
+GATE FOG
+  ok   both the GLSL closed form and its CPU mirror are present
+  ok   the mirror keeps the both-below branch
+  ok   the mirror keeps the both-above branch
+  ok   the mirror keeps the top-plane crossing
+  ok   the mirror counts the in-cloud slab too - the case where the contract pays most
+  ok   transmittance never RISES with distance
+  ok   transmittance never RISES with density
+  ok   no mist is no extinction, at any distance
+  ok   at rh 0.98 the level ground is gone inside 3 km (2.11 km)
+  ok   a summit stands far longer than the ground does (26.9 km vs 2.11) - so a cut sized off the GROUND would shear the skyline
+  ok   from above the lid the mist limits nothing, and the contract must not cut
+  ok   the contract is apply/release, not a standing state
+  ok   app.js applies it for the MAIN camera
+  ok   app.js releases it in the same frame
+  ok   it brackets the water's mirror capture from OUTSIDE (the water session's ruling): apply, then the capture, then the main render, then release
+  ok   the state is readable (WF.vis.applied) so another pass can assert it
+  ok   the per-mesh test asks ATMO, not an authored number
+  ok   the test aims at the highest GROUND a mesh holds, never at its bounding sphere (which is a point in the sky)
+  ok   the contract never reads the authored visibility
+  ok   GRAPHICS carries the draw-distance row
+  ok   every preset names it
+  ok   it is live - no restart
+22 checks, 0 failed
+GATE FOG: PASS
+=== UISMOKE-PHONEFLY ===
+the welcome: a rig on localhost and ?mode=sandbox skip every screen, FLYDIY_MODE 'sandbox', nothing held
+the career flag: ?career=1 and ?mode=career -> FLYDIY_MODE 'career' (no screen); ?career=10 / ?career=0 -> the sandbox; the career READY (G2740); ?mode=career chooses a career (FLYDIY_CAREER_ID), ?career=1 none (G3360)
+the career flag in app.js: 36 calls into the career outside its page half, every one behind CAREER_DEV (?career=1 -> flydiy.career.dev; the welcome career -> flydiy.career.<FLYDIY_CAREER_ID>; the sandbox keeps flydiy.player)
+the wallet in app.js: 10 calls into the economy outside its page half, every one behind CAREER_DEV; the save asks first (the sandbox: never)
+the story in app.js: 15 calls into the story outside its page half, every one behind CAREER_DEV; the half behind STORY_PAGE (the player's career; ?career=1 keeps none)
+the loading view in app.js: behind ?career=1 / ?freight=1 (FREIGHT_PAGE), the door and the entry with it; the stop carries the accepted items; freight_load.js lazy
+the strapped load in app.js: behind ?career=1 / ?freight=1, aboard at the roll-out after the fingerprint, off in the shed, the stop's next stage; freight_strap.js lazy
+map: the map screen and its pack are lazy names only (no static tag, nothing inlined)
+map: the MAP entry: none in the sandbox (no flag, ?map=10, ?scenery=1); one with ?map=1 or in the career mode; nothing of the screen fetched before the press, then the pack and the screen
+map: the list is the whole interface (no right panel, no provider tabs; the switch Contracts · Fleet · Pilots · Market on top): 11 rows (type dot, title, pay, mark), the customers the contractor sections (2 + 3 + 2 + 2 + 2 = 11), coloured by type {"survey":2,"cargo":6,"pax":1,"build":2}
+map: every paragraph (11): who + what + the pay, the runways condensed ("Copperhead Mine Street 250 × 18 m gravel, 347 m up → Greywater Dock 1 500 m water lane · 14 km"), the ✗'s reason, ONE button (Track); no per-plane table
+map: ✓ / ✗ only on surface vs gear against the fleet: parts ✗ "No one plane of yours lands on both water and land (Copperhead Mine Street, Greywater Dock)."; payload / seats / runs never move a mark; an amphibian clears them; wheels-only ✗ water, floats-only ✗ land; builds unmarked
+map: the place filter: 31 places (Jolene AFB 8, Fishing Village Strip 2, Greywater Dock 2, Cedar Harbour Seaplane Base 2, Copperhead Mine Street 4, East Point Clearing 1, Skyline Altiport 3, Cannery Runway 0, Old Community Runway 0, New Community Runway 0, Mountainside Strip 0, Hiking Strip 0, Cabin Strip 0, Cabin Lake 0, Ardent Altiport 0, Cove Land 0, Cove Sea 0, Cabin Lake Meadow 0, The Ridge 0, Bear Hilltop 0, Forest Air Club 0, Plateau Wild Strip 0, Top of the World Strip 0, Barely A Strip 0, Sand Bar 0, High Lake 0, Pacific Airfield 0, Pacific Airfield Gravel 0, Long Lake 0, Glider Field 0, Deer's Bar 0), each listing exactly the contracts involving it, under "At <place> ✕"
+map: Track: one gesture accepts and tracks, a second tap untracks; the tracked row starred
+map: the map: a badge per place at the fit (19 px), names + 22 hotspots from the second step (24 px), rings + counts + places + runway facts closer (34 px), close up every runway at true scale (Jolene AFB 13/31 and 02/20 with their designators; the lane buoyed, the gravel edge-marked); the open contract ringed in its type colour
+map: the infrastructure: at the fit 16 settlements, 92 main roads, the tramway (2 stations); from 2x all 138 roads (1 tracks dashed); from 3x 427 houses + 195 site footprints; the bands 0 / 1 / 2 by zoom; the labels from the middle zoom clear of the badges (the town and the cannery named once); nothing of it a tap target, pointer-events none
+map: no auto-zoom: opening a row (any list), the switch, a marker or a place filter leaves the view as it was
+map: the gear rule equals 25_airfield.js stripAllows on the 8 strips x 4 gears
+map: ONE LOOK: the screen reads editor.css's 17 --ed-* tokens (16 used, none restated, no --mm-* left); IBM Plex Sans upright everywhere (33 font rules, no serif face / italic / IM Fell / Georgia); the verbs .verb.pri / .verb, the selects the rows', the switch the segmented control, the zoom and scale the plate; the labels by size and weight (town 700 16 px > village 14 > works 12.5)
+map: NOHOVER: no title= / hover in the map screen or its entry; R1: every target >= 48 px; R20: the map (none) and the list / sheet (pan-y) apart; no image drag or text selection; the picture is the user's AI map (media/map/jolene_art.1b6f317e.jpg)
+map: the real record (a new career, careerNew + careerMapRecord): 20 rows (4 + 4 + 4 + 4 + 4), every paragraph contractPay's pay, both ends, no unresolved key, ONE Track; the voucher's Cub (wheels) marks 3 water jobs ✗, the rest ✓
+map: the real fleet: the Cub judged by its certificate's gear, a kit not read yet left out; both drawn where they stand; the aerobatic box held out
+map: the night line (G2665): 6 night jobs on new careers' maps, each paragraph states its window, every runway lit / unlit and the moon ("arrive 00:00-01:00 · Old Community Runway lit · Copperhead Mine Street lit · crescent moon, down · night pay +15 %, moonless +20 %"); 1 unlit water jobs at night ✓ for a fleet on floats (never a ✗)
+map: MAP-GROUP (G2710): 7872 group x sort x filter views (each filter at each value, every pair, with and without the place filter; the fixture and the real record) deterministic and order-proof; the sections in the legend's / CONTRACT_PROVIDERS' order, shown + hidden = the unfiltered count, each filter's "n hidden" its own; the order monotone, ties by id; the tracked row first and never gone (5024 times outside the filters, marked); ✓ / ✗ unchanged; 4 night jobs tagged; the map's rings and badges follow the list (31 places dimmed by "water")
+map: MAP-EDGE (G2730): the painting's edge sampled as a ring (48 segments a side, the outer 0.3-1.5 %, the img's look saturate(1.08) contrast(1.02) applied; the band's mean exactly, 2.9 levels from the sea under the waves, the land unseen), ONE 374x457 canvas in the stage (the painting's transform; baked once per painting in a worker - the same functions, byte for byte - or after the img's decode, never in place()), faded over 397 px (14 %) with a 43 px rim over the painting; the outer colour = the page's #004279 exactly (max 0 over 5416 texels); the seam <= 1 levels, the fade's steps <= 2, the painting untouched inside the rim; no pointer
+map: the Fleet: 2 rows (✈, the name, the payload), the paragraph "Tied down at Jolene AFB 13/31. 2 seats · 90 kg payload · on wheels · 375 km range · 113 km/h Not certified: run the bench", no button; the place filter; a marker per aeroplane at its base, sized to the zoom (17 -> 31 px)
+map: the Pilots (real record): Brian (hired), Bryce (4000), Remy (1500), Megan (7000); a row each (initials, the name, flights / the fee), the paragraph (the line, flies like, the traits, the place), Hire or Flies next + Fire; kit a marker at HOME; the fixture: with the career
+map: the Market: 4 models of 4 makers (validated builds only; seats, payload, gear, range, the price, the gear chosen here, ONE Buy / Take free in the sandbox; the voucher pays a stock Scout), 4 used listings (where they stand, the facts, the price, Buy where it stands), each a marker at its aerodrome; the drawing board rows
+the loading screen: 23 steps in order, lifted on frame 0
+the sandbox without the flag: no FLYDIY_CAREER, no career plate
+the sandbox without the flags: no FLYDIY_FREIGHT, no LOAD entry
+the sandbox without the flags: no FLYDIY_STRAP, no strap drawing
+the boot without an armed route: the door up (window.ROUTE_DRAW), route_draw.551be74d.js never asked for
+the sandbox without the flag: no FLYDIY_ECON, no wallet line
+Error: the phone test flight is not on the test field (flat true)
+    at phoneFlyChecks (/workspace/wt/flyDiy/tools/test_ui_smoke.js:584:68)
+    at /workspace/wt/flyDiy/tools/test_ui_smoke.js:834:19
+    at Object.<anonymous> (/workspace/wt/flyDiy/tools/test_ui_smoke.js:1956:3)
+GATE UISMOKE: FAIL
+(exit code 1)
+=== PHONEBENCH ===
+PASS 1 no ?phonebench: state off
+PASS 1 no ?phonebench: nothing made, no scale or cap touched - 0 made, 0 AA calls
+PASS 2 stats: median 16, p90 40, 10 % over 33 ms - {"n":100,"medMs":16,"p90Ms":40,"p99Ms":40,"fps":54.3,"over33":10,"over50":0}
+PASS 2 stats: fps = frames / time - 54.3
+PASS 2 stats: no usable interval -> n 0
+PASS 3 before the flight: waiting, no scale touched - waiting
+PASS 3 the run ends: done - done
+PASS 3 the phases: scale 1, 0.75, 0.5, 1 - [1,0.75,0.5,1]
+PASS 3 every phase has frames, its buffer and its work read off PACE.end (9 ms: the drawn frames, not the held 99, not the off cap's 0) - [9,9,9,9]
+PASS 3 the pace's own end is back after the run
+PASS 3 the cap off during the run, the player's own (auto) after - ["off","auto"]
+PASS 3 the auto scale off during, the player's scale (0.85) and auto back after - 0.85 auto true
+PASS 3 the log carries the device, the profile, the build and what was
+PASS 3 the card offers Share, Save and Close - ["Share","Save","Close"]
+PASS 4 a thrown phase: failed, and the scale, auto scale and cap put back - failed 0.85
+GATE PHONEBENCH: PASS
+=== DMGINST ===
+1. G1800: sim-diverged (the numbers) vs broke-up (the structure)
+  ok    the page's watchdog ends a NaN / guarded flight 'sim-diverged' (the message "SIM DIVERGED — RESET" stays); 'broke-up' only when the structure's refs part (DMG.brokeUp)
+  ok    the load test's NaN verdict is 'SIM DIVERGED' (65_gen_loadtest.js); 'BROKE UP' only on the damage layer's breaks (1)
+  ok    the crosswind probe's NaN ending is 'sim-diverged' (42_crosswind.js)
+  ok    no code writes 'broke-up' but the structure's ending (DMG.brokeUp): none of the 11 readers / writers
+  ok    the Cub's load test with a 1e300 kick in its ramp: 'SIM DIVERGED'
+  ok    the bench card: SIM DIVERGED - "the simulation diverged before the ultimate load (a numerical fault, not a member)"
+  ok    a BROKE UP (the structure, D1b / D2) still reads as a member that let go: "a member let go before the ultimate load"
+2. G1801: the velocity guard (150 m/s off the CG)
+  ok    every k x 5 in flight (past the integrator's limit): first past 150 m/s at frame 1, tripped at frame 1 (the same, within 3) as 'speed' (node 65 at 494.33 m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node read 0.16 m/s)
+  ok    reset() clears it
+  ok    damage OFF, every k x 5: no speed fault, the guard not run (G1898.10: the layer off runs the master path)
+  ok    a 1e300 kick (GATE SIMWORKER-EDGES' divergence): tripped the first frame ('nan')
+  ok    the whole aeroplane at 194.81 m/s (200 m/s true at 20 km): not tripped - the fastest node 4.21 m/s off the CG
+  ok    the worker host's diverged() (its snapshot's F_DIVERGED, the page's sw.diverged): false, then true on the frame the guard trips (frame 1, within 3) on the blown lattice with p still finite
+        Cub: a flown 3.8 g pull: the fastest node 10.00 m/s off the CG
+        Cub: a 10 ft/s drop: the fastest node 2.99 m/s off the CG
+        Jodel: a flown 3.8 g pull: the fastest node 12.69 m/s off the CG
+        Jodel: a 10 ft/s drop: the fastest node 3.36 m/s off the CG
+        metal Cessna: a flown 3.8 g pull: the fastest node 21.03 m/s off the CG
+        metal Cessna: a 10 ft/s drop: the fastest node 3.00 m/s off the CG
+        Cessna floats: a flown 3.8 g pull: the fastest node 8.59 m/s off the CG
+        Cessna floats: a 10 ft/s drop: the fastest node 2.27 m/s off the CG
+        twin floatplane: a flown 3.8 g pull: the fastest node 9.85 m/s off the CG
+        twin floatplane: a 10 ft/s drop: the fastest node 2.00 m/s off the CG
+        Super Petrel: a flown 3.8 g pull: the fastest node 7.21 m/s off the CG
+        Super Petrel: a 10 ft/s drop: the fastest node 2.29 m/s off the CG
+        the Cub: a circuit with the pilot: the fastest node 1.79 m/s off the CG
+        the Cub: 30 m/s into a trunk (crash): the fastest node 17.97 m/s off the CG
+        the metal Cessna: 30 m/s into a trunk (crash): the fastest node 37.92 m/s off the CG
+        the Cub: 30 m/s, the wing 2.5 m out (crash): the fastest node 23.72 m/s off the CG
+        the Cub: SEVERE 180 km/h, 10 m/s, 60 deg into the water: the fastest node 76.95 m/s off the CG
+        the twin: SEVERE 150 km/h, 10 m/s, 60 deg float nose-in: the fastest node 36.22 m/s off the CG
+  ok    the census: 18 runs, never tripped; the worst 76.95 m/s (the Cub: SEVERE 180 km/h, 10 m/s, 60 deg into the water), under 3/4 of the guard
+3. G1802: the plastic work per beam
+  ok    DMG.wB: a Float64Array, one per beam (404), on sim.damage()
+  ok    the Cub at 30 m/s into a trunk: the beams' work sums to the total (62364.506 J against 62364.506 J)
+  ok    109 beams carry work, every one of them yielded or bent; none negative
+        by section: fuselage 31.9 kJ, wings 15.7 kJ, engines 8.0 kJ, gear 3.7 kJ, vessel 3.1 kJ
+  ok    the metal Cessna's: 72435.201 J against 72435.201 J
+  ok    reset() after a crash zeroes every beam's work
+4. G1803: every beam carries its ledger section
+  ok    Cub: 404 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 52, wing > bracing 12, tail > tail 180, wire > tail 4, gear > gear 15, fus > vessel 9
+  ok    Jodel: 502 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 68, wing > bracing 118, tail > tail 156, wire > tail 4, gear > gear 15, fus > vessel 9
+  ok    metal Cessna: 495 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 62, fus > wings 9, wing > bracing 74, tail > tail 199, wire > tail 4, gear > gear 15
+  ok    Cessna floats: 543 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 62, wing > bracing 74, tail > tail 156, wire > tail 4, gear > gear 106, fus > vessel 9
+  ok    twin floatplane: 500 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, wing > wings 52, wing > bracing 12, fus > engines 28, tail > tail 180, wire > tail 4, gear > gear 106, fus > vessel 9
+  ok    Super Petrel: 845 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, wing > wings 118, cabane > wings 35, wing > bracing 218, interplane > bracing 6, fus > engines 15, tail > tail 189, wire > tail 4, gear > gear 151
+5. G1804: the damage view's colours (src/viewer/dmg_overlay.js)
+  ok    calm: |F| / limit up to 0.25 draws the frame's neutral [0.34,0.49,0.69]
+  ok    stress: ramps to amber [1,0.78,0.12] at the limit, held past it; between the ends in between
+  ok    set: from 0.01 % (orange stretched, cyan crushed), full at 3 %; under it no set
+  ok    the precedence: broken > set > stress > calm
+  ok    the Cub's 30 m/s crash drawn: {"calm":291,"stress":0,"set":24,"broken":89} - every broken member red, every set member orange / cyan
+  ok    a member stretched to its yield reads 1.000000, crushed to its crush load 1.000000
+  ok    the layer off (params.damage false): all 3289 members of the five builds calm
+  ok    under the probe (sim.damagePeak()) the ratio is the member's peak, tension or compression
+  ok    app.js: the view is off unless ?dmgview=1 or the overlays pill; off, sync() is the strain colouring; dmg_overlay.js is in the page (build.js) before app.js
+        the legend:
+          calm   |F| / limit <= 0.25    rgb 0.340 0.490 0.690  #577db0
+          stress |F| / limit = 0.625    rgb 0.670 0.635 0.405  #aba267
+          stress |F| / limit >= 1       rgb 1.000 0.780 0.120  #ffc71f
+          set    stretched 0.01 %       rgb 0.737 0.556 0.419  #bc8e6b
+          set    stretched >= 3 %       rgb 1.000 0.600 0.240  #ff993d
+          set    crushed 0.01 %         rgb 0.322 0.706 0.822  #52b4d2
+          set    crushed >= 3 %         rgb 0.310 0.850 0.910  #4fd9e8
+          broken k = 0                  rgb 0.890 0.180 0.170  #e32e2b
+  34/34 checks
+GATE DMGINST: PASS
+=== BACKGUARD ===
+GATE BACKGUARD
+  ok   a player's browser: the guard is installed (on)
+  ok   no push at boot (Chrome's intervention skips a pre-input entry on Back)
+  ok   the first input pushes ONE sentinel on top of the game's entry
+  ok   later inputs push nothing more (1)
+  ok   before the game is up (no FLIGHT_PROBE: the welcome, the loading screen) nothing is armed
+  ok   a reload that kept the page on its sentinel adds none
+  ok   Back pops the sentinel and the box shows (popstate)
+  ok   Stay is the default (focused)
+  ok   the flight holds: the player's own Pause pressed (pause)
+  ok   the sentinel is back on top (Back once more lands here too)
+  ok   Stay hides the box
+  ok   Stay keeps the state: the flight resumes where it was (pause,resume)
+  ok   Stay leaves nothing: still on the game, no history move
+  ok   Back again opens it again
+  ok   Back once more while it is open = Stay (never a silent leave)
+  ok   the box again
+  ok   a key while it is open stops at the box (the flight never sees it)
+  ok   Esc = Stay
+  ok   keys reach the game again once it is closed
+  ok   Leave goes back past the sentinel and the game's entry to the page before (-2 -> back)
+  ok   the first-page fallback does not fire once the page has gone
+  ok   after Leave nothing asks any more (beforeunload passes)
+  ok   a game that was the tab's first page: Back still asks
+  ok   Leave on a first page replaces it with the referrer (https://degaror.github.io/)
+  ok   no referrer: the site's root (/)
+  ok   a flight the player paused: the box presses nothing
+  ok   ... and Stay leaves it paused
+  ok   the garage (Pause hidden: nothing runs): the box asks, presses nothing
+  ok   armed, no in-page click lately: beforeunload asks (the browser's own prompt)
+  ok   within 3 s of an in-page click (a settings reload, the update pill): it passes
+  ok   ... and asks again after
+  ok   Ctrl+R is never an in-page intent
+  ok   F5 is never an in-page intent
+  ok   never before the player's first input (not armed)
+  ok   NEGATIVE WELCOME.RIG: no guard (off on a rig), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE navigator.webdriver without welcome.js: no guard (off on a rig), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE ?nogate: no guard (off by ?nogate), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE ?nogate=1: no guard (off by ?nogate), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE ?backguard=0: no guard (off by ?backguard=0), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE a frame: no guard (off in a frame), 0 listeners, no push, Back leaves as before
+  ok   ?backguard=1 forces it on a rig that wants to test it
+  ok   a look-alike flag (?nogatex) is not ?nogate
+  ok   build.js: back_guard.js in the viewer scripts, before app.js (4 / 137)
+  ok   a top-edge card (fixed, under the safe area), never a centre card
+  ok   the garage's --ed-* tokens
+  ok   IBM Plex Sans upright: no serif, no italics
+  ok   the phone layout: the width inside 16 px gutters, 48 px buttons under html.phone
+  ok   draggable by its title line without card_drag.js
+  ok   a drag moves it (200px, 312px)
+  ok   with card_drag.js on the page: FLYDIY_DRAG.card(box, 'backGuard', its title line)
+  ok   no device test in the module (it asks WELCOME.RIG and html.phone - GATE GFX's rule)
+GATE BACKGUARD: PASS
+=== COMPSTEPS ===
+FAIL the steps child: exit null 
+GATE COMPSTEPS: FAIL
+(exit code 1)
+[run_gates] 19/24 jobs done · running PROPCLEAR 297 s, PARKING 2 s
+=== REALREFS ===
+selftest red on a take-off roll with no surface: REFS.cub.rows.TO: surface undefined
+  selftest red on a stall with no flaps: REFS.cub.rows.Vs1: flaps undefined (degrees, up or unknown)
+  selftest red on a climb with no weight: REFS.cub.rows.roc: kg undefined (a mass, [lo, hi], gross or unknown)
+  selftest red on a zero tolerance: REFS.cub.rows.roc: tol 0
+  selftest red on a land roll on water: REFS.cub.rows.TO: surface water on a land figure
+  selftest red on a new reference with no trail: REFS.newtype: no trail (variant, sources, each row's from) - a new reference must carry it
+  selftest red on a sourced reference whose rows name no source: REFS.newtype.rows.empty: no from (the source id)
+  selftest red on a source of unknown quality: REFS.newtype.sources.poh: quality forum (one of poh, maker, typeSheet, review, encyclopedia, ruling, thin)
+  selftest red on a plane on a missing reference: PLANES.x: ref nope is no REFS row
+  note: 14 references still without their trail (url, date read, quality per source): cub d112 c172r c172f pa18f petrel chinook dc3 ruckus camel tigermoth stearman skymaster carboncub
+GATE REALREFS: PASS
+=== LIVERY10 ===
+livery 10: 28 checks and 13 mutants, 0 failed
+GATE LIVERY10: PASS
+=== HANDLE ===
+49 builds and cards, 86 handles (72 on doors), none on the glass; ALL GLASS -> the frame (2), NO ROOM -> unplaced (0)
+GATE HANDLE: PASS
+=== QSCUT ===
+GATE QSCUT - quickshot --cut side draws the Cub's pilot, seats, controls and dash whole
+  ok   quickshot exits 0 (0)
+  ok   the cut is reported: cut side: 117375 whole tris (the cabin: crew, seats, controls, panel, the sheet's dash), 107672 kept of 206702 clipped, 4548 section edges
+  ok   the pilot (edCrew) drawn whole: 1 meshes
+  ok   the seats (edSeat) drawn whole: 6 meshes
+  ok   the controls (edCtl) drawn whole: 61 meshes
+  ok   the panel (edPanel) drawn whole: 209 meshes
+  ok   the sheet's dash drawn whole: 1672 tris
+  ok   the rest clipped on the plane: 107672 kept of 206702
+  ok   the section line: 4548 edges
+  ok   the side picture written (7967 bytes)
+GATE QSCUT: PASS
+[run_gates] 23/24 jobs done · running PROPCLEAR 327 s
+[run_gates] 23/24 jobs done · running PROPCLEAR 357 s
+[run_gates] 23/24 jobs done · running PROPCLEAR 387 s
+=== PROPCLEAR ===
+GATE PROPCLEAR: 38 cards, each disc >= 0.1 m over the ground braked at rest
+ok   cub            disc 0.478 m over the ground, pitch 7.2 deg; needs >= 0.1
+ok   pietenpol      disc 0.277 m over the ground, pitch 5.3 deg; needs >= 0.1
+ok   tigermoth      disc 0.737 m over the ground, pitch 8.8 deg; needs >= 0.1
+ok   stearman       disc 0.469 m over the ground, pitch 8.3 deg; needs >= 0.1
+ok   camel          disc 0.333 m over the ground, pitch 13.0 deg; needs >= 0.1
+ok   pittsAlike     disc -0.640 m over the ground, pitch -32.4 deg, struck (stoppage); PINNED at -0.67 (noses over under the brakes in this rig - WS-335)
+ok   sesqui         disc 0.211 m over the ground, pitch 4.7 deg; needs >= 0.1
+ok   jodel          disc 0.462 m over the ground, pitch 9.6 deg; needs >= 0.1
+ok   c172           disc 0.336 m over the ground, pitch -1.0 deg; needs >= 0.1
+ok   chinook        disc 0.388 m over the ground, pitch 2.0 deg; needs >= 0.1
+ok   caravan        disc -0.312 m over the ground, pitch -2.1 deg, struck (separation); PINNED at -0.32 (struck in the settle (separation) - WS-335)
+ok   rv             disc 0.154 m over the ground, pitch -1.8 deg; needs >= 0.1
+ok   spitfire       disc -0.865 m over the ground, pitch -25.6 deg, struck (stoppage); PINNED at -0.89 (WIP card: its gear lands with the Spitfire match (REF_MATCH s10) - WS-335)
+  --   roadster       a car (CAR-1, no propeller): not this row
+ok   savannah       disc 0.427 m over the ground, pitch 7.4 deg; needs >= 0.1
+ok   ul1            disc 0.337 m over the ground, pitch 8.7 deg; needs >= 0.1
+  --   floatplane     on floats (the water): not this row
+ok   pusherPod      disc 0.517 m over the ground, pitch 0.7 deg; needs >= 0.1
+ok   motorglider    disc 0.306 m over the ground, pitch 5.5 deg; needs >= 0.1
+ok   radial         disc 0.239 m over the ground, pitch 5.6 deg; needs >= 0.1
+ok   etrainer       disc 0.127 m over the ground, pitch -3.6 deg; needs >= 0.1
+ok   ttail          disc 0.123 m over the ground, pitch -3.6 deg; needs >= 0.1
+ok   vtail          disc 0.113 m over the ground, pitch -2.3 deg; needs >= 0.1
+ok   mw5            disc 0.567 m over the ground, pitch 18.4 deg; needs >= 0.1
+ok   archaeopteryx  disc 0.100 m over the ground, pitch -7.1 deg; needs >= 0.1
+ok   ls4            disc -0.289 m over the ground, pitch 4.2 deg; PINNED at -0.3 (folding prop not modelled, garage gap (A0) - WS-335)
+ok   da62           disc -0.102 / -0.102 m over the ground, pitch -2.6 deg, struck (bent / bent); PINNED at -0.13 (the wing engines' discs (WS-335))
+ok   twinBush       disc 0.952 / 0.951 m over the ground, pitch -1.7 deg; needs >= 0.1
+ok   skymaster      disc 0.439 / -0.028 m over the ground, pitch 8.3 deg; PINNED at -0.03 (the rear (pusher) disc, three-point - WS-335)
+ok   p38            disc 0.301 / 0.300 m over the ground, pitch 12.9 deg; needs >= 0.1
+ok   pushPull       disc 0.134 / 0.280 m over the ground, pitch -1.4 deg; needs >= 0.1
+ok   trimotor       disc 0.144 / 0.438 / 0.436 m over the ground, pitch -3.1 deg; needs >= 0.1
+ok   fourEngine     disc 0.327 / 0.324 / 0.413 / 0.407 m over the ground, pitch -3.0 deg; needs >= 0.1
+ok   beaver         disc 0.245 m over the ground, pitch 6.9 deg; needs >= 0.22 (its type's three-point clearance)
+ok   metal          disc 0.300 m over the ground, pitch 1.1 deg; needs >= 0.1
+  --   floats         on floats (the water): not this row
+  --   twinFloats     on floats (the water): not this row
+  --   petrel         on floats (the water): not this row
+GATE PROPCLEAR: PASS
+=== OPENORDER ===
+--- shard 0/4 (593.3 s) ---
+GATE OPENORDER [shard 0/4]: 36 rows
+  the page up, 228 s
+      1 Piper Cub after the page's own: 21 s, 0 errors, 12 layers drawn
+      2 Jodel D112 after Piper Cub: 28 s, 0 errors, 12 layers drawn
+      8 Chinook after Jodel D112: 27 s, 1 errors, 10 layers drawn
+      9 Stearman-alike after Chinook: 28 s, 0 errors, 13 layers drawn
+     10 Tiger Moth-alike after Stearman-alike: 35 s, 0 errors, 14 layers drawn
+     12 DC-3-alike after Tiger Moth-alike: 51 s, 0 errors, 12 layers drawn
+     25 PA-18 on floats after DC-3-alike: 45 s, 0 errors, 12 layers drawn
+     41 Super Petrel LS after PA-18 on floats: 63 s, 0 errors, 16 layers drawn
+     47 Carbon Cub SS after Super Petrel LS: 31 s, 0 errors, 11 layers drawn
+  PASS 47 Carbon Cub SS: the same after Super Petrel LS and after Carbon Cub SS
+(exit code null)
+--- shard 1/4 (803.9 s) ---
+GATE OPENORDER [shard 1/4]: 36 rows
+  the page up, 233 s
+     50 Cessna 172 after the page's own: 36 s, 0 errors, 12 layers drawn
+     53 Ruckus Solo 103 after Cessna 172: 24 s, 0 errors, 11 layers drawn
+     54 Ruckus Back-Country after Ruckus Solo 103: 19 s, 0 errors, 11 layers drawn
+     61 Electric trainer after Ruckus Back-Country: 31 s, 0 errors, 11 layers drawn
+     85 Archaeopteryx-alike after Electric trainer: 35 s, 0 errors, 12 layers drawn
+     97 LS4-alike after Archaeopteryx-alike: 28 s, 0 errors, 10 layers drawn
+      6 Twin busher floats 4b after LS4-alike: 69 s, 0 errors, 13 layers drawn
+     13 STOL Cub after Twin busher floats 4b: 32 s, 1 errors, 11 layers drawn
+     17 ugly bi after STOL Cub: 45 s, 0 errors, 14 layers drawn
+  PASS 17 ugly bi: the same after STOL Cub and after ugly bi
+  PASS 13 STOL Cub: the same after Twin busher floats 4b and after ugly bi
+  PASS 6 Twin busher floats 4b: the same after LS4-alike and after STOL Cub
+  PASS 97 LS4-alike: the same after Archaeopteryx-alike and after Twin busher floats 4b
+  FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: -0.596 | -0.508
+         drawn.eng.hi.1: 0.354 | 0.442
+         spec.engines.0.y: 0.3102214293918418 | 0.39822142939184174
+  PASS 61 Electric trainer: the same after Ruckus Back-Country and after Archaeopteryx-alike
+  FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: -0.5393 | -0.7433
+         drawn.eng.hi.1: 0.8281 | 0.6241
+         spec.engines.0.y: 0.7054480511168608 | 0.5014480511168609
+  FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: -0.8369 | -1.0409
+         drawn.eng.hi.1: 0.7631 | 0.5591
+         spec.engines.0.y: 0.7054480511168608 | 0.5014480511168609
+(exit code null)
+--- shard 2/4 (464.7 s) ---
+GATE OPENORDER [shard 2/4]: 36 rows
+  the page up, 248 s
+     18 mosquito after the page's own: 32 s, 0 errors, 12 layers drawn
+     21 pusherLight after mosquito: 22 s, 1 errors, 11 layers drawn
+     22 twinBoomFail after pusherLight: 37 s, 0 errors, 13 layers drawn
+     23 B-ITES after twinBoomFail: 36 s, 0 errors, 12 layers drawn
+     27 Ultralight twin on floats after B-ITES: 55 s, 0 errors, 12 layers drawn
+     26 Client Cub after Ultralight twin on floats: 32 s, 0 errors, 12 layers drawn
+(exit code null)
+--- shard 3/4 (779.9 s) ---
+GATE OPENORDER [shard 3/4]: 36 rows
+  the page up, 283 s
+    103 Christen Eagle after the page's own: 28 s, 0 errors, 14 layers drawn
+    104 Lazair after Christen Eagle: 28 s, 0 errors, 9 layers drawn
+    105 Mini-Max after Lazair: 23 s, 0 errors, 11 layers drawn
+    106 Spitfire (WIP) after Mini-Max: 33 s, 0 errors, 13 layers drawn
+    107 Chinook STOL after Spitfire (WIP): 32 s, 0 errors, 10 layers drawn
+    108 Garage Touring Prototype after Chinook STOL: 25 s, 0 errors, 12 layers drawn
+    109 PA-28 Cherokee after Garage Touring Prototype: 32 s, 0 errors, 12 layers drawn
+    110 Pipistrel Starter after PA-28 Cherokee: 24 s, 0 errors, 12 layers drawn
+    111 Risen after Pipistrel Starter: 28 s, 0 errors, 11 layers drawn
+  PASS 111 Risen: the same after Pipistrel Starter and after Risen
+  PASS 110 Pipistrel Starter: the same after PA-28 Cherokee and after Risen
+  PASS 109 PA-28 Cherokee: the same after Garage Touring Prototype and after Pipistrel Starter
+  PASS 108 Garage Touring Prototype: the same after Chinook STOL and after PA-28 Cherokee
+  FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+         errors.0: absent | "prop: through the body (3 points), through the rod boom (59 mm of blade past it)"
+         drawn.eng.lo.1: 0.1605 | 0.0825
+         drawn.eng.hi.1: 1.3581 | 1.2801
+         spec.engines.0.y: 1.1148844903082218 | 1.0368844903082217
+  PASS 106 Spitfire (WIP): the same after Mini-Max and after Chinook STOL
+  PASS 105 Mini-Max: the same after Lazair and after Spitfire (WIP)
+  FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: 0.1353 | 0.0493
+         drawn.eng.hi.1: 1.1887 | 1.1027
+         spec.engines.0.y: 1.2532839796185022 | 1.1672839796185022
+         spec.engines.1.y: 1.2532839796185022 | 1.1672839796185022
+  PASS 103 Christen Eagle: the same after the page's own and after Lazair
+  780 s
+GATE OPENORDER: FAIL (2)
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+(exit code 1)
+(shard partition disagrees: none none none 1/4 — a heavy job was dropped or flown twice)
+=== BAY ===
+=== BAY ===
+  ok    bayCage is present in _cage_wing.js
+  ok    bayCage lifted and callable
+  ok    square band, 4 stations: a cage was built (32 tris)
+  ok    square band, 4 stations: no degenerate triangles (0)
+  ok    square band, 4 stations: no coplanar triangle overlaps (0)
+  ok    square band, 4 stations: the aft wall spans every station and both ribs are filled
+  ok    square band, 4 stations: both ribs are present (26 triangles)
+  ok    square band, 4 stations: the ribs stand clear of the cut plane (3.0 mm)
+  ok    tapered band, 6 stations: a cage was built (48 tris)
+  ok    tapered band, 6 stations: no degenerate triangles (0)
+  ok    tapered band, 6 stations: no coplanar triangle overlaps (0)
+  ok    tapered band, 6 stations: the aft wall spans every station and both ribs are filled
+  ok    tapered band, 6 stations: both ribs are present (38 triangles)
+  ok    tapered band, 6 stations: the ribs stand clear of the cut plane (3.0 mm)
+  ok    coarse band, 3 stations: a cage was built (18 tris)
+  ok    coarse band, 3 stations: no degenerate triangles (0)
+  ok    coarse band, 3 stations: no coplanar triangle overlaps (0)
+  ok    coarse band, 3 stations: the aft wall spans every station and both ribs are filled
+  ok    coarse band, 3 stations: both ribs are present (14 triangles)
+  ok    coarse band, 3 stations: the ribs stand clear of the cut plane (3.0 mm)
+  ok    one cell with dihedral: a cage was built (22 tris)
+  ok    one cell with dihedral: no degenerate triangles (0)
+  ok    one cell with dihedral: no coplanar triangle overlaps (0)
+  ok    one cell with dihedral: the aft wall spans every station and both ribs are filled
+  ok    one cell with dihedral: both ribs are present (20 triangles)
+  ok    one cell with dihedral: the ribs stand clear of the cut plane (3.0 mm)
+  ok    section lifted from the wing layer
+  ok    lampFit lifted from the light layer
+  ok    one cell, dihedral 3 deg: the bay reports a section (2 stations)
+  ok    one cell, dihedral 3 deg: a lamp was fitted (r = 43.3 mm)
+  ok    one cell, dihedral 3 deg: the reflector is inside the aerofoil (worst -7.6 mm, negative is clear)
+  ok    one cell, dihedral 3 deg: and it stops short of the aft wall
+  ok    one cell, flat: the bay reports a section (2 stations)
+  ok    one cell, flat: a lamp was fitted (r = 44.3 mm)
+  ok    one cell, flat: the reflector is inside the aerofoil (worst -7.9 mm, negative is clear)
+  ok    one cell, flat: and it stops short of the aft wall
+  ok    one cell, strong taper: the bay reports a section (2 stations)
+  ok    one cell, strong taper: a lamp was fitted (r = 35.5 mm)
+  ok    one cell, strong taper: the reflector is inside the aerofoil (worst -7.6 mm, negative is clear)
+  ok    one cell, strong taper: and it stops short of the aft wall
+  ok    deep setback: the bay reports a section (2 stations)
+  ok    deep setback: a lamp was fitted (r = 26.4 mm)
+  ok    deep setback: the reflector is inside the aerofoil (worst -33.3 mm, negative is clear)
+  ok    deep setback: and it stops short of the aft wall
+  ok    shallow setback: the bay reports a section (2 stations)
+  ok    shallow setback: a lamp was fitted (r = 35.4 mm)
+  ok    shallow setback: the reflector is inside the aerofoil (worst -7.5 mm, negative is clear)
+  ok    shallow setback: and it stops short of the aft wall
+  ok    wide bay, 4 cells: the bay reports a section (5 stations)
+  ok    wide bay, 4 cells: a lamp was fitted (r = 39.6 mm)
+  ok    wide bay, 4 cells: the reflector is inside the aerofoil (worst -7.6 mm, negative is clear)
+  ok    wide bay, 4 cells: and it stops short of the aft wall
+GATE BAY: PASS
+=== APSMOOTH ===
+APSMOOTH - the game's flight, the game's day; thresholds: roll <= 6 deg (tail-up to lift-off), air (expert) <= 10 deg, level h rms <= 5 m (from the capture; past the plan <= 10 m), hands <= 15 /min, touch <= 1.35 Vs
+  ok   cub expert         roll   1.0 deg (tail-up -> lift-off) | air 15 s   0.6 deg
+  ok   cub club           roll   1.0 deg (tail-up -> lift-off) | air 15 s   0.8 deg (KNOWN: the persona air weave)
+  ok   cub student        roll   0.9 deg (tail-up -> lift-off) | air 15 s   1.5 deg (KNOWN: the persona air weave)
+  FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+  ok   jodel expert       roll   0.5 deg (tail-up -> lift-off) | air 15 s   1.3 deg
+  ok   jodel club         roll   0.6 deg (tail-up -> lift-off) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  ok   jodel student      roll   0.5 deg (tail-up -> lift-off) | air 15 s   2.3 deg (KNOWN: the persona air weave)
+  FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+  ok   c172 expert        roll   3.5 deg (whole roll) | air 15 s   1.2 deg
+  ok   c172 club          roll   3.6 deg (whole roll) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  ok   c172 student       roll   3.6 deg (whole roll) | air 15 s   3.0 deg (KNOWN: the persona air weave)
+  FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+  ok   rufus expert       roll   0.6 deg (tail-up -> lift-off) | air 15 s   4.2 deg
+  ok   rufus club         roll   0.6 deg (tail-up -> lift-off) | air 15 s   5.0 deg (KNOWN: the persona air weave)
+  ok   rufus student      roll   0.6 deg (tail-up -> lift-off) | air 15 s   7.0 deg (KNOWN: the persona air weave)
+  FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
+  ok   mosquito expert    roll   1.1 deg (tail-up -> lift-off) | air 15 s   1.6 deg
+  ok   mosquito club      roll   1.0 deg (tail-up -> lift-off) | air 15 s   1.8 deg (KNOWN: the persona air weave)
+  ok   mosquito student   roll   1.3 deg (tail-up -> lift-off) | air 15 s   1.9 deg (KNOWN: the persona air weave)
+  FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
+  INFO jodel HOME,w2      (w2 into the tailwind): completed, h rms 5.43 m, hands da/dr/de 4.74/5.92/2.96 /min, go-arounds 0, touch 1.09 Vs (never judged)
+  failures:
+    cub level: hands 20.54/min
+    jodel level: h rms 50.9
+    c172 level: hands 42.83/min
+    rufus level: hands 55.44/min
+    mosquito level: h rms 24.98
+    mosquito level: hands 85.05/min
+GATE APSMOOTH: FAIL
+(exit code 1)
+=== PARKING ===
+ok   1 an area with parking fills with park spots  (3 of 12)
+  ok   1 the area's spots come first, before any apron or row spot
+  ok   1 every park spot's four corners inside the area
+  ok   2 parking.max caps the area (2), the field's max the list
+  ok   3 the same area without parking: no park spot
+  ok   4 a circle area (24-gon, r 20 m) fills, every corner inside the circle  (1)
+  ok   5 27_premises carries `parking` onto the paved polygon
+  ok   5 fleetField takes a parking area as its own
+  ok   5 the cook (paveOf) hands parking on to fleetSpots
+  ok   5 the editor's draw section has the parking row
+  ok   6 applyRoute starts from the chain (a tie-down spot still first)
+  ok   6 the front when it is free
+  ok   6 else the first free cooked spot, the parking areas first (hdg = -ry)
+  ok   6 else the line-up; the page says which (FLYDIY_START_WHY)
+GATE PARKING: PASS
+=== DEPOSITCOST ===
+PASS a cell of 0.08 m, 141 x 106 x 36: 30 updates, 0 numbers differ, 0 bytes
+PASS the cells walked: 61150 of 538056 (11 %)
+PASS the same work timed in turn: 9.0 ms against 64.5 (under half)
+PASS a cell of 0.1 m, 113 x 85 x 29: 20 updates, 0 numbers differ, 0 bytes
+PASS a cell of 0.17 m, 67 x 50 x 17: 20 updates, 0 numbers differ, 0 bytes
+PASS the control, the runs a cell short: 4791 numbers differ - the comparison does see it
+GATE DEPOSITCOST: PASS
+=== MICRO ===
+FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+PASS Jolene with every strip's micro taken out publishes none (0)
+PASS chaos 0 is off whatever the other knobs say: 0 of 3000 points moved, 0 published
+PASS deterministic: two fields of one record agree bit for bit (0 differ)
+PASS 0 outside the strip's box (0 of the outside points not 0)
+PASS on the last half metre inside an edge only the crown (0 at the edge itself): 0 points carry bumps
+PASS never over its ceiling 1.182 m (0 over, 10874 inside)
+PASS ISO 8608 roughness: chaos 0.4 sd 1.41 cm (class C 0.5-2), 0.8 sd 5.62 cm (class E 2.5-7)
+PASS potholes: 30 on 400 m (expected ~31), 24 in the wheel lanes, 0 reaching the edge taper or the ends
+PASS the bumpy strip is published (1)
+PASS terrainH on w7 = the shipped ground + STRIP_MICRO.at + the stones' bodies to 13.3 mm (the raster's lattice; 303 points, bumps to 25.6 cm)
+PASS off the strip's box nothing moved (0 points)
+PASS the analytic path: the premises' terrainAt carries the field exactly (3.6e-15 m)
+PASS the ground's ceiling holds over the bumps: 0 of 400 rectangles have a point above groundMaxRect
+PASS the stones grow with chaos: the widest 27 cm at 0.2 (cap 28), 54 cm at 0.8
+PASS the clear band and the end pads: 5529 stones reach within 3 m of the centreline or into a pad (70 m on a 600 m strip, 41 m on 250 m), the tallest 6.0 cm proud (cap 6.0 cm); outside, up to 19.8 cm
+PASS the stones on w7 at chaos 0.8: 579, 14-54 cm across, whole inside the strip, none in a rut (0 not)
+PASS the wheels feel them: terrainH = the ground + the stone's body to 0.6 mm at 45 points on stones (bodies to 6.0 cm)
+PASS the drawn ground (terrainH - stoneH) carries none of them: 0.6 mm (0 where stoneH is not the field's)
+PASS the ground's ceiling holds over the stones (0 under)
+PASS no puddle with puddles 0 (0) or a dry soil (0)
+PASS puddles 1, wet 0.9: water in 1095 of 30000 points, never deeper than its hole (0)
+PASS none on a 5 % strip (0)
+  taxi chaos 0: 380 m, vertical accel rms 0.00 m/s2 (peak 0.0), airborne 0.00 s, roll 0.2 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 0.4: 380 m, vertical accel rms 0.92 m/s2 (peak 6.0), airborne 0.00 s, roll 2.0 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 0.8: 380 m, vertical accel rms 2.12 m/s2 (peak 7.2), airborne 0.00 s, roll 4.7 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 1: 380 m, vertical accel rms 2.73 m/s2 (peak 16.2), airborne 0.00 s, roll 5.8 deg, under-ground frames 0, breaks 0, yields 0
+PASS the Cub taxies 300 m+ over every chaos upright, undamaged, never under the ground
+  taxi through a row of stones: 380 m, vertical accel peak 17.4 m/s2 (the flat's 0.0), roll 0.2 deg, under 0, breaks 0, yields 0
+PASS the Cub through a row of 40 cm stones: upright, undamaged, never under, the jolt felt (17.4 against 0.0 m/s2 flat)
+PASS the bumps are felt and grow with chaos: rms 0.00 < 0.92 < 2.12 < 2.73 m/s2
+  the ribbon over w7 at chaos 0.8 (1020 x 9 m): rows as before 17719 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm; refined to 0.3 m 176865 vertices, p50 0.3 p99 1.9 max 3.3 mm
+PASS the drawn ribbon is the wheels' ground: p99 1.9 mm (< 10), max 3.3 mm (< 40: a rut's wall between two rows), 176865 vertices (< 300 k: the rut walls' 5 cm rows, DIRT-STRIP 9 Nov)
+  rung x2 (0.60 m x 10 cm): 50431 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm
+  rung x4 (0.75 m x 20 cm): 31349 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm
+PASS the bump ladder: the drawn-vs-felt gap per rung within the drift study's growth - x2 p99 6.3 (< 30) max 9.6 (< 85) mm, x4 p99 6.3 (< 90) max 9.6 (< 245) mm; vertices x1 176865 > x2 50431 > x4 31349 > the plain form 17719 (every rung refined)
+PASS 144 hazards over 4 chaos x 4 strips x 6 seeds: inside 0.3 m of the centreline to 0.5 m of the edge on ONE side, clear of the ends, the other half untouched
+PASS how many: none at chaos 0.1, at most 1 at 0.3, 3 at 0.9 where they fit (000000000000000000000000 / 111111111111111111111111 / 222222222222222222222222 / 333333333333333333333333)
+PASS a hazard's hole holds water when the soil is wet (17 of the holes tried, no potholes on)
+PASS the shader's holes, hazards and relief are the field's, line for line (37 GLSL lines, 28 JS lines), on the field's v (the ribbon's flipped)
+PASS the ribbon's (u, v) is the field's (u, -v) at 60 vertices of w7 (0 off by more than 1 cm)
+PASS the detail rung: full is the shader's text byte for byte, low cuts pvTread, pvBand, pvRuts2, pvHoles, min those and pvWays, nothing else moves (the table's text 25830 / 21465 / 19681 characters), three program keys - on low / min the wheels feel what is not drawn
+PASS exit and lean: on by default, each taken out by its own ?pav...=0 with nothing else of the text moved (1 / 1 texts without the switches), 5 program keys of 5, the uniform under ?pavcuts=live alone, whole quads leave or none
+PASS the strip inspector carries the bumps: the bumpiness and every knob row (crown, ruts, rut, lumps, swell, holes, holeDepth, hazards, hazardSize, puddles, rocks, seed) through PG.microSet
+PASS w5 Cannery Runway: lumps 25 cm and swell 50 cm set through the editor's setter move the ground under the wheels (41.9 cm at most over 60 points of its lanes)
+PASS the editor's save -> load keeps them: lumps 25, swell 50, the same ground bit for bit
+PASS bumpiness 0 takes the field away (no micro key, w5 published no more)
+GATE MICRO: FAIL
+(exit code 1)
+=== PETRELTRIM ===
+card builds/candidates/superpetrel_V4_2.json  599.4 kg  gear tricycle
+  CG x 1.391 y 0.605; the hull step keel x 1.624 y 0.003, stern x 3.05: the step 21.2 deg aft of the CG (the seaplane rule 10-15)
+  the thrust line 0.841 m over the CG; the tail 47 nodes, its underside 0.590 m over the step keel; the boom upsweep 15.4 deg (node 16 -> 28)
+PASS (a) REST: the tail 0.17 m over the water at rest (>= 0.10)
+PASS (b) RUN: the fin, the rudder (over the root) and the tailplane lowest on the run 0.26 m over the water (> 0: never touch)
+PASS (b3) FOOT: the fin's root and the tail post (on the boom) lowest on the run -0.09 m over the water (>= -0.15: a brief dip over the hump allowed, A0 13 Nov)
+PASS (b2) BOOM ROOT: the boom's lowest on the run -0.20 m over the water (>= -0.4: the hump's squat, a coarse bound)
+PASS (c) LEVEL: the highest pitch on the water 7.2 deg <= the boom's upsweep 15.4 deg (at most parallel)
+PASS (d) AWAY: 30 kt at 17.8 s, lift-off at 25.8 s (inside 90 s)
+PASS (e) STABLE MIN: 458.1 kg, CG 37.5 % MAC, static margin 0.96 % (>= 0.15)
+PASS (e) STABLE TYP: 485.2 kg, CG 36.6 % MAC, static margin 2.03 % (>= 1.25)
+PASS (e) STABLE MTOW: 649.0 kg, CG 27.1 % MAC, static margin 13.06 % (>= 12.15)
+PASS (g) FINITE HOME: 300 steps from rest all finite
+PASS (g) FINITE SEA: 300 steps from rest all finite
+PASS (f) PROP: the garage's propeller check clear, the lowest tip 3.8 cm over the body under the disc (>= 2 cm)
+GATE PETRELTRIM: PASS
+=== MISSIONLIVE ===
+62 checks, 0 failed
+GATE MISSIONLIVE: PASS
+=== WORLD ===
+perf: 1e6 terrainH calls in 892 ms (0.89 us/call), checksum 30151143.638
+world: seed 0 | 24686 trees | 12 aerodromes | 42 checks, 0 failed
+GATE WORLD: PASS
+
+──────── summary ────────
+WINDRASTER PASS     0.0 s
+FOG       PASS     0.0 s
+UISMOKE-PHONEFLY FAIL    58.6 s
+PHONEBENCH PASS     2.1 s
+DMGINST   PASS   135.0 s
+BACKGUARD PASS     0.0 s
+COMPSTEPS FAIL   502.4 s
+REALREFS  PASS     1.6 s
+LIVERY10  PASS     4.6 s
+HANDLE    PASS   114.5 s
+QSCUT     PASS    11.8 s
+PROPCLEAR PASS   389.5 s
+OPENORDER FAIL   803.9 s  [4 shards]
+BAY       PASS     0.1 s
+APSMOOTH  FAIL  1220.4 s
+PARKING   PASS     7.1 s
+DEPOSITCOST PASS     4.8 s
+MICRO     FAIL   137.6 s
+PETRELTRIM PASS    72.6 s
+MISSIONLIVE PASS     0.8 s
+WORLD     PASS    17.3 s
+total           3484.7 s
+wall            3305.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-23T17:50:27Z (124 = cut at 6000 s)
