@@ -1,0 +1,9 @@
+job: a0-reds2-2a (A0 Assist, LANDING - the reds release; list a0-reds2-2.txt on claude/a0-hp3-jobs 3a5727adc: the setup (lines 1-3) and ONLY its first two gate lines; WORKER-2 HELPER-A has the other two)
+card: 1c9c5bc4399f985fefa7377e210c09844158b615 (claude/a0-reds-2, BUILT; no build), a detached worktree; lines run from its flyDiy/ with bash, in order (run.log: "##### LINE n/N")
+master: 30bc6dbc9c454b9a806e1f44de43fb22984d394e (3b live, BUILT), its own worktree, for the card's red gates only (after the lines)
+node-only check: all 12 gates read: no browser launcher, no wall-clock verdict; nothing withheld
+runner: WORKER-7 (cloud); at its start the last minutes of planes-wfafloor-a1/m1 (GEN, FLEX) shared the container
+utc start: 2026-12-23T08:57:03Z
+utc end: (running)
+nproc: 4
+node: v22.24.0
