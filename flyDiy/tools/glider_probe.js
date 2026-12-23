@@ -163,6 +163,8 @@ const surf = W.surface ? W.surface(cg[0], cg[2]) : null, Dm = sim.damage ? sim.d
 const Ld = ap.report.landing, Gd = ap.report.glider;
 if (R.aPk) console.log('AOA PEAK on the line: ' + f(100 * R.aPk.q, 0) + '% of the stall AoA at t ' + f(R.aPk.t) + ' s, agl ' + f(R.aPk.agl, 0) + ' m, V ' + f(R.aPk.V) + ' m/s (' + f(R.aPk.V / (sheet.Vs || 1), 2) + ' Vs), pitch ' + f(R.aPk.pitch, 0) + ' deg, line ' + f(R.aPk.T / 1000, 2) + ' kN');
 console.log('END ' + plane + ' ' + mode + ': phase ' + ap.phase + ', outcome ' + ap.report.outcome + '; at ' + near.id + ' (' + f(near.d, 0) + ' m from its centre), surface ' + surf + ', wet ' + (sim.hydro && sim.hydro.wet ? sim.hydro.wet() : '?') +
+// (the pilot's own account, * Pilot 23 Dec: the verdict list and the glider's stage log)
+try { console.log('VERDICTS ' + JSON.stringify(ap.report.verdicts || null).slice(0, 2000)); console.log('GLIDER ' + JSON.stringify(ap.report.glider || null).slice(0, 2000)); } catch (e) { console.log('VERDICTS ? ' + e.message); }
   '; breaks ' + (Dm.breaks || 0) + ', yields ' + (Dm.yields || 0) + ', crashed ' + !!Dm.crashed + (Dm.reason ? ' (' + Dm.reason + ')' : '') + ', gPeak ' + f(Dm.gPeak, 1) +
   '; glider ' + (Gd ? Gd.field + ' ' + Gd.stages.map(q => q.stage).join('>') : '-') + '; landing ' + (Ld ? (Ld.onStrip ? 'ON ' : 'OFF ') + (Ld.field || '') + ' sink ' + f(Ld.sink, 2) : '-') +
   '; phases ' + (ap.report.phases || []).map(q => q.phase).join('>'));
