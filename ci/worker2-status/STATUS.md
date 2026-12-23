@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 12:42Z
+# WORKER-2 status, 2026-12-23 12:55Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -818,6 +818,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - zones-cook2-m widened: (b) world/zones-abba 01b651b92: PREMISES, ZONES, PREMCOOK PASS (the bumpy strip PARKED as on master; the 47 mm row ok). (a) master dfbb58b97: try 1 refused at once ('unknown gate id(s) in --only: ZONES': no ZONES gate on master = ENV); rerunning (a) with PREMCOOK,PREMISES since 12:30. Pushed so far a6ec9629c (its DONE line was early: (a) had no verdicts); the rerun pushes again
 - zones-cook2-m DONE 12:41 (widened; claude/ci-results-zones-cook2-m 99f333e05): (a) master dfbb58b97: PREMISES PASS, PREMCOOK PASS (ZONES not a gate there = ENV); (b) world/zones-abba 01b651b92: PREMISES, ZONES, PREMCOOK PASS. Both: the bumpy strip PARKED, the 47 mm row ok. (b)'s cook is current on the newer master: 'the record is the one cooked' ok for default (c3929556a2a152ee) and town (80e621cb2e8b576b); 776 cells taken, 117 refused (master 115). First run on 30bc6dbc9 kept in the folder
 - a0-reds2-ws109 DONE 12:42 here: claude/ci-results-a0-reds2-ws109 6a010d925. WS109 jodel:w4:student: 18d5a4780 (reds-h) completed 269 s, PASS x4; 9cf43f26d (pilotreds-1) CAPSIZED 259 s, FAIL (1); 31b133b4e (pilotreds-2) capsized 261 s; card 1c9c5bc43 repeat capsized 261 s (not a flake). First bad of the three merges: 9cf43f26d (pilotreds-1: 25_airfield, 38c_route, 39b_servos, 43_pilot). Expert completed everywhere. One run per sha
+- wxmenu-tgt-m DONE (HELPER-A): claude/ci-results-wxmenu-tgt-m 478065d2a. Master 30bc6dbc9: PASS 23 / FAIL 3 / NO VERDICT 1 (WXMENU missing on master). The weather-menu card d08f48b61 brings NO NEW reds: TAKEOFF, UNIFY x4 (same 5 rows; the card's TAIL C172 text adds 'FAULTS off-strip'), LINEUP (6, same figures) fail on both; UISMOKE-PHONEFLY NO VERDICT on both (the same throw); the other 23 PASS on both; WXMENU PASS on the card.
+- ws565-g1 STARTED on HELPER-A (p 94de2e1c1, line 1 of 2)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
