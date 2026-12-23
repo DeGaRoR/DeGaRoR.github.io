@@ -695,6 +695,7 @@ const GATES = [
   // build, the end state one refined mesh a strip, unmerged. Two page processes one after the other
   { id: 'STRIPWORKER', file: '_stripworker_check.js', tier: 'core', wall: 480 },
   { id: 'ROADLOD', file: '_roadlod_check.js', tier: 'core' },   // ROAD-FAR-LOD (13 Dec): the merged road's index composed far/near under the far-strip law's three steps (full / coarse 450 m / auto 450 m x the view's factor); node only
+  { id: 'MATONCE', file: '_matonce_check.js', tier: 'core' },   // MATONCE (23 Dec): the world's matrices walked once a frame (the mirror + the main pass; the shed's room after SHED_SHADOW.pre); node only
   { id: 'SMALLFAR', file: '_smallfar_check.js', tier: 'core' },   // SMALL-FAR (20 Dec): a guard rail, a house's trim, a yard's prop too small to be seen is not drawn (its layer, never visible); node only
   { id: 'STRIPINC', file: '_stripinc_check.js', tier: 'core', wall: 300 },   // WS-132: after a scenery edit, the strips stood again one by one = a full repaint, strip by strip; unmerged at load
   // PERF-WORLDBUILD (22 Nov 2026): the premises' patch sampled from the house worker's answers (?patchw=1) is the page's own,
@@ -711,6 +712,7 @@ const GATES = [
   // shapes it at once under its screen, every snapshot waits for a pending shaping (a stale one is taken again); the
   // full game too; the tank identical to the unsliced shaping's; the still pair counts where the tank could be seen
   { id: 'FLYTANK', file: '_flytank_check.js', tier: 'core', wall: 3600 },
+  { id: 'FLYPOSE', file: '_flypose_check.js', tier: 'core', wall: 600 },   // FLY-POSE (23 Dec): the flight's capture takes the crew's dressed pose, never a moment of the idle clip; the live pilot unchanged; the off switch's captures differ (teeth)
   { id: 'STAND', file: '_stand_check.js', tier: 'core' },   // A1-STAND G600-G604: the shed merged, the near registry, the exterior glass, the ring's keys
   // B10 G1035-G1039: the roll-out shot on the real three and every archetype - out past the door, the wheels at
   // distance / radius, no allocation a frame, the skip, the stand's first frame at the cut; ~40 s

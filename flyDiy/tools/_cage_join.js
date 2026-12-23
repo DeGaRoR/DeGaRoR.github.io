@@ -2634,11 +2634,22 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
            g.parent.parent && !g.parent.parent.isScene) g = g.parent;
     return g;                        // edSitP: the inner (pitch) mount
   };
+  // FLY-POSE's switch, read once; SNAP_POSE.n: the instances the last capture put on their dressed pose (window.FLYDIY_SNAP_POSE)
+  let FLY_POSE = null;
+  const flyPoseOn = () => { if (FLY_POSE == null) { FLY_POSE = true;
+    try { if (/[?&]flypose=0(&|$)/.test(location.search || '')) FLY_POSE = false; } catch (e) {}
+    try { if (window.sessionStorage && window.sessionStorage.getItem('flydiy.flypose') === '0') FLY_POSE = false; } catch (e) {} }
+    return FLY_POSE; };
+  const SNAP_POSE = { n: 0, on: () => flyPoseOn() };
+  if (typeof window !== 'undefined') window.FLYDIY_SNAP_POSE = SNAP_POSE;
   const snapshotAt = spec => {
     const mount = joinMount();
     if (!mount) return null;
     // R5 (2a): a release's detail layers still waiting for their own tasks are built now - the snapshot is the whole aeroplane
     try { const U = window.CAGE_UI; if (U && typeof U.sliceFlush === 'function') U.sliceFlush(); } catch (e) {}
+    // FLY-POSE (23 Dec 2026): the crew in its dressed pose, not the idle clip's moment (_cage_char.js restPose says why).
+    // OFF: ?flypose=0 or sessionStorage 'flydiy.flypose' = '0'. GATE FLYPOSE
+    try { const C = window.CAGE_CHAR; if (C && typeof C.restPose === 'function' && flyPoseOn()) SNAP_POSE.n = C.restPose(); } catch (e) {}
     // calibration: rest-lattice main axles vs cage mains. The sim's body
     // frame is CG-RELATIVE (makeSkinBinding subtracts defCG; the pose
     // adds cg back), so the lattice axle must be taken RELATIVE TO THE

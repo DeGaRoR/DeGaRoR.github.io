@@ -806,6 +806,23 @@ function animStep(inst, now, spec) {
 }
 const _pq = new THREE.Quaternion(), _pr = new THREE.Quaternion(), _pw = new THREE.Quaternion(),
       _pv1 = new THREE.Vector3(), _pv2 = new THREE.Vector3(), _pv3 = new THREE.Vector3(), _pv4 = new THREE.Vector3();
+// FLY-POSE (PERF-FLYLOAD, 23 Dec 2026): THE CAPTURE TAKES THE DRESSED POSE, NEVER A MOMENT OF THE IDLE CLIP. The ticker
+// poses the editor's crew at the wall clock (the clip's deviation at now + the seat's phase), and the flight's capture
+// (_cage_join.js snapshotAt) took whatever moment it met: two pages capturing the same build at two moments - or one
+// before the clip had loaded and one after - captured two crews (the HP's first Fly: the phone garage's capture and the
+// test field's differed in the pilot's spine, neck, head and arms, and the hand-over missed). restPose() puts every
+// instance the ticker moves back on its dressed locals (baseQ: the pose dress() left, the clip's zero deviation), the
+// same on every page whatever the clock or the clip's load; the ticker's next frame poses it again. Returns how many.
+// What it changes in flight: a BAKED passenger flies its dressed seated pose instead of the clip's moment at the
+// capture; the live pilot is not baked (its flown pose is the loop's IK and clip, every frame) - unchanged
+function restPose() {
+  let n = 0;
+  for (const inst of LIVE) { if (!inst.baseQ) continue; const objs = inst.tree.objs; for (let i = 0; i < objs.length; i++) if (inst.baseQ[i]) objs[i].quaternion.copy(inst.baseQ[i]); n++; }
+  return n;
+}
+// ...and the ticker's pose at the clip's moment t (seconds), for a still or a rig (quickshot --idle t: the before of
+// FLY-POSE's still pair). Returns how many it posed (none before the clip has loaded)
+function idleAt(t) { let n = 0; for (const inst of LIVE) if (animStep(inst, t)) n++; return n; }
 function tick() {
   if (!LIVE.size) { ticking = false; return; }
   requestAnimationFrame(tick);
@@ -843,5 +860,5 @@ function flatMaterial(key, mi) {
 const RACER = 'ch20';
 window.CAGE_CHAR = { CHAIN, RACER, list: () => REG().order.map(k => REG().chars[k]),
   rig, load, ready, instance, dress, dispose, flatMaterial, fistAt, hollowAt, soleAt, pickBody,
-  animLoad, animate, animStep, clearAnims, unanimate, anims: () => ANIMS().order.slice() };
+  animLoad, animate, animStep, clearAnims, unanimate, restPose, idleAt, anims: () => ANIMS().order.slice() };
 })();

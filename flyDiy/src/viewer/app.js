@@ -17314,6 +17314,9 @@
     if (brokenRollRefused()) return;                 // WEAR-PRICE: a broken airframe is grounded until repaired
     if (CAREER_DEV && routesRollRefused()) return;   // G3260 (ROUTES): a plane on a route never rolls out
     if (CAREER_DEV) { careerSignNow(); careerCertWarn(); }   // CERT-GATES: the bench signs; an uncertified job is said
+    // WS-552: a floatplane rolled out in its CG handshake's window flies the settled float station (garage.js settleFloatCg)
+    // (window.GARAGE_SPEC read once: a bare GARAGE_SPEC throws where window is not the global - GATE UISMOKE's node page)
+    { const GS = window.GARAGE_SPEC; if (sync && inGarage && GS && GS.settleFloats) GS.settleFloats(); }
     certKick();                        // G1831: the certificate's thread starts with the roll-out
     // G2715 (CREW-SEATS): the job's seats on the crew layer NOW (a rig's load first), so the snapshot below takes them
     if (FREIGHT_PAGE && inGarage) try { fsRigDue(); fsCrewSync(true); } catch (e) { console.warn('flyDiy (crew seats):', e && e.message); }
@@ -18014,6 +18017,25 @@
   // own lights are not drawn in the scene it stands in. Without the live rule (?lightlayout=0) the group is the compile tasks' one,
   // as before: visible, added for the task and taken out after it
   const LIGHT_LAYOUT = !/[?&]lightlayout=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
+  // MATONCE (PERF-LEAD 23 Dec, WS-575's probe: the scene's matrices walked twice a frame low over the water - the mirror's
+  // capture and the main pass each ran three's scene.updateMatrixWorld(), ~2.5 ms a walk on the 3080's floats circuit; in the
+  // shed the shadow pre-pass walks the room and, with the shadow cache not serving - shadows off, the laptop / phone presets -
+  // the main pass walked it again). ONE WALK A FRAME, at a fixed point: after every writer of the frame (the sim, the pose,
+  // the camera, the visibility contract, the aurora, the hull mask) and BEFORE the mirror's capture; every render of that
+  // scene after it in the frame (the mirror, its halves, the prototype hull capture, the main pass) runs with
+  // matrixWorldAutoUpdate off and the walk's matrices; the flag goes back after the main pass (and at the next frame's walk if
+  // a throw skipped that). A group put into the scene between the walk and the pass (syncLightLayout's stand-ins) is walked
+  // by itself when it is added. ?matonce=0: the renders walk as before.
+  const MATONCE = !/[?&]matonce=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
+  const MAT1 = { on: MATONCE, walks: 0, held: null, heldWas: true, shed: 0 };
+  if (typeof window !== 'undefined') window.FLYDIY_MATONCE = MAT1;
+  function matOnceHold(S, walk) {   // walk the scene now (or not: already walked this frame) and hold its renders off the walk
+    if (!MATONCE || !S || S.matrixWorldAutoUpdate !== true) return false;
+    if (walk) { S.updateMatrixWorld(); MAT1.walks++; }
+    MAT1.held = S; MAT1.heldWas = true; S.matrixWorldAutoUpdate = false;
+    return true;
+  }
+  function matOnceRelease() { const S = MAT1.held; if (!S) return; S.matrixWorldAutoUpdate = MAT1.heldWas; MAT1.held = null; }
   function drawnIn(o, S) {
     for (; o; o = o.parent) { if (o.visible === false) return false; if (o === S) return true; }
     return false;
@@ -18078,7 +18100,7 @@
     if (LSI.m !== model || ++LSI.n >= 120) { LSI.m = model; LSI.n = 0; LSI.sig = craftLightSig(); }
     const sg = LSI.sig, has = sg && sg !== '0,0';
     const g = lightStandIns(has ? sg : craftLightsWant(), S);
-    if (g.children.length && g.parent !== S) S.add(g);
+    if (g.children.length && g.parent !== S) { S.add(g); if (MAT1.held === S) g.updateMatrixWorld(true); }   // (MATONCE: added after the frame's walk)
   }
   // the shed as the roll-out shot draws it, for one synchronous call: the craft in the shed (a world compile may hold it
   // in the world scene - it goes back there), model.grp shown (its nav / landing / taxi lights: three counts only the
@@ -23971,7 +23993,8 @@
     loadStaticAsync: cb => loadStaticOff(cb),
     // the export the bench needs before it measures anything — the same one
     // rolling out uses, so a test and a flight can never read different builds
-    sync: () => syncBuild(),
+    // (WS-552: a floatplane measured in its CG handshake's window is measured on the settled float station)
+    sync: () => { const GS = window.GARAGE_SPEC; if (GS && GS.settleFloats) GS.settleFloats(); return syncBuild(); },
     loadTest: () => startLoadTest(),
     loadTestState: () => loadTestState(),
     endLoadTest: () => endLoadTest(),
@@ -24626,6 +24649,7 @@
     if (timed) PACE.evened();
     if (FR) FR.begin(ts, pc);          // G620: the flight recorder's row for this frame
     const fdt = pc.dt, tLoop0 = perfNow();
+    matOnceRelease();   // (MATONCE: never a hold into the frame's writers, whatever the last frame did)
     let physMs = 0, simDt = 0, ran = 0;
     simwRan = -1;                      // G820: -1 = no worker frame this frame (the page's own, or nothing flies)
     if (certJob) certPace();           // WS-453: the certificate held while the flight is behind real time
@@ -25019,6 +25043,8 @@
       const cN = sim.cgPos(), spN = def && def.params && def.params.gen && def.params.gen.span > 0 ? def.params.gen.span : 12;
       CLOUDS.S.rpNearAuto = Math.hypot(camera.position.x - cN[0], camera.position.y - cN[1], camera.position.z - cN[2]) + 0.5 * Math.max(12, spN) + 10;
     }
+    matOnceRelease();   // (MATONCE: a hold a throw left behind)
+    if (!inGarage) matOnceHold(scene, true);   // MATONCE: the frame's ONE walk of the world, before the mirror's capture and the main pass
     if (window.WATER && WATER.mirrorRender && !inGarage && WF) {
       // THE MIRROR'S PLANE IS THE DRAWN SURFACE (G460.11.4), not the physics' waterH: a procedural lake can sit
       // 0.6 m over the DEM lake the renderer draws, and a plane mirror 0.6 m off stretches the reflection (the
@@ -25054,6 +25080,9 @@
     if (inShed) hviewTick(); else if (!inGarage) hviewFlight();
     if (inShed) hoTreesTick();   // HANGAR-OUTDOORS: the room's tree cards, once the world's sheets are baked   // G3630 (HANGAR-VIEW): a face a frame when a new view is wanted
     const shedSh = inShed && !studioOn && window.SHED_SHADOW ? SHED_SHADOW.pre(renderer, garageScene(), camera, hangar) : false;
+    // MATONCE: pre() walked the room (shed_shadow.js); with its shadow cache serving it holds the render off the walk itself,
+    // otherwise (shadows off: the laptop and phone presets) the main pass below would walk it again
+    if (inShed && !studioOn && window.SHED_SHADOW && inGarage && !introAt && matOnceHold(garageScene(), false)) MAT1.shed++;
     if ((!inGarage || studioOn) && window.SHED_SHADOW && SHED_SHADOW.held()) SHED_SHADOW.release();   // (G3726: no shed in the studio)
     syncLightLayout(inGarage && !introAt ? garageScene() : scene);   // (lever 2: one light layout per scene)
     // MOBILE-LOOP 5 + 6 (the user via A0, 30 Nov: "don't downgrade the garage resolution in any case", then: the desktop too):
@@ -25064,6 +25093,7 @@
     if (aa && aa.setFloor && GARAGE_FULL) aa.setFloor(inGarage && !introAt ? 1 : 0);
     if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
     else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
+    matOnceRelease();   // MATONCE: the scene walks again from the next frame's walk
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the
     // recorder's frame times - and puts nothing on the screen: the Cub's crash read "worst frame 233 ms" while the screen
     // stood still (or showed the page) for 4-9 s (the user, 23 Nov: "the 200 ms quoted before are rubbish, it freezes for

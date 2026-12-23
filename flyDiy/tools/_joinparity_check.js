@@ -29,6 +29,9 @@
 //      validated file and flies it raw fails here.
 //   6. A BATTERY PLACED BY HAND (WS-252, spec.systems.battPlace) RIDES THE CHAIN: on the Super Petrel (unplaced node =
 //      page) the placed build is node = page outright, to TOL; the metal Cessna's placed line is a report (see check 6).
+//   7. THE PAGE'S CG HANDSHAKE WHATEVER THE WORKER'S TIMING (WS-552): the energy layer's own handshake, replayed on the
+//      twin floatplane with a stand-in worker answering at once (FAST) and an older aeroplane's answer arriving after the
+//      load (SLOW), stands the floats where node's handshake does, to FLOAT_TOL (tools/_floatcg_race_probe.js).
 //
 //   node tools/_joinparity_check.js [--selftest] [--show]
 // NEGATIVE-VERIFIED: --selftest feeds check 1 the file as written (must FAIL), plants a raw loader in the census (must
@@ -406,6 +409,47 @@ if (PAGE && PAGE.builds.metal) {
   catch (e) { line = 'ERR ' + e.message; }
   console.log('     (REPORT, not judged - the unplaced build\'s own gap is check 1\'s) metal Cessna, battery placed by hand ' +
     JSON.stringify(BPX) + ': ' + line);
+}
+
+// ---- 7. the page's CG handshake whatever the worker's timing (WS-552) -----------------------------------------------------
+// REDS (reds-jp6-bis-1): the page's float station for the twin floatplane came out at 1.219 or 1.292 m (once 1.208) from
+// the SAME build, node always 1.219 - the energy layer's balance handshake acted on whichever worker answer arrived, an
+// answer about a spec the page had already left included. The page's own code (_cage_energy.js balanceRequest /
+// balanceAnswer / balanceApply) is replayed here with a stand-in worker (tools/_floatcg_race_probe.js, on node's load
+// with its own handshake left out: FLYDIY_LOAD_HANDSHAKE=page): FAST, the load's answer comes back at once; SLOW, an
+// older aeroplane's job is still out when the load commits and its answer comes back after the load. Both stand the
+// floats where node's handshake (3c) does, to the declared FLOAT_TOL.
+console.log('== 7. the page\'s CG handshake whatever the worker\'s timing (WS-552) ==');
+{
+  const ENVK = ['FLYDIY_JOIN_PROBE', 'FLYDIY_LOAD_HANDSHAKE', 'FLYDIY_PROBE_CASE'], env0 = ENVK.map(k => process.env[k]);
+  const pageRun = c => {
+    process.env.FLYDIY_JOIN_PROBE = path.join(T, '_floatcg_race_probe.js'); process.env.FLYDIY_LOAD_HANDSHAKE = 'page'; process.env.FLYDIY_PROBE_CASE = c;
+    try { return LB.loadValidated('twinFloats').probe || { error: 'no probe answer' }; }
+    catch (e) { return { error: e.message }; }
+    finally { ENVK.forEach((k, i) => { if (env0[i] == null) delete process.env[k]; else process.env[k] = env0[i]; }); }
+  };
+  const nf = ((NODE.twinFloats || LB.loadValidated('twinFloats')).spec.gear || {}).floats;
+  const f5 = s => s ? s[0].toFixed(5) + ' / ' + s[1].toFixed(5) : 'none';
+  const R = { fast: pageRun('fast'), slow: pageRun('slow') };
+  for (const c of ['fast', 'slow']) {
+    const r = R[c], s = r.station;
+    ok(!r.error && !!s && !!nf && Math.abs(s[0] - nf.x) <= FLOAT_TOL && Math.abs(s[1] - nf.y) <= FLOAT_TOL,
+      'twin floatplane, the worker ' + (c === 'fast' ? 'FAST (the load\'s answer at once)' : 'SLOW (an older aeroplane\'s answer after the load)') +
+      ': the page\'s float station x/y ' + f5(s) + ' vs node ' + (nf ? f5([nf.x, nf.y]) : 'none') + ' (within ' + (FLOAT_TOL * 1000) + ' mm; ' +
+      r.answers + ' answers, ' + r.builds + ' builds, stood on ' + JSON.stringify(r.stood) + ')' + (r.error ? ' ERR ' + r.error : ''));
+  }
+  // (...and builds nothing on it: the older answer is about another aeroplane - master stood the twin on its CG and
+  // built once more, 4 answers / 2 builds, landing on the same station only because the next answer corrected it)
+  // (...and A SAVE OR A FLY IN THE WINDOW, on the real page: tools/join_parity_page.js saves at once after the load - garage.js
+  // saveAs's settleFloatCg, then the join's export - and that station is node's. Before WS-552 a save there wrote the
+  // load's first station, x 1.292, which the next load then held, G3700. A capture from before the row has no `early`:
+  // re-capture, as every row of check 1 asks)
+  { const P = PAGE && PAGE.builds.twinFloats, e = P && P.early, s = e && e.floats;
+    ok(!!s && !!nf && Math.abs(s[0] - nf.x) <= FLOAT_TOL && Math.abs(s[1] - nf.y) <= FLOAT_TOL,
+      'twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y ' +
+      f5(s) + ' vs node ' + (nf ? f5([nf.x, nf.y]) : 'none') + ' (within ' + (FLOAT_TOL * 1000) + ' mm; ' +
+      (e ? 'the handshake settled with ' + e.settled + ' build(s)' + (e.why ? ', ' + e.why : '') : 'no early capture: re-capture with node tools/join_parity_page.js') + ')'); }
+  ok(R.slow.answers >= 2 && R.slow.builds === 1, 'twin floatplane, SLOW: the older aeroplane\'s answer was handed in (' + R.slow.answers + ' answers) and built nothing (' + R.slow.builds + ' build, the load\'s own CG rebuild only) - the row tests the race');
 }
 
 if (SHOW && PAGE) for (const k of KEYS) {

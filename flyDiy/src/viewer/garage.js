@@ -1017,6 +1017,44 @@ function garageInit(api) {
   // itself: the spec as MERGED is the one thing worth computing on.
   const onCommitFns = [];
   function onCommit(fn) { if (typeof fn === 'function') onCommitFns.push(fn); }
+  // WS-552 (A0, 23 Dec): A SAVE OR A FLY IN THE HANDSHAKE'S WINDOW TAKES THE SETTLED STATION. A loaded floatplane stands its
+  // step on the load's second-round CG (loadSpec below), and the energy layer's CG handshake moves it once the worker's
+  // answer lands (_cage_energy.js balanceApply, G396: the twin floatplane's step 7 cm forward, x 1.292 -> 1.220, node's
+  // 3c station). A Save or a roll-out before that answer wrote or flew the first station - and a saved station is HELD
+  // on the next load (G3700), so it stayed wrong until an edit. The handshake's loop runs here at
+  // once: the CG of the spec as the join now reads it (buildGen's nodes, mass-weighted - app.js's and node's own sum)
+  // against the CG the step was stood on (CAGE_FLOAT.cgM); moved past the handshake's 2 cm, the editor builds again on
+  // it - the same rule and the same station, without the wait. A floatplane only, never a held station (a load pays
+  // nothing: only the doors that write or measure the station call it). NOT GATED ON THE HANDSHAKE BEING BUSY: the join
+  // commits ~900 ms after a build, so straight after a load no balance job is out yet and the handshake reads quiet
+  // while the step still stands on the first CG (ci-results-floatcg-race-3: a Save at once settled 0 builds, x 1.292 on
+  // the fix as on master). The loop is its own measure - a settled station costs one buildGen and builds nothing.
+  // settleFloatCg.why: the last call's reason (GATE JOINPARITY's early capture records it)
+  function settleFloatCg() {
+    const E = ed(), UI = window.CAGE_UI, P = UI && UI.P, F = window.CAGE_FLOAT;
+    settleFloatCg.why = 'not a floatplane';
+    if (!E || typeof E.build !== 'function' || !P || !(+P.gearFloats > 0)) return 0;
+    if (typeof buildGen !== 'function') { settleFloatCg.why = 'no buildGen'; return 0; }
+    if (typeof window.CAGE_FLOAT_HELD === 'function' && window.CAGE_FLOAT_HELD()) { settleFloatCg.why = 'held (G3700)'; return 0; }
+    let builds = 0;
+    settleFloatCg.why = 'settled';
+    for (let it = 0; it < 8; it++) {
+      const J = join(); if (!J) { settleFloatCg.why = 'no join'; break; }
+      let cx = 0, cy = 0, mm = 0;
+      try { const d = buildGen(JSON.parse(JSON.stringify(merge(spec, J.export()))));   // (a copy: the merge is shallow, buildGen clamps)
+            for (const n of d.nodes) { cx += n.p[0] * n.m; cy += n.p[1] * n.m; mm += n.m; } } catch (e) { settleFloatCg.why = 'buildGen: ' + e.message; break; }
+      // (the CG the step was stood on, as balanceApply reads it: the float layer's record, else the one published)
+      const was = (F && F.cgM) || window.FLYDIY_CG_MODEL;
+      if (!(mm > 0) || !was) { settleFloatCg.why = 'no CG to compare'; break; }
+      if (!(Math.hypot(was[0] - cx / mm, was[1] - cy / mm) > 0.02)) break;
+      window.FLYDIY_CG_MODEL = [cx / mm, cy / mm];
+      try { UI.buildWhy = 'cg'; E.build(); builds++; } catch (e) { settleFloatCg.why = 'build: ' + e.message; break; }
+      // (a build that did not stand the step on this CG - a deferred float layer - is not looped on)
+      const now = F && F.cgM;
+      if (now && Math.hypot(now[0] - cx / mm, now[1] - cy / mm) > 1e-6) { settleFloatCg.why = 'the build kept its CG'; break; }
+    }
+    return builds;
+  }
   function commit() {
     if (committing) return false;
     const J = join();
@@ -1052,8 +1090,11 @@ function garageInit(api) {
   // still waiting out its 400 ms was lost - the reload came back on the build before the last edit. The page going
   // hidden (visibilitychange) or away (pagehide, the last event a discarded tab gets) commits what is waiting, now.
   function flushTouch() {
-    if (!touchT) return;
-    if (typeof clearTimeout === 'function') clearTimeout(touchT);
+    // (WS-552: ...and a floatplane hidden in its CG handshake's window - the load's autosave holds the first station, and a
+    // discarded tab restores it HELD: settled here, and committed when that moved the step)
+    let settled = 0; try { settled = settleFloatCg(); } catch (e) {}
+    if (!touchT && !settled) return;
+    if (touchT && typeof clearTimeout === 'function') clearTimeout(touchT);
     touchT = null;
     try { commit(); } catch (e) {}
   }
@@ -1458,6 +1499,7 @@ function garageInit(api) {
     // career's own slot (api.slotKey: tagged ' @<career id>'), the plaque keeping the name typed
     const typed = name;
     if (api.slotKey) name = api.slotKey(name);
+    settleFloatCg();                // WS-552: a floatplane saved in the CG handshake's window takes the settled station
     commit();                       // save what is ON THE STAND, not what flew
     if (!log.built) log.built = new Date().toISOString().slice(0, 10);
     // NAMING IT IS NAMING IT (G65). The shelf's name and the aeroplane's own
@@ -1508,6 +1550,7 @@ function garageInit(api) {
   // export is really buried (under load), and it's not real clear what it
   // exports.") It is a ribbon verb now; the popup keeps the NOUNS.
   function exportFile() {
+    settleFloatCg();                // WS-552: an export in the CG handshake's window takes the settled station
     commit();
     stampKind(spec);
     const name = slotName || 'flydiy-build';
@@ -1821,6 +1864,9 @@ function garageInit(api) {
       // WS-550: is there work on the stand a load would lose? (changed since its last load / save, or a slotless build that
       // no list, candidate or stock design opens again)
       unsaved: () => (cleanAt == null || cleanKey() !== cleanAt) || (!slotName && !reopen),
+      // WS-552: the floats' CG handshake settled at once (the roll-out calls it; Save does): the builds it took
+      settleFloats: () => { try { return settleFloatCg(); } catch (e) { settleFloatCg.why = 'threw: ' + e.message; return 0; } },
+      settleWhy: () => settleFloatCg.why || null,
       // THE DEFAULT AEROPLANE, for whoever compares a build against it (A9:
       // the bench's fingerprint counts only the cage rows a builder moved).
       // The same merge STOCK bakes a page preset over: the template's own
@@ -1865,7 +1911,7 @@ function garageInit(api) {
       ledger: () => (api.ledger ? api.ledger() : null),
       // a PERSIST door like the other two: the fleet rack and the gates read
       // it, and a stale answer here is the same lie in a smaller room
-      json: () => { commit();
+      json: () => { settleFloatCg(); commit();   // (WS-552: the settled float station)
                     return envelope(slotName || 'build', spec, plaque, log, true); },
       list: slotNames,
       // G2316 (GARAGE-RESIDENTS' swap): a saved build onto the stand - the fleet rack's own door (loadSlot)

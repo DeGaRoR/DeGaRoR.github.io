@@ -59,6 +59,22 @@ const PAVEMENT = (() => {
   const STATIC_ON = MICRO_SHADER_ON && typeof location !== 'undefined' && /[?&]pavstatic=1(?:&|$)/.test(location.search || '') && !/[?&]pave=old(?:&|$)/.test(location.search || '');
   const STATIC_U = { value: null }; let staticCache = null, staticReference = false;
   if (FIELD_ON && NOISE_ON) throw Error('Use one runway cache experiment at a time');
+  // PAV-PASS (WS-579, 23 Dec; the 1060 at Plateau, w15 15 ms; ON BY DEFAULT, USER 23 Dec: "yes reshuffle the grass tracks"; ?pavpass=0 the A/B; the 1060
+  // retro MSAA4: the strip 19.0 -> 15.7 ms): a soft strip's 16 passes' hashes (8 a pass) made ONCE per strip on
+  // the CPU (pack) and read from its row in the table, where the shader made them per pixel (up to ~128 sin() a pixel in the passes' loop).
+  // The CPU's sin is not the GPU's (nor one GPU's another's), so the passes' layout reshuffles once - the same rules, the tracks elsewhere -
+  // and is then the same on every card; with it the passes are known on the CPU (the mesh trim). ?pavpass=0: the program text as it was,
+  // byte for byte. The table only (?pave=old keeps its per-pixel hashes)
+  // PAV-ZERO (WS-579, 23 Dec): ?pavzero=1 - a pixel whose final alpha is exactly 0 leaves (discard) where its alpha is set, before the
+  // lights (the sun's shadow taps, the environment) and the blend into every MSAA sample. Exact: the material blends normally, not
+  // premultiplied, so a 0 alpha changed neither the colour nor the alpha under it. At w15 72 % of the strip's pixels end at 0 (Perf Lead, 23 Dec), and
+  // MSAA doubled the strip's cost there (9.6 ms AA off, 19.3 ms MSAA4). Not under a debug view (it draws alpha 1). Off (the default): the text as it was
+  const ZERO_ON = typeof location !== 'undefined' && /[?&]pavzero=1(?:&|$)/.test(location.search || '');
+  // PAV-CEIL (WS-579, 23 Dec; a measurement, never a look): ?pavceil=1 - every grass pixel leaves where the early exit leaves. What is left of a
+  // grass strip's cost is its rasterising and the work before the exit: the most an exact mesh trim could ever save. Set at load (its own
+  // program key): the pavtest modes recompile live, and that stalled the 1060's page out of the world (Perf Lead's z7, 23 Dec)
+  const CEIL_ON = typeof location !== 'undefined' && /[?&]pavceil=1(?:&|$)/.test(location.search || '');
+  const PASS_ON = !(typeof location !== 'undefined' && (/[?&]pavpass=0(?:&|$)/.test(location.search || '') || /[?&]pave=old(?:&|$)/.test(location.search || '')));
   // PAVE-MIN (A0 for the user, 15 Dec: "min looks almost as good as full"): the graphics row 'road and runway detail'. A rung CUTS whole
   // functions of the loose surfaces' relief out of the shader text - each body becomes its own "nothing here" return - so the one pavement
   // program links faster (offline D3DCompile on the 3080's text: full ~48 s, low 25.8, min 16.6). An #ifdef or a uniform would leave them
@@ -2350,6 +2366,16 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   { float pvS = uSpec.x * smoothstep(0.85, 0.45, roughnessFactor); reflectedLight.directSpecular *= pvS; reflectedLight.indirectSpecular *= pvS; }`;
   GLSL.debug = `
   if (uPavDbg > 0.5) gl_FragColor = vec4(gPavDbg, 1.0);`;
+  if (CEIL_ON) {
+    const k = '    if (out0) { diffuseColor = vec4(0.0);';
+    if (GLSL.map.split(k).length !== 2) throw new Error('PAV-CEIL: the exit line moved');
+    GLSL.map = GLSL.map.replace(k, '    if (out0 || grassy) { diffuseColor = vec4(0.0);');   // PAV-CEIL: every grass pixel leaves here
+  }
+  if (ZERO_ON) {
+    const k = '    diffuseColor.rgb = col; diffuseColor.a = gPavA;\n';
+    if (GLSL.map.split(k).length !== 2) throw new Error('PAV-ZERO: the alpha line moved');
+    GLSL.map = GLSL.map.replace(k, k + '    if (gPavA <= 0.0 && uPavDbg < 0.5) discard;   // PAV-ZERO: nothing to blend - no lights, no samples\n');
+  }
   if (!MICRO_SHADER_ON) {
     const block = 'if (uMicro2.w > 0.5 && !grassy)';
     if (GLSL.map.split(block).length !== 2) throw new Error('Pavement micro diagnostic: source boundary changed');
@@ -2381,7 +2407,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   if (WAY_ON) PV_VEC.push('uMicroWay');
   if (STATIC_ON) PV_VEC.push('uMicroStatic');
   const PV = { K: PV_VEC.length, N: PV_VEC.length + 1, G: PV_VEC.length + 2 };
-  PV.T = PV.G + 8; PV.KA = PV.T + 8; PV.KB = PV.KA + NKEEP; PV.S = PV.KB + NKEEP; PV.SK = PV.S + NSEG; PV.MR = PV.SK + NSEG; PV.MK = PV.MR + NMARK; PV.E = PV.MK + NMARK; PV.W = PV.E + 1;   // (PV.E .x: the part's shoulder width, POINTS36)
+  PV.T = PV.G + 8; PV.KA = PV.T + 8; PV.KB = PV.KA + NKEEP; PV.S = PV.KB + NKEEP; PV.SK = PV.S + NSEG; PV.MR = PV.SK + NSEG; PV.MK = PV.MR + NMARK; PV.E = PV.MK + NMARK; PV.W = PV.E + 1; PV.P = PV.W; if (PASS_ON) PV.W += 32;   // (PV.E .x: the part's shoulder width, POINTS36)   // (+ PAV-PASS: 16 passes x 2 texels, after the shoulder row)
   // ?pave=old: every pavement its own material and mesh, as shipped before G925 (the A/B); default: the table
   const MODE = { table: true, ab: false };
   try { const q = typeof location !== 'undefined' && /[?&]pave=([^&]*)/.exec(location.search); if (q) { MODE.ab = true; MODE.table = !/^old$/i.test(decodeURIComponent(q[1])); } } catch (e) {}
@@ -2501,6 +2527,14 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (P36.on && !P36.vs) { T.map = rep(T.map, 'dE = vPav.z, shW = vPav.w;', 'dE = vPav.z, shW;   // POINTS36: the width is the row\'s'); T.map = rep(T.map, 'halfW = pvK.z, halfL = pvK.w;', `halfW = pvK.z, halfL = pvK.w; shW = PVT(${PV.E}).x;`); }
     if (cachedNoise) T.map = T.map.replace('if (uMicro2.w > 0.5 && !grassy) {', 'if (uMicro2.w > 0.5 && !grassy) {\n        gMicroHeader = int(uMicroCache.x + 0.5);');
     if (cachedFields) T.map = PAVEMENT_FIELD_CACHE.map(T.map);
+    if (PASS_ON) {   // PAV-PASS: the pass's eight hashes from the row (pack, passHashes) - the same values in the same places, made once
+      T.map = rep(T.map, '          vec4 h = vec4(pvHash(vec2(fk, sd + 1.0)), pvHash(vec2(fk + 0.37, sd + 2.0)), pvHash(vec2(fk + 0.61, sd + 3.0)), 0.0);\n'
+        + '          vec4 h2 = vec4(0.0, 0.0, pvHash(vec2(fk + 0.71, sd + 7.0)), 0.0);\n'
+        + '          if (!PV_LEAN) h2.w = pvHash(vec2(fk + 0.47, sd + 8.0));\n'
+        + '          if (!PV_LEAN || h.z < 0.3) { h.w = pvHash(vec2(fk + 0.13, sd + 4.0)); h2.x = pvHash(vec2(fk + 0.83, sd + 5.0)); h2.y = pvHash(vec2(fk + 0.29, sd + 6.0)); }   // (LEAN: a turning pass\'s alone)\n',
+        `          vec4 h = PVT(${PV.P} + 2 * int(fk)), h2 = PVT(${PV.P} + 2 * int(fk) + 1);   // PAV-PASS: the row's\n`);
+      T.map = rep(T.map, '          if (PV_LEAN) h2.w = pvHash(vec2(fk + 0.47, sd + 8.0));\n', '');
+    }
     for (const k of ['rough', 'normal', 'lights', 'debug']) T[k] = GLSL[k];
     T.miss = miss;
     if (miss.length) console.error('pavement: the table shader lost ' + miss.length + ' anchor(s) - ' + miss.join(' | '));
@@ -2774,6 +2808,16 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // uniform objects an old material held, so applyOne / setKeep / the library's re-point write them unchanged and
   // pack() copies them into the row
   const TAB = { data: null, tex: null, cap: 0, used: 0, free: [], mat: null, parts: new Set(), uploads: 0 };
+  // PAV-PASS: the passes' loop's hashes for a strip's seed, in its order: per pass h = (fk, fk .37, fk .61, fk .13) on sd + 1..4 and
+  // h2 = (fk .83, fk .29, fk .71, fk .47) on sd + 5..8 - the shader's pvHash formula on the CPU (sd = the shader's seed x 37, an integer)
+  const passH = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  function passHashes(seed) {
+    const sd = Math.floor((seed || 0) * 37 + 0.5), out = new Float32Array(128);
+    for (let fk = 0; fk < 16; fk++) { const k = fk * 8;
+      out[k] = passH(fk, sd + 1); out[k + 1] = passH(fk + 0.37, sd + 2); out[k + 2] = passH(fk + 0.61, sd + 3); out[k + 3] = passH(fk + 0.13, sd + 4);
+      out[k + 4] = passH(fk + 0.83, sd + 5); out[k + 5] = passH(fk + 0.29, sd + 6); out[k + 6] = passH(fk + 0.71, sd + 7); out[k + 7] = passH(fk + 0.47, sd + 8); }
+    return out;
+  }
   function tabGrow(THREE, cap) {
     const data = new Float32Array(PV.W * cap * 4);
     if (TAB.data) data.set(TAB.data);
@@ -2805,6 +2849,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     const n = o + PV.N * 4; d[n] = U.uMarkN.value; d[n + 1] = U.uSegN.value; d[n + 2] = U.uKeepN.value;
     { let hw = 0; for (let i = 0; i < U.uSegN.value; i++) hw = Math.max(hw, Math.fround(U.uSegK.value[i].x) * 0.5); d[n + 3] = hw; }   // the widest segment's half-width (the segments' early out)
     for (let i = 0; i < 8; i++) { put(PV.G + i, U.uGrade.value[i]); put(PV.T + i, U.uTint.value[i]); }
+    if (PASS_ON) d.set(passHashes(P.pk[1]), o + PV.P * 4);   // PAV-PASS: the 16 passes' hashes
     for (let i = 0; i < NKEEP; i++) { put(PV.KA + i, U.uKeepA.value[i]); put(PV.KB + i, U.uKeepB.value[i]); }
     for (let i = 0; i < NSEG; i++) { put(PV.S + i, U.uSeg.value[i]); put(PV.SK + i, U.uSegK.value[i]); }
     for (let i = 0; i < NMARK; i++) { put(PV.MR + i, U.uMarkR.value[i]); put(PV.MK + i, U.uMarkK.value[i]); }
@@ -2821,7 +2866,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uPavHexC: HEXC, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);
@@ -3102,7 +3147,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       return tableMat(THREE);
     }
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hook(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     if (PT.mode === 't1') { m.userData.pavNM = [m.uniforms.uMarkN.value, m.uniforms.uSegN.value]; m.uniforms.uMarkN.value = 0; m.uniforms.uSegN.value = 0; }
@@ -3573,7 +3618,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    UNDER, underStrip, underMerged, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT,
+    UNDER, underStrip, underMerged, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
