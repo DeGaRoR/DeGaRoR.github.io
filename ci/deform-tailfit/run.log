@@ -11,3 +11,7 @@ done builds/candidates/ls4_2026-11.json nb 492 cert 84526 ms destroy 4170 ms ver
 # (dir: /workspace/wt/card/flyDiy, start 2026-12-23T01:19:19Z)
 done builds/candidates/sailPlane.json nb 380 cert 27262 ms destroy 4445 ms verdict BROKE AT 6.01 g unconv null tailJ 87
 # exit 0 (end 2026-12-23T01:19:51Z)
+### node --max-old-space-size=3000 /tmp/claude-0/s/107926742082/scratchpad/probe/probe.js $PWD builds/archaeopteryx_2026-11-10.json /tmp/claude-0/s/107926742082/scratchpad/out/mast_A.json 535,536,581,582
+# (dir: /workspace/wt/mast/flyDiy, start 2026-12-23T01:19:53Z)
+done builds/archaeopteryx_2026-11-10.json nb 713 cert 48369 ms destroy 12312 ms verdict BROKE AT 6.21 g unconv null tailJ 92
+# exit 0 (end 2026-12-23T01:20:54Z)
