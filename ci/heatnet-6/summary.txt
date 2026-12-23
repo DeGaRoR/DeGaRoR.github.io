@@ -1,4 +1,4 @@
 RUNNING heatnet-6: 0 gates printed
-last progress: [run_gates] 24/508 jobs done · running DESTTO/1 560 s, DESTTO/2 535 s
+last progress: [run_gates] 31/508 jobs done · running ULTRALIGHT 700 s, PILOT/0 173 s
 
 GATE lines so far:
