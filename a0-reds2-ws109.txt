@@ -1,0 +1,9 @@
+# JOB a0-reds2-ws109: BISECT the reds release's one card-only red - GATE WS109 "4 jodel:w4:student completed (no capsize)": card 1c9c5bc43 capsized (456 s), master 30bc6dbc9 completed (331 s). Only these merges touch src/core: 18d5a4780b22452d54b265a985db8ecf31160f29 (reds-h: 43_pilot +13), 9cf43f26d645332a6ae750bc7922abcc76abec67 (pilotreds-1: 25_airfield, 38c_route, 39b_servos, 43_pilot), 31b133b4e68436d4b8a99a2e496a9929bb3d7518 (pilotreds-2: 43_pilot +8). Out: claude/ci-results-a0-reds2-ws109.
+# For EACH sha below, in order, in flyDiy/ of a detached worktree at it (HEAD check), build in place (node tools/build.js, NOT committed), then:
+#   node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WS109
+# and log the jodel:w4 lines (expert + student: outcome, seconds) per sha.
+#   1. 18d5a4780b22452d54b265a985db8ecf31160f29
+#   2. 9cf43f26d645332a6ae750bc7922abcc76abec67
+#   3. 31b133b4e68436d4b8a99a2e496a9929bb3d7518
+#   4. 1c9c5bc4399f985fefa7377e210c09844158b615 (the card itself, BUILT committed: no build) - a REPEAT, to tell a flake from a real change
+# Table: sha | jodel:w4:student outcome + s | jodel:w4:expert outcome + s | GATE WS109. Stop early and push if step 1 already capsizes twice (run it twice then).
