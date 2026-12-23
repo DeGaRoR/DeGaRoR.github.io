@@ -164,9 +164,17 @@ ${patch ? `#define V2_PATCH
   vec3 v2C(int i){
     vec4 M = uSMatM[i]; float sh = M.y * 2.0;
     float m1 = clamp((gV2n1 - (0.52 - M.z)) * sh + 0.5, 0.0, 1.0), m2 = clamp((gV2n2 - (0.52 - M.w)) * sh + 0.5, 0.0, 1.0);
+    // (PLATEAU-30 PROBE STRIPS, 23 Dec - dormant, a strip each: GS_V2NOTRI one set per code (no triple), GS_V2NOVARY no hue turn,
+    //  GS_V2NONOISE no mask noise, GS_V2ONECODE the dominant slot's colour only - what stage 1's patch costs, part by part)
+#ifdef GS_V2NOTRI
+    vec3 c = mix(uV2NA[i].rgb, uV2FA[i].rgb, gV2fb);
+#else
     vec3 c = mix(v2Tri(uV2NA[i], uV2NB[i], uV2NC[i], m1, m2), v2Tri(uV2FA[i], uV2FB[i], uV2FC[i], m1, m2), gV2fb);
+#endif
+#ifndef GS_V2NOVARY
     vec4 V = uSVary[i];
     if (V.y > 0.0 || V.x > 0.0) c = gfHueTurn(c, gV2sh.x * V.x) * (1.0 + gV2sh.y * V.y);
+#endif
     return c;
   }` : `
   vec3 v2C(int i){ return mix(uV2Col[i].rgb, uV2Far[i].rgb, gV2fb); }`}
@@ -285,14 +293,27 @@ ${pools ? `#define V2_POOLS
       if (gV2k3 >= 0 && gV2w3 > dw) { dk = gV2k3; dw = gV2w3; }
       int dc = dk >= 0 ? v2DomOf(dk, sC, sO, sD, bank) : 0;
       float per = max(uSMatM[dc].x, 0.5) * 6.0;   // (the splat's period: 2x of the recipe's, sMat)
+#ifndef GS_V2NONOISE
       gV2n1 = v2MixN(xz, per); gV2n2 = v2MixN(xz + vec2(101.0, -77.0), per * 1.61);
-      gV2sh = gfShade(xz, uSVary[dc].z); }
+#endif
+#ifndef GS_V2NOVARY
+      gV2sh = gfShade(xz, uSVary[dc].z);
+#endif
+    }
 #endif
     vec3 col = vec3(0.0); float wt = 0.0, wd = -1.0; int dom = -1;
+#ifdef GS_V2ONECODE
+    if (gV2k0 >= 0) { wt += gV2w0; if (gV2w0 > wd) { wd = gV2w0; dom = gV2k0; } }
+    if (gV2k1 >= 0) { wt += gV2w1; if (gV2w1 > wd) { wd = gV2w1; dom = gV2k1; } }
+    if (gV2k2 >= 0) { wt += gV2w2; if (gV2w2 > wd) { wd = gV2w2; dom = gV2k2; } }
+    if (gV2k3 >= 0) { wt += gV2w3; if (gV2w3 > wd) { wd = gV2w3; dom = gV2k3; } }
+    if (dom >= 0) col = v2ColOf(dom, sC, sO, sD, bank) * wt;
+#else
     if (gV2k0 >= 0) { col += v2ColOf(gV2k0, sC, sO, sD, bank) * gV2w0; wt += gV2w0; if (gV2w0 > wd) { wd = gV2w0; dom = gV2k0; } }
     if (gV2k1 >= 0) { col += v2ColOf(gV2k1, sC, sO, sD, bank) * gV2w1; wt += gV2w1; if (gV2w1 > wd) { wd = gV2w1; dom = gV2k1; } }
     if (gV2k2 >= 0) { col += v2ColOf(gV2k2, sC, sO, sD, bank) * gV2w2; wt += gV2w2; if (gV2w2 > wd) { wd = gV2w2; dom = gV2k2; } }
     if (gV2k3 >= 0) { col += v2ColOf(gV2k3, sC, sO, sD, bank) * gV2w3; wt += gV2w3; if (gV2w3 > wd) { wd = gV2w3; dom = gV2k3; } }
+#endif
     if (wt < 1e-4) return macro;
     col /= wt; wd /= wt;
     float rel = 1.0;
