@@ -22,5 +22,6 @@ ENGCONFIG FAIL
       FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
 SIMWORKER PASS
 GPSFACE PASS
+INSTANT PASS
 
-TOTALS: 11 PASS, 3 FAIL, 0 NO VERDICT, 0 SKIPPED-BROWSER, 0 CUT
+TOTALS: 12 PASS, 3 FAIL, 0 NO VERDICT, 0 SKIPPED-BROWSER, 0 CUT
