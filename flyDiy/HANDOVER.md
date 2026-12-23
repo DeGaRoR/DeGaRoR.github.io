@@ -323318,3 +323318,11 @@ The user, via A0: "get Retro and Laptop well under 3 GB of graphics memory". The
 - Known from the first round: the motorglider of GATE TOW carries less fuel, so its altiport circuit moves by some metres; its row is red on both sides.
 - New: GATE GENFUEL (core, 2 shards). On master 182c it fails on seven generated designs; with the fix it passes.
 - The first round (27 gates, the fix e4c594cb2 against its own base 5714c1ee1): DESIGNCHECK, JOINPARITY, SLOPE, TOW and UNIFY fail on both sides, the same rows word for word but for the TOW figures above. The ski and snow gates on 95 and the gates on this build are in the ready note.
+
+## R60 ROUNDED: Pacific's paved lane smoothed at its 41 deg bend (22 Dec 2026, * World, WS-286)
+
+- THE ASK: the user, 22 Dec, "yes, round r60 at Pacific". The ground under r60 followed the lane's sharp corner, a kink across the bend (28.6 %, a 105 mm step); r59 was rounded the same way in b19636a0f (smooth 30).
+- THE CHANGE: one map row, `"smooth": 9` on r60 in tools/fixtures/island_jolene.json and the save fixture scenery_ship_afb39.json (with its fieldPatchesWhy line). The kink is now 15.8 % / 71 mm. No point of the lane moves.
+- THE COOK (on cut 4, which carries afb0220-1's own cook): smooth 9 moves the ground under the bend, so the island's cooks went stale (GATE PREMCOOK, 12 rows on the branch only: 1 place cell of each variant, 4 raster cells). Re-cooked on cut 4 + r60 off the box by WORKER-4 (r60-cook-3) (map_bake, premises_cook --island jolene, town_kit --table, city_cook --island jolene; parked_cook --check: the trio frozen, unchanged): 13 media files, premises_packs.json, city_packs.json, map_pack.js (the new projection's name).
+- GATES (cloud, r60-2 on master; r60-cook / r60-cook-2 cooked on master; r60-cook-3 cooked on cut 4 65ce3a232): every row red on the branch is word for word red on master 8dec759d6 or cut 4 (SCENERYED 20b, MICRO, CONTACT, TERRAINMATCH, PREMRASTER w6, PREMCOOK's analytic row, TAXICLEAR, OBSTACLE); after the cook PREMCOOK's fresh-cook section is all ok (973 raster cells, 0 differ); MAPBAKE, PARKED, TOWNKIT, CITYCOOK, PREMISES, NAMES, PATCHBOUNDS, AFB0220, WORLDRENDER, COMMITHYGIENE PASS.
+- PICTURES: before (master) and after at the bend, from the road, wide and above, on the box in A0's night turn (D:/Dev/_tmp/world/ws369/run7).
