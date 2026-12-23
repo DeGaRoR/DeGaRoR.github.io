@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, idle
-- updated: 2026-12-23T17:11:23Z (UTC)
+- updated: 2026-12-23T17:11:47Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none here; helpers: heatnet-10 on WORKER-7f (line 51), heatnet-h1f-1 on WORKER-7c
-- last progress: 17:11Z a0-reds3-2 DONE (no NEW row vs master 153f9bd52); planes-ws551-g4 DONE (7b)
+- running job: none here; helpers: heatnet-10 on WORKER-7f, heatnet-h1f-1 on WORKER-7c
+- last progress: 17:11Z pilot-bs-a narrowed: capsize after b0569fd78, at or before b180fa2d6
 - queue: planes-foldup-a1 + m1 (* Planes; a1 = claude/planes-foldup-1 15ed4f2a2, m1 = master 30bc6dbc9; ROUNDTRIP,FRAMECOST,DMGUPLOAD,COMMITHYGIENE --jobs=1 each side; one out claude/ci-results-planes-foldup-a1) - WAITING: claude/planes-foldup-1 / 15ed4f2a2 not on origin (last checked 14:13Z)
 planes-ws561-2 (* Planes, scratch probe: 5 points 74c3a1fa3~1, 74c3a1fa3, 628b13aad, 048b94e8e, a813c6357; probe from 8bcb9150c; out claude/ci-results-planes-ws561-2) - WAITING: the probe source claude/scratch-ws561 / 8bcb9150c is not on origin (last checked 14:13Z); points resolved: 74c3a1fa3~1 = 01236b0a3
 
@@ -69,7 +69,7 @@ planes-ws561-2 (* Planes, scratch probe: 5 points 74c3a1fa3~1, 74c3a1fa3, 628b13
 - pilot-ls4arch (* Pilot, p 5caedefad / m 6f0628a0e; HERE 13:36Z-13:40Z): DONE GATE ARCHETYPES PASS both; LS4 off the strip on both (p water-dump 170 kg, touched 181 m in, 26 m off; m touched 691 m in, 424 m past the end); out claude/ci-results-pilot-ls4arch
 - pilot-ls4home (* Pilot; first ref 5caedefad NOT RUN: no glider_probe.js; re-sent 1878a8c73, HERE 13:45Z-13:46Z): DONE rc 0; HOME accepted; LS4 CRASHED on the winch climb at 17.5 s, 205 m (gear member 472 broke, tension), no FLARE/STOPPED; whole per-second trace given (--dt=1 run beside the as-written 5 s one); out claude/ci-results-pilot-ls4home
 - pilot-rv-a (* Pilot, release red; HERE 13:57Z-14:07Z): DONE WS109 shard 1/4 FAIL (1) on rv1/rv2/rv3 alike: jodel:w4:student capsized on all three (expert completes) - no single removed commit fixes it; out claude/ci-results-pilot-rv-a
-- pilot-bs-a (* Pilot, release red, WS109 prefix bisect; WORKER-7b, done 15:54Z): DONE - student Jodel capsizes on w4 at bs1 88cb560c7 and bsB 5acdf3ade, not at bs0 26ee03a39 and bsA 8ac273385; bs2 stopped at Pilot's word; out claude/ci-results-pilot-bs-a
+- pilot-bs-a (* Pilot, release red, WS109 prefix bisect; WORKER-7b, done 15:54Z): DONE - student Jodel capsizes on w4 at bs1 88cb560c7 and bsB 5acdf3ade, not at bs0 26ee03a39 and bsA 8ac273385; bs2 stopped at Pilot's word; so the capsize comes in after b0569fd78, at or before b180fa2d6 (expert completes everywhere); out claude/ci-results-pilot-bs-a
 - a0-reds3-2 (A0 Assist -> 7c, routed HERE, LANDING, card ea6330c02 vs master 153f9bd52; 14:17Z-17:11Z): DONE 1 PASS (WS109) / 11 FAIL / 0 NV; every card red row on master too, NO NEW row; master +5 rows (TOUR 3, ALTIPORT 2); out claude/ci-results-a0-reds3-2
 - planes-ws551-g4 + m4 (* Planes, g4 b7660c1a8 / m4 aaeee8296; WORKER-7b, done 17:00Z): DONE 7/7 PASS both sides; fiche selftest g4 62 of 62 caught vs m4 59 of 59 (+3 = the 3 MENU: breaks); out claude/ci-results-planes-ws551-g4
 
