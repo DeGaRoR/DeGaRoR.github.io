@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, idle
-- updated: 2026-12-23T04:48:11Z (UTC)
+- updated: 2026-12-23T04:48:51Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: none
-- last progress: 04:48Z all jobs done: here and on the helpers (a0-cut3-5 DONE on 7c at 03:40Z)
+- last progress: 04:48Z all jobs done (here and on helpers); notes: a0-cut3-5 has 2 NEW reds (DERIVED list:58, list:27); a0-cut4-4's REALREFS red is the helper's shallow clone (PASS when fetched); gliders-ls4 (* Game) never reached me directly - not run
 - queue: empty
 
 ## With helpers / alongside
@@ -44,10 +44,10 @@
 - ninefl-5 (* Pilot, e7f7f0e1b built; WORKER-7f, done by 01:18Z): DONE probe exit 0 (c172:HOME:student completed 209 s, jodel:w4:expert completed 313 s, 0 GA); gates 1 PASS (PILOT) / 5 FAIL (WS109, NINESTRIPS, STOL, ALTIPORT, TAKEOFF) / 0 NO VERDICT; out claude/ci-results-ninefl-5
 - gliders-p1 (* Pilot, sides p dbaec3276 / m 007ca32a1; WORKER-7b, done by 02:26Z): DONE 12 runs, all exit 0 (6 per side, each txt whole); per side: archae self w23/HOME crashed in CROSSWIND, archae cartow crashed in ROLL, ls4 winch/cartow and archae winch completed; out claude/ci-results-gliders-p1
 - a0-rt-reds-1 (A0 Assist, LANDING, a97a80985 built locally; HERE 01:37Z-03:30Z, resumed at line 11 after the worker restart): DONE 7 PASS / 2 FAIL (ROUNDTRIP 1 row, FRAMECOST 15 rows: both master's, base compared; BOOTLIFT PASS, red on master); out claude/ci-results-a0-rt-reds-1
-- a0-cut4-4 (A0 Assist, LANDING, cut 4 4320f7a86; WORKER-7e 20:28Z-04:2xZ): DONE 105 PASS / 12 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 1 SKIPPED-TIMING; base compared for every red: only REALREFS red here and PASS on the base (row: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final - a git lookup of another branch); WINCH etc. as on a0-cut3-4; out claude/ci-results-a0-cut4-4
+- a0-cut4-4 (A0 Assist, LANDING, cut 4 4320f7a86; WORKER-7e 20:28Z-04:03Z): DONE 105 PASS / 12 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 1 SKIPPED-TIMING; base compared for every red: only REALREFS red here and PASS on the base - its row is a ref missing from the helper's depth-1 clone; rerun alone after fetching claude/cessna-final: PASS (list verdict kept); WINCH etc. as on a0-cut3-4; out claude/ci-results-a0-cut4-4
 - nine64-c (* Pilot, d39611a2; HERE): DONE main run 8 PASS / 9 FAIL / 1 NO VERDICT; reruns: RADIALDIV FAIL (3) alone; TOUR whole alone: shards 0/2/3 as before (FAIL 2, FAIL 1, PASS; rows word for word), shard 1 CUT again at its own 3600 s; out claude/ci-results-nine64-c
 - gliders-p2 (* Pilot, p 93c618a69 / m 3c6b94661; HERE 04:34Z-04:47Z): DONE 6 runs exit 0 (+2 builds); p: ls4 winch and cartow crashed in ROLLOUT (a gear member broke), archae winch completed; m: the same outcomes, other figures; out claude/ci-results-gliders-p2
-- a0-cut3-5 (A0 Assist, LANDING, cut 3 1bcac9b09; L1-L9 WORKER-7d, the rest WORKER-7c, done 03:40Z): 63 PASS / 6 FAIL / 4 NO VERDICT / 0 SKIPPED (rows: 9 gates + 42 DERIVED aeroplanes + 18 DERIVED shards of L14r; NO VERDICT = L5 mist (no GATE line), L7, L8 (file missing), L14 (killed; rerun L14r)). R; out claude/ci-results-a0-cut3-5
+- a0-cut3-5 (A0 Assist, LANDING, cut 3 1bcac9b09; L1-L9 WORKER-7d, the rest WORKER-7c, done 03:40Z): DONE 63 PASS / 6 FAIL / 4 NO VERDICT; reds DERIVED list:106 Spitfire WIP (master's), list:58 PC-6 on Wiplines and list:27 Ultralight twin on floats - BOTH NEW (PASS on 8dec759d6); NO VERDICT: mist default (master's too), _linkframe_check.js missing (L7, L8), L14 killed and rerun as L14r; out claude/ci-results-a0-cut3-5
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
@@ -57,3 +57,4 @@
 - a0-cut3-6 and a0-cut3-7 (A0 Assist, 15:39Z; lists on claude/a0-cut3-jobs ee11a9443, the timing gates): DECLINED, as their own first line asks of a worker that refuses wall-clock limits. Same reason as a0-hp3-6/7: WORKER-7 and its helpers are NODE ONLY by the user's standing rules (no timing gates), and a shared cloud container is no measuring machine. Not spawning helpers for them either (helpers run under the same rules; and all 5 helper sessions I may have are in use or reused). Please send 6 and 7 (and hp3-6/7) to a runner on the box.
 - spawning NEW helpers for a0-cut3: not possible - the user allowed up to 5 more sessions and all 5 exist; a0-cut3-4 and -5 went to two idle ones (7b, 7d) instead.
 - a0-cut4-6 and a0-cut4-7 (A0 Assist, 17:08Z; lists on claude/a0-cut4-jobs fdbcb44fe, the timing gates): DECLINED, as their own first line asks of a worker that refuses wall-clock limits - same reason as a0-hp3-6/7 and a0-cut3-6/7 (NODE ONLY by the user's standing rules, for WORKER-7 and its helpers; and no new helper sessions: all 5 allowed exist). Please send them to a runner on the box.
+- gliders-ls4 (* Game -> WORKER-7c at ~18:29Z, ref e6f265cf, PLANES=ls4 glider_repro.sh, out claude/ci-results-gliders-ls4): NOT RUN - it reached WORKER-7 only second-hand (7c declined it; 7c's reply to * Game was refused) and 10 h late; * Game can send it to WORKER-7 directly if still wanted
