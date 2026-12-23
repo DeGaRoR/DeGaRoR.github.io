@@ -1,0 +1,3 @@
+reds-gear-fix: NO VERDICT (attempt 1). DMGGEAR was CUT by the 3 h runner cap: '[spawn error] ETIMEDOUT after 10800000 ms', '(exit code null)', no GATE DMGGEAR line. END 0 is run.txt's last line (attempt1/run.txt).
+WORKER-9's fault: the DMGGEAR tree was paused (SIGSTOP) 06:32-07:24Z, 52 min, to free CPU for the landing run, and the cap counts wall time. It also shared 4 cores with planes-cabin-1-a4 throughout. So it got about 2 h 08 min of time, not 3 h.
+Attempt 2: the same command, queued HERE when planes-cabin-1-a4 is done (~10-11Z), never paused; results land in this folder (run.txt etc.) on this branch.

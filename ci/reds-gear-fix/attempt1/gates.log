@@ -1,0 +1,10 @@
+=== DMGGEAR ===
+
+[spawn error] ETIMEDOUT after 10800000 ms
+(exit code null)
+
+──────── summary ────────
+DMGGEAR   FAIL  10800.1 s
+total           10800.1 s
+
+BATTERY: FAIL — never deliver red.
