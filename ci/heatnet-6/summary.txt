@@ -1,4 +1,4 @@
-RUNNING heatnet-6: 0 gates printed
-last progress: [run_gates] 78/508 jobs done · running LINEUP 462 s, SKIS 87 s
+STOPPED by the owner (* Engines · heat): stale; no verdicts
 
-GATE lines so far:
+stopped UTC 2026-12-23T06:28:13Z at: [run_gates] 85/508 jobs done · running ALTIPORT/0 213 s, ALTIPORT/1 210 s
+GATE lines printed before the stop: 0
