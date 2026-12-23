@@ -46,5 +46,39 @@ the session's notes:
 2026-12-23T08:54:42Z harness reported: kernel killed at least one process for lack of memory (during the first ~5 min of the run: TREESHEETS, CLOUDSOFT running)
 2026-12-23T09:02:45Z harness reported again: kernel killed at least one process for lack of memory (CLOUDSOFT, NOCONES running)
 - the network proxy refused connections to redirector.gvt1.com:443 (HTTP 403, not allowed) several times during the runs
-- the INSTANT and STRIPINC "(exit code null)" in run.log: no GATE line, killed; the harness reported kernel OOM kills only in the first ~20 min, so whether these two were OOM kills is not shown in any log
-- progress commits on this branch were pushed every ~40 min while it ran; this commit is the final one
+- the INSTANT and STRIPINC "(exit code null)" in run.log (and master INSTANT): no GATE line; dmesg (below) shows a node process OOM-killed at the time each ended (an earlier note here said the logs did not show it; superseded by dmesg)
+- progress commits on this branch were pushed every ~40 min while it ran
+
+kernel OOM kills during this job (dmesg -> UTC from /proc/uptime; the dmesg lines word for word; "running then" is read from run_gates' progress lines, printed every 30 s, counted from the run's start - approximate to ~30 s):
+  2026-12-23T08:54:31Z [22360.214008] Memory cgroup out of memory: Killed process 7874 (chrome) total-vm:1534662988kB, anon-rss:5465776kB, file-rss:2088kB, shmem-rss:137212kB, UID:0 pgtables:29240kB oom_score_adj:300
+      during the branch battery (run.log); running then: TREESHEETS 270 s, CLOUDSOFT 270 s -> next line: CLOUDSOFT 300 s, INSTANT 9 s
+  2026-12-23T09:00:08Z [22697.195806] Memory cgroup out of memory: Killed process 8243 (chrome) total-vm:1536969560kB, anon-rss:5481932kB, file-rss:2144kB, shmem-rss:205876kB, UID:0 pgtables:32812kB oom_score_adj:300
+      during the branch battery (run.log); running then: CLOUDSOFT 601 s, INSTANT 309 s -> next line: CLOUDSOFT 631 s, NOCONES 3 s
+  2026-12-23T09:00:08Z [22697.200827] Memory cgroup out of memory: Killed process 8084 (node) total-vm:58796080kB, anon-rss:5538504kB, file-rss:34172kB, shmem-rss:0kB, UID:0 pgtables:49200kB oom_score_adj:0
+      during the branch battery (run.log); running then: CLOUDSOFT 601 s, INSTANT 309 s -> next line: CLOUDSOFT 631 s, NOCONES 3 s
+  2026-12-23T09:05:49Z [23039.065070] Memory cgroup out of memory: Killed process 8431 (chrome) total-vm:1534780392kB, anon-rss:5569200kB, file-rss:2180kB, shmem-rss:243548kB, UID:0 pgtables:34684kB oom_score_adj:300
+      during the branch battery (run.log); running then: NOCONES 333 s, IMPSHARE 21 s -> next line: NOCONES 363 s, IMPSHARE 51 s
+  2026-12-23T11:08:36Z [30405.488179] Memory cgroup out of memory: Killed process 13805 (node) total-vm:72731580kB, anon-rss:8075068kB, file-rss:37104kB, shmem-rss:0kB, UID:0 pgtables:55236kB oom_score_adj:0
+      during the branch battery (run.log); running then: PAVEXACT 269 s, STRIPINC 205 s -> next line: PAVEXACT 299 s, PATCHWORKER 11 s
+  2026-12-23T17:24:51Z [52980.329068] Memory cgroup out of memory: Killed process 28521 (chrome) total-vm:1536980624kB, anon-rss:5400488kB, file-rss:2060kB, shmem-rss:224936kB, UID:0 pgtables:32868kB oom_score_adj:300
+      during the master reds (master_reds.log); running then: CLOUDSOFT 631 s, INSTANT 348 s -> next line: CLOUDSOFT 661 s, INSTANT 378 s
+  2026-12-23T17:31:06Z [53355.107074] Memory cgroup out of memory: Killed process 28412 (node) total-vm:63329312kB, anon-rss:9977372kB, file-rss:34520kB, shmem-rss:0kB, UID:0 pgtables:84852kB oom_score_adj:0
+      during the master reds (master_reds.log); running then: INSTANT 708 s, NOCONES 47 s -> next line: NOCONES 77 s, ENGUNITS 15 s
+  (branch INSTANT and STRIPINC, and master INSTANT, the three "(exit code null)" sections, ended at the 09:00:08Z, 11:08:36Z and 17:31:06Z node kills by these progress lines)
+
+follow-up re-runs (asked by WORKER-4: a FAIL whose section shows a killed child or page -> alone at --jobs=1; master INSTANT by the A0 default for a NO VERDICT). Fresh worktrees at the same SHAs (rev-parse b461c3adef88856382ef30d8a17c9e4a39415289 / 30bc6dbc9c454b9a806e1f44de43fb22984d394e, checked), each rebuilt (rebuild_branch.log, rebuild_master.log; not committed):
+  branch, from flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=PHONETAP > rerun_PHONETAP.log 2>&1
+  master, from flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=PHONETAP > master_rerun_PHONETAP.log 2>&1
+  master, from flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=INSTANT > master_rerun_INSTANT.log 2>&1
+  times and exits (UTC):
+    2026-12-23T20:54:42Z start
+    branch build exit 0 2026-12-23T20:54:45Z
+    master build exit 0 2026-12-23T20:54:48Z
+    branch PHONETAP start 2026-12-23T20:54:48Z
+    branch PHONETAP exit 1 2026-12-23T20:54:49Z
+    master PHONETAP start 2026-12-23T20:54:49Z
+    master PHONETAP exit 1 2026-12-23T20:54:51Z
+    master INSTANT start 2026-12-23T20:54:51Z
+    master INSTANT exit 1 2026-12-23T21:07:54Z
+    END
+  PHONETAP's "the run threw" is "page_rig: not on a real GPU ... SwiftShader driver", not a killed child; the re-runs give the same 2 rows
