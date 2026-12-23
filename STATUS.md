@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-23T13:55:40Z (UTC)
+- updated: 2026-12-23T14:16:25Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
 - running: ws556-row-1 (* Planes · fleet fixes (WS-556, the new pick: row in _instant_check.js); ref 4783b05d8)
-- last progress: 2026-12-23T13:55:40Z ws556-row-1: batch 2 starts
+- last progress: 2026-12-23T14:16:25Z ws556-row-1: batch 2 done
 
 ## Queue (in order)
 
