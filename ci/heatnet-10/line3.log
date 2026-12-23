@@ -1,0 +1,41 @@
+$ GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLWARM,COOKWAIT,FLIGHTEVIDENCE,WINDRASTER,SCENEDETAIL,GROUNDQUERY
+start 2026-12-23T08:05:24Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
+=== HULLWARM ===
+GATE HULLWARM: PASS
+=== COOKWAIT ===
+ok   successful CDP response cancels deadline and keeps value
+  ok   CDP rejection preserves failure without pending deadline
+  ok   page exception preserves failure without pending deadline
+  ok   malformed response preserves failure without pending deadline
+  ok   synchronous transport throw preserves failure without pending deadline
+  ok   pending requests retain default/custom timeouts and fail as before
+GATE COOKWAIT: PASS
+=== FLIGHTEVIDENCE ===
+GATE FLIGHTEVIDENCE: PASS
+=== WINDRASTER ===
+GATE WINDRASTER: PASS
+=== SCENEDETAIL ===
+{"sampled":4,"offUs":0.8004929333333337,"onUs":0.9617735000000001,"deltaUs":0.16128056666666635,"off":[0.7499421333333336,0.7919347666666681,0.8004929333333337,0.9716466999999994,1.2387020666666666],"on":[0.8611749333333307,0.900080033333334,0.9617735000000001,1.0566970999999996,1.111758733333333]}
+GATE SCENEDETAIL: PASS
+=== GROUNDQUERY ===
+ok   Math.hypot: exact end-distance parity on 6984 endpoint/interior/tie/degenerate/closed/fallback samples
+  ok   Math.hypot: nearby long-road query avoids the full scan (8 vs 2500 distance operations)
+  ok   Math.hypot: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  ok   core hyp2: exact end-distance parity on 6984 endpoint/interior/tie/degenerate/closed/fallback samples
+  ok   core hyp2: nearby long-road query avoids the full scan (8 vs 2500 distance operations)
+  ok   core hyp2: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  6 checks
+GATE GROUNDQUERY: PASS
+
+──────── summary ────────
+HULLWARM  PASS     0.0 s
+COOKWAIT  PASS     0.0 s
+FLIGHTEVIDENCE PASS     0.1 s
+WINDRASTER PASS     0.0 s
+SCENEDETAIL PASS     0.6 s
+GROUNDQUERY PASS     2.6 s
+total              3.3 s
+wall               2.8 s  (jobs 2)
+
+BATTERY: PASS
+rc=0 end 2026-12-23T08:05:47Z

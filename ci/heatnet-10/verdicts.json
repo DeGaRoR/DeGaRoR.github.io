@@ -122,32 +122,62 @@
  {
   "id": "HULLWARM",
   "line": 3,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HULLWARM: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "COOKWAIT",
   "line": 3,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE COOKWAIT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "FLIGHTEVIDENCE",
   "line": 3,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FLIGHTEVIDENCE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WINDRASTER",
   "line": 3,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WINDRASTER: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SCENEDETAIL",
   "line": 3,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SCENEDETAIL: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "GROUNDQUERY",
   "line": 3,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE GROUNDQUERY: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PLOTQUERY",
