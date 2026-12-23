@@ -1,0 +1,2 @@
+PARTIAL pl-phys2-1 (FORK-PHYS): profiles only, no gates. ref cdbf21d13227b842d0da2c7e34c63162f1047fb8 (claude/perf-phys2-1), built here (step 1: node tools/build.js, uncommitted, never pushed; build build 42e31abd5014). Steps 2-4 alone on the box; the full stdout of each is in run.log (the tables are the result).
+  step 2: node tools/perf/phys2_prof.js --build builds/cub_2026-09-20_corrected.json --secs 150 --prof 50 -> exit 1
