@@ -1,10 +1,11 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T23:52:36Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.63 3.26 3.67
+- State: ALIVE. Updated: 2026-12-23T00:00:55Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.77 4.32 4.06
 
 ## Running now (here)
-- ws515-ab (* Pilot) light probe: side M c87407f6f done 23:39Z; side B e511b7e56 running (it had started before the update); then side B2 ffd5b071f as b2.txt / b2.csv, as * Pilot asked -> claude/ci-results-ws515-ab
+- ws515-ab (* Pilot) light probe: side M c87407f6f done 23:39Z; side B e511b7e56 done 23:55Z; side B2 ffd5b071f as b2.txt / b2.csv, as * Pilot asked, running -> claude/ci-results-ws515-ab
+- ws515-cd (* Pilot) light probes, after ws515-ab B2: MF b39d49def --flapless, BF 0917a884c --flapless, B 0917a884c, each built -> claude/ci-results-ws515-cd
 - lane T3: deform-settle-a (card b718b8661 vs master 8dec759d6) running since 23:50Z, alone; then PL2 (openorder-2, genfuel-4); then the join gates.
 - ws534-cabin: the helper STOPPED it cleanly (the draft aborted: island_jolene.json does not round-trip; nothing pushed but claude/ci-results-ws534-cabin). ws534-cabin-b (ref 66cecc206) HANDED to the same helper at 23:41Z -> claude/ci-results-ws534-cabin-b; ws534-cabin-c (ref c5892079d, CORE_MATH fix) HANDED to it at 23:46Z -> claude/ci-results-ws534-cabin-c.
 - (earlier) ws534-cabin (* Garage, ref 54c8672ed as updated): HANDED to my existing idle helper session (a0-sound-2 helper, no new spawn: all 5 are used) at 23:33Z, as A0 asked through * Garage; it pushes claude/garage-car-5-cooked and claude/ci-results-ws534-cabin.
@@ -52,7 +53,7 @@
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
 
 ## Lanes (each job holds while an INSTANT runs)
-- QUEUED after PL2, in order: the join gates for deform-monomain (card 930d13e9b) and deform-tipfloat (card c6e91e1d6) + one master run.
+- QUEUED after PL2, in order: the join gates for deform-monomain (card 930d13e9b) and deform-tipfloat (card c6e91e1d6) + one master run; then deform-hookcase (Deform, node probe: claude/deform-hookpair 6b6149315 vs claude/gliders-wip 848e68ccb: genCertify hook cases, the car tow, genFicheDestroy).
 - PL (* Planes · fleet fixes), after 4m-1, each step waiting for 8 GB free and no CABINFAR running: openorder-2 (25ba1db27) then genfuel-4 (d2924de53). Each: branch built here + its --only list; master 8dec759d6 (committed build) the same list; FAIL rows word for word, branch vs master. genfuel-4 adds the load-door fuel table (litres, tanks and place, fuel kg, take-off kg, CG % MAC) for pc6_skis and every plane-list card whose fuel moves, Beaver row 102 always shown. GENFUEL has no row on master (branch only).
     DECLINED in both: step 1, the commit of the built files and its push to claude/planes-openorder-2 / claude/planes-genfuel-4 (this worker never commits or pushes built files; no new SHA or build id from here - the build id of the uncommitted build is in the log).
 - HB (after bt1-five, waits for 8 GB free): reds-ws189-4m-1-hitbox, then it starts T3.
