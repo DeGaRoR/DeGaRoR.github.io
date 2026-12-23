@@ -1,0 +1,24 @@
+pl-edit-an at 83517b6783261d4196615dd9d9026fe229e0dfae (claude/perf-editlocal-1), local build build e7db9dbeae7b, each command alone on the box
+
+== node --max-old-space-size=8192 tools/_instant_pick_check.js --builds dc3 --only aeroNose 
+(exit 0, end 2026-12-23T14:02:48Z)
+  cmd: node --max-old-space-size=8192 tools/_instant_pick_check.js --builds dc3 --only aeroNose 
+    pick rows: aeroNose(check)
+    aeroNose       check  now: whole (the sheet moved)  objects 892/892  same as before  (134 s)
+  GATE INSTANTPICK: PASS
+
+== node --max-old-space-size=8192 tools/_instant_pick_check.js --builds dc3 --only aeroNose --bvar pick
+(exit 0, end 2026-12-23T14:08:18Z)
+  cmd: node --max-old-space-size=8192 tools/_instant_pick_check.js --builds dc3 --only aeroNose --bvar pick
+    pick rows: aeroNose(check)
+    aeroNose       check  now: whole (the sheet moved)  objects 892/892  same as before  (130 s)
+  GATE INSTANTPICK: PASS
+
+== node --max-old-space-size=8192 tools/_instant_pick_check.js --builds dc3 --only aeroNose --bvar buckets
+(exit 0, end 2026-12-23T14:14:16Z)
+  cmd: node --max-old-space-size=8192 tools/_instant_pick_check.js --builds dc3 --only aeroNose --bvar buckets
+    pick rows: aeroNose(check)
+    aeroNose       check  now: whole (the sheet moved)  objects 892/892  same as before  (145 s)
+  GATE INSTANTPICK: PASS
+
+VERDICT DONE

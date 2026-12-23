@@ -1,0 +1,8 @@
+job: pl-edit-an
+ref: claude/perf-editlocal-1 (WIP 13)
+sha: 83517b6783261d4196615dd9d9026fe229e0dfae
+cmd: 3x _instant_pick_check.js --builds dc3 --only aeroNose [--bvar pick|buckets]
+start: 2026-12-23T13:57:14Z
+end: 2026-12-23T14:14:16Z
+node: v22.24.0
+build: build e7db9dbeae7b (local, not committed)
