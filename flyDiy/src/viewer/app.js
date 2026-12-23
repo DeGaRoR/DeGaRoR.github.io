@@ -17554,7 +17554,7 @@
     const depth = dress(() => {
       // The mesh-only helper has no lights; discover shadow kinds in the lit scene.
       const kinds = { depth: false, distance: false };
-      scene.traverseVisible(o => { if (o.isLight && o.castShadow && o.shadow) {
+      scene.traverseVisible(o => { if (o.isLight && o.castShadow && o.shadow && !(o.userData && o.userData.lightOnePad)) {   // (lever A's pads draw no map: no depth pass to warm)
         if (o.isPointLight) kinds.distance = true; else kinds.depth = true;
       } });
       return PROG_WARM.depthVariants(THREE, renderer, [group], { kinds }).helper;
@@ -17635,7 +17635,7 @@
   // what the shadow passes of a scene draw with: point lights distance, the rest depth (shader_warm.js's own scan, for a group without its lights)
   function shadowKinds(sc) {
     const kinds = { depth: false, distance: false };
-    sc.traverse(o => { if (o.isLight && o.castShadow && o.shadow) { if (o.isPointLight) kinds.distance = true; else kinds.depth = true; } });
+    sc.traverse(o => { if (o.isLight && o.castShadow && o.shadow && !(o.userData && o.userData.lightOnePad)) { if (o.isPointLight) kinds.distance = true; else kinds.depth = true; } });   // (lever A's pads draw no map)
     return kinds;
   }
   function compileCraftLinks() {
@@ -17873,6 +17873,108 @@
     const sg = LSI.sig, has = sg && sg !== '0,0';
     const g = lightStandIns(has ? sg : craftLightsWant(), S);
     if (g.children.length && g.parent !== S) S.add(g);
+    lightOneSync(S);
+  }
+  // ONE LIGHT LAYOUT FOR BOTH SCENES (FORK-LIGHTS lever A, 23 Dec; PERF-LEAD's HP first visit, Intel HD 620, the '0 phone'
+  // preset: 181 of the world's 263 programs were the shed's, linked again for the scenes' lights alone - point 3-4 -> 2, spot
+  // 6 -> 1, hemi 0 -> 1, dir shadow 1 -> 0 - about half of a 755 s compile). Lever 2's groups (above) give both scenes the
+  // aircraft's lights; the scenes' OWN lights still differ: the shed's key light with its map, its stove, its five lamps; the
+  // world's sun, hemisphere and the near map's black light. So each scene also wears PADS: zero lights (black, intensity 0,
+  // far away; a pad WITH A SHADOW casts but never draws a map - autoUpdate and needsUpdate false, no map is ever made, three
+  // binds its empty shadow texture) up to the UNION of the two layouts, class by class: directional with / without a shadow,
+  // point, spot, hemisphere. three's key then reads the same counts in both scenes and a material compiled in the shed is the
+  // world's. What a pad cannot match without drawing - a point or spot SHADOW (the shed's lamps' maps on the higher presets),
+  // a spot map, a rect-area light, a light probe - must already agree, else NO pads (they would buy no program and cost the
+  // fragments); and never more than LONE.max pads in a scene. Before the world is built (the garage first) its layout is
+  // PREDICTED from the rig render_world builds (the hemisphere; the sun and the near map's light, both casting with the shadows
+  // row on, the sun alone and plain with it off) - GATE LIGHTONE holds the prediction to the built world. A pad adds a loop
+  // pass per lit fragment (the A/B's question) and nothing to a colour: its light is 0, and x + 0 = x.
+  // ?lightone=0 = lever 2 alone (as before)
+  const LIGHT_ONE = LIGHT_LAYOUT && !/[?&]lightone=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
+  const LONE = { live: LIGHT_ONE, max: 8, lists: new Map(), seen: new Map(), pads: new Map(), craftList: null, craftN: 0, target: null, why: 'not yet', walks: 0, walkMs: 0 };
+  const LONE_PAD = ['dS', 'd', 'p', 's', 'h'], LONE_MATCH = ['pS', 'sS', 'sM', 'sSM', 'r', 'lp'];
+  const loneZero = () => ({ dS: 0, d: 0, pS: 0, p: 0, sS: 0, sM: 0, sSM: 0, s: 0, h: 0, r: 0, lp: 0 });
+  // every light under S but the MOVERS - the aircraft's group (it goes between the scenes), lever 2's stand-in groups and the
+  // opening's lamps (in and out with the tasks): their lights are read at every count (loneMovers) - and the pads; walked once, then every 300 syncs (a light added deeper - the tram's lamps), sooner (30) when S's top level changed;
+  // its walks and their milliseconds are counted (FLYDIY_LIGHT_ONE.state())
+  function loneList(S) {
+    const fp = S.children.length, s = LONE.seen.get(S);
+    if (LONE.lists.has(S) && s && ++s.n < (s.fp === fp ? 300 : 30)) return LONE.lists.get(S);
+    const t0 = typeof performance !== 'undefined' ? performance.now() : 0, out = [], st = [S];
+    while (st.length) { const o = st.pop(); if (o === craft || o.name === 'lightOnePads' || o.name === 'craftLightStandIns' || o.name === 'storyIntroLamps') continue; if (o.isLight) out.push(o); for (let i = 0; i < o.children.length; i++) st.push(o.children[i]); }
+    LONE.lists.set(S, out); LONE.seen.set(S, { fp, n: 0 }); LONE.walks++;
+    if (t0) LONE.walkMs += performance.now() - t0;
+    return out;
+  }
+  function loneMovers() {
+    const out = loneCraftList().slice();
+    for (const g of LSI.by.values()) for (const c of g.children) if (c.isLight) out.push(c);
+    if (typeof stIntroLampGrp !== 'undefined' && stIntroLampGrp) for (const c of stIntroLampGrp.children) if (c.isLight) out.push(c);
+    return out;
+  }
+  function loneCraftList() {
+    if (!LONE.craftList || LONE.craftM !== model || ++LONE.craftN >= 120) { LONE.craftM = model; LONE.craftN = 0; const out = []; if (craft) craft.traverse(o => { if (o.isLight) out.push(o); }); LONE.craftList = out; }
+    return LONE.craftList;
+  }
+  // the classes three's key counts, of the lights S draws: shown all the way up to S, on a layer the camera sees
+  function loneCount(S, lights, o) {
+    const mask = camera && camera.layers ? camera.layers.mask : 1;
+    for (const L of lights) {
+      let p = L; while (p && p !== S && p.visible !== false) p = p.parent;
+      if (p !== S || L.visible === false || !(L.layers.mask & mask)) continue;
+      if (L.isDirectionalLight) o[L.castShadow ? 'dS' : 'd']++;
+      else if (L.isPointLight) o[L.castShadow ? 'pS' : 'p']++;
+      else if (L.isSpotLight) o[L.castShadow ? (L.map ? 'sSM' : 'sS') : (L.map ? 'sM' : 's')]++;
+      else if (L.isHemisphereLight) o.h++;
+      else if (L.isRectAreaLight) o.r++;
+      else if (L.isLightProbe) o.lp++;
+    }
+    return o;
+  }
+  function lightOneOwn(S) { const o = loneZero(); loneCount(S, loneList(S), o); loneCount(S, loneMovers(), o); return o; }
+  // the world before render_world built its rig (no hemisphere in it yet: its hemisphere, sun and near light are added in one
+  // synchronous run): what it will build, beside the lights already standing there (the aircraft's stand-ins, the aircraft)
+  function lightOneWorldGuess() {
+    const o = lightOneOwn(scene);
+    if (o.h) return o;
+    let on = false; try { const g = window.GFX && GFX.get ? GFX.get() : null; on = !!(g && GFX.SHADOWS && GFX.SHADOWS[g.shadows] && GFX.SHADOWS[g.shadows].on); } catch (e) {}
+    o.h++; if (on) o.dS += (typeof SHADOW_NEAR !== 'undefined' && SHADOW_NEAR.make) ? 2 : 1; else o.d++;
+    return o;
+  }
+  if (typeof window !== 'undefined') window.FLYDIY_LIGHT_ONE = { on: LIGHT_ONE, own: S => lightOneOwn(S), guess: () => lightOneWorldGuess(), scenes: () => ({ garage: hangarScene, world: scene }), camera: () => camera,
+    set: on => { LONE.live = LIGHT_ONE && !!on; if (!LONE.live) { loneUnpad(hangarScene); loneUnpad(scene); } return LONE.live; },   // (the per-pixel A/B on one page: the pads off and on, live)
+    state: () => ({ target: LONE.target, why: LONE.why, walks: LONE.walks, walkMs: Math.round(LONE.walkMs * 10) / 10, max: LONE.max }) };   // (GATE LIGHTONE's page part reads it)
+  function lonePadsFor(S, need) {
+    let g = LONE.pads.get(S); const sig = LONE_PAD.map(k => need[k]).join(',');
+    if (g && g.userData.sig === sig) return g;
+    if (g && g.parent) g.parent.remove(g);
+    g = new THREE.Group(); g.name = 'lightOnePads'; g.userData.sig = sig;
+    const far = (L, k) => { L.position.set(0, 1e6, 0); L.name = 'lightOne:' + k; g.add(L); if (L.target) { L.target.position.set(0, 1e6 - 1, 0); g.add(L.target); } };
+    for (let i = 0; i < need.dS; i++) { const L = new THREE.DirectionalLight(0x000000, 0); L.castShadow = true; L.shadow.autoUpdate = false; L.shadow.needsUpdate = false; L.shadow.mapSize.set(1, 1); L.userData.lightOnePad = true; far(L, 'dS'); }   // pre-ok: a zero pad (no light, its map never drawn)
+    for (let i = 0; i < need.d; i++) far(new THREE.DirectionalLight(0x000000, 0), 'd');   // pre-ok: a zero pad
+    for (let i = 0; i < need.p; i++) far(new THREE.PointLight(0x000000, 0, 1, 2), 'p');   // pre-ok: a zero pad
+    for (let i = 0; i < need.s; i++) far(new THREE.SpotLight(0x000000, 0, 1, 0.5, 0.5, 2), 's');   // pre-ok: a zero pad
+    for (let i = 0; i < need.h; i++) { const L = new THREE.HemisphereLight(0x000000, 0x000000, 0); L.name = 'lightOne:h'; g.add(L); }   // pre-ok: a zero pad
+    LONE.pads.set(S, g);
+    return g;
+  }
+  function loneUnpad(S) { const g = LONE.pads.get(S); if (g && g.parent) g.parent.remove(g); }
+  function lightOneSync(S) {
+    if (!LONE.live || !S || !scene) return;
+    const G = hangarScene;
+    if (S !== G && S !== scene) return;
+    const own = { g: lightOneOwn(G), w: lightOneWorldGuess() };
+    const T = loneZero(); for (const k in T) T[k] = Math.max(own.g[k], own.w[k]);
+    const bad = LONE_MATCH.filter(k => own.g[k] !== own.w[k]);
+    const need = sc => { const o = sc === G ? own.g : own.w, n = {}; let t = 0; for (const k of LONE_PAD) { n[k] = T[k] - o[k]; t += n[k]; } n.total = t; return n; };
+    const nG = need(G), nW = need(scene);
+    LONE.target = T;
+    LONE.why = bad.length ? 'differ: ' + bad.map(k => k + ' ' + own.g[k] + '/' + own.w[k]).join(', ') : Math.max(nG.total, nW.total) > LONE.max ? 'pads over ' + LONE.max + ' (' + nG.total + '/' + nW.total + ')' : null;
+    if (LONE.why) { loneUnpad(G); loneUnpad(scene); return; }
+    const n = S === G ? nG : nW;
+    if (!n.total) { loneUnpad(S); return; }
+    const g = lonePadsFor(S, n);
+    if (g.parent !== S) S.add(g);
   }
   // the shed as the roll-out shot draws it, for one synchronous call: the craft in the shed (a world compile may hold it
   // in the world scene - it goes back there), model.grp shown (its nav / landing / taxi lights: three counts only the
@@ -24973,7 +25075,7 @@
   function depthPrelinkGroup(grp) {
     if (!grp || !WF || typeof renderer.compileAsync !== 'function' || typeof PROG_WARM === 'undefined' || tripKeys.worldCompile === undefined) return null;   // (before the world's compile: it meets them)
     const kinds = { depth: false, distance: false };
-    scene.traverse(o => { if (o.isLight && o.castShadow && o.shadow) { if (o.isPointLight) kinds.distance = true; else kinds.depth = true; } });
+    scene.traverse(o => { if (o.isLight && o.castShadow && o.shadow && !(o.userData && o.userData.lightOnePad)) { if (o.isPointLight) kinds.distance = true; else kinds.depth = true; } });   // (lever A's pads draw no map)
     const { helper, n } = PROG_WARM.depthVariants(THREE, renderer, [grp], { kinds });
     return n ? compileSliced(helper, PLAIN_RT(), scene, true).catch(e => console.warn('depth prelink:', e && e.message)) : null;
   }
@@ -25376,7 +25478,7 @@
     g = g || rungStandIns();
     if (!g || typeof renderer.compileAsync !== 'function' || typeof PROG_WARM === 'undefined') return Promise.resolve();
     const kinds = { depth: false, distance: false };
-    scene.traverse(o => { if (o.isLight && o.castShadow && o.shadow) { if (o.isPointLight) kinds.distance = true; else kinds.depth = true; } });
+    scene.traverse(o => { if (o.isLight && o.castShadow && o.shadow && !(o.userData && o.userData.lightOnePad)) { if (o.isPointLight) kinds.distance = true; else kinds.depth = true; } });   // (lever A's pads draw no map)
     return compileSliced(g, aa && aa.target ? aa.target() : null, scene)
       .then(() => {
         if (!renderer.shadowMap || !renderer.shadowMap.enabled) return;

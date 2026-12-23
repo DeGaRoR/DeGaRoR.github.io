@@ -94,7 +94,8 @@ var PROG_WARM = (() => {
     const base = new THREE.MeshDepthMaterial(), baseDist = THREE.MeshDistanceMaterial ? new THREE.MeshDistanceMaterial() : null;
     // what the pass draws with, as a light kind asks: point lights draw distance, the rest depth
     let kinds = { depth: false, distance: false };
-    for (const sc of scenes) if (sc) sc.traverse(o => { if (o.isLight && o.castShadow && o.shadow) { if (o.isPointLight) kinds.distance = true; else kinds.depth = true; } });
+    for (const sc of scenes) if (sc) sc.traverse(o => { if (o.isLight && o.castShadow && o.shadow && !(o.userData && o.userData.lightOnePad)) {   // (app.js lever A's pads draw no map)
+      if (o.isPointLight) kinds.distance = true; else kinds.depth = true; } });
     if (opt.kinds) kinds = opt.kinds;
     const variant = (o, R, dist) => {
       const custom = dist ? o.customDistanceMaterial : o.customDepthMaterial;

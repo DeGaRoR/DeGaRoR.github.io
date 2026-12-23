@@ -656,6 +656,11 @@ const GATES = [
   // in the vendor three): the light-free zoo links once over two light layouts, the lit ones and the traps again, every text ON = OFF
   // (?lightkey=0); its selftest's doctored twins go red. Real three on the fake GL, ~3 s
   { id: 'LIGHTKEY', file: '_lightkey_check.js', tier: 'core' },
+  // FORK-LIGHTS lever A (23 Dec): the shed and the world show three ONE light layout (app.js zero pads up to the union of the two
+  // scenes' own lights; ?lightone=0 = lever 2 alone): part U the app's block on the real three (one key, the pads draw nothing,
+  // what cannot be padded is not, the world guessed before its rig, the switch), part P the page at the laptop preset (the shed's
+  // and the world's light fields equal at the stand and in flight); doctored twins go red. ~4 min, one page child (~3.6 GB)
+  { id: 'LIGHTONE', file: '_lightone_check.js', tier: 'core', weight: 2, wall: 600 },
   { id: 'CUTFOLD', file: '_cutfold_check.js', tier: 'core' },   // the crash's cut folded into the base program (its copy links nothing), ON by default (perf-lead-20); ?cutfold=0 = the old copy, byte for byte
   // G585: the cover ring's rocks and debris as batches - the same instances, reach and thresholds, a draw per batch
   { id: 'COVER', file: '_cover_check.js', tier: 'core' },   // G585 the batches; G2561 the count truncation (the picture to the pixel); G2563 the grass field (tufts, lengths, colour, tiers)

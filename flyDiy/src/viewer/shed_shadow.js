@@ -275,7 +275,7 @@ var SHED_SHADOW = (function () {
     if (!o.visible) return;
     if ((o.isMesh || o.isLine || o.isPoints) && o.castShadow && !(o.userData && o.userData.shedShadowCopy)) casters.push(o);
     if (o.isMesh && transmissive(o.material)) glass.push(o);
-    if (o.isLight && o.castShadow && o.shadow) lights.push(o);
+    if (o.isLight && o.castShadow && o.shadow && !(o.userData && o.userData.lightOnePad)) lights.push(o);   // (app.js lever A's zero pads: no map, nothing to cache)
     const ch = o.children; for (let i = 0; i < ch.length; i++) walk(ch[i]);
   }
   // THE BAKE runs INSIDE the frame's render: three's shadow pass draws through the render state renderer.render() sets up
