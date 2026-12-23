@@ -1,1 +1,32 @@
-RUNNING skinvar-2 (B and A census done, partial push)
+DONE skinvar-2: ATMO PASS, LIGHT PASS (on A); census B 371 links / 337 programs / 34 re-links, A 365 / 331 / 34
+
+census B (5a71de4a3350e84e628c73f1f2b282632b937084), lines word for word:
+program_census: 1 boot(s), linkless, profile /tmp/flydiy_program_census_1798010256099
+  boot 1: the shed at 31 s
+  boot 1: revealed at 125 s, 371 links
+  boot 1: 371 links, 337 programs, 34 re-links; roll-out links by step {"world":6,"restore":9,"town":73,"ring":13,"settle":4,"upload":36,"worldCompile":15,"frames":5,"craft":10}
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+program_census: /tmp/claude-0/s/014439264338/scratchpad/ci/skinvar-2/census_B.json
+
+census A (8ec4524a52fe52b09d79e36cdb9f8ff80f5ead31), lines word for word:
+program_census: 1 boot(s), linkless, profile /tmp/flydiy_program_census_1798010399466
+  boot 1: the shed at 32 s
+  boot 1: revealed at 128 s, 365 links
+  boot 1: 365 links, 331 programs, 34 re-links; roll-out links by step {"world":6,"restore":6,"town":76,"ring":13,"settle":6,"upload":34,"worldCompile":15,"frames":5,"craft":9}
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+program_census: /tmp/claude-0/s/014439264338/scratchpad/ci/skinvar-2/census_A.json
+
+gates on A (8ec4524a5), GATE lines word for word:
+GATE ATMO: PASS
+GATE LIGHT: PASS
+FAIL rows: none (no line in run.log matches FAIL, ✗, ! , X  , DIFFER, REGRESSED)
+built files: built in worktrees, never committed or pushed
+SKINVAR2 DONE
