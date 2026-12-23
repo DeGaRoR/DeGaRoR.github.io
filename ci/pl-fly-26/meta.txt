@@ -1,0 +1,4 @@
+ref: pl-fly-26
+sha: 269fc2b3ad4860137c0d7666561b6b24f7f2545d (not found)
+cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --only=FLYPOSE,FLYHAND,UISMOKE,COMMITHYGIENE --jobs=1
+at: 2026-12-23T17:36:28Z
