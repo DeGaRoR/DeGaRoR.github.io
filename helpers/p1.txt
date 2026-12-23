@@ -45,3 +45,13 @@ JOB ws527-boat-1 (from * Planes · seaplanes, low priority). ref=claude/scratch-
   25nocap:  the same with --nocap
   6:        node tools/_scratch_boat_run.js . builds/candidates/Twin_busher_floats_4b.json
 A run that ends by its own --wall (1500 s) or the timeout is a result: push its log as it is. summary.txt: the SHA, every HEAD, END and VERDICTS line word for word per run, and DONE ws527-boat-1 on the last push. Push after the four boatlab runs and at the end. Out: claude/ci-results-ws527-boat-1.
+
+JOB ws527-boat-2 (from * Planes · seaplanes, WS-527 follow-up to ws527-boat-1, low priority; LAST, after floatcg-race-1 and ws527-boat-1). Out: claude/ci-results-ws527-boat-2 (skip if it exists).
+Ref: claude/scratch-ws527-2 = 88127c6f8af3d806b2b5214b7e7965ed9d02fc3a (master 8dec759d6 + flyDiy/tools/_scratch_boat_run.js with --porp off|rate and a cap field). No build (master's flight_core is built). From flyDiy/, each run: timeout 1800 node tools/_scratch_boat_run.js . <build> <args> > ci/ws527-boat-2/<name>.log 2>&1; echo rc=$? >> that log. Two at a time is fine.
+  117off   builds/boatlab/be103.json --porp off
+  117rate  builds/boatlab/be103.json --porp rate
+  122off   builds/boatlab/pushAft.json --porp off
+  25rate   builds/pa18_floats_2026-10-23.json --porp rate
+  6rate    builds/candidates/Twin_busher_floats_4b.json --porp rate
+  6off     builds/candidates/Twin_busher_floats_4b.json --porp off
+summary.txt: each run's HEAD, END and VERDICTS lines word for word, then every AT line of 117off and 117rate, then DONE ws527-boat-2 as its first line on the last push. Push the six logs too.
