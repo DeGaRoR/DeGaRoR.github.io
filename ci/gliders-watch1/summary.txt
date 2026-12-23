@@ -1,0 +1,13 @@
+DONE - gliders-watch1 (* Game, USER-ASKED, WS-524), ref 3c6b94661ec2cf7a449db8daa4b8f74b8c3fa8c4, built (build 17fbb9c51f9e, exit 0), never committed. Both logs whole: self_home.log, cartow.log.
+
+stdout (word for word):
+self rc=0
+CERT attached, limit 3.80 g, ult 5.70 g, 40643 ms
+  78.7 BREAK x1 (total 1) agl 191.0 V 17.6 gPeak 1.5 first {"beam":536,"cls":"tail","t":80.74433333473347,"seam":"fitting","grp":5,"how":"kink"}
+       first break beam 536 cap tension 1.26 kN, compression 1.32 kN
+135
+cartow rc=0
+  49.8 BREAK x1 (total 1) agl 224.4 V 20.8 gPeak 1.5 first {"beam":46,"cls":"fus","t":51.81566666710648,"seam":null,"grp":-1,"how":"kink"}
+       first break beam 46 cap tension 6.27 kN, compression 0.35 kN
+
+"^W " lines in cartow.log: 169
