@@ -1,4 +1,4 @@
-DONE pilot-ls4arch: both sides built locally (not committed), node tools/_arch_check.js --only=ls4 from flyDiy/; p GATE ARCHETYPES: GATE ARCHETYPES: PASS | m GATE ARCHETYPES: PASS
+DONE pilot-ls4arch: both sides built locally (not committed), node tools/_arch_check.js --only=ls4 from flyDiy/; p GATE ARCHETYPES: PASS | m GATE ARCHETYPES: PASS; both: the LS4 off-the-strip (p touched 181 m in, stopped 796 m short of the end, 26 m off the centreline, with a 170 kg water-dump; m touched 691 m in, stopped 424 m past the end, on the centreline, no water-dump line)
 p = 5caedefadd21bb43d727e138d110a2c5731840a7 (claude/pilot-probe-ls4arch), m = 6f0628a0e51c0e7a9804bcbde6f8e8fa274288fe (claude/ready/reds-ls4arch-1); both HEAD checked; run side by side
 
 == p: the LS4 rows, GLIDER / off-the-strip / water / water-dump lines and the verdict (grep -E "LS4|GLIDER|glider|off-the-strip|water|WATER|water-dump|^GATE|archetypes flown" p_ls4.log):
