@@ -1,0 +1,4 @@
+gliders-lam1m (* Game, USER-ASKED, WS-558): master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (lam2's base), its committed build, nothing built.
+Served from WORKER-5's helper run 'gliders-lam1-master' (started 10:40Z, before this job arrived), on the same SHA with the same gates and two more: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=DESIGNCHECK,DERIVED,CARDDRAG,DRAGROWS,WINGFLEX, 10:40:26-12:52:48Z, 4 CPUs, 15 GB, nothing else beside it. Its whole log is gates_master.log here (also at claude/ci-results-gliders-lam1-master bfcdfae8a); helper_meta.txt is that run's meta.
+Deviation from the job's text: --jobs=2, not --jobs=1. WORKER-5's owner's rule is --jobs=2 (with --jobs=1 long gates are cut at 1800 s), and the run was already going on this SHA; running DERIVED a third time would only have repeated it.
+nproc 4 (WORKER-5); node v22.23.5

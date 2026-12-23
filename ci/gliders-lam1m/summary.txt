@@ -1,0 +1,17 @@
+DONE - gliders-lam1m: master 8dec759d6 shows the SAME rows as the card side (lam2, c05cd1f60) in all three gates.
+
+MASTER (8dec759d6) verdicts, from its own GATE lines: DESIGNCHECK FAIL; WINGFLEX FAIL (1); DERIVED 18 shards: 17 x PASS, shard 17 FAIL; (and CARDDRAG PASS, DRAGROWS PASS). No spawn error, ETIMEDOUT, exit code null, SIGKILL or partition warning.
+
+ROW BY ROW, master vs card (lam2 c05cd1f60; its DERIVED from the rerun alone, claude/ci-results-gliders-lam2-derived 734a0e71b):
+  DESIGNCHECK  master: '  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)'
+               card:   the same row, word for word.  -> on both sides (known on master).
+  WINGFLEX     master: '  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]'
+               card:   the same row, word for word, the same 1.12 %.  -> on both sides (known on master).
+  DERIVED      master: '  FAIL list:106 Spitfire (WIP)', s1X -> 0 'objects 750/750  DIFFER 3  (noise 4)', the three differing objects with AEROSKIN_SURF 0 on / 1 off; s1X -> 2 and -> 3.2 same.
+               card:   the same: list:106, s1X -> 0 DIFFER 3 (noise 4), AEROSKIN_SURF 0/1, the other two walks same.  -> on both sides (known on master).
+  Only on the card side: none.   Only on master: none.
+
+FAIL rows on master, word for word:
+  [DERIVED]   FAIL list:106 Spitfire (WIP)
+  [DESIGNCHECK]   FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  [WINGFLEX]   FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
