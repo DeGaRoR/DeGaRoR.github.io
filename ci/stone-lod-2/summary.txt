@@ -1,1 +1,9 @@
-HEAD 14d3da637e23af098429f82813dd6ef834d736a9 (want 14d3da637e23af098429f82813dd6ef834d736a9)
+DONE stone-lod-2 at 14d3da637: GATE STRIPINC: PASS; GATE WALKSKIP: PASS
+
+ref 14d3da637e23af098429f82813dd6ef834d736a9 (claude/stone-lod-1 = 715ab1559 + the one-line fix), built in the queue's worktree (uncommitted, never pushed). Each gate alone: run_gates --no-build --only=<gate> --verbose --jobs=1, with no other job on the box. Full output in out.txt.
+
+== memory before each gate:
+  STRIPINC alone (19:26:15); memory before: 14922 MB available of 16087 MB
+  WALKSKIP alone (19:33:08); memory before: 15409 MB available of 16087 MB
+
+== every FAIL row and any kill, word for word:

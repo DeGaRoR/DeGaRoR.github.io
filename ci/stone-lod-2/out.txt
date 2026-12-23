@@ -1,0 +1,43 @@
+##### STRIPINC alone (19:26:15); memory before: 14922 MB available of 16087 MB
+=== STRIPINC ===
+GATE STRIPINC - build 39f52bb04a96; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  a strip's length (w2): the material map kept, the same as a full paint
+  a strip's length (w2): incremental yes, 3 of 27 strips stood in 10640 ms; the full repaint 44150 ms; 27 of 27 strips the same
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 15593 ms; the full repaint 48773 ms; 27 of 27 strips the same
+GATE STRIPINC: PASS
+
+──────── summary ────────
+STRIPINC  PASS   412.8 s
+total            412.8 s
+
+BATTERY: PASS
+##### STRIPINC exit 0 (19:33:08)
+##### WALKSKIP alone (19:33:08); memory before: 15409 MB available of 16087 MB
+=== WALKSKIP ===
+GATE WALKSKIP - ?mwfix=1: the standing scenery out of the matrix walk, everything else as it was (the page in node)
+  ok   1a  ?mwfix=1 turns the switch on
+  ok   1b  the garage: 2419 objects drawn from, stops 0
+  ok   2  HOME: 698 stops, 8712 objects under them, 3491 visited of 12575, wrong 0, elsewhere 0, stops outside the groups 0
+  ok   3a  the switch off gives the whole walk back: 12586 visited, 0 stops
+  ok   3b  what moves with it off moves with it on: off {"premises:tram":30,"premises:traffic":16,"premises:animals":968,"craft":461}, on {"premises:tram":30,"premises:traffic":16,"premises:animals":968,"craft":461}
+  ok   3c  on again: 315 stops, 6762 objects under them, 5110 visited of 12627, wrong 0, elsewhere 0
+  ok   4a  1.5 km away: 614 stops, 8162 objects under them, 4759 visited of 13391, wrong 0, elsewhere 0
+  ok   4b  back at HOME: 698 stops, 8727 objects under them, 3966 visited of 13037, wrong 0, elsewhere 0
+  ok   5a  a part added under a stop (premises:patch) is placed on the next frame
+  ok   5b  a flag turned on under a stop is heard after 60 frames
+  ok   5c  after: 698 stops, 8728 objects under them, 3959 visited of 13038, wrong 0, elsewhere 0
+  ok   6  a wing torn off (21 breaks): wrong or stray stops on any frame 0; after 698 stops, 8728 objects under them, 3932 visited of 13011, wrong 0, elsewhere 0
+  ok   7a  rolling in: stray stops 0
+  ok   7b  the garage: 2435 objects drawn from, stops 0
+  ok   7c  out again: 698 stops, 8728 objects under them, 3919 visited of 12998, wrong 0, elsewhere 0
+  ok   8  the page's own check agrees: 698 stops, 8728 matrices, wrong 0, outside 0
+  ok   9  page errors: none
+GATE WALKSKIP: PASS
+
+──────── summary ────────
+WALKSKIP  PASS   332.8 s
+total            332.8 s
+
+BATTERY: PASS
+##### WALKSKIP exit 0 (19:38:40)
