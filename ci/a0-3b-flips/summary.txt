@@ -1,5 +1,5 @@
-RUNNING a0-3b-flips: L04 of L08 started 2026-12-23T00:17:08Z
-counts: PASS 2 / FAIL 4 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 3 / not run yet 1 of 10
+RUNNING a0-3b-flips: L05 of L08 started 2026-12-23T00:31:51Z
+counts: PASS 2 / FAIL 5 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 3 / not run yet 0 of 10
 
 == one row per gate (verdict from its own GATE line):
   POD              | FAIL (2 FAIL rows)   [L04.log]
@@ -10,7 +10,7 @@ counts: PASS 2 / FAIL 4 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this w
   FREIGHT          | FAIL   [L04.log]
   REALBAND         | PASS   [L04.log]
   WINGFLEX         | FAIL (3 FAIL rows)   [L04.log]
-  TREECRASH        | (not run yet, line 5)
+  TREECRASH        | FAIL [3 shards] (3 FAIL rows)   [L05.log]
   BENCHTIME        | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _benchtime_check.js:75/76 tShake <= CEIL.shake ms, tDalt <= CEIL.dalt ms (measured with the clock)
 
 == every FAIL / NO VERDICT row, word for word:
@@ -34,3 +34,10 @@ counts: PASS 2 / FAIL 4 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this w
       FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
       FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
       FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+--- TREECRASH: FAIL
+   shard 0: GATE TREECRASH: PASS
+   shard 1: GATE TREECRASH: FAIL
+      FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+      FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+   shard 2: GATE TREECRASH: FAIL
+      FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
