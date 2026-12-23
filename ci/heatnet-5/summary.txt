@@ -1,5 +1,5 @@
 RUNNING — partial: 0 gates printed so far (of 508 jobs)
-last progress: [run_gates] 91/508 jobs done · running GLIDE/2 165 s, GLIDE/3 10 s
+last progress: [run_gates] 119/508 jobs done · running DERIVED/0 358 s, DERIVED/1 131 s
 heatnet-5 on ef4dc56ab: PASS 0 / FAIL 0 / NO VERDICT 0 of 0 gates; red on the branch only: none
 
 == verdict per gate ==
