@@ -1624,32 +1624,55 @@
  {
   "id": "DMGSKINGPU",
   "line": 26,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGSKINGPU: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGPAGEW",
   "line": 26,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGPAGEW: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGWRECK",
   "line": 26,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGWRECK: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGWALL",
   "line": 26,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE DMGWALL: FAIL"
+  ],
+  "rows": [
+   "  FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)",
+   "  FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)"
+  ]
  },
  {
   "id": "DMGLOOK",
   "line": 26,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGLOOK: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGHEAL",
