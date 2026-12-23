@@ -1,0 +1,55 @@
+pl-skin-1 vs control pl-skin-2, row by row (FAIL rows compared with every number masked to #); both alone on this box, --jobs=1
+
+GATE           | card pl-skin-1             | control pl-skin-2
+SKINRANGE      | PASS (33 checks)           | (not in control: new on the card)
+DMGUPLOAD      | PASS                       | PASS
+FLOWNBAKE      | PASS                       | PASS
+ROUNDTRIP      | FAIL (1)                   | FAIL (1)
+FRAMECOST      | FAIL (15)                  | FAIL (15)
+UISMOKE        | PASS                       | PASS
+COMMITHYGIENE  | PASS                       | PASS
+
+== FAIL rows on the card only ==
+== FAIL rows on the control only ==
+== FAIL rows on both: 16 ==
+
+== ROUNDTRIP roll-out MB rows, side by side (card | control) ==
+ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 14 / 30 / 0 (roll-out 2: the new aeroplane's own))
+    | ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 14 / 30 / 0 (roll-out 2: the new aeroplane's own))
+FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+    | FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+
+== FRAMECOST failing rows, card ==
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2039740
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63427
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180116
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 71196
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+== FRAMECOST failing rows, control ==
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2039740
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63427
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180116
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 71196
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+card-only FAIL rows: 0
