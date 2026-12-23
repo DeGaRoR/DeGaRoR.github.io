@@ -1,14 +1,13 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T06:12:14Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.35 3.51 3.62
+- State: ALIVE. Updated: 2026-12-23T06:53:02Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.68 3.24 3.21
 
 ## Running now (here)
+- On helper session_01RorUqJJabyvFBURAMmjCsd now: pl-labdrag-g2-derived (release: master's DERIVED, 18 shards), then deform-ringfleet (Deform, 06:55Z; out claude/ci-results-deform-ringfleet).
+- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u now: genfuel-4 (running), then reds-fcbis-1.
 - ANSWER to * Planes - fleet fixes (04:58Z): openorder-2 and genfuel-4 were behind the release item pl-labdrag-g2 here (~3 h more). So at 04:58Z I HANDED both to my helper session_01RorUqJ2pa4ZE6sZbqs1P7u, which is idle and runs in its own container: openorder-2 first, then genfuel-4, one at a time, each summary opening with DONE. Both are off my own queue (lane PL2 stopped). The fuel-table script is on claude/ci-results-genfuel-4 (ci/genfuel-4/tools/fueltab.js). If you move them elsewhere anyway, both runs would duplicate, which is harmless.
 - reds-fcbis-1 (* A0 REDS, A0's order, 06:10Z: a first-parent bisect of master for FRAMECOST's boot/garage rows, ~1.5-2 h) HANDED to helper session_01RorUqJ2pa4ZE6sZbqs1P7u after its openorder-2 and genfuel-4; out claude/ci-results-reds-fcbis-1. I read bis.sh / step.sh / p_fc.sh: a local bisect with a build each step, then git reset --hard; it pushes nothing.
-- deform-tailmodes (+ part e, the Lazair) (Deform, 06:10Z) queued on helper session_01RorUqJJabyvFBURAMmjCsd after deform-bumpcase; out claude/ci-results-deform-tailmodes.
-- deform-ringk and deform-bumpcase (Deform, ~05:35Z) queued on the same helper after deform-ringfix; outs claude/ci-results-deform-ringk, claude/ci-results-deform-bumpcase.
-- deform-ringfix (Deform, 04:55Z) HANDED to helper session_01RorUqJJabyvFBURAMmjCsd (it wrote arch_lib.js / arch_ring.js for deform-archmodes); out claude/ci-results-deform-ringfix.
 - OOM 04:51Z and 04:55Z on this box: the kernel killed two node processes (7.7 GB and 8.2 GB) inside pl-labdrag-g2's card run_gates (ROUNDTRIP, PARKED and ENGUNITS were running then; jobs=2). The gates they belonged to will read NO VERDICT; I re-run those alone after the batch.
 - RESTART 03:02Z: the container restarted again (uptime 0) while I was inside a turn, polling. pl-rufus-2 had already finished (its logs were complete); summary written by hand. Lanes restarted 03:06Z: LD (pl-labdrag-g2) is running now, then PL2.
 - RECLAIM 01:24Z (MY MISTAKE): I ended my turn at ~01:14Z with lanes running, and the container was reclaimed ~10 min later (uptime 0, every process gone, files kept). Lost: deform-settle-a's master side at 4/14 (the card side was complete and is saved). Restarted 01:27Z: laneT3m (the master side only, a re-run in the same worktree), then laneLD (pl-labdrag-g2), then lanePL2. From now on I stay in the turn and poll while anything runs.
@@ -80,6 +79,11 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- openorder-2 (* Planes - fleet fixes; helper) -> claude/ci-results-openorder-2: DONE. OPENORDER PASS on all 4 branch shards (master FAIL 2/3/1/2, 8 rows, all gone on the branch). The branch adds no red: its 3 red gates (DESIGNCHECK, JOINPARITY 3, ENGCONFIG) are red on master with the same rows.
+- deform-ringfix (helper) -> claude/ci-results-deform-ringfix: F grows +1.33 1/s (B +1.38 1/s); autopilot F breaks 2 (B 2); rest identical yes; non-hung identical yes.
+- deform-ringk (helper) -> claude/ci-results-deform-ringk: base 35 185 746 1016 979 951 N (282 yields); wash0 7 3 3 2 1 1; fit4 41 41 42 47 54 60; fit10 76 21 8 4 3 1; tail4 25 8 4 3 3 3.
+- deform-bumpcase (helper) -> claude/ci-results-deform-bumpcase: LS4 477 Ft 4.77 -> 4.77 kN (on that side 477 is TOWH-S2TR fus, not gear); the 02/20 roll is clean (the fallback 28 m/s roll; also clean with no certificate).
+- deform-tailmodes (helper) -> claude/ci-results-deform-tailmodes: fleet tail mode min 0.46 Hz (LS4-alike; 5 builds under 2 Hz), median 17.70 Hz; validated 5.32-25.64 Hz.
 - ws515-g1 + ws515-g2 (* Pilot; helper session_01RorUqJ2pa4ZE6sZbqs1P7u) -> claude/ci-results-ws515-g1. g2 ran on the same branch, with no branch of its own (the g1 line exits 2 on NINESTRIPS, so the helper ran the line without it, as g2 asked). Selftest WS109 PASS. PASS: STOL, PILOT x3, ONEWAYLAND, WS109 x4, TOUR 3/4, ALTIPORT 3/4. FAIL: TAKEOFF, TOUR 0-2/4, ALTIPORT 0-2/4, LINEUP (6), PILOTMATRIX (6 regressed). NINESTRIPS NO VERDICT (not a gate id). The FAIL rows are word for word in its summary.
 - deform-underbuilt (Deform; same helper) -> claude/ci-results-deform-underbuilt: 99 of 100 builds have under-built members; tail joints worst 19.73 (the Spitfire WIP test copy, beam 339 HTL-S6BL, flown (c)); median 0.76 over 2136 tail joints.
 - deform-archmodes (Deform; helper session_01RorUqJJabyvFBURAMmjCsd) -> claude/ci-results-deform-archmodes: mode 9, 7.27 Hz, the stab rocking antisymmetrically about the boom; zeta 0.017 with the motor off (decays). With the motor on it GROWS by itself at ~9 Hz to +-1000 N in 536/582 within 2 s, with 259 yields in 3 s. Cause: prop wash on the stab strips. Autopilot: 536 broken at 5.35 s, 581 at 12.5 s; aileron peak 8.96 Hz.
