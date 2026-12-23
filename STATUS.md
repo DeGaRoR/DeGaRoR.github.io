@@ -785,6 +785,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-r47-b share b2 (master 30bc6dbc9): ARCHETYPES FAIL (1) / FAIL (3) / PASS / PASS, FLIGHTQ FAIL (1), SLOPE PASS, BETA PASS; 27 min, no cut; pushed f34ae395f. Share b3 (TOUR, ALTIPORT, DESTTO) started 09:29
 - ws553-a5 (HELPER-D): the 25-gate line wouldn't fit the cap (4/45 jobs in 50 min; OPENORDER's shards 10-17 min each), and a cut loses every verdict; stopped and rerun on the same built+applied tree in 5 lines (OPENORDER alone first), then master likewise. Already in: build 0, panelrules --selftest 0, --show exit 1, roster/digest/apply 0; --apply diffstat 42 files +826/-47 incl. built files (a cards-only diffstat added)
 - a0-reds2-2 card line SLOPE/PILOT/APSMOOTH pushed (HELPER-A ffa117d6e): PILOT PASS x3, SLOPE PASS, APSMOOTH PASS, no FAIL rows. (Note: APSMOOTH FAILs on master 30bc6dbc9 in reds-r47-b share b1.) The card's reds MISSIONFEAS, UNIFY, ALTIPORT, WS109 now running on master 30bc6dbc9
+- ws553-a5 (HELPER-D): one-line try stopped at 9/45 jobs (gates_branch_try1.log, no verdicts taken); cards-only diffstat 37 files +423/-29. Rerun since 10:01 in 5 lines per side, two lines at a time (4 cores, DERIVED shards take 6 GB heap each), branch then master
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
