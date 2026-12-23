@@ -448,8 +448,14 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
       const A = mkEnv(false), B = mkEnv(true);
       held = A[0] === true; resumed = A[1] === false; keptPause = B[0] === true && B[1] === true;
     }
-    row('CAR-UI', !cornOff && held && resumed && keptPause, 'driving, the corner buttons (map, view, photo, minimap) ' + (cornOff ? 'HIDDEN by a driveMode rule' : 'stay') +
-      '; the photo holds the moving car: ' + (held ? 'yes' : 'NO') + ', lets it go after: ' + (resumed ? 'yes' : 'NO') + ', a car the user paused stays paused: ' + (keptPause ? 'yes' : 'NO'));
+    // (the user 23 Dec: "Pause should also pause the vehicle" - a paused drive holds the world's clocks: FLYDIY_HELD, read by
+    //  render_world for the traffic, the sea, the trees, follows the drive's pause while it drives, the aeroplane's otherwise)
+    const hs = APP.match(/\{ const DMh = driveOn\(\); if \(typeof window !== 'undefined'\) window\.FLYDIY_HELD = ([^;]+); \}/);
+    let worldHeld = false;
+    if (hs) { const f = new Function('inGarage', 'DMh', 'running', 'userPaused', 'return ' + hs[1] + ';');
+      worldHeld = f(false, { paused: true }, true, false) === true && f(false, { paused: false }, false, true) === false && f(false, null, false, true) === true && f(false, null, true, false) === false && f(true, { paused: true }, false, true) === false; }
+    row('CAR-UI', !cornOff && held && resumed && keptPause && worldHeld, 'driving, the corner buttons (map, view, photo, minimap) ' + (cornOff ? 'HIDDEN by a driveMode rule' : 'stay') +
+      '; the photo holds the moving car: ' + (held ? 'yes' : 'NO') + ', lets it go after: ' + (resumed ? 'yes' : 'NO') + ', a car the user paused stays paused: ' + (keptPause ? 'yes' : 'NO') + '; a paused drive holds the world (FLYDIY_HELD: its traffic, sea, trees): ' + (worldHeld ? 'yes' : 'NO'));
   }
   row('CAR-LIVERY', /liveryRoot: ctx\.liverySpec \? ctx\.mesh/.test(driveSrc) &&
     /aeroSetCraft\(THREE, carRoot\.matrixWorld/.test(APP),
