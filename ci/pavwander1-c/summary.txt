@@ -1,0 +1,12 @@
+DONE - 5 gates: 4 PASS, 1 FAIL (PROGRAMS), 0 NO VERDICT; run exit 1; BATTERY: FAIL
+
+GATE lines (each gate's own):
+GATE MICRO: PASS
+GATE PAVEMENT: PASS
+GATE PROGRAMS: FAIL (1)
+GATE WORLDRENDER: PASS
+GATE COMMITHYGIENE: PASS
+
+FAIL rows (word for word):
+PROGRAMS:
+  FAIL 7 every material site declares its owner (userData.progOwner, MATLIB's owner argument, or a declaration just after)  (1 UNDECLARED: viewer/pavement.js:2771)
