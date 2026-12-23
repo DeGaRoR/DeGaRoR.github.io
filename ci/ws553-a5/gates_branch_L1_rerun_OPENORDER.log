@@ -1,0 +1,14 @@
+===== ALONE AGAIN 2026-12-23T10:18:32Z: node tools/run_gates.js --no-build --jobs=1 --verbose --only=OPENORDER
+=== OPENORDER ===
+GATE OPENORDER: 36 rows
+  the page up, 277 s
+      1 Piper Cub after the page's own: 27 s, 0 errors, 12 layers drawn
+(exit code null)
+
+──────── summary ────────
+OPENORDER FAIL   335.2 s
+total            335.2 s
+
+BATTERY: FAIL — never deliver red.
+Terminated
+===== EXIT 1 2026-12-23T10:24:07Z

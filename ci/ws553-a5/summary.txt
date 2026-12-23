@@ -1,4 +1,4 @@
-RUNNING ws553-a5  PASS 6 / FAIL 2 / NO VERDICT 0 (ENV 1)
+RUNNING ws553-a5  PASS 6 / FAIL 2 / NO VERDICT 1 (ENV 1)
 ws553-a5 (WORKER-2, from A0 Assist on A0's order, for * Garage · phone UI): job file ws553-a5.txt on claude/a0-hp3-jobs f5b2cbc8f. branch = 236ed5573 (claude/ws553-dash-a-r1, on master 30bc6dbc9), built here, then the file's lines in flyDiy/ (panelrules --show/--selftest, roster, digest, --apply, git diff --stat); master = 30bc6dbc9, its committed build (not built)
 first try: the whole list as one line on the branch side was STOPPED by me at 9/45 jobs, on WORKER-2's word (run_gates prints the GATE lines only at the end, so a cut at the cap would lose them all); its log is gates_branch_try1.log, no verdicts taken from it
 rerun on the SAME trees (branch: already built and --applied, not rebuilt or re-applied; master: its committed build), in five lines, each its own process, at most 2 at once (4 cores): node tools/run_gates.js --no-build --jobs=2 --verbose --only=<line>, cap 100 min each; a gate with no GATE line (or cut) ran once more alone --jobs=1, cap 100 min
@@ -10,7 +10,7 @@ rerun on the SAME trees (branch: already built and --applied, not rebuilt or re-
 verdicts from each gate's own GATE lines only; columns: gate, branch, master
 
 Every GATE line, branch vs master:
-  OPENORDER     not run yet not run yet | branch L1: not run yet  || master L1: not run yet
+  OPENORDER     OTHER       not run yet | branch L1: GATE OPENORDER [shard 0/4]: 36 rows / GATE OPENORDER [shard 1/4]: 36 rows / GATE OPENORDER [shard 2/4]: 36 rows / GATE OPENORDER [shard 3/4]: 36 rows  | alone again --jobs=1: GATE OPENORDER: 36 rows  || master L1: not run yet
   PANELRULES    FAIL        ENV         | branch L2: GATE PANELRULES: FAIL (1) in 90.1 s  || master not a gate on master: left out of the master line
   PANEL         PASS        not run yet | branch L2: GATE PANEL: PASS  || master L2: not run yet
   GPSFACE       FAIL        not run yet | branch L2: GATE GPSFACE: FAIL  || master L2: not run yet
@@ -37,6 +37,7 @@ Every GATE line, branch vs master:
   COMMITHYGIENE not run yet not run yet | branch L5: not run yet  || master L5: not run yet
 
 the gates that differ:
+  OPENORDER: branch OTHER / master not run yet
   PANEL: branch PASS / master not run yet
   GPSFACE: branch FAIL / master not run yet
   DASH: branch PASS / master not run yet
