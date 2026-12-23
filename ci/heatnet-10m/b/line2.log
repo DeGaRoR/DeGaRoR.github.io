@@ -1,0 +1,311 @@
+[run_gates] 0/7 jobs done · running RADIALDIV 30 s, FLIGHTQ 30 s
+[run_gates] 0/7 jobs done · running RADIALDIV 60 s, FLIGHTQ 60 s
+[run_gates] 1/7 jobs done · running RADIALDIV 90 s, SKIS 14 s
+[run_gates] 1/7 jobs done · running RADIALDIV 120 s, SKIS 44 s
+[run_gates] 1/7 jobs done · running RADIALDIV 150 s, SKIS 74 s
+[run_gates] 1/7 jobs done · running RADIALDIV 180 s, SKIS 104 s
+[run_gates] 1/7 jobs done · running RADIALDIV 210 s, SKIS 134 s
+[run_gates] 1/7 jobs done · running RADIALDIV 240 s, SKIS 164 s
+[run_gates] 1/7 jobs done · running RADIALDIV 270 s, SKIS 194 s
+[run_gates] 1/7 jobs done · running RADIALDIV 300 s, SKIS 224 s
+[run_gates] 2/7 jobs done · running RADIALDIV 330 s, UISMOKE-PHONEFLY 13 s
+[run_gates] 2/7 jobs done · running RADIALDIV 360 s, UISMOKE-PHONEFLY 43 s
+[run_gates] 2/7 jobs done · running RADIALDIV 390 s, UISMOKE-PHONEFLY 73 s
+[run_gates] 3/7 jobs done · running RADIALDIV 420 s, ROUTE/0 6 s
+[run_gates] 3/7 jobs done · running RADIALDIV 450 s, ROUTE/0 36 s
+[run_gates] 3/7 jobs done · running RADIALDIV 480 s, ROUTE/0 66 s
+[run_gates] 3/7 jobs done · running RADIALDIV 510 s, ROUTE/0 96 s
+[run_gates] 3/7 jobs done · running RADIALDIV 540 s, ROUTE/0 126 s
+[run_gates] 3/7 jobs done · running RADIALDIV 570 s, ROUTE/0 156 s
+[run_gates] 3/7 jobs done · running RADIALDIV 600 s, ROUTE/0 186 s
+[run_gates] 3/7 jobs done · running RADIALDIV 630 s, ROUTE/0 216 s
+[run_gates] 3/7 jobs done · running RADIALDIV 661 s, ROUTE/0 246 s
+[run_gates] 3/7 jobs done · running RADIALDIV 691 s, ROUTE/0 276 s
+[run_gates] 3/7 jobs done · running RADIALDIV 721 s, ROUTE/0 306 s
+[run_gates] 3/7 jobs done · running RADIALDIV 751 s, ROUTE/0 336 s
+[run_gates] 3/7 jobs done · running RADIALDIV 781 s, ROUTE/0 366 s
+[run_gates] 3/7 jobs done · running RADIALDIV 811 s, ROUTE/0 396 s
+[run_gates] 3/7 jobs done · running RADIALDIV 841 s, ROUTE/0 426 s
+[run_gates] 4/7 jobs done · running RADIALDIV 871 s, ROUTE/1 12 s
+[run_gates] 4/7 jobs done · running RADIALDIV 901 s, ROUTE/1 42 s
+[run_gates] 4/7 jobs done · running RADIALDIV 931 s, ROUTE/1 72 s
+[run_gates] 4/7 jobs done · running RADIALDIV 961 s, ROUTE/1 102 s
+[run_gates] 4/7 jobs done · running RADIALDIV 991 s, ROUTE/1 132 s
+[run_gates] 4/7 jobs done · running RADIALDIV 1021 s, ROUTE/1 162 s
+[run_gates] 4/7 jobs done · running RADIALDIV 1051 s, ROUTE/1 192 s
+[run_gates] 4/7 jobs done · running RADIALDIV 1081 s, ROUTE/1 222 s
+[run_gates] 4/7 jobs done · running RADIALDIV 1111 s, ROUTE/1 252 s
+[run_gates] 4/7 jobs done · running RADIALDIV 1141 s, ROUTE/1 282 s
+[run_gates] 4/7 jobs done · running RADIALDIV 1171 s, ROUTE/1 312 s
+[run_gates] 4/7 jobs done · running RADIALDIV 1201 s, ROUTE/1 342 s
+[run_gates] 4/7 jobs done · running RADIALDIV 1231 s, ROUTE/1 372 s
+[run_gates] 4/7 jobs done · running RADIALDIV 1261 s, ROUTE/1 402 s
+[run_gates] 4/7 jobs done · running RADIALDIV 1291 s, ROUTE/1 432 s
+[run_gates] 5/7 jobs done · running RADIALDIV 1321 s, ROUTE/2 9 s
+[run_gates] 5/7 jobs done · running RADIALDIV 1351 s, ROUTE/2 39 s
+[run_gates] 5/7 jobs done · running RADIALDIV 1381 s, ROUTE/2 69 s
+[run_gates] 5/7 jobs done · running RADIALDIV 1411 s, ROUTE/2 99 s
+[run_gates] 5/7 jobs done · running RADIALDIV 1441 s, ROUTE/2 129 s
+[run_gates] 5/7 jobs done · running RADIALDIV 1471 s, ROUTE/2 159 s
+[run_gates] 5/7 jobs done · running RADIALDIV 1501 s, ROUTE/2 189 s
+[run_gates] 5/7 jobs done · running RADIALDIV 1531 s, ROUTE/2 219 s
+[run_gates] 5/7 jobs done · running RADIALDIV 1561 s, ROUTE/2 249 s
+[run_gates] 5/7 jobs done · running RADIALDIV 1591 s, ROUTE/2 279 s
+[run_gates] 5/7 jobs done · running RADIALDIV 1621 s, ROUTE/2 309 s
+[run_gates] 5/7 jobs done · running RADIALDIV 1651 s, ROUTE/2 339 s
+[run_gates] 6/7 jobs done · running RADIALDIV 1681 s
+[run_gates] 6/7 jobs done · running RADIALDIV 1711 s
+[run_gates] 6/7 jobs done · running RADIALDIV 1741 s
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+GATE RADIALDIV: FAIL (3)
+(exit code 1)
+=== FLIGHTQ ===
+1. the summary (pilotFqSummary)
+  ok     a steady circuit passes every row: fq.pitch 2, fq.bank 4, fq.vs 0.25, fq.att 24 / 12 / -6, fq.speed 1.2, fq.stops 0 % / 0 s
+  ok     a pitch swing past 8 deg (porpoising): fq.pitch fails, and only it
+  ok     wing rock past 15 deg: fq.bank fails, and only it
+  ok     a vertical speed scatter past 1 m/s: fq.vs fails, and only it
+  ok     a bank of 50 deg: fq.att fails, and only it
+  ok     the nose -25 deg down: fq.att fails, and only it
+  ok     0.95 x the stall speed: fq.speed fails, and only it
+  ok     the elevator on its stop 20 % of the flight: fq.stops fails, and only it
+  ok     between the two bounds: a warning, not a fail (6.5 deg)
+  ok     no settled leg (15 s): said, not judged
+  ok     nothing airborne: no verdict
+2. the judge (bench.js flight)
+  ok     the flight card loaded (bench.js)
+  ok     an arrival that flew well certifies: FLEW THE CIRCUIT
+  ok     an arrival that flew badly does not: ARRIVED, BUT FLEW BADLY - Not certified - it landed, but flew badly: pitch held on the settled leg (15 deg; the nose within 5 deg of its own trend (fails past 8)) - a pitch oscillation: 
+  ok     a warning certifies (FLEW THE CIRCUIT)
+  ok     a hand-flown arrival keeps "a landing is a landing" (ARRIVED, BY HAND)
+  ok     a report from before the measure keeps the arrival's rule
+  ok     no arrival, no certificate (REJECTED TAKEOFF)
+3. the recorder only reads
+  ok     fqStep writes no control, changes no phase, engages no mode (1652 chars scanned)
+  ok     it runs every step and keeps report.quality fresh
+4. flown: the pilot's own circuit on the default field
+  ok     the user's Cub flies a clean circuit - pass: pitch 2.1, bank 4.8, vs 0.25, att 24 / 8 / -12, speed 1.21, stops 0 % / 0 s
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+5. the rudder row (genRudderHold)
+  ok     the Risen's case (Cn_beta -0.001): no steady sideslip to hold: the weathercock stability is -0.0010 per rad (it must be above 0), so the aeroplane does not return to the wind and full rudder starts a yaw that keeps growing
+  ok     Cn_beta exactly 0: no sideslip held, fail
+  ok     a tiny positive Cn_beta: printed capped at the fin's stall - full rudder holds more than 34.38 deg of sideslip at 74.88 km/h (past the fin's stall: counted as 34.38)
+  ok     an ordinary fin: full rudder holds 19.1 deg of sideslip at 74.88 km/h
+  ok     the user's Cub's row is what it was: 13.62 kt, full rudder holds 19.68 deg of sideslip at 74.88 km/h
+GATE FLIGHTQ: FAIL (1)
+(exit code 1)
+=== ROUTE ===
+--- shard 0/3 (444.7 s) ---
+model: ok
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 944 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:cub: ok (139 s) [shard 0/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 985 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:dest: ok (157 s) [shard 0/3]
+  fly:cub/student: WP1 89 m of 174, +3.9 m
+  fly:cub/student: WP2 165 m of 258, -5.9 m
+  fly:cub/student: WP3 33 m of 150, -0.1 m
+  fly:cub/student: WP4 21 m of 150, -0.8 m
+  fly:cub/student: WP5 0 m of 150, +1.7 m
+  fly:cub/student: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 952 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.17 m/s past); route 80-632 s, min 151 m agl, reversals 52.5/45.6
+  persona:student: ok (132 s) [shard 0/3]
+ROUTE: 0 failure(s), 444 s [shard 0/3]
+GATE ROUTE: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (453.6 s) ---
+fly:jodel: WP1 63 m of 150, +3.5 m
+  fly:jodel: WP2 142 m of 232, -6.0 m
+  fly:jodel: WP3 30 m of 150, -0.3 m
+  fly:jodel: WP4 20 m of 150, -0.5 m
+  fly:jodel: WP5 0 m of 150, +1.3 m
+  fly:jodel: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>LOITER in 759 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.56 m/s past); route 102-609 s, min 151 m agl, reversals 2.0/15.2
+  fly:jodel: 1 failed (161 s) [shard 1/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 985 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:dest-air: ok (141 s) [shard 1/3]
+  fly:cub/hamfist: WP1 76 m of 150, +4.5 m
+  fly:cub/hamfist: WP2 114 m of 201, -5.6 m
+  fly:cub/hamfist: WP3 26 m of 150, +0.5 m
+  fly:cub/hamfist: WP4 17 m of 150, -1.5 m
+  fly:cub/hamfist: WP5 0 m of 150, +2.6 m
+  fly:cub/hamfist: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.1 s (worst 0.51, the hand-over's first 10 s -0.36 m/s past); route 82-632 s, min 149 m agl, reversals 103.0/87.7
+  persona:hamfist: ok (151 s) [shard 1/3]
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+ROUTE: 1 failure(s), 453 s [shard 1/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (346.2 s) ---
+fly:metal: WP1 113 m of 183, +5.2 m
+  fly:metal: WP2 324 m of 433, -9.5 m
+  fly:metal: WP3 63 m of 150, -1.2 m
+  fly:metal: WP4 38 m of 150, -1.4 m
+  fly:metal: WP5 0 m of 150, +1.9 m
+  fly:metal: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 710 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.50 m/s past); route 84-428 s, min 151 m agl, reversals 2.3/23.9
+  fly:metal: 2 failed (209 s) [shard 2/3]
+  fly:cub/club: WP1 76 m of 156, +4.0 m
+  fly:cub/club: WP2 128 m of 216, -5.7 m
+  fly:cub/club: WP3 27 m of 150, -0.5 m
+  fly:cub/club: WP4 17 m of 150, -1.0 m
+  fly:cub/club: WP5 0 m of 150, +1.3 m
+  fly:cub/club: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.10 m/s past); route 80-630 s, min 151 m agl, reversals 5.6/4.8
+  persona:club: ok (137 s) [shard 2/3]
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
+ROUTE: 2 failure(s), 346 s [shard 2/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+(exit code 1)
+=== UISMOKE-PHONEFLY ===
+the welcome: a rig on localhost and ?mode=sandbox skip every screen, FLYDIY_MODE 'sandbox', nothing held
+the career flag: ?career=1 and ?mode=career -> FLYDIY_MODE 'career' (no screen); ?career=10 / ?career=0 -> the sandbox; the career READY (G2740); ?mode=career chooses a career (FLYDIY_CAREER_ID), ?career=1 none (G3360)
+the career flag in app.js: 36 calls into the career outside its page half, every one behind CAREER_DEV (?career=1 -> flydiy.career.dev; the welcome career -> flydiy.career.<FLYDIY_CAREER_ID>; the sandbox keeps flydiy.player)
+the wallet in app.js: 10 calls into the economy outside its page half, every one behind CAREER_DEV; the save asks first (the sandbox: never)
+the story in app.js: 15 calls into the story outside its page half, every one behind CAREER_DEV; the half behind STORY_PAGE (the player's career; ?career=1 keeps none)
+the loading view in app.js: behind ?career=1 / ?freight=1 (FREIGHT_PAGE), the door and the entry with it; the stop carries the accepted items; freight_load.js lazy
+the strapped load in app.js: behind ?career=1 / ?freight=1, aboard at the roll-out after the fingerprint, off in the shed, the stop's next stage; freight_strap.js lazy
+map: the map screen and its pack are lazy names only (no static tag, nothing inlined)
+map: the MAP entry: none in the sandbox (no flag, ?map=10, ?scenery=1); one with ?map=1 or in the career mode; nothing of the screen fetched before the press, then the pack and the screen
+map: the list is the whole interface (no right panel, no provider tabs; the switch Contracts · Fleet · Pilots · Market on top): 11 rows (type dot, title, pay, mark), the customers the contractor sections (2 + 3 + 2 + 2 + 2 = 11), coloured by type {"survey":2,"cargo":6,"pax":1,"build":2}
+map: every paragraph (11): who + what + the pay, the runways condensed ("Copperhead Mine Street 250 × 18 m gravel, 347 m up → Greywater Dock 1 500 m water lane · 14 km"), the ✗'s reason, ONE button (Track); no per-plane table
+map: ✓ / ✗ only on surface vs gear against the fleet: parts ✗ "No one plane of yours lands on both water and land (Copperhead Mine Street, Greywater Dock)."; payload / seats / runs never move a mark; an amphibian clears them; wheels-only ✗ water, floats-only ✗ land; builds unmarked
+map: the place filter: 31 places (Jolene AFB 8, Fishing Village Strip 2, Greywater Dock 2, Cedar Harbour Seaplane Base 2, Copperhead Mine Street 4, East Point Clearing 1, Skyline Altiport 3, Cannery Runway 0, Old Community Runway 0, New Community Runway 0, Mountainside Strip 0, Hiking Strip 0, Cabin Strip 0, Cabin Lake 0, Ardent Altiport 0, Cove Land 0, Cove Sea 0, Cabin Lake Meadow 0, The Ridge 0, Bear Hilltop 0, Forest Air Club 0, Plateau Wild Strip 0, Top of the World Strip 0, Barely A Strip 0, Sand Bar 0, High Lake 0, Pacific Airfield 0, Pacific Airfield Gravel 0, Long Lake 0, Glider Field 0, Deer's Bar 0), each listing exactly the contracts involving it, under "At <place> ✕"
+map: Track: one gesture accepts and tracks, a second tap untracks; the tracked row starred
+map: the map: a badge per place at the fit (19 px), names + 22 hotspots from the second step (24 px), rings + counts + places + runway facts closer (34 px), close up every runway at true scale (Jolene AFB 13/31 and 02/20 with their designators; the lane buoyed, the gravel edge-marked); the open contract ringed in its type colour
+map: the infrastructure: at the fit 16 settlements, 92 main roads, the tramway (2 stations); from 2x all 138 roads (1 tracks dashed); from 3x 427 houses + 195 site footprints; the bands 0 / 1 / 2 by zoom; the labels from the middle zoom clear of the badges (the town and the cannery named once); nothing of it a tap target, pointer-events none
+map: no auto-zoom: opening a row (any list), the switch, a marker or a place filter leaves the view as it was
+map: the gear rule equals 25_airfield.js stripAllows on the 8 strips x 4 gears
+map: ONE LOOK: the screen reads editor.css's 17 --ed-* tokens (16 used, none restated, no --mm-* left); IBM Plex Sans upright everywhere (33 font rules, no serif face / italic / IM Fell / Georgia); the verbs .verb.pri / .verb, the selects the rows', the switch the segmented control, the zoom and scale the plate; the labels by size and weight (town 700 16 px > village 14 > works 12.5)
+map: NOHOVER: no title= / hover in the map screen or its entry; R1: every target >= 48 px; R20: the map (none) and the list / sheet (pan-y) apart; no image drag or text selection; the picture is the user's AI map (media/map/jolene_art.1b6f317e.jpg)
+map: the real record (a new career, careerNew + careerMapRecord): 20 rows (4 + 4 + 4 + 4 + 4), every paragraph contractPay's pay, both ends, no unresolved key, ONE Track; the voucher's Cub (wheels) marks 3 water jobs ✗, the rest ✓
+map: the real fleet: the Cub judged by its certificate's gear, a kit not read yet left out; both drawn where they stand; the aerobatic box held out
+map: the night line (G2665): 6 night jobs on new careers' maps, each paragraph states its window, every runway lit / unlit and the moon ("arrive 00:00-01:00 · Old Community Runway lit · Copperhead Mine Street lit · crescent moon, down · night pay +15 %, moonless +20 %"); 1 unlit water jobs at night ✓ for a fleet on floats (never a ✗)
+map: MAP-GROUP (G2710): 7872 group x sort x filter views (each filter at each value, every pair, with and without the place filter; the fixture and the real record) deterministic and order-proof; the sections in the legend's / CONTRACT_PROVIDERS' order, shown + hidden = the unfiltered count, each filter's "n hidden" its own; the order monotone, ties by id; the tracked row first and never gone (5024 times outside the filters, marked); ✓ / ✗ unchanged; 4 night jobs tagged; the map's rings and badges follow the list (31 places dimmed by "water")
+map: MAP-EDGE (G2730): the painting's edge sampled as a ring (48 segments a side, the outer 0.3-1.5 %, the img's look saturate(1.08) contrast(1.02) applied; the band's mean exactly, 2.9 levels from the sea under the waves, the land unseen), ONE 374x457 canvas in the stage (the painting's transform; baked once per painting in a worker - the same functions, byte for byte - or after the img's decode, never in place()), faded over 397 px (14 %) with a 43 px rim over the painting; the outer colour = the page's #004279 exactly (max 0 over 5416 texels); the seam <= 1 levels, the fade's steps <= 2, the painting untouched inside the rim; no pointer
+map: the Fleet: 2 rows (✈, the name, the payload), the paragraph "Tied down at Jolene AFB 13/31. 2 seats · 90 kg payload · on wheels · 375 km range · 113 km/h Not certified: run the bench", no button; the place filter; a marker per aeroplane at its base, sized to the zoom (17 -> 31 px)
+map: the Pilots (real record): Brian (hired), Bryce (4000), Remy (1500), Megan (7000); a row each (initials, the name, flights / the fee), the paragraph (the line, flies like, the traits, the place), Hire or Flies next + Fire; kit a marker at HOME; the fixture: with the career
+map: the Market: 4 models of 4 makers (validated builds only; seats, payload, gear, range, the price, the gear chosen here, ONE Buy / Take free in the sandbox; the voucher pays a stock Scout), 4 used listings (where they stand, the facts, the price, Buy where it stands), each a marker at its aerodrome; the drawing board rows
+the loading screen: 23 steps in order, lifted on frame 0
+the sandbox without the flag: no FLYDIY_CAREER, no career plate
+the sandbox without the flags: no FLYDIY_FREIGHT, no LOAD entry
+the sandbox without the flags: no FLYDIY_STRAP, no strap drawing
+the boot without an armed route: the door up (window.ROUTE_DRAW), route_draw.551be74d.js never asked for
+the sandbox without the flag: no FLYDIY_ECON, no wallet line
+Error: the phone test flight is not on the test field (flat true)
+    at phoneFlyChecks (/tmp/claude-0/s/480010923530/scratchpad/wt/Hn/flyDiy/tools/test_ui_smoke.js:584:68)
+    at /tmp/claude-0/s/480010923530/scratchpad/wt/Hn/flyDiy/tools/test_ui_smoke.js:834:19
+    at Object.<anonymous> (/tmp/claude-0/s/480010923530/scratchpad/wt/Hn/flyDiy/tools/test_ui_smoke.js:1956:3)
+GATE UISMOKE: FAIL
+(exit code 1)
+=== SKIS ===
+1 ABSENT IS AS TODAY (the core before the skis, to the bit)
+  ok   builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 92c4c3242a44 / 4ca749961afd)
+  ok   builds/cub_2026-09-20_corrected.json: no ski key, no parts.ski
+  ok   builds/jodel_2026-09-20_corrected.json: def 9ea24a29c4b0, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base 9ea24a29c4b0 / c9f7b25e9ea7 / d2c30578b0e1)
+  ok   builds/jodel_2026-09-20_corrected.json: no ski key, no parts.ski
+  ok   tools/fixtures/test_copies/cessnaMetal (1).json: def 2338b1dd0e7f, sheet 9e05ebe66589, 300 steps 9d2f1c78cee2 (base 2338b1dd0e7f / 9e05ebe66589 / 9d2f1c78cee2)
+  ok   tools/fixtures/test_copies/cessnaMetal (1).json: no ski key, no parts.ski
+  ok   bugReports/cessnaFloatsWOrks.json: def d007f378c201, sheet cf274d3c334c, 300 steps 84d8e4a015f8 (base d007f378c201 / cf274d3c334c / 84d8e4a015f8)
+  ok   bugReports/cessnaFloatsWOrks.json: no ski key, no parts.ski
+  ok   tools/fixtures/build_v7_ultralight_2026-09-05.json: def 2c9a9cf687e9, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)
+  ok   tools/fixtures/build_v7_ultralight_2026-09-05.json: no ski key, no parts.ski
+  ok   tools/fixtures/test_copies/superpetrel_V4_1.json: def ca02248bb6d2, sheet 92c375c98868, 300 steps c23f52c66f3b (base ca02248bb6d2 / 92c375c98868 / c23f52c66f3b)
+  ok   tools/fixtures/test_copies/superpetrel_V4_1.json: no ski key, no parts.ski
+  ok   builds/candidates/carbon_cub_ss.json: def 951fb723ce84, sheet 924834f2cdda, 300 steps fb7e5546378d (base 951fb723ce84 / 924834f2cdda / fb7e5546378d)
+  ok   builds/candidates/carbon_cub_ss.json: no ski key, no parts.ski
+2 THE SPEC: where a ski can be, its bounds, the latent rows
+  ok   a taildragger keeps its plain ski
+  ok   floats: the ski key dropped
+  ok   a merge's null: no key
+  ok   an unknown kind is plain, the bounds hold (L 6 / W 0.08 / ped kept, prot and drop are not a plain ski's): {"kind":"plain","L":6,"W":0.08,"ped":0.3,"third":{"L":0.2}}
+  ok   a wheel-ski: drop and cycle bounded, prot kept, no pedestal row
+  ok   normalising a normalised ski changes nothing
+  ok   the join's nulls drop: {"kind":"plain","L":1.7,"W":0.3}
+  ok   a ski wears no spat (the drawn skis have none)
+  ok   genStolCageOff: the ski rows at "no skis" and the preview are absent (s1R)
+  ok   a ski build keeps its rows, never its preview (gearSki,skiL,s1R)
+  ok   the cage saves no ski row at its default (CAGE_DEFAULT_ABSENT) and never the preview (cageToSpec)
+3 MASS, PRICE AND DRAG PAID
+  ok   plain < penetration < wheel-ski: 13.9 / 18.9 / 29.1 kg, $3890 / 7598 / 17851, CdA 0.114 / 0.131 / 0.173 m2
+  ok   a plain ski replaces its wheel: gear 40.0 kg -> 34.2 (two 9.3 kg tundras off, two 5.6 kg skis on, the tail ski)
+  ok   a wheel-through ski adds to its wheel: gear 59.4 kg
+  ok   the price paid: gear $3848 -> plain $4952, wheel-ski $21732
+  ok   the flown CdA: 0.7814 -> plain 0.6603 (the tundras' drag off) / penetration 0.9120 / wheel-ski 0.9546 m2
+  ok   the aeroplane: 562.1 kg -> plain 555.7, wheel-ski 595.2
+  ok   the PC-6's wheel-ski kit: 145.8 kg (the references: 100-150 kg), $56736
+  ok   an unsized ski is the SS2300 scaled to bear its share at 8000 Pa: 1.21 x 0.275 m, 0.312 m2 bearing, for ~553 kg
+4 WHAT IS DRAWN FLIES (the game's load door: the editor draws, the join measures)
+  ok   the Carbon Cub: the SS2300 as drawn, a wheel-ski - its tyre through the cutout ({"kind":"retract","L":2.007,"W":0.457,"tip":0.09,"at":0.585,"inc":3,"skin":0.051,"skinL":0.025,"beam":0.57,"notchAt":0.49,"mat":null,"ped":null,"prot":0.03,"drop":0.06,"time":null,"third":{"L":0.6,"W":0.17,"tip":0.027,"at":0.55,"skin":0.02,"skinL":0.01,"prot":0.06}})
+  ok   the Carbon Cub: the tyre (0.74 x 0.34 m) passes the cutout at its lowest with 1.5 cm to the outline (the cutout from 39 % of the length, the tyre 0.266 m off the shell's centreline)
+  ok   the PC-6: the tyre (0.69 x 0.29 m) passes the cutout at its lowest with 1.5 cm to the outline (the cutout from 44 % of the length, the tyre 0.275 m off the shell's centreline)
+  ok   the SS2300 weighs its 27 lb with rigging on its own outline (0.930 m2 of skins, fixed beside its wheel); as the Cub's wheel-ski (its slide and jack, the cutout grown for the 31" tyre: 0.889 m2) 15.43 kg a ski
+  ok   the PC-6: a wheel-ski as drawn, its tail ski through its wheel ({"kind":"retract","L":2.9,"W":0.66,"tip":0.131,"at":0.585,"inc":3,"skin":0.07,"skinL":0.035,"beam":0.57,"notchAt":0.49,"mat":"alu","ped":null,"prot":0.03,"drop":0.06,"time":null,"third":{"L":0.95,"W":0.28,"tip":0.043,"at":0.55,"skin":0.02,"skinL":0.01,"prot":0.06}})
+  ok   the flown ski is the drawn one (length, toe)
+  ok   the drawn ski is a flown part (the join's edSki parts, app.js's ski rigs on the solver's pitch and selector)
+5 THE AREA SETS THE PRESSURE (a powder layer over HOME)
+  ok   the sinkage falls as the ski grows: 0.6 x 0.12 m 29.6 cm, 1.1 x 0.2 m 18.7 cm, 1.7 x 0.305 m 11.9 cm
+  ok   a well-sized ski sinks 11.9 cm (< 12), the 0.6 x 0.12 m ski 29.6 (the layer: 30 cm)
+  ok   the Carbon Cub on its drawn skis lifts off in 82 m (9.7 s)
+  ok   ...on 0.6 x 0.12 m skis it never leaves (ABORT at 8.0 s, 1.3 m moved)
+6 NO WHEEL BRAKES ON STRAIGHT SKIS
+  ok   a straight-ski slide-out on packed snow: 60.6 m with the brake held as without - to the bit
+  ok   a wheel-ski with its skis up keeps its wheel brakes: 59.1 m rolled free, 7.1 braked
+7 THE WHEEL-SKI'S SELECTOR
+  ok   unset, the selector follows the surface: skis up on grass, down on powder
+  ok   the drawn ski rides it: -0.090 m up on grass, 0.000 down
+  ok   the pilot lowers them on the grass: down in 15.02 s (the kit's 15 s cycle)
+  ok   ...and the axles rise onto them: +6.0 cm (the ski's 6 cm below the tyre)
+8 THE BELLY POD ON THE CARBON CUB, END TO END (the garage's ventral cargo pod: spec.pod)
+  ok   the pod survives the game's load door and resolves: 2.10 m, 116 L, rated 65 kg, from 1.07 to 3.17 m aft of the firewall
+  ok   mass and balance: the shell 9.77 kg ($2912), 562.1 -> 574.4 kg, CG 20.0 -> 21.7 % MAC, static margin 0.232
+  ok   the pod full (65 kg): CG 30.5 % MAC, static margin 0.147
+  ok   the drag: axial CdA 0.7814 -> 0.8037 m2 (the pod 0.0220), the range -0.0 %
+  ok   the garage's readout: no red, clearances [["level",0.67],["threePoint",0.29]]
+  ok   the freight: without the pod 6 of 8 placed, with it 7 (flat0, flat1 in the pod, 24 of 65 kg)
+  ok   ...strapped onto the pod's own four nodes (2: a pod torn off takes its freight with it)
+  ok   the pod and the skis together: no red ([["level",0.67],["threePoint",0.29]])
+9 ONE SOFT GROUND - SNOW-MUD'S (its SURFACE codes, GROUND_SOFT, GROUND_SKI_MU; no second version)
+  ok   no second soft ground: world.soft and SOFT_GROUND are gone, the skis call SNOW-MUD's groundSinkPlate / groundSinkWheel
+  ok   with no fresh layer the rut is SNOW-MUD's plate law: 7.86 cm, between groundSinkPlate's 7.09 at rest (2.49 kN on 0.86 m2) and 9.10 at the settle's peak (3.72 kN)
+  ok   SNOW-MUD's row drives it: its powder 4 x softer, the ski 24.27 cm deep (n 1.6: x 2.38 expected)
+  ok   the skis write SNOW-MUD's readouts: out.softZ 10.1 cm = the deepest ski's 10.1 (the frame's substeps against its end; the dust's plough reads it)
+  ok   the plume's data (SNOW-MUD owns the plume): def.refs.skis [[92,0.56,2.06,true,"plain"],[93,0.56,2.06,true,"plain"],[94,0.21,0.62,false,"plain"]] in out.skiSink's order; no key without skis
+  ok   the sole slides on GROUND_SKI_MU (the snow rows are GROUND_SOFT's own); no ski row on the mud (no ski belongs there: its selector stays up)
+10 THE WHEEL-SKIS ANSWER THE PLAYER (the cycle by the kit's size, the cell that says it, the air clean)
+  ok   the cycle by the kit's size: the Carbon Cub's wheel-skis in 4.13 s (3.5-6), the PC-6's 15 s (unchanged)
+  ok   the join writes no fixed 15 s cycle into gear.ski (the kit's own, 29c_ski cycle)
+  ok   in the air the skis carry nothing: skiLoad [0,0,0], skiSink [0,0,0]
+  ok   ...and the main skis hang at the rigged incidence (3.0 deg): 3.0, 3.0 deg
+  ok   the PFD's wheel-skis cell: amber while they move, green down, the line "skis coming down 40 %" (app.js hudSki, body.html r-ski)
+  ok   a press flips from the aeroplane's selector (ctl.ski: the hand's or the autopilot's), not the hand's stale last value
+GATE SKIS: PASS
+
+──────── summary ────────
+RADIALDIV FAIL  1748.9 s
+FLIGHTQ   FAIL    76.3 s
+ROUTE     FAIL   453.6 s  [3 shards]
+UISMOKE-PHONEFLY FAIL    97.3 s
+SKIS      PASS   240.5 s
+total           2616.6 s
+wall            1748.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

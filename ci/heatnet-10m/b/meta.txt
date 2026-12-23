@@ -4,6 +4,9 @@ copy rc=0
 line B1 START 2026-12-23T19:19:29Z
 line B1 rc=1 END 2026-12-23T20:17:34Z
 line B2 START 2026-12-23T20:17:34Z
+line B2 rc=1 END 2026-12-23T20:46:43Z
+LINES END
+runner copy tools/run_gates_long.js deleted 2026-12-23T20:47:10Z; no gate had a missing GATE line, so no re-run
 nproc: 4
 node: v22.24.0
 commands (flyDiy/ of a new worktree):

@@ -2,29 +2,29 @@ PARTIAL - heatnet-10m (from * Engines · heat, a PHYSICS-REL ready): heatnet-10'
 Run as heatnet-10 ran: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=<line> (run_gates_long.js = run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000', made in each worktree, never committed); INSTANT alone at --jobs=1. All 38 are node; none was skipped.
 Split over three boxes at the same SHA: here/ (WORKER-9: the engine gates first), b/ (the baron-1 helper), c/ (the heads-1 helper). Branch side = claude/ci-results-heatnet-10's line logs (WORKER-7f), red rows read with the same reader. A red row = a line starting FAIL / REGRESSED, or an INSTANT row with DIFFER > 0. NOT RUN = not finished yet.
 
-master: 20 NOT, 14 FAIL, 4 PASS of 38 gates
+master: 23 FAIL, 10 NOT, 5 PASS of 38 gates
 
-gates with branch-only reds: TAKEOFF, RADIALDIV, LINEUP, FLIGHTQ, ROUTE, TOW, DMGGEAR, SKIS, DMGCLUSTERS, DMGSETTLE, DMGWALL, DMGDAMP, DMGTYRE, DMGSCAR, FRAMECOST, ROUNDTRIP, PAVEXACT, PATCHWORKER, REALREFS, PARTS, ENGUNITS, INSTANT
+gates with branch-only reds: TOW, SKIS, DMGWALL, DMGDAMP, DMGTYRE, DMGSCAR, FRAMECOST, ROUNDTRIP, PAVEXACT, PATCHWORKER, REALREFS, PARTS, ENGUNITS, INSTANT
 
 gate              master 30bc6dbc9          branch (heatnet-10, b14221be0)
 ------------------------------------------------------------------------------------
-TAKEOFF           NOT RUN                     FAIL [FAIL]
-RADIALDIV         NOT RUN                     FAIL [FAIL (3)]
+TAKEOFF           FAIL [FAIL]                 FAIL [FAIL]
+RADIALDIV         FAIL [FAIL (3)]             FAIL [FAIL (3)]
 TAXICLEAR         FAIL [FAIL (9) / FAIL (1) / FAIL (1) / PASS]  FAIL [FAIL (9) / FAIL (1) / FAIL (1) / PASS]
 ALTIPORT          FAIL [FAIL (2) / FAIL (2) / FAIL (4) / PASS]  FAIL [FAIL (2) / FAIL (2) / FAIL (4) / PASS]
 UNIFY             FAIL [FAIL / FAIL / FAIL / FAIL]  FAIL [FAIL / FAIL / FAIL / FAIL]
-LINEUP            NOT RUN                     FAIL [FAIL (6)]
+LINEUP            FAIL [FAIL (6)]             FAIL [FAIL (6)]
 TAILWHEEL         FAIL [FAIL (1)]             FAIL [FAIL (1)]
-FLIGHTQ           NOT RUN                     FAIL [FAIL (1)]
+FLIGHTQ           FAIL [FAIL (1)]             FAIL [FAIL (1)]
 DESTTO            FAIL [PASS / FAIL / PASS]   FAIL [PASS / FAIL / PASS]
-ROUTE             NOT RUN                     FAIL [PASS / FAIL / FAIL]
+ROUTE             FAIL [PASS / FAIL / FAIL]   FAIL [PASS / FAIL / FAIL]
 TOW               NOT RUN                     FAIL [FAIL / PASS / PASS]
-UISMOKE-PHONEFLY  NOT RUN                     NO VERDICT (no GATE line)
+UISMOKE-PHONEFLY  FAIL [FAIL]                 FAIL [FAIL / FAIL]
 TREECRASH         FAIL [PASS / FAIL / FAIL]   FAIL [PASS / FAIL / FAIL]
-DMGGEAR           NOT RUN                     FAIL [FAIL]
-SKIS              NOT RUN                     FAIL [FAIL (7)]
-DMGCLUSTERS       NOT RUN                     FAIL [FAIL]
-DMGSETTLE         NOT RUN                     FAIL [FAIL]
+DMGGEAR           FAIL [FAIL]                 FAIL [FAIL]
+SKIS              PASS [PASS]                 FAIL [FAIL (7)]
+DMGCLUSTERS       FAIL [FAIL]                 FAIL [FAIL]
+DMGSETTLE         FAIL [FAIL]                 FAIL [FAIL]
 DMGWALL           NOT RUN                     FAIL [FAIL]
 DMGDAMP           NOT RUN                     FAIL [FAIL (4)]
 DMGTYRE           NOT RUN                     FAIL [FAIL (5)]
@@ -49,12 +49,12 @@ INSTANT           NOT RUN                     FAIL [FAIL (4 row(s) differ)]
 
 ==== per gate: the branch's red rows against master's, word for word; then by name (numbers stripped)
 
-[TAKEOFF] master NOT RUN | branch FAIL -> BRANCH-ONLY ROWS
-  BRANCH-ONLY (1):
+[TAKEOFF] master FAIL | branch FAIL -> same rows as master (master's red)
+  word for word on both (1):
     FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 
-[RADIALDIV] master NOT RUN | branch FAIL -> BRANCH-ONLY ROWS
-  BRANCH-ONLY (3):
+[RADIALDIV] master FAIL | branch FAIL -> same rows as master (master's red)
+  word for word on both (3):
     FAIL mosquito: FLIGHT airborne inside 300 s
     FAIL mosquito_1: FLIGHT airborne inside 300 s
     FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
@@ -92,8 +92,8 @@ INSTANT           NOT RUN                     FAIL [FAIL (4 row(s) differ)]
     FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
     FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
 
-[LINEUP] master NOT RUN | branch FAIL -> BRANCH-ONLY ROWS
-  BRANCH-ONLY (6):
+[LINEUP] master FAIL | branch FAIL -> same rows as master (master's red)
+  word for word on both (6):
     FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
     FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
     FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
@@ -105,16 +105,16 @@ INSTANT           NOT RUN                     FAIL [FAIL (4 row(s) differ)]
   word for word on both (1):
     FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
 
-[FLIGHTQ] master NOT RUN | branch FAIL -> BRANCH-ONLY ROWS
-  BRANCH-ONLY (1):
+[FLIGHTQ] master FAIL | branch FAIL -> same rows as master (master's red)
+  word for word on both (1):
     FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
 
 [DESTTO] master FAIL | branch FAIL -> same rows as master (master's red)
   word for word on both (1):
     FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
 
-[ROUTE] master NOT RUN | branch FAIL -> BRANCH-ONLY ROWS
-  BRANCH-ONLY (3):
+[ROUTE] master FAIL | branch FAIL -> same rows as master (master's red)
+  word for word on both (3):
     FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
     FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
     FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
@@ -123,7 +123,10 @@ INSTANT           NOT RUN                     FAIL [FAIL (4 row(s) differ)]
   BRANCH-ONLY (1):
     FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
 
-[UISMOKE-PHONEFLY] master NOT RUN | branch NO VERDICT (no GATE line) -> same rows as master (master's red)
+[UISMOKE-PHONEFLY] master FAIL | branch FAIL -> same rows as master (master's red)
+  word for word on both (2):
+    Error: the phone test flight is not on the test field (flat true)
+    Error: the phone test flight is not on the test field (flat true)
 
 [TREECRASH] master FAIL | branch FAIL -> same rows as master (master's red)
   word for word on both (3):
@@ -131,8 +134,8 @@ INSTANT           NOT RUN                     FAIL [FAIL (4 row(s) differ)]
     FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
     FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
 
-[DMGGEAR] master NOT RUN | branch FAIL -> BRANCH-ONLY ROWS
-  BRANCH-ONLY (6):
+[DMGGEAR] master FAIL | branch FAIL -> same rows as master (master's red)
+  word for word on both (6):
     FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
     FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
     FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
@@ -140,7 +143,7 @@ INSTANT           NOT RUN                     FAIL [FAIL (4 row(s) differ)]
     FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
     FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
 
-[SKIS] master NOT RUN | branch FAIL -> BRANCH-ONLY ROWS
+[SKIS] master PASS | branch FAIL -> BRANCH-ONLY RED GATE
   BRANCH-ONLY (7):
     FAIL builds/cub_2026-09-20_corrected.json: def 4f568e062d9f, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 92c4c3242a44 / 4ca749961afd)
     FAIL builds/jodel_2026-09-20_corrected.json: def d0da4394d5bc, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base 9ea24a29c4b0 / c9f7b25e9ea7 / d2c30578b0e1)
@@ -150,14 +153,14 @@ INSTANT           NOT RUN                     FAIL [FAIL (4 row(s) differ)]
     FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def 0802e007e052, sheet 92c375c98868, 300 steps c23f52c66f3b (base ca02248bb6d2 / 92c375c98868 / c23f52c66f3b)
     FAIL builds/candidates/carbon_cub_ss.json: def 253f2cd8daa1, sheet 924834f2cdda, 300 steps fb7e5546378d (base 951fb723ce84 / 924834f2cdda / fb7e5546378d)
 
-[DMGCLUSTERS] master NOT RUN | branch FAIL -> BRANCH-ONLY ROWS
-  BRANCH-ONLY (3):
+[DMGCLUSTERS] master FAIL | branch FAIL -> same rows as master (master's red)
+  word for word on both (3):
     FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
     FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
     FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
 
-[DMGSETTLE] master NOT RUN | branch FAIL -> BRANCH-ONLY ROWS
-  BRANCH-ONLY (2):
+[DMGSETTLE] master FAIL | branch FAIL -> same rows as master (master's red)
+  word for word on both (2):
     FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
     FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
 
