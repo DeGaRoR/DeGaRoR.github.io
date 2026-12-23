@@ -2124,7 +2124,9 @@ function doorBuild(P, fit, mech, swing, ctx, group, FS, AF, KT, CM) {
       wingF.push(f);
     }
   });
-  const darkM = (window.CAGE_MAT_OF && window.CAGE_MAT_OF('wheelWell')) || GG.gearMat('dark');
+  // (the doors' dark backs are a Bag mesh with no aStruct: the well's material on the surface branch 0, asked by name -
+  //  _cage_ui.js matOf, 8 Dec: the branch is in the key, or the cage's fielded wheelWell slot and this one swap by build order)
+  const darkM = (window.CAGE_MAT_OF && window.CAGE_MAT_OF('wheelWell', undefined, 0)) || GG.gearMat('dark');
   // each unit's LEG DOOR SHARE, its stowed plan footprint (u, v) = (z, -x): the leg from its trunnion and the wheel's half
   // on the trunnion's side of the axle, short of it by a fifth of the radius (GR, the user: "you put the whole part of
   // the cut on top of the wheel, of course, then the wheel wouldn't be able to roll because that would hit the ground ...
