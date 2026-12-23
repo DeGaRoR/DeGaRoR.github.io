@@ -323516,3 +323516,35 @@ physics should follow. These are arbitrary limits."), then "Cabin update and rod
 - THE CHEROKEE (left for the user): its cowl kept as drawn (no widening, the user 22:12) - 266 engine verts outside, worst 41 mm at z 3.63, bearing 19 deg (the front plates' lower outer corners). A real IO-360 fits a real Cherokee cowl, so the engine's place in the cowl is the likely fault; no cowl or engine move without the user.
 - heads-3 (A0, 23 Dec): GATE ENGHEADS cut at 900 s on a 4-core cloud box (heads-1's cloud table: two page boots in node). Split, nothing dropped: ENGHEADS = 1-7, A and the selftest (`--selftest --no-page`, 900 s), ENGHEADS-PAGE = 8 alone (`--page-only`, both boots, 40 min); each prints its own GATE line. heads-2's two fixes ride along: the engine part claims the six cover rows (GATE PARTS, heads-1's one card-only red) and 8 finds the heads' row by its key. Lands on the release cut (hp-test-3b), which carries width-1-3: the plates sit on the makers' widths.
 - heads-4 (the user 23 Dec ~01:45: "The cylinder settings should be in the normal menu if possible, not under the generator and the custom engine"): the cylinder plate rows (cover plate + its five sizes) are installation rows now - shown under every catalogue FLAT engine, absent = the engine's own plate (the row shows it: a function `absent`, _cage_ui.js absentOf), set = it rides over the preset; engResolve reads none (GATE ENGID 11 gains the six rows on the catalogue 912). A preset that does not name a plate row takes it back to absent, so the last engine's plate never dresses the next. Fins, cylinder reach, the generic rocker sizes and the pushrods stay the custom engine's (no absent = preset state; showing them would draw a catalogue engine to what a save holds). THE CHEROKEE (list:109) flies the catalogue Lycoming IO-360 (engPreset 2), so it draws the IO-360's own plate (octagon, parallel valve) and the maker's width from the engine itself - the stock card and every saved copy alike, no card edit; its cowl clip is the user's.
+## WS-518: SIDE SCOOPS ON THE COWL; THE DART 40 TAKES THE PAIR AND CERTIFIES ON ITS COOLING (22-23 Dec 2026, * Planes)
+- The user, 22 Dec: "Add 2 side inlets to the dart 40 as proof of the new dev and show me", "we need to be able to move
+  them on the side", "control up, down and lateral individually ... separate for the bottom scoop and the lateral
+  ones", "Replace the dart with your middle version, and I'll move the scoops later", "Pair forward is OK"; ~23:15:
+  "Dart 40, you can enlarge the spinner inlet so you get it to certify".
+- THE ROWS (tools/_cowl_rows.js, a new group "Side scoops", g_scoop2): a mirrored pair of the chin scoop turned to the
+  flanks - on, facing (as the chin scoop / the propeller / the firewall), fore / aft (the mouth's station, reaching
+  past the firewall to 1.2), up / down (the mouth's height on the flank, -1 bottom line to +1 top line), in / out (sunk,
+  or proud on a skirt), and its own length, half-width, half-height, held section, tapers, angularity, mouth opening,
+  hug / rake, lip and duct. EVERY ROW ABSENT AT ITS DEFAULT: no saved build gains a key; each shape row shows the chin's
+  value until moved. tools/_cowl_gen.js: buildScoop1 (the chin) is the old buildScoop byte for byte and reads none of
+  the pair's keys; the pair reads only its own key, else the chin's.
+- THE COOLING: coolOpenings counts the pair's open mouths (x 2) - facing as the chin into scoop / scoopAlt, facing the
+  other way into scoopOpp / scoopOppAlt (62_gen_aero genCoolOpen: on a pusher whose chin faces the air, an outlet);
+  _cage_join writes scoopOpp / scoopOppAlt / scoopN into spec.cooling only when present.
+- THE DART 40 (row 124, builds/player/blue_plane_4_2026-12-20.json, the user's asks only): the pair on, facing into the
+  air (the firewall end, this pusher's flight), the approved middle version to the vertex (headless mesh signature and
+  openings MATCH the same card with the pair rows absent); up / down left ABSENT (written as a height the solved angle
+  is 1.6e-9 rad, not 0, and the skin projection's branch at 0 moves a few vertices: to fix for the slider later). The
+  spinner inlet (the pusher's outlet) cw_apW / cw_apH 0.17 -> 0.215 (0.058 -> 0.112 m2); spec.cooling re-measured from
+  the card's rows. cool.climb 0.70 FAIL -> 1.23 PASS, cool.taxi 0.74 WARN -> 1.30 PASS (the outlet still the limit).
+  PLAQUE WITHDRAWN: the card changed, the garage re-certifies on the user's stand. The demo card stays out.
+- GATE COWL: 4 rows - no chin row moves the pair (19 rows), no pair row moves the chin (17), every pair row moves the
+  pair, the pair off draws and counts nothing.
+- GATES (cloud, 23 Dec): planes-ws518-a3 on 8d13e3a57 vs planes-ws518-m1 on master 8dec759d6, both whole after worker
+  restarts: the same 78 verdicts and the same 216 FAIL lines by name - no slice-only red. Stacked on Livery's
+  newcards-5 (row 124 is its card).
+- ON BRUTUS-1 (23 Dec eve, claude/ready/planes-ws518-2): the seven commits replayed onto claude/a0-brutus-1 7dd1884f5 (Livery's
+  newcards-7 carries row 124), sources only. Merged with WS-519 (cw_scoopDepth): the defaults keep scoopDepth: null, the
+  chin's buildScoop1 is brutus-1's buildScoop with its scoopIn (the pair does not follow the line, so no depth of its
+  own); with WS-522 (cut-outs): coolOpenings' rounding and the cut-outs both kept, COWL_API the union; the pair's follow
+  reads go through LP() (the unit-aware rows), as the batch's own.
