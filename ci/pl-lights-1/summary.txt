@@ -1,7 +1,18 @@
-PROGRAMS PASS
-LIGHT NO VERDICT (no GATE line in log: still running)
-GFX PASS
-ROUNDTRIP NO VERDICT (no GATE line in log: still running)
-FRAMECOST NO VERDICT (no GATE line in log: still running)
-LIGHTKEY PASS
-LIGHTONE NO VERDICT (no GATE line in log: still running)
+STOPPED, superseded (Perf Lead, 03:55Z: the same gates run as pl-lights-2 on a newer commit, on another worker). Partial.
+
+ref 1e182246489928e3095bc7733582b62679d178cf (claude/perf-lights-1), built here (uncommitted, never pushed). Ran 03:22-03:55Z; killed during run_gates (4 of 7 gate jobs done, ROUNDTRIP at ~16 min).
+
+== check lines (GATE lines, FAIL rows, as far as they got):
+  GATE LIGHTKEY
+  GATE LIGHTKEY: PASS
+  GATE LIGHTONE
+  GATE LIGHTONE: PASS
+  GATE GFX
+  GATE GFX: PASS
+  GATE PROGRAMS
+  GATE PROGRAMS: PASS
+  GATE LIGHTKEY
+  GATE LIGHTKEY: PASS
+
+== run_gates progress at the stop:
+  [run_gates] 4/7 jobs done · running ROUNDTRIP 1021 s
