@@ -1,0 +1,4 @@
+ref 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master), HEAD checked
+build: exit 0, wall 3 s (not committed)
+gates: exit 0, wall 620 s (124 = cut at 6000 s)
+end 2026-12-23T12:19:09Z
