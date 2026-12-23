@@ -1,10 +1,9 @@
-# WORKER-2 status, 2026-12-23 08:52Z
+# WORKER-2 status, 2026-12-23 09:00Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **reds-r47-b/b1**, started 08:41Z
-- **ws565-2**, started 08:52Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -778,6 +777,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-reds2-2: A0 Assist told HELPER-A directly that its other two lines (TAKEOFF..ROUTE, PILOTMATRIX..TOW) go to WORKER-7 (its earlier message said WORKER-6c); HELPER-A's share is unchanged
 - ws553-a5 (A0 Assist on A0's order for * Garage · phone UI: claude/ws553-dash-a-r1 236ed5573 built, panelrules + roster v2 (--apply edits cards) then 25 gates, and master 30bc6dbc9 the same list; PANELRULES doesn't exist on master) sent to HELPER-D after boat121-2 step 2; job file and its two tools read. Out claude/ci-results-ws553-a5
 - ws565-2 (* Pilot WS-565, the Caravan's cross-track on the final: good 2e440349f and bad 367df2e20 built, probe only, tail from 428b0a9b6 (2 lines more than fcef3b8fa, checked)) RUNNING here in the side worktree since 08:52, a background task under the cap; out claude/ci-results-ws565-2
+- ws565-2 DONE 09:00 here (side worktree): claude/ci-results-ws565-2 9e753f903. good 2e440349f: STOPPED at 321 s, completed (same as ws565-1). bad 367df2e20: FINAL at 760 s, go-arounds at 271.4 s and 517.6 s 'unstabilised approach at 16 m: 17 m off the centreline'. The probes' ROW lines (with the new xtrack, aboveSlope, bank, hdgErr, beta columns) are in good_probe.txt / bad_probe.txt
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -786,6 +786,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| ws565-2 | 08:59 | end | DONE ws565-2 (* Pilot, WS-565: the Caravan's cross-track on the final). Sides built here one after another in a reset+cleaned worktree; probe = each side's own _arch_check.js head up to 'const fails = [];' + _p_ws565_tail.js from 428b0a9b6; no arch run; -- probe (END / VERDICT / PHASE lines):; PHASE 0.0 ROLL agl 0 V 0.0; PHASE 6.8 LIFTOFF agl 0 V 30.4; PHASE 11.0 CLIMB agl 23 V 40.9; PHASE 22.5 CROSSWIND agl 183 V 51.1; PHASE 66.3 DOWNWIND agl 308 V 42.6; PHASE 154.6 BASE agl 267 V 43.4; PHASE 198.1 FINAL agl 137 V 38.5; PHASE 278.9 FLARE agl 5 V 34.8; PHASE 287.1 ROLLOUT agl 0 V 35.0; PHASE 3 |
 | ws565-1 | 08:36 | end | DONE ws565-1 (* Pilot, WS-565: the Caravan's ARCHETYPES rows since the governed prop). Sides built here one after another in a reset+cleaned worktree; probe = each side's own _arch_check.js head up to 'const fails = [];' + _p_ws565_tail.js from fcef3b8fa; -- probe (END / VERDICT / PHASE / THRUSTAT / PROP lines):; PROP {"Tstatic":8529.066173894334,"kV2":0.6449102195516265,"D":2.7}; THRUSTAT [[0,8529],[20,8271],[30,7949],[35,7739],[40,7497],[50,6917],[60,6207],[75,4901]]; PHASE 0.0 ROLL agl 0 V 0.0; PHASE 6.8 LIFTOFF agl 0 V 30.4; PHASE 11.0 CLIMB agl 23 V 40.9; PHASE 22.5 CROSSWIND agl 183 V 51 |
 | planes-ws551-a2 | 07:32 | end | DONE  PASS 6 / FAIL 0 / NO VERDICT 0; planes-ws551-a2 (* Planes, WS-551: the fiche entry wiring (garage.js) since a1): ref 1cb87c2c8c06e971c5a9d21d63bce1ada80a13f1 (claude/planes-ws551-1 1cb87c2c8, built here), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 UISMOKE        PASS; L01 GARAGEFIRST    PASS; L01 GARAGEBUGS     PASS; L01 BOOT           PASS; L01 CTXRESTORE     PASS; L01 COMMITHYGIENE  PASS; FAIL rows with their detail (the li |
 | planes-ws551-a1 | 07:29 | end | FAIL  PASS 23 / FAIL 3 / NO VERDICT 0; planes-ws551-a1 (* Planes, WS-551 (the garage's plane menu)): ref cbd314a6ff2178aa798d528f94f3746d89b2c649 (claude/planes-ws551-1 cbd314a6f, built here), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 REFBLOCK       PASS; L01 REF            PASS; L01 REFLOCK        PASS; L01 DRAFTING       PASS; L01 STORY          PASS; L01 STORYPACK      FAIL; L01 TUTORLOCK      PASS; L01 TUTORFLY       PASS; L01 |
