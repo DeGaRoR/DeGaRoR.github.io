@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T13:23:20Z (UTC)
+- updated: 2026-12-23T13:23:25Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none
-- last progress: 2026-12-23T13:23:20Z a0-cut4-3 finished
+- running: rds-slope (alone, one lane)
+- last progress: 2026-12-23T13:23:25Z rds-slope starts
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut4-3 (* A0 Assist; 4320f7a86; built), from 07:02Z.
