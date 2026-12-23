@@ -1,0 +1,21 @@
+builds/cub_2026-09-20_corrected.json: beams A 404, frame 424 (+20), K 422; shortest tie 0.146 m; minL 0.18 drops 2: HB-S6BR 0.146, HB-S6BL 0.146
+builds/jodel_2026-09-20_corrected.json: beams A 502, frame 522 (+20), K 520; shortest tie 0.153 m; minL 0.18 drops 2: HR-S6TR 0.153, HR-S6TL 0.153
+builds/cessna172r_2026-11-08.json: beams A 495, frame 515 (+20), K 515; shortest tie 0.191 m; minL 0.18 drops 0
+builds/candidates/dc3_2026-10.json: beams A 621, frame 641 (+20), K 641; shortest tie 0.508 m; minL 0.18 drops 0
+builds/candidates/stearman_2026-10.json: beams A 711, frame 731 (+20), K 729; shortest tie 0.164 m; minL 0.18 drops 2: HR-S6TR 0.164, HR-S6TL 0.164
+builds/candidates/camel_2026-10.json: beams A 659, frame 679 (+20), K 677; shortest tie 0.126 m; minL 0.18 drops 2: HB-S6TR 0.126, HB-S6TL 0.126
+builds/candidates/tigermoth_2026-10.json: beams A 685, frame 705 (+20), K 705; shortest tie 0.206 m; minL 0.18 drops 0
+builds/archaeopteryx_2026-11-10.json: beams A 713, frame 733 (+20), K 733; shortest tie 0.205 m; minL 0.18 drops 0
+builds/candidates/pc6_drafting_2026-11-11.json: beams A 517, frame 537 (+20), K 537; shortest tie 0.356 m; minL 0.18 drops 0
+builds/candidates/ls4_2026-11.json: beams A 492, frame 512 (+20), K 508; shortest tie 0.122 m; minL 0.18 drops 4: VX-S6BL 0.168, VX-S6BR 0.122, VX-S6BL 0.122, VX-S6BR 0.168
+builds/player/beaver_2026-12-04.json: beams A 465, frame 485 (+20), K 485; shortest tie 0.293 m; minL 0.18 drops 0
+builds/player/chinook_modified_2026-12-04.json: beams A 422, frame 442 (+20), K 440; shortest tie 0.155 m; minL 0.18 drops 2: HR-S6TR 0.155, HR-S6TL 0.155
+builds/player/chinook_stol_2026-12-04.json: beams A 422, frame 442 (+20), K 442; shortest tie 0.270 m; minL 0.18 drops 0
+builds/player/christen_eagle_2026-12-04.json: beams A 646, frame 666 (+20), K 666; shortest tie 0.182 m; minL 0.18 drops 0
+builds/player/garage_touring_prototype_2026-12-04.json: beams A 470, frame 490 (+20), K 490; shortest tie 0.307 m; minL 0.18 drops 0
+builds/player/lazair_2026-12-04.json: beams A 456, frame 456 (+0), K 456; shortest tie - m; minL 0.18 drops 0
+builds/player/minimax_2026-12-04.json: beams A 371, frame 391 (+20), K 385; shortest tie 0.163 m; minL 0.18 drops 6: HF-S6TR 0.163, HR-S6TR 0.177, HB-S6TR 0.167, HF-S6TL 0.163, HR-S6TL 0.177, HB-S6TL 0.167
+builds/player/pa28_cherokee_2026-12-04.json: beams A 502, frame 522 (+20), K 522; shortest tie 0.251 m; minL 0.18 drops 0
+builds/player/pipistrel_starter_2026-12-04.json: beams A 495, frame 515 (+20), K 511; shortest tie 0.132 m; minL 0.18 drops 4: HF-S6TR 0.132, HB-S6TR 0.137, HF-S6TL 0.132, HB-S6TL 0.137
+builds/player/risen_2026-12-04.json: beams A 345, frame 345 (+0), K 345; shortest tie - m; minL 0.18 drops 0
+builds/player/spitfire_wip_2026-12-04.json: beams A 490, frame 510 (+20), K 510; shortest tie 0.383 m; minL 0.18 drops 0

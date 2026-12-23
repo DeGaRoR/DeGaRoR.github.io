@@ -1,0 +1,1 @@
+job deform-tfdef. side 04a9abd01eca29147a685e6fa6dd73900cde93d6 (origin/claude/deform-sizing-wip, /workspace/wt/tk, built, uncommitted); glider trial 6922a4208e3827d8725cea8611c29c849e6c1fc2 (/workspace/wt/gt, built). tracked tools/_size_probe.js --tol=1.02 --rounds=5 --cap=8 --rule --mapdir; rr.js, sz2t.js, ties.js. P=3
