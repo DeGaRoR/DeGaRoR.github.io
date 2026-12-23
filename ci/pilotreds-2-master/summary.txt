@@ -1,4 +1,4 @@
-PARTIAL pilotreds-2-master: PASS 0 / FAIL 6 / NO VERDICT 0
+PARTIAL pilotreds-2-master: PASS 2 / FAIL 10 / NO VERDICT 0
 
 HEAD 28eb53644d1633992c9a4fd50a2f758dd4221a6e, checked
 build: cd flyDiy && node tools/build.js rc=0 (uncommitted, never pushed): tools/flight_core.js (5226.1 KB), index.html (21219.8 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 4d970a251712 (496 named inputs), 3378 ms
@@ -30,12 +30,25 @@ DESTTO: FAIL
   GATE DESTTO: PASS
   GATE DESTTO: FAIL
   GATE DESTTO: PASS
-PILOT: (not run yet)
-PILOTACT: (not run yet)
-RADIALDIV: (not run yet)
-UNIFY: (not run yet)
-FLIGHTQ: (not run yet)
-ROUTE: (not run yet)
+PILOT: PASS
+  GATE PILOT: PASS
+  GATE PILOT: PASS
+  GATE PILOT: PASS
+PILOTACT: PASS
+  GATE PILOTACT: PASS
+RADIALDIV: FAIL
+  GATE RADIALDIV: FAIL (3)
+UNIFY: FAIL
+  GATE UNIFY: FAIL
+  GATE UNIFY: FAIL
+  GATE UNIFY: FAIL
+  GATE UNIFY: FAIL
+FLIGHTQ: FAIL
+  GATE FLIGHTQ: FAIL (1)
+ROUTE: FAIL
+  GATE ROUTE: PASS
+  GATE ROUTE: FAIL
+  GATE ROUTE: FAIL
 APSMOOTH: (not run yet)
 TOW: (not run yet)
 TAKEOFF: (not run yet)
@@ -192,4 +205,22 @@ LINEUP    FAIL   368.9 s
 TAILWHEEL FAIL   651.2 s
 DESTTO    FAIL  1553.0 s  [3 shards]
 MISSIONFEAS FAIL   467.4 s
+BATTERY: FAIL — never deliver red.
+-- batch_02.log
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
+RADIALDIV FAIL  1409.3 s
+UNIFY     FAIL  1110.8 s  [4 shards]
+FLIGHTQ   FAIL    74.0 s
+ROUTE     FAIL   573.9 s  [3 shards]
 BATTERY: FAIL — never deliver red.

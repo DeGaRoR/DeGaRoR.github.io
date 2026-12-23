@@ -1,0 +1,235 @@
+tools/flight_core.js (5226.1 KB), index.html (21219.8 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 4d970a251712 (496 named inputs), 3446 ms
+[run_gates] 0/13 jobs done · running RADIALDIV 30 s, PILOT/0 30 s, PILOT/1 30 s, PILOT/2 30 s
+[run_gates] 0/13 jobs done · running RADIALDIV 60 s, PILOT/0 60 s, PILOT/1 60 s, PILOT/2 60 s
+[run_gates] 0/13 jobs done · running RADIALDIV 90 s, PILOT/0 90 s, PILOT/1 90 s, PILOT/2 90 s
+[run_gates] 0/13 jobs done · running RADIALDIV 120 s, PILOT/0 120 s, PILOT/1 120 s, PILOT/2 120 s
+[run_gates] 0/13 jobs done · running RADIALDIV 150 s, PILOT/0 150 s, PILOT/1 150 s, PILOT/2 150 s
+[run_gates] 0/13 jobs done · running RADIALDIV 180 s, PILOT/0 180 s, PILOT/1 180 s, PILOT/2 180 s
+[run_gates] 0/13 jobs done · running RADIALDIV 210 s, PILOT/0 210 s, PILOT/1 210 s, PILOT/2 210 s
+[run_gates] 1/13 jobs done · running RADIALDIV 240 s, PILOT/0 240 s, PILOT/2 240 s, FLIGHTQ 19 s
+[run_gates] 1/13 jobs done · running RADIALDIV 270 s, PILOT/0 270 s, PILOT/2 270 s, FLIGHTQ 49 s
+[run_gates] 3/13 jobs done · running RADIALDIV 300 s, PILOT/2 300 s, UNIFY/0 10 s, UNIFY/1 5 s
+=== PILOT ===
+--- shard 0/3 (290.7 s) ---
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 65 s wall]
+GATE PILOT: PASS
+--- shard 1/3 (220.8 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+--- shard 2/3 (302.9 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+[run_gates] 4/13 jobs done · running RADIALDIV 330 s, UNIFY/0 40 s, UNIFY/1 35 s, UNIFY/2 27 s
+[run_gates] 4/13 jobs done · running RADIALDIV 360 s, UNIFY/0 70 s, UNIFY/1 65 s, UNIFY/2 57 s
+[run_gates] 4/13 jobs done · running RADIALDIV 390 s, UNIFY/0 100 s, UNIFY/1 96 s, UNIFY/2 87 s
+[run_gates] 4/13 jobs done · running RADIALDIV 420 s, UNIFY/0 130 s, UNIFY/1 126 s, UNIFY/2 117 s
+[run_gates] 4/13 jobs done · running RADIALDIV 450 s, UNIFY/0 160 s, UNIFY/1 156 s, UNIFY/2 148 s
+[run_gates] 4/13 jobs done · running RADIALDIV 480 s, UNIFY/0 190 s, UNIFY/1 186 s, UNIFY/2 178 s
+[run_gates] 4/13 jobs done · running RADIALDIV 510 s, UNIFY/0 220 s, UNIFY/1 216 s, UNIFY/2 208 s
+[run_gates] 4/13 jobs done · running RADIALDIV 540 s, UNIFY/0 250 s, UNIFY/1 246 s, UNIFY/2 238 s
+[run_gates] 5/13 jobs done · running RADIALDIV 570 s, UNIFY/0 280 s, UNIFY/1 276 s, UNIFY/3 3 s
+[run_gates] 5/13 jobs done · running RADIALDIV 601 s, UNIFY/0 310 s, UNIFY/1 306 s, UNIFY/3 33 s
+[run_gates] 5/13 jobs done · running RADIALDIV 631 s, UNIFY/0 340 s, UNIFY/1 336 s, UNIFY/3 63 s
+[run_gates] 5/13 jobs done · running RADIALDIV 661 s, UNIFY/0 370 s, UNIFY/1 366 s, UNIFY/3 93 s
+[run_gates] 5/13 jobs done · running RADIALDIV 691 s, UNIFY/0 400 s, UNIFY/1 396 s, UNIFY/3 123 s
+[run_gates] 5/13 jobs done · running RADIALDIV 721 s, UNIFY/0 430 s, UNIFY/1 426 s, UNIFY/3 153 s
+[run_gates] 5/13 jobs done · running RADIALDIV 751 s, UNIFY/0 460 s, UNIFY/1 456 s, UNIFY/3 183 s
+[run_gates] 6/13 jobs done · running RADIALDIV 781 s, UNIFY/0 490 s, UNIFY/3 213 s, ROUTE/0 5 s
+[run_gates] 6/13 jobs done · running RADIALDIV 811 s, UNIFY/0 520 s, UNIFY/3 243 s, ROUTE/0 35 s
+[run_gates] 6/13 jobs done · running RADIALDIV 841 s, UNIFY/0 550 s, UNIFY/3 273 s, ROUTE/0 65 s
+[run_gates] 7/13 jobs done · running RADIALDIV 871 s, UNIFY/0 580 s, ROUTE/0 95 s, ROUTE/1 3 s
+[run_gates] 7/13 jobs done · running RADIALDIV 901 s, UNIFY/0 610 s, ROUTE/0 125 s, ROUTE/1 33 s
+[run_gates] 7/13 jobs done · running RADIALDIV 931 s, UNIFY/0 640 s, ROUTE/0 155 s, ROUTE/1 63 s
+[run_gates] 7/13 jobs done · running RADIALDIV 961 s, UNIFY/0 670 s, ROUTE/0 185 s, ROUTE/1 93 s
+[run_gates] 7/13 jobs done · running RADIALDIV 991 s, UNIFY/0 700 s, ROUTE/0 215 s, ROUTE/1 123 s
+[run_gates] 7/13 jobs done · running RADIALDIV 1021 s, UNIFY/0 730 s, ROUTE/0 245 s, ROUTE/1 153 s
+[run_gates] 7/13 jobs done · running RADIALDIV 1051 s, UNIFY/0 760 s, ROUTE/0 275 s, ROUTE/1 183 s
+[run_gates] 7/13 jobs done · running RADIALDIV 1081 s, UNIFY/0 790 s, ROUTE/0 305 s, ROUTE/1 213 s
+[run_gates] 7/13 jobs done · running RADIALDIV 1111 s, UNIFY/0 820 s, ROUTE/0 335 s, ROUTE/1 243 s
+[run_gates] 7/13 jobs done · running RADIALDIV 1141 s, UNIFY/0 850 s, ROUTE/0 365 s, ROUTE/1 273 s
+[run_gates] 7/13 jobs done · running RADIALDIV 1171 s, UNIFY/0 880 s, ROUTE/0 395 s, ROUTE/1 303 s
+[run_gates] 7/13 jobs done · running RADIALDIV 1201 s, UNIFY/0 910 s, ROUTE/0 425 s, ROUTE/1 333 s
+[run_gates] 7/13 jobs done · running RADIALDIV 1231 s, UNIFY/0 940 s, ROUTE/0 456 s, ROUTE/1 363 s
+[run_gates] 7/13 jobs done · running RADIALDIV 1261 s, UNIFY/0 970 s, ROUTE/0 486 s, ROUTE/1 393 s
+[run_gates] 7/13 jobs done · running RADIALDIV 1291 s, UNIFY/0 1000 s, ROUTE/0 516 s, ROUTE/1 423 s
+[run_gates] 8/13 jobs done · running RADIALDIV 1321 s, UNIFY/0 1030 s, ROUTE/1 453 s, ROUTE/2 8 s
+[run_gates] 8/13 jobs done · running RADIALDIV 1351 s, UNIFY/0 1060 s, ROUTE/1 483 s, ROUTE/2 38 s
+[run_gates] 8/13 jobs done · running RADIALDIV 1381 s, UNIFY/0 1090 s, ROUTE/1 513 s, ROUTE/2 68 s
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+GATE RADIALDIV: FAIL (3)
+(exit code 1)
+[run_gates] 10/13 jobs done · running ROUTE/1 543 s, ROUTE/2 98 s
+[run_gates] 10/13 jobs done · running ROUTE/1 573 s, ROUTE/2 128 s
+[run_gates] 11/13 jobs done · running ROUTE/2 158 s, PILOTACT 29 s
+[run_gates] 11/13 jobs done · running ROUTE/2 188 s, PILOTACT 59 s
+[run_gates] 11/13 jobs done · running ROUTE/2 218 s, PILOTACT 89 s
+[run_gates] 11/13 jobs done · running ROUTE/2 248 s, PILOTACT 119 s
+=== PILOTACT ===
+  c172:HOME:calm:stand                                 taxi 0/16.8  takeoff 0/7.9  climb 0/0  legs 2.7/6.8  downwind 0.5/0.5  base 3.6/3.6  final 1.1/3.3  landing 2/2
+  ../builds/cessna172r_2026-11-08.json:HOME:calm:stand taxi 0/19.4  takeoff 1.4/2.8  climb 0/0  legs 4.3/7.1  downwind 0.5/0.5  base 1.3/3.8  final 1.1/5.5  landing 0/0
+GATE PILOTACT: PASS
+=== UNIFY ===
+--- shard 0/4 (1110.8 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.0 m off, sink 1.79, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (480.7 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.0 m off, sink 0.40, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.3 m off, sink 0.37, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: FAIL
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (264.7 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.5 m off, sink 0.27, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (300.4 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 3.6 m off, sink 1.69, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+(exit code 1)
+=== FLIGHTQ ===
+1. the summary (pilotFqSummary)
+  ok     a steady circuit passes every row: fq.pitch 2, fq.bank 4, fq.vs 0.25, fq.att 24 / 12 / -6, fq.speed 1.2, fq.stops 0 % / 0 s
+  ok     a pitch swing past 8 deg (porpoising): fq.pitch fails, and only it
+  ok     wing rock past 15 deg: fq.bank fails, and only it
+  ok     a vertical speed scatter past 1 m/s: fq.vs fails, and only it
+  ok     a bank of 50 deg: fq.att fails, and only it
+  ok     the nose -25 deg down: fq.att fails, and only it
+  ok     0.95 x the stall speed: fq.speed fails, and only it
+  ok     the elevator on its stop 20 % of the flight: fq.stops fails, and only it
+  ok     between the two bounds: a warning, not a fail (6.5 deg)
+  ok     no settled leg (15 s): said, not judged
+  ok     nothing airborne: no verdict
+2. the judge (bench.js flight)
+  ok     the flight card loaded (bench.js)
+  ok     an arrival that flew well certifies: FLEW THE CIRCUIT
+  ok     an arrival that flew badly does not: ARRIVED, BUT FLEW BADLY - Not certified - it landed, but flew badly: pitch held on the settled leg (15 deg; the nose within 5 deg of its own trend (fails past 8)) - a pitch oscillation: 
+  ok     a warning certifies (FLEW THE CIRCUIT)
+  ok     a hand-flown arrival keeps "a landing is a landing" (ARRIVED, BY HAND)
+  ok     a report from before the measure keeps the arrival's rule
+  ok     no arrival, no certificate (REJECTED TAKEOFF)
+3. the recorder only reads
+  ok     fqStep writes no control, changes no phase, engages no mode (1652 chars scanned)
+  ok     it runs every step and keeps report.quality fresh
+4. flown: the pilot's own circuit on the default field
+  ok     the user's Cub flies a clean circuit - pass: pitch 2.1, bank 4.8, vs 0.25, att 24 / 8 / -12, speed 1.21, stops 0 % / 0 s
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+5. the rudder row (genRudderHold)
+  ok     the Risen's case (Cn_beta -0.001): no steady sideslip to hold: the weathercock stability is -0.0010 per rad (it must be above 0), so the aeroplane does not return to the wind and full rudder starts a yaw that keeps growing
+  ok     Cn_beta exactly 0: no sideslip held, fail
+  ok     a tiny positive Cn_beta: printed capped at the fin's stall - full rudder holds more than 34.38 deg of sideslip at 74.88 km/h (past the fin's stall: counted as 34.38)
+  ok     an ordinary fin: full rudder holds 19.1 deg of sideslip at 74.88 km/h
+  ok     the user's Cub's row is what it was: 13.62 kt, full rudder holds 19.68 deg of sideslip at 74.88 km/h
+GATE FLIGHTQ: FAIL (1)
+(exit code 1)
+[run_gates] 12/13 jobs done · running ROUTE/2 278 s
+[run_gates] 12/13 jobs done · running ROUTE/2 309 s
+[run_gates] 12/13 jobs done · running ROUTE/2 339 s
+[run_gates] 12/13 jobs done · running ROUTE/2 369 s
+[run_gates] 12/13 jobs done · running ROUTE/2 399 s
+=== ROUTE ===
+--- shard 0/3 (537.3 s) ---
+  persona:student: ok (163 s) [shard 0/3]
+ROUTE: 0 failure(s), 537 s [shard 0/3]
+GATE ROUTE: PASS
+--- shard 1/3 (573.9 s) ---
+fly:jodel: WP1 63 m of 150, +3.5 m
+  fly:jodel: WP2 142 m of 232, -6.0 m
+  fly:jodel: WP3 30 m of 150, -0.3 m
+  fly:jodel: WP4 20 m of 150, -0.5 m
+  fly:jodel: WP5 0 m of 150, +1.3 m
+  fly:jodel: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>LOITER in 759 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.56 m/s past); route 102-609 s, min 151 m agl, reversals 2.0/15.2
+  fly:jodel: 1 failed (227 s) [shard 1/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 985 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.44 m/s past); route 80-629 s, min 151 m agl, reversals 1.2/8.4
+  fly:dest-air: ok (182 s) [shard 1/3]
+  fly:cub/hamfist: WP1 76 m of 150, +4.5 m
+  fly:cub/hamfist: WP2 114 m of 201, -5.6 m
+  fly:cub/hamfist: WP3 26 m of 150, +0.4 m
+  fly:cub/hamfist: WP4 17 m of 150, -1.6 m
+  fly:cub/hamfist: WP5 0 m of 150, +2.6 m
+  fly:cub/hamfist: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.1 s (worst 0.51, the hand-over's first 10 s -0.36 m/s past); route 82-631 s, min 149 m agl, reversals 103.1/87.2
+  persona:hamfist: ok (165 s) [shard 1/3]
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+ROUTE: 1 failure(s), 573 s [shard 1/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (407.7 s) ---
+fly:metal: WP1 113 m of 183, +5.2 m
+  fly:metal: WP2 324 m of 433, -9.5 m
+  fly:metal: WP3 63 m of 150, -1.2 m
+  fly:metal: WP4 38 m of 150, -1.4 m
+  fly:metal: WP5 0 m of 150, +1.9 m
+  fly:metal: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 710 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.50 m/s past); route 84-428 s, min 151 m agl, reversals 2.3/23.6
+  fly:metal: 2 failed (239 s) [shard 2/3]
+  fly:cub/club: WP1 76 m of 156, +4.0 m
+  fly:cub/club: WP2 128 m of 216, -5.7 m
+  fly:cub/club: WP3 27 m of 150, -0.5 m
+  fly:cub/club: WP4 17 m of 150, -1.0 m
+  fly:cub/club: WP5 0 m of 150, +1.3 m
+  fly:cub/club: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.10 m/s past); route 80-630 s, min 151 m agl, reversals 5.6/4.8
+  persona:club: ok (168 s) [shard 2/3]
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
+ROUTE: 2 failure(s), 407 s [shard 2/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+(exit code 1)
+
+──────── summary ────────
+PILOT     PASS   302.9 s  [3 shards]
+RADIALDIV FAIL  1409.3 s
+PILOTACT  PASS   136.2 s
+UNIFY     FAIL  1110.8 s  [4 shards]
+FLIGHTQ   FAIL    74.0 s
+ROUTE     FAIL   573.9 s  [3 shards]
+total           3607.1 s
+wall            1720.6 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.
+rc=1
