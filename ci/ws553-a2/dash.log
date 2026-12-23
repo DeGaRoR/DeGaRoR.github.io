@@ -1,0 +1,9 @@
+  cub: plate bottom -0.127 m, feet -0.127 m, forward edge 2.298 m; skin: box 0 @ 0 mm, arch 0 @ 0 mm
+  jodel: plate bottom 0.009 m, feet 0.009 m, forward edge 2.607 m; skin: box 58 @ 25.7 mm, arch 0 @ 0 mm
+  cessna172r: plate bottom -0.015 m, feet -0.015 m, forward edge 2.455 m; skin: box 116 @ 19 mm, arch 48 @ 9.3 mm
+  ls4 (birth): plate bottom -0.025 m, feet -0.296 m, forward edge 2.018 m; skin: box 0 @ 0 mm, arch 0 @ 0 mm
+  chinook (birth): plate bottom -0.170 m, feet -0.170 m, forward edge 2.823 m; skin: box 54 @ 8.1 mm, arch 0 @ 0 mm
+  cub tanks: box nose 37 L 1 pts / arch nose 37 L 0 pts
+  jodel tanks: box nose 45 L 1 pts / arch nose 45 L 0 pts
+83 checks
+GATE DASH: PASS
