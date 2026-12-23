@@ -6,3 +6,4 @@ e6e1a8d05 exit 0 | 2026-11-12 PC-6 livery under the colour fix: the approved tea
 a6d3490df exit 1 | 2026-11-15 train L40d: UISMOKE's place list gains Ardent Altiport (mt_strip), OBSERVATORY-SITE's new altiport
 5126023b2 exit 0 | 2026-11-15 train L40c: merge origin/claude/ready/fiche-metal
 ebd11144e exit 0 | 2026-11-15 train L40d: merge origin/claude/ready/compete-score
+01231318b exit 1 | 2026-11-15 train L40d: merge origin/claude/ready/snow-mud-finish
