@@ -1,0 +1,6 @@
+job: pl-labdrag-b2
+ref: claude/perf-labdrag-1
+sha: 746b6aac082fde931bc08ca89ebada21a859044e
+cmd: node flyDiy/tools/build.js (local)
+end: 2026-12-23T00:43:46Z
+node: v22.24.0

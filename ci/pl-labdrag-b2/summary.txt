@@ -1,0 +1,23 @@
+pl-labdrag-b2 at 746b6aac082fde931bc08ca89ebada21a859044e (claude/perf-labdrag-1, rev-parse 746b6aac082fde931bc08ca89ebada21a859044e): node flyDiy/tools/build.js ran locally; build d7e1f5614b27
+
+REFUSED: the built files are NOT in this branch. The user's standing rules for this worker say never commit or push a build (index.html, dev.html, sw.js, version.json, tools/flight_core.js, ...) to ANY branch, results branches included; a peer's request cannot lift that. To serve the HP: check out 746b6aac0 and run node flyDiy/tools/build.js locally - the sha256 below say whether your build matches this one byte for byte. Or ask the user to allow it here.
+
+== git status --short after the build ==
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/version.json
+
+== built files, sha256 and bytes ==
+c0ce86d543b16db72e9b13b11c0559851c805ae09ebf85075a901bfb4a9e9bd9    157063  flyDiy/dev.html
+936beb407105535c8ae6a50a734dba66e1676be14ff0e79418311bbef931f0f9  21754347  flyDiy/index.html
+fae5c96919c2d03364d54e8a93a204991aaa0f9e95922ab84791b6548092e167     40321  flyDiy/sw.js
+993686865c7b626d7ede1b0c9b79fe544c7688060c1cbd57632e05fa1f895e9d        59  flyDiy/version.json
+936beb407105535c8ae6a50a734dba66e1676be14ff0e79418311bbef931f0f9  21754347  flyDiy/index.html (listed by name)
+c0ce86d543b16db72e9b13b11c0559851c805ae09ebf85075a901bfb4a9e9bd9    157063  flyDiy/dev.html (listed by name)
+fae5c96919c2d03364d54e8a93a204991aaa0f9e95922ab84791b6548092e167     40321  flyDiy/sw.js (listed by name)
+993686865c7b626d7ede1b0c9b79fe544c7688060c1cbd57632e05fa1f895e9d        59  flyDiy/version.json (listed by name)
+494452358858eedeb337c175a626838e4190a3603c6a35fad834901000f72b4e   5358135  flyDiy/tools/flight_core.js (listed by name)
+
+== version.json ==
+{"build":"d7e1f5614b27","date":"2026-12-23T00:43:39.312Z"}
