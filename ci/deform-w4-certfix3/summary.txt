@@ -1,0 +1,48 @@
+PARTIAL deform-w4-certfix3 (round 3): (1) R cae68bbb2: cert.unconv 4 builds (53 cases), load-stepped cases 106, destroy g moved > 10 % vs master on 12, cert time 2367 s vs master 2424 s; R vs P identical except the key on 63 of 63; (2) the gates (P 6bd15909f vs master) are RUNNING - this push holds part (1) only
+
+(1) PROBE ONLY. Files under probe/. Every number below comes from this container's own runs of certfix3_probe_RP.js (R, P) and
+certfix3_probe_master.js (master): helper 23's certfix_probe.js, its in-memory put() edit kept, plus (a) row.certKey = genCertKey(def)
+and (b) a second in-memory edit in genCertForces that records whether the five load steps did better (stepsKept); the master variant
+skips (b), because master's core has no load steps. Nothing on disk in any checkout was changed. Same 63 builds: keys63.txt, unchanged.
+
+R = cae68bbb23ec80615e435eb9044ac4510b42423b, P = 6bd15909f8ade33aeb0de51863436c5f439a59de (claude/deform-certconv2-wip),
+master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. HEADs checked with git rev-parse; builds exit 0 (probe/build_*.log).
+
+== R vs P: "identical except the key"? YES, on 63 of 63 ==
+cmp7.py compares the numbers (limit, ult, nCases, nPut, brokeAt, breakAt, yieldAt, firstBreak, each put case's conv/res/iters, each
+cert.unconv entry's conv/res/iters, each member's Ft and Fc) at 1e-6 relative, and the names exactly (verdict, the case list, each
+member's governing case byT/byC, the member tags). On all 63, nothing differs (probe/cmp7_RP.txt). The cert key differs on 39 builds
+and is the same on 24 (the builds on the A-65/Sensenich and Rotax 912/Warp rows, which keep prop.Tstatic/kV2; e.g. piperCub,
+jodelD112, Cessna 172). The cert key on 3 builds (genCertKey):
+  3 builds/candidates/stearman_2026-10.json   R 7ed22ff5   P 6ffe33d4   (master 5b94f1f4)
+  6 builds/candidates/dc3_2026-10.json        R 67ea644b   P 544a264e   (master d092d3bc)
+ 12 builds/cessna172r_2026-11-08.json         R a0c135ea   P a0c135ea   (master c8b986e7)   (the key is the same on R and P here)
+
+== R alone, standing in for certfix2 (probe/table_R_vs_master.txt: helper 23's certfix columns, then this job's own) ==
+master re-run here with the same probe; cross-check against helper 23's master rows (limit, verdict, count of conv >= 1e-3 cases):
+63 of 63 the same.
+  cert.unconv on R: 4 builds, 53 cases - PC-6 on wheel-skis 25, PC-6/B2-H4 25, birdman 1, flydiy-build (build_v7_twin_2026-09-04) 2
+    (master: 267 cases on 49 builds with conv >= 1e-3)
+  load-stepped cases on R: 106 on 21 builds; the steps did better on 105 (the first answer stood on 1)
+  limit g changed: 0 builds
+  destroy g moved > 10 % vs master: 12 builds (master -> R, genFicheDestroy brokeAt; "BROKE UP" has no number):
+    rufus_2026-10-18_certified (build)        BROKE UP -> 6.02 g
+    B-ITES                                    13.51 -> 6.89 g
+    PC-6 on wheel-skis (validated)            10.31 -> 6.25 g
+    build_v7_twin_2026-09-04 (flydiy-build)   BROKE UP -> 5.99 g
+    PC-6/B2-H4 (validated)                    9.80 -> 6.15 g
+    build_v8_pusher (pusherLight)             BROKE UP -> 6.02 g
+    build_v7_ultralight floats                7.16 -> 6.02 g
+    superpetrel_V0                            9.70 -> 6.10 g
+    chinook_modified_2026-12-04               BROKE UP -> 6.24 g
+    superpetrel_V4_2                          5.81 -> 4.89 g
+    birdman                                   8.84 -> 6.01 g
+    Twin busher floats 3                      9.37 g -> BROKE UP
+  validated set (26): destroy g moved > 10 % on 2 (the two PC-6 above); cert.unconv on 2 (the two PC-6, 25 cases each)
+  cert time summed (genCertify wall ms on each side's run): R 2367 s vs master 2424 s. NOT A CLEAN TIMING: R and P ran beside the
+    gate battery (2 jobs) from 00:00Z, master from 00:24Z beside them; the container restarted at ~00:50Z and killed every run; each
+    probe resumed at 00:52Z on the builds it had not finished (R 15, P 13, master 32), the three probes alone.
+Per build (validated set first, then by the destroy-g move): probe/table_R_vs_master.txt. Column names: columns.txt.
+
+(2) GATES: running (the battery restarted alone after the probes; the first attempt was killed by the container restart and is not
+used). The next push adds p_run.log, master_run.log and the gate table.

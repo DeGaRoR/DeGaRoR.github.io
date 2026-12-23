@@ -1,0 +1,16 @@
+job: deform-w4-certfix3 (round 3)   out: claude/ci-results-deform-w4-certfix3 (from origin/master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, only ci/deform-w4-certfix3/)
+R      cae68bbb23ec80615e435eb9044ac4510b42423b  worktree git rev-parse HEAD: cae68bbb23ec80615e435eb9044ac4510b42423b
+P      6bd15909f8ade33aeb0de51863436c5f439a59de  worktree git rev-parse HEAD: 6bd15909f8ade33aeb0de51863436c5f439a59de
+master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302  worktree git rev-parse HEAD: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+(git worktree add --detach; nothing committed in any; builds from flyDiy/: node tools/build.js -> R build 0, P build 0, M build 0)
+The first round-2 attempt (81be9df97 / b66c97047) was stopped on WORKER-4's re-point at ~23:59Z; nothing from it is used.
+probe commands (from flyDiy/ of each worktree):
+  node <scratch>/certfix3_probe_RP.js R keys63.txt 0 1 results_R.jsonl env_R        start 2026-12-23T00:01:05Z
+  node <scratch>/certfix3_probe_RP.js P keys63.txt 0 1 results_P.jsonl env_P        start 2026-12-23T00:01:05Z
+  node <scratch>/certfix3_probe_master.js master keys63.txt 0 1 results_M.jsonl env_M   start 2026-12-23T00:24:41Z
+  container restart ~00:50Z killed all three (rows already appended are kept: one complete JSON line per build, checked);
+  resumed 2026-12-23T00:51:42Z on keys_rest_<side>.txt (the builds without a row): R 15, P 13, master 32; ends R 2026-12-23T01:11:53Z, P 2026-12-23T01:08:31Z, master 2026-12-23T01:43:04Z; exit 0 each; 0 ERROR rows
+tables: python3 -I certfix3_table.py results_R.jsonl results_M.jsonl env_R env_M validated26.txt keys63.txt h23_results_master.jsonl > table_R_vs_master.txt
+        python3 -I cmp7.py results_R.jsonl results_P.jsonl env_R env_P keys63.txt > cmp7_RP.txt
+envelope files (env_*, per member Ft/Fc/byT/byC) kept in scratch, not pushed (as helper 23)
+nproc: 4   node -v: v22.24.0

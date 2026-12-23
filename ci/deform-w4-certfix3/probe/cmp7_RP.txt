@@ -1,0 +1,317 @@
+RESULT: R vs P certificates identical except the key on 63 of 63 (compared 63; differ: none; not compared: none); cert key differs on 39, same on 24
+
+0 builds/cub_2026-09-20_corrected.json | piperCub
+   R: limit 3.8 g | destroy 6.01 g (BROKE AT 6.01 g) | cert.unconv 0 | cert 10011 ms
+   P: limit 3.8 g | destroy 6.01 g (BROKE AT 6.01 g) | cert.unconv 0 | cert 10099 ms
+   cert key: R eafb063 / P eafb063 (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+3 builds/candidates/stearman_2026-10.json | Stearman (round body, open cockpits)
+   R: limit 3.8 g | destroy 4.11 g (BROKE AT 4.11 g) | cert.unconv 0 | cert 30497 ms
+   P: limit 3.8 g | destroy 4.11 g (BROKE AT 4.11 g) | cert.unconv 0 | cert 29833 ms
+   cert key: R 7ed22ff5 / P 6ffe33d4 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+6 builds/candidates/dc3_2026-10.json | DC-3 (full size)
+   R: limit 3.8 g | destroy 13.71 g (BROKE AT 13.71 g) | cert.unconv 0 | cert 36830 ms
+   P: limit 3.8 g | destroy 13.71 g (BROKE AT 13.71 g) | cert.unconv 0 | cert 37798 ms
+   cert key: R 67ea644b / P 544a264e (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+9 builds/candidates/ruckus_std_2026-11-09.json | Ruckus (standard)
+   R: limit 3.8 g | destroy 6.21 g (BROKE AT 6.21 g) | cert.unconv 0 | cert 26630 ms
+   P: limit 3.8 g | destroy 6.21 g (BROKE AT 6.21 g) | cert.unconv 0 | cert 26207 ms
+   cert key: R defa20a7 / P defa20a7 (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+12 builds/cessna172r_2026-11-08.json | Cessna 172
+   R: limit 3.8 g | destroy 6.50 g (BROKE AT 6.50 g) | cert.unconv 0 | cert 29196 ms
+   P: limit 3.8 g | destroy 6.50 g (BROKE AT 6.50 g) | cert.unconv 0 | cert 28944 ms
+   cert key: R a0c135ea / P a0c135ea (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+15 builds/rufus_2026-10-18_certified.json | build
+   R: limit 3.8 g | destroy 6.02 g (BROKE AT 6.02 g) | cert.unconv 0 | cert 17666 ms
+   P: limit 3.8 g | destroy 6.02 g (BROKE AT 6.02 g) | cert.unconv 0 | cert 17025 ms
+   cert key: R 99d4c79a / P 99d4c79a (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+18 builds/candidates/Twin_busher_floats_4b.json | Twin busher floats 4b
+   R: limit 3.8 g | destroy 15.14 g (BROKE AT 15.14 g) | cert.unconv 0 | cert 34329 ms
+   P: limit 3.8 g | destroy 15.14 g (BROKE AT 15.14 g) | cert.unconv 0 | cert 34587 ms
+   cert key: R 2749f0eb / P 59725c3a (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+21 builds/candidates/mosquito.json | mosquito
+   R: limit 3.8 g | destroy 5.39 g (BROKE AT 5.39 g) | cert.unconv 0 | cert 32853 ms
+   P: limit 3.8 g | destroy 5.39 g (BROKE AT 5.39 g) | cert.unconv 0 | cert 33180 ms
+   cert key: R 38f2d4b4 / P e24fbda9 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+24 builds/candidates/B-ITES.json | B-ITES
+   R: limit 3.8 g | destroy 6.89 g (BROKE AT 6.89 g) | cert.unconv 0 | cert 27641 ms
+   P: limit 3.8 g | destroy 6.89 g (BROKE AT 6.89 g) | cert.unconv 0 | cert 31042 ms
+   cert key: R 970018bb / P 64038345 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+27 builds/candidates/sailPlane.json | sailPlane
+   R: limit 3.8 g | destroy 6.02 g (BROKE AT 6.02 g) | cert.unconv 0 | cert 24514 ms
+   P: limit 3.8 g | destroy 6.02 g (BROKE AT 6.02 g) | cert.unconv 0 | cert 24560 ms
+   cert key: R 1186b275 / P 1186b275 (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+30 builds/candidates/pa18_floats_chord160.json | build
+   R: limit 3.8 g | destroy 8.05 g (BROKE AT 8.05 g) | cert.unconv 0 | cert 14874 ms
+   P: limit 3.8 g | destroy 8.05 g (BROKE AT 8.05 g) | cert.unconv 0 | cert 14483 ms
+   cert key: R 210a7f22 / P 5920dee6 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+33 tools/fixtures/test_copies/cool_heads_out_cub.json | NewCub
+   R: limit 3.8 g | destroy 6.02 g (BROKE AT 6.02 g) | cert.unconv 0 | cert 13911 ms
+   P: limit 3.8 g | destroy 6.02 g (BROKE AT 6.02 g) | cert.unconv 0 | cert 13523 ms
+   cert key: R f434466a / P f434466a (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+36 tools/fixtures/test_copies/pc6_skis.json | PC-6 on wheel-skis
+   R: limit 3.8 g | destroy 6.25 g (BROKE AT 6.25 g) | cert.unconv 25 [pullA conv 0.1000 res 0.977 it 360; pullD conv 0.1000 res 0.978 it 360; negC conv 0.1000 res 0.977 it 360; pullAq conv 0.1000 res 0.917 it 360; pullDq conv 0.1000 res 0.954 it 360; rollR conv 0.1000 res 0.952 it 360; rollL conv 0.1000 res 0.952 it 360; flapF conv 0.1000 res 0.945 it 360; elevUpD conv 0.1000 res 0.988 it 360; elevUpDuL conv 0.1000 res 0.987 it 360; elevUpDuR conv 0.1000 res 0.987 it 360; elevDownD conv 0.1000 res 0.992 it 360; elevDownDuL conv 0.1000 res 0.991 it 360; elevDownDuR conv 0.1000 res 0.991 it 360; rudRA conv 0.1000 res 0.966 it 360; rudLA conv 0.1000 res 0.959 it 360; impactNose conv 0.1000 res 0.984 it 360; impactNoseL conv 0.1000 res 0.984 it 360; impactNoseR conv 0.1000 res 0.984 it 360; gSideR conv 0.1000 res 0.00185 it 1194; gSideL conv 0.1000 res 0.00185 it 1194; gBrake conv 0.1000 res 0.933 it 360; gTailObs conv 0.1000 res 0.996 it 360; gTailSideR conv 0.1000 res 0.992 it 360; gTailSideL conv 0.1000 res 0.992 it 360] | cert 197488 ms
+   P: limit 3.8 g | destroy 6.25 g (BROKE AT 6.25 g) | cert.unconv 25 [pullA conv 0.1000 res 0.977 it 360; pullD conv 0.1000 res 0.978 it 360; negC conv 0.1000 res 0.977 it 360; pullAq conv 0.1000 res 0.917 it 360; pullDq conv 0.1000 res 0.954 it 360; rollR conv 0.1000 res 0.952 it 360; rollL conv 0.1000 res 0.952 it 360; flapF conv 0.1000 res 0.945 it 360; elevUpD conv 0.1000 res 0.988 it 360; elevUpDuL conv 0.1000 res 0.987 it 360; elevUpDuR conv 0.1000 res 0.987 it 360; elevDownD conv 0.1000 res 0.992 it 360; elevDownDuL conv 0.1000 res 0.991 it 360; elevDownDuR conv 0.1000 res 0.991 it 360; rudRA conv 0.1000 res 0.966 it 360; rudLA conv 0.1000 res 0.959 it 360; impactNose conv 0.1000 res 0.984 it 360; impactNoseL conv 0.1000 res 0.984 it 360; impactNoseR conv 0.1000 res 0.984 it 360; gSideR conv 0.1000 res 0.00185 it 1194; gSideL conv 0.1000 res 0.00185 it 1194; gBrake conv 0.1000 res 0.933 it 360; gTailObs conv 0.1000 res 0.996 it 360; gTailSideR conv 0.1000 res 0.992 it 360; gTailSideL conv 0.1000 res 0.992 it 360] | cert 177573 ms
+   cert key: R a26c5479 / P 5501c71b (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+39 tools/fixtures/test_copies/stol_cub_kit.json | piperCub STOL
+   R: limit 3.8 g | destroy 6.02 g (BROKE AT 6.02 g) | cert.unconv 0 | cert 15166 ms
+   P: limit 3.8 g | destroy 6.02 g (BROKE AT 6.02 g) | cert.unconv 0 | cert 16247 ms
+   cert key: R 40b72a8b / P 40b72a8b (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+42 tools/fixtures/test_copies/build_v7_twin_2026-09-04.json | flydiy-build
+   R: limit 3.8 g | destroy 5.99 g (BROKE AT 5.99 g) | cert.unconv 2 [elevUpDuL conv 0.0250 res 0.549 it 232; elevUpDuR conv 0.0125 res 0.391 it 231] | cert 25422 ms
+   P: limit 3.8 g | destroy 5.99 g (BROKE AT 5.99 g) | cert.unconv 2 [elevUpDuL conv 0.0250 res 0.549 it 232; elevUpDuR conv 0.0125 res 0.391 it 231] | cert 25874 ms
+   cert key: R 9f558898 / P f994f6de (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+45 tools/fixtures/test_copies/composite_jodel_2026-10-07.json | JodelGlass
+   R: limit 3.8 g | destroy 6.10 g (BROKE AT 6.10 g) | cert.unconv 0 | cert 26452 ms
+   P: limit 3.8 g | destroy 6.10 g (BROKE AT 6.10 g) | cert.unconv 0 | cert 26871 ms
+   cert key: R 502081f8 / P 502081f8 (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+48 tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json | cessna172r wipline2350 stcprop
+   R: limit 3.8 g | destroy - g (BROKE UP) | cert.unconv 0 | cert 24668 ms
+   P: limit 3.8 g | destroy - g (BROKE UP) | cert.unconv 0 | cert 24662 ms
+   cert key: R beb36b4d / P beb36b4d (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+51 builds/candidates/pc6_drafting_2026-11-11.json | PC-6/B2-H4
+   R: limit 3.8 g | destroy 6.15 g (BROKE AT 6.15 g) | cert.unconv 25 [pullA conv 0.1000 res 0.976 it 360; pullD conv 0.1000 res 0.977 it 360; negC conv 0.1000 res 0.975 it 360; pullAq conv 0.1000 res 0.921 it 360; pullDq conv 0.1000 res 0.958 it 360; rollR conv 0.1000 res 0.964 it 360; rollL conv 0.1000 res 0.964 it 360; flapF conv 0.1000 res 1.02 it 360; elevUpD conv 0.1000 res 0.989 it 360; elevUpDuL conv 0.1000 res 0.988 it 360; elevUpDuR conv 0.1000 res 0.988 it 360; elevDownD conv 0.1000 res 0.985 it 360; elevDownDuL conv 0.1000 res 0.992 it 360; elevDownDuR conv 0.1000 res 0.992 it 360; rudRA conv 0.1000 res 0.964 it 360; rudLA conv 0.1000 res 0.956 it 360; impactNose conv 0.1000 res 0.985 it 360; impactNoseL conv 0.1000 res 0.985 it 360; impactNoseR conv 0.1000 res 0.985 it 360; gSideR conv 0.1000 res 0.00168 it 1260; gSideL conv 0.1000 res 0.00168 it 1260; gBrake conv 0.1000 res 0.936 it 360; gTailObs conv 0.1000 res 0.997 it 360; gTailSideR conv 0.1000 res 0.994 it 360; gTailSideL conv 0.1000 res 0.994 it 360] | cert 184752 ms
+   P: limit 3.8 g | destroy 6.15 g (BROKE AT 6.15 g) | cert.unconv 25 [pullA conv 0.1000 res 0.976 it 360; pullD conv 0.1000 res 0.977 it 360; negC conv 0.1000 res 0.975 it 360; pullAq conv 0.1000 res 0.921 it 360; pullDq conv 0.1000 res 0.958 it 360; rollR conv 0.1000 res 0.964 it 360; rollL conv 0.1000 res 0.964 it 360; flapF conv 0.1000 res 1.02 it 360; elevUpD conv 0.1000 res 0.989 it 360; elevUpDuL conv 0.1000 res 0.988 it 360; elevUpDuR conv 0.1000 res 0.988 it 360; elevDownD conv 0.1000 res 0.985 it 360; elevDownDuL conv 0.1000 res 0.992 it 360; elevDownDuR conv 0.1000 res 0.992 it 360; rudRA conv 0.1000 res 0.964 it 360; rudLA conv 0.1000 res 0.956 it 360; impactNose conv 0.1000 res 0.985 it 360; impactNoseL conv 0.1000 res 0.985 it 360; impactNoseR conv 0.1000 res 0.985 it 360; gSideR conv 0.1000 res 0.00168 it 1260; gSideL conv 0.1000 res 0.00168 it 1260; gBrake conv 0.1000 res 0.936 it 360; gTailObs conv 0.1000 res 0.997 it 360; gTailSideR conv 0.1000 res 0.994 it 360; gTailSideL conv 0.1000 res 0.994 it 360] | cert 185637 ms
+   cert key: R 4689be3a / P fce601f0 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+54 tools/fixtures/test_copies/_bench_fixture_build.json | build
+   R: limit 3.8 g | destroy 7.68 g (BROKE AT 7.68 g) | cert.unconv 0 | cert 14741 ms
+   P: limit 3.8 g | destroy 7.68 g (BROKE AT 7.68 g) | cert.unconv 0 | cert 14363 ms
+   cert key: R f4890c17 / P f4890c17 (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+57 tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json | Push-pull (Skymaster layout)
+   R: limit 3.8 g | destroy 6.02 g (BROKE AT 6.02 g) | cert.unconv 0 | cert 34010 ms
+   P: limit 3.8 g | destroy 6.02 g (BROKE AT 6.02 g) | cert.unconv 0 | cert 32348 ms
+   cert key: R 1f658e2b / P 37312375 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+60 tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json | cessnaMetal + belly pod
+   R: limit 3.8 g | destroy 6.06 g (BROKE AT 6.06 g) | cert.unconv 0 | cert 25588 ms
+   P: limit 3.8 g | destroy 6.06 g (BROKE AT 6.06 g) | cert.unconv 0 | cert 23884 ms
+   cert key: R 4c6e37db / P 2979bf58 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+1 builds/jodel_2026-09-20_corrected.json | jodelD112
+   R: limit 3.8 g | destroy 6.08 g (BROKE AT 6.08 g) | cert.unconv 0 | cert 28352 ms
+   P: limit 3.8 g | destroy 6.08 g (BROKE AT 6.08 g) | cert.unconv 0 | cert 27442 ms
+   cert key: R 12d977dd / P 12d977dd (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+4 builds/candidates/tigermoth_2026-10.json | Tiger Moth (round body, open cockpits)
+   R: limit 3.8 g | destroy 5.46 g (BROKE AT 5.46 g) | cert.unconv 0 | cert 39264 ms
+   P: limit 3.8 g | destroy 5.46 g (BROKE AT 5.46 g) | cert.unconv 0 | cert 40282 ms
+   cert key: R de11458 / P 21fbd5e6 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+7 builds/pa18_floats_2026-10-23.json | build
+   R: limit 3.8 g | destroy 6.06 g (BROKE AT 6.06 g) | cert.unconv 0 | cert 15058 ms
+   P: limit 3.8 g | destroy 6.06 g (BROKE AT 6.06 g) | cert.unconv 0 | cert 15073 ms
+   cert key: R e1de3d70 / P 188020f8 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+10 builds/candidates/ruckus_2026-11-09.json | Ruckus
+   R: limit 3.8 g | destroy 6.20 g (BROKE AT 6.20 g) | cert.unconv 0 | cert 19073 ms
+   P: limit 3.8 g | destroy 6.20 g (BROKE AT 6.20 g) | cert.unconv 0 | cert 19660 ms
+   cert key: R b85ad9e4 / P 24823c96 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+13 builds/candidates/electric_trainer.json | Electric trainer
+   R: limit 3.8 g | destroy 4.44 g (BROKE AT 4.44 g) | cert.unconv 0 | cert 53165 ms
+   P: limit 3.8 g | destroy 4.44 g (BROKE AT 4.44 g) | cert.unconv 0 | cert 49542 ms
+   cert key: R 612c4ce4 / P 9c4ba799 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+16 builds/cub_2026-09-20.json | Client Cub
+   R: limit 3.8 g | destroy 6.01 g (BROKE AT 6.01 g) | cert.unconv 0 | cert 16120 ms
+   P: limit 3.8 g | destroy 6.01 g (BROKE AT 6.01 g) | cert.unconv 0 | cert 13838 ms
+   cert key: R eafb063 / P eafb063 (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+19 builds/candidates/stol_cub_showcase.json | STOL Cub
+   R: limit 3.8 g | destroy 6.02 g (BROKE AT 6.02 g) | cert.unconv 0 | cert 14740 ms
+   P: limit 3.8 g | destroy 6.02 g (BROKE AT 6.02 g) | cert.unconv 0 | cert 16315 ms
+   cert key: R 5aea513b / P 1461a10c (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+22 builds/candidates/build_v8_pusher_2026-09-11.json | pusherLight
+   R: limit 3.8 g | destroy 6.02 g (BROKE AT 6.02 g) | cert.unconv 0 | cert 22138 ms
+   P: limit 3.8 g | destroy 6.02 g (BROKE AT 6.02 g) | cert.unconv 0 | cert 23545 ms
+   cert key: R 84926264 / P 68f00044 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+25 builds/candidates/build_v7_ultralight_2026-09-05_floats.json | flydiy-build
+   R: limit 3.8 g | destroy 6.02 g (BROKE AT 6.02 g) | cert.unconv 0 | cert 21233 ms
+   P: limit 3.8 g | destroy 6.02 g (BROKE AT 6.02 g) | cert.unconv 0 | cert 21222 ms
+   cert key: R 48417dc5 / P 72e0af6b (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+31 builds/archaeopteryx_2026-11-10.json | Archaeopteryx
+   R: limit 3.8 g | destroy 6.17 g (BROKE AT 6.17 g) | cert.unconv 0 | cert 70853 ms
+   P: limit 3.8 g | destroy 6.17 g (BROKE AT 6.17 g) | cert.unconv 0 | cert 72782 ms
+   cert key: R ad49debf / P 49c40f25 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+34 tools/fixtures/test_copies/carbon_cub_ss_pod.json | Carbon Cub SS with the belly pod
+   R: limit 3.8 g | destroy 5.99 g (BROKE AT 5.99 g) | cert.unconv 0 | cert 20324 ms
+   P: limit 3.8 g | destroy 5.99 g (BROKE AT 5.99 g) | cert.unconv 0 | cert 18978 ms
+   cert key: R a1cfc1a9 / P a1cfc1a9 (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+37 tools/fixtures/test_copies/trailer_hull_classic_pylon.json | trailer_hull_classic_pylon.json
+   R: limit 3.8 g | destroy - g (BROKE UP) | cert.unconv 0 | cert 22808 ms
+   P: limit 3.8 g | destroy - g (BROKE UP) | cert.unconv 0 | cert 23514 ms
+   cert key: R 596887c2 / P 7c73c987 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+40 tools/fixtures/test_copies/cub_quadwin_2026-10.json | piperCub - quad rear window (WINDOWS-FREE)
+   R: limit 3.8 g | destroy 6.01 g (BROKE AT 6.01 g) | cert.unconv 0 | cert 12984 ms
+   P: limit 3.8 g | destroy 6.01 g (BROKE AT 6.01 g) | cert.unconv 0 | cert 12864 ms
+   cert key: R 3e12b1cc / P 3e12b1cc (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+43 tools/fixtures/build_v7_ultralight_2026-09-05.json | flydiy-build
+   R: limit 3.8 g | destroy 5.98 g (BROKE AT 5.98 g) | cert.unconv 0 | cert 18808 ms
+   P: limit 3.8 g | destroy 5.98 g (BROKE AT 5.98 g) | cert.unconv 0 | cert 19072 ms
+   cert key: R e29325cb / P bd9e8d75 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+46 tools/fixtures/test_copies/Twin_busher_floats_2.json | Twin busher floats
+   R: limit 3.8 g | destroy 6.88 g (BROKE AT 6.88 g) | cert.unconv 0 | cert 42267 ms
+   P: limit 3.8 g | destroy 6.88 g (BROKE AT 6.88 g) | cert.unconv 0 | cert 42273 ms
+   cert key: R 314cf238 / P 5930ccf7 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+49 tools/fixtures/test_copies/superpetrel_V0.json | superpetrel_V0.json
+   R: limit 3.8 g | destroy 6.10 g (BROKE AT 6.10 g) | cert.unconv 0 | cert 118816 ms
+   P: limit 3.8 g | destroy 6.10 g (BROKE AT 6.10 g) | cert.unconv 0 | cert 120452 ms
+   cert key: R d324fc6a / P 8ff1faf3 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+52 builds/candidates/pc6_floats_2026-11-13.json | PC-6 Turbo Porter on Wipline 6100 amphibians
+   R: limit 3.8 g | destroy 6.29 g (BROKE AT 6.29 g) | cert.unconv 0 | cert 28799 ms
+   P: limit 3.8 g | destroy 6.29 g (BROKE AT 6.29 g) | cert.unconv 0 | cert 28872 ms
+   cert key: R df7c1dfb / P 2c4006ed (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+55 tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json | c172_wipline2350
+   R: limit 3.8 g | destroy 11.90 g (BROKE AT 11.90 g) | cert.unconv 0 | cert 20794 ms
+   P: limit 3.8 g | destroy 11.90 g (BROKE AT 11.90 g) | cert.unconv 0 | cert 21258 ms
+   cert key: R d471c31c / P 2def876f (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+58 tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json | Trimotor (three Rotax 912)
+   R: limit 3.8 g | destroy 5.96 g (BROKE AT 5.96 g) | cert.unconv 0 | cert 19935 ms
+   P: limit 3.8 g | destroy 5.96 g (BROKE AT 5.96 g) | cert.unconv 0 | cert 20490 ms
+   cert key: R 34be2375 / P 34be2375 (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+61 tools/fixtures/test_copies/dc3_2026-10.json | DC-3 (full size)
+   R: limit 3.8 g | destroy 14.92 g (BROKE AT 14.92 g) | cert.unconv 0 | cert 33690 ms
+   P: limit 3.8 g | destroy 14.92 g (BROKE AT 14.92 g) | cert.unconv 0 | cert 32653 ms
+   cert key: R 1890e29a / P 6416d087 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+64 tools/fixtures/test_copies/mosquito.json | mosquito
+   R: limit 3.8 g | destroy 5.39 g (BROKE AT 5.39 g) | cert.unconv 0 | cert 32273 ms
+   P: limit 3.8 g | destroy 5.39 g (BROKE AT 5.39 g) | cert.unconv 0 | cert 32817 ms
+   cert key: R 9570d889 / P ec0650b0 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+2 builds/player/chinook_modified_2026-12-04.json | chinook_modified_2026-12-04.json
+   R: limit 3.8 g | destroy 6.24 g (BROKE AT 6.24 g) | cert.unconv 0 | cert 29968 ms
+   P: limit 3.8 g | destroy 6.24 g (BROKE AT 6.24 g) | cert.unconv 0 | cert 30357 ms
+   cert key: R bf63bbc0 / P 7ed30c88 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+5 builds/candidates/camel_2026-10.json | Camel (round body, open cockpit)
+   R: limit 3.8 g | destroy 6.59 g (BROKE AT 6.59 g) | cert.unconv 0 | cert 34564 ms
+   P: limit 3.8 g | destroy 6.59 g (BROKE AT 6.59 g) | cert.unconv 0 | cert 33642 ms
+   cert key: R 7b152b62 / P c6c2c2f0 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+8 builds/candidates/superpetrel_V4_2.json | superpetrel_V4_2.json
+   R: limit 3.8 g | destroy 4.89 g (BROKE AT 4.89 g) | cert.unconv 0 | cert 65999 ms
+   P: limit 3.8 g | destroy 4.89 g (BROKE AT 4.89 g) | cert.unconv 0 | cert 65924 ms
+   cert key: R 866b4451 / P 72d66642 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+11 builds/candidates/carbon_cub_ss.json | STOL Cub
+   R: limit 3.8 g | destroy 5.99 g (BROKE AT 5.99 g) | cert.unconv 0 | cert 17713 ms
+   P: limit 3.8 g | destroy 5.99 g (BROKE AT 5.99 g) | cert.unconv 0 | cert 18319 ms
+   cert key: R bf80dc8d / P bf80dc8d (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+14 bugReports/cessnaFloatsWOrks.json | cessnaFloatsWOrks
+   R: limit 3.8 g | destroy 14.65 g (SIM DIVERGED) | cert.unconv 0 | cert 19942 ms
+   P: limit 3.8 g | destroy 14.65 g (SIM DIVERGED) | cert.unconv 0 | cert 19929 ms
+   cert key: R b6c2d2da / P 8e5a2875 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+17 tools/fixtures/test_copies/cessnaMetal (1).json | cessnaMetal
+   R: limit 3.8 g | destroy 6.06 g (BROKE AT 6.06 g) | cert.unconv 0 | cert 22815 ms
+   P: limit 3.8 g | destroy 6.06 g (BROKE AT 6.06 g) | cert.unconv 0 | cert 22492 ms
+   cert key: R 735c8a58 / P 80c670e3 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+20 builds/candidates/ugly_bi.json | ugly bi
+   R: limit 3.8 g | destroy 6.17 g (BROKE AT 6.17 g) | cert.unconv 0 | cert 46918 ms
+   P: limit 3.8 g | destroy 6.17 g (BROKE AT 6.17 g) | cert.unconv 0 | cert 40043 ms
+   cert key: R f3f6336c / P 1df40b8c (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+23 builds/candidates/flydiy-build (4).json | flydiy-build
+   R: limit 3.8 g | destroy 5.70 g (BROKE AT 5.70 g) | cert.unconv 0 | cert 46520 ms
+   P: limit 3.8 g | destroy 5.70 g (BROKE AT 5.70 g) | cert.unconv 0 | cert 27743 ms
+   cert key: R 67341359 / P dca0b2ce (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+26 builds/candidates/pawnee (1).json | pawnee
+   R: limit 3.8 g | destroy 6.11 g (BROKE AT 6.11 g) | cert.unconv 0 | cert 23564 ms
+   P: limit 3.8 g | destroy 6.11 g (BROKE AT 6.11 g) | cert.unconv 0 | cert 17905 ms
+   cert key: R c2f6546 / P c2f6546 (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+29 builds/candidates/cub_chord160.json | piperCub
+   R: limit 3.8 g | destroy 6.01 g (BROKE AT 6.01 g) | cert.unconv 0 | cert 20428 ms
+   P: limit 3.8 g | destroy 6.01 g (BROKE AT 6.01 g) | cert.unconv 0 | cert 20125 ms
+   cert key: R 13858fac / P 13858fac (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+32 builds/candidates/jodel_geo.json | jodelD112
+   R: limit 3.8 g | destroy 6.07 g (BROKE AT 6.07 g) | cert.unconv 0 | cert 42332 ms
+   P: limit 3.8 g | destroy 6.07 g (BROKE AT 6.07 g) | cert.unconv 0 | cert 43253 ms
+   cert key: R 1718ab9b / P 1718ab9b (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+35 tools/fixtures/test_copies/carbon_cub_ss_skis.json | Carbon Cub SS on skis
+   R: limit 3.8 g | destroy 5.98 g (BROKE AT 5.98 g) | cert.unconv 0 | cert 27986 ms
+   P: limit 3.8 g | destroy 5.98 g (BROKE AT 5.98 g) | cert.unconv 0 | cert 29257 ms
+   cert key: R 9086902b / P 9086902b (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+38 tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json | cessna172
+   R: limit 3.8 g | destroy 6.22 g (BROKE AT 6.22 g) | cert.unconv 0 | cert 38567 ms
+   P: limit 3.8 g | destroy 6.22 g (BROKE AT 6.22 g) | cert.unconv 0 | cert 40919 ms
+   cert key: R f9674bd9 / P f9674bd9 (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+41 tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json | birdman
+   R: limit 3.8 g | destroy 6.01 g (BROKE AT 6.01 g) | cert.unconv 1 [elevUpDuR conv 0.0117 res 1.31 it 226] | cert 49416 ms
+   P: limit 3.8 g | destroy 6.01 g (BROKE AT 6.01 g) | cert.unconv 1 [elevUpDuR conv 0.0117 res 1.31 it 226] | cert 47481 ms
+   cert key: R c954fab6 / P 5680f014 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+44 tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json | twinBoomFail
+   R: limit 3.8 g | destroy 16.26 g (BROKE AT 16.26 g) | cert.unconv 0 | cert 51210 ms
+   P: limit 3.8 g | destroy 16.26 g (BROKE AT 16.26 g) | cert.unconv 0 | cert 51387 ms
+   cert key: R 6fd15513 / P ee9ec8a2 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+47 tools/fixtures/test_copies/Twin_busher_floats_3.json | Twin busher floats 3
+   R: limit 3.8 g | destroy - g (BROKE UP) | cert.unconv 0 | cert 79180 ms
+   P: limit 3.8 g | destroy - g (BROKE UP) | cert.unconv 0 | cert 77385 ms
+   cert key: R 84396861 / P 7cbc5fae (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+50 tools/fixtures/test_copies/flydiy-build (3).json | flydiy-build
+   R: limit 3.8 g | destroy 4.63 g (BROKE AT 4.63 g) | cert.unconv 0 | cert 47250 ms
+   P: limit 3.8 g | destroy 4.63 g (BROKE AT 4.63 g) | cert.unconv 0 | cert 44123 ms
+   cert key: R 6a77ad35 / P 604b03ce (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+53 tools/fixtures/test_copies/c172r_wipline2350_landprop_2026-10-20.json | cessna172r wipline2350 landprop
+   R: limit 3.8 g | destroy 9.33 g (BROKE AT 9.33 g) | cert.unconv 0 | cert 39413 ms
+   P: limit 3.8 g | destroy 9.33 g (BROKE AT 9.33 g) | cert.unconv 0 | cert 42264 ms
+   cert key: R 11926eb1 / P 11926eb1 (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+56 tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json | Four (wing nacelles, four Rotax 912)
+   R: limit 3.8 g | destroy 6.03 g (BROKE AT 6.03 g) | cert.unconv 0 | cert 36593 ms
+   P: limit 3.8 g | destroy 6.03 g (BROKE AT 6.03 g) | cert.unconv 0 | cert 39231 ms
+   cert key: R 702a3be8 / P 702a3be8 (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+59 tools/fixtures/test_copies/build_v9_stock_2026-09-15.json | stock (Garage Special) — v9, the tile wood / the spec tubeFabric: the outgoing vintage of the construction wire
+   R: limit 3.8 g | destroy 7.68 g (BROKE AT 7.68 g) | cert.unconv 0 | cert 27853 ms
+   P: limit 3.8 g | destroy 7.68 g (BROKE AT 7.68 g) | cert.unconv 0 | cert 26197 ms
+   cert key: R 99a471b8 / P 99a471b8 (same)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)
+62 tools/fixtures/test_copies/dc3_study_2026-10-23.json | DC-3 study (0.62 scale)
+   R: limit 3.8 g | destroy 11.26 g (BROKE AT 11.26 g) | cert.unconv 0 | cert 79826 ms
+   P: limit 3.8 g | destroy 11.26 g (BROKE AT 11.26 g) | cert.unconv 0 | cert 76646 ms
+   cert key: R ac736400 / P bb80d8c9 (differs)
+   CERTIFICATE: identical (beyond 1e-6 relative: nothing)

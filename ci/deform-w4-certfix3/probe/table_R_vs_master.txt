@@ -1,0 +1,1258 @@
+R_TABLE DONE (probe only): 63 builds; unconverged before (master) 49 builds / cert.unconv on R 4 builds (53 cases); load-stepped cases on R 106 on 21 builds (kept 105); destroy g moved > 10 % on 12; limit g changed on 0; cert time summed master 2424 s / R 2367 s; validated set: 26 of them; destroy g moved > 10 % on 2 (PC-6 on wheel-skis 10.31 -> 6.25 g, PC-6/B2-H4 9.80 -> 6.15 g); cert.unconv after on 2 (PC-6 on wheel-skis: 25 cases, PC-6/B2-H4: 25 cases)
+
+R = cae68bbb23ec80615e435eb9044ac4510b42423b (claude/deform-certconv2-wip, round 3) vs master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302.
+Both sides run HERE with the certfix3 probe (helper 23's certfix_probe.js + the cert key + the load-step mark), one process a side on 4 cores. Load differed: R (and P) from 00:00Z beside the gate battery (2 jobs), master from 00:24Z beside R, P and the battery; the container restarted at ~00:50Z, killing every run; each probe resumed at 00:52Z on the builds it had not finished (R 15, P 13, master 32), the three alone. Cert times are therefore comparable only roughly (meta.txt has the windows).
+BEFORE = master: static cases whose put() solve ended at conv >= 1e-3 (the bench's test). AFTER = R: the names in cert.unconv (conv, res, iters as the certificate records them). Destroy g = genFicheDestroy brokeAt. Envelope move: see certfix_table.py header. ADDED: R load-stepped cases = put() cases whose answer carries the core's steps = 5 mark (kept = the five steps did better, else the first answer stands); cert key = genCertKey(def).
+
+CROSS-CHECK master here vs helper 23 master rows (limit, verdict, count of conv >= 1e-3 cases): 63 of 63 builds the same
+
+FLEET (the 63 builds): cases with conv >= 1e-3 before 267 / names in cert.unconv after 53 (of them res >= 0.5: 48); R cases kept by res < 1e-4 while conv >= 1e-3: 0; R solve rounds max 1260, solves past 60 rounds 149 of 2378; certificate time summed master 2424 s / R 2367 s
+
+== THE VALIDATED SET (by name first) ==
+builds/archaeopteryx_2026-11-10.json | Archaeopteryx | VALIDATED SET: REAL-FIGURES tests it, Archaeopteryx
+   master: limit 3.8 g | BROKE AT 6.21 g | first beam 112 32(WF)-36(WR) wing/tension | cert 65346 ms | destroy 12527 ms
+   R     : limit 3.8 g | BROKE AT 6.17 g | first beam 243 62(WB)-65(WB) wing/tension | cert 70853 ms | destroy 13089 ms
+   BEFORE (master) cases with conv >= 1e-3: 8 [elevUpD conv 0.0200 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60; impactNoseL conv 0.0200 it 60; impactNoseR conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 156, cases past 60 rounds 4
+   envelopes moved > 10 %: 518 of 713 members (of them moved by >= 1 kN: 224)
+      beam 580 94(HTR)-28(TPB) Ft 25.950 -> 1.336 kN (-95 %) governing rudRA -> flown
+      beam 534 93(HTL)-28(TPB) Ft 25.950 -> 1.336 kN (-95 %) governing rudRA -> flown
+      beam 579 94(HTR)-29(TPT) Ft 24.291 -> 0.990 kN (-96 %) governing rudLA -> flown
+   R load-stepped cases: 1 [elevDownDuR kept conv 0.0000 res 4.84e-12 it 96]
+   cert key: master 498420c6 / R ad49debf
+   destroy g move: -0.04 g; limit g same
+
+builds/candidates/pa18_floats_chord160.json | build | VALIDATED SET: REAL-FIGURES-3
+   master: limit 3.8 g | BROKE AT 8.05 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 14999 ms | destroy 6762 ms
+   R     : limit 3.8 g | BROKE AT 8.05 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 14874 ms | destroy 7270 ms
+   BEFORE (master) cases with conv >= 1e-3: 3 [rollL conv 0.0200 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 32, cases past 60 rounds 0
+   envelopes moved > 10 %: 121 of 486 members (of them moved by >= 1 kN: 0)
+      beam 470 117(FLD)-118(FLD) Ft 1.013 -> 0.311 kN (-69 %) governing rudRA -> elevUpDuL
+      beam 419 102(FLD)-103(FLD) Ft 1.013 -> 0.311 kN (-69 %) governing rudRA -> elevUpDuL
+      beam 467 114(FLD)-115(FLD) Ft 1.005 -> 0.308 kN (-69 %) governing rudRA -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master 2c751fd1 / R 210a7f22
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json | c172_wipline2350 | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 11.90 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 36333 ms | destroy 48736 ms
+   R     : limit 3.8 g | BROKE AT 11.90 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 20794 ms | destroy 26564 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 20, cases past 60 rounds 0
+   envelopes moved > 10 %: 85 of 543 members (of them moved by >= 1 kN: 0)
+      beam 505 127(FLD)-131(FLD) Ft 0.251 -> 0.657 kN (+161 %) governing impactNoseR -> elevUpDuL
+      beam 455 113(FLD)-115(FLD) Ft 0.251 -> 0.657 kN (+161 %) governing impactNoseR -> elevUpDuL
+      beam 504 126(FLK)-131(FLD) Ft 0.241 -> 0.584 kN (+143 %) governing impactNoseR -> elevUpD
+   R load-stepped cases: 0
+   cert key: master 3ab25d1 / R d471c31c
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/carbon_cub_ss_skis.json | Carbon Cub SS on skis | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 5.98 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 38932 ms | destroy 11532 ms
+   R     : limit 3.8 g | BROKE AT 5.98 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 27986 ms | destroy 6691 ms
+   BEFORE (master) cases with conv >= 1e-3: 4 [elevUpDuL conv 0.0181 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; rudLA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 60, cases past 60 rounds 0
+   envelopes moved > 10 %: 127 of 395 members (of them moved by >= 1 kN: 19)
+      beam 87 19(S4TR)-21(S5BR) Ft 8.006 -> 9.933 kN (+24 %) governing elevUpDuR -> elevUpDuL
+      beam 86 18(S4TL)-20(S5BL) Ft 8.006 -> 9.933 kN (+24 %) governing elevUpDuR -> elevUpDuL
+      beam 99 23(S5TR)-26(S6TL) Ft 7.191 -> 9.075 kN (+26 %) governing elevUpDuL -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master 15d0df8 / R 9086902b
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/carbon_cub_ss_pod.json | Carbon Cub SS with the belly pod | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 5.99 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 20139 ms | destroy 5058 ms
+   R     : limit 3.8 g | BROKE AT 5.99 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 20324 ms | destroy 4273 ms
+   BEFORE (master) cases with conv >= 1e-3: 3 [elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; rudLA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 32, cases past 60 rounds 0
+   envelopes moved > 10 %: 135 of 417 members (of them moved by >= 1 kN: 20)
+      beam 87 19(S4TR)-21(S5BR) Ft 7.614 -> 9.831 kN (+29 %) governing elevUpDuR -> elevUpDuL
+      beam 86 18(S4TL)-20(S5BL) Ft 7.614 -> 9.831 kN (+29 %) governing elevUpDuR -> elevUpDuL
+      beam 93 21(S5BR)-25(S6BR) Ft 6.487 -> 8.538 kN (+32 %) governing elevUpDuR -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master f6e04e22 / R a1cfc1a9
+   destroy g move: +0.00 g; limit g same
+
+builds/cessna172r_2026-11-08.json | Cessna 172 | VALIDATED SET: LB.VALIDATED metal
+   master: limit 3.8 g | BROKE AT 6.50 g | first beam 143 38(WR)-10(S2TL) wing/tension | cert 29174 ms | destroy 11160 ms
+   R     : limit 3.8 g | BROKE AT 6.50 g | first beam 143 38(WR)-10(S2TL) wing/tension | cert 29196 ms | destroy 10781 ms
+   BEFORE (master) cases with conv >= 1e-3: 1 [elevDownD conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 33, cases past 60 rounds 0
+   envelopes moved > 10 %: 116 of 495 members (of them moved by >= 1 kN: 6)
+      beam 63 9(S2BR)-13(S3BR) Ft 1.666 -> 3.412 kN (+105 %) governing elevDownD -> elevDownD
+      beam 62 8(S2BL)-12(S3BL) Ft 1.666 -> 3.412 kN (+105 %) governing elevDownD -> elevDownD
+      beam 337 85(HF)-27(S6TR) Fc 9.017 -> 7.719 kN (-14 %) governing elevDownDuR -> elevDownDuR
+   R load-stepped cases: 0
+   cert key: master c8b986e7 / R a0c135ea
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json | cessna172 | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 6.22 g | first beam 196 1(S0BR)-47(WB) wing/tension | cert 49844 ms | destroy 19553 ms
+   R     : limit 3.8 g | BROKE AT 6.22 g | first beam 196 1(S0BR)-47(WB) wing/tension | cert 38567 ms | destroy 16220 ms
+   BEFORE (master) cases with conv >= 1e-3: 1 [elevUpDuR conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 85, cases past 60 rounds 1
+   envelopes moved > 10 %: 65 of 467 members (of them moved by >= 1 kN: 0)
+      beam 63 9(S2BR)-13(S3BR) Ft 0.812 -> 1.491 kN (+84 %) governing elevDownD -> elevDownD
+      beam 62 8(S2BL)-12(S3BL) Ft 0.812 -> 1.491 kN (+84 %) governing elevDownD -> elevDownD
+      beam 73 13(S3BR)-17(S4BR) Ft 0.670 -> 1.255 kN (+87 %) governing elevUpD -> elevUpDuL
+   R load-stepped cases: 1 [pullA kept conv 0.0000 res 7.62e-12 it 85]
+   cert key: master 92d00620 / R f9674bd9
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/c172r_wipline2350_landprop_2026-10-20.json | cessna172r wipline2350 landprop | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 9.33 g | first beam 140 38(WR)-6(S1TL) wing/tension | cert 43846 ms | destroy 42474 ms
+   R     : limit 3.8 g | BROKE AT 9.33 g | first beam 140 38(WR)-6(S1TL) wing/tension | cert 39413 ms | destroy 36866 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 80, cases past 60 rounds 1
+   envelopes moved > 10 %: 91 of 558 members (of them moved by >= 1 kN: 42)
+      beam 529 133(FLD)-137(FLD) Ft 0.278 -> 2.153 kN (+675 %) governing elevUpDuL -> elevUpDuR
+      beam 479 119(FLD)-121(FLD) Ft 0.278 -> 2.153 kN (+675 %) governing elevUpDuL -> elevUpDuR
+      beam 530 134(FLD)-136(FLD) Ft 0.251 -> 2.087 kN (+732 %) governing elevUpDuL -> elevUpDuR
+   R load-stepped cases: 1 [pullDq kept conv 0.0000 res 5.06e-10 it 80]
+   cert key: master dabb79f2 / R 11926eb1
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json | cessna172r wipline2350 stcprop | VALIDATED SET: REAL-FIGURES' c172rf until the floats V2 lands - the user 12 Nov
+   master: limit 3.8 g | BROKE UP | first beam 140 38(WR)-6(S1TL) wing/tension | cert 22028 ms | destroy 42856 ms
+   R     : limit 3.8 g | BROKE UP | first beam 140 38(WR)-6(S1TL) wing/tension | cert 24668 ms | destroy 43959 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 98, cases past 60 rounds 2
+   envelopes moved > 10 %: 91 of 558 members (of them moved by >= 1 kN: 24)
+      beam 529 133(FLD)-137(FLD) Ft 0.261 -> 1.888 kN (+623 %) governing elevUpDuL -> elevUpDuR
+      beam 479 119(FLD)-121(FLD) Ft 0.261 -> 1.888 kN (+623 %) governing elevUpDuL -> elevUpDuR
+      beam 530 134(FLD)-136(FLD) Ft 0.240 -> 1.822 kN (+658 %) governing elevUpDuL -> elevUpDuR
+   R load-stepped cases: 2 [elevDownDuL kept conv 0.0000 res 1.08e-11 it 98; elevDownDuR kept conv 0.0000 res 9.35e-12 it 98]
+   cert key: master 3f678486 / R beb36b4d
+   destroy g move: - (BROKE UP / BROKE UP); limit g same
+
+bugReports/cessnaFloatsWOrks.json | cessnaFloatsWOrks | VALIDATED SET: LB.VALIDATED floats
+   master: limit 3.8 g | SIM DIVERGED | first beam 163 5(S1BR)-39(WF) wing/tension | cert 38193 ms | destroy 82770 ms
+   R     : limit 3.8 g | SIM DIVERGED | first beam 163 5(S1BR)-39(WF) wing/tension | cert 19942 ms | destroy 32460 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 20, cases past 60 rounds 0
+   envelopes moved > 10 %: 107 of 543 members (of them moved by >= 1 kN: 0)
+      beam 505 127(FLD)-131(FLD) Ft 0.194 -> 0.884 kN (+357 %) governing impactNoseL -> elevUpD
+      beam 455 113(FLD)-115(FLD) Ft 0.194 -> 0.884 kN (+357 %) governing impactNoseL -> elevUpD
+      beam 501 127(FLD)-130(FLD) Ft 0.196 -> 0.880 kN (+349 %) governing impactNoseL -> elevUpD
+   R load-stepped cases: 0
+   cert key: master abd23425 / R b6c2d2da
+   destroy g move: +0.00 g; limit g same
+
+builds/cub_2026-09-20.json | Client Cub | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 13319 ms | destroy 2895 ms
+   R     : limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 16120 ms | destroy 3213 ms
+   BEFORE (master) cases with conv >= 1e-3: 3 [elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0049 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 34, cases past 60 rounds 0
+   envelopes moved > 10 %: 116 of 404 members (of them moved by >= 1 kN: 8)
+      beam 93 21(S5BR)-25(S6BR) Ft 4.180 -> 5.520 kN (+32 %) governing elevUpDuR -> elevUpDuL
+      beam 92 20(S5BL)-24(S6BL) Ft 4.180 -> 5.520 kN (+32 %) governing elevUpDuR -> elevUpDuL
+      beam 87 19(S4TR)-21(S5BR) Ft 5.481 -> 6.794 kN (+24 %) governing elevUpDuR -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master 8c819a04 / R eafb063
+   destroy g move: +0.00 g; limit g same
+
+builds/jodel_2026-09-20_corrected.json | jodelD112 | VALIDATED SET: LB.VALIDATED jodel
+   master: limit 3.8 g | BROKE AT 6.09 g | first beam 191 47(WB)-39(WF) wing/tension | cert 25458 ms | destroy 8730 ms
+   R     : limit 3.8 g | BROKE AT 6.08 g | first beam 191 47(WB)-39(WF) wing/tension | cert 28352 ms | destroy 9236 ms
+   BEFORE (master) cases with conv >= 1e-3: 1 [elevDownD conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 60, cases past 60 rounds 0
+   envelopes moved > 10 %: 87 of 502 members (of them moved by >= 1 kN: 0)
+      beam 15 9(S2BR)-11(S2TR) Ft 0.326 -> 0.979 kN (+200 %) governing elevUpD -> elevUpDuL
+      beam 14 8(S2BL)-10(S2TL) Ft 0.326 -> 0.979 kN (+200 %) governing elevUpD -> elevUpDuL
+      beam 67 11(S2TR)-13(S3BR) Ft 0.491 -> 1.101 kN (+125 %) governing elevUpD -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master 6ce19724 / R 12d977dd
+   destroy g move: -0.01 g; limit g same
+
+builds/candidates/jodel_geo.json | jodelD112 | VALIDATED SET: REAL-FIGURES: the D.112 wing
+   master: limit 3.8 g | BROKE AT 6.06 g | first beam 191 47(WB)-39(WF) wing/tension | cert 60828 ms | destroy 19083 ms
+   R     : limit 3.8 g | BROKE AT 6.07 g | first beam 191 47(WB)-39(WF) wing/tension | cert 42332 ms | destroy 14299 ms
+   BEFORE (master) cases with conv >= 1e-3: 1 [elevDownDuR conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 60, cases past 60 rounds 0
+   envelopes moved > 10 %: 95 of 502 members (of them moved by >= 1 kN: 0)
+      beam 15 9(S2BR)-11(S2TR) Ft 0.293 -> 1.116 kN (+281 %) governing elevUpDuL -> elevUpD
+      beam 14 8(S2BL)-10(S2TL) Ft 0.293 -> 1.116 kN (+281 %) governing elevUpDuL -> elevUpD
+      beam 67 11(S2TR)-13(S3BR) Ft 0.576 -> 1.369 kN (+138 %) governing elevUpD -> elevUpD
+   R load-stepped cases: 0
+   cert key: master a5715bde / R 1718ab9b
+   destroy g move: +0.01 g; limit g same
+
+tools/fixtures/test_copies/composite_jodel_2026-10-07.json | JodelGlass | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 6.10 g | first beam 189 48(WB)-49(WB) wing/tension | cert 27435 ms | destroy 9056 ms
+   R     : limit 3.8 g | BROKE AT 6.10 g | first beam 189 48(WB)-49(WB) wing/tension | cert 26452 ms | destroy 9675 ms
+   BEFORE (master) cases with conv >= 1e-3: 1 [elevDownDuL conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 44, cases past 60 rounds 0
+   envelopes moved > 10 %: 37 of 502 members (of them moved by >= 1 kN: 0)
+      beam 418 99(VR)-28(TPB) Ft 1.589 -> 1.324 kN (-17 %) governing elevUpDuL -> elevUpDuL
+      beam 374 94(HB)-27(S6TR) Ft 1.663 -> 1.470 kN (-12 %) governing elevUpDuL -> elevUpDuL
+      beam 328 85(HB)-26(S6TL) Ft 1.663 -> 1.470 kN (-12 %) governing elevUpDuL -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master e22b4551 / R 502081f8
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/cool_heads_out_cub.json | NewCub | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 13419 ms | destroy 2921 ms
+   R     : limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 13911 ms | destroy 2628 ms
+   BEFORE (master) cases with conv >= 1e-3: 2 [elevUpDuR conv 0.0200 it 60; elevDownD conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 83, cases past 60 rounds 1
+   envelopes moved > 10 %: 86 of 380 members (of them moved by >= 1 kN: 0)
+      beam 99 23(S5TR)-26(S6TL) Ft 4.236 -> 5.183 kN (+22 %) governing elevUpDuL -> rudRA
+      beam 98 22(S5TL)-27(S6TR) Ft 4.236 -> 5.183 kN (+22 %) governing elevUpDuL -> rudRA
+      beam 85 19(S4TR)-23(S5TR) Ft 3.582 -> 4.311 kN (+20 %) governing rudRA -> rudRA
+   R load-stepped cases: 1 [elevDownD kept conv 0.0000 res 2.67e-12 it 83]
+   cert key: master 90b7e1d / R f434466a
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/pc6_skis.json | PC-6 on wheel-skis | VALIDATED SET: PC-6
+   master: limit 3.8 g | BROKE AT 10.31 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 30401 ms | destroy 22963 ms
+   R     : limit 3.8 g | BROKE AT 6.25 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 197488 ms | destroy 11997 ms
+   BEFORE (master) cases with conv >= 1e-3: 25 [pullA conv 0.0200 it 60; pullD conv 0.0200 it 60; negC conv 0.0200 it 60; pullAq conv 0.0200 it 60; pullDq conv 0.0200 it 60; rollR conv 0.0200 it 60; rollL conv 0.0200 it 60; flapF conv 0.0200 it 60; elevUpD conv 0.0200 it 60; elevUpDuL conv 0.0200 it 60; elevUpDuR conv 0.0200 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60; impactNose conv 0.0200 it 60; impactNoseL conv 0.0200 it 60; impactNoseR conv 0.0200 it 60; gSideR conv 0.0200 it 60; gSideL conv 0.0200 it 60; gBrake conv 0.0200 it 60; gTailObs conv 0.0200 it 60; gTailSideR conv 0.0200 it 60; gTailSideL conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 25 [pullA conv 0.1000 res 0.977 it 360; pullD conv 0.1000 res 0.978 it 360; negC conv 0.1000 res 0.977 it 360; pullAq conv 0.1000 res 0.917 it 360; pullDq conv 0.1000 res 0.954 it 360; rollR conv 0.1000 res 0.952 it 360; rollL conv 0.1000 res 0.952 it 360; flapF conv 0.1000 res 0.945 it 360; elevUpD conv 0.1000 res 0.988 it 360; elevUpDuL conv 0.1000 res 0.987 it 360; elevUpDuR conv 0.1000 res 0.987 it 360; elevDownD conv 0.1000 res 0.992 it 360; elevDownDuL conv 0.1000 res 0.991 it 360; elevDownDuR conv 0.1000 res 0.991 it 360; rudRA conv 0.1000 res 0.966 it 360; rudLA conv 0.1000 res 0.959 it 360; impactNose conv 0.1000 res 0.984 it 360; impactNoseL conv 0.1000 res 0.984 it 360; impactNoseR conv 0.1000 res 0.984 it 360; gSideR conv 0.1000 res 0.00185 it 1194; gSideL conv 0.1000 res 0.00185 it 1194; gBrake conv 0.1000 res 0.933 it 360; gTailObs conv 0.1000 res 0.996 it 360; gTailSideR conv 0.1000 res 0.992 it 360; gTailSideL conv 0.1000 res 0.992 it 360]
+   R solve rounds: max 1194, cases past 60 rounds 25
+   envelopes moved > 10 %: 526 of 526 members (of them moved by >= 1 kN: 525)
+      beam 228 4(S1BL)-60(WR) Ft 5593540.960 -> 61.731 kN (-100 %) governing gTailObs -> drop
+      beam 162 5(S1BR)-44(WR) Ft 5593540.960 -> 61.731 kN (-100 %) governing gTailObs -> drop
+      beam 230 4(S1BL)-59(WR) Ft 5576864.567 -> 6.090 kN (-100 %) governing gTailObs -> flownElevF
+   R load-stepped cases: 25 [pullA kept conv 0.1000 res 0.977 it 360; pullD kept conv 0.1000 res 0.978 it 360; negC kept conv 0.1000 res 0.977 it 360; pullAq kept conv 0.1000 res 0.917 it 360; pullDq kept conv 0.1000 res 0.954 it 360; rollR kept conv 0.1000 res 0.952 it 360; rollL kept conv 0.1000 res 0.952 it 360; flapF kept conv 0.1000 res 0.945 it 360; elevUpD kept conv 0.1000 res 0.988 it 360; elevUpDuL kept conv 0.1000 res 0.987 it 360; elevUpDuR kept conv 0.1000 res 0.987 it 360; elevDownD kept conv 0.1000 res 0.992 it 360; elevDownDuL kept conv 0.1000 res 0.991 it 360; elevDownDuR kept conv 0.1000 res 0.991 it 360; rudRA kept conv 0.1000 res 0.966 it 360; rudLA kept conv 0.1000 res 0.959 it 360; impactNose kept conv 0.1000 res 0.984 it 360; impactNoseL kept conv 0.1000 res 0.984 it 360; impactNoseR kept conv 0.1000 res 0.984 it 360; gSideR kept conv 0.1000 res 0.00185 it 1194; gSideL kept conv 0.1000 res 0.00185 it 1194; gBrake kept conv 0.1000 res 0.933 it 360; gTailObs kept conv 0.1000 res 0.996 it 360; gTailSideR kept conv 0.1000 res 0.992 it 360; gTailSideL kept conv 0.1000 res 0.992 it 360]
+   cert key: master e1644ce4 / R a26c5479
+   destroy g move: -4.06 g; limit g same
+
+builds/candidates/pc6_floats_2026-11-13.json | PC-6 Turbo Porter on Wipline 6100 amphibians | VALIDATED SET: REAL-FIGURES pending, PC-6
+   master: limit 3.8 g | BROKE AT 6.29 g | first beam 163 5(S1BR)-39(WF) wing/tension | cert 47046 ms | destroy 22845 ms
+   R     : limit 3.8 g | BROKE AT 6.29 g | first beam 163 5(S1BR)-39(WF) wing/tension | cert 28799 ms | destroy 12727 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 38, cases past 60 rounds 0
+   envelopes moved > 10 %: 173 of 617 members (of them moved by >= 1 kN: 85)
+      beam 554 135(FLK)-138(FLK) Ft 0.963 -> 5.047 kN (+424 %) governing rudRA -> elevUpDuL
+      beam 495 118(FLK)-121(FLK) Ft 0.963 -> 5.047 kN (+424 %) governing rudRA -> elevUpDuL
+      beam 576 145(FLD)-148(FLD) Ft 2.374 -> 6.219 kN (+162 %) governing rudRA -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master afb093c2 / R df7c1dfb
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/pc6_drafting_2026-11-11.json | PC-6/B2-H4 | VALIDATED SET: REAL-FIGURES pending, PC-6
+   master: limit 3.8 g | BROKE AT 9.80 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 28744 ms | destroy 21134 ms
+   R     : limit 3.8 g | BROKE AT 6.15 g | first beam 163 5(S1BR)-39(WF) wing/tension | cert 184752 ms | destroy 11102 ms
+   BEFORE (master) cases with conv >= 1e-3: 25 [pullA conv 0.0200 it 60; pullD conv 0.0200 it 60; negC conv 0.0200 it 60; pullAq conv 0.0200 it 60; pullDq conv 0.0200 it 60; rollR conv 0.0200 it 60; rollL conv 0.0200 it 60; flapF conv 0.0200 it 60; elevUpD conv 0.0200 it 60; elevUpDuL conv 0.0200 it 60; elevUpDuR conv 0.0200 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60; impactNose conv 0.0200 it 60; impactNoseL conv 0.0200 it 60; impactNoseR conv 0.0200 it 60; gSideR conv 0.0200 it 60; gSideL conv 0.0200 it 60; gBrake conv 0.0200 it 60; gTailObs conv 0.0200 it 60; gTailSideR conv 0.0200 it 60; gTailSideL conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 25 [pullA conv 0.1000 res 0.976 it 360; pullD conv 0.1000 res 0.977 it 360; negC conv 0.1000 res 0.975 it 360; pullAq conv 0.1000 res 0.921 it 360; pullDq conv 0.1000 res 0.958 it 360; rollR conv 0.1000 res 0.964 it 360; rollL conv 0.1000 res 0.964 it 360; flapF conv 0.1000 res 1.02 it 360; elevUpD conv 0.1000 res 0.989 it 360; elevUpDuL conv 0.1000 res 0.988 it 360; elevUpDuR conv 0.1000 res 0.988 it 360; elevDownD conv 0.1000 res 0.985 it 360; elevDownDuL conv 0.1000 res 0.992 it 360; elevDownDuR conv 0.1000 res 0.992 it 360; rudRA conv 0.1000 res 0.964 it 360; rudLA conv 0.1000 res 0.956 it 360; impactNose conv 0.1000 res 0.985 it 360; impactNoseL conv 0.1000 res 0.985 it 360; impactNoseR conv 0.1000 res 0.985 it 360; gSideR conv 0.1000 res 0.00168 it 1260; gSideL conv 0.1000 res 0.00168 it 1260; gBrake conv 0.1000 res 0.936 it 360; gTailObs conv 0.1000 res 0.997 it 360; gTailSideR conv 0.1000 res 0.994 it 360; gTailSideL conv 0.1000 res 0.994 it 360]
+   R solve rounds: max 1260, cases past 60 rounds 25
+   envelopes moved > 10 %: 517 of 517 members (of them moved by >= 1 kN: 516)
+      beam 228 4(S1BL)-60(WR) Ft 9040905.049 -> 43.536 kN (-100 %) governing gTailObs -> drop
+      beam 162 5(S1BR)-44(WR) Ft 9040905.049 -> 43.536 kN (-100 %) governing gTailObs -> drop
+      beam 230 4(S1BL)-59(WR) Ft 9004921.467 -> 6.840 kN (-100 %) governing gTailObs -> flownElevF
+   R load-stepped cases: 25 [pullA kept conv 0.1000 res 0.976 it 360; pullD kept conv 0.1000 res 0.977 it 360; negC kept conv 0.1000 res 0.975 it 360; pullAq kept conv 0.1000 res 0.921 it 360; pullDq kept conv 0.1000 res 0.958 it 360; rollR kept conv 0.1000 res 0.964 it 360; rollL kept conv 0.1000 res 0.964 it 360; flapF kept conv 0.1000 res 1.02 it 360; elevUpD kept conv 0.1000 res 0.989 it 360; elevUpDuL kept conv 0.1000 res 0.988 it 360; elevUpDuR kept conv 0.1000 res 0.988 it 360; elevDownD kept conv 0.1000 res 0.985 it 360; elevDownDuL kept conv 0.1000 res 0.992 it 360; elevDownDuR kept conv 0.1000 res 0.992 it 360; rudRA kept conv 0.1000 res 0.964 it 360; rudLA kept conv 0.1000 res 0.956 it 360; impactNose kept conv 0.1000 res 0.985 it 360; impactNoseL kept conv 0.1000 res 0.985 it 360; impactNoseR kept conv 0.1000 res 0.985 it 360; gSideR kept conv 0.1000 res 0.00168 it 1260; gSideL kept conv 0.1000 res 0.00168 it 1260; gBrake kept conv 0.1000 res 0.936 it 360; gTailObs kept conv 0.1000 res 0.997 it 360; gTailSideR kept conv 0.1000 res 0.994 it 360; gTailSideL kept conv 0.1000 res 0.994 it 360]
+   cert key: master 59203327 / R 4689be3a
+   destroy g move: -3.65 g; limit g same
+
+builds/cub_2026-09-20_corrected.json | piperCub | VALIDATED SET: LB.VALIDATED cub
+   master: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 11133 ms | destroy 2753 ms
+   R     : limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 10011 ms | destroy 2366 ms
+   BEFORE (master) cases with conv >= 1e-3: 3 [elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0049 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 34, cases past 60 rounds 0
+   envelopes moved > 10 %: 116 of 404 members (of them moved by >= 1 kN: 8)
+      beam 93 21(S5BR)-25(S6BR) Ft 4.180 -> 5.520 kN (+32 %) governing elevUpDuR -> elevUpDuL
+      beam 92 20(S5BL)-24(S6BL) Ft 4.180 -> 5.520 kN (+32 %) governing elevUpDuR -> elevUpDuL
+      beam 87 19(S4TR)-21(S5BR) Ft 5.481 -> 6.794 kN (+24 %) governing elevUpDuR -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master 8c819a04 / R eafb063
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/cub_chord160.json | piperCub | VALIDATED SET: REAL-FIGURES-3
+   master: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 24355 ms | destroy 5309 ms
+   R     : limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 20428 ms | destroy 3809 ms
+   BEFORE (master) cases with conv >= 1e-3: 3 [rollR conv 0.0022 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 37, cases past 60 rounds 0
+   envelopes moved > 10 %: 113 of 404 members (of them moved by >= 1 kN: 10)
+      beam 93 21(S5BR)-25(S6BR) Ft 4.283 -> 5.689 kN (+33 %) governing elevUpDuR -> elevUpDuL
+      beam 92 20(S5BL)-24(S6BL) Ft 4.283 -> 5.689 kN (+33 %) governing elevUpDuR -> elevUpDuL
+      beam 87 19(S4TR)-21(S5BR) Ft 5.528 -> 6.912 kN (+25 %) governing elevUpDuR -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master d6b5f19d / R 13858fac
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/cub_quadwin_2026-10.json | piperCub - quad rear window (WINDOWS-FREE) | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 21740 ms | destroy 4985 ms
+   R     : limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 12984 ms | destroy 2897 ms
+   BEFORE (master) cases with conv >= 1e-3: 3 [elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 38, cases past 60 rounds 0
+   envelopes moved > 10 %: 120 of 404 members (of them moved by >= 1 kN: 8)
+      beam 93 21(S5BR)-25(S6BR) Ft 4.189 -> 5.530 kN (+32 %) governing elevUpDuR -> elevUpDuL
+      beam 92 20(S5BL)-24(S6BL) Ft 4.189 -> 5.530 kN (+32 %) governing elevUpDuR -> elevUpDuL
+      beam 87 19(S4TR)-21(S5BR) Ft 5.500 -> 6.815 kN (+24 %) governing elevUpDuR -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master 883357d3 / R 3e12b1cc
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/stol_cub_kit.json | piperCub STOL | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 14941 ms | destroy 2961 ms
+   R     : limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 15166 ms | destroy 2962 ms
+   BEFORE (master) cases with conv >= 1e-3: 3 [elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; rudLA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 29, cases past 60 rounds 0
+   envelopes moved > 10 %: 109 of 404 members (of them moved by >= 1 kN: 4)
+      beam 93 21(S5BR)-25(S6BR) Ft 4.055 -> 5.311 kN (+31 %) governing elevUpDuL -> elevUpDuL
+      beam 92 20(S5BL)-24(S6BL) Ft 4.055 -> 5.311 kN (+31 %) governing elevUpDuL -> elevUpDuL
+      beam 87 19(S4TR)-21(S5BR) Ft 5.374 -> 6.578 kN (+22 %) governing elevUpDuL -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master ddedb732 / R 40b72a8b
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/ruckus_2026-11-09.json | Ruckus | VALIDATED SET: REAL-FIGURES (the user 12 Nov
+   master: limit 3.8 g | BROKE AT 6.20 g | first beam 160 46(JS)-43(WR) wing/tension | cert 16995 ms | destroy 3425 ms
+   R     : limit 3.8 g | BROKE AT 6.20 g | first beam 160 46(JS)-43(WR) wing/tension | cert 19073 ms | destroy 3644 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 103, cases past 60 rounds 2
+   envelopes moved > 10 %: 134 of 383 members (of them moved by >= 1 kN: 0)
+      beam 41 25(S6BR)-26(S6TL) Ft 3.355 -> 2.719 kN (-19 %) governing elevUpDuL -> elevUpDuL
+      beam 40 24(S6BL)-27(S6TR) Ft 3.355 -> 2.719 kN (-19 %) governing elevUpDuL -> elevUpDuL
+      beam 297 58(HTR)-28(TPB) Ft 1.870 -> 1.236 kN (-34 %) governing elevUpDuL -> elevUpDuL
+   R load-stepped cases: 2 [elevUpD kept conv 0.0000 res 5.1e-11 it 103; elevDownD kept conv 0.0000 res 4.75e-11 it 92]
+   cert key: master 4a027c3b / R b85ad9e4
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/ruckus_std_2026-11-09.json | Ruckus (standard) | VALIDATED SET: REAL-FIGURES (the user 12 Nov
+   master: limit 3.8 g | BROKE AT 6.21 g | first beam 160 46(JS)-43(WR) wing/tension | cert 27933 ms | destroy 5402 ms
+   R     : limit 3.8 g | BROKE AT 6.21 g | first beam 160 46(JS)-43(WR) wing/tension | cert 26630 ms | destroy 5075 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 111, cases past 60 rounds 3
+   envelopes moved > 10 %: 120 of 383 members (of them moved by >= 1 kN: 0)
+      beam 366 77(FIN)-82(VF) Ft 0.559 -> 0.364 kN (-35 %) governing rudRA -> rudRA
+      beam 83 17(S4BR)-21(S5BR) Ft 0.216 -> 0.399 kN (+84 %) governing elevUpDuL -> elevUpDuL
+      beam 82 16(S4BL)-20(S5BL) Ft 0.216 -> 0.399 kN (+84 %) governing elevUpDuL -> elevUpDuL
+   R load-stepped cases: 2 [elevDownDuL kept conv 0.0000 res 3.11e-12 it 111; elevDownDuR kept conv 0.0000 res 3.74e-12 it 93]
+   cert key: master 5129bdd0 / R defa20a7
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/stol_cub_showcase.json | STOL Cub | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 14878 ms | destroy 3024 ms
+   R     : limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 14740 ms | destroy 3157 ms
+   BEFORE (master) cases with conv >= 1e-3: 5 [pullAq conv 0.0200 it 60; pullDq conv 0.0200 it 60; rollR conv 0.0200 it 60; elevUpD conv 0.0200 it 60; elevDownD conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 68, cases past 60 rounds 4
+   envelopes moved > 10 %: 134 of 404 members (of them moved by >= 1 kN: 20)
+      beam 99 23(S5TR)-26(S6TL) Ft 7.133 -> 10.032 kN (+41 %) governing flown -> elevUpDuL
+      beam 98 22(S5TL)-27(S6TR) Ft 7.133 -> 10.032 kN (+41 %) governing flown -> elevUpDuL
+      beam 93 21(S5BR)-25(S6BR) Ft 6.195 -> 8.923 kN (+44 %) governing flown -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master 7a1f621e / R 5aea513b
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/carbon_cub_ss.json | STOL Cub | VALIDATED SET: REAL-FIGURES-3
+   master: limit 3.8 g | BROKE AT 5.99 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 35180 ms | destroy 7891 ms
+   R     : limit 3.8 g | BROKE AT 5.99 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 17713 ms | destroy 4003 ms
+   BEFORE (master) cases with conv >= 1e-3: 4 [rollR conv 0.0200 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; rudLA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 35, cases past 60 rounds 0
+   envelopes moved > 10 %: 135 of 395 members (of them moved by >= 1 kN: 20)
+      beam 87 19(S4TR)-21(S5BR) Ft 7.525 -> 9.723 kN (+29 %) governing elevUpDuR -> elevUpDuL
+      beam 86 18(S4TL)-20(S5BL) Ft 7.525 -> 9.723 kN (+29 %) governing elevUpDuR -> elevUpDuL
+      beam 93 21(S5BR)-25(S6BR) Ft 6.421 -> 8.441 kN (+31 %) governing elevUpDuR -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master f70d42a4 / R bf80dc8d
+   destroy g move: +0.00 g; limit g same
+
+== THE TABLE: all builds, sorted by the destroy-g move (largest |move| first; no number last) ==
+builds/candidates/B-ITES.json | B-ITES
+   master: limit 3.8 g | BROKE AT 13.51 g | first beam 281 62(WB)-46(WB) wing/tension | cert 27499 ms | destroy 25547 ms
+   R     : limit 3.8 g | BROKE AT 6.89 g | first beam 281 62(WB)-46(WB) wing/tension | cert 27641 ms | destroy 10578 ms
+   BEFORE (master) cases with conv >= 1e-3: 1 [elevDownDuL conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 36, cases past 60 rounds 0
+   envelopes moved > 10 %: 94 of 470 members (of them moved by >= 1 kN: 2)
+      beam 211 54(WR)-10(S2TL) Fc 9.573 -> 8.459 kN (-12 %) governing elevUpD -> elevUpD
+      beam 139 38(WR)-11(S2TR) Fc 9.573 -> 8.459 kN (-12 %) governing elevUpD -> elevUpD
+      beam 15 9(S2BR)-11(S2TR) Ft 0.728 -> 1.397 kN (+92 %) governing elevUpD -> elevUpD
+   R load-stepped cases: 0
+   cert key: master 741e83aa / R 970018bb
+   destroy g move: -6.63 g; limit g same
+
+tools/fixtures/test_copies/pc6_skis.json | PC-6 on wheel-skis | VALIDATED SET: PC-6
+   master: limit 3.8 g | BROKE AT 10.31 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 30401 ms | destroy 22963 ms
+   R     : limit 3.8 g | BROKE AT 6.25 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 197488 ms | destroy 11997 ms
+   BEFORE (master) cases with conv >= 1e-3: 25 [pullA conv 0.0200 it 60; pullD conv 0.0200 it 60; negC conv 0.0200 it 60; pullAq conv 0.0200 it 60; pullDq conv 0.0200 it 60; rollR conv 0.0200 it 60; rollL conv 0.0200 it 60; flapF conv 0.0200 it 60; elevUpD conv 0.0200 it 60; elevUpDuL conv 0.0200 it 60; elevUpDuR conv 0.0200 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60; impactNose conv 0.0200 it 60; impactNoseL conv 0.0200 it 60; impactNoseR conv 0.0200 it 60; gSideR conv 0.0200 it 60; gSideL conv 0.0200 it 60; gBrake conv 0.0200 it 60; gTailObs conv 0.0200 it 60; gTailSideR conv 0.0200 it 60; gTailSideL conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 25 [pullA conv 0.1000 res 0.977 it 360; pullD conv 0.1000 res 0.978 it 360; negC conv 0.1000 res 0.977 it 360; pullAq conv 0.1000 res 0.917 it 360; pullDq conv 0.1000 res 0.954 it 360; rollR conv 0.1000 res 0.952 it 360; rollL conv 0.1000 res 0.952 it 360; flapF conv 0.1000 res 0.945 it 360; elevUpD conv 0.1000 res 0.988 it 360; elevUpDuL conv 0.1000 res 0.987 it 360; elevUpDuR conv 0.1000 res 0.987 it 360; elevDownD conv 0.1000 res 0.992 it 360; elevDownDuL conv 0.1000 res 0.991 it 360; elevDownDuR conv 0.1000 res 0.991 it 360; rudRA conv 0.1000 res 0.966 it 360; rudLA conv 0.1000 res 0.959 it 360; impactNose conv 0.1000 res 0.984 it 360; impactNoseL conv 0.1000 res 0.984 it 360; impactNoseR conv 0.1000 res 0.984 it 360; gSideR conv 0.1000 res 0.00185 it 1194; gSideL conv 0.1000 res 0.00185 it 1194; gBrake conv 0.1000 res 0.933 it 360; gTailObs conv 0.1000 res 0.996 it 360; gTailSideR conv 0.1000 res 0.992 it 360; gTailSideL conv 0.1000 res 0.992 it 360]
+   R solve rounds: max 1194, cases past 60 rounds 25
+   envelopes moved > 10 %: 526 of 526 members (of them moved by >= 1 kN: 525)
+      beam 228 4(S1BL)-60(WR) Ft 5593540.960 -> 61.731 kN (-100 %) governing gTailObs -> drop
+      beam 162 5(S1BR)-44(WR) Ft 5593540.960 -> 61.731 kN (-100 %) governing gTailObs -> drop
+      beam 230 4(S1BL)-59(WR) Ft 5576864.567 -> 6.090 kN (-100 %) governing gTailObs -> flownElevF
+   R load-stepped cases: 25 [pullA kept conv 0.1000 res 0.977 it 360; pullD kept conv 0.1000 res 0.978 it 360; negC kept conv 0.1000 res 0.977 it 360; pullAq kept conv 0.1000 res 0.917 it 360; pullDq kept conv 0.1000 res 0.954 it 360; rollR kept conv 0.1000 res 0.952 it 360; rollL kept conv 0.1000 res 0.952 it 360; flapF kept conv 0.1000 res 0.945 it 360; elevUpD kept conv 0.1000 res 0.988 it 360; elevUpDuL kept conv 0.1000 res 0.987 it 360; elevUpDuR kept conv 0.1000 res 0.987 it 360; elevDownD kept conv 0.1000 res 0.992 it 360; elevDownDuL kept conv 0.1000 res 0.991 it 360; elevDownDuR kept conv 0.1000 res 0.991 it 360; rudRA kept conv 0.1000 res 0.966 it 360; rudLA kept conv 0.1000 res 0.959 it 360; impactNose kept conv 0.1000 res 0.984 it 360; impactNoseL kept conv 0.1000 res 0.984 it 360; impactNoseR kept conv 0.1000 res 0.984 it 360; gSideR kept conv 0.1000 res 0.00185 it 1194; gSideL kept conv 0.1000 res 0.00185 it 1194; gBrake kept conv 0.1000 res 0.933 it 360; gTailObs kept conv 0.1000 res 0.996 it 360; gTailSideR kept conv 0.1000 res 0.992 it 360; gTailSideL kept conv 0.1000 res 0.992 it 360]
+   cert key: master e1644ce4 / R a26c5479
+   destroy g move: -4.06 g; limit g same
+
+builds/candidates/pc6_drafting_2026-11-11.json | PC-6/B2-H4 | VALIDATED SET: REAL-FIGURES pending, PC-6
+   master: limit 3.8 g | BROKE AT 9.80 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 28744 ms | destroy 21134 ms
+   R     : limit 3.8 g | BROKE AT 6.15 g | first beam 163 5(S1BR)-39(WF) wing/tension | cert 184752 ms | destroy 11102 ms
+   BEFORE (master) cases with conv >= 1e-3: 25 [pullA conv 0.0200 it 60; pullD conv 0.0200 it 60; negC conv 0.0200 it 60; pullAq conv 0.0200 it 60; pullDq conv 0.0200 it 60; rollR conv 0.0200 it 60; rollL conv 0.0200 it 60; flapF conv 0.0200 it 60; elevUpD conv 0.0200 it 60; elevUpDuL conv 0.0200 it 60; elevUpDuR conv 0.0200 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60; impactNose conv 0.0200 it 60; impactNoseL conv 0.0200 it 60; impactNoseR conv 0.0200 it 60; gSideR conv 0.0200 it 60; gSideL conv 0.0200 it 60; gBrake conv 0.0200 it 60; gTailObs conv 0.0200 it 60; gTailSideR conv 0.0200 it 60; gTailSideL conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 25 [pullA conv 0.1000 res 0.976 it 360; pullD conv 0.1000 res 0.977 it 360; negC conv 0.1000 res 0.975 it 360; pullAq conv 0.1000 res 0.921 it 360; pullDq conv 0.1000 res 0.958 it 360; rollR conv 0.1000 res 0.964 it 360; rollL conv 0.1000 res 0.964 it 360; flapF conv 0.1000 res 1.02 it 360; elevUpD conv 0.1000 res 0.989 it 360; elevUpDuL conv 0.1000 res 0.988 it 360; elevUpDuR conv 0.1000 res 0.988 it 360; elevDownD conv 0.1000 res 0.985 it 360; elevDownDuL conv 0.1000 res 0.992 it 360; elevDownDuR conv 0.1000 res 0.992 it 360; rudRA conv 0.1000 res 0.964 it 360; rudLA conv 0.1000 res 0.956 it 360; impactNose conv 0.1000 res 0.985 it 360; impactNoseL conv 0.1000 res 0.985 it 360; impactNoseR conv 0.1000 res 0.985 it 360; gSideR conv 0.1000 res 0.00168 it 1260; gSideL conv 0.1000 res 0.00168 it 1260; gBrake conv 0.1000 res 0.936 it 360; gTailObs conv 0.1000 res 0.997 it 360; gTailSideR conv 0.1000 res 0.994 it 360; gTailSideL conv 0.1000 res 0.994 it 360]
+   R solve rounds: max 1260, cases past 60 rounds 25
+   envelopes moved > 10 %: 517 of 517 members (of them moved by >= 1 kN: 516)
+      beam 228 4(S1BL)-60(WR) Ft 9040905.049 -> 43.536 kN (-100 %) governing gTailObs -> drop
+      beam 162 5(S1BR)-44(WR) Ft 9040905.049 -> 43.536 kN (-100 %) governing gTailObs -> drop
+      beam 230 4(S1BL)-59(WR) Ft 9004921.467 -> 6.840 kN (-100 %) governing gTailObs -> flownElevF
+   R load-stepped cases: 25 [pullA kept conv 0.1000 res 0.976 it 360; pullD kept conv 0.1000 res 0.977 it 360; negC kept conv 0.1000 res 0.975 it 360; pullAq kept conv 0.1000 res 0.921 it 360; pullDq kept conv 0.1000 res 0.958 it 360; rollR kept conv 0.1000 res 0.964 it 360; rollL kept conv 0.1000 res 0.964 it 360; flapF kept conv 0.1000 res 1.02 it 360; elevUpD kept conv 0.1000 res 0.989 it 360; elevUpDuL kept conv 0.1000 res 0.988 it 360; elevUpDuR kept conv 0.1000 res 0.988 it 360; elevDownD kept conv 0.1000 res 0.985 it 360; elevDownDuL kept conv 0.1000 res 0.992 it 360; elevDownDuR kept conv 0.1000 res 0.992 it 360; rudRA kept conv 0.1000 res 0.964 it 360; rudLA kept conv 0.1000 res 0.956 it 360; impactNose kept conv 0.1000 res 0.985 it 360; impactNoseL kept conv 0.1000 res 0.985 it 360; impactNoseR kept conv 0.1000 res 0.985 it 360; gSideR kept conv 0.1000 res 0.00168 it 1260; gSideL kept conv 0.1000 res 0.00168 it 1260; gBrake kept conv 0.1000 res 0.936 it 360; gTailObs kept conv 0.1000 res 0.997 it 360; gTailSideR kept conv 0.1000 res 0.994 it 360; gTailSideL kept conv 0.1000 res 0.994 it 360]
+   cert key: master 59203327 / R 4689be3a
+   destroy g move: -3.65 g; limit g same
+
+tools/fixtures/test_copies/superpetrel_V0.json | superpetrel_V0.json
+   master: limit 3.8 g | BROKE AT 9.70 g | first beam 329 71(WR)-81(WB) wing/kink | cert 105266 ms | destroy 66062 ms
+   R     : limit 3.8 g | BROKE AT 6.10 g | first beam 166 41(WB)-42(WB) wing/tension | cert 118816 ms | destroy 18953 ms
+   BEFORE (master) cases with conv >= 1e-3: 16 [pullA conv 0.0011 it 60; pullD conv 0.0200 it 60; pullAq conv 0.0200 it 60; rollR conv 0.0015 it 60; rollL conv 0.0022 it 60; flapF conv 0.0200 it 60; elevUpD conv 0.0200 it 60; elevUpDuL conv 0.0200 it 60; elevUpDuR conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60; impactNoseL conv 0.0200 it 60; impactNoseR conv 0.0200 it 60; gSideR conv 0.0018 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 393, cases past 60 rounds 13
+   envelopes moved > 10 %: 803 of 821 members (of them moved by >= 1 kN: 803)
+      beam 595 114(HTR)-28(TPB) Ft 15332.811 -> 3.992 kN (-100 %) governing rudRA -> elevUpDuR
+      beam 549 113(HTL)-28(TPB) Ft 15332.811 -> 3.992 kN (-100 %) governing rudRA -> elevUpDuR
+      beam 594 114(HTR)-29(TPT) Ft 15277.894 -> 2.558 kN (-100 %) governing rudRA -> dropDriftL
+   R load-stepped cases: 11 [pullA kept conv 0.0000 res 9.27e-12 it 119; pullD kept conv 0.0000 res 7.92e-12 it 116; pullDq kept conv 0.0000 res 9.41e-11 it 136; rollR kept conv 0.0000 res 1.06e-11 it 134; rollL kept conv 0.0000 res 2.68e-11 it 108; elevUpD kept conv 0.0000 res 1.12e-09 it 363; elevUpDuL kept conv 0.0000 res 3.35e-09 it 393; elevUpDuR kept conv 0.0000 res 1.97e-09 it 389; elevDownDuR kept conv 0.0000 res 5.2e-12 it 108; rudRA kept conv 0.0000 res 1.89e-11 it 188; rudLA kept conv 0.0000 res 2.12e-10 it 124]
+   cert key: master 185c2c4d / R d324fc6a
+   destroy g move: -3.59 g; limit g same
+
+tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json | birdman
+   master: limit 3.8 g | BROKE AT 8.84 g | first beam 127 35(WR)-33(WF) wing/kink | cert 30954 ms | destroy 12280 ms
+   R     : limit 3.8 g | BROKE AT 6.01 g | first beam 133 5(S1BR)-33(WF) wing/tension | cert 49416 ms | destroy 5643 ms
+   BEFORE (master) cases with conv >= 1e-3: 14 [pullA conv 0.0200 it 60; pullD conv 0.0200 it 60; pullDq conv 0.0200 it 60; rollR conv 0.0200 it 60; rollL conv 0.0200 it 60; flapF conv 0.0200 it 60; elevUpD conv 0.0200 it 60; elevUpDuL conv 0.0200 it 60; elevUpDuR conv 0.0200 it 60; elevDownD conv 0.0010 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 1 [elevUpDuR conv 0.0117 res 1.31 it 226]
+   R solve rounds: max 254, cases past 60 rounds 9
+   envelopes moved > 10 %: 376 of 391 members (of them moved by >= 1 kN: 350)
+      beam 305 50(HTR)-28(TPB) Ft 4061.747 -> 1.094 kN (-100 %) governing rudRA -> flownElev
+      beam 247 49(HTL)-28(TPB) Ft 4061.747 -> 1.094 kN (-100 %) governing rudRA -> flownElev
+      beam 304 50(HTR)-29(TPT) Ft 4057.203 -> 3.714 kN (-100 %) governing rudRA -> flown
+   R load-stepped cases: 6 [elevUpD kept conv 0.0000 res 5.56e-09 it 254; elevUpDuL kept conv 0.0006 res 1.84 it 229; elevUpDuR first answer stands conv 0.0117 res 1.31 it 226; elevDownD kept conv 0.0000 res 3.67e-10 it 174; elevDownDuL kept conv 0.0000 res 1.35e-09 it 252; elevDownDuR kept conv 0.0000 res 1.05e-09 it 246]
+   cert key: master c5f0d5e1 / R c954fab6
+   destroy g move: -2.83 g; limit g same
+
+builds/candidates/build_v7_ultralight_2026-09-05_floats.json | flydiy-build
+   master: limit 3.8 g | BROKE AT 7.16 g | first beam 127 35(WR)-33(WF) wing/kink | cert 18683 ms | destroy 6551 ms
+   R     : limit 3.8 g | BROKE AT 6.02 g | first beam 133 5(S1BR)-33(WF) wing/tension | cert 21233 ms | destroy 5290 ms
+   BEFORE (master) cases with conv >= 1e-3: 7 [elevUpDuL conv 0.0200 it 60; elevUpDuR conv 0.0200 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 127, cases past 60 rounds 4
+   envelopes moved > 10 %: 393 of 500 members (of them moved by >= 1 kN: 258)
+      beam 313 53(HTR)-29(TPT) Ft 119.622 -> 1.839 kN (-98 %) governing elevUpDuL -> flownElev
+      beam 255 52(HTL)-29(TPT) Ft 119.622 -> 1.839 kN (-98 %) governing elevUpDuL -> flownElev
+      beam 314 53(HTR)-28(TPB) Ft 100.927 -> 2.786 kN (-97 %) governing elevUpDuL -> elevUpDuL
+   R load-stepped cases: 2 [elevUpDuL kept conv 0.0000 res 2.31e-10 it 127; elevDownD kept conv 0.0000 res 1.01e-11 it 124]
+   cert key: master 8f332e2a / R 48417dc5
+   destroy g move: -1.15 g; limit g same
+
+builds/candidates/superpetrel_V4_2.json | superpetrel_V4_2.json
+   master: limit 3.8 g | BROKE AT 5.81 g | first beam 438 88(WF)-100(WB) wing/kink | cert 109301 ms | destroy 35554 ms
+   R     : limit 3.8 g | BROKE AT 4.89 g | first beam 377 79(WB)-9(S2BR) wing/tension | cert 65999 ms | destroy 15069 ms
+   BEFORE (master) cases with conv >= 1e-3: 9 [pullA conv 0.0200 it 60; rollL conv 0.0200 it 60; elevUpDuL conv 0.0200 it 60; elevDownDuL conv 0.0022 it 60; elevDownDuR conv 0.0200 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60; impactNoseL conv 0.0200 it 60; impactNoseR conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 150, cases past 60 rounds 5
+   envelopes moved > 10 %: 681 of 845 members (of them moved by >= 1 kN: 504)
+      beam 692 112(HTR)-142(VX) Ft 87.372 -> 2.555 kN (-97 %) governing rudRA -> flownElevF
+      beam 690 111(HTL)-143(VX) Ft 87.372 -> 2.555 kN (-97 %) governing rudRA -> flownElevF
+      beam 693 112(HTR)-134(VX) Ft 45.531 -> 2.253 kN (-95 %) governing rudRA -> flownElev
+   R load-stepped cases: 2 [elevDownDuR kept conv 0.0000 res 4.8e-12 it 150; rudRA kept conv 0.0000 res 4.03e-11 it 139]
+   cert key: master d5a4c71c / R 866b4451
+   destroy g move: -0.92 g; limit g same
+
+builds/candidates/dc3_2026-10.json | DC-3 (full size)
+   master: limit 3.8 g | BROKE AT 12.90 g | first beam 192 48(WR)-55(WB) wing/kink | cert 37442 ms | destroy 28564 ms
+   R     : limit 3.8 g | BROKE AT 13.71 g | first beam 191 44(WF)-54(WB) wing/kink | cert 36830 ms | destroy 30598 ms
+   BEFORE (master) cases with conv >= 1e-3: 5 [elevUpD conv 0.0174 it 60; elevUpDuL conv 0.0159 it 60; elevUpDuR conv 0.0170 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 111, cases past 60 rounds 1
+   envelopes moved > 10 %: 181 of 621 members (of them moved by >= 1 kN: 181)
+      beam 570 122(VR)-128(VX) Ft 357.743 -> 16.630 kN (-95 %) governing rudRA -> flownRud
+      beam 566 122(VR)-127(VX) Ft 357.743 -> 16.630 kN (-95 %) governing rudRA -> flownRud
+      beam 584 126(VR)-132(VX) Ft 348.092 -> 7.622 kN (-98 %) governing rudRA -> flownRud
+   R load-stepped cases: 1 [elevDownD kept conv 0.0000 res 1.17e-10 it 111]
+   cert key: master d092d3bc / R 67ea644b
+   destroy g move: +0.82 g; limit g same
+
+builds/candidates/Twin_busher_floats_4b.json | Twin busher floats 4b
+   master: limit 3.8 g | BROKE AT 14.60 g | first beam 118 30(WF)-32(WF) wing/kink | cert 35595 ms | destroy 33267 ms
+   R     : limit 3.8 g | BROKE AT 15.14 g | first beam 133 5(S1BR)-33(WF) wing/tension | cert 34329 ms | destroy 33592 ms
+   BEFORE (master) cases with conv >= 1e-3: 2 [rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 48, cases past 60 rounds 0
+   envelopes moved > 10 %: 326 of 649 members (of them moved by >= 1 kN: 285)
+      beam 511 118(VX)-122(VX) Ft 148.909 -> 1.596 kN (-99 %) governing rudRA -> rudRA
+      beam 447 107(VX)-111(VX) Ft 148.909 -> 1.596 kN (-99 %) governing rudRA -> rudRA
+      beam 512 119(VX)-123(VX) Ft 143.739 -> 1.656 kN (-99 %) governing rudRA -> rudRA
+   R load-stepped cases: 0
+   cert key: master 8cf26fc4 / R 2749f0eb
+   destroy g move: +0.55 g; limit g same
+
+tools/fixtures/test_copies/dc3_2026-10.json | DC-3 (full size)
+   master: limit 3.8 g | BROKE AT 14.38 g | first beam 192 44(WF)-54(WB) wing/kink | cert 60530 ms | destroy 58760 ms
+   R     : limit 3.8 g | BROKE AT 14.92 g | first beam 192 44(WF)-54(WB) wing/kink | cert 33690 ms | destroy 33704 ms
+   BEFORE (master) cases with conv >= 1e-3: 5 [elevUpD conv 0.0200 it 60; elevUpDuL conv 0.0200 it 60; elevUpDuR conv 0.0200 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 44, cases past 60 rounds 0
+   envelopes moved > 10 %: 237 of 627 members (of them moved by >= 1 kN: 235)
+      beam 576 122(VR)-128(VX) Ft 448.337 -> 20.316 kN (-95 %) governing rudRA -> flownRud
+      beam 572 122(VR)-127(VX) Ft 448.337 -> 20.316 kN (-95 %) governing rudRA -> flownRud
+      beam 590 126(VR)-132(VX) Ft 433.539 -> 9.639 kN (-98 %) governing rudRA -> rudRA
+   R load-stepped cases: 0
+   cert key: master d67946d1 / R 1890e29a
+   destroy g move: +0.55 g; limit g same
+
+tools/fixtures/test_copies/Twin_busher_floats_2.json | Twin busher floats
+   master: limit 3.8 g | BROKE AT 6.68 g | first beam 184 5(S1BR)-40(WB) wing/tension | cert 71294 ms | destroy 27432 ms
+   R     : limit 3.8 g | BROKE AT 6.88 g | first beam 184 5(S1BR)-40(WB) wing/tension | cert 42267 ms | destroy 17173 ms
+   BEFORE (master) cases with conv >= 1e-3: 2 [rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 34, cases past 60 rounds 0
+   envelopes moved > 10 %: 426 of 731 members (of them moved by >= 1 kN: 338)
+      beam 593 132(VX)-136(VX) Ft 48.925 -> 1.899 kN (-96 %) governing rudRA -> rudRA
+      beam 529 121(VX)-125(VX) Ft 48.925 -> 1.899 kN (-96 %) governing rudRA -> rudRA
+      beam 594 133(VX)-137(VX) Ft 45.977 -> 1.902 kN (-96 %) governing rudRA -> rudLA
+   R load-stepped cases: 0
+   cert key: master ae707379 / R 314cf238
+   destroy g move: +0.20 g; limit g same
+
+tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json | twinBoomFail
+   master: limit 3.8 g | BROKE AT 16.17 g | first beam 181 45(WB)-39(WF) wing/tension | cert 68448 ms | destroy 44029 ms
+   R     : limit 3.8 g | BROKE AT 16.26 g | first beam 181 45(WB)-39(WF) wing/tension | cert 51210 ms | destroy 31588 ms
+   BEFORE (master) cases with conv >= 1e-3: 2 [rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 60, cases past 60 rounds 0
+   envelopes moved > 10 %: 348 of 619 members (of them moved by >= 1 kN: 175)
+      beam 564 121(VX)-125(VX) Ft 11.078 -> 1.083 kN (-90 %) governing rudLA -> elevUpD
+      beam 498 108(VX)-112(VX) Ft 11.078 -> 1.083 kN (-90 %) governing rudLA -> elevUpD
+      beam 563 120(VX)-124(VX) Ft 11.113 -> 1.296 kN (-88 %) governing rudLA -> elevUpD
+   R load-stepped cases: 0
+   cert key: master 2ecf12b8 / R 6fd15513
+   destroy g move: +0.09 g; limit g same
+
+builds/archaeopteryx_2026-11-10.json | Archaeopteryx | VALIDATED SET: REAL-FIGURES tests it, Archaeopteryx
+   master: limit 3.8 g | BROKE AT 6.21 g | first beam 112 32(WF)-36(WR) wing/tension | cert 65346 ms | destroy 12527 ms
+   R     : limit 3.8 g | BROKE AT 6.17 g | first beam 243 62(WB)-65(WB) wing/tension | cert 70853 ms | destroy 13089 ms
+   BEFORE (master) cases with conv >= 1e-3: 8 [elevUpD conv 0.0200 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60; impactNoseL conv 0.0200 it 60; impactNoseR conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 156, cases past 60 rounds 4
+   envelopes moved > 10 %: 518 of 713 members (of them moved by >= 1 kN: 224)
+      beam 580 94(HTR)-28(TPB) Ft 25.950 -> 1.336 kN (-95 %) governing rudRA -> flown
+      beam 534 93(HTL)-28(TPB) Ft 25.950 -> 1.336 kN (-95 %) governing rudRA -> flown
+      beam 579 94(HTR)-29(TPT) Ft 24.291 -> 0.990 kN (-96 %) governing rudLA -> flown
+   R load-stepped cases: 1 [elevDownDuR kept conv 0.0000 res 4.84e-12 it 96]
+   cert key: master 498420c6 / R ad49debf
+   destroy g move: -0.04 g; limit g same
+
+tools/fixtures/build_v7_ultralight_2026-09-05.json | flydiy-build
+   master: limit 3.8 g | BROKE AT 6.01 g | first beam 133 5(S1BR)-33(WF) wing/tension | cert 28568 ms | destroy 6448 ms
+   R     : limit 3.8 g | BROKE AT 5.98 g | first beam 133 5(S1BR)-33(WF) wing/tension | cert 18808 ms | destroy 3943 ms
+   BEFORE (master) cases with conv >= 1e-3: 8 [elevUpD conv 0.0200 it 60; elevUpDuL conv 0.0112 it 60; elevUpDuR conv 0.0200 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0094 it 60; elevDownDuR conv 0.0200 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 134, cases past 60 rounds 3
+   envelopes moved > 10 %: 149 of 409 members (of them moved by >= 1 kN: 42)
+      beam 384 78(FIN)-84(VR) Ft 4.657 -> 0.760 kN (-84 %) governing rudRA -> rudRA
+      beam 313 53(HTR)-29(TPT) Ft 6.148 -> 2.621 kN (-57 %) governing rudRA -> dropLevel
+      beam 255 52(HTL)-29(TPT) Ft 6.148 -> 2.621 kN (-57 %) governing rudRA -> dropLevel
+   R load-stepped cases: 2 [elevUpD kept conv 0.0000 res 1.44e-09 it 127; elevUpDuL kept conv 0.0000 res 6.29e-12 it 134]
+   cert key: master 2f02ec1c / R e29325cb
+   destroy g move: -0.02 g; limit g same
+
+builds/jodel_2026-09-20_corrected.json | jodelD112 | VALIDATED SET: LB.VALIDATED jodel
+   master: limit 3.8 g | BROKE AT 6.09 g | first beam 191 47(WB)-39(WF) wing/tension | cert 25458 ms | destroy 8730 ms
+   R     : limit 3.8 g | BROKE AT 6.08 g | first beam 191 47(WB)-39(WF) wing/tension | cert 28352 ms | destroy 9236 ms
+   BEFORE (master) cases with conv >= 1e-3: 1 [elevDownD conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 60, cases past 60 rounds 0
+   envelopes moved > 10 %: 87 of 502 members (of them moved by >= 1 kN: 0)
+      beam 15 9(S2BR)-11(S2TR) Ft 0.326 -> 0.979 kN (+200 %) governing elevUpD -> elevUpDuL
+      beam 14 8(S2BL)-10(S2TL) Ft 0.326 -> 0.979 kN (+200 %) governing elevUpD -> elevUpDuL
+      beam 67 11(S2TR)-13(S3BR) Ft 0.491 -> 1.101 kN (+125 %) governing elevUpD -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master 6ce19724 / R 12d977dd
+   destroy g move: -0.01 g; limit g same
+
+tools/fixtures/test_copies/cessnaMetal (1).json | cessnaMetal
+   master: limit 3.8 g | BROKE AT 6.06 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 42753 ms | destroy 16462 ms
+   R     : limit 3.8 g | BROKE AT 6.06 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 22815 ms | destroy 8783 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 18, cases past 60 rounds 0
+   envelopes moved > 10 %: 40 of 452 members (of them moved by >= 1 kN: 0)
+      beam 63 9(S2BR)-13(S3BR) Ft 0.285 -> 0.471 kN (+65 %) governing elevDownD -> elevDownD
+      beam 62 8(S2BL)-12(S3BL) Ft 0.285 -> 0.471 kN (+65 %) governing elevDownD -> elevDownD
+      beam 73 13(S3BR)-17(S4BR) Ft 0.332 -> 0.477 kN (+44 %) governing elevUpD -> elevUpD
+   R load-stepped cases: 0
+   cert key: master 9fedc64b / R 735c8a58
+   destroy g move: -0.01 g; limit g same
+
+builds/candidates/jodel_geo.json | jodelD112 | VALIDATED SET: REAL-FIGURES: the D.112 wing
+   master: limit 3.8 g | BROKE AT 6.06 g | first beam 191 47(WB)-39(WF) wing/tension | cert 60828 ms | destroy 19083 ms
+   R     : limit 3.8 g | BROKE AT 6.07 g | first beam 191 47(WB)-39(WF) wing/tension | cert 42332 ms | destroy 14299 ms
+   BEFORE (master) cases with conv >= 1e-3: 1 [elevDownDuR conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 60, cases past 60 rounds 0
+   envelopes moved > 10 %: 95 of 502 members (of them moved by >= 1 kN: 0)
+      beam 15 9(S2BR)-11(S2TR) Ft 0.293 -> 1.116 kN (+281 %) governing elevUpDuL -> elevUpD
+      beam 14 8(S2BL)-10(S2TL) Ft 0.293 -> 1.116 kN (+281 %) governing elevUpDuL -> elevUpD
+      beam 67 11(S2TR)-13(S3BR) Ft 0.576 -> 1.369 kN (+138 %) governing elevUpD -> elevUpD
+   R load-stepped cases: 0
+   cert key: master a5715bde / R 1718ab9b
+   destroy g move: +0.01 g; limit g same
+
+builds/cub_2026-09-20_corrected.json | piperCub | VALIDATED SET: LB.VALIDATED cub
+   master: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 11133 ms | destroy 2753 ms
+   R     : limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 10011 ms | destroy 2366 ms
+   BEFORE (master) cases with conv >= 1e-3: 3 [elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0049 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 34, cases past 60 rounds 0
+   envelopes moved > 10 %: 116 of 404 members (of them moved by >= 1 kN: 8)
+      beam 93 21(S5BR)-25(S6BR) Ft 4.180 -> 5.520 kN (+32 %) governing elevUpDuR -> elevUpDuL
+      beam 92 20(S5BL)-24(S6BL) Ft 4.180 -> 5.520 kN (+32 %) governing elevUpDuR -> elevUpDuL
+      beam 87 19(S4TR)-21(S5BR) Ft 5.481 -> 6.794 kN (+24 %) governing elevUpDuR -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master 8c819a04 / R eafb063
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/stearman_2026-10.json | Stearman (round body, open cockpits)
+   master: limit 3.8 g | BROKE AT 4.11 g | first beam 477 93(WF)-60(WF) wire/tension | cert 29586 ms | destroy 5008 ms
+   R     : limit 3.8 g | BROKE AT 4.11 g | first beam 477 93(WF)-60(WF) wire/tension | cert 30497 ms | destroy 5400 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 56, cases past 60 rounds 0
+   envelopes moved > 10 %: 96 of 711 members (of them moved by >= 1 kN: 8)
+      beam 93 21(S5BR)-25(S6BR) Ft 11.467 -> 13.365 kN (+17 %) governing elevUpDuL -> elevUpDuL
+      beam 92 20(S5BL)-24(S6BL) Ft 11.467 -> 13.365 kN (+17 %) governing elevUpDuL -> elevUpDuL
+      beam 99 23(S5TR)-26(S6TL) Fc 7.573 -> 9.142 kN (+21 %) governing elevUpDuL -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master 5b94f1f4 / R 7ed22ff5
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/ruckus_std_2026-11-09.json | Ruckus (standard) | VALIDATED SET: REAL-FIGURES (the user 12 Nov
+   master: limit 3.8 g | BROKE AT 6.21 g | first beam 160 46(JS)-43(WR) wing/tension | cert 27933 ms | destroy 5402 ms
+   R     : limit 3.8 g | BROKE AT 6.21 g | first beam 160 46(JS)-43(WR) wing/tension | cert 26630 ms | destroy 5075 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 111, cases past 60 rounds 3
+   envelopes moved > 10 %: 120 of 383 members (of them moved by >= 1 kN: 0)
+      beam 366 77(FIN)-82(VF) Ft 0.559 -> 0.364 kN (-35 %) governing rudRA -> rudRA
+      beam 83 17(S4BR)-21(S5BR) Ft 0.216 -> 0.399 kN (+84 %) governing elevUpDuL -> elevUpDuL
+      beam 82 16(S4BL)-20(S5BL) Ft 0.216 -> 0.399 kN (+84 %) governing elevUpDuL -> elevUpDuL
+   R load-stepped cases: 2 [elevDownDuL kept conv 0.0000 res 3.11e-12 it 111; elevDownDuR kept conv 0.0000 res 3.74e-12 it 93]
+   cert key: master 5129bdd0 / R defa20a7
+   destroy g move: +0.00 g; limit g same
+
+builds/cessna172r_2026-11-08.json | Cessna 172 | VALIDATED SET: LB.VALIDATED metal
+   master: limit 3.8 g | BROKE AT 6.50 g | first beam 143 38(WR)-10(S2TL) wing/tension | cert 29174 ms | destroy 11160 ms
+   R     : limit 3.8 g | BROKE AT 6.50 g | first beam 143 38(WR)-10(S2TL) wing/tension | cert 29196 ms | destroy 10781 ms
+   BEFORE (master) cases with conv >= 1e-3: 1 [elevDownD conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 33, cases past 60 rounds 0
+   envelopes moved > 10 %: 116 of 495 members (of them moved by >= 1 kN: 6)
+      beam 63 9(S2BR)-13(S3BR) Ft 1.666 -> 3.412 kN (+105 %) governing elevDownD -> elevDownD
+      beam 62 8(S2BL)-12(S3BL) Ft 1.666 -> 3.412 kN (+105 %) governing elevDownD -> elevDownD
+      beam 337 85(HF)-27(S6TR) Fc 9.017 -> 7.719 kN (-14 %) governing elevDownDuR -> elevDownDuR
+   R load-stepped cases: 0
+   cert key: master c8b986e7 / R a0c135ea
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/mosquito.json | mosquito
+   master: limit 3.8 g | BROKE AT 5.39 g | first beam 272 53(WF)-37(WF) wing/kink | cert 33410 ms | destroy 8900 ms
+   R     : limit 3.8 g | BROKE AT 5.39 g | first beam 272 53(WF)-37(WF) wing/kink | cert 32853 ms | destroy 9675 ms
+   BEFORE (master) cases with conv >= 1e-3: 2 [elevDownD conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 88, cases past 60 rounds 1
+   envelopes moved > 10 %: 98 of 481 members (of them moved by >= 1 kN: 2)
+      beam 73 13(S3BR)-17(S4BR) Ft 0.694 -> 1.941 kN (+180 %) governing elevUpD -> elevUpD
+      beam 72 12(S3BL)-16(S4BL) Ft 0.694 -> 1.941 kN (+180 %) governing elevUpD -> elevUpD
+      beam 83 17(S4BR)-21(S5BR) Ft 0.801 -> 1.637 kN (+104 %) governing elevDownDuL -> elevUpD
+   R load-stepped cases: 1 [elevDownD kept conv 0.0000 res 3.78e-11 it 88]
+   cert key: master da2714d9 / R 38f2d4b4
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/sailPlane.json | sailPlane
+   master: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 24237 ms | destroy 4783 ms
+   R     : limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 24514 ms | destroy 4963 ms
+   BEFORE (master) cases with conv >= 1e-3: 1 [elevDownDuL conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 33, cases past 60 rounds 0
+   envelopes moved > 10 %: 85 of 380 members (of them moved by >= 1 kN: 0)
+      beam 73 13(S3BR)-17(S4BR) Ft 0.092 -> 0.380 kN (+311 %) governing elevDownDuL -> elevUpDuL
+      beam 72 12(S3BL)-16(S4BL) Ft 0.092 -> 0.380 kN (+311 %) governing elevDownDuL -> elevUpDuL
+      beam 65 11(S2TR)-15(S3TR) Ft 1.215 -> 1.453 kN (+20 %) governing elevUpDuR -> elevUpDuR
+   R load-stepped cases: 0
+   cert key: master e47acc3e / R 1186b275
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/pa18_floats_chord160.json | build | VALIDATED SET: REAL-FIGURES-3
+   master: limit 3.8 g | BROKE AT 8.05 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 14999 ms | destroy 6762 ms
+   R     : limit 3.8 g | BROKE AT 8.05 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 14874 ms | destroy 7270 ms
+   BEFORE (master) cases with conv >= 1e-3: 3 [rollL conv 0.0200 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 32, cases past 60 rounds 0
+   envelopes moved > 10 %: 121 of 486 members (of them moved by >= 1 kN: 0)
+      beam 470 117(FLD)-118(FLD) Ft 1.013 -> 0.311 kN (-69 %) governing rudRA -> elevUpDuL
+      beam 419 102(FLD)-103(FLD) Ft 1.013 -> 0.311 kN (-69 %) governing rudRA -> elevUpDuL
+      beam 467 114(FLD)-115(FLD) Ft 1.005 -> 0.308 kN (-69 %) governing rudRA -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master 2c751fd1 / R 210a7f22
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/cool_heads_out_cub.json | NewCub | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 13419 ms | destroy 2921 ms
+   R     : limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 13911 ms | destroy 2628 ms
+   BEFORE (master) cases with conv >= 1e-3: 2 [elevUpDuR conv 0.0200 it 60; elevDownD conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 83, cases past 60 rounds 1
+   envelopes moved > 10 %: 86 of 380 members (of them moved by >= 1 kN: 0)
+      beam 99 23(S5TR)-26(S6TL) Ft 4.236 -> 5.183 kN (+22 %) governing elevUpDuL -> rudRA
+      beam 98 22(S5TL)-27(S6TR) Ft 4.236 -> 5.183 kN (+22 %) governing elevUpDuL -> rudRA
+      beam 85 19(S4TR)-23(S5TR) Ft 3.582 -> 4.311 kN (+20 %) governing rudRA -> rudRA
+   R load-stepped cases: 1 [elevDownD kept conv 0.0000 res 2.67e-12 it 83]
+   cert key: master 90b7e1d / R f434466a
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/stol_cub_kit.json | piperCub STOL | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 14941 ms | destroy 2961 ms
+   R     : limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 15166 ms | destroy 2962 ms
+   BEFORE (master) cases with conv >= 1e-3: 3 [elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; rudLA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 29, cases past 60 rounds 0
+   envelopes moved > 10 %: 109 of 404 members (of them moved by >= 1 kN: 4)
+      beam 93 21(S5BR)-25(S6BR) Ft 4.055 -> 5.311 kN (+31 %) governing elevUpDuL -> elevUpDuL
+      beam 92 20(S5BL)-24(S6BL) Ft 4.055 -> 5.311 kN (+31 %) governing elevUpDuL -> elevUpDuL
+      beam 87 19(S4TR)-21(S5BR) Ft 5.374 -> 6.578 kN (+22 %) governing elevUpDuL -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master ddedb732 / R 40b72a8b
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/composite_jodel_2026-10-07.json | JodelGlass | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 6.10 g | first beam 189 48(WB)-49(WB) wing/tension | cert 27435 ms | destroy 9056 ms
+   R     : limit 3.8 g | BROKE AT 6.10 g | first beam 189 48(WB)-49(WB) wing/tension | cert 26452 ms | destroy 9675 ms
+   BEFORE (master) cases with conv >= 1e-3: 1 [elevDownDuL conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 44, cases past 60 rounds 0
+   envelopes moved > 10 %: 37 of 502 members (of them moved by >= 1 kN: 0)
+      beam 418 99(VR)-28(TPB) Ft 1.589 -> 1.324 kN (-17 %) governing elevUpDuL -> elevUpDuL
+      beam 374 94(HB)-27(S6TR) Ft 1.663 -> 1.470 kN (-12 %) governing elevUpDuL -> elevUpDuL
+      beam 328 85(HB)-26(S6TL) Ft 1.663 -> 1.470 kN (-12 %) governing elevUpDuL -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master e22b4551 / R 502081f8
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/_bench_fixture_build.json | build
+   master: limit 3.8 g | BROKE AT 7.68 g | first beam 141 37(WF)-39(WF) wing/kink | cert 14389 ms | destroy 4720 ms
+   R     : limit 3.8 g | BROKE AT 7.68 g | first beam 141 37(WF)-39(WF) wing/kink | cert 14741 ms | destroy 4956 ms
+   BEFORE (master) cases with conv >= 1e-3: 4 [elevUpD conv 0.0200 it 60; elevUpDuL conv 0.0200 it 60; elevUpDuR conv 0.0200 it 60; elevDownD conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 44, cases past 60 rounds 0
+   envelopes moved > 10 %: 131 of 404 members (of them moved by >= 1 kN: 0)
+      beam 75 15(S3TR)-19(S4TR) Ft 0.261 -> 0.983 kN (+276 %) governing elevUpD -> elevUpD
+      beam 74 14(S3TL)-18(S4TL) Ft 0.261 -> 0.983 kN (+276 %) governing elevUpD -> elevUpD
+      beam 67 11(S2TR)-13(S3BR) Ft 0.572 -> 1.230 kN (+115 %) governing elevUpDuR -> elevUpD
+   R load-stepped cases: 0
+   cert key: master 6f7c0da4 / R f4890c17
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json | Push-pull (Skymaster layout)
+   master: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 32013 ms | destroy 6841 ms
+   R     : limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 34010 ms | destroy 7658 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 44, cases past 60 rounds 0
+   envelopes moved > 10 %: 90 of 552 members (of them moved by >= 1 kN: 2)
+      beam 346 92(HR)-72(BMRI) Fc 1.182 -> 2.388 kN (+102 %) governing flownElev -> rudLA
+      beam 286 83(HR)-63(BMLI) Fc 1.182 -> 2.388 kN (+102 %) governing flownElev -> rudLA
+      beam 350 95(HB)-72(BMRI) Ft 2.243 -> 3.063 kN (+37 %) governing flownElev -> rudLA
+   R load-stepped cases: 0
+   cert key: master 4faa7c6 / R 1f658e2b
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json | cessnaMetal + belly pod
+   master: limit 3.8 g | BROKE AT 6.06 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 23938 ms | destroy 8994 ms
+   R     : limit 3.8 g | BROKE AT 6.06 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 25588 ms | destroy 10040 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 18, cases past 60 rounds 0
+   envelopes moved > 10 %: 40 of 474 members (of them moved by >= 1 kN: 0)
+      beam 63 9(S2BR)-13(S3BR) Ft 0.306 -> 0.490 kN (+60 %) governing elevDownD -> elevDownD
+      beam 62 8(S2BL)-12(S3BL) Ft 0.306 -> 0.490 kN (+60 %) governing elevDownD -> elevDownD
+      beam 17 9(S2BR)-10(S2TL) Ft 0.432 -> 0.573 kN (+33 %) governing elevDownD -> elevDownD
+   R load-stepped cases: 0
+   cert key: master db8656a2 / R 4c6e37db
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/tigermoth_2026-10.json | Tiger Moth (round body, open cockpits)
+   master: limit 3.8 g | BROKE AT 5.46 g | first beam 475 93(WF)-60(WF) wire/tension | cert 37879 ms | destroy 14495 ms
+   R     : limit 3.8 g | BROKE AT 5.46 g | first beam 475 93(WF)-60(WF) wire/tension | cert 39264 ms | destroy 19614 ms
+   BEFORE (master) cases with conv >= 1e-3: 1 [rudRA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 28, cases past 60 rounds 0
+   envelopes moved > 10 %: 62 of 685 members (of them moved by >= 1 kN: 0)
+      beam 610 137(VR)-28(TPB) Ft 1.699 -> 1.258 kN (-26 %) governing rudRA -> rudRA
+      beam 63 9(S2BR)-13(S3BR) Fc 0.777 -> 0.505 kN (-35 %) governing elevUpD -> elevUpDuR
+      beam 62 8(S2BL)-12(S3BL) Fc 0.777 -> 0.505 kN (-35 %) governing elevUpD -> elevUpDuR
+   R load-stepped cases: 0
+   cert key: master 7f1bf3d1 / R de11458
+   destroy g move: +0.00 g; limit g same
+
+builds/pa18_floats_2026-10-23.json | build
+   master: limit 3.8 g | BROKE AT 6.06 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 14529 ms | destroy 4273 ms
+   R     : limit 3.8 g | BROKE AT 6.06 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 15058 ms | destroy 4329 ms
+   BEFORE (master) cases with conv >= 1e-3: 2 [elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 32, cases past 60 rounds 0
+   envelopes moved > 10 %: 152 of 486 members (of them moved by >= 1 kN: 10)
+      beam 87 19(S4TR)-21(S5BR) Ft 9.421 -> 11.790 kN (+25 %) governing elevUpDuR -> elevUpDuL
+      beam 86 18(S4TL)-20(S5BL) Ft 9.421 -> 11.790 kN (+25 %) governing elevUpDuR -> elevUpDuL
+      beam 93 21(S5BR)-25(S6BR) Ft 6.315 -> 8.569 kN (+36 %) governing elevUpDuR -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master 85f27381 / R e1de3d70
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/ruckus_2026-11-09.json | Ruckus | VALIDATED SET: REAL-FIGURES (the user 12 Nov
+   master: limit 3.8 g | BROKE AT 6.20 g | first beam 160 46(JS)-43(WR) wing/tension | cert 16995 ms | destroy 3425 ms
+   R     : limit 3.8 g | BROKE AT 6.20 g | first beam 160 46(JS)-43(WR) wing/tension | cert 19073 ms | destroy 3644 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 103, cases past 60 rounds 2
+   envelopes moved > 10 %: 134 of 383 members (of them moved by >= 1 kN: 0)
+      beam 41 25(S6BR)-26(S6TL) Ft 3.355 -> 2.719 kN (-19 %) governing elevUpDuL -> elevUpDuL
+      beam 40 24(S6BL)-27(S6TR) Ft 3.355 -> 2.719 kN (-19 %) governing elevUpDuL -> elevUpDuL
+      beam 297 58(HTR)-28(TPB) Ft 1.870 -> 1.236 kN (-34 %) governing elevUpDuL -> elevUpDuL
+   R load-stepped cases: 2 [elevUpD kept conv 0.0000 res 5.1e-11 it 103; elevDownD kept conv 0.0000 res 4.75e-11 it 92]
+   cert key: master 4a027c3b / R b85ad9e4
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/electric_trainer.json | Electric trainer
+   master: limit 3.8 g | BROKE AT 4.44 g | first beam 319 68(WB)-48(WB) wing/tension | cert 35452 ms | destroy 7235 ms
+   R     : limit 3.8 g | BROKE AT 4.44 g | first beam 319 68(WB)-48(WB) wing/tension | cert 53165 ms | destroy 7740 ms
+   BEFORE (master) cases with conv >= 1e-3: 18 [pullA conv 0.0074 it 60; pullAq conv 0.0200 it 60; rollR conv 0.0200 it 60; rollL conv 0.0200 it 60; flapF conv 0.0025 it 60; elevUpD conv 0.0200 it 60; elevUpDuL conv 0.0200 it 60; elevUpDuR conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60; impactNoseL conv 0.0200 it 60; impactNoseR conv 0.0200 it 60; gSideR conv 0.0163 it 60; gSideL conv 0.0163 it 60; gNoseSideR conv 0.0200 it 60; gNoseSideL conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 334, cases past 60 rounds 14
+   envelopes moved > 10 %: 404 of 508 members (of them moved by >= 1 kN: 356)
+      beam 411 78(HTR)-96(HB) Ft 3095.122 -> 1.227 kN (-100 %) governing rudRA -> flownRud
+      beam 365 77(HTL)-87(HB) Ft 3095.122 -> 1.227 kN (-100 %) governing rudRA -> flownRud
+      beam 410 78(HTR)-93(HR) Ft 3067.771 -> 2.783 kN (-100 %) governing rudRA -> elevUpDuL
+   R load-stepped cases: 4 [rollR kept conv 0.0000 res 1.01e-11 it 130; rollL kept conv 0.0000 res 3.89e-10 it 129; elevUpDuL kept conv 0.0000 res 3.34e-09 it 334; elevUpDuR kept conv 0.0000 res 3.37e-09 it 327]
+   cert key: master b9891bfb / R 612c4ce4
+   destroy g move: +0.00 g; limit g same
+
+builds/cub_2026-09-20.json | Client Cub | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 13319 ms | destroy 2895 ms
+   R     : limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 16120 ms | destroy 3213 ms
+   BEFORE (master) cases with conv >= 1e-3: 3 [elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0049 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 34, cases past 60 rounds 0
+   envelopes moved > 10 %: 116 of 404 members (of them moved by >= 1 kN: 8)
+      beam 93 21(S5BR)-25(S6BR) Ft 4.180 -> 5.520 kN (+32 %) governing elevUpDuR -> elevUpDuL
+      beam 92 20(S5BL)-24(S6BL) Ft 4.180 -> 5.520 kN (+32 %) governing elevUpDuR -> elevUpDuL
+      beam 87 19(S4TR)-21(S5BR) Ft 5.481 -> 6.794 kN (+24 %) governing elevUpDuR -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master 8c819a04 / R eafb063
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/stol_cub_showcase.json | STOL Cub | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 14878 ms | destroy 3024 ms
+   R     : limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 14740 ms | destroy 3157 ms
+   BEFORE (master) cases with conv >= 1e-3: 5 [pullAq conv 0.0200 it 60; pullDq conv 0.0200 it 60; rollR conv 0.0200 it 60; elevUpD conv 0.0200 it 60; elevDownD conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 68, cases past 60 rounds 4
+   envelopes moved > 10 %: 134 of 404 members (of them moved by >= 1 kN: 20)
+      beam 99 23(S5TR)-26(S6TL) Ft 7.133 -> 10.032 kN (+41 %) governing flown -> elevUpDuL
+      beam 98 22(S5TL)-27(S6TR) Ft 7.133 -> 10.032 kN (+41 %) governing flown -> elevUpDuL
+      beam 93 21(S5BR)-25(S6BR) Ft 6.195 -> 8.923 kN (+44 %) governing flown -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master 7a1f621e / R 5aea513b
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/carbon_cub_ss_pod.json | Carbon Cub SS with the belly pod | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 5.99 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 20139 ms | destroy 5058 ms
+   R     : limit 3.8 g | BROKE AT 5.99 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 20324 ms | destroy 4273 ms
+   BEFORE (master) cases with conv >= 1e-3: 3 [elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; rudLA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 32, cases past 60 rounds 0
+   envelopes moved > 10 %: 135 of 417 members (of them moved by >= 1 kN: 20)
+      beam 87 19(S4TR)-21(S5BR) Ft 7.614 -> 9.831 kN (+29 %) governing elevUpDuR -> elevUpDuL
+      beam 86 18(S4TL)-20(S5BL) Ft 7.614 -> 9.831 kN (+29 %) governing elevUpDuR -> elevUpDuL
+      beam 93 21(S5BR)-25(S6BR) Ft 6.487 -> 8.538 kN (+32 %) governing elevUpDuR -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master f6e04e22 / R a1cfc1a9
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/cub_quadwin_2026-10.json | piperCub - quad rear window (WINDOWS-FREE) | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 21740 ms | destroy 4985 ms
+   R     : limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 12984 ms | destroy 2897 ms
+   BEFORE (master) cases with conv >= 1e-3: 3 [elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 38, cases past 60 rounds 0
+   envelopes moved > 10 %: 120 of 404 members (of them moved by >= 1 kN: 8)
+      beam 93 21(S5BR)-25(S6BR) Ft 4.189 -> 5.530 kN (+32 %) governing elevUpDuR -> elevUpDuL
+      beam 92 20(S5BL)-24(S6BL) Ft 4.189 -> 5.530 kN (+32 %) governing elevUpDuR -> elevUpDuL
+      beam 87 19(S4TR)-21(S5BR) Ft 5.500 -> 6.815 kN (+24 %) governing elevUpDuR -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master 883357d3 / R 3e12b1cc
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/pc6_floats_2026-11-13.json | PC-6 Turbo Porter on Wipline 6100 amphibians | VALIDATED SET: REAL-FIGURES pending, PC-6
+   master: limit 3.8 g | BROKE AT 6.29 g | first beam 163 5(S1BR)-39(WF) wing/tension | cert 47046 ms | destroy 22845 ms
+   R     : limit 3.8 g | BROKE AT 6.29 g | first beam 163 5(S1BR)-39(WF) wing/tension | cert 28799 ms | destroy 12727 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 38, cases past 60 rounds 0
+   envelopes moved > 10 %: 173 of 617 members (of them moved by >= 1 kN: 85)
+      beam 554 135(FLK)-138(FLK) Ft 0.963 -> 5.047 kN (+424 %) governing rudRA -> elevUpDuL
+      beam 495 118(FLK)-121(FLK) Ft 0.963 -> 5.047 kN (+424 %) governing rudRA -> elevUpDuL
+      beam 576 145(FLD)-148(FLD) Ft 2.374 -> 6.219 kN (+162 %) governing rudRA -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master afb093c2 / R df7c1dfb
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json | c172_wipline2350 | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 11.90 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 36333 ms | destroy 48736 ms
+   R     : limit 3.8 g | BROKE AT 11.90 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 20794 ms | destroy 26564 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 20, cases past 60 rounds 0
+   envelopes moved > 10 %: 85 of 543 members (of them moved by >= 1 kN: 0)
+      beam 505 127(FLD)-131(FLD) Ft 0.251 -> 0.657 kN (+161 %) governing impactNoseR -> elevUpDuL
+      beam 455 113(FLD)-115(FLD) Ft 0.251 -> 0.657 kN (+161 %) governing impactNoseR -> elevUpDuL
+      beam 504 126(FLK)-131(FLD) Ft 0.241 -> 0.584 kN (+143 %) governing impactNoseR -> elevUpD
+   R load-stepped cases: 0
+   cert key: master 3ab25d1 / R d471c31c
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json | Trimotor (three Rotax 912)
+   master: limit 3.8 g | BROKE AT 5.96 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 35473 ms | destroy 8219 ms
+   R     : limit 3.8 g | BROKE AT 5.96 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 19935 ms | destroy 4217 ms
+   BEFORE (master) cases with conv >= 1e-3: 4 [impactNoseL conv 0.0200 it 60; impactNoseR conv 0.0200 it 60; gSideR conv 0.0200 it 60; gSideL conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 28, cases past 60 rounds 0
+   envelopes moved > 10 %: 74 of 408 members (of them moved by >= 1 kN: 0)
+      beam 75 15(S3TR)-19(S4TR) Ft 0.647 -> 1.134 kN (+75 %) governing elevUpD -> elevUpD
+      beam 74 14(S3TL)-18(S4TL) Ft 0.647 -> 1.134 kN (+75 %) governing elevUpD -> elevUpD
+      beam 73 13(S3BR)-17(S4BR) Ft 0.333 -> 0.807 kN (+142 %) governing rudRA -> elevUpD
+   R load-stepped cases: 0
+   cert key: master f9dad31e / R 34be2375
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/mosquito.json | mosquito
+   master: limit 3.8 g | BROKE AT 5.39 g | first beam 272 53(WF)-37(WF) wing/kink | cert 59927 ms | destroy 17444 ms
+   R     : limit 3.8 g | BROKE AT 5.39 g | first beam 272 53(WF)-37(WF) wing/kink | cert 32273 ms | destroy 7813 ms
+   BEFORE (master) cases with conv >= 1e-3: 2 [elevDownD conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 51, cases past 60 rounds 0
+   envelopes moved > 10 %: 98 of 481 members (of them moved by >= 1 kN: 2)
+      beam 73 13(S3BR)-17(S4BR) Ft 0.696 -> 1.946 kN (+179 %) governing elevUpD -> elevUpD
+      beam 72 12(S3BL)-16(S4BL) Ft 0.696 -> 1.946 kN (+179 %) governing elevUpD -> elevUpD
+      beam 83 17(S4BR)-21(S5BR) Ft 0.803 -> 1.641 kN (+104 %) governing elevDownDuL -> elevUpD
+   R load-stepped cases: 0
+   cert key: master 206b7c86 / R 9570d889
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/camel_2026-10.json | Camel (round body, open cockpit)
+   master: limit 3.8 g | BROKE AT 6.59 g | first beam 473 93(WF)-60(WF) wire/tension | cert 74936 ms | destroy 33589 ms
+   R     : limit 3.8 g | BROKE AT 6.59 g | first beam 473 93(WF)-60(WF) wire/tension | cert 34564 ms | destroy 17579 ms
+   BEFORE (master) cases with conv >= 1e-3: 3 [elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 26, cases past 60 rounds 0
+   envelopes moved > 10 %: 47 of 659 members (of them moved by >= 1 kN: 0)
+      beam 75 15(S3TR)-19(S4TR) Ft 0.521 -> 0.730 kN (+40 %) governing elevUpD -> elevUpD
+      beam 74 14(S3TL)-18(S4TL) Ft 0.521 -> 0.730 kN (+40 %) governing elevUpD -> elevUpD
+      beam 67 11(S2TR)-13(S3BR) Ft 1.248 -> 1.398 kN (+12 %) governing elevUpD -> elevUpD
+   R load-stepped cases: 0
+   cert key: master 654c0da1 / R 7b152b62
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/carbon_cub_ss.json | STOL Cub | VALIDATED SET: REAL-FIGURES-3
+   master: limit 3.8 g | BROKE AT 5.99 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 35180 ms | destroy 7891 ms
+   R     : limit 3.8 g | BROKE AT 5.99 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 17713 ms | destroy 4003 ms
+   BEFORE (master) cases with conv >= 1e-3: 4 [rollR conv 0.0200 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; rudLA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 35, cases past 60 rounds 0
+   envelopes moved > 10 %: 135 of 395 members (of them moved by >= 1 kN: 20)
+      beam 87 19(S4TR)-21(S5BR) Ft 7.525 -> 9.723 kN (+29 %) governing elevUpDuR -> elevUpDuL
+      beam 86 18(S4TL)-20(S5BL) Ft 7.525 -> 9.723 kN (+29 %) governing elevUpDuR -> elevUpDuL
+      beam 93 21(S5BR)-25(S6BR) Ft 6.421 -> 8.441 kN (+31 %) governing elevUpDuR -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master f70d42a4 / R bf80dc8d
+   destroy g move: +0.00 g; limit g same
+
+bugReports/cessnaFloatsWOrks.json | cessnaFloatsWOrks | VALIDATED SET: LB.VALIDATED floats
+   master: limit 3.8 g | SIM DIVERGED | first beam 163 5(S1BR)-39(WF) wing/tension | cert 38193 ms | destroy 82770 ms
+   R     : limit 3.8 g | SIM DIVERGED | first beam 163 5(S1BR)-39(WF) wing/tension | cert 19942 ms | destroy 32460 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 20, cases past 60 rounds 0
+   envelopes moved > 10 %: 107 of 543 members (of them moved by >= 1 kN: 0)
+      beam 505 127(FLD)-131(FLD) Ft 0.194 -> 0.884 kN (+357 %) governing impactNoseL -> elevUpD
+      beam 455 113(FLD)-115(FLD) Ft 0.194 -> 0.884 kN (+357 %) governing impactNoseL -> elevUpD
+      beam 501 127(FLD)-130(FLD) Ft 0.196 -> 0.880 kN (+349 %) governing impactNoseL -> elevUpD
+   R load-stepped cases: 0
+   cert key: master abd23425 / R b6c2d2da
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/ugly_bi.json | ugly bi
+   master: limit 3.8 g | BROKE AT 6.17 g | first beam 375 88(WB)-89(WB) wing/tension | cert 78240 ms | destroy 34494 ms
+   R     : limit 3.8 g | BROKE AT 6.17 g | first beam 375 88(WB)-89(WB) wing/tension | cert 46918 ms | destroy 28059 ms
+   BEFORE (master) cases with conv >= 1e-3: 2 [elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 22, cases past 60 rounds 0
+   envelopes moved > 10 %: 103 of 730 members (of them moved by >= 1 kN: 3)
+      beam 12 8(S2BL)-9(S2BR) Ft 1.266 -> 0.200 kN (-84 %) governing rudRA -> rudRA
+      beam 17 9(S2BR)-10(S2TL) Ft 1.505 -> 0.500 kN (-67 %) governing rudRA -> elevUpD
+      beam 16 8(S2BL)-11(S2TR) Ft 1.505 -> 0.500 kN (-67 %) governing rudRA -> elevUpD
+   R load-stepped cases: 0
+   cert key: master 19d025e3 / R f3f6336c
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/flydiy-build (4).json | flydiy-build
+   master: limit 3.8 g | BROKE AT 5.70 g | first beam 218 47(WB)-5(S1BR) wing/tension | cert 56360 ms | destroy 10242 ms
+   R     : limit 3.8 g | BROKE AT 5.70 g | first beam 218 47(WB)-5(S1BR) wing/tension | cert 46520 ms | destroy 7051 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 64, cases past 60 rounds 1
+   envelopes moved > 10 %: 84 of 650 members (of them moved by >= 1 kN: 0)
+      beam 385 89(BMRT)-93(BMRI) Ft 2.326 -> 1.757 kN (-24 %) governing elevUpD -> elevUpDuL
+      beam 340 80(BMLT)-84(BMLI) Ft 2.326 -> 1.757 kN (-24 %) governing elevUpD -> elevUpDuL
+      beam 382 89(BMRT)-92(BMRT) Ft 1.169 -> 0.679 kN (-42 %) governing elevUpD -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master 27dd0758 / R 67341359
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/pawnee (1).json | pawnee
+   master: limit 3.8 g | BROKE AT 6.11 g | first beam 140 38(WR)-0(S0BL) wing/tension | cert 32744 ms | destroy 7020 ms
+   R     : limit 3.8 g | BROKE AT 6.11 g | first beam 140 38(WR)-0(S0BL) wing/tension | cert 23564 ms | destroy 4350 ms
+   BEFORE (master) cases with conv >= 1e-3: 5 [elevUpD conv 0.0200 it 60; elevUpDuR conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60; gSideR conv 0.0200 it 60; gSideL conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 60, cases past 60 rounds 0
+   envelopes moved > 10 %: 116 of 404 members (of them moved by >= 1 kN: 0)
+      beam 99 23(S5TR)-26(S6TL) Ft 4.359 -> 5.147 kN (+18 %) governing flownRud -> rudRA
+      beam 98 22(S5TL)-27(S6TR) Ft 4.359 -> 5.147 kN (+18 %) governing flownRud -> rudRA
+      beam 95 23(S5TR)-27(S6TR) Ft 3.468 -> 4.122 kN (+19 %) governing elevUpDuL -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master 7f9eb581 / R c2f6546
+   destroy g move: +0.00 g; limit g same
+
+builds/candidates/cub_chord160.json | piperCub | VALIDATED SET: REAL-FIGURES-3
+   master: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 24355 ms | destroy 5309 ms
+   R     : limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 20428 ms | destroy 3809 ms
+   BEFORE (master) cases with conv >= 1e-3: 3 [rollR conv 0.0022 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 37, cases past 60 rounds 0
+   envelopes moved > 10 %: 113 of 404 members (of them moved by >= 1 kN: 10)
+      beam 93 21(S5BR)-25(S6BR) Ft 4.283 -> 5.689 kN (+33 %) governing elevUpDuR -> elevUpDuL
+      beam 92 20(S5BL)-24(S6BL) Ft 4.283 -> 5.689 kN (+33 %) governing elevUpDuR -> elevUpDuL
+      beam 87 19(S4TR)-21(S5BR) Ft 5.528 -> 6.912 kN (+25 %) governing elevUpDuR -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master d6b5f19d / R 13858fac
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/carbon_cub_ss_skis.json | Carbon Cub SS on skis | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 5.98 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 38932 ms | destroy 11532 ms
+   R     : limit 3.8 g | BROKE AT 5.98 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 27986 ms | destroy 6691 ms
+   BEFORE (master) cases with conv >= 1e-3: 4 [elevUpDuL conv 0.0181 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; rudLA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 60, cases past 60 rounds 0
+   envelopes moved > 10 %: 127 of 395 members (of them moved by >= 1 kN: 19)
+      beam 87 19(S4TR)-21(S5BR) Ft 8.006 -> 9.933 kN (+24 %) governing elevUpDuR -> elevUpDuL
+      beam 86 18(S4TL)-20(S5BL) Ft 8.006 -> 9.933 kN (+24 %) governing elevUpDuR -> elevUpDuL
+      beam 99 23(S5TR)-26(S6TL) Ft 7.191 -> 9.075 kN (+26 %) governing elevUpDuL -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master 15d0df8 / R 9086902b
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json | cessna172 | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 6.22 g | first beam 196 1(S0BR)-47(WB) wing/tension | cert 49844 ms | destroy 19553 ms
+   R     : limit 3.8 g | BROKE AT 6.22 g | first beam 196 1(S0BR)-47(WB) wing/tension | cert 38567 ms | destroy 16220 ms
+   BEFORE (master) cases with conv >= 1e-3: 1 [elevUpDuR conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 85, cases past 60 rounds 1
+   envelopes moved > 10 %: 65 of 467 members (of them moved by >= 1 kN: 0)
+      beam 63 9(S2BR)-13(S3BR) Ft 0.812 -> 1.491 kN (+84 %) governing elevDownD -> elevDownD
+      beam 62 8(S2BL)-12(S3BL) Ft 0.812 -> 1.491 kN (+84 %) governing elevDownD -> elevDownD
+      beam 73 13(S3BR)-17(S4BR) Ft 0.670 -> 1.255 kN (+87 %) governing elevUpD -> elevUpDuL
+   R load-stepped cases: 1 [pullA kept conv 0.0000 res 7.62e-12 it 85]
+   cert key: master 92d00620 / R f9674bd9
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/flydiy-build (3).json | flydiy-build
+   master: limit 3.8 g | BROKE AT 4.63 g | first beam 181 45(WB)-39(WF) wing/tension | cert 49642 ms | destroy 7859 ms
+   R     : limit 3.8 g | BROKE AT 4.63 g | first beam 181 45(WB)-39(WF) wing/tension | cert 47250 ms | destroy 8247 ms
+   BEFORE (master) cases with conv >= 1e-3: 1 [elevUpD conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 51, cases past 60 rounds 0
+   envelopes moved > 10 %: 103 of 614 members (of them moved by >= 1 kN: 2)
+      beam 252 53(WF)-63(WB) Ft 5.767 -> 4.388 kN (-24 %) governing rudLA -> flownElev
+      beam 180 37(WF)-47(WB) Ft 5.767 -> 4.388 kN (-24 %) governing rudLA -> flownElev
+      beam 349 81(BMRT)-85(BMRI) Ft 2.991 -> 2.226 kN (-26 %) governing elevUpD -> elevUpDuL
+   R load-stepped cases: 0
+   cert key: master 63d3179a / R 6a77ad35
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/c172r_wipline2350_landprop_2026-10-20.json | cessna172r wipline2350 landprop | VALIDATED SET: 
+   master: limit 3.8 g | BROKE AT 9.33 g | first beam 140 38(WR)-6(S1TL) wing/tension | cert 43846 ms | destroy 42474 ms
+   R     : limit 3.8 g | BROKE AT 9.33 g | first beam 140 38(WR)-6(S1TL) wing/tension | cert 39413 ms | destroy 36866 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 80, cases past 60 rounds 1
+   envelopes moved > 10 %: 91 of 558 members (of them moved by >= 1 kN: 42)
+      beam 529 133(FLD)-137(FLD) Ft 0.278 -> 2.153 kN (+675 %) governing elevUpDuL -> elevUpDuR
+      beam 479 119(FLD)-121(FLD) Ft 0.278 -> 2.153 kN (+675 %) governing elevUpDuL -> elevUpDuR
+      beam 530 134(FLD)-136(FLD) Ft 0.251 -> 2.087 kN (+732 %) governing elevUpDuL -> elevUpDuR
+   R load-stepped cases: 1 [pullDq kept conv 0.0000 res 5.06e-10 it 80]
+   cert key: master dabb79f2 / R 11926eb1
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json | Four (wing nacelles, four Rotax 912)
+   master: limit 3.8 g | BROKE AT 6.03 g | first beam 137 5(S1BR)-34(WF) wing/tension | cert 47560 ms | destroy 8482 ms
+   R     : limit 3.8 g | BROKE AT 6.03 g | first beam 137 5(S1BR)-34(WF) wing/tension | cert 36593 ms | destroy 8938 ms
+   BEFORE (master) cases with conv >= 1e-3: 2 [crashFwd conv 0.0200 it 60; gBrake conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 40, cases past 60 rounds 0
+   envelopes moved > 10 %: 73 of 413 members (of them moved by >= 1 kN: 2)
+      beam 146 39(WR)-8(S2BL) Ft 11.454 -> 12.625 kN (+10 %) governing elevUpDuL -> elevUpD
+      beam 116 31(WR)-9(S2BR) Ft 11.454 -> 12.625 kN (+10 %) governing elevUpDuL -> elevUpD
+      beam 73 13(S3BR)-17(S4BR) Ft 0.590 -> 1.242 kN (+110 %) governing elevUpDuL -> elevUpD
+   R load-stepped cases: 0
+   cert key: master 7d04b289 / R 702a3be8
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/build_v9_stock_2026-09-15.json | stock (Garage Special) — v9, the tile wood / the spec tubeFabric: the outgoing vintage of the construction wire
+   master: limit 3.8 g | BROKE AT 7.68 g | first beam 141 37(WF)-39(WF) wing/kink | cert 31148 ms | destroy 14409 ms
+   R     : limit 3.8 g | BROKE AT 7.68 g | first beam 141 37(WF)-39(WF) wing/kink | cert 27853 ms | destroy 9318 ms
+   BEFORE (master) cases with conv >= 1e-3: 4 [elevUpD conv 0.0200 it 60; elevUpDuL conv 0.0200 it 60; elevUpDuR conv 0.0200 it 60; elevDownD conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 44, cases past 60 rounds 0
+   envelopes moved > 10 %: 131 of 404 members (of them moved by >= 1 kN: 0)
+      beam 75 15(S3TR)-19(S4TR) Ft 0.261 -> 0.983 kN (+276 %) governing elevUpD -> elevUpD
+      beam 74 14(S3TL)-18(S4TL) Ft 0.261 -> 0.983 kN (+276 %) governing elevUpD -> elevUpD
+      beam 67 11(S2TR)-13(S3BR) Ft 0.572 -> 1.230 kN (+115 %) governing elevUpDuR -> elevUpD
+   R load-stepped cases: 0
+   cert key: master b017aecd / R 99a471b8
+   destroy g move: +0.00 g; limit g same
+
+tools/fixtures/test_copies/dc3_study_2026-10-23.json | DC-3 study (0.62 scale)
+   master: limit 3.8 g | BROKE AT 11.26 g | first beam 139 35(WR)-41(WB) wing/kink | cert 88656 ms | destroy 54557 ms
+   R     : limit 3.8 g | BROKE AT 11.26 g | first beam 139 35(WR)-41(WB) wing/kink | cert 79826 ms | destroy 49250 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 240, cases past 60 rounds 1
+   envelopes moved > 10 %: 70 of 511 members (of them moved by >= 1 kN: 47)
+      beam 15 9(S2BR)-11(S2TR) Ft 12.388 -> 7.982 kN (-36 %) governing elevUpD -> elevUpD
+      beam 14 8(S2BL)-10(S2TL) Ft 12.388 -> 7.982 kN (-36 %) governing elevUpD -> elevUpD
+      beam 71 9(S2BR)-12(S3BL) Ft 5.304 -> 1.536 kN (-71 %) governing rollL -> rollL
+   R load-stepped cases: 0
+   cert key: master 72028eff / R ac736400
+   destroy g move: +0.00 g; limit g same
+
+builds/rufus_2026-10-18_certified.json | build
+   master: limit 3.8 g | BROKE UP | first beam 146 39(WF)-40(WF) wing/kink | cert 17498 ms | destroy 15073 ms
+   R     : limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 17666 ms | destroy 4111 ms
+   BEFORE (master) cases with conv >= 1e-3: 7 [elevUpDuL conv 0.0200 it 60; elevUpDuR conv 0.0200 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 126, cases past 60 rounds 3
+   envelopes moved > 10 %: 351 of 395 members (of them moved by >= 1 kN: 285)
+      beam 308 54(HTR)-29(TPT) Ft 166.745 -> 2.415 kN (-99 %) governing rudRA -> elevUpD
+      beam 250 53(HTL)-29(TPT) Ft 166.745 -> 2.415 kN (-99 %) governing rudRA -> elevUpD
+      beam 309 54(HTR)-28(TPB) Ft 164.367 -> 3.553 kN (-98 %) governing rudRA -> elevUpDuL
+   R load-stepped cases: 1 [elevUpDuR kept conv 0.0000 res 3.64e-10 it 126]
+   cert key: master 2b0b880f / R 99d4c79a
+   destroy g move: - (BROKE UP / BROKE AT 6.02 g); limit g same
+
+tools/fixtures/test_copies/build_v7_twin_2026-09-04.json | flydiy-build
+   master: limit 3.8 g | BROKE UP | first beam 123 32(WF)-33(WF) wing/kink | cert 19747 ms | destroy 15881 ms
+   R     : limit 3.8 g | BROKE AT 5.99 g | first beam 133 5(S1BR)-33(WF) wing/tension | cert 25422 ms | destroy 3927 ms
+   BEFORE (master) cases with conv >= 1e-3: 8 [pullDq conv 0.0200 it 60; elevUpDuL conv 0.0200 it 60; elevUpDuR conv 0.0200 it 60; elevDownD conv 0.0055 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 2 [elevUpDuL conv 0.0250 res 0.549 it 232; elevUpDuR conv 0.0125 res 0.391 it 231]
+   R solve rounds: max 232, cases past 60 rounds 7
+   envelopes moved > 10 %: 390 of 409 members (of them moved by >= 1 kN: 359)
+      beam 313 53(HTR)-29(TPT) Ft 784.384 -> 1.336 kN (-100 %) governing elevUpDuL -> flownRud
+      beam 255 52(HTL)-29(TPT) Ft 784.384 -> 1.336 kN (-100 %) governing elevUpDuL -> flownRud
+      beam 314 53(HTR)-28(TPB) Ft 780.285 -> 1.069 kN (-100 %) governing elevUpDuL -> flownElev
+   R load-stepped cases: 4 [elevUpDuL kept conv 0.0250 res 0.549 it 232; elevUpDuR kept conv 0.0125 res 0.391 it 231; elevDownDuL kept conv 0.0000 res 3.24e-10 it 176; elevDownDuR kept conv 0.0000 res 2.94e-10 it 172]
+   cert key: master 1eb6bbff / R 9f558898
+   destroy g move: - (BROKE UP / BROKE AT 5.99 g); limit g same
+
+tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json | cessna172r wipline2350 stcprop | VALIDATED SET: REAL-FIGURES' c172rf until the floats V2 lands - the user 12 Nov
+   master: limit 3.8 g | BROKE UP | first beam 140 38(WR)-6(S1TL) wing/tension | cert 22028 ms | destroy 42856 ms
+   R     : limit 3.8 g | BROKE UP | first beam 140 38(WR)-6(S1TL) wing/tension | cert 24668 ms | destroy 43959 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 98, cases past 60 rounds 2
+   envelopes moved > 10 %: 91 of 558 members (of them moved by >= 1 kN: 24)
+      beam 529 133(FLD)-137(FLD) Ft 0.261 -> 1.888 kN (+623 %) governing elevUpDuL -> elevUpDuR
+      beam 479 119(FLD)-121(FLD) Ft 0.261 -> 1.888 kN (+623 %) governing elevUpDuL -> elevUpDuR
+      beam 530 134(FLD)-136(FLD) Ft 0.240 -> 1.822 kN (+658 %) governing elevUpDuL -> elevUpDuR
+   R load-stepped cases: 2 [elevDownDuL kept conv 0.0000 res 1.08e-11 it 98; elevDownDuR kept conv 0.0000 res 9.35e-12 it 98]
+   cert key: master 3f678486 / R beb36b4d
+   destroy g move: - (BROKE UP / BROKE UP); limit g same
+
+builds/candidates/build_v8_pusher_2026-09-11.json | pusherLight
+   master: limit 3.8 g | BROKE UP | first beam 119 31(WR)-35(WR) wing/kink | cert 15992 ms | destroy 14086 ms
+   R     : limit 3.8 g | BROKE AT 6.02 g | first beam 133 5(S1BR)-33(WF) wing/tension | cert 22138 ms | destroy 3383 ms
+   BEFORE (master) cases with conv >= 1e-3: 13 [pullA conv 0.0200 it 60; rollL conv 0.0200 it 60; flapF conv 0.0012 it 60; elevUpD conv 0.0011 it 60; elevUpDuL conv 0.0200 it 60; elevUpDuR conv 0.0200 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60; gSideR conv 0.0200 it 60; gSideL conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 222, cases past 60 rounds 7
+   envelopes moved > 10 %: 389 of 400 members (of them moved by >= 1 kN: 361)
+      beam 304 50(HTR)-29(TPT) Ft 783.716 -> 2.467 kN (-100 %) governing elevUpDuL -> flown
+      beam 246 49(HTL)-29(TPT) Ft 783.716 -> 2.467 kN (-100 %) governing elevUpDuL -> flown
+      beam 305 50(HTR)-28(TPB) Ft 779.837 -> 1.945 kN (-100 %) governing elevUpDuL -> elevUpDuL
+   R load-stepped cases: 6 [rollR kept conv 0.0000 res 7.04e-11 it 104; elevUpDuL kept conv 0.0000 res 7.32e-11 it 180; elevUpDuR kept conv 0.0000 res 2.4e-09 it 168; elevDownD kept conv 0.0000 res 2.46e-09 it 222; elevDownDuL kept conv 0.0000 res 1.43e-09 it 166; elevDownDuR kept conv 0.0000 res 1.64e-09 it 164]
+   cert key: master 29498d8b / R 84926264
+   destroy g move: - (BROKE UP / BROKE AT 6.02 g); limit g same
+
+tools/fixtures/test_copies/trailer_hull_classic_pylon.json | trailer_hull_classic_pylon.json
+   master: limit 3.8 g | BROKE UP | first beam 140 5(S1BR)-32(WF) wing/tension | cert 37246 ms | destroy 69682 ms
+   R     : limit 3.8 g | BROKE UP | first beam 140 5(S1BR)-32(WF) wing/tension | cert 22808 ms | destroy 42103 ms
+   BEFORE (master) cases with conv >= 1e-3: 0
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 28, cases past 60 rounds 0
+   envelopes moved > 10 %: 115 of 565 members (of them moved by >= 1 kN: 16)
+      beam 440 106(HLD)-108(HLD) Ft 1.025 -> 2.935 kN (+186 %) governing rudLA -> elevUpDuR
+      beam 439 105(HLD)-109(HLD) Ft 1.025 -> 2.935 kN (+186 %) governing rudLA -> elevUpDuR
+      beam 447 109(HLD)-111(HLD) Ft 0.680 -> 2.478 kN (+264 %) governing rudLA -> elevUpDuR
+   R load-stepped cases: 0
+   cert key: master e39faf67 / R 596887c2
+   destroy g move: - (BROKE UP / BROKE UP); limit g same
+
+builds/player/chinook_modified_2026-12-04.json | chinook_modified_2026-12-04.json
+   master: limit 3.8 g | BROKE UP | first beam 131 33(WF)-37(WR) wing/kink | cert 31617 ms | destroy 25076 ms
+   R     : limit 3.8 g | BROKE AT 6.24 g | first beam 137 39(JS)-36(WR) wing/tension | cert 29968 ms | destroy 3393 ms
+   BEFORE (master) cases with conv >= 1e-3: 16 [pullA conv 0.0200 it 60; pullD conv 0.0200 it 60; pullAq conv 0.0200 it 60; pullDq conv 0.0200 it 60; rollL conv 0.0200 it 60; flapF conv 0.0200 it 60; elevUpD conv 0.0200 it 60; elevUpDuL conv 0.0200 it 60; elevUpDuR conv 0.0200 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60; gTailSideR conv 0.0200 it 60; gTailSideL conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 257, cases past 60 rounds 12
+   envelopes moved > 10 %: 412 of 422 members (of them moved by >= 1 kN: 400)
+      beam 317 54(HTR)-28(TPB) Ft 12017.854 -> 3.260 kN (-100 %) governing rudRA -> flown
+      beam 259 53(HTL)-28(TPB) Ft 12017.854 -> 3.260 kN (-100 %) governing rudRA -> flown
+      beam 316 54(HTR)-29(TPT) Ft 11983.753 -> 2.516 kN (-100 %) governing rudRA -> drop
+   R load-stepped cases: 6 [elevUpD kept conv 0.0000 res 1.45e-09 it 231; elevUpDuL kept conv 0.0000 res 9.05e-09 it 257; elevUpDuR kept conv 0.0000 res 1.23e-08 it 250; elevDownD kept conv 0.0000 res 4.5e-09 it 188; elevDownDuL kept conv 0.0000 res 1.12e-09 it 190; elevDownDuR kept conv 0.0000 res 1.68e-09 it 218]
+   cert key: master fbd2a26f / R bf63bbc0
+   destroy g move: - (BROKE UP / BROKE AT 6.24 g); limit g same
+
+tools/fixtures/test_copies/Twin_busher_floats_3.json | Twin busher floats 3
+   master: limit 3.8 g | BROKE AT 9.37 g | first beam 185 5(S1BR)-41(WB) wing/tension | cert 93107 ms | destroy 53878 ms
+   R     : limit 3.8 g | BROKE UP | first beam 184 5(S1BR)-40(WB) wing/tension | cert 79180 ms | destroy 107047 ms
+   BEFORE (master) cases with conv >= 1e-3: 2 [rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60]
+   AFTER (R) cert.unconv: 0
+   R solve rounds: max 44, cases past 60 rounds 0
+   envelopes moved > 10 %: 364 of 747 members (of them moved by >= 1 kN: 295)
+      beam 737 172(FLD)-11(S2TR) Ft 48.750 -> 3.911 kN (-92 %) governing rudLA -> dropDriftL
+      beam 686 156(FLD)-10(S2TL) Ft 48.750 -> 3.911 kN (-92 %) governing rudLA -> dropDriftL
+      beam 609 136(VX)-140(VX) Ft 44.903 -> 1.872 kN (-96 %) governing rudRA -> elevUpD
+   R load-stepped cases: 0
+   cert key: master be719430 / R 84396861
+   destroy g move: - (BROKE AT 9.37 g / BROKE UP); limit g same
+

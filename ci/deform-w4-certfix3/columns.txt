@@ -1,0 +1,30 @@
+ci/deform-w4-certfix3 - the table's columns (certfix3_table.py, per build). The certfix columns come first, with helper 23's
+names unchanged (ci/deform-w4-certfix/table/certfix_table.py); "card" there is side R here. Then this job's own columns.
+Build set: keys63.txt, unchanged ("<certconv index> <key>").
+
+THE CERTFIX COLUMNS (helper 23's names)
+  key | name | VALIDATED SET: <why>      the build; the validated set is helper 23's list of 26 (validated26.txt)
+  master: / R:                           one line a side:
+    limit <g> g                          cert.limit
+    <verdict>                            genFicheDestroy: "BROKE AT <brokeAt> g", or "NOT RUN: <why>"
+    first beam <i> <tags> <cls>/<how>    genFicheDestroy firstBreak
+    cert <ms> ms                         genCertify wall time on that run
+    destroy <ms> ms                      genFicheDestroy wall time on that run
+  BEFORE (master) cases with conv >= 1e-3: <n> [<case> conv <c> it <n>; ...]
+  AFTER (R) cert.unconv: <n> [<case> conv <c> res <r> it <n>; ...]
+  R cases kept by res < 1e-4 with conv >= 1e-3: <case> conv res it; ...
+  R solve rounds: max <n>, cases past 60 rounds <n>
+  envelopes moved > 10 %: <n> of <nb> members (of them moved by >= 1 kN: <n>), then the 3 largest:
+      beam <i> <tags> Ft|Fc <master> -> <R> kN (<+/-%> | from 0) governing <case> -> <case>
+  destroy g move: <+/-g> g; limit g same | CHANGED <a> -> <b>
+
+CERTFIX3'S OWN COLUMNS (after them)
+  R load-stepped cases: <n> [<case> kept|first answer stands conv <c> res <r> it <n>; ...]
+                                         put() cases whose answer carries the core's steps = 5 mark (round 3); kept =
+                                         the five load steps did better (the probe's in-memory stepsKept)
+  cert key: master <k> / R <k>           genCertKey(def)
+  R vs P (cmp7.py, per build):
+    R: / P:                              limit <g> g | destroy <g> g (<verdict>) | cert.unconv <n> [...] | cert <ms> ms
+    cert key: R <k> / P <k> (same|differs)
+    CERTIFICATE: identical (beyond 1e-6 relative: nothing) | DIFFERS - <what>, then up to 10 members:
+      member <i> <tags>: Ft|Fc <R> / <P> N (rel <x>); byT|byC <case> / <case>
