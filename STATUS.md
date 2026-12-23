@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T21:43:47Z (UTC)
+- updated: 2026-12-23T21:49:22Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -22,6 +22,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
+- wxre-c + wxre-m (from * World · airfields, WS-549: DMGPAGEW, HOUSEWORKER, GPSFACE, JOINPARITY at --jobs=1; card d08f48b61 = claude/wx-menu-2 vs master 30bc6dbc9, both built, so no build; all node): sent 21:5xZ to the roster-cards helper, after ws553-a14. c then m on that one box, as asked. out: claude/ci-results-wxre-c, claude/ci-results-wxre-m
 - ws553-a12 (from * A0 Assist; card df5e50ba9 = claude/a0-brutus-1, built; file ws553-a12.txt @5dfa7054f, all node, roster tool without --apply): sent 21:2xZ to the roster-cards helper. out: claude/ci-results-ws553-a12
 - ws553-a14 (from * A0 Assist; REPLACES ws553-a13, whose base moved; 45753b862 = claude/ws553-dash-a-r4b, built; file ws553-a14.txt @c00cc417f, same steps, rec tool unchanged): sent 21:4xZ to the roster-cards helper after ws553-a12; a13 is skipped if it hadn't started. out: claude/ci-results-ws553-a14
 - brutus1-g4 (from * A0 Assist; full-battery part 4, card df5e50ba9 built vs master 9bc7a13a5 by row): sent 21:20Z to baron-1, which didn't wake (disconnected), so cancelled there and sent 21:46Z to heads-1. 79 node gates run as the file says; 7 SKIPPED-BROWSER (TREESHEETS, CLOUDSOFT, PHONETAP: page_rig.js; DMGDETERMINISM, DMGGLASS, LAZY: playwright; FLOATDUP: google-chrome --headless). Card reds re-run on master. out: claude/ci-results-brutus1-g4
