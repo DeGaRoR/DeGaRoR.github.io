@@ -1979,24 +1979,42 @@
  {
   "id": "PAVEXACT",
   "line": 31,
-  "v": "FAIL",
-  "why": "",
+  "v": "NO VERDICT",
+  "why": "OOM kill on the shared run (child exit null / SIGKILL; its GATE FAIL line is the kill, not a check); rerun alone",
   "gates": [
    "GATE PAVEXACT: FAIL"
   ],
   "rows": [
    "FAIL the new child: exit null "
-  ]
+  ],
+  "firstGate": "FAIL",
+  "rerun": {
+   "v": "PASS",
+   "why": "",
+   "gates": [
+    "GATE PAVEXACT: PASS"
+   ],
+   "rows": []
+  }
  },
  {
   "id": "STRIPWORKER",
   "line": 31,
-  "v": "FAIL",
-  "why": "",
+  "v": "NO VERDICT",
+  "why": "OOM kill on the shared run (child exit null / SIGKILL; its GATE FAIL line is the kill, not a check); rerun alone",
   "gates": [
    "GATE STRIPWORKER: FAIL"
   ],
-  "rows": []
+  "rows": [],
+  "firstGate": "FAIL",
+  "rerun": {
+   "v": "PASS",
+   "why": "",
+   "gates": [
+    "GATE STRIPWORKER: PASS"
+   ],
+   "rows": []
+  }
  },
  {
   "id": "ROADLOD",
@@ -2031,14 +2049,23 @@
  {
   "id": "PATCHWORKER",
   "line": 32,
-  "v": "FAIL",
-  "why": "",
+  "v": "NO VERDICT",
+  "why": "OOM kill on the shared run (child exit null / SIGKILL; its GATE FAIL line is the kill, not a check); rerun alone",
   "gates": [
    "GATE PATCHWORKER: FAIL"
   ],
   "rows": [
    "  FAIL the inline child: exit null "
-  ]
+  ],
+  "firstGate": "FAIL",
+  "rerun": {
+   "v": "PASS",
+   "why": "",
+   "gates": [
+    "GATE PATCHWORKER: PASS"
+   ],
+   "rows": []
+  }
  },
  {
   "id": "COMPSTEPS",

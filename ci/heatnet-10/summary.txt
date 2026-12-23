@@ -1,4 +1,4 @@
-COUNTS 405 PASS / 37 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 0 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 408 PASS / 34 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 0 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -486,20 +486,24 @@ ROUNDTRIP        line30  FAIL
     row:   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 HOUSEWORKER      line31  PASS
     GATE HOUSEWORKER: PASS
-PAVEXACT         line31  FAIL
+PAVEXACT         line31  NO VERDICT (OOM kill on the shared run (child exit null / SIGKILL; its GATE FAIL line is the kill, not a check); rerun alone)
     GATE PAVEXACT: FAIL
-    row: FAIL the new child: exit null 
-STRIPWORKER      line31  FAIL
+    RERUN alone --jobs=1: PASS
+      GATE PAVEXACT: PASS
+STRIPWORKER      line31  NO VERDICT (OOM kill on the shared run (child exit null / SIGKILL; its GATE FAIL line is the kill, not a check); rerun alone)
     GATE STRIPWORKER: FAIL
+    RERUN alone --jobs=1: PASS
+      GATE STRIPWORKER: PASS
 ROADLOD          line31  PASS
     GATE ROADLOD: PASS
 SMALLFAR         line31  PASS
     GATE SMALLFAR: PASS
 STRIPINC         line31  PASS
     GATE STRIPINC: PASS
-PATCHWORKER      line32  FAIL
+PATCHWORKER      line32  NO VERDICT (OOM kill on the shared run (child exit null / SIGKILL; its GATE FAIL line is the kill, not a check); rerun alone)
     GATE PATCHWORKER: FAIL
-    row:   FAIL the inline child: exit null 
+    RERUN alone --jobs=1: PASS
+      GATE PATCHWORKER: PASS
 COMPSTEPS        line32  PASS
     GATE COMPSTEPS: PASS
 GARAGEFIRST      line32  PASS
