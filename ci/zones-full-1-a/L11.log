@@ -1,0 +1,696 @@
+===== LINE L11 2026-12-23T18:45:49Z: timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=INTROSTATE,EVENWAIT,CLOUDSOFT,RAIN,PILOT,RADIALDIV,PLAN,SPAWNSEAT,HUB,LOADS,SKISEL,DMGDAMP,WORLDRAIL,RWYKIT,HISTORY,ENGMESH,WS087,FLEET,TARR,ROCKDARK,HULL,ECON,ENGDRAWN,OBSTFRAME
+[run_gates] 0/26 jobs done · running CLOUDSOFT 30 s, RADIALDIV 30 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 60 s, RADIALDIV 60 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 90 s, RADIALDIV 90 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 120 s, RADIALDIV 120 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 150 s, RADIALDIV 150 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 180 s, RADIALDIV 180 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 210 s, RADIALDIV 210 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 240 s, RADIALDIV 240 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 270 s, RADIALDIV 270 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 300 s, RADIALDIV 300 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 330 s, RADIALDIV 330 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 360 s, RADIALDIV 360 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 390 s, RADIALDIV 390 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 420 s, RADIALDIV 420 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 450 s, RADIALDIV 450 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 480 s, RADIALDIV 480 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 510 s, RADIALDIV 510 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 540 s, RADIALDIV 540 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 570 s, RADIALDIV 570 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 600 s, RADIALDIV 600 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 630 s, RADIALDIV 630 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 661 s, RADIALDIV 661 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 691 s, RADIALDIV 691 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 721 s, RADIALDIV 721 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 751 s, RADIALDIV 751 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 781 s, RADIALDIV 781 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 811 s, RADIALDIV 811 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 841 s, RADIALDIV 841 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 871 s, RADIALDIV 871 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 901 s, RADIALDIV 901 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 931 s, RADIALDIV 931 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 961 s, RADIALDIV 961 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 991 s, RADIALDIV 991 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 1021 s, RADIALDIV 1021 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 1051 s, RADIALDIV 1051 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 1081 s, RADIALDIV 1081 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 1111 s, RADIALDIV 1111 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 1141 s, RADIALDIV 1141 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 1171 s, RADIALDIV 1171 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 1201 s, RADIALDIV 1201 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 1231 s, RADIALDIV 1231 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 1261 s, RADIALDIV 1261 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 1291 s, RADIALDIV 1291 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 1321 s, RADIALDIV 1321 s
+[run_gates] 0/26 jobs done · running CLOUDSOFT 1351 s, RADIALDIV 1351 s
+[run_gates] 1/26 jobs done · running CLOUDSOFT 1381 s, PLAN 7 s
+[run_gates] 1/26 jobs done · running CLOUDSOFT 1411 s, PLAN 37 s
+[run_gates] 1/26 jobs done · running CLOUDSOFT 1441 s, PLAN 67 s
+[run_gates] 2/26 jobs done · running PLAN 97 s, PILOT/0 6 s
+[run_gates] 2/26 jobs done · running PLAN 127 s, PILOT/0 36 s
+[run_gates] 2/26 jobs done · running PLAN 157 s, PILOT/0 66 s
+[run_gates] 2/26 jobs done · running PLAN 187 s, PILOT/0 97 s
+[run_gates] 2/26 jobs done · running PLAN 217 s, PILOT/0 127 s
+[run_gates] 2/26 jobs done · running PLAN 247 s, PILOT/0 157 s
+[run_gates] 2/26 jobs done · running PLAN 277 s, PILOT/0 187 s
+[run_gates] 3/26 jobs done · running PLAN 307 s, PILOT/1 21 s
+[run_gates] 3/26 jobs done · running PLAN 337 s, PILOT/1 51 s
+[run_gates] 4/26 jobs done · running PILOT/1 81 s, PILOT/2 11 s
+[run_gates] 4/26 jobs done · running PILOT/1 111 s, PILOT/2 41 s
+[run_gates] 5/26 jobs done · running PILOT/2 71 s, HUB 4 s
+[run_gates] 6/26 jobs done · running PILOT/2 101 s, DMGDAMP 2 s
+[run_gates] 6/26 jobs done · running PILOT/2 131 s, DMGDAMP 32 s
+[run_gates] 6/26 jobs done · running PILOT/2 161 s, DMGDAMP 62 s
+[run_gates] 8/26 jobs done · running HULL 15 s, SPAWNSEAT 0 s
+[run_gates] 9/26 jobs done · running HULL 45 s, ENGDRAWN 15 s
+=== INTROSTATE ===
+GATE INTROSTATE: PASS
+=== EVENWAIT ===
+PASS the PACE block and the loop's head are in app.js
+PASS the fault is there with the switch off: 13.3 % late, 5.2 % short
+PASS switched on, the same work: 0.0 % late, 0.0 % short (1311 timers)
+PASS the mean stays 30 (30.05) and the game keeps the wall's time (0.010 s)
+PASS light work at 60 Hz: no timer, the same frames
+PASS light work at 120 Hz: no timer, the same frames
+PASS light work at 144 Hz: no timer, the same frames
+PASS fps 60: no timer
+PASS fps off: no timer
+PASS work past 33 ms is not made worse (24.7 to 24.7 fps)
+PASS a rig's clock is never touched
+PASS the graphics menu has the row in both its lists, off by default
+PASS picked on, then off: the clock is told once each; an untouched off never overrides ?evenwait=1 ([true,false])
+GATE EVENWAIT: PASS
+=== CLOUDSOFT ===
+ok   1 clouds.js: an unlinked depth texture (the scene's or the copy's) re-bound before the copy, a throwing copy caught (depthCopyErr), a good one counted (depthCopies), draw() skips the clouds on a null depth
+  ok   2 page_rig.js: start({ args }) reaches Chrome's command line
+  ---- potato: ?gfx=potato
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:43857/flyDiy/index.html?gfx=potato
+  .    boot gone after 91 s
+  .    PAGE_RIG ok
+  ok   [potato] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its rail"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: rig"}
+  .    the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"growing the forest 10 / 147"}
+  .    the cover is up (112 s): {"up":true,"state":"loading","busy":true,"current":"first light 289 / 289"}
+  .    fly check after press 1: sim t -1 -> 0, body fl2 mode-fly
+  .    Go pressed (2 of 8), the cover up 122 s so far
+  .    fly check after press 2: sim t 0.11666666666666609 -> 0.15000000000000077, body fl2 mode-fly
+  .    flying; the aircraft (cgPos) at [-152.14,31.73,618.2]; in the chase frame true {"x":0,"y":0,"z":0.0261,"front":true,"dist":19.15}
+  ok   [potato] 4 the boot and fly(): flying, the AA rendering
+  ok   [potato] 5 the scene target at zero samples with a depth texture (before null, after {"tier":"msaa4","mark":0,"rt":{"samples":0,"depth":true,"w":960,"h":540}})
+  ok   [potato] 6 the clouds live, the zero-sample copy ran 13 times in 12 frames, failed 0 (before {"active":true,"ready":true,"copies":55,"err":0,"rebind":0,"dc":1}, after {"active":true,"ready":true,"copies":68,"err":0,"rebind":0,"dc":1})
+  ok   [potato] 7 no page exception from the load through the frames (0)
+  .    [potato] 680 s
+  ---- aaoff: ?gfx=potato
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:40805/flyDiy/index.html?gfx=potato
+  .    boot gone after 91 s
+  .    PAGE_RIG ok
+  ok   [aaoff] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its rail"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: far terrain sink"}
+  .    the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: rig"}
+  .    the cover is up (112 s): {"up":true,"state":"loading","busy":true,"current":"parking the other aeroplanes"}
+  .    the cover is up (128 s): {"up":true,"state":"loading","busy":true,"current":"the world settling round the stand · 7 to build"}
+  .    fly check after press 1: sim t -1 -> 0, body fl2 mode-fly
+  .    Go pressed (2 of 8), the cover up 144 s so far
+  .    fly check after press 2: sim t 0.11666666666666609 -> 0.16666666666666838, body fl2 mode-fly
+  .    flying; the aircraft (cgPos) at [-152.14,31.73,618.19]; in the chase frame true {"x":0,"y":0,"z":0.0262,"front":true,"dist":19.08}
+  ok   [aaoff] 4 the boot and fly(): flying, the AA rendering
+  .    [aaoff] GFX.set(aa, off): "off"
+  FAIL [aaoff] the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const A = window.FLYDIY_AA, t = A && A.target && A.targ
+    at Timeout.<anonymous> (/workspace/wt/flyDiy/tools/page_rig.js:244:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+  .    [aaoff] 784 s
+GATE CLOUDSOFT: FAIL
+(exit code 1)
+=== RAIN ===
+ok    1a rain 0, missing, negative or NaN: 0 everywhere, every type  (worst 0)
+  ok    1b the map takes no rain: its bytes are a function of (seed, cover, type) alone
+  ok    2a cuh (fair-weather cumulus) never rains  (max A 0)
+  ok    2a ac (altocumulus) never rains  (max A 0)
+  ok    2b st rains under its whole sheet: A = 0.6 x coverage  (err 3.6e-8, 60 % of the map wet)
+  ok    2b sc rains under its whole sheet: A = 0.8 x coverage  (err 4.8e-8, 60 % of the map wet)
+  ok    2b as rains under its whole sheet: A = 1 x coverage  (err 0.0e+0, 60 % of the map wet)
+  ok    2c cu rains only in the dense, tall columns: none at coverage x height <= 0.45, full at >= 0.85  (414 full texels)
+  ok    2c cb rains only in the dense, tall columns: none at coverage x height <= 0.3, full at >= 0.7  (627 full texels)
+  ok    2d a cumulonimbus rains over more of the map than a cumulus at the same cover  (22 % vs 11 %)
+  ok    3a the A channel stays in [0, 1] for every type, cover 0 / 0.3 / 1  (0 outside)
+  ok    3b no cloud, no rain (cover 0)
+  ok    4 the mean rate is d.rain x the mean potential (rain 0.25 / 0.5 / 1)  (0.0421 / 0.0841 / 0.1683 of 0.1683)
+  ok    5a below the base the rain is read up-wind by wind x (base - h) / vFall  (at 400 m: 0.5005 = the base column 0.5005, 1052 m of slant)
+  ok    5b at the base, or with no wind: no shift
+  ok    5c above the deck none; inside it the potential
+  ok    5d the deck's drift moves the rain with the cloud
+  ok    6a CLOUDS.rainAt: a dry day returns 0 before any map is read
+  ok    6b it reads the drawn decks (the fitted maps, their drifts); the cloud pass off: the day's rain, uniform
+  ok    6c CLOUDS.rain is the eye's local rain, updated each frame; CLOUDS.rainAt is public
+  ok    7a the boxes' offsets stay in [0, L) at any clock and eye; the field falls vFall a second  (0 out, 6.500 m/s)
+  ok    7b the drops: full 18 000 / 3 boxes, lean 4 000 / 2, half rain half, a dry eye or the off tier none  (18000 / 4000 / 9000 / 0 / 0)
+  ok    7c the density: the local rain; in the cockpit at speed down to cockpitK (the windscreen carries the rest), parked whole
+  ok    7d the program: no texture, no sampler; made by MATLIB (GLSL3, the drops from gl_InstanceID)
+  ok    7e each streak: cut in the cabin box and under a roof, clamped in the world and on screen, at least minPx wide
+  ok    7g the streaks take the log-depth chunks (after the final gl_Position) and declare their GLSL3 output
+  ok    7h the streak quads are drawn DOUBLE-SIDED: their winding follows the streak on screen (a falling drop winds clockwise - FrontSide culled every one, 17 Nov)
+  ok    7f the program is made on a day that rains (since 21 Nov: ahead of the shower, linked off the frame - 12), never on a dry day or under ?rain=0; synced each frame out of the shed
+  ok    8a the rain block carries every numeric LOOK key (13)  (missing:  extra: )
+  ok    8b it is saved in THE LOOK, applied on import / reset, listed in the changes, and mounted in air & map
+  ok    9a uRain.x 0 (a dry day, ?rain=0, the tier off) or the dome / the sky fit (gPix 0): no segment - the early return and the decks as before
+  ok    9b the shafts read only the decks' weather map (no new sampler, no noise)
+  ok    9c the extinction is the game's own law (07d: R = 12 rain^1.5 mm/h, 0.25 R^0.63 per km)
+  ok    9d the shafts slant: read up-wind by the fall from each base, the wind at the base / vFall (the CPU rainAt's law)
+  ok    9e the uniform: the day's rain, 0 under ?rain=0 or the tier off; 4 steps on the lean tier
+  ok    9f the shafts' four dials are in the world editor's rain block and THE LOOK
+  ok    10a the drops are cells in the glass program, gated by the wetness (0 = dry: skipped), no texture, no sampler
+  ok    10b the flow: the airflow (craft +y, aft) blended with gravity by airspeed, projected on the pane
+  ok    10c the glass shades them; the page sets the wetness (rises in rain, dries after), the airspeed and gravity each frame; ?rain=0 keeps the glass dry
+  ok    11a how overcast a deck is: 0 below cover 0.70, full from 0.90 (RAIN 15, the user's look 23 Nov), x the dial (S.overcast, 1); the deck's cover rides uDriftA.z
+  ok    11b an overcast's base stays solid (the erosion fades) and it is lit by the light diffused down through the deck above (RAIN 13: 1 / (1 + 0.75 tau (1 - g)), g 0.85)
+  ok    11c the dial is in the world editor's rain block and THE LOOK
+  ok    11d the overcast's light is neutral and its law reads right: a 300 m stratus passes 0.787, a 4 km storm 0.217 of the light on its top
+  ok    11g under a full deck the air is lit by the deck: the haze before the cloud and the rain veil take its diffused neutral light, not the clear sky's blue (RAIN 13b)
+  ok    11e on a full deck the haze is taken at the deck's entry, not kilometres inside it (the opaque storm deck read blue, 18:05 shoot); a fair sky keeps the mean distance
+  ok    12a the streaks are made on a day that rains somewhere (while it is still dry here), never on a dry day
+  ok    12b linked off the frame (compileAsync), hidden until the link lands - no draw links it in the frame
+GATE RAIN: PASS
+=== PILOT ===
+--- shard 0/3 (195.2 s) ---
+-- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
+   8s rejected-takeoff — not accelerating (0.00 m/s^2 at V=0.2) — thrust is going nowhere
+  ok     heavy: no NaN
+  ok     heavy: the takeoff is REJECTED
+  ok     heavy: rejected and stopped inside 60 s
+  ok     heavy: never airborne (agl max 0.0 m)
+  ok     heavy: the verdict says why, on the record
+-- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
+   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
+  ok     stance: the airframe was pitched onto its third wheel
+  ok     stance: the short leg keeps its direction
+  ok     stance: the short leg stays under a fifth of strain
+  ok     stance: the level drop is worse than the stance on the same build
+-- HOVER: rotax582 + 360 kg cargo --
+   (flown in another shard)
+-- CARD: the stock build, asked for 70 m and 25 m/s --
+   (flown in another shard)
+-- FAST: the stock build, asked for 50 m/s it does not have --
+   148.6s cant-hold-speed — full throttle holds 147 of the 180 km/h asked
+  ok     fast: the pilot still completes, flying what it CAN
+  ok     fast: an impossible speed ask is SAID, not silently missed
+  ok     fast: the flown speed is the aeroplane's truth (41.2 m/s of 50 asked)
+-- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
+   (flown in another shard)
+-- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
+   (flown in another shard)
+-- TRIKE: the stock build on a nosewheel --
+   lift-off run 143 m of a 151 m sheet
+  ok     trike: the tricycle completes its circuit
+  ok     trike: lifts off inside 1.5x the sheet run (143 of 151 m)
+  ok     trike: a landing, not an arrival (0.59 m/s)
+-- TRIKE-XWIND: the user's pusher across 2 m/s --
+   (flown in another shard)
+-- FLAPS + STATUS: the ultralight fixture from the stand --
+   (flown in another shard)
+-- BOX: the modes as a device, over the pilot and over a hand --
+   alt 0.7 m, hdg 0.0 deg, ias 0.1 m/s, vs 0.03 m/s | hand da 0.05, alt 4.8 m | nav xtk 2 m, 2017 m nearer | completed at 559 s
+  ok     box: no NaN
+  ok     box: the phase and the status say the box is flying
+  ok     box: ALT holds the selected altitude (0.7 m off)
+  ok     box: HDG holds the selected heading (0.0 deg off)
+  ok     box: SPD holds the selected airspeed (0.1 m/s off)
+  ok     box: VS holds the selected vertical speed (0.03 m/s off)
+  ok     box: an axis released to the hand is left untouched (da 0.05)
+  ok     box: ALT still holds while the hand rolls (4.8 m)
+  ok     box: NAV direct-to converges on the course (xtk 2 m)
+  ok     box: NAV closes on the waypoint (2017 m nearer)
+  ok     box: the pilot resumes on disengage and lands
+-- LAND-WAY: the landing way the pilot would plan from here --
+   (flown in another shard)
+-- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
+   (flown in another shard)
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   showcase {"on":true,"ratio":0.848,"Vs0":11.8,"VsPlain0":13.92} | kit {"on":false,"ratio":1.018,"Vs0":14.05,"VsPlain0":13.8}
+  ok     STOL: the showcase STOL Cub qualifies (its Vs0 0.848 x its wing without the devices)
+  ok     STOL: the kit Cub does not (the elevator-held Vs0, 1.018 x - its tail cannot use the slot)
+   validated: cub null, jodel null, metal null, floats null, twinFloats null, petrel null, rufus null, c172 null
+  ok     STOL: no validated build (cub, jodel, metal, floats, twinFloats, petrel, rufus, c172) carries a STOL device - the law is never even probed
+   qualified: expert true, bush true, club false, student false, hamfist false | custom true, custom with the knob off false
+  ok     STOL: the qualification - the expert and the bush pilot fly the law; the club pilot, the student, the ham-fist do not; the knob decides a custom person
+   the shakedown's stolGain {"gain":0.8477895824646486,"VsPlain0":13.92303536164501}, the first ap.stol read with it 0 ms
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 41 s wall]
+GATE PILOT: PASS
+[stderr]
+SHARD 0/3: 5 of 13 heavy jobs
+--- shard 1/3 (137.8 s) ---
+-- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
+   (flown in another shard)
+-- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
+   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
+  ok     stance: the airframe was pitched onto its third wheel
+  ok     stance: the short leg keeps its direction
+  ok     stance: the short leg stays under a fifth of strain
+  ok     stance: the level drop is worse than the stance on the same build
+-- HOVER: rotax582 + 360 kg cargo --
+   39.6s rejected-takeoff — nose-over: 12 deg nose-down on the wheels at V=21.3 — the thrust line is pushing the nose into the ground (a high pusher, the mains under the CG)
+  ok     hover: no NaN
+  ok     hover: put back down = a rejected takeoff
+  ok     hover: the wont-climb (or rejected-takeoff) verdict is on the record
+  ok     hover: down and stopped inside 150 s — the donor hangs here forever
+-- CARD: the stock build, asked for 70 m and 25 m/s --
+   (flown in another shard)
+-- FAST: the stock build, asked for 50 m/s it does not have --
+   (flown in another shard)
+-- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
+  ok     good: no NaN
+  ok     good: full stop inside 440 s
+  ok     good: outcome is completed
+  ok     good: no rejection and no giving up on a sound aeroplane
+  ok     good: the landing run came back (227 m)
+  ok     good: touched within 200 m of the aim (72 m)
+  ok     good: a landing, not an arrival (0.62 m/s)
+   77.5s vx-climb — ground ahead above the aeroplane — climbing at Vx 24.3 m/s until clear
+   second leg: TAXI STOP HOLD ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED | completed at 433 s
+  ok     again: a second leg was flown from the stopped pose
+  ok     again: it taxied (the turn-around) to a hold before rolling
+  ok     again: the second circuit completes inside 560 s
+  ok     again: no rejection and no lost taxi on the turn-around
+-- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
+   (flown in another shard)
+-- TRIKE: the stock build on a nosewheel --
+   (flown in another shard)
+-- TRIKE-XWIND: the user's pusher across 2 m/s --
+   roll: pursuit 3.1 deg, 0 rudder reversals, bank 1.3 deg on the ground, lift-off -0.5 m off the centreline after 113 m of a 115 m sheet
+  ok     trike-xwind: the pusher completes its circuit across the wind
+  ok     trike-xwind: the roll holds its pursuit line (3.1 deg, bound 12)
+  ok     trike-xwind: no rudder limit cycle on the roll (0 reversals past 0.2, bound 4)
+  ok     trike-xwind: wings level on three wheels (1.3 deg of bank on the ground, bound 5)
+  ok     trike-xwind: lifts off near the centreline (-0.5 m, bound 5)
+  ok     trike-xwind: rotates, not floats (113 of 115 m sheet, bound 1.6x)
+-- FLAPS + STATUS: the ultralight fixture from the stand --
+   (flown in another shard)
+-- BOX: the modes as a device, over the pilot and over a hand --
+   (flown in another shard)
+-- LAND-WAY: the landing way the pilot would plan from here --
+   calm: from the +hdg end 1 (wind 0.0), from the -hdg end -1 (wind 0.0)
+   wind along hdg: from the +hdg end -1 (wind 8.0), from the -hdg end -1 (wind 8.0)
+   wind against hdg: from the +hdg end 1 (wind 8.0), from the -hdg end 1 (wind 8.0)
+  ok     LAND-WAY: landWayFrom answers { u (unit), way +-1 along the runway heading, why } from both ends
+  ok     LAND-WAY: asking changes nothing (dirWhy, phase, verdicts as they were)
+  ok     LAND-WAY: 8 m/s down the runway - both ends answer into the wind
+  ok     LAND-WAY: no aerodrome or no point - null
+   finalFrom calm: way 1 aim -125,0 (-395 m along from the centre) aimY 1 gs 5.8 % | way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 %
+   finalFrom wind along hdg: way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 % | way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 %
+  ok     FINAL-FROM: { u, way, why, aim, aimY, gs, dIaf } - the way landWayFrom gives, a finite aim, a slope in 2-30 %, the IAF out
+  ok     FINAL-FROM: the aim is on the centreline through the field, inside the strip
+  ok     FINAL-FROM: asking plans nothing (frame, aim, slope, plan, approach as they were; nothing said)
+-- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
+   (flown in another shard)
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+[stderr]
+SHARD 1/3: 4 of 13 heavy jobs
+--- shard 2/3 (190.8 s) ---
+-- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
+   (flown in another shard)
+-- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
+   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
+  ok     stance: the airframe was pitched onto its third wheel
+  ok     stance: the short leg keeps its direction
+  ok     stance: the short leg stays under a fifth of strain
+  ok     stance: the level drop is worse than the stance on the same build
+-- HOVER: rotax582 + 360 kg cargo --
+   (flown in another shard)
+-- CARD: the stock build, asked for 70 m and 25 m/s --
+   0s card-clamped — speed 25.0 m/s asked, 25.5 m/s flown (92 km/h) — not slower than the approach, not absurd
+  ok     card: the carded circuit completes
+  ok     card: the ask is on the report, unclamped
+  ok     card: held the asked altitude (78 m of 70)
+  ok     card: held the asked speed (25.5 m/s of 25)
+-- FAST: the stock build, asked for 50 m/s it does not have --
+   (flown in another shard)
+-- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
+   (flown in another shard)
+-- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
+   190.4s vx-climb — ground ahead above the aeroplane — climbing at Vx 24.3 m/s until clear
+   landed along [1,0] in 544 s
+  ok     wind: the windy circuit completes
+  ok     wind: the landing is INTO the wind
+  ok     wind: touched within 200 m of the aim (50 m)
+-- TRIKE: the stock build on a nosewheel --
+   (flown in another shard)
+-- TRIKE-XWIND: the user's pusher across 2 m/s --
+   (flown in another shard)
+-- FLAPS + STATUS: the ultralight fixture from the stand --
+   51.6s vx-climb — ground ahead above the aeroplane — climbing at Vx 18.5 m/s until clear
+   flap at the flare 1.00 | roll status: accelerating to rotation speed [RWY PITCH SET]
+  ok     flaps: the flapped build completes from the stand
+  ok     flaps: the flare flies the build's own landing flap (1.00 of 1.00)
+  ok     status: the roll says its goal and its conditions (airspeed, runway left)
+  ok     status: the AFCS modes are annunciated
+-- BOX: the modes as a device, over the pilot and over a hand --
+   (flown in another shard)
+-- LAND-WAY: the landing way the pilot would plan from here --
+   (flown in another shard)
+-- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
+   stock Cub (GATE STOL's baseline lap): lift-off run 105.5 m, landing 93 m
+   STOL Cub:   completed, lift-off run 36.9 m, landing {"run":28,"sink":1.32,"V":11.2,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":25,"stopLeft":1047}, appr {"tq":"short","Vref":14.2,"aimIn":10,"gs":0.12,"stol":true}, dep {"technique":"short","Vx":16.5,"runNeed":52,"len":1100,"surface":0,"stol":true}
+  ok     STOL: the showcase flies the STOL law - the plan says so, landed first time
+  ok     STOL: the approach slope 6.8 deg (gsStol 0.12 = 6.8 deg)
+  ok     STOL: a three-point touch at the stall (11.2 m/s for a Vs0 of 11.80, three true) and not hard (1.32 m/s, 1.6 at most)
+  ok     STOL: the landing roll 28 m, at most 0.60 x the stock Cub's 93 m
+  ok     STOL: on the aim (15 m past it, 30 m at most)
+  ok     STOL: the lift-off run 36.9 m under 0.6 x the stock Cub's 105.5
+   [STOL part: 40 s wall]
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+[stderr]
+SHARD 2/3: 4 of 13 heavy jobs
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+GATE RADIALDIV: FAIL (3)
+(exit code 1)
+=== PLAN ===
+stock, HOME (analytic)       legs CROSSWIND 305 m / DOWNWIND 163 m / BASE 113 m / FINAL 0 m · downwind 1.7 m off the plan · terrain lift 142 m
+  Cessna 172 (F-HCSN), Jolene HOME legs CROSSWIND 337 m / DOWNWIND 253 m / BASE 139 m / FINAL 35 m · downwind 0.6 m off the plan · terrain lift 101 m
+GATE PLAN: PASS
+=== SPAWNSEAT ===
+22 checks, 0 failed
+GATE SPAWNSEAT: PASS
+=== HUB ===
+A. THE SPEC
+  ok   A the row writes fuselage.rodHub on a rod (true); none without it
+  ok   A gone on a loft, on twin booms, and when off
+B. THE FRAME
+  ok   B the rod's cluster holds the root bay's 16 spar and cap nodes, its root ring tied to each, nothing degenerate
+  ok   B the socket weighs 1.32 kg (~1.2: the ties weightless)
+  ok   B without the row the rod's cluster is its own (22 nodes)
+C. THE LOAD PATH
+  ok   C the tail post held off the wing alone drops 10 mm with the socket (124 mm through the pod)
+D. THE DRAWING
+  ok   D the rod carried through the wing (rodHubSocket) under its hump with the row, none without
+GATE HUB: PASS
+=== LOADS ===
+in-cabin levels: load_case_medical 3718->2000, load_fishbox 5840->2000, load_tote 2392->2392, load_tub 4070->2000, load_crate_samples 6576->2000, load_can_steel 4382->2000, load_bag_cement 844->844, load_generator 26419->2049, load_suitcase 8237->2000, load_lifejacket 8968->2000
+  14 props (89730 tris as-is), 26 levels, 25 catalogue items, 13 sources
+GATE LOADS: PASS
+[run_gates] 18/26 jobs done · running ENGMESH 8 s, TARR 0 s
+[run_gates] 23/26 jobs done · running ECON 24 s
+[run_gates] 24/26 jobs done · running SKISEL 24 s
+[run_gates] 24/26 jobs done · running SKISEL 54 s
+[run_gates] 24/26 jobs done · running SKISEL 84 s
+[run_gates] 24/26 jobs done · running SKISEL 114 s
+[run_gates] 24/26 jobs done · running SKISEL 144 s
+[run_gates] 24/26 jobs done · running SKISEL 174 s
+[run_gates] 24/26 jobs done · running SKISEL 204 s
+[run_gates] 24/26 jobs done · running SKISEL 234 s
+[run_gates] 24/26 jobs done · running SKISEL 264 s
+[run_gates] 24/26 jobs done · running SKISEL 294 s
+[run_gates] 24/26 jobs done · running SKISEL 324 s
+[run_gates] 24/26 jobs done · running SKISEL 354 s
+[run_gates] 24/26 jobs done · running SKISEL 384 s
+[run_gates] 24/26 jobs done · running SKISEL 414 s
+[run_gates] 24/26 jobs done · running SKISEL 444 s
+[run_gates] 24/26 jobs done · running SKISEL 474 s
+[run_gates] 24/26 jobs done · running SKISEL 505 s
+[run_gates] 24/26 jobs done · running SKISEL 535 s
+[run_gates] 24/26 jobs done · running SKISEL 565 s
+[run_gates] 24/26 jobs done · running SKISEL 595 s
+[run_gates] 24/26 jobs done · running SKISEL 625 s
+[run_gates] 24/26 jobs done · running SKISEL 655 s
+[run_gates] 24/26 jobs done · running SKISEL 685 s
+[run_gates] 24/26 jobs done · running SKISEL 715 s
+[run_gates] 24/26 jobs done · running SKISEL 745 s
+[run_gates] 24/26 jobs done · running SKISEL 775 s
+[run_gates] 24/26 jobs done · running SKISEL 805 s
+[run_gates] 24/26 jobs done · running SKISEL 835 s
+[run_gates] 24/26 jobs done · running SKISEL 865 s
+=== SKISEL ===
+GATE SKISEL: PASS
+=== DMGDAMP ===
+FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+GATE DMGDAMP: FAIL (4)
+(exit code 1)
+=== WORLDRAIL ===
+ok   vegetation builds  ()
+  ok   the forest edge rows are there (the outward band, the old inside ramp, the band)
+  ok   the outward band reach moves  (edgeReach 25)
+  ok   a forest edge slider moves the knob and replants  (edgeYoung 10, replants 2)
+  ok   types builds  ()
+  ok   the subalpine panel is on code 19  (its header)
+  ok   the subalpine ramp moves  (subH0 400)
+  ok   the shaped species' rows on its card
+  ok   the cut moves the pack row and re-builds the cards  (alpha 0.2, reshaped alp_x)
+  ok   the split moves the splat and the planters read it  (cliffLo 20, code at 25 deg, r 0.1: 12)
+  ok   the look saves the knobs and the card rows  ({"edgeYoung":10,"subH0":400} {"alp_x":{"alpha":0.2,"size":1.1,"bend":0.22,"lean":0.18,"tilt":70,"upright":0.85}})
+  ok   an untouched biome map is not saved
+  ok   a saved look puts them back
+  ok   a code set to none saves as null  ({"2":"heath","7":"scrub","18":null,"19":"subalpine"})
+  ok   the null comes back as none (18 was never restored before)
+  ok   a look without code 19 leaves the subalpine alone
+  ok   a full import without them resets to the shipped  (subH0 420, alpha 0.3)
+  ok   the export names where they go  (2 changes)
+GATE WORLDRAIL: PASS
+=== RWYKIT ===
+GATE RWYKIT - the runway kit (WS-138)
+  53 ok, 0 failed
+GATE RWYKIT: PASS
+=== HISTORY ===
+ok   the core is published (window.EDIT_HISTORY_CORE.makeHistory)
+  ok   THE CAP: 60 edits keep 50 steps  (steps 50)
+  ok   THE CAP: undoing all 50 is the state after edit 10 (the oldest folded into the base)  ({"k0":1,"k9":10,"k10":0,"k59":0})
+  ok   THE CAP: one build per undo  (50 builds for 50 undos)
+  ok   A GROUP: five rows moved by one press are ONE step, named by the press  (1 steps, "Preset Cub (5 rows)")
+  ok   A GROUP: one undo puts all five back  ({"a":1,"b":2,"c":3,"d":4,"e":5,"f":6})
+  ok   A GROUP: ...in ONE build  (1 builds)
+  ok   THE MERGE: the same row three times inside MERGE_MS is one step (0 -> 3)  (1 steps, "row x 0 → 3")
+  ok   THE MERGE: ...and again later is a second step  (2 steps)
+  ok   THE MERGE: another row between them is never merged  (4 steps)
+  ok   REMOVE-MIDDLE: only its row goes back, the later step is kept  ({"k1":1,"k2":0,"k3":3}, 2 steps)
+  ok   REMOVE-MIDDLE: ONE build  (1 builds)
+  ok   REMOVE-MIDDLE: the later step still undoes  ({"k1":1,"k2":0,"k3":0})
+  ok   A CONFLICT: asked (naming the row), refused = nothing moves, no build  (asked "Remove \"row k 1 → 2\"? A later step changed row k again: that row keeps the later value, the rest go back to before this step.", P.k 3)
+  ok   A CONFLICT: accepted = the step goes, the row keeps the later value  (P.k 3, 1 steps)
+  ok   THE JUMP: to the loaded design from 3 steps in ONE build  ({"a":0,"b":0,"c":0}, 1 builds)
+  ok   REDO: forward one step, the rest still to redo  ({"a":1,"b":0,"c":0})
+  ok   A NEW EDIT drops the redo  (2 steps, redo false)
+  ok   VIEW KEYS: the explode is never a step  (0 steps)
+  ok   NO TIMER: the history arms nothing (no interval, no frame callback; one timeout per press only in the page)  (0 timers)
+  ok   THE WIRING: build.js loads edit_history.js right after editor.js
+  ok   THE WIRING: the top bar's undo / redo (QUICK), the long press on undo opens the sheet
+  ok   THE WIRING: the bar repaints when the steps change (EDITOR_QUICK_SYNC)
+  ok   THE WIRING: garage.js - a load starts a fresh history, its commit is the catch-all
+  ok   THE WIRING: Ctrl+Z is never taken from a text field
+  ok   ONE NAME, ONE DECLARATION: no function declared twice in editorInit (the later one wins the hoisting) - the Finish tab reaches the tabs' setView
+  selftest: 12 of 12 caught
+GATE HISTORY: PASS
+=== ENGMESH ===
+ENGINE MESH — health, density, connections
+case                     verts   quads    tris  parts  lines  med/E  p95/E
+------------------------------------------------------------------------
+A-65 (anchor)            56769   53415  102855    147     23   0.46   1.60
+O-200-A                  54639   51391   98835    147     23   0.45   1.59
+IO-360 (injected)        53406   49972   95978    152     27   0.48   1.75
+Jabiru 2200A             62355   58837  113577    147     23   0.51   1.53
+VW 2180                  59074   55665  107609    139     23   0.53   1.56
+flat twin                39883   38457   73739    113     15   0.46   1.24
+flat six                 74501   69123  133459    181     31   0.50   1.85
+flat eight (IO-720-ish)   91069   83559  161436    226     47   0.50   2.09
+collector exhaust        57233   53895  103775    149     23   0.50   1.59
+bare (all dress off)     34324   30271   58984     60      0   0.61   2.32
+coarse q0.6              20146   19143   35256    147     23   0.16   0.99
+fine q1.8                51656   48507   93139    147     23   0.41   1.56
+liquid + geared          46091   45789   86975    167     27   0.50   1.04
+liquid, rad below        45416   45065   85657    164     27   0.50   1.04
+912 twin cones           59339   58947  113252    168     26   0.51   1.05
+flat six twin cones      57826   56842  108432    202     34   0.55   1.04
+ECU + injected           53806   50408   96754    154     27   0.48   1.81
+two-stroke               35426   34533   66269    101     13   0.44   1.09
+rotax 277-ish            40479   40540   78151     96     10   0.41   1.02
+rotax 582-ish            46531   46777   89998    121     16   0.42   1.03
+inline inverted (aim down)   46531   46777   89998    121     16   0.42   1.03
+inline on its side (aim left)   46451   45808   88535    106     13   0.44   1.06
+inline on its side (aim right)   40461   40522   78115     96     10   0.41   1.02
+mikron (4-stroke inline, inverted)   55333   52125  100526    142     22   0.44   1.50
+gipsy (4-stroke inline, upright)   49951   46854   89917    147     23   0.45   1.63
+R-1830-ish              132892  119143  230416    313     60   0.57   2.54
+radial 7 single-row      79484   72809  140754    185     32   0.50   2.25
+V8 60 upright            88004   80948  156409    217     39   0.56   1.91
+HM 508-ish (V8 60 inverted)   87760   80704  155921    217     39   0.56   1.91
+As 10-ish (V8 90 inverted)   82780   75790  146203    215     39   0.53   1.91
+V12 60 inverted         123070  112324  217557    285     55   0.57   1.98
+RC 2212 (electric)       25936   26470   51197     37      9   0.41   1.00
+liquid outrunner         27538   28214   54229     46     11   0.41   1.00
+geared pancake           10145   10614   19696     46      9   0.44   1.03
+FES outrunner             6827    7189   12971     37      9   0.41   1.12
+EMRAX pancake             9779   10222   18968     45      9   0.44   1.02
+E-811 housed liquid      11852   12457   22962     54     11   0.44   1.07
+E-811 in its nacelle (fwShape)    7840    8377   14950     54     11   0.44   1.09
+PT6A-114A (turboprop)    14325   14176   27078     41      4   0.50   1.04
+PT6A-34 (turboprop)      13804   13650   26036     41      4   0.50   1.04
+bare turboprop            8687    8268   16150      9      0   0.88   1.04
+LOD close                14699   14254   26020    147     23   0.19   0.98
+LOD mid                  10010    9793   17910    126     23   0.16   0.98
+LOD far                   5442    5608    9938    104     13   0.14   0.93
+
+GATE ENGMESH: PASS
+[run_gates] 25/26 jobs done · running WS087 29 s
+[run_gates] 25/26 jobs done · running WS087 59 s
+[run_gates] 25/26 jobs done · running WS087 89 s
+[run_gates] 25/26 jobs done · running WS087 119 s
+[run_gates] 25/26 jobs done · running WS087 149 s
+[run_gates] 25/26 jobs done · running WS087 179 s
+[run_gates] 25/26 jobs done · running WS087 209 s
+[run_gates] 25/26 jobs done · running WS087 239 s
+[run_gates] 25/26 jobs done · running WS087 270 s
+=== WS087 ===
+WS087: a restarted flight flies and offers the autopilot (the pause menu's Restart, the fl2 screen)
+  ok   0 the page flies the fl2 screen (no #bGo: the restart must start the flight itself)
+  ok   0 the first flight offers the autopilot (the toggle in sight)  (TAXI)
+  ok   1 after the pause menu's Restart the autopilot toggle is in sight (the flight started)  (TAXI)
+  ok   2 the autopilot flies the restarted flight
+  ok   3 the restarted flight proceeds: the aeroplane leaves its stand (5 m)  (5 m, TAXI)
+  ok     no page error
+GATE WS087: PASS
+=== FLEET ===
+selftest the render not held: red (ok)
+  selftest Load away without asking: red (ok)
+  selftest Sell without asking: red (ok)
+  selftest no spinner before the load: red (ok)
+  selftest the candidates first: red (ok)
+  selftest a confirm() back: red (ok)
+  selftest the old popup back: red (ok)
+GATE FLEET: PASS
+=== TARR ===
+86/86 checks
+GATE TARR: PASS
+=== ROCKDARK ===
+ok   1 the ground's read of the far stones is the one this gate computes
+  ok   1 a far stone is drawn as the grey mark, not as its picture, and the read knows it  (grey 0.220,0.200,0.175, known 1.000)
+  ok   1 its outline is broken by a noise fixed to the ground
+  ok   1 the ground gets the strength rock_map.js sets  (brightness x0.85, 0.8 of the way)
+  ok   1 a far stone's mark is at most 15 % darker than the ground round it, on any ground  (the most 12.0 % on dark forest)
+  ok   2 a bush's sprite is mixed as before
+  ok   3 every strip stone has its shade  (1820 shades, 1820 stones)
+  ok   3 the ground under a strip's stones is at most 15 % darker, shades over one another counted  (the most 12.0 %, 39500 points under two or more)
+  ok   4 each shade lies on its stone's outline at the ground, as long and as wide  (off centre 0.0 %, size x1.35 - 1.35 of the outline, 1820 stones paired)
+  ok   SELF-TEST the far tone at half the ground's brightness is seen  (40.0 %)
+  ok   SELF-TEST the old 0.5 shade is seen  (the most 50.0 %, size to x1.35)
+  ok   SELF-TEST shades that do not share are seen  (the most 40.0 %, size to x1.35)
+  ok   SELF-TEST a shade of another shape than its stone is seen  (the most 12.0 %, size to x4.91)
+GATE ROCKDARK: PASS
+=== HULL ===
+CAGE
+PASS hull off: 195 cage meshes (65 hull-off builds x 3 steps) identical to the rows' absence (0 differ)
+PASS hull off: no hull row reaches spec.cage (0 builds leak one)
+PASS hull on: every hull-on build (10) keeps hullOn and its rows in spec.cage (0 lose them)
+   default + hull: 14 stations, step at cage z 1.523 (fore keel -0.876, aft -0.800); mesh 164 -> 192 vertices
+PASS the step is a ring pair 0.0420 apart (0.6 x its depth, HULL-B6: room for its loops)
+PASS the afterbody keel is the step depth higher (0.0763 vs 0.0700)
+PASS the chine at the step stands on the deadrise: 22.00 deg (row 22.00)
+PASS every ring: keel <= chine <= gunwale
+PASS the cabin frame's lowest point is the same in both modes (-0.9213 / -0.9213)
+
+BUILD (the Cessna-on-floats build made a boat in the editor - the engine "Over the wing", the nose a bow - and the Hull tile picked, through the game's load chain)
+   the tile's fit: {"hullStepZ":0.735,"tailKeelY":-0.264,"hullTipKg":82,"hullTipY":0.54}; the table's rest {"trim":-0.83,"draft":0.42,"bowDeck":0.324}
+   133 nodes, gross 897.9 kg; the hull: 20 measured stations, L 6.84 m, beam 1.20 m, deadrise 22.0 / 18.0 deg, step 0.052 m at x 1.58 aft of the firewall; displaces 3055 kg to the gunwale (3.40 x gross)
+PASS the join measured the hull (gear.type hull, 20 stations)
+PASS the join files no error (none)
+PASS one centreline hull record and two strut tip floats (3 water records, 3 rigid clusters)
+PASS the water flies the measured rows (worst section difference 0.000000000000 m)
+PASS the hull is closed (|sum n A| 0.000000000)
+PASS the hull displaces 3.40 x the gross to the gunwale (bound 1.5)
+PASS no wheels: no tailwheel, no wheel node
+PASS the tip floats are drawn where they fly: worst station 0.0000 m, length 0.000000 m apart (2 drawn)
+PASS the step stands 12.0 deg aft of the CG (the seaplane's 10-15)
+
+SETTLE (dropped from 0.2 m, throttle 0)
+   at rest: L/W 1.004, draft at the step 0.419 m, trim -2.42 deg, roll 2.40 deg (max 3.16), max beam strain 0.0017
+PASS the settle stays finite
+PASS the water carries the weight: L/W 1.004 (bound +-3 %)
+PASS the step keel under the water: draft 0.419 m (bound 0.05-0.60)
+PASS trim -2.42 deg at rest on the fuselage datum (bound -6..8)
+PASS the bow's deck 0.334 m over the water at rest (bound 0.15: the bow is not awash)
+PASS upright: 2.40 deg at rest (a boat rests on one tip float), 3.16 max
+PASS the frame's max strain 0.0017 (bound 0.06)
+
+TAKEOFF (the pilot, the SEA lane, calm air)
+   hump R/W 0.263 at 8.3 m/s; the step ventilated to 1.00; airborne at 25.8 s, 27.9 m/s; on the run: heading swing 0.8 deg, roll 10.9 deg
+PASS the take-off stays finite
+PASS a hump of R/W 0.263 at 8.3 m/s (bound 0.05-0.45)
+PASS the step ventilates before lift-off (1.00)
+PASS airborne for real inside 60 s (25.8 s)
+PASS the run holds its line: heading swing 0.8 deg (bound 30), roll 10.9 deg (bound 15)
+
+GATE HULL: PASS
+=== ECON ===
+154 checks
+GATE ECON: PASS
+=== ENGDRAWN ===
+wing centre solid (0): engines 1, mount wingTop, x 1.747 y 2.519; engine errors: none
+PASS solid: the over-the-wing engine is drawn
+PASS solid: it flies where it is drawn (the join measured x 1.747, y 2.519)
+   wing centre glass (2): engines 1, mount wingTop, x 1.747 y 2.519; engine errors: none
+PASS glass: the over-the-wing engine is drawn
+PASS glass: it flies where it is drawn (the join measured x 1.747, y 2.519)
+   wing centre cutout (3): engines 1, mount wingTop, x 1.747 y 2.519; engine errors: none
+PASS cutout: the over-the-wing engine is drawn
+PASS cutout: it flies where it is drawn (the join measured x 1.747, y 2.519)
+   wing centre removed (7): engines 1, mount wingTop, x 1.784 y 2.567; engine errors: none
+PASS removed: the over-the-wing engine is drawn
+PASS removed: it flies where it is drawn (the join measured x 1.784, y 2.567)
+
+GATE ENGDRAWN: PASS
+=== OBSTFRAME ===
+houses 132 (unmatched 0), samples 3168, agreement 100.0 % (the opposite yaw would read 96.8 %)
+GATE OBSTFRAME: PASS
+
+──────── summary ────────
+INTROSTATE PASS     0.0 s
+EVENWAIT  PASS     0.1 s
+CLOUDSOFT FAIL  1464.7 s
+RAIN      PASS     0.3 s
+PILOT     PASS   195.2 s  [3 shards]
+RADIALDIV FAIL  1374.2 s
+PLAN      PASS   356.1 s
+SPAWNSEAT PASS    15.6 s
+HUB       PASS    32.0 s
+LOADS     PASS     0.6 s
+SKISEL    PASS   865.6 s
+DMGDAMP   FAIL    76.6 s
+WORLDRAIL PASS     0.1 s
+RWYKIT    PASS    17.1 s
+HISTORY   PASS     0.1 s
+ENGMESH   PASS    36.6 s
+WS087     PASS   291.7 s
+FLEET     PASS     0.3 s
+TARR      PASS     1.3 s
+ROCKDARK  PASS     4.7 s
+HULL      PASS    48.2 s
+ECON      PASS    30.4 s
+ENGDRAWN  PASS    44.5 s
+OBSTFRAME PASS     1.4 s
+total           4857.4 s
+wall            3174.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-23T19:38:43Z

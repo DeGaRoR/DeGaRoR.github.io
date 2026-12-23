@@ -1,4 +1,4 @@
-RUNNING zones-full-1-a: 2 of 4 lines in (L09-L12); so far PASS 41 / FAIL 4 / NO VERDICT 0
+RUNNING zones-full-1-a: 3 of 4 lines in (L09-L12); so far PASS 62 / FAIL 7 / NO VERDICT 0
 zones-full-1-a: ref c383342fa7533b54d4aec1e674dc864f0fbd0a6d (world/zones), built here (never committed); lines L09-L12 of zones-full-1 from flyDiy/ (lines.txt; L01-L08 are other shares)
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
@@ -47,30 +47,30 @@ L10 CONTRACTS      PASS
 L10 PROCURE        PASS
 L10 TANKMOUNT      PASS
 L10 MOUNT          PASS
-L11 INTROSTATE     not run yet
-L11 EVENWAIT       not run yet
-L11 CLOUDSOFT      not run yet
-L11 RAIN           not run yet
-L11 PILOT          not run yet
-L11 RADIALDIV      not run yet
-L11 PLAN           not run yet
-L11 SPAWNSEAT      not run yet
-L11 HUB            not run yet
-L11 LOADS          not run yet
-L11 SKISEL         not run yet
-L11 DMGDAMP        not run yet
-L11 WORLDRAIL      not run yet
-L11 RWYKIT         not run yet
-L11 HISTORY        not run yet
-L11 ENGMESH        not run yet
-L11 WS087          not run yet
-L11 FLEET          not run yet
-L11 TARR           not run yet
-L11 ROCKDARK       not run yet
-L11 HULL           not run yet
-L11 ECON           not run yet
-L11 ENGDRAWN       not run yet
-L11 OBSTFRAME      not run yet
+L11 INTROSTATE     PASS
+L11 EVENWAIT       PASS
+L11 CLOUDSOFT      FAIL
+L11 RAIN           PASS
+L11 PILOT          PASS / PASS / PASS
+L11 RADIALDIV      FAIL (3)
+L11 PLAN           PASS
+L11 SPAWNSEAT      PASS
+L11 HUB            PASS
+L11 LOADS          PASS
+L11 SKISEL         PASS
+L11 DMGDAMP        FAIL (4)
+L11 WORLDRAIL      PASS
+L11 RWYKIT         PASS
+L11 HISTORY        PASS
+L11 ENGMESH        PASS
+L11 WS087          PASS
+L11 FLEET          PASS
+L11 TARR           PASS
+L11 ROCKDARK       PASS
+L11 HULL           PASS
+L11 ECON           PASS
+L11 ENGDRAWN       PASS
+L11 OBSTFRAME      PASS
 L12 BEAMSIMD       not run yet
 L12 PACE           not run yet
 L12 ALTIPORT       not run yet
@@ -108,5 +108,17 @@ L12 DERELICT       not run yet
         FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
   IMPSHARE FAIL rows, word for word:
         FAIL the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+== L11.log: ===== LINE L11 2026-12-23T18:45:49Z: timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=INTROSTATE,EVENWAIT,CLOUDSOFT,RAIN,PILOT,RADIALDIV,PLAN,SPAWNSEAT,HUB,LOADS,SKISEL,DMGDAM -> ===== EXIT 1 2026-12-23T19:38:43Z
+  CLOUDSOFT FAIL rows, word for word:
+        FAIL [aaoff] the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const A = window.FLYDIY_AA, t = A && A.target && A.targ
+  RADIALDIV FAIL rows, word for word:
+      FAIL mosquito: FLIGHT airborne inside 300 s
+        FAIL mosquito_1: FLIGHT airborne inside 300 s
+        FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+  DMGDAMP FAIL rows, word for word:
+      FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+      FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+      FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+      FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
 
 SKIP rows, per log:
