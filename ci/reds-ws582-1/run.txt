@@ -27,3 +27,18 @@ pushPull prop: FAIL   Push-pull starter: the circuit completes — null FAIL   P
 pushPull z: FAIL   Push-pull starter: the circuit completes — null FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s 
 pushPull fuel: FAIL   Push-pull starter: the circuit completes — null FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s 
 pushPull all: FAIL   Push-pull starter: the circuit completes — null FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s 
+skymaster none: FAIL   Skymaster-alike: the circuit completes — null FAIL   Skymaster-alike: full stop inside 700 s — FINAL at 700 s 
+skymaster prop: FAIL   Skymaster-alike: the circuit completes — null FAIL   Skymaster-alike: full stop inside 700 s — FINAL at 700 s 
+skymaster z: FAIL   Skymaster-alike: the circuit completes — null FAIL   Skymaster-alike: full stop inside 700 s — FINAL at 700 s 
+skymaster fuel: FAIL   Skymaster-alike: the circuit completes — null FAIL   Skymaster-alike: full stop inside 700 s — FINAL at 700 s 
+skymaster all: FAIL   Skymaster-alike: the circuit completes — null FAIL   Skymaster-alike: full stop inside 700 s — FINAL at 700 s 
+mw5 none: FAIL   Whittaker-alike: the circuit completes — rejected-takeoff ok     Whittaker-alike: full stop inside 700 s 
+mw5 prop: FAIL   Whittaker-alike: the circuit completes — rejected-takeoff ok     Whittaker-alike: full stop inside 700 s 
+mw5 z: FAIL   Whittaker-alike: the circuit completes — rejected-takeoff ok     Whittaker-alike: full stop inside 700 s 
+mw5 fuel: FAIL   Whittaker-alike: the circuit completes — rejected-takeoff ok     Whittaker-alike: full stop inside 700 s 
+mw5 all: FAIL   Whittaker-alike: the circuit completes — rejected-takeoff ok     Whittaker-alike: full stop inside 700 s 
+pittsAlike none: FAIL   aerobatic biplane: the circuit completes — rejected-takeoff ok     aerobatic biplane: full stop inside 700 s 
+pittsAlike prop: FAIL   aerobatic biplane: the circuit completes — rejected-takeoff ok     aerobatic biplane: full stop inside 700 s 
+pittsAlike z: FAIL   aerobatic biplane: the circuit completes — rejected-takeoff ok     aerobatic biplane: full stop inside 700 s 
+pittsAlike fuel: FAIL   aerobatic biplane: the circuit completes — rejected-takeoff ok     aerobatic biplane: full stop inside 700 s 
+pittsAlike all: FAIL   aerobatic biplane: the circuit completes — rejected-takeoff ok     aerobatic biplane: full stop inside 700 s 
