@@ -1,0 +1,6 @@
+HEAD 1942f1ab7d984fa56b5e5611627b853d163a46e2
+start 2026-12-23T13:02:40Z
+build: build exit 0, never committed; build b2a187d0578d
+end 2026-12-23T13:05:35Z
+nproc 4; node v22.23.5
+ref 1942f1ab7 = 1942f1ab7d984fa56b5e5611627b853d163a46e2 (claude/gliders-full-trial6). Built in a throwaway worktree first (build.log), nothing committed; then from flyDiy: cmd.txt. Ran beside gliders-line1's probes.

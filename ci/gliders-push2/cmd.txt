@@ -1,0 +1,1 @@
+export FLYDIY_JOIN_NOCACHE=1; mkdir -p ci/gliders-push2; timeout 900 node tools/glider_probe.js ls4 push --T=40 --takeup=0.5 > ci/gliders-push2/ls4.log 2>&1; echo "rc=$?"; grep -E "^TAKEUP|LIFT-OFF|BREAK|^WHERE" ci/gliders-push2/ls4.log | cut -c1-300; grep -E "^TK " ci/gliders-push2/ls4.log | cut -c1-260

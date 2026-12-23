@@ -1,0 +1,56 @@
+rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 0.01 deg, nose 6.86 deg under its rest (-0.2); lift-off 25.27 s at 16.60 m/s
+  25.3 LIFT-OFF 16.6 m/s, 265 m from the start
+  28.9 BREAK x6 (total 6) agl 0.5 V 17.4 gPeak 2.8 first {"beam":477,"cls":"gear","t":30.964916666458432,"seam":"fitting","grp":5,"how":"tension"}
+WHERE tw_ski along -274.5 m, across -18.3 m (half-width 3.0)
+TK 0.00 V 0.84 bank -0.0 pitch -0.2 roll 0.0 deg/s line - kN tipL 1.031 tipR 0.929 m along 47.8 across -0.00 (tw_ski) nose -180.0 deg off its axis dr -0.00
+TK 0.50 V 1.44 bank -0.0 pitch -0.3 roll -0.0 deg/s line - kN tipL 1.084 tipR 0.984 m along 47.2 across -0.00 (tw_ski) nose -180.0 deg off its axis dr -0.00
+TK 1.00 V 2.01 bank -0.0 pitch -0.6 roll -0.0 deg/s line - kN tipL 1.092 tipR 0.994 m along 46.4 across -0.00 (tw_ski) nose -180.0 deg off its axis dr -0.00
+TK 1.50 V 2.61 bank -0.0 pitch -1.0 roll 0.0 deg/s line - kN tipL 1.070 tipR 0.975 m along 45.2 across -0.00 (tw_ski) nose -180.0 deg off its axis dr -0.00
+TK 2.00 V 3.24 bank -0.0 pitch -1.4 roll 0.0 deg/s line - kN tipL 1.065 tipR 0.974 m along 43.7 across 0.00 (tw_ski) nose -180.0 deg off its axis dr -0.00
+TK 2.50 V 3.81 bank 0.0 pitch -1.1 roll 0.0 deg/s line - kN tipL 1.139 tipR 1.054 m along 42.0 across -0.00 (tw_ski) nose -180.0 deg off its axis dr -0.00
+TK 3.00 V 4.52 bank -0.0 pitch -1.5 roll -0.0 deg/s line - kN tipL 1.136 tipR 1.058 m along 39.9 across 0.00 (tw_ski) nose -180.0 deg off its axis dr -0.00
+TK 3.50 V 5.27 bank -0.0 pitch -2.7 roll -0.0 deg/s line - kN tipL 1.095 tipR 1.030 m along 37.5 across 0.00 (tw_ski) nose -180.0 deg off its axis dr -0.00
+TK 4.00 V 5.99 bank -0.0 pitch -2.7 roll -0.0 deg/s line - kN tipL 1.082 tipR 1.030 m along 34.7 across 0.00 (tw_ski) nose -180.0 deg off its axis dr -0.00
+TK 4.50 V 6.37 bank -0.0 pitch -2.8 roll 0.0 deg/s line - kN tipL 1.071 tipR 1.027 m along 31.6 across 0.00 (tw_ski) nose -180.0 deg off its axis dr -0.00
+TK 5.00 V 6.80 bank -0.0 pitch -3.5 roll 0.0 deg/s line - kN tipL 1.028 tipR 0.988 m along 28.3 across 0.00 (tw_ski) nose -180.0 deg off its axis dr -0.00
+TK 5.50 V 7.22 bank -0.0 pitch -3.1 roll -0.0 deg/s line - kN tipL 1.109 tipR 1.073 m along 24.9 across 0.00 (tw_ski) nose -180.0 deg off its axis dr 0.00
+TK 6.00 V 7.89 bank -0.0 pitch -6.0 roll -0.0 deg/s line - kN tipL 0.963 tipR 0.933 m along 21.2 across 0.01 (tw_ski) nose -180.0 deg off its axis dr -0.00
+TK 6.50 V 8.55 bank -0.0 pitch -5.9 roll -0.0 deg/s line - kN tipL 0.952 tipR 0.932 m along 17.1 across 0.01 (tw_ski) nose -180.0 deg off its axis dr -0.00
+TK 7.00 V 9.26 bank -0.0 pitch -7.1 roll 0.0 deg/s line - kN tipL 0.885 tipR 0.867 m along 12.8 across 0.01 (tw_ski) nose -180.0 deg off its axis dr -0.00
+TK 7.50 V 9.86 bank -0.0 pitch -5.9 roll 0.0 deg/s line - kN tipL 0.896 tipR 0.880 m along 8.1 across 0.02 (tw_ski) nose -180.0 deg off its axis dr -0.00
+TK 8.00 V 10.36 bank -0.0 pitch -3.9 roll 0.0 deg/s line - kN tipL 0.955 tipR 0.934 m along 3.1 across 0.02 (tw_ski) nose -180.0 deg off its axis dr 0.00
+TK 8.50 V 10.75 bank -0.0 pitch -2.6 roll 0.0 deg/s line - kN tipL 0.905 tipR 0.897 m along -2.2 across 0.02 (tw_ski) nose -180.0 deg off its axis dr 0.00
+TK 9.00 V 11.22 bank -0.0 pitch -3.3 roll 0.0 deg/s line - kN tipL 0.904 tipR 0.892 m along -7.6 across 0.01 (tw_ski) nose -180.0 deg off its axis dr 0.00
+TK 9.50 V 11.51 bank 0.0 pitch -1.3 roll 0.0 deg/s line - kN tipL 1.076 tipR 1.065 m along -13.3 across 0.01 (tw_ski) nose -180.0 deg off its axis dr 0.00
+TK 10.00 V 11.78 bank 0.0 pitch -1.1 roll 0.0 deg/s line - kN tipL 1.041 tipR 1.035 m along -19.1 across 0.01 (tw_ski) nose -180.0 deg off its axis dr 0.00
+TK 10.50 V 12.06 bank 0.0 pitch -1.5 roll -0.0 deg/s line - kN tipL 1.051 tipR 1.047 m along -25.0 across 0.01 (tw_ski) nose -180.0 deg off its axis dr 0.00
+TK 11.00 V 12.38 bank -0.0 pitch -1.8 roll -0.0 deg/s line - kN tipL 0.992 tipR 0.980 m along -31.1 across 0.00 (tw_ski) nose -180.0 deg off its axis dr 0.00
+TK 11.50 V 12.58 bank -0.0 pitch -0.9 roll 0.0 deg/s line - kN tipL 1.017 tipR 1.002 m along -37.3 across 0.00 (tw_ski) nose -180.0 deg off its axis dr -0.00
+TK 12.00 V 12.70 bank 0.0 pitch 0.8 roll 0.0 deg/s line - kN tipL 1.048 tipR 1.027 m along -43.6 across 0.00 (tw_ski) nose -180.0 deg off its axis dr 0.00
+TK 12.50 V 12.77 bank 0.0 pitch 1.0 roll 0.0 deg/s line - kN tipL 0.986 tipR 0.969 m along -50.0 across -0.00 (tw_ski) nose -180.0 deg off its axis dr 0.00
+TK 13.00 V 12.77 bank 0.0 pitch 1.9 roll 0.0 deg/s line - kN tipL 1.029 tipR 1.018 m along -56.3 across -0.00 (tw_ski) nose -180.0 deg off its axis dr 0.00
+TK 13.50 V 12.76 bank 0.0 pitch 1.6 roll -0.0 deg/s line - kN tipL 1.056 tipR 1.058 m along -62.7 across -0.01 (tw_ski) nose -180.0 deg off its axis dr 0.00
+TK 14.00 V 12.65 bank 0.0 pitch 3.1 roll 0.0 deg/s line - kN tipL 1.042 tipR 1.050 m along -69.1 across -0.01 (tw_ski) nose -180.0 deg off its axis dr 0.00
+TK 14.50 V 12.50 bank -0.0 pitch 3.8 roll -0.0 deg/s line - kN tipL 0.980 tipR 1.009 m along -75.4 across -0.01 (tw_ski) nose 180.0 deg off its axis dr -0.00
+TK 15.00 V 12.32 bank 0.0 pitch 4.2 roll 0.0 deg/s line - kN tipL 1.032 tipR 1.059 m along -81.6 across -0.01 (tw_ski) nose 180.0 deg off its axis dr 0.00
+TK 15.50 V 12.08 bank 0.0 pitch 4.1 roll 0.0 deg/s line - kN tipL 1.104 tipR 1.127 m along -87.7 across -0.01 (tw_ski) nose -180.0 deg off its axis dr 0.00
+TK 16.00 V 11.91 bank 0.0 pitch 2.8 roll 0.0 deg/s line - kN tipL 1.094 tipR 1.114 m along -93.7 across -0.02 (tw_ski) nose -180.0 deg off its axis dr 0.00
+TK 16.50 V 11.78 bank 0.0 pitch 2.5 roll -0.0 deg/s line - kN tipL 1.000 tipR 1.019 m along -99.6 across -0.02 (tw_ski) nose -180.0 deg off its axis dr 0.00
+TK 17.00 V 11.69 bank 0.0 pitch 3.2 roll -0.0 deg/s line - kN tipL 1.164 tipR 1.165 m along -105.4 across -0.03 (tw_ski) nose -180.0 deg off its axis dr 0.00
+TK 17.50 V 11.64 bank 0.0 pitch 2.3 roll 0.0 deg/s line - kN tipL 1.169 tipR 1.160 m along -111.3 across -0.03 (tw_ski) nose 180.0 deg off its axis dr -0.00
+TK 18.00 V 11.76 bank -0.0 pitch -0.4 roll -0.0 deg/s line - kN tipL 1.283 tipR 1.253 m along -117.1 across -0.03 (tw_ski) nose 180.0 deg off its axis dr -0.00
+TK 18.50 V 11.98 bank -0.0 pitch -1.4 roll 0.0 deg/s line - kN tipL 1.370 tipR 1.318 m along -123.0 across -0.03 (tw_ski) nose 180.0 deg off its axis dr -0.00
+TK 19.00 V 12.40 bank 0.0 pitch -4.8 roll 0.0 deg/s line - kN tipL 1.134 tipR 1.059 m along -129.0 across -0.02 (tw_ski) nose 180.0 deg off its axis dr -0.00
+TK 19.50 V 12.82 bank -0.0 pitch -4.1 roll -0.0 deg/s line - kN tipL 1.120 tipR 1.048 m along -135.2 across -0.01 (tw_ski) nose 180.0 deg off its axis dr -0.00
+TK 20.00 V 13.32 bank -0.0 pitch -4.4 roll -0.0 deg/s line - kN tipL 1.099 tipR 1.016 m along -141.7 across -0.00 (tw_ski) nose 180.0 deg off its axis dr -0.01
+TK 20.50 V 13.76 bank 0.0 pitch -5.1 roll 0.0 deg/s line - kN tipL 1.031 tipR 0.958 m along -148.4 across 0.01 (tw_ski) nose 180.0 deg off its axis dr -0.00
+TK 21.00 V 14.29 bank -0.0 pitch -4.8 roll -0.0 deg/s line - kN tipL 1.155 tipR 1.085 m along -155.3 across 0.02 (tw_ski) nose 180.0 deg off its axis dr 0.00
+TK 21.50 V 14.68 bank 0.0 pitch -2.6 roll 0.0 deg/s line - kN tipL 1.322 tipR 1.247 m along -162.5 across 0.02 (tw_ski) nose -180.0 deg off its axis dr -0.00
+TK 22.00 V 14.05 bank 0.0 pitch 1.8 roll 0.0 deg/s line - kN tipL 0.847 tipR 0.755 m along -169.7 across 0.03 (tw_ski) nose -179.9 deg off its axis dr 0.00
+TK 22.50 V 13.93 bank -0.0 pitch 1.0 roll -0.0 deg/s line - kN tipL 1.141 tipR 0.834 m along -176.7 across 0.02 (tw_ski) nose -179.9 deg off its axis dr 0.00
+TK 23.00 V 13.99 bank -0.0 pitch 0.6 roll 0.0 deg/s line - kN tipL 1.690 tipR 0.903 m along -183.7 across 0.02 (tw_ski) nose -179.9 deg off its axis dr 0.00
+TK 23.50 V 14.41 bank 0.0 pitch -3.1 roll 0.0 deg/s line - kN tipL 2.037 tipR 0.750 m along -190.7 across 0.01 (tw_ski) nose -179.9 deg off its axis dr 0.00
+TK 24.00 V 15.15 bank 0.1 pitch -7.5 roll 0.1 deg/s line - kN tipL 2.621 tipR 0.603 m along -197.9 across -0.04 (tw_ski) nose -179.9 deg off its axis dr 0.02
+TK 24.50 V 15.91 bank 0.1 pitch -7.0 roll 0.1 deg/s line - kN tipL 2.756 tipR 0.262 m along -205.6 across -0.15 (tw_ski) nose -179.8 deg off its axis dr 0.05
+TK 25.00 V 16.27 bank 1.1 pitch -2.4 roll 1.9 deg/s line - kN tipL 2.808 tipR 0.162 m along -213.5 across -0.27 (tw_ski) nose -178.9 deg off its axis dr 0.20
