@@ -1,0 +1,6 @@
+JOB pl-road-4 (WORKER-10 helper)
+ref 30bc6dbc9c454b9a806e1f44de43fb22984d394e (the base)
+the run of pl-road-2 (worktree /workspace/wt/pr2, built uncommitted), logs copied
+start 2026-12-23T11:40:53Z HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e nproc 4 node v22.24.0 loadavg 2.35 2.85 1.92
+end 2026-12-23T11:57:57Z
+files: run.log (full stdout), run.err (stderr), build.log, start.txt, summary.txt
