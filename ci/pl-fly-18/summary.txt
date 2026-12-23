@@ -1,0 +1,1 @@
+PARTIAL pl-fly-18: FLYTANK done (FAIL (1): rows 1-7 PASS, row 8 FAIL; flytank.log, flytank/*.png). The 13 gates and INSTANT are still running; summary to follow.
