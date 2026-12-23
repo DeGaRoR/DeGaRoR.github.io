@@ -1,4 +1,10 @@
-RUNNING planes-ws551-g4 (g4 b7660c1a82 vs m4 aaeee8296)
+DONE planes-ws551-g4 - g4 b7660c1a829643d3a551a923af064dc84b07d6d8: 7 PASS / 0 FAIL / 0 NO VERDICT; m4 aaeee8296dfdb609b943e2d68b8c16f2a13f0842: 7 PASS / 0 FAIL / 0 NO VERDICT; nothing withheld (all node-only)
+PLANEFICHE check count: g4 'selftest: 62 of 62 caught' vs m4 'selftest: 59 of 59 caught' (+3 on g4, not ~10: the gate's row runs --selftest only and prints just this count)
+g4 selftest (node tools/_plane_fiche_check.js --selftest), word for word: selftest: 62 of 62 caught  (GATE PLANEFICHE: PASS)
+  the output names no breaks; the 3 new MENU: breaks are in g4's tools/_plane_fiche_check.js (lines 420-422; m4's file has no MENU: break):
+    MENU: an official plane\'s fiche greyed
+    MENU: a saved plane gets the baked fiche', 
+    MENU: the old "no certificate" for a changed plane', 
 
 == g4
   UISMOKE PASS
@@ -20,3 +26,67 @@ RUNNING planes-ws551-g4 (g4 b7660c1a82 vs m4 aaeee8296)
   CANDIDATES PASS
   
   TOTALS: 7 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED-BROWSER, 0 CUT
+
+======== lines that differ between the sides (per-gate sections; m4 = -, g4 = +)
+== UISMOKE: 0 differing lines - identical
+== UISMOKE-PHONE: 0 differing lines - identical
+== PLANELISTS: 0 differing lines - identical
+== COMMITHYGIENE: 2 differing lines (m4 = -, g4 = +)
+   -note: 6 commit(s) since origin/master (merge-base 30bc6dbc9)
+   +note: 8 commit(s) since origin/master (merge-base 30bc6dbc9)
+== FLEET: 0 differing lines - identical
+== PLANEFICHE: 2 differing lines (m4 = -, g4 = +)
+   -selftest: 59 of 59 caught
+   +selftest: 62 of 62 caught
+== CANDIDATES: 50 differing lines (m4 = -, g4 = +)
+   -  stearman_2026-10.json: loaded (chain, join errors 0), built 157 nodes, 1207 kg, wing 27.9 m2, 1 engine(s) (7.0 s)
+   -  tigermoth_2026-10.json: loaded (chain, join errors 0), built 151 nodes, 768 kg, wing 23.8 m2, 1 engine(s) (7.8 s)
+   -  camel_2026-10.json: loaded (chain, join errors 0), built 145 nodes, 729 kg, wing 22.1 m2, 1 engine(s) (10.1 s)
+   -  dc3_2026-10.json: loaded (chain, join errors 0), built 140 nodes, 9856 kg, wing 97.1 m2, 2 engine(s) (18.4 s)
+   +  stearman_2026-10.json: loaded (chain, join errors 0), built 157 nodes, 1207 kg, wing 27.9 m2, 1 engine(s) (7.8 s)
+   +  tigermoth_2026-10.json: loaded (chain, join errors 0), built 151 nodes, 768 kg, wing 23.8 m2, 1 engine(s) (9.2 s)
+   +  camel_2026-10.json: loaded (chain, join errors 0), built 145 nodes, 729 kg, wing 22.1 m2, 1 engine(s) (12.4 s)
+   +  dc3_2026-10.json: loaded (chain, join errors 0), built 140 nodes, 9856 kg, wing 97.1 m2, 2 engine(s) (19.6 s)
+   -  stol_cub_showcase.json: loaded (chain, join errors 1), built 97 nodes, 501 kg, wing 17.8 m2, 1 engine(s) (10.3 s)
+   -  Twin_busher_floats_4b.json: loaded (chain, join errors 0), built 158 nodes, 815 kg, wing 14.0 m2, 1 engine(s) (14.2 s)
+   -  superpetrel_V4_2.json: loaded (chain, join errors 0), built 184 nodes, 599 kg, wing 14.5 m2, 1 engine(s) (15.8 s)
+   -  ruckus_std_2026-11-09.json: loaded (chain, join errors 0), built 93 nodes, 250 kg, wing 11.3 m2, 1 engine(s) (5.5 s)
+   -  ruckus_2026-11-09.json: loaded (chain, join errors 0), built 93 nodes, 309 kg, wing 11.3 m2, 1 engine(s) (5.6 s)
+   -  ugly_bi.json: loaded (chain, join errors 0), built 161 nodes, 673 kg, wing 20.2 m2, 1 engine(s) (10.0 s)
+   -  mosquito.json: loaded (chain, join errors 0), built 111 nodes, 680 kg, wing 12.2 m2, 1 engine(s) (9.7 s)
+   -  build_v8_pusher_2026-09-11.json: loaded (chain, join errors 0), built 93 nodes, 340 kg, wing 11.7 m2, 1 engine(s) (9.5 s)
+   -  flydiy-build (4).json: loaded (chain, join errors 0), built 141 nodes, 435 kg, wing 10.5 m2, 1 engine(s) (7.8 s)
+   -  B-ITES.json: loaded (chain, join errors 0), built 107 nodes, 552 kg, wing 12.6 m2, 1 engine(s) (8.7 s)
+   -  pawnee (1).json: loaded (chain, join errors 0), built 97 nodes, 423 kg, wing 15.2 m2, 1 engine(s) (9.2 s)
+   -  build_v7_ultralight_2026-09-05_floats.json: loaded (chain, join errors 0), built 123 nodes, 475 kg, wing 17.7 m2, 2 engine(s) (13.3 s)
+   -  carbon_cub_ss.json: loaded (chain, join errors 0), built 95 nodes, 562 kg, wing 16.2 m2, 1 engine(s) (31.8 s)
+   -  cub_chord160.json: loaded (chain, join errors 0), built 97 nodes, 476 kg, wing 16.6 m2, 1 engine(s) (13.8 s)
+   -  pa18_floats_chord160.json: loaded (chain, join errors 0), built 122 nodes, 728 kg, wing 16.6 m2, 1 engine(s) (12.1 s)
+   -  jodel_geo.json: loaded (chain, join errors 0), built 115 nodes, 463 kg, wing 12.8 m2, 1 engine(s) (12.4 s)
+   -  sailPlane.json: loaded (chain, join errors 0), built 91 nodes, 391 kg, wing 15.5 m2, 1 engine(s) (11.6 s)
+   -  pc6_drafting_2026-11-11.json: loaded (chain, join errors 0), built 124 nodes, 1692 kg, wing 30.3 m2, 1 engine(s) (12.3 s)
+   -  pc6_floats_2026-11-13.json: loaded (chain, join errors 0), built 152 nodes, 2101 kg, wing 30.3 m2, 1 engine(s) (23.9 s)
+   -  ls4_2026-11.json: loaded (chain, join errors 0), built 110 nodes, 482 kg, wing 10.6 m2, 1 engine(s) (16.6 s)
+   -  electric_trainer.json: loaded (chain, join errors 0), built 115 nodes, 580 kg, wing 9.6 m2, 1 engine(s) (9.3 s)
+   +  stol_cub_showcase.json: loaded (chain, join errors 1), built 97 nodes, 501 kg, wing 17.8 m2, 1 engine(s) (11.6 s)
+   +  Twin_busher_floats_4b.json: loaded (chain, join errors 0), built 158 nodes, 815 kg, wing 14.0 m2, 1 engine(s) (15.2 s)
+   +  superpetrel_V4_2.json: loaded (chain, join errors 0), built 184 nodes, 599 kg, wing 14.5 m2, 1 engine(s) (20.5 s)
+   +  ruckus_std_2026-11-09.json: loaded (chain, join errors 0), built 93 nodes, 250 kg, wing 11.3 m2, 1 engine(s) (6.5 s)
+   +  ruckus_2026-11-09.json: loaded (chain, join errors 0), built 93 nodes, 309 kg, wing 11.3 m2, 1 engine(s) (6.9 s)
+   +  ugly_bi.json: loaded (chain, join errors 0), built 161 nodes, 673 kg, wing 20.2 m2, 1 engine(s) (11.8 s)
+   +  mosquito.json: loaded (chain, join errors 0), built 111 nodes, 680 kg, wing 12.2 m2, 1 engine(s) (10.9 s)
+   +  build_v8_pusher_2026-09-11.json: loaded (chain, join errors 0), built 93 nodes, 340 kg, wing 11.7 m2, 1 engine(s) (9.3 s)
+   +  flydiy-build (4).json: loaded (chain, join errors 0), built 141 nodes, 435 kg, wing 10.5 m2, 1 engine(s) (8.6 s)
+   +  B-ITES.json: loaded (chain, join errors 0), built 107 nodes, 552 kg, wing 12.6 m2, 1 engine(s) (10.9 s)
+   +  pawnee (1).json: loaded (chain, join errors 0), built 97 nodes, 423 kg, wing 15.2 m2, 1 engine(s) (12.4 s)
+   +  build_v7_ultralight_2026-09-05_floats.json: loaded (chain, join errors 0), built 123 nodes, 475 kg, wing 17.7 m2, 2 engine(s) (16.7 s)
+   +  carbon_cub_ss.json: loaded (chain, join errors 0), built 95 nodes, 562 kg, wing 16.2 m2, 1 engine(s) (32.5 s)
+   +  cub_chord160.json: loaded (chain, join errors 0), built 97 nodes, 476 kg, wing 16.6 m2, 1 engine(s) (11.5 s)
+   +  pa18_floats_chord160.json: loaded (chain, join errors 0), built 122 nodes, 728 kg, wing 16.6 m2, 1 engine(s) (10.1 s)
+   +  jodel_geo.json: loaded (chain, join errors 0), built 115 nodes, 463 kg, wing 12.8 m2, 1 engine(s) (10.6 s)
+   +  sailPlane.json: loaded (chain, join errors 0), built 91 nodes, 391 kg, wing 15.5 m2, 1 engine(s) (10.3 s)
+   +  pc6_drafting_2026-11-11.json: loaded (chain, join errors 0), built 124 nodes, 1692 kg, wing 30.3 m2, 1 engine(s) (11.2 s)
+   +  pc6_floats_2026-11-13.json: loaded (chain, join errors 0), built 152 nodes, 2101 kg, wing 30.3 m2, 1 engine(s) (23.8 s)
+   +  ls4_2026-11.json: loaded (chain, join errors 0), built 110 nodes, 482 kg, wing 10.6 m2, 1 engine(s) (16.7 s)
+   +  electric_trainer.json: loaded (chain, join errors 0), built 115 nodes, 580 kg, wing 9.6 m2, 1 engine(s) (9.9 s)
+   (CANDIDATES: the 50 lines differ only in their '(N s)' timing; with those stripped the sections are identical)
