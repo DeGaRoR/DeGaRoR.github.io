@@ -439,7 +439,7 @@ STRIPGROUND: NO VERDICT
 GENPAIRS: NO VERDICT
 BUILT: NO VERDICT
 
-TOTALS: gate verdict lines PASS 0, FAIL 0, gates with NO VERDICT 440 (of 440 gates run)
+TOTALS: gate verdict lines PASS 0, FAIL 0, SKIP 0, gates with NO VERDICT 440 (of 440 gates run)
 run status: still running (no exit line yet)
 
 NOT RUN:
