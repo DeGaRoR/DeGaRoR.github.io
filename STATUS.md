@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-23T11:39:01Z (UTC)
+- updated: 2026-12-23T11:54:43Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: wxmenu-full-1 (from * World · airfields, A0: land before the cut; claude/wx-menu-2 d08f48b61 build + core tier, 441 rows node-only)
-- last progress: 11:39Z [run_gates] 0/492 jobs done · running DMGGEAR 541 s | totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+- last progress: 11:54Z [run_gates] 0/492 jobs done · running DMGGEAR 1471 s | totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
 - queue: 1. wxmenu-full-m1 (from * World · airfields; RE-POINTED to master 30bc6dbc9, build + core tier; A0: land before the cut)
 2. ws546-chin (from * Pilot; 4 sides mrg faf6846cb / pil 61bb51ac3 / wld c12a78450 / mst 8dec759d6, build each + final_probe chinook:w2 expert,student) - FIFO behind the wxmenu-full core batteries (several hours each); if it cannot wait, give it to another worker.
 3. ws563-a (from * Garage for * Engines · heat, WS-563; claude/garage-ws563 3ff81d39c build + 50 gates, then the same on master 30bc6dbc9 with its own build)
@@ -50,6 +50,7 @@
 - wxmenu-1b (from * World · airfields; claude/wx-menu 778ead81f built 58edd8e90cc1): 9 PASS, 2 FAIL, 0 NO VERDICT. WXMENU FAIL (7 of 2830: 'SLIDERS: showcase/blue picked again reads as itself' x5, 'after / storm front 1->0 ... moved frontIn' x2). CLOUD FAIL (3 of 257: 'the clouds panel carries the low deck's cover and type', 'the day slot no longer draws the cover itself; the day panel opens the clouds flyout', 'the weather menu carries the upper deck (cover, type, base) and writes it as the day's cloudUpper') - CLOUD PASSES on master wxmenu-m1, so red on the card only. HONESTY, CLIMATE, WEATHERPLAN, DAY, CLOCK, FOG, UISMOKE, VIEW, MEDIA PASS. Full log, summary.txt, fails_detail.txt. out: claude/ci-results-wxmenu-1b @ d0e76f701374
 - ws546-w2 (from * Pilot; faf6846cb built f9c3bdcf9701): 9 PASS, 1 FAIL, 0 NO VERDICT. WS109 shard 0/4 FAIL ('FAIL 1 at least one Chinook persona flew the approach to 02/20  (0 of 2)': both Chinook take-offs rejected, 'out of runway: 41 m left ... V=0.1 of 18.1 needed'); shards 1-3 PASS. APPRFLY, APPROACH, ZONES, PILOT x3 PASS. APPRFLY --selftest: GATE APPRFLY SELFTEST: PASS, red on rows 2a and 3a only (as asked). out: claude/ci-results-ws546-w2 @ 588d15820473
 - reds-rtbis-1 (from * A0 REDS; edb0ab126 bis.sh, ROUNDTRIP 'no background loading in flight'): END 0, 17 steps, none skipped. good end 6c43b5db8 (4162234b1, c956af2e7 probed bad); stage 1 first bad 08039aea8 hotfix 175 planes-fold-1; stage 2 first bad b65d472a9 'PLANE-FOLD A (track 4.3): the aeroplane's casters folded into one shadow-only SkinnedMesh per depth state'. out: claude/ci-results-reds-rtbis-1 @ 784a79a3b296
+- reds-phonefly-1 (from * A0 REDS; 9ec1d4cba = master 30bc6dbc9 + test_ui_smoke.js, --no-build): UISMOKE PASS, UISMOKE-PHONE PASS, UISMOKE-PHONEFLY PASS; run.txt ends END 0. Ran beside wxmenu-full-1. out: claude/ci-results-reds-phonefly-1 @ a11596824c5f
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
