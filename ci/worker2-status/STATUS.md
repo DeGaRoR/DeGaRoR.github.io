@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-23 07:16Z
+# WORKER-2 status, 2026-12-23 07:29Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **planes-ws551-a1**, started 06:49Z
+- **planes-ws551-a2**, started 07:29Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -764,15 +764,16 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-archbis-archae2 progress (HELPER-D, claude/ci-results-reds-archbis-archae2 57aff88d1): good end 4dc7bebc2 (12 Nov) probes good. STAGE 1 FIRST BAD: 5433722915d1 (15 Nov) 'train L40c: merge origin/claude/ready/archaeopteryx-2'. Stage 2 running inside that merge (01ef86690..543372291): 74c3a1fa3 (12 Nov 'reprojection: the card back on the drawing, the mast at the back of the wing') bad; 520f9bea2, d3fac2961 (11 Nov) good. (HELPER-D's 30-min pushes had failed: its runner lost its push function; pushed by hand, a watcher pushes the end)
 - skinvar-1: the rest (lines 2, 3, 4 and the ATMO add-on) DROPPED by * Livery on A0's word (moves to another worker); line 1 pushed is kept. HELPER-A told to stop, push partials, start nothing more
 - skinvar-1 STOPPED (HELPER-A, claude/ci-results-skinvar-1 d6be6895). Line 1 on A 1b4240a5c: 8 PASS (LIGHT, SHADOWSKY, MEDIA, UILAYER, PARKED, COMMITHYGIENE, SNAPSHOTS, SIMWORKER), ATMO FAIL (1 of 121): 'the prototype hook is an accessor: every material's own hook comes back wrapped in inject (G432.2)'. Line 2 on B 5a71de4a3 partial: ATMO, UILAYER, SHADOWSKY, MEDIA, LIGHT, COMMITHYGIENE, SIMWORKER PASS; PARKED, SNAPSHOTS NO VERDICT (stopped). So ATMO is A-only red. Lines 3, 4, 5 never started (kit skinvar1_lines.txt is good for whoever takes it). HELPER-A free
+- planes-ws551-a1 DONE 07:29 here (* Planes WS-551, claude/planes-ws551-1 cbd314a6f built; 26 gates; no cut): PASS 23 / FAIL 3; table a1 vs m1 pushed (claude/ci-results-planes-ws551-a1). Only difference: MEDIA a1 FAIL / m1 PASS, 'index.html names career_core.2356fa2b.js: not tracked by git (git add it with the (built) commit ...)': the branch's rebuilt chunk isn't committed on it (a source ref built here), not a code red. STORYPACK FAIL both (the same row). PHONETAP FAIL (2) both = SwiftShader/no real GPU (the rows differ only in their timestamps). planes-ws551-a2 started 07:29
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | planes-ws551-a2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| planes-ws551-a1 | 07:29 | end | FAIL  PASS 23 / FAIL 3 / NO VERDICT 0; planes-ws551-a1 (* Planes, WS-551 (the garage's plane menu)): ref cbd314a6ff2178aa798d528f94f3746d89b2c649 (claude/planes-ws551-1 cbd314a6f, built here), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 REFBLOCK       PASS; L01 REF            PASS; L01 REFLOCK        PASS; L01 DRAFTING       PASS; L01 STORY          PASS; L01 STORYPACK      FAIL; L01 TUTORLOCK      PASS; L01 TUTORFLY       PASS; L01 |
 | planes-ws551-m1 | 06:49 | end | FAIL  PASS 24 / FAIL 2 / NO VERDICT 0; planes-ws551-m1 (* Planes, WS-551: the master side (compare by gate in planes-ws551-a1)): ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master 8dec759d6, built here), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 REFBLOCK       PASS; L01 REF            PASS; L01 REFLOCK        PASS; L01 DRAFTING       PASS; L01 STORY          PASS; L01 STORYPACK      FAIL; L01 TUTORLOCK      PASS; L01 TUTO |
 | heatadv-3 | 01:59 | end | DONE  PASS 2 / FAIL 0 / NO VERDICT 0; heatadv-3 (* Engines heat (cooling revamp)): ref 0b780e28ce014de7df568e89b8cfe8864c8800e7 (claude/engines-heat-wip 0b780e28c, built here (side lane wtfix)), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 HEATNET        PASS; L01 COOL           PASS; FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:; ALL of HEATNET's lines (its === HEATNET === section of L01.lo |
 | tracecert2-m | 06:03 | end | FAIL  PASS 10 / FAIL 11 / NO VERDICT 1 (corrected by WORKER-2: RWYTREES shard 1/5 was cut, see the note); CORRECTION (WORKER-2, after the run): RWYTREES has 5 shards; shard 1/5 ended '[spawn error] ETIMEDOUT after 1800000 ms (exit code null)' with no GATE line (L01.log line 1334), so RWYTREES is NO VERDICT (cut), not PASS: the 4 PASS lines are shards 0, 2, 3 and 4. The runner missed the cut shard and did not rerun it alone. Its table row 'RWYTREES  FAIL  1800.0 s  [5 shards]' is run_gates' own wall-time row for the cut. Not rerun yet. (Commit 4bcb55782 before this one changed nothing: a failed |
