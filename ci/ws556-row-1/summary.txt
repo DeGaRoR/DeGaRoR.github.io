@@ -1,4 +1,4 @@
-RUNNING ws556-row-1: batch 2 of 2 since 2026-12-23T13:55:38Z
+DONE ws556-row-1 on 4783b05d8: 2 commands run (exit codes below)
 G1 exit 0: cd flyDiy/tools && /workspace/worker6/scripts/timed.sh 'side A' node --max-old-space-size=4096 _instant_check.js --gate PICKROW --builds dc3,petrel,cub --only wgSpan
    == side A start 2026-12-23T13:35:53Z
    [+  272.6s]   == dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
