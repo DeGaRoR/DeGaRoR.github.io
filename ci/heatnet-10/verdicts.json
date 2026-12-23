@@ -3409,32 +3409,62 @@
  {
   "id": "SHOULDER",
   "line": 51,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SHOULDER: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DESIGN",
   "line": 51,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DESIGN: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SPITFIX",
   "line": 51,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SPITFIX: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "NEWPLANE",
   "line": 51,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE NEWPLANE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "FLEET",
   "line": 51,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FLEET: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "STARTCHOOSER",
   "line": 51,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STARTCHOOSER: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "VIEW",

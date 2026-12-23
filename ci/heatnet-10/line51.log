@@ -1,0 +1,207 @@
+$ GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SHOULDER,DESIGN,SPITFIX,NEWPLANE,FLEET,STARTCHOOSER
+start 2026-12-23T17:09:54Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
+=== SHOULDER ===
+PASS stock                    parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  28 ms
+PASS wide cabin               parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  30 ms
+PASS narrow cabin             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  17 ms
+PASS no pax bay               parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 400/400 cm3  17 ms
+PASS two pax bays             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  16 ms
+PASS two pax, cabin run       parts 6 (1/-1)  faces 1032  open 0 over 0  nan 0  vol 574/574/425/574/574/425 cm3  29 ms
+PASS bubble                   parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 431/431 cm3  27 ms
+PASS bubble + door            parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 428/428 cm3  15 ms
+PASS open canopy              parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 427/427 cm3  13 ms
+PASS mirrored pod             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 404/404 cm3  15 ms
+PASS pod + bubble             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 406/406 cm3  20 ms
+PASS pod, cabin run           parts 4 (1/-1)  faces 944  open 0 over 0  nan 0  vol 404/404/404/404 cm3  35 ms
+PASS pod + bubble, cabin run  parts 4 (1/-1)  faces 944  open 0 over 0  nan 0  vol 406/406/406/406 cm3  14 ms
+PASS no door                  parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 428/428 cm3  14 ms
+PASS sill down                parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  14 ms
+PASS exploded                 parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  22 ms
+PASS round + tube             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  16 ms
+PASS round bottom + wood      parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  11 ms
+PASS drawn pax, cabin run     parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  18 ms
+PASS no dash                  parts 4 (1/-1)  faces 704  open 0 over 0  nan 0  vol 427/101/427/101 cm3  13 ms
+PASS no interior              parts 4 (1/-1)  faces 704  open 0 over 0  nan 0  vol 427/101/427/101 cm3  16 ms
+PASS wide lip                 parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 1069/1069 cm3  17 ms
+PASS narrow lip               parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 472/472 cm3  13 ms
+--- door panel
+PASS stock                    panels 2
+PASS no shoulder              panels 2
+PASS wide cabin               panels 2
+PASS narrow cabin             panels 2
+PASS pax door                 panels 4
+PASS exploded                 panels 2
+PASS sill down                panels 2
+PASS round + tube             panels 2
+PASS wood                     panels 2
+PASS aluminium                panels 2
+PASS no interior              panels 2
+PASS deep margin              panels 2
+PASS no pocket                panels 2
+  seat vs panel face (page scale): face 338 mm, side-by-side seat edge 353 mm, single 240 mm — the seat is already through the liner on this cabin
+--- throttle
+PASS stock station, W 0.07    closed true  slot none
+PASS up 0.40, W 0.05          closed true  slot face  z 2.417..2.499  clipped at the edge
+PASS up 0.40, W 0.07          closed true  slot none
+PASS up 0.55, W 0.07          closed true  slot top  z 2.342..2.394  clipped at the edge
+PASS up 0.55, W 0.10          closed true  slot top  z 2.342..2.394  clipped at the edge
+PASS stock station, W 0.07 (flat flank) closed true  slot none
+PASS up 0.40, W 0.05 (flat flank) closed true  slot face  z 2.417..2.483  clipped at the edge
+PASS up 0.40, W 0.07 (flat flank) closed true  slot none
+PASS up 0.55, W 0.07 (flat flank) closed true  slot top  z 2.367..2.506
+PASS up 0.55, W 0.10 (flat flank) closed true  slot top  z 2.367..2.506
+GATE SHOULDER: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 313 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== SPITFIX ===
+FORE
+  ok     the FIREWALL-REACH floor is -2.5 m (xLE, the big box, placeDx)
+  ok     a leading edge 2.4 m ahead of the firewall flies there (-2.4)
+  ok     one 2.6 m ahead is held at the floor (-2.5)
+  ok     the Spitfire's 1.6 m ahead (the old floor's 1.2 held it) flies there
+  ok     the editor's fore / aft row reaches 3.0 m forward
+SHAFT
+  ok     the stock build is a nose engine (the fixture)
+  ok     absent and 0 resolve to no key
+  ok     shaftDy 0 builds the absent build to the bit
+  ok     the flange pair (thrust nodes, blades) rides the shaft 0.15 m up (0.360,0.360 -> 0.510,0.510)
+  ok     the thrust is applied on those nodes (refs.engine)
+  ok     the engine's own mass stays on the crank (CGE 0.360, 90.4 kg)
+  ok     the CG does not move fore / aft (only the bearers' length: 0.16 kg, -0.3 mm)
+  ok     the disc's ground clearance rises with the hub (0.300 -> 0.450 m)
+  ok     the thrust aid's line stands on the shaft (0.360 -> 0.510)
+  ok     a pusher entry drops it (the single nose mount's row)
+  ok     held to 0.4 m
+  ok     the editor's row (-0.4..0.4 m) and its default 0
+  ok     the row has its home in the parts table
+  ok     the join writes engines[0].shaftDy
+  ok     the cone, the blades, the reduction case and the flange are drawn on it
+WHEELS
+  ok     mains drawn 1.017 m ahead of the firewall fly there (was held at -0.50)
+  ok     past the FIREWALL-REACH they are held at it (-2.5)
+  ok     the frame's axles stand where the wheels are drawn (-1.000,-1.000 / -1.430,-1.430)
+  ok     the wheels 0.43 m forward move the CG -20.3 mm (the axles' 14.8 kg x 0.43 m / 463 kg = -13.8 mm; the legs and braces lengthen with them) - centimetres, not a metre
+BALLAST
+  ok     the water is billed as payload, capacity x fill (180.0 kg)
+  ok     the flown mass carries it (460 -> 675 kg: the water and its tanks)
+  ok     the aids' corners and the shakedown's envelope both answer
+  ok     every corner within 3.0 % of the chord of the envelope's (solo · full fuel 0.953/0.953, solo · reserves 0.998/0.998, full cabin · full fuel 1.000/0.953, full cabin · reserves 1.043/0.998)
+  ok     the drawn loading's corner (solo · full fuel) weighs what flies (675 / 675 kg)
+  ok     the range brackets the flown CG 0.953 (0.953 .. 0.998)
+  30 of 30 checks
+GATE SPITFIX: PASS
+[run_gates] 5/6 jobs done · running NEWPLANE 21 s
+=== NEWPLANE ===
+1 RULE UNITS
+           N4 - cards whose disc strikes the wing, greyed by the user's call: pusherPod:wing=high; mw5:engArch=wingTop
+           authored cards outside the chooser (kept as cards): chinook:wing=high/gear=tail; spitfire:engType=vee; roadster:engType=vee; archaeopteryx:wing=high/gear=mono
+  ok     the main choices are 10-15 steps (14)
+  ok     every option carries its SVG symbol and a label
+  ok     the propeller's blades are not a choice (the user: "not key")
+  ok     the first-launch chooser never opens by itself on a rig (webdriver / HeadlessChrome; ?newplane=1 forces it)
+  ok     the chooser never opens after a roll-out's run or once a build was made (NEWPLANE-LATE)
+  ok     every non-authored archetype's choice set is offered (21 cards)
+  ok     the non-authored cards are the generator's outputs (21 cards; authored cub, tigermoth, stearman, camel, jodel, c172, chinook, spitfire, roadster, archaeopteryx, ls4, skymaster, pushPull)
+  ok     CM: lofted single boom greyed for a pusher
+  ok     CM: a single rod greyed for a push-pull
+  ok     CM: T- and V-tails greyed on twin booms
+  ok     N4: the over-the-wing engine and a pusher under a high wing / parasol greyed (the disc strikes the wing), a low-wing pusher offered
+  ok     a nose engine keeps the lofted body
+  ok     greys read only earlier steps (the order contract)
+  ok     one cowl preset per engine type (electric->electric inline->inline flat->flat vee->vee radial->radial turbine->turbine)
+  ok     the pusher's preset is its type's, marked @pusher
+  ok     the aero nose when nothing is on it (pusher): collapse 0.98, 3 rings, ease 0.3
+  ok     the aero nose when nothing is on it (twin): collapse 0.98, 3 rings, ease 0.3
+  ok     the aero nose when nothing is on it (four): collapse 0.98, 3 rings, ease 0.3
+  ok     a nose engine keeps its firewall face
+  ok     the pusher wears a back cowl, the block rows at 0 (FINISH-4)
+  ok     the fin choices are the FIN_ARCH presets, all of them
+  ok     wing preset rect: {"wgPlan":0,"wgCrankAt":0,"wgTipX":0,"wgTip":2,"wgChordTip":1.6}
+  ok     wing preset taper: {"wgPlan":0,"wgCrankAt":0,"wgTipX":0.15,"wgTip":2,"wgChordTip":0.99}
+  ok     wing preset hershey: {"wgPlan":0,"wgCrankAt":0.42,"wgCrankChord":1.6,"wgCrankX":0,"wgDihedralOut":3,"wgTipX":0.3,"wgTip":1,"wgChord
+  ok     wing preset elliptic: {"wgPlan":1,"wgPlanAxis":0.3,"wgCrankAt":0,"wgTipX":0}
+  ok     wing preset swept: {"wgPlan":0,"wgCrankAt":0,"wgTip":1,"wgTipX":1.1,"wgChordTip":0.88}
+  ok     wing preset cranked: {"wgPlan":0,"wgCrankAt":0.6,"wgCrankChord":1.6,"wgCrankX":0,"wgDihedral":0,"wgDihedralOut":14,"wgTipX":0.16,"w
+  ok     a bubble over a turtledeck: the G267 bubble (bubH 0.79)
+  ok     an open cockpit has no hood (the bubble falls back to its screens)
+  ok     WS-011: a new plane's boom heights follow and its boom-root ring meets the cabin (top and bottom within 20 mm)
+  ok     colour into paint + the body sections, material into intCons
+  ok     every offered engine type has a catalogue model for the class
+  ok     a new single-seater carries a lead battery and a generator; the trainer and the sailplane write nothing
+  ok     40 random choice sets hold no greyed option
+2 THE FLOW (src/viewer/new_plane.js over a DOM stub)
+  ok     a candidate tile wears PLANE_THUMB's one picture when it answers, today's tile without it (with 1, without 0)
+  ok     the chooser: the official group first, then the candidates, each its word
+  ok     an official card opens through the candidate door, once
+  ok     the chooser opens full-screen and holds the render loop
+  ok     cancel leaves the stand untouched, the hold released
+  ok     the NEW button's chooser carries no offer
+  ok     the offer: one of yours and the Market, on the first screen
+  ok     the offer keeps the new-aeroplane door beside it
+  ok     a press on a plane of yours: the panel closed, the hold released, the host told; nothing built here
+  ok     Buy one: the panel closed, the host told
+  ok     All planes: the old door forwards to the Fleet screen (tab all), the chooser stays shut, nothing held or built
+  ok     All planes: no Fleet screen, no door (nothing half-opened)
+  ok     the NEW button still opens the chooser
+  ok     the chooser: the Cub-alike tile is the real Cub, its name and its picture (Q5)
+  ok     the chooser: a shape whose plane is not on the lists stays a shape
+  ok     the chooser: the Cub-alike opens the real Cub through the list door, nothing built (Q5)
+  ok     the shape query: the reason or null, nothing built (the FLEET greys with it)
+  ok     the shape door: a blocked shape answers its reason, nothing built
+  ok     the shape door: the Skymaster built once with the panel closed (the FLEET screen's door)
+  ok     every step answered by a tile, the summary reached (14 screens)
+  ok     nothing composed, built or loaded while choosing (bake 0, load 0)
+  ok     back / next move between the screens
+  ok     generate hands over: the chooser closed, the hold released, the editor on STRUCTURE
+  ok     ONE generate: one bake, one load, + one load for the fit pass that moved a leg (and none for the pass that did not) - bake 1, loads 2 fit {"s1Z":1.5,"passes":1}
+  ok     the spec on the stand says what was chosen (meta.newPlane)
+  ok     WS-001: New plane again after a generate - start / next and cancel are live
+  ok     WS-001: the second chooser moves forward (start -> the first step)
+5 THE FIRST VISIT (WS-450: the Cub, not the chooser)
+  ok     a first visit (no build saved) stands the plane list's Cub, the chooser closed (WS-450)
+  ok     a rig's first visit with ?newplane=1: the Cub, the chooser closed (WS-450)
+  ok     no Cub in the list: the chooser opens as before
+  ok     a plane list that never answers: after 8 s the chooser opens, no Cub stood under it
+3 ONE JOINED BUILD (a tricycle: the user's "tricycles that make sense"; the rest: --builds, full tier)
+  ok     fixed tricycle, LSA: {"model":"rotax 912 (flat)","cowl":"flat","fit":{"s1Z":1.723,"s1Drop":0.457,"passes":3,"s2Drop":0.518},"engines":1,"empty":254.65,"gross":396.45,"Vs":70.45,"TORun":132,"climb":5.39,"sm":0.29,"deck":1.21,"propClear":0.37, (12.0 s)
+4 SEEDED RANDOM BUILDS (pre-join) - seed 20810 (NEWPLANE_SEED=20810 replays it)
+  ok     random 20810#0: composed and built (eab pusher inline mid tail, empty 352 kg)
+  ok     random 20810#1: composed and built (n23 four inline parasol floats, empty 464 kg)
+  ok     random 20810#2: composed and built (ul1 pusher inline mid floats, empty 301 kg)
+  ok     random 20810#3: composed and built (ulm pushPull inline biplane floats, empty 632 kg)
+  ok     random 20810#4: composed and built (eab pusher electric low floats, empty 258 kg)
+  71 ok, 0 failed, 49.0 s
+GATE NEWPLANE: PASS
+=== FLEET ===
+selftest the render not held: red (ok)
+  selftest Load away without asking: red (ok)
+  selftest Sell without asking: red (ok)
+  selftest no spinner before the load: red (ok)
+  selftest the candidates first: red (ok)
+  selftest a confirm() back: red (ok)
+  selftest the old popup back: red (ok)
+GATE FLEET: PASS
+=== STARTCHOOSER ===
+selftest the story gets the pill: red (ok)
+  selftest Surprise me draws an unreachable place: red (ok)
+  selftest a greyed start can be picked: red (ok)
+  selftest nothing remembered goes anyway: red (ok)
+  selftest a bare field id handed to go(): red (ok)
+  selftest a refusal closes the sheet: red (ok)
+  selftest the verb rolls out by itself: red (ok)
+GATE STARTCHOOSER: PASS
+
+──────── summary ────────
+SHOULDER  PASS     5.9 s
+DESIGN    PASS    12.9 s
+SPITFIX   PASS     9.0 s
+NEWPLANE  PASS    49.1 s
+FLEET     PASS     0.3 s
+STARTCHOOSER PASS     1.9 s
+total             79.1 s
+wall              58.1 s  (jobs 2)
+
+BATTERY: PASS
+rc=0 end 2026-12-23T17:10:57Z

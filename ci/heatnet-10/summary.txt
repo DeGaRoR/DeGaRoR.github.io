@@ -1,4 +1,4 @@
-COUNTS 267 PASS / 32 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 143 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 273 PASS / 32 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 137 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -777,12 +777,18 @@ PARTS            line50  FAIL
 ENGUNITS         line50  FAIL
     GATE ENGUNITS: FAIL (1)
     row: FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 17 of 49 (36 official planes + 13 engine layouts), 323 s  <- #1 Piper Cub, #2 Jodel D112, #10 Tiger Moth-alike, #25 PA-18 on floats, #47 Carbon Cub SS, #50 Cessna 172
-SHOULDER         line51  PENDING
-DESIGN           line51  PENDING
-SPITFIX          line51  PENDING
-NEWPLANE         line51  PENDING
-FLEET            line51  PENDING
-STARTCHOOSER     line51  PENDING
+SHOULDER         line51  PASS
+    GATE SHOULDER: PASS
+DESIGN           line51  PASS
+    GATE DESIGN: PASS
+SPITFIX          line51  PASS
+    GATE SPITFIX: PASS
+NEWPLANE         line51  PASS
+    GATE NEWPLANE: PASS
+FLEET            line51  PASS
+    GATE FLEET: PASS
+STARTCHOOSER     line51  PASS
+    GATE STARTCHOOSER: PASS
 VIEW             line52  PENDING
 STRUT            line52  PENDING
 STRUTOPT         line52  PENDING
