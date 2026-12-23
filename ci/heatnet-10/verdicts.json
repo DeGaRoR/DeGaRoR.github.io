@@ -1677,32 +1677,38 @@
  {
   "id": "DMGHEAL",
   "line": 27,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "DMGDAMP",
   "line": 27,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "DMGTYRE",
   "line": 27,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "DMGFABRIC",
   "line": 27,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "DMGCOMPOSITE",
   "line": 27,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "DMGSCAR",
   "line": 27,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "DMGOCCUPANT",

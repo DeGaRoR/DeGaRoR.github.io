@@ -1,0 +1,21 @@
+$ GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGHEAL,DMGDAMP,DMGTYRE,DMGFABRIC,DMGCOMPOSITE,DMGSCAR
+start 2026-12-23T13:28:45Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
+[run_gates] 0/6 jobs done · running DMGSCAR 30 s
+[run_gates] 0/6 jobs done · running DMGSCAR 60 s
+[run_gates] 0/6 jobs done · running DMGSCAR 90 s
+[run_gates] 0/6 jobs done · running DMGSCAR 120 s
+[run_gates] 0/6 jobs done · running DMGSCAR 150 s
+[run_gates] 0/6 jobs done · running DMGSCAR 180 s
+[run_gates] 0/6 jobs done · running DMGSCAR 210 s
+[run_gates] 0/6 jobs done · running DMGSCAR 240 s
+[run_gates] 0/6 jobs done · running DMGSCAR 270 s
+[run_gates] 0/6 jobs done · running DMGSCAR 300 s
+[run_gates] 0/6 jobs done · running DMGSCAR 330 s
+[run_gates] 0/6 jobs done · running DMGSCAR 360 s
+[run_gates] 0/6 jobs done · running DMGSCAR 390 s
+[run_gates] 0/6 jobs done · running DMGSCAR 420 s
+[run_gates] 0/6 jobs done · running DMGSCAR 450 s
+[run_gates] 0/6 jobs done · running DMGSCAR 480 s
+[run_gates] 0/6 jobs done · running DMGSCAR 511 s
+[run_gates] 0/6 jobs done · running DMGSCAR 541 s
+[run_gates] 0/6 jobs done · running DMGSCAR 571 s

@@ -403,12 +403,12 @@ DMGWALL          line26  FAIL
     row:   FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
 DMGLOOK          line26  PASS
     GATE DMGLOOK: PASS
-DMGHEAL          line27  PENDING
-DMGDAMP          line27  PENDING
-DMGTYRE          line27  PENDING
-DMGFABRIC        line27  PENDING
-DMGCOMPOSITE     line27  PENDING
-DMGSCAR          line27  PENDING
+DMGHEAL          line27  PENDING (line running)
+DMGDAMP          line27  PENDING (line running)
+DMGTYRE          line27  PENDING (line running)
+DMGFABRIC        line27  PENDING (line running)
+DMGCOMPOSITE     line27  PENDING (line running)
+DMGSCAR          line27  PENDING (line running)
 DMGOCCUPANT      line28  PENDING
 DMGSCUFF         line28  PENDING
 GFX              line28  PENDING
