@@ -1,4 +1,4 @@
-RUNNING stone-reach-1 (helper 19): step 1 on b602880515: stones PASS 1 / FAIL 3 / NO VERDICT 1 of 5 (STRIPINC no GATE line, OOM kill; its rerun alone --jobs=1: GATE STRIPINC: PASS); MATLIB alone on 373c4c8ad: GATE MATLIB: FAIL (1); core on 373c4c8ad running: 0 gate sections printed, last progress "[run_gates] 52/510 jobs done · running UNIFY/3 130 s, RODROW 76 s"
+RUNNING stone-reach-1 (helper 19): step 1 on b602880515: stones PASS 1 / FAIL 3 / NO VERDICT 1 of 5 (STRIPINC no GATE line, OOM kill; its rerun alone --jobs=1: GATE STRIPINC: PASS); MATLIB alone on 373c4c8ad: GATE MATLIB: FAIL (1); core on 373c4c8ad running: 0 gate sections printed, last progress "[run_gates] 66/510 jobs done · running WS109/1 573 s, WS109/2 197 s"
 
 files and the SHA each ran on:
   matlib_373c4c8ad.txt: 373c4c8ad (helper 19; node tools/run_gates.js --only=MATLIB --verbose --jobs=1, build in the worktree, not committed)
