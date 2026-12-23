@@ -8574,7 +8574,9 @@
       ? world.terrainH(x, z) : (from.elev || 0);
     try {
       patVis = window.PATTERN_VIS.buildPatternVis(THREE, P, gy,
-        { patternPath: (typeof patternPath === 'function') ? patternPath : null, aero: from });   // G434: the record says PAPI, VASI or none at each end
+        { patternPath: (typeof patternPath === 'function') ? patternPath : null, aero: from,
+          // WS-546: the record's approaches drawn along the pilot's own plan (43_pilot planApproach; absent before * Pilot's WS-546 lands)
+          planApproach: (typeof planApproach === 'function') ? (a, k) => planApproach(world, a, k) : null });   // G434: the record says PAPI, VASI or none at each end
       scene.add(patVis.group);
       patVis.setLayers(patOnGet());
       patVisK = -1; patLegsRef = null;

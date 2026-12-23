@@ -2050,13 +2050,57 @@ function stageAero(a, r) {
 // G3098 (the Cabin Strip): A STRIP'S DRAWN FLIGHT - `fly` { dep, appr, circuit?, side?, terrainOk? } in the premises frame (the
 // pilot's: dep from the lift-off end, its last point where the tight zone is passed, no turn before it; appr outermost first,
 // ending at the threshold; a point [x, z] or [x, z, metres above the strip's top end]), handed to the pilot in the world
-function flyWorld(f, F) {
+// WS-546 (the user, 23 Dec: "setting the approaches straight from the editor, as parameters of each runway ... taken into account
+// by the autopilot, rather than guessing"; paved strips too; the steep slope flown; the touchdown and base points set by hand):
+// `fly.ends` [e0, e1] - k the end flown OVER when landing (papiGs[k], disp[k], `approach`) - each optional { aim, base, faf, ga }:
+// aim m past threshold k (0 to len/2), base [x, z] the base point (where final begins; fly.appr, when drawn, wins over it), faf m out
+// along the extended centreline (300-6000, when there is no base), ga the go-around: [x, z] or degrees in the runway's heading
+// convention (direction (cos, sin) in the premises frame). THE SLOPE is the kit's papiGs[k], never a second number. Flight only:
+// nothing of the ground reads it (recordForCook leaves it out of the cooks' hash). In the world: { aim, base?, faf?, ga? | gaHdg?, gs? }
+const FLY_END_KEYS = ['aim', 'base', 'faf', 'ga'];
+const FLY_FAF = [300, 6000];
+function flyEndsWorld(r, F) {
+  const E = r && r.fly && Array.isArray(r.fly.ends) ? r.fly.ends : null; if (!E) return null;
+  const G = r.kit && Array.isArray(r.kit.papiGs) ? r.kit.papiGs : null, out = [];
+  for (let k = 0; k < 2; k++) {
+    const e = E[k]; if (!e || typeof e !== 'object') { out.push(null); continue; }
+    const o = {};
+    if (isFinite(+e.aim) && e.aim !== null && e.aim !== '') o.aim = +e.aim;
+    if (Array.isArray(e.base) && isFinite(+e.base[0]) && isFinite(+e.base[1])) { const w = F.toWorld(+e.base[0], +e.base[1]); o.base = [+w[0].toFixed(2), +w[1].toFixed(2)]; }
+    else if (isFinite(+e.faf) && e.faf !== null && e.faf !== '') o.faf = +e.faf;
+    if (Array.isArray(e.ga) && isFinite(+e.ga[0]) && isFinite(+e.ga[1])) { const w = F.toWorld(+e.ga[0], +e.ga[1]); o.ga = [+w[0].toFixed(2), +w[1].toFixed(2)]; }
+    else if (typeof e.ga === 'number' && isFinite(e.ga)) { const a = e.ga * Math.PI / 180, d = [CORE_MATH.cos(a), CORE_MATH.sin(a)];   // (the runway's own turn into the world: runwayAerodrome's hdg)
+      o.gaHdg = +Math.atan2(-d[0] * CORE_MATH.sin(F.yaw) + d[1] * CORE_MATH.cos(F.yaw), d[0] * CORE_MATH.cos(F.yaw) + d[1] * CORE_MATH.sin(F.yaw)).toFixed(5); }
+    if (G && G[k] !== null && G[k] !== undefined && isFinite(+G[k])) o.gs = +G[k];
+    out.push(o);
+  }
+  return out;
+}
+// THE RECORD'S APPROACH LINE (WS-546), in the premises frame - what the editor draws and the gate reads: from the base point (or
+// faf m out on the extended centreline, 1500 unset) straight to the aim (aim m past runway end k along the landing direction, the
+// runway's END, not the displaced threshold), the height h above the aim's ground rising at the slope (kit.papiGs[k], else gsDef).
+// null where end k has no block. { k, gs, gsSet, aim: [x, z], start: [x, z], len, pts: [[x, z, h], ...] every step m, the aim last }
+function approachPath(r0, k, gsDef, step) {
+  const r = Object.assign({}, RUNWAY_DEF, r0), E = r.fly && Array.isArray(r.fly.ends) ? r.fly.ends[k] : null;
+  if (!E || typeof E !== 'object') return null;
+  const En = runwayEnds(r), u = k === 0 ? En.d : [-En.d[0], -En.d[1]], t = k === 0 ? En.end0 : En.end1;
+  const aimM = isFinite(+E.aim) && E.aim !== null ? +E.aim : 0, aim = [t[0] + u[0] * aimM, t[1] + u[1] * aimM];
+  const faf = isFinite(+E.faf) && E.faf !== null ? +E.faf : 1500;
+  const start = Array.isArray(E.base) && isFinite(+E.base[0]) && isFinite(+E.base[1]) ? [+E.base[0], +E.base[1]] : [t[0] - u[0] * faf, t[1] - u[1] * faf];
+  const G = r.kit && Array.isArray(r.kit.papiGs) && r.kit.papiGs[k] != null && isFinite(+r.kit.papiGs[k]) ? +r.kit.papiGs[k] : null;
+  const gs = G != null ? G : (gsDef || 3), tg = Math.tan(gs * Math.PI / 180);
+  const len = Math.hypot(aim[0] - start[0], aim[1] - start[1]), n = Math.max(1, Math.ceil(len / (step || 25))), pts = [];
+  for (let i = 0; i <= n; i++) { const f = i / n, x = start[0] + (aim[0] - start[0]) * f, z = start[1] + (aim[1] - start[1]) * f; pts.push([+x.toFixed(2), +z.toFixed(2), +((1 - f) * len * tg).toFixed(2)]); }
+  return { k, gs, gsSet: G != null, aim, start, len: +len.toFixed(1), pts };
+}
+function flyWorld(f, F, r) {
   if (!f || typeof f !== 'object') return null;
   const W = L => Array.isArray(L) ? L.filter(q => Array.isArray(q) && isFinite(+q[0]) && isFinite(+q[1])).map(q => { const w = F.toWorld(+q[0], +q[1]); return q.length > 2 && isFinite(+q[2]) ? [+w[0].toFixed(2), +w[1].toFixed(2), +q[2]] : [+w[0].toFixed(2), +w[1].toFixed(2)]; }) : null;
   const o = { dep: W(f.dep), appr: W(f.appr) };
   if (Array.isArray(f.circuit)) o.circuit = W(f.circuit);
   if (f.side === 1 || f.side === -1) o.side = f.side;
   if (f.terrainOk === true) o.terrainOk = true;
+  if (r && Array.isArray(f.ends)) o.ends = flyEndsWorld(r, F);
   return o;
 }
 function runwayAerodrome(r, F, elev, flats, hAt, gradedRoads) {
@@ -2091,7 +2135,7 @@ function runwayAerodrome(r, F, elev, flats, hAt, gradedRoads) {
   const nm = (dflt) => typeof fieldName === 'function' ? fieldName(r.id, r.name || dflt) : (r.name || dflt);
   if (runwayIsWater(r)) return { id: r.id, name: nm('sea lane'), kind: 'water', x: c[0], z: c[1], hdg, len: r.len, wid: r.wid, flat: () => true,
            surface: SURFACE.WATER, look: 'none', elev, tdz, spawn, spawnElev: elev, flyIn: false, premises: true, water: true,
-           landHdg: r.approach === 0 ? hdg : r.approach === 1 ? hdg + Math.PI : null, slope: 0, disp: [0, 0], papi: [false, false], circuit: r.circuit || null };
+           landHdg: r.approach === 0 ? hdg : r.approach === 1 ? hdg + Math.PI : null, slope: 0, disp: [0, 0], papi: [false, false], circuit: r.circuit || null, ...(r.fly ? { fly: flyWorld(r.fly, F, r) } : {}) };   // (WS-546: a sea lane's approach too)
   return { id: r.id, name: nm('strip'), kind: 'strip', x: c[0], z: c[1], hdg, len: r.len, wid: r.wid, flat,
            surface: r.surface === undefined ? SURFACE.GRASS : +r.surface, look: RUNWAY_LOOKS[r.look] ? r.look : 'grass', elev, tdz, spawn: spawnAt, spawnElev, flyIn: false, premises: true,
            band: r.band === undefined ? null : r.band, pav: r.pav || null,   // the pavement's (v1.16): the renderer resolves them with the premises' recipe
@@ -2108,7 +2152,7 @@ function runwayAerodrome(r, F, elev, flats, hAt, gradedRoads) {
            // (0|1); without it a one-way strip is left the way it is landed. East Point is landed over the sea and left
            // back out over it - the trees close in at the other end
            takeoffHdg: r.departure === 1 ? hdg : r.departure === 0 ? hdg + Math.PI : null,
-           slope: +r.slope || 0, disp: r.disp || [0, 0], papi: r.papi || [true, true], circuit: r.circuit || null, ...(r.fly ? { fly: flyWorld(r.fly, F) } : {}),
+           slope: +r.slope || 0, disp: r.disp || [0, 0], papi: r.papi || [true, true], circuit: r.circuit || null, ...(r.fly ? { fly: flyWorld(r.fly, F, r) } : {}),
            ...(r.kit ? { kit: JSON.parse(JSON.stringify(r.kit)) } : {}) };   // (WS-138: the runway kit's switches - 25_airfield runwayKitOf)
 }
 
@@ -2814,7 +2858,7 @@ function plotGroundOff(zone, plotId) {
 // came from (GATE PREMISES: every fixture and Jolene, sample for sample), and nothing past compose knows areas exist.
 // The v1 -> v2 migrator folds every polygon entry not on a stage, the same `poly` exactly into one area (one entry of a
 // layer an area); a terrain grade (a line), a zone that sows, a staged entry stay what they were.
-const AREA_PROPS = ['terraform', 'wheels', 'draw', 'marks', 'exclude', 'cover', 'roadside'];   // (v1.37: roadside - an apron's junction, G2953)
+const AREA_PROPS = ['terraform', 'wheels', 'draw', 'marks', 'exclude', 'cover', 'roadside', 'zone'];   // (v1.37: roadside - an apron's junction, G2953; v1.43: zone - a place's zone, WS-541, composes nothing)
 const AREA_LAYERS = ['terrain', 'surface', 'material', 'exclude', 'ttype', 'zones'];
 const AREA_SLOT = { terrain: 'terraform', surface: 'wheels', material: 'draw', exclude: 'exclude', zones: 'exclude', ttype: 'cover' };
 const AREA_SUFFIX = { terrain: '~t', surface: '~w', material: '~d', exclude: '~x', zones: '~x', ttype: '~c' };
@@ -2824,6 +2868,90 @@ const MARK_KINDS = ['parking', 'dock', 'hatch'];
 const MARK_DEF = { parking: { bay: 2.7, depth: 5.5, aisle: 6.5, inset: 1, line: 0.12, colour: 'white', rows: 0 },
                    dock: { inset: 0.6, line: 0.2, colour: 'yellow', bollard: 9, edge: null },
                    hatch: { pitch: 1.4, bar: 0.45, inset: 0.6, colour: 'yellow' } };
+// THE PLACES' ZONES (WS-541, contract v1.43 - record v2 unchanged; the user, 23 Dec: "a flexible parking zone ... an area, round or square, with
+// or without markings ... several possible types ... placeable with the editor, with a name. These places will be the base
+// for the car", and "All reachable areas in the menus should have a parking spot, even if it's a small invisible circle.
+// That's how we will define the locations, and the parking areas will give the location their names"). A zone is an AREA
+// whose props carry `zone` { type, hangar?, spots? }; its name is the area's own top-level `name`; its shape the area's
+// `round` / `rect` (a migrated lot keeps its polygon); its markings the area's own `marks` (paint on its `draw`), none = an
+// invisible circle. A zone alone composes nothing (areaEntries reads no `zone`) and is kept out of the cooks' record hash
+// (recordForCook), so placing, moving or naming one never stales a cook. Readers (the car, the pilot, the hangars, the
+// menus) read zonesOf, never the raw areas. A lot drawn before zones (marks.kind 'parking', no zone) reads as a car_park.
+const PARK_ZONE_TYPES = ['car_park', 'plane_park', 'pax', 'freight', 'fuel', 'hangar_spawn'];
+const PARK_ZONE_MARK = { car_park: 'parking', plane_park: 'parking', pax: 'hatch', freight: 'hatch', fuel: 'hatch', hangar_spawn: null };   // the marks a zone's "markings on" paints
+// the menu's groups (the user, 23 Dec: "Categorize the car possible locations because it becomes a lot"): `cat`, an aerodrome's
+// zones airfield when unsaid
+const PARK_ZONE_CATS = ['airfield', 'town', 'harbour', 'utilities', 'landmark'];
+const zoneCatOf = z => (z && PARK_ZONE_CATS.indexOf(z.cat) >= 0 ? z.cat : z && (z.type === 'plane_park' || z.type === 'hangar_spawn') ? 'airfield' : null);
+const PARK_ZONE_R = 10;   // m: a new zone's circle (the editor's default)
+const zoneOfArea = a => {
+  const P = (a && a.props) || {}, z = P.zone;
+  if (z && typeof z === 'object' && PARK_ZONE_TYPES.indexOf(z.type) >= 0) return z;
+  if (!z && P.marks && P.marks.kind === 'parking') return { type: 'car_park', legacy: true };   // (a lot from before WS-541)
+  return null;
+};
+// every hangar a hangar_spawn may name: each runway's plots (its `hangar` as plot <runway id>, its authored plots, slips
+// left out) and each site whose items hold a hangar
+function zoneHangars(rec) {
+  const L = rec.layers, out = new Map();
+  for (const r of L.runways || []) if (r) for (const p of runwayPlots(r)) if (!p.slip) out.set(p.id, { id: p.id, runway: r.id, x: +p.x, z: +p.z, kind: 'plot' });
+  for (const s of L.sites || []) if (s && s.at && (s.items || []).some(i => /^hangar\//.test(i && i.key || ''))) {
+    const it = s.items.find(i => /^hangar\//.test(i.key)); out.set(s.id, { id: s.id, x: +s.at.x, z: +s.at.z, kind: 'site', key: it.key, name: s.name || null });
+  }
+  return out;
+}
+// zonesOf(record, type?): [{ id, name, type, cat, shape, poly, centre, r, rect, marks, spots, hangar, legacy }] in the record's order
+function zonesOf(rec0, type) {
+  const rec = normalise(rec0), out = [];
+  for (const a of rec.layers.areas || []) {
+    const z = a && zoneOfArea(a); if (!z || (type && z.type !== type)) continue;
+    const shape = roundOk(a.round) ? 'round' : rectOk(a.rect) ? 'rect' : 'poly';
+    const centre = shape === 'round' ? [+a.round.c[0], +a.round.c[1]] : shape === 'rect' ? [+a.rect.c[0], +a.rect.c[1]] : polyCentroid(a.poly);
+    const spots = Array.isArray(z.spots) ? z.spots.filter(s => s && isFinite(+s.x) && isFinite(+s.z)).map(s => ({ x: +s.x, z: +s.z, yaw: +s.yaw || 0 })) : [];
+    out.push({ id: a.id, name: typeof a.name === 'string' && a.name.trim() ? a.name.trim() : null, type: z.type, cat: zoneCatOf(z), shape, poly: a.poly, centre,
+      r: shape === 'round' ? +a.round.r : null, rect: shape === 'rect' ? a.rect : null, marks: !!(a.props.marks && a.props.draw), spots,
+      hangar: z.type === 'hangar_spawn' ? (z.hangar || null) : null, legacy: !!z.legacy });
+  }
+  return out;
+}
+// the record as the cooks hash it: a zone's `zone` and its area's `name` left out (an area with no zone keeps its name), an area that was a
+// zone and nothing else dropped - so a zone (its place, shape, name, type) never stales a cook; everything a cook reads is kept byte for byte
+function recordForCook(rec) {
+  const A = rec && rec.layers && rec.layers.areas;
+  const isZ = a => !!(a && a.props && a.props.zone !== undefined);
+  // (WS-546) a runway's approach (fly.ends) is flight only - the pilot's and the editor's line - and left out too
+  const RW = rec && rec.layers && rec.layers.runways, isE = r => !!(r && r.fly && r.fly.ends !== undefined);
+  if (Array.isArray(RW) && RW.some(isE)) {
+    const runways = RW.map(r => { if (!isE(r)) return r; const fly = Object.assign({}, r.fly); delete fly.ends; const o = Object.assign({}, r, { fly }); if (!Object.keys(fly).length) delete o.fly; return o; });
+    rec = Object.assign({}, rec, { layers: Object.assign({}, rec.layers, { runways }) });
+  }
+  if (!Array.isArray(A) || !A.some(isZ)) return rec;
+  const areas = [];
+  for (const a of A) {
+    if (!isZ(a)) { areas.push(a); continue; }
+    const props = Object.assign({}, a.props); delete props.zone;
+    if (!Object.keys(props).length) continue;
+    const b = Object.assign({}, a, { props }); delete b.name; areas.push(b);
+  }
+  return Object.assign({}, rec, { layers: Object.assign({}, rec.layers, { areas }) });
+}
+function zoneIssues(recA) {
+  const out = [], H = zoneHangars(recA), seen = new Map();
+  for (const a of recA.layers.areas || []) {
+    const z = a && a.props && a.props.zone; if (z === undefined) continue;
+    const w = 'zone ' + a.id;
+    if (!z || typeof z !== 'object' || PARK_ZONE_TYPES.indexOf(z.type) < 0) { out.push(w + ': type is ' + PARK_ZONE_TYPES.join(' | ')); continue; }
+    for (const k of Object.keys(z)) if (['type', 'cat', 'hangar', 'spots'].indexOf(k) < 0) out.push(w + ': no field `' + k + '` (type, cat, hangar, spots)');
+    if (z.cat !== undefined && PARK_ZONE_CATS.indexOf(z.cat) < 0) out.push(w + ': its category is ' + PARK_ZONE_CATS.join(' | '));
+    // (a lone area checked by the editor's inspector has no runways or sites: its hangar is checked only against a record that has some)
+    if (z.type === 'hangar_spawn' && !(typeof z.hangar === 'string' && (H.has(z.hangar) || (!H.size && z.hangar)))) out.push(w + ': a hangar spawn names its hangar (`zone.hangar`: a runway plot or a hangar site)');
+    if (z.type !== 'hangar_spawn' && z.hangar !== undefined) out.push(w + ': only a hangar spawn names a hangar');
+    if (z.spots !== undefined && (!Array.isArray(z.spots) || z.spots.some(s => !s || !isFinite(+s.x) || !isFinite(+s.z)))) out.push(w + ': spots are [{ x, z, yaw }]');
+    if (a.name !== undefined && !(typeof a.name === 'string' && a.name.trim())) out.push(w + ': its name is a word or none');
+    if (typeof a.name === 'string' && a.name.trim()) { const k = z.type + '|' + a.name.trim().toLowerCase(); if (seen.has(k)) out.push(w + ': the name "' + a.name.trim() + '" is ' + seen.get(k) + '\'s already (one ' + z.type + ' a name)'); else seen.set(k, a.id); }
+  }
+  return out;
+}
 // a ROUNDED RECTANGLE (the shape of a parking lot, a dock's quay): its polygon, counter-clockwise like roundPoly's
 function rectPoly(Q) {
   const hw = Math.max(0.5, +Q.hw || 5), hd = Math.max(0.5, +Q.hd || 5), r = clamp(+Q.radius || 0, 0, Math.min(hw, hd) * 0.999);
@@ -4776,6 +4904,7 @@ function issues(rec0) {
     if (P.draw && !P.draw.set && !P.draw.look) out.push('area ' + a.id + ': draw has neither a set nor a look');
     if (P.roadside && (!P.roadside.node || !junctionIds(recA).has(P.roadside.node))) out.push('area ' + a.id + ': a roadside apron names a junction of a road (`roadside.node`)');
   }
+  out.push.apply(out, zoneIssues(recA));   // (WS-541: the places' zones)
   for (const k of ['terrain', 'surface', 'material', 'exclude', 'zones']) for (const e of rec.layers[k]) {
     if (e.kind === 'grade') { if (!e.pts || e.pts.length < 2) out.push(k + ' ' + e.id + ': a grade needs two points'); continue; }
     if (!e.poly || e.poly.length < 3) { out.push(k + ' ' + e.id + ': a polygon needs three points'); continue; }
@@ -4826,7 +4955,21 @@ function issues(rec0) {
     if (r.approach !== undefined && r.approach !== null && r.approach !== 0 && r.approach !== 1) out.push('runway ' + r.id + ': approach is 0, 1 or null');
     // (G3098) a drawn flight: dep / appr lists of points, side +-1
     if (r.fly != null) { const f = r.fly, pts = L => L == null || (Array.isArray(L) && L.every(q => Array.isArray(q) && q.length >= 2 && isFinite(+q[0]) && isFinite(+q[1])));
-      if (typeof f !== 'object' || !pts(f.dep) || !pts(f.appr) || !pts(f.circuit) || (f.side != null && f.side !== 1 && f.side !== -1)) out.push('runway ' + r.id + ': fly is { dep, appr, circuit? (lists of [x, z]), side? +1 / -1, terrainOk? }'); }
+      if (typeof f !== 'object' || !pts(f.dep) || !pts(f.appr) || !pts(f.circuit) || (f.side != null && f.side !== 1 && f.side !== -1)) out.push('runway ' + r.id + ': fly is { dep, appr, circuit? (lists of [x, z]), side? +1 / -1, terrainOk?, ends? }');
+      // (WS-546) the approach per end: { aim, base, faf, ga }, k the end flown over when landing
+      if (f && f.ends != null) {
+        if (!Array.isArray(f.ends) || f.ends.length > 2) out.push('runway ' + r.id + ': fly.ends is [end 0, end 1] (each null or { aim, base, faf, ga })');
+        else f.ends.forEach((e, k) => {
+          if (e == null) return; const w = 'runway ' + r.id + ': fly.ends[' + k + ']';
+          if (typeof e !== 'object' || Array.isArray(e)) { out.push(w + ' is { aim, base, faf, ga } or null'); return; }
+          for (const key of Object.keys(e)) if (FLY_END_KEYS.indexOf(key) < 0) out.push(w + ' has no field `' + key + '` (' + FLY_END_KEYS.join(', ') + '; the slope is kit.papiGs)');
+          const L = +r.len || RUNWAY_DEF.len;
+          if (e.aim != null && !(+e.aim >= 0 && +e.aim <= L / 2)) out.push(w + '.aim is metres past the threshold, 0 to ' + Math.round(L / 2));
+          if (e.base != null && !(Array.isArray(e.base) && e.base.length === 2 && isFinite(+e.base[0]) && isFinite(+e.base[1]))) out.push(w + '.base is a point [x, z]');
+          if (e.faf != null && !(+e.faf >= FLY_FAF[0] && +e.faf <= FLY_FAF[1])) out.push(w + '.faf is metres out from the threshold, ' + FLY_FAF[0] + ' to ' + FLY_FAF[1]);
+          if (e.ga != null && !(typeof e.ga === 'number' && isFinite(e.ga)) && !(Array.isArray(e.ga) && e.ga.length === 2 && isFinite(+e.ga[0]) && isFinite(+e.ga[1]))) out.push(w + '.ga is a point [x, z] or a heading in degrees');
+        });
+      } }
     if (r.circuit != null) {
       const c = r.circuit;
       if (typeof c !== 'object') out.push('runway ' + r.id + ': circuit is an object { hand, height, join } or null');
@@ -4842,7 +4985,7 @@ function issues(rec0) {
       const KW = { lights: ['auto', 'on', 'off'], edge: ['auto', 'lights', 'cones', 'tyres', 'poles', 'boards', 'none'], sock: ['auto', 1, 2, 'off'], approach: ['auto', 'on', 'off'], beacon: ['auto', 'on', 'off'], signs: ['auto', 'on', 'off'] };
       if (typeof r.kit !== 'object' || Array.isArray(r.kit)) out.push('runway ' + r.id + ': kit is an object of switches');
       else for (const k of Object.keys(r.kit)) {
-        if (k === 'papiGs') { const g = r.kit.papiGs; if (!Array.isArray(g) || g.length !== 2 || !g.every(v => v === null || (+v >= 2 && +v <= 8))) out.push('runway ' + r.id + ': kit.papiGs is [deg | null, deg | null], 2 to 8 deg'); }
+        if (k === 'papiGs') { const g = r.kit.papiGs; if (!Array.isArray(g) || g.length !== 2 || !g.every(v => v === null || (+v >= 2 && +v <= 12))) out.push('runway ' + r.id + ': kit.papiGs is [deg | null, deg | null], 2 to 12 deg'); }   // (WS-546: 12, the user's "fly the steep slope" - a STOL or altiport end; was 8)
         else if (!KW[k]) out.push('runway ' + r.id + ': kit.' + k + ' is not a switch of the runway kit');
         else if (!KW[k].includes(r.kit[k])) out.push('runway ' + r.id + ': kit.' + k + ' is one of ' + KW[k].join(', '));
       }
@@ -5173,6 +5316,8 @@ const API = { siteFencesOf, STRIP_WARN_LEN, TILT_MAX, tiltOf, rockScatter, treeC
   polyBBox, polyCentroid, polyArea, polyCCW, inPoly, sdPoly, distPtSeg, polySimple, ensureCCW, smf01, polysOverlap,
   polyRoad, roadDist, roadDistNear, roadCrossesPoly, segIdx, roadClearOf, BED_DEF, bedOf, graphMake, graphOfPattern, junctionIds, newJunctionId, roadInPoly, shoreDepth, sowPlots, planForest, pickFor, PICK_TAGS, RUNWAY_DEF, STRIP_MIN_WID, ALTIPORT, hangarSquare, wayFrom, waysVia, runwayProfile, profileIssues, profileCheck, runwayShoulder, runwayEnds, runwayBox, runwayAerodrome, siteFrame, placeSite, siteShelves, slotAt, polyDrop, bankFalloff, shelfCovers, cellTol, deltaAt, LINK_SOLVERS, solveLinks, roadFeel, roadLayW, roadGradeW, ROAD_SIDE_FLAT, lookFeelsAs,
   makeModifier, SpatialIndex, DEF, migrate, normalise, envelope, unwrap, newId, findById, dropPlaces, restorePlaces, TOWN_OFF, MICRO_ROWS, microSeed, microSet, microKnobs,
+  FLY_END_KEYS, FLY_FAF, flyEndsWorld, flyWorld, approachPath,
+  PARK_ZONE_TYPES, PARK_ZONE_CATS, zoneCatOf, PARK_ZONE_MARK, PARK_ZONE_R, zoneOfArea, zoneHangars, zonesOf, recordForCook, zoneIssues,
   AREA_PROPS, AREA_LAYERS, AREA_SLOT, AREA_SUFFIX, AREA_TERRAFORM, AREA_EXCLUDE, MARK_KINDS, MARK_DEF, rectPoly, rectOk, areaFoldable, foldAreas, areaEntries, expandAreas, areaOfEntry, areaMarks, areaLabel,
   STAGE_KITS, STAGE_FENCE, STAGE_RUNWAY_VARY, stageFrameKey, stageBand, stageValue, stageStands, stageVaryOf, stageKitObjects, stageKitPoly, stageView, stageRestore, stageIssues,
   frameOf, zoneWaterY: zoneWaterYOf, compose, composeSteps, issues, warnings, checks, bake, curvTol, collect, rasterCellIndex, rasterTileDecode, GRQ_A, GRQ_B };

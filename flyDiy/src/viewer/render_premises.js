@@ -3970,6 +3970,24 @@ function make(THREE, scene, world, rec0, opts) {
     stats.previewMs = performance.now() - t0;
   }
 
+  // ---- THE APPROACH LINES (WS-546): a runway's record approaches, dashed in the air over the ground - green, red where the
+  // line passes under `margin` m over the composed ground (the trees are not counted). paths: approachPath's (premises frame) or null
+  let apprObjs = [];
+  function approach(paths, margin) {
+    for (const o of apprObjs) { G.ghost.remove(o); o.geometry.dispose(); o.material.dispose(); } apprObjs = [];
+    const F = O.frame, M = margin == null ? 15 : margin, out = [];
+    for (const P of paths || []) {
+      if (!P || !P.pts || P.pts.length < 2) continue;
+      const a = F.toWorld(P.aim[0], P.aim[1]), h0 = hAt(a[0], a[1]), pos = [], col = [], prof = [];
+      for (const p of P.pts) { const w = F.toWorld(p[0], p[1]), g = hAt(w[0], w[1]), y = h0 + p[2], low = y - g < M; pos.push(w[0], y, w[1]); col.push(low ? 1 : 0.43, low ? 0.35 : 0.82, low ? 0.35 : 0.55); prof.push([p[2], g - h0]); }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3)); geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(col), 3));
+      const mat = new THREE.LineDashedMaterial({ userData: { progOwner: 'town / premises editor / approach line' }, vertexColors: true, dashSize: 12, gapSize: 8, transparent: true, opacity: 0.95, depthTest: false });
+      const ln = new THREE.Line(geo, mat); if (ln.computeLineDistances) ln.computeLineDistances(); ln.renderOrder = 11; G.ghost.add(ln); apprObjs.push(ln);
+      out.push({ k: P.k, prof, low: prof.filter(q => q[0] - q[1] < M).length });
+    }
+    return out;
+  }
+
   // ---- the ghost ---------------------------------------------------------------------
   let ghostObj = null;
   function ghost(feature, ok) {
@@ -5517,7 +5535,7 @@ function make(THREE, scene, world, rec0, opts) {
     smallFar: SMALLF, smallFarTick,   // SMALL-FAR
     townMeter, townFrame: new Float64Array(3), town: TM,   // G3415: the town meter (render_world reads it once a frame; [ms, items, KB] of the last frame; TM.parts / TM.lastParts by part)
     ring: () => ({ houses: HR.ring ? Object.assign({}, HR.ring.stats) : null, cells: HRC.ring ? Object.assign({}, HRC.ring.stats) : null, lots: LOTR.ring ? Object.assign({}, LOTR.ring.stats) : null, unsettled: HR.unsettled.size, on: RING_ON }),   // G3416: the near rings
-    rebuild, rebuildSteps, preview, previewEnd, editEnd, step, dispose, ghost, ghostModel, hit, handles, pickHandle, scaleHandles, heightAt, tick, trams: () => Array.from(TRAMS.keys()),
+    rebuild, rebuildSteps, preview, previewEnd, editEnd, step, dispose, ghost, ghostModel, approach, hit, handles, pickHandle, scaleHandles, heightAt, tick, trams: () => Array.from(TRAMS.keys()),
     objectEdit, hitAll, grabAt,
     trafficReach: m => { if (m !== undefined) TRAFFIC_REACH.m = Math.max(0, +m || 0); return TRAFFIC_REACH.m; },   // (G3087)
     patchFar: on => { if (on === false) { for (const [, c] of FAR.cells) { c.shown = false; c.mesh.visible = false; for (const l of c.lods) l.visible = true; } FAR.on = false; } else if (on === true) FAR.on = true; return { on: FAR.on, cells: FAR.cells.size, src: FAR.src.size }; },   // (G3088: the census's A/B; true again - the next tick merges)

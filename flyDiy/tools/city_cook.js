@@ -152,7 +152,10 @@ function composedOf(T) {
   const fixtureText = fs.readFileSync(PC.fixturePath(T.island), 'utf8');
   const { W, O, rec } = PC.composeVariant(T.island, Vv, fixtureText);
   const H = PC.headless();
-  const C = { W, O, rec, PG: H.PG, GENS: H.GENS, fixture: sha16(fixtureText), record: sha16(JSON.stringify(O.rec)), TOWN_OFF: H.PG.TOWN_OFF };
+  // (WS-541) the places' zones never stale the cook: the record and the fixture as the cooks hash them (PREMISES_GEN.recordForCook);
+  // a fixture with no zone keeps its text's hash, so a pack cooked before zones still stands
+  const fx = JSON.parse(fixtureText), fxC = H.PG.recordForCook(fx);
+  const C = { W, O, rec, PG: H.PG, GENS: H.GENS, fixture: fxC === fx ? sha16(fixtureText) : sha16(JSON.stringify(fxC)), record: sha16(JSON.stringify(H.PG.recordForCook(O.rec))), TOWN_OFF: H.PG.TOWN_OFF };
   COMPOSED.set(k, C);
   return C;
 }
