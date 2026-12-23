@@ -27,3 +27,4 @@ rerun OPENORDER shard 0/4 end 2026-12-23T10:41:06Z
 derived shard 12/18 end 2026-12-23T10:43:52Z
 derived shard 13/18 end 2026-12-23T10:44:16Z
 rerun 2 OPENORDER shard 0/4 start 2026-12-23T10:47:25Z: the first re-run was OOM-killed (exit 137) at 10:41Z beside DERIVED 12+13; now beside light jobs only (DMGGEAR parts ~250 MB, heat-impact-8 one lane)
+rerun 2 OPENORDER shard 0/4 end 2026-12-23T11:18:01Z
