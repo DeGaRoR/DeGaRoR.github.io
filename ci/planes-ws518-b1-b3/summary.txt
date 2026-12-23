@@ -1,4 +1,4 @@
-IN PROGRESS — JOB planes-ws518-b1 batch 3, ref 212015fd840ef0dfc7a92f7be92c7afc028c462a. 62 PASS, 14 FAIL, 4 PENDING (rows = gates and shards; part B = the 3 DERIVED shards re-run alone).
+IN PROGRESS — JOB planes-ws518-b1 batch 3, ref 212015fd840ef0dfc7a92f7be92c7afc028c462a. 62 PASS, 15 FAIL, 3 PENDING (rows = gates and shards; part B = the 3 DERIVED shards re-run alone).
 Verdict = each gate's / shard's own GATE line. THROW, kill or missing GATE line = NO VERDICT; timeout = CUT.
 
 gate/shard                | verdict | its own GATE line
@@ -78,7 +78,7 @@ TAXICLEAR/2 of 4          | FAIL | GATE TAXICLEAR: FAIL (1)
 TAXICLEAR/3 of 4          | PASS | GATE TAXICLEAR: PASS
 TECH                      | PASS | GATE TECH: PASS
 TIPROW                    | PASS | GATE TIPROW: PASS
-WINGFLEX                  | PENDING | (no section in run.log)
+WINGFLEX                  | FAIL | GATE WINGFLEX: FAIL (1)
 WINGSTRUCT                | PASS | GATE WINGSTRUCT: PASS
 DERIVED/6 of 18 (part B)  | PENDING | (not run yet)
 DERIVED/8 of 18 (part B)  | PENDING | (not run yet)
@@ -336,6 +336,8 @@ FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.
   FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
 -- TAXICLEAR/2 of 4 --
   FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+-- WINGFLEX --
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
 
 ==== totals ====
-PASS: 62, FAIL: 14, PENDING: 4  (80 rows)
+PASS: 62, FAIL: 15, PENDING: 3  (80 rows)
