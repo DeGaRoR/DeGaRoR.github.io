@@ -1,0 +1,3 @@
+genFicheLoad: verdict "HELD", limit 3.8 ult 5.7, limitPct 8.710724959285983 ultPct 12.961752528252827, worst member 112 WF-WR at 0.6351 of cap at limit
+  the 4 ties at limit: 535 0, 536 0, 581 0, 582 0; cert unconverged: null
+RESULT {"verdict":"HELD","limitPct":8.710724959285983,"ultPct":12.961752528252827,"worst":112,"worstU":0.6351,"ties":[0,0,0,0]}

@@ -1,0 +1,8 @@
+builds/archaeopteryx_2026-11-10.json power: cert attached (49.5 s); Vs 11.45, VD 41.1 m/s; lowest tail mode 7.27 Hz stab rock antisym (tail 58.3 %, stab KE share 0.745); watch 536 HTL-S6BL & 582 HTR-S6BR (topFit [[547,"HB-S6TR","stab",0.0848],[501,"HB-S6TL","stab",0.0848],[493,"HF-S6TL","stab",0.0538],[539,"HF-S6TR","stab",0.0538]])
+  stab: 9 strips, wash 0.600, b 0.2759 m (mid-span t 0.500); stab nodes 20, m_stab 3.100 kg, span 2.653 m
+TRIAL frozen: trim V 14.71 (asked 14.89) nz 0.996 pitch -2.6 deg, ctl {"de":0.2466,"da":0,"dr":0,"thr":0}
+  controls frozen: antisym max per 0.5 s 53 157 416 599 628 625 N | sym 367 306 250 255 230 280 N; yields 0, breaks 0; nz 0.87..1.35, pitch min -2.6 deg
+  antisym: ring 9.13 Hz (spectrum peak 9.12 Hz, 383.94 N); sigma 0.790 1/s GROWS (zeta -0.0138, 26.27 -> 10.07 N over 52 peaks)
+  sym:     ring 9.10 Hz; sigma -0.617 1/s DECAYS
+  V (last 2 s) 13.93 m/s, out.wash 17.15 m/s x st.wash 0.600 -> V_washed 24.22 m/s; b 0.2759 m; k = f b / V_washed = 0.1040; rho 1.1554, mu = 4.23
+RESULT {"file":"builds/archaeopteryx_2026-11-10.json","case":"power","dvf":null,"capBreaks":null,"holdE":false,"dive":false,"f":9.13077561086707,"sigma":0.7901462684710616,"bins":"53 157 416 599 628 625","Vw":24.218804430335016,"b":0.2759435263843107,"k":0.10403397194663523,"mu":4.227404188439737,"mStab":3.100019328788808,"span":2.6532461500167845,"rho":1.155374539407734,"keStab":0.745,"tailHz":7.27,"brk":0,"yields":0,"trimV":14.7135455428059,"trimPitch":-0.04574645415319515}

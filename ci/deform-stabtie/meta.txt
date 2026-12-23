@@ -1,0 +1,1 @@
+job deform-stabtie; worktrees /workspace/wt/stR, /workspace/wt/stC (built uncommitted), B /workspace/wt/tm; nproc 4, node v22.24.0; scripts st_ident.js, st_arch.js, st_load.js + tm_modes/tm_lib/rf_ring/arch_lib copies
