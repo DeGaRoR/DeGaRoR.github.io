@@ -4820,17 +4820,32 @@
  {
   "id": "STRIPGROUND",
   "line": 74,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STRIPGROUND: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "GENPAIRS",
   "line": 74,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE GENPAIRS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "BUILT",
   "line": 74,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE BUILT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "INSTANT",

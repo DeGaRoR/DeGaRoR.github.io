@@ -1,4 +1,4 @@
-COUNTS 401 PASS / 36 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 5 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 404 PASS / 36 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 2 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -1072,9 +1072,12 @@ OBSTFRAME        line73  PASS
     GATE OBSTFRAME: PASS
 SCENES           line73  PASS
     GATE SCENES: PASS
-STRIPGROUND      line74  PENDING
-GENPAIRS         line74  PENDING
-BUILT            line74  PENDING
+STRIPGROUND      line74  PASS
+    GATE STRIPGROUND: PASS
+GENPAIRS         line74  PASS
+    GATE GENPAIRS: PASS
+BUILT            line74  PASS
+    GATE BUILT: PASS
 INSTANT          line75  PENDING
 PARKED           line76  PENDING
 CLOUDSOFT        line0  SKIPPED-BROWSER (withheld by the runner: page_rig.js start (headless Chrome, SwiftShader))
