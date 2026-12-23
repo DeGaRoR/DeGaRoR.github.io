@@ -4,3 +4,4 @@ start 2026-12-23T21:13:47Z; nproc 4; node v22.24.0
 ran on WORKER-8 itself (helpers cannot start: session limit)
 cmd (repo root): bash /tmp/claude-0/s/182683458988/scratchpad/chin.sh
 4 sides, each in its own throwaway worktree with its own build (node tools/build.js), one after another; the job's command on each from flyDiy/: node --max-old-space-size=3500 tools/final_probe.js --cells chinook:w2:expert,chinook:w2:student --out ../ci/ws546-chin/<side> --json ../ci/ws546-chin/<side>/probe.json > ../ci/ws546-chin/<side>.txt 2>&1 (+ an exit line). Script: chin.sh (sides.txt logs each side's HEAD and times).
+end 2026-12-23T21:35:49Z

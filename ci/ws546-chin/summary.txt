@@ -1,9 +1,60 @@
-ws546-chin (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
+DONE ws546-chin (WORKER-8): final_probe --cells chinook:w2:expert,chinook:w2:student on four sides, each built in its own worktree (build exit 0 on all four), probe exit 0 on all four.
 
-build: none (built files as committed)
-mrg_build.log: (no GATE line)  (running)
-pil_build.log: (no GATE line)  (running)
-wld_build.log: (no GATE line)  (running)
+RESULT: the four sides are the SAME flight to the bit - probe.json md5 5b75ce041c04 on mrg, pil, wld and mst; chinook_w2_expert.csv 1770124a5c92 and chinook_w2_student.csv 5f87f2122a81 on all four; the result rows differ only in the wall seconds of 'done N s'.
+Both personas COMPLETE on every side (0 GA) - final_probe does NOT reproduce WS109's 'rejected-takeoff ... out of runway: 41 m left' (ws546-w2, WS109 shard 0/4) on any side, master included. Whatever brings the rejected take-off is in WS109's own run (its setup or its shard), not in what final_probe flies.
 
+side x cell -> outcome
+  mrg  faf6846cb  expert: done 141
+completed 0 | student: done 143
+completed 0
+  pil  61bb51ac3  expert: done 147
+completed 0 | student: done 157
+completed 0
+  wld  c12a78450  expert: done 172
+completed 0 | student: done 168
+completed 0
+  mst  8dec759d6  expert: done 155
+completed 0 | student: done 136
+completed 0
 
-totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+== mrg (faf6846cba51ecd38ac165aee6db5671fb47dd96) - mrg.txt, word for word (whole file):
+  chinook:w2:expert done 141 s: completed, 0 GA
+  chinook:w2:student done 143 s: completed, 0 GA
+  cell                      outcome   GA  | each approach: rollout m / s / agl, turn bank / thr (before) / s, above at rollout / gate / max, sink flown / cmd, how | touch past aim, sink
+  chinook:w2:expert         completed  0  | 1459m/68.6s/111m 24deg/0.24(0.21)/10.2s -2/1/2 -2/-2.2 FLARE | 49 m, 0.75 m/s | roll 212 m, end 212, back 0 m, thr<=0
+  chinook:w2:student        completed  0  | 1406m/68.2s/109m 19deg/0.21(0.2)/14.1s 0/1/2 -2.6/-2.1 FLARE | 123 m, 0.71 m/s | roll 164 m, end 164, back 0 m, thr<=0
+  exit 0
+
+== pil (61bb51ac3b7e00f7b9a70e8e4abfd92add0f45d8) - pil.txt, word for word (whole file):
+  chinook:w2:expert done 147 s: completed, 0 GA
+  chinook:w2:student done 157 s: completed, 0 GA
+  cell                      outcome   GA  | each approach: rollout m / s / agl, turn bank / thr (before) / s, above at rollout / gate / max, sink flown / cmd, how | touch past aim, sink
+  chinook:w2:expert         completed  0  | 1459m/68.6s/111m 24deg/0.24(0.21)/10.2s -2/1/2 -2/-2.2 FLARE | 49 m, 0.75 m/s | roll 212 m, end 212, back 0 m, thr<=0
+  chinook:w2:student        completed  0  | 1406m/68.2s/109m 19deg/0.21(0.2)/14.1s 0/1/2 -2.6/-2.1 FLARE | 123 m, 0.71 m/s | roll 164 m, end 164, back 0 m, thr<=0
+  exit 0
+
+== wld (c12a78450bcf6250965734810e7903046720a760) - wld.txt, word for word (whole file):
+  chinook:w2:expert done 172 s: completed, 0 GA
+  chinook:w2:student done 168 s: completed, 0 GA
+  cell                      outcome   GA  | each approach: rollout m / s / agl, turn bank / thr (before) / s, above at rollout / gate / max, sink flown / cmd, how | touch past aim, sink
+  chinook:w2:expert         completed  0  | 1459m/68.6s/111m 24deg/0.24(0.21)/10.2s -2/1/2 -2/-2.2 FLARE | 49 m, 0.75 m/s | roll 212 m, end 212, back 0 m, thr<=0
+  chinook:w2:student        completed  0  | 1406m/68.2s/109m 19deg/0.21(0.2)/14.1s 0/1/2 -2.6/-2.1 FLARE | 123 m, 0.71 m/s | roll 164 m, end 164, back 0 m, thr<=0
+  exit 0
+
+== mst (8dec759d69ab53a0ca2d5745bd10ef3e4429c302) - mst.txt, word for word (whole file):
+  chinook:w2:expert done 155 s: completed, 0 GA
+  chinook:w2:student done 136 s: completed, 0 GA
+  cell                      outcome   GA  | each approach: rollout m / s / agl, turn bank / thr (before) / s, above at rollout / gate / max, sink flown / cmd, how | touch past aim, sink
+  chinook:w2:expert         completed  0  | 1459m/68.6s/111m 24deg/0.24(0.21)/10.2s -2/1/2 -2/-2.2 FLARE | 49 m, 0.75 m/s | roll 212 m, end 212, back 0 m, thr<=0
+  chinook:w2:student        completed  0  | 1406m/68.2s/109m 19deg/0.21(0.2)/14.1s 0/1/2 -2.6/-2.1 FLARE | 123 m, 0.71 m/s | roll 164 m, end 164, back 0 m, thr<=0
+  exit 0
+
+sides.txt:
+  == side mrg faf6846cba51ecd38ac165aee6db5671fb47dd96 start 2026-12-23T21:13:47Z
+     HEAD faf6846cba51ecd38ac165aee6db5671fb47dd96 end 2026-12-23T21:18:46Z build exit 0 exit 0
+  == side pil 61bb51ac3b7e00f7b9a70e8e4abfd92add0f45d8 start 2026-12-23T21:18:49Z
+     HEAD 61bb51ac3b7e00f7b9a70e8e4abfd92add0f45d8 end 2026-12-23T21:24:10Z build exit 0 exit 0
+  == side wld c12a78450bcf6250965734810e7903046720a760 start 2026-12-23T21:24:13Z
+     HEAD c12a78450bcf6250965734810e7903046720a760 end 2026-12-23T21:30:11Z build exit 0 exit 0
+  == side mst 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 start 2026-12-23T21:30:14Z
+     HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 end 2026-12-23T21:35:21Z build exit 0 exit 0
