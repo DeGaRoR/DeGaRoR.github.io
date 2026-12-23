@@ -74,6 +74,25 @@ else if (a[0] === '--bisect') (() => {
   for (const k of S.slice()) { if (S.length < 2) break; const R = S.filter(x => x !== k); if (test(R)) S = R; }
   console.log('  MINIMAL: deleting ' + S.join(' ') + ' gives the alone reading');
 })();
+else if (a[0] === '--twice') {
+  // --twice <id> [prev]: (prev baked first, when given) then <id> baked THREE times in this process; prints the three hashes
+  if (a[2]) fp(a[2]);
+  const h = [fp(a[1]), fp(a[1]), fp(a[1])].map(l => l.split('\t')[1]);
+  console.log(a[1] + '\t' + h.join('\t'));
+}
+else if (a[0] === '--settle') {
+  // every card: alone (fresh) baked 3x, and after the card before it in the list baked 3x; does the 2nd/3rd bake agree?
+  const L = ids(), self = __filename;
+  const run = args => cp.execFileSync(process.execPath, ['--max-old-space-size=4096', self].concat(args), { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 << 20 }).trim().split('\n').pop().split('\t').slice(1);
+  let conv = 0, settledSame = 0, firstSame = 0;
+  for (let i = 0; i < L.length; i++) {
+    const A = run(['--twice', L[i]]), B = i ? run(['--twice', L[i], L[i - 1]]) : A;
+    const aStable = A[1] === A[2], bStable = B[1] === B[2], same2 = A[2] === B[2], same1 = A[0] === B[0];
+    if (aStable && bStable) conv++; if (same2) settledSame++; if (same1) firstSame++;
+    console.log(L[i].padEnd(22) + ' alone ' + A.join(' ') + ' | after ' + (L[i - 1] || '-') + ' ' + B.join(' ') + (same1 ? '' : '  FIRST-DIFF') + (same2 ? '' : '  SETTLED-DIFF') + (aStable && bStable ? '' : '  UNSTABLE'));
+  }
+  console.log('SETTLE ' + L.length + ' cards: first bake same ' + firstSame + ', third bake same ' + settledSame + ', stable by the 2nd bake ' + conv);
+}
 else if (a[0] === '--dump') { const BJ = require(path.join(T, '_bake_joined.js')); console.log(JSON.stringify(BJ.bakeJoined(specOf(a[1])).spec)); }
 else if (a[0] === '--seq') {
   // PROBE_CLEAR (diagnostic only): before each card, 'datum' deletes the page's CAGE_DATUM and FLYDIY_CG_MODEL (the
