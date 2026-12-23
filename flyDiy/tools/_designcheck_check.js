@@ -211,14 +211,39 @@ if (SIM) {
   const world = C.makeWorld();
   const D2 = 180 / Math.PI;
   const bank = sim => { const [, y, z] = sim.axes(); return Math.atan2(z[1], y[1]) * D2; };
+  // REDS (23 Dec): THE TRIM IS FLOWN AT THE MODEL'S OWN SPEED, AND WAITED FOR. The design model's spiral root is
+  // computed at ap.VCruise in level flight (64b_gen_design.js genDesignCheck, q at sea level), so the hands-off flight
+  // it is compared with must start from that state. Until 4 Nov the autopilot's DOWNWIND was a cruise-speed leg and
+  // "DOWNWIND + 25 s, average the last 4 s" was that state. PILOT-1's circuit of the rules (192baadaf, G3914, train
+  // L31c) made DOWNWIND the pattern leg - ~305 m, pattern speed - so the test averaged a slower aeroplane that was
+  // still climbing (the Cub at 25-27 m/s, vs +0.4 m/s, against its 31 m/s VCruise) and called that its trim: the
+  // gate went red on a set-up the physics never changed (bisect reds-dsim-bis-2; probe reds-dsim-state-1).
+  // Now the pilot is handed the TEST CARD (V = VCruise, the test pilot's own way: 43_pilot.js flies DOWNWIND at
+  // cruise speed and the circuit height when a card is set) and the trim is the first 4 s of steady level flight at
+  // that speed: |vs| < 0.1 m/s and the equivalent airspeed within 0.3 m/s of VCruise, every sample of 4 s, inside
+  // 60 s of DOWNWIND. Never reached = its own named FAIL row, never a silent pass. The check and its tolerance (same
+  // sign, within 2x) are unchanged; a mutant (the prediction's sign flipped) must be refused by the same check.
+  const TRIM_N = 240, TRIM_VS = 0.1, TRIM_DV = 0.3, TRIM_T = 60;
   const fly = (def) => {
-    const runs = [];
+    const runs = [], VC = def.params.ap.VCruise, trims = [];
     for (const sgn of [1, -1]) {
       const sim = C.makeSim(def, world); sim.reset(0);
       const ap = C.makePilot(sim, def); let t = 0; const dt = 1 / 60;
+      ap.setCard({ V: VC });
       while (ap.phase !== 'DOWNWIND' && t < 240) { ap.update(dt); sim.step(dt); t += dt; }
-      const hist = [];
-      for (let i = 0; i < 60 * 25; i++) { ap.update(dt); sim.step(dt); hist.push(Object.assign({}, sim.ctl)); if (hist.length > 240) hist.shift(); }
+      const hist = []; let steady = 0, tw = 0, w = null;
+      const veas = () => { const o = sim.out || {}; return (o.V > 0 ? o.V : 0) * (o.easK || 1); };
+      const vsOf = () => { let M = 0, vy = 0; for (let i = 0; i < sim.n; i++) { M += sim.m[i]; vy += sim.m[i] * sim.v[i*3+1]; } return vy / M; };
+      while (ap.phase === 'DOWNWIND' && tw < TRIM_T && steady < TRIM_N) {
+        ap.update(dt); sim.step(dt); tw += dt;
+        hist.push(Object.assign({}, sim.ctl)); if (hist.length > TRIM_N) hist.shift();
+        const vs = vsOf(), dv = veas() - VC;
+        steady = Math.abs(vs) < TRIM_VS && Math.abs(dv) < TRIM_DV ? steady + 1 : 0;
+        w = { vs, dv };
+      }
+      const trimmed = steady >= TRIM_N;
+      trims.push({ trimmed, tw, phase: ap.phase, last: w });
+      if (!trimmed) return { trims };
       const m = {}; for (const q of ['de', 'da', 'dr', 'thr']) m[q] = hist.reduce((a, h) => a + h[q], 0) / hist.length;
       Object.assign(sim.ctl, m);
       const b0 = bank(sim);
@@ -230,14 +255,21 @@ if (SIM) {
       runs.push(ser);
     }
     const anti = runs[0].map((v, i) => (v - runs[1][i]) / 2);
-    return Math.log(Math.abs(anti[20]) / Math.abs(anti[4])) / 16;       // 4 s .. 20 s
+    return { trims, ls: Math.log(Math.abs(anti[20]) / Math.abs(anti[4])) / 16 };       // 4 s .. 20 s
   };
+  const agree = (lp, ls) => Math.sign(lp) === Math.sign(ls) && (lp < 0 || (ls > 0.5 * lp && ls < 2 * lp));
   for (const [k, f] of [['cub', CUB], ['mosquito_3', 'tools/fixtures/test_copies/mosquito_3.json']]) {
     const { def, dc } = check(joined(f));
-    const lp = dc.modes.spiral.lambda, ls = fly(def);
-    const agree = Math.sign(lp) === Math.sign(ls) && (lp < 0 || (ls > 0.5 * lp && ls < 2 * lp));
-    ok(agree, `${k}: predicted spiral root ${lp.toFixed(4)} /s, flown ${ls.toFixed(4)} /s ` +
+    const lp = dc.modes.spiral.lambda, VC = def.params.ap.VCruise, r = fly(def);
+    const tr = r.trims.map((q, j) => (j ? 'left' : 'right') + ' ' + (q.trimmed ? 'steady after ' + q.tw.toFixed(1) + ' s'
+      : 'NOT steady in ' + q.tw.toFixed(1) + ' s (phase ' + q.phase + (q.last ? ', vs ' + q.last.vs.toFixed(2) + ' m/s, EAS - VCruise ' + q.last.dv.toFixed(2) + ' m/s' : '') + ')')).join(', ');
+    const allTrim = r.trims.length === 2 && r.trims.every(q => q.trimmed);
+    ok(allTrim, `${k}: trimmed level at VCruise ${VC} m/s before the hands-off flight (${tr})`);
+    if (!allTrim) continue;
+    const ls = r.ls;
+    ok(agree(lp, ls), `${k}: predicted spiral root ${lp.toFixed(4)} /s, flown ${ls.toFixed(4)} /s ` +
               `(bank doubling ${lp > 0 ? (Math.log(2) / lp).toFixed(1) + ' s' : 'stable'} vs ${ls > 0 ? (Math.log(2) / ls).toFixed(1) + ' s' : 'stable'})`);
+    ok(!agree(-lp, ls), `${k}: mutant - the prediction's sign flipped (${(-lp).toFixed(4)} /s) is refused against the same flight`);
   }
 }
 
