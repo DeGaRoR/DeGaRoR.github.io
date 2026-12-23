@@ -10195,13 +10195,27 @@
     // outside the render is not a miss, it is not a question
     if (Math.abs(pickNDC.x) > 1 || Math.abs(pickNDC.y) > 1) return null;
     pickRay.setFromCamera(pickNDC, camera);
+    // WS-556 (the user, 23 Dec: "wherever you click/select, you select the retractable wheels. Their mouse hit target is
+    // far too large, and even seem to ignore elements in front"): three.js tests a LINE against the ray with
+    // params.Line.threshold, 1 m by default - every wire in the stand (the gear wells' outline, a wire view's edges)
+    // answered a click up to a metre off it, nearest-first by the ray's point nearest the line, so before the skin in
+    // front. A line answers within a few pixels of where it is drawn, as a surface answers where it is drawn
+    { const fov = camera.isPerspectiveCamera ? camera.fov * Math.PI / 180 : 0;
+      const d = fov ? camera.position.distanceTo(edSitP.getWorldPosition(pickLocal)) : 0;
+      const px = fov ? 2 * d * Math.tan(fov / 2) / r.height : (camera.top - camera.bottom) / (camera.zoom || 1) / r.height;
+      pickRay.params.Line.threshold = pickRay.params.Points.threshold = Math.max(1e-4, 4 * px); }
     let hits;
     try { hits = pickRay.intersectObject(edSitP, true); }
     catch (e) { return null; }
     for (const h of hits) {
       const o = h.object;
       // the highlight overlay is not a thing you can click ON
-      if (!o.visible || (o.userData && o.userData.edHi)) continue;
+      if (!o.visible || (o.userData && (o.userData.edHi || o.userData.noPick))) continue;
+      // WS-556: three.js casts into a hidden group's children all the same (it tests no parent's visibility): what is
+      // not drawn is not clicked
+      let hidden = false;
+      for (let q = o.parent; q && q !== edSitP; q = q.parent) if (!q.visible) { hidden = true; break; }
+      if (hidden) continue;
       // THE CAGE MESH: one draw group per section, so the face that was hit
       // names the section directly. r128 stamps `materialIndex` on the face
       // for multi-material geometry; the group scan is the fallback for a
@@ -15805,10 +15819,33 @@
     indStale = true;
     for (const l of gLabels) { if (l.material) { l.material.opacity = 0.4; l.material.needsUpdate = true; } }
   }
+  // TANK-TAIL (PERF-LEAD 23 Dec, the user: "The slow fuel tank recalculation is also a priority"): AN ANSWER THAT MOVES
+  // NOTHING BUILDS NOTHING. Every balance answer made the posts again - their geometry and the aids' disposed and made
+  // anew - and on the phone the still shed reads a geometry come and gone as a change: five more seconds of frames
+  // (IDLE_HOLD_MS) for a picture that had not moved (the HP's DC-3: 53-75 ms a frame, a long task each). The posts are
+  // made from the answer's numbers, this def and sim, the sim's lattice, the aids switched on and the engine's
+  // propeller offset: when all of it is what the standing posts were made from, they stand (placed again, as the build
+  // ends). IND_STAT: builds and stands, for UISMOKE and the probe page.
+  let indFrom = null;
+  const IND_STAT = { builds: 0, kept: 0 };
+  if (typeof window !== 'undefined') window.FLYDIY_IND_STAT = IND_STAT;
+  const BAL_NUMS = ['cgX', 'npX', 'staticMargin', 'cBar', 'xLEmac', 'gearX', 'mass', 'cgMX', 'cgMY'];
+  function indInputs() {
+    let prop = null;
+    try { prop = typeof genAidPropOff === 'function' ? JSON.stringify(genAidPropOff(window.CAGE_ENG)) : null; } catch (e) { prop = 'x'; }
+    let p = null;
+    try { p = sim && sim.p ? Array.prototype.join.call(sim.p, ',') : null; } catch (e) { p = null; }
+    return { def, sim, p, prop, aids: JSON.stringify(aidPref || null), bal: LAST_BAL ? JSON.stringify(BAL_NUMS.map(k => LAST_BAL[k])) : null };
+  }
+  const indSame = (a, b) => !!(a && b && a.def === b.def && a.sim === b.sim && a.p != null && a.p === b.p && a.prop === b.prop &&
+    a.aids === b.aids && a.bal != null && a.bal === b.bal);
   function refreshIndicators(b) {
     if (!b || !isFinite(b.cgX) || !isFinite(b.npX) || !isFinite(b.gearX)) return;
     LAST_BAL = b;
-    if (inGarage && curKey === 'gen') buildIndicators();
+    if (inGarage && curKey === 'gen') {
+      if (!indStale && gInd && indSame(indFrom, indInputs())) { IND_STAT.kept++; placeIndicators(); return; }
+      buildIndicators();
+    }
   }
   window.BALANCE_LISTENERS = window.BALANCE_LISTENERS || [];
   window.BALANCE_LISTENERS.push(refreshIndicators);
@@ -16288,6 +16325,9 @@
     // DESIGN-AIDS: the other aids, off the same balance the posts stand on (b: the balance job's, else the sheet's)
     try { buildAids(b && P.GAL != null && P.GAR != null ? b : shakeOf(), lin); } catch (e) { if (typeof console !== 'undefined') console.warn('aids', e); }
     placeIndicators();
+    // TANK-TAIL: what these posts were made from (an answer's numbers only: a post off the sheet is made again each time)
+    IND_STAT.builds++;
+    indFrom = b && P.GAL != null && P.GAR != null ? indInputs() : null;
   }
 
   // The design lattice is drawn LEVEL — the deck angle is something the
@@ -16943,6 +16983,7 @@
     // the cage build comes back up if the editor has ever booted (G65), and
     // the roll-out button re-reads the certificate
     showCage = !!window.CAGE_UI && curKey === 'gen';
+    sitOnFloor();       // WS-260b: the editor's aeroplane on the floor just placed (before applyStand's republish)
     // G2750 (the user: "Overlay persists in the garage. I don't think it should."): the frame/overlay is a FLIGHT view;
     // the shed starts covered (the roll-out shot and the bench's live test show the model with showCage off)
     skinMode = 0;
@@ -17909,10 +17950,23 @@
   // own lights are not drawn in the scene it stands in. Without the live rule (?lightlayout=0) the group is the compile tasks' one,
   // as before: visible, added for the task and taken out after it
   const LIGHT_LAYOUT = !/[?&]lightlayout=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
-  function craftLightsDrawnIn(S) {
-    if (!model || !model.grp) return false;
-    for (let o = model.grp; o; o = o.parent) { if (o.visible === false) return false; if (o === S) return true; }
+  function drawnIn(o, S) {
+    for (; o; o = o.parent) { if (o.visible === false) return false; if (o === S) return true; }
     return false;
+  }
+  function craftLightsDrawnIn(S) { return !!(model && model.grp) && drawnIn(model.grp, S); }
+  // ...AND THE EDITOR CAGE'S LAMPS TAKE STAND-IN PLACES (ROUNDTRIP, 22 Dec: roll-out 3 with no change linked craftShadowFold's
+  // depth program, 3 -> 4 point lights). The cage's cabin flood (G3358: on by default in the garage) is a point light of its
+  // own (_cage_light.js), shown in the shed beside the stand-ins: the garage counted 4 point lights, the roll-out shot (the
+  // cage down, the aeroplane's own 2) 3 - and three's shadow pass runs BEFORE a frame's setupLights, so the shot's first
+  // shadow pass keys its depth programs on the garage's last count. Each lamp shown takes one stand-in of its kind out:
+  // the shed counts the aeroplane's lights whether the cage's lamps or the aeroplane's own are drawn (and a dimmer's
+  // notch no longer changes the count)
+  function cageLampsIn(S) {
+    const f = typeof window !== 'undefined' && window.CAGE_PAGE && window.CAGE_PAGE.lampLights, L = f ? f() : null;
+    let p = 0, s = 0;
+    if (L) for (const l of L) if (drawnIn(l, S)) { if (l.isPointLight) p++; else if (l.isSpotLight) s++; }
+    return [p, s];
   }
   function lightStandIns(want, S) {
     const k = LIGHT_LAYOUT && S ? S : 'task';
@@ -17923,9 +17977,20 @@
       for (let i = 0; i < (np || 0); i++) g.add(new THREE.PointLight(0xffffff, 0, 2, 1.6));  // pre-ok: intensity 0: a compile stand-in
       for (let i = 0; i < (ns || 0); i++) { const L = new THREE.SpotLight(0xffffff, 0, 120, 0.42, 0.5, 1.2); g.add(L); g.add(L.target); }  // pre-ok: intensity 0: a compile stand-in
       g.userData.sig = want; g.name = 'craftLightStandIns';
-      if (k !== 'task') Object.defineProperty(g, 'visible', { configurable: true,
-        get() { const P = this.parent, sg = LSI.sig; return !(P && sg && sg !== '0,0' && craftLightsDrawnIn(P)); },
-        set(v) {} });
+      if (k !== 'task') {
+        Object.defineProperty(g, 'visible', { configurable: true,
+          get() { const P = this.parent, sg = LSI.sig; return !(P && sg && sg !== '0,0' && craftLightsDrawnIn(P)); },
+          set(v) {} });
+        // (the cage's lamps shown in this group's scene take the first stand-ins of their kind)
+        let ip = 0, is = 0;
+        for (const c of g.children) {
+          const pt = !!c.isPointLight, i = c.isPointLight ? ip++ : c.isSpotLight ? is++ : -1;
+          if (i < 0) continue;
+          Object.defineProperty(c, 'visible', { configurable: true,
+            get() { const P = g.parent; return !P || i >= cageLampsIn(P)[pt ? 0 : 1]; },
+            set(v) {} });
+        }
+      }
       LSI.by.set(k, g);
     }
     return g;
@@ -19114,6 +19179,20 @@
     const bb = new THREE.Box3().setFromObject(edSitP);
     if (isFinite(bb.min.x) && isFinite(bb.max.x))
       bb.getCenter(edTarget);
+  }
+  // WS-260b: THE EDITOR'S AEROPLANE FOLLOWS THE FLOOR. A spec commit (the nose tank's capacity written back, a weight) puts
+  // the flown model back on the stand and the floor under ITS wheels (enterGarage: groundY), and only an editor build
+  // placed the cage: it stood where the commit before had the floor until the next build (the Cub: 0.06-0.19 mm, GATE
+  // INSTANT's halfW, roofY, noseDroop, dashBack). A lift only: the pitch is the gear layer's, which no commit moves; the
+  // orbit's centre goes with it, and the craft frame is measured again from the mount (CAGE_UI.sitMoved)
+  function sitOnFloor() {
+    const G = window.CAGE_GEAR;
+    if (!showCage || !G) return;
+    const y = groundY - (+G.gy || 0), dy = y - edSit.position.y;
+    if (!dy || !Number.isFinite(dy)) return;
+    edSit.position.y = y; edTarget.y += dy;
+    edSit.updateMatrixWorld(true);
+    if (window.CAGE_UI && window.CAGE_UI.sitMoved) window.CAGE_UI.sitMoved();
   }
   // Every editor rebuild re-places the build AND invalidates its certificate:
   // the numbers on the plaque were measured off an aeroplane that no longer
@@ -24941,11 +25020,16 @@
   // B9 (G1021): the table's three - the snapshot (G680: its builds a task each), C4a's bake, the spec applied - so the
   // boot commits the aeroplane exactly as a roll-out does, and records the build it committed (the first roll-out skips them)
   const bootTrip = tripOpen('boot');
-  const bootTripStep = id => { const s = TRIP_BY[id]; bootStep(s.id, s.label, s.w, () => tripRun(s, bootTrip)); };
+  // (bid: the boot screen's own id when the trip step's clashes with a boot step's - 'restore' is also the certificate's)
+  const bootTripStep = (id, bid) => { const s = TRIP_BY[id]; bootStep(bid || s.id, s.label, s.w, () => tripRun(s, bootTrip)); };
   // B9 (G1020): THE WORLD, IN THE ONE LOADING - its build, the town and its parked aeroplanes, the forest ring, the world
   // at rest round the stand - BEFORE the build is committed: the parked aeroplanes' captures put the player's build back
   // through the editor, and the build's export moves after them; committed first, the first roll-out found it changed
   if (!GARAGE_ONLY && !GF_BOOT) for (const id of ['world', 'town', 'parking', 'trees', 'ring', 'settle']) bootTripStep(id);   // G2100
+  // ROUNDTRIP (22 Dec): the roll-out's 'restore' step (RESTORE, 13 Nov: the side hangars at their stages) joined TRIP_STEPS
+  // but never this list, so its key was first recorded by roll-out 1, which ran it ("ran restore"); recorded here, the first
+  // roll-out finds it unchanged (garage-first's GF_IDS always had it; the phone's trip turns it off by its own `when`)
+  if (!GARAGE_ONLY && !GF_BOOT) bootTripStep('restore', 'hangars');
   // THE PARKED AEROPLANES (G411): the world's aircraft objects were stood as
   // empty holders at the world step (the editor did not exist yet); each is
   // captured now through the editor - a round trip, the user's build put back

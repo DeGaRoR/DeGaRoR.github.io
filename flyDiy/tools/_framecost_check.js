@@ -563,7 +563,15 @@ const ALLOW = [
   // perObjectFrustumCulled (G585) - each uploads its visible-instance list at every draw, per camera (main + cascades):
   // taxi ~588 K -> ~779 K bytes a frame (Cub, 23:55 fold measure); upTo = measured + 5 %. The fix is ticket debris-batch-uploads
   { key: 'taxi/bytes.texSubImage2D', build: 'cub', upTo: 818000, why: 'the 131 debris (the user 26 Oct): G585 BatchedMesh visible-list uploads per draw (ticket debris-batch-uploads)', g: 'G2991' },
-  { key: 'taxi/bytes.texSubImage2D', build: 'cessna', upTo: 825000, why: 'the 131 debris (the user 26 Oct): G585 BatchedMesh visible-list uploads per draw (ticket debris-batch-uploads)', g: 'G2991' }
+  { key: 'taxi/bytes.texSubImage2D', build: 'cessna', upTo: 825000, why: 'the 131 debris (the user 26 Oct): G585 BatchedMesh visible-list uploads per draw (ticket debris-batch-uploads)', g: 'G2991' },
+  // GATE ROUNDTRIP (22 Dec, A0): THE SIDE HANGARS AT THEIR STAGES IN THE BOOT - MOVED, NOT ADDED. The roll-out's 'restore' trip step
+  // (RESTORE, 13 Nov: restoreSettleNow, WF.setPlayerSheds, shedTexWarm) joined TRIP_STEPS but never the old boot's list (garage-first's
+  // GF_IDS - the real page's default - always ran it before the first roll-out), so roll-out 1 after the boot ran it: ROUNDTRIP's
+  // 'runs NO step' red. The boot now runs it (step 'hangars', a new row: 244 GL calls). Measured on W4 a0-rt-fix-2, c4c17a7b0 vs
+  // master 8dec759d6, both sides of this gate: every other boot/garage row equal (firstFrame 4180 / 4840 draws, landing 13189 / 15169
+  // draws on BOTH - those reds are master's own) and the garage landing's GL calls LOWER (68405 -> 63431 Cub, 77141 -> 71200
+  // Cessna); roll-out 1's restore (116 GL calls) and landing (90 draws, 1162 GL calls) fall to 0
+  { key: 'boot/garage:hangars/gl.calls', build: '*', upTo: 260, why: 'the side hangars at their stages, run by the boot - moved from roll-out 1\'s restore step (its landing gl.calls fall by more); PERF-LEAD yes 22 Dec', g: 'ROUNDTRIP' }
 ];
 
 // ---- the census: one build, the page in node ---------------------------------------------------------------

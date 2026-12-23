@@ -323061,3 +323061,96 @@ GATE REALBAND was red on three planes whose figures moved by landed, meant chang
   further inside Story) and extended (the Lab row, the greying, the warning card both ways, the 0 / 1 rungs, Settings'
   developer line); STORYPACK 18 re-pinned (the Mission editor's two ways in); PWA W8 (the Lab's install). TUTORLOCK 6 holds
   unchanged (the row moved into Story with its words).
+
+## REDS-43: RED CHECKS, THE BATCH AFTER HOTFIX 204 (20 Dec 2026, A0 REDS; GATES INSTANT SIMWORKER-EDGES MICRO BOOTLIFT ROUNDTRIP TOUR ALTIPORT)
+
+In the game:
+- The editor's aeroplane follows the floor a commit moves (WS-260b, Garage's claude/ci/instant-sit-4): GATE INSTANT green.
+- The old hangar's step ('restore', 4981a7434, 13 Nov) runs inside the one loading (app.js bootTripStep 'world'), not in the first roll-out. GATE ROUNDTRIP's row for it is green. STILL RED there: roll-out 3 links 1 program (the shadow program of compileCraftShed, A0's) and the Cessna 172 uploads 22 MB in the first 40 frames after roll-out 1 (limit 16; the Cub is inside). Not traced.
+
+The checks:
+- SIMWORKER-EDGES: World's EDGES-HAND. The script steers clear of the parked cars (its 5 s with nothing held ran through them); stricter, rows HAND and AIR added.
+- MICRO: today's map lists are read from the save and its manifest.
+- BOOTLIFT 'hard': the timeout is 1.5 virtual s and the row counts the watchdog's looks past it. At 1 ms its last resort (five times it) was past at the first look, so any chain over 2 s was lifted. A watchdog made blind turns it red.
+- TOUR, ALTIPORT: the game's day is read from DAY_CLOCK, not 8 kt / 250 deg (1 kt / 131 deg since the user's 4 Dec default). The flights are unchanged; both gates stay red on the pilot's own rows.
+- tools/_mist_default_check.js (on no list): potato and retro have clouds since 4 Dec and take the cloud pass, laptop alone keeps the veil.
+
+
+## QUAD-L1: THE FOUR-ENGINE PLANE NO LONGER S-TURNS ON THE DOWNWIND (20 Dec 2026, REDS, reviewed by * Pilot)
+
+GATE ENGCONFIG 5 was red: the four-engine plane swung +-40 deg at the bank limit for the whole downwind, engine out or not.
+
+- CAUSE: the path-following law (43_pilot.js pathFollow, L1) looked 4 s ahead for every plane, a period of 17.8 s. Four engines out on the wing make a slow roll: 6.15 s to reverse the bank, too close to that period.
+- FIX: l1T, the look-ahead in seconds of ground speed: max(4.0, 3.5 bank reversals a period). A plane that reverses its bank in 5.06 s or less keeps 4.0 exactly: every file in builds/ and tools/fixtures/. Two flown planes change: the four-engine one, and the sesqui as the game joins it (5.37 s, 4.23).
+- THE SESQUI, w2 > w2, expert, calm and 8 kt / 250, with and without: 4 of 4 completed, the same within noise (bank reversals on final 6 -> 5 and 2 -> 0; the touchdown sink within 0.01 m/s). Flown WITHOUT its taxi.
+- NOT FIXED HERE: the joined sesqui under autopilot is STUCK AT HOME'S STAND, on master too (its log: "pivot: a turn of 36 deg the wheels (11.3 m) cannot steer"; full throttle, V 0 for 560 s). Open, * Pilot's.
+- ENGCONFIG stays red on its 4 saved-plane rows (the cards differ from the saved files): one --write after Planes' fuel fix.
+
+
+- DERIVED list:106 (22 Dec, * Planes · fleet fixes, for * Planes; WS-374, the fix of 8 Dec that never landed, hotfix 122 reverted 9 Dec): GATE DERIVED shard 17 was red on master 8dec759d6 on the Spitfire (WIP) alone - s1X -> 0 left three meshes (the wing's well edWellWing, the doors' dark backs) on AEROSKIN_SURF 0 in one mode and 1 in the other. _cage_ui.js matOf made a material from matSurf and keyed it without the surface branch, so the first asker won by build order. Re-landed as fresh commits (cherry-picks of e488ae7bd + f9ecda582 from claude/planes-wellmat): the branch joins the key (:F0/:F1), the wells' own meshes and the doors' backs ask for branch 0 by name; test_skinmat's mesh-role row reads the new call. No card touched.
+
+## TANK-TAIL 1: the garage's readouts back on their worker (23 Dec 2026, PERF-LEAD / FORK-TANK; the user: "The slow fuel tank recalculation is also a priority")
+
+- THE CAUSE: _cage_energy.js serialises readoutCompute into its readouts worker. Since CORE-MATH-GREEN (1b31a88b3, 8 Nov) that function calls MathL, the file's own Math binding, which the worker never had.
+  - Every readouts job threw "MathL is not defined" (a console warn only).
+  - The page then declared the worker dead (readWorkerDead).
+  - From the first readout on, the page computed every readout itself (buildGen + the full shakedown + the fill's) on the main thread, and every balance job too (buildGen + the slim shakedown, inside the tank's commit).
+- It bites only where the readouts are requested: the panel open and its readout block on screen (readoutsVisible). On the HP's phone run of 23 Dec they were not, and the worker lived.
+- THE FIX: the worker's source declares `const MathL = Math;`. The same function and the same Math object, so the same numbers, off the page as designed.
+- GATE TANKTAIL (new, core):
+  - 1a-1f: the worker's own blob source runs in a vm with the real balance.js and flight_core.js. A readouts job answers with no error, its shakedown / fill litres / fill shakedown are the core's own byte for byte, and handed to the page's onmessage it leaves the worker alive. Red on the old source.
+  - 2a-2b: the worker's balance answer equals the page's own run of it.
+  - 3: no function serialised into any worker (12 found in src/ and tools/_cage_*.js) reads a global renamed in its file. Red on readoutCompute without the fix; the other workers are clean.
+
+## TANK-TAIL 2: one balance job per aeroplane, the posts kept when an answer moves nothing (23 Dec 2026, PERF-LEAD / FORK-TANK)
+
+- After a tank commit the phone's still shed draws for IDLE_HOLD_MS (5 s) after the last change it sees: the scene's children, the renderer's geometries and textures.
+  - Every balance answer rebuilt the CG / NP posts and the aids (a geometry disposed and made again), so each answer woke it for 5 s more.
+  - On the HP's DC-3 an answer takes 3.5-7.9 s in the worker.
+  - A commit that wrote nothing new still asked again while the same spec's job was out.
+- _cage_energy.js balanceDone: a waiting request whose spec IS the one just answered is dropped. The answer is a pure function of the spec. Floatplanes are excluded: their CG handshake reads every answer (G396). CAGE_ENERGY.balance() now says posted / deduped / busy / pending.
+- app.js refreshIndicators: the standing posts are kept (placed again) when the answer's numbers, the def, the sim and its lattice, the aids switched on and the propeller offset are all what they were made from. window.FLYDIY_IND_STAT counts builds and keeps.
+- GATE TANKTAIL 4a-4f: one post and one answer for the same spec asked twice; a newer spec is still asked and lands last. 5a: floats keep their second answer.
+- UISMOKE-PHONE: a new answer builds the posts, the same answer keeps them (CG_READ unchanged), a moved one (cgX +5 cm) builds them again.
+
+## TANK-TAIL 4: a layer made again with the same triangles keeps its soup (23 Dec 2026, PERF-LEAD / FORK-TANK)
+
+- The HP's Cub (hp-test-3b, Lab, the garage's first 13 s): the worst task, 480-565 ms at +1.3 s, is the sliced nose shaping's end. It runs relayout -> placeAll -> noseAuto -> noseAutoGen -> surfAll + obstIndex, all synchronous, before the generator's first yield and its NOSE_AUTO check; obstIndex is most of it.
+  - The soup's key names the layer's mesh OBJECTS (o.id). A layer built again over the same numbers (the engine or the cowl after the first paint) missed it, and the obstacle grid, keyed by the soup object, was dealt again.
+- _cage_energy.js surfAll: on a key miss the soup confirms what it was made of, byte for byte (never a hash):
+  - each mesh's position and index arrays compared as raw bits, plus their layout (count, itemSize, normalized, interleaved stride, offset);
+  - its matrixWorld and the layer frame, element by element with Object.is;
+  - the sheet object, its scale, and the layer each mesh tags.
+  - If all of it matches, the soup stands under the new key a fresh build would carry, so the grid stands too. Anything else is built as before.
+  - window.TANK_SOUP_KEEP_OFF (or RELEASE_FAST_OFF) builds every time. CAGE_ENERGY.index().soup counts built / kept.
+- The NOSE_AUTO key is unchanged (it reads S.sig, set exactly as a fresh build sets it).
+- GATE TANKTAIL 6a-6l (three.js's own objects in a vm): new objects over the same bytes keep the soup and its grid, and the kept soup IS a fresh walk's, byte for byte. A vertex (1 um), a matrix (1 nm), the frame (1 nm), the scale, or the attribute's layout changed means walked again; the switch walks always.
+  - Red both ways: the confirm forced false fails the keep rows (4 FAIL), forced true fails the walk rows (6 FAIL).
+
+## A BARE ENGINE STANDS AT THE COWL TOOL'S OWN OFFSET (OPEN-ORDER, 15 Dec, carried to 22 Dec 2026, * Planes · fleet fixes, claude/ready/planes-openorder-2)
+
+- The fault: the thrust line's offset on the engine face is the cowl tool's (axisXY), and the cowl layer hands the tool this aeroplane's rows only when it draws a cowl. A bare engine (cowlOn 0) read the LAST aeroplane's rows: opened after B-ITES, the Four bare engines sat 72 mm low, a blade through the wing.
+- The fix (tools/_cage_eng.js): a bare engine takes the tool's own offset, read once before any aeroplane is drawn (AXIS_BARE) - what a page's or a node loader's first build always gave it. A cowled engine is unchanged.
+- History: 447a64625 on claude/planes-openorder-1 (over master 6167a7873, 21 Dec); its gate job on WORKER-4 never ran. Re-picked alone onto master 8dec759d6 (the old branch's merges and built commit left behind); gates OPENORDER, BOATLAB, FLOATKIT, ENGCONFIG, JOINPARITY, DESIGNCHECK, GEN, BUILT, COMMITHYGIENE against today's master.
+
+## WINGFLEX-AFLOOR: THE 2 G HOLD KEEPS THE REAR SPAR ITS SHARE WHERE THE CG STANDS AHEAD OF THE FRONT SPAR (23 Dec 2026, * Planes; A0's yes)
+- THE RED: after engrows-1 (90a50484c, lighter IO-360 centre engines) GATE WINGFLEX read the push-pull twin-booms' 2 g
+  linearity 4.39 (arch pushPull, NEW) and 4.13 (arch skymaster, worse than its KNOWN 2.83); 3b carried it KNOWN.
+- NOT THE CLAMP AS A MOMENT, NOT PLASTICITY, NOT THE CERTIFICATE: a tail-balance fix (claude/planes-wingflex-tail-1,
+  withdrawn) barely moved the twins and broke the LS4. planes-wfyield-1 named the members: 4-6 per twin take a small set
+  (<= 0.6 %) by 2 g at EVERY point, before engrows-1 too (the alloy lift struts at the wing; after it, the chordwise
+  WF-WR members of the bay at |z| 2.93); the c172 none. The gate builds with no def.cert, so certStamp never runs there
+  (30_solver.js `if (PHY && def.cert)`): the members yield at TREE-CRASH physics.
+- THE CAUSE: the hold's front / rear split puts the lift's centre over the CG; with the CG ahead of the front spar it
+  CLAMPED at 1 - all the lift on the front spar, the rear spar's (n - 1) weight carried forward through the chordwise
+  members: a torsion the hold invents (* Deform agreed: the ribs' couple). planes-wfafloor-1: with the rear spar given
+  0.20 or 0.30, the twins read 1.84-1.88 and nothing yields.
+- THE FIX (tools/_wingflex_check.js): where the split clamps (aF at 1) the rear spar keeps the lever share of a
+  quarter-chord lift on GEN_RULES' spar stations, (0.25 - 0.15) / (0.65 - 0.15) = 0.20 (plain statics; the quarter-chord
+  lift: Princeton maelabs/hpt mater_86, PolyU's wing-box module). 7 cards clamp (Cessna floats, arch motorglider,
+  etrainer, ls4, skymaster, pushPull, beaver); their card line says so. Every other card is untouched bit for bit. A split
+  row; the selftest plants the T-RUEX nose-ballasted 5 cm ahead of its front spar - red on the split without the floor.
+- MEASURED (planes-wfafloor-a1, d285436cd vs master 8dec759d6): the 7 in band or KNOWN as before (motorglider 2.81 ->
+  2.80 %, ls4 6.04 -> 6.00 %), skymaster 2.83 -> 1.83 (its baseline line dropped: CLEARED), pushPull 2.30 -> 1.85;
+  every other card line byte-identical; both selftests ok. arch chinook 1.12 % stays red on both sides (WS-332, Deform).
+  No band moved; nothing in the game changes.

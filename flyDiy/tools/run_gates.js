@@ -1610,6 +1610,11 @@ const GATES = [
   // actually fits. Every way it can be wrong is silent and reads as a slightly
   // roomier aeroplane, so every one of them has a check
   { id: 'ENERGY', file: '_energy_check.js', tier: 'core' },
+  // TANK-TAIL (PERF-LEAD 23 Dec, the user: "The slow fuel tank recalculation is also a priority"): the garage's readouts
+  // worker runs its own source with the real core and answers the core's own numbers (it had died on its first job since
+  // 8 Nov - MathL - and the page computed every readout and balance job itself); the balance answer is the page's own;
+  // no function serialised into a worker reads a renamed global
+  { id: 'TANKTAIL', file: '_tanktail_check.js', tier: 'core', wall: 60 },
   // G1106 (CUB-COCKPIT): no tank support through the skin - every archetype
   // built as the game flies it, the energy layer drawn headless at three tank
   // sizes; the mount is gone and each vessel's hardware is raycast from its

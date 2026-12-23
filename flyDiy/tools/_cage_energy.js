@@ -1602,6 +1602,54 @@ function sheetSoup(M, FS) {
 // meshes that had not moved. The key is the sheet object, the layer meshes themselves (each rebuild of a layer makes
 // new ones) with their placement, and the layer frame (inv) by value.
 const matSig = m => { let h = 0; const e = m.elements; for (let i = 0; i < 16; i++) h = (h * 31 + MathL.round(e[i] * 1e5)) | 0; return h; };
+// TANK-TAIL 4 (PERF-LEAD 23 Dec; the HP's Cub, the garage's first seconds: one 480-565 ms task, the nose shaping's end ->
+// relayout -> placeAll -> noseAutoGen -> surfAll + obstIndex, obstIndex most of it): A LAYER MADE AGAIN WITH THE SAME
+// TRIANGLES KEEPS ITS SOUP. The key above names the mesh OBJECTS (o.id), and a layer built again (the engine or the cowl
+// after the first paint, or by any rebuild that did not change them) is new objects over the same numbers: the soup was
+// walked again and the obstacle grid (keyed by the soup object) dealt again, for the same triangles. On a key miss the
+// soup now confirms what it was built off, BYTE FOR BYTE (never a hash: each mesh's position and index arrays compared
+// as raw bits, its matrixWorld and the layer frame element by element with Object.is, the sheet object and its scale,
+// the layer each mesh tags), and when all of it is what the soup was made of it stands - the very buffer a walk would
+// write, so the grid on it stands too - under the new key (sig, inv) a fresh build would carry. Anything else: built
+// as before. window.TANK_SOUP_KEEP_OFF (and RELEASE_FAST_OFF) builds every time, for the A/B; SOUP_STAT counts.
+const SOUP_STAT = { built: 0, kept: 0 };
+const soupFS = ctx => (window.CAGE2 && window.CAGE2.CAGE_UNIT || 1) * ((ctx.P && ctx.P.planeScale) || 1);
+const soupTop = o => { let top = o; while (top.parent && !HIT_LAYERS.includes(top.name || '')) top = top.parent; return top.name || ''; };
+function soupBits(a) {   // a typed array's bytes, as wide words where they line up (a view, nothing copied)
+  return (a.byteOffset % 4 === 0 && a.byteLength % 4 === 0) ? new Uint32Array(a.buffer, a.byteOffset, a.byteLength / 4)
+    : new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
+}
+function soupArrSame(a, b) {
+  if (!a || !b || !ArrayBuffer.isView(a) || !ArrayBuffer.isView(b) || a.constructor !== b.constructor || a.length !== b.length) return false;
+  const x = soupBits(a), y = soupBits(b);
+  if (x.length !== y.length) return false;
+  for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return false;
+  return true;
+}
+const soupElSame = (a, b) => { if (!a || !b || a.length !== b.length) return false; for (let i = 0; i < a.length; i++) if (!Object.is(a[i], b[i])) return false; return true; };
+function soupAttrOf(a) {
+  if (!a) return null;
+  const arr = a.array;
+  return { arr: arr && ArrayBuffer.isView(arr) ? arr.slice() : null, count: a.count, itemSize: a.itemSize, normalized: !!a.normalized,
+           inter: !!a.isInterleavedBufferAttribute, stride: a.isInterleavedBufferAttribute ? a.data.stride : null, offset: a.offset || 0 };
+}
+const soupAttrSame = (r, a) => (!r && !a) || (!!r && !!a && !!r.arr && r.count === a.count && r.itemSize === a.itemSize &&
+  r.normalized === !!a.normalized && r.inter === !!a.isInterleavedBufferAttribute &&
+  r.stride === (a.isInterleavedBufferAttribute ? a.data.stride : null) && r.offset === (a.offset || 0) && soupArrSame(r.arr, a.array));
+function soupSrcOf(M, FS, inv, objs) {
+  return { M, FS, inv: inv ? Array.from(inv.elements) : null, meshes: objs.map(o => ({
+    pos: soupAttrOf(o.geometry.getAttribute('position')), idx: soupAttrOf(o.geometry.index),
+    mw: Array.from(o.matrixWorld.elements), top: soupTop(o) })) };
+}
+function soupSrcSame(src, M, FS, inv, objs) {
+  if (!src || src.M !== M || !Object.is(src.FS, FS) || !inv || !soupElSame(src.inv, inv.elements) || src.meshes.length !== objs.length) return false;
+  for (let i = 0; i < objs.length; i++) {
+    const r = src.meshes[i], o = objs[i];
+    if (r.top !== soupTop(o) || !soupElSame(r.mw, o.matrixWorld.elements)) return false;
+    if (!soupAttrSame(r.pos, o.geometry.getAttribute('position')) || !soupAttrSame(r.idx, o.geometry.index)) return false;
+  }
+  return true;
+}
 function surfAll(ctx, scene, inv) {
   const M = ctx && ctx.mesh;
   // the engine's and the cowl's meshes, counted first
@@ -1620,8 +1668,13 @@ function surfAll(ctx, scene, inv) {
     }
   }
   if (SURF_ALL && SURF_ALL.mesh === M && SURF_ALL.sig === sig) return SURF_ALL;
+  const keepOn = !window.TANK_SOUP_KEEP_OFF && !window.RELEASE_FAST_OFF && !!inv && !!window.THREE;
+  if (keepOn && SURF_ALL && SURF_ALL.src && soupSrcSame(SURF_ALL.src, M, soupFS(ctx), inv, objs)) {
+    SURF_ALL.sig = sig; SURF_ALL.inv = inv; SOUP_STAT.kept++;   // (the key a fresh build would carry: the same soup)
+    return SURF_ALL;
+  }
   const TS0 = msNow();
-  const sh = (M && M.F && M.V) ? sheetSoup(M, (window.CAGE2 && window.CAGE2.CAGE_UNIT || 1) * ((ctx.P && ctx.P.planeScale) || 1)) : null;
+  const sh = (M && M.F && M.V) ? sheetSoup(M, soupFS(ctx)) : null;
   const nS = sh ? sh.n : 0;
   const buf = new Float64Array((nS + nL) * 15), tag = new Uint16Array(nS + nL);
   if (sh) { buf.set(sh.buf.subarray(0, nS * 15)); if (sh.tag) tag.set(sh.tag.subarray(0, nS)); }
@@ -1653,7 +1706,8 @@ function surfAll(ctx, scene, inv) {
       }
     }
   }
-  SURF_ALL = { mesh: M, inv, sig, buf, n, tag, ms: msNow() - TS0, nSheet: nS };
+  SURF_ALL = { mesh: M, inv, sig, buf, n, tag, ms: msNow() - TS0, nSheet: nS, src: keepOn ? soupSrcOf(M, soupFS(ctx), inv, objs) : null };
+  SOUP_STAT.built++;
   return SURF_ALL;
 }
 // the surfaces a drawn tank must not cross, as triangles in this layer's
@@ -2410,6 +2464,8 @@ let NOSE_KEY_LAST = null, NOSE_JOB = null;
 // (tools/join_parity_page.js) waits for it: its "settled" test (the spec unchanged for 4 s) caught the spec while the
 // tank still read "fitting to the nose" (nothing written back) and froze the saved file's 45 L box as the game's tank
 window.TANK_NOSE_PENDING = () => !!NOSE_JOB;
+// WS-260b: ...and the write-back a layout asked for and has not made yet (commitLater's 120 ms, a release's commitSoon)
+window.TANK_COMMIT_PENDING = () => !!(laterT || soonT || soonI);
 const noseSliced = () => !window.TANK_AUTO_SYNC && typeof navigator !== 'undefined' && !!navigator.userAgent && navigator.userAgent !== 'node';
 const noseSchedule = fn => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(fn) : setTimeout(fn, 16));
 function noseAuto(ctx, inv, bay, v, zFw, cache) {
@@ -3864,16 +3920,36 @@ function balanceApply(r) {
   }
   for (const fn of (window.BALANCE_LISTENERS || [])) { try { fn(r); } catch (e) {} }
 }
+// TANK-TAIL (PERF-LEAD 23 Dec; the user: "The slow fuel tank recalculation is also a priority"): THE SAME AEROPLANE IS
+// NOT ASKED TWICE. A commit that writes nothing new (commitLater after a placement that wrote back what the spec
+// already holds, the garage's own commit after an edit the balance does not read) still asked for the balance while
+// the same spec's job was out. It waited as `balPending`, queued in the worker behind the readouts, and came back
+// seconds later with the same numbers: the posts were made again (buildIndicators) and on the phone the still shed
+// drew five more seconds of frames for it (the HP's DC-3: an answer is 3.5-7.9 s in the worker). The answer is a
+// pure function of the spec (balanceCompute), so the pending request whose spec IS the one just answered is dropped:
+// the same numbers, one job. Not on a floatplane, whose CG
+// handshake reads each answer against the step the last float build stood on (G396: kept exactly as it was).
+// BAL_STAT: what the dedupe did, for GATE TANKTAIL and the probe page.
+let balOutKey = null;
+const BAL_STAT = { posted: 0, deduped: 0 };
+function balanceSpecKey(s) { try { return JSON.stringify(s); } catch (e) { return null; } }
 function balanceDone() {
   balBusy = false;
-  if (balPending) { balPending = false; balanceRequest(); }
+  const answered = balOutKey; balOutKey = null;
+  if (balPending) {
+    balPending = false;
+    const UI = window.CAGE_UI, P = UI && UI.P, floats = !!(P && +P.gearFloats > 0);
+    if (!floats && answered != null && window.GARAGE_SPEC && window.GARAGE_SPEC.get &&
+        balanceSpecKey(window.GARAGE_SPEC.get()) === answered) { BAL_STAT.deduped++; return; }
+    balanceRequest();
+  }
 }
 function balanceRequest() {
   if (!inGame() || !window.GARAGE_SPEC || !window.GARAGE_SPEC.get) return;
   if (balBusy) { balPending = true; return; }
   const job = { kind: 'balance', spec: window.GARAGE_SPEC.get(), seq: ++balSeq };
   const w = readoutWorker();
-  if (w) { try { balBusy = true; w.postMessage(job); return; } catch (e) { balBusy = false; } }
+  if (w) { try { balBusy = true; balOutKey = balanceSpecKey(job.spec); BAL_STAT.posted++; w.postMessage(job); return; } catch (e) { balBusy = false; balOutKey = null; } }
   if (typeof buildGen !== 'function' || typeof genShakedown !== 'function') return;
   try { balanceApply(balanceCompute(job, { buildGen, genShakedown })); } catch (e) {}
 }
@@ -3902,6 +3978,11 @@ function readoutWorker() {
       'const BAL = self.module.exports; self.module = { exports: {} };\n' +
       'importScripts(' + JSON.stringify(base + 'tools/flight_core.js') + ');\n' +
       'const CORE = { buildGen, genShakedown, genSpecAtFuel };\n' +
+      // TANK-TAIL (23 Dec): readoutCompute says MathL - this file's own Math binding (MASTER-GREEN, 8 Nov) - and the
+      // worker had none: every readouts job threw "MathL is not defined", the worker was declared dead, and from the
+      // first readout on the page ran every readout (the full shakedown, the fill one) AND every balance job itself,
+      // on the main thread, after each tank edit. The same binding here: the same Math object, the same numbers
+      'const MathL = Math;\n' +
       'const compute = ' + readoutCompute.toString() + ';\n' +
       'const computeBal = ' + balanceCompute.toString() + ';\n' +
       'self.onmessage = e => { const job = e.data; try { const r = job.kind === \'balance\' ? computeBal(job, CORE) : compute(job, CORE, BAL); r.seq = job.seq; postMessage(r); }' +
@@ -4719,11 +4800,14 @@ window.CAGE_ENERGY = {
   // TANK-FIT: the drag's one-frame layout (dragLayout(true) runs it now), the fore/aft hand's level, the knobs
   dragLayout: (now, i) => dragLayout(now, i == null ? DRAG.i : i), lvKeepingHeight,
   clearance: { CLEAR_GAP, CREW_GAP, SAMPLE_STEP, NEAR_R },
-  index: () => ({ soup: SURF_ALL && { n: SURF_ALL.n, sheet: SURF_ALL.nSheet, ms: SURF_ALL.ms }, grid: OBST && { n: OBST.n, cell: OBST.cell, N: OBST.N, blocks: OBST.blocks && OBST.blocks.length, built: OBST.built, entries: OBST.entries, ms: OBST.ms }, crew: CREW_PTS && { n: CREW_PTS.n } }),
+  // TANK-TAIL 4: the soup's own doors, for GATE TANKTAIL 6 (the walk, the grid on it, and the kept soup put aside / back)
+  soup: { surfAll, obstIndex, take: () => { const S = SURF_ALL; SURF_ALL = null; return S; }, put: S => { SURF_ALL = S; } },
+  index: () => ({ soup: SURF_ALL && { n: SURF_ALL.n, sheet: SURF_ALL.nSheet, ms: SURF_ALL.ms, built: SOUP_STAT.built, kept: SOUP_STAT.kept }, grid: OBST && { n: OBST.n, cell: OBST.cell, N: OBST.N, blocks: OBST.blocks && OBST.blocks.length, built: OBST.built, entries: OBST.entries, ms: OBST.ms }, crew: CREW_PTS && { n: CREW_PTS.n } }),
   chart: () => LAST_CHART, view: VIEW,
   // the slim balance job's state, for the probe page and the gates
   balance: () => ({ last: LAST_BAL, seq: balSeq, seen: balSeen, err: balErr, hooked: commitHooked,
-                    worker: !!readWorker, workerDead: readWorkerDead }),
+                    worker: !!readWorker, workerDead: readWorkerDead, busy: balBusy, pending: balPending,
+                    posted: BAL_STAT.posted, deduped: BAL_STAT.deduped }),
   balanceRequest,
   // the part tree's two doors: the column asks for the panel, a viewport
   // click asks for one vessel of the list

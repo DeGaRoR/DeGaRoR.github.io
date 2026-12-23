@@ -280,6 +280,12 @@ function gameDay(C) {
   ctx.DAY_CLOCK.bind(w);
   return JSON.parse(JSON.stringify(w.day.spec()));
 }
+// was this host flown on the game's own day? Read from DAY_CLOCK (gameDay), never a number here: the default day is the user's
+// and it moves (8 kt / 250 deg until 4f176f1f8, 4 Dec; 1 kt / 131 deg since). A calm or a doctored day (g.day) is not it
+function onGameDay(C, game) {
+  const w = game && game.day && game.day.wind, d = gameDay(C).wind;
+  return !!(w && d && ['kts', 'dirDeg', 'gust'].every(k => w[k] === d[k]));
+}
 function gameHost(C, W, def, from, to, g) {
   const SH = require(SH_PATH);
   const spec = def.spec;
@@ -362,4 +368,4 @@ function mdTable(R) {
   }
   return rows.join('\n');
 }
-module.exports = { mdTable, BUILDS, ORDERS, defOf, fmtLeg, tourWorld, flyLeg, flyTour, stripFrame, GROUND, gameDay, gameHost };
+module.exports = { mdTable, BUILDS, ORDERS, defOf, fmtLeg, tourWorld, flyLeg, flyTour, stripFrame, GROUND, gameDay, onGameDay, gameHost };
