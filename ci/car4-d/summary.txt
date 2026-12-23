@@ -1,4 +1,4 @@
-FAIL car4-d  PASS 9 / FAIL 1 / NO VERDICT 9 (ENV 0)
+FAIL car4-d  PASS 17 / FAIL 2 / NO VERDICT 0 (ENV 0)
 car4-d (WORKER-2, from * Garage, asked by A0 Integration): B = garage-car-4 newest, M = origin/master; from flyDiy: node tools/build.js, then run_gates --no-build --verbose --jobs=2 (B.log, M.log); B only: gsel_shot.js (gsel/)
 verdicts from each gate's own GATE lines only; a gate with no GATE line ran once more alone --jobs=1 (<side>_rerun_<GATE>.log); an unknown id or a GPU refusal = ENV
 DRIVETRAFFIC: unknown on master, skipped
@@ -15,15 +15,15 @@ B UISMOKE       PASS       GATE UISMOKE: PASS
 B BUGPILL       PASS       GATE BUGPILL: PASS
 B PREMISES      PASS       GATE PREMISES: PASS
 M DRIVETRAFFIC  unknown on master, skipped
-M DRIVE-TRIP    NO VERDICT (no GATE line in M.log: not run)
-M VEHICLE       NO VERDICT (no GATE line in M.log: not run)
-M TOW           NO VERDICT (no GATE line in M.log: not run)
-M TRAILER       NO VERDICT (no GATE line in M.log: not run)
-M STARTCHOOSER  NO VERDICT (no GATE line in M.log: not run)
-M INPUT         NO VERDICT (no GATE line in M.log: not run)
-M UISMOKE       NO VERDICT (no GATE line in M.log: not run)
-M BUGPILL       NO VERDICT (no GATE line in M.log: not run)
-M PREMISES      NO VERDICT (no GATE line in M.log: not run)
+M DRIVE-TRIP    PASS       GATE DRIVE-TRIP: PASS
+M VEHICLE       PASS       GATE VEHICLE: PASS
+M TOW           FAIL       GATE TOW: FAIL / GATE TOW: PASS / GATE TOW: PASS
+M TRAILER       PASS       GATE TRAILER: PASS
+M STARTCHOOSER  PASS       GATE STARTCHOOSER: PASS
+M INPUT         PASS       GATE INPUT: PASS
+M UISMOKE       PASS       GATE UISMOKE: PASS
+M BUGPILL       PASS       GATE BUGPILL: PASS
+M PREMISES      PASS       GATE PREMISES: PASS
 
 ===== side B: 24aed1a3ff140d46ba34d0e39e928f4114493ab9 (claude/garage-car-4, newest)
   TOW FAIL rows, word for word:
@@ -38,7 +38,9 @@ M PREMISES      NO VERDICT (no GATE line in M.log: not run)
   INPUT FAILED CHECKS block: none in B.log
 
 ===== side M: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master)
-  (side not run)
+  TOW FAIL rows, word for word:
+      FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+      FAIL PERF     the glider's frame 4.908 ms without the line, 11.382 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
   HANDS row: (no such row in M.log)
   CARPARKS row: (no such row in M.log)
   ZONES row: (no such row in M.log)
