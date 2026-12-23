@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T11:36:47Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.44 1.67 1.63
+- State: ALIVE. Updated: 2026-12-23T11:41:30Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.73 1.70 1.65
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: the probe-library change (Deform, on A0\'s ask: the game\'s control laws or frozen controls by default; own loop only on --ownloop, labelled OWN LOOP), then deform-sizing (Deform, 11:10Z; out claude/ci-results-deform-sizing), then deform-stabtie.
@@ -81,6 +81,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- pl-mac-3 (* Perf Lead / FORK-MACGPU, 11:41Z, run at once beside FLYTANK: light gates) -> claude/ci-results-pl-mac-3: DONE. GFX, EXPERIENCE and COMMITHYGIENE PASS; BETA SKIPPED-BROWSER. No red, so no base run.
 - pl-lights-4 (* Perf Lead, the base 55b941c15) -> claude/ci-results-pl-lights-4: 6 PASS / 1 FAIL (ROUNDTRIP, 5 rows) / PROGRAMS SKIPPED-BROWSER / LIGHTKEY and LIGHTONE ABSENT (no such gates on the base; the first try exited 2 on them).
 - pl-mac-1 (* Perf Lead / FORK-MACGPU, URGENT hotfix, 11:34Z, run at once) -> claude/ci-results-pl-mac-1: DONE 11:35Z. GFX PASS, EXPERIENCE PASS, BETA SKIPPED-BROWSER. No red, so no base run.
 - pl-lights-3 (* Perf Lead) -> claude/ci-results-pl-lights-3: 7 PASS / 2 FAIL / 1 SKIPPED-BROWSER (PROGRAMS). LIGHTONE FAIL (1): "P shed: three's light fields of the shed's scene = the world's". ROUNDTRIP FAIL (3): rows also seen on master. vs the base pl-lights-4: the branch adds no ROUNDTRIP row (its 3 rows are among the base's 5). LIGHTONE is new on the branch, so it has no base side.
