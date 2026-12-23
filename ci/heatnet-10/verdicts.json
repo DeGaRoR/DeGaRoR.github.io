@@ -1959,32 +1959,54 @@
  {
   "id": "HOUSEWORKER",
   "line": 31,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HOUSEWORKER: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PAVEXACT",
   "line": 31,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE PAVEXACT: FAIL"
+  ],
+  "rows": [
+   "FAIL the new child: exit null "
+  ]
  },
  {
   "id": "STRIPWORKER",
   "line": 31,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE STRIPWORKER: FAIL"
+  ],
+  "rows": []
  },
  {
   "id": "ROADLOD",
   "line": 31,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ROADLOD: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SMALLFAR",
   "line": 31,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SMALLFAR: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "STRIPINC",

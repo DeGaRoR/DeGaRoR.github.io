@@ -1,4 +1,4 @@
-COUNTS 157 PASS / 22 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 263 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 160 PASS / 24 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 258 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -482,11 +482,17 @@ ROUNDTRIP        line30  FAIL
     row:   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
     row:   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
     row:   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
-HOUSEWORKER      line31  PENDING (line running)
-PAVEXACT         line31  PENDING (line running)
-STRIPWORKER      line31  PENDING (line running)
-ROADLOD          line31  PENDING (line running)
-SMALLFAR         line31  PENDING (line running)
+HOUSEWORKER      line31  PASS
+    GATE HOUSEWORKER: PASS
+PAVEXACT         line31  FAIL
+    GATE PAVEXACT: FAIL
+    row: FAIL the new child: exit null 
+STRIPWORKER      line31  FAIL
+    GATE STRIPWORKER: FAIL
+ROADLOD          line31  PASS
+    GATE ROADLOD: PASS
+SMALLFAR         line31  PASS
+    GATE SMALLFAR: PASS
 STRIPINC         line31  PENDING (line running)
 PATCHWORKER      line32  PENDING
 COMPSTEPS        line32  PENDING
