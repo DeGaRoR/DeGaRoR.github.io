@@ -1,4 +1,4 @@
-COUNTS 308 PASS / 33 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 101 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 314 PASS / 33 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 95 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -862,12 +862,18 @@ HITBOX           line57  PASS
     GATE HITBOX: PASS
 HYDRODYN         line57  PASS
     GATE HYDRODYN: PASS
-WATER            line58  PENDING
-DRYHULL          line58  PENDING
-DUST             line58  PENDING
-SNOWMUDFX        line58  PENDING
-SINKVIS          line58  PENDING
-MUDCOAT          line58  PENDING
+WATER            line58  PASS
+    GATE WATER: PASS
+DRYHULL          line58  PASS
+    GATE DRYHULL: PASS
+DUST             line58  PASS
+    GATE DUST: PASS
+SNOWMUDFX        line58  PASS
+    GATE SNOWMUDFX: PASS
+SINKVIS          line58  PASS
+    GATE SINKVIS: PASS
+MUDCOAT          line58  PASS
+    GATE MUDCOAT: PASS
 DEPOSITCOST      line59  PENDING
 MIRROWN          line59  PENDING
 HULLOVER         line59  PENDING

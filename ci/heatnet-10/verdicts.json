@@ -3831,32 +3831,62 @@
  {
   "id": "WATER",
   "line": 58,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WATER: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DRYHULL",
   "line": 58,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DRYHULL: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DUST",
   "line": 58,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DUST: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SNOWMUDFX",
   "line": 58,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SNOWMUDFX: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SINKVIS",
   "line": 58,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SINKVIS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "MUDCOAT",
   "line": 58,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE MUDCOAT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DEPOSITCOST",
