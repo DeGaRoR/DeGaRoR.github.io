@@ -87,10 +87,18 @@
     is: (k, v) => P.get(k) === v,
     // G3791: the garage's hand-off - the intent stored for the next load, the page reloaded on the test field (false when
     // the profile has no test flight). card: the bench's test card ({ alt, V }, the units app.js takes) or null
-    flyStart: card => {
+    // PERF-FLYLOAD (b): `before` - a promise the reload waits for, 3 s at most (app.js FLY_HAND: the garage's snapshot record
+    // still being written to IndexedDB; an unload would abort its transaction). None: the reload at once, as before
+    flyStart: (card, before) => {
       if (P.flight || !FLIGHT[P.name] || P.is('fly', 'none')) return false;
       const S = ss(); if (!S) return false;
       try { S.setItem(FKEY, JSON.stringify({ card: card || null, at: Date.now() })); } catch (e) { return false; }
+      if (before && typeof before.then === 'function') {
+        let gone = false;
+        const go = () => { if (gone) return; gone = true; try { W.location.reload(); } catch (e) {} };
+        try { before.then(go, go); setTimeout(go, 3000); } catch (e) { go(); }
+        return true;
+      }
       try { W.location.reload(); } catch (e) { return false; }
       return true;
     },
