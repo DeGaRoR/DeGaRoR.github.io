@@ -201,7 +201,16 @@ const INSTALL_ROWS = new Set([
   // round whatever else the builder put there. The electric's `leads` row
   // (phase cables) is the same key and comes back with them.
   'genOn', 'mags', 'leads', 'leadR',
+  // THE CYLINDER PLATES (heads-4, the user 23 Dec: "The cylinder settings should be in the normal menu if possible, not
+  // under the generator and the custom engine"): the rocker cover plate's shape and its five sizes stand under every
+  // catalogue engine. Absent (as every save before them), the engine draws ITS OWN plate - the preset's coverStyle, the
+  // shape's sourced sizes - and the row shows that (COVER_ABSENT below); set, it rides over the preset. Drawing only:
+  // engResolve reads none of them (GATE ENGID 11c), so the engine keeps its certified name. The rest of the cylinder
+  // dress (fins, cylinder reach, the generic rocker's sizes, the pushrods) stays the custom engine's: those rows have
+  // no 'absent = the preset's own' state, so showing them would draw a catalogue engine to whatever a save holds.
+  'coverStyle', 'coverW', 'coverH', 'coverD', 'coverTop', 'coverScrews',
 ]);
+const COVER_KEYS = ['coverStyle', 'coverW', 'coverH', 'coverD', 'coverTop', 'coverScrews'];
 const INSTALL_KEYS = new Set(INSTALL_ROWS);
 for (const [name, rows] of EP.GROUPS)
   if (INSTALL_GROUPS.has(name)) for (const r of rows) INSTALL_KEYS.add(r[0]);
@@ -572,6 +581,9 @@ const ROW_WHEN = {
   battOn: P => !bayElec(),
   genOn: P => !bayElec(),
   starter: P => !bayElec(),
+  // (heads-4) a plate is a flat engine's: the boxers, the Rotax 912 family
+  coverStyle: P => archOf(P) === 'flat', coverW: P => archOf(P) === 'flat', coverH: P => archOf(P) === 'flat',
+  coverD: P => archOf(P) === 'flat', coverTop: P => archOf(P) === 'flat', coverScrews: P => archOf(P) === 'flat',
 };
 // what the fit puts in the bay - battery / generator / starter, from the Instruments column's resolved electrics
 // (genSystemsResolve's own parts: GEN_ELEC_PARTS), or null with no panel layer (the rows then stand as they were)
@@ -709,10 +721,20 @@ for (const g of EP.GROUPS) {
   // the `inherited` rules it captures before it moves the rows out. A group
   // rule would take the installation rows down with the geometry, which is
   // exactly the bug this widening exists to fix.
+  // (heads-4) an absent plate row shows the plate the engine draws: its catalogue entry's own, else the latent default
+  // (a function `absent`: _cage_ui.js absentOf)
+  const COVER_ABSENT = {};
+  for (const k of COVER_KEYS) COVER_ABSENT[k] = P => {
+    if (!isCustomEng(P)) {
+      const s = presetSpecOf(PRESET_NAMES[Math.max(0, Math.min(PRESET_NAMES.length - 1, Math.round(P.engPreset)))]);
+      if (s && s[k] != null) return s[k];
+    }
+    return LATENT[k];
+  };
   for (const it of items) {
     const k = it[0].slice(4);                    // the 'eng_' prefix back off
     const own = ROW_WHEN[k] || null;
-    if (k in LATENT) { const o = { absent: LATENT[k] }; if (own) o.when = own; it.push(o); if (INSTALL_KEYS.has(k)) continue; }
+    if (k in LATENT) { const o = { absent: COVER_ABSENT[k] || LATENT[k] }; if (own) o.when = own; it.push(o); if (INSTALL_KEYS.has(k)) continue; }
     else if (INSTALL_KEYS.has(k)) { if (own) it.push({ when: own }); continue; }
     it.push(own ? { when: P => own(P) && isCustomEng(P) }
                 : { when: isCustomEng });
@@ -1506,6 +1528,9 @@ function applyEngPreset(P, name) {
     }
   P.eng_screws = base.screws ? 1 : 0;
   for (const k of late) P['eng_' + k] = base[k];
+  // (heads-4) the plate rows ride over a catalogue engine now, so a plate the last engine left must not dress the next:
+  // a preset that does not name a plate row takes it back to absent (= the new engine's own plate)
+  for (const k of COVER_KEYS) if (base[k] === undefined) delete P['eng_' + k];
 }
 // THE ONE EXPORT of that mapping (2026-08-31): the birth flow bakes a
 // preset's values into a FRESH cage before cageToSpec (design_flow.js), and

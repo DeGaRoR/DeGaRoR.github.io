@@ -3271,7 +3271,7 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
   const rel = k === 'planeScale';
   // G3570: `absent` - the value a row shows while its key is absent from P (a row the defaults table does not
   // carry, so a build that never moved it saves no key: the cabin floor height)
-  if (val == null && opts.absent != null) val = opts.absent;
+  if (val == null && opts.absent != null) val = absentOf(opts);
   if (opts.follow && val == null) {
     const fv = frameVal(opts.follow);
     val = fv != null ? fv : lo;
@@ -6729,13 +6729,18 @@ function syncFollow() {
     if (meta.vf) meta.vf.value = fmtV(+v);
   }
 }
+// (heads-4) a row's `absent` is a number, or a function of the build (the engine's plate rows: the catalogue engine's own)
+function absentOf(opts) {
+  if (typeof opts.absent !== 'function') return opts.absent;
+  try { const v = opts.absent(P); return v == null ? null : v; } catch (e) { return null; }
+}
 function syncSliders() {
   for (const meta of ROWMETA) {
     const { k, kind, names, opts } = meta;
     const el = meta.el;
     if (!el) continue;
     let v = k === 'planeScale' ? relSize() : P[k];
-    if (v == null && opts && opts.absent != null) v = opts.absent;   // G3570: an absent key shows its row's own value
+    if (v == null && opts && opts.absent != null) v = absentOf(opts);   // G3570: an absent key shows its row's own value
     if (meta.followEl) {
       const on = v == null;
       meta.followEl.checked = on;
