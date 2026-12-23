@@ -1,4 +1,4 @@
-PARTIAL cards-a3: through batch 4 of 9
+PARTIAL cards-a3: through batch 5 of 9
 
 GATE lines:
   GATE DERIVED: 1 aeroplanes, the derived reads' own rows
@@ -48,8 +48,20 @@ GATE LIVERYFRAME: PASS
 GATE MEDIA: PASS
 GATE MISSIONFEAS: FAIL (2)
 GATE NEWPLANE: PASS
+GATE OPENORDER [shard 0/4]: 36 rows
+GATE OPENORDER [shard 1/4]: 36 rows
+GATE OPENORDER [shard 2/4]: 36 rows
+GATE OPENORDER [shard 3/4]: 36 rows
+GATE OPENORDER: FAIL (1)
+GATE OPENORDER: FAIL (2)
+GATE OPENORDER: FAIL (3)
+GATE PLANEFICHE: PASS
 GATE PLANELISTS - 115 rows: reproduction 15, story 4, original 17, wip 9, next 3, legacy 53, boatlab 9, archive 5
 GATE PLANELISTS: PASS
+GATE PRICE: PASS
+GATE PROCURE: PASS
+GATE STICKERFIT: PASS
+GATE STORY: PASS
 
 Red rows:
 57:  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
@@ -94,3 +106,14 @@ Red rows:
 2419:GATE MISSIONFEAS: FAIL (2)
 2428:MISSIONFEAS FAIL   551.6 s
 2432:BATTERY: FAIL — never deliver red.
+2582:  FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+2587:  FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+2591:  FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+2597:GATE OPENORDER: FAIL (3)
+2620:  FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+2627:GATE OPENORDER: FAIL (1)
+2647:  FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+2654:  FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+2661:GATE OPENORDER: FAIL (2)
+3017:OPENORDER FAIL  1034.1 s  [4 shards]
+3025:BATTERY: FAIL — never deliver red.
