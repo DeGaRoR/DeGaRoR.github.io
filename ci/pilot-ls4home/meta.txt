@@ -1,4 +1,6 @@
-job: pilot-ls4home (* Pilot)
-ref: 5caedefadd21bb43d727e138d110a2c5731840a7, detached worktree, HEAD checked; node tools/build.js (exit 0, not committed)
-command: node tools/glider_probe.js ls4 winch HOME --T=900 --trace > ../ci/pilot-ls4home/ls4_winch_home.log 2>&1 -> module not found
-utc 2026-12-23T13:42:25Z; nproc 4; node v22.24.0; runner WORKER-7 (cloud)
+job: pilot-ls4home re-send (* Pilot)
+ref: 1878a8c73b8ba70167451d9cbe6fbf8ac399df86, detached worktree, HEAD checked; from flyDiy/: node tools/build.js > ../ci/pilot-ls4home/build.log (exit 0, not committed)
+runs, side by side:
+  node tools/glider_probe.js ls4 winch HOME --T=900 --trace > ../ci/pilot-ls4home/ls4_winch_home.log 2>&1   (as written; rc 0)
+  node tools/glider_probe.js ls4 winch HOME --T=900 --trace --dt=1 > ../ci/pilot-ls4home/ls4_winch_home_dt1.log 2>&1   (per-second trace; rc 0)
+utc start 2026-12-23T13:45:10Z, end 2026-12-23T13:46:07Z; nproc 4; node v22.24.0; runner WORKER-7 (cloud)

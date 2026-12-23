@@ -1,17 +1,24 @@
-node:internal/modules/cjs/loader:1433
-  throw err;
-  ^
-
-Error: Cannot find module '/tmp/claude-0/s/037449165271/scratchpad/jobs/lh/flyDiy/tools/glider_probe.js'
-    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
-    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
-    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
-    at Function._load (node:internal/modules/cjs/loader:1216:25)
-    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
-    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
-    at node:internal/main/run_main_module:36:49 {
-  code: 'MODULE_NOT_FOUND',
-  requireStack: []
-}
-
-Node.js v22.24.0
+SPEC engines [{"type":"e811_velis","mount":"nose","place":{"dx":0,"dy":0},"sense":1,"none":true}] prop {"D":1.91,"blades":2,"material":"wood","pitch":"standard","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 34 engModel undefined cw_propD 1.91
+DEF powerplant e811_velis spec.prop {"pitch":"standard","pitchUsed":"standard","D":1.91,"powerW":0}
+CERT attached, limit 5.30 g, ult 7.95 g, 20916 ms
+PROP standard D 1.91 P 0.0 kW: Tstatic 0 N, kV2 0.0000; T at 10 / 15 / 20.8 m/s 0 / 0 / 0 N; launch wheel none
+WING stall AoA 15.1 deg (incidence 1.5 deg), Vs 21.2 m/s
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 482 kg, Vs 21.2 m/s, engines 1, damage on; to HOME Jolene AFB 13/31 (2325 m , elev 32)
+WINCH vT 34.0 m/s, weak 7.6 kN, hook nodes 2
+REST lowest node 107 at 0.069 m above the ground; wheels on ground 2; pitch 4.0 deg
+   0.0   h 1 V 0.1 vs -0.1 pitch 4 bank -0 aoa 88.7 (588% of stall) V/Vs 0.01 line on 0.00 kN q 0.0 nz 0.97 de 0.00 thr 0.00 to 1124 m
+   5.0 LIFT-OFF 28.7 m/s, 52 m from the start
+   5.0   h 1 V 28.9 vs 1.3 pitch 8 bank -0 aoa 9.7 (64% of stall) V/Vs 1.36 line on 2.48 kN q 6.5 nz 1.23 de -0.00 thr 0.00 to 1069 m
+  10.0   h 41 V 35.5 vs 20.5 pitch 42 bank 0 aoa 10.2 (67% of stall) V/Vs 1.67 line on 5.50 kN q -0.3 nz 1.57 de 0.06 thr 0.00 to 911 m
+  15.0   h 154 V 34.2 vs 21.0 pitch 42 bank 0 aoa 7.7 (51% of stall) V/Vs 1.61 line on 5.19 kN q -1.0 nz 0.69 de 0.02 thr 0.00 to 776 m
+        at HOME along -708.6 m, across 0.0 m (half-width 22.5)
+  17.5 BREAK x6 (total 6) agl 204.8 V 34.2 gPeak 1.3 first {"beam":472,"cls":"gear","t":19.46699999990026,"seam":"fitting","grp":5,"how":"tension"}
+       first break beam 472 cap tension 1.86 kN, compression 6.95 kN
+       its ends [105,"AXLEC",[1.5,0.03,0],6,"S1TL",[0.76,0.88,-0.32]] cls gear L 1.167
+  17.5 CRASHED: a gear member broke at 19.48333333323344
+AOA PEAK on the line: 78% of the stall AoA at t 9.8 s, agl 37 m, V 35.1 m/s (1.65 Vs), pitch 41 deg, line 5.16 kN
+END ls4 winch: phase ROLL, outcome null; at HOME (709 m from its centre), surface 5, wet ?; breaks 6, yields 0, crashed true (a gear member broke), gPeak 1.3; glider -; landing -; phases 
+WHERE HOME along -708.6 m, across 0.0 m (half-width 22.5)
+WATER at the end 170.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS []
+GLIDER null

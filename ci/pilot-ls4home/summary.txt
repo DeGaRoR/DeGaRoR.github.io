@@ -1,4 +1,47 @@
-NOT RUN pilot-ls4home: ref 5caedefadd21bb43d727e138d110a2c5731840a7 (HEAD checked, build exit 0, hash 8fa0bba17b0d, not committed) has NO flyDiy/tools/glider_probe.js.
-The command as written, from flyDiy/, exits at once with rc=1 (Cannot find module): node:internal/modules/cjs/loader:1433   throw err;   ^ 
-git ls-files at 5caedefad has no glider_probe.js anywhere (only futureDesigns probes). 5caedefad is the glider ready merged with claude/ready/reds-ls4arch-1, without the probe tool. dbadf79fa (pilot-push2's ref) has tools/glider_probe.js: yes.
-HOME/home/w1 not tried: the tool is missing, so the field name never comes into it. Nothing spliced in from another commit (that would change the job). Send a ref with the probe (e.g. 5caedefad + the probe commit) and it runs at once.
+DONE pilot-ls4home (re-send): ref 1878a8c73b8ba70167451d9cbe6fbf8ac399df86 (5caedefad + tools/glider_probe.js), HEAD checked, build exit 0 hash 8fa0bba17b0d (local, not committed). This replaces the earlier NOT RUN note (ref 5caedefad had no glider_probe.js).
+field: HOME was accepted as written (PLANE ... to HOME Jolene AFB 13/31); home and w1 not needed.
+RESULT: no FLARE and no STOPPED. The LS4 CRASHED on the winch climb at t 17.5 s, 204.8 m AGL, V 34.2 m/s: a gear member broke (beam 472, cls gear, seam fitting, tension; cap tension 1.86 kN). END phase ROLL, outcome null, breaks 6, crashed true; WHERE HOME along -708.6 m; VERDICTS []; GLIDER null; water 170 kg aboard at the end.
+so the asked window (30 s before FLARE to STOPPED) does not exist: below is the WHOLE per-second trace instead (0-17.5 s, all of it inside 30 s of the end), uncut.
+trace step: the command as written (--trace, no --dt) prints every 5 s (tools/glider_probe.js: TRACE_DT = --dt or 5): ls4_winch_home.log. To give per-second lines it was also run with --dt=1 added, otherwise identical, side by side: ls4_winch_home_dt1.log. The two runs agree line for line apart from the trace step and the CERT timing (ms).
+
+== PHASE / END / WHERE / VERDICTS / GLIDER (+ PLANE, WINCH, BREAK, CRASHED, WATER, AOA PEAK) - from the run as written (ls4_winch_home.log):
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 482 kg, Vs 21.2 m/s, engines 1, damage on; to HOME Jolene AFB 13/31 (2325 m , elev 32)
+WINCH vT 34.0 m/s, weak 7.6 kN, hook nodes 2
+   5.0 LIFT-OFF 28.7 m/s, 52 m from the start
+  17.5 BREAK x6 (total 6) agl 204.8 V 34.2 gPeak 1.3 first {"beam":472,"cls":"gear","t":19.46699999990026,"seam":"fitting","grp":5,"how":"tension"}
+       first break beam 472 cap tension 1.86 kN, compression 6.95 kN
+       its ends [105,"AXLEC",[1.5,0.03,0],6,"S1TL",[0.76,0.88,-0.32]] cls gear L 1.167
+  17.5 CRASHED: a gear member broke at 19.48333333323344
+AOA PEAK on the line: 78% of the stall AoA at t 9.8 s, agl 37 m, V 35.1 m/s (1.65 Vs), pitch 41 deg, line 5.16 kN
+END ls4 winch: phase ROLL, outcome null; at HOME (709 m from its centre), surface 5, wet ?; breaks 6, yields 0, crashed true (a gear member broke), gPeak 1.3; glider -; landing -; phases 
+WHERE HOME along -708.6 m, across 0.0 m (half-width 22.5)
+WATER at the end 170.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS []
+GLIDER null
+
+== the per-second trace, whole (ls4_winch_home_dt1.log, from REST to the crash), uncut:
+REST lowest node 107 at 0.069 m above the ground; wheels on ground 2; pitch 4.0 deg
+   0.0   h 1 V 0.1 vs -0.1 pitch 4 bank -0 aoa 88.7 (588% of stall) V/Vs 0.01 line on 0.00 kN q 0.0 nz 0.97 de 0.00 thr 0.00 to 1124 m
+   1.0   h 1 V 0.0 vs -0.0 pitch 4 bank -0 aoa 58.9 (390% of stall) V/Vs 0.00 line on 1.34 kN q 0.0 nz 0.95 de 0.00 thr 0.00 to 1124 m
+   2.0   h 1 V 4.0 vs 0.0 pitch 4 bank -0 aoa 7.9 (53% of stall) V/Vs 0.19 line on 3.40 kN q 0.6 nz 0.95 de 0.00 thr 0.00 to 1123 m
+   3.0   h 1 V 13.7 vs -0.0 pitch 4 bank -0 aoa 9.0 (60% of stall) V/Vs 0.65 line on 5.13 kN q 0.3 nz 0.85 de 0.00 thr 0.00 to 1114 m
+   4.0   h 1 V 23.2 vs -0.1 pitch 5 bank -0 aoa 9.0 (60% of stall) V/Vs 1.09 line on 3.72 kN q 0.2 nz 0.88 de 0.18 thr 0.00 to 1095 m
+   5.0 LIFT-OFF 28.7 m/s, 52 m from the start
+   5.0   h 1 V 28.9 vs 1.3 pitch 8 bank -0 aoa 9.7 (64% of stall) V/Vs 1.36 line on 2.48 kN q 6.5 nz 1.23 de -0.00 thr 0.00 to 1069 m
+   6.0   h 4 V 32.6 vs 4.2 pitch 9 bank -0 aoa 6.0 (40% of stall) V/Vs 1.53 line on 2.33 kN q 0.0 nz 1.15 de -0.11 thr 0.00 to 1038 m
+   7.0   h 9 V 33.7 vs 4.8 pitch 9 bank -0 aoa 4.7 (31% of stall) V/Vs 1.59 line on 0.60 kN q 7.3 nz 0.94 de 0.07 thr 0.00 to 1005 m
+   8.0   h 15 V 32.7 vs 7.6 pitch 17 bank -0 aoa 7.6 (50% of stall) V/Vs 1.54 line on 1.17 kN q 6.9 nz 1.33 de 0.02 thr 0.00 to 972 m
+   9.0   h 25 V 33.3 vs 12.4 pitch 28 bank 0 aoa 9.7 (64% of stall) V/Vs 1.57 line on 3.24 kN q 14.3 nz 1.45 de 0.10 thr 0.00 to 941 m
+  10.0   h 41 V 35.5 vs 20.5 pitch 42 bank 0 aoa 10.2 (67% of stall) V/Vs 1.67 line on 5.50 kN q -0.3 nz 1.57 de 0.06 thr 0.00 to 911 m
+  11.0   h 64 V 36.4 vs 24.0 pitch 44 bank 0 aoa 6.7 (44% of stall) V/Vs 1.71 line on 4.60 kN q 4.4 nz 0.90 de -0.08 thr 0.00 to 883 m
+  12.0   h 88 V 35.3 vs 23.4 pitch 43 bank -0 aoa 5.6 (37% of stall) V/Vs 1.67 line on 4.24 kN q 4.2 nz 0.67 de -0.04 thr 0.00 to 856 m
+  13.0   h 111 V 34.4 vs 21.9 pitch 42 bank -0 aoa 6.3 (41% of stall) V/Vs 1.62 line on 4.57 kN q -2.5 nz 0.62 de 0.01 thr 0.00 to 830 m
+  14.0   h 132 V 34.2 vs 21.2 pitch 42 bank 0 aoa 7.6 (50% of stall) V/Vs 1.61 line on 4.96 kN q -5.2 nz 0.70 de -0.01 thr 0.00 to 803 m
+  15.0   h 154 V 34.2 vs 21.0 pitch 42 bank 0 aoa 7.7 (51% of stall) V/Vs 1.61 line on 5.19 kN q -1.0 nz 0.69 de 0.02 thr 0.00 to 776 m
+  16.0   h 175 V 34.2 vs 20.7 pitch 41 bank -0 aoa 8.0 (53% of stall) V/Vs 1.61 line on 5.33 kN q 0.1 nz 0.69 de 0.04 thr 0.00 to 749 m
+  17.0   h 195 V 34.3 vs 20.4 pitch 41 bank -0 aoa 8.4 (55% of stall) V/Vs 1.61 line on 5.51 kN q 0.3 nz 0.68 de 0.07 thr 0.00 to 721 m
+        at HOME along -708.6 m, across 0.0 m (half-width 22.5)
+  17.5 BREAK x6 (total 6) agl 204.8 V 34.2 gPeak 1.3 first {"beam":472,"cls":"gear","t":19.46699999990026,"seam":"fitting","grp":5,"how":"tension"}
+       first break beam 472 cap tension 1.86 kN, compression 6.95 kN
+       its ends [105,"AXLEC",[1.5,0.03,0],6,"S1TL",[0.76,0.88,-0.32]] cls gear L 1.167
+  17.5 CRASHED: a gear member broke at 19.48333333323344

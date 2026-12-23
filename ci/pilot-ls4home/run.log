@@ -1,0 +1,7 @@
+HEAD checked 1878a8c73b8ba70167451d9cbe6fbf8ac399df86
+build exit 0 hash 8fa0bba17b0d
+##### ls4_winch_home start 2026-12-23T13:45:18Z: node tools/glider_probe.js ls4 winch HOME --T=900 --trace
+##### ls4_winch_home_dt1 start 2026-12-23T13:45:18Z: node tools/glider_probe.js ls4 winch HOME --T=900 --trace --dt=1
+##### ls4_winch_home_dt1 rc=0 2026-12-23T13:46:07Z
+##### ls4_winch_home rc=0 2026-12-23T13:46:07Z
+EXIT CODE 0
