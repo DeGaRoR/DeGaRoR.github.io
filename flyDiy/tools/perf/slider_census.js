@@ -35,6 +35,16 @@ const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[
 const flag = k => argv.includes('--' + k);
 const ONLY = opt('only', null) ? new Set(opt('only').split(',')) : null, MAX = +opt('max', 0) || Infinity;
 const OUT = opt('out', 'slider_census.json');
+// --subset: the visible rows only, ONE per family (the key's lead word: topRound -> top, crSill -> cr, wgSpan -> wg), and
+// every visible gear row (the user, 23 Dec: "try playing with retractable wheels. I think these ones recompute all the
+// time"), at most --cap rows in all (the gear first)
+const SUBSET = flag('subset'), CAP = +opt('cap', 64);
+const GEAR = /^(gear|ldg|leg|wheel|tyre|tire|tw|axle|brake|door|well|lg|nw|mw|retr)/i;
+function subset(list) {
+  const vis = list.filter(s => s.vis), gear = vis.filter(s => GEAR.test(s.k)).slice(0, 24), seen = new Set(gear.map(s => s.k)), fam = new Set(), out = gear.slice();
+  for (const s of vis) { const f = (/^[a-z]+/.exec(s.k) || [s.k])[0]; if (fam.has(f) || seen.has(s.k)) continue; fam.add(f); out.push(s); if (out.length >= CAP) break; }
+  return out;
+}
 const BUILD = opt('build', 'builds/candidates/dc3_2026-10.json');
 const q = (a, p) => { const s = a.filter(x => x != null).slice().sort((x, y) => x - y); return s.length ? +s[Math.min(s.length - 1, Math.floor(p * s.length))].toFixed(1) : null; };
 
@@ -158,8 +168,10 @@ async function runCdp() {
     await sleep(15000);
     R.page = JSON.parse(await js('JSON.stringify({ build: window.FLYDIY_BUILD || null, prof: window.PROFILE ? PROFILE.name : null, mode: window.FLYDIY_MODE || null, win: [innerWidth, innerHeight, devicePixelRatio], budget: window.CAGE_UI ? CAGE_UI.dragBudgetMs : null })') || '{}');
     console.log('install', await js(INSTALL));
-    const list = JSON.parse(await js(LIST, 30000) || '[]').filter(s => !s.dis && (!ONLY || ONLY.has(s.k)));
-    R.sliders = list.length; console.log(list.length, 'sliders');
+    let list = JSON.parse(await js(LIST, 30000) || '[]').filter(s => !s.dis && (!ONLY || ONLY.has(s.k)));
+    R.all = list.length; R.visible = list.filter(s => s.vis).length;
+    if (SUBSET) list = subset(list);
+    R.sliders = list.length; console.log('all', R.all, 'visible', R.visible, 'run', list.length, ':', list.map(s => s.k).join(' ')); console.log(list.length, 'sliders');
     let n = 0;
     for (const s of list) {
       if (n++ >= MAX) break;
