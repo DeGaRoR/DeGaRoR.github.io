@@ -1,0 +1,12 @@
+origin/master 30bc6dbc9 (fetched at job start)
+job: pl-phys2-8
+ref: 186744dd2b6962316dec79eb2b0fb983f9ecb0bc
+sha: 186744dd2b6962316dec79eb2b0fb983f9ecb0bc
+start: 2026-12-23T06:17:04Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/plphys28.sh
+HEAD 186744dd2b6962316dec79eb2b0fb983f9ecb0bc (want 186744dd2b6962316dec79eb2b0fb983f9ecb0bc), checked
+out: claude/ci-results-pl-phys2-8 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
