@@ -55,3 +55,61 @@ GATE FMIST: PASS
 [run_gates] 11/12 jobs done · running CLOUD 1135 s
 [run_gates] 11/12 jobs done · running CLOUD 1165 s
 [run_gates] 11/12 jobs done · running CLOUD 1195 s
+[run_gates] 11/12 jobs done · running CLOUD 1225 s
+[run_gates] 11/12 jobs done · running CLOUD 1255 s
+[run_gates] 11/12 jobs done · running CLOUD 1285 s
+[run_gates] 11/12 jobs done · running CLOUD 1315 s
+[run_gates] 11/12 jobs done · running CLOUD 1345 s
+[run_gates] 11/12 jobs done · running CLOUD 1375 s
+[run_gates] 11/12 jobs done · running CLOUD 1405 s
+[run_gates] 11/12 jobs done · running CLOUD 1435 s
+=== CLOUD ===
+  ok   the resolve is in the warm list
+257 checks, 0 failed
+GATE CLOUD: PASS
+=== CLOUDGHOST ===
+  ok   a cloud IN FRONT (mean 1 km, the ridge 3 km): the whole share by the ridge's distance, as on 19 Dec
+37/37 checks
+GATE CLOUDGHOST: PASS
+=== FARSLOTS ===
+ok   7 checks
+GATE FARSLOTS: PASS
+=== RAIN ===
+  ok    12a the streaks are made on a day that rains somewhere (while it is still dry here), never on a dry day
+  ok    12b linked off the frame (compileAsync), hidden until the link lands - no draw links it in the frame
+GATE RAIN: PASS
+=== SWAY ===
+  ok    5d still and swaying are ONE program (the same text, the same cache key): no compile more on a first visit
+  ok    5a' (the detector: a loader that does not mark the rigid kinds is caught)  (16 of 16 sway)
+GATE SWAY: PASS
+=== GE ===
+island ceiling: 2797 rectangles, 6172540 points, 0 above it; 0 without one; mean slack 13.55 m
+island ceiling A/B 30 s taxi out of HOME: identical | 55.0 % of node samples skipped (TAXI)
+GATE GE: PASS
+=== FLAPS ===
+GEN : clean CLmax=1.53 Vs=17.6 | flapped CLmax=2.09 Vs=15.0 | ratio=0.856 | drag x3.45
+AP servo: flap after 1 s = 0.200 (rate 0.2/s) | full at t=5 s
+GATE FLAPS: PASS
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(138 checks)
+GATE STOL: PASS
+
+──────── summary ────────
+SOILWET   PASS     0.7 s
+FOG       PASS     0.1 s
+ATMO      PASS     1.7 s
+FMIST     PASS     3.4 s
+CLOUD     PASS  1436.8 s
+CLOUDGHOST PASS     0.2 s
+FARSLOTS  PASS    11.0 s
+RAIN      PASS     0.3 s
+SWAY      PASS     0.2 s
+GE        PASS   249.8 s
+FLAPS     PASS     3.6 s
+STOL      PASS   356.2 s
+total           2064.0 s
+wall            1442.7 s  (jobs 2)
+
+BATTERY: PASS
+### B04 END 2026-12-23T14:03:57Z rc=0
