@@ -399,3 +399,39 @@ SHARD 1/3: 4 of 13 heavy jobs
 GATE PILOT: PASS
 [stderr]
 SHARD 2/3: 4 of 13 heavy jobs
+[run_gates] 4/23 jobs done · running TAKEOFF 190 s, WS109/0 23 s
+[run_gates] 4/23 jobs done · running TAKEOFF 220 s, WS109/0 53 s
+[run_gates] 4/23 jobs done · running TAKEOFF 250 s, WS109/0 83 s
+[run_gates] 4/23 jobs done · running TAKEOFF 280 s, WS109/0 113 s
+[run_gates] 4/23 jobs done · running TAKEOFF 311 s, WS109/0 143 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 7.42 m at the limit; first failure 4.5 m/s, 13.11 m) in 20.7 s CPU, 20.6 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr - Vlof 18.4 (1.15 Vs)  lifts 1 (first at 18.4)  touch-after 0  qMax 2.1 deg/s  run 120 m  to 15 m 300 m
+  jodel  wheels Vs 19.0 Vr - Vlof 24.3 (1.28 Vs)  lifts 1 (first at 24.3)  touch-after 0  qMax -1.7 deg/s  run 254 m  to 15 m 508 m
+  c172   wheels Vs 25.8 Vr 31.1 Vlof 32.1 (1.24 Vs)  lifts 1 (first at 32.1)  touch-after 0  qMax 5.4 deg/s  run 393 m  to 15 m 689 m
+  wip    water  Vs 24.4 Vr 24.7 Vlof 28.3 (1.16 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax 9.1 deg/s  run 355 m  to 15 m 520 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 18.4 s; max |cross| 1.7 m, past an end -19.3 m, off the surface 7.5 s; LIFTOFF (airborne); pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -19.3 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+[run_gates] 5/23 jobs done · running WS109/0 173 s, WS109/1 19 s
+[run_gates] 5/23 jobs done · running WS109/0 203 s, WS109/1 49 s
+[run_gates] 5/23 jobs done · running WS109/0 233 s, WS109/1 79 s
+[run_gates] 5/23 jobs done · running WS109/0 263 s, WS109/1 109 s
+[run_gates] 6/23 jobs done · running WS109/1 139 s, WS109/2 24 s
+[run_gates] 6/23 jobs done · running WS109/1 169 s, WS109/2 54 s
+[run_gates] 6/23 jobs done · running WS109/1 199 s, WS109/2 84 s
+[run_gates] 6/23 jobs done · running WS109/1 229 s, WS109/2 114 s
+[run_gates] 6/23 jobs done · running WS109/1 259 s, WS109/2 144 s
+[run_gates] 6/23 jobs done · running WS109/1 289 s, WS109/2 174 s
+[run_gates] 6/23 jobs done · running WS109/1 319 s, WS109/2 204 s
+[run_gates] 6/23 jobs done · running WS109/1 349 s, WS109/2 234 s
+[run_gates] 6/23 jobs done · running WS109/1 379 s, WS109/2 264 s
+[run_gates] 6/23 jobs done · running WS109/1 409 s, WS109/2 294 s
+[run_gates] 6/23 jobs done · running WS109/1 439 s, WS109/2 324 s
+[run_gates] 6/23 jobs done · running WS109/1 469 s, WS109/2 354 s
