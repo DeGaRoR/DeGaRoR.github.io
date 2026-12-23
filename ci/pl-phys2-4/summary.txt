@@ -3,3 +3,4 @@ PARTIAL pl-phys2-4 (FORK-PHYS): profiles only, no gates. ref d43fc3898e4daef3ad1
   step 2: node tools/build.js (done by run2 before step 1; its output in build.log) -> exit 0
   step 3: node tools/_snapsame_check.js -> exit 1
   step 4: node tools/_snapsame_check.js --selftest -> exit 0
+  step 5: node tools/perf/phys2_ident.js /tmp/coreA.js /tmp/hostA.js -> exit 0
