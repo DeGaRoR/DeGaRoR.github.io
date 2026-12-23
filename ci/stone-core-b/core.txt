@@ -4777,3 +4777,737 @@ wall            2745.8 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 === CHUNK 3 exit 1
+=== CHUNK 4 (23:44:26): LODS,VILLAGE,BAY,BEACON,PARTS,ENGUNITS,SHOULDER,DESIGN,SPITFIX,NEWPLANE,VIEW,STRUT,STRUTOPT,WIRES,PROPFIT,IDLEPROP,DRAGROWS,REF,BLUEPRINT,REFBLOCK,SITE,HONESTY,PREMISES,BLDLIGHT,PARKING
+[run_gates] 0/25 jobs done · running ENGUNITS 30 s, VILLAGE 30 s
+[run_gates] 0/25 jobs done · running ENGUNITS 60 s, VILLAGE 60 s
+[run_gates] 0/25 jobs done · running ENGUNITS 90 s, VILLAGE 90 s
+[run_gates] 0/25 jobs done · running ENGUNITS 120 s, VILLAGE 120 s
+[run_gates] 2/25 jobs done · running ENGUNITS 150 s, DRAGROWS 2 s
+[run_gates] 3/25 jobs done · running ENGUNITS 180 s, HONESTY 16 s
+[run_gates] 3/25 jobs done · running ENGUNITS 210 s, HONESTY 46 s
+[run_gates] 3/25 jobs done · running ENGUNITS 240 s, HONESTY 76 s
+[run_gates] 5/25 jobs done · running ENGUNITS 270 s, LODS 5 s
+[run_gates] 5/25 jobs done · running ENGUNITS 300 s, LODS 35 s
+=== LODS ===
+GATE LODS: 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5
+  open structures, no closure rows: 19 (marine/boat harbour floats, marine/breakwater, marine/breakwater, light, marine/landing float, marine/net pens, marine/net pens, large, marine/seaplane float, marine/seaplane ramp, marine/trestle pier, marine/trestle pier, long, marine/wharf deck, marine/wharf deck, small, sport/ball park, lit, sport/baseball diamond, sport/gravel pitch, sport/hard court, sport/running track, sport/soccer field, sport/soccer, turf, lit)
+  ledger (shipped today, held at its number): 2
+    far town | HLOD.gain = 0.2
+    city pack | farGain = 0.2
+GATE LODS: PASS
+=== VILLAGE ===
+seed 3: 9 plots, 9 houses, 5 piers, 29 fence runs
+seed 11: 13 plots, 13 houses, 5 piers, 43 fence runs
+seed 27: 10 plots, 10 houses, 5 piers, 31 fence runs
+seed 5: 13 plots, 13 houses, 6 piers, 43 fence runs
+seed 8: 11 plots, 11 houses, 5 piers, 36 fence runs
+seed 20: 10 plots, 10 houses, 6 piers, 31 fence runs
+seed 44: 13 plots, 13 houses, 6 piers, 42 fence runs
+seed 61: 13 plots, 13 houses, 6 piers, 43 fence runs
+13237 checks
+GATE VILLAGE: PASS
+=== BAY ===
+=== BAY ===
+  ok    bayCage is present in _cage_wing.js
+  ok    bayCage lifted and callable
+  ok    square band, 4 stations: a cage was built (32 tris)
+  ok    square band, 4 stations: no degenerate triangles (0)
+  ok    square band, 4 stations: no coplanar triangle overlaps (0)
+  ok    square band, 4 stations: the aft wall spans every station and both ribs are filled
+  ok    square band, 4 stations: both ribs are present (26 triangles)
+  ok    square band, 4 stations: the ribs stand clear of the cut plane (3.0 mm)
+  ok    tapered band, 6 stations: a cage was built (48 tris)
+  ok    tapered band, 6 stations: no degenerate triangles (0)
+  ok    tapered band, 6 stations: no coplanar triangle overlaps (0)
+  ok    tapered band, 6 stations: the aft wall spans every station and both ribs are filled
+  ok    tapered band, 6 stations: both ribs are present (38 triangles)
+  ok    tapered band, 6 stations: the ribs stand clear of the cut plane (3.0 mm)
+  ok    coarse band, 3 stations: a cage was built (18 tris)
+  ok    coarse band, 3 stations: no degenerate triangles (0)
+  ok    coarse band, 3 stations: no coplanar triangle overlaps (0)
+  ok    coarse band, 3 stations: the aft wall spans every station and both ribs are filled
+  ok    coarse band, 3 stations: both ribs are present (14 triangles)
+  ok    coarse band, 3 stations: the ribs stand clear of the cut plane (3.0 mm)
+  ok    one cell with dihedral: a cage was built (22 tris)
+  ok    one cell with dihedral: no degenerate triangles (0)
+  ok    one cell with dihedral: no coplanar triangle overlaps (0)
+  ok    one cell with dihedral: the aft wall spans every station and both ribs are filled
+  ok    one cell with dihedral: both ribs are present (20 triangles)
+  ok    one cell with dihedral: the ribs stand clear of the cut plane (3.0 mm)
+  ok    section lifted from the wing layer
+  ok    lampFit lifted from the light layer
+  ok    one cell, dihedral 3 deg: the bay reports a section (2 stations)
+  ok    one cell, dihedral 3 deg: a lamp was fitted (r = 43.3 mm)
+  ok    one cell, dihedral 3 deg: the reflector is inside the aerofoil (worst -7.6 mm, negative is clear)
+  ok    one cell, dihedral 3 deg: and it stops short of the aft wall
+  ok    one cell, flat: the bay reports a section (2 stations)
+  ok    one cell, flat: a lamp was fitted (r = 44.3 mm)
+  ok    one cell, flat: the reflector is inside the aerofoil (worst -7.9 mm, negative is clear)
+  ok    one cell, flat: and it stops short of the aft wall
+  ok    one cell, strong taper: the bay reports a section (2 stations)
+  ok    one cell, strong taper: a lamp was fitted (r = 35.5 mm)
+  ok    one cell, strong taper: the reflector is inside the aerofoil (worst -7.6 mm, negative is clear)
+  ok    one cell, strong taper: and it stops short of the aft wall
+  ok    deep setback: the bay reports a section (2 stations)
+  ok    deep setback: a lamp was fitted (r = 26.4 mm)
+  ok    deep setback: the reflector is inside the aerofoil (worst -33.3 mm, negative is clear)
+  ok    deep setback: and it stops short of the aft wall
+  ok    shallow setback: the bay reports a section (2 stations)
+  ok    shallow setback: a lamp was fitted (r = 35.4 mm)
+  ok    shallow setback: the reflector is inside the aerofoil (worst -7.5 mm, negative is clear)
+  ok    shallow setback: and it stops short of the aft wall
+  ok    wide bay, 4 cells: the bay reports a section (5 stations)
+  ok    wide bay, 4 cells: a lamp was fitted (r = 39.6 mm)
+  ok    wide bay, 4 cells: the reflector is inside the aerofoil (worst -7.6 mm, negative is clear)
+  ok    wide bay, 4 cells: and it stops short of the aft wall
+GATE BAY: PASS
+=== BEACON ===
+=== BEACON ===
+  ok    the flash law is lifted from _cage_light.js
+  ok    the beacon declares a rotation rate
+  ok    and it is a sane one for the type (20..90 rpm, got 45)
+  ok    at 45 rpm there is one flash per revolution (6 in 8 s, expected 6)
+  ok    at 30 rpm there is one flash per revolution (4 in 8 s, expected 4)
+  ok    at 90 rpm there is one flash per revolution (12 in 8 s, expected 12)
+  ok    four observers a quarter turn apart see the flash at four different moments (0.75, 0.50, 0.25, 0.00 turns)
+  ok    and each of them sees a full-brightness flash (1.00, 1.00, 1.00, 1.00)
+  ok    the beam points at the observer at the moment of the flash (8 bearings, within 2 degrees)
+  ok    it is bright for a short part of the turn (8.0% above half)
+  ok    the dome never goes black (floor 0.120)
+  ok    an observer directly above the beacon sees no sweep, only the dome
+  ok    rpm 0 holds the phase still (no flash)
+GATE BEACON: PASS
+[run_gates] 8/25 jobs done · running ENGUNITS 330 s, PARTS 6 s
+=== PARTS ===
+selftest caught  taper eye test, the inner skin pushed outside the outer (rod + taper panels)
+  selftest caught  taper eye test, the inner skin pushed outside the outer (the Chinook)
+  WS-103 ok   follow = the corners, bit for bit (the Chinook, derived top 0.905)
+  WS-103 ok   top set to 0.655: 154 -> 155 members, 1 across at that height
+  WS-103 ok   the lowered cover faces out: 196 rays, 0 met a back face
+  9 assemblies, 51 parts, 1695 rows, 87 sections over 17 shapes
+  body by zone: tail 704, boom 520, pax 456, cabin 784, nose 544, aftCabin 32, aftDeck 24
+  joint by zone: pax 28593, cabin 54811, nose 5432, aftCabin 731, aftDeck 411
+  waistband by zone: tail 224, boom 112, pax 160, cabin 272, nose 136, taper 8, aftCabin 16, aftDeck 8
+  ceilingLoop by zone: tail 224, boom 112, pax 16, taper 8
+  floorLoop by zone: tail 240, boom 136, pax 160, cabin 272, nose 272, taper 8, aftCabin 16, aftDeck 8
+GATE PARTS: PASS
+[run_gates] 10/25 jobs done · running ENGUNITS 360 s, DESIGN 16 s
+[run_gates] 11/25 jobs done · running ENGUNITS 390 s, NEWPLANE 25 s
+[run_gates] 11/25 jobs done · running ENGUNITS 420 s, NEWPLANE 55 s
+[run_gates] 14/25 jobs done · running ENGUNITS 450 s, STRUTOPT 4 s
+[run_gates] 18/25 jobs done · running ENGUNITS 480 s, SITE 19 s
+=== ENGUNITS ===
+PASS 1 the mapping: 20 engMount layouts and row variants name their units by the user's kinds
+PASS 1 the four is ONE wing unit, 2 per wing at engNacAt and engNacAt2; the pair's station is engNacAt
+PASS 1 the fin engine: in a nacelle when engFinFwd > 0
+PASS 1 a cage that carries its own list (E1 on) is read as it is, not derived
+PASS 2 the engine count from the list: 0:1 1:1 2:1 3:2 4:2 5:3 6:4 7:2 8:1 (the tandem 2, was 1 in the old table)
+PASS 2 the engine layer counts from the list and says the fin's own reason (no more "no wing to hang the nacelles on" for a fin or a tandem)
+PASS 3 the tree: one part per further unit, after unit 1's rows and before the fuel, claiming no row; Engine 1 named by its kind only with more than one engine
+PASS 3 the tree goes back to the declared table exactly (engine off, or one engine): no part left, the name restored
+PASS 3b the editor has the block that redraws a changed engine list
+PASS 3b Engine 2 selected, a plane without one loaded: Engine 1 is selected and drawn
+PASS 3b ...a plane whose second unit is another: drawn again under its new name
+PASS 3b the same engines: nothing is drawn again
+PASS 3b a slider in hand is not pulled away: the redraw waits for the release
+PASS 3b ...and a menu pressed holds nothing back
+PASS 3b a single engine, any mount: the panel it always had
+PASS 3b the editor has the memory of what a selection shows
+PASS 3b another plane's second unit heads its own section
+PASS 3b ...and the whole powerplant shows this plane's engines
+PASS 4 no code writes a cage's engUnits in E0 (static scan of tools, src/viewer, src/core)
+PASS 5 every official row has its card file (36 of 36)
+PASS 5 the base layers (c1d0e0def: _cage_cowl.js, _cage_eng.js, _cage_parts.js) load from git
+PASS 5 every card and layout loads through the game's chain, both sides
+PASS 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 49 of 49 (36 official planes + 13 engine layouts), 486 s
+PASS 5 the join's errors are the base's, but for the lost-engine reasons E0 fixed
+PASS 5 no card's spec carries a cage engUnits
+
+GATE ENGUNITS: PASS
+=== SHOULDER ===
+PASS stock                    parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  45 ms
+PASS wide cabin               parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  26 ms
+PASS narrow cabin             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  21 ms
+PASS no pax bay               parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 400/400 cm3  26 ms
+PASS two pax bays             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  22 ms
+PASS two pax, cabin run       parts 6 (1/-1)  faces 1032  open 0 over 0  nan 0  vol 574/574/425/574/574/425 cm3  32 ms
+PASS bubble                   parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 431/431 cm3  26 ms
+PASS bubble + door            parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 428/428 cm3  28 ms
+PASS open canopy              parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 427/427 cm3  23 ms
+PASS mirrored pod             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 404/404 cm3  27 ms
+PASS pod + bubble             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 406/406 cm3  28 ms
+PASS pod, cabin run           parts 4 (1/-1)  faces 944  open 0 over 0  nan 0  vol 404/404/404/404 cm3  27 ms
+PASS pod + bubble, cabin run  parts 4 (1/-1)  faces 944  open 0 over 0  nan 0  vol 406/406/406/406 cm3  25 ms
+PASS no door                  parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 428/428 cm3  20 ms
+PASS sill down                parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  23 ms
+PASS exploded                 parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  28 ms
+PASS round + tube             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  42 ms
+PASS round bottom + wood      parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  27 ms
+PASS drawn pax, cabin run     parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  39 ms
+PASS no dash                  parts 4 (1/-1)  faces 704  open 0 over 0  nan 0  vol 427/101/427/101 cm3  91 ms
+PASS no interior              parts 4 (1/-1)  faces 704  open 0 over 0  nan 0  vol 427/101/427/101 cm3  22 ms
+PASS wide lip                 parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 1069/1069 cm3  17 ms
+PASS narrow lip               parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 472/472 cm3  19 ms
+--- door panel
+PASS stock                    panels 2
+PASS no shoulder              panels 2
+PASS wide cabin               panels 2
+PASS narrow cabin             panels 2
+PASS pax door                 panels 4
+PASS exploded                 panels 2
+PASS sill down                panels 2
+PASS round + tube             panels 2
+PASS wood                     panels 2
+PASS aluminium                panels 2
+PASS no interior              panels 2
+PASS deep margin              panels 2
+PASS no pocket                panels 2
+  seat vs panel face (page scale): face 338 mm, side-by-side seat edge 353 mm, single 240 mm — the seat is already through the liner on this cabin
+--- throttle
+PASS stock station, W 0.07    closed true  slot none
+PASS up 0.40, W 0.05          closed true  slot face  z 2.417..2.499  clipped at the edge
+PASS up 0.40, W 0.07          closed true  slot none
+PASS up 0.55, W 0.07          closed true  slot top  z 2.342..2.394  clipped at the edge
+PASS up 0.55, W 0.10          closed true  slot top  z 2.342..2.394  clipped at the edge
+PASS stock station, W 0.07 (flat flank) closed true  slot none
+PASS up 0.40, W 0.05 (flat flank) closed true  slot face  z 2.417..2.483  clipped at the edge
+PASS up 0.40, W 0.07 (flat flank) closed true  slot none
+PASS up 0.55, W 0.07 (flat flank) closed true  slot top  z 2.367..2.506
+PASS up 0.55, W 0.10 (flat flank) closed true  slot top  z 2.367..2.506
+GATE SHOULDER: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 313 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== SPITFIX ===
+FORE
+  ok     the FIREWALL-REACH floor is -2.5 m (xLE, the big box, placeDx)
+  ok     a leading edge 2.4 m ahead of the firewall flies there (-2.4)
+  ok     one 2.6 m ahead is held at the floor (-2.5)
+  ok     the Spitfire's 1.6 m ahead (the old floor's 1.2 held it) flies there
+  ok     the editor's fore / aft row reaches 3.0 m forward
+SHAFT
+  ok     the stock build is a nose engine (the fixture)
+  ok     absent and 0 resolve to no key
+  ok     shaftDy 0 builds the absent build to the bit
+  ok     the flange pair (thrust nodes, blades) rides the shaft 0.15 m up (0.360,0.360 -> 0.510,0.510)
+  ok     the thrust is applied on those nodes (refs.engine)
+  ok     the engine's own mass stays on the crank (CGE 0.360, 90.4 kg)
+  ok     the CG does not move fore / aft (only the bearers' length: 0.16 kg, -0.3 mm)
+  ok     the disc's ground clearance rises with the hub (0.300 -> 0.450 m)
+  ok     the thrust aid's line stands on the shaft (0.360 -> 0.510)
+  ok     a pusher entry drops it (the single nose mount's row)
+  ok     held to 0.4 m
+  ok     the editor's row (-0.4..0.4 m) and its default 0
+  ok     the row has its home in the parts table
+  ok     the join writes engines[0].shaftDy
+  ok     the cone, the blades, the reduction case and the flange are drawn on it
+WHEELS
+  ok     mains drawn 1.017 m ahead of the firewall fly there (was held at -0.50)
+  ok     past the FIREWALL-REACH they are held at it (-2.5)
+  ok     the frame's axles stand where the wheels are drawn (-1.000,-1.000 / -1.430,-1.430)
+  ok     the wheels 0.43 m forward move the CG -20.3 mm (the axles' 14.8 kg x 0.43 m / 463 kg = -13.8 mm; the legs and braces lengthen with them) - centimetres, not a metre
+BALLAST
+  ok     the water is billed as payload, capacity x fill (180.0 kg)
+  ok     the flown mass carries it (460 -> 675 kg: the water and its tanks)
+  ok     the aids' corners and the shakedown's envelope both answer
+  ok     every corner within 3.0 % of the chord of the envelope's (solo · full fuel 0.953/0.953, solo · reserves 0.998/0.998, full cabin · full fuel 1.000/0.953, full cabin · reserves 1.043/0.998)
+  ok     the drawn loading's corner (solo · full fuel) weighs what flies (675 / 675 kg)
+  ok     the range brackets the flown CG 0.953 (0.953 .. 0.998)
+  30 of 30 checks
+GATE SPITFIX: PASS
+=== NEWPLANE ===
+1 RULE UNITS
+           N4 - cards whose disc strikes the wing, greyed by the user's call: pusherPod:wing=high; mw5:engArch=wingTop
+           authored cards outside the chooser (kept as cards): chinook:wing=high/gear=tail; spitfire:engType=vee; roadster:engType=vee; archaeopteryx:wing=high/gear=mono
+  ok     the main choices are 10-15 steps (14)
+  ok     every option carries its SVG symbol and a label
+  ok     the propeller's blades are not a choice (the user: "not key")
+  ok     the first-launch chooser never opens by itself on a rig (webdriver / HeadlessChrome; ?newplane=1 forces it)
+  ok     the chooser never opens after a roll-out's run or once a build was made (NEWPLANE-LATE)
+  ok     every non-authored archetype's choice set is offered (21 cards)
+  ok     the non-authored cards are the generator's outputs (21 cards; authored cub, tigermoth, stearman, camel, jodel, c172, chinook, spitfire, roadster, archaeopteryx, ls4, skymaster, pushPull)
+  ok     CM: lofted single boom greyed for a pusher
+  ok     CM: a single rod greyed for a push-pull
+  ok     CM: T- and V-tails greyed on twin booms
+  ok     N4: the over-the-wing engine and a pusher under a high wing / parasol greyed (the disc strikes the wing), a low-wing pusher offered
+  ok     a nose engine keeps the lofted body
+  ok     greys read only earlier steps (the order contract)
+  ok     one cowl preset per engine type (electric->electric inline->inline flat->flat vee->vee radial->radial turbine->turbine)
+  ok     the pusher's preset is its type's, marked @pusher
+  ok     the aero nose when nothing is on it (pusher): collapse 0.98, 3 rings, ease 0.3
+  ok     the aero nose when nothing is on it (twin): collapse 0.98, 3 rings, ease 0.3
+  ok     the aero nose when nothing is on it (four): collapse 0.98, 3 rings, ease 0.3
+  ok     a nose engine keeps its firewall face
+  ok     the pusher wears a back cowl, the block rows at 0 (FINISH-4)
+  ok     the fin choices are the FIN_ARCH presets, all of them
+  ok     wing preset rect: {"wgPlan":0,"wgCrankAt":0,"wgTipX":0,"wgTip":2,"wgChordTip":1.6}
+  ok     wing preset taper: {"wgPlan":0,"wgCrankAt":0,"wgTipX":0.15,"wgTip":2,"wgChordTip":0.99}
+  ok     wing preset hershey: {"wgPlan":0,"wgCrankAt":0.42,"wgCrankChord":1.6,"wgCrankX":0,"wgDihedralOut":3,"wgTipX":0.3,"wgTip":1,"wgChord
+  ok     wing preset elliptic: {"wgPlan":1,"wgPlanAxis":0.3,"wgCrankAt":0,"wgTipX":0}
+  ok     wing preset swept: {"wgPlan":0,"wgCrankAt":0,"wgTip":1,"wgTipX":1.1,"wgChordTip":0.88}
+  ok     wing preset cranked: {"wgPlan":0,"wgCrankAt":0.6,"wgCrankChord":1.6,"wgCrankX":0,"wgDihedral":0,"wgDihedralOut":14,"wgTipX":0.16,"w
+  ok     a bubble over a turtledeck: the G267 bubble (bubH 0.79)
+  ok     an open cockpit has no hood (the bubble falls back to its screens)
+  ok     WS-011: a new plane's boom heights follow and its boom-root ring meets the cabin (top and bottom within 20 mm)
+  ok     colour into paint + the body sections, material into intCons
+  ok     every offered engine type has a catalogue model for the class
+  ok     a new single-seater carries a lead battery and a generator; the trainer and the sailplane write nothing
+  ok     40 random choice sets hold no greyed option
+2 THE FLOW (src/viewer/new_plane.js over a DOM stub)
+  ok     a candidate tile wears PLANE_THUMB's one picture when it answers, today's tile without it (with 1, without 0)
+  ok     the chooser: the official group first, then the candidates, each its word
+  ok     an official card opens through the candidate door, once
+  ok     the chooser opens full-screen and holds the render loop
+  ok     cancel leaves the stand untouched, the hold released
+  ok     the NEW button's chooser carries no offer
+  ok     the offer: one of yours and the Market, on the first screen
+  ok     the offer keeps the new-aeroplane door beside it
+  ok     a press on a plane of yours: the panel closed, the hold released, the host told; nothing built here
+  ok     Buy one: the panel closed, the host told
+  ok     All planes: the old door forwards to the Fleet screen (tab all), the chooser stays shut, nothing held or built
+  ok     All planes: no Fleet screen, no door (nothing half-opened)
+  ok     the NEW button still opens the chooser
+  ok     the chooser: the Cub-alike tile is the real Cub, its name and its picture (Q5)
+  ok     the chooser: a shape whose plane is not on the lists stays a shape
+  ok     the chooser: the Cub-alike opens the real Cub through the list door, nothing built (Q5)
+  ok     the shape query: the reason or null, nothing built (the FLEET greys with it)
+  ok     the shape door: a blocked shape answers its reason, nothing built
+  ok     the shape door: the Skymaster built once with the panel closed (the FLEET screen's door)
+  ok     every step answered by a tile, the summary reached (14 screens)
+  ok     nothing composed, built or loaded while choosing (bake 0, load 0)
+  ok     back / next move between the screens
+  ok     generate hands over: the chooser closed, the hold released, the editor on STRUCTURE
+  ok     ONE generate: one bake, one load, + one load for the fit pass that moved a leg (and none for the pass that did not) - bake 1, loads 2 fit {"s1Z":1.5,"passes":1}
+  ok     the spec on the stand says what was chosen (meta.newPlane)
+  ok     WS-001: New plane again after a generate - start / next and cancel are live
+  ok     WS-001: the second chooser moves forward (start -> the first step)
+5 THE FIRST VISIT (WS-450: the Cub, not the chooser)
+  ok     a first visit (no build saved) stands the plane list's Cub, the chooser closed (WS-450)
+  ok     a rig's first visit with ?newplane=1: the Cub, the chooser closed (WS-450)
+  ok     no Cub in the list: the chooser opens as before
+  ok     a plane list that never answers: after 8 s the chooser opens, no Cub stood under it
+3 ONE JOINED BUILD (a tricycle: the user's "tricycles that make sense"; the rest: --builds, full tier)
+  ok     fixed tricycle, LSA: {"model":"rotax 912 (flat)","cowl":"flat","fit":{"s1Z":1.723,"s1Drop":0.457,"passes":3,"s2Drop":0.518},"engines":1,"empty":254.65,"gross":396.45,"Vs":70.45,"TORun":132,"climb":5.39,"sm":0.29,"deck":1.21,"propClear":0.37, (21.8 s)
+4 SEEDED RANDOM BUILDS (pre-join) - seed 20810 (NEWPLANE_SEED=20810 replays it)
+  ok     random 20810#0: composed and built (eab pusher inline mid tail, empty 352 kg)
+  ok     random 20810#1: composed and built (n23 four inline parasol floats, empty 464 kg)
+  ok     random 20810#2: composed and built (ul1 pusher inline mid floats, empty 301 kg)
+  ok     random 20810#3: composed and built (ulm pushPull inline biplane floats, empty 632 kg)
+  ok     random 20810#4: composed and built (eab pusher electric low floats, empty 258 kg)
+  71 ok, 0 failed, 76.2 s
+GATE NEWPLANE: PASS
+=== VIEW ===
+ok     the editor shows 19 controls that draw the build
+  ok     every display control is either neutralised or exempt
+  ok     no control is both neutralised and exempt
+  ok     no control is neutralised twice
+  ok     every decided control is one the editor really shows, or says why not
+  ok     and a control marked as not offered really is not in the rail
+  ok     and it says WHY it is not offered
+  ok     every neutralised control has a get, a set and a constant neutral
+  ok     the editor declares its quick actions
+  ok     every quick action presses a row the rail also offers
+  ok     and one that presses no row says what state it drives, and why
+  ok     every exemption carries its reason
+  ok     the capture forces the WHOLE table to its neutrals, not named knobs
+  ok     ...and puts the whole table back
+  ok     ...in a finally AROUND the whole capture, so a throw cannot strand the builder in a neutralised view
+  ok     the capture asks for the neutral state
+  ok     ...and NEVER restores inside itself — that is where the prop pivot was read out of a scene that had already been put back
+
+14 controls neutralised, 7 exempt, over 19 the editor shows
+GATE VIEW: PASS
+=== STRUT ===
+24 seeds x 18 fitting rules · body 5.40 m with a chine
+GATE STRUT: PASS
+=== STRUTOPT ===
+1. absent rows are the old bytes
+  ok   cub: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
+  ok   cub: no member, ref or param carries the new fields
+  ok   cessna: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
+  ok   cessna: no member, ref or param carries the new fields
+  ok   ruckus: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
+  ok   ruckus: no member, ref or param carries the new fields
+2-4. every option on the Cub and the Ruckus
+  ok   cub struts 1 profiled jury wing: rigid (rank 297 / 297)
+  ok   cub struts 1 profiled jury wing: left / right mass symmetric
+  ok   cub struts 1 profiled jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 profiled jury wing: mass +0.92 kg (1.31 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 profiled jury wing: strut drag area +0.0033 m2 (the bill: 0.0033)
+  ok   cub struts 1 profiled jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 1 profiled jury cabin: left / right mass symmetric
+  ok   cub struts 1 profiled jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 profiled jury cabin: mass +3.23 kg (4.61 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 profiled jury cabin: strut drag area +0.0115 m2 (the bill: 0.0115)
+  ok   cub struts 1 tube jury none: rigid (rank 285 / 285)
+  ok   cub struts 1 tube jury none: left / right mass symmetric
+  ok   cub struts 1 tube jury none: same nodes and mass (a section is no member)
+  ok   cub struts 1 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 tube jury none: strut drag area +0.3159 m2 (the bill: 0.3159)
+  ok   cub struts 1 tube jury wing: rigid (rank 297 / 297)
+  ok   cub struts 1 tube jury wing: left / right mass symmetric
+  ok   cub struts 1 tube jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 tube jury wing: mass +0.92 kg (1.31 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 tube jury wing: strut drag area +0.3520 m2 (the bill: 0.3520)
+  ok   cub struts 1 tube jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 1 tube jury cabin: left / right mass symmetric
+  ok   cub struts 1 tube jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 tube jury cabin: mass +3.23 kg (4.61 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 tube jury cabin: strut drag area +0.4427 m2 (the bill: 0.4427)
+  ok   cub struts 2 profiled jury wing: rigid (rank 297 / 297)
+  ok   cub struts 2 profiled jury wing: left / right mass symmetric
+  ok   cub struts 2 profiled jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 profiled jury wing: mass +1.81 kg (2.58 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 profiled jury wing: strut drag area +0.0064 m2 (the bill: 0.0064)
+  ok   cub struts 2 profiled jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 2 profiled jury cabin: left / right mass symmetric
+  ok   cub struts 2 profiled jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 profiled jury cabin: mass +6.12 kg (8.72 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 profiled jury cabin: strut drag area +0.0218 m2 (the bill: 0.0218)
+  ok   cub struts 2 tube jury none: rigid (rank 285 / 285)
+  ok   cub struts 2 tube jury none: left / right mass symmetric
+  ok   cub struts 2 tube jury none: same nodes and mass (a section is no member)
+  ok   cub struts 2 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 tube jury none: strut drag area +0.6694 m2 (the bill: 0.6694)
+  ok   cub struts 2 tube jury wing: rigid (rank 297 / 297)
+  ok   cub struts 2 tube jury wing: left / right mass symmetric
+  ok   cub struts 2 tube jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 tube jury wing: mass +1.81 kg (2.58 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 tube jury wing: strut drag area +0.7403 m2 (the bill: 0.7403)
+  ok   cub struts 2 tube jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 2 tube jury cabin: left / right mass symmetric
+  ok   cub struts 2 tube jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 tube jury cabin: mass +6.12 kg (8.72 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 tube jury cabin: strut drag area +0.9091 m2 (the bill: 0.9091)
+  ok   ruckus struts 1 profiled jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 1 profiled jury wing: left / right mass symmetric
+  ok   ruckus struts 1 profiled jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 profiled jury wing: mass +0.63 kg (1.28 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 profiled jury wing: strut drag area +0.0032 m2 (the bill: 0.0032)
+  ok   ruckus struts 1 profiled jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 1 profiled jury cabin: left / right mass symmetric
+  ok   ruckus struts 1 profiled jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 profiled jury cabin: mass +1.63 kg (3.31 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 profiled jury cabin: strut drag area +0.0083 m2 (the bill: 0.0083)
+  ok   ruckus struts 1 tube jury none: rigid (rank 279 / 279)
+  ok   ruckus struts 1 tube jury none: left / right mass symmetric
+  ok   ruckus struts 1 tube jury none: same nodes and mass (a section is no member)
+  ok   ruckus struts 1 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 tube jury none: strut drag area +0.2729 m2 (the bill: 0.2729)
+  ok   ruckus struts 1 tube jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 1 tube jury wing: left / right mass symmetric
+  ok   ruckus struts 1 tube jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 tube jury wing: mass +0.63 kg (1.28 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 tube jury wing: strut drag area +0.3082 m2 (the bill: 0.3082)
+  ok   ruckus struts 1 tube jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 1 tube jury cabin: left / right mass symmetric
+  ok   ruckus struts 1 tube jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 tube jury cabin: mass +1.63 kg (3.31 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 tube jury cabin: strut drag area +0.3641 m2 (the bill: 0.3641)
+  ok   ruckus struts 2 profiled jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 2 profiled jury wing: left / right mass symmetric
+  ok   ruckus struts 2 profiled jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 profiled jury wing: mass +1.24 kg (2.52 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 profiled jury wing: strut drag area +0.0063 m2 (the bill: 0.0063)
+  ok   ruckus struts 2 profiled jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 2 profiled jury cabin: left / right mass symmetric
+  ok   ruckus struts 2 profiled jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 profiled jury cabin: mass +3.14 kg (6.37 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 profiled jury cabin: strut drag area +0.0159 m2 (the bill: 0.0159)
+  ok   ruckus struts 2 tube jury none: rigid (rank 279 / 279)
+  ok   ruckus struts 2 tube jury none: left / right mass symmetric
+  ok   ruckus struts 2 tube jury none: same nodes and mass (a section is no member)
+  ok   ruckus struts 2 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 tube jury none: strut drag area +0.5763 m2 (the bill: 0.5763)
+  ok   ruckus struts 2 tube jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 2 tube jury wing: left / right mass symmetric
+  ok   ruckus struts 2 tube jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 tube jury wing: mass +1.24 kg (2.52 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 tube jury wing: strut drag area +0.6456 m2 (the bill: 0.6456)
+  ok   ruckus struts 2 tube jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 2 tube jury cabin: left / right mass symmetric
+  ok   ruckus struts 2 tube jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 tube jury cabin: mass +3.14 kg (6.37 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 tube jury cabin: strut drag area +0.7515 m2 (the bill: 0.7515)
+5. keys
+  ok   genStolCageOff drops the strut rows at 0
+  ok   ...and keeps them when set
+GATE STRUTOPT: PASS
+=== WIRES ===
+the stock build: stab skin steel, tail brace wires 6.02 m, billed 0.0241 m2
+  ok     1. the stock (fabric) stab pays its four wires, the old sum: length x wireD x 1.0
+  ok     1. ...and genTailBraced says so
+  ok     2. a alloy stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a alloy stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     2. a carbon stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a carbon stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     2. a glass stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a glass stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     3. the row "none" on a fabric stab takes them off, and nothing else
+a biplane: flying / landing wires 25.12 m; truss 0.1459 m2 round, 0.0806 streamline
+  ok     4. the biplane has its wires (25.1 m)
+  ok     4. streamline wires take (cdRound - cdStream) x length x wireD off the truss, the struts untouched
+  ok     4. a round cable is the Cd 1.0 it always was
+  ok     4. ...the structure the same
+  ok     4. the resolved spec states it only when set
+  ok     5. clampSpec deletes anything but the stated values (absent = the default)
+  ok     5. the stock spec carries no tail.brace
+  ok     5. genStolCageOff drops the two rows at 0
+  ok     5. ...and keeps them when set
+  ok     6. the bench certificate (benchFingerprint): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the certificate rule (certStrip -> certMajorOf): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the procurement (procureFp): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the procurement, first scheme (procureFpP1): wireSection null and tail.brace null hash as the absent keys (0a63223e)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the Tiger Moth, Stearman and Camel cards state streamline wire (their bpWireSec row: tigermoth stearman camel)
+GATE WIRES: PASS
+=== PROPFIT ===
+the stock: 2-blade wood 1.88 m on 48.5 kW; design top speed 156 km/h, cut for 156, efficiency there 0.744; Tstatic 1202 N, kV2 0.1964 (it was 0.1941), redline speed 156
+  ok     1. the stock keeps its class's static thrust to the bit (1201.9 N)
+  ok     1. ...and its thrust within 5 % of the old curve from standing to its top speed (worst 0.5 %)
+  ok     1. the def flies the fitted numbers (params.prop)
+  ok     2. at the design speed the thrust is the actuator disc's at the blade's efficiency
+  ok     2. ...an efficiency of 0.744 there (wood: 0.70-0.76, under the blade's own 0.79)
+  ok     3. alu blades stand as the wooden ones do
+  ok     3. ...and deliver 6.4 % more thrust power at their design point (the blade efficiencies' ratio: 6.3 %)
+  ok     3. carbon blades stand as the wooden ones do
+  ok     3. ...and deliver 6.4 % more thrust power at their design point (the blade efficiencies' ratio: 6.3 %)
+  ok     4. the stock: the law stays within 3 % of the disc's thrust from standing to 1.5 x its design speed (worst 1.000)
+a slow one: design top speed 105 km/h; Tstatic 1368 N (its class: 1202)
+  ok     4. a slow aeroplane: the law stays within 3 % of the disc's thrust from standing to 1.5 x its design speed (worst 1.031)
+  ok     4. the draggy airframe's design top speed is the lower one (105 against 156 km/h)
+  ok     4. ...and its static thrust is at least its class's
+  ok     4. a faster one (IO-360, metal): the law stays within 3 % of the disc's thrust from standing to 1.5 x its design speed (worst 1.003)
+  ok     5. a standard propeller's redline speed is its aeroplane's design top speed (156 km/h)
+  ok     5. flat out at the redline speed the shaft turns its rated 2300 rpm (2300.0)
+  ok     5. ...and 2116 standing (staticK, as ever)
+  ok     5. past it the tachometer stays on the redline
+  ok     5. below the redline speed the thrust is the law's own, to the bit
+  ok     5. past it the thrust is held (555 N of the law's 625 at 195 km/h)
+  ok     5. a lower rpm limit (0.92 of rated) holds it sooner (757 against 903 N at 140 km/h)
+  ok     5. flown past the redline speed at full throttle the shaft reads 2300 rpm (rated 2300)
+  ok     6. standing: climb 1335 > standard 1202 > cruise 1058 N
+  ok     6. cut for: climb 133 < standard 156 < cruise 172 km/h
+  ok     6. the climb propeller meets its redline before the top speed (125 of 156), the cruise one never in level flight (179)
+a governed one: r1830_hs23e50 (895 kW, 2 wood blades, D 3.40 m); design top speed 375 km/h; static cap 16977 N, efficiency at the top speed 0.770
+  ok     7. a governed propeller (r1830_hs23e50) carries the disc law (params.prop.cs) and no redline speed
+  ok     7. its static cap is fm 0.65 x the blade-count factor of the ideal (16977 N, under the disc's own 22321)
+  ok     7. standing, the sim pulls the cap (16977 N)
+  ok     7. ...and at every speed to 1.3 x its top speed the thrust is min(cap, the disc's) (worst 2.2e-16)
+  ok     7. its efficiency climbs with the speed and stays under the blade's 0.79 (0.780 at 1.3 x the top speed)
+  ok     7. the published quadratic is the estimate through the disc at 0.4 x and 1 x the design top speed
+  ok     7. ...and the def carries it (params.prop.Tstatic, kV2)
+  ok     7. in thin air (3000 m) it pulls less at the same speed (6753 against 8078 N at 300 km/h)
+  flown at 300 km/h, full throttle: thrust 8078 N (the disc in that air: 8078)
+  ok     7. flown at full throttle the thrust is the disc's (within 2 %: the spool and the step's own speed)
+  ok     7. its governor holds the rated 1517 rpm standing and at the top speed
+  ok     7. the R-1830 / Hamilton Standard 23E50 row is governed
+  ok     7. a fixed-pitch build carries no disc law
+  (no unpowered build from the stock spec: row 7b not read)
+  ok     8. the built spec rebuilds the same propeller
+GATE PROPFIT: PASS
+=== IDLEPROP ===
+ok     1. flown at full throttle the thrust is the law's own (1025.1 N at 30 m/s; no idle term: x (1 - 1))
+  ok     1. standing with the throttle closed the thrust is zero (0.0e+0)
+  ok     2. the throttle closed at 30 m/s: -76.5 N = -0.05 x q A (-76.5)
+  ok     2. half throttle: half the law's less half the idle drag (474.3 N)
+  ok     2. sim.idleDragAt is that drag (76.5 N)
+  (no engine switch on the sim API from here: the dead-engine row read through genPropIdleK)
+  ok     3. a piston's fixed pitch: run 0.05, dead 0.1, stopped 0.04
+  ok     3. an electric motor's, driven or not: 0.03
+  ok     3. a governed propeller: 0.05 turning, 0.02 on a dead engine
+  ok     3. no propeller, no drag
+  ok     3. flown, an electric build with the throttle closed: -46.9 N = -0.03 x q A
+  ok     4. at the cruise throttle (0.690) the thrust is the cruise drag (625 against 625 N)
+  ok     4. the approach's available thrust carries the idle drag (1129 = 1074 + 55 N)
+  ok     4. ...and so does its drag (526 N)
+the stock's best glide: clean 9.65, throttle closed 8.76, engine dead 8.08
+  ok     5. dead < closed < clean, and the dead-engine glide within a quarter of the clean one
+  ok     6. thirty seconds flown with the throttle closed stay finite (the thrust down to -121 N, the wash finite)
+GATE IDLEPROP: PASS
+=== DRAGROWS ===
+the float Super Cub: floats 0.195 m2 (2 x 0.25 x 0.74 x 0.53), struts 0.115 (19.2 m), lift struts 0.040; gear row 0.350
+  ok     1. the floats and their struts are billed as stated
+  ok     1. the gear row is the floats, their struts and the lift struts - no wheel, no leg
+  ok     1. ...where it was a phantom wheeled gear (0.202 m2)
+  ok     2. the stock landplane: its gear row is genGearCdA's own, and it carries none of the three keys
+  ok     3. the Super Petrel is a hull (gear.hull) and says so (hullK 1.5)
+  ok     3. its body row is hullK x the wetted build-up (0.164 = 1.5 x 0.109 m2)
+the Stearman-alike: a bare radial, its disc over 51 % of the body's frontal; body 0.361 -> 0.315 m2
+  ok     4. a bare radial on the nose: the body row less the form share its disc covers (0.047 m2)
+  ok     4. an inline engine's body is whole (the Tiger Moth-alike)
+  ok     4. a measured cowl's body is whole (the Camel-alike: cooling by momentum)
+GATE DRAGROWS: PASS
+=== REF ===
+pa18: 13 groups, 20777 verts, 33530 tris · span 10.713 m · length 6.925 m · height 2.699 m (measured, not checked) · minY -1.3516
+  c172: 27 groups, 120079 verts, 185624 tris · span 10.998 m · length 8.229 m · height 2.673 m (measured, not checked) · minY 0.0098
+  d112: 27 groups, 86654 verts, 115458 tris · span 8.211 m · length 6.495 m · height 2.072 m (measured, not checked) · minY -1.0380
+  pio200: 18 groups, 32863 verts, 39080 tris · span 7.509 m · length 6.037 m · height 2.699 m (measured, not checked) · minY -1.1006
+  c195: 34 groups, 168905 verts, 189180 tris · span 10.980 m · length 8.249 m · height 3.302 m (measured, not checked) · minY -1.6553
+  da40: 41 groups, 80130 verts, 96656 tris · span 11.899 m · length 8.087 m · height 2.175 m (measured, not checked) · minY -0.9888
+  g115: 39 groups, 76091 verts, 69024 tris · span 10.010 m · length 7.807 m · height 2.815 m (measured, not checked) · minY -1.3986
+  stemme: 37 groups, 23902 verts, 34177 tris · span 17.927 m · length 8.465 m · height 2.428 m (measured, not checked) · minY -1.1968
+  guepard: 26 groups, 29973 verts, 42784 tris · span 9.790 m · length 5.998 m · height 2.487 m (measured, not checked) · minY 0.0000
+  yak18t: 59 groups, 61151 verts, 79536 tris · span 11.135 m · length 8.389 m · height 3.407 m (measured, not checked) · minY -1.7205
+  eiii: 12 groups, 90403 verts, 98768 tris · span 9.445 m · length 7.172 m · height 2.676 m (measured, not checked) · minY -1.1974
+  pa28: 42 groups, 81561 verts, 89152 tris · span 10.546 m · length 7.154 m · height 2.726 m (measured, not checked) · minY -1.3983
+  13 presets, 12 with geometry, 7 spec doors held shut
+GATE REF: PASS
+=== BLUEPRINT ===
+frames: worst round-trip 6.4e-14 px · fixture: 8.00 mm/px · length 6.984 m · span 10.757 m · ground 12.00 deg nose-up · 3 views
+  library: chinook2s 5.33 m long · 11.36 m span · 6.9 deg · NOT FOR RELEASE
+  library: 1 entry marked release: false (chinook2s) - delete the row, its image and its CREDITS line before a release
+GATE BLUEPRINT: PASS
+=== REFBLOCK ===
+ok   table -> desk -> table, the PC-6 as fitted: every pixel at the same metres (worst 0.0e+0 m)
+  ok   table -> desk -> table, the PC-6 tilted 4.8 deg: every pixel at the same metres (worst 3.1e-15 m)
+  ok   table -> desk -> table, the PC-6 stretched 3 % down the sheet: every pixel at the same metres (worst 0.0e+0 m)
+  ok   table -> desk -> table, the PC-6 mirrored: every pixel at the same metres (worst 8.3e-17 m)
+  ok   table -> desk -> table, the PC-6 turned a quarter more: every pixel at the same metres (worst 8.9e-16 m)
+  ok   desk -> table: 360 sheet pixels over every turn and mirror map where the desk maps them (worst 4.0e-15 m)
+  ok   a view's paper is its extent, straight in its own metres at any cut angle (worst 0.10 mm)
+  ok   the fixture's three views each have a table projection
+  ok   the side view's origin is its nose, mid-height (0.0e+0,0.0e+0)
+  ok   the side view's tail is the desk's own length aft (6.9840 vs 6.9840 m)
+  ok   the front view's hub stands as high over its ground as the side view's origin (0.6888 vs 0.6888 m)
+  ok   the nudge moves the drawing by its metres (0.037000, -0.052000)
+  ok   a figure typed: a number, a decimal comma, nothing
+  ok   a range, and its middle
+  ok   words are kept as typed
+  ok   a new figure takes the form's unit and says who typed it
+  ok   an emptied box takes the figure away (partial, never a guess)
+  ok   the PC-6's basic operating mass answers for its empty mass
+  ok   an edited figure keeps its own unit and source
+  ok   the plaque: a figure matched is a match
+  ok   the plaque: 5 % long is red on a length (2 % plain, 5 % amber)
+  ok   the plaque: the empty mass read off its alias (the basic operating mass)
+  ok   the plaque: a figure the comparison has no number for is left out
+  ok   the plaque: feet and knots converted, a range matched inside, words never compared
+  ok   the plaque: an unknown unit is left out, never guessed
+  ok   the plaque: no reference, no rows
+  ok   collect in the mount's frame reads the parked aeroplane as the one at rest (worst 9.4e-16 m)
+  ok   the read in 14 slices is the whole read, byte for byte (4461 triangles)
+  ok   the raster in slices of 97 triangles is the whole raster
+  ok   the edges in bands of 13 rows are the whole edges
+  ok   the guide names its rows for the side, top and front steps
+  ok   the guide's side step: 25 rows, each a row of the part table
+  ok   the guide's top step: 17 rows, each a row of the part table
+  ok   the guide's front step: 7 rows, each a row of the part table
+  ok   the guide's 9 quick figures are the form's own
+  ok   the column is cut by the panel's own visibility pass (editor.js applyVis reads the guide's set)
+  60 table pixels round-tripped, worst 3.1e-15 m
+GATE REFBLOCK: PASS
+=== SITE ===
+262 checks
+GATE SITE: PASS
+=== HONESTY ===
+STAND: 24 placements (2 builds x every Jolene stand, HOME walked to HD 20 and 26): the lowest contact within 0.0 cm of 1 cm clear, settle <= 6.3 cm (the sag); the pre-G700 walked placement caught 4/4; TAS at rest in calm stock 0.00, cessnaMetal 0.00 km/h
+WIRING: applyRoute reads the walked stand's ground and seats the wheels
+GARAGE: the overflow bar counts only rows it would show (pools: materials, decals; retired: dims box)
+90 checks, 0 failed
+GATE HONESTY: PASS
+[run_gates] 24/25 jobs done · running PREMISES 24 s
+[run_gates] 24/25 jobs done · running PREMISES 55 s
+[run_gates] 24/25 jobs done · running PREMISES 85 s
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== BLDLIGHT ===
+WARN 1 (WS-150, 1 Dec 2026, the user to rule: QUESTIONS-FOR-USER-2026-12-01 q10): 24 bags under 2 % - HOUSE_GEN|shore cabin|deck 0.57 %; HOUSE_GEN|modern dark|metal 0.58 %; HOUSE_GEN|lighthouse|metal 0.58 %; HOUSE_GEN|lighthouse octagon|metal 0.58 %; HOUSE_GEN|school|metal 0.58 %; HOUSE_GEN|police|metal 0.58 %; HOUSE_GEN|bear tours|deck 0.57 %; HOUSE_GEN|vet clinic|metal 0.59 %; HOUSE_GEN|garage|deck 0.57 %; HOUSE_GEN|woodshed|deck 0.57 %; HOUSE_GEN|saltbox farmhouse|deck 0.57 %; HOUSE_GEN|gambrel barn|siding 0.86 %; HOUSE_GEN|gambrel barn|deck 0.57 %; HOUSE_GEN|gambrel barn|siding2 0.86 %; HOUSE_GEN|gambrel barn|siding3 0.86 %; HOUSE_GEN|control tower|metal 0.58 %; HOUSE_GEN|flight service|metal 0.58 %; HOUSE_GEN|tram top station|deck 0.57 %; HOUSE_GEN|tram base station|deck 0.57 %; HOUSE_GEN|log cabin|deck 0.57 %; SHED_GEN|wood shed|siding 0.57 %; SHED_GEN|tool shed|siding 0.57 %; SHED_GEN|trapper cabin|siding 0.57 %; SHED_GEN|lean-to|siding 0.57 %
+  1: 1747 bags estimated; the darkest 0.57 % (HOUSE_GEN shore cabin deck)
+  2: meteo 96 % snow
+  2: HOME 0 % snow
+130 checks
+GATE BLDLIGHT: PASS
+=== PARKING ===
+ok   1 an area with parking fills with park spots  (3 of 12)
+  ok   1 the area's spots come first, before any apron or row spot
+  ok   1 every park spot's four corners inside the area
+  ok   2 parking.max caps the area (2), the field's max the list
+  ok   3 the same area without parking: no park spot
+  ok   4 a circle area (24-gon, r 20 m) fills, every corner inside the circle  (1)
+  ok   5 27_premises carries `parking` onto the paved polygon
+  ok   5 fleetField takes a parking area as its own
+  ok   5 the cook (paveOf) hands parking on to fleetSpots
+  ok   5 the editor's draw section has the parking row
+  ok   6 applyRoute starts from the chain (a tie-down spot still first)
+  ok   6 the front when it is free
+  ok   6 else the first free cooked spot, the parking areas first (hdg = -ry)
+  ok   6 else the line-up; the page says which (FLYDIY_START_WHY)
+GATE PARKING: PASS
+
+──────── summary ────────
+LODS      PASS    58.0 s
+VILLAGE   PASS   135.0 s
+BAY       PASS     0.1 s
+BEACON    PASS     0.1 s
+PARTS     PASS    10.5 s
+ENGUNITS  PASS   486.6 s
+SHOULDER  PASS    10.0 s
+DESIGN    PASS    21.4 s
+SPITFIX   PASS    13.2 s
+NEWPLANE  PASS    76.3 s
+VIEW      PASS     0.0 s
+STRUT     PASS     3.9 s
+STRUTOPT  PASS    12.5 s
+WIRES     PASS     0.9 s
+PROPFIT   PASS     1.6 s
+IDLEPROP  PASS     4.1 s
+DRAGROWS  PASS    15.9 s
+REF       PASS     1.3 s
+BLUEPRINT PASS     0.1 s
+REFBLOCK  PASS     0.2 s
+SITE      PASS    24.3 s
+HONESTY   PASS    97.4 s
+PREMISES  PASS    99.1 s
+BLDLIGHT  PASS     7.1 s
+PARKING   PASS     7.4 s
+total           1087.0 s
+wall             585.0 s  (jobs 2)
+
+BATTERY: PASS
+=== CHUNK 4 exit 0
