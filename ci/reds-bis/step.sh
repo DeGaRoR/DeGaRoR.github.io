@@ -4,6 +4,7 @@
 cd "$ROOT/flyDiy" || exit 125
 s=$(git rev-parse --short=9 HEAD)
 d=$(git log -1 --format='%ad %s' --date=short | cut -c1-120)
+[ -n "${PRE:-}" ] && (cd "$ROOT" && bash -c "$PRE") >> "$OUTA/pre_$s.log" 2>&1   # (PRE: an optional edit before the build, put back by the reset below)
 node tools/build.js > /tmp/reds-bis/build.log 2>&1; b=$?
 if [ $b -ne 0 ]; then
   echo "$s BUILD FAIL $(tail -2 /tmp/reds-bis/build.log | tr '\n' ' ' | cut -c1-200) | $d" >> "$OUTA/steps.txt"
