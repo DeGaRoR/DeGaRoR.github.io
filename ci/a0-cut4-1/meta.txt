@@ -25,3 +25,4 @@ L14: 2026-12-23T17:15:22Z -> 2026-12-23T17:49:02Z exit 1: node tools/run_gates_l
 L15: 2026-12-23T17:49:08Z -> 2026-12-23T19:00:01Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FINALCLEAR,UNIFY,TOUR,ROUTE
 L16: 2026-12-23T19:00:05Z -> 2026-12-23T19:30:29Z exit 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TUTORFLY
 L17: NOT RUN - whole line skipped: FLOATDUP (SKIPPED-BROWSER): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATDUP
+L18: 2026-12-23T19:30:37Z -> 2026-12-23T19:39:33Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
