@@ -1,0 +1,19 @@
+DONE snow-cook-2b (* World · rocks & ground): one commit on top of 94418a34e (claude/snow-detail-1's head; no assets, no trond file).
+
+Re-cooked here at 07:57Z (the snow-cook-2 tree had been removed): ref b8b0f7994 (claude/snow-cook-src-2), npm (basis_universal 1.16.4-1), ground_tex_prep.js, tex_means.py, _groundlib_check.js --update, _ktx2_check.js: all exit 0; GATE KTX2: PASS. The same new snowNear names as snow-cook-2.
+
+== ADDED:
+  flyDiy/media/tex/ground/snowNear_kN_512.6d61aad5.ktx2
+  flyDiy/media/tex/ground/snowNear_layers_512.7349704b.gz.bin
+  flyDiy/media/tex/ground/snowNear_nor_gl_512.07ff1555.jpg
+== DELETED:
+  flyDiy/media/tex/ground/snowNear_kN_512.914c6f0a.ktx2
+  flyDiy/media/tex/ground/snowNear_layers_512.9b2b8948.gz.bin
+  flyDiy/media/tex/ground/snowNear_nor_gl_512.a235592a.jpg
+== CHANGED (only their snowNear lines; every trond line at its 94418a34e text; see manifests.diff):
+  flyDiy/src/viewer/ground_tex.js: the snowNear row (nor, layers, kN names); the cook's 2 trondSlab/trondFace rows restored
+  flyDiy/tools/perf/ground_layers_before.json: snowNear's N layer hash and snowNear's nor hash; restored to 94418a34e: trondSlab N, trondFace N, trondSlab nor, trondFace nor, and the "base" line (the cook re-dated it 2026-12-22 -> 2026-12-23; not a snowNear row)
+== NOT changed: flyDiy/src/viewer/tex_means.js - it has no snowNear row that moved (snowNear_diff's mean is unchanged). The cook only ADDED 76 non-snowNear rows to it (trondFace_diff and trondSlab_diff means + 74 media/tex/pier/* rows); none are committed. Say if you want the pier rows.
+== NOT committed: the cook's trondFace/trondSlab files (6 deleted, 6 added: kN, layers, nor_gl each); the shipped ones stay in place.
+
+Files: cook.txt, groundlib.txt, ktx2.txt, npm.txt, changed.txt (git status after the cook), manifests.diff.

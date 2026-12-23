@@ -1,0 +1,3 @@
+npm warn deprecated audio-decode@3.12.0: Deprecated: use @audio/decode (npm i @audio/decode). What changed: https://github.com/audiojs/decode/releases
+
+added 41 packages in 1s
