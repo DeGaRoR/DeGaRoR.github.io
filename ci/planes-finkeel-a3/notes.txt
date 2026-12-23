@@ -1,0 +1,1 @@
+FINKEEL: its own line is 'GATE FINKEEL: PASS (14 ok, 0 failed)' with '(exit code 0)', so per rule 4 the verdict is PASS. But run_gates' table prints 'FINKEEL   FAIL    46.4 s' (batch_01.log line 355): the runner does not accept the text after PASS. The gate's verdict line and the runner disagree; this is for the owner to resolve.

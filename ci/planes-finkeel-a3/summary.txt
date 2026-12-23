@@ -1,4 +1,4 @@
-PARTIAL planes-finkeel-a3: PASS 2 / FAIL 3 / NO VERDICT 0
+PARTIAL planes-finkeel-a3: PASS 5 / FAIL 7 / NO VERDICT 0
 
 HEAD 72527483cc79592897c6c7490193d4ed6b298b81, checked
 build: cd flyDiy && node tools/build.js rc=0 (uncommitted, never pushed): tools/flight_core.js (5229.6 KB), index.html (21227.3 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build cac97f40be1d (496 named inputs), 2958 ms
@@ -20,13 +20,26 @@ TAKEOFF: FAIL
   GATE TAKEOFF: FAIL
 STOL: FAIL
   GATE STOL: FAIL
-DESIGNCHECK: (not run yet)
-GEOPARITY: (not run yet)
-JOINPARITY: (not run yet)
-SPECFIX: (not run yet)
-TAILWHEEL: (not run yet)
-ARCHETYPES: (not run yet)
-GEN: (not run yet)
+DESIGNCHECK: FAIL
+  GATE DESIGNCHECK: FAIL
+GEOPARITY: PASS
+  GATE GEOPARITY: PASS
+JOINPARITY: FAIL
+  GATE JOINPARITY: 6 FAIL
+SPECFIX: PASS
+  GATE SPECFIX: PASS
+TAILWHEEL: FAIL
+  GATE TAILWHEEL: FAIL (1)
+ARCHETYPES: FAIL
+  GATE ARCHETYPES: PASS
+  GATE ARCHETYPES: PASS
+  GATE ARCHETYPES: FAIL (3)
+  GATE ARCHETYPES: FAIL (1)
+GEN: PASS
+  GATE GEN: PASS
+  GATE GEN: PASS
+  GATE GEN: PASS
+  GATE GEN: PASS
 JOIN: (not run yet)
 
 == FAIL rows, word for word ==
@@ -51,3 +64,23 @@ FINKEEL   FAIL    46.4 s
 REALBAND  FAIL   242.9 s
 DESIGNCHECK FAIL   146.5 s
 BATTERY: FAIL — never deliver red.
+-- batch_02.log
+  FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+FAIL Cub              node = page: n 97/97 nb 404/404 mass 476.959/477.299 kg, worst 6.73e-2 - FIRST: node 0 (S0BL).m 22.120236461270682 vs 22.12102814145292
+FAIL Jodel            node = page: n 115/115 nb 502/502 mass 469.468/469.732 kg, worst 7.37e-2 - FIRST: node 0 (S0BL).m 29.435747405253053 vs 29.43654713777305
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.360/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484599186081297 vs 8.477218907026227
+FAIL Cessna floats    node = page: n 134/134 nb 543/543 mass 951.043/951.334 kg, worst 2.44e-1 - FIRST: node 0 (S0BL).m 47.72633965167926 vs 47.72666713169788
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  FAIL   LS4-alike: the circuit completes — capsized
+TAILWHEEL FAIL   571.5 s
+JOINPARITY FAIL   161.7 s
+ARCHETYPES FAIL   956.8 s  [4 shards]
+BATTERY: FAIL — never deliver red.
+
+== notes ==
+FINKEEL: its own line is 'GATE FINKEEL: PASS (14 ok, 0 failed)' with '(exit code 0)', so per rule 4 the verdict is PASS. But run_gates' table prints 'FINKEEL   FAIL    46.4 s' (batch_01.log line 355): the runner does not accept the text after PASS. The gate's verdict line and the runner disagree; this is for the owner to resolve.
