@@ -193,7 +193,9 @@ function pageRows(S) {
   // user's "wait feedback when loading a plane") - the same load, the same arguments; the wrapper is allowed between them
   need('garage', /for \(const k in p\.over \|\| \{\}\) g\.spec\[k\] = Object\.assign\(\{\}, g\.spec\[k\], p\.over\[k\]\);\s*(?:w\.go\(\(\) => \{\s*)?loadSpec\(g\.spec, '', null, null, null, lvOf\(g\), g\.ref\)/, 'a row opens unnamed, no plaque, its sections laid over, with the file\'s own liveries and reference (PC6-LIVERIES, REF-WIZARD)');
   need('fleet', /g\.planeLists\(\)\.then\(l => \{ lists = l/, 'the Fleet reads the lists through the garage');
-  need('fleet', /if \(t\.kind === 'list'\) \{ if \(t\.why\) return; return loadNow\(\(\) => g\.openListed\(t\.p\)\)/, 'a list tile opens through the garage (openListed), behind the spinner');
+  // RE-PINNED (WS-550, 23 Dec): the load may sit inside fleet_screen.js guarded() - ONE question over unsaved work on the stand
+  // (A0: "losing a build silently is a bug"; GATE FLEET runs the question, Cancel and go on) - the same load, behind the spinner
+  need('fleet', /if \(t\.kind === 'list'\) \{ if \(t\.why\) return; return (?:guarded\(t, 'Load', \(\) => )?loadNow\(\(\) => g\.openListed\(t\.p\)\)/, 'a list tile opens through the garage (openListed), behind the spinner');
   need('fleet', /const CLASSES = \[\['reproduction', 'Reproductions'\], \['story', 'Story'\], \['original', 'Originals'\], \['wip', 'Work in progress'\],/, "the player's four classes first, in the list's order");
   if (/plane_lists/.test(S.core)) bad.push('core: the career, the Market and the contracts must not read the lists');
   // internal + notes: the dev's, the garage's own filter on stubs
