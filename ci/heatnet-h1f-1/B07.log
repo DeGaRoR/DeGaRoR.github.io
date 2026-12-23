@@ -1,0 +1,7 @@
+### B07 2026-12-23T16:28:51Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=LEAVES,MONOWHEEL,HUB,NACELLE,LIGHTWING,RODROW,ULTRALIGHT,ENGINELESS,WATERTANK,FLIGHTQ,SAILPLANE,PROFILE
+[run_gates] 0/12 jobs done · running MONOWHEEL 30 s
+[run_gates] 0/12 jobs done · running MONOWHEEL 60 s
+[run_gates] 0/12 jobs done · running MONOWHEEL 90 s
+[run_gates] 0/12 jobs done · running MONOWHEEL 120 s
+[run_gates] 0/12 jobs done · running MONOWHEEL 150 s
+[run_gates] 0/12 jobs done · running MONOWHEEL 180 s
