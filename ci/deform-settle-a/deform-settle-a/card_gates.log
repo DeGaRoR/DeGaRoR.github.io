@@ -300,3 +300,13 @@ metal Cessna:
 51 checks, 2 failed
 GATE DMGSETTLE: FAIL
 (exit code 1)
+[run_gates] 10/14 jobs done · running DMGSKINGPU 24 s
+[run_gates] 10/14 jobs done · running DMGSKINGPU 54 s
+[run_gates] 10/14 jobs done · running DMGSKINGPU 84 s
+[run_gates] 10/14 jobs done · running DMGSKINGPU 114 s
+=== DMGSKINGPU ===
+  ok    TF-BOUND: three's last ARRAY_BUFFER a drawer's own: no feedback draw writes a buffer bound elsewhere, and three's binding is given back - [{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true}]
+  58/58 checks
+GATE DMGSKINGPU: PASS
+[run_gates] 11/14 jobs done · running DMGWRECK 25 s
+[run_gates] 11/14 jobs done · running DMGWRECK 55 s
