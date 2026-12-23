@@ -9,7 +9,10 @@ per gate (summ.js over the card log):
 WS109 PENDING (not printed yet)
 LINEUP PENDING (not printed yet)
 ROUTE PENDING (not printed yet)
-RADIALDIV PENDING (not printed yet)
+RADIALDIV FAIL  ((exit code 1))
+    FAIL mosquito: FLIGHT airborne inside 300 s
+      FAIL mosquito_1: FLIGHT airborne inside 300 s
+      FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
 TAXICLEAR PENDING (not printed yet)
 TAKEOFF FAIL  ((exit code 1))
       FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
@@ -20,4 +23,4 @@ ALTIPORT PENDING (not printed yet)
 MISSIONFEAS PENDING (not printed yet)
 TOW PENDING (not printed yet)
 
-totals: 0 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIPPED, 11 PENDING (run still going) of 12
+totals: 0 PASS, 2 FAIL, 0 NO VERDICT, 0 SKIPPED, 10 PENDING (run still going) of 12

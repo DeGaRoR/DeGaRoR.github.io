@@ -53,3 +53,25 @@ GATE TAKEOFF: FAIL
 [run_gates] 2/14 jobs done · running RADIALDIV 901 s, WS109/1 211 s
 [run_gates] 2/14 jobs done · running RADIALDIV 931 s, WS109/1 241 s
 [run_gates] 2/14 jobs done · running RADIALDIV 961 s, WS109/1 271 s
+[run_gates] 2/14 jobs done · running RADIALDIV 991 s, WS109/1 301 s
+[run_gates] 2/14 jobs done · running RADIALDIV 1021 s, WS109/1 331 s
+[run_gates] 2/14 jobs done · running RADIALDIV 1051 s, WS109/1 361 s
+[run_gates] 2/14 jobs done · running RADIALDIV 1081 s, WS109/1 392 s
+[run_gates] 2/14 jobs done · running RADIALDIV 1111 s, WS109/1 422 s
+[run_gates] 2/14 jobs done · running RADIALDIV 1141 s, WS109/1 452 s
+[run_gates] 2/14 jobs done · running RADIALDIV 1171 s, WS109/1 482 s
+[run_gates] 2/14 jobs done · running RADIALDIV 1201 s, WS109/1 512 s
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+GATE RADIALDIV: FAIL (3)
+(exit code 1)
+[run_gates] 3/14 jobs done · running WS109/1 542 s, WS109/2 3 s
+[run_gates] 3/14 jobs done · running WS109/1 572 s, WS109/2 33 s
+[run_gates] 4/14 jobs done · running WS109/2 63 s, WS109/3 6 s
+[run_gates] 4/14 jobs done · running WS109/2 93 s, WS109/3 36 s
+[run_gates] 4/14 jobs done · running WS109/2 123 s, WS109/3 66 s
+[run_gates] 4/14 jobs done · running WS109/2 153 s, WS109/3 96 s
+[run_gates] 4/14 jobs done · running WS109/2 183 s, WS109/3 126 s
+[run_gates] 4/14 jobs done · running WS109/2 213 s, WS109/3 156 s
