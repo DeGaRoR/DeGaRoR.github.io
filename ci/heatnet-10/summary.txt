@@ -1,4 +1,4 @@
-COUNTS 367 PASS / 34 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 41 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 373 PASS / 34 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 35 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -987,12 +987,18 @@ ECON             line67  PASS
     GATE ECON: PASS
 PRICE            line67  PASS
     GATE PRICE: PASS
-WEARTAB          line68  PENDING
-WEARPRICE        line68  PENDING
-PROCURE          line68  PENDING
-SNAPSHOTS        line68  PENDING
-FREIGHT          line68  PENDING
-PILOTS           line68  PENDING
+WEARTAB          line68  PASS
+    GATE WEARTAB: PASS
+WEARPRICE        line68  PASS
+    GATE WEARPRICE: PASS
+PROCURE          line68  PASS
+    GATE PROCURE: PASS
+SNAPSHOTS        line68  PASS
+    GATE SNAPSHOTS: PASS
+FREIGHT          line68  PASS
+    GATE FREIGHT: PASS
+PILOTS           line68  PASS
+    GATE PILOTS: PASS
 NODUMMY          line69  PENDING
 HANGAR           line69  PENDING
 DERELICT         line69  PENDING

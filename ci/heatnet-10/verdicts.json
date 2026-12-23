@@ -4445,32 +4445,62 @@
  {
   "id": "WEARTAB",
   "line": 68,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WEARTAB: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WEARPRICE",
   "line": 68,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WEARPRICE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PROCURE",
   "line": 68,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PROCURE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SNAPSHOTS",
   "line": 68,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SNAPSHOTS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "FREIGHT",
   "line": 68,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FREIGHT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PILOTS",
   "line": 68,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PILOTS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "NODUMMY",
