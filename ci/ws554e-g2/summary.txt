@@ -1,3 +1,4 @@
 PARTIAL ws554e-g2: steps so far (GATE lines):
 -- br_a_INSTANT.log: GATE INSTANT: FAIL (4 row(s) differ); exit 1
 -- br_b_INSTANTREL.log:  exit 1
+-- br_c_UISMOKE3.log: GATE UISMOKE: PASS;GATE UISMOKE-PHONE: PASS;GATE COMMITHYGIENE: PASS; exit 0
