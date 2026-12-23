@@ -1,0 +1,126 @@
+#!/usr/bin/env node
+// PHYS2 PROF (Perf Lead, 23 Dec: "with the Cub, 100 % real time in flight, 95 % with the DC-3"): WHAT THE PHYSICS
+// WORKER RUNS A FRAME, headless, as the Lab's test flight runs it - the test field (makeWorld opts.flat, G3790), the
+// worker's own host (sim_host.js makeSimHost: the pilot's update, sim.step, the day's tick), and per frame the
+// snapshot the worker publishes (H.write + H.meta: on a slow processor the worker publishes EVERY step, WS-391).
+//
+//   node tools/perf/phys2_prof.js --build builds/cub_2026-09-20_corrected.json [--secs 150] [--warm 5]
+//        [--core <flight_core.js>]  fly another core (the A of an A/B)
+//        [--prof [N]]               an in-process V8 profile of the timed frames: the top N by self and by total time
+//        [--hash]                   every frame's p, v and readouts into one FNV line (the same line = the same flight)
+//        [--nometa]                 no snapshot per frame (the solver and the pilot alone)
+//        [--world flat|none|jolene] the test field (default), the analytic world, Jolene with its premises
+//        [--lineup]                 start lined up (the skip), else on the runway's spawn
+//   AB mode: node tools/perf/phys2_prof.js ab <coreA> <coreB> <rounds> -- <args...>   interleaved fresh processes,
+//        the median step / meta ms per phase group (ground, air) of each, and B vs A
+'use strict';
+const path = require('path'), fs = require('fs'), cp = require('child_process');
+const T = path.join(__dirname, '..'), ROOT = path.join(T, '..');
+const argv = process.argv.slice(2);
+
+if (argv[0] === 'ab') {
+  const [, A, B, R] = argv, rest = argv.slice(argv.indexOf('--') + 1);
+  const res = { A: [], B: [] };
+  for (let r = 0; r < +R; r++) for (const [k, core] of (r % 2 ? [['B', B], ['A', A]] : [['A', A], ['B', B]])) {
+    const out = cp.execFileSync(process.execPath, [__filename, ...rest, '--core', core, '--json'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+    const j = JSON.parse(out.trim().split('\n').pop()); res[k].push(j); process.stderr.write(k + ' ' + JSON.stringify(j.groups) + '\n');
+  }
+  const med = x => { x = x.filter(v => v != null).sort((p, q) => p - q); return x.length ? x[x.length >> 1] : NaN; };
+  const sum = {};
+  for (const k of ['A', 'B']) { sum[k] = {}; for (const g of ['ground', 'air', 'all']) for (const f of ['step', 'meta']) sum[k][g + '.' + f] = med(res[k].map(j => j.groups[g] && j.groups[g][f])); }
+  console.log('A ' + A + '\nB ' + B);
+  for (const key of Object.keys(sum.A)) console.log(key.padEnd(12), 'A ' + sum.A[key].toFixed(3), 'B ' + sum.B[key].toFixed(3), 'B vs A ' + (100 * (sum.B[key] / sum.A[key] - 1)).toFixed(1) + ' %');
+  const hs = new Set(res.A.concat(res.B).map(j => j.hash).filter(Boolean));
+  if (hs.size) console.log('hashes: ' + [...hs].join(' ') + (hs.size === 1 ? ' (one flight)' : ' (DIFFERENT)'));
+  process.exit(0);
+}
+
+const arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] != null && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
+const has = k => argv.includes('--' + k);
+if (arg('core', null)) process.env.FLYDIY_CORE = path.resolve(arg('core'));
+const LIB = require(path.join(T, '_treecrash_lib.js'));
+const C = LIB.core();
+const LB = require(path.join(T, '_load_build.js'));
+const SH = require(path.join(ROOT, 'src', 'viewer', 'sim_host.js'));
+const buildFile = arg('build', 'builds/cub_2026-09-20_corrected.json');
+const spec = LB.loadBuild(path.isAbsolute(buildFile) ? buildFile : path.join(ROOT, buildFile)).spec;
+const def = C.buildGen(C.genMigrateSpec(spec));
+const worldId = arg('world', 'flat');
+let W;
+if (worldId === 'flat') W = C.makeWorld(0, { flat: true });
+else if (worldId === 'none') W = C.makeWorld();
+else {
+  const IN = require(path.join(T, 'island_node.js')); const boot = IN.islandBoot(worldId);
+  const fx = path.join(T, 'fixtures', 'island_' + worldId + '.json');
+  W = C.makeWorld(0, { island: C.ISLAND_GEN.makeIsland(boot), premises: fs.existsSync(fx) ? fs.readFileSync(fx, 'utf8') : null });
+}
+const sim = C.makeSim(def, W);
+const H = SH.makeSimHost(C, { keepSim: { def, sim }, day: true, world: {}, withV: true,
+  place: { from: 'HOME', stand: false, seat: true, lineup: has('lineup') } }, W);
+H.queueCmd({ cmd: 'start' });
+const secs = +arg('secs', 150), warm = +arg('warm', 5), META = !has('nometa');
+const buf = new Float64Array(H.len);
+const x = { seq: 0, wall: 0, due: 0, stepMs: 0, dil: 1, droppedS: 0, maxMs: 0, ran: 1, allocs: 0, rate: 1, running: true };
+const nowMs = () => Number(process.hrtime.bigint()) / 1e6;
+let h = 0x811c9dc5 >>> 0;
+const eat = a => { const u = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); for (let i = 0; i < u.length; i++) h = Math.imul(h ^ u[i], 16777619) >>> 0; };
+const ro = new Float64Array(6);
+const GROUND = ['DEPART', 'TAXI', 'LINEUP', 'HOLD', 'STOP', 'ROLL', 'LIFTOFF', 'ROLLOUT', 'STOPPED', 'ABORT', 'PUTDOWN'];
+const rows = {}, order = [], grp = { ground: { step: [], meta: [] }, air: { step: [], meta: [] }, all: { step: [], meta: [] } };
+let prof = null;
+const N = (warm + secs) * 60;
+function run() {
+  for (let s = 0; s < N; s++) {
+    if (s === warm * 60 && prof) prof.start();
+    const a = nowMs(); H.step();
+    const b = nowMs();
+    if (META) { x.seq++; H.write(buf, x); H.meta(); }
+    const c = nowMs();
+    if (has('hash')) { eat(sim.p); eat(sim.v); const o = sim.out; ro[0] = o.V; ro[1] = o.alpha; ro[2] = o.alt; ro[3] = o.oatC; ro[4] = o.densityAlt; ro[5] = sim.ctl.thr; eat(ro); }
+    if (s < warm * 60) continue;
+    const ph = H.ap.phase || '?';
+    let r = rows[ph]; if (!r) { r = rows[ph] = { step: [], meta: [] }; order.push(ph); }
+    r.step.push(b - a); r.meta.push(c - b);
+    const g = GROUND.indexOf(ph) >= 0 ? grp.ground : grp.air;
+    g.step.push(b - a); g.meta.push(c - b); grp.all.step.push(b - a); grp.all.meta.push(c - b);
+  }
+}
+const q = (a, f) => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(f * s.length))]; };
+function report(profile) {
+  const out = { build: buildFile, world: worldId, n: def.nodes.length, beams: def.beams.length, substeps: def.params.substeps, aeroStep: def.params.aeroStep, phases: {}, groups: {} };
+  console.log(`${buildFile} · world ${worldId} · ${def.nodes.length} nodes, ${def.beams.length} beams, substeps ${def.params.substeps} · ${secs} s timed after ${warm} s`);
+  console.log('phase          frames | step med/p90 ms | meta med/p90 ms');
+  for (const ph of order) { const r = rows[ph]; out.phases[ph] = { n: r.step.length, step: q(r.step, 0.5), meta: q(r.meta, 0.5) };
+    console.log(`${ph.padEnd(14)} ${String(r.step.length).padStart(6)} | ${q(r.step, .5).toFixed(3)} ${q(r.step, .9).toFixed(3)} | ${q(r.meta, .5).toFixed(3)} ${q(r.meta, .9).toFixed(3)}`); }
+  for (const g of Object.keys(grp)) { out.groups[g] = { n: grp[g].step.length, step: q(grp[g].step, 0.5), meta: q(grp[g].meta, 0.5) };
+    if (grp[g].step.length) console.log(`GROUP ${g.padEnd(7)} ${String(grp[g].step.length).padStart(6)} frames | step med ${q(grp[g].step, .5).toFixed(3)} ms | meta med ${q(grp[g].meta, .5).toFixed(3)} ms`); }
+  if (has('hash')) { out.hash = h.toString(16).padStart(8, '0'); console.log('HASH ' + out.hash + ' phase ' + H.ap.phase + ' cg ' + sim.cgPos().map(v => v.toFixed(6)).join(',')); }
+  if (profile) {
+    const TOPN = +arg('prof', 45) || 45;
+    const byId = new Map(); profile.nodes.forEach(n => byId.set(n.id, n));
+    const parent = new Map(); profile.nodes.forEach(n => (n.children || []).forEach(c => parent.set(c, n.id)));
+    const cnt = new Map(); for (const sid of profile.samples) cnt.set(sid, (cnt.get(sid) || 0) + 1);
+    const key = n => { const cf = n.callFrame; return cf.functionName + ' ' + (cf.url || '').split(/[\\/]/).pop() + ':' + (cf.lineNumber + 1); };
+    const self = new Map(), total = new Map(); let tot = 0;
+    for (const [id, c] of cnt) {
+      const n = byId.get(id); self.set(key(n), (self.get(key(n)) || 0) + c); tot += c;
+      const seen = new Set(); let k = id;
+      while (k != null) { const kk = key(byId.get(k)); if (!seen.has(kk)) { seen.add(kk); total.set(kk, (total.get(kk) || 0) + c); } k = parent.get(k); }
+    }
+    console.log(`PROFILE ${tot} samples (self %, top ${TOPN})`);
+    for (const [k, c] of [...self].sort((a, b) => b[1] - a[1]).slice(0, TOPN)) console.log('  self ' + (100 * c / tot).toFixed(2).padStart(6) + ' % ' + k);
+    console.log(`PROFILE total % (inclusive, top ${TOPN})`);
+    for (const [k, c] of [...total].sort((a, b) => b[1] - a[1]).slice(0, TOPN)) console.log('  incl ' + (100 * c / tot).toFixed(2).padStart(6) + ' % ' + k);
+  }
+  if (has('json')) console.log(JSON.stringify(out));
+}
+if (arg('prof', null) !== null || has('prof')) {
+  const inspector = require('inspector'), S = new inspector.Session(); S.connect();
+  const post = (m, p) => new Promise((res, rej) => S.post(m, p || {}, (e, r) => (e ? rej(e) : res(r))));
+  (async () => {
+    await post('Profiler.enable'); await post('Profiler.setSamplingInterval', { interval: 250 });
+    let started = null; prof = { start() { started = post('Profiler.start'); } };
+    run(); await started; const { profile } = await post('Profiler.stop');
+    report(profile);
+  })().catch(e => { console.error(e); process.exit(1); });
+} else { run(); report(null); }
