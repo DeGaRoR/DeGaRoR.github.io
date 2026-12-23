@@ -1,0 +1,6 @@
+SHA 72ada6e56cbd0626c20aafecc4d2c3f4e8a31815, HEAD checked; built here by each script (build 0c0ea3667c7f ), never committed; each script removed its probe copy and restored flyDiy/
+cmd (worktree root): mkdir -p ci/reds-ws189-5t-1 && WV=0 WS189P=0 OUT=ci/reds-ws189-5t-1/d KS="1" DS="1.0 1.25 1.5 1.75 2.0" bash ci/reds-ws189/ksweep.sh && WS189P=0 OUT=ci/reds-ws189-5t-1/w VS="0" TS="0.3 0.35 0.4 0.45" bash ci/reds-ws189/wsweep.sh; echo "END 0" >> ci/reds-ws189-5t-1/done.txt
+HEAD 72ada6e56cbd0626c20aafecc4d2c3f4e8a31815
+start 2026-12-23T00:13:39Z
+exit 0 end 2026-12-23T00:40:38Z
+nproc 4, node v22.24.0; the box also ran planes-ws518-b1 / the card round (--jobs=2) and another REDS sweep

@@ -1,0 +1,6 @@
+V0 K1 C- P0 d0- D1.0 pid 32206 {"n":0,"fyMax":0,"at":null}
+V0 K1 C- P0 d0- D1.0 pid 32195 {"n":0,"fyMax":0,"at":null}
+V0 K1 C- P0 d0- D1.25 pid 32239 {"n":0,"fyMax":0,"at":null}
+V0 K1 C- P0 d0- D1.5 pid 32260 {"n":0,"fyMax":0,"at":null}
+V0 K1 C- P0 d0- D1.75 pid 32453 {"n":0,"fyMax":0,"at":null}
+V0 K1 C- P0 d0- D2.0 pid 32495 {"n":0,"fyMax":0,"at":null}
