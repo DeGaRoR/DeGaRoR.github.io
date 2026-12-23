@@ -428,21 +428,21 @@ const W8 = world(withMicro('w7', MICRO8));
   verdict(!bad.length && keys.size === 5 && rest.table.size === 1 && rest.strip.size === 1, `exit and lean: on by default, each taken out by its own ?pav...=0 with nothing else of the text moved (${rest.table.size} / ${rest.strip.size} texts without the switches), ${keys.size} program keys of 5, the uniform under ?pavcuts=live alone, whole quads leave or none${bad.length ? '; ' + bad.slice(0, 3).join(' | ') : ''}`);
 }
 // ---- 9d. PAV-PASS (WS-579, 23 Dec: the 1060 at Plateau, w15 15 ms; the passes' loop made up to ~128 sin() a pixel) ---------------------
-// ?pavpass=1: a soft strip's 16 passes' hashes made once per strip on the CPU (pavement.js passHashes, pack) and read from the row. Pinned: off by
-// default, and then the table's text is the one it was, byte for byte; on, the loop reads the two texels of its pass and makes no hash, its own
+// A soft strip's 16 passes' hashes made once per strip on the CPU (pavement.js passHashes, pack) and read from the row - ON BY DEFAULT (USER 23 Dec:
+// "yes reshuffle the grass tracks"; the 1060 retro MSAA4 w15: 19.0 -> 15.7 ms). Pinned: under ?pavpass=0 the table's text is the shipped one, byte for byte; on, the loop reads the two texels of its pass and makes no hash, its own
 // program key, and nothing else of the text moves; the old per-strip path (?pave=old's hook) never changes; the CPU's values are the shader's
 // formula fract(sin(x 127.1 + y 311.7) 43758.5453) in the loop's order, 128 of them in [0, 1)
 {
   const file = require.resolve('../src/viewer/pavement.js'), was = require.cache[file], hadLoc = 'location' in global, loc = global.location, THREE = require('../vendor/three.min.js');
   const inc = ['begin_vertex', 'map_fragment', 'roughnessmap_fragment', 'normal_fragment_maps', 'lights_fragment_end', 'dithering_fragment'].map(x => '#include <' + x + '>').join('\n');
   const got = {}, bad = [];
-  for (const q of ['', '?pavpass=1']) {
+  for (const q of ['?pavpass=0', '']) {
     delete require.cache[file]; global.location = { search: q }; const P = require(file);
     const tx = hk => { const sh = { uniforms: {}, _pavU: {}, vertexShader: inc, fragmentShader: inc }; hk(sh); return sh.fragmentShader; };
     got[q] = { key: P.tableMat(THREE).customProgramCacheKey(), t: tx(P.hookT), s: tx(P.hook), P };
   }
   delete require.cache[file]; if (was) require.cache[file] = was; if (hadLoc) global.location = loc; else delete global.location;
-  const D = got[''], O = got['?pavpass=1'], loop = t => { const a = t.indexOf('for (int ka = 0; ka < 4; ka++) for (int kb = 0; kb < 4; kb++) {'), b = t.indexOf('// THE LANES:', a); return a < 0 || b < 0 ? null : [a, b]; };
+  const D = got['?pavpass=0'], O = got[''], loop = t => { const a = t.indexOf('for (int ka = 0; ka < 4; ka++) for (int kb = 0; kb < 4; kb++) {'), b = t.indexOf('// THE LANES:', a); return a < 0 || b < 0 ? null : [a, b]; };
   const LD = loop(D.t), LO = loop(O.t);
   if (!LD || !LO) bad.push('the passes loop not found');
   else {
@@ -457,8 +457,8 @@ const W8 = world(withMicro('w7', MICRO8));
   const H = D.P.passHashes ? D.P.passHashes(0.42) : null, fr = x => x - Math.floor(x), h = (x, y) => fr(Math.sin(x * 127.1 + y * 311.7) * 43758.5453), sd = Math.floor(0.42 * 37 + 0.5);
   const want = []; for (let fk = 0; fk < 16; fk++) want.push(h(fk, sd + 1), h(fk + 0.37, sd + 2), h(fk + 0.61, sd + 3), h(fk + 0.13, sd + 4), h(fk + 0.83, sd + 5), h(fk + 0.29, sd + 6), h(fk + 0.71, sd + 7), h(fk + 0.47, sd + 8));
   if (!H || H.length !== 128 || want.some((w, i) => Math.abs(H[i] - Math.fround(w)) > 0) || [...H].some(x => !(x >= 0 && x < 1))) bad.push('passHashes is not the shader formula in the loop\'s order');
-  if (D.P.PASS() || !O.P.PASS()) bad.push('the switch: off by default, on under ?pavpass=1');
-  verdict(!bad.length, 'pav-pass: off by default with the table text byte for byte; ?pavpass=1 reads each pass from its two texels (no hash in the loop), its own key, nothing else moved, the old path unchanged, the CPU hashes the shader formula' + (bad.length ? ' - ' + bad.join('; ') : ''));
+  if (D.P.PASS() || !O.P.PASS()) bad.push('the switch: on by default, off under ?pavpass=0');
+  verdict(!bad.length, 'pav-pass (USER 23 Dec): on by default, reading each pass from its two texels (no hash in the loop), its own key, nothing else moved, the old path unchanged, the CPU hashes the shader formula' + (bad.length ? ' - ' + bad.join('; ') : ''));
 }
 // ---- 9e. PAV-ZERO (WS-579, 23 Dec: 72 % of w15's pixels end at alpha 0, and MSAA doubled the strip's cost) ---------------------------
 // ?pavzero=1: a pixel whose final alpha is exactly 0 is discarded where its alpha is set, before the lights and the samples. Pinned: off by default
