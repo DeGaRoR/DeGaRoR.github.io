@@ -1,4 +1,4 @@
-PARTIAL cards-a3: through batch 5 of 9
+PARTIAL cards-a3: through batch 6 of 9
 
 GATE lines:
   GATE DERIVED: 1 aeroplanes, the derived reads' own rows
@@ -8,6 +8,8 @@ GATE ALTIPORT: PASS
 GATE BOATLAB: PASS
 GATE CANDIDATES - the pool: 25 planes offered, 25 read as builds; review/: 0 planes (not offered)
 GATE CANDIDATES: PASS
+GATE CLIP — fittings against the drawn skin, at rest and posed
+GATE CLIP: PASS
 GATE CONTRACTS: PASS
 GATE CREWSEATS - the job's passengers seated by the crew layer, the chairs out of the flown mesh, the spec the build's
 GATE CREWSEATS: PASS
@@ -45,6 +47,8 @@ GATE INSTANTREL: PASS
 GATE JOIN: PASS
 GATE LEAVES: PASS
 GATE LIVERYFRAME: PASS
+GATE LIVERYSET: PASS
+GATE LIVERYSTICKERS: PASS
 GATE MEDIA: PASS
 GATE MISSIONFEAS: FAIL (2)
 GATE NEWPLANE: PASS
@@ -62,6 +66,10 @@ GATE PRICE: PASS
 GATE PROCURE: PASS
 GATE STICKERFIT: PASS
 GATE STORY: PASS
+GATE TAILSKIN: PASS
+GATE TECH: PASS
+GATE TIPROW
+GATE TIPROW: PASS
 
 Red rows:
 57:  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
