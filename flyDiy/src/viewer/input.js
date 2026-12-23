@@ -248,6 +248,22 @@
       ({ id, kind: 'button', ctl: null, label: 'head · ' + l, hint: 'held: the head turns', group: 'head', keys: null, ramp: { on: 8, off: 12 } })),
     ...[['cabFwd', 'forward'], ['cabBack', 'back'], ['cabLeft', 'left'], ['cabRight', 'right'], ['cabUp', 'up'], ['cabDown', 'down']].map(([id, l]) =>
       ({ id, kind: 'button', ctl: null, label: 'lean ' + l, hint: 'held: the head moves in the cabin (W S Q D R F)', group: 'cabin', keys: null, ramp: { on: 8, off: 12 } })),
+    // CARS (the user 23 Dec: "the same interface as for planes ... but a new tab 'cars' and dedicated mappable actions"): THE CAR'S OWN
+    // ACTIONS (group 'car', car: true) - read only while driving (app.js INP.car()), the plane's only while flying. Their keys are a
+    // layer of their own: a car default never clashes with a plane key (the profile's load, below). Defaults = the drive as it was:
+    // the arrows; until a device is bound here, the plane's stick, pedals and lever drive the car as they did (INP.car)
+    { id: 'carGo', kind: 'button', analog: true, ctl: null, car: true, pg: 'carDrive', label: 'accelerate', group: 'car',
+      hint: 'held (a trigger or a pedal axis: how far)', ramp: { on: 3, off: 6 }, keys: { key: 'ArrowUp' } },
+    { id: 'carBrake', kind: 'button', analog: true, ctl: null, car: true, pg: 'carDrive', label: 'brake · reverse', group: 'car',
+      hint: 'held; held at a stop it reverses (then accelerate brakes)', ramp: { on: 4, off: 6 }, keys: { key: 'ArrowDown' } },
+    { id: 'carSteer', kind: 'axis', ctl: null, car: true, pg: 'carDrive', lo: -1, hi: 1, scale: 1, shape: 'centre',
+      label: 'steer', hint: 'right is + (a wheel, a stick)', group: 'car', keys: { pos: 'ArrowRight', neg: 'ArrowLeft' } },
+    { id: 'carPedal', kind: 'axis', ctl: null, car: true, pg: 'carDrive', lo: -1, hi: 1, scale: 1, shape: 'centre',
+      label: 'pedals on one axis', hint: '+ accelerates, - brakes (a stick\u2019s fore-aft, combined triggers)', group: 'car', keys: null },
+    { id: 'carHand', kind: 'step', ctl: null, car: true, pg: 'carMore', label: 'take the wheel · give it back', group: 'car',
+      hint: 'the driver drives on from where the car is', keys: { key: 'KeyA' } },
+    { id: 'carView', kind: 'step', ctl: null, car: true, pg: 'carMore', label: 'next view', group: 'car',
+      hint: 'chase · cockpit · orbit', keys: { key: 'KeyC' } },
   ];
   const BY_ID = {};
   for (const a of ACTIONS) BY_ID[a.id] = a;
@@ -285,7 +301,7 @@
   // The old 'stick feel' (WS-163's opts.feel) maps once onto pitch / roll / yaw and is dropped; a binding's own expo
   // (the HOTAS preset's, before HOTAS-3) moves once into its action's curve - never a second curve
   const CURVE_ZERO = { dead: 0, expo: 0, sat: 1, inv: false };
-  const CURVE_DEF = { pitch: { expo: 0.5 }, roll: { expo: 0.5 }, yaw: { expo: 0.3 }, headYaw: { expo: 0.5 }, headPitch: { expo: 0.5 } };
+  const CURVE_DEF = { pitch: { expo: 0.5 }, roll: { expo: 0.5 }, yaw: { expo: 0.3 }, headYaw: { expo: 0.5 }, headPitch: { expo: 0.5 }, carSteer: { expo: 0.3 } };   // (CARS: the wheel as the rudder)
   const curveDefault = id => Object.assign({}, CURVE_ZERO, CURVE_DEF[id] || {});
   const curveClean = (c, id) => {
     const d = curveDefault(id), o = c && typeof c === 'object' ? c : {};
@@ -445,13 +461,16 @@
     // G2480: AN ACTION THE STORED PROFILE NEVER HEARD OF (a profile saved before the action existed) takes its
     // default - an action the player unbound is stored as [] and stays unbound. A default key the stored profile
     // already gives to another action is left off: the player's binding wins, nothing fires twice
-    const used = {};
+    // (CARS: per LAYER - the car's actions and the plane's are never read together, so a car default beside a plane key is no clash)
+    const layer = id => (BY_ID[id] && BY_ID[id].car ? 'car' : 'plane'), usedL = { car: {}, plane: {} };
     for (const id in out.bindings) for (const b of out.bindings[id]) {
+      const used = usedL[layer(id)];
       if (b.type === 'key') used[b.code] = 1;
       if (b.type === 'keys') for (const k of ['pos', 'neg', 'max', 'min']) if (b[k]) used[b[k]] = 1;
     }
     for (const a of ACTIONS) {
       if (out.bindings[a.id] || !a.keys) continue;
+      const used = usedL[a.car ? 'car' : 'plane'];
       const codes = Object.keys(a.keys).map(k => a.keys[k]);
       if (codes.some(c => used[c])) { out.bindings[a.id] = []; continue; }
       out.bindings[a.id] = [a.kind === 'axis' ? Object.assign({ dev: 'keyboard', type: 'keys' }, a.keys)
@@ -532,6 +551,7 @@
     const repeatAt = {};           // action id → next repeat time
     let t = 0;                     // input time, advanced by update(dt)
     let touchedAt = -1e9;
+    let carAt = -1e9;              // CARS: the last time one of the car's own controls moved (the car's takeover)
     let flownAt = -1e9;            // G3325: the last time a FLIGHT CONTROL (an action with a ctl) was moved - the takeover's signal
     let listening = null;
     let onChange = null;
@@ -911,6 +931,7 @@
           // G3325 (AP-TOGGLE): a hand on the stick, the pedals or the lever takes the aeroplane - a centring axis past 0.12 of
           // its travel (a pad's rest noise is not a hand), a lever moved, a key held; never a view or a trim
           if (a.ctl && (kbTouch || (padMoved && (a.shape !== 'centre' || Math.abs(padIntent) > 0.12)))) flownAt = t;
+          if (a.car && (kbTouch || (padMoved && Math.abs(padIntent) > 0.12))) carAt = t;   // (CARS)
           if (padMoved) { s.owner = padDev; s.out = padVal; touchedAt = t; anyPad = true; }
           else if (kbTouch) { if (s.owner !== 'keyboard') releaseAxis(a.id); s.owner = 'keyboard'; s.out = s.kb; touchedAt = t; }
           else if (padOwn !== null) s.out = padOwn;
@@ -953,6 +974,7 @@
             s.raw = out0;
             if (digital || analog > 0.05) touchedAt = t;
             if (a.ctl && (digital || analog > 0.05)) flownAt = t;   // G3325: the brakes are flying it too
+            if (a.car && (digital || analog > 0.05)) carAt = t;     // (CARS)
             s.out = out;
           } else {
             const was = s.fired;
@@ -1105,6 +1127,22 @@
       setProfile, resetDefaults, hotasPreset, exportJSON, importJSON,
       devices, state, active: () => t - touchedAt < ACTIVE_FOR,
       flown: () => t - flownAt < 0.3,   // G3325: a flight control moved in the last 0.3 s (the takeover)
+      // CARS: the hands on the car, from the car's own actions: acc 0..1, brk 0..1, steer -1..1, take (one of them moved in the last
+      // 0.3 s). Until a device (not the keyboard) is bound to the car's tab, the plane's stick, pedals and lever while a device holds
+      // them (S.live) drive it as before the tab - never the plane's keys
+      car: () => {
+        const v = id => (S[id] ? fin(S[id].out, 0) : 0), ped = v('carPedal');
+        let acc = Math.max(v('carGo'), ped), brk = Math.max(v('carBrake'), -ped), steer = v('carSteer'), take = t - carAt < 0.3;
+        const pad = ['carGo', 'carBrake', 'carSteer', 'carPedal'].some(id => (profile.bindings[id] || []).some(b => b.dev !== 'keyboard'));
+        if (!pad) {
+          const L = id => (S[id] && S[id].live ? fin(S[id].out, 0) : null), p = L('pitch'), r = L('roll'), y = L('yaw'), th = L('throttle');
+          if (p !== null) { acc = Math.max(acc, -p); brk = Math.max(brk, p); }
+          if (th !== null) acc = Math.max(acc, th);
+          if (r !== null || y !== null) steer += (r || 0) + (y || 0);
+          if ((p !== null || r !== null || y !== null || th !== null) && t - flownAt < 0.3) take = true;
+        }
+        return { acc: clamp(acc, 0, 1), brk: clamp(brk, 0, 1), steer: clamp(steer, -1, 1), take };
+      },
       trim: () => trim, setTrim: v => { releaseAxis('trimPitch'); trim = clamp(fin(v, 0), -TRIM_MAX, TRIM_MAX); },
       // G2480: the rudder's and the aileron's trims (+ = right), the water rudders' handle, the options, the park
       trims: () => ({ e: trim, r: trimR, a: trimA }),
