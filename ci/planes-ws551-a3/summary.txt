@@ -1,0 +1,110 @@
+DONE planes-ws551-a3: PASS 23 / FAIL 3 / NO VERDICT 0
+
+planes-ws551-a3 (Planes, WS-551 the garage's plane menu): d25fad230 built here (never committed), from flyDiy/, the 26 gates --jobs=2 --verbose. No browser gate SKIPPED (SwiftShader); PHONETAP refuses SwiftShader (page_rig: not on a real GPU), so its FAIL rows on either side are this box, not a verdict. Full log L01.log; m2's log copied in as m2_L01.log.
+HEADCHECK git rev-parse HEAD = d25fad23074329fdcb4cc27cf7d2cfcea889826b = the job's ref d25fad23074329fdcb4cc27cf7d2cfcea889826b
+MASTERFETCH origin/master = 30bc6dbc9c454b9a806e1f44de43fb22984d394e (2026-12-23T11:08:43Z)
+=== build exit=0
+LINE 1/1 start 11:08:45: d25fad230 (claude/planes-ws551-2), built above (never committed), from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=REFBLOCK,REF,REFLOCK,DRAFTING,STORY,STORYPACK,TUTORLOCK,TUTORFLY,TUTORWALK,STORAGE,STOREDRAW,STORESPOT,UISMOKE,CANDIDATES,FLEET,GARAGEFIRST,GARAGEBUGS,PHONETAP,PHONEBENCH,PHONELAND,PHONETRIP,CTXRESTORE,BOOT,MEDIA,COMMITHYGIENE,BUILT (browser gates run: SwiftShader here)
+LINE 1 exit 1 | memory kills 0
+
+# by gate, a3 d25fad230 vs m2 8dec759d6 (m2 from claude/ci-results-planes-ws551-m2):
+  gate         a3                               m2                              
+  REFBLOCK     PASS                             PASS                            
+  REF          PASS                             PASS                            
+  REFLOCK      PASS                             PASS                            
+  DRAFTING     PASS                             PASS                            
+  STORY        PASS                             PASS                            
+  STORYPACK    FAIL                             FAIL                            
+  TUTORLOCK    PASS                             PASS                            
+  TUTORFLY     PASS                             PASS                            
+  TUTORWALK    PASS                             PASS                            
+  STORAGE      PASS                             PASS                            
+  STOREDRAW    PASS                             PASS                            
+  STORESPOT    PASS                             PASS                            
+  UISMOKE      PASS                             PASS                            
+  CANDIDATES   PASS                             PASS                            
+  FLEET        PASS                             PASS                            
+  GARAGEFIRST  PASS                             PASS                            
+  GARAGEBUGS   PASS                             PASS                            
+  PHONETAP     FAIL (2)                         FAIL (2)                        
+  PHONEBENCH   PASS                             PASS                            
+  PHONELAND    PASS                             PASS                            
+  PHONETRIP    PASS                             PASS                            
+  CTXRESTORE   PASS                             PASS                            
+  BOOT         PASS                             PASS                            
+  MEDIA        FAIL                             PASS                              <- differs
+  COMMITHYGIENE PASS                             PASS                            
+  BUILT        PASS                             PASS                            
+
+# for each gate red on either side, the FAIL lines that differ (a3 only / m2 only):
+  STORYPACK: 1 FAIL rows on a3, 1 on m2, 1 the same word for word
+  PHONETAP: 2 FAIL rows on a3, 2 on m2, 0 the same word for word
+    a3 only: [0.6s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+    a3 only: [1.2s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+    m2 only: [1.0s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+    m2 only: [1.5s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  MEDIA: 1 FAIL rows on a3, 0 on m2, 0 the same word for word
+    a3 only: FAIL index.html names career_core.2356fa2b.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+
+# a3 per gate, whole:
+# per gate: the verdict from its own GATE line(s), its wall time from run_gates' table, every FAIL row word for word
+  REFBLOCK     PASS                                     0.2 s
+  REF          PASS                                     0.6 s
+  REFLOCK      PASS                                     0.0 s
+  DRAFTING     PASS                                     10.3 s
+  STORY        PASS                                     3.2 s
+  STORYPACK    FAIL                                     14.8 s
+          FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
+  TUTORLOCK    PASS                                     8.7 s
+  TUTORFLY     PASS                                     1978.3 s
+  TUTORWALK    PASS                                     21.1 s
+  STORAGE      PASS                                     1.5 s
+  STOREDRAW    PASS                                     0.4 s
+  STORESPOT    PASS                                     733.3 s
+  UISMOKE      PASS                                     117.0 s
+  CANDIDATES   PASS                                     207.1 s
+  FLEET        PASS                                     0.3 s
+  GARAGEFIRST  PASS                                     0.2 s
+  GARAGEBUGS   PASS                                     56.9 s
+  PHONETAP     FAIL (2)                                 1.2 s
+        [0.6s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+        [1.2s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  PHONEBENCH   PASS                                     2.1 s
+  PHONELAND    PASS                                     0.0 s
+  PHONETRIP    PASS                                     75.7 s
+  CTXRESTORE   PASS                                     35.7 s
+  BOOT         PASS                                     0.0 s
+  MEDIA        FAIL                                     1.6 s
+          FAIL index.html names career_core.2356fa2b.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+  COMMITHYGIENE PASS                                     0.9 s
+  BUILT        PASS                                     2.6 s
+
+# run_gates' own table, whole:
+UISMOKE   PASS   117.0 s
+CTXRESTORE PASS    35.7 s
+PHONEBENCH PASS     2.1 s
+PHONETRIP PASS    75.7 s
+PHONELAND PASS     0.0 s
+PHONETAP  FAIL     1.2 s
+BOOT      PASS     0.0 s
+GARAGEFIRST PASS     0.2 s
+MEDIA     FAIL     1.6 s
+GARAGEBUGS PASS    56.9 s
+REFLOCK   PASS     0.0 s
+DRAFTING  PASS    10.3 s
+COMMITHYGIENE PASS     0.9 s
+FLEET     PASS     0.3 s
+REF       PASS     0.6 s
+REFBLOCK  PASS     0.2 s
+STORAGE   PASS     1.5 s
+STORESPOT PASS   733.3 s
+STOREDRAW PASS     0.4 s
+STORYPACK FAIL    14.8 s
+TUTORWALK PASS    21.1 s
+TUTORFLY  PASS  1978.3 s
+STORY     PASS     3.2 s
+TUTORLOCK PASS     8.7 s
+CANDIDATES PASS   207.1 s
+BUILT     PASS     2.6 s
+total           3273.7 s
+wall            1978.3 s  (jobs 2)
