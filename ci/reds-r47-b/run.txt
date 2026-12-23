@@ -1,0 +1,7 @@
+==== share b1
+HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e
+GATES APSMOOTH
+run exit 1
+GATE APSMOOTH: FAIL
+(END 0 of this share)
+wrapper: r47.sh exit 0 (124 = cut at the 6800 s cap) 2026-12-23T09:02:08Z
