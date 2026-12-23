@@ -62,17 +62,24 @@ function digest(v) {
 // ---- where two visuals differ: every leaf compared. Structure (a type, a key, a length, a string, a boolean) apart, a number's
 // step is counted in ULPS (units in the last place: of a float32 in a Float32Array, of a double elsewhere): a step of 1-4 ulps
 // is the rounding of one operation in another order, not another shape. Returns the totals and the leaves sorted by ulps, and
-// overF32: how many numbers moved by more than a float32's own precision (2^-23 of the value, + 1e-12): what the GPU draws
+// over: how many numbers moved past THE BOUND (A0 23 Dec, from the evidence with margin): per value the stricter of 1e-12
+// (absolute; metres for a position) and 1024 ulps of the value in its own type (float32 in a Float32Array, else double)
 const F32 = new Float32Array(1), I32 = new Int32Array(F32.buffer), F64 = new Float64Array(1), I64 = new BigInt64Array(F64.buffer);
 const ord32 = v => { F32[0] = v; const k = I32[0]; return k < 0 ? -2147483648 - k : k; };
 const ord64 = v => { F64[0] = v; const k = I64[0]; return k < 0n ? -9223372036854775808n - k : k; };
 const ulps32 = (a, b) => Math.abs(ord32(a) - ord32(b));
 const ulps64 = (a, b) => { const d = ord64(a) - ord64(b); const n = d < 0n ? -d : d; return n > 9007199254740991n ? Infinity : Number(n); };
+// one ulp of |v| in its type: the gap to the next representable number up
+const ulpOf = (v, t32) => { const a = Math.abs(v); if (!isFinite(a)) return Infinity;
+  if (t32) { F32[0] = a; const k = I32[0]; I32[0] = k + 1; const up = F32[0]; F32[0] = a; return up - F32[0]; }
+  F64[0] = a; const k = I64[0]; I64[0] = k + 1n; const up = F64[0]; F64[0] = a; return up - F64[0]; };
+const BOUND_ABS = 1e-12, BOUND_ULPS = 1024;
+const boundOf = (x, y, t32) => Math.min(BOUND_ABS, BOUND_ULPS * ulpOf(Math.max(Math.abs(x), Math.abs(y)), t32));
 function vdiff(a, b, max) {
   max = max || 24;
-  const R = { nStruct: 0, nNum: 0, maxUlps: 0, maxAbs: 0, overF32: 0, struct: [], top: [] };
-  const F32EPS = Math.pow(2, -23), f32 = (x, y) => { if (Math.abs(x - y) > F32EPS * Math.max(Math.abs(x), Math.abs(y)) + 1e-12) R.overF32++; };
-  const num = (p, x, y, u) => { R.nNum++; f32(x, y); const ab = Math.abs(x - y); if (u > R.maxUlps) R.maxUlps = u; if (ab > R.maxAbs) R.maxAbs = ab; R.top.push([u, p + ': ' + x + ' -> ' + y + ' (' + u + ' ulp, step ' + ab + ')']); if (R.top.length > 4 * max) { R.top.sort((m, n) => n[0] - m[0]); R.top.length = max; } };
+  const R = { nStruct: 0, nNum: 0, maxUlps: 0, maxAbs: 0, over: 0, overAt: [], struct: [], top: [] };
+  const chk = (p, x, y, t32) => { if (!(Math.abs(x - y) <= boundOf(x, y, t32))) { R.over++; if (R.overAt.length < 8) R.overAt.push(p + ': ' + x + ' -> ' + y + ' (step ' + Math.abs(x - y) + ', bound ' + boundOf(x, y, t32) + ')'); } };
+  const num = (p, x, y, u) => { R.nNum++; chk(p, x, y, false); const ab = Math.abs(x - y); if (u > R.maxUlps) R.maxUlps = u; if (ab > R.maxAbs) R.maxAbs = ab; R.top.push([u, p + ': ' + x + ' -> ' + y + ' (' + u + ' ulp, step ' + ab + ')']); if (R.top.length > 4 * max) { R.top.sort((m, n) => n[0] - m[0]); R.top.length = max; } };
   const st = (p, m) => { R.nStruct++; if (R.struct.length < max) R.struct.push(p + ': ' + m); };
   const walk = (x, y, p) => {
     if (x === y) return;
@@ -86,7 +93,7 @@ function vdiff(a, b, max) {
       for (let k = 0; k < x.length; k++) if (!Object.is(x[k], y[k])) {
         if (!fl) { st(p + '[' + k + ']', x[k] + ' -> ' + y[k]); continue; }
         const u = fl === 32 ? ulps32(x[k], y[k]) : ulps64(x[k], y[k]), ab = Math.abs(x[k] - y[k]);
-        n++; f32(x[k], y[k]); if (u > mu) { mu = u; i0 = k; } if (ab > mab) mab = ab; }
+        n++; chk(p + '[' + k + ']', x[k], y[k], fl === 32); if (u > mu) { mu = u; i0 = k; } if (ab > mab) mab = ab; }
       if (n) { R.nNum += n; if (mu > R.maxUlps) R.maxUlps = mu; if (mab > R.maxAbs) R.maxAbs = mab; R.top.push([mu, p + ': ' + x.constructor.name + '[' + x.length + '] ' + n + ' values differ, the most at ' + i0 + ' (' + x[i0] + ' -> ' + y[i0] + ', ' + mu + ' ulp), largest step ' + mab]); }
       return; }
     if (Array.isArray(x) !== Array.isArray(y)) { st(p, 'array vs object'); return; }
@@ -156,7 +163,7 @@ const record = () => { const st = DBS.get('flydiy.flyhand'); const b = st && st.
 async function load(o) {
   const { openPage } = require('./_page_node.js');
   const vis = [];   // every visual window.CAGE_VISUAL is set to: [digest, the page's clock]
-  const box = { last: null };   // ...and the last one as it was set (v8, for a diff where two arms differ)
+  const box = { last: null, mw: null, mwE: null };   // ...and the last one as it was set (v8, for a diff where two arms differ)
   let set = false, wall0 = Date.now();
   const P = await openPage({ quiet: true, storage: { 'flydiy.wip': o.wip || WIP }, query: o.query || 'profile=phone&fleet=0',
     hooks: { beforeScript(name, P) {
@@ -171,10 +178,11 @@ async function load(o) {
       Object.defineProperty(P.win, 'CAGE_UI', { configurable: true, enumerable: true, get: () => ui, set: v => { ui = v;
         if (v && typeof v.sliceFlush === 'function' && !v.__fhRotor) { const f0 = v.sliceFlush; v.__fhRotor = true;
           v.sliceFlush = function () { const r = f0.apply(this, arguments); const S = P.win.CAGE_UI_SCENE;
+            try { if (S && S.parent) { const e = Array.from(S.parent.matrixWorld.elements).concat(S.position.toArray(), S.quaternion.toArray(), S.scale.toArray()); box.mw = digest(e); box.mwE = e; } } catch (e) {}
             if (S && S.traverse) S.traverse(o => { if (/^liRotor/.test(o.name || '')) { o.rotation.set(0, 0, 0); o.updateMatrix(); } }); return r; }; } } });
       let cur;
       Object.defineProperty(P.win, 'CAGE_VISUAL', { configurable: true, enumerable: true, get: () => cur,
-        set: v => { cur = v; if (v && v.cage) { vis.push([digest(v), Math.round(P.clock.t)]); try { box.last = v8.serialize(v); } catch (e) { box.last = null; } } } });
+        set: v => { cur = v; if (v && v.cage) { vis.push([digest(v), Math.round(P.clock.t), box.mw || null]); try { box.last = v8.serialize(v); } catch (e) { box.last = null; } } } });
     } } });
   const W = P.win, R = { reload: 0, replace: 0 };
   try { W.location.reload = () => { R.reload++; }; W.location.replace = () => { R.replace++; }; } catch (e) {}
@@ -289,19 +297,34 @@ async function desktop() {
   // 5. IDENTITY
   const last = r => r.vis.length ? r.vis[r.vis.length - 1][0] : null;
   // (c)'s identity against the page of before: its LAST visual came from a capture taken later in the boot (the recheck, after
-  // the compile and the first frames); the same build captured at another moment of the page may round differently (an
-  // inverse of the mount's matrix taken with the scene elsewhere). Every leaf is compared: the structure must be the same and
-  // no number moved past a float32's own precision (2^-23 of the value: the GPU draws in float32), printed whole with its
-  // ulps and largest step - the hand-over's own identity (both on vs off, the record vs the field page's own capture) stays
-  // BYTE-identical above. (pl-fly-6: 754 doubles of pivots and the pilot's hand targets, at most 64 ulp, the largest step
-  // 8.9e-16 m - an ulp count was the wrong ruler: a small value's ulp is tiny; the step against the value is the one)
+  // the compile and the first frames), the fixed page's at the boot on the settled export. snapshotAt takes every object to
+  // the mount's frame through the WORLD (inv(mount.matrixWorld) x object.matrixWorld): with the mount's parents placed
+  // elsewhere at the two moments, the same build rounds differently on that round trip. The row prints whether the mount's
+  // frame (its parent's world matrix and its own pose, recorded at snapshotAt) differed between the two captures.
+  // THE BOUND (A0 23 Dec, from pl-fly-6's evidence - 754 doubles of part pivots and the pilot's hand targets, at most 64 ulp,
+  // the largest step 8.9e-16 m - with margin): the same structure, and per value no step past the STRICTER of 1e-12 and
+  // 1024 ulps of the value in its own type. (A float32-precision bound was refused: ~1e-7 relative, it would hide real
+  // drift.) A mutant keeps it honest: a 1e-9 m error on one pivot must turn the row red. The hand-over's own identity (both
+  // on vs off, the record vs the field page's own capture) stays BYTE-identical above
   const dv = (x, y, lx, ly) => { if (last(x) === last(y)) return { same: true }; if (!x.last || !y.last) return null; const R = vdiff(v8.deserialize(x.last), v8.deserialize(y.last));
-    console.log('  where the visual that flies differs, ' + lx + ' -> ' + ly + ': structure ' + R.nStruct + ' leaves, numbers ' + R.nNum + ' values, the most ' + R.maxUlps + ' ulp, the largest step ' + R.maxAbs + ', past float32 precision ' + R.overF32);
-    for (const l of R.struct) console.log('    STRUCTURE ' + l); for (const l of R.top) console.log('    ' + l); return R; };
+    console.log('  where the visual that flies differs, ' + lx + ' -> ' + ly + ': structure ' + R.nStruct + ' leaves, numbers ' + R.nNum + ' values, the most ' + R.maxUlps + ' ulp, the largest step ' + R.maxAbs + ', past the bound ' + R.over);
+    for (const l of R.struct) console.log('    STRUCTURE ' + l); for (const l of R.overAt) console.log('    PAST THE BOUND ' + l); for (const l of R.top) console.log('    ' + l); return R; };
   dv(A, H, 'both on', 'hand-over off'); const RO = dv(H, O, 'hand-over off', 'both off');
-  dv(A, H, 'both on', 'hand-over off'); dv(H, O, 'hand-over off', 'both off');
   ok(!!last(A) && last(A) === last(H), '(b) IDENTITY: the visual the field page flies is byte-identical with and without the hand-over (' + last(A) + ' / ' + last(H) + ')');
-  ok(!!RO && (RO.same || (RO.nStruct === 0 && RO.overF32 === 0)), '(c) IDENTITY: the visual the fixed page flies is the page of before\'s last one, ' + (RO && RO.same ? 'byte-identical' : RO ? 'the same structure (' + RO.nStruct + ' leaves differ), ' + RO.nNum + ' numbers rounded differently, none past float32 precision (' + RO.overF32 + '), the most ' + RO.maxUlps + ' ulp, the largest step ' + RO.maxAbs : 'no copy') + ' (' + last(H) + ' / ' + last(O) + ')');
+  const mwH = H.vis.length ? H.vis[H.vis.length - 1][2] : null, mwO = O.vis.length ? O.vis[O.vis.length - 1][2] : null;
+  const cause = mwH && mwO ? (mwH === mwO ? 'the mount\'s frame was the SAME at both captures (' + mwH + '): the rounding is not the world round trip' : 'cause: the capture moment - the mount\'s frame differed (' + mwH + ' at the boot on the settled export / ' + mwO + ' at the old page\'s recheck after the compile and first frames), and snapshotAt takes every object through the world (inv(mount.matrixWorld) x matrixWorld), not a summation order in the pose or pivot code') : 'the mount\'s frame not recorded';
+  console.log('  (c) ' + cause);
+  ok(!!RO && (RO.same || (RO.nStruct === 0 && RO.over === 0)), '(c) IDENTITY: the visual the fixed page flies is the page of before\'s last one, ' + (RO && RO.same ? 'byte-identical' : RO ? 'the same structure (' + RO.nStruct + ' leaves differ), ' + RO.nNum + ' numbers rounded differently, ' + RO.over + ' past the bound (per value the stricter of ' + BOUND_ABS + ' and ' + BOUND_ULPS + ' ulps), the most ' + RO.maxUlps + ' ulp, the largest step ' + RO.maxAbs + '; ' + cause : 'no copy') + ' (' + last(H) + ' / ' + last(O) + ')');
+  // THE MUTANT: the page of before's visual with ONE pivot moved by 1e-9 m must fail the same row (and the unmoved copy pass)
+  if (H.last && O.last) {
+    const mH = v8.deserialize(H.last), mO = v8.deserialize(O.last);
+    const pi = (mO.parts || []).findIndex(p => p && Array.isArray(p.pivot) && p.pivot.length >= 1);
+    if (pi >= 0) mO.parts[pi].pivot[0] += 1e-9;
+    const RM = vdiff(mH, mO);
+    ok(pi >= 0 && RM.nStruct === 0 && RM.over >= 1, '(c) SELFTEST: a 1e-9 m error on one pivot (parts.' + pi + '.pivot.0) turns the row red (' + RM.over + ' past the bound: ' + (RM.overAt[0] || 'none') + ')');
+    const R0 = vdiff(v8.deserialize(H.last), v8.deserialize(H.last));
+    ok(R0.nNum === 0 && R0.nStruct === 0 && R0.over === 0, '(c) SELFTEST: a visual against its own copy has nothing past the bound (' + R0.nNum + ' / ' + R0.nStruct + ')');
+  } else ok(false, '(c) SELFTEST: the copies to mutate exist');
   ok(!!recVis && H.vis[0] && recVis === H.vis[0][0], 'IDENTITY: the garage\'s record is the field page\'s own capture (' + recVis + ' / ' + (H.vis[0] && H.vis[0][0]) + ')');
   for (const k of Object.keys(O.st)) ok(A.st[k] === O.st[k] && H.st[k] === O.st[k], 'IDENTITY: ' + k + ' the same (' + [A.st[k], H.st[k], O.st[k]].join(' / ') + ')');
   // 6. A CHANGED BUILD meets the garage's record
