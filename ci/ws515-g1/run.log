@@ -473,3 +473,24 @@ SHARD 2/3: 4 of 13 heavy jobs
 [run_gates] 0/16 jobs done · running PILOTMATRIX 510 s
 [run_gates] 0/16 jobs done · running PILOTMATRIX 540 s
 [run_gates] 0/16 jobs done · running PILOTMATRIX 571 s
+[run_gates] 0/16 jobs done · running PILOTMATRIX 601 s
+[run_gates] 0/16 jobs done · running PILOTMATRIX 631 s
+[run_gates] 0/16 jobs done · running PILOTMATRIX 661 s
+[run_gates] 0/16 jobs done · running PILOTMATRIX 691 s
+[run_gates] 0/16 jobs done · running PILOTMATRIX 721 s
+[run_gates] 1/16 jobs done · running TOUR/0 14 s, TOUR/1 14 s
+[run_gates] 1/16 jobs done · running TOUR/0 44 s, TOUR/1 44 s
+[run_gates] 1/16 jobs done · running TOUR/0 74 s, TOUR/1 74 s
+[run_gates] 1/16 jobs done · running TOUR/0 104 s, TOUR/1 104 s
+[run_gates] 1/16 jobs done · running TOUR/0 134 s, TOUR/1 134 s
+[run_gates] 1/16 jobs done · running TOUR/0 165 s, TOUR/1 165 s
+[run_gates] 1/16 jobs done · running TOUR/0 195 s, TOUR/1 195 s
+[run_gates] 1/16 jobs done · running TOUR/0 225 s, TOUR/1 225 s
+[run_gates] 1/16 jobs done · running TOUR/0 255 s, TOUR/1 255 s
+[run_gates] 1/16 jobs done · running TOUR/0 285 s, TOUR/1 285 s
+[run_gates] 1/16 jobs done · running TOUR/0 315 s, TOUR/1 315 s
+[run_gates] 1/16 jobs done · running TOUR/0 345 s, TOUR/1 345 s
+[run_gates] 1/16 jobs done · running TOUR/0 375 s, TOUR/1 375 s
+[run_gates] 1/16 jobs done · running TOUR/0 405 s, TOUR/1 405 s
+[run_gates] 1/16 jobs done · running TOUR/0 435 s, TOUR/1 435 s
+[run_gates] 1/16 jobs done · running TOUR/0 465 s, TOUR/1 465 s
