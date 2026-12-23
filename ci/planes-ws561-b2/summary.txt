@@ -1,4 +1,4 @@
-RUNNING (9 of 33 commits measured)
+RUNNING (17 of 33 commits measured)
 (A) = master 790154f72 and 048b94e8e (WS-134); (B) = every SOURCE commit of git log --first-parent --reverse 74c3a1fa3..eeae3944d (57 commits, the 26 "(built)" ones skipped = 31), all of them, not every second. Each: a fresh detached worktree, HEAD checked, probe v2 written in from e35b528f6 (never committed), node tools/build.js (not committed), node tools/_scratch_archcg.js, node tools/_arch_check.js --only=archaeopteryx; 3 at a time side by side. Logs whole under steps/<sha9>/.
 columns: sha | subject (60) | GATE ARCHETYPES + reason of "the circuit completes" (PASS if ok; +rejected-takeoff-event if that event is in the log under another outcome) | DEF mass, xCG | GEN xLEmac | LEVER wheel-CG | ENVELOPE first corner cgPct / npPct / staticMargin | SHAKEDOWN hp + engineName
 
@@ -7,10 +7,18 @@ columns: sha | subject (60) | GATE ARCHETYPES + reason of "the circuit completes
 0c59fd007 cabin 10 cm less deep, the fin squared, the twin keel tubes  | FAIL (2) capsized | mass 236.28 xCG 0.981 | xLEmac 0.095 | lever 0.380 | cgPct 0.971 npPct 0.529 SM -0.442 | hp 77.2 Pipistrel E-811 (certified)
 b86a1ea3d archaeopteryx: the control surfaces on the drawing (not yet  | FAIL (2) capsized | mass 236.28 xCG 0.981 | xLEmac 0.095 | lever 0.380 | cgPct 0.971 npPct 0.529 SM -0.442 | hp 77.2 Pipistrel E-811 (certified)
 a6b66226d archaeopteryx: the two aft windows, a fifth corner for the f | FAIL (2) capsized | mass 236.28 xCG 0.981 | xLEmac 0.095 | lever 0.380 | cgPct 0.971 npPct 0.529 SM -0.442 | hp 77.2 Pipistrel E-811 (certified)
+3bf36a430 archaeopteryx on the foot-launch D-tube wing (the weight pat | FAIL (2) capsized | mass 219.08 xCG 1.012 | xLEmac 0.095 | lever 0.387 | cgPct 1.005 npPct 0.531 SM -0.474 | hp 77.2 Pipistrel E-811 (certified)
 530d6dcbe the rod row: the rod's material and wall (weight path L2b, f | FAIL (1) capsized+rejected-takeoff-event | mass 216.50 xCG 0.979 | xLEmac 0.095 | lever 0.377 | cgPct 0.969 npPct 0.532 SM -0.437 | hp 77.2 Pipistrel E-811 (certified)
 eced85747 merge master (train L39b, 23ce68c1f) into the Archaeopteryx  | FAIL (1) capsized+rejected-takeoff-event | mass 215.67 xCG 0.983 | xLEmac 0.095 | lever 0.379 | cgPct 0.973 npPct 0.532 SM -0.442 | hp 77.2 Pipistrel E-811 (certified)
 ba864d49c the soft shell, the hub, the ultralight monowheel (the weigh | FAIL (1) capsized+rejected-takeoff-event | mass 192.68 xCG 0.846 | xLEmac -0.024 | lever 0.327 | cgPct 0.952 npPct 0.592 SM -0.360 | hp 16.1 e-PPG 12 kW direct drive
 ae2290f65 A0: HANDOVER line endings restored (the merge had normalised | FAIL (1) capsized+rejected-takeoff-event | mass 192.68 xCG 0.846 | xLEmac -0.024 | lever 0.327 | cgPct 0.952 npPct 0.592 SM -0.360 | hp 16.1 e-PPG 12 kW direct drive
+8d740daaf the Archaeopteryx flies Pilot's UNIFY ARCH: the save refresh | FAIL (1) capsized+rejected-takeoff-event | mass 185.69 xCG 0.836 | xLEmac -0.024 | lever 0.323 | cgPct 0.941 npPct 0.587 SM -0.355 | hp 16.1 e-PPG 12 kW direct drive
+5412adcf6 no dashboard, the gauges on an instrument pod; the tip skids | FAIL (1) capsized+rejected-takeoff-event | mass 185.69 xCG 0.836 | xLEmac -0.024 | lever 0.323 | cgPct 0.941 npPct 0.587 SM -0.355 | hp 16.1 e-PPG 12 kW direct drive
+460a44a0f LS4: the ultralight monowheel retracts (gear.ul + gearRetrac | FAIL (1) capsized+rejected-takeoff-event | mass 186.30 xCG 0.836 | xLEmac -0.024 | lever 0.321 | cgPct 0.942 npPct 0.587 SM -0.354 | hp 16.1 e-PPG 12 kW direct drive
+80b1759a5 a sailplane's taper: the small wing envelope to 0.35, the ti | FAIL (1) capsized+rejected-takeoff-event | mass 186.30 xCG 0.836 | xLEmac -0.024 | lever 0.321 | cgPct 0.942 npPct 0.587 SM -0.354 | hp 16.1 e-PPG 12 kW direct drive
+8fcb942db the canopy arch drawn clear (canClear, display only); DESIGN | FAIL (1) capsized+rejected-takeoff-event | mass 186.30 xCG 0.836 | xLEmac -0.024 | lever 0.321 | cgPct 0.942 npPct 0.587 SM -0.354 | hp 16.1 e-PPG 12 kW direct drive
+65e6617dc LS4 (light 15 m, WIP): the prototype saved as a build, its f | FAIL (1) capsized+rejected-takeoff-event | mass 186.30 xCG 0.836 | xLEmac -0.024 | lever 0.321 | cgPct 0.942 npPct 0.587 SM -0.354 | hp 16.1 e-PPG 12 kW direct drive
+eeae3944d GATE LIGHTWING D: heavier aeroplanes break under the ultimat | FAIL (1) capsized+rejected-takeoff-event | mass 186.30 xCG 0.836 | xLEmac -0.024 | lever 0.321 | cgPct 0.942 npPct 0.587 SM -0.354 | hp 16.1 e-PPG 12 kW direct drive
 
 == (A): the full probe + archaeopteryx lines
 -- 790154f72e85d7fe1420a704dd7f0cf6c40cad35 (A) master:

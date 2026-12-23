@@ -3,3 +3,15 @@
   ok     Archaeopteryx-alike: clamp did not bite the declared chord
   ok     Archaeopteryx-alike: the shakedown clears it for a circuit
            role targets (measured/declared): LD 8.6/22 · Vs 13.7/16 · wingLoad 18.9/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — capsized
+  FAIL   Archaeopteryx-alike: full stop inside 900 s — FINAL at 900 s
+           9.2 s  vx-climb  ground ahead above the aeroplane — climbing at Vx 19.1 m/s until clear
+           73.1 s  capsized  on its back in DOWNWIND at 22.9 m/s (bank -91 deg)
+           370.4 s  go-around  unstabilised approach at 83 m: fast 25.7 m/s for 17.9 (attempt 1)
+           535.9 s  vref-raised  the elevator cannot hold 17.9 m/s at this power — flying the approach faster
+           567.1 s  slip  high on energy on the short final (+8.7 m at idle) — slipping it down
+           636.7 s  go-around  unstabilised approach at 12 m: 36 m off the centreline (attempt 2)
+           742.2 s  wont-climb  no climb left (0.15 m/s) — accepting 285 m
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (2)
