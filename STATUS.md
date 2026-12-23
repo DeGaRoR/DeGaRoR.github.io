@@ -1,14 +1,13 @@
-2026-12-23T21:05:15Z
-RUNNING: heads-3 since 19:47Z (* Livery, A0's order): side A done (line 1 ENGHEADS, ENGHEADS-PAGE PASS; line 2 25 PASS, ENGCONFIG, DESIGNCHECK, JOINPARITY FAIL; line 3 ARCHETYPES PASS, FAIL (2), FAIL (3), FAIL (1); pushed 5820cc0ba); side B 5a71de4a3 line 2 running, then line 3 | gliders-size2 (USER-ASKED, 0d776427f, 14 flights) here beside it (memory-gated) | DONE since: pl-aero-g1 4513db745 FINAL, gliders-prop12 f6351a0c3, gliders-size1 3e3ddcbf9, reds-rt3-1 d262073d8 | DROPPED at their owners' word: ws550-1, heat-impact-6 | ON HELPERS: reds-foldup-1 (A0 REDS for * Planes; since 18:37Z); gliders-gates1 (whole battery, card side ca483cf15; since 21:05Z); gliders-gates1m (master a6ee96595; helper created, start waits on a session slot - WORKER-5's decision: both batteries on helpers, too heavy for this machine beside heads-3)
-QUEUE PLACES: 1 reds-foldup-1 (helper) / 2 heads-3 (here) / 3 gliders-size2 (here) / 4 gliders-gates1 (helper) / 5 gliders-gates1m (helper, waiting a slot) / 6 cards-a4 rerun DERIVED,OPENORDER (after heads-3)
+2026-12-23T21:51:36Z
+RUNNING: cards-a4 rerun DERIVED,OPENORDER on 123b8cd79 (built) since 21:50Z (WORKER-5's decision: its first shards were incomplete) | gliders-size2 (USER-ASKED, 0d776427f; 5 of 14 flights) here beside it | DONE since: heads-3 661b31de4 (A = B on every gate run on both: same verdicts and the same FAIL rows of ENGCONFIG, DESIGNCHECK, JOINPARITY, ARCHETYPES; ENGHEADS and ENGHEADS-PAGE PASS on A; A's built files in ci/heads-3/built/), reds-foldup-1 f330a3a15 (helper; p ROUNDTRIP PASS vs m FAIL (1); FRAMECOST FAIL (15) both; DMGUPLOAD PASS both), pl-aero-g1 4513db745 FINAL, gliders-prop12 f6351a0c3, gliders-size1 3e3ddcbf9 | DROPPED at their owners' word: ws550-1, heat-impact-6 | ON HELPERS: gliders-gates1 (whole battery, card side ca483cf15; since 21:05Z); gliders-gates1m (master a6ee96595; nudged into the freed slot ~21:55Z)
+QUEUE PLACES: 1 gliders-size2 (here) / 2 gliders-gates1 (helper) / 3 gliders-gates1m (helper) / 4 cards-a4 rerun DERIVED,OPENORDER (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 166; every result is on its claude/ci-results-<id> branch)
-- derived106-1 DONE (helper 95d945130; verified by WORKER-5): branch 6c4aa071b 8 PASS (DERIVED NO VERDICT on shard 8 in the battery -> rerun alone PASS 18/18); master 8dec759d6 DERIVED FAIL only shard 17 'FAIL list:106 Spitfire (WIP)'; branch list:106 ok; PAINT no gate id
+(last 36 of 167; every result is on its claude/ci-results-<id> branch)
 - gliders-rest-base DONE (here; a0f4dff6c no build): archae rc=0 (pusher eppg 331 N, V 0.02 m/s at full thrust over 12 s), ls4 rc=0 (engine none)
 - gliders-rest-wip DONE (here; f2c1109c1 built a0daa5065748): archae rc=0 (same as base, 331 N, V 0.02 m/s); ls4 rc=0, mass 525 kg (base 482), at 10 s wing nodes WB touch/sink up to 0.058 m below ground, skid 108 at -0.012
 - gliders-checks1 DONE (here; 77bb2ee55 no build): geardip archae/ls4 rc=0; archae self HOME: rejected-takeoff at 14.7 s (0.08 m/s^2 at V=8.3, 'thrust is going nowhere'), stopped 17.1 s
@@ -44,3 +43,4 @@ BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a
 - ninefl-js DONE (here; p e7f7f0e1b / m 8dec759d6, built): p capsized, m completed
 - hbphone-1 DONE (helper; verified e695b3f77): A PASS; B FAIL 3 (lifted, no stuck; chapters 04A/04B not build, not Lab deck; miss showed a chapter); C FAIL 3 (lifted; no chapter / picker next / Lab deck); no rig line on touch emulation
 pl-aero-g1 FINAL 4513db745
+heads-3 DONE
