@@ -1,4 +1,4 @@
-DONE a0-reds2-2a (lines 4-5 of a0-reds2-2): PASS 5 / FAIL 7 / NO VERDICT 0 / SKIPPED 0 of 12. Reds TAXICLEAR, LINEUP, ROUTE, DMGTYRE, TOUR, FLIGHTQ, TOW: every card FAIL row is red on master 30bc6dbc9 too (word for word; TOUR: same checks, other figures) - NEW checks: none; master has 22 more FAIL rows the card clears.
+DONE a0-reds2-2a (lines 4-5 of a0-reds2-2): PASS 5 / FAIL 7 / NO VERDICT 0 / SKIPPED 0 of 12. Reds TAXICLEAR, LINEUP, ROUTE, DMGTYRE, TOUR, FLIGHTQ, TOW: every card FAIL row is red on master 30bc6dbc9 too (word for word; TOUR: same checks, other figures) - NEW checks: none; master has 21 more FAIL rows the card clears.
 
 per line (each gate's own GATE line(s) in that line; master side after the list):
   L1/5   exit 0 | (no GATE line) | git fetch -q origin master:refs/remotes/origin/master
@@ -218,4 +218,4 @@ TOUR: card GATE TOUR: FAIL (1) GATE TOUR: FAIL (3) GATE TOUR: PASS GATE TOUR: PA
       FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
     note: the two 'card only' TOUR rows are the same checks as two master rows, with other figures (the Cessna 172 w3 > tw_ski crash's yield/impact details; the Cub's roll 513.5 m vs 513.7 m): no check is red on the card that is not red on master.
 
-SUMMARY of the master side: for all 7 red gates every card FAIL row is red on master (word for word, or for TOUR the same check with other figures); master has more FAIL rows in LINEUP (+5), ROUTE (+2), TAXICLEAR (+10), DMGTYRE (+2), TOUR (+3).
+SUMMARY of the master side: for all 7 red gates every card FAIL row is red on master (word for word, or for TOUR the same check with other figures); master has more FAIL rows in LINEUP (+5), ROUTE (+2), TAXICLEAR (+9), DMGTYRE (+2), TOUR (+3, besides its 2 rows with other figures) = 21.
