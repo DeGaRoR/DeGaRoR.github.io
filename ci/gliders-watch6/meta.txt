@@ -1,0 +1,7 @@
+HEAD 8c5166bc174f05f6b956365d82c61475e971406d
+start 2026-12-23T04:35:51Z
+build: build exit 0, never committed; build f82c6ee831dd
+end 2026-12-23T04:42:02Z
+nproc 4; node v22.23.5
+ref 8c5166bc1 = 8c5166bc174f05f6b956365d82c61475e971406d = claude/gliders-scratch-xaft's head when fetched.
+job cmd as sent: cd flyDiy && node tools/build.js >/dev/null && <cmd.txt>; the build ran first in the same throwaway worktree, its output in build.log; nothing committed.
