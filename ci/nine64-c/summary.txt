@@ -162,4 +162,8 @@ RADIALDIV  FAIL  [GATE RADIALDIV: FAIL (3) ]  END RADIALDIV exit 1 2026-12-23T00
       FAIL mosquito: FLIGHT airborne inside 300 s
         FAIL mosquito_1: FLIGHT airborne inside 300 s
         FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.5
-TOUR  RUNNING
+TOUR  FAIL  [GATE TOUR: FAIL (2) GATE TOUR: FAIL (1) GATE TOUR: PASS ] --- shard 0/4 (1405.8 s) --- --- shard 1/4 (3600.1 s) --- --- shard 2/4 (503.7 s) --- --- shard 3/4 (533.0 s) ---  END TOUR exit 1 2026-12-23T04:31:00Z
+        FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+        FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (496 m (the hold 129 m in))
+      [spawn error] ETIMEDOUT after 3600000 ms
+        FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
