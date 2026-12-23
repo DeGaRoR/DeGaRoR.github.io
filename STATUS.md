@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 20:47Z
+# WORKER-2 status, 2026-12-23 20:51Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -859,6 +859,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - zones-full-1-d (HELPER-D) L13-L15 in: 9c140cadc, PASS 66 / FAIL 5 / NV 0, no alone reruns. FAIL: INSTANT (4 rows differ), LAZY (1) (route_draw fetched once and ran), TREESHEETS (page call over 150 s: box suspect), TERRAINMATCH (many stand/strip/lane |drawn - terrainH| p95 > 5 mm or worst > 30 mm rows, gamer and potato; 'the drawn ground under every wheel within 11 mm of terrainH (worst -20.1 mm, w17 jodel on tier (patch))'), JOINPARITY (3 FAIL). L16 started 19:51
 - zones-full-1 L05 DONE 20:10 (18:29-20:10): 19 of 21 PASS; PARKED no GATE line in the line, PASS alone; RWYTREES shards 0,2,3,4 PASS, shard 1/5 cut at 1800 s (ETIMEDOUT) = NO VERDICT until rerun directly (queued; the alone unsharded run was cut too, as before). L06 STARTED 20:10. reds-ws582-2: the resume cache works (da62 base FAIL 'capsized'; 193 differing leaf paths over 20 top-level blocks; block-by-block tests running)
 - zones-full-1 L06 DONE 20:47 (20:10-20:47): 17 of 22 PASS; FAIL: TOW (1 of 3 shards), DESIGNCHECK, PILOTMATRIX (6 regressed), WINGFLEX (3), ENGCONFIG; no cut. L07 STARTED 20:47. reds-ws582-2: da62 at test 23; no single top-level block makes it fly, all 193 paths put back PASS; ddmin on (97 / 96 halves both fail so far)
+- zones-full-1-a DONE (HELPER-A): 52b303cd1, PASS 81 / FAIL 11 / NV 0, no cut, no ENV. Reds: DESTTO, MISSIONFEAS (2), TREECRASH (2 of 3), IMPSHARE (page over 150 s), CLOUDSOFT [aaoff] (page over 150 s), RADIALDIV (3), DMGDAMP (4), ALTIPORT (8 rows identical to master 30bc6dbc9), DMGCLUSTERS (3), DMGWALL (16.657% past 1 mm vs 2%), OBSTACLE. Next to HELPER-A at 20:51: zones-full-1-a2 = OPENORDER shards 0-2 + RWYTREES shard 1 direct, then DERIVED shards 9-17; WORKER-2 keeps L07, L08, DERIVED 0-8
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
