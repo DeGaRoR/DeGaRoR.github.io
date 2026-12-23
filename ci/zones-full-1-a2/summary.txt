@@ -1,15 +1,15 @@
-RUNNING zones-full-1-a2: 3 of 13 runs in; so far PASS 0 / FAIL 3 / NO VERDICT 0
+RUNNING zones-full-1-a2: 8 of 13 runs in; so far PASS 5 / FAIL 3 / NO VERDICT 0
 zones-full-1-a2: ref c383342fa7533b54d4aec1e674dc864f0fbd0a6d (world/zones), built here (never committed); each run directly with node from flyDiy/ under timeout, one at a time
 verdicts from each run's own GATE line only; a run cut by its timeout (exit 124/137) or ending "(exit code null)" is NO VERDICT whatever it printed
 
 OPENORDER shard 0/4    FAIL       | own GATE line(s): GATE OPENORDER [shard 0/4]: 36 rows / GATE OPENORDER: FAIL (2) | exit 1 [OPENORDER_s0.log]
 OPENORDER shard 1/4    FAIL       | own GATE line(s): GATE OPENORDER [shard 1/4]: 36 rows / GATE OPENORDER: FAIL (3) | exit 1 [OPENORDER_s1.log]
 OPENORDER shard 2/4    FAIL       | own GATE line(s): GATE OPENORDER [shard 2/4]: 36 rows / GATE OPENORDER: FAIL (1) | exit 1 [OPENORDER_s2.log]
-RWYTREES shard 1/5    not run yet
-DERIVED shard 9/18   not run yet
-DERIVED shard 10/18  not run yet
-DERIVED shard 11/18  not run yet
-DERIVED shard 12/18  not run yet
+RWYTREES shard 1/5    PASS       | own GATE line(s): GATE RWYTREES - the trees by the runways (the pages) / GATE RWYTREES: PASS | exit 0 [RWYTREES_s1.log]
+DERIVED shard 9/18   PASS       | own GATE line(s): GATE DERIVED: PASS | exit 0 [DERIVED_s9.log]
+DERIVED shard 10/18  PASS       | own GATE line(s): GATE DERIVED: PASS | exit 0 [DERIVED_s10.log]
+DERIVED shard 11/18  PASS       | own GATE line(s): GATE DERIVED: PASS | exit 0 [DERIVED_s11.log]
+DERIVED shard 12/18  PASS       | own GATE line(s): GATE DERIVED: PASS | exit 0 [DERIVED_s12.log]
 DERIVED shard 13/18  not run yet
 DERIVED shard 14/18  not run yet
 DERIVED shard 15/18  not run yet
