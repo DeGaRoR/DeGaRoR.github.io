@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-23 01:35Z
+# WORKER-2 status, 2026-12-23 01:38Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **heatadv-1**, started 01:13Z
+- **reds-pilotpage-1**, started 01:37Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -711,11 +712,12 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - tracecert2-m (* Pilot: 22 gates on Deform's claude/deform-certattach-r 3def14c76 WS-548 (built), no build; whole log; each gate's wall time from run_gates' own table, copied into summary.txt) queued HERE after reds-pilotpage-1; out claude/ci-results-tracecert2-m
 - car3-c DONE on HELPER-D (* Garage, new tip 32a7512d9 vs master): claude/ci-results-car3-c b7c77ae0d, PASS 9 / FAIL 2. Branch: DRIVE-TRIP, DRIVETRAFFIC, VEHICLE, TRAILER, STARTCHOOSER PASS; TOW FAIL (ALTIPORT: landed off Glider Field). Master: same, TOW FAIL (the same ALTIPORT row + PERF: glider frame 3.830 ms without the line, 6.196 ms with it). DRIVE-TRIP on the branch: TRIP, LANE, CARPLACES ok (TRIP fixed vs car1-a); master has no LANE row
 - gsel-ff2 (* Garage, asked by A0: gsel_shot.js on claude/garage-car-4 cda789f72, no build; out.txt + chromium.png; Firefox launch failure is known) sent to HELPER-D (idle); out claude/ci-results-gsel-ff2
+- * Engines heat: heatadv-1 STOPPED at 01:37 (heatadv-2 replaces it; it was mid-run: HEATNET had printed FAIL (6) on 5a6b423c3, the rest not done; nothing pushed for it). heatadv-2 (HEATNET,COOL --jobs=1 on e34907ee8, built; summary with ALL of HEATNET's section incl. NEG lines + run.log) queued after reds-pilotpage-1 (running since 01:37). Then tracecert2-m
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | reds-pilotpage-1 |  |
+| 1 | heatadv-2 |  |
 | 2 | tracecert2-m |  |
 
 ## Ended since 06:40Z, newest first
