@@ -430,6 +430,34 @@ function simOccHop(sim) {
 // changes (by reference), the rest of the pilot every snapshot
 const SIM_HOST_AP_RARE = ['legs', 'path', 'plan', 'taxiOut', 'site', 'accept'];   // (G2273: the acceptance leg's state, a new object per stage)
 const SIM_HOST_AP_SKIP = ['nav', 'sheet'];
+// PHYS2-SNAP (Perf Lead 23 Dec, the Cub's real time on the HP; node profile of the worker's frame on the test field, pl-phys2-2/3):
+// THE PILOT'S PATHS GO ONCE. ap.intent (43_pilot G710: the plan published, one object mutated in place) carries the filleted AIR
+// path L1 follows (intent.path, up to 4000 points: 78 kB serialised on the Cub's downwind, 120 kB on the DC-3's) and the taxi path
+// (intent.taxi, ap.path) - both patternPath objects, made new for a new plan and never changed in place, the rule RARE already
+// flies ap.path and ap.legs by. They were copied (simHostPlain) and structured-cloned on EVERY snapshot: in the circuit the
+// snapshot cost 0.9x the Cub's whole physics step (meta 0.46 + clone 0.71 ms against a 1.33 ms step), and on a slow processor
+// the worker publishes every step (SLOW-EVEN). Now a path the page already holds goes as SIM_HOST_SAME at its place, and the
+// page's view (sim_view.js take) puts its copy of the last one back there - view.ap.intent is the same, key for key and number
+// for number (GATE SNAPSAME: every snapshot of the Cub's and the DC-3's circuits and a taxi, against the full copy). A new pilot
+// (apNew) or a new view (resend) clears it with the rare fields. ?phys2=0 (FLYDIY_PHYS2 false, through the init): the old copy
+const SIM_HOST_SAME = 'sim:same';
+const SIM_HOST_SAME_KEYS = ['path', 'taxi'];
+// simHostPlain(o, 4) of the intent, its paths by reference (rare.ip_<key>: the object the page holds a copy of)
+function simHostIntent(o, rare) {
+  const r = {};
+  for (const k of Object.keys(o)) {
+    const d = Object.getOwnPropertyDescriptor(o, k);
+    if (!d || d.get || typeof d.value === 'function') continue;
+    const x = d.value;
+    let v;
+    if (x !== null && typeof x === 'object' && SIM_HOST_SAME_KEYS.indexOf(k) >= 0) {
+      if (rare['ip_' + k] === x) v = SIM_HOST_SAME;
+      else { v = simHostPlain(x, 3); rare['ip_' + k] = x; }
+    } else v = simHostPlain(x, 3);
+    if (v !== undefined) r[k] = v;
+  }
+  return r;
+}
 
 // ---- THE WORLD'S OPS (G815): the page world's registry and day calls, replayed on this one. The page's
 // obstacle ids map to this registry's own (a record the page's makeWorld made - the settle buildings - has
@@ -501,6 +529,8 @@ function makeSimHost(CORE, init, keptWorld) {
   // as the skip's does), the aerodynamics' circulation memory and the like carry over on the page, and must here
   const kept = init.keepSim || null;
   if (typeof init.damage === 'boolean') globalThis.FLYDIY_DAMAGE = init.damage;
+  if (typeof init.phys2 === 'boolean') globalThis.FLYDIY_PHYS2 = init.phys2;   // PHYS2: the page's ?phys2=0 (the A/B), before makeSim reads it
+  const snapSame = globalThis.FLYDIY_PHYS2 !== false;                          // PHYS2-SNAP: the paths sent once
   if (typeof init.aeroStep === 'number') globalThis.FLYDIY_AEROSTEP = init.aeroStep;   // AEROSTEP: the page's dev ?aerostep, before makeSim reads it   // G1898: the page's ?damage, before makeSim reads it
   const def = kept ? kept.def : CORE.buildGen(init.spec);
   const sim = kept ? kept.sim : CORE.makeSim(def, world);
@@ -856,6 +886,7 @@ function makeSimHost(CORE, init, keptWorld) {
         continue;
       }
       if (SIM_HOST_AP_RARE.indexOf(k) >= 0) { if (rare[k] !== v) { rare[k] = v; A[k] = simHostPlain(v, 5); } continue; }
+      if (k === 'intent' && snapSame) { A.intent = simHostIntent(v, rare); continue; }   // PHYS2-SNAP
       A[k] = simHostPlain(v, 4);
     }
     for (const k of SIM_HOST_AP_RARE) if (!(k in ap) && rare[k] !== undefined) { rare[k] = undefined; A[k] = null; }
@@ -1184,6 +1215,6 @@ if (typeof window !== 'undefined') {
                       dmgHop: simDmgHop, dmgHop0: simDmgHop0 };   // G1850: app.js's inline sim runs the same hop
 }
 if (typeof module !== 'undefined' && module.exports)
-  module.exports = { SIM_HOST_KEYS, SIM_HOST_CORE, SIM_HOST_DT, SIM_HOST_CATCH, SIM_HOST_STALL_MS, SIM_SNAP, simHostTrimBoot, simHostBootBytes, simHostWorldOp, simHostIsWorldOp, simHostMakeWorld, simHostProbe, simHostPlace,
+  module.exports = { SIM_HOST_SAME, SIM_HOST_SAME_KEYS, simHostIntent, SIM_HOST_KEYS, SIM_HOST_CORE, SIM_HOST_DT, SIM_HOST_CATCH, SIM_HOST_STALL_MS, SIM_SNAP, simHostTrimBoot, simHostBootBytes, simHostWorldOp, simHostIsWorldOp, simHostMakeWorld, simHostProbe, simHostPlace,
                      simHostFetchBoot, simHostFetchAgain, simHostPlain, makeSimHost, simHostDefSig, simHostBody, simHostSource, simHostStart,
                      simDmgHop, simDmgHop0, simDmgPieces, simDmgSets, simDmgScuff, SIM_DMG_SET_S, simOccHop };
