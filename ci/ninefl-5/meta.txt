@@ -13,3 +13,4 @@ Built files: built once in the worktree, never committed.
 2026-12-22T23:35:08Z probe start: (flyDiy/) node --max-old-space-size=3500 tools/final_probe.js --cells c172:HOME:student,jodel:w4:expert --out /tmp/claude-0/s/124510370285/scratchpad/out_n/ci/ninefl-5 --json /tmp/claude-0/s/124510370285/scratchpad/out_n/ci/ninefl-5/probe.json > ci/ninefl-5/stdout.txt 2>&1
 2026-12-22T23:43:50Z probe end: exit 0
 2026-12-22T23:43:53Z gates start: (flyDiy/) node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=WS109,NINESTRIPS,STOL,ALTIPORT,PILOT,TAKEOFF
+2026-12-23T01:15:33Z gates end: exit 1
