@@ -133,3 +133,5 @@ WITHHELD (17; each gate file and the local scripts it requires / spawns read, br
 2026-12-23T17:22:38Z line55 end rc=0
 2026-12-23T17:22:40Z line56 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COOKRETRY,TARR,BC7,TOWNKIT,KITHOST,CITYHOST -> line56.log
 2026-12-23T17:25:43Z line56 end rc=0
+2026-12-23T17:25:45Z line57 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=METKIT,CITYCOOK,FLOWNBAKE,OBSTACLE,HITBOX,HYDRODYN -> line57.log
+2026-12-23T17:32:08Z line57 end rc=1

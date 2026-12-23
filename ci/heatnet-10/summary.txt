@@ -1,4 +1,4 @@
-COUNTS 303 PASS / 32 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 107 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 308 PASS / 33 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 101 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -849,12 +849,19 @@ KITHOST          line56  PASS
     GATE KITHOST: PASS
 CITYHOST         line56  PASS
     GATE CITYHOST: PASS
-METKIT           line57  PENDING
-CITYCOOK         line57  PENDING
-FLOWNBAKE        line57  PENDING
-OBSTACLE         line57  PENDING
-HITBOX           line57  PENDING
-HYDRODYN         line57  PENDING
+METKIT           line57  PASS
+    GATE METKIT: PASS
+CITYCOOK         line57  PASS
+    GATE CITYCOOK: PASS
+FLOWNBAKE        line57  PASS
+    GATE FLOWNBAKE: PASS
+OBSTACLE         line57  FAIL
+    GATE OBSTACLE: FAIL
+    row:   FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+HITBOX           line57  PASS
+    GATE HITBOX: PASS
+HYDRODYN         line57  PASS
+    GATE HYDRODYN: PASS
 WATER            line58  PENDING
 DRYHULL          line58  PENDING
 DUST             line58  PENDING

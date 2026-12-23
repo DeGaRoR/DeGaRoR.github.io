@@ -3769,32 +3769,64 @@
  {
   "id": "METKIT",
   "line": 57,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE METKIT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CITYCOOK",
   "line": 57,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CITYCOOK: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "FLOWNBAKE",
   "line": 57,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FLOWNBAKE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "OBSTACLE",
   "line": 57,
-  "v": "PENDING"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE OBSTACLE: FAIL"
+  ],
+  "rows": [
+   "  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)"
+  ]
  },
  {
   "id": "HITBOX",
   "line": 57,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HITBOX: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HYDRODYN",
   "line": 57,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HYDRODYN: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WATER",
