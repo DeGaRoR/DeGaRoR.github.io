@@ -3985,3 +3985,10 @@ wall             483.1 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 exit 1
 ---- batch 2 end 2026-12-23T03:49:11Z ----
+---- batch 3 start 2026-12-23T03:49:14Z ----
+cmd (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=FLEET,FLEX,FREIGHT,GEOPARITY,GPSFACE,HANDLE,HULL,JOIN,JOINPARITY,LEAVES,LIVERYFRAME,LIVERYSET
+[run_gates] 1/14 jobs done · running HANDLE 30 s, FLEX/0 12 s
+[run_gates] 1/14 jobs done · running HANDLE 60 s, FLEX/0 42 s
+[run_gates] 1/14 jobs done · running HANDLE 90 s, FLEX/0 72 s
+[run_gates] 1/14 jobs done · running HANDLE 120 s, FLEX/0 102 s
+[run_gates] 2/14 jobs done · running FLEX/0 132 s, FLEX/1 30 s
