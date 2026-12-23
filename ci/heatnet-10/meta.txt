@@ -200,3 +200,4 @@ OOMDONE
 2026-12-23T22:54:10Z base end rc=1
 2026-12-23T22:54:13Z base worktree HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e, checked (want 30bc6dbc9c454b9a806e1f44de43fb22984d394e)
 2026-12-23T22:54:13Z base start: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TERRAINMATCH,DESIGNCHECK,JOINPARITY,PARTS,ENGUNITS,OBSTACLE
+2026-12-23T23:07:16Z base end rc=1
