@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T14:13:29Z (UTC)
+- updated: 2026-12-23T14:13:33Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: rds-slope (* Pilot (A0 Assist's reds-2 red: the Jodel w4 student capsize; corrected ref a3c909198 = claude/a0-reds-2-slope tip, not 7d9b46760); ref a3c909198)
-- last progress: 2026-12-23T14:13:29Z rds-slope: batch 2 done
+- last progress: 2026-12-23T14:13:33Z rds-slope: DONE
 
 ## Queue (in order)
 RUNNING ALONE (one lane): rds-slope (* Pilot; a3c909198 [build]), from 13:2xZ.
