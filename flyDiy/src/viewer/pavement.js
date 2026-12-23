@@ -3293,11 +3293,14 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // M: { L, tag, ctr, active() - the LOD's index in place, live() - its triangles, fall() -> [attr, start, count, triangles] }. Every draw
   // while active is counted in ROADLOD.cull.draws by camera kind ('main' = the camera the cut was composed for; else its name or type)
   function roadCullHook(mesh, g, M) {
-    const pb = mesh.onBeforeRender, pa = mesh.onAfterRender; let sw = null;
+    const pb = mesh.onBeforeRender, pa = mesh.onAfterRender, keys = new WeakMap(); let sw = null;
+    // the counter's keys made once per camera (no string built a draw): main / main:fb, and the camera's own name or type / :fb
+    const keysOf = cam => { let K = cam && keys.get(cam); if (K) return K; const nm = (cam && (cam.name || cam.type)) || 'none';
+      K = { m: M.tag + ':main', mf: M.tag + ':main:fb', o: M.tag + ':' + nm, of: M.tag + ':' + nm + ':fb' }; if (cam) keys.set(cam, K); return K; };
     mesh.onBeforeRender = function (r, s, cam) {
       pb.apply(this, arguments); sw = null; if (!M.active()) return;
-      const ok = roadCullSafe(M.L, cam), C = ROADLOD.cull, who = cam && cam === M.L.cam ? 'main' : (cam && (cam.name || cam.type)) || 'none';
-      const k = M.tag + ':' + who + (ok ? '' : ':fb'), e = C.draws[k] || (C.draws[k] = { n: 0, tris: 0 });
+      const ok = roadCullSafe(M.L, cam), C = ROADLOD.cull, K = keysOf(cam), mine = !!cam && cam === M.L.cam;
+      const k = mine ? (ok ? K.m : K.mf) : (ok ? K.o : K.of), e = C.draws[k] || (C.draws[k] = { n: 0, tris: 0 });
       if (ok) { e.n++; e.tris += M.live(); return; }
       const f = M.fall(); sw = [g.index, g.drawRange.start, g.drawRange.count]; g.index = f[0]; g.drawRange.start = f[1]; g.drawRange.count = f[2]; e.n++; e.tris += f[3]; C[M.ctr]++;
     };
