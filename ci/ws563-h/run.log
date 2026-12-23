@@ -18,3 +18,8 @@ tools/flight_core.js (5260.9 KB), index.html (21351.9 KB), dev.html (154.1 KB), 
 PROBE_CLEAR=datum --seq exit 0
 
 ##### G1 exit 0 (2026-12-23T22:08:52Z)
+
+##### G2 (2026-12-23T22:09:01Z): cd /workspace/wt-ws563-h && cd flyDiy && PROBE_CLEAR=all node --max-old-space-size=4096 tools/_ws563_alone_probe.js --seq > /workspace/worker6/ws563-h-files/seq_all.txt 2> /workspace/worker6/ws563-h-files/added.txt; echo "PROBE_CLEAR=all --seq exit $?"
+PROBE_CLEAR=all --seq exit 0
+
+##### G2 exit 0 (2026-12-23T22:10:37Z)
