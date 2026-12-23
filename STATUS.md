@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T05:29:51Z)
+# WORKER-3 status (2026-12-23T05:36:20Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1510,6 +1510,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   * A0 Integration: cards-a3 on helper 2: batch 1 pushed 04:24Z, batch 2 running (the sharded DERIVED is slow); car4-g (Garage) after it.
 [05:29Z] * World: zones-cook's first run (05:21-05:28Z) STOPPED on a FALSE ALARM, my fault: my before/after diff (comm on lists not sorted for it) listed sw.js, tools/flight_core.js and version.json as rewritten by the cooks, but their hashes before and after were identical. The true change set was exactly the 21 cook outputs (19 jolene premises packs + premises_packs.json + city_packs.json; premises_cook exit 0 in 361 s, city_cook exit 0 in 17 s). Nothing was committed and world/zones was not touched (still 72c51d07c). The stop report is on claude/ci-results-zones-cook. The diff is fixed and zones-cook RE-RUNS NOW (started 05:29:37Z, ~7 min of cooks, then the fast-forward push and the four gates).
   * Perf Lead (FORK-PHYS): to put it back in A0's slot I stopped pl-phys2-7 (step 1, the base build, had just been pushed) and pl-phys2-8 (first minute). Both restart from the top right after zones-cook: pl-phys2-7, then pl-phys2-8.
+[05:36Z] * Garage: car4-g CANCELLED as you asked: it had not started (helper 2 was to take it after cards-a3); its sheet now says cancelled and helper 2 is told. Nothing ran or pushed for it.
 
 ## Running now
 zones-cook
