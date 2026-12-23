@@ -306,7 +306,8 @@
       inputAt: -1e9, deadline: 0, restMs: GFN('gfrest', 12), busyMs: GFN('gfbusy', 3), delayMs: GFN('gfdelay', 1500), worstSlice: 0, slices: 0, why: null, err: null },
     coverK: GFN('coverbudget', 0), coverSet: null,   // (?coverbudget=K: see labCoverBudget)
     noLogs: LABQ('shaderlogs=0'), wcSliced: LABQ('wcsliced=1'), firstUse: LABQ('firstuse=1'), lampsFixed: LABQ('lampsfixed=1'), cubeLean: LABQ('cubelean=1'), cubeSkipped: 0, lateLinks: LABQ('latelinks=1'), lateSkipped: 0,
-    groundFirst: LABQ('groundfirst=1'), ground: { at: {}, n: 0, keys: [], keysCompile: null, same: null, err: null }, paveFirst: LABQ('pavefirst=1'), pave: { handed: false, at: 0, readyAt: 0, sig: null, sigCompile: null, err: null },
+    groundPrelink: !LABQ('groundprelink=0'),   // (GROUND-PRELINK, 23 Dec: the two hand-overs below ON under garage first by day; ?groundprelink=0 = today's order exactly)
+    groundFirst: LABQ('groundfirst=1'), ground: { at: {}, n: 0, keys: [], keysCompile: null, same: null, err: null, auto: null, why: null, sig: null, sigCompile: null }, paveFirst: LABQ('pavefirst=1'), pave: { handed: false, at: 0, readyAt: 0, sig: null, sigCompile: null, err: null },
     lateBg: LABQ('latelinks=bg'), bg: { armed: false, revealed: false, revealAt: 0, running: false, done: false, xrayRun: false, startedAt: 0, xrayMs: 0, ms: 0, xrayLinks: 0, scuffLinks: 0, twins: 0, noTwin: 0, err: null } };
   if (LAB.noLogs && renderer.debug) renderer.debug.checkShaderErrors = false;
   if (typeof window !== 'undefined') window.FLYDIY_LAB = LAB;
@@ -1095,7 +1096,7 @@
         try { g.add(PROG_WARM.standIn(o, m)); B.n++; } catch (e) { B.err = String(e && e.message); } } });
     if (!g.children.length) return;
     try { if (typeof SHADOW_NEAR !== 'undefined' && SHADOW_NEAR.apply) SHADOW_NEAR.apply(); } catch (e) {}
-    compileSliced(g, aa && aa.target ? aa.target() : null, scene, false, fn => craftLightsGuess(fn)).catch(e => { B.err = String(e && e.message); });
+    compileSliced(g, aa && aa.target ? aa.target() : null, scene, false, fn => craftLightsGuess(() => { if (!B.sig) B.sig = lightSig(scene); return fn(); })).catch(e => { B.err = String(e && e.message); });
   }
   // ...AND BY THE WORLD BUILD'S OWN STAND-INS (PERF-WORLDBUILD 7c9ffa308, 23 Nov; under the same ?groundfirst=1): at the yield
   // 'ground programs' the build lists the island ground's three (ring, fine, outer) and at 'premises made' the premises
@@ -1113,7 +1114,30 @@
     if (!g.children.length) return;
     B.at[lab] = Math.round(performance.now());
     try { if (typeof SHADOW_NEAR !== 'undefined' && SHADOW_NEAR.apply) SHADOW_NEAR.apply(); } catch (e) {}
-    compileSliced(g, aa && aa.target ? aa.target() : null, scene, false, fn => craftLightsGuess(fn)).catch(e => { B.err = String(e && e.message); });
+    compileSliced(g, aa && aa.target ? aa.target() : null, scene, false, fn => craftLightsGuess(() => { if (!B.sig) B.sig = lightSig(scene); return fn(); })).catch(e => { B.err = String(e && e.message); });
+  }
+  // GROUND-PRELINK (FORK-PRELINK for PERF-LEAD, 23 Dec 2026): THE TWO HAND-OVERS ABOVE ARE THE DEFAULT UNDER GARAGE FIRST, BY DAY.
+  // The 3080's cold load (Archibald, gamer 'far1'): the ground's four long programs and the runways' were handed to the driver
+  // only at the town step (131.6 s, after the 58 s world step) and the fine ring at the upload step (195 s); 50-67 s each in
+  // the driver, the fine ring the last wait of worldCompile (228 s). Handed at their yields they link while the world is built.
+  // Nothing new is drawn and nothing else is linked: each stand-in wears the DRAWN material (its key and hook text the drawn
+  // ones - GATE STRIPWORKER 2c), the scene's lights, fog and probe, the craft's light layout (lever 2's live group in the world
+  // scene since the aeroplane's bind, or craftLightsGuess's stand-ins), the near shadow light as the dial has it; the town
+  // step's prelink and worldCompile then find the programs keyed (GATE GROUNDPRELINK). Decided once a build, at its start:
+  //   - only under garage first (LAB.gf), never on the garage-only / phone pages (their worlds are the test field or none);
+  //   - NOT AT NIGHT: the premises' lamp pool does not exist yet at these yields, and the frame keys the lit programs with its
+  //     8 lights (render_premises LAMPS; worn by withWorldLampSignature at the town step) - an early link would be wasted and
+  //     the driver would compile the ground twice. Night = render_world's lampsOn rule (the sun under 2 deg) or ?lampsfixed=1;
+  //   - ?groundprelink=0: today's order exactly; ?groundfirst=1 / ?pavefirst=1 still force their lab hand-overs as before.
+  function groundPrelinkAuto() {
+    const B = LAB.ground; B.auto = false;
+    if (!LAB.groundPrelink) { B.why = 'off (?groundprelink=0)'; return false; }
+    if (!LAB.gf || PHONE_FLY) { B.why = 'not garage first'; return false; }
+    try { if (window.PROFILE && window.PROFILE.is && window.PROFILE.is('boot', 'garage')) { B.why = 'garage-only page'; return false; } } catch (e) {}
+    if (LAB.lampsFixed) { B.why = 'lamps fixed (?lampsfixed=1)'; return false; }
+    let el = NaN; try { el = world && world.day ? +world.day.sunEl : NaN; } catch (e) {}
+    if (isFinite(el) && el < 2) { B.why = 'night (sun ' + el.toFixed(1) + ' deg: the lamp pool keys the frame)'; return false; }
+    B.auto = true; B.why = 'garage first, day'; return true;
   }
   function buildWorldSliced() {
     if (WF) return;
@@ -1124,6 +1148,7 @@
     // tells the build this host can sleep - a synchronous build (buildWorldScene) has none and asks no worker
     window.FLYDIY_WORLD_ASYNC = true; window.FLYDIY_WORLD_WAIT = null;
     const g = buildWorldSceneSteps(scene, world, renderer, camera, worldShed());
+    const PRE = groundPrelinkAuto(), handPave = LAB.paveFirst || PRE, handGround = LAB.groundFirst || PRE;   // (GROUND-PRELINK: once a build)
     let n = 0, worst = 0;
     const t00 = performance.now();
     return new Promise(res => {
@@ -1131,9 +1156,9 @@
         if (WF) { window.FLYDIY_WORLD_ASYNC = false; res(); return; }   // built meanwhile by a synchronous door (none today: the screen owns the first build)
         const t0 = performance.now(); let r = null, lab = '';
         const SL = gfSliceMs(); LAB.gfS.deadline = t0 + SL;   // (?boot=garagefirst: the slice is the garage's budget; 40 ms under a screen, as before)
-        try { do { r = g.next(); n++; if (!r.done) { lab = r.value; if (lab === 'pavement program' && LAB.paveFirst) paveFirstHand();
-          else if (LAB.groundFirst && (lab === 'ground programs' || lab === 'premises made')) groundWarmHand(lab);
-          else if (LAB.groundFirst && (lab === 'ring lod' || lab === 'far terrain' || lab === 'water')) groundFirstHand(lab); } } while (!r.done && !window.FLYDIY_WORLD_WAIT && performance.now() - t0 < SL); }
+        try { do { r = g.next(); n++; if (!r.done) { lab = r.value; if (lab === 'pavement program' && handPave) paveFirstHand();
+          else if (handGround && (lab === 'ground programs' || lab === 'premises made')) groundWarmHand(lab);
+          else if (handGround && (lab === 'ring lod' || lab === 'far terrain' || lab === 'water')) groundFirstHand(lab); } } while (!r.done && !window.FLYDIY_WORLD_WAIT && performance.now() - t0 < SL); }
         catch (e) { console.error('world build:', e); window.FLYDIY_WORLD_ASYNC = false; window.FLYDIY_WORLD_WAIT = null; res(); return; }
         worst = Math.max(worst, performance.now() - t0);
         if (gfLive()) { const G = LAB.gfS, ms = performance.now() - t0; G.slices++; if (ms > G.worstSlice) { G.worstSlice = Math.round(ms); G.worstLab = lab; }   // (the longest slice behind the live garage, and its label)
@@ -18376,8 +18401,8 @@
       if (WF.lampsArm && WF.lampsWant) WF.lampsArm(WF.lampsWant());
       return craftInWorld(() => {
         worldSettle();   // (in the one loading: the lights as the stand will have them, before their programs are keyed)
-        if (LAB.paveFirst) LAB.pave.sigCompile = lightSig(scene);
-        if (LAB.groundFirst) { const B = LAB.ground; B.keysCompile = groundKeysNow(); B.same = B.keys.every(k => B.keysCompile.indexOf(k) >= 0); B.sig = B.sig || null; B.sigCompile = lightSig(scene); }   // (?groundfirst=1: the family's keys now, against the hand-overs')   // (?pavefirst=1: the light set this step keys with, against the early hand-over's)
+        if (LAB.paveFirst || LAB.pave.handed) LAB.pave.sigCompile = lightSig(scene);
+        if (LAB.groundFirst || LAB.ground.n > 0) { const B = LAB.ground; B.keysCompile = groundKeysNow(); B.same = B.keys.every(k => B.keysCompile.indexOf(k) >= 0); B.sig = B.sig || null; B.sigCompile = lightSig(scene); }   // (?groundfirst=1: the family's keys now, against the hand-overs')   // (?pavefirst=1: the light set this step keys with, against the early hand-over's)
         const tgt = aa && aa.target ? aa.target() : null, warn = e => console.warn('world compile:', e && e.message);
         return shaderProgress((LAB.wcSliced || gfLive())   // (?boot=garagefirst behind a live garage: the dress in every task too) (?wcsliced=1: the dress in every task, as 'frames' - craftInWorld's own hold spans tasks)
           ? compileSliced(scene, tgt, null, false, craftInWorldNow).catch(warn).then(() => compileDepthVariants(scene, true, craftInWorldNow))
