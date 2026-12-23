@@ -1012,6 +1012,19 @@ const POWERPLANTS = {
     engine: { name: 'e-PPG 12 kW direct drive', mass: 7.0, powerW: 12000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2500 },
     prop:   { name: '2-pale carbone 1.30 m', D: 1.30 },
   },
+  // THE ARCHAEOPTERYX'S DRIVE (GLIDERS WS-524, A0 for the user 23 Dec: 'do your research yourself'): the Ruppert
+  // Archaeopteryx E's electric self-launch drive - 10.5 kW at 3800 rpm, and its propeller's thrust 370 N AT 75 km/h (the
+  // flight manual v2.2 of 27 Dec 2016, as quoted on en.wikipedia 'Ruppert Archaeopteryx'; battery 14s Kokam 40 Ah,
+  // 2.07 kWh). Sustainable Skies (2 May 2014, hedged) names an MGM Compro REX 30 at 15-18 kW: the manual prevails. A
+  // folding propeller on a shaft, its diameter not published - the row's D is the drawn one's (the user's reprojection,
+  // 0.95 m). maker: the one quoted point, which the pitch row's 'maker' value flies (64_gen_build: the curve through it,
+  // the static bounded by momentum theory on the drawn disc, GEN_RULES.propMaker); Tstatic / kV2 below are that curve
+  // on 0.95 m. mass: the motor + controller convention (the REX 30's 5.2 kg + ~1.8 kg controller, an ESTIMATE)
+  ruppert_e105: {
+    price: 4200,
+    engine: { name: 'Ruppert 10.5 kW electric drive', mass: 7.0, powerW: 10500, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 3800 },
+    prop:   { name: 'folding 2-blade 0.95 m', D: 0.95, Tstatic: 432, kV2: 0.143, maker: { V: 20.83, T: 370 } },
+  },
   // THE E-LAZAIR'S MOTOR (SMALL-ENGINES, 24 Nov; the user: "twin Joby JM1 powerplants with Jeti SPIN Pro 300 controllers
   // and dual 16 cell 4 amp-hour battery packs that produce 63 volts, mounted in the wings"): the JOBY JM1, a high-torque
   // outer-rotor brushless motor - ~10 kW and ~21 N.m (the user; 10 kW / 21 N.m is 4550 rpm at the rating); Joby Motors'
@@ -1331,7 +1344,7 @@ const GEN_ENG_CG = {
   io720_hartzell3: 0.42, rotax915_carbon: 0.24, rotax916_carbon: 0.24, ranger440_wood: 0.50,
   w670_hs2b: 0.15, r755_hs2b: 0.16, m14p_v530: 0.14, r1340_hs12d40: 0.16,
   r985_hs2b20: 0.15, r1830_hs23e50: 0.16, merlin66_rotol4: 0.63,
-  outrunner2212_9x47: 0.02, outrunner6374_18x10: 0.06, eppg_direct_130: 0.13,
+  outrunner2212_9x47: 0.02, outrunner6374_18x10: 0.06, eppg_direct_130: 0.13, ruppert_e105: 0.13,
   fes_folding_100: 0.12, emrax228_3blade: 0.12, e811_velis: 0.19,
   sp260d_class: 0.31, emrax268_carbon: 0.14,
   pt6a114a_hartzell3: 0.63, pt6a34_hartzell4: 0.65, pt6a42_hartzell4: 0.71, pt6a27_hartzell3: 0.61,   // (the -27: measured on its preset, 0.606 - GATE ENGID's bench)

@@ -279,7 +279,7 @@ PAGE.load = spec => {
 // A STARTER like the preset's: it fires on a CHANGE of (floats on, float model) - the first look records, and a LOAD
 // is not a change (PAGE.load forgets) - so no saved aeroplane is ever refitted by opening it. The builder can still
 // change the propeller after; the kit does not fight them (it re-acts only on the next floats / model change).
-const KIT_PITCHES = ['auto', 'climb', 'standard', 'cruise', 'seaplane'];
+const KIT_PITCHES = ['auto', 'climb', 'standard', 'cruise', 'seaplane', 'maker'];
 const KIT_MATS = ['wood', 'wood', 'alu', 'carbon', 'carbon', 'carbon', 'maple', 'walnut'];   // _cage_join's CAGE_JOIN_PROP_MATS
 Object.assign(PAGE.defaults, { fltKit: 0, fltKitPrevD: 0, fltKitPrevN: 0, fltKitPrevMat: 0, fltKitPrevPitch: -1 });
 const seaProps = () => (typeof GEN_SEAPLANE_PROPS !== 'undefined' ? GEN_SEAPLANE_PROPS : (window.GEN_SEAPLANE_PROPS || {}));

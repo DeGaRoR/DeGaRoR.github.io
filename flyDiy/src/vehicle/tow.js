@@ -40,7 +40,11 @@ function towHookNodes(sim, refs) {
   if (mains.length) { M = [0, 0, 0]; for (const i of mains) { const q = P(i); M[0] += q[0] / mains.length; M[1] += q[1] / mains.length; M[2] += q[2] / mains.length; } }
   const rel = (q, o) => { const dx = q[0] - o[0], dy = q[1] - o[1], dz = q[2] - o[2]; return { a: dx * fx + dy * fy + dz * fz, s: dx * zR[0] + dy * zR[1] + dz * zR[2] }; };
   let hook = -1;
-  if (M && R.towHook && R.towHook.length) { const h = R.towHook[0], r = rel(P(h), M); if (h >= 0 && h < n && r.a > -0.1 && r.a < TOW_CG.near) hook = h; }
+  // GLIDERS (WS-524, the user 22 Dec: 'the hook point of the archeopteryx does not match its real one at all'): THE BUILD'S OWN
+  // RELEASE, WHICHEVER IT IS. A fitted hook (refs.towHook: the card's nose or CG release, 61_gen_frame) is where the line
+  // pulls - the Archaeopteryx's real one is a NOSE release (its maker), and a nose release was dropped here for the belly
+  // site because it stood 'metres ahead' of the mains. The unfitted site below is unchanged (the user's 15 Nov law)
+  if (R.towHook && R.towHook.length) { const h = R.towHook[0]; if (h >= 0 && h < n && !gear.has(h)) hook = h; }
   if (hook < 0 && M) {
     // (unfitted: the belly at that station - the lowest structure node there, not the gear's, within the body's width; a
     //  frame of corner rings has no keel node, so the hook is that ring's bottom PAIR - the pull on the centreline between
@@ -91,7 +95,8 @@ function makeTowLine(sim, car, o) {
   const hook = o.hook || towHookNodes(sim), nh = hook.length;
   const L0 = o.L0 || 400, k = (o.EA || 1e6) / L0;
   const mG = sim.totalM || 300, c = 2 * (o.zeta ?? 0.5) * Math.sqrt(k * mG);
-  const weak = o.weak || 6000, relDeg = o.relDeg ?? 65;
+  const WD = typeof GEN_RULES !== 'undefined' && GEN_RULES.towLine && GEN_RULES.towLine.weakDefault;   // (the cert's hook cases read it too)
+  const weak = o.weak || (WD && WD.tow) || 6000, relDeg = o.relDeg ?? 65;
   // (the car's drawn tow ball when its sheet has one - vehicleDef's def.hitch, the CAR session's garage cars; else the
   //  reference point's body x less the rear overhang, 0.5 m up: the conquer's)
   const hitchB = o.hitch || car.def.hitch || [car.def.steer.xRef - car.def.foot.rear, 0.5, 0];
@@ -158,18 +163,36 @@ function makeTowLine(sim, car, o) {
 //     faster than TOW_DRV.vAir x plan.v, the driver lifts off, never under TOW_DRV.kMin plan.v, and comes back gently.
 //     Neither is reached by the motorglider (1.62 x its weight, 1.40 x 28 m/s) or the LS4: their launches are as they were
 const TOW_DRV = { near: 0.9, kVs: 1.6, kClimb: 1.15, std: { v: 28, pull: 1.65, maxPitch: 32 }, light: { pull: 1.0, maxPitch: 20 },
-                  vAir: 1.45, kAir: 3, kMin: 0.7, tau: 0.4, off: 6, offMax: 3, on: 0.6, nose: 20, noseMax: 30 };
-function towPlan(def, Vs) {
+                  vAir: 1.45, kAir: 3, kMin: 0.7, tau: 0.4, off: 6, offMax: 3, on: 0.6, nose: 20, noseMax: 30,
+                  // GLIDERS (WS-524, A0 22 Dec: 'a slow take-up phase, then full pull, not a snatch'): TAKE UP SLACK - the car
+                  // creeps at take.v (m/s) until the line holds take.T of the planned pull for take.hold s (or take.maxT s at
+                  // most), then ALL OUT. The car drove off at its full pace into 2 m of slack: the line came taut at ~3.5 m/s,
+                  // its damper alone 2.3 kN - the Archaeopteryx's 80 daN line (weak link 1.6 kN) broke before it rolled
+                  take: { v: 1.0, T: 0.15, hold: 0.5, maxT: 12 } };
+// GLIDERS (WS-524, A0 for the user 22 Dec): THE GLIDER'S OWN LINE FORCE - a card's gear.towLineDaN (def.params.towLineN, N) is the
+// pull the driver holds (plan.pull, as a share of the glider's weight, mG kg) and its WEAK LINK (plan.weak: towLineWeakK x
+// it, GEN_RULES.towLine.weakK); without it the plan is as before (the 6 kN link, the class pull). A glider broken by our
+// own over-strong pull is our bug: the Archaeopteryx's maker gives 80 daN
+const towLineWeakK = () => (typeof GEN_RULES !== 'undefined' && GEN_RULES.towLine && GEN_RULES.towLine.weakK) || 2;
+function towPlan(def, Vs, mG) {
   const ap = def && def.params && def.params.ap, v = Math.max(TOW_DRV.kVs * (Vs || 0), TOW_DRV.kClimb * ((ap && ap.VClimb) || 0));
-  return v > 0 && v < TOW_DRV.near * TOW_DRV.std.v ? Object.assign({ v }, TOW_DRV.light) : Object.assign({}, TOW_DRV.std);
+  const plan = v > 0 && v < TOW_DRV.near * TOW_DRV.std.v ? Object.assign({ v }, TOW_DRV.light) : Object.assign({}, TOW_DRV.std);
+  const FL = def && def.params && +def.params.towLineN;
+  if (FL > 0) { plan.lineN = FL; plan.weak = towLineWeakK() * FL; if (mG > 0) plan.pull = FL / (mG * 9.81); }
+  return plan;
 }
 function makeTowDriver(D, line, plan, sim) {
-  const v = plan.v, W = (sim.totalM || 300) * 9.81, S = { v, cap: v, T: 0, eased: 0, capMin: v };
-  D.vMax = v;
+  const v = plan.v, W = (sim.totalM || 300) * 9.81, S = { v, cap: v, T: 0, eased: 0, capMin: v, take: true, takeT: 0, tautT: 0 };
+  const TK = TOW_DRV.take, pullN = () => plan.lineN || plan.pull * W;
+  D.vMax = TK.v;   // (taking up the slack first)
   S.step = (dt) => {
     if (!line.on) return;
+    if (S.take) {   // (TAKE UP SLACK: creep until the line holds, then all out)
+      S.takeT += dt; S.tautT = line.T > TK.T * pullN() ? S.tautT + dt : 0;
+      if (S.tautT >= TK.hold || S.takeT >= TK.maxT) S.take = false; else { D.vMax = TK.v; return; }
+    }
     S.T += (Math.hypot(line.Fcar[0], line.Fcar[1], line.Fcar[2]) - S.T) * Math.min(1, dt / TOW_DRV.tau);
-    const c = sim.cgVel(), over = Math.max(S.T / (plan.pull * W) - 1, TOW_DRV.kAir * (Math.hypot(c[0], c[1], c[2]) / (TOW_DRV.vAir * v) - 1));
+    const c = sim.cgVel(), over = Math.max(S.T / pullN() - 1, TOW_DRV.kAir * (Math.hypot(c[0], c[1], c[2]) / (TOW_DRV.vAir * v) - 1));
     if (over > 0) { S.cap = Math.max(TOW_DRV.kMin * v, S.cap - Math.min(TOW_DRV.offMax, TOW_DRV.off * over) * dt); S.eased += dt; }
     else if (S.cap < v) S.cap = Math.min(v, S.cap + TOW_DRV.on * dt);
     S.capMin = Math.min(S.capMin, S.cap); D.vMax = S.cap;
@@ -177,6 +200,12 @@ function makeTowDriver(D, line, plan, sim) {
   return S;
 }
 
+// GLIDERS (WS-524, 22 Dec): THE RELEASE EASED - off the line the hands lowered the nose to the glide's attitude at once (the
+// gain 0.06 at the elevator's stop, the winch's climb trim still held): the LS4 off the winch's top (374 m) lost 59 m in the
+// 2 s before the pilot took it and dived on to 51 m/s. A pilot eases forward: the wanted attitude walks down from the one
+// held at the release at TOW_REL.rate deg/s to the glide's, the climb's trim bleeds off in TOW_REL.trimTau s, the pitch rate damped
+const TOW_REL = { rate: 8, trimTau: 1, damp: 0.015 };
+const relWant = (st, pitch, glide, dt) => { if (st.p0 == null) { st.p0 = pitch; st.t = 0; } st.t += dt || 0; return Math.max(glide, Math.min(st.p0, glide + 30) - TOW_REL.rate * st.t); };
 // THE TOWED GLIDER'S HANDS (the gate's; the page's player flies): wings level on the ailerons, the nose on the line with
 // the rudder, the pitch by height - never past `maxPitch`
 function makeTowHands(sim, o) {
@@ -190,7 +219,7 @@ function makeTowHands(sim, o) {
   // with it to WING_RUN.V (a sprint), then lets go; the ailerons have the air by then. Its tip: the node farthest to the
   // right at the start
   // right at the start (makeWingRunner below - WS-090 shares it with the winch launch and a launch flown by hand)
-  let bank0 = null, pitch0 = null, head0 = null, pull = 0;
+  let bank0 = null, pitch0 = null, head0 = null, pull = 0, gI = 0; const rel = {};   // (rel: the release eased, TOW_REL)
   const runner = o.wingRunner !== false ? makeWingRunner(sim) : null;
   const hands = (tow, dt) => {
     const A = sim.axes(), xA = A[0], zR = A[2], cg = sim.cgPos(), agl = cg[1] - g0, v = sim.cgVel(), V = Math.hypot(v[0], v[1], v[2]);
@@ -203,12 +232,20 @@ function makeTowHands(sim, o) {
     let headL = 0;
     if (tow && tow.on) { const dx = tow.carP[0] - cg[0], dz = tow.carP[2] - cg[2], l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l;   // the line's direction
       headL = Math.atan2(fx * uz - fz * ux, fx * ux + fz * uz) * 57.3; }   // + the nose left of the line
+    // GLIDERS (WS-524, gliders-board1: the push down Skyline Altiport ran 9 and 16 m off its 6 m strip - with no line the rudder
+    //  held nothing): a launch with NO line and an o.axis { x, z, ux, uz } (the strip's centre line, the way it runs) steers for
+    //  a point o.axis.ahead (40 m) down that line, as the tow steers for the car; no axis = as before
+    else if (!tow && o.axis) { const Ax = o.axis, al = (cg[0] - Ax.x) * Ax.ux + (cg[2] - Ax.z) * Ax.uz + (Ax.ahead || 40), tx = Ax.x + Ax.ux * al - cg[0], tz = Ax.z + Ax.uz * al - cg[2], l = Math.hypot(tx, tz) || 1;
+      headL = Math.atan2(fx * (tz / l) - fz * (tx / l), fx * (tx / l) + fz * (tz / l)) * 57.3; }
     const onG = sim.wheelsOnGround() > 0;
     // the pitch: on the ground the elevator neutral to 15 m/s (the tail lifts with the speed), then the flying attitude;
     // in the air up by the height made - the auto-tow's steep climb under the line's pull
-    if (onG && V < 15) sim.ctl.de = 0;
+    // (o.vRot, GLIDERS WS-524: the speed the attitude is taken at - 15 m/s by default; the push gives its glider's own, 1.15 Vs:
+    //  the Archaeopteryx, Vs 11.5, rolled down the slope at 14 m/s on its nose skid with the elevator neutral and broke its nose bay)
+    if (onG && V < (o.vRot ?? 15)) { sim.ctl.de = 0; gI = 0; }
     else {
-      let want = onG ? 6 : (!tow || !tow.on) ? (o.glidePitch ?? 0) : Math.min(maxP, 6 + Math.max(0, agl) * 0.45);   // (released - or no line at all, a push start down a slope: the glide's attitude)
+      const off = !tow || !tow.on;
+      let want = onG ? 6 : off ? (tow ? relWant(rel, pitch, o.glidePitch ?? 0, dt) : (o.glidePitch ?? 0)) : Math.min(maxP, 6 + Math.max(0, agl) * 0.45);   // (released - or no line at all, a push start down a slope: the glide's attitude)
       // THE ANGLE OF ATTACK HELD (15 Nov): a CG release rotates the glider nose-up by itself - the winch launch's whole
       // point - so on the line the attitude never leads the flight path by more than TOW_AOA (lower near the ground,
       // where a wing that drops has no room): the Archaeopteryx, lifted off at 18.6 m/s, pitched to 13 deg in a
@@ -219,7 +256,12 @@ function makeTowHands(sim, o) {
         pull += (Math.hypot(tow.Fcar[0], tow.Fcar[1], tow.Fcar[2]) / (sim.totalM * 9.81) - pull) * Math.min(1, (dt || 0) / 0.2);
         if (pull > maxPull) want -= Math.min(TOW_DRV.noseMax, TOW_DRV.nose * (pull - maxPull));
       }
-      sim.ctl.de = cl(0.06 * (want - pitch) - 0.015 * pRate, 0.7);
+      // (GLIDERS WS-524: ON THE GROUND the attitude is REACHED - the P alone left the LS4 2 deg short of its 6 (the weight on
+      //  the wheel holds the nose), the wing at 59 % of its stall AoA at 1.24 Vs, and it rolled at 28 m/s to the car's stop;
+      //  the pilot's gentle back-pressure is this integral, no wind-up at the stop, let go in the air)
+      if (onG) { const u0 = 0.06 * (want - pitch) + gI; if (Math.abs(u0) < 0.7 || (u0 > 0) !== (want > pitch)) gI = cl(gI + 0.03 * (want - pitch) * (dt || 0), 0.5); }
+      else gI *= Math.exp(-(dt || 0) / 1.5);
+      sim.ctl.de = cl(0.06 * (want - pitch) - 0.015 * pRate + gI, 0.7);
     }
     // (the wings on the ROLL: firmer, damped by the bank's rate and with no heading in them - on one wheel a drift of 8 deg
     //  puts a 15 m wing's tip on the grass, and its drag then rolls the glider over; in the air as before)
@@ -234,7 +276,7 @@ function makeTowHands(sim, o) {
   return hands;
 }
 // (the runner: a hand of at most 200 N on the tip, ~700 N a radian of bank and its rate damped, to 6 m/s - a sprint)
-const WING_RUN = { V: 6, F: 200, k: 700, c: 250 };
+const WING_RUN = { V: 6, F: 200, k: 700, c: 250, reach: 0.6, tauB: 0.05, tauR: 0.1, slew: 600 };   // (the filters short, the slew the guard: at 0.15 / 0.3 s GATE WINCH's LS4 runner lagged, 1.6 deg at the let-go against 1.2 without one)
 // THE WING RUNNER ON ITS OWN (WS-090, 28 Nov - the register: "for sailplanes with a single/central wheel, keep the wings
 // level during initial launch until sufficient lift is generated, analogous to a person running alongside and holding the
 // wingtip"): makeWingRunner(sim) -> run(dt), called once a 1/60 s step while the launch rolls; it returns the hand's force
@@ -242,16 +284,30 @@ const WING_RUN = { V: 6, F: 200, k: 700, c: 250 };
 // flown BY HAND gets one from its mode (drive_mode.js / winch_mode.js towPre) - the person at the tip is there whoever flies
 function makeWingRunner(sim) {
   const cl = (x, m) => Math.max(-m, Math.min(m, x));
-  let tip = -1, bank0 = null, on = true;
+  let tip = -1, bank0 = null, on = true, bF = null, rF = 0, F0 = 0;
   { const c0 = sim.cgPos(), z0 = sim.axes()[2]; let best = -1e9;
     for (let i = 0; i < sim.n; i++) { const s = (sim.p[i * 3] - c0[0]) * z0[0] + (sim.p[i * 3 + 1] - c0[1]) * z0[1] + (sim.p[i * 3 + 2] - c0[2]) * z0[2]; if (s > best) { best = s; tip = i; } } }
+  // GLIDERS (WS-524): THE HAND ON THE TIP, NOT ON ONE NODE. It pushed its 200 N on the single outermost node - on the
+  // Archaeopteryx the tip skid's own node, grams: hammered to 35 m/s at rest once the glider had settled onto a tip (bank 11
+  // deg, the hand at its 200 N), the wing yielded and a tail brace broke (gliders-still-wip). A hand holds the tip's
+  // structure: the force goes on every node within WING_RUN.reach of the tip, shared by mass (the tow hook's own spread)
+  const grip = [], gripM = [];
+  if (tip >= 0) { let M = 0; for (let i = 0; i < sim.n; i++) { const d = Math.hypot(sim.p[i * 3] - sim.p[tip * 3], sim.p[i * 3 + 1] - sim.p[tip * 3 + 1], sim.p[i * 3 + 2] - sim.p[tip * 3 + 2]); if (d <= WING_RUN.reach && sim.m[i] > 0) { grip.push(i); M += sim.m[i]; } }
+    for (const i of grip) gripM.push(M > 0 ? sim.m[i] / M : 1 / grip.length); }
   return dt => {
     if (!on || tip < 0) return 0;
     const v = sim.cgVel(), V = Math.hypot(v[0], v[1], v[2]), bankR = -Math.asin(cl(sim.axes()[2][1], 1)) * 57.3;
-    const rate = bank0 == null || !(dt > 0) ? 0 : (bankR - bank0) / dt; bank0 = bankR;
-    if (V >= WING_RUN.V || sim.wheelsOnGround() === 0) { if (V >= WING_RUN.V) on = false; return 0; }   // (let go - the run is over for good)
-    const F = cl(WING_RUN.k * bankR / 57.3 + WING_RUN.c * rate / 57.3, WING_RUN.F);   // (bank + = the right wing down: lift it)
-    sim.impulse(tip, 0, F * dt, 0);
+    // GLIDERS (WS-524): A PERSON'S HAND, NOT A SERVO AT THE FRAME RATE. The bank read off the lattice carries the wing's own
+    // flex (the tips move ~1 m/s for seconds after the placement, master too), and its frame-to-frame rate flipped the hand
+    // between +-200 N every step: it pumped the wing's flex until a tail brace broke at rest (gliders-fix3). The bank and its
+    // rate are smoothed (tauB, tauR) and the hand's force changes at most WING_RUN.slew N/s
+    const k1 = dt > 0 ? Math.min(1, dt / WING_RUN.tauB) : 1, k2 = dt > 0 ? Math.min(1, dt / WING_RUN.tauR) : 1;
+    const bPrev = bF; bF = bF == null ? bankR : bF + (bankR - bF) * k1;
+    rF += ((bPrev == null || !(dt > 0) ? 0 : (bF - bPrev) / dt) - rF) * k2; bank0 = bankR;
+    if (V >= WING_RUN.V || sim.wheelsOnGround() === 0) { if (V >= WING_RUN.V) on = false; F0 = 0; return 0; }   // (let go - the run is over for good)
+    const Fw = cl(WING_RUN.k * bF / 57.3 + WING_RUN.c * rF / 57.3, WING_RUN.F);   // (bank + = the right wing down: lift it)
+    const F = F0 = dt > 0 ? F0 + cl(Fw - F0, WING_RUN.slew * dt) : Fw;
+    for (let k = 0; k < grip.length; k++) sim.impulse(grip[k], 0, F * dt * gripM[k], 0);
     return F;
   };
 }
@@ -301,4 +357,4 @@ function towRingRig(T) {
   } };
 }
 
-if (typeof module !== 'undefined') module.exports = { towHookNodes, towNoseNodes, makeTowLine, towPlan, makeTowDriver, TOW_DRV, makeTowHands, makeWingRunner, towRingRig, TOW_CG, WING_RUN, TOW_AOA };
+if (typeof module !== 'undefined') module.exports = { towHookNodes, towNoseNodes, makeTowLine, towPlan, towLineWeakK, TOW_REL, relWant, makeTowDriver, TOW_DRV, makeTowHands, makeWingRunner, towRingRig, TOW_CG, WING_RUN, TOW_AOA };
