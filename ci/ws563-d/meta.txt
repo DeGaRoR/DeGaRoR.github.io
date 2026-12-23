@@ -3,3 +3,7 @@ ref c37df4fb44146292ab0b71e7602c7c5e982448f4 (claude/garage-ws563) [build]
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-23T21:02:26Z
 NOTE: Branch side only, as sent. COOL, WATERTANK and CREWLOAD are node gates: nothing skipped.
+S1-fetch: 2026-12-23T21:02:31Z -> 2026-12-23T21:02:46Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin c37df4fb44146292ab0b71e7602c7c5e982448f4 && (git worktree remove --force /workspace/wt-ws563-d 2>/dev/null; git worktree add -q --detach /workspace/wt-ws563-d c37df4fb44146292ab0b71e7602c7c5e982448f4)
+S2-head: 2026-12-23T21:02:46Z -> 2026-12-23T21:02:46Z exit 0: test "$(git rev-parse HEAD)" = "c37df4fb44146292ab0b71e7602c7c5e982448f4" && echo "HEAD c37df4fb44146292ab0b71e7602c7c5e982448f4, checked" || { echo WRONG HEAD; exit 9; }
+HEAD c37df4fb44146292ab0b71e7602c7c5e982448f4, checked
+S3-build: 2026-12-23T21:02:46Z -> 2026-12-23T21:02:50Z exit 0: node flyDiy/tools/build.js
