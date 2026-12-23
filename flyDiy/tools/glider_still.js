@@ -18,6 +18,9 @@ const aH = W.aerodromes.find(a => a.id === 'HOME');
 const lb = LB.loadBuild(FILES[plane]);
 if (NOLW) { lb.spec.gear = Object.assign({}, lb.spec.gear); delete lb.spec.gear.launchWheel; if (lb.spec.cage) lb.spec.cage = Object.assign({}, lb.spec.cage, { s2LaunchWheel: 0 }); }
 const def = C.buildGen(C.genMigrateSpec(lb.spec));
+// (the build's certificate attached as the game does - app.js certKick / bench_worker 'cert': without it every member broke at its
+//  bare material cap, beam 46's compression 0.35 kN against 0.61-0.78 certified - * Deform, 23 Dec; --nocert the old way)
+if (!process.argv.includes('--nocert') && typeof C.genCertAttach === 'function') { const t0c = Date.now(); const CC = C.genCertAttach(def); console.log('CERT ' + (CC ? 'attached, limit ' + (+CC.limit).toFixed(2) + ' g, ult ' + (+CC.ult).toFixed(2) + ' g, ' + (Date.now() - t0c) + ' ms' : 'none')); }
 const sim = C.makeSim(def, W); sim.reset(0);
 const R = def.refs || {}, TAGS = i => (def.nodes[i] && def.nodes[i].tag) || '?';
 let x0, z0, hdg;

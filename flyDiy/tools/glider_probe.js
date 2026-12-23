@@ -35,6 +35,9 @@ if (process.argv.includes('--nolw') && lb.spec.gear) { lb.spec.gear = Object.ass
 console.log('SPEC engines ' + JSON.stringify(lb.spec.engines) + ' prop ' + JSON.stringify(lb.spec.prop || null) + ' cage engPreset ' + (lb.spec.cage && lb.spec.cage.engPreset) + ' engModel ' + (lb.spec.cage && lb.spec.cage.engModel) + ' cw_propD ' + (lb.spec.cage && lb.spec.cage.cw_propD));
 const def = C.buildGen(C.genMigrateSpec(lb.spec));
 console.log('DEF powerplant ' + (def.params && def.params.powerplant) + ' spec.prop ' + JSON.stringify(def.spec && def.spec.prop ? { pitch: def.spec.prop.pitch, pitchUsed: def.spec.prop.pitchUsed, D: def.spec.prop.D, powerW: def.spec.prop.powerW } : null));
+// (the build's certificate attached as the game does - app.js certKick / bench_worker 'cert': without it every member broke at its
+//  bare material cap, beam 46's compression 0.35 kN against 0.61-0.78 certified - * Deform, 23 Dec; --nocert the old way)
+if (!process.argv.includes('--nocert') && typeof C.genCertAttach === 'function') { const t0c = Date.now(); const CC = C.genCertAttach(def); console.log('CERT ' + (CC ? 'attached, limit ' + (+CC.limit).toFixed(2) + ' g, ult ' + (+CC.ult).toFixed(2) + ' g, ' + (Date.now() - t0c) + ' ms' : 'none')); }
 const sim = C.makeSim(def, W); sim.reset(0);
 const sheet = C.machineSheet(def);
 { const PRp = def.params && def.params.prop, Sp = def.spec && def.spec.prop, Tv = v => PRp ? Math.max(0, PRp.Tstatic - PRp.kV2 * v * v) : 0;
