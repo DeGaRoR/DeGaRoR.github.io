@@ -1637,6 +1637,10 @@ function* genSizeSteps(spec, opt) {
   const empty = d => { const L = (d.parts && d.parts.ledger) || {}; let e = 0; for (const k in L) if (!L[k].payload) e += L[k].mass; return e; };
   const bld = m => { const prev = GEN_SIZE_OVERRIDE; GEN_SIZE_OVERRIDE = m && Object.keys(m).length ? m : null; try { return buildGen(spec); } finally { GEN_SIZE_OVERRIDE = prev; } };
   const map = {}, d0 = bld(null);
+  // THE TWO SIDES ARE BUILT ALIKE (Deform 23 Dec, Game's gliders-size2: the LS4's r0 map grew its left root bay 1.91 and
+  // the right 1.68, and some members on one side only - the certificate's asymmetric cases are not mirrored, and each
+  // member took its own worst): a member and its mirror (genCertMirrorAll, the frame's own z-mirror) take the larger r
+  const mirK = genCertMirrorAll(d0).map(([i, j]) => [genSizeKey(d0.beams[i]), genSizeKey(d0.beams[j])]);
   let def = d0, short = 0, under = [], rounds = 0;
   for (let k = 0; k <= o.rounds; k++) {
     const world = def.parts && def.parts.floats && typeof makeWorld === 'function' ? makeWorld() : null;
@@ -1645,6 +1649,7 @@ function* genSizeSteps(spec, opt) {
     rounds = k; yield { round: k, of: o.rounds, under: over.length };
     if (!over.length || k === o.rounds) { short = over.length; under = over.slice(0, 8).map(x => [x.tags, x.cls, +x.r.toFixed(2), x.by]); break; }
     for (const x of over) map[x.key] = Math.min(x.seam === 'fitting' ? CAPF : o.cap, (map[x.key] || 1) * x.r);
+    for (const [ka, kb] of mirK) { const r = Math.max(map[ka] || 1, map[kb] || 1); if (r > 1) { map[ka] = r; map[kb] = r; } }
     def = bld(map);
   }
   const e0 = empty(d0), cls = {}, kg = {};
@@ -1655,7 +1660,7 @@ function* genSizeSteps(spec, opt) {
   }
   kg.total = +(empty(Object.keys(map).length ? bld(map) : d0) - e0).toFixed(2);
   return { v: GEN_SIZE_V, of: genSizeSig(d0.beams, spec, d0.spec.category), rating: d0.spec.category || 'normal',
-           kg, short, under, rounds, pass: { tol: o.tol, rounds: o.rounds, cap: o.cap, capfit: CAPF }, map };
+           kg, short, under, rounds, pass: { tol: o.tol, rounds: o.rounds, cap: o.cap, capfit: CAPF, sym: 1 }, map };
 }
 function genSize(spec, opt) { const g = genSizeSteps(spec, opt); let r = g.next(); while (!r.done) r = g.next(); return r.value; }
 // THE CACHE: one certificate per build (its spec hash), a few builds deep
