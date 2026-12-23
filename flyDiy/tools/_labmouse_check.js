@@ -10,6 +10,8 @@
 //   5  the Lab with a mouse and CAGE_UI.dragBudgetMs = 0: off
 //   6  a phone with ?dragbudget=auto: 150 ms, as before (BUDGET_PHONE_MS)
 //   7  the Lab with a mouse and a recorded frame work of 10 ms: 50 - 10 - 6 = 34
+//   8  PACED: in the Lab with a mouse a held row still builds once its own cost has passed again (the plane follows)
+//   9  PACED is never on a phone
 //   node tools/_labmouse_check.js            -> "GATE LABMOUSE: PASS|FAIL"
 //   node tools/_labmouse_check.js --selftest -> the checks against a broken twin (no Lab default; the phone's 150 on the Lab)
 'use strict';
@@ -29,7 +31,8 @@ function run(src, o) {
   sb.window.CAGE_UI = o.cage || {};
   sb.window.FLIGHT_REC = o.work != null ? { stats: () => ({ n: 60, work: o.work }) } : null;
   vm.createContext(sb);
-  vm.runInContext(cut(src) + '\n;budgetAuto(); this.__ms = budgetMs();', sb, { filename: '_cage_ui.js (budget block)' });
+  vm.runInContext(cut(src) + '\n;budgetAuto(); this.__ms = budgetMs(); this.__pace = typeof budgetPaced === "function" ? [budgetPaced(100, 1000), budgetPaced(100, 1100), budgetPaced(100, 1199), budgetPaced(100, 1200), budgetPaced(0, 5000)] : null;', sb, { filename: '_cage_ui.js (budget block)' });
+  if (o.pace) return sb.__pace;
   return sb.__ms;
 }
 function verdicts(src) {
@@ -40,7 +43,8 @@ function verdicts(src) {
     R = {
       labMouse: run(src, { lab: true, mouse: true }), labPhone: run(src, { lab: true, mouse: false }), deskMouse: run(src, { lab: false, mouse: true }),
       labUrl0: run(src, { lab: true, mouse: true, search: '?dragbudget=0' }), labCage0: run(src, { lab: true, mouse: true, cage: { dragBudgetMs: 0 } }),
-      phoneAuto: run(src, { lab: true, mouse: false, search: '?dragbudget=auto' }), labWork: run(src, { lab: true, mouse: true, work: 10 }) };
+      phoneAuto: run(src, { lab: true, mouse: false, search: '?dragbudget=auto' }), labWork: run(src, { lab: true, mouse: true, work: 10 }),
+      paceLab: run(src, { lab: true, mouse: true, pace: true }), pacePhone: run(src, { lab: true, mouse: false, pace: true }) };
   } catch (e) { out.push('  FAIL the budget block did not run: ' + e.message); return { out, fails: fails + 1 }; }
   out.push('  ' + JSON.stringify(R));
   check(R.labMouse === 20, '1 the Lab with a mouse: the budget on by default, the desktop auto (20 ms with no frame recorded)');
@@ -49,12 +53,15 @@ function verdicts(src) {
   check(R.labUrl0 === 0, '4 the Lab with a mouse and ?dragbudget=0: off');
   check(R.labCage0 === 0, '5 the Lab with a mouse and CAGE_UI.dragBudgetMs = 0: off');
   check(R.phoneAuto === 150, '6 a phone with ?dragbudget=auto: 150 ms, as before');
+  check(JSON.stringify(R.paceLab) === '[true,false,false,true,false]', '8 paced (the Lab with a mouse): a held row builds, then waits its own cost again (100 ms row: next at +200 ms), never on a 0 ms row');
+  check(JSON.stringify(R.pacePhone) === '[false,false,false,false,false]', '9 paced is never on a phone (coarse pointer)');
   check(R.labWork === 34, '7 the Lab with a mouse, frame work 10 ms: 50 - 10 - 6 = 34 ms');
   return { out, fails };
 }
 if (SELFTEST) {
   const twins = [
     ['no Lab default', SRC.replace("if (!own && v === 0 && BUDGET.urlSet === false && labMouse()) v = 'auto';", '')],
+    ['no pacing', SRC.replace('if (!labMouse() || !(full > 0)) return false;', 'return false;')],
     ["the phone's 150 on the Lab", SRC.replace("PF.is('ui', 'touch') && !labMouse()) {", "PF.is('ui', 'touch')) {")],
   ];
   let bad = 0;

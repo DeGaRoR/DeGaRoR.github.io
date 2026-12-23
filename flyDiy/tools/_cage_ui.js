@@ -1671,6 +1671,18 @@ function budgetAuto() {
   try { const R = window.FLIGHT_REC, s = R && R.stats ? R.stats(3000) : null; if (s && s.n > 5 && s.work > 0) w = s.work; } catch (e) {}
   BUDGET.work = w; BUDGET.auto = w == null ? 20 : Math.max(8, Math.min(40, Math.round(50 - w - 6)));
 }
+// LAB-MOUSE PACED (WS-526, the HP A/B 23 Dec: with the budget alone the Cub's wing-span ticks (100 ms on the HD 620) were
+// ALL held - 1186 of 1192 - so the knob ran at 60 fps but the aeroplane stood still until the hand rested or let go, against
+// THE LOOK IS LIVE above). In the Lab with a mouse a held row still follows the hand: a whole preview whenever its own
+// cost has passed again since the last one (BUDGET_PACE x its time), the held ticks between - on a 100 ms row the
+// aeroplane moves about 5 times a second and the frames between are the knob's (about 30-35 fps instead of 10-25).
+// The phone and ?dragbudget=<ms> keep the budget's own ways; CAGE_UI.dragBudgetForce wins (the gates).
+const BUDGET_PACE = 1;
+function budgetPaced(full, now) {
+  if (!labMouse() || !(full > 0)) return false;
+  if (BUDGET.pacedAt != null && now - BUDGET.pacedAt < full * (1 + BUDGET_PACE)) return false;
+  BUDGET.pacedAt = now; return true;
+}
 function budgetForget() { BUDGET.full.clear(); BUDGET.lone.clear(); BUDGET.cage = null; BUDGET.top = 0; }
 // a built tick's time, kept for its row: a lite tick's is the row's own layers', any other the whole preview's
 function budgetNote(k, ms, path, lite) {
@@ -1705,6 +1717,7 @@ function budgetHold() {
   if (!BUDGET.full.has(k)) budgetGuess(k);
   const full = BUDGET.full.get(k), lone = BUDGET.lone.get(k);
   const mode = F || (!(full > B) ? 'live' : (lone != null && lone <= B) ? 'lite' : 'held');
+  if (mode === 'held' && !F && BUDGET.urlSet === false && budgetPaced(full, geNow())) { BUDGET.paced = (BUDGET.paced || 0) + 1; BUDGET.live++; BUDGET.last = 'paced'; return false; }   // (LAB-MOUSE PACED)
   if (mode !== 'held' && mode !== 'lite') { BUDGET.live++; BUDGET.last = 'live'; return false; }
   // behind from here: one preview of the whole when the hand rests
   if (BUDGET.t) clearTimeout(BUDGET.t);
