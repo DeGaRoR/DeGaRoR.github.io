@@ -1,0 +1,11 @@
+origin/master a6ee96595 (fetched at job start)
+job: stone-lod-2
+ref: 14d3da637e23af098429f82813dd6ef834d736a9
+sha: 14d3da637e23af098429f82813dd6ef834d736a9
+start: 2026-12-23T19:26:12Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/stonelod2.sh
+out: claude/ci-results-stone-lod-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
