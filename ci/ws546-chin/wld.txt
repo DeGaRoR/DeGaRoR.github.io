@@ -1,0 +1,6 @@
+chinook:w2:expert done 172 s: completed, 0 GA
+chinook:w2:student done 168 s: completed, 0 GA
+cell                      outcome   GA  | each approach: rollout m / s / agl, turn bank / thr (before) / s, above at rollout / gate / max, sink flown / cmd, how | touch past aim, sink
+chinook:w2:expert         completed  0  | 1459m/68.6s/111m 24deg/0.24(0.21)/10.2s -2/1/2 -2/-2.2 FLARE | 49 m, 0.75 m/s | roll 212 m, end 212, back 0 m, thr<=0
+chinook:w2:student        completed  0  | 1406m/68.2s/109m 19deg/0.21(0.2)/14.1s 0/1/2 -2.6/-2.1 FLARE | 123 m, 0.71 m/s | roll 164 m, end 164, back 0 m, thr<=0
+exit 0
