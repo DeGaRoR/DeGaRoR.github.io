@@ -27,6 +27,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..');
 const argv = process.argv.slice(2);
+const SPECDIFF = argv.includes('--specdiff');   // WS-554 B: the resolved spec's differing paths (a DIFFER + spec row)
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] !== undefined && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
 const BUILDS = { cub: 'builds/cub_2026-09-20_corrected.json', metal: 'builds/cessna172r_2026-11-08.json', jodel: 'builds/jodel_2026-09-20_corrected.json',
   cessna: 'builds/cessna172r_2026-11-08.json', floats: 'bugReports/cessnaFloatsWOrks.json',
@@ -89,6 +90,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     // (Not TANK_AUTO_SYNC: that shapes inside the build and writes back mid-build - a path a browser never takes)
     W.requestAnimationFrame = fn => (fn && fn.name === 'tick' && W.TANK_NOSE_PENDING && W.TANK_NOSE_PENDING() ? W.setTimeout(fn, 16) : 0);
     const noseSettled = () => P.until(() => !(W.TANK_NOSE_PENDING && W.TANK_NOSE_PENDING()), 60000);
+    const specNow = () => { try { return JSON.parse(JSON.stringify(W.CAGE_JOIN.export())); } catch (e) { return null; } };
     const hash = () => { try { return crypto.createHash('sha1').update(JSON.stringify(W.CAGE_JOIN.export())).digest('hex').slice(0, 16); } catch (e) { return 'ERR ' + e.message; } };
     log('== ' + bk + '  boot spec ' + hash() + '  chain ' + (W.CAGE_CHAIN ? (W.CAGE_CHAIN.ok ? 'ok' : 'NOT OK: ' + W.CAGE_CHAIN.why) + ', ' + W.CAGE_CHAIN.layers.length + ' layers' : 'absent'));
     // FLOAT-CG (GPS-STALL, 3 Nov): a floatplane's station after the load - GATE JOINPARITY's float row (gear.floats x/y),
@@ -190,6 +192,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       const previews = U.preview ? U.preview.n - pv0 : 0, deforms = U.preview ? U.preview.deform - df0 : 0, poses = U.preview ? (U.preview.pose || 0) - ps0 : 0;
       if (POSE_ROW.test(k) && poses < 4 && !argv.includes('--nopose')) { bad++; log(k.padEnd(12) + ' WS-554: a pose row built on a drag tick - posed ' + poses + '/4 (' + ((U.preview && U.preview.deformWhy) || '') + ')'); }
       const hA = hash(), A = JSON.parse(run(FP));
+      const sA = SPECDIFF ? specNow() : null;
       const fwA = FW.splice(0), crA = crewFw();
       // the long way: the sheet built, nothing kept (G1450-G1455's caches - the sheet's stages, the cavity bake, the
       // tank soup, the soles - off with it: RELEASE_FAST_OFF)
@@ -199,6 +202,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       if (SETTLE > 1500) await P.until(() => false, SETTLE);
       await noseSettled();
       const hB = hash(), B = JSON.parse(run(FP));
+      const sB = SPECDIFF ? specNow() : null;
       const fwB = FW.slice(), crB = crewFw();
       long();
       if (SETTLE > 1500) await P.until(() => false, SETTLE);
@@ -225,6 +229,12 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
         log('   AS A MULTISET: ' + onlyA.length + ' object(s) only the short way holds, ' + onlyB.length + ' only the long way; the resolved spec ' + (hA === hB ? 'the same' : 'DIFFERS'));
         for (const o of onlyA.slice(0, 24)) log('     short only: ' + o.slice(0, 330));
         for (const o of onlyB.slice(0, 24)) log('     long only:  ' + o.slice(0, 330)); }
+      // WS-554 B: --specdiff - WHERE THE RESOLVED SPEC DIFFERS (the join's export, the short way vs the long): each leaf
+      // path whose value is not the same, the first 24, with both values
+      if (!same && SPECDIFF && hA !== hB && sA && sB) { const out = [];
+        const walk = (a, b, p) => { if (out.length >= 24) return; if (a && b && typeof a === 'object' && typeof b === 'object') { for (const q of new Set([...Object.keys(a), ...Object.keys(b)])) walk(a[q], b[q], p + '.' + q); return; }
+          if (JSON.stringify(a) !== JSON.stringify(b)) out.push(p + ': short ' + JSON.stringify(a) + '  long ' + JSON.stringify(b)); };
+        walk(sA, sB, 'spec'); log('   SPEC DIFFERS at ' + out.length + (out.length >= 24 ? '+' : '') + ' path(s):\n     ' + out.map(x => x.slice(0, 300)).join('\n     ')); }
       if (!same && (fwA.length || fwB.length))
         log('   footwell, crew: short ' + crA + '  long ' + crB + '\n   writes, short:\n     ' + fwA.slice(-5).join('\n     ') +
             '\n   writes, long:\n     ' + fwB.slice(-5).join('\n     '));
