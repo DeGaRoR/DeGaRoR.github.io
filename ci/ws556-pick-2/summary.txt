@@ -1125,3 +1125,13 @@ files: A/ (8 files, from /workspace/wt-ws556-pick-2/flyDiy/ci/ws556-pick-2/A), B
    "partOnEmpty": 0,
    "examples": []
   }
+
+== at a glance (from the same json; the blocks above are the word-for-word record):
+  A dc3          cells 126 lineFirst 30 hiddenFirst 0 | pickAt answered 111 gear 6 gearWhereSurfaceIsNot 0 gearOnEmpty 0 partOnEmpty 0
+  A superpetrel  cells 65 lineFirst 49 hiddenFirst 0 | pickAt answered 33 gear 1 gearWhereSurfaceIsNot 0 gearOnEmpty 0 partOnEmpty 0
+  A ls4          cells 31 lineFirst 17 hiddenFirst 0 | pickAt answered 18 gear 0 gearWhereSurfaceIsNot 0 gearOnEmpty 0 partOnEmpty 0
+  A cub          cells 38 lineFirst 0 hiddenFirst 0 | pickAt answered 38 gear 5 gearWhereSurfaceIsNot 0 gearOnEmpty 0 partOnEmpty 0
+  B dc3          cells 126 lineFirst 30 hiddenFirst 0 | pickAt answered 126 gear 31 gearWhereSurfaceIsNot 10 gearOnEmpty 15 partOnEmpty 0
+  B superpetrel  cells 65 lineFirst 49 hiddenFirst 0 | pickAt answered 65 gear 49 gearWhereSurfaceIsNot 16 gearOnEmpty 32 partOnEmpty 0
+  B ls4          cells 31 lineFirst 17 hiddenFirst 0 | pickAt answered 31 gear 17 gearWhereSurfaceIsNot 4 gearOnEmpty 13 partOnEmpty 0
+  B cub          cells 38 lineFirst 0 hiddenFirst 0 | pickAt answered 38 gear 5 gearWhereSurfaceIsNot 0 gearOnEmpty 0 partOnEmpty 0
