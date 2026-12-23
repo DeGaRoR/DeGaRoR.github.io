@@ -11,3 +11,8 @@ L04: 2026-12-23T15:22:07Z -> 2026-12-23T15:22:09Z exit 0: node tools/run_gates_l
 L05: 2026-12-23T15:22:13Z -> 2026-12-23T15:22:32Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TARR,BOOMBOX,UILAYER,OBSTFRAME,ATMOS,MEDIA,GROUNDLIB,STRUT,BUGPILL,MIRROWN,TREE,WEATHER
 L06: 2026-12-23T15:22:36Z -> 2026-12-23T15:23:48Z exit 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BLDLIGHT,UPDATE,LAKEBED,PARTS,CGBAND,QSPARITY,RWYKIT,WORLDRENDER,STARTCHOOSER,GAMEPREM,WETFX,INTROSCENE
 L07: 2026-12-23T15:23:53Z -> 2026-12-23T15:25:06Z exit 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSTFX,STRESS,BACKGUARD,BAY,BLUEPRINT,ECON,FIN,ENGMESH,BATTPLACE,CLIP
+RESTART 2026-12-23T15:54:35Z: restart; resuming at L8
+RS-L01: 2026-12-23T15:54:35Z -> 2026-12-23T15:54:35Z exit 0: git fetch -q origin master:refs/remotes/origin/master
+RS-L02: 2026-12-23T15:54:35Z -> 2026-12-23T15:54:35Z exit 0: test "$(git rev-parse HEAD)" = "4320f7a86ee187261baa56f78bc0d87eb6ba392f" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+HEAD 4320f7a86ee187261baa56f78bc0d87eb6ba392f, checked (after the restart, 2026-12-23T15:54:35Z)
+L08: 2026-12-23T15:54:35Z -> 2026-12-23T16:00:36Z exit 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PANELGEAR,HEADING,MATLIB,TUTORWALK,MUDLADDER,GEOPARITY,IMPHOLD,WEARPRICE,BUGBATCH,ROUGHWHEEL,HONESTY,HYDROTRIM,DMGNOSEOVER,NACELLE
