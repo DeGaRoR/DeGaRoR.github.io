@@ -1,0 +1,51 @@
+NOTE (added after the run, by WORKER-1): the numbers_*.txt files and the 11-row tables in run.txt were EMPTY. run.sh reads $R/ci/reds-fc92/rows11.awk after it checks out each step, and none of the three steps holds that file. Below, the same awk (72d0acb32:ci/reds-fc92/rows11.awk, unchanged) run on each committed fc_<step>.log; numbers_*.txt are refilled the same way. Nothing was re-run.
+
+plane   counter                                         790154f72   2752c1fd1 (probe-a)   b0ac3e87f (probe-b)   (baseline -> now, mark)
+-- the 11 rows + stand terrainH at 790154f72 (plane, counter, baseline, now, mark):
+cub     stand/world.terrainH                                137.5      135.5 
+cub     boot/garage:firstFrame/draws.total                   4098       4180 RED
+cub     boot/garage:firstFrame/three.frustumTests            4557       4654 RED
+cub     boot/garage:landing/draws.total                     12304      13189 RED
+cub     boot/garage:landing/gl.calls                        61478      63427 RED
+cub     boot/garage:landing/three.frustumTests              13681      14602 RED
+cub     boot/garage:restore/three.updateMatrixWorld           684        703 ALLOW
+cessna  stand/world.terrainH                                137.5      135.5 
+cessna  boot/garage:firstFrame/bytes.uniforms              729640     719800 down
+cessna  boot/garage:firstFrame/draws.total                   4726       4840 RED
+cessna  boot/garage:firstFrame/three.frustumTests            5363       5489 RED
+cessna  boot/garage:landing/draws.total                     14178      15169 RED
+cessna  boot/garage:landing/gl.calls                        69641      71196 RED
+cessna  boot/garage:landing/three.frustumTests              16089      17107 RED
+cessna  boot/garage:restore/three.updateMatrixWorld           944        962 RED
+-- the 11 rows + stand terrainH at 2752c1fd1e5a (plane, counter, baseline, now, mark):
+cub     stand/world.terrainH                                137.5      135.5 
+cub     boot/garage:firstFrame/draws.total                   4098       4141 RED
+cub     boot/garage:firstFrame/three.frustumTests            4557       4612 RED
+cub     boot/garage:landing/draws.total                     12304      13072 RED
+cub     boot/garage:landing/gl.calls                        61478      63193 RED
+cub     boot/garage:landing/three.frustumTests              13681      14476 RED
+cub     boot/garage:restore/three.updateMatrixWorld           684        697 ALLOW
+cessna  stand/world.terrainH                                137.5      135.5 
+cessna  boot/garage:firstFrame/bytes.uniforms              729640     719800 down
+cessna  boot/garage:firstFrame/draws.total                   4726       4794 RED
+cessna  boot/garage:firstFrame/three.frustumTests            5363       5433 RED
+cessna  boot/garage:landing/draws.total                     14178      15031 RED
+cessna  boot/garage:landing/gl.calls                        69641      70920 RED
+cessna  boot/garage:landing/three.frustumTests              16089      16939 RED
+cessna  boot/garage:restore/three.updateMatrixWorld           944        954 RED
+-- the 11 rows + stand terrainH at b0ac3e87f264 (plane, counter, baseline, now, mark):
+cub     stand/world.terrainH                                137.5      135.5 
+cub     boot/garage:firstFrame/draws.total                   4098       4180 RED
+cub     boot/garage:firstFrame/three.frustumTests            4557       4654 RED
+cub     boot/garage:landing/draws.total                     12304      13189 RED
+cub     boot/garage:landing/gl.calls                        61478      63427 RED
+cub     boot/garage:landing/three.frustumTests              13681      14602 RED
+cub     boot/garage:restore/three.updateMatrixWorld           684        703 ALLOW
+cessna  stand/world.terrainH                                137.5      135.5 
+cessna  boot/garage:firstFrame/bytes.uniforms              729640     719800 down
+cessna  boot/garage:firstFrame/draws.total                   4726       4840 RED
+cessna  boot/garage:firstFrame/three.frustumTests            5363       5489 RED
+cessna  boot/garage:landing/draws.total                     14178      15169 RED
+cessna  boot/garage:landing/gl.calls                        69641      71196 RED
+cessna  boot/garage:landing/three.frustumTests              16089      17107 RED
+cessna  boot/garage:restore/three.updateMatrixWorld           944        962 RED

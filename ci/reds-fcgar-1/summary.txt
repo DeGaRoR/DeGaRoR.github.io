@@ -1,4 +1,5 @@
 DONE reds-fcgar-1: GATE FRAMECOST|GATE FRAMECOST: FAIL (15)|GATE FRAMECOST|GATE FRAMECOST: FAIL (15)|GATE FRAMECOST|GATE FRAMECOST: FAIL (15)|END 0
+NOTE: numbers_*.txt were empty after the run (run.sh's awk path sits on the checkout it replaces); refilled from the committed fc logs with the same awk, see numbers_filled.txt. Nothing was re-run.
 
 reds-fcgar-1 (A0 REDS for Garage): ref 72d0acb32 (claude/reds-bis, HEAD checked), ci/reds-fc92/run.sh copied out and run as sent from its root: GATE FRAMECOST --jobs=1 at 790154f72 (master), 2752c1fd1 (garage-fc-probe-a: _cage_fin.js 1 line), b0ac3e87f (garage-fc-probe-b: app.js 1 line), each built (never committed). Logs whole: fc_*.log, numbers_*.txt, rows_*.txt, build_*.log, run.txt.
 HEADCHECK git rev-parse HEAD = 72d0acb320ca1ddb98f9f3c164b2cd0b0bfe086c = the job's ref 72d0acb320ca1ddb98f9f3c164b2cd0b0bfe086c
