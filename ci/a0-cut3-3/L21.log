@@ -12,13 +12,13 @@
   simw hands off in the air: step 2812 (12 after 2800), LIFTOFF, 1.32 m up, 20.679 m/s -> 11.1 m, 20.736 m/s, then CLIMB
   the shed: 60 / 60 frames of the control sweep, equal, the levers moving; simw in the shed: 0 commands posted, live false, 0 step batches
   main-thread solver steps in the flights: inline 4613, simw 0 (other sims on the page: 1807 / 1807)
-  simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 2830 seen 2829, wvBad 0, strays 0, the world made in the shed in 6739 ms
+  simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 2830 seen 2829, wvBad 0, strays 0, the world made in the shed in 8621 ms
   the worlds after the edit: equal (grid 64 h/s/r, obstacles 491, the points), edits 1
   inline at the edit, before: {"step":1500,"cg":[-122.67,622.13],"v":3.77,"axis":[-0.82,-0.13,-0.56],"hit":[],"near":[]}
   inline at the edit, after:  {"step":1500,"cg":[-122.67,622.13],"v":3.77,"axis":[-0.82,-0.13,-0.56],"hit":[],"near":[]}
   simw at the edit, before: {"step":1500,"cg":[-122.67,622.13],"v":3.77,"axis":[-0.82,-0.13,-0.56],"hit":[],"near":[]}
   simw at the edit, after:  {"step":1500,"cg":[-122.67,622.13],"v":3.77,"axis":[-0.82,-0.13,-0.56],"hit":[],"near":[]}
-  wall: inline 370 s, simw 348 s; rss 6096 / 8268 MB
+  wall: inline 455 s, simw 437 s; rss 6137 / 8352 MB
   ok   cub: 2756 steps and 2753 frames bit-identical across every edge
 == cessna: the edges, inline vs ?simw=1 (lockstep, 2x)
   flights: inline 1800 / 2338 / 300 / 601 steps; simw 1800 / 2338 / 300 / 601
@@ -33,18 +33,18 @@
   simw hands off in the air: step 3238 (438 after 2800), LIFTOFF, 1.91 m up, 30.526 m/s -> 12.97 m, 30.045 m/s, then CLIMB
   the shed: 60 / 60 frames of the control sweep, equal, the levers moving; simw in the shed: 0 commands posted, live false, 0 step batches
   main-thread solver steps in the flights: inline 5039, simw 0 (other sims on the page: 1787 / 1787)
-  simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 3043 seen 3042, wvBad 0, strays 0, the world made in the shed in 7647 ms
+  simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 3043 seen 3042, wvBad 0, strays 0, the world made in the shed in 9001 ms
   the worlds after the edit: equal (grid 64 h/s/r, obstacles 491, the points), edits 1
   inline at the edit, before: {"step":1500,"cg":[-106.7,631.06],"v":5.11,"axis":[-0.87,-0.02,-0.48],"hit":[],"near":[]}
   inline at the edit, after:  {"step":1500,"cg":[-106.7,631.06],"v":5.11,"axis":[-0.87,-0.02,-0.48],"hit":[],"near":[]}
   simw at the edit, before: {"step":1500,"cg":[-106.7,631.06],"v":5.11,"axis":[-0.87,-0.02,-0.48],"hit":[],"near":[]}
   simw at the edit, after:  {"step":1500,"cg":[-106.7,631.06],"v":5.11,"axis":[-0.87,-0.02,-0.48],"hit":[],"near":[]}
-  wall: inline 473 s, simw 475 s; rss 6130 / 8334 MB
+  wall: inline 568 s, simw 545 s; rss 6082 / 8254 MB
   ok   cessna: 2969 steps and 2966 frames bit-identical across every edge
 GATE SIMWORKER-EDGES: PASS
 
 ──────── summary ────────
-SIMWORKER-EDGES PASS  1665.4 s
-total           1665.4 s
+SIMWORKER-EDGES PASS  2004.8 s
+total           2004.8 s
 
 BATTERY: PASS
