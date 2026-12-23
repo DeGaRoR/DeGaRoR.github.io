@@ -5,3 +5,4 @@ runs from flyDiy/: runfleet.sh (tm_modes.js per row, 4 at a time -> modes/<row>.
   runring.sh + 4 more (tm_ring.js -> ring/*.out) (e); lazair_modes_<var>.out (the Lazair's modes with its stab fittings x2/x4/x10)
 modes_v1/ (not pushed): a first fleet pass during which tm_modes.js was edited (mixed versions) - discarded and re-run whole
 nproc 4; node v22.24.0
+runring.sh note: its trailing-blank Lazair lines made xargs -L 1 merge each frozen line into its --hold line, so it ran only the HOLD variants (their logs renamed ring/lazair_<v>_hold.out); the 4 frozen Lazair runs were then run by hand (same command without --hold) -> ring/lazair_<v>.out
