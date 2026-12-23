@@ -1,0 +1,5 @@
+# ref claude/ws515-gentle-slope b00e34dc3a56bd1c81d383367aa6e7a8af21cd0d (HEAD checked); built in place: build 64942214a001, uncommitted (git status: M dev.html, index.html, sw.js, tools/flight_core.js, version.json)
+### cd flyDiy && mkdir -p ci/ws515-g1 && node tools/_ws109_check.js --selftest > ci/ws515-g1/selftest.txt 2>&1 ; node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=WS109,PILOT,TOUR,ALTIPORT,NINESTRIPS,ONEWAYLAND,STOL,PILOTMATRIX,TAKEOFF,LINEUP
+# (dir: /workspace/wt/g1, start 2026-12-23T01:25:50Z)
+run_gates: unknown gate id(s) in --only: NINESTRIPS
+# exit 2 (end 2026-12-23T01:25:50Z)
