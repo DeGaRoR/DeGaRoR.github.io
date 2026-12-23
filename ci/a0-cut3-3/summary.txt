@@ -1,5 +1,5 @@
-RUNNING a0-cut3-3: L21 of L25 started 2026-12-23T05:57:12Z
-counts: PASS 102 / FAIL 7 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 3 of 123
+RUNNING a0-cut3-3: L22 of L25 started 2026-12-23T06:30:39Z
+counts: PASS 102 / FAIL 8 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 2 of 123
 
 == one row per gate (verdict from its own GATE line):
   NIGHTVISIBILITY  | PASS   [L04.log]
@@ -121,7 +121,7 @@ counts: PASS 102 / FAIL 7 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this
   SKISEL           | PASS   [L19.log]
   ROUNDTRIP        | FAIL (5 FAIL rows)   [L20.log]
   SIMWORKER-EDGES  | PASS   [L21.log]
-  PILOTMATRIX      | (not run yet, line 22)
+  PILOTMATRIX      | FAIL   [L22.log]
   INSTANT          | (not run yet, line 23)
   OPENORDER        | (not run yet, line 24)
   DMGDETERMINISM   | SKIPPED-BROWSER (node-only worker): _dmg_determinism_check.js launches Chromium/Playwright
@@ -160,3 +160,12 @@ counts: PASS 102 / FAIL 7 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this
       FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
       FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
       FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+--- PILOTMATRIX: FAIL
+   GATE PILOTMATRIX: FAIL (6 regressed)
+    (no FAIL-shaped row; the last lines:)
+        REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+        REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+        REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+        ratchet: 6 regressed against pilot_baseline.json; 4 known bad, 3 warn
+      GATE PILOTMATRIX: FAIL (6 regressed)
+      (exit code 1)
