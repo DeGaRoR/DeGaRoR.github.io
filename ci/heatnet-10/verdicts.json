@@ -3469,32 +3469,62 @@
  {
   "id": "VIEW",
   "line": 52,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE VIEW: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "STRUT",
   "line": 52,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STRUT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "STRUTOPT",
   "line": 52,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STRUTOPT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WIRES",
   "line": 52,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WIRES: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PROPFIT",
   "line": 52,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PROPFIT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "IDLEPROP",
   "line": 52,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE IDLEPROP: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DRAGROWS",

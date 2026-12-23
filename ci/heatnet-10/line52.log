@@ -1,0 +1,285 @@
+$ GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=VIEW,STRUT,STRUTOPT,WIRES,PROPFIT,IDLEPROP
+start 2026-12-23T17:10:59Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
+=== VIEW ===
+ok     the editor shows 19 controls that draw the build
+  ok     every display control is either neutralised or exempt
+  ok     no control is both neutralised and exempt
+  ok     no control is neutralised twice
+  ok     every decided control is one the editor really shows, or says why not
+  ok     and a control marked as not offered really is not in the rail
+  ok     and it says WHY it is not offered
+  ok     every neutralised control has a get, a set and a constant neutral
+  ok     the editor declares its quick actions
+  ok     every quick action presses a row the rail also offers
+  ok     and one that presses no row says what state it drives, and why
+  ok     every exemption carries its reason
+  ok     the capture forces the WHOLE table to its neutrals, not named knobs
+  ok     ...and puts the whole table back
+  ok     ...in a finally AROUND the whole capture, so a throw cannot strand the builder in a neutralised view
+  ok     the capture asks for the neutral state
+  ok     ...and NEVER restores inside itself — that is where the prop pivot was read out of a scene that had already been put back
+
+14 controls neutralised, 7 exempt, over 19 the editor shows
+GATE VIEW: PASS
+=== STRUT ===
+24 seeds x 18 fitting rules · body 5.40 m with a chine
+GATE STRUT: PASS
+=== STRUTOPT ===
+1. absent rows are the old bytes
+  ok   cub: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
+  ok   cub: no member, ref or param carries the new fields
+  ok   cessna: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
+  ok   cessna: no member, ref or param carries the new fields
+  ok   ruckus: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
+  ok   ruckus: no member, ref or param carries the new fields
+2-4. every option on the Cub and the Ruckus
+  ok   cub struts 1 profiled jury wing: rigid (rank 297 / 297)
+  ok   cub struts 1 profiled jury wing: left / right mass symmetric
+  ok   cub struts 1 profiled jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 profiled jury wing: mass +0.92 kg (1.31 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 profiled jury wing: strut drag area +0.0033 m2 (the bill: 0.0033)
+  ok   cub struts 1 profiled jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 1 profiled jury cabin: left / right mass symmetric
+  ok   cub struts 1 profiled jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 profiled jury cabin: mass +3.23 kg (4.61 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 profiled jury cabin: strut drag area +0.0115 m2 (the bill: 0.0115)
+  ok   cub struts 1 tube jury none: rigid (rank 285 / 285)
+  ok   cub struts 1 tube jury none: left / right mass symmetric
+  ok   cub struts 1 tube jury none: same nodes and mass (a section is no member)
+  ok   cub struts 1 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 tube jury none: strut drag area +0.3159 m2 (the bill: 0.3159)
+  ok   cub struts 1 tube jury wing: rigid (rank 297 / 297)
+  ok   cub struts 1 tube jury wing: left / right mass symmetric
+  ok   cub struts 1 tube jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 tube jury wing: mass +0.92 kg (1.31 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 tube jury wing: strut drag area +0.3520 m2 (the bill: 0.3520)
+  ok   cub struts 1 tube jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 1 tube jury cabin: left / right mass symmetric
+  ok   cub struts 1 tube jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 tube jury cabin: mass +3.23 kg (4.61 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 tube jury cabin: strut drag area +0.4427 m2 (the bill: 0.4427)
+  ok   cub struts 2 profiled jury wing: rigid (rank 297 / 297)
+  ok   cub struts 2 profiled jury wing: left / right mass symmetric
+  ok   cub struts 2 profiled jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 profiled jury wing: mass +1.81 kg (2.58 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 profiled jury wing: strut drag area +0.0064 m2 (the bill: 0.0064)
+  ok   cub struts 2 profiled jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 2 profiled jury cabin: left / right mass symmetric
+  ok   cub struts 2 profiled jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 profiled jury cabin: mass +6.12 kg (8.72 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 profiled jury cabin: strut drag area +0.0218 m2 (the bill: 0.0218)
+  ok   cub struts 2 tube jury none: rigid (rank 285 / 285)
+  ok   cub struts 2 tube jury none: left / right mass symmetric
+  ok   cub struts 2 tube jury none: same nodes and mass (a section is no member)
+  ok   cub struts 2 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 tube jury none: strut drag area +0.6694 m2 (the bill: 0.6694)
+  ok   cub struts 2 tube jury wing: rigid (rank 297 / 297)
+  ok   cub struts 2 tube jury wing: left / right mass symmetric
+  ok   cub struts 2 tube jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 tube jury wing: mass +1.81 kg (2.58 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 tube jury wing: strut drag area +0.7403 m2 (the bill: 0.7403)
+  ok   cub struts 2 tube jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 2 tube jury cabin: left / right mass symmetric
+  ok   cub struts 2 tube jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 tube jury cabin: mass +6.12 kg (8.72 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 tube jury cabin: strut drag area +0.9091 m2 (the bill: 0.9091)
+  ok   ruckus struts 1 profiled jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 1 profiled jury wing: left / right mass symmetric
+  ok   ruckus struts 1 profiled jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 profiled jury wing: mass +0.63 kg (1.28 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 profiled jury wing: strut drag area +0.0032 m2 (the bill: 0.0032)
+  ok   ruckus struts 1 profiled jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 1 profiled jury cabin: left / right mass symmetric
+  ok   ruckus struts 1 profiled jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 profiled jury cabin: mass +1.63 kg (3.31 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 profiled jury cabin: strut drag area +0.0083 m2 (the bill: 0.0083)
+  ok   ruckus struts 1 tube jury none: rigid (rank 279 / 279)
+  ok   ruckus struts 1 tube jury none: left / right mass symmetric
+  ok   ruckus struts 1 tube jury none: same nodes and mass (a section is no member)
+  ok   ruckus struts 1 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 tube jury none: strut drag area +0.2729 m2 (the bill: 0.2729)
+  ok   ruckus struts 1 tube jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 1 tube jury wing: left / right mass symmetric
+  ok   ruckus struts 1 tube jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 tube jury wing: mass +0.63 kg (1.28 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 tube jury wing: strut drag area +0.3082 m2 (the bill: 0.3082)
+  ok   ruckus struts 1 tube jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 1 tube jury cabin: left / right mass symmetric
+  ok   ruckus struts 1 tube jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 tube jury cabin: mass +1.63 kg (3.31 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 tube jury cabin: strut drag area +0.3641 m2 (the bill: 0.3641)
+  ok   ruckus struts 2 profiled jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 2 profiled jury wing: left / right mass symmetric
+  ok   ruckus struts 2 profiled jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 profiled jury wing: mass +1.24 kg (2.52 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 profiled jury wing: strut drag area +0.0063 m2 (the bill: 0.0063)
+  ok   ruckus struts 2 profiled jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 2 profiled jury cabin: left / right mass symmetric
+  ok   ruckus struts 2 profiled jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 profiled jury cabin: mass +3.14 kg (6.37 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 profiled jury cabin: strut drag area +0.0159 m2 (the bill: 0.0159)
+  ok   ruckus struts 2 tube jury none: rigid (rank 279 / 279)
+  ok   ruckus struts 2 tube jury none: left / right mass symmetric
+  ok   ruckus struts 2 tube jury none: same nodes and mass (a section is no member)
+  ok   ruckus struts 2 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 tube jury none: strut drag area +0.5763 m2 (the bill: 0.5763)
+  ok   ruckus struts 2 tube jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 2 tube jury wing: left / right mass symmetric
+  ok   ruckus struts 2 tube jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 tube jury wing: mass +1.24 kg (2.52 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 tube jury wing: strut drag area +0.6456 m2 (the bill: 0.6456)
+  ok   ruckus struts 2 tube jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 2 tube jury cabin: left / right mass symmetric
+  ok   ruckus struts 2 tube jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 tube jury cabin: mass +3.14 kg (6.37 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 tube jury cabin: strut drag area +0.7515 m2 (the bill: 0.7515)
+5. keys
+  ok   genStolCageOff drops the strut rows at 0
+  ok   ...and keeps them when set
+GATE STRUTOPT: PASS
+=== WIRES ===
+the stock build: stab skin steel, tail brace wires 6.02 m, billed 0.0241 m2
+  ok     1. the stock (fabric) stab pays its four wires, the old sum: length x wireD x 1.0
+  ok     1. ...and genTailBraced says so
+  ok     2. a alloy stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a alloy stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     2. a carbon stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a carbon stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     2. a glass stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a glass stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     3. the row "none" on a fabric stab takes them off, and nothing else
+a biplane: flying / landing wires 25.12 m; truss 0.1459 m2 round, 0.0806 streamline
+  ok     4. the biplane has its wires (25.1 m)
+  ok     4. streamline wires take (cdRound - cdStream) x length x wireD off the truss, the struts untouched
+  ok     4. a round cable is the Cd 1.0 it always was
+  ok     4. ...the structure the same
+  ok     4. the resolved spec states it only when set
+  ok     5. clampSpec deletes anything but the stated values (absent = the default)
+  ok     5. the stock spec carries no tail.brace
+  ok     5. genStolCageOff drops the two rows at 0
+  ok     5. ...and keeps them when set
+  ok     6. the bench certificate (benchFingerprint): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the certificate rule (certStrip -> certMajorOf): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the procurement (procureFp): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the procurement, first scheme (procureFpP1): wireSection null and tail.brace null hash as the absent keys (0a63223e)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the Tiger Moth, Stearman and Camel cards state streamline wire (their bpWireSec row: tigermoth stearman camel)
+GATE WIRES: PASS
+=== PROPFIT ===
+the stock: 2-blade wood 1.88 m on 48.5 kW; design top speed 156 km/h, cut for 156, efficiency there 0.744; Tstatic 1202 N, kV2 0.1964 (it was 0.1941), redline speed 156
+  ok     1. the stock keeps its class's static thrust to the bit (1201.9 N)
+  ok     1. ...and its thrust within 5 % of the old curve from standing to its top speed (worst 0.5 %)
+  ok     1. the def flies the fitted numbers (params.prop)
+  ok     2. at the design speed the thrust is the actuator disc's at the blade's efficiency
+  ok     2. ...an efficiency of 0.744 there (wood: 0.70-0.76, under the blade's own 0.79)
+  ok     3. alu blades stand as the wooden ones do
+  ok     3. ...and deliver 6.4 % more thrust power at their design point (the blade efficiencies' ratio: 6.3 %)
+  ok     3. carbon blades stand as the wooden ones do
+  ok     3. ...and deliver 6.4 % more thrust power at their design point (the blade efficiencies' ratio: 6.3 %)
+  ok     4. the stock: the law stays within 3 % of the disc's thrust from standing to 1.5 x its design speed (worst 1.000)
+a slow one: design top speed 105 km/h; Tstatic 1368 N (its class: 1202)
+  ok     4. a slow aeroplane: the law stays within 3 % of the disc's thrust from standing to 1.5 x its design speed (worst 1.031)
+  ok     4. the draggy airframe's design top speed is the lower one (105 against 156 km/h)
+  ok     4. ...and its static thrust is at least its class's
+  ok     4. a faster one (IO-360, metal): the law stays within 3 % of the disc's thrust from standing to 1.5 x its design speed (worst 1.003)
+  ok     5. a standard propeller's redline speed is its aeroplane's design top speed (156 km/h)
+  ok     5. flat out at the redline speed the shaft turns its rated 2300 rpm (2300.0)
+  ok     5. ...and 2116 standing (staticK, as ever)
+  ok     5. past it the tachometer stays on the redline
+  ok     5. below the redline speed the thrust is the law's own, to the bit
+  ok     5. past it the thrust is held (555 N of the law's 625 at 195 km/h)
+  ok     5. a lower rpm limit (0.92 of rated) holds it sooner (757 against 903 N at 140 km/h)
+  ok     5. flown past the redline speed at full throttle the shaft reads 2300 rpm (rated 2300)
+  ok     6. standing: climb 1335 > standard 1202 > cruise 1058 N
+  ok     6. cut for: climb 133 < standard 156 < cruise 172 km/h
+  ok     6. the climb propeller meets its redline before the top speed (125 of 156), the cruise one never in level flight (179)
+a governed one: r1830_hs23e50 (895 kW, 2 wood blades, D 3.40 m); design top speed 375 km/h; static cap 16977 N, efficiency at the top speed 0.770
+  ok     7. a governed propeller (r1830_hs23e50) carries the disc law (params.prop.cs) and no redline speed
+  ok     7. its static cap is fm 0.65 x the blade-count factor of the ideal (16977 N, under the disc's own 22321)
+  ok     7. standing, the sim pulls the cap (16977 N)
+  ok     7. ...and at every speed to 1.3 x its top speed the thrust is min(cap, the disc's) (worst 2.2e-16)
+  ok     7. its efficiency climbs with the speed and stays under the blade's 0.79 (0.780 at 1.3 x the top speed)
+  ok     7. the published quadratic is the estimate through the disc at 0.4 x and 1 x the design top speed
+  ok     7. ...and the def carries it (params.prop.Tstatic, kV2)
+  ok     7. in thin air (3000 m) it pulls less at the same speed (6753 against 8078 N at 300 km/h)
+  flown at 300 km/h, full throttle: thrust 8078 N (the disc in that air: 8078)
+  ok     7. flown at full throttle the thrust is the disc's (within 2 %: the spool and the step's own speed)
+  ok     7. its governor holds the rated 1517 rpm standing and at the top speed
+  ok     7. the R-1830 / Hamilton Standard 23E50 row is governed
+  ok     7. a fixed-pitch build carries no disc law
+  (no unpowered build from the stock spec: row 7b not read)
+  ok     8. the built spec rebuilds the same propeller
+GATE PROPFIT: PASS
+=== IDLEPROP ===
+ok     1. flown at full throttle the thrust is the law's own (1025.1 N at 30 m/s; no idle term: x (1 - 1))
+  ok     1. standing with the throttle closed the thrust is zero (0.0e+0)
+  ok     2. the throttle closed at 30 m/s: -76.5 N = -0.05 x q A (-76.5)
+  ok     2. half throttle: half the law's less half the idle drag (474.3 N)
+  ok     2. sim.idleDragAt is that drag (76.5 N)
+  (no engine switch on the sim API from here: the dead-engine row read through genPropIdleK)
+  ok     3. a piston's fixed pitch: run 0.05, dead 0.1, stopped 0.04
+  ok     3. an electric motor's, driven or not: 0.03
+  ok     3. a governed propeller: 0.05 turning, 0.02 on a dead engine
+  ok     3. no propeller, no drag
+  ok     3. flown, an electric build with the throttle closed: -46.9 N = -0.03 x q A
+  ok     4. at the cruise throttle (0.690) the thrust is the cruise drag (625 against 625 N)
+  ok     4. the approach's available thrust carries the idle drag (1129 = 1074 + 55 N)
+  ok     4. ...and so does its drag (526 N)
+the stock's best glide: clean 9.65, throttle closed 8.76, engine dead 8.08
+  ok     5. dead < closed < clean, and the dead-engine glide within a quarter of the clean one
+  ok     6. thirty seconds flown with the throttle closed stay finite (the thrust down to -121 N, the wash finite)
+GATE IDLEPROP: PASS
+
+──────── summary ────────
+VIEW      PASS     0.0 s
+STRUT     PASS     3.5 s
+STRUTOPT  PASS     7.1 s
+WIRES     PASS     0.9 s
+PROPFIT   PASS     1.0 s
+IDLEPROP  PASS     2.4 s
+total             14.9 s
+wall               9.5 s  (jobs 2)
+
+BATTERY: PASS
+rc=0 end 2026-12-23T17:11:22Z

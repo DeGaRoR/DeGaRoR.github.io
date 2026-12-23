@@ -1,4 +1,4 @@
-COUNTS 273 PASS / 32 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 137 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 279 PASS / 32 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 131 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -789,12 +789,18 @@ FLEET            line51  PASS
     GATE FLEET: PASS
 STARTCHOOSER     line51  PASS
     GATE STARTCHOOSER: PASS
-VIEW             line52  PENDING
-STRUT            line52  PENDING
-STRUTOPT         line52  PENDING
-WIRES            line52  PENDING
-PROPFIT          line52  PENDING
-IDLEPROP         line52  PENDING
+VIEW             line52  PASS
+    GATE VIEW: PASS
+STRUT            line52  PASS
+    GATE STRUT: PASS
+STRUTOPT         line52  PASS
+    GATE STRUTOPT: PASS
+WIRES            line52  PASS
+    GATE WIRES: PASS
+PROPFIT          line52  PASS
+    GATE PROPFIT: PASS
+IDLEPROP         line52  PASS
+    GATE IDLEPROP: PASS
 DRAGROWS         line53  PENDING
 REF              line53  PENDING
 BLUEPRINT        line53  PENDING
