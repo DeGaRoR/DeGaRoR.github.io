@@ -150,8 +150,14 @@ console.log('6. the splice rules');
   yes(/c\.rho = rho; c\.base = inL\.base; c\.top = inL\.top;/.test(cj) && /A\.U\.veil\.value/.test(cj), 'clouds.js writes the veil and the slab from the day (the slab: the deck the eye is in)');
   yes(/\[\?&\]cloud=\(\[0-9\.\]\+\)\(\?:,\(\[a-z\]\{2\}\)\)\?/.test(src('viewer/day_clock.js')) && /o\.cloudUpper = c\[3\]/.test(src('viewer/day_clock.js')), '?cloud=<cover>[,<type>][;<cover>,<type>[,<base>]]* on the URL');
   // 2026-09-20: the low deck's cover and type moved from the brief's day slot to the clouds panel (one keeper); the day panel keeps a door to it
-  yes(/H\.range\(host, 'cover', 0, 1, 0\.05, \(\) => day\(\)\.cloudCover/.test(src('viewer/clouds_ui.js')) && /cf\.TYPE_ORDER\.map\(t => \(\{ label: cf\.TYPES\[t\]\.label, value: t \}\)\)/.test(src('viewer/clouds_ui.js')), 'the clouds panel carries the low deck\'s cover and type');
-  yes(!/flRange\(body, 'cloud cover'/.test(src('viewer/app.js')) && /ctx\.open\('clouds'\)/.test(src('viewer/day_ui.js')), 'the day slot no longer draws the cover itself; the day panel opens the clouds flyout');
+  // WX-MENU (23 Dec): ...and on to the WEATHER menu's clouds group (one keeper still: the cover a row, the type a select over
+  // the field's own type order); the day panel's door went with it (the decks sit in the same menu as the time)
+  { const WUs = src('viewer/weather_ui.js'), CF = src('core/08_cloud_field.js');
+    const ord = (/TYPE_ORDER = (\[[^\]]*\])/.exec(CF) || [])[1], mine = (/const TYPES = (\[[^\]]*\])/.exec(WUs) || [])[1];
+    yes(/k: 'low', +g: 'clouds', label: 'low cloud', +lo: 0, hi: 1/.test(WUs) && /k: 'lowType', +g: 'clouds', label: 'low type', +kind: 'select', opts: TYPES/.test(WUs)
+        && !!ord && !!mine && JSON.stringify(Function('return ' + ord)()) === JSON.stringify(Function('return ' + mine)()) && /cloudCover: V\.low, cloudType: V\.lowType/.test(WUs),
+        'the weather menu carries the low deck\'s cover and type (the field\'s own type order) and writes them as the day\'s'); }
+  yes(!/flRange\(body, 'cloud cover'/.test(src('viewer/app.js')) && !/ctx\.open\('clouds'\)/.test(src('viewer/day_ui.js')) && !/H\.range\(host, 'cover'/.test(src('viewer/clouds_ui.js')), 'the day slot draws no cover, the cloud look has none either: the weather menu is the one keeper');
   // G2760: the inspector's host argument is the editor's own name (`insp`, `P` since the scenery editor's
   // rework) - the gate holds the ROW and its label, not the variable it is built into
   yes(/rows\.slider\(\w+, 'cloud cover'/.test(src('viewer/premises_ui.js')) && /rows\.select\(\w+, 'cloud type'/.test(src('viewer/premises_ui.js')), 'the WORLD editor carries the cover and the type');
@@ -238,15 +244,23 @@ console.log('7b. several decks + the look: the march (static)');
   yes(/out\[k \+ 'P'\] = \[0\.05, 0\.25, 0\.5, 0\.75, 0\.95\]/.test(cj), 'the probe reports the noise\'s percentiles (the instrument that found the slab)');
   const A = src('viewer/app.js'), P = src('viewer/premises_ui.js'), DP = src('viewer/dev_panel.js');
   { const CU = src('viewer/clouds_ui.js');
-    yes(/H\.range\(host, 'cover', 0, 1, 0\.05, \(\) => up\(\)\.cover/.test(CU) && /cf\.upperWith\(day\(\)\.cloudUpper, di, patch\)/.test(CU) && /H\.range\(host, 'base', 500, 9000, 100/.test(CU), 'the clouds panel carries the upper decks (cover, type, base)');
-    yes(/k: 'clouds', label: 'clouds'/.test(A) && /window\.CLOUDS_UI\.mount\(body/.test(A) && /day: \(typeof DAY_CLOCK !== 'undefined'\) \? DAY_CLOCK : null/.test(A), 'the flight rail has the clouds item and mounts the panel with the day clock');
-    yes(/head\('sky'\)/.test(CU) && /head\('cirrus veil'\)/.test(CU) && /head\('look'\)/.test(CU) && /head\('motion'\)/.test(CU) && /head\('render'\)/.test(CU) && /PRESETS = \[/.test(CU), 'the panel: presets, the decks, the veil, the look, the motion, the render');
+    // WX-MENU (23 Dec): the decks are the WEATHER menu's rows (high cloud, its type, its base: fields of the day, one patch)
+    { const WUs = src('viewer/weather_ui.js');
+      yes(/k: 'high', +g: 'clouds'/.test(WUs) && /k: 'highType', g: 'clouds'/.test(WUs) && /k: 'highBase', g: 'clouds', label: 'high base', +lo: 500, hi: 9000/.test(WUs)
+          && /cloudUpper: up \? \[up\] : null/.test(WUs), 'the weather menu carries the upper deck (cover, type, base) and writes it as the day\'s cloudUpper'); }
+    yes(/k: 'clouds', label: 'cloud look'/.test(A) && /window\.CLOUDS_UI\.mount\(body/.test(A) && /day: \(typeof DAY_CLOCK !== 'undefined'\) \? DAY_CLOCK : null/.test(A), 'the flight rail has the cloud look (DEV) and mounts the panel with the day clock');
+    yes(/head\('low deck base'\)/.test(CU) && /head\('cirrus veil'\)/.test(CU) && /head\('look'\)/.test(CU) && /head\('motion'\)/.test(CU) && /head\('render'\)/.test(CU) && !/PRESETS = \[/.test(CU), 'the cloud look: the base override, the veil, the look, the motion, the render - and no presets of its own (the weather menu\'s are the only ones)');
     yes(/PREF = 'flydiy\.clouds'/.test(CU) && /API\.apply\(\);/.test(CU) && /cloudUpper: Array\.isArray\(sp\.cloudUpper\) && sp\.cloudUpper\.length \? sp\.cloudUpper : null/.test(src('viewer/day_clock.js')), 'the look is saved as flydiy.clouds and applied at load; the weather is saved with the day (WEATHER-SEASON: its DECLARED decks, never a plan\'s)');
     yes(/'clouds_ui\.js'/.test(fs.readFileSync(path.join(__dirname, 'build.js'), 'utf8')), 'clouds_ui.js is in the build'); }
   // 2026-09-20: ONE DAY PANEL on both rails (day_ui.js) - the flight's `day` slot and the shed's `night` flyout mount the same
   // module in their own rows; #selCond stays the keeper (pressed through its own change), DAY_CLOCK the one state (no #selTime)
   { const DU = src('viewer/day_ui.js'), E = src('viewer/editor.js'), B = src('viewer/body.html');
-    yes(/head\('conditions'\)/.test(DU) && /head\('set the clock'\)/.test(DU) && /sel\.dispatchEvent\(new Event\('change'\)\)/.test(DU) && /CK\.preset\(o\.value\)/.test(DU) && /CK\.set\(\{ localHours: v \}\)/.test(DU) && /CK\.set\(\{ date: i\.value \}\)/.test(DU) && /CK\.rate\(o\.value\)/.test(DU), 'the day panel: the conditions through #selCond, the presets ("set the clock", G2650), the hour, the date, the rate through the clock');
+    // WX-MENU (23 Dec): the sandbox's clock is the WEATHER menu's (its presets set the hour; its time group the hour, the date,
+    // the rate); the day panel keeps the career's clock, and the time card's free clock (hour, date, rate)
+    { const WUs = src('viewer/weather_ui.js');
+      yes(/careerClock\(host, H, CK, head, refresh\)/.test(DU) && /head\('set the clock'\)/.test(DU) && /CK\.set\(\{ date: CK\.day\(\)\.localDate \|\| CK\.day\(\)\.date, localHours: v \}\)/.test(DU) && /CK\.set\(\{ date: i\.value, localHours: CK\.localHours\(\) \}\)/.test(DU) && /CK\.rate\(o\.value\)/.test(DU)
+          && /head\('time'\)/.test(WUs) && /CK\.set\(atLocal\(CK\.day\(\), v\)\)/.test(WUs) && /CK\.set\(\{ date: i\.value, localHours: CK\.localHours\(\) \}\)/.test(WUs) && /CK\.rate\(o\.value\)/.test(WUs)
+          && /\$\('selCond'\)\.onchange/.test(A), 'the clock through DAY_CLOCK: the weather menu\'s time group, the career\'s clock and the time card; #selCond the scripts\' keeper'); }
     yes(/window\.DAY_UI\.mount\(body, \{ row: flRow, range: flRange, pills: flPills, note: flNote, select: flSelect, field: flField \}/.test(A) && /refresh: flRefreshDay, open: flyOpenSet/.test(A), 'the flight rail\'s day slot mounts it, the plate refreshed, the clouds a flyout away');
     // G760: the shed's night item holds the clouds too, each a fold: the day (+ weather) fold, the clouds fold, the light rows borrowed into their own
     yes(/const d = edSection\(body, 'night', [^\n]*\n\s*if \(d\) buildDay\(d\);/.test(E) && /if \(c\) buildClouds\(c\);/.test(E) && /rowsHost = edSection\(body, 'shed\.light'/.test(E) && /window\.DAY_UI\.mount\(body, H, dayCtx\(\)\)/.test(E) && /rows: \['lights', 'world lights', 'ground bounce'\]/.test(E), 'the shed\'s night flyout mounts it, the clouds in a fold beside it, the borrowed light rows in their own (the tree\'s mood select not borrowed)');
@@ -261,7 +275,7 @@ console.log('7b. several decks + the look: the march (static)');
   { const E = src('viewer/editor.js'), CKS = src('viewer/cockpit.js'), PI = src('core/43_pilot.js'), CU = fs.readFileSync(path.join(__dirname, '_cage_ui.js'), 'utf8');
     yes(!/cloudCover: 0\.9, cloudType: 'st'/.test(A) && /MOOD_PRESET = \{ AFTERNOON: 'afternoon', GOLDEN: 'golden', SUNSET: 'sunset', DUSK: 'dusk', NIGHT: 'night' \}/.test(A), 'a mood picked by hand moves the hour only - the weather stays the day\'s (no OVERCAST preset)');
     yes(/\/\^OVERCAST\$\/i\.test\(String\(n\)\)\) \{ o\.disabled = true;/.test(CU), 'the tree\'s OVERCAST mood is offered greyed - it follows the clouds (hangar.moodFor)');
-    yes(/k: 'night', label: 'night', title: 'The day, and the lights'/.test(A) && /    night\(body\) \{/.test(A) && /window\.DAY_UI\.mount\(body, H,/.test(A) && /K\.handSw\[o\.value\] = true; K\.glow\(0\);/.test(A) && /GE\.setWorldLight\(o\.value, !GE\.worldLightOn\(o\.value\)\)/.test(A), 'the flight rail has NIGHT: the day panel, the aeroplane\'s switches, the world\'s sources');
+    yes(/k: 'night', label: 'night', title: 'The night: the moon, the stars, the lights'/.test(A) && /    night\(body\) \{/.test(A) && /window\.DAY_UI\.mount\(body, H,/.test(A) && /K\.handSw\[o\.value\] = true; K\.glow\(0\);/.test(A) && /GE\.setWorldLight\(o\.value, !GE\.worldLightOn\(o\.value\)\)/.test(A), 'the flight rail has NIGHT: the day panel, the aeroplane\'s switches, the world\'s sources');
     yes(/CK\.lightsFor = \(day, ias, hAboveField\)/.test(CKS) && /land: night && low && !slow \? 1 : 0, taxi: night && low && slow \? 1 : 0/.test(CKS) && /instr: night \? 1 : 0/.test(CKS), 'the lights rule: nav, beacon and the panel at night, the landing light low and moving, the taxi light low and slow');
     yes(/if \(ctx\.day\) CK\.lightsRule\(ctx\.day, sim, cg\);/.test(CKS) && !/!ctx\.byHand/.test(CKS) && /if \(CK\.lightsNight !== null && CK\.lightsNight !== night\) CK\.handSw = \{\};/.test(CKS) && /CK\.handSw\[drv\] = true; did = true;/.test(CKS), 'the rule runs by hand too; a switch the hand set is the hand\'s until the next sunset or sunrise');
     yes(!/ap\.lights = \{/.test(PI) && !/ap\.lights\b/.test(CKS), 'the pilot no longer carries its own lights (one rule, the cockpit\'s)'); }

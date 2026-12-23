@@ -1614,7 +1614,8 @@ try {
       console.log('the graphics screen: ' + G.OPTIONS.length + ' options, every one on a page (' + SCR.pages().map(c => c.k).join(' ') + ')');
     }
     // AN OLD NAME OPENS ITS NEW HOME, its fold open (the day panel's door to the clouds, the refreshes)
-    for (const [old, home] of [['clouds', 'sky'], ['camera', 'view'], ['engines', 'fly'], ['air', 'sky'], ['world', 'dev']]) {
+    // (WX-MENU 23 Dec: the clouds' render look lives in DEV - the decks are the weather menu's rows)
+    for (const [old, home] of [['clouds', 'dev'], ['camera', 'view'], ['engines', 'fly'], ['air', 'sky'], ['world', 'dev']]) {
       R.open(old);
       const sec = old === 'air' ? 'weather' : old;
       if (R.current() !== home || !R.shown().includes(sec)) throw new Error('open(' + old + ') opened ' + R.current() + ' with ' + R.shown().join(',') + ', not ' + home + ' > ' + sec);

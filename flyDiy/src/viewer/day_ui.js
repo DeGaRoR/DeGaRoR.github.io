@@ -43,45 +43,21 @@ var DAY_UI = (function () {
     const CK = ctx && ctx.day;
     const refresh = () => { if (ctx && ctx.refresh) ctx.refresh(); };
     const head = txt => { const r = H.row(host, txt); r.classList.add('fsec'); return r; };
-    // ---- the conditions ---------------------------------------------------------------
-    // TIME-CONTROLS: the career's weather is the day's (told, not chosen) - no conditions select there
-    const sel = condSel(), career = !!(CK && CK.isCareer && CK.isCareer());
-    if (sel && H.select && !career) {
-      head('conditions');
-      H.select(host, 'standard day', Array.from(sel.options).map(o => ({ label: o.textContent, value: o.value })),
-        () => sel.value, v => { sel.value = v; sel.dispatchEvent(new Event('change')); refresh(); });
-      H.note(host, 'A day is air AND wind. The weather changes live — the pilot flies EAS and takes it mid-flight; ' +
-                   'the dewpoint sets the low deck’s base.');
-    }
-    // ---- the hour ------------------------------------------------------------------------
+    // WX-MENU (the user 23 Dec: 'lot of options seeming to mean the same'): the sandbox's clock, the conditions select (a
+    // second copy of the weather presets) and the door to the clouds are the WEATHER menu's now (weather_ui.js: its
+    // presets set the hour, its time group the hour, the date and the rate). This panel keeps the CAREER's clock: read
+    // only, and wait.
     if (!CK || !CK.day()) { H.note(host, 'This build has no clock.'); return; }
-    // G2650 (SIM-CLOCK): THE DAY SETTINGS GIVE WAY TO THE CLOCK, gradually. The career's clock is game state (its
-    // document's, forward only): the panel READS it and offers WAIT (to the next named hour or a clock time - one jump,
-    // the next day's when it has passed; on the ground only). The sandbox's presets are "set the clock" (they may go
-    // back), with "next full moon" beside them; the hour, the date and the rate stay the sandbox's.
-    if (CK.isCareer && CK.isCareer()) { careerClock(host, H, CK, head, refresh); return; }
-    freeClock(host, H, CK, head, refresh);
-    // ---- the clouds are next door --------------------------------------------------------
-    if (ctx && ctx.open && typeof CLOUD_FIELD !== 'undefined') {
-      head('clouds');
-      const d = CK.day();
-      const cover = d.cloudCover > 0 ? (d.cloudCover * 100).toFixed(0) + ' % ' + (CLOUD_FIELD.TYPES[d.cloudType] ? CLOUD_FIELD.TYPES[d.cloudType].label : d.cloudType) : 'clear';
-      H.pills(host, [{ label: 'the clouds… (' + cover + ')', value: 'clouds', title: 'The decks, the veil, the look - the CLOUDS flyout' }],
-        () => false, () => ctx.open('clouds'));
-    }
+    if (CK.isCareer && CK.isCareer()) careerClock(host, H, CK, head, refresh);
   }
   // THE SANDBOX'S CLOCK: set it freely - the presets (they may go back), the next full moon, the hour, the date, the rate
   function freeClock(host, H, CK, head, refresh) {
-    head('set the clock');
-    H.pills(host, PRESETS.map(p => ({ label: p.label, value: p.k, title: p.title })),
-      o => o.value === CK.nearestPreset(), o => { CK.preset(o.value); refresh(); });
-    if (CK.nextFullMoon)
-      H.pills(host, [{ label: 'next full moon', value: 'fullmoon', title: 'The date of the next full moon, at dusk - a moonlit night (the career reaches one by waiting)' }],
-        () => false, () => { CK.nextFullMoon(); refresh(); });
-    H.range(host, 'local hour', 0, 24, 1 / 12, () => CK.localHours(), v => { CK.set({ localHours: v }); refresh(); }, hhmm);
+    head('set the clock');   // (WX-MENU: the sun pills and the next full moon went - the weather menu's presets set the hour)
+    // (WX-MENU: the local date goes with the hour - on an evening the UT date is already tomorrow, and a bare localHours hopped a day)
+    H.range(host, 'local hour', 0, 24, 1 / 12, () => CK.localHours(), v => { CK.set({ date: CK.day().localDate || CK.day().date, localHours: v }); refresh(); }, hhmm);
     if (H.field) {
-      const i = document.createElement('input'); i.type = 'date'; i.value = CK.day().date;
-      i.onchange = () => { if (i.value) { CK.set({ date: i.value }); refresh(); } };
+      const i = document.createElement('input'); i.type = 'date'; i.value = CK.day().localDate || CK.day().date;
+      i.onchange = () => { if (i.value) { CK.set({ date: i.value, localHours: CK.localHours() }); refresh(); } };
       H.field(host, 'date', i);
     }
     H.pills(host, CK.RATES.map(r => ({ label: rateLabel(r), value: r, title: r === 0 ? 'The clock stands' : 'The clock runs at ' + r + '× with play' })),
@@ -135,7 +111,7 @@ var DAY_UI = (function () {
     const out = [];
     let p = null; try { p = WU.presetOf ? WU.presetOf(d) : null; } catch (e) { p = null; }
     const P = p && WU.PRESETS ? WU.PRESETS.filter(x => x.k === p)[0] : null;
-    if (P) out.push(P.label + ' - ' + P.title);
+    if (P) out.push(P.label);
     let L = null; try { L = WU.lines ? WU.lines(d) : null; } catch (e) { L = null; }
     if (L) {
       out.push('wind ' + L.wxWind + ' · ' + L.wxCol);
