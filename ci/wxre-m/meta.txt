@@ -1,0 +1,5 @@
+JOB wxre-m (from * World · airfields, WS-549 wx-menu, via WORKER-9)
+SHA: 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master, built); HEAD checked; git status clean; NO build
+UTC start: 2026-12-23T22:36:50Z   UTC end: 2026-12-23T23:08:18Z
+nproc 4, node v22.24.0; run alone (c then m, nothing beside them)
+command (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGPAGEW,HOUSEWORKER,GPSFACE,JOINPARITY > run.log 2>&1
