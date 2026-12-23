@@ -323126,3 +323126,21 @@ GATE ENGCONFIG 5 was red: the four-engine plane swung +-40 deg at the bank limit
 - The NOSE_AUTO key is unchanged (it reads S.sig, set exactly as a fresh build sets it).
 - GATE TANKTAIL 6a-6l (three.js's own objects in a vm): new objects over the same bytes keep the soup and its grid, and the kept soup IS a fresh walk's, byte for byte. A vertex (1 um), a matrix (1 nm), the frame (1 nm), the scale, or the attribute's layout changed means walked again; the switch walks always.
   - Red both ways: the confirm forced false fails the keep rows (4 FAIL), forced true fails the walk rows (6 FAIL).
+
+## WS-579 GRASS STRIPS: THE TRACKS MADE ONCE PER STRIP, PAV-ZERO, PAVTEST T9 (23 Dec 2026, * World · airfields; on reds-3c 790154f72)
+
+- The 1060 at Plateau (Retro, MSAA4, 1920x1080, w15 Plateau Wild Strip): the strip cost 19.0 ms of a 55.8 ms frame; 72 % of its pixels end fully
+  see-through (Perf Lead, 23 Dec). MSAA doubles it (9.6 ms with AA off).
+- PAV-PASS, ON BY DEFAULT (USER 23 Dec: "yes reshuffle the grass tracks"): a soft strip's 16 passes' hashes (8 a pass) are made once per strip on
+  the CPU (pavement.js passHashes, pack) and read from 32 more texels of its row; the passes' loop made them per pixel, up to ~128 sin() a pixel.
+  The CPU's sin is not the GPU's, so each grass strip's track layout moved once: the same passes, rules and look, the tracks elsewhere, now the
+  same on every card (it already differed between cards). The 1060: the strip 19.0 -> 15.7 ms, the frame -2.5 to -3 ms. ?pavpass=0 is the A/B
+  (the shipped program text, byte for byte); ?pave=old keeps its per-pixel hashes. The wheels feel nothing new (26b reads the lanes' mean only).
+- PAV-ZERO, ?pavzero=1 (OFF until its 1060 A/B): a pixel whose final alpha is exactly 0 is discarded where its alpha is set, before the lights and
+  the blend into every MSAA sample. Exact: the strip blends normally, straight alpha, so a 0 alpha left the target as it was.
+- PAVEMENT.pavtest('t9'): every grass pixel leaves at the early exit - what is left is the strip's rasterising and the work before the exit, the
+  most an exact mesh trim could save (it decides whether the trim is built).
+- GATE MICRO 9d (pav-pass: on by default, ?pavpass=0 the shipped text byte for byte, the loop reads its two texels and makes no hash, own key,
+  the old path unchanged, the CPU hashes = the shader formula) and 9e (pav-zero: off with no line, on one line right after the alpha on both
+  paths, never under a debug view, own key, the blend normal and straight).
+- Stills (3080, the same day, ?pavpass=0 vs 1): xw_rough, w15, w13 at a 300 m final and the threshold - D:/Dev/_tmp/world/airfields/gp (off/, on/).
