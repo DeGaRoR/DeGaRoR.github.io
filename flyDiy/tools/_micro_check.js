@@ -506,6 +506,56 @@ const W8 = world(withMicro('w7', MICRO8));
   if (/:ceil/.test(D.k) || !/:ceil/.test(O.k)) bad.push('the key');
   verdict(!bad.length, 'pav-ceil: never in the default text; ?pavceil=1 sends every grass pixel out at the exit (both paths), its own key, nothing else moved' + (bad.length ? ' - ' + bad.join('; ') : ''));
 }
+// ---- 9h. PAV-MASK (WS-579, 23 Dec: the 1060 w15, the passes' loop ~2 ms of GPU time, all of it the visit) -----------------------------------
+// ?pavmask=1 (OFF by default): per strip, 32 bins across v, a 16-bit mask of the passes whose LEAN reach can touch the bin; a clear bit skips
+// the pass before its read. Pinned: off, no trace; on, the mask read once before the loop and the skip right after the count test (LEAN only),
+// its own key, the old path unchanged; and EXACTNESS: on 400 strips (seeds, widths, rut bands, counts) x 400 v each, every pass the shader's own
+// LEAN test would keep (its line for line, at the row's float32 hashes, the pass turned or not) has its bit set in that v's bin - so a skipped
+// pass is one the loop would have dropped anyway, and the pixels cannot move
+{
+  const file = require.resolve('../src/viewer/pavement.js'), was = require.cache[file], hadLoc = 'location' in global, loc = global.location, THREE = require('../vendor/three.min.js');
+  const inc = ['begin_vertex', 'map_fragment', 'roughnessmap_fragment', 'normal_fragment_maps', 'lights_fragment_end', 'dithering_fragment'].map(x => '#include <' + x + '>').join('\n');
+  const got = {}, bad = [];
+  for (const q of ['', '?pavmask=1']) {
+    delete require.cache[file]; global.location = { search: q }; const P = require(file);
+    const tx = hk => { const sh = { uniforms: {}, _pavU: {}, vertexShader: inc, fragmentShader: inc }; hk(sh); return sh.fragmentShader; };
+    got[q] = { k: P.tableMat(THREE).customProgramCacheKey(), t: tx(P.hookT), s: tx(P.hook), P };
+  }
+  delete require.cache[file]; if (was) require.cache[file] = was; if (hadLoc) global.location = loc; else delete global.location;
+  const D = got[''], O = got['?pavmask=1'];
+  if (/pvMask|PAV-MASK/.test(D.t) || /:mask/.test(D.k) || D.P.MASK()) bad.push('off: a trace of it');
+  if (!O.P.MASK()) bad.push('on: the switch');
+  const a = O.t.indexOf('for (int ka = 0; ka < 4; ka++)'), m = O.t.indexOf('int pvMask = 65535;');
+  if (m < 0 || a < 0 || m > a || O.t.split('int pvMask = 65535;').length !== 2) bad.push('on: the mask not read once before the loop');
+  if (!/if \(fk >= uRoad\.x\) continue;\n\s+if \(PV_LEAN && \(\(pvMask >> int\(fk\)\) & 1\) == 0\) continue;/.test(O.t)) bad.push('on: the skip not right after the count test');
+  if (O.t.replace(/\n[^\n]*PAV-MASK[^\n]*/g, '') !== D.t) bad.push('on: the text moved elsewhere');
+  if (!/:mask/.test(O.k) || D.k === O.k) bad.push('the key');
+  if (D.s !== O.s) bad.push('the old per-strip path changed');
+  // exactness: the shader's LEAN test in float32 (Math.fround at each step), the row's hashes; every kept pass's bit set
+  const f = Math.fround, cl = (x, lo, hi) => Math.min(Math.max(x, lo), hi), FL = [[0.89, 0.10], [0.98, 0.09], [1.27, 0.085]];
+  let rnd = 12345; const r = () => (rnd = (rnd * 1103515245 + 12345) % 2147483648) / 2147483648;
+  let checks = 0, miss = 0, firstMiss = '';
+  for (let s = 0; s < 400 && !miss; s++) {
+    const seed = Math.floor(r() * 37 * 20) / 37, halfW = f(3 + r() * 20), band = r() < 0.3 ? f(2 + r() * 12) : 0, n = 4 + Math.floor(r() * 13);
+    const H = O.P.passHashes(seed), M = O.P.passMask(seed, halfW, band, n);
+    const sig = f(0.35 + 0.05 * halfW), base = f(1.098 + sig), hb = Math.min(band * 0.5, halfW);
+    const RL = band > 0 ? [hb < base ? f(base / Math.max(hb, 0.05)) : 1, Math.max(f(hb - base), 0), hb] : [1, 0, base];
+    const vb = f(halfW + 6);
+    for (let i = 0; i < 400; i++) {
+      const v = f((r() * 2 - 1) * (halfW + 8)); if (!(Math.abs(v) < vb)) continue;
+      const b = Math.min(Math.max(Math.floor(f(f(f(v + vb) / f(2 * vb)) * 32)), 0), 31), mask = M[b];
+      for (let fk = 0; fk < n; fk++) {
+        const k = fk * 8, hx = H[k], hy = H[k + 1], hz = H[k + 2], h2z = H[k + 6], Fl = FL[h2z < 0.3 ? 0 : (h2z < 0.5 ? 1 : 2)], ht = Fl[0];
+        let lim = Math.max(f(f(halfW - ht) - Fl[1] - 0.5), 0); if (band > 0) lim = Math.min(lim, Math.max(f(RL[2] - ht - Fl[1]), 0));
+        const cb = f((hx - 0.5) * f(f(halfW * (hy < 0.7 ? 0.35 : 0.8)) / RL[0] + 2 * RL[1]));
+        const kept = hz < 0.3 || !(v < f(cl(f(cb - 0.66), -lim, lim) - ht - 1.01) || v > f(cl(f(cb + 0.66), -lim, lim) + ht + 1.01));
+        checks++; if (kept && !((mask >> fk) & 1)) { miss++; if (!firstMiss) firstMiss = 'seed ' + seed + ' halfW ' + halfW + ' band ' + band + ' v ' + v + ' pass ' + fk; }
+      }
+    }
+  }
+  if (miss) bad.push('NOT EXACT: ' + miss + ' kept passes with a clear bit (first: ' + firstMiss + ')');
+  verdict(!bad.length, 'pav-mask: off by default with no trace; ?pavmask=1 reads its bin\'s mask once and skips a clear pass before its read (LEAN only), its own key, nothing else moved, the old path unchanged; exact - ' + checks + ' pass x pixel checks, every pass the LEAN test keeps has its bit' + (bad.length ? ' - ' + bad.join('; ') : ''));
+}
 // ---- 6. THE EDITOR'S BUMP ROWS (WS-133, the user 30 Nov 13:10: "I can't set the bumpiness through the editor, I should be able") --
 // the inspector writes the strip's micro through PG.microSet; an edited knob moves the ground under a wheel (world.terrainH, what the
 // solver's wheels stand on) and survives the editor's save -> load with the same ground; bumpiness 0 takes the field away

@@ -75,6 +75,12 @@ const PAVEMENT = (() => {
   // program key): the pavtest modes recompile live, and that stalled the 1060's page out of the world (Perf Lead's z7, 23 Dec)
   const CEIL_ON = typeof location !== 'undefined' && /[?&]pavceil=1(?:&|$)/.test(location.search || '');
   const PASS_ON = !(typeof location !== 'undefined' && (/[?&]pavpass=0(?:&|$)/.test(location.search || '') || /[?&]pave=old(?:&|$)/.test(location.search || '')));
+  // PAV-MASK (WS-579, 23 Dec; ?pavmask=1, OFF until the 1060 A/B). The 1060 split the passes' loop at w15 (gc1060, GPU ms): ~2 ms, all of it the
+  // VISIT (every pass read and reach-tested), ~0 the drawing of the few that reach the pixel. With the hashes on the CPU (PAV-PASS) the reach is
+  // known per strip: across the strip's v (32 bins over halfW + 6 m each side) a 16-bit mask of the passes whose LEAN reach can touch the bin -
+  // the shader's own test (centre clamped +-0.66, +- half-track + 1.01), widened 1 cm, a turning pass in every bin. A pixel skips a pass whose
+  // bit is clear before reading it; the passes left still run the LEAN test, so the pixels are the same by construction (GATE MICRO 9h). At load
+  const MASK_ON = PASS_ON && typeof location !== 'undefined' && /[?&]pavmask=1(?:&|$)/.test(location.search || '');
   // PAVE-MIN (A0 for the user, 15 Dec: "min looks almost as good as full"): the graphics row 'road and runway detail'. A rung CUTS whole
   // functions of the loose surfaces' relief out of the shader text - each body becomes its own "nothing here" return - so the one pavement
   // program links faster (offline D3DCompile on the 3080's text: full ~48 s, low 25.8, min 16.6). An #ifdef or a uniform would leave them
@@ -2326,7 +2332,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   if (WAY_ON) PV_VEC.push('uMicroWay');
   if (STATIC_ON) PV_VEC.push('uMicroStatic');
   const PV = { K: PV_VEC.length, N: PV_VEC.length + 1, G: PV_VEC.length + 2 };
-  PV.T = PV.G + 8; PV.KA = PV.T + 8; PV.KB = PV.KA + NKEEP; PV.S = PV.KB + NKEEP; PV.SK = PV.S + NSEG; PV.MR = PV.SK + NSEG; PV.MK = PV.MR + NMARK; PV.W = PV.MK + NMARK; PV.P = PV.W; if (PASS_ON) PV.W += 32;   // (PAV-PASS: 16 passes x 2 texels)
+  PV.T = PV.G + 8; PV.KA = PV.T + 8; PV.KB = PV.KA + NKEEP; PV.S = PV.KB + NKEEP; PV.SK = PV.S + NSEG; PV.MR = PV.SK + NSEG; PV.MK = PV.MR + NMARK; PV.W = PV.MK + NMARK; PV.P = PV.W; if (PASS_ON) PV.W += 32;
+  PV.M = PV.W; if (MASK_ON) PV.W += 8;   // (PAV-MASK: 32 bins x a 16-bit mask, 4 a texel)   // (PAV-PASS: 16 passes x 2 texels)
   // ?pave=old: every pavement its own material and mesh, as shipped before G925 (the A/B); default: the table
   const MODE = { table: true, ab: false };
   try { const q = typeof location !== 'undefined' && /[?&]pave=([^&]*)/.exec(location.search); if (q) { MODE.ab = true; MODE.table = !/^old$/i.test(decodeURIComponent(q[1])); } } catch (e) {}
@@ -2388,6 +2395,10 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       `pvLoad(); vec4 pvK = PVT(${PV.K});   // G925: the row (the table), cls/seed/halfW/halfL exact per part\n    float cls = floor(pvK.x + 0.5), seed = floor(pvK.y * 37.0 + 0.5) / 37.0, halfW = pvK.z, halfL = pvK.w;`);
     if (cachedNoise) T.map = T.map.replace('if (uMicro2.w > 0.5 && !grassy) {', 'if (uMicro2.w > 0.5 && !grassy) {\n        gMicroHeader = int(uMicroCache.x + 0.5);');
     if (cachedFields) T.map = PAVEMENT_FIELD_CACHE.map(T.map);
+    if (MASK_ON) {   // PAV-MASK: the pixel's bin's mask, once, before the loop; a clear bit skips the pass before its read (LEAN only)
+      T.map = rep(T.map, '        vec3 RL = pvRutLaw(halfW);', `        vec3 RL = pvRutLaw(halfW);\n        int pvMask = 65535; { float vb = halfW + 6.0; if (abs(v) < vb) { int b = int(clamp(floor((v + vb) / (2.0 * vb) * 32.0), 0.0, 31.0)); vec4 mt = PVT(${PV.M} + b / 4); int j = b - (b / 4) * 4; pvMask = int((j == 0 ? mt.x : (j == 1 ? mt.y : (j == 2 ? mt.z : mt.w))) + 0.5); } }   // PAV-MASK`);
+      T.map = rep(T.map, '          if (fk >= uRoad.x) continue;\n', '          if (fk >= uRoad.x) continue;\n          if (PV_LEAN && ((pvMask >> int(fk)) & 1) == 0) continue;   // PAV-MASK: this pass cannot reach the bin\n');
+    }
     if (PASS_ON) {   // PAV-PASS: the pass's eight hashes from the row (pack, passHashes) - the same values in the same places, made once
       T.map = rep(T.map, '          vec4 h = vec4(pvHash(vec2(fk, sd + 1.0)), pvHash(vec2(fk + 0.37, sd + 2.0)), pvHash(vec2(fk + 0.61, sd + 3.0)), 0.0);\n'
         + '          vec4 h2 = vec4(0.0, 0.0, pvHash(vec2(fk + 0.71, sd + 7.0)), 0.0);\n'
@@ -2672,6 +2683,23 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // PAV-PASS: the passes' loop's hashes for a strip's seed, in its order: per pass h = (fk, fk .37, fk .61, fk .13) on sd + 1..4 and
   // h2 = (fk .83, fk .29, fk .71, fk .47) on sd + 5..8 - the shader's pvHash formula on the CPU (sd = the shader's seed x 37, an integer)
   const passH = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  // PAV-MASK: the bins' masks for a strip (seed, halfW, its rut band uTile2.w, its pass count) - the loop's LEAN reach line for line, on the
+  // row's own float32 hashes; a bin gets a pass whose [lo, hi] meets it widened by 1 cm; a turning pass (h.z < 0.3) gets every bin
+  const PV_FLEET_JS = [[0.89, 0.10], [0.98, 0.09], [1.27, 0.085]];
+  function passMask(seed, halfW, rutBand, n) {
+    const H = passHashes(seed), RL = rutLaw(halfW, rutBand), vb = halfW + 6, bw = 2 * vb / 32, out = new Float32Array(32), E = 0.01;
+    const clamp = (x, a, b) => Math.min(Math.max(x, a), b);
+    for (let fk = 0; fk < 16 && fk < n; fk++) {
+      const k = fk * 8, hx = H[k], hy = H[k + 1], hz = H[k + 2], h2z = H[k + 6];
+      const Fl = PV_FLEET_JS[h2z < 0.3 ? 0 : (h2z < 0.5 ? 1 : 2)], ht = Fl[0];
+      let lim = Math.max(halfW - ht - Fl[1] - 0.5, 0); if (rutBand > 0) lim = Math.min(lim, Math.max(RL.half - ht - Fl[1], 0));
+      const cb = (hx - 0.5) * (halfW * (hy < 0.7 ? 0.35 : 0.8) / RL.k + 2 * RL.a);
+      const lo = clamp(cb - 0.66, -lim, lim) - ht - 1.01 - E, hi = clamp(cb + 0.66, -lim, lim) + ht + 1.01 + E;
+      for (let b = 0; b < 32; b++) { const b0 = -vb + b * bw, b1 = b0 + bw;
+        if (hz < 0.3 || (hi >= b0 && lo <= b1)) out[b] += 1 << fk; }
+    }
+    return out;
+  }
   function passHashes(seed) {
     const sd = Math.floor((seed || 0) * 37 + 0.5), out = new Float32Array(128);
     for (let fk = 0; fk < 16; fk++) { const k = fk * 8;
@@ -2711,6 +2739,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     { let hw = 0; for (let i = 0; i < U.uSegN.value; i++) hw = Math.max(hw, Math.fround(U.uSegK.value[i].x) * 0.5); d[n + 3] = hw; }   // the widest segment's half-width (the segments' early out)
     for (let i = 0; i < 8; i++) { put(PV.G + i, U.uGrade.value[i]); put(PV.T + i, U.uTint.value[i]); }
     if (PASS_ON) d.set(passHashes(P.pk[1]), o + PV.P * 4);   // PAV-PASS: the 16 passes' hashes
+    if (MASK_ON) d.set(passMask(P.pk[1], P.pk[2], U.uTile2.value.w, U.uRoad.value.x), o + PV.M * 4);   // PAV-MASK
     for (let i = 0; i < NKEEP; i++) { put(PV.KA + i, U.uKeepA.value[i]); put(PV.KB + i, U.uKeepB.value[i]); }
     for (let i = 0; i < NSEG; i++) { put(PV.S + i, U.uSeg.value[i]); put(PV.SK + i, U.uSegK.value[i]); }
     for (let i = 0; i < NMARK; i++) { put(PV.MR + i, U.uMarkR.value[i]); put(PV.MK + i, U.uMarkK.value[i]); }
@@ -2727,7 +2756,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uPavHexC: HEXC, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (MASK_ON ? ':mask' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);
@@ -3444,7 +3473,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    UNDER, underStrip, underMerged, passHashes, PASS: () => PASS_ON, ZERO: () => ZERO_ON, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
+    UNDER, underStrip, underMerged, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
