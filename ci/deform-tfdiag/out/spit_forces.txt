@@ -1,1 +1,185 @@
-Forces (kN, + tension; elastic estimate k (L - Lr) from the sim strain) of the watched members when g first reaches each level. fu/fc0 = the stamped strengths.
+Spitfire UNSIZED destroy, A (tailRootFrame 0) vs B (1), ramp 12 s. Forces in kN (+ tension), the elastic estimate k (L - Lr) from the sim strain, when g first reaches each level.
+fu / fc0 = the stamped strengths (kN). Listed: the wing-root fittings (S0 / S1), the members that break before the break-off, and the frame's 20 new members.
+--- 5.0 g: A frame 332 (n 5.0112) | B frame 332 (n 5.0112)
+   b133  WF-S0BR          A   43.658 | B   43.668 (  +0.0 %) fu 135.29 fc0 97.76
+   b134  WF-S1BR          A   46.236 | B   46.246 (  +0.0 %) fu  72.52 fc0 109.48
+   b135  WF-S0TR          A  -11.913 | B  -11.922 (  -0.1 %) fu  49.13 fc0 51.48
+   b136  WF-S0BL          A  -53.343 | B  -53.332 (  +0.0 %) fu  43.91 fc0 61.2
+   b137  WR-S1BR          A   -5.890 | B   -5.892 (  -0.0 %) fu  39.46 fc0 30.79
+   b138  WR-S0BR          A    0.741 | B    0.742 (  +0.1 %) fu 129.70 fc0 126.61
+   b139  WR-S1TR          A    3.092 | B    3.091 (  -0.0 %) fu  40.56 fc0 49.12
+   b140  WR-S1BL          A  -52.502 | B  -52.532 (  -0.1 %) fu  25.02 fc0 117.8
+   b156  WF-WB            A   -9.846 | B   -9.850 (  -0.0 %) fu  15.68 fc0 21.26
+   b157  WR-WB            A   -8.866 | B   -8.870 (  -0.0 %) fu  51.30 fc0 51.3
+   b160  WR-WB            A    6.103 | B    6.102 (  -0.0 %) fu  49.59 fc0 43.39
+   b162  WR-WB            A    0.241 | B    0.241 (  +0.0 %) fu  15.41 fc0 8.26
+   b181  WB-WF            A   74.037 | B   74.076 (  +0.1 %) fu 101.05 fc0 74.21
+   b200  WB-S0TR          A  -38.013 | B  -38.030 (  -0.0 %) fu  56.19 fc0 76.58
+   b201  WB-S0TR          A  -27.121 | B  -27.133 (  -0.0 %) fu  37.84 fc0 69.27
+   b203  WF-S0BL          A   43.658 | B   43.668 (  +0.0 %) fu 135.29 fc0 97.76
+   b204  WF-S1BL          A   46.236 | B   46.246 (  +0.0 %) fu  72.52 fc0 109.48
+   b205  WF-S0TL          A  -11.913 | B  -11.922 (  -0.1 %) fu  49.13 fc0 51.48
+   b206  WF-S0BR          A  -53.343 | B  -53.332 (  +0.0 %) fu  43.91 fc0 61.2
+   b207  WR-S1BL          A   -5.890 | B   -5.892 (  -0.0 %) fu  39.46 fc0 30.79
+   b208  WR-S0BL          A    0.741 | B    0.742 (  +0.1 %) fu 129.70 fc0 126.61
+   b209  WR-S1TL          A    3.092 | B    3.091 (  -0.0 %) fu  40.56 fc0 49.12
+   b210  WR-S1BR          A  -52.502 | B  -52.532 (  -0.1 %) fu  25.02 fc0 117.8
+   b226  WF-WB            A   -9.846 | B   -9.850 (  -0.0 %) fu  15.68 fc0 21.26
+   b227  WR-WB            A   -8.866 | B   -8.870 (  -0.0 %) fu  51.30 fc0 51.3
+   b230  WR-WB            A    6.103 | B    6.102 (  -0.0 %) fu  49.59 fc0 43.39
+   b232  WR-WB            A    0.241 | B    0.241 (  +0.0 %) fu  15.41 fc0 8.26
+   b251  WB-WF            A   74.037 | B   74.076 (  +0.1 %) fu 101.05 fc0 74.21
+   b270  WB-S0TL          A  -38.013 | B  -38.030 (  -0.0 %) fu  56.19 fc0 76.58
+   b271  WB-S0TL          A  -27.121 | B  -27.133 (  -0.0 %) fu  37.84 fc0 69.27
+   b272  WF-WF            A -248.950 | B -248.941 (  +0.0 %) fu 184.94 fc0 135.81
+   b273  WR-WR            A -109.960 | B -110.025 (  -0.1 %) fu 184.94 fc0 135.81
+   b274  WF-WR            A  -55.374 | B  -55.379 (  -0.0 %) fu  84.62 fc0 88.55
+   b275  WF-WR            A  -55.374 | B  -55.379 (  -0.0 %) fu  84.62 fc0 88.55
+   b276  WB-WB            A  261.444 | B  261.425 (  -0.0 %) fu 184.94 fc0 135.81
+   b277  WB-WB            A  373.161 | B  373.065 (  -0.0 %) fu 184.94 fc0 135.81
+   b278  WB-WB            A  120.899 | B  120.847 (  -0.0 %) fu 105.10 fc0 83.48
+   b279  WB-WB            A  120.899 | B  120.847 (  -0.0 %) fu 105.10 fc0 83.48
+   b280  WB-WF            A    1.178 | B    1.172 (  -0.5 %) fu  93.31 fc0 94.72
+   b281  WB-WF            A    1.178 | B    1.172 (  -0.5 %) fu  93.31 fc0 94.72
+   b286  HF-S6TR      NEW A   absent | B    0.000            fu  19.27 fc0 12.3
+   b287  HF-S6BR      NEW A   absent | B    0.000            fu  14.04 fc0 12.3
+   b292  HR-S6TR      NEW A   absent | B    0.000            fu   9.63 fc0 12.3
+   b293  HR-S6BR      NEW A   absent | B    0.000            fu   9.63 fc0 12.3
+   b298  HB-S6TR      NEW A   absent | B    0.000            fu   9.63 fc0 10.6
+   b299  HB-S6BR      NEW A   absent | B    0.000            fu  19.27 fc0 12.3
+   b350  HF-S6TL      NEW A   absent | B    0.000            fu  19.27 fc0 12.3
+   b351  HF-S6BL      NEW A   absent | B    0.000            fu  14.04 fc0 12.3
+   b356  HR-S6TL      NEW A   absent | B    0.000            fu   9.63 fc0 12.3
+   b357  HR-S6BL      NEW A   absent | B    0.000            fu   9.63 fc0 12.3
+   b362  HB-S6TL      NEW A   absent | B    0.000            fu   9.63 fc0 10.6
+   b363  HB-S6BL      NEW A   absent | B    0.000            fu  19.27 fc0 12.3
+   b417  VF-S6BL      NEW A   absent | B    0.000            fu   9.63 fc0 6.15
+   b418  VF-S6BR      NEW A   absent | B    0.000            fu   9.63 fc0 6.15
+   b423  VR-S6BL      NEW A   absent | B    0.000            fu   9.64 fc0 6.15
+   b424  VR-S6BR      NEW A   absent | B    0.000            fu   9.64 fc0 6.15
+   b429  VX-S6BL      NEW A   absent | B    0.000            fu   9.63 fc0 6.19
+   b430  VX-S6BR      NEW A   absent | B    0.000            fu   9.63 fc0 8.89
+   b435  VX-S6BL      NEW A   absent | B    0.000            fu   9.63 fc0 8.89
+   b436  VX-S6BR      NEW A   absent | B    0.000            fu   9.63 fc0 6.19
+--- 5.5 g: A frame 353 (n 5.5100) | B frame 353 (n 5.5100)
+   b133  WF-S0BR          A   14.110 | B   13.768 (  -2.4 %) fu 135.29 fc0 97.76
+   b134  WF-S1BR          A   19.848 | B   19.541 (  -1.5 %) fu  72.52 fc0 109.48
+   b135  WF-S0TR          A   -7.453 | B   -7.260 (  +2.6 %) fu  49.13 fc0 51.48
+   b136  WF-S0BL          A -104.205 | B -104.579 (  -0.4 %) fu  43.91 fc0 61.2
+   b137  WR-S1BR          A  -13.955 | B  -14.029 (  -0.5 %) fu  39.46 fc0 30.79
+   b138  WR-S0BR          A    2.855 | B    3.577 ( +25.3 %) fu 129.70 fc0 126.61
+   b139  WR-S1TR          A   26.366 | B   24.710 (  -6.3 %) fu  40.56 fc0 49.12
+   b140  WR-S1BL          A broken | B broken            fu  25.02 fc0 117.8
+   b156  WF-WB            A   24.646 | B   24.411 (  -1.0 %) fu  15.68 fc0 21.26
+   b157  WR-WB            A   23.370 | B   22.210 (  -5.0 %) fu  51.30 fc0 51.3
+   b160  WR-WB            A   27.012 | B   25.659 (  -5.0 %) fu  49.59 fc0 43.39
+   b162  WR-WB            A   -2.645 | B   -2.641 (  +0.2 %) fu  15.41 fc0 8.26
+   b181  WB-WF            A  275.318 | B  272.749 (  -0.9 %) fu 101.05 fc0 74.21
+   b200  WB-S0TR          A  -23.973 | B  -22.977 (  +4.2 %) fu  56.19 fc0 76.58
+   b201  WB-S0TR          A  -19.341 | B  -19.003 (  +1.7 %) fu  37.84 fc0 69.27
+   b203  WF-S0BL          A   14.110 | B   13.768 (  -2.4 %) fu 135.29 fc0 97.76
+   b204  WF-S1BL          A   19.848 | B   19.541 (  -1.5 %) fu  72.52 fc0 109.48
+   b205  WF-S0TL          A   -7.453 | B   -7.260 (  +2.6 %) fu  49.13 fc0 51.48
+   b206  WF-S0BR          A -104.205 | B -104.579 (  -0.4 %) fu  43.91 fc0 61.2
+   b207  WR-S1BL          A  -13.955 | B  -14.029 (  -0.5 %) fu  39.46 fc0 30.79
+   b208  WR-S0BL          A    2.855 | B    3.577 ( +25.3 %) fu 129.70 fc0 126.61
+   b209  WR-S1TL          A   26.366 | B   24.710 (  -6.3 %) fu  40.56 fc0 49.12
+   b210  WR-S1BR          A broken | B broken            fu  25.02 fc0 117.8
+   b226  WF-WB            A   24.646 | B   24.411 (  -1.0 %) fu  15.68 fc0 21.26
+   b227  WR-WB            A   23.370 | B   22.210 (  -5.0 %) fu  51.30 fc0 51.3
+   b230  WR-WB            A   27.012 | B   25.659 (  -5.0 %) fu  49.59 fc0 43.39
+   b232  WR-WB            A   -2.645 | B   -2.641 (  +0.2 %) fu  15.41 fc0 8.26
+   b251  WB-WF            A  275.318 | B  272.749 (  -0.9 %) fu 101.05 fc0 74.21
+   b270  WB-S0TL          A  -23.973 | B  -22.977 (  +4.2 %) fu  56.19 fc0 76.58
+   b271  WB-S0TL          A  -19.341 | B  -19.003 (  +1.7 %) fu  37.84 fc0 69.27
+   b272  WF-WF            A -337.046 | B -337.431 (  -0.1 %) fu 184.94 fc0 135.81
+   b273  WR-WR            A   17.068 | B   17.024 (  -0.3 %) fu 184.94 fc0 135.81
+   b274  WF-WR            A  -64.012 | B  -64.002 (  +0.0 %) fu  84.62 fc0 88.55
+   b275  WF-WR            A  -64.012 | B  -64.002 (  +0.0 %) fu  84.62 fc0 88.55
+   b276  WB-WB            A broken | B broken            fu 184.94 fc0 135.81
+   b277  WB-WB            A broken | B broken            fu 184.94 fc0 135.81
+   b278  WB-WB            A broken | B broken            fu 105.10 fc0 83.48
+   b279  WB-WB            A broken | B broken            fu 105.10 fc0 83.48
+   b280  WB-WF            A broken | B broken            fu  93.31 fc0 94.72
+   b281  WB-WF            A broken | B broken            fu  93.31 fc0 94.72
+   b286  HF-S6TR      NEW A   absent | B    0.000            fu  19.27 fc0 12.3
+   b287  HF-S6BR      NEW A   absent | B    0.000            fu  14.04 fc0 12.3
+   b292  HR-S6TR      NEW A   absent | B    0.000            fu   9.63 fc0 12.3
+   b293  HR-S6BR      NEW A   absent | B    0.000            fu   9.63 fc0 12.3
+   b298  HB-S6TR      NEW A   absent | B    0.000            fu   9.63 fc0 10.6
+   b299  HB-S6BR      NEW A   absent | B    0.000            fu  19.27 fc0 12.3
+   b350  HF-S6TL      NEW A   absent | B    0.000            fu  19.27 fc0 12.3
+   b351  HF-S6BL      NEW A   absent | B    0.000            fu  14.04 fc0 12.3
+   b356  HR-S6TL      NEW A   absent | B    0.000            fu   9.63 fc0 12.3
+   b357  HR-S6BL      NEW A   absent | B    0.000            fu   9.63 fc0 12.3
+   b362  HB-S6TL      NEW A   absent | B    0.000            fu   9.63 fc0 10.6
+   b363  HB-S6BL      NEW A   absent | B    0.000            fu  19.27 fc0 12.3
+   b417  VF-S6BL      NEW A   absent | B    0.000            fu   9.63 fc0 6.15
+   b418  VF-S6BR      NEW A   absent | B    0.000            fu   9.63 fc0 6.15
+   b423  VR-S6BL      NEW A   absent | B    0.000            fu   9.64 fc0 6.15
+   b424  VR-S6BR      NEW A   absent | B    0.000            fu   9.64 fc0 6.15
+   b429  VX-S6BL      NEW A   absent | B    0.000            fu   9.63 fc0 6.19
+   b430  VX-S6BR      NEW A   absent | B    0.000            fu   9.63 fc0 8.89
+   b435  VX-S6BL      NEW A   absent | B    0.000            fu   9.63 fc0 8.89
+   b436  VX-S6BR      NEW A   absent | B    0.000            fu   9.63 fc0 6.19
+--- 5.7 g: A frame 362 (n 5.7079) | B frame 362 (n 5.7079)
+   b133  WF-S0BR          A  -38.434 | B   41.103 (+206.9 %) fu 135.29 fc0 97.76
+   b134  WF-S1BR          A  -31.733 | B   -7.041 ( +77.8 %) fu  72.52 fc0 109.48
+   b135  WF-S0TR          A  -19.450 | B -646.297 (-3222.9 %) fu  49.13 fc0 51.48
+   b136  WF-S0BL          A -140.783 | B  -86.242 ( +38.7 %) fu  43.91 fc0 61.2
+   b137  WR-S1BR          A -414.368 | B broken            fu  39.46 fc0 30.79
+   b138  WR-S0BR          A -286.960 | B  -88.875 ( +69.0 %) fu 129.70 fc0 126.61
+   b139  WR-S1TR          A broken | B broken            fu  40.56 fc0 49.12
+   b140  WR-S1BL          A broken | B broken            fu  25.02 fc0 117.8
+   b156  WF-WB            A broken | B broken            fu  15.68 fc0 21.26
+   b157  WR-WB            A  167.250 | B broken            fu  51.30 fc0 51.3
+   b160  WR-WB            A broken | B broken            fu  49.59 fc0 43.39
+   b162  WR-WB            A  -21.683 | B broken            fu  15.41 fc0 8.26
+   b181  WB-WF            A broken | B broken            fu 101.05 fc0 74.21
+   b200  WB-S0TR          A   -3.677 | B   -0.728 ( +80.2 %) fu  56.19 fc0 76.58
+   b201  WB-S0TR          A -718.262 | B -188.802 ( +73.7 %) fu  37.84 fc0 69.27
+   b203  WF-S0BL          A  -38.434 | B   41.103 (+206.9 %) fu 135.29 fc0 97.76
+   b204  WF-S1BL          A  -31.733 | B   -7.041 ( +77.8 %) fu  72.52 fc0 109.48
+   b205  WF-S0TL          A  -19.450 | B -646.297 (-3222.9 %) fu  49.13 fc0 51.48
+   b206  WF-S0BR          A -140.783 | B  -86.242 ( +38.7 %) fu  43.91 fc0 61.2
+   b207  WR-S1BL          A -414.368 | B broken            fu  39.46 fc0 30.79
+   b208  WR-S0BL          A -286.960 | B  -88.875 ( +69.0 %) fu 129.70 fc0 126.61
+   b209  WR-S1TL          A broken | B broken            fu  40.56 fc0 49.12
+   b210  WR-S1BR          A broken | B broken            fu  25.02 fc0 117.8
+   b226  WF-WB            A broken | B broken            fu  15.68 fc0 21.26
+   b227  WR-WB            A  167.250 | B broken            fu  51.30 fc0 51.3
+   b230  WR-WB            A broken | B broken            fu  49.59 fc0 43.39
+   b232  WR-WB            A  -21.683 | B broken            fu  15.41 fc0 8.26
+   b251  WB-WF            A broken | B broken            fu 101.05 fc0 74.21
+   b270  WB-S0TL          A   -3.677 | B   -0.728 ( +80.2 %) fu  56.19 fc0 76.58
+   b271  WB-S0TL          A -718.262 | B -188.802 ( +73.7 %) fu  37.84 fc0 69.27
+   b272  WF-WF            A -334.874 | B -340.641 (  -1.7 %) fu 184.94 fc0 135.81
+   b273  WR-WR            A   31.971 | B   28.596 ( -10.6 %) fu 184.94 fc0 135.81
+   b274  WF-WR            A   14.782 | B  -35.715 (-341.6 %) fu  84.62 fc0 88.55
+   b275  WF-WR            A   14.782 | B  -35.715 (-341.6 %) fu  84.62 fc0 88.55
+   b276  WB-WB            A broken | B broken            fu 184.94 fc0 135.81
+   b277  WB-WB            A broken | B broken            fu 184.94 fc0 135.81
+   b278  WB-WB            A broken | B broken            fu 105.10 fc0 83.48
+   b279  WB-WB            A broken | B broken            fu 105.10 fc0 83.48
+   b280  WB-WF            A broken | B broken            fu  93.31 fc0 94.72
+   b281  WB-WF            A broken | B broken            fu  93.31 fc0 94.72
+   b286  HF-S6TR      NEW A   absent | B    0.000            fu  19.27 fc0 12.3
+   b287  HF-S6BR      NEW A   absent | B    0.000            fu  14.04 fc0 12.3
+   b292  HR-S6TR      NEW A   absent | B    0.000            fu   9.63 fc0 12.3
+   b293  HR-S6BR      NEW A   absent | B    0.000            fu   9.63 fc0 12.3
+   b298  HB-S6TR      NEW A   absent | B    0.000            fu   9.63 fc0 10.6
+   b299  HB-S6BR      NEW A   absent | B    0.000            fu  19.27 fc0 12.3
+   b350  HF-S6TL      NEW A   absent | B    0.000            fu  19.27 fc0 12.3
+   b351  HF-S6BL      NEW A   absent | B    0.000            fu  14.04 fc0 12.3
+   b356  HR-S6TL      NEW A   absent | B    0.000            fu   9.63 fc0 12.3
+   b357  HR-S6BL      NEW A   absent | B    0.000            fu   9.63 fc0 12.3
+   b362  HB-S6TL      NEW A   absent | B    0.000            fu   9.63 fc0 10.6
+   b363  HB-S6BL      NEW A   absent | B    0.000            fu  19.27 fc0 12.3
+   b417  VF-S6BL      NEW A   absent | B    0.000            fu   9.63 fc0 6.15
+   b418  VF-S6BR      NEW A   absent | B    0.000            fu   9.63 fc0 6.15
+   b423  VR-S6BL      NEW A   absent | B    0.000            fu   9.64 fc0 6.15
+   b424  VR-S6BR      NEW A   absent | B    0.000            fu   9.64 fc0 6.15
+   b429  VX-S6BL      NEW A   absent | B    0.000            fu   9.63 fc0 6.19
+   b430  VX-S6BR      NEW A   absent | B    0.000            fu   9.63 fc0 8.89
+   b435  VX-S6BL      NEW A   absent | B    0.000            fu   9.63 fc0 8.89
+   b436  VX-S6BR      NEW A   absent | B    0.000            fu   9.63 fc0 6.19

@@ -1,1 +1,99 @@
-INTERIM: the four diag logs are in; the Spitfire's break-order runs are in progress.
+DONE deform-tfdiag: LS4 unconverged 0 -> 3 (elevUpD, elevUpDuL, elevUpDuR); pc6 / beaver / spitfire 0 -> 0. The rule adds 20 members on each plane and makes no new small angle at any tail root. Spitfire: the 5.72 g break-off is a knife-edge in the post-break cascade, not a load path. B lets go at 5.72 g at 2 of 7 ramp values (12.00 and 12.06 s) and at 13.08-13.27 g at the other 5; A is at 13.40-13.54 g at all 7.
+
+Side: 07415da7e2 (origin/claude/deform-sizing-wip), built bc1336a23122, uncommitted. Logs: ls4.txt, pc6.txt, beaver.txt, spitfire.txt (tools/_tailframe_diag.js, as given).
+Mine: rootang.js -> out/rootang_*.txt; bo.js -> out/bo_*.json, out/spit_order.txt, out/spit_forces.txt, out/spit_stability.txt.
+
+!! _tailframe_diag.js prints an EMPTY 'root nodes:' line on all 4 planes. Its regex /^(VF0|VR0|VX0|VX20|VX2_0|HF0|HR0|HB0)/ matches no node: the tail tags are VF, VR, VX, HF, HR, HB, with no digit.
+   So the tool gives no per-root angle or stiffness lines. rootang.js computes them with the tool's own formula, at the tail ends of the 20 added members.
+
+== LS4
+  unconverged cases tailRootFrame 0: 0 | 1: 3 {"elevUpD":{"conv":0.002809277479234029,"res":0.576467123444404,"iters":309},"elevUpDuL":{"conv":0.025,"res":1.2993817896181343,"iters":294},"elevUpDuR":{"conv":0.025,"res":1.2993817898454532,"iters":294}}
+  members the rule adds (20), tags L(m): S6TR-HF 1.022, S6BR-HF 1.129, S6TR-HR 1.069, S6BR-HR 1.172, S6TR-HB 0.997, S6BR-HB 1.102, S6TL-HF 1.022, S6BL-HF 1.129, S6TL-HR 1.069, S6BL-HR 1.172, S6TL-HB 0.997, S6BL-HB 1.102, S6BL-VF 0.284, S6BR-VF 0.284, S6BL-VR 0.390, S6BR-VR 0.390, S6BL-VX 0.168, S6BR-VX 0.122, S6BL-VX 0.122, S6BR-VX 0.168
+    all mat glass, A 2.35e-5, k 7.92e+5
+  smallest angle at each tail root node, 0 vs 1 (rootang.js):
+    HF#74    10 -> 12 members, min angle 0.3 -> 0.3 deg (HF-TPB / HF-TPT), k min/trace 1.84e-1 -> 1.62e-1
+    HR#77    10 -> 12 members, min angle 0.1 -> 0.1 deg (HR-HR / HR-HR), k min/trace 1.50e-1 -> 1.25e-1
+    HB#80    10 -> 12 members, min angle 0.2 -> 0.2 deg (HB-TPB / HB-TPT), k min/trace 1.64e-1 -> 1.39e-1
+    HF#83    10 -> 12 members, min angle 0.3 -> 0.3 deg (HF-TPB / HF-TPT), k min/trace 1.84e-1 -> 1.62e-1
+    HR#86    10 -> 12 members, min angle 0.1 -> 0.1 deg (HR-HR / HR-HR), k min/trace 1.50e-1 -> 1.25e-1
+    HB#89    10 -> 12 members, min angle 0.2 -> 0.2 deg (HB-TPB / HB-TPT), k min/trace 1.64e-1 -> 1.39e-1
+    VF#93    11 -> 13 members, min angle 1.2 -> 1.2 deg (VF-S6TL / VX-VF), k min/trace 1.57e-2 -> 1.80e-2
+    VR#94    11 -> 13 members, min angle 4.3 -> 4.3 deg (VR-S6TL / VR-VX), k min/trace 1.31e-2 -> 1.36e-2
+    VX#95    9 -> 11 members, min angle 3.4 -> 3.4 deg (VX-TPT / VX-VR), k min/trace 1.17e-1 -> 1.36e-1
+    VX#96    9 -> 11 members, min angle 3.4 -> 3.4 deg (VX-TPT / VR-VX), k min/trace 1.17e-1 -> 1.36e-1
+== PC-6
+  unconverged cases tailRootFrame 0: 0 | 1: 0
+  members the rule adds (20), tags L(m): S6TR-HF 0.356, S6BR-HF 0.758, S6TR-HR 0.894, S6BR-HR 1.117, S6TR-HB 0.592, S6BR-HB 0.786, S6TL-HF 0.356, S6BL-HF 0.758, S6TL-HR 0.894, S6BL-HR 1.117, S6TL-HB 0.592, S6BL-HB 0.786, S6BL-VF 1.104, S6BR-VF 1.104, S6BL-VR 0.654, S6BR-VR 0.654, S6BL-VX 0.854, S6BR-VX 0.825, S6BL-VX 0.825, S6BR-VX 0.854
+    all mat alloy, A 2.68e-5, k 2.90e+6
+  smallest angle at each tail root node, 0 vs 1 (rootang.js):
+    HF#71    10 -> 12 members, min angle 0.0 -> 0.0 deg (HF-HF / HF-HF), k min/trace 2.16e-1 -> 2.20e-1
+    HR#76    10 -> 12 members, min angle 0.0 -> 0.0 deg (HR-HR / HR-HR), k min/trace 6.40e-2 -> 6.64e-2
+    HB#81    10 -> 12 members, min angle 0.0 -> 0.0 deg (HB-HB / HB-HB), k min/trace 1.73e-1 -> 1.74e-1
+    HF#86    10 -> 12 members, min angle 0.0 -> 0.0 deg (HF-HF / HF-HF), k min/trace 2.16e-1 -> 2.20e-1
+    HR#91    10 -> 12 members, min angle 0.0 -> 0.0 deg (HR-HR / HR-HR), k min/trace 6.40e-2 -> 6.64e-2
+    HB#96    10 -> 12 members, min angle 0.0 -> 0.0 deg (HB-HB / HB-HB), k min/trace 1.73e-1 -> 1.74e-1
+    VF#102   11 -> 13 members, min angle 0.9 -> 0.9 deg (VF-TPT / VF-VR), k min/trace 1.52e-2 -> 1.58e-2
+    VR#103   11 -> 13 members, min angle 2.1 -> 2.1 deg (VR-TPT / VF-VR), k min/trace 7.62e-2 -> 7.30e-2
+    VX#104   9 -> 11 members, min angle 4.9 -> 4.9 deg (VX-S6TR / VF-VX), k min/trace 2.88e-2 -> 3.04e-2
+    VX#105   9 -> 11 members, min angle 4.9 -> 4.9 deg (VX-S6TL / VX-VF), k min/trace 2.88e-2 -> 3.04e-2
+== Beaver
+  unconverged cases tailRootFrame 0: 0 | 1: 0
+  members the rule adds (20), tags L(m): S7TR-HF 0.293, S7BR-HF 0.428, S7TR-HR 0.728, S7BR-HR 0.792, S7TR-HB 0.522, S7BR-HB 0.538, S7TL-HF 0.293, S7BL-HF 0.428, S7TL-HR 0.728, S7BL-HR 0.792, S7TL-HB 0.522, S7BL-HB 0.538, S7BL-VF 0.637, S7BR-VF 0.637, S7BL-VR 0.307, S7BR-VR 0.307, S7BL-VX 0.422, S7BR-VX 0.395, S7BL-VX 0.395, S7BR-VX 0.422
+    all mat alloy, A 2.47e-5, k 2.27e+6
+  smallest angle at each tail root node, 0 vs 1 (rootang.js):
+    HF#59    10 -> 12 members, min angle 1.3 -> 1.3 deg (HF-HF / HF-HF), k min/trace 1.73e-1 -> 1.90e-1
+    HR#64    10 -> 12 members, min angle 0.3 -> 0.3 deg (HR-HR / HR-HR), k min/trace 4.10e-2 -> 4.06e-2
+    HB#69    10 -> 12 members, min angle 0.7 -> 0.7 deg (HB-HB / HB-HB), k min/trace 1.41e-1 -> 1.31e-1
+    HF#74    10 -> 12 members, min angle 1.3 -> 1.3 deg (HF-HF / HF-HF), k min/trace 1.73e-1 -> 1.90e-1
+    HR#79    10 -> 12 members, min angle 0.3 -> 0.3 deg (HR-HR / HR-HR), k min/trace 4.10e-2 -> 4.06e-2
+    HB#84    10 -> 12 members, min angle 0.7 -> 0.7 deg (HB-HB / HB-HB), k min/trace 1.41e-1 -> 1.31e-1
+    VF#90    11 -> 13 members, min angle 1.3 -> 1.3 deg (VF-TPT / VF-VR), k min/trace 2.34e-2 -> 2.08e-2
+    VR#91    11 -> 13 members, min angle 3.9 -> 3.9 deg (VR-TPT / VF-VR), k min/trace 1.04e-1 -> 9.25e-2
+    VX#92    9 -> 11 members, min angle 3.3 -> 3.3 deg (VX-TPT / VX-S7TR), k min/trace 4.67e-2 -> 4.48e-2
+    VX#93    9 -> 11 members, min angle 3.3 -> 3.3 deg (VX-TPT / VX-S7TL), k min/trace 4.67e-2 -> 4.48e-2
+== Spitfire
+  unconverged cases tailRootFrame 0: 0 | 1: 0
+  members the rule adds (20), tags L(m): S6TR-HF 0.653, S6BR-HF 0.647, S6TR-HR 0.394, S6BR-HR 0.383, S6TR-HB 0.586, S6BR-HB 0.387, S6TL-HF 0.653, S6BL-HF 0.647, S6TL-HR 0.394, S6BL-HR 0.383, S6TL-HB 0.586, S6BL-HB 0.387, S6BL-VF 0.822, S6BR-VF 0.822, S6BL-VR 0.647, S6BR-VR 0.647, S6BL-VX 0.739, S6BR-VX 0.703, S6BL-VX 0.703, S6BR-VX 0.739
+    all mat alloy, A 3.57e-5, k 3.92e+6
+  smallest angle at each tail root node, 0 vs 1 (rootang.js):
+    HF#71    10 -> 12 members, min angle 0.0 -> 0.0 deg (HF-S6BL / HF-HB), k min/trace 9.57e-2 -> 1.18e-1
+    HR#75    10 -> 12 members, min angle 1.0 -> 1.0 deg (HR-HR / HR-HR), k min/trace 2.17e-1 -> 2.06e-1
+    HB#79    10 -> 12 members, min angle 0.0 -> 0.0 deg (HB-S6BL / HF-HB), k min/trace 1.86e-1 -> 2.14e-1
+    HF#83    10 -> 12 members, min angle 0.0 -> 0.0 deg (HF-S6BR / HF-HB), k min/trace 9.57e-2 -> 1.18e-1
+    HR#87    10 -> 12 members, min angle 1.0 -> 1.0 deg (HR-HR / HR-HR), k min/trace 2.17e-1 -> 2.06e-1
+    HB#91    10 -> 12 members, min angle 0.0 -> 0.0 deg (HB-S6BR / HF-HB), k min/trace 1.86e-1 -> 2.14e-1
+    VF#96    11 -> 13 members, min angle 1.3 -> 1.3 deg (VF-TPT / VF-VR), k min/trace 5.51e-2 -> 4.97e-2
+    VR#97    11 -> 13 members, min angle 2.4 -> 2.4 deg (VR-TPT / VF-VR), k min/trace 1.31e-1 -> 1.16e-1
+    VX#98    9 -> 11 members, min angle 5.7 -> 5.7 deg (VX-S6TL / VX-VR), k min/trace 8.19e-2 -> 7.40e-2
+    VX#99    9 -> 11 members, min angle 5.7 -> 5.7 deg (VX-S6TR / VR-VX), k min/trace 8.19e-2 -> 7.40e-2
+  -> On every plane the smallest angle at every root is unchanged by the rule. The near-collinear pairs (0.0-5.7 deg) are already there at 0.
+     k min/trace moves by at most about 20 %, and no root gets a new soft direction.
+     So the LS4's non-convergence does not come from a short or near-collinear new member at the root. The geometric check cannot single the LS4 out:
+     its numbers are like the converging controls'. Nothing here says why only its elevUp cases fail.
+
+== SPITFIRE (b): the UNSIZED destroy, A = tailRootFrame 0 vs B = 1 (bo.js = sz2t.js's replica: def's own certificate, destroy, ult 3U, ramp 12 s)
+  (c) certificate unconverged: 0 vs 0.
+  Determinism: A twice and B twice give identical results (13.450 / 5.724 g, the same break lists).
+  Break ORDER: out/spit_order.txt (each break: frame, g, beam, tags, cls, seam, how). Beam indices of the wing match between A and B: the 20 new members come later in the list.
+    Both: 5.415 g WB-WB 277 (tension) is the first break.
+    FIRST DIFFERENCE at break #2: A breaks WB-WB 276 alone at 5.463 g (frame 351). B breaks it one frame later (352, 5.486 g), together with WR-S1BL/BR 140/210, WB-WB 278/279 and WB-WF 280/281 (which A also breaks at frame 352).
+    5.558 g: the same 4 in both. 5.676 g: A breaks WR-WB 160/230; B breaks those plus WR-WB 157/227.
+    5.708 g: B breaks WR-S1B 137/207 and KINKS WR-WB 162/232, then at 5.724 g the group wing0R:root lets go (20 members).
+      A breaks WB-WF 181/251 at 5.708, WR-S1B 137/207 at 5.740 and kinks WB-S0T 201/271 at 5.747. Then nothing breaks until 13.450 g, when wing0R:root lets go; WR-WB 162/232 kink only after that, at 13.498.
+  FORCES (out/spit_forces.txt; elastic estimate k (L - Lr) from the sim's strain, so unreliable once members have yielded or kinked):
+    5.0 g (before any break): every wing-root fitting and wing-box member agrees A vs B within 0.1 %. B slightly higher on the most loaded, e.g. WR-S1BL 140 -52.50 vs -52.53 kN.
+      B carries 1.31 kg more mass (the frame), so a load per unit mass would be expected to be about 0.07 % higher.
+    5.5 g (after the first 8 breaks): differences of 1-6 %, up to 25 % on the low-loaded WR-S0B 138 (2.9 vs 3.6 kN).
+    5.7 g: the two cascades have diverged; the forces are no longer comparable.
+    The 20 NEW tail-frame members carry 0.000 kN at every level. Their strain is about 1e-15, and so is that of the ORIGINAL aft fuselage (S5-S6, S6 ring).
+      On the wing rig the aft fuselage is unloaded, so the frame cannot carry load to the wing root.
+  STABILITY (out/spit_stability.txt; ramp 11.88 / 11.94 / 11.97 / 12.00 / 12.03 / 12.06 / 12.12 s = -1 to +1 %):
+    A: break-off 13.396 / 13.419 / 13.411 / 13.450 / 13.411 / 13.544 / 13.410 g. Always the high branch.
+    B: break-off 13.252 / 13.077 / 13.268 / 5.724 / 13.245 / 5.722 / 13.261 g. 5 of 7 on the high branch; the production ramp (12.00) is on the low branch.
+    The first member break is 5.41-5.43 g in all 18 runs.
+  ANSWER: not a load path. With the frame, the wing root does not see more load: it is the same within 0.1 % before the first break, and the frame members and the aft fuselage carry nothing on the rig.
+    It is a BISTABLE post-break cascade. After the wing box (WB-WB 276/277...) and the S1 root fittings break at 5.4-5.7 g, the remaining root either arrests
+    (A always, B at most ramps: holds to about 13.1-13.5 g) or runs on (B at 12.00 and 12.06 s), where WR-WB 162/232 kink and the root lets go at 5.72 g.
+    A 0.03-0.1 % change in the pre-break forces is enough to pick the branch here. It shifts WB-WB 276's break by one frame. The likely source is the frame's 1.31 kg, or that the solver now has 20 more members; I have not separated the two.
+    A is not proven safe from the low branch either: it stayed high in 9 runs, but its margin is unknown.
+    The sized B result in deform-tailframe (10.07 vs 15.99 g) may be the same effect; I did not re-run it here.
