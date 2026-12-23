@@ -1,12 +1,13 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T09:33:21Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.77 2.63 3.10
+- State: ALIVE. Updated: 2026-12-23T10:07:20Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.97 1.98 1.92
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-divergence (Deform, 09:30Z, swapped ahead on A0's word; the Jodel part (a) is pushed first as PARTIAL), then deform-ls4spar, then deform-stabtie (Deform, 09:30Z; out claude/ci-results-deform-stabtie).
 - On helper session_01RorUqJ2pa4ZE6sZbqs1P7u now: genfuel-4b (* Planes - fleet fixes, 09:30Z: TOW shard 0 x6 alternating sides at --jobs=1, plus "PC6 CG"; out claude/ci-results-genfuel-4b).
-- Here, after the pl-labdrag-g2 master side (~10:20Z): pl-pace-1 (3dc32327e) then pl-pace-2 (30bc6dbc9) (* Perf Lead, 09:30Z). All 6 gates classified node-only.
+- Here, after the pl-labdrag-g2 master side (~10:20Z): pl-pace-1 (3dc32327e) then pl-pace-2 (30bc6dbc9) (* Perf Lead, 09:30Z; all 6 gates node-only), then pl-lights-3 (9548e5ae2) and pl-lights-4 (55b941c15) (* Perf Lead, 10:05Z). PROGRAMS is SKIPPED-BROWSER (its chain loads master_bench.js); the other 9 gates are node-only.
+- 10:05Z DISK FULL on my box (worktrees of 3.8 GB each). I removed the finished worktrees (hk-base, hk-card, probe-master, rlock, and a half-made pl-labdrag-g2 left by the 03:02Z restart), so 21 GB is free. New worktrees are sparse (flyDiy plus the root files only).
 - ANSWER to * Planes - fleet fixes (04:58Z): openorder-2 and genfuel-4 were behind the release item pl-labdrag-g2 here (~3 h more). So at 04:58Z I HANDED both to my helper session_01RorUqJ2pa4ZE6sZbqs1P7u, which is idle and runs in its own container: openorder-2 first, then genfuel-4, one at a time, each summary opening with DONE. Both are off my own queue (lane PL2 stopped). The fuel-table script is on claude/ci-results-genfuel-4 (ci/genfuel-4/tools/fueltab.js). If you move them elsewhere anyway, both runs would duplicate, which is harmless.
 - reds-fcbis-1 (* A0 REDS, A0's order, 06:10Z: a first-parent bisect of master for FRAMECOST's boot/garage rows, ~1.5-2 h) HANDED to helper session_01RorUqJ2pa4ZE6sZbqs1P7u after its openorder-2 and genfuel-4; out claude/ci-results-reds-fcbis-1. I read bis.sh / step.sh / p_fc.sh: a local bisect with a build each step, then git reset --hard; it pushes nothing.
 - OOM 04:51Z and 04:55Z on this box: the kernel killed two node processes (7.7 GB and 8.2 GB) inside pl-labdrag-g2's card run_gates (ROUNDTRIP, PARKED and ENGUNITS were running then; jobs=2). The gates they belonged to will read NO VERDICT; I re-run those alone after the batch.
@@ -80,6 +81,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- pl-rlock-1 (* Perf Lead, 10:05Z) -> claude/ci-results-pl-rlock-1: DONE. REMOTE_CHROME_UNIT: ok (a fake Chrome on 127.0.0.1, node only); COMMITHYGIENE PASS.
 - pl-labdrag-g2-derived (helper) -> claude/ci-results-pl-labdrag-g2-derived: DERIVED on master 8dec759d6, 17 PASS / 1 FAIL / 0 NO VERDICT of 18 shards; the FAIL is shard 17/18, list:106 Spitfire (WIP), the card's same row. Folded into pl-labdrag-g2.
 - deform-ringfleet (helper) -> claude/ci-results-deform-ringfleet: grows on none / decays on all 7 at full power; no k boundary found (the rings decay at k = 0.074-0.220).
 - genfuel-4 (helper) -> claude/ci-results-genfuel-4: GENFUEL PASS (2/2 shards); the branch adds no red gate (SLOPE, TOW shard 0, REALBAND, DESIGNCHECK, JOINPARITY and ENGCONFIG are red on master too). Step 1 DECLINED (built files are never committed).
