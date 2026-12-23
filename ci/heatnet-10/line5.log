@@ -1,0 +1,192 @@
+$ GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AA,POSTFX,INPUT,ATMOS,HYPOT,BEAMSIMD
+start 2026-12-23T08:06:14Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
+[run_gates] 0/6 jobs done · running INPUT 30 s, BEAMSIMD 30 s
+=== AA ===
+34/34 checks
+GATE AA: PASS
+=== POSTFX ===
+35/35 checks
+GATE POSTFX: PASS
+catcher run: {"reads":1,"eyeReads":0,"eyeAdapts":40,"queries":11,"trips":1,"events":1,"eyeMs":48}
+=== INPUT ===
+G2480 side: the +z main sits 0.82 m to the LEFT; 5 s at thr 0.70 (propeller moments off), the nose toward the left: no brake -0.000, [ (brakeD 0.50) 0.584, ] (brakeD -0.50) -0.584
+  pilot/ctl: bank held 33°, pitch +6.8° → re-engaged: peak |pitch| 11°, peak bank 31°, bank at 20-25 s 0.0°, alt loss 0 m, ENROUTE OK
+  pilot/keys: bank held 38° (ArrowRight → right), pitch +7.3° → re-engaged: peak |pitch| 11°, peak bank 31°, bank at 20-25 s 4.2°, alt loss 12 m, ENROUTE OK
+  club/ctl: bank held 33°, pitch +8.4° → re-engaged: peak |pitch| 11°, peak bank 32°, bank at 20-25 s 0.0°, alt loss 0 m, ENROUTE OK
+  club/keys: bank held 38° (ArrowRight → right), pitch +8.9° → re-engaged: peak |pitch| 11°, peak bank 33°, bank at 20-25 s 0.0°, alt loss 7 m, ENROUTE OK
+224/224 checks
+GATE INPUT: PASS
+=== ATMOS ===
+--- 1. ISA table (published vs computed, tol 0.2%) ---
+  ok   T   @0 m: 288.1500 vs 288.15 (0.0000%)
+  ok   p   @0 m: 101325.0 vs 101325 (0.0000%)
+  ok   rho @0 m: 1.225000 vs 1.225 (0.0000%)
+  ok   a   @0 m: 340.2939 vs 340.294 (0.0000%)
+  ok   T   @1000 m: 281.6500 vs 281.65 (0.0000%)
+  ok   p   @1000 m: 89874.56 vs 89876.3 (0.0019%)
+  ok   rho @1000 m: 1.111642 vs 1.11164 (0.0002%)
+  ok   a   @1000 m: 336.4339 vs 336.435 (0.0003%)
+  ok   T   @2000 m: 275.1500 vs 275.15 (0.0000%)
+  ok   p   @2000 m: 79495.20 vs 79501.4 (0.0078%)
+  ok   rho @2000 m: 1.006490 vs 1.00655 (0.0060%)
+  ok   a   @2000 m: 332.5291 vs 332.529 (0.0000%)
+  ok   T   @5000 m: 255.6500 vs 255.65 (0.0000%)
+  ok   p   @5000 m: 54019.88 vs 54048.3 (0.0526%)
+  ok   rho @5000 m: 0.7361154 vs 0.736429 (0.0426%)
+  ok   a   @5000 m: 320.5294 vs 320.545 (0.0049%)
+  ok   T   @8000 m: 236.1500 vs 236.15 (0.0000%)
+  ok   p   @8000 m: 35599.78 vs 35651.6 (0.1454%)
+  ok   rho @8000 m: 0.5251670 vs 0.525786 (0.1177%)
+  ok   a   @8000 m: 308.0625 vs 308.063 (0.0002%)
+  ok   T   @11000 m: 216.6500 vs 216.65 (0.0000%)
+  ok   p   @11000 m: 22632.03 vs 22632.1 (0.0003%)
+  ok   rho @11000 m: 0.3639175 vs 0.363918 (0.0001%)
+  ok   a   @11000 m: 295.0695 vs 295.07 (0.0002%)
+--- 2. the sea-level identity (exact, not approximate) ---
+  ok   rho(0): 1.225 === 1.225
+  ok   RHO0 is the declared datum: 1.225 === 1.225
+  ok   sigma(0): 1 === 1
+  ok   densityAlt(0): 0 === 0
+  ok   pressureAlt(0): 0 === 0
+  ok   ISA offset: 0 === 0
+  ok   sqrt(sigma(0)) — the EAS factor: 1 === 1
+  ok   propScale.kT at sigma=1 (na): 1 === 1
+  ok   propScale.kV at sigma=1 (na): 1 === 1
+  ok   powerRatio at sigma=1 (na): 1 === 1
+  ok   propScale.kT at sigma=1 (electric): 1 === 1
+  ok   propScale.kV at sigma=1 (electric): 1 === 1
+  ok   powerRatio at sigma=1 (electric): 1 === 1
+  ok   propScale.kT at sigma=1 (turbine): 1 === 1
+  ok   propScale.kV at sigma=1 (turbine): 1 === 1
+  ok   powerRatio at sigma=1 (turbine): 1 === 1
+  ok   propScale.kT at sigma=1 (turbo): 1 === 1
+  ok   propScale.kV at sigma=1 (turbo): 1 === 1
+  ok   powerRatio at sigma=1 (turbo): 1 === 1
+  ok   propScale.kT at sigma=1 (super): 1 === 1
+  ok   propScale.kV at sigma=1 (super): 1 === 1
+  ok   powerRatio at sigma=1 (super): 1 === 1
+  ok   powerRatio at sigma=1 (turbine, margin 1.6): 1 === 1
+  ok   makeAtmos() with no argument is ISA: 1.225 === 1.225
+--- 3. shape ---
+  ok   T strictly falls to the tropopause
+  ok   p strictly falls to the tropopause
+  ok   rho strictly falls to the tropopause
+  ok   isothermal above 11 km: 216.6500 vs 216.64999999999998 (0.0000%)
+  ok   p keeps falling above the tropopause
+  ok   measured lapse rate: 0.006500000 vs 0.0065 (0.0000%)
+--- 4. density altitude round-trip ---
+  ok   DA(ISA 0 m): 0.000000 vs 0 (0.0000%)
+  ok   DA(ISA 500 m): 500.0000 vs 500 (0.0000%)
+  ok   DA(ISA 1000 m): 1000.000 vs 1000 (0.0000%)
+  ok   DA(ISA 2500 m): 2500.000 vs 2500 (0.0000%)
+  ok   DA(ISA 5000 m): 5000.000 vs 5000 (0.0000%)
+  ok   PA(ISA 0 m): 0.000000 vs 0 (0.0000%)
+  ok   PA(ISA 500 m): 500.0000 vs 500 (0.0000%)
+  ok   PA(ISA 1000 m): 1000.000 vs 1000 (0.0000%)
+  ok   PA(ISA 2500 m): 2500.000 vs 2500 (0.0000%)
+  ok   PA(ISA 5000 m): 5000.000 vs 5000 (0.0000%)
+--- 5. the offset day ---
+  ok   oatC 35 is ISA+20: 20.00000 vs 20 (0.0000%)
+  ok   hot day is thinner (sigma 0.9351)
+  ok   cold day is denser (sigma 1.0549)
+  ok   hot sea level has a positive DA (694 m)
+  ok   cold sea level has a negative DA (-560 m)
+  ok   temperature alone leaves PA at 0: 0.000000 vs 0 (0.0000%)
+  ok   10 hPa low reads 83.6 m of pressure altitude (~8.4 m/hPa)
+  ok   low QNH is thinner air
+  ok   420 m strip at 35 C flies like 1133 m
+--- 6. the power lapse ---
+  ok   piston power rises monotonically with density ratio
+  ok   an electric motor does not care about the air
+  ok   piston at sigma 0.8 makes 77.4% power
+  ok   Gagg-Ferrar is WORSE than linear in sigma (that is why it is carried)
+  ok   the lapse clamps at zero, never negative
+  ok   a turbine at sigma 1 is exactly rated
+  ok   flat-rated: sigma 0.85 still makes rated power on a 1.26 margin
+  ok   above the flat band the core lapses with sigma (0.6 x 1.26 = 0.756)
+  ok   and a turbine beats a piston in the same thin air
+  ok   with no margin declared a turbine lapses like its core from sea level
+  ok   a margin below 1 reads as 1 — a rating above the core is not a thing
+  ok   the prop scaling is the same three lines with the turbine's own power ratio
+  ok   a blown engine at sigma 1 is exactly rated
+  ok   and still rated AT its critical altitude (sigma 0.864 for 1 500 m)
+  ok   above it the lapse is the piston's own from the critical air — and beats an NA engine
+  ok   the law above the critical altitude is Gagg-Ferrar in sigma / sigmaCrit
+  ok   a ground-boosted blower (critSig 1) is the NA law exactly
+  ok   and so is a blown row that declares no ceiling
+  ok   continuous through the critical altitude
+  ok   the prop scaling passes the blower's ceiling through
+--- 7. the prop scaling is the synthesis, re-derived ---
+  ok   Tstatic  sigma 1 na: 1258.070 vs 1258.069775703301 (0.0000%)
+  ok   kV2      sigma 1 na: 0.1474187 vs 0.14741865492810258 (0.0000%)
+  ok   Tstatic  sigma 1 electric: 1258.070 vs 1258.069775703301 (0.0000%)
+  ok   kV2      sigma 1 electric: 0.1474187 vs 0.14741865492810258 (0.0000%)
+  ok   Tstatic  sigma 0.93 na: 1162.242 vs 1162.2422917353704 (0.0000%)
+  ok   kV2      sigma 0.93 na: 0.1370993 vs 0.13709934908313537 (0.0000%)
+  ok   Tstatic  sigma 0.93 electric: 1228.002 vs 1228.0019177115098 (0.0000%)
+  ok   kV2      sigma 0.93 electric: 0.1370993 vs 0.13709934908313537 (0.0000%)
+  ok   Tstatic  sigma 0.8 na: 984.1902 vs 984.1901900745825 (0.0000%)
+  ok   kV2      sigma 0.8 na: 0.1179349 vs 0.11793492394248208 (0.0000%)
+  ok   Tstatic  sigma 0.8 electric: 1167.889 vs 1167.888524562035 (0.0000%)
+  ok   kV2      sigma 0.8 electric: 0.1179349 vs 0.11793492394248202 (0.0000%)
+  ok   Tstatic  sigma 0.65 na: 778.5227 vs 778.5226522355825 (0.0000%)
+  ok   kV2      sigma 0.65 na: 0.09582213 vs 0.09582212570326674 (0.0000%)
+  ok   Tstatic  sigma 0.65 electric: 1089.789 vs 1089.7892369616577 (0.0000%)
+  ok   kV2      sigma 0.65 electric: 0.09582213 vs 0.09582212570326666 (0.0000%)
+  ok   kV2 scales as sigma for BOTH families (sigma 0.93)
+  ok   electric keeps more static thrust (0.976 vs 0.924) at sigma 0.93
+  ok   kV2 scales as sigma for BOTH families (sigma 0.8)
+  ok   electric keeps more static thrust (0.928 vs 0.782) at sigma 0.8
+  ok   kV2 scales as sigma for BOTH families (sigma 0.65)
+  ok   electric keeps more static thrust (0.866 vs 0.619) at sigma 0.65
+--- 8. every powerplant declares what it breathes ---
+  ok   all 75 rows declare an aspiration
+  ok   every value is 'na', 'turbo', 'super', 'electric' or 'turbine'; only a turbine carries flatK, only a blown row a critAlt
+  ok   the table has both kinds (10 electric, 65 breathing)
+  ok   and 9 turbine row(s) since 2026-09-05
+  ok   and 8 blown row(s) since the blower model (2026-09-05)
+  ok   RHO and ATM.RHO0 are the same datum: 1.225 === 1.225
+--- 9. the surface layer ---
+  ok   no wind set is exactly zero at every height
+  ok   a wind with no reference height is the same at every height
+  ok   the reported wind IS the wind at 10 m: 3.000000 vs 3 (0.0000%)
+  ok   it shears: 2.17 / 3.00 / 3.76 / 4.56 m/s at 1 / 10 / 50 / 200 m
+  ok   and it stops shearing above the surface layer
+  ok   the power law is floored rather than allowed to reach zero
+  ok   rougher ground shears more (5.46 vs 4.05 m/s at 200 m)
+  ok   gusts are milder near the ground (1.73 vs 3.29 m/s of spread)
+  ok   and clearing the weather restores the exact zero
+ISA to 0.2% over 11 km; sea level exact; hot-and-high 420 m / 35 C = DA 1133 m, sigma 0.896, piston thrust 89%, electric 96%
+GATE ATMOS: PASS
+=== HYPOT ===
+PASS hyp2 / hyp3 exported by flight_core
+PASS random: 4000000 triples, 4000000 pairs - 0 / 0 differ
+PASS specials: 2366 combinations - 0 differ
+GATE HYPOT: PASS
+[run_gates] 5/6 jobs done · running BEAMSIMD 60 s
+[run_gates] 5/6 jobs done · running BEAMSIMD 90 s
+[run_gates] 5/6 jobs done · running BEAMSIMD 120 s
+[run_gates] 5/6 jobs done · running BEAMSIMD 150 s
+[run_gates] 5/6 jobs done · running BEAMSIMD 180 s
+=== BEAMSIMD ===
+ok   the WebAssembly module builds here (a null would compare the flat loop with itself)
+  ok   Cub, take-off (404 members): two at a time 0c8a15a8e8d99015, flat 0c8a15a8e8d99015, plain 0c8a15a8e8d99015
+  ok   Cub, crash (404 members): two at a time 72b3b18e3cd4a70c, flat 72b3b18e3cd4a70c, plain 72b3b18e3cd4a70c
+  ok   Cub: the crash broke parts (30)
+  ok   Cessna 172, take-off (495 members): two at a time 41b1293dedda0a83, flat 41b1293dedda0a83, plain 41b1293dedda0a83
+  ok   Cessna 172, crash (495 members): two at a time 94f94a148ae42a70, flat 94f94a148ae42a70, plain 94f94a148ae42a70
+  ok   Cessna 172: the crash broke parts (54)
+GATE BEAMSIMD: PASS
+
+──────── summary ────────
+AA        PASS     0.0 s
+POSTFX    PASS     0.2 s
+INPUT     PASS    56.8 s
+ATMOS     PASS     1.4 s
+HYPOT     PASS     0.8 s
+BEAMSIMD  PASS   199.6 s
+total            258.8 s
+wall             199.6 s  (jobs 2)
+
+BATTERY: PASS
+rc=0 end 2026-12-23T08:09:37Z

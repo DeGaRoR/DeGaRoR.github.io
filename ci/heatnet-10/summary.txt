@@ -1,4 +1,4 @@
-COUNTS 24 PASS / 0 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 419 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 30 PASS / 0 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 413 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -48,12 +48,18 @@ STEADY20         line4  PASS
     GATE STEADY20: PASS
 SCENERYLIGHTS    line4  PASS
     GATE SCENERYLIGHTS: PASS
-AA               line5  PENDING
-POSTFX           line5  PENDING
-INPUT            line5  PENDING
-ATMOS            line5  PENDING
-HYPOT            line5  PENDING
-BEAMSIMD         line5  PENDING
+AA               line5  PASS
+    GATE AA: PASS
+POSTFX           line5  PASS
+    GATE POSTFX: PASS
+INPUT            line5  PASS
+    GATE INPUT: PASS
+ATMOS            line5  PASS
+    GATE ATMOS: PASS
+HYPOT            line5  PASS
+    GATE HYPOT: PASS
+BEAMSIMD         line5  PASS
+    GATE BEAMSIMD: PASS
 SUBSTEP          line6  PENDING
 PACE             line6  PENDING
 FLIGHTREC        line6  PENDING

@@ -242,32 +242,62 @@
  {
   "id": "AA",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE AA: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "POSTFX",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE POSTFX: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "INPUT",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE INPUT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ATMOS",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ATMOS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HYPOT",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HYPOT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "BEAMSIMD",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE BEAMSIMD: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SUBSTEP",
