@@ -1,13 +1,14 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-23T06:12:53Z (UTC)
+- updated: 2026-12-23T06:13:56Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: wxmenu-full-1 (from * World · airfields, A0 order; claude/wx-menu fccc4ed38 build + core tier, 438 rows node-only)
-- last progress: 06:12Z [run_gates] 1/489 jobs done · running DMGWIND 452 s | totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
-- queue: 1. wxmenu-full-m1 (from * World · airfields; master 8dec759d6, build + core tier)
-2. ws546-chin (from * Pilot; 4 sides mrg faf6846cb / pil 61bb51ac3 / wld c12a78450 / mst 8dec759d6, build each + final_probe chinook:w2 expert,student) - FIFO behind the two wxmenu-full core batteries (each several hours on 4 cores, 489 jobs); not a landing job. If it cannot wait, give it to another worker.
+- running job: reds-rtbis-1 (from * A0 REDS; edb0ab126 bisect.sh: ROUNDTRIP 'no background loading in flight', BAD 8dec759d6, ~2 h)
+- last progress: 06:13Z started
+- queue: 1. wxmenu-full-1 (from * World · airfields; claude/wx-menu fccc4ed38, core tier) - started 05:35Z, stopped at 1/489 at 06:16Z for reds-rtbis-1 (reds-* keep their turn, World's own words); restarts from scratch after it, on the same out branch (its partial push is W8's own)
+2. wxmenu-full-m1 (master 8dec759d6, core tier)
+3. ws546-chin (from * Pilot; 4 sides, final_probe chinook:w2) - FIFO behind the wxmenu-full batteries (several hours each); if it cannot wait, give it to another worker.
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
