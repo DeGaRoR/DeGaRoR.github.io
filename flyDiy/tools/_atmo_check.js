@@ -142,7 +142,7 @@ console.log('5. the sources');
     const body = ap ? ap[1] : '';
     const gate = body.indexOf('uAtmoAP.z > 0.5'), close = body.indexOf('}', body.indexOf('atmoAP()')), mist = body.indexOf('mistApply(');
     yes(gate >= 0 && close > gate && mist > close, 'mistApply runs OUTSIDE the flag (a room is a medium with no sky): the AP block closes before it'); }
-  yes(/Object\.defineProperty\(proto, 'onBeforeCompile'/.test(src) && /inject\(sh\); return f\.call\(this, sh, r\);/.test(src), 'the prototype hook is an accessor: every material\'s own hook comes back wrapped in inject (G432.2)');
+  yes(/Object\.defineProperty\(proto, 'onBeforeCompile'/.test(src) && /inject\(sh\); bindMat\(sh, this\); return f\.call\(this, sh, r\);/.test(src), 'the prototype hook is an accessor: every material\'s own hook comes back wrapped in inject (G432.2)');
   // ...and it WORKS, on a stand-in THREE: a material with a hook of its own gets the atlas sampler and a
   // cache key that still tells its hooks apart; a hook copied from one material to another stays one hook
   { const T = { ShaderChunk: {}, ShaderLib: { standard: { uniforms: {} } }, Material: class { customProgramCacheKey() { return this.onBeforeCompile.toString(); } } };
