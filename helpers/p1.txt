@@ -1,4 +1,4 @@
-UPDATED 04:27Z: cards-a3 is NOT yours (helper 2 already runs it): stand down from it. Your job sheet is now the one below (helper 4's four jobs; helper 4 never started). SKIP any job whose result branch claude/ci-results-<id> already exists on origin (check with git ls-remote before each job) and say so.
+UPDATED 06:18Z: NEW SHEET (round 3). Your earlier six jobs are all done, thanks. Run these four, in order, from WORKER-3's queue. SKIP any job whose result branch claude/ci-results-<id> already exists on origin (git ls-remote before each) and say so.
 
 You are a HELPER of WORKER-3, the cloud gate runner for the flyDiy project (repo DeGaRoR/DeGaRoR.github.io, folder flyDiy/). The user approved starting helper sessions so queued test jobs run in parallel. You run ONLY the jobs below, then stop. No code changes unless a job line asks for one.
 
@@ -21,37 +21,17 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01RorUqGN5dus4afKezCeetL
 
 YOUR JOBS (run them in this order, one at a time):
-JOB ws519-shots-c (from * Garage, short stills). ref=claude/garage-ws519-wip = 535a0407f788bc944e75521f4b6f1f18c42cc165. Build once (cd flyDiy && node tools/build.js, uncommitted). Then from the repo root: bash flyDiy/_ws519_cards/shots.sh ws519-shots-c   (it writes into ci/ws519-shots-c/: a probe still under probe/, probe.log, and 3 cards' PNGs). Out: claude/ci-results-ws519-shots-c: every PNG (probe/ too), probe.log and the run log. summary.txt: the "point" line, each "### <card> exit" line, the PNG count.
 
-JOB car2-b (from * Garage). A = claude/garage-car-2 = 2ec0d55833f7e839e6cdf44771668ea44172f2f4, build it (uncommitted). M = origin/master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, built as committed: no build. On each: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,STARTCHOOSER   (the job also named PAUSE and WORKSHOP: they are not gate ids on either side; say so, skipped). Out: claude/ci-results-car2-b. summary.txt: GATE lines both sides, every FAIL row word for word, plus every CAR-UI and CAR-PAUSE row in full, both sides.
+For each job: a worktree on the full sha, `cd flyDiy && node tools/build.js` first where it says BUILD (uncommitted, never pushed), then from the repo root the command as given, split into batches of 6 gates (keep the order; same flags), a push after each batch. summary.txt: every gate's own GATE line, every FAIL row word for word (sharded gates judged by all shards; no GATE line = NO VERDICT with the reason). First line: DONE <id>: PASS n / FAIL n / NO VERDICT n.
 
-JOB heatnet-2 (from * Engines · heat). ref=claude/engines-heat-wip = 6041206c1193169b6e93427e54c4aba128e6b85c, build (cd flyDiy && node tools/build.js, uncommitted), then cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=HEATNET,COOL. Out: claude/ci-results-heatnet-2. summary.txt: each gate's GATE line and every FAIL row word for word.
+JOB planes-finkeel-a3 (from * Planes). Sha 72527483cc79592897c6c7490193d4ed6b298b81. BUILD. Out: claude/ci-results-planes-finkeel-a3.
+  node flyDiy/tools/run_gates.js --jobs=2 --verbose --only=FINKEEL,FIN,REALBAND,TAKEOFF,STOL,DESIGNCHECK,GEOPARITY,JOINPARITY,SPECFIX,TAILWHEEL,ARCHETYPES,GEN,JOIN
 
-JOB floatcg-race-1 (from * Planes · seaplanes, WS-552, a bug A0 put ahead of the pier work; moved from WORKER-1). Out: claude/ci-results-floatcg-race-1 (check with git ls-remote that it does not exist; if it does, skip and say so). Run it BEFORE ws527-boat-1.
-Ref: claude/floatcg-race-1 = 2abad8927bcd93cf771e43c5139290026084cabf (master 8dec759d6 + one source commit). Master side M = 8dec759d69ab53a0ca2d57 (the full sha from git rev-parse 8dec759d6). Everything runs from flyDiy/; results in ci/floatcg-race-1/.
- 1. On 2abad8927 (worktree A, not yet built): FLYDIY_JOIN_NOCACHE=1 node tools/_joinparity_check.js > jp_branch.log 2>&1. Check 7 is new.
- 2. CONTROL in a scratch copy of A only (a second worktree, never committed or pushed): in tools/_cage_energy.js replace the one text `balanceApply(r, balStale())` with `balanceApply(r, false)`, run the same command > jp_control.log 2>&1. Check 7 SLOW is expected to FAIL here; if it passes, say so plainly in the summary.
- 3. BUILT: in worktree A run node tools/build.js. DO NOT COMMIT OR PUSH THE BUILT FILES (rule 2; WORKER-3 refused the requested built commit and branch claude/floatcg-race-1-built). Write instead each built file's sha256 (index.html, dev.html, sw.js, version.json, tools/flight_core.js and any hashed file build.js wrote) into summary.txt. Push after steps 1-3 (logs + summary only).
- 4. PAGE CAPTURES on the built (uncommitted) A tree, three in a row: node tools/join_parity_page.js --only twinFloats --jobs 1 --out ci/floatcg-race-1/page_<n>.json (n = 1, 2, 3; write them under your results folder). Then the same three on master 8dec759d6, built in its own worktree (uncommitted): page_m<n>.json. In summary.txt a table: each capture's twinFloats spec.gear.floats x / y, with node's x 1.21968 / y -0.45508 (REDS's) beside them.
- 5. GATES: the node battery (node tools/run_gates.js --no-build --jobs=2 --verbose) on the built A tree and on the built master tree, one after the other. List every gate whose verdict differs, by name, with both GATE lines word for word.
-summary.txt: both SHAs, every check 7 line from jp_branch.log and jp_control.log word for word, the gate's last line from both logs, the step 4 table, the step 5 list, the sha256s, and the first line DONE floatcg-race-1 on the last push. Push the page_*.json and the jp_*.log files too.
+JOB planes-finkeel-m3 (from * Planes, its master side). Sha b9fafbf677f9fcfe2038fc0f3a1dc6038607798a. BUILD. Out: claude/ci-results-planes-finkeel-m3.
+  node flyDiy/tools/run_gates.js --jobs=2 --verbose --only=FIN,REALBAND,TAKEOFF,STOL,DESIGNCHECK,GEOPARITY,JOINPARITY,SPECFIX,TAILWHEEL,ARCHETYPES,GEN,JOIN
 
-JOB ws527-boat-1 (from * Planes · seaplanes, low priority). ref=claude/scratch-ws527 = f6ae0aa62ad31602f9f6a5c7843327f743840d06 (master + tools/_scratch_boat_run.js, never run before: if it throws, fix YOUR copy, rerun, keep the fix in the results and say what you changed). Node only, no build. From flyDiy/, each under `timeout 1800`, two at a time, output to ci/ws527-boat-1/<name>.log:
-  117:      node tools/_scratch_boat_run.js . builds/boatlab/be103.json
-  117nocap: node tools/_scratch_boat_run.js . builds/boatlab/be103.json --nocap
-  122:      node tools/_scratch_boat_run.js . builds/boatlab/pushAft.json
-  122nocap: node tools/_scratch_boat_run.js . builds/boatlab/pushAft.json --nocap
-  25:       node tools/_scratch_boat_run.js . builds/pa18_floats_2026-10-23.json
-  25nocap:  the same with --nocap
-  6:        node tools/_scratch_boat_run.js . builds/candidates/Twin_busher_floats_4b.json
-A run that ends by its own --wall (1500 s) or the timeout is a result: push its log as it is. summary.txt: the SHA, every HEAD, END and VERDICTS line word for word per run, and DONE ws527-boat-1 on the last push. Push after the four boatlab runs and at the end. Out: claude/ci-results-ws527-boat-1.
+JOB labend-5 (from * Garage · lab). Sha c2725ff60e94b2fd788f7475a0780983c770c794. NO build (as sent). Out: claude/ci-results-labend-5.
+  node --max-old-space-size=3500 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=TESTFIELD,LABEND,LINEUP,ONEWAYLAND,TAKEOFF,UNIFY,BUILT,COMMITHYGIENE
 
-JOB ws527-boat-2 (from * Planes · seaplanes, WS-527 follow-up to ws527-boat-1, low priority; LAST, after floatcg-race-1 and ws527-boat-1). Out: claude/ci-results-ws527-boat-2 (skip if it exists).
-Ref: claude/scratch-ws527-2 = 88127c6f8af3d806b2b5214b7e7965ed9d02fc3a (master 8dec759d6 + flyDiy/tools/_scratch_boat_run.js with --porp off|rate and a cap field). No build (master's flight_core is built). From flyDiy/, each run: timeout 1800 node tools/_scratch_boat_run.js . <build> <args> > ci/ws527-boat-2/<name>.log 2>&1; echo rc=$? >> that log. Two at a time is fine.
-  117off   builds/boatlab/be103.json --porp off
-  117rate  builds/boatlab/be103.json --porp rate
-  122off   builds/boatlab/pushAft.json --porp off
-  25rate   builds/pa18_floats_2026-10-23.json --porp rate
-  6rate    builds/candidates/Twin_busher_floats_4b.json --porp rate
-  6off     builds/candidates/Twin_busher_floats_4b.json --porp off
-summary.txt: each run's HEAD, END and VERDICTS lines word for word, then every AT line of 117off and 117rate, then DONE ws527-boat-2 as its first line on the last push. Push the six logs too.
+JOB pilotreds-2-master (from * Pilot · reds). Sha 28eb53644d1633992c9a4fd50a2f758dd4221a6e. BUILD. Out: claude/ci-results-pilotreds-2-master.
+  node flyDiy/tools/run_gates.js --only=LINEUP,ALTIPORT,TOUR,TAILWHEEL,MISSIONFEAS,DESTTO,PILOT,PILOTACT,RADIALDIV,UNIFY,FLIGHTQ,ROUTE,APSMOOTH,TOW,TAKEOFF,TAXICLEAR
