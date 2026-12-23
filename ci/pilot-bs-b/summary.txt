@@ -1,5 +1,49 @@
-pilot-bs-b (* Pilot, release red): WS109 on bs3 2a4718ef7 and bs4 3058eca60, each built locally (never pushed); node tools/run_gates.js --no-build --verbose --only=WS109. AMENDED by Pilot at ~15:2xZ (bs3/bs4 no longer needed; bsC and bsD instead): both had already finished, so their results are kept below.
+pilot-bs-b (* Pilot, release red): WS109 per ref, each built locally (never pushed); node tools/run_gates.js --no-build --verbose --only=WS109. bsC and bsD are Pilot's amendment. bs3 and bs4 had already finished when it came, so they are kept. RESULT: bsC (26ee03a39 + b180fa2d6 alone) FAIL, jodel:w4:student capsized; bsD (26ee03a39 + c0efb2e30 alone) PASS on all 4 shards.
 (shards are numbered 0-3 in run_gates' output; each shard's verdict is its own GATE line)
+
+== bsC: DONE pilot-bs-b-bsC on 2c44e1094: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: WS109
+  GATE lines:
+   shard 0: GATE WS109: PASS
+   shard 1: GATE WS109: FAIL (1)
+   shard 2: GATE WS109: PASS
+   shard 3: GATE WS109: PASS
+  '..' persona lines (all, word for word):
+  .. chinook:w2:expert:w2: completed, 0 GA (110 s)
+  .. chinook:w2:student:w2: rejected-takeoff, 0 GA (48 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (103 s)
+  .. c172:HOME:student: completed, 0 GA (148 s)
+  .. jodel:w4:expert: completed, 0 GA (273 s)
+  .. jodel:w4:student: capsized, 0 GA (297 s)
+  .. jodel:HOME:expert: completed, 0 GA (147 s)
+  .. jodel:tw_ski:expert: completed, 0 GA (188 s)
+  .. jodel:tw_ski:student: completed, 0 GA (206 s)
+  .. cub:HOME:expert: completed, 0 GA (80 s)
+  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (245 s)
+  ok/FAIL lines containing jodel:w4 (word for word):
+  FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
+
+== bsD: DONE pilot-bs-b-bsD on b3382416f: PASS 1 / FAIL 0 / NO VERDICT 0 of 1
+  GATE lines:
+  '..' persona lines (all, word for word):
+  .. chinook:w2:expert:w2: completed, 0 GA (139 s)
+  .. chinook:w2:student:w2: rejected-takeoff, 0 GA (50 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (149 s)
+  .. c172:HOME:student: completed, 0 GA (177 s)
+  .. jodel:w4:expert: completed, 0 GA (316 s)
+  .. jodel:w4:student: completed, 0 GA (326 s)
+  .. jodel:HOME:expert: completed, 0 GA (179 s)
+  .. jodel:tw_ski:expert: completed, 0 GA (229 s)
+  .. jodel:tw_ski:student: completed, 0 GA (229 s)
+  .. cub:HOME:expert: completed, 0 GA (91 s)
+  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (299 s)
+  ok/FAIL lines containing jodel:w4 (word for word):
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
 
 == bs3: DONE pilot-bs-b-bs3 on 2a4718ef7: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: WS109
   GATE lines:
