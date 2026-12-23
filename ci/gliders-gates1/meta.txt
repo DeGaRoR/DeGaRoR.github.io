@@ -1,14 +1,16 @@
 job: gliders-gates1
-ref: ca483cf1586503ff5484e40dbc5c8752da7cac2c
-HEAD check (git rev-parse HEAD in worktree /workspace/gg1): ca483cf1586503ff5484e40dbc5c8752da7cac2c
-UTC start: Wed Dec 23 21:08:29 UTC 2026
+ref: 300aaca1885dc7e4e3c342d0b4b81e3d2bf720af (replaced ca483cf15 at the owner's word, relayed by WORKER-5)
+HEAD check (git rev-parse HEAD in worktree /workspace/gg2): 300aaca1885dc7e4e3c342d0b4b81e3d2bf720af
+UTC start: Wed Dec 23 22:58:14 UTC 2026
 nproc: 4
-free -g:
+free -g (machine 15 GB total, no swap):
                total        used        free      shared  buff/cache   available
-Mem:              15           6           3           0           6           9
+Mem:              15           3           4           0           7          12
 Swap:              0           0           0
 node -v: v22.24.0
 commands:
-  git fetch origin ca483cf1586503ff5484e40dbc5c8752da7cac2c
-  git worktree add --detach /workspace/gg1 ca483cf1586503ff5484e40dbc5c8752da7cac2c
-  cd /workspace/gg1 && nohup bash -c 'node --max-old-space-size=4096 flyDiy/tools/run_gates.js --all --jobs=2; echo "run_gates exit $?"' > ../gliders-gates1_run.log 2>&1 &
+  git fetch origin 300aaca1885dc7e4e3c342d0b4b81e3d2bf720af
+  git worktree add --detach /workspace/gg2 300aaca1885dc7e4e3c342d0b4b81e3d2bf720af
+  cd /workspace/gg2 && nohup bash -c 'node --max-old-space-size=4096 flyDiy/tools/run_gates.js --all --jobs=2; echo "run_gates exit $?"' > ../gliders-gates1_run.log 2>&1 &
+
+earlier run: run on ca483cf15 stopped at Wed Dec 23 22:57:06 UTC 2026 at the owner's word (ref replaced by 300aaca18); not a result. Its partial log: stopped_ca483cf15_run.log (started Wed Dec 23 21:08:29 UTC 2026, 16/569 jobs done, no gate block printed; the kernel OOM-killed at least one child process during it).
