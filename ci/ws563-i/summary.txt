@@ -1,4 +1,4 @@
-RUNNING ws563-i: batch 3 of 4 since 2026-12-23T22:30:39Z
+RUNNING ws563-i: batch 4 of 4 since 2026-12-23T22:31:30Z
 G1 exit 0: cd flyDiy && node --max-old-space-size=4096 tools/_ws563_alone_probe.js --bisect a:stearman >> /workspace/worker6/ws563-i-files/bisect.txt; echo "--bisect a:stearman exit $?"
    --bisect a:stearman exit 0
 G2 exit 0: cd flyDiy && node --max-old-space-size=4096 tools/_ws563_alone_probe.js --bisect a:chinook >> /workspace/worker6/ws563-i-files/bisect.txt; echo "--bisect a:chinook exit $?"
@@ -7,4 +7,4 @@ G3 exit 0: cd flyDiy && node --max-old-space-size=4096 tools/_ws563_alone_probe.
    --bisect f:floats exit 0
 G4 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching  exit )
-files: ./ (9 files, from /workspace/worker6/ws563-i-files)
+files: ./ (10 files, from /workspace/worker6/ws563-i-files)
