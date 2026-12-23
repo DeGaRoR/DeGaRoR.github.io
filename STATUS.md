@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-23T02:55:04Z
+2026-12-23T02:57:27Z
 RUNNING: pl-tank-1 since 02:17Z (card eb978df39 then master: build + 11 gates)
 QUEUE PLACES: 1 pl-tank-3 (* Perf Lead, release; chained in pl-tank-1's slot; 211eaf5ad vs master, build + 9 commands + 14 gates) / 2 pl-rufus-1 (* Perf Lead, release; not yet received) / 3 cards-b3 (A0 Integration, yields to the release jobs; 35d7e4823, build + 30 DMG gates) / 4 (on helpers: Planes batch-2 on 25; skinshear, reds-jp7-metal-1, ninefl-5m on 23; certfix3, certattach, tailgust on 9; compk on 8; heatnet-5 on 19; heatnet-6 on 20; wxmenu-full-m1 on 28, waiting for a session slot)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -228,3 +228,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pl-edit-d0 run 2 WITHDRAWN by * Perf Lead (~02:50Z): 'The ref moved to WIP 13 (83517b678), and the DC-3 sweep is parked until workers free up. Thanks for the 33 rows of run 1: they found the two engine picks that WIP 13 fixes.' pl-edit-d0-r2.sh is now a no-op; release-seq2 goes tank-1 -> tank-3 -> rufus-1 (if sent) -> cards-b3
 - pl-tank-1 master side: KERNEL OOM KILL ~02:52Z (a 9 GB node again: GATE INSTANT at --jobs=2 beside INSTANTREL, as on the card) - INSTANT NO VERDICT on master's main run too; the labelled re-run alone covers both sides
 - reds-jp7-metal-1 DONE (helper 23; master 8dec759d6, no build; page exit 0; the fixture copy in ci/, tree restored): 'GATE JOINPARITY: 3 FAIL', gate.log ends 'exit 1'; rows: metal Cessna node = page (mass 1069.480/1069.586 kg, worst 1.46e-2, FIRST node 0 (S0BL).m 8.48475 vs 8.48724); twin floatplane node = page (474.593/474.525 kg, worst 5.24e-2, FIRST node 0 (S0BL).m); metal Cessna engine nodes at x -0.604 (the join's engines[0].x = -0.6035) -> claude/ci-results-reds-jp7-metal-1. Helper 23 reminded of ws553-a3 (missing from its queue)
+- the user allowed playwright.download.prss.microsoft.com and cdn.playwright.dev on the environment (~03:00Z, at WORKER-4's proposal) so Firefox can be installed; gsel-ff RUN 2 -> helper 23 on claude/garage-car-4's tip 10f9b7c41 (Garage fixed the script's aria-disabled click since ee0b6faaa), into ci/gsel-ff/r2/ on claude/ci-results-gsel-ff
