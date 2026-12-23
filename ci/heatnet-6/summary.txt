@@ -1,0 +1,4 @@
+RUNNING heatnet-6: 0 gates printed
+last progress: [run_gates] 9/508 jobs done · running ROUNDTRIP 832 s, FLIGHTSCRIPT 484 s
+
+GATE lines so far:
