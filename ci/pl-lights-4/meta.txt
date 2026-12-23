@@ -1,0 +1,5 @@
+ref 55b941c153a8104c298f472ed7ebcbfd2de4dc59 (built here with node tools/build.js, uncommitted; never committed or pushed)
+UTC start 2026-12-23T11:07:44Z end 2026-12-23T11:36:11Z
+nproc 4, node v22.24.0
+commands (from flyDiy/):
+  node tools/build.js (11:07Z); first try with the job's full list exited 2 (run.try1.log); then node --max-old-space-size=4096 tools/run_gates.js --no-build --only=LIGHT,GFX,ROUNDTRIP,SHADOWSKY,UISMOKE,UISMOKE-PHONE,COMMITHYGIENE --jobs=2 --verbose

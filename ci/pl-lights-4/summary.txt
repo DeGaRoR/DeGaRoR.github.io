@@ -1,0 +1,20 @@
+DONE pl-lights-4: TOTALS: 6 PASS, 1 FAIL, 3 NO VERDICT, 0 SKIPPED (of 10)
+The first try (run.try1.log) exited 2: 'run_gates: unknown gate id(s) in --only: LIGHTKEY, LIGHTONE'. Those gates do not exist on this base (new on the branch), so they are ABSENT here (shown as NO VERDICT below), and the job ran again with the other 7. PROGRAMS SKIPPED-BROWSER. vs pl-lights-3 (branch 9548e5ae2): ROUNDTRIP is red on both; the branch's 3 rows are all among the base's 5, so the branch adds no ROUNDTRIP row. The other 6 gates PASS on both. LIGHTONE's 1 row can't be compared (no such gate on the base).
+LIGHTKEY NO VERDICT (no section in the log: not run or cut)
+LIGHTONE NO VERDICT (no section in the log: not run or cut)
+PROGRAMS NO VERDICT (no section in the log: not run or cut)
+LIGHT PASS
+GFX PASS
+ROUNDTRIP FAIL | first failing line: FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL rows (5), word for word:
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+SHADOWSKY PASS
+UISMOKE PASS
+UISMOKE-PHONE PASS
+COMMITHYGIENE PASS
+
+TOTALS: 6 PASS, 1 FAIL, 3 NO VERDICT, 0 SKIPPED (of 10)
