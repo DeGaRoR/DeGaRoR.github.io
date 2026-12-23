@@ -1,4 +1,4 @@
-COUNTS 149 PASS / 20 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 273 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 153 PASS / 20 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 269 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -442,10 +442,14 @@ COVER            line29  PASS
     GATE COVER: PASS
 COVERGROW        line29  PASS
     GATE COVERGROW: PASS
-COVERBLOCKS      line29  PENDING (line running)
-WORLDRAIL        line29  PENDING (line running)
-TREEPACKJS       line29  PENDING (line running)
-GRASSSIDES       line29  PENDING (line running)
+COVERBLOCKS      line29  PASS
+    GATE COVERBLOCKS: PASS
+WORLDRAIL        line29  PASS
+    GATE WORLDRAIL: PASS
+TREEPACKJS       line29  PASS
+    GATE TREEPACKJS: PASS
+GRASSSIDES       line29  PASS
+    GATE GRASSSIDES: PASS
 GREENGRASS       line30  PENDING
 LAWN             line30  PENDING
 FRAMECOST        line30  PENDING
