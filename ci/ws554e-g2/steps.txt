@@ -1,3 +1,5 @@
 build ws 7578d383cc31d6bf46588c5da882e9559e907cdb 2026-12-23T14:46:01Z
 ### br_a_INSTANT tree ws 7578d383cc31d6bf46588c5da882e9559e907cdb start 2026-12-23T14:46:05Z loadavg 0.36 0.32 0.14 free 15G :: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT
 ### br_a_INSTANT end 2026-12-23T15:10:28Z exit 1
+### br_b_INSTANTREL tree ws 7578d383cc31d6bf46588c5da882e9559e907cdb start 2026-12-23T15:10:31Z loadavg 1.39 1.56 1.39 free 15G :: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANTREL
+### br_b_INSTANTREL end 2026-12-23T15:40:31Z exit 1
