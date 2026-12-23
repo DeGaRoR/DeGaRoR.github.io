@@ -30,3 +30,4 @@ L19: 2026-12-23T19:39:38Z -> 2026-12-23T19:47:12Z exit 0: node tools/run_gates_l
 L20: NOT RUN - whole line skipped: NOCONES (SKIPPED-BROWSER): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOCONES
 L21: NOT RUN - whole line skipped: DMGCERTCOST (SKIPPED-BROWSER): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCERTCOST
 L22: 2026-12-23T19:47:24Z -> 2026-12-23T20:04:54Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+L23: 2026-12-23T20:04:58Z -> 2026-12-23T20:29:07Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
