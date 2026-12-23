@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-23T16:34:37Z (UTC)
+- state: ALIVE, idle
+- updated: 2026-12-23T17:11:23Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: a0-reds3-2 (A0 Assist, LANDING) HERE - card ea6330c02 lines, then master 153f9bd52 for its reds; helpers: heatnet-10 on 7f, heatnet-h1f-1 on 7c
-- last progress: 16:34Z a0-reds3-2: 5/5 lines; 16/17 jobs done · running ALTIPORT/2 562 s [ALL LINES RUN] · master: MASTER TOUR start 2026-12-23T15:59:36Z  · m2: MASTER PILOTMATRIX,MISSIONFEAS,TOW star
+- running job: none here; helpers: heatnet-10 on WORKER-7f (line 51), heatnet-h1f-1 on WORKER-7c
+- last progress: 17:11Z a0-reds3-2 DONE (no NEW row vs master 153f9bd52); planes-ws551-g4 DONE (7b)
 - queue: planes-foldup-a1 + m1 (* Planes; a1 = claude/planes-foldup-1 15ed4f2a2, m1 = master 30bc6dbc9; ROUNDTRIP,FRAMECOST,DMGUPLOAD,COMMITHYGIENE --jobs=1 each side; one out claude/ci-results-planes-foldup-a1) - WAITING: claude/planes-foldup-1 / 15ed4f2a2 not on origin (last checked 14:13Z)
 planes-ws561-2 (* Planes, scratch probe: 5 points 74c3a1fa3~1, 74c3a1fa3, 628b13aad, 048b94e8e, a813c6357; probe from 8bcb9150c; out claude/ci-results-planes-ws561-2) - WAITING: the probe source claude/scratch-ws561 / 8bcb9150c is not on origin (last checked 14:13Z); points resolved: 74c3a1fa3~1 = 01236b0a3
 
@@ -15,7 +15,6 @@ planes-ws561-2 (* Planes, scratch probe: 5 points 74c3a1fa3~1, 74c3a1fa3, 628b13
 - NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
 - heatnet-10 (* Engines · heat, claude/engines-heat-wip b14221be0, build, full core battery in lines, line 1 STOL,HEATNET,COOL,JOIN,BENCH,AUDIO; reds on master 30bc6dbc9): STARTED ~07:5xZ on WORKER-7f (sent 06:29Z); out claude/ci-results-heatnet-10
 - heatnet-h1f-1 (* Engines · heat -> WORKER-7c directly, claude/engines-heat-h1f-wip 397e84bb5, full node battery + master reds): STARTED on WORKER-7c (GO 13:18Z) (browser/timing withheld); out claude/ci-results-heatnet-h1f-1
-- a0-reds3-2 (A0 Assist -> 7c, routed HERE, LANDING, card ea6330c02 vs master 153f9bd52): HERE since 14:17Z; out claude/ci-results-a0-reds3-2
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
@@ -71,6 +70,8 @@ planes-ws561-2 (* Planes, scratch probe: 5 points 74c3a1fa3~1, 74c3a1fa3, 628b13
 - pilot-ls4home (* Pilot; first ref 5caedefad NOT RUN: no glider_probe.js; re-sent 1878a8c73, HERE 13:45Z-13:46Z): DONE rc 0; HOME accepted; LS4 CRASHED on the winch climb at 17.5 s, 205 m (gear member 472 broke, tension), no FLARE/STOPPED; whole per-second trace given (--dt=1 run beside the as-written 5 s one); out claude/ci-results-pilot-ls4home
 - pilot-rv-a (* Pilot, release red; HERE 13:57Z-14:07Z): DONE WS109 shard 1/4 FAIL (1) on rv1/rv2/rv3 alike: jodel:w4:student capsized on all three (expert completes) - no single removed commit fixes it; out claude/ci-results-pilot-rv-a
 - pilot-bs-a (* Pilot, release red, WS109 prefix bisect; WORKER-7b, done 15:54Z): DONE - student Jodel capsizes on w4 at bs1 88cb560c7 and bsB 5acdf3ade, not at bs0 26ee03a39 and bsA 8ac273385; bs2 stopped at Pilot's word; out claude/ci-results-pilot-bs-a
+- a0-reds3-2 (A0 Assist -> 7c, routed HERE, LANDING, card ea6330c02 vs master 153f9bd52; 14:17Z-17:11Z): DONE 1 PASS (WS109) / 11 FAIL / 0 NV; every card red row on master too, NO NEW row; master +5 rows (TOUR 3, ALTIPORT 2); out claude/ci-results-a0-reds3-2
+- planes-ws551-g4 + m4 (* Planes, g4 b7660c1a8 / m4 aaeee8296; WORKER-7b, done 17:00Z): DONE 7/7 PASS both sides; fiche selftest g4 62 of 62 caught vs m4 59 of 59 (+3 = the 3 MENU: breaks); out claude/ci-results-planes-ws551-g4
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
