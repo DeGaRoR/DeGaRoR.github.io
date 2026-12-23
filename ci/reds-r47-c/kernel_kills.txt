@@ -1,3 +1,7 @@
 Kernel OOM kills on WORKER-4 during reds-r47-c's --jobs=2 run (from dmesg, word for word; boot-relative seconds; the run started 09:03Z, uptime base: 2026-12-23 02:12:26 local clock):
 [25222.053686] Memory cgroup out of memory: Killed process 19476 (node) total-vm:72766580kB, anon-rss:8133896kB, file-rss:36272kB, shmem-rss:0kB, UID:0 pgtables:60704kB oom_score_adj:0
 At the kill (~09:13Z) run_gates showed: 'running INSTANT 601 s, ROUNDTRIP 601 s'; after it: _instant_check.js 7.1 GB RSS, a new _roundtrip_check.js --child (6144 MB heap). The killed node (8.1 GB anon RSS) was a child of one of those two.
+
+A SECOND kill, added at the job's end (13:40Z; dmesg, word for word): the INSTANT node itself (pid 19462 was _instant_check.js, 7.1 GB at 09:13Z), which is why INSTANT has '(exit code null)' and no GATE line in gates.log:
+[25516.261839] Memory cgroup out of memory: Killed process 19462 (node) total-vm:114518944kB, anon-rss:8765416kB, file-rss:33812kB, shmem-rss:0kB, UID:0 pgtables:68552kB oom_score_adj:0
+No other kill during this job. The gates that FAIL in the --jobs=2 run show no killed child in their sections (searched for 'exit code null', 'Target crashed', 'Page crashed', 'threw': only INSTANT's 'exit code null' and 'ok ... no script ... threw' rows of FRAMECOST/ROUNDTRIP).
