@@ -1,0 +1,13 @@
+HEADCHECK git rev-parse HEAD = 67fe8ed0e7c83a4e11971dbd751275fa557bfe37 = the job's ref 67fe8ed0e7c83a4e11971dbd751275fa557bfe37
+MASTERFETCH origin/master = 099066c8f57582858efb8130f9151e255a528e32 (2026-12-23T17:01:34Z)
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5233.5 KB), index.html (21279.2 KB), dev.html (153.2 KB), career_core.65dfde37.js (686.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 4752426adb28 (496 named inputs), 2319 ms
+=== build exit=0
+=== CMD 2026-12-23T17:01:37Z: W=$PWD; O=$W/ci/pilot-taxiturn-1; mkdir -p $O; C='node --max-old-space-size=3500 tools/_p_taxiturn.js cub,carbon,c172,jodel flat,ana'; echo "LINE 01/2 start $(date -u +%T), from flyDiy/ (built above): $C"; st=$(date +%s); (cd flyDiy && bash -c "$C") > $O/L01_taxiturn.log 2>&1; e=$?; echo "LINE 01 exit $e, $(( $(date +%s) - st )) s | $(wc -l < $O/L01_taxiturn.log) lines"; exit $e
+LINE 01/2 start 17:01:37, from flyDiy/ (built above): node --max-old-space-size=3500 tools/_p_taxiturn.js cub,carbon,c172,jodel flat,ana
+LINE 01 exit 0, 106 s | 8 lines
+=== CMD exit=0 2026-12-23T17:03:23Z
+=== CMD 2026-12-23T17:03:23Z: W=$PWD; O=$W/ci/pilot-taxiturn-1; C='node --max-old-space-size=3500 tools/_p_taxiturn.js cub flat trace'; echo "LINE 02/2 start $(date -u +%T), from flyDiy/: $C"; st=$(date +%s); (cd flyDiy && bash -c "$C") > $O/L02_taxiturn_trace.log 2>&1; e=$?; echo "LINE 02 exit $e, $(( $(date +%s) - st )) s | $(wc -l < $O/L02_taxiturn_trace.log) lines"; exit $e
+LINE 02/2 start 17:03:23, from flyDiy/: node --max-old-space-size=3500 tools/_p_taxiturn.js cub flat trace
+LINE 02 exit 0, 4 s | 165 lines
+=== CMD exit=0 2026-12-23T17:03:27Z

@@ -1,0 +1,11 @@
+job pilot-taxiturn-1
+ref 67fe8ed0e7c83a4e11971dbd751275fa557bfe37 -> 67fe8ed0e7c83a4e11971dbd751275fa557bfe37
+start 2026-12-23T17:01:34Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pilot-taxiturn-1
+cmd:
+W=$PWD; O=$W/ci/pilot-taxiturn-1; mkdir -p $O; C='node --max-old-space-size=3500 tools/_p_taxiturn.js cub,carbon,c172,jodel flat,ana'; echo "LINE 01/2 start $(date -u +%T), from flyDiy/ (built above): $C"; st=$(date +%s); (cd flyDiy && bash -c "$C") > $O/L01_taxiturn.log 2>&1; e=$?; echo "LINE 01 exit $e, $(( $(date +%s) - st )) s | $(wc -l < $O/L01_taxiturn.log) lines"; exit $e
+W=$PWD; O=$W/ci/pilot-taxiturn-1; C='node --max-old-space-size=3500 tools/_p_taxiturn.js cub flat trace'; echo "LINE 02/2 start $(date -u +%T), from flyDiy/: $C"; st=$(date +%s); (cd flyDiy && bash -c "$C") > $O/L02_taxiturn_trace.log 2>&1; e=$?; echo "LINE 02 exit $e, $(( $(date +%s) - st )) s | $(wc -l < $O/L02_taxiturn_trace.log) lines"; exit $e
+HEADCHECK git rev-parse HEAD = 67fe8ed0e7c83a4e11971dbd751275fa557bfe37 = the job's ref 67fe8ed0e7c83a4e11971dbd751275fa557bfe37
+end 2026-12-23T17:03:27Z
