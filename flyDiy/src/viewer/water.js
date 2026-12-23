@@ -1271,7 +1271,8 @@ const WATER = (() => {
     // aeroplane, which moves with the eye, stays exact; 0 = what stands still stays exact; ?mirfollow=k). A jump, a turn past the guard band or a new plane
     // captures at once. A split capture under way (MIRROR PARTS: parked or slow, one part a frame) WAITS on the frames between: Perf Lead's timing, 23 Dec,
     // found N = 2 / 3 never engaged parked on the water (the parts ran first, a part every frame). everyKept: the frames that showed the last one
-    everyN: 1, everyC: 0, everyK: 1, everyKept: 0,
+    // N = 3 BY DEFAULT (the USER, 23 Dec, after the look page: "N1 and N3 are looking best, N2 feels most jittery. Let's try N3 in game"); ?mirrorevery=1 = before
+    everyN: 3, everyC: 0, everyK: 1, everyKept: 0,
     cull: true, matOnce: true, perLake: true, smallPx: 1.5, thinR: 0.5, culled: [0, 0, 0, 0], cullMs: 0,
     overBox: false,   // (MIR-OVER: true = anywhere in a lake's bounding box counts as over the water, as before 16 Dec; ?mirover=0, or live for a paired window)
     starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
