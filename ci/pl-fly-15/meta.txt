@@ -1,0 +1,11 @@
+origin/master 30bc6dbc9 (fetched at job start)
+job: pl-fly-15
+ref: 24b81cef37ee7a7c9fc090ea19e173def4bb8536
+sha: 24b81cef37ee7a7c9fc090ea19e173def4bb8536
+start: 2026-12-23T10:59:49Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/plfly15.sh
+out: claude/ci-results-pl-fly-15 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
