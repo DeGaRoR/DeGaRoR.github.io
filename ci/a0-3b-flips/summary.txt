@@ -85,3 +85,15 @@ counts: PASS 2 / FAIL 5 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this w
     FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
     FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
     FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+
+== SUPPLEMENT by WORKER-6 (read from the logs by hand):
+--- FREIGHT: branch FAIL (2 of 2570) | base PASS. Its two FAIL rows are printed as "- ..." lines, which the row parser above does not read ("branch rows 0" above is wrong). Word for word (L04.log):
+    - c172stol: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)
+    - c172f: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)
+  Both are NOT on the base (base FREIGHT PASS).
+--- _mist_default_check.js (the direct check, no GATE line): NO VERDICT (THROW) on BOTH sides, with the same AssertionError at _mist_default_check.js:5: assert(load({gfx:{preset}}).C). "mist exit 1" on ours (L07.log) and "base mist exit 1" on the base (L08.log, git checkout -f 8dec759d6 in the job's own worktree, as the list says).
+--- NOT RUN (node-only worker): GARAGETAPS (SKIPPED-BROWSER), BENCHTIME and ACCEPT (SKIPPED-TIMING): reasons in meta.txt.
+--- So, on 5a71de4a3 against the base 8dec759d6:
+    - NEW reds: POD (2 rows), BENCH (1), FREIGHT (2), all PASS on the base;
+    - WORSE: WINGFLEX (3 rows against the base's 1: skymaster WORSE than the baseline, pushPull NEW);
+    - TREECRASH: red on both, its 3 rows with other numbers.
