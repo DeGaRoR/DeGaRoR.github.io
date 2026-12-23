@@ -327,6 +327,17 @@
     "dc3r typ.sm 13.5933 -> 12.3029",
     "dc3r mtow.cgMAC 58.8867 -> 60.1865"
    ]
+  },
+  {
+   "date": "2026-12-23",
+   "reason": "CABIN-1 on brutus-1 (claude/planes-cabin-1-3): the DC-3's MTOW static margin re-taken with its other W&B figures (it was missing from planes-cabin-r3's --only list); the drawn cabin flown",
+   "core": "4b34c3499dfc9112",
+   "moved": [
+    "dc3r"
+   ],
+   "figures": [
+    "dc3r mtow.sm 7.39453 -> 6.25998"
+   ]
   }
  ],
  "planes": {
@@ -855,8 +866,8 @@
   "dc3r": {
    "stamp": {
     "file": "builds/candidates/dc3_2026-10.json",
-    "blob": "9cf5c507127a468222cfabb43c5371f632de13b7",
-    "core": "0db1318ab11277d6"
+    "blob": "14fa34d9f02beef45548aca6e10bceb9f9a7d9c8",
+    "core": "4b34c3499dfc9112"
    },
    "facts": {
     "empty": 7889.45,
@@ -906,7 +917,7 @@
      "LD": 14.6824,
      "TOgrass": 345,
      "cgMAC": 60.1865,
-     "sm": 7.39453
+     "sm": 6.25998
     }
    }
   },
