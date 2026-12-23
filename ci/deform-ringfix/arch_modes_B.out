@@ -1,0 +1,101 @@
+ARCHAEOPTERYX (builds/archaeopteryx_2026-11-10.json, LB.gameSpec -> genMigrateSpec -> buildGen) nodes 137 beams 713 clusters 2 mass 166.14 kg, substeps 200 (substepsTrue undefined)
+  member 535: 93(HTL) - 26(S6TL) cls tail seam fitting k 1.8e+5 N/m L 1.273 m tens false
+  member 536: 93(HTL) - 24(S6BL) cls tail seam fitting k 1.8e+5 N/m L 1.305 m tens false
+  member 581: 94(HTR) - 27(S6TR) cls tail seam fitting k 1.8e+5 N/m L 1.273 m tens false
+  member 582: 94(HTR) - 25(S6BR) cls tail seam fitting k 1.8e+5 N/m L 1.305 m tens false
+FREE body: N 411 dof, cluster lin blocks 2, lambda_max 1.140e+8, modes under tol (1e-9 lambda_max) 6 (6 rigid expected)
+centreline: mirror axis z, 137 of 137 nodes have a mirror partner (within 2 mm)
+
+ELASTIC MODE 1  2.71 Hz (lambda 290.1)  ANTI about the centreline (residual of the other parity 4.992e-6)
+  strain-energy share: tail 1.0 %, wing 2.9 %, fus 76.0 %, other 20.0 % (of which clusters 18.0 %; by cls: fus 76.0, wing 2.9, cabane 1.1, tail 1.0, wire 0.0, gear 1.0)
+  members 535/536/581/582 strain share: 535 0.23 %, 536 0.21 %, 581 0.23 %, 582 0.21 %; axial extension (per unit modal amplitude) 535 0.0019, 536 -0.0018, 581 -0.0019, 582 0.0018; 536 vs 582: OPPOSITE sign (antisymmetric), ratio 582/536 -1.001
+  nodes that move most: 126 VF 1.00; 128 VX 0.99; 129 VX 0.99; 127 VR 0.99; 113 FIN 0.99; 122 VF 0.68; 124 VX 0.67; 125 VX 0.67
+
+ELASTIC MODE 2  2.76 Hz (lambda 300.9)  ANTI about the centreline (residual of the other parity 7.358e-7)
+  strain-energy share: tail 4.0 %, wing 0.5 %, fus 31.7 %, other 63.9 % (of which clusters 63.0 %; by cls: fus 31.7, wing 0.5, cabane 0.5, tail 4.0, wire 0.1, gear 0.3)
+  members 535/536/581/582 strain share: 535 0.88 %, 536 0.88 %, 581 0.88 %, 582 0.88 %; axial extension (per unit modal amplitude) 535 -0.0038, 536 0.0038, 581 0.0038, 582 -0.0038; 536 vs 582: OPPOSITE sign (antisymmetric), ratio 582/536 -1.000
+  nodes that move most: 129 VX 1.00; 128 VX 1.00; 113 FIN 1.00; 127 VR 1.00; 126 VF 1.00; 97 HF 0.69; 106 HF 0.69; 93 HTL 0.69
+
+ELASTIC MODE 3  3.22 Hz (lambda 409.1)  SYM about the centreline (residual of the other parity 1.957e-6)
+  strain-energy share: tail 0.0 %, wing 91.3 %, fus 6.1 %, other 2.6 % (of which clusters 2.2 %; by cls: fus 6.1, wing 91.3, cabane 0.4, tail 0.0, wire 0.0, gear 0.0)
+  members 535/536/581/582 strain share: 535 0.01 %, 536 0.01 %, 581 0.01 %, 582 0.01 %; axial extension (per unit modal amplitude) 535 -4.0605e-4, 536 4.0170e-4, 581 -4.0725e-4, 582 4.0339e-4; 536 vs 582: SAME sign (symmetric), ratio 582/536 1.004
+  nodes that move most: 59 WR 1.00; 39 WR 1.00; 69 WB 1.00; 49 WB 1.00; 133 SK 0.99; 134 SK 0.99; 55 WF 0.98; 68 WB 0.98
+
+ELASTIC MODE 4  5.16 Hz (lambda 1049.1)  ANTI about the centreline (residual of the other parity 7.522e-5)
+  strain-energy share: tail 0.7 %, wing 47.0 %, fus 45.5 %, other 6.9 % (of which clusters 1.6 %; by cls: fus 45.5, wing 47.0, cabane 5.1, tail 0.7, wire 0.0, gear 0.2)
+  members 535/536/581/582 strain share: 535 0.03 %, 536 0.04 %, 581 0.03 %, 582 0.04 %; axial extension (per unit modal amplitude) 535 -0.0014, 536 0.0015, 581 0.0013, 582 -0.0015; 536 vs 582: OPPOSITE sign (antisymmetric), ratio 582/536 -0.977
+  nodes that move most: 49 WB 1.00; 69 WB 1.00; 39 WR 1.00; 59 WR 0.99; 134 SK 0.96; 133 SK 0.95; 48 WB 0.93; 68 WB 0.93
+
+ELASTIC MODE 5  5.61 Hz (lambda 1242.1)  ANTI about the centreline (residual of the other parity 3.032e-4)
+  strain-energy share: tail 1.5 %, wing 8.8 %, fus 50.6 %, other 39.2 % (of which clusters 0.8 %; by cls: fus 50.6, wing 8.8, cabane 38.0, tail 1.5, wire 0.0, gear 0.4)
+  members 535/536/581/582 strain share: 535 0.03 %, 536 0.04 %, 581 0.04 %, 582 0.05 %; axial extension (per unit modal amplitude) 535 0.0015, 536 -0.0017, 581 -0.0016, 582 0.0019; 536 vs 582: OPPOSITE sign (antisymmetric), ratio 582/536 -1.070
+  nodes that move most: 91 ENGR 1.00; 90 ENGL 0.99; 92 CGE 0.38; 106 HF 0.28; 112 HB 0.28; 97 HF 0.28; 103 HB 0.27; 109 HR 0.27
+
+ELASTIC MODE 6  6.05 Hz (lambda 1444.5)  SYM about the centreline (residual of the other parity 6.486e-5)
+  strain-energy share: tail 3.0 %, wing 0.2 %, fus 92.6 %, other 4.2 % (of which clusters 2.3 %; by cls: fus 92.6, wing 0.2, cabane 0.2, tail 3.0, wire 1.4, gear 0.4)
+  members 535/536/581/582 strain share: 535 0.41 %, 536 0.48 %, 581 0.40 %, 582 0.47 %; axial extension (per unit modal amplitude) 535 -0.0057, 536 0.0062, 581 -0.0057, 582 0.0062; 536 vs 582: SAME sign (symmetric), ratio 582/536 0.993
+  nodes that move most: 100 HR 1.00; 109 HR 0.99; 97 HF 0.97; 103 HB 0.97; 93 HTL 0.97; 106 HF 0.97; 112 HB 0.97; 94 HTR 0.96
+
+ELASTIC MODE 7  6.94 Hz (lambda 1902.6)  ANTI about the centreline (residual of the other parity 1.611e-7)
+  strain-energy share: tail 27.7 %, wing 0.2 %, fus 7.7 %, other 64.4 % (of which clusters 49.3 %; by cls: fus 7.7, wing 0.2, cabane 0.1, tail 27.7, wire 14.6, gear 0.3)
+  members 535/536/581/582 strain share: 535 1.47 %, 536 1.39 %, 581 1.47 %, 582 1.40 %; axial extension (per unit modal amplitude) 535 -0.0125, 536 0.0121, 581 0.0125, 582 -0.0121; 536 vs 582: OPPOSITE sign (antisymmetric), ratio 582/536 -1.000
+  nodes that move most: 113 FIN 1.00; 127 VR 1.00; 129 VX 0.99; 128 VX 0.99; 126 VF 0.98; 109 HR 0.94; 100 HR 0.94; 106 HF 0.91
+
+ELASTIC MODE 8  7.17 Hz (lambda 2027.7)  ANTI about the centreline (residual of the other parity 2.502e-5)
+  strain-energy share: tail 2.5 %, wing 10.4 %, fus 22.9 %, other 64.2 % (of which clusters 2.6 %; by cls: fus 22.9, wing 10.4, cabane 3.9, tail 2.5, wire 0.8, gear 56.9)
+  members 535/536/581/582 strain share: 535 0.16 %, 536 0.19 %, 581 0.16 %, 582 0.19 %; axial extension (per unit modal amplitude) 535 0.0043, 536 -0.0046, 581 -0.0043, 582 0.0046; 536 vs 582: OPPOSITE sign (antisymmetric), ratio 582/536 -0.993
+  nodes that move most: 130 AXLEC 1.00; 97 HF 0.20; 106 HF 0.20; 103 HB 0.19; 112 HB 0.19; 100 HR 0.18; 109 HR 0.18; 96 HF 0.16
+
+ELASTIC MODE 9  7.27 Hz (lambda 2088.6)  ANTI about the centreline (residual of the other parity 4.015e-6)
+  strain-energy share: tail 58.3 %, wing 5.9 %, fus 17.7 %, other 18.1 % (of which clusters 12.5 %; by cls: fus 17.7, wing 5.9, cabane 0.2, tail 58.3, wire 3.1, gear 2.4)
+  members 535/536/581/582 strain share: 535 0.78 %, 536 1.07 %, 581 0.79 %, 582 1.08 %; axial extension (per unit modal amplitude) 535 0.0095, 536 -0.0112, 581 -0.0096, 582 0.0112; 536 vs 582: OPPOSITE sign (antisymmetric), ratio 582/536 -1.002
+  nodes that move most: 106 HF 1.00; 97 HF 1.00; 112 HB 0.96; 103 HB 0.96; 105 HF 0.95; 96 HF 0.95; 111 HB 0.93; 102 HB 0.93
+
+ELASTIC MODE 10  7.56 Hz (lambda 2258.6)  ANTI about the centreline (residual of the other parity 1.519e-4)
+  strain-energy share: tail 0.1 %, wing 21.7 %, fus 39.3 %, other 38.9 % (of which clusters 0.7 %; by cls: fus 39.3, wing 21.7, cabane 4.9, tail 0.1, wire 0.1, gear 33.3)
+  members 535/536/581/582 strain share: 535 0.02 %, 536 0.01 %, 581 0.02 %, 582 0.01 %; axial extension (per unit modal amplitude) 535 -0.0014, 536 0.0014, 581 0.0014, 582 -0.0013; 536 vs 582: OPPOSITE sign (antisymmetric), ratio 582/536 -0.977
+  nodes that move most: 130 AXLEC 1.00; 59 WR 0.27; 69 WB 0.27; 39 WR 0.27; 49 WB 0.27; 53 WF 0.24; 3 S0TR 0.24; 64 WB 0.24
+
+ELASTIC MODE 11  8.73 Hz (lambda 3008.8)  SYM about the centreline (residual of the other parity 1.645e-4)
+  strain-energy share: tail 8.2 %, wing 5.9 %, fus 74.2 %, other 11.7 % (of which clusters 7.0 %; by cls: fus 74.2, wing 5.9, cabane 0.2, tail 8.2, wire 3.6, gear 0.9)
+  members 535/536/581/582 strain share: 535 0.92 %, 536 1.46 %, 581 0.94 %, 582 1.49 %; axial extension (per unit modal amplitude) 535 -0.0124, 536 0.0156, 581 -0.0125, 582 0.0158; 536 vs 582: SAME sign (symmetric), ratio 582/536 1.008
+  nodes that move most: 106 HF 1.00; 97 HF 0.99; 94 HTR 0.86; 112 HB 0.86; 93 HTL 0.85; 103 HB 0.85; 109 HR 0.79; 100 HR 0.78
+
+ELASTIC MODE 12  9.87 Hz (lambda 3844.5)  ANTI about the centreline (residual of the other parity 0.543)
+  strain-energy share: tail 4.0 %, wing 1.9 %, fus 88.3 %, other 5.8 % (of which clusters 1.2 %; by cls: fus 88.3, wing 1.9, cabane 1.1, tail 4.0, wire 1.5, gear 2.0)
+  members 535/536/581/582 strain share: 535 0.62 %, 536 0.64 %, 581 0.24 %, 582 0.36 %; axial extension (per unit modal amplitude) 535 0.0115, 536 -0.0117, 581 0.0072, 582 -0.0087; 536 vs 582: SAME sign (symmetric), ratio 582/536 0.746
+  nodes that move most: 2 S0TL 1.00; 3 S0TR 1.00; 97 HF 0.89; 93 HTL 0.70; 103 HB 0.68; 96 HF 0.58; 106 HF 0.56; 0 S0BL 0.56
+
+ELASTIC MODE 13  9.96 Hz (lambda 3914.0)  SYM about the centreline (residual of the other parity 0.621)
+  strain-energy share: tail 5.5 %, wing 1.8 %, fus 86.6 %, other 6.2 % (of which clusters 1.7 %; by cls: fus 86.6, wing 1.8, cabane 1.0, tail 5.5, wire 2.4, gear 1.0)
+  members 535/536/581/582 strain share: 535 0.54 %, 536 0.72 %, 581 0.89 %, 582 0.97 %; axial extension (per unit modal amplitude) 535 0.0109, 536 -0.0125, 581 0.0139, 582 -0.0145; 536 vs 582: SAME sign (symmetric), ratio 582/536 1.163
+  nodes that move most: 106 HF 1.00; 2 S0TL 0.79; 3 S0TR 0.79; 94 HTR 0.78; 97 HF 0.77; 112 HB 0.77; 103 HB 0.67; 93 HTL 0.66
+
+ELASTIC MODE 14  10.73 Hz (lambda 4545.0)  ANTI about the centreline (residual of the other parity 1.645e-4)
+  strain-energy share: tail 0.1 %, wing 0.1 %, fus 61.1 %, other 38.8 % (of which clusters 0.1 %; by cls: fus 61.1, wing 0.1, cabane 0.3, tail 0.1, wire 0.0, gear 38.5)
+  members 535/536/581/582 strain share: 535 6.89e-4 %, 536 1.12e-4 %, 581 0.00 %, 582 3.67e-4 %; axial extension (per unit modal amplitude) 535 4.1696e-4, 536 -1.6829e-4, 581 -5.4855e-4, 582 3.0453e-4; 536 vs 582: OPPOSITE sign (antisymmetric), ratio 582/536 -1.809
+  nodes that move most: 135 VSNL 1.00; 136 VSNR 1.00; 0 S0BL 0.97; 1 S0BR 0.96; 2 S0TL 0.74; 3 S0TR 0.74; 86 KEELL 0.59; 87 KEELR 0.59
+
+ELASTIC MODE 15  11.24 Hz (lambda 4986.1)  SYM about the centreline (residual of the other parity 1.396e-4)
+  strain-energy share: tail 31.4 %, wing 33.3 %, fus 24.6 %, other 10.7 % (of which clusters 4.0 %; by cls: fus 24.6, wing 33.3, cabane 0.2, tail 31.4, wire 4.5, gear 2.1)
+  members 535/536/581/582 strain share: 535 1.12 %, 536 1.77 %, 581 1.12 %, 582 1.76 %; axial extension (per unit modal amplitude) 535 0.0176, 536 -0.0221, 581 0.0176, 582 -0.0221; 536 vs 582: SAME sign (symmetric), ratio 582/536 0.999
+  nodes that move most: 106 HF 1.00; 97 HF 0.98; 105 HF 0.56; 96 HF 0.55; 112 HB 0.44; 103 HB 0.43; 69 WB 0.39; 49 WB 0.39
+
+TABLE  mode | Hz | sym | tail% wing% fus% other% | 535% 536% 581% 582% | 536/582
+  1 | 2.71 | ANTI | 1.0 2.9 76.0 20.0 | 0.23 0.21 0.23 0.21 | OPPOSITE
+  2 | 2.76 | ANTI | 4.0 0.5 31.7 63.9 | 0.88 0.88 0.88 0.88 | OPPOSITE
+  3 | 3.22 | SYM | 0.0 91.3 6.1 2.6 | 0.01 0.01 0.01 0.01 | same
+  4 | 5.16 | ANTI | 0.7 47.0 45.5 6.9 | 0.03 0.04 0.03 0.04 | OPPOSITE
+  5 | 5.61 | ANTI | 1.5 8.8 50.6 39.2 | 0.03 0.04 0.04 0.05 | OPPOSITE
+  6 | 6.05 | SYM | 3.0 0.2 92.6 4.2 | 0.41 0.48 0.40 0.47 | same
+  7 | 6.94 | ANTI | 27.7 0.2 7.7 64.4 | 1.47 1.39 1.47 1.40 | OPPOSITE
+  8 | 7.17 | ANTI | 2.5 10.4 22.9 64.2 | 0.16 0.19 0.16 0.19 | OPPOSITE
+  9 | 7.27 | ANTI | 58.3 5.9 17.7 18.1 | 0.78 1.07 0.79 1.08 | OPPOSITE
+  10 | 7.56 | ANTI | 0.1 21.7 39.3 38.9 | 0.02 0.01 0.02 0.01 | OPPOSITE
+  11 | 8.73 | SYM | 8.2 5.9 74.2 11.7 | 0.92 1.46 0.94 1.49 | same
+  12 | 9.87 | ANTI | 4.0 1.9 88.3 5.8 | 0.62 0.64 0.24 0.36 | same
+  13 | 9.96 | SYM | 5.5 1.8 86.6 6.2 | 0.54 0.72 0.89 0.97 | same
+  14 | 10.73 | ANTI | 0.1 0.1 61.1 38.8 | 6.89e-4 1.12e-4 0.00 3.67e-4 | OPPOSITE
+  15 | 11.24 | SYM | 31.4 33.3 24.6 10.7 | 1.12 1.77 1.12 1.76 | same
+
+MODES IN 6-12 Hz WITH 536/582 ANTISYMMETRIC: mode 7 6.94 Hz (ANTI, tail 27.7 %, 536+582 2.79 %); mode 8 7.17 Hz (ANTI, tail 2.5 %, 536+582 0.38 %); mode 9 7.27 Hz (ANTI, tail 58.3 %, 536+582 2.15 %); mode 10 7.56 Hz (ANTI, tail 0.1 %, 536+582 0.03 %)
