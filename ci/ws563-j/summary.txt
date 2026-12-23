@@ -1,5 +1,5 @@
-RUNNING ws563-j: batch 1 of 1 since 2026-12-23T22:40:02Z
+DONE ws563-j on a008677d1: 1 commands run (exit codes below)
 G1 exit 0: cd flyDiy && node --max-old-space-size=4096 tools/_ws563_alone_probe.js --settle > /workspace/worker6/ws563-j-files/settle.txt; echo "--settle exit $?"
    --settle exit 0
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching  exit )
-files: ./ (7 files, from /workspace/worker6/ws563-j-files)
+files: ./ (8 files, from /workspace/worker6/ws563-j-files)
