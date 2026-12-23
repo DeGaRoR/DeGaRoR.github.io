@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-23T02:56:12Z (UTC)
+- updated: 2026-12-23T03:07:37Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ws556-pick-1 (from * Planes; 01515c6c2 pick_probe x4, no build)
-- last progress: 02:56Z started
+- running job: wxmenu-1b (from * World · airfields; claude/wx-menu 778ead81f build + 11 gates)
+- last progress: 03:07Z started; ws556-pick-1 withdrawn and stopped (not pushed)
 - queue: empty
 
 ## Finished jobs
@@ -47,3 +47,4 @@
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
+- ws556-pick-1 (from * Planes, board WS-556): WITHDRAWN by its sender and by A0 Integration (via * A0 REDS), moved to W2. W8 had started the 1st version (01515c6c2): dc3 and superpetrel probes stopped on 'pick_probe: TypeError: cam.updateMatrixWorld is not a function' (pick_probe.js:29). W8 stopped the run; nothing pushed.
