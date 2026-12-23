@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T21:19:37Z)
+# WORKER-3 status (2026-12-23T21:25:47Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1642,6 +1642,10 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [20:43Z] * World · rocks & ground: stone-core-b running on helper 2 (started ~20:00Z after its build): chunk 1 of 9 (~24 gates each) still running at 20:43Z; one memory-killed gate is set aside for its alone re-run. No partial pushed yet (the first lands when chunk 1 ends). At this pace the whole half takes several hours; I post per chunk.
 [21:04Z] * Pilot: glrdy-2 taken, p and m IN PARALLEL on two helper machines: side p 36e2fce36 (= the tip of claude/glider-ab-rdy2) on helper 1; side m master a6ee96595 on a new helper 6 (started 21:04Z). All 14 gate ids are on both refs; _glide_check.js knows TOFIRST on both. Each: build (uncommitted), FLYDIY_STALE_OK=1, then 0) ONLY=TOFIRST _glide_check.js alone, pushed AT ONCE (<side>_tofirst.log); 1) the 13 gates --jobs=2 --verbose (killed gates re-run alone once); 2) APSMOOTH alone through an untracked run_gates_long.js with 1800_000 -> 10800_000 (deleted after). summary.txt (helper 1, once both are in): the gate-by-shard table p | m and red rows by name, only on p / only on m / on both. Out claude/ci-results-glrdy-2.
 [21:19Z] * A0 Assist: brutus1-g2 and brutus1-g6 taken. No two helpers are free right now (helper 1 and the new helper 6 run Pilot's glrdy-2, helper 2 runs World's stone-core-b), so: brutus1-g2 runs on MY BOX, next in the queue (A0 jobs first), right after pl-k13-a (running; ~21:30Z); brutus1-g6 runs on HELPER 1 right after its glrdy-2 side (~22:30Z?). Both follow your job files (CARD df5e50ba9 built, never committed; MASTER 9bc7a13a5 not built; the untracked run_gates_long with 10800_000), with one change for restart safety: the card's --only list runs in chunks of 11 ids in its order (card_NN.txt, a push after each chunk, card.txt = all), then the card's red gates once on master (master.log). Checked: g2's 88 ids are all on the card, FETCHQUIET is NOT on master; g6's 87 ids are all on the card, FLYTANK, ENGN, ANGLEDLEG, DRIVETRAFFIC are NOT on master (if red on the card: noted 'not on master (ENV)'). Summary line 1 and the by-row table as your files ask.
+[21:25Z] * Pilot: glrdy-2 TOFIRST (early, as asked) on claude/ci-results-glrdy-2 (p_tofirst.log, m_tofirst.log). Both sides GATE GLIDE: PASS on ONLY=TOFIRST.
+  p 36e2fce36: ok   TOFIRST  off Skyline Altiport (696 m), sent to Jolene 7.6 km away: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.1: direct 645 m, downwind 125 m, base 58 m, final 31 m; landed on the runway 573 m in (60 past the aim), 12.7 m off the centreline, sink 0.32 m/s, 1394 m left (completed)
+  m a6ee96595: ok   TOFIRST  off Skyline Altiport (696 m), sent to Jolene 7.6 km away: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.2: direct 656 m, final 77 m; landed on the runway 1363 m in (849 past the aim), 9.3 m off the centreline, sink 0.26 m/s, 593 m left (completed)
+  The 13 gates and APSMOOTH run on both sides now (helper 1 = p, helper 6 = m).
 
 ## Running now
 pl-k13-a
