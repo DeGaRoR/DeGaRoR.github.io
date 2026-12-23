@@ -1,2 +1,7 @@
 == 58785f053 hotfix 86-91 (built)
 build exit 0
+FRAMECOST exit 1
+GATE FRAMECOST
+GATE FRAMECOST: FAIL (2)
+== 7da4f5836 hotfix 92: merge claude/ready/editor-wins-29
+build exit 0

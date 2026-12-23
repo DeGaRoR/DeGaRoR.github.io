@@ -1,0 +1,3 @@
+FAIL cessna stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+ratchet down: 38 counters fell below the baseline - run `node tools/_framecost_check.js --update` to keep the gain
