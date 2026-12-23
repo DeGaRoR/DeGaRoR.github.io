@@ -1,15 +1,29 @@
-RUNNING — partial (4 pending): DONE ninefl-9 on 9ca9ef5df: PASS 0 / FAIL 2 / NO VERDICT 0 of 6
+RUNNING — partial (1 pending): DONE ninefl-9 on 9ca9ef5df: PASS 1 / FAIL 4 / NO VERDICT 0 of 6
 
 == per gate (all shards), GATE lines word for word ==
--- WS109: pending
-   (no section yet)
--- NINESTRIPS: pending
-   (no section yet)
+-- WS109: FAIL
+   --- shard 0/4 (360.0 s) ---  GATE WS109: PASS
+   --- shard 1/4 (942.9 s) ---  GATE WS109: PASS
+   --- shard 2/4 (753.7 s) ---  GATE WS109: FAIL (1)
+   --- shard 2/4 (753.7 s) ---  (exit code 1)
+   --- shard 3/4 (457.5 s) ---  GATE WS109: PASS
+-- NINESTRIPS: PASS
+   --- shard 0/10 (902.8 s) ---  GATE NINESTRIPS: PASS
+   --- shard 1/10 (509.0 s) ---  GATE NINESTRIPS: PASS
+   --- shard 2/10 (1009.9 s) ---  GATE NINESTRIPS: PASS
+   --- shard 3/10 (571.4 s) ---  GATE NINESTRIPS: PASS
+   --- shard 4/10 (808.7 s) ---  GATE NINESTRIPS: PASS
+   --- shard 5/10 (507.0 s) ---  GATE NINESTRIPS: PASS
+   --- shard 6/10 (785.6 s) ---  GATE NINESTRIPS: PASS
+   --- shard 7/10 (926.8 s) ---  GATE NINESTRIPS: PASS
+   --- shard 8/10 (842.6 s) ---  GATE NINESTRIPS: PASS
+   --- shard 9/10 (478.9 s) ---  GATE NINESTRIPS: PASS
 -- STOL: FAIL
    GATE STOL: FAIL
    (exit code 1)
--- PILOTMATRIX: pending
-   (no section yet)
+-- PILOTMATRIX: FAIL
+   GATE PILOTMATRIX: FAIL (3 regressed)
+   (exit code 1)
 -- ALTIPORT: FAIL
    --- shard 0/4 (941.2 s) ---  GATE ALTIPORT: FAIL (2)
    --- shard 0/4 (941.2 s) ---  (exit code 1)
@@ -23,9 +37,20 @@ RUNNING — partial (4 pending): DONE ninefl-9 on 9ca9ef5df: PASS 0 / FAIL 2 / N
    (no section yet)
 
 == every FAIL / REGRESSED row word for word (per shard) ==
+-- WS109
+  FAIL 4 jodel:tw_ski:student completed (no capsize)  (capsized)
+GATE WS109: FAIL (1)
+-- NINESTRIPS
+--- shard 1/10 (509.0 s) ---  stol w16: FAIL w16 > w16              258 s | dep: turned 0 deg, roll 66.6 m in, lift-off 115 m | final 1378.8 m / 702 m, clear 18.2 m (ground) | td sink -2.19 m/s, 17.5 m/s, run 53 m, off -0.7 m | fuel 209.3 L | FAULTS off-strip (the take-off roll left w16's box) | pha (213 s)
 -- STOL
   FAIL gust: one touch (2), bank -3.1 deg at the touch (< 5), 1.75 m/s (<= 1.6) at 11.8 m/s; roll 28 m
 GATE STOL: FAIL
+-- PILOTMATRIX
+  REGRESSED cub:HOME:x2: verdict true -> warn
+  REGRESSED stearman:HOME:x2: swing 1.8 -> 6.9
+  REGRESSED stearman:HOME:x4: swing 5.1 -> 14.2
+  ratchet: 3 regressed against pilot_baseline.json; 3 known bad, 5 warn
+GATE PILOTMATRIX: FAIL (3 regressed)
 -- ALTIPORT
 --- shard 0/4 (941.2 s) ---    FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
 --- shard 0/4 (941.2 s) ---    FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.3 m MSL, 1387.7 m out (112.4 m over the strip's highest ground; the circuit 305 m))
@@ -40,3 +65,14 @@ GATE STOL: FAIL
 --- shard 2/4 (800.7 s) ---  GATE ALTIPORT: FAIL (4)
 --- shard 3/4 (181.2 s) ---    FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)b: the run fits the 333.7 m strip from its top end with 10 m to spare (the pilot lines up 36 m below the top: Pilot's)  (327.4 m)
 --- shard 3/4 (181.2 s) ---  GATE ALTIPORT: FAIL (1)
+
+== run_gates own summary (gates.log) ==
+STOL      FAIL   466.0 s
+ALTIPORT  FAIL   965.4 s  [4 shards]
+NINESTRIPS PASS  1009.9 s  [10 shards]
+WS109     FAIL   942.9 s  [4 shards]
+PILOTMATRIX FAIL   708.9 s
+total           4093.1 s
+wall            7407.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
