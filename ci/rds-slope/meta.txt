@@ -3,3 +3,7 @@ ref a3c9091985c715201ea0daeee45bd6a1b88d8e39 (a3c909198 claude/a0-reds-2-slope (
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-23T13:23:27Z
 NOTE: Started on a3c909198 only (never on 7d9b46760). TAXI is NOT a gate in flyDiy/tools/run_gates.js at a3c909198 (the nearest id is TAXICLEAR, 4 shards); by the narrowest reading it is not substituted. Send TAXICLEAR as a job if that was meant. WS109 runs first on its own line, so its partial is pushed before the rest (as asked); --verbose is added so WS109's '..' persona lines are in the log. WS109's whole block is copied into summary.txt (fullRows). No browser launcher, no verdict on a measured time in WS109, RADIALDIV, TAILWHEEL.
+S1-fetch: 2026-12-23T13:23:31Z -> 2026-12-23T13:24:47Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin a3c9091985c715201ea0daeee45bd6a1b88d8e39 && (git worktree remove --force /workspace/wt-rds-slope 2>/dev/null; git worktree add -q --detach /workspace/wt-rds-slope a3c9091985c715201ea0daeee45bd6a1b88d8e39)
+S2-head: 2026-12-23T13:24:47Z -> 2026-12-23T13:24:47Z exit 0: test "$(git rev-parse HEAD)" = "a3c9091985c715201ea0daeee45bd6a1b88d8e39" && echo "HEAD a3c9091985c715201ea0daeee45bd6a1b88d8e39, checked" || { echo WRONG HEAD; exit 9; }
+HEAD a3c9091985c715201ea0daeee45bd6a1b88d8e39, checked
+S3-build: 2026-12-23T13:24:47Z -> 2026-12-23T13:24:49Z exit 0: node flyDiy/tools/build.js
