@@ -4,6 +4,7 @@ master: 30bc6dbc9c454b9a806e1f44de43fb22984d394e (3b live, BUILT), its own workt
 node-only check: all 12 gates read: no browser launcher, no wall-clock verdict; nothing withheld
 runner: WORKER-7 (cloud); at its start the last minutes of planes-wfafloor-a1/m1 (GEN, FLEX) shared the container
 utc start: 2026-12-23T08:57:03Z
-utc end: (running)
+utc end: card lines 2026-12-23T10:20:32Z; master side 2026-12-23T10:50:16Z
 nproc: 4
 node: v22.24.0
+master side (cd flyDiy, on 30bc6dbc9c454b9a806e1f44de43fb22984d394e): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<g> for g in LINEUP ROUTE TAXICLEAR (master.log); --jobs=2 --only=DMGTYRE,FLIGHTQ,TOW then --jobs=4 --only=TOUR (master2.log; TOUR sharded so its row's own 3600 s applies per shard)
