@@ -2,9 +2,9 @@ DONE planes-ws551-g4 - g4 b7660c1a829643d3a551a923af064dc84b07d6d8: 7 PASS / 0 F
 PLANEFICHE check count: g4 'selftest: 62 of 62 caught' vs m4 'selftest: 59 of 59 caught' (+3 on g4, not ~10: the gate's row runs --selftest only and prints just this count)
 g4 selftest (node tools/_plane_fiche_check.js --selftest), word for word: selftest: 62 of 62 caught  (GATE PLANEFICHE: PASS)
   the output names no breaks; the 3 new MENU: breaks are in g4's tools/_plane_fiche_check.js (lines 420-422; m4's file has no MENU: break):
-    MENU: an official plane\'s fiche greyed
-    MENU: a saved plane gets the baked fiche', 
-    MENU: the old "no certificate" for a changed plane', 
+    MENU: an official plane's fiche greyed
+    MENU: a saved plane gets the baked fiche
+    MENU: the old "no certificate" for a changed plane
 
 == g4
   UISMOKE PASS
