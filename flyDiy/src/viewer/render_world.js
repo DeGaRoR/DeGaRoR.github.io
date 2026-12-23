@@ -1212,7 +1212,14 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const SIZE_CLS = STONE_REACH ? [[0.15, 100], [0.3, 200], [0.75, 400], [Infinity, 400]] : [[Infinity, ROCK_CELL]];
     // (WS-577 the far stone: a class cell's second level, the same stones in the parts' far copies past reach + max(40 m, 60 x its biggest);
     //  the batches only - ?stonelod=0 without it)
-    const STONE_LOD = STONE_REACH && ROCK_BATCH && !(typeof location !== 'undefined' && /[?&]stonelod=0/.test(location.search || '')) && !!(parts.farOf && parts.farOf.size);
+    // PER STONE (Plateau 30, the user 23 Dec: 'Our new big objective is 30 fps at plateau, rolling and low flight'): the cell's far level
+    // took over only past the WHOLE cell's reach (100-400 m cells), so every stone of the cell the eye stands in drew its full part - 1.88 M
+    // triangles at w15's threshold (Perf Lead's 1060 split). Now each batch holds both copies of its parts and each stone wears its far copy
+    // past its OWN distance (STONE_SW x its extent, floored at STONE_SW0 m: ~20 px at 1080p), swapped on the CPU when the eye has moved
+    // (setGeometryIdAt: the same instance, matrix, material and cast). ?stonelod=cell = the cell's far level, ?stonelod=0 = no far copy.
+    const STONE_LODQ = typeof location !== 'undefined' ? ((location.search || '').match(/[?&]stonelod=(\w+)/) || [])[1] : undefined;
+    const STONE_LOD = STONE_REACH && ROCK_BATCH && STONE_LODQ !== '0' && !!(parts.farOf && parts.farOf.size);
+    const STONE_PER = STONE_LOD && STONE_LODQ !== 'cell', STONE_SW = 50, STONE_SW0 = 8;
     const extOf = r => STONE_REACH ? Math.max(r[3], r[5] || 0) : r[3];   // a field stone is as wide as its body (r[5], 2R): its extent on screen
     for (const r of rows) { let ci = r[5] ? SIZE_CLS.length - 1 : SIZE_CLS.findIndex(c => extOf(r) <= c[0]); if (ci < 0) ci = SIZE_CLS.length - 1; const C = SIZE_CLS[ci][1];
       const k = ci + ':' + Math.floor(r[0] / C) + ',' + Math.floor(r[1] / C); let a = cellsOf.get(k); if (!a) { cellsOf.set(k, a = []); a.cls = ci; } a.push(r); }
@@ -1252,16 +1259,25 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             const mat = part.one || part.mat, k = mat.uuid + (cast ? '|c' : '|n');
             let B = bat.get(k); if (!B) bat.set(k, B = { mat, one: !!part.one, cast, geos: [], list: [] });
             if (!B.geos.includes(part.geo)) B.geos.push(part.geo);
-            B.list.push([part.geo, mtx.clone()]);
+            B.list.push([part.geo, mtx.clone(), extOf(r)]);
           }
         });
         const mkBatches = (geoOf, into, far) => { const made = [];
         for (const B of bat.values()) {
-          const gs = B.geos.map(geoOf);
+          const per = STONE_PER && !far, fg = per ? B.geos.map(g => parts.farOf.get(g) || g) : null;
+          const gs = per ? B.geos.concat(fg.filter((g, i) => g !== B.geos[i])) : B.geos.map(geoOf);
           let nv = 0, ni = 0; for (const g of gs) { nv += g.attributes.position.count; ni += g.index ? g.index.count : 0; }
           const bm = new THREE.BatchedMesh(B.list.length, nv, ni, B.one ? B.mat : parts.footed ? parts.footed(MATLIB.variant(THREE, B.mat, 'batch')) : MATLIB.variant(THREE, B.mat, 'batch'));
-          const ids = new Map(B.geos.map((g, gi) => [g, bm.addGeometry(gs[gi])]));
-          for (const [g, m4] of B.list) bm.setMatrixAt(bm.addInstance(ids.get(g)), m4);
+          const idOf = new Map(gs.map(g => [g, bm.addGeometry(g)])), ids = new Map(B.geos.map((g, i) => [g, idOf.get(per ? g : gs[i])]));   // (a part -> its id in THIS batch: the far level's batch holds the far copies)
+          const L = per ? { near: [], far: [], x: [], z: [], sw2: [], cur: [], eye: null } : null;
+          for (const [g, m4, ext] of B.list) { const i = bm.addInstance(ids.get(g)); bm.setMatrixAt(i, m4);
+            if (L) { const sw = Math.max(STONE_SW0, STONE_SW * ext); L.near.push(ids.get(g)); L.far.push(idOf.get(parts.farOf.get(g) || g)); L.x.push(cx + m4.elements[12]); L.z.push(cz + m4.elements[14]); L.sw2.push(sw * sw); L.cur.push(ids.get(g)); } }
+          if (L) { // the eye's camera only (a reflection's square cube faces would swap them back and forth each frame), when it has moved 1.5 m
+            L.to = (ex, ez) => { L.eye = [ex, ez]; for (let i = 0; i < L.cur.length; i++) { const dx = L.x[i] - ex, dz = L.z[i] - ez, w = dx * dx + dz * dz < L.sw2[i] ? L.near[i] : L.far[i]; if (w !== L.cur[i]) { L.cur[i] = w; bm.setGeometryIdAt(i, w); } } };
+            bm.onBeforeRender = function (a, b, cam, d, e) { if (cam && cam.isPerspectiveCamera && cam.aspect !== 1) { const m = cam.matrixWorld.elements; if (!L.eye || (m[12] - L.eye[0]) ** 2 + (m[14] - L.eye[1]) ** 2 > 2.25) L.to(m[12], m[14]); }
+              return THREE.BatchedMesh.prototype.onBeforeRender.call(this, a, b, cam, d, e); };
+            L.all = far => { L.eye = null; for (let i = 0; i < L.cur.length; i++) { const w = far ? L.far[i] : L.near[i]; if (w !== L.cur[i]) { L.cur[i] = w; bm.setGeometryIdAt(i, w); } } };   // (GATE MATLIB)
+            bm.userData.stoneLod = L; }
           bm.perObjectFrustumCulled = true; bm.sortObjects = false;   // three's per-stone culling, each camera; opaque, no sort
           bm.castShadow = B.cast; bm.receiveShadow = true; bm.name = 'rocks:' + o.id;
           bm.userData.geos = gs;   // geometry id -> geometry (GATE MATLIB reads the stones back)
@@ -1270,7 +1286,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         }
         return made; };
         grp.userData.rockBatches = mkBatches(g => g, grp, false);
-        if (STONE_LOD) { grpFar = new THREE.Group(); grp.userData.rockBatchesFar = mkBatches(g => parts.farOf.get(g) || g, grpFar, true);
+        if (STONE_LOD && !STONE_PER) { grpFar = new THREE.Group(); grp.userData.rockBatchesFar = mkBatches(g => parts.farOf.get(g) || g, grpFar, true);
           if (ringM) { const rf = new THREE.Mesh(ringM.geometry, ringM.material); rf.renderOrder = ringM.renderOrder; rf.name = ringM.name; rf.castShadow = false; rf.receiveShadow = false; grpFar.add(rf); } }
       } else
       parts.forEach((P, pi) => {
@@ -1294,7 +1310,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       if (THREE.LOD) { obj = new THREE.LOD(); obj.addLevel(grp, 0); if (grpFar && near < cut) obj.addLevel(grpFar, near); obj.addLevel(new THREE.Group(), cut); }
       obj.name = 'rocks:' + o.id; obj.position.set(cx, cy, cz);
       obj.userData.rockBatches = (grp.userData.rockBatches || []).concat(grp.userData.rockBatchesFar || []);   // the repaint disposes them (a batch owns its buffers; the far level's too)
-      obj.userData.stones = { cls: cellRows.cls, n: cellRows.length, lo, big, reach, near, cut };   // (WS-577: the size class, its stones and where they go)
+      obj.userData.stones = { cls: cellRows.cls, n: cellRows.length, lo, big, reach, near, cut, per: STONE_PER };   // (WS-577: the size class, its stones and where they go)
       // WS-154 (PERF-LEAD 3 Dec, perf-lead-31; the walk probe: the new sites' rock fields rocks:w9-w15 composed their matrices
       // every frame, +200 of the census's updateMatrix rise): a field never moves once built (a repaint builds a new one) - its
       // matrices composed here once, its local compose off. Nothing of the rocks changes: their place, look and models are as built
