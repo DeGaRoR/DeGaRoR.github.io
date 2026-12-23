@@ -1,0 +1,20 @@
+side B HEAD 4783b05d864c06fb66b63129b9d634532ca7b151, checked
+M  flyDiy/src/viewer/app.js
+M  flyDiy/tools/_cage_gear.js
+side B build exit 0
+== side B start 2026-12-23T13:56:02Z
+[+  276.7s]   == dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+[+  278.2s]   pick: RED - 32x18 cells, 55 answered, the gear 17: on empty space 9, through a surface in front 5  e.g. [0.03,-0.06] gear/edWellGhost over /; [0.09,-0.06] gear/edWellGhost over /; [-0.03,-0.17] gear/edWellGhost over wing/
+[+  299.6s]   wgSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the wing moved under its engines)  (21.4 s)
+[+  310.9s]   wall dc3: 311 s (boot 278 s; slowest rows wgSpan 21 s)
+[+  753.4s]   == petrel  boot spec c2b15f798b0186cf  chain ok, 17 layers
+[+  757.6s]   pick: RED - 32x18 cells, 25 answered, the gear 20: on empty space 15, through a surface in front 4  e.g. [0.03,0.06] gear/edWellGhost over nothing; [-0.22,-0.06] gear/edWellGhost over nothing; [-0.16,-0.06] gear/edWellGhost over nothing
+[+  819.7s]   wgSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (62.1 s)
+[+  837.7s]   wall petrel: 527 s (boot 447 s; slowest rows wgSpan 62 s)
+[+ 1202.3s]   == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+[+ 1202.4s]   pick: not judged (no drawn gear part)
+[+ 1214.2s]   wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (11.8 s)
+[+ 1220.5s]   wall cub: 383 s (boot 365 s; slowest rows wgSpan 12 s)
+[+ 1220.5s]   2 row(s) differ
+[+ 1220.5s] GATE PICKROW: FAIL (2 row(s) differ)
+== side B exit 1, wall 1221.0 s, end 2026-12-23T14:16:23Z

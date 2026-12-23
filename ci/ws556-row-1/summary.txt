@@ -9,5 +9,16 @@ G1 exit 0: cd flyDiy/tools && /workspace/worker6/scripts/timed.sh 'side A' node 
    [+ 1161.2s]   pick: not judged (no drawn gear part)
    [+ 1179.0s] GATE PICKROW: PASS
    == side A exit 0, wall 1179.5 s, end 2026-12-23T13:55:33Z
-G2 (not run yet)
+G2 exit 1: git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-ws556-row-1-B 2>/dev/null; git -C /workspace/DeGaRoR.github.io worktree add -q --detach /workspace/wt-ws556-row-1-B 4783b05d864c06fb66b63129b9d634532ca7b151 && cd /workspace/wt-ws556-row-1-B && test "$(git rev-parse HEAD)" = 4783b05d864c06fb66b63129b9d634532ca7b151 && echo 'side B HEAD 4783b05d864c06fb66b63129b9d634532ca7b151, checked' && git checkout 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 -- flyDiy/src/viewer/app.js flyDiy/tools/_cage_gear.js && git status --short && cd flyDiy && node tools/build.js > /workspace/worker6/ws556-row-1-B-build.log 2>&1; echo "side B build exit $?" && cd tools && /workspace/worker6/scripts/timed.sh 'side B' node --max-old-space-size=4096 _instant_check.js --gate PICKROW --builds dc3,petrel,cub --only wgSpan
+   side B HEAD 4783b05d864c06fb66b63129b9d634532ca7b151, checked
+   side B build exit 0
+   == side B start 2026-12-23T13:56:02Z
+   [+  276.7s]   == dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+   [+  278.2s]   pick: RED - 32x18 cells, 55 answered, the gear 17: on empty space 9, through a surface in front 5  e.g. [0.03,-0.06] gear/edWellGhost over /; [0.09,-0.06] gear/edWellGhost over /; [-0.03,-0.17] gear/edWellGhost over wing/
+   [+  753.4s]   == petrel  boot spec c2b15f798b0186cf  chain ok, 17 layers
+   [+  757.6s]   pick: RED - 32x18 cells, 25 answered, the gear 20: on empty space 15, through a surface in front 4  e.g. [0.03,0.06] gear/edWellGhost over nothing; [-0.22,-0.06] gear/edWellGhost over nothing; [-0.16,-0.06] gear/edWellGhost over nothing
+   [+ 1202.3s]   == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+   [+ 1202.4s]   pick: not judged (no drawn gear part)
+   [+ 1220.5s] GATE PICKROW: FAIL (2 row(s) differ)
+   == side B exit 1, wall 1221.0 s, end 2026-12-23T14:16:23Z
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching == |pick:|GATE |^side B)
