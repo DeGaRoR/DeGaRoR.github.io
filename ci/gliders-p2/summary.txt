@@ -1,4 +1,4 @@
-RUNNING gliders-p2
+DONE gliders-p2 (* Pilot): side p 93c618a69a721316066bb327b2c3eca8b8c52c57, side m 3c6b94661ec2cf7a449db8daa4b8f74b8c3fa8c4 (each built locally, never committed); 3 runs per side
 (p was never run on 3bf7e4c27: the change to 93c618a69 came before this job started, so there are no p0_ files)
 # side | name | exit | wall s | last line
 p | build | 0 | 2 | tools/flight_core.js (5242.4 KB), index.html (21246.8 KB), dev.html (153.2 KB), career_core.12b12171.js (686.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 2af027b74638 (496 named inputs), 2282 ms

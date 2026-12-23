@@ -7,6 +7,6 @@ runs, from flyDiy/, each to ci/gliders-p2/<side>_<name>.txt whole (stdout+stderr
 runner: WORKER-7 (cloud) itself (first sent to WORKER-7b, which got no container; 7b told to drop it)
 node-only: glider_probe.js requires flight_core, island_node, _load_build and src/vehicle/* - no browser
 utc start: 2026-12-23T04:31:44Z
-utc end: (running)
+utc end: 2026-12-23T04:47:22Z
 nproc: 4
 node: v22.24.0
