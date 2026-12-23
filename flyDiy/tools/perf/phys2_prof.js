@@ -68,6 +68,17 @@ const ro = new Float64Array(6);
 const GROUND = ['DEPART', 'TAXI', 'LINEUP', 'HOLD', 'STOP', 'ROLL', 'LIFTOFF', 'ROLLOUT', 'STOPPED', 'ABORT', 'PUTDOWN'];
 const rows = {}, order = [], grp = { ground: { step: [], meta: [], clone: [] }, air: { step: [], meta: [], clone: [] }, all: { step: [], meta: [], clone: [] } };
 let prof = null;
+// --metahash: every snapshot's meta, as the structured clone writes it (v8.serialize), into one FNV line - what the page receives, to the byte
+// --metasize: at each new phase, the biggest keys of the meta and of its pilot fields (serialized bytes)
+const V8 = require('v8'), MHASH = has('metahash'), MSIZE = has('metasize');
+let mh = 0x811c9dc5 >>> 0, mbytes = 0, lastPh = null;
+function metaSizes(M) {
+  const sz = o => { try { return V8.serialize(o).length; } catch (e) { return -1; } };
+  const top = (o, k) => Object.keys(o).map(j => [j, sz(o[j])]).sort((a, b) => b[1] - a[1]).slice(0, k).map(([j, b]) => j + ' ' + b).join(', ');
+  console.log('METASIZE ' + H.ap.phase + ' t ' + sim.t.toFixed(1) + ': all ' + sz(M) + ' B | ' + top(M, 8));
+  if (M.ap) console.log('   ap: ' + top(M.ap, 12));
+  if (M.out) console.log('   out: ' + top(M.out, 8) + ' (' + Object.keys(M.out).length + ' keys)');
+}
 const N = (warm + secs) * 60;
 function run() {
   for (let s = 0; s < N; s++) {
@@ -75,8 +86,11 @@ function run() {
     const a = nowMs(); H.step();
     const b = nowMs();
     let c1 = b;
-    if (META) { x.seq++; H.write(buf, x); const M = H.meta(); c1 = nowMs(); structuredClone({ kind: 'snap', meta: M }); }   // (the clone: what postMessage pays in the worker)
+    let M = null;
+    if (META) { x.seq++; H.write(buf, x); M = H.meta(); c1 = nowMs(); structuredClone({ kind: 'snap', meta: M }); }   // (the clone: what postMessage pays in the worker)
     const c = nowMs();
+    if (M && MHASH) { const u = V8.serialize(M); for (let i = 0; i < u.length; i++) mh = Math.imul(mh ^ u[i], 16777619) >>> 0; mbytes += u.length; }
+    if (M && MSIZE && H.ap.phase !== lastPh) { lastPh = H.ap.phase; metaSizes(M); }
     if (has('hash')) { eat(sim.p); eat(sim.v); const o = sim.out; ro[0] = o.V; ro[1] = o.alpha; ro[2] = o.alt; ro[3] = o.oatC; ro[4] = o.densityAlt; ro[5] = sim.ctl.thr; eat(ro); }
     if (s < warm * 60) continue;
     const ph = H.ap.phase || '?';
@@ -95,6 +109,7 @@ function report(profile) {
     console.log(`${ph.padEnd(14)} ${String(r.step.length).padStart(6)} | ${q(r.step, .5).toFixed(3)} ${q(r.step, .9).toFixed(3)} | ${q(r.meta, .5).toFixed(3)} ${q(r.meta, .9).toFixed(3)} | ${q(r.clone, .5).toFixed(3)} ${q(r.clone, .9).toFixed(3)}`); }
   for (const g of Object.keys(grp)) { out.groups[g] = { n: grp[g].step.length, step: q(grp[g].step, 0.5), meta: q(grp[g].meta, 0.5), clone: q(grp[g].clone, 0.5) };
     if (grp[g].step.length) console.log(`GROUP ${g.padEnd(7)} ${String(grp[g].step.length).padStart(6)} frames | step med ${q(grp[g].step, .5).toFixed(3)} ms | meta med ${q(grp[g].meta, .5).toFixed(3)} ms | clone med ${q(grp[g].clone, .5).toFixed(3)} ms`); }
+  if (MHASH) { out.metaHash = mh.toString(16).padStart(8, '0'); console.log('METAHASH ' + out.metaHash + ' bytes ' + mbytes); }
   if (has('hash')) { out.hash = h.toString(16).padStart(8, '0'); console.log('HASH ' + out.hash + ' phase ' + H.ap.phase + ' cg ' + sim.cgPos().map(v => v.toFixed(6)).join(',')); }
   if (profile) {
     const TOPN = +arg('prof', 45) || 45;
