@@ -1,22 +1,37 @@
-RUNNING wxm3-c (started)
+DONE wxm3-c: PASS 11 / FAIL 0 / NO VERDICT 0 of 11 - every gate its own PASS line, WXMENU (new) among them. NOTE: the container's kernel OOM-killed 4 node processes during this run (this job ran beside another; that one was stopped): this side lost none (CLOUD 257 checks, 0 failed); the master side's CLOUD lost 2 probe rows and is being rerun alone (wxm3-m).
 card: 3f9e86ede9ff53829e5bc74671d73fb2458340e9 (WX-MENU, 2 commits on master 9bc7a13a5; sources only), HEAD checked, built here (node tools/build.js, not committed)
 command (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=<the list> (gates.log, whole). Both sides ran side by side on one 4-CPU container, beside another job (heatnet-h1f-1-b). All 11 are node-only; CLOUD and UISMOKE each hold a Date.now/performance.now line: noted, not withheld.
 
 per gate: this side | the other side (own GATE lines):
-  WXMENU           (pending)          | (not on master)
-  CLOUD            (pending)          | (pending)
-  HONESTY          (pending)          | (pending)
-  CLIMATE          (pending)          | (pending)
-  WEATHERPLAN      (pending)          | (pending)
+  WXMENU           PASS               | (not on master)  <- differs
+  CLOUD            PASS               | FAIL (2 of 257)  <- differs
+  HONESTY          PASS               | PASS
+  CLIMATE          PASS               | PASS
+  WEATHERPLAN      PASS               | PASS
   DAY              PASS               | PASS
-  WEATHER          (pending)          | (pending)
-  UISMOKE          (pending)          | (pending)
+  WEATHER          PASS               | PASS
+  UISMOKE          PASS               | PASS
   NIGHTVISIBILITY  PASS               | PASS
-  COMMITHYGIENE    (pending)          | (pending)
-  BUILT            (pending)          | (pending)
+  COMMITHYGIENE    PASS               | PASS
+  BUILT            PASS               | PASS
 
 FAIL lines here (first 40):
 
 FAIL lines only on this side (by text, vs the other side):
 
 run_gates summary:
+  ──────── summary ────────
+  NIGHTVISIBILITY PASS     0.1 s
+  DAY       PASS     1.8 s
+  CLIMATE   PASS    33.4 s
+  WEATHERPLAN PASS     8.9 s
+  WXMENU    PASS   125.9 s
+  CLOUD     PASS  1520.0 s
+  UISMOKE   PASS   131.4 s
+  WEATHER   PASS     9.6 s
+  COMMITHYGIENE PASS     1.3 s
+  HONESTY   PASS    86.5 s
+  BUILT     PASS     3.5 s
+  total           1922.4 s
+  
+  BATTERY: PASS

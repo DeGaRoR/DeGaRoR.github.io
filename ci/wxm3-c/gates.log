@@ -4,3 +4,54 @@ GATE NIGHTVISIBILITY: PASS
   ok   07_day.js has no Date, no THREE, no DOM
 four sites to the minute; the day boots 2026-06-21 10:00:00 AKDT, sun 45.8 deg at 118.3
 GATE DAY: PASS
+=== CLIMATE ===
+  ok   the sea can be re-applied without being redrawn, and walks after the wind
+  ok   the felt band is the draw’s, never re-decided
+GATE CLIMATE: PASS
+=== WEATHERPLAN ===
+  ok   the career's weather menu tells the day (its decks in words) and offers neither the rows nor another sky; the cloud look sets no deck (the guard TIME-CONTROLS left open)
+58 checks, 8.8 s
+GATE WEATHERPLAN: PASS
+=== WXMENU ===
+GAME DAY: the showcase preset = GAME_DAY at 20.5 h on 2026-06-21
+2855 checks, 0 failed
+GATE WXMENU: PASS
+=== CLOUD ===
+  ok   the resolve is in the warm list
+257 checks, 0 failed
+GATE CLOUD: PASS
+=== UISMOKE ===
+G1090 the top bar holds one size over 47 texts (29 phase labels): desktop 540 x 143, desktop small 448 x 76, phone screen x 132, phone small screen x 76; the pilot's area 35 px, two lines clamped + the plan line
+ran app block: raf x1997, handlers wired: _ce1003 _ce1007 _ce1011 _ce1015 _ce1019 _ce102 _ce1023 _ce1029 _ce1033 _ce1037 _ce1040 _ce1046 _ce1049 _ce105 _ce1050 _ce1051 _ce1054 _ce1064 _ce1065 _ce1069 _ce1072 _ce108 _ce1083 _ce1091 _ce1094 _ce1100 _ce1104 _ce111 _ce1110 _ce1114 _ce1118 _ce1122 _ce1126 _ce1134 _ce114 _ce1140 _ce1143 _ce1150 _ce1151 _ce1155 _ce1156 _ce1157 _ce1158 _ce1159 _ce1160 _ce1180 _ce1185 _ce1186 _ce1187 _ce1188 _ce1189 _ce1192 _ce1196 _ce1200 _ce1204 _ce1208 _ce1212 _ce1216 _ce1220 _ce1224 _ce1228 _ce1233 _ce1234 _ce1235 _ce1238 _ce124 _ce1242 _ce1246 _ce1250 _ce1257 _ce1260 _ce1265 _ce1266 _ce1268 _ce1269 _ce1270 _ce1273 _ce1277 _ce1281 _ce1285 _ce1291 _ce1298 _ce1302 _ce1306 _ce1310 _ce1314 _ce1318 _ce1322 _ce1326 _ce1330 _ce1334 _ce1338 _ce1344 _ce1348 _ce1352 _ce1355 _ce1361 _ce1364 _ce1365 _ce1366 _ce1369 _ce1379 _ce1380 _ce1384 _ce1387 _ce1395 _ce1398 _ce1402 _ce1406 _ce1410 _ce1416 _ce1421 _ce1422 _ce1424 _ce1425 _ce1426 _ce1429 _ce143 _ce1433 _ce1437 _ce1441 _ce1445 _ce1449 _ce1453 _ce1457 _ce1468 _ce1472 _ce1476 _ce1480 _ce1488 _ce1494 _ce1497 _ce1501 _ce1524 _ce1529 _ce1533 _ce1541 _ce1544 _ce1551 _ce1559 _ce1563 _ce1567 _ce1573 _ce1581 _ce1584 _ce159 _ce1591 _ce1599 _ce1603 _ce1607 _ce1613 _ce1621 _ce1624 _ce1628 _ce1635 _ce164 _ce1643 _ce1647 _ce1651 _ce1657 _ce1665 _ce1668 _ce1672 _ce1679 _ce1687 _ce1695 _ce1696 _ce1699 _ce1708 _ce1714 _ce1722 _ce1725 _ce1729 _ce1736 _ce1744 _ce1748 _ce1752 _ce1758 _ce1766 _ce1769 _ce1776 _ce1784 _ce1788 _ce1792 _ce180 _ce185 _ce201 _ce206 _ce222 _ce227 _ce243 _ce248 _ce264 _ce269 _ce288 _ce307 _ce326 _ce34 _ce345 _ce364 _ce383 _ce39 _ce402 _ce421 _ce444 _ce463 _ce486 _ce497 _ce505 _ce508 _ce514 _ce518 _ce524 _ce528 _ce532 _ce536 _ce540 _ce548 _ce55 _ce554 _ce557 _ce564 _ce565 _ce570 _ce573 _ce578 _ce579 _ce581 _ce582 _ce585 _ce589 _ce593 _ce597 _ce60 _ce603 _ce610 _ce614 _ce618 _ce622 _ce626 _ce630 _ce634 _ce638 _ce642 _ce646 _ce650 _ce656 _ce660 _ce664 _ce667 _ce673 _ce676 _ce677 _ce678 _ce681 _ce691 _ce692 _ce696 _ce699 _ce722 _ce727 _ce735 _ce736 _ce74 _ce741 _ce744 _ce75 _ce750 _ce755 _ce759 _ce76 _ce763 _ce767 _ce77 _ce771 _ce775 _ce779 _ce78 _ce783 _ce787 _ce79 _ce791 _ce795 _ce799 _ce80 _ce803 _ce806 _ce81 _ce814 _ce817 _ce824 _ce832 _ce84 _ce840 _ce841 _ce844 _ce853 _ce859 _ce87 _ce870 _ce878 _ce881 _ce887 _ce891 _ce897 _ce90 _ce901 _ce905 _ce909 _ce913 _ce921 _ce927 _ce93 _ce930 _ce937 _ce938 _ce943 _ce946 _ce951 _ce952 _ce954 _ce955 _ce958 _ce96 _ce962 _ce966 _ce970 _ce976 _ce983 _ce987 _ce99 _ce991 _ce995 _ce999 bAP bArrivalHangar bArrivalKeep bBring bEdit bGo bHangar2 bLog bMood bPause bReset bSkin bSkip bWhy edClose flLine mm pfdFold selAc selCond selDest selPersona selPilot tabBench tabDesign
+GATE UISMOKE: PASS
+=== WEATHER ===
+layers 25, colours 8, substrates 37, benches 37
+GATE WEATHER: PASS
+=== COMMITHYGIENE ===
+note: 27 commit(s) since origin/master (merge-base a6ee96595)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== HONESTY ===
+GARAGE: the overflow bar counts only rows it would show (pools: materials, decals; retired: dims box)
+91 checks, 0 failed
+GATE HONESTY: PASS
+=== BUILT ===
+  build inputs moved since 9bc7a13a5: 8 committed (flyDiy/src/core/07_day.js, flyDiy/src/viewer/app.js, flyDiy/src/viewer/clouds_ui.js, flyDiy/src/viewer/day_clock.js, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+NIGHTVISIBILITY PASS     0.1 s
+DAY       PASS     1.8 s
+CLIMATE   PASS    33.4 s
+WEATHERPLAN PASS     8.9 s
+WXMENU    PASS   125.9 s
+CLOUD     PASS  1520.0 s
+UISMOKE   PASS   131.4 s
+WEATHER   PASS     9.6 s
+COMMITHYGIENE PASS     1.3 s
+HONESTY   PASS    86.5 s
+BUILT     PASS     3.5 s
+total           1922.4 s
+
+BATTERY: PASS
