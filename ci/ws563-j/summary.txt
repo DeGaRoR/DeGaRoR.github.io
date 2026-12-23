@@ -3,3 +3,46 @@ G1 exit 0: cd flyDiy && node --max-old-space-size=4096 tools/_ws563_alone_probe.
    --settle exit 0
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching  exit )
 files: ./ (8 files, from /workspace/worker6/ws563-j-files)
+
+== exit code: --settle 0
+
+== settle.txt in full:
+a:cub                  alone d351e7867eb0 d351e7867eb0 d351e7867eb0 | after - d351e7867eb0 d351e7867eb0 d351e7867eb0
+a:pietenpol            alone 38b9279851db 38b9279851db 38b9279851db | after a:cub 38b9279851db 38b9279851db 38b9279851db
+a:tigermoth            alone 4fb90c1971e3 4fb90c1971e3 4fb90c1971e3 | after a:pietenpol 4fb90c1971e3 4fb90c1971e3 4fb90c1971e3
+a:stearman             alone 2ede29ff551d 2ede29ff551d 2ede29ff551d | after a:tigermoth b43034985ef9 b43034985ef9 b43034985ef9  FIRST-DIFF  SETTLED-DIFF
+a:camel                alone 136726267d66 136726267d66 136726267d66 | after a:stearman 136726267d66 136726267d66 136726267d66
+a:pittsAlike           alone fd6b64410596 fd6b64410596 fd6b64410596 | after a:camel fd6b64410596 fd6b64410596 fd6b64410596
+a:sesqui               alone b0599b90302a b0599b90302a b0599b90302a | after a:pittsAlike b0599b90302a b0599b90302a b0599b90302a
+a:jodel                alone beb553074a20 beb553074a20 beb553074a20 | after a:sesqui beb553074a20 beb553074a20 beb553074a20
+a:c172                 alone 82e8c94e9f9d 82e8c94e9f9d 82e8c94e9f9d | after a:jodel 82e8c94e9f9d 82e8c94e9f9d 82e8c94e9f9d
+a:chinook              alone 99828c324d24 99828c324d24 99828c324d24 | after a:c172 abc13a861448 abc13a861448 abc13a861448  FIRST-DIFF  SETTLED-DIFF
+a:caravan              alone 1bab4f7a1f44 1bab4f7a1f44 1bab4f7a1f44 | after a:chinook 1bab4f7a1f44 1bab4f7a1f44 1bab4f7a1f44
+a:rv                   alone b535578c721e b535578c721e b535578c721e | after a:caravan b535578c721e b535578c721e b535578c721e
+a:spitfire             alone f8069d1cb442 f8069d1cb442 f8069d1cb442 | after a:rv f8069d1cb442 f8069d1cb442 f8069d1cb442
+a:roadster             alone 68f3bf6d4e68 68f3bf6d4e68 68f3bf6d4e68 | after a:spitfire 68f3bf6d4e68 68f3bf6d4e68 68f3bf6d4e68
+a:savannah             alone ebfcde444126 ebfcde444126 ebfcde444126 | after a:roadster ebfcde444126 ebfcde444126 ebfcde444126
+a:ul1                  alone 47b84c2cab37 47b84c2cab37 47b84c2cab37 | after a:savannah 47b84c2cab37 47b84c2cab37 47b84c2cab37
+a:floatplane           alone a9679401ae62 24d723c25fa6 24d723c25fa6 | after a:ul1 24d723c25fa6 24d723c25fa6 24d723c25fa6  FIRST-DIFF
+a:pusherPod            alone acc91e77412f acc91e77412f acc91e77412f | after a:floatplane 545c0341d5e5 545c0341d5e5 545c0341d5e5  FIRST-DIFF  SETTLED-DIFF
+a:motorglider          alone 55dad45a541d 55dad45a541d 55dad45a541d | after a:pusherPod 55dad45a541d 55dad45a541d 55dad45a541d
+a:radial               alone 881b6d95bbf6 881b6d95bbf6 881b6d95bbf6 | after a:motorglider 881b6d95bbf6 881b6d95bbf6 881b6d95bbf6
+a:etrainer             alone 31dd0d6480ec 31dd0d6480ec 31dd0d6480ec | after a:radial 31dd0d6480ec 31dd0d6480ec 31dd0d6480ec
+a:ttail                alone 736e4bc47787 736e4bc47787 736e4bc47787 | after a:etrainer 736e4bc47787 736e4bc47787 736e4bc47787
+a:vtail                alone e72b3ba1a8be d445f9584596 d445f9584596 | after a:ttail d445f9584596 d445f9584596 d445f9584596  FIRST-DIFF
+a:mw5                  alone 90e99c3c9c39 90e99c3c9c39 90e99c3c9c39 | after a:vtail 90e99c3c9c39 90e99c3c9c39 90e99c3c9c39
+a:archaeopteryx        alone debf200ac942 debf200ac942 debf200ac942 | after a:mw5 debf200ac942 debf200ac942 debf200ac942
+a:ls4                  alone d58a5e63998e d58a5e63998e d58a5e63998e | after a:archaeopteryx d58a5e63998e d58a5e63998e d58a5e63998e
+a:da62                 alone 51a3bfde2fa2 22aebee8d09c 22aebee8d09c | after a:ls4 22aebee8d09c 22aebee8d09c 22aebee8d09c  FIRST-DIFF
+a:twinBush             alone 1ed4f4f58e40 71c89dd55563 71c89dd55563 | after a:da62 71c89dd55563 71c89dd55563 71c89dd55563  FIRST-DIFF
+a:skymaster            alone 26bfd36c490c 3441bed2383d 3441bed2383d | after a:twinBush 3441bed2383d 3441bed2383d 3441bed2383d  FIRST-DIFF
+a:p38                  alone 246c6daaba68 f08b8c2a10fd f08b8c2a10fd | after a:skymaster f08b8c2a10fd f08b8c2a10fd f08b8c2a10fd  FIRST-DIFF
+a:pushPull             alone 253abef6907e 62c53e7baec4 62c53e7baec4 | after a:p38 62c53e7baec4 62c53e7baec4 62c53e7baec4  FIRST-DIFF
+a:trimotor             alone ccc36e6194be c1faa4579c42 c1faa4579c42 | after a:pushPull c1faa4579c42 c1faa4579c42 c1faa4579c42  FIRST-DIFF
+a:fourEngine           alone 77798b7117de 4a653f006f5c 4a653f006f5c | after a:trimotor 4a653f006f5c 4a653f006f5c 4a653f006f5c  FIRST-DIFF
+a:beaver               alone 8e5d12de2253 8e5d12de2253 8e5d12de2253 | after a:fourEngine 8e5d12de2253 8e5d12de2253 8e5d12de2253
+f:cessna               alone 0afcd6e139ff 0afcd6e139ff 0afcd6e139ff | after a:beaver 0afcd6e139ff 0afcd6e139ff 0afcd6e139ff
+f:floats               alone f9f06b46de03 925ed8c8067c 925ed8c8067c | after f:cessna e8f28e4bb019 925ed8c8067c 925ed8c8067c  FIRST-DIFF
+f:archaeopteryx_file   alone aad9e89977b9 aad9e89977b9 aad9e89977b9 | after f:floats 379fa617780c 379fa617780c 379fa617780c  FIRST-DIFF  SETTLED-DIFF
+f:dc3                  alone 397fbf70c2d8 397fbf70c2d8 397fbf70c2d8 | after f:archaeopteryx_file 397fbf70c2d8 397fbf70c2d8 397fbf70c2d8
+SETTLE 38 cards: first bake same 24, third bake same 34, stable by the 2nd bake 38
