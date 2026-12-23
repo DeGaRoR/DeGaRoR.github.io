@@ -64,7 +64,7 @@ console.log('WING stall AoA ' + (A_ST != null ? (A_ST * 57.3).toFixed(1) : '-') 
 console.log('PLANE ' + plane + ' ' + FILES[plane] + ' mass ' + f(sim.totalM, 0) + ' kg, Vs ' + f(sheet.Vs) + ' m/s, engines ' + (sim.eng ? sim.eng.length : 0) + ', damage ' + (sim.damage ? 'on' : 'n/a') + '; to ' + toId + ' ' + aTo.name + ' (' + aTo.len + ' m ' + (aTo.surf || '') + ', elev ' + f(aTo.elev, 0) + ')');
 
 // the place and the direction (as the page: placeAtLineup on the start field)
-function lineUp(a, x, z, hdg) { sim.reset(0); C.placeAtLineup(sim, a, { x, z, hdg }, W, def.refs); for (let i = 0; i < 120; i++) sim.step(1 / 60); if (typeof watchRest === "function") watchRest(); yldRest(); }
+function lineUp(a, x, z, hdg) { sim.reset(0); C.placeAtLineup(sim, a, { x, z, hdg }, W, def.refs); for (let i = 0; i < 120; i++) sim.step(1 / 60); if (typeof watchRest === "function") watchRest(); yldRest(); tkuRest(); }
 const FRZ = arg('freeze') ? arg('freeze').split('-').map(Number) : null, THR = arg('thr') ? arg('thr').split('@').map(Number) : null;
 const WATCH = arg('watch') ? (() => { const [bs, t0] = arg('watch').split('@'); return { b: bs.split(',').map(Number), t0: +t0 || 0, L0: {} }; })() : null;
 // (--yields=<n>: which members yield, * Deform 23 Dec - the solver counts yields but names none: each frame every member's
@@ -77,6 +77,18 @@ const yldTick = () => { if (!YLD || !YLD.L0 || !sim.damageCaps) return; const cp
   for (let i = 0; i < B.length; i++) { const A = B[i].a ?? B[i][0], Bb = B[i].b ?? B[i][1], L = Math.hypot(sim.p[A*3]-sim.p[Bb*3], sim.p[A*3+1]-sim.p[Bb*3+1], sim.p[A*3+2]-sim.p[Bb*3+2]), F = (B[i].k || 0) * (L - YLD.L0[i]);
     const cap = F > 0 ? (cp.FY ? cp.FY[i] : Infinity) : (cp.FC ? cp.FC[i] : Infinity); if (!(cap > 0) || !isFinite(cap)) continue; const r = Math.abs(F) / cap;
     if (r > YLD.pk[i]) { YLD.pk[i] = r; YLD.pkF[i] = F; } if (r >= 0.98) YLD.at[i]++; if (grew && r >= 0.90) YLD.inY[i]++; } };
+// (--takeup[=<dt>]: the ground roll, finely (* Deform 23 Dec, TOW TAKEUP's 4.4 -> 6.6 deg with the stab tie): every dt
+//  (default 0.1 s) to the lift-off - bank and pitch to 0.1 deg, the line, the roll rate, each wingtip's height above the
+//  ground (the nodes farthest left / right at the lineup) - and the gate's own read at the end: the worst |bank| and the
+//  nose's dip under its rest while V < 10 m/s (_tow_check.js TAKEUP), the lift-off)
+const TKU = process.argv.some(a => a === '--takeup' || a.startsWith('--takeup=')) ? { dt: +(arg('takeup') || 0.1) || 0.1, tips: null, bank: 0, down: 0, p0: null, done: false } : null;
+const tkuRest = () => { if (!TKU) return; const zR = sim.axes()[2], c = sim.cgPos(); let lo = Infinity, hi = -Infinity, iL = -1, iR = -1;
+  for (let i = 0; i < sim.n; i++) { const sx = (sim.p[i*3]-c[0])*zR[0] + (sim.p[i*3+1]-c[1])*zR[1] + (sim.p[i*3+2]-c[2])*zR[2]; if (sx < lo) { lo = sx; iL = i; } if (sx > hi) { hi = sx; iR = i; } } TKU.tips = [iL, iR]; };
+const tkuTick = (t, Vg, fr) => { if (!TKU || TKU.done || !TKU.tips) return; const xR = sim.axes()[0], zR = sim.axes()[2], pi = -Math.asin(Math.max(-1, Math.min(1, xR[1]))) * 57.3, bk = Math.asin(Math.max(-1, Math.min(1, zR[1]))) * 57.3;
+  if (TKU.p0 == null) TKU.p0 = pi; const base = Math.min(TKU.p0, 0); if (Vg < 10) { TKU.bank = Math.max(TKU.bank, Math.abs(bk)); TKU.down = Math.max(TKU.down, base - pi); }
+  if (fr % Math.max(1, Math.round(TKU.dt * 60)) === 0) { const th = i => sim.p[i*3+1] - W.terrainH(sim.p[i*3], sim.p[i*3+2]), om = sim.omega ? sim.omega() : [0, 0, 0];
+    console.log('TK ' + f(t, 2) + ' V ' + f(Vg, 2) + ' bank ' + f(bk, 1) + ' pitch ' + f(pi, 1) + ' roll ' + f((om[0] || 0) * 57.3, 1) + ' deg/s line ' + (line ? (line.on ? f((line.T || 0) / 1000, 3) : 'off') : '-') + ' kN tipL ' + f(th(TKU.tips[0]), 3) + ' tipR ' + f(th(TKU.tips[1]), 3) + ' m'); }
+  if (!sim.wheelsOnGround() && t > 1) { TKU.done = true; console.log('TAKEUP (the gate\'s read, V < 10 m/s): worst bank ' + f(TKU.bank, 2) + ' deg, nose ' + f(TKU.down, 2) + ' deg under its rest (' + f(TKU.p0, 1) + '); lift-off ' + f(t, 2) + ' s at ' + f(Vg, 2) + ' m/s'); } };
 const watchRest = () => { if (WATCH) for (const bi of WATCH.b) { const bm = def.beams[bi], A = bm.a ?? bm[0], B = bm.b ?? bm[1]; WATCH.L0[bi] = Math.hypot(sim.p[A*3]-sim.p[B*3], sim.p[A*3+1]-sim.p[B*3+1], sim.p[A*3+2]-sim.p[B*3+2]); } };
 // (the machine sheet handed as pilot_trace and the page do: without it the glider's field choice took a 15:1 stand-in and
 //  found the Glider Field out of reach - * Pilot, 23 Dec)
@@ -158,6 +170,7 @@ for (let fr = 0; fr < TMAX * 60; fr++) {
   if (D) { D.step(dt); car.step(dt); }
   if (sim.stats().bad) { R.bad = true; console.log('SIM BAD at ' + f(t) + ' s'); break; }
   const cg = sim.cgPos(), cv = sim.cgVel(), agl = cg[1] - W.terrainH(cg[0], cg[2]), Vg = Math.hypot(...cv);
+  tkuTick(t, Vg, fr);
   R.maxH = Math.max(R.maxH, agl);
   if (line && line.Tmax) R.lineMax = Math.max(R.lineMax, line.Tmax);
   if (!R.lift && t > 1 && !sim.wheelsOnGround()) { R.lift = { t, V: Vg, x: Math.hypot(cg[0] - x0, cg[2] - z0) }; console.log(f(t).padStart(6) + ' LIFT-OFF ' + f(Vg) + ' m/s, ' + f(R.lift.x, 0) + ' m from the start'); }
