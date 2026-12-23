@@ -295,6 +295,9 @@ const layoutCost = L => 1000 * (+L.screenLost || 0) + 10 * L.overflow.length + 5
 // the packer's three ways with the switch row: the bottom band kept for it, the strip laid first, nothing kept
 const PACK_MODES = [[false, true], [true, 'strip'], [true, true]];
 function layout(A, o) {
+  // WS-553: a fit that says layoutV 2 (new builds, a card re-laid out) takes the v2 rules; every other card lays out
+  // through the code below, byte for byte as it did
+  if (o && o.layoutV === 2) return layoutV2(A, o);
   if (o && Array.isArray(o.screens) && o.screens.length) {
     let best = null;
     for (const [fr, mode] of PACK_MODES) {
@@ -602,6 +605,322 @@ function placeExtras(A, o, L) {
     for (const k of left) L.extraOverflow.push('breaker:' + k);
     L.breakers = { rows, row: [].concat(...rows.map(r => r.row)), pitch: rows.length ? rows[0].pitch : CB_PITCH };
   }
+  return L;
+}
+// ---------------------------------------------------------------------------
+// LAYOUT V2 (WS-553, the user 23 Dec 2026, through A0): "It should give priority to the GPS screens though, then fit
+// the other dials ... GPS screens go first; pilot side prefers flight instruments, co-pilot side prefers engine
+// readings and navigation; external lights, internal lights, keys and push pull buttons do not have to line up. They
+// can be split in individual groups. They are mostly placed at the bottom; the magnetic compass should be off by
+// default; flaps should be pilot accessible; priority order is GPS, controls then dials ... If boards are very large,
+// like the DC3, arrange in clusters rather than spanning the whole width. A pilot cluster and a co pilot cluster."
+// Plan: D:/Dev/flydiy-notes/plans/DASH-EDITOR-2026-12-23.md, Part A. Only a fit with `layoutV: 2` comes here.
+//   1. THE SCREENS: a PFD on the pilot's line as high as it fits; the pair's MFD beside it toward the middle (on a
+//      wide board: the co-pilot cluster's line); a NAVIGATOR (portable / panel GPS) on the co-pilot side next to the
+//      middle (it is navigation); a single 10 in display put before the passenger on his line.
+//   2. THE CONTROLS, in small groups, each placed on its own as LOW as it fits near its anchor (they need not share a
+//      height): POWER (key, master, alt, avionics) the pilot's outboard side; OUTSIDE LIGHTS under the pilot; the
+//      INSIDE DIMMERS in the middle; the FLAP switch in the pilot's right hand's reach (V2.reach of his line, never
+//      past the middle of a two-seat panel); the BREAKERS low on the co-pilot side, in rows; the GEAR selector by its
+//      own rule (placeGear). A group that finds no room as one row is split in two, down to single items.
+//   3. THE DIALS into what is left: the T on the pilot's line (the flight group: the T, the G-meter, the clock in the
+//      pilot's zone), the engine group and the radio heads in the co-pilot's zone (a single seat or tandem: to the
+//      pilot's right, as before).
+//   4. A BOARD WIDER THAN V2.wide WITH A SEAT BESIDE THE PILOT: two clusters of at most V2.cluster, one centred on each
+//      seat's line, the middle left clear.
+// The zones are a strong preference (a score), not a wall: when the zoned pass leaves something off the dash, an
+// unzoned pass is tried and the one that loses less wins (a screen 1000, a control 100, a dial 10, a breaker 1).
+const V2 = { wide: 1.10, cluster: 0.55, reach: 0.35, twoSeat: 0.10, zoneK: 5, pitch: [0.030, 0.026] };
+function layoutV2(A, o) {
+  const a = layoutV2Pass(A, o, V2.zoneK);
+  if (!a.lossCost) return a;
+  const b = layoutV2Pass(A, o, 0);
+  return b.lossCost < a.lossCost ? b : a;
+}
+function layoutV2Pass(A, o, zoneK) {
+  o = o || {};
+  const items = o.items || [], side = o.side || 'pilot', pX0 = o.pilotX || 0;
+  const F = A.face || null;
+  const zFace = F ? F.zTop : (A.dashAftZ != null ? A.dashAftZ : A.zDash) - 0.004;
+  const hasDash = A.dashLip != null && A.dashTop != null;
+  const yTop = F ? F.yTop - PAN_INSET : hasDash ? A.dashTop - PAN_INSET : A.floorAt(A.zDash) + 0.42 + 0.135;
+  const yBot = F ? F.yBot + PAN_INSET : hasDash ? Math.min(A.dashLip + PAN_INSET, yTop - 0.090) : yTop - 0.270;
+  const xLim = F ? Math.max(0.16, F.xMax - PAN_INSET) : Math.max(0.16, A.halfW - 0.05);
+  const KO = Array.isArray(A.keepOut) ? A.keepOut : [];
+  const kept = (x0, x1, y0, y1) => KO.some(k => x1 > k.x0 && x0 < k.x1 && y1 > k.y0 && y0 < k.y1);
+  const has = k => items.includes(k);
+  // THE SEATS: the pilot's line; a seat beside him when he sits off the middle (a side-by-side cabin)
+  const xP = side === 'centre' ? 0 : pX0;
+  const twoSeat = side !== 'centre' && Math.abs(pX0) > V2.twoSeat;
+  const sP = xP > 1e-9 ? 1 : xP < -1e-9 ? -1 : 1;            // the pilot's side of the middle (+x: he sits on the left)
+  const xCo = twoSeat ? -pX0 : null;
+  const wide = twoSeat && 2 * xLim > V2.wide;
+  const half = V2.cluster / 2;
+  const sideOf = s => (s > 0 ? [0, xLim] : [-xLim, 0]);
+  const ZONE = {
+    pilot: wide ? [xP - half, xP + half] : twoSeat ? sideOf(sP) : null,
+    copilot: wide ? [xCo - half, xCo + half] : twoSeat ? sideOf(-sP) : null,
+  };
+  const outside = (zn, x0, x1) => (zn ? Math.max(0, zn[0] - x0, x1 - zn[1]) : 0);
+  // THE PLATE: its columns memoised by the millimetre, a rectangle or a circle ON it (inset, off the keep-outs)
+  const colMemo = new Map();
+  const colAt = x => { const q = Math.round(x * 1000); let c = colMemo.get(q); if (c === undefined) { c = F ? F.at(q / 1000) || null : null; colMemo.set(q, c); } return c; };
+  const rectOn = (x0, x1, y0, y1) => {
+    if (x0 < -xLim - 1e-6 || x1 > xLim + 1e-6 || y1 > yTop + 1e-6 || y0 < yBot - 1e-6) return false;
+    if (kept(x0, x1, y0, y1)) return false;
+    if (!F) return true;
+    const ns = Math.max(1, Math.ceil((x1 - x0) / 0.01));
+    for (let i = 0; i <= ns; i++) {
+      const x = x0 + (x1 - x0) * i / ns, c = colAt(x);
+      if (!c || Math.abs(c.x - x) > 0.03) return false;
+      if (y1 > c.y1 - PAN_INSET + 1e-6 || y0 < c.y0 + PAN_INSET - 1e-6) return false;
+    }
+    return true;
+  };
+  const dialOn = (cx, cy, r) => {
+    if (Math.abs(cx) + r > xLim + 1e-6 || cy + r > yTop + 1e-6 || cy - r < yBot - 1e-6) return false;
+    if (kept(cx - r, cx + r, cy - r, cy + r)) return false;
+    if (!F) return true;
+    for (const sN of [-1, -0.7, -0.35, 0, 0.35, 0.7, 1]) {
+      const c = colAt(cx + sN * r);
+      if (!c || Math.abs(c.x - (cx + sN * r)) > 0.03) return false;
+      const h = r * Math.sqrt(1 - sN * sN);
+      if (cy + h > c.y1 - PAN_INSET + 1e-6 || cy - h < c.y0 + PAN_INSET - 1e-6) return false;
+    }
+    return true;
+  };
+  // WHAT IS TAKEN: rectangles (a screen, a control's box with its tape) and circles (a dial), each with its own gap
+  const occ = [];
+  const takeRect = (x0, x1, y0, y1) => occ.push({ x0, x1, y0, y1 });
+  const rectClear = (x0, x1, y0, y1, g) => occ.every(b => (b.c
+    ? (() => { const nx = Math.max(x0, Math.min(b.cx, x1)), ny = Math.max(y0, Math.min(b.cy, y1)); return Math.hypot(nx - b.cx, ny - b.cy) >= b.r + g - 1e-9; })()
+    : !(x1 + g > b.x0 && x0 - g < b.x1 && y1 + g > b.y0 && y0 - g < b.y1)));
+  const dialClear = (cx, cy, r) => occ.every(b => (b.c
+    ? Math.hypot(b.cx - cx, b.cy - cy) >= b.r + r + GAP - 1e-9
+    : (() => { const nx = Math.max(b.x0, Math.min(cx, b.x1)), ny = Math.max(b.y0, Math.min(cy, b.y1)); return Math.hypot(nx - cx, ny - cy) >= r + GAP - 1e-9; })()));
+  const dials = [], switches = [], screens = [], overflow = [], extraOverflow = [], swLost = [];
+  let screenLost = 0, tBroken = false;
+
+  // ---- 1. THE SCREENS ----------------------------------------------------------------------------------------------
+  const lostScreens = [];
+  for (const S of (Array.isArray(o.screens) ? o.screens : [])) {
+    const w = +S.w, h = +S.h, nav = S.kind === 'portable' || S.kind === 'panel';
+    const pfd = screens.find(q => q.k === 'gps');
+    let xt = xP, zn = wide ? ZONE.pilot : null;
+    if (S.k === 'gps2') { xt = wide ? xCo : pfd ? pfd.cx - sP * (pfd.w / 2 + GAP + w / 2) : 0; zn = wide ? ZONE.copilot : null; }
+    else if (S.line === 'copilot') { xt = twoSeat ? xCo : -xP; zn = wide ? ZONE.copilot : null; }
+    else if (nav) { xt = twoSeat ? (wide ? xCo : -sP * (w / 2 + 0.02)) : xP - sP * 0.22; zn = ZONE.copilot; }
+    let best = null;
+    for (let cx = -xLim + w / 2; cx <= xLim - w / 2 + 1e-9; cx += 0.005)
+      for (let cy = yTop - h / 2; cy - h / 2 >= yBot - 1e-9; cy -= 0.005) {
+        const x0 = cx - w / 2, x1 = cx + w / 2, y0 = cy - h / 2, y1 = cy + h / 2;
+        if (!rectOn(x0, x1, y0, y1) || !rectClear(x0, x1, y0, y1, GAP)) continue;
+        const score = Math.abs(cx - xt) + 0.5 * (yTop - y1) + zoneK * outside(zn, x0, x1);
+        if (!best || score < best.score - 1e-12) best = { cx, cy, score };
+        break;                                        // the highest at this x is the best at this x
+      }
+    if (best) {
+      const rec = { k: S.k, cx: best.cx, cy: best.cy, w, h, sw: +S.sw || w * 0.8, sh: +S.sh || h * 0.75, line: S.line || 'pilot' };
+      screens.push(rec);
+      takeRect(rec.cx - w / 2, rec.cx + w / 2, rec.cy - h / 2, rec.cy + h / 2);
+    } else { lostScreens.push(S); screenLost++; }
+  }
+
+  // ---- 2. THE CONTROLS ---------------------------------------------------------------------------------------------
+  // the same switches the v1 row draws, the same conditions (G442.1 the key, WS-045 hand-propped, G318 / G2801 the
+  // avionics master, G371 the push-pulls, G2796 the fitted lights, G335 / WS-030 the flap switch)
+  const power = [];
+  if (!o.handProp || o.energyKind === 'battery') power.push({ k: 'key', kind: 'key', power: o.energyKind === 'battery' });
+  if (o.elec && o.elec.hasBus) {
+    power.push({ k: 'master', kind: 'rocker' });
+    if (o.elec.altA) power.push({ k: 'alt', kind: 'rocker' });
+    if ((o.radios || []).some(k => k === 'com' || k === 'xpdr') || o.avionics) power.push({ k: 'avionics', kind: 'rocker' });
+  }
+  const ext = (o.extLights || []).map(k => ({ k, kind: o.swStyle === 'pushpull' ? 'pushpull' : 'toggle', light: true }));
+  const intl = (o.intLights || []).map(k => ({ k, kind: 'knob', light: true }));
+  // a control's box about its centre, with its tape (v1's boxes: placeExtras / placeGear)
+  const hwOf = s => (s.kind === 'key' ? 0.022 : 0.013);
+  const yLoOf = s => (s.kind === 'flap' ? 0.024 : 0.016), yHiOf = s => (s.kind === 'flap' ? 0.046 : 0.032);
+  const flapBox = x => Math.abs(x - xP) <= V2.reach + 1e-9 && (!twoSeat || sP * x >= -0.02);
+  // a group as one row at a pitch, +x first (the tapes read left to right for the pilot), as LOW as it fits near its
+  // anchor; null when no place holds it
+  const placeRow = (list, anchor, zn, pitch, only) => {
+    const n = list.length, span = (n - 1) * pitch;
+    const yLo = Math.max(...list.map(yLoOf)), yHi = Math.max(...list.map(yHiOf));
+    let best = null;
+    for (let y = yBot + yLo; y + yHi <= yTop + 1e-9; y += 0.004)
+      for (let xs = -xLim + span + hwOf(list[n - 1]); xs - hwOf(list[0]) <= xLim + 1e-9 - 0; xs += 0.005) {
+        const x1 = xs + hwOf(list[0]), x0 = xs - span - hwOf(list[n - 1]);
+        if (x1 > xLim + 1e-6) break;
+        if (only && !only(xs - span / 2, y)) continue;
+        if (!rectOn(x0, x1, y - yLo, y + yHi) || !rectClear(x0, x1, y - yLo, y + yHi, 0.004)) continue;
+        const score = Math.abs(xs - span / 2 - anchor) + 1.5 * (y - yBot) + zoneK * outside(zn, x0, x1);
+        if (!best || score < best.score - 1e-12) best = { xs, y, x0, x1, yLo, yHi, score };
+      }
+    if (!best) return null;
+    const at = list.map((s, i) => Object.assign({ x: best.xs - i * pitch, y: best.y, pitch }, s));
+    takeRect(best.x0, best.x1, best.y - best.yLo, best.y + best.yHi);
+    return at;
+  };
+  // a group: one row at the usual pitch, then the tight one, then split in two (down to single items)
+  const placeGroup = (list, anchor, zn, only) => {
+    if (!list.length) return;
+    for (const p of V2.pitch) { const at = placeRow(list, anchor, zn, p, only); if (at) { switches.push(...at); return; } }
+    if (list.length === 1) { swLost.push(list[0].k); return; }
+    const m = Math.ceil(list.length / 2);
+    placeGroup(list.slice(0, m), anchor, zn, only);
+    placeGroup(list.slice(m), anchor, zn, only);
+  };
+  placeGroup(power, xP + sP * 0.12, ZONE.pilot);
+  if (o.flapSwitch) {
+    const fl = [{ k: 'flap', kind: 'flap' }], yMidP = (yTop + yBot) / 2, n0 = swLost.length;
+    placeGroup(fl, xP - sP * 0.15, ZONE.pilot, (x, y) => flapBox(x) && y <= yMidP);
+    if (swLost.length > n0) { swLost.pop(); placeGroup(fl, xP - sP * 0.15, ZONE.pilot, x => flapBox(x)); }
+  }
+  placeGroup(ext, xP - sP * 0.02, ZONE.pilot);
+  placeGroup(intl, twoSeat ? 0 : xP - sP * 0.12, null);
+  // the breakers: rows of their own, low on the co-pilot side (a collar and its tape: CB_HALF under, CB_UP over)
+  const cbWant = Array.isArray(o.breakers) ? o.breakers : [];
+  const cbRows = [];
+  const cbAnchor = twoSeat ? (wide ? xCo : -sP * 0.18) : xP - sP * 0.25;
+  const placeCb = list => {
+    if (!list.length) return;
+    for (const pitch of [CB_PITCH, CB_PITCH_MIN]) {
+      const n = list.length, span = (n - 1) * pitch;
+      let best = null;
+      for (let y = yBot + CB_HALF + 0.002; y + CB_UP <= yTop + 1e-9; y += 0.004)
+        for (let xs = -xLim + span + CB_HALF; xs + CB_HALF <= xLim + 1e-9; xs += 0.004) {
+          const x0 = xs - span - CB_HALF, x1 = xs + CB_HALF;
+          if (!rectOn(x0, x1, y - CB_HALF, y + CB_UP) || !rectClear(x0, x1, y - CB_HALF, y + CB_UP, 0.004)) continue;
+          const score = Math.abs(xs - span / 2 - cbAnchor) + 1.5 * (y - yBot) + zoneK * outside(ZONE.copilot, x0, x1);
+          if (!best || score < best.score - 1e-12) best = { xs, y, x0, x1, score };
+        }
+      if (best) {
+        const row = list.map((k, i) => ({ k, x: best.xs - i * pitch, y: best.y }));
+        cbRows.push({ y: best.y, pitch, row });
+        takeRect(best.x0, best.x1, best.y - CB_HALF, best.y + CB_UP);
+        return;
+      }
+    }
+    if (list.length === 1 || cbRows.length >= 8) { for (const k of list) extraOverflow.push('breaker:' + k); return; }
+    const m = Math.ceil(list.length / 2);
+    placeCb(list.slice(0, m)); placeCb(list.slice(m));
+  };
+  placeCb(cbWant.slice());
+  // the gear selector by its own rule, among what stands so far (the breakers as boxes it must clear)
+  let gear = null;
+  if (o.gearLever) {
+    const Lg = { yTop, yBot, xLim, dials: [], screens: screens.slice(), extraOverflow: [],
+                 switches: switches.concat(...cbRows.map(r => r.row.map(b => ({ x: b.x, y: b.y, kind: 'cb' })))) };
+    placeGear(A, o, Lg);
+    if (Lg.gear) { gear = Lg.gear; takeRect(gear.box.x0, gear.box.x1, gear.box.y0, gear.box.y1); }
+    else extraOverflow.push('gear');
+  }
+
+  // ---- 3. THE DIALS ------------------------------------------------------------------------------------------------
+  const BIG = new Set(['asi', 'ai', 'aiE', 'alt', 'dg', 'turn', 'vsi', 'tacho', 'gmeter']);
+  const rOf = k => (BIG.has(k) ? D_BIG / 2 : D_SMALL / 2);
+  const colW = D_BIG + GAP, rowH = D_BIG + GAP;
+  const aiKey = has('aiE') ? 'aiE' : (has('ai') ? 'ai' : null);
+  const radioKeys = (o.radios || []).filter(k => k === 'com' || k === 'xpdr' || k === 'nav');
+  const yLow = yBot;
+  const scan = (r, score) => {
+    let best = null;
+    for (let cx = -xLim + r; cx <= xLim - r + 1e-9; cx += 0.005)
+      for (let cy = yTop - r; cy - r >= yLow - 1e-9; cy -= 0.005) {
+        if (!dialClear(cx, cy, r) || !dialOn(cx, cy, r)) continue;
+        const sc = score(cx, cy);
+        if (!best || sc < best.score - 1e-12) best = { cx, cy, score: sc };
+        break;                                        // the highest at this x is the best at this x
+      }
+    return best;
+  };
+  const putDial = (k, cx, cy, r, group) => { dials.push({ k, cx, cy, r, group }); occ.push({ c: true, cx, cy, r }); };
+  // the T as one block on the pilot's line (only the fitted ones, no blanking holes - the glass panel's rule, G2808)
+  const tKeys = ['asi', 'alt', 'turn', 'dg', 'vsi'].filter(has).concat(aiKey ? [aiKey] : []);
+  const tPos = k => (k === aiKey ? T_KEYS.ai : T_KEYS[k]);
+  let tDone = false;
+  if (tKeys.length >= 2) {
+    const rows = tKeys.some(k => tPos(k)[1] === 1) ? 2 : 1, R0 = D_BIG / 2;
+    let best = null;
+    for (let ax = -xLim; ax <= xLim + 1e-9; ax += 0.005)
+      for (let ay = yTop - R0; ay - R0 - (rows - 1) * rowH >= yLow - 1e-9; ay -= 0.005) {
+        let ok = true;
+        for (const k of tKeys) {
+          const [c, rr] = tPos(k), cx = ax + (1 - c) * colW, cy = ay - rr * rowH;
+          if (!dialClear(cx, cy, R0) || !dialOn(cx, cy, R0)) { ok = false; break; }
+        }
+        if (!ok) continue;
+        const sc = Math.abs(ax - xP) + 0.7 * (yTop - ay - R0) + zoneK * outside(ZONE.pilot, ax - colW - R0, ax + colW + R0);
+        if (!best || sc < best.score - 1e-12) best = { ax, ay, score: sc };
+        break;
+      }
+    if (best) {
+      for (const k of tKeys) { const [c, rr] = tPos(k); putDial(k, best.ax + (1 - c) * colW, best.ay - rr * rowH, R0, 't'); }
+      tDone = true;
+    }
+  }
+  tBroken = tKeys.length >= 2 && !tDone;
+  // each other dial at the clear place nearest its group (its first dial, or the group's anchor for the first),
+  // highest under the crown, in its zone
+  const GROUP = { asi: 't', alt: 't', turn: 't', dg: 't', vsi: 't', ai: 't', aiE: 't', gmeter: 't', clock: 't',
+                  tacho: 'eng', fuel: 'eng', oilP: 'eng', oilT: 'eng', volts: 'eng', hobbs: 'eng',
+                  com: 'radio', xpdr: 'radio', nav: 'radio' };
+  const navScreen = screens.find(q => q.k === 'gps' && (Array.isArray(o.screens) ? o.screens : []).some(S => S.k === 'gps' && (S.kind === 'portable' || S.kind === 'panel')));
+  const ANCHOR = {
+    t: xP,
+    eng: twoSeat ? (wide ? xCo : -sP * 0.15) : xP - sP * 0.25,
+    radio: navScreen ? navScreen.cx : twoSeat ? (wide ? xCo : -sP * 0.30) : xP - sP * 0.40,
+  };
+  const ZG = { t: ZONE.pilot, eng: ZONE.copilot, radio: ZONE.copilot };
+  const order = (tDone ? [] : [aiKey, 'asi', 'alt', 'turn', 'dg', 'vsi']).concat(['gmeter', 'clock'])
+    .concat(['tacho', 'fuel', 'oilP', 'oilT', 'volts', 'hobbs'])
+    .filter((k, i, a) => k && has(k) && a.indexOf(k) === i).concat(radioKeys);
+  for (const k of order) {
+    const r = rOf(k), g = GROUP[k] || k, head = dials.find(d => d.group === g);
+    const best = scan(r, (cx, cy) => 0.7 * (yTop - cy - r) + (head ? Math.hypot(cx - head.cx, cy - head.cy) : Math.abs(cx - ANCHOR[g])) +
+      zoneK * outside(ZG[g], cx - r, cx + r));
+    if (best) putDial(k, best.cx, best.cy, r, g);
+    else overflow.push(k);
+  }
+  for (const d of dials) delete d.group;
+  // the compass on the coaming, in the middle (v1's rule, G442.4f): only when the list asks for it (v2's tiers do not)
+  if (has('compass')) {
+    const r = 0.070 / 2, cx = 0;
+    const zc = (A.dashAftZ != null ? A.dashAftZ : zFace) + 0.045;
+    const coam = A.dashTopAt ? A.dashTopAt(cx, 0.05, zc - 0.03, zc + 0.03) : hasDash ? A.dashTop : yTop + PAN_INSET;
+    dials.push({ k: 'compass', cx, cy: coam + r * 0.5 + 0.002, r, coaming: true, z: zc });
+  }
+  // a load the dash had no room for is not fitted, so neither is its breaker (G2808): its collar leaves the row
+  const notFitted = new Set(overflow.concat(lostScreens.map(S => S.k)));
+  for (const rw of cbRows) rw.row = rw.row.filter(b => !notFitted.has(b.k));
+  const rowsLeft = cbRows.filter(rw => rw.row.length);
+  // ---- a screen the plate could not hold: a portable's cradle on the glareshield or its side arm (placeExtras) -----
+  const L0 = { dials, switches: switches.concat(...rowsLeft.map(r => r.row.map(b => ({ x: b.x, y: b.y, kind: 'cb' })))),
+               screens: screens.slice(), yTop, yBot, xLim, zFace, side, overflow: [], extraOverflow: [] };
+  if (lostScreens.length) {
+    placeExtras(A, { screens: lostScreens, pilotX: o.pilotX }, L0);
+    for (const q of L0.screens) if (!screens.includes(q)) screens.push(q);
+    extraOverflow.push(...L0.extraOverflow);
+  }
+  // the extent, the switch-under-a-dial count and the plane, as layoutCore publishes them
+  const onPanel = dials.filter(d => !d.coaming).map(d => ({ cx: d.cx, cy: d.cy, hx: d.r, hy: d.r }))
+    .concat(screens.filter(q => !q.coaming && !q.side).map(q => ({ cx: q.cx, cy: q.cy, hx: q.w / 2, hy: q.h / 2 })));
+  const extent = onPanel.length ? {
+    x0: Math.min(...onPanel.map(d => d.cx - d.hx)), x1: Math.max(...onPanel.map(d => d.cx + d.hx)),
+    y0: Math.min(...onPanel.map(d => d.cy - d.hy)), y1: Math.max(...onPanel.map(d => d.cy + d.hy)), z: zFace } : null;
+  const swClash = switches.filter(s => dials.some(d => !d.coaming && Math.abs(s.x - d.cx) < d.r + 0.008 && s.y > d.cy - d.r - SW_DROP + 1e-9 && s.y < d.cy + d.r) ||
+    screens.some(q => !q.coaming && !q.side && s.x > q.cx - q.w / 2 - 0.008 && s.x < q.cx + q.w / 2 + 0.008 && s.y > q.cy - q.h / 2 - 0.008 && s.y < q.cy + q.h / 2 + 0.008)).length;
+  const lostScr = extraOverflow.filter(k => k === 'gps' || k === 'gps2').length;
+  const lossCost = 1000 * lostScr + 100 * (swLost.length + (extraOverflow.includes('gear') ? 1 : 0)) + 10 * overflow.length +
+    extraOverflow.filter(k => /^breaker:/.test(k)).length;
+  const L = { dials, switches, ext: extent, zFace, yTop, yBot, yMid: (yTop + yBot) / 2, xLim, overflow, xT: xP, side, compact: false,
+              screens, screenLost, glass: screens.length > 0, swClash, tBroken,
+              plane: F ? { zTop: F.zTop, yTop: F.yTop, tilt: F.tilt } : null,
+              breakers: { rows: rowsLeft, row: [].concat(...rowsLeft.map(r => r.row)), pitch: rowsLeft.length ? rowsLeft[0].pitch : CB_PITCH },
+              extraOverflow, swLost, lossCost,
+              v2: { twoSeat, wide, xP, xCo, zone: ZONE, zoned: zoneK > 0 } };
+  if (gear) L.gear = gear;
   return L;
 }
 function layoutCore(A, o, flexRow, glass) {
@@ -1558,7 +1877,7 @@ function paintAtlas(g, faces, units, o) {
   }
 }
 
-const API = { UNITS, FACES, REST, scaleOf, angleOf, angleOfDisp, layout, placeExtras, placeGear, gearLamps, GEAR_GATE, GEAR_LAMP_DX, GEAR_LAMP_R, ATLAS_W, ATLAS_H, SLOT, COLS, slotRect, faceUV,
+const API = { UNITS, FACES, REST, scaleOf, angleOf, angleOfDisp, layout, layoutV2, V2, placeExtras, placeGear, gearLamps, GEAR_GATE, GEAR_LAMP_DX, GEAR_LAMP_R, ATLAS_W, ATLAS_H, SLOT, COLS, slotRect, faceUV,
               PAINT, paintAtlas, postIrrAt, D_BIG, D_SMALL, GAP, niceStep, dispToSI };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.PANEL_GEN = API;

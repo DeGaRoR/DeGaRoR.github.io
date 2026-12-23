@@ -1636,6 +1636,10 @@ const GATES = [
   // cockpit's switches reaching them, the face's 4 Hz repaint (no readback, no allocation: a --expose-gc child), the
   // unit and the breakers on the validated dashes, the bay's battery at the fit's size; --selftest. ~30 s.
   { id: 'GPSFACE', file: '_gpsface_check.js', tier: 'core', wall: 160 },
+  // WS-553 PANELRULES: the dash's v2 layout rules on six cards (the GPS first, the controls in low groups, the flaps in
+  // the pilot's reach, the flight group before the pilot and the engine before the passenger, the compass off a tier's
+  // list, two clusters on the DC-3's board, deterministic; layoutV only at 2); --selftest. ~1 min.
+  { id: 'PANELRULES', file: '_panelrules_check.js', tier: 'core', wall: 180 },
   // world contract (appended: keeps the battery log prefix diffable)
   { id: 'WORLD', file: 'test_world.js', tier: 'core' },
   { id: 'HYDRO', file: 'test_hydro.js', tier: 'core' },

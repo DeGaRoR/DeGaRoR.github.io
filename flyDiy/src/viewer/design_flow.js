@@ -618,6 +618,10 @@ function bakeBirth(sel, over) { return D().designBake(sel, over); }
 function birthApply(arch) {
   try {
     const spec = bakeBirth(arch.sel, arch.over);
+    // WS-553: A NEW AEROPLANE LAYS ITS DASH OUT WITH THE V2 RULES (the screens, then the controls in groups, then the
+    // dials; no compass on a tier's list). Written here, at the app's birth only: GATE ARCHETYPES composes through
+    // designBake and keeps its cards' bytes; the roster moves to v2 by its own ready, with the card tables
+    spec.systems = Object.assign({}, spec.systems || {}, { layoutV: 2 });
     // A BIRTH IS THE ONE LOAD THAT WANTS THE COWL FIT (2026-09-05): the cowl
     // starter is silent on a load, so the card asks once through the cowl
     // layer's door — answered only for a STYLED architecture (radial, turbine)
