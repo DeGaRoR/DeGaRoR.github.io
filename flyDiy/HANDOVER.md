@@ -323080,3 +323080,11 @@ work well".
     steps stay word for word behind the switch. GATE STORY drives the parked T2 and runs on to the end; GATE UISMOKE checks
     the parked panel; GATE CANDIDATES pins the missing export all. To un-park storage: both switches to false, the button
     back in body.html.
+- WS-551-2 (A0, 23 Dec, the same grey the user reported - "On the phone, all my fiches are greyed out"): the menu's FICHE
+  for an OFFICIAL plane opened untouched from the plane list (no save) opens the game's baked fiche (media/fiches, the
+  Fleet tile's own), through FICHE_BOARD.show. Changed since it was opened, it is the player's build: "Save it first".
+  - The rule is one pure function, garage.js ficheMenu: a saved plane opens its own fiche (certified now, or one kept),
+    never the baked one; a saved plane whose certificate no longer holds reads "Changed since its certificate" (the
+    Fleet's words); greyed until WS-550's drawOpen is there. GATE PLANEFICHE runs ficheMenu on its own (6 cases, 3 breaks).
+  - The list row is listedRow (only while the plane on the stand is the one opened, as the fiche's ctx and the retake
+    use it). A candidate from the pool is not a list row: it stays greyed until saved.
