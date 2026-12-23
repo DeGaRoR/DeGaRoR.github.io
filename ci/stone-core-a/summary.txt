@@ -1,4 +1,4 @@
-RUNNING stone-core-a
+RUNNING stone-core-a: batch 1 of 1 since 2026-12-23T20:07:35Z
 COVERIDLE (not run yet)
 NIGHTVISIBILITY (not run yet)
 NIGHTEXPOSURE (not run yet)
