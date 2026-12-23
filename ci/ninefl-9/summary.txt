@@ -1,1 +1,17 @@
-CLAIMED by helper 19 at 2026-12-23T11:07:19Z; RUNNING
+RUNNING — partial (6 pending): DONE ninefl-9 on 9ca9ef5df: PASS 0 / FAIL 0 / NO VERDICT 0 of 6
+
+== per gate (all shards), GATE lines word for word ==
+-- WS109: pending
+   (no section yet)
+-- NINESTRIPS: pending
+   (no section yet)
+-- STOL: pending
+   (no section yet)
+-- PILOTMATRIX: pending
+   (no section yet)
+-- ALTIPORT: pending
+   (no section yet)
+-- APSMOOTH: pending (run alone at --jobs=1, timeout 10800 s; log gates_apsmooth.log)
+   (no section yet)
+
+== every FAIL / REGRESSED row word for word (per shard) ==

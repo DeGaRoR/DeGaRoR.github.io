@@ -1,0 +1,24 @@
+job: ninefl-9 (* Pilot)
+ref: 9ca9ef5df55afd7bcff42b42fe922010099889af ; git rev-parse HEAD in the worktree: 9ca9ef5df55afd7bcff42b42fe922010099889af
+build (from flyDiy/): node tools/build.js > build.log ; exit code 0 (not committed)
+copy: cp tools/run_gates.js tools/run_gates_long.js; sed -i "/id: 'APSMOOTH'/s/timeout: 1800_000/timeout: 10800_000/" tools/run_gates_long.js   (sed exit 0; only that row differs)
+edited row: 1176:  { id: 'APSMOOTH', file: '_apsmooth_check.js', tier: 'full', timeout: 10800_000, weight: 4, wall: 600 },
+1) node tools/run_gates.js --no-build --jobs=2 --verbose --only=WS109,NINESTRIPS,STOL,PILOTMATRIX,ALTIPORT > ../ci/ninefl-9/gates.log 2>&1
+   exit code (running) ; UTC 2026-12-23T11:07:49Z -> (running)
+2) node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=APSMOOTH > ../ci/ninefl-9/gates_apsmooth.log 2>&1   (alone)
+   exit code (not finished) ; UTC (not started) -> (not finished)
+UTC start (build): 2026-12-23T11:07:44Z
+nproc 4 ; node v22.24.0 ; memory 16087 MB ; ran beside: nothing (the earlier jobs were finished and their worktrees removed before this one started)
+git status --porcelain (worktree):
+ D flyDiy/career_core.67203272.js
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/lab/index.html
+ M flyDiy/lab/sw.js
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+?? ci/
+?? flyDiy/build.log
+?? flyDiy/career_core.b39daf35.js
+?? flyDiy/tools/run_gates_long.js
