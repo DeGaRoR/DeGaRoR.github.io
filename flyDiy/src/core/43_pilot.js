@@ -6449,7 +6449,15 @@ function makePilot(sim, def, world, opts) {
             // (NINE-STRIPS, 21 Dec: ...and onto a slope 0.6 over it: at 0.4 over the STOL Cessna sat on that cap from 46 m to its touch 66 m up Top of the World's
             // 15 %, bled 18.5 -> 16.6 m/s and met the rising ground at 2.53 m/s)
             const thrUp = onSlope ? 0.6 : (ap.feelFld && !ap.stolFld) ? (A.feelThrUp ?? 0.1) : (!ap.stolFld && highThrust) ? (A.flareHiThrUp ?? 0.15) : 0.4;
-            engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'SET', { pitch: thC, bank: flBank, thr: clamp(flThr0 + (A.flareStolP ?? 0.25) * (eS + (onSlope ? clamp(-0.7 * flAF, 0, 1.5) : 0)) + flWI, thLo, Math.min(1, flThr0 + thrUp)) });
+            let thF = clamp(flThr0 + (A.flareStolP ?? 0.25) * (eS + (onSlope ? clamp(-0.7 * flAF, 0, 1.5) : 0)) + flWI, thLo, Math.min(1, flThr0 + thrUp));
+            // NINE-STRIPS-FLARE 7 (23 Dec, GATE WS109 jodel:w4:student, ninefl-js): THE TORQUE'S ROLL STOPS THE POWER'S RISE. Onto Mountainside the
+            // student's flare brought the power 0.44 -> 0.70 at 19-21 m/s and 23 deg of nose; the slow wing rolled 1 -> 33 deg in 1.2 s, met the
+            // slope and the Jodel went over (master: the same arrival on less power, upright). The wings rolled past the flare's own bank limit by
+            // more than 6 deg (flRollMax 0.10 rad): no more power than the throttle has now; past twice that it comes back to the threshold's (the
+            // 9 Nov feel arrival's ground loop, the same torque, capped the feel flare at +0.1)
+            const phE = Math.abs(phRaw) - flBank, rMx = A.flRollMax ?? 0.10;
+            if (phE > rMx) { thF = Math.min(thF, phE > 2 * rMx ? Math.max(thLo, Math.min(c.thr, flThr0)) : c.thr); if (!ap.flRollSaid) { ap.flRollSaid = true; say('flare-roll', 'the wing ' + Math.round(phE * 57.3) + ' deg off in the flare on ' + c.thr.toFixed(2) + ' of power - no more power until it is level'); } }
+            engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'SET', { pitch: thC, bank: flBank, thr: thF });
           }
           else engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'IDLE', { pitch: thC, bank: 0.10, idle: A.flareThr ?? 0 });
         }
