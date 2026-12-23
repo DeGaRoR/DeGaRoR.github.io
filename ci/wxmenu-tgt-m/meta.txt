@@ -1,0 +1,4 @@
+job: wxmenu-tgt-m (* World · airfields, A0's order: the weather menu to a ready; via WORKER-2). ref 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master), a BUILT commit: not built here. Their one 28-gate --jobs=3 run split into four lines (lines.txt), each its own background task, capped at 100 min; a gate with no GATE line or a cut shard reruns once alone --jobs=1; WXMENU missing on master: left out of L02
+checkout 30bc6dbc9c454b9a806e1f44de43fb22984d394e in /workspace/wtfix; git status --porcelain after checkout: clean (built as committed; not built here)
+L01: HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e, checked; nproc 4, loadavg 0.74 1.70 2.25 1/156 5622; start 2026-12-23T11:59:45Z
+L01: end 2026-12-23T12:26:24Z
