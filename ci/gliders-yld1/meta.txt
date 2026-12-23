@@ -1,0 +1,13 @@
+== tie: ref 7955735e4 = 7955735e4480597bb3f9020dee93481a2662970e (claude/gliders-stabtie-trial2, with the stab tie)
+HEAD 7955735e4480597bb3f9020dee93481a2662970e
+start 2026-12-23T10:13:34Z
+build: build exit 0, never committed; build 86a357188be7
+end 2026-12-23T10:20:19Z
+== notie: ref 2eff0d9bd = 2eff0d9bdf54c94ae131a3e1ee579f47d31247b3 (claude/gliders-ls4gear-trial2, without it)
+HEAD 2eff0d9bdf54c94ae131a3e1ee579f47d31247b3
+start 2026-12-23T10:06:36Z
+build: build exit 0, never committed; build b81aae566766
+end 2026-12-23T10:13:12Z
+nproc 4; node v22.23.5
+Each ref built in its own throwaway worktree (build output in build_<side>.log), nothing committed; then from its flyDiy: export FLYDIY_JOIN_NOCACHE=1; mkdir -p ci/gliders-yld1; timeout 1500 node tools/glider_probe.js archae winch w23 --T=400 --trace --dt=2 --yields=15 > ci/gliders-yld1/tie.log 2>&1; echo "== tie rc=$?"; grep -E "^END|^YIELDS|^  Y " ci/gliders-yld1/tie.log | cut -c1-260  (notie the same with notie.log).
+Note: the tie side ran twice. The first run (09:59-10:06Z) printed its lines (stdout_tie_firstrun.txt) but my copy step looked in the wrong folder and its tie.log went with its worktree. I reran it (10:13-10:20Z) and that run's tie.log is the one here; its printed lines are identical to the first run's.

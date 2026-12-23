@@ -1,0 +1,9 @@
+== tie rc=0
+END archae winch: phase STOPPED, outcome completed; at w2 (38 m from its centre), surface 5, wet ?; breaks 0, yields 1922, crashed false, gPeak 2.4; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.37; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPP
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 6 members
+  Y 48 S0TL-S1TR fus atCap 184 inYield 3 peak 1.88x cap (-0.552 kN)
+  Y 45 S0TR-S1TR fus atCap 152 inYield 3 peak 1.86x cap (-0.660 kN)
+  Y 44 S0TL-S1TL fus atCap 113 inYield 3 peak 1.73x cap (-0.614 kN)
+  Y 49 S0TR-S1TL fus atCap 145 inYield 2 peak 1.71x cap (-0.502 kN)
+  Y 46 S0TL-S1BL fus atCap 3121 inYield 0 peak 1.68x cap (-0.588 kN)
+  Y 47 S0TR-S1BR fus atCap 3074 inYield 0 peak 1.67x cap (-0.584 kN)
