@@ -64,3 +64,8 @@ For each side, in its own worktree: cd flyDiy && node tools/build.js (uncommitte
   node tools/run_gates.js --no-build --only=ROCKMAP,COVERBOOT,FRAMECOST,COVER,GFX --verbose --jobs=1 > <worktree root>/ci/rockmap-black-1/<branch|master>.txt 2>&1
   (the branch output is branch.txt, the master output is master.txt). Run the branch first, then master, never both at once. Push branch.txt as soon as it ends.
 summary.txt: each gate's GATE line, branch | master (no GATE line = NO VERDICT, a throw or a kill is never a pass); every FAIL row word for word, each marked "branch only", "master only" or "both" (FRAMECOST is known red on master: name its branch-only rows). End with ROCKMAPBLACK1 DONE. Keep your turn open while it runs (poll in ≤10-min steps); end with a one-line result.
+
+=== ROUND 5 (19:28Z): ws575-rp-1, for * World · water (node only). Out: claude/ci-results-ws575-rp-1 (hyphen). Commit ONLY ci/ws575-rp-1/ files; built files are NEVER committed or pushed.
+Ref: git fetch origin claude/water-mirror-rp-1; a worktree --detach ff318a967d289bfc8514800f1ca19f72136403c1 (check HEAD). Fetch deep enough for COMMITHYGIENE's merge-base (git fetch --deepen=200 origin master if needed).
+From flyDiy/: node tools/build.js (uncommitted), then node tools/run_gates.js --no-build --jobs=1 --verbose --only=WATER,PROGRAMS,COMMITHYGIENE > ../ci/ws575-rp-1/gates.log 2>&1 (--verbose added so passing gates print their rows).
+summary.txt: each gate's GATE line and its PASS/FAIL rows, word for word, gate by gate (no GATE line = NO VERDICT). End with WS575RP1 DONE. Keep your turn open while it runs; end with a one-line result.
