@@ -5,16 +5,18 @@ MASTERFETCH origin/master = 099066c8f57582858efb8130f9151e255a528e32 (2026-12-23
 === build exit=0
 LINE 01/4 start 17:03:53, batch 1 of 4, from the repo root (built above): node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=CARDCORPUS,CARDFUTURE,CARDFUZZ,CARDNAME
 LINE 01 exit 1, 94 s | 4 GATE lines, 2 FAIL
+LINE 02/4 start 17:05:30, batch 2 of 4, from the repo root (built above): node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=BUILD,SAVE,COMMITHYGIENE,PLANELISTS
+LINE 02 exit 0, 8 s | 4 GATE lines, 0 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   CARDCORPUS       FAIL       line 01: GATE CARDCORPUS: FAIL
   CARDFUTURE       PASS       line 01: GATE CARDFUTURE: PASS
   CARDFUZZ         FAIL       line 01: GATE CARDFUZZ: FAIL
   CARDNAME         PASS       line 01: GATE CARDNAME: PASS
-  BUILD            NOT RUN YET (line 02)
-  SAVE             NOT RUN YET (line 02)
-  COMMITHYGIENE    NOT RUN YET (line 02)
-  PLANELISTS       NOT RUN YET (line 02)
+  BUILD            PASS       line 02: GATE BUILD: PASS
+  SAVE             PASS       line 02: GATE SAVE: PASS
+  COMMITHYGIENE    PASS       line 02: GATE COMMITHYGIENE: PASS
+  PLANELISTS       PASS       line 02: GATE PLANELISTS: PASS
   SPECFIX          NOT RUN YET (line 03)
   JOINPARITY       NOT RUN YET (line 03)
   GARAGEFIRST      NOT RUN YET (line 03)
@@ -22,4 +24,4 @@ LINE 01 exit 1, 94 s | 4 GATE lines, 2 FAIL
   PLAYER           NOT RUN YET (line 04)
   BETA             NOT RUN YET (line 04)
 
-SO FAR: PASS 2 / FAIL 2 / NO VERDICT 0
+SO FAR: PASS 6 / FAIL 2 / NO VERDICT 0
