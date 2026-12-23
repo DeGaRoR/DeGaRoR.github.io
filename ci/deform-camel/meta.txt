@@ -1,0 +1,1 @@
+job deform-camel; side /workspace/wt/cm 66fcf15676 built; cert reference /workspace/wt/sz 68ffa3a9a6 built; nproc 4 node v22.24.0; runs shared the box with deform-launch's certdump (timings not clean)

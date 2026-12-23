@@ -1,0 +1,23 @@
+DONE deform-camel: first break (a) 6.17 g (b) 6.17 g vs 6.55 today; +19.69 kg (both).
+
+NEITHER GETS BACK TO 6.55 g. The first break at 6.17 g comes from the certificate's stamps, not from the members' ceilings. Sizing raises a member's physics ceiling,
+but its STAMP stays at the certificate's ask. Sized, the wire/fitting 473 WF-WF breaks at its ask-based stamp 15.82 kN, against a ceiling of 23.64. In the same
+frame (t 7.02 s, 6.17 g) the unsized WB-WB wing bonds break at stamps of 5.57 / 5.99 kN, against ceilings of 55.7 / 59.9 kN.
+Unsized, 473's stamp was its physics ceiling 15.68 kN (ceiling below the ask), and it broke at 6.55 g.
+Asking more rounds, a larger cap or tol 1.0 cannot move a stamp above the ask, so the first break stays at 6.17 g. (In deform-sizing2 the k-unchanged variant
+also had its first break at 6.17, so it is not 473's added stiffness either.)
+
+Side: origin/claude/deform-sizing-wip 66fcf15676 (built; _size_probe --tol). Certificate check first: the Camel's genCertify on 66fcf15676 (GEN_CERT_V 9) vs
+68ffa3a9a6 (V 8) is bit-identical: sha256 of Ft, Fc, byT, byC and the 51 case names are all equal (out/certeq_*.json). The launch cases do not touch it.
+
+(a) --tol=1.0 --rounds=5 --cap=4 | (b) --tol=1.0 --rounds=8 --cap=8. The results are IDENTICAL:
+  sized 73 members; empty 557.17 -> 576.86 kg (+19.69, +3.5 %); kgByClass fittings +17.16, wing +2.38, tail +0.09, fuselage 0
+  rounds' under-counts (a) 73 / 4 / 4 / 4 / 4 / 4; (b) 73 / 4 x 8; stillUnder 4, atCap 0. The 4 that never settle are the elevator members HR-HF 509/555 and HB-HF 511/557
+    (map x1.19-1.20): r = 1.000 in compression, i.e. hovering just above tol 1.0. Each growth pulls its own ask up with its stiffness (out/still_b.json). They do not break first.
+  destroy (the probe): BROKE AT 6.59 g -> BROKE AT 6.36 g
+  destroy (sz2 replica, genFicheDestroy with the def's own certificate; the replica matched the official verdict on every side):
+    unsized: breakAt (first break) 6.55, brokeAt 6.59 (wing0R:root); first broken 473 WF-WF wire/fitting, tension, stamp 15.68 / ceiling 15.68 kN
+    sized  : breakAt 6.17, brokeAt 6.36 (wing1R:interplane); first broken (D.firstBreak) 473 WF-WF wire/fitting, sized r 1.49, stamp 15.82 / ceiling 23.64 kN, tension;
+             in break order at t 7.02 s: WB-WB wing/bond unsized (5.57/55.72), WB-WB wing/bond unsized (5.99/59.87), 473 WF-WF r1.49 (15.82/23.64), WR-WR wire/fitting
+             r1.70 (12.57/27.02), WF-WF r1.49 - all in the same frame.
+Files: sz2c.js (sz2.js + --tol/--rounds/--cap), still.js, certeq.js; out/a.json b.json (replica records), map_a/b.json, probe_a/b.jsonl (+ .log), still_b.json.
