@@ -3,5 +3,6 @@ start 2026-12-23T03:57:34Z
 build: build exit 0, never committed; build b44a000bac79
 end 2026-12-23T04:46:03Z
 master side HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master; its committed build, nothing built) start 2026-12-23T04:46:18Z
+master side end 2026-12-23T05:26:18Z
 nproc 4; node v22.23.5
-job cmd as sent ran with these changes: the build step's output kept in build.log (not /dev/null); run_gates given --no-build --jobs=2 --verbose (the tree was just built by the job's own first step; run_gates' default is 4 jobs plus a rebuild; WORKER-5 runs --jobs=2); the job's 'timeout 2400' kept as sent. A first start at 03:4xZ failed on a full disk (no worktree) and was restarted 03:57Z.
+job cmd as sent ran with these changes: the build step's output kept in build.log (not /dev/null); run_gates given --no-build --jobs=2 --verbose on both sides (the card tree was just built by the job's first step; master runs its committed build; run_gates' default is 4 jobs plus a rebuild); the job's 'timeout 2400' kept as sent on both sides. A first start at 03:4xZ failed on a full disk and was restarted 03:57Z.

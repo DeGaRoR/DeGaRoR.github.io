@@ -1,5 +1,14 @@
-RUNNING (partial) - gliders-lam1 (* Game, USER-ASKED, WS-558), card ref 0b15e0942918585023431c3a6d41b850201feaa7, built, never committed; master side 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 running now.
-CARD gates: the job's own 'timeout 2400' cut the run (gates card rc=124): DRAG PASS (its GATE line); DESIGNCHECK, DERIVED, CARDDRAG, DRAGROWS, WINGFLEX: NO VERDICT (no GATE line; DERIVED's shards were running). The kernel also OOM-killed one process at ~04:42Z while two DERIVED shards ran (which one is not known). WORKER-5 reruns each cut gate alone, without the cap, after the master side, and pushes it on top.
+RUNNING (partial) - gliders-lam1 (* Game, USER-ASKED, WS-558): card 0b15e0942918585023431c3a6d41b850201feaa7 (built, never committed) vs master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (its committed build).
+The job's own 'timeout 2400' cut BOTH gate runs (rc=124) while DERIVED's shards ran:
+  gate         card        master
+  DRAG         PASS        PASS
+  DESIGNCHECK  NO VERDICT  NO VERDICT
+  DERIVED      NO VERDICT  NO VERDICT
+  CARDDRAG     NO VERDICT  NO VERDICT
+  DRAGROWS     NO VERDICT  NO VERDICT
+  WINGFLEX     NO VERDICT  NO VERDICT
+FAIL rows: none on either side (no gate printed one before the cut).
+Next, at the owner's word: the card's cut gates are rerun as gliders-lam2 on c05cd1f60 (its own branch); the master side's five cut gates are rerun here alone without the cap after lam2, and pushed on top. The kernel OOM-killed one process at ~04:42Z during the card run (which one is not known).
 
 stdout (word for word):
 polar ls4 rc=0
