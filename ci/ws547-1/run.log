@@ -1,26 +1,13 @@
 HEADCHECK git rev-parse HEAD = 822c4ab48407b5d79f003dab97dbb4d30036b600 = the job's ref 822c4ab48407b5d79f003dab97dbb4d30036b600
-MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T02:22:54Z)
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T04:55:28Z)
 === node flyDiy/tools/build.js
-tools/flight_core.js (5269.8 KB), index.html (21375.2 KB), dev.html (153.8 KB), career_core.17fcaf6d.js (687.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 34f9d246feb0 (498 named inputs), 2724 ms
+tools/flight_core.js (5269.8 KB), index.html (21375.2 KB), dev.html (153.8 KB), career_core.17fcaf6d.js (687.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 34f9d246feb0 (498 named inputs), 2213 ms
 === build exit=0
-=== CMD 2026-12-23T02:22:57Z: O=$PWD/ci/ws547-1; mkdir -p $O; cd flyDiy; echo "LINE 1 start $(date -u +%T): A 822c4ab48 (built above), from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=PHYSPAGES,PLANEFICHE,MEDIA,COMMITHYGIENE,SNAPSHOTS,SIMWORKER"; node tools/run_gates.js --no-build --jobs=2 --verbose --only=PHYSPAGES,PLANEFICHE,MEDIA,COMMITHYGIENE,SNAPSHOTS,SIMWORKER > $O/L1.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/L1.log | cut -c1-80; echo "LINE 1 exit $e"; bash /tmp/claude-0/s/347597138356/scratchpad/q/w547_push.sh
-LINE 1 start 02:22:57: A 822c4ab48 (built above), from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=PHYSPAGES,PLANEFICHE,MEDIA,COMMITHYGIENE,SNAPSHOTS,SIMWORKER
-GATE MEDIA: PASS
-GATE COMMITHYGIENE: PASS
-GATE SIMWORKER: PASS
-GATE PLANEFICHE: PASS
-GATE PHYSPAGES: FAIL (4)
-GATE SNAPSHOTS: PASS
-LINE 1 exit 1
-remote: 
-remote: Create a pull request for 'claude/ci-results-ws547-1' on GitHub by visiting:        
-remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-ws547-1        
-remote: 
-=== CMD exit=0 2026-12-23T02:25:19Z
-=== CMD 2026-12-23T02:25:19Z: O=$PWD/ci/ws547-1; cd flyDiy; echo "LINE 3 start $(date -u +%T): A, from flyDiy/: node tools/fiche_physics_bake.js --perf (stdout: bake_stdout.txt), then every changed media/fiches/**/physics.json and media/fiches/index.json into ci/ws547-1/bake/ with the same paths"; node tools/fiche_physics_bake.js --perf > $O/bake_stdout.txt 2>&1; e=$?; tail -2 $O/bake_stdout.txt; git status --porcelain --untracked-files=all -- media/fiches | awk '{print $2}' | sed 's#^flyDiy/##' | grep -E "(^|/)physics\.json$|^media/fiches/index\.json$" > $O/bake_files.txt; n=0; while read -r f; do mkdir -p $O/bake/$(dirname $f); cp $f $O/bake/$f; n=$((n+1)); done < $O/bake_files.txt; echo "copied $n changed files"; git checkout -q -- media/fiches; git clean -fdq -- media/fiches; echo "LINE 3 exit $e"; bash /tmp/claude-0/s/347597138356/scratchpad/q/w547_push.sh
-LINE 3 start 02:25:19: A, from flyDiy/: node tools/fiche_physics_bake.js --perf (stdout: bake_stdout.txt), then every changed media/fiches/**/physics.json and media/fiches/index.json into ci/ws547-1/bake/ with the same paths
-list_113                             powered  Vy 146 km/h 4.5 m/s, top 215 km/h 16.0 s
-fiche_physics_bake --perf: 43 written, 0 failed
-copied 43 changed files
-LINE 3 exit 0
-=== CMD exit=0 2026-12-23T02:32:00Z
+=== CMD 2026-12-23T04:55:31Z: O=$PWD/ci/ws547-1; mkdir -p $O; git fetch -q origin claude/ci-results-ws547-1 && R=$(git rev-parse FETCH_HEAD) && git archive $R ci/ws547-1 | tar -x -C $PWD --exclude=ci/ws547-1/run.log --exclude=ci/ws547-1/meta.txt --exclude=ci/ws547-1/summary.txt; git show $R:ci/ws547-1/run.log > $O/run_lines13.log; echo "LINE 0 start $(date -u +%T): lines 1 and 3 kept from $R (L1.log, bake/, bake_stdout.txt; their run.log as run_lines13.log)"; ls $O | paste -sd" "; echo "LINE 0 exit 0"
+LINE 0 start 04:55:31: lines 1 and 3 kept from 6488d02a82cfae21cc942782ee3daf9687653edb (L1.log, bake/, bake_stdout.txt; their run.log as run_lines13.log)
+L1.log bake bake_files.txt bake_stdout.txt meta.txt run.log run_lines13.log
+LINE 0 exit 0
+=== CMD exit=0 2026-12-23T04:55:31Z
+=== CMD 2026-12-23T04:55:31Z: O=$PWD/ci/ws547-1; cd flyDiy; echo "LINE 2.1 start $(date -u +%T): A, the core tier, chunk 1 of 10 (43 gates): node tools/run_gates.js --no-build --jobs=2 --verbose --only=<chunk 1>"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates.js --no-build --jobs=2 --verbose --only=COVERIDLE,NIGHTVISIBILITY,NIGHTEXPOSURE,INTROSCENE,INTROSTATE,PACKINPUTS,HULLWARM,COOKWAIT,FLIGHTEVIDENCE,WINDRASTER,SCENEDETAIL,GROUNDQUERY,PLOTQUERY,PATCHBOUNDS,PACECADENCE,EVENWAIT,STEADY20,SCENERYLIGHTS,AA,POSTFX,INPUT,ATMOS,HYPOT,BEAMSIMD,SUBSTEP,PACE,FLIGHTREC,AUDIO,BOOMBOX,MIXLEAD,DAY,CLOCK,CLOCKBAKE,CLIMATE,WEATHERPLAN,SOILWET,FOG,ATMO,FMIST,CLOUD,CLOUDSOFT,CLOUDGHOST,FARSLOTS > $O/core_A_00.log 2>&1; e=$?; echo "LINE 2.1 exit $e | $(grep -cE '^GATE [A-Z0-9_-]+: (PASS|FAIL)' $O/core_A_00.log) GATE lines, $(grep -cE '^GATE [A-Z0-9_-]+: FAIL' $O/core_A_00.log) FAIL | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"; bash /tmp/claude-0/s/347597138356/scratchpad/q/w547_push.sh
+LINE 2.1 start 04:55:31: A, the core tier, chunk 1 of 10 (43 gates): node tools/run_gates.js --no-build --jobs=2 --verbose --only=<chunk 1>
+LINE 2.1 exit 0 | 43 GATE lines, 0 FAIL | memory kills 0
