@@ -1,0 +1,21 @@
+$ GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=EXPERIENCE,CERTPACE,DMGWIND,DMGNOSE,DMGFALL,DMGCLUSTERS
+start 2026-12-23T12:24:19Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
+[run_gates] 0/6 jobs done · running DMGWIND 30 s
+[run_gates] 0/6 jobs done · running DMGWIND 60 s
+[run_gates] 0/6 jobs done · running DMGWIND 90 s
+[run_gates] 0/6 jobs done · running DMGWIND 120 s
+[run_gates] 0/6 jobs done · running DMGWIND 150 s
+[run_gates] 0/6 jobs done · running DMGWIND 180 s
+[run_gates] 0/6 jobs done · running DMGWIND 210 s
+[run_gates] 0/6 jobs done · running DMGWIND 240 s
+[run_gates] 0/6 jobs done · running DMGWIND 270 s
+[run_gates] 0/6 jobs done · running DMGWIND 300 s
+[run_gates] 0/6 jobs done · running DMGWIND 330 s
+[run_gates] 0/6 jobs done · running DMGWIND 360 s
+[run_gates] 0/6 jobs done · running DMGWIND 390 s
+[run_gates] 0/6 jobs done · running DMGWIND 420 s
+[run_gates] 0/6 jobs done · running DMGWIND 450 s
+[run_gates] 0/6 jobs done · running DMGWIND 480 s
+[run_gates] 0/6 jobs done · running DMGWIND 510 s
+[run_gates] 0/6 jobs done · running DMGWIND 541 s
+[run_gates] 0/6 jobs done · running DMGWIND 571 s

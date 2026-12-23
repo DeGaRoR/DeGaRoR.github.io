@@ -360,12 +360,12 @@ SKIS             line23  FAIL
     row:   FAIL builds/candidates/carbon_cub_ss.json: def 253f2cd8daa1, sheet 924834f2cdda, 300 steps fb7e5546378d (base 951fb723ce84 / 924834f2cdda / fb7e5546378d)
 WORKSHOP         line23  PASS
     GATE WORKSHOP: PASS
-EXPERIENCE       line24  PENDING
-CERTPACE         line24  PENDING
-DMGWIND          line24  PENDING
-DMGNOSE          line24  PENDING
-DMGFALL          line24  PENDING
-DMGCLUSTERS      line24  PENDING
+EXPERIENCE       line24  PENDING (line running)
+CERTPACE         line24  PENDING (line running)
+DMGWIND          line24  PENDING (line running)
+DMGNOSE          line24  PENDING (line running)
+DMGFALL          line24  PENDING (line running)
+DMGCLUSTERS      line24  PENDING (line running)
 DMGINST          line25  PENDING
 DMGFPS           line25  PENDING
 DMGINTEGRITY     line25  PENDING
