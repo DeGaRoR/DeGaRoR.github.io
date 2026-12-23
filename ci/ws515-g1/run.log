@@ -445,3 +445,10 @@ SHARD 2/3: 4 of 13 heavy jobs
 [run_gates] 5/20 jobs done · running TOUR/0 566 s, TOUR/1 414 s
 [run_gates] 5/20 jobs done · running TOUR/0 596 s, TOUR/1 444 s
 [run_gates] 5/20 jobs done · running TOUR/0 627 s, TOUR/1 474 s
+[run_gates] 5/20 jobs done · running TOUR/0 657 s, TOUR/1 504 s
+[run_gates] 5/20 jobs done · running TOUR/0 687 s, TOUR/1 534 s
+[run_gates] 5/20 jobs done · running TOUR/0 717 s, TOUR/1 564 s
+[run_gates] 5/20 jobs done · running TOUR/0 747 s, TOUR/1 594 s
+[run_gates] 5/20 jobs done · running TOUR/0 777 s, TOUR/1 624 s
+# CUT: the container restarted at ~01:58 UTC and killed this run (5/20 jobs done; GATE lines printed: STOL, PILOT 0-2/3). Re-run below for the gates without a GATE line.
+### RE-RUN (helper, after the container restart): the gates still without a GATE line
