@@ -1,7 +1,7 @@
 JOB reds-ws189-5m-1
 SHA 419e47b2d42889d8f05b5e938ef08a4b47c17e16 (fresh worktree /workspace/wt/r5m, full history; HEAD checked)
 UTC start 2026-12-23T00:14:36Z
-UTC end 
+UTC end 2026-12-23T02:27:13Z
 nproc 4
 node v22.24.0
 memory peak used 6927 MB of 16087 MB; browser processes seen: 0
