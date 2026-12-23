@@ -1,0 +1,14 @@
+PLANE ls4 mass 541.9 kg, S 0.00 m^2, span 15.00 m, AR 0.0, Vs 22.66 m/s, stall AoA 15.1 deg
+AXIAL ROWS (CdA m^2): swet 9.4851, L 6.0668, frontal 0.5674, vol 1.2372, f 7.1380, FF 1.1828, boxK 1.0582, cdWet 0.0045, body 0.0534, screen 0.0100, junct 0.0210, gear 0.0167, stol 0.0046, axial 0.1012
+SHAKEDOWN {"Vs":22.51,"LD":22.84,"LDbest":24.36,"VbestLD":29.62}
+   V    CL     L/D   sink   CdA total  axial  surfaces  (elliptic induced e0.9)  surf-minus-induced (the profile)
+ 18.0  (past 0.85 of the stall AoA)
+ 20.0  (past 0.85 of the stall AoA)
+ 22.0  (past 0.85 of the stall AoA)
+ 24.0      -   22.0   1.09    0.6850  0.1012   0.5839        0.0000          0.5839  (CD0-ish -)
+ 26.0      -   23.4   1.11    0.5482  0.1012   0.4470        0.0000          0.4470  (CD0-ish -)
+ 28.0      -   24.2   1.16    0.4578  0.1012   0.3566        0.0000          0.3566  (CD0-ish -)
+ 30.0      -   24.4   1.23    0.3960  0.1012   0.2949        0.0000          0.2949  (CD0-ish -)
+ 33.0      -   23.7   1.39    0.3361  0.1012   0.2349        0.0000          0.2349  (CD0-ish -)
+ 36.0      -   22.4   1.61    0.2992  0.1012   0.1980        0.0000          0.1980  (CD0-ish -)
+ 40.0      -   20.1   1.99    0.2697  0.1012   0.1685        0.0000          0.1685  (CD0-ish -)

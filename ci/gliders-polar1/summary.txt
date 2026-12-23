@@ -1,0 +1,37 @@
+DONE - gliders-polar1 (* Game, USER-ASKED, WS-524), ref ec295db6beddc28efba9012b49aea27850e59f34, built (exit 0), never committed. ls4.log, archae.log, ls4_keys.log whole.
+Note from the logs: the PLANE lines read S 0.00 m^2 and AR 0.0 for both, while ls4_keys.log's GEN NUM gives Sw 10.62 and AR 21.18; the 'CL' and 'CD0-ish' columns read '-' and the elliptic-induced column 0.0000 on every row.
+
+stdout (word for word):
+ls4 rc=0
+PLANE ls4 mass 541.9 kg, S 0.00 m^2, span 15.00 m, AR 0.0, Vs 22.66 m/s, stall AoA 15.1 deg
+AXIAL ROWS (CdA m^2): swet 9.4851, L 6.0668, frontal 0.5674, vol 1.2372, f 7.1380, FF 1.1828, boxK 1.0582, cdWet 0.0045, body 0.0534, screen 0.0100, junct 0.0210, gear 0.0167, stol 0.0046, axial 0.1012
+SHAKEDOWN {"Vs":22.51,"LD":22.84,"LDbest":24.36,"VbestLD":29.62}
+   V    CL     L/D   sink   CdA total  axial  surfaces  (elliptic induced e0.9)  surf-minus-induced (the profile)
+ 18.0  (past 0.85 of the stall AoA)
+ 20.0  (past 0.85 of the stall AoA)
+ 22.0  (past 0.85 of the stall AoA)
+ 24.0      -   22.0   1.09    0.6850  0.1012   0.5839        0.0000          0.5839  (CD0-ish -)
+ 26.0      -   23.4   1.11    0.5482  0.1012   0.4470        0.0000          0.4470  (CD0-ish -)
+ 28.0      -   24.2   1.16    0.4578  0.1012   0.3566        0.0000          0.3566  (CD0-ish -)
+ 30.0      -   24.4   1.23    0.3960  0.1012   0.2949        0.0000          0.2949  (CD0-ish -)
+ 33.0      -   23.7   1.39    0.3361  0.1012   0.2349        0.0000          0.2349  (CD0-ish -)
+ 36.0      -   22.4   1.61    0.2992  0.1012   0.1980        0.0000          0.1980  (CD0-ish -)
+ 40.0      -   20.1   1.99    0.2697  0.1012   0.1685        0.0000          0.1685  (CD0-ish -)
+archae rc=0
+PLANE archae mass 165.9 kg, S 0.00 m^2, span 13.00 m, AR 0.0, Vs 11.57 m/s, stall AoA 15.7 deg
+AXIAL ROWS (CdA m^2): swet 8.2563, L 5.5469, frontal 0.6121, vol 1.1362, f 6.2831, FF 1.2576, boxK 1.0582, cdWet 0.0140, body 0.1538, screen 0.0250, junct 0.0210, gear 0.0182, stol 0.0077, axial 0.2436
+SHAKEDOWN {"Vs":11.44,"LD":15.95,"LDbest":17.28,"VbestLD":15.12,"VsFlap":10.63,"VsRatio":0.92}
+   V    CL     L/D   sink   CdA total  axial  surfaces  (elliptic induced e0.9)  surf-minus-induced (the profile)
+ 18.0      -   16.1   1.12    0.5094  0.2436   0.2658        0.0000          0.2658  (CD0-ish -)
+ 20.0      -   13.3   1.51    0.5014  0.2436   0.2578        0.0000          0.2578  (CD0-ish -)
+ 22.0      -   11.0   2.01    0.5014  0.2436   0.2578        0.0000          0.2578  (CD0-ish -)
+ 24.0      -    9.2   2.61    0.5014  0.2436   0.2578        0.0000          0.2578  (CD0-ish -)
+ 26.0      -    7.8   3.32    0.5014  0.2436   0.2578        0.0000          0.2578  (CD0-ish -)
+ 28.0      -    6.8   4.14    0.5014  0.2436   0.2578        0.0000          0.2578  (CD0-ish -)
+ 30.0      -    5.9   5.09    0.5014  0.2436   0.2578        0.0000          0.2578  (CD0-ish -)
+ 33.0      -    4.9   6.78    0.5014  0.2436   0.2578        0.0000          0.2578  (CD0-ish -)
+ 36.0      -    4.1   8.80    0.5014  0.2436   0.2578        0.0000          0.2578  (CD0-ish -)
+ 40.0      -    3.3  12.07    0.5014  0.2436   0.2578        0.0000          0.2578  (CD0-ish -)
+GEN KEYS Vs ClMax3D Sw AR cBar mass Sh Sv hAR vAR gearDCdA braceDCdA tailBraceDCdA plant drag span planes xLEmac gap stagger decalage aStall VsMeas VsFlap aStallLdg alphaCruise LD liftSplit deAppr W alphaAppr VApprClean alphaApprClean LDappr dragAppr TavailAppr alphaTD gammaClimb
+GEN NUM {"Vs":22.656327483945333,"ClMax3D":1.5916793469357653,"Sw":10.623332091453003,"AR":21.179795384634886,"cBar":0.7353846153846152,"mass":541.9165965386406,"Sh":0.8861726533707216,"Sv":0.9246691705420029,"hAR":7.027088983394029,"vAR":1.6509684149929567,"gearDCdA":-0.08,"braceDCdA":0,"tailBraceDCdA":0,"span":15,"xLEmac":1.47025,"aStall":0.2530727415391778,"VsMeas":22.510309647619696,"VsFlap":22.510309647619696,"aStallLdg":0.2530727415391778,"alphaCruise":0.03406852789313226,"LD":22.83555147227066,"deAppr":0.04665748371510301,"W":5316.201812044065,"alphaAppr":0.05631950397534818,"VApprClean":32.2,"alphaApprClean":0.05631950397534818,"LDappr":23.97020497890852,"dragAppr":221.78285974534592,"TavailAppr":1,"alphaTD":0.1549152185143031,"gammaClimb":0.004}
+PARAMS KEYS name viewDist powerplant engine nEngines engTilt engines prop energy water airbrake substeps polarWing polarTail polarFin polarWings elevTau rudTau ailTau downwash downwashModel induction flaps stabTrim sparSpacing fusCdA fusCdAAft bodyMunk tailEta twSteer brakeN retract tyre ap gen
