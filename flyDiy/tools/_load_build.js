@@ -90,7 +90,9 @@ function rawOf(x, patch) {
   return j;
 }
 function gameSpecFull(rawIn) {
-  const raw0 = (rawIn && rawIn.spec && typeof rawIn.spec === 'object') ? rawIn.spec : rawIn;
+  // CARD CONTRACT (phase 1): the spec's version, else the envelope's - the game's own reader (66d_card.js cardSpecOf, garage.js
+  // unwrap); a file that wrote only the envelope's v runs its migrators here as in the page
+  const raw0 = (rawIn && rawIn.spec && typeof rawIn.spec === 'object') ? require(path.join(T, 'flight_core.js')).cardSpecOf(rawIn) : rawIn;
   // a BIRTH envelope (`birth`) rides to the child as a marker the child strips before anything reads the spec
   let raw = rawIn && rawIn.birth ? Object.assign({ __birth: 1 }, raw0) : raw0;
   // HULL-B8: a tile's `after` doors by name (designApply's `afters`: the rod's fit, the hull's), opened once before

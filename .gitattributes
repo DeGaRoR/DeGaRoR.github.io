@@ -10,3 +10,7 @@
 # So the shipped asset store is declared binary outright.
 flyDiy/media/** -text
 *.bin binary
+
+# THE CARD CORPUS (A0 22 Dec): frozen plane files, byte for byte - their sha256 is pinned (GATE CARDCORPUS); no clone
+# setting may rewrite a line ending in them
+flyDiy/tools/fixtures/card_corpus/*.card -text
