@@ -1,2 +1,2 @@
-PARTIAL deform-w4-skinshear: probes running (B and F, 25 of 74 builds each at this push); F gates running; B gates, (2) LS4 and the summary to come.
+PARTIAL deform-w4-skinshear: probes 36 of 74 builds each side. The container restarted at about 01:40 UTC and killed every process: the probes were resumed from build 37 (rows already written are kept); the F gate run was killed at 6/16 jobs (its log kept as f_run_killed_by_restart.log, no verdicts taken from it) and restarted from the start. B gates, (2) LS4 and the summary to come.
 Nothing here is a result yet: table/ is the rows done so far.
