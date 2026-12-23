@@ -1,0 +1,13 @@
+job id: pilot-bs-a (from * Pilot via WORKER-7): the student Jodel's w4 capsize, prefix bisect
+runner: WORKER-7b (cloud, spawned by WORKER-7)
+bs0 = 26ee03a39a69bddd70ba46314a1c312d44e528ac (reds-2 base before pilotreds-1, control)
+bs1 = 88cb560c765822a8c21d76759ed42744bc493c16 (+ pilotreds-1 up to c0efb2e30)
+bs2 = eb951f33913b01523478558abfc49d6fc399e9bc (+ up to b1414d48e)
+nproc: 4; node: v22.24.0
+start UTC: 2026-12-23T14:53:36Z
+commands per ref, one ref at a time, each in its own fresh detached worktree, from flyDiy/:
+  node tools/build.js   (log bsN_build.log; never committed)
+  node tools/run_gates.js --no-build --jobs=3 --verbose --only=WS109 > ../ci/pilot-bs-a/<bsN>_ws109.log 2>&1
+bs0 26ee03a39a69bddd70ba46314a1c312d44e528ac: HEAD checked (2026-12-23T14:53:36Z)
+bs0 build rc=0 build b3eae070482b (2026-12-23T14:53:38Z)
+bs0 WS109 run_gates rc=0 end 2026-12-23T15:05:56Z

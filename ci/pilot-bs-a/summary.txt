@@ -1,0 +1,26 @@
+RUNNING pilot-bs-a - WS109 on bs0/bs1/bs2, one ref at a time (built locally each, build not committed)
+(amendment from * Pilot via WORKER-7, received ~15:08Z: skip bs0 if not started - bs0 was already running since 14:53Z, so it was kept and finished; then bs1, bs2)
+
+== bs0 (26ee03a39a69bddd70ba46314a1c312d44e528ac): bs0_ws109.log
+  '..' persona lines:
+      .. chinook:w2:expert:w2: completed, 0 GA (124 s)
+      .. chinook:w2:student:w2: rejected-takeoff, 0 GA (50 s)
+      .. pa18f:SEA:student:SEA: completed, 0 GA (110 s)
+      .. c172:HOME:student: completed, 0 GA (162 s)
+      .. jodel:w4:expert: completed, 0 GA (297 s)
+      .. jodel:w4:student: completed, 0 GA (278 s)
+      .. jodel:HOME:expert: completed, 0 GA (165 s)
+      .. jodel:tw_ski:expert: completed, 0 GA (211 s)
+      .. jodel:tw_ski:student: completed, 0 GA (203 s)
+      .. cub:HOME:expert: completed, 0 GA (97 s)
+      .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (276 s)
+  jodel:w4 ok/FAIL lines:
+      ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+      ok   4 jodel:w4:expert completed (no capsize)  (completed)
+      ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
+      ok   4 jodel:w4:student completed (no capsize)  (completed)
+  GATE lines:
+    shard 0/4: GATE WS109: PASS
+    shard 1/4: GATE WS109: PASS
+    shard 2/4: GATE WS109: PASS
+    shard 3/4: GATE WS109: PASS
