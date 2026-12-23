@@ -1,0 +1,36 @@
+DONE planes-wf3b-4: POINT 1 7a4bed598 (before engrows-1): build exit 0, probe exit 1, 12 PROBE lines POINT 2 90a50484c (the engrows-1 merge): build exit 0, probe exit 1, 12 PROBE lines
+
+planes-wf3b-4 (Planes, the WHY): each SHA in its own fresh worktree, the probe file written in from 9519a587d (claude/scratch-wf3b; read first: it writes only with --rebase, not used), node tools/build.js (never committed), from flyDiy/ node tools/_scratch_wf_probe.js --verbose --only='skymaster|pushPull|c172'. Logs whole: point1_*.log, point2_*.log.
+HEADCHECK git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 = the job's ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T02:17:52Z)
+LINE 1/1 start 02:17:52: two SHAs, each its own fresh worktree: git show 9519a587d:flyDiy/tools/_scratch_wf_probe.js into it, node tools/build.js, node tools/_scratch_wf_probe.js --verbose --only='skymaster|pushPull|c172'
+POINT 1 7a4bed598 (before engrows-1): build exit 0, probe exit 1, 12 PROBE lines
+POINT 2 90a50484c (the engrows-1 merge): build exit 0, probe exit 1, 12 PROBE lines
+LINE 1 exit 0
+
+# the per-card lines, (1) 7a4bed598 before / (2) 90a50484c the engrows-1 merge:
+  (1)  arch c172 braced semi 5.50 m | park-jig -0.17 % | 1 g-park 4.5 cm = 0.81 % (band <= 1) | linearity 1.78
+  (2)  arch c172 braced semi 5.50 m | park-jig -0.17 % | 1 g-park 4.5 cm = 0.81 % (band <= 1) | linearity 1.78
+  (1)  arch skymaster braced semi 5.50 m | park-jig -0.09 % | 1 g-park 2.8 cm = 0.50 % (band <= 1) | linearity 2.78
+  (2)  arch skymaster braced semi 5.50 m | park-jig -0.09 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 2.70
+  (1)  arch pushPull braced semi 5.50 m | park-jig -0.08 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 2.42
+  (2)  arch pushPull braced semi 5.50 m | park-jig -0.08 % | 1 g-park 2.8 cm = 0.51 % (band <= 1) | linearity 4.27
+
+# every PROBE line, side by side (line by line in order; = where both are the same word for word):
+  =     PROBE M 995.6 kg xCG 0.683 xF 0.439 xR 1.254 aF 0.701 raw 0.701 nodes 111 heavy: CGE@162.9@-0.86 S1BL@65.2@0.95 S1BR@65.2@0.95 WF@56.9@0.4 WF@56.9@0.4 S0BL@52.3@0 S0BR@52.3@0 WR@40.7@1.21 WR@40.7@1.21 S2BL@30.8@1.85
+  =     PROBE park 83.89 cm | 1g 4.47 (spread 0.00) | 1.5g 6.22 (0.00) | 2g 7.96 (0.00) | 3g 11.41 | bad 0
+  (1)   PROBE M 918.5 kg xCG 1.141 xF 1.171 xR 1.971 aF 1.000 raw 1.037 nodes 118 heavy: CGE@155.9@-0.25 CGE@155.9@1.46 S1BL@64@0.62 S1BR@64@0.62 S2BL@35.9@1.4 S2BR@35.9@1.4 WF@29.4@1.17 WF@29.4@1.17 WR@21.7@1.97 WR@21.7@1.97
+  (2)   PROBE M 873.6 kg xCG 1.158 xF 1.166 xR 1.966 aF 1.000 raw 1.009 nodes 118 heavy: CGE@137.4@-0.25 CGE@137.4@1.46 S1BL@63.1@0.62 S1BR@63.1@0.62 S2BL@35.1@1.4 S2BR@35.1@1.4 WF@29.3@1.17 WF@29.3@1.17 WR@21.6@1.97 WR@21.6@1.97
+  (1)   PROBE park 87.46 cm | 1g 2.75 (spread 0.01) | 1.5g 5.95 (0.01) | 2g 7.66 (0.01) | 3g 16.08 | bad 0
+  (2)   PROBE park 87.45 cm | 1g 2.72 (spread 0.01) | 1.5g 5.72 (0.01) | 2g 7.33 (0.01) | 3g 10.85 | bad 0
+  (1)   PROBE M 939.2 kg xCG 1.063 xF 1.127 xR 1.927 aF 1.000 raw 1.080 nodes 124 heavy: CGE@155.9@-0.25 CGE@155.9@1.46 S1BL@65.8@0.62 S1BR@65.8@0.62 S0TL@45.1@0 S0TR@45.1@0 S2BL@35@1.4 S2BR@35@1.4 ENGL@13.5@-0.49 ENGR@13.5@-0.49
+  (2)   PROBE M 894.1 kg xCG 1.076 xF 1.121 xR 1.921 aF 1.000 raw 1.057 nodes 124 heavy: CGE@137.4@-0.25 CGE@137.4@1.46 S1BL@64.9@0.62 S1BR@64.9@0.62 S0TL@45.1@0 S0TR@45.1@0 S2BL@34.3@1.4 S2BR@34.3@1.4 ENGL@13.5@-0.49 ENGR@13.5@-0.49
+  (1)   PROBE park 87.50 cm | 1g 2.70 (spread 0.00) | 1.5g 5.19 (0.00) | 2g 6.53 (0.00) | 3g 9.16 | bad 0
+  (2)   PROBE park 87.49 cm | 1g 2.78 (spread 0.00) | 1.5g 4.04 (0.00) | 2g 11.89 (0.02) | 3g 67.60 | bad 0
+  =     PROBE M 1069.5 kg xCG 1.090 xF 0.891 xR 1.706 aF 0.756 raw 0.756 nodes 117 heavy: CGE@162.9@-0.36 S1BL@111.1@1.1 S1BR@111.1@1.1 WF@57.8@0.85 WF@57.8@0.85 S2BL@57@1.8 S2BR@57@1.8 WR@41.3@1.66 WR@41.3@1.66 S1TL@20.4@1.1
+  =     PROBE park 79.07 cm | 1g 5.12 (spread 0.06) | 1.5g 7.32 (0.06) | 2g 9.52 (0.06) | 3g 13.91 | bad 0
+  =     PROBE M 1069.5 kg xCG 1.090 xF 0.891 xR 1.706 aF 0.756 raw 0.756 nodes 117 heavy: CGE@162.9@-0.36 S1BL@111.1@1.1 S1BR@111.1@1.1 WF@57.8@0.85 WF@57.8@0.85 S2BL@57@1.8 S2BR@57@1.8 WR@41.3@1.66 WR@41.3@1.66 S1TL@20.4@1.1
+  =     PROBE park 79.07 cm | 1g 5.12 (spread 0.06) | 1.5g 7.32 (0.06) | 2g 9.52 (0.06) | 3g 13.91 | bad 0
+  =     PROBE M 1069.5 kg xCG 1.090 xF 0.891 xR 1.706 aF 0.756 raw 0.756 nodes 117 heavy: CGE@162.9@-0.36 S1BL@111.1@1.1 S1BR@111.1@1.1 WF@57.8@0.85 WF@57.8@0.85 S2BL@57@1.8 S2BR@57@1.8 WR@41.3@1.66 WR@41.3@1.66 S1TL@20.4@1.1
+  =     PROBE park 48.09 cm | 1g 93.43 (spread 3.03) | 1.5g 103.72 (3.03) | 2g 112.31 (3.03) | 3g 126.65 | bad 0
+  (12 PROBE lines in (1), 12 in (2))

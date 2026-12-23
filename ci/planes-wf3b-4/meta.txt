@@ -1,0 +1,10 @@
+job planes-wf3b-4
+ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 -> 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start 2026-12-23T02:17:52Z
+nproc 4
+build 0
+cwd /workspace/wt-job-planes-wf3b-4
+cmd:
+O=$PWD/ci/planes-wf3b-4; mkdir -p $O; echo "LINE 1/1 start $(date -u +%T): two SHAs, each its own fresh worktree: git show 9519a587d:flyDiy/tools/_scratch_wf_probe.js into it, node tools/build.js, node tools/_scratch_wf_probe.js --verbose --only='skymaster|pushPull|c172'"; bash /tmp/claude-0/s/347597138356/scratchpad/q/wf3b4.sh $O; echo "LINE 1 exit 0"
+HEADCHECK git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 = the job's ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+end 2026-12-23T02:22:29Z

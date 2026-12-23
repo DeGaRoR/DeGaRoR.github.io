@@ -1,0 +1,8 @@
+HEADCHECK git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 = the job's ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T02:17:52Z)
+=== CMD 2026-12-23T02:17:52Z: O=$PWD/ci/planes-wf3b-4; mkdir -p $O; echo "LINE 1/1 start $(date -u +%T): two SHAs, each its own fresh worktree: git show 9519a587d:flyDiy/tools/_scratch_wf_probe.js into it, node tools/build.js, node tools/_scratch_wf_probe.js --verbose --only='skymaster|pushPull|c172'"; bash /tmp/claude-0/s/347597138356/scratchpad/q/wf3b4.sh $O; echo "LINE 1 exit 0"
+LINE 1/1 start 02:17:52: two SHAs, each its own fresh worktree: git show 9519a587d:flyDiy/tools/_scratch_wf_probe.js into it, node tools/build.js, node tools/_scratch_wf_probe.js --verbose --only='skymaster|pushPull|c172'
+POINT 1 7a4bed598 (before engrows-1): build exit 0, probe exit 1, 12 PROBE lines
+POINT 2 90a50484c (the engrows-1 merge): build exit 0, probe exit 1, 12 PROBE lines
+LINE 1 exit 0
+=== CMD exit=0 2026-12-23T02:22:29Z
