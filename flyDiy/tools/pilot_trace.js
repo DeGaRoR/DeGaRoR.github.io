@@ -165,7 +165,7 @@ function runTrace(o) {
   const def = C.buildGen(S.spec);
   // WS-548 (Deform, 23 Dec): the certificate on the flight, as the game stamps it (tools/_cert.js) - without it every member
   //   held its bare material limit for the whole flight, and the breaks were not the game's
-  require(path.join(T, '_cert.js')).attachCert(C, def);
+  { const CT = require(path.join(T, '_cert.js')); if (CT.wantCert(o)) CT.attachCert(C, def); }   // (opt-in: o.cert / --cert / FLYDIY_CERT=1)
   const sim = C.makeSim(def, world);
   sim.reset(0);
   // an island's HOME is not the spawn identity (G434): placed like any other strip; --stand starts on

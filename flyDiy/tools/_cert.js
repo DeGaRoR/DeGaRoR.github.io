@@ -20,6 +20,12 @@
 //   turns the disk off (every process certifies its builds once)
 //   opt.disk false: no disk; opt.log: a function given one line per build ('cert <key> disk|computed <ms>')
 //
+// OPT-IN UNTIL EACH GATE IS MIGRATED (A0 23 Dec: the gates move as their own train after the physics release, each with its
+// card-vs-master table): the shared flyers (pilot_trace, _tour_lib, tour_real_node - libraries and commands of ~30 gates)
+// attach it only when asked: wantCert(o) = o.cert true, or --cert on the command line, or FLYDIY_CERT=1 in the environment
+// (o.cert false / --nocert refuse it whatever the environment). Pilot's and Game's probes set FLYDIY_CERT=1; a gate
+// that has been migrated passes cert: true
+//
 // THE STRICT SWITCH: FLYDIY_CERT_STRICT=1 makes makeSim (30_solver) throw on a damage-on drawn build flown without its
 // certificate, naming this file - GATE CERTATTACH runs the migrated flyers under it.
 'use strict';
@@ -68,4 +74,12 @@ function attachCert(C, def, opt) {
   return Cc || null;
 }
 
-module.exports = { attachCert, certDir, certSum };
+function wantCert(o) {
+  if (o && o.cert === false) return false;
+  if (o && o.cert === true) return true;
+  const a = process.argv || [];
+  if (a.includes('--nocert')) return false;
+  return a.includes('--cert') || process.env.FLYDIY_CERT === '1';
+}
+
+module.exports = { attachCert, wantCert, certDir, certSum };
