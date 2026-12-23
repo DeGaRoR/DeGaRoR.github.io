@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T07:02:17Z (UTC)
+- updated: 2026-12-23T07:02:20Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-cut4-2 (* A0 Assist, HOTFIX CANDIDATE a0-cut4 (cut 4 release); run by WORKER-6 itself; ref 4320f7a86, 26 lines, one lane)
-- last progress: 2026-12-23T07:02:17Z DONE
+- running: none
+- last progress: 2026-12-23T07:02:20Z a0-cut4-2 finished
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut4-2 (* A0 Assist; 4320f7a86; built), from ~02:5xZ.
@@ -49,6 +49,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - a0-3b-flips (* A0 Assist, PRIORITY; 5a71de4a3, HEAD checked; ALONE): DONE 01:5xZ. PASS 2 (SKIS, REALBAND) / FAIL 5 / SKIPPED 3 (GARAGETAPS browser; BENCHTIME, ACCEPT timing) of 10. On the base 8dec759d6: NEW reds POD (2 rows), BENCH (1), FREIGHT (2: c172stol and c172f 'FREIGHT_CARDS = its build measured off its mesh'), all PASS on the base; WINGFLEX WORSE (3 rows against 1: skymaster worse than the baseline, pushPull new); TREECRASH red on both with other numbers. _mist_default_check.js THROWS on both sides (the same assert at :5): NO VERDICT -> claude/ci-results-a0-3b-flips (53be4dc, supplement included)
 - (helper 6d, for * Perf Lead, who cannot be reached from 6d; recorded here) pl-edit-pb DONE on dccb99fc2: INSTANTPICK FAIL (2 rows), as predicted. pl-edit-pa on 78fd06e62 STOPPED at Perf Lead's request (35 rows, 15 differ). pl-edit-pb2 DONE on 8098d3c04: FAIL (2 rows), as predicted. pl-edit-pa2 DONE on b77c90e14: FAIL (7 rows), NOT as predicted. pl-edit-pa3 DONE on 5f3ae2b3f: INSTANTPICK PASS, as predicted. pl-edit-pb3 DONE on 020e66c75: FAIL (2 rows: crewOn DIFFER 698, lightSw DIFFER 449), as predicted. Each is on claude/ci-results-<id>.
 - a0-hp3b-bw1 (* A0 Assist; 0ba475b0d, local build never pushed; ALONE; re-run 02:16-02:5xZ after the container restart): DONE. PASS 4 (BOOT, HWCOV, GARAGEFIRST, COVERBOOT) / FAIL 1 (BOOTLIFT) / NO VERDICT 0 of 5; HWCOV --selftest PASS. Against claude/ci-results-pl-bootwd-g1 side A: the same verdicts on all 5; BOOTLIFT's one row ('hard = 1 ms from the world on - never lifted while steps land') word for word the same -> claude/ci-results-a0-hp3b-bw1 (880d1c1)
+- a0-cut4-2: DONE a0-cut4-2 on 4320f7a86: PASS 99 / FAIL 14 / NO VERDICT 0 / SKIPPED 10 (browser 4, timing 6) of 123; red: STORYPACK,DESIGNSIM,MICRO,REALBAND,DMGDAMP,PREMRASTER,FRAMECOST,TERRAINMATCH,DMGCLUSTERS,LINEUP,DMGSCAR,RADIALDIV,ALTIPORT,TAXICLEAR; rows NOT word for word on the base 8dec759d6: REALBAND (1), PREMRASTER (1), TERRAINMATCH (4) -> claude/ci-results-a0-cut4-2
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
