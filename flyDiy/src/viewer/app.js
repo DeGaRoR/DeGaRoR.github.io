@@ -24320,7 +24320,9 @@
     // PAUSE BUTTON alone (not the roll-out hold, the settle screen, the editor or the scenery mode, which own their
     // clocks) the world is told the frame lasted nothing - everything visual stands still; render_world reads FLYDIY_HELD.
     if (running) userPaused = false;
-    if (typeof window !== 'undefined') window.FLYDIY_HELD = !inGarage && !running && userPaused;
+    // (the user 23 Dec, the car: "Pause should also pause the vehicle" - a paused DRIVE holds the world's clocks too: its traffic, the sea,
+    //  the trees stand still with the car, as round a paused aeroplane; the aeroplane's own run flag says nothing while it drives)
+    { const DMh = driveOn(); if (typeof window !== 'undefined') window.FLYDIY_HELD = !inGarage && (DMh ? !!DMh.paused : !running && userPaused); }
     if (WF && WF.setLampsPrep && !lampsPrepSet) { lampsPrepSet = true; WF.setLampsPrep(lampsPrep); }   // G1340
     // G3380 (STORY-INTRO): a New career's opening draws the WORLD from the shed - its eye this frame, the world's update on
     // the cabin's point (null: no opening, the shed as always)
