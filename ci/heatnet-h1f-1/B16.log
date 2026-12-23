@@ -49,3 +49,42 @@
 [run_gates] 8/12 jobs done · running COVERBLOCKS 513 s
 [run_gates] 8/12 jobs done · running COVERBLOCKS 543 s
 [run_gates] 8/12 jobs done · running COVERBLOCKS 573 s
+[run_gates] 8/12 jobs done · running COVERBLOCKS 603 s
+[run_gates] 8/12 jobs done · running COVERBLOCKS 633 s
+=== COVERBLOCKS ===
+  ok   8 planted finer again and again before the rebuild: every plant drawn has its birth  (88983 drawn, 0 without, 120 cells planted meanwhile)
+  ok   8 the control: the first swap forgotten, and plants are drawn with no birth  (249 of 88983)
+GATE COVERBLOCKS: PASS
+=== WORLDRAIL ===
+  ok   a full import without them resets to the shipped  (subH0 420, alpha 0.3)
+  ok   the export names where they go  (2 changes)
+GATE WORLDRAIL: PASS
+=== TREEPACKJS ===
+GATE TREEPACKJS - the page's tree pack is the json's
+  ok   src/viewer/trees_pack.js is what tools/tree_pack_js.py writes from src/core/trees_pack.json (fix: python tools/tree_pack_js.py)  (trees_pack.js matches trees_pack.json)
+GATE TREEPACKJS: PASS
+=== GRASSSIDES ===
+  ok   7e look only: past the edge the surface is never the strip's (the wheels read the ground)
+  ok   8 town plots: the lawn by default (townLawn 1); townLawn 0 none on 92 %), the street verge keeps its cut grass (1863 points), townLawn 1 the lawn back (99 %)  (22713 points on 120 plots)
+GATE GRASSSIDES: PASS
+=== GREENGRASS ===
+  ok   12g cover lean on plain: the imagery is green, more tufts  (60753 tufts, green / red 1.85)
+  ok   12h off plain the two rungs read the same ground  (15220 tufts, green / red 0.83; green sets 60753 / 60753)
+GATE GREENGRASS: PASS
+=== LAWN ===
+  ok   11d the reset gives back the same grass  (169538 and 747464)
+  ok   11e the page cuts the plants, the near grass and the lawn at a crash, and gives all three back on reset
+GATE LAWN: PASS
+[run_gates] 9/12 jobs done · running CABINFAR 8 s
+[run_gates] 9/12 jobs done · running CABINFAR 38 s
+[run_gates] 9/12 jobs done · running CABINFAR 68 s
+[run_gates] 9/12 jobs done · running CABINFAR 98 s
+[run_gates] 9/12 jobs done · running CABINFAR 128 s
+[run_gates] 9/12 jobs done · running CABINFAR 158 s
+[run_gates] 9/12 jobs done · running CABINFAR 188 s
+[run_gates] 9/12 jobs done · running CABINFAR 218 s
+[run_gates] 9/12 jobs done · running CABINFAR 248 s
+[run_gates] 9/12 jobs done · running CABINFAR 278 s
+[run_gates] 9/12 jobs done · running CABINFAR 308 s
+[run_gates] 9/12 jobs done · running CABINFAR 338 s
+[run_gates] 9/12 jobs done · running CABINFAR 368 s

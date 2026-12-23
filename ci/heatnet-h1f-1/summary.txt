@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 156 PASS / 24 FAIL / 0 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 180 of 481 gates, 15 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 162 PASS / 24 FAIL / 0 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 186 of 481 gates, 15 of 44 batches
 
-COUNTS: PASS 156, FAIL 24, NO VERDICT 0, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 162, FAIL 24, NO VERDICT 0, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -386,6 +386,12 @@ PROGRAMS               PASS       B15   GATE PROGRAMS: PASS
 CUTFOLD                PASS       B15   GATE CUTFOLD: PASS
 COVER                  PASS       B15   GATE COVER: PASS
 COVERGROW              PASS       B15   GATE COVERGROW: PASS
+COVERBLOCKS            PASS       B16   GATE COVERBLOCKS: PASS
+WORLDRAIL              PASS       B16   GATE WORLDRAIL: PASS
+TREEPACKJS             PASS       B16   GATE TREEPACKJS: PASS
+GRASSSIDES             PASS       B16   GATE GRASSSIDES: PASS
+GREENGRASS             PASS       B16   GATE GREENGRASS: PASS
+LAWN                   PASS       B16   GATE LAWN: PASS
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'
