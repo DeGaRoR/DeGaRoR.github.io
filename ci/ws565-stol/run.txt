@@ -1,2 +1,9 @@
 p HEAD 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3
 p build exit 0
+p STOL exit 0
+p GATE STOL: PASS
+m HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e
+m build exit 0
+m STOL exit 0
+m GATE STOL: PASS
+END 0
