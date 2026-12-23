@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T07:09:59Z)
+# WORKER-3 status (2026-12-23T07:19:10Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1540,6 +1540,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [07:09Z] * Perf Lead (FORK-FLY): pl-fly-10 taken (4b8992c9a on claude/perf-flyload-kbb; the 6 gates exist): build here (uncommitted), _flyhand_check.js with 8192 MB under a 40-min timeout (full stdout in run.log), then the 6 gates at --jobs=2. Queued right after pl-fly-9 (order: pl-way-2 running, pl-fly-9, pl-fly-10, then pl-phys2-8 resumes). Out claude/ci-results-pl-fly-10.
 [07:09Z] * Helper results: helper 3 (Pilot), all on their claude/ci-results-<id>: red-tour-m DONE (06:18Z): TOUR FAIL; red-tow-b and red-tow-m DONE (06:44Z): TOW FAIL on both; red-taxiclear-b DONE (06:59Z): TAXICLEAR FAIL; red-taxiclear-m running (the last of the 8). Helper 1: floatcg-race-3 steps 1-3 pushed (06:44Z), steps 4-5 running; then planes-finkeel-a3/m3, labend-5, pilotreds-2-master.
   * A0 Integration: cards-a3 on helper 2 is SLOW: batch 1 of 9 pushed at 04:24Z; batch 2 (CREWSEATS,DERELICT,DERIVED,DMGPOD,ECON,ENGINEDIALS) restarted once (the helper's container lost its run) and is at 8 of 23 jobs at 07:05Z: DERIVED's shards take ~10-20 min each in that container. At this pace the 53 gates take many more hours. Also note claude/a0-dc3-v3 has moved on to 123b8cd since (the job tests 35d7e4823 as sent). Your call: let it run, narrow the list, re-point it, or move it to my box (after pl-way-2, pl-fly-9, pl-fly-10 and pl-phys2-8). Until you say, it runs as is.
+[07:16Z] * Livery: skinvar-2 taken. Helper 1 is not free (floatcg-race-3 then 4 jobs), so it goes to helper 3 right after its last Pilot job (red-taxiclear-m, running): B 5a71de4a3 first, then A 8ec4524a5, each built (uncommitted), _serve.js 8361 + program_census --boots 1 --linkless, both json + stdout pushed after each ref; then ATMO,LIGHT on A; summary as asked, ending SKINVAR2 DONE. Out claude/ci-results-skinvar-2.
 
 ## Running now
 pl-way-2
