@@ -1,0 +1,57 @@
+PARTIAL floatcg-race-5: REF done, M running  REF PASS 14/FAIL 1/NO VERDICT 0; M not run
+
+REF: HEAD 041168e91a5be11e0b875edce2ab1e4268deb388, checked (claude/floatcg-race-3 = 041168e91a5be11e0b875edce2ab1e4268deb388)
+M: HEAD 790154f72e85d7fe1420a704dd7f0cf6c40cad35, checked (master reds-3c = 790154f72e85d7fe1420a704dd7f0cf6c40cad35)
+history: git fetch --depth=200; merge-base with origin/master (790154f72) exists on both sides
+  RA built sha256 1b0fcf2eccf26073d6f1419db6f35e13d0d60dceb35177e6e7e173c97fe22565 flyDiy/index.html (uncommitted, not pushed)
+  RA built sha256 1dadeb8596e0274e55d7c823a9ea1e0e94f02cf51f57b0c13f774430f54a3bdc flyDiy/dev.html (uncommitted, not pushed)
+  RA built sha256 e5ce85430ae779a55b986d47120ad2259b7535dccfbc8774300cf753ce6f941c flyDiy/sw.js (uncommitted, not pushed)
+  RA built sha256 837d349755d2b7ce96945594f5c8f49e169dd6274a17b87359d969ac7afeb756 flyDiy/version.json (uncommitted, not pushed)
+  RA built sha256 c3a5c220b2f0db8c41e46db5150a0ebe2dcc98fe474ec7ad6acf6a972aa08420 flyDiy/tools/flight_core.js (uncommitted, not pushed)
+  RM built sha256 03f36dcec88222f7c2fb7f8db8eb488ec39b948fe7a02af558780def2510fcd7 flyDiy/index.html (uncommitted, not pushed)
+  RM built sha256 5f9ac55c193a67113e6dc282efb47cca8027ae17d537cf923acfcc15b406d73d flyDiy/dev.html (uncommitted, not pushed)
+  RM built sha256 e184c46074ea12c5dcc93292553ac02aac3b54f7acecfb563c8ff3a14d9eab47 flyDiy/sw.js (uncommitted, not pushed)
+  RM built sha256 a71c0b84e603b47f01d4b027aa7327f17cf30863b2f5def02e4dc1010c233cc6 flyDiy/version.json (uncommitted, not pushed)
+  RM built sha256 c3a5c220b2f0db8c41e46db5150a0ebe2dcc98fe474ec7ad6acf6a972aa08420 flyDiy/tools/flight_core.js (uncommitted, not pushed)
+
+== GATE lines, REF | M (each read inside its own === ID === section) ==
+UISMOKE: REF PASS | M (not run yet)
+   REF  GATE UISMOKE: PASS
+UISMOKE-PHONE: REF PASS | M (not run yet)
+   REF  GATE UISMOKE-PHONE: PASS
+UISMOKE-PHONEFLY: REF PASS | M (not run yet)
+   REF  GATE UISMOKE-PHONEFLY: PASS
+TANKTAIL: REF PASS | M (not run yet)
+   REF  GATE TANKTAIL: PASS
+JOINPARITY: REF FAIL | M (not run yet)
+   REF  GATE JOINPARITY: 2 FAIL
+ENERGY: REF PASS | M (not run yet)
+   REF  GATE ENERGY: PASS
+FLOATKIT: REF PASS | M (not run yet)
+   REF  GATE FLOATKIT: PASS
+BOATLAB: REF PASS | M (not run yet)
+   REF  GATE BOATLAB: PASS
+SIMWORKER: REF PASS | M (not run yet)
+   REF  GATE SIMWORKER: PASS
+INSTANT: REF PASS | M (not run yet)
+   REF  GATE INSTANT: PASS
+CREWLOAD: REF PASS | M (not run yet)
+   REF  GATE CREWLOAD: PASS
+GPSFACE: REF PASS | M (not run yet)
+   REF  GATE GPSFACE: PASS
+GARAGEBUGS: REF PASS | M (not run yet)
+   REF  GATE GARAGEBUGS: PASS
+BUILD: REF PASS | M (not run yet)
+   REF  GATE BUILD: PASS
+COMMITHYGIENE: REF PASS | M (not run yet)
+   REF  GATE COMMITHYGIENE: PASS
+
+== UISMOKE's own last lines on REF ==
+[run_gates] 1/15 jobs done · running INSTANT 541 s, GPSFACE 380 s
+[run_gates] 1/15 jobs done · running INSTANT 571 s, GPSFACE 410 s
+[run_gates] 2/15 jobs done · running INSTANT 601 s, UISMOKE-PHONEFLY 22 s
+[run_gates] 2/15 jobs done · running INSTANT 631 s, UISMOKE-PHONEFLY 52 s
+[run_gates] 3/15 jobs done · running INSTANT 661 s, SIMWORKER 12 s
+[run_gates] 3/15 jobs done · running INSTANT 691 s, SIMWORKER 42 s
+[run_gates] 3/15 jobs done · running INSTANT 721 s, SIMWORKER 72 s
+[run_gates] 4/15 jobs done · running INSTANT 751 s, UISMOKE-PHONE 17 s
