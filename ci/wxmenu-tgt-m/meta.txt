@@ -6,3 +6,6 @@ L02: HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e, checked; nproc 4, loadavg 1.
 L02: end 2026-12-23T12:27:47Z
 L03: HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e, checked; nproc 4, loadavg 1.93 1.75 1.75 5/162 6409; start 2026-12-23T12:27:57Z
 L03: end 2026-12-23T12:30:15Z
+L04: HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e, checked; nproc 4, loadavg 1.08 1.55 1.68 2/157 6778; start 2026-12-23T12:30:26Z
+L04: end 2026-12-23T12:53:26Z
+L04: UISMOKE-PHONEFLY reruns alone (no GATE line or a cut shard) 2026-12-23T12:53:26Z
