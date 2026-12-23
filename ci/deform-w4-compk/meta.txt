@@ -9,3 +9,9 @@ nproc 4; node v22.24.0
   gates14 | node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGCOMPOSITE,DMGCERT,LIGHTWING,ULTRALIGHT,SAILPLANE,BENCH,PHYSPAGES,ACCEPT,DESIGNCHECK,DESIGNSIM,DESIGN,FLEX,WINGFLEX,LINKFLEX | exit 1 | 2026-12-22T23:27:38Z | 2026-12-23T00:16:59Z
   DERIVED card: MemAvailable 15 GB before the start
   DERIVED: run_gates --jobs=1 --only=DERIVED (18 shards, each alone by its shardAlone), card then master, each only if MemAvailable >= 6 GB at its start
+
+MASTER DERIVED (helper 23, taking over from helper 8, whose master run was stopped before any shard finished):
+  worktree: detached at 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, rev-parse 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; node tools/build.js exit 0, UTC 2026-12-23T09:47:32Z -> 2026-12-23T09:47:34Z, build f78a66a730ee (= the committed one; git status clean after); not committed
+  shards: from flyDiy/tools, timeout 2400 node _derived_check.js --shard=k/18 for k=0..17, one at a time, MemAvailable >= 6 GB checked before each (15 GB each time); each step in derived/master_steps.txt (exit, UTC start/end)
+  beside: nothing (the box was otherwise idle)
+  nproc 4, node v22.24.0
