@@ -1,14 +1,13 @@
-2026-12-23T00:50:07Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 460/507 at 00:50Z; the DMG group) | gliders-fix5 since 23:57Z + gliders-prop2 since 00:35Z + gliders-drive3 since 00:49Z HERE (USER-ASKED) | heat-impact-5 since 00:16Z HERE, then heat-impact-6 (supersedes it; -5 was already running so it finishes) | ON HELPERS: reds-jp6-bis-1 (connected 00:26Z) ; cards-ma4 ; cards-mb4 (start refused; asked again each time a helper ends) | To * Perf Lead: pl-edit-r1 - BUSY (not queued, as the job asks) | heads-3 queued HERE right after pl-aero-g1; side A = 5f5348da0 (amendment), B 5a71de4a3
-QUEUE PLACES: 1 gliders-fix5 / 2 gliders-prop2 / 3 gliders-drive3 / 4 heat-impact-5 / 5 heat-impact-6 (here) / 6 heads-3 (here, after pl-aero-g1) / 7 reds-jp6-bis-1 / 8 cards-ma4 / 9 cards-mb4 (helpers) / 10 cards-a4 rerun DERIVED,OPENORDER (here, after heads-3)
+2026-12-23T00:57:01Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 461/507 at 00:57Z; the DMG group) | gliders-prop2 since 00:35Z + gliders-drive3 since 00:49Z HERE (USER-ASKED) | heat-impact-5 since 00:16Z HERE, then heat-impact-6 (supersedes it; -5 was already running so it finishes) | ON HELPERS: reds-jp6-bis-1 (connected 00:26Z) ; cards-ma4 ; cards-mb4 (start refused; asked again each time a helper ends) | To * Perf Lead: pl-edit-r1 - BUSY (not queued, as the job asks) | heads-3 queued HERE right after pl-aero-g1; side A = 5f5348da0 (amendment), B 5a71de4a3
+QUEUE PLACES: 1 gliders-prop2 / 2 gliders-drive3 / 3 heat-impact-5 / 4 heat-impact-6 (here) / 5 heads-3 (here, after pl-aero-g1) / 6 reds-jp6-bis-1 / 7 cards-ma4 / 8 cards-mb4 (helpers) / 9 cards-a4 rerun DERIVED,OPENORDER (here, after heads-3)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 157; every result is on its claude/ci-results-<id> branch)
-- ws526-to-1 DONE (here; 4ba02bc41 + 20ff3f286 rerun commit): master: 61, 110, 22, 29, 31 take off from HOME; 6 & 122 'stuck on the hump' at Greywater Dock; 97 LS4 NO VERDICT (cut 900 s and 1800 s, no output). 66f09c7e2: 110, 22 take off; 61 NO VERDICT (cut twice)
+(last 36 of 158; every result is on its claude/ci-results-<id> branch)
 - gliders-ls4 DONE (here; e6f265cf7): cartow LIFT-OFF then CRASHED tail member at 41.5 s; winch released 374 m then CRASHED wing member at 38.3 s; push LIFT-OFF 25.7 s then rc=124 (1500 s cap)
 - gliders-hang DONE (here; 8dec759d6): as sent rc=0 rejected-takeoff at 8 s (no hang, no report); rerun 120 s same; + --world jolene: hangs, empty output, no USR2 report, killed 330 s; --prof 150 s: busy in step/substep/giveWay/aeroPass (runTrace)
 - gliders-trace1: dropped (replaced by gliders-trace2 before it started); nothing run
@@ -44,3 +43,4 @@ BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a
 - gliders-drive1 DONE (here; 0e8dcc854 built): self x4 throw at t 0 (landRep tdInfo null); ENGID PASS; ENGINEDIALS FAIL 3; JOIN PASS on rerun alone; ENGPAGE no such id
 - gliders-prop1 DONE (here; eaa11ccb5 built): glider_prop NO BLADE MESH x4; self throw at t 0 x4; PROP D 0.95 with cw_propD 1.17
 - gliders-drive2 DONE (here; ba36ee36e built): emit 54, ENGINEDIALS PASS; self x3 lift off then tail break (beam 536 x2 at ~194 m, beam 582 at 96 m)
+- gliders-fix5 DONE (here; 848e68ccb + master built): WINCH card FAIL RUNNER / master FAIL PERF; archae winch completed 61 m; archae cartow fus break 222 m; ls4 cartow released 364 m, winch 370 m
