@@ -1,0 +1,4 @@
+pl-prelink-2 addendum (card e986283ee vs base 55b941c15 = pl-prelink-3, same box, both --jobs=1):
+- GROUNDPRELINK (new on the card): PASS.
+- FRAMECOST FAIL (15) and ROUNDTRIP FAIL (5) on BOTH sides; the 20 FAIL rows are the same rows on card and base (compared with the numbers masked) = known, not the card's.
+- Every other gate: PASS on both. => no card-only red.
