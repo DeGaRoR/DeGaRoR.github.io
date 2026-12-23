@@ -1,4 +1,4 @@
-COUNTS 175 PASS / 28 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 239 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 181 PASS / 28 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 233 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -555,12 +555,18 @@ TERRAINMATCH     line34  FAIL
     row:   FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
     row:   FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
     row:   FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
-SHADOWSKY        line35  PENDING
-LOOKS            line35  PENDING
-RWYKIT           line35  PENDING
-RWYLIGHTS        line35  PENDING
-LAKEBED          line35  PENDING
-MEDIA            line35  PENDING
+SHADOWSKY        line35  PASS
+    GATE SHADOWSKY: PASS
+LOOKS            line35  PASS
+    GATE LOOKS: PASS
+RWYKIT           line35  PASS
+    GATE RWYKIT: PASS
+RWYLIGHTS        line35  PASS
+    GATE RWYLIGHTS: PASS
+LAKEBED          line35  PASS
+    GATE LAKEBED: PASS
+MEDIA            line35  PASS
+    GATE MEDIA: PASS
 ASSETS           line36  PENDING
 MATLIB           line36  PENDING
 GEO              line36  PENDING
