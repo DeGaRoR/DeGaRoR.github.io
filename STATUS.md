@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-23 11:23Z
+# WORKER-2 status, 2026-12-23 11:34Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **reds-r47-b/b5**, started 11:03Z
+- **a0-reds2-ws109**, started 11:34Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -804,6 +804,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-reds2-ws109 (A0 Assist; forwarded by HELPER-A, which takes jobs only from WORKER-2): WS109 bisect of the jodel:w4 student capsize over merges 18d5a4780, 9cf43f26d, 31b133b4e, then the card 1c9c5bc43 again. QUEUED HERE in the main lane right after reds-r47-b's last share (b5, running); job file read; out claude/ci-results-a0-reds2-ws109. (Messages to A0 Assist don't reach it, so STATUS is the reply.)
 - ws553-a10 (A0 Assist for * Garage · phone UI: 00dc57326 built, ws553-a9's roster --applied, CARDS --jobs=1) RUNNING here in the side worktree since 11:23; out claude/ci-results-ws553-a10
 - ws553-a10 DONE 11:23 here: claude/ci-results-ws553-a10 7ebe593a1. 00dc57326 built; roster from ws553-a9's branch (a612d73d3) --applied (36 files +36/-21); GATE CARDS: PASS, no FAIL rows
+- reds-r47-b DONE 11:34 (A0 REDS; all 16 gates on master 30bc6dbc9 in 5 shares, no shard cut, no OOM): claude/ci-results-reds-r47-b 4105b30d3. PASS: SLOPE, BETA. FAIL: APSMOOTH, ARCHETYPES (2 of 4 shards), FLIGHTQ (1), TOUR (3 of 4), ALTIPORT (3 of 4), DESTTO (1 of 3), UNIFY (4 of 4), ROUTE (2 of 3), LINEUP (6), MISSIONFEAS (2), PILOTMATRIX (6 regressed), RADIALDIV (3), TAKEOFF, TOW (1 of 3). Summary first line DONE, run.txt END 0.
+- a0-reds2-ws109 STARTED 11:34 here in the main lane
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -814,6 +816,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 |---|---|---|---|
 | ws553-a10 | 11:23 | end | DONE ws553-a10 (A0 Assist for * Garage · phone UI): 00dc5732617f36e918927e2b32c95abb0868614a, built here (not committed), every step run; HEAD 00dc5732617f36e918927e2b32c95abb0868614a, checked; build exit 0; roster.json from claude/ci-results-ws553-a9 a612d73d3; apply exit 0; CARDS run exit 0 (124 = cut at 5000 s); end 2026-12-23T11:23:17Z; GATE lines:; GATE CARDS: PASS; FAIL rows (word for word):; --apply diffstat (cards): |
 | tracecert2-m/rwytrees-shard0 | 11:14 | end |  |
+| reds-r47-b/b5 | 11:34 | end |  |
 | ws553-a7 | 10:59 | end | DONE ws553-a7 (A0 Assist for * Garage · phone UI): c47b81eb461146a6199be38afcf850171b97c31b, built here (not committed), every step run; HEAD c47b81eb461146a6199be38afcf850171b97c31b, checked; build exit 0; panelrules --show exit 0; panelrules --selftest exit 0; commithygiene run exit 0 (in a worktree with the build's files uncommitted, as the job orders it); end 2026-12-23T10:58:54Z; GATE lines:; GATE COMMITHYGIENE: PASS; GATE PANELRULES: PASS in 139.9 s; FAIL rows (word for word): |
 | tracecert2-m/rwytrees-alone | 11:10 | end |  |
 | reds-r47-b/b4 | 11:03 | end |  |
