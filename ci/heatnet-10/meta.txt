@@ -115,3 +115,5 @@ WITHHELD (17; each gate file and the local scripts it requires / spawns read, br
 2026-12-23T16:33:44Z line46 end rc=1
 2026-12-23T16:33:47Z line47 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGID,ENGINEDIALS,STARTER,FLOATKIT,SAVE,BENCHREPORT -> line47.log
 2026-12-23T16:34:30Z line47 end rc=0
+2026-12-23T16:34:32Z line48 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CGBAND,AIDS,SIMWORKER,SHEETWORKER,POSEBACK,APHONEST -> line48.log
+2026-12-23T16:41:16Z line48 end rc=0

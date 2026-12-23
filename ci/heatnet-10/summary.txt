@@ -1,4 +1,4 @@
-COUNTS 251 PASS / 29 FAIL / 2 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 161 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 257 PASS / 30 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 155 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -709,8 +709,12 @@ PROPCLEAR        line45  PASS
     GATE PROPCLEAR: PASS
 SPECFIX          line46  PASS
     GATE SPECFIX: PASS
-JOINPARITY       line46  NO VERDICT (no GATE line)
-    (no GATE line: no GATE line)
+JOINPARITY       line46  FAIL
+    GATE JOINPARITY: 3 FAIL
+    row:      (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+    row: FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+    row: FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+    row: FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 CREWLOAD         line46  PASS
     GATE CREWLOAD: PASS
 CREWSEATS        line46  PASS
@@ -731,12 +735,18 @@ SAVE             line47  PASS
     GATE SAVE: PASS
 BENCHREPORT      line47  PASS
     GATE BENCHREPORT: PASS
-CGBAND           line48  PENDING
-AIDS             line48  PENDING
-SIMWORKER        line48  PENDING
-SHEETWORKER      line48  PENDING
-POSEBACK         line48  PENDING
-APHONEST         line48  PENDING
+CGBAND           line48  PASS
+    GATE CGBAND: PASS
+AIDS             line48  PASS
+    GATE AIDS: PASS
+SIMWORKER        line48  PASS
+    GATE SIMWORKER: PASS
+SHEETWORKER      line48  PASS
+    GATE SHEETWORKER: PASS
+POSEBACK         line48  PASS
+    GATE POSEBACK: PASS
+APHONEST         line48  PASS
+    GATE APHONEST: PASS
 WS087            line49  PENDING
 WS109            line49  PENDING
 GEAR             line49  PENDING
