@@ -67,7 +67,7 @@ Mine: rootang.js -> out/rootang_*.txt; bo.js -> out/bo_*.json, out/spit_order.tx
     VX#98    9 -> 11 members, min angle 5.7 -> 5.7 deg (VX-S6TL / VX-VR), k min/trace 8.19e-2 -> 7.40e-2
     VX#99    9 -> 11 members, min angle 5.7 -> 5.7 deg (VX-S6TR / VR-VX), k min/trace 8.19e-2 -> 7.40e-2
   -> On every plane the smallest angle at every root is unchanged by the rule. The near-collinear pairs (0.0-5.7 deg) are already there at 0.
-     k min/trace moves by at most about 20 %, and no root gets a new soft direction.
+     k min/trace moves by at most 23 % (Spitfire HF 0.096 -> 0.118; PC-6 HR 0.150 -> 0.125), and no root gets a new soft direction.
      So the LS4's non-convergence does not come from a short or near-collinear new member at the root. The geometric check cannot single the LS4 out:
      its numbers are like the converging controls'. Nothing here says why only its elevUp cases fail.
 
