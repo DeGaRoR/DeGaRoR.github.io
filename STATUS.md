@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T14:18:33Z (UTC)
+- updated: 2026-12-23T14:28:43Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: pilot-rv-b rv4 (* Pilot, release red; e836fb13e; local build; alone)
-- last progress: 2026-12-23T14:18:33Z rds-slope part 1 DONE: WS109 FAIL (jodel:w4:student capsized); RADIALDIV, TAILWHEEL PASS; TAXICLEAR follows pilot-rv-b
+- running: pilot-rv-b-rv4 (* Pilot (release red; rv4 = claude/a0-reds-2 minus 5e3b9f0ea; run ahead of the rest of rds-slope, as asked); ref e836fb13e)
+- last progress: 2026-12-23T14:28:43Z pilot-rv-b-rv4: batch 1 done
 
 ## Queue (in order)
 RUNNING ALONE (one lane): pilot-rv-b rv4 (* Pilot; e836fb13e [build]), from 14:1xZ; then rv5.
