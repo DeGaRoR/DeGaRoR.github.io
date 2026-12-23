@@ -1212,16 +1212,18 @@ function* genCertifySteps(def, opt) {
   //     symmetry - on the members meeting the line's nodes.
   // Qnom here is the larger of CS-22's and the weak link the game's line can pull (the card's line force x
   // GEN_RULES.towLine.weakK, else the sim's fall-backs): the structure holds what breaks the link. Limit loads (22.585
-  // calls them so). The hooks: refs.towHook (the gear page's release) and, on a sailplane, its nose (the game's car tow
-  // pulls there: tow.js towNoseNodes) - each with the nodes the line spreads on (GEN_CERT.hookSpread). Level flight at
+  // calls them so). The hooks: refs.towHook (the gear page's release, where the game's line pulls: tow.js towHookNodes)
+  // and, on a sailplane without one, its nose - each with the nodes the line spreads on (GEN_CERT.hookSpread). Level flight at
   // V_A, 1 g (the solver's own air), under each.
   {
     const rf = def.refs || {}, n = def.nodes.length, LN = def.params && +def.params.towLineN, S = def.spec || {};
     const roots = [];
     for (const i of (Array.isArray(rf.towHook) ? rf.towHook : rf.towHook != null ? [rf.towHook] : [])) if (i >= 0 && i < n && roots.indexOf(i) < 0) roots.push(i);
-    if (S.category === 'sailplane') {
+    // (a sailplane with no release of its own: its nose, the most forward structure node ON the centreline - never an
+    //  engine's or a mount's: on the LS4 the first rule, |z| < 0.25, took ENGL - W10 deform-launch)
+    if (!roots.length && S.category === 'sailplane') {
       const { c } = genCertMass(def); let nose = -1, best = Infinity;
-      for (let i = 0; i < n; i++) { const p = def.nodes[i].p; if (Math.abs(p[2]) < 0.25 && p[1] - c[1] < 0.3 && p[0] < best) { best = p[0]; nose = i; } }
+      for (let i = 0; i < n; i++) { const nd = def.nodes[i], p = nd.p; if (/^(ENG|CGE|MNT)/.test(nd.tag || '')) continue; if (Math.abs(p[2]) < 0.05 && p[1] - c[1] < 0.3 && p[0] < best) { best = p[0]; nose = i; } }
       if (nose >= 0 && roots.indexOf(nose) < 0) roots.push(nose);
     }
     if (roots.length) {
