@@ -99,3 +99,6 @@ GATE STORY: PASS
 GATE TANKMOUNT: PASS
 GATE GPSFACE: FAIL
 ### master_parked_alone start 09:25:41: cd /workspace/wt/labdrag-master/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=PARKED
+### master_parked_alone exit 0 (09:36:27)
+GATE PARKED: PASS
+### master_roundtrip_alone start 09:36:27: cd $M/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
