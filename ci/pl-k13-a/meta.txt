@@ -10,3 +10,5 @@ HEAD 0c5de9a36dfd857bb3acc28507c236ea5b616341, checked (20:37:07)
 run_gates_long.js made (run_gates.js with a 3 h timer; uncommitted, not in the tree at this ref)
 cmd (as sent, from the worktree root): cd flyDiy && echo 'globalThis.FLYDIY_AEROSTEP=1;' > /tmp/k1.js && echo '##### K3 (default)' && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISARDENT,TREECRASH ; echo '##### K1 (FLYDIY_AEROSTEP=1 preload)' ; NODE_OPTIONS='--require /tmp/k1.js' node -e "console.log('K1 preload', globalThis.FLYDIY_AEROSTEP)" ; NODE_OPTIONS='--require /tmp/k1.js' node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISARDENT,TREECRASH
 out: claude/ci-results-pl-k13-a (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+exit: 0
+end: 2026-12-23T21:55:11Z
