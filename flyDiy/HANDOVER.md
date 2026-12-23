@@ -323123,3 +323123,9 @@ GATE ENGCONFIG 5 was red: the four-engine plane swung +-40 deg at the bank limit
 - The NOSE_AUTO key is unchanged (it reads S.sig, set exactly as a fresh build sets it).
 - GATE TANKTAIL 6a-6l (three.js's own objects in a vm): new objects over the same bytes keep the soup and its grid, and the kept soup IS a fresh walk's, byte for byte. A vertex (1 um), a matrix (1 nm), the frame (1 nm), the scale, or the attribute's layout changed means walked again; the switch walks always.
   - Red both ways: the confirm forced false fails the keep rows (4 FAIL), forced true fails the walk rows (6 FAIL).
+
+## A BARE ENGINE STANDS AT THE COWL TOOL'S OWN OFFSET (OPEN-ORDER, 15 Dec, carried to 22 Dec 2026, * Planes · fleet fixes, claude/ready/planes-openorder-2)
+
+- The fault: the thrust line's offset on the engine face is the cowl tool's (axisXY), and the cowl layer hands the tool this aeroplane's rows only when it draws a cowl. A bare engine (cowlOn 0) read the LAST aeroplane's rows: opened after B-ITES, the Four bare engines sat 72 mm low, a blade through the wing.
+- The fix (tools/_cage_eng.js): a bare engine takes the tool's own offset, read once before any aeroplane is drawn (AXIS_BARE) - what a page's or a node loader's first build always gave it. A cowled engine is unchanged.
+- History: 447a64625 on claude/planes-openorder-1 (over master 6167a7873, 21 Dec); its gate job on WORKER-4 never ran. Re-picked alone onto master 8dec759d6 (the old branch's merges and built commit left behind); gates OPENORDER, BOATLAB, FLOATKIT, ENGCONFIG, JOINPARITY, DESIGNCHECK, GEN, BUILT, COMMITHYGIENE against today's master.
