@@ -21,3 +21,4 @@ L10: 2026-12-23T16:16:33Z -> 2026-12-23T16:29:54Z exit 1: node tools/run_gates_l
 L11: 2026-12-23T16:29:59Z -> 2026-12-23T16:48:13Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,GLLOSS,PHONEFX,SHEDSHADOW,DMGPAGEW,DMGOCCUPANT
 L12: NOT RUN - whole line skipped: GARAGEBUGS-PAGE (SKIPPED-BROWSER): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEBUGS-PAGE
 L13: 2026-12-23T16:48:22Z -> 2026-12-23T17:15:17Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CESSNAVREF,LOAD,CONTACT,ENGUNITS
+L14: 2026-12-23T17:15:22Z -> 2026-12-23T17:49:02Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MONOWHEEL,MISSIONFEAS,DMGWIND,STORESPOT
