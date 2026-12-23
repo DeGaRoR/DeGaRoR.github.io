@@ -16,33 +16,90 @@
 [run_gates] 0/9 jobs done · running DMGDRIVE 480 s
 [run_gates] 0/9 jobs done · running DMGDRIVE 510 s
 [run_gates] 0/9 jobs done · running DMGDRIVE 541 s
-[run_gates] 1/9 jobs done · running FLOATSCLASSIC-WATER 28 s, GEN/0 28 s
-[run_gates] 1/9 jobs done · running FLOATSCLASSIC-WATER 58 s, GEN/0 58 s
-[run_gates] 1/9 jobs done · running FLOATSCLASSIC-WATER 88 s, GEN/0 88 s
-[run_gates] 1/9 jobs done · running FLOATSCLASSIC-WATER 118 s, GEN/0 118 s
-[run_gates] 2/9 jobs done · running GEN/0 148 s, GEN/1 3 s
-[run_gates] 2/9 jobs done · running GEN/0 178 s, GEN/1 33 s
-[run_gates] 2/9 jobs done · running GEN/0 208 s, GEN/1 63 s
-[run_gates] 2/9 jobs done · running GEN/0 238 s, GEN/1 93 s
-[run_gates] 2/9 jobs done · running GEN/0 268 s, GEN/1 123 s
-[run_gates] 3/9 jobs done · running GEN/1 153 s, GEN/2 23 s
-[run_gates] 3/9 jobs done · running GEN/1 183 s, GEN/2 53 s
-[run_gates] 3/9 jobs done · running GEN/1 213 s, GEN/2 83 s
-[run_gates] 3/9 jobs done · running GEN/1 243 s, GEN/2 113 s
-[run_gates] 3/9 jobs done · running GEN/1 273 s, GEN/2 143 s
-[run_gates] 3/9 jobs done · running GEN/1 303 s, GEN/2 173 s
-[run_gates] 4/9 jobs done · running GEN/2 203 s, GEN/3 25 s
-[run_gates] 4/9 jobs done · running GEN/2 233 s, GEN/3 55 s
-[run_gates] 4/9 jobs done · running GEN/2 263 s, GEN/3 85 s
-[run_gates] 5/9 jobs done · running GEN/3 115 s, INSTANTREL/0 15 s
-[run_gates] 5/9 jobs done · running GEN/3 145 s, INSTANTREL/0 45 s
-[run_gates] 5/9 jobs done · running GEN/3 175 s, INSTANTREL/0 75 s
-[run_gates] 5/9 jobs done · running GEN/3 205 s, INSTANTREL/0 105 s
-[run_gates] 5/9 jobs done · running GEN/3 235 s, INSTANTREL/0 135 s
-[run_gates] 5/9 jobs done · running GEN/3 265 s, INSTANTREL/0 165 s
-[run_gates] 5/9 jobs done · running GEN/3 295 s, INSTANTREL/0 195 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 571 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 601 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 631 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 661 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 691 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 721 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 751 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 781 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 811 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 841 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 7 s, INSTANTREL/0 7 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 37 s, INSTANTREL/0 37 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 67 s, INSTANTREL/0 67 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 97 s, INSTANTREL/0 97 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 127 s, INSTANTREL/0 127 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 157 s, INSTANTREL/0 157 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 187 s, INSTANTREL/0 187 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 217 s, INSTANTREL/0 217 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 247 s, INSTANTREL/0 247 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 277 s, INSTANTREL/0 277 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 307 s, INSTANTREL/0 307 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 337 s, INSTANTREL/0 337 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 367 s, INSTANTREL/0 367 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 397 s, INSTANTREL/0 397 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 427 s, INSTANTREL/0 427 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 457 s, INSTANTREL/0 457 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 487 s, INSTANTREL/0 487 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 517 s, INSTANTREL/0 517 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 547 s, INSTANTREL/0 547 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 577 s, INSTANTREL/0 577 s
+[run_gates] 1/9 jobs done · running INSTANTREL/1 607 s, INSTANTREL/0 607 s
+[run_gates] 2/9 jobs done · running INSTANTREL/1 637 s, GEN/1 7 s
+[run_gates] 2/9 jobs done · running INSTANTREL/1 667 s, GEN/1 37 s
+[run_gates] 2/9 jobs done · running INSTANTREL/1 697 s, GEN/1 67 s
+[run_gates] 2/9 jobs done · running INSTANTREL/1 727 s, GEN/1 97 s
+[run_gates] 2/9 jobs done · running INSTANTREL/1 758 s, GEN/1 128 s
+[run_gates] 2/9 jobs done · running INSTANTREL/1 788 s, GEN/1 158 s
+[run_gates] 3/9 jobs done · running GEN/1 188 s, GEN/3 24 s
+[run_gates] 3/9 jobs done · running GEN/1 218 s, GEN/3 54 s
+[run_gates] 3/9 jobs done · running GEN/1 248 s, GEN/3 84 s
+[run_gates] 3/9 jobs done · running GEN/1 278 s, GEN/3 114 s
+[run_gates] 3/9 jobs done · running GEN/1 308 s, GEN/3 144 s
+[run_gates] 3/9 jobs done · running GEN/1 338 s, GEN/3 174 s
+[run_gates] 3/9 jobs done · running GEN/1 368 s, GEN/3 204 s
+[run_gates] 3/9 jobs done · running GEN/1 398 s, GEN/3 234 s
+[run_gates] 3/9 jobs done · running GEN/1 428 s, GEN/3 264 s
+[run_gates] 3/9 jobs done · running GEN/1 458 s, GEN/3 294 s
+[run_gates] 3/9 jobs done · running GEN/1 488 s, GEN/3 324 s
+[run_gates] 3/9 jobs done · running GEN/1 518 s, GEN/3 354 s
+[run_gates] 3/9 jobs done · running GEN/1 548 s, GEN/3 384 s
+[run_gates] 3/9 jobs done · running GEN/1 578 s, GEN/3 414 s
+[run_gates] 4/9 jobs done · running GEN/3 444 s, INSTANTREL/2 10 s
+[run_gates] 4/9 jobs done · running GEN/3 475 s, INSTANTREL/2 40 s
+[run_gates] 4/9 jobs done · running GEN/3 505 s, INSTANTREL/2 70 s
+[run_gates] 4/9 jobs done · running GEN/3 535 s, INSTANTREL/2 100 s
+[run_gates] 4/9 jobs done · running GEN/3 565 s, INSTANTREL/2 130 s
+[run_gates] 5/9 jobs done · running INSTANTREL/2 160 s, GEN/2 22 s
+[run_gates] 5/9 jobs done · running INSTANTREL/2 190 s, GEN/2 52 s
+[run_gates] 5/9 jobs done · running INSTANTREL/2 220 s, GEN/2 82 s
+[run_gates] 5/9 jobs done · running INSTANTREL/2 250 s, GEN/2 112 s
+[run_gates] 5/9 jobs done · running INSTANTREL/2 280 s, GEN/2 142 s
+[run_gates] 5/9 jobs done · running INSTANTREL/2 311 s, GEN/2 172 s
+[run_gates] 5/9 jobs done · running INSTANTREL/2 341 s, GEN/2 202 s
+[run_gates] 5/9 jobs done · running INSTANTREL/2 371 s, GEN/2 232 s
+[run_gates] 5/9 jobs done · running INSTANTREL/2 401 s, GEN/2 262 s
+[run_gates] 5/9 jobs done · running INSTANTREL/2 431 s, GEN/2 292 s
+[run_gates] 6/9 jobs done · running GEN/2 322 s, GEN/0 2 s
+[run_gates] 6/9 jobs done · running GEN/2 352 s, GEN/0 32 s
+[run_gates] 6/9 jobs done · running GEN/2 382 s, GEN/0 62 s
+[run_gates] 6/9 jobs done · running GEN/2 412 s, GEN/0 92 s
+[run_gates] 6/9 jobs done · running GEN/2 442 s, GEN/0 122 s
+[run_gates] 6/9 jobs done · running GEN/2 472 s, GEN/0 152 s
+[run_gates] 7/9 jobs done · running GEN/0 182 s, FLOATSCLASSIC-WATER 1 s
+[run_gates] 7/9 jobs done · running GEN/0 212 s, FLOATSCLASSIC-WATER 32 s
+[run_gates] 7/9 jobs done · running GEN/0 242 s, FLOATSCLASSIC-WATER 62 s
+[run_gates] 7/9 jobs done · running GEN/0 272 s, FLOATSCLASSIC-WATER 92 s
+[run_gates] 7/9 jobs done · running GEN/0 302 s, FLOATSCLASSIC-WATER 122 s
+[run_gates] 7/9 jobs done · running GEN/0 332 s, FLOATSCLASSIC-WATER 152 s
+[run_gates] 8/9 jobs done · running GEN/0 362 s
+[run_gates] 8/9 jobs done · running GEN/0 392 s
+[run_gates] 8/9 jobs done · running GEN/0 422 s
+[run_gates] 8/9 jobs done · running GEN/0 452 s
 === GEN ===
---- shard 0/4 (274.8 s) ---
+--- shard 0/4 (457.3 s) ---
 LATTICE: 95 nodes, 399 beams, 28 strips
 RIGIDITY: rank 279 / 279 required  (399 beams, 279 dof)
 SHAKEDOWN: 460 kg · S=15.5 m2 · w/l 29.8 kg/m2
@@ -212,7 +269,7 @@ QC: 77/77 checks | the circuit (flown in another shard)
 GATE GEN: PASS
 [stderr]
 SHARD 0/4: 8 of 30 heavy jobs
---- shard 1/4 (308.1 s) ---
+--- shard 1/4 (597.7 s) ---
 LATTICE: 95 nodes, 399 beams, 28 strips
 RIGIDITY: rank 279 / 279 required  (399 beams, 279 dof)
 SHAKEDOWN: 460 kg · S=15.5 m2 · w/l 29.8 kg/m2
@@ -394,7 +451,7 @@ QC: 76/76 checks
 GATE GEN: PASS
 [stderr]
 SHARD 1/4: 8 of 30 heavy jobs
---- shard 2/4 (278.3 s) ---
+--- shard 2/4 (501.0 s) ---
 LATTICE: 95 nodes, 399 beams, 28 strips
 RIGIDITY: rank 279 / 279 required  (399 beams, 279 dof)
 SHAKEDOWN: 460 kg · S=15.5 m2 · w/l 29.8 kg/m2
@@ -563,7 +620,7 @@ QC: 76/76 checks | the circuit (flown in another shard)
 GATE GEN: PASS
 [stderr]
 SHARD 2/4: 7 of 30 heavy jobs
---- shard 3/4 (299.6 s) ---
+--- shard 3/4 (572.6 s) ---
 LATTICE: 95 nodes, 399 beams, 28 strips
 RIGIDITY: rank 279 / 279 required  (399 beams, 279 dof)
 SHAKEDOWN: 460 kg · S=15.5 m2 · w/l 29.8 kg/m2
@@ -763,7 +820,7 @@ SHARD 3/4: 7 of 30 heavy jobs
   ok    a strike 6 % into the disc (hard, tip 80 m/s, the blade's 200): stoppage - an alloy prop 6 % into the paving at idle: stopped (soft ground: bent) [GAME - no source]
   ok    a strike 3 % into the disc (hard, tip 236 m/s, the blade's 200): brush - a tip grazing the paving: a brush [GAME - no source]
   ok    a strike 6 % into the disc (hard, tip 236 m/s, the blade's 200): separation - the 172 at full power 6 % into the runway: a blade lost - and it stops (the stop at 4 % on hard ground) [GAME - no source]
-(543 s, 6 builds; damage on, on the certificate)
+(863 s, 6 builds; damage on, on the certificate)
 Cub:
 2. THE DIVES (Lycoming Service Bulletin No. 369 family)
   ok    VNE full (52.17 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.71 -> 'none' [as recalled - A0 to open]
@@ -939,58 +996,42 @@ Super Petrel:
   --    the teardown's internal damage (seeded, 15 %): AOPA, 2007 (the DEFORM doc §10.2's line: only 10-20 % of the engines torn down after a strike show internal damage) 10-20 % - a ratio for the bill, never a gate
   162/162 checks
 GATE DMGDRIVE: PASS
-[run_gates] 6/9 jobs done · running INSTANTREL/0 225 s, INSTANTREL/1 25 s
-[run_gates] 6/9 jobs done · running INSTANTREL/0 255 s, INSTANTREL/1 55 s
-[run_gates] 6/9 jobs done · running INSTANTREL/0 285 s, INSTANTREL/1 85 s
-[run_gates] 6/9 jobs done · running INSTANTREL/0 315 s, INSTANTREL/1 116 s
-[run_gates] 6/9 jobs done · running INSTANTREL/0 345 s, INSTANTREL/1 146 s
-[run_gates] 6/9 jobs done · running INSTANTREL/0 375 s, INSTANTREL/1 176 s
-[run_gates] 7/9 jobs done · running INSTANTREL/1 206 s, INSTANTREL/2 5 s
-[run_gates] 7/9 jobs done · running INSTANTREL/1 236 s, INSTANTREL/2 35 s
-[run_gates] 7/9 jobs done · running INSTANTREL/1 266 s, INSTANTREL/2 65 s
-[run_gates] 7/9 jobs done · running INSTANTREL/1 296 s, INSTANTREL/2 96 s
-[run_gates] 7/9 jobs done · running INSTANTREL/1 326 s, INSTANTREL/2 126 s
-[run_gates] 7/9 jobs done · running INSTANTREL/1 356 s, INSTANTREL/2 156 s
-[run_gates] 7/9 jobs done · running INSTANTREL/1 386 s, INSTANTREL/2 186 s
-[run_gates] 7/9 jobs done · running INSTANTREL/1 416 s, INSTANTREL/2 216 s
-[run_gates] 7/9 jobs done · running INSTANTREL/1 446 s, INSTANTREL/2 246 s
-[run_gates] 7/9 jobs done · running INSTANTREL/1 476 s, INSTANTREL/2 276 s
 === INSTANTREL ===
---- shard 0/3 (399.9 s) ---
+--- shard 0/3 (630.0 s) ---
 == dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
-  wgSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the wing moved under its engines)  (20.7 s)
-  wgChord      previews 4/4 (deformed 0)  objects 1182/1182  same  (noise 3)  release: whole (the wing moved under its engines)  (19.7 s)
-  stSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (16.1 s)
-  s1X          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (17.9 s)
-  s1Z          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the sit turned under the crew)  (15.5 s)
-  seatH        previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (20.8 s)
-  wall dc3: 400 s (boot 231 s; slowest rows seatH 21 s, wgSpan 21 s, wgChord 20 s)
+  wgSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the wing moved under its engines)  (30.8 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1182/1182  same  (noise 3)  release: whole (the wing moved under its engines)  (29.6 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (25.1 s)
+  s1X          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (29.7 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the sit turned under the crew)  (31.6 s)
+  seatH        previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (35.8 s)
+  wall dc3: 629 s (boot 348 s; slowest rows seatH 36 s, s1Z 32 s, wgSpan 31 s)
   every drag ended on the plain build's aeroplane
 GATE INSTANTREL: PASS
 [stderr]
 SHARD 0/3: 1 of 3 heavy jobs
---- shard 1/3 (496.7 s) ---
+--- shard 1/3 (793.4 s) ---
 == petrel  boot spec c2b15f798b0186cf  chain ok, 17 layers
-  wgSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (40.5 s)
-  wgChord      previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (19.2 s)
-  stSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (18.0 s)
-  s1X          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (22.2 s)
-  s1Z          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the sit turned under the crew)  (22.8 s)
-  seatH        previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (19.9 s)
-  wall petrel: 496 s (boot 271 s; slowest rows wgSpan 40 s, s1Z 23 s, s1X 22 s)
+  wgSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (77.3 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (34.3 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (29.0 s)
+  s1X          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (32.6 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the sit turned under the crew)  (39.2 s)
+  seatH        previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (36.0 s)
+  wall petrel: 793 s (boot 401 s; slowest rows wgSpan 77 s, s1Z 39 s, seatH 36 s)
   every drag ended on the plain build's aeroplane
 GATE INSTANTREL: PASS
 [stderr]
 SHARD 1/3: 1 of 3 heavy jobs
---- shard 2/3 (288.8 s) ---
+--- shard 2/3 (458.9 s) ---
 == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
-  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.2 s)
-  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (6.7 s)
-  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (6.5 s)
-  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.8 s)
-  s1Z          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the sit turned under the crew)  (8.7 s)
-  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (9.9 s)
-  wall cub: 289 s (boot 214 s; slowest rows seatH 10 s, s1Z 9 s, wgSpan 8 s)
+  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (13.7 s)
+  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (11.4 s)
+  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (10.6 s)
+  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (12.4 s)
+  s1Z          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the sit turned under the crew)  (15.7 s)
+  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (14.7 s)
+  wall cub: 459 s (boot 336 s; slowest rows s1Z 16 s, seatH 15 s, wgSpan 14 s)
   every drag ended on the plain build's aeroplane
 GATE INSTANTREL: PASS
 [stderr]
@@ -1017,11 +1058,11 @@ WATER - stands, floats at gross, taxies, lifts off
 GATE FLOATSCLASSIC-WATER: PASS
 
 ──────── summary ────────
-GEN       PASS   308.1 s  [4 shards]
-DMGDRIVE  PASS   542.8 s
-INSTANTREL PASS   496.7 s  [3 shards]
-FLOATSCLASSIC-WATER PASS   145.3 s
-total           1492.9 s
-wall            1792.5 s  (jobs 2)
+GEN       PASS   597.7 s  [4 shards]
+DMGDRIVE  PASS   864.0 s
+INSTANTREL PASS   793.4 s  [3 shards]
+FLOATSCLASSIC-WATER PASS   170.0 s
+total           2425.1 s
+wall            3007.9 s  (jobs 2)
 
 BATTERY: PASS
