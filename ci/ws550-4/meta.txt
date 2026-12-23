@@ -1,0 +1,7 @@
+branch: HEAD e5ca41683acf8ac5d50c880e0e43010cda66533a, checked
+build exit 0 (in the tree only; never committed or pushed)
+fleet --selftest exit 0
+branch gates exit 1, wall 998 s (124 = cut at 4000 s)
+red or no verdict on the branch: PLANELISTS,CANDIDATES
+master: HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked
+master gates (PLANELISTS,CANDIDATES) exit 0, wall 292 s (its committed build)
