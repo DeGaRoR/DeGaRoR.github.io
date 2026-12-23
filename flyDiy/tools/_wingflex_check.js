@@ -27,6 +27,17 @@
 //   node tools/_wingflex_check.js [--selftest] [--verbose] [--only=<regex>] [--rebase]   -> "GATE WINGFLEX: PASS|FAIL"
 // The SELFTEST runs every time after the fleet (--selftest: it alone): the T-RUEX with WS-122's carry-through taken
 // out must go red on its band, its linearity and the lint.
+// THE TAIL (WINGFLEX-TAIL, 23 Dec 2026, A0's yes): the n g hold must be MOMENT-FREE (the lift's centre over the CG), and
+// the wing's two spars can only place it between them - the front / rear split CLAMPS when the CG stands outside them,
+// and the pitching moment left over grew with n, held by nothing but the free-free unspin and the structure: the 2 g point
+// read the set-up, not the wing. Measured (planes-wf3b-4): both IO-360 push-pull twin-booms carry their CG ahead of the
+// front spar (arch skymaster xCG 1.141 / xF 1.171, arch pushPull 1.063 / 1.127, aF clamped at 1); engrows-1's lighter
+// centre engines (155.9 -> 137.4 kg) moved pushPull's linearity 2.42 -> 4.27 (its tip at 1 / 1.5 / 2 / 3 g 2.78 / 4.04 /
+// 11.89 / 67.60 cm) with the 1 g bend unchanged, and the skymaster's KNOWN (2.83) was the same blind spot. Now, as an
+// aeroplane does, the tailplane (HTL / HTR) takes the rest: its share tS of n M g puts the load's centre over the CG (down
+// when the CG is ahead), the wing's share is 1 - tS. A card inside its spars has tS = 0 exactly (bit for bit as before).
+// The selftest plants an offset CG (the T-RUEX nose-loaded ahead of its front spar): with the tail it is moment-free and
+// linear, without it (measure(def, { tail: false })) it is not.
 'use strict';
 const path = require('path');
 const T = __dirname;
@@ -74,8 +85,8 @@ function footEig(def, foot) {
   return Math.min(A[0][0], A[1][1], A[2][2]);
 }
 
-function measure(def) {
-  const N = def.nodes;
+function measure(def, opt) {
+  const N = def.nodes, TAIL = !(opt && opt.tail === false);
   let tipF = -1, tipR = -1;
   N.forEach((n, i) => { if ((n.plane || 0) !== 0 || n.p[2] <= 0) return;
     if (n.tag === 'WF' && (tipF < 0 || n.p[2] > N[tipF].p[2])) tipF = i;
@@ -96,6 +107,18 @@ function measure(def) {
   xF /= sF || 1; xR /= sR || 1;
   const aF = Math.abs(xR - xF) > 1e-6 ? Math.max(0, Math.min(1, (xR - xCG) / (xR - xF))) : 0.5;
   let wSum = 0; const lp = spar.map(i => { const w = strip(+Math.abs(N[i].p[2]).toFixed(3)) * (N[i].tag === 'WF' ? aF / (sF || 1) : (1 - aF) / (sR || 1)); wSum += w; return [i, w]; });
+  // THE TAIL (header): the wing's lift centre after the clamp is xW; when it is not over the CG the tailplane's stations
+  // take the share tS that brings the load's centre there (xT - xW > 5 cm: a tail behind the wing; none -> as before)
+  const tl = N.map((n, i) => (n.tag === 'HTL' || n.tag === 'HTR') ? i : -1).filter(i => i >= 0);
+  const xW = aF * xF + (1 - aF) * xR, xT = tl.length ? tl.reduce((s, i) => s + N[i].p[0], 0) / tl.length : xW;
+  let tS = 0;
+  if (TAIL && tl.length && Math.abs(xCG - xW) > 1e-6 && Math.abs(xT - xW) > 0.05) {
+    tS = (xCG - xW) / (xT - xW);
+    for (const e of lp) e[1] = e[1] / wSum * (1 - tS);
+    for (const i of tl) lp.push([i, tS / tl.length]);
+    wSum = lp.reduce((s, e) => s + e[1], 0);
+  }
+  const xLift = lp.reduce((s, e) => s + e[1] * N[e[0]].p[0], 0) / wSum;
   // TWO SIMS. PARKED: on its wheels on the flat plane. FLOWN: the same aeroplane let go in the air (no ground under
   // it), so the n g state starts from rest with no gear spring to kick it into a tumble: an aeroplane lifted off its
   // wheels in one sim pitched 40-65 deg (the springs' release) and world-vertical lift then bent the wing at an angle
@@ -146,11 +169,19 @@ function measure(def) {
     for (let s = 0; s < 60; s++) { load(n); sim.step(dt); unspin(); const t = tip(); a += t / 60; lo = Math.min(lo, t); hi = Math.max(hi, t); }
     spread = Math.max(spread, hi - lo); return a; };
   const g1 = hold(1), g2 = hold(2);
+  // THE 3 G READING (--verbose only, WINGFLEX-TAIL: A0 Assist asked for pushPull's strength at 3 g): one more hold after
+  // the 2 g one, its tip and the members the solver yielded / broke by then; it changes no figure the gate judges (the
+  // settle spread is put back)
+  const D2 = sim.damage ? sim.damage() : null, dmg2 = D2 ? { yields: D2.yields, breaks: D2.breaks } : null;
+  const bad2 = !!(sim.stats && sim.stats().bad);   // (read before the 3 g hold: the verdict is the 2 g state's)
+  let g3 = null, dmg3 = null, smax3 = null;
+  if (VERBOSE) { const sp0 = spread; g3 = hold(3); spread = sp0;
+    const D3 = sim.damage ? sim.damage() : null; dmg3 = D3 ? { yields: D3.yields, breaks: D3.breaks } : null; smax3 = sim.stats ? sim.stats().smax : null; }
   worst = Math.max(0.003, 0.05 * Math.abs(g2 - park));
   const semi = N[tipF].p[2];
-  const bad = (sim.stats && sim.stats().bad) || !(spread <= worst);
+  const bad = bad2 || !(spread <= worst);
   return { semi, M, jig, park, g1, g2, bad, droop: 100 * (park - jig) / semi, one: 100 * (g1 - park) / semi,
-           cm1: 100 * (g1 - park), lin: (g2 - park) / (g1 - park), spread };
+           cm1: 100 * (g1 - park), lin: (g2 - park) / (g1 - park), spread, tS, xCG, xLift, off: Math.abs(xLift - xCG), dmg2, g3, dmg3, smax3 };
 }
 
 function judge(name, spec, def) {
@@ -159,7 +190,10 @@ function judge(name, spec, def) {
   if (!m) { console.log(`  ${name}: no wing tip / cabin to measure - skipped`); return null; }
   const fin = [m.droop, m.one, m.lin].every(Number.isFinite) && !m.bad;
   console.log(`  ${name.padEnd(30)} ${kind.padEnd(10)} semi ${m.semi.toFixed(2)} m | park-jig ${(m.droop).toFixed(2)} % | ` +
-    `1 g-park ${m.cm1.toFixed(1)} cm = ${m.one.toFixed(2)} % (band <= ${band}) | linearity ${m.lin.toFixed(2)}`);
+    `1 g-park ${m.cm1.toFixed(1)} cm = ${m.one.toFixed(2)} % (band <= ${band}) | linearity ${m.lin.toFixed(2)}` +
+    (m.tS ? ` | tail ${(100 * m.tS).toFixed(1)} % of the lift` : '') + (m.off > 0.001 ? ` | NOT moment-free (${(100 * m.off).toFixed(1)} cm, no tailplane)` : ''));
+  if (VERBOSE && m.g3 != null) console.log(`    3 g (verbose): tip ${(100 * (m.g3 - m.park)).toFixed(1)} cm over park (2 g ${(100 * (m.g2 - m.park)).toFixed(1)}), ` +
+    `yields / breaks at 2 g ${m.dmg2 ? m.dmg2.yields + ' / ' + m.dmg2.breaks : '?'}, at 3 g ${m.dmg3 ? m.dmg3.yields + ' / ' + m.dmg3.breaks : '?'}, max strain ${m.smax3 != null ? m.smax3.toExponential(2) : '?'}`);
   const out = { name, kind, m, fails: [], finds: [] };
   // a finding: { key, v, label }; the ratchet (below) decides red or KNOWN - the lint is never known
   const own = (ok, id, v, label) => { if (!ok) out.finds.push({ key: name + '|' + id, id, v, label: name + ': ' + label }); };
@@ -200,9 +234,21 @@ function selftest() {
   fails.length = 0;
   const want = ['1 g - park', 'linear', 'held in three directions'];
   const miss = want.filter(w => !r || !r.fails.some(f => f.indexOf(w) >= 0));
-  const okSelf = off === 3 && miss.length === 0;
-  console.log((okSelf ? '  ok   ' : '  FAIL ') + 'SELFTEST: the planted defect is red on its band, its linearity and the lint' + (miss.length ? ' (missed: ' + miss.join(', ') + ')' : ''));
-  return okSelf;
+  const okCut = off === 3 && miss.length === 0;
+  console.log((okCut ? '  ok   ' : '  FAIL ') + 'SELFTEST: the planted defect is red on its band, its linearity and the lint' + (miss.length ? ' (missed: ' + miss.join(', ') + ')' : ''));
+  // THE TAIL'S PLANT (WINGFLEX-TAIL): the T-RUEX nose-loaded until its CG stands 15 cm ahead of its front spar (the mass
+  // added at its foremost heavy node, the engine). With the tail the hold is moment-free and linear; without it, it is not
+  const d2 = C.buildGen(spec), N2 = d2.nodes, M2 = N2.reduce((s, n) => s + n.m, 0), x2 = N2.reduce((s, n) => s + n.m * n.p[0], 0) / M2;
+  const wf = N2.filter(n => n.tag === 'WF'), xF2 = wf.reduce((s, n) => s + n.p[0], 0) / (wf.length || 1), xt = xF2 - 0.15;
+  let nose = -1; N2.forEach((n, i) => { if (n.m > 10 && (nose < 0 || n.p[0] < N2[nose].p[0])) nose = i; });
+  const dm = nose >= 0 && N2[nose].p[0] < xt ? M2 * (x2 - xt) / (xt - N2[nose].p[0]) : 0;
+  if (dm > 0) N2[nose].m += dm;
+  const withT = dm > 0 ? measure(d2) : null, without = dm > 0 ? measure(d2, { tail: false }) : null;
+  const linOk = m => m && Number.isFinite(m.lin) && m.lin >= LIN[0] && m.lin <= LIN[1] && !m.bad;
+  const okTail = !!(withT && without && withT.tS < 0 && withT.off < 0.001 && linOk(withT) && without.off > 0.10 && !linOk(without));
+  console.log(`  ${okTail ? 'ok  ' : 'FAIL'} SELFTEST: the offset CG (+${dm.toFixed(0)} kg on ${nose >= 0 ? N2[nose].tag : '?'}, xCG ${xt.toFixed(3)} vs front spar ${xF2.toFixed(3)}): ` +
+    (withT ? `with the tail (${(100 * withT.tS).toFixed(1)} %) moment-free, linearity ${withT.lin.toFixed(2)}; without it ${(100 * without.off).toFixed(1)} cm off, linearity ${without.lin.toFixed(2)} (must leave [${LIN[0]}, ${LIN[1]}])` : 'not planted'));
+  return okCut && okTail;
 }
 
 if (SELFTEST) {
