@@ -1,0 +1,1 @@
+DROPPED: heatfix-1 was replaced by heatfix-2 by its owner (WORKER-4, 20:56Z). That message was still queued unread when helper 8 claimed this branch (~21:00Z) and started the run; it was stopped at 2026-12-23T21:06:46Z after HEATNET's GATE line. NO VERDICTS: nothing here is a result. Do not use this branch for heatfix-2.
