@@ -1,4 +1,4 @@
-RUNNING settle-a
+RUNNING settle-a: batch 1 of 2 since 2026-12-23T23:02:06Z
 G1 (running)
    RUN A (plain) start 2026-12-23T23:00:17Z 1798066817
 G2 (not run yet)
