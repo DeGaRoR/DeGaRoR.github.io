@@ -1,0 +1,8 @@
+job: freight-dry-2 (release blocker for hp-test-3b)
+ref: 81bad66666a392bd2fefb5516b808b2d197db613 (claude/freight-dry-wip; origin tip at fetch: the same)
+HEAD (git rev-parse in the detached worktree): 81bad66666a392bd2fefb5516b808b2d197db613
+build: node flyDiy/tools/build.js (from the checkout's root)  exit 0  UTC 2026-12-23T01:36:41Z -> 2026-12-23T01:36:43Z  (not committed, not pushed)
+run (from flyDiy/): node tools/run_gates.js --no-build --jobs=2 --only=FREIGHT,SIMWORKER,DMGPOD,SNAPSHOTS > run.log 2>&1   UTC 2026-12-23T01:36:48Z -> 2026-12-23T01:41:35Z   EXIT=0
+run NOW beside skinshear (free -g showed 13 GiB available, >= 4): --jobs=2 as sent; the box was also running skinshear's two probes and its gate battery (jobs 2), so times are under load
+nproc: 4
+node -v: v22.24.0

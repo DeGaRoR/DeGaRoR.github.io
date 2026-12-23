@@ -1,0 +1,33 @@
+[run_gates] 0/4 jobs done · running FREIGHT 30 s, SIMWORKER 30 s
+[run_gates] 0/4 jobs done · running FREIGHT 60 s, SIMWORKER 60 s
+[run_gates] 0/4 jobs done · running FREIGHT 90 s, SIMWORKER 90 s
+[run_gates] 0/4 jobs done · running FREIGHT 120 s, SIMWORKER 120 s
+[run_gates] 0/4 jobs done · running FREIGHT 150 s, SIMWORKER 150 s
+[run_gates] 0/4 jobs done · running FREIGHT 180 s, SIMWORKER 180 s
+=== SIMWORKER ===
+
+52 checks, 0 failed, 206.7 s
+GATE SIMWORKER: PASS
+[run_gates] 2/4 jobs done · running FREIGHT 210 s
+[run_gates] 3/4 jobs done · running DMGPOD 28 s
+[run_gates] 3/4 jobs done · running DMGPOD 58 s
+=== DMGPOD ===
+  metal Cessna, a CARGO-ONLY pod (fittings for 9 g forward alone), gear up, 1.5 m/s: torn off, freight lost - slid 34.5 m, worn 0.01 mm, members set 16 / broken 16 of 22, groups [pod:mount], peak loads 1.9 / 2.1 / 2.7 / 2.5 kN; structural: DAMAGED - belly pod torn off at its fittings - slid 35 m, worn 0.0 mm; its freight LOST with it
+  58 checks, 0 failed (75 s)
+GATE DMGPOD: PASS
+=== SNAPSHOTS ===
+ok     the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped e48e81015a72c8e4, the files e48e81015a72c8e4
+GATE SNAPSHOTS: PASS
+=== FREIGHT ===
+2570 checks (cards measured)
+GATE FREIGHT: PASS
+
+──────── summary ────────
+SIMWORKER PASS   207.4 s
+DMGPOD    PASS    75.2 s
+SNAPSHOTS PASS     0.1 s
+FREIGHT   PASS   212.0 s
+total            494.7 s
+wall             287.1 s  (jobs 2)
+
+BATTERY: PASS
