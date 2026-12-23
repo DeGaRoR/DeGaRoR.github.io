@@ -190,7 +190,7 @@ function makeServos(sim, def, opts) {
     thCA: 0, phCA: 0, vsF: 0, thcI: 0.06, Ith: 0, It: 0, thrC: 0.6,
     IthMax: G.IthMax0, IthMaxT: G.IthMax0, IthGain: null, pitchK: 1, pitchDK: 1, deFloor: 0, oscK: 1, oscScore: 0, yawOscK: 1, yawOscScore: 0,
     eTrim: 0, phBias: 0, drTrim: 0, betaIK: 1, gI: 0, gIT: -1e9, bdOn: false, aDe: 0, aDa: 0, aDr: 0, tailUp: false, thrCap: 1,
-    dcI: 0, dcT: -1, taxiI: 0, taxiLastT: -1e9, taxiHdgF: null, taxiHdgT: -1e9,
+    dcI: 0, dcT: -1, xwK: 0, xwV: 1, taxiI: 0, taxiLastT: -1e9, taxiHdgF: null, taxiHdgT: -1e9,
   };
   let init = false, thF = 0, phF = 0, thP = 0, phP = 0, eP = 0, eAP = 0;
   let yawPrev = null, yawDir = 0, yawExt = 0, yawT = -1e9, yawScoreT = -1e9;   // RUDDER-CHATTER: the rudder's, the same way
@@ -577,8 +577,29 @@ function makeServos(sim, def, opts) {
     // yaw on the roll; P-D alone held it with a standing error: the metal Cessna rotated 4.1 deg off its heading),
     // forgotten when the steer was not flown a step ago, and handed to the air's slip trim so the lift-off is bumpless
     const t = now();
-    if (t - S.gIT > 0.1) S.gI = 0;
+    // PILOT-REDS (22 Dec; GATE DMGTYRE's crosswind roll-out = PILOTMATRIX cub:HOME:x4, G1845 "the pilot's P+D rudder has no
+    // anticipation of the weathercock"): A TAILDRAGGER'S ROLL-OUT KEEPS THE CROSSWIND'S RUDDER IT TOUCHED DOWN WITH. The flare's
+    // decrab held the nose on the line against the air's sideslip with a standing rudder (the user's Cub at 5 m/s across:
+    // +0.22 at 17 m/s, 16 deg of sideslip); the ground law began from P+D on the heading alone, so the rudder fell to 0.16 at the
+    // touch, the very moment the fin's weathercock met wheels whose CG is behind them - the nose swung 16 deg in 4 m/s, and in 5
+    // m/s 37 deg with the rudder then on its stop, back through 51 (bars 15). A pilot keeps the downwind rudder through the touch
+    // and adds to it as the speed falls (the sideslip grows: FAA-H-8083-3C ch. 8, the crosswind after-landing roll). Here: at
+    // the first ground frame after the decrab, the decrab's standing rudder (its integral, -dcI: the rudder it holds with the
+    // nose on the line, not the correction of the moment - the filtered command read a flare's last -5 deg catch as 0.08) per
+    // unit of the wind's sideslip (xwK, signed as measured: no sign is assumed), then that rudder on the wind's sideslip asin(wX / V) as the speed falls, faded by
+    // (V / V_touch)^2 (the fin's moment and the rudder's scale with q, the tailwheel's does not: at a walk it steers alone).
+    // A taildragger on its wheels with the throttle closed (a take-off's roll keeps G3077's law); no decrab, no crosswind,
+    // a tricycle (its CG ahead of the mains damps the swing P+D catches) or the water: 0, the old law to the bit
+    if (t - S.gIT > 0.1) {
+      S.gI = 0; S.xwK = 0;
+      if (!trike && !onWater && F && t - S.dcT < 0.1) {
+        const b0 = Math.asin(clamp(servoCrossWind(o, F) / Math.max(V, 1), -1, 1));
+        if (Math.abs(b0) > 0.03) { S.xwK = -S.dcI / b0; S.xwV = Math.max(V, 1); }
+      }
+    }
     S.gIT = t;
+    if ((c.thr || 0) > 0.3 || onG === 0) S.xwK = 0;
+    const xwFF = S.xwK && F ? S.xwK * Math.asin(clamp(servoCrossWind(o, F) / Math.max(V, 1), -1, 1)) * Math.min(1, (V / S.xwV) ** 2) : 0;
     // G2450 (EAST-POINT-DEPART): ...UNDER POWER ONLY. The swirl and the P-factor it trims scale with the power; on a
     // landing's roll-out (the throttle closed) there is no standing yaw, and the integral only lagged the heading loop:
     // the user's Cub on 02/20 with 2.4 m/s behind it swung +10 -> -22 -> +49 deg (a ground loop, GATE TOUR's land tour,
@@ -592,7 +613,7 @@ function makeServos(sim, def, opts) {
     if ((c.thr || 0) > 0.3) { if (!hold) S.gI = clamp(S.gI + g('steerI') * e * S.dt, -g('steerIMax'), g('steerIMax')); }
     else S.gI -= S.gI * Math.min(1, S.dt / 1.0);
     S.drTrim = clamp(-S.gI, -g('drTrimMax'), g('drTrimMax'));
-    c.dr = clamp(-kP * e - kD * S.eR - S.gI, -drMax, drMax);
+    c.dr = clamp(-kP * e - kD * S.eR - S.gI + xwFF, -drMax, drMax);
     // G3077 (TORQUE-RETUNE-66): THE TOE BRAKE WHEN THE RUDDER RUNS OUT (FAA-H-8083-3: differential braking where the rudder
     // alone cannot hold the direction). Under power on the wheels, the heading demand past the rudder's stop goes to the
     // brake on the side the nose must turn to (G1938's brakeD: > 0 yaws as dr > 0 does), brakeDK per unit of rudder
