@@ -26,11 +26,34 @@ const WIP = (() => { const j = JSON.parse(fs.readFileSync(path.join(ROOT, BUILD)
   j.spec.cage = Object.assign({}, j.spec.cage, { paxOcc1: 2 });   // two passengers in the back: baked, breathing in the shed
   return JSON.stringify(j); })();
 
+// where two captures differ: up to n leaf paths (typed arrays by their first differing index)
+function leafDiff(a, b, n) {
+  const out = [];
+  const walk = (x, y, p) => {
+    if (out.length >= n) return;
+    if (ArrayBuffer.isView(x) && ArrayBuffer.isView(y)) { if (x.length !== y.length) { out.push(p + ' length ' + x.length + '/' + y.length); return; } for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) { out.push(p + '[' + i + '] ' + x[i] + '/' + y[i]); return; } return; }
+    if (x && y && typeof x === 'object' && typeof y === 'object') { const ks = new Set(Object.keys(x).concat(Object.keys(y))); for (const k of ks) walk(x[k], y[k], p + '.' + k); return; }
+    if (x !== y && !(Number.isNaN(x) && Number.isNaN(y))) out.push(p + ' ' + String(x).slice(0, 40) + '/' + String(y).slice(0, 40));
+  };
+  walk(a, b, 'v');
+  return out;
+}
 async function arm(label, session) {
   const { openPage } = require('./_page_node.js');
   let set = false;
   const P = await openPage({ quiet: true, storage: { 'flydiy.wip': WIP }, query: 'profile=phone&fleet=0',
-    hooks: { beforeScript(name, P) { if (set) return; set = true; for (const [k, v] of Object.entries(session || {})) P.win.sessionStorage.setItem(k, v); } } });
+    hooks: { beforeScript(name, P) {
+      if (set) return; set = true; for (const [k, v] of Object.entries(session || {})) P.win.sessionStorage.setItem(k, v);
+      // THE BEACON'S MIRROR AT REST FOR THE CAPTURE (harness only, as GATE FLYHAND): it turns with the page's clock
+      // (_cage_light.js driveRotor) and a capture bakes whatever angle it had - pl-fly-17's row 1 read two captures apart with
+      // the crew layer's matrices identical. snapshotAt's first act is CAGE_UI.sliceFlush: the rotors are put at rest right
+      // after it, on both arms alike, so the rows compare the crew's pose and nothing that turns on its own
+      let ui;
+      Object.defineProperty(P.win, 'CAGE_UI', { configurable: true, enumerable: true, get: () => ui, set: v => { ui = v;
+        if (v && typeof v.sliceFlush === 'function' && !v.__fpRotor) { const f0 = v.sliceFlush; v.__fpRotor = true;
+          v.sliceFlush = function () { const r = f0.apply(this, arguments); const S = P.win.CAGE_UI_SCENE;
+            if (S && S.traverse) S.traverse(o => { if (/^liRotor/.test(o.name || '')) { o.rotation.set(0, 0, 0); o.updateMatrix(); } }); return r; }; } } });
+    } } });
   const W = P.win;
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 900000);
   // the bodies dressed, the clip loaded and playing (a few seconds of the page's clock)
@@ -42,6 +65,7 @@ async function arm(label, session) {
   const A = take();
   await P.until(() => false, 1300);
   const B = take();
+  if (A.d !== B.d) console.log('  ' + label + ': the two captures differ at ' + JSON.stringify(leafDiff(A.v, B.v, 12)));
   // who sits where: the live (not baked) skinned meshes and the baked ones
   let live = 0, baked = 0; const c = crewLayer();
   if (c) c.traverse(o => { if (o.isSkinnedMesh) { if (o.userData && o.userData.live) live++; else baked++; } });
