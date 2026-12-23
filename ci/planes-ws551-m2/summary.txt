@@ -1,0 +1,67 @@
+DONE planes-ws551-m2: PASS 24 / FAIL 2 / NO VERDICT 0
+
+planes-ws551-m2 (Planes, WS-551 master side): 8dec759d6 built here (never committed), from flyDiy/, the 26 gates --jobs=2 --verbose. No browser gate SKIPPED (SwiftShader). Full log L01.log. The a3 vs m2 table is in claude/ci-results-planes-ws551-a3.
+HEADCHECK git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 = the job's ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+MASTERFETCH origin/master = 30bc6dbc9c454b9a806e1f44de43fb22984d394e (2026-12-23T10:29:10Z)
+=== build exit=0
+LINE 1/1 start 10:29:12: 8dec759d6 (today's master), built above (never committed), from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=REFBLOCK,REF,REFLOCK,DRAFTING,STORY,STORYPACK,TUTORLOCK,TUTORFLY,TUTORWALK,STORAGE,STOREDRAW,STORESPOT,UISMOKE,CANDIDATES,FLEET,GARAGEFIRST,GARAGEBUGS,PHONETAP,PHONEBENCH,PHONELAND,PHONETRIP,CTXRESTORE,BOOT,MEDIA,COMMITHYGIENE,BUILT (browser gates run: SwiftShader here)
+LINE 1 exit 1 | memory kills 0
+
+# per gate: the verdict from its own GATE line(s), its wall time from run_gates' table, every FAIL row word for word
+  REFBLOCK     PASS                                     0.1 s
+  REF          PASS                                     0.7 s
+  REFLOCK      PASS                                     0.0 s
+  DRAFTING     PASS                                     11.4 s
+  STORY        PASS                                     3.2 s
+  STORYPACK    FAIL                                     16.9 s
+          FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
+  TUTORLOCK    PASS                                     10.2 s
+  TUTORFLY     PASS                                     2349.4 s
+  TUTORWALK    PASS                                     25.0 s
+  STORAGE      PASS                                     1.7 s
+  STOREDRAW    PASS                                     0.3 s
+  STORESPOT    PASS                                     977.7 s
+  UISMOKE      PASS                                     156.4 s
+  CANDIDATES   PASS                                     230.0 s
+  FLEET        PASS                                     0.3 s
+  GARAGEFIRST  PASS                                     0.2 s
+  GARAGEBUGS   PASS                                     62.7 s
+  PHONETAP     FAIL (2)                                 1.6 s
+  PHONEBENCH   PASS                                     2.1 s
+  PHONELAND    PASS                                     0.0 s
+  PHONETRIP    PASS                                     80.8 s
+  CTXRESTORE   PASS                                     41.4 s
+  BOOT         PASS                                     0.0 s
+  MEDIA        PASS                                     1.5 s
+  COMMITHYGIENE PASS                                     0.8 s
+  BUILT        PASS                                     2.6 s
+
+# run_gates' own table, whole:
+UISMOKE   PASS   156.4 s
+CTXRESTORE PASS    41.4 s
+PHONEBENCH PASS     2.1 s
+PHONETRIP PASS    80.8 s
+PHONELAND PASS     0.0 s
+PHONETAP  FAIL     1.6 s
+BOOT      PASS     0.0 s
+GARAGEFIRST PASS     0.2 s
+MEDIA     PASS     1.5 s
+GARAGEBUGS PASS    62.7 s
+REFLOCK   PASS     0.0 s
+DRAFTING  PASS    11.4 s
+COMMITHYGIENE PASS     0.8 s
+FLEET     PASS     0.3 s
+REF       PASS     0.7 s
+REFBLOCK  PASS     0.1 s
+STORAGE   PASS     1.7 s
+STORESPOT PASS   977.7 s
+STOREDRAW PASS     0.3 s
+STORYPACK FAIL    16.9 s
+TUTORWALK PASS    25.0 s
+TUTORFLY  PASS  2349.4 s
+STORY     PASS     3.2 s
+TUTORLOCK PASS    10.2 s
+CANDIDATES PASS   230.0 s
+BUILT     PASS     2.6 s
+total           3977.0 s
+wall            2349.4 s  (jobs 2)
