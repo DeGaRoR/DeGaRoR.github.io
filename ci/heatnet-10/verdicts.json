@@ -1131,7 +1131,17 @@
   ],
   "rows": [
    "GATE UISMOKE: FAIL"
-  ]
+  ],
+  "rerun": {
+   "v": "NO VERDICT",
+   "why": "THROW",
+   "gates": [
+    "(no GATE line: THROW)"
+   ],
+   "rows": [
+    "GATE UISMOKE: FAIL"
+   ]
+  }
  },
  {
   "id": "CTXRESTORE",

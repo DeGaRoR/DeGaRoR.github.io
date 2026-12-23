@@ -173,3 +173,5 @@ WITHHELD (17; each gate file and the local scripts it requires / spawns read, br
 2026-12-23T19:04:34Z line75 end rc=1
 2026-12-23T19:04:37Z line76 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PARKED -> line76.log
 2026-12-23T19:14:00Z line76 end rc=0
+2026-12-23T19:14:03Z line18-rerun-UISMOKE-PHONEFLY start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE-PHONEFLY -> line18-rerun-UISMOKE-PHONEFLY.log
+2026-12-23T19:15:26Z line18-rerun-UISMOKE-PHONEFLY end rc=1
