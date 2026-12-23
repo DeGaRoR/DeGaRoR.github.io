@@ -160,6 +160,7 @@ function installIDB(P) {
   };
   W.indexedDB = { open };
 }
+const HANG_MS = 6 * 60000;
 const record = () => { const st = DBS.get('flydiy.flyhand'); const b = st && st.get('snap') && st.get('snap').get('last'); return b ? v8.deserialize(b) : null; };
 
 // ---- a page: the Cub as its work in progress, the gate's IndexedDB, the session's keys set before any script ---------------
@@ -201,10 +202,20 @@ async function load(o) {
   const W = P.win, R = { reload: 0, replace: 0 };
   try { W.location.reload = () => { R.reload++; }; W.location.replace = () => { R.replace++; }; } catch (e) {}
   const fly = !!(o.session && o.session['flydiy.phone.fly']);
-  await P.until(() => W.BOOT && W.BOOT.state === 'gone' && (!fly || !!W.FLYDIY_PHONE_FLY), 900000);
-  if (fly) await P.until(() => (W.FLYDIY_TRIPS || []).some(t => t.kind === 'rollout' && t.done) && W.BOOT.state === 'gone', 600000);
+  // (a page that never comes up: cut after HANG_MS of wall time, its state printed - the arm's rows then fail on it)
+  const dl = Date.now() + HANG_MS; let hung = null;
+  const cut = (c, where) => () => { if (c()) return true; if (Date.now() > dl) { hung = where; return true; } return false; };
+  await P.until(cut(() => W.BOOT && W.BOOT.state === 'gone' && (!fly || !!W.FLYDIY_PHONE_FLY), 'the boot'), 900000);
+  if (fly && !hung) await P.until(cut(() => (W.FLYDIY_TRIPS || []).some(t => t.kind === 'rollout' && t.done) && W.BOOT.state === 'gone', 'the roll-out'), 600000);
+  if (hung) {
+    const j = x => { try { return JSON.stringify(x); } catch (e) { return 'x'; } };
+    console.log('  HUNG in ' + hung + ' after ' + Math.round(HANG_MS / 1000) + ' s wall, page clock ' + Math.round(P.clock.t) + ' ms: boot ' + (W.BOOT && W.BOOT.state) + ', pending ' + j(W.BOOT && W.BOOT.pending ? W.BOOT.pending() : null) + ', failed ' + j(W.BOOT && W.BOOT.failed));
+    try { console.log('  HUNG boot log tail ' + j((W.BOOT.log || []).slice(-12))); } catch (e) {}
+    for (const t of W.FLYDIY_TRIPS || []) console.log('  HUNG trip ' + t.kind + (t.done ? ' done' : ' OPEN') + ': ' + t.steps.map(q => q.id + (q.ran ? '(' + q.why + ')' : '') + (q.ms != null ? q.ms : '') + (q.done === false ? '!' : '')).join(' '));
+    console.log('  HUNG crew ' + (W.CAGE_CREW && W.CAGE_CREW.bodies) + ', pending ' + (typeof W.CAGE_CREW_PENDING === 'function' && W.CAGE_CREW_PENDING()) + ', wait ' + j(W.FLYDIY_CREW_WAIT) + ', hand ' + j(W.FLYDIY_FLYHAND && { hit: W.FLYDIY_FLYHAND.hit, early: W.FLYDIY_FLYHAND.early, earlyWhy: W.FLYDIY_FLYHAND.earlyWhy, own: W.FLYDIY_FLYHAND.capturedOwn, why: W.FLYDIY_FLYHAND.why }) + ', phone fly ' + j(W.FLYDIY_PHONE_FLY) + ', char fails at ' + j(o.failAt || null));
+  }
   await P.until(() => false, 3000);
-  return { P, W, R, vis, box, wall: Date.now() - wall0 };
+  return { P, W, R, vis, box, wall: Date.now() - wall0, hung };
 }
 // what the field page flies with, besides the visual: the spec applied, the flown CG / mass, the bench, the trip keys
 function state(W) {
@@ -291,7 +302,7 @@ async function desktop() {
   const recheckRan = W => { const t = (W.FLYDIY_TRIPS || []).find(t => t.kind === 'recheck'); return t ? t.steps.filter(s => s.ran).map(s => s.id) : []; };
   const arm = async (label, flags, more) => {
     const o = await load(Object.assign({ session: Object.assign({ 'flydiy.phone.fly': intent }, flags) }, more || {}));
-    const F = fh(o.W), r = { F: JSON.parse(JSON.stringify(F)), st: state(o.W), vis: o.vis.slice(), recheck: recheckRan(o.W), bodies: String(o.W.CAGE_CREW && o.W.CAGE_CREW.bodies || ''), last: o.box.last, wait: o.W.FLYDIY_CREW_WAIT || null, flight: !!(o.W.PROFILE && o.W.PROFILE.flight) };
+    const F = fh(o.W), r = { hung: o.hung, F: JSON.parse(JSON.stringify(F)), st: state(o.W), vis: o.vis.slice(), recheck: recheckRan(o.W), bodies: String(o.W.CAGE_CREW && o.W.CAGE_CREW.bodies || ''), last: o.box.last, wait: o.W.FLYDIY_CREW_WAIT || null, flight: !!(o.W.PROFILE && o.W.PROFILE.flight) };
     console.log('  the field page (' + label + ') in ' + o.wall + ' ms wall; visuals set ' + JSON.stringify(r.vis) + '; the boot\'s recheck ran ' + (r.recheck.join(',') || 'nothing') + '; seat wait ' + JSON.stringify(r.wait));
     if (more && more.charFail) console.log('  ' + label + ': the character fetches made to fail at ' + JSON.stringify(more.failAt || []));
     if (F.censusDiff) console.log('  ' + label + ': the census differs - garage only ' + JSON.stringify(F.censusDiff.garage) + ' / field only ' + JSON.stringify(F.censusDiff.field) + ' (objects ' + F.censusDiff.n + ')');
@@ -355,6 +366,14 @@ async function desktop() {
   // THE PHONE'S OWN CASE: the field page restores the work in progress the garage committed at Fly
   ok(!!gWip, 'KBB: the garage committed its work in progress at Fly (' + (gWip ? gWip.length + ' chars, ' + (gWip === WIP ? 'the same as the seed' : 'not the seed') : 'none') + ')');
   const CW = { wip: gWip || WIP };
+  // what the garage's commit changed in the work in progress (paths, the seed's value -> the committed one)
+  if (gWip && gWip !== WIP) { try {
+    const out = [], walk = (a, b, p) => { if (out.length > 40) return;
+      if (a && b && typeof a === 'object' && typeof b === 'object') { for (const k of new Set(Object.keys(a).concat(Object.keys(b)))) walk(a[k], b[k], p + '.' + k); return; }
+      if (JSON.stringify(a) !== JSON.stringify(b)) out.push(p + ': ' + String(JSON.stringify(a)).slice(0, 80) + ' -> ' + String(JSON.stringify(b)).slice(0, 80)); };
+    walk(JSON.parse(WIP), JSON.parse(gWip), '');
+    console.log('  the garage\'s committed work in progress against the seed: ' + out.length + ' paths differ' + (out.length ? '\n    ' + out.join('\n    ') : ''));
+  } catch (e) { console.log('  (the work in progress diff: ' + e.message + ')'); } }
   const CA = await arm('carried, both on', {}, CW), CK = await arm('carried, key-first off', { 'flydiy.keyfirst': '0' }, CW), CH = await arm('carried, hand-over off', { 'flydiy.flyhand': '0' }, CW);
   ok(CA.F.early === true && !!CA.wait && CA.wait.early === true && CA.wait.waited === 0, 'KBB: both on, the hit came BEFORE the body - no seat wait (early ' + CA.F.early + ', ' + (CA.F.earlyWhy || '') + ', compared in ' + CA.F.earlyMs + ' ms, wait ' + JSON.stringify(CA.wait) + ')');
   ok(CA.bodies === recBodies && CA.recheck.length === 0 && CA.vis.length === 1, 'KBB: the body landed after, wears the garage\'s character, and moved no key (bodies ' + CA.bodies + ' / the record ' + recBodies + ', recheck ' + (CA.recheck.join(',') || 'nothing') + ', ' + CA.vis.length + ' visual)');
