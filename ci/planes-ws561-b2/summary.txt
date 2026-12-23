@@ -1,4 +1,11 @@
-DONE planes-ws561-b2 (33 of 33 commits measured)
+DONE planes-ws561-b2: 33 of 33 commits measured, 0 skipped (all 31 source commits, not every second), 19:04Z-19:41Z
+FINDINGS:
+- "rejected-takeoff" first appears at a539b19bc "the tail follows a chosen wing (the weight path's L2a)" (branch commit #9): the last without it is 3bf36a430 (L1, the D-tube wing). Across it: mass 219.08 -> 216.50 kg, xCG 1.012 -> 0.979, LEVER wheel-CG 0.387 -> 0.377 m, xLEmac 0.095 unchanged, cgPct 1.005 -> 0.969, staticMargin -0.474 -> -0.437, engine unchanged (Pipistrel E-811, 77.2 hp).
+- From a539b19bc on, every commit has the rejected-takeoff EVENT ("the nose will not come up"), but the outcome of "the circuit completes" stays "capsized" (GATE FAIL (1): the circuit only; the full stop passes) - except 2325826fd (L7, the real drive: e-PPG 12 kW, 16.1 hp), whose outcome is rejected-takeoff itself. Before a539b19bc: capsized, FAIL (2) (circuit + full stop at 900 s).
+- The ENVELOPE first corner staticMargin is NEGATIVE at every one of the 33 points (-0.156 at master to -0.474): it never changes sign, so there was no sign-change to fill around; the verdict change (no rejected-takeoff -> rejected-takeoff) is the only boundary, and both sides of it are measured.
+- xLEmac steps 0.095 -> -0.024 at 2325826fd (L7) and is 0.176 at master / 048b94e8e (WS-134). (A) master 790154f72 and 048b94e8e are identical on every probe figure (193.21 kg, xCG 0.841, SM -0.156), both FAIL (1) rejected-takeoff.
+- the probe's SHAKEDOWN and ENVELOPE JSON lines are cut short by the probe (not valid JSON whole); the figures here are read from the text by field name, first corner = the first {"label" block (solo · full fuel). Whole lines in steps/<sha9>/probe.log.
+
 (A) = master 790154f72 and 048b94e8e (WS-134); (B) = every SOURCE commit of git log --first-parent --reverse 74c3a1fa3..eeae3944d (57 commits, the 26 "(built)" ones skipped = 31), all of them, not every second. Each: a fresh detached worktree, HEAD checked, probe v2 written in from e35b528f6 (never committed), node tools/build.js (not committed), node tools/_scratch_archcg.js, node tools/_arch_check.js --only=archaeopteryx; 3 at a time side by side. Logs whole under steps/<sha9>/.
 columns: sha | subject (60) | GATE ARCHETYPES + reason of "the circuit completes" (PASS if ok; +rejected-takeoff-event if that event is in the log under another outcome) | DEF mass, xCG | GEN xLEmac | LEVER wheel-CG | ENVELOPE first corner cgPct / npPct / staticMargin | SHAKEDOWN hp + engineName
 
