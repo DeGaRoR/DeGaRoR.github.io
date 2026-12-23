@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 01:04Z
+# WORKER-2 status, 2026-12-23 01:06Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -698,6 +698,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - * Garage: ws533-rs DONE on HELPER-D: claude/ci-results-ws533-rs 1c4ed67fd (out.txt word for word). car3-b keeps running on HELPER-E on ea07e76f9 and is pushed as is; the new tip 32a7512d9 runs as car3-c on HELPER-D now (in parallel), out claude/ci-results-car3-c. a0-rt-fix-4 pushed by HELPER-F at bf7178455 (checking)
 - correction: bf7178455 on claude/ci-results-a0-rt-fix-4 is WORKER-6c's own push from 00:14 (STOPPED: WRONG HEAD, no gates run), not HELPER-F's; F is told to commit on top of it (no force)
 - 23 Dec: HELPER-F archived (the user's yes). F was disconnected since 22 Dec 12:31 and never picked up a0-rt-fix-4, so that job hadn't started; it is now HELPER-H's (told to skip its old pl-edit-m1 prompt, already done here); results will go in ci/a0-rt-fix-4/w2h/ on top of WORKER-6c's stopped run
+- ws533-rs (* Garage) on HELPER-D, 7f81fcf2d, exit 0, 00:56-01:00: claude/ci-results-ws533-rs 1c4ed67fd. Per D: ramp 10 every row ok except FAIL CARPLACES; ramp 15 PLAIN, TRIP, CARPLACES ok, LANE FAIL (lane stop 1.15 m vs 1.60 m at ramp 10). out.txt word for word
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
