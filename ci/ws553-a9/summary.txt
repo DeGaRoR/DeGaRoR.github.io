@@ -1,4 +1,4 @@
-RUNNING ws553-a9: progress 11:18Z
+RUNNING ws553-a9: progress 11:26Z
 ref 00dc5732617f36e918927e2b32c95abb0868614a (claude/ws553-dash-a-r1, HEAD checked), built locally (never committed); master 30bc6dbc9 (committed build). ALONE on the container, --jobs=1.
 CARDS: SKIPPED-BROWSER (its part D spawns headless Chrome: _cards_check.js runDom); dropped from line 6's --only list, the rest of the line as written.
 
@@ -10,8 +10,25 @@ per line (run.log):
   LINE 3/9 2026-12-23T11:10:30Z: node tools/_panelrules_check.js --show > ci/ws553-a9/panelrules_show.log 2>&1 ; node tools/_panelrules_check.js --selftest > ci/ws553-a9/panelrules_selftest.log 2>&1
   END LINE 3 exit 0 2026-12-23T11:12:00Z
   LINE 4/9 2026-12-23T11:12:00Z: node tools/ws553_roster_v2.js ci/ws553-a9/roster.json > ci/ws553-a9/roster.log 2>&1
+  END LINE 4 exit 0 2026-12-23T11:18:50Z
+  LINE 5/9 2026-12-23T11:18:50Z: node tools/ws553_roster_v2.js --apply ci/ws553-a9/roster.json > ci/ws553-a9/apply.log 2>&1 ; git diff --stat -- builds > ci/ws553-a9/apply_diffstat_cards.txt
+  END LINE 5 exit 0 2026-12-23T11:18:50Z
+  LINE 6/9 2026-12-23T11:18:50Z: node tools/run_gates.js --no-build --jobs=1 --verbose --only=PANELRULES,GPSFACE,PANEL,DASH,COMMITHYGIENE > ci/ws553-a9/gates_branch.log 2>&1
+  END LINE 6 exit 1 2026-12-23T11:25:14Z
+  LINE 7/9 2026-12-23T11:25:14Z: node tools/ws553_roster_v2.js --digest ci/ws553-a9/digest.json > ci/ws553-a9/digest.log 2>&1
 
 gates_branch.log (PANELRULES,GPSFACE,PANEL,DASH,COMMITHYGIENE):
+    GATE COMMITHYGIENE: PASS
+    GATE PANEL: PASS
+    GATE DASH: PASS
+    GATE GPSFACE: PASS
+    GATE PANELRULES: PASS in 52.3 s
+    COMMITHYGIENE PASS     0.8 s
+    PANEL     PASS     0.8 s
+    DASH      PASS    42.0 s
+    GPSFACE   PASS   286.7 s
+    PANELRULES FAIL    53.5 s
+    BATTERY: FAIL — never deliver red.
 
 panelrules selftest:
     GATE PANELRULES selftest: PASS (7 broken layouts caught)
@@ -21,3 +38,4 @@ OPENORDER branch (openorder_branch.log):
 OPENORDER master 30bc6dbc9 (openorder_master.log):
 
 apply diffstat (cards changed by --apply, NOT committed):
+     36 files changed, 36 insertions(+), 21 deletions(-)
