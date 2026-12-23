@@ -3,3 +3,7 @@ ref a3c9091985c715201ea0daeee45bd6a1b88d8e39 (a3c909198 claude/a0-reds-2-slope (
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-23T14:41:27Z
 NOTE: The rest of job rds-slope: TAXICLEAR (4 shards, each read from its own GATE line), on the same ref, run after rds-slope's WS109, RADIALDIV, TAILWHEEL. It has its own worktree and build, because the correction came while rds-slope was already running. Same out branch; its files are under ci/rds-slope-taxiclear/, and its FAIL rows are copied word for word into ci/rds-slope/summary.txt.
+S1-fetch: 2026-12-23T14:41:31Z -> 2026-12-23T14:41:45Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin a3c9091985c715201ea0daeee45bd6a1b88d8e39 && (git worktree remove --force /workspace/wt-rds-slope-taxiclear 2>/dev/null; git worktree add -q --detach /workspace/wt-rds-slope-taxiclear a3c9091985c715201ea0daeee45bd6a1b88d8e39)
+S2-head: 2026-12-23T14:41:45Z -> 2026-12-23T14:41:45Z exit 0: test "$(git rev-parse HEAD)" = "a3c9091985c715201ea0daeee45bd6a1b88d8e39" && echo "HEAD a3c9091985c715201ea0daeee45bd6a1b88d8e39, checked" || { echo WRONG HEAD; exit 9; }
+HEAD a3c9091985c715201ea0daeee45bd6a1b88d8e39, checked
+S3-build: 2026-12-23T14:41:45Z -> 2026-12-23T14:41:47Z exit 0: node flyDiy/tools/build.js
