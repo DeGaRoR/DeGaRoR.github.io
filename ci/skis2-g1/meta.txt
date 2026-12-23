@@ -1,0 +1,5 @@
+job skis2-g1 from A0 Integration (fork A0-SKIS; claude/a0-skis-2, built)
+ref ecd0b6e00f6e4c3a884335d1cf7eacdc633ec44a (claude/a0-skis-2 tip (built, no build))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-23T21:11:41Z
+NOTE: PILOT is SKIPPED-TIMING: test_pilot.js:697 decides a check on wall-clock time (check(... dtq < 40, 'STOL: ... the first read <dtq> ms ...')); node-only worker refuses wall-clock limits, so PILOT was taken out of the --only list; nothing else changed. The other 12 gates read the clock only to print wall seconds (no verdict on it). Browser scan: none of the 13 launches a browser.
