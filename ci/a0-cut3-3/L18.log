@@ -13,7 +13,7 @@ PASS 5 WATER: the button hidden on the water (true, true), the worker flies it (
 GATE SKIP-AMPHIB: PASS
 
 ──────── summary ────────
-SKIP-AMPHIB PASS   660.4 s
-total            660.4 s
+SKIP-AMPHIB PASS   742.1 s
+total            742.1 s
 
 BATTERY: PASS
