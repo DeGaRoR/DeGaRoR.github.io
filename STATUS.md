@@ -1,11 +1,11 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T13:04:38Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.44 2.57 3.35
+- State: ALIVE. Updated: 2026-12-23T13:23:56Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.38 1.46 2.08
 
 ## Running now (here)
-- On helper session_01RorUqJJabyvFBURAMmjCsd now: the probe-library change (Deform, on A0\'s ask: the game\'s control laws or frozen controls by default; own loop only on --ownloop, labelled OWN LOOP), then deform-sizing2 (Deform, 12:15Z), then deform-launch (Deform, 12:57Z; out claude/ci-results-deform-launch), then deform-camel (out claude/ci-results-deform-camel), then deform-stabtie.
-- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u now: pl-fly-19 (FETCHQUIET), pl-fly-20 (FLYPOSE --stills, b547334b2), pl-fly-21 (FLYTANK --stills, 06d174584) (* Perf Lead / FORK-FLY), moved off my box at 12:35Z; then pl-fly-22 (FETCHQUIET, 065630971), then pl-fly-23 (FLYTANK --stills, 03dd75496), and adding the missing pl-fly-20 / pl-fly-21 PNGs.
+- On helper session_01RorUqJJabyvFBURAMmjCsd now: the probe-library change (Deform, on A0\'s ask: the game\'s control laws or frozen controls by default; own loop only on --ownloop, labelled OWN LOOP), then deform-launch (corrected 13:18Z: F 5dc4e9eb71, items 1-6) (Deform, 12:57Z; out claude/ci-results-deform-launch), then deform-camel (out claude/ci-results-deform-camel), then deform-stabtie.
+- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u now: pl-fly-23 (FLYTANK --stills, 03dd75496).
 - On helper session_01RorUqJLK2c1n6R521EN6BW (woken 11:47Z): reds-pmbis-1 (* A0 REDS, 11:46Z: a bisect of PILOTMATRIX's six Cub HOME regressions, 3e2602e8f -> 30bc6dbc9, ~15 steps x ~13 min; out claude/ci-results-reds-pmbis-1). p_pm.sh is checked: PILOTMATRIX alone, node only, pushes nothing.
 - On helper session_01RorUqGLRg22DZq2PMkgAmy (woken 12:18Z): pl-prelink-4 (e986283ee), pl-prelink-5 (55b941c15) (* Perf Lead, 12:15Z), then pl-prelink-7 (1a2af77a5, now pushed; it replaces pl-prelink-6; 12:25Z). PROGRAMS SKIPPED-BROWSER; GROUNDPRELINK and HWCOV checked node-only.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
@@ -84,6 +84,11 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- pl-fly-19 (helper) -> claude/ci-results-pl-fly-19: FETCHQUIET FAIL (1), row 10 "A RELOAD OFFLINE ... network asked 1 times". Fixed upstream; pl-fly-22 re-ran it.
+- pl-fly-20 (helper) -> claude/ci-results-pl-fly-20: FLYPOSE PASS, with its 2 PNGs.
+- pl-fly-21 (helper) -> claude/ci-results-pl-fly-21: FLYTANK PASS, with its PNGs (64 files).
+- pl-fly-22 (helper) -> claude/ci-results-pl-fly-22: FETCHQUIET PASS.
+- deform-sizing2 (helper) -> claude/ci-results-deform-sizing2: none of the 7 is below its ult. The first break moved to unsized members on 2/7 (PA-28, Spitfire). The k-unchanged variant's destroy is better on 3/7.
 - deform-sizing (helper) -> claude/ci-results-deform-sizing: identity yes; validated +108.71 kg total (+0.89 %), user +60.07 kg (+0.99 %). Over real+3 %: Cub +3.1 %, Jodel +7.5, Tiger Moth +3.8, Camel +37.0, Archaeopteryx +53.5; the last four were over before sizing. The probe-library change (the game's laws or frozen controls by default; OWN LOOP only on a flag) is named in its summary.
 - pl-road-6 (helper) -> claude/ci-results-pl-road-6: 6 PASS / 2 FAIL. ROADLOD FAIL (1), row 8a "roadCullView's span = the brute-force sweep's widest ray ..." (rows 8a-8i are new; the base lacks them). FRAMECOST (15) is master's known red.
 - pl-road-4 (helper, the base) -> claude/ci-results-pl-road-4: 7 PASS / 1 FAIL (FRAMECOST 15, known). ROADLOD PASS (the base has rows 1-7 only).
