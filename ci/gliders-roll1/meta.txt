@@ -1,0 +1,7 @@
+HEAD 2114951e90568ec693cb00ec6c3e1e3bd59f551b
+start 2026-12-23T05:34:30Z
+build: build exit 0, never committed; build 49ae83411e1e
+end 2026-12-23T05:49:56Z
+nproc 4; node v22.23.5
+ref 2114951e9 = 2114951e90568ec693cb00ec6c3e1e3bd59f551b (claude/gliders-wip).
+job cmd as sent: cd flyDiy && node tools/build.js >/dev/null && <cmd.txt>; the build ran first in the same throwaway worktree, its output in build.log; nothing committed.

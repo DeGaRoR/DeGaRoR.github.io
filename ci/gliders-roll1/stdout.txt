@@ -1,0 +1,16 @@
+ls4 winch w23 rc=0
+CERT attached, limit 5.30 g, ult 7.95 g, 34616 ms
+ 297.4 PHASE ROLLOUT agl 1 V 31.2
+        at w2 along 170.3 m, across -1.4 m (half-width 7.5)
+ 302.3 BREAK x6 (total 6) agl 0.6 V 28.9 gPeak 1.3 first {"beam":476,"cls":"gear","t":304.30224999523057,"seam":"fitting","grp":5,"how":"tension"}
+END ls4 winch: phase ROLLOUT, outcome null; at w2 (170 m from its centre), surface 5, wet ?; breaks 6, yields 100, crashed true (a gear member broke), gPeak 1.3; glider Jolene AFB 02/20 burn>downwind>base>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+WHERE w2 along 170.3 m, across -1.4 m (half-width 7.5)
+VERDICTS [{"t":0,"code":"glider-divert","note":"landing at Jolene AFB 02/20 instead of Glider Field"},{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 379 m up — gliding to Jolene AFB 02/20, 1071 m away - a glider's circuit, left-hand, landing heading 204 deg"},{"t":38.4
+ls4 cartow w23 rc=0
+CERT attached, limit 5.30 g, ult 7.95 g, 33198 ms
+ 344.3 PHASE ROLLOUT agl 1 V 31.2
+        at w2 along 104.5 m, across -10.8 m (half-width 7.5)
+ 346.9 BREAK x6 (total 6) agl 0.5 V 30.2 gPeak 1.3 first {"beam":477,"cls":"gear","t":348.8587500043079,"seam":"fitting","grp":5,"how":"tension"}
+END ls4 cartow: phase ROLLOUT, outcome null; at w2 (105 m from its centre), surface 6, wet ?; breaks 6, yields 0, crashed true (a gear member broke), gPeak 1.3; glider Jolene AFB 02/20 burn>downwind>base>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+WHERE w2 along 104.5 m, across -10.8 m (half-width 7.5)
+VERDICTS [{"t":0,"code":"glider-divert","note":"landing at Jolene AFB 02/20 instead of Glider Field"},{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 371 m up — gliding to Jolene AFB 02/20, 916 m away - a glider's circuit, left-hand, landing heading 204 deg"},{"t":32.8,
