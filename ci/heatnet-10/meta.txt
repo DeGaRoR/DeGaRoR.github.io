@@ -39,3 +39,5 @@ WITHHELD (17; each gate file and the local scripts it requires / spawns read, br
 2026-12-23T08:33:36Z line8 end rc=0
 2026-12-23T08:33:38Z line9 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SWAY,GE,FLAPS,STRESS,FLIGHTSCRIPT,GEN -> line9.log
 2026-12-23T08:47:03Z line9 end rc=0
+2026-12-23T08:47:05Z line10 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PILOT,PILOTCANFLY,NAV,STRIPSURF,SOFTGROUND,TAKEOFF -> line10.log
+2026-12-23T08:55:48Z line10 end rc=1
