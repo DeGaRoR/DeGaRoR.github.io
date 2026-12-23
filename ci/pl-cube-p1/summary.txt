@@ -1,0 +1,9 @@
+DONE pl-cube-p1 on bdd24a862: run.log: PASS 1 / FAIL 0 / NO VERDICT 0 (of 1 gates)
+
+== run.log: verdict per gate (from each gate's own GATE lines; a missing GATE line = NO VERDICT) ==
+PROGRAMS               PASS
+
+== run.log: every GATE line, word for word ==
+GATE PROGRAMS: PASS
+
+== run.log: FAIL / DIFFER rows, word for word, per gate ==
