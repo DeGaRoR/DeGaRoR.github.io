@@ -1,24 +1,259 @@
 pl-fc-bis: GATE FRAMECOST, rows /boot/garage:/, over built first-parent master commits (built_fc.txt); each probe alone on the box, run_gates --no-build --jobs=1 --only=FRAMECOST
 RESULT last green #39 58785f053  first red #40 b46dcb9b7  15:44:52
 
-fatal: ambiguous argument '#40': unknown revision or path not in the working tree.
-Use '--' to separate paths from revisions, like this:
-'git <command> [<revision>...] -- [<file>...]'
-first red (built) commit: #40 
-fatal: ambiguous argument '#39': unknown revision or path not in the working tree.
-Use '--' to separate paths from revisions, like this:
-'git <command> [<revision>...] -- [<file>...]'
-last green (built) commit: #39 
+first red (built) commit: b46dcb9b7 2026-12-08 hotfix 95: merge claude/ready/contracts-stol-2
+last green (built) commit: 58785f053 2026-12-08 hotfix 86-91 (built)
 
-fatal: Needed a single revision
-== the rows on the last green () ==
-fatal: Needed a single revision
-grep: /tmp/claude-0/s/644629377003/scratchpad/bis/fc/.log: No such file or directory
+== the rows on the last green (58785f053) ==
+    boot/garage:aircraft/gl.calls                         0          0  
+    boot/garage:bake/gl.calls                          1716       1724  
+    boot/garage:bake/links                              109        109  
+    boot/garage:compile/gl.calls                      38428      38190  
+    boot/garage:compile/links                            85         63  down
+    boot/garage:craft/gl.calls                         2603       2679  ALLOW
+    boot/garage:craft/links                               2          7  ALLOW
+    boot/garage:craft/three.updateMatrixWorld         64151      39591  down
+    boot/garage:craft/world.terrainH                     15         21  ALLOW
+    boot/garage:editor/gl.calls                        2483       2483  
+    boot/garage:firstFrame/gl.calls                   41889      41897  
+    boot/garage:firstFrame/world.grHeight                 5          0  down
+    boot/garage:frames/gl.calls                      136307     136155  
+    boot/garage:frames/links                              7          7  
+    boot/garage:frames/three.updateMatrixWorld       220745     132993  down
+    boot/garage:frames/world.grHeight                 44822      23388  down
+    boot/garage:frames/world.terrainH                104344      21568  down
+    boot/garage:garage/gl.calls                        2080       2080  
+    boot/garage:garage/links                              2          2  
+    boot/garage:images/gl.calls                          54         58  ALLOW
+    boot/garage:landing/gl.calls                      61478      61378  
+    boot/garage:landing/links                             1          1  
+    boot/garage:landing/world.grHeight                    5          1  down
+    boot/garage:parked/gl.calls                           0          0  
+    boot/garage:parking/gl.calls                          0          0  
+    boot/garage:recheck/gl.calls                       6548       6562  
+    boot/garage:restore/gl.calls                          0          0  
+    boot/garage:ring/gl.calls                          1005       1005  
+    boot/garage:scripts/gl.calls                         39         39  
+    boot/garage:scripts/world.grHeight                41574       2710  down
+    boot/garage:seed/gl.calls                             0          0  
+    boot/garage:settle/bytes.bufferData            18896680   35673896  ALLOW
+    boot/garage:settle/bytes.uniforms                555916     604432  ALLOW
+    boot/garage:settle/draws.total                     6385       6527  ALLOW
+    boot/garage:settle/gl.calls                       40211      42565  ALLOW
+    boot/garage:settle/links                             25         25  
+    boot/garage:settle/three.frustumTests               268        780  ALLOW
+    boot/garage:snapshot/gl.calls                       992        996  
+    boot/garage:snapshot/links                           86         86  
+    boot/garage:spec/gl.calls                         20602      20883  ALLOW
+    boot/garage:spec/links                              141        163  ALLOW
+    boot/garage:spec/three.updateMatrixWorld         181334     112898  down
+    boot/garage:town/gl.calls                          1982       1990  
+    boot/garage:town/links                               58         58  
+    boot/garage:town/three.updateMatrixWorld           6764       7261  ALLOW
+    boot/garage:treeBins/gl.calls                         0          0  
+    boot/garage:trees/gl.calls                            0          0  
+    boot/garage:upload/gl.calls                        3744       3744  
+    boot/garage:world/gl.calls                       169866     169866  
+    boot/garage:world/links                              17         17  
+    boot/garage:worldCompile/bytes.uniforms            4224       4096  down
+    boot/garage:worldCompile/gl.calls                   279        281  
+    boot/garage:worldCompile/links                        4          4  
+    boot/garage:aircraft/gl.calls                         0          0  
+    boot/garage:bake/gl.calls                          1793       1801  
+    boot/garage:bake/links                              116        116  
+    boot/garage:compile/gl.calls                      38588      38306  
+    boot/garage:compile/links                            92         66  down
+    boot/garage:craft/gl.calls                         2816       2892  ALLOW
+    boot/garage:craft/links                               2          7  ALLOW
+    boot/garage:craft/three.updateMatrixWorld         66034      42012  down
+    boot/garage:craft/world.terrainH                     15         21  ALLOW
+    boot/garage:editor/gl.calls                        2483       2483  
+    boot/garage:firstFrame/gl.calls                   49052      49060  
+    boot/garage:firstFrame/world.grHeight                 5          0  down
+    boot/garage:frames/gl.calls                      140836     140624  
+    boot/garage:frames/links                              7          7  
+    boot/garage:frames/three.updateMatrixWorld       222899     135147  down
+    boot/garage:frames/world.grHeight                 44334      23093  down
+    boot/garage:frames/world.terrainH                101079      20768  down
+    boot/garage:garage/gl.calls                        2080       2080  
+    boot/garage:garage/links                              2          2  
+    boot/garage:images/gl.calls                          44         48  ALLOW
+    boot/garage:landing/gl.calls                      69641      69541  
+    boot/garage:landing/world.grHeight                    5          1  down
+    boot/garage:parked/gl.calls                           0          0  
+    boot/garage:parking/gl.calls                          0          0  
+    boot/garage:parking/three.updateMatrixWorld        2034       1695  down
+    boot/garage:recheck/gl.calls                       6838       6852  
+    boot/garage:restore/gl.calls                          0          0  
+    boot/garage:ring/gl.calls                             0          0  
+    boot/garage:scripts/gl.calls                         39         39  
+    boot/garage:scripts/world.grHeight                41574       2710  down
+    boot/garage:seed/gl.calls                             0          0  
+    boot/garage:settle/bytes.bufferData            18896680   35673896  ALLOW
+    boot/garage:settle/bytes.uniforms                555916     604432  ALLOW
+    boot/garage:settle/draws.total                     6385       6527  ALLOW
+    boot/garage:settle/gl.calls                       40211      42565  ALLOW
+    boot/garage:settle/links                             25         25  
+    boot/garage:settle/three.frustumTests               268        780  ALLOW
+    boot/garage:snapshot/gl.calls                       981        985  
+    boot/garage:snapshot/links                           85         85  
+    boot/garage:spec/gl.calls                         22822      23147  ALLOW
+    boot/garage:spec/links                              156        182  ALLOW
+    boot/garage:spec/three.updateMatrixWorld         201771     127605  down
+    boot/garage:town/gl.calls                          1982       1990  
+    boot/garage:town/links                               58         58  
+    boot/garage:town/three.updateMatrixWorld          11320      11817  ALLOW
+    boot/garage:treeBins/gl.calls                         0          0  
+    boot/garage:trees/gl.calls                            0          0  
+    boot/garage:upload/gl.calls                        3745       3745  
+    boot/garage:world/gl.calls                       169866     169866  
+    boot/garage:world/links                              17         17  
+    boot/garage:worldCompile/bytes.uniforms            4224       4096  down
+    boot/garage:worldCompile/gl.calls                   268        270  
+    boot/garage:worldCompile/links                        3          3  
 
-fatal: Needed a single revision
-== the rows on the first red () ==
-fatal: Needed a single revision
-grep: /tmp/claude-0/s/644629377003/scratchpad/bis/fc/.log: No such file or directory
+== the rows on the first red (b46dcb9b7) ==
+    boot/garage:aircraft/gl.calls                         0          0  
+    boot/garage:bake/gl.calls                          1716       1768  ALLOW
+    boot/garage:bake/links                              109        113  ALLOW
+    boot/garage:compile/gl.calls                      38428      38217  
+    boot/garage:compile/links                            85         64  down
+    boot/garage:craft/gl.calls                         2603       2680  ALLOW
+    boot/garage:craft/links                               2          7  ALLOW
+    boot/garage:craft/three.updateMatrixWorld         64151      39611  down
+    boot/garage:craft/world.terrainH                     15         21  ALLOW
+    boot/garage:editor/gl.calls                        2483       2483  
+    boot/garage:firstFrame/bytes.uniforms            676536     683532  RED
+    boot/garage:firstFrame/draws.total                 4098       4180  RED
+    boot/garage:firstFrame/gl.calls                   41889      42976  ALLOW
+    boot/garage:firstFrame/three.frustumTests          4557       4654  RED
+    boot/garage:firstFrame/world.grHeight                 5          0  down
+    boot/garage:frames/draws.total                     8981       9075  ALLOW
+    boot/garage:frames/gl.calls                      136307     137214  
+    boot/garage:frames/links                              7          7  
+    boot/garage:frames/three.updateMatrixWorld       220745     133067  down
+    boot/garage:frames/world.grHeight                 44822      23388  down
+    boot/garage:frames/world.terrainH                104344      21568  down
+    boot/garage:garage/gl.calls                        2080       2080  
+    boot/garage:garage/links                              2          2  
+    boot/garage:images/gl.calls                          54         58  ALLOW
+    boot/garage:landing/bytes.bufferData              83912          0  down
+    boot/garage:landing/draws.total                   12304      12540  RED
+    boot/garage:landing/gl.calls                      61478      61645  
+    boot/garage:landing/links                             1          0  
+    boot/garage:landing/three.frustumTests            13681      13962  RED
+    boot/garage:landing/three.updateMatrixWorld       10104       8130  down
+    boot/garage:landing/world.grHeight                    5          1  down
+    boot/garage:parked/gl.calls                           0          0  
+    boot/garage:parking/gl.calls                          0          0  
+    boot/garage:recheck/draws.total                    1512       1540  ALLOW
+    boot/garage:recheck/gl.calls                       6548       6684  ALLOW
+    boot/garage:recheck/three.updateMatrixWorld       17173      17378  ALLOW
+    boot/garage:restore/gl.calls                          0          0  
+    boot/garage:restore/three.updateMatrixWorld         684        703  ALLOW
+    boot/garage:ring/gl.calls                          1005       1005  
+    boot/garage:ring/three.updateMatrixWorld           6646       6730  ALLOW
+    boot/garage:scripts/gl.calls                         39         39  
+    boot/garage:scripts/world.grHeight                41574       2710  down
+    boot/garage:seed/gl.calls                             0          0  
+    boot/garage:seed/three.updateMatrixWorld          26753      27310  ALLOW
+    boot/garage:settle/bytes.bufferData            18896680   35673896  ALLOW
+    boot/garage:settle/bytes.uniforms                555916     604432  ALLOW
+    boot/garage:settle/draws.total                     6385       6527  ALLOW
+    boot/garage:settle/gl.calls                       40211      42565  ALLOW
+    boot/garage:settle/links                             25         25  
+    boot/garage:settle/three.frustumTests               268        780  ALLOW
+    boot/garage:snapshot/gl.calls                       992        996  
+    boot/garage:snapshot/links                           86         86  
+    boot/garage:snapshot/three.updateMatrixWorld      67946       3510  down
+    boot/garage:spec/bytes.uniforms                  572992     589028  ALLOW
+    boot/garage:spec/gl.calls                         20602      21672  ALLOW
+    boot/garage:spec/links                              141        177  ALLOW
+    boot/garage:spec/three.updateMatrixWorld         181334     113063  down
+    boot/garage:town/gl.calls                          1982       1990  
+    boot/garage:town/links                               58         58  
+    boot/garage:town/three.updateMatrixWorld           6764       7303  ALLOW
+    boot/garage:treeBins/gl.calls                         0          0  
+    boot/garage:trees/gl.calls                            0          0  
+    boot/garage:upload/gl.calls                        3744       3744  
+    boot/garage:world/gl.calls                       169866     169866  
+    boot/garage:world/links                              17         17  
+    boot/garage:world/three.updateMatrixWorld        106510     108018  ALLOW
+    boot/garage:worldCompile/bytes.uniforms            4224       4096  down
+    boot/garage:worldCompile/gl.calls                   279        281  
+    boot/garage:worldCompile/links                        4          4  
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 683532
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12540
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 13962
+    boot/garage:aircraft/gl.calls                         0          0  
+    boot/garage:bake/gl.calls                          1793       1801  
+    boot/garage:bake/links                              116        116  
+    boot/garage:compile/gl.calls                      38588      38306  
+    boot/garage:compile/links                            92         66  down
+    boot/garage:craft/gl.calls                         2816       2892  ALLOW
+    boot/garage:craft/links                               2          7  ALLOW
+    boot/garage:craft/three.updateMatrixWorld         66034      42012  down
+    boot/garage:craft/world.terrainH                     15         21  ALLOW
+    boot/garage:editor/gl.calls                        2483       2483  
+    boot/garage:firstFrame/draws.total                 4726       4840  RED
+    boot/garage:firstFrame/gl.calls                   49052      49864  ALLOW
+    boot/garage:firstFrame/three.frustumTests          5363       5489  RED
+    boot/garage:firstFrame/world.grHeight                 5          0  down
+    boot/garage:frames/gl.calls                      140836     140624  
+    boot/garage:frames/links                              7          7  
+    boot/garage:frames/three.updateMatrixWorld       222899     135147  down
+    boot/garage:frames/world.grHeight                 44334      23093  down
+    boot/garage:frames/world.terrainH                101079      20768  down
+    boot/garage:garage/gl.calls                        2080       2080  
+    boot/garage:garage/links                              2          2  
+    boot/garage:images/gl.calls                          44         48  ALLOW
+    boot/garage:landing/draws.total                   14178      14520  RED
+    boot/garage:landing/gl.calls                      69641      70351  RED
+    boot/garage:landing/three.frustumTests            16089      16467  RED
+    boot/garage:landing/world.grHeight                    5          1  down
+    boot/garage:parked/gl.calls                           0          0  
+    boot/garage:parking/gl.calls                          0          0  
+    boot/garage:parking/three.updateMatrixWorld        2034       1695  down
+    boot/garage:recheck/gl.calls                       6838       6852  
+    boot/garage:restore/gl.calls                          0          0  
+    boot/garage:restore/three.updateMatrixWorld         944        962  RED
+    boot/garage:ring/gl.calls                             0          0  
+    boot/garage:scripts/gl.calls                         39         39  
+    boot/garage:scripts/world.grHeight                41574       2710  down
+    boot/garage:seed/gl.calls                             0          0  
+    boot/garage:seed/three.updateMatrixWorld          30937      31598  ALLOW
+    boot/garage:settle/bytes.bufferData            18896680   35673896  ALLOW
+    boot/garage:settle/bytes.uniforms                555916     604432  ALLOW
+    boot/garage:settle/draws.total                     6385       6527  ALLOW
+    boot/garage:settle/gl.calls                       40211      42565  ALLOW
+    boot/garage:settle/links                             25         25  
+    boot/garage:settle/three.frustumTests               268        780  ALLOW
+    boot/garage:snapshot/gl.calls                       981        985  
+    boot/garage:snapshot/links                           85         85  
+    boot/garage:snapshot/three.updateMatrixWorld      89788       4805  down
+    boot/garage:spec/gl.calls                         22822      23147  ALLOW
+    boot/garage:spec/links                              156        182  ALLOW
+    boot/garage:spec/three.updateMatrixWorld         201771     127695  down
+    boot/garage:town/gl.calls                          1982       1990  
+    boot/garage:town/links                               58         58  
+    boot/garage:town/three.updateMatrixWorld          11320      11943  ALLOW
+    boot/garage:treeBins/gl.calls                         0          0  
+    boot/garage:trees/gl.calls                            0          0  
+    boot/garage:upload/gl.calls                        3745       3745  
+    boot/garage:world/gl.calls                       169866     169866  
+    boot/garage:world/links                              17         17  
+    boot/garage:world/three.updateMatrixWorld        128523     130327  ALLOW
+    boot/garage:worldCompile/bytes.uniforms            4224       4096  down
+    boot/garage:worldCompile/gl.calls                   268        270  
+    boot/garage:worldCompile/links                        3          3  
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14520
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 70351
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16467
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
 == every probe, the matching rows (in the order probed) ==
 -- #2 2a751985a
@@ -52,17 +287,40 @@ grep: /tmp/claude-0/s/644629377003/scratchpad/bis/fc/.log: No such file or direc
      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
 == first-parent commits from the last green (excluded) to the first red (included) ==
-fatal: ambiguous argument '#39..#40': unknown revision or path not in the working tree.
-Use '--' to separate paths from revisions, like this:
-'git <command> [<revision>...] -- [<file>...]'
+b46dcb9b7 2026-12-08 hotfix 95: merge claude/ready/contracts-stol-2
+b39b4c4ad 2026-12-08 hotfix 94: merge claude/ready/ws171-snagfloor-1
+6fa1b83f9 2026-12-08 hotfix 93: merge claude/ready/reds-8
+7da4f5836 2026-12-08 hotfix 92: merge claude/ready/editor-wins-29
 
-fatal: Needed a single revision
-== files the first red commit touches (vs its first parent ) ==
-fatal: ambiguous argument '#40^1': unknown revision or path not in the working tree.
-Use '--' to separate paths from revisions, like this:
-'git <command> [<revision>...] -- [<file>...]'
+== files the first red commit touches (vs its first parent b39b4c4ad) ==
+R099	flyDiy/career_core.f5e0b386.js	flyDiy/career_core.c0980dd2.js
+M	flyDiy/dev.html
+M	flyDiy/index.html
+M	flyDiy/src/core/72_contract_data.js
+M	flyDiy/src/missions/builtin.json
+M	flyDiy/sw.js
+M	flyDiy/tools/_contracts_check.js
+M	flyDiy/tools/flight_core.js
+M	flyDiy/version.json
 
 == files changed over the whole range last green..first red ==
-fatal: ambiguous argument '#39': unknown revision or path not in the working tree.
-Use '--' to separate paths from revisions, like this:
-'git <command> [<revision>...] -- [<file>...]'
+M	flyDiy/HANDOVER.md
+R099	flyDiy/career_core.f5e0b386.js	flyDiy/career_core.c0980dd2.js
+M	flyDiy/dev.html
+M	flyDiy/index.html
+M	flyDiy/src/core/72_contract_data.js
+M	flyDiy/src/missions/builtin.json
+M	flyDiy/src/viewer/app.js
+M	flyDiy/src/viewer/imp_hold.js
+M	flyDiy/src/viewer/render_world.js
+M	flyDiy/sw.js
+M	flyDiy/tools/_cage_energy.js
+M	flyDiy/tools/_cage_fin.js
+M	flyDiy/tools/_cage_join.js
+M	flyDiy/tools/_cage_stab.js
+M	flyDiy/tools/_contracts_check.js
+M	flyDiy/tools/_imphold_check.js
+M	flyDiy/tools/_instant_check.js
+M	flyDiy/tools/fixtures/skis/base.json
+M	flyDiy/tools/flight_core.js
+M	flyDiy/version.json
