@@ -1,4 +1,4 @@
-RUNNING pl-labdrag-g2 (* Perf Lead, release item). PART 1 DONE (the probes). PART 2: the CARD batch is done (04:37-07:46Z); the card INSTANTREL, the card PARKED and ROUNDTRIP re-runs alone, and the master side are running. DERIVED's master shards run on a helper (claude/ci-results-pl-labdrag-g2-derived).
+DONE pl-labdrag-g2: the branch adds NO red. Card 584b96ced vs master 8dec759d6: every red is on both sides with the same rows (INSTANT 4 rows, DERIVED list:106 Spitfire (WIP), OPENORDER 8 rows, FRAMECOST 15 rows, ROUNDTRIP 5 rows); LABMOUSE PASS (new on the card); INSTANTREL card PASS, master NO VERDICT (cut at 1800 s, ETIMEDOUT); master's batch-only GPSFACE red passed alone.
 CARD 584b96ced (claude/perf-labdrag-1, built here 03:05Z, uncommitted) vs MASTER 8dec759d6 (its committed build). Node only. Logs: logs/<step>.log; each step ran alone.
 
 PART 1, the probes (each run alone, one process at a time):
@@ -11,7 +11,7 @@ _instant_check.js (= the INSTANT gate)  GATE INSTANT: FAIL (4 rows)   GATE INSTA
 The 4 rows are the same on all six runs: halfW, roofY, noseDroop, dashBack, each "objects 700/700 DIFFER 311 (noise 324)" (halfW also "+ spec 4c9820760a5b38c5 vs d98a5f9161094cea"). The DIFFER lines and per-row budget counts are IDENTICAL card vs master for each mode (compared with the seconds masked). So the INSTANT red is master's, not the branch's, and the branch changes nothing that INSTANT sees, in any budget mode.
 (INSTANT and LABMOUSE take no args in run_gates, so their gate verdicts are these plain probes; they are not run again in part 2.)
 
-PART 2 (running): 35 node gates whose own file drives the editor drag / CAGE_UI, --jobs=2, then INSTANTREL alone (--jobs=1), on each side. Why this set and not the whole node battery: the diff is tools/_cage_ui.js (the drag budget: desk pacing, lab mouse) plus the new LABMOUSE row. The node battery's own walls sum to ~26 h serial for 276 of its 451 gates, which cannot finish twice by 12:00 on this 4-core box. SKIPPED-BROWSER (they drive the drag but launch a browser): PHONETAP, FLOATDUP, GARAGEBUGS, PRECISE, GARAGETAPS, SHEETWORKER.
+PART 2: 35 node gates whose own file drives the editor drag / CAGE_UI, --jobs=2, then INSTANTREL alone (--jobs=1), on each side. Why this set and not the whole node battery: the diff is tools/_cage_ui.js (the drag budget: desk pacing, lab mouse) plus the new LABMOUSE row. The node battery's own walls sum to ~26 h serial for 276 of its 451 gates, which cannot finish twice by 12:00 on this 4-core box. SKIPPED-BROWSER (they drive the drag but launch a browser): PHONETAP, FLOATDUP, GARAGEBUGS, PRECISE, GARAGETAPS, SHEETWORKER.
 
 PART 2, CARD batch (logs/card_gates.log, --jobs=2, 04:37-07:46Z): 35 gates.
  PASS (30): AUDIO, BOOMBOX, UISMOKE, CTXRESTORE, PHONEFX, PHONETRIP, PHONELAND, BATTPLACE, BACKGUARD, ROLLANIM, CARDDRAG, BUILD, SKINMAT, TAILSKIN, LIVERY, WEATHER, CABINLAMP, EDBUGS, NACLAG, WINGROWS, CREWLOAD, FLOATKIT, SAVE, ENGUNITS, STORAGE, STORY, TANKMOUNT, GPSFACE, HANDLE, FIT.
@@ -20,3 +20,21 @@ PART 2, CARD batch (logs/card_gates.log, --jobs=2, 04:37-07:46Z): 35 gates.
  FAIL: FRAMECOST (15 rows, cub and cessna boot/garage draws, frustumTests, bytes and gl.calls "rose"). These are the rows A0 REDS is bisecting on master today (reds-fcbis-1), so a master red.
  FAIL: ROUNDTRIP (3), but NOT A VERDICT TO READ: one of its 3 rows is "cessna: the page booted and made its five trips (exit null)". The kernel killed processes for memory twice during this batch (04:51Z, 04:55Z; 7.7 and 8.2 GB node processes). It is being re-run alone (--jobs=1).
  NO VERDICT: PARKED, "(exit code null)": killed by the kernel for memory, no GATE line. Being re-run alone (--jobs=1).
+
+PART 2, all of it, card vs master (every red row compared word for word, seconds masked):
+gate          card                                   master                                  same rows?
+30 gates      PASS (list above)                      PASS (29 in the batch; GPSFACE see below)
+PARKED        NO VERDICT in batch (OOM kill) -> PASS alone (08:07-08:14Z)     PASS alone (09:26-09:36Z)
+ROUNDTRIP     batch FAIL (3, one row exit null: OOM) -> FAIL (5) alone          FAIL (5) alone          YES, identical 5 rows
+DERIVED       FAIL, shard 17/18 only                 FAIL, shard 17/18 only (helper, claude/ci-results-pl-labdrag-g2-derived)   YES
+OPENORDER     FAIL (1)/(2)/(2)/(3), 8 rows           FAIL (1)/(2)/(2)/(3), 8 rows            YES, diff 0 lines
+FRAMECOST     FAIL (15)                              FAIL (15)                               YES, diff 0 lines (A0 REDS's master rows)
+GPSFACE       PASS (batch)                           FAIL in the --jobs=2 batch, PASS alone (10:31-10:37Z)
+INSTANTREL    PASS (1234.6 s, alone)                 NO VERDICT: "[spawn error] ETIMEDOUT after 1800000 ms", run alone 10:00-10:30Z. The disk of this box filled at ~10:05Z (since freed), which may have slowed it. CUT, not FAIL.
+ROUNDTRIP's 5 rows (both sides): "roll-out 1 after the boot runs NO step and links nothing (ran restore, links 0)" and "roll-out 3 with no change runs NO step and links nothing (ran none, links 1)" (each twice), and "no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))".
+DERIVED's row (both sides): "list:106 Spitfire (WIP) derived reads on: s1X ... s1X -> 0 objects 750/750 DIFFER 3 (noise 4)", where 3 meshes differ in AEROSKIN_SURF 0 vs 1.
+Master's batch-only GPSFACE row: "E G2812: the track-up map and the nav page repaint allocating nothing - 16.31 / 0.31 bytes". It was not there when the gate ran alone, so it is load-sensitive, not a master red.
+FAIL rows only one side has: NONE (after the alone re-runs).
+SKIPPED-BROWSER in the scoped set: PHONETAP, FLOATDUP, GARAGEBUGS, PRECISE, GARAGETAPS, SHEETWORKER. SKIPPED-TIMING: none in the set.
+totals: card 35 gates + LABMOUSE + INSTANT + INSTANTREL: 32 PASS (incl. LABMOUSE, INSTANTREL), 5 FAIL (INSTANT, DERIVED, OPENORDER, FRAMECOST, ROUNDTRIP), 0 NO VERDICT after re-runs. master: 31 PASS, 5 FAIL (the same five), 1 NO VERDICT (INSTANTREL, cut), LABMOUSE absent.
+If a master INSTANTREL verdict is wanted, ask: it can run again alone (~25 min) once the queue allows.
