@@ -21,6 +21,8 @@ const lb = LB.loadBuild(FILES[plane]);
 // (A4 isolation: --hook=N overrides the card's tow hook row, 0 none / 1 nose / 2 CG, the line force row cleared with it; --noline: the lineup and the hands, no line and no car)
 if (arg('hook') != null) { const hk = +arg('hook'); lb.spec.gear = Object.assign({}, lb.spec.gear); delete lb.spec.gear.towLineDaN; if (hk > 0) lb.spec.gear.towHook = ['nose', 'cg'][hk - 1]; else delete lb.spec.gear.towHook; if (lb.spec.cage) { lb.spec.cage = Object.assign({}, lb.spec.cage, { towHook: hk, towLine: 0 }); } console.log('OVERRIDE towHook ' + hk + ' (line force row cleared)'); }
 const NOLINE = process.argv.includes('--noline');
+// (--cage=key:value[,key:value]: a cage row overridden for the run - the propeller's diameter trials, A0 23 Dec)
+if (arg('cage')) { lb.spec.cage = Object.assign({}, lb.spec.cage); for (const kv of arg('cage').split(',')) { const [k, v] = kv.split(':'); lb.spec.cage[k] = +v; } }
 // (--nolw: the launch wheel's row off - the skid alone, the maker's hard-surface take-off; A0 23 Dec: the run on concrete and on grass + wheel)
 if (process.argv.includes('--nolw')) { lb.spec.cage = Object.assign({}, lb.spec.cage, { s2LaunchWheel: 0 }); if (lb.spec.gear) { lb.spec.gear = Object.assign({}, lb.spec.gear); delete lb.spec.gear.launchWheel; } }
 const def = C.buildGen(C.genMigrateSpec(lb.spec));
