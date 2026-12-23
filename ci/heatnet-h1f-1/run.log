@@ -118,3 +118,96 @@ wall             274.2 s  (jobs 2)
 
 BATTERY: PASS
 ### B02 END 2026-12-23T13:26:26Z rc=0
+### B03 2026-12-23T13:26:28Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=SUBSTEP,PACE,FLIGHTREC,RECDIVERGE,AUDIO,BOOMBOX,MIXLEAD,DAY,CLOCK,CLOCKBAKE,CLIMATE,WEATHERPLAN
+[run_gates] 0/12 jobs done · running RECDIVERGE 30 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 60 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 90 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 120 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 150 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 180 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 210 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 240 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 270 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 300 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 330 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 360 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 390 s
+[run_gates] 1/12 jobs done · running MIXLEAD 16 s, AUDIO 16 s
+[run_gates] 2/12 jobs done · running AUDIO 46 s, CLOCKBAKE 11 s
+[run_gates] 2/12 jobs done · running AUDIO 76 s, CLOCKBAKE 41 s
+[run_gates] 2/12 jobs done · running AUDIO 106 s, CLOCKBAKE 71 s
+[run_gates] 2/12 jobs done · running AUDIO 136 s, CLOCKBAKE 101 s
+[run_gates] 2/12 jobs done · running AUDIO 166 s, CLOCKBAKE 131 s
+[run_gates] 2/12 jobs done · running AUDIO 196 s, CLOCKBAKE 161 s
+[run_gates] 2/12 jobs done · running AUDIO 227 s, CLOCKBAKE 191 s
+[run_gates] 2/12 jobs done · running AUDIO 257 s, CLOCKBAKE 221 s
+[run_gates] 2/12 jobs done · running AUDIO 287 s, CLOCKBAKE 251 s
+[run_gates] 3/12 jobs done · running CLOCKBAKE 281 s, CLOCK 12 s
+[run_gates] 5/12 jobs done · running CLOCKBAKE 311 s, SUBSTEP 18 s
+=== SUBSTEP ===
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.70
+42 builds, 9 on the dampers' step: 285 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+=== PACE ===
+PASS   a rig: nothing drawn between steps (0 swaps), the newest step as before
+PASS   the positions moved outside the steps (a reset): the pair dropped, the aeroplane drawn where it now is (x -500)
+GATE PACE: PASS
+=== FLIGHTREC ===
+PASS SND-LOG: snd_read.js reads the sound back - the summary says no worklet and the engine silent, the settings old -> new (sound: running, NO WORKLET (not a secure page (https or localhost needed)), engine voice silent (no AudioWorklet: not a secure page (https or localhost needed)), 0 songs, 2 setting changes, 0 radio breaks | at the start: running (context running); NO WORKLET: not a secure page (https or localhost needed) - no engine, propeller or wind voices; master 80 %, engine 100 %, aircraft 100 %, environment 80 %, music 30 %, interface 70 %; music in flight off, while loading on, in the garage off, mute unfocused on, headset off; in the world | at the save:  running (context running); NO WORKLET: not a secure page (https or localhost needed) - no engine, propeller or wind voices; master 80 %, engine 100 %, aircraft 100 %, environment 80 %, music 30 %, interface 70 %; music in flight on, while loading on, in the garage off, mute unfocused on, headset off; in the world | 1.2 s  set music 60 % -> 30 % in the world (panel) | 0.1 s  sound started)
+PASS SND-LOG: wired - the recorder's header carries the sound at its start and now, its 5 s sampler reads the buses; music.js logs the songs, stations, skips and radio breaks with who made them (the keys [ ], the panel, the boombox); the panel's settings say so; both log readers print the sound
+GATE FLIGHTREC: PASS
+=== RECDIVERGE ===
+PASS 2 FLIGHT: the log has the flight - {"key":"gen","name":"Piper Cub","reg":"F-BCUB","v":10,"hash":"70854074","chars":23130,"stock":false}
+PASS 3 DIVERGED: the log says what diverged - {"name":"Piper Cub","fault":{"why":"speed","node":28,"v":538.9796332623828,"t":0.01666666666666668,"tag":"TPB"},"firstNaN":null}
+GATE RECDIVERGE: PASS
+=== AUDIO ===
+  ok   SELF-TEST the restored sources are the ones checked green
+  ok   SELF-TEST 425 / 425 mutations caught
+GATE AUDIO: PASS
+=== BOOMBOX ===
+  ok   SELF-TEST the sources are byte-identical after 44 mutations
+  ok   SELF-TEST 44 / 44 mutations caught
+GATE BOOMBOX: PASS
+=== MIXLEAD ===
+  ok   SELF-TEST the sources are byte-identical after 7 mutations (ece0f66b08a2)
+  ok   SELF-TEST 7 / 7 mutations caught
+GATE MIXLEAD: PASS
+=== DAY ===
+  ok   07_day.js has no Date, no THREE, no DOM
+four sites to the minute; the day boots 2026-06-21 10:00:00 AKDT, sun 45.8 deg at 118.3
+GATE DAY: PASS
+=== CLOCK ===
+780 checks
+GATE CLOCK: PASS
+=== CLOCKBAKE ===
+  ok   WAIT noon (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1676 vs fixed 396, one face 104)
+  (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+GATE CLOCKBAKE: PASS
+[run_gates] 11/12 jobs done · running CLIMATE 8 s
+=== CLIMATE ===
+  ok   the sea can be re-applied without being redrawn, and walks after the wind
+  ok   the felt band is the draw’s, never re-decided
+GATE CLIMATE: PASS
+=== WEATHERPLAN ===
+  ok   the clouds panel in the career tells the decks and offers neither their rows nor another sky (clouds_ui.js, the guard TIME-CONTROLS left open)
+58 checks, 8.7 s
+GATE WEATHERPLAN: PASS
+
+──────── summary ────────
+SUBSTEP   PASS    35.8 s
+PACE      PASS     0.2 s
+FLIGHTREC PASS     1.4 s
+RECDIVERGE PASS   404.1 s
+AUDIO     PASS   304.7 s
+BOOMBOX   PASS     0.9 s
+MIXLEAD   PASS    35.5 s
+DAY       PASS     1.7 s
+CLOCK     PASS    15.2 s
+CLOCKBAKE PASS   335.3 s
+CLIMATE   PASS    30.9 s
+WEATHERPLAN PASS     8.9 s
+total           1174.6 s
+wall             803.8 s  (jobs 2)
+
+BATTERY: PASS
+### B03 END 2026-12-23T13:39:52Z rc=0
