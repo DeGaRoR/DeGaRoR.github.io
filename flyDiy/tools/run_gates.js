@@ -496,6 +496,9 @@ const GATES = [
   { id: 'DMGCERTCOST', file: '_dmg_certcost_check.js', tier: 'core', weight: 2, wall: 300 },
   // WS-457 (the user 22 Dec: "the camera still 'sees' a hangar hitbox"): the Workshop's test flight holds nothing of the full world
   { id: 'WORKSHOP', file: '_workshop_check.js', tier: 'core', wall: 20 },
+  // PERF-LEAD lab (23 Dec): ?craftuni=1 (the aeroplane's shared uniform arrays once per program per render() call) and
+  // ?progsort=1 (the opaque draws grouped by program), both OFF by default: off = as before; on, on stubs of three r186's upload
+  { id: 'CRAFTUNI', file: '_craftuni_check.js', tier: 'core', wall: 10 },
   // WS-455 (the user 22 Dec: "the phone experience is not a graphic setting, but the whole experience"): the light experience
   // offered on the welcome below the full game's minimum, switched either way from GRAPHICS, out of the full game's rungs
   { id: 'EXPERIENCE', file: '_experience_check.js', tier: 'core', wall: 20 },

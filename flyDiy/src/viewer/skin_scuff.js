@@ -947,7 +947,7 @@ vec4 dmgScrPat(vec2 uv, vec2 ux, vec2 uy, float wxM, float xtr, out float gg, ou
     return UNI;
   }
   const API = { OPT, SC, CLS, FIN_CLS, clsOf, fields, prep, incidence, weightsOf, place, tornBand, panesOf, state, request, begin, tick, busy, finish, glassBytes,
-                paneVec, bindWanted, restNormals, placesOf, replace, wrap, waker, wakeSet, uniforms,
+                paneVec, bindWanted, restNormals, placesOf, replace, wrap, waker, wakeSet, uniforms, uniformsIf: () => UNI,   // (uniformsIf: the block if it exists, never made - app.js CRAFTUNI)
                 AERO_DMG_VS_PARS, AERO_DMG_VS_MAIN, AERO_DMG_FS_PARS, AERO_DMG_SURF_FS, AERO_DMG_SURF_LITE_FS, AERO_DMG_GLASS_FS, AERO_DMG_CC_FS };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   if (typeof window !== 'undefined') window.SKIN_SCUFF = API;

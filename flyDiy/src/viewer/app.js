@@ -232,22 +232,85 @@
   // the nearest first, by the distance to its sphere: three's z is the mesh's ORIGIN, which is the world's for every merged mesh.
   // The depth test decides the picture, not the order: the same pixels. ?solidfirst=0 = before.
   const SOLID_FIRST = !(typeof location !== 'undefined' && /[?&]solidfirst=0(&|$)/.test(location.search || ''));
+  // PROGSORT (PERF-LEAD lab, 23 Dec; ?progsort=1, OFF by default): inside the same group and order key, the opaque draws
+  // grouped by their PROGRAM first, then the material, then the distance - the aeroplane's ~154 materials on ~10 programs
+  // were a program switch nearly every draw. The program is read once a frame per item (the material's own
+  // currentProgram: a rebuild is met at the next frame); a material not yet compiled sorts before the compiled ones.
+  // The transparent order is not this function's. Off: the order exactly as before.
   const solidSort = (() => {
+    const PS = !!(typeof location !== 'undefined' && /[?&]progsort=1(&|$)/.test(location.search || ''));
     let eye = null, v = null;
     const prep = s => {   // (a render item is pooled: read once a frame, per object)
       const m = s.material, o = s.object, b = o.boundingSphere || (s.geometry && s.geometry.boundingSphere); v = v || eye.clone();
       s.sfF = renderer.info.render.frame; s.sfO = o;
       s.sfK = s.renderOrder === 0 && m.depthWrite && m.depthTest && !m.polygonOffset && !m.stencilWrite && m.colorWrite !== false ? -1 : s.renderOrder;
       if (b && b.radius > 0) s.sfD = Math.max(0, v.copy(b.center).applyMatrix4(o.matrixWorld).distanceTo(eye) - b.radius); else s.sfD = v.setFromMatrixPosition(o.matrixWorld).distanceTo(eye);
+      if (PS) { const pr = renderer.properties.get(m).currentProgram; s.sfP = pr ? pr.id : -1; }
     };
     const sort = (s, t) => {
       const f = renderer.info.render.frame; if (s.sfF !== f || s.sfO !== s.object) prep(s); if (t.sfF !== f || t.sfO !== t.object) prep(t);
-      return s.groupOrder - t.groupOrder || s.sfK - t.sfK || s.material.id - t.material.id || (s.materialVariant || 0) - (t.materialVariant || 0) || s.sfD - t.sfD || s.id - t.id;
+      return s.groupOrder - t.groupOrder || s.sfK - t.sfK || (PS ? s.sfP - t.sfP : 0) || s.material.id - t.material.id || (s.materialVariant || 0) - (t.materialVariant || 0) || s.sfD - t.sfD || s.id - t.id;
     };
     sort.eye = p => { eye = p; };
+    sort.progsort = PS;
     return sort;
   })();
   if (typeof window !== 'undefined') window.FLYDIY_SOLIDFIRST = { on: SOLID_FIRST, sort: solidSort, set: b => renderer.setOpaqueSort(b ? solidSort : null) };
+  // CRAFTUNI (PERF-LEAD lab, 23 Dec; ?craftuni=1, OFF by default): THE AEROPLANE'S SHARED ARRAYS ONCE PER PROGRAM PER PASS.
+  // Every craft material points at the same shared block (aeroskin.js aeroSharedU: the decals uDecA/B/C 22 vec4 each, the
+  // weathering's uWx* spread into it, the holes, the glass marks; skin_scuff.js's damage block), and three r186 re-sends
+  // every ARRAY uniform at each material switch (PureArrayUniform's setters flatten and upload, no cache) - ~154 materials
+  // on ~10 programs. The hook is the PROGRAM'S OWN array setters (not material.onBeforeRender + needsUpdate: a parked
+  // aeroplane draws the SAME programs from a CLONED block, parked.js, so "this program has had this pass's values" is
+  // false after a parked draw, and needsUpdate on a shared object leaks to every material reading it). A wrapped setter
+  // is a cache of what the GL program holds: it skips when it is handed the SAME shared array it last sent, inside the
+  // same renderer.render() call (info.render.frame), in flight; anything else - a clone, another render call (mirror,
+  // bakers), the garage - goes through as before. Correct while nothing rewrites a shared array during a render() call
+  // (nothing does: the block is written by poseModel, glassMarks, the weathering and the bakers, all between renders).
+  // Programs are met through renderer.info.programs; each one's getUniforms is wrapped until its first use and then put
+  // back (no lasting cost on that path). Scalars and vectors are left alone: three already compares them.
+  const CRAFTUNI = (() => {
+    const on = !!(typeof location !== 'undefined' && /[?&]craftuni=1(&|$)/.test(location.search || '')) && !TSL_ON;
+    const st = { frames: 0, done: 0, skipped: 0, progs: 0, wrapped: 0, live: false }, last = { done: 0, skipped: 0 };
+    const SV = new Set(), NAMES = new Set(), seen = new WeakSet();
+    const FLOATS = new Set([0x1406, 0x8B50, 0x8B51, 0x8B52, 0x8B5A, 0x8B5B, 0x8B5C]);   // float, vec2-4, mat2-4: never a sampler
+    let pN = -1, pLast = null;
+    const wrapU = u => {
+      if (u.cuSet || u.size === undefined || !FLOATS.has(u.type)) return;
+      const set = u.setValue; u.cuSet = set; st.wrapped++;
+      u.setValue = function (gl, val, tex) {
+        const f = renderer.info.render.frame, sh = st.live && SV.has(val);
+        if (sh && val === this.cuV && this.cuF === f) { st.skipped++; return; }
+        this.cuV = val; this.cuF = f; if (sh) st.done++;
+        set.call(this, gl, val, tex);
+      };
+    };
+    const patch = U => { if (U && U.seq) for (const u of U.seq) if (NAMES.has(u.id)) wrapU(u); };
+    const hook = p => {
+      if (!p || seen.has(p) || typeof p.getUniforms !== 'function') return;
+      seen.add(p); st.progs++;
+      const g = p.getUniforms;
+      const mine = function () { const U = g.apply(this, arguments); if (p.getUniforms === mine) p.getUniforms = g; patch(U); return U; };
+      p.getUniforms = mine;
+    };
+    // once a loop frame, before the frame's renders: the shared arrays as they stand, the programs met since
+    const frame = live => {
+      if (!on) return;
+      last.done = st.done; last.skipped = st.skipped; st.done = st.skipped = 0; st.frames++;
+      st.live = !!live;
+      if (!live) return;
+      SV.clear();
+      const W = typeof window !== 'undefined' ? window : {};
+      const blocks = [W.AEROSKIN && W.AEROSKIN.aeroSharedU ? W.AEROSKIN.aeroSharedU(THREE) : null,
+                      W.SKIN_SCUFF && W.SKIN_SCUFF.uniformsIf ? W.SKIN_SCUFF.uniformsIf() : null];
+      for (const B of blocks) if (B) for (const k in B) { const val = B[k] && B[k].value; if (Array.isArray(val) && val.length) { SV.add(val); NAMES.add(k); } }
+      const P = renderer.info && renderer.info.programs;
+      if (P && (P.length !== pN || P[P.length - 1] !== pLast)) { for (const p of P) hook(p); pN = P.length; pLast = P[P.length - 1]; }
+    };
+    const stats = () => ({ on, live: st.live, frames: st.frames, done: last.done, skipped: last.skipped, programs: st.progs, wrapped: st.wrapped });
+    return { on, frame, stats };
+  })();
+  if (typeof window !== 'undefined') window.FLYDIY_CRAFTUNI = { on: CRAFTUNI.on, progsort: solidSort.progsort, stats: CRAFTUNI.stats };
   if (typeof window !== 'undefined') { window.FLYDIY_TSL_ON = TSL_ON; window.FLYDIY_RENDERER = renderer; }   // the graphics menu's tone/exposure rows drive it
   // THE PERF LAB'S SWITCHES (PERF-LEAD, 22 Nov 2026). Each is OPT-IN by the URL and changes nothing without it: one
   // question each for a same-build A/B on the box (tools/perf/load_matrix.sh), not features.
@@ -24580,6 +24643,7 @@
     // frame before's - and on the camera under the free camera / the editor): shadow_near.js aim()
     if (!inGarage && window.SHADOW_NEAR && SHADOW_NEAR.aim) SHADOW_NEAR.aim();
     if (sceneSample) FR.sceneDetail.lap(1);
+    CRAFTUNI.frame(!inGarage);   // ?craftuni=1 only (above): this frame's shared arrays, in flight; off: returns at once
     // WS-303 (Codex C8): the driven car's livery projector in the car's frame (after the near maps' aim - G1080 holds the aim right after poseModel)
     const carDrive = driveOn(), skin = window.AEROSKIN;
     const carRoot = carDrive && carDrive.liveryRoot && carDrive.liveryRoot();
