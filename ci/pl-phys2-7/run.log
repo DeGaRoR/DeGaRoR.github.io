@@ -17,3 +17,4 @@ IDENT TRACE floats 1350 chars
 IDENT HOST  floats A HASH b64d4c25 phase DOWNWIND cg 1605.997683,306.701176,3136.553060 | B HASH b64d4c25 phase DOWNWIND cg 1605.997683,306.701176,3136.553060
 PHYS2 IDENT: ALL 8 SAME
 ##### step 3 exit 0 (06:05:18)
+##### step 4: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=BEAMSIMD,SNAPSAME (06:05:20)
