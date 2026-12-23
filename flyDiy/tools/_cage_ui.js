@@ -3296,7 +3296,7 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
   // carry, so a build that never moved it saves no key: the cabin floor height)
   // (WS-006: `absent` may be a function of P - the value the build draws while the key is absent, read live: the round
   // body front's bottom roundness is the shell's own until it is set, and read NaN)
-  if (val == null && opts.absent != null) val = typeof opts.absent === 'function' ? opts.absent(P) : opts.absent;
+  if (val == null && opts.absent != null) val = absentOf(opts);
   // ENGINE ROWS (the user, 21 Dec: "gearbox should be under engine and variable pitch under the propeller items"):
   // `shown(P, val)` - what the row shows while its key holds no choice of its own (a catalogue engine's own gearbox
   // ratio, the engine's governor on a propeller); null = the key's value, as every other row
@@ -6799,6 +6799,11 @@ function rowIds() {
     L.forEach((m, i) => { const s = i === live ? '' : '~' + i; m.el.id = 'p_' + k + s; const v = m.vf || m.vs; if (v) v.id = 'v_' + k + s; });
   }
 }
+// (heads-4) a row's `absent` is a number, or a function of the build (the engine's plate rows: the catalogue engine's own)
+function absentOf(opts) {
+  if (typeof opts.absent !== 'function') return opts.absent;
+  try { const v = opts.absent(P); return v == null ? null : v; } catch (e) { return null; }
+}
 function syncSliders() {
   rowIds();
   for (const meta of ROWMETA) {
@@ -6806,7 +6811,7 @@ function syncSliders() {
     const el = meta.el;
     if (!el) continue;
     let v = k === 'planeScale' ? relSize() : rowVal(k);
-    if (v == null && opts && opts.absent != null) v = typeof opts.absent === 'function' ? opts.absent(P) : opts.absent;   // G3570: an absent key shows its row's own value (WS-006: or a function of P)
+    if (v == null && opts && opts.absent != null) v = absentOf(opts);   // G3570: an absent key shows its row's own value (WS-006: or a function of P)
     if (opts && typeof opts.shown === 'function') { try { const s = opts.shown(P, v); if (s != null) v = s; } catch (e) {} }   // (ENGINE ROWS, 21 Dec)
     if (meta.followEl) {
       const on = v == null;

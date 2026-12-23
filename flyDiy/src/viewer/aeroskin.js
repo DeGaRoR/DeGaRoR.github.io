@@ -672,7 +672,7 @@ const AERO_HARD = {
   eng: {
     emCase: 'castAlu', emRidge: 'castAlu', emSump: 'castAlu',
     emAcc: 'castAlu', emPad: 'castAlu',
-    emBarrel: 'castAlu', emFin: 'castAlu', emHead: 'castAlu',
+    emBarrel: 'castAlu', emFin: 'castAlu', emHead: 'castAlu', emHeadFin: 'castAlu',
     emRocker: 'castAlu',
     emRod: 'steelTube', emIntake: 'steelTube', emExhaust: 'exhaust',
     emPlug: 'chrome', emCeramic: 'trim', emLead: 'rubber',
@@ -1031,6 +1031,12 @@ const AERO_SEC = {
   engJug:   { parent: 'engBlock', fin: 'castAlu', label: 'the cylinders',
               layer: 'eng' },
   engCover: { parent: 'engJug',   fin: 'castAlu', label: 'the rocker covers',
+              layer: 'eng' },
+  // THE HEADS ON THEIR OWN (the user, 21 Dec 22:11: the heads "are the most recognizable parts of the engine ... the
+  // ability to color individually from the finish section"): the head castings and their fins apart from the barrels -
+  // silver heads on dark barrels is how most flat engines leave the factory. Under the cylinders, so a save that never
+  // set it paints its heads exactly as before (the cylinders' colour when set, each part's own when not).
+  engHead:  { parent: 'engJug',   fin: 'castAlu', label: 'the cylinder heads',
               layer: 'eng' },
   // G156, the user: "Color selection engine braces". The MOUNT is the fourth
   // engine group and it is not a fourth castings group: AERO_HARD already
