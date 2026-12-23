@@ -1,2 +1,3 @@
 step1 18d5a4780b22452d54b265a985db8ecf31160f29 HEAD checked; built in place, exit 0 (not committed)
 step2 9cf43f26d645332a6ae750bc7922abcc76abec67 HEAD checked; built in place, exit 0 (not committed)
+step3 31b133b4e68436d4b8a99a2e496a9929bb3d7518 HEAD checked; built in place, exit 0 (not committed)
