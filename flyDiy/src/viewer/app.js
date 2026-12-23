@@ -17192,7 +17192,10 @@
   }
   if (typeof window !== 'undefined') {
     window.SIZE_STATE = () => { const J = SZS.job; return { pending: !!sizeSigNow(), running: !!J, progress: J ? J.progress : null, waiting: !!SZS.wait,
-      ms: J ? Math.round(perfNow() - J.t0) : 0, last: SZS.last, cached: SZS.cache.size }; };
+      ms: J ? Math.round(perfNow() - J.t0) : 0, last: SZS.last, cached: SZS.cache.size,
+      // the rating's limit g on this build (the transport's by its design gross) and its label, for the bar (* Garage)
+      nz: def && def.spec && typeof genCatNz === 'function' ? genCatNz(def.spec, def.parts && def.parts.gauge && def.parts.gauge.W0) : null,
+      rating: def && def.spec ? (def.spec.category || 'normal') : null }; };
     setInterval(() => { if (inGarage || SZS.wait) sizeTick(); }, 1000);   // (the garage and a kept Go only: nothing in flight)
   }
   function rollOut(after, sync) {      // `after` runs when the aeroplane is on the stand and on screen (S3)
