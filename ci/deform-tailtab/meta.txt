@@ -1,0 +1,7 @@
+job: deform-tailtab (runner: WORKER-4 HELPER 8)
+git worktree add --detach .../tt 0e33bac1e5e71b038167770d3925550b49c6a2c6 ; git rev-parse HEAD = 0e33bac1e5e71b038167770d3925550b49c6a2c6
+build: cd flyDiy && node tools/build.js -> exit 0 (start 2026-12-23T07:15:15Z); build.log
+probe: run.sh (one node process per build from flyDiy/; steps.txt has each command's exit and UTC start/end):  2026-12-23T07:15:36Z  ->  2026-12-23T07:44:38Z
+table: python3 table.py (real.json from: node -e over tools/real_refs.js PLANES/REFS)
+run beside: skinshear2's F gates (2 jobs) and F probe (1 process) on the same 4 cores, so certS is slower than alone.
+nproc 4, node v22.24.0

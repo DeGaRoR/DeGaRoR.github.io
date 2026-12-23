@@ -1,0 +1,12 @@
+DONE deform-tailtab: validated + sizing harsh 241.64 kg total vs reg 195.07 kg total; user planes harsh 130.57 kg vs reg 99.70 kg; stick warnings reg 20 builds
+
+side = 0e33bac1e5e71b038167770d3925550b49c6a2c6 (origin/claude/deform-tailreg-wip; worktree rev-parse = 0e33bac1e5e71b038167770d3925550b49c6a2c6); built (node tools/build.js exit 0, not committed).
+The probe tailtab.js is the text WORKER-4 gave, saved as flyDiy/tailtab.js (not committed), run ONE PROCESS PER BUILD from flyDiy/:
+  node --max-old-space-size=3000 tailtab.js <build>   (each build's stdout and stderr went to their own file first; tailtab.jsonl / tailtab.err are those files joined in build order, the same lines >> would have given)
+21 builds (10 validated + 11 builds/player/*.json), 42 rows (harsh, reg), 0 with err, tailtab.err empty, every process exit 0 (steps.txt).
+The sums in the first line: dmKg (the estimated sizing mass) summed over the 10 validated builds and over the 11 player builds, per case; "stick warnings reg" = the builds whose reg row has stick.n > 0 (20 of 21; the PC-6 has 0). No harsh row carries a stick.
+The sizing mass is an ESTIMATE (each under-built member's section grown by its ratio; rho from E's nearest material).
+Real empty: tools/real_refs.js has no facts.empty; I read REFS[PLANES[x].ref].empty for the PLANES entry whose file is the build (real.json), "-" where none.
+Of note (from table.md): the PC-6 is the same in both cases (63 under, 17.71 kg) and is the only one with unconverged cases (29 harsh / 35 reg), with certS 192.9 / 253.1 s; garage_touring_prototype reg has 2 unconverged cases (0 harsh).
+The largest drops harsh -> reg: dc3 161.05 -> 120.28 kg, beaver 19.14 -> 7.75, spitfire_wip 92.90 -> 81.89, garage_touring_prototype 9.09 -> 1.85.
+table.md has the whole table, the worst 3 members per case with their governing case, and each build's raw reg stick.
