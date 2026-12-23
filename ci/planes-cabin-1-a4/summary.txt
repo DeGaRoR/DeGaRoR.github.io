@@ -82,7 +82,7 @@ STICKERFIT     PASS  [PASS]
 STOL           PASS  [PASS]
 STORY          PASS  [PASS]
 TAILSKIN       PASS  [PASS]
-TAXICLEAR      FAIL  [FAIL (9) / FAIL (1) / FAIL (1)]
+TAXICLEAR      FAIL  [FAIL (9) / FAIL (1) / FAIL (1) / PASS]
 TECH           PASS  [PASS]
 TIPROW         PASS  [PASS]
 UISMOKE        PASS  [PASS]
@@ -485,7 +485,7 @@ FAIL floats: pod off, the whole def is the base's bytes (c3cf46f1:181090)
 FAIL  meridian|c172f|engine=o320: priced off its ledger delta (-15300)
 -- SIMWORKER: GATE SIMWORKER: FAIL
   FAIL the worker thread holds through a 1.5 s page freeze (12 steps, <= 21) and goes on after it (12 steps in 0.5 s, 1.264 s let go)
--- TAXICLEAR: GATE TAXICLEAR: FAIL (9) | GATE TAXICLEAR: FAIL (1) | GATE TAXICLEAR: FAIL (1)
+-- TAXICLEAR: GATE TAXICLEAR: FAIL (9) | GATE TAXICLEAR: FAIL (1) | GATE TAXICLEAR: FAIL (1) | GATE TAXICLEAR: PASS
 FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
   FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
   FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))

@@ -21,3 +21,5 @@ rerun TAXICLEAR shard 3/4 start 2026-12-23T10:12:27Z: node _taxiclear_check.js -
 derived shard 12/18 start 2026-12-23T10:21:35Z: node _derived_check.js --shard=12/18 (cwd tools, no timeout; here, heads-1 ran 14-17)
 derived shard 13/18 start 2026-12-23T10:28:55Z: node _derived_check.js --shard=13/18 (cwd tools, no timeout; here, heads-1 ran 14-17)
 part 3 end 2026-12-23T10:28:58Z (exit code not kept: its parent shell was replaced at 08:00Z; the verdicts are the log's GATE lines)
+rerun TAXICLEAR shard 3/4 end 2026-12-23T10:34:10Z
+rerun OPENORDER shard 0/4 start 2026-12-23T10:34:10Z: node _openorder_check.js --shard=0/4 (cwd tools, no timeout)
