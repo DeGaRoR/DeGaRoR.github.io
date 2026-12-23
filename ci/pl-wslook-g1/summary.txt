@@ -3,20 +3,42 @@ pl-wslook-g1 (Perf Lead): on 7affbc945 (claude/a0-fieldgrid-live), from flyDiy/,
 HEADCHECK git rev-parse HEAD = 7affbc94521190133f5b86f693ccbece188d64f4 = the job's ref 7affbc94521190133f5b86f693ccbece188d64f4
 MASTERFETCH origin/master = a813c6357477edd5c07838405346a5e4f654563b (2026-12-23T13:33:36Z)
 LINE 01/1 start 13:33:36, from flyDiy/ (cd flyDiy && ...), as sent: node tools/run_gates.js --jobs=2 --verbose --only=BUILD,WORKSHOP,TESTFIELD,PHONETRIP,BEAMSIMD,COMPSTEPS,GFX,UISMOKE,BOOT,GARAGEFIRST,ROUNDTRIP,FRAMECOST,COMMITHYGIENE (no --no-build: run_gates builds, the built files never committed)
+LINE 01 exit 1, 1228 s | 13 GATE lines, 4 FAIL
+LINE 01: COMPSTEPS no GATE line or a page killed: once more ALONE with the 3 h copy, --jobs=1 (--no-build: built by the run above)
+LINE 01 COMPSTEPS alone exit 0 | GATE COMPSTEPS: PASS
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
-  BUILD            RUNNING    (line 01)
-  WORKSHOP         RUNNING    (line 01)
-  TESTFIELD        RUNNING    (line 01)
-  PHONETRIP        RUNNING    (line 01)
-  BEAMSIMD         RUNNING    (line 01)
-  COMPSTEPS        RUNNING    (line 01)
-  GFX              RUNNING    (line 01)
-  UISMOKE          RUNNING    (line 01)
-  BOOT             RUNNING    (line 01)
-  GARAGEFIRST      RUNNING    (line 01)
-  ROUNDTRIP        RUNNING    (line 01)
-  FRAMECOST        RUNNING    (line 01)
-  COMMITHYGIENE    RUNNING    (line 01)
+  BUILD            PASS       line 01: GATE BUILD: PASS
+  WORKSHOP         PASS       line 01: GATE WORKSHOP: PASS
+  TESTFIELD        FAIL       line 01: GATE TESTFIELD: FAIL
+        FAIL HOME is the analytic record: place, heading, length, width, elevation, touchdown zone
+        FAIL the Cub flies the same circuit on the analytic world (363 s vs 381 s, the same phases)
+  PHONETRIP        PASS       line 01: GATE PHONETRIP: PASS
+  BEAMSIMD         PASS       line 01: GATE BEAMSIMD: PASS
+  COMPSTEPS        PASS       line 01: GATE COMPSTEPS: FAIL (a page was killed: exit null/SIGKILL in its log) | ALONE again --jobs=1: GATE COMPSTEPS: PASS (COMPSTEPS PASS   452.3 s)
+  GFX              PASS       line 01: GATE GFX: PASS
+  UISMOKE          PASS       line 01: GATE UISMOKE: PASS
+  BOOT             PASS       line 01: GATE BOOT: PASS
+  GARAGEFIRST      PASS       line 01: GATE GARAGEFIRST: PASS
+  ROUNDTRIP        FAIL       line 01: GATE ROUNDTRIP: FAIL (2) (a page was killed: exit null/SIGKILL in its log)
+        FAIL cub: the page booted and made its five trips  (exit null: )
+        FAIL cessna: the page booted and made its five trips  (exit null: )
+  FRAMECOST        FAIL       line 01: GATE FRAMECOST: FAIL (15)
+        FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+        FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+        FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+        FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+        FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+        FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+        FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+        FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+        FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+        FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+        FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+        FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+        FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+        FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+        FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  COMMITHYGIENE    PASS       line 01: GATE COMMITHYGIENE: PASS
 
-SO FAR: PASS 0 / FAIL 0 / NO VERDICT 0
+SO FAR: PASS 10 / FAIL 3 / NO VERDICT 0
