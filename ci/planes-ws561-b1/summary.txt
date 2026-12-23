@@ -1,5 +1,128 @@
-RUNNING
+DONE planes-ws561-b1: first bad commit 5433722915d1f9aff5ae630589eec5ac9249ca26 - train L40c: merge origin/claude/ready/archaeopteryx-2
 range: first-parent commits of 628b13aad (bad: rejected-takeoff) not reachable from 74c3a1fa3 (good: no rejected-takeoff, it capsizes) = 570 commits (74c3a1fa3 itself is not on 628b13aad's first-parent line: a merge brings it in, as git bisect --first-parent would treat it). Bisected 4-way: 3 steps per round side by side (a fresh worktree each, probe v2 written in from e35b528f6 and never committed, node tools/build.js not committed, then node tools/_scratch_archcg.js and node tools/_arch_check.js --only=archaeopteryx); BAD = 'rejected-takeoff' in the arch log, GOOD otherwise, SKIP = would not build.
+
+first bad: 5433722915d1f9aff5ae630589eec5ac9249ca26 train L40c: merge origin/claude/ready/archaeopteryx-2
+  parents: 01ef8669008e279a861208561b8f2ff68fa1894b eeae3944d47bb04271a54d5b3b3ee8e02176d3cc
+  a merge: its second parent's commits (git log --oneline 01ef86690..eeae3944d):
+    eeae3944d GATE LIGHTWING D: heavier aeroplanes break under the ultimate on the D-tube wing (was the limit)
+    60793b825 merge origin/master (6a8d705c4, train L40a) into the Archaeopteryx branch
+    65e6617dc LS4 (light 15 m, WIP): the prototype saved as a build, its flight test, the handover note
+    36163b6cd LS4 prototype: the plan read at its true scale - cabin, wing station, stab and fin corrected; the overlay script
+    d00592954 (built) canopy arch clear
+    8fcb942db the canopy arch drawn clear (canClear, display only); DESIGN's tip-note case at the 0.35 floor; the LS4 prototype's fin, stab, seat, arch, tip skids
+    0428a9182 LS4 prototype (WIP): its cage rows and the birth script, for the card
+    ff3077b19 (built) sailplane taper
+    80b1759a5 a sailplane's taper: the small wing envelope to 0.35, the tip chord row from 0.30 m
+    ce85a2645 (built) engineless
+    e9aaf6fcb engineless: the sailplane (engines[0].none from the cage's engine switch off)
+    658c371b6 (built) LS4 ultralight retractable monowheel
+    460a44a0f LS4: the ultralight monowheel retracts (gear.ul + gearRetract)
+    8de1d80e6 tow hook (built)
+    25c590857 the tow hook: a nose or a CG release, its node for the tow line (the Archaeopteryx first, a CG hook)
+    1c9f2b7d1 L10 (built)
+    5412adcf6 no dashboard, the gauges on an instrument pod; the tip skids 0.1 kg (the weight path's L10): 81.5 -> 79.7 kg
+    6201ccaf6 nose skid (built)
+    de91b1671 the ultralight monowheel's faired nose skid is its fairing: gear 3.0 -> 2.6 kg, the Archaeopteryx 81.5 kg
+    6724a5579 UNIFY ARCH fix (built)
+    8d740daaf the Archaeopteryx flies Pilot's UNIFY ARCH: the save refreshed, the rod springs as its own row
+    3b5d5c88d L8-L9 (built)
+    f049e71b5 the pack case scales with the pack, white from the material (the weight path's L8-L9): 89.9 -> 81.9 kg
+    ae2290f65 A0: HANDOVER line endings restored (the merge had normalised all 204733 CRs away; the branch's two additions - GATE MONOWHEEL's line and the MONOWHEEL section - kept, byte for byte)
+    2a4646924 gate fixes (built)
+    d8dbf5245 gates by check name against master: STOL, BUILD, JOIN, RODROW, DESIGN
+    156aed712 L4-L6 (built): the old career_core retired
+    1c3146368 L4-L6 (built)
+    ba864d49c the soft shell, the hub, the ultralight monowheel (the weight path's L4-L6): 118.7 -> 89.9 kg
+    8ebea225b the real drive, L7 (built)
+    2325826fd the real drive and the motor bolted on the mast (the weight path's L7): 133.7 -> 118.7 kg
+    eced85747 merge master (train L39b, 23ce68c1f) into the Archaeopteryx branch
+    16dc2e05f the fixed items, L3 (built): the career core's new hash
+    9a86cd6df the fixed items, L3 (built)
+    001e3e619 the fixed items (the weight path's L3): 152.6 -> 133.7 kg
+    a16e5b545 the rod row, L2b (built)
+    530d6dcbe the rod row: the rod's material and wall (weight path L2b, for AERO-BODY)
+    3911da8aa the tail follows a chosen wing, L2a (built)
+    a539b19bc the tail follows a chosen wing (the weight path's L2a): 155.0 -> 152.6 kg
+    07d44b9b6 archaeopteryx L1, D-tube (built)
+    3bf36a430 archaeopteryx on the foot-launch D-tube wing (the weight path's L1): 169.1 -> 155.0 kg
+    00338e329 foot-launch D-tube wing (built): the superseded career core removed
+    4c5b395d3 foot-launch D-tube wing (built)
+    b27d46db1 the foot-launch D-tube wing and GATE LIGHTWING (weight study phase 1)
+    2b4915a0f weight study revision 2: light constructions with a build weight, measured with a prototype
+    a9e59511d archaeopteryx v1 (built)
+    ce7359086 archaeopteryx v1: gated; the weight study
+    b00e9f6e0 small engine, white (built)
+    daab09abc archaeopteryx: a small engine (hub, thin shaft, slim blades), the livery back to white (not yet gated)
+    c753198ab pilot, belly, surfaces, livery tidy (built)
+    2bb3074cf archaeopteryx: the pilot laid back, a flatter belly, flaps and ailerons as the real one, no lights (not yet gated)
+    8350cefc9 control surfaces, aft windows, livery (built)
+    a6b66226d archaeopteryx: the two aft windows, a fifth corner for the free quad, a livery (not yet gated)
+    b86a1ea3d archaeopteryx: the control surfaces on the drawing (not yet gated)
+    a19e1d8ba cabin, fin, twin keel (built)
+    0c59fd007 cabin 10 cm less deep, the fin squared, the twin keel tubes (not yet gated)
+    653f42066 reprojection (built)
+    74c3a1fa3 reprojection: the card back on the drawing, the mast at the back of the wing (not yet gated)
+    01236b0a3 pillar on the CG (built)
+    03397ba86 pillar on the CG: the mast at the CG, the engine bolted on it, the keel straight
+last good: 01ef8669008e279a861208561b8f2ff68fa1894b train L40c: merge origin/claude/ready/chooser-alikes-onfleet3
+
+== LG (01ef86690): the probe's DEF / LEVER / MASS / GEN / SHAKEDOWN / ENVELOPE lines:
+DEF mass 251.20 kg  xCG 1.290 yCG 0.379
+GEN xLEmac 0.8780285714285714 cBar 1.3
+MASS S1BL     49.06 kg at x 0.620 y -0.020
+MASS S1BR     49.06 kg at x 0.620 y -0.020
+MASS CGE      31.80 kg at x 1.510 y 0.450
+MASS S2BL     4.95 kg at x 1.400 y -0.020
+MASS S2BR     4.95 kg at x 1.400 y -0.020
+MASS WR       4.32 kg at x 1.723 y 1.178
+MASS WR       4.32 kg at x 1.723 y 1.178
+MASS WF       4.31 kg at x 1.073 y 1.190
+MASS WF       4.31 kg at x 1.073 y 1.190
+MASS AXLEL    4.29 kg at x 1.722 y -0.680
+MASS AXLER    4.29 kg at x 1.722 y -0.680
+MASS ENGL     3.90 kg at x 1.700 y 0.450
+MASS ENGR     3.90 kg at x 1.700 y 0.450
+MASS S1TL     3.87 kg at x 0.620 y 1.000
+SHAKEDOWN {"mass":251.20359696039245,"W":2464.30728618145,"engineName":"Pipistrel E-811 (certified)","hp":77.24285905860265,"engineMass":30,"engineFamily":"electric","engineCooling":"air","coolKW":6.336,"burnKgH":0,"drawKW":64,"powerLoad":3.252127122454248,"onWheels":true,"restsOn":"AXLEL","gearStrain":0.0030298875691484243,"restChassisStrain":0.0013792051676923668,"springStrain":0.0025790996833346476,"susTravel":0.002175362816431159,"susShift":0.016469908985239683,"gearFolded":false,"noseOver":-17.97363626077904,"powerOver":0,"groundThrCap":1,"Vs":13.24270929572357,"VCruise":30,"LD":7.582052109556009,"LDbest":11.491196820718818,"VbestLD":18.886561195312193,"alphaCruise":1.7743685989915405,"Sw":13.937322896141687,"wingLoad":18.023805492081546,"xLEmac":0.8780285714285714,"span":11,"braceDCdA":0,"cgX":1.2898504233407007,"npX":1.481145731438593,"staticMargin":0.14715023699837862,"cBar":1.3,"cgEmptyX":1.602858063476051,"dEpsDa":0.30596077977309394,"cnBeta":0.10278130974091605,"TORun":40,"thrCruise":0.2961042378575747,"stabTrim":-0.011308925952905377,"climbGrad":0.3911794152325148,"climbRate":7.354173006371279,"flyableCircuit":true,"AR":8.681724668479685,"deckAngle":1.1999999999999993,"gearType":"tricycle","bracing":"strut","covering":"skin","propClear":0.5100000000000002,"engMount":"pusher","nEngines":1,"mainDrop":0.66,"mainBoundBy":"legDrop","cowlHalfW":0.311328,"cowlTop":0.31959999999999994,"cowlBot":0.3384,"cowlEnclosed":true,"vesselFit":true,"energyKind":"fuel","energyMedium":"100LL av
+ENVELOPE {"corners":[{"label":"solo · full fuel","occupants":1,"litres":0,"mass":251.20359696039245,"cgX":1.2898504233407007,"npX":1.481145731438593,"cgPct":0.3167860399324071,"npPct":0.4639362769307858,"staticMargin":0.14715023699837862},{"label":"solo · reserves","occupants":1,"litres":0,"mass":251.20359696039245,"cgX":1.2898504233407007,"npX":1.481145731438593,"cgPct":0.3167860399324071,"npPct":0.4639362769307858,"staticMargin":0.14715023699837862},{"label":"full cabin · full fuel","occupants":2,"litres":0,"mass":331.20359696039264,"cgX":1.3164563123274597,"npX":1.4870170646218397,"cgPct":0.33725210838376024,"npPct":0.4684526870717448,"staticMargin":0.13120057868798463},{"label":"full cabin · reserves","occupants":2,"litres":0,"mass":331.20359696039264,"cgX":1.3164563123274597,"npX":1.4870170646
+-- its archaeopteryx lines (_arch_check):
+  Archaeopteryx-alike: flies the DRAWN tail
+  ok     Archaeopteryx-alike: clamp did not bite the declared span
+  ok     Archaeopteryx-alike: clamp did not bite the declared chord
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 7.6/22 · Vs 13.2/16 · wingLoad 17.8/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  ok     Archaeopteryx-alike: the circuit completes
+  ok     Archaeopteryx-alike: full stop inside 900 s
+           8.6 s  vx-climb  ground ahead above the aeroplane — climbing at Vx 18.4 m/s until clear
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+
+== FB (543372291): the probe's DEF / LEVER / MASS / GEN / SHAKEDOWN / ENVELOPE lines:
+DEF mass 186.30 kg  xCG 0.836 yCG 0.294
+GEN xLEmac -0.0237 cBar 0.9128050176345255
+LEVER wheel-CG 0.321 m  wheel-CG height 0.974 m  nose wheel-CG 1.010 m
+MASS S1BL     49.99 kg at x 0.620 y -0.020
+MASS S1BR     49.99 kg at x 0.620 y -0.020
+MASS CGE      7.42 kg at x 1.570 y 0.450
+MASS S2BL     6.54 kg at x 1.400 y -0.020
+MASS S2BR     6.54 kg at x 1.400 y -0.020
+SHAKEDOWN {"mass":186.30499261834447,"W":1827.6519775859595,"engineName":"e-PPG 12 kW direct drive","hp":16.092262303875554,"engineMass":7,"engineFamily":"electric","engineCooling":"air","coolKW":1.32,"burnKgH":0,"drawKW":13.333333333333332,"powerLoad":11.577302749624955,"onWheels":true,"restsOn":"WB","gearStrain":0.004146815337648206,"restChassisStrain":0.006601826818936063,"springStrain":0.0010848039012891651,"susTravel":0.001001923220115785,"susShift":0.00239439556975782,"gearFolded":false,"noseOver":-18.255430229584558,"powerOver":0,"groundThrCap":1,"Vs":12.731077903300974,"VCruise":23.2,"LD":8.796824503092346,"LDbest":12.123951626289163,"VbestLD":14.794549348529474,"alphaCruise":2.663847007167758,"Sw":11.60188596,"wingLoad":16.05816444504549,"xLEmac":-0.0237,"span":13,"braceDCdA":0,"cgX":0.835811031318129,"npX":0.5123394929440895,"staticMargin":-0.3543709030131043,"cBar":0.9128050176345255,"cgEmptyX":0.9982199839007675,"dEpsDa":0.3005274326873985,"cnBeta":0.08782880088681876,"TORun":112,"thrCruise":0.6483344743703846,"stabTrim":0.15,"climbGrad":0.09995443431900676,"climbRate":1.7791889308783204,"flyableCircuit":true,"AR":14.566597239678435,"deckAngle":1.200000000000001,"gearType":"tricycle","bracing":"cantilever box","covering":"skin","propClear":0.6800000000000002,"engMount":"pusher","nEngines":1,"mainDrop":0.66,"mainBoundBy":"legDrop","cowlHalfW":0.311328,"cowlTop":0.31959999999999994,"cowlBot":0.3384,"cowlEnclosed":true,"vesselFit":true,"energyKind":"battery","energyMedium":"NM
+ENVELOPE {"corners":[{"label":"solo · full fuel","occupants":1,"litres":0,"mass":186.30499261834447,"cgX":0.835811031318129,"npX":0.5123394929440895,"cgPct":0.941615147499403,"npPct":0.5872442444862987,"staticMargin":-0.3543709030131043},{"label":"solo · reserves","occupants":1,"litres":0,"mass":186.30499261834447,"cgX":0.835811031318129,"npX":0.5123394929440895,"cgPct":0.941615147499403,"npPct":0.5872442444862987,"staticMargin":-0.3543709030131043},{"label":"full cabin · full fuel","occupants":2,"litres":0,"mass":266.3049926183445,"cgX":1.0052975927632433,"npX":0.576887197231517,"cgPct":1.127291779606803,"npPct":0.6579578175281064,"staticMargin":-0.46933396207869643},{"label":"full cabin · reserves","occupants":2,"litres":0,"mass":266.3049926183445,"cgX":1.0052975927632433,"npX":0.576887197231517,
+-- its archaeopteryx lines (_arch_check):
+  Archaeopteryx-alike: flies the DRAWN tail
+  ok     Archaeopteryx-alike: clamp did not bite the declared span
+  ok     Archaeopteryx-alike: clamp did not bite the declared chord
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 8.8/22 · Vs 12.7/16 · wingLoad 16.0/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — capsized
+  ok     Archaeopteryx-alike: full stop inside 900 s
+           16.3 s  rotate-pull  the nose will not come up at 13.3 m/s on the stop - full back stick
+           20.8 s  capsized  on its back in ROLL at 9.8 m/s (bank 91 deg)
+           20.8 s  rejected-takeoff  not accelerating (-1.39 m/s^2 at V=9.8) — thrust is going nowhere
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)
 
 per step (index in the 570, sha, verdict, DEF mass/xCG/yCG):
   #141 0d5629316 BAD | mass 186.30 kg  xCG 0.836 yCG 0.294
@@ -11,5 +134,9 @@ per step (index in the 570, sha, verdict, DEF mass/xCG/yCG):
   #8 c3c547825 GOOD | mass 251.20 kg  xCG 1.290 yCG 0.379
   #17 71af36d56 GOOD | mass 251.20 kg  xCG 1.290 yCG 0.379
   #26 e4d91626a BAD | mass 186.30 kg  xCG 0.836 yCG 0.294
+  #19 44b6c737c GOOD | mass 251.20 kg  xCG 1.290 yCG 0.379
+  #21 543372291 BAD | mass 186.30 kg  xCG 0.836 yCG 0.294
+  #24 c02c20424 BAD | mass 186.30 kg  xCG 0.836 yCG 0.294
+  #20 01ef86690 GOOD | mass 251.20 kg  xCG 1.290 yCG 0.379
 
-ranges: RANGE -1 141 RANGE -1 35 RANGE 17 26 
+ranges: RANGE -1 141 RANGE -1 35 RANGE 17 26 RANGE 19 21 RANGE 20 21 
