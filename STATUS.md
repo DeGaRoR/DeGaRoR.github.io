@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-23T02:42:15Z
+2026-12-23T02:43:00Z
 RUNNING: pl-tank-1 since 02:17Z (card eb978df39 then master: build + 11 gates)
 QUEUE PLACES: 1 pl-tank-3 (* Perf Lead, release; chained in pl-tank-1's slot; 211eaf5ad vs master, build + 9 commands + 14 gates) / 2 pl-rufus-1 (* Perf Lead, release; not yet received) / 3 pl-edit-d0 RUN 2 (* Perf Lead; 53a1aa716 DC-3 part 0/4, ALONE; run 1 cut at 33/61 rows by the container reclaim ~02:12Z, NO VERDICT, kept in cut1/) / 4 cards-b3 (A0 Integration, yields to the release jobs; 35d7e4823, build + 30 DMG gates) / 5 (on helpers: Planes batch-2 on 25; skinshear, reds-jp7-metal-1, ninefl-5m on 23; certfix3, certattach, tailgust on 9; compk on 8; heatnet-5 on 19; heatnet-6 on 20; wxmenu-full-m1 on 28, waiting for a session slot)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -221,3 +221,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - ws553-a2 (* Garage · phone UI ~02:40Z: the same job after two fixes, 888c1323b = c7eeee3ed + 1 file; dump v2 only) -> helper 23 now beside skinshear
 - ws553-a3 (* Garage · phone UI ~02:45Z: SUPERSEDES ws553-a2 - skip a2 if not started, push it if done; ba2d906cc = 888c1323b + 5 files; + ws553_roster_v2.js) -> helper 23 now beside skinshear
 - compk (helper 8): its container restarted ~02:40Z and killed DERIVED on the card at shard 8/18 (nothing printed: NO VERDICT so far); restarted 02:43Z one shard at a time (_derived_check.js --shard=k/18 directly, a log per shard, resumable), ~18 min a shard, ~5.5 h a side; the 14-gate results already pushed stand. Told: stay in the turn while it runs (idle reclaims)
+- planes-reds-m (helper 25): its container restarted, killing reds-m at 18/34 gate jobs (DERIVED/6-7 running); the partial log kept as run_attempt1_killed_by_container_restart.log (no verdicts from it); restarted from scratch, ETA ~3 h; jobs 2-4 follow. All 6 helpers told (~02:45Z): stay in the turn while runs go (idle reclaims killed WORKER-4's and helpers 8, 9, 23, 25's runs tonight)
