@@ -1,0 +1,30 @@
+DONE - gliders-watch2 (* Game, USER-ASKED, WS-524), ref ec295db6beddc28efba9012b49aea27850e59f34, built (exit 0), never committed. self_climb.log and winch_glide.log whole.
+From the logs: beam 536, 2-s bins (t, min kN, max kN): motor running -0.97..+0.99 kN swing in every bin from 12 s on; winch glide (motor off) -0.085..-0.037 kN.
+grep -E BREAK: self_climb 0, winch_glide 0
+
+stdout (word for word):
+self rc=0
+winch rc=0
+== self_climb
+12 -0.942 0.894
+14 -0.925 0.884
+16 -0.915 0.932
+18 -0.922 0.943
+20 -0.942 0.958
+22 -0.959 0.975
+24 -0.963 0.984
+26 -0.967 0.987
+28 -0.97 0.987
+30 -0.972 0.988
+32 -0.973 0.988
+34 -0.971 0.987
+== winch_glide
+58 -0.085 -0.056
+60 -0.056 -0.038
+62 -0.045 -0.037
+64 -0.044 -0.039
+66 -0.043 -0.039
+68 -0.043 -0.038
+70 -0.042 -0.038
+72 -0.042 -0.039
+74 -0.042 -0.039
