@@ -1,3 +1,15 @@
 WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
   .. c172:HOME:student: completed, 0 GA (116 s)
   .. jodel:w4:expert: completed, 0 GA (211 s)
+  .. jodel:w4:student: capsized, 0 GA (213 s)
+  ok   2 c172:HOME:student every final rolled out 30 s or more from the aim  (41.8 s)
+  ok   3 c172:HOME:student landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Mountainside  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Mountainside or parks on the brakes  ({"end":"parked-loop","short":99}, capsized)
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
+  FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
+  ([shard 1/4])
+GATE WS109: FAIL (1)
+SHARD 1/4: 2 of 8 heavy jobs

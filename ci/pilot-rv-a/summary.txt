@@ -1,4 +1,4 @@
-RUNNING pilot-rv-a (2 of 3 refs done)
+DONE pilot-rv-a
 each ref: a fresh detached worktree, HEAD checked, node tools/build.js (not committed), then from flyDiy/: node tools/_ws109_check.js --shard=1/4
   (= what 'run_gates.js --only=WS109' spawns as its shard 1/4 - run_gates.js takes no --shard flag itself; it runs every shard of a row as '<file> --shard=i/N', i from 0, so 1/4 is the second shard). Verdict = the shard's own GATE line. The three refs ran side by side.
 
@@ -28,5 +28,15 @@ GATE WS109: FAIL (1)
 -- GATE line:
 GATE WS109: FAIL (1)
 
-== rv3 = ff3656ac63e39f87ffeb1a345cbe8fb7bdadf1b9 (minus 4f1063914):  
-   (running)
+== rv3 = ff3656ac63e39f87ffeb1a345cbe8fb7bdadf1b9 (minus 4f1063914): exit 1 2026-12-23T14:06:46Z 
+-- persona lines ('..'):
+  .. c172:HOME:student: completed, 0 GA (116 s)
+  .. jodel:w4:expert: completed, 0 GA (211 s)
+  .. jodel:w4:student: capsized, 0 GA (213 s)
+-- every ok/FAIL line containing jodel:w4:
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
+  FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
+-- GATE line:
+GATE WS109: FAIL (1)
