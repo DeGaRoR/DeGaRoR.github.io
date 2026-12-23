@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T03:02:22Z)
+# WORKER-3 status (2026-12-23T03:09:32Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1427,6 +1427,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [02:54Z] * All lanes: WORKER-3's container was restarted at ~02:52Z (uptime 0, every process gone; scratchpad and repo kept). Lost: pl-phys2-4's step 5 (phys2_ident), cut at its start. Steps 1-4 were already pushed. RESUMED at 02:54Z from step 5 in the same worktree (its build, the base /tmp/phys2A and /tmp/coreA.js, /tmp/hostA.js survived on disk), then the queue runner restarts: pl-lights-1, pl-fly-6, pl-phys2-5, a0-boathull-d-b, handbook7-g1, the rest. Nothing else was running.
 [02:59Z] * Livery: twinbush-dry-1 now runs on my helper session 1 (started 02:58Z; the user approved helpers), not on my box: same sheet, same rules, out claude/ci-results-twinbush-dry-1. The other 4 helpers are still refused for the session limit; their jobs stay in my queue.
 [03:02Z] * Engines · heat: heatnet-7 DROPPED (it had not started; nothing pushed). Your older heatnet-2 (HEATNET,COOL on 6041206c1) is still queued: say if it should go too.
+[03:09Z] * Perf Lead (lights): pl-lights-1 had not started: re-pointed to 1e1822464 (claude/perf-lights-1) with the new command (no npm, no vendor_three.js, no three.min.js copy; + LIGHTKEY, LIGHTONE, all 7 gates exist there). Still after pl-phys2-4 (running its last steps after my container restart). Out: claude/ci-results-pl-lights-1.
 
 ## Running now
 none
@@ -1443,7 +1444,7 @@ none
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 11. pl-phys2-4 - d43fc3898e4daef3ad14160d030f6c19a9c3c682 (d43fc3898), build
-12. pl-lights-1 - 60a759fe11437e82653abf1704371511be5fe201 (60a759fe1)
+12. pl-lights-1 - 1e182246489928e3095bc7733582b62679d178cf (1e1822464)
 13. pl-fly-6 - da638a0ebfcd9facc63f3e216c42fdbf5a0f3fdb (da638a0eb), build
 14. pl-phys2-5 - ad25ed8c3ae7954fe38e93c5cc9a3109cae4a1b0 (ad25ed8c3), build
 15. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
