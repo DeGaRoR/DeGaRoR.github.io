@@ -12,6 +12,10 @@
 //
 // Usage: node tools/program_census.js [--url http://localhost:8361/flyDiy/dev.html?world=jolene] [--boots 2]
 //          [--linkless] [--drain] [--out tools/perf/program_census.json] [--profile <dir>]
+//   every link also records three's CACHE KEY of the program it made (read back from renderer.info.programs
+//   once the compile's synchronous run is over) and the sizes of its two sources: a RE-LINK whose two keys
+//   differ was keyed apart from an identical program (the keys' differing parts are printed); one whose keys
+//   match was released and made anew (or released before its key could be read: 'gone')
 //   --linkless  record the sources but skip the driver's compile and link (draws then fail harmlessly): a
 //               software GL (SwiftShader, a cloud box) needs minutes per program otherwise. The SOURCES and
 //               the keys are three's either way, so the census is the same; the picture is not.
@@ -38,7 +42,7 @@ const getJSON = u => new Promise((res, rej) => http.get(u, r => { let b = ''; r.
 // before any page script: the link recorder (no GL round trip - a status query would serialise the parallel compile)
 const INJECT = `(() => {
   Error.stackTraceLimit = 80;
-  const L = window.__LINKS = [], SRC = window.__SRC = {}, LINKLESS = ${LINKLESS};
+  const L = window.__LINKS = [], SRC = window.__SRC = {}, KEYS = window.__KEYS = {}, LINKLESS = ${LINKLESS};
   const h = s => { let a = 0x811c9dc5 >>> 0; for (let i = 0; i < s.length; i++) { a ^= s.charCodeAt(i); a = Math.imul(a, 16777619) >>> 0; } return ('0000000' + a.toString(16)).slice(-8); };
   const SH = new WeakMap(), PR = new WeakMap(), LINKED = new WeakSet();
   for (const C of [WebGL2RenderingContext, WebGLRenderingContext]) {
@@ -51,8 +55,12 @@ const INJECT = `(() => {
       for (const s of (PR.get(p) || [])) { const r = SH.get(s); if (!r) continue; if (r.type === 0x8B31) vs = r.src; else fs = r.src; }
       const hv = h(vs), hf = h(fs); SRC[hv] = vs; SRC[hf] = fs;
       const B = window.BOOT;
-      L.push({ i: L.length, vs: hv, fs: hf, set: B && B.set, phase: B && B.current && B.current.id, state: B && B.state,
-        at: (new Error().stack || '').split(String.fromCharCode(10)).slice(2, 80).map(s => s.trim().replace(/https?:[^ )]*[/]/g, '').replace(/[?]v=[0-9a-f]+/g, '')).filter(s => !/three[.]min/.test(s)).slice(0, 3).join(' < ') });
+      const rec = { i: L.length, vsLen: vs.length, fsLen: fs.length, key: null, vs: hv, fs: hf, set: B && B.set, phase: B && B.current && B.current.id, state: B && B.state,
+        at: (new Error().stack || '').split(String.fromCharCode(10)).slice(2, 80).map(s => s.trim().replace(/https?:[^ )]*[/]/g, '').replace(/[?]v=[0-9a-f]+/g, '')).filter(s => !/three[.]min/.test(s)).slice(0, 3).join(' < ') };
+      L.push(rec);
+      queueMicrotask(() => { try { const G = window.GARAGE_ENV && window.GARAGE_ENV._debug && window.GARAGE_ENV._debug(); const R = G && G.renderer;
+        const e = R && R.info && R.info.programs ? R.info.programs.find(q => q.program === p) : null;
+        if (e && typeof e.cacheKey === 'string') { const hk = h(e.cacheKey); KEYS[hk] = e.cacheKey; rec.key = hk; } else rec.key = 'gone'; } catch (er) { rec.key = 'err'; } });
       if (LINKLESS) { LINKED.add(p); return; }
       return lp.call(this, p);
     };
@@ -103,8 +111,9 @@ async function boot(n) {
       await sleep(20000);
     }
     const links = JSON.parse(await ev('JSON.stringify(__LINKS)'));
+    const keys = JSON.parse(await ev('JSON.stringify(__KEYS)'));
     const steps = JSON.parse(await ev("JSON.stringify(BOOT.log.filter(e => e.k === 'step').map(e => ({ id: e.id, programs: e.programs })))"));
-    return { links, reveal, steps };
+    return { links, reveal, steps, keys };
   } finally { try { ch.kill(); } catch (e) {} await sleep(1500); }
 }
 
@@ -127,10 +136,23 @@ async function boot(n) {
     for (const k of onlyA.slice(0, 8)) { const l = runs[0].links.find(x => key(x) === k); console.log('    only 1: ' + l.set + '/' + (l.phase || '-') + ' ' + l.at.slice(0, 140)); }
     for (const k of onlyB.slice(0, 8)) { const l = runs[n].links.find(x => key(x) === k); console.log('    only ' + (n + 1) + ': ' + l.set + '/' + (l.phase || '-') + ' ' + l.at.slice(0, 140)); }
   }
+  for (const [n, r] of runs.entries()) {
+    const by = new Map(); for (const l of r.links) { const k = key(l); if (!by.has(k)) by.set(k, []); by.get(k).push(l); }
+    const re = [...by.values()].filter(a => a.length > 1);
+    const diff = (a, b) => { if (!a || !b) return '?'; let i = 0; while (i < a.length && a[i] === b[i]) i++; let j = 0; while (j < a.length - i && j < b.length - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++;
+      const ctx = 30; return JSON.stringify(a.slice(Math.max(0, i - ctx), a.length - j).slice(0, 160)) + ' vs ' + JSON.stringify(b.slice(Math.max(0, i - ctx), b.length - j).slice(0, 160)); };
+    let apart = 0, anew = 0;
+    console.log('  boot ' + (n + 1) + ': ' + re.length + ' sources linked more than once:');
+    for (const a of re) { const ks = [...new Set(a.map(l => l.key))], real = ks.filter(k => r.keys[k]);
+      if (real.length > 1) apart++; else anew++;
+      console.log('    x' + a.length + ' fs ' + a[0].fsLen + ' B, vs ' + a[0].vsLen + ' B; ' + a.map(l => l.set + '/' + (l.phase || '-')).join(' ') + '; ' + (real.length > 1 ? 'KEYED APART: ' + diff(r.keys[real[0]], r.keys[real[1]]) : 'same key or gone (' + ks.join(',') + '): released and made anew'));
+      console.log('       ' + a[a.length - 1].at.slice(0, 200)); }
+    console.log('  boot ' + (n + 1) + ': ' + apart + ' keyed apart, ' + anew + ' released and made anew');
+  }
   const late = runs[runs.length - 1].links.filter(l => l.set === 'rollout' && l.phase === 'frames');
   for (const l of late) console.log('    linked in the first frames: ' + l.at.slice(0, 160));
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
-  fs.writeFileSync(OUT, JSON.stringify({ url: URL, linkless: LINKLESS, drain: DRAIN, rows, boots: runs.map(r => ({ steps: r.steps, links: r.links.map(l => ({ vs: l.vs, fs: l.fs, set: l.set, phase: l.phase, at: l.at })) })) }, null, 1));
+  fs.writeFileSync(OUT, JSON.stringify({ url: URL, linkless: LINKLESS, drain: DRAIN, rows, boots: runs.map(r => ({ steps: r.steps, keys: r.keys, links: r.links.map(l => ({ vs: l.vs, fs: l.fs, vsLen: l.vsLen, fsLen: l.fsLen, key: l.key, set: l.set, phase: l.phase, at: l.at })) })) }, null, 1));
   console.log('program_census: ' + OUT);
   process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });
