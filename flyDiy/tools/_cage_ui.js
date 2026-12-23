@@ -1678,11 +1678,27 @@ function budgetAuto() {
 // aeroplane moves about 5 times a second and the frames between are the knob's (about 30-35 fps instead of 10-25).
 // The phone and ?dragbudget=<ms> keep the budget's own ways; CAGE_UI.dragBudgetForce wins (the gates).
 const BUDGET_PACE = 1;
-function budgetPaced(full, now) {
-  if (!labMouse() || !(full > 0)) return false;
+function budgetPaced(full, now, desk) {
+  if (!(desk || labMouse()) || !(full > 0)) return false;
   if (BUDGET.pacedAt != null && now - BUDGET.pacedAt < full * (1 + BUDGET_PACE)) return false;
   BUDGET.pacedAt = now; return true;
 }
+// DESK-PACED (WS-526, A0 23 Dec on the user's "every Lab fix goes into the full game too": "paced drag only when a drag tick
+// measures over 33 ms (fast machines unchanged)"): the full game's garage (not the touch profile), with no budget asked
+// (no ?dragbudget, no CAGE_UI.dragBudgetMs), times its drag ticks; a row whose whole preview costs over DESK_PACE_MS is
+// PACED as in the Lab (a whole preview each time its own cost has passed again, the knob's frames between, the release
+// builds what the drag reached); a row under it is built every tick as today. No LITE here: what a tick builds is the
+// whole preview or nothing. CAGE_UI.dragBudgetForce (the gates) and any budget asked keep the budget's own ways.
+const DESK_PACE_MS = 33;
+function budgetDesk() {
+  try {
+    const U = window.CAGE_UI; if (U && (U.dragBudgetMs != null || U.dragBudgetForce)) return false;
+    if (BUDGET.urlSet !== false || BUDGET.url !== 0) return false;
+    const PF = window.PROFILE; if (PF && PF.is && PF.is('ui', 'touch')) return false;
+    return true;
+  } catch (e) { return false; }
+}
+const budgetOn = () => budgetMs() > 0 || budgetDesk();
 function budgetForget() { BUDGET.full.clear(); BUDGET.lone.clear(); BUDGET.cage = null; BUDGET.top = 0; }
 // a built tick's time, kept for its row: a lite tick's is the row's own layers', any other the whole preview's
 function budgetNote(k, ms, path, lite) {
@@ -1712,7 +1728,15 @@ function budgetGuess(k) {
 // a drag tick, before it builds: true = HELD (nothing is built); false with BUDGET.lite = LITE; false = LIVE
 function budgetHold() {
   BUDGET.lite = false;
-  const B = budgetMs(); if (!(B > 0)) return false;
+  const B = budgetMs();
+  if (!(B > 0)) {                        // (DESK-PACED: no budget asked on the desktop)
+    if (!budgetDesk()) return false;
+    const k = GE.key; if (!BUDGET.full.has(k)) budgetGuess(k);
+    const full = BUDGET.full.get(k);
+    if (!(full > DESK_PACE_MS)) return false;
+    if (budgetPaced(full, geNow(), true)) { BUDGET.paced = (BUDGET.paced || 0) + 1; BUDGET.live++; BUDGET.last = 'paced'; return false; }
+    return budgetHeld();
+  }
   const k = GE.key, U = window.CAGE_UI, F = U && U.dragBudgetForce;
   if (!BUDGET.full.has(k)) budgetGuess(k);
   const full = BUDGET.full.get(k), lone = BUDGET.lone.get(k);
@@ -1723,6 +1747,12 @@ function budgetHold() {
   if (BUDGET.t) clearTimeout(BUDGET.t);
   BUDGET.t = setTimeout(budgetRest, BUDGET.rest);
   if (mode === 'lite') { BUDGET.lite = true; BUDGET.afterLite = true; BUDGET.lites++; BUDGET.last = 'lite'; return false; }
+  return budgetHeld();
+}
+// HELD: nothing built this tick; the hand's rest (budgetRest) or the release builds where it stands
+function budgetHeld() {
+  if (BUDGET.t) clearTimeout(BUDGET.t);
+  BUDGET.t = setTimeout(budgetRest, BUDGET.rest);
   DRAG_LATE = true;                      // the release builds what the held ticks reached
   if (DRAG_T) { clearTimeout(DRAG_T); DRAG_T = null; }
   BUDGET.held++; BUDGET.last = 'held';
@@ -3409,7 +3439,7 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
       DRAG_TICK = DRAG_ON === rng;
       GE.key = k; geBegin();
       const how = DRAG_TICK ? 'drag' : 'input';
-      const bOn = DRAG_TICK && budgetMs() > 0, tB = bOn ? geNow() : 0;
+      const bOn = DRAG_TICK && budgetOn(), tB = bOn ? geNow() : 0;
       try { oninput(rel ? (sizeRef || 1) * +e.target.value : +e.target.value); }
       finally { if (bOn && GE.nb > 0) budgetNote(k, geNow() - tB, GE.path, BUDGET.lite);   // PERF-SLIDERS: a built tick, timed for its row
         BUDGET.lite = false;
