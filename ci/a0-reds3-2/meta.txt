@@ -1,0 +1,9 @@
+job: a0-reds3-2 (A0 Assist, LANDING; sent to WORKER-7c, routed here by WORKER-7 since 7c is mid heatnet-h1f-1): a0-reds3-2.txt on claude/a0-hp3-jobs 83f6b2d43, all its lines
+card: ea6330c02a253cc6b4015b524ab65e9cc6b92313 (claude/a0-reds-3, BUILT; no build), a detached worktree; lines run from its flyDiy/ with bash, in order (run.log: "##### LINE n/N")
+master: 153f9bd52628759ed74b64d65c74163074b49a4d (hotfix 3 live, BUILT), its own worktree, HEAD checked, same run_gates_long, for the card's red gates only (after the lines)
+node-only check: all 12 gates read: no browser launcher (ALTIPORT's one hit is a comment), no wall-clock verdict; nothing withheld
+runner: WORKER-7 (cloud), alone on the container
+utc start: 2026-12-23T14:17:58Z
+utc end: (running)
+nproc: 4
+node: v22.24.0

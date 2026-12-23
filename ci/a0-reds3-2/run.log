@@ -1,0 +1,9 @@
+##### LINE 1/5 2026-12-23T14:17:58Z: git fetch -q origin master:refs/remotes/origin/master
+##### END LINE 1 exit 0 2026-12-23T14:17:58Z
+##### LINE 2/5 2026-12-23T14:17:58Z: test "$(git rev-parse HEAD)" = "ea6330c02a253cc6b4015b524ab65e9cc6b92313" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+HEAD checked
+##### END LINE 2 exit 0 2026-12-23T14:17:58Z
+##### LINE 3/5 2026-12-23T14:17:58Z: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+##### END LINE 3 exit 0 2026-12-23T14:17:58Z
+##### LINE 4/5 2026-12-23T14:17:58Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WS109,LINEUP,ROUTE,RADIALDIV,TAXICLEAR,TAKEOFF
+[run_gates] 0/14 jobs done · running RADIALDIV 30 s, TAKEOFF 30 s
