@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T14:26:21Z (UTC)
+- updated: 2026-12-23T14:34:19Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: a0-reds3-2 (A0 Assist, LANDING) HERE - card ea6330c02 lines, then master 153f9bd52 for its reds; helpers: heatnet-10 on 7f, heatnet-h1f-1 on 7c
-- last progress: 14:26Z a0-reds3-2: 3/5 lines; 1/14 jobs done · running RADIALDIV 480 s, WS109/0 72 s
+- last progress: 14:34Z a0-reds3-2: 3/5 lines; 2/14 jobs done · running RADIALDIV 961 s, WS109/1 271 s · master: END TAKEOFF exit 1 2026-12-23T14:32:49Z
 - queue: planes-foldup-a1 + m1 (* Planes; a1 = claude/planes-foldup-1 15ed4f2a2, m1 = master 30bc6dbc9; ROUNDTRIP,FRAMECOST,DMGUPLOAD,COMMITHYGIENE --jobs=1 each side; one out claude/ci-results-planes-foldup-a1) - WAITING: claude/planes-foldup-1 / 15ed4f2a2 not on origin (last checked 14:13Z)
 planes-ws561-2 (* Planes, scratch probe: 5 points 74c3a1fa3~1, 74c3a1fa3, 628b13aad, 048b94e8e, a813c6357; probe from 8bcb9150c; out claude/ci-results-planes-ws561-2) - WAITING: the probe source claude/scratch-ws561 / 8bcb9150c is not on origin (last checked 14:13Z); points resolved: 74c3a1fa3~1 = 01236b0a3
 
