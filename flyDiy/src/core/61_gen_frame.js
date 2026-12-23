@@ -178,6 +178,8 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     return k;
   };
   const P = [];                                     // positions, for area math
+  // WS-536: a tail-root frame tie only past GEN_RULES.tailRootFrameMinL (m)
+  const tieLong = (a, b) => !(R.tailRootFrameMinL > 0) || Math.hypot(P[a][0] - P[b][0], P[a][1] - P[b][1], P[a][2] - P[b][2]) >= R.tailRootFrameMinL;
   // G185: WHICH PLANE a node belongs to. Tags stay WF/WR/WB on every plane
   // (a tag suffix would silently drop the second plane from the load test's
   // wing set, the skin binding and the join's span); the plane is a FIELD.
@@ -2931,7 +2933,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     if (!stabOnFin) for (const nd of [HF[sd][0], HR[sd][0], HB[sd][0]]) {
       B(nd, TPB, 'tail'); B(nd, TPT, 'tail');
       for (const r of ring) B(nd, r, 'tail');
-      if (R.tailRootFrame) for (const r of (sd === 'L' ? [last.TR, last.BR] : [last.TL, last.BL])) B(nd, r, 'tail');   // WS-536: the frame's far side
+      if (R.tailRootFrame) for (const r of (sd === 'L' ? [last.TR, last.BR] : [last.TL, last.BL])) if (tieLong(nd, r)) B(nd, r, 'tail');   // WS-536: the frame's far side
     }
     for (let i = 0; i <= nH; i++) {                           // the section triangle
       B(HF[sd][i], HR[sd][i], 'tail'); B(HF[sd][i], HB[sd][i], 'tail'); B(HR[sd][i], HB[sd][i], 'tail');
@@ -3036,7 +3038,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     if (t.drawn && k >= 0 && F[k] && F[k] !== last) { B(nd, F[k].TL, 'tail'); B(nd, F[k].TR, 'tail'); }   // (latent, as above)
     B(nd, TPT, 'tail'); B(nd, TPB, 'tail');                   // the root, the keel row to TPB
     B(nd, last.TL, 'tail'); B(nd, last.TR, 'tail');
-    if (R.tailRootFrame) { B(nd, last.BL, 'tail'); B(nd, last.BR, 'tail'); }   // WS-536: the frame's bottom pair
+    if (R.tailRootFrame) { if (tieLong(nd, last.BL)) B(nd, last.BL, 'tail'); if (tieLong(nd, last.BR)) B(nd, last.BR, 'tail'); }   // WS-536: the frame's bottom pair
   }
   for (let i = 0; i <= nV; i++) {                             // the section diamond
     B(VF[i], VX[i], 'tail'); B(VX[i], VR[i], 'tail'); B(VR[i], VX2[i], 'tail'); B(VX2[i], VF[i], 'tail');
