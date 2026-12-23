@@ -1,4 +1,4 @@
-COUNTS 245 PASS / 29 FAIL / 2 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 167 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 251 PASS / 29 FAIL / 2 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 161 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -719,12 +719,18 @@ CREWSYM          line46  PASS
     GATE CREWSYM: PASS
 ENGINE           line46  PASS
     GATE ENGINE: PASS
-ENGID            line47  PENDING
-ENGINEDIALS      line47  PENDING
-STARTER          line47  PENDING
-FLOATKIT         line47  PENDING
-SAVE             line47  PENDING
-BENCHREPORT      line47  PENDING
+ENGID            line47  PASS
+    GATE ENGID: PASS
+ENGINEDIALS      line47  PASS
+    GATE ENGINEDIALS: PASS
+STARTER          line47  PASS
+    GATE STARTER: PASS
+FLOATKIT         line47  PASS
+    GATE FLOATKIT: PASS
+SAVE             line47  PASS
+    GATE SAVE: PASS
+BENCHREPORT      line47  PASS
+    GATE BENCHREPORT: PASS
 CGBAND           line48  PENDING
 AIDS             line48  PENDING
 SIMWORKER        line48  PENDING
