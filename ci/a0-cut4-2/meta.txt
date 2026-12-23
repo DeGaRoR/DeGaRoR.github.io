@@ -29,3 +29,4 @@ L22: 2026-12-23T06:19:27Z -> 2026-12-23T06:42:13Z exit 0: node tools/run_gates_l
 L23: 2026-12-23T06:42:17Z -> 2026-12-23T07:01:52Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE
 L24: NOT RUN - whole line skipped: CLOUDSOFT (SKIPPED-BROWSER): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUDSOFT
 L25: NOT RUN - whole line skipped: TREESHEETS (SKIPPED-BROWSER): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
+L26: NOT RUN - whole line skipped: PILOTPAGE (SKIPPED-BROWSER): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTPAGE
