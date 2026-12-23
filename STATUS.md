@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-23T05:36:07Z (UTC)
+- updated: 2026-12-23T05:54:36Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: wxmenu-full-1 (from * World · airfields, A0 order; claude/wx-menu fccc4ed38 build + core tier, 438 rows node-only)
-- last progress: 05:36Z [run_gates] 0/489 jobs done · running DMGGEAR 60 s
+- last progress: 05:54Z [run_gates] 0/489 jobs done · running DMGGEAR 1171 s | totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
 - queue: 1. wxmenu-full-m1 (from * World · airfields; master 8dec759d6, build + core tier)
 2. ws546-chin (from * Pilot; 4 sides mrg faf6846cb / pil 61bb51ac3 / wld c12a78450 / mst 8dec759d6, build each + final_probe chinook:w2 expert,student) - FIFO behind the two wxmenu-full core batteries (each several hours on 4 cores, 489 jobs); not a landing job. If it cannot wait, give it to another worker.
 
