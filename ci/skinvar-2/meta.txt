@@ -1,0 +1,6 @@
+job skinvar-2; A=8ec4524a52fe52b09d79e36cdb9f8ff80f5ead31 B=5a71de4a3350e84e628c73f1f2b282632b937084; worktrees used instead of checkout
+HEAD 5a71de4a3350e84e628c73f1f2b282632b937084 (B), checked
+build B exit 0 (built files uncommitted, never pushed)
+server B pid 6183
+census B exit 0 2026-12-23T07:19:43Z
+server B pid 6183 stopped

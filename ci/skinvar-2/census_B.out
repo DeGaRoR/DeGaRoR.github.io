@@ -1,0 +1,10 @@
+program_census: 1 boot(s), linkless, profile /tmp/flydiy_program_census_1798010256099
+  boot 1: the shed at 31 s
+  boot 1: revealed at 125 s, 371 links
+  boot 1: 371 links, 337 programs, 34 re-links; roll-out links by step {"world":6,"restore":9,"town":73,"ring":13,"settle":4,"upload":36,"worldCompile":15,"frames":5,"craft":10}
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24740:54)
+program_census: /tmp/claude-0/s/014439264338/scratchpad/ci/skinvar-2/census_B.json
