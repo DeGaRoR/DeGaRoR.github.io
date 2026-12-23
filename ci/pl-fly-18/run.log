@@ -1,0 +1,53 @@
+### f18_build start 2026-12-23T11:36:28Z load 1.52 1.70 1.63: cd /workspace/wt/fly18/flyDiy && node tools/build.js
+### f18_build exit 0 2026-12-23T11:36:30Z
+### f18_flytank start 2026-12-23T11:36:30Z load 1.48 1.69 1.63: cd /workspace/wt/fly18/flyDiy && timeout 3000 node --max-old-space-size=8192 tools/_flytank_check.js --stills ci_out/flytank
+### f18_flytank exit 1 2026-12-23T11:46:50Z
+GATE FLYTANK: FAIL (1)
+### f18_gates start 2026-12-23T11:46:50Z load 1.95 1.87 1.73: cd /workspace/wt/fly18/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,CREWSEATS,BOOT,PHONETRIP,ROUNDTRIP,TANKMOUNT,ENERGY,JOINPARITY,TANKBAYS,CREWLOAD,COMMITHYGIENE
+### f18_gates exit 1 2026-12-23T12:10:22Z
+GATE UISMOKE: PASS
+GATE UISMOKE-PHONE: PASS
+GATE UISMOKE: FAIL
+GATE PHONETRIP: PASS
+GATE BOOT: PASS
+GATE ROUNDTRIP: FAIL (4)
+GATE COMMITHYGIENE: PASS
+GATE JOINPARITY: 3 FAIL
+GATE CREWLOAD: PASS
+GATE CREWSEATS: FAIL (1)
+GATE ENERGY: PASS
+GATE TANKMOUNT: PASS
+GATE TANKBAYS: PASS
+### f18_instant start 2026-12-23T12:10:22Z load 2.93 4.52 3.78: cd /workspace/wt/fly18/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT
+### f18_instant exit 1 2026-12-23T12:31:29Z
+GATE INSTANT: FAIL (4 row(s) differ)
+### base_gates start 2026-12-23T12:31:29Z load 1.83 1.72 2.18: cd /workspace/wt/pace2/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,CREWSEATS,BOOT,PHONETRIP,ROUNDTRIP,TANKMOUNT,ENERGY,JOINPARITY,TANKBAYS,CREWLOAD,COMMITHYGIENE
+### base_gates exit 1 2026-12-23T12:57:58Z
+GATE UISMOKE: PASS
+GATE UISMOKE-PHONE: PASS
+GATE UISMOKE: FAIL
+GATE PHONETRIP: PASS
+GATE BOOT: PASS
+GATE ROUNDTRIP: FAIL (5)
+GATE COMMITHYGIENE: PASS
+GATE JOINPARITY: 3 FAIL
+GATE CREWLOAD: PASS
+GATE CREWSEATS: PASS
+GATE ENERGY: PASS
+GATE TANKMOUNT: PASS
+GATE TANKBAYS: PASS
+### base_instant start 2026-12-23T12:57:58Z load 4.50 5.51 4.34: cd /workspace/wt/pace2/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT
+### base_instant exit 1 2026-12-23T13:20:35Z
+GATE INSTANT: FAIL (4 row(s) differ)
+### f19_build: done before, skipped
+### f19_fetchquiet: done before, skipped
+LANE-FLY DONE 13:20:35
+LANE-FLY20 DONE 13:20:37
+LANE-FLY21 DONE 13:20:50
+### f18_roundtrip_alone start 2026-12-23T13:20:50Z load 0.98 1.44 2.22: cd /workspace/wt/fly18/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
+### f18_roundtrip_alone exit 1 2026-12-23T13:42:37Z
+GATE ROUNDTRIP: FAIL (5)
+### f18_crewseats_alone start 2026-12-23T13:42:37Z load 1.73 1.72 1.76: cd /workspace/wt/fly18/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=CREWSEATS
+### f18_crewseats_alone exit 1 2026-12-23T13:43:43Z
+GATE CREWSEATS: FAIL (1)
+LANE-RT18 DONE

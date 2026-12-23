@@ -1,13 +1,12 @@
-PARTIAL pl-fly-18 (branch 042846488 vs base 30bc6dbc9, both built here, uncommitted). Still to come: the base INSTANT (running), then the branch's ROUNDTRIP and CREWSEATS, each re-run alone.
-ONE BRANCH-ONLY RED: CREWSEATS FAIL (1), "FAIL 7b the snapshot's key carries the job (and syncApply records it so: no snapshot every roll-out)". The base passes CREWSEATS. A re-run alone (--jobs=1) is queued to confirm it outside the batch.
-gate              branch                       base                         same rows?
-FLYTANK           FAIL (1): row 8 "the still pair ... (0 triangles), 35 views: the tank shows in 0"; rows 1-7 PASS (flytank.log, flytank/*.png)   n/a (no such file on the base)
-UISMOKE           PASS                         PASS
-UISMOKE-PHONE     PASS                         PASS
-UISMOKE-PHONEFLY  FAIL "Error: the phone test flight is not on the test field (flat true)" (test_ui_smoke.js:584)   FAIL, the same Error    YES
-CREWSEATS         FAIL (1) row 7b              PASS                         BRANCH ONLY
-BOOT, PHONETRIP, COMMITHYGIENE, CREWLOAD, ENERGY, TANKMOUNT, TANKBAYS   PASS   PASS
-JOINPARITY        3 FAIL (metal Cessna node=page mass, twin floatplane node=page mass, metal Cessna engine nodes x)   3 FAIL, the same rows   YES
-ROUNDTRIP         FAIL (4); one row is "cub: the page booted and made its five trips (exit null)": the kernel killed a node child for memory at ~11:53Z inside this batch. Its other 3 rows are among the base's 5. NOT A VERDICT TO READ until the alone re-run.   FAIL (5), the rows seen on master all day
-INSTANT (alone)   FAIL (4 rows: halfW, roofY, noseDroop, dashBack, "DIFFER 311"), the same 4 rows master 8dec759d6 showed this morning   (running)
-Note: INSTANT ran alone at --jobs=1 instead of inside the --jobs=2 list (A0 default 3: INSTANT takes ~10 GB and was OOM-killed beside other gates on this box today). PROGRAMS not in the list. No SKIPPED-BROWSER gate in this list.
+DONE pl-fly-18: ONE branch-only red, CREWSEATS FAIL (1), row 7b, confirmed alone. Every other red is the base's too, with the same rows (UISMOKE-PHONEFLY, JOINPARITY 3, ROUNDTRIP 5, INSTANT 4). FLYTANK (new on the branch) FAIL (1), row 8.
+branch 042846488957de7c8cf2ce0bbf2cc27cf0cf26ec vs base 30bc6dbc9c454b9a806e1f44de43fb22984d394e (origin/claude/a0-hp-test-3b), both built here, uncommitted.
+gate              branch                                       base                                         same rows?
+FLYTANK           FAIL (1): row 8 "the still pair is drawn on the field page's aeroplane holding its tank (0 triangles), 35 views: the tank shows in 0 - nobody could have seen it"; rows 1-7 PASS (flytank.log, flytank/*.png)    n/a (no such file on the base)
+CREWSEATS         FAIL (1) in the batch AND alone (crewseats_alone.log): "FAIL 7b the snapshot's key carries the job (and syncApply records it so: no snapshot every roll-out)"    PASS    BRANCH ONLY
+UISMOKE-PHONEFLY  FAIL: "Error: the phone test flight is not on the test field (flat true)" at test_ui_smoke.js:584    FAIL, the same Error    YES
+JOINPARITY        3 FAIL: "metal Cessna node = page: ... mass 1069.480/1061.801 kg ...", "twin floatplane node = page: ... mass 474.593/474.525 kg ...", "metal Cessna: the engine nodes as written at x -0.604 m ..."    3 FAIL, the same rows    YES
+ROUNDTRIP         FAIL (5) alone (roundtrip_alone.log); in the batch its cub child was OOM-killed at ~11:53Z ("exit null"), so the batch line is not read    FAIL (5)    YES, the same 5 rows (roll-out 1 / roll-out 3 "runs NO step and links nothing" twice each; "no background loading in flight ... MB 23 / 40 / 0")
+INSTANT (alone)   FAIL (4): halfW, roofY, noseDroop, dashBack, each "objects 700/700 DIFFER 311 (noise 324)"    FAIL (4), the same rows (diff empty, seconds masked)    YES
+UISMOKE, UISMOKE-PHONE, BOOT, PHONETRIP, COMMITHYGIENE, CREWLOAD, ENERGY, TANKMOUNT, TANKBAYS    PASS    PASS
+totals: branch 15 gates: 9 PASS, 6 FAIL (FLYTANK, CREWSEATS, UISMOKE-PHONEFLY, JOINPARITY, ROUNDTRIP, INSTANT), 0 NO VERDICT. base 14 gates (no FLYTANK): 10 PASS, 4 FAIL.
+Notes: INSTANT ran alone at --jobs=1, not inside the --jobs=2 list (A0 default 3: it takes ~10 GB and was OOM-killed beside other gates on this box today). No gate in the list is a browser gate. Logs: flytank.log, gates.log, instant.log, roundtrip_alone.log, crewseats_alone.log, base_gates.log, base_instant.log, run.log (the lane).
