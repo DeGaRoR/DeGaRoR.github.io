@@ -1,6 +1,6 @@
 // GLIDERS (WS-524) repro probe: the game's own glider files (the plane list's, through _load_build's game chain), each
 // launch the page offers, the pilot to the Glider Field (w23). Mirrors app.js towTick / pushTick / winch and GATE TOW / WINCH.
-// node tools/glider_probe.js <ls4|archae> <cartow|winch|push|self> [to=w23] [--T=900] [--trace] [--sizemap=<file.json>] [--watch=<beam,..>@<t0>]
+// node tools/glider_probe.js <ls4|archae> <cartow|winch|push|self> [to=w23] [--T=900] [--trace] [--sizemap=<file.json>] [--rule=<key>=<v>,..] [--watch=<beam,..>@<t0>]
 'use strict';
 const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..'), T = __dirname;
@@ -37,6 +37,10 @@ const NOLINE = process.argv.includes('--noline');
 // (--nolw: the launch wheel's row off - the skid alone, the maker's hard-surface take-off; A0 23 Dec: the run on concrete and on grass + wheel)
 if (process.argv.includes('--nolw') && lb.spec.gear) { lb.spec.gear = Object.assign({}, lb.spec.gear); delete lb.spec.gear.launchWheel; }
 console.log('SPEC engines ' + JSON.stringify(lb.spec.engines) + ' prop ' + JSON.stringify(lb.spec.prop || null) + ' cage engPreset ' + (lb.spec.cage && lb.spec.cage.engPreset) + ' engModel ' + (lb.spec.cage && lb.spec.cage.engModel) + ' cw_propD ' + (lb.spec.cage && lb.spec.cage.cw_propD));
+// --rule=<key>=<value>[,..] (* Deform 23 Dec: GEN_RULES rows for a trial, e.g. tailRootFrame=1 - WS-536's tail frame) set
+// before the def is built; a key the core's GEN_RULES does not carry refuses the flight
+if (arg('rule')) { const GR = C.GEN_RULES; if (!GR) { console.error('--rule: this core exports no GEN_RULES'); process.exit(2); }
+  for (const kv of arg('rule').split(',')) { const [k, v] = kv.split('='); if (!(k in GR)) { console.error('--rule: GEN_RULES has no ' + k); process.exit(2); } const was = GR[k]; GR[k] = isNaN(+v) ? v : +v; console.log('RULE ' + k + ' ' + JSON.stringify(was) + ' -> ' + JSON.stringify(GR[k])); } }
 // --sizemap=<file.json> (* Deform 23 Dec): a sized member map ({'a,b': r}) set by the core's genSizeMapSet BEFORE the def is
 // built - a trial flight of Deform's sizing pass (the core must carry genSizeMapSet: deform-sizing-wip and on)
 if (arg('sizemap')) { if (typeof C.genSizeMapSet !== 'function') { console.error('--sizemap: this core has no genSizeMapSet (build on deform-sizing-wip or later)'); process.exit(2); }
