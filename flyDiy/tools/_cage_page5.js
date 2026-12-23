@@ -22,6 +22,11 @@ const SEAT_TYPE_LABELS = ['tube & sling', 'carbon bucket', 'vintage airliner', '
 // 25 Oct: 'it will always be them by default') - _cage_crew.js seats them.
 const CAB_NAMES = ['mixed crew (rotate)'].concat(
   typeof CHAR_REG !== 'undefined' ? CHAR_REG.order.map(k => CHAR_REG.chars[k].label) : []);
+// THE RATING'S NAMES (WS-585, the user 23 Dec: "the structure follows the rating"): 60_gen_spec GEN_CATEGORY, in the cage's
+// certCat order (GEN_CATEGORY_KEYS: the index a build saves), the g and the class in each; a page without the core: the keys
+const RATING_LABELS = typeof GEN_CATEGORY_KEYS !== 'undefined' && typeof GEN_CATEGORY !== 'undefined'
+  ? GEN_CATEGORY_KEYS.map(k => (GEN_CATEGORY[k] && GEN_CATEGORY[k].name) || k)
+  : ['normal', 'light', 'sailplane', 'aerobatic', 'utility', 'transport'];
 // WINDOWS-FREE (2026-10-27): THE FREE QUAD'S CORNER ROWS, one station and one height a corner (side view, absolute
 // cage units like the row's own station), in the rounded rectangle's corner order so R1-R4 round them. Each follows
 // the rectangle the row's width / height / top width / top shift draw (_cage_gen.js cageQuadRect) until it is
@@ -699,8 +704,9 @@ window.CAGE_PAGE = {
         // and not a slider ... clear options"): four words, the structure built and certified to it - normal (most light
         // aircraft), very light (an ultralight's own risk), strong (sailplanes), aerobatic; stronger is heavier
         // THE RATING (WS-524, the user 23 Dec: ONE list, the g and the class in each label, the old four at their indices)
-        ['certCat',   'rating', 0, 5, 1, ['normal (CS-23 / FAR 23) +3.8 g', 'microlight +3.0 g', 'sailplane (CS-22) +5.3 g', 'aerobatic (CS-23 / FAR 23) +6.0 g',
-                                          'utility (CS-23 / FAR 23) +4.4 g', 'transport (CS-25 / FAR 25) +2.5 to +3.8 g'],
+        // (WS-585, * Garage: the labels are GEN_CATEGORY's own names in GEN_CATEGORY_KEYS order - one source, the saved indices
+        //  that order; a page without the core, the keys)
+        ['certCat',   'rating', 0, 5, 1, RATING_LABELS,
          { absent: 0, note: 'the load the structure is built and certified for (its limit g; every member holds 1.5 x that): the structure follows the rating and the materials - stronger is heavier. A sailplane also takes the 5 kN tow-hook floor (CS-22.581)' }],
         // THE LABEL IS THE SHAPE, NOT THE MECHANISM (NEW-AIRCRAFT §5.3):
         // a builder chooses what the top of the fuselage does behind the

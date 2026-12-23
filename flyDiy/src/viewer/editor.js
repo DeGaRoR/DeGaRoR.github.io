@@ -4676,6 +4676,53 @@ function editorInit(api) {
     // second one: a duplicate would be a second place that decides whether the
     // editor is committed before the aeroplane flies.
     const roll = $('edRoll');
+    // THE STRUCTURE BAR (WS-585, the user 23 Dec: "the structure follows the rating" - one list, no sized / unsized state,
+    // no button): app.js sizes a settled design on the bench's thread (SIZE_STATE, the 'flydiy:size' event) and the
+    // roll-out waits for it. The words are SIZE_BAR_WORDS (pure: GATE SIZEBAR reads them): computing, a round of five;
+    // built, the mass it took (a few seconds); members still short, or not sized at all, said in the warn colour and kept.
+    // While Go waits the verb says so (never a flight on an unfinished structure, never a silent press)
+    // (S = SIZE_STATE(); sinceLand = ms since its `last` changed. Out: { text, warn, frac (the track, null = none), verb })
+    const sizeBarWords = (S, sinceLand) => {
+      const out = { text: '', warn: false, frac: null, verb: '' };
+      if (!S) return out;
+      const g = S.nz > 0 ? '+' + (+S.nz).toFixed(1) + ' g' : 'its rating';
+      if (S.failed) { out.text = 'structure: not sized for ' + g + ' - it flies as drawn'; out.warn = true; return out; }
+      if (S.running || (S.waiting && S.pending)) {
+        const P = S.progress, of = P && P.of > 0 ? P.of : 5, r = P && P.round >= 0 ? Math.min(P.round, of) : 0;
+        out.text = 'structure: computing for ' + g + ' - round ' + r + '/' + of + (S.waiting ? ' - the flight starts when it is done' : '');
+        out.frac = P ? (r + 1) / (of + 1) : 0.04;
+        if (S.waiting) out.verb = 'Roll out - structure ' + r + '/' + of + '\u2026';
+        return out;
+      }
+      const L = S.last;
+      if (!S.pending && L) {
+        const kg = L.kg && typeof L.kg === 'object' ? +L.kg.total : +L.kg, short = +L.short || 0;
+        if (short > 0) { out.text = 'structure: built for ' + g + ' - ' + short + ' member' + (short > 1 ? 's' : '') + ' still short after its rounds'; out.warn = true; return out; }
+        if (sinceLand < 6000) { out.text = 'structure: built for ' + g + (kg > 0.05 ? ' - +' + kg.toFixed(1) + ' kg' : ' - nothing to add'); out.frac = 1; }
+      }
+      return out;   // (settling, the 3 s before a pass starts, or long built: quiet)
+    };
+    window.SIZE_BAR_WORDS = sizeBarWords;
+    const sizeBar = $('edSize');
+    if (sizeBar) {
+      const SB = { last: null, landT: 0, held: false };
+      const paint = () => {
+        const S = typeof window.SIZE_STATE === 'function' ? window.SIZE_STATE() : null;
+        if (S && S.last !== SB.last) { SB.landT = Date.now(); SB.last = S.last; }   // (a pass landed: its line's seconds start)
+        const W = window.SIZE_BAR_WORDS(S, Date.now() - SB.landT);
+        sizeBar.hidden = !W.text;
+        if (W.text) {
+          if (sizeBar.firstChild.textContent !== W.text) sizeBar.firstChild.textContent = W.text;
+          sizeBar.classList.toggle('warn', !!W.warn);
+          const tr = sizeBar.querySelector('i'); tr.hidden = W.frac == null;
+          if (W.frac != null) tr.firstChild.style.width = Math.round(100 * W.frac) + '%';
+        }
+        if (roll && W.verb) { if (roll.textContent !== W.verb) roll.textContent = W.verb; SB.held = true; }
+        else if (SB.held) { SB.held = false; if (typeof window.BENCH_CHANGED === 'function') window.BENCH_CHANGED(); }   // (the bench's own words back)
+      };
+      window.addEventListener('flydiy:size', paint);
+      setInterval(() => { if (!document.hidden && document.body.classList.contains('mode-ws')) paint(); }, 1000);   // (a design moved on, a landed line's seconds)
+    }
     if (roll) roll.onclick = () => {
       releaseView();
       // START-CHOOSER: the sandbox's one click goes from the remembered start (FLYDIY_START.go); nothing remembered, or the

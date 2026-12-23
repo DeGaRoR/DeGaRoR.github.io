@@ -1542,6 +1542,17 @@ body.shot #c { margin-left:0 !important; width:100% !important; cursor:grab; }
 #edActs { position:absolute; right:22px; bottom:18px;
   display:flex; align-items:center; gap:9px; flex-wrap:wrap;
   justify-content:flex-end; max-width:calc(100% - 44px); }
+/* WS-585 THE STRUCTURE BAR: a quiet line over the verbs while the design is sized to its rating, its thin track under the
+   words; .warn (members still short, not sized) in the garage's warn colour. Never a plate: one line of small type */
+#edSize { position:absolute; right:0; bottom:calc(100% + 8px); display:flex; flex-direction:column; align-items:flex-end; gap:4px;
+  max-width:min(420px, calc(100vw - 44px)); pointer-events:none; }
+#edSize[hidden] { display:none; }
+#edSize span { font:500 11.5px/1.25 'IBM Plex Sans'; color:var(--ed-dim, rgba(255,255,255,.72)); text-align:right;
+  text-shadow:0 1px 2px rgba(0,0,0,.55); }
+#edSize i { display:block; width:160px; height:2px; border-radius:1px; background:rgba(255,255,255,.14); overflow:hidden; }
+#edSize i[hidden] { display:none; }
+#edSize b { display:block; height:100%; width:0; background:var(--ed-acc); transition:width .4s ease; }
+#edSize.warn span { color:var(--ed-warn); }
 
 .edRailBtn { display:flex; flex-direction:column; align-items:center; gap:3px;
   flex:none;   /* a scrolling column must not squash its buttons */

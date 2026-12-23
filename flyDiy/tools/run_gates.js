@@ -292,6 +292,10 @@ const GATES = [
   // driver's (drawn crossings joined vehicle-side, no scenery edited), facing away at the start, two re-routes behind,
   // three U-turns at a road's end and at junctions (no drawn apron on Jolene), the body on the road; ~20 s
   { id: 'DRIVE-TRIP', file: '_drive_trip_check.js', tier: 'core', wall: 25 },
+  // WS-585 SIZEBAR (the user 23 Dec: "the structure follows the rating"): the garage's rating list is GEN_CATEGORY's names in
+  // the saved order; the structure bar's words (computing round r/5 for the rating's g, the held roll-out, built +kg, still
+  // short, not sized) on stand-in SIZE_STATEs; the bar over the verbs, fed by the event; node only, ~1 s
+  { id: 'SIZEBAR', file: '_sizebar_check.js', tier: 'core', wall: 15 },
   // TOW-LAUNCH phase 3: THE GLIDER AUTO-TOW - the motorglider (engine off) on 400 m of line behind the Conquer down Jolene
   // AFB's 13/31 (src/vehicle/tow.js: the line through sim.onSubstep + sim.impulse, no solver change): lift-off, the climb,
   // the release at the top, the glide; the pilot's key; a weak link that breaks; the line's cost a frame; ~1 min
