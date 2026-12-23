@@ -1,0 +1,16 @@
+D 0.95 rc=1
+NO BLADE MESH (run with --list for the drive meshes)
+D 1.10 rc=1
+NO BLADE MESH (run with --list for the drive meshes)
+D 1.17 rc=1
+NO BLADE MESH (run with --list for the drive meshes)
+D 1.25 rc=1
+NO BLADE MESH (run with --list for the drive meshes)
+self D 0.95 HOME --nolw rc=1
+PROP standard D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel none
+self D 0.95 w23 rc=1
+PROP standard D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel fitted
+self D 1.17 HOME --nolw rc=1
+PROP standard D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel none
+self D 1.17 w23 rc=1
+PROP standard D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel fitted

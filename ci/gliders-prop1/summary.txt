@@ -1,0 +1,41 @@
+DONE   all 4 glider_prop runs rc=1 'NO BLADE MESH'; all 4 self runs rc=1 with the landRep throw at t 0   (eaa11ccb52c0838cfa97ec04eaca976282cdff00, built)
+
+glider_prop.js archae --D=<0.95|1.10|1.17|1.25>: each rc=1, its whole log is one line: NO BLADE MESH (run with --list for the drive meshes)
+glider_prop.js archae --list (whole, rc not taken by the command):
+  drive mesh eng/edEng  <edEng<cageLayer:eng
+  drive mesh eng/edSpinner  <edSpinner<edEng<cageLayer:eng
+  drive mesh eng/?  <edProp<edEng<cageLayer:eng
+  drive mesh eng/?  <edProp<edEng<cageLayer:eng
+  drive mesh eng/?  <edProp<edEng<cageLayer:eng
+  drive mesh eng/?  <edProp<edEng<cageLayer:eng
+  drive mesh eng/?  <edProp<edEng<cageLayer:eng
+  drive mesh eng/?  <edProp<edEng<cageLayer:eng
+  drive mesh hubSocket/rodHubSocket  <rodHubSocket<cageLayer:hubSocket
+  drive mesh hubSocket/rodHubRing  <rodHubRing<cageLayer:hubSocket
+NO BLADE MESH (run with --list for the drive meshes)
+  (the edProp meshes list with the name '?')
+
+self take-off runs (--cage=cw_propD:<D>): each rc=1 at t 0, the same throw as gliders-drive1 (word for word, self_1.17_w23.log):
+TypeError: Cannot read properties of null (reading 'x')
+    at landRep (/tmp/claude-0/s/667929134728/scratchpad/gt_gliders-prop1/flyDiy/tools/flight_core.js:35995:35)
+    at ap.update (/tmp/claude-0/s/667929134728/scratchpad/gt_gliders-prop1/flyDiy/tools/flight_core.js:36018:11)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/gt_gliders-prop1/flyDiy/tools/glider_probe.js:94:96)
+  The PROP line reads 'D 0.95' in all four, the 1.17 runs too: PROP standard D 0.95 P 11.8 kW. glider_probe.js at this SHA mentions 'cage' on 4 lines.
+
+== the command's stdout, unedited:
+D 0.95 rc=1
+NO BLADE MESH (run with --list for the drive meshes)
+D 1.10 rc=1
+NO BLADE MESH (run with --list for the drive meshes)
+D 1.17 rc=1
+NO BLADE MESH (run with --list for the drive meshes)
+D 1.25 rc=1
+NO BLADE MESH (run with --list for the drive meshes)
+self D 0.95 HOME --nolw rc=1
+PROP standard D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel none
+self D 0.95 w23 rc=1
+PROP standard D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel fitted
+self D 1.17 HOME --nolw rc=1
+PROP standard D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel none
+self D 1.17 w23 rc=1
+PROP standard D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel fitted

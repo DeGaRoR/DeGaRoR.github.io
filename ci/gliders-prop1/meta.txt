@@ -1,0 +1,8 @@
+HEAD eaa11ccb52c0838cfa97ec04eaca976282cdff00
+start 2026-12-23T00:26:40Z
+build: build exit 0, never committed; build 17e1a79afab6
+end 2026-12-23T00:30:44Z
+HEAD check: match
+ref eaa11ccb5 (origin/claude/gliders-wip); node tools/build.js in the throwaway worktree (never committed; build.log)
+cmd (from flyDiy/, nice 5): mkdir -p ci/gliders-prop1 && node tools/glider_prop.js archae --list > ci/gliders-prop1/prop_list.log 2>&1; for D in 0.95 1.10 1.17 1.25; do node tools/glider_prop.js archae --D=$D > ci/gliders-prop1/prop_$D.log 2>&1; echo "D $D rc=$?"; head -14 ci/gliders-prop1/prop_$D.log | cut -c1-240; done; for D in 0.95 1.17; do for v in "HOME --nolw" "w23"; do n=$(echo $D $v | tr " -" "__"); timeout 900 node tools/glider_probe.js archae self $v --cage=cw_propD:$D --T=300 --trace --dt=1 > ci/gliders-prop1/self_$n.log 2>&1; echo "self D $D $v rc=$?"; grep -E "^PROP|LIFT|BREAK|END|CRASH" ci/gliders-prop1/self_$n.log | head -5 | cut -c1-260; done; done
+nproc 4; node v22.23.5
