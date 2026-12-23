@@ -2027,3 +2027,1329 @@ GATE DMGOCCUPANT (G2373-G2377) - each occupant's band after a crash: one of ["Un
   (wall 330 s)
 GATE DMGOCCUPANT: PASS
 [run_gates] 42/44 jobs done · running DMGSCUFF 2 s
+[run_gates] 42/44 jobs done · running DMGSCUFF 32 s
+=== DMGSCUFF ===
+(60 s, 3 builds, damage on)
+Cub: the skin 11 meshes, 11830 vertices (genWing's groups, every member's tube, two panes)
+  an intact taxi at 5 m/s (nothing touches): 0 broken, 0 yields, 0 J plastic, 0 J slid; 0 payloads, 0 passes; crush 0 / scrape 0 (soil 0) / torn 0 of 0 vertices; panes  [2.5 s]
+  a 3 m/s taxi into a trunk: 0 broken, 0 yields, 0 J plastic, 1152 J slid; 6 payloads, 5 passes; crush 0 / scrape 146 (soil 0) / torn 0 of 11596 vertices; panes windscreen 0 clean (hit 0, set 0 mm), rearWindow 0 clean (hit 0, set 0 mm) [2.8 s]
+  ok    taxi-3: the windscreen cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    taxi-3: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  a wing-low slide (rolled 25 deg or more left onto the tip, 15 m/s): 0 broken, 0 yields, 0 J plastic, 1343 J slid; 14 payloads, 7 passes; crush 0 / scrape 92 (soil 92) / torn 0 of 11596 vertices; panes windscreen 0 clean (hit 0, set 0 mm), rearWindow 0 clean (hit 0, set 0 mm) [3.4 s]
+  ok    slide-L: the windscreen cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    slide-L: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  a nose-over (12 m/s into a 35 cm stump): 16 broken, 2867 yields, 7572 J plastic, 25845 J slid; 65 payloads, 36 passes; crush 1230 / scrape 1921 (soil 1189) / torn 306 of 11596 vertices; panes windscreen 0 clean (hit 0.068, set 0 mm), rearWindow 0 clean (hit 0.036, set 0 mm) [5.7 s]
+  ok    noseover: every crushed vertex is bound to an end of a member that took plastic work (0 not, of 1230)
+  ok    noseover: the 50 most crushed vertices sit on the most strained members (50 of 50 on the top 20 by plastic strain)
+  ok    noseover: the windscreen cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    noseover: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    noseover: the torn band only where triangles were removed or torn, full only at their edge (0 / 0 off)
+  a trunk at 30 m/s, the centreline: 80 broken, 16148 yields, 60520 J plastic, 174928 J slid; 69 payloads, 40 passes; crush 4817 / scrape 2942 (soil 993) / torn 7356 of 11596 vertices; panes windscreen 1 cracked (hit 1, set 797.6 mm), rearWindow 1 cracked (hit 1, set 464.1 mm) [4.4 s]
+  ok    trunk-0: every crushed vertex is bound to an end of a member that took plastic work (0 not, of 4817)
+  ok    trunk-0: the 50 most crushed vertices sit on the most strained members (50 of 50 on the top 20 by plastic strain)
+  ok    trunk-0: the windscreen cracks exactly as its nodes and frame say (severity 1, the gate's 1)
+  ok    trunk-0: the rearWindow cracks exactly as its nodes and frame say (severity 1, the gate's 1)
+  ok    trunk-0: the torn band only where triangles were removed or torn, full only at their edge (0 / 0 off)
+  ok    intact: no payload, no record, nothing drawn
+  ok    the wing-low slide leaves the high (right) wing clean: 92 vertices scraped, 0 beyond 1.17 m right (1343 J slid, rolled 25 deg)
+  ok    the wing-low slide: no scraped vertex faces up (0)
+  ok    the wing-low slide went one way: its scraped vertices' slide coherence along the skin averages 0.92 (streaked; the taxi's rub into a trunk 0.00)
+  ok    the slide on grass stains what it scraped (92 of 92)
+  ok    the slide without a yield crushes nothing
+  ok    a touch shows: the 3 m/s taxi into a trunk marks 146 vertices (1152 J at the bark, 0 yields)
+  ok    the 30 m/s trunk cracks the windscreen (1); the rear window as its nodes say (1 cracked)
+  ok    intact: no pane cracked
+  ok    slide-L: no pane cracked
+  ok    a reset after the crash: a payload, the fields zero, every record byte zero (0 non-zero)
+  ok    deterministic: the 30 m/s trunk twice, the same bytes (8a35b4c1 / 8a35b4c1)
+  ok    damage OFF, the 30 m/s trunk: no payload, no record, no slide array (0)
+  cost: 0.277 us a place (11830 places), the worst torn band 2.10 ms, a tick of 2000 places at worst 2.51 ms (8 ticks)
+  DMG-WALL (inherited, K = 8): slide-L crush 0 / scrape 92 / torn 0; noseover crush 711 / scrape 1521 / torn 288; trunk-0 crush 4114 / scrape 2565 / torn 7877
+  ok    cub, DMG-WALL: the records at K = 8 and bound by inheritance at the first break (nose-over, trunk)
+  ok    cub, DMG-WALL: every crushed vertex on an end of a member that took work, through the inherited weights (0 not, of 4825)
+  ok    cub, DMG-WALL: the wing-low slide leaves the high wing clean (92 / 0 on the right wing)
+  ok    cub, DMG-WALL: the torn band only where triangles went
+  ok    cub, DMG-WALL: every record's place list follows its welds after the inheritance split them
+  ok    cub, DMG-WALL: deterministic (a5c4db6c / a5c4db6c)
+  ok    the pass cut by the frame's time (0.05 ms a tick: 47 ticks) makes the same bytes
+  ok    the pass is cheap enough to budget (a place under 3 us, a 2000-place tick under 25 ms in node)
+Jodel: the skin 10 meshes, 12562 vertices (genWing's groups, every member's tube, two panes)
+  an intact taxi at 5 m/s (nothing touches): 0 broken, 0 yields, 0 J plastic, 0 J slid; 0 payloads, 0 passes; crush 0 / scrape 0 (soil 0) / torn 0 of 0 vertices; panes  [3 s]
+  a 3 m/s taxi into a trunk: 0 broken, 0 yields, 0 J plastic, 1056 J slid; 6 payloads, 5 passes; crush 0 / scrape 146 (soil 0) / torn 0 of 12328 vertices; panes windscreen 0 clean (hit 0, set 0 mm), rearWindow 0 clean (hit 0, set 0 mm) [3.9 s]
+  ok    taxi-3: the windscreen cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    taxi-3: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  a wing-low slide (rolled 25 deg or more left onto the tip, 15 m/s): 0 broken, 0 yields, 0 J plastic, 1317 J slid; 11 payloads, 7 passes; crush 0 / scrape 52 (soil 52) / torn 0 of 12328 vertices; panes windscreen 0 clean (hit 0, set 0 mm), rearWindow 0 clean (hit 0, set 0 mm) [4.2 s]
+  ok    slide-L: the windscreen cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    slide-L: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  a nose-over (12 m/s into a 35 cm stump): 5 broken, 162 yields, 2438 J plastic, 18453 J slid; 22 payloads, 9 passes; crush 151 / scrape 1088 (soil 982) / torn 114 of 12328 vertices; panes windscreen 0.226 cracked (hit 0.226, set 0 mm), rearWindow 0 clean (hit 0, set 0 mm) [6.6 s]
+  ok    noseover: every crushed vertex is bound to an end of a member that took plastic work (0 not, of 151)
+  ok    noseover: the 50 most crushed vertices sit on the most strained members (50 of 50 on the top 20 by plastic strain)
+  ok    noseover: the windscreen cracks exactly as its nodes and frame say (severity 0.226, the gate's 0.226)
+  ok    noseover: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    noseover: the torn band only where triangles were removed or torn, full only at their edge (0 / 0 off)
+  a trunk at 30 m/s, the centreline: 32 broken, 5692 yields, 6166 J plastic, 124788 J slid; 53 payloads, 33 passes; crush 1512 / scrape 1308 (soil 415) / torn 797 of 12328 vertices; panes windscreen 1 cracked (hit 1, set 233.8 mm), rearWindow 0 clean (hit 0, set 0 mm) [6.2 s]
+  ok    trunk-0: every crushed vertex is bound to an end of a member that took plastic work (0 not, of 1512)
+  ok    trunk-0: the 50 most crushed vertices sit on the most strained members (50 of 50 on the top 20 by plastic strain)
+  ok    trunk-0: the windscreen cracks exactly as its nodes and frame say (severity 1, the gate's 1)
+  ok    trunk-0: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    trunk-0: the torn band only where triangles were removed or torn, full only at their edge (0 / 0 off)
+  ok    intact: no payload, no record, nothing drawn
+  ok    the wing-low slide leaves the high (right) wing clean: 52 vertices scraped, 0 beyond 0.96 m right (1317 J slid, rolled 25 deg)
+  ok    the wing-low slide: no scraped vertex faces up (0)
+  ok    the wing-low slide went one way: its scraped vertices' slide coherence along the skin averages 0.85 (streaked; the taxi's rub into a trunk 0.00)
+  ok    the slide on grass stains what it scraped (52 of 52)
+  ok    the slide without a yield crushes nothing
+  ok    a touch shows: the 3 m/s taxi into a trunk marks 146 vertices (1056 J at the bark, 0 yields)
+  ok    the 30 m/s trunk cracks the windscreen (1); the rear window as its nodes say (0 clean)
+  ok    intact: no pane cracked
+  ok    slide-L: no pane cracked
+  ok    a reset after the crash: a payload, the fields zero, every record byte zero (0 non-zero)
+  ok    deterministic: the 30 m/s trunk twice, the same bytes (2d66898c / 2d66898c)
+  ok    damage OFF, the 30 m/s trunk: no payload, no record, no slide array (0)
+  cost: 0.286 us a place (12562 places), the worst torn band 0.53 ms, a tick of 2000 places at worst 24.74 ms (9 ticks)
+  DMG-WALL (inherited, K = 8): slide-L crush 0 / scrape 52 / torn 0; noseover crush 90 / scrape 318 / torn 90; trunk-0 crush 1178 / scrape 948 / torn 507
+  ok    jodel, DMG-WALL: the records at K = 8 and bound by inheritance at the first break (nose-over, trunk)
+  ok    jodel, DMG-WALL: every crushed vertex on an end of a member that took work, through the inherited weights (0 not, of 1268)
+  ok    jodel, DMG-WALL: the wing-low slide leaves the high wing clean (52 / 0 on the right wing)
+  ok    jodel, DMG-WALL: the torn band only where triangles went
+  ok    jodel, DMG-WALL: every record's place list follows its welds after the inheritance split them
+  ok    jodel, DMG-WALL: deterministic (50ef7500 / 50ef7500)
+  ok    the pass cut by the frame's time (0.05 ms a tick: 37 ticks) makes the same bytes
+  ok    the pass is cheap enough to budget (a place under 3 us, a 2000-place tick under 25 ms in node)
+metal Cessna: the skin 10 meshes, 12220 vertices (genWing's groups, every member's tube, two panes)
+  an intact taxi at 5 m/s (nothing touches): 0 broken, 0 yields, 0 J plastic, 0 J slid; 0 payloads, 0 passes; crush 0 / scrape 0 (soil 0) / torn 0 of 0 vertices; panes  [3.3 s]
+  a 3 m/s taxi into a trunk: 0 broken, 0 yields, 0 J plastic, 2670 J slid; 8 payloads, 6 passes; crush 0 / scrape 157 (soil 0) / torn 0 of 11986 vertices; panes windscreen 0 clean (hit 0.088, set 0 mm), rearWindow 0 clean (hit 0, set 0 mm) [4.5 s]
+  ok    taxi-3: the windscreen cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    taxi-3: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  a wing-low slide (rolled 25 deg or more left onto the tip, 15 m/s): 0 broken, 0 yields, 0 J plastic, 2876 J slid; 9 payloads, 5 passes; crush 0 / scrape 137 (soil 137) / torn 0 of 11986 vertices; panes windscreen 0 clean (hit 0, set 0 mm), rearWindow 0 clean (hit 0, set 0 mm) [4.7 s]
+  ok    slide-L: the windscreen cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    slide-L: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  a nose-over (12 m/s into a 35 cm stump): 54 broken, 2644 yields, 5785 J plastic, 58156 J slid; 101 payloads, 15 passes; crush 2004 / scrape 2392 (soil 1705) / torn 1293 of 11986 vertices; panes windscreen 0 clean (hit 0, set 0 mm), rearWindow 0 clean (hit 0.021, set 0 mm) [8.8 s]
+  ok    noseover: every crushed vertex is bound to an end of a member that took plastic work (0 not, of 2004)
+  ok    noseover: the 50 most crushed vertices sit on the most strained members (50 of 50 on the top 20 by plastic strain)
+  ok    noseover: the windscreen cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    noseover: the rearWindow cracks exactly as its nodes and frame say (severity 0, the gate's 0)
+  ok    noseover: the torn band only where triangles were removed or torn, full only at their edge (0 / 0 off)
+  a trunk at 30 m/s, the centreline: 105 broken, 29368 yields, 71855 J plastic, 280036 J slid; 79 payloads, 47 passes; crush 7048 / scrape 3016 (soil 1958) / torn 7938 of 11986 vertices; panes windscreen 1 cracked (hit 1, set 217 mm), rearWindow 1 cracked (hit 1, set 214.5 mm) [6.8 s]
+  ok    trunk-0: every crushed vertex is bound to an end of a member that took plastic work (0 not, of 7048)
+  ok    trunk-0: the 50 most crushed vertices sit on the most strained members (50 of 50 on the top 20 by plastic strain)
+  ok    trunk-0: the windscreen cracks exactly as its nodes and frame say (severity 1, the gate's 1)
+  ok    trunk-0: the rearWindow cracks exactly as its nodes and frame say (severity 1, the gate's 1)
+  ok    trunk-0: the torn band only where triangles were removed or torn, full only at their edge (0 / 0 off)
+  ok    intact: no payload, no record, nothing drawn
+  ok    the wing-low slide leaves the high (right) wing clean: 137 vertices scraped, 0 beyond 0.83 m right (2876 J slid, rolled 25 deg)
+  ok    the wing-low slide: no scraped vertex faces up (0)
+  ok    the wing-low slide went one way: its scraped vertices' slide coherence along the skin averages 0.83 (streaked; the taxi's rub into a trunk 0.00)
+  ok    the slide on grass stains what it scraped (137 of 137)
+  ok    the slide without a yield crushes nothing
+  ok    a touch shows: the 3 m/s taxi into a trunk marks 157 vertices (2670 J at the bark, 0 yields)
+  ok    the 30 m/s trunk cracks the windscreen (1); the rear window as its nodes say (1 cracked)
+  ok    intact: no pane cracked
+  ok    slide-L: no pane cracked
+  ok    a reset after the crash: a payload, the fields zero, every record byte zero (0 non-zero)
+  ok    deterministic: the 30 m/s trunk twice, the same bytes (7b0a150c / 7b0a150c)
+  ok    damage OFF, the 30 m/s trunk: no payload, no record, no slide array (0)
+  cost: 0.240 us a place (12220 places), the worst torn band 2.43 ms, a tick of 2000 places at worst 2.93 ms (9 ticks)
+  DMG-WALL (inherited, K = 8): slide-L crush 0 / scrape 137 / torn 0; noseover crush 1494 / scrape 1933 / torn 972; trunk-0 crush 6563 / scrape 2590 / torn 8197
+  ok    metal, DMG-WALL: the records at K = 8 and bound by inheritance at the first break (nose-over, trunk)
+  ok    metal, DMG-WALL: every crushed vertex on an end of a member that took work, through the inherited weights (0 not, of 8057)
+  ok    metal, DMG-WALL: the wing-low slide leaves the high wing clean (137 / 0 on the right wing)
+  ok    metal, DMG-WALL: the torn band only where triangles went
+  ok    metal, DMG-WALL: every record's place list follows its welds after the inheritance split them
+  ok    metal, DMG-WALL: deterministic (8999d9cc / 8999d9cc)
+  ok    the pass cut by the frame's time (0.05 ms a tick: 44 ticks) makes the same bytes
+  ok    the pass is cheap enough to budget (a place under 3 us, a 2000-place tick under 25 ms in node)
+  ok    asleep: the wrapper hands three the hook's own source (no attribute, no varying, no branch) under its own key (dmg.scuff|asleep|live|own.hook)
+  ok    awake: the key flips, the material it compiled bumped once, the block spliced (dmg.scuff|live|own.hook)
+  ok    the roll-out's prelink holds it awake, and it sleeps again after (a reset sleeps it too)
+  ok    without a waker (the bench's legacy) the wrapper is always awake
+  ok    app.js reaches skin_scuff.js only inside its DMG-SCUFF block (0 outside)
+  ok    buildModel: scuffMat hands back the material it was given unless the layer is on (scuffFor)
+  ok    scuffFrame returns on its first test with the layer off (no model.scuff)
+  ok    the attributes are attached only with the layer on (scuffAttach behind SCUFF)
+  ok    the roll-out links the awake programs (compileCraftLinks -> scuffPrelink, nothing with the layer off); the block wakes with the first damage drawn
+  ok    flown_bake.js: the baked band keeps a wrapper only a damage material carries (scuffRe)
+  ok    the solver records the slide only behind DMG_ON (3 call sites)
+(116/116 checks, 60 s)
+GATE DMGSCUFF: PASS
+=== BOATLAB ===
+L1 the list
+  ok   the boat lab holds 9 rows (9 cards)
+  ok   aftBlade: row 114 "Boat lab: Aft blade pusher", named and noted uncertified
+  ok   seawind: row 115 "Boat lab: Fin tractor on tip floats", named and noted uncertified
+  ok   pylonTractor: row 116 "Boat lab: Pylon tractor", named and noted uncertified
+  ok   be103: row 117 "Boat lab: Twin on the hull", named and noted uncertified
+  ok   tandem: row 118 "Boat lab: Tandem pylon push-pull", named and noted uncertified
+  ok   rodBoat: row 119 "Boat lab: Rod boat", named and noted uncertified
+  ok   twoStep: row 120 "Boat lab: Two-step hull", named and noted uncertified
+  ok   fourBare: row 121 "Boat lab: Four bare engines", named and noted uncertified
+  ok   pushAft: row 122 "Boat lab: Twin-boom pusher", named and noted uncertified
+L2 never on the beta
+  ok   no boatlab row on official_planes.json
+  ok   the normal game's classes hold it: ['reproduction', 'story', 'original', 'wip', 'boatlab']
+  ok   planeLists found in garage.js
+  ok   /flyDiy/dev.html?beta=1 (dev): 0 boat lab rows of 40 (want 0)
+  ok   /flyDiy/index.html?beta=1: 0 boat lab rows of 40 (want 0)
+  ok   /flyDiy/index.html: 9 boat lab rows of 57 (want 9)
+  ok   /flyDiy/dev.html (dev): 9 boat lab rows of 119 (want 9)
+card aftBlade
+  ok   aftBlade: B1 loads, joins, 0 error lines
+  ok   aftBlade: B2 the joined spec is finite
+  ok   aftBlade: B2 built, 137 finite nodes, 783 kg
+  ok   aftBlade: B3 upright (up axis 1.00)
+  ok   aftBlade: B3 the water carries it (lift/weight 1.002)
+  ok   aftBlade: B3 deck 0.40 m over the water, roll 2.3 deg
+  ok   aftBlade: B3 the propellers stay dry
+card seawind
+  ok   seawind: B1 loads, joins, 0 error lines
+  ok   seawind: B2 the joined spec is finite
+  ok   seawind: B2 built, 144 finite nodes, 849 kg
+  ok   seawind: B3 upright (up axis 1.00)
+  ok   seawind: B3 the water carries it (lift/weight 1.004)
+  ok   seawind: B3 deck 0.50 m over the water, roll 2.7 deg
+  ok   seawind: B3 the propellers stay dry
+card pylonTractor
+  ok   pylonTractor: B1 loads, joins, 0 error lines
+  ok   pylonTractor: B2 the joined spec is finite
+  ok   pylonTractor: B2 built, 133 finite nodes, 913 kg
+  ok   pylonTractor: B3 upright (up axis 1.00)
+  ok   pylonTractor: B3 the water carries it (lift/weight 0.998)
+  ok   pylonTractor: B3 deck 0.30 m over the water, roll 2.4 deg
+  ok   pylonTractor: B3 the propellers stay dry
+card be103
+  ok   be103: B1 loads, joins, 0 error lines
+  ok   be103: B2 the joined spec is finite
+  ok   be103: B2 built, 142 finite nodes, 1024 kg
+  ok   be103: B3 upright (up axis 1.00)
+  ok   be103: B3 the water carries it (lift/weight 1.000)
+  ok   be103: B3 deck 0.58 m over the water, roll 0.0 deg
+  ok   be103: B3 the propellers stay dry
+card tandem
+  ok   tandem: B1 loads, joins, 0 error lines
+  ok   tandem: B2 the joined spec is finite
+  ok   tandem: B2 built, 136 finite nodes, 856 kg
+  ok   tandem: B3 upright (up axis 1.00)
+  ok   tandem: B3 the water carries it (lift/weight 0.998)
+  ok   tandem: B3 deck 0.32 m over the water, roll 0.7 deg
+  ok   tandem: B3 the propellers stay dry
+card rodBoat
+  ok   rodBoat: B1 loads, joins, 0 error lines
+  ok   rodBoat: B2 the joined spec is finite
+  ok   rodBoat: B2 built, 133 finite nodes, 754 kg
+  ok   rodBoat: B3 upright (up axis 1.00)
+  ok   rodBoat: B3 the water carries it (lift/weight 1.000)
+  ok   rodBoat: B3 deck 0.40 m over the water, roll 0.4 deg
+  ok   rodBoat: B3 the propellers stay dry
+card twoStep
+  ok   twoStep: B1 loads, joins, 0 error lines
+  ok   twoStep: B2 the joined spec is finite
+  ok   twoStep: B2 built, 133 finite nodes, 912 kg
+  ok   twoStep: B3 upright (up axis 1.00)
+  ok   twoStep: B3 the water carries it (lift/weight 0.998)
+  ok   twoStep: B3 deck 0.36 m over the water, roll 2.3 deg
+  ok   twoStep: B3 the propellers stay dry
+card fourBare
+  ok   fourBare: B1 loads, joins, 0 error lines
+  ok   fourBare: B2 the joined spec is finite
+  ok   fourBare: B2 built, 142 finite nodes, 994 kg
+  ok   fourBare: B3 upright (up axis 1.00)
+  ok   fourBare: B3 the water carries it (lift/weight 1.001)
+  ok   fourBare: B3 deck 0.28 m over the water, roll 1.1 deg
+  ok   fourBare: B3 the propellers stay dry
+card pushAft
+  ok   pushAft: B1 loads, joins, 0 error lines
+  ok   pushAft: B2 the joined spec is finite
+  ok   pushAft: B2 built, 161 finite nodes, 773 kg
+  ok   pushAft: B3 known not to float (up axis -1.00)
+  ok   pushAft: B3 and its card says so: "Prototype, uncertified. One pusher behind the cabin, the tail on twin booms. In the basic test it turns over on the water."
+BOATLAB: 78 ok, 0 failed
+GATE BOATLAB: PASS
+=== CLIP ===
+GATE CLIP — fittings against the drawn skin, at rest and posed
+  stock: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 298051 queries — 4894 ms (build 2869, trees 99)
+  rod: 52 fitting objects, 47 skins (fuselage 4928 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 356544 queries — 4034 ms (build 2367, trees 83)
+  twin: 64 fitting objects, 68 skins (fuselage 4352 t, orient 0 flipped/0 turned), 6 poses [rest +full -full flex tail+ tail-], 566373 queries — 5279 ms (build 2240, trees 112)
+  stock+ifr: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 299262 queries — 3822 ms (build 2281, trees 76)
+  stock+panel: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 322824 queries — 3967 ms (build 2531, trees 57)
+  c172: 50 fitting objects, 63 skins (fuselage 6346 t, orient 0 flipped/0 turned), 4 poses [rest +full -full flex], 329073 queries — 4171 ms (build 2430, trees 71)
+  GAP  c172/rest: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/rest: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/+full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/-full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/flex: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 1.25, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/rest: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  ---- summary ----
+  stock: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  rod: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  twin: 0 NEW red, 2 known, 0 declared, worst 30.4 mm
+  stock+ifr: 0 NEW red, 4 known, 0 declared, worst 6.5 mm
+  stock+panel: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  c172: 0 NEW red, 0 known, 12 declared, worst 88.4 mm
+  ok   no NEW fitting inside a skin or another layer at rest, at full travel or under flex (0 new, 6 known in the baseline)
+  ok   WS-124: no part drawn on the wing stays at its jig place under the flex pose (0 left behind)
+  DECLARED GAP: 12 lines, not counted
+  wall 26167 ms over 6 builds
+  2/2 checks
+GATE CLIP: PASS
+=== COMMITHYGIENE ===
+note: 20 commit(s) since origin/master (merge-base 8dec759d6)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== DESIGNCHECK ===
+VALIDATED - no FAIL row
+  ok     cub: WARN pitch.sm=0.033(warn) pitch.Vh=0.362 pitch.short=0.66 ctl.elevator=0.166 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.09 roll.clb=-0.038 roll.spiral=15.16(warn) yaw.dutch=0.214 roll.mode=0.08 ctl.aileron=0.265 ctl.rudder=13.6
+           warn pitch.sm: as drawn 0.177, at the worst loading corner (full cabin · reserves) 0.033 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.03 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 15.16 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+  ok     jodel: WARN pitch.sm=0.021(warn) pitch.Vh=0.338 pitch.short=0.7 ctl.elevator=0.269 ctl.flare=1 yaw.Vv=0.032 yaw.cnb=0.115 roll.clb=-0.189 roll.spiral=- yaw.dutch=0.067(warn) roll.mode=0.11 ctl.aileron=0.28 ctl.rudder=16.48
+           warn pitch.sm: as drawn 0.045, at the worst loading corner (solo · reserves) 0.021 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.05 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.dutch: frequency 2.53 rad/s (period 2.48 s), damping 0.067 -> more fin area further aft (yaw damping grows with fin area x arm squared); less dihedral also calms it, at the spiral's expense
+  ok     cessna: PASS pitch.sm=0.281 pitch.Vh=0.593 pitch.short=0.5 ctl.elevator=0.388 ctl.flare=1 yaw.Vv=0.038 yaw.cnb=0.155 roll.clb=-0.075 roll.spiral=- yaw.dutch=0.195 roll.mode=0.1 ctl.aileron=0.196 ctl.rudder=19.22
+  ok     floats: PASS pitch.sm=0.202 pitch.Vh=0.455 pitch.short=0.43 ctl.elevator=0.157 ctl.flare=1 yaw.Vv=0.039 yaw.cnb=0.143 roll.clb=-0.061 roll.spiral=36.09 yaw.dutch=0.182 roll.mode=0.1 ctl.aileron=0.241 ctl.rudder=22.42
+  ok     twinFloats: WARN pitch.sm=0.023(warn) pitch.Vh=0.324 pitch.short=0.78 ctl.elevator=0.148 ctl.flare=1 yaw.Vv=0.019(warn) yaw.cnb=0.054 roll.clb=-0.028 roll.spiral=14.75(warn) yaw.dutch=0.177 roll.mode=0.09 ctl.aileron=0.179 ctl.rudder=13.34
+           warn pitch.sm: as drawn 0.039, at the worst loading corner (solo · reserves) 0.023 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.04 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.Vv: fin area 1.71 m2 on a 2.36 m arm against the wing's 17.7 m2 x 11.8 m span -> the fin is too small or too close: grow it by 0.06 m2, or move it aft by 0.09 m
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 14.75 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+THE USER'S MOSQUITO (the repro builds, joined) - printed
+           mosquito_2: WARN pitch.sm=0.138 pitch.Vh=0.405 pitch.short=0.57 ctl.elevator=0.175 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.071 roll.clb=-0.036 roll.spiral=18.68(warn) yaw.dutch=0.197 roll.mode=0.06 ctl.aileron=0.25 ctl.rudder=15.99
+           mosquito_3: PASS pitch.sm=0.274 pitch.Vh=0.593 pitch.short=0.56 ctl.elevator=0.284 ctl.flare=1 yaw.Vv=0.04 yaw.cnb=0.131 roll.clb=-0.167 roll.spiral=- yaw.dutch=0.174 roll.mode=0.06 ctl.aileron=0.153 ctl.rudder=15.44
+THE USER'S RUFUS (nose-heavy: the elevator runs out before the stall) - ctl.flare catches it
+  ok     rufus: ctl.flare warn (1.1 x Vs; flown 1.16) -> it is nose-heavy for its elevator: the CG 0.15 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+DOCTORED - each defect fails on its own row, with a fix
+  ok     the fin shrunk to 30 %: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 0.58 m2 (moving it aft would take 8 m: the area is what is missing)
+  ok     the fin a sliver (12 %): yaw.Vv fail (0.003) -> the fin is too small or too close: grow it by 0.76 m2 (moving it aft would take 28 m: the area is what is missing)
+  ok     the fin dragged forward to 1.2 m behind the wing: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 1.93 m2 (moving it aft would take 3 m: the area is what is missing)
+  ok     the stab shrunk to 40 %: pitch.Vh fail (0.145) -> grow the stabiliser by 1.07 m2 (moving it aft would take 5 m: the area is what is missing)
+  ok     the tail pulled 1.2 m forward: pitch.sm fail (-0.021) -> move the CG forward by 0.12 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+  ok     no aileron: ctl.aileron fail (0) -> longer or wider ailerons (their span outboard counts most)
+  ok     the wing 0.4 m aft of the CG: ctl.flare fail (1.35) -> it is nose-heavy for its elevator: the CG 0.34 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+  ok     the engine 0.8 m forward: ctl.elevator pass (0.086), ctl.flare warn (1.18 x Vs) -> it is nose-heavy for its elevator: the CG 0.2 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+SWEEPS - the physics points the right way
+  ok     fin area x0.6..1.5 -> yaw stiffness rises: 0.0755 0.0839 0.0902 0.0960 0.1001
+  ok     fin area x0.6..1.5 -> dutch-roll damping (zeta x wn) rises: 0.3935 0.4274 0.4509 0.4702 0.4802
+  ok     fin area x0.6..1.5 -> the spiral root rises (less stable): 0.0438 0.0449 0.0457 0.0465 0.0473
+  ok     dihedral 0..6 deg -> dihedral effect grows (Clb falls): -0.0205 -0.0473 -0.0743 -0.1018 -0.1295
+  ok     dihedral 0..6 deg -> the spiral root falls (more stable): 0.0536 0.0418 0.0299 0.0180 0.0058
+  ok     tail moved -0.6..+0.6 m -> static margin rises: 0.149 0.164 0.177 0.186 0.189
+DATA AND DETERMINISM
+  ok     13 rows, every one with id/group/label/level/limit/why and a fix when not a pass
+  ok     the same build twice: the same check to the bit
+  ok     the bench renders every row (benchDesignHtml)
+THE BOOM - a stressed skin is a shell, a truss a truss
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
+  ok     the Cub's tube-and-fabric fuselage stays a truss (no shell)
+THE MARGINS ARE THE GARAGE CG COLOURS
+  ok     cub: pitch.sm warn = the garage CG colour orange (worst corner 0.031, drawn 0.175 green)
+  ok     jodel: pitch.sm warn = the garage CG colour orange (worst corner 0.021, drawn 0.045 orange)
+  ok     cessna: pitch.sm pass = the garage CG colour green (worst corner 0.281, drawn 0.317 green)
+  ok     the Cub row follows GEN_MARGIN_BANDS: the orange edge raised over its margin -> pass becomes warn
+  ok     the pitch.sm row carries no margin number of its own (only GEN_MARGIN_BANDS)
+
+DESIGNCHECK: 31/32 ok, 1 FAIL
+GATE DESIGNCHECK: FAIL
+(exit code 1)
+=== DESIGNSIM ===
+THE MODEL AGAINST THE SIM (the spiral, hands off, banked 2 deg each way)
+  FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+  FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0177 /s (bank doubling stable vs 39.2 s)
+
+DESIGNCHECK: 0/2 ok, 2 FAIL
+GATE DESIGNSIM: FAIL
+(exit code 1)
+=== CREWSEATS ===
+GATE CREWSEATS - the job's passengers seated by the crew layer, the chairs out of the flown mesh, the spec the build's
+  -- N (null): live ["1","2"], ghost [], flown 833517 vertices
+  -- P ({"pax":[{"i":1,"key":null},{"i":2,"key":null}],"empty":[],"out":[3]}): live ["1","2j","3j"], ghost ["edSeat4","edCrew2"], flown 814077 vertices
+  -- Q ({"pax":[{"i":1,"key":null},{"i":2,"key":null}],"empty":[],"out":[]}): live ["1","2j","3j"], ghost ["edCrew2"], flown 833517 vertices
+  -- E ({"pax":[],"empty":[1],"out":[]}): live ["1"], ghost ["edCrew2"], flown 833517 vertices
+  ok   1 the sandbox: no door, no ghost, no job's occupant, no crewJob row in the payload
+  ok   2a the spec is the build's: every job joins to the very bytes of the sandbox (cert key, masses, the tanks' fit)  (P, Q, E = N)
+  ok   2b the seats' list the join bills (seatsAt: filled, kg) is the build's under every job
+  ok   3a P: seats 1 and 2 hold the job's passengers (live, the passenger role, dressed, on the stand)  ([{"idx":1,"role":"pilot","key":"ch20","job":false,"dressed":true,"inScene":true},{"idx":2,"role":"pax","key":"ch02","job":true,"dressed":true,"inScene":true},{"idx":3,"role":"pax","key":"remy","job":true,"dressed":true,"inScene":true}])
+  ok   3b the build's co-pilot: on the layer in the sandbox; in the ghost (not drawn, not flown) when a job replaces or leaves it  (ghost P ["edSeat4","edCrew2"], E ["edCrew2"])
+  ok   3c the job's two figures are tagged for the tank fit (crewJob), the sandbox's none  (2 / 0 (26 meshes))
+  ok   4 P: seat 3's chair is off the layer and whole in the ghost (the sandbox's on the layer, the same vertices)  ({"P":{"onLayer":0,"inGhost":3375},"N":{"onLayer":3375,"inGhost":0}})
+  ok   5a the flown payload carries the job's passengers (people, job: true) and the door's job (crewJob)  ({"P":[2,3],"Q":[2,3]})
+  ok   5b passengers are never baked: the flown mesh of Q has the sandbox's vertex count exactly (and E, its co-pilot live)  ({"N":833517,"Q":833517,"E":833517})
+  ok   5c the chair taken out is out of the flown mesh (P's vertex count below the sandbox's)  ({"N":833517,"P":814077})
+  ok   6 the stop's door (CAGE_JOIN.livePeople, the job's alone) hands P's two passengers and nothing in the sandbox  ({"P":[{"idx":2,"job":true,"key":"ch02","figM":16},{"idx":3,"job":true,"key":"remy","figM":16}],"N":[]})
+  ok   8a the racer still on the wire: the crew stamps its pilot undressed (edCrew1:-) and a snapshot then flies no pilot (the fault's state)  ({"bodies":"edCrew1:-,edCrew2:ch22","people":["cop:ch22"]})
+  ok   8b the body landed: the stamp changes (so the roll-out's snapshot key changes and it snapshots again) and the snapshot flies the pilot  ({"bodies":"edCrew1:ch20,edCrew2:ch22","people":["pilot:ch20","cop:ch22"]})
+  ok   8c the same build again: the same stamp (TANK-LOOP's skip still holds for a crew that did not change)  ({"bodies":"edCrew1:ch20,edCrew2:ch22","people":["pilot:ch20","cop:ch22"]})
+  ok   7a the roll-out sets the door NOW, before its trip (the snapshot takes the job's crew)
+  ok   7b the snapshot's key carries the job (and syncApply records it so: no snapshot every roll-out)
+  ok   7c fsPeople copies no pilot record (the crew layer's own, after a stop)
+  ok   7d the shed's tick sets the door; the chairs are no longer hidden after the fact
+  ok   7e parked.js: a held parked aeroplane is built with the crew doors down (the build as saved), the player's back after
+  ok   7f the tank fit walks the build's crew (the job's figures skipped, the ghost read) in its points and its key
+  ok   7g the crew layer: the door, the chair built off the layer, the job's passenger forced live
+  ok   7h PILOT-SNAP: the snapshot's key carries the crew's bodies (CAGE_CREW.bodies, each figure and the body it wears)
+  ok   7i PILOT-SNAP 2: the snapshot step asks CAGE_CREW_PENDING and an undressed seat (the stamp's ":-") first, waits on crewSeatWait (cap 3000 ms, "seating the pilot..."), then snapshots
+  ok   9a a body that lands in 0.4 s: the copy waits for it (the line spoken while it waits), not to the cap  ({"r":{"waited":402,"timedOut":false},"ph":8,"ms":402})
+  ok   9b a body that never lands: the copy goes at the 3 s cap, no hang  ({"r":{"waited":3013,"timedOut":true},"ph":60,"ms":3013})
+  ok   9c nothing pending: no wait, no line (the step runs as before, in the same task)  ({"r":null,"ph":0,"ms":0})
+  ok   8d a non-default build restored (the C172), no edit, roll out: app.js's snapKey moves when the pilot's body lands (the copy snapshots again, with its pilot) and holds after  ({"wire":"build#1|bodies edCrew1:-,edCrew2:ch22","landed":"build#1|bodies edCrew1:ch20,edCrew2:ch22","again":"build#1|bodies edCrew1:ch20,edCrew2:ch22"})
+  (49 s)
+GATE CREWSEATS: PASS
+=== BENCH ===
+THE SHEET
+  ok   drawPlaque prints 67 literal rows
+  ok   every row has an explanation
+  ok   every section heading has its line
+  ok   the energy section's two headings are explained
+  ok   climb bound 0.5 m/s, red below it
+  ok   take-off run 500 / 1100 m
+  ok   static margin 0.05 / 0
+  ok   crosswind 4 / 2 m/s
+  ok   prop clearance 0.12 / 0.05 m
+  ok   the four loading corners left the plaque
+  ok   the bench check runs without the corners
+  ok   judge: climb
+  ok   judge: take-off run
+  ok   judge: static margin
+  ok   the band bar's marker stays on the bar and its zone is the judge's
+  ok   the marker moves monotonically with the value
+  ok   the sheet renders headings and rows
+  ok   a red row carries its fix in the hover text
+  ok   a judged row carries its band bar
+  ok   no row went unexplained
+THE WORD
+  ok   a new colour, a new finish and a new name keep the fingerprint
+  ok   a longer wing changes it
+  ok   a cage row changes it
+  ok   the hash is eight hex digits and stable
+  ok   FNV-1a reference values
+  ok   the cosmetic set is paint, finish, meta (+ ENGINE-COOLING's measured cooling)
+  ok   a tank hue, tint or finish keeps it
+  ok   the panel bezel keeps it
+  ok   the lights, who is aboard, a view toggle and a look row keep it
+  ok   a light switched on (the cabin flood, the nav lights) keeps it (G3449)
+  ok   a lamp taken out (li_floodFit) keeps it (G3780 R2: lamps fitted are minor)
+  ok   a smooth tundra tread (whSlick) keeps it (G3852: drawing only)
+  ok   whTread off its default still changes it (G3852: every file signed it)
+  ok   a cage row added at its default keeps it
+  ok   the key order keeps it
+  ok   a float printed to the last digit keeps it
+  ok   a cage row moved off its default changes it
+  ok   a row put back to its default changes it (it was moved)
+  ok   a vessel capacity changes it
+  ok   the systems fit keeps it (G3780 R2: avionics and instruments are minor)
+  ok   without defaults every row counts (a core-only caller)
+  ok   a box build switched to the arch hashes as it was certified on the box (G3451)
+  ok   an arch build through the switch hashes as before
+  ok   after the switch the dash is a look: the box picked again, or other legs, keep it
+  ok   a build born after the switch hashes as an arch build did, whatever dash it wears
+  ok   a cage from before the switch (no dashV) still hashes as it is (the box is not the arch there)
+  ok   through the switch a real cage row still changes it
+  ok   the scheme is named in the tag
+  ok   canonical JSON sorts keys at every depth
+  ok   fpNow reads the default aeroplane garage.js publishes
+  ok   another PHYSICS_V is the same f3 fingerprint (R3: an update never withdraws - the row is held and said older, USER 2 Dec: on demand only)
+  ok   the OLD f2 still folds the versions in
+  ok   M1: an f2 certificate of this body under ANY past version is recognised (and not one of another body)
+  ok   the dirty hook compares the major fingerprint, and an undone change restores (G3780 R4)
+  ok   the restore: held on the same aeroplane, held and said under another version (older: the press confirms it - USER 2 Dec: on demand only), an f2 of this body re-stamped (M1), an unstamped one withdrawn (M2)
+  ok   a withdrawn certificate is kept, struck through
+  ok   every settled result is dated
+  ok   BENCH_STATE carries the advised trim only from a live, accepted flight
+  ok   roll-out seeds the hand from the advised trim
+  ok   the pilot publishes the trim it held
+  ok   trim words in clicks of 0.02
+THE RULE
+  ok   f3: the major fingerprint and its five groups (4b6e77f7)
+  ok   keeps: a passenger aboard (T4)
+  ok   keeps: another pilot, the crew hidden (T5)
+  ok   keeps: a GPS and a radio (T6)
+  ok   keeps: the cargo and the fuel aboard
+  ok   keeps: the glazed area and the seats' stations (measured)
+  ok   keeps: the name, the registration and the paint
+  ok   keeps: the floats' station the join measures off the CG (T3) - and another float model is a change
+  ok   keeps: the belly pod fitted, resized and removed (a bolt-on, outside the certificate)
+  ok   the weight & balance line names no pod (the tanks or the seats changed)
+  ok   M1 with a pod: an f2 taken with the pod fitted, or before it was, is still this aeroplane
+  ok   M3 with a pod: the factory p1 signature, taken before or after the pod, still names this airframe
+  ok   withdraws and names it: the wing or the structure changed (structure)
+  ok   withdraws and names it: the engine or the propeller changed (engine)
+  ok   withdraws and names it: the landing gear changed (gear)
+  ok   withdraws and names it: the tail or the controls changed (tail)
+  ok   withdraws and names it: the tanks or the seats changed (wb)
+  ok   M3: procureFp is the bench's f3; a p1 signature of this spec under any version is recognised, another spec's is not
+  ok   DASH x f3: a cage saved after the dash switch hashes its certified dash on both paths (procureFp = the bench's f3; another dash keeps both)
+  ok   M4: an acceptance leg under the live f3 or one of its f2 aliases counts, another build's does not
+THE STRIP
+  ok   the phase strip knows all 24 pilot phases
+  ok   the crosswind leg is cruise, taxi and stopped map to their steps (A9: the ladder has its own card)
+  ok   every roundel of the strip draws on a stub context (RE-PINNED 6 Dec: two - USER 6 Dec: one bench check, two stickers)
+  ok   the master roundel still draws (an old save's; RETIRED 6 Dec - USER 6 Dec: one bench check, two stickers - never worn now): AIRWORTHY, 120 mm, on page 7
+  ok   USER 6 Dec: one bench check, two stickers - the AIRWORTHY master is retired: never placed on the aeroplane, its card never shown
+  ok   the master is dated by the last GATING certificate (a rating does not date it)
+  ok   a roundel is a disc with lettering round it
+  ok   USER 6 Dec: one bench check, two stickers - the strip is the bench check and the test flight; the four retired rows are no test of their own
+  ok   one sticker per declared test, and every test has one (two since USER 6 Dec: one bench check, two stickers; the belly pod's G2410 row, an option measured, wears none)
+  ok   120 mm roundels 15 mm apart: six make a 0.795 m strip, the two worn since USER 6 Dec: one bench check, two stickers a 0.255 m one
+  ok   no decal block = the rear fuselage under the registration
+  ok   the fin place (box side frame), fine-tuned, smaller, turned
+  ok   with a measured fin, the strip is centred on its chord 0.35 m under the top
+  ok   without a chord, hung short of the top's station
+  ok   the fin's fit: three worn stickers in one row, six in two rows of three, full size, every one inside the chord (3: 1 row(s); 6: 2 x 3)
+  ok   one row asked of a fin too short for it: the roundels shrink to fit, never past the edge
+  ok   no decal block = the master in the sticker row; on a place of its own, 120 mm, one roundel wide
+  ok   the master on the fin, fine-tuned, bigger, turned — on its own keys
+  ok   the master off hides the master and not the strip
+  ok   with a measured wing, the strip lies across the span on its chord station
+  ok   stickers shown off = no strip
+  ok   five named places, each with surfaces and a projection
+  ok   the sticker keys are decal defaults, so they ride finish.decals — the default place the fin, the spacing and the rows with their panel rows (WS-071)
+  ok   the master keys are decal defaults too (in the sticker row, 120 mm - WS-071), with their panel rows
+  ok   the panel has a stickers block and the finish view a heading for it
+  ok   the strip lives on atlas page 6 (0 reg, 1-2 images, 3-5 the kit)
+  ok   the shader has the strip's and the master's slots (22: LIVERY-10's ten layers, four texts, two stickers - GATE LIVERY10)
+  ok   aeroDecalsFor takes the stickers through the hook, with the decal block and the markings already placed (WS-071: kept clear of)
+  ok   the manifest carries plaque.js, stickers.js, bench_worker.js, bench.js and bench.css
+  ok   the editor can be asked to rebuild its decal list
+THE THREAD
+  ok   the worker imports this module and the core bundle, and names the rig and the ladder
+  ok   the page backend steps under a frame's budget
+  ok   the rig's thread is killed at every way out (5 sites), with terminate()
+  ok   the certificate fails on a break-up or the tip cap, never on the yield proxy
+  ok   WING-WORDS: no "yield proxy" and no "reported, not failed" on the plaque; one function says the load test
+  ok   WING-WORDS: a wing that bends 26.9 % reads 56 % of the stiffness it needs, 1.8 times stiffer (whole %, one decimal)
+  ok   WING-WORDS: a break reads the g it held as a share of the 5.7 g, and the part that went first
+  ok   WING-WORDS: a wing that gives way as a whole says so, and its stiffness share with it
+  ok   WING-WORDS: a held wing says both shares; over the old proxy it still asks the advisor, silently
+  ok   the fix line names rows that exist (fixation, construction, span), not a deeper spar
+  ok   the advisor's levers are the wing page's rows; thickness and spar stations are not offered (measured useless / worse)
+  ok   a cantilever aluminium wing is offered struts, carbon and a metre off — not aluminium again
+  ok   a wing that follows an aluminium fuselage is not offered aluminium either (genSurfKey decides)
+  ok   the advisor runs after the verdict through the bridge, line by line
+  ok   a lever line names the row and the share of what is required it buys (WING-WORDS)
+  ok   the test flight is a flown card: it hands off to the game
+  ok   an arrival on the pilot awards, with the landing run and the trim
+  ok   a refusal is a failed test with its reason
+  ok   an arrival by hand awards, and carries no trim reading
+  ok   logFlight hands every flight to the bench; the offscreen circuit is gone
+  ok   the game pilot publishes the trim it held (the advisor reads the real flight now)
+  ok   the director cuts on the phases and a framing pick ends it
+  ok   2x steps twice a frame (twice what the real time owes, G586), refuses floats, drops itself
+  ok   no watched test left: the crosswind ladder is gone, nothing is live (G3780)
+  ok   the crosswind line is the design check's rudder row against the plaque's bar, said and never withholding
+  ok   USER 6 Dec: one bench check, two stickers - the bench check is one press: quick (it waits for the hydroplane's run on a float build, settles at once otherwise)
+  ok   the wing line reads the solved case with the rig's own verdict rule (HELD, its numbers)
+  ok   a member that lets go still fails the bench check, its why said
+  ok   a tip past the 15 % cap at ultimate fails it, as the wing loading did
+  ok   the crosswind and the hot day are said (advisory): they never withhold the certificate
+  ok   on floats, the water take-off gates the bench check, and the fiche still finds it (results.hydro)
+  ok   the page runs the rig unpaced on the bench's thread (page fallback) and the water run to its end
+  ok   the probe publishes its rungs as they land (read-only)
+  ok   the plaque has the crosswind section, from the card's sheet
+  ok   the worker's run is the rig: same verdict, same tip (HELD, 1.022 %)
+THE FLIGHT
+  ok   the default garage build leaves LIFTOFF for CLIMB within 40 s of lifting off (10 s)
+  ok   it flies the whole circuit and stops: completed — ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED
+  ok   with a landing run (211 m)
+THE FIRST FLIGHT
+  ok   an unarmed arrival settles the flight certificate on the roll-out's fingerprint (4b6e77f7)
+  ok   the first arrival awards the flight quietly and a second changes nothing (0, then 0 cards)
+  ok   the reload restores it valid, with its first day
+  ok   R6: even an arrival fingerprinted out in the world (pre-G700) keeps its flight across the reload - the flight is the airframe's
+  ok   Rufus ships used: its flight awarded 2009-05-16, built 2009-04-25, 5 logged flights, 4.1 h
+  ok   ...restored, its flight holds (2009-05-16) and the player's first landing awards nothing (2009-05-16, 0 cards)
+  ok   a rebuild out in the world (the story's skip onto the final) supersedes nothing, and back in the garage the aeroplane holds (1, 1, 1 of 1 held)
+  ok   the guard is not vacuous: the same engine and propeller rows hashed in the garage supersede it (0 held)
+  ok   app.js hands the bench whether the page is in the garage
+  ok   under the roll-out screen a rebuild is fingerprinted only once the screen goes (1 held while held, 0 at rest), and nothing runs after it (0 running, 1 superseded)
+  ok   a major edit then the garage idle: 0 bench passes and every row outdated, the change named - USER 2 Dec: on demand only (0 passes, 1 outdated: "the aeroplane changed", timers left 0)
+  ok   the outdated row says so and asks for the press; an older version's row says so too (USER 2 Dec: on demand only)
+  ok   no re-run left in the bench (no scheduleRecheck, no recheckUpdate - USER 2 Dec: on demand only); the run queue still waits for a garage at rest
+  ok   an f2 stamp of THIS game version restores as it is; an older version's is held and marked older (USER 2 Dec: on demand only)
+  ok   in the garage the belly pod fitted, resized and removed supersedes nothing (1, 1, 1 of 1 held); a tank change does (0 held)
+  ok   app.js rollOut fingerprints the aeroplane before it closes the editor
+  ok   builds/rufus_2026-10-18_certified.json: its bench check holds, the design not failed (FLIES A CIRCUIT)
+  ok   builds/rufus_2026-10-18_certified.json: the test flight held too, so the page reads it passed - RE-PINNED 6 Dec, USER 6 Dec: one bench check, two stickers (the wing loading a line of the bench check) (FLEW THE CIRCUIT)
+  ok   builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 10; now 10, 10)
+  ok   builds/rufus_2026-10-18_certified.json: the plaque is the stamp recorded here (4bb73245, recorded 4bb73245; flight awarded under 58f5a348)
+  ok   builds/rufus_2026-10-18_certified.json: the load door still builds the body that was stamped (1a66f8b1, recorded 1a66f8b1)
+
+170/170 checks
+GATE BENCH: PASS
+=== BENCHREPORT ===
+ok   M1 the fixes are what withholds the certificate (safe fail, not proposed; a failed gating line); the rest are notes  [pitch.sm,line.load | aid.prop,aid.thrust,ctl.rudder]
+ok   M2 the head counts the fixes; a pass reads Ready for first flight  [2 fixes before first flight | Ready for first flight]
+ok   M3 the remedy is the model's own: the sized stabiliser first, its result split off, the options kept; the wing's hero a lever that held  [Grow the stabiliser ~42 % / margin 5 % / move the wing aft ~0.31 m | move ~18 kg forward 2 m (or 0.09 m of CG) ; Lift struts / held, the tip bends 4.1 %]
+ok   M4 every "Show me" names an editor part that exists
+ok   M5 the markup escapes what it prints, carries its buttons, and shows the fixes alone when there are any
+ok   S1 the card opens from settle() only after a press (the row button, run the tests, the dev shot); runQuiet and BENCH_RUN never set it  [pressed sets 3]
+ok   S2 ?shot=bench is read on a dev page only
+ok   S3 the card is docked at the top between the columns, at most a third of the height, never centred; none on the phone
+ok   S4 the framing is a view offset (eased, cleared at 0) that resize() keeps
+ok   S5 the card is placed from the canvas box (#c), never from the column vars
+ok   S6 a click outside the card closes it (a drag does not; a click inside does not)
+ok   selftest M1 goes red on its break
+ok   selftest M2 goes red on its break
+ok   selftest M3 goes red on its break
+ok   selftest M4 goes red on its break
+ok   selftest M5 goes red on its break
+ok   selftest S1 goes red on its break
+ok   selftest S2 goes red on its break
+ok   selftest S2 goes red on its break
+ok   selftest S3 goes red on its break
+ok   selftest S5 goes red on its break
+ok   selftest S6 goes red on its break
+ok   selftest S4 goes red on its break
+GATE BENCHREPORT: PASS
+=== AIDS ===
+THE TWIN (_2): what would have helped
+  ok     pitch.sm fail (-0.158), safe tier (GEN_CERT_TIER; the sheet's rows carry no tier: master's bytes)
+  ok     aid.step: the step -3.26 deg (ahead of the CG) -> move the floats aft 0.46 m (the step to 12 deg)
+  ok     aid.reserve: 1.6 x -> floats 11 % too small: scale them 4 % (length, beam and depth), or 90 kg lighter
+  ok     aid.prop: 0.03 m from the flap, down 35 deg
+  ok     the lift: wing 0.83 of the area at x 0.96, stab at 5.69
+  ok     the thrust line 0.22 m above the CG: nose-down 536 N m
+  ok     tiers: airworthiness fail (pitch.sm, pitch.short, aid.step, aid.reserve, aid.prop, cool.climb), commercial fail
+  ok     key issue 1: Static margin (CG ahead of the neutral point) -> move the wing aft ~0.53 m, or the stabiliser alone cannot (it would take +359 %), or move ~126 kg forward 2 m (or 0.32 m of CG) - to a margin of 5 %
+  ok     key issues: pitch.sm, aid.step, aid.reserve, aid.prop, cool.climb
+  ok     the floats moved 0.46 m aft: the step 11.9 deg (pass)
+CORNERS: the ledger against the envelope
+  ok     the Cub: every corner within 0.0 % of the chord (solo · full fuel 0.67/0.67, solo · reserves 0.73/0.73, full cabin · full fuel 0.86/0.86, full cabin · reserves 0.92/0.92)
+  ok     the Cub: airworthiness warn, commercial warn (pitch.sm, roll.spiral, aid.range)
+TIERS: as the user ruled
+  ok     the Cub's fin at 30 %: yaw.Vv fail is commercial; airworthiness warn
+  ok     the design check's safe fails are a subset of the old fails (yaw.Vv)
+  ok     D3: the elevator at the forward CG and the flare are commercial (the tail volumes too)
+  ok     D5: _4b's sheet (climb 5.68 m/s, take-off 1134 m) flies a circuit on floats (the hydroplane test judges the take-off), not on wheels
+PROP DISCS: every disc where it is drawn, in its own plane (LAZAIR-TWIN, 24 Nov)
+  ok     the Cub: 1 disc(s) for 1 engine(s), R 0.96 at [-1.06, 0.6, 0] pass -> aid.prop pass
+  ok     the metal Cessna: 1 disc(s) for 1 engine(s), R 0.95 at [-1.02, 0.59, 0] pass -> aid.prop pass
+  ok     the twin on floats: 2 disc(s) for 2 engine(s), port R 0.96 at [0.39, 1.19, -1.65] warn; stbd R 0.96 at [0.39, 1.19, 1.65] warn -> aid.prop warn
+  ok     the twin-boom pusher (_2): 1 disc(s) for 1 engine(s), R 0.96 at [2.51, 0.99, 0] fail -> aid.prop fail
+  ok     the Lazair: 2 disc(s) for 2 engine(s), port R 0.53 at [0.14, 1.25, -0.95] pass; stbd R 0.53 at [0.14, 1.25, 0.95] pass -> aid.prop pass
+  ok     the Minimax: 1 disc(s) for 1 engine(s), R 0.86 at [-0.64, 0.5, 0] warn -> aid.prop warn
+  ok     the Lazair: two discs, mirrored at the frame's engines (port z -0.95 at ENGL -0.95, starboard 0.95 at ENGR 0.95)
+  ok     the Lazair: each disc's radius the drawn blade's (0.53 / 0.53 m, the editor's 0.53 / 0.53)
+  ok     the Lazair: each disc square to its own thrust axis (no tilt: the y-z plane)
+  ok     the Lazair: aid.prop judges every disc (pass, pass -> pass): the port disc (the worst of 2) is 0.81 m over the ground, 0.23 m from the wing's leading edge
+  ok     the Lazair: the stance a taildragger's on its tips, the nose wheel a bumper (pass: the mains 6.87 deg; it rests on the mains and the tail's tip wheels, -0.8 deg tail-down, the nose wheel a bumper 4 cm off the ground)
+  ok     the Lazair, the nacelles 0.4 m out: the discs meet (fail) -> the discs 1.1 m apart centre to centre (now 0.8 m): each nacelle 16 cm further out, or a smaller propeller
+  ok     the Lazair, the nacelles 0.62 m out: the discs clear each other (pass the wing's leading edge, pass the wing's leading edge)
+  ok     the Minimax: one disc on the centreline at the drawn hub (x -0.64, y 0.5), its radius the drawn 0.86 m
+  ok     the Minimax as built: the prop clears (warn: the disc is 0.3 m over the ground on its three points (0.17 m tail up, level), 0.97 m from the wing's leading edge)
+  ok     the Minimax, a 1.0 m drawn propeller: pass (the disc is 0.66 m over the ground on its three points (0.53 m tail up, level), 3.95 m from the stabiliser)
+  ok     the Minimax, the drawn disc 10 cm into the ground: fail -> raise the disc 41 cm (or a smaller propeller, or longer legs)
+UI
+  ok     the quick bar: the indicators' button, no reference-cut button
+  ok     the menu carries the reference's cut
+  ok     the aids: cg, lift, thrust, floats, range, tails, prop, stance, doors
+  ok     the toggles persist (flydiy.aids)
+  ok     the key-issue card renders the remedy and the tiers (the margin and the three promoted rows: not safe to fly)
+SIM STEPS (WS-092): the build the simulation cannot step
+  ok     the PC-6, its tail oleo strokeless: 120 substeps, aid.sim pass (120 substeps per frame)
+  ok     the PC-6 as drawn: aid.sim pass, 120 substeps, tier safe
+  ok     a NaN member: aid.sim fail (1 member(s) not a number: S0BR-S0TR; the substep count is NaN: the flight would stand still)
+  ok     the sim with a NaN substep count: stats().bad true
+THRUST (TAIL-vs-THRUST, the user via A0 30 Nov): a small tail under a high thrust line warns, by name
+  ok     the Lazair: aid.thrust warn - the thrust line 0.52 m above the CG: full power at 21.5 m/s pitches the nose DOWN 586 N m, 32 % of the stick left after the approach trim (1 of the travel 1); the tail volume Vh 0.18 (under 0.3: x1.68, 53 %) - a bigger tail (Vh 0.21 or more), or the thrust line 0.13 m lower; a gentle throttle on the go-around in the meantime
+  ok     the v7 floats (Vh 0.32): aid.thrust pass - the thrust line 0.52 m above the CG: full power pitches the nose DOWN 1266 N m (41 % of the elevator at 1.3 Vs)
+  ok     the tail grown from Vh 0.18 to 0.21 (the remedy's 0.21): warn -> pass
+  ok     the moment x4: 127 % of the stick left - fail
+MOUNT (WS-068): the engine mount braced along the thrust line
+  ok     the Chinook as drawn: aid.mount pass, 25.3 % of the bearers' stiffness fore-aft (ENGL: fore-aft 25.3 %, up-down 62.4 %, sideways 12.3 %)
+  ok     the engine pair bolted to two rings (at x 2.68, 1.98)
+  ok     one ring only (the old mount): aid.mount fail, 0.8 % of the bearers' stiffness fore-aft
+  ok     flown: the engine 0 mm under full thrust (was 168), 0 mm left 2-4 s after a 1 m/s kick (was 52)
+GATE AIDS: PASS
+=== COOL ===
+FACING (genCoolOpen on a hand-made resolved spec)
+  ok     a tractor: the face and the scoop in (0.06), the cone, the exit and the gills out (0.06 / 0.054)
+  ok     a pusher (its cowl turned round): the cone, the lowered bottom and the gills face the flight, the face and the scoop are its way out (0.054 / 0.06)
+  ok     a pusher with its scoop turned round: the scoop faces the flight (0.064)
+  ok     a push-pull: the nose as a tractor (0.06), the rear engine through its own turned scoop and the turned shell, at its unit's size (0.033)
+  ok     a tractor with its scoop turned round: it faces aft (0.05)
+  ok     no cowl: bare
+  ok     no measurement: legacy
+  ok     no outlet drawn: the outlet is sized for you
+  ok     a tractor's gills alone: still sized for you (they add, 0.004 m2 out), they never become the only way out
+CALIBRATION (the reference-fitted cowls, the hot-day climb)
+  ok     list:1 Cub: 2.08 x the air at 38 C (band 1.5-3), in 0.063 m2 (needs 0.023, 0.027 to the pass line), the row pass
+  ok     list:50 V2-172: 1.99 x the air at 38 C (band 1.5-3), in 0.093 m2 (needs 0.037, 0.044 to the pass line), the row pass
+  ok     list:2 Jodel: 2.85 x the air at 38 C (band 1.5-3.2), in 0.18 m2 (needs 0.021, 0.024 to the pass line), the row pass
+  ok     list:41 Super Petrel: its nacelle inlet faces the air and is counted (0.038 m2, 1.48 x)
+  ok     list:41 Super Petrel as the user drew it (its inlet 0.42 of the nacelle): the hot climb passes (1.51)
+THE SERIES (the inlet, the engine's passages, the outlet)
+  ok     a tiny inlet runs at its best velocity ratio (0.8 of 0.8)
+  ok     a huge inlet stops at the engine's passages (3 x, limit engine)
+  ok     more inlet, more air, never less (0.7 < 1.3 < 2.08 < 2.66 < 2.9)
+THE HEADS (measured against the drawn cowl; a bare engine's figure)
+  ok     the old Client Cub (fixture cool_heads_out_cub): its heads poke through the drawn skin (0.046 m2), counted, the row passes (2.79)
+  ok     list:1 Cub: its cowl covers its heads (0 of 0.157 m2 out)
+  ok     list:7 Rufus (no cowl): its own figure, 2.36 x on 0.097 m2 of cylinders in the wind
+  ok     list:10 Tiger Moth-alike: its cylinders inside its drawn cowl (0 out; the generator's loft said 0.099) - 0.17 x
+THE SUCTION (a pusher's prop on its outlet, in flight)
+  ok     list:41 Super Petrel: the air through its nacelle at 1.19 x the climb speed
+  ok     suck 0: the flight speed exactly, and the ground's own inflow law either way
+  ok     a tractor: untouched
+THE PUSHER (list:6 Twin busher floats 4b, from its old drawing by the remedy's own steps)
+         the old drawing    0 x  → turn the scoop round (cowl page, chin scoop: mouth faces the firewall), let it stand out of the skin (rides the bottom line, or sits on top of the cowl) and size its mouth to about 0.049 m2 (about 27 x 23 cm); and give the air a way out: about 0.064 m2 of outlet (now 0.01) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     the old drawing: the margin does not fall (0)
+         the scoop turned   0 x  → turn the scoop round (cowl page, chin scoop: mouth faces the firewall), let it stand out of the skin (rides the bottom line, or sits on top of the cowl) and size its mouth to about 0.049 m2 (about 27 x 23 cm); and give the air a way out: about 0.064 m2 of outlet (now 0.004) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     the scoop turned: the margin does not fall (0)
+         + sized (buried)   0 x  → turn the scoop round (cowl page, chin scoop: mouth faces the firewall), let it stand out of the skin (rides the bottom line, or sits on top of the cowl) and size its mouth to about 0.049 m2 (about 27 x 23 cm); and give the air a way out: about 0.064 m2 of outlet (now 0.004) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     + sized (buried): the margin does not fall (0)
+         + out of the skin  0.08 x  → the inlet is big enough but the air cannot leave: give it about 0.086 m2 of outlet (now 0.004) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     + out of the skin: the margin does not fall (0.08)
+         + a way out (the face) 1.19 x  
+  ok     + a way out (the face): the margin does not fall (1.19)
+  ok     the old drawing: it fails, and says why and what to draw
+  ok     the remedy followed: the hot climb passes (1.19)
+THE BURIED SCOOP
+  ok     a turned, sized scoop drawn inside the deep cowl measures nothing open (0) and the row says why
+  ok     list:6 as saved now is the last step: it passes (1.19)
+DRAG (the momentum figure)
+  ok     Cub: 0.011 m2 by momentum against 0.009 per kW
+  ok     V2-172: 0.018 m2 by momentum against 0.021 per kW
+  ok     Jodel: 0.01 m2 by momentum against 0.009 per kW
+  ok     a starved engine pays the drag of the air it needs (0.017 m2), not none
+  ok     a Merlin-class engine: per kW 0.323 m2 against 0.047 by momentum (the law it replaces, x6.95)
+CERTIFICATE (the ruled rows, the proposed door, the fingerprint)
+  ok     a proposed fail: a warning on both certificates (warn / warn)
+  ok     a ruled commercial fail still fails the commercial one
+  ok     the measured block does not move the major fingerprint (R3)
+  ok     the bench's old f2 body leaves it out too
+  ok     the tiers: climb safe, ground commercial
+  ok     both rows are ruled (the user, 12 Nov): no longer proposed
+  ok     the Twin busher's old drawing: the hot climb now withholds the airworthiness certificate (fail)
+THE BIRTH (_cage_design designCoolBirth: an archetype born with the openings its engine needs)
+  ok     cub: its front already holds it - left as its card draws it (the rule never shrinks, never adds)
+  ok     floatplane (wing nacelles): a chin scoop into the air on each nacelle (0.182 x 0.148)
+  ok     an inlet, not a disc: 0.432 m long for 0.148 high, its section held over 0.33 of it
+  ok     tigermoth (a narrow inline): a proper front opening, a tall slot (0.121 x 0.266), no scoop added
+  ok     skymaster (push-pull): the nose's front opened, the rear engine's own scoop turned into the air
+  ok     spitfire (liquid, wing radiators): the radiators take the air (0.524 x 0.3)
+  ok     caravan (turbine): the oil cooler's scoop stands out of the skin
+THE PUSH-PULL (every engine on the body judged; the rear one through its own turned scoop)
+  ok     two engines judged, the rear one a pusher (3 / 2.72)
+  ok     the rear cowl is the nose cowl turned round, its scoop turned on its own
+  ok     the rear engine's scoop faces the flight (the cowl's front openings aft, the scoop fwd)
+  ok     the row: the worst engine passes (2.46)
+THE WING RADIATORS (ENGINE-COOLING 5: the user 3 Dec, the Spitfire - "huge already and still short")
+  ok     genRadMouth is the drawn mouth: 0.058 m2 against the mesh's 0.057 (radW 0.42 x radH 0.24 m)
+  ok     a pair, in the wing's metres - no planeScale (0.116 m2; the old law counted 0.09)
+  ok     a light aeroplane's Vy is its autopilot's climb (the Cub: 22.81 against 22.5 m/s)
+  ok     the Spitfire WIP climbs for its cooling at 59.83 m/s, not the autopilot's 37.4
+  ok     the Merlin cools at its climb rating (0.8 of take-off: 431 kW) to its coolant's 125 C (dT 47.85)
+  ok     the Spitfire WIP on its drawn 0.42 x 0.24 m radiators: the hot climb passes (1.28)
+  ok     shrunk to 0.2 x 0.12 m it fails, and the remedy names the radiators in their rows: grow the wing radiators: each main mouth about 0.049 m2 (now 0.015) - the duct about 0.38 m wide x 0.23 m deep (radW x radH, now 0.2 x 0.12); or open their exit flaps
+THE SCOOP (turned round)
+  ok     the mouth moves to the firewall end (0.715 → 0.449)
+  ok     the skin faces out both ways (1 / 0.98)
+  ok     absent = 0: the scoop as it always was, bit for bit
+  ok     on top: above the spine (0.459 against the chin's -0.243, spine 0.148)
+  ok     on top: the skin faces out (0.98)
+  ok     on top: its mouth is measured open (0.017 m2; the chin 0.017)
+  ok     scoopTop absent = 0: the chin scoop, bit for bit
+THE NEEDLE (the oil temperature now, display only)
+  ok     list:1 Cub: cruise 55 C, a 38 C climb 90 C, under the red line 118
+  ok     list:6 Twin busher's old drawing, a 38 C climb: 168 C, at or over the red line
+  ok     list:6 as saved now, the same climb: 102 C, under it
+  ok     list:7 Rufus (bare): a normal reading
+  ok     the cockpit's needle reads it
+GATE COOL: PASS
+=== BRAKEDRAW ===
+1-3. the brakes on the wheel alone: the parts per option, the routing, the triangle budget
+  ok    disc (as drawn) on 8" (R 0.10): nothing of the brake inside the tyre
+  ok    disc (as drawn) on 8" (R 0.10): writes only the eight routed bags
+  ok    disc (as drawn) on 8" (R 0.10): the brake's record (disc, its port 0.78 R off the axle, inboard)
+  ok    disc (as drawn) on 8" (R 0.10): 1812 triangles (budget 2600)
+  ok    disc (as drawn) on 8" (R 0.10): nothing of the brake in the tyre or the spinning rubber
+  ok    disc (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    disc (as drawn) on 8" (R 0.10): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    disc (as drawn) on 8" (R 0.10): the rotor's bolts turn true
+  ok    disc (as drawn) on 8" (R 0.10): the rotor - a turned annulus 6.0 mm thick, 44-64 mm (the rim's seat 51)
+  ok    disc (as drawn) on 8" (R 0.10): 1 caliper astride the rotor's rim (1 wanted)
+  ok    disc (as drawn) on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    disc (as drawn) on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    drum (as drawn) on 8" (R 0.10): nothing of the brake inside the tyre
+  ok    drum (as drawn) on 8" (R 0.10): writes only the eight routed bags
+  ok    drum (as drawn) on 8" (R 0.10): the brake's record (drum, its port 0.78 R off the axle, inboard)
+  ok    drum (as drawn) on 8" (R 0.10): 1628 triangles (budget 2600)
+  ok    drum (as drawn) on 8" (R 0.10): nothing of the brake in the tyre or the spinning rubber
+  ok    drum (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    drum (as drawn) on 8" (R 0.10): the drum turns true (0.00 mm)
+  ok    drum (as drawn) on 8" (R 0.10): no rotor
+  ok    drum (as drawn) on 8" (R 0.10): the drum is cast in the wheel's hub (560 triangles)
+  ok    drum (as drawn) on 8" (R 0.10): the drum fills the rim (46 mm, the rim's seat 51)
+  ok    drum (as drawn) on 8" (R 0.10): the backing plate over the drum's mouth, the wheel cylinder on it (48 mm)
+  ok    heel drums on 8" (R 0.10): nothing of the brake inside the tyre
+  ok    heel drums on 8" (R 0.10): writes only the eight routed bags
+  ok    heel drums on 8" (R 0.10): the brake's record (drum, its port 0.78 R off the axle, inboard)
+  ok    heel drums on 8" (R 0.10): 1628 triangles (budget 2600)
+  ok    heel drums on 8" (R 0.10): nothing of the brake in the tyre or the spinning rubber
+  ok    heel drums on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    heel drums on 8" (R 0.10): the drum turns true (0.00 mm)
+  ok    heel drums on 8" (R 0.10): no rotor
+  ok    heel drums on 8" (R 0.10): the drum is cast in the wheel's hub (560 triangles)
+  ok    heel drums on 8" (R 0.10): the drum fills the rim (46 mm, the rim's seat 51)
+  ok    heel drums on 8" (R 0.10): the backing plate over the drum's mouth, the wheel cylinder on it (48 mm)
+  ok    heel drums, cable on 8" (R 0.10): nothing of the brake inside the tyre
+  ok    heel drums, cable on 8" (R 0.10): writes only the eight routed bags
+  ok    heel drums, cable on 8" (R 0.10): the brake's record (drum, its port 0.89 R off the axle, inboard)
+  ok    heel drums, cable on 8" (R 0.10): 1608 triangles (budget 2600)
+  ok    heel drums, cable on 8" (R 0.10): nothing of the brake in the tyre or the spinning rubber
+  ok    heel drums, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    heel drums, cable on 8" (R 0.10): the drum turns true (0.00 mm)
+  ok    heel drums, cable on 8" (R 0.10): no rotor
+  ok    heel drums, cable on 8" (R 0.10): the drum is cast in the wheel's hub (560 triangles)
+  ok    heel drums, cable on 8" (R 0.10): the drum fills the rim (46 mm, the rim's seat 51)
+  ok    heel drums, cable on 8" (R 0.10): the cam lever on the backing plate (72 mm vs the plate's 48)
+  ok    single discs on 8" (R 0.10): nothing of the brake inside the tyre
+  ok    single discs on 8" (R 0.10): writes only the eight routed bags
+  ok    single discs on 8" (R 0.10): the brake's record (disc, its port 0.78 R off the axle, inboard)
+  ok    single discs on 8" (R 0.10): 1812 triangles (budget 2600)
+  ok    single discs on 8" (R 0.10): nothing of the brake in the tyre or the spinning rubber
+  ok    single discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    single discs on 8" (R 0.10): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    single discs on 8" (R 0.10): the rotor's bolts turn true
+  ok    single discs on 8" (R 0.10): the rotor - a turned annulus 6.0 mm thick, 44-64 mm (the rim's seat 51)
+  ok    single discs on 8" (R 0.10): 1 caliper astride the rotor's rim (1 wanted)
+  ok    single discs on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    single discs on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    single discs, cable on 8" (R 0.10): nothing of the brake inside the tyre
+  ok    single discs, cable on 8" (R 0.10): writes only the eight routed bags
+  ok    single discs, cable on 8" (R 0.10): the brake's record (disc, its port 0.78 R off the axle, inboard)
+  ok    single discs, cable on 8" (R 0.10): 1812 triangles (budget 2600)
+  ok    single discs, cable on 8" (R 0.10): nothing of the brake in the tyre or the spinning rubber
+  ok    single discs, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    single discs, cable on 8" (R 0.10): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    single discs, cable on 8" (R 0.10): the rotor's bolts turn true
+  ok    single discs, cable on 8" (R 0.10): the rotor - a turned annulus 6.0 mm thick, 44-64 mm (the rim's seat 51)
+  ok    single discs, cable on 8" (R 0.10): 1 caliper astride the rotor's rim (1 wanted)
+  ok    single discs, cable on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    single discs, cable on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    double discs on 8" (R 0.10): nothing of the brake inside the tyre
+  ok    double discs on 8" (R 0.10): writes only the eight routed bags
+  ok    double discs on 8" (R 0.10): the brake's record (double, its port 0.84 R off the axle, inboard)
+  ok    double discs on 8" (R 0.10): 2724 triangles (budget 4200)
+  ok    double discs on 8" (R 0.10): nothing of the brake in the tyre or the spinning rubber
+  ok    double discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    double discs on 8" (R 0.10): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    double discs on 8" (R 0.10): the rotor's bolts turn true
+  ok    double discs on 8" (R 0.10): the rotor - a turned annulus 7.5 mm thick, 44-58 mm (the rim's seat 51)
+  ok    double discs on 8" (R 0.10): 2 calipers astride the rotor's rim (2 wanted)
+  ok    double discs on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    double discs on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    sailplane drum on 8" (R 0.10): nothing of the brake inside the tyre
+  ok    sailplane drum on 8" (R 0.10): writes only the eight routed bags
+  ok    sailplane drum on 8" (R 0.10): the brake's record (sail, its port 0.78 R off the axle, inboard)
+  ok    sailplane drum on 8" (R 0.10): 736 triangles (budget 1400)
+  ok    sailplane drum on 8" (R 0.10): nothing of the brake in the tyre or the spinning rubber
+  ok    sailplane drum on 8" (R 0.10): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+  ok    sailplane drum on 8" (R 0.10): the drum turns true (0.00 mm)
+  ok    sailplane drum on 8" (R 0.10): no rotor
+  ok    sailplane drum on 8" (R 0.10): the drum is cast in the wheel's hub (192 triangles)
+  ok    sailplane drum on 8" (R 0.10): hidden in the hub (0.26 R)
+  ok    sailplane drum on 8" (R 0.10): its cam lever for the handle's cable
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): nothing of the brake inside the tyre
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): writes only the eight routed bags
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): the brake's record (sail, its port 0.78 R off the axle, inboard)
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): 736 triangles (budget 1400)
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): nothing of the brake in the tyre or the spinning rubber
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): the drum turns true (0.00 mm)
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): no rotor
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): the drum is cast in the wheel's hub (192 triangles)
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): hidden in the hub (0.26 R)
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): its cam lever for the handle's cable
+  ok    disc (as drawn) on 6.00-6 (R 0.21): nothing of the brake inside the tyre
+  ok    disc (as drawn) on 6.00-6 (R 0.21): writes only the eight routed bags
+  ok    disc (as drawn) on 6.00-6 (R 0.21): the brake's record (disc, its port 0.78 R off the axle, inboard)
+  ok    disc (as drawn) on 6.00-6 (R 0.21): 1812 triangles (budget 2600)
+  ok    disc (as drawn) on 6.00-6 (R 0.21): nothing of the brake in the tyre or the spinning rubber
+  ok    disc (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    disc (as drawn) on 6.00-6 (R 0.21): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    disc (as drawn) on 6.00-6 (R 0.21): the rotor's bolts turn true
+  ok    disc (as drawn) on 6.00-6 (R 0.21): the rotor - a turned annulus 6.0 mm thick, 52-93 mm (the rim's seat 75)
+  ok    disc (as drawn) on 6.00-6 (R 0.21): 1 caliper astride the rotor's rim (1 wanted)
+  ok    disc (as drawn) on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    disc (as drawn) on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    drum (as drawn) on 6.00-6 (R 0.21): nothing of the brake inside the tyre
+  ok    drum (as drawn) on 6.00-6 (R 0.21): writes only the eight routed bags
+  ok    drum (as drawn) on 6.00-6 (R 0.21): the brake's record (drum, its port 0.78 R off the axle, inboard)
+  ok    drum (as drawn) on 6.00-6 (R 0.21): 1964 triangles (budget 2600)
+  ok    drum (as drawn) on 6.00-6 (R 0.21): nothing of the brake in the tyre or the spinning rubber
+  ok    drum (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    drum (as drawn) on 6.00-6 (R 0.21): the drum turns true (0.00 mm)
+  ok    drum (as drawn) on 6.00-6 (R 0.21): no rotor
+  ok    drum (as drawn) on 6.00-6 (R 0.21): the drum is cast in the wheel's hub (896 triangles)
+  ok    drum (as drawn) on 6.00-6 (R 0.21): the drum fills the rim (66 mm, the rim's seat 75)
+  ok    drum (as drawn) on 6.00-6 (R 0.21): the backing plate over the drum's mouth, the wheel cylinder on it (68 mm)
+  ok    heel drums on 6.00-6 (R 0.21): nothing of the brake inside the tyre
+  ok    heel drums on 6.00-6 (R 0.21): writes only the eight routed bags
+  ok    heel drums on 6.00-6 (R 0.21): the brake's record (drum, its port 0.78 R off the axle, inboard)
+  ok    heel drums on 6.00-6 (R 0.21): 1964 triangles (budget 2600)
+  ok    heel drums on 6.00-6 (R 0.21): nothing of the brake in the tyre or the spinning rubber
+  ok    heel drums on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    heel drums on 6.00-6 (R 0.21): the drum turns true (0.00 mm)
+  ok    heel drums on 6.00-6 (R 0.21): no rotor
+  ok    heel drums on 6.00-6 (R 0.21): the drum is cast in the wheel's hub (896 triangles)
+  ok    heel drums on 6.00-6 (R 0.21): the drum fills the rim (66 mm, the rim's seat 75)
+  ok    heel drums on 6.00-6 (R 0.21): the backing plate over the drum's mouth, the wheel cylinder on it (68 mm)
+  ok    heel drums, cable on 6.00-6 (R 0.21): nothing of the brake inside the tyre
+  ok    heel drums, cable on 6.00-6 (R 0.21): writes only the eight routed bags
+  ok    heel drums, cable on 6.00-6 (R 0.21): the brake's record (drum, its port 0.78 R off the axle, inboard)
+  ok    heel drums, cable on 6.00-6 (R 0.21): 1944 triangles (budget 2600)
+  ok    heel drums, cable on 6.00-6 (R 0.21): nothing of the brake in the tyre or the spinning rubber
+  ok    heel drums, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    heel drums, cable on 6.00-6 (R 0.21): the drum turns true (0.00 mm)
+  ok    heel drums, cable on 6.00-6 (R 0.21): no rotor
+  ok    heel drums, cable on 6.00-6 (R 0.21): the drum is cast in the wheel's hub (896 triangles)
+  ok    heel drums, cable on 6.00-6 (R 0.21): the drum fills the rim (66 mm, the rim's seat 75)
+  ok    heel drums, cable on 6.00-6 (R 0.21): the cam lever on the backing plate (86 mm vs the plate's 68)
+  ok    single discs on 6.00-6 (R 0.21): nothing of the brake inside the tyre
+  ok    single discs on 6.00-6 (R 0.21): writes only the eight routed bags
+  ok    single discs on 6.00-6 (R 0.21): the brake's record (disc, its port 0.78 R off the axle, inboard)
+  ok    single discs on 6.00-6 (R 0.21): 1812 triangles (budget 2600)
+  ok    single discs on 6.00-6 (R 0.21): nothing of the brake in the tyre or the spinning rubber
+  ok    single discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    single discs on 6.00-6 (R 0.21): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    single discs on 6.00-6 (R 0.21): the rotor's bolts turn true
+  ok    single discs on 6.00-6 (R 0.21): the rotor - a turned annulus 6.0 mm thick, 52-93 mm (the rim's seat 75)
+  ok    single discs on 6.00-6 (R 0.21): 1 caliper astride the rotor's rim (1 wanted)
+  ok    single discs on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    single discs on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    single discs, cable on 6.00-6 (R 0.21): nothing of the brake inside the tyre
+  ok    single discs, cable on 6.00-6 (R 0.21): writes only the eight routed bags
+  ok    single discs, cable on 6.00-6 (R 0.21): the brake's record (disc, its port 0.78 R off the axle, inboard)
+  ok    single discs, cable on 6.00-6 (R 0.21): 1812 triangles (budget 2600)
+  ok    single discs, cable on 6.00-6 (R 0.21): nothing of the brake in the tyre or the spinning rubber
+  ok    single discs, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    single discs, cable on 6.00-6 (R 0.21): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    single discs, cable on 6.00-6 (R 0.21): the rotor's bolts turn true
+  ok    single discs, cable on 6.00-6 (R 0.21): the rotor - a turned annulus 6.0 mm thick, 52-93 mm (the rim's seat 75)
+  ok    single discs, cable on 6.00-6 (R 0.21): 1 caliper astride the rotor's rim (1 wanted)
+  ok    single discs, cable on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    single discs, cable on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    double discs on 6.00-6 (R 0.21): nothing of the brake inside the tyre
+  ok    double discs on 6.00-6 (R 0.21): writes only the eight routed bags
+  ok    double discs on 6.00-6 (R 0.21): the brake's record (double, its port 0.78 R off the axle, inboard)
+  ok    double discs on 6.00-6 (R 0.21): 2724 triangles (budget 4200)
+  ok    double discs on 6.00-6 (R 0.21): nothing of the brake in the tyre or the spinning rubber
+  ok    double discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    double discs on 6.00-6 (R 0.21): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    double discs on 6.00-6 (R 0.21): the rotor's bolts turn true
+  ok    double discs on 6.00-6 (R 0.21): the rotor - a turned annulus 7.5 mm thick, 52-93 mm (the rim's seat 75)
+  ok    double discs on 6.00-6 (R 0.21): 2 calipers astride the rotor's rim (2 wanted)
+  ok    double discs on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    double discs on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    sailplane drum on 6.00-6 (R 0.21): nothing of the brake inside the tyre
+  ok    sailplane drum on 6.00-6 (R 0.21): writes only the eight routed bags
+  ok    sailplane drum on 6.00-6 (R 0.21): the brake's record (sail, its port 0.78 R off the axle, inboard)
+  ok    sailplane drum on 6.00-6 (R 0.21): 736 triangles (budget 1400)
+  ok    sailplane drum on 6.00-6 (R 0.21): nothing of the brake in the tyre or the spinning rubber
+  ok    sailplane drum on 6.00-6 (R 0.21): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+  ok    sailplane drum on 6.00-6 (R 0.21): the drum turns true (0.00 mm)
+  ok    sailplane drum on 6.00-6 (R 0.21): no rotor
+  ok    sailplane drum on 6.00-6 (R 0.21): the drum is cast in the wheel's hub (192 triangles)
+  ok    sailplane drum on 6.00-6 (R 0.21): hidden in the hub (0.18 R)
+  ok    sailplane drum on 6.00-6 (R 0.21): its cam lever for the handle's cable
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): nothing of the brake inside the tyre
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): writes only the eight routed bags
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): the brake's record (sail, its port 0.78 R off the axle, inboard)
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): 736 triangles (budget 1400)
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): nothing of the brake in the tyre or the spinning rubber
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): the drum turns true (0.00 mm)
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): no rotor
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): the drum is cast in the wheel's hub (192 triangles)
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): hidden in the hub (0.13 R)
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): its cam lever for the handle's cable
+  ok    disc (as drawn) on 26" tundra (R 0.33): nothing of the brake inside the tyre
+  ok    disc (as drawn) on 26" tundra (R 0.33): writes only the eight routed bags
+  ok    disc (as drawn) on 26" tundra (R 0.33): the brake's record (disc, its port 0.78 R off the axle, inboard)
+  ok    disc (as drawn) on 26" tundra (R 0.33): 1812 triangles (budget 2600)
+  ok    disc (as drawn) on 26" tundra (R 0.33): nothing of the brake in the tyre or the spinning rubber
+  ok    disc (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    disc (as drawn) on 26" tundra (R 0.33): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    disc (as drawn) on 26" tundra (R 0.33): the rotor's bolts turn true
+  ok    disc (as drawn) on 26" tundra (R 0.33): the rotor - a turned annulus 6.3 mm thick, 61-106 mm (the rim's seat 85)
+  ok    disc (as drawn) on 26" tundra (R 0.33): 1 caliper astride the rotor's rim (1 wanted)
+  ok    disc (as drawn) on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    disc (as drawn) on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    drum (as drawn) on 26" tundra (R 0.33): nothing of the brake inside the tyre
+  ok    drum (as drawn) on 26" tundra (R 0.33): writes only the eight routed bags
+  ok    drum (as drawn) on 26" tundra (R 0.33): the brake's record (drum, its port 0.78 R off the axle, inboard)
+  ok    drum (as drawn) on 26" tundra (R 0.33): 1964 triangles (budget 2600)
+  ok    drum (as drawn) on 26" tundra (R 0.33): nothing of the brake in the tyre or the spinning rubber
+  ok    drum (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    drum (as drawn) on 26" tundra (R 0.33): the drum turns true (0.00 mm)
+  ok    drum (as drawn) on 26" tundra (R 0.33): no rotor
+  ok    drum (as drawn) on 26" tundra (R 0.33): the drum is cast in the wheel's hub (896 triangles)
+  ok    drum (as drawn) on 26" tundra (R 0.33): the drum fills the rim (74 mm, the rim's seat 85)
+  ok    drum (as drawn) on 26" tundra (R 0.33): the backing plate over the drum's mouth, the wheel cylinder on it (77 mm)
+  ok    heel drums on 26" tundra (R 0.33): nothing of the brake inside the tyre
+  ok    heel drums on 26" tundra (R 0.33): writes only the eight routed bags
+  ok    heel drums on 26" tundra (R 0.33): the brake's record (drum, its port 0.78 R off the axle, inboard)
+  ok    heel drums on 26" tundra (R 0.33): 1964 triangles (budget 2600)
+  ok    heel drums on 26" tundra (R 0.33): nothing of the brake in the tyre or the spinning rubber
+  ok    heel drums on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    heel drums on 26" tundra (R 0.33): the drum turns true (0.00 mm)
+  ok    heel drums on 26" tundra (R 0.33): no rotor
+  ok    heel drums on 26" tundra (R 0.33): the drum is cast in the wheel's hub (896 triangles)
+  ok    heel drums on 26" tundra (R 0.33): the drum fills the rim (74 mm, the rim's seat 85)
+  ok    heel drums on 26" tundra (R 0.33): the backing plate over the drum's mouth, the wheel cylinder on it (77 mm)
+  ok    heel drums, cable on 26" tundra (R 0.33): nothing of the brake inside the tyre
+  ok    heel drums, cable on 26" tundra (R 0.33): writes only the eight routed bags
+  ok    heel drums, cable on 26" tundra (R 0.33): the brake's record (drum, its port 0.78 R off the axle, inboard)
+  ok    heel drums, cable on 26" tundra (R 0.33): 1944 triangles (budget 2600)
+  ok    heel drums, cable on 26" tundra (R 0.33): nothing of the brake in the tyre or the spinning rubber
+  ok    heel drums, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    heel drums, cable on 26" tundra (R 0.33): the drum turns true (0.00 mm)
+  ok    heel drums, cable on 26" tundra (R 0.33): no rotor
+  ok    heel drums, cable on 26" tundra (R 0.33): the drum is cast in the wheel's hub (896 triangles)
+  ok    heel drums, cable on 26" tundra (R 0.33): the drum fills the rim (74 mm, the rim's seat 85)
+  ok    heel drums, cable on 26" tundra (R 0.33): the cam lever on the backing plate (95 mm vs the plate's 77)
+  ok    single discs on 26" tundra (R 0.33): nothing of the brake inside the tyre
+  ok    single discs on 26" tundra (R 0.33): writes only the eight routed bags
+  ok    single discs on 26" tundra (R 0.33): the brake's record (disc, its port 0.78 R off the axle, inboard)
+  ok    single discs on 26" tundra (R 0.33): 1812 triangles (budget 2600)
+  ok    single discs on 26" tundra (R 0.33): nothing of the brake in the tyre or the spinning rubber
+  ok    single discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    single discs on 26" tundra (R 0.33): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    single discs on 26" tundra (R 0.33): the rotor's bolts turn true
+  ok    single discs on 26" tundra (R 0.33): the rotor - a turned annulus 6.3 mm thick, 61-106 mm (the rim's seat 85)
+  ok    single discs on 26" tundra (R 0.33): 1 caliper astride the rotor's rim (1 wanted)
+  ok    single discs on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    single discs on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    single discs, cable on 26" tundra (R 0.33): nothing of the brake inside the tyre
+  ok    single discs, cable on 26" tundra (R 0.33): writes only the eight routed bags
+  ok    single discs, cable on 26" tundra (R 0.33): the brake's record (disc, its port 0.78 R off the axle, inboard)
+  ok    single discs, cable on 26" tundra (R 0.33): 1812 triangles (budget 2600)
+  ok    single discs, cable on 26" tundra (R 0.33): nothing of the brake in the tyre or the spinning rubber
+  ok    single discs, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    single discs, cable on 26" tundra (R 0.33): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    single discs, cable on 26" tundra (R 0.33): the rotor's bolts turn true
+  ok    single discs, cable on 26" tundra (R 0.33): the rotor - a turned annulus 6.3 mm thick, 61-106 mm (the rim's seat 85)
+  ok    single discs, cable on 26" tundra (R 0.33): 1 caliper astride the rotor's rim (1 wanted)
+  ok    single discs, cable on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    single discs, cable on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    double discs on 26" tundra (R 0.33): nothing of the brake inside the tyre
+  ok    double discs on 26" tundra (R 0.33): writes only the eight routed bags
+  ok    double discs on 26" tundra (R 0.33): the brake's record (double, its port 0.78 R off the axle, inboard)
+  ok    double discs on 26" tundra (R 0.33): 2724 triangles (budget 4200)
+  ok    double discs on 26" tundra (R 0.33): nothing of the brake in the tyre or the spinning rubber
+  ok    double discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    double discs on 26" tundra (R 0.33): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    double discs on 26" tundra (R 0.33): the rotor's bolts turn true
+  ok    double discs on 26" tundra (R 0.33): the rotor - a turned annulus 7.9 mm thick, 61-104 mm (the rim's seat 85)
+  ok    double discs on 26" tundra (R 0.33): 2 calipers astride the rotor's rim (2 wanted)
+  ok    double discs on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    double discs on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    sailplane drum on 26" tundra (R 0.33): nothing of the brake inside the tyre
+  ok    sailplane drum on 26" tundra (R 0.33): writes only the eight routed bags
+  ok    sailplane drum on 26" tundra (R 0.33): the brake's record (sail, its port 0.78 R off the axle, inboard)
+  ok    sailplane drum on 26" tundra (R 0.33): 736 triangles (budget 1400)
+  ok    sailplane drum on 26" tundra (R 0.33): nothing of the brake in the tyre or the spinning rubber
+  ok    sailplane drum on 26" tundra (R 0.33): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+  ok    sailplane drum on 26" tundra (R 0.33): the drum turns true (0.00 mm)
+  ok    sailplane drum on 26" tundra (R 0.33): no rotor
+  ok    sailplane drum on 26" tundra (R 0.33): the drum is cast in the wheel's hub (192 triangles)
+  ok    sailplane drum on 26" tundra (R 0.33): hidden in the hub (0.13 R)
+  ok    sailplane drum on 26" tundra (R 0.33): its cam lever for the handle's cable
+  ok    no brake asked: nothing drawn, no record
+4. the brakes in the cage: no new draw, the line up the leg, the cockpit's control
+  ok    the headless layers load (the crew included)
+  ok    Cub: the layers build clean
+  ok    Cub: the brake as built is disc (disc wanted)
+  ok    Cub: no new draw call (each unit's materials as without brakes, + the rotor's and the cast parts')
+  ok    Cub: 2 braked wheels, at most 2168 triangles each with the line (budget 3300)
+  ok    Cub: the brake's line climbs the leg (past half way from the axle to the leg's top)
+  ok    Cub: the cabin's brake parts in the cabin's own bags (272 static meshes, 272 without brakes: no new draw)
+  ok    Cub: toe brakes - a master cylinder on each of 2 pedals, the pedals' meshes unchanged in number (pedalR 2/1004 vs 2/588, pedalL 2/1004 vs 2/588)
+  ok    C172: the layers build clean
+  ok    C172: the brake as built is disc (disc wanted)
+  ok    C172: no new draw call (each unit's materials as without brakes, + the rotor's and the cast parts')
+  ok    C172: 2 braked wheels, at most 2168 triangles each with the line (budget 3300)
+  ok    C172: the brake's line climbs the leg (past half way from the axle to the leg's top)
+  ok    C172: the cabin's brake parts in the cabin's own bags (278 static meshes, 278 without brakes: no new draw)
+  ok    C172: toe brakes - a master cylinder on each of 4 pedals, the pedals' meshes unchanged in number (pedalR 2/1004 vs 2/588, pedalL 2/1004 vs 2/588, pedalR#2 2/1004 vs 2/588, pedalL#2 2/1004 vs 2/588)
+  ok    Ruckus (single discs): the layers build clean
+  ok    Ruckus (single discs): the brake as built is disc (disc wanted)
+  ok    Ruckus (single discs): no new draw call (each unit's materials as without brakes, + the rotor's and the cast parts')
+  ok    Ruckus (single discs): 2 braked wheels, at most 2204 triangles each with the line (budget 3300)
+  ok    Ruckus (single discs): the brake's line climbs the leg (past half way from the axle to the leg's top)
+  ok    Ruckus (single discs): the cabin's brake parts in the cabin's own bags (188 static meshes, 188 without brakes: no new draw)
+  ok    Ruckus (single discs): toe brakes - a master cylinder on each of 2 pedals, the pedals' meshes unchanged in number (pedalR 6/4372 vs 6/3956, pedalL 6/4372 vs 6/3956)
+  ok    Chinook STOL (double discs): the layers build clean
+  ok    Chinook STOL (double discs): the brake as built is double (double wanted)
+  ok    Chinook STOL (double discs): no new draw call (each unit's materials as without brakes, + the rotor's and the cast parts')
+  ok    Chinook STOL (double discs): 2 braked wheels, at most 3156 triangles each with the line (budget 4900)
+  ok    Chinook STOL (double discs): the brake's line climbs the leg (past half way from the axle to the leg's top)
+  ok    Chinook STOL (double discs): the cabin's brake parts in the cabin's own bags (89 static meshes, 89 without brakes: no new draw)
+  ok    Chinook STOL (double discs): toe brakes - a master cylinder on each of 2 pedals, the pedals' meshes unchanged in number (pedalR 2/1004 vs 2/588, pedalL 2/1004 vs 2/588)
+  ok    MiniMax (heel drums): the layers build clean
+  ok    MiniMax (heel drums): the brake as built is drum (drum wanted)
+  ok    MiniMax (heel drums): no new draw call (each unit's materials as without brakes, + the rotor's and the cast parts')
+  ok    MiniMax (heel drums): 2 braked wheels, at most 2052 triangles each with the line (budget 3300)
+  ok    MiniMax (heel drums): the brake's line climbs the leg (past half way from the axle to the leg's top)
+  ok    MiniMax (heel drums): the cabin's brake parts in the cabin's own bags (201 static meshes, 201 without brakes: no new draw)
+  ok    MiniMax (heel drums): heel brakes in the cabin (832 triangles), the pedals untouched
+  ok    LS4 (sailplane drum): the layers build clean
+  ok    LS4 (sailplane drum): the brake as built is sail (sail wanted)
+  ok    LS4 (sailplane drum): no new draw call (each unit's materials as without brakes, + the rotor's and the cast parts')
+  ok    LS4 (sailplane drum): 1 braked wheel, at most 736 triangles each with the line (budget 2000)
+  ok    LS4 (sailplane drum): the cabin's brake parts in the cabin's own bags (183 static meshes, 183 without brakes: no new draw)
+  ok    LS4 (sailplane drum): the airbrake handle's link to the wheel's drum (96 triangles), the pedals untouched
+  ok    Cub, heel brakes: the layers build clean
+  ok    Cub, heel brakes: the brake as built is disc (disc wanted)
+  ok    Cub, heel brakes: no new draw call (each unit's materials as without brakes, + the rotor's and the cast parts')
+  ok    Cub, heel brakes: 2 braked wheels, at most 2168 triangles each with the line (budget 3300)
+  ok    Cub, heel brakes: the brake's line climbs the leg (past half way from the axle to the leg's top)
+  ok    Cub, heel brakes: the cabin's brake parts in the cabin's own bags (272 static meshes, 272 without brakes: no new draw)
+  ok    Cub, heel brakes: heel brakes in the cabin (832 triangles), the pedals untouched
+  ok    Cub, hand lever: the layers build clean
+  ok    Cub, hand lever: the brake as built is disc (disc wanted)
+  ok    Cub, hand lever: no new draw call (each unit's materials as without brakes, + the rotor's and the cast parts')
+  ok    Cub, hand lever: 2 braked wheels, at most 2168 triangles each with the line (budget 3300)
+  ok    Cub, hand lever: the brake's line climbs the leg (past half way from the axle to the leg's top)
+  ok    Cub, hand lever: the cabin's brake parts in the cabin's own bags (272 static meshes, 272 without brakes: no new draw)
+  ok    Cub, hand lever: hand brake lever in the cabin (612 triangles), the pedals untouched
+5. the self-test: each broken copy of _gear_gen.js red
+  ok    the unbroken copy is green (0 failures)
+  ok    mutant "the double draws one caliper": 1 failures
+  FAIL  disc (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  disc (as drawn) on 8" (R 0.10): the rotor turns true (its centroid 21.79 mm off the axle)
+  FAIL  disc (as drawn) on 8" (R 0.10): the rotor - a turned annulus 40.1 mm thick, 27-73 mm (the rim's seat 51)
+  FAIL  disc (as drawn) on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  disc (as drawn) on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  drum (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  drum (as drawn) on 8" (R 0.10): the rotor turns true (its centroid 2.45 mm off the axle)
+  FAIL  drum (as drawn) on 8" (R 0.10): no rotor
+  FAIL  heel drums on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums on 8" (R 0.10): the rotor turns true (its centroid 2.45 mm off the axle)
+  FAIL  heel drums on 8" (R 0.10): no rotor
+  FAIL  heel drums, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums, cable on 8" (R 0.10): the rotor turns true (its centroid 3.45 mm off the axle)
+  FAIL  heel drums, cable on 8" (R 0.10): no rotor
+  FAIL  single discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs on 8" (R 0.10): the rotor turns true (its centroid 21.79 mm off the axle)
+  FAIL  single discs on 8" (R 0.10): the rotor - a turned annulus 40.1 mm thick, 27-73 mm (the rim's seat 51)
+  FAIL  single discs on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  single discs on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  single discs, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs, cable on 8" (R 0.10): the rotor turns true (its centroid 21.79 mm off the axle)
+  FAIL  single discs, cable on 8" (R 0.10): the rotor - a turned annulus 40.1 mm thick, 27-73 mm (the rim's seat 51)
+  FAIL  single discs, cable on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  single discs, cable on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  double discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  double discs on 8" (R 0.10): the rotor turns true (its centroid 23.05 mm off the axle)
+  FAIL  double discs on 8" (R 0.10): the rotor - a turned annulus 41.6 mm thick, 27-72 mm (the rim's seat 51)
+  FAIL  double discs on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  double discs on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): the rotor turns true (its centroid 32.36 mm off the axle)
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): the rotor - a turned annulus 48.5 mm thick, 32-106 mm (the rim's seat 75)
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  drum (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  drum (as drawn) on 6.00-6 (R 0.21): the rotor turns true (its centroid 3.48 mm off the axle)
+  FAIL  drum (as drawn) on 6.00-6 (R 0.21): no rotor
+  FAIL  heel drums on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums on 6.00-6 (R 0.21): the rotor turns true (its centroid 3.48 mm off the axle)
+  FAIL  heel drums on 6.00-6 (R 0.21): no rotor
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): the rotor turns true (its centroid 4.78 mm off the axle)
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): no rotor
+  FAIL  single discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs on 6.00-6 (R 0.21): the rotor turns true (its centroid 32.36 mm off the axle)
+  FAIL  single discs on 6.00-6 (R 0.21): the rotor - a turned annulus 48.5 mm thick, 32-106 mm (the rim's seat 75)
+  FAIL  single discs on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  single discs on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  single discs, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs, cable on 6.00-6 (R 0.21): the rotor turns true (its centroid 32.36 mm off the axle)
+  FAIL  single discs, cable on 6.00-6 (R 0.21): the rotor - a turned annulus 48.5 mm thick, 32-106 mm (the rim's seat 75)
+  FAIL  single discs, cable on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  single discs, cable on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  double discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  double discs on 6.00-6 (R 0.21): the rotor turns true (its centroid 37.59 mm off the axle)
+  FAIL  double discs on 6.00-6 (R 0.21): the rotor - a turned annulus 50.0 mm thick, 32-106 mm (the rim's seat 75)
+  FAIL  double discs on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  double discs on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): the rotor turns true (its centroid 36.68 mm off the axle)
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): the rotor - a turned annulus 53.2 mm thick, 34-120 mm (the rim's seat 85)
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): the rotor turns true (its centroid 3.90 mm off the axle)
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): no rotor
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): the backing plate over the drum's mouth, the wheel cylinder on it (73 mm)
+  FAIL  heel drums on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums on 26" tundra (R 0.33): the rotor turns true (its centroid 3.90 mm off the axle)
+  FAIL  heel drums on 26" tundra (R 0.33): no rotor
+  FAIL  heel drums on 26" tundra (R 0.33): the backing plate over the drum's mouth, the wheel cylinder on it (73 mm)
+  FAIL  heel drums, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums, cable on 26" tundra (R 0.33): the rotor turns true (its centroid 5.34 mm off the axle)
+  FAIL  heel drums, cable on 26" tundra (R 0.33): no rotor
+  FAIL  single discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs on 26" tundra (R 0.33): the rotor turns true (its centroid 36.68 mm off the axle)
+  FAIL  single discs on 26" tundra (R 0.33): the rotor - a turned annulus 53.2 mm thick, 34-120 mm (the rim's seat 85)
+  FAIL  single discs on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  single discs on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  single discs, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs, cable on 26" tundra (R 0.33): the rotor turns true (its centroid 36.68 mm off the axle)
+  FAIL  single discs, cable on 26" tundra (R 0.33): the rotor - a turned annulus 53.2 mm thick, 34-120 mm (the rim's seat 85)
+  FAIL  single discs, cable on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  single discs, cable on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  double discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  double discs on 26" tundra (R 0.33): the rotor turns true (its centroid 41.97 mm off the axle)
+  FAIL  double discs on 26" tundra (R 0.33): the rotor - a turned annulus 54.8 mm thick, 34-118 mm (the rim's seat 85)
+  FAIL  double discs on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  double discs on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    mutant "the caliper rides the spinning bag": 89 failures
+  FAIL  disc (as drawn) on 8" (R 0.10): 6132 triangles (budget 2600)
+  FAIL  single discs on 8" (R 0.10): 6132 triangles (budget 2600)
+  FAIL  single discs, cable on 8" (R 0.10): 6132 triangles (budget 2600)
+  FAIL  double discs on 8" (R 0.10): 7044 triangles (budget 4200)
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): 6132 triangles (budget 2600)
+  FAIL  single discs on 6.00-6 (R 0.21): 6132 triangles (budget 2600)
+  FAIL  single discs, cable on 6.00-6 (R 0.21): 6132 triangles (budget 2600)
+  FAIL  double discs on 6.00-6 (R 0.21): 7044 triangles (budget 4200)
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): 6132 triangles (budget 2600)
+  FAIL  single discs on 26" tundra (R 0.33): 6132 triangles (budget 2600)
+  FAIL  single discs, cable on 26" tundra (R 0.33): 6132 triangles (budget 2600)
+  FAIL  double discs on 26" tundra (R 0.33): 7044 triangles (budget 4200)
+  ok    mutant "the rotor blows the budget": 12 failures
+  FAIL  disc (as drawn) on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  disc (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  drum (as drawn) on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  drum (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  heel drums on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums, cable on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  heel drums, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  single discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs, cable on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  single discs, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  double discs on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  double discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  sailplane drum on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  sailplane drum on 8" (R 0.10): 288 triangles (budget 1400)
+  FAIL  sailplane drum on 8" (R 0.10): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+  FAIL  sailplane drum on 8" (R 0.10): its cam lever for the handle's cable
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  drum (as drawn) on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  drum (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  heel drums on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  single discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs, cable on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  single discs, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  double discs on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  double discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  sailplane drum on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  sailplane drum on 6.00-6 (R 0.21): 288 triangles (budget 1400)
+  FAIL  sailplane drum on 6.00-6 (R 0.21): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+  FAIL  sailplane drum on 6.00-6 (R 0.21): its cam lever for the handle's cable
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  heel drums on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums, cable on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  heel drums, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  single discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs, cable on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  single discs, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  double discs on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  double discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  sailplane drum on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  sailplane drum on 26" tundra (R 0.33): 288 triangles (budget 1400)
+  FAIL  sailplane drum on 26" tundra (R 0.33): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+  FAIL  sailplane drum on 26" tundra (R 0.33): its cam lever for the handle's cable
+  ok    mutant "the hardware in a new bag (a new draw)": 54 failures
+  FAIL  heel drums, cable on 8" (R 0.10): the cam lever on the backing plate (48 mm vs the plate's 48)
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): the cam lever on the backing plate (68 mm vs the plate's 68)
+  FAIL  heel drums, cable on 26" tundra (R 0.33): the cam lever on the backing plate (77 mm vs the plate's 77)
+  ok    mutant "the cable drum has no cam lever": 3 failures
+  FAIL  sailplane drum on 8" (R 0.10): nothing of the brake inside the tyre (brakehw 0.3 mm into it, -36 mm across)
+  FAIL  sailplane drum on 8" (R 0.10): the brake's record (sail, its port 1.14 R off the axle, inboard)
+  FAIL  sailplane drum on 8" (R 0.10): hidden in the hub (0.74 R)
+  FAIL  sailplane drum on 6.00-6 (R 0.21): hidden in the hub (0.51 R)
+  FAIL  sailplane drum on 26" tundra (R 0.33): hidden in the hub (0.37 R)
+  FAIL  sailplane drum on 26" tundra (R 0.33): its cam lever for the handle's cable
+  ok    mutant "the sailplane drum is not in the hub": 6 failures
+  FAIL  drum (as drawn) on 8" (R 0.10): the brake's record (drum, its port 0.56 R off the axle, inboard)
+  FAIL  heel drums on 8" (R 0.10): the brake's record (drum, its port 0.56 R off the axle, inboard)
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): the brake's record (disc, its port 0.50 R off the axle, inboard)
+  FAIL  drum (as drawn) on 6.00-6 (R 0.21): the brake's record (drum, its port 0.50 R off the axle, inboard)
+  FAIL  heel drums on 6.00-6 (R 0.21): the brake's record (drum, its port 0.50 R off the axle, inboard)
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): the brake's record (drum, its port 0.50 R off the axle, inboard)
+  FAIL  single discs on 6.00-6 (R 0.21): the brake's record (disc, its port 0.50 R off the axle, inboard)
+  FAIL  single discs, cable on 6.00-6 (R 0.21): the brake's record (disc, its port 0.50 R off the axle, inboard)
+  FAIL  double discs on 6.00-6 (R 0.21): the brake's record (double, its port 0.56 R off the axle, inboard)
+  FAIL  sailplane drum on 6.00-6 (R 0.21): the brake's record (sail, its port 0.50 R off the axle, inboard)
+  FAIL  sailplane drum, bicycle wheel on 6.00-6 (R 0.21): the brake's record (sail, its port 0.50 R off the axle, inboard)
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): the brake's record (drum, its port 0.50 R off the axle, inboard)
+  FAIL  heel drums on 26" tundra (R 0.33): the brake's record (drum, its port 0.50 R off the axle, inboard)
+  FAIL  heel drums, cable on 26" tundra (R 0.33): the brake's record (drum, its port 0.50 R off the axle, inboard)
+  FAIL  single discs on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
+  FAIL  single discs, cable on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
+  FAIL  double discs on 26" tundra (R 0.33): the brake's record (double, its port 0.50 R off the axle, inboard)
+  FAIL  sailplane drum on 26" tundra (R 0.33): the brake's record (sail, its port 0.50 R off the axle, inboard)
+  ok    mutant "the line's port low on the wheel": 19 failures
+SELFTEST: 7/7 mutants red
+GATE BRAKEDRAW: PASS
+=== APSMOOTH ===
+APSMOOTH - the game's flight, the game's day; thresholds: roll <= 6 deg (tail-up to lift-off), air (expert) <= 10 deg, level h rms <= 5 m (from the capture; past the plan <= 10 m), hands <= 15 /min, touch <= 1.35 Vs
+  ok   cub expert         roll   1.0 deg (tail-up -> lift-off) | air 15 s   0.6 deg
+  ok   cub club           roll   1.0 deg (tail-up -> lift-off) | air 15 s   0.8 deg (KNOWN: the persona air weave)
+  ok   cub student        roll   0.9 deg (tail-up -> lift-off) | air 15 s   1.5 deg (KNOWN: the persona air weave)
+  FAIL cub level          HOME,w3: completed, h rms 1.32 m (peak 4.99), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.82 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+  ok   jodel expert       roll   0.5 deg (tail-up -> lift-off) | air 15 s   1.3 deg
+  ok   jodel club         roll   0.6 deg (tail-up -> lift-off) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  ok   jodel student      roll   0.5 deg (tail-up -> lift-off) | air 15 s   2.3 deg (KNOWN: the persona air weave)
+  FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.55 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+  ok   c172 expert        roll   3.5 deg (whole roll) | air 15 s   1.2 deg
+  ok   c172 club          roll   3.6 deg (whole roll) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  ok   c172 student       roll   3.6 deg (whole roll) | air 15 s   3.0 deg (KNOWN: the persona air weave)
+  FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+  ok   rufus expert       roll   0.6 deg (tail-up -> lift-off) | air 15 s   4.0 deg
+  ok   rufus club         roll   0.6 deg (tail-up -> lift-off) | air 15 s   4.8 deg (KNOWN: the persona air weave)
+  ok   rufus student      roll   0.6 deg (tail-up -> lift-off) | air 15 s   6.3 deg (KNOWN: the persona air weave)
+  FAIL rufus level        HOME,w3: NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0 m (<= 10)
+  ok   mosquito expert    roll   1.0 deg (tail-up -> lift-off) | air 15 s   1.7 deg
+  ok   mosquito club      roll   1.0 deg (tail-up -> lift-off) | air 15 s   1.9 deg (KNOWN: the persona air weave)
+  ok   mosquito student   roll   1.2 deg (tail-up -> lift-off) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  FAIL mosquito level     HOME,w3: completed, h rms 25.34 m (peak 111.51), hands da/dr/de 73.03/17.62/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.62 s (worst 12.38 m; closing judged), past the plan 2.73 m (<= 10), 12.68 s never captured (judged)
+  INFO jodel HOME,w2      (w2 into the tailwind): completed, h rms 5.43 m, hands da/dr/de 4.74/5.92/2.96 /min, go-arounds 0, touch 1.09 Vs (never judged)
+  failures:
+    cub level: hands 20.54/min
+    jodel level: h rms 50.9
+    c172 level: hands 42.83/min
+    rufus level: not completed
+    mosquito level: h rms 25.34
+    mosquito level: hands 73.03/min
+GATE APSMOOTH: FAIL
+(exit code 1)
+=== ACCEPT ===
+THE LEGS (5 min, 75 % throttle, HOME + 300 m; TAS calm-air)        TAS km/h  VCruise (clamp)    flow           endurance flown / shakedown   range
+    cub                                                                   124.1   112.7 (129.4)      10.887 kg/h 15.12 L/h 178.6 min / 199 min   338.4 km (shakedown 375)
+    jodel                                                                 133.5   126.4 (150.8)      10.887 kg/h 15.12 L/h 198.4 min / 222 min   408.1 km (shakedown 467)
+    c172                                                                  199.1   192.2 (209.2)      26.569 kg/h 36.9 L/h  344.7 min / 385 min   1094.2 km (shakedown 1233)
+    metal                                                                 199.1   192.2 (209.2)      26.569 kg/h 36.9 L/h  344.7 min / 385 min   1094.2 km (shakedown 1233)
+  (the flights: 381 s wall on 4 processes; reports/evidence/ACCEPT/flights.json)
+  238 checks, 0 failed
+GATE ACCEPT: PASS
