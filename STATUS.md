@@ -1,12 +1,11 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T12:29:24Z (UTC)
+- updated: 2026-12-23T12:56:46Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
-- heat-impact-9 (from * Engines · heat, 4be3dbb70 = 49f4f2857 + the ring-0 fix, built): the same 6 gates at --jobs=1, then heat_real.js (rows 1,2,50,126,12,41,65,77,23,108,4) and heat_impact.js, node, one lane; HERE since 11:59Z beside glrdy-1 side m (2 cores free). out: claude/ci-results-heat-impact-9 Gates DONE 12:29Z: all 6 PASS (pushed); heat_real and the table next.
 - glrdy-1 (from * Pilot, the glider ready, LANDING): GLIDE, UNIFY, TOW, PILOT, PILOTMATRIX, WS109, TAKEOFF, WATERTANK, ULTRALIGHT, STOL at --jobs=2, then APSMOOTH alone with a 3 h runner copy; all node. Side p 6701f21ce on the baron-1 helper (since ~12:30Z); side m 30bc6dbc9 RUNNING HERE since 11:49Z. WORKER-9 writes the by-name comparison. out: claude/ci-results-glrdy-1
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 - planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): batch 2 DONE 22:38Z. b1's 13 so far: PASS 10 (COWL, COOL, JOIN, STOL, GEOPARITY, BENCH, UISMOKE, PARTS, GEN, SPECFIX); FAIL: ARCHETYPES (shards 2 and 3: Caravan-alike, Archaeopteryx-alike, LS4-alike circuits) and JOINPARITY (3: metal Cessna / twin floatplane node vs page mass); DERIVED NO VERDICT, shards 6, 8 and 17 CUT at 1800 s. Batch 3 (the other 64) and the DERIVED 6/8/17 re-runs (no timeout) MOVED at 08:00Z to the heads-1 helper (PAUSED there at ~09:35Z for the landing job's DERIVED shards, then resumed) (free after m1), so they don't wait for the landing run here; helper out: claude/ci-results-planes-ws518-b1-b3, merged into b1's summary by WORKER-9 at the end. out: claude/ci-results-planes-ws518-b1
@@ -17,6 +16,7 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- heat-impact-9 (from * Engines · heat, 4be3dbb70, built abac99de36fe): DONE 12:56Z. HEATNET, COOL, COWL, JOIN, STOL, BENCH all PASS; heat_real.js exit 0; heat_impact.js exit 0 (table.md). out: claude/ci-results-heat-impact-9
 - sgrdy-1 (from * Pilot, a ready's gate table; on the baron-1 helper): DONE. p df891633a and m 30bc6dbc9 both 13 PASS / 8 FAIL (rows). APSMOOTH was CUT on both, then re-run alone: FAIL on both. By name: no red row only on p, none only on m; every red is on both (UNIFY, TOW 0/3, PILOTMATRIX 6 regressed, TAKEOFF, APSMOOTH). out: claude/ci-results-sgrdy-1
 - heat-impact-8 (from * Engines · heat, 49f4f2857, built dd73cdf18167): DONE 11:48Z. HEATNET, COOL, COWL, JOIN, STOL, BENCH all PASS; heat_real.js exit 0; heat_impact.js exit 0 (table.md). out: claude/ci-results-heat-impact-8
 - reds-gear-fix (from * A0 REDS, 14200bc10 -> 419e47b2d, built): END 0. GATE DMGGEAR: FAIL after 3677 s, run to its end (attempt 2, unpaused). 6 FAIL rows: touchdowns at 1.0 / 1.5 / 2.27 m/s (gear FLD-S2TR, tail VF-S4TR, airframe VF-S4TL); the float nose-in WATER CASE 'nothing breaks (0 set)'; the float dig-in 150 km/h. Attempt 1 was CUT at the 3 h cap after WORKER-9's 52 min pause (attempt1/). out: claude/ci-results-reds-gear-fix
