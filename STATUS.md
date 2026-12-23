@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-23T16:24:45Z (UTC)
+- updated: 2026-12-23T16:33:53Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: wxmenu-full-1 (from * World · airfields, A0: land before the cut; claude/wx-menu-2 d08f48b61 build + core tier, 441 rows node-only)
-- last progress: 16:24Z [run_gates] 149/492 jobs done · running ROUTE/0 281 s, ROUTE/1 280 s, ROUTE/2 261 s | totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+- last progress: 16:33Z [run_gates] 157/492 jobs done · running TAXICLEAR/3 161 s, TAILSKIN 99 s, STICKERFIT 69 s | totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
 - queue: 1. wxmenu-full-m1 (from * World · airfields; master 30bc6dbc9, build + core tier, 440 rows node-only): RUNNING ON HELPER session_01RorUqFCui9LgLAoFtbC3uV (started 12:23Z; it pushes claude/ci-results-wxmenu-full-m1 itself), in parallel with wxmenu-full-1 here (each side ~12 h by the rows' wall hints on a 4-core box).
 2. ws546-chin (from * Pilot; 4 sides): given to helper session_01RorUqGFRYLBwAzwjJeTJiq, created 12:26Z but its START WAS REFUSED for a session limit; W8 asks it to start again from time to time. If it cannot start, W8 runs the job itself after wxmenu-full-1 (archiving the helper first).
 3. sl-1 (from * Pilot; (A) glider_probe x3 on 3d34a0df3; (B) 11 gates on p e59bd5eac / m 1e8ad5103): same, helper session_01RorUqF9WKKkprdAGyNxNgK, start refused for the limit.
