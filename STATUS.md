@@ -696,6 +696,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 23 Dec 00:56: A0's a0-skisnow-2 (SKIS x1 + SNOWMUDFX x3 interleaved, 7187fb26c vs master) sent to HELPER-A (idle; A0 had asked A directly); * Garage's ws533-rs to HELPER-D and car3-b to HELPER-E (both idle). Out branches as asked: claude/ci-results-a0-skisnow-2 / ws533-rs / car3-b. Here: car1-a running (branch side at _trailer_check), heatadv-1 next
 - 23 Dec 00:58: A0's a0-rt-fix-4 (WORKER-6c's backup: UISMOKE, UISMOKE-PHONE, UISMOKE-PHONEFLY, GARAGEFIRST, FRAMECOST, LIGHT, COMMITHYGIENE on 6cf0a0fea claude/a0-roundtrip) sent to HELPER-F (idle; A0 had asked HELPER-D directly, D has ws533-rs). Out: claude/ci-results-a0-rt-fix-4
 - * Garage: ws533-rs DONE on HELPER-D: claude/ci-results-ws533-rs 1c4ed67fd (out.txt word for word). car3-b keeps running on HELPER-E on ea07e76f9 and is pushed as is; the new tip 32a7512d9 runs as car3-c on HELPER-D now (in parallel), out claude/ci-results-car3-c. a0-rt-fix-4 pushed by HELPER-F at bf7178455 (checking)
+- correction: bf7178455 on claude/ci-results-a0-rt-fix-4 is WORKER-6c's own push from 00:14 (STOPPED: WRONG HEAD, no gates run), not HELPER-F's; F is told to commit on top of it (no force)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
