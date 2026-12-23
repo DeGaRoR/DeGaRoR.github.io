@@ -1,4 +1,4 @@
-RUNNING ws554a-g1 on c3d88c437: R1 and R2 done (not PASS on the branch: INSTANT, PHONETAP, DERIVED); next master 8dec759d6 for those three (INSTANT alone at --jobs=1, then PHONETAP, DERIVED at --jobs=2)
+RUNNING ws554a-g1 on c3d88c437: branch done; master 8dec759d6: INSTANT and PHONETAP done, DERIVED running
 
 built tree = c3d88c437 + an uncommitted build; not committed or pushed: WORKER-4 does not push to lane branches. version.json: {"build":"9aebc77e78ec","date":"2026-12-23T05:38:18.271Z"}
 
