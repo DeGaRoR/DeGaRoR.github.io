@@ -51,9 +51,12 @@ ck('every action names the sim.ctl field it drives, or null (an event)',
 ck('the solver\'s sign convention is carried by the yaw scale (dr>0 is nose LEFT)',
    byId.yaw && byId.yaw.scale === -1 && byId.pitch.scale === 1 && byId.roll.scale === 1);
 {
-  const codes = [];
-  for (const a of A) if (a.keys) for (const k in a.keys) codes.push(a.keys[k]);
-  ck('default key codes are unique', new Set(codes).size === codes.length);
+  // (CARS, the user 23 Dec: the car's actions are a LAYER of their own - read only while driving, the plane's only while flying -
+  //  so the codes are unique within each layer; the car's defaults are the drive's own arrows / A / C)
+  const codes = [], carCodes = [];
+  for (const a of A) if (a.keys) for (const k in a.keys) (a.car ? carCodes : codes).push(a.keys[k]);
+  ck('default key codes are unique (within the plane\'s layer, and within the car\'s)', new Set(codes).size === codes.length && new Set(carCodes).size === carCodes.length && carCodes.length >= 5);
+  codes.push(...carCodes);   // (the rest of the checks: both layers)
   ck('no default key is Space, Enter or Escape (they belong to the buttons and flyouts)',
      !codes.some(c => c === 'Space' || c === 'Enter' || c === 'Escape'));
   ck('defaults bind by KeyboardEvent.code (layout-independent), not by .key',
@@ -212,8 +215,17 @@ ck('head axes exist for the tracker that is not wired yet (six, pass-through)',
   // every action the model has is in one of the panel's groups (open them all: none is lost to the regrouping)
   for (const h of body.querySelectorAll('h3.grp')) if (!(h.className.indexOf('open') >= 0)) click(h.children[0]);
   const listed = new Set(rowsOf());
+  // (CARS: the car's actions on the Cars tab - the plane's tab lists none of them, the Cars tab none of the plane's)
+  const nav = document.getElementById('ctlTabs'), carTab = nav && nav.children.find(c => c.dataset && c.dataset.tab === 'car'), planeTab = nav && nav.children.find(c => c.dataset && c.dataset.tab === 'plane');
+  const planeOnly = J.ACTIONS.every(a => !a.car || !listed.has(a.id));
+  click(carTab);
+  for (const h of body.querySelectorAll('h3.grp')) if (!(h.className.indexOf('open') >= 0)) click(h.children[0]);
+  const carRows = rowsOf(), carOnly = carRows.length > 0 && carRows.every(id => J.ACTIONS.find(a => a.id === id).car);
+  for (const id of carRows) listed.add(id);
+  click(planeTab);
   const lost = J.ACTIONS.filter(a => !a.lab && !listed.has(a.id)).map(a => a.id);
   ck('HOTAS-1: every action is listed in a group' + (lost.length ? ' (lost: ' + lost.join(' ') + ')' : ''), lost.length === 0);
+  ck('CARS: the controls panel\'s tabs - Planes lists the plane\'s actions only, Cars the car\'s only (' + carRows.length + ' rows)', !!carTab && !!planeTab && planeOnly && carOnly && carRows.length >= 6);
   // HOTAS-3: the curve chip on an axis row, its editor (the graph, the controls), reset to default
   const pr = body.querySelector('.ctlRow[data-a="pitch"]'), cc = pr && pr.querySelector('button.curveChip');
   ck('HOTAS-3: an axis row carries its curve chip (pitch: smooth 0.50)', !!cc && /smooth 0\.50/.test(cc.textContent));
@@ -901,6 +913,27 @@ ck('re-engaging after a held bank does not nose over (the W14 note, flown)',
 // ---- verdict ------------------------------------------------------------------------
 const failed = Object.keys(checks).filter(k => !checks[k]);
 if (failed.length) console.log(`FAILED CHECKS:\n  ${failed.join('\n  ')}`);
+// CARS (the user 23 Dec: "a new tab 'cars' and dedicated mappable actions"): the car's actions, read while driving (INP.car)
+{
+  const I = API.make({}), run = (n) => { for (let i = 0; i < n; i++) I.update(1 / 60); };
+  ck('CARS: the car has its own actions (go, brake, steer, a pedal axis, the wheel, the view), defaults the drive\'s arrows / A / C',
+     ['carGo', 'carBrake', 'carSteer', 'carPedal', 'carHand', 'carView'].every(k => byId[k] && byId[k].car && byId[k].group === 'car' && byId[k].ctl === null) &&
+     I.bound('carGo')[0].code === 'ArrowUp' && I.bound('carBrake')[0].code === 'ArrowDown' && I.bound('carSteer')[0].pos === 'ArrowRight' && I.bound('carHand')[0].code === 'KeyA');
+  I.press('ArrowUp', true); I.press('ArrowRight', true); run(60);
+  let H = I.car();
+  ck('CARS: the arrows drive the car (go ' + H.acc.toFixed(2) + ', steer ' + H.steer.toFixed(2) + ', a hand on it: ' + H.take + ')', H.acc > 0.9 && H.steer > 0.5 && H.brk === 0 && H.take === true);
+  I.press('ArrowUp', false); I.press('ArrowRight', false); run(120);
+  I.setBinding('carGo', { dev: 'keyboard', type: 'key', code: 'KeyW' }); run(5);
+  I.press('ArrowUp', true); run(60); H = I.car();
+  const planeKey = H.acc === 0 && H.take === false && I.val('pitch') !== 0;
+  I.press('ArrowUp', false); I.press('KeyW', true); run(60); H = I.car();
+  ck('CARS: remapped to W, W drives the car (' + H.acc.toFixed(2) + ') and the plane\'s Up does not (it moves the plane\'s pitch only): ' + planeKey, H.acc > 0.9 && H.take && planeKey);
+  I.press('KeyW', false); run(60);
+  const old = JSON.parse(JSON.stringify(API.DEFAULTS)); for (const k of ['carGo', 'carBrake', 'carSteer', 'carPedal', 'carHand', 'carView']) delete old.bindings[k];
+  const n = API.normalise(old);
+  ck('CARS: a profile saved before the Cars tab takes the car\'s defaults beside the plane\'s own arrows (a layer of its own: no clash)',
+     n.bindings.carGo[0].code === 'ArrowUp' && n.bindings.carSteer[0].neg === 'ArrowLeft' && n.bindings.pitch[0].neg === 'ArrowUp' && n.bindings.carHand[0].code === 'KeyA' && n.bindings.apToggle[0].code === 'KeyA');
+}
 console.log(`${Object.keys(checks).length - failed.length}/${Object.keys(checks).length} checks`);
 const pass = failed.length === 0;
 console.log(pass ? 'GATE INPUT: PASS' : 'GATE INPUT: FAIL');
