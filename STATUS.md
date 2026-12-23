@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T15:26:59Z (UTC)
+- updated: 2026-12-23T15:27:32Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: pilot-bs-b bsC (* Pilot, release red; 2c44e1094; local build; alone)
-- last progress: 2026-12-23T15:26:59Z bs3/bs4 DONE (WS109 FAIL both); Pilot's bsC/bsD now; a0-cut4-1 paused at L08, resumes after
+- running: pilot-bs-b-bsC (* Pilot (release red; bsC = 26ee03a39 + b180fa2d6 cherry-picked ALONE; Pilot's amendment, in place of bs3/bs4); ref 2c44e1094)
+- last progress: 2026-12-23T15:27:32Z pilot-bs-b-bsC: ready, gates next
 
 ## Queue (in order)
 RUNNING ALONE (one lane): pilot-bs-b bsC then bsD (* Pilot, release red), from 15:3xZ; then a0-cut4-1 resumes from L08.
