@@ -1,6 +1,7 @@
 wxmenu-full-1 (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
 
 build: 068c1501cb55 build exit 0
+retry_INSTANT.log: (no GATE line)  (running)
 
 COVERIDLE PASS   [GATE COVERIDLE: PASS]
 NIGHTVISIBILITY PASS   [GATE NIGHTVISIBILITY: PASS]
@@ -666,3 +667,7 @@ IMPSHARE SKIPPED-BROWSER   [_impshare_check.js -> page_rig.js launches Chrome/pl
 PAGERIG SKIPPED-BROWSER   [_pagerig_check.js -> page_rig.js launches Chrome/playwright]
 LAZY SKIPPED-BROWSER   [_lazy_check.js -> _lazy_check.js launches Chrome/playwright]
 BENCHTIME SKIPPED-TIMING   [_benchtime_check.js: wall-clock limits, process.hrtime]
+
+NOTES (W8):
+- UISMOKE-PHONEFLY: its own GATE line in this run reads 'GATE UISMOKE: FAIL' (on this ref the --phonefly row prints the name UISMOKE), after 'Error: the phone test flight is not on the test field (flat true)' at test_ui_smoke.js:584 - a FAIL verdict from the gate's own line, not a no-verdict. (REDS' reds-phonefly-1, 9ec1d4cba, fixes that row on master: UISMOKE-PHONEFLY PASS there.)
+- The battery's NO VERDICTs: DMGGEAR '[spawn error] ETIMEDOUT after 1800000 ms' (it ran alone, weight 3); INSTANT and STRIPINC '(exit code null)' - killed: the kernel's OOM killer fired three times during the run (15 GB, no swap, --jobs=3). Retried ONCE each alone (A0's default 3): INSTANT, STRIPINC via run_gates --only=<id> --jobs=1; DMGGEAR uncapped (GATES_CORE=1 node _dmg_gear_check.js, cwd tools, as run_gates spawns it). Retry verdicts below, from each retry log's own GATE line.
