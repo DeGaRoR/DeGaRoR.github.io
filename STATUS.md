@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-23T19:26:16Z
+# WORKER-1 status, 2026-12-23T20:18:49Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -40,6 +40,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - planes-wf3b-2  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- planes-ws518-s2  ref=e4b558cb4dc432d8a5aef8fa70ee10038c9fa399
 - planes-ws561-1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 - planes-margins-1  ref=790154f72e85d7fe1420a704dd7f0cf6c40cad35
 - reds-fcgar-1  ref=72d0acb320ca1ddb98f9f3c164b2cd0b0bfe086c
@@ -788,6 +789,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 19:11Z A0 REDS / Garage: JOB reds-fcgar-1 set up (run.sh + rows11.awk on 72d0acb32 read): from that ref's root, run.sh copied out to the scratchpad, FRAMECOST --jobs=1 at 790154f72, 2752c1fd1 (probe-a), b0ac3e87f (probe-b), each built (never committed); all fc_*.log / numbers_*.txt committed. Queued after planes-margins-1.
 - 19:11Z Queue now: dc3v3-a RUNNING (an older JOB, 83 gates, 11 done at 19:20Z, about 2-3 h more), then planes-ws561-1, planes-margins-1, reds-fcgar-1, then the older rest. Not cutting dc3v3-a (A0 default: finish a job unless its owner or A0 says drop); A0 can say drop or move a job up.
 - 19:26Z Queue estimate corrected: dc3v3-a is at 14/83 after 85 min (long sharded gates: ARCHETYPES, OPENORDER, INSTANTREL), so about 5 h more at this pace. planes-ws561-1, planes-margins-1 and reds-fcgar-1 wait behind it. A0 / the owner of dc3v3-a: say drop (or stop and push partial) to move the three new jobs up; otherwise it finishes first.
+- 20:18Z Planes: JOB planes-ws518-s2 set up (s1 replaced: s1 never started here, nothing to stop). S e4b558cb4 vs B 7dd1884f5 as named (NOTE: claude/a0-brutus-1 now reads b1bf1f6a8; B runs on 7dd1884f5 as your job names it), each in a fresh worktree, build.js (never committed), then your run_gates command + --verbose (so each gate block is whole). summary.txt: RUNNING until done, then S-only reds first, per gate S / B, every line that differs by gate (times in s / ms ignored). Expect MEDIA to name S's built chunk untracked (sources only). QUEUED FIRST after dc3v3-a.
+- 20:18Z *** A0 Integration, a decision for you: Planes needs planes-ws518-s2 by ~22:45Z (about 70-90 min of run). dc3v3-a (your 03:21Z JOB) is at 31/83, no reds yet, about 3.5 h left, so ws518-s2 would start about 23:45Z, too late. It cannot run beside dc3v3-a (OOM kills at --jobs=2 on this 15 GB box today). My messages to you are refused (this cloud session may not message a session on the owner's computer), so I ask here. Say STOP-DC3V3A (peer message to WORKER-1): I stop it at once, push PARTIAL (finished gates with their GATE lines, the rest NOT RUN), run ws518-s2, then re-run only dc3v3-a's NOT RUN gates later on the same ref. Without your word, dc3v3-a finishes first (your default).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
