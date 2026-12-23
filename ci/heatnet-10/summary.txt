@@ -1,4 +1,4 @@
-COUNTS 297 PASS / 32 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 113 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 303 PASS / 32 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 107 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -837,12 +837,18 @@ PREMRASTER       line55  PASS
     GATE PREMRASTER: PASS
 PREMCOOK         line55  PASS
     GATE PREMCOOK: PASS
-COOKRETRY        line56  PENDING
-TARR             line56  PENDING
-BC7              line56  PENDING
-TOWNKIT          line56  PENDING
-KITHOST          line56  PENDING
-CITYHOST         line56  PENDING
+COOKRETRY        line56  PASS
+    GATE COOKRETRY: PASS
+TARR             line56  PASS
+    GATE TARR: PASS
+BC7              line56  PASS
+    GATE BC7: PASS
+TOWNKIT          line56  PASS
+    GATE TOWNKIT: PASS
+KITHOST          line56  PASS
+    GATE KITHOST: PASS
+CITYHOST         line56  PASS
+    GATE CITYHOST: PASS
 METKIT           line57  PENDING
 CITYCOOK         line57  PENDING
 FLOWNBAKE        line57  PENDING

@@ -1,0 +1,95 @@
+$ GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COOKRETRY,TARR,BC7,TOWNKIT,KITHOST,CITYHOST
+start 2026-12-23T17:22:40Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
+[run_gates] 2/6 jobs done · running COOKRETRY 30 s, TOWNKIT 29 s
+[run_gates] 3/6 jobs done · running COOKRETRY 60 s, KITHOST 23 s
+[run_gates] 4/6 jobs done · running COOKRETRY 90 s, CITYHOST 23 s
+[run_gates] 5/6 jobs done · running COOKRETRY 120 s
+[run_gates] 5/6 jobs done · running COOKRETRY 150 s
+=== COOKRETRY ===
+GATE COOKRETRY
+1. the readers, 800 cells of the variant town
+  ok   the island loader is in index.html
+  ok   the page, nothing refused: every cell, no file asked again (asked 820, refused 0, again 0, never came 0, cells left out 0)
+  ok   the page, one cell refused once (503): every cell there (asked 820, refused 1, again 1, never came 0, cells left out 0)
+  ok   the page, one cell cut half way, then no answer: there on the third ask (asked 820, refused 1, again 2, never came 0, cells left out 0)
+  ok   the page, one cell refused for good: that one left out after 3 asks, the other 799 there (asked 820, refused 1, again 2, never came 1, cells left out 1)
+  ok   the page, one cell not there (404): asked once, left out (asked 820, refused 0, again 0, never came 0, cells left out 1)
+  ok   the page, an island file and both manifests refused once: the island and every cell there (asked 820, refused 3, again 3, never came 0, cells left out 0)
+  ok   the page, every cell refused: no cook, the island and the houses' tallies still there (asked 820, refused 800, again 1600, never came 800, cells left out 800)
+  ok   the flight worker, nothing refused: every cell, no file asked again (asked 811, refused 0, again 0, never came 0, cells left out 0)
+  ok   the flight worker, one cell refused once (503): every cell there (asked 811, refused 1, again 1, never came 0, cells left out 0)
+  ok   the flight worker, one cell cut half way, then no answer: there on the third ask (asked 811, refused 1, again 2, never came 0, cells left out 0)
+  ok   the flight worker, one cell refused for good: that one left out after 3 asks, the other 799 there (asked 811, refused 1, again 2, never came 1, cells left out 1)
+  ok   the flight worker, one cell not there (404): asked once, left out (asked 811, refused 0, again 0, never came 0, cells left out 1)
+  ok   the flight worker, an island file and both manifests refused once: the island and every cell there (asked 811, refused 3, again 3, never came 0, cells left out 0)
+  ok   the flight worker, every cell refused: no cook, the island still there (asked 811, refused 800, again 1600, never came 800, cells left out 800)
+  ok   the house worker, nothing refused: every cell
+  ok   the house worker, one cell refused: the other 799 there
+  ok   the house worker, every cell refused: no cook
+  ok   a refused file waits before it is asked again (1428 ms on average, 3216 waits)
+  ok   the flight log's header carries the counts (worldFetch)
+2. the ground
+  ok   the full cook: 800 cells taken of 800
+  ok   a cell under the middle of a strip (w2 at 2,-1) and one at the patch's edge (-16,-93, 215 tiles, two sides open)
+  ok   the middle of the strip w2 missing: 24000 points: 0 inside differ from the ground without a cook, 0 outside from the full cook, worst 0.0152 mm, step at the border 0.0150 mm, 0 surfaces, 0 holes
+  ok   the patch's edge missing: 24000 points: 0 inside differ from the ground without a cook, 0 outside from the full cook, worst 0.0147 mm, step at the border 0.0156 mm, 0 surfaces, 0 holes
+  ok   every cell missing: the ground without a cook, bit for bit (24000 points, 0 differ)
+3. the controls
+  ok   the missing cell's ground 1 cm off is seen (worst 10.01 mm, step 10.01 mm)
+  ok   the old rule (no catch of a cell's own) loses every cell to one refusal, and is seen (page 0, flight worker 0 cells)
+GATE COOKRETRY: PASS
+=== TARR ===
+86/86 checks
+GATE TARR: PASS
+=== BC7 ===
+ok   2 1024 flat blocks: at most 1 level(s) off
+  ok   3 smooth ramps: 0.64 levels off on average, 3 at most
+  ok   4 painted boards: 48.2 dB, no alpha lost
+  ok   1 the blocks read back, 3072 of mode 6
+  ok   5 8 mips to 1 x 1, each the average of the one above (0 off)
+  ok   7 packed three times over (2, 4 and 3 maps in another order): the whole stack each time, 4 layers compressed for 4 maps
+  ok   6 the worker's own source packs 5 mips of 3 layers, in their order, the normals raw
+GATE BC7: PASS
+=== TOWNKIT ===
+sown 427 plots + 69 outbuildings; 33 archetypes; pack 4.50 MB gz; table 496 x 32 B  (29.9 s)
+  NOTE the committed pack 2e8c3968b3e6 is older than the generator (53a3205c174c): re-bake with tools/town_kit.js --media when the kit is next shipped
+  Metlakatla 381 of 381 plots, the village 46 of 46, outbuildings 69 of 69; nudged 1, mirrored 250
+  35.6 s
+GATE TOWNKIT: PASS
+=== KITHOST ===
+the kit: 33 archetypes, 496 records (28.6 s)
+  D 1984 corners on the terrain, worst 0.53 cm (250 mirrored, 281 stretched records)
+  F REPORT: 139 of 427 kit houses wear exactly their unique house's texture sets and paint; the sets that differ (C3a's 48 finish sets): trimSet 140, roofSet 188, deckSet 142, floorSet 171, wallSet 128, postSet 118, stoneSet 63
+  G the full table: batch 2 meshes / 531 instances; instanced 312 meshes; 312 geometries, 1196350 vertices, 35.7 MB of vertex + index data, 489 looks, built in 603 ms
+  64/64 checks, 30.2 s
+GATE KITHOST: PASS
+=== CITYHOST ===
+A the ring: 3000 items, 4000 frames, 1520 rebuilds, 99 items looked at a rebuild
+  the world: 33 archetypes, 496 kit table records; the cities: the fixture (13 cells, 496 kit rows, 992 props, 1101 KB raw, 5.88 x 20.66 km); the pack metlakatla v2 (13 cells, 439 kit rows, 3760 props, 1455 KB raw, 3.05 x 1.32 km) (1.0 s)
+  B the kit ring: 7380 frames; the full walk visits 496 houses a frame, the ring 0 from 4 km
+  C the census [the fixture]: 27 Object3Ds for 496 kit rows and 992 props in 13 cells (bound 86); far draws 13, far triangles 4960; built in 492 ms
+  D the visits [the fixture]: 682 far frames, 0 rows / props and 0 cells visited
+  F the switch [the fixture]: 7380 frames, 84 cell switches, up to 10 near cells and 17685 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the fixture]: toward 291 of 514 props, 11202 of 14422 lots, away 102 of 514 props, 4214 of 14422 lots, away, low 13 of 514 props, 4214 of 14422 lots, toward, low 16 of 514 props, 11594 of 14422 lots, toward again 291 of 514 props, 11594 of 14422 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the fixture]: 27650 rows (26705 fence pieces, 91 old stretches, 854 worn grounds), 8 instanced meshes, up to 17246 rows drawn near (lotFar 400 m), 0 far
+  C the census [the pack metlakatla v2]: 149 Object3Ds for 439 kit rows and 3760 props in 13 cells (bound 378); far draws 13, far triangles 6424; built in 560 ms
+  D the visits [the pack metlakatla v2]: 1489 far frames, 0 rows / props and 0 cells visited
+  F the switch [the pack metlakatla v2]: 5098 frames, 96 cell switches, up to 13 near cells and 33210 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the pack metlakatla v2]: toward 1635 of 2756 props, 22456 of 28061 lots, away 476 of 2756 props, 11042 of 28061 lots, away, low 69 of 2756 props, 11042 of 28061 lots, toward, low 66 of 2756 props, 23297 of 28061 lots, toward again 1635 of 2756 props, 23297 of 28061 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the pack metlakatla v2]: 36032 rows (29498 fence pieces, 2031 old stretches, 4503 worn grounds), 27 instanced meshes, up to 32771 rows drawn near (lotFar 400 m), 0 far
+  E allocation, bytes a tick over 20 000 ticks: the fixture far 0.11 / near 0.08, the pack metlakatla v2 far 0.08 / near 0.08; kit ring far 0.08, ring idle 0.08
+  101 checks (14.7 s)
+GATE CITYHOST: PASS
+
+──────── summary ────────
+COOKRETRY PASS   172.8 s
+TARR      PASS     1.1 s
+BC7       PASS     0.2 s
+TOWNKIT   PASS    35.9 s
+KITHOST   PASS    30.3 s
+CITYHOST  PASS    24.8 s
+total            265.1 s
+wall             172.8 s  (jobs 2)
+
+BATTERY: PASS
+rc=0 end 2026-12-23T17:25:43Z
