@@ -1,10 +1,9 @@
-# WORKER-2 status, 2026-12-23 12:30Z
+# WORKER-2 status, 2026-12-23 12:41Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **a0-reds2-ws109**, started 11:34Z: RUNNING a0-reds2-ws109 (A0 Assist, via HELPER-A): GATE WS109's jodel:w4 rows at the 3 merges that touch src/core, then the card again (a repeat); step1 18d5a4780b22452d54b265a985db8ecf31160f29 HEAD checked; built in place, exit 0 (not committed); step2 9cf43f26d645332a6ae750bc7922abcc76abec67 HEAD c
-- **zones-cook2-m/widened-a2**, started 12:30Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -818,6 +817,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - zones-cook2-m WIDENED by World: (a) master dfbb58b97 (today's tip) and (b) world/zones-abba 01b651b92 (zones a30690e35 merged onto it), each built then PREMCOOK, PREMISES, ZONES --jobs=1, PREMCOOK rows word for word incl. ok rows. Queued right after the first run (master 30bc6dbc9, PREMISES PASS, PREMCOOK running), which is kept in the folder. One push per tree to claude/ci-results-zones-cook2-m, the last 'DONE'
 - zones-cook2-m first run DONE 12:19 (master 30bc6dbc9; claude/ci-results-zones-cook2-m 0cfcb9e6e): PREMISES PASS, PREMCOOK PASS. The words 'worst 47.0 mm at (49.3, -10603.4)' are on master too, but as an ok row: master's PREMCOOK marks the row before it 'PARKED (the user, 20 Dec) inside a bumpy strip: worst 142.0 mm at (731.9, -404.1) (<= 120 mm ...)', while world/zones' (re-cook tree) prints that row unparked and the 47 mm row as FAIL; i.e. the re-cook's PREMCOOK red comes from the bumpy strip's PARKED mark that world/zones lacks, not from the 47 mm. Same 9 dress-site errors on master (printed 3 times = 27 lines). Widened run ((a) master dfbb58b97, (b) zones-abba 01b651b92) started 12:19
 - zones-cook2-m widened: (b) world/zones-abba 01b651b92: PREMISES, ZONES, PREMCOOK PASS (the bumpy strip PARKED as on master; the 47 mm row ok). (a) master dfbb58b97: try 1 refused at once ('unknown gate id(s) in --only: ZONES': no ZONES gate on master = ENV); rerunning (a) with PREMCOOK,PREMISES since 12:30. Pushed so far a6ec9629c (its DONE line was early: (a) had no verdicts); the rerun pushes again
+- zones-cook2-m DONE 12:41 (widened; claude/ci-results-zones-cook2-m 99f333e05): (a) master dfbb58b97: PREMISES PASS, PREMCOOK PASS (ZONES not a gate there = ENV); (b) world/zones-abba 01b651b92: PREMISES, ZONES, PREMCOOK PASS. Both: the bumpy strip PARKED, the 47 mm row ok. (b)'s cook is current on the newer master: 'the record is the one cooked' ok for default (c3929556a2a152ee) and town (80e621cb2e8b576b); 776 cells taken, 117 refused (master 115). First run on 30bc6dbc9 kept in the folder
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -826,6 +826,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| zones-cook2-m/widened-a2 | 12:41 | end |  |
 | zones-cook2-m/widened | 12:30 | end |  |
 | zones-cook2-m | 12:19 | end | DONE zones-cook2-m (* World): master 30bc6dbc9c454b9a806e1f44de43fb22984d394e, PREMCOOK + PREMISES (the master side of zones-cook2); ref 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master), HEAD checked; build: exit 0, wall 3 s (not committed); gates: exit 0, wall 620 s (124 = cut at 6000 s); end 2026-12-23T12:19:09Z; GATE lines:; GATE PREMISES: PASS; GATE PREMCOOK: PASS; FAIL rows (word for word):; 'worst 47.0 mm at (49.3, -10603.4)' on master: YES, the same words; premises dress site errors (27 lines): |
 | zones-cook2 | 12:08 | end | DONE zones-cook2 (* World, moved from WORKER-3 by A0): re-cook a30690e357e307852d3b16ae7955b8e28c589e0e on world/zones (was edc1cbb27f3707c6a905172491cd00f371046efc); ref edc1cbb27f3707c6a905172491cd00f371046efc (world/zones), HEAD checked; world/zones on origin was edc1cbb27f3707c6a905172491cd00f371046efc at start; build: exit 0, wall 3 s (node tools/build.js); premises_cook: exit 0, wall 453 s (node tools/premises_cook.js --island jolene); city_cook: exit 0, wall 22 s (node tools/city_cook.js); re-cook commit a30690e357e307852d3b16ae7955b8e28c589e0e (parent edc1cbb27f3707c6a905172491cd00f371 |
