@@ -1,0 +1,75 @@
+DONE   glider_prop x5 rc=0; self x4 rc=0 (the --cage diameter now taken: PROP D 1.17 on the 1.17 runs)   (c8e2902450f77695726a934c37a75dd7907475cc, built)
+
+clearances (glider_prop.js, the disc's two GROUND rows, word for word):
+  D 0.95: on the skid (the run):  0.134 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg) | tail down (rotation):   -0.186 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+  D 1.05: on the skid (the run):  0.084 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg) | tail down (rotation):   -0.233 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+  D 1.10: on the skid (the run):  0.059 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg) | tail down (rotation):   -0.257 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+  D 1.17: on the skid (the run):  0.024 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg) | tail down (rotation):   -0.290 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+  D 1.25: on the skid (the run):  -0.016 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg) | tail down (rotation):   -0.327 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+
+self take-off runs:
+  0.95_HOME___nolw: PROP maker D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 2 | 29.4 LIFT-OFF 12.8 m/s, 1164 m from the start | 129.9 BREAK x1 (total 1) agl 194.7 V 17.4 gPeak 1.5 first {"beam":536,"cls":"tail","t":131.94008333576107,"seam":"fittin | END archae self: phase CROSSWIND, outcome null
+  0.95_w23: PROP maker D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 2 | 16.9 LIFT-OFF 12.5 m/s, 8245 m from the start | 73.5 BREAK x1 (total 1) agl 95.6 V 19.0 gPeak 1.5 first {"beam":582,"cls":"tail","t":75.5338333345605,"seam":"fitting"," | END archae self: phase CROSSWIND, outcome null
+  1.17_HOME___nolw: PROP maker D 1.17 P 11.8 kW: Tstatic 342 N, kV2 0.0621 V1 86.3; T at 10 / 15 / 2 | 35.9 PHASE ABORT agl 0 V 9.2 |  | END archae self: phase STOPPED, outcome rejected-takeoff
+  1.17_w23: PROP maker D 1.17 P 11.8 kW: Tstatic 342 N, kV2 0.0621 V1 86.3; T at 10 / 15 / 2 | 15.4 LIFT-OFF 12.7 m/s, 8252 m from the start |  | END archae self: phase DOWNWIND, outcome null
+  (the 1.17 HOME --nolw run aborts at 35.9 s at V 9.2 m/s, never lifts off, and stops; the 1.17 w23 run lifts off at 15.4 s and is still flying, in DOWNWIND, when T=300 ends, no break)
+
+== the command's stdout, unedited:
+D 0.95 rc=0
+DISC archae cw_propD 0.95: drawn radius 0.475 m (D 0.950), hub x 0.000 y -0.033 z 0.471, blades fore-aft 0.436..0.505
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.508 z 0.471):
+  on the skid (the run):  0.134 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  tail down (rotation):   -0.186 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+D 1.05 rc=0
+DISC archae cw_propD 1.05: drawn radius 0.525 m (D 1.050), hub x 0.000 y -0.033 z 0.471, blades fore-aft 0.436..0.505
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.558 z 0.471):
+  on the skid (the run):  0.084 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  tail down (rotation):   -0.233 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+D 1.10 rc=0
+DISC archae cw_propD 1.10: drawn radius 0.550 m (D 1.100), hub x 0.000 y -0.033 z 0.471, blades fore-aft 0.436..0.505
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.583 z 0.471):
+  on the skid (the run):  0.059 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  tail down (rotation):   -0.257 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+D 1.17 rc=0
+DISC archae cw_propD 1.17: drawn radius 0.585 m (D 1.170), hub x 0.000 y -0.033 z 0.471, blades fore-aft 0.437..0.505
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.618 z 0.471):
+  on the skid (the run):  0.024 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  tail down (rotation):   -0.290 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+D 1.25 rc=0
+DISC archae cw_propD 1.25: drawn radius 0.625 m (D 1.250), hub x 0.000 y -0.033 z 0.471, blades fore-aft 0.437..0.505
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.658 z 0.471):
+  on the skid (the run):  -0.016 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  tail down (rotation):   -0.327 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+self D 0.95 HOME --nolw rc=0
+SPEC engines [{"type":"a65_sensenich74","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1379111894549565,"y":0.39822142939184174,"z":0,"custom":{"mass":7.07609514901394,"powerW":11803.96754050795,"rpm":2600,"gear":1,"torque":43.35368728080283,"aspiration":"electric","family":"electric","cooling":"air
+DEF powerplant a65_sensenich74 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":11803.96754050795}
+PROP maker D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel none
+  29.4 LIFT-OFF 12.8 m/s, 1164 m from the start
+  29.4 PHASE LIFTOFF agl 1 V 12.8
+ 129.9 BREAK x1 (total 1) agl 194.7 V 17.4 gPeak 1.5 first {"beam":536,"cls":"tail","t":131.94008333576107,"seam":"fitting","grp":5,"how":"kink"}
+ 129.9 CRASHED: a tail member broke at 131.95000000242638
+self D 0.95 w23 rc=0
+SPEC engines [{"type":"a65_sensenich74","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1379111894549565,"y":0.39822142939184174,"z":0,"custom":{"mass":7.07609514901394,"powerW":11803.96754050795,"rpm":2600,"gear":1,"torque":43.35368728080283,"aspiration":"electric","family":"electric","cooling":"air
+DEF powerplant a65_sensenich74 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":11803.96754050795}
+PROP maker D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel fitted
+  16.9 LIFT-OFF 12.5 m/s, 8245 m from the start
+  16.9 PHASE LIFTOFF agl 1 V 12.5
+  73.5 BREAK x1 (total 1) agl 95.6 V 19.0 gPeak 1.5 first {"beam":582,"cls":"tail","t":75.5338333345605,"seam":"fitting","grp":5,"how":"kink"}
+  73.5 CRASHED: a tail member broke at 75.5500000012277
+self D 1.17 HOME --nolw rc=0
+SPEC engines [{"type":"a65_sensenich74","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1379111894549565,"y":0.39822142939184174,"z":0,"custom":{"mass":7.07609514901394,"powerW":11803.96754050795,"rpm":2600,"gear":1,"torque":43.35368728080283,"aspiration":"electric","family":"electric","cooling":"air
+DEF powerplant a65_sensenich74 spec.prop {"pitch":"maker","pitchUsed":"maker","D":1.17,"powerW":11803.96754050795}
+PROP maker D 1.17 P 11.8 kW: Tstatic 342 N, kV2 0.0621 V1 86.3; T at 10 / 15 / 20.8 m/s 336 / 328 / 315 N; launch wheel none
+END archae self: phase STOPPED, outcome rejected-takeoff; at HOME (957 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases ABORT>STOPPED
+self D 1.17 w23 rc=0
+SPEC engines [{"type":"a65_sensenich74","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1379111894549565,"y":0.39822142939184174,"z":0,"custom":{"mass":7.07609514901394,"powerW":11803.96754050795,"rpm":2600,"gear":1,"torque":43.35368728080283,"aspiration":"electric","family":"electric","cooling":"air
+DEF powerplant a65_sensenich74 spec.prop {"pitch":"maker","pitchUsed":"maker","D":1.17,"powerW":11803.96754050795}
+PROP maker D 1.17 P 11.8 kW: Tstatic 342 N, kV2 0.0621 V1 86.3; T at 10 / 15 / 20.8 m/s 336 / 328 / 315 N; launch wheel fitted
+  15.4 LIFT-OFF 12.7 m/s, 8252 m from the start
+  15.4 PHASE LIFTOFF agl 1 V 12.7
+END archae self: phase DOWNWIND, outcome null; at w23 (1546 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND

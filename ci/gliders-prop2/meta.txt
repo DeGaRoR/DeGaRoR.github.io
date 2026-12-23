@@ -1,0 +1,8 @@
+HEAD c8e2902450f77695726a934c37a75dd7907475cc
+start 2026-12-23T00:35:30Z
+build: build exit 0, never committed; build 9a7796da3705
+end 2026-12-23T01:00:40Z
+HEAD check: match
+ref c8e290245 (origin/claude/gliders-wip); node tools/build.js in the throwaway worktree (never committed; build.log)
+cmd (from flyDiy/, nice 5): mkdir -p ci/gliders-prop2 && export FLYDIY_JOIN_NOCACHE=1 && for D in 0.95 1.05 1.10 1.17 1.25; do node tools/glider_prop.js archae --D=$D > ci/gliders-prop2/prop_$D.log 2>&1; echo "D $D rc=$?"; head -16 ci/gliders-prop2/prop_$D.log | cut -c1-260; done; for D in 0.95 1.17; do for v in "HOME --nolw" "w23"; do n=$(echo $D $v | tr " -" "__"); timeout 900 node tools/glider_probe.js archae self $v --cage=cw_propD:$D --T=300 --trace --dt=1 > ci/gliders-prop2/self_$n.log 2>&1; echo "self D $D $v rc=$?"; grep -E "^SPEC|^DEF|^PROP|LIFT|BREAK|END|CRASH|Error" ci/gliders-prop2/self_$n.log | head -7 | cut -c1-300; done; done
+nproc 4; node v22.23.5

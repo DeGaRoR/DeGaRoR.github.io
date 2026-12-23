@@ -1,0 +1,50 @@
+SPEC engines [{"type":"a65_sensenich74","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1379111894549565,"y":0.39822142939184174,"z":0,"custom":{"mass":7.07609514901394,"powerW":11803.96754050795,"rpm":2600,"gear":1,"torque":43.35368728080283,"aspiration":"electric","family":"electric","cooling":"air","cgAft":0.13,"name":"custom Outrunner electric 12 kW"},"sense":1}] prop {"pitch":"maker","D":1.17,"blades":2,"material":"carbon","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 41 engModel undefined cw_propD 1.17
+DEF powerplant a65_sensenich74 spec.prop {"pitch":"maker","pitchUsed":"maker","D":1.17,"powerW":11803.96754050795}
+PROP maker D 1.17 P 11.8 kW: Tstatic 342 N, kV2 0.0621 V1 86.3; T at 10 / 15 / 20.8 m/s 336 / 328 / 315 N; launch wheel none
+WING stall AoA 15.7 deg (incidence 1.5 deg), Vs 11.5 m/s
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.5 m/s, engines 1, damage on; to HOME Jolene AFB 13/31 (2325 m , elev 32)
+REST lowest node 132 at 0.100 m above the ground; wheels on ground 2; pitch -8.0 deg
+   0.0 PHASE ROLL agl 0 V 0.1
+   0.0   h 0 V 0.1 vs 0.0 pitch -8 bank 1 aoa -139.1 (-887% of stall) V/Vs 0.01 q 0.0 nz 1.00 de 0.02 thr 0.00 to 1149 m
+   1.0   h 0 V 0.1 vs 0.0 pitch -8 bank 3 aoa -16.9 (-108% of stall) V/Vs 0.01 q 1.6 nz 1.01 de 0.02 thr 1.00 to 1149 m
+   2.0   h 0 V 0.2 vs -0.0 pitch -8 bank 10 aoa -0.1 (-0% of stall) V/Vs 0.02 q 0.5 nz 0.99 de 0.02 thr 1.00 to 1149 m
+   3.0   h 0 V 0.3 vs -0.0 pitch -7 bank 11 aoa 4.0 (25% of stall) V/Vs 0.03 q -0.6 nz 0.97 de 0.02 thr 1.00 to 1148 m
+   4.0   h 0 V 0.4 vs -0.0 pitch -7 bank 11 aoa 1.6 (10% of stall) V/Vs 0.03 q -0.1 nz 0.98 de 0.02 thr 1.00 to 1148 m
+   5.0   h 0 V 0.4 vs 0.0 pitch -7 bank 11 aoa 1.6 (10% of stall) V/Vs 0.04 q 0.1 nz 0.98 de 0.02 thr 1.00 to 1148 m
+   6.0   h 0 V 0.5 vs -0.0 pitch -7 bank 11 aoa 1.9 (12% of stall) V/Vs 0.04 q -0.1 nz 0.98 de 0.02 thr 1.00 to 1147 m
+   7.0   h 0 V 0.6 vs -0.0 pitch -7 bank 11 aoa 2.1 (13% of stall) V/Vs 0.05 q -0.0 nz 0.98 de 0.02 thr 1.00 to 1147 m
+   8.0   h 0 V 0.9 vs -0.0 pitch -7 bank 11 aoa 2.0 (13% of stall) V/Vs 0.08 q -0.0 nz 0.98 de 0.02 thr 1.00 to 1146 m
+   9.0   h 0 V 1.2 vs -0.0 pitch -7 bank 11 aoa 2.0 (13% of stall) V/Vs 0.10 q 0.0 nz 0.98 de 0.02 thr 1.00 to 1145 m
+  10.0   h 0 V 1.4 vs -0.0 pitch -7 bank 11 aoa 2.0 (13% of stall) V/Vs 0.12 q 0.0 nz 0.98 de 0.02 thr 1.00 to 1144 m
+  11.0   h 0 V 1.7 vs -0.0 pitch -7 bank 11 aoa 2.0 (13% of stall) V/Vs 0.15 q -0.0 nz 0.98 de 0.02 thr 1.00 to 1142 m
+  12.0   h 0 V 2.0 vs -0.0 pitch -7 bank 11 aoa 2.0 (13% of stall) V/Vs 0.17 q -0.0 nz 0.98 de 0.02 thr 1.00 to 1140 m
+  13.0   h 0 V 2.3 vs -0.0 pitch -7 bank 11 aoa 2.0 (13% of stall) V/Vs 0.20 q 0.0 nz 0.98 de 0.02 thr 1.00 to 1138 m
+  14.0   h 0 V 2.6 vs -0.0 pitch -7 bank 11 aoa 2.0 (13% of stall) V/Vs 0.23 q 0.0 nz 0.98 de 0.02 thr 1.00 to 1136 m
+  15.0   h 0 V 2.9 vs -0.0 pitch -7 bank 11 aoa 2.1 (13% of stall) V/Vs 0.26 q -0.0 nz 0.98 de 0.02 thr 1.00 to 1133 m
+  16.0   h 0 V 3.3 vs -0.0 pitch -7 bank 11 aoa 2.1 (13% of stall) V/Vs 0.28 q -0.1 nz 0.98 de 0.02 thr 1.00 to 1130 m
+  17.0   h 0 V 3.6 vs -0.0 pitch -7 bank 11 aoa 2.1 (13% of stall) V/Vs 0.31 q 0.1 nz 0.98 de 0.02 thr 1.00 to 1126 m
+  18.0   h 0 V 4.0 vs -0.0 pitch -7 bank 8 aoa 1.9 (12% of stall) V/Vs 0.35 q -0.5 nz 0.99 de 0.02 thr 1.00 to 1122 m
+  19.0   h 0 V 4.4 vs -0.0 pitch -8 bank 0 aoa 1.2 (8% of stall) V/Vs 0.38 q -0.3 nz 1.00 de 0.02 thr 1.00 to 1118 m
+  20.0   h 0 V 4.8 vs -0.0 pitch -8 bank 1 aoa 1.3 (8% of stall) V/Vs 0.42 q -0.1 nz 1.00 de 0.02 thr 1.00 to 1114 m
+  21.0   h 0 V 5.2 vs -0.0 pitch -8 bank 1 aoa 1.3 (8% of stall) V/Vs 0.45 q 0.3 nz 1.00 de 0.02 thr 1.00 to 1109 m
+  22.0   h 0 V 5.6 vs -0.0 pitch -8 bank 0 aoa 1.5 (9% of stall) V/Vs 0.49 q -0.3 nz 1.00 de 0.02 thr 1.00 to 1103 m
+  23.0   h 0 V 6.1 vs -0.0 pitch -8 bank 1 aoa 1.3 (9% of stall) V/Vs 0.53 q 0.0 nz 1.00 de 0.02 thr 1.00 to 1097 m
+  24.0   h 0 V 6.5 vs -0.0 pitch -8 bank 1 aoa 1.6 (10% of stall) V/Vs 0.57 q 0.3 nz 1.00 de 0.02 thr 1.00 to 1091 m
+  25.0   h 0 V 7.1 vs -0.0 pitch -8 bank 1 aoa 1.5 (10% of stall) V/Vs 0.62 q -0.1 nz 1.00 de 0.02 thr 1.00 to 1084 m
+  26.0   h 0 V 7.6 vs -0.0 pitch -8 bank 2 aoa 1.6 (10% of stall) V/Vs 0.66 q 0.1 nz 1.00 de 0.02 thr 1.00 to 1077 m
+  27.0   h 0 V 8.1 vs -0.0 pitch -7 bank 2 aoa 1.7 (11% of stall) V/Vs 0.71 q -0.1 nz 1.00 de 0.02 thr 1.00 to 1069 m
+  28.0   h 0 V 8.7 vs -0.0 pitch -7 bank 2 aoa 1.7 (11% of stall) V/Vs 0.76 q 0.0 nz 1.00 de 0.02 thr 1.00 to 1061 m
+  29.0   h 0 V 9.3 vs -0.0 pitch -7 bank 2 aoa 1.8 (11% of stall) V/Vs 0.81 q 0.1 nz 1.00 de 0.02 thr 1.00 to 1052 m
+  30.0   h 0 V 10.0 vs -0.0 pitch -7 bank 2 aoa 1.9 (12% of stall) V/Vs 0.87 q 0.0 nz 1.00 de 0.02 thr 1.00 to 1042 m
+  31.0   h 0 V 10.7 vs -0.0 pitch -7 bank 1 aoa 1.9 (12% of stall) V/Vs 0.93 q 0.1 nz 1.00 de 0.02 thr 1.00 to 1032 m
+  32.0   h 1 V 11.5 vs -0.1 pitch -7 bank 1 aoa 2.0 (13% of stall) V/Vs 1.00 q 0.1 nz 1.00 de 0.02 thr 1.00 to 1021 m
+  33.0   h 1 V 12.6 vs 0.1 pitch 2 bank 1 aoa 10.5 (67% of stall) V/Vs 1.10 q 9.8 nz 0.98 de 0.32 thr 1.00 to 1009 m
+  34.0   h 1 V 12.2 vs -0.3 pitch -5 bank 0 aoa 5.3 (34% of stall) V/Vs 1.07 q -19.1 nz 0.95 de 0.35 thr 1.00 to 996 m
+  35.0   h 1 V 10.6 vs -0.0 pitch -7 bank 1 aoa 2.0 (13% of stall) V/Vs 0.92 q 2.2 nz 0.99 de 0.02 thr 1.00 to 985 m
+  35.9 PHASE ABORT agl 0 V 9.2
+  36.0   h 0 V 9.0 vs -0.0 pitch -8 bank 1 aoa 1.4 (9% of stall) V/Vs 0.78 q 1.5 nz 1.00 de 0.15 thr 0.00 to 975 m
+  37.0   h 0 V 7.0 vs -0.0 pitch -8 bank 1 aoa 1.0 (7% of stall) V/Vs 0.61 q -0.0 nz 1.00 de 0.15 thr 0.00 to 967 m
+  38.0   h 0 V 4.6 vs -0.0 pitch -8 bank 1 aoa 0.9 (6% of stall) V/Vs 0.40 q -0.1 nz 1.00 de 0.15 thr 0.00 to 961 m
+  39.0   h 0 V 2.0 vs -0.0 pitch -8 bank 0 aoa 0.9 (6% of stall) V/Vs 0.17 q -0.1 nz 1.00 de 0.15 thr 0.00 to 958 m
+  39.9 PHASE STOPPED agl 0 V 0.4
+END archae self: phase STOPPED, outcome rejected-takeoff; at HOME (957 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases ABORT>STOPPED
