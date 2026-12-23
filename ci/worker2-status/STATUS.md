@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 02:02Z
+# WORKER-2 status, 2026-12-23 02:14Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -724,6 +724,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - * Planes: planes-ws551-m1 (master 8dec759d6) then planes-ws551-a1 (claude/planes-ws551-1 cbd314a6f), 26 gates each, built, one side at a time, queued HERE after tracecert2-m; all 26 ids exist on both. a1's summary.txt gets the table by gate a1 vs m1 and, for each red, the FAIL lines that differ. Browser gates on this box: Chrome is installed but there is no display, so a gate that opens a windowed Chrome breaks (see PILOTPAGE); its GATE line is reported as printed, with that note
 - HELPER-A: my messages reached it 37-45 min late (all at 01:58). a0-rt-fix-4 STARTED 01:59 on A (HEAD 6cf0a0fea checked; results in ci/a0-rt-fix-4/w2a/ on top of bf7178455); wxmenu-m1 next on A
 - * Planes: planes-ws551-a2 (6 gates on claude/planes-ws551-1 1cb87c2c8, built; table vs m1 in its summary) queued HERE after the m1/a1 pair. Order here: tracecert2-m (running), planes-ws551-m1, planes-ws551-a1, planes-ws551-a2
+- dc3v3-n DONE on HELPER-C (A0, master side): claude/ci-results-dc3v3-n 4922fce33, PASS 22 / FAIL 7 / NO VERDICT 1. Pair by gate vs dc3v3-b (DC-3 v3 card, 28083550c): the SAME red set on both - DMGCLUSTERS, DMGDAMP (4), DMGDETERMINISM, DMGSCAR (2 of 111), DMGSETTLE, DMGTYRE (5), DMGWALL - so the card adds no red by verdict. Only difference: DMGGEAR, FAIL on the card, NO VERDICT on master (no GATE line in the batch nor alone). Rows not compared word for word here. HELPER-C's jobs all done
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
