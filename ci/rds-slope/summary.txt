@@ -140,3 +140,14 @@ GATE WS109: PASS
 [stderr]
 SHARD 3/4: 2 of 8 heavy jobs
 
+
+== TAXICLEAR (Pilot's correction: in place of TAXI, run after the other gates; same ref a3c909198, own local build; whole files in ci/rds-slope-taxiclear/):
+DONE rds-slope-taxiclear on a3c909198: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: TAXICLEAR
+   shard 0: GATE TAXICLEAR: PASS
+   shard 1: GATE TAXICLEAR: FAIL (1)
+   shard 2: GATE TAXICLEAR: FAIL (1)
+   shard 3: GATE TAXICLEAR: PASS
+  every FAIL row, word for word:
+    FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+    FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+So on a3c909198: WS109 FAIL, RADIALDIV PASS, TAILWHEEL PASS, TAXICLEAR FAIL (shards 1 and 2, the altiport tram-station calibration rows 11b and 11c).
