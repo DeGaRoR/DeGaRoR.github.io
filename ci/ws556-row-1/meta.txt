@@ -3,3 +3,7 @@ ref 4783b05d864c06fb66b63129b9d634532ca7b151 (claude/planes-ws556-2; built in th
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-23T13:35:19Z
 NOTE: Side A = 4783b05d8, built (S3). Side B = /workspace/wt-ws556-row-1-B: the same commit, HEAD checked, then git checkout 8dec759d6 -- flyDiy/src/viewer/app.js flyDiy/tools/_cage_gear.js, then built. Each side runs ALONE (one after the other). Each output line is prefixed [+seconds since that run started]; the wall time is the line '== side X exit N, wall S s'.
+S1-fetch: 2026-12-23T13:35:24Z -> 2026-12-23T13:35:42Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 4783b05d864c06fb66b63129b9d634532ca7b151 && (git worktree remove --force /workspace/wt-ws556-row-1 2>/dev/null; git worktree add -q --detach /workspace/wt-ws556-row-1 4783b05d864c06fb66b63129b9d634532ca7b151)
+S2-head: 2026-12-23T13:35:42Z -> 2026-12-23T13:35:42Z exit 0: test "$(git rev-parse HEAD)" = "4783b05d864c06fb66b63129b9d634532ca7b151" && echo "HEAD 4783b05d864c06fb66b63129b9d634532ca7b151, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 4783b05d864c06fb66b63129b9d634532ca7b151, checked
+S3-build: 2026-12-23T13:35:42Z -> 2026-12-23T13:35:45Z exit 0: node flyDiy/tools/build.js
