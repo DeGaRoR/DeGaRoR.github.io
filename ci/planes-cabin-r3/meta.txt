@@ -1,0 +1,6 @@
+job: planes-cabin-r3 (* Planes, URGENT)
+card: 8b03a3c5372e88780762ed67fe27e6bd9c1a430f (claude/planes-cabin-1-3), HEAD checked; built
+old core: git show 7dd1884f5:flyDiy/tools/flight_core.js; re-take tool: git show 7fea8b8ab:flyDiy/tools/_scratch_stol_retake.js (never committed, removed before the gates)
+pushed: claude/planes-cabin-1-3w = d280d419710f093a1ba4de5b683d328813fbb783
+gates: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=STOL,REALBAND,SPECFIX,JOIN,GEN,BOATLAB,BUILD,COMMITHYGIENE on d280d4197 and on 7dd1884f51e266209919b456008fdf895a4e1f32 (built)
+utc start 2026-12-23T20:20:03Z; nproc 4; node v22.24.0; runner WORKER-7 (cloud)

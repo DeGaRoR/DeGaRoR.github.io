@@ -1,0 +1,80 @@
+RUNNING planes-cabin-r3 (steps 1-5 done, claude/planes-cabin-1-3w = d280d4197 pushed; step 6 gates running)
+
+NOTES:
+- 8b03a3c53's FIRST PARENT is b1bf1f6a8 (brutus-1's tip now = 7dd1884f5 + ws553-dash-a-3 343e87c28, which also touches ~20 build JSONs), not 7dd1884f5 as the job says. Done as written: old core = 7dd1884f5's committed tools/flight_core.js, the comparison side = 7dd1884f5 (built here). The re-take itself ran on the card's own tree 8b03a3c53, so it is right for that tree; a comparison on b1bf1f6a8 was not run (ask if wanted).
+- the stop rules held: the 8 expected movers exactly, all "old core = recorded: YES"; cuts cabin.h / cabin.len / fuselage.tailArm, each also printed under its alias cab.h / cab.len / fuse.tailArm with the same values (read as the same fields).
+- REALBAND read before the write: 4 rows moved: pc6, pc6f, dc3r (build file changed) and camelm ("the core changed": empty 557.178 -> 553.848, fuelKg 72 -> 61.2 ...). camelm is NOT in the job's --only, so it was left as it is (see the gates below).
+- r2 (on 16bd96f0b) was STOPPED at step 4 on your CHANGE; 1-2w never pushed; its logs: claude/ci-results-planes-cabin-r2.
+- each side was built locally (node tools/build.js, never committed); the gates ran with --no-build --jobs=2 (both sides side by side on one 4-CPU container). All 8 gates are node-only.
+
+== step 3: _scratch_stol_retake.js <7dd1884f5 core> (dry run; --write printed the same + WROTE)
+  == cards (recorded master 1a223f427)
+  c172         old core = recorded: YES | def e3738c08f2181737 -> 7cf3943003488c39 fly e97439bde5e694eb -> f35eda90daae4505 draw 9ce30458ad486c82 -> 196e79605c7c4618
+       spec cuts the old bounds made: cabin.h 1.45 -> 1.5103; cab.h 1.45 -> 1.5103
+  caravan      old core = recorded: YES | def 9980b1c3f774b1ca -> 5c81b2a84cd1e3d5 fly 8fbbfbb548d2cc47 -> 7b4c27fc805db3c7 draw cd27e33998f4fd57 -> 22acc63de9d84685
+       spec cuts the old bounds made: fuselage.tailArm 6.5 -> 7.6988; cabin.len 2.6 -> 3.2035; cab.len 2.6 -> 3.2035; fuse.tailArm 6.5 -> 7.6988
+  spitfire     old core = recorded: YES | def 73dfa48b937fb0f0 -> 49e36b7e273a851c fly 5f2b5d9769c11069 -> da94ec180dd0b036 draw 835aecc51cae42a1 -> c0c37d9bc382726f
+       spec cuts the old bounds made: cabin.h 1.45 -> 1.523; cab.h 1.45 -> 1.523
+  vtail        old core = recorded: YES | def e08fe58718d9fcd8 -> b1a62646530079b4 fly a3149723527321f2 -> b3f13e270e7cc0e2 draw bf082347c2a0315b -> 8f901abbb8c1a08e
+       spec cuts the old bounds made: fuselage.tailArm 6.5 -> 6.9166; fuse.tailArm 6.5 -> 6.9166
+  da62         old core = recorded: YES | def c050e7551f0901f5 -> 243d7396ad8229f2 fly 56e7ffdb2c0e73e8 -> acf7aac31b2597e5 draw e107db3a0ddca57e -> 7751683333718ad0
+       spec cuts the old bounds made: fuselage.tailArm 6.5 -> 6.9166; fuse.tailArm 6.5 -> 6.9166
+  twinBush     old core = recorded: YES | def ea4e1774dd90c260 -> f415a9c692120d2c fly 035a59dd57ed3dff -> 403ac9b5a7a732ac draw 882cb040e51e3ba7 -> 91a54b2512fd5e77
+       spec cuts the old bounds made: fuselage.tailArm 6.5 -> 7.6988; cabin.len 2.6 -> 3.2035; cab.len 2.6 -> 3.2035; fuse.tailArm 6.5 -> 7.6988
+  beaver       old core = recorded: YES | def 9b2633a282d8ec20 -> 97369cb20c14fe67 fly dd8f6ed54a2eb6a3 -> b233620b528d214d draw cc19ea0b862e808e -> 318cb885483836d8
+       spec cuts the old bounds made: fuselage.tailArm 6.5 -> 6.9166; fuse.tailArm 6.5 -> 6.9166
+  == validated builds
+  floats       old core = recorded: YES | pass Vref 113.40 km/h, Vs0 87.23, TO 205 m -> pass Vref 113.45 km/h, Vs0 87.27, TO 206 m
+       spec cuts the old bounds made: cabin.h 1.45 -> 1.5103; cab.h 1.45 -> 1.5103
+  moved: 8
+
+== step 4: REALBAND before (node tools/_realband_check.js --jobs=2):
+  FAIL pc6 moved, its build file changed (c5557d3fd -> 7fec3f5d0): empty 1178.39 -> 1190.34; height 3.66367 -> 3.6232; min mass 1346.79 -> 1358.74; min cgMAC 35.9274 -> 37.4249; min sm 13.5807 -> 12.2225; typ mass 1455.19 -> 1467.14; typ cgMAC 35.577 -> 36.9667; typ sm 14.1579 -> 12.905; mtow cgMAC 34.9463 -> 35.8518; mtow sm 20.3488 -> 19.465
+  FAIL pc6f moved, its build file changed (8a3952d24 -> b68e9023b): empty 1587.37 -> 1603.06; min mass 1755.77 -> 1771.46; min cgMAC 23.5782 -> 26.3956; min sm 27.2147 -> 24.5753; typ mass 1864.17 -> 1879.86; typ cgMAC 24.0227 -> 26.674; typ sm 27.0042 -> 24.5301; mtow cgMAC 33.3173 -> 35.2652; mtow sm 21.0299 -> 19.1977
+  FAIL dc3r moved, its build file changed (9cf5c5071 -> 14fa34d9f): empty 7799.46 -> 7889.45; min mass 8594.5 -> 8684.49; min cgMAC 55.629 -> 57.223; min sm 12.4919 -> 11.0479; typ mass 9329.54 -> 9419.53; typ cgMAC 54.6256 -> 56.1048; typ sm 13.5933 -> 12.3029; mtow cgMAC 58.8867 -> 60.1865; mtow sm 7.39453 -> 6.25998
+  FAIL camelm moved, the core changed (3fce445188586285 -> 4b34c3499dfc9112): empty 557.178 -> 553.848; fuelKg 72 -> 61.2; min mass 645.178 -> 639.148; typ mass 673.178 -> 664.448; mtow mass 675.178 -> 669.148
+  GATE REALBAND: FAIL
+
+== REALBAND --write (node tools/_realband_check.js --write --only="pc6:empty,heig... whole in realband_write.cmd):
+  wrote 27 figures:
+    pc6 empty 1178.39 -> 1190.34
+    pc6 height 3.66367 -> 3.6232
+    pc6 min.mass 1346.79 -> 1358.74
+    pc6 min.cgMAC 35.9274 -> 37.4249
+    pc6 min.sm 13.5807 -> 12.2225
+    pc6 typ.mass 1455.19 -> 1467.14
+    pc6 typ.cgMAC 35.577 -> 36.9667
+    pc6 typ.sm 14.1579 -> 12.905
+    pc6 mtow.cgMAC 34.9463 -> 35.8518
+    pc6 mtow.sm 20.3488 -> 19.465
+    pc6f empty 1587.37 -> 1603.06
+    pc6f min.mass 1755.77 -> 1771.46
+    pc6f min.cgMAC 23.5782 -> 26.3956
+    pc6f min.sm 27.2147 -> 24.5753
+    pc6f typ.mass 1864.17 -> 1879.86
+    pc6f typ.cgMAC 24.0227 -> 26.674
+    pc6f typ.sm 27.0042 -> 24.5301
+    pc6f mtow.cgMAC 33.3173 -> 35.2652
+    pc6f mtow.sm 21.0299 -> 19.1977
+    dc3r empty 7799.46 -> 7889.45
+    dc3r min.mass 8594.5 -> 8684.49
+    dc3r min.cgMAC 55.629 -> 57.223
+    dc3r min.sm 12.4919 -> 11.0479
+    dc3r typ.mass 9329.54 -> 9419.53
+    dc3r typ.cgMAC 54.6256 -> 56.1048
+    dc3r typ.sm 13.5933 -> 12.3029
+    dc3r mtow.cgMAC 58.8867 -> 60.1865
+
+== step 6: per gate (own GATE line): d280d4197 (card + re-take) | 7dd1884f5 (brutus-1)
+  STOL           (pending)    | (pending)   
+  REALBAND       (pending)    | (pending)   
+  SPECFIX        (pending)    | (pending)   
+  JOIN           (pending)    | (pending)   
+  GEN            (pending)    | (pending)   
+  BOATLAB        (pending)    | (pending)   
+  BUILD          (pending)    | (pending)   
+  COMMITHYGIENE  (pending)    | (pending)   
+
+== FAIL lines that differ between the sides (card side only = '>', brutus side only = '<'):
+
+== FAIL lines on both sides:
