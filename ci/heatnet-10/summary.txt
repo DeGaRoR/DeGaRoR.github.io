@@ -1,4 +1,4 @@
-COUNTS 205 PASS / 28 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 209 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 211 PASS / 28 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 203 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -615,12 +615,18 @@ GARAGEBUGS       line39  PASS
     GATE GARAGEBUGS: PASS
 HISTORY          line39  PASS
     GATE HISTORY: PASS
-BUGPILL          line40  PENDING
-REFLOCK          line40  PENDING
-FIT              line40  PENDING
-HANDLE           line40  PENDING
-PILLAR           line40  PENDING
-FITMANUAL        line40  PENDING
+BUGPILL          line40  PASS
+    GATE BUGPILL: PASS
+REFLOCK          line40  PASS
+    GATE REFLOCK: PASS
+FIT              line40  PASS
+    GATE FIT: PASS
+HANDLE           line40  PASS
+    GATE HANDLE: PASS
+PILLAR           line40  PASS
+    GATE PILLAR: PASS
+FITMANUAL        line40  PASS
+    GATE FITMANUAL: PASS
 RAYINDEX         line41  PENDING
 DERIVED          line41  PENDING
 PANELGEAR        line41  PENDING

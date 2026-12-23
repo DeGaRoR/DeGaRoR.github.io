@@ -2529,32 +2529,62 @@
  {
   "id": "BUGPILL",
   "line": 40,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE BUGPILL: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "REFLOCK",
   "line": 40,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE REFLOCK: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "FIT",
   "line": 40,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FIT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HANDLE",
   "line": 40,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HANDLE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PILLAR",
   "line": 40,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PILLAR: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "FITMANUAL",
   "line": 40,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FITMANUAL: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "RAYINDEX",
