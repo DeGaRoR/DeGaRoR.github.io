@@ -1,16 +1,15 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, idle
-- updated: 2026-12-23T04:47:43Z (UTC)
+- updated: 2026-12-23T04:48:11Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none here; helper: a0-cut3-5 on WORKER-7c
-- last progress: 04:47Z gliders-p2 DONE; nine64-c DONE; a0-rt-reds-1 DONE; a0-hp3b-bw3 DONE; a0-bisect-twin DONE; a0-cut3-4 DONE; helpers DONE: a0-cut4-4, a0-cut4-5, a0-cut4-8, a0-reds-1, ninefl-5, gliders-p1
+- running job: none
+- last progress: 04:48Z all jobs done: here and on the helpers (a0-cut3-5 DONE on 7c at 03:40Z)
 - queue: empty
 
 ## With helpers / alongside
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
-- a0-cut3-5 (A0 Assist, LANDING, cut 3, 1bcac9b09 built): L1-L9 run by WORKER-7d 16:32Z-17:13Z (then stopped by my DROP, sent before I saw it awake: my mistake); WORKER-7c had stopped at 16:37Z on the missing _linkframe_check.js; RESUME (rest of L9, L10-L15, base, DONE) sent to WORKER-7c 17:49Z; out claude/ci-results-a0-cut3-5
 - ws522-a (* Garage): CANCELLED 19:56Z by the requester (moved to WORKER-4 as ws522-ab); WORKER-7b told to drop it (it never got a container, so it never started)
 - NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
 
@@ -48,6 +47,7 @@
 - a0-cut4-4 (A0 Assist, LANDING, cut 4 4320f7a86; WORKER-7e 20:28Z-04:2xZ): DONE 105 PASS / 12 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 1 SKIPPED-TIMING; base compared for every red: only REALREFS red here and PASS on the base (row: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final - a git lookup of another branch); WINCH etc. as on a0-cut3-4; out claude/ci-results-a0-cut4-4
 - nine64-c (* Pilot, d39611a2; HERE): DONE main run 8 PASS / 9 FAIL / 1 NO VERDICT; reruns: RADIALDIV FAIL (3) alone; TOUR whole alone: shards 0/2/3 as before (FAIL 2, FAIL 1, PASS; rows word for word), shard 1 CUT again at its own 3600 s; out claude/ci-results-nine64-c
 - gliders-p2 (* Pilot, p 93c618a69 / m 3c6b94661; HERE 04:34Z-04:47Z): DONE 6 runs exit 0 (+2 builds); p: ls4 winch and cartow crashed in ROLLOUT (a gear member broke), archae winch completed; m: the same outcomes, other figures; out claude/ci-results-gliders-p2
+- a0-cut3-5 (A0 Assist, LANDING, cut 3 1bcac9b09; L1-L9 WORKER-7d, the rest WORKER-7c, done 03:40Z): 63 PASS / 6 FAIL / 4 NO VERDICT / 0 SKIPPED (rows: 9 gates + 42 DERIVED aeroplanes + 18 DERIVED shards of L14r; NO VERDICT = L5 mist (no GATE line), L7, L8 (file missing), L14 (killed; rerun L14r)). R; out claude/ci-results-a0-cut3-5
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
