@@ -1,0 +1,29 @@
+A HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e
+A build exit 0
+A arch exit 1
+A   LS4-alike: flies the DRAWN tail
+A   ok     LS4-alike: clamp did not bite the declared span
+A   ok     LS4-alike: clamp did not bite the declared chord
+A   ok     LS4-alike: the shakedown clears it for a circuit
+A   ok     LS4-alike: no NaN in flight
+A   FAIL   LS4-alike: the circuit completes — capsized
+A   ok     LS4-alike: full stop inside 900 s
+A            84.8 s  wont-climb  airborne 61 s and still at -0.3 m with -1773 m of strip left — cannot climb out, putting it back down
+A            85 s  capsized  on its back in PUTDOWN at 19.1 m/s (bank 148 deg)
+A            86.7 s  out-of-energy  the engine drowned at t=87 s — engines stopped
+A            98.9 s  in-the-water  under the water at t=99 s — the flight is over
+B HEAD bf0d329b7bc1ed3d34e0e420d73c4945b4f45e5d
+B build exit 0
+B arch exit 1
+B   LS4-alike: flies the DRAWN tail
+B   ok     LS4-alike: clamp did not bite the declared span
+B   ok     LS4-alike: clamp did not bite the declared chord
+B   ok     LS4-alike: the shakedown clears it for a circuit
+B   ok     LS4-alike: no NaN in flight
+B   FAIL   LS4-alike: the circuit completes — capsized
+B   ok     LS4-alike: full stop inside 900 s
+B            84.8 s  wont-climb  airborne 61 s and still at -0.3 m with -1773 m of strip left — cannot climb out, putting it back down
+B            85 s  capsized  on its back in PUTDOWN at 19.1 m/s (bank 148 deg)
+B            86.7 s  out-of-energy  the engine drowned at t=87 s — engines stopped
+B            98.9 s  in-the-water  under the water at t=99 s — the flight is over
+END 0

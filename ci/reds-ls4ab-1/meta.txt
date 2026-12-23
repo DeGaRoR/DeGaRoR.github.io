@@ -1,0 +1,11 @@
+origin/master 30bc6dbc9 (fetched at job start)
+job: reds-ls4ab-1
+ref: 7c0f510c04d519a6f3e7b7b07a10722601e8bed5
+sha: 7c0f510c04d519a6f3e7b7b07a10722601e8bed5
+start: 2026-12-23T11:28:58Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/redsls4ab1.sh
+exit: 0
+end: 2026-12-23T11:30:43Z
+out: claude/ci-results-reds-ls4ab-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
