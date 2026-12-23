@@ -642,7 +642,7 @@ if (process.argv.includes('--dash')) {
   let gps2Mesh = 0, gps2Mat = null;
   r.scene.traverse(o => { if (o.name === 'edGauge_gps2') { gps2Mesh++; gps2Mat = o.material && o.material.userData && o.material.userData.panelSet; } });
   process.stdout.write(JSON.stringify({ L: { dials: L.dials, switches: L.switches, screens: L.screens, breakers: L.breakers, extraOverflow: L.extraOverflow,
-    overflow: L.overflow, yTop: L.yTop, yBot: L.yBot, xLim: L.xLim }, pilotX: args && args.o.side === 'centre' ? 0 : (args && args.o.pilotX) || 0,
+    overflow: L.overflow, yTop: L.yTop, yBot: L.yBot, xLim: L.xLim, v2: L.v2 || null, v2fallback: !!L.v2fallback }, pilotX: args && args.o.side === 'centre' ? 0 : (args && args.o.pilotX) || 0,
     noRoom: sys.noRoom || [], billed: { items: RB.items, avionics: RB.avionics, breakers: RB.breakers.map(b => b.key), dropped: RB.dropped },
     joined: { rows: RJ.rows.map(q => q.key), avionics: RJ.avionics, items: RJ.items },
     moving: mv, gpsMesh, gpsMat, unit, gk, pw, gk2, gps2Mesh, gps2Mat, joinedRows: RJ.rows.filter(q => /^gps:/.test(q.key)), errors: r.errors.length }) + '\n');
@@ -659,7 +659,14 @@ for (const [name, file, gps, want, onLine, allDials] of PANELS) {
   check(where === want, tag + ': the GPS ' + (want === 'none' ? 'finds no room and is named' : 'stands ' + (want === 'plate' ? 'on the plate' : 'in its glareshield cradle')), where);
   if (want === 'none') check(L.extraOverflow.includes('gps') && D.gpsMesh === 0, tag + ': named in extraOverflow, nothing drawn');
   else check(D.gpsMesh === 1 && D.gpsMat === 'gps', tag + ': one screen, on the GPS\'s own material (the join\'s `gps` bucket)', D.gpsMesh + ' ' + D.gpsMat);
-  if (S && onLine) check(Math.abs(S.cx - D.pilotX) <= 0.0026, tag + ': the screen in front of the pilot (on the pilot\'s line)', S.cx.toFixed(3) + ' / ' + D.pilotX.toFixed(3));
+  // WS-553 (the dash's v2 rules, A2/A3 and Q2 decided 23 Dec): on a card laid out by v2 a NAVIGATOR (portable / panel)
+  // is navigation - on the passenger's side of the pilot's line (a tandem: the strip to the pilot's right), next to the
+  // flight group (within 0.30 m of the pilot's line); a display (glass / flat / a pair) stays in front of the pilot
+  const navV2 = !!(L.v2 && !L.v2fallback && /^(portable|panel)$/.test(gps.split(':')[0]));
+  if (S && onLine && navV2) {
+    const sP = D.pilotX > 1e-9 ? 1 : D.pilotX < -1e-9 ? -1 : 1, off = S.cx - D.pilotX;
+    check(sP * off <= -0.02 && Math.abs(off) <= 0.30, tag + ': (v2) the navigator beside the pilot, on the passenger\'s side of the pilot\'s line', S.cx.toFixed(3) + ' / ' + D.pilotX.toFixed(3));
+  } else if (S && onLine) check(Math.abs(S.cx - D.pilotX) <= 0.0026, tag + ': the screen in front of the pilot (on the pilot\'s line)', S.cx.toFixed(3) + ' / ' + D.pilotX.toFixed(3));
   // G2812: THE UNIT AS ITS FACE - the housing w along x and h along y (it was drawn on its side), the screen inside it
   // at its size, four softkeys on the face and off the glass (each a `gpskey` gauge: a press slide, its own pad), the
   // dual knob only where the catalogue fits one
