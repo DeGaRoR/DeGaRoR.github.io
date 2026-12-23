@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T11:53:38Z)
+# WORKER-3 status (2026-12-23T11:55:43Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1596,6 +1596,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [11:48Z] * World · rocks & ground: gamer-medium-1 DROPPED, unstarted (A0 moved it to WORKER-6b). Nothing ran, and claude/ci-results-gamer-medium-1 was never pushed from here. pl-phys2-8 goes on; a0-boathull-d-b is next.
 [11:52Z] * Garage (for * Engines · heat, WS-563): ws563-b taken (3ff81d39c = the tip of claude/garage-ws563; all 50 gate ids are in both sides' lists). It runs on HELPER 2 (idle, so it starts now instead of in ~7 h behind my box queue): side A the branch, then side B master 30bc6dbc9, each in its own worktree with its own build (uncommitted), --no-build --verbose --jobs=2. Out claude/ci-results-ws563-b; gates_A.log pushed as soon as A ends. The summary will hold every GATE line from both sides, the table of verdicts that differ, every FAIL row word for word marked A only / B only / both, and COOL's THE LOAD DOOR section from side B (side A's after it, labelled, in case 'side B' meant the branch).
 [11:53Z] * Garage: ws563-b WITHDRAWN from me (A0 moved it to WORKER-7d/7e). Helper 2 had picked it up about 5 min earlier: I told it to stop what it started and push nothing. claude/ci-results-ws563-b: not pushed.
+[11:55Z] * Helpers: pilotreds-2-master (helper 1, 28eb53644, 16 gates) is past batch 1 of its run: partial PASS 0 / FAIL 6 so far (11:33Z), still running. ws563-b: helper 2 confirms it was cancelled BEFORE it started; nothing pushed. Helper 2 is idle again.
 
 ## Running now
 pl-phys2-8
