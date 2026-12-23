@@ -968,3 +968,20 @@ GATE RADIALDIV: FAIL (3)
 [run_gates] 391/491 jobs done · running PREMRASTER 215 s, OBSTACLE 81 s, HYDRODYN 54 s
 [run_gates] 392/491 jobs done · running PREMRASTER 245 s, HYDRODYN 84 s, WATER 6 s
 [run_gates] 394/491 jobs done · running PREMRASTER 275 s, HYDRODYN 114 s, WETFX 20 s
+[run_gates] 396/491 jobs done · running PREMRASTER 305 s, PAVEMENT 20 s, ROCKDARK 2 s
+[run_gates] 410/491 jobs done · running CONTRACTS 13 s, ECON 3 s, PRICE 2 s
+[run_gates] 417/491 jobs done · running ECON 33 s, DERELICT 4 s, ENERGY 3 s
+[run_gates] 421/491 jobs done · running ENERGY 33 s, TANKMOUNT 29 s, DASH 7 s
+[run_gates] 421/491 jobs done · running ENERGY 63 s, TANKMOUNT 60 s, DASH 37 s
+[run_gates] 423/491 jobs done · running TANKMOUNT 90 s, DASH 67 s, WORLD 26 s
+[run_gates] 429/491 jobs done · running TANKMOUNT 120 s, OBSTFRAME 2 s, BUILT 2 s
+[run_gates] 447/491 jobs done · running TANKMOUNT 150 s, CABINFAR 2 s
+[run_gates] 447/491 jobs done · running TANKMOUNT 180 s, CABINFAR 32 s
+[run_gates] 447/491 jobs done · running TANKMOUNT 210 s, CABINFAR 62 s
+[run_gates] 447/491 jobs done · running TANKMOUNT 240 s, CABINFAR 92 s
+[run_gates] 447/491 jobs done · running TANKMOUNT 270 s, CABINFAR 122 s
+[run_gates] 447/491 jobs done · running TANKMOUNT 300 s, CABINFAR 152 s
+[run_gates] 447/491 jobs done · running TANKMOUNT 330 s, CABINFAR 182 s
+[run_gates] 447/491 jobs done · running TANKMOUNT 360 s, CABINFAR 212 s
+[run_gates] 447/491 jobs done · running TANKMOUNT 390 s, CABINFAR 242 s
+[run_gates] 447/491 jobs done · running TANKMOUNT 420 s, CABINFAR 273 s
