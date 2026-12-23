@@ -1,4 +1,4 @@
-RUNNING ws563-i
+RUNNING ws563-i: batch 1 of 4 since 2026-12-23T22:28:09Z
 G1 (running)
 G2 (not run yet)
 G3 (not run yet)
