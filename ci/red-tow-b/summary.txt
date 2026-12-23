@@ -1,1 +1,21 @@
-RUNNING red-tow-b (partial push)
+DONE red-tow-b: TOW FAIL
+HEAD 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35, checked
+job red-tow-b gate TOW
+end 2026-12-23T06:31:57Z exit 1
+B-side build: cd flyDiy && node tools/build.js in the worktree, uncommitted, NOT pushed; sha256 of built files:
+  bcb38230e5906d228175cb154859a8513a6ae5a08746b67c29909ff84994b3bc  index.html
+  5030283de2fbb27da38ec9a9687f1e5a004c5380de13fed022a94eb8acf4d5b9  dev.html
+  b58e4ce268a9dc790894bc383250f2f1a3da6242423b0ce7d7a1068a6c3dcf3a  sw.js
+  041f7226c21dafffa803b674829d15ac131a4c8b1a7fb1e8629da054c19d8132  version.json
+  d32e4de5b44c65000832516d4194dcd2051dafcd16c7772c88b7c9fe90ae636e  tools/flight_core.js
+  965f04ea66f79c3ba2fb4234ab888e1f4e52c78bb033346560d52d97694655c6  career_core.965f04ea.js
+  551be74d2c89e28d436964af38f02214f9637d43a877f9adde0e8582ac5b5654  route_draw.551be74d.js
+
+GATE lines (3 of 3 shards):
+GATE TOW: FAIL
+GATE TOW: PASS
+GATE TOW: PASS
+
+red rows (word for word):
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+FAIL PERF     the glider's frame 4.116 ms without the line, 6.853 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
