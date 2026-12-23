@@ -1,0 +1,27 @@
+RUNNING zones-full-1-a2: 3 of 13 runs in; so far PASS 0 / FAIL 3 / NO VERDICT 0
+zones-full-1-a2: ref c383342fa7533b54d4aec1e674dc864f0fbd0a6d (world/zones), built here (never committed); each run directly with node from flyDiy/ under timeout, one at a time
+verdicts from each run's own GATE line only; a run cut by its timeout (exit 124/137) or ending "(exit code null)" is NO VERDICT whatever it printed
+
+OPENORDER shard 0/4    FAIL       | own GATE line(s): GATE OPENORDER [shard 0/4]: 36 rows / GATE OPENORDER: FAIL (2) | exit 1 [OPENORDER_s0.log]
+OPENORDER shard 1/4    FAIL       | own GATE line(s): GATE OPENORDER [shard 1/4]: 36 rows / GATE OPENORDER: FAIL (3) | exit 1 [OPENORDER_s1.log]
+OPENORDER shard 2/4    FAIL       | own GATE line(s): GATE OPENORDER [shard 2/4]: 36 rows / GATE OPENORDER: FAIL (1) | exit 1 [OPENORDER_s2.log]
+RWYTREES shard 1/5    not run yet
+DERIVED shard 9/18   not run yet
+DERIVED shard 10/18  not run yet
+DERIVED shard 11/18  not run yet
+DERIVED shard 12/18  not run yet
+DERIVED shard 13/18  not run yet
+DERIVED shard 14/18  not run yet
+DERIVED shard 15/18  not run yet
+DERIVED shard 16/18  not run yet
+DERIVED shard 17/18  not run yet
+
+  OPENORDER shard 0/4 FAIL rows, word for word:
+        FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+  OPENORDER shard 1/4 FAIL rows, word for word:
+        FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+  OPENORDER shard 2/4 FAIL rows, word for word:
+        FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ

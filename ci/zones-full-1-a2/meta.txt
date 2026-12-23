@@ -1,0 +1,8 @@
+job: zones-full-1-a2 (share of zones-full-1, * World's full run of world/zones; via WORKER-2). ref c383342fa7533b54d4aec1e674dc864f0fbd0a6d in /workspace/wt, built here once with node tools/build.js (never committed or pushed). Each run directly with node from flyDiy/, one at a time, under timeout; a run cut (exit 124/137) or ending '(exit code null)' is NO VERDICT whatever it printed.
+clean checkout of c383342fa7533b54d4aec1e674dc864f0fbd0a6d in /workspace/wt; built: syntax OK, build 1ed294b1e449; ===== EXIT 0 2026-12-23T20:52:18Z
+OPENORDER_s0.log: HEAD c383342fa7533b54d4aec1e674dc864f0fbd0a6d, checked; loadavg 0.62 1.47 1.88 2/158 16852; start 2026-12-23T20:52:18Z
+OPENORDER_s0.log: end, ===== EXIT 1 2026-12-23T21:10:46Z
+OPENORDER_s1.log: HEAD c383342fa7533b54d4aec1e674dc864f0fbd0a6d, checked; loadavg 1.50 1.46 1.59 1/147 16945; start 2026-12-23T21:10:46Z
+OPENORDER_s1.log: end, ===== EXIT 1 2026-12-23T21:25:25Z
+OPENORDER_s2.log: HEAD c383342fa7533b54d4aec1e674dc864f0fbd0a6d, checked; loadavg 1.16 1.26 1.41 1/149 16977; start 2026-12-23T21:25:25Z
+OPENORDER_s2.log: end, ===== EXIT 1 2026-12-23T21:39:44Z
