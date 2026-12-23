@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-23T12:34:39Z (UTC)
+- updated: 2026-12-23T12:34:44Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
 - running: car4-r (* Garage (CAR lane WS-541; A0 Integration named WORKER-6d idle); ref ade2dc38f)
-- last progress: 2026-12-23T12:34:39Z car4-r: batch 2 done
+- last progress: 2026-12-23T12:34:44Z car4-r: DONE
 
 ## Queue (in order)
 
