@@ -15,3 +15,17 @@ ZONES PASS   [GATE ZONES: PASS]
 APPROACH PASS   [GATE APPROACH: PASS]
 
 totals: 9 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIP; DONE
+
+APPRFLY --selftest (apprfly_selftest.txt, exit 0): GATE APPRFLY SELFTEST: PASS (rows 2a, 3a caught the flights without the record)
+  FAIL 2a flew the set approach (9 deg, aim 70 m)  (no record flown, gsWhy type)
+  FAIL 3a flew the set approach (3 deg, aim 300 m)  (no record flown, gsWhy type)
+  -> red on rows 2a and 3a only, as * Pilot asked (rows 1a-1e, 2b-2d, 3b-3d ok).
+
+WS109 shard 0/4 red, context (gates.log):
+    .. chinook:w2:expert:w2: rejected-takeoff, 0 GA (113 s)
+    .. chinook:w2:student:w2: rejected-takeoff, 0 GA (103 s)
+    .. pa18f:SEA:student:SEA: completed, 0 GA (142 s)
+    note chinook:w2:expert:w2: the take-off was rejected (0s rejected-takeoff: out of runway: 41 m left, Vr in no distance (not accelerating), V=0.1 of 18.1 needed) - its landing not judged
+    note chinook:w2:student:w2: the take-off was rejected (0s rejected-takeoff: out of runway: 41 m left, Vr in no distance (not accelerating), V=0.1 of 18.1 needed) - its landing not judged
+    FAIL 1 at least one Chinook persona flew the approach to 02/20  (0 of 2)
+  (not compared with master here: no master side was asked for)
