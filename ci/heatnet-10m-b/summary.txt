@@ -1,0 +1,16 @@
+PARTIAL - heatnet-10m part B, master 30bc6dbc: 8 not run / not finished (rows = gate or shard)
+
+B1  UNIFY                 | not run / not finished
+B1  ALTIPORT              | not run / not finished
+B1  TAXICLEAR             | not run / not finished
+B2  RADIALDIV             | not run / not finished
+B2  FLIGHTQ               | not run / not finished
+B2  SKIS                  | not run / not finished
+B2  ROUTE                 | not run / not finished
+B2  UISMOKE-PHONEFLY      | not run / not finished
+
+== every FAIL row, word for word
+(none)
+
+== GATE lines
+

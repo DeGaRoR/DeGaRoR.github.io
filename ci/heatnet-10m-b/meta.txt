@@ -1,0 +1,10 @@
+heatnet-10m part B: 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master, built as committed; no build step)
+HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e status-clean-lines 0 START 2026-12-23T19:19:29Z
+copy rc=0
+line B1 START 2026-12-23T19:19:29Z
+nproc: 4
+node: v22.24.0
+commands (flyDiy/ of a new worktree):
+  node -e "...replace('job.gate.timeout || 1800_000','10800_000')..." -> tools/run_gates_long.js (untracked copy, deleted after)
+  line B1: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UNIFY,ALTIPORT,TAXICLEAR > line1.log 2>&1
+  line B2: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RADIALDIV,FLIGHTQ,SKIS,ROUTE,UISMOKE-PHONEFLY > line2.log 2>&1
