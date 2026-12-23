@@ -176,3 +176,4 @@ PASS KBB: ...and flies what the page of before flies with that fetch failing, by
   HUNG boot log tail [{"k":"phase","t":453,"id":"snapshot"},{"k":"phase","t":503,"id":"snapshot"},{"k":"phase","t":553,"id":"snapshot"},{"k":"phase","t":603,"id":"snapshot"},{"k":"phase","t":653,"id":"snapshot"},{"k":"phase","t":703,"id":"snapshot"},{"k":"phase","t":753,"id":"snapshot"},{"k":"phase","t":803,"id":"snapshot"},{"k":"phase","t":853,"id":"snapshot"},{"k":"phase","t":903,"id":"snapshot"},{"k":"phase","t":953,"id":"snapshot"},{"k":"phase","t":1003,"id":"snapshot"}]
   HUNG trip boot OPEN: world(no key) town parking trees ring settle snapshot(first)
   HUNG crew edCrew1:-, pending true, wait undefined, hand {"hit":0,"earlyWhy":"censusNC","own":0,"why":null}, phone fly undefined, char fails at []
+##### _flyhand_check.js exit 124
