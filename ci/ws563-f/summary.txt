@@ -1,4 +1,4 @@
-RUNNING ws563-f: batch 2 of 2 since 2026-12-23T21:41:26Z
+DONE ws563-f on 41bc00fdc: 2 commands run (exit codes below)
 G1 exit 0: mkdir -p /workspace/worker6/ws563-f-files && cd flyDiy && node tools/_ws563_alone_probe.js > /workspace/worker6/ws563-f-files/probe_branch.txt; echo "branch probe exit $?"; tail -1 /workspace/worker6/ws563-f-files/probe_branch.txt
    branch probe exit 0
    PROBE 38 cards: 14 read differently in the sequence than alone
@@ -8,4 +8,4 @@ G2 exit 0: git -C /workspace/DeGaRoR.github.io fetch -q origin 30bc6dbc9c454b9a8
    master probe exit 0
    PROBE 38 cards: 23 read differently in the sequence than alone
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching probe exit|build exit|^PROBE|HEAD)
-files: ./ (10 files, from /workspace/worker6/ws563-f-files)
+files: ./ (11 files, from /workspace/worker6/ws563-f-files)
