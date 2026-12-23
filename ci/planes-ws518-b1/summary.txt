@@ -12,16 +12,81 @@ gate verdicts  (each gate's own GATE line, every shard):
 ACCEPT         PASS  [PASS]
 AIDS           PASS  [PASS]
 ALTIPORT       FAIL  [FAIL (2) / FAIL (2) / FAIL (4) / PASS]
+ARCHETYPES     FAIL  [PASS / PASS / FAIL (3) / FAIL (1)]
 AUDIOENG       PASS  [PASS]
+BENCH          PASS  [PASS]
 BOATLAB        PASS  [PASS]
 BRAKEDRAW      PASS  [PASS]
 CANDIDATES     PASS  [PASS]
 CLIP           PASS  [PASS]
 CONTRACTS      PASS  [PASS]
+COOL           PASS  [PASS]
+COWL           PASS  [PASS]
 CREWSEATS      PASS  [PASS]
 CTXRESTORE     PASS  [PASS]
+DERIVED        FAIL  [PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / FAIL]
 DESIGNCHECK    FAIL  [FAIL]
-counts: PASS 10, FAIL 2
+DESIGNSIM      FAIL  [FAIL]
+DMGMEMBERS     PASS  [PASS]
+DMGPOD         PASS  [PASS]
+ECON           PASS  [PASS]
+ENGCONFIG      FAIL  [FAIL]
+ENGINEDIALS    PASS  [PASS]
+ENGUNITS       PASS  [PASS]
+FIN            PASS  [PASS]
+FLEET          PASS  [PASS]
+FLEX           PASS  [PASS / PASS / PASS]
+FREIGHT        PASS  [PASS]
+GEN            PASS  [PASS / PASS / PASS / PASS]
+GEOPARITY      PASS  [PASS]
+GPSFACE        PASS  [PASS]
+HANDLE         PASS  [PASS]
+HULL           PASS  [PASS]
+JOIN           PASS  [PASS]
+JOINPARITY     FAIL  [3 FAIL]
+LEAVES         PASS  [PASS]
+LIVERYFRAME    PASS  [PASS]
+LIVERYSET      PASS  [PASS]
+LIVERYSTICKERS PASS  [PASS]
+LOAD           PASS  [PASS]
+MEDIA          PASS  [PASS]
+MISSIONFEAS    FAIL  [FAIL (2)]
+MISSIONS       PASS  [PASS]
+MUDCOAT        PASS  [PASS]
+NACLAG         PASS  [PASS]
+NAMES          PASS  [PASS]
+NEWPLANE       PASS  [PASS]
+OPENORDER      FAIL  [FAIL (2) / FAIL (3) / FAIL (2) / FAIL (1)]
+PARTS          PASS  [PASS]
+PERFBENCH      PASS  [PASS]
+PHONEFX        PASS  [PASS]
+PHONETRIP      PASS  [PASS]
+PILLAR         PASS  [PASS]
+PILOT          PASS  [PASS / PASS / PASS]
+PILOTCANFLY    PASS  [PASS]
+PLANEFICHE     PASS  [PASS]
+PLANELISTS     PASS  [PASS]
+POD            PASS  [PASS]
+PRICE          PASS  [PASS]
+PROCURE        PASS  [PASS]
+PROFILE        PASS  [PASS]
+PROPCLEAR      PASS  [PASS]
+QSCUT          PASS  [PASS]
+ROLLSND        PASS  [PASS]
+SIMWORKER      PASS  [PASS]
+SNAPSHOTS      PASS  [PASS]
+SPECFIX        PASS  [PASS]
+STICKERFIT     PASS  [PASS]
+STOL           PASS  [PASS]
+STORY          PASS  [PASS]
+TAILSKIN       PASS  [PASS]
+TAXICLEAR      FAIL  [FAIL (9) / FAIL (1) / FAIL (1) / PASS]
+TECH           PASS  [PASS]
+TIPROW         PASS  [PASS]
+UISMOKE        PASS  [PASS]
+WINGFLEX       FAIL  [FAIL (1)]
+WINGSTRUCT     PASS  [PASS]
+counts: PASS 66, FAIL 11
 
 ==== FAIL rows word for word (A) ====
 -- ALTIPORT: GATE ALTIPORT: FAIL (2) | GATE ALTIPORT: FAIL (2) | GATE ALTIPORT: FAIL (4) | GATE ALTIPORT: PASS
@@ -33,6 +98,11 @@ counts: PASS 10, FAIL 2
   FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":961,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
   FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
   FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
+-- ARCHETYPES: GATE ARCHETYPES: PASS | GATE ARCHETYPES: PASS | GATE ARCHETYPES: FAIL (3) | GATE ARCHETYPES: FAIL (1)
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  FAIL   LS4-alike: the circuit completes — capsized
 -- BRAKEDRAW: GATE BRAKEDRAW: PASS
   FAIL  disc (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
   FAIL  disc (as drawn) on 8" (R 0.10): the rotor turns true (its centroid 21.79 mm off the axle)
@@ -217,5 +287,58 @@ counts: PASS 10, FAIL 2
   FAIL  single discs, cable on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
   FAIL  double discs on 26" tundra (R 0.33): the brake's record (double, its port 0.50 R off the axle, inboard)
   FAIL  sailplane drum on 26" tundra (R 0.33): the brake's record (sail, its port 0.50 R off the axle, inboard)
+-- DERIVED: GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: FAIL
+     s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+  FAIL list:106 Spitfire (WIP)
 -- DESIGNCHECK: GATE DESIGNCHECK: FAIL
   FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+-- DESIGNSIM: GATE DESIGNSIM: FAIL
+  FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+  FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0177 /s (bank doubling stable vs 39.2 s)
+-- ENGCONFIG: GATE ENGCONFIG: FAIL
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+-- JOINPARITY: GATE JOINPARITY: 3 FAIL
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+-- MISSIONFEAS: GATE MISSIONFEAS: FAIL (2)
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (913.6 m)
+-- OPENORDER: GATE OPENORDER: FAIL (2) | GATE OPENORDER: FAIL (3) | GATE OPENORDER: FAIL (2) | GATE OPENORDER: FAIL (1)
+  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+  FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 53 Ruckus Solo 103: the same after the page's own and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+  FAIL 102 Beaver: the same after PC-6 on Wiplines and after Christen Eagle - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+-- PERFBENCH: GATE PERFBENCH: PASS
+FAIL 1 the game menu's row "Benchmark"
+  FAIL 1 the resume disarms first (a reload in the run starts nothing)
+  FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+  FAIL 2 until.stoppedAt: STOPPED on that strip
+  FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+  FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+  FAIL 6 cold AND warm: a second launch with the cache kept
+-- TAXICLEAR: GATE TAXICLEAR: FAIL (9) | GATE TAXICLEAR: FAIL (1) | GATE TAXICLEAR: FAIL (1) | GATE TAXICLEAR: PASS
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+-- WINGFLEX: GATE WINGFLEX: FAIL (1)
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
