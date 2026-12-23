@@ -5,5 +5,6 @@ A build (worktree root): node flyDiy/tools/build.js > ci/ws547-5/build_A.log 2>&
 A run (from flyDiy/, detached): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 > ../ci/ws547-5/A_run.log 2>&1 ; started UTC 2026-12-23T07:55:05Z
 an earlier start (UTC ~07:31) was stopped at 1/510 jobs for a release job (reds-archbis-ls4b) and nothing was pushed from it; this run is a fresh restart from the build
 a second start (UTC 07:43) was stopped at 1/510 for another release job (reds-ls4pts-1); nothing pushed
+dmesg during this run (about UTC 07:56): Memory cgroup out of memory: Killed process 14843 (chrome) anon-rss:5551080kB (likely CLOUDSOFT's page beside INSTANT; see its section)
 what ran beside: nothing
 nproc: 4   node -v: v22.24.0   memory: 16087 MB
