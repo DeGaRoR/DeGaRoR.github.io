@@ -1,9 +1,14 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T12:56:46Z (UTC)
+- updated: 2026-12-23T13:05:47Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
+
+## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
+- Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
+- Helper nine63-d (session_01RorUqJHPRFN5wdsLRG8ZYJ): IDLE, nothing running. Its last turn (~12:38Z) DECLINED ws554e-g1, which was sent to it directly, not via WORKER-9: browser and memory-heavy gates, sender not verified. No fleet E-gate run is in flight. DROPPED here; WORKER-10 takes E at 14:30, and WORKER-9 won't run it.
+- Idle helpers here often can't be woken (the org container limit). Only baron-1 (glrdy-1 side p) and heads-1 (planes-ws518-b1-b3) are working.
 
 ## Running
 - glrdy-1 (from * Pilot, the glider ready, LANDING): GLIDE, UNIFY, TOW, PILOT, PILOTMATRIX, WS109, TAKEOFF, WATERTANK, ULTRALIGHT, STOL at --jobs=2, then APSMOOTH alone with a 3 h runner copy; all node. Side p 6701f21ce on the baron-1 helper (since ~12:30Z); side m 30bc6dbc9 RUNNING HERE since 11:49Z. WORKER-9 writes the by-name comparison. out: claude/ci-results-glrdy-1
