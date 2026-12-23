@@ -1,0 +1,8 @@
+HEAD 7673cce778e3e9e27edf3de0586384bc2f92507f
+start 2026-12-23T01:05:45Z
+build: build exit 0, never committed; build 17fbb9c51f9e
+end 2026-12-23T01:08:41Z
+HEAD check: match
+ref 7673cce77 (origin/claude/gliders-wip); node tools/build.js in the throwaway worktree (never committed; build.log)
+cmd (from flyDiy/, nice 5): mkdir -p ci/gliders-prop3 && export FLYDIY_JOIN_NOCACHE=1 && for y in -0.29 -0.24 -0.19 -0.14 -0.09; do for D in 0.95 1.05 1.17; do echo "== engY $y D $D"; timeout 300 node tools/glider_prop.js archae --D=$D --cage=engY:$y 2>&1 | grep -vE "^\s*$" | cut -c1-260; done; done > ci/gliders-prop3/prop.log 2>&1; echo "rc=$?"; grep -E "^==|on the skid|touches|tail down|r - R .*-|structure" ci/gliders-prop3/prop.log | cut -c1-260
+nproc 4; node v22.23.5

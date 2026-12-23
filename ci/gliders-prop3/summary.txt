@@ -1,0 +1,83 @@
+DONE   15 of 15 glider_prop runs written (rc=0); no structure listed within 0.25 m of the disc in any   (7673cce778e3e9e27edf3de0586384bc2f92507f, built)
+
+WORKER-5's table, read from prop.log (each value copied from its row):
+| engY | D | on the skid, m over the line to gear/edLegT | the disc touches at, deg nose-up | tail down, m over the line to fin/edSurf_rud |
+|---|---|---|---|---|
+| -0.29 | 0.95 | 0.134 | 7.5 | -0.186 |
+| -0.29 | 1.05 | 0.084 | 4.4 | -0.233 |
+| -0.29 | 1.17 | 0.024 | 0.7 | -0.290 |
+| -0.24 | 0.95 | 0.184 | 10.5 | -0.138 |
+| -0.24 | 1.05 | 0.134 | 7.5 | -0.186 |
+| -0.24 | 1.17 | 0.074 | 3.8 | -0.242 |
+| -0.19 | 0.95 | 0.234 | 13.5 | -0.091 |
+| -0.19 | 1.05 | 0.184 | 10.5 | -0.138 |
+| -0.19 | 1.17 | 0.124 | 6.9 | -0.195 |
+| -0.14 | 0.95 | 0.284 | 16.4 | -0.044 |
+| -0.14 | 1.05 | 0.234 | 13.5 | -0.091 |
+| -0.14 | 1.17 | 0.174 | 9.9 | -0.148 |
+| -0.09 | 0.95 | 0.334 | 19.2 | 0.003 |
+| -0.09 | 1.05 | 0.284 | 16.4 | -0.044 |
+| -0.09 | 1.17 | 0.224 | 12.9 | -0.101 |
+
+== the command's stdout, unedited:
+rc=0
+== engY -0.29 D 0.95
+  on the skid (the run):  0.134 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 7.5 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.92 m aft of it, 0.121 m over its bottom)
+  tail down (rotation):   -0.186 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== engY -0.29 D 1.05
+  on the skid (the run):  0.084 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 4.4 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.92 m aft of it, 0.071 m over its bottom)
+  tail down (rotation):   -0.233 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== engY -0.29 D 1.17
+  on the skid (the run):  0.024 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 0.7 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.92 m aft of it, 0.011 m over its bottom)
+  tail down (rotation):   -0.290 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== engY -0.24 D 0.95
+  on the skid (the run):  0.184 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 10.5 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.92 m aft of it, 0.171 m over its bottom)
+  tail down (rotation):   -0.138 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== engY -0.24 D 1.05
+  on the skid (the run):  0.134 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 7.5 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.92 m aft of it, 0.121 m over its bottom)
+  tail down (rotation):   -0.186 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== engY -0.24 D 1.17
+  on the skid (the run):  0.074 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 3.8 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.92 m aft of it, 0.061 m over its bottom)
+  tail down (rotation):   -0.242 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== engY -0.19 D 0.95
+  on the skid (the run):  0.234 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 13.5 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.92 m aft of it, 0.221 m over its bottom)
+  tail down (rotation):   -0.091 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== engY -0.19 D 1.05
+  on the skid (the run):  0.184 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 10.5 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.92 m aft of it, 0.171 m over its bottom)
+  tail down (rotation):   -0.138 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== engY -0.19 D 1.17
+  on the skid (the run):  0.124 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 6.9 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.92 m aft of it, 0.111 m over its bottom)
+  tail down (rotation):   -0.195 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== engY -0.14 D 0.95
+  on the skid (the run):  0.284 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 16.4 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.92 m aft of it, 0.271 m over its bottom)
+  tail down (rotation):   -0.044 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== engY -0.14 D 1.05
+  on the skid (the run):  0.234 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 13.5 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.92 m aft of it, 0.221 m over its bottom)
+  tail down (rotation):   -0.091 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== engY -0.14 D 1.17
+  on the skid (the run):  0.174 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 9.9 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.92 m aft of it, 0.161 m over its bottom)
+  tail down (rotation):   -0.148 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== engY -0.09 D 0.95
+  on the skid (the run):  0.334 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 19.2 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.92 m aft of it, 0.321 m over its bottom)
+  tail down (rotation):   0.003 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== engY -0.09 D 1.05
+  on the skid (the run):  0.284 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 16.4 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.92 m aft of it, 0.271 m over its bottom)
+  tail down (rotation):   -0.044 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== engY -0.09 D 1.17
+  on the skid (the run):  0.224 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 12.9 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.92 m aft of it, 0.211 m over its bottom)
+  tail down (rotation):   -0.101 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
