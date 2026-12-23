@@ -1,1 +1,3 @@
 probe: HOME end 0+1 papiGs 4, aim 300, faf 2500 (len 2325)
+{"outcome":"completed","goArounds":0,"verdicts":["369.3s record-approach: flying the approach set for Jolene AFB 13/31 end 0: 4.0 deg, the aim 300 m in, the final from 2500 m"],"landing":{"sink":1.14,"V":23.1,"VoverVs":1.06,"pastAim":43,"off":0.5,"run":228,"three":false,"drift":-0.2},"appr":{"technique":"normal","Vref":28.4,"Vbase":28.4,"gust":0,"aimIn":300,"flap":1,"len":2325,"surface":5,"runNeed":242,"record":{"end":0,"gs":4,"aim":300,"faf":2500,"ga":null},"gs":0.07,"reqGs":0.055,"gsWhy":"record","obst":{"d":175,"h":9.6}}}
+exit 0
