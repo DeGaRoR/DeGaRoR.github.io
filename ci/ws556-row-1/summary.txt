@@ -22,3 +22,26 @@ G2 exit 1: git -C /workspace/DeGaRoR.github.io worktree remove --force /workspac
    [+ 1220.5s] GATE PICKROW: FAIL (2 row(s) differ)
    == side B exit 1, wall 1221.0 s, end 2026-12-23T14:16:23Z
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching == |pick:|GATE |^side B)
+
+== every '== ', 'pick:' and GATE line of both sides, word for word (each prefixed [+seconds since that side's run started]):
+== side A start 2026-12-23T13:35:53Z
+[+  272.6s]   == dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+[+  273.9s]   pick: ok - 32x18 cells, 46 answered, the gear 3: on empty space 0, through a surface in front 0
+[+  714.1s]   == petrel  boot spec c2b15f798b0186cf  chain ok, 17 layers
+[+  718.0s]   pick: ok - 32x18 cells, 10 answered, the gear 1: on empty space 0, through a surface in front 0
+[+ 1161.2s]   == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+[+ 1161.2s]   pick: not judged (no drawn gear part)
+[+ 1179.0s] GATE PICKROW: PASS
+== side A exit 0, wall 1179.5 s, end 2026-12-23T13:55:33Z
+== side B start 2026-12-23T13:56:02Z
+[+  276.7s]   == dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+[+  278.2s]   pick: RED - 32x18 cells, 55 answered, the gear 17: on empty space 9, through a surface in front 5  e.g. [0.03,-0.06] gear/edWellGhost over /; [0.09,-0.06] gear/edWellGhost over /; [-0.03,-0.17] gear/edWellGhost over wing/
+[+  753.4s]   == petrel  boot spec c2b15f798b0186cf  chain ok, 17 layers
+[+  757.6s]   pick: RED - 32x18 cells, 25 answered, the gear 20: on empty space 15, through a surface in front 4  e.g. [0.03,0.06] gear/edWellGhost over nothing; [-0.22,-0.06] gear/edWellGhost over nothing; [-0.16,-0.06] gear/edWellGhost over nothing
+[+ 1202.3s]   == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+[+ 1202.4s]   pick: not judged (no drawn gear part)
+[+ 1220.5s] GATE PICKROW: FAIL (2 row(s) differ)
+== side B exit 1, wall 1221.0 s, end 2026-12-23T14:16:23Z
+
+== wall times: side A 1179.5 s (GATE PICKROW: PASS, exit 0); side B 1221.0 s (GATE PICKROW: FAIL (2 row(s) differ), exit 1). The two sides ran one after the other, never together.
+== the row's own cost (pick: line minus its boot-spec line): A dc3 1.3 s, petrel 3.9 s, cub 0.0 s (not judged); B dc3 1.5 s, petrel 4.2 s, cub 0.1 s (not judged).
