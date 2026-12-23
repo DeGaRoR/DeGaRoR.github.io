@@ -9,5 +9,6 @@ start UTC (build): Tue Dec 22 21:59:53 UTC 2026
 start UTC (battery): Tue Dec 22 22:00:04 UTC 2026
 run 1 killed by a worker restart at 47/84 jobs (noticed Wed Dec 23 01:07:00 UTC 2026); only GATE STOL: PASS printed
 run 2 (same command) start UTC: Wed Dec 23 01:07:00 UTC 2026
-end UTC: (in progress)
+end UTC (run 2): Wed Dec 23 04:49:46 UTC 2026
+run 2 result: BATTERY: FAIL (39 PASS / 12 FAIL / 0 NO VERDICT); runner wall 13343.8 s
 nproc: 4
