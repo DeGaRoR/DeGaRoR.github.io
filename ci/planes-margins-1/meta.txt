@@ -9,3 +9,4 @@ W=$PWD; O=$W/ci/planes-margins-1; mkdir -p $O; echo "RUNNING planes-margins-1 (s
 echo "LINE 1/1 start $(date -u +%T): at master 790154f72 (fresh worktree), _scratch_margins.js from 7c3dac3a0 (never committed), node tools/build.js (never committed), then from flyDiy/: node tools/_scratch_margins.js > margins.txt 2> margins_err.txt"
 git show 7c3dac3a0:flyDiy/tools/_scratch_margins.js > flyDiy/tools/_scratch_margins.js && cd flyDiy && { node tools/build.js > $O/build.log 2>&1; echo "build exit $?"; st=$(date +%s); node tools/_scratch_margins.js > margins.txt 2> margins_err.txt; e=$?; echo "margins exit $e, $(( $(date +%s)-st )) s, $(wc -l < margins.txt) lines out, $(wc -l < margins_err.txt) lines err"; cp margins.txt margins_err.txt $O/; echo "LINE 1 exit $e"; }; cd $W
 HEADCHECK git rev-parse HEAD = 790154f72e85d7fe1420a704dd7f0cf6c40cad35 = the job's ref 790154f72e85d7fe1420a704dd7f0cf6c40cad35
+end 2026-12-23T23:25:46Z

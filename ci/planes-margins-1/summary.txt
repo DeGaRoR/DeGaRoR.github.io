@@ -1,1 +1,14 @@
-RUNNING planes-margins-1 (started 22:58:18): master 790154f72 + _scratch_margins.js from 7c3dac3a0 (claude/scratch-ws561), built, never committed
+DONE planes-margins-1: margins exit 0,  lines in margins.txt,  ERR lines
+
+planes-margins-1 (Planes, scratch, never lands): master 790154f72 (HEAD checked) in a fresh worktree, _scratch_margins.js from 7c3dac3a0 (never committed), built (never committed), from flyDiy/: node tools/_scratch_margins.js > margins.txt 2> margins_err.txt. Logs: margins.txt, margins_err.txt, build.log, run.log.
+HEADCHECK git rev-parse HEAD = 790154f72e85d7fe1420a704dd7f0cf6c40cad35 = the job's ref 790154f72e85d7fe1420a704dd7f0cf6c40cad35
+MASTERFETCH origin/master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (2026-12-23T22:58:18Z)
+LINE 1/1 start 22:58:18: at master 790154f72 (fresh worktree), _scratch_margins.js from 7c3dac3a0 (never committed), node tools/build.js (never committed), then from flyDiy/: node tools/_scratch_margins.js > margins.txt 2> margins_err.txt
+build exit 0
+margins exit 0, 1645 s, 162 lines out, 159 lines err
+LINE 1 exit 0
+
+# the script did not finish (no SUMMARY line); margins.txt as it stands, then margins_err.txt whole (its stack):
+
+
+# margins_err.txt, its ERR lines:

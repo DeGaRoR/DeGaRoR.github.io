@@ -7,3 +7,6 @@ LINE 1/1 start 22:58:18: at master 790154f72 (fresh worktree), _scratch_margins.
 === CMD exit=0 2026-12-23T22:58:18Z
 === CMD 2026-12-23T22:58:18Z: git show 7c3dac3a0:flyDiy/tools/_scratch_margins.js > flyDiy/tools/_scratch_margins.js && cd flyDiy && { node tools/build.js > $O/build.log 2>&1; echo "build exit $?"; st=$(date +%s); node tools/_scratch_margins.js > margins.txt 2> margins_err.txt; e=$?; echo "margins exit $e, $(( $(date +%s)-st )) s, $(wc -l < margins.txt) lines out, $(wc -l < margins_err.txt) lines err"; cp margins.txt margins_err.txt $O/; echo "LINE 1 exit $e"; }; cd $W
 build exit 0
+margins exit 0, 1645 s, 162 lines out, 159 lines err
+LINE 1 exit 0
+=== CMD exit=0 2026-12-23T23:25:46Z
