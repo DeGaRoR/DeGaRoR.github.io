@@ -1,0 +1,254 @@
+HEAD d99545efd5a5d72393143868efe538b229ba435a (want d99545efd5a5d72393143868efe538b229ba435a)
+##### _flyhand_check.js (07:33:14)
+PASS the phone garage is the writer (role write, on true)
+PASS it keeps its snapshot (1 written, the last put 0 ms, error null, record true)
+  the record's parts: build a4218c316638|10, eye 3, census 697o267552v6c25e314, snap 21644 chars, flown 22891 chars
+  the garage page in 21608 ms wall; visuals set [["9f456d95c92596432ec7",103,"7fd6821ec65514338e6a"]]
+  garage trip boot 154 ms: snapshot(first), spec(first)
+  garage crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false,"ran":true,"fresh":true,"pendAfter":false,"bodies":"edCrew1:ch20","t":103}
+  garage boot steps treeBins,aircraft,garage,editor,seed,snapshot,spec,restore,compile,firstFrame,recheck
+  the garage's seat wait {"waited":100,"timedOut":false,"ran":true,"fresh":true,"pendAfter":false,"bodies":"edCrew1:ch20","t":103}; its captures kept [{"t":103,"boot":true,"snap":21644,"flown":22891,"census":"697o267552v6c25e314","bodies":"edCrew1:ch20"}]
+PASS its Fly stores the intent and reloads after the record landed (reload 1, intent true)
+  the field page (both on) in 30651 ms wall; visuals set [["9f456d95c92596432ec7",103,"7fd6821ec65514338e6a"]]; the boot's recheck ran nothing; seat wait {"waited":100,"timedOut":false,"ran":true,"fresh":true,"pendAfter":false,"bodies":"edCrew1:ch20","t":103}
+  both on trip boot 150 ms: world(no key), snapshot(first), spec(first), upload(first), worldCompile(first), frames(first), craft(first)
+  both on trip rollout 0 ms: nothing ran
+  both on crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false,"ran":true,"fresh":true,"pendAfter":false,"bodies":"edCrew1:ch20","t":103}
+  both on boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
+PASS the field page reads the record (role read, read found)
+PASS (b) its boot snapshot is the garage's (hit 1, hit)
+PASS (c) one visual, the boot's recheck runs nothing (1 set, recheck nothing)
+  the field page (hand-over off) in 31297 ms wall; visuals set [["9f456d95c92596432ec7",103,"7fd6821ec65514338e6a"]]; the boot's recheck ran nothing; seat wait {"waited":100,"timedOut":false,"ran":true,"fresh":true,"pendAfter":false,"bodies":"edCrew1:ch20","t":103}
+  hand-over off trip boot 150 ms: world(no key), snapshot(first), spec(first), upload(first), worldCompile(first), frames(first), craft(first)
+  hand-over off trip rollout 0 ms: nothing ran
+  hand-over off crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false,"ran":true,"fresh":true,"pendAfter":false,"bodies":"edCrew1:ch20","t":103}
+  hand-over off boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
+PASS (b) the flag turns the hand-over off (on false, read null, hit 0)
+PASS (c) alone: one visual, the recheck runs nothing (1 set, recheck nothing, the export moved during the seat wait: true)
+  the field page (both off) in 37878 ms wall; visuals set [["4b8d03c52d37767f5c47",103,"7fd6821ec65514338e6a"],["12a65b76b5ab811c4f31",109,"b11042312a9b85dfe074"]]; the boot's recheck ran snapshot,spec,craft; seat wait {"waited":100,"timedOut":false,"ran":false,"pendAfter":false,"bodies":"edCrew1:ch20","t":103}
+  both off trip boot 150 ms: world(no key), snapshot(first), spec(first), upload(first), worldCompile(first), frames(first), craft(first)
+  both off trip recheck 1 ms: snapshot(key), spec(key), craft(key)
+    snapshot: the key moved at char 18159 of 21538 -> 21644: was "...avgas100LL","hue":0,"kind":"fuel","tint":null,"vessel":null,"vessels":[{"along":null,"bay":"nose","capacity":45,"dims":null,"finish":null,"form":"box","hue":null,"lv":0.9,"rot":0,"tint":null}]},"engin..." now "...avgas100LL","hue":0,"kind":"fuel","tint":null,"vessel":null,"vessels":[{"along":-0.17,"bay":"nose","capacity":45,"dims":{"H":0.354,"L":0.275,"W":0.606,"profile":[1,0.987,0.974,0.948,0.915,0.878,0.83,0..."
+    spec: the key moved at char 18159 of 21518 -> 21624: was "...avgas100LL","hue":0,"kind":"fuel","tint":null,"vessel":null,"vessels":[{"along":null,"bay":"nose","capacity":45,"dims":null,"finish":null,"form":"box","hue":null,"lv":0.9,"rot":0,"tint":null}]},"engin..." now "...avgas100LL","hue":0,"kind":"fuel","tint":null,"vessel":null,"vessels":[{"along":-0.17,"bay":"nose","capacity":45,"dims":{"H":0.354,"L":0.275,"W":0.606,"profile":[1,0.987,0.974,0.948,0.915,0.878,0.83,0..."
+    craft: the key moved at char 1 of 946 -> 946: was "...m1|w|{"build":"laptop","pv":20,"steady":"on","ground":"plain","scale":0.5,"cover":"off","scenery":"low","drawDist":"vis",..." now "...m2|w|{"build":"laptop","pv":20,"steady":"on","ground":"plain","scale":0.5,"cover":"off","scenery":"low","drawDist":"vis",..."
+  both off trip rollout 0 ms: nothing ran
+  both off crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false,"ran":false,"pendAfter":false,"bodies":"edCrew1:ch20","t":103}
+  both off boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
+PASS the page of before (both flags off): 2 visual(s) set, its recheck ran snapshot,spec,craft
+  where the visual that flies differs, hand-over off -> both off: structure 0 leaves, numbers 754 values, the most 64 ulp, the largest step 8.881784197001252e-16, past the bound 0
+    v.people.0{ch20}.jobs.0.p.0: 0.054932710542323626 -> 0.05493271054232407 (64 ulp, step 4.440892098500626e-16)
+    v.parts.28.pivot.1: -0.02782947391034435 -> -0.02782947391034446 (32 ulp, step 1.1102230246251565e-16)
+    v.people.0{ch20}.jobs.1.p.0: -0.10920863473773057 -> -0.10920863473773101 (32 ulp, step 4.440892098500626e-16)
+    v.parts.62.pivot.1: 0.08235591557374419 -> 0.08235591557374386 (24 ulp, step 3.3306690738754696e-16)
+    v.parts.26.pivot.1: -0.04677637559078675 -> -0.04677637559078687 (18 ulp, step 1.249000902703301e-16)
+    v.parts.50.pivot.1: 0.037952257710637954 -> 0.03795225771063784 (16 ulp, step 1.1102230246251565e-16)
+    v.parts.51.pivot.1: 0.037958348359052735 -> 0.037958348359052624 (16 ulp, step 1.1102230246251565e-16)
+    v.parts.52.pivot.1: 0.037958348359052735 -> 0.037958348359052624 (16 ulp, step 1.1102230246251565e-16)
+    v.parts.57.pivot.1: 0.03810826907320522 -> 0.03810826907320511 (16 ulp, step 1.1102230246251565e-16)
+    v.parts.58.pivot.1: 0.03810826907320525 -> 0.03810826907320514 (16 ulp, step 1.1102230246251565e-16)
+    v.parts.59.pivot.1: 0.03810217633258678 -> 0.03810217633258667 (16 ulp, step 1.1102230246251565e-16)
+    v.parts.60.pivot.1: 0.03808942268286905 -> 0.03808942268286894 (16 ulp, step 1.1102230246251565e-16)
+    v.parts.32.pivot.1: 0.19384254652706817 -> 0.19384254652706784 (12 ulp, step 3.3306690738754696e-16)
+    v.parts.49.pivot.1: 0.03789153010189625 -> 0.037891530101896165 (12 ulp, step 8.326672684688674e-17)
+    v.parts.53.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
+    v.parts.54.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
+    v.parts.55.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
+    v.parts.56.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
+    v.parts.45.pivot.1: 0.09448912667514839 -> 0.09448912667514828 (8 ulp, step 1.1102230246251565e-16)
+    v.parts.61.pivot.1: 0.08235272716131428 -> 0.08235272716131417 (8 ulp, step 1.1102230246251565e-16)
+    v.parts.64.pivot.1: 0.08236548081103251 -> 0.0823654808110324 (8 ulp, step 1.1102230246251565e-16)
+    v.parts.65.pivot.1: 0.08237185763589114 -> 0.08237185763589125 (8 ulp, step 1.1102230246251565e-16)
+    v.parts.68.pivot.1: 0.08238779969803878 -> 0.08238779969803867 (8 ulp, step 1.1102230246251565e-16)
+    v.parts.33.pivot.1: 0.283998416101659 -> 0.28399841610165866 (6 ulp, step 3.3306690738754696e-16)
+PASS (b) IDENTITY: the visual the field page flies is byte-identical with and without the hand-over (9f456d95c92596432ec7 / 9f456d95c92596432ec7)
+  (c) cause: the capture moment - the mount's frame differed (7fd6821ec65514338e6a at the boot on the settled export / b11042312a9b85dfe074 at the old page's recheck after the compile and first frames), and snapshotAt takes every object through the world (inv(mount.matrixWorld) x matrixWorld), not a summation order in the pose or pivot code
+PASS (c) IDENTITY: the visual the fixed page flies is the page of before's last one, the same structure (0 leaves differ), 754 numbers rounded differently, 0 past the bound (per value the stricter of 1e-12 and 1024 ulps), the most 64 ulp, the largest step 8.881784197001252e-16; cause: the capture moment - the mount's frame differed (7fd6821ec65514338e6a at the boot on the settled export / b11042312a9b85dfe074 at the old page's recheck after the compile and first frames), and snapshotAt takes every object through the world (inv(mount.matrixWorld) x matrixWorld), not a summation order in the pose or pivot code (9f456d95c92596432ec7 / 12a65b76b5ab811c4f31)
+PASS (c) SELFTEST: a 1e-9 m error on one pivot (parts.0.pivot.0) turns the row red (1 past the bound: v.parts.0.pivot.0: -1.9264789435804277 -> -1.9264789425804276 (step 1.000000082740371e-9, bound 2.2737367544323206e-13))
+PASS (c) SELFTEST: a visual against its own copy has nothing past the bound (0 / 0)
+PASS IDENTITY: the garage's record is the field page's own capture (9f456d95c92596432ec7 / 9f456d95c92596432ec7)
+PASS IDENTITY: spec the same (d999e7dbcfe7be1b9138 / d999e7dbcfe7be1b9138 / d999e7dbcfe7be1b9138)
+PASS IDENTITY: cg the same ([0.6767975977661469,0.5843553081751639] / [0.6767975977661469,0.5843553081751639] / [0.6767975977661469,0.5843553081751639])
+PASS IDENTITY: mass the same (477.2991557172329 / 477.2991557172329 / 477.2991557172329)
+PASS IDENTITY: bench the same (48a0497e2c0c6981932f / 48a0497e2c0c6981932f / 48a0497e2c0c6981932f)
+PASS IDENTITY: plaque the same (b51a60734da64be0e618 / b51a60734da64be0e618 / b51a60734da64be0e618)
+PASS IDENTITY: keys the same (cfd3ffd79ce42d725e4f / cfd3ffd79ce42d725e4f / cfd3ffd79ce42d725e4f)
+PASS IDENTITY: sim the same ({"n":97,"m":477.29276347272514,"beams":404} / {"n":97,"m":477.29276347272514,"beams":404} / {"n":97,"m":477.29276347272514,"beams":404})
+  the changed build: where its inputs first differ [{"p":"snap","at":21623,"len":[21644,21644],"garage":"Shape\":null,\"tipX\":0,\"washout\":0,\"xLE\":0.2847534,\"yRoot\":1.214881818}]}|regF-BCUB|bodies edCrew1:ch20","field":"Shape\":null,\"tipX\":0,\"washout\":0,\"xLE\":0.2847534,\"yRoot\":1.214881818}]}|regF-BCUC|bodies edCrew1:ch20"},{"p":"flown","at":21264,"len":[22891,22891],"garage":"50670187,\"y\":-0.4570995196},\"meta\":{\"class\":null,\"name\":\"Piper Cub\",\"reg\":\"F-BCUB\",\"role\":null},\"outfit\":{\"seats\":\"sling\",\"trim\":\"bare\"},\"paint\":{\"base\":15909943,\"gloss\":0.42,\"job\":\"full\",\"regX\":0.3,\"sweep\":0.55,\"trim\":1784412},\"prop\":{\"D\":","field":"50670187,\"y\":-0.4570995196},\"meta\":{\"class\":null,\"name\":\"Piper Cub\",\"reg\":\"F-BCUC\",\"role\":null},\"outfit\":{\"seats\":\"sling\",\"trim\":\"bare\"},\"paint\":{\"base\":15909943,\"gloss\":0.42,\"job\":\"full\",\"regX\":0.3,\"sweep\":0.55,\"trim\":1784412},\"prop\":{\"D\":"}]; the garage's captures [{"t":103,"boot":true,"snap":21644,"flown":22891,"census":"697o267552v6c25e314","bodies":"edCrew1:ch20"}]
+PASS a miss says where its inputs differ and which garage capture it met (diffAt snap@21623,flown@21264, the garage's captures 1)
+PASS a changed build rebuilds (hit 0, inputs differ, parts snap,flown)
+PASS its visual is its own capture, not the record (1 set, hit 0, own captures 1; digest 9f456d95c92596432ec7 / the record 9f456d95c92596432ec7)
+  field changed trip boot 150 ms: world(no key), snapshot(first), spec(first), upload(first), worldCompile(first), frames(first), craft(first)
+  field changed trip rollout 0 ms: nothing ran
+  field changed crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false,"ran":true,"fresh":true,"pendAfter":false,"bodies":"edCrew1:ch20","t":103}
+  field changed boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
+GATE FLYHAND: PASS
+##### _flyhand_check.js exit 0
+[run_gates] 0/5 jobs done · running PHONETRIP 30 s, CREWSEATS 30 s
+[run_gates] 1/5 jobs done · running PHONETRIP 60 s, UISMOKE-PHONEFLY 6 s
+[run_gates] 1/5 jobs done · running PHONETRIP 90 s, UISMOKE-PHONEFLY 36 s
+[run_gates] 2/5 jobs done · running PHONETRIP 120 s, UISMOKE-PHONE 8 s
+=== UISMOKE-PHONE ===
+the welcome: a rig on localhost and ?mode=sandbox skip every screen, FLYDIY_MODE 'sandbox', nothing held
+the career flag: ?career=1 and ?mode=career -> FLYDIY_MODE 'career' (no screen); ?career=10 / ?career=0 -> the sandbox; the career READY (G2740); ?mode=career chooses a career (FLYDIY_CAREER_ID), ?career=1 none (G3360)
+the career flag in app.js: 36 calls into the career outside its page half, every one behind CAREER_DEV (?career=1 -> flydiy.career.dev; the welcome career -> flydiy.career.<FLYDIY_CAREER_ID>; the sandbox keeps flydiy.player)
+the wallet in app.js: 10 calls into the economy outside its page half, every one behind CAREER_DEV; the save asks first (the sandbox: never)
+the story in app.js: 15 calls into the story outside its page half, every one behind CAREER_DEV; the half behind STORY_PAGE (the player's career; ?career=1 keeps none)
+the loading view in app.js: behind ?career=1 / ?freight=1 (FREIGHT_PAGE), the door and the entry with it; the stop carries the accepted items; freight_load.js lazy
+the strapped load in app.js: behind ?career=1 / ?freight=1, aboard at the roll-out after the fingerprint, off in the shed, the stop's next stage; freight_strap.js lazy
+map: the map screen and its pack are lazy names only (no static tag, nothing inlined)
+map: the MAP entry: none in the sandbox (no flag, ?map=10, ?scenery=1); one with ?map=1 or in the career mode; nothing of the screen fetched before the press, then the pack and the screen
+map: the list is the whole interface (no right panel, no provider tabs; the switch Contracts · Fleet · Pilots · Market on top): 11 rows (type dot, title, pay, mark), the customers the contractor sections (2 + 3 + 2 + 2 + 2 = 11), coloured by type {"survey":2,"cargo":6,"pax":1,"build":2}
+map: every paragraph (11): who + what + the pay, the runways condensed ("Copperhead Mine Street 250 × 18 m gravel, 347 m up → Greywater Dock 1 500 m water lane · 14 km"), the ✗'s reason, ONE button (Track); no per-plane table
+map: ✓ / ✗ only on surface vs gear against the fleet: parts ✗ "No one plane of yours lands on both water and land (Copperhead Mine Street, Greywater Dock)."; payload / seats / runs never move a mark; an amphibian clears them; wheels-only ✗ water, floats-only ✗ land; builds unmarked
+map: the place filter: 31 places (Jolene AFB 8, Fishing Village Strip 2, Greywater Dock 2, Cedar Harbour Seaplane Base 2, Copperhead Mine Street 4, East Point Clearing 1, Skyline Altiport 3, Cannery Runway 0, Old Community Runway 0, New Community Runway 0, Mountainside Strip 0, Hiking Strip 0, Cabin Strip 0, Cabin Lake 0, Ardent Altiport 0, Cove Land 0, Cove Sea 0, Cabin Lake Meadow 0, The Ridge 0, Bear Hilltop 0, Forest Air Club 0, Plateau Wild Strip 0, Top of the World Strip 0, Barely A Strip 0, Sand Bar 0, High Lake 0, Pacific Airfield 0, Pacific Airfield Gravel 0, Long Lake 0, Glider Field 0, Deer's Bar 0), each listing exactly the contracts involving it, under "At <place> ✕"
+map: Track: one gesture accepts and tracks, a second tap untracks; the tracked row starred
+map: the map: a badge per place at the fit (19 px), names + 22 hotspots from the second step (24 px), rings + counts + places + runway facts closer (34 px), close up every runway at true scale (Jolene AFB 13/31 and 02/20 with their designators; the lane buoyed, the gravel edge-marked); the open contract ringed in its type colour
+map: the infrastructure: at the fit 16 settlements, 92 main roads, the tramway (2 stations); from 2x all 138 roads (1 tracks dashed); from 3x 427 houses + 195 site footprints; the bands 0 / 1 / 2 by zoom; the labels from the middle zoom clear of the badges (the town and the cannery named once); nothing of it a tap target, pointer-events none
+map: no auto-zoom: opening a row (any list), the switch, a marker or a place filter leaves the view as it was
+map: the gear rule equals 25_airfield.js stripAllows on the 8 strips x 4 gears
+map: ONE LOOK: the screen reads editor.css's 17 --ed-* tokens (16 used, none restated, no --mm-* left); IBM Plex Sans upright everywhere (33 font rules, no serif face / italic / IM Fell / Georgia); the verbs .verb.pri / .verb, the selects the rows', the switch the segmented control, the zoom and scale the plate; the labels by size and weight (town 700 16 px > village 14 > works 12.5)
+map: NOHOVER: no title= / hover in the map screen or its entry; R1: every target >= 48 px; R20: the map (none) and the list / sheet (pan-y) apart; no image drag or text selection; the phone's bottom sheet; the picture is the user's AI map (media/map/jolene_art.1b6f317e.jpg)
+map: the real record (a new career, careerNew + careerMapRecord): 20 rows (4 + 4 + 4 + 4 + 4), every paragraph contractPay's pay, both ends, no unresolved key, ONE Track; the voucher's Cub (wheels) marks 3 water jobs ✗, the rest ✓
+map: the real fleet: the Cub judged by its certificate's gear, a kit not read yet left out; both drawn where they stand; the aerobatic box held out
+map: the night line (G2665): 6 night jobs on new careers' maps, each paragraph states its window, every runway lit / unlit and the moon ("arrive 00:00-01:00 · Old Community Runway lit · Copperhead Mine Street lit · crescent moon, down · night pay +15 %, moonless +20 %"); 1 unlit water jobs at night ✓ for a fleet on floats (never a ✗)
+map: MAP-GROUP (G2710): 7872 group x sort x filter views (each filter at each value, every pair, with and without the place filter; the fixture and the real record) deterministic and order-proof; the sections in the legend's / CONTRACT_PROVIDERS' order, shown + hidden = the unfiltered count, each filter's "n hidden" its own; the order monotone, ties by id; the tracked row first and never gone (5024 times outside the filters, marked); ✓ / ✗ unchanged; 4 night jobs tagged; the map's rings and badges follow the list (31 places dimmed by "water")
+map: MAP-EDGE (G2730): the painting's edge sampled as a ring (48 segments a side, the outer 0.3-1.5 %, the img's look saturate(1.08) contrast(1.02) applied; the band's mean exactly, 2.9 levels from the sea under the waves, the land unseen), ONE 374x457 canvas in the stage (the painting's transform; baked once per painting in a worker - the same functions, byte for byte - or after the img's decode, never in place()), faded over 397 px (14 %) with a 43 px rim over the painting; the outer colour = the page's #004279 exactly (max 0 over 5416 texels); the seam <= 1 levels, the fade's steps <= 2, the painting untouched inside the rim; no pointer
+map: the Fleet: 2 rows (✈, the name, the payload), the paragraph "Tied down at Jolene AFB 13/31. 2 seats · 90 kg payload · on wheels · 375 km range · 113 km/h Not certified: run the bench", no button; the place filter; a marker per aeroplane at its base, sized to the zoom (17 -> 31 px)
+map: the Pilots (real record): Brian (hired), Bryce (4000), Remy (1500), Megan (7000); a row each (initials, the name, flights / the fee), the paragraph (the line, flies like, the traits, the place), Hire or Flies next + Fire; kit a marker at HOME; the fixture: with the career
+map: the Market: 4 models of 4 makers (validated builds only; seats, payload, gear, range, the price, the gear chosen here, ONE Buy / Take free in the sandbox; the voucher pays a stock Scout), 4 used listings (where they stand, the facts, the price, Buy where it stands), each a marker at its aerodrome; the drawing board rows
+the loading screen: 11 steps in order, lifted on frame 0
+the sandbox without the flag: no FLYDIY_CAREER, no career plate
+the sandbox without the flags: no FLYDIY_FREIGHT, no LOAD entry
+the sandbox without the flags: no FLYDIY_STRAP, no strap drawing
+the boot without an armed route: the door up (window.ROUTE_DRAW), route_draw.551be74d.js never asked for
+the sandbox without the flag: no FLYDIY_ECON, no wallet line
+the phone garage: no sim worker, preset laptop, roll-out refused (still in the garage after 10 frames)
+the plaque's Test flight: the bench's row run, the intent stored, the page reloaded, the screen "Taking Garage Special to the test field…"
+a refused hand-off: "Could not start the test flight: this browser would not open the test field. Try again, or reload the page." with an OK
+a busy bench: "The bench is busy: wait for its check or flight to finish, then try again."
+the menu's Test flight line: the same ask ("Could not start the test flight. Try again, or reload the page.")
+phone.css: 185 selectors, every one under html.phone (or hiding a phone-only element)
+STORAGE (phone): the view (inside 1/2, outside 1/6, long-term 1), a refusal with its reason, tap-then-column and a drop moved the aeroplanes (✓ Jodel inside 2); Fly off
+GATE UISMOKE-PHONE: PASS
+=== UISMOKE-PHONEFLY ===
+the welcome: a rig on localhost and ?mode=sandbox skip every screen, FLYDIY_MODE 'sandbox', nothing held
+the career flag: ?career=1 and ?mode=career -> FLYDIY_MODE 'career' (no screen); ?career=10 / ?career=0 -> the sandbox; the career READY (G2740); ?mode=career chooses a career (FLYDIY_CAREER_ID), ?career=1 none (G3360)
+the career flag in app.js: 36 calls into the career outside its page half, every one behind CAREER_DEV (?career=1 -> flydiy.career.dev; the welcome career -> flydiy.career.<FLYDIY_CAREER_ID>; the sandbox keeps flydiy.player)
+the wallet in app.js: 10 calls into the economy outside its page half, every one behind CAREER_DEV; the save asks first (the sandbox: never)
+the story in app.js: 15 calls into the story outside its page half, every one behind CAREER_DEV; the half behind STORY_PAGE (the player's career; ?career=1 keeps none)
+the loading view in app.js: behind ?career=1 / ?freight=1 (FREIGHT_PAGE), the door and the entry with it; the stop carries the accepted items; freight_load.js lazy
+the strapped load in app.js: behind ?career=1 / ?freight=1, aboard at the roll-out after the fingerprint, off in the shed, the stop's next stage; freight_strap.js lazy
+map: the map screen and its pack are lazy names only (no static tag, nothing inlined)
+map: the MAP entry: none in the sandbox (no flag, ?map=10, ?scenery=1); one with ?map=1 or in the career mode; nothing of the screen fetched before the press, then the pack and the screen
+map: the list is the whole interface (no right panel, no provider tabs; the switch Contracts · Fleet · Pilots · Market on top): 11 rows (type dot, title, pay, mark), the customers the contractor sections (2 + 3 + 2 + 2 + 2 = 11), coloured by type {"survey":2,"cargo":6,"pax":1,"build":2}
+map: every paragraph (11): who + what + the pay, the runways condensed ("Copperhead Mine Street 250 × 18 m gravel, 347 m up → Greywater Dock 1 500 m water lane · 14 km"), the ✗'s reason, ONE button (Track); no per-plane table
+map: ✓ / ✗ only on surface vs gear against the fleet: parts ✗ "No one plane of yours lands on both water and land (Copperhead Mine Street, Greywater Dock)."; payload / seats / runs never move a mark; an amphibian clears them; wheels-only ✗ water, floats-only ✗ land; builds unmarked
+map: the place filter: 31 places (Jolene AFB 8, Fishing Village Strip 2, Greywater Dock 2, Cedar Harbour Seaplane Base 2, Copperhead Mine Street 4, East Point Clearing 1, Skyline Altiport 3, Cannery Runway 0, Old Community Runway 0, New Community Runway 0, Mountainside Strip 0, Hiking Strip 0, Cabin Strip 0, Cabin Lake 0, Ardent Altiport 0, Cove Land 0, Cove Sea 0, Cabin Lake Meadow 0, The Ridge 0, Bear Hilltop 0, Forest Air Club 0, Plateau Wild Strip 0, Top of the World Strip 0, Barely A Strip 0, Sand Bar 0, High Lake 0, Pacific Airfield 0, Pacific Airfield Gravel 0, Long Lake 0, Glider Field 0, Deer's Bar 0), each listing exactly the contracts involving it, under "At <place> ✕"
+map: Track: one gesture accepts and tracks, a second tap untracks; the tracked row starred
+map: the map: a badge per place at the fit (19 px), names + 22 hotspots from the second step (24 px), rings + counts + places + runway facts closer (34 px), close up every runway at true scale (Jolene AFB 13/31 and 02/20 with their designators; the lane buoyed, the gravel edge-marked); the open contract ringed in its type colour
+map: the infrastructure: at the fit 16 settlements, 92 main roads, the tramway (2 stations); from 2x all 138 roads (1 tracks dashed); from 3x 427 houses + 195 site footprints; the bands 0 / 1 / 2 by zoom; the labels from the middle zoom clear of the badges (the town and the cannery named once); nothing of it a tap target, pointer-events none
+map: no auto-zoom: opening a row (any list), the switch, a marker or a place filter leaves the view as it was
+map: the gear rule equals 25_airfield.js stripAllows on the 8 strips x 4 gears
+map: ONE LOOK: the screen reads editor.css's 17 --ed-* tokens (16 used, none restated, no --mm-* left); IBM Plex Sans upright everywhere (33 font rules, no serif face / italic / IM Fell / Georgia); the verbs .verb.pri / .verb, the selects the rows', the switch the segmented control, the zoom and scale the plate; the labels by size and weight (town 700 16 px > village 14 > works 12.5)
+map: NOHOVER: no title= / hover in the map screen or its entry; R1: every target >= 48 px; R20: the map (none) and the list / sheet (pan-y) apart; no image drag or text selection; the picture is the user's AI map (media/map/jolene_art.1b6f317e.jpg)
+map: the real record (a new career, careerNew + careerMapRecord): 20 rows (4 + 4 + 4 + 4 + 4), every paragraph contractPay's pay, both ends, no unresolved key, ONE Track; the voucher's Cub (wheels) marks 3 water jobs ✗, the rest ✓
+map: the real fleet: the Cub judged by its certificate's gear, a kit not read yet left out; both drawn where they stand; the aerobatic box held out
+map: the night line (G2665): 6 night jobs on new careers' maps, each paragraph states its window, every runway lit / unlit and the moon ("arrive 00:00-01:00 · Old Community Runway lit · Copperhead Mine Street lit · crescent moon, down · night pay +15 %, moonless +20 %"); 1 unlit water jobs at night ✓ for a fleet on floats (never a ✗)
+map: MAP-GROUP (G2710): 7872 group x sort x filter views (each filter at each value, every pair, with and without the place filter; the fixture and the real record) deterministic and order-proof; the sections in the legend's / CONTRACT_PROVIDERS' order, shown + hidden = the unfiltered count, each filter's "n hidden" its own; the order monotone, ties by id; the tracked row first and never gone (5024 times outside the filters, marked); ✓ / ✗ unchanged; 4 night jobs tagged; the map's rings and badges follow the list (31 places dimmed by "water")
+map: MAP-EDGE (G2730): the painting's edge sampled as a ring (48 segments a side, the outer 0.3-1.5 %, the img's look saturate(1.08) contrast(1.02) applied; the band's mean exactly, 2.9 levels from the sea under the waves, the land unseen), ONE 374x457 canvas in the stage (the painting's transform; baked once per painting in a worker - the same functions, byte for byte - or after the img's decode, never in place()), faded over 397 px (14 %) with a 43 px rim over the painting; the outer colour = the page's #004279 exactly (max 0 over 5416 texels); the seam <= 1 levels, the fade's steps <= 2, the painting untouched inside the rim; no pointer
+map: the Fleet: 2 rows (✈, the name, the payload), the paragraph "Tied down at Jolene AFB 13/31. 2 seats · 90 kg payload · on wheels · 375 km range · 113 km/h Not certified: run the bench", no button; the place filter; a marker per aeroplane at its base, sized to the zoom (17 -> 31 px)
+map: the Pilots (real record): Brian (hired), Bryce (4000), Remy (1500), Megan (7000); a row each (initials, the name, flights / the fee), the paragraph (the line, flies like, the traits, the place), Hire or Flies next + Fire; kit a marker at HOME; the fixture: with the career
+map: the Market: 4 models of 4 makers (validated builds only; seats, payload, gear, range, the price, the gear chosen here, ONE Buy / Take free in the sandbox; the voucher pays a stock Scout), 4 used listings (where they stand, the facts, the price, Buy where it stands), each a marker at its aerodrome; the drawing board rows
+the loading screen: 23 steps in order, lifted on frame 0
+the sandbox without the flag: no FLYDIY_CAREER, no career plate
+the sandbox without the flags: no FLYDIY_FREIGHT, no LOAD entry
+the sandbox without the flags: no FLYDIY_STRAP, no strap drawing
+the boot without an armed route: the door up (window.ROUTE_DRAW), route_draw.551be74d.js never asked for
+the sandbox without the flag: no FLYDIY_ECON, no wallet line
+the phone test flight: out on the test field (flat, HOME alone), armed, the hand refused, html.phfly
+the way back: the shed button loads /flyDiy/?profile=phone (the garage page, no world in memory)
+GATE UISMOKE-PHONEFLY: PASS
+[run_gates] 4/5 jobs done · running PHONETRIP 150 s
+[run_gates] 4/5 jobs done · running PHONETRIP 180 s
+[run_gates] 4/5 jobs done · running PHONETRIP 210 s
+[run_gates] 4/5 jobs done · running PHONETRIP 240 s
+[run_gates] 4/5 jobs done · running PHONETRIP 270 s
+[run_gates] 4/5 jobs done · running PHONETRIP 300 s
+=== PHONETRIP ===
+PASS the phone profile, trip page (?phtrip=1)
+PASS the garage page boots on the test field (FLYDIY_WORLD testfield)
+PASS the garage is up first, in the studio
+PASS the world is HELD for the first Test, not built behind the garage (held for the first Test (no parallel shader compile))
+PASS the garage keeps its resolution at the first garage (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 375x188)
+PASS Test 1 rolls out IN THE PAGE (trip 17 ms, wall 18021 ms; steps shedWarm)
+PASS after the first Test the world is built (garage first ran 410 ms, under the roll-out's screen)
+PASS the flight draws at the phone's render scale (0.5) on Test 1 (draw scale 0.5, the GFX scale 0.5, buffer 150x75)
+PASS the aeroplane flies on the test field (sim t 0.6000000000000261 -> 4.599999999999851)
+PASS the way back 1 rolls in to the garage (trip 51 ms, wall 80 ms)
+PASS the garage keeps its resolution after the way back 1 (the world built behind it) (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 300x150)
+PASS Test 2 rolls out IN THE PAGE (trip 0 ms, wall 78 ms; steps )
+PASS the flight draws at the phone's render scale (0.5) on Test 2 (draw scale 0.5, the GFX scale 0.5, buffer 150x75)
+PASS the aeroplane flies on the test field (sim t 0.6166666666666937 -> 4.616666666666494)
+PASS the way back 2 rolls in to the garage (trip 51 ms, wall 69 ms)
+PASS the garage keeps its resolution after the way back 2 (the world built behind it) (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 300x150)
+PASS the garage keeps its resolution after a graphics row changed in it (GFX.set scale 0.67) (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.67, buffer 300x150)
+PASS nothing reloaded the page (reload 0, replace 0, a stored intent false)
+PASS the default trip: the garage alone (FLYDIY_WORLD none)
+PASS the garage keeps its resolution on the reload trip's garage page (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 375x188)
+PASS the garage keeps its resolution on the reload trip's garage page after a graphics row changed in it (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.67, buffer 300x150)
+PASS its Test stores the intent and reloads, as since G3791 (reload 1)
+PASS WS-451: the desktop page on the Phone preset stands its garage in the studio (studio true, the phone's false)
+PASS WS-451: its world is HELD for Go, nothing built behind the garage (held for Go (the Phone preset's garage, WS-451))
+PASS WS-451: Go builds the world under the roll-out's screen and rolls out (trip 21 ms; garage first 3618 ms, joined)
+PASS WS-451: and flies (sim t 0 -> 3.000000000000161)
+PASS WS-451 (the other arm, ?litegarage=0): the shed, and the world built behind the garage as before (studio false, held undefined, running true, done false)
+GATE PHONETRIP: PASS
+=== COMMITHYGIENE ===
+note: 9 commit(s) since origin/master (merge-base 7187fb26c)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== CREWSEATS ===
+GATE CREWSEATS - the job's passengers seated by the crew layer, the chairs out of the flown mesh, the spec the build's
+  -- N (null): live ["1","2"], ghost [], flown 832521 vertices
+  -- P ({"pax":[{"i":1,"key":null},{"i":2,"key":null}],"empty":[],"out":[3]}): live ["1","2j","3j"], ghost ["edSeat4","edCrew2"], flown 813081 vertices
+  -- Q ({"pax":[{"i":1,"key":null},{"i":2,"key":null}],"empty":[],"out":[]}): live ["1","2j","3j"], ghost ["edCrew2"], flown 832521 vertices
+  -- E ({"pax":[],"empty":[1],"out":[]}): live ["1"], ghost ["edCrew2"], flown 832521 vertices
+  ok   1 the sandbox: no door, no ghost, no job's occupant, no crewJob row in the payload
+  ok   2a the spec is the build's: every job joins to the very bytes of the sandbox (cert key, masses, the tanks' fit)  (P, Q, E = N)
+  ok   2b the seats' list the join bills (seatsAt: filled, kg) is the build's under every job
+  ok   3a P: seats 1 and 2 hold the job's passengers (live, the passenger role, dressed, on the stand)  ([{"idx":1,"role":"pilot","key":"ch20","job":false,"dressed":true,"inScene":true},{"idx":2,"role":"pax","key":"ch02","job":true,"dressed":true,"inScene":true},{"idx":3,"role":"pax","key":"remy","job":true,"dressed":true,"inScene":true}])
+  ok   3b the build's co-pilot: on the layer in the sandbox; in the ghost (not drawn, not flown) when a job replaces or leaves it  (ghost P ["edSeat4","edCrew2"], E ["edCrew2"])
+  ok   3c the job's two figures are tagged for the tank fit (crewJob), the sandbox's none  (2 / 0 (26 meshes))
+  ok   4 P: seat 3's chair is off the layer and whole in the ghost (the sandbox's on the layer, the same vertices)  ({"P":{"onLayer":0,"inGhost":3375},"N":{"onLayer":3375,"inGhost":0}})
+  ok   5a the flown payload carries the job's passengers (people, job: true) and the door's job (crewJob)  ({"P":[2,3],"Q":[2,3]})
+  ok   5b passengers are never baked: the flown mesh of Q has the sandbox's vertex count exactly (and E, its co-pilot live)  ({"N":832521,"Q":832521,"E":832521})
+  ok   5c the chair taken out is out of the flown mesh (P's vertex count below the sandbox's)  ({"N":832521,"P":813081})
+  ok   6 the stop's door (CAGE_JOIN.livePeople, the job's alone) hands P's two passengers and nothing in the sandbox  ({"P":[{"idx":2,"job":true,"key":"ch02","figM":16},{"idx":3,"job":true,"key":"remy","figM":16}],"N":[]})
+  ok   8a the racer still on the wire: the crew stamps its pilot undressed (edCrew1:-) and a snapshot then flies no pilot (the fault's state)  ({"bodies":"edCrew1:-,edCrew2:ch22","people":["cop:ch22"]})
+  ok   8b the body landed: the stamp changes (so the roll-out's snapshot key changes and it snapshots again) and the snapshot flies the pilot  ({"bodies":"edCrew1:ch20,edCrew2:ch22","people":["pilot:ch20","cop:ch22"]})
+  ok   8c the same build again: the same stamp (TANK-LOOP's skip still holds for a crew that did not change)  ({"bodies":"edCrew1:ch20,edCrew2:ch22","people":["pilot:ch20","cop:ch22"]})
+  ok   7a the roll-out sets the door NOW, before its trip (the snapshot takes the job's crew)
+  ok   7b the snapshot's key carries the job (and syncApply records it so: no snapshot every roll-out)
+  ok   7c fsPeople copies no pilot record (the crew layer's own, after a stop)
+  ok   7d the shed's tick sets the door; the chairs are no longer hidden after the fact
+  ok   7e parked.js: a held parked aeroplane is built with the crew doors down (the build as saved), the player's back after
+  ok   7f the tank fit walks the build's crew (the job's figures skipped, the ghost read) in its points and its key
+  ok   7g the crew layer: the door, the chair built off the layer, the job's passenger forced live
+  ok   7h PILOT-SNAP: the snapshot's key carries the crew's bodies (CAGE_CREW.bodies, each figure and the body it wears)
+  ok   7i PILOT-SNAP 2: the snapshot step asks CAGE_CREW_PENDING and an undressed seat (the stamp's ":-") first, waits on crewSeatWait (cap 3000 ms, "seating the pilot..."), then snapshots
+  ok   9a a body that lands in 0.4 s: the copy waits for it (the line spoken while it waits), not to the cap  ({"r":{"waited":402,"timedOut":false},"ph":8,"ms":402})
+  ok   9b a body that never lands: the copy goes at the 3 s cap, no hang  ({"r":{"waited":3017,"timedOut":true},"ph":60,"ms":3017})
+  ok   9c nothing pending: no wait, no line (the step runs as before, in the same task)  ({"r":null,"ph":0,"ms":0})
+  ok   8d a non-default build restored (the C172), no edit, roll out: app.js's snapKey moves when the pilot's body lands (the copy snapshots again, with its pilot) and holds after  ({"wire":"build#1|bodies edCrew1:-,edCrew2:ch22","landed":"build#1|bodies edCrew1:ch20,edCrew2:ch22","again":"build#1|bodies edCrew1:ch20,edCrew2:ch22"})
+  (54 s)
+GATE CREWSEATS: PASS
+
+──────── summary ────────
+UISMOKE-PHONE PASS    18.6 s
+UISMOKE-PHONEFLY PASS    58.4 s
+PHONETRIP PASS   302.9 s
+COMMITHYGIENE PASS     0.9 s
+CREWSEATS PASS    54.0 s
+total            434.8 s
+wall             302.9 s  (jobs 2)
+
+BATTERY: PASS
