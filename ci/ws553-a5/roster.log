@@ -1,0 +1,74 @@
+MOVE #1 Piper Cub | v1 lost [] v2 lost [] stored [] 7375 ms
+MOVE #2 Jodel D112 | v1 lost [] v2 lost [] stored [] 5990 ms
+MOVE #8 Chinook | v1 lost [alt,tacho] v2 lost [alt,tacho] stored [alt,asi,tacho] 8091 ms
+MOVE #9 Stearman-alike | v1 lost [] v2 lost [] stored [] 8579 ms
+MOVE #10 Tiger Moth-alike | v1 lost [] v2 lost [] stored [] 10986 ms
+MOVE #12 DC-3-alike | v1 lost [] v2 lost [] stored [] 13918 ms
+MOVE #25 PA-18 on floats | v1 lost [] v2 lost [] stored [] 16881 ms
+MOVE #41 Super Petrel LS | v1 lost [] v2 lost [] stored [] 25024 ms
+MOVE #47 Carbon Cub SS | v1 lost [] v2 lost [] stored [] 49661 ms
+MOVE #50 Cessna 172 | v1 lost [] v2 lost [] stored [] 7069 ms
+MOVE #53 Ruckus Solo 103 | v1 lost [] v2 lost [] stored [] 7604 ms
+MOVE #54 Ruckus Back-Country | v1 lost [] v2 lost [] stored [] 8154 ms
+MOVE #61 Electric trainer | v1 lost [] v2 lost [] stored [] 14896 ms
+MOVE #85 Archaeopteryx-alike | v1 lost [] v2 lost [] stored [] 15018 ms
+MOVE #97 LS4-alike | v1 lost [gear] v2 lost [gear] stored [] (v1 stands in: v2fallback) 26083 ms
+MOVE #6 Twin busher floats 4b | v1 lost [] v2 lost [] stored [] 15747 ms
+MOVE #13 STOL Cub | v1 lost [] v2 lost [] stored [] 14847 ms
+MOVE #17 ugly bi | v1 lost [] v2 lost [] stored [] 17494 ms
+MOVE #18 mosquito | v1 lost [] v2 lost [] stored [] 18398 ms
+MOVE #21 pusherLight | v1 lost [] v2 lost [] stored [] 16208 ms
+MOVE #22 twinBoomFail | v1 lost [] v2 lost [] stored [] 14034 ms
+MOVE #23 B-ITES | v1 lost [] v2 lost [] stored [] 17144 ms
+MOVE #27 Ultralight twin on floats | v1 lost [] v2 lost [] stored [] (v1 stands in: v2fallback) 20683 ms
+MOVE #26 Client Cub | v1 lost [] v2 lost [] stored [] 19891 ms
+MOVE #57 PC-6 Turbo Porter | v1 lost [] v2 lost [] stored [] 19846 ms
+MOVE #58 PC-6 on Wiplines | v1 lost [] v2 lost [] stored [] 35810 ms
+MOVE #102 Beaver | v1 lost [] v2 lost [] stored [] 18475 ms
+MOVE #103 Christen Eagle | v1 lost [] v2 lost [] stored [] (v1 stands in: v2fallback) 58623 ms
+MOVE #104 Lazair | v1 lost [] v2 lost [] stored [] 9121 ms
+MOVE #105 Mini-Max | v1 lost [] v2 lost [] stored [] 11721 ms
+MOVE #106 Spitfire (WIP) | v1 lost [] v2 lost [] stored [] 22304 ms
+MOVE #107 Chinook STOL | v1 lost [alt,tacho] v2 lost [alt,tacho] stored [alt,asi,tacho] 25162 ms
+MOVE #108 Garage Touring Prototype | v1 lost [] v2 lost [] stored [] 19294 ms
+MOVE #109 PA-28 Cherokee | v1 lost [] v2 lost [] stored [] 18905 ms
+MOVE #110 Pipistrel Starter | v1 lost [] v2 lost [] stored [] 16034 ms
+KEEP #111 Risen | v1 lost [com,gear,nav,xpdr] v2 lost [alt,asi,nav,tacho,vsi] stored [com,gear,nav,xpdr] 60903 ms
+35 of 36 cards eligible for layoutV 2
+SAME  #1 Piper Cub 73193f5f07026b04 / 73193f5f07026b04
+SAME  #2 Jodel D112 b6cfcff858bca4a6 / b6cfcff858bca4a6
+SAME  #8 Chinook 7f8c47f7502373ed / 7f8c47f7502373ed
+SAME  #9 Stearman-alike aa48738e083e48ab / aa48738e083e48ab
+SAME  #10 Tiger Moth-alike 2b288e2febcb8c9a / 2b288e2febcb8c9a
+SAME  #12 DC-3-alike f6c74f983228be87 / f6c74f983228be87
+SAME  #25 PA-18 on floats b3739c18553a0acf / b3739c18553a0acf
+SAME  #41 Super Petrel LS 7d9e2023166d6913 / 7d9e2023166d6913
+SAME  #47 Carbon Cub SS 2a075173c5edcf55 / 2a075173c5edcf55
+SAME  #50 Cessna 172 f1ea4c7c148eee57 / f1ea4c7c148eee57
+SAME  #53 Ruckus Solo 103 16bde813464a4eed / 16bde813464a4eed
+SAME  #54 Ruckus Back-Country fc367c2986eeec89 / fc367c2986eeec89
+SAME  #61 Electric trainer 53376922424fa3f3 / 53376922424fa3f3
+SAME  #85 Archaeopteryx-alike 140880a4d8759980 / 140880a4d8759980
+SAME  #97 LS4-alike 7c2c09c8a25c126a / 7c2c09c8a25c126a
+SAME  #6 Twin busher floats 4b e910b9ab81bf16b5 / e910b9ab81bf16b5
+SAME  #13 STOL Cub 310e8d1d4e3a541a / 310e8d1d4e3a541a
+SAME  #17 ugly bi 11f6da0013057ca8 / 11f6da0013057ca8
+SAME  #18 mosquito f5c928522873e738 / f5c928522873e738
+SAME  #21 pusherLight 6348cb22082f0bec / 6348cb22082f0bec
+SAME  #22 twinBoomFail 00eb848fbebf25db / 00eb848fbebf25db
+SAME  #23 B-ITES 2e447417a98a7e1e / 2e447417a98a7e1e
+SAME  #27 Ultralight twin on floats 4488cf95c8b43677 / 4488cf95c8b43677
+SAME  #26 Client Cub 820cee7f9b64789c / 820cee7f9b64789c
+SAME  #57 PC-6 Turbo Porter 624a78fb3c28fc31 / 624a78fb3c28fc31
+SAME  #58 PC-6 on Wiplines 1b98eba5f4896b59 / 1b98eba5f4896b59
+SAME  #102 Beaver 770fa58420b31f3d / 770fa58420b31f3d
+SAME  #103 Christen Eagle dc6da42015e29042 / dc6da42015e29042
+SAME  #104 Lazair 911236a5beb89cce / 911236a5beb89cce
+SAME  #105 Mini-Max 06edd2b179318198 / 06edd2b179318198
+SAME  #106 Spitfire (WIP) e745d4ae9dad08f4 / e745d4ae9dad08f4
+SAME  #107 Chinook STOL 277848657e070ba6 / 277848657e070ba6
+SAME  #108 Garage Touring Prototype ee99b9e92b38ec31 / ee99b9e92b38ec31
+SAME  #109 PA-28 Cherokee da1bc147dcce066d / da1bc147dcce066d
+SAME  #110 Pipistrel Starter c7bc63e49a8d8803 / c7bc63e49a8d8803
+SAME  #111 Risen ebe9fb8df0862f87 / ebe9fb8df0862f87
+digests: all 36 the same

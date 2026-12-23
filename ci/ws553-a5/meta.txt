@@ -1,0 +1,14 @@
+job: ws553-a5 (WORKER-2, from A0 Assist on A0's order, for * Garage · phone UI); job file ws553-a5.txt on claude/a0-hp3-jobs f5b2cbc8f
+start: 2026-12-23T08:53:39Z
+origin/master fetched fresh: 30bc6dbc9c454b9a806e1f44de43fb22984d394e
+branch: HEAD checked (236ed55737eb4b187145be7f48076089996c81ea, /workspace/wt)
+branch: build exit 0
+panelrules --show exit 1
+panelrules --selftest exit 0
+roster exit 0
+digest exit 0
+apply exit 0
+branch: first try STOPPED 2026-12-23T10:01:21Z at 9/45 jobs on WORKER-2's word (log kept as gates_branch_try1.log); rerun in five lines on the same trees
+branch L1: start 2026-12-23T10:01:26Z --only=OPENORDER
+branch L2: start 2026-12-23T10:01:28Z --only=PANELRULES,PANEL,GPSFACE,DASH,CARDS,PLANELISTS,PLANEFICHE,MEDIA
+branch L2: end 2026-12-23T10:08:50Z: ===== EXIT 1 2026-12-23T10:08:50Z
