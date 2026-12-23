@@ -1,0 +1,18 @@
+### cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=GENFUEL,SKIS,SKISFLY,SNOWFLY,ENGCONFIG,SLOPE,TOW,DESIGNCHECK,JOINPARITY,WEIGHT,REALBAND,GEN,BUILT,COMMITHYGIENE
+# (dir: /workspace/wt/gf, start 2026-12-23T06:44:29Z)
+[run_gates] 0/20 jobs done · running SKISFLY 30 s, TOW/0 30 s
+[run_gates] 0/20 jobs done · running SKISFLY 60 s, TOW/0 60 s
+[run_gates] 0/20 jobs done · running SKISFLY 90 s, TOW/0 90 s
+[run_gates] 0/20 jobs done · running SKISFLY 120 s, TOW/0 120 s
+[run_gates] 0/20 jobs done · running SKISFLY 150 s, TOW/0 150 s
+[run_gates] 0/20 jobs done · running SKISFLY 180 s, TOW/0 180 s
+[run_gates] 0/20 jobs done · running SKISFLY 210 s, TOW/0 210 s
+[run_gates] 0/20 jobs done · running SKISFLY 240 s, TOW/0 240 s
+[run_gates] 0/20 jobs done · running SKISFLY 270 s, TOW/0 270 s
+[run_gates] 0/20 jobs done · running SKISFLY 300 s, TOW/0 300 s
+[run_gates] 0/20 jobs done · running SKISFLY 330 s, TOW/0 330 s
+[run_gates] 0/20 jobs done · running SKISFLY 360 s, TOW/0 360 s
+[run_gates] 0/20 jobs done · running SKISFLY 390 s, TOW/0 390 s
+[run_gates] 1/20 jobs done · running TOW/0 420 s, TOW/1 4 s
+[run_gates] 2/20 jobs done · running TOW/1 34 s, TOW/2 2 s
+[run_gates] 2/20 jobs done · running TOW/1 64 s, TOW/2 32 s
