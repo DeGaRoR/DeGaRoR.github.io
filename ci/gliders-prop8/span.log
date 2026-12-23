@@ -1,0 +1,23 @@
+  SPAN Mesh           vis 1 z 0.395..1.045 y -0.073..0.007 x -0.040..0.040 verts 802 idx 4560 mat MeshStandardMaterial <edSpinner<edEng<cageLayer:eng
+  SPAN Mesh           vis 1 z 1.234..2.405 y 0.563..1.150 x -6.749..6.749 verts 3286 idx 19386 mat MeshStandardMaterial <cageLayer:wing
+  SPAN Mesh           vis 1 z 1.229..2.405 y 0.499..0.714 x -0.289..0.289 verts 1331 idx 7362 mat MeshStandardMaterial <cageLayer:wing
+  SPAN Mesh           vis 1 z 1.365..2.186 y 0.485..0.714 x -6.513..6.513 verts 760 idx 3648 mat MeshStandardMaterial <edFit_pitot<cageLayer:wing
+  SPAN Mesh           vis 1 z 1.560..3.376 y -0.174..-0.124 x -0.270..0.270 verts 456 idx 2688 mat MeshLambertMaterial <hangKeel<cageLayer:hangMast
+  SPAN Mesh           vis 1 z 1.455..2.061 y 0.505..0.706 x -0.100..0.100 verts 192 idx 576 mat MeshStandardMaterial <rodHubSocket<cageLayer:hubSocket
+  SPAN Mesh           vis 1 z 2.772..3.424 y -0.634..-0.372 x -0.128..0.128 verts 541 idx 3132 mat MeshLambertMaterial <cageLayer:gear
+  SPAN GridHelper     vis 1 z -6.008..5.991 y -0.691..-0.529 x -6.000..6.000 verts 196 idx - mat LineBasicMaterial <cageLayer:gear
+  SPAN Mesh           vis 1 z -1.870..-0.958 y 0.654..1.879 x -0.022..0.022 verts 768 idx - mat MeshStandardMaterial <edFinSkin<cageLayer:fin
+  SPAN Mesh           vis 1 z -1.868..-0.903 y 0.696..0.730 x -0.022..0.022 verts 480 idx - mat MeshStandardMaterial <edFinSkin<cageLayer:fin
+  SPAN Mesh           vis 1 z -1.877..-1.034 y 0.717..0.743 x -0.048..0.048 verts 288 idx - mat MeshStandardMaterial <edFinFillet<cageLayer:fin
+  SPAN Mesh           vis 1 z -1.774..-1.019 y 0.501..0.724 x -0.118..0.118 verts 752 idx 3816 mat MeshLambertMaterial <edSaddle_fin<cageLayer:fin
+  SPAN Mesh           vis 1 z 1.494..2.649 y -0.420..0.669 x -4.712..4.712 verts 1298 idx 5880 mat MeshLambertMaterial <edAcc_static_metal<cageLayer:access
+  SPAN Mesh           vis 1 z -1.425..1.570 y 0.572..0.741 x -6.326..6.322 verts 7180 idx 39096 mat MeshLambertMaterial <edHinge_static_metal<cageLayer:hinge
+  SPAN Mesh           vis 1 z -1.878..-1.111 y 0.712..0.883 x 0.037..0.089 verts 66 idx 360 mat MeshLambertMaterial <edLink_rud<cageLayer:hinge
+  SPAN Mesh           vis 1 z -1.878..-1.111 y 0.712..0.883 x -0.089..-0.037 verts 66 idx 360 mat MeshLambertMaterial <edLink_rud_b<cageLayer:hinge
+DISC archae cw_propD 0.95 engY -0.290: drawn radius 0.475 m (D 0.950), hub x 0.000 y -0.033 z 0.424, blades fore-aft 0.389..0.458
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+  (drive) eng/edSpinner                        radial -0.475 at y -0.033 z 0.395   INSIDE THE DISC: gap -0.034 at x -0.035 y -0.033 z 0.423
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.508 z 0.424):
+  on the skid (the run):  0.135 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 7.1 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.121 m over its bottom)
+  tail down (rotation):   -0.201 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)

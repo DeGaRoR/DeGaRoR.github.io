@@ -1,0 +1,1 @@
+mkdir -p ci/gliders-prop8; node tools/glider_prop.js archae --span 2>&1 | tee ci/gliders-prop8/span.log | grep -E "SPAN|^DISC" | cut -c1-300
