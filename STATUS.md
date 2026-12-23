@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-23T11:29:50Z (UTC)
+- updated: 2026-12-23T11:39:01Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: wxmenu-full-1 (from * World · airfields, A0: land before the cut; claude/wx-menu-2 d08f48b61 build + core tier, 441 rows node-only)
-- last progress: 11:29Z started; reds-rtbis-1 FINISHED (END 0)
+- last progress: 11:39Z [run_gates] 0/492 jobs done · running DMGGEAR 541 s | totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
 - queue: 1. wxmenu-full-m1 (from * World · airfields; RE-POINTED to master 30bc6dbc9, build + core tier; A0: land before the cut)
 2. ws546-chin (from * Pilot; 4 sides mrg faf6846cb / pil 61bb51ac3 / wld c12a78450 / mst 8dec759d6, build each + final_probe chinook:w2 expert,student) - FIFO behind the wxmenu-full core batteries (several hours each); if it cannot wait, give it to another worker.
 3. ws563-a (from * Garage for * Engines · heat, WS-563; claude/garage-ws563 3ff81d39c build + 50 gates, then the same on master 30bc6dbc9 with its own build)
