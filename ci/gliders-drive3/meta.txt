@@ -1,0 +1,8 @@
+HEAD b28721b8dc32f797f21640db2a1bf00cbb566b05
+start 2026-12-23T00:49:49Z
+build: build exit 0, never committed; build 9a7796da3705
+end 2026-12-23T01:02:29Z
+HEAD check: match
+ref b28721b8d (origin/claude/gliders-wip); node tools/build.js in the throwaway worktree (never committed; build.log)
+cmd (from flyDiy/, nice 5): mkdir -p ci/gliders-drive3 && export FLYDIY_JOIN_NOCACHE=1 && node tools/glider_card_preset.js archae "Ruppert 10.5 kW" --out=ci/gliders-drive3/preset_rows.json > ci/gliders-drive3/preset.log 2>&1; echo "preset rc=$?"; cut -c1-400 ci/gliders-drive3/preset.log; for v in "HOME --nolw" "HOME" "w23"; do n=$(echo $v | tr " -" "__"); timeout 900 node tools/glider_probe.js archae self $v "--preset=Ruppert 10.5 kW" --T=75 --trace --dt=1 > ci/gliders-drive3/self_$n.log 2>&1; echo "self $v rc=$?"; grep -E "^SPEC|^DEF|^PROP|LIFT|BREAK|END|CRASH|Error" ci/gliders-drive3/self_$n.log | head -7 | cut -c1-300; done
+nproc 4; node v22.23.5

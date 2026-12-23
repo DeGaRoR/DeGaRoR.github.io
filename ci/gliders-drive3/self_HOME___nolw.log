@@ -1,0 +1,86 @@
+SPEC engines [{"type":"ruppert_e105","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1847111894549562,"y":0.39822142939184174,"z":0,"sense":1}] prop {"pitch":"maker","D":0.95,"blades":2,"material":"carbon","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 55 engModel undefined cw_propD 0.95
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":10500}
+PROP maker D 0.95 P 10.5 kW: Tstatic 432 N, kV2 0.1435; T at 10 / 15 / 20.8 m/s 418 / 400 / 370 N (maker: law 497, momentum 432); launch wheel none
+WING stall AoA 15.7 deg (incidence 1.5 deg), Vs 11.4 m/s
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.4 m/s, engines 1, damage on; to HOME Jolene AFB 13/31 (2325 m , elev 32)
+REST lowest node 132 at 0.100 m above the ground; wheels on ground 2; pitch -8.0 deg
+   0.0 PHASE ROLL agl 0 V 0.1
+   0.0   h 0 V 0.1 vs 0.0 pitch -8 bank 0 aoa -138.1 (-881% of stall) V/Vs 0.00 q 0.0 nz 1.00 de 0.02 thr 0.00 to 1149 m
+   1.0   h 0 V 0.5 vs 0.0 pitch -8 bank 1 aoa -2.6 (-17% of stall) V/Vs 0.04 q 0.9 nz 1.01 de 0.02 thr 1.00 to 1149 m
+   2.0   h 0 V 1.5 vs -0.0 pitch -7 bank 5 aoa 1.6 (10% of stall) V/Vs 0.13 q 0.3 nz 1.00 de 0.02 thr 1.00 to 1148 m
+   3.0   h 0 V 2.5 vs -0.0 pitch -6 bank 10 aoa 3.0 (19% of stall) V/Vs 0.22 q 1.4 nz 0.98 de 0.02 thr 1.00 to 1146 m
+   4.0   h 0 V 3.6 vs 0.0 pitch -7 bank 8 aoa 2.3 (15% of stall) V/Vs 0.32 q 0.5 nz 0.99 de 0.02 thr 1.00 to 1143 m
+   5.0   h 0 V 4.9 vs -0.0 pitch -7 bank -0 aoa 1.6 (10% of stall) V/Vs 0.42 q -0.7 nz 1.00 de 0.02 thr 1.00 to 1138 m
+   6.0   h 0 V 6.1 vs -0.0 pitch -7 bank 0 aoa 1.9 (12% of stall) V/Vs 0.53 q 0.1 nz 1.00 de 0.02 thr 1.00 to 1133 m
+   7.0   h 0 V 7.4 vs -0.0 pitch -7 bank -0 aoa 2.0 (13% of stall) V/Vs 0.65 q 0.3 nz 1.00 de 0.02 thr 1.00 to 1126 m
+   8.0   h 0 V 8.8 vs -0.0 pitch -7 bank -1 aoa 2.2 (14% of stall) V/Vs 0.77 q 0.0 nz 1.00 de 0.02 thr 1.00 to 1118 m
+   9.0   h 0 V 10.3 vs -0.0 pitch -7 bank -1 aoa 2.4 (15% of stall) V/Vs 0.90 q 0.2 nz 1.00 de 0.02 thr 1.00 to 1109 m
+  10.0   h 1 V 11.9 vs 0.1 pitch -5 bank -1 aoa 3.4 (22% of stall) V/Vs 1.04 q 12.3 nz 1.06 de 0.35 thr 1.00 to 1097 m
+  10.6 LIFT-OFF 12.9 m/s, 58 m from the start
+  10.6 PHASE LIFTOFF agl 1 V 12.9
+  11.0   h 1 V 13.6 vs 0.5 pitch 4 bank 0 aoa 10.8 (69% of stall) V/Vs 1.18 q -2.5 nz 1.06 de -0.07 thr 1.00 to 1085 m
+  12.0   h 2 V 14.6 vs 1.3 pitch 4 bank 0 aoa 8.4 (53% of stall) V/Vs 1.28 q 0.9 nz 1.04 de 0.05 thr 1.00 to 1071 m
+  13.0   h 3 V 15.3 vs 1.6 pitch 4 bank -0 aoa 7.2 (46% of stall) V/Vs 1.34 q 1.7 nz 0.99 de 0.03 thr 1.00 to 1056 m
+  14.0   h 5 V 15.8 vs 1.9 pitch 4 bank 0 aoa 6.6 (42% of stall) V/Vs 1.38 q 0.5 nz 1.00 de -0.01 thr 1.00 to 1040 m
+  15.0   h 7 V 16.1 vs 2.1 pitch 5 bank 0 aoa 6.1 (39% of stall) V/Vs 1.40 q -0.9 nz 0.99 de -0.04 thr 1.00 to 1024 m
+  16.0   h 9 V 16.3 vs 2.2 pitch 4 bank -0 aoa 6.0 (38% of stall) V/Vs 1.42 q 0.2 nz 0.98 de -0.05 thr 1.00 to 1008 m
+  16.5 PHASE CLIMB agl 11 V 16.4
+  17.0   h 12 V 16.4 vs 2.3 pitch 5 bank 0 aoa 6.0 (38% of stall) V/Vs 1.44 q 2.0 nz 1.00 de -0.04 thr 1.00 to 992 m
+  18.0   h 14 V 16.5 vs 2.5 pitch 6 bank -0 aoa 5.7 (36% of stall) V/Vs 1.44 q -0.3 nz 0.99 de -0.05 thr 1.00 to 976 m
+  19.0   h 17 V 16.4 vs 2.6 pitch 6 bank -0 aoa 5.7 (36% of stall) V/Vs 1.43 q -0.7 nz 0.97 de -0.06 thr 1.00 to 960 m
+  20.0   h 20 V 16.4 vs 2.5 pitch 6 bank 0 aoa 5.8 (37% of stall) V/Vs 1.43 q 0.5 nz 0.97 de -0.05 thr 1.00 to 943 m
+  21.0   h 22 V 16.4 vs 2.6 pitch 6 bank -0 aoa 5.9 (38% of stall) V/Vs 1.43 q 0.4 nz 0.97 de -0.05 thr 1.00 to 927 m
+  22.0   h 25 V 16.5 vs 2.3 pitch 5 bank -0 aoa 6.4 (41% of stall) V/Vs 1.44 q -1.5 nz 0.94 de -0.03 thr 1.00 to 911 m
+  23.0   h 27 V 16.8 vs 2.2 pitch 5 bank 0 aoa 6.6 (42% of stall) V/Vs 1.46 q 0.8 nz 0.97 de -0.02 thr 1.00 to 895 m
+  24.0   h 29 V 17.0 vs 2.3 pitch 5 bank -0 aoa 6.2 (40% of stall) V/Vs 1.49 q -0.4 nz 0.98 de -0.03 thr 1.00 to 878 m
+  25.0   h 32 V 17.2 vs 2.4 pitch 5 bank -0 aoa 6.1 (39% of stall) V/Vs 1.50 q -0.5 nz 0.98 de -0.04 thr 1.00 to 861 m
+  26.0   h 34 V 17.4 vs 2.4 pitch 5 bank 0 aoa 6.0 (38% of stall) V/Vs 1.52 q 0.7 nz 0.97 de -0.04 thr 1.00 to 844 m
+  27.0   h 37 V 17.5 vs 2.4 pitch 5 bank 0 aoa 5.7 (37% of stall) V/Vs 1.53 q -1.0 nz 0.98 de -0.05 thr 1.00 to 826 m
+  28.0   h 39 V 17.7 vs 2.5 pitch 5 bank -1 aoa 5.8 (37% of stall) V/Vs 1.54 q 1.1 nz 0.98 de -0.05 thr 1.00 to 809 m
+  29.0   h 42 V 17.8 vs 2.6 pitch 5 bank 0 aoa 5.6 (36% of stall) V/Vs 1.55 q -0.3 nz 0.98 de -0.05 thr 1.00 to 792 m
+  30.0   h 44 V 17.8 vs 2.6 pitch 5 bank 0 aoa 5.6 (36% of stall) V/Vs 1.56 q -0.3 nz 0.98 de -0.05 thr 1.00 to 774 m
+  31.0   h 47 V 17.8 vs 2.6 pitch 5 bank -0 aoa 5.6 (36% of stall) V/Vs 1.56 q 1.0 nz 0.98 de -0.05 thr 1.00 to 756 m
+  32.0   h 50 V 17.9 vs 2.7 pitch 5 bank -0 aoa 5.4 (35% of stall) V/Vs 1.56 q -1.0 nz 0.98 de -0.06 thr 1.00 to 739 m
+  33.0   h 53 V 17.9 vs 2.7 pitch 5 bank 1 aoa 5.6 (36% of stall) V/Vs 1.56 q 1.0 nz 0.98 de -0.05 thr 1.00 to 721 m
+  34.0   h 55 V 17.9 vs 2.7 pitch 5 bank -0 aoa 5.5 (35% of stall) V/Vs 1.56 q -0.6 nz 0.98 de -0.05 thr 1.00 to 703 m
+  35.0   h 58 V 17.9 vs 2.7 pitch 5 bank -0 aoa 5.5 (35% of stall) V/Vs 1.56 q -0.2 nz 0.98 de -0.06 thr 1.00 to 686 m
+  36.0   h 61 V 17.9 vs 2.7 pitch 5 bank 0 aoa 5.6 (36% of stall) V/Vs 1.56 q 0.8 nz 0.98 de -0.05 thr 1.00 to 668 m
+  37.0   h 64 V 17.9 vs 2.7 pitch 5 bank 0 aoa 5.5 (35% of stall) V/Vs 1.56 q -1.0 nz 0.98 de -0.06 thr 1.00 to 650 m
+  38.0   h 66 V 17.9 vs 2.7 pitch 5 bank -0 aoa 5.6 (36% of stall) V/Vs 1.56 q 1.2 nz 0.97 de -0.05 thr 1.00 to 633 m
+  39.0   h 69 V 17.9 vs 2.7 pitch 5 bank 0 aoa 5.5 (35% of stall) V/Vs 1.56 q -0.7 nz 0.98 de -0.05 thr 1.00 to 615 m
+  40.0   h 72 V 17.8 vs 2.7 pitch 5 bank 0 aoa 5.6 (36% of stall) V/Vs 1.56 q 0.0 nz 0.98 de -0.05 thr 1.00 to 597 m
+  41.0   h 75 V 17.8 vs 2.7 pitch 5 bank -0 aoa 5.6 (36% of stall) V/Vs 1.56 q 0.6 nz 0.98 de -0.05 thr 1.00 to 580 m
+  42.0   h 78 V 17.8 vs 2.7 pitch 5 bank -0 aoa 5.5 (35% of stall) V/Vs 1.56 q -0.9 nz 0.98 de -0.06 thr 1.00 to 562 m
+  43.0   h 80 V 17.8 vs 2.7 pitch 5 bank 1 aoa 5.7 (36% of stall) V/Vs 1.56 q 1.2 nz 0.97 de -0.05 thr 1.00 to 544 m
+  44.0   h 83 V 17.8 vs 2.7 pitch 5 bank -0 aoa 5.5 (35% of stall) V/Vs 1.56 q -0.9 nz 0.98 de -0.05 thr 1.00 to 527 m
+  45.0   h 86 V 17.8 vs 2.7 pitch 5 bank -1 aoa 5.7 (36% of stall) V/Vs 1.56 q 0.2 nz 0.97 de -0.05 thr 1.00 to 509 m
+  46.0   h 89 V 17.8 vs 2.7 pitch 5 bank 0 aoa 5.6 (36% of stall) V/Vs 1.55 q 0.4 nz 0.97 de -0.05 thr 1.00 to 492 m
+  47.0   h 91 V 17.8 vs 2.7 pitch 5 bank 0 aoa 5.6 (35% of stall) V/Vs 1.55 q -0.9 nz 0.98 de -0.05 thr 1.00 to 474 m
+  48.0   h 94 V 17.8 vs 2.7 pitch 5 bank -1 aoa 5.7 (37% of stall) V/Vs 1.55 q 1.2 nz 0.97 de -0.05 thr 1.00 to 456 m
+  49.0   h 97 V 17.8 vs 2.7 pitch 5 bank 0 aoa 5.5 (35% of stall) V/Vs 1.55 q -0.9 nz 0.98 de -0.05 thr 1.00 to 439 m
+  50.0   h 100 V 17.8 vs 2.7 pitch 5 bank 1 aoa 5.7 (36% of stall) V/Vs 1.55 q 0.4 nz 0.97 de -0.05 thr 1.00 to 421 m
+  51.0   h 103 V 17.8 vs 2.7 pitch 5 bank -0 aoa 5.6 (36% of stall) V/Vs 1.55 q 0.3 nz 0.97 de -0.05 thr 1.00 to 404 m
+  52.0   h 105 V 17.8 vs 2.7 pitch 5 bank -0 aoa 5.6 (36% of stall) V/Vs 1.55 q -0.8 nz 0.98 de -0.05 thr 1.00 to 386 m
+  53.0   h 108 V 17.7 vs 2.7 pitch 5 bank 0 aoa 5.7 (37% of stall) V/Vs 1.55 q 1.1 nz 0.97 de -0.05 thr 1.00 to 369 m
+  54.0   h 111 V 17.7 vs 2.7 pitch 5 bank 0 aoa 5.6 (36% of stall) V/Vs 1.55 q -1.0 nz 0.98 de -0.05 thr 1.00 to 351 m
+  55.0   h 114 V 17.7 vs 2.7 pitch 5 bank -1 aoa 5.7 (37% of stall) V/Vs 1.55 q 0.5 nz 0.97 de -0.05 thr 1.00 to 334 m
+  56.0   h 116 V 17.7 vs 2.7 pitch 5 bank 0 aoa 5.7 (36% of stall) V/Vs 1.55 q 0.1 nz 0.97 de -0.05 thr 1.00 to 316 m
+  57.0   h 119 V 17.7 vs 2.7 pitch 5 bank 0 aoa 5.6 (36% of stall) V/Vs 1.55 q -0.8 nz 0.98 de -0.05 thr 1.00 to 299 m
+  58.0   h 122 V 17.7 vs 2.7 pitch 5 bank -1 aoa 5.8 (37% of stall) V/Vs 1.55 q 1.2 nz 0.97 de -0.05 thr 1.00 to 281 m
+  59.0   h 125 V 17.7 vs 2.7 pitch 5 bank -0 aoa 5.6 (36% of stall) V/Vs 1.55 q -1.0 nz 0.98 de -0.05 thr 1.00 to 263 m
+  60.0   h 127 V 17.7 vs 2.7 pitch 5 bank 1 aoa 5.8 (37% of stall) V/Vs 1.55 q 0.6 nz 0.97 de -0.05 thr 1.00 to 246 m
+  61.0   h 130 V 17.7 vs 2.7 pitch 5 bank -0 aoa 5.7 (36% of stall) V/Vs 1.55 q -0.0 nz 0.97 de -0.05 thr 1.00 to 228 m
+  62.0   h 133 V 17.7 vs 2.7 pitch 5 bank -0 aoa 5.6 (36% of stall) V/Vs 1.55 q -0.7 nz 0.98 de -0.05 thr 1.00 to 211 m
+  63.0   h 136 V 17.7 vs 2.7 pitch 5 bank 0 aoa 5.8 (37% of stall) V/Vs 1.55 q 1.1 nz 0.97 de -0.05 thr 1.00 to 193 m
+  64.0   h 139 V 17.7 vs 2.7 pitch 5 bank 0 aoa 5.6 (36% of stall) V/Vs 1.55 q -1.1 nz 0.98 de -0.05 thr 1.00 to 176 m
+  65.0   h 141 V 17.7 vs 2.7 pitch 5 bank -1 aoa 5.8 (37% of stall) V/Vs 1.55 q 0.7 nz 0.97 de -0.05 thr 1.00 to 158 m
+  66.0   h 144 V 17.7 vs 2.7 pitch 5 bank 0 aoa 5.7 (36% of stall) V/Vs 1.55 q -0.2 nz 0.98 de -0.05 thr 1.00 to 141 m
+  67.0   h 147 V 17.8 vs 2.7 pitch 5 bank 0 aoa 5.7 (36% of stall) V/Vs 1.55 q -0.6 nz 0.98 de -0.05 thr 1.00 to 123 m
+  68.0   h 150 V 17.8 vs 2.7 pitch 5 bank -0 aoa 5.8 (37% of stall) V/Vs 1.55 q 1.1 nz 0.97 de -0.05 thr 1.00 to 106 m
+  69.0   h 152 V 17.8 vs 2.7 pitch 5 bank -0 aoa 5.6 (36% of stall) V/Vs 1.55 q -1.1 nz 0.98 de -0.05 thr 1.00 to 88 m
+  70.0   h 155 V 17.8 vs 2.7 pitch 5 bank 1 aoa 5.8 (37% of stall) V/Vs 1.55 q 0.8 nz 0.97 de -0.05 thr 1.00 to 71 m
+  71.0   h 158 V 17.8 vs 2.7 pitch 5 bank -0 aoa 5.6 (36% of stall) V/Vs 1.55 q -0.3 nz 0.98 de -0.05 thr 1.00 to 53 m
+  72.0   h 161 V 17.8 vs 2.7 pitch 5 bank -0 aoa 5.7 (36% of stall) V/Vs 1.55 q -0.5 nz 0.98 de -0.05 thr 1.00 to 35 m
+  73.0   h 163 V 17.8 vs 2.7 pitch 5 bank 0 aoa 5.8 (37% of stall) V/Vs 1.55 q 1.0 nz 0.97 de -0.05 thr 1.00 to 18 m
+  74.0   h 166 V 17.8 vs 2.7 pitch 5 bank 0 aoa 5.6 (36% of stall) V/Vs 1.55 q -1.1 nz 0.98 de -0.05 thr 1.00 to 0 m
+END archae self: phase CLIMB, outcome null; at HOME (17 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB

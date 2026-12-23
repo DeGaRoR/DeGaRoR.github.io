@@ -1,0 +1,26 @@
+preset rc=0
+BEFORE engine {"type":"a65_sensenich74","custom":{"powerW":11803.96754050795,"rpm":2600}} engPreset 41
+AFTER  engine {"type":"ruppert_e105","custom":null} engPreset 55
+THE ROWS THE PRESET SET (6): {"eng_rpm":3800,"eng_volts":58.8,"eng_mount":1,"eng_mountX":1,"eng_mountGap":0.85,"eng_mountR":1}
+wrote ci/gliders-drive3/preset_rows.json
+self HOME --nolw rc=0
+SPEC engines [{"type":"ruppert_e105","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1847111894549562,"y":0.39822142939184174,"z":0,"sense":1}] prop {"pitch":"maker","D":0.95,"blades":2,"material":"carbon","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 55 eng
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":10500}
+PROP maker D 0.95 P 10.5 kW: Tstatic 432 N, kV2 0.1435; T at 10 / 15 / 20.8 m/s 418 / 400 / 370 N (maker: law 497, momentum 432); launch wheel none
+  10.6 LIFT-OFF 12.9 m/s, 58 m from the start
+  10.6 PHASE LIFTOFF agl 1 V 12.9
+END archae self: phase CLIMB, outcome null; at HOME (17 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB
+self HOME rc=0
+SPEC engines [{"type":"ruppert_e105","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1847111894549562,"y":0.39822142939184174,"z":0,"sense":1}] prop {"pitch":"maker","D":0.95,"blades":2,"material":"carbon","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 55 eng
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":10500}
+PROP maker D 0.95 P 10.5 kW: Tstatic 432 N, kV2 0.1435; T at 10 / 15 / 20.8 m/s 418 / 400 / 370 N (maker: law 497, momentum 432); launch wheel fitted
+   6.3 LIFT-OFF 12.9 m/s, 39 m from the start
+   6.3 PHASE LIFTOFF agl 1 V 12.9
+END archae self: phase CLIMB, outcome null; at HOME (73 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB
+self w23 rc=0
+SPEC engines [{"type":"ruppert_e105","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1847111894549562,"y":0.39822142939184174,"z":0,"sense":1}] prop {"pitch":"maker","D":0.95,"blades":2,"material":"carbon","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 55 eng
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":10500}
+PROP maker D 0.95 P 10.5 kW: Tstatic 432 N, kV2 0.1435; T at 10 / 15 / 20.8 m/s 418 / 400 / 370 N (maker: law 497, momentum 432); launch wheel fitted
+  10.2 LIFT-OFF 12.8 m/s, 64 m from the start
+  10.2 PHASE LIFTOFF agl 1 V 12.9
+END archae self: phase CLIMB, outcome null; at w23 (951 m from its centre), surface 3, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB

@@ -1,0 +1,4 @@
+BEFORE engine {"type":"a65_sensenich74","custom":{"powerW":11803.96754050795,"rpm":2600}} engPreset 41
+AFTER  engine {"type":"ruppert_e105","custom":null} engPreset 55
+THE ROWS THE PRESET SET (6): {"eng_rpm":3800,"eng_volts":58.8,"eng_mount":1,"eng_mountX":1,"eng_mountGap":0.85,"eng_mountR":1}
+wrote ci/gliders-drive3/preset_rows.json
