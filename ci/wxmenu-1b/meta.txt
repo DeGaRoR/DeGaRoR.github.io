@@ -1,0 +1,6 @@
+job wxmenu-1b (from * World · airfields (the weather menu's CARD side; master side = ci-results-wxmenu-m1))
+ref 778ead81fed40f285895f04dafa7c3e5e4d7c8bf  worktree /workspace/wt-wxmenu-1b (built there only, never committed)
+start 2026-12-23T03:07:37Z; nproc 4; node v22.24.0
+ran on WORKER-8 itself (helpers cannot start: session limit)
+cmd (repo root): mkdir -p ci/wxmenu-1b && cd flyDiy && node tools/build.js > ../ci/wxmenu-1b/build.log 2>&1; echo "build exit $?" >> ../ci/wxmenu-1b/build.log; node --max-old-space-size=4096 tools/run_gates.js --no-build --only=WXMENU,HONESTY,CLIMATE,CLOUD,WEATHERPLAN,DAY,CLOCK,FOG,UISMOKE,VIEW,MEDIA --verbose --jobs=2 > ../ci/wxmenu-1b/gates.log 2>&1; echo "exit $?" >> ../ci/wxmenu-1b/gates.log; git checkout -q -- .
+ref claude/wx-menu = 778ead81f. Worker rules: [build] = node tools/build.js first, so the runner gets --no-build (the job wrote run_gates.js without it: the same gates, no second build) and --max-old-space-size=4096. All 11 gate files checked: node only (UISMOKE's Chrome strings are fake user agents in a node vm).

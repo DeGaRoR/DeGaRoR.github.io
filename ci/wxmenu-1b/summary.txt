@@ -1,0 +1,19 @@
+wxmenu-1b (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
+
+build: 58edd8e90cc1 build exit 0
+
+DAY PASS   [GATE DAY: PASS]
+CLOCK PASS   [GATE CLOCK: PASS]
+CLIMATE PASS   [GATE CLIMATE: PASS]
+WEATHERPLAN PASS   [GATE WEATHERPLAN: PASS]
+WXMENU FAIL   [GATE WXMENU: FAIL]
+      FAIL SLIDERS: showcase picked again reads as itself
+      FAIL SLIDERS: showcase picked again reads as itself
+      FAIL SLIDERS: after / front 1->0 reads 0, and moved frontIn -4->1
+      FAIL SLIDERS: storm / front 1->0 reads 0, and moved frontIn 0->1
+      FAIL SLIDERS: blue picked again reads as itself
+      FAIL SLIDERS: blue picked again reads as itself
+      FAIL SLIDERS: blue picked again reads as itself
+FOG PASS   [GATE FOG: PASS]
+
+totals: 5 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
