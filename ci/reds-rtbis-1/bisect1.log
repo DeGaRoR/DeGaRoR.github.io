@@ -23,3 +23,18 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 0 revisions left to test after this (roughly 0 steps)
 [08039aea8a0199774aaae6a5c581b74c142d2a8e] hotfix 175 - planes-fold-1 (7604ddfb1, Planes, WS-299/300 track 4.3): the aeroplane's shadow casters folded into one shadow-only mesh per depth state
 running 'bash' '/tmp/reds-bis/step.sh'
+08039aea8a0199774aaae6a5c581b74c142d2a8e is the first bad commit
+commit 08039aea8a0199774aaae6a5c581b74c142d2a8e
+Merge: e4d80c536 7604ddfb1
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Mon Dec 14 05:01:50 2026 +0100
+
+    hotfix 175 - planes-fold-1 (7604ddfb1, Planes, WS-299/300 track 4.3): the aeroplane's shadow casters folded into one shadow-only mesh per depth state
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ flyDiy/HANDOVER.md               |   9 ++-
+ flyDiy/src/viewer/app.js         | 142 ++++++++++++++++++++++++++++++++++++++-
+ flyDiy/src/viewer/shadow_near.js |   3 +-
+ 3 files changed, 151 insertions(+), 3 deletions(-)
+bisect found first bad commit
