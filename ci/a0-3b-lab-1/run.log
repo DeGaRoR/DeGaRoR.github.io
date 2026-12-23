@@ -1,0 +1,47 @@
+HEADCHECK git rev-parse HEAD = 310fc386162c26e218fbd5eb57ec3d533e3f336d = the job's ref 310fc386162c26e218fbd5eb57ec3d533e3f336d
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T02:32:23Z)
+=== CMD 2026-12-23T02:32:23Z: O=$PWD/ci/a0-3b-lab-1; mkdir -p $O; cd flyDiy; echo "LINE 1/7 start $(date -u +%T): git fetch -q origin master:refs/remotes/origin/master; the HEAD check"; git fetch -q origin master:refs/remotes/origin/master; test "$(git rev-parse HEAD)" = "310fc386162c26e218fbd5eb57ec3d533e3f336d" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }; echo "LINE 1 exit 0"
+LINE 1/7 start 02:32:23: git fetch -q origin master:refs/remotes/origin/master; the HEAD check
+HEAD checked
+LINE 1 exit 0
+=== CMD exit=0 2026-12-23T02:32:24Z
+=== CMD 2026-12-23T02:32:24Z: O=$PWD/ci/a0-3b-lab-1; cd flyDiy; echo "LINE 2/7 start $(date -u +%T): the run_gates_long.js copy (timeout 10800 s; not committed)"; node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"; e=$?; echo "LINE 2 exit $e"
+LINE 2/7 start 02:32:24: the run_gates_long.js copy (timeout 10800 s; not committed)
+LINE 2 exit 0
+=== CMD exit=0 2026-12-23T02:32:24Z
+=== CMD 2026-12-23T02:32:24Z: O=$PWD/ci/a0-3b-lab-1; cd flyDiy; echo "LINE 3/7 start $(date -u +%T): node tools/build.js (not committed)"; node tools/build.js > $O/L03_build.log 2>&1; e=$?; tail -1 $O/L03_build.log | cut -c1-200; echo "LINE 3 exit $e"
+LINE 3/7 start 02:32:24: node tools/build.js (not committed)
+tools/flight_core.js (5260.9 KB), index.html (21350.8 KB), dev.html (154.1 KB), career_core.17fcaf6d.js (687.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 8a8e898013d1 (496 named inputs
+LINE 3 exit 0
+=== CMD exit=0 2026-12-23T02:32:26Z
+=== CMD 2026-12-23T02:32:26Z: O=$PWD/ci/a0-3b-lab-1; cd flyDiy; echo "LINE 4/7 start $(date -u +%T): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PHONETRIP,TESTFIELD,PWA,EXPERIENCE,GFX,STORYPACK"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PHONETRIP,TESTFIELD,PWA,EXPERIENCE,GFX,STORYPACK > $O/L04.log 2>&1; e=$?; grep -E '^GATE [A-Z0-9_-]+: ' $O/L04.log | cut -c1-80; echo "LINE 4 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"; bash /tmp/claude-0/s/347597138356/scratchpad/q/a3l_push.sh
+LINE 4/7 start 02:32:26: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PHONETRIP,TESTFIELD,PWA,EXPERIENCE,GFX,STORYPACK
+GATE PHONETRIP: PASS
+GATE TESTFIELD: PASS
+GATE EXPERIENCE: PASS
+GATE GFX: PASS
+GATE PWA: PASS
+GATE STORYPACK: PASS
+LINE 4 exit 0 | memory kills 0
+remote: 
+remote: Create a pull request for 'claude/ci-results-a0-3b-lab-1' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-a0-3b-lab-1        
+remote: 
+=== CMD exit=0 2026-12-23T02:39:05Z
+=== CMD 2026-12-23T02:39:05Z: O=$PWD/ci/a0-3b-lab-1; cd flyDiy; echo "LINE 5/7 start $(date -u +%T): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE > $O/L05.log 2>&1; e=$?; grep -E '^GATE [A-Z0-9_-]+: ' $O/L05.log | cut -c1-80; echo "LINE 5 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"; bash /tmp/claude-0/s/347597138356/scratchpad/q/a3l_push.sh
+LINE 5/7 start 02:39:05: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
+GATE UISMOKE: PASS
+LINE 5 exit 0 | memory kills 0
+Terminated
+=== CMD exit=0 2026-12-23T02:51:51Z
+=== CMD 2026-12-23T02:51:51Z: O=$PWD/ci/a0-3b-lab-1; cd flyDiy; echo "LINE 6/7 start $(date -u +%T): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GARAGEFIRST,LIGHT"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GARAGEFIRST,LIGHT > $O/L06.log 2>&1; e=$?; grep -E '^GATE [A-Z0-9_-]+: ' $O/L06.log | cut -c1-80; echo "LINE 6 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"; bash /tmp/claude-0/s/347597138356/scratchpad/q/a3l_push.sh
+LINE 6/7 start 02:51:51: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GARAGEFIRST,LIGHT
+GATE GARAGEFIRST: PASS
+GATE LIGHT: PASS
+LINE 6 exit 0 | memory kills 0
+=== CMD exit=0 2026-12-23T02:52:03Z
+=== CMD 2026-12-23T02:52:03Z: O=$PWD/ci/a0-3b-lab-1; cd flyDiy; echo "LINE 7/7 start $(date -u +%T): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA > $O/L07.log 2>&1; e=$?; grep -E '^GATE [A-Z0-9_-]+: ' $O/L07.log | cut -c1-80; echo "LINE 7 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"; bash /tmp/claude-0/s/347597138356/scratchpad/q/a3l_push.sh
+LINE 7/7 start 02:52:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA
+GATE BETA: PASS
+LINE 7 exit 0 | memory kills 0
+=== CMD exit=0 2026-12-23T02:58:00Z
