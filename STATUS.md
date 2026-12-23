@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T14:41:53Z (UTC)
+- updated: 2026-12-23T14:44:32Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: rds-slope-taxiclear (* Pilot (rds-slope correction: TAXICLEAR in place of TAXI, run after the other gates); ref a3c909198)
-- last progress: 2026-12-23T14:41:53Z rds-slope-taxiclear: batch 1 starts
+- running: rds-slope-taxiclear (* Pilot; a3c909198; TAXICLEAR; alone)
+- last progress: 2026-12-23T14:44:32Z pilot-rv-b DONE: WS109 FAIL on rv4 and rv5 alike (jodel:w4:student capsized)
 
 ## Queue (in order)
-RUNNING ALONE (one lane): pilot-rv-b rv4 (* Pilot; e836fb13e [build]), from 14:1xZ; then rv5.
+RUNNING ALONE (one lane): rds-slope-taxiclear (* Pilot; a3c909198 [build]; TAXICLEAR), from 14:4xZ.
 NEXT (one lane each, here): a0-cut4-3 (RUNNING); then rds-slope (* Pilot, for A0 reds-2; a3c909198 [build]; WS109 then RADIALDIV,TAILWHEEL; TAXI is not a gate); then pilot-rv-b (* Pilot, release red: WS109 on rv4 e836fb13e, then rv5 d9aadac93; each built); then TAXICLEAR for rds-slope (Pilot: in place of TAXI; same ref, same out branch); then a0-cut4-1 ONLY IF its branch does not exist by then. ON HELPERS: a0-cut4-1 offered to 6e at 10:4xZ (6e finished a0-cut3-3). WITHDRAWN: a0-rt-fix-4, ws522-b. WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
 (SUPERSEDED by the order above, 02:2xZ) ORDER DECIDED (11:5xZ): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
@@ -58,6 +58,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - rds-slope (* Pilot, A0 reds-2's Jodel w4 student capsize; a3c909198 (the corrected ref), local build; ALONE): first part DONE 14:1xZ. WS109 FAIL [4 shards PASS,FAIL,PASS,PASS]: 'FAIL 4 jodel:w4:student completed (no capsize) (capsized)'; '.. jodel:w4:expert: completed, 0 GA (303 s)', '.. jodel:w4:student: capsized, 0 GA (259 s)' (all '..' lines in summary.txt). RADIALDIV PASS, TAILWHEEL PASS. TAXI: no such gate; Pilot's correction: TAXICLEAR runs as rds-slope-taxiclear after pilot-rv-b (same out branch, ci/rds-slope-taxiclear/) -> claude/ci-results-rds-slope
 - pilot-rv-b-rv4: DONE pilot-rv-b-rv4 on e836fb13e: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: WS109 -> claude/ci-results-pilot-rv-b
 - pilot-rv-b-rv5: DONE pilot-rv-b-rv5 on d9aadac93: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: WS109 -> claude/ci-results-pilot-rv-b
+- pilot-rv-b (* Pilot, release red; WS109 on rv4 e836fb13e and rv5 d9aadac93, each built locally; ALONE): DONE 14:4xZ. Both FAIL [4 shards PASS,FAIL,PASS,PASS]: shard 1 (the one --shard=1/4 names; run_gates ignores that flag, so all 4 shards ran) 'FAIL 4 jodel:w4:student completed (no capsize) (capsized)'; '.. jodel:w4:student: capsized, 0 GA' (rv4 331 s, rv5 239 s); expert completed on both. The same as rds-slope on a3c909198 -> claude/ci-results-pilot-rv-b (ci/pilot-rv-b/summary.txt + rv4/, rv5/)
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
