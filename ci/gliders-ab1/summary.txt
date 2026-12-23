@@ -1,0 +1,26 @@
+gliders-ab1: ref 3f0ed32deaf6edeba9abaa4ac536d6ffe26343c5 (HEAD checked), build b4be9bd18504 (local, not committed); ls4 winch w23 rc=0;ls4 cartow w23 rc=0;archae winch w23 rc=0
+ls4 winch w23 rc=0
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 549 kg, Vs 22.7 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+  30.5 RELEASED 373 m (the top of the launch (the back-release: the line 70° up)), line max 6.46 kN
+ 381.8 PHASE FLARE agl 5 V 28.2
+ 383.4 PHASE ROLLOUT agl 1 V 28.0
+END ls4 winch: phase STOPPED, outcome completed; at w23 (148 m from its centre), surface 3, wet ?; breaks 0, yields 0, crashed false, gPeak 2.2; glider Glider Field downwind>base>final; landing OFF  sink 0.01; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along -147.1 m, across 14.8 m (half-width 2.5)
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":420,"E":11.5,"Em":12.8,"stages":[{"t":277.3,"stage":"downwind","h":102},{"t":311.1,"stage":"base","h":68},{"t":323.9,"stage":"final","h":53}],"aim":19,"abMax":1}
+ls4 cartow w23 rc=0
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 549 kg, Vs 22.7 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+  78.1 RELEASED 364 m (the top of the launch (the line 65 deg up)), line max 3.78 kN
+ 411.5 PHASE FLARE agl 5 V 30.4
+        at w23 along -20.1 m, across 348.5 m (half-width 2.5)
+ 411.6 BREAK x1 (total 1) agl 4.0 V 30.5 gPeak 1.3 first {"beam":143,"cls":"wing","t":413.57783335082627,"seam":"bond","grp":-1,"how":"kink"}
+END ls4 cartow: phase FLARE, outcome null; at w23 (349 m from its centre), surface 0, wet ?; breaks 1, yields 1, crashed true (a wing member broke), gPeak 1.3; glider Glider Field direct>final; landing -; phases CLIMB>GLIDE>FLARE
+WHERE w23 along -20.1 m, across 348.5 m (half-width 2.5)
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":420,"E":7.1,"Em":7.9,"stages":[{"t":12,"stage":"direct","h":363},{"t":312.8,"stage":"final","h":66}],"aim":19,"abMax":1}
+archae winch w23 rc=0
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.4 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+  54.6 RELEASED 235 m (the top of the launch (the back-release: the line 70° up)), line max 1.01 kN
+ 318.3 PHASE FLARE agl 3 V 14.6
+ 322.7 PHASE ROLLOUT agl 1 V 13.8
+END archae winch: phase STOPPED, outcome completed; at w2 (25 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.40; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w2 along 25.3 m, across 0.2 m (half-width 7.5)
+GLIDER {"field":"Jolene AFB 02/20","way":"heading 204 deg","side":"left","W":223,"E":15.3,"Em":17,"stages":[{"t":84.5,"stage":"burn","h":165},{"t":134.4,"stage":"downwind","h":116},{"t":181.1,"stage":"base","h":74},{"t":195.9,"stage":"final","h":60}]}
