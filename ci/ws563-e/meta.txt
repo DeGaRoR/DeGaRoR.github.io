@@ -1,0 +1,5 @@
+job ws563-e from * Garage (WS-563, a re-run of WATERTANK and COOL after ws563-d)
+ref af9de7696d270a7465e9e07178959cf3d356ef32 (claude/garage-ws563) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-23T21:20:06Z
+NOTE: Branch side only, as sent. WATERTANK and COOL are node gates: nothing skipped.
