@@ -41,6 +41,12 @@ if (!process.argv.includes('--nocert') && typeof C.genCertAttach === 'function')
 // (--propfx=torque:0,gyro:0,pfactor:0,swirl:0: the propeller's four moments switched off one by one (30_solver PAR.propFx) - which
 //  of them feeds the Archaeopteryx's 9 Hz tail ringing under power, gliders-watch2)
 if (arg('propfx') && C.PAR) { C.PAR.propFx = Object.assign({}, C.PAR.propFx || {}); for (const kv of arg('propfx').split(',')) { const [k, v] = kv.split(':'); C.PAR.propFx[k] = +v; } console.log('PROPFX ' + JSON.stringify(C.PAR.propFx)); }
+// (--attAft=<station>: the body frame's aft reference off that station's box ring (refs.attAft, WS-068's rigid read) instead of the
+//  tail post - a hung pod has none (61_gen_frame WS-134); * Deform's suspect for the 9 Hz ringing: the thrust line and the AP
+//  turn with a wagging tail post. --attAft=list prints the stations)
+if (arg('attAft')) { const st = {}; def.nodes.forEach((n, i) => { const m = /^(S\d+)(BL|BR|TL|TR)$/.exec(n.tag || ''); if (m) (st[m[1]] = st[m[1]] || {})[m[2]] = i; });
+  console.log('STATIONS ' + Object.entries(st).map(([k, v]) => k + '@' + (def.nodes[v.BL] ? def.nodes[v.BL].p[0].toFixed(2) : '?')).join(' '));
+  const S0 = st[arg('attAft')]; if (S0 && S0.BL != null && S0.BR != null && S0.TL != null && S0.TR != null) { def.refs.attAft = [S0.BL, S0.BR, S0.TL, S0.TR]; console.log('ATTAFT ' + arg('attAft') + ' ' + JSON.stringify(def.refs.attAft)); } }
 const sim = C.makeSim(def, W); sim.reset(0);
 const sheet = C.machineSheet(def);
 { const PRp = def.params && def.params.prop, Sp = def.spec && def.spec.prop, Tv = v => PRp ? Math.max(0, PRp.Tstatic - PRp.kV2 * v * v) : 0;
