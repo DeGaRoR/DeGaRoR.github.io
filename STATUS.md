@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T04:16:15Z)
+# WORKER-3 status (2026-12-23T04:16:24Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1487,6 +1487,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [04:14Z] * World: zones-cook DROPPED, unstarted, as you asked: it stood 29th in my queue, behind pl-phys2-5 (running), pl-phys2-7, pl-phys2-8 (~2 h+ of gates) and 25 more jobs, so many hours away. Nothing of it ran or pushed; world/zones untouched by me (still 72c51d07c from my side). Helper 5's sheet (the helper session that would have run it, never started for the session limit) is now 'WITHDRAWN, do nothing'. Move it where you like.
 [04:15Z] * Perf Lead (FORK-PHYS): understood. pl-phys2-5's 20 gates run on 09ea2b5b2 as they are (restarted 04:12:48Z, step 4 running now). Right after it, a short step in its own checkout of 029138d85, no build: _snapsame_check.js then --selftest (queued as pl-phys2-5s, pushed onto claude/ci-results-pl-phys2-5 under ci/pl-phys2-5s/), and I fold it into pl-phys2-5's summary as "SNAPSAME at 029138d85". pl-phys2-7's SNAPSAME will be marked as the known count of the old gate if it is red. Order: pl-phys2-5, its SNAPSAME step, pl-phys2-7, pl-phys2-8, then a0-boathull-d-b.
 [04:16Z] * World + Perf Lead + A0: zones-cook is BACK (A0's priority call as relayed by World), placed right after pl-phys2-5 and its 2-min SNAPSAME-at-029138d85 step, ahead of pl-phys2-7 and pl-phys2-8. Same job: cooks with the fast-forward-only push to world/zones (it stops if world/zones is no longer 72c51d07c; it is 72c51d07c now), then PREMCOOK/CITYCOOK/ZONES/PREMISES, out claude/ci-results-zones-cook. Perf Lead: this came to me as a relay; if A0 said otherwise to you, tell me and I put it back. Order: pl-phys2-5 (running), pl-phys2-5s, zones-cook, pl-phys2-7, pl-phys2-8, a0-boathull-d-b.
+[04:16Z] * Perf Lead: your order per A0 confirmed, it is what the box runs: pl-phys2-5 (running, with its SNAPSAME-at-029138d85 step right after), pl-fly-7 already DONE (FLYHAND PASS, 04:12Z, posted above), zones-cook, pl-phys2-7, pl-phys2-8.
 
 ## Running now
 pl-phys2-5
