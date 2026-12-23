@@ -1,16 +1,237 @@
-RUNNING
+DONE END 0
 == design verdicts
 GATE ARCHETYPES: PASS
 GATE ARCHETYPES: PASS
 GATE ARCHETYPES: FAIL (3)
 GATE ARCHETYPES: PASS
 == game verdicts
-NO VERDICT (no GATE line yet)
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: FAIL (4)
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: PASS
 == design FAIL rows
   FAIL   Caravan-alike: the circuit completes — null
   FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
   FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
 == game FAIL rows
+  FAIL   DA62-alike: the circuit completes — capsized
+  FAIL   Push-pull starter: the circuit completes — null
+  FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s
+  FAIL   aerobatic biplane: the circuit completes — rejected-takeoff
+  FAIL   Whittaker-alike: the circuit completes — rejected-takeoff
+  FAIL   Twin bush hauler: the circuit completes — capsized
+  FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s
+  FAIL   Caravan-alike: the circuit completes — rejected-takeoff
+  FAIL   Skymaster-alike: the circuit completes — null
+  FAIL   Skymaster-alike: full stop inside 700 s — FINAL at 700 s
 == run.txt
 HEAD 32071e345c6ab6e3edd9b22c8ff2e3706e8b9fba
 design exit 1
+game exit 1
+== design
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Caravan-alike: the circuit completes — null
+  ok     Air Camper-alike: full stop inside 700 s
+  ok     Air Camper-alike: the circuit completes
+  ok     Air Camper-alike: the shakedown clears it for a circuit
+  ok     Archaeopteryx-alike: full stop inside 900 s
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+  ok     Beaver-alike: full stop inside 700 s
+  ok     Beaver-alike: the circuit completes
+  ok     Beaver-alike: the shakedown clears it for a circuit
+  ok     C172-alike: full stop inside 700 s
+  ok     C172-alike: the circuit completes
+  ok     C172-alike: the shakedown clears it for a circuit
+  ok     Camel-alike: full stop inside 700 s
+  ok     Camel-alike: the circuit completes
+  ok     Camel-alike: the shakedown clears it for a circuit
+  ok     Caravan-alike: the shakedown clears it for a circuit
+  ok     Chinook-alike: full stop inside 700 s
+  ok     Chinook-alike: the circuit completes
+  ok     Chinook-alike: the shakedown clears it for a circuit
+  ok     Cub-alike: full stop inside 700 s
+  ok     Cub-alike: the circuit completes
+  ok     Cub-alike: the shakedown clears it for a circuit
+  ok     DA62-alike: full stop inside 700 s
+  ok     DA62-alike: the circuit completes
+  ok     DA62-alike: the shakedown clears it for a circuit
+  ok     Electric trainer: full stop inside 700 s
+  ok     Electric trainer: the circuit completes
+  ok     Electric trainer: the shakedown clears it for a circuit
+  ok     Four-engine starter: full stop inside 700 s
+  ok     Four-engine starter: the circuit completes
+  ok     Four-engine starter: the shakedown clears it for a circuit
+  ok     Jodel-alike: full stop inside 700 s
+  ok     Jodel-alike: the circuit completes
+  ok     Jodel-alike: the shakedown clears it for a circuit
+  ok     LS4-alike: full stop inside 900 s
+  ok     LS4-alike: the circuit completes
+  ok     LS4-alike: the shakedown clears it for a circuit
+  ok     Motorglider: full stop inside 900 s
+  ok     Motorglider: the circuit completes
+  ok     Motorglider: the shakedown clears it for a circuit
+  ok     P-38-alike: full stop inside 700 s
+  ok     P-38-alike: the circuit completes
+  ok     P-38-alike: the shakedown clears it for a circuit
+  ok     Pod-and-boom pusher: full stop inside 700 s
+  ok     Pod-and-boom pusher: the circuit completes
+  ok     Pod-and-boom pusher: the shakedown clears it for a circuit
+  ok     Push-pull starter: full stop inside 700 s
+  ok     Push-pull starter: the circuit completes
+  ok     Push-pull starter: the shakedown clears it for a circuit
+  ok     RV-alike: full stop inside 700 s
+  ok     RV-alike: the circuit completes
+  ok     RV-alike: the shakedown clears it for a circuit
+  ok     Radial tourer at full tanks: full stop inside 700 s
+  ok     Radial tourer at full tanks: the circuit completes
+  ok     Radial tourer: full stop inside 700 s
+  ok     Radial tourer: the circuit completes
+  ok     Radial tourer: the shakedown clears it for a circuit
+  ok     Savannah-alike: full stop inside 700 s
+  ok     Savannah-alike: the circuit completes
+  ok     Savannah-alike: the shakedown clears it for a circuit
+  ok     Single-seat ultralight: full stop inside 700 s
+  ok     Single-seat ultralight: the circuit completes
+  ok     Single-seat ultralight: the shakedown clears it for a circuit
+  ok     Skymaster-alike: full stop inside 700 s
+  ok     Skymaster-alike: the circuit completes
+  ok     Skymaster-alike: the shakedown clears it for a circuit
+  ok     Stearman-alike: full stop inside 700 s
+  ok     Stearman-alike: the circuit completes
+  ok     Stearman-alike: the shakedown clears it for a circuit
+  ok     T-tail tourer: full stop inside 700 s
+  ok     T-tail tourer: the circuit completes
+  ok     T-tail tourer: the shakedown clears it for a circuit
+  ok     Tiger Moth-alike: full stop inside 700 s
+  ok     Tiger Moth-alike: the circuit completes
+  ok     Tiger Moth-alike: the shakedown clears it for a circuit
+  ok     Trimotor: full stop inside 700 s
+  ok     Trimotor: the circuit completes
+  ok     Trimotor: the shakedown clears it for a circuit
+  ok     Twin bush hauler: full stop inside 700 s
+  ok     Twin bush hauler: the circuit completes
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+  ok     Twin-582 floatplane: full stop inside 700 s
+  ok     Twin-582 floatplane: the circuit completes
+  ok     Twin-582 floatplane: the shakedown clears it for a circuit
+  ok     V-tail tourer: full stop inside 700 s
+  ok     V-tail tourer: the circuit completes
+  ok     V-tail tourer: the shakedown clears it for a circuit
+  ok     Whittaker-alike: full stop inside 700 s
+  ok     Whittaker-alike: the circuit completes
+  ok     Whittaker-alike: the shakedown clears it for a circuit
+  ok     aerobatic biplane: full stop inside 700 s
+  ok     aerobatic biplane: the circuit completes
+  ok     aerobatic biplane: the shakedown clears it for a circuit
+  ok     sesquiplane: full stop inside 700 s
+  ok     sesquiplane: the circuit completes
+  ok     sesquiplane: the shakedown clears it for a circuit
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+== game
+  FAIL   Caravan-alike: the circuit completes — rejected-takeoff
+  FAIL   DA62-alike: the circuit completes — capsized
+  FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s
+  FAIL   Push-pull starter: the circuit completes — null
+  FAIL   Skymaster-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Skymaster-alike: the circuit completes — null
+  FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s
+  FAIL   Twin bush hauler: the circuit completes — capsized
+  FAIL   Whittaker-alike: the circuit completes — rejected-takeoff
+  FAIL   aerobatic biplane: the circuit completes — rejected-takeoff
+  ok     Air Camper-alike: full stop inside 700 s
+  ok     Air Camper-alike: the circuit completes
+  ok     Air Camper-alike: the shakedown clears it for a circuit
+  ok     Archaeopteryx-alike: full stop inside 900 s
+  ok     Archaeopteryx-alike: the circuit completes
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+  ok     Beaver-alike: full stop inside 700 s
+  ok     Beaver-alike: the circuit completes
+  ok     Beaver-alike: the shakedown clears it for a circuit
+  ok     C172-alike: full stop inside 700 s
+  ok     C172-alike: the circuit completes
+  ok     C172-alike: the shakedown clears it for a circuit
+  ok     Camel-alike: full stop inside 700 s
+  ok     Camel-alike: the circuit completes
+  ok     Camel-alike: the shakedown clears it for a circuit
+  ok     Caravan-alike: full stop inside 700 s
+  ok     Caravan-alike: the shakedown clears it for a circuit
+  ok     Chinook-alike: full stop inside 700 s
+  ok     Chinook-alike: the circuit completes
+  ok     Chinook-alike: the shakedown clears it for a circuit
+  ok     Cub-alike: full stop inside 700 s
+  ok     Cub-alike: the circuit completes
+  ok     Cub-alike: the shakedown clears it for a circuit
+  ok     DA62-alike: full stop inside 700 s
+  ok     DA62-alike: the shakedown clears it for a circuit
+  ok     Electric trainer: full stop inside 700 s
+  ok     Electric trainer: the circuit completes
+  ok     Electric trainer: the shakedown clears it for a circuit
+  ok     Four-engine starter: full stop inside 700 s
+  ok     Four-engine starter: the circuit completes
+  ok     Four-engine starter: the shakedown clears it for a circuit
+  ok     Jodel-alike: full stop inside 700 s
+  ok     Jodel-alike: the circuit completes
+  ok     Jodel-alike: the shakedown clears it for a circuit
+  ok     LS4-alike: full stop inside 900 s
+  ok     LS4-alike: the circuit completes
+  ok     LS4-alike: the shakedown clears it for a circuit
+  ok     Motorglider: full stop inside 900 s
+  ok     Motorglider: the circuit completes
+  ok     Motorglider: the shakedown clears it for a circuit
+  ok     P-38-alike: full stop inside 700 s
+  ok     P-38-alike: the circuit completes
+  ok     P-38-alike: the shakedown clears it for a circuit
+  ok     Pod-and-boom pusher: full stop inside 700 s
+  ok     Pod-and-boom pusher: the circuit completes
+  ok     Pod-and-boom pusher: the shakedown clears it for a circuit
+  ok     Push-pull starter: the shakedown clears it for a circuit
+  ok     RV-alike: full stop inside 700 s
+  ok     RV-alike: the circuit completes
+  ok     RV-alike: the shakedown clears it for a circuit
+  ok     Radial tourer at full tanks: full stop inside 700 s
+  ok     Radial tourer at full tanks: the circuit completes
+  ok     Radial tourer: full stop inside 700 s
+  ok     Radial tourer: the circuit completes
+  ok     Radial tourer: the shakedown clears it for a circuit
+  ok     Savannah-alike: full stop inside 700 s
+  ok     Savannah-alike: the circuit completes
+  ok     Savannah-alike: the shakedown clears it for a circuit
+  ok     Single-seat ultralight: full stop inside 700 s
+  ok     Single-seat ultralight: the circuit completes
+  ok     Single-seat ultralight: the shakedown clears it for a circuit
+  ok     Skymaster-alike: the shakedown clears it for a circuit
+  ok     Stearman-alike: full stop inside 700 s
+  ok     Stearman-alike: the circuit completes
+  ok     Stearman-alike: the shakedown clears it for a circuit
+  ok     T-tail tourer: full stop inside 700 s
+  ok     T-tail tourer: the circuit completes
+  ok     T-tail tourer: the shakedown clears it for a circuit
+  ok     Tiger Moth-alike: full stop inside 700 s
+  ok     Tiger Moth-alike: the circuit completes
+  ok     Tiger Moth-alike: the shakedown clears it for a circuit
+  ok     Trimotor: full stop inside 700 s
+  ok     Trimotor: the circuit completes
+  ok     Trimotor: the shakedown clears it for a circuit
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+  ok     Twin-582 floatplane: full stop inside 700 s
+  ok     Twin-582 floatplane: the circuit completes
+  ok     Twin-582 floatplane: the shakedown clears it for a circuit
+  ok     V-tail tourer: full stop inside 700 s
+  ok     V-tail tourer: the circuit completes
+  ok     V-tail tourer: the shakedown clears it for a circuit
+  ok     Whittaker-alike: full stop inside 700 s
+  ok     Whittaker-alike: the shakedown clears it for a circuit
+  ok     aerobatic biplane: full stop inside 700 s
+  ok     aerobatic biplane: the shakedown clears it for a circuit
+  ok     sesquiplane: full stop inside 700 s
+  ok     sesquiplane: the circuit completes
+  ok     sesquiplane: the shakedown clears it for a circuit
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: FAIL (4)
+GATE ARCHETYPES: PASS
+END 0
