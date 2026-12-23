@@ -315,8 +315,13 @@ ${pools ? `#define V2_POOLS
         vec2 st = an.y >= max(an.x, an.z) * 1.2 ? vWPi.xz : (an.x > an.z ? vWPi.zy : vWPi.xy);
         bool hx = S.z < 0.5 && uSHex.y > 0.5;
         vec3 tx = vec3(0.0);
-        if (wB < 0.999) tx = v2Grain(L.w, st / sA, hx);
-        if (wB > 0.001) tx = mix(tx, v2Grain(L.w, st / sB, hx), wB);
+        // V2-ONE-GRAIN (Perf Lead's load bisect, 23 Dec: Archibald's cold worldCompile 9.6 -> 38.9 s, all in the ground programs): the
+        // two sizes ran through TWO call sites, and FXC inlines every call - the grain (3 hex taps, the lattice, the height blend) compiled
+        // twice in medium's program and in high's far text. ONE site now, a pass a size: the bound is a uniform's (2 + 0, unknown to FXC:
+        // it stays a loop), the gates and the mix as they were - the same expressions in the same order, the same bits
+        for (int gi = 0; gi < 2 + int(min(uV2On, 0.0)); gi++) {
+          if (gi == 0 ? wB < 0.999 : wB > 0.001) { vec3 g = v2Grain(L.w, st / (gi == 0 ? sA : sB), hx); tx = gi == 0 ? g : mix(tx, g, wB); }
+        }
         float r = gLuma(tx) / S.y;
         float ck = mix(uSCon.x, uSCon.y, smoothstep(uSCon.z, max(uSCon.w, uSCon.z + 1.0), d));
         rel = mix(1.0, pow(max(r, 1e-3), ck), k);
