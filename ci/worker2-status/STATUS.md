@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-23 09:20Z
+# WORKER-2 status, 2026-12-23 09:29Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **reds-r47-b/b2**, started 09:02Z
+- **reds-r47-b/b3**, started 09:29Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -782,6 +782,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws565-g1 (* Pilot WS-565, the Caravan's slip arm: p = claude/ws565-slip-1 94de2e1c1 vs master 30bc6dbc9, 9 gates each in two lines + caravan arch on p; NINESTRIPS and APPROACH are not gate ids on either side) sent to HELPER-A after a0-reds2-2 (this box's main lane is on reds-r47-b, A0's). Out claude/ci-results-ws565-g1
 - boat121-2 DONE (HELPER-D; * Planes seaplanes): claude/ci-results-boat121-2 b857dcbac, first line 'DONE boat121-2: step 1 and step 2 done'. Step 2 (11 gates, 037a461db vs master 8dec759d6): the SAME on both: ENGCONFIG FAIL, JOINPARITY 3 FAIL, ARCHETYPES PASS / PASS / FAIL (3) / FAIL (1), the rest PASS. differs B vs M: none; no B-only FAIL rows. So the 7-line change adds no red and clears master's 8 OPENORDER reds (step 1). HELPER-D on ws553-a5 since 08:53
 - a0-reds2-2 card line MISSIONFEAS..SKISFLY pushed (HELPER-A, claude/ci-results-a0-reds2-2b bc6883024; 1c9c5bc43; 08:04-09:20, no cut): RADIALDIV PASS, SKISFLY PASS; MISSIONFEAS FAIL (2) (TAXI-HOME rows, 914.1 m); UNIFY FAIL/PASS/PASS/PASS ('TAIL the Cessna 172 (list:50) HOME>tw_ski ... FAULTS off'); ALTIPORT FAIL (1)/(2)/(3)/PASS, 6 rows (Cub tw_skib final under circuit height 828.2 m < 946, the doctored arrival guard, Cub w11a 190 members yielded, metal Cessna tw_ski damaged, tw_skia off-strip / broke up, tw_skib final under circuit height 852.7 m); WS109 PASS/FAIL (1)/PASS/PASS ('4 jodel:w4:student completed (no capsize) (capsized)'). SLOPE, PILOT, APSMOOTH running; then the reds on master 30bc6dbc9
+- reds-r47-b share b2 (master 30bc6dbc9): ARCHETYPES FAIL (1) / FAIL (3) / PASS / PASS, FLIGHTQ FAIL (1), SLOPE PASS, BETA PASS; 27 min, no cut; pushed f34ae395f. Share b3 (TOUR, ALTIPORT, DESTTO) started 09:29
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -790,6 +791,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| reds-r47-b/b2 | 09:29 | end |  |
 | ws565-2 | 08:59 | end | DONE ws565-2 (* Pilot, WS-565: the Caravan's cross-track on the final). Sides built here one after another in a reset+cleaned worktree; probe = each side's own _arch_check.js head up to 'const fails = [];' + _p_ws565_tail.js from 428b0a9b6; no arch run; -- probe (END / VERDICT / PHASE lines):; PHASE 0.0 ROLL agl 0 V 0.0; PHASE 6.8 LIFTOFF agl 0 V 30.4; PHASE 11.0 CLIMB agl 23 V 40.9; PHASE 22.5 CROSSWIND agl 183 V 51.1; PHASE 66.3 DOWNWIND agl 308 V 42.6; PHASE 154.6 BASE agl 267 V 43.4; PHASE 198.1 FINAL agl 137 V 38.5; PHASE 278.9 FLARE agl 5 V 34.8; PHASE 287.1 ROLLOUT agl 0 V 35.0; PHASE 3 |
 | reds-r47-b/b1 | 09:02 | end |  |
 | ws565-1 | 08:36 | end | DONE ws565-1 (* Pilot, WS-565: the Caravan's ARCHETYPES rows since the governed prop). Sides built here one after another in a reset+cleaned worktree; probe = each side's own _arch_check.js head up to 'const fails = [];' + _p_ws565_tail.js from fcef3b8fa; -- probe (END / VERDICT / PHASE / THRUSTAT / PROP lines):; PROP {"Tstatic":8529.066173894334,"kV2":0.6449102195516265,"D":2.7}; THRUSTAT [[0,8529],[20,8271],[30,7949],[35,7739],[40,7497],[50,6917],[60,6207],[75,4901]]; PHASE 0.0 ROLL agl 0 V 0.0; PHASE 6.8 LIFTOFF agl 0 V 30.4; PHASE 11.0 CLIMB agl 23 V 40.9; PHASE 22.5 CROSSWIND agl 183 V 51 |
