@@ -1,15 +1,14 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-23T11:54:43Z (UTC)
+- updated: 2026-12-23T12:03:51Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: wxmenu-full-1 (from * World · airfields, A0: land before the cut; claude/wx-menu-2 d08f48b61 build + core tier, 441 rows node-only)
-- last progress: 11:54Z [run_gates] 0/492 jobs done · running DMGGEAR 1471 s | totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+- last progress: 12:03Z [run_gates] 1/492 jobs done · running DMGWIND 242 s | totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
 - queue: 1. wxmenu-full-m1 (from * World · airfields; RE-POINTED to master 30bc6dbc9, build + core tier; A0: land before the cut)
 2. ws546-chin (from * Pilot; 4 sides mrg faf6846cb / pil 61bb51ac3 / wld c12a78450 / mst 8dec759d6, build each + final_probe chinook:w2 expert,student) - FIFO behind the wxmenu-full core batteries (several hours each); if it cannot wait, give it to another worker.
-3. ws563-a (from * Garage for * Engines · heat, WS-563; claude/garage-ws563 3ff81d39c build + 50 gates, then the same on master 30bc6dbc9 with its own build)
-4. sl-1 (from * Pilot; (A) glider_probe x3 on 3d34a0df3 (claude/pilot-probe-sl2, the correction; 64cd90909 not run), build; (B) GLIDE,LIGHTWING,MONOWHEEL,NEWPLANE,STOL,TOW,ULTRALIGHT,UNIFY,WATERTANK,PILOT,PILOTMATRIX on p e59bd5eac / m 1e8ad5103)
+3. sl-1 (from * Pilot; (A) glider_probe x3 on 3d34a0df3 (claude/pilot-probe-sl2, the correction; 64cd90909 not run), build; (B) GLIDE,LIGHTWING,MONOWHEEL,NEWPLANE,STOL,TOW,ULTRALIGHT,UNIFY,WATERTANK,PILOT,PILOTMATRIX on p e59bd5eac / m 1e8ad5103)
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -55,3 +54,4 @@
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
 - ws556-pick-1 (from * Planes, board WS-556): WITHDRAWN by its sender and by A0 Integration (via * A0 REDS), moved to W2. W8 had started the 1st version (01515c6c2): dc3 and superpetrel probes stopped on 'pick_probe: TypeError: cam.updateMatrixWorld is not a function' (pick_probe.js:29). W8 stopped the run; nothing pushed.
+- ws563-a (from * Garage, WS-563): WITHDRAWN by its sender before it started (moved to WORKER-3 as ws563-b). Not run.
