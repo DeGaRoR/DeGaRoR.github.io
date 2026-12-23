@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T11:31:17Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.56 1.64 1.59
+- State: ALIVE. Updated: 2026-12-23T11:35:54Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.12 1.82 1.67
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: the probe-library change (Deform, on A0\'s ask: the game\'s control laws or frozen controls by default; own loop only on --ownloop, labelled OWN LOOP), then deform-sizing (Deform, 11:10Z; out claude/ci-results-deform-sizing), then deform-stabtie.
@@ -81,6 +81,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- pl-mac-1 (* Perf Lead / FORK-MACGPU, URGENT hotfix, 11:36Z, run at once) -> claude/ci-results-pl-mac-1: DONE 11:40Z. GFX PASS, EXPERIENCE PASS, BETA SKIPPED-BROWSER. No red, so no base run.
 - pl-lights-3 (* Perf Lead) -> claude/ci-results-pl-lights-3: 7 PASS / 2 FAIL / 1 SKIPPED-BROWSER (PROGRAMS). LIGHTONE FAIL (1): "P shed: three's light fields of the shed's scene = the world's". ROUNDTRIP FAIL (3): rows also seen on master. The base comparison is pl-lights-4 (running).
 - genfuel-4b (helper) -> claude/ci-results-genfuel-4b: TOW shard 0 x6, one at a time: PERF ok on the branch 3/3 and on master 0/3, timing noise on a cloud box; ALTIPORT FAIL on all 6. PC6 CG (branch, 492 L wingRoot): 35.97 % MAC full -> 36.24 % at 0 L (1837.6 -> 1444.1 kg); master (144 L nose) 28.44 % at 1460.2 kg.
 - genfuel-4c (helper) -> claude/ci-results-genfuel-4c: the ALTIPORT glider carries 0 L on the branch (277.0 kg, CG x 0.819) but 28 L in a nose tank on master (304.4 kg, CG x 0.750). The PC-6 drafting and floats cards are identical on both sides.
