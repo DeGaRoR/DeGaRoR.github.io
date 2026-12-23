@@ -1,4 +1,4 @@
-COUNTS 385 PASS / 34 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 23 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 391 PASS / 34 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 17 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -1023,12 +1023,18 @@ PANEL            line70  PASS
     GATE PANEL: PASS
 DASH             line70  PASS
     GATE DASH: PASS
-ELEC             line71  PENDING
-GPSFACE          line71  PENDING
-WORLD            line71  PENDING
-HYDRO            line71  PENDING
-BIOME            line71  PENDING
-SETTLE           line71  PENDING
+ELEC             line71  PASS
+    GATE ELEC: PASS
+GPSFACE          line71  PASS
+    GATE GPSFACE: PASS
+WORLD            line71  PASS
+    GATE WORLD: PASS
+HYDRO            line71  PASS
+    GATE HYDRO: PASS
+BIOME            line71  PASS
+    GATE BIOME: PASS
+SETTLE           line71  PASS
+    GATE SETTLE: PASS
 AERO             line72  PENDING
 PAGERIG          line72  PENDING
 FLEX             line72  PENDING

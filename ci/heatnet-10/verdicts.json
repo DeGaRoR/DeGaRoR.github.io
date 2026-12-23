@@ -4625,32 +4625,62 @@
  {
   "id": "ELEC",
   "line": 71,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ELEC: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "GPSFACE",
   "line": 71,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE GPSFACE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WORLD",
   "line": 71,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WORLD: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HYDRO",
   "line": 71,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HYDRO: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "BIOME",
   "line": 71,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE BIOME: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SETTLE",
   "line": 71,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SETTLE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "AERO",
