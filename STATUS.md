@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-23T14:05:57Z
+2026-12-23T14:06:04Z
 RUNNING: stone-master-1 since 13:36Z (master dfbb58b97: the 5 stone gates --jobs=1, then the core tier --jobs=2; the master side of stone-reach-1 + gamer-medium-1)
 QUEUE PLACES: 1 helper 8: deform-pc6lock 41 gates on F (restarted 12:31Z) / 2 helper 9: tailgust, then certattach re-runs (APSMOOTH uncapped, DMGCERTCOST alone) / 3 helper 19: ninefl-9 (* Pilot), then stone-reach-1 on b602880515 (step 1 again + core + summary) / 4 helper 20: ws547-5 (Livery; A 80/510 at 12:45Z) / 5 helper 23: gamer-medium-1 core (GFX PASS) / 6 helper 25: heatnet-h1d-1 (* Engines · heat; 105/511 at 12:20Z)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,8 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- planes-openorder-1 DONE (helper 25; read on the branch 89e60233f: 9adc3de2f rev-parse checked; GATE lines in run.log): PASS 6 / FAIL 3 / NO VERDICT 0 of 9; FAIL: ENGCONFIG (same 7 rows as reds-m), JOINPARITY ('3 FAIL'), DESIGNCHECK; PASS: OPENORDER (all 4 shards: reds-m's 8 OPENORDER rows are master only), BOATLAB, BUILT, COMMITHYGIENE, FLOATKIT, GEN x4 -> claude/ci-results-planes-openorder-1. Planes batch-2 complete (4 of 4). heatnet-h1d-1 MOVED from WORKER-4 (behind reds-r47-c) to helper 25 (free); WORKER-4's script now skips it
-- helper 25 (~08:49Z): ACCEPTED heatnet-h1d-1 (b461c3ade): worktree, build, the full battery --jobs=2 (4 GiB heap), alone; pushes ~40 min, notes ~1.5 h
 - cards-b3 cards-b3 on 35d7e4823 (claude/a0-dc3-v3): PASS 22 / FAIL 8 / NO VERDICT 0 of 30; red: DMGCLUSTERS,DMGDAMP,DMGDETERMINISM,DMGGEAR,DMGSCAR,DMG -> claude/ci-results-cards-b3
 - after-release: heatnet-h1d-1 starts (2026-12-23T09:02:39Z)
 - cards-b3 verified on the branch 4019bee3c (A0 Integration; 35d7e4823 claude/a0-dc3-v3, built, single-sided): PASS 22 / FAIL 8 / NO VERDICT 0 of 30; FAIL rows word for word in summary.txt (DMGCLUSTERS 3, DMGDAMP 4 (Jodel roll/pitch/yaw, Cessna floats yaw), DMGDETERMINISM (census: 2 STRAY builtin sites 43_pilot.js:3909; 18 Chromium 158 vs node hash rows; core Math page vs node), DMGGEAR 6, DMGSCAR 2 of 111, DMGSETTLE, DMGTYRE 5, DMGWALL). reds-r47-c started on WORKER-4 09:03Z
