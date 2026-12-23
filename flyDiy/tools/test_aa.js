@@ -94,6 +94,7 @@ const simFast = API && API.autoDecide ? simAuto(() => [1000 / 60, 9]) : null;
 // everything is put back. Whether the picture is right is the stills' (Perf Lead, on the card).
 function planeRig(search) {
   class Layers { constructor() { this.mask = 1; } }
+  const rts = [];   // (v3: every target made, its CONTENT the draws that last reached it - the copy's source found by its texture)
   class Obj {
     constructor(name) { this.name = name || ''; this.layers = new Layers(); this.children = []; this.parent = null; this.visible = true; this.renderOrder = 0;
       this.frustumCulled = true; this.matrixWorld = { elements: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] }; }
@@ -107,10 +108,10 @@ function planeRig(search) {
   class Group extends Obj { constructor(name) { super(name); this.isGroup = true; } }
   class Scene extends Obj { constructor(name) { super(name); this.isScene = true; this.background = null; this.matrixWorldAutoUpdate = true; this.onBeforeRender = function () {}; this.onAfterRender = function () {}; } }
   class Light extends Obj { constructor(name) { super(name); this.isLight = true; } }
-  class RT { constructor(w, h, o) { this.width = w; this.height = h; this.texture = {}; this.depthTexture = (o && o.depthTexture) || null; this.samples = 0; this.opts = o;
+  class RT { constructor(w, h, o) { this.width = w; this.height = h; this.texture = {}; this.depthTexture = (o && o.depthTexture) || null; this.samples = 0; this.opts = o; this.content = []; rts.push(this);
     this.scissor = { set(x, y, z, w) { this.v = [x, y, z, w]; return this; }, v: [0, 0, w, h] }; this.scissorTest = false; } dispose() { this.disposed = true; } }
   const THREE = { WebGLRenderTarget: RT, HalfFloatType: 'half', FloatType: 'float', UnsignedInt248Type: 'u248', RGBAFormat: 'rgba', LinearFilter: 'lin', NearestFilter: 'near',
-    DepthStencilFormat: 'ds', SRGBColorSpace: 'srgb', LinearSRGBColorSpace: 'linear-srgb', AlwaysDepth: 'always', NoBlending: 'none',
+    DepthStencilFormat: 'ds', SRGBColorSpace: 'srgb', LinearSRGBColorSpace: 'linear-srgb', AlwaysDepth: 'always', NeverDepth: 'never', NoBlending: 'none',
     DepthTexture: class { constructor(w, h, t) { this.type = t; } dispose() {} },
     ShaderMaterial: class { constructor(p) { Object.assign(this, p); } dispose() {} },
     Scene, Group, Mesh, OrthographicCamera: class extends Obj {}, PlaneGeometry: class {}, DataTexture: class {},
@@ -120,17 +121,37 @@ function planeRig(search) {
   const drawn = (scene, cam, casters) => { const d = [], lights = []; const walk = o => { if (o.visible === false) return;
       if (o.layers.mask & cam.layers.mask) { if (o.isMesh && (!casters || o.castShadow)) d.push(o.name); if (o.isLight) lights.push(o.name); } o.children.forEach(walk); };
     walk(scene); return { d, lights }; };
-  const blits = [];
+  const blits = [], props = new Map();
   const gl = { MAX_SAMPLES: 1, getParameter: () => 8, READ_FRAMEBUFFER: 'read', DRAW_FRAMEBUFFER: 'draw', COLOR_BUFFER_BIT: 1, DEPTH_BUFFER_BIT: 2, NEAREST: 'nearest',
     blitFramebuffer(a, b, c, d, e2, f2, g2, h2, mask) { blits.push({ r: [a, b, c, d], same: a === e2 && b === f2 && c === g2 && d === h2, mask, read: renderer.fbs.read, draw: renderer.fbs.draw, scissor: renderer.scissorOn }); } };
   const renderer = { capabilities: { isWebGL2: true, reversedDepthBuffer: true }, getContext: () => gl, autoClear: true, fbs: {}, scissorOn: false,
-    properties: { get: t => ({ __webglFramebuffer: t ? { of: t } : null }) }, extensions: { has: () => false },
-    state: { setScissorTest(b) { renderer.scissorOn = !!b; }, bindFramebuffer(k, fb) { renderer.fbs[k] = fb ? fb.of : null; } },
+    properties: { get: t => { let p = props.get(t); if (!p) props.set(t, p = { __webglFramebuffer: { of: t } }); return p; } }, extensions: { has: () => false },
+    state: { setScissorTest(b) { renderer.scissorOn = !!b; }, bindFramebuffer(k, fb) { renderer.fbs[k] = fb ? fb.of : null; },
+      buffers: { depth: { rev: true, getReversed() { return this.rev; } } } },   // (v3: three's reversed-depth flag, on as in the game)
+    // v3: a clear empties the target; compileAsync gives a material its program (slowLink: not ready until flush()); guardOn: a
+    // draw in the world scene of a material with no program is HELD (skipped, linked at flush) - shader_warm.js's guard
+    clear() { if (target) target.content = []; }, guardOn: false, slowLink: false, heldQ: [], linkQ: [],
+    compileAsync(o) { o.traverse(m => { if (!m.isMesh || !m.material) return; const p = renderer.properties.get(m.material); p.programs = new Map();
+      p.currentProgram = { ready: !renderer.slowLink, isReady() { return this.ready; } }; if (!p.currentProgram.ready) renderer.linkQ.push(p.currentProgram); }); return Promise.resolve(o); },
     setRenderTarget(t) { target = t; renderer.scissorOn = !!(t && t.scissorTest); }, getRenderTarget() { return target; },
     shadowMap: { enabled: true, render(l, scene, cam) { renderer.shadowSaw = drawn(scene, cam, true).d; } },
     render(scene, cam) {
       renderer.shadowSaw = null;
       const w = drawn(scene, cam);
+      if (target) {   // v3: what reaches the target, in three's order (renderOrder: the copy's group first, the clouds' quad last)
+        if (this.autoClear) target.content = [];
+        const list = []; const walk = (o, ord) => { if (o.visible === false) return; const k = o.renderOrder || ord;
+          if (o.isMesh && (o.layers.mask & cam.layers.mask)) list.push([k, list.length, o]); o.children.forEach(c => walk(c, k)); };
+        walk(scene, 0); list.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+        const AW = { always: 'never', never: 'always' };
+        for (const [, , o] of list) {
+          const p = o.material && typeof o.material === 'object' ? this.properties.get(o.material) : null;
+          if (this.guardOn && scene.name === 'world' && p && p.programs === undefined) { if (this.heldQ.indexOf(o) < 0) this.heldQ.push(o); continue; }
+          if (o.name === 'msaaPlaneCopy') { let fn = o.material.depthFunc; if (this.state.buffers.depth.rev) fn = AW[fn] || fn;
+            if (fn === 'never') continue; const src = rts.find(t => t.texture === o.material.uniforms.tCol.value); target.content = src ? src.content.slice() : ['?']; continue; }
+          target.content.push(o.name + (o.label ? o.label() : ''));
+        }
+      }
       if (this.shadowMap.enabled) this.shadowMap.render([], scene, cam);
       log.push({ scene: scene.name || (scene.isScene ? 'scene' : '?'), target, camMask: cam.layers.mask, drew: w.d, lights: w.lights, shadow: renderer.shadowSaw,
         autoClear: this.autoClear, bg: scene.background, mwa: scene.matrixWorldAutoUpdate, scissor: renderer.scissorOn && target ? target.scissor.v.slice() : null });
@@ -158,7 +179,10 @@ function planeRig(search) {
   // a perspective eye at the origin looking down -z (column-major, w = -z)
   const camera = { layers: { mask: 1 | (1 << 3) | (1 << 5) }, matrixWorldInverse: { elements: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] },
     projectionMatrix: { elements: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, -1, 0, 0, -0.2, 0] } };
-  return { aa, err, renderer, log, blits, world, garage, craft, wing, lamp, post, clouds, dust, ground, sun, camera, THREE,
+  wing.label = () => '@' + wing.matrixWorld.elements[12]; ground.label = () => '@' + (world.frame || 0);
+  // flush(): the frame's end - the held draws linked (the guard's compiles), the slow links ready
+  const flush = () => { renderer.heldQ.splice(0).forEach(o => renderer.compileAsync(o)); renderer.linkQ.splice(0).forEach(p => { p.ready = true; }); };
+  return { aa, err, renderer, log, blits, flush, world, garage, craft, wing, lamp, post, clouds, dust, ground, sun, camera, THREE,
     done() { if (prevML === undefined) delete globalThis.MATLIB; else globalThis.MATLIB = prevML; } };
 }
 const PR = {};
@@ -230,12 +254,39 @@ try {
   r.done();
   const u = planeRig('?msaaplane=1'); PR.url = !!u.aa && u.aa.planeOnly() === true; u.done();
   const v = planeRig('?msaaplane=0'); PR.url0 = !!v.aa && v.aa.planeOnly() === false; v.done();
+  // K. v3, WHAT REACHES THE FOUR-SAMPLE TARGET over frames, the craft moving (the 1060 stills of v1/v2: black below the horizon,
+  //    the plane stacked frame over frame - the copy's AlwaysDepth was NEVER under the reversed buffer, nothing cleared). The
+  //    stub keeps each target's content and holds a world-scene draw with no program (the guard): after the third frame the
+  //    target must hold THIS frame's world and the plane once, where it is now. rev: three's reversed-depth flag; crop: v2's box
+  const moving = (rev, crop) => {
+    const k = planeRig(null), A = k.aa; k.renderer.guardOn = true; k.renderer.state.buffers.depth.rev = rev;
+    A.setSize(800, 600); A.setTier('msaa4'); A.setPlaneOnly(true); A.setPlaneOpts({ dustInWorld: true, crop });
+    const xs = [0, 0.3, 0.6]; let ok = true;
+    xs.forEach((x, i) => { k.world.frame = i + 1; k.wing.matrixWorld.elements[12] = x; A.setPlaneCraft(k.craft, k.world, [k.clouds], [k.dust]); A.render(k.world, k.camera); k.flush(); });
+    const c = A.target().content, st = A.planeState();
+    ok = c.join(',') === 'ground@3,dust,wing@0.6,cloudComposite' && st.skipped === '' && st.copyFunc === (rev ? 'never' : 'always') && (!crop || !!st.box);
+    k.done(); return ok ? 'ok' : c.join(',') + ' | ' + JSON.stringify({ skipped: st.skipped, copyFunc: st.copyFunc, box: st.box });
+  };
+  PR.k = [moving(true, true), moving(true, false), moving(false, true)];
+  // L. v3, the copy's program not linked yet (parallel compile): that frame draws as today, the next ones take the plane path
+  { const k = planeRig(null), A = k.aa; k.renderer.slowLink = true; A.setSize(800, 600); A.setTier('msaa4'); A.setPlaneOnly(true);
+    const fr = () => { k.log.length = 0; A.setPlaneCraft(k.craft, k.world, [k.clouds], [k.dust]); A.render(k.world, k.camera); return k.log.map(e => e.scene + '>' + (e.target === A.target() ? 'rt' : e.target ? 'world-rt' : 'canvas')).join(' '); };
+    const f1 = fr(), s1 = A.planeState().skipped; k.flush(); const f2 = fr(), s2 = A.planeState().skipped;
+    PR.l = [f1, s1, f2, s2].join(' | '); k.done(); }
 } catch (e) { PR.threw = e.stack || e.message; }
 
 const T = API && API.TIERS;
 const tierList = T ? Object.keys(T) : [];
 
 const checks = {
+  // --- MSAA-PLANE v3: the four-sample target over moving frames (would have caught v1/v2's black ground and stacked plane) ---
+  'msaa plane v3: after three frames of a moving craft the 4-sample target holds this frame\'s world and the plane once (reversed depth, cropped)': PR.k && PR.k[0] === 'ok',
+  'msaa plane v3: the same uncropped (v1\'s frame)': PR.k && PR.k[1] === 'ok',
+  'msaa plane v3: the same with a forward depth buffer (the copy at AlwaysDepth there)': PR.k && PR.k[2] === 'ok',
+  'msaa plane v3: the copy\'s program still linking - that frame drawn as today, the next on the plane path':
+    PR.l === 'world>rt scene>canvas | copy linking | world>world-rt world>rt msaaPlaneAfter>world-rt scene>canvas | ',
+  'msaa plane v3: the pass clears its target and picks the copy\'s test from three\'s reversed flag (source)':
+    /renderer\.autoClear = false;\s*\n\s*renderer\.clear\(true, true, true\);/.test(src) && /getReversed\(\)[^;]*\? THREE\.NeverDepth : THREE\.AlwaysDepth/.test(src),
   // --- headless safety -----------------------------------------------------
   'module loads with no window': !!API && typeof API.make === 'function',
   'make() survives a stub with no capabilities': threw === null,

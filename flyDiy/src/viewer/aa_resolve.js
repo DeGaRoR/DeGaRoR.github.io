@@ -209,6 +209,16 @@
   //     plane are drawn again over the world's target at zero samples, and that target goes into the resolved buffers in four
   //     strips (colour; depth when a pass reads it). So the four-sample work - copy, composite, resolve - is the box's only.
   //   Both live: FLYDIY_AA.setPlaneOpts({ dustInWorld, crop }).
+  // v3 (Perf Lead 23 Dec night, the 1060 stills: black below the horizon, the plane stacked frame over frame - v1 AND v2):
+  //   THE COPY NEVER WROTE A PIXEL. Its test was THREE.AlwaysDepth, and with the reversed depth buffer (S.rz, every WebGL2
+  //   card with clip control) three's state maps a material's depth function through its reversed table (WebGLState
+  //   depth.setFunc: ReversedDepthFuncs) - where AlwaysDepth becomes NEVER. Nothing cleared the multisampled target either
+  //   (autoClear off for the pass), so it kept every frame's plane, and only the clouds' quad (drawn where the stale depth
+  //   let it) painted the sky. Now: the copy's function is picked per frame from the state's own flag (reversed: NeverDepth,
+  //   which the table turns into ALWAYS); the pass clears its target first (in the box when cropped: a clear is scissored),
+  //   so a copy that does not draw shows a black frame, never an old plane; and the copy's program is linked before the
+  //   first plane frame (compileAsync; the frames before it draw as today) - the draw guard (G1340) holds a material with
+  //   no program in the world scene, and a held copy is the same missing copy.
   const PLANE_LAYER = 27;   // free: 2/3/5 shadow_near, 3/4 hangar's captures, 29 the warm draw, 30 UI_LAYER, 31 the sun's empty
   const PLANE_PARAM = 'msaaplane';
   const PLANE_COPY_VS = `
@@ -736,6 +746,22 @@
       if (!P.wrt || P.wrt.width !== S.rt.width || P.wrt.height !== S.rt.height) buildWRT();
       const grp = planeCopy();
       if (!P.wrt || !grp || !camera.layers) { P.stats.skipped = !P.wrt ? 'no world target' : !grp ? 'no copy quad (MATLIB)' : 'no camera layers'; return false; }
+      // v3: the copy's test at ALWAYS as the GL sees it (three's reversed table turns AlwaysDepth into NEVER, NeverDepth into
+      // ALWAYS - a depth function is no part of the program's key)
+      const cq = grp.children[0], cm = cq.material, DB = renderer.state && renderer.state.buffers && renderer.state.buffers.depth;
+      cm.depthFunc = (DB && typeof DB.getReversed === 'function' ? DB.getReversed() : S.rz) ? THREE.NeverDepth : THREE.AlwaysDepth;
+      // v3: the copy's program linked before its first plane frame (the draw guard holds a draw with no program: a held copy
+      // = a missing copy); the target is the multisampled one here (render() set it), so the program keys as it will draw
+      P.copyU.tCol.value = P.wrt.texture; P.copyU.tDep.value = P.wrt.depthTexture;
+      const cpr = renderer.properties && renderer.properties.get ? renderer.properties.get(cm) : null;
+      if (cpr && typeof renderer.compileAsync === 'function') {
+        if (cpr.programs === undefined && !P.linking) {
+          P.linking = true;
+          try { renderer.setRenderTarget(S.rt); renderer.compileAsync(cq, camera, scene).then(() => { P.linking = false; }, () => { P.linking = false; }); } catch (e) { P.linking = false; }
+        }
+        const cp = cpr.currentProgram;
+        if (cpr.programs === undefined || !cp || (typeof cp.isReady === 'function' && !cp.isReady())) { P.stats.skipped = 'copy linking'; return false; }
+      }
       const CB = 1 << PLANE_LAYER, camMask = camera.layers.mask, wMask = camMask & ~CB;
       const objs = P.objs, masks = P.masks, lit = P.lit, litM = P.litM, lightsC = P.lightsC, roots = P.roots, pars = P.pars;
       lightsC.length = 0; roots.length = 0;
@@ -791,6 +817,7 @@
         renderer.setRenderTarget(S.rt);
         camera.layers.mask = CB;
         renderer.autoClear = false;
+        renderer.clear(true, true, true);   // v3: never the last frame's plane (in the box when cropped: a clear is scissored)
         if (smR) SM.render = planeNoop;
         scene.background = null; scene.matrixWorldAutoUpdate = false; scene.onBeforeRender = planeNoop; scene.onAfterRender = planeNoop;
         grp.updateMatrixWorld(true);
@@ -941,7 +968,8 @@
       planeOpts: () => Object.assign({}, S.po.opts),
       planeState: () => ({ on: S.po.on, layer: PLANE_LAYER, world: S.po.wrt ? (S.po.wrt.width + 'x' + S.po.wrt.height) : null, samples: S.rt ? S.rt.samples : 0,
         frames: S.po.stats.frames, objs: S.po.stats.objs, lights: S.po.stats.lights, after: S.po.stats.after, skipped: S.po.stats.skipped,
-        opts: Object.assign({}, S.po.opts), box: S.po.stats.box, crop: Math.round(S.po.stats.crop * 1000) / 1000, cropWhy: S.po.stats.cropWhy, strips: S.po.stats.strips }),
+        opts: Object.assign({}, S.po.opts), box: S.po.stats.box, crop: Math.round(S.po.stats.crop * 1000) / 1000, cropWhy: S.po.stats.cropWhy, strips: S.po.stats.strips,
+        copyFunc: S.po.copyGrp ? S.po.copyGrp.children[0].material.depthFunc : null }),   // (v3: NeverDepth under the reversed buffer = GL's ALWAYS)
       // G1524: the budget's sample cap (null = none); a change rebuilds the target
       setMsaaCap: n => { n = n == null ? null : Math.max(0, n | 0); if (n === (S.msaaCap == null ? null : S.msaaCap)) return n; S.msaaCap = n; if (S.rt) buildRT(); return S.msaaCap; },
       // G584: the blit's program, for the roll-out's compile step (shader_warm.js) - drawn onto the canvas
