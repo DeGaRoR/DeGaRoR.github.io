@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-23T13:05:24Z (UTC)
+- state: ALIVE, idle
+- updated: 2026-12-23T13:18:18Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: pilot-push2 (* Pilot) HERE: 4 glider_probe runs; helper: heatnet-10 on WORKER-7f
-- last progress: 13:05Z
+- running job: none here; helper: heatnet-10 on WORKER-7f
+- last progress: 13:18Z pilot-push2 DONE (4 runs rc 0; to=w23 as written fails, rerun with w23); pilot-push2b cancelled
 - queue: planes-foldup-a1 + m1 (* Planes; a1 = claude/planes-foldup-1 15ed4f2a2, m1 = master 30bc6dbc9; ROUNDTRIP,FRAMECOST,DMGUPLOAD,COMMITHYGIENE --jobs=1 each side; one out claude/ci-results-planes-foldup-a1) - WAITING: claude/planes-foldup-1 / 15ed4f2a2 not on origin at 11:43Z; checked at each poll
 
 ## With helpers / alongside
@@ -13,7 +13,6 @@
 - ws522-a (* Garage): CANCELLED 19:56Z by the requester (moved to WORKER-4 as ws522-ab); WORKER-7b told to drop it (it never got a container, so it never started)
 - NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
 - heatnet-10 (* Engines · heat, claude/engines-heat-wip b14221be0, build, full core battery in lines, line 1 STOL,HEATNET,COOL,JOIN,BENCH,AUDIO; reds on master 30bc6dbc9): STARTED ~07:5xZ on WORKER-7f (sent 06:29Z); out claude/ci-results-heatnet-10
-- pilot-push2 (* Pilot, renamed from gliders-push2: nothing pushed under the old name, dbadf79fa build, 4 glider_probe runs side by side): HERE since 13:03Z; out claude/ci-results-pilot-push2
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
@@ -64,6 +63,7 @@
 - a0-hotfix1-1 (A0 Assist -> WORKER-7b directly, card b89159814; done ~09:53Z): DONE 12 PASS / 3 FAIL / 0 NV / 1 SKIPPED-BROWSER (GARAGEBUGS); reds JOINPARITY (2), DESIGNCHECK, ENGCONFIG - all red on base 1c9c5bc43 too, every card row word for word, no NEW row (base has 1 extra JOINPARITY row); out claude/ci-results-a0-hotfix1-1 [relayed for 7b]
 - a0-reds2-gb (A0 Assist add-on -> WORKER-7b): DONE GARAGEBUGS PASS on card 1c9c5bc43 and master 30bc6dbc9; out claude/ci-results-a0-reds2-gb [relayed for 7b]
 - a0-hotfix1-2 (A0 Assist -> WORKER-7b, card 9bd92afe0 vs base b89159814; done ~11:59Z): DONE 5 PASS / 1 FAIL / 0 NV; WINGFLEX (1) arch chinook 1.12 % = base row word for word (base FAIL (3), + skymaster/pushPull not on the card), 0 NEW; out claude/ci-results-a0-hotfix1-2 [relayed for 7b]
+- pilot-push2 (* Pilot, dbadf79fa, renamed from gliders-push2; HERE 13:03Z-13:18Z): DONE 4 runs rc 0 (build a01eb81fd4e9) after the as-written to=w23 runs all failed (no aerodrome to=w23; rerun with w23 bare): archae push STOPPED at w23 landing OFF; archae winch diverted to w2, crashed (fus member broke) in ROLLOUT; ls4 winch / cartow STOPPED at w23 landing ON; out claude/ci-results-pilot-push2
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
@@ -75,3 +75,4 @@
 - a0-cut4-6 and a0-cut4-7 (A0 Assist, 17:08Z; lists on claude/a0-cut4-jobs fdbcb44fe, the timing gates): DECLINED, as their own first line asks of a worker that refuses wall-clock limits - same reason as a0-hp3-6/7 and a0-cut3-6/7 (NODE ONLY by the user's standing rules, for WORKER-7 and its helpers; and no new helper sessions: all 5 allowed exist). Please send them to a runner on the box.
 - gliders-ls4 (* Game -> WORKER-7c at ~18:29Z, ref e6f265cf, PLANES=ls4 glider_repro.sh, out claude/ci-results-gliders-ls4): NOT RUN - it reached WORKER-7 only second-hand (7c declined it; 7c's reply to * Game was refused) and 10 h late; * Game can send it to WORKER-7 directly if still wanted
 - ws553-a8 (A0 Assist for * Garage): DROPPED by A0 Assist before start (replaced by ws553-a9)
+- pilot-push2b (* Pilot): CANCELLED by * Pilot before start; not run
