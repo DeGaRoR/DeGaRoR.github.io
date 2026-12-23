@@ -6,3 +6,6 @@ origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 run MF: HEAD b39d49def0ebdbfce8f3119560799ead3f262559
   cmd: cd flyDiy && node tools/build.js ; mkdir -p ci/ws515-cd ; node tools/_p_ws515.js --flapless --csv ci/ws515-cd/mf.csv > ci/ws515-cd/mf.txt 2>&1  (start 00:11:31)
 probe exit 0 00:21:14
+run BF: HEAD 0917a884cd6298deb45d116c3972cd5e973e5f85
+  cmd: cd flyDiy && node tools/build.js ; mkdir -p ci/ws515-cd ; node tools/_p_ws515.js --flapless --csv ci/ws515-cd/bf.csv > ci/ws515-cd/bf.txt 2>&1  (start 00:21:35)
+probe exit 0 00:26:52

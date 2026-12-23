@@ -1,1 +1,1 @@
-run mf done
+run bf done
