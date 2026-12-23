@@ -1,0 +1,25 @@
+cc1-b (A0 Integration, card-contract fork): on fbc5082ef (claude/card-contract-1), node flyDiy/tools/build.js first (not committed); the 14 gates in 4 batches of at most 4, --jobs=2; in progress.
+
+HEADCHECK git rev-parse HEAD = fbc5082efd754eb94a2019ad791cbc16f6343f0b = the job's ref fbc5082efd754eb94a2019ad791cbc16f6343f0b
+MASTERFETCH origin/master = 099066c8f57582858efb8130f9151e255a528e32 (2026-12-23T17:03:51Z)
+=== build exit=0
+LINE 01/4 start 17:03:53, batch 1 of 4, from the repo root (built above): node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=CARDCORPUS,CARDFUTURE,CARDFUZZ,CARDNAME
+LINE 01 exit 1, 94 s | 4 GATE lines, 2 FAIL
+
+# one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
+  CARDCORPUS       FAIL       line 01: GATE CARDCORPUS: FAIL
+  CARDFUTURE       PASS       line 01: GATE CARDFUTURE: PASS
+  CARDFUZZ         FAIL       line 01: GATE CARDFUZZ: FAIL
+  CARDNAME         PASS       line 01: GATE CARDNAME: PASS
+  BUILD            NOT RUN YET (line 02)
+  SAVE             NOT RUN YET (line 02)
+  COMMITHYGIENE    NOT RUN YET (line 02)
+  PLANELISTS       NOT RUN YET (line 02)
+  SPECFIX          NOT RUN YET (line 03)
+  JOINPARITY       NOT RUN YET (line 03)
+  GARAGEFIRST      NOT RUN YET (line 03)
+  UISMOKE          NOT RUN YET (line 03)
+  PLAYER           NOT RUN YET (line 04)
+  BETA             NOT RUN YET (line 04)
+
+SO FAR: PASS 2 / FAIL 2 / NO VERDICT 0

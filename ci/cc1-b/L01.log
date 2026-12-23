@@ -1,0 +1,67 @@
+[run_gates] 0/4 jobs done · running CARDFUZZ 30 s, CARDCORPUS 30 s
+[run_gates] 0/4 jobs done · running CARDFUZZ 60 s, CARDCORPUS 60 s
+=== CARDCORPUS ===
+GATE CARDCORPUS - 134 frozen plane files, format v10
+  ok     every listed file is there with its bytes, every .card is listed
+  note   master has no corpus manifest yet (this branch founds it) or there is no git: the append-only check vs master is skipped
+  ok     a frozen file of every format version 5..10 (absent by record: v6; unversioned/flat files: 2)
+  ok     every file opens through the game’s file door (cardRead)
+  ok     the door changes no value of a real file (the cleaner is for hostile files)
+  ok     every file builds (genNormaliseSpec + buildGen) without a throw
+  ok     every built mass is a finite positive number
+  ok     every file has a pinned fingerprint
+  ok     every file keeps its fingerprint (version landed, planes, engines, gear, material, span, area, unknown parts)
+  info   slowest file through door + build: 518 ms
+  chain  v10 birdman.card: loads, v10, 386 kg (6.2 s)
+  chain  v7 build_v7_twin_2026-09-04.card: loads, v10, 403 kg (5.2 s)
+  chain  v8 composite_jodel_2026-10-07.card: loads, v10, 490 kg (9.6 s)
+  chain  v5 build_v5_2026-08-30.card: loads, v10, 758 kg (8.5 s)
+  chain  vnull build_v8_drawn-tail_2026-09-08.card: loads, v10, 513 kg (8.1 s)
+  chain  v9 build_v9_stock_2026-09-15.card: loads, v10, 513 kg (7.8 s)
+  ok     the page’s own load chain (_load_build.js) opens one file of each stated version (6)
+  selftest the v5 -> v6 migrator removed (2 v5 files): GREEN - the check is inert
+  selftest a listed file deleted: red (ok)
+  selftest a byte changed: red (ok)
+  selftest an unlisted file: red (ok)
+  selftest an entry master lists, dropped here: red (ok)
+GATE CARDCORPUS: FAIL
+(exit code 1)
+=== CARDFUTURE ===
+GATE CARDFUTURE - format 10 reading a format 11 file and 8 unknown parts
+  ok     a file of format 11 opens with a banner naming both formats; Save asks; no = nothing written; yes = written, asked once
+  ok     an unknown engine / material / shape / covering / gear / wing, fin, tailplane material: each opens, named with its stand-in (the game’s real one), and Save asks
+  ok     NO FALSE ALARM: 100 current-format files of the corpus raise no banner; the Cub through the door: no banner, Save asks nothing
+  ok     the banner leaves with its plane (a clean import clears it), and a part named as markup lands as letters (textContent)
+  selftest the door without the card contract: red (ok) - e.g. format 11: the banner does not say "newer" with both formats (no banner); format 11: Save did not ask
+GATE CARDFUTURE: PASS
+[run_gates] 3/4 jobs done · running CARDFUZZ 90 s
+=== CARDFUZZ ===
+GATE CARDFUZZ - 275 hostile files from the validated Cub
+  ok     THE CORE DOOR (cardRead): never throws, a refusal says why, an opened card builds with a finite mass and plain prototypes, Object.prototype clean [14 refused, 261 opened (19 with values reset)]
+  ok     THE GARAGE’S DOOR: no throw out of the import, a refused file leaves the autosave and the slots byte for byte, an opened one stands with a finite mass [14 refused, 261 opened]
+  ok     A GENERATOR THAT THROWS on the file: the trial build refuses it with one message; the stand, the autosave and the slots untouched
+  info   74.4 s
+  info   the old door: 248 autosaves refused by the record writer (a non-finite value let in)
+  selftest the door without the card contract: GREEN - the checks are inert
+  selftest a throwing generator on the old door (no trial build): GREEN - inert
+GATE CARDFUZZ: FAIL
+(exit code 1)
+=== CARDNAME ===
+GATE CARDNAME - the import’s slot name, sandbox and career
+  ok     the card door’s career tag is the career’s own ( @(main|dev|c[0-9a-z]{1,16})$ vs 74_career.js  @(main|dev|c[0-9a-z]{1,16})$)
+  ok     THE SANDBOX, a name already saved: imported as "Cub (2)" then "(3)", the banner says so, Save writes the new slot, the old keeps its bytes
+  ok     THE SANDBOX, "@main / @dev / @c<id>" names: the tag goes, Save never writes a career’s slot
+  ok     A CAREER: a file named like its story airframe ("Rufus") or its copy ("Cub @main") is saved as a NEW airframe (a purchase), the owned one keeps its bytes
+  ok     names are bounded: control characters gone, 60 characters at most, an empty name is "Imported plane", the count goes on past (2)
+  selftest the door without the card contract: red (ok) - e.g. same name: Save wrote over the player’s "Cub"; same name: the stand’s slot is "Cub", not "Cub (2)"; same name: "Cub (2)" was not written
+GATE CARDNAME: PASS
+
+──────── summary ────────
+CARDCORPUS FAIL    64.7 s
+CARDFUTURE PASS     2.2 s
+CARDFUZZ  FAIL    93.5 s
+CARDNAME  PASS     1.3 s
+total            161.7 s
+wall              93.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
