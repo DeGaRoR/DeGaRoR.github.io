@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-23 19:51Z
+# WORKER-2 status, 2026-12-23 20:10Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **zones-full-1/L05**, started 18:29Z
 - **reds-ws582-2**, started 19:49Z
+- **zones-full-1/L06**, started 20:10Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -857,6 +857,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-ws582-1 DONE 19:43 (03dce4d0b, run.txt ends 'END 0'; 40 ab_*.log, 4 page_fly_*.log, page_birth.json, 4 *_page.json, diffs_page.txt). Part D: p38 ok under none/z/fuel, FAIL under prop and all (null, DOWNWIND at 700 s); fourEngine ok under all 5. Page births flown: da62 circuit FAIL (capsized), twinBush both FAIL (capsized, FLARE at 700 s), c172 ok, p38 ok. Note for * A0 REDS (can't be messaged): page_birth --jobs 2 hangs on this box (twice); --jobs 1 does the 4 specs in ~10 min
 - reds-ws582-2 (* A0 REDS, WS-582 split: run4.sh = split.js a (da62, twinBush, cross on 6) then b (pushPull skymaster mw5 pittsAlike); ~40-60 _arch_check runs per card at ~2.7 min each = ~10+ h) STARTED 19:49 here in the side worktree. A 2 h task can't hold one split, so split.js is replayed across tasks with a resume shim (/tmp/claude-0/s/227682572163/scratchpad/split_resume_shim.js, loaded only into split.js by node -r; their files untouched): each run's output is kept, keyed by card + the exact paths put back, and read back on replay. Partial pushed after every ~105 min slot; a/split.txt as it stands
 - zones-full-1-d (HELPER-D) L13-L15 in: 9c140cadc, PASS 66 / FAIL 5 / NV 0, no alone reruns. FAIL: INSTANT (4 rows differ), LAZY (1) (route_draw fetched once and ran), TREESHEETS (page call over 150 s: box suspect), TERRAINMATCH (many stand/strip/lane |drawn - terrainH| p95 > 5 mm or worst > 30 mm rows, gamer and potato; 'the drawn ground under every wheel within 11 mm of terrainH (worst -20.1 mm, w17 jodel on tier (patch))'), JOINPARITY (3 FAIL). L16 started 19:51
+- zones-full-1 L05 DONE 20:10 (18:29-20:10): 19 of 21 PASS; PARKED no GATE line in the line, PASS alone; RWYTREES shards 0,2,3,4 PASS, shard 1/5 cut at 1800 s (ETIMEDOUT) = NO VERDICT until rerun directly (queued; the alone unsharded run was cut too, as before). L06 STARTED 20:10. reds-ws582-2: the resume cache works (da62 base FAIL 'capsized'; 193 differing leaf paths over 20 top-level blocks; block-by-block tests running)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -867,6 +868,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 |---|---|---|---|
 | reds-ws582-1/D | 19:43 | end |  |
 | reds-ws582-1/C | 19:06 | end |  |
+| zones-full-1/L05 | 20:10 | end |  |
 | reds-ws582-1/B | 18:51 | end |  |
 | zones-full-1/L04 | 18:29 | end |  |
 | zones-full-1/L03 | 16:55 | end |  |
