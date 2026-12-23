@@ -1,0 +1,24 @@
+DONE gliders-p3 (* Pilot): side m c05cd1f6033f101abd3fe95e1370c479d67f6f3b, side p 74cef7188529bfba877fec998862bae3475d88cc (each built locally, never committed; one line appended to tools/glider_probe.js before the runs, never committed)
+# side | name | exit | wall s | END line
+m | build | 0 | 3 | tools/flight_core.js (5239.8 KB), index.html (21245.0 KB), dev.html (153.2 KB), career_core.12b12171.js (686.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 49ae83411e1e (496 named inputs), 2560 ms
+m | ls4_winch | 0 | 326 | END ls4 winch: phase ROLLOUT, outcome null; at w23 (236 m from its centre), surface 3, wet ?; breaks 6, yields 1511, crashed true (a gear member broke), gPeak 3.2; glider Glider Field downwind>base>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+m | ls4_cartow | 0 | 368 | END ls4 cartow: phase ROLLOUT, outcome null; at w23 (392 m from its centre), surface 3, wet ?; breaks 6, yields 75, crashed true (a gear member broke), gPeak 3.4; glider Glider Field direct>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+p | build | 0 | 2 | tools/flight_core.js (5244.1 KB), index.html (21249.3 KB), dev.html (153.2 KB), career_core.12b12171.js (686.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 1666de8c2fb9 (496 named inputs), 2812 ms
+p | ls4_winch | 0 | 359 | END ls4 winch: phase ROLLOUT, outcome null; at w23 (260 m from its centre), surface 3, wet ?; breaks 6, yields 311, crashed true (a gear member broke), gPeak 1.6; glider Glider Field downwind>base>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+p | ls4_cartow | 0 | 393 | END ls4 cartow: phase ROLLOUT, outcome null; at w23 (541 m from its centre), surface 3, wet ?; breaks 6, yields 260, crashed true (a gear member broke), gPeak 6.2; glider Glider Field direct>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+
+# the VERDICTS and GLIDER lines, whole (from each txt):
+m ls4_winch:
+  VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 384 m up — gliding to Glider Field, 8191 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":257.8,"code":"glider-circuit","note":"downwind at 90 m over the aim"},{"t":286.4,"code":"glider-circuit","note":"base at 59 m over the aim"},{"t":298.4,"code":"glider-circuit","note":"final at 43 m over the aim"}]
+  GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":420,"E":26.5,"Em":29.4,"stages":[{"t":257.8,"stage":"downwind","h":90},{"t":286.4,"stage":"base","h":59},{"t":298.4,"stage":"final","h":43}]}
+m ls4_cartow:
+  VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 371 m up — gliding to Glider Field, 8902 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":12,"code":"glider-circuit","note":"direct at 357 m over the aim"},{"t":291.3,"code":"glider-circuit","note":"final at 53 m over the aim"}]
+  GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":420,"E":25.3,"Em":28.1,"stages":[{"t":12,"stage":"direct","h":357},{"t":291.3,"stage":"final","h":53}]}
+p ls4_winch:
+  VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 384 m up — gliding to Glider Field, 8191 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":278.9,"code":"glider-circuit","note":"downwind at 101 m over the aim"},{"t":316.6,"code":"glider-circuit","note":"base at 63 m over the aim"},{"t":329.5,"code":"glider-circuit","note":"final at 48 m over the aim"}]
+  GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":420,"E":26.4,"Em":29.3,"stages":[{"t":278.9,"stage":"downwind","h":101},{"t":316.6,"stage":"base","h":63},{"t":329.5,"stage":"final","h":48}]}
+p ls4_cartow:
+  VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 371 m up — gliding to Glider Field, 8902 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":12.6,"code":"glider-circuit","note":"direct at 363 m over the aim"},{"t":313.9,"code":"glider-circuit","note":"final at 65 m over the aim"}]
+  GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":420,"E":25.7,"Em":28.5,"stages":[{"t":12.6,"stage":"direct","h":363},{"t":313.9,"stage":"final","h":65}]}
+
+the two runs of a side ran side by side (2 processes on 4 CPUs): wall s is not a timing measure

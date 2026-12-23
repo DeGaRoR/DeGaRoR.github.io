@@ -1,0 +1,12 @@
+job: gliders-p3 (* Pilot)
+side m: c05cd1f6033f101abd3fe95e1370c479d67f6f3b (the short c05cd1f603, resolved by the GitHub API); side p: 74cef7188529bfba877fec998862bae3475d88cc; each a detached worktree, HEAD checked, built with node tools/build.js (never committed); the worktree force-checked-out after (drops the build and the appended line)
+before the runs on each side (from flyDiy/, never committed):
+  echo "console.log('VERDICTS ' + JSON.stringify(ap.report.verdicts)); console.log('GLIDER ' + JSON.stringify(ap.report.glider || null));" >> tools/glider_probe.js
+runs, from flyDiy/, each to ci/gliders-p3/<side>_<name>.txt whole (stdout+stderr):
+  ls4_winch:  node tools/glider_probe.js ls4 winch w23 --T=600 --trace --dt=2
+  ls4_cartow: node tools/glider_probe.js ls4 cartow w23 --T=600 --trace --dt=2
+runner: WORKER-7 (cloud) itself
+utc start: 2026-12-23T05:05:54Z
+utc end: 2026-12-23T05:19:33Z
+nproc: 4
+node: v22.24.0

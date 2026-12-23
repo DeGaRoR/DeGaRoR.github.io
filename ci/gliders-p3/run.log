@@ -1,0 +1,13 @@
+side m HEAD checked c05cd1f6033f101abd3fe95e1370c479d67f6f3b 2026-12-23T05:06:45Z
+side m appended to tools/glider_probe.js: console.log('VERDICTS ' + JSON.stringify(ap.report.verdicts)); console.log('GLIDER ' + JSON.stringify(ap.report.glider || null));
+side m build exit 0 3 s
+side m ls4_winch exit 0 326 s 2026-12-23T05:12:14Z
+side m ls4_cartow exit 0 368 s 2026-12-23T05:12:56Z
+?? career_core.12b12171.js
+side p HEAD checked 74cef7188529bfba877fec998862bae3475d88cc 2026-12-23T05:12:57Z
+side p appended to tools/glider_probe.js: console.log('VERDICTS ' + JSON.stringify(ap.report.verdicts)); console.log('GLIDER ' + JSON.stringify(ap.report.glider || null));
+side p build exit 0 2 s
+side p ls4_winch exit 0 359 s 2026-12-23T05:18:58Z
+side p ls4_cartow exit 0 393 s 2026-12-23T05:19:32Z
+?? career_core.12b12171.js
+EXIT CODE 0 2026-12-23T05:19:33Z
