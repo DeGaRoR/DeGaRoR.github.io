@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 02:50Z
+# WORKER-2 status, 2026-12-23 02:56Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -731,6 +731,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 23 Dec 02:41: this container was RESTARTED (uptime 0, every process gone, scratchpad kept), though a watch was armed. tracecert2-m was lost at job 5 of 44 after 48 min, with no GATE lines yet (run_gates prints them at the end of the batch), so nothing to push; its partial log is kept locally. tracecert2-m restarted from the start at 02:42, then planes-ws551-m1, -a1, -a2 as before
 - car4-d DONE on HELPER-D (* Garage/A0): claude/ci-results-car4-d 77d11ad19, PASS 17 / FAIL 2 / NO VERDICT 0. Branch 24aed1a3f and master alike: all PASS but TOW (FAIL / PASS / PASS) on both, the same ALTIPORT row and PERF (glider frame with the line 8.824 ms on the branch, 11.382 ms on master). DRIVETRAFFIC unknown on master, skipped. HANDS, CARPARKS, ZONES ok on the branch, absent on master. INPUT: no FAILED CHECKS. gsel: GSEL SHOT FAIL - Firefox can't launch (known); Chromium 7 ok, 1 FAIL (the greyed-row check: the line-47 test bug, still on this tip; fixed in car4-e's tip)
 - wxmenu-m1 DONE on HELPER-A (* World airfields, master 8dec759d6): claude/ci-results-wxmenu-m1 6af6a12d4, PASS 10 / FAIL 0 / NO VERDICT 0: DAY, CLOCK, CLIMATE, WEATHERPLAN, FOG, CLOUD (1791 s, just under run_gates' 1800 s limit), UISMOKE, MEDIA, VIEW, HONESTY all PASS. So any red on these gates in wxmenu-1 is not pre-existing. HELPER-A idle
+- reds-pilotpage-2 (the user OK'd it): PILOTPAGE on master 8dec759d6 rerun under xvfb-run (a virtual display, so tour_real.js's windowed Chrome can start), sent to HELPER-A (idle; this box is busy with tracecert2-m); out claude/ci-results-reds-pilotpage-2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
