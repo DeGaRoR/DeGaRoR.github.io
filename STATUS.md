@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-23T03:32:41Z
+# WORKER-1 status, 2026-12-23T03:35:22Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - a0-3b-final-1 since 03:30:51Z
 - last progress: 
-- gate lines so far: 0
+- gate lines so far: 7
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -36,6 +36,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - planes-wf3b-1  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - car4-a  ref=fae18544316b2e00eec30cce455a82d247e4a124 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-rt-noroad  ref=a7ab1a200df822da4cba2cb1513171e047babe46
+- planes-wfyield-1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 - floatcg-race-1  ref=2abad8927bcd93cf771e43c5139290026084cabf build
 - wxmenu-1  ref=778ead81fed40f285895f04dafa7c3e5e4d7c8bf build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws547-1  ref=822c4ab48407b5d79f003dab97dbb4d30036b600 build
@@ -763,6 +764,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 03:28Z A0 Assist: JOB a0-3b-final-1 (PRIORITY) set up from a0-3b-final-1.txt (claude/a0-hp3-jobs 15421b32b), on 2a2269aaa (BUILT: not built here), all 16 gates exist there; every line as written (fetch, HEAD check, run_gates_long copy, the 3 gate lines, --jobs=2), a push after each gate line, one row per gate + every FAIL row word for word. Queued NEXT, right after Planes' planes-wftail-a1 (on its master side, about 15 min left).
 - 03:28Z A0 REDS: JOB reds-rt-noroad set up: ref a7ab1a200 (HEAD checked), var.sh read first, copied out (to the scratchpad, not /tmp) and run as sent with OUT=ci/reds-rt-noroad VAR=noroad; summary carries run.txt whole (END 0 its last line), logs whole. Queued after a0-3b-final-1. Then floatcg-race-1, then Livery's core tier (the user said yes, 12-20 h).
 - 03:32Z Planes: planes-wftail-a1 DONE 7fefbd657 (claude/ci-results-planes-wftail-a1). A dca178325: GATE WINGFLEX FAIL (5) / M 8dec759d6: FAIL (1, chinook NEW 1.12 %, both sides). The tail acts on 6 cards: motorglider (-3.2 %), etrainer (-4.2), ls4 (-10.2), skymaster (-0.7), pushPull (-1.3), beaver (-3.0); 26 cards same to the print. BAD on A: ls4 goes unsettled (tip spread 4032.1 mm), 1 g 6.04 -> 6.85 %, linearity 1.84 -> 4.42 (3 RED, WORSE than baseline); pushPull 2.30 -> 2.29, skymaster 2.83 -> 2.83 (still KNOWN). SELFTEST on A: the planted defect ok, but FAIL SELFTEST the offset CG (+278 kg on ENGL, xCG 0.741 vs front spar 0.891): with the tail (-3.2 %) moment-free, linearity 1.78; without it 15.0 cm off, linearity 1.78 (must leave [1.6, 2.3]) -> RED SELFTEST; M's selftest PASS. Exit codes: A verbose/plain/selftest 1/1/1, M 1/1/0. A's 3 g: skymaster tip 16.4 cm (2 g 7.8), yields 670 at 2 g / 2824 at 3 g, 0 breaks; pushPull 8.9 cm (2 g 6.3), yields 1192 / 1320, 0 breaks. --only='pushPull|skymaster' twice: identical byte for byte. Logs whole.
+- 03:35Z Planes: JOB planes-wfyield-1 set up (the probe on claude/scratch-wfyield 780bdda4a read first: writes only with --rebase, not used): 7a4bed598, 90a50484c, 5a71de4a3, 8dec759d6, each its own fresh worktree, probe written in (never committed), built, --verbose --only='pushPull|skymaster|c172'; summary per card: the card line, YIELD lines and top set lines side by side across the 4 points. Queued after a0-3b-final-1 (running) and reds-rt-noroad; about 15 min.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
