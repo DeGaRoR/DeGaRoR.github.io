@@ -1,0 +1,27 @@
+##### step 2: cd flyDiy && node tools/perf/phys2_prof.js --build builds/cub_2026-09-20_corrected.json --secs 100 --metasize (01:21:54)
+METASIZE ROLL t 0.0: all 3503 B | ap 2029, out 990, fuel 235, ctl 106, eng 57, wheels 32, dmg 3, hydro 3
+   ap: status 426, dbg 233, _m 195, report 191, intent 182, afcs 113, frame 82, dep 68, box 46, route 27, targetDir 13, t 11
+   out: propFx 278, twAng 25, thrustPer 16, rpm 16, rpmEng 16, planeFy 16, V 11, alpha 11 (50 keys)
+METASIZE LIFTOFF t 11.0: all 3762 B | ap 2211, out 1067, fuel 235, ctl 106, eng 57, wheels 32, dmg 3, hydro 3
+   ap: status 492, dbg 240, _m 224, report 222, intent 182, afcs 159, frame 82, dep 68, box 46, route 27, targetDir 13, phase 11
+   out: propFx 278, twAng 25, twF 25, twFmax 25, thrustPer 16, rpm 16, rpmEng 16, planeFy 16 (50 keys)
+METASIZE CLIMB t 20.3: all 4128 B | ap 2578, out 1066, fuel 235, ctl 106, eng 57, wheels 32, dmg 3, hydro 3
+   ap: status 504, dbg 385, report 251, afcs 241, _m 224, intent 200, frame 82, climbKit 75, dep 68, box 46, route 27, targetDir 13
+   out: propFx 278, twAng 25, twF 25, twFmax 25, thrustPer 16, rpm 16, rpmEng 16, planeFy 16 (50 keys)
+METASIZE CROSSWIND t 78.2: all 7305 B | ap 5751, out 1066, fuel 235, ctl 106, eng 57, wheels 36, dmg 3, hydro 3
+   ap: report 1512, intent 796, legs 556, status 515, dbg 385, afcs 241, _m 224, plan 222, siteDir 204, appr 161, frame 82, climbKit 75
+   out: propFx 278, twAng 25, twF 25, twFmax 25, thrustPer 16, rpm 16, rpmEng 16, planeFy 16 (50 keys)
+METASIZE DOWNWIND t 100.3: all 84131 B | ap 82570, out 1066, fuel 235, ctl 113, eng 57, wheels 36, dmg 3, hydro 3
+   ap: intent 78212, report 1545, status 602, dbg 399, afcs 276, _m 224, siteDir 204, appr 161, frame 82, climbKit 75, dep 68, box 46
+   out: propFx 278, twAng 25, twF 25, twFmax 25, thrustPer 16, rpm 16, rpmEng 16, planeFy 16 (50 keys)
+builds/cub_2026-09-20_corrected.json · world flat · 97 nodes, 404 beams, substeps 75 · 100 s timed after 5 s
+phase          frames | step med/p90 ms | meta (write+meta) med/p90 ms | clone med/p90 ms
+ROLL              360 | 2.036 2.968 | 0.091 0.134 | 0.059 0.087
+LIFTOFF           556 | 1.262 1.788 | 0.088 0.128 | 0.060 0.087
+CLIMB            3476 | 1.292 1.917 | 0.083 0.125 | 0.064 0.090
+CROSSWIND        1328 | 1.336 1.959 | 0.469 0.759 | 0.710 1.069
+DOWNWIND          280 | 1.547 1.938 | 0.598 0.755 | 0.866 1.105
+GROUP ground     916 frames | step med 1.461 ms | meta med 0.090 ms | clone med 0.060 ms
+GROUP air       5084 frames | step med 1.314 ms | meta med 0.100 ms | clone med 0.077 ms
+GROUP all       6000 frames | step med 1.329 ms | meta med 0.096 ms | clone med 0.073 ms
+##### step 2 exit 0 (01:22:18)
