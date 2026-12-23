@@ -14,3 +14,10 @@ GATE INSTANT: FAIL (4 row(s) differ)
 ### card_instant_held exit 1 (03:35:25)
 GATE INSTANT: FAIL (4 row(s) differ)
 ### card_instant start 03:35:25: cd /workspace/wt/ld-card/flyDiy && timeout 1700 node --max-old-space-size=4096 tools/_instant_check.js
+### card_instant exit 1 (03:50:58)
+GATE INSTANT: FAIL (4 row(s) differ)
+### master_labmouse start 03:50:58: cd /workspace/wt/labdrag-master/flyDiy && { [ -f tools/_labmouse_check.js ] || { echo NO SUCH FILE on this side; exit 0; }; node tools/_labmouse_check.js; }
+### master_labmouse exit 0 (03:50:58)
+### master_labmouse_selftest start 03:50:58: cd /workspace/wt/labdrag-master/flyDiy && { [ -f tools/_labmouse_check.js ] || { echo NO SUCH FILE on this side; exit 0; }; node tools/_labmouse_check.js --selftest; }
+### master_labmouse_selftest exit 0 (03:50:58)
+### master_instant_lite start 03:50:58: cd /workspace/wt/labdrag-master/flyDiy && timeout 1700 node --max-old-space-size=4096 tools/_instant_check.js --budget lite
