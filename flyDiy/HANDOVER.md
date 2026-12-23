@@ -323132,3 +323132,25 @@ GATE ENGCONFIG 5 was red: the four-engine plane swung +-40 deg at the bank limit
 - The fault: the thrust line's offset on the engine face is the cowl tool's (axisXY), and the cowl layer hands the tool this aeroplane's rows only when it draws a cowl. A bare engine (cowlOn 0) read the LAST aeroplane's rows: opened after B-ITES, the Four bare engines sat 72 mm low, a blade through the wing.
 - The fix (tools/_cage_eng.js): a bare engine takes the tool's own offset, read once before any aeroplane is drawn (AXIS_BARE) - what a page's or a node loader's first build always gave it. A cowled engine is unchanged.
 - History: 447a64625 on claude/planes-openorder-1 (over master 6167a7873, 21 Dec); its gate job on WORKER-4 never ran. Re-picked alone onto master 8dec759d6 (the old branch's merges and built commit left behind); gates OPENORDER, BOATLAB, FLOATKIT, ENGCONFIG, JOINPARITY, DESIGNCHECK, GEN, BUILT, COMMITHYGIENE against today's master.
+
+## WINGFLEX-AFLOOR: THE 2 G HOLD KEEPS THE REAR SPAR ITS SHARE WHERE THE CG STANDS AHEAD OF THE FRONT SPAR (23 Dec 2026, * Planes; A0's yes)
+- THE RED: after engrows-1 (90a50484c, lighter IO-360 centre engines) GATE WINGFLEX read the push-pull twin-booms' 2 g
+  linearity 4.39 (arch pushPull, NEW) and 4.13 (arch skymaster, worse than its KNOWN 2.83); 3b carried it KNOWN.
+- NOT THE CLAMP AS A MOMENT, NOT PLASTICITY, NOT THE CERTIFICATE: a tail-balance fix (claude/planes-wingflex-tail-1,
+  withdrawn) barely moved the twins and broke the LS4. planes-wfyield-1 named the members: 4-6 per twin take a small set
+  (<= 0.6 %) by 2 g at EVERY point, before engrows-1 too (the alloy lift struts at the wing; after it, the chordwise
+  WF-WR members of the bay at |z| 2.93); the c172 none. The gate builds with no def.cert, so certStamp never runs there
+  (30_solver.js `if (PHY && def.cert)`): the members yield at TREE-CRASH physics.
+- THE CAUSE: the hold's front / rear split puts the lift's centre over the CG; with the CG ahead of the front spar it
+  CLAMPED at 1 - all the lift on the front spar, the rear spar's (n - 1) weight carried forward through the chordwise
+  members: a torsion the hold invents (* Deform agreed: the ribs' couple). planes-wfafloor-1: with the rear spar given
+  0.20 or 0.30, the twins read 1.84-1.88 and nothing yields.
+- THE FIX (tools/_wingflex_check.js): where the split clamps (aF at 1) the rear spar keeps the lever share of a
+  quarter-chord lift on GEN_RULES' spar stations, (0.25 - 0.15) / (0.65 - 0.15) = 0.20 (plain statics; the quarter-chord
+  lift: Princeton maelabs/hpt mater_86, PolyU's wing-box module). 7 cards clamp (Cessna floats, arch motorglider,
+  etrainer, ls4, skymaster, pushPull, beaver); their card line says so. Every other card is untouched bit for bit. A split
+  row; the selftest plants the T-RUEX nose-ballasted 5 cm ahead of its front spar - red on the split without the floor.
+- MEASURED (planes-wfafloor-a1, d285436cd vs master 8dec759d6): the 7 in band or KNOWN as before (motorglider 2.81 ->
+  2.80 %, ls4 6.04 -> 6.00 %), skymaster 2.83 -> 1.83 (its baseline line dropped: CLEARED), pushPull 2.30 -> 1.85;
+  every other card line byte-identical; both selftests ok. arch chinook 1.12 % stays red on both sides (WS-332, Deform).
+  No band moved; nothing in the game changes.
