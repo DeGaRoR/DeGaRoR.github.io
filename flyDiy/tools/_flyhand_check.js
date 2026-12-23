@@ -59,6 +59,31 @@ function digest(v) {
   return h.digest('hex').slice(0, 20);
 }
 
+// ---- where two visuals differ: the first paths, a typed array's count of differing values and the largest step ----------
+function vdiff(a, b, max) {
+  const out = []; max = max || 24;
+  const walk = (x, y, p, d) => {
+    if (out.length >= max) return;
+    if (x === y) return;
+    const tx = typeof x, ty = typeof y;
+    if (tx !== ty || x === null || y === null || tx !== 'object') {
+      if (tx === 'number' && ty === 'number' && Object.is(x, y)) return;
+      out.push(p + ': ' + JSON.stringify(x === undefined ? 'undef' : x).slice(0, 80) + ' -> ' + JSON.stringify(y === undefined ? 'undef' : y).slice(0, 80)); return; }
+    if (ArrayBuffer.isView(x) || ArrayBuffer.isView(y)) {
+      if (!ArrayBuffer.isView(x) || !ArrayBuffer.isView(y) || x.length !== y.length || x.constructor.name !== y.constructor.name) { out.push(p + ': ' + (x && x.constructor && x.constructor.name) + '[' + (x && x.length) + '] -> ' + (y && y.constructor && y.constructor.name) + '[' + (y && y.length) + ']'); return; }
+      let n = 0, mx = 0, i0 = -1;
+      for (let i = 0; i < x.length; i++) if (!Object.is(x[i], y[i])) { n++; if (i0 < 0) i0 = i; const dd = Math.abs(x[i] - y[i]); if (dd > mx) mx = dd; }
+      if (n) out.push(p + ': ' + x.constructor.name + '[' + x.length + '] ' + n + ' values differ, first at ' + i0 + ' (' + x[i0] + ' -> ' + y[i0] + '), largest step ' + mx);
+      return; }
+    if (Array.isArray(x) !== Array.isArray(y)) { out.push(p + ': array vs object'); return; }
+    const ks = new Set(Object.keys(x).concat(Object.keys(y)));
+    if (Array.isArray(x) && x.length !== y.length) out.push(p + ': length ' + x.length + ' -> ' + y.length);
+    for (const k of ks) { const nm = x[k] && typeof x[k] === 'object' && (x[k].name || x[k].id || x[k].key); walk(x[k], y[k], p + '.' + k + (typeof nm === 'string' ? '{' + nm + '}' : ''), d + 1); }
+  };
+  walk(a, b, 'v', 0);
+  return out;
+}
+
 // ---- the gate's IndexedDB: one in-memory store per database, values as the browser clones them ---------------------------
 // (only 'flydiy.flyhand' opens: every other database of the page fails to open, as a refused IndexedDB - the page's
 // no-such-thing paths, the same in every arm)
@@ -115,6 +140,7 @@ const record = () => { const st = DBS.get('flydiy.flyhand'); const b = st && st.
 async function load(o) {
   const { openPage } = require('./_page_node.js');
   const vis = [];   // every visual window.CAGE_VISUAL is set to: [digest, the page's clock]
+  const box = { last: null };   // ...and the last one as it was set (v8, for a diff where two arms differ)
   let set = false, wall0 = Date.now();
   const P = await openPage({ quiet: true, storage: { 'flydiy.wip': o.wip || WIP }, query: o.query || 'profile=phone&fleet=0',
     hooks: { beforeScript(name, P) {
@@ -132,7 +158,7 @@ async function load(o) {
             if (S && S.traverse) S.traverse(o => { if (/^liRotor/.test(o.name || '')) { o.rotation.set(0, 0, 0); o.updateMatrix(); } }); return r; }; } } });
       let cur;
       Object.defineProperty(P.win, 'CAGE_VISUAL', { configurable: true, enumerable: true, get: () => cur,
-        set: v => { cur = v; if (v && v.cage) vis.push([digest(v), Math.round(P.clock.t)]); } });
+        set: v => { cur = v; if (v && v.cage) { vis.push([digest(v), Math.round(P.clock.t)]); try { box.last = v8.serialize(v); } catch (e) { box.last = null; } } } });
     } } });
   const W = P.win, R = { reload: 0, replace: 0 };
   try { W.location.reload = () => { R.reload++; }; W.location.replace = () => { R.replace++; }; } catch (e) {}
@@ -140,7 +166,7 @@ async function load(o) {
   await P.until(() => W.BOOT && W.BOOT.state === 'gone' && (!fly || !!W.FLYDIY_PHONE_FLY), 900000);
   if (fly) await P.until(() => (W.FLYDIY_TRIPS || []).some(t => t.kind === 'rollout' && t.done) && W.BOOT.state === 'gone', 600000);
   await P.until(() => false, 3000);
-  return { P, W, R, vis, wall: Date.now() - wall0 };
+  return { P, W, R, vis, box, wall: Date.now() - wall0 };
 }
 // what the field page flies with, besides the visual: the spec applied, the flown CG / mass, the bench, the trip keys
 function state(W) {
@@ -188,14 +214,15 @@ async function desktop() {
     const ro = (W.FLYDIY_TRIPS || []).slice(n0).find(t => t.kind === 'rollout');
     const roRan = ro ? ro.steps.filter(s => s.ran && s.part !== 'world').map(s => s.id).filter(id => ['snapshot', 'bake', 'spec', 'craft'].includes(id)) : null;
     await o.P.until(() => false, 2000);
-    const r = { boot, ro: roRan, vis: o.vis.slice(), st: state(W) };
+    const r = { boot, ro: roRan, vis: o.vis.slice(), st: state(W), wait: W.FLYDIY_CREW_WAIT || null };
     console.log('  desktop (' + label + ') roll-out: ' + (ro ? 'aircraft steps run ' + (roRan.join(',') || 'none') + ', ' + ro.ms + ' ms' : 'NO ROLL-OUT TRIP') + '; visuals in all ' + r.vis.length);
     trips(W, 'desktop ' + label + ' (after Go)');
     try { o.P.close(); } catch (e) {}
     return r;
   };
   const N = await run('seatFresh on', {}), O = await run('seatFresh off', { 'flydiy.seatfresh': '0' });
-  ok(N.boot.vis.length === 1 && N.boot.recheck.length === 0, '(c) full game: one snapshot at the boot, its recheck runs nothing (' + N.boot.vis.length + ' visual(s), recheck ' + (N.boot.recheck.join(',') || 'nothing') + '; before: ' + O.boot.vis.length + ', recheck ' + (O.boot.recheck.join(',') || 'nothing') + ')');
+  const AC = ['snapshot', 'bake', 'spec', 'craft'], ac = L => L.filter(id => AC.includes(id));
+  ok(N.boot.vis.length === 1 && ac(N.boot.recheck).length === 0, '(c) full game: one snapshot at the boot, its recheck builds no aircraft step (' + N.boot.vis.length + ' visual(s), recheck ' + (N.boot.recheck.join(',') || 'nothing') + '; before: ' + O.boot.vis.length + ', recheck ' + (O.boot.recheck.join(',') || 'nothing') + '; seat wait ' + JSON.stringify(N.wait) + ' / ' + JSON.stringify(O.wait) + ')');
   ok(!!N.ro && N.ro.length === 0, '(c) full game: the first roll-out builds no aircraft step again (' + (N.ro ? N.ro.join(',') || 'none' : 'no trip') + '; before: ' + (O.ro ? O.ro.join(',') || 'none' : 'no trip') + ')');
   const last = r => r.vis.length ? r.vis[r.vis.length - 1][0] : null;
   ok(!!last(N) && last(N) === last(O), 'IDENTITY (full game): the visual that flies after Go is byte-identical with and without seatFresh (' + last(N) + ' / ' + last(O) + ')');
@@ -224,7 +251,7 @@ async function desktop() {
   const recheckRan = W => { const t = (W.FLYDIY_TRIPS || []).find(t => t.kind === 'recheck'); return t ? t.steps.filter(s => s.ran).map(s => s.id) : []; };
   const arm = async (label, flags) => {
     const o = await load({ session: Object.assign({ 'flydiy.phone.fly': intent }, flags) });
-    const F = fh(o.W), r = { F: JSON.parse(JSON.stringify(F)), st: state(o.W), vis: o.vis.slice(), recheck: recheckRan(o.W), wait: o.W.FLYDIY_CREW_WAIT || null, flight: !!(o.W.PROFILE && o.W.PROFILE.flight) };
+    const F = fh(o.W), r = { F: JSON.parse(JSON.stringify(F)), st: state(o.W), vis: o.vis.slice(), recheck: recheckRan(o.W), last: o.box.last, wait: o.W.FLYDIY_CREW_WAIT || null, flight: !!(o.W.PROFILE && o.W.PROFILE.flight) };
     console.log('  the field page (' + label + ') in ' + o.wall + ' ms wall; visuals set ' + JSON.stringify(r.vis) + '; the boot\'s recheck ran ' + (r.recheck.join(',') || 'nothing') + '; seat wait ' + JSON.stringify(r.wait));
     if (F.censusDiff) console.log('  ' + label + ': the census differs - garage only ' + JSON.stringify(F.censusDiff.garage) + ' / field only ' + JSON.stringify(F.censusDiff.field) + ' (objects ' + F.censusDiff.n + ')');
     trips(o.W, label);
@@ -245,6 +272,8 @@ async function desktop() {
   ok(!O.F.on && O.vis.length >= A.vis.length, 'the page of before (both flags off): ' + O.vis.length + ' visual(s) set, its recheck ran ' + (O.recheck.join(',') || 'nothing'));
   // 5. IDENTITY
   const last = r => r.vis.length ? r.vis[r.vis.length - 1][0] : null;
+  const dv = (x, y, lx, ly) => { if (last(x) === last(y) || !x.last || !y.last) return; const L = vdiff(v8.deserialize(x.last), v8.deserialize(y.last)); console.log('  where the visual that flies differs, ' + lx + ' -> ' + ly + ' (' + L.length + (L.length >= 24 ? '+' : '') + '):'); for (const l of L) console.log('    ' + l); };
+  dv(A, H, 'both on', 'hand-over off'); dv(H, O, 'hand-over off', 'both off');
   ok(!!last(A) && last(A) === last(H) && last(H) === last(O), 'IDENTITY: the visual the field page flies is byte-identical, both on / (c) alone / the page of before (' + [last(A), last(H), last(O)].join(' / ') + ')');
   ok(!!recVis && H.vis[0] && recVis === H.vis[0][0], 'IDENTITY: the garage\'s record is the field page\'s own capture (' + recVis + ' / ' + (H.vis[0] && H.vis[0][0]) + ')');
   for (const k of Object.keys(O.st)) ok(A.st[k] === O.st[k] && H.st[k] === O.st[k], 'IDENTITY: ' + k + ' the same (' + [A.st[k], H.st[k], O.st[k]].join(' / ') + ')');
@@ -253,7 +282,9 @@ async function desktop() {
   ({ P, W, R, vis, wall } = await load({ wip: JSON.stringify(j), session: { 'flydiy.phone.fly': intent } }));
   const C = fh(W);
   ok(C.on && C.read === 'found' && C.hit === 0 && C.why === 'inputs differ' && (C.parts || []).indexOf('snap') >= 0, 'a changed build rebuilds (hit ' + C.hit + ', ' + C.why + ', parts ' + (C.parts || []).join(',') + ')');
-  ok(vis.length >= 1 && vis[vis.length - 1][0] !== recVis, 'its visual is its own, not the record\'s (' + (vis.length && vis[vis.length - 1][0]) + ' / ' + recVis + ')');
+  // (its visual is its OWN capture: the snapshot ran on the page, not the record - a registration lives in the decal atlas, not
+  // in CAGE_VISUAL's geometry, so the digest itself may well equal the record's: pl-fly-3, 9f456d95 both)
+  ok(vis.length >= 1 && C.hit === 0 && C.capturedOwn >= 1, 'its visual is its own capture, not the record (' + vis.length + ' set, hit ' + C.hit + ', own captures ' + C.capturedOwn + '; digest ' + (vis.length && vis[vis.length - 1][0]) + ' / the record ' + recVis + ')');
   trips(W, 'field changed');
   try { P.close(); } catch (e) {}
   console.log('GATE FLYHAND: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));

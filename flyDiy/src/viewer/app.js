@@ -19164,7 +19164,7 @@
     // the writer: the phone garage that flies by a reload (profile.js trip 'reload', fly 'testfield'); the reader: its field page
     const role = !P || P.name !== 'phone' ? null : P.flight ? 'read' : (P.is('boot', 'garage') && !P.is('trip', 'page') && !P.is('fly', 'none')) ? 'write' : null;
     const hasDB = (() => { try { return typeof indexedDB !== 'undefined' && !!indexedDB && typeof indexedDB.open === 'function'; } catch (e) { return false; } })();
-    const S = { on: !off && !!role && hasDB, off, role, wrote: 0, writeMs: null, writeErr: null, read: null, hit: 0, why: null, parts: null };
+    const S = { on: !off && !!role && hasDB, off, role, wrote: 0, writeMs: null, writeErr: null, read: null, hit: 0, why: null, parts: null, capturedOwn: 0 };   // capturedOwn: the page's own snapshots (any role)
     W.FLYDIY_FLYHAND = S;
     let dbP = null, rec = null, readP = null, readDone = true, writeP = null;
     const db = () => dbP || (dbP = new Promise((res, rej) => {
@@ -19280,6 +19280,7 @@
         if (handed) window.CAGE_VISUAL = handed;
         else {
           window.CAGE_VISUAL = window.CAGE_JOIN.snapshotSteps ? yield* window.CAGE_JOIN.snapshotSteps(flown) : window.CAGE_JOIN.snapshot(flown);
+          if (window.FLYDIY_FLYHAND) window.FLYDIY_FLYHAND.capturedOwn++;
           FLY_HAND.keep(hk, x, window.CAGE_VISUAL);
         }
         // C4a (G870): the baked buckets' rest positions, before any pose writes them (flown_bake.js)
