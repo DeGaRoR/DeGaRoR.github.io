@@ -1,11 +1,47 @@
-RUNNING pilot-push2 (running)
+RUNNING pilot-push2 (progress)
 renamed from gliders-push2 at Pilot's word: nothing was ever pushed to claude/ci-results-gliders-push2.
 NOTE: the four commands as written (… to=w23 …) all ended rc=1 in ~6 s: 'Error: no aerodrome to=w23 in the jolene world' - this glider_probe.js takes its third bare word as the aerodrome id (tools/glider_probe.js:10, toId0), though its usage line says [to=w23]. Those logs are kept whole in as_written_to_eq/. The four runs were then made with w23 as a bare word (the form of gliders-ab1..ab4), everything else as written.
 
 == archae_push_w23: node tools/glider_probe.js archae push w23 --T=1200 rc=1
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.5 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+  32.0 PHASE GLIDE agl 30 V 15.2 water 5.0 kg (dumping 1.67 kg/s)
 
-== archae_winch_w23: node tools/glider_probe.js archae winch w23 --T=900 rc=1
+== archae_winch_w23: node tools/glider_probe.js archae winch w23 --T=900 rc=0
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.5 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+  54.7 RELEASED 237 m (the top of the launch (the back-release: the line 70° up)), line max 1.03 kN
+  56.8 PHASE GLIDE agl 238 V 15.8 water 5.0 kg (dumping 1.67 kg/s)
+ 322.5 PHASE FLARE agl 3 V 14.5 water 0.5 kg
+ 326.9 PHASE ROLLOUT agl 1 V 13.7 water 0.5 kg
+        at w2 along 23.9 m, across 0.1 m (half-width 7.5)
+ 332.4 BREAK x4 (total 4) agl 0.5 V 6.0 gPeak 1.8 first {"beam":44,"cls":"fus","t":334.4102500013644,"seam":"opening","grp":-1,"how":"kink"}
+END archae winch: phase ROLLOUT, outcome null; at w2 (24 m from its centre), surface 5, wet ?; breaks 4, yields 2724, crashed true (a fus member broke), gPeak 1.8; glider Jolene AFB 02/20 burn>downwind>base>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+WHERE w2 along 23.9 m, across 0.1 m (half-width 7.5)
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS [{"t":0,"code":"glider-divert","note":"landing at Jolene AFB 02/20 instead of Glider Field"},{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 238 m up — gliding to Jolene AFB 02/20, 1059 m away - a glider's circuit, left-hand, landing heading 204 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 5 kg, 166 kg aboard"},{"t":85.6
+GLIDER {"field":"Jolene AFB 02/20","way":"heading 204 deg","side":"left","W":223,"E":15.3,"Em":17,"stages":[{"t":85.6,"stage":"burn","h":167},{"t":140.9,"stage":"downwind","h":113},{"t":192.8,"stage":"base","h":67},{"t":210.2,"stage":"final","h":51}]}
 
-== ls4_winch_w23: node tools/glider_probe.js ls4 winch w23 --T=900 rc=1
+== ls4_winch_w23: node tools/glider_probe.js ls4 winch w23 --T=900 rc=0
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 525 kg, Vs 22.2 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+  30.8 RELEASED 377 m (the top of the launch (the back-release: the line 70° up)), line max 5.80 kN
+  32.8 PHASE GLIDE agl 387 V 28.8 water 170.0 kg (dumping 0.83 kg/s)
+ 454.5 PHASE FLARE agl 5 V 23.3 water 0.5 kg
+ 456.2 PHASE ROLLOUT agl 1 V 23.4 water 0.5 kg
+ 472.5 PHASE STOPPED agl 1 V 0.4 water 0.5 kg
+END ls4 winch: phase STOPPED, outcome completed; at w23 (1 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.9; glider Glider Field downwind>base>final; landing ON  sink 0.43; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along 0.6 m, across 0.1 m (half-width 2.5)
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 387 m up — gliding to Glider Field, 8189 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 170 kg, 525 kg aboard"},{"t":323.4,"code":"glider-circuit","note":"downwind at 115 m over the aim"},{"t":372.2,"code":"glider-
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":417,"E":10.4,"Em":11.5,"stages":[{"t":323.4,"stage":"downwind","h":115},{"t":372.2,"stage":"base","h":75},{"t":390.4,"stage":"final","h":59}],"aim":19,"abMax":1}
 
-== ls4_cartow_w23: node tools/glider_probe.js ls4 cartow w23 --T=900 rc=1
+== ls4_cartow_w23: node tools/glider_probe.js ls4 cartow w23 --T=900 rc=0
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 525 kg, Vs 22.2 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+  73.4 RELEASED 364 m (the top of the launch (the line 65 deg up)), line max 3.91 kN
+  75.4 PHASE GLIDE agl 372 V 34.4 water 170.0 kg (dumping 0.83 kg/s)
+ 498.8 PHASE FLARE agl 5 V 23.4 water 0.5 kg
+ 500.5 PHASE ROLLOUT agl 1 V 23.4 water 0.5 kg
+ 517.9 PHASE STOPPED agl 1 V 0.4 water 0.5 kg
+END ls4 cartow: phase STOPPED, outcome completed; at w23 (18 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 2.1; glider Glider Field direct>downwind>base>final; landing ON  sink 0.40; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along 17.8 m, across -0.3 m (half-width 2.5)
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 371 m up — gliding to Glider Field, 8812 m away - a glider's circuit, right-hand, landing heading 187 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 170 kg, 525 kg aboard"},{"t":12,"code":"glider-circuit","note":"direct at 366 m over the aim"},{"t":333.6,"code":"glider-circu
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"right","W":416,"E":10,"Em":11.1,"stages":[{"t":12,"stage":"direct","h":366},{"t":333.6,"stage":"downwind","h":105},{"t":386.8,"stage":"base","h":61},{"t":402,"stage":"final","h":47}],"aim":19,"abMax":1}
