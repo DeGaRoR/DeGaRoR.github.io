@@ -99,3 +99,20 @@
 [run_gates] 3/15 jobs done · running DMGCLUSTERS 515 s
 [run_gates] 3/15 jobs done · running DMGCLUSTERS 545 s
 [run_gates] 4/15 jobs done · running DMGLOOK 22 s
+[run_gates] 5/15 jobs done · running DMGTYRE 12 s
+[run_gates] 5/15 jobs done · running DMGTYRE 42 s
+[run_gates] 5/15 jobs done · running DMGTYRE 72 s
+[run_gates] 5/15 jobs done · running DMGTYRE 102 s
+[run_gates] 5/15 jobs done · running DMGTYRE 132 s
+[run_gates] 6/15 jobs done · running DMGSETTLE 19 s
+[run_gates] 6/15 jobs done · running DMGSETTLE 49 s
+[run_gates] 6/15 jobs done · running DMGSETTLE 79 s
+[run_gates] 7/15 jobs done · running DMGDAMP 23 s, HITBOX 23 s
+[run_gates] 7/15 jobs done · running DMGDAMP 53 s, HITBOX 53 s
+[run_gates] 8/15 jobs done · running HITBOX 83 s, TAXICLEAR/0 5 s
+[run_gates] 8/15 jobs done · running HITBOX 113 s, TAXICLEAR/0 35 s
+[run_gates] 8/15 jobs done · running HITBOX 143 s, TAXICLEAR/0 65 s
+[run_gates] 8/15 jobs done · running HITBOX 173 s, TAXICLEAR/0 95 s
+[run_gates] 8/15 jobs done · running HITBOX 203 s, TAXICLEAR/0 125 s
+[run_gates] 8/15 jobs done · running HITBOX 233 s, TAXICLEAR/0 155 s
+[run_gates] 8/15 jobs done · running HITBOX 263 s, TAXICLEAR/0 185 s
