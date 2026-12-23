@@ -16,26 +16,57 @@ HEADCHECK git rev-parse HEAD = 253f10022993d76c203d576a1d2ebfb386d61624 = the jo
 MASTERFETCH origin/master = 099066c8f57582858efb8130f9151e255a528e32 (2026-12-23T17:16:51Z)
 LINE 01 exit 0 | built, not committed
 LINE 02/2 start 17:16:54, from flyDiy/ (cd flyDiy && ...), on the build made above (node tools/build.js, not committed): node tools/run_gates.js --no-build --jobs=2 --verbose --only=BUILD,COMMITHYGIENE,AUDIO,ATMOS,SUBSTEP,FLIGHTREC,RECDIVERGE,SIMDIVERGE,SIMWORKER,TAKEOFF,PILOT,PILOTCANFLY,STOL,STRESS,GLIDE,FLIGHTSCRIPT,TAILWHEEL,DMGDETERMINISM,PHONETRIP
+LINE 02 exit 1, 3395 s | 24 GATE lines, 4 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
-  BUILD            RUNNING    (line 02)
-  COMMITHYGIENE    RUNNING    (line 02)
-  AUDIO            RUNNING    (line 02)
-  ATMOS            RUNNING    (line 02)
-  SUBSTEP          RUNNING    (line 02)
-  FLIGHTREC        RUNNING    (line 02)
-  RECDIVERGE       RUNNING    (line 02)
-  SIMDIVERGE       RUNNING    (line 02)
-  SIMWORKER        RUNNING    (line 02)
-  TAKEOFF          RUNNING    (line 02)
-  PILOT            RUNNING    (line 02)
-  PILOTCANFLY      RUNNING    (line 02)
-  STOL             RUNNING    (line 02)
-  STRESS           RUNNING    (line 02)
-  GLIDE            RUNNING    (line 02)
-  FLIGHTSCRIPT     RUNNING    (line 02)
-  TAILWHEEL        RUNNING    (line 02)
-  DMGDETERMINISM   RUNNING    (line 02)
-  PHONETRIP        RUNNING    (line 02)
+  BUILD            PASS       line 02: GATE BUILD: PASS
+  COMMITHYGIENE    PASS       line 02: GATE COMMITHYGIENE: PASS
+  AUDIO            PASS       line 02: GATE AUDIO: PASS
+  ATMOS            PASS       line 02: GATE ATMOS: PASS
+  SUBSTEP          PASS       line 02: GATE SUBSTEP: PASS
+  FLIGHTREC        PASS       line 02: GATE FLIGHTREC: PASS
+  RECDIVERGE       PASS       line 02: GATE RECDIVERGE: PASS
+  SIMDIVERGE       PASS       line 02: GATE SIMDIVERGE: PASS
+  SIMWORKER        PASS       line 02: GATE SIMWORKER: PASS
+  TAKEOFF          FAIL       line 02: GATE TAKEOFF: FAIL
+        FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+  PILOT            PASS       line 02: GATE PILOT: PASS (3 GATE lines, one per shard)
+  PILOTCANFLY      PASS       line 02: GATE PILOTCANFLY: PASS
+  STOL             FAIL       line 02: GATE STOL: FAIL
+        FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: cub fly, pietenpol fly, tigermoth fly, stearman fly, camel fly, pittsAlike fly, sesqui fly, jodel fly, c172 fly, chinook fly, caravan fly, rv fly, spitfire fly, roadster fly, savannah fly, ul1 fly, floatplane fly, pusherPod fly, motorglider fly, radial fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly, beaver fly
+        FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+        FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+        FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+        FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+        FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+        FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+        FAILED CHECKS: every card builds, flies 4 s and draws to the bit master 1a223f427 did: cub fly, pietenpol fly, tigermoth fly, stearman fly, camel fly, pittsAlike fly, sesqui fly, jodel fly, c172 fly, chinook fly, caravan fly, rv fly, spitfire fly, roadster fly, savannah fly, ul1 fly, floatplane fly, pusherPod fly, motorglider fly, radial fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly, beaver fly | cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m) | jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m) | metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m) | floats (bugReports/cessnaFloatsWOrks.json): joined here to
+  STRESS           PASS       line 02: GATE STRESS: PASS
+  GLIDE            PASS       line 02: GATE GLIDE: PASS (4 GATE lines, one per shard)
+  FLIGHTSCRIPT     PASS       line 02: GATE FLIGHTSCRIPT: PASS
+  TAILWHEEL        FAIL       line 02: GATE TAILWHEEL: FAIL (1)
+        FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+  DMGDETERMINISM   FAIL       line 02: GATE DMGDETERMINISM: FAIL
+        FAIL  the census: 621 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos (node tools/_core_math_sites.js --apply)
+        FAIL  cub/taxi/on: Chromium 158.0.8127.88 7d5fe450330affcb (0 broken, 0.0 J) - node 1c8e1d76062898fd (0)
+        FAIL  cub/noseover/on: Chromium 158.0.8127.88 d4dedc075bb750ff (24 broken, 10802.8 J) - node f59e03e5899f9c52 (24)
+        FAIL  cub/trunk0/on: Chromium 158.0.8127.88 3e39b04368f7bb2d (101 broken, 21591.1 J) - node 10bb2d19b89c0726 (101)
+        FAIL  cub/trunk25/on: Chromium 158.0.8127.88 a4010da442d479c6 (55 broken, 13899.5 J) - node 388bd0697afa3914 (55)
+        FAIL  cub/trunk0/off: Chromium 158.0.8127.88 639b159b47d858fb (0 broken, 0.0 J) - node 554e121f290d475f (0)
+        FAIL  cub/flight/off: Chromium 158.0.8127.88 2e697ce878b64e7b (0 broken, 0.0 J) - node d4717d9c2c61304c (0)
+        FAIL  jodel/taxi/on: Chromium 158.0.8127.88 9cc36df568ac033c (0 broken, 0.0 J) - node 3408b0291100d86c (0)
+        FAIL  jodel/noseover/on: Chromium 158.0.8127.88 dda1aa27637ef3de (17 broken, 721.6 J) - node 6ef29b4c66287823 (17)
+        FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 f12fc43248337498 (131 broken, 12211.1 J) - node 092ab88a84614cc2 (131)
+        FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 d81272b18ebc8e7d (53 broken, 4732.8 J) - node 25e7ff120cd32749 (53)
+        FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 83d76f884cf621b4 (0 broken, 0.0 J) - node e1f875a0bfbe14d0 (0)
+        FAIL  jodel/flight/off: Chromium 158.0.8127.88 d596ee5b11ee29d7 (0 broken, 0.0 J) - node a9ae950377baac8e (0)
+        FAIL  metal/taxi/on: Chromium 158.0.8127.88 1564ec03a8888c43 (0 broken, 0.0 J) - node 78255e03bd952b36 (0)
+        FAIL  metal/noseover/on: Chromium 158.0.8127.88 994be51cf3b2677e (15 broken, 3563.0 J) - node 6917a4e9fef854ea (15)
+        FAIL  metal/trunk0/on: Chromium 158.0.8127.88 cc199bbd79a61611 (115 broken, 39395.6 J) - node 395e72531307e323 (115)
+        FAIL  metal/trunk25/on: Chromium 158.0.8127.88 035ccf16b54547d6 (39 broken, 21848.5 J) - node 13444299db6e6041 (39)
+        FAIL  metal/trunk0/off: Chromium 158.0.8127.88 d03fe5244d340a09 (0 broken, 0.0 J) - node b965bf5746435c31 (0)
+        FAIL  metal/flight/off: Chromium 158.0.8127.88 58e33af61f7444b0 (0 broken, 0.0 J) - node 6937997281272548 (0)
+        FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  PHONETRIP        PASS       line 02: GATE PHONETRIP: PASS
 
-SO FAR: PASS 0 / FAIL 0 / NO VERDICT 0
+SO FAR: PASS 15 / FAIL 4 / NO VERDICT 0
