@@ -2011,8 +2011,12 @@
  {
   "id": "STRIPINC",
   "line": 31,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STRIPINC: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PATCHWORKER",

@@ -1,4 +1,4 @@
-COUNTS 160 PASS / 24 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 258 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 161 PASS / 24 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 257 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -493,7 +493,8 @@ ROADLOD          line31  PASS
     GATE ROADLOD: PASS
 SMALLFAR         line31  PASS
     GATE SMALLFAR: PASS
-STRIPINC         line31  PENDING (line running)
+STRIPINC         line31  PASS
+    GATE STRIPINC: PASS
 PATCHWORKER      line32  PENDING
 COMPSTEPS        line32  PENDING
 GARAGEFIRST      line32  PENDING

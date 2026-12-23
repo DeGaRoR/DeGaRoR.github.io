@@ -162,3 +162,30 @@ GATE SMALLFAR
   ok   7. the surroundings' tick calls it, every 7th frame
 GATE SMALLFAR: PASS
 [run_gates] 5/6 jobs done · running STRIPINC 231 s
+[run_gates] 5/6 jobs done · running STRIPINC 261 s
+[run_gates] 5/6 jobs done · running STRIPINC 291 s
+[run_gates] 5/6 jobs done · running STRIPINC 321 s
+[run_gates] 5/6 jobs done · running STRIPINC 351 s
+[run_gates] 5/6 jobs done · running STRIPINC 381 s
+[run_gates] 5/6 jobs done · running STRIPINC 411 s
+[run_gates] 5/6 jobs done · running STRIPINC 441 s
+=== STRIPINC ===
+GATE STRIPINC - build 44ec296c4544; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  a strip's length (w2): the material map kept, the same as a full paint
+  a strip's length (w2): incremental yes, 3 of 27 strips stood in 12459 ms; the full repaint 49402 ms; 27 of 27 strips the same
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 13300 ms; the full repaint 46253 ms; 27 of 27 strips the same
+GATE STRIPINC: PASS
+
+──────── summary ────────
+HOUSEWORKER PASS   970.0 s
+PAVEXACT  FAIL   514.2 s
+STRIPWORKER FAIL   664.3 s
+ROADLOD   PASS     0.8 s
+SMALLFAR  PASS     0.1 s
+STRIPINC  PASS   452.8 s
+total           2602.2 s
+wall            1422.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+rc=1 end 2026-12-23T15:15:54Z
