@@ -1,0 +1,59 @@
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 12 PASS / 0 FAIL / 0 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 12 of 481 gates, 1 of 44 batches
+
+COUNTS: PASS 12, FAIL 0, NO VERDICT 0, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+
+== one line per gate (its own GATE line; per shard where sharded)
+COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
+NIGHTVISIBILITY        PASS       B01   GATE NIGHTVISIBILITY: PASS
+NIGHTEXPOSURE          PASS       B01   GATE NIGHTEXPOSURE: PASS
+INTROSCENE             PASS       B01   GATE INTROSCENE: PASS
+INTROSTATE             PASS       B01   GATE INTROSTATE: PASS
+PACKINPUTS             PASS       B01   GATE PACKINPUTS: PASS
+HULLWARM               PASS       B01   GATE HULLWARM: PASS
+COOKWAIT               PASS       B01   GATE COOKWAIT: PASS
+FLIGHTEVIDENCE         PASS       B01   GATE FLIGHTEVIDENCE: PASS
+WINDRASTER             PASS       B01   GATE WINDRASTER: PASS
+SCENEDETAIL            PASS       B01   GATE SCENEDETAIL: PASS
+GROUNDQUERY            PASS       B01   GATE GROUNDQUERY: PASS
+
+== SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
+CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'
+PHONETAP               SKIPPED-BROWSER  _phonetap_check.js: require('./page_rig.js')
+DMGCERTCOST            SKIPPED-BROWSER  _dmg_certcost_check.js: require('playwright')
+DMGGLASS               SKIPPED-BROWSER  _dmg_glass_check.js: require('playwright')
+DMGDETERMINISM         SKIPPED-BROWSER  _dmg_determinism_check.js: require('playwright')
+UILAYER                SKIPPED-BROWSER  _ui_layer_check.js: 'plane_shot.js'
+CARDS                  SKIPPED-BROWSER  _cards_check.js: spawn(CHROME
+FLOATDUP               SKIPPED-BROWSER  _floatdup_check.js: spawn(CHROME
+SPLAT                  SKIPPED-BROWSER  _splat_check.js: spawn(CHROME
+LIVERYFRAME            SKIPPED-BROWSER  _livery_frame_check.js: 'plane_shot.js'
+GARAGEBUGS             SKIPPED-BROWSER  _garagebugs_check.js: spawnSync(process.execPath, [path.join(T, 'plane_shot
+GARAGEBUGS-PAGE        SKIPPED-BROWSER  _garagebugs_check.js: spawnSync(process.execPath, [path.join(T, 'plane_shot
+BETA                   SKIPPED-BROWSER  _beta_check.js: 'plane_shot.js'
+PRECISE                SKIPPED-BROWSER  _precise_check.js: 'plane_shot.js'
+GARAGETAPS             SKIPPED-BROWSER  _garagetaps_check.js: 'plane_shot.js'
+PILOTPAGE              SKIPPED-BROWSER  _pilotpage_check.js: spawn(node, ['--max-old-space-size=2048', path.join(T, 'tour_real
+NOCONES                SKIPPED-BROWSER  _nocones_check.js: require('./page_rig.js')
+TREESHEETS             SKIPPED-BROWSER  _treesheets_check.js: require('./page_rig.js')
+IMPSHARE               SKIPPED-BROWSER  _impshare_check.js: require('./page_rig.js')
+SOFTGPU                SKIPPED-BROWSER  _softgpu_check.js: require('./soft_still.js')
+PAGERIG                SKIPPED-BROWSER  _pagerig_check.js: require('./page_rig.js')
+LAZY                   SKIPPED-BROWSER  _lazy_check.js: chromium.launch
+
+== SKIPPED-TIMING (withheld: the verdict is a wall-clock limit)
+BENCHTIME              SKIPPED-TIMING   _benchtime_check.js - "No long tests ... as fast as the bench check": every bench row's measured time
+
+== Chrome watchdog: a Chrome process seen during a run was killed:
+2026-12-23T13:21:46Z CHROME pid 879 killed during B01: /bin/bash -c source /root/.claude/shell-snapshots/snapshot-bash-kdchohncavmu.sh 2>/dev/null || true && \builtin export BUN_OPTIONS="--smol${BUN_OPTIONS:+ $BUN_OPTIONS}" && \builtin shopt -u extglob fa
+cat > $D/meta.txt <<EOF
+job heatnet-h1f-1 (from * Engines · heat via WORKER-7'"'"'s GO) - runner WORKER-7c (cloud, spawned by WORKER-7), alone on its container
+ref claude/engines-heat-h1f-wip, tip 397e84bb596dc7c9c51543f513df11c1eb24c98d (checked = expected); fresh detached worktree, HEAD checked before every batch
+build: node tools/build.js (from flyDiy/) exit 0, build 1a391d645a42 (build.log); never committed
+run_gates_long.js: node -e "const f=require('"'"'fs'"'"');const a=f.readFileSync('"'"'tools/run_gates.js'"'"','"'"'utf8'"'"');const b=a.replace('"'"'job.gate.timeout || 1800_000'"'"','"'"'10800_000'"'
+UTC start: $(date -u +%FT%TZ); nproc $(nproc); node $(node --version); mem 15 GB
+gates: 504 rows (core 460 + full 44) parsed as text from tools/run_gates.js; 22 SKIPPED-BROWSER + 1 SKIPPED-TIMING withheld (summary.txt); 481 run in 44 batches (batches.txt), INSTANT / INSTANTREL / D
+per batch Bnn (from flyDiy/): node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=<batch line>
+a Chrome watchdog kills any chrome/chromium process during the runs and logs it (chrome_watch.log); CLOUD, ASSETS, SHEETWORKER were flagged by the scan but only mention a browser tool (existsSync / co
+EOF
+setsid nohup $S/drive5.sh > $S/drive5.outer 2>&1 < /dev/null &
+sleep 30; cat $D/progress.txt' && pwd -P >| /tmp/claude-0b43-cwd 
