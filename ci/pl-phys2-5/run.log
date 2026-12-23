@@ -12,3 +12,19 @@ PASS 1 the marker and the keys agree (host 'sim:same' [path,taxi], view 'sim:sam
 PASS selftest: a path changed in place is caught (600 snapshots differ)
 GATE SNAPSAME SELFTEST: PASS
 ##### step 3 exit 0 (04:15:13)
+##### step 4: cd flyDiy && node tools/run_gates.js --all --no-build --jobs=2 --verbose --only=CONTACT,FRAMECOST,ROUNDTRIP,PILOTCANFLY,FLIGHTQ,POSEBACK,SKIS,HOTHIGH,SOFTGROUND,WATERDAMP,BENCH,BENCHTIME,SIMWORKER,SNAPSAME,BEAMSIMD,DMGINST,DMGPAGEW,ACCEPT,BUILT,COMMITHYGIENE (04:15:15)
+[run_gates] 0/20 jobs done · running ROUNDTRIP 30 s, FLIGHTQ 30 s
+[run_gates] 1/20 jobs done · running ROUNDTRIP 60 s, ACCEPT 17 s
+[run_gates] 1/20 jobs done · running ROUNDTRIP 90 s, ACCEPT 47 s
+[run_gates] 1/20 jobs done · running ROUNDTRIP 120 s, ACCEPT 77 s
+[run_gates] 1/20 jobs done · running ROUNDTRIP 150 s, ACCEPT 107 s
+[run_gates] 1/20 jobs done · running ROUNDTRIP 180 s, ACCEPT 137 s
+[run_gates] 1/20 jobs done · running ROUNDTRIP 210 s, ACCEPT 167 s
+[run_gates] 1/20 jobs done · running ROUNDTRIP 240 s, ACCEPT 197 s
+[run_gates] 1/20 jobs done · running ROUNDTRIP 270 s, ACCEPT 227 s
+[run_gates] 1/20 jobs done · running ROUNDTRIP 300 s, ACCEPT 257 s
+[run_gates] 1/20 jobs done · running ROUNDTRIP 330 s, ACCEPT 287 s
+[run_gates] 1/20 jobs done · running ROUNDTRIP 360 s, ACCEPT 317 s
+[run_gates] 2/20 jobs done · running ROUNDTRIP 390 s, HOTHIGH 25 s
+[run_gates] 2/20 jobs done · running ROUNDTRIP 420 s, HOTHIGH 55 s
+[run_gates] 3/20 jobs done · running ROUNDTRIP 450 s, SKIS 7 s
