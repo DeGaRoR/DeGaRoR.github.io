@@ -1,0 +1,4 @@
+job: reds-fccf-1 (runner: WORKER-4 HELPER 8)
+ref 66384e2be23e9f27c5039a94a710b269ee193a30, rev-parse 66384e2be23e9f27c5039a94a710b269ee193a30
+command (from the worktree root, as sent): cd flyDiy && node tools/build.js > ../ci-build.log 2>&1; mkdir -p ../ci/reds-fccf-1 && mv ../ci-build.log ../ci/reds-fccf-1/build.log; node tools/run_gates.js --no-build --jobs=1 --verbose --only=JOINPARITY > ../ci/reds-fccf-1/jp.log 2>&1; echo "JOINPARITY exit $?" >> ../ci/reds-fccf-1/run.txt; grep -E "GATE JOINPARITY|FAIL" ../ci/reds-fccf-1/jp.log | head -20 >> ../ci/reds-fccf-1/run.txt; echo "END 0" >> ../ci/reds-fccf-1/run.txt
+UTC 2026-12-23T21:07:21Z -> 2026-12-23T21:10:42Z; build not committed; alone; nproc 4, node v22.24.0
