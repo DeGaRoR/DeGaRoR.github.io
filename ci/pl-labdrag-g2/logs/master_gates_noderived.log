@@ -57,3 +57,15 @@
 [run_gates] 6/35 jobs done · running OPENORDER/2 697 s, OPENORDER/3 434 s
 [run_gates] 6/35 jobs done · running OPENORDER/2 727 s, OPENORDER/3 464 s
 [run_gates] 6/35 jobs done · running OPENORDER/2 757 s, OPENORDER/3 494 s
+[run_gates] 7/35 jobs done · running OPENORDER/3 524 s, PHONEFX 4 s
+[run_gates] 7/35 jobs done · running OPENORDER/3 554 s, PHONEFX 34 s
+[run_gates] 7/35 jobs done · running OPENORDER/3 584 s, PHONEFX 64 s
+[run_gates] 7/35 jobs done · running OPENORDER/3 614 s, PHONEFX 94 s
+[run_gates] 8/35 jobs done · running OPENORDER/3 644 s, CTXRESTORE 9 s
+[run_gates] 8/35 jobs done · running OPENORDER/3 674 s, CTXRESTORE 39 s
+[run_gates] 10/35 jobs done · running UISMOKE 27 s, AUDIO 4 s
+[run_gates] 10/35 jobs done · running UISMOKE 57 s, AUDIO 34 s
+[run_gates] 10/35 jobs done · running UISMOKE 87 s, AUDIO 64 s
+[run_gates] 10/35 jobs done · running UISMOKE 117 s, AUDIO 94 s
+[run_gates] 10/35 jobs done · running UISMOKE 147 s, AUDIO 124 s
+[run_gates] 11/35 jobs done · running AUDIO 154 s, GPSFACE 20 s
