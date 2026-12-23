@@ -1,0 +1,13 @@
+job: heatnet-h1d-1 (from WORKER-4), ref claude/engines-heat-h1d-wip
+SHA asked: b461c3adef88856382ef30d8a17c9e4a39415289
+git rev-parse HEAD in the worktree: b461c3adef88856382ef30d8a17c9e4a39415289
+worktree: git worktree add --detach /workspace/wt-heatnet b461c3adef88856382ef30d8a17c9e4a39415289
+commands (from flyDiy/):
+  node tools/build.js > ../ci/heatnet-h1d-1/build.log 2>&1      (exit 0, UTC 2026-12-23T08:49:38Z -> 2026-12-23T08:49:40Z; not committed)
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 > ../ci/heatnet-h1d-1/run.log 2>&1      (UTC start 2026-12-23T08:49:40Z; RUNNING)
+machine: nproc 4, node -v v22.24.0, 15 GiB RAM (free -g), swap: none (swapon --show empty), no real GPU (cloud container; Chromium is SwiftShader)
+beside it: nothing else of mine (no other gate run, no probe)
+the session's notes on this run:
+2026-12-23T08:54:42Z harness reported: kernel killed at least one process for lack of memory (during the first ~5 min of the run: TREESHEETS, CLOUDSOFT running)
+2026-12-23T09:02:45Z harness reported again: kernel killed at least one process for lack of memory (CLOUDSOFT, NOCONES running)
+- the network proxy refused connections to redirector.gvt1.com:443 (HTTP 403, host not allowed) during the run
