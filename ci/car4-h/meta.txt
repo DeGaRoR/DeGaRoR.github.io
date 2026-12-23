@@ -1,0 +1,10 @@
+job: car4-h (Garage); moved from helper 19; claimed first (claude/ci-results-car4-h did not exist; claim commit pushed before the start)
+BRANCH: a60fe0db7af50500bf408991d9097707dfaef4eb (as sent; claude/garage-car-4's tip had moved on to 51b19ca3a257431acbab419f44052e068714c162 at fetch); rev-parse a60fe0db7af50500bf408991d9097707dfaef4eb
+  build (from flyDiy/): node tools/build.js > build.log 2>&1 (here build_branch.log)  exit 0  UTC 2026-12-23T09:32:30Z -> 2026-12-23T09:32:32Z; build "build":"cc76f643ec16"; not committed
+  gates: node tools/run_gates.js --no-build --verbose --jobs=2 --only=BENCH,BENCHTIME,DESIGNCHECK,PHONETAP,PHONEBENCH,DRIVE-TRIP,UISMOKE > gates_branch.log 2>&1   UTC 2026-12-23T09:32:34Z -> 2026-12-23T09:37:31Z exit 1
+MASTER: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; rev-parse 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+  build: node tools/build.js > build.log 2>&1 (here build_master.log)  exit 0  UTC 2026-12-23T09:32:32Z -> 2026-12-23T09:32:34Z; build "build":"f78a66a730ee"; not committed
+  gates: the same command > gates_master.log 2>&1   UTC 2026-12-23T09:37:31Z -> 2026-12-23T09:41:35Z exit 1
+beside: nothing (the box was otherwise idle; branch then master, one after the other)
+nproc: 4
+node -v: v22.24.0

@@ -1,1 +1,38 @@
-CLAIMED by helper 23 2026-12-23T09:31:55Z; RUNNING
+DONE car4-h on a60fe0db7 vs master 8dec759d6: branch PASS 5 / FAIL 2 / NO VERDICT 0 (of 7), master PASS 5 / FAIL 2 / NO VERDICT 0 (of 7); red on the branch only: none (the same 2 gates and the same FAIL rows on both sides)
+
+GATE lines, branch (gates_branch.log), word for word:
+GATE DRIVE-TRIP: PASS
+GATE UISMOKE: PASS
+GATE PHONEBENCH: PASS
+GATE PHONETAP: FAIL (2)
+GATE DESIGNCHECK: FAIL
+GATE BENCH: PASS
+GATE BENCHTIME: PASS
+
+GATE lines, master (gates_master.log), word for word:
+GATE DRIVE-TRIP: PASS
+GATE UISMOKE: PASS
+GATE PHONEBENCH: PASS
+GATE PHONETAP: FAIL (2)
+GATE DESIGNCHECK: FAIL
+GATE BENCH: PASS
+GATE BENCHTIME: PASS
+
+FAIL rows (the leading [n.ns] run time dropped for the comparison; full lines in the logs):
+  [both sides] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  [both sides] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  [both sides] FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+
+PHONETAP's two fails, in full, both sides: environment limit (no GPU: SwiftShader), not a verdict on the change; the gate's verdict stays FAIL (2) as printed:
+  branch: [0.9s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  branch: [1.4s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  master: [0.6s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  master: [1.1s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+
+DESIGNCHECK's '200 N sideways' row, in full, both sides: it FAILS on both (and it is DESIGNCHECK's only FAIL row on each side):
+  branch:   FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  master:   FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+
+DRIVE-TRIP's CAR-CARD row, in full:
+  branch: ok   CAR-CARD the roadster: 544.8 kg on the road (empty 389, chassis 120), left out wings 69.6 / bracing 26.8 / tail 22.9 kg; the drive sheet as before (the old loop): yes; the plaque the car's own (its weight, its drive, no wing / speeds / circuit verdict): yes; the bench runs no flight test on a car: yes; no core file reads the car rule (every aeroplane as built): yes
+  master: 0 lines with CAR-CARD: master's DRIVE-TRIP has no CAR-CARD row (the row is new on the branch); master's DRIVE-TRIP is PASS
