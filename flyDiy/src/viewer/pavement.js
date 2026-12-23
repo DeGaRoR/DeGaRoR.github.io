@@ -59,17 +59,18 @@ const PAVEMENT = (() => {
   const STATIC_ON = MICRO_SHADER_ON && typeof location !== 'undefined' && /[?&]pavstatic=1(?:&|$)/.test(location.search || '') && !/[?&]pave=old(?:&|$)/.test(location.search || '');
   const STATIC_U = { value: null }; let staticCache = null, staticReference = false;
   if (FIELD_ON && NOISE_ON) throw Error('Use one runway cache experiment at a time');
-  // PAV-PASS (WS-579, 23 Dec; the 1060 at Plateau, w15 15 ms): ?pavpass=1 - a soft strip's 16 passes' hashes (8 a pass) made ONCE per strip on
+  // PAV-PASS (WS-579, 23 Dec; the 1060 at Plateau, w15 15 ms; ON BY DEFAULT, USER 23 Dec: "yes reshuffle the grass tracks"; ?pavpass=0 the A/B; the 1060
+  // retro MSAA4: the strip 19.0 -> 15.7 ms): a soft strip's 16 passes' hashes (8 a pass) made ONCE per strip on
   // the CPU (pack) and read from its row in the table, where the shader made them per pixel (up to ~128 sin() a pixel in the passes' loop).
   // The CPU's sin is not the GPU's (nor one GPU's another's), so the passes' layout reshuffles once - the same rules, the tracks elsewhere -
-  // and is then the same on every card; with it the passes are known on the CPU (STRIP-TRAIL's trim). Off (the default): the program text as
-  // it was, byte for byte. The table only (?pave=old keeps its per-pixel hashes)
+  // and is then the same on every card; with it the passes are known on the CPU (the mesh trim). ?pavpass=0: the program text as it was,
+  // byte for byte. The table only (?pave=old keeps its per-pixel hashes)
   // PAV-ZERO (WS-579, 23 Dec): ?pavzero=1 - a pixel whose final alpha is exactly 0 leaves (discard) where its alpha is set, before the
   // lights (the sun's shadow taps, the environment) and the blend into every MSAA sample. Exact: the material blends normally, not
   // premultiplied, so a 0 alpha changed neither the colour nor the alpha under it. At w15 72 % of the strip's pixels end at 0 (Perf Lead, 23 Dec), and
   // MSAA doubled the strip's cost there (9.6 ms AA off, 19.3 ms MSAA4). Not under a debug view (it draws alpha 1). Off (the default): the text as it was
   const ZERO_ON = typeof location !== 'undefined' && /[?&]pavzero=1(?:&|$)/.test(location.search || '');
-  const PASS_ON = typeof location !== 'undefined' && /[?&]pavpass=1(?:&|$)/.test(location.search || '') && !/[?&]pave=old(?:&|$)/.test(location.search || '');
+  const PASS_ON = !(typeof location !== 'undefined' && (/[?&]pavpass=0(?:&|$)/.test(location.search || '') || /[?&]pave=old(?:&|$)/.test(location.search || '')));
   // PAVE-MIN (A0 for the user, 15 Dec: "min looks almost as good as full"): the graphics row 'road and runway detail'. A rung CUTS whole
   // functions of the loose surfaces' relief out of the shader text - each body becomes its own "nothing here" return - so the one pavement
   // program links faster (offline D3DCompile on the 3080's text: full ~48 s, low 25.8, min 16.6). An #ifdef or a uniform would leave them
