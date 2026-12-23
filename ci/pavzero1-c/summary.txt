@@ -1,17 +1,28 @@
-RUNNING pavzero1-c (started)
+DONE pavzero1-c: PASS 4 / FAIL 1 / NO VERDICT 0 / SKIPPED 0 of 5 - MICRO red on both sides with the same single FAIL row word for word ('Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: ...'); NOT the w24 Deer's Bar item the job named as expected: no Deer's Bar / w24 line appears on either side. PAVEMENT's wall-clock row printed no line (its verdict PASS).
 card: e826b13e6dfee5b080ede6b542b5aebecbff7c8e (claude/pav-zero-1), HEAD checked, built locally (not committed)
 command (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=MICRO,PAVEMENT,PROGRAMS,WORLDRENDER,BUILT (gates.log, whole); the c and m sides ran side by side on one 4-CPU container
 node-only check: all 5 node; PAVEMENT holds one wall-clock row ('100 000 coverAt calls in N ms', < 2000 ms): noted, not withheld
 
 per gate (its own GATE line, per shard):
-  MICRO: (no GATE line yet / NO VERDICT)
-  PAVEMENT: (no GATE line yet / NO VERDICT)
-  PROGRAMS: (no GATE line yet / NO VERDICT)
-  WORLDRENDER: (no GATE line yet / NO VERDICT)
-  BUILT: (no GATE line yet / NO VERDICT)
+  MICRO: FAIL
+  PAVEMENT: PASS
+  PROGRAMS: PASS
+  WORLDRENDER: PASS
+  BUILT: PASS
 
 FAIL lines:
+  FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4,
 
 PAVEMENT's wall-clock row:
 
 run_gates summary table:
+  ──────── summary ────────
+  WORLDRENDER PASS    13.5 s
+  PROGRAMS  PASS     6.8 s
+  PAVEMENT  PASS    37.7 s
+  MICRO     FAIL   171.3 s
+  BUILT     PASS     4.0 s
+  total            233.3 s
+  wall             171.3 s  (jobs 2)
+  
+  BATTERY: FAIL — never deliver red.
