@@ -1,0 +1,8 @@
+HEAD b9fafbf677f9fcfe2038fc0f3a1dc6038607798a, checked
+build: cd flyDiy && node tools/build.js rc=0 (uncommitted, never pushed): tools/flight_core.js (5226.1 KB), index.html (21220.7 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 05c42ffc920d (496 named inputs), 3409 ms
+  built sha256 707f4e4a8f33fc933d48c266e21029f4272c9d7cdf5b56e5cbd7f722b594edad flyDiy/index.html
+  built sha256 2dff03ccc9c24fa118f0f191766e92ed267a424418cb83ca3762d259e2c862a2 flyDiy/dev.html
+  built sha256 c1b57877b41d7de4f2a4a768811b3d26904bf45367f0ddcf198b26514f6b3efd flyDiy/sw.js
+  built sha256 e2b7ff28a4b8b9a58d6856cb295302e7e694ba769cb05c8d9ee6fe7cf335b84a flyDiy/version.json
+  built sha256 6e87cf8c4c20048f6a0bc90460d243ebc969645e4bd898b37084d5924b8b7de7 flyDiy/tools/flight_core.js
+command per batch (from the repo root): node flyDiy/tools/run_gates.js --jobs=2 --verbose --only=<6 gates>

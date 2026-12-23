@@ -1,0 +1,44 @@
+PARTIAL planes-finkeel-m3: PASS 3 / FAIL 3 / NO VERDICT 0
+
+HEAD b9fafbf677f9fcfe2038fc0f3a1dc6038607798a, checked
+build: cd flyDiy && node tools/build.js rc=0 (uncommitted, never pushed): tools/flight_core.js (5226.1 KB), index.html (21220.7 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 05c42ffc920d (496 named inputs), 3409 ms
+  built sha256 707f4e4a8f33fc933d48c266e21029f4272c9d7cdf5b56e5cbd7f722b594edad flyDiy/index.html
+  built sha256 2dff03ccc9c24fa118f0f191766e92ed267a424418cb83ca3762d259e2c862a2 flyDiy/dev.html
+  built sha256 c1b57877b41d7de4f2a4a768811b3d26904bf45367f0ddcf198b26514f6b3efd flyDiy/sw.js
+  built sha256 e2b7ff28a4b8b9a58d6856cb295302e7e694ba769cb05c8d9ee6fe7cf335b84a flyDiy/version.json
+  built sha256 6e87cf8c4c20048f6a0bc90460d243ebc969645e4bd898b37084d5924b8b7de7 flyDiy/tools/flight_core.js
+command per batch (from the repo root): node flyDiy/tools/run_gates.js --jobs=2 --verbose --only=<6 gates>
+
+== GATE lines (sharded gates by all shards) ==
+FIN: PASS
+  GATE FIN: PASS
+REALBAND: FAIL
+  GATE REALBAND: FAIL
+TAKEOFF: FAIL
+  GATE TAKEOFF: FAIL
+STOL: PASS
+  GATE STOL: PASS
+DESIGNCHECK: FAIL
+  GATE DESIGNCHECK: FAIL
+GEOPARITY: PASS
+  GATE GEOPARITY: PASS
+JOINPARITY: (not run yet)
+SPECFIX: (not run yet)
+TAILWHEEL: (not run yet)
+ARCHETYPES: (not run yet)
+GEN: (not run yet)
+JOIN: (not run yet)
+
+== FAIL rows, word for word ==
+-- batch_01.log
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+  FAIL dc3r moved, the core changed (3fce445188586285 -> ea7daad8996024c8): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+VALIDATED - no FAIL row
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+DESIGNCHECK: 31/32 ok, 1 FAIL
+TAKEOFF   FAIL   473.9 s
+REALBAND  FAIL   293.4 s
+DESIGNCHECK FAIL   192.0 s
+BATTERY: FAIL — never deliver red.
