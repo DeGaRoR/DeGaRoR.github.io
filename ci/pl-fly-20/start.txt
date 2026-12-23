@@ -1,0 +1,3 @@
+start 2026-12-23T12:38:14Z HEAD b547334b2023cfe2fff39c672c60b50541a480df nproc 4 node v22.24.0 loadavg 1.01 0.46 0.18
+cmd (from flyDiy/): timeout 900 node tools/_flypose_check.js --stills ci_out/flypose
+end 2026-12-23T12:39:51Z
