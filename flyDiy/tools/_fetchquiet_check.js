@@ -169,13 +169,13 @@ const BYTES = new Uint8Array(200000).map((_, i) => (i * 7919) & 255);
     const r1 = await P1.drive(P1.ctx.ASSET_FETCH(URLG));
     online = false;
     const P2 = page(); P2.set(through);   // the reload, offline
-    const n0 = netN, r2 = await P2.drive(P2.ctx.ASSET_FETCH(URLG));
+    const n0 = netN, r2 = await P2.drive(P2.ctx.ASSET_FETCH(URLG)), n2 = netN;   // (n2 before the miss below asks the network)
     const P3 = page(); P3.set(through);
     const r3 = await P3.drive(P3.ctx.ASSET_FETCH('media/geo/chars/nothere.00000000.gz.bin'));
     ok(r1.ok && same(r1.v, want) && P1.Q().read === 1 && P1.Q().silent === 0 && P1.Q().retried === 0 && CS.size === 1,
        '10 the service worker\'s first load (a miss: the network\'s answer, cached on the way) reads through the reader, bytes identical, no silence, no retry (' + (r1.ok ? r1.v.length + ' bytes' : 'rejected ' + (r1.e && r1.e.message)) + ', cached ' + CS.size + ')');
-    ok(r2.ok && same(r2.v, want) && P2.Q().read === 1 && P2.Q().silent === 0 && P2.Q().retried === 0 && netN === n0,
-       '10 A RELOAD OFFLINE: the cache\'s stored Response reads through the reader, bytes identical, no silence, no retry (' + (r2.ok ? r2.v.length + ' bytes' : 'rejected ' + (r2.e && r2.e.message)) + ', network asked ' + (netN - n0) + ' times)');
+    ok(r2.ok && same(r2.v, want) && P2.Q().read === 1 && P2.Q().silent === 0 && P2.Q().retried === 0 && n2 === n0,
+       '10 A RELOAD OFFLINE: the cache\'s stored Response reads through the reader, bytes identical, no silence, no retry (' + (r2.ok ? r2.v.length + ' bytes' : 'rejected ' + (r2.e && r2.e.message)) + ', network asked ' + (n2 - n0) + ' times)');
     ok(!r3.ok && r3.t === 0 && P3.Q().retried === 0 && /Failed to fetch/.test(String(r3.e && r3.e.message)), '10 offline with nothing cached: the network\'s error at once, no retry, as before (' + (r3.e && r3.e.message) + ')'); }
   // 11. the off switch
   { const P = page({ off: true }); let n = 0; P.set((u, opt) => { n++; return held(opt); });
