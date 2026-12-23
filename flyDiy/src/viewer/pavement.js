@@ -2804,6 +2804,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     t5: 'TEST 5 - NORMALS OFF: the pavement shader as shipped, its per-pixel normal replaced by the mesh\'s own normal',
     t6: 'TEST 6 - TARMAC: every concrete pavement switched to the asphalt class (its sets: worn asphalt + cracked asphalt)',
     t8: 'TEST 8 - THE BAND PATH at full alpha: every pixel shaded as a band pixel 0.3 m outside the edge, drawn opaque',
+    t9: 'TEST 9 - THE EXIT FOR ALL (WS-579, 23 Dec): every grass pixel leaves where the early exit leaves - what is left is the strip\'s rasterising and the work before the exit, the most a mesh trim can save',
   };
   // t6: the concrete pavements re-pointed at the asphalt class, the shared library grown to hold its sets
   function ptSets(mode) {
@@ -2826,6 +2827,11 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       const k = 'diffuseColor.rgb = col; diffuseColor.a = gPavA;';
       if (s.indexOf(k) < 0) { console.error('PAVTEST t2: the alpha line was not found - NOT applied'); return src; }
       s = s.replace(k, 'gPavA = min(gPavA, uSide.z);   // PAVTEST t2: the interior at the side band\'s alpha\n    ' + k);
+    }
+    if (PT.mode === 't9') {
+      const k = '    if (out0) { diffuseColor = vec4(0.0);';
+      if (s.indexOf(k) < 0) { console.error('PAVTEST t9: the exit line was not found - NOT applied'); return src; }
+      s = s.replace(k, '    if (out0 || grassy) { diffuseColor = vec4(0.0);   // PAVTEST t9: every grass pixel leaves here\n    ');
     }
     if (PT.mode === 't8') {
       const a = '    float u = vPav.x, v = vPav.y, dE = vPav.z, shW = vPav.w;', k = 'diffuseColor.rgb = col; diffuseColor.a = gPavA;';
@@ -2912,7 +2918,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (PT.swapped.size) { const was = PT.mode; PT.mode = 't0'; ptSwap(); PT.mode = was; }
     clearInterval(PT.timer); PT.timer = 0;
     PT.mode = mode;
-    const shaderMode = mode === 't1' || mode === 't2' || mode === 't5' || mode === 't8';
+    const shaderMode = mode === 't1' || mode === 't2' || mode === 't5' || mode === 't8' || mode === 't9';
     PT.key = shaderMode ? ':pavtest-' + mode : ''; PT.frag = shaderMode ? PT.cut : null;
     for (const m of MATS) {
       const U = m.uniforms, nm = m.userData.pavNM || (m.userData.pavNM = [U.uMarkN.value, U.uSegN.value]);
