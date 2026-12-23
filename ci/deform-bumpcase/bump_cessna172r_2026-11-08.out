@@ -1,0 +1,6 @@
+cessna172r_2026-11-08.json bumpRoll ms 2349.593995000003 total s 23.9 -> 20.0
+ governed by bumpRoll: 3 members; top (beam, tags, cls, Ft kN before->after, Fc before->after):
+   [109,"ENGL-ENGR","fus",12.35,12.35,2.63,2.91]
+   [110,"CGE-ENGL","fus",3.38,3.71,15.39,15.39]
+   [111,"CGE-ENGR","fus",3.38,3.71,15.39,15.39]
+exit 0 wall 53 s

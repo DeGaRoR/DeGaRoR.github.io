@@ -1,0 +1,7 @@
+job: deform-bumpcase (WORKER-10's helper)
+side: origin/claude/deform-tailgust-wip a9ac6c409af77b32a034e06626ecc78eedb682fe (detached worktree; node tools/build.js -> build de5cbf156323, never committed)
+runs from flyDiy/: bump_chk.js (VERBATIM as given) on the 8 cards, one at a time (runall.sh -> bump_<card>.out, run.log);
+  bump_gear.js (supplement: the LS4's gear members, bump off/on); roll.js none|nobump|bump (the 02/20 roll-out, see its header)
+02/20 roll: Game's gliders-p2 branch holds only outputs; its probe (tools/glider_probe.js) needs src/vehicle/vehicle_island.js and winch.js,
+  which are not on this side -> the fallback was used: the LS4 rolled at 28 m/s, throttle closed, on jolene's w2 from its touchdown point on its landing heading.
+nproc 4; node v22.24.0

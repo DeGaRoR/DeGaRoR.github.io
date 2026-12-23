@@ -1,0 +1,5 @@
+ls4_2026-11.json bumpRoll ms 2866.3512959999935 total s 63.5 -> 64.7
+ governed by bumpRoll: 1 members; top (beam, tags, cls, Ft kN before->after, Fc before->after):
+   [466,"FIN-VF","tail",1.42,1.42,0.04,0.05]
+ watch 477 TOWH-S2TR fus Ft 4.77 -> 4.77 Fc 1.70 -> 1.70 by winch75 / hookSideL
+exit 0 wall 140 s

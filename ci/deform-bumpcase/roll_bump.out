@@ -1,0 +1,12 @@
+MODE bump | cert attached (75.4 s) | w2 Jolene AFB 02/20 tdz 420.5,269.2 landHdg 1.9908 | nose hdg 1.9908 | V 28 de 0 | settle: yields 0 broken 0
+beam 477 caps: tension 32.15 kN, compression 32.15 kN; cls fus TOWH-S2TR
+  t 0 V 28.0 pitch 4.8 roll -0.0 cg h 0.51 nz -1.36 dist 0 surf 5 F477 0.00 kN
+  t 1 V 27.7 pitch 0.2 roll -0.0 cg h 0.56 nz 1.13 dist 28 surf 5 F477 0.01 kN
+  t 2 V 27.3 pitch 0.5 roll -0.0 cg h 0.72 nz 0.77 dist 56 surf 5 F477 0.00 kN
+  t 3 V 26.9 pitch 4.7 roll 0.0 cg h 0.77 nz 1.04 dist 83 surf 5 F477 -0.01 kN
+  t 4 V 26.7 pitch 0.7 roll -0.0 cg h 0.52 nz 1.68 dist 110 surf 5 F477 0.01 kN
+  t 5 V 26.4 pitch -0.3 roll -0.3 cg h 0.61 nz 0.73 dist 136 surf 5 F477 0.07 kN
+  t 6 V 26.0 pitch 1.4 roll -0.3 cg h 0.60 nz 1.03 dist 162 surf 5 F477 0.06 kN
+  t 7 V 25.7 pitch 2.1 roll -1.1 cg h 0.60 nz 0.87 dist 188 surf 5 F477 0.13 kN
+  t 8 V 25.1 pitch 4.8 roll -1.7 cg h 0.69 nz 0.82 dist 214 surf 5 F477 0.22 kN
+  t 9 V 24.4 pitch 4.6 roll -0.9 cg h 0.57 nz 0.98 dist 238 surf 5 F477 0.02 kN

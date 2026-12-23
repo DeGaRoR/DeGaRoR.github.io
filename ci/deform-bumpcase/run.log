@@ -1,0 +1,13 @@
+== builds/candidates/ls4_2026-11.json 477 05:42:57
+   [466,"FIN-VF","tail",1.42,1.42,0.04,0.05]
+ watch 477 TOWH-S2TR fus Ft 4.77 -> 4.77 Fc 1.70 -> 1.70 by winch75 / hookSideL
+exit 0 wall 140 s
+== builds/cub_2026-09-20_corrected.json  05:45:17
+cub_2026-09-20_corrected.json bumpRoll ms 1050.0584200000012 total s 9.4 -> 9.8
+ governed by bumpRoll: 0 members; top (beam, tags, cls, Ft kN before->after, Fc before->after):
+exit 0 wall 29 s
+== builds/cessna172r_2026-11-08.json  05:45:46
+   [110,"CGE-ENGL","fus",3.38,3.71,15.39,15.39]
+   [111,"CGE-ENGR","fus",3.38,3.71,15.39,15.39]
+exit 0 wall 53 s
+== builds/archaeopteryx_2026-11-10.json  05:46:39
