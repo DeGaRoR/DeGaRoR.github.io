@@ -1,5 +1,5 @@
 RUNNING ws547-5 on 5417de930: A 62 GATE lines printed so far
-last progress: [run_gates] 458/510 jobs done · running DMGGEAR 648 s
+last progress: [run_gates] 459/510 jobs done · running DMGDETERMINISM 770 s
 
 === COVERIDLE ===
 GATE COVERIDLE: PASS
