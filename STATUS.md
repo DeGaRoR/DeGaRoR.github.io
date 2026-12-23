@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-23 01:38Z
+# WORKER-2 status, 2026-12-23 01:51Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **heatadv-1**, started 01:13Z
-- **reds-pilotpage-1**, started 01:37Z
+- **heatadv-2**, started 01:50Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -714,16 +714,17 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - gsel-ff2 (* Garage, asked by A0: gsel_shot.js on claude/garage-car-4 cda789f72, no build; out.txt + chromium.png; Firefox launch failure is known) sent to HELPER-D (idle); out claude/ci-results-gsel-ff2
 - * Engines heat: heatadv-1 STOPPED at 01:37 (heatadv-2 replaces it; it was mid-run: HEATNET had printed FAIL (6) on 5a6b423c3, the rest not done; nothing pushed for it). heatadv-2 (HEATNET,COOL --jobs=1 on e34907ee8, built; summary with ALL of HEATNET's section incl. NEG lines + run.log) queued after reds-pilotpage-1 (running since 01:37). Then tracecert2-m
 - gsel-ff2 DONE on HELPER-D (* Garage/A0, cda789f72): claude/ci-results-gsel-ff2 ec251667a, GSEL SHOT: FAIL. Firefox could not launch (known). Chromium: 7 ok, 1 FAIL 'a greyed row is not picked (still Ferry dock, the list open)'. NOTE for * Garage, checked in the file here: gsel_shot.js line 47 has 's = await st();' AFTER the '//' comment, so it never runs; the check reads the state from before the click, so this FAIL is likely the test's own bug, not gsel.js
+- reds-pilotpage-1 DONE 01:50 (* A0 REDS, PILOTPAGE alone on master 8dec759d6): claude/ci-results-reds-pilotpage-1 bc1fd9c5b. The gate's own line says GATE PILOTPAGE: FAIL (4), but every row broke at 24.4 s on 'no page target' again (note.txt: 15.5 GB free, Chrome for Testing 158.0.8127.88). CAUSE, checked here: tour_real.js starts Chrome WITH a window (headless only under its --headless flag, the mock's plumbing check), and cloud boxes have no X server: Chrome prints 'Missing X server or $DISPLAY ... The platform failed to initialize. Exiting.' So this is an ENV failure of the box, not a verdict on the game. Xvfb and xvfb-run are installed here: on A0 REDS's word I can rerun it as 'xvfb-run -a <the same command>' (that changes the command, so not done unasked)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | heatadv-2 |  |
-| 2 | tracecert2-m |  |
+| 1 | tracecert2-m |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| reds-pilotpage-1 | 01:50 | end | reds-pilotpage-1: GATE PILOTPAGE: FAIL (4); PILOTPAGE alone on master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, --jobs=1, no build; verdict from the gate's own GATE line; gates.log whole; FAIL / THROW rows, word for word:; FAIL cabin_expert (w1 circuit, expert, 0.3 min): no report read (    at /workspace/wt/flyDiy/tools/rollout_perf.js:418:19 /     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)); FAIL cub_expert (HOME,w3, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target /     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 /     at proc |
 | car1-a | 01:13 | end | car1-a: branch DRIVE-TRIP: FAIL;VEHICLE: PASS;TOW: FAIL;TRAILER: PASS / master DRIVE-TRIP: PASS;VEHICLE: PASS;TOW: FAIL;TRAILER: PASS; car1-a (* Garage, WS-531): branch 2fe53f33d823f89a654784227d938a96cc545eeb (claude/garage-car-1) vs master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, both built here; verdicts from each check's own GATE line; full logs run.log (branch) and master.log; exits: build exit 0 == _drive_trip_check exit 1 == _vehicle_check exit 0 == _tow_check exit 1 == _trailer_check exit 0; GATE lines:; FAIL rows, word for word:; DRIVE-TRIP's TRIP / LANE / PLAIN / RUNWAY / CARPLACES  |
 | heatnet-4 | 00:13 | end | FAIL  PASS 4 / FAIL 2 / NO VERDICT 0; heatnet-4 (* Engines heat (cooling revamp)): ref e207beebc2b975b1c39636c4497293b49f2f660a (claude/engines-heat-wip, built here), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 HEATNET        PASS; L01 COOL           PASS; L01 COWL           PASS; L01 JOIN           PASS; L01 JOINPARITY     3 FAIL; L01 ARCHETYPES     PASS / PASS / FAIL (3) / FAIL (1); FAIL rows with their detail (the lines after eac |
 | red-missionfeas-m | 23:32 | end | FAIL  PASS 0 / FAIL 1 / NO VERDICT 0; red-missionfeas-m (* Pilot, the A side (master) of the MISSIONFEAS red): ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master 8dec759d6, no build), no build; one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 MISSIONFEAS    FAIL (2); FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate: |
