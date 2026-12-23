@@ -1,0 +1,6 @@
+HEAD 00dc5732617f36e918927e2b32c95abb0868614a, checked
+build exit 0
+roster.json from claude/ci-results-ws553-a9 a612d73d3
+apply exit 0
+CARDS run exit 0 (124 = cut at 5000 s)
+end 2026-12-23T11:23:17Z
