@@ -120,6 +120,19 @@ console.log('MONOTONE (5.2-4, the Cub)');
   ok(gill.hot.flow > big.hot.flow && gill.cdA >= big.cdA, 'gills on top pass more again (' + r3(gill.hot.flow) + ' kg/s) and cost drag (cdA ' + r3(big.cdA) + ' -> ' + r3(gill.cdA) + ' m2)');
   const none = withC({ exit: 0, gills: 0, scoop: 0, nacInlet: 0, ring: OK === 'ring' ? 0 : undefined, band: OK === 'ring' ? 0 : undefined });
   ok(none.hot.flow === 0 && none.hot.limit === 'outlet', 'a face and no way out: ' + r3(none.hot.flow) + ' kg/s through the fins, the margin ' + r3(none.hot.margin) + ', the limit ' + none.hot.limit);
+  // NEGATIVE-VERIFIED (A0 23 Dec: the rows changed to the ring must still catch a fault). WHY THEY CHANGED: with the advisory
+  // on, the join writes the ring, and the lowered bottom is part of it - the exit key is not read under a ring, so doubling
+  // or zeroing exit tested nothing (heat-impact-5: 0.595 -> 0.595 kg/s). THE MUTANTS: (a) the old row's key under a ring
+  // moves nothing - the row as it was would pass a solver that ignores every outlet; (b) the ring zeroed drops the flow - the
+  // row now watches the outlet that is read; (c) "no way out" that closes exit only leaves air through the ring - closing
+  // the ring and the band is what makes the case a face with no way out
+  if (OK === 'ring') {
+    const oldKey = withC({ exit: Math.max(0.01, 2 * (+S0.cooling.exit || 0)) }), ringOff = withC({ ring: 0 });
+    const halfShut = withC({ exit: 0, gills: 0, scoop: 0, nacInlet: 0 });
+    ok(oldKey.hot.flow === base.hot.flow, 'NEG (a): the exit key under a ring moves nothing (' + r3(oldKey.hot.flow) + ' kg/s) - why the row reads the ring');
+    ok(ringOff.hot.flow < base.hot.flow, 'NEG (b): the ring zeroed drops the flow (' + r3(base.hot.flow) + ' -> ' + r3(ringOff.hot.flow) + ' kg/s) - the row sees the outlet that is read');
+    ok(halfShut.hot.flow > 0, 'NEG (c): closing the exit alone leaves ' + r3(halfShut.hot.flow) + ' kg/s through the ring - why "no way out" closes the ring and the band');
+  }
 }
 
 console.log('RING AND BAND (H1b, WS-520 1/1b: the cowl outside its firewall, the gap\'s band)');
@@ -255,6 +268,13 @@ console.log('ADVISORY (heatAdvice on, heatNet off: shown, never deciding)');
     ok(adv && row && JSON.stringify(row.advice) === JSON.stringify(adv) && Math.abs(adv.margin - Math.round(N.hot.margin * 100) / 100) < 1e-9 && adv.limit === N.hot.limit && typeof adv.hint === 'string' && !A.cool.advice,
        n + ': the advice is the network\'s own verdict, on the climb row - ' + (adv ? adv.margin + ' ' + adv.level + ' (' + adv.limit + ')' + (adv.hint ? ': ' + adv.hint : '') : '(none)'));
     ok(!B.oil || !('advice' in B.oil), n + ': the cockpit\'s needle solves no advice (bench only)');
+    // NEGATIVE-VERIFIED: WHY BY VALUE - genCoolRows solves its own copy of the answer, so the row's advice is never the same
+    // object as the answer's (heat-impact-5's four reds were that identity test). THE MUTANTS: an advice off by 0.01, and a
+    // cooling row whose level moved, must both be seen
+    const mAdv = Object.assign({}, row && row.advice, { margin: ((row && row.advice && row.advice.margin) || 0) + 0.01 });
+    ok(JSON.stringify(mAdv) !== JSON.stringify(adv), n + ': NEG: an advice 0.01 off is told apart by value');
+    const mB = JSON.parse(JSON.stringify(B)); if (mB.rows[0]) mB.rows[0].level = mB.rows[0].level === 'fail' ? 'pass' : 'fail';
+    ok(JSON.stringify(strip(mB)) !== JSON.stringify(strip(A)), n + ': NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison');
   }
   R.heatAdvice = wasA;
 }
