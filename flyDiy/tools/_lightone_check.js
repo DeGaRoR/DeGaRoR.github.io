@@ -20,11 +20,14 @@
 //      -> none;
 //   U4 THE WORLD BEFORE ITS RIG: the guess (no hemisphere yet) is the built world's own layout, shadows off and on;
 //   U5 THE OFF SWITCH: ?lightone=0 adds nothing; booted world first (not LAB.gf) nothing either, ?lightone=1 forces it;
-//   U6 STICKY: a shed light that goes out (the stove hidden) gets a pad; neither key changes.
+//   U6 STICKY: a shed light that goes out (the stove hidden) gets a pad; neither key changes;
+//   S  every collector of shadow-casting lights in src/viewer skips the pads (Livery's census of c8f3ac9be: the roll-out's
+//      shadow warm-up let the world's dS pad in and linked 9 depth programs + 4 stand-in variants in the first frames).
 // PART P (a child process: the page itself in node, tools/_page_node.js, ~3-4 min, ~3.6 GB): dev.html at the '0 phone'
 // (laptop) preset, booted SHED FIRST as the real page boots (?boot=garagefirst: the node page boots world first), rolled out: at the shed (after the boot) and in flight, three's light fields of the shed's
 // scene and of the world's (a probe material compiled against each with renderer.compile's target scene) are EQUAL, the
-// pads are on, and the world's layout the boot guessed is the one it built.
+// pads are on, and the world's layout the boot guessed is the one it built; and the roll-out links no depth / distance
+// program in its first frames (the boot's 'landing' state: the laptop world casts nothing).
 // SELFTEST (every run): doctored twins must go red - a pad with light, a pad whose shadow updates, two keys that differ,
 // a page record whose two scenes differ.
 //
@@ -116,6 +119,14 @@ function padsDrawNothing(list, say) {
     (L.castShadow && (!L.shadow || L.shadow.autoUpdate !== false || L.shadow.needsUpdate !== false || L.shadow.map)));
   return (say || ok)(list.length > 0 && bad.length === 0, 'U2 the pads draw nothing: black, intensity 0, a pad\'s shadow never updated and no map made (' + list.length + ' pads)', bad.length ? bad.map(L => L.name).join(', ') : undefined);
 }
+// the shadow-light collectors: a line testing castShadow && <x>.shadow must name lightOnePad - but ground_material_cache.js's
+// probe, which matches three's shadow matrices in order (a pad among them) and binds null for a pad (three's empty texture)
+const COLLECTOR = /castShadow\s*&&\s*[\w.]*\.?shadow\b/, COLLECT_OK = { 'ground_material_cache.js': /lightOnePad\) return null/ };
+function checkCollectors(files, say) {
+  const bad = [];
+  for (const [n, src] of files) src.split('\n').forEach((l, i) => { if (COLLECTOR.test(l) && !/lightOnePad/.test(l) && !(COLLECT_OK[n] && COLLECT_OK[n].test(src))) bad.push(n + ':' + (i + 1)); });
+  return (say || ok)(bad.length === 0, 'S every shadow-light collector in src/viewer skips the pads (the depth warm-ups, the roll-out\'s shadow warm, SHED_SHADOW, shader_warm)', bad.length ? bad.join(', ') : undefined);
+}
 function sameKeys(kG, kW, what, say) { return (say || ok)(!!kG && lightFields(kG) === lightFields(kW), what, lightFields(kG) + ' / ' + lightFields(kW)); }
 
 function partU() {
@@ -178,6 +189,12 @@ function partU() {
     L1.api.lightOneSync(L1.hangarScene); L1.api.lightOneSync(L1.scene);
     ok(pads(L1.hangarScene).length + pads(L1.scene).length > 0, 'U5 ?lightone=1 turns it on whatever the boot order');
   }
+  // S: every collector of shadow-casting lights in src/viewer skips the pads (a pad casts in three's key, its map is never
+  // drawn: a pass that warms or caches it does work for nothing - the roll-out's first frames of c8f3ac9be)
+  {
+    const D = path.join(ROOT, 'src', 'viewer');
+    checkCollectors(fs.readdirSync(D).filter(n => /\.js$/.test(n)).map(n => [n, fs.readFileSync(path.join(D, n), 'utf8')]));
+  }
   // the selftest's twins on part U's instruments
   {
     const quiet = c => !!c, TH = require('../vendor/three.min.js'), T = new TH.PointLight(0xffffff, 1); T.name = 'lightOne:p';
@@ -186,6 +203,8 @@ function partU() {
     ok(!padsDrawNothing([S], quiet), 'SELFTEST red on a broken twin: a pad whose shadow updates (autoUpdate left on)');
     const k = 'standard,STANDARD,,highp,' + Array(31).fill('x').join(',') + ',0,1,3,6,0,0,0,0,1,0,0,0,0,0,1,4,0,0,0,0,0,0,0,1,8520723';
     ok(!sameKeys(k, k.replace(',0,1,3,6,0,0,0,', ',0,1,2,1,0,1,0,'), 'twin', quiet), 'SELFTEST red on a broken twin: two keys whose light fields differ');
+    // row S's instrument: a shadow-light collector that lets the pads in
+    ok(!checkCollectors([['twin.js', 'const ls = lights.filter(L => L.castShadow && L.shadow && L.shadow.mapSize);']], quiet), 'SELFTEST red on a broken twin: a shadow-light collector without the pad skip (the c8f3ac9be warm-up)');
   }
 }
 
@@ -198,6 +217,7 @@ async function pageRun(query, preset) {
   const probe = S => { const T = W.THREE, m = new T.MeshStandardMaterial(), o = new T.Mesh(new T.BoxGeometry(), m); R().compile(o, L1().camera(), S); const pr = R().properties.get(m).currentProgram; m.dispose(); return pr ? pr.cacheKey : null; };
   const snap = where => {
     const L = L1(), sc = L && L.scenes ? L.scenes() : null;
+    if (L && L.sync) L.sync();   // (a scene not drawn is synced when it next is: both now, as their next frames would)
     const keys = R().info.programs.map(p => p.cacheKey);
     const out = { where, programs: keys.length, twins: twins(keys), lightOne: L ? L.on : null, state: L ? L.state() : null };
     out.layouts = {}; for (const k of keys) { const f = lightFields(k); if (f) out.layouts[f] = (out.layouts[f] || 0) + 1; }   // (which light layouts the programs were linked under)
@@ -208,11 +228,18 @@ async function pageRun(query, preset) {
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 900000);
   await P.frames(10);
   const a = snap('shed');
+  // the roll-out's programs, each with the boot's state when three made it ('landing': the steps ran, the frames under
+  // the overlay - the census's "first frames"); three.info.programs is the array three pushes every new program into
+  const made = [], PR = R().info.programs, push = PR.push;
+  PR.push = function (...ps) { for (const p of ps) made.push({ state: W.BOOT ? W.BOOT.state : '?', kind: String(p.cacheKey).split(',')[0] }); return push.apply(this, ps); };
   W.document.getElementById('bGo').click();
   const done = () => { const T = W.FLYDIY_TRIPS, t = T && T[T.length - 1]; return !!(t && t.kind === 'rollout' && t.done && W.BOOT.state === 'gone'); };
   await P.until(() => (W.FLYDIY_TRIPS ? done() : W.BOOT.state === 'gone'), 900000);
   await P.frames(30);
   const b = snap('flight');
+  PR.push = push;
+  const inFrames = made.filter(m => m.state === 'landing');
+  b.rollout = { made: made.length, inFrames: inFrames.length, depthInFrames: inFrames.filter(m => m.kind === 'depth' || m.kind === 'distance').length, kinds: inFrames.map(m => m.kind).join(' ') };
   return { query, preset: preset || 'laptop', shed: a, flight: b, errors: P.errors.length };
 }
 function judgePage(rec, say) {
@@ -222,6 +249,10 @@ function judgePage(rec, say) {
     good = t(!!s.shed && s.shed === s.world, 'P ' + s.where + ': three\'s light fields of the shed\'s scene = the world\'s (one program per material)', s.shed + ' / ' + s.world) && good;
     good = t(s.pads && (s.pads.shed + s.pads.world) > 0, 'P ' + s.where + ': pads stand (the laptop shed and world differ on their own)', s.pads && ('shed ' + s.pads.shed + ', world ' + s.pads.world)) && good;
   }
+  // Livery's census of c8f3ac9be: the world's dS pad ran the roll-out's shadow warm-up in the first frames (9 depth programs
+  // and the stand-in's variants under the overlay). At this preset the world casts nothing: no depth / distance program there
+  const ro = rec.flight.rollout;
+  good = t(!!ro && ro.depthInFrames === 0, 'P roll-out: no depth / distance program first linked in the first frames (the laptop world casts nothing; a pad\'s map is never drawn)', ro ? ro.made + ' made in the roll-out, ' + ro.inFrames + ' in the first frames (' + (ro.kinds || '-') + ')' : 'no record') && good;
   return good;
 }
 
@@ -248,6 +279,8 @@ function judgePage(rec, say) {
       judgePage(rec);
       const twin = JSON.parse(JSON.stringify(rec)); twin.flight.world = twin.flight.world + 'x';
       ok(!judgePage(twin, c2 => !!c2), 'SELFTEST red on a broken twin: a page record whose two scenes key apart');
+      const twin2 = JSON.parse(JSON.stringify(rec)); twin2.flight.rollout = Object.assign({}, twin2.flight.rollout, { depthInFrames: 9 });
+      ok(!judgePage(twin2, c2 => !!c2), 'SELFTEST red on a broken twin: a roll-out that links depth programs in its first frames (c8f3ac9be)');
     }
   }
   console.log('GATE LIGHTONE: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));

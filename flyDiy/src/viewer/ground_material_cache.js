@@ -85,6 +85,7 @@
       if (!matrices || !matrices.value.length) continue;
       shadowUniforms[kind + 'ShadowMap'] = { value: matrices.value.map(matrix => {
         const light = shadowLights.find(light => light.shadow.matrix === matrix);
+        if (light && !light.shadow.map && light.userData && light.userData.lightOnePad) return null;   // (app.js lever A's zero pad: no map ever; null = three's empty shadow texture, as the frame binds it)
         if (!light || !light.shadow.map) throw Error('material cache: missing reference ' + kind + ' shadow map');
         const map = light.shadow.map;
         return map.texture.format === THREE.RGFormat ? map.texture : map.depthTexture || map.texture;

@@ -277,7 +277,8 @@ program on the scene's light counts, and the shed (key light + map, stove, five 
 map) differ. LIGHTKEY (`tools/_lightkey_check.js`, ~3 s) holds a VENDOR PATCH
 (`tools/three_light_key.js`, applied by `tools/vendor_three.js` like the shadow-array fallback): a program whose final text
 names no light-count macro (nor a SHADOWMAP token) is keyed without the counts (the sky, clouds, sprites, labels link once);
-`renderer.lightFreeKeys = false` / `?lightkey=0` is three as shipped; every text ON = OFF (bar two dead shadow-map defines).
+Per macro: a count is kept only when a macro that carries it is named (NUM_SPOT_LIGHT_COORDS carries the spot shadows /
+maps: MeshBasic / Points / Line no longer split on the aircraft's lights). `renderer.lightFreeKeys = false` / `?lightkey=0` is three as shipped; every text ON = OFF (bar two dead shadow-map defines).
 GATE LIGHTONE (FORK-LIGHTS lever A, 23 Dec, core; `tools/_lightone_check.js`, part U ~2 s + one page child ~4 min) is the
 other half, in app.js ('ONE LIGHT LAYOUT FOR BOTH SCENES', beside lever 2's aircraft stand-ins): zero pads (black, intensity
 0; a pad with a shadow never draws a map, and the depth warm-ups / SHED_SHADOW skip it by `userData.lightOnePad`) bring both
@@ -285,7 +286,8 @@ scenes to the union of their own lights, only where nothing unpaddable differs (
 maps the world never has: no pads) and never more than 8 a scene; before the world is built its layout is guessed from the
 rig render_world will build. Only when the shed boots first (LAB.gf, the real page; world first, the union would relink
 every world program) and the target never shrinks (a light that goes out gets a pad, not a new key). `?lightone=0` = lever 2
-alone, `?lightone=1` forces it; `FLYDIY_LIGHT_ONE.set(on)` switches the pads live (the per-pixel
+alone, `?lightone=1` forces it; every shadow-light collector skips the pads (row S: the roll-out's shadow warm-up once
+warmed a pad's never-drawn map in the first frames); `FLYDIY_LIGHT_ONE.set(on)` switches the pads live (the per-pixel
 A/B). `--census [--q 'boot=garagefirst...']` counts a page's programs and its light twins (keys equal but for the light fields;
 give boot=garagefirst, the node page boots world first).
 GATE MONOWHEEL (MONOWHEEL, core, ~10 min) is the single wheel's, the wingtip skid's and the nose skid's: the spec's flag

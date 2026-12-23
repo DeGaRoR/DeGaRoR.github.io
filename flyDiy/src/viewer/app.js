@@ -17949,6 +17949,7 @@
   }
   if (typeof window !== 'undefined') window.FLYDIY_LIGHT_ONE = { on: LIGHT_ONE, own: S => lightOneOwn(S), guess: () => lightOneWorldGuess(), scenes: () => ({ garage: hangarScene, world: scene }), camera: () => camera,
     set: on => { LONE.live = LIGHT_ONE && !!on; if (!LONE.live) { loneUnpad(hangarScene); loneUnpad(scene); } return LONE.live; },   // (the per-pixel A/B on one page: the pads off and on, live)
+    sync: () => { lightOneSync(hangarScene); lightOneSync(scene); },   // (GATE LIGHTONE's page part: both scenes as their next frames will have them)
     state: () => ({ on: LONE.live, target: LONE.target, why: LONE.why, walks: LONE.walks, walkMs: Math.round(LONE.walkMs * 10) / 10, max: LONE.max }) };   // (GATE LIGHTONE's page part reads it)
   function lonePadsFor(S, need) {
     let g = LONE.pads.get(S); const sig = LONE_PAD.map(k => need[k]).join(',');
@@ -25408,7 +25409,10 @@
     // it on the first slice, as it makes the real one: the same attachments, so the same draw-time variant) and puts the
     // light's map, size, update flags, matrix and camera back after: the frame's maps and their lookups stay as the last
     // frame left them (the sun's is drawn on the world's clock, the near one cached - a warm draw into them would stand)
-    const shadowLs = shadowW ? lights.filter(L => L.castShadow && L.shadow && L.shadow.mapSize) : [], scratch = new Map();
+    // (lever A's zero pads out: a pad casts in three's key but its map is never drawn - Livery's census of c8f3ac9be: the
+    // world's dS pad made this pass run in the roll-out's first frames, 9 depth programs and 4 of the stand-in's variants
+    // linked under the overlay for a map no frame draws; GATE LIGHTONE row S)
+    const shadowLs = shadowW ? lights.filter(L => L.castShadow && L.shadow && L.shadow.mapSize && !(L.userData && L.userData.lightOnePad)) : [], scratch = new Map();
     if (shadowW) SHADOW_WARM_LIGHTS = shadowLs.length;
     if (shadowW && !shadowLs.length) return Promise.resolve(0);
     const plain = shadowW ? (warmDrawSliced.plain || (warmDrawSliced.plain = new THREE.MeshBasicMaterial({ userData: { progOwner: 'engine / warm draw / stand-in (never visible)' } }))) : null;  // pre-ok: a warm draw's stand-in, never on screen
