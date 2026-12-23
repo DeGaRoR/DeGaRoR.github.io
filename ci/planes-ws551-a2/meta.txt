@@ -1,0 +1,11 @@
+job: planes-ws551-a2 (* Planes, WS-551: the fiche entry wiring (garage.js) since a1)
+ref: 1cb87c2c8c06e971c5a9d21d63bce1ada80a13f1 (claude/planes-ws551-1 1cb87c2c8, built here) in /workspace/wt
+build first, as asked: node tools/build.js in the worktree; never committed or pushed
+cmd (from flyDiy/, capped at 4 h outside): node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=UISMOKE,GARAGEFIRST,GARAGEBUGS,BOOT,CTXRESTORE,COMMITHYGIENE
+a gate whose section shows a killed child or has no GATE line runs once more alone (--jobs=1): L01_rerun_<GATE>.log
+start: 2026-12-23T07:29:37Z
+origin/master fetched fresh: 30bc6dbc9c454b9a806e1f44de43fb22984d394e
+HEAD 1cb87c2c8c06e971c5a9d21d63bce1ada80a13f1, checked (/workspace/wt)
+build: ===== EXIT 0 2026-12-23T07:29:41Z
+memory kills during the line: 0
+end: 2026-12-23T07:32:26Z

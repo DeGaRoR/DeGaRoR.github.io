@@ -1,0 +1,15 @@
+DONE  PASS 6 / FAIL 0 / NO VERDICT 0
+planes-ws551-a2 (* Planes, WS-551: the fiche entry wiring (garage.js) since a1): ref 1cb87c2c8c06e971c5a9d21d63bce1ada80a13f1 (claude/planes-ws551-1 1cb87c2c8, built here), built here first (not committed); one line from flyDiy/ (lines.txt)
+verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
+
+L01 UISMOKE        PASS
+L01 GARAGEFIRST    PASS
+L01 GARAGEBUGS     PASS
+L01 BOOT           PASS
+L01 CTXRESTORE     PASS
+L01 COMMITHYGIENE  PASS
+
+== L01.log: ===== LINE 1/1 2026-12-23T07:29:41Z: node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=UISMOKE,GARAGEFIRST,GARAGEBUGS,BOOT,CTXRESTORE,COMMITHYGIENE -> ===== EXIT 0 2026-12-23T07:32:26Z
+
+FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:
+  none
