@@ -1,4 +1,4 @@
-IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 43 PASS, 8 FAIL, 39 PENDING, 1 3, 3 SKIPPED-BROWSER (rows = gates and shards).
+IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 53 PASS, 13 FAIL, 27 PENDING, 1 3, 3 SKIPPED-BROWSER (rows = gates and shards).
 Verdict = each gate's / shard's own GATE line. No GATE line = NO VERDICT; a timeout cut = CUT; an OOM kill gets one re-run alone.
 
 gate/shard        | verdict
@@ -52,18 +52,21 @@ JOINPARITY        | 3
 LEAVES            | PASS
 LIVERYFRAME       | PASS
 LIVERYSET         | PASS
-LIVERYSTICKERS    | PENDING
-LOAD              | PENDING
-MEDIA             | PENDING
-MISSIONFEAS       | PENDING
-MISSIONS          | PENDING
-MUDCOAT           | PENDING
-NACLAG            | PENDING
-NAMES             | PENDING
-NEWPLANE          | PENDING
-OPENORDER         | PENDING
-PARTS             | PENDING
-PERFBENCH         | PENDING
+LIVERYSTICKERS    | PASS
+LOAD              | PASS
+MEDIA             | PASS
+MISSIONFEAS       | FAIL
+MISSIONS          | PASS
+MUDCOAT           | PASS
+NACLAG            | PASS
+NAMES             | PASS
+NEWPLANE          | PASS
+OPENORDER/0 of 4  | FAIL
+OPENORDER/1 of 4  | FAIL
+OPENORDER/2 of 4  | FAIL
+OPENORDER/3 of 4  | FAIL
+PARTS             | PASS
+PERFBENCH         | PASS
 PHONEFX           | PENDING
 PHONETRIP         | PENDING
 PILLAR            | PENDING
@@ -148,6 +151,26 @@ PHONETAP          | SKIPPED-BROWSER (page_rig.js, a browser gate; not run)
 [LEAVES] GATE LEAVES: PASS
 [LIVERYFRAME] GATE LIVERYFRAME: PASS
 [LIVERYSET] GATE LIVERYSET: PASS
+[LIVERYSTICKERS] GATE LIVERYSTICKERS: PASS
+[LOAD] GATE LOAD: PASS
+[MEDIA] GATE MEDIA: PASS
+[MISSIONFEAS] GATE MISSIONFEAS: FAIL (2)
+[MISSIONS] GATE MISSIONS: PASS
+[MUDCOAT] GATE MUDCOAT: PASS
+[NACLAG] GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
+[NACLAG] GATE NACLAG: PASS
+[NAMES] GATE NAMES: PASS
+[NEWPLANE] GATE NEWPLANE: PASS
+[OPENORDER/0 of 4] GATE OPENORDER [shard 0/4]: 36 rows
+[OPENORDER/0 of 4] GATE OPENORDER: FAIL (2)
+[OPENORDER/1 of 4] GATE OPENORDER [shard 1/4]: 36 rows
+[OPENORDER/1 of 4] GATE OPENORDER: FAIL (3)
+[OPENORDER/2 of 4] GATE OPENORDER [shard 2/4]: 36 rows
+[OPENORDER/2 of 4] GATE OPENORDER: FAIL (1)
+[OPENORDER/3 of 4] GATE OPENORDER [shard 3/4]: 36 rows
+[OPENORDER/3 of 4] GATE OPENORDER: FAIL (2)
+[PARTS] GATE PARTS: PASS
+[PERFBENCH] GATE PERFBENCH: PASS
 [PILOT/0 of 3] GATE PILOT: PASS
 [PILOT/1 of 3] GATE PILOT: PASS
 [PILOT/2 of 3] GATE PILOT: PASS
@@ -379,6 +402,29 @@ FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-l
 FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
 FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
 FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+-- MISSIONFEAS --
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (913.6 m)
+-- OPENORDER/0 of 4 --
+  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+-- OPENORDER/1 of 4 --
+  FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+-- OPENORDER/2 of 4 --
+  FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+-- OPENORDER/3 of 4 --
+  FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+  FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+-- PERFBENCH --
+FAIL 1 the game menu's row "Benchmark"
+  FAIL 1 the resume disarms first (a reload in the run starts nothing)
+  FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+  FAIL 2 until.stoppedAt: STOPPED on that strip
+  FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+  FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+  FAIL 6 cold AND warm: a second launch with the cache kept
 
 ==== totals ====
-PASS: 43, FAIL: 8, PENDING: 39, 3: 1, SKIPPED-BROWSER: 3  (94 rows)
+PASS: 53, FAIL: 13, PENDING: 27, 3: 1, SKIPPED-BROWSER: 3  (97 rows)
