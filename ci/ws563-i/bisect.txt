@@ -1,2 +1,4 @@
 BISECT a:stearman: alone 2ede29ff551d, after 1 card(s) b43034985ef9, 17 candidate keys: CAGE_ACCESS CAGE_BRACE CAGE_COOL_HEADS CAGE_COOL_OPEN CAGE_COWL CAGE_COWL_SHELLS CAGE_DATUM CAGE_DOORSWING CAGE_ENG CAGE_FIN CAGE_GEAR CAGE_HINGE CAGE_LIGHT CAGE_MEMBERS CAGE_STAB CAGE_WING CAGE_WING_BAY
   deleting every candidate does NOT give the alone reading (the carry-over is elsewhere: module state)
+BISECT a:chinook: alone 99828c324d24, after 1 card(s) abc13a861448, 17 candidate keys: CAGE_ACCESS CAGE_BRACE CAGE_COOL_HEADS CAGE_COOL_OPEN CAGE_COWL CAGE_COWL_SHELLS CAGE_DATUM CAGE_DOORSWING CAGE_ENG CAGE_FIN CAGE_GEAR CAGE_HINGE CAGE_LIGHT CAGE_MEMBERS CAGE_STAB CAGE_WING CAGE_WING_BAY
+  deleting every candidate does NOT give the alone reading (the carry-over is elsewhere: module state)

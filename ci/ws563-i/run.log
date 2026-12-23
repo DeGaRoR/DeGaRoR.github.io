@@ -18,3 +18,8 @@ tools/flight_core.js (5260.9 KB), index.html (21351.9 KB), dev.html (154.1 KB), 
 --bisect a:stearman exit 0
 
 ##### G1 exit 0 (2026-12-23T22:29:55Z)
+
+##### G2 (2026-12-23T22:30:03Z): cd /workspace/wt-ws563-i && cd flyDiy && node --max-old-space-size=4096 tools/_ws563_alone_probe.js --bisect a:chinook >> /workspace/worker6/ws563-i-files/bisect.txt; echo "--bisect a:chinook exit $?"
+--bisect a:chinook exit 0
+
+##### G2 exit 0 (2026-12-23T22:30:35Z)
