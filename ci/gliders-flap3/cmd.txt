@@ -1,0 +1,1 @@
+export FLYDIY_JOIN_NOCACHE=1; mkdir -p ci/gliders-flap3; node tools/glider_polar.js archae --V=14 2>&1 | tee ci/gliders-flap3/archae.log | grep -E "^PLANE|TRIM|^LANDING FLAP" | cut -c1-400

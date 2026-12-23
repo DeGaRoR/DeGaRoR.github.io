@@ -1,0 +1,13 @@
+PLANE archae mass 165.9 kg, S 12.81 m^2, span 13.00 m, AR 13.2, Vs 11.57 m/s, stall AoA 15.7 deg
+AXIAL ROWS (CdA m^2): swet 8.2563, L 5.5469, frontal 0.6121, vol 1.1362, f 6.2831, FF 1.2576, boxK 1.0582, cdWet 0.0140, body 0.1538, screen 0.0250, junct 0.0210, gear 0.0182, stol 0.0077, axial 0.2436
+  TRIM appr {"ldg":1,"deAppr":-0.3129,"budget":0.1543,"VAppr":15.1637,"VsFlap":10.5821}
+  TRIM notch {"f":0.5,"VsF":11.0349,"Vf":15.8126,"de":-0.035,"deF":0.3739,"budget":0.1543,"ok":false}
+  TRIM notch {"f":0.25,"VsF":11.2584,"Vf":16.1329,"de":0.0204,"deF":0.4176,"budget":0.18,"ok":false}
+  TRIM notch {"f":0.1,"VsF":11.3998,"Vf":16.3355,"de":0.0531,"deF":0.442,"budget":0.18,"ok":false}
+  TRIM notch {"f":0.05,"VsF":11.4493,"Vf":16.4063,"de":0.0638,"deF":0.4496,"budget":0.18,"ok":false}
+  TRIM appr-flapless {"de0":0.0693,"Va0":16.5771}
+LANDING FLAP {"flaps":{"to":0.25,"ldg":0,"rate":0.25,"dCl0":0.95,"dCd0":0.055,"dAStall":0.02,"dCm0":-0.2375},"deAppr":0.0693,"landsFlapless":true,"VsFlap":11.5684,"VAppr":16.5771}
+FLAP 0.00 (clean)
+SHAKEDOWN {"Vs":11.44,"LD":15.95,"LDbest":17.28,"VbestLD":15.12,"VsFlap":10.63,"VsRatio":0.92}
+   V    CL     L/D   sink   CdA total  axial  surfaces  (elliptic induced e0.9)  surf-minus-induced (the profile)
+ 14.0  1.058   17.1   0.82    0.7912  0.2436   0.5476        0.3848          0.1629  (CD0-ish 0.0127)
