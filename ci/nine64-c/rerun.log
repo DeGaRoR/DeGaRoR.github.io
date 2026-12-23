@@ -40,3 +40,20 @@ BATTERY: FAIL — never deliver red.
 [run_gates] 0/4 jobs done · running TOUR/1 571 s, TOUR/0 571 s, TOUR/2 571 s, TOUR/3 571 s
 ##### STOPPED by WORKER-7 at 2026-12-23T00:54:13Z after 582 s: the PRIORITY job a0-hp3b-bw3 (A0 Assist) takes the machine; TOUR is rerun whole after it
 RERUN BATCH DONE (stopped)
+##### RERUN TOUR --jobs=4 (run_gates_long.js = run_gates.js with the default timeout 1800_000 -> 10800_000; a row's own timeout stays), start 2026-12-23T03:31:00Z
+##### cmd: cd flyDiy && node --max-old-space-size=3500 tools/run_gates_long.js --no-build --verbose --jobs=4 --only=TOUR
+[run_gates] 0/4 jobs done · running TOUR/1 30 s, TOUR/0 30 s, TOUR/2 30 s, TOUR/3 30 s
+[run_gates] 0/4 jobs done · running TOUR/1 60 s, TOUR/0 60 s, TOUR/2 60 s, TOUR/3 60 s
+[run_gates] 0/4 jobs done · running TOUR/1 90 s, TOUR/0 90 s, TOUR/2 90 s, TOUR/3 90 s
+[run_gates] 0/4 jobs done · running TOUR/1 120 s, TOUR/0 120 s, TOUR/2 120 s, TOUR/3 120 s
+[run_gates] 0/4 jobs done · running TOUR/1 150 s, TOUR/0 150 s, TOUR/2 150 s, TOUR/3 150 s
+[run_gates] 0/4 jobs done · running TOUR/1 180 s, TOUR/0 180 s, TOUR/2 180 s, TOUR/3 180 s
+[run_gates] 0/4 jobs done · running TOUR/1 210 s, TOUR/0 210 s, TOUR/2 210 s, TOUR/3 210 s
+[run_gates] 0/4 jobs done · running TOUR/1 240 s, TOUR/0 240 s, TOUR/2 240 s, TOUR/3 240 s
+[run_gates] 0/4 jobs done · running TOUR/1 270 s, TOUR/0 270 s, TOUR/2 270 s, TOUR/3 270 s
+[run_gates] 0/4 jobs done · running TOUR/1 300 s, TOUR/0 300 s, TOUR/2 300 s, TOUR/3 300 s
+[run_gates] 0/4 jobs done · running TOUR/1 330 s, TOUR/0 330 s, TOUR/2 330 s, TOUR/3 330 s
+[run_gates] 0/4 jobs done · running TOUR/1 360 s, TOUR/0 360 s, TOUR/2 360 s, TOUR/3 360 s
+[run_gates] 0/4 jobs done · running TOUR/1 390 s, TOUR/0 390 s, TOUR/2 390 s, TOUR/3 390 s
+[run_gates] 0/4 jobs done · running TOUR/1 420 s, TOUR/0 420 s, TOUR/2 420 s, TOUR/3 420 s
+[run_gates] 0/4 jobs done · running TOUR/1 450 s, TOUR/0 450 s, TOUR/2 450 s, TOUR/3 450 s
