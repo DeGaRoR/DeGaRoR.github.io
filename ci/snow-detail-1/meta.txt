@@ -1,0 +1,4 @@
+branch 89a7803452ecc6946e59edf876d4300e84d4245c, master 099066c8f57582858efb8130f9151e255a528e32; each: node tools/build.js (uncommitted)
+UTC: branch 17:15:16-17:35, master 17:35-17:54:09
+nproc 4, node v22.24.0
+commands (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=GROUNDLIB,KTX2,MEDIA,LOOKS,LIGHT,BLDLIGHT,DMGSCAR,PAVEMENT,PREMISES,WATERRAMP,GREENGRASS,GFX   (SPLAT left out: browser)

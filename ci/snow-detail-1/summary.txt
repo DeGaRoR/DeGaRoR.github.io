@@ -1,7 +1,20 @@
-PARTIAL snow-detail-1: part 1 (branch) done; part 2 (master 099066c8f) running since 17:35Z.
-merge-check 89a7803452ecc6946e59edf876d4300e84d4245c (claude/snow-detail-1 d56b4a8d23 on hotfix 4 099066c8f5; test only), built here, uncommitted.
-branch: 11 PASS (GROUNDLIB, KTX2, MEDIA, LOOKS, LIGHT, BLDLIGHT, PAVEMENT, PREMISES, WATERRAMP, GREENGRASS, GFX), DMGSCAR FAIL (2 of 111), SPLAT SKIPPED-BROWSER (its file loads a browser rig; this worker is node only).
-DMGSCAR FAIL rows:
+DONE snow-detail-1 parts 1-2: NO branch-only red. The branch and master 099066c8f give the same verdicts: 11 PASS, DMGSCAR FAIL (2 of 111) with the same 2 rows on both, SPLAT SKIPPED-BROWSER. Part 3 (the core tier) is still to come: see the end.
+merge-check 89a7803452ecc6946e59edf876d4300e84d4245c (claude/snow-detail-1 d56b4a8d23 on hotfix 4 099066c8f5; test only, never merged) vs master 099066c8f57582858efb8130f9151e255a528e32; both built here, uncommitted.
+gate         branch            master            rows
+GROUNDLIB    PASS              PASS
+KTX2         PASS              PASS
+MEDIA        PASS              PASS
+LOOKS        PASS              PASS
+LIGHT        PASS              PASS
+BLDLIGHT     PASS              PASS
+DMGSCAR      FAIL (2 of 111)   FAIL (2 of 111)   the same 2 rows, word for word (diff empty):
   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
-Part 3 (the core tier on 89a7803452) comes after the PILOTMATRIX bisect for A0 REDS (~3 h); core.txt and core_gates.txt will grow with partial pushes.
+PAVEMENT     PASS              PASS
+PREMISES     PASS              PASS
+WATERRAMP    PASS              PASS
+GREENGRASS   PASS              PASS
+SPLAT        SKIPPED-BROWSER   SKIPPED-BROWSER   its file loads a browser rig; this worker is node only
+GFX          PASS              PASS
+totals: branch 11 PASS / 1 FAIL / 0 NO VERDICT / 1 SKIPPED; master the same.
+Part 3, the core tier on 89a7803452: 425 node-only core gates (31 SKIPPED-BROWSER, CARDS among them because its part D is a browser; 3 SKIPPED-TIMING). It runs after the PILOTMATRIX bisect for A0 REDS (started 17:54Z, ~3 h), in chunks; core.txt and core_gates.txt grow with each push.
