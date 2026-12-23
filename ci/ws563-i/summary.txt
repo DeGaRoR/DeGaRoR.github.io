@@ -1,4 +1,4 @@
-RUNNING ws563-i
+RUNNING ws563-i: batch 1 of 4 since 2026-12-23T22:29:18Z
 G1 (running)
    --bisect a:stearman exit 0
 G2 (not run yet)
