@@ -166,3 +166,22 @@
 [run_gates] 5/492 jobs done · running INSTANT 326 s, MONOWHEEL 326 s
 [run_gates] 5/492 jobs done · running INSTANT 356 s, MONOWHEEL 356 s
 [run_gates] 6/492 jobs done · running INSTANT 386 s, FINALCLEAR 1 s, PHONETRIP 1 s
+[run_gates] 6/492 jobs done · running INSTANT 416 s, FINALCLEAR 31 s, PHONETRIP 31 s
+[run_gates] 6/492 jobs done · running INSTANT 446 s, FINALCLEAR 61 s, PHONETRIP 61 s
+[run_gates] 6/492 jobs done · running INSTANT 476 s, FINALCLEAR 91 s, PHONETRIP 91 s
+[run_gates] 6/492 jobs done · running INSTANT 506 s, FINALCLEAR 121 s, PHONETRIP 121 s
+[run_gates] 6/492 jobs done · running INSTANT 536 s, FINALCLEAR 151 s, PHONETRIP 151 s
+[run_gates] 7/492 jobs done · running INSTANT 566 s, PHONETRIP 181 s, ENGUNITS 22 s
+[run_gates] 7/492 jobs done · running INSTANT 596 s, PHONETRIP 211 s, ENGUNITS 52 s
+[run_gates] 7/492 jobs done · running INSTANT 626 s, PHONETRIP 241 s, ENGUNITS 82 s
+[run_gates] 7/492 jobs done · running INSTANT 656 s, PHONETRIP 271 s, ENGUNITS 112 s
+[run_gates] 7/492 jobs done · running INSTANT 686 s, PHONETRIP 301 s, ENGUNITS 142 s
+[run_gates] 7/492 jobs done · running INSTANT 716 s, PHONETRIP 331 s, ENGUNITS 172 s
+[run_gates] 7/492 jobs done · running INSTANT 746 s, PHONETRIP 361 s, ENGUNITS 202 s
+[run_gates] 7/492 jobs done · running INSTANT 776 s, PHONETRIP 391 s, ENGUNITS 232 s
+[run_gates] 7/492 jobs done · running INSTANT 806 s, PHONETRIP 421 s, ENGUNITS 262 s
+[run_gates] 8/492 jobs done · running PHONETRIP 451 s, ENGUNITS 292 s, ROUNDTRIP 22 s
+[run_gates] 8/492 jobs done · running PHONETRIP 481 s, ENGUNITS 322 s, ROUNDTRIP 52 s
+[run_gates] 8/492 jobs done · running PHONETRIP 511 s, ENGUNITS 352 s, ROUNDTRIP 82 s
+[run_gates] 9/492 jobs done · running ENGUNITS 382 s, ROUNDTRIP 112 s, FLIGHTSCRIPT 18 s
+[run_gates] 9/492 jobs done · running ENGUNITS 412 s, ROUNDTRIP 142 s, FLIGHTSCRIPT 48 s
