@@ -1,0 +1,31 @@
+RUNNING a0-3b-final-1: 3 lines done
+
+DONE a0-3b-final-1: PASS 7 / FAIL 0 / NO VERDICT 9
+# per gate: the verdict from its own GATE line(s), its wall time from run_gates' table, every FAIL row word for word
+  BUILT        PASS                                     3.6 s
+  COMMITHYGIENE PASS                                     2.9 s
+  FREIGHT      PASS                                     96.2 s
+  POD          PASS                                     127.2 s
+  SIMWORKER    PASS                                     82.2 s
+  DMGPOD       PASS                                     61.6 s
+  SNAPSHOTS    PASS                                     0.0 s
+  PLANELISTS   NO VERDICT                               (no time in the table)
+  LIVERYSET    NO VERDICT                               (no time in the table)
+  GPSFACE      NO VERDICT                               (no time in the table)
+  ENGCONFIG    NO VERDICT                               (no time in the table)
+  COOL         NO VERDICT                               (no time in the table)
+  FINALCLEAR   NO VERDICT                               (no time in the table)
+  APSMOOTH     NO VERDICT                               (no time in the table)
+  ARCHETYPES   NO VERDICT                               (no time in the table)
+  BENCH        NO VERDICT                               (no time in the table)
+
+# run_gates' own table, whole:
+COMMITHYGIENE PASS     2.9 s
+SIMWORKER PASS    82.2 s
+POD       PASS   127.2 s
+DMGPOD    PASS    61.6 s
+SNAPSHOTS PASS     0.0 s
+FREIGHT   PASS    96.2 s
+BUILT     PASS     3.6 s
+total            373.7 s
+wall             240.1 s  (jobs 2)

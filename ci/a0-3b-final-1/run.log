@@ -1,0 +1,21 @@
+HEADCHECK git rev-parse HEAD = 2a2269aaa618cdaee3b6530a615b117cc50a9407 = the job's ref 2a2269aaa618cdaee3b6530a615b117cc50a9407
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T03:31:04Z)
+=== CMD 2026-12-23T03:31:04Z: O=$PWD/ci/a0-3b-final-1; mkdir -p $O; cd flyDiy; echo "LINE 1/5 start $(date -u +%T): git fetch -q origin master:refs/remotes/origin/master; the HEAD check"; git fetch -q origin master:refs/remotes/origin/master; test "$(git rev-parse HEAD)" = "2a2269aaa618cdaee3b6530a615b117cc50a9407" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }; echo "LINE 1 exit 0"
+LINE 1/5 start 03:31:04: git fetch -q origin master:refs/remotes/origin/master; the HEAD check
+HEAD checked
+LINE 1 exit 0
+=== CMD exit=0 2026-12-23T03:31:04Z
+=== CMD 2026-12-23T03:31:04Z: O=$PWD/ci/a0-3b-final-1; cd flyDiy; echo "LINE 2/5 start $(date -u +%T): the run_gates_long.js copy (timeout 10800 s; not committed)"; node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"; e=$?; echo "LINE 2 exit $e"
+LINE 2/5 start 03:31:05: the run_gates_long.js copy (timeout 10800 s; not committed)
+LINE 2 exit 0
+=== CMD exit=0 2026-12-23T03:31:05Z
+=== CMD 2026-12-23T03:31:05Z: O=$PWD/ci/a0-3b-final-1; cd flyDiy; echo "LINE 3/5 start $(date -u +%T): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE,FREIGHT,POD,SIMWORKER,DMGPOD,SNAPSHOTS"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE,FREIGHT,POD,SIMWORKER,DMGPOD,SNAPSHOTS > $O/L03.log 2>&1; e=$?; grep -E '^GATE [A-Z0-9_-]+: ' $O/L03.log | cut -c1-80; echo "LINE 3 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"; bash /tmp/claude-0/s/347597138356/scratchpad/q/a3f_push.sh
+LINE 3/5 start 03:31:05: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE,FREIGHT,POD,SIMWORKER,DMGPOD,SNAPSHOTS
+GATE COMMITHYGIENE: PASS
+GATE SIMWORKER: PASS
+GATE POD: PASS
+GATE DMGPOD: PASS
+GATE SNAPSHOTS: PASS
+GATE FREIGHT: PASS
+GATE BUILT: PASS
+LINE 3 exit 0 | memory kills 0
