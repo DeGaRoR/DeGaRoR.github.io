@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 05:48Z
+# WORKER-2 status, 2026-12-23 05:55Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -749,6 +749,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - HELPER-C declined ws556-pick-1 and a0-dc3-m1 (its brief allows only jobs_C.txt, now done); both moved to HELPER-D: car4-f (running) -> reds-rt-noderived -> a0-dc3-m1 -> ws556-pick-1 -> skinvar-1. a0-dc3-m1 will NOT be on dc3v3-b's machine as its file asks (HELPER-C's); the summary says so
 - HELPER-D's container rebooted ~05:11: car4-f (running since 04:13) lost before any push; restarted from scratch 05:13:53, about an hour late. pick_probe.js read by D: reads the card, boots the page in node (_page_node.js), casts rays, writes its JSON: nothing more. ws556-pick-1: EDITOR is not a gate id on 8e52e7504 (listed as missing)
 - ws556-pick-1 DROPPED (* Planes fleet fixes, 05:46: A0 moved it to another worker); HELPER-D told before it started; nothing pushed to claude/ci-results-ws556-pick-1. HELPER-D's queue: car4-f -> reds-rt-noderived -> a0-dc3-m1 -> skinvar-1
+- car4-f DONE on HELPER-D (* Garage, A0's CAR lane; 4491e7d35 vs master 8dec759d6): claude/ci-results-car4-f 9d6292bbc (two summary-correction commits after 963f18151; 9d6292bbc is right). PASS 27 / FAIL 5 (ENV 2). Branch-only red: BENCH 'FAIL every row has an explanation: missing chassis, engine, at the wheels, not carried'. Both sides: BENCHTIME (cessna172r wing loading 8426 ms B / 8838 ms M, limit 8000), DESIGNCHECK ('200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)'), PHONETAP ENV (SwiftShader, no real GPU). DRIVE-TRIP's CAR-CARD row ok on B, absent on M. HELPER-D now on reds-rt-noderived (05:52)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
