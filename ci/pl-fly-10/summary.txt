@@ -1,6 +1,18 @@
-CREWSEATS PENDING (not run yet)
-UISMOKE-PHONE PENDING (not run yet)
-UISMOKE-PHONEFLY PENDING (not run yet)
-PHONETRIP PENDING (not run yet)
-FLOWNBAKE PENDING (not run yet)
-COMMITHYGIENE PENDING (not run yet)
+DONE pl-fly-10 (Perf Lead / FORK-FLY): FLYHAND NO VERDICT (CUT: the 40-min timeout killed _flyhand_check.js, exit 124, no GATE FLYHAND line; 1 FAIL row before the cut: KBB 'the hit came BEFORE the body'); the 6 gates all PASS
+
+ref 4b8992c9a036cfb1ff042503cefe565216f95cb9 (claude/perf-flyload-kbb), built here (node tools/build.js, uncommitted, never pushed; build e08418242939).
+
+== timeout 2400 node --max-old-space-size=8192 tools/_flyhand_check.js (07:41:22 -> exit 124 at 08:21Z; its full stdout up to the cut is in run.log): 34 PASS rows, 1 FAIL row(s), no GATE line.
+FAIL rows, word for word:
+  FAIL KBB: both on, the hit came BEFORE the body - no seat wait (early undefined, flown, censusNC, snap or bodies, compared in 0 ms, wait {"waited":100,"timedOut":false,"ran":true,"fresh":true,"pendAfter":false,"bodies":"edCrew1:ch20","t":103})
+The last row before the cut:
+  PASS KBB: ...and flies what the page of before flies with that fetch failing, byte-identical (70a8069374d5878cfe00 / 70a8069374d5878cfe00)
+
+== run_gates --no-build --jobs=2, each gate's own GATE line:
+  GATE UISMOKE-PHONE: PASS
+  GATE UISMOKE-PHONEFLY: PASS
+  GATE PHONETRIP: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE CREWSEATS: PASS
+  GATE FLOWNBAKE: PASS
+  FAIL rows in the gates: none.
