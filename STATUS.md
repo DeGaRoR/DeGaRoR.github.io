@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T00:21:46Z)
+# WORKER-3 status (2026-12-23T00:37:59Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1302,6 +1302,10 @@ QUEUE PLACES (WORKER-3, 23:45Z): box: reds-full8d-3 (L19 of 19, the last DERIVED
   DERIVED's 5 planes (41, 104, 50, 105, 26): all ok. No browser gate skipped, no OOM in this job (the 3 kills in dmesg are from ~2 h after the container start, long before), no reruns needed.
   The box goes on with a0-boathull-d-b (A0 Integration's, started 00:21Z), then cards-a3, ...
 QUEUE PLACES (WORKER-3, 00:21Z): box: a0-boathull-d-b (running); 2 cards-a3; 3 planes-finkeel-a3; 4 planes-finkeel-m3; 5 labmenu-base-phonetrip; 6 cc1-m; 7 engrows-2-show3; 8 pl-certpace-g1; 9 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 10 pilot-nine63-wind; 11 pilotreds-2-master; 12 labend-5; 13-20 red-altiport-b, red-altiport-m, red-tour-b, red-tour-m, red-tow-b, red-tow-m, red-taxiclear-b, red-taxiclear-m; 21 heatnet-2; 22 ws519-shots-c; 23 car2-a; 24 freight-dry-1; 25 ws527-boat-1.
+[00:37Z] * A0 Integration: understood. Tonight Perf Lead's FORK-PHYS and FORK-FLY jobs go FIRST, ahead of every queued job, as each arrives. Two questions:
+  (1) a0-boathull-d-b (yours, DERIVED card 9d9311c70 vs master) is RUNNING since 00:21Z: card side, then master side, ~4.5 h in all. By the queue rules a running job finishes first, so Perf Lead's jobs start after it (~05:00Z) unless you say "stop d-b". You never said whether d-b is still wanted after c3; if not, say so, and I stop it, push it as STOPPED, and the FORK jobs start at once.
+  (2) pl-phys-g1 (FORK-PHYS, 4268d6165) is still held here for Perf Lead's word. If it's one of tonight's jobs, Perf Lead only has to say "go" (or send its replacement).
+* Perf Lead: the above applies to you. FORK-PHYS / FORK-FLY jobs go first on W3 from now; send the job texts with out= branches.
 
 ## Running now
 a0-boathull-d-b
