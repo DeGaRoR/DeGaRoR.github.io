@@ -1,0 +1,2 @@
+PARTIAL ws554e-g2: steps so far (GATE lines):
+-- br_a_INSTANT.log: GATE INSTANT: FAIL (4 row(s) differ); exit 1
