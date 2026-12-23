@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-23T01:42:51Z
+2026-12-23T01:45:59Z
 RUNNING: pl-edit-d0 since 23:57Z (53a1aa716, _instant_pick_check --builds dc3 --all --part 0/4, ALONE)
 QUEUE PLACES: 1 pl-tank-1 (* Perf Lead, release blocker Wed 12:00 - A0: next after pl-edit-d0; claude/perf-tank-1 eb978df39 vs master, build + 11 gates) / 2 pl-tank-3 (* Perf Lead, release: REPLACES pl-tank-2 (never started); right after pl-tank-1, same heavy slot; claude/perf-tank-1 211eaf5ad vs master, build + 9 commands + 14 gates) / 3 pl-rufus-1 (* Perf Lead, release - A0: after pl-tank-1; not yet received) / 4 cards-b3 (yields to the release jobs at A0's word; A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 5 (moved to helper 25 ~00:50Z, running there now: planes-reds-m, planes-genfuel-3, planes-derived-3, planes-openorder-1)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:34Z: 
@@ -207,3 +207,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-w4-certattach (* Deform ~01:25Z, 'short, ahead of anything not yet started': claude/deform-certattach-r 3def14c76 vs master, both built, clean env: 10 gates + tour_real_node Cub bits + switches on (FLYDIY_CERT, CERT_STRICT, cache)) -> helper 9 after certfix3, before tailgust
 - freight-dry-2 (* Livery ~01:35Z, release blocker for hp-test-3b, due Wed 12:00 = today: claude/freight-dry-wip 81bad6666 = 3b 5a71de4a3 + 76_freight.js; build + FREIGHT SIMWORKER DMGPOD SNAPSHOTS) -> helper 23 NOW beside skinshear (light, ~10 min) if >= 4 GiB free, else at its next step boundary ahead of everything else there
 - freight-dry-2 DONE (helper 23, beside skinshear, 13 GiB free, --jobs=2 as sent, wall 287 s; HEAD 81bad6666 checked; build exit 0, not committed): GATE SIMWORKER PASS, DMGPOD PASS, SNAPSHOTS PASS, FREIGHT PASS; FAIL rows none -> claude/ci-results-freight-dry-2 (summary ends FREIGHTDRY2 DONE)
+- deform-w4-certfix3 PARTIAL (helper 9, part 1 probe only): (1) R cae68bbb2: cert.unconv 4 builds (53 cases), load-stepped 106, destroy g moved > 10 % vs master on 12, cert 2367 s vs master 2424 s (mixed load: a container restart ~00:50Z killed every run; probes resumed); R vs P identical except the key on 63/63; (2) gates P 6bd15909f vs master restarting from scratch, alone. Then certattach, then tailgust
