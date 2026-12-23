@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-23T00:03:48Z
+2026-12-23T00:09:39Z
 RUNNING: pl-edit-d0 since 23:57Z (53a1aa716, _instant_pick_check --builds dc3 --all --part 0/4, ALONE)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3-r4 at 23:54Z: 
@@ -186,3 +186,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-w4-tailgust retargeted by * Deform ~00:05Z to claude/deform-tailgust-wip 275d762ee (b4c46af39 + the launch-hook cases hookAhead/Up/Down/SideR/SideL, winch30/60/75 for refs.towHook builds); table adds tow hook + members the hook cases govern; helper 9 told (not started yet)
 - deform-w4-nosestol DONE (helper 25, card 3d8aa5d11 vs master): STOL section 1, 40 cards/builds: only the 4-s flight differs, on 18, all with a nose leg/contact; def/drawing/check differ on 0; taildraggers and floats identical; largest 4-s move 1.135 m / 9.81 deg (metal build), among the cards 0.428 m / 1.74 deg (rv); GATE STOL FAIL card (the same 2 rows) / PASS master. Helper 25 now on ls4mass
 - certfix3 (helper 9) re-pointed and running on R cae68bbb2 / P 6bd15909f (HEADs checked, builds 0; the 17 gates from 00:00Z). deform-w4-nosecap (* Deform ~00:05Z, for A0: _stol_samebits.js --capture on the built card 3d8aa5d11 in a scratch copy; card + master fixtures pushed; per-record byte compare of the 40) -> helper 25 after ls4mass
+- A0 Integration ~00:10Z PRIORITY: * Perf Lead's release jobs pl-tank-1 and pl-rufus-1 (Wed 12:00) run next after pl-edit-d0, AHEAD of cards-b3 and Planes' places 2-5. cards-b3.sh ended (its job never started; re-run fresh after the release jobs); the Planes driver (23942) held with SIGSTOP. release-seq.sh: d0 -> pl-tank-1 (claude/perf-tank-1 eb978df39 vs master, 11 gates, browser gates --jobs=1) -> pl-rufus-1 (not yet received) -> cards-b3 -> Planes
