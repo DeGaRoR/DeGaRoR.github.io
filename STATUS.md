@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-23T21:02:52Z (UTC)
+- updated: 2026-12-23T21:02:56Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
 - running: ws563-d (* Garage (WS-563, a re-run of three gates from ws563-c); ref c37df4fb4)
-- last progress: 2026-12-23T21:02:52Z ws563-d: ready, gates next
+- last progress: 2026-12-23T21:02:56Z ws563-d: batch 1 starts
 
 ## Queue (in order)
 
