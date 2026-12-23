@@ -1,0 +1,13 @@
+CUT pl-edit-d0 run 1 on 53a1aa716 (claude/perf-editlocal-1, --part 0/4): NO VERDICT (the container was reclaimed at ~02:12Z: uptime 0, every process gone; the check never printed GATE INSTANTPICK; run.log's last write 02:03:45Z)
+rows when cut: 33 of 61 (same as before: 31, DIFFER: 2, not judged: 0); started 23:57:15Z
+The cause is WORKER-4's: its session went idle while the run was going (its watch had expired), and the container was reclaimed. It runs again whole (run 2, files at ci/pl-edit-d0/), after the release jobs.
+
+== every DIFFER / not judged row so far (word for word) ==
+  engOn          check  now: release plan [crew(engOn) panel(always) cowl(engOn) cowlAft(always) eng(fed) ext(always); floor kept; sliced access light energy]   objects 1097/1099  DIFFER 266  (269 s)
+  eng_airbox     check  now: release plan [panel(always) cowl(eng_airbox) cowlAft(always) eng(fed) ext(always); floor cut again; sliced access energy]   objects 1179/1181  DIFFER 345  (243 s)
+
+== the PART line ==
+  PART 0/4 of dc3: 61 of 241 rows
+
+== the GATE line ==
+(none: cut)
