@@ -1,0 +1,2 @@
+not run on master: STRIPWORKER is PASS alone on the card (OOM victim on the shared run), so it is not a red
+rc=0 end (skipped)
