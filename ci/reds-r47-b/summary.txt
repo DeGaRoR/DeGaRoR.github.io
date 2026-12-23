@@ -1,4 +1,4 @@
-RUNNING reds-r47-b: 2 of 5 shares in (the 16 gates run in 5 shares, each its own task under the 2 h cap, by r47.sh as sent)
+RUNNING reds-r47-b: 3 of 5 shares in (the 16 gates run in 5 shares, each its own task under the 2 h cap, by r47.sh as sent)
 ref ccc0aac58 -> r47.sh checks out master 30bc6dbc9 (built, --no-build, --jobs=2, 3 h gate timeout); verdicts from each gate's own GATE lines
 
 APSMOOTH     FAIL   [b1]
@@ -6,5 +6,8 @@ ARCHETYPES   PASS / PASS / FAIL (3) / FAIL (1)   [b2]
 FLIGHTQ      FAIL (1)   [b2]
 SLOPE        PASS   [b2]
 BETA         PASS   [b2]
+TOUR         FAIL (2) / FAIL (4) / FAIL (1) / PASS   [b3]
+ALTIPORT     FAIL (2) / FAIL (2) / FAIL (4) / PASS   [b3]
+DESTTO       PASS / FAIL / PASS   [b3]
 
 A cut shard inside a gate (ETIMEDOUT / exit code null) is NO VERDICT for that shard: check gates.log if a gate shows fewer GATE lines than shards.
