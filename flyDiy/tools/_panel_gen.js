@@ -676,7 +676,7 @@ function placeExtras(A, o, L) {
 //      seat's line, the middle left clear.
 // The zones are a strong preference (a score), not a wall: when the zoned pass leaves something off the dash, an
 // unzoned pass is tried and the one that loses less wins (a screen 1000, a control 100, a dial 10, a breaker 1).
-const V2 = { wide: 1.10, cluster: 0.55, reach: 0.35, twoSeat: 0.10, zoneK: 5, pitch: [0.030, 0.026] };
+const V2 = { wide: 1.10, cluster: 0.55, reach: 0.35, twoSeat: 0.10, zoneK: 5, pitch: [0.030, 0.026], low: 4 };
 function layoutV2(A, o) {
   const a = layoutV2Pass(A, o, V2.zoneK);
   if (!a.lossCost) return a;
@@ -800,7 +800,7 @@ function layoutV2Pass(A, o, zoneK) {
         if (x1 > xLim + 1e-6) break;
         if (only && !only(xs - span / 2, y)) continue;
         if (!rectOn(x0, x1, y - yLo, y + yHi) || !rectClear(x0, x1, y - yLo, y + yHi, 0.004)) continue;
-        const score = Math.abs(xs - span / 2 - anchor) + 1.5 * (y - yBot) + zoneK * outside(zn, x0, x1);
+        const score = Math.abs(xs - span / 2 - anchor) + V2.low * (y - yBot) + zoneK * outside(zn, x0, x1);
         if (!best || score < best.score - 1e-12) best = { xs, y, x0, x1, yLo, yHi, score };
       }
     if (!best) return null;
@@ -838,7 +838,7 @@ function layoutV2Pass(A, o, zoneK) {
         for (let xs = -xLim + span + CB_HALF; xs + CB_HALF <= xLim + 1e-9; xs += 0.004) {
           const x0 = xs - span - CB_HALF, x1 = xs + CB_HALF;
           if (!rectOn(x0, x1, y - CB_HALF, y + CB_UP) || !rectClear(x0, x1, y - CB_HALF, y + CB_UP, 0.004)) continue;
-          const score = Math.abs(xs - span / 2 - cbAnchor) + 1.5 * (y - yBot) + zoneK * outside(ZONE.copilot, x0, x1);
+          const score = Math.abs(xs - span / 2 - cbAnchor) + V2.low * (y - yBot) + zoneK * outside(ZONE.copilot, x0, x1);
           if (!best || score < best.score - 1e-12) best = { xs, y, x0, x1, score };
         }
       if (best) {
@@ -922,10 +922,14 @@ function layoutV2Pass(A, o, zoneK) {
   const order = (tDone ? [] : [aiKey, 'asi', 'alt', 'turn', 'dg', 'vsi']).concat(['gmeter', 'clock'])
     .concat(['tacho', 'fuel', 'oilP', 'oilT', 'volts', 'hobbs'])
     .filter((k, i, a) => k && has(k) && a.indexOf(k) === i).concat(radioKeys);
+  let tAnchor = null;
   for (const k of order) {
     const r = rOf(k), g = GROUP[k] || k, head = dials.find(d => d.group === g);
-    const best = scan(r, (cx, cy) => 0.7 * (yTop - cy - r) + (head ? Math.hypot(cx - head.cx, cy - head.cy) : Math.abs(cx - ANCHOR[g])) +
+    const slot = !tDone && tAnchor && tKeys.includes(k) ? [tAnchor[0] + (1 - tPos(k)[0]) * colW, tAnchor[1] - tPos(k)[1] * rowH] : null;
+    const best = scan(r, (cx, cy) => (slot ? 0.3 : 0.7) * (yTop - cy - r) +
+      (slot ? Math.hypot(cx - slot[0], cy - slot[1]) : head ? Math.hypot(cx - head.cx, cy - head.cy) : Math.abs(cx - ANCHOR[g])) +
       zoneK * outside(ZG[g], cx - r, cx + r));
+    if (best && !tDone && !tAnchor && tKeys.includes(k)) tAnchor = [best.cx - (1 - tPos(k)[0]) * colW, best.cy + tPos(k)[1] * rowH];
     if (best) putDial(k, best.cx, best.cy, r, g);
     else overflow.push(k);
   }
@@ -944,6 +948,7 @@ function layoutV2Pass(A, o, zoneK) {
   // ---- a screen the plate could not hold: a portable's cradle on the glareshield or its side arm (placeExtras) -----
   const L0 = { dials, switches: switches.concat(...rowsLeft.map(r => r.row.map(b => ({ x: b.x, y: b.y, kind: 'cb' })))),
                screens: screens.slice(), yTop, yBot, xLim, zFace, side, overflow: [], extraOverflow: [] };
+  if (gear) L0.gear = gear;                          // (its box kept clear by a screen placed late)
   if (lostScreens.length) {
     placeExtras(A, { screens: lostScreens, pilotX: o.pilotX }, L0);
     for (const q of L0.screens) if (!screens.includes(q)) screens.push(q);
