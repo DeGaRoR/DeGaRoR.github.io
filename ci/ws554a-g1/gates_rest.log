@@ -153,3 +153,255 @@ GATE UISMOKE: PASS
 [run_gates] 18/35 jobs done · running DERIVED/8 938 s, DERIVED/10 80 s
 [run_gates] 18/35 jobs done · running DERIVED/8 968 s, DERIVED/10 110 s
 [run_gates] 18/35 jobs done · running DERIVED/8 998 s, DERIVED/10 140 s
+[run_gates] 18/35 jobs done · running DERIVED/8 1028 s, DERIVED/10 170 s
+[run_gates] 18/35 jobs done · running DERIVED/8 1058 s, DERIVED/10 200 s
+[run_gates] 18/35 jobs done · running DERIVED/8 1088 s, DERIVED/10 230 s
+[run_gates] 18/35 jobs done · running DERIVED/8 1118 s, DERIVED/10 260 s
+[run_gates] 18/35 jobs done · running DERIVED/8 1148 s, DERIVED/10 290 s
+[run_gates] 18/35 jobs done · running DERIVED/8 1178 s, DERIVED/10 320 s
+[run_gates] 19/35 jobs done · running DERIVED/10 350 s, DERIVED/11 26 s
+[run_gates] 20/35 jobs done · running DERIVED/11 56 s, DERIVED/12 28 s
+[run_gates] 20/35 jobs done · running DERIVED/11 86 s, DERIVED/12 58 s
+[run_gates] 20/35 jobs done · running DERIVED/11 116 s, DERIVED/12 88 s
+[run_gates] 20/35 jobs done · running DERIVED/11 146 s, DERIVED/12 118 s
+[run_gates] 20/35 jobs done · running DERIVED/11 176 s, DERIVED/12 148 s
+[run_gates] 20/35 jobs done · running DERIVED/11 206 s, DERIVED/12 178 s
+[run_gates] 20/35 jobs done · running DERIVED/11 236 s, DERIVED/12 208 s
+[run_gates] 20/35 jobs done · running DERIVED/11 266 s, DERIVED/12 238 s
+[run_gates] 20/35 jobs done · running DERIVED/11 296 s, DERIVED/12 268 s
+[run_gates] 20/35 jobs done · running DERIVED/11 326 s, DERIVED/12 298 s
+[run_gates] 20/35 jobs done · running DERIVED/11 356 s, DERIVED/12 328 s
+[run_gates] 20/35 jobs done · running DERIVED/11 386 s, DERIVED/12 358 s
+[run_gates] 20/35 jobs done · running DERIVED/11 416 s, DERIVED/12 388 s
+[run_gates] 20/35 jobs done · running DERIVED/11 446 s, DERIVED/12 418 s
+[run_gates] 21/35 jobs done · running DERIVED/12 448 s, DERIVED/13 20 s
+[run_gates] 21/35 jobs done · running DERIVED/12 478 s, DERIVED/13 50 s
+[run_gates] 21/35 jobs done · running DERIVED/12 508 s, DERIVED/13 81 s
+[run_gates] 22/35 jobs done · running DERIVED/13 111 s, DERIVED/14 17 s
+[run_gates] 22/35 jobs done · running DERIVED/13 141 s, DERIVED/14 47 s
+[run_gates] 22/35 jobs done · running DERIVED/13 171 s, DERIVED/14 77 s
+[run_gates] 22/35 jobs done · running DERIVED/13 201 s, DERIVED/14 107 s
+[run_gates] 22/35 jobs done · running DERIVED/13 231 s, DERIVED/14 137 s
+[run_gates] 22/35 jobs done · running DERIVED/13 261 s, DERIVED/14 167 s
+[run_gates] 22/35 jobs done · running DERIVED/13 291 s, DERIVED/14 198 s
+[run_gates] 22/35 jobs done · running DERIVED/13 321 s, DERIVED/14 228 s
+[run_gates] 22/35 jobs done · running DERIVED/13 351 s, DERIVED/14 258 s
+[run_gates] 23/35 jobs done · running DERIVED/14 288 s, DERIVED/15 22 s
+[run_gates] 23/35 jobs done · running DERIVED/14 318 s, DERIVED/15 52 s
+[run_gates] 23/35 jobs done · running DERIVED/14 348 s, DERIVED/15 82 s
+[run_gates] 23/35 jobs done · running DERIVED/14 378 s, DERIVED/15 112 s
+[run_gates] 23/35 jobs done · running DERIVED/14 408 s, DERIVED/15 142 s
+[run_gates] 23/35 jobs done · running DERIVED/14 438 s, DERIVED/15 172 s
+[run_gates] 23/35 jobs done · running DERIVED/14 468 s, DERIVED/15 202 s
+[run_gates] 23/35 jobs done · running DERIVED/14 498 s, DERIVED/15 232 s
+[run_gates] 23/35 jobs done · running DERIVED/14 528 s, DERIVED/15 262 s
+[run_gates] 23/35 jobs done · running DERIVED/14 558 s, DERIVED/15 292 s
+[run_gates] 24/35 jobs done · running DERIVED/15 322 s, DERIVED/16 20 s
+[run_gates] 24/35 jobs done · running DERIVED/15 352 s, DERIVED/16 50 s
+[run_gates] 25/35 jobs done · running DERIVED/16 80 s, DERIVED/17 26 s
+[run_gates] 25/35 jobs done · running DERIVED/16 110 s, DERIVED/17 56 s
+[run_gates] 25/35 jobs done · running DERIVED/16 140 s, DERIVED/17 86 s
+[run_gates] 25/35 jobs done · running DERIVED/16 170 s, DERIVED/17 116 s
+[run_gates] 25/35 jobs done · running DERIVED/16 200 s, DERIVED/17 146 s
+[run_gates] 25/35 jobs done · running DERIVED/16 230 s, DERIVED/17 176 s
+[run_gates] 25/35 jobs done · running DERIVED/16 260 s, DERIVED/17 206 s
+[run_gates] 25/35 jobs done · running DERIVED/16 290 s, DERIVED/17 236 s
+[run_gates] 25/35 jobs done · running DERIVED/16 320 s, DERIVED/17 266 s
+[run_gates] 25/35 jobs done · running DERIVED/16 350 s, DERIVED/17 296 s
+[run_gates] 26/35 jobs done · running DERIVED/17 326 s, UISMOKE-PHONE 6 s
+=== UISMOKE-PHONE ===
+phone.css: 185 selectors, every one under html.phone (or hiding a phone-only element)
+STORAGE (phone): the view (inside 1/2, outside 1/6, long-term 1), a refusal with its reason, tap-then-column and a drop moved the aeroplanes (✓ Jodel inside 2); Fly off
+GATE UISMOKE-PHONE: PASS
+=== PHONETAP ===
+[0.6s] gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[0.6s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[1.1s] gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[1.1s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+PHONETAP {"size":[375,812],"dpr":2,"builds":[{"build":"builds/cessna172r_2026-11-08.json","error":"page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"},{"build":"default","error":"page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"}],"fails":["builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"],"secs":1.1}
+GATE PHONETAP: FAIL (2)
+(exit code 1)
+[run_gates] 27/35 jobs done · running DERIVED/17 356 s, GARAGEBUGS 24 s
+[run_gates] 28/35 jobs done · running DERIVED/17 386 s, DRAGROWS 3 s
+[run_gates] 28/35 jobs done · running DERIVED/17 416 s, DRAGROWS 33 s
+[run_gates] 29/35 jobs done · running DERIVED/17 446 s, CREWLOAD 25 s
+=== ASSETBUDGET ===
+  8 report totems: 6 props, worst L0 totem_claws 12000 tris, 0 without levels, 6 / 6 map slots without a KTX2 twin
+  8 report loads: 14 props, worst L0 load_generator 26419 tris, 0 without levels, 43 / 43 map slots without a KTX2 twin
+GATE ASSETBUDGET: PASS
+=== CARDDRAG ===
+C census: 219 files, 33 card-like ids - 17 draggable, 16 allow-listed; 21 registered
+G the gesture in a stub DOM: bind, threshold, drag + save, buttons, re-render, re-made, clamps, the header handle, the double-click, resetAll, register, no storage
+GATE CARDDRAG: PASS
+=== GARAGEBUGS ===
+  ok   WS-129: a build saved with the old 'strut foot' row draws the same  (4 drawn, the worst foot at 0.580 of a limit)
+  ok   WS-129: without the pick, nothing moves (a mid wing's fuselage struts stay under GEN_RULES.strutMinOffset - WS-128, parked)  (0 drawn, frame cantilever box)
+GATE GARAGEBUGS: PASS
+=== GARAGEBUGS-PAGE ===
+  ok   TANK-LOOP: see inside ticked, the skin faded  ({"box":true,"xray":1,"faded":43})
+  ok   TANK-LOOP: ...and after the drag and its re-check the skin is still as the box says  ({"box":true,"xray":1,"faded":43} (the master: the box ticked, xray 0, the faded meshes 40 -> 8))
+GATE GARAGEBUGS-PAGE: PASS
+=== INSTANTREL ===
+--- shard 0/3 (460.7 s) ---
+  wall dc3: 460 s (boot 238 s; slowest rows seatH 25 s, s1Z 23 s, s1X 22 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+--- shard 1/3 (494.8 s) ---
+  wall petrel: 495 s (boot 275 s; slowest rows wgSpan 34 s, s1Z 19 s, seatH 17 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+--- shard 2/3 (263.3 s) ---
+  wall cub: 263 s (boot 196 s; slowest rows wgSpan 9 s, seatH 8 s, s1Z 8 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[run_gates] 34/35 jobs done · running DERIVED/17 476 s
+[run_gates] 34/35 jobs done · running DERIVED/17 506 s
+[run_gates] 34/35 jobs done · running DERIVED/17 536 s
+[run_gates] 34/35 jobs done · running DERIVED/17 566 s
+[run_gates] 34/35 jobs done · running DERIVED/17 596 s
+[run_gates] 34/35 jobs done · running DERIVED/17 626 s
+[run_gates] 34/35 jobs done · running DERIVED/17 656 s
+=== DERIVED ===
+--- shard 0/18 (710.4 s) ---
+  list:107 Chinook STOL: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 1/18 (628.3 s) ---
+  list:108 Garage Touring Prototype: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 2/18 (744.7 s) ---
+  list:109 PA-28 Cherokee: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 3/18 (612.8 s) ---
+  list:110 Pipistrel Starter: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 4/18 (774.1 s) ---
+  list:111 Risen: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 5/18 (643.4 s) ---
+  list:113 Cessna STOL: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 6/18 (965.8 s) ---
+  list:27 Ultralight twin on floats: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 7/18 (472.0 s) ---
+  list:24 Pawnee: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 8/18 (1182.2 s) ---
+  list:38 sailPlane: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 9/18 (382.9 s) ---
+  list:85 Archaeopteryx-alike: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 10/18 (352.0 s) ---
+  list:57 PC-6 Turbo Porter: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 11/18 (455.7 s) ---
+  list:58 PC-6 on Wiplines: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 12/18 (521.1 s) ---
+  list:97 LS4-alike: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 13/18 (359.2 s) ---
+  list:102 Beaver: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 14/18 (567.9 s) ---
+  list:103 Christen Eagle: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 15/18 (356.4 s) ---
+  list:104 Lazair: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 16/18 (374.3 s) ---
+  list:105 Mini-Max: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+--- shard 17/18 (680.5 s) ---
+GATE DERIVED [shard 17/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:6 Twin busher floats 4b  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (246 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:6 Twin busher floats 4b: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:106 Spitfire (WIP)  derived reads on: s1X
+     called in one plain build: derived 2, over 0
+     (settled: NOT the same after 6 builds)
+     the stand   objects 779/779  same  (noise 4)  layers that read every row: on [], off []
+     s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+       @1 on:  Mesh #  # true # 0 # 0,0,0.745,0,0.15234,0.72926,0 ..@81692: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+       off: Mesh #  # true # 0 # 0,0,0.745,0,0.15234,0.72926,0 ..@81692: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":1,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+       @559 on:  Mesh # edWellWing # true # 0 # 0,0,1,0,0.20449,0.9 ..@256: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+       off: Mesh # edWellWing # true # 0 # 0,0,1,0,0.20449,0.9 ..@256: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":1,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+       @637 on:  Mesh #  # true # 0 # 0,0,1,0,0.20449,0.97887,0,0,- ..@240: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+       off: Mesh #  # true # 0 # 0,0,1,0,0.20449,0.97887,0,0,- ..@240: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":1,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+     s1X        -> 2        objects 779/779  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 779/779  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (434 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 1 failures; crew runs saved in the ticks: 8
+  FAIL list:106 Spitfire (WIP)
+  2 aeroplanes here: 1 the same in both modes, 1 differ (list:106), 0 without a verdict
+GATE DERIVED: FAIL
+[stderr]
+SHARD 17/18: 2 of 42 heavy jobs
+(exit code 1)
+=== COMMITHYGIENE ===
+note: 6 commit(s) since origin/master (merge-base 8dec759d6)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== CREWLOAD ===
+  ok   B: and the character is ready
+  ok   SELF-TEST the mutant without the guard rebuilds on every build (the old loop) and turns A red  (mutant builds 11 in 9 s)
+GATE CREWLOAD: PASS
+=== CREWSEATS ===
+  ok   8d a non-default build restored (the C172), no edit, roll out: app.js's snapKey moves when the pilot's body lands (the copy snapshots again, with its pilot) and holds after  ({"wire":"build#1|bodies edCrew1:-,edCrew2:ch22","landed":"build#1|bodies edCrew1:ch20,edCrew2:ch22","again":"build#1|bodies edCrew1:ch20,edCrew2:ch22"})
+  (43 s)
+GATE CREWSEATS: PASS
+=== CREWSYM ===
+  selftest caught  the Cessna right knee moved 3 cm in, turned
+  selftest caught  the world-axis pole offsets back in the source
+GATE CREWSYM: PASS
+=== DRAGROWS ===
+  ok     4. an inline engine's body is whole (the Tiger Moth-alike)
+  ok     4. a measured cowl's body is whole (the Camel-alike: cooling by momentum)
+GATE DRAGROWS: PASS
+=== BUILT ===
+  build inputs moved since 0c65aac2: 3 committed (flyDiy/tools/_cage_crew.js, flyDiy/tools/_cage_gear.js, flyDiy/tools/_cage_ui.js)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+DRAG      PASS    15.6 s
+UISMOKE   PASS   106.4 s
+UISMOKE-PHONE PASS    12.3 s
+PHONETAP  FAIL     1.2 s
+ASSETBUDGET PASS     1.1 s
+CARDDRAG  PASS     0.2 s
+GARAGEBUGS PASS    51.0 s
+GARAGEBUGS-PAGE PASS   352.2 s
+INSTANTREL PASS   494.8 s  [3 shards]
+DERIVED   FAIL  1182.2 s  [18 shards]
+COMMITHYGIENE PASS     0.7 s
+CREWLOAD  PASS    35.7 s
+CREWSEATS PASS    42.9 s
+CREWSYM   PASS    19.1 s
+DRAGROWS  PASS    38.1 s
+BUILT     PASS     3.5 s
+total           2357.0 s
+wall            6450.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
