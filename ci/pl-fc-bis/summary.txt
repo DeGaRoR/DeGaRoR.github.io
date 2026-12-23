@@ -1,0 +1,68 @@
+pl-fc-bis: GATE FRAMECOST, rows /boot/garage:/, over built first-parent master commits (built_fc.txt); each probe alone on the box, run_gates --no-build --jobs=1 --only=FRAMECOST
+RESULT last green #39 58785f053  first red #40 b46dcb9b7  15:44:52
+
+fatal: ambiguous argument '#40': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+first red (built) commit: #40 
+fatal: ambiguous argument '#39': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+last green (built) commit: #39 
+
+fatal: Needed a single revision
+== the rows on the last green () ==
+fatal: Needed a single revision
+grep: /tmp/claude-0/s/644629377003/scratchpad/bis/fc/.log: No such file or directory
+
+fatal: Needed a single revision
+== the rows on the first red () ==
+fatal: Needed a single revision
+grep: /tmp/claude-0/s/644629377003/scratchpad/bis/fc/.log: No such file or directory
+
+== every probe, the matching rows (in the order probed) ==
+-- #2 2a751985a
+-- #23 dffa6a78b
+-- #33 c956af2e7
+-- #38 186b27019
+-- #41 18489d83b
+     FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 683532
+     FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+     FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+     FAIL cub boot/garage:landing/draws.total rose 12304 -> 12540
+     FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 13962
+     FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+     FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+     FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14520
+     FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 70351
+     FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16467
+     FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+-- #39 58785f053
+-- #40 b46dcb9b7
+     FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 683532
+     FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+     FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+     FAIL cub boot/garage:landing/draws.total rose 12304 -> 12540
+     FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 13962
+     FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+     FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+     FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14520
+     FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 70351
+     FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16467
+     FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+== first-parent commits from the last green (excluded) to the first red (included) ==
+fatal: ambiguous argument '#39..#40': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+
+fatal: Needed a single revision
+== files the first red commit touches (vs its first parent ) ==
+fatal: ambiguous argument '#40^1': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+
+== files changed over the whole range last green..first red ==
+fatal: ambiguous argument '#39': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'

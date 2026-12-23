@@ -1,0 +1,11 @@
+== bisect fc FRAMECOST over /tmp/claude-0/s/644629377003/scratchpad/bis/built_fc.txt #2..#44 rows /boot/garage:/ start 15:42:00
+#2 2a751985a GREEN | GATE FRAMECOST: FAIL (16)
+#23 dffa6a78b GREEN | GATE FRAMECOST: FAIL (2)
+#33 c956af2e7 GREEN | GATE FRAMECOST: FAIL (2)
+#38 186b27019 GREEN | GATE FRAMECOST: FAIL (2)
+(resumed after container reclaims: lo/hi from the steps above)
+== bisect fc FRAMECOST over /tmp/claude-0/s/644629377003/scratchpad/bis/built_fc.txt #38..#44 rows /boot/garage:/ start 15:32:01
+#41 18489d83b RED  11 rows | GATE FRAMECOST: FAIL (13)
+#39 58785f053 GREEN | GATE FRAMECOST: FAIL (2)
+#40 b46dcb9b7 RED  11 rows | GATE FRAMECOST: FAIL (13)
+RESULT last green #39 58785f053  first red #40 b46dcb9b7  15:44:52

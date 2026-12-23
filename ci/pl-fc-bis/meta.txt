@@ -1,0 +1,5 @@
+job: pl-fc-bis
+gate: FRAMECOST
+list: /tmp/claude-0/s/644629377003/scratchpad/bis/built_fc.txt
+node: v22.24.0
+end: 2026-12-23T15:45:10Z
