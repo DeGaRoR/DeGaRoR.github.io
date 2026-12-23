@@ -1,11 +1,11 @@
 SHA: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 HEAD check (git rev-parse HEAD in job worktree): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 UTC start: Wed Dec 23 10:40:26 UTC 2026
-UTC end: (still running at Wed Dec 23 12:20:20 UTC 2026)
+UTC end: Wed Dec 23 12:52:48 UTC 2026
 nproc: 4
 free -g:
                total        used        free      shared  buff/cache   available
-Mem:              15          10           1           0           4           5
+Mem:              15           0          11           0           4          15
 Swap:              0           0           0
 node -v: v22.24.0
 build: none (nobuild; commit carries its own build)

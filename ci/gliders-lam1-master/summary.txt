@@ -1,1 +1,40 @@
-RUNNING
+DONE
+JOB gliders-lam1-master on 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (nobuild), no cap. BATTERY: FAIL — never deliver red.
+
+CARDDRAG: PASS   (GATE CARDDRAG: PASS)
+DESIGNCHECK: FAIL   (GATE DESIGNCHECK: FAIL; DESIGNCHECK: 31/32 ok, 1 FAIL)
+DRAGROWS: PASS   (GATE DRAGROWS: PASS)
+WINGFLEX: FAIL   (GATE WINGFLEX: FAIL (1); 39 wings measured, 19 findings: 18 known, 1 red)
+DERIVED (18 shards):
+  shard 0/18: PASS
+  shard 1/18: PASS
+  shard 2/18: PASS
+  shard 3/18: PASS
+  shard 4/18: PASS
+  shard 5/18: PASS
+  shard 6/18: PASS
+  shard 7/18: PASS
+  shard 8/18: PASS
+  shard 9/18: PASS
+  shard 10/18: PASS
+  shard 11/18: PASS
+  shard 12/18: PASS
+  shard 13/18: PASS
+  shard 14/18: PASS
+  shard 15/18: PASS
+  shard 16/18: PASS
+  shard 17/18: FAIL
+
+FAIL rows, word for word:
+
+DERIVED (shard 17/18):
+  FAIL list:106 Spitfire (WIP)
+
+DESIGNCHECK:
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+
+WINGFLEX:
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
+No [spawn error], ETIMEDOUT, exit code null or SIGKILL in gates.log.
