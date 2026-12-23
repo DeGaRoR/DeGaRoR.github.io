@@ -1,0 +1,22 @@
+job: gamer-medium-1 (World · rocks & ground); claimed first (claude/ci-results-gamer-medium-1 made on 2987fa6735 as the owner asked, claim commit before the start)
+SOURCE 2987fa6735dbefe8bdba081e3822988c48e34177, rev-parse 2987fa6735dbefe8bdba081e3822988c48e34177, own detached worktree; builds by run_gates in the tree (no --no-build), never committed
+1) node tools/run_gates.js --only=GFX --verbose > gfx.txt 2>&1   exit 0  UTC 2026-12-23T12:50:09Z -> 2026-12-23T12:50:12Z
+2) node tools/run_gates.js --jobs=2 > core.txt 2>&1   UTC 2026-12-23T12:50:12Z -> 2026-12-23T21:44:13Z; exit code: not captured (sequencer restarted at ~13:20Z: WORKER-4 split the queue); its own last line: CORE BATTERY: FAIL — never deliver red.
+rerun alone: node tools/run_gates.js --no-build --only=STRIPINC --jobs=1 --verbose > core_rerun_STRIPINC.txt 2>&1   exit 0  UTC 2026-12-23T21:45:40Z -> 2026-12-23T21:51:38Z
+rerun alone: node tools/run_gates.js --no-build --only=INSTANT --jobs=1 --verbose > core_rerun_INSTANT.txt 2>&1   exit 1  UTC 2026-12-23T21:51:38Z -> 2026-12-23T22:05:34Z
+rerun alone: node tools/run_gates.js --no-build --only=CLOUDSOFT --jobs=1 --verbose > core_rerun_CLOUDSOFT.txt 2>&1   exit 0  UTC 2026-12-23T22:05:34Z -> 2026-12-23T22:21:20Z
+rerun alone: node tools/run_gates.js --no-build --only=TREESHEETS --jobs=1 --verbose > core_rerun_TREESHEETS.txt 2>&1   exit 1  UTC 2026-12-23T22:21:20Z -> 2026-12-23T22:51:21Z
+beside: stone-reach-1 step 1 (its 5 gates, 4 jobs) ran just before, 12:39-12:50Z, on this box, not at the same time; nothing beside the core run (WORKER-4 split the queue); the reruns one after the other, alone
+OOM KILLS (dmesg, kernel 'Memory cgroup out of memory'; UTC = btime 1797988711 + uptime) and the gates running at each:
+  2026-12-23T12:52:41Z  [41650.347096] Memory cgroup out of memory: Killed process 25303 (chrome) total-vm:1536881220kB, anon-rss:5354380kB, file-rss:2084kB, shmem-rss:126128kB, UID:0 pgtables:27936kB oom_score_adj:300
+  2026-12-23T12:57:01Z  [41910.976641] Memory cgroup out of memory: Killed process 25302 (chrome) total-vm:1536999832kB, anon-rss:5857228kB, file-rss:2024kB, shmem-rss:235592kB, UID:0 pgtables:33424kB oom_score_adj:300
+  2026-12-23T13:02:29Z  [42238.789067] Memory cgroup out of memory: Killed process 25817 (node) total-vm:114673900kB, anon-rss:8901128kB, file-rss:32860kB, shmem-rss:0kB, UID:0 pgtables:70916kB oom_score_adj:0
+  2026-12-23T13:05:04Z  [42393.055173] Memory cgroup out of memory: Killed process 26023 (chrome) total-vm:1534644184kB, anon-rss:5368972kB, file-rss:2196kB, shmem-rss:121396kB, UID:0 pgtables:28336kB oom_score_adj:300
+  2026-12-23T13:09:42Z  [42671.516546] Memory cgroup out of memory: Killed process 26194 (chrome) total-vm:1537012172kB, anon-rss:5745552kB, file-rss:2184kB, shmem-rss:247032kB, UID:0 pgtables:34096kB oom_score_adj:300
+  2026-12-23T15:07:08Z  [49717.705002] Memory cgroup out of memory: Killed process 1061 (node) total-vm:72523100kB, anon-rss:7662116kB, file-rss:34948kB, shmem-rss:0kB, UID:0 pgtables:48824kB oom_score_adj:0
+   12:52:41Z, 12:57:01Z (chrome): CLOUDSOFT + TREESHEETS running (core run's first two jobs, from 12:50Z)
+   13:02:29Z (node, 8.9 GB), 13:05:04Z and 13:09:42Z (chrome): CLOUDSOFT + INSTANT (INSTANT from ~13:04Z; 13:10Z read: 'running CLOUDSOFT 631 s, INSTANT 360 s')
+   15:07:08Z (node): PAVEXACT + STRIPINC (core_progress_log.txt, 15:07:05Z: 'running PAVEXACT 269 s, STRIPINC 201 s')
+  (the progress log, a 30 s sampler of run_gates' own progress line, runs from 13:24Z; the earlier attributions are from my polls' reads of core.txt)
+nproc 4; node v22.24.0; 15 GiB RAM
+master side: WORKER-4's run on dfbb58b97 (claude/ci-results-stone-master-1), the owner's choice; read at 2026-12-23T22:52:55Z: not finished
