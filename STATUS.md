@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-23T08:48:50Z
+2026-12-23T08:48:59Z
 RUNNING: cards-b3 since 05:34Z (build, then 30 DMG gates --jobs=2)
-QUEUE PLACES: 1 reds-r47-c (* A0 REDS, on A0's order; master 30bc6dbc9, 19 red names incl. DERIVED x18, OPENORDER x4, INSTANT, ROUNDTRIP; hours) -> WORKER-4 NEXT after cards-b3 / 2 ON HELPERS: 23 ws554a-g1 (for A0, R2 running) / 3 ninefl-8, then a0-reds2-2 (unless WORKER-4 claimed it), then car4-h / 4 reds-ls4pts-1 (A0 REDS, ~10 min), then ws547-5 (Livery, not urgent; restarts after) / 5 deform-ls4gear ROUND 2 (1)+(3) on bf0d329b7, then deform-pc6conv (A0 priority) on the spare core beside skinshear2 (running), ls4gear (4) gates on bf0d329b7, compk master DERIVED (paused); tailtab done / 6 certattach, then tailgust / 7 derived-3, then openorder-1
+QUEUE PLACES: 1 reds-r47-c (* A0 REDS, on A0's order; master 30bc6dbc9, 19 red names incl. DERIVED x18, OPENORDER x4, INSTANT, ROUNDTRIP; hours) -> WORKER-4 NEXT after cards-b3 (26/32) / ON HELPERS: 23 ws554a-g1 master side (for A0) / 19 ninefl-8, then car4-h / 20 ws547-5 (Livery, not urgent) / 25 heatnet-h1d-1 (* Engines · heat; b461c3ade FULL battery + master 30bc6dbc9 reds; moved from WORKER-4) / 8 ls4gear gates on bf0d329b7 vs 30bc6dbc9, deform-pc6conv (A0 priority) on its spare core, then compk master DERIVED / 9 certattach gates (master ~10:30Z), then tailgust
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
