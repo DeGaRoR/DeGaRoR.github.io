@@ -1,4 +1,4 @@
-RUNNING zones-full-1-a: 3 of 4 lines in (L09-L12); so far PASS 62 / FAIL 7 / NO VERDICT 0
+DONE zones-full-1-a (FAIL): PASS 81 / FAIL 11 / NO VERDICT 0
 zones-full-1-a: ref c383342fa7533b54d4aec1e674dc864f0fbd0a6d (world/zones), built here (never committed); lines L09-L12 of zones-full-1 from flyDiy/ (lines.txt; L01-L08 are other shares)
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
@@ -71,29 +71,29 @@ L11 HULL           PASS
 L11 ECON           PASS
 L11 ENGDRAWN       PASS
 L11 OBSTFRAME      PASS
-L12 BEAMSIMD       not run yet
-L12 PACE           not run yet
-L12 ALTIPORT       not run yet
-L12 NACELLE        not run yet
-L12 RODROW         not run yet
-L12 PROFILE        not run yet
-L12 VEHICLE        not run yet
-L12 CABIN          not run yet
-L12 DMGCLUSTERS    not run yet
-L12 DMGWALL        not run yet
-L12 DMGSCUFF       not run yet
-L12 HOUSEWORKER    not run yet
-L12 STAND          not run yet
-L12 BUILD          not run yet
-L12 HINGE          not run yet
-L12 STARTER        not run yet
-L12 AIDS           not run yet
-L12 SIMWORKER      not run yet
-L12 IDLEPROP       not run yet
-L12 OBSTACLE       not run yet
-L12 WETFX-PAGE     not run yet
-L12 STORAGE        not run yet
-L12 DERELICT       not run yet
+L12 BEAMSIMD       PASS
+L12 PACE           PASS
+L12 ALTIPORT       FAIL (2) / FAIL (2) / FAIL (4) / PASS
+L12 NACELLE        PASS
+L12 RODROW         PASS
+L12 PROFILE        PASS
+L12 VEHICLE        PASS
+L12 CABIN          PASS
+L12 DMGCLUSTERS    FAIL
+L12 DMGWALL        FAIL
+L12 DMGSCUFF       PASS
+L12 HOUSEWORKER    PASS
+L12 STAND          PASS
+L12 BUILD          PASS
+L12 HINGE          PASS
+L12 STARTER        PASS
+L12 AIDS           PASS
+L12 SIMWORKER      PASS
+L12 IDLEPROP       PASS
+L12 OBSTACLE       FAIL
+L12 WETFX-PAGE     PASS
+L12 STORAGE        PASS
+L12 DERELICT       PASS
 
 == L09.log: ===== LINE L09 2026-12-23T16:58:34Z: timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=SUBSTEP,FLIGHTSCRIPT,STRIPSURF,DESTTO,UISMOKE-PHONE,PHONEFX,PHONETRIP,CHARS,GARAGEFIRST,R -> ===== EXIT 1 2026-12-23T17:37:20Z
   DESTTO FAIL rows, word for word:
@@ -120,5 +120,24 @@ L12 DERELICT       not run yet
       FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
       FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
       FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+== L12.log: ===== LINE L12 2026-12-23T19:38:57Z: timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=BEAMSIMD,PACE,ALTIPORT,NACELLE,RODROW,PROFILE,VEHICLE,CABIN,DMGCLUSTERS,DMGWALL,DMGSCUFF, -> ===== EXIT 1 2026-12-23T20:50:39Z
+  ALTIPORT FAIL rows, word for word:
+        FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+        FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+        FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+        FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 190 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.9479729568834}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 2 nodes))
+        FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":877.8,"fuel":25})
+        FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":823,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 823 member(s) yielded (first: {"beam":443,"cls":"fus","t":1137.0770831435598}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 4 steps (max 9 nodes))
+        FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 823 member(s) yielded (first: {"beam":443,"cls":"fus","t":1137.0770831435598}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 4 steps (max 9 nodes))
+        FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1666.8 m out)
+  DMGCLUSTERS FAIL rows, word for word:
+        FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+        FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+        FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+  DMGWALL FAIL rows, word for word:
+        FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
+        FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
+  OBSTACLE FAIL rows, word for word:
+        FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
 
 SKIP rows, per log:
