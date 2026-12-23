@@ -11,6 +11,7 @@ per line (each gate's own GATE line(s) in that line; UISMOKE's three runs separa
   L8/12  exit 0 | GATE UISMOKE: PASS | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
   L9/12  exit 0 | GATE UISMOKE: PASS | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
   L10/12 exit 1 | GATE FRAMECOST: FAIL (15) ; GATE GARAGEFIRST: PASS ; GATE LIGHT: PASS | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GARAGEFIRST,FRAMECOST,LIGHT
+  L11/12 exit 0 | GATE BOOTLIFT: PASS | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
 
 per gate (summ.js over the whole log; for UISMOKE see the per-line rows):
 ROUNDTRIP FAIL  ((exit code 1))
@@ -35,8 +36,8 @@ FRAMECOST FAIL  ((exit code 1))
       FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 LIGHT PASS
 COMMITHYGIENE PASS
-BOOTLIFT PENDING (not printed yet)
+BOOTLIFT PASS
 INSTANT PENDING (not printed yet)
 MICRO PENDING (not printed yet)
 
-totals: 4 PASS, 2 FAIL, 0 NO VERDICT, 0 SKIPPED, 3 PENDING (run still going) of 9
+totals: 5 PASS, 2 FAIL, 0 NO VERDICT, 0 SKIPPED, 2 PENDING (run still going) of 9

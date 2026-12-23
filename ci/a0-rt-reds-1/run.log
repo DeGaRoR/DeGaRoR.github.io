@@ -1038,3 +1038,61 @@ BATTERY: FAIL — never deliver red.
 ##### LINE 11/12 2026-12-23T02:18:23Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
 ##### KILLED: the cloud worker restarted (container reboot) at ~02:3xZ during line 11 - no GATE line, no verdict from that try; the list resumes at line 11 (same worktree, same local build) 2026-12-23T02:37:11Z
 ##### LINE 11/12 2026-12-23T02:37:11Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
+=== BOOTLIFT ===
+fly (244 s)
+  ok   fly: the screen lifted at compile (the chain still running: true)
+  ok   fly: Fly mid-chain - the roll-out landed (trip {"kind":"rollout","done":true,"ran":["craft","shedWarm","frames"]})
+  ok   fly: the world drawn after the roll-out (60 renders in 60 frames)
+  ok   fly: a reveal marked (2)
+  ok   fly: no roll-out screen gave up (["hard timeout (GATE BOOTLIFT)"])
+  ok   fly: no page error ([])
+stay (212 s)
+  ok   stay: the screen lifted at compile
+  ok   stay: the shed drawn while the chain finished under it (72 renders in 60 frames)
+  ok   stay: the lifted chain ran to its end (["firstFrame","frames","craft","recheck"])
+  ok   stay: the shed still drawn after it (30)
+  ok   stay: then Fly - the roll-out landed ({"kind":"rollout","done":true,"ran":[]}, the screen: garage)
+  ok   stay: the world drawn (60)
+  ok   stay: a reveal marked with or without a roll-out screen (1)
+  ok   stay: no page error ([])
+hard (179 s)
+  ok   hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails [], 5 virtual s)
+  ok   hard: the watchdog looked past the timeout while the chain still ran (2 looks: none = the row above proves nothing)
+  ok   hard: no page error ([])
+under (222 s)
+  ok   under: the app behind the cover is inert while it is up (#ui, #edView: [true,true])
+  ok   under: Go under the cover refused - no roll-out, the garage chain goes on (the door)
+  ok   under: then a Go past the door, before first light (["world","town","parking"])
+  ok   under: the roll-out landed (trip {"kind":"rollout","done":true,"ran":["snapshot","spec","craft","shedWarm","restore","trees","ring","settle","images","upload","worldCompile","frames"]}, first light ever: false)
+  ok   under: the world drawn after it - the loop started (60 renders in 60 frames; BOOT-LOOP-GUARD)
+  ok   under: the roll-out screen did not give up ([])
+  ok   under: no page error ([])
+diag (572 s)
+  ok   diag: ?diag=quick ran to its report, every variant measured frames (["base:280","shadows=off:300","glare=off:300","cover=off:300","mist=off:300","terrain=6:300","scenery=low:300","rails=off:300","poles=off:300","clouds=off:300","mirror=off:300","aa=off:300","bloom=off:300","scale=0.5:300","base2:300","ground=plain:300"])
+  ok   diag: the census by owner (43 owners), the GL facts, the text report (32 lines)
+  ok   diag: the graphics put back exactly as they were
+  ok   diag: no page error ([])
+GATE BOOTLIFT: PASS
+
+──────── summary ────────
+BOOTLIFT  PASS  1428.6 s
+total           1428.6 s
+
+BATTERY: PASS
+##### END LINE 11 exit 0 2026-12-23T03:01:00Z
+##### LINE 12/12 2026-12-23T03:01:00Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INSTANT,MICRO   # REDS-43 rows, without 0f91c70eb's lines (A0)
+[run_gates] 0/2 jobs done · running INSTANT 30 s, MICRO 30 s
+[run_gates] 0/2 jobs done · running INSTANT 60 s, MICRO 60 s
+[run_gates] 0/2 jobs done · running INSTANT 90 s, MICRO 90 s
+[run_gates] 1/2 jobs done · running INSTANT 120 s
+[run_gates] 1/2 jobs done · running INSTANT 150 s
+[run_gates] 1/2 jobs done · running INSTANT 180 s
+[run_gates] 1/2 jobs done · running INSTANT 210 s
+[run_gates] 1/2 jobs done · running INSTANT 240 s
+[run_gates] 1/2 jobs done · running INSTANT 270 s
+[run_gates] 1/2 jobs done · running INSTANT 300 s
+[run_gates] 1/2 jobs done · running INSTANT 330 s
+[run_gates] 1/2 jobs done · running INSTANT 360 s
+[run_gates] 1/2 jobs done · running INSTANT 390 s
+[run_gates] 1/2 jobs done · running INSTANT 420 s
+[run_gates] 1/2 jobs done · running INSTANT 450 s
