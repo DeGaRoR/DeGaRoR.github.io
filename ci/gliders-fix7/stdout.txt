@@ -34,3 +34,26 @@ PROP maker D 0.95 P 10.5 kW: Tstatic 432 N, kV2 0.1435; T at 10 / 15 / 20.8 m/s 
   54.6 RELEASED 235 m (the top of the launch (the back-release: the line 70° up)), line max 1.01 kN
 AOA PEAK on the line: 64% of the stall AoA at t 5.1 s, agl 1 m, V 17.8 m/s (1.55 Vs), pitch 4 deg, line 0.79 kN
 END archae winch: phase STOPPED, outcome completed; at w2 (43 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 2.1; glider Jolene AFB 02/20 downwind>base>final; landing ON  sink 0.38; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+== RESUMED 2026-12-23T05:26:22Z after the 2nd container restart
+ls4 cartow w23 rc=0
+CERT attached, limit 5.30 g, ult 7.95 g, 38948 ms
+PROP standard D 1.91 P 0.0 kW: Tstatic 0 N, kV2 0.0000; T at 10 / 15 / 20.8 m/s 0 / 0 / 0 N; launch wheel none
+  30.2 LIFT-OFF 28.1 m/s, 314 m from the start
+  79.5 RELEASED 364 m (the top of the launch (the line 65 deg up)), line max 3.73 kN
+ 346.9 BREAK x6 (total 6) agl 0.5 V 30.2 gPeak 1.3 first {"beam":477,"cls":"gear","t":348.8587500043079,"seam":"fitting","grp":5,"how":"tension"}
+       first break beam 477 cap tension 3.97 kN, compression 2.13 kN
+       its ends [105,"AXLEC",[1.5,0.03,0],5,"S1BR",[0.76,-0.02,0.32]] cls gear L 0.806
+AOA PEAK on the line: 71% of the stall AoA at t 30.2 s, agl 1 m, V 28.1 m/s (1.25 Vs), pitch 9 deg, line 0.45 kN
+END ls4 cartow: phase ROLLOUT, outcome null; at w2 (105 m from its centre), surface 6, wet ?; breaks 6, yields 0, crashed true (a gear member broke), gPeak 1.3; glider Jolene AFB 02/20 burn>downwind>base>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+ls4 winch w23 rc=0
+CERT attached, limit 5.30 g, ult 7.95 g, 32522 ms
+PROP standard D 1.91 P 0.0 kW: Tstatic 0 N, kV2 0.0000; T at 10 / 15 / 20.8 m/s 0 / 0 / 0 N; launch wheel none
+   5.4 LIFT-OFF 29.9 m/s, 63 m from the start
+  30.6 RELEASED 369 m (the top of the launch (the back-release: the line 70° up)), line max 6.21 kN
+ 302.3 BREAK x6 (total 6) agl 0.6 V 28.9 gPeak 1.3 first {"beam":476,"cls":"gear","t":304.30224999523057,"seam":"fitting","grp":5,"how":"tension"}
+       first break beam 476 cap tension 3.97 kN, compression 2.13 kN
+       its ends [105,"AXLEC",[1.5,0.03,0],4,"S1BL",[0.76,-0.02,-0.32]] cls gear L 0.806
+AOA PEAK on the line: 74% of the stall AoA at t 10.2 s, agl 28 m, V 33.5 m/s (1.49 Vs), pitch 30 deg, line 3.94 kN
+END ls4 winch: phase ROLLOUT, outcome null; at w2 (170 m from its centre), surface 5, wet ?; breaks 6, yields 100, crashed true (a gear member broke), gPeak 1.3; glider Jolene AFB 02/20 burn>downwind>base>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+winch card rc=0
+GATE WINCH: PASS

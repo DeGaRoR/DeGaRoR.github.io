@@ -1,4 +1,5 @@
 HEAD f9822486a47e78d50670da4f8c90ea165e4ccd10
 start 2026-12-23T02:02:44Z
+end 2026-12-23T05:46:28Z
 nproc 4; node v22.23.5
-1st start 01:12Z: killed by the container restart at 01:53Z; 2nd start 02:02:44Z (fresh worktree, build exit 0): killed by a 2nd restart at ~02:27Z during ls4 cartow; resumed 02:3xZ for ls4 cartow, ls4 winch, the winch card only (resume_q.sh).
+1st start 01:12Z: killed by the container restart at 01:53Z; 2nd start 02:02:44Z (fresh worktree, build exit 0): killed by a 2nd restart at ~02:27Z during ls4 cartow (kept as ls4_cartow_w23_cut_by_restart.log); resumed 05:26:22Z on the same built tree for ls4 cartow, ls4 winch and the winch card only (the still and the four archae runs from the 2nd start stand).
