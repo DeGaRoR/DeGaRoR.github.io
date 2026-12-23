@@ -1,0 +1,9 @@
+job: car1-a (* Garage, WS-531 the van keeps its lane)
+branch: 2fe53f33d823f89a654784227d938a96cc545eeb (claude/garage-car-1) in /workspace/wt; master: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master) in /workspace/wtfix; each built here first (never committed)
+cmd, from flyDiy on each, each check capped at 1 h: for g in _drive_trip_check _vehicle_check _tow_check _trailer_check; do node tools/$g.js; done; branch -> run.log, master -> master.log
+start: 2026-12-23T00:13:27Z
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD 2fe53f33d823f89a654784227d938a96cc545eeb, checked (/workspace/wt)
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (/workspace/wtfix)
+end: 2026-12-23T01:13:02Z
