@@ -3,3 +3,7 @@ ref ade2dc38f39e25808208353b3783ba4f77c6c5e3 (claude/garage-car-4) [build]
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-23T12:24:27Z
 NOTE: Gate line as sent minus PAGE: no gate of that name in run_gates.js at ade2dc38f or at 30bc6dbc9c454b9a806e1f44de43fb22984d394e. Nothing skipped by this worker's rules (DRIVE-TRIP, VEHICLE, UISMOKE, INPUT are node). Master side = 30bc6dbc9c454b9a806e1f44de43fb22984d394e as named by the sender (origin/master had moved on to dfbb58b97 when the job came in), in its own checkout /workspace/wt-car4-r-master with its own build (never committed).
+S1-fetch: 2026-12-23T12:24:32Z -> 2026-12-23T12:25:42Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin ade2dc38f39e25808208353b3783ba4f77c6c5e3 && (git worktree remove --force /workspace/wt-car4-r 2>/dev/null; git worktree add -q --detach /workspace/wt-car4-r ade2dc38f39e25808208353b3783ba4f77c6c5e3)
+S2-head: 2026-12-23T12:25:42Z -> 2026-12-23T12:25:42Z exit 0: test "$(git rev-parse HEAD)" = "ade2dc38f39e25808208353b3783ba4f77c6c5e3" && echo "HEAD ade2dc38f39e25808208353b3783ba4f77c6c5e3, checked" || { echo WRONG HEAD; exit 9; }
+HEAD ade2dc38f39e25808208353b3783ba4f77c6c5e3, checked
+S3-build: 2026-12-23T12:25:42Z -> 2026-12-23T12:25:45Z exit 0: node flyDiy/tools/build.js
