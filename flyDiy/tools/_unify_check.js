@@ -56,9 +56,9 @@ let HOST = null;
 const mk0 = SH.makeSimHost;
 SH.makeSimHost = function () { const H = mk0.apply(this, arguments); HOST = H; return H; };
 const TW = TR.tourWorld(C, IN, fs), W = TW.W;
-function tour(file, profile, order) {
+function tour(file, profile, order, day) {
   const def = TR.defOf(C, PT, file), legs = [];
-  const R = TR.flyTour(C, W, def, order, { game: { profile, lineup: true }, roundOK: 'nv_strip', tMax: 1800, log: L => {
+  const R = TR.flyTour(C, W, def, order, { game: Object.assign({ profile, lineup: true }, day !== undefined ? { day } : {}), roundOK: 'nv_strip', tMax: 1800, log: L => {
     const A = HOST && HOST.ap && HOST.ap.report && HOST.ap.report.appr;
     const Rp = HOST && HOST.ap && HOST.ap.report;
     legs.push({ L, appr: A ? { technique: A.technique, stol: !!A.stol, feel: !!A.feel, held: A.held || null } : null, phases: Rp ? (Rp.phases || []).slice() : [], verdicts: Rp ? (Rp.verdicts || []).slice() : [] });
@@ -102,7 +102,14 @@ for (const [what, file, prof, order, want, mustLand] of STRIP) {
 if (go('TAIL')) {
   {
     let out = null, err = null;
-    try { out = tour(C172, undefined, ['HOME', 'tw_ski']); } catch (e) { err = String(e.message).slice(0, 160); }
+    // PILOT-REDS (22 Dec; A0's call, via the Pilot coordinator: "pin TAIL's OWN weather back explicitly, the wind behind it as its
+    // header describes ... NOT an out-of-date re-pin; that would lose the test"): THIS ROW'S WEATHER IS ITS OWN. Its case is the
+    // tailwind on Skyline's one way in, judged at the gate. The game's day was the 8 kt / 250 deg breeze when it was written (4.8
+    // m/s behind); since the user's 4 Dec default it is 1 kt from 131 deg (src/viewer/day_clock.js GAME_DAY, commit 4f176f1f8),
+    // with nothing behind to judge, so appr.held was never set and the row could not pass by construction (master and every
+    // branch: 'judged NO'). The game's day here, with its wind put back to that breeze (DAY_CLOCK's LEGACY_WIND, word for word)
+    const dayT = TR.gameDay(C); dayT.wind = { kts: 8, dirDeg: 250, gust: 0.15, refH: 10, breeze: 1 };
+    try { out = tour(C172, undefined, ['HOME', 'tw_ski'], dayT); } catch (e) { err = String(e.message).slice(0, 160); }
     const x = out && out.legs[0];
     const ref = x && x.verdicts.find(v => v.code === 'strip-too-short');
     const flareBefore = x && x.phases.some(q => q.phase === 'FLARE' && (!ref || q.t < ref.t));
@@ -110,7 +117,7 @@ if (go('TAIL')) {
     // (the strip decides: a trike, an expert, powered, 380 m - the short technique with its STOL parts, when it lands there)
     const plan = !!(x && x.appr && x.appr.technique === 'short' && x.appr.stol && !x.appr.feel);
     const ok = !!x && judged && !x.L.groundLoop && ((clean(x) && plan) || (!!x.L.declined && !!ref && !flareBefore));
-    row('TAIL', ok, 'the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): ' + (err ? 'THREW ' + err : x ? legLine(x) + (x.L.declined ? ' DECLINED -> ' + x.L.declined : '') +
+    row('TAIL', ok, 'the Cessna 172 (list:50) HOME>tw_ski, the game day with its own 8 kt / 250 deg breeze, the expert (asked: short+STOL, judged at the gate): ' + (err ? 'THREW ' + err : x ? legLine(x) + (x.L.declined ? ' DECLINED -> ' + x.L.declined : '') +
       ' | judged ' + (judged ? JSON.stringify(x.appr.held) : 'NO') + (ref ? ' | refused at t ' + ref.t + (flareBefore ? ' AFTER A FLARE' : ', no flare before') + ': ' + String(ref.note).slice(0, 160) : '') : 'NO LEG'));
   }
 }
