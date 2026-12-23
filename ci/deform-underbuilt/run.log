@@ -286,3 +286,15 @@ done builds/boatlab/be103.json nb 674 cert 48906 ms under 83 (t 36 c 81) tailJ 2
 ### node --max-old-space-size=3000 under.js $PWD builds/boatlab/tandem.json builds/boatlab__tandem.json   (04:49:08)
 done builds/boatlab/tandem.json nb 580 cert 38809 ms under 149 (t 66 c 141) tailJ 24 excl {"gear":136,"engine":6,"noPhysics":0}
 # exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/boatlab/rodBoat.json builds/boatlab__rodBoat.json   (04:49:49)
+done builds/boatlab/rodBoat.json nb 563 cert 91669 ms under 103 (t 54 c 83) tailJ 24 excl {"gear":134,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/boatlab/twoStep.json builds/boatlab__twoStep.json   (04:51:21)
+done builds/boatlab/twoStep.json nb 565 cert 42565 ms under 165 (t 88 c 155) tailJ 24 excl {"gear":136,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/boatlab/fourBare.json builds/boatlab__fourBare.json   (04:52:04)
+done builds/boatlab/fourBare.json nb 614 cert 41689 ms under 217 (t 123 c 205) tailJ 24 excl {"gear":136,"engine":4,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/boatlab/pushAft.json builds/boatlab__pushAft.json   (04:52:46)
+done builds/boatlab/pushAft.json nb 698 cert 34515 ms under 91 (t 32 c 77) tailJ 0 excl {"gear":136,"engine":3,"noPhysics":0}
+# exit 0
