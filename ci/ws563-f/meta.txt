@@ -7,3 +7,4 @@ S1-fetch: 2026-12-23T21:34:01Z -> 2026-12-23T21:34:14Z exit 0: git fetch -q orig
 S2-head: 2026-12-23T21:34:14Z -> 2026-12-23T21:34:14Z exit 0: test "$(git rev-parse HEAD)" = "41bc00fdc943e5e40ead2029b3a557060f978cd4" && echo "HEAD 41bc00fdc943e5e40ead2029b3a557060f978cd4, checked" || { echo WRONG HEAD; exit 9; }
 HEAD 41bc00fdc943e5e40ead2029b3a557060f978cd4, checked
 S3-build: 2026-12-23T21:34:14Z -> 2026-12-23T21:34:17Z exit 0: node flyDiy/tools/build.js
+G1: 2026-12-23T21:34:25Z -> 2026-12-23T21:41:21Z exit 0: mkdir -p /workspace/worker6/ws563-f-files && cd flyDiy && node tools/_ws563_alone_probe.js > /workspace/worker6/ws563-f-files/probe_branch.txt; echo "branch probe exit $?"; tail -1 /workspace/worker6/ws563-f-files/probe_branch.txt

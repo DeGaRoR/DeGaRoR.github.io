@@ -1,5 +1,7 @@
 RUNNING ws563-f: batch 1 of 2 since 2026-12-23T21:34:21Z
-G1 (not run yet)
+G1 exit 0: mkdir -p /workspace/worker6/ws563-f-files && cd flyDiy && node tools/_ws563_alone_probe.js > /workspace/worker6/ws563-f-files/probe_branch.txt; echo "branch probe exit $?"; tail -1 /workspace/worker6/ws563-f-files/probe_branch.txt
+   branch probe exit 0
+   PROBE 38 cards: 14 read differently in the sequence than alone
 G2 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching probe exit|build exit|^PROBE|HEAD)
-files: ./ (6 files, from /workspace/worker6/ws563-f-files)
+files: ./ (7 files, from /workspace/worker6/ws563-f-files)
