@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 11:55Z
+# WORKER-2 status, 2026-12-23 12:00Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -810,6 +810,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws553-a5 (HELPER-D): DERIVED (18 shards, 3-4 h at --jobs=2) can't fit any capped run_gates line, and a cut loses the whole line. Now: DERIVED by shard (node tools/_derived_check.js --shard=i/18 directly, one at a time, ~4-5 shards per capped task), branch side; master DERIVED only if the branch side shows FAIL rows. FLEET, BENCH, CANDIDATES rerun without it
 - zones-cook2 (* World, moved from WORKER-3 by A0): STARTED 11:49 here in the side worktree. world/zones still edc1cbb27 at start. Build, premises_cook --island jolene, city_cook; commit ONLY the cook outputs; fast-forward world/zones (only if still edc1cbb27, never force; stops if the cooks touch anything else); then PREMCOOK, CITYCOOK, ZONES, PREMISES --jobs=1. Out claude/ci-results-zones-cook2
 - zones-cook2-m (* World: master 30bc6dbc9 built, PREMCOOK + PREMISES --jobs=1; is PREMCOOK's 'worst 47.0 mm at (49.3, -10603.4)' on master too?) QUEUED here in the side worktree right after zones-cook2; out claude/ci-results-zones-cook2-m
+- wxmenu-tgt-c DONE (HELPER-A; * World airfields, A0): claude/ci-results-wxmenu-tgt-c 4dcf5eeaa. Card d08f48b61: PASS 24 / FAIL 3 / NO VERDICT 1. L1-L3 all PASS (21, incl. WXMENU, CLOUD, UISMOKE-PHONE). FAIL: TAKEOFF ('turn-around (cub, East Point): never off the strip - 7.5 s, -5.7 m past an end'); UNIFY x4 (the same 5 rows as master in a0-reds2-2b); LINEUP (6). UISMOKE-PHONEFLY NO VERDICT: threw 'the phone test flight is not on the test field (flat true)' (test_ui_smoke.js:584) in the line and alone; it printed 'GATE UISMOKE: FAIL' (the shared file's name) after the throw. PILOT x3, PILOTCANFLY, FLIGHTSCRIPT PASS.
+- wxmenu-tgt-m STARTED on HELPER-A at ~11:59 (master 30bc6dbc9, L1 of 4)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
