@@ -1,9 +1,26 @@
-DONE pl-pace-1: TOTALS: 6 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED (of 6)
-PACE PASS
-BOOT PASS
-GARAGEFIRST PASS
-UISMOKE PASS
-UISMOKE-PHONE PASS
-COMMITHYGIENE PASS
+pl-pace-1 at 3dc32327e5d5384b9266b36d03e87c32f98d551b (claude/perf-pacekey-1, rev-parse 3dc32327e5d5384b9266b36d03e87c32f98d551b); the runner's own build (a9de7f7a70eb), not committed; alone on the box
+NOTE: --jobs=1 instead of --jobs=2 (15 GB box: two heavy page gates at once get OOM-killed).
+ref sha: 3dc32327e5d5384b9266b36d03e87c32f98d551b
+exit code: 0
+build id: a9de7f7a70eb
 
-TOTALS: 6 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED (of 6)
+== GATE lines ==
+GATE PACE: PASS
+GATE UISMOKE: PASS
+GATE UISMOKE-PHONE: PASS
+GATE BOOT: PASS
+GATE GARAGEFIRST: PASS
+GATE COMMITHYGIENE: PASS
+
+== FAIL rows (all gates) ==
+
+== gate time table ==
+──────── summary ────────
+PACE      PASS     0.1 s
+UISMOKE   PASS   114.2 s
+UISMOKE-PHONE PASS    12.6 s
+BOOT      PASS     0.0 s
+GARAGEFIRST PASS     0.2 s
+COMMITHYGIENE PASS     2.8 s
+total            129.9 s
+BATTERY: PASS
