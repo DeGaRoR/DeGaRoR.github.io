@@ -31,46 +31,20 @@ OPENORDER shards, B vs M (each shard's GATE line):
 
 ========== step 2 (narrowed by * Planes · seaplanes; replaces the full battery, which never started): from flyDiy, per side, node tools/run_gates.js --no-build --verbose --jobs=2 --only=ENGCONFIG,ENGID,ENGUNITS,ENGINEDIALS,FRAMES,DESIGN,PARTS,BATTPLACE,JOINPARITY,ARCHETYPES,COMMITHYGIENE > ci/boat121-2/<B|M>_narrow.log; each side capped 110 min; built in the worktree, never committed; no built commit from now on (readies are sources only), the earlier 7d4ac75af stays as noted
 step 2, every GATE line B vs M:
-  ENGCONFIG     | B: GATE ENGCONFIG: FAIL               | M: not run yet
-  ENGID         | B: GATE ENGID: PASS                   | M: not run yet
-  ENGUNITS      | B: GATE ENGUNITS: PASS                | M: not run yet
-  ENGINEDIALS   | B: GATE ENGINEDIALS: PASS             | M: not run yet
-  FRAMES        | B: GATE FRAMES: PASS                  | M: not run yet
-  DESIGN        | B: GATE DESIGN: PASS                  | M: not run yet
-  PARTS         | B: GATE PARTS: PASS                   | M: not run yet
-  BATTPLACE     | B: GATE BATTPLACE: PASS               | M: not run yet
-  JOINPARITY    | B: GATE JOINPARITY: 3 FAIL            | M: not run yet
-  ARCHETYPES    | B: GATE ARCHETYPES: PASS / GATE ARCHETYPES: PASS / GATE ARCHETYPES: FAIL (3) / GATE ARCHETYPES: FAIL (1) | M: not run yet
-  COMMITHYGIENE | B: GATE COMMITHYGIENE: PASS           | M: not run yet
+  ENGCONFIG     | B: GATE ENGCONFIG: FAIL               | M: GATE ENGCONFIG: FAIL
+  ENGID         | B: GATE ENGID: PASS                   | M: GATE ENGID: PASS
+  ENGUNITS      | B: GATE ENGUNITS: PASS                | M: GATE ENGUNITS: PASS
+  ENGINEDIALS   | B: GATE ENGINEDIALS: PASS             | M: GATE ENGINEDIALS: PASS
+  FRAMES        | B: GATE FRAMES: PASS                  | M: GATE FRAMES: PASS
+  DESIGN        | B: GATE DESIGN: PASS                  | M: GATE DESIGN: PASS
+  PARTS         | B: GATE PARTS: PASS                   | M: GATE PARTS: PASS
+  BATTPLACE     | B: GATE BATTPLACE: PASS               | M: GATE BATTPLACE: PASS
+  JOINPARITY    | B: GATE JOINPARITY: 3 FAIL            | M: GATE JOINPARITY: 3 FAIL
+  ARCHETYPES    | B: GATE ARCHETYPES: PASS / GATE ARCHETYPES: PASS / GATE ARCHETYPES: FAIL (3) / GATE ARCHETYPES: FAIL (1) | M: GATE ARCHETYPES: PASS / GATE ARCHETYPES: PASS / GATE ARCHETYPES: FAIL (3) / GATE ARCHETYPES: FAIL (1)
+  COMMITHYGIENE | B: GATE COMMITHYGIENE: PASS           | M: GATE COMMITHYGIENE: PASS
 
 differs B vs M:
-  ENGCONFIG: B FAIL / M not run yet
-  ENGID: B PASS / M not run yet
-  ENGUNITS: B PASS / M not run yet
-  ENGINEDIALS: B PASS / M not run yet
-  FRAMES: B PASS / M not run yet
-  DESIGN: B PASS / M not run yet
-  PARTS: B PASS / M not run yet
-  BATTPLACE: B PASS / M not run yet
-  JOINPARITY: B FAIL / M not run yet
-  ARCHETYPES: B FAIL / M not run yet
-  COMMITHYGIENE: B PASS / M not run yet
+  none
 
 FAIL rows on B that M does not have, word for word:
-  ENGCONFIG:
-    FAIL  quad level: never wings-level on the downwind
-    FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
-    FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
-    FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
-    FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
-    FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
-    FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
-  JOINPARITY:
-    FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
-    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
-    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
-  ARCHETYPES:
-    FAIL   Caravan-alike: the circuit completes — null
-    FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
-    FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
-    FAIL   LS4-alike: the circuit completes — capsized
+  none

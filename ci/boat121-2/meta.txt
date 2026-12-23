@@ -14,3 +14,6 @@ step 2 start: 2026-12-23T07:25:16Z
 step 2 side B: ref 037a461dbe0ea2fcbbb9133e0203b0654004cf61; HEAD 037a461dbe0ea2fcbbb9133e0203b0654004cf61, checked; 2026-12-23T07:25:17Z
 step 2 side B: build ===== EXIT 0 2026-12-23T07:25:20Z
 step 2 side B: end 2026-12-23T08:06:38Z
+step 2 side M: ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked; 2026-12-23T08:06:42Z
+step 2 side M: build ===== EXIT 0 2026-12-23T08:06:46Z
+step 2 side M: end 2026-12-23T08:53:31Z
