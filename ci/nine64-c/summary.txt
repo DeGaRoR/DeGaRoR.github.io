@@ -157,6 +157,10 @@ UNIFY, asked by * Pilot (flight rows, not only TABLE): every shard flew flight r
   no shard printed only TABLE.
 the browser watchdog stopped nothing in this run.
 
+RERUNS DONE (on this container, alone, with run_gates_long.js; see rerun.log):
+- RADIALDIV, alone --jobs=1, 00:14Z-00:44Z (~1790 s): GATE RADIALDIV: FAIL (3) - a verdict now (it was CUT at 1800 s in the main run). Rows: mosquito and mosquito_1 "FLIGHT airborne inside 300 s"; cub "HANDS OFF 20 s, the heading moved under 15 deg - -175.5". (An earlier try, 16:01Z, was stopped by me after 1882 s for a landing list.)
+- TOUR, whole, --jobs=4, alone on the container, 03:3xZ-04:31Z: shard 0/4 FAIL (2), shard 2/4 FAIL (1), shard 3/4 PASS - the same GATE lines and the same 3 FAIL rows word for word as the main run; shard 1/4 CUT again at its row's own 3600 s timeout (ETIMEDOUT), now with no other gate on the machine - so shard 1 needs more than 3600 s on this 4-CPU box even alone. Its row's timeout is the gate's own and was not changed: shard 1 stays NO VERDICT here. (A try at 00:44Z was stopped after 582 s for the PRIORITY job a0-hp3b-bw3.)
+
 reruns (run_gates_long.js: the default timeout 10800 s; a row's own timeout stays), from each gate's own GATE line(s):
 RADIALDIV  FAIL  [GATE RADIALDIV: FAIL (3) ]  END RADIALDIV exit 1 2026-12-23T00:44:31Z
       FAIL mosquito: FLIGHT airborne inside 300 s
