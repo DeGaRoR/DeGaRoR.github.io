@@ -323475,3 +323475,33 @@ The user, 21 Dec: "gearbox should be under engine and variable pitch under the p
   m FAIL (1) - roll-outs 1 / 2 / 3 upload 1 / 17 / 0 MB and 1 / 19 / 0 MB on p (two runs) against 22 / 40 / 0 on m
   (bound 16; roll-out 2 is the new aeroplane's own). DMGUPLOAD PASS x3 both sides; FRAMECOST the same 15 rows both
   sides (Garage's hotfix-92 boot rows, being split). No p-only row.
+## CABIN-1: A DRAWN CABIN FLIES AT THE SIZE IT IS DRAWN (21 Dec 2026, * Planes, claude/ready/planes-cabin-1-1)
+
+The user, 21 Dec: the cabin planes come first, "the physics follows the drawing" ("The Beaver needed extension and the
+physics should follow. These are arbitrary limits."), then "Cabin update and rodboat ship ASAP."
+
+- What: limits 1a (claude/planes-limits-1a d0c3b2624, 16 Dec: cabin height 0.75-3.60 m, tail arm 2-26 m, tail surface
+  position 2-27 m, body top line 3.60 m) plus the same rule for the cabin's WIDTH (half width 0.28-1.80 m) and LENGTH
+  (0.60-14.0 m). A value the garage DRAWS (a measured cage) is clamped to the big bounds at any span; a value the
+  generator DERIVES keeps its old bound (clampAuto: half width 0.75, length 2.60, height 1.45, tail arm 6.5, 9 m), so a
+  spec that draws nothing past the old bounds keeps its spec, to the bit. Big planes (span > 18 m) are as before.
+- The garage says it when a drawn cabin or fuselage is cut by an UPPER bound (tools/_cage_join.js cageCabinCuts, an ERRS
+  line). A value under its floor (the Rod boat's 0.26 m cabin length, the twin-boom pusher's 1.85 m tail arm) is cut as on
+  master and not said: GATE BOATLAB caught that a join line there makes the bench refuse two flying cards. The floors are
+  FLOWN-LIMITS' step 2.
+- Who moves (every plane-list card + builds/player + the 34 ARCHETYPES cards read through the load door on master
+  6167a7873): from the width/length, only the two DC-3 study test copies (list 73 half width 0.79 / length 2.68; 74, span
+  exactly 18.0 m, 1.26 / 9.76). From 1a's height and tail arm: the Beaver 102 (height 1.64, tail arm 7.23), the PC-6s
+  (1.51, 7.11), the C172 test copies and arch:c172 (1.51), the Spitfire 106 (1.55), the nine boat-lab cards 114-122
+  (1.49), the Rod boat 119 (1.49 and tail arm 6.74).
+- THE ROD BOAT (119), flown as drawn: its own water circuit (SEA to SEA, calm, the game's flight), branch against master:
+  tail arm 6.742 vs 6.50 m, mass 758.6 vs 754.1 kg, lift-off 47.2 s at 23.4 m/s vs 40.5 s at 24.0 m/s, touchdown -1.21
+  vs -1.13 m/s, stopped 442.5 vs 435.9 s: the same outcome. Its static margin goes 0.86 -> 0.12 %. At lift-off the nose
+  moves 1.35 times master's (26.4 vs 19.6 deg range) and the elevator 1.30 times (0.91 vs 0.70); on 16 Dec (rodhold-2) an
+  ordinary day's lift-off went 48.8 -> 63.2 s and the level nose shake 0.5 -> 1.0 deg. No gate pins any of these. THE
+  PITCH TEST IS OWED: the user flies it by hand, without the autopilot's corrections.
+- The nose gap (1.10 m) is NOT lifted here: about 15 cards draw past it (the Beaver, the Chinooks, the Risen, the
+  Archaeopteryx, the Cessna STOL...); it comes with the hopper, next week, with its own sweep. The span floor (4.5 m) is
+  next week too.
+- Gates on the final branch (42b87e25f, cloud job planes-cabin-1-b1, 22 Dec): STOL (re-pinned for the drawn cabins, with
+  reasons), GEN (4 shards), JOIN, SPECFIX, BOATLAB all PASS; built 17ad0f7f2b99 in its own "(built)" commit.
