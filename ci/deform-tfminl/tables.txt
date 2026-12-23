@@ -1,0 +1,14 @@
+============================== LS4
+ B: NO VERDICT (rr True sz False d False)
+ E: NO VERDICT (rr True sz True d False)
+ F: NO VERDICT (rr True sz True d False)
+============================== Beaver
+ E (tailRootFrame=1, tailRootFrameMinL=0.2): beams 485; certificate unconverged at round 0 (unsized, rr.js): none
+    unconv per round (probe) [0, 0, 0, 0, 0, 0]; under per round [158, 43, 29, 15, 10, 4]; stillUnder 4
+    empty0 1116.26 -> empty1 1127.01 kg (+10.75); sized 162; kgByClass {'fittings': 3.9, 'tail': 6.84, 'wing': 0, 'fuselage': 0}
+    atCap 4 [['HB-HB', 'tail', 1.22, 'elevUpD'], ['VX-S7TL', 'fittings', 1.19, 'rudRA'], ['VX-S7TR', 'fittings', 1.19, 'rudRA'], ['HR-HR', 'tail', 1.16, 'elevDownD']]
+    worst of the last round [['HB-HB', 'tail', 1.22, 'elevUpD'], ['VX-S7TL', 'fittings', 1.19, 'rudRA'], ['VX-S7TR', 'fittings', 1.19, 'rudRA'], ['HR-HR', 'tail', 1.16, 'elevDownD']]
+    unsized ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension
+    sized   ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension
+    watched asks, max r unsized: HB-HB 5.79  VX-TPB 2.29  VX-TPT 2.15
+    members past 1 unsized: 158; the top 12: HR-HR 7.25 (flownElev/elevDownD), VX-S7BR 6.49 (flownRud/flownRud), VX-S7BL 6.49 (flownRud/flownRud), VX-S7BL 6.09 (flownRud/flownRud), VX-S7BR 6.09 (flownRud/flownRud), HB-HB 5.79 (elevDownD/elevUpD), VX-S7TL 5.64 (flownRud/flownRud), VX-S7TR 5.64 (flownRud/flownRud), HR-HF 4.99 (elevUpD/elevDownD), HR-HF 4.99 (elevUpD/elevDownD), HF-HF 4.56 (elevUpD/flownElev), HTL-S7TL 4.00 (elevUpDuL/elevDownDuR)
