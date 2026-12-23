@@ -1,10 +1,11 @@
-# WORKER-2 status, 2026-12-23 10:40Z
+# WORKER-2 status, 2026-12-23 10:54Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **reds-r47-b/b4**, started 10:37Z
 - **tracecert2-m/rwytrees-alone**, started 10:40Z
+- **ws553-a7**, started 10:54Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -793,6 +794,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-r47-b share b3 (master 30bc6dbc9): TOUR FAIL (1)/(2)/(4)/PASS, ALTIPORT FAIL (2)/(2)/(4)/PASS, DESTTO FAIL/PASS/PASS; 69 min, 11 shards all with GATE lines, no cut, no OOM; pushed 5699c4632. Share b4 (UNIFY, ROUTE, LINEUP, MISSIONFEAS) started 10:37
 - tracecert2-m: RWYTREES rerun ALONE (--jobs=1, no build, on 3def14c76 as the job) at the user's word; queued in the side lane behind ws553-a6 (task holds the lane lock), then runs; result appended to claude/ci-results-tracecert2-m
 - ws553-a6 DONE 10:40 here: claude/ci-results-ws553-a6 271ae2c48. 20f826e23 built; panelrules --show exit 1, --selftest 0, roster/apply/digest 0. CARDS, PANEL, DASH, GPSFACE PASS; PANELRULES FAIL (1): 'cessna172r+navigator: the flight group on the pilot's side (mean x -0.042, pilot at 0.180)'. RWYTREES alone (tracecert2-m) started 10:40 in the side lane
+- ws553-a7 (A0 Assist for * Garage · phone UI: c47b81eb4 built, panelrules --show/--selftest, COMMITHYGIENE; ~5 min) RUNNING here since 10:54 in a throwaway worktree (both lanes busy). ws553-a5: OPENORDER moved to WORKER-7 (ws553-a8); HELPER-D told to skip it and go on with branch L3, L5 and master L2-L5
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
