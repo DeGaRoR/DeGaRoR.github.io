@@ -53,6 +53,9 @@ const CARDS = [
   { file: B('cessna_stol_2026-12-07.json') },
   { file: B('cessna172r_2026-11-08.json'), name: 'cessna172r+navigator', sys: { avionics: { gps: 'panel' } } },
   { file: B('candidates/dc3_2026-10.json') },
+  // ENGUNITS E3's engine selector (above four engines only): the 172's plate told it six engines, so v2 must place the
+  // knob v1 draws (no roster card has five or more: without this row a v2 that drops it passes)
+  { file: B('cessna172r_2026-11-08.json'), name: 'cessna172r+engine selector', o: { engSel: 6 } },
 ];
 const T_SET = new Set(['asi', 'alt', 'turn', 'dg', 'vsi', 'ai', 'aiE']);
 const ENG_SET = new Set(['tacho', 'oilP', 'oilT', 'fuel', 'volts', 'hobbs']);
@@ -73,7 +76,7 @@ function layOut(card, v2) {
     W.CAGE_ENERGY.fromSpec(spec.energy, spec);
     W.CAGE_PANEL.fromSpec(spec.systems);
     const lay0 = W.PANEL_GEN.layout;
-    W.PANEL_GEN.layout = (A, o) => { args = { A, o }; return lay0(A, o); };
+    W.PANEL_GEN.layout = (A, o) => { if (card.o) o = Object.assign({}, o, card.o); args = { A, o }; return lay0(A, o); };
     try { SH.sceneBuild(spec, { garage: spec, resolved: () => def.spec, inGame: true }); }
     finally { W.PANEL_GEN.layout = lay0; }
   } catch (e) { err = String(e && e.stack || e); }
@@ -167,6 +170,8 @@ function run() {
     const name = card.name || path.basename(card.file, '.json');
     const v1 = layOut(card, false), v2 = layOut(card, true);
     if (v1.err || v2.err) { G.fails.push(name + ': laid out (' + (v1.err || v2.err).split('\n')[0] + ')'); continue; }
+    if (card.o && card.o.engSel && !(v1.L.switches || []).some(s => s.k === 'engSel'))
+      G.fails.push(name + ': v1 draws the engine selector (else the row proves nothing)');
     G.fails.push(...judge(name, v1, v2, G));
     // 7. DETERMINISM: the same plate and options, laid out again
     const again = PG.layout(v2.A, v2.o);
