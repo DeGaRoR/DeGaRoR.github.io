@@ -1,4 +1,4 @@
-DONE pl-phys2-5 (FORK-PHYS): 14 PASS, 6 FAIL (CONTACT, FRAMECOST, ROUNDTRIP, FLIGHTQ, BENCH: both sides, the same rows; SNAPSAME (2): the known count, no gate on the base). SNAPSAME at 029138d85: re-running with a build.
+DONE pl-phys2-5 (FORK-PHYS): 14 PASS, 6 FAIL (CONTACT, FRAMECOST, ROUNDTRIP, FLIGHTQ, BENCH: both sides, the same rows; SNAPSAME (2): the known count). SNAPSAME at 029138d85: GATE SNAPSAME: PASS (6/6), SELFTEST PASS.
 
 ref 09ea2b5b2e55dd87cdc39280e0b65b0f39501396 (claude/perf-phys2-1), built here (step 1, node tools/build.js, uncommitted, never pushed; build d889244fdc37). Steps 2-4 from flyDiy/, full stdout in run.log. Each red gate then once on the base 2de4d8476d952ebd9cdc98c3dc8c2c682101adc9 (built in its own worktree), marked both sides / branch only.
 
@@ -114,4 +114,19 @@ ref 09ea2b5b2e55dd87cdc39280e0b65b0f39501396 (claude/perf-phys2-1), built here (
     FAIL 3 the DC-3's circuit: 7200 snapshots, 0 differ; 4464 with a path: marker on 4463, 1 sent whole; bytes 35.95 MB against 568.31 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
   base: no such gate (ENV); the known count of the old gate (Perf Lead); see 'SNAPSAME at 029138d85' below
 
-== SNAPSAME at 029138d85: first try (05:15Z, no build as asked) threw STALE CORE (tools/flight_core.js built from other sources; the gate needs a built tree): ci/pl-phys2-5s/run.log. Re-run WITH node tools/build.js (uncommitted) queued next after pl-fly-8; its lines land here.
+
+== SNAPSAME at 029138d85 (05:19-05:21Z, its own checkout, built: build d889244fdc37, uncommitted; full log ci/pl-phys2-5t/run.log; a first try without a build threw STALE CORE, ci/pl-phys2-5s/run.log):
+  ##### SNAPSAME at 029138d85 (built): node tools/_snapsame_check.js (05:19:02)
+  PASS 1 the marker and the keys agree (host 'sim:same' [path,taxi], view 'sim:same' [path,taxi])
+  PASS 2 the Cub's circuit: 9000 snapshots, 0 differ; 4307 with a path: marker on 4306, 1 sent whole; bytes 40.54 MB against 373.86 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+  PASS 3 the DC-3's circuit: 7200 snapshots, 0 differ; 4464 with a path: marker on 4463, 1 sent whole; bytes 35.95 MB against 568.31 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+  PASS 4 the Cub from HOME's stand (the taxi path): 2700 snapshots, 0 differ; 2700 with a path: marker on 2699, 1 sent whole; bytes 10.13 MB against 38.15 MB; phases TAXI STOP HOLD ROLL
+  PASS 5 a reset at 6000 (next: {"marks":0,"equal":true}) and a new view at 5700 (next: {"marks":0,"equal":true,"hasPath":true}): 6600 snapshots, 0 differ; 1307 with a path: marker on 1305, 2 sent whole; bytes 27.62 MB against 128.64 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+  PASS 6 FLYDIY_PHYS2 false: 6000 snapshots, 0 differ; 1307 with a path: marker on 0, 1307 sent whole; bytes 126.53 MB against 126.53 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+  GATE SNAPSAME: PASS
+  ##### exit 0
+  ##### node tools/_snapsame_check.js --selftest (05:20:53)
+  PASS 1 the marker and the keys agree (host 'sim:same' [path,taxi], view 'sim:same' [path,taxi])
+  PASS selftest: a path changed in place is caught (600 snapshots differ)
+  GATE SNAPSAME SELFTEST: PASS
+  ##### exit 0
