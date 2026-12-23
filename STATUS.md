@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 03:27Z
+# WORKER-2 status, 2026-12-23 03:44Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -742,6 +742,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - skinvar-1 line 4 (* Livery: program_census.js, headless, one boot, B then A) added to HELPER-D's skinvar-1, right after lines 1-2 (ahead of the deferred line 3, which it doesn't depend on)
 - car4-f (* Garage, A0's CAR lane: 17 gates on claude/garage-car-4 4491e7d35 vs master; all ids exist on both) sent to HELPER-D ahead of skinvar-1 (A0 first); out claude/ci-results-car4-f
 - reds-rt-noderived (* A0 REDS, A0's order: var.sh VAR=noderived on the REDS probe a7ab1a200 -> a97a80985 with planes-derived106-1's _cage_gear.js/_cage_ui.js taken back; ROUNDTRIP + FRAMECOST with a 3 h gate timeout) sent to HELPER-D right after car4-f; script read first. Not run here: ROUNDTRIP is memory-heavy and this box is running tracecert2-m (OOM risk). Out claude/ci-results-reds-rt-noderived; done = 'END 0' last in run.txt
+- HELPER-D 03:44: boat121-2 step 1 side B pushed, OPENORDER 4/4 shards PASS on the branch; side M running. Queue after it: car4-f, reds-rt-noderived (its shallow clone lacks a97a80985 and 7dae9881e; full SHAs sent, else NO VERDICT env), skinvar-1 (lines 1-2 with UILAYER, then line 4)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
