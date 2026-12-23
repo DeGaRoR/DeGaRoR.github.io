@@ -281,8 +281,10 @@ const VI_ZONE_CATS = ['Airfields', 'Town & shops', 'Harbour & water', 'Utilities
 //  as O.areas; a raw record carries them itself)
 const viAreas = (rec, O) => { const A = rec && rec.layers && rec.layers.areas; return A && A.length ? A : (O && O.areas) || A || []; };
 const viZoneMode = (rec, O) => viAreas(rec, O).some(a => a && a.props && a.props.zone && typeof a.props.zone.type === 'string');
+const VI_ZONE_CAT_OF = { airfield: 'Airfields', town: 'Town & shops', harbour: 'Harbour & water', utilities: 'Utilities', landmark: 'Landmarks' };
 function viZoneCat(name, c, aero, zone) {
   if (zone && VI_ZONE_CATS.includes(zone.cat)) return zone.cat;
+  if (zone && VI_ZONE_CAT_OF[zone.cat]) return VI_ZONE_CAT_OF[zone.cat];   // (* World's zones say it short: airfield / town / harbour / utilities / landmark)
   const n = String(name || '');
   if (/dock|harbou?r|pier|ferry|float|seaplane|ramp|pens|marina|boat|wharf|quay|lighthouse/i.test(n)) return 'Harbour & water';
   if (/\b(strip|airfield|runway|altiport|air ?club|glider|AFB)\b/i.test(n)) return 'Airfields';
