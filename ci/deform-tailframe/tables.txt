@@ -1,6 +1,6 @@
-DONE deform-tailframe: LS4 first break A 6.78 B 7.02 C 7.02 D 7.02 (ult 7.95); atCap A 8 B 0 C 0 D 0; kg A/B/C/D per plane: ls4 +25.1/+19.5/+25.7/+19.5; beaver +14.7/+10.8/+17.1/+10.8; dc3 +47.7/+48.9/+54.8/+50.0; cessna172r +6.9/+6.4/+6.9/+6.4; pc6 +17.7/+17.7/+18.3/?; spitfire ?/?/?/?; cub ?/?/?/?
-(atCap counts are the LS4's; fleet atCap totals A/B/C/D: 24/9/6/2)
-A reproduces deform-table: ls4_2026-11 yes, beaver_2026-12-04 yes, dc3_2026-10 yes, cessna172r_2026-11-08 yes, pc6_drafting_2026-11-11 yes
+DONE deform-tailframe: LS4 first break A 6.78 B 7.02 C 7.02 D 7.02 (ult 7.95); atCap A 8 B 0 C 0 D 0; kg A/B/C/D per plane: ls4 +25.1/+19.5/+25.7/+19.5; beaver +14.7/+10.8/+17.1/+10.8; dc3 +47.7/+48.9/+54.8/+50.0; cessna172r +6.9/+6.4/+6.9/+6.4; pc6 +17.7/+17.7/+18.3/+17.7; spitfire +32.6/+31.9/?/?; cub ?/?/?/?
+(atCap counts are the LS4's; fleet atCap totals A/B/C/D: 25/9/6/3)
+A reproduces deform-table: ls4_2026-11 yes, beaver_2026-12-04 yes, dc3_2026-10 yes, cessna172r_2026-11-08 yes, pc6_drafting_2026-11-11 yes, spitfire_wip_2026-12-04 yes
 
 ============================== ls4_2026-11
  A (as today): empty0 219.27 -> empty1 244.36 kg (+25.09, +11.44 %); sized 141; kgByClass {'fittings': 5.75, 'tail': 0.64, 'wing': 18.48, 'fuselage': 0}
@@ -154,7 +154,12 @@ A reproduces deform-table: ls4_2026-11 yes, beaver_2026-12-04 yes, dc3_2026-10 y
     atCap 1 [['HB-HB', 'tail', 1.21, 'elevUpD']]
     unsized ult 5.70 | first break 6.13 | BROKE AT 6.14 g (lets go 6.14) | first broken S1BR-WB b197 wing fitting tension map 1.059
     sized   ult 5.70 | first break 6.12 | BROKE AT 6.16 g (lets go 6.16) | first broken S1BR-WF b163 wing fitting tension map x1
- D (tailRootFrame=1 + capfit=20): NO VERDICT
+ D (tailRootFrame=1 + capfit=20): empty0 1179.82 -> empty1 1197.49 kg (+17.67, +1.50 %); sized 155; kgByClass {'fittings': 9.18, 'tail': 7.95, 'wing': 0.51, 'fuselage': 0}
+    under per round [153, 45, 27, 19, 19, 9]; unconv per round [0, 0, 0, 0, 0, 0]; cert time last/round0 x1.14 (round0 66 s; probe 549 s)
+    stillUnder 9; worst of last round [['HB-HB', 'tail', 1.2, 'elevUpD'], ['VX-VF', 'tail', 1.06, 'rudRA'], ['VX-VF', 'tail', 1.06, 'rudRA'], ['VX-VX', 'tail', 1.04, 'rudRA'], ['VX-VX', 'tail', 1.04, 'rudRA']]
+    atCap 1 [['HB-HB', 'tail', 1.2, 'elevUpD']]
+    unsized ult 5.70 | first break 6.13 | BROKE AT 6.14 g (lets go 6.14) | first broken S1BR-WB b197 wing fitting tension map 1.059
+    sized   ult 5.70 | first break 6.12 | BROKE AT 6.16 g (lets go 6.16) | first broken S1BR-WF b163 wing fitting tension map x1
  UNSIZED A vs B (rr.js): beams 517 -> 537; members past 1: 147 -> 155; unconv A none | B none
    destroy unsized: A BROKE AT 6.14 g first break 6.13 (S1BR-WB) | B BROKE AT 6.14 g first break 6.13 (S1BR-WB)
    HB-HB     max r A 5.686 | B 5.484   [A: r 5.686 (Ft 18.33 elevDownD, Fc 29.02 elevUpD) / r 2.632 (Ft 18.29 elevUpDuL, Fc 11.31 elevDownDuR)] [B: r 5.484 (Ft 18.02 elevDownD, Fc 28.01 elevUpD) / r 2.470 (Ft 17.17 elevUpDuL, Fc 11.28 elevDownDuR)]
@@ -165,11 +170,23 @@ A reproduces deform-table: ls4_2026-11 yes, beaver_2026-12-04 yes, dc3_2026-10 y
    VX-TPB    max r A 3.749 | B 1.434   [A: r 3.749 (Ft 20.57 rudRA, Fc 19.13 flownRud) / r 3.749 (Ft 20.57 rudRA, Fc 19.13 flownRud)] [B: r 1.434 (Ft 7.88 rudRA, Fc 7.32 rudRA) / r 1.434 (Ft 7.88 rudRA, Fc 7.32 rudRA)]
    VX-TPT    max r A 0.843 | B 1.211   [A: r 0.843 (Ft 4.30 flownRud, Fc 4.30 flownRud) / r 0.843 (Ft 4.30 flownRud, Fc 4.30 flownRud)] [B: r 1.211 (Ft 5.15 flownRud, Fc 6.18 rudRA) / r 1.211 (Ft 5.15 flownRud, Fc 6.18 rudRA)]
 ============================== spitfire_wip_2026-12-04
- A (as today): NO VERDICT
- B (tailRootFrame=1): NO VERDICT
+ A (as today): empty0 1825.30 -> empty1 1857.88 kg (+32.58, +1.78 %); sized 161; kgByClass {'fittings': 3.08, 'tail': 7.51, 'wing': 20.79, 'fuselage': 1.12}
+    under per round [159, 69, 46, 7, 5, 3]; unconv per round [0, 0, 0, 0, 0, 0]; cert time last/round0 x1.31 (round0 33 s; probe 319 s)
+    stillUnder 3; worst of last round [['HB-HB', 'tail', 1.24, 'elevUpD'], ['HB-HF', 'tail', 1.02, 'elevUpD'], ['HB-HF', 'tail', 1.02, 'elevUpD']]
+    atCap 1 [['HB-HB', 'tail', 1.24, 'elevUpD']]
+    unsized ult 9.00 | first break 5.41 | BROKE AT 13.45 g (lets go 13.45) | first broken WB-WB b277 wing None tension map 2.339
+    sized   ult 9.00 | first break 9.52 | BROKE AT 15.99 g (lets go 15.99) | first broken WF-WB b156 wing None kink map x1
+    vs deform-table (b94549179b): REPRODUCED (empty0/1, under per round, first breaks)
+ B (tailRootFrame=1): empty0 1826.61 -> empty1 1858.46 kg (+31.85, +1.74 %); sized 157; kgByClass {'fittings': 2.91, 'tail': 7.06, 'wing': 20.65, 'fuselage': 1.13}
+    under per round [155, 68, 48, 9, 5, 0]; unconv per round [0, 0, 0, 0, 0, 0]; cert time last/round0 x1.55 (round0 29 s; probe 280 s)
+    stillUnder 0
+    atCap 0 
+    unsized ult 9.00 | first break 5.41 | BROKE AT 5.72 g (lets go 5.72) | first broken WB-WB b277 wing None tension map 2.34
+    sized   ult 9.00 | first break 9.52 | BROKE AT 10.07 g (lets go 10.07) | first broken WF-WB b156 wing None kink map x1
  C (capfit=20): NO VERDICT
  D (tailRootFrame=1 + capfit=20): NO VERDICT
  UNSIZED A vs B (rr.js): beams 490 -> 510; members past 1: 161 -> 155; unconv A none | B none
+   destroy unsized: A BROKE AT 13.45 g first break 5.41 (WB-WB) | B BROKE AT 5.72 g first break 5.41 (WB-WB)
    HB-HB     max r A 6.352 | B 4.946   [A: r 6.352 (Ft 30.89 elevDownD, Fc 43.12 elevUpD) / r 3.005 (Ft 27.78 elevUpDuL, Fc 13.32 elevDownDuR)] [B: r 4.946 (Ft 26.03 elevDownD, Fc 33.60 elevUpD) / r 2.681 (Ft 24.80 elevUpDuL, Fc 10.07 elevDownDuR)]
    HF-S6TL   max r A 2.800 | B 2.054   [A: r 2.800 (Ft 15.05 elevUpDuL, Fc 19.01 elevDownDuR)] [B: r 2.054 (Ft 25.13 elevUpDuL, Fc 10.21 elevDownDuR) / r 1.771 (Ft 6.19 elevUpDuL, Fc 12.03 elevDownDuR)]
    HF-S6TR   max r A 2.800 | B 2.054   [A: r 2.800 (Ft 15.05 elevUpDuL, Fc 19.01 elevDownDuR)] [B: r 2.054 (Ft 25.13 elevUpDuL, Fc 10.21 elevDownDuR) / r 1.771 (Ft 6.19 elevUpDuL, Fc 12.03 elevDownDuR)]
@@ -182,3 +199,11 @@ A reproduces deform-table: ls4_2026-11 yes, beaver_2026-12-04 yes, dc3_2026-10 y
  B (tailRootFrame=1): NO VERDICT
  C (capfit=20): NO VERDICT
  D (tailRootFrame=1 + capfit=20): NO VERDICT
+ UNSIZED A vs B (rr.js): beams 404 -> 424; members past 1: 20 -> 20; unconv A none | B none
+   HB-HB     max r A 1.555 | B 1.190   [A: r 1.555 (Ft 3.13 elevDownD, Fc 6.27 elevUpD) / r 0.627 (Ft 3.20 elevUpDuL, Fc 1.21 elevDownDuL)] [B: r 1.190 (Ft 2.50 elevDownD, Fc 4.80 elevUpD) / r 0.553 (Ft 2.83 elevUpDuL, Fc 1.05 elevDownDuL)]
+   HF-S6TL   max r A 0.337 | B 0.353   [A: r 0.337 (Ft 1.66 elevUpD, Fc 1.36 elevDownDuR)] [B: r 0.353 (Ft 2.39 elevUpDuL, Fc 0.84 elevDownDuR) / r 0.225 (Ft 0.61 elevUpD, Fc 0.91 elevDownDuR)]
+   HF-S6TR   max r A 0.337 | B 0.353   [A: r 0.337 (Ft 1.66 elevUpD, Fc 1.36 elevDownDuR)] [B: r 0.353 (Ft 2.39 elevUpDuL, Fc 0.84 elevDownDuR) / r 0.225 (Ft 0.61 elevUpD, Fc 0.91 elevDownDuR)]
+   VX-S6TL   max r A 0.081 | B 0.072   [A: r 0.081 (Ft 0.46 elevUpDuL, Fc 0.33 rudRA) / r 0.062 (Ft 0.39 elevUpDuL, Fc 0.25 rudRA)] [B: r 0.072 (Ft 0.39 elevUpDuL, Fc 0.29 rudRA) / r 0.059 (Ft 0.22 elevUpDuL, Fc 0.24 rudRA)]
+   VX-S6TR   max r A 0.081 | B 0.072   [A: r 0.081 (Ft 0.46 elevUpDuL, Fc 0.33 rudRA) / r 0.062 (Ft 0.39 elevUpDuL, Fc 0.25 rudRA)] [B: r 0.072 (Ft 0.39 elevUpDuL, Fc 0.29 rudRA) / r 0.059 (Ft 0.22 elevUpDuL, Fc 0.24 rudRA)]
+   VX-TPB    max r A 0.110 | B 0.092   [A: r 0.110 (Ft 0.74 elevUpDuL, Fc 0.10 drop) / r 0.110 (Ft 0.74 elevUpDuL, Fc 0.10 drop)] [B: r 0.092 (Ft 0.62 elevUpDuL, Fc 0.09 drop) / r 0.092 (Ft 0.62 elevUpDuL, Fc 0.09 drop)]
+   VX-TPT    max r A 0.036 | B 0.038   [A: r 0.036 (Ft 0.24 elevUpDuL, Fc 0.06 dropOne) / r 0.036 (Ft 0.24 elevUpDuL, Fc 0.06 dropOne)] [B: r 0.038 (Ft 0.26 elevUpDuL, Fc 0.05 dropOne) / r 0.038 (Ft 0.26 elevUpDuL, Fc 0.05 dropOne)]
