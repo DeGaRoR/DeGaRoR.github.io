@@ -1,3 +1,4 @@
 (a) master dfbb58b97c1c997d9e75a4adbf6fccbdf79f2c48, HEAD checked
 build: exit 0, wall 3 s (not committed)
-gates: exit 2, wall 0 s (124 = cut at 3000 s)
+gates: exit 0, wall 630 s (124 = cut at 3000 s)
+try 1 (PREMCOOK,PREMISES,ZONES) refused at once: 'run_gates: unknown gate id(s) in --only: ZONES' (gates_try1_refused.log): ZONES is not a gate on master dfbb58b97 (ENV, missing); try 2 runs PREMCOOK,PREMISES
