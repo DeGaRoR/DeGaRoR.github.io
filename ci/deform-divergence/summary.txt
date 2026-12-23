@@ -1,0 +1,22 @@
+PARTIAL deform-divergence (Jodel only so far; the 3000 m 0.7-1.0 V_D runs, pusherLight, Chinook, Cub follow): Jodel: held dive breaks at 0.4 V_D at sea level (EAS ~27 m/s) and at every speed above, at nz ~1 with the elevator UNSATURATED (de 0.00..+0.05 at the break) - member 316/317 WB-WF (the centre-section X diagonals at the front spar, |z| 0.53 m, wood, cls wing, no seam) in an ANTISYMMETRIC 6.1 Hz oscillation that GROWS exponentially (sigma +0.5 1/s at EAS 27, +1.1 at EAS 29 (0.5 V_D @3000 m), +1.4 at EAS 33 (0.5 V_D SL), doubling each ~0.5 s) until the member reaches its compressive cap fc0 26.4 kN and breaks; then the wing comes apart (232 members). Twist FLAT (elastic tip twist +0.07 deg at 0.5 V_D, +0.11 at 0.4 V_D, before the break) - NOT static divergence; NOT the elevator. Clean at 0.4 V_D at 3000 m (EAS 22.8: no growth, 0 breaks, elevator 0.076, never saturated) and in ringfleet's power trim at 24.4 m/s TAS / 600 m (EAS ~23.5): the onset is between EAS ~23 and ~27 m/s (~0.35-0.40 V_D) - inside the normal flight envelope.
+  -> the capture's Jodel break (316 at 36 m/s, 0.54 V_D, nz 0.91) = the same oscillation, not the elevator and not torsion: a dynamic (flutter-like) instability of the wing centre section that grows with speed.
+
+Side: origin/master 30bc6dbc9c454b9a806e1f44de43fb22984d394e (built = committed), certificate attached (genCertAttach), damage on.
+Probe dv_hold.js <build> <frac V_D> <alt>: the aeroplane placed at V = frac x V_D (genCertSpeeds), wings level, 400 m above the asked altitude, engine off, throttle 0;
+  a slow loop (outer PI pitch attitude from the airspeed error, pitch command clamped +-1.2 rad; inner PI+D elevator, its integrator clamped +-0.9) flies it 25 s, then 4 s held.
+  Logs the elevator (whole run and hold, saturated frames |de| >= 0.98), the elastic tip twist (tip chord WF->WR vs the root chord about the spanwise axis, both sides'
+  mean, minus the jig's), the 5 members with the largest |F|/cap in the hold, every break (t, member, V, nz, de), and the GROWTH: the first-broken member's max |F|/cap
+  per 0.5 s from t 0 and sigma (slope of ln over the bins from 2 s with > 2 %, up to the bin before the break).
+  NB: a run that broke up has a meaningless "held" line (the wreck: V ~0, elevator pinned); read its breaks and growth lines - the break comes in the first seconds,
+  while the loop still holds the speed and nz ~1 with the elevator near 0.
+  Frame trace of 316 at 0.5 V_D SL: out/jodel_ft316.json ([t, F N, fu, fc0, twist deg, nz] per frame): mean +274 N, 35 zero crossings -> 6.07 Hz; amplitude per 0.25 s
+  550 1089 2185 4428 8992 18705 26368 N (doubling every 0.5 s); broke in compression at fc0 at 4.45 s.
+
+Jodel (VD 67.55 m/s)  alt / frac : first break (t, member, V, nz, de)                            | sigma of 316/317 | twist before the break
+  SL 0.4  : 13.77 s 317 WB-WF, V 26.78, nz 0.99, de +0.045                                       | +0.50            | (see out/)
+  SL 0.5  :  4.55 s 316 WB-WF, V 33.10, nz 1.00, de +0.009                                       | +1.44            | +0.07 deg (trace)
+  SL 0.6  :  2.25 s 316 WB-WF, V 37.85, nz 0.79, de -0.029                                       | fast (2-4-17-61 % per 0.5 s)
+  SL 0.7  :  1.33 s 317, V 44.0, nz 0.53 ; SL 0.8: 0.92 s 316, V 50.6 ; SL 0.9 / 1.0: 0.02 s 191 WB-WF bond (on release at speed: the jump onto the load at 60-67 m/s)
+  3000 0.4: CLEAN (V 26.90, EAS 22.78, nz 0.99, de 0.076, never saturated, twist +0.11 deg; worst 223 WF-S0TL fitting 13-20 %)
+  3000 0.5:  6.90 s 317 WB-WF, V 34.36, nz 1.00, de +0.027                                       | +1.13
+  3000 0.6:  3.48 s 317 WB-WF, V 39.26, nz 0.96, de +0.003                                       | fast (3-7-18-43-100)
