@@ -250,3 +250,21 @@ done builds/player/minimax_2026-12-04.json nb 371 cert 23749 ms under 12 (t 0 c 
 ### node --max-old-space-size=3000 under.js $PWD builds/player/spitfire_wip_2026-12-04.json builds/player__spitfire_wip_2026-12-04.json   (04:41:05)
 done builds/player/spitfire_wip_2026-12-04.json nb 490 cert 35782 ms under 161 (t 107 c 145) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
 # exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/player/chinook_stol_2026-12-04.json builds/player__chinook_stol_2026-12-04.json   (04:41:43)
+done builds/player/chinook_stol_2026-12-04.json nb 422 cert 31782 ms under 22 (t 6 c 16) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/player/garage_touring_prototype_2026-12-04.json builds/player__garage_touring_prototype_2026-12-04.json   (04:42:15)
+done builds/player/garage_touring_prototype_2026-12-04.json nb 470 cert 38395 ms under 90 (t 52 c 50) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/player/pa28_cherokee_2026-12-04.json builds/player__pa28_cherokee_2026-12-04.json   (04:42:53)
+done builds/player/pa28_cherokee_2026-12-04.json nb 502 cert 27709 ms under 70 (t 21 c 63) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/player/pipistrel_starter_2026-12-04.json builds/player__pipistrel_starter_2026-12-04.json   (04:43:21)
+done builds/player/pipistrel_starter_2026-12-04.json nb 495 cert 21863 ms under 22 (t 11 c 15) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/player/risen_2026-12-04.json builds/player__risen_2026-12-04.json   (04:43:43)
+done builds/player/risen_2026-12-04.json nb 345 cert 43566 ms under 16 (t 2 c 16) tailJ 0 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/chinook_2026-09-21_corrected.json builds/chinook_2026-09-21_corrected.json   (04:44:27)
+done builds/chinook_2026-09-21_corrected.json nb 422 cert 33627 ms under 40 (t 12 c 30) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
