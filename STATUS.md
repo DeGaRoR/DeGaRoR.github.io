@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: idle - queue empty, waiting for jobs
-- updated: 2026-12-23T01:49:42Z (UTC)
+- state: busy
+- updated: 2026-12-23T02:56:12Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none
-- last progress: 01:49Z ws546-1 FINISHED
+- running job: ws556-pick-1 (from * Planes; 01515c6c2 pick_probe x4, no build)
+- last progress: 02:56Z started
 - queue: empty
 
 ## Finished jobs
