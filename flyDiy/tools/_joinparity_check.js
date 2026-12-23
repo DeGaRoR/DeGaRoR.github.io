@@ -15,6 +15,11 @@
 //      station is DECLARED page-timed (the CG handshake's worker answer, see check 1): held to 5 mm, then carried.
 //   2. THE OLD PATH WAS WRONG, AND THIS GATE WOULD SAY SO: the file as written (buildGen on it, the pre-G1985 loaders)
 //      must differ from the page on the metal Cessna's engine station and the Cub's tank, the two findings.
+//      G1985 fixed at the source by CESSNA-REFIT 5a34dcfca4 (16 Nov); A0 23 Dec: the refit wrote the join's engine
+//      station into builds/cessna172r_2026-11-08.json (engines[0].x -1.1015 -> -0.6035), so the metal half of the
+//      demonstration flies the FROZEN pre-refit file (tools/fixtures/cessna172r_pre_refit_2026-11-08.json, the file as
+//      at 6925fc91e, verbatim - and the selftest's "flown as written" with it), and a GUARD row holds today's file as
+//      written at the game's station within 0.3 m, so a regression of the refit turns it red. Both directions held.
 //   3. THE CHAIN IS A PURE FUNCTION: computed afresh (no cache) it equals the cached answer, twice.
 //   4. A SAVE IS A FIXED POINT (the finding's question 4): the game's spec, saved and opened again, flies the same
 //      def, and carries the engine station the join measured (engines[0].x) - the old saves lack it only because they
@@ -86,6 +91,11 @@ const PAGE = (() => { try { return JSON.parse(fs.readFileSync(FIXTURE, 'utf8'));
 const KEYS = Object.keys(LB.VALIDATED);
 const rawSpec = k => { const B = LB.VALIDATED[k]; let j = JSON.parse(fs.readFileSync(path.join(FLY, B.build), 'utf8'));
   if (B.patch) j = B.patch(j); return C.genMigrateSpec(j.spec || j); };
+// (the metal Cessna's file BEFORE CESSNA-REFIT 5a34dcfca4 - the finding's file, frozen: check 2's demonstration and the
+//  selftest fly it; today's file carries the join's station - see the header's check 2)
+const PRE_REFIT = path.join(T, 'fixtures', 'cessna172r_pre_refit_2026-11-08.json');
+const rawPreRefit = () => { const B = LB.VALIDATED.metal; let j = JSON.parse(fs.readFileSync(PRE_REFIT, 'utf8'));
+  if (B.patch) j = B.patch(j); return C.genMigrateSpec(j.spec || j); };
 
 // ---- 1. the game's own answer ---------------------------------------------------------------------------------------
 console.log('== 1. node\'s load path against the page\'s own spec (tools/fixtures/join_parity_page.json) ==');
@@ -122,7 +132,7 @@ if (PAGE) {
       }
     }
     let dn = C.buildGen(ns);
-    if (SELF && k === 'metal') { dn = C.buildGen(rawSpec(k)); console.log('     (selftest: the metal Cessna flown as written)'); }
+    if (SELF && k === 'metal') { dn = C.buildGen(rawPreRefit()); console.log('     (selftest: the metal Cessna flown as written, the pre-refit file)'); }
     if (SELF && k === 'cub') { dn.beams[0] = Object.assign({}, dn.beams[0], { k: dn.beams[0].k * (1 + 1e-6) }); console.log('     (selftest: one member of the Cub 1e-6 stiffer)'); }
     const d = defDiff(dn, C.buildGen(clone(P.spec)));
     ok(same(d), LB.VALIDATED[k].label.padEnd(16) + ' node = page: ' + fmtD(d) + (r.cached ? '' : '  [chain computed]'));
@@ -133,10 +143,15 @@ if (PAGE) {
 console.log('== 2. the file as written is NOT the game\'s aeroplane (the pre-G1985 loaders) ==');
 if (PAGE) {
   const engX = d => { const e = d.refs.engine || []; return e.length ? d.nodes[e[0]].p[0] : null; };
-  const dRaw = C.buildGen(rawSpec('metal')), dPage = C.buildGen(clone(PAGE.builds.metal.spec));
+  // (G1985 fixed at the source by CESSNA-REFIT 5a34dcfca4 (16 Nov); A0 23 Dec: the demonstration flies the frozen
+  //  pre-refit file, and today's file is guarded to stay at the game's station)
+  const dRaw = C.buildGen(rawPreRefit()), dNow = C.buildGen(rawSpec('metal')), dPage = C.buildGen(clone(PAGE.builds.metal.spec));
   ok(Math.abs(engX(dRaw) - engX(dPage)) > 0.3,
-    'metal Cessna: the engine nodes as written at x ' + engX(dRaw).toFixed(3) + ' m, in the game at ' + engX(dPage).toFixed(3) +
+    'metal Cessna: the engine nodes as written (the pre-refit file) at x ' + engX(dRaw).toFixed(3) + ' m, in the game at ' + engX(dPage).toFixed(3) +
     ' (the join\'s engines[0].x = ' + (PAGE.builds.metal.spec.engines[0].x != null ? PAGE.builds.metal.spec.engines[0].x.toFixed(4) : 'none') + ')');
+  ok(Math.abs(engX(dNow) - engX(dPage)) <= 0.3,
+    'metal Cessna: GUARD - today\'s file as written holds the game\'s engine station: x ' + engX(dNow).toFixed(3) + ' m, in the game at ' +
+    engX(dPage).toFixed(3) + ' (within 0.3 m; CESSNA-REFIT 5a34dcfca4 wrote it)');
   const tag = (d, t) => d.nodes.find(n => n.tag === t);
   const vy = d => { const v = tag(d, 'VSNL'), b = tag(d, 'S0BL'); return v && b ? v.p[1] - b.p[1] : null; };
   const cRaw = C.buildGen(rawSpec('cub')), cPage = C.buildGen(clone(PAGE.builds.cub.spec));
