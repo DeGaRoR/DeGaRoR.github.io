@@ -1,4 +1,4 @@
-PARTIAL (2026-12-23T07:45:56Z) - B-2 run going; gates without a verdict yet show '-'
+PARTIAL (2026-12-23T08:08:18Z) - B-2 run going; gates without a verdict yet show '-'
 JOB ws554b-g1 (from * Planes · fleet fixes), re-pointed twice (e913e72d3 -> b59088e36 -> da5c7bae6); the earlier runs were stopped and are not reported.
 B-2:    da5c7bae631398ca02a6d410c431ff5c22e749f7 (claude/planes-ws554b-2), HEAD checked, built in my tree only (build ae6ba00cf845, not committed)
 REDS:   f9bb4cb185f53f97873b351a8aa7976ccdbd0bd5 (claude/reds-cowlframe-1), failing gates only, build 99edfaf4576f
@@ -8,24 +8,25 @@ Ids matching GEAR/RETRACT/WELL/DOOR/NOSE/COWL that exist: COWL DMGGEAR DMGNOSE D
 B-2 cmd (from flyDiy/): node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT,INSTANTREL,JOINPARITY,DERIVED,GARAGEBUGS,UISMOKE,COMMITHYGIENE,COWL,DMGGEAR,DMGNOSE,DMGNOSEOVER,GEAR,GEARFALL,PANELGEAR,RETRACT,WILGAGEAR
   2026-12-23T07:30:36Z ->  exit 
 M1: node tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGGEAR,INSTANT,INSTANTREL (from flyDiy/ of a clean worktree at 8dec759d6; first batch of the branch's failing gates, run while the branch's DERIVED ran) | 2026-12-23T07:07:11Z ->  exit 
+R1: node tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGGEAR (from flyDiy/ of my tree at f9bb4cb18, built, not committed) | 2026-12-23T08:00:48Z ->  exit 
 
 gate | B-2 da5c7bae | REDS f9bb4cb | master 8dec759d6
 INSTANT | - | - | FAIL
 INSTANTREL | - | - | -
 JOINPARITY | - | - | -
 DERIVED | - | - | -
-GARAGEBUGS | - | - | -
+GARAGEBUGS | PASS | - | -
 UISMOKE | PASS | - | -
 COMMITHYGIENE | - | - | -
 COWL | - | - | -
-DMGGEAR | - | - | FAIL
-DMGNOSE | - | - | -
-DMGNOSEOVER | - | - | -
+DMGGEAR | FAIL | - | FAIL
+DMGNOSE | PASS | - | -
+DMGNOSEOVER | PASS | - | -
 GEAR | - | - | -
-GEARFALL | - | - | -
+GEARFALL | PASS | - | -
 PANELGEAR | - | - | -
 RETRACT | - | - | -
-WILGAGEAR | - | - | -
+WILGAGEAR | PASS | - | -
 
 INSTANT on master - its 'cowl table:', 'posed', 'wheels moved', 'same' and GATE lines, word for word:
   wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.4 s)
@@ -83,6 +84,38 @@ GATE INSTANT: FAIL (4 row(s) differ)
   wall metal: 660 s (boot 373 s; slowest rows wgSpan 17 s, dashBack 16 s, paxLen 16 s)
   4 row(s) differ
 GATE INSTANT: FAIL (4 row(s) differ)
+(exit code 1)
+
+--- DMGGEAR on B-2: FAIL - last 30 lines of its block:
+Super Petrel:
+1. the bracket (tricycle, oleo)
+  ok    35 gear joints, every one stamped from its own envelope
+  ok    a wheel's gear gives in compression past its limit (F_l,c x 1.18, where its steel sized for the ultimate yields) over its travel (0.1 / 0.06 of a member's length); limits 1.70-8.45 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 2.26-58.40 kN
+  ok    the drop at its FAR 23.473 limit sink (2.27 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.56 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds, just under its yield (1.18 F_l), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 1.75 g
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.60 (tail VF-S4TL, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+  ok    a taxi on the water at 4 m/s: 0.24 (tail HTR-S6TR, compression)
+  ok    a taxi on the water at 4 m/s in a light chop (5 m/s of wind): 0.33 (tail HTR-S6TR, compression)
+  ok    the circuit (null, 340 s): 0.41 (tail HTR-S6TR, compression, ROLL)
+  ok    a crosswind circuit (4.17 m/s across, 0.2 V_S0) (null, 340 s): 0.59 (tail HTR-S6TR, compression, ROLL)
+3. §7.4's gear rows
+  FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
+THE HEADROOM TABLE (the worst member over its certified yield; the 23.473 row: the airframe):
+  Cub             td 1.0 0.30 | td 1.5 0.39 | td 23.473 0.29 | taxi on grass at 8 m/s 0.23 | taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s 0.28 | taxi on the rough field at 12 m/s 0.26 | circuit 0.23 | crosswind circuit 0.23
+  Jodel           td 1.0 0.32 | td 1.5 0.44 | td 23.473 0.27 | taxi on grass at 8 m/s 0.14 | taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s 0.47 | taxi on the rough field at 12 m/s 0.45 | circuit 0.17 | crosswind circuit 0.17
+  metal Cessna    td 1.0 0.30 | td 1.5 0.40 | td 23.473 0.39 | taxi on grass at 8 m/s 0.26 | taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s 0.47 | taxi on the rough field at 12 m/s 0.48 | circuit 0.25 | crosswind circuit 0.31
+  Cessna floats   td 1.0 0.44 | td 1.5 0.48 | td 23.473 0.59 | taxi on the water at 4 m/s 0.14 | taxi on the water at 4 m/s in a light chop (5 m/s of wind) 0.14 | circuit 0.29 | crosswind circuit 0.27
+  twin floatplane td 1.0 0.78 | td 1.5 1.06 | td 23.473 0.36 | taxi on the water at 4 m/s 0.10 | taxi on the water at 4 m/s in a light chop (5 m/s of wind) 0.15 | circuit 0.25 | crosswind circuit (OPEN) 0.25
+  Super Petrel    td 1.0 0.60 | td 1.5 0.68 | td 23.473 0.95 | taxi on the water at 4 m/s 0.24 | taxi on the water at 4 m/s in a light chop (5 m/s of wind) 0.33 | circuit 0.41 | crosswind circuit 0.59
+  80/86 checks
+OPEN (split out of the gate until their owner lands; not counted):
+  the twin on floats, its crosswind water circuit: 0.25 (owner DMG-RECAL2, opened 2026-10-07 at 2.00)
+GATE DMGGEAR: FAIL
 (exit code 1)
 
 --- DMGGEAR on master: FAIL - last 30 lines of its block:

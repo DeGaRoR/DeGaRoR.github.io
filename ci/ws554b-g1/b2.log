@@ -72,3 +72,422 @@ the seam holds: 22 flight ids, 21 workshop ids, 17 retired
 G1090 the top bar holds one size over 47 texts (29 phase labels): desktop 540 x 143, desktop small 448 x 76, phone screen x 132, phone small screen x 76; the pilot's area 35 px, two lines clamped + the plan line
 ran app block: raf x1997, handlers wired: _ce1002 _ce1008 _ce1015 _ce1019 _ce102 _ce1023 _ce1027 _ce1031 _ce1035 _ce1039 _ce1043 _ce1047 _ce105 _ce1051 _ce1055 _ce1061 _ce1065 _ce1069 _ce1072 _ce1078 _ce108 _ce1081 _ce1082 _ce1083 _ce1086 _ce1096 _ce1097 _ce1101 _ce1104 _ce111 _ce1115 _ce1123 _ce1126 _ce1132 _ce1136 _ce114 _ce1142 _ce1146 _ce1150 _ce1154 _ce1158 _ce1166 _ce1172 _ce1175 _ce1182 _ce1183 _ce1187 _ce1188 _ce1189 _ce1190 _ce1191 _ce1192 _ce1212 _ce1217 _ce1218 _ce1219 _ce1220 _ce1221 _ce1224 _ce1228 _ce1232 _ce1236 _ce124 _ce1240 _ce1244 _ce1248 _ce1252 _ce1256 _ce1260 _ce1265 _ce1266 _ce1267 _ce1270 _ce1274 _ce1278 _ce1282 _ce1289 _ce1292 _ce1297 _ce1298 _ce1300 _ce1301 _ce1302 _ce1305 _ce1309 _ce1313 _ce1317 _ce1323 _ce1330 _ce1334 _ce1338 _ce1342 _ce1346 _ce1350 _ce1354 _ce1358 _ce1362 _ce1366 _ce1370 _ce1376 _ce1380 _ce1384 _ce1387 _ce1393 _ce1396 _ce1397 _ce1398 _ce1401 _ce1411 _ce1412 _ce1416 _ce1419 _ce1427 _ce143 _ce1432 _ce1433 _ce1434 _ce1435 _ce1436 _ce1437 _ce1438 _ce1439 _ce1441 _ce1444 _ce1446 _ce1450 _ce1451 _ce1452 _ce1453 _ce1454 _ce1459 _ce1461 _ce1465 _ce1471 _ce1475 _ce1480 _ce1481 _ce1483 _ce1484 _ce1487 _ce1491 _ce1495 _ce1499 _ce1503 _ce1507 _ce1511 _ce1515 _ce1526 _ce1530 _ce1534 _ce1538 _ce1546 _ce1552 _ce1555 _ce1559 _ce1567 _ce1572 _ce1573 _ce1574 _ce1575 _ce1576 _ce1577 _ce1578 _ce1579 _ce1581 _ce1584 _ce1586 _ce159 _ce1590 _ce1591 _ce1592 _ce1593 _ce1594 _ce1599 _ce1601 _ce1623 _ce1629 _ce1633 _ce164 _ce1641 _ce1644 _ce1655 _ce1659 _ce1663 _ce1671 _ce1674 _ce1685 _ce1689 _ce1693 _ce1701 _ce1704 _ce1708 _ce1719 _ce1723 _ce1727 _ce1735 _ce1738 _ce1742 _ce1753 _ce1761 _ce1762 _ce1765 _ce1774 _ce1782 _ce1785 _ce1789 _ce180 _ce1800 _ce1804 _ce1808 _ce1816 _ce1819 _ce1830 _ce1834 _ce185 _ce201 _ce206 _ce222 _ce227 _ce243 _ce248 _ce264 _ce269 _ce288 _ce307 _ce326 _ce34 _ce345 _ce364 _ce383 _ce39 _ce402 _ce421 _ce444 _ce463 _ce486 _ce497 _ce505 _ce508 _ce514 _ce518 _ce524 _ce528 _ce532 _ce536 _ce540 _ce548 _ce55 _ce554 _ce557 _ce564 _ce565 _ce570 _ce573 _ce578 _ce579 _ce581 _ce582 _ce585 _ce589 _ce593 _ce597 _ce60 _ce603 _ce610 _ce614 _ce618 _ce622 _ce626 _ce630 _ce634 _ce638 _ce642 _ce646 _ce650 _ce656 _ce660 _ce664 _ce667 _ce673 _ce676 _ce677 _ce678 _ce681 _ce691 _ce692 _ce696 _ce699 _ce707 _ce712 _ce713 _ce714 _ce715 _ce716 _ce717 _ce718 _ce719 _ce721 _ce724 _ce726 _ce730 _ce731 _ce732 _ce733 _ce734 _ce739 _ce74 _ce741 _ce75 _ce76 _ce763 _ce769 _ce77 _ce777 _ce778 _ce78 _ce783 _ce786 _ce79 _ce792 _ce797 _ce80 _ce801 _ce805 _ce809 _ce81 _ce813 _ce817 _ce821 _ce825 _ce829 _ce833 _ce837 _ce84 _ce841 _ce845 _ce848 _ce856 _ce859 _ce87 _ce870 _ce878 _ce879 _ce882 _ce891 _ce90 _ce902 _ce910 _ce913 _ce919 _ce923 _ce929 _ce93 _ce933 _ce937 _ce941 _ce945 _ce953 _ce959 _ce96 _ce962 _ce969 _ce970 _ce975 _ce978 _ce983 _ce984 _ce986 _ce987 _ce99 _ce990 _ce994 _ce998 bAP bArrivalHangar bArrivalKeep bBring bEdit bGo bHangar2 bLog bMood bPause bReset bSkin bSkip bWhy edClose flLine mm pfdFold selAc selCond selDest selPersona selPilot tabBench tabDesign
 GATE UISMOKE: PASS
+=== DMGGEAR ===
+(1273 s, 6 builds; on the certificate, 66_gen_cert.js)
+Cub:
+1. the bracket (taildragger, bungee)
+  ok    15 gear joints, every one stamped from its own envelope
+  ok    a wheel's gear gives in compression past its limit (F_l,c x 1.18, where its steel sized for the ultimate yields) over its travel (0.04 of a member's length); limits 1.39-7.84 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 1.84-6.78 kN
+  ok    the drop at its FAR 23.473 limit sink (2.13 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.67 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds, just under its yield (1.18 F_l), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 2.09 g
+  ok    NASA 172 Test 1 (7 m/s down, 18 m/s forward): it breaks, the gear first (TW-TPT, kink) - set 0 gear / 18 airframe, broken 15 / 2, the first group tw:gear, 1.95 g, a gear member broke
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.30 (gear AXLER-S0TR, compression)
+  ok    a touchdown at a firm one, 1.5 m/s: 0.39 (gear AXLER-S0TR, compression)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.13 m/s (the gear's own limit case): the airframe 0.29 (S1BL-S2TL), the gear 0.53 (AXLER-S0TR)
+  ok    a taxi on grass at 8 m/s: 0.23 (gear AXLER-S0BR, compression)
+  ok    a taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s: 0.28 (gear TW-TPT, compression)
+  ok    a taxi on the rough field at 12 m/s: 0.26 (gear AXLER-S0BR, compression)
+  ok    the circuit (null, 340 s): 0.23 (gear AXLER-S0BR, compression, ROLL)
+  ok    a crosswind circuit (2.88 m/s across, 0.2 V_S0) (null, 340 s): 0.23 (gear AXLEL-S0BL, compression, ROLL)
+3. §7.4's gear rows
+  --    REPORT the ground loop (15 m/s, swung 20 deg at 120 deg/s, the base's staging): groups none, the lowest wingtip -0.02 m (struck) - the wheels slide
+  ok    the ground loop (15 m/s, swung 30 deg at 180 deg/s): a main gear folds (gearL:gear), the low wing strikes (at 4.43 s); the groups in order gearL:gear > wing0L:strut; a wing member broke
+Jodel:
+1. the bracket (taildragger, oleo)
+  ok    15 gear joints, every one stamped from its own envelope
+  ok    a wheel's gear gives in compression past its limit (F_l,c x 1.18, where its steel sized for the ultimate yields) over its travel (0.1 of a member's length); limits 1.36-9.99 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 1.81-11.34 kN
+  ok    the drop at its FAR 23.473 limit sink (2.18 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.84 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear yields, nothing breaks, the airframe takes no set - set 2 gear / 0 airframe, broken 0 / 0, 2.43 g
+  ok    NASA 172 Test 1 (7 m/s down, 18 m/s forward): it breaks, the gear first (AXLEL-AXLER, ragged) - set 2 gear / 1 airframe, broken 9 / 2, the first group gearR:gear, 1.56 g, a gear member broke
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.32 (gear AXLER-S0BR, compression)
+  ok    a touchdown at a firm one, 1.5 m/s: 0.44 (gear TW-TPT, compression)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.18 m/s (the gear's own limit case): the airframe 0.27 (WB-S0TR), the gear 0.63 (TW-TPT)
+  ok    a taxi on grass at 8 m/s: 0.14 (gear AXLER-S0BR, compression)
+  ok    a taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s: 0.47 (gear AXLEL-S0TL, tension)
+  ok    a taxi on the rough field at 12 m/s: 0.45 (gear AXLER-S0TR, tension)
+  ok    the circuit (null, 340 s): 0.17 (gear AXLER-S0TR, tension, FINAL)
+  ok    a crosswind circuit (3.43 m/s across, 0.2 V_S0) (null, 340 s): 0.17 (gear AXLER-S0TR, tension, FINAL)
+3. §7.4's gear rows
+  --    REPORT the ground loop (15 m/s, swung 20 deg at 120 deg/s): groups none, the lowest wingtip 0.97 m - on flat grass the wheels slide (friction-limited side load)
+metal Cessna:
+1. the bracket (tricycle, spring)
+  ok    15 gear joints, every one stamped from its own envelope
+  ok    a wheel's gear gives in compression past its limit (F_l,c x 1.18, where its steel sized for the ultimate yields) over its travel (0.15 / 0.06 of a member's length); limits 3.11-26.31 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 4.13-21.11 kN
+  ok    the drop at its FAR 23.473 limit sink (2.56 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 2.13 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds, just under its yield (1.18 F_l), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 2.60 g
+  ok    NASA 172 Test 1 (7 m/s down, 18 m/s forward): it breaks, the gear first (TW-MNTBL, kink) - set 4 gear / 1 airframe, broken 6 / 0, the first group tw:gear, 2.57 g, a gear member broke
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.30 (gear AXLER-S2BR, compression)
+  ok    a touchdown at a firm one, 1.5 m/s: 0.40 (gear AXLER-S2BR, compression)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.56 m/s (the gear's own limit case): the airframe 0.39 (WF-WF), the gear 0.60 (AXLER-S2BR)
+  ok    a taxi on grass at 8 m/s: 0.26 (gear TW-S1BL, compression)
+  ok    a taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s: 0.47 (gear TW-MNTBL, compression)
+  ok    a taxi on the rough field at 12 m/s: 0.48 (gear AXLEL-S1BR, compression)
+  ok    the circuit (null, 340 s): 0.25 (gear TW-S1BL, compression, ROLL)
+  ok    a crosswind circuit (4.37 m/s across, 0.2 V_S0) (null, 340 s): 0.31 (tail VX-TPB, compression, ROLL)
+3. §7.4's gear rows
+  ok    the porpoise (nose-first at 25 m/s, 5 deg down, the bounces at 3 / 4 / 5 / 6 m/s): the nose gear collapses on bounce 3 (the third since GEAR-FALLS, the ruling of 4 Nov: its first strut kinked lets the leg go; the fourth from G2365, accepted by name 8 Oct, was that kink with the leg left standing) - 1: whole; 2: whole; 3: tw:gear; the prop strikes; a gear member broke
+Cessna floats:
+1. the bracket (floats, spring)
+  ok    20 gear joints, every one stamped from its own envelope
+  ok    a float's struts and spreaders crush at the ultimate (no spring): 12.94-93.87 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 10.09-102.94 kN
+  ok    the drop at its FAR 23.473 limit sink (2.50 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.66 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds (a float installation has no spring), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 1.73 g
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.44 (wing WR-WR, tension)
+  ok    a touchdown at a firm one, 1.5 m/s: 0.48 (wing WR-WR, tension)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.50 m/s (the gear's own limit case): the airframe 0.59 (WR-WR), the gear 0.46 (FLD-S1BR)
+  ok    a taxi on the water at 4 m/s: 0.14 (tail HTL-S6BL, compression)
+  ok    a taxi on the water at 4 m/s in a light chop (5 m/s of wind): 0.14 (gear FLD-S1BL, compression)
+  ok    the circuit (null, 340 s): 0.29 (wing WB-WF, tension, FINAL)
+  ok    a crosswind circuit (4.98 m/s across, 0.2 V_S0) (null, 340 s): 0.27 (wing WB-WF, tension, FINAL)
+3. §7.4's gear rows
+  ok    the float nose-in at its own V_S0, 89.7 km/h, 4.98 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  ok    the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload (floatL:strut, floatR:strut) - the first group floatL:strut (FLD-S1BL, root-twist); then floatR:strut, wing0L:root, stab:attach; broke up: the fuselage parted (TPB off the core)
+twin floatplane:
+1. the bracket (floats, spring)
+  ok    20 gear joints, every one stamped from its own envelope
+  ok    a float's struts and spreaders crush at the ultimate (no spring): 2.78-36.00 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 2.39-17.31 kN
+  ok    the drop at its FAR 23.473 limit sink (2.13 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.67 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds (a float installation has no spring), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 1.96 g
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.13 m/s (the gear's own limit case): the airframe 0.36 (HB-HB), the gear 0.33 (FLD-S2TR)
+  ok    a taxi on the water at 4 m/s: 0.10 (gear FLD-S1TR, compression)
+  ok    a taxi on the water at 4 m/s in a light chop (5 m/s of wind): 0.15 (gear FLD-S1TL, compression)
+  ok    the circuit (null, 340 s): 0.25 (tail HB-HB, compression, CLIMB)
+  OPEN  a crosswind circuit (2.82 m/s across) - the twin skips, owner DMG-RECAL2: 0.25 (tail HB-HB, compression, LIFTOFF)
+3. §7.4's gear rows
+  ok    the float nose-in at its own V_S0, 50.8 km/h, 2.82 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  ok    SEVERE for the twin: the 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 water load, past its ultimate): the airframe holds - the boom root at 0.96 of its limit (DMGCLUSTERS) since G2640 drew the fin where it is - no group off, at most a float's own member (FLD-FLD gear tension at 2.57 s, 1 broken, groups none)
+  ok    the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload (floatL:strut, floatR:strut) - the first group floatL:strut (FLD-S2TL, tension); then floatR:strut, engR:mount, wing0R:root, wing0L:root, wing0L:strut; broke up: the fuselage parted (TPB off the core)
+Super Petrel:
+1. the bracket (tricycle, oleo)
+  ok    35 gear joints, every one stamped from its own envelope
+  ok    a wheel's gear gives in compression past its limit (F_l,c x 1.18, where its steel sized for the ultimate yields) over its travel (0.1 / 0.06 of a member's length); limits 1.70-8.45 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 2.26-58.40 kN
+  ok    the drop at its FAR 23.473 limit sink (2.27 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.56 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds, just under its yield (1.18 F_l), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 1.75 g
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.60 (tail VF-S4TL, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+  ok    a taxi on the water at 4 m/s: 0.24 (tail HTR-S6TR, compression)
+  ok    a taxi on the water at 4 m/s in a light chop (5 m/s of wind): 0.33 (tail HTR-S6TR, compression)
+  ok    the circuit (null, 340 s): 0.41 (tail HTR-S6TR, compression, ROLL)
+  ok    a crosswind circuit (4.17 m/s across, 0.2 V_S0) (null, 340 s): 0.59 (tail HTR-S6TR, compression, ROLL)
+3. §7.4's gear rows
+  FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
+THE HEADROOM TABLE (the worst member over its certified yield; the 23.473 row: the airframe):
+  Cub             td 1.0 0.30 | td 1.5 0.39 | td 23.473 0.29 | taxi on grass at 8 m/s 0.23 | taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s 0.28 | taxi on the rough field at 12 m/s 0.26 | circuit 0.23 | crosswind circuit 0.23
+  Jodel           td 1.0 0.32 | td 1.5 0.44 | td 23.473 0.27 | taxi on grass at 8 m/s 0.14 | taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s 0.47 | taxi on the rough field at 12 m/s 0.45 | circuit 0.17 | crosswind circuit 0.17
+  metal Cessna    td 1.0 0.30 | td 1.5 0.40 | td 23.473 0.39 | taxi on grass at 8 m/s 0.26 | taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s 0.47 | taxi on the rough field at 12 m/s 0.48 | circuit 0.25 | crosswind circuit 0.31
+  Cessna floats   td 1.0 0.44 | td 1.5 0.48 | td 23.473 0.59 | taxi on the water at 4 m/s 0.14 | taxi on the water at 4 m/s in a light chop (5 m/s of wind) 0.14 | circuit 0.29 | crosswind circuit 0.27
+  twin floatplane td 1.0 0.78 | td 1.5 1.06 | td 23.473 0.36 | taxi on the water at 4 m/s 0.10 | taxi on the water at 4 m/s in a light chop (5 m/s of wind) 0.15 | circuit 0.25 | crosswind circuit (OPEN) 0.25
+  Super Petrel    td 1.0 0.60 | td 1.5 0.68 | td 23.473 0.95 | taxi on the water at 4 m/s 0.24 | taxi on the water at 4 m/s in a light chop (5 m/s of wind) 0.33 | circuit 0.41 | crosswind circuit 0.59
+  80/86 checks
+OPEN (split out of the gate until their owner lands; not counted):
+  the twin on floats, its crosswind water circuit: 0.25 (owner DMG-RECAL2, opened 2026-10-07 at 2.00)
+GATE DMGGEAR: FAIL
+(exit code 1)
+=== GEARFALL ===
+1. the flight's case: the brace kinks on a tail-high, sliding touch, the leg goes
+  ok    the brace kinks and its leg lets go: lean 0.0 deg, CG down 0.51 m, low tip -0.02 m, 0.1 m/s left, 10 broken, first AXLER-S1BR kink, groups [gearR:gear, gearL:gear], "the landing gear broke"
+  ok    it comes down: the wing tip on the ground (19.8 deg at most, tip under 15 cm), the CG over 30 cm lower, the aeroplane stopped (under 3 m/s)
+  ok    the crash says what happened: a gear member broke / the landing gear broke
+2. a firm touch at the same speed and attitude
+  ok    nothing breaks: lean 0.9 deg, CG down -0.02 m, low tip 1.48 m, 7.5 m/s left, 0 broken, first null, groups [], "null"
+3. each member alone, rolling at 15 m/s
+  ok    AXLEL-S0BL (a load member): the left leg goes: lean 19.2 deg, CG down 0.39 m, low tip -0.02 m, 0.0 m/s left, 7 broken, first AXLEL-S0BL tension, groups [gearL:gear], "the landing gear broke"
+  ok    AXLEL-S1BL (a load member): the left leg goes: lean 19.2 deg, CG down 0.39 m, low tip -0.02 m, 0.0 m/s left, 7 broken, first AXLEL-S1BL tension, groups [gearL:gear], "the landing gear broke"
+  ok    AXLEL-S0TL (a load member): the left leg goes: lean 19.2 deg, CG down 0.39 m, low tip -0.02 m, 0.0 m/s left, 7 broken, first AXLEL-S0TL tension, groups [gearL:gear], "the landing gear broke"
+  ok    AXLEL-S0BR (a wire): it snaps, the leg stands, no crash: lean 0.1 deg, CG down -0.03 m, low tip 1.68 m, 10.6 m/s left, 1 broken, first AXLEL-S0BR tension, groups [], "a bracing wire snapped"
+  ok    AXLER-S0BL (a wire): it snaps, the leg stands, no crash: lean 0.0 deg, CG down -0.03 m, low tip 1.69 m, 10.6 m/s left, 1 broken, first AXLER-S0BL tension, groups [], "a bracing wire snapped"
+  ok    AXLEL-AXLER (the axle bar): a leg goes: lean 19.8 deg, CG down 0.41 m, low tip -0.02 m, 0.1 m/s left, 7 broken, first AXLEL-AXLER tension, groups [gearR:gear], "the landing gear broke"
+  ok    TW-TPB (the tailwheel): it goes: lean 0.0 deg, CG down -0.01 m, low tip 1.61 m, 10.6 m/s left, 6 broken, first TW-TPB tension, groups [tw:gear], "the landing gear broke"
+  ok    the Cub's gear joints: gearL:gear, gearR:gear, tw:gear
+4. the metal Cessna's nose leg
+  ok    tw:gear, one load member: it goes, the nose comes down: lean 0.0 deg, CG down 0.19 m, low tip 1.58 m, 0.0 m/s left, 6 broken, first TW-S0BL tension, groups [tw:gear], "the landing gear broke"
+  ok    a nose strut drawn as a wire, kinked: the leg goes, the crash says the gear: lean 0.0 deg, CG down 0.19 m, low tip 1.58 m, 0.0 m/s left, 6 broken, first TW-MNTBL kink, groups [tw:gear], "the landing gear broke"
+5. a snapped wire's ends drawn
+  ok    a wire alone: two ends, the belly's the longer: 0.12, 0.35
+  ok    its leg gone: the belly's end alone
+  ok    a load member draws no wire
+  17/17 checks
+GATE GEARFALL: PASS
+=== WILGAGEAR ===
+1. the geometry as researched (GEN_RULES.lever: the Wilga 80 off the Aerofly FS4 model, held to the TCDS)
+  ok    the arm 0.400 m, extended 62 deg below level, full stroke 12 deg (the study §2.2-§3)
+  ok    the wheel travels 270.0 mm on 115.0 mm of strut (the study: 270 / 115 mm)
+  ok    the stroke rises through the whole travel and the linkage toggles 91.5 deg into the swing, 41.5 deg past full stroke (30 at least)
+  ok    the motion ratio falls 0.69 -> 0.29 (the strut sees the wheel's load over it)
+  ok    the host's frame stands the pivot, the horn and the strut's eye on the reference's points (7.9e-17 m)
+  ok    the host stands on the Wilga's 2.83 m track and 500 mm tyres
+2. the static deflection at gross
+  ok    L: at 1009 kg the wheel stands 69.4 mm up from full extension (the study: 70.0 mm +-10), the strut 49.1 mm in
+  ok    R: at 1009 kg the wheel stands 69.9 mm up from full extension (the study: 70.0 mm +-10), the strut 49.3 mm in
+  ok    the charge: 17.3 bar extended, 53.9 bar static on its 45 mm piston (a light oleo's 40-120), stage 2 at 120 bar
+  ok    it stands on its three wheels
+3. a FAR 23.725-style limit drop (the 23.473(d) limit sink 2.53 m/s on this host - the Wilga's own 2.73), no wing lift
+  ok    absorbed without bottoming: the strut 109.2 mm of its 115.0 mm (95 %), its force 38.7 kN at most
+  ok    the reserve drop (1.2 x, 23.727): it bottoms on the steel stop (618 / 635 substeps held) and stands again on its gear, the strut back to 49.1 mm, the arm whole
+4. no pogo after a firm landing (1.5 m/s at 0.8 Vs)
+  ok    the wheels stay on the ground (the longest lift 0 ms, 150 at most)
+  ok    no pogo: after one compression and one rebound the strut turns round 0 times past 1 s (2 at most) and in the last 1.5 s it follows the wing's unloading to 0.3 mm (under 1)
+5. the wheel's path is the trailing arc
+  ok    the axle stays on its circle about the pivot: the arm 0.481 m to 0.0 mm
+  ok    as it rises it moves AFT (trailing: 24 of 24 rising samples)
+  ok    the axle stands where the kinematics put it for the strut's stroke (58 samples, 0.6 mm at worst)
+6. a broken leg drops (damage on, the certificate stamped)
+  ok    each leg is one breakable part (gearL:gear 9, gearR:gear 9, tw:gear 6), no group issue
+  ok    rolling at 15 m/s nothing breaks
+  ok    one joint member let go (AXLEPIL-S0BL): the leg's part comes off, "the landing gear broke"
+  ok    and DROPS: the left tip 2.330 -> -0.002 m (on the ground), the leg 1.689 m away from its fitting
+7. the drawn leg = the physics leg (the game's load chain: the garage draws, the join measures)
+  ok    the Cub with the mains' leg set to the trailing link: the join writes suspension 'lever' and the drawn leg (0 layer errors)
+  ok    the frame stands its pivot, horn and strut eye on the drawn points (6.1e-17 m)
+  ok    the garage turns the drop red when the tyre meets the body at full stroke (a 0.35 m half track: "at full stroke the tyre meets the body (a longer leg, or less swing)") and not on the Cub's own track
+  ok    through a limit drop (72 frames, the strut to 252.8 mm) the drawn arm and horn sit on the physics nodes to 0.4 mm
+7b. the fairing (the user: "an elegant fairing ... that hides a bit of this huge mechanics"; "only a fairing for the leg, not the wheel"; "the little proper cuts so the wheel articulation can move freely")
+  ok    the Cub, tapered: the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 0, 232 cut edges, 65 screws, chord 0.219 -> 0.661 m; plain root)
+  ok    the Cub, tapered: through the whole stroke (13 poses a side, 158704 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 9.0 mm (the arm at 1.00 of the stroke)
+  ok    the Cub, trailing (the default): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 214 cut edges, 80 screws, tube r 0.114 m; plain root)
+  ok    the Cub, trailing (the default): through the whole stroke (13 poses a side, 158704 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.9 mm (the arm at 1.00 of the stroke)
+  ok    the Wilga-class host, tapered: the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 0, 248 cut edges, 67 screws, chord 0.214 -> 0.657 m; plain root)
+  ok    the Wilga-class host, tapered: through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.2 mm (the arm at 1.00 of the stroke)
+  ok    the Wilga-class host, tapered: and the boot still hides the strut's cylinder at rest, above its floor, from either side, ahead and behind (100 % of 122 points; below the floor - its foot and gaiter, bare as on the Wilga - 0 of 338 show)
+  ok    the host, flared: the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 1, 184 cut edges, 91 screws, chord 0.990 -> 0.215 m; plain root)
+  ok    the host, flared: through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 10.4 mm (the arm at 0.25 of the stroke)
+  ok    the host, trailing (the default): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 200 cut edges, 79 screws, tube r 0.101 m; plain root)
+  ok    the host, trailing (the default): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.2 mm (the arm at 1.00 of the stroke)
+  ok    the host, trailing, fitting low (50 deg): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 220 cut edges, 66 screws, tube r 0.103 m; plain root)
+  ok    the host, trailing, fitting low (50 deg): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 7.4 mm (the arm at 1.00 of the stroke)
+  ok    the host, trailing, fitting high (110 deg): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 202 cut edges, 85 screws, tube r 0.101 m; plain root)
+  ok    the host, trailing, fitting high (110 deg): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.5 mm (the arm at 1.00 of the stroke)
+  ok    the host, trailing, the short strut (v1: mount 0.13): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 160 cut edges, 86 screws, tube r 0.109 m; plain root)
+  ok    the host, trailing, the short strut (v1: mount 0.13): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.1 mm (the arm at 0.00 of the stroke)
+  ok    the host, trailing, the mount half-way (0.40): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 200 cut edges, 85 screws, tube r 0.108 m; plain root)
+  ok    the host, trailing, the mount half-way (0.40): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 7.7 mm (the arm at 0.00 of the stroke)
+  ok    the host, trailing, root fitted to the body (lvJoint 1): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 194 cut edges, 86 screws, tube r 0.101 m; root fitted to the skin on 36/36 columns, strip 39 columns, 50 rivets)
+  ok    the host, trailing, root fitted to the body (lvJoint 1): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.2 mm (the arm at 1.00 of the stroke)
+  ok    the Cub, trailing, root fitted to the body (lvJoint 1): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 204 cut edges, 105 screws, tube r 0.114 m; root fitted to the skin on 36/36 columns, strip 39 columns, 76 rivets)
+  ok    the Cub, trailing, root fitted to the body (lvJoint 1): through the whole stroke (13 poses a side, 158704 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.9 mm (the arm at 1.00 of the stroke)
+  ok    the ground: at full stroke on a tyre flat to 0.6 R, level or 10 deg nose-down, every boot stays 78.9 mm or more above it (the least: the host, trailing, fitting low (50 deg))
+  ok    the boot is cached on its inputs and replayed: a second build draws the same 2233 vertices, to the bit
+  ok    clampSpec: a trailing link asking for a spat flies with none, its leg fairing kept (none / fair)
+7c. the strut's mount up the leg (lvTop, a share of the leg - the user: "how far on the leg does the shock mount ... definitely V2"): the default 0.72, the photographs' long strut, and the slider's range
+  ok    the default (0.72): 1.250 m eye to eye, 268.7 mm of stroke, 7.4 / 24.1 bar; stands 67.8 mm deflected (70 +-10); the limit drop (2.53 m/s) on 90 % of its stroke, no bottoming, 3.19 g at the CG
+  ok    mount 0.13: 0.501 m eye to eye, 123.1 mm of stroke, 16.9 / 52.8 bar; stands 68.1 mm deflected (70 +-10); the limit drop (2.53 m/s) on 91 % of its stroke, no bottoming, 4.57 g at the CG
+  ok    mount 0.40: 0.820 m eye to eye, 237.5 mm of stroke, 8.5 / 27.6 bar; stands 67.8 mm deflected (70 +-10); the limit drop (2.53 m/s) on 89 % of its stroke, no bottoming, 3.22 g at the CG
+  ok    mount 0.85: 1.430 m eye to eye, 273.6 mm of stroke, 7.2 / 23.6 bar; stands 67.8 mm deflected (70 +-10); the limit drop (2.53 m/s) on 90 % of its stroke, no bottoming, 3.18 g at the CG
+  ok    the long strut lands softer: 3.19 g against the short strut's 4.57 (its leverage near constant over the stroke; the wheel's 270 mm stays the energy budget)
+  ok    the default: a firm landing (1.5 m/s at 0.8 Vs) does not bounce - 0.00 s off the ground at most
+8. nothing else moved
+  ok    a build without the leg carries no lever key, node or member (its bit-identity: GATE BUILD / JOINPARITY and the study's §8)
+  ok    and its solver runs no oleo pass
+59 ok, 0 failed
+GATE WILGAGEAR: PASS
+=== DMGNOSE ===
+(515 s; on the certificate, damage on)
+1. THE STACK - the spinner, the propeller at its hub, the nose bowl (33_drive.js GEN_NOSE: Alexander 1960, MIL-HDBK-5J, the
+   Wood Handbook, as recalled - A0 to open; the hub's protrusion, the blade root's thickness and arm, the bowl's depth GAME)
+  the user's Cub (477 kg; wood prop, 2 blades; Rn 0.27 m, spinner tip 0.36 m ahead of the hub; body ENGL/ENGR/CGE/MNTTL/MNTTR/MNTBL/MNTBR 114 kg): spinner 24 cm to 17.4 kN, prop 12 cm to 17.3 kN, bowl 8 cm to 19.1 kN; 6.36 kJ in 44 cm
+  ok    the user's Cub: every plateau under the certificate's nose reaction at limit (19.1 < 28.1 kN: the whole aeroplane at 9 g / 1.5)
+  ok    the user's Cub: the stack takes a 3 m/s taxi's energy (6.36 > 2.15 kJ)
+  ok    the user's Cub: a separation leaves less (the prop layer 17.3 -> 14.3 kN, the stack 6.36 -> 5.99 kJ)
+  Jodel (470 kg; wood prop, 2 blades; Rn 0.41 m, spinner tip 0.34 m ahead of the hub; body ENGL/ENGR/CGE/MNTTL/MNTTR/MNTBL/MNTBR 114 kg): spinner 22 cm to 16.8 kN, prop 12 cm to 15.9 kN, bowl 8 cm to 23.6 kN; 6.29 kJ in 42 cm
+  ok    Jodel: every plateau under the certificate's nose reaction at limit (23.6 < 27.6 kN: the whole aeroplane at 9 g / 1.5)
+  ok    Jodel: the stack takes a 3 m/s taxi's energy (6.29 > 2.11 kJ)
+  ok    Jodel: a separation leaves less (the prop layer 15.9 -> 13.1 kN, the stack 6.29 -> 5.96 kJ)
+  metal Cessna (1069 kg; alu prop, 2 blades; Rn 0.37 m, spinner tip 0.36 m ahead of the hub; body ENGL/ENGR/CGE/MNTTL/MNTTR/MNTBL/MNTBR 199 kg): spinner 29 cm to 19.1 kN, prop 7 cm to 8.1 kN, bowl 8 cm to 22.6 kN; 6.02 kJ in 44 cm
+  ok    metal Cessna: every plateau under the certificate's nose reaction at limit (22.6 < 62.9 kN: the whole aeroplane at 9 g / 1.5)
+  ok    metal Cessna: the stack takes a 3 m/s taxi's energy (6.02 > 4.81 kJ)
+  ok    metal Cessna: a separation leaves less (the prop layer 8.1 -> 6.7 kN, the stack 6.02 -> 5.92 kJ)
+  Cessna floats (951 kg; alu prop, 2 blades; Rn 0.41 m, spinner tip 0.39 m ahead of the hub; body ENGL/ENGR/CGE/MNTTL/MNTTR/MNTBL/MNTBR 241 kg): spinner 32 cm to 20.0 kN, prop 7 cm to 9.5 kN, bowl 8 cm to 23.8 kN; 6.78 kJ in 47 cm
+  ok    Cessna floats: every plateau under the certificate's nose reaction at limit (23.8 < 56.0 kN: the whole aeroplane at 9 g / 1.5)
+  ok    Cessna floats: the stack takes a 3 m/s taxi's energy (6.78 > 4.28 kJ)
+  ok    Cessna floats: a separation leaves less (the prop layer 9.5 -> 7.8 kN, the stack 6.78 -> 6.67 kJ)
+  twin floatplane engine 0 (475 kg; carbon prop, 2 blades; Rn 0.24 m, spinner tip 0.36 m ahead of the hub; body ENGL/MNTL/CGE 61 kg): spinner 26 cm to 18.1 kN, prop 10 cm to 51.3 kN, bowl 8 cm to 18.3 kN; 9.70 kJ in 44 cm
+  --    REPORT twin floatplane engine 0: the nacelle's stack (no trunk case on the water): its top 51.3 kN
+  twin floatplane engine 1 (475 kg; carbon prop, 2 blades; Rn 0.24 m, spinner tip 0.36 m ahead of the hub; body ENGR/MNTR/CGE 61 kg): spinner 26 cm to 18.1 kN, prop 10 cm to 51.3 kN, bowl 8 cm to 18.3 kN; 9.70 kJ in 44 cm
+  --    REPORT twin floatplane engine 1: the nacelle's stack (no trunk case on the water): its top 51.3 kN
+2. THE CERTIFICATE - the nose's 9 g reacted at either corner (impactNoseL / R), the mount's mirror pairs alike, no limit lowered
+  ok    the user's Cub: the corner cases (impactNoseL, impactNoseR; 47 cases)
+  ok    the user's Cub: every mirror pair of the mount alike (11 pairs)
+  ok    the user's Cub: no member's envelope under the rules before (279 of 404 raised)
+  --    REPORT the user's Cub: the mount's stamped limits (FY / FC kN, before -> after): MNTTL-S0TL 20.0/13.7 -> 20.0/20.1 (dropOne / impactNoseR); MNTTL-S0BL 20.0/8.9 -> 20.0/10.5 (dropOne / impactNoseR); MNTTL-S0TR 20.0/9.0 -> 20.0/18.1 (dropOne / impactNoseR); MNTTR-S0TR 20.0/13.7 -> 20.0/20.1 (dropOne / impactNoseR); MNTTR-S0BR 20.0/8.9 -> 20.0/10.5 (dropOne / impactNoseR); MNTTR-S0TL 20.0/9.0 -> 20.0/18.1 (dropOne / impactNoseR); MNTBL-S0BL 20.0/12.9 -> 20.0/20.1 (dropOne / impactNoseR); MNTBL-S0BR 20.0/8.9 -> 20.0/14.0 (dropOne / impactNoseR); MNTBL-S0TL 20.0/9.3 -> 20.0/18.6 (dropOne / impactNoseR); MNTBR-S0BR 20.0/12.9 -> 20.0/20.1 (dropOne / impactNoseR); MNTBR-S0BL 20.0/8.9 -> 20.0/14.0 (dropOne / impactNoseR); MNTBR-S0TR 20.0/9.3 -> 20.0/18.6 (dropOne / impactNoseR)
+  ok    Jodel: the corner cases (impactNoseL, impactNoseR; 47 cases)
+  ok    Jodel: every mirror pair of the mount alike (11 pairs)
+  ok    Jodel: no member's envelope under the rules before (362 of 502 raised)
+  --    REPORT Jodel: the mount's stamped limits (FY / FC kN, before -> after): MNTTL-S0TL 20.0/13.9 -> 20.0/24.7 (dropLevel / impactNoseL); MNTTL-S0BL 20.0/13.9 -> 20.0/14.7 (dropLevel / impactNoseL); MNTTR-S0TR 20.0/13.9 -> 20.0/24.7 (dropLevel / impactNoseL); MNTTR-S0BR 20.0/13.9 -> 20.0/14.7 (dropLevel / impactNoseL); MNTBL-S0BL 20.0/13.9 -> 20.0/24.7 (dropLevel / impactNoseL); MNTBR-S0BR 20.0/13.9 -> 20.0/24.7 (dropLevel / impactNoseL)
+  ok    metal Cessna: the corner cases (impactNoseL, impactNoseR; 48 cases)
+  ok    metal Cessna: every mirror pair of the mount alike (12 pairs)
+  ok    metal Cessna: no member's envelope under the rules before (340 of 495 raised)
+  --    REPORT metal Cessna: the mount's stamped limits (FY / FC kN, before -> after): MNTTL-S0TL 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTTL-S0BL 31.7/26.0 -> 42.0/26.0 (impactNoseL / impactNoseL); MNTTL-S0TR 31.7/30.3 -> 42.0/30.3 (impactNoseL / impactNoseL); MNTTR-S0TR 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTTR-S0BR 31.7/26.0 -> 42.0/26.0 (impactNoseL / impactNoseL); MNTTR-S0TL 31.7/30.3 -> 42.0/30.3 (impactNoseL / impactNoseL); MNTBL-S0BL 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTBL-S0BR 31.7/26.1 -> 42.0/26.1 (impactNoseL / impactNoseL); MNTBL-S0TL 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTBR-S0BR 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTBR-S0BL 31.7/26.1 -> 42.0/26.1 (impactNoseL / impactNoseL); MNTBR-S0TR 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL)
+  ok    Cessna floats: the corner cases (impactNoseL, impactNoseR; 49 cases)
+  ok    Cessna floats: every mirror pair of the mount alike (11 pairs)
+  ok    Cessna floats: no member's envelope under the rules before (419 of 543 raised)
+  --    REPORT Cessna floats: the mount's stamped limits (FY / FC kN, before -> after): unchanged
+  --    REPORT twin floatplane: no nose engine (its engines on the wing): no corner case, the nose reacts on the nose frame as before
+  ok    twin floatplane: every mirror pair of the mount alike (14 pairs)
+  ok    twin floatplane: no member's envelope under the rules before (350 of 500 raised)
+  --    REPORT twin floatplane: the mount's stamped limits (FY / FC kN, before -> after): ENGL-WR 24.8/22.0 -> 24.8/22.0 (flownElev / bow); MNTL-WF 24.8/30.0 -> 24.8/30.0 (bow / bow); CGE-WF 28.7/7.1 -> 28.7/7.1 (bow / bow); CGE-WF 35.0/17.0 -> 35.0/17.0 (bow / flownElev); MNTR-WF 25.6/34.0 -> 25.9/34.0 (bow / bow); CGE-WR 24.8/4.4 -> 24.8/4.5 (bow / flownElev); CGE-WR 24.8/11.1 -> 24.8/11.1 (bow / bow)
+3a. THE ACCEPTANCE: 3 m/s into a trunk at the page's impact speed (started at 3.6 m/s), steady winds 0-10 m/s from 12 directions
+  the user's Cub:
+        U \ from         0       30       60       90      120      150      180      210      240      270      300      330   (deg off the nose; cell: mount members broken / the nose's crush, cm)
+           0 m/s      0/19   (calm: one run)
+         2.5 m/s      0/19     0/19     0/19     0/19     0/20     0/20     0/20     0/20     0/20     0/19     0/19     0/19
+           5 m/s      0/18     0/18     0/19     0/19     0/20     0/20     0/20     0/20     0/20     0/19     0/19     0/18
+         7.5 m/s      0/17     0/17     0/18     0/19     0/20     0/20     0/20     0/20     0/20     0/19     0/18     0/17
+          10 m/s      0/16      0/4     0/12     0/18     0/19     0/20     0/21     0/20     0/19     0/18     0/13      0/5
+  ok    the user's Cub: no mount member breaks in any of 49 winds (49 met the trunk at 2.58-3.18 m/s; the nose crushed 4-21 cm; the mount's worst 0.30 of its limit)
+  --    REPORT the user's Cub: runs where a mount member passed its limit (a set, nothing broken): none
+  Jodel:
+        U \ from         0       30       60       90      120      150      180      210      240      270      300      330   (deg off the nose; cell: mount members broken / the nose's crush, cm)
+           0 m/s      0/19   (calm: one run)
+         2.5 m/s      0/18     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19
+           5 m/s      0/18     0/18     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/18
+         7.5 m/s      0/17     0/18     0/18     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/18     0/18
+          10 m/s      0/17     0/17     0/17     0/18     0/19     0/19     0/20     0/19     0/19     0/18     0/17     0/17
+  ok    Jodel: no mount member breaks in any of 49 winds (49 met the trunk at 2.75-3.11 m/s; the nose crushed 17-20 cm; the mount's worst 0.22 of its limit)
+  --    REPORT Jodel: runs where a mount member passed its limit (a set, nothing broken): none
+  metal Cessna:
+        U \ from         0       30       60       90      120      150      180      210      240      270      300      330   (deg off the nose; cell: mount members broken / the nose's crush, cm)
+           0 m/s      0/37   (calm: one run)
+         2.5 m/s      0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37
+           5 m/s      0/37     0/36     0/36     0/36     0/37     0/37     0/37     0/37     0/37     0/36     0/36     0/36
+         7.5 m/s      0/37     0/35     0/27     0/27     0/32     0/36     0/37     0/36     0/32     0/27     0/27     0/35
+          10 m/s      0/36     0/26     0/18     0/16     0/21     0/32     0/38     0/32     0/21     0/16     0/18     0/26
+  ok    metal Cessna: no mount member breaks in any of 49 winds (49 met the trunk at 3.01-3.09 m/s; the nose crushed 16-38 cm; the mount's worst 0.31 of its limit)
+  --    REPORT metal Cessna: runs where a mount member passed its limit (a set, nothing broken): none
+3b. THE ACCEPTANCE: the trunk across the nose (-0.45..0.45 m, no wind), started at 3.6 m/s
+        offset m  -0.45  -0.4 -0.35  -0.3 -0.25  -0.2 -0.15  -0.1 -0.05     0  0.05   0.1  0.15   0.2  0.25   0.3  0.35   0.4  0.45
+        mount         0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0
+        crush cm      5     7     9    11    14    16    18    19    19    19    19    19    18    16    14    11     9     7     5
+  ok    the user's Cub: no mount member breaks at any of 19 offsets (the mount's worst 0.32 of its limit)
+        offset m  -0.45  -0.4 -0.35  -0.3 -0.25  -0.2 -0.15  -0.1 -0.05     0  0.05   0.1  0.15   0.2  0.25   0.3  0.35   0.4  0.45
+        mount         0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0
+        crush cm     10    12    13    14    16    17    18    18    19    19    19    18    18    17    16    15    13    12    10
+  ok    Jodel: no mount member breaks at any of 19 offsets (the mount's worst 0.25 of its limit)
+        offset m  -0.45  -0.4 -0.35  -0.3 -0.25  -0.2 -0.15  -0.1 -0.05     0  0.05   0.1  0.15   0.2  0.25   0.3  0.35   0.4  0.45
+        mount         0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0
+        crush cm     13    16    19    22    25    28    35    36    37    37    37    36    35    28    25    22    19    16    13
+  ok    metal Cessna: no mount member breaks at any of 19 offsets (the mount's worst 0.31 of its limit)
+  ok    4. one physics with DMG-DRIVE: every run whose crush passed the spinner (44 of 204) has a stopped prop (a stoppage or a separation): 44
+  --    REPORT the strikes: cub null 52, jodel null 58, cub separation 16, metal stoppage 68, jodel separation 10
+5. NORMAL OPERATIONS: the circuit - nothing in the nose's reach (the crush layer costs nothing and pushes nothing)
+  ok    the user's Cub: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+  ok    Jodel: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+  ok    metal Cessna: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+  ok    Cessna floats: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+  ok    twin floatplane: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+6. THE CRASHES STILL CRASH: 30 m/s into a trunk on the centreline
+  ok    the user's Cub: crashed (a fus member broke; 104 broken, 26.5 kJ; the nose 44 of 44 cm, to its core, 6.01 kJ)
+  ok    Jodel: crashed (a fus member broke; 137 broken, 12.2 kJ; the nose 42 of 42 cm, to its core, 5.95 kJ)
+  ok    metal Cessna: crashed (a gear member broke; 117 broken, 39.2 kJ; the nose 44 of 44 cm, to its core, 6.03 kJ)
+  --    REPORT the user's Cub: a nose-over at 4 m/s (DMG-DRIVE's): strike stoppage, the nose on the ground 25 cm (prop, 2913 J, 17.4 kN), 1 broken, crashed
+  --    REPORT metal Cessna: a nose-over at 4 m/s (DMG-DRIVE's): strike stoppage, the nose on the ground 26 cm (spinner, 3065 J, 18.0 kN), 0 broken
+  41/41 checks
+GATE DMGNOSE: PASS
+=== DMGNOSEOVER ===
+1. THE ALLOWANCE BY SURFACE (the user: 10 cm on grass and trees, 1 cm over hard ground)
+  ok    GRASS (0): 10 cm (want 10)
+  ok    ROCK (1): 1 cm (want 1)
+  ok    SCREE (2): 5 cm (want 5)
+  ok    FOREST_FLOOR (3): 10 cm (want 10)
+  ok    WATER (4): 0 cm (want 0)
+  ok    PAVED (5): 1 cm (want 1)
+  ok    GRAVEL (6): 5 cm (want 5)
+  ok    SAND (7): 10 cm (want 10)
+  ok    no surface known: the soft default 10 cm
+2. PARKED (10 s, brakes on, idle)
+  ok    cub home: no strike, no nose contact, not damaged - the disc 0.24 m clear (surface 0, allowance 10 cm)
+  ok    cub flat: no strike, no nose contact, not damaged - the disc 0.24 m clear (surface 0, allowance 10 cm)
+  ok    stol home: no strike, no nose contact, not damaged - the disc 0.59 m clear (surface 0, allowance 10 cm)
+  ok    stol flat: no strike, no nose contact, not damaged - the disc 0.59 m clear (surface 0, allowance 10 cm)
+  ok    metal home: no strike, no nose contact, not damaged - the disc 0.22 m clear (surface 0, allowance 10 cm)
+  ok    metal flat: no strike, no nose contact, not damaged - the disc 0.22 m clear (surface 0, allowance 10 cm)
+  ok    jodel home: no strike, no nose contact, not damaged - the disc 0.19 m clear (surface 0, allowance 10 cm)
+  ok    jodel flat: no strike, no nose contact, not damaged - the disc 0.19 m clear (surface 0, allowance 10 cm)
+3. THE HELD BRAKE (the user's repro: idle, full brake held to the stop, the stick neutral)
+  cub flat 12 m/s: pitch 7.22 -> min -88.00 deg, past 12 deg below parked at 4.80 s; strike stoppage; noseAt prop @5.05 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    cub flat 12 m/s: it noses over
+  ok    cub flat 12 m/s: the propeller strikes
+  ok    cub flat 12 m/s: DMG.noseAt names the prop before the nose is fully down (0.25 s after the pitch passed 12 deg below parked)
+  ok    cub flat 12 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    cub flat 12 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    cub flat 12 m/s: a nose contact at or before the strike (noseAt prop @5.05, propAt @5.13)
+  cub home 12 m/s: pitch 7.22 -> min -88.00 deg, past 12 deg below parked at 4.80 s; strike stoppage; noseAt prop @5.05 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    cub home 12 m/s: it noses over
+  ok    cub home 12 m/s: the propeller strikes
+  ok    cub home 12 m/s: DMG.noseAt names the prop before the nose is fully down (0.25 s after the pitch passed 12 deg below parked)
+  ok    cub home 12 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    cub home 12 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    cub home 12 m/s: a nose contact at or before the strike (noseAt prop @5.05, propAt @5.13)
+  cub flat 18 m/s: pitch 7.22 -> min -88.65 deg, past 12 deg below parked at 4.68 s; strike stoppage; noseAt prop @4.93 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    cub flat 18 m/s: it noses over
+  ok    cub flat 18 m/s: the propeller strikes
+  ok    cub flat 18 m/s: DMG.noseAt names the prop before the nose is fully down (0.25 s after the pitch passed 12 deg below parked)
+  ok    cub flat 18 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    cub flat 18 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    cub flat 18 m/s: a nose contact at or before the strike (noseAt prop @4.93, propAt @5.03)
+  stol flat 12 m/s: pitch 9.88 -> min -89.50 deg, past 12 deg below parked at 5.03 s; strike stoppage; noseAt prop @5.80 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    stol flat 12 m/s: it noses over
+  ok    stol flat 12 m/s: the propeller strikes
+  ok    stol flat 12 m/s: DMG.noseAt names the prop before the nose is fully down (0.77 s after the pitch passed 12 deg below parked)
+  ok    stol flat 12 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    stol flat 12 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    stol flat 12 m/s: a nose contact at or before the strike (noseAt prop @5.80, propAt @5.87)
+  stol home 18 m/s: pitch 9.88 -> min -89.64 deg, past 12 deg below parked at 4.63 s; strike stoppage; noseAt prop @5.35 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    stol home 18 m/s: it noses over
+  ok    stol home 18 m/s: the propeller strikes
+  ok    stol home 18 m/s: DMG.noseAt names the prop before the nose is fully down (0.72 s after the pitch passed 12 deg below parked)
+  ok    stol home 18 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    stol home 18 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    stol home 18 m/s: a nose contact at or before the strike (noseAt prop @5.35, propAt @5.43)
+4. THE NEGATIVES
+  REPORT cub flat 18 m/s, brake 1 (taildragger, stick back): pitch 7.22 -> min -51.82 deg, past 12 deg below parked at 8.13 s; strike stoppage; noseAt prop @8.40 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"} - margin above the tip point -47.04 deg
+  REPORT cub flat 18 m/s, brake 0.8 (taildragger, stick back): pitch 7.22 -> min 6.59 deg; strike -; noseAt -; structural {"damaged":false,"why":null} - margin above the tip point 11.37 deg
+  REPORT cub flat 15 m/s, brake 1 (taildragger, stick back): pitch 7.22 -> min -60.26 deg, past 12 deg below parked at 6.28 s; strike stoppage; noseAt prop @6.57 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"} - margin above the tip point -55.48 deg
+  cub flat 18 m/s at 0.8 brake (taildragger, stick back): pitch 7.22 -> min 6.59 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    cub flat 18 m/s at 0.8 brake (taildragger, stick back): no strike, no nose contact, not damaged
+  ok    cub flat 18 m/s at 0.8 brake (taildragger, stick back): clear of the tip point by 11.37 deg (at least 6)
+  stol flat 18 m/s (taildragger, stick back): pitch 9.88 -> min 9.14 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    stol flat 18 m/s (taildragger, stick back): no strike, no nose contact, not damaged
+  metal flat 18 m/s (the 172 on its nosewheel): pitch 1.12 -> min -0.38 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    metal flat 18 m/s (the 172 on its nosewheel): no strike, no nose contact, not damaged
+  metal home 12 m/s (the 172 on its nosewheel): pitch 1.12 -> min -0.40 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    metal home 12 m/s (the 172 on its nosewheel): no strike, no nose contact, not damaged
+  52/52 checks
+GATE DMGNOSEOVER: PASS
+=== GARAGEBUGS ===
+GARAGE-CAM the garage opens with the eye in the room
+  ok   app.js has garageEyeFit, and garageFraming calls it in every room  (found)
+  ok   placeCamera still orbits x on cos(az) and z on sin(az) (the axes this row uses)
+  ok   the eye is 1.2 m or more inside every wall, in every shed  (8845 rooms, 0 outside, nearest eye 4.718 m)
+  ok   the club's own framing is as it was  ({"az":-2.5,"el":0.22,"dist":14})
+  ok   CONTROL the old test leaves the room (the row sees the fault)  (4494 of 8845, worst {"clear":-12.63,"HW":24,"HD":5,"gx":0,"gz":0,"span":29})
+  ok   the roll-out shot's eye is inside the shed, not out beside its door  (24 shots, the nearest to the door plane 0.630 m)
+  ok   the wing goes past that eye at 0.6 m or more (A0: it may pass close, never through the camera)  (the nearest tip 0.800 m)
+WS-148 the yoke's height, the stick's base
+  ok   WS-148: the Cessna's yoke found (its collar on the panel, its wheel)
+  ok   WS-148: yoke height +0.10 m moves the collar and the wheel up together  (collar 0.100 m, wheel 0.100 m (the master: the collar stayed, and no such row))
+  ok   WS-148: ...and nothing else: the same side, the wheel as far off the collar  (collar to wheel -0.198 -> -0.198 m)
+  ok   WS-148: the row unset (the saved card) is the row at 0 - the yoke where it always was
+  ok   WS-148 guard: the Cub's centre stick found
+  ok   WS-148 guard: a centre stick's `stick up` moves its floor fitting with the grip (the whole stick)  (pivot 0.050 m for 0.05)
+WS-129 the Mini-Max's struts to the wheels
+  ok   WS-129: the strut pillar's 'on the main gear' draws the Mini-Max's struts (2 a side) and the frame is braced by them  (4 drawn, frame strut, spec strutAxle true (the master: none drawn - the wing's preview frame never had the axle foot))
+  ok   WS-129: ...each foot on its side's drawn main axle (outboard of the wheel)  (the worst foot at 0.580 of a limit (out -0.000, up 0.055, fore -0.058 m), 2 axles drawn)
+  ok   WS-129: a build saved with the old 'strut foot' row draws the same  (4 drawn, the worst foot at 0.580 of a limit)
+  ok   WS-129: without the pick, nothing moves (a mid wing's fuselage struts stay under GEN_RULES.strutMinOffset - WS-128, parked)  (0 drawn, frame cantilever box)
+GATE GARAGEBUGS: PASS
