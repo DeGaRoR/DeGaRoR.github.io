@@ -1,4 +1,4 @@
-PARTIAL cards-a3: through batch 3 of 9
+PARTIAL cards-a3: through batch 4 of 9
 
 GATE lines:
   GATE DERIVED: 1 aeroplanes, the derived reads' own rows
@@ -41,6 +41,12 @@ GATE FINALCLEAR: PASS
 GATE FLOATSCLASSIC: PASS
 GATE FREIGHT: PASS
 GATE INSTANT: FAIL (4 row(s) differ)
+GATE INSTANTREL: PASS
+GATE JOIN: PASS
+GATE LEAVES: PASS
+GATE LIVERYFRAME: PASS
+GATE MEDIA: PASS
+GATE MISSIONFEAS: FAIL (2)
 GATE NEWPLANE: PASS
 GATE PLANELISTS - 115 rows: reproduction 15, story 4, original 17, wip 9, next 3, legacy 53, boatlab 9, archive 5
 GATE PLANELISTS: PASS
@@ -83,3 +89,8 @@ Red rows:
 1681:INSTANT   FAIL  1446.9 s
 1685:ENGCONFIG FAIL   350.3 s
 1689:BATTERY: FAIL — never deliver red.
+2416:FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+2417:  FAIL 3d ...and stops on the stand  (913.6 m)
+2419:GATE MISSIONFEAS: FAIL (2)
+2428:MISSIONFEAS FAIL   551.6 s
+2432:BATTERY: FAIL — never deliver red.
