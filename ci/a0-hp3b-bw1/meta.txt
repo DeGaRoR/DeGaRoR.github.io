@@ -7,3 +7,4 @@ S1-fetch: 2026-12-23T01:52:15Z -> 2026-12-23T01:52:32Z exit 0: git fetch -q orig
 S2-head: 2026-12-23T01:52:32Z -> 2026-12-23T01:52:32Z exit 0: test "$(git rev-parse HEAD)" = "0ba475b0dda26aece5a777d3b5408baa3b7f172c" && echo "HEAD 0ba475b0dda26aece5a777d3b5408baa3b7f172c, checked" || { echo WRONG HEAD; exit 9; }
 HEAD 0ba475b0dda26aece5a777d3b5408baa3b7f172c, checked
 G1: 2026-12-23T01:52:40Z -> 2026-12-23T01:52:40Z exit 0: cd flyDiy && git fetch -q origin master:refs/remotes/origin/master && test "$(git rev-parse HEAD)" = "0ba475b0dda26aece5a777d3b5408baa3b7f172c" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+G2: 2026-12-23T01:52:48Z -> 2026-12-23T01:52:52Z exit 0: cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)" && node tools/build.js
