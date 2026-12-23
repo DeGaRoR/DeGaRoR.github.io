@@ -1,20 +1,86 @@
-##### pilot_trace a cub: node tools/pilot_trace.js cub --world jolene --quiet (06:49:40)
-##### exit 0
-##### pilot_trace a ls4: node tools/pilot_trace.js ls4 --world jolene --quiet (06:50:45)
-##### exit 0
-##### pilot_trace a dc3: node tools/pilot_trace.js builds/candidates/dc3_2026-10.json --world jolene --quiet (06:51:19)
-##### exit 0
-##### pilot_trace a cfloats: node tools/pilot_trace.js bugReports/cessnaFloatsWOrks.json --world jolene --quiet (06:53:17)
-##### exit 0
-##### pilot_trace b cub: node tools/pilot_trace.js cub --world jolene --quiet (06:54:23)
-##### exit 0
-##### pilot_trace b ls4: node tools/pilot_trace.js ls4 --world jolene --quiet (06:55:13)
-##### exit 0
-##### pilot_trace b dc3: node tools/pilot_trace.js builds/candidates/dc3_2026-10.json --world jolene --quiet (06:55:50)
-##### exit 0
-##### pilot_trace b cfloats: node tools/pilot_trace.js bugReports/cessnaFloatsWOrks.json --world jolene --quiet (06:57:30)
-##### exit 0
-##### gates A (06:58:39)
-##### gates A exit 1
-##### gates B (07:16:30)
-##### gates B exit 1
+DONE pl-way-2 (Perf Lead): (1) 2 of 4 IDENT; (2) card A: PASS 11 / FAIL 2 / NO VERDICT 0; card-only reds: 0
+
+A = 555fc1e0311e58b9890a032a6918b2ab7da096af, built here (build 38830d696071, uncommitted, never pushed); B = the base 7187fb26cceecf366ec325eaeb5ec5a49afb3424 built in its own worktree (build b35399d85536, uncommitted). The float Cessna = bugReports/cessnaFloatsWOrks.json (GATE ACCEPT's 'floats'); dc3 = builds/candidates/dc3_2026-10.json (no archetype key); cub, ls4 = archetype keys. Traces in traces/ (a_*, b_*); full gate logs gates_a.log, gates_b.log.
+
+== (1) pilot_trace --world jolene, the last-line JSON without its wall-clock field "wall" (A = 555fc1e03, B = the base 7187fb26c):
+  cub: IDENT   A: completed at 396.8 s | B: completed at 396.8 s
+  ls4: IDENT   A: rejected-takeoff at 40.3 s | B: rejected-takeoff at 40.3 s
+  dc3: DIFF (2 lines differ)   A: completed at 332.9 s | B: completed at 332.9 s
+      126c126
+      <   "drift": -0.89,
+      ---
+      >   "drift": -0.9,
+      225c225
+      <   "n": 6191,
+      ---
+      >   "n": 6190,
+  cfloats: DIFF (20 lines differ)   A: rejected-takeoff at 40 s | B: rejected-takeoff at 40 s
+      2,4c2,4
+      <  "VAppr": 31.7,
+      <  "Vs": 24.9,
+      <  "VsLanding": 24.9,
+      ---
+      >  "VAppr": 31.5,
+      >  "Vs": 24.8,
+      >  "VsLanding": 24.8,
+      29c29
+      <   "Vx": 29.9,
+      ---
+      >   "Vx": 29.8,
+      31c31
+      <   "runNeed": 211,
+      ---
+      >   "runNeed": 205,
+      43c43
+      <  "mass": 951,
+      ---
+      >  "mass": 941,
+      58,61c58,61
+      <   "LDGrun": 298.21,
+      <   "LDbest": 9.46,
+      <   "TORun": 211,
+      <   "Vbg": 32.57,
+      ---
+      >   "LDGrun": 295.27,
+      >   "LDbest": 9.44,
+      >   "TORun": 205,
+      >   "Vbg": 32.4,
+
+== (2) run_gates --no-build --jobs=2 on the 13 gates, each gate's own GATE line (A = the card 555fc1e03 | B = the base 7187fb26c):
+  PILOTCANFLY | A: PASS | B: PASS
+  POSEBACK | A: PASS | B: PASS
+  SKIS | A: PASS | B: PASS
+  HOTHIGH | A: PASS | B: PASS
+  SOFTGROUND | A: PASS | B: PASS
+  WATERDAMP | A: PASS | B: PASS
+  BENCHTIME | A: PASS | B: PASS
+  SIMWORKER | A: PASS | B: PASS
+  BEAMSIMD | A: PASS | B: PASS
+  CONTACT | A: FAIL | B: FAIL -> both sides
+  FLIGHTQ | A: FAIL (1) | B: FAIL (1) -> both sides
+  ACCEPT | A: PASS | B: PASS
+  COMMITHYGIENE | A: PASS | B: PASS
+
+== every FAIL row, word for word (A, then B for the same gate):
+--- CONTACT
+  A:
+      FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+      FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+      FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+      FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+      FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+      FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+      FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  B:
+      FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+      FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+      FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+      FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+      FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+      FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+      FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+--- FLIGHTQ
+  A:
+      FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+  B:
+      FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 

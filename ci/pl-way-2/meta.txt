@@ -14,3 +14,4 @@ base build exit 0: build b35399d85536
 out: claude/ci-results-pl-way-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 exit: 0
 end: 2026-12-23T07:32:52Z
+summary: rebuilt by hand at 07:33Z (the runner had overwritten it with a run.log excerpt at 07:32:55Z)
