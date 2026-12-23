@@ -1,4 +1,4 @@
-RUNNING ws563-e: batch 1 of 1 since 2026-12-23T21:20:48Z
+DONE ws563-e on af9de7696: 1 commands run (exit codes below)
 G1 exit 0: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=WATERTANK,COOL
    GATE WATERTANK: PASS
    GATE COOL: PASS
