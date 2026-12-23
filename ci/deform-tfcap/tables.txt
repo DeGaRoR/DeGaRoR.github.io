@@ -32,7 +32,7 @@
     unsized ult 7.95 | first break 3.37 | BROKE AT 3.40 g (lets go 3.40) | first broken WB-WB b303 wing None tension
     sized   ult 7.95 | first break 7.43 | BROKE AT 7.43 g (lets go 7.43) | first broken WF-WB b237 wing bond kink
     watched asks, max r unsized: VX-S6TL 5.91  VX-S6TR 5.91  HF-S6TL 3.27  HF-S6TR 3.27  VX-TPB 1.81  VX-TPT 1.55  HB-HB 0.77 ; members past 1: 90
- J: NO VERDICT YET / FAILED (rr False sz False d False) [out/J_ls4]
+ J: NO VERDICT YET / FAILED (rr True sz True d False) [out/J_ls4]
 ============================== Beaver
  ref deform-tailframe B (3891dbec35, tailRootFrame=1, no minL): empty0 1116.26 -> 1127.01 (+10.75); under [158, 43, 29, 15, 10, 4]; atCap 4; stillUnder 4; first break unsized 6.02 sized 6.02; lets go 6.02 / 6.02
  E [E (deform-tfminl)] (../deform-tfminl/out/E_beaver)
@@ -43,7 +43,22 @@
     unsized ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension
     sized   ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension
     watched asks, max r unsized: VX-S7TL 5.64  VX-S7TR 5.64  VX-TPB 2.29  VX-TPT 2.15  HB-HB 5.79 ; members past 1: 158
- H: NO VERDICT YET / FAILED (rr True sz False d False) [out/H_beaver]
- I: NO VERDICT YET / FAILED (rr False sz False d False) [out/I_beaver]
+ H [E tailBoxDepth=0.2] (out/H_beaver)
+    beams 485; unconv round 0 (rr) none; unconv per round [0, 0, 0, 0, 0, 0]; under per round [130, 41, 30, 13, 3, 1]; stillUnder 1
+    empty0 1116.45 (box depth alone vs E +0.19 kg) -> empty1 1123.16 kg (+6.71); sized 132; kgByClass {'fittings': 2.98, 'tail': 3.73, 'wing': 0, 'fuselage': 0}
+    atCap 1 [['HR-HR', 'tail', 1.03, 'elevDownD']]
+    worst of the last round [['HR-HR', 'tail', 1.03, 'elevDownD']]
+    unsized ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension
+    sized   ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension
+    watched asks, max r unsized: VX-S7TL 4.73  VX-S7TR 4.73  VX-TPB 2.62  VX-TPT 1.35  HB-HB 4.66 ; members past 1: 134
+ I [E tailBoxDepth=0.26] (out/I_beaver)
+    beams 485; unconv round 0 (rr) none; unconv per round [0, 0, 0, 0, 0, 0]; under per round [106, 47, 22, 10, 4, 0]; stillUnder 0
+    empty0 1116.67 (box depth alone vs E +0.41 kg) -> empty1 1121.86 kg (+5.19); sized 112; kgByClass {'fittings': 2.66, 'tail': 2.52, 'wing': 0, 'fuselage': 0}
+    atCap 0 
+    unsized ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension
+    sized   ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension
+    watched asks, max r unsized: VX-S7TL 4.42  VX-S7TR 4.42  VX-TPB 2.68  VX-TPT 1.31  HB-HB 3.99 ; members past 1: 112
 ============================== C172R
  ref deform-tailframe B (3891dbec35, tailRootFrame=1, no minL): empty0 717.37 -> 723.72 (+6.35); under [103, 37, 21, 12, 4, 0]; atCap 0; stillUnder 0; first break unsized 6.48 sized 6.90; lets go 6.49 / 7.24
+ E: NO VERDICT YET / FAILED (rr True sz False d False) [out/E_cessna172r]
+ H: NO VERDICT YET / FAILED (rr True sz False d False) [out/H_cessna172r]
