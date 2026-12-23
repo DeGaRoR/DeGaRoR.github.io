@@ -1,4 +1,4 @@
-heads-3 RUNNING - lines done: A1 A2
+heads-3 RUNNING - lines done: A1 A2 A3
 built files of A in built/ (build line: tools/flight_core.js (5258.7 KB), index.html (21347.8 KB), dev.html (153.6 KB), career_core.cc222f96.js (687.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build eed40a953a02 (496 named inputs), 2417 ms)
 
 summary: gate | A 5f5348da0 | B 5a71de4a3 (from each gate's own GATE line, every shard's)
@@ -32,7 +32,7 @@ summary: gate | A 5f5348da0 | B 5a71de4a3 (from each gate's own GATE line, every
   BUILT | PASS | (not run yet)
   COMMITHYGIENE | PASS | (not run yet)
   ASSETS | PASS | (not run yet)
-  ARCHETYPES | (running) | (not run yet)
+  ARCHETYPES | PASS;FAIL (2) FAIL (3);FAIL (1) | (not run yet)
 
 FAIL rows, word for word (for each gate whose own GATE line on that side says FAIL). Note: ENGHEADS on A prints 12 rows starting 'FAIL selftest ...' - its self-test's deliberately broken copies; its GATE line is 'GATE ENGHEADS: PASS'; they are in A1.log.
 -- ENGCONFIG on A:
@@ -49,3 +49,10 @@ FAIL rows, word for word (for each gate whose own GATE line on that side says FA
 FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
 FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
 FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+-- ARCHETYPES on A:
+  FAIL   Twin bush hauler: the circuit completes — capsized
+  FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  FAIL   LS4-alike: the circuit completes — capsized
