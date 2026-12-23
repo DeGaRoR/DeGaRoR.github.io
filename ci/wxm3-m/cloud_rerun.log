@@ -1,0 +1,10 @@
+=== CLOUD ===
+  ok   the resolve is in the warm list
+257 checks, 0 failed
+GATE CLOUD: PASS
+
+──────── summary ────────
+CLOUD     PASS  1209.8 s
+total           1209.8 s
+
+BATTERY: PASS

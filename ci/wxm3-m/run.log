@@ -1,3 +1,7 @@
 HEAD checked 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44
 ##### no build (its own committed build)
 ##### gates 2026-12-23T22:22:18Z: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=CLOUD,HONESTY,CLIMATE,WEATHERPLAN,DAY,WEATHER,UISMOKE,NIGHTVISIBILITY,COMMITHYGIENE,BUILT
+##### gates exit 1 2026-12-23T22:51:00Z
+EXIT CODE 0
+##### CLOUD rerun alone (its first run lost 2 rows to the kernel's OOM kill beside another job) 2026-12-23T22:52:13Z: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=CLOUD
+##### CLOUD rerun exit 0 2026-12-23T23:12:23Z

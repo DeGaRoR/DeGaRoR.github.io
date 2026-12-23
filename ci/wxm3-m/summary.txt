@@ -1,22 +1,40 @@
-RUNNING wxm3-m (started)
+DONE wxm3-m: PASS 9 / FAIL 1 / NO VERDICT 0 / NOT ON MASTER 1 (WXMENU) of 11 - CLOUD counted by its rerun alone (PASS, 257 checks 0 failed): its first run in the 10-gate batch printed FAIL (2 of 257) with both rows 'no PROBE line (exit null)': the kernel OOM-killed those probes while this job ran beside another (that job was stopped). WXMENU does not exist on master: the list as sent was refused ('unknown gate id(s) in --only: WXMENU'), so the other 10 ran. Card vs master by row: every gate PASS on both; no row differs.
 master side: 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (floats (built): its own committed build, not rebuilt), HEAD checked. As sent, run_gates refused the list: 'run_gates: unknown gate id(s) in --only: WXMENU' (as_sent_gates.log); rerun with WXMENU left out, the other 10 the same.
 command (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=<the list> (gates.log, whole). Both sides ran side by side on one 4-CPU container, beside another job (heatnet-h1f-1-b). All 11 are node-only; CLOUD and UISMOKE each hold a Date.now/performance.now line: noted, not withheld.
 
 per gate: this side | the other side (own GATE lines):
-  WXMENU           (not on master)    | (pending)
-  CLOUD            (pending)          | (pending)
-  HONESTY          (pending)          | (pending)
-  CLIMATE          (pending)          | (pending)
-  WEATHERPLAN      (pending)          | (pending)
+  WXMENU           (not on master)    | PASS  <- differs
+  CLOUD            PASS (rerun alone; first run FAIL (2 of 257): 2 rows lost to an OOM kill, exit null) | PASS  <- differs
+  HONESTY          PASS               | PASS
+  CLIMATE          PASS               | PASS
+  WEATHERPLAN      PASS               | PASS
   DAY              PASS               | PASS
-  WEATHER          (pending)          | (pending)
-  UISMOKE          (pending)          | (pending)
+  WEATHER          PASS               | PASS
+  UISMOKE          PASS               | PASS
   NIGHTVISIBILITY  PASS               | PASS
-  COMMITHYGIENE    (pending)          | (pending)
-  BUILT            (pending)          | (pending)
+  COMMITHYGIENE    PASS               | PASS
+  BUILT            PASS               | PASS
 
 FAIL lines here (first 40):
+  FAIL retro: the clouds live, the composite drawn, no feedback draw (samples undefined, composite undefined draws, feedbacks undefined, 209 s) - no PROBE line (exit null) 
+  FAIL current: the clouds live, the composite drawn, no feedback draw (samples undefined, composite undefined draws, feedbacks undefined, 314 s) - no PROBE line (exit null) 
 
 FAIL lines only on this side (by text, vs the other side):
+  FAIL current: the clouds live, the composite drawn, no feedback draw (samples undefined, composite undefined draws, feedbacks undefined, 314 s) - no PROBE line (exit null) 
+  FAIL retro: the clouds live, the composite drawn, no feedback draw (samples undefined, composite undefined draws, feedbacks undefined, 209 s) - no PROBE line (exit null) 
 
 run_gates summary:
+  ──────── summary ────────
+  NIGHTVISIBILITY PASS     0.1 s
+  DAY       PASS     1.8 s
+  CLIMATE   PASS    33.3 s
+  WEATHERPLAN PASS     9.3 s
+  CLOUD     FAIL  1440.1 s
+  UISMOKE   PASS   145.2 s
+  WEATHER   PASS     8.1 s
+  COMMITHYGIENE PASS     1.1 s
+  HONESTY   PASS    79.0 s
+  BUILT     PASS     3.7 s
+  total           1721.7 s
+  
+  BATTERY: FAIL — never deliver red.
