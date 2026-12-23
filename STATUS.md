@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T21:17:28Z (UTC)
+- updated: 2026-12-23T21:52:46Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: openfus1-gates-b (* Garage; batch 2 of 18, resumed) + side lane: skis2-g1
-- last progress: 2026-12-23T21:17:28Z a0-cut4-1 DONE (MEDIA new; 9 red as on the base); dc3v3-pics DONE (MEDIA: list_56/physics.json missing); landing queue empty
+- running: openfus1-gates-b (* Garage (from A0, first in line): the full core node battery for one ready covering WS-009/489/006/035; ref 392d1499e)
+- last progress: 2026-12-23T21:52:46Z openfus1-gates-b: batch 2 done
 
 ## Queue (in order)
 RUNNING: openfus1-gates-b (main lane, resumed from batch 2) + the side lane beside it (no landing job queued).
