@@ -11,3 +11,4 @@ G1: 2026-12-23T22:29:22Z -> 2026-12-23T22:29:55Z exit 0: cd flyDiy && node --max
 G2: 2026-12-23T22:30:03Z -> 2026-12-23T22:30:35Z exit 0: cd flyDiy && node --max-old-space-size=4096 tools/_ws563_alone_probe.js --bisect a:chinook >> /workspace/worker6/ws563-i-files/bisect.txt; echo "--bisect a:chinook exit $?"
 G3: 2026-12-23T22:30:44Z -> 2026-12-23T22:31:25Z exit 0: cd flyDiy && node --max-old-space-size=4096 tools/_ws563_alone_probe.js --bisect f:floats >> /workspace/worker6/ws563-i-files/bisect.txt; echo "--bisect f:floats exit $?"
 G4: 2026-12-23T22:31:34Z -> 2026-12-23T22:32:14Z exit 0: cd flyDiy && node --max-old-space-size=4096 tools/_ws563_alone_probe.js --bisect a:pusherPod >> /workspace/worker6/ws563-i-files/bisect.txt; echo "--bisect a:pusherPod exit $?"
+end 2026-12-23T22:32:19Z
