@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 02:42Z
+# WORKER-2 status, 2026-12-23 02:47Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -729,6 +729,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-rt-fix-4 DONE on HELPER-A (A0, WORKER-6c's backup, 6cf0a0fea claude/a0-roundtrip): claude/ci-results-a0-rt-fix-4 9a5720f39 (on top of WORKER-6c's bf7178455, theirs untouched; mine in ci/a0-rt-fix-4/w2a/). PASS 6 / FAIL 1: UISMOKE, UISMOKE-PHONE, UISMOKE-PHONEFLY, GARAGEFIRST, LIGHT, COMMITHYGIENE PASS; FRAMECOST FAIL (15): boot/garage counters rising, e.g. cub landing bufferData 83912->196608, cessna landing bufferData 0->196608, draws, uniforms, gl.calls, frustumTests up; rows word for word in summary.txt. wxmenu-m1 STARTED 02:12 on A
 - car4-e (* Garage, asked by A0: 10 gates + gsel_shot on claude/garage-car-4 10f9b7c41, branch only; the line-47 test fix is in) queued on HELPER-D after car4-d (car4-d's side B is pushed, b3a43e82e: PASS 9 / FAIL 1 / NO VERDICT 9 so far; side M running); out claude/ci-results-car4-e
 - 23 Dec 02:41: this container was RESTARTED (uptime 0, every process gone, scratchpad kept), though a watch was armed. tracecert2-m was lost at job 5 of 44 after 48 min, with no GATE lines yet (run_gates prints them at the end of the batch), so nothing to push; its partial log is kept locally. tracecert2-m restarted from the start at 02:42, then planes-ws551-m1, -a1, -a2 as before
+- car4-d DONE on HELPER-D (* Garage/A0): claude/ci-results-car4-d 77d11ad19, PASS 17 / FAIL 2 / NO VERDICT 0. Branch 24aed1a3f and master alike: all PASS but TOW (FAIL / PASS / PASS) on both, the same ALTIPORT row and PERF (glider frame with the line 8.824 ms on the branch, 11.382 ms on master). DRIVETRAFFIC unknown on master, skipped. HANDS, CARPARKS, ZONES ok on the branch, absent on master. INPUT: no FAILED CHECKS. gsel: GSEL SHOT FAIL - Firefox can't launch (known); Chromium 7 ok, 1 FAIL (the greyed-row check: the line-47 test bug, still on this tip; fixed in car4-e's tip)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
