@@ -1,5 +1,5 @@
-RUNNING zones-full-1: 7 of 22 lines in (DERIVED by shard and the master side of the reds after)
-zones-full-1 (* World under A0): world/zones c383342fa (WS-541 zones re-cooked, merged onto master 153f9bd52), built here (never committed); --all as 22 lines of run_gates --jobs=2 (lines.txt) + DERIVED by shard; 7 of 22 lines in
+RUNNING zones-full-1: 8 of 22 lines in (DERIVED by shard and the master side of the reds after)
+zones-full-1 (* World under A0): world/zones c383342fa (WS-541 zones re-cooked, merged onto master 153f9bd52), built here (never committed); --all as 22 lines of run_gates --jobs=2 (lines.txt) + DERIVED by shard; 8 of 22 lines in
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
 L01 NIGHTEXPOSURE  PASS
@@ -148,28 +148,28 @@ L07 GFXLOOK        PASS
 L07 ACCEPT         PASS
 L07 NAMES          PASS
 L07 SETTLE         PASS
-L08 HYPOT          not run yet
-L08 NAV            not run yet
-L08 SIMWORKER-START not run yet
-L08 SAILPLANE      not run yet
-L08 ANIMALS        not run yet
-L08 BATTPLACE      not run yet
-L08 DMGTYRE        not run yet
-L08 SMALLFAR       not run yet
-L08 MATLIB         not run yet
-L08 SPLAT          not run yet
-L08 GARAGEBUGS-PAGE not run yet
-L08 HANGARVIEW     not run yet
-L08 ENGID          not run yet
-L08 WS109          not run yet
-L08 WIRES          not run yet
-L08 PREMCOOK       not run yet
-L08 CITYCOOK       not run yet
-L08 ROUGHWHEEL     not run yet
-L08 PHYSPAGES      not run yet
-L08 GAMEPREM       not run yet
-L08 CANDIDATES     not run yet
-L08 NODUMMY        not run yet
+L08 HYPOT          PASS
+L08 NAV            PASS
+L08 SIMWORKER-START PASS
+L08 SAILPLANE      PASS
+L08 ANIMALS        PASS
+L08 BATTPLACE      PASS
+L08 DMGTYRE        FAIL (5)
+L08 SMALLFAR       PASS
+L08 MATLIB         PASS
+L08 SPLAT          PASS
+L08 GARAGEBUGS-PAGE PASS
+L08 HANGARVIEW     PASS
+L08 ENGID          PASS
+L08 WS109          FAIL (1) / PASS / PASS / PASS
+L08 WIRES          PASS
+L08 PREMCOOK       PASS
+L08 CITYCOOK       PASS
+L08 ROUGHWHEEL     PASS
+L08 PHYSPAGES      PASS
+L08 GAMEPREM       PASS
+L08 CANDIDATES     PASS
+L08 NODUMMY        PASS
 L09 SUBSTEP        not run yet
 L09 FLIGHTSCRIPT   not run yet
 L09 STRIPSURF      not run yet
@@ -783,3 +783,12 @@ L22 SOFTGPU        not run yet
   DESIGNSIM FAIL rows, word for word:
         FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
         FAIL   mosquito_3: predicted spiral root -0.0475 /s, flown 0.0175 /s (bank doubling stable vs 39.6 s)
+== L08.log: ===== LINE 8/22 2026-12-23T22:09:12Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=HYPOT,NAV,SIMWORKER-START,SAILPLANE,ANIMALS,BATTPLACE,DMGTYRE,SMALLFAR,MATLIB,SPLAT,GARAGEBUGS-PAGE,H -> ===== EXIT 1 2026-12-23T22:39:03Z (124 = cut at 6000 s)
+  DMGTYRE FAIL rows, word for word:
+      FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+      FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+      FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+      FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+      FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+  WS109 FAIL rows, word for word:
+        FAIL 1 at least one Chinook persona flew the approach to 02/20  (0 of 2)

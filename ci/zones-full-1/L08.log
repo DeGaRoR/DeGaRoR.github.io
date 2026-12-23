@@ -1,0 +1,1008 @@
+===== LINE 8/22 2026-12-23T22:09:12Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=HYPOT,NAV,SIMWORKER-START,SAILPLANE,ANIMALS,BATTPLACE,DMGTYRE,SMALLFAR,MATLIB,SPLAT,GARAGEBUGS-PAGE,HANGARVIEW,ENGID,WS109,WIRES,PREMCOOK,CITYCOOK,ROUGHWHEEL,PHYSPAGES,GAMEPREM,CANDIDATES,NODUMMY
+[run_gates] 0/25 jobs done · running BATTPLACE 30 s, GARAGEBUGS-PAGE 30 s
+[run_gates] 1/25 jobs done · running GARAGEBUGS-PAGE 60 s, SAILPLANE 28 s
+[run_gates] 2/25 jobs done · running GARAGEBUGS-PAGE 90 s, WS109/0 17 s
+[run_gates] 2/25 jobs done · running GARAGEBUGS-PAGE 120 s, WS109/0 47 s
+[run_gates] 2/25 jobs done · running GARAGEBUGS-PAGE 150 s, WS109/0 77 s
+[run_gates] 2/25 jobs done · running GARAGEBUGS-PAGE 180 s, WS109/0 107 s
+[run_gates] 2/25 jobs done · running GARAGEBUGS-PAGE 210 s, WS109/0 137 s
+[run_gates] 2/25 jobs done · running GARAGEBUGS-PAGE 240 s, WS109/0 167 s
+[run_gates] 3/25 jobs done · running GARAGEBUGS-PAGE 270 s, WS109/1 10 s
+[run_gates] 3/25 jobs done · running GARAGEBUGS-PAGE 300 s, WS109/1 40 s
+[run_gates] 3/25 jobs done · running GARAGEBUGS-PAGE 330 s, WS109/1 70 s
+[run_gates] 3/25 jobs done · running GARAGEBUGS-PAGE 360 s, WS109/1 100 s
+[run_gates] 3/25 jobs done · running GARAGEBUGS-PAGE 390 s, WS109/1 130 s
+[run_gates] 3/25 jobs done · running GARAGEBUGS-PAGE 420 s, WS109/1 160 s
+[run_gates] 4/25 jobs done · running WS109/1 190 s, WS109/2 26 s
+[run_gates] 4/25 jobs done · running WS109/1 221 s, WS109/2 56 s
+[run_gates] 4/25 jobs done · running WS109/1 251 s, WS109/2 86 s
+[run_gates] 4/25 jobs done · running WS109/1 281 s, WS109/2 116 s
+[run_gates] 4/25 jobs done · running WS109/1 311 s, WS109/2 146 s
+[run_gates] 4/25 jobs done · running WS109/1 341 s, WS109/2 176 s
+[run_gates] 4/25 jobs done · running WS109/1 371 s, WS109/2 206 s
+[run_gates] 4/25 jobs done · running WS109/1 401 s, WS109/2 236 s
+[run_gates] 4/25 jobs done · running WS109/1 431 s, WS109/2 266 s
+[run_gates] 4/25 jobs done · running WS109/1 461 s, WS109/2 296 s
+[run_gates] 4/25 jobs done · running WS109/1 491 s, WS109/2 326 s
+[run_gates] 4/25 jobs done · running WS109/1 521 s, WS109/2 356 s
+[run_gates] 4/25 jobs done · running WS109/1 551 s, WS109/2 386 s
+[run_gates] 4/25 jobs done · running WS109/1 581 s, WS109/2 416 s
+[run_gates] 4/25 jobs done · running WS109/1 611 s, WS109/2 446 s
+[run_gates] 4/25 jobs done · running WS109/1 641 s, WS109/2 476 s
+[run_gates] 4/25 jobs done · running WS109/1 671 s, WS109/2 506 s
+[run_gates] 6/25 jobs done · running WS109/3 27 s, CANDIDATES 24 s
+[run_gates] 6/25 jobs done · running WS109/3 57 s, CANDIDATES 54 s
+[run_gates] 6/25 jobs done · running WS109/3 87 s, CANDIDATES 84 s
+[run_gates] 7/25 jobs done · running WS109/3 117 s, PREMCOOK 6 s
+[run_gates] 7/25 jobs done · running WS109/3 147 s, PREMCOOK 36 s
+[run_gates] 7/25 jobs done · running WS109/3 177 s, PREMCOOK 66 s
+[run_gates] 7/25 jobs done · running WS109/3 207 s, PREMCOOK 96 s
+[run_gates] 7/25 jobs done · running WS109/3 237 s, PREMCOOK 126 s
+[run_gates] 7/25 jobs done · running WS109/3 267 s, PREMCOOK 156 s
+[run_gates] 7/25 jobs done · running WS109/3 297 s, PREMCOOK 186 s
+[run_gates] 8/25 jobs done · running PREMCOOK 216 s, ROUGHWHEEL 1 s
+[run_gates] 8/25 jobs done · running PREMCOOK 246 s, ROUGHWHEEL 31 s
+[run_gates] 8/25 jobs done · running PREMCOOK 276 s, ROUGHWHEEL 61 s
+[run_gates] 9/25 jobs done · running PREMCOOK 306 s, PHYSPAGES 19 s
+[run_gates] 9/25 jobs done · running PREMCOOK 336 s, PHYSPAGES 49 s
+[run_gates] 9/25 jobs done · running PREMCOOK 366 s, PHYSPAGES 79 s
+[run_gates] 9/25 jobs done · running PREMCOOK 397 s, PHYSPAGES 109 s
+[run_gates] 10/25 jobs done · running PREMCOOK 427 s, MATLIB 25 s
+[run_gates] 11/25 jobs done · running PREMCOOK 457 s, SIMWORKER-START 9 s
+[run_gates] 14/25 jobs done · running PREMCOOK 487 s, HYPOT 0 s
+=== HYPOT ===
+PASS hyp2 / hyp3 exported by flight_core
+PASS random: 4000000 triples, 4000000 pairs - 0 / 0 differ
+PASS specials: 2366 combinations - 0 differ
+GATE HYPOT: PASS
+=== NAV ===
+-- leg geometry --
+  ok     geom: a leg along +x has DTK 0
+  ok     geom: along-track and remaining add to the length
+  ok     geom: +z off a +x course is RIGHT of course (+xt)
+-- flight plan, sequencing by anticipation --
+  ok     plan: the corner is sequenced BEFORE the fix (turn anticipation)
+  ok     plan: the active waypoint moves on to the next
+  ok     plan: the new DTK is the next leg's (90 deg = +z)
+  ok     plan: the last waypoint is held and flagged arrived, never dropped
+-- direct-to and the readouts --
+  ok     readouts: 150 m right of course reads CDI -0.5 (fly left)
+  ok     readouts: BRG points at the waypoint
+  ok     readouts: DIS is the distance to the waypoint
+  ok     readouts: TRK and GS come from the velocity
+  ok     readouts: ETE = DIS / GS
+-- vnav --
+  ok     vnav: the VS that reaches the target at the fix
+-- units --
+  ok     units: 10 m/s = 19.44 kt
+  ok     units: 1 m/s = 196.85 fpm
+  ok     units: 100 m = 328.1 ft
+  ok     units: degrees wrap and difference
+GATE NAV: PASS
+=== SIMWORKER-START ===
+10 checks, 0 failed
+GATE SIMWORKER-START: PASS
+=== SAILPLANE ===
+A. THE CATEGORY
+  ok   A the row writes the key: normal undefined, strong "sailplane", very light "light"
+  ok   A very light builds lighter than normal
+  ok   A heavier as a sailplane: the wing 40.6 -> 47.3 kg, the fuselage 27.3 -> 30.5, the gear 16.7 -> 16.8 (Nz not on the gear)
+  ok   A the four constructions: normal 3.8, very light 3.0, strong (sailplanes) 5.3, aerobatic 6.0 - the row's order
+  ok   A an unknown category: no key
+  ok   A the certificate flies the category: genCertify's limit genCertLim, the record's ultimate genCertUlt
+B. THE AIRBRAKES
+  ok   B the clamp: {"z0":0.88,"z1":0.92,"h":0.35} (a span of at least 4 %, the plate's height capped)
+  ok   B the strips: 4 carry the brake (0.38 0.77 0.38 0.77), no other strip a key
+  ok   B the boxes 3.4 kg, their own line
+  ok   B the handle only on a build with brakes
+  ok   B full out at 28 m/s: the drag 197.1 -> 585.3 N, the L/D 24.5 -> 8.2
+  ok   B the plates drawn, each sliding up (0.16, 0.16 m)
+  ok   B the blue handle in the cockpit, on the airbrake
+  ok   B the input: 8 out, 7 in (the brackets are the radio's), written only where the handle is
+C. THE LS4-ALIKE
+  ok   C the card: engineless, NACA 2415, sailplane, the tow release cg, airbrakes
+  ok   C 170 L in the wings (wingRoot 140, wingPanel 30), dumped in 3.4 min
+  ok   C 30 s at 300 m with the valve open: finite true, the water 170.0 -> 145.0 kg
+GATE SAILPLANE: PASS
+[stderr]
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2254:19)
+    at PAGE.post (_cage_crew.js:3736:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:605:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1414:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2254:19)
+    at PAGE.post (_cage_crew.js:3736:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:605:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1414:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+=== ANIMALS ===
+6 animals, 10 levels, 34 clips, 26,268 base triangles
+GATE ANIMALS: PASS
+=== BATTPLACE ===
+== 1. absent is master, to the bit ==
+  ok    the reference core: this core with the feature taken out
+  ok    Cub: the resolved spec's JSON is the reference's
+  ok    Cub: every node's mass and place, and the CG, to the bit - 97 nodes, 477.7982 kg, CG x 0.667106
+  ok    Cub: a cleared row (null, a non-number) or a cleared key leaves no battPlace, the spec the unplaced one
+  ok    Cub: the rows clamped (st 0.85, y 0, x 1), nothing else kept - {"st":0.85,"y":0,"x":1}
+  ok    C172: the resolved spec's JSON is the reference's
+  ok    C172: every node's mass and place, and the CG, to the bit - 111 nodes, 995.6211 kg, CG x 0.682560
+  ok    C172: a cleared row (null, a non-number) or a cleared key leaves no battPlace, the spec the unplaced one
+  ok    C172: the rows clamped (st 0.85, y 0, x 1), nothing else kept - {"st":0.85,"y":0,"x":1}
+== 2. each row moves the billing as designed (the same airframe) ==
+  ok    Cub: a battery and a harness are billed
+  ok    Cub: the core's rings are the frame's (7 rings) - 0.000 0.990 2.304 2.981 3.658 4.336 5.013 | frame 0.000 0.990 2.304 2.981 3.658 4.336 5.013
+  ok    Cub: every ring station to the bit
+  ok    Cub ring 0, on the floor, centred: placed, the same lattice - ring 0 (engine bay)
+  ok    Cub ring 0, on the floor, centred: the ring is never the last (the tailpost's) - ring 0 of 7
+  ok    Cub ring 0, on the floor, centred: the starter cable follows the battery to the engine - harness 3.035 -> 3.035 kg (+0.000, want 0.000)
+  ok    Cub ring 0, on the floor, centred: the masses move only where billed (the ring's four nodes by y and x) - worst 0.00e+0 kg
+  ok    Cub ring 0, on the floor, centred: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.6671 m (0.0 mm, want 0.0), m_b 7 kg at 0.000 m, M 477.80 kg
+  ok    Cub ring 0, on the floor, centred: the frame's record (parts.battAt) is the core's billed centre - [0.000, 0.000, 0.000]
+  ok    Cub ring 0, at the deck, right: placed, the same lattice - ring 0 (engine bay)
+  ok    Cub ring 0, at the deck, right: the ring is never the last (the tailpost's) - ring 0 of 7
+  ok    Cub ring 0, at the deck, right: the starter cable follows the battery to the engine - harness 3.035 -> 3.035 kg (+0.000, want 0.000)
+  ok    Cub ring 0, at the deck, right: the masses move only where billed (the ring's four nodes by y and x) - worst 0.00e+0 kg
+  ok    Cub ring 0, at the deck, right: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.6671 m (0.0 mm, want 0.0), m_b 7 kg at 0.000 m, M 477.80 kg
+  ok    Cub ring 0, at the deck, right: the frame's record (parts.battAt) is the core's billed centre - [0.000, 0.924, 0.342]
+  ok    Cub mid fuselage, half up, left: placed, the same lattice - ring 2 (behind the seats)
+  ok    Cub mid fuselage, half up, left: the ring is never the last (the tailpost's) - ring 2 of 7
+  ok    Cub mid fuselage, half up, left: the starter cable follows the battery to the engine - harness 3.035 -> 5.475 kg (+2.440, want 2.439)
+  ok    Cub mid fuselage, half up, left: the masses move only where billed (the ring's four nodes by y and x) - worst 1.33e-15 kg at S2BL
+  ok    Cub mid fuselage, half up, left: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.6973 m (30.2 mm, want 30.2), m_b 7 kg at 2.304 m, M 480.24 kg
+  ok    Cub mid fuselage, half up, left: the frame's record (parts.battAt) is the core's billed centre - [2.304, 0.635, -0.225]
+  ok    Cub the last allowed station (0.85): placed, the same lattice - ring 5 (aft fuselage)
+  ok    Cub the last allowed station (0.85): the ring is never the last (the tailpost's) - ring 5 of 7
+  ok    Cub the last allowed station (0.85): the starter cable follows the battery to the engine - harness 3.035 -> 7.618 kg (+4.583, want 4.583)
+  ok    Cub the last allowed station (0.85): the masses move only where billed (the ring's four nodes by y and x) - worst 8.88e-16 kg at S0TL
+  ok    Cub the last allowed station (0.85): the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.7237 m (56.6 mm, want 56.6), m_b 7 kg at 4.336 m, M 482.38 kg
+  ok    Cub the last allowed station (0.85): the frame's record (parts.battAt) is the core's billed centre - [4.336, 0.475, 0.000]
+  ok    Cub the last allowed station, high, right: placed, the same lattice - ring 5 (aft fuselage)
+  ok    Cub the last allowed station, high, right: the ring is never the last (the tailpost's) - ring 5 of 7
+  ok    Cub the last allowed station, high, right: the starter cable follows the battery to the engine - harness 3.035 -> 7.618 kg (+4.583, want 4.583)
+  ok    Cub the last allowed station, high, right: the masses move only where billed (the ring's four nodes by y and x) - worst 8.88e-16 kg at S0TL
+  ok    Cub the last allowed station, high, right: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.7237 m (56.6 mm, want 56.6), m_b 7 kg at 4.336 m, M 482.38 kg
+  ok    Cub the last allowed station, high, right: the frame's record (parts.battAt) is the core's billed centre - [4.336, 0.891, 0.048]
+  ok    Cub: the unplaced build carries no battAt record
+  ok    C172: a battery and a harness are billed
+  ok    C172: the core's rings are the frame's (7 rings) - 0.000 0.954 1.848 2.824 3.800 4.775 5.751 | frame 0.000 0.954 1.848 2.824 3.800 4.775 5.751
+  ok    C172: every ring station to the bit
+  ok    C172 ring 0, on the floor, centred: placed, the same lattice - ring 0 (engine bay)
+  ok    C172 ring 0, on the floor, centred: the ring is never the last (the tailpost's) - ring 0 of 7
+  ok    C172 ring 0, on the floor, centred: the starter cable follows the battery to the engine - harness 3.869 -> 3.869 kg (+0.000, want 0.000)
+  ok    C172 ring 0, on the floor, centred: the masses move only where billed (the ring's four nodes by y and x) - worst 0.00e+0 kg
+  ok    C172 ring 0, on the floor, centred: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6826 -> 0.6826 m (0.0 mm, want 0.0), m_b 7 kg at 0.000 m, M 995.62 kg
+  ok    C172 ring 0, on the floor, centred: the frame's record (parts.battAt) is the core's billed centre - [0.000, 0.000, 0.000]
+  ok    C172 ring 0, at the deck, right: placed, the same lattice - ring 0 (engine bay)
+  ok    C172 ring 0, at the deck, right: the ring is never the last (the tailpost's) - ring 0 of 7
+  ok    C172 ring 0, at the deck, right: the starter cable follows the battery to the engine - harness 3.869 -> 3.869 kg (+0.000, want 0.000)
+  ok    C172 ring 0, at the deck, right: the masses move only where billed (the ring's four nodes by y and x) - worst 1.78e-15 kg at S0TR
+  ok    C172 ring 0, at the deck, right: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6826 -> 0.6826 m (0.0 mm, want 0.0), m_b 7 kg at 0.000 m, M 995.62 kg
+  ok    C172 ring 0, at the deck, right: the frame's record (parts.battAt) is the core's billed centre - [0.000, 1.115, 0.453]
+  ok    C172 mid fuselage, half up, left: placed, the same lattice - ring 3 (aft fuselage)
+  ok    C172 mid fuselage, half up, left: the ring is never the last (the tailpost's) - ring 3 of 7
+  ok    C172 mid fuselage, half up, left: the starter cable follows the battery to the engine - harness 3.869 -> 6.858 kg (+2.989, want 2.988)
+  ok    C172 mid fuselage, half up, left: the masses move only where billed (the ring's four nodes by y and x) - worst 6.66e-16 kg at S0TL
+  ok    C172 mid fuselage, half up, left: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6826 -> 0.7003 m (17.7 mm, want 17.7), m_b 7 kg at 2.824 m, M 998.61 kg
+  ok    C172 mid fuselage, half up, left: the frame's record (parts.battAt) is the core's billed centre - [2.824, 0.518, -0.234]
+  ok    C172 the last allowed station (0.85): placed, the same lattice - ring 5 (aft fuselage)
+  ok    C172 the last allowed station (0.85): the ring is never the last (the tailpost's) - ring 5 of 7
+  ok    C172 the last allowed station (0.85): the starter cable follows the battery to the engine - harness 3.869 -> 8.917 kg (+5.048, want 5.048)
+  ok    C172 the last allowed station (0.85): the masses move only where billed (the ring's four nodes by y and x) - worst 2.66e-15 kg at S0TR
+  ok    C172 the last allowed station (0.85): the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6826 -> 0.7125 m (30.0 mm, want 30.0), m_b 7 kg at 4.775 m, M 1000.67 kg
+  ok    C172 the last allowed station (0.85): the frame's record (parts.battAt) is the core's billed centre - [4.775, 0.269, 0.000]
+  ok    C172 the last allowed station, high, right: placed, the same lattice - ring 5 (aft fuselage)
+  ok    C172 the last allowed station, high, right: the ring is never the last (the tailpost's) - ring 5 of 7
+  ok    C172 the last allowed station, high, right: the starter cable follows the battery to the engine - harness 3.869 -> 8.917 kg (+5.048, want 5.048)
+  ok    C172 the last allowed station, high, right: the masses move only where billed (the ring's four nodes by y and x) - worst 2.66e-15 kg at S0TR
+  ok    C172 the last allowed station, high, right: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6826 -> 0.7125 m (30.0 mm, want 30.0), m_b 7 kg at 4.775 m, M 1000.67 kg
+  ok    C172 the last allowed station, high, right: the frame's record (parts.battAt) is the core's billed centre - [4.775, 0.751, 0.076]
+  ok    C172: the unplaced build carries no battAt record
+  REPORT Cub ring 0, on the floor, centred: ring 0 (engine bay, x 0.000 m) CG x 0.6671 -> 0.6671 (0.0 mm); starter feed 1.09 -> 1.09 m, starter cable 1.151 -> 1.151 kg installed; harness 3.035 -> 3.035 kg
+  REPORT Cub ring 0, at the deck, right: ring 0 (engine bay, x 0.000 m) CG x 0.6671 -> 0.6671 (0.0 mm); starter feed 1.09 -> 1.09 m, starter cable 1.151 -> 1.151 kg installed; harness 3.035 -> 3.035 kg
+  REPORT Cub mid fuselage, half up, left: ring 2 (behind the seats, x 2.304 m) CG x 0.6671 -> 0.6973 (30.2 mm); starter feed 1.09 -> 3.40 m, starter cable 1.151 -> 3.590 kg installed; harness 3.035 -> 5.475 kg
+  REPORT Cub the last allowed station (0.85): ring 5 (aft fuselage, x 4.336 m) CG x 0.6671 -> 0.7237 (56.6 mm); starter feed 1.09 -> 5.43 m, starter cable 1.151 -> 5.734 kg installed; harness 3.035 -> 7.618 kg
+  REPORT Cub the last allowed station, high, right: ring 5 (aft fuselage, x 4.336 m) CG x 0.6671 -> 0.7237 (56.6 mm); starter feed 1.09 -> 5.43 m, starter cable 1.151 -> 5.734 kg installed; harness 3.035 -> 7.618 kg
+  REPORT C172 ring 0, on the floor, centred: ring 0 (engine bay, x 0.000 m) CG x 0.6826 -> 0.6826 (0.0 mm); starter feed 1.30 -> 1.30 m, starter cable 1.373 -> 1.373 kg installed; harness 3.869 -> 3.869 kg
+  REPORT C172 ring 0, at the deck, right: ring 0 (engine bay, x 0.000 m) CG x 0.6826 -> 0.6826 (0.0 mm); starter feed 1.30 -> 1.30 m, starter cable 1.373 -> 1.373 kg installed; harness 3.869 -> 3.869 kg
+  REPORT C172 mid fuselage, half up, left: ring 3 (aft fuselage, x 2.824 m) CG x 0.6826 -> 0.7003 (17.7 mm); starter feed 1.30 -> 4.13 m, starter cable 1.373 -> 4.361 kg installed; harness 3.869 -> 6.858 kg
+  REPORT C172 the last allowed station (0.85): ring 5 (aft fuselage, x 4.775 m) CG x 0.6826 -> 0.7125 (30.0 mm); starter feed 1.30 -> 6.08 m, starter cable 1.373 -> 6.420 kg installed; harness 3.869 -> 8.917 kg
+  REPORT C172 the last allowed station, high, right: ring 5 (aft fuselage, x 4.775 m) CG x 0.6826 -> 0.7125 (30.0 mm); starter feed 1.30 -> 6.08 m, starter cable 1.373 -> 6.420 kg installed; harness 3.869 -> 8.917 kg
+== 3-4. the drawn box is where it is billed, inside its ring (the headless cage, the join re-run) ==
+  ok    C172 on the firewall (ring 0) {"st":0,"y":0.45,"x":0.3}: billed and drawn, the record read
+  ok    C172 on the firewall (ring 0) {"st":0,"y":0.45,"x":0.3}: drawn on the billed ring (firewall, ring 0) - 1 case(s) in the scene
+  ok    C172 on the firewall (ring 0) {"st":0,"y":0.45,"x":0.3}: the drawn battBox's centre is within 2 cm of the billed one (on the firewall's forward face) - across the section 0.0 cm, fore/aft 4.2 cm (half its depth 4.0 cm, aft face -0.3 cm off the station); drawn [-0.042, 0.502, 0.136], billed [0.000, 0.502, 0.136]
+  ok    C172 on the firewall (ring 0) {"st":0,"y":0.45,"x":0.3}: the box stays inside its ring's section - y 0.418..0.586 in 0.000..1.115, z 0.047..0.225 in +-0.453
+  ok    C172 on an aft ring {"st":0.45,"y":0.3,"x":-0.4}: billed and drawn, the record read
+  ok    C172 on an aft ring {"st":0.45,"y":0.3,"x":-0.4}: drawn on the billed ring (ring, ring 3) - 1 case(s) in the scene
+  ok    C172 on an aft ring {"st":0.45,"y":0.3,"x":-0.4}: the drawn battBox's centre is within 2 cm of the billed one - across the section 0.0 cm, fore/aft 0.0 cm (half its depth 4.0 cm); drawn [2.824, 0.339, -0.156], billed [2.824, 0.339, -0.156]
+  ok    C172 on an aft ring {"st":0.45,"y":0.3,"x":-0.4}: the box stays inside its ring's section - y 0.255..0.423 in 0.071..0.965, z -0.245..-0.067 in +-0.390
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: billed and drawn, the record read
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: drawn on the billed ring (ring, ring 2) - 1 case(s) in the scene
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the drawn battBox's centre is within 2 cm of the billed one - across the section 0.0 cm, fore/aft 0.0 cm (half its depth 4.0 cm); drawn [2.304, 0.635, 0.150], billed [2.304, 0.635, 0.150]
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the box stays inside its ring's section - y 0.551..0.719 in 0.185..1.085, z 0.061..0.239 in +-0.375
+GATE BATTPLACE: PASS
+[run_gates] 23/25 jobs done · running PREMCOOK 517 s
+[run_gates] 23/25 jobs done · running PREMCOOK 547 s
+[run_gates] 24/25 jobs done · running DMGTYRE 0 s
+[run_gates] 24/25 jobs done · running DMGTYRE 30 s
+[run_gates] 24/25 jobs done · running DMGTYRE 60 s
+[run_gates] 24/25 jobs done · running DMGTYRE 90 s
+[run_gates] 24/25 jobs done · running DMGTYRE 120 s
+[run_gates] 24/25 jobs done · running DMGTYRE 150 s
+=== DMGTYRE ===
+FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+GATE DMGTYRE: FAIL (5)
+(exit code 1)
+=== SMALLFAR ===
+GATE SMALLFAR
+  ok   the block stands in render_premises.js
+  ok   1. the rail is drawn near, to 1512 m, and gone past it (its whole run would still be 112 px)
+  ok   1. each run of a rail as guardrail.js builds it carries its beam (0.312, 0.312 m)
+  ok   2. a 1 m box is drawn to 734 m; a 10 cm one to 600 m, never less
+  ok   3. an eye trembling at the limit changes nothing (0 changes in 60); the box is back at 612 m
+  ok   5. the layer is emptied and comes back as it was (5 -> 0 -> 5), visible untouched
+  ok   4. a view eight times narrower has the four groups back in one tick; the animals are never asked
+  ok   5. an instanced mesh (its things stand anywhere) is left alone
+  ok   6. the dial off, ?smallfar=0 and the editor draw everything
+  ok   7. the surroundings' tick calls it, every 7th frame
+GATE SMALLFAR: PASS
+=== MATLIB ===
+GATE MATLIB
+  ok   1 every prop / pier / totem / animal part drawn both ways  (1129 of 1129 parts, 455 props, 16 animal meshes)
+  ok   1 every part drawn with the same uniforms, textures and program key  (1129 parts, 42+ uniforms a draw)
+  ok   1 a merged geometry is its parts, vertex for vertex  (38 merged draws)
+  ok   1 fewer materials and draws  (materials 1127 -> 300, draws 1218 -> 1142; records asked 1127, made 301)
+  ok   SELF-TEST a record's colour nudged 1/256 turns check 1 red  (car_covered#0 - diffuse: 1,1,1 vs 1.00390625,1,1)
+  ok   2 every tree part (subject x series x rung) drawn both ways  (317 of 317)
+  ok   2 every tree part drawn with the same uniforms (tint, cutoff, leaf), map and program key  (317 parts)
+  ok   2 fewer tree materials  (317 -> 92)
+  ok   3 the strip stones lift out of render_world.js
+  ok   3 every stone of the instanced path is in a batch: its geometry, matrix, material values and caster flag  (1820 stones)
+  ok   3 the stones' draws hold the same uniforms (bar the batching's own)  (24 distinct states instanced, 24 batched)
+  ok   3 fewer materials, meshes and draws  (materials 19 -> 1, meshes 186 -> 17, draws 344 -> 26)
+  ok   3 the stones wear one material, a cell at most two batches (the casters apart)  (1 material(s), the most in a cell 2 (a batch a picture: 10))
+  ok   3 ?rockmaps=1 stands the same stones a batch a picture  (7 materials)
+  ok   3 ?rockmaps=4 stands them in two groups of pictures  (2 materials)
+  ok   SELF-TEST 3 one part pointed at its neighbour's picture turns the stones' check red
+  ok   3 the shader reads one picture behind a branch, its gradients taken before  (7 reads)
+  ok   3 the cliffs ask the stones' record (one material per map)
+  ok   4 two edge-faded patches of different softness: ONE program  (1 link(s))
+  ok   4 ...each drawn with its own uFadeK  (0.34 / 0.6)
+  ok   4 the garage's macro keys its injection, not its metres and amount  ('site-macro')
+  ok   5 the library: same
+  ok   5 the library: scoped
+  ok   5 the library: byValue
+  ok   5 the library: byTex
+  ok   5 the library: variant
+  ok   5 the library: release
+  ok   5 the library: row
+  ok   5 the library: table
+  ok   6 every part drawn with its record and with the array shapes  (1129 parts, 965 by an array shape)
+  ok   6 every part's draw reads the same matrices, lights and environment both ways  (1129 parts)
+  ok   6 an array draw's geometry is its parts, vertex for vertex, each vertex carrying its part's row  (965 parts)
+  ok   6 every row is its record: colour, roughness, metalness, normal scale, ao; each map a layer of the draw's own page holding the map's twin, or its constant  (965 rows checked (42 flat maps, 960 none))
+  ok   6 every page's every layer and level went to the GPU as its transcode, byte for byte  (24 pages, 474 layers)
+  ok   6 fewer draws and materials, no more programs  (draws 1142 -> 745, materials 300 -> 92, programs linked 35 -> 8; 237 rows, 32 shapes, 24 pages)
+  6 (info) the records with the one map set (?matarr=0 alone): draws 1142, materials 300, programs linked 6 (the array shapes: 745, 92, 8) - a lead: the array shapes do not take the one map set yet
+  ok   6 the shape's edit finds every chunk it replaces in r186's standard shaders  ()
+  ok   SELF-TEST a row's roughness nudged 1/256 turns check 6 red
+  ok   SELF-TEST a row's colour layer moved to its neighbour turns check 6 red
+  materials by uuid -> the families' records: props 1127 -> 300, trees 317 -> 92, strip stones 19 -> 1
+  wall 46.5 s
+GATE MATLIB: PASS
+=== SPLAT ===
+1. THE RECIPE'S SHAPE (28b_ground_fields.js RECIPE)
+PASS library: 22 sets, keys unique
+PASS library: every row [key, metres > 0]
+PASS codes: a contiguous run 2..17 (2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+PASS names: 0..17 named
+PASS the shader's constants hold them: NCODE 17 > 16 (code 17 rides slot 1 (the lake slot), emptied by the vote), NLIB 24 >= 22
+PASS every code's row well-formed and naming library sets
+PASS knobs in range, the split pairs ordered, the parallax off
+PASS grades: 12 sets, a hex gain and a saturation each, a gloss in 0..1 where given
+PASS CODES derived from RECIPE cleanly (period = 6 x cell, sharp = 2 x sharpness, the near pair)
+PASS GROUND_FIELDS.selfCheck(): the fields finite and in 0..1
+1c. A MINERAL SET KEEPS ITS HUE (the gains normGains computes on the island)
+PASS the arrays hold the 13 of 22 sets Jolene's codes name, in the library's order (not built: rocksA, leaves, rockyB, lush, pebble, dry, darkRock, trondSlab, trondFace)
+PASS the one-code flag matches the 5 x 5 brute force on 200000 of Jolene's cells (0 off), 35.8 % of land cells vote with one tap; the code under it untouched
+PASS the one-code flags in steps are the one-task flags byte for byte (230 yields)
+PASS 13 sets carry a gain from the imagery
+PASS every rock set AND the forest floor are their shipped tone, gain 1/1/1: 5 checked
+PASS the other mineral sets take ONE luminance gain, not a colour: 6 checked, all neutral
+PASS the vegetation sets still take the imagery's colour (2 of 2 have a per-channel gain)
+2. THE MANIFEST vs THE STORE (ground_tex.js libs.splat, media/tex/ground/)
+PASS the manifest's order is RECIPE.library (22 of 22 sets, in order)
+PASS each set's metres are the library's
+PASS every set at 512
+PASS a mean colour per set, linear 0..1
+PASS four maps + the cooked layers per set present under media/tex/ground/ (110)
+PASS no data: URI in the manifest
+3. THE SHADER'S RULES (the GLSL splat_ground.js splices)
+   real muskeg on Jolene with the slope gate: 2.71 km2, 1.49 % water, 7 ponds/km2, median 336 m2, largest 12992 m2
+PASS no textureGrad / textureLod anywhere in the splat (fxc internal error on a sampler2DArray)
+PASS the two arrays declared highp sampler2DArray
+PASS the arrays read with implicit texture()
+PASS the full programs' code and candidate loops bound by uniforms (uSNCode, uSNCand)
+PASS the lean program's candidate loop bound by a uniform (uSNSlot) - unrolled it inlines the material chain per iteration
+PASS no constant-bound loop over the candidates
+PASS no local arrays in the lean program's vote or candidates (the slots and six registers)
+PASS the one-code cell votes with one tap (bit 7), every code read masks the bit
+PASS the sample chain inlined small (full): call sites sMatPass 1, sTriplet 1, sSet 3, sTile 3, sFetch 3 (1, 1, <=3, <=3, <=3)
+PASS the sample chain inlined small (lean): call sites sMatPass 1, sTriplet 1, sSet 3, sTile 3, sFetch 3 (1, 1, <=3, <=3, <=3)
+PASS no loop inside the sample chain (nested in the candidate loop it costs the GPU)
+PASS the colour array decoded in the shader (no sRGB array upload: GL 1281) - in the fetch itself (R1's green decodes its own too)
+PASS R1 (full): the rock rides the material chain - its own functions call none of it, sTrPost once, sTrExpo once, no loop, 1 plain texture reads in the post (<=3)
+PASS R1 (lean): the rock rides the material chain - its own functions call none of it, sTrPost once, sTrExpo once, no loop, 1 plain texture reads in the post (<=3)
+PASS no `out` parameter on the sample chain (one struct through it)
+PASS the one struct Smp { c, n }
+PASS the sets' roughness reaches roughnessFactor (the Standard ring), faded to matte at the macro range, the sheen knob its lever, widened by the pixel's footprint (the specular AA, 2026-09-24)
+PASS no backtick in the spliced GLSL (a backtick in a GLSL comment closes the JS template)
+PASS the hex fetches keep their corner across an edge, full and lean (G2610): 0 of 147 straddling pairs change a weighted corner (the old order: 147 of 147)
+PASS the island's near ring is a MeshStandardMaterial (metalness 0), the analytic ring a Lambert
+PASS the premises patch clones a Lambert TWIN under the same hook (15 units; a Standard clone asks 17 and fails to link)
+PASS the hook cuts the IBL irradiance (the hemisphere stays the world's one ambient)
+PASS the hook fades both specular lobes (the probe's and the sun's) out by roughness 0.9: dry ground is the Lambert it was
+PASS the sets' roughness spliced after roughnessmap_fragment
+PASS the plain ground's programs carry no splat (SP null, every splice through SP, keyed ':plain')
+PASS every ground program takes the splat's uniforms in every state (plain included): a cached program never meets a plain compile's uniforms
+PASS a plain ground fetches no set until a step asks (ensure on plain(false), a grow before it builds nothing)
+PASS the forest floor's grass mask is the texel's value against the set's own mean
+PASS it recolours at CONSTANT VALUE - the photograph keeps its light and dark
+PASS and the target is MEASURED from the open-ground sets, not a constant
+PASS the pond block measures its own distance (far, 0 at the eye and 1 by 500 m)
+PASS the shore's width rides it (pudFar)
+PASS the wet margin rides it too (pudRim) - nothing softens up close
+PASS GROUND_FIELDS.glsl embeds the JS table's constants
+PASS the splat splices GROUND_FIELDS.glsl verbatim
+PASS the JS primitive has no lattice wrap (a % here is a period, and a period is a grid)
+PASS the GLSL primitive has no lattice wrap
+PASS the tiled primitive is gone, not left standing beside the new one (a comment may still name it)
+PASS the puddles : 0.0 % of 389 sampled points repeat 133.333 m away
+PASS the puddles : 0.0 % of 389 sampled points repeat 400 m away
+PASS the set mask: 0.0 % of 1168 sampled points repeat 150 m away
+PASS the set mask: 0.0 % of 1168 sampled points repeat 300 m away
+PASS the blotch  : 0.0 % of 1500 sampled points repeat 1152 m away
+PASS the blotch  : 0.0 % of 1500 sampled points repeat 2304 m away
+PASS 7 ponds per km2 of muskeg (4-20: it was 105 when the user called it noise)
+PASS 3 of them per km2 are under 200 m2 (bound 10: it was 67 - those are what read as speckles)
+PASS the median pond is 336 m2 = 21 m across (>= 200 m2: it was 112)
+PASS 1.49 % of the muskeg is water (0.4-3 %: it was 4.85)
+PASS the shader gates the pools by the ground slope (gSSlope)
+PASS render_world runs the SAME ramp on the CPU, so the tufts and the debris agree
+PASS uSNCode 17, uSNCand 8 (C[8]), uSNSlot 34 (the lean program's codes x 2 passes: by code - a quad's neighbours sample a type in the same iteration)
+3b. THE GROUND v2 PROGRAM (ground_v2.js, WS-216: the splat's rules on its text, dormant)
+PASS v2: the S0 text is spliced by the splat (v2Common + v2Map, the map calls v2Ground)
+PASS v2: no textureGrad / textureLod (fxc internal error on a sampler2DArray)
+PASS v2: the colour array declared highp sampler2DArray
+PASS v2 S0: no normal array (uSplatN neither declared nor read - one sampler fewer than lean)
+PASS v2: the array's fetch sites 3 (3 at most - the hex corners, the first the plain tile's too: fxc inlines every one)
+PASS v2: the code grid read at ONE texelFetch site (v2CodeAt, 1-4 calls)
+PASS v2 S0: no loop at all
+PASS v2: no local or global arrays outside the uniforms (indexable temps spill to memory on D3D)
+PASS v2: no out / inout parameter
+PASS v2: the colour decoded in the shader (no sRGB array upload, GL 1281)
+PASS v2: every uniform it declares is in the ground's one uniforms object (G1531) - 18 declared
+PASS v2: the colour table and set rows are 17 wide (the splat NCODE: the bank rides slot 1)
+PASS v2 DORMANT: no ?ground=, no strip - the splat as it was (stage -1, the key unchanged)
+PASS v2: ?ground=v2s0 draws stage 0 (keyed :v2s0, never the plain ground under it)
+PASS v2 stage 0: no breakup text (TERRAIN STEP 1 as measured: no mask noise, no uSMatM / uSVary)
+PASS v2 stage 0: the texture's luminance alone (no V2_TEX: TERRAIN STEP 1 as measured)
+PASS v2 stage 0: no pond drawn, and api.pools says so
+PASS render_world: the ponds' gloss spliced, and the plants ask the ground whether it paints them
+PASS render_world splices v2's text in the splat's place (common, map under the apron skip; no normal / roughness splice)
+PASS v2: the S0 text is spliced by the splat (v2Common + v2Map, the map calls v2Ground)
+PASS v2: no textureGrad / textureLod (fxc internal error on a sampler2DArray)
+PASS v2: the colour array declared highp sampler2DArray
+PASS v2 S0: no normal array (uSplatN neither declared nor read - one sampler fewer than lean)
+PASS v2: the array's fetch sites 3 (3 at most - the hex corners, the first the plain tile's too: fxc inlines every one)
+PASS v2: the code grid read at ONE texelFetch site (v2CodeAt, 1-4 calls)
+PASS v2 S0: no loop at all
+PASS v2: no local or global arrays outside the uniforms (indexable temps spill to memory on D3D)
+PASS v2: no out / inout parameter
+PASS v2: the colour decoded in the shader (no sRGB array upload, GL 1281)
+PASS v2: every uniform it declares is in the ground's one uniforms object (G1531) - 26 declared
+PASS v2: the colour table and set rows are 17 wide (the splat NCODE: the bank rides slot 1)
+PASS v2 DORMANT: no ?ground=, no strip - the splat as it was (stage -1, the key unchanged)
+PASS v2: ?ground=v2s1 draws stage 1 (keyed :v2s1, never the plain ground under it)
+PASS v2 stage 1: the fields' mask noise and the vary spliced (V2_PATCH, gfMixNoise, v2MixN, gfShade)
+PASS v2 stage 1: the per-code set rows near and far, 17 wide
+PASS v2 stage 1: the texture's luminance alone (no V2_TEX: TERRAIN STEP 2 as measured)
+PASS v2 stage 1: no pond drawn, and api.pools says so
+PASS render_world: the ponds' gloss spliced, and the plants ask the ground whether it paints them
+PASS render_world splices v2's text in the splat's place (common, map under the apron skip; no normal / roughness splice)
+PASS v2: the S0 text is spliced by the splat (v2Common + v2Map, the map calls v2Ground)
+PASS v2: no textureGrad / textureLod (fxc internal error on a sampler2DArray)
+PASS v2: the colour array declared highp sampler2DArray
+PASS v2 S0: no normal array (uSplatN neither declared nor read - one sampler fewer than lean)
+PASS v2: the array's fetch sites 3 (3 at most - the hex corners, the first the plain tile's too: fxc inlines every one)
+PASS v2: the code grid read at ONE texelFetch site (v2CodeAt, 1-4 calls)
+PASS v2 S0: no loop at all
+PASS v2: no local or global arrays outside the uniforms (indexable temps spill to memory on D3D)
+PASS v2: no out / inout parameter
+PASS v2: the colour decoded in the shader (no sRGB array upload, GL 1281)
+PASS v2: every uniform it declares is in the ground's one uniforms object (G1531) - 29 declared
+PASS v2: the colour table and set rows are 17 wide (the splat NCODE: the bank rides slot 1)
+PASS v2 DORMANT: no ?ground=, no strip - the splat as it was (stage -1, the key unchanged)
+PASS v2: ?ground=v2s2 draws stage 2 (keyed :v2s2, never the plain ground under it)
+PASS v2 stage 1: the fields' mask noise and the vary spliced (V2_PATCH, gfMixNoise, v2MixN, gfShade)
+PASS v2 stage 1: the per-code set rows near and far, 17 wide
+PASS v2 stage 2: the texture worn in colour (V2_TEX: the texel over its set's mean rgb)
+PASS v2 stage 2: every drawn code's set mean chroma packed in uV2Set.w (r8 x 256 + b8)
+PASS v2 stage 2: the bog's ponds by the splat's own law (mask, edge, level place, margin, water, gloss and its dulling with distance)
+PASS render_world: the ponds' gloss spliced, and the plants ask the ground whether it paints them
+PASS render_world splices v2's text in the splat's place (common, map under the apron skip; no normal / roughness splice)
+3c. THE FAR GROUND IN THE LIGHT TEXT (splat_ground.js farCommon / farMap), AND THE SETS THAT CANNOT SHOW
+PASS far light: on for the row that asks one far set inside its own fade, keyed :farl; ?farlight=0 and every other row: the splat as it was
+PASS far light: high (3 sets near, 1 far, 100-400 m) draws it from the fade's end (400 m); highest, medium's blend and lean never do
+PASS far light: one program - no uniform and no function declared twice, every uniform in the ground's one object (70 uniforms, 49 functions)
+PASS far light: past the line v2Ground and no relief, inside it the splat whole
+PASS render_world splices it, never in an inspection program
+PASS set skip: a set is left out only past 0.85 of the mask's lead (>= 0.8: the sets' heights would have to differ by more; blend depth 0.02)
+4. (--gpu not asked: the sampler census on Jolene and the fxc probe need Chrome; node tools/_splat_check.js --gpu)
+GATE SPLAT: PASS
+=== GARAGEBUGS-PAGE ===
+WS-147 a view changes only by its own control (the real garage, SwiftShader)
+  ok   WS-147: the garage booted and the probe ran  ()
+  ok   WS-147 (every view ON): the views are set by their own controls  ({"interior":true,"xray":1,"xrayBox":true,"cutaway":true,"ghostBox":true,"cowlA":0.15})
+  ok   WS-147 (every view ON): the Controls selected in the tree - no view moved  ()
+  ok   WS-147 (every view ON): a controls row edited (stick fwd) - no view moved  ()
+  ok   WS-147 (every view ON): the Engine selected in the tree - no view moved  ()
+  ok   WS-147 (every view ON): the livery (finish) tab - no view moved  ()
+  ok   WS-147 (every view ON): the Engine selected again, in the livery tab - no view moved  ()
+  ok   WS-147 (every view ON): the shape tab again - no view moved  ()
+  ok   WS-147 (every view ON): a rebuild - no view moved  ()
+  ok   WS-147 (every view OFF): the views are set by their own controls  ({"interior":false,"xray":0,"xrayBox":false,"cutaway":false,"ghostBox":false,"cowlA":1})
+  ok   WS-147 (every view OFF): the Controls selected in the tree - no view moved  ()
+  ok   WS-147 (every view OFF): a controls row edited (stick fwd) - no view moved  ()
+  ok   WS-147 (every view OFF): the Engine selected in the tree - no view moved  ()
+  ok   WS-147 (every view OFF): the livery (finish) tab - no view moved  ()
+  ok   WS-147 (every view OFF): the Engine selected again, in the livery tab - no view moved  ()
+  ok   WS-147 (every view OFF): the shape tab again - no view moved  ()
+  ok   WS-147 (every view OFF): a rebuild - no view moved  ()
+  ok   WS-253: no garage row's widget leaves its row (the shape tab, the finish tab with a sticker open)  ( (rows 48))
+  ok   WS-253b: the sticker's twelve mark buttons show their pictures, not numbers  (buttons 12, with a picture 12 (-27 on the desktop: numbers - the fill ran before the buttons were made))
+  ok   LOAD-WAIT: the wait card is up the moment a plane is picked (a file)  ()
+  ok   LOAD-WAIT: ...still up when the build starts, a frame painted before it  ({"shown":true,"frames":4,"look":{"name":"load_wait_probe","dots":3,"an":["running:opacity","running:opacity","running:opacity"],"px":17,"edge":"5px","box":[22,977,308,1030],"vw":1920,"vh":1080}})
+  ok   LOAD-WAIT: ...and gone once the plane stands  (after: false)
+  ok   WS-248: the card is 17 px, amber-edged, with the plane’s name  ({"name":"load_wait_probe","dots":3,"an":["running:opacity","running:opacity","running:opacity"],"px":17,"edge":"5px","box":[22,977,308,1030],"vw":1920,"vh":1080})
+  ok   WS-248: ...three dots, each pulsing on opacity alone (a compositor animation)  (["running:opacity","running:opacity","running:opacity"])
+  ok   WS-248: ...in the bottom-left corner, off the middle of the view (GATE CARDS)  ([22,977,308,1030])
+  ok   WS-248: ...and no dot animation left once the card is gone  (left 0)
+TANK-LOOP no rebuild without a hand, the skin as its box says (the real garage, SwiftShader, a water tank)
+  ok   TANK-LOOP: the garage booted with a water tank, the bench ran, the probe ran  (water tanks 1)
+  ok   TANK-LOOP: after one drag the build is synced once and saved once  (whole-spec updates 0, commits 1, bench passes 1, builds 1 (the master: 4, 5, 6, 8 on the user's DC-3))
+  ok   TANK-LOOP: then nothing rebuilds without a hand (20 s)  (builds 0, updates 0, commits 0)
+  ok   TANK-LOOP: see inside ticked, the skin faded  ({"box":true,"xray":1,"faded":43})
+  ok   TANK-LOOP: ...and after the drag and its re-check the skin is still as the box says  ({"box":true,"xray":1,"faded":43} (the master: the box ticked, xray 0, the faded meshes 40 -> 8))
+GATE GARAGEBUGS-PAGE: PASS
+=== HANGARVIEW ===
+PASS 1 THE FACES PAIR: the lookup's face and NDC are the capture camera's own (a turned shed)  [4000 directions, worst 5.88e-15, off-face 0]
+  PASS 2 THE DISTANCE: the resolve inverts three's reversed depth and the logarithmic buffer  [worst relative: reversed 2.22e-16, log 5.68e-16]
+  PASS 3a the boot captures after the warm draw and the stand's grass (under the screen)
+  PASS 3b the view's programs are linked before the reveal
+  PASS 3c a return's recapture is deferred, a face a shed frame
+  PASS 3d the capture keeps the craft's lights in the world (its meshes hidden)
+  PASS 3e hangar.js outdoorsShow: the outdoors' span off, the walls' polish stays; the live sky kept behind the view (HANGAR-VIEW C)
+  PASS 3f the build manifest carries hangar_view.js after hangar.js
+  PASS 3g the world hands its eased exposure (the capture is lit as the world shows it)
+  PASS 3h potato / laptop / retro at 768, none on a software renderer
+  PASS 3i the capture is drawn as the world frame is (the linear split: radiance, decoded in the room under the exposure ratio; else display-space)
+  PASS 3j the world is updated and drawn from the capture eye (hvC: the centre, or the doorway with ?hvc=door - the main camera there, put back after every face)
+  PASS 3k the shed frames never capture while the boot does (one set, six faces)
+  PASS 3l the capture target's mode is kept in the view (capLin), never on a target's userData (three r186 has none: the boot's first face threw)
+  PASS 3m the view is OFF by default, on only with ?hview=1 (HANGAR-OUTDOORS, 17 Nov: the user)
+  PASS 3n the room bakes the clouds' noise itself (the world's draw is its only other baker), and re-shoots its probe when done (GARAGE-CLOUDS)
+  PASS 3o no control byte in the view's sources, and ?hvc=door's test is a word boundary (HVC-DOOR: a backspace byte never matched)
+  PASS 3p the plot's ground pad goes with the room's outdoors while the world's view stands in (the Shed's brown band past the door)
+  PASS 3q a live-sky capture hides the world's sky dome too: the capture's sky stays transparent and the room's live clouds show through the door
+  PASS 4 NO READBACK in hangar_view.js (the distance reaches the mesh by a vertex fetch)
+  PASS 4b no control byte in the room's sources, and ?roompolish=0 / ?roomdirt=0 are word boundaries (HANGAR-BS: a backspace byte never matched)
+GATE HANGARVIEW: PASS
+=== ENGID ===
+ok     CAGE_ENG_FACTS exported
+  ok     the LATENT rows are in no default dict
+  ok     every panel row key has a default in engDefaults()
+  ok     a preset applied after a turbo preset carries no turbo (the audit leaves it alone)
+  ok     untouched 912 preset -> null (certified row flies)
+  ok     the custom engine keeps its saved slot (41): the catalogue before it, the presets added since after it
+  ok     the saved indices hold: 17 the O-320, 18 the O-540, 40 the PT6A-60A, 41 custom, 42 the Clerget, 43 the Merlin
+  ok     a bored-out dial under a CATALOGUE 912 does not fly: the row does
+  ok     the same dials under the custom engine ship facts
+  ok     and are named for what they are (custom Flat (boxer) 4-cyl 4952.6 L)
+  ok     912-derived family/cooling ride (four/liquid)
+  ok     a deviating catalogue build is flipped to the custom engine on load
+  ok     an untouched catalogue build is left alone
+  ok     a dress dial does not flip it
+  ok     more barrel fins is still a 912 -> null
+  ok     layout -> radial leads the list to the first radial (Verner Scarlett 7U)
+  ok     and that catalogue radial flies its own row
+  ok     layout -> V leads to the first V
+  ok     the custom engine follows no list
+  ok     and a custom radial is named for what it is (custom Radial 9-cyl 6.3 L)
+  ok     untouched flat twin -> its own facts (custom Flat (boxer) 2-cyl 1.4 L), not the A-65's
+  ok     untouched EMRAX -> null
+  ok     custom, rpm change -> custom Axial pancake electric 56 kW
+  ok     aspiration rides electric
+  ok     pack volts alone leaves the custom motor's power where it was
+  ok     engine layer off -> null
+  ok     the display order is a permutation of every option, the custom engine included
+  ok     the options read by non-decreasing power
+  ok     and the custom engine is the last option
+  ok     a Rotax 277 reads before a Twin Wasp
+  ok     every non-fantasy preset maps to a registry row
+  ok     CAGE_ENG_PRESET_LABELS exported
+  ok     rotax 582 option quotes its registry row: "rotax 582 · 43 kg · 48 kW"
+  ok     flat twin option quotes its own resolve, marked ≈: "flat twin · ≈41 kg · ≈26 kW"
+  ok     one label per option, the saved order, the custom engine at its slot
+  ok     untouched PT6A-34 -> null (certified row flies)
+  ok     the preset set the powertrain row to turbine
+  ok     custom, margin change -> custom PT6 reverse-flow turboprop 520 kW
+  ok     aspiration/family ride turbine, cooling air
+  ok     and the margin (1.43) and length (1.49 m) ride with it
+  ok     a fatter custom core makes more power (695 kW)
+  ok     powertrain flipped to piston leads the list to the first piston (continental A-65), a catalogue row
+  ok     the stacks are dress: a bare PT6A-114A is still a PT6A-114A -> null
+  ok     GEN_ENG_CG matches the bench for 74 rows
+  ok     a longer core moves the facts' CG aft (0.705 m behind the flange)
+  ok     the layer publishes its installation set and its panel items
+  ok     every installation key is a panel row
+  ok     a catalogue engine shows installation rows and nothing else
+  ok     a catalogue 912 keeps 'exStyle'
+  ok     a catalogue 912 keeps 'exDrop'
+  ok     a catalogue 912 keeps 'exOut'
+  ok     a catalogue 912 keeps 'exAim'
+  ok     a catalogue 912 keeps 'exOutX'
+  ok     a catalogue 912 keeps 'exOutY'
+  ok     a catalogue 912 keeps 'exOutZ'
+  ok     a catalogue 912 keeps 'radX'
+  ok     a catalogue 912 keeps 'radY'
+  ok     a catalogue 912 keeps 'radZ'
+  ok     a catalogue 912 keeps 'radW'
+  ok     a catalogue 912 keeps 'radH'
+  ok     a catalogue 912 keeps 'radD'
+  ok     a catalogue 912 keeps 'airbox'
+  ok     a catalogue 912 keeps 'airStyle'
+  ok     a catalogue 912 keeps 'genOn'
+  ok     a catalogue 912 keeps 'mags'
+  ok     a catalogue 912 keeps 'leads'
+  ok     a catalogue 912 keeps 'leadR'
+  ok     a catalogue 912 keeps 'starter'
+  ok     a catalogue 912 keeps 'oilFilter'
+  ok     a catalogue 912 keeps 'battOn'
+  ok     a catalogue 912 keeps 'ecuOn'
+  ok     a catalogue 912 keeps 'mount'
+  ok     a catalogue 912 keeps 'mountGap'
+  ok     a catalogue 912 keeps 'fuelX'
+  ok     a catalogue 912 keeps 'thrY'
+  ok     and hides 'bore' — that would be another engine
+  ok     and hides 'stroke' — that would be another engine
+  ok     and hides 'cyl' — that would be another engine
+  ok     and hides 'rpm' — that would be another engine
+  ok     and hides 'finN' — that would be another engine
+  ok     and hides 'finR' — that would be another engine
+  ok     and hides 'rodPos' — that would be another engine
+  ok     and hides 'twoStroke' — that would be another engine
+  ok     and hides 'liquid' — that would be another engine
+  ok     and hides 'geared' — that would be another engine
+  ok     and hides 'blower' — that would be another engine
+  ok     and hides 'boost' — that would be another engine
+  ok     and hides 'critAlt' — that would be another engine
+  ok     and hides 'injected' — that would be another engine
+  ok     and hides 'stagger' — that would be another engine
+  ok     and hides 'bmepK' — that would be another engine
+  ok     and hides 'massK' — that would be another engine
+  ok     the custom engine shows 'bore'
+  ok     the custom engine shows 'stroke'
+  ok     the custom engine shows 'cyl'
+  ok     the custom engine shows 'finN'
+  ok     the custom engine shows 'blower'
+  ok     the custom engine shows 'exStyle'
+  ok     the custom engine shows 'radY'
+  ok     a catalogue inline can be clocked (cylinders point)
+  ok     and so can a catalogue V
+  ok     a boxer cannot: the row is not offered
+  ok     nor a radial
+  ok     a turboprop keeps its stacks (the exhaust is the airframe's)
+  ok     an electric keeps its cables, not its can
+  ok     rotax 912 (flat): no installation row moves the facts or the name
+  ok     P&W R-985: no installation row moves the facts or the name
+  ok     DH Gipsy Major: no installation row moves the facts or the name
+  ok     P&W PT6A-34: no installation row moves the facts or the name
+  ok     pipistrel E-811: no installation row moves the facts or the name
+GATE ENGID: PASS
+=== WS109 ===
+--- shard 0/4 (187.1 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. chinook:w2:expert:w2: rejected-takeoff, 0 GA (36 s)
+  .. chinook:w2:student:w2: rejected-takeoff, 0 GA (36 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (114 s)
+  note chinook:w2:expert:w2: the take-off was rejected (0s rejected-takeoff: out of runway: 17 m left, Vr in no distance (not accelerating), V=0.0 of 18.1 needed) - its landing not judged
+  note chinook:w2:student:w2: the take-off was rejected (0s rejected-takeoff: out of runway: 17 m left, Vr in no distance (not accelerating), V=0.0 of 18.1 needed) - its landing not judged
+  FAIL 1 at least one Chinook persona flew the approach to 02/20  (0 of 2)
+  ok   2 pa18f:SEA:student:SEA every final rolled out 30 s or more from the aim  (43.8 s)
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: FAIL (1)
+[stderr]
+SHARD 0/4: 2 of 8 heavy jobs
+(exit code 1)
+--- shard 1/4 (676.8 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. c172:HOME:student: completed, 0 GA (160 s)
+  .. jodel:w4:expert: completed, 0 GA (266 s)
+  .. jodel:w4:student: completed, 0 GA (251 s)
+  ok   2 c172:HOME:student every final rolled out 30 s or more from the aim  (41.8 s)
+  ok   3 c172:HOME:student landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Mountainside  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Mountainside or parks on the brakes  ({"end":"parked-loop","short":94}, completed)
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: PASS
+[stderr]
+SHARD 1/4: 2 of 8 heavy jobs
+--- shard 2/4 (509.4 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. jodel:HOME:expert: completed, 0 GA (151 s)
+  .. jodel:tw_ski:expert: completed, 0 GA (183 s)
+  .. jodel:tw_ski:student: completed, 0 GA (176 s)
+  ok   2 jodel:HOME:expert every final rolled out 30 s or more from the aim  (53 s)
+  ok   3 jodel:HOME:expert landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Skyline  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Skyline or parks on the brakes  ({"end":"parked-loop","short":48}, completed)
+  ok   4 jodel:tw_ski:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:expert completed (no capsize)  (completed)
+  ok   4 jodel:tw_ski:student never rolls back more than 3 m  (1 m)
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+[stderr]
+SHARD 2/4: 2 of 8 heavy jobs
+--- shard 3/4 (326.1 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. cub:HOME:expert: completed, 0 GA (75 s)
+  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (251 s)
+  ok   2 cub:HOME:expert every final rolled out 30 s or more from the aim  (65.1 s)
+  ok   3 cub:HOME:expert landed first time  (completed, 0 GA)
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+[stderr]
+SHARD 3/4: 2 of 8 heavy jobs
+=== WIRES ===
+the stock build: stab skin steel, tail brace wires 6.02 m, billed 0.0241 m2
+  ok     1. the stock (fabric) stab pays its four wires, the old sum: length x wireD x 1.0
+  ok     1. ...and genTailBraced says so
+  ok     2. a alloy stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a alloy stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     2. a carbon stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a carbon stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     2. a glass stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a glass stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     3. the row "none" on a fabric stab takes them off, and nothing else
+a biplane: flying / landing wires 25.12 m; truss 0.1459 m2 round, 0.0806 streamline
+  ok     4. the biplane has its wires (25.1 m)
+  ok     4. streamline wires take (cdRound - cdStream) x length x wireD off the truss, the struts untouched
+  ok     4. a round cable is the Cd 1.0 it always was
+  ok     4. ...the structure the same
+  ok     4. the resolved spec states it only when set
+  ok     5. clampSpec deletes anything but the stated values (absent = the default)
+  ok     5. the stock spec carries no tail.brace
+  ok     5. genStolCageOff drops the two rows at 0
+  ok     5. ...and keeps them when set
+  ok     6. the bench certificate (benchFingerprint): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the certificate rule (certStrip -> certMajorOf): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the procurement (procureFp): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the procurement, first scheme (procureFpP1): wireSection null and tail.brace null hash as the absent keys (0a63223e)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the Tiger Moth, Stearman and Camel cards state streamline wire (their bpWireSec row: tigermoth stearman camel)
+GATE WIRES: PASS
+=== PREMCOOK ===
+GATE PREMCOOK
+1. the manifest
+  ok   src/core/premises_packs.json names jolene (tools/premises_cook.js --island jolene)
+  ok   its fixture tools/fixtures/island_jolene.json is on disk
+  ok   both variants cooked (default, town)
+  ok   G841: every variant ships its tallies (default 568, town 1052 entries)
+  ok   1160 cell files named, all on disk
+     raster 973 cells 131.55 MB; places default 78 cells 299.3 KB, town 107 cells 1068.0 KB (total 136078 KB)
+2. the cook is fresh
+     re-cooked in memory in 371.3 s
+  ok   the page's placement code (lifted from render_premises.js) is the one cooked (58cfcffdd1ed0fca / 58cfcffdd1ed0fca)
+  ok   default: the record is the one cooked (b19237c03bbe54a1 / b19237c03bbe54a1)
+  ok   default: the placements hash as cooked - 568 things, 0c758236f5f9b028 / 0c758236f5f9b028
+  ok   default: every place cell as cooked, byte for byte (78 cells, 0 differ)
+  ok   default: the tallies as cooked, byte for byte (568 entries, e52df381892e8e1c)
+  ok   town: the record is the one cooked (87ecdc7368eb91db / 87ecdc7368eb91db)
+  ok   town: the placements hash as cooked - 1052 things, 2cbbf5fe89cbd716 / 2cbbf5fe89cbd716
+  ok   town: every place cell as cooked, byte for byte (107 cells, 0 differ)
+  ok   town: the tallies as cooked, byte for byte (1052 entries, e2e1f7a43790739d)
+  ok   every raster cell as cooked: its signature and its bytes (973 cells, 0 differ)
+3. the raster, loaded
+     compose + load: 3468 ms with the cook, 3413 ms without (the difference: the cells' signatures and indexes)
+  ok   default: every cooked cell of the variant taken (776 taken, 117 refused; 776 cooked, 117 of the other variant's to refuse)
+  ok   under the cooked cells the ground is the lazy raster's: worst 0.0397 mm on 931200 points
+  PARKED (the user, 20 Dec) inside a bumpy strip: worst 142.0 mm at (731.9, -404.1) (<= 120 mm: the bumpiness's named cost)
+  ok   ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+  ok   nothing baked under the cook, only decoded (49568 tiles decoded in 2725 ms, 0.055 ms a tile; 0 baked)
+     the lazy raster on the same points: 49568 tiles baked in 85283 ms (1.721 ms a tile)
+  ok   the stand's pad reads its level under the cook (30.600 m): 0.0e+0 m at 400 points
+  ok   the ceiling bounds the cooked ground: 44 rectangles, 52555 points, 0 above it
+4. a stale cook is detected
+  ok   a flatten under a cooked cell (t_pad)
+  ok   the edited cells are refused, the rest load (769 taken, 124 refused)
+  ok   the refused cells read the lazy bake of the edited record, exactly (2000 points on the edited pad, 0 differ)
+  ok   a fixture edit (the record's seed) changes the places' hash
+  ok   a generator edit (HOUSE_GEN.randomHouse, +1 cm) changes the places' hash
+  ok   a page edit (buildHouse's seed, premises_build.js genHouse) changes the places' hash
+  ok   ...and the unedited cook gives it back, twice (977f90f09e1bcf46)
+5. the flag
+  ok   off by default: no option, no environment - the analytic ground (the same bits as before)
+  ok   the page's island loader reads ?raster / flydiy.raster and fetches the raster cells only under the flag (ON unless 0 since 2026-09-27); the places' tallies whatever it says (G841)
+6. the cook's tallies (G841)
+  ok   default: the tallies read back (568 entries)
+  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (568 things, hash 0c758236f5f9b028 / 0c758236f5f9b028, 0 cells differ; 20.7 s)
+  ok   default: makeTallies.at(rank) is the running sum at every rank (568 ranks, 0 differ)
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE PREMCOOK: PASS
+[stderr]
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+=== CITYCOOK ===
+GATE CITYCOOK
+1. the manifest
+  ok   src/core/city_packs.json names jolene/metlakatla, v 2 (tools/city_cook.js --island jolene)
+  ok   the grid (512 m, world) and the LOD distances are the format's (far 1000 m, the dial)
+  ok   13 cell files and the lot kit named, all on disk
+  ok   every MEANS map is a shipped file (31 maps)
+2. determinism
+     cooked twice: 20.0 s (with the compose) + 0.4 s
+  ok   two cooks, the same 13 cells and lot kit byte for byte (hash 8241b668fa5e08bc / 8241b668fa5e08bc)
+3. the pack is fresh
+  ok   the hash as committed (8241b668fa5e08bc / 8241b668fa5e08bc)
+  ok   every cell as committed, byte for byte (13 cells, 0 differ)
+  ok   the lot kit as committed, byte for byte (27 pieces, 107452 B)
+  ok   the manifest entry as committed (inputs fixture f49a12ff, record 87ecdc73, places 2cbbf5fe, kitPack 2e8c3968, kitTable cb87d05b, cook da552056, means 6623a4a6, lotKit 078a44c2)
+4. coverage
+  ok   the town record has its plots (381 in the mk_ zones, less the town-OFF record)
+  ok   every plot of the record in exactly one cell (381 plots; 0 missing or twice, 0 not the record's)
+  ok   each plot in the cell of its anchor (0 elsewhere)
+  ok   every plot a row of the kit TABLE (381 of 381; 0 assigned by the cook - re-sow: node tools/town_kit.js --table)
+  ok   every town item (61, the uniques) and object (42, props) in exactly one cell
+  ok   nothing of the town-OFF record in the pack (568 default things; 0 leaked)
+5. the draw
+  ok   per cell: walls + roofs in order, ONE draw (13 far draws over 13 cells), the owners' ranges tiling each bucket; the shell within 14 tris a kit row / 10 a box; indices in range; at most 1770 far tris a cell
+6. the ids
+  ok   439 kit rows through townkit.js decodeInstances (WORLD, pack 2e8c3968b3e6): archetypes < 33, houses / outbuildings on their kind, finishes of the roof kind, the plots naming their rows; 3760 props, keys and owners in range; 36032 lot rows on the 27 pieces of the lot kit
+  ok   every cell's far vertices decode inside its box
+7. the lots
+  ok   13426 bays, each between two posts (0 not)
+  ok   414 owners' fences cover their plans' fenced edges, clipped to the land (41153 of 41146 m; 0 short, 0 over)
+  ok   every fence row on its plan's own edge, 5 cm (0 off)
+  ok   every lot row's corners on the composed ground, 2 cm (worst 0.88 cm, 0 off)
+  ok   no ground piece past 8 m (0), none a lawn: half a plot or more (0) - the terrain is the lot
+     36032 lot rows: post 14935, bay 13426, gate 379, gatepost 758, ground 4503, old 2031
+8. TOWN_OFF intact
+  ok   PREMISES_GEN.TOWN_OFF is the default variant's (drop ["mk_"], keep ["mk_sea","mk_mp_air","mk_mf_air"])
+  ok   the default places re-hash to their manifest hash from their own 78 files (0c758236f5f9b028)
+  ok   none of the kept seaplane base (mk_sea, mk_mp_air, mk_mf_air) is in the pack
+  ok   the cooks left premises_packs.json, townkit_pack.json and city_packs.json byte-identical
+  ok   the cook writes neither premises_packs.json nor townkit_pack.json (its writes: media/city, city_packs.json)
+9. negative controls
+  ok   a plot moved, a plot dropped, an archetype id past the pack, a second draw, a lot row on a missing piece and a bay taken out are each caught; the pack as shipped is not
+GATE CITYCOOK: PASS
+=== ROUGHWHEEL ===
+the Cub (list:1), its main wheels changed; one of the strip's stones under each main 6 m ahead, from rest at a fixed
+  throttle: the share of its speed a wheel keeps over the stone, and the CG's peak vertical acceleration there (m/s^2)
+  stone, throttle         0.15 m standard           0.22 m standard (built)   0.30 m standard           0.36 m tundra             
+  15 cm, 0.3              STOPPED                   keeps 39 %, jolt 7.3      keeps 52 %, jolt 5.3      keeps 69 %, jolt 3.5      
+  20 cm, 0.4              keeps 39 %, jolt 11.7     keeps 57 %, jolt 13.3     keeps 67 %, jolt 9.2      keeps 78 %, jolt 8.2      
+  15 cm, 0.3 OLD LAW      keeps 82 %, jolt 9.1      keeps 78 %, jolt 10.0     keeps 73 %, jolt 11.7     keeps 72 %, jolt 11.3     
+  a 10 m/s taxi over a row of 15 cm stones: the CG's peak vertical acceleration and the gear's peak strain
+    0.15 m standard           16.6 m/s^2, 9.86 %
+    0.22 m standard (built)   17.1 m/s^2, 9.36 %
+    0.30 m standard           18.2 m/s^2, 8.30 %
+    0.36 m tundra             13.6 m/s^2, 8.50 %
+  the strip's own field (STRIP_MICRO chaos 0.8, seed 9), a 10 m/s taxi of 380 m:
+    0.15 m standard           41 s, jolt 8.6 m/s^2, gear 6.98 %; the cams read the ground 49.0 times a frame, the solver 8194 us a frame
+    0.36 m tundra             41 s, jolt 8.6 m/s^2, gear 6.88 %; the cams read the ground 77.0 times a frame, the solver 9311 us a frame
+  (72 s)
+GATE ROUGHWHEEL: PASS
+=== PHYSPAGES ===
+cub   ok   65 checks, data 18 KB
+        load HELD tip 2.2 cm, worst 17 %
+        destroy BROKE AT 6.01 g, first bend 6.01 g, wing0R:strut > wing0L:strut > wing0L:root > wing0R:root
+        drag cruise 113 km/h, 8 parts
+        elec night 19.52 A of 20 A, battery alone 49.3 min
+        cooling measured, climb 2.0756 x, cdA 0.0112
+  c172  ok   65 checks, data 22 KB
+        load HELD — over yield tip 10.5 cm, worst 50 %
+        destroy BROKE AT 6.50 g, first bend 3.85 g, wing0R:strut > wing0L:strut > wing0R:root > wing0L:root
+        drag cruise 192 km/h, 7 parts
+        elec night 22.04 A of 60 A, battery alone 43.6 min
+        cooling measured, climb 1.9904 x, cdA 0.0173
+  twin  ok   65 checks, data 28 KB
+        load HELD tip 1.3 cm, worst 32 %
+        destroy BROKE UP, first bend 6.96 g, 
+        drag cruise 164 km/h, 7 parts
+        elec night 18.9 A of 20 A, battery alone 50.8 min
+        cooling measured, climb 1.3478 x, cdA 0.0228
+  (114 s)
+GATE PHYSPAGES: PASS
+=== GAMEPREM ===
+696 checks
+GATE GAMEPREM: PASS
+=== CANDIDATES ===
+GATE CANDIDATES - the pool: 25 planes offered, 25 read as builds; review/: 0 planes (not offered)
+  stearman_2026-10.json: loaded (cached, join errors 0), built 157 nodes, 1207 kg, wing 27.9 m2, 1 engine(s) (0.5 s)
+  tigermoth_2026-10.json: loaded (cached, join errors 0), built 151 nodes, 768 kg, wing 23.8 m2, 1 engine(s) (0.2 s)
+  camel_2026-10.json: loaded (cached, join errors 0), built 145 nodes, 729 kg, wing 22.1 m2, 1 engine(s) (0.1 s)
+  dc3_2026-10.json: loaded (cached, join errors 0), built 140 nodes, 9856 kg, wing 97.1 m2, 2 engine(s) (0.3 s)
+  NAMED stol_cub_showcase.json: join findings ["tail: the drawn elevChord 0.664 is outside the flown envelope 0.15–0.65 and flies clamped — the drawn tail is not the flown tail"]
+  stol_cub_showcase.json: loaded (chain, join errors 1), built 97 nodes, 501 kg, wing 17.8 m2, 1 engine(s) (9.5 s)
+  Twin_busher_floats_4b.json: loaded (chain, join errors 0), built 158 nodes, 815 kg, wing 14.0 m2, 1 engine(s) (12.0 s)
+  superpetrel_V4_2.json: loaded (cached, join errors 0), built 184 nodes, 599 kg, wing 14.5 m2, 1 engine(s) (0.3 s)
+  ruckus_std_2026-11-09.json: loaded (cached, join errors 0), built 93 nodes, 250 kg, wing 11.3 m2, 1 engine(s) (0.2 s)
+  ruckus_2026-11-09.json: loaded (cached, join errors 0), built 93 nodes, 309 kg, wing 11.3 m2, 1 engine(s) (0.2 s)
+  ugly_bi.json: loaded (chain, join errors 0), built 161 nodes, 673 kg, wing 20.2 m2, 1 engine(s) (9.5 s)
+  mosquito.json: loaded (chain, join errors 0), built 111 nodes, 680 kg, wing 12.2 m2, 1 engine(s) (8.5 s)
+  build_v8_pusher_2026-09-11.json: loaded (chain, join errors 0), built 93 nodes, 340 kg, wing 11.7 m2, 1 engine(s) (8.0 s)
+  flydiy-build (4).json: loaded (cached, join errors 0), built 141 nodes, 435 kg, wing 10.5 m2, 1 engine(s) (0.1 s)
+  B-ITES.json: loaded (chain, join errors 0), built 107 nodes, 552 kg, wing 12.6 m2, 1 engine(s) (8.3 s)
+  pawnee (1).json: loaded (chain, join errors 0), built 97 nodes, 423 kg, wing 15.2 m2, 1 engine(s) (8.4 s)
+  build_v7_ultralight_2026-09-05_floats.json: loaded (chain, join errors 0), built 123 nodes, 475 kg, wing 17.7 m2, 2 engine(s) (12.3 s)
+  carbon_cub_ss.json: loaded (cached, join errors 0), built 95 nodes, 562 kg, wing 16.2 m2, 1 engine(s) (0.1 s)
+  cub_chord160.json: loaded (chain, join errors 0), built 97 nodes, 476 kg, wing 16.6 m2, 1 engine(s) (10.9 s)
+  pa18_floats_chord160.json: loaded (chain, join errors 0), built 122 nodes, 728 kg, wing 16.6 m2, 1 engine(s) (9.3 s)
+  jodel_geo.json: loaded (cached, join errors 0), built 115 nodes, 463 kg, wing 12.8 m2, 1 engine(s) (0.2 s)
+  sailPlane.json: loaded (chain, join errors 0), built 91 nodes, 391 kg, wing 15.5 m2, 1 engine(s) (8.0 s)
+  pc6_drafting_2026-11-11.json: loaded (cached, join errors 0), built 124 nodes, 1692 kg, wing 30.3 m2, 1 engine(s) (0.1 s)
+  pc6_floats_2026-11-13.json: loaded (cached, join errors 0), built 152 nodes, 2101 kg, wing 30.3 m2, 1 engine(s) (0.5 s)
+  ls4_2026-11.json: loaded (cached, join errors 0), built 110 nodes, 482 kg, wing 10.6 m2, 1 engine(s) (0.2 s)
+  electric_trainer.json: loaded (cached, join errors 0), built 115 nodes, 580 kg, wing 9.6 m2, 1 engine(s) (0.2 s)
+  review/ (reported, never red):
+  selftest a listed file missing: red (ok)
+  selftest an orphan file: red (ok)
+  selftest a car file gone from vehicles.json: red (ok)
+  selftest a car listed in the pool too: red (ok)
+  selftest a vehicles row naming no file: red (ok)
+  selftest a car that is not a build: red (ok)
+  selftest a plaque: red (ok)
+  selftest not a build: red (ok)
+  selftest a path in the index: red (ok)
+  selftest the candidate opened with its plaque: red (ok)
+  selftest the candidate opened without its reference: red (ok)
+  selftest a career's row keeps the note: red (ok)
+  selftest a tooltip reads the file: red (ok)
+  selftest a map row without its picture: red (ok)
+  selftest the Fleet pool group gone: red (ok)
+  selftest the core names the pool: red (ok)
+  selftest a review plane offered: red (ok)
+  selftest a review plane with no REVIEW.md row: red (ok)
+  selftest a pool tile without its picture: red (ok)
+  selftest no export all button: red (ok)
+GATE CANDIDATES: PASS
+=== NODUMMY ===
+ok   the scan read the code tree (2005 files)
+  ok   the one allowed block (cageFromSpec's migrations) was found
+  ok   no reference to the retired figure outside the load migration
+  ok   the racer is ch20 (CAGE_CHAR.RACER)
+  ok   ch20 is a declared character (chars_table.py)
+  ok   CAGE_CHAR publishes RACER
+  ok   the pilot seat wears the racer (or the career's hired pilot), nothing else
+  ok   the crew reads no pilot pick and the old co-pilot pick
+  ok   the solver chain is the Mixamo joints by name (no translation table)
+  ok   no stand-in bone table and no stature scale in the crew layer
+  ok   no character, no body
+  ok   every character at its own height (scale 1)
+  ok   the eye point is read off the character's own head
+  ok   each dressed occupant gets its posed body
+  ok   _cage_page5.js: no stature, pilot-pick or eye-marker row
+  ok   _cage_parts.js: no stature, pilot-pick or eye-marker row
+  ok   the kept row pilOn is in the page and the parts table
+  ok   the kept row cabWho is in the page and the parts table
+  ok   the kept row pilElbows is in the page and the parts table
+  ok   the kept row pilKnees is in the page and the parts table
+  ok   the kept row pilRecline is in the page and the parts table
+  ok   the kept row pilHandGrip is in the page and the parts table
+  ok   the kept row pilFist is in the page and the parts table
+  ok   the kept row pilIdle is in the page and the parts table
+  ok   the kept row pilHandsApart is in the page and the parts table
+  ok   the kept row pilFistL is in the page and the parts table
+  ok   the kept row pilFistR is in the page and the parts table
+  ok   the kept row pilGripL is in the page and the parts table
+  ok   the kept row pilGripR is in the page and the parts table
+  ok   the Crew part claims no livery section
+  ok   the highlight draws a character as a skinned copy on its own skeleton
+  ok   the highlight never outlines the pick body
+  ok   the silhouette rim follows the skinned normal
+  ok   the tank's crew clearance skips the bind pose
+  ok   the renamed rows arrive with their saved values
+  ok   the co-pilot pick is renumbered (5 -> 4)
+  ok   the retired rows ride unread in fpLegacy
+  ok   no old key survives the round trip
+  ok   a re-saved file reloads the same (the alias does not apply twice)
+  ok   a new file carries no fpLegacy
+GATE NODUMMY: PASS
+
+──────── summary ────────
+HYPOT     PASS     1.0 s
+NAV       PASS     0.2 s
+SIMWORKER-START PASS    16.7 s
+SAILPLANE PASS    41.2 s
+ANIMALS   PASS     2.3 s
+BATTPLACE PASS    31.6 s
+DMGTYRE   FAIL   169.4 s
+SMALLFAR  PASS     0.1 s
+MATLIB    PASS    46.6 s
+SPLAT     PASS     5.3 s
+GARAGEBUGS-PAGE PASS   424.5 s
+HANGARVIEW PASS     0.1 s
+ENGID     PASS     0.1 s
+WS109     FAIL   676.8 s  [4 shards]
+WIRES     PASS     1.2 s
+PREMCOOK  PASS   576.4 s  [1 row PARKED]
+CITYCOOK  PASS    21.9 s
+ROUGHWHEEL PASS    72.3 s
+PHYSPAGES PASS   113.8 s
+GAMEPREM  PASS    17.3 s
+CANDIDATES PASS   108.1 s
+NODUMMY   PASS     0.8 s
+total           2327.7 s
+wall            1790.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-23T22:39:03Z (124 = cut at 6000 s)
