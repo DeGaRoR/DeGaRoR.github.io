@@ -36,3 +36,7 @@ BATTERY: FAIL — never deliver red.
 [run_gates] 0/4 jobs done · running TOUR/1 450 s, TOUR/0 450 s, TOUR/2 450 s, TOUR/3 450 s
 [run_gates] 0/4 jobs done · running TOUR/1 480 s, TOUR/0 480 s, TOUR/2 480 s, TOUR/3 480 s
 [run_gates] 0/4 jobs done · running TOUR/1 510 s, TOUR/0 510 s, TOUR/2 510 s, TOUR/3 510 s
+[run_gates] 0/4 jobs done · running TOUR/1 541 s, TOUR/0 541 s, TOUR/2 541 s, TOUR/3 541 s
+[run_gates] 0/4 jobs done · running TOUR/1 571 s, TOUR/0 571 s, TOUR/2 571 s, TOUR/3 571 s
+##### STOPPED by WORKER-7 at 2026-12-23T00:54:13Z after 582 s: the PRIORITY job a0-hp3b-bw3 (A0 Assist) takes the machine; TOUR is rerun whole after it
+RERUN BATCH DONE (stopped)
