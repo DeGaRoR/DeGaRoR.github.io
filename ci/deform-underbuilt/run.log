@@ -52,3 +52,21 @@ done builds/cub_2026-09-20.json nb 404 cert 17101 ms under 20 (t 1 c 19) tailJ 2
 ### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/cessnaMetal (1).json builds/tools__fixtures__test_copies__cessnaMetal__(1).json   (04:02:48)
 done tools/fixtures/test_copies/cessnaMetal (1).json nb 452 cert 23586 ms under 45 (t 12 c 42) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
 # exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/Twin_busher_floats_4b.json builds/candidates__Twin_busher_floats_4b.json   (04:03:14)
+done builds/candidates/Twin_busher_floats_4b.json nb 649 cert 30555 ms under 165 (t 99 c 154) tailJ 0 excl {"gear":106,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/stol_cub_showcase.json builds/candidates__stol_cub_showcase.json   (04:03:44)
+done builds/candidates/stol_cub_showcase.json nb 404 cert 18335 ms under 38 (t 10 c 33) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/ugly_bi.json builds/candidates__ugly_bi.json   (04:04:03)
+done builds/candidates/ugly_bi.json nb 730 cert 33838 ms under 15 (t 0 c 15) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/mosquito.json builds/candidates__mosquito.json   (04:04:37)
+done builds/candidates/mosquito.json nb 481 cert 40927 ms under 91 (t 36 c 81) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/build_v8_pusher_2026-09-11.json builds/candidates__build_v8_pusher_2026-09-11.json   (04:05:18)
+done builds/candidates/build_v8_pusher_2026-09-11.json nb 400 cert 22648 ms under 35 (t 16 c 26) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/flydiy-build (4).json builds/candidates__flydiy-build__(4).json   (04:05:41)
+done builds/candidates/flydiy-build (4).json nb 650 cert 25184 ms under 19 (t 5 c 19) tailJ 0 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
