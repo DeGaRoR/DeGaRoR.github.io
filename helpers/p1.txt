@@ -1,3 +1,5 @@
+UPDATED 04:18Z: twinbush-dry-1 is STOPPED and dropped (superseded, says * Livery). Your new job sheet is below: it replaces the old one.
+
 You are a HELPER of WORKER-3, the cloud gate runner for the flyDiy project (repo DeGaRoR/DeGaRoR.github.io, folder flyDiy/). The user approved starting helper sessions so queued test jobs run in parallel. You run ONLY the jobs below, then stop. No code changes unless a job line asks for one.
 
 RULES (strict):
@@ -19,12 +21,9 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01RorUqGN5dus4afKezCeetL
 
 YOUR JOBS (run them in this order, one at a time):
-JOB twinbush-dry-1 (from * Livery, a release blocker for hp-test-3b). Out: claude/ci-results-twinbush-dry-1.
-Ref A: a5ef7d210bd74e203053840f9df9139bcd617201 = claude/twinbush-dry-wip (3b 5a71de4a3 + tools/_cage_design.js, twinBush wgDx 0.08 -> 0.04). Ref B: 5a71de4a3350e84e628c73f1f2b282632b937084.
-For each ref: detached checkout (a separate worktree each), HEAD into meta.txt, node flyDiy/tools/build.js (uncommitted, never pushed). From flyDiy/, one line at a time, push each line's log + summary.txt after it:
- 1. A: node tools/run_gates.js --no-build --jobs=2 --verbose --only=ARCHETYPES,BATTPLACE,BUGBATCH,CLIMATE,COOL,DASH,DEFAULT,DESIGN,ENGINELESS,FIN,FRAMES,GAMEPREM,GLIDE,HANDLE,HITBOX,HUB,LEAVES,LIGHTWING,MONOWHEEL,NACELLE,NACLAG,NEWPLANE,PILLAR,PLANELISTS,PROCURE,PROPCLEAR,RETRACT,RODROW,ROLLANIM,SAILPLANE,SIMWORKER-START,SLOPE,SPAWNSEAT,STOL,SUBSTEP,TANKMOUNT,TAXICLEAR,TOW,TRAILER,ULTRALIGHT,UNIFY,WATERTANK,WEIGHT,WINCH,WINGFLEX,WIRES
- 2. B: the same line.
- 3. A: node tools/_arch_check.js --only=twinBush
- 4. On A's checkout: copy flyDiy/tools/_twin_probe.js from commit 74177bb0d1139f67afc1990ee8499ec8c2f9a510 (git show 74177bb0d:flyDiy/tools/_twin_probe.js; don't commit it), then node tools/_twin_probe.js --set=wgDx:<v> for v = 0.05, 0.03, 0.02, 0.0, one line each.
-summary.txt: each gate's own GATE line and every FAIL row word for word, A and B side by side; the A-only reds (red on A, green on B) listed separately, word for word. For lines 3 and 4: the PROBE, FLIGHT and verdict lines word for word. End with TWINBUSH DONE.
-BEFORE you start: git ls-remote origin claude/ci-results-twinbush-dry-1 : if that branch already exists, WORKER-3's own box has taken this job: do nothing, say so and stop.
+JOB cards-a3 (from A0 Integration: the DC-3 v3 + Skymaster cards, merged with today's master). Out: claude/ci-results-cards-a3.
+Ref: claude/a0-dc3-v3 = 35d7e4823fe803224205721471e0ddb20a83c010. Build first: cd flyDiy && node tools/build.js (uncommitted, never pushed). Then from the repo root:
+  node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=<batch>
+in batches of 6 gates (in this order), a push after each batch, over these 53 gates (all exist on that sha):
+  PLANELISTS,NEWPLANE,ALTIPORT,BOATLAB,CANDIDATES,CONTRACTS,CREWSEATS,DERELICT,DERIVED,DMGPOD,ECON,ENGINEDIALS,ENGUNITS,ENGCONFIG,FINALCLEAR,FLOATSCLASSIC,FREIGHT,INSTANT,INSTANTREL,JOIN,LEAVES,LIVERYFRAME,MEDIA,MISSIONFEAS,OPENORDER,PLANEFICHE,PRICE,PROCURE,STICKERFIT,STORY,TAILSKIN,TECH,TIPROW,LIVERYSTICKERS,LIVERYSET,CLIP,FIN,GEOPARITY,STOL,DESIGNCHECK,LOAD,FLEX,BENCH,CARDS,NAMES,MUDCOAT,MISSIONS,PILOTCANFLY,TAXICLEAR,ARCHETYPES,TAILWHEEL,WS156,COOL
+Push as soon as it ends: the full log (run.log) + summary.txt with every gate's own GATE line and every FAIL row word for word (sharded gates judged by all shards; no GATE line = NO VERDICT with the reason). First line: DONE cards-a3: PASS n / FAIL n / NO VERDICT n.
