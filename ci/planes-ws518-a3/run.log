@@ -1334,3 +1334,49 @@ SHARD 2/3: 4 of 13 heavy jobs
 [run_gates] 48/113 jobs done · running DERIVED/0 469 s, DERIVED/1 420 s
 [run_gates] 48/113 jobs done · running DERIVED/0 499 s, DERIVED/1 450 s
 [run_gates] 48/113 jobs done · running DERIVED/0 529 s, DERIVED/1 480 s
+[run_gates] 48/113 jobs done · running DERIVED/0 559 s, DERIVED/1 510 s
+[run_gates] 48/113 jobs done · running DERIVED/0 590 s, DERIVED/1 541 s
+[run_gates] 48/113 jobs done · running DERIVED/0 620 s, DERIVED/1 571 s
+[run_gates] 48/113 jobs done · running DERIVED/0 650 s, DERIVED/1 601 s
+[run_gates] 48/113 jobs done · running DERIVED/0 680 s, DERIVED/1 631 s
+[run_gates] 49/113 jobs done · running DERIVED/0 710 s, DERIVED/2 14 s
+[run_gates] 50/113 jobs done · running DERIVED/2 44 s, DERIVED/3 8 s
+[run_gates] 50/113 jobs done · running DERIVED/2 75 s, DERIVED/3 39 s
+[run_gates] 50/113 jobs done · running DERIVED/2 105 s, DERIVED/3 69 s
+[run_gates] 50/113 jobs done · running DERIVED/2 135 s, DERIVED/3 99 s
+[run_gates] 50/113 jobs done · running DERIVED/2 165 s, DERIVED/3 129 s
+[run_gates] 50/113 jobs done · running DERIVED/2 195 s, DERIVED/3 159 s
+[run_gates] 50/113 jobs done · running DERIVED/2 225 s, DERIVED/3 189 s
+[run_gates] 50/113 jobs done · running DERIVED/2 255 s, DERIVED/3 219 s
+[run_gates] 50/113 jobs done · running DERIVED/2 285 s, DERIVED/3 249 s
+[run_gates] 50/113 jobs done · running DERIVED/2 315 s, DERIVED/3 279 s
+[run_gates] 50/113 jobs done · running DERIVED/2 345 s, DERIVED/3 309 s
+[run_gates] 50/113 jobs done · running DERIVED/2 375 s, DERIVED/3 339 s
+[run_gates] 50/113 jobs done · running DERIVED/2 405 s, DERIVED/3 369 s
+[run_gates] 50/113 jobs done · running DERIVED/2 435 s, DERIVED/3 399 s
+[run_gates] 50/113 jobs done · running DERIVED/2 465 s, DERIVED/3 429 s
+[run_gates] 50/113 jobs done · running DERIVED/2 495 s, DERIVED/3 459 s
+[run_gates] 50/113 jobs done · running DERIVED/2 525 s, DERIVED/3 489 s
+[run_gates] 50/113 jobs done · running DERIVED/2 555 s, DERIVED/3 519 s
+[run_gates] 51/113 jobs done · running DERIVED/2 585 s, DERIVED/4 5 s
+[run_gates] 51/113 jobs done · running DERIVED/2 615 s, DERIVED/4 35 s
+[run_gates] 51/113 jobs done · running DERIVED/2 645 s, DERIVED/4 65 s
+[run_gates] 52/113 jobs done · running DERIVED/4 95 s, DERIVED/5 1 s
+[run_gates] 52/113 jobs done · running DERIVED/4 125 s, DERIVED/5 31 s
+[run_gates] 52/113 jobs done · running DERIVED/4 155 s, DERIVED/5 61 s
+[run_gates] 52/113 jobs done · running DERIVED/4 186 s, DERIVED/5 91 s
+[run_gates] 52/113 jobs done · running DERIVED/4 216 s, DERIVED/5 121 s
+[run_gates] 52/113 jobs done · running DERIVED/4 246 s, DERIVED/5 151 s
+[run_gates] 52/113 jobs done · running DERIVED/4 276 s, DERIVED/5 181 s
+[run_gates] 52/113 jobs done · running DERIVED/4 306 s, DERIVED/5 211 s
+[run_gates] 52/113 jobs done · running DERIVED/4 336 s, DERIVED/5 241 s
+[run_gates] 52/113 jobs done · running DERIVED/4 366 s, DERIVED/5 271 s
+[run_gates] 52/113 jobs done · running DERIVED/4 396 s, DERIVED/5 301 s
+[run_gates] 52/113 jobs done · running DERIVED/4 426 s, DERIVED/5 331 s
+[run_gates] 52/113 jobs done · running DERIVED/4 456 s, DERIVED/5 361 s
+KILLED by the session's worker restart, ~00:47-01:05Z, at 52/113 jobs (DERIVED/4, DERIVED/5 running)
+
+######## PART 2
+== PART 2 (restart after the worker restart killed part 1); HEAD 8d13e3a57103b9dbc80c918fcc24ce4b8aa0ebf6; built tree from part 1 kept
+== cmd (flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ACCEPT,AIDS,ALTIPORT,ARCHETYPES,AUDIOENG,BENCH,BOATLAB,BRAKEDRAW,CANDIDATES,CLIP,CONTRACTS,COOL,COWL,CREWSEATS,CTXRESTORE,DERIVED,DESIGNCHECK,DESIGNSIM,DMGMEMBERS,DMGPOD,ECON,ENGCONFIG,ENGINEDIALS,ENGUNITS,FIN,FLEET,FLEX,FREIGHT,GEOPARITY,GPSFACE,HANDLE,HULL,JOIN,JOINPARITY,LEAVES,LIVERYFRAME,LIVERYSET,LIVERYSTICKERS,LOAD,MEDIA,MISSIONFEAS,MISSIONS,MUDCOAT,NACLAG,NAMES,NEWPLANE,OPENORDER,PARTS,PERFBENCH,PHONEFX,PHONETRIP,PILLAR,PILOTCANFLY,PLANEFICHE,PLANELISTS,POD,PRICE,PROCURE,PROFILE,PROPCLEAR,QSCUT,ROLLSND,SIMWORKER,SNAPSHOTS,SPECFIX,STICKERFIT,STORY,TAILSKIN,TAXICLEAR,TECH,TIPROW,UISMOKE,WINGFLEX,WINGSTRUCT
+[run_gates] 1/105 jobs done · running PHONETRIP 30 s, BRAKEDRAW 20 s
