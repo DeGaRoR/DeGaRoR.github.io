@@ -7,7 +7,7 @@
 // ledger definition) before / after, the kg added by class, the destroy verdict before / after, the members still
 // past their ceiling at the cap, and the certificate's time.
 //
-//   node tools/_size_probe.js <build.json> [more.json ...] [--rounds=3] [--cap=4] [--out=file.jsonl]
+//   node tools/_size_probe.js <build.json> [more.json ...] [--rounds=3] [--cap=4] [--tol=1.02] [--out=file.jsonl]
 //
 // The gear (its own bracket, gearStamp) and the engine's own members (both ends on ENG / CGE) are not sized, as the
 // certificate does not stamp them from the envelope. A member whose compression ceiling is its Euler load (below the
@@ -17,7 +17,7 @@ const fs = require('fs'), path = require('path');
 const T = __dirname, C = require(path.join(T, 'flight_core.js')), LB = require(path.join(T, '_load_build.js'));
 const args = process.argv.slice(2), opt = (k, d) => { const a = args.find(x => x.startsWith('--' + k + '=')); return a ? a.split('=').slice(1).join('=') : d; };
 const files = args.filter(a => !a.startsWith('--'));
-const ROUNDS = +opt('rounds', 3), CAP = +opt('cap', 4), OUT = opt('out', '');
+const ROUNDS = +opt('rounds', 3), CAP = +opt('cap', 4), OUT = opt('out', ''), TOL = +opt('tol', 1.02);
 if (!files.length) { console.log('usage: node tools/_size_probe.js <build.json> ... [--rounds=3] [--cap=4] [--out=file.jsonl]'); process.exit(2); }
 const now = () => Date.now();
 const keyOf = b => (b.a < b.b ? b.a + ',' + b.b : b.b + ',' + b.a);
@@ -58,7 +58,7 @@ for (const f of files) {
     let cert = null;
     for (let k = 0; k <= ROUNDS; k++) {
       const tc = now(); cert = C.genCertify(def); const ms = now() - tc;
-      const R = ratios(def, cert), over = R.filter(x => x.r > 1.02);
+      const R = ratios(def, cert), over = R.filter(x => x.r > TOL);
       rec.rounds.push({ k, certMs: ms, under: over.length, worst: over.sort((a, b) => b.r - a.r).slice(0, 5).map(x => [x.tags, x.cls, +x.r.toFixed(2), x.by]),
                         unconv: cert.unconv ? Object.keys(cert.unconv).length : 0 });
       if (k === 0) { rec.destroy0 = destroyOf(Object.assign(def, { cert })); }
