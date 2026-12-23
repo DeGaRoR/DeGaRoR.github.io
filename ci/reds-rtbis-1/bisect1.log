@@ -20,3 +20,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 1 revision left to test after this (roughly 1 step)
 [e4d80c53611d6b1c2132247a52e042c8904ced8d] hotfix 174 - mapreds-r39-fix-2 (7c0810bd6, World map reds): TERRAINMATCH ALLOWs for the ten rev-39 rows the user accepted from the stills (13 Dec)
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[08039aea8a0199774aaae6a5c581b74c142d2a8e] hotfix 175 - planes-fold-1 (7604ddfb1, Planes, WS-299/300 track 4.3): the aeroplane's shadow casters folded into one shadow-only mesh per depth state
+running 'bash' '/tmp/reds-bis/step.sh'
