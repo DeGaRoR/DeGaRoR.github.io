@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T02:52:17Z (UTC)
+- updated: 2026-12-23T02:53:04Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-cut4-2 (* A0 Assist, HOTFIX CANDIDATE a0-cut4 (cut 4 release); run by WORKER-6 itself; ref 4320f7a86, 26 lines, one lane)
-- last progress: 2026-12-23T02:52:17Z L07 exit 0
+- running: a0-cut4-2 (* A0 Assist, cut 4; 4320f7a86; alone)
+- last progress: 2026-12-23T02:53:04Z a0-hp3b-bw1 DONE: BOOTLIFT red, the same row as pl-bootwd-g1; the rest PASS
 
 ## Queue (in order)
-RUNNING ALONE (one lane): a0-hp3b-bw1 (* A0 Assist; 0ba475b0d, local build), since 02:16Z.
+RUNNING ALONE (one lane): a0-cut4-2 (* A0 Assist; 4320f7a86; built), from ~02:5xZ.
 NEXT (one lane each, here, in this order): 1. a0-hp3b-bw1 (RUNNING, restarted 02:16Z after the container restart); 2. a0-cut4-2; 3. a0-cut4-3; 4. a0-cut4-1 (each skipped if a helper starts it first). ON HELPERS: a0-cut3-3 on 6e (restarted ~01:5xZ). WITHDRAWN: a0-rt-fix-4, ws522-b. WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
 (SUPERSEDED by the order above, 02:2xZ) ORDER DECIDED (11:5xZ): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
@@ -48,7 +48,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - a0-cut3-2 (* A0 Assist, cut 3; WORKER-6; 1bcac9b09, HEAD checked; ALONE): DONE (run 18:37Z-00:11Z; comparison 00:20Z). PASS 99 / FAIL 14 / NO VERDICT 0 / SKIPPED 10 (browser 4, timing 6: HITBOX among them) of 123. Red: STORYPACK, DESIGNSIM, MICRO, REALBAND, DMGDAMP, PREMRASTER, FRAMECOST, TERRAINMATCH, DMGCLUSTERS, LINEUP, DMGSCAR, RADIALDIV, ALTIPORT, TAXICLEAR. ALL 14 ALSO FAIL on the base 8dec759d6 (base logs reused from claude/ci-results-a0-hp3-2 etc.), with the same rows word for word, except REALBAND's 1 row: the same 'dc3r moved, the core changed' check with other hashes and numbers. Nothing new on cut 3 in this list -> claude/ci-results-a0-cut3-2
 - a0-3b-flips (* A0 Assist, PRIORITY; 5a71de4a3, HEAD checked; ALONE): DONE 01:5xZ. PASS 2 (SKIS, REALBAND) / FAIL 5 / SKIPPED 3 (GARAGETAPS browser; BENCHTIME, ACCEPT timing) of 10. On the base 8dec759d6: NEW reds POD (2 rows), BENCH (1), FREIGHT (2: c172stol and c172f 'FREIGHT_CARDS = its build measured off its mesh'), all PASS on the base; WINGFLEX WORSE (3 rows against 1: skymaster worse than the baseline, pushPull new); TREECRASH red on both with other numbers. _mist_default_check.js THROWS on both sides (the same assert at :5): NO VERDICT -> claude/ci-results-a0-3b-flips (53be4dc, supplement included)
 - (helper 6d, for * Perf Lead, who cannot be reached from 6d; recorded here) pl-edit-pb DONE on dccb99fc2: INSTANTPICK FAIL (2 rows), as predicted. pl-edit-pa on 78fd06e62 STOPPED at Perf Lead's request (35 rows, 15 differ). pl-edit-pb2 DONE on 8098d3c04: FAIL (2 rows), as predicted. pl-edit-pa2 DONE on b77c90e14: FAIL (7 rows), NOT as predicted. pl-edit-pa3 DONE on 5f3ae2b3f: INSTANTPICK PASS, as predicted. pl-edit-pb3 DONE on 020e66c75: FAIL (2 rows: crewOn DIFFER 698, lightSw DIFFER 449), as predicted. Each is on claude/ci-results-<id>.
-- a0-hp3b-bw1: DONE a0-hp3b-bw1 on 0ba475b0d: PASS 4 / FAIL 1 / NO VERDICT 0 of 5; red: BOOTLIFT -> claude/ci-results-a0-hp3b-bw1
+- a0-hp3b-bw1 (* A0 Assist; 0ba475b0d, local build never pushed; ALONE; re-run 02:16-02:5xZ after the container restart): DONE. PASS 4 (BOOT, HWCOV, GARAGEFIRST, COVERBOOT) / FAIL 1 (BOOTLIFT) / NO VERDICT 0 of 5; HWCOV --selftest PASS. Against claude/ci-results-pl-bootwd-g1 side A: the same verdicts on all 5; BOOTLIFT's one row ('hard = 1 ms from the world on - never lifted while steps land') word for word the same -> claude/ci-results-a0-hp3b-bw1 (880d1c1)
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
