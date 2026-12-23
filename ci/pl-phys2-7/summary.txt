@@ -3,3 +3,4 @@ PARTIAL pl-phys2-7 (FORK-PHYS): profiles only, no gates. ref 32c5bce61b7f03fde71
   step 2: node tools/build.js (done by run2 before step 1; its output in build.log) -> exit 0
   step 3: node tools/perf/phys2_ident.js /tmp/core3A.js /tmp/host3A.js -> exit 0
   step 4: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BEAMSIMD,SNAPSAME -> exit 1
+  step 5: node tools/perf/phys2_prof.js ab /tmp/core3A.js,/tmp/host3A.js tools/flight_core.js,src/viewer/sim_host.js 4 -- --build builds/candidates/dc3_2026-10.json --stand --secs 120 --nometa -> exit 0

@@ -44,3 +44,24 @@ total            251.0 s
 
 BATTERY: FAIL — never deliver red.
 ##### step 4 exit 1 (06:09:31)
+##### step 5: cd flyDiy && node tools/perf/phys2_prof.js ab /tmp/core3A.js,/tmp/host3A.js tools/flight_core.js,src/viewer/sim_host.js 4 -- --build builds/candidates/dc3_2026-10.json --stand --secs 120 --nometa (06:09:34)
+A {"ground":{"n":7200,"step":3.898250000551343,"meta":0,"clone":0.0006169993430376053},"air":{"n":0,"step":null,"meta":null,"clone":null},"all":{"n":7200,"step":3.898250000551343,"meta":0,"clone":0.0006169993430376053}}
+B {"ground":{"n":7200,"step":3.2676830012351274,"meta":0,"clone":0.000501999631524086},"air":{"n":0,"step":null,"meta":null,"clone":null},"all":{"n":7200,"step":3.2676830012351274,"meta":0,"clone":0.000501999631524086}}
+B {"ground":{"n":7200,"step":3.8107139989733696,"meta":0,"clone":0.0006109997630119324},"air":{"n":0,"step":null,"meta":null,"clone":null},"all":{"n":7200,"step":3.8107139989733696,"meta":0,"clone":0.0006109997630119324}}
+A {"ground":{"n":7200,"step":3.4001310002058744,"meta":0,"clone":0.0005649998784065247},"air":{"n":0,"step":null,"meta":null,"clone":null},"all":{"n":7200,"step":3.4001310002058744,"meta":0,"clone":0.0005649998784065247}}
+A {"ground":{"n":7200,"step":3.405460000038147,"meta":0,"clone":0.0005980003625154495},"air":{"n":0,"step":null,"meta":null,"clone":null},"all":{"n":7200,"step":3.405460000038147,"meta":0,"clone":0.0005980003625154495}}
+B {"ground":{"n":7200,"step":3.8284690007567406,"meta":0,"clone":0.000532001256942749},"air":{"n":0,"step":null,"meta":null,"clone":null},"all":{"n":7200,"step":3.8284690007567406,"meta":0,"clone":0.000532001256942749}}
+B {"ground":{"n":7200,"step":3.804473999887705,"meta":0,"clone":0.0005810000002384186},"air":{"n":0,"step":null,"meta":null,"clone":null},"all":{"n":7200,"step":3.804473999887705,"meta":0,"clone":0.0005810000002384186}}
+A {"ground":{"n":7200,"step":3.341839998960495,"meta":0,"clone":0.0004920009523630142},"air":{"n":0,"step":null,"meta":null,"clone":null},"all":{"n":7200,"step":3.341839998960495,"meta":0,"clone":0.0004920009523630142}}
+A /tmp/core3A.js,/tmp/host3A.js
+B tools/flight_core.js,src/viewer/sim_host.js
+ground.step  A 3.405 B 3.811 B vs A 11.9 %
+ground.meta  A 0.000 B 0.000 B vs A NaN %
+ground.clone A 0.001 B 0.001 B vs A -2.8 %
+air.step     A NaN B NaN B vs A NaN %
+air.meta     A NaN B NaN B vs A NaN %
+air.clone    A NaN B NaN B vs A NaN %
+all.step     A 3.405 B 3.811 B vs A 11.9 %
+all.meta     A 0.000 B 0.000 B vs A NaN %
+all.clone    A 0.001 B 0.001 B vs A -2.8 %
+##### step 5 exit 0 (06:13:19)
