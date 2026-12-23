@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 18:30Z
+# WORKER-2 status, 2026-12-23 18:45Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -850,6 +850,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-ws582-1 try 1 STOPPED 17:30, NO VERDICT: page_birth.js (--jobs 2) printed 1 spec at 15:42 (twinBush 380 s) then nothing for 1 h 47 min; killed my page_birth + its Chromium; partials pushed 8f922ecc8. Retry STARTED 17:30: part A = page birth capped 1800 s (once more at --jobs 1, cap 2400 s, if cut) + diffs; parts B, C, D = the 40 A/Bs (3+3+2 cards) and D the page births flown + END 0
 - reds-ws582-1 part A DONE 18:10 (bfcae8dd8): page_birth --jobs 2 cut at 1800 s AGAIN (it hangs at 2 jobs here); the --jobs 1 retry did all 4 in ~10 min, exit 0 (da62 914.312 kg, twinBush 1359.495, c172 996.601, p38 567.238); diffs written. Part B (A/Bs da62 twinBush pushPull) STARTED 18:11
 - zones-full-1 L04 DONE 18:29 (16:55-18:29, 1 h 34 min): 16 of 21 PASS. FAIL: APSMOOTH, MICRO; COMPSTEPS FAIL in the line ('the steps child: exit null') but PASS alone; OPENORDER FAIL (2) on the batch line, but shards 0-2 ended '(exit code null)' after their rows (no ETIMEDOUT, oom_kill 0) = NO VERDICT for those shards until rerun directly (queued after L08); UISMOKE-PHONEFLY NO VERDICT (THROW) twice: 'Error: the phone test flight is not on the test field (flat true)'. L05 STARTED 18:29
+- zones-full-1-a (HELPER-A) after L10: 99aa64105, PASS 41 / FAIL 4 / NV 0, no cuts. L09: DESTTO FAIL ('store:cub outside: took off (30 m up), no crash - t 300 s, ...'), MISSIONFEAS FAIL (2) (TAXI-HOME + stops on the stand 913.4 m: same pair as master in a0-reds2-2b). L10: TREECRASH PASS/FAIL/FAIL (cub/trunk25, metal/trunk0 MOVED; load test 'at 5.7 g BROKE UP, 4 BROKEN'), IMPSHARE FAIL (only row 'the page run threw: Error: page_rig: a page call took over 150 s': box suspect). L11 running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
