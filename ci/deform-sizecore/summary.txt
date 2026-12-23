@@ -1,0 +1,2 @@
+PARTIAL deform-sizecore: (1) F build exit 0; (2) GATE SIZECORE: FAIL (1), exit 1; (3) running; (4) pending
+(2) its FAIL row: FAIL C buildGen applies it: {"kg":{"fittings":0,"tail":0.02,"wing":0,"fuselage":0.67,"total":0.69}}
