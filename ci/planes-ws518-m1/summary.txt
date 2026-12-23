@@ -1,4 +1,4 @@
-IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 21 PASS, 5 FAIL, 63 PENDING, 3 SKIPPED-BROWSER (rows = gates and shards).
+IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 30 PASS, 8 FAIL, 51 PENDING, 3 SKIPPED-BROWSER (rows = gates and shards).
 Verdict = each gate's / shard's own GATE line. No GATE line = NO VERDICT; a timeout cut = CUT; an OOM kill gets one re-run alone.
 
 gate/shard        | verdict
@@ -21,19 +21,19 @@ CANDIDATES        | PASS
 CLIP              | PASS
 CONTRACTS         | PASS
 COOL              | PASS
-COWL              | PENDING
-CREWSEATS         | PENDING
-CTXRESTORE        | PENDING
+COWL              | PASS
+CREWSEATS         | PASS
+CTXRESTORE        | PASS
 DERIVED           | PENDING
-DESIGNCHECK       | PENDING
-DESIGNSIM         | PENDING
-DMGMEMBERS        | PENDING
-DMGPOD            | PENDING
-ECON              | PENDING
-ENGCONFIG         | PENDING
-ENGINEDIALS       | PENDING
-ENGUNITS          | PENDING
-FIN               | PENDING
+DESIGNCHECK       | FAIL
+DESIGNSIM         | FAIL
+DMGMEMBERS        | PASS
+DMGPOD            | PASS
+ECON              | PASS
+ENGCONFIG         | FAIL
+ENGINEDIALS       | PASS
+ENGUNITS          | PASS
+FIN               | PASS
 FLEET             | PENDING
 FLEX              | PENDING
 FREIGHT           | PENDING
@@ -116,6 +116,18 @@ PHONETAP          | SKIPPED-BROWSER (page_rig.js, a browser gate; not run)
 [CLIP] GATE CLIP: PASS
 [CONTRACTS] GATE CONTRACTS: PASS
 [COOL] GATE COOL: PASS
+[COWL] GATE COWL: PASS
+[CREWSEATS] GATE CREWSEATS: PASS
+[CTXRESTORE] GATE CTXRESTORE: PASS
+[DESIGNCHECK] GATE DESIGNCHECK: FAIL
+[DESIGNSIM] GATE DESIGNSIM: FAIL
+[DMGMEMBERS] GATE DMGMEMBERS: PASS
+[DMGPOD] GATE DMGPOD: PASS
+[ECON] GATE ECON: PASS
+[ENGCONFIG] GATE ENGCONFIG: FAIL
+[ENGINEDIALS] GATE ENGINEDIALS: PASS
+[ENGUNITS] GATE ENGUNITS: PASS
+[FIN] GATE FIN: PASS
 [GEN/0 of 4] GATE GEN: PASS
 [GEN/1 of 4] GATE GEN: PASS
 [GEN/2 of 4] GATE GEN: PASS
@@ -329,6 +341,23 @@ the metal Cessna: FAIL HOME > tw_ski         1138 s | dep: turned 294.4 deg (U-t
   FAIL  single discs, cable on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
   FAIL  double discs on 26" tundra (R 0.33): the brake's record (double, its port 0.50 R off the axle, inboard)
   FAIL  sailplane drum on 26" tundra (R 0.33): the brake's record (sail, its port 0.50 R off the axle, inboard)
+-- DESIGNCHECK --
+VALIDATED - no FAIL row
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+DESIGNCHECK: 31/32 ok, 1 FAIL
+-- DESIGNSIM --
+  FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+  FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0177 /s (bank doubling stable vs 39.2 s)
+DESIGNCHECK: 0/2 ok, 2 FAIL
+-- ENGCONFIG --
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
 
 ==== totals ====
-PASS: 21, FAIL: 5, PENDING: 63, SKIPPED-BROWSER: 3  (92 rows)
+PASS: 30, FAIL: 8, PENDING: 51, SKIPPED-BROWSER: 3  (92 rows)
