@@ -1,0 +1,7 @@
+HEAD e78c5d3ae619050aa535d4597d3af607cd208c10
+start 2026-12-23T09:27:37Z
+build: build exit 0, never committed; build 8777a4dab346
+end 2026-12-23T09:49:45Z
+nproc 4; node v22.23.5
+ref e78c5d3ae = e78c5d3ae619050aa535d4597d3af607cd208c10 = claude/gliders-stabtie-trial (trial merge: gliders-ls4gear-trial + claude/deform-stabtie-wip 3b4d52b49).
+job cmd as sent: cd flyDiy && node tools/build.js >/dev/null && <cmd.txt>; the build ran first in the same throwaway worktree, its output in build.log; nothing committed.
