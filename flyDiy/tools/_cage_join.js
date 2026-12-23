@@ -234,6 +234,25 @@ function cageTailCuts(P, M, CORE) {
   }
   return out;
 }
+// CABIN-1 (21 Dec): THE CABIN'S AND THE TAIL ARM'S CUTS SPEAK too, as the wing's and the tail's do: one line for each
+// measured value the flown UPPER bound cuts - the core's own (genFieldClamp on a DRAWN value: LIMITS-UP's and CABIN-1's big
+// bounds at any span). PURE, for GATE JOIN. CORE null (no core loaded): nothing is said. The FLOORS are not said here: a
+// cabin or arm drawn under its floor (the Rod boat's 0.26 m cabin, the twin-boom pusher's 1.85 m arm) is cut as on master,
+// and an ERRS line makes the bench refuse the build - the lower limits are FLOWN-LIMITS' step 2, said there
+function cageCabinCuts(M, CORE) {
+  const out = [];
+  if (!CORE || typeof CORE.genFieldClamp !== 'function' || !M) return out;
+  for (const [mk, path, what] of [['halfW', 'cabin.halfW', 'cabin half-width'], ['cabH', 'cabin.h', 'cabin height'],
+      ['cabLen', 'cabin.len', 'cabin length'], ['tailArm', 'fuselage.tailArm', 'tail arm']]) {
+    const v = M[mk];
+    if (!(v > 0)) continue;
+    const c = CORE.genFieldClamp(path, v, null, false);
+    if (c < v - 1e-6)
+      out.push(`cabin: the drawn ${what} ${v.toFixed(3)} m flies at ${c.toFixed(3)} m, the flown bound - the drawn ` +
+               `${path.startsWith('cabin') ? 'cabin' : 'fuselage'} is not the flown one`);
+  }
+  return out;
+}
 // a V tail, by the join's own rule (cageJoinSpec: a cant of 20 deg or more either way)
 function cageTailIsV(M) { return typeof M.tailCant === 'number' && Math.abs(M.tailCant) >= 20; }
 
@@ -1506,7 +1525,7 @@ function cageSurfHinge(pts, surf, opts) {
 }
 
 if (typeof module !== 'undefined' && module.exports)
-  module.exports = { cageJoinSpec, cageWingCuts, cageWingStationCut, cageTailCuts, CAGE_JOIN_ENGINES, CAGE_JOIN_PROP_MATS, CAGE_JOIN_FIXED,
+  module.exports = { cageJoinSpec, cageWingCuts, cageWingStationCut, cageTailCuts, cageCabinCuts, CAGE_JOIN_ENGINES, CAGE_JOIN_PROP_MATS, CAGE_JOIN_FIXED,
                      VIEW_STATE, VIEW_KEEP, cageSurfHinge, cageSurfLine, cageSurfPlane, cagePartMatch };
 // the pure hinge trio for a page that loads the layer without a mount (the
 // headless poser reads them off the window in the browser bench)
@@ -2387,6 +2406,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
         }
       }
     }
+    ERRS.push(...cageCabinCuts(M, typeof genFieldClamp === 'function' ? { genFieldClamp } : null));   // (CABIN-1)
     // CREW, PASSENGERS AND HOW MANY SEATS THERE ARE (2026-08-31). The cage
     // has always had PAX BAYS (`paxCount`, 0-4) and the join has always
     // thrown all but the first of them away: `seating` could only ever come
