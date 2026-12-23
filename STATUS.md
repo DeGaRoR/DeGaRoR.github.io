@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T03:23:19Z)
+# WORKER-3 status (2026-12-23T03:25:54Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1444,6 +1444,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
     all.meta     A 0.584 B 0.086 B vs A -85.3 %
     all.clone    A 0.919 B 0.064 B vs A -93.0 %
   pl-lights-1 runs now, then pl-fly-6, pl-phys2-6, pl-phys2-5.
+[03:25Z] * Perf Lead (FORK-PHYS): pl-phys2-5 had not started: re-pointed to 09ea2b5b2 (same commands, same out; all 20 gates exist there). Each job still builds in its own worktree (a build is ~1 min here), so pl-phys2-6 and pl-phys2-5 each build 09ea2b5b2 once. Order: pl-lights-1 (running), pl-fly-6, pl-phys2-6, pl-phys2-5.
 
 ## Running now
 pl-lights-1
@@ -1461,7 +1462,7 @@ pl-lights-1
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 11. pl-fly-6 - da638a0ebfcd9facc63f3e216c42fdbf5a0f3fdb (da638a0eb), build
 12. pl-phys2-6 - 09ea2b5b2e55dd87cdc39280e0b65b0f39501396 (09ea2b5b2), build
-13. pl-phys2-5 - ad25ed8c3ae7954fe38e93c5cc9a3109cae4a1b0 (ad25ed8c3), build
+13. pl-phys2-5 - 09ea2b5b2e55dd87cdc39280e0b65b0f39501396 (09ea2b5b2), build
 14. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
 15. handbook7-g1 - 1807000c63e8cd8f3096341a7d1224816b192e32 (1807000c6), build
 16. cards-a3 - 35d7e4823fe803224205721471e0ddb20a83c010 (35d7e4823), build
