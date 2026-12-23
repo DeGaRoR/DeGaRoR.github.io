@@ -1,0 +1,6 @@
+JOB pl-road-1 (WORKER-10 helper)
+ref 07989f6e47f89b637d6b145152e8693505dca1d6 (claude/perf-roadcull-2, "ROAD-CULL guard")
+worktree /workspace/wt/pr1, built uncommitted
+start 2026-12-23T11:24:35Z HEAD 07989f6e47f89b637d6b145152e8693505dca1d6 nproc 4 node v22.24.0 loadavg 0.72 0.45 0.19
+end 2026-12-23T11:40:51Z
+files: run.log (full stdout), run.err (stderr), build.log, start.txt, summary.txt
