@@ -1,0 +1,7 @@
+job: reds-ls4pts-1 (* A0 REDS)
+ref asked: 84e0fc57f1f7760664e0ca497e8fdbaa297fedb7; git rev-parse HEAD (own worktree add --detach) before the script: 84e0fc57f1f7760664e0ca497e8fdbaa297fedb7 (checked); full history (clone unshallowed earlier)
+command, from that worktree root, detached: cp ci/reds-ls4ab/pts.sh /tmp/pts.sh && OUT=ci/reds-ls4pts-1 PTS="b8511c47b16854c396c86cd0d42c178be17c25ac d1f80677555b5b83d99aa790406e4d0dcfc713ca 45d2e27f096a" bash /tmp/pts.sh
+UTC 2026-12-23T07:51:33Z -> 2026-12-23T07:53:36Z; sh_exit=0; run.txt ends END 0; builds by the script, never committed
+note: at d1f806775 and 45d2e27f0 _arch_check.js --only=ls4 printed '0 archetypes flown, 0 skipped with reasons (the backlog above)' and 'GATE ARCHETYPES: PASS' - no LS4-alike row there (the card is not on those commits)
+what ran beside: nothing (ws547-5 stopped before)
+nproc: 4   node -v: v22.24.0

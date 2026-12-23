@@ -1,0 +1,9 @@
+b8511c47b16854c396c86cd0d42c178be17c25ac build 0 arch exit 1 | 2026-11-23 LS4-ARCH-2 (built): flight_core.js, index.html, dev.html, sw.js, version.json, career_cor
+  b8511c47b16854c396c86cd0d42c178be17c25ac   FAIL   LS4-alike: the circuit completes — capsized
+  b8511c47b16854c396c86cd0d42c178be17c25ac            87 s  wont-climb  airborne 62 s and still at -0.3 m with -1789 m of strip left — cannot climb out, putting it back down
+  b8511c47b16854c396c86cd0d42c178be17c25ac            87.2 s  capsized  on its back in PUTDOWN at 18.5 m/s (bank -169 deg)
+  b8511c47b16854c396c86cd0d42c178be17c25ac            88.9 s  out-of-energy  the engine drowned at t=89 s — engines stopped
+  b8511c47b16854c396c86cd0d42c178be17c25ac            109.1 s  in-the-water  under the water at t=109 s — the flight is over
+d1f80677555b5b83d99aa790406e4d0dcfc713ca build 0 arch exit 0 | 2026-11-23 train L40K: merge origin/claude/ready/van-tow-3
+45d2e27f096a build 0 arch exit 0 | 2026-11-23 train L40K: merge origin/claude/ready/petrel-fixes-3
+END 0
