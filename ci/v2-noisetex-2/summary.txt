@@ -1,0 +1,3 @@
+DONE v2-noisetex-2: 6 PASS / 0 FAIL / 0 NO VERDICT on origin/claude/ready/v2-noisetex-1 @ 5999df5819: GFX, GROUNDLIB, LOOKS, GREENGRASS, PAVEMENT, KTX2 all PASS. Branch only, as asked: master's side is v2-noisetex-1's run (master 099066c8f, the same 6 PASS).
+Built here (node tools/build.js), uncommitted. Ran 23:13:08-23:16:04Z at --jobs=1, beside the reds-pmbis-2 bisect. nproc 4, node v22.24.0.
+command (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=1 --only=GFX,GROUNDLIB,LOOKS,GREENGRASS,PAVEMENT,KTX2
