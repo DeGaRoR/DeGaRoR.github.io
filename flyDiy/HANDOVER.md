@@ -322951,3 +322951,19 @@ row is red on the old source. Nothing drawn or planted changes; no setting chang
 - The NOSE_AUTO key is unchanged (it reads S.sig, set exactly as a fresh build sets it).
 - GATE TANKTAIL 6a-6l (three.js's own objects in a vm): new objects over the same bytes keep the soup and its grid, and the kept soup IS a fresh walk's, byte for byte. A vertex (1 um), a matrix (1 nm), the frame (1 nm), the scale, or the attribute's layout changed means walked again; the switch walks always.
   - Red both ways: the confirm forced false fails the keep rows (4 FAIL), forced true fails the walk rows (6 FAIL).
+
+## TANK-TAIL 3: the cavity bake keeps a whole aeroplane (23 Dec 2026, PERF-LEAD / FORK-TANK)
+
+- Every tank commit rebuilds the flown model (G.update -> apply -> setAircraft, 1.1-1.2 s on the HP's DC-3). aeroWxBakeCavity took 700-735 ms of that, almost all in aeroWxCavity: the cache missed every time.
+- The HP probe (cav_probe, hp-test-3b): 327 groups and 2.1 M vertices; one pass keeps 68 MB against a 40 MB cap. Between commits no value changed and no array was swapped.
+  - So the pass let go of its own first parts while it baked its last, and the next pass found none of them.
+- aeroweather.js: one aeroWxBakeCavity over a group is a PASS. It marks what it baked or took.
+  - The oldest entries are let go only down to the shared 40 MB as before, plus the room of the biggest of the last 8 passes, and never one of the running pass's own.
+  - A hit is still confirmed element for element and answered with a copy, so the aCav is the same.
+  - Memory: on a DC-3 the cache keeps about 68 MB more than the 40 MB before (the price of not re-baking). A Cub-size aeroplane costs little.
+  - window.AERO_WX_CAV_PASS_OFF gives back the old rule (A/B). AEROWX.AERO_WX_CAV_STAT counts hit / miss.
+- GATE TANKTAIL 7a-7h (three.js's own objects; the room shrunk to a third of a pass):
+  - the aeroplane built again is taken whole, also with another group baked between;
+  - its aCav is aeroWxCavity's on those arrays, byte for byte, a copy each;
+  - the room is bounded; one moved vertex bakes that part again;
+  - under the old rule it bakes again. With the old rule from the start, 4 rows fail.

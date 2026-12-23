@@ -19,6 +19,9 @@
 //   6 A LAYER MADE AGAIN WITH THE SAME TRIANGLES KEEPS ITS SOUP (surfAll, three.js's own objects): new objects over the
 //     same bytes keep the soup and its obstacle grid, and the kept soup IS a fresh walk's, byte for byte; a vertex, a
 //     matrix, the layer frame, the scale or the attribute's layout changed - walked again; TANK_SOUP_KEEP_OFF walks always
+//   7 THE CAVITY BAKE: A PASS NEVER LETS GO OF ITS OWN BAKES (aeroweather.js, three.js's own objects): an aeroplane bigger
+//     than the room, built again, is taken whole - its aCav the bake of those arrays byte for byte, each a copy -, also with
+//     another group baked between; the room is bounded; a moved vertex bakes that part again; the old rule re-bakes
 //   node tools/_tanktail_check.js        -> "GATE TANKTAIL: PASS|FAIL"
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -272,6 +275,67 @@ guard('6', () => {
   make(fresh(), { dx: 1e-9 });
   surfAll({ mesh: sheet, P: { planeScale: 1.0000001 } }, scene, S4.inv);
   ok(stat().kept === k0 && stat().built === b0 + 2, '6l TANK_SOUP_KEEP_OFF: every new set of objects walked, as before (the A/B)');
+});
+
+// ---- 7 the cavity bake: a pass never lets go of its own bakes (the flown model's, every tank commit)
+guard('7', () => {
+  const THREE = require(path.join(ROOT, 'vendor', 'three.min.js'));
+  const WX = require(path.join(ROOT, 'src', 'viewer', 'aeroweather.js'));
+  const g0 = { window: global.window };
+  global.window = {};                                            // (the switch below is read off window)
+  const base0 = WX.AERO_WX_CAV_CAP.base;
+  const mat = new THREE.MeshBasicMaterial(); mat.userData.aeroskin = true; mat.userData.aeroFieldM = 1;
+  // an aeroplane of 12 parts (a torus each, a different shape a part), the room for about a third of them
+  const shapes = Array.from({ length: 12 }, (_, i) => new THREE.TorusGeometry(0.5 + 0.05 * i, 0.12, 10, 24 + i));
+  const partBytes = shapes.map(g => g.attributes.position.array.byteLength * 2 + g.index.array.byteLength + g.attributes.position.count * 4);
+  const passBytes = partBytes.reduce((a, b) => a + b, 0);
+  const plane = (set) => {                                        // the flown model built again: new objects, new arrays, the same bytes
+    const grp = new THREE.Group();
+    for (const g of (set || shapes)) grp.add(new THREE.Mesh(g.clone(), mat));
+    return grp;
+  };
+  const cavs = grp => grp.children.map(m => m.geometry.attributes.aCav.array);
+  try {
+    WX.AERO_WX_CAV_CAP.base = Math.round(passBytes / 3);
+    const st = () => ({ hit: WX.AERO_WX_CAV_STAT.hit, miss: WX.AERO_WX_CAV_STAT.miss });
+    const d = (a, b) => ({ hit: b.hit - a.hit, miss: b.miss - a.miss });
+    let s0 = st(); const P1 = plane(); WX.aeroWxBakeCavity(THREE, P1);
+    const first = d(s0, st());
+    ok(first.miss === 12, '7a the first pass bakes its 12 parts (' + first.miss + ' baked, room ' + (WX.AERO_WX_CAV_CAP.base / 1e3).toFixed(0) + ' kB for a pass of ' + (passBytes / 1e3).toFixed(0) + ' kB)');
+    s0 = st(); const P2 = plane(); WX.aeroWxBakeCavity(THREE, P2);
+    const second = d(s0, st());
+    ok(second.hit === 12 && second.miss === 0, '7b the same aeroplane built again: every part taken from the first pass (' + second.hit + ' taken, ' + second.miss + ' baked)');
+    const direct = shapes.map(g => WX.aeroWxCavity(g.attributes.position.array, g.index.array, g.attributes.normal.array, g.attributes.position.count, 1));
+    const bytes = a => Buffer.from(a.buffer, a.byteOffset, a.byteLength);
+    ok(cavs(P2).every((c, i) => bytes(c).equals(bytes(direct[i]))) && cavs(P1).every((c, i) => bytes(c).equals(bytes(direct[i]))),
+       '7c the taken aCav IS the bake of those arrays, byte for byte (both passes against aeroWxCavity run here)');
+    ok(cavs(P2).every((c, i) => c !== cavs(P1)[i]), '7d ...each a copy of its own (no two geometries share an aCav)');
+    // another pass between (the editor's mount: other parts), then the flown model again
+    const other = new THREE.Group(); other.add(new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12), mat));
+    WX.aeroWxBakeCavity(THREE, other);
+    s0 = st(); WX.aeroWxBakeCavity(THREE, plane());
+    const third = d(s0, st());
+    ok(third.hit === 12 && third.miss === 0, '7e another group baked between (the editor\'s): the aeroplane still taken whole (' + third.hit + ' taken)');
+    ok(WX.aeroWxCavBytes() <= WX.aeroWxCavCap() && WX.aeroWxCavCap() <= WX.AERO_WX_CAV_CAP.base + passBytes + 1,
+       '7f the room is bounded: the shared room plus the biggest recent pass (' + (WX.aeroWxCavBytes() / 1e3).toFixed(0) + ' kB kept, cap ' + (WX.aeroWxCavCap() / 1e3).toFixed(0) + ' kB)');
+    // a part changed by one float: baked again, and its bake is the changed arrays'
+    const P4 = plane(); const pa = P4.children[5].geometry.attributes.position.array; pa[3] += 1e-4;
+    s0 = st(); WX.aeroWxBakeCavity(THREE, P4);
+    const fourth = d(s0, st()), g5 = P4.children[5].geometry;
+    ok(fourth.miss === 1 && fourth.hit === 11 && bytes(g5.attributes.aCav.array).equals(bytes(WX.aeroWxCavity(pa, g5.index.array, g5.attributes.normal.array, g5.attributes.position.count, 1))),
+       '7g one vertex moved: that part baked again, from its own arrays; the other 11 taken');
+    // the old room, for the A/B: the pass lets go of its own and the next one bakes again (the HP's DC-3, 68 MB over 40)
+    // (another aeroplane of the same size, never baked: under the old rule its first pass lets go of its own first parts)
+    global.window.AERO_WX_CAV_PASS_OFF = true;
+    const shapesB = Array.from({ length: 12 }, (_, i) => new THREE.TorusGeometry(0.52 + 0.05 * i, 0.11, 10, 24 + i));
+    WX.aeroWxBakeCavity(THREE, plane(shapesB));
+    s0 = st(); WX.aeroWxBakeCavity(THREE, plane(shapesB));
+    const off = d(s0, st());
+    ok(off.miss > 0, '7h AERO_WX_CAV_PASS_OFF (the old 40 MB rule, here a third of a pass): the aeroplane built again bakes again (' + off.miss + ' of 12 baked) - what every tank commit paid');
+  } finally {
+    WX.AERO_WX_CAV_CAP.base = base0;
+    if (g0.window === undefined) delete global.window; else global.window = g0.window;
+  }
 });
 
 console.log('GATE TANKTAIL: ' + (fails ? 'FAIL' : 'PASS'));

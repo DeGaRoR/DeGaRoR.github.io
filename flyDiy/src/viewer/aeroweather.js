@@ -449,7 +449,25 @@ function aeroWxCavity(pos, idx, nrm, n, unit) {
 // sheet, a layer's part a rebuild did not move) takes the bake it had: keyed by a hash of those arrays, CONFIRMED by
 // comparing them element for element (a hash never stands for the arrays), the answer copied. The recent bakes up to
 // 40 MB of kept arrays (a whole aeroplane's parts), the oldest let go first.
+// TANK-TAIL 3 (PERF-LEAD 23 Dec; the user: "The slow fuel tank recalculation is also a priority"): A PASS NEVER LETS GO
+// OF ITS OWN BAKES. The HP's DC-3 is 327 groups, 2.1 M vertices: one pass over the flown model keeps 68 MB, over the
+// 40 MB cap, so the pass let go of its own first parts while it baked its last, and the next pass (every tank commit
+// rebuilds the flown model) found none of them - 700 ms of the commit's 1.1-1.2 s re-baking the same, untouched arrays
+// (the probe: no value changed, no array swapped). Now a pass (one aeroWxBakeCavity over a group) marks what it baked
+// or took, and the oldest are let go only down to the 40 MB as before PLUS the room of the biggest of the last few
+// passes, never one of the running pass's own. A hit is still confirmed element for element and answered with a copy:
+// the same aCav. window.AERO_WX_CAV_PASS_OFF: the old 40 MB, for the A/B. AERO_WX_CAV_STAT counts.
 const AERO_WX_CAV = new Map(), AERO_WX_CAV_BYTES = { v: 0 };
+const AERO_WX_CAV_CAP = { base: 40e6 };                       // (the shared room; a gate shrinks it to test the passes)
+const AERO_WX_CAV_PASS = { on: 0, n: 0, bytes: 0, recent: [] };
+const AERO_WX_CAV_STAT = { hit: 0, miss: 0 };
+const aeroWxCavPassOff = () => typeof window !== 'undefined' && !!window.AERO_WX_CAV_PASS_OFF;
+function aeroWxCavCap() {
+  if (aeroWxCavPassOff()) return AERO_WX_CAV_CAP.base;
+  let big = AERO_WX_CAV_PASS.on ? AERO_WX_CAV_PASS.bytes : 0;
+  for (const b of AERO_WX_CAV_PASS.recent) if (b > big) big = b;
+  return AERO_WX_CAV_CAP.base + big;
+}
 const aeroWxHashArr = (h, a) => {
   if (!a) return Math.imul(h ^ 0x9e3779b9, 16777619) >>> 0;
   const u = new Uint32Array(a.buffer, a.byteOffset, (a.byteLength / 4) | 0);
@@ -467,21 +485,37 @@ function aeroWxCavityKept(p, idx, nr, n, u) {
   let h = aeroWxHashArr(2166136261, p); h = aeroWxHashArr(h, idx); h = aeroWxHashArr(h, nr);
   const key = h + ':' + n + ':' + u + ':' + p.length + ':' + (idx ? idx.length : -1) + ':' + nr.length;
   const e = AERO_WX_CAV.get(key);
+  const PS = AERO_WX_CAV_PASS, own = aeroWxCavPassOff() ? 0 : PS.on;
   if (e && e.n === n && e.u === u && aeroWxSameArr(e.p, p) && aeroWxSameArr(e.i, idx) && aeroWxSameArr(e.nr, nr)) {
     AERO_WX_CAV.delete(key); AERO_WX_CAV.set(key, e);
+    if (own && e.pass !== own) { e.pass = own; PS.bytes += e.bytes || 0; }
+    AERO_WX_CAV_STAT.hit++;
     return e.cav.slice();
   }
+  AERO_WX_CAV_STAT.miss++;
   const cav = aeroWxCavity(p, idx, nr, n, u);
   const e2 = { n, u, p: p.slice(), i: idx ? idx.slice() : null, nr: nr.slice(), cav: cav.slice() };
   e2.bytes = e2.p.byteLength + (e2.i ? e2.i.byteLength : 0) + e2.nr.byteLength + e2.cav.byteLength;
+  e2.pass = own;
+  if (own) PS.bytes += e2.bytes;
   if (e) AERO_WX_CAV_BYTES.v -= e.bytes || 0;
   AERO_WX_CAV.delete(key); AERO_WX_CAV.set(key, e2); AERO_WX_CAV_BYTES.v += e2.bytes;
-  while (AERO_WX_CAV.size > 1 && AERO_WX_CAV_BYTES.v > 40e6) {
-    const k0 = AERO_WX_CAV.keys().next().value; AERO_WX_CAV_BYTES.v -= AERO_WX_CAV.get(k0).bytes || 0; AERO_WX_CAV.delete(k0); }
+  const cap = aeroWxCavCap();
+  while (AERO_WX_CAV.size > 1 && AERO_WX_CAV_BYTES.v > cap) {
+    const k0 = AERO_WX_CAV.keys().next().value, e0 = AERO_WX_CAV.get(k0);
+    if (own && e0.pass === own) break;                        // (the oldest is the running pass's own: so is all after it)
+    AERO_WX_CAV_BYTES.v -= e0.bytes || 0; AERO_WX_CAV.delete(k0); }
   return cav;
 }
 function aeroWxBakeCavity(THREE, obj, unit) {
   if (!obj) return 0;
+  // (TANK-TAIL 3: a group's bake is a pass - its bakes are its own until it ends; a pass inside a pass is the outer's)
+  const PS = AERO_WX_CAV_PASS, opens = !obj.isBufferGeometry && !PS.on;
+  if (opens) { PS.on = ++PS.n; PS.bytes = 0; }
+  try { return aeroWxBakeCavityIn(THREE, obj, unit); }
+  finally { if (opens) { PS.recent.push(PS.bytes); if (PS.recent.length > 8) PS.recent.shift(); PS.on = 0; PS.bytes = 0; } }
+}
+function aeroWxBakeCavityIn(THREE, obj, unit) {
   let done = 0;
   const one = (geo, u) => {
     if (!geo || !geo.attributes || geo.attributes.aCav || !geo.attributes.position) return;
@@ -1613,6 +1647,7 @@ const AEROWX_API = {
   AERO_WX_DEF, AERO_WX_GLOSS_OK, AERO_WX_NL, AERO_WX_NE, AERO_WX_NW, AERO_WX,
   aeroWxResolve, aeroWxMacroFromSpec, aeroWxMacroToSpec,
   aeroWxGrunge, aeroWxGrungeTex, AERO_WX_GRUNGE_PX, aeroWxCavity, aeroWxBakeCavity,
+  AERO_WX_CAV_CAP, AERO_WX_CAV_STAT, aeroWxCavBytes: () => AERO_WX_CAV_BYTES.v, aeroWxCavCap,
   aeroWxSharedU, aeroWxFinishU, aeroWxRefresh, aeroWxSetMacro, aeroWxPin, AERO_MUD, aeroMudStep, aeroWxSetMud, aeroWxSetRain,
   aeroWxSetDebug, aeroWxSetSources, aeroWxCraftOf, aeroWxSetSpiral, AERO_WX_SPIRAL_DEF,
   aeroWxLabGet, aeroWxLabSet, aeroWxLabReset, aeroWxLabResetRow, aeroWxLabExport, AERO_WX_LAB_KEY, AERO_WX_KNOB_RANGE,
