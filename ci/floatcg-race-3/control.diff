@@ -1,0 +1,13 @@
+diff --git a/flyDiy/tools/_cage_energy.js b/flyDiy/tools/_cage_energy.js
+index 5d87d6c85..af6fd402f 100644
+--- a/flyDiy/tools/_cage_energy.js
++++ b/flyDiy/tools/_cage_energy.js
+@@ -3889,7 +3889,7 @@ function balanceApply(r, stale) {
+ function balanceAnswer(r) {
+   balSeen++;
+   if (r.error) { balErr = r.error; console.warn('balance job: the worker could not compute —', r.error); }
+-  else if (r.seq === balSeq) balanceApply(r, balStale());
++  else if (r.seq === balSeq) balanceApply(r, false);
+   balanceDone();
+ }
+ function balanceDone() {

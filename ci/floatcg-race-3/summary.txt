@@ -1,0 +1,21 @@
+PARTIAL floatcg-race-3: steps 1-2 done
+
+REF 5fc44affd9543e128d9cc8f6952a289e5d1e47c7 (claude/floatcg-race-1, round 3)
+M   8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master)
+
+== jp_branch.log: check 7 ==
+PASS twin floatplane, the worker FAST (the load's answer at once): the page's float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; 2 answers, 1 builds, stood on [[1.03394,0.66529],[0.96295,0.65791]])
+PASS twin floatplane, the worker SLOW (an older aeroplane's answer after the load): the page's float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; 3 answers, 1 builds, stood on [[1.03394,0.66529],[0.96295,0.65791]])
+FAIL twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y none vs node 1.21968 / -0.45508 (within 5 mm; no early capture: re-capture with node tools/join_parity_page.js)
+PASS twin floatplane, SLOW: the older aeroplane's answer was handed in (3 answers) and built nothing (1 build, the load's own CG rebuild only) - the row tests the race
+last line: GATE JOINPARITY: 4 FAIL
+EXPECTED: the "a SAVE at once" row FAILS here (the committed fixture has no `early`), and it does.
+
+== jp_control.log: check 7 ==
+PASS twin floatplane, the worker FAST (the load's answer at once): the page's float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; 2 answers, 1 builds, stood on [[1.03394,0.66529],[0.96295,0.65791]])
+PASS twin floatplane, the worker SLOW (an older aeroplane's answer after the load): the page's float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; 4 answers, 2 builds, stood on [[1.03394,0.66529],[0.94984,0.72666],[0.96295,0.65791]])
+FAIL twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y none vs node 1.21968 / -0.45508 (within 5 mm; no early capture: re-capture with node tools/join_parity_page.js)
+FAIL twin floatplane, SLOW: the older aeroplane's answer was handed in (4 answers) and built nothing (2 build, the load's own CG rebuild only) - the row tests the race
+last line: GATE JOINPARITY: 5 FAIL
+EXPECTED: check 7's "built nothing" row FAILS in the control, and it does (4 answers, 2 builds).
+
