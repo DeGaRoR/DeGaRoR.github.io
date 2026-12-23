@@ -24,3 +24,19 @@ GATE FMIST: PASS
 [run_gates] 4/12 jobs done · running STOL 210 s, CLOUD 204 s
 [run_gates] 4/12 jobs done · running STOL 240 s, CLOUD 234 s
 [run_gates] 4/12 jobs done · running STOL 270 s, CLOUD 264 s
+[run_gates] 4/12 jobs done · running STOL 300 s, CLOUD 294 s
+[run_gates] 4/12 jobs done · running STOL 330 s, CLOUD 324 s
+[run_gates] 6/12 jobs done · running CLOUD 354 s, FARSLOTS 4 s
+[run_gates] 9/12 jobs done · running CLOUD 384 s, GE 22 s
+[run_gates] 9/12 jobs done · running CLOUD 414 s, GE 52 s
+[run_gates] 9/12 jobs done · running CLOUD 444 s, GE 82 s
+[run_gates] 9/12 jobs done · running CLOUD 475 s, GE 113 s
+[run_gates] 9/12 jobs done · running CLOUD 505 s, GE 143 s
+[run_gates] 9/12 jobs done · running CLOUD 535 s, GE 173 s
+[run_gates] 9/12 jobs done · running CLOUD 565 s, GE 203 s
+[run_gates] 9/12 jobs done · running CLOUD 595 s, GE 233 s
+[run_gates] 11/12 jobs done · running CLOUD 625 s
+[run_gates] 11/12 jobs done · running CLOUD 655 s
+[run_gates] 11/12 jobs done · running CLOUD 685 s
+[run_gates] 11/12 jobs done · running CLOUD 715 s
+[run_gates] 11/12 jobs done · running CLOUD 745 s
