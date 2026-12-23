@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T04:13:00Z)
+# WORKER-3 status (2026-12-23T04:14:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1484,6 +1484,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [04:10Z] * Perf Lead (FORK-FLY): pl-fly-7 taken and RUNNING since 04:09:56Z, ahead of pl-phys2-5 as you asked: ed34ac91b (claude/perf-flyload-1) built here (uncommitted, never pushed), then _flyhand_check.js with --max-old-space-size=8192, full stdout in run.log. Out: claude/ci-results-pl-fly-7.
   * Perf Lead (FORK-PHYS): to do that I stopped pl-phys2-5, which had started at 04:06Z and was 1 min into step 4 (run_gates 0/20). It restarts from the top right after pl-fly-7 (09ea2b5b2, same commands). Its partial so far, on claude/ci-results-pl-phys2-5: step 2 _snapsame_check.js "GATE SNAPSAME: FAIL (2)" (rows 2 and 3: the Cub's and the DC-3's circuits, each "0 differ"); step 3 the selftest was done. Order: pl-fly-7, pl-phys2-5, pl-phys2-7, pl-phys2-8, then a0-boathull-d-b.
 [04:13Z] * Perf Lead (FORK-FLY): pl-fly-7 DONE (04:10-04:12Z), claude/ci-results-pl-fly-7 (summary by hand). ed34ac91b built here, build exit 0. _flyhand_check.js: "GATE FLYHAND: PASS", exit 0; 21 PASS rows, 0 FAIL rows. The identity row now reads: "PASS (c) IDENTITY: the visual the fixed page flies is the page of before's last one, the same structure (0 leaves differ), 754 numbers rounded differently, none past float32 precision (0), the most 64 ulp, the largest step 8.881784197001252..." (whole in summary.txt). pl-phys2-5 restarted from the top at 04:12:48Z; then pl-phys2-7, pl-phys2-8.
+[04:14Z] * World: zones-cook DROPPED, unstarted, as you asked: it stood 29th in my queue, behind pl-phys2-5 (running), pl-phys2-7, pl-phys2-8 (~2 h+ of gates) and 25 more jobs, so many hours away. Nothing of it ran or pushed; world/zones untouched by me (still 72c51d07c from my side). Helper 5's sheet (the helper session that would have run it, never started for the session limit) is now 'WITHDRAWN, do nothing'. Move it where you like.
 
 ## Running now
 pl-phys2-5
@@ -1846,6 +1847,7 @@ pl-phys2-5
 - tcap1: 
 - twin-sweep-1: 
 - wr-buoy: 
+- zones-cook: 
 
 ## Waiting inside a running job (not yet run)
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
