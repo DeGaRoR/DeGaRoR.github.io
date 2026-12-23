@@ -1,4 +1,4 @@
-COUNTS 153 PASS / 20 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 269 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 155 PASS / 20 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 267 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -450,12 +450,14 @@ TREEPACKJS       line29  PASS
     GATE TREEPACKJS: PASS
 GRASSSIDES       line29  PASS
     GATE GRASSSIDES: PASS
-GREENGRASS       line30  PENDING
-LAWN             line30  PENDING
-FRAMECOST        line30  PENDING
-CABINFAR         line30  PENDING
-GAUGECULL        line30  PENDING
-ROUNDTRIP        line30  PENDING
+GREENGRASS       line30  PASS
+    GATE GREENGRASS: PASS
+LAWN             line30  PASS
+    GATE LAWN: PASS
+FRAMECOST        line30  PENDING (line running)
+CABINFAR         line30  PENDING (line running)
+GAUGECULL        line30  PENDING (line running)
+ROUNDTRIP        line30  PENDING (line running)
 HOUSEWORKER      line31  PENDING
 PAVEXACT         line31  PENDING
 STRIPWORKER      line31  PENDING
