@@ -12,26 +12,42 @@
  {
   "id": "HEATNET",
   "line": 1,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HEATNET: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "COOL",
   "line": 1,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE COOL: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "JOIN",
   "line": 1,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE JOIN: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "BENCH",
   "line": 1,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE BENCH: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "AUDIO",

@@ -22,3 +22,4 @@ WITHHELD (17; each gate file and the local scripts it requires / spawns read, br
     SCENERYED (row 9 budgets in ms), FLIGHTREC (recorder cost < 0.02 ms a frame).
   Chrome watchdog (every 2 s; a chrome under a line's runner -> its gate killed, SKIPPED-BROWSER) on every line.
 2026-12-23T07:53:52Z line1 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STOL,HEATNET,COOL,JOIN,BENCH,AUDIO -> line1.log
+2026-12-23T08:04:57Z line1 end rc=0
