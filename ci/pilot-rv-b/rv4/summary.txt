@@ -1,4 +1,4 @@
-RUNNING pilot-rv-b-rv4
+RUNNING pilot-rv-b-rv4: batch 1 of 1 since 2026-12-23T14:14:12Z
 WS109 (not run yet)
 
 totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 1 of 1
