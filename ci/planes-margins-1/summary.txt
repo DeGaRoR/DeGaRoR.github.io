@@ -1,5 +1,6 @@
-DONE planes-margins-1: margins exit 0,  lines in margins.txt,  ERR lines
+DONE planes-margins-1: margins exit 0, 162 lines in margins.txt, 0 ERR lines
 
+NOTE: summary rebuilt after the run: the job file's copy step lost its output folder (my error, a split line), so margins.txt / margins_err.txt were copied in from the run's own output, unchanged. The run itself: exit 0, 1645 s.
 planes-margins-1 (Planes, scratch, never lands): master 790154f72 (HEAD checked) in a fresh worktree, _scratch_margins.js from 7c3dac3a0 (never committed), built (never committed), from flyDiy/: node tools/_scratch_margins.js > margins.txt 2> margins_err.txt. Logs: margins.txt, margins_err.txt, build.log, run.log.
 HEADCHECK git rev-parse HEAD = 790154f72e85d7fe1420a704dd7f0cf6c40cad35 = the job's ref 790154f72e85d7fe1420a704dd7f0cf6c40cad35
 MASTERFETCH origin/master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (2026-12-23T22:58:18Z)
@@ -8,7 +9,168 @@ build exit 0
 margins exit 0, 1645 s, 162 lines out, 159 lines err
 LINE 1 exit 0
 
-# the script did not finish (no SUMMARY line); margins.txt as it stands, then margins_err.txt whole (its stack):
-
+# margins.txt, whole:
+kind                     | name                                   | SM drawn | SM worst corner (label)         | CG%  NP%     | circuit | design pitch.sm | cert
+list:115 boatlab         | Boat lab: Fin tractor on tip floats    |  -42.1   |  -49.6 solo · reserves        |   89.7  47.6 | cleared | fail            |  <5%
+list:33 legacy           | Test copy: Twin busher 2               |  -16.1   |  -30.8 solo · reserves        |   66.8  50.7 | cleared | fail            |  <5%
+arch                     | archaeopteryx                          |  -15.6   |  -25.9 full cabin · full fuel |   72.9  57.2 | cleared | fail            |  <5%
+list:117 boatlab         | Boat lab: Twin on the hull             |  -19.0   |  -25.8 solo · reserves        |   68.6  49.6 | cleared | fail            |  <5%
+list:24 wip              | Pawnee                                 |  -19.8   |  -19.8 solo · full fuel       |   57.2  37.5 | cleared | fail            |  <5%
+cand                     | pawnee (1).json                        |  -19.8   |  -19.8 solo · full fuel       |   57.2  37.5 | cleared | fail            |  <5%
+list:31 legacy           | Test copy: flydiy-build 3              |  -19.3   |  -19.3 solo · full fuel       |   44.1  24.9 | cleared | fail            | cert <5%
+list:122 boatlab         | Boat lab: Twin-boom pusher             |  -10.1   |  -19.2 solo · reserves        |   63.4  53.3 | cleared | fail            |  <5%
+list:114 boatlab         | Boat lab: Aft blade pusher             |  -10.1   |  -18.3 solo · reserves        |   61.5  51.4 | cleared | fail            |  <5%
+list:19 legacy           | Test copy: Birdman (the Chinook as fir |  -16.8   |  -16.8 solo · full fuel       |   59.4  42.6 | cleared | fail            | cert <5%
+list:96 legacy           | Test copy: flying boat on the launch t |   -9.4   |  -16.0 solo · reserves        |   59.4  50.0 | cleared | fail            |  <5%
+list:120 boatlab         | Boat lab: Two-step hull                |   -8.8   |  -15.4 solo · reserves        |   59.1  50.2 | cleared | fail            |  <5%
+arch                     | spitfire                               |   -7.0   |  -11.0 full cabin · reserves  |   52.0  44.9 | cleared | fail            |  <5%
+list:21 original         | pusherLight                            |   -4.4   |   -7.7 solo · reserves        |   52.1  47.7 | cleared | fail            |  <5%
+cand                     | build_v8_pusher_2026-09-11.json        |   -4.4   |   -7.7 solo · reserves        |   52.1  47.7 | cleared | fail            |  <5%
+list:74 legacy           | Test copy: DC-3 study, full size       |   17.9   |   -6.7 full cabin · reserves  |   37.1  55.1 | cleared | fail            |  <5%
+arch                     | p38                                    |    2.0   |   -6.4 full cabin · reserves  |   42.8  44.8 | cleared | fail            |  <5%
+list:118 boatlab         | Boat lab: Tandem pylon push-pull       |   -0.4   |   -6.4 solo · reserves        |   50.4  50.1 | cleared | fail            |  <5%
+list:119 boatlab         | Boat lab: Rod boat                     |    1.1   |   -6.3 solo · reserves        |   53.1  54.2 | cleared | fail            |  <5%
+list:42 legacy           | Test copy: Super Petrel V0             |   14.3   |   -4.1 solo · full fuel       |   22.8  37.2 | cleared | fail            |  <5%
+arch                     | pittsAlike                             |    9.6   |   -1.9 full cabin · reserves  |   27.2  36.9 | cleared | fail            |  <5%
+list:110 original        | Pipistrel Starter                      |   -0.7   |   -0.7 solo · full fuel       |   44.7  44.0 | cleared | fail            |  <5%
+list:22 original         | twinBoomFail                           |   -0.4   |   -0.4 solo · full fuel       |   35.6  35.2 | cleared | fail            |  <5%
+cand                     | flydiy-build (4).json                  |   -0.4   |   -0.4 solo · full fuel       |   35.6  35.2 | cleared | fail            |  <5%
+list:92 legacy           | Test copy: Cub with the heads out (GAT |   12.9   |   -0.2 full cabin · reserves  |   22.8  35.7 | cleared | fail            |  <5%
+list:88 legacy           | Test copy: Super Petrel V4.1, the test |   16.6   |   -0.0 solo · full fuel       |   20.7  37.3 | cleared | fail            |  <5%
+list:11 reproduction     | Camel-alike                            |    1.9   |    0.2 solo · reserves        |   28.7  30.6 | cleared | warn            |  <5%
+cand                     | camel_2026-10.json                     |    1.9   |    0.2 solo · reserves        |   28.7  30.6 | cleared | warn            |  <5%
+arch                     | tigermoth                              |    5.9   |    0.2 full cabin · reserves  |   30.6  36.5 | cleared | warn            |  <5%
+list:10 reproduction     | Tiger Moth-alike                       |    3.4   |    0.4 solo · reserves        |   30.6  34.0 | cleared | warn            |  <5%
+cand                     | tigermoth_2026-10.json                 |    3.4   |    0.4 solo · reserves        |   30.6  34.0 | cleared | warn            |  <5%
+arch                     | stearman                               |    5.9   |    0.9 full cabin · reserves  |   28.4  34.3 | cleared | warn            |  <5%
+list:41 reproduction     | Super Petrel LS                        |   11.5   |    1.1 solo · full fuel       |   28.2  39.7 | cleared | warn            |  <5%
+cand                     | superpetrel_V4_2.json                  |   11.5   |    1.1 solo · full fuel       |   28.2  39.7 | cleared | warn            |  <5%
+list:103 original        | Christen Eagle                         |    4.8   |    1.4 solo · reserves        |   23.1  27.9 | cleared | warn            |  <5%
+list:72 legacy           | Test copy: DC-3, Oct study             |   16.1   |    1.4 full cabin · reserves  |   51.4  67.5 | cleared | warn            |  <5%
+list:57 wip              | PC-6 Turbo Porter                      |   12.4   |    1.5 full cabin · reserves  |   37.8  50.2 | cleared | warn            |  <5%
+cand                     | pc6_drafting_2026-11-11.json           |   12.4   |    1.5 full cabin · reserves  |   37.8  50.2 | cleared | warn            |  <5%
+list:9 reproduction      | Stearman-alike                         |    3.4   |    1.7 full cabin · reserves  |   31.0  34.4 | cleared | warn            |  <5%
+cand                     | stearman_2026-10.json                  |    3.4   |    1.7 full cabin · reserves  |   31.0  34.4 | cleared | warn            |  <5%
+arch                     | jodel                                  |    2.9   |    1.8 solo · reserves        |   28.2  31.1 | cleared | warn            |  <5%
+list:14 legacy           | Test copy: Cub with the STOL kit       |   16.1   |    2.4 full cabin · reserves  |   23.7  39.7 | cleared | warn            |  <5%
+list:90 next             | Jodel D112, the D.112 wing (jodel_geo) |    5.8   |    2.4 solo · reserves        |   26.5  32.3 | cleared | warn            |  <5%
+cand                     | jodel_geo.json                         |    5.8   |    2.4 solo · reserves        |   26.5  32.3 | cleared | warn            |  <5%
+arch                     | chinook                                |    8.1   |    2.5 solo · reserves        |   40.1  48.1 | cleared | warn            |  <5%
+arch                     | twinBush                               |    7.3   |    2.5 full cabin · reserves  |   37.8  45.1 | cleared | warn            |  <5%
+list:84 legacy           | Test copy: Cub, garage-lag save        |   15.8   |    2.5 full cabin · reserves  |   24.5  40.3 | cleared | warn            |  <5%
+list:16 legacy           | Test copy: Cub with the drawn rear win |   16.8   |    2.7 full cabin · reserves  |   23.3  40.1 | cleared | warn            |  <5%
+list:112 legacy          | Test copy: Chinook reference           |    8.2   |    2.7 solo · reserves        |   39.9  48.2 | cleared | warn            |  <5%
+list:8 original          | Chinook                                |    8.3   |    2.7 solo · reserves        |   39.9  48.2 | cleared | warn            |  <5%
+list:1 reproduction      | Piper Cub                              |   17.0   |    2.8 full cabin · reserves  |   23.1  40.1 | cleared | warn            |  <5%
+list:26 story            | Client Cub                             |   17.0   |    2.8 full cabin · reserves  |   23.1  40.1 | cleared | warn            |  <5%
+list:30 legacy           | Test copy: composite Jodel             |    5.5   |    3.0 solo · reserves        |   25.3  30.8 | cleared | warn            |  <5%
+arch                     | cub                                    |   17.5   |    3.2 full cabin · reserves  |   22.5  40.0 | cleared | warn            |  <5%
+list:2 reproduction      | Jodel D112                             |    5.5   |    3.2 solo · reserves        |   25.2  30.6 | cleared | warn            |  <5%
+list:83 legacy           | Test copy: Tiger Moth, earlier card    |    6.2   |    3.4 solo · reserves        |   28.2  34.4 | cleared | warn            |  <5%
+list:48 next             | Piper Cub, J-3 chord                   |   18.8   |    3.7 full cabin · reserves  |   23.4  42.1 | cleared | warn            |  <5%
+cand                     | cub_chord160.json                      |   18.8   |    3.7 full cabin · reserves  |   23.4  42.1 | cleared | warn            |  <5%
+list:121 boatlab         | Boat lab: Four bare engines            |    8.0   |    3.8 solo · reserves        |   42.0  49.9 | cleared | warn            |  <5%
+list:116 boatlab         | Boat lab: Pylon tractor                |    9.3   |    4.1 full cabin · reserves  |   40.7  49.9 | cleared | warn            |  <5%
+list:49 next             | PA-18 floats, PA-18 chord              |   12.8   |    5.3 full cabin · full fuel |   29.6  42.4 | cleared | pass            | 
+cand                     | pa18_floats_chord160.json              |   12.8   |    5.3 full cabin · full fuel |   29.6  42.4 | cleared | pass            | 
+list:95 legacy           | Test copy: PC-6 on skis (GATES SKIS, S |   22.6   |    5.7 full cabin · reserves  |   28.4  51.1 | cleared | pass            | 
+list:13 original         | STOL Cub                               |   17.8   |    6.1 full cabin · reserves  |   26.4  44.2 | cleared | pass            | 
+cand                     | stol_cub_showcase.json                 |   17.8   |    6.1 full cabin · reserves  |   26.4  44.2 | cleared | pass            | 
+list:73 legacy           | Test copy: DC-3 study                  |   14.9   |    6.3 full cabin · full fuel |   22.5  37.3 | cleared | pass            | 
+arch                     | pusherPod                              |   12.3   |    7.0 solo · reserves        |   35.5  47.8 | cleared | pass            | 
+arch                     | da62                                   |    8.6   |    7.1 full cabin · full fuel |   37.2  45.8 | cleared | pass            | 
+list:109 original        | PA-28 Cherokee                         |   16.7   |    7.1 full cabin · reserves  |   39.4  56.0 | cleared | pass            | 
+list:34 legacy           | Test copy: Twin busher 3               |   24.0   |    7.4 solo · reserves        |   76.2 100.2 | cleared | pass            | 
+arch                     | camel                                  |   18.1   |    7.9 full cabin · reserves  |   18.3  36.4 | cleared | pass            | 
+arch                     | fourEngine                             |   15.4   |    8.2 full cabin · reserves  |   30.1  45.5 | cleared | pass            | 
+list:101 legacy          | Test copy: the user's Minimax (Nov 24) |   10.7   |    8.6 solo · reserves        |   29.1  39.8 | cleared | pass            | 
+arch                     | sesqui                                 |   10.2   |    8.7 solo · reserves        |   31.2  41.5 | cleared | pass            | 
+arch                     | floatplane                             |   12.5   |    8.7 full cabin · reserves  |   34.0  46.6 | cleared | pass            | 
+arch                     | roadster                               |   10.1   |    8.9 full cabin · full fuel |   38.6  48.6 | cleared | pass            | 
+list:25 reproduction     | PA-18 on floats                        |   16.7   |    9.1 full cabin · full fuel |   23.7  40.4 | cleared | pass            | 
+arch                     | savannah                               |   14.5   |    9.3 full cabin · reserves  |   32.0  46.6 | cleared | pass            | 
+list:106 wip             | Spitfire (WIP)                         |    9.6   |    9.5 solo · reserves        |   28.9  38.5 | cleared | pass            | 
+list:66 legacy           | Test copy: push-pull starter           |   12.9   |    9.8 solo · reserves        |   29.4  42.3 | cleared | pass            | 
+list:28 legacy           | Test copy: twin ultralight, land (the  |   11.6   |    9.8 solo · reserves        |   29.8  41.4 | cleared | pass            | cert
+list:17 original         | ugly bi                                |   12.7   |   10.1 solo · reserves        |   22.4  35.2 | cleared | pass            | 
+cand                     | ugly_bi.json                           |   12.7   |   10.1 solo · reserves        |   22.4  35.2 | cleared | pass            | 
+list:27 original         | Ultralight twin on floats              |   10.2   |   10.2 solo · full fuel       |   31.3  41.5 | cleared | pass            | 
+cand                     | build_v7_ultralight_2026-09-05_floats. |   10.2   |   10.2 solo · full fuel       |   31.3  41.5 | cleared | pass            | 
+arch                     | mw5                                    |   15.1   |   10.3 full cabin · reserves  |   35.1  50.2 | cleared | pass            | 
+list:105 original        | Mini-Max                               |   13.0   |   10.4 solo · reserves        |   28.4  41.3 | cleared | pass            | 
+arch                     | vtail                                  |   19.5   |   10.8 full cabin · reserves  |   21.6  41.1 | cleared | pass            | 
+arch                     | rv                                     |   16.8   |   11.2 full cabin · full fuel |   26.5  43.3 | cleared | pass            | 
+list:3 legacy            | Test copy: Wilga-class host (the Sep c |   19.2   |   12.0 full cabin · reserves  |   35.0  54.2 | cleared | pass            | cert
+arch                     | radial                                 |   20.4   |   12.3 full cabin · reserves  |   23.3  43.7 | cleared | pass            | 
+list:111 wip             | Risen                                  |   25.0   |   12.4 solo · reserves        |   30.4  55.4 | cleared | pass            | 
+arch                     | trimotor                               |   21.1   |   12.6 full cabin · reserves  |   24.8  45.9 | cleared | pass            | 
+arch                     | ttail                                  |   21.3   |   12.6 full cabin · reserves  |   21.8  43.1 | cleared | pass            | 
+arch                     | ul1                                    |   19.3   |   12.6 full cabin · reserves  |   27.9  47.1 | cleared | pass            | 
+list:93 legacy           | Test copy: Carbon Cub SS with the pod  |   23.2   |   12.9 full cabin · full fuel |   21.7  44.9 | cleared | pass            | 
+list:12 reproduction     | DC-3-alike                             |   15.6   |   12.9 solo · reserves        |   50.3  66.0 | cleared | pass            | 
+cand                     | dc3_2026-10.json                       |   15.6   |   12.9 solo · reserves        |   50.3  66.0 | cleared | pass            | 
+list:104 original        | Lazair                                 |   13.4   |   13.4 solo · full fuel       |   41.6  55.0 | cleared | pass            | 
+list:94 legacy           | Test copy: Carbon Cub SS on skis (GATE |   23.5   |   13.7 full cabin · full fuel |   21.3  44.8 | cleared | pass            | 
+arch                     | c172                                   |   20.8   |   13.7 full cabin · reserves  |   35.0  55.8 | cleared | pass            | 
+list:47 reproduction     | Carbon Cub SS                          |   24.6   |   13.9 full cabin · full fuel |   20.0  44.6 | cleared | pass            | 
+cand                     | carbon_cub_ss.json                     |   24.6   |   13.9 full cabin · full fuel |   20.0  44.6 | cleared | pass            | 
+list:70 legacy           | Test copy: career Cessna, pod variant  |   22.9   |   14.2 full cabin · reserves  |   19.6  42.5 | cleared | pass            | 
+list:50 reproduction     | Cessna 172                             |   21.2   |   14.3 full cabin · reserves  |   32.5  53.8 | cleared | pass            | 
+list:6 original          | Twin busher floats 4b                  |   27.6   |   14.3 solo · reserves        |   54.8  82.4 | cleared | pass            | 
+cand                     | Twin_busher_floats_4b.json             |   27.6   |   14.3 solo · reserves        |   54.8  82.4 | cleared | pass            | 
+list:40 legacy           | Test copy: B-CESS, the aluminium C172  |   23.4   |   14.6 full cabin · reserves  |   19.1  42.4 | cleared | pass            | cert
+list:53 reproduction     | Ruckus Solo 103                        |   15.5   |   14.8 solo · reserves        |   35.3  50.9 | cleared | pass            | 
+cand                     | ruckus_std_2026-11-09.json             |   15.5   |   14.8 solo · reserves        |   35.3  50.9 | cleared | pass            | 
+list:65 legacy           | Test copy: four-engine starter         |   22.2   |   14.9 full cabin · reserves  |   16.6  38.8 | cleared | pass            | 
+list:67 legacy           | Test copy: trimotor starter            |   23.6   |   14.9 full cabin · reserves  |   15.3  38.9 | cleared | pass            | 
+list:58 wip              | PC-6 on Wiplines                       |   24.4   |   15.2 full cabin · reserves  |   27.1  51.5 | cleared | pass            | 
+cand                     | pc6_floats_2026-11-13.json             |   24.4   |   15.2 full cabin · reserves  |   27.1  51.5 | cleared | pass            | 
+list:99 legacy           | Test copy: Cessna 172 with the STOL ki |   22.6   |   15.6 full cabin · reserves  |   32.4  55.0 | cleared | pass            | 
+arch                     | caravan                                |   17.1   |   15.6 full cabin · full fuel |   30.4  47.5 | cleared | pass            | 
+list:7 story             | Rufus                                  |   17.2   |   16.1 solo · reserves        |   25.9  43.1 | cleared | pass            | cert
+list:80 legacy           | Test copy: Rufus repro (before its cer |   17.2   |   16.1 solo · reserves        |   25.9  43.1 | cleared | pass            | cert
+list:51 legacy           | Test copy: 172R on Wipline 2350, STC p |   22.2   |   17.0 full cabin · reserves  |   38.1  60.2 | cleared | pass            | cert
+list:91 legacy           | Test copy: 172R on Wipline 2350, land  |   22.7   |   17.2 full cabin · full fuel |   38.3  61.1 | cleared | pass            | cert
+arch                     | pietenpol                              |   20.7   |   17.4 full cabin · reserves  |   28.4  49.2 | cleared | pass            | 
+list:98 legacy           | Test copy: light metal Cessna with the |   26.1   |   17.5 full cabin · reserves  |   18.8  44.9 | cleared | pass            | cert
+list:62 legacy           | Test copy: bench fixture               |   23.9   |   17.7 full cabin · reserves  |   18.2  42.1 | cleared | pass            | 
+list:69 legacy           | Test copy: stock, v9 (Sep)             |   23.9   |   17.7 full cabin · reserves  |   18.2  42.1 | cleared | pass            | 
+list:89 legacy           | Test copy: Ruckus, round struts and ju |   19.0   |   18.3 solo · reserves        |   37.1  56.1 | cleared | pass            | 
+list:100 legacy          | Test copy: the user's Lazair (Nov 24)  |   18.6   |   18.6 solo · full fuel       |   34.2  52.8 | cleared | pass            | cert
+list:61 reproduction     | Electric trainer                       |   20.1   |   19.1 solo · full fuel       |   28.3  48.3 | cleared | pass            | 
+cand                     | electric_trainer.json                  |   20.1   |   19.1 solo · full fuel       |   28.3  48.3 | cleared | pass            | 
+list:107 original        | Chinook STOL                           |   22.7   |   19.3 solo · reserves        |   29.9  52.6 | cleared | pass            | 
+list:64 legacy           | Test copy: C172 on Wipline 2350, Sep ( |   27.5   |   20.5 full cabin · reserves  |   22.8  50.3 | cleared | pass            | 
+list:75 legacy           | Test copy: Mosquito repro              |   21.0   |   21.0 solo · full fuel       |   35.4  56.4 | cleared | pass            | cert
+list:18 original         | mosquito                               |   21.0   |   21.0 solo · full fuel       |   35.4  56.4 | cleared | pass            | 
+cand                     | mosquito.json                          |   21.0   |   21.0 solo · full fuel       |   35.4  56.4 | cleared | pass            | 
+list:76 legacy           | Test copy: Mosquito repro 1            |   21.1   |   21.1 solo · full fuel       |   35.3  56.4 | cleared | pass            | cert
+list:85 reproduction     | Archaeopteryx-alike                    |   21.8   |   21.8 solo · full fuel       |   48.6  70.3 | cleared | pass            | 
+list:113 story           | Cessna STOL                            |   29.0   |   21.8 full cabin · full fuel |   30.3  59.4 | cleared | pass            | cert
+list:77 legacy           | Test copy: Mosquito repro 2            |   22.3   |   22.3 solo · full fuel       |   24.6  46.9 | cleared | pass            | cert
+list:102 original        | Beaver                                 |   30.0   |   22.6 full cabin · reserves  |   25.0  54.9 | cleared | pass            | 
+list:4 story             | Cessna 172 floats (career)             |   30.7   |   23.2 full cabin · reserves  |   19.5  50.2 | cleared | pass            | cert
+list:108 original        | Garage Touring Prototype               |   35.8   |   24.2 full cabin · reserves  |   17.1  52.9 | cleared | pass            | 
+list:54 reproduction     | Ruckus Back-Country                    |   26.5   |   25.9 solo · reserves        |   27.6  54.1 | cleared | pass            | 
+cand                     | ruckus_2026-11-09.json                 |   26.5   |   25.9 solo · reserves        |   27.6  54.1 | cleared | pass            | 
+arch                     | pushPull                               |   34.3   |   27.8 full cabin · reserves  |   14.0  48.4 | cleared | pass            | 
+arch                     | skymaster                              |   29.4   |   28.1 full cabin · full fuel |   17.7  47.1 | cleared | pass            | 
+arch                     | motorglider                            |   41.9   |   28.2 full cabin · full fuel |    6.5  48.3 | cleared | warn            | 
+arch                     | etrainer                               |   40.6   |   28.9 full cabin · full fuel |    2.7  43.3 | cleared | warn            | 
+list:29 legacy           | Test copy: twin boom                   |   34.3   |   29.0 solo · reserves        |    9.9  44.1 | cleared | pass            | cert
+list:79 legacy           | Test copy: Rufus as found (Oct 18)     |   31.4   |   30.4 solo · reserves        |   12.2  43.6 | cleared | pass            | cert
+arch                     | beaver                                 |   40.8   |   30.9 full cabin · reserves  |    6.0  46.8 | cleared | warn            | 
+list:20 legacy           | Test copy: twin ultralight (the red tw |   34.1   |   32.2 solo · reserves        |   21.1  55.2 | cleared | pass            | 
+list:23 original         | B-ITES                                 |   33.9   |   32.2 full cabin · reserves  |    1.1  35.0 | cleared | pass            | 
+cand                     | B-ITES.json                            |   33.9   |   32.2 full cabin · reserves  |    1.1  35.0 | cleared | pass            | 
+list:38 wip              | sailPlane                              |   39.0   |   36.0 solo · reserves        |   -2.4  36.5 | cleared | pass            | 
+cand                     | sailPlane.json                         |   39.0   |   36.0 solo · reserves        |   -2.4  36.5 | cleared | pass            | 
+list:97 reproduction     | LS4-alike                              |   36.4   |   36.4 solo · full fuel       |   24.8  61.2 | NOT     | pass            | 
+cand                     | ls4_2026-11.json                       |   36.4   |   36.4 solo · full fuel       |   24.8  61.2 | NOT     | pass            | 
+list:78 legacy           | Test copy: Mosquito repro 3            |   39.1   |   39.1 solo · full fuel       |   15.5  54.6 | cleared | pass            | cert
+list:81 legacy           | Test copy: Spitfire WIP card           |   41.9   |   41.9 solo · full fuel       |   -6.3  35.5 | cleared | warn            | 
+arch                     | ls4                                    |   71.5   |   71.5 solo · full fuel       |  -23.9  47.6 | cleared | warn            | 
+list                     | Cessna 172 on floats (draft)           | ERROR no file builds/cessna172r_floats_2026-11-08.json
+SUMMARY cards 160 | errors 1 | margin < 5 % MAC: 60 | negative: 26 | negative AND circuit-cleared: 26
 
 # margins_err.txt, its ERR lines:

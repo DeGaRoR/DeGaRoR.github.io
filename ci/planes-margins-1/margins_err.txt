@@ -1,0 +1,159 @@
+arch cub    3.2
+arch pietenpol   17.4
+arch tigermoth    0.2
+arch stearman    0.9
+arch camel    7.9
+arch pittsAlike   -1.9
+arch sesqui    8.7
+arch jodel    1.8
+arch c172   13.7
+arch chinook    2.5
+arch caravan   15.6
+arch rv   11.2
+arch spitfire  -11.0
+arch roadster    8.9
+arch savannah    9.3
+arch ul1   12.6
+arch floatplane    8.7
+arch pusherPod    7.0
+arch motorglider   28.2
+arch radial   12.3
+arch etrainer   28.9
+arch ttail   12.6
+arch vtail   10.8
+arch mw5   10.3
+arch archaeopteryx  -25.9
+arch ls4   71.5
+arch da62    7.1
+arch twinBush    2.5
+arch skymaster   28.1
+arch p38   -6.4
+arch pushPull   27.8
+arch trimotor   12.6
+arch fourEngine    8.2
+arch beaver   30.9
+list:1 reproduction Piper Cub    2.8
+list:2 reproduction Jodel D112    3.2
+list:8 original Chinook    2.7
+list:9 reproduction Stearman-alike    1.7
+list:10 reproduction Tiger Moth-alike    0.4
+list:11 reproduction Camel-alike    0.2
+list:12 reproduction DC-3-alike   12.9
+list:25 reproduction PA-18 on floats    9.1
+list:41 reproduction Super Petrel LS    1.1
+list:53 reproduction Ruckus Solo 103   14.8
+list:54 reproduction Ruckus Back-Country   25.9
+list:47 reproduction Carbon Cub SS   13.9
+list:50 reproduction Cessna 172   14.3
+list:61 reproduction Electric trainer   19.1
+list:4 story Cessna 172 floats (career)   23.2
+list:7 story Rufus   16.1
+list:26 story Client Cub    2.8
+list:40 legacy Test copy: B-CESS, the aluminium C172 (2026-09-26)   14.6
+list:6 original Twin busher floats 4b   14.3
+list:13 original STOL Cub    6.1
+list:17 original ugly bi   10.1
+list:18 original mosquito   21.0
+list:21 original pusherLight   -7.7
+list:22 original twinBoomFail   -0.4
+list:23 original B-ITES   32.2
+list:27 original Ultralight twin on floats   10.2
+list:24 wip Pawnee  -19.8
+list:38 wip sailPlane   36.0
+list:48 next Piper Cub, J-3 chord    3.7
+list:49 next PA-18 floats, PA-18 chord    5.3
+list:85 reproduction Archaeopteryx-alike   21.8
+list:90 next Jodel D112, the D.112 wing (jodel_geo)    2.4
+list:92 legacy Test copy: Cub with the heads out (GATE COOL)   -0.2
+list:93 legacy Test copy: Carbon Cub SS with the pod (GATE SKIS)   12.9
+list:94 legacy Test copy: Carbon Cub SS on skis (GATE SKIS)   13.7
+list:95 legacy Test copy: PC-6 on skis (GATES SKIS, SNOWFLY)    5.7
+list:96 legacy Test copy: flying boat on the launch trailer (GATE TRAILER)  -16.0
+list:3 legacy Test copy: Wilga-class host (the Sep corrected C172; GATE WILGAGEAR only - its other readers move to list:50 in ONE-CESSNA)   12.0
+list:14 legacy Test copy: Cub with the STOL kit    2.4
+list:16 legacy Test copy: Cub with the drawn rear window    2.7
+list:19 legacy Test copy: Birdman (the Chinook as first saved)  -16.8
+list:20 legacy Test copy: twin ultralight (the red twin)   32.2
+list:28 legacy Test copy: twin ultralight, land (the career twin floatplane's file - held until the career flies list:27)    9.8
+list:29 legacy Test copy: twin boom   29.0
+list:30 legacy Test copy: composite Jodel    3.0
+list:33 legacy Test copy: Twin busher 2  -30.8
+list:34 legacy Test copy: Twin busher 3    7.4
+list:51 legacy Test copy: 172R on Wipline 2350, STC prop (REAL-FIGURES c172rf; retiring: what REAL-FIGURES tests for the floats is decided in ONE-CESSNA, with them)   17.0
+list:42 legacy Test copy: Super Petrel V0   -4.1
+list:31 legacy Test copy: flydiy-build 3  -19.3
+list:57 wip PC-6 Turbo Porter    1.5
+list:58 wip PC-6 on Wiplines   15.2
+list:91 legacy Test copy: 172R on Wipline 2350, land prop (retiring with c172rf)   17.2
+list:62 legacy Test copy: bench fixture   17.7
+list:64 legacy Test copy: C172 on Wipline 2350, Sep (retiring: to list:4 in ONE-CESSNA)   20.5
+list:65 legacy Test copy: four-engine starter   14.9
+list:66 legacy Test copy: push-pull starter    9.8
+list:67 legacy Test copy: trimotor starter   14.9
+list:69 legacy Test copy: stock, v9 (Sep)   17.7
+list:70 legacy Test copy: career Cessna, pod variant (retiring: to list:50 in ONE-CESSNA)   14.2
+list:72 legacy Test copy: DC-3, Oct study    1.4
+list:73 legacy Test copy: DC-3 study    6.3
+list:74 legacy Test copy: DC-3 study, full size   -6.7
+list:75 legacy Test copy: Mosquito repro   21.0
+list:76 legacy Test copy: Mosquito repro 1   21.1
+list:77 legacy Test copy: Mosquito repro 2   22.3
+list:78 legacy Test copy: Mosquito repro 3   39.1
+list:79 legacy Test copy: Rufus as found (Oct 18)   30.4
+list:80 legacy Test copy: Rufus repro (before its certificate)   16.1
+list:81 legacy Test copy: Spitfire WIP card   41.9
+list:83 legacy Test copy: Tiger Moth, earlier card    3.4
+list:88 legacy Test copy: Super Petrel V4.1, the test set   -0.0
+list:89 legacy Test copy: Ruckus, round struts and jury   18.3
+list:84 legacy Test copy: Cub, garage-lag save    2.5
+list:97 reproduction LS4-alike   36.4
+list:98 legacy Test copy: light metal Cessna with the STOL kit   17.5
+list:99 legacy Test copy: Cessna 172 with the STOL kit   15.6
+list:100 legacy Test copy: the user's Lazair (Nov 24)   18.6
+list:101 legacy Test copy: the user's Minimax (Nov 24)    8.6
+list:102 original Beaver   22.6
+list:103 original Christen Eagle    1.4
+list:104 original Lazair   13.4
+list:105 original Mini-Max   10.4
+list:106 wip Spitfire (WIP)    9.5
+list:107 original Chinook STOL   19.3
+list:108 original Garage Touring Prototype   24.2
+list:109 original PA-28 Cherokee    7.1
+list:110 original Pipistrel Starter   -0.7
+list:111 wip Risen   12.4
+list:112 legacy Test copy: Chinook reference    2.7
+list:113 story Cessna STOL   21.8
+list:114 boatlab Boat lab: Aft blade pusher  -18.3
+list:115 boatlab Boat lab: Fin tractor on tip floats  -49.6
+list:116 boatlab Boat lab: Pylon tractor    4.1
+list:117 boatlab Boat lab: Twin on the hull  -25.8
+list:118 boatlab Boat lab: Tandem pylon push-pull   -6.4
+list:119 boatlab Boat lab: Rod boat   -6.3
+list:120 boatlab Boat lab: Two-step hull  -15.4
+list:121 boatlab Boat lab: Four bare engines    3.8
+list:122 boatlab Boat lab: Twin-boom pusher  -19.2
+cand stearman_2026-10.json    1.7
+cand tigermoth_2026-10.json    0.4
+cand camel_2026-10.json    0.2
+cand dc3_2026-10.json   12.9
+cand stol_cub_showcase.json    6.1
+cand Twin_busher_floats_4b.json   14.3
+cand superpetrel_V4_2.json    1.1
+cand ruckus_std_2026-11-09.json   14.8
+cand ruckus_2026-11-09.json   25.9
+cand ugly_bi.json   10.1
+cand mosquito.json   21.0
+cand build_v8_pusher_2026-09-11.json   -7.7
+cand flydiy-build (4).json   -0.4
+cand B-ITES.json   32.2
+cand pawnee (1).json  -19.8
+cand build_v7_ultralight_2026-09-05_floats.json   10.2
+cand carbon_cub_ss.json   13.9
+cand cub_chord160.json    3.7
+cand pa18_floats_chord160.json    5.3
+cand jodel_geo.json    2.4
+cand sailPlane.json   36.0
+cand pc6_drafting_2026-11-11.json    1.5
+cand pc6_floats_2026-11-13.json   15.2
+cand ls4_2026-11.json   36.4
+cand electric_trainer.json   19.1
