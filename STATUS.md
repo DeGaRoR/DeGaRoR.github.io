@@ -1,12 +1,13 @@
 # WORKER-8 STATUS
 
-- state: idle - queue empty, waiting for jobs
-- updated: 2026-12-23T03:31:49Z (UTC)
+- state: busy
+- updated: 2026-12-23T04:35:17Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none
-- last progress: 03:31Z wxmenu-1b FINISHED
-- queue: empty
+- running job: ws546-w2 (from * Pilot; faf6846cb build + APPRFLY,APPROACH,ZONES,PILOT,WS109 + APPRFLY selftest)
+- last progress: 04:35Z started
+- queue: 1. wxmenu-full-1 (from * World · airfields, A0 order; claude/wx-menu fccc4ed38, build + the battery)
+2. wxmenu-full-m1 (the same on master 8dec759d6)
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
