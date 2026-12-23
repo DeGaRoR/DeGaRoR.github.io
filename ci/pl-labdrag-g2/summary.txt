@@ -36,5 +36,5 @@ DERIVED's row (both sides): "list:106 Spitfire (WIP) derived reads on: s1X ... s
 Master's batch-only GPSFACE row: "E G2812: the track-up map and the nav page repaint allocating nothing - 16.31 / 0.31 bytes". It was not there when the gate ran alone, so it is load-sensitive, not a master red.
 FAIL rows only one side has: NONE (after the alone re-runs).
 SKIPPED-BROWSER in the scoped set: PHONETAP, FLOATDUP, GARAGEBUGS, PRECISE, GARAGETAPS, SHEETWORKER. SKIPPED-TIMING: none in the set.
-totals: card 35 gates + LABMOUSE + INSTANT + INSTANTREL: 32 PASS (incl. LABMOUSE, INSTANTREL), 5 FAIL (INSTANT, DERIVED, OPENORDER, FRAMECOST, ROUNDTRIP), 0 NO VERDICT after re-runs. master: 31 PASS, 5 FAIL (the same five), 1 NO VERDICT (INSTANTREL, cut), LABMOUSE absent.
+totals: card 35 gates + LABMOUSE + INSTANT + INSTANTREL: 33 PASS (31 of the 35, LABMOUSE, INSTANTREL), 5 FAIL (INSTANT, DERIVED, OPENORDER, FRAMECOST, ROUNDTRIP), 0 NO VERDICT after re-runs. master: 31 PASS (of the 35), 5 FAIL (the same five), 1 NO VERDICT (INSTANTREL, cut), LABMOUSE absent.
 If a master INSTANTREL verdict is wanted, ask: it can run again alone (~25 min) once the queue allows.

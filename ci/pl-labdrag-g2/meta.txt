@@ -1,0 +1,8 @@
+card   584b96cedf52532bd6010886fa557c3ff19313d8 (claude/perf-labdrag-1), built here with node tools/build.js 03:05Z, uncommitted
+master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, its committed build, no build step
+UTC: job start 02:4xZ (probes), card batch 04:36:58-07:46:09, card INSTANTREL 07:46-08:06, card PARKED alone 08:06-08:14, card ROUNDTRIP alone 08:14-08:30, master batch 08:30-09:25, master PARKED alone 09:25-09:36, master ROUNDTRIP alone 09:36-10:00, master INSTANTREL 10:00-10:30 (cut), master GPSFACE alone 10:30-10:37; master DERIVED on helper session_01RorUqJJabyvFBURAMmjCsd. End 10:45Z.
+nproc 4, node v22.24.0, ~15.7 GiB, no swap
+commands (from flyDiy/), each step alone unless said:
+  node tools/_labmouse_check.js [--selftest]; node tools/_instant_check.js [--budget lite|held]
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=<the 35 gates, see run.log>   (master: the 32 without DERIVED, ROUNDTRIP, PARKED)
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANTREL | PARKED | ROUNDTRIP | GPSFACE (master)
