@@ -1,15 +1,73 @@
-PARTIAL pl-phys2-8 (FORK-PHYS)
-
-ref 186744dd2b6962316dec79eb2b0fb983f9ecb0bc (claude/perf-aeroground-x1), built here (step 1, node tools/build.js, uncommitted, never pushed; build 3d418244e5ae). Steps 2-4 from flyDiy/, full stdout in run.log. Each red gate then once on the base 55b941c153a8104c298f472ed7ebcbfd2de4dc59 (built in its own worktree), marked both sides / branch only.
-
-== step 2 (the delta table, word for word; lines over 400 chars, e.g. the JSON, are in run.log only): step 2: cd flyDiy && node tools/perf/aeroground_delta.js --cards cub,jodel,metal,petrel,dc3,pc6,stol,arch --secs 150 --cmp 30 --json (06:17:07)
-  card     | step ms ground A -> B (gain) | HOLD A/B s | LINEUP A/B | ROLL A/B | LIFTOFF A/B | lift-off x A/B m | taxi path dev m | first 30 s: |dHdg| deg, |dVg| m/s, mains load % W (max d; A/B mean), tail/nose % W (max d)
-  cub      | 1.779 -> 1.115 (-37.3 %) | 40.73/40.73 | -/- | 42.75/42.75 | 53.25/53.25 | -179.6/-179.6 | 0.000 | 0.003, 0.0003, 0.00 (83.2/83.2), 0.00
-  jodel    | 3.474 -> 2.472 (-28.8 %) | 40.45/40.45 | -/- | 42.47/42.47 | 56.77/56.77 | -245.7/-245.7 | 0.005 | 0.003, 0.0002, 0.00 (85.8/85.8), 0.00
-  metal    | 3.705 -> 2.523 (-31.9 %) | 39.63/39.63 | -/- | 41.65/41.65 | 59.17/59.17 | -347.6/-347.6 | 0.003 | 0.002, 0.0002, 0.00 (79.8/79.8), 0.00
-  petrel   | 10.224 -> 8.863 (-13.3 %) | 39.2/39.2 | -/- | 41.22/41.22 | 55.35/55.35 | -243.4/-243.4 | 0.000 | 0.000, 0.0000, 0.00 (90.6/90.6), 0.00
-  dc3      | 4.317 -> 3.350 (-22.4 %) | 123.15/123.53 | 125.17/125.55 | 137.03/136.98 | -/- | -/- | 0.125 | 0.000, 0.0000, 0.00 (81.8/81.8), 0.00
-  pc6      | 4.253 -> 3.029 (-28.8 %) | 118.73/118.73 | 120.75/120.75 | 125.72/125.68 | 132.75/132.72 | -174.6/-174.5 | 0.013 | 0.000, 0.0000, 0.00 (79.9/79.9), 0.00
-  stol     | 3.898 -> 3.144 (-19.3 %) | 39.1/39.1 | -/- | 41.12/41.12 | 53.02/53.02 | -229.0/-229.0 | 0.000 | 0.002, 0.0001, 0.00 (78.7/78.7), 0.00
-  arch     | 6.928 -> 5.436 (-21.5 %) | 47.6/47.6 | -/- | 49.62/49.62 | -/- | -/- | 0.000 | 0.001, 0.0001, 0.03 (81.7/81.7), 0.03
-  ##### step 2 exit 0 (06:27:32)
+##### step 2: cd flyDiy && node tools/perf/aeroground_delta.js --cards cub,jodel,metal,petrel,dc3,pc6,stol,arch --secs 150 --cmp 30 --json (06:17:07)
+card     | step ms ground A -> B (gain) | HOLD A/B s | LINEUP A/B | ROLL A/B | LIFTOFF A/B | lift-off x A/B m | taxi path dev m | first 30 s: |dHdg| deg, |dVg| m/s, mains load % W (max d; A/B mean), tail/nose % W (max d)
+cub      | 1.779 -> 1.115 (-37.3 %) | 40.73/40.73 | -/- | 42.75/42.75 | 53.25/53.25 | -179.6/-179.6 | 0.000 | 0.003, 0.0003, 0.00 (83.2/83.2), 0.00
+jodel    | 3.474 -> 2.472 (-28.8 %) | 40.45/40.45 | -/- | 42.47/42.47 | 56.77/56.77 | -245.7/-245.7 | 0.005 | 0.003, 0.0002, 0.00 (85.8/85.8), 0.00
+metal    | 3.705 -> 2.523 (-31.9 %) | 39.63/39.63 | -/- | 41.65/41.65 | 59.17/59.17 | -347.6/-347.6 | 0.003 | 0.002, 0.0002, 0.00 (79.8/79.8), 0.00
+petrel   | 10.224 -> 8.863 (-13.3 %) | 39.2/39.2 | -/- | 41.22/41.22 | 55.35/55.35 | -243.4/-243.4 | 0.000 | 0.000, 0.0000, 0.00 (90.6/90.6), 0.00
+dc3      | 4.317 -> 3.350 (-22.4 %) | 123.15/123.53 | 125.17/125.55 | 137.03/136.98 | -/- | -/- | 0.125 | 0.000, 0.0000, 0.00 (81.8/81.8), 0.00
+pc6      | 4.253 -> 3.029 (-28.8 %) | 118.73/118.73 | 120.75/120.75 | 125.72/125.68 | 132.75/132.72 | -174.6/-174.5 | 0.013 | 0.000, 0.0000, 0.00 (79.9/79.9), 0.00
+stol     | 3.898 -> 3.144 (-19.3 %) | 39.1/39.1 | -/- | 41.12/41.12 | 53.02/53.02 | -229.0/-229.0 | 0.000 | 0.002, 0.0001, 0.00 (78.7/78.7), 0.00
+arch     | 6.928 -> 5.436 (-21.5 %) | 47.6/47.6 | -/- | 49.62/49.62 | -/- | -/- | 0.000 | 0.001, 0.0001, 0.03 (81.7/81.7), 0.03
+[{"card":"cub","stepA":1.779050000011921,"stepB":1.1152039989829063,"first":{"A":{"TAXI":0,"STOP":40.33,"HOLD":40.73,"ROLL":42.75,"LIFTOFF":53.25,"CLIMB":62.52,"CROSSWIND":120.43,"DOWNWIND":142.57},"B":{"TAXI":0,"STOP":40.33,"HOLD":40.73,"ROLL":42.75,"LIFTOFF":53.25,"CLIMB":62.52,"CROSSWIND":120.43,"DOWNWIND":142.57}},"liftX":[-179.59304001859542,-179.5935074214443],"taxiDev":0.0003124454183321211,"dHdg":0.003289778646173841,"dVg":0.0002929774445217248,"dMains":0.0011345826290494188,"dTail":0.0014184908210754799,"mainsA":83.23998639796301,"mainsB":83.2400068681122},{"card":"jodel","stepA":3.473507000133395,"stepB":2.4719739984720945,"first":{"A":{"TAXI":0,"STOP":40.05,"HOLD":40.45,"ROLL":42.47,"LIFTOFF":56.77,"CLIMB":71.68,"CROSSWIND":141.38},"B":{"TAXI":0,"STOP":40.05,"HOLD":40.45,"ROLL":42.47,"LIFTOFF":56.77,"CLIMB":71.68,"CROSSWIND":141.38}},"liftX":[-245.7053442333554,-245.7112538529321],"taxiDev":0.005296564356520539,"dHdg":0.002521519521133602,"dVg":0.0001687442440112541,"dMains":0.0005336716900217198,"dTail":0.0010537555984164726,"mainsA":85.7913258436847,"mainsB":85.79132624448538},{"card":"metal","stepA":3.7053440008312464,"stepB":2.523413000628352,"first":{"A":{"TAXI":0,"STOP":39.02,"HOLD":39.63,"ROLL":41.65,"LIFTOFF":59.17,"CLIMB":81.53,"CROSSWIND":123.35},"B":{"TAXI":0,"STOP":39.02,"HOLD":39.63,"ROLL":41.65,"LIFTOFF":59.17,"CLIMB":81.53,"CROSSWIND":123.35}},"liftX":[-347.61161585977493,-347.6159320075287],"taxiDev":0.003412009657555588,"dHdg":0.0018291159137180184,"dVg":0.0001526419391360001,"dMains":0.0012081546803273113,"dTail":0.0009604168707699756,"mainsA":79.75735467048838,"mainsB":79.75740354538745},{"card":"petrel","stepA":10.22400899976492,"stepB":8.86319399997592,"first":{"A":{"TAXI":0,"STOP":38.72,"HOLD":39.2,"ROLL":41.22,"LIFTOFF":55.35,"CLIMB":61.6,"CROSSWIND":102.73,"DOWNWIND":136.9},"B":{"TAXI":0,"STOP":38.72,"HOLD":39.2,"ROLL":41.22,"LIFTOFF":55.35,"CLIMB":61.6,"CROSSWIND":102.73,"DOWNWIND":136.9}},"liftX":[-243.37689315285905,-243.37689315285905],"taxiDev":0,"dHdg":0,"dVg":0,"dMains":0,"dTail":0,"mainsA":90.59745638309506,"mainsB":90.59745638309506},{"card":"dc3","stepA":4.317008001729846,"stepB":3.349677000194788,"first":{"A":{"TAXI":0,"STOP":123,"HOLD":123.15,"LINEUP":125.17,"ROLL":137.03},"B":{"TAXI":0,"STOP":123.42,"HOLD":123.53,"LINEUP":125.55,"ROLL":136.98}},"liftX":[null,null],"taxiDev":0.12523630597215207,"dHdg":0,"dVg":0,"dMains":0,"dTail":0,"mainsA":81.80874286187289,"mainsB":81.80874286187289},{"card":"pc6","stepA":4.253467001020908,"stepB":3.028751000761986,"first":{"A":{"TAXI":0,"STOP":118.38,"HOLD":118.73,"LINEUP":120.75,"ROLL":125.72,"LIFTOFF":132.75,"CLIMB":137.53},"B":{"TAXI":0,"STOP":118.38,"HOLD":118.73,"LINEUP":120.75,"ROLL":125.68,"LIFTOFF":132.72,"CLIMB":137.5}},"liftX":[-174.58453733815813,-174.54543161365606],"taxiDev":0.013152828207722234,"dHdg":0,"dVg":0,"dMains":0,"dTail":0,"mainsA":79.91906270245295,"mainsB":79.91906270245295},{"card":"stol","stepA":3.8978890012949705,"stepB":3.144334999844432,"first":{"A":{"TAXI":0,"STOP":38.5,"HOLD":39.1,"ROLL":41.12,"LIFTOFF":53.02,"CLIMB":66.37,"CROSSWIND":96.48,"DOWNWIND":136.65},"B":{"TAXI":0,"STOP":38.5,"HOLD":39.1,"ROLL":41.12,"LIFTOFF":53.02,"CLIMB":66.37,"CROSSWIND":96.48,"DOWNWIND":136.65}},"liftX":[-228.99460076586954,-228.99485555526368],"taxiDev":0.00022544473944791947,"dHdg":0.0021877002308386346,"dVg":0.00009412977312539539,"dMains":0.001018970795257701,"dTail":0.0009204284709838362,"mainsA":78.73211624359483,"mainsB":78.73216580195411},{"card":"arch","stepA":6.928441001102328,"stepB":5.436462000012398,"first":{"A":{"TAXI":0,"STOP":47.5,"HOLD":47.6,"ROLL":49.62,"ABORT":56.63,"STOPPED":56.67},"B":{"TAXI":0,"STOP":47.5,"HOLD":47.6,"ROLL":49.62,"ABORT":56.63,"STOPPED":56.67}},"liftX":[null,null],"taxiDev":0.00011270662471107583,"dHdg":0.0013467803990681734,"dVg":0.00008231592563356926,"dMains":0.02735748296629481,"dTail":0.025166149557495743,"mainsA":81.7265940807841,"mainsB":81.7265607158887}]
+##### step 2 exit 0 (06:27:32)
+##### step 3: cd flyDiy && node tools/run_gates.js --all --no-build --jobs=2 --verbose --only=TAKEOFF,LINEUP,TAILWHEEL,MONOWHEEL,TAXICLEAR,PILOT,PILOTCANFLY,STOL,SOFTGROUND,SKIS,SKISARDENT,ROUGHWHEEL,AFB0220,CONTACT,DMGGEAR,GEAR,ULTRALIGHT,WILGAGEAR,DMGFABRIC,FLIGHTQ,ROUNDTRIP,SIMWORKER (06:27:35)
+[run_gates] 0/27 jobs done · running DMGGEAR 30 s
+[run_gates] 0/27 jobs done · running DMGGEAR 60 s
+[run_gates] 0/27 jobs done · running DMGGEAR 90 s
+[run_gates] 0/27 jobs done · running DMGGEAR 120 s
+[run_gates] 0/27 jobs done · running DMGGEAR 150 s
+[run_gates] 0/27 jobs done · running DMGGEAR 180 s
+[run_gates] 0/27 jobs done · running DMGGEAR 210 s
+[run_gates] 0/27 jobs done · running DMGGEAR 240 s
+[run_gates] 0/27 jobs done · running DMGGEAR 270 s
+[run_gates] 0/27 jobs done · running DMGGEAR 300 s
+[run_gates] 0/27 jobs done · running DMGGEAR 330 s
+[run_gates] 0/27 jobs done · running DMGGEAR 360 s
+[run_gates] 0/27 jobs done · running DMGGEAR 390 s
+[run_gates] 0/27 jobs done · running DMGGEAR 420 s
+[run_gates] 0/27 jobs done · running DMGGEAR 450 s
+[run_gates] 0/27 jobs done · running DMGGEAR 480 s
+[run_gates] 0/27 jobs done · running DMGGEAR 510 s
+[run_gates] 0/27 jobs done · running DMGGEAR 541 s
+[run_gates] 0/27 jobs done · running DMGGEAR 571 s
+[run_gates] 0/27 jobs done · running DMGGEAR 601 s
+[run_gates] 0/27 jobs done · running DMGGEAR 631 s
+[run_gates] 0/27 jobs done · running DMGGEAR 661 s
+[run_gates] 0/27 jobs done · running DMGGEAR 691 s
+[run_gates] 0/27 jobs done · running DMGGEAR 721 s
+[run_gates] 0/27 jobs done · running DMGGEAR 751 s
+[run_gates] 0/27 jobs done · running DMGGEAR 781 s
+[run_gates] 0/27 jobs done · running DMGGEAR 811 s
+[run_gates] 0/27 jobs done · running DMGGEAR 841 s
+[run_gates] 0/27 jobs done · running DMGGEAR 871 s
+[run_gates] 0/27 jobs done · running DMGGEAR 901 s
+[run_gates] 0/27 jobs done · running DMGGEAR 931 s
+[run_gates] 0/27 jobs done · running DMGGEAR 961 s
+[run_gates] 0/27 jobs done · running DMGGEAR 991 s
+[run_gates] 0/27 jobs done · running DMGGEAR 1021 s
+[run_gates] 1/27 jobs done · running SKISARDENT 29 s, ROUNDTRIP 29 s
+[run_gates] 1/27 jobs done · running SKISARDENT 59 s, ROUNDTRIP 59 s
+[run_gates] 1/27 jobs done · running SKISARDENT 89 s, ROUNDTRIP 89 s
+[run_gates] 1/27 jobs done · running SKISARDENT 119 s, ROUNDTRIP 119 s
+[run_gates] 1/27 jobs done · running SKISARDENT 149 s, ROUNDTRIP 149 s
+##### step 2: kept from the first run (06:17-06:27Z, pushed then); not re-run after the pause for pl-way-2
+##### step 3: cd flyDiy && node tools/run_gates.js --all --no-build --jobs=2 --verbose --only=TAKEOFF,LINEUP,TAILWHEEL,MONOWHEEL,TAXICLEAR,PILOT,PILOTCANFLY,STOL,SOFTGROUND,SKIS,SKISARDENT,ROUGHWHEEL,AFB0220,CONTACT,DMGGEAR,GEAR,ULTRALIGHT,WILGAGEAR,DMGFABRIC,FLIGHTQ,ROUNDTRIP,SIMWORKER (11:42:20)
+[run_gates] 0/27 jobs done · running DMGGEAR 30 s
+[run_gates] 0/27 jobs done · running DMGGEAR 60 s
+[run_gates] 0/27 jobs done · running DMGGEAR 90 s
+[run_gates] 0/27 jobs done · running DMGGEAR 120 s
+[run_gates] 0/27 jobs done · running DMGGEAR 150 s
+[run_gates] 0/27 jobs done · running DMGGEAR 180 s
+[run_gates] 0/27 jobs done · running DMGGEAR 210 s
+[run_gates] 0/27 jobs done · running DMGGEAR 240 s
+[run_gates] 0/27 jobs done · running DMGGEAR 270 s
+[run_gates] 0/27 jobs done · running DMGGEAR 300 s
+[run_gates] 0/27 jobs done · running DMGGEAR 330 s
+[run_gates] 0/27 jobs done · running DMGGEAR 360 s
+[run_gates] 0/27 jobs done · running DMGGEAR 390 s
+[run_gates] 0/27 jobs done · running DMGGEAR 420 s
+[run_gates] 0/27 jobs done · running DMGGEAR 450 s
+[run_gates] 0/27 jobs done · running DMGGEAR 480 s
+[run_gates] 0/27 jobs done · running DMGGEAR 511 s
+[run_gates] 0/27 jobs done · running DMGGEAR 541 s
+[run_gates] 0/27 jobs done · running DMGGEAR 571 s

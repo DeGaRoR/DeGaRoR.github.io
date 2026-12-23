@@ -50,3 +50,24 @@ arch     | 6.928 -> 5.436 (-21.5 %) | 47.6/47.6 | -/- | 49.62/49.62 | -/- | -/- 
 [run_gates] 1/27 jobs done · running SKISARDENT 89 s, ROUNDTRIP 89 s
 [run_gates] 1/27 jobs done · running SKISARDENT 119 s, ROUNDTRIP 119 s
 [run_gates] 1/27 jobs done · running SKISARDENT 149 s, ROUNDTRIP 149 s
+##### step 2: kept from the first run (06:17-06:27Z, pushed then); not re-run after the pause for pl-way-2
+##### step 3: cd flyDiy && node tools/run_gates.js --all --no-build --jobs=2 --verbose --only=TAKEOFF,LINEUP,TAILWHEEL,MONOWHEEL,TAXICLEAR,PILOT,PILOTCANFLY,STOL,SOFTGROUND,SKIS,SKISARDENT,ROUGHWHEEL,AFB0220,CONTACT,DMGGEAR,GEAR,ULTRALIGHT,WILGAGEAR,DMGFABRIC,FLIGHTQ,ROUNDTRIP,SIMWORKER (11:42:20)
+[run_gates] 0/27 jobs done · running DMGGEAR 30 s
+[run_gates] 0/27 jobs done · running DMGGEAR 60 s
+[run_gates] 0/27 jobs done · running DMGGEAR 90 s
+[run_gates] 0/27 jobs done · running DMGGEAR 120 s
+[run_gates] 0/27 jobs done · running DMGGEAR 150 s
+[run_gates] 0/27 jobs done · running DMGGEAR 180 s
+[run_gates] 0/27 jobs done · running DMGGEAR 210 s
+[run_gates] 0/27 jobs done · running DMGGEAR 240 s
+[run_gates] 0/27 jobs done · running DMGGEAR 270 s
+[run_gates] 0/27 jobs done · running DMGGEAR 300 s
+[run_gates] 0/27 jobs done · running DMGGEAR 330 s
+[run_gates] 0/27 jobs done · running DMGGEAR 360 s
+[run_gates] 0/27 jobs done · running DMGGEAR 390 s
+[run_gates] 0/27 jobs done · running DMGGEAR 420 s
+[run_gates] 0/27 jobs done · running DMGGEAR 450 s
+[run_gates] 0/27 jobs done · running DMGGEAR 480 s
+[run_gates] 0/27 jobs done · running DMGGEAR 511 s
+[run_gates] 0/27 jobs done · running DMGGEAR 541 s
+[run_gates] 0/27 jobs done · running DMGGEAR 571 s
