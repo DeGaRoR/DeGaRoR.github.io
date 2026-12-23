@@ -36,7 +36,20 @@ else if (a[0] === '--why') {
   console.log('WHY ' + id + ': ' + out.length + (out.length >= 40 ? '+' : '') + ' paths differ' + (out.length ? '\n  ' + out.join('\n  ') : ''));
 }
 else if (a[0] === '--dump') { const BJ = require(path.join(T, '_bake_joined.js')); console.log(JSON.stringify(BJ.bakeJoined(specOf(a[1])).spec)); }
-else if (a[0] === '--seq') { for (const id of ids()) console.log(fp(id)); }
+else if (a[0] === '--seq') {
+  // PROBE_CLEAR (diagnostic only): before each card, 'datum' deletes the page's CAGE_DATUM and FLYDIY_CG_MODEL (the
+  // previous build's measurements the layers read); 'all' deletes every window key a previous build added (the keys
+  // the context had after loadPanel are kept)
+  const CL = process.env.PROBE_CLEAR || '', L = ids();
+  const SH = require(path.join(T, '_scene_headless.js')), W = SH.context().ctx, base = new Set(Object.keys(W));
+  const added = new Set();
+  for (const id of L) {
+    if (CL === 'datum') { delete W.CAGE_DATUM; delete W.FLYDIY_CG_MODEL; }
+    if (CL === 'all') for (const k of Object.keys(W)) if (!base.has(k)) { added.add(k); try { delete W[k]; } catch (e) {} }
+    console.log(fp(id));
+  }
+  if (CL === 'all') console.error('ADDED ' + [...added].sort().join(' '));
+}
 else {
   const L = ids(), self = __filename, alone = {}, seq = {};
   for (const id of L) { const o = cp.execFileSync(process.execPath, ['--max-old-space-size=4096', self, '--one', id], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim().split('\n').pop(); alone[id] = o; }
