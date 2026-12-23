@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 16:08Z
+# WORKER-2 status, 2026-12-23 16:10Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -840,6 +840,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws550-5 (* Planes fleet fixes: PLANELISTS + CANDIDATES re-pinned by their owner on claude/planes-ws550-3 6fdf9cf21; checked: only _planelists_check.js and _candidates_check.js changed since e5ca41683, +6/-2; 5 gates --jobs=1) STARTED 15:55 here in a throwaway worktree (both lanes busy). (A first start at 15:4x was launched by mistake outside the task system; I stopped it within seconds and removed its worktree; nothing pushed.) Out claude/ci-results-ws550-5
 - ws550-5 DONE 16:04 here: claude/ci-results-ws550-5. 6fdf9cf21: PLANELISTS, FLEET, PLANEFICHE, COMMITHYGIENE PASS; CANDIDATES FAIL, branch only (master PASS), now on its own self-test: 'selftest the candidate opened without its reference: GREEN - the check is inert' (the re-pin made that row inert); the ws550-4 row is gone
 - ws553-a5 (HELPER-D): branch DERIVED by shard done, no kills: shards 0-16 PASS, shard 17 FAIL ('FAIL list:106 Spitfire (WIP)', '2 aeroplanes here: 1 the same in both modes, 1 differ (list:106)'), pushed 14741c485. FLEET, BENCH, CANDIDATES PASS. Branch L5 done. Master L2-L5 running since 16:05; master DERIVED = shard 17 only (the branch's only red shard)
+- ws550-6 (* Planes fleet fixes: 6d627e3e3, garage.js only since 6fdf9cf21 (+12/-11); 9 gates --jobs=1, CANDIDATES' selftest lines in full) STARTED 16:10 here in a throwaway worktree. Out claude/ci-results-ws550-6
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
