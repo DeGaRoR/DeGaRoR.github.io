@@ -1,17 +1,18 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, idle
-- updated: 2026-12-23T05:37:27Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-23T06:13:10Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none
-- last progress: 05:37Z gliders-p4 DONE; all jobs done
+- running job: a0-reds2-1 (A0 Assist, LANDING: the reds release) HERE - card lines, then master 30bc6dbc9 for its reds
+- last progress: 06:13Z a0-reds2-1: 3/7 lines; 1/25 jobs done · running INSTANT 480 s, INSTANTREL/1 60 s
 - queue: empty
 
 ## With helpers / alongside
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
 - ws522-a (* Garage): CANCELLED 19:56Z by the requester (moved to WORKER-4 as ws522-ab); WORKER-7b told to drop it (it never got a container, so it never started)
 - NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
+- a0-reds2-1 (A0 Assist, LANDING, card 1c9c5bc43 + master 30bc6dbc9 for its reds): HERE since 06:05Z; out claude/ci-results-a0-reds2-1
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
