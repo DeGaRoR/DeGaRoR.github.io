@@ -1,6 +1,5 @@
-RUNNING pilot-bs-a - WS109 on bs0/bs1/bs2, one ref at a time (built locally each, build not committed)
-(amendment from * Pilot via WORKER-7, received ~15:08Z: skip bs0 if not started - bs0 was already running since 14:53Z, so it was kept and finished; then bs1, bs2)
-(change from * Pilot ~15:25Z: bs2 STOPPED mid-run - no verdict; bsA and bsB run instead)
+DONE pilot-bs-a - the student capsizes on w4 at bs1 (88cb560c7, up to c0efb2e30) and bsB (5acdf3ade, up to b180fa2d6); NO capsize at bs0 (26ee03a39, control) and bsA (8ac273385, up to b0569fd78); bs2 (eb951f339) STOPPED mid-run on the change, no verdict. => the capsize comes in after b0569fd78, at or before b180fa2d6.
+(bs0 kept: it was already running when the "skip bs0" amendment arrived ~15:08Z. bs2 stopped ~15:26Z on the change from * Pilot; bsA, bsB run instead.)
 
 == bs0 (26ee03a39a69bddd70ba46314a1c312d44e528ac): bs0_ws109.log
   '..' persona lines:
