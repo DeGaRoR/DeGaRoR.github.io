@@ -47,7 +47,10 @@ console.log('PLANE ' + plane + ' ' + FILES[plane] + ' mass ' + f(sim.totalM, 0) 
 
 // the place and the direction (as the page: placeAtLineup on the start field)
 function lineUp(a, x, z, hdg) { sim.reset(0); C.placeAtLineup(sim, a, { x, z, hdg }, W, def.refs); for (let i = 0; i < 120; i++) sim.step(1 / 60); }
-const ap = C.makePilot(sim, def, W);
+// (the machine sheet handed as pilot_trace and the page do: without it the glider's field choice took a 15:1 stand-in and
+//  found the Glider Field out of reach - * Pilot, 23 Dec)
+let shk = null;
+const ap = C.makePilot(sim, def, W, { shakedown: () => shk || (shk = C.genShakedown(def, { corners: false })) });
 let line = null, car = null, D = null, drv = null, hands = null, pushF = null, start = null, x0 = 0, z0 = 0;
 const engOff = () => { if (sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'off' }); };
 if (mode === 'self') {
