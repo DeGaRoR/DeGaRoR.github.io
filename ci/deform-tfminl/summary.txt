@@ -1,1 +1,42 @@
-INTERIM
+DONE deform-tfminl: LS4 E (minL 0.2) and F (minL 0.3) both CONVERGE at round 0, but this exposes the real ask: VX-S6T r 9.04 (E) / 8.98 (F), vs 1.05 in B (unconverged) and 6.04 in A. Sized: first break 7.01 / 7.02 g (ult 7.95, unchanged from B's 7.02), atCap 2 / 2 (VX-S6T L/R, r 1.86 / 2.04), stillUnder 25 / 27 (rises again at round 5), +21.34 / +22.31 kg; 1 unconverged case reappears in sized rounds 2-3 (E) / 3 (F). Beaver E = Beaver B to the bit (same map sha 57f3609be06f458d).
+
+Side: 6c2cdc8f1a (origin/claude/deform-sizing-wip), built ca19d5daef0f, uncommitted. Per plane x variant, one process each: rr.js (unsized ratios + certificate), tools/_size_probe.js
+--tol=1.02 --rounds=5 --cap=8 <rules> --mapdir, then sz2t.js --map <rules> (unsized and sized destroy). B (tailRootFrame=1, minL 0) was re-run ON THIS COMMIT as the reference;
+it reproduces deform-tailframe's B (3891dbec35) exactly on both planes (LS4 +19.50 kg, under 53/55/39/28/16/15; Beaver +10.75 kg, under 158/43/29/15/10/4).
+Files: tables.txt (everything per variant), out/<V>_<plane>/ (rr.json, sz_*.jsonl, map_*.json, d.json, logs).
+
+LS4 (ult 7.95)              A (deform-tailframe)   B (frame, minL 0)        E (minL 0.2: -4 VX ties)  F (minL 0.3: -VX, -VF)
+  beams                      492                    512                      508                       506
+  unconv round 0 (unsized)   none                   elevUpD, elevUpDuL/R     none                      none
+  unconv per sizing round    0,1,1,0,0,1            3,3,3,2,3,2              0,0,1,1,0,0               0,0,0,1,0,0
+  under per round            112,77,58,39,25,25     53,55,39,28,16,15        87,87,36,23,22,25         84,77,66,18,15,27
+  stillUnder / atCap         25 / 8                 15 / 0                   25 / 2                    27 / 2
+  atCap rows                 VX-S6T, VX-TPB, HF-S6T,  -                       VX-S6T L/R r 1.86         VX-S6T L/R r 2.04
+                             VX-TPT (elevUpDu*)                               (elevUpDuR)               (elevUpD)
+  kg (empty0 -> empty1)      219.27 -> 244.36       220.04 -> 239.54         220.01 -> 241.35          219.98 -> 242.29
+                             (+25.09)               (+19.50)                 (+21.34)                  (+22.31)
+  kgByClass                  wing 18.48 fit 5.75    wing 19.18 fit 0.19      wing 18.6 fit 2.23        wing 19.21 fit 2.44
+                             tail 0.64              tail 0.12                tail 0.43                 tail 0.57
+  first break unsized/sized  3.13 / 6.78            3.49 / 7.02              3.30 / 7.01               3.35 / 7.02
+  lets go unsized/sized      3.37 / 7.06            3.54 / 7.02              3.44 / 7.01               3.42 / 7.02
+  sized first broken         WB-S2BL 295 (wing fit) WB-S2BR 203 (wing fit)   WB-S2BL 294 (wing fit)    WB-S2BR 203 (wing fit)
+  watched asks, max r unsized (out/watched.txt style):
+    VX-S6T                   6.04                   1.05                     9.04                      8.98
+    HF-S6T                   2.70                   0.48                     2.93                      2.97
+    VX-TPB                   2.54                   0.52                     1.16                      1.15
+    VX-TPT                   2.04                   0.24                     1.57                      1.54
+    HB-HB                    1.28                   0.83                     0.75                      0.74
+  members past 1 unsized     116                    56                       90                        88
+
+Reading:
+ - The short ties are what breaks the elevator cases: dropping the 4 VX ties (0.17 m) alone (E) is enough; the certificate converges with no unconverged case at round 0.
+ - B's low tail asks were the unconverged solve, not the frame: once converged, VX-S6T (the fin's front-spar root fitting to the S6 top ring) is asked MORE than in A (r 9.0 vs 6.0),
+   now under elevUpDu* / flownRud, while VX-TPB / VX-TPT / HB-HB drop to about half of A's. HF-S6T stays about A's (2.9 vs 2.7). The frame (minus the short ties) still
+   unloads the stab root, but concentrates the fin's root on VX-S6T.
+ - Sizing does not converge in 5 rounds on E or F (25 / 27 still under, rising again at round 5); the at-cap pair is VX-S6T L/R (x8, still r 1.86 / 2.04). A --capfit or a
+   VX-S6T geometry change would be the next lever. A sized unconverged case comes back in 1-2 rounds (rounds 2-3), so the sized tail is close to the edge again.
+ - The sized LS4 still breaks first at 7.01-7.02 g in a wing-root fitting (WB-S2B), below ult 7.95 in every variant: the tail is not what limits the destroy.
+ - E vs F: dropping VF too (F) changes little (+1 kg, VX-S6T 2.04 at cap instead of 1.86, 2 more still under).
+LS4 E unsized destroy (asked if E converges): first member break 3.30 g (WB-WB 174, bond, tension), lets go 3.44 g; members past 1 unsized: 90
+  (top: VX-S6T 9.04 / 7.02, VR-TPB 2.98, VX-VF 2.94 / 2.87, HF-S6T 2.93 / 2.88 - full list in out/E_ls4/rr.json).
+Beaver E: beams 485 (no tie dropped: shortest 0.293 m), map sha, empty0/1, under per round, atCap, destroy identical to Beaver B on this commit, and to deform-tailframe's B.

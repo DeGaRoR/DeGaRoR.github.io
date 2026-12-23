@@ -1,8 +1,42 @@
 ============================== LS4
- B: NO VERDICT (rr True sz False d False)
- E: NO VERDICT (rr True sz True d False)
- F: NO VERDICT (rr True sz True d False)
+ B (tailRootFrame=1, tailRootFrameMinL=0): beams 512; certificate unconverged at round 0 (unsized, rr.js): elevUpD (conv 0.0028 res 0.58), elevUpDuL (conv 0.0250 res 1.30), elevUpDuR (conv 0.0250 res 1.30)
+    unconv per round (probe) [3, 3, 3, 2, 3, 2]; under per round [53, 55, 39, 28, 16, 15]  <-- RISES at round 1; stillUnder 15
+    empty0 220.04 -> empty1 239.54 kg (+19.50); sized 91; kgByClass {'fittings': 0.19, 'tail': 0.12, 'wing': 19.18, 'fuselage': 0}
+    atCap 0 
+    worst of the last round [['VR-TPB', 'fittings', 1.35, 'elevUpD'], ['VR-VR', 'tail', 1.22, 'elevUpD'], ['HF-HF', 'tail', 1.19, 'elevUpD'], ['HF-HF', 'tail', 1.16, 'elevUpD'], ['HF-HF', 'tail', 1.16, 'elevUpD']]
+    unsized ult 7.95 | first break 3.49 | BROKE AT 3.54 g (lets go 3.54) | first broken WB-WB b302 wing None tension
+    sized   ult 7.95 | first break 7.02 | BROKE AT 7.02 g (lets go 7.02) | first broken WB-S2BR b203 wing fitting tension
+    watched asks, max r unsized: HB-HB 0.83  HF-S6TL 0.48  HF-S6TR 0.48  VX-S6TL 1.05  VX-S6TR 1.05  VX-TPB 0.52  VX-TPT 0.24
+    members past 1 unsized: 56; the top 12: WB-WB 2.71 (bench/flownElev), WB-WB 2.65 (bench/flownElev), WB-WF 2.60 (flown/flownRud), WB-WF 2.48 (flown/flownRud), WB-WB 2.21 (bench/flownElev), WB-WB 2.18 (bench/flownElev), VX-S6BR 1.96 (flownRud/flownRud), VX-S6BL 1.96 (flownRud/flownRud), WR-WR 1.84 (flownElev/bench), WB-WB 1.84 (bench/flownElev), WB-WB 1.79 (bench/flownElev), WB-WB 1.74 (bench/flownElev)
+ E (tailRootFrame=1, tailRootFrameMinL=0.2): beams 508; certificate unconverged at round 0 (unsized, rr.js): none
+    unconv per round (probe) [0, 0, 1, 1, 0, 0]; under per round [87, 87, 36, 23, 22, 25]  <-- RISES at round 5; stillUnder 25
+    empty0 220.01 -> empty1 241.35 kg (+21.34); sized 113; kgByClass {'fittings': 2.23, 'tail': 0.43, 'wing': 18.6, 'fuselage': 0}
+    atCap 2 [['VX-S6TR', 'fittings', 1.86, 'elevUpDuR'], ['VX-S6TL', 'fittings', 1.86, 'elevUpDuR']]
+    worst of the last round [['VX-S6TR', 'fittings', 1.86, 'elevUpDuR'], ['VX-S6TL', 'fittings', 1.86, 'elevUpDuR'], ['VR-S6BL', 'fittings', 1.09, 'flownRud'], ['VR-S6BR', 'fittings', 1.09, 'flownRud'], ['HR-HR', 'tail', 1.06, 'elevUpD']]
+    unsized ult 7.95 | first break 3.30 | BROKE AT 3.44 g (lets go 3.44) | first broken WB-WB b174 wing bond tension
+    sized   ult 7.95 | first break 7.01 | BROKE AT 7.01 g (lets go 7.01) | first broken WB-S2BL b294 wing fitting tension
+    watched asks, max r unsized: HB-HB 0.75  HF-S6TL 2.93  HF-S6TR 2.93  VX-S6TL 9.04  VX-S6TR 9.04  VX-TPB 1.16  VX-TPT 1.57
+    members past 1 unsized: 90; the top 12: VX-S6TR 9.04 (elevUpDuR/flownRud), VX-S6TL 9.04 (elevUpDuR/flownRud), VX-S6TL 7.02 (flownRud/elevUpDuR), VX-S6TR 7.02 (flownRud/elevUpDuR), VR-TPB 2.98 (elevUpD/flown), VX-VF 2.94 (elevUpDuR/elevUpDuR), HF-S6TR 2.93 (elevUpDuL/elevUpDuL), HF-S6TL 2.93 (elevUpDuL/elevUpDuL), HF-S6TL 2.88 (elevUpDuL/elevUpDuL), HF-S6TR 2.88 (elevUpDuL/elevUpDuL), VX-VF 2.87 (elevUpDuR/elevUpDuR), WB-WB 2.78 (bench/flownElev)
+ F (tailRootFrame=1, tailRootFrameMinL=0.3): beams 506; certificate unconverged at round 0 (unsized, rr.js): none
+    unconv per round (probe) [0, 0, 0, 1, 0, 0]; under per round [84, 77, 66, 18, 15, 27]  <-- RISES at round 5; stillUnder 27
+    empty0 219.98 -> empty1 242.29 kg (+22.31); sized 110; kgByClass {'fittings': 2.44, 'tail': 0.57, 'wing': 19.21, 'fuselage': 0}
+    atCap 2 [['VX-S6TR', 'fittings', 2.04, 'elevUpD'], ['VX-S6TL', 'fittings', 2.04, 'elevUpD']]
+    worst of the last round [['VX-S6TR', 'fittings', 2.04, 'elevUpD'], ['VX-S6TL', 'fittings', 2.04, 'elevUpD'], ['VF-S6TL', 'fittings', 1.36, 'elevUpD'], ['VF-S6TR', 'fittings', 1.36, 'elevUpD'], ['VF-VX', 'tail', 1.32, 'elevUpD']]
+    unsized ult 7.95 | first break 3.35 | BROKE AT 3.42 g (lets go 3.42) | first broken WB-WB b303 wing None tension
+    sized   ult 7.95 | first break 7.02 | BROKE AT 7.02 g (lets go 7.02) | first broken WB-S2BR b203 wing fitting tension
+    watched asks, max r unsized: HB-HB 0.74  HF-S6TL 2.97  HF-S6TR 2.97  VX-S6TL 8.98  VX-S6TR 8.98  VX-TPB 1.15  VX-TPT 1.54
+    members past 1 unsized: 88; the top 12: VX-S6TR 8.98 (elevUpDuL/flownRud), VX-S6TL 8.98 (elevUpDuL/flownRud), VX-S6TL 7.05 (flownRud/elevUpDuL), VX-S6TR 7.05 (flownRud/elevUpDuL), VX-VF 3.12 (elevUpDuR/elevUpDuL), VX-VF 2.98 (elevUpDuR/elevUpDuL), HF-S6TR 2.97 (elevUpDuR/elevUpDuL), HF-S6TL 2.97 (elevUpDuR/elevUpDuL), VR-TPB 2.94 (elevUpD/flown), HF-S6TL 2.91 (elevUpDuR/elevUpDuL), HF-S6TR 2.91 (elevUpDuR/elevUpDuL), WB-WB 2.77 (bench/flownElev)
+ E vs B on this commit: map sha 81377335bfc61da7 vs dcfc138dfb674844 -> DIFFERENT
 ============================== Beaver
+ B (tailRootFrame=1, tailRootFrameMinL=0): beams 485; certificate unconverged at round 0 (unsized, rr.js): none
+    unconv per round (probe) [0, 0, 0, 0, 0, 0]; under per round [158, 43, 29, 15, 10, 4]; stillUnder 4
+    empty0 1116.26 -> empty1 1127.01 kg (+10.75); sized 162; kgByClass {'fittings': 3.9, 'tail': 6.84, 'wing': 0, 'fuselage': 0}
+    atCap 4 [['HB-HB', 'tail', 1.22, 'elevUpD'], ['VX-S7TL', 'fittings', 1.19, 'rudRA'], ['VX-S7TR', 'fittings', 1.19, 'rudRA'], ['HR-HR', 'tail', 1.16, 'elevDownD']]
+    worst of the last round [['HB-HB', 'tail', 1.22, 'elevUpD'], ['VX-S7TL', 'fittings', 1.19, 'rudRA'], ['VX-S7TR', 'fittings', 1.19, 'rudRA'], ['HR-HR', 'tail', 1.16, 'elevDownD']]
+    unsized ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension
+    sized   ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension
+    watched asks, max r unsized: HB-HB 5.79  VX-TPB 2.29  VX-TPT 2.15
+    members past 1 unsized: 158; the top 12: HR-HR 7.25 (flownElev/elevDownD), VX-S7BR 6.49 (flownRud/flownRud), VX-S7BL 6.49 (flownRud/flownRud), VX-S7BL 6.09 (flownRud/flownRud), VX-S7BR 6.09 (flownRud/flownRud), HB-HB 5.79 (elevDownD/elevUpD), VX-S7TL 5.64 (flownRud/flownRud), VX-S7TR 5.64 (flownRud/flownRud), HR-HF 4.99 (elevUpD/elevDownD), HR-HF 4.99 (elevUpD/elevDownD), HF-HF 4.56 (elevUpD/flownElev), HTL-S7TL 4.00 (elevUpDuL/elevDownDuR)
  E (tailRootFrame=1, tailRootFrameMinL=0.2): beams 485; certificate unconverged at round 0 (unsized, rr.js): none
     unconv per round (probe) [0, 0, 0, 0, 0, 0]; under per round [158, 43, 29, 15, 10, 4]; stillUnder 4
     empty0 1116.26 -> empty1 1127.01 kg (+10.75); sized 162; kgByClass {'fittings': 3.9, 'tail': 6.84, 'wing': 0, 'fuselage': 0}
@@ -12,3 +46,4 @@
     sized   ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension
     watched asks, max r unsized: HB-HB 5.79  VX-TPB 2.29  VX-TPT 2.15
     members past 1 unsized: 158; the top 12: HR-HR 7.25 (flownElev/elevDownD), VX-S7BR 6.49 (flownRud/flownRud), VX-S7BL 6.49 (flownRud/flownRud), VX-S7BL 6.09 (flownRud/flownRud), VX-S7BR 6.09 (flownRud/flownRud), HB-HB 5.79 (elevDownD/elevUpD), VX-S7TL 5.64 (flownRud/flownRud), VX-S7TR 5.64 (flownRud/flownRud), HR-HF 4.99 (elevUpD/elevDownD), HR-HF 4.99 (elevUpD/elevDownD), HF-HF 4.56 (elevUpD/flownElev), HTL-S7TL 4.00 (elevUpDuL/elevDownDuR)
+ E vs B on this commit: map sha 57f3609be06f458d vs 57f3609be06f458d -> IDENTICAL (map, empty0/1, under per round, first breaks)
