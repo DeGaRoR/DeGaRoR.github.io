@@ -1,4 +1,13 @@
-RUNNING ws547-1: 2 lines done
+RUNNING ws547-1: lines 1 and 3 done (A 822c4ab48); line 2 (the core tier, then B 5a71de4a3 for its reds) follows as its own long job, on this same branch
+
+ws547-1 (Livery: the Performance page and the Cooling revamp): each ref checked out detached, HEAD written to meta.txt (HEADCHECK), node flyDiy/tools/build.js (not committed). Run from flyDiy/, a push after each line.
+HEADCHECK git rev-parse HEAD = 822c4ab48407b5d79f003dab97dbb4d30036b600 = the job's ref 822c4ab48407b5d79f003dab97dbb4d30036b600
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T02:22:54Z)
+=== build exit=0
+LINE 1 start 02:22:57: A 822c4ab48 (built above), from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=PHYSPAGES,PLANEFICHE,MEDIA,COMMITHYGIENE,SNAPSHOTS,SIMWORKER
+LINE 1 exit 1
+LINE 3 start 02:25:19: A, from flyDiy/: node tools/fiche_physics_bake.js --perf (stdout: bake_stdout.txt), then every changed media/fiches/**/physics.json and media/fiches/index.json into ci/ws547-1/bake/ with the same paths
+LINE 3 exit 0
 
 # line 1, A 822c4ab48: PHYSPAGES, PLANEFICHE, MEDIA, COMMITHYGIENE, SNAPSHOTS, SIMWORKER (each GATE line, every FAIL row word for word):
   GATE MEDIA: PASS
