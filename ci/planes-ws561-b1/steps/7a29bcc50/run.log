@@ -1,3 +1,4 @@
 HEAD checked 7a29bcc502ad22886381d778186c86bde3673e94
 build exit 0
 probe exit 0
+arch exit 1

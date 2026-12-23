@@ -1,3 +1,13 @@
   Archaeopteryx-alike: flies the DRAWN tail
   ok     Archaeopteryx-alike: clamp did not bite the declared span
   ok     Archaeopteryx-alike: clamp did not bite the declared chord
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 8.8/22 · Vs 12.7/16 · wingLoad 16.0/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — capsized
+  ok     Archaeopteryx-alike: full stop inside 900 s
+           16.8 s  rotate-pull  the nose will not come up at 13.9 m/s on the stop - full back stick
+           25 s  rejected-takeoff  not accelerating (-0.74 m/s^2 at V=10.1) — thrust is going nowhere
+           26.6 s  capsized  on its back in ABORT at 4.9 m/s (bank -95 deg)
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)
