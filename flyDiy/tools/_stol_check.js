@@ -26,6 +26,13 @@
 //     (metal and cub SAME). Re-taken whole on master 99a97bb1b, its lap included; every other record untouched
 //     (the record says what master does, not that the fin is right: the fin flown where it is drawn, * Planes' step 1,
 //     asks/FIN-height-and-jet.md, will move it again)
+// NOSE-LEG WS-516 (Deform, 23 Dec, A0's go): the 18 records with a nose contact ahead of the mains re-taken, their 4-s
+//   flight (`fly`) ONLY - every other byte of the fixture is master's (W4 deform-w4-nosecap minimal_repin: 18 paths,
+//   /cards/<c>/fly and /builds/metal/fly). The nose leg damped on the mass it carries moves the 4-s roll of every tricycle
+//   (c172 caravan rv roadster pusherPod etrainer ttail vtail mw5 archaeopteryx da62 twinBush skymaster p38 pushPull trimotor
+//   fourEngine, the metal build); every taildragger and float record bit-identical (deform-w4-nosestol). Sizes: most 0.003-
+//   0.17 m, rv 0.43 m / 1.7 deg, the archaeopteryx 3 mm / 0.009 deg, the metal build 1.1 m / 9.8 deg of yaw on its roll
+//   (fpFly's aileron at 2 s); def, drawing and the design check identical on all 40
 // The spec rows the capture writes differently (cage frLeanCap, boomRound(At), finVentralLand, cw_keel/deck rows at 0
 // dropped; tail.ctl / stabUp / stabDn null) are the absent keys GEN_CAGE_ROW_NEUTRAL already strips: neutral.
 //
