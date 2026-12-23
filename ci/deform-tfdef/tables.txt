@@ -1,4 +1,4 @@
-validated A +101.57 kg (+0.84 %, 9) / K +81.42 kg (+0.67 %, 9); user A +0.00 kg (+0.00 %, 0) / K +0.00 kg (+0.00 %, 0); NO VERDICT ls4_2026-11 A, ls4_2026-11 K, beaver_2026-12-04 A, beaver_2026-12-04 K, chinook_modified_2026-12-04 A, chinook_modified_2026-12-04 K, chinook_stol_2026-12-04 A, chinook_stol_2026-12-04 K, christen_eagle_2026-12-04 A, christen_eagle_2026-12-04 K, garage_touring_prototype_2026-12-04 A, garage_touring_prototype_2026-12-04 K, lazair_2026-12-04 A, lazair_2026-12-04 K, minimax_2026-12-04 A, minimax_2026-12-04 K, pa28_cherokee_2026-12-04 A, pa28_cherokee_2026-12-04 K, pipistrel_starter_2026-12-04 A, pipistrel_starter_2026-12-04 K, risen_2026-12-04 A, risen_2026-12-04 K, spitfire_wip_2026-12-04 A, spitfire_wip_2026-12-04 K
+validated A +126.66 kg (+1.03 %, 10) / K +102.76 kg (+0.84 %, 10); user A +18.36 kg (+1.41 %, 2) / K +14.01 kg (+1.07 %, 2); NO VERDICT chinook_stol_2026-12-04 A, chinook_stol_2026-12-04 K, christen_eagle_2026-12-04 A, christen_eagle_2026-12-04 K, garage_touring_prototype_2026-12-04 A, garage_touring_prototype_2026-12-04 K, lazair_2026-12-04 A, lazair_2026-12-04 K, minimax_2026-12-04 A, minimax_2026-12-04 K, pa28_cherokee_2026-12-04 A, pa28_cherokee_2026-12-04 K, pipistrel_starter_2026-12-04 A, pipistrel_starter_2026-12-04 K, risen_2026-12-04 A, risen_2026-12-04 K, spitfire_wip_2026-12-04 A, spitfire_wip_2026-12-04 K
 
 cub_2026-09-20_corrected                 sized 1st break A 6.01 K 6.01 (ult 5.70) | kg A +0.79 K +0.77 | atCap A 0 K 0 | stillUnder A 0 K 0 | unconv(max/round) A 0 K 0
 jodel_2026-09-20_corrected               sized 1st break A 6.01 K 6.01 (ult 5.70) | kg A +0.16 K +0.15 | atCap A 0 K 0 | stillUnder A 0 K 0 | unconv(max/round) A 0 K 0
@@ -9,6 +9,9 @@ camel_2026-10                            sized 1st break A 6.17 K 6.17 (ult 5.70
 tigermoth_2026-10                        sized 1st break A 6.08 K 5.95 (ult 5.70) | kg A +0.32 K +0.30 | atCap A 0 K 0 | stillUnder A 0 K 0 | unconv(max/round) A 0 K 0
 archaeopteryx_2026-11-10                 sized 1st break A 6.02 K 6.02 (ult 5.70) | kg A +1.78 K +1.75 | atCap A 0 K 0 | stillUnder A 8 K 8 | unconv(max/round) A 0 K 0
 pc6_drafting_2026-11-11                  sized 1st break A 6.12 K 6.12 (ult 5.70) | kg A +17.72 K +17.67 | atCap A 3 K 1 | stillUnder A 3 K 9 | unconv(max/round) A 0 K 0
+ls4_2026-11                              sized 1st break A 6.78 K 7.01 (ult 7.95) | kg A +25.09 K +21.34 | atCap A 8 K 2 | stillUnder A 25 K 25 | unconv(max/round) A 1 K 1
+beaver_2026-12-04                        sized 1st break A 6.02 K 6.02 (ult 5.70) | kg A +14.69 K +10.75 | atCap A 8 K 4 | stillUnder A 8 K 4 | unconv(max/round) A 0 K 0
+chinook_modified_2026-12-04              sized 1st break A 5.94 K 5.94 (ult 5.70) | kg A +3.67 K +3.26 | atCap A 0 K 0 | stillUnder A 14 K 12 | unconv(max/round) A 3 K 3
 
 == builds/cub_2026-09-20_corrected.json [validated]   ties: beams A 404, frame 424 (+20), K 422; shortest tie 0.146 m; minL 0.18 drops 2: HB-S6BR 0.146, HB-S6BL 0.146
   A: beams 404; unconv round 0 (rr) none; unconv per round [0, 0, 0]; under per round [16, 6, 0]; stillUnder 0
@@ -144,19 +147,54 @@ pc6_drafting_2026-11-11                  sized 1st break A 6.12 K 6.12 (ult 5.70
      sized   ult 5.70 | first break 6.12 | BROKE AT 6.16 g (lets go 6.16) | first broken S1BR-WF b163 wing fitting tension
   K vs A: frame alone (empty0) +1.43 kg; sized kg +17.67 vs +17.72; sized first break 6.12 vs 6.12 (ult 5.70); lets go 6.16 vs 6.16; atCap 1 vs 3; stillUnder 9 vs 3; unconv round 0 0 vs 0, max per round 0 vs 0
 == builds/candidates/ls4_2026-11.json [validated]   ties: beams A 492, frame 512 (+20), K 508; shortest tie 0.122 m; minL 0.18 drops 4: VX-S6BL 0.168, VX-S6BR 0.122, VX-S6BL 0.122, VX-S6BR 0.168
-  A: NO VERDICT YET / FAILED (rr True sz True d False)
-  K: NO VERDICT YET / FAILED (rr True sz True d False)
+  A: beams 492; unconv round 0 (rr) none; unconv per round [0, 1, 1, 0, 0, 1]; under per round [112, 77, 58, 39, 25, 25]; stillUnder 25
+     empty0 219.27 -> empty1 244.36 kg (+25.09, +11.44 %); sized 141; kgByClass {'fittings': 5.75, 'tail': 0.64, 'wing': 18.48, 'fuselage': 0}
+     REALBAND real empty 238 kg: before -7.9 %, after +2.7 %
+     atCap 8 [['VX-S6TR', 'fittings', 1.79, 'elevUpDuR'], ['VX-S6TL', 'fittings', 1.79, 'elevUpDuR'], ['VX-TPB', 'fittings', 1.29, 'elevUpDuL'], ['VX-TPB', 'fittings', 1.29, 'elevUpDuL'], ['HF-S6TL', 'fittings', 1.08, 'elevUpDuL'], ['HF-S6TR', 'fittings', 1.08, 'elevUpDuL'], ['VX-TPT', 'fittings', 1.06, 'elevUpDuR'], ['VX-TPT', 'fittings', 1.06, 'elevUpDuR']]
+     worst of the last round [['VX-S6TR', 'fittings', 1.79, 'elevUpDuR'], ['VX-S6TL', 'fittings', 1.79, 'elevUpDuR'], ['VX-TPB', 'fittings', 1.29, 'elevUpDuL'], ['VX-TPB', 'fittings', 1.29, 'elevUpDuL'], ['WB-WF', 'wing', 1.12, 'flown']]
+     unsized ult 7.95 | first break 3.13 | BROKE AT 3.37 g (lets go 3.37) | first broken WB-WB b303 wing None tension
+     sized   ult 7.95 | first break 6.78 | BROKE AT 7.06 g (lets go 7.06) | first broken WB-S2BL b295 wing fitting tension
+  K: beams 508; unconv round 0 (rr) none; unconv per round [0, 0, 1, 1, 0, 0]; under per round [87, 87, 36, 23, 22, 25]  <-- RISES at round 5; stillUnder 25
+     empty0 220.01 -> empty1 241.35 kg (+21.34, +9.70 %); sized 113; kgByClass {'fittings': 2.23, 'tail': 0.43, 'wing': 18.6, 'fuselage': 0}
+     REALBAND real empty 238 kg: before -7.6 %, after +1.4 %
+     atCap 2 [['VX-S6TR', 'fittings', 1.86, 'elevUpDuR'], ['VX-S6TL', 'fittings', 1.86, 'elevUpDuR']]
+     worst of the last round [['VX-S6TR', 'fittings', 1.86, 'elevUpDuR'], ['VX-S6TL', 'fittings', 1.86, 'elevUpDuR'], ['VR-S6BL', 'fittings', 1.09, 'flownRud'], ['VR-S6BR', 'fittings', 1.09, 'flownRud'], ['HR-HR', 'tail', 1.06, 'elevUpD']]
+     unsized ult 7.95 | first break 3.30 | BROKE AT 3.44 g (lets go 3.44) | first broken WB-WB b174 wing bond tension
+     sized   ult 7.95 | first break 7.01 | BROKE AT 7.01 g (lets go 7.01) | first broken WB-S2BL b294 wing fitting tension
+  K vs A: frame alone (empty0) +0.74 kg; sized kg +21.34 vs +25.09; sized first break 7.01 vs 6.78 (ult 7.95); lets go 7.01 vs 7.06; atCap 2 vs 8; stillUnder 25 vs 25; unconv round 0 0 vs 0, max per round 1 vs 1
 == builds/player/beaver_2026-12-04.json [user]   ties: beams A 465, frame 485 (+20), K 485; shortest tie 0.293 m; minL 0.18 drops 0
-  A: NO VERDICT YET / FAILED (rr True sz False d False)
-  K: NO VERDICT YET / FAILED (rr False sz False d False)
+  A: beams 465; unconv round 0 (rr) none; unconv per round [0, 0, 0, 0, 0, 0]; under per round [166, 46, 36, 17, 9, 8]; stillUnder 8
+     empty0 1115.42 -> empty1 1130.11 kg (+14.69, +1.32 %); sized 168; kgByClass {'fittings': 5.88, 'tail': 8.79, 'wing': 0, 'fuselage': 0}
+     atCap 8 [['VX-TPB', 'fittings', 2.95, 'flownRud'], ['VX-TPB', 'fittings', 2.95, 'flownRud'], ['VX-TPT', 'fittings', 1.87, 'flownRud'], ['VX-TPT', 'fittings', 1.87, 'flownRud'], ['VX-S7TR', 'fittings', 1.14, 'flownRud'], ['VX-S7TL', 'fittings', 1.14, 'flownRud'], ['HR-HR', 'tail', 1.13, 'elevDownD'], ['HB-HB', 'tail', 1.1, 'elevUpD']]
+     worst of the last round [['VX-TPB', 'fittings', 2.95, 'flownRud'], ['VX-TPB', 'fittings', 2.95, 'flownRud'], ['VX-TPT', 'fittings', 1.87, 'flownRud'], ['VX-TPT', 'fittings', 1.87, 'flownRud'], ['VX-S7TR', 'fittings', 1.14, 'flownRud']]
+     unsized ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension
+     sized   ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension
+  K: beams 485; unconv round 0 (rr) none; unconv per round [0, 0, 0, 0, 0, 0]; under per round [158, 43, 29, 15, 10, 4]; stillUnder 4
+     empty0 1116.26 -> empty1 1127.01 kg (+10.75, +0.96 %); sized 162; kgByClass {'fittings': 3.9, 'tail': 6.84, 'wing': 0, 'fuselage': 0}
+     atCap 4 [['HB-HB', 'tail', 1.22, 'elevUpD'], ['VX-S7TL', 'fittings', 1.19, 'rudRA'], ['VX-S7TR', 'fittings', 1.19, 'rudRA'], ['HR-HR', 'tail', 1.16, 'elevDownD']]
+     worst of the last round [['HB-HB', 'tail', 1.22, 'elevUpD'], ['VX-S7TL', 'fittings', 1.19, 'rudRA'], ['VX-S7TR', 'fittings', 1.19, 'rudRA'], ['HR-HR', 'tail', 1.16, 'elevDownD']]
+     unsized ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension
+     sized   ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension
+  K vs A: frame alone (empty0) +0.84 kg; sized kg +10.75 vs +14.69; sized first break 6.02 vs 6.02 (ult 5.70); lets go 6.02 vs 6.02; atCap 4 vs 8; stillUnder 4 vs 8; unconv round 0 0 vs 0, max per round 0 vs 0
 == builds/player/chinook_modified_2026-12-04.json [user]   ties: beams A 422, frame 442 (+20), K 440; shortest tie 0.155 m; minL 0.18 drops 2: HR-S6TR 0.155, HR-S6TL 0.155
-  A: NO VERDICT YET / FAILED (rr False sz False d False)
-  K: NO VERDICT YET / FAILED (rr False sz False d False)
+  A: beams 422; unconv round 0 (rr) none; unconv per round [0, 1, 0, 3, 3, 3]; under per round [36, 15, 12, 16, 10, 14]  <-- RISES at round 3,5; stillUnder 14
+     empty0 188.35 -> empty1 192.02 kg (+3.67, +1.95 %); sized 41; kgByClass {'fittings': 1.37, 'tail': 0.28, 'wing': 0.25, 'fuselage': 1.77}
+     atCap 0 
+     worst of the last round [['HR-S6TL', 'fittings', 1.43, 'elevDownDuR'], ['HR-S6TR', 'fittings', 1.43, 'elevDownDuR'], ['HR-S6BL', 'fittings', 1.3, 'elevDownDuR'], ['HR-S6BR', 'fittings', 1.3, 'elevDownDuR'], ['HB-S6BL', 'fittings', 1.2, 'elevDownDuR']]
+     unsized ult 5.70 | first break 6.24 | BROKE AT 6.24 g (lets go 6.24) | first broken JS-WR b137 wing fitting tension
+     sized   ult 5.70 | first break 5.94 | BROKE AT 5.94 g (lets go 5.94) | first broken S1BR-WF b143 wing fitting tension
+  K: beams 440; unconv round 0 (rr) none; unconv per round [0, 2, 2, 2, 3, 3]; under per round [34, 27, 23, 19, 13, 12]; stillUnder 12
+     empty0 189.13 -> empty1 192.39 kg (+3.26, +1.72 %); sized 39; kgByClass {'fittings': 1.08, 'tail': 0.36, 'wing': 0.05, 'fuselage': 1.77}
+     atCap 0 
+     worst of the last round [['HF-HR', 'tail', 1.22, 'elevDownDuL'], ['HF-HR', 'tail', 1.22, 'elevDownDuL'], ['HR-HB', 'tail', 1.18, 'elevDownD'], ['HR-HB', 'tail', 1.18, 'elevDownD'], ['HF-HB', 'tail', 1.16, 'elevDownD']]
+     unsized ult 5.70 | first break 5.94 | BROKE AT 5.94 g (lets go 5.94) | first broken S1BR-WF b143 wing fitting tension
+     sized   ult 5.70 | first break 5.94 | BROKE AT 5.94 g (lets go 5.94) | first broken S1BR-WF b143 wing fitting tension
+  K vs A: frame alone (empty0) +0.78 kg; sized kg +3.26 vs +3.67; sized first break 5.94 vs 5.94 (ult 5.70); lets go 5.94 vs 5.94; atCap 0 vs 0; stillUnder 12 vs 14; unconv round 0 0 vs 0, max per round 3 vs 3
 == builds/player/chinook_stol_2026-12-04.json [user]   ties: beams A 422, frame 442 (+20), K 442; shortest tie 0.270 m; minL 0.18 drops 0
-  A: NO VERDICT YET / FAILED (rr False sz False d False)
-  K: NO VERDICT YET / FAILED (rr False sz False d False)
+  A: NO VERDICT YET / FAILED (rr True sz False d False)
+  K: NO VERDICT YET / FAILED (rr True sz False d False)
 == builds/player/christen_eagle_2026-12-04.json [user]   ties: beams A 646, frame 666 (+20), K 666; shortest tie 0.182 m; minL 0.18 drops 0
-  A: NO VERDICT YET / FAILED (rr False sz False d False)
+  A: NO VERDICT YET / FAILED (rr True sz False d False)
   K: NO VERDICT YET / FAILED (rr False sz False d False)
 == builds/player/garage_touring_prototype_2026-12-04.json [user]   ties: beams A 470, frame 490 (+20), K 490; shortest tie 0.307 m; minL 0.18 drops 0
   A: NO VERDICT YET / FAILED (rr False sz False d False)
