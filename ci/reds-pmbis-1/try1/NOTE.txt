@@ -1,0 +1,1 @@
+try 1 (17:01:40-17:14Z) was stopped by WORKER-10 for the ready candidate snow-detail-1, after its BAD end probe (exit 1, 6 REGRESSED cub:HOME). The bisect restarted from scratch at 17:54:09Z: the files above try1/ are the restart.
