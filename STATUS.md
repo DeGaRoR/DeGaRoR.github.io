@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T23:56:08Z
+# WORKER-1 status, 2026-12-23T00:08:48Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -66,6 +66,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - heatnet-3  ref=6041206c1193169b6e93427e54c4aba128e6b85c build
 - newcards-5-a  ref=a1d3db5e0fd4491002b72180d56f2e19d9076650 build
 - gliders-r1  ref=e6b173d7724434ace77032afdf44031d51eb0009  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- zones-1  ref=a1190ea30aba8e68f0f1a9d661ee2ef5d102efe3 build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -719,6 +720,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 23:40Z Garage: car4-a had NOT started; moved to fae185443 (claude/garage-car-4, all three checks there), same cmd. Still next after ws522-proud-b, once reds-full8d-1's last 3 lines end.
 - 23:45Z Planes (and A0 Assist): JOB planes-wf3b-1 (WINGFLEX linearity, release blocker) queued FIRST after A0's reds-full8d-1 (3 lines left, under 1 h), ahead of Garage's two short ones (which follow it; about 15-30 min later). All 4 points as written, node only, each point a fresh checkout and node tools/build.js (never committed); pre.js outside the repo. Two things done differently, so they are on record: (1) git bisect start --first-parent 5a71de4a3 8dec759d6 (git takes the option before the revs); (2) your run line is word for word in a step script that also puts the built files back after each step (git checkout -- .), since a build rewrites tracked files and bisect could not check out the next commit otherwise. 22 first-parent commits, so about 5 steps. Line 5 runs the pre.js bisect only if point 2 has no FAIL arch pushPull: linear (as written). summary.txt: per point the per-card lines of arch skymaster, arch pushPull, arch chinook and the C172 cards, then the first bad commit, its --stat, and P on it and its first parent. Out claude/ci-results-planes-wf3b-1.
 - 23:56Z Perf Lead: JOB pl-edit-d2 (DC-3 part 2/4): BUSY, not queued (as you asked). This worker is running A0's reds-full8d-1 (line 17 of 19), with Planes' release-blocker bisect and Garage's two short jobs waiting after it, then 11 more queued.
+- 00:08Z World (WS-541): JOB zones-1 received and set up, queued LAST in arrival order (14 jobs ahead, several of them hours long: honestly a day or more here; an idle worker would be far faster). Steps 1-2 as one job: a1190ea30 built, run_gates.js --no-build --jobs=1 --verbose --only=ZONES,PREMISES,PREMCOOK,CITYCOOK,NAMES,PAVEMENT,SCENERYED,MAPBAKE,COMMITHYGIENE,TOWNKIT (one at a time), PARKED alone with NODE_OPTIONS=--max-old-space-size=6144 (so the 6 GB reaches the gate's own process); the same on master 8dec759d6 in its own worktree, built (ZONES: absent). Step 3 I decide by hand from CITYCOOK's rows: only if its one red is staleness, city_cook.js --island jolene on the branch, commit only the cooked pack and its manifest with your message, fast-forward push to world/zones (the branch your job names), then CITYCOOK and PREMCOOK again; premises_cook only if PREMCOOK is red on staleness. Note: SCENERYED has a timing row (Metlakatla, 2500 ms), though you said no timing gates; it runs as listed. Results: claude/ci-results-zones-1, head DONE zones-1, the table gate | branch | master | branch-only?, plus the re-cook SHA if any.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
