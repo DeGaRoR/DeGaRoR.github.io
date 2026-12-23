@@ -501,6 +501,7 @@ function makeSimHost(CORE, init, keptWorld) {
   // as the skip's does), the aerodynamics' circulation memory and the like carry over on the page, and must here
   const kept = init.keepSim || null;
   if (typeof init.damage === 'boolean') globalThis.FLYDIY_DAMAGE = init.damage;
+  if (typeof init.aeroGround === 'string') globalThis.FLYDIY_AEROGROUND = init.aeroGround;   // AEROGROUND: the page's ?aeroground=all, before makeSim reads it
   if (typeof init.aeroStep === 'number') globalThis.FLYDIY_AEROSTEP = init.aeroStep;   // AEROSTEP: the page's dev ?aerostep, before makeSim reads it   // G1898: the page's ?damage, before makeSim reads it
   const def = kept ? kept.def : CORE.buildGen(init.spec);
   const sim = kept ? kept.sim : CORE.makeSim(def, world);

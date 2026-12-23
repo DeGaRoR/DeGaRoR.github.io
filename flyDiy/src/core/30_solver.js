@@ -4884,6 +4884,24 @@ function makeSim(def, world) {
   // stays on the ground is K 1 to the bit (a taxi, a take-off roll up to the lift-off, a landing from its touchdown frame on).
   const AERO_VLOW = 15;   // m/s, the out.V the last pass wrote (under any of our aeroplanes' stall)
   let gTouch = true, kF = AERO_K;
+  // AEROGROUND (EXPERIMENT, Perf Lead + A0 23 Dec, for the physics release only): K 1 on the ground was made for skis in powder
+  // (SKISARDENT). On HARD ground - every node that touched last frame on paved, gravel or rock (AG_HARD), the build with no
+  // skis and no floats - the air goes back to AERO_K, at a taxi's crawl too; soft or snow ground, skis, floats, water, a ground
+  // class not in the list (grass among them, for now), the first frame (nothing measured yet): the trigger as it was (3 cm,
+  // 15 m/s). In the air nothing changes. FLYDIY_AEROGROUND 'all' (the page's ?aeroground=all, the worker's through its init):
+  // AEROSTEP-GROUND as it was, every bit - the A/B
+  const AG_OLD = (typeof FLYDIY_AEROGROUND === 'string' && FLYDIY_AEROGROUND === 'all') || SKI !== null || HY !== null;
+  const AG_HARD = new Uint8Array(64); AG_HARD[1] = 1; AG_HARD[5] = 1; AG_HARD[6] = 1;   // ROCK, PAVED, GRAVEL (20_world SURFACE)
+  const gTF = new Uint8Array(n);   // a node within 3 cm of the ground this frame (the ground pass), read and cleared at the next
+  function touchHard() {
+    let any = false, hard = true;
+    const S = world && typeof world.surface === 'function' ? world.surface : null;
+    for (let i = 0; i < n; i++) if (gTF[i] !== 0) {
+      gTF[i] = 0; any = true;
+      if (hard) { const sc = S ? S(p[i*3], p[i*3+2]) : -1; if (!(sc >= 0 && sc < 64 && AG_HARD[sc] === 1)) hard = false; }
+    }
+    return any && hard;
+  }
   function substep(dt) {
     for (let i = 0; i < n; i++) { f[i*3]=0; f[i*3+1]=G*m[i]; f[i*3+2]=0; }
     if (kF === 1) aeroPass(false);
@@ -4950,7 +4968,7 @@ function makeSim(def, world) {
       if (SKI !== null && SKI.of[i] >= 0) { FnT = skiGround(SKI.C[SKI.of[i]], i, i3, gy, dt); if (!(FnT > 0)) continue; }
       else skiSoft = false;
       const pen = FnT !== null ? 1 : gy + (GR !== null && GW[i] ? rC[i] - GR.lift * GH[i] : rC[i]) - p[i3+1];   // RETRACT-1: the plane rises with the wheel
-      if (pen > -0.03) gTouch = true;                // AEROSTEP-GROUND: on the ground this frame (wheelsOnGround's 3 cm)
+      if (pen > -0.03) { gTouch = true; gTF[i] = 1; }   // AEROSTEP-GROUND: on the ground this frame (wheelsOnGround's 3 cm); AEROGROUND: which node
       if (pen <= 0) continue;
       if (NOSE_G[i]) noseGnd |= NOSE_G[i];           // G1470: the nose on the ground - the prop has struck it (LAZAIR-TWIN: whose)
       // TOW-LAUNCH: the terrain's normal (n = (-gx, 1, -gz)/|.|); exactly flat -> the old lines, bit for bit
@@ -4985,6 +5003,7 @@ function makeSim(def, world) {
       if (out.gndDump) out.gndPitch -= (p[i3] - out.gndCgx) * Fn;
 
       if (Fn < 0) Fn = 0;
+      if (out.fnDump) out.fnDump[i] += Fn;           // AEROGROUND (a tool's probe: aeroground_delta.js sets a Float64Array(n), sums each node's normal load)
       if (flat) {
       f[i3+1] += Fn;
       if (tcE !== 0) { f[i3] -= Fn * tcE * ENVO[kE*7+2]; f[i3+2] -= Fn * tcE * ENVO[kE*7+3]; }   // ROUGH GROUND: the stone pushes back by its angle
@@ -5291,7 +5310,10 @@ function makeSim(def, world) {
     // G1883 (DMG-WINDBREAK): an instrument's per-substep reader (sim.onSubstep) takes the second loop; unset, one compare a frame
     if (BEAM_FLAT && !armed && !postLive && subHook === null && !occRec && sub > 0) { beamFlatten(); bmFlat = true; }   // BEAM-FLAT
     aeroPh = 0; subLeft = 1;   // AEROSTEP: every frame's first substep works the air out
-    kF = (AERO_K === 1 || gTouch || !(out.V >= AERO_VLOW) || (HY && HY.wet > 0)) ? 1 : AERO_K; gTouch = false;   // AEROSTEP-GROUND
+    if (AG_OLD) kF = (AERO_K === 1 || gTouch || !(out.V >= AERO_VLOW) || (HY && HY.wet > 0)) ? 1 : AERO_K;   // AEROSTEP-GROUND
+    else { const tH = gTouch && touchHard();                                                                    // AEROGROUND
+      kF = (AERO_K === 1 || (gTouch && !tH) || (!gTouch && !(out.V >= AERO_VLOW))) ? 1 : AERO_K; }
+    gTouch = false;
     if (nCut0 === 0 && subHook === null && !occRec) for (let s = 0; s < sub; s++) { subOut = !bmFlat || s === sub - 1; subLeft = sub - s; substep(dt); simT += dt; burn(dt); }
     else for (let s = 0; s < sub; s++) {
       clMs = nCut0 > 0 && (armed || s === sub - 1);
