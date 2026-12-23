@@ -12,3 +12,13 @@ GATE BUILT: PASS
 ### card_2 exit 0 2026-12-23T16:07:06Z
 GATE INSTANT: PASS
 ### card_3 start 2026-12-23T16:07:06Z load 1.65 1.62 1.65: cd /workspace/wt/reds3-card/flyDiy && node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROUNDTRIP,FRAMECOST,GARAGEFIRST,UISMOKE,UISMOKE-PHONEFLY
+### card_3 exit 1 2026-12-23T16:35:40Z
+GATE UISMOKE: PASS
+GATE UISMOKE-PHONEFLY: PASS
+GATE FRAMECOST: FAIL (15)
+GATE ROUNDTRIP: FAIL (1)
+GATE GARAGEFIRST: PASS
+### card red list: COMMITHYGIENE ROUNDTRIP FRAMECOST UISMOKE-PHONEFLY
+### master_prep start 2026-12-23T16:35:56Z load 1.82 2.27 1.97: cd /workspace/wt/reds3-master/flyDiy && test "$(git rev-parse HEAD)" = 153f9bd52628759ed74b64d65c74163074b49a4d && echo 'HEAD checked' && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)" && echo 'run_gates_long.js written'
+### master_prep exit 0 2026-12-23T16:35:56Z
+### master_reds start 2026-12-23T16:35:56Z load 1.82 2.27 1.97: cd /workspace/wt/reds3-master/flyDiy && node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COMMITHYGIENE,ROUNDTRIP,FRAMECOST,UISMOKE-PHONEFLY

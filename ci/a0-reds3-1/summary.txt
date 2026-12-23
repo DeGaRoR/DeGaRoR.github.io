@@ -1,4 +1,6 @@
-PARTIAL a0-reds3-1: card ea6330c02 batches 1-2 done; batch 3 running since 16:07Z; then master 153f9bd52 for every red.
+PARTIAL a0-reds3-1: card ea6330c02 done (9 PASS, 3 FAIL: COMMITHYGIENE, ROUNDTRIP 1, FRAMECOST 15); master 153f9bd52 running those since 16:36Z.
 card batch 1: BUILT PASS, MICRO PASS, BOOTLIFT PASS, TANKTAIL PASS, DESIGNSIM PASS, COMMITHYGIENE FAIL:
   FAIL built file(s) in source commit ea6330c02 "reds-3 (built, on hotfix 3): index.html, dev.html, sw.js, version.json": flyDiy/dev.html, flyDiy/index.html, flyDiy/lab/index.html, flyDiy/lab/sw.js, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
 card INSTANT (alone, --jobs=1): GATE INSTANT: PASS
+card batch 3: UISMOKE PASS, UISMOKE-PHONEFLY PASS, GARAGEFIRST PASS, ROUNDTRIP FAIL (1), FRAMECOST FAIL (15)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
