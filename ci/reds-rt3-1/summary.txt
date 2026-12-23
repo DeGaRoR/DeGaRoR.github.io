@@ -1,0 +1,10 @@
+DONE, END 0 reached
+p (ea6330c02a) ROUNDTRIP: GATE ROUNDTRIP: FAIL (1)
+m (a813c63574) ROUNDTRIP: GATE ROUNDTRIP: FAIL (5)
+== p-only
+FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+== m-only
+FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+== both

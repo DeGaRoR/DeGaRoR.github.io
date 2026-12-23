@@ -1,0 +1,12 @@
+job: reds-rt3-1
+ref (job worktree) f53cf9f0b773cd572d94eaa777f85394d7ab4c38; HEAD check: a813c6357477edd5c07838405346a5e4f654563b at start (matched)
+P ea6330c02a253cc6b4015b524ab65e9cc6b92313 (origin/claude/a0-reds-3); run.txt: p HEAD ea6330c02a253cc6b4015b524ab65e9cc6b92313
+M a813c6357477edd5c07838405346a5e4f654563b; run.txt: m HEAD a813c6357477edd5c07838405346a5e4f654563b
+start UTC: Wed Dec 23 17:28:12 UTC 2026
+end UTC: Wed Dec 23 18:25:07 UTC 2026
+nproc: 4
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           7           0           7          14
+Swap:              0           0           0
+node: v22.24.0
+command (from worktree root): cp ci/reds-pvm/pvm.sh /tmp/pvm.sh && P=ea6330c02a M=a813c6357477edd5c07838405346a5e4f654563b GATES=ROUNDTRIP OUT=ci/reds-rt3-1 bash /tmp/pvm.sh

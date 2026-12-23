@@ -1,0 +1,16 @@
+p HEAD ea6330c02a253cc6b4015b524ab65e9cc6b92313
+p build exit 0
+p gates exit 1
+p GATE ROUNDTRIP: FAIL (1)
+m HEAD a813c6357477edd5c07838405346a5e4f654563b
+m build exit 0
+m gates exit 1
+m GATE ROUNDTRIP: FAIL (5)
+== p-only
+FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+== m-only
+FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+== both
+END 0
