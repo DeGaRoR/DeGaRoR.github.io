@@ -9,6 +9,7 @@ per line (each gate's own GATE line(s) in that line; UISMOKE's three runs separa
   L6/12  exit 1 | GATE ROUNDTRIP: FAIL (1) | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
   L7/12  exit 0 | GATE UISMOKE: PASS | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
   L8/12  exit 0 | GATE UISMOKE: PASS | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
+  L9/12  exit 0 | GATE UISMOKE: PASS | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
 
 per gate (summ.js over the whole log; for UISMOKE see the per-line rows):
 ROUNDTRIP FAIL  ((exit code 1))
