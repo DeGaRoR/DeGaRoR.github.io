@@ -87,3 +87,4 @@ WITHHELD (17; each gate file and the local scripts it requires / spawns read, br
 2026-12-23T15:24:20Z line32 end rc=1
 2026-12-23T15:24:22Z line33 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PWA,WINGSMITH,UPDATE,PLANETHUMB,PLANELISTS,BOATLAB -> line33.log
 2026-12-23T15:27:05Z line33 end rc=0
+2026-12-23T15:27:08Z line34 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=REALREFS,REALBAND,CARDDRAG,FADES,CONTACT,TERRAINMATCH -> line34.log

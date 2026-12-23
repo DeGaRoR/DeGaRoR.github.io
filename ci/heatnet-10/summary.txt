@@ -1,4 +1,4 @@
-COUNTS 172 PASS / 25 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 245 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 175 PASS / 27 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 240 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -520,12 +520,25 @@ PLANELISTS       line33  PASS
     GATE PLANELISTS: PASS
 BOATLAB          line33  PASS
     GATE BOATLAB: PASS
-REALREFS         line34  PENDING
-REALBAND         line34  PENDING
-CARDDRAG         line34  PENDING
-FADES            line34  PENDING
-CONTACT          line34  PENDING
-TERRAINMATCH     line34  PENDING
+REALREFS         line34  FAIL
+    GATE REALREFS: FAIL
+    row:   FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
+REALBAND         line34  PASS
+    GATE REALBAND: PASS
+CARDDRAG         line34  PASS
+    GATE CARDDRAG: PASS
+FADES            line34  PASS
+    GATE FADES: PASS
+CONTACT          line34  FAIL
+    GATE CONTACT: FAIL
+    row:   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+    row:   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+    row:   FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+    row:   FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+    row:   FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+    row:   FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+    row:   FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+TERRAINMATCH     line34  PENDING (line running)
 SHADOWSKY        line35  PENDING
 LOOKS            line35  PENDING
 RWYKIT           line35  PENDING

@@ -2143,32 +2143,68 @@
  {
   "id": "REALREFS",
   "line": 34,
-  "v": "PENDING"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE REALREFS: FAIL"
+  ],
+  "rows": [
+   "  FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final"
+  ]
  },
  {
   "id": "REALBAND",
   "line": 34,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE REALBAND: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CARDDRAG",
   "line": 34,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CARDDRAG: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "FADES",
   "line": 34,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FADES: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CONTACT",
   "line": 34,
-  "v": "PENDING"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE CONTACT: FAIL"
+  ],
+  "rows": [
+   "  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)",
+   "  FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)",
+   "  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)",
+   "  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)",
+   "  FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)",
+   "  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)",
+   "  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)"
+  ]
  },
  {
   "id": "TERRAINMATCH",
   "line": 34,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "SHADOWSKY",
