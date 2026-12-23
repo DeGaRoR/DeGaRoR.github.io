@@ -7,4 +7,4 @@ built A: syntax OK, build 2b4665c9788c
 line A: HEAD 1b4240a5cfb7ce0033ad89aa358fdd1b1a572e5f, checked; nproc 4, loadavg 0.52 1.78 2.22 3/152 8565; 2026-12-23T06:56:02Z
 built B: syntax OK, build b35399d85536
 line B: HEAD 5a71de4a3350e84e628c73f1f2b282632b937084, checked; nproc 4, loadavg 0.82 1.48 1.97 1/151 9068; 2026-12-23T07:09:54Z
-STOPPED 2026-12-23T07:16:19Z: the rest of skinvar-1 moved to another worker on A0's word. Line 1 (A) done; line 2 (B) stopped at '[run_gates] 8/9 jobs done · running PARKED 360 s' with no GATE lines; lines 3, 4, 5 never started (no census server was started)
+STOPPED 2026-12-23T07:16:19Z: the rest of skinvar-1 moved to another worker on A0's word. Line 1 (A) done; line 2 (B) stopped at '[run_gates] 8/9 jobs done · running PARKED 360 s' (7 of 9 GATE lines printed; PARKED and SNAPSHOTS none); lines 3, 4, 5 never started (no census server was started)

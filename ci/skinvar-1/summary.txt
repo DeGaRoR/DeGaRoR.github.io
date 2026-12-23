@@ -1,6 +1,6 @@
 STOPPED skinvar-1: the rest moved to another worker on A0's word; line 1 kept
 skinvar-1 (* Livery): A = 1b4240a5cfb7ce0033ad89aa358fdd1b1a572e5f, B = 5a71de4a3350e84e628c73f1f2b282632b937084; verdicts from each gate's own GATE line only
-line 1 (A) ran whole; line 2 (B) was stopped at 8/9 jobs done (PARKED running) with no GATE lines (run_gates prints them at the end), so its column is NO VERDICT (no GATE line); lines 3 (core), 4 (census) and 5 (A2 ATMO) were never started.
+line 1 (A) ran whole; line 2 (B) was stopped at 8/9 jobs done (PARKED running): 7 of its 9 gates had printed their GATE lines, PARKED and SNAPSHOTS had not (NO VERDICT (no GATE line), stopped, not failed); lines 3 (core), 4 (census) and 5 (A2 ATMO) were never started.
 
 == LINES 1 (A) and 2 (B): each gate's GATE line, word for word
   gate           | A | B
