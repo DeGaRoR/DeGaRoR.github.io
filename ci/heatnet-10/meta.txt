@@ -207,3 +207,5 @@ OOMDONE
 2026-12-23T23:13:21Z base worktree HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e, checked (want 30bc6dbc9c454b9a806e1f44de43fb22984d394e)
 2026-12-23T23:13:21Z base start: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
 2026-12-23T23:28:23Z base end rc=1
+BASE ALL DONE 2026-12-23T23:28:25Z
+UTC end 2026-12-23T23:36:16Z. Master runs of the reds: base-extra-a..k.log via base.sh (worktree 30bc6dbc, GATES_CORE=1, node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2|1 --verbose --only=<reds>). OOM victims rerun alone: PAVEXACT, STRIPWORKER, PATCHWORKER PASS.

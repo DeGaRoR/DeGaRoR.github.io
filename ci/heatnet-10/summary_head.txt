@@ -1,0 +1,30 @@
+DONE 408 PASS / 34 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING  (core battery, 460 rows; INSTANTREL is tier full, not run)
+JOB heatnet-10, ref claude/engines-heat-wip tip b14221be009fb1a9b6960da115b8bd01794184bf (= expected b14221be0), UNBUILT -> built once here: build 44ec296c4544 (never committed).
+Master for the reds: origin/master 30bc6dbc9c454b9a806e1f44de43fb22984d394e (own worktree, HEAD checked, as committed: built). UTC end 2026-12-23T23:36:10Z. nproc 4, 15 GB.
+LINE 1 (STOL,HEATNET,COOL,JOIN,BENCH,AUDIO): all 6 PASS.
+
+THE REDS vs MASTER 30bc6dbc (each red run once there):
+  NEW (card only) - red on the card, PASS on master:
+    SKIS      7 NEW rows: 7 builds' def hash differs from the pinned base (sheet and 300-step hashes match the base) - a card spec change, deterministic.
+    PARTS     2 NEW rows: "rows the editor renders that no part claims ... — cowlBodyGap"; "selecting the root does not show every row ... — 1695 vs 1696".
+    ENGUNITS  1 NEW row: "5 THE OFFICIAL CARDS: ... byte-identical to the base, 17 of 49 ... <- #1 Piper Cub, #2 Jodel D112, #10 Tiger Moth-alike, #25 PA-18 on floats, #47 Carbon Cub SS, #50 Cessna 172".
+  Red on both, every FAIL row the same word for word (30): TAKEOFF RADIALDIV TAXICLEAR UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH
+    DMGGEAR DMGCLUSTERS DMGSETTLE DMGWALL DMGDAMP DMGTYRE DMGSCAR FRAMECOST ROUNDTRIP REALREFS CONTACT TERRAINMATCH DESIGNCHECK JOINPARITY
+    OBSTACLE MICRO WINGFLEX ENGCONFIG, and UISMOKE-PHONEFLY (NO VERDICT on both: the same throw).
+  Red on both, rows differ only in wall time:
+    ALTIPORT  8 same / 2 "NEW": the 2 differ from a master row only in the trailing "(N s)" phase time (424 vs 335 s, 604 vs 521 s).
+    INSTANT   "4 row(s) differ" on both; the 4 DIFFER rows (halfW roofY noseDroop dashBack, DIFFER 311, noise 324) are the same but for the "(N s)"
+              time, and halfW's "+ spec 8ba25fda4586368b vs 2cd0a1ae4a5baa20" (card) vs "+ spec 4c9820760a5b38c5 vs d98a5f9161094cea" (master).
+              (The parser takes no INSTANT rows; this is read by hand from line75.log and base-extra-k.log.)
+  Nothing only on master.
+
+NOTES
+  OOM: the 15 GB box killed children in lines 31/32: PAVEXACT ("the new child: exit null"), STRIPWORKER (SIGKILL), PATCHWORKER ("the inline child: exit null").
+    Their GATE FAIL was the kill, so counted NO VERDICT and rerun alone --jobs=1: all three PASS (line31-rerun-*.log, line32-rerun-*.log). Not run on master.
+  UISMOKE-PHONEFLY: threw "Error: the phone test flight is not on the test field (flat true)" and printed the shared file's "GATE UISMOKE: FAIL" -> NO VERDICT;
+    rerun alone: the same throw; master: the same throw.
+  JOINPARITY prints "GATE JOINPARITY: 3 FAIL" (a count before the word) - read as FAIL.
+  Withheld (reasons in meta.txt): SKIPPED-BROWSER CLOUDSOFT PHONETAP NOCONES TREESHEETS IMPSHARE UILAYER LIVERYFRAME BETA PRECISE GARAGETAPS GARAGEBUGS-PAGE
+    CARDS LAZY DMGCERTCOST DMGGLASS DMGDETERMINISM; SKIPPED-TIMING BENCHTIME. Clock rows flagged inside run gates: PILOT TAKEOFF PREMISES SCENERYED FLIGHTREC.
+  Chrome watchdog: never fired.
+

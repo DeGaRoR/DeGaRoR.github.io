@@ -1,1 +1,2 @@
 base.log: index only. The master 30bc6dbc runs of the reds are in base-extra-a..k.log (chunks of up to 6 gates, --jobs=2; UISMOKE-PHONEFLY and INSTANT alone --jobs=1; h/i/j not run: PAVEXACT, STRIPWORKER, PATCHWORKER PASS alone on the card).
+rc=0 end 2026-12-23T23:35:46Z (index stub; every chunk's own rc is in its base-extra log)
