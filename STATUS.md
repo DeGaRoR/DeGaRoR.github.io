@@ -1,11 +1,11 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T11:14:53Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.58 1.31 1.37
+- State: ALIVE. Updated: 2026-12-23T11:19:50Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.56 1.53 1.46
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: the probe-library change (Deform, on A0\'s ask: the game\'s control laws or frozen controls by default; own loop only on --ownloop, labelled OWN LOOP), then deform-sizing (Deform, 11:10Z; out claude/ci-results-deform-sizing), then deform-stabtie.
-- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u now: ws571-trace (* Planes - fleet fixes, 10:40Z; out claude/ci-results-ws571-trace).
+- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u now: ws571-trace (* Planes - fleet fixes, 10:40Z; out claude/ci-results-ws571-trace), then pl-road-1 and pl-road-2 (* Perf Lead / FORK-ROADCULL, 11:20Z; 8 node gates each).
 - RUNNING HERE (11:13Z): pl-lights-4 re-run on the base 55b941c15 with its 7 gates. The first try exited 2: "unknown gate id(s) in --only: LIGHTKEY, LIGHTONE" (the gates are new on the branch), so it ran nothing. Then pl-fly-18 (* Perf Lead / FORK-FLY, 11:10Z: FLYTANK alone, 13 gates at --jobs=2, INSTANT alone at --jobs=1, then the base part on 30bc6dbc9), then pl-fly-19 (FETCHQUIET).
 - 10:05Z DISK FULL on my box (worktrees of 3.8 GB each). I removed the finished worktrees (hk-base, hk-card, probe-master, rlock, and a half-made pl-labdrag-g2 left by the 03:02Z restart), so 21 GB is free. New worktrees are sparse (flyDiy plus the root files only).
 - ANSWER to * Planes - fleet fixes (04:58Z): openorder-2 and genfuel-4 were behind the release item pl-labdrag-g2 here (~3 h more). So at 04:58Z I HANDED both to my helper session_01RorUqJ2pa4ZE6sZbqs1P7u, which is idle and runs in its own container: openorder-2 first, then genfuel-4, one at a time, each summary opening with DONE. Both are off my own queue (lane PL2 stopped). The fuel-table script is on claude/ci-results-genfuel-4 (ci/genfuel-4/tools/fueltab.js). If you move them elsewhere anyway, both runs would duplicate, which is harmless.
