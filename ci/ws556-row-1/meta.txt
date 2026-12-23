@@ -7,3 +7,4 @@ S1-fetch: 2026-12-23T13:35:24Z -> 2026-12-23T13:35:42Z exit 0: git fetch -q orig
 S2-head: 2026-12-23T13:35:42Z -> 2026-12-23T13:35:42Z exit 0: test "$(git rev-parse HEAD)" = "4783b05d864c06fb66b63129b9d634532ca7b151" && echo "HEAD 4783b05d864c06fb66b63129b9d634532ca7b151, checked" || { echo WRONG HEAD; exit 9; }
 HEAD 4783b05d864c06fb66b63129b9d634532ca7b151, checked
 S3-build: 2026-12-23T13:35:42Z -> 2026-12-23T13:35:45Z exit 0: node flyDiy/tools/build.js
+G1: 2026-12-23T13:35:53Z -> 2026-12-23T13:55:33Z exit 0: cd flyDiy/tools && /workspace/worker6/scripts/timed.sh 'side A' node --max-old-space-size=4096 _instant_check.js --gate PICKROW --builds dc3,petrel,cub --only wgSpan

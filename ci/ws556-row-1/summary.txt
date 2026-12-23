@@ -1,4 +1,13 @@
 RUNNING ws556-row-1: batch 1 of 2 since 2026-12-23T13:35:49Z
-G1 (not run yet)
+G1 exit 0: cd flyDiy/tools && /workspace/worker6/scripts/timed.sh 'side A' node --max-old-space-size=4096 _instant_check.js --gate PICKROW --builds dc3,petrel,cub --only wgSpan
+   == side A start 2026-12-23T13:35:53Z
+   [+  272.6s]   == dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+   [+  273.9s]   pick: ok - 32x18 cells, 46 answered, the gear 3: on empty space 0, through a surface in front 0
+   [+  714.1s]   == petrel  boot spec c2b15f798b0186cf  chain ok, 17 layers
+   [+  718.0s]   pick: ok - 32x18 cells, 10 answered, the gear 1: on empty space 0, through a surface in front 0
+   [+ 1161.2s]   == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+   [+ 1161.2s]   pick: not judged (no drawn gear part)
+   [+ 1179.0s] GATE PICKROW: PASS
+   == side A exit 0, wall 1179.5 s, end 2026-12-23T13:55:33Z
 G2 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching == |pick:|GATE |^side B)

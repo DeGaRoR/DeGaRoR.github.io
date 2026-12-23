@@ -1,0 +1,16 @@
+== side A start 2026-12-23T13:35:53Z
+[+  272.6s]   == dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+[+  273.9s]   pick: ok - 32x18 cells, 46 answered, the gear 3: on empty space 0, through a surface in front 0
+[+  297.8s]   wgSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the wing moved under its engines)  (23.9 s)
+[+  309.4s]   wall dc3: 309 s (boot 274 s; slowest rows wgSpan 24 s)
+[+  714.1s]   == petrel  boot spec c2b15f798b0186cf  chain ok, 17 layers
+[+  718.0s]   pick: ok - 32x18 cells, 10 answered, the gear 1: on empty space 0, through a surface in front 0
+[+  782.5s]   wgSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (64.5 s)
+[+  802.5s]   wall petrel: 493 s (boot 409 s; slowest rows wgSpan 64 s)
+[+ 1161.2s]   == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+[+ 1161.2s]   pick: not judged (no drawn gear part)
+[+ 1172.8s]   wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (11.6 s)
+[+ 1179.0s]   wall cub: 376 s (boot 359 s; slowest rows wgSpan 12 s)
+[+ 1179.0s]   every drag ended on the plain build's aeroplane
+[+ 1179.0s] GATE PICKROW: PASS
+== side A exit 0, wall 1179.5 s, end 2026-12-23T13:55:33Z
