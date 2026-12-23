@@ -1,1 +1,6 @@
-HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (pre-run)
+HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked
+job red-tour-m gate TOUR
+M side: master, already built, no build run
+cmd: cd flyDiy && node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=TOUR
+start 2026-12-23T05:33:46Z
+end 2026-12-23T06:18:31Z exit 1
