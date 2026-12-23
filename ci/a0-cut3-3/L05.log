@@ -178,13 +178,13 @@ ok     the shelf published window.GARAGE_SPEC
   ok     a list longer than the seats is cut to the seats (6)
   ok     a malformed occupancy list reads as "the first N seats", never as a jump
   ok     pilots + pax without a list is the first N seats, exactly as before
-  ok     the logbook counts its flights (built 2026-12-22 · 2 flights · 0.25 h)
-  ok     and ACCRUES them: 294 + 600 s is 0.25 h (built 2026-12-22 · 2 flights · 0.25 h)
+  ok     the logbook counts its flights (built 2026-12-23 · 2 flights · 0.25 h)
+  ok     and ACCRUES them: 294 + 600 s is 0.25 h (built 2026-12-23 · 2 flights · 0.25 h)
   ok     the arrival's own clock is on its row
   ok     the landing run rides the row
   ok     a refused flight is still a row
-  ok     a row from before the clock is still a flight (built 2026-12-22 · 3 flights · 0.25 h)
-  ok     ...and does not poison the total to NaN (built 2026-12-22 · 3 flights · 0.25 h)
+  ok     a row from before the clock is still a flight (built 2026-12-23 · 3 flights · 0.25 h)
+  ok     ...and does not poison the total to NaN (built 2026-12-23 · 3 flights · 0.25 h)
   ok     the clock, the date and the run all ride the save envelope
 
 GATE BUILD: PASS
@@ -386,20 +386,20 @@ ok  biplane+pusher     nodes  165 beams  762
 GATE GENPAIRS: PASS
 
 ──────── summary ────────
-PLOTQUERY PASS     2.6 s
-FLAPS     PASS     2.0 s
-ANIMALS   PASS     1.9 s
-GEO       PASS     0.8 s
-BUILD     PASS     1.3 s
+PLOTQUERY PASS     3.0 s
+FLAPS     PASS     2.4 s
+ANIMALS   PASS     2.5 s
+GEO       PASS     4.2 s
+BUILD     PASS     1.5 s
 WORKBENCH PASS     0.0 s
-WIRES     PASS     0.7 s
-PROPFIT   PASS     0.9 s
+WIRES     PASS     0.8 s
+PROPFIT   PASS     1.1 s
 FLOATLETTERS PASS     0.0 s
-MISSIONLIVE PASS     0.6 s
-TECH      PASS     1.3 s
-PANEL     PASS     0.9 s
-GENPAIRS  PASS     1.0 s
-total             14.0 s
-wall               7.3 s  (jobs 2)
+MISSIONLIVE PASS     0.7 s
+TECH      PASS     1.7 s
+PANEL     PASS     1.0 s
+GENPAIRS  PASS     1.2 s
+total             20.1 s
+wall              11.4 s  (jobs 2)
 
 BATTERY: PASS
