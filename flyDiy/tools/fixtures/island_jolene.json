@@ -17088,6 +17088,21 @@
   "runways": [
    {
     "id": "w2",
+    "stand": {
+     "x": 233.13,
+     "z": 631.24,
+     "hdg": null
+    },
+    "taxiOut": [
+     [
+      247.74,
+      637.77
+     ],
+     [
+      254.59,
+      640.82
+     ]
+    ],
     "name": "Jolene AFB 02/20",
     "c": [
      598.7,
@@ -17155,6 +17170,21 @@
    },
    {
     "id": "xw_rough",
+    "stand": {
+     "x": 467.61,
+     "z": 267.43,
+     "hdg": null
+    },
+    "taxiOut": [
+     [
+      453,
+      260.91
+     ],
+     [
+      444.78,
+      257.24
+     ]
+    ],
     "name": "Jolene AFB 02R/20L",
     "c": [
      634.39,
@@ -18118,8 +18148,21 @@
     "falloff": null,
     "site": null,
     "pattern": null,
-    "stand": null,
-    "taxiOut": null,
+    "stand": {
+     "x": 2948.6,
+     "z": -2897.76,
+     "hdg": null
+    },
+    "taxiOut": [
+     [
+      2943.66,
+      -2882.55
+     ],
+     [
+      2941.03,
+      -2874.46
+     ]
+    ],
     "taxiOut1": null,
     "profile": null,
     "approach": 1,
@@ -18166,8 +18209,21 @@
     "falloff": 35,
     "site": null,
     "pattern": null,
-    "stand": null,
-    "taxiOut": null,
+    "stand": {
+     "x": -4122.52,
+     "z": -22132.23,
+     "hdg": null
+    },
+    "taxiOut": [
+     [
+      -4122.79,
+      -22116.23
+     ],
+     [
+      -4122.91,
+      -22109.23
+     ]
+    ],
     "taxiOut1": null,
     "profile": [
      [
@@ -18230,8 +18286,21 @@
     "falloff": 60,
     "site": null,
     "pattern": null,
-    "stand": null,
-    "taxiOut": null,
+    "stand": {
+     "x": -3085.11,
+     "z": -23801.87,
+     "hdg": null
+    },
+    "taxiOut": [
+     [
+      -3088.44,
+      -23817.52
+     ],
+     [
+      -3088.96,
+      -23819.97
+     ]
+    ],
     "taxiOut1": null,
     "profile": null,
     "approach": null,
@@ -18360,8 +18429,21 @@
     "falloff": 65,
     "site": null,
     "pattern": null,
-    "stand": null,
-    "taxiOut": null,
+    "stand": {
+     "x": 4449.33,
+     "z": -16189.23,
+     "hdg": null
+    },
+    "taxiOut": [
+     [
+      4437.88,
+      -16178.05
+     ],
+     [
+      4432.52,
+      -16172.81
+     ]
+    ],
     "taxiOut1": null,
     "profile": null,
     "approach": null,
@@ -18643,8 +18725,21 @@
     "falloff": null,
     "site": null,
     "pattern": null,
-    "stand": null,
-    "taxiOut": null,
+    "stand": {
+     "x": 4736.43,
+     "z": -20269.85,
+     "hdg": null
+    },
+    "taxiOut": [
+     [
+      4729.81,
+      -20255.28
+     ],
+     [
+      4724.63,
+      -20243.9
+     ]
+    ],
     "taxiOut1": null,
     "profile": null,
     "approach": null,
@@ -18809,8 +18904,21 @@
     "falloff": 25,
     "site": null,
     "pattern": null,
-    "stand": null,
-    "taxiOut": null,
+    "stand": {
+     "x": -3891.68,
+     "z": -15742.84,
+     "hdg": null
+    },
+    "taxiOut": [
+     [
+      -3875.68,
+      -15742.74
+     ],
+     [
+      -3868.18,
+      -15742.7
+     ]
+    ],
     "taxiOut1": null,
     "profile": [
      [
@@ -18865,8 +18973,21 @@
     "falloff": 105,
     "site": null,
     "pattern": null,
-    "stand": null,
-    "taxiOut": null,
+    "stand": {
+     "x": 3201.51,
+     "z": -6056.42,
+     "hdg": null
+    },
+    "taxiOut": [
+     [
+      3189.93,
+      -6067.46
+     ],
+     [
+      3181.24,
+      -6075.74
+     ]
+    ],
     "taxiOut1": null,
     "profile": null,
     "approach": 0,
@@ -18909,8 +19030,21 @@
     "falloff": null,
     "site": null,
     "pattern": null,
-    "stand": null,
-    "taxiOut": null,
+    "stand": {
+     "x": -4803.38,
+     "z": -13485.77,
+     "hdg": null
+    },
+    "taxiOut": [
+     [
+      -4796.34,
+      -13458.67
+     ],
+     [
+      -4793.32,
+      -13447.06
+     ]
+    ],
     "taxiOut1": null,
     "profile": null,
     "approach": 0,
@@ -18957,8 +19091,21 @@
     "falloff": 65,
     "site": null,
     "pattern": null,
-    "stand": null,
-    "taxiOut": null,
+    "stand": {
+     "x": 1107.18,
+     "z": -9098.9,
+     "hdg": null
+    },
+    "taxiOut": [
+     [
+      1110.11,
+      -9083.17
+     ],
+     [
+      1114.01,
+      -9062.28
+     ]
+    ],
     "taxiOut1": null,
     "profile": [
      [
@@ -19021,8 +19168,21 @@
     "falloff": 65,
     "site": null,
     "pattern": null,
-    "stand": null,
-    "taxiOut": null,
+    "stand": {
+     "x": -611.03,
+     "z": -17182.33,
+     "hdg": null
+    },
+    "taxiOut": [
+     [
+      -596.6,
+      -17189.23
+     ],
+     [
+      -594.34,
+      -17190.3
+     ]
+    ],
     "taxiOut1": null,
     "profile": [
      [
@@ -19084,8 +19244,21 @@
     "falloff": 40,
     "site": null,
     "pattern": null,
-    "stand": null,
-    "taxiOut": null,
+    "stand": {
+     "x": 10780.47,
+     "z": -5782.05,
+     "hdg": null
+    },
+    "taxiOut": [
+     [
+      10771.38,
+      -5768.88
+     ],
+     [
+      10769.96,
+      -5766.82
+     ]
+    ],
     "taxiOut1": null,
     "profile": [
      [
@@ -19144,8 +19317,21 @@
     "falloff": 10,
     "site": null,
     "pattern": null,
-    "stand": null,
-    "taxiOut": null,
+    "stand": {
+     "x": 8063.97,
+     "z": 170.89,
+     "hdg": null
+    },
+    "taxiOut": [
+     [
+      8076.91,
+      180.3
+     ],
+     [
+      8078.93,
+      181.77
+     ]
+    ],
     "taxiOut1": null,
     "profile": null,
     "approach": null,
@@ -19314,8 +19500,21 @@
     "falloff": null,
     "site": null,
     "pattern": null,
-    "stand": null,
-    "taxiOut": null,
+    "stand": {
+     "x": -8556.17,
+     "z": -19196.29,
+     "hdg": null
+    },
+    "taxiOut": [
+     [
+      -8542.38,
+      -19204.42
+     ],
+     [
+      -8525.16,
+      -19214.58
+     ]
+    ],
     "taxiOut1": null,
     "profile": [
      [
@@ -19418,8 +19617,21 @@
     "falloff": null,
     "site": null,
     "pattern": null,
-    "stand": null,
-    "taxiOut": null,
+    "stand": {
+     "x": -1568.79,
+     "z": -8144.71,
+     "hdg": null
+    },
+    "taxiOut": [
+     [
+      -1584.68,
+      -8146.54
+     ],
+     [
+      -1587.17,
+      -8146.82
+     ]
+    ],
     "taxiOut1": null,
     "profile": [
      [
@@ -19477,8 +19689,21 @@
     "falloff": 15,
     "site": null,
     "pattern": null,
-    "stand": null,
-    "taxiOut": null,
+    "stand": {
+     "x": -4685.63,
+     "z": -15553.95,
+     "hdg": null
+    },
+    "taxiOut": [
+     [
+      -4685.37,
+      -15537.95
+     ],
+     [
+      -4685.32,
+      -15535.45
+     ]
+    ],
     "taxiOut1": null,
     "profile": [
      [
@@ -32086,7 +32311,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "town"
      },
      "wheels": {
       "surface": 5
@@ -32782,7 +33008,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "harbour"
      },
      "wheels": {
       "surface": 5
@@ -32830,7 +33057,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "harbour"
      },
      "wheels": {
       "surface": 5
@@ -48267,7 +48495,8 @@
     ],
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      },
      "draw": {
       "look": "worn",
@@ -49238,14 +49467,39 @@
     "name": "Jolene AFB 02/20",
     "round": {
      "c": [
-      -165.21,
-      -500.99
+      233.13,
+      631.24
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
+     },
+     "wheels": {
+      "surface": 5
+     },
+     "draw": {
+      "look": "worn",
+      "z": 0
+     }
+    }
+   },
+   {
+    "id": "zc_w2",
+    "name": "Jolene AFB 02/20",
+    "round": {
+     "c": [
+      166.32,
+      639.38
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49254,14 +49508,39 @@
     "name": "Jolene AFB 02R/20L",
     "round": {
      "c": [
-      217.06,
-      -385.48
+      467.61,
+      267.43
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
+     },
+     "wheels": {
+      "surface": 6
+     },
+     "draw": {
+      "look": "gravel",
+      "z": 0
+     }
+    }
+   },
+   {
+    "id": "zc_xw_rough",
+    "name": "Jolene AFB 02R/20L",
+    "round": {
+     "c": [
+      218.24,
+      567.29
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49277,7 +49556,8 @@
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49293,7 +49573,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49309,7 +49590,8 @@
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49325,7 +49607,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49341,7 +49624,8 @@
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49357,7 +49641,8 @@
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49373,7 +49658,8 @@
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49389,7 +49675,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49405,7 +49692,8 @@
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49421,7 +49709,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49437,7 +49726,8 @@
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49453,7 +49743,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49462,14 +49753,22 @@
     "name": "Cannery Runway",
     "round": {
      "c": [
-      3043.64,
-      -2709.69
+      2948.6,
+      -2897.76
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
+     },
+     "wheels": {
+      "surface": 6
+     },
+     "draw": {
+      "look": "gravel",
+      "z": 0
      }
     }
    },
@@ -49478,14 +49777,15 @@
     "name": "Cannery Runway",
     "round": {
      "c": [
-      3082.17,
-      -2813.35
+      2946.39,
+      -2891.87
      ],
      "r": 10
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49494,14 +49794,22 @@
     "name": "Old Community Runway",
     "round": {
      "c": [
-      -4205.13,
-      -22227.83
+      -4122.52,
+      -22132.23
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
+     },
+     "wheels": {
+      "surface": 6
+     },
+     "draw": {
+      "look": "gravel",
+      "z": 0
      }
     }
    },
@@ -49510,14 +49818,15 @@
     "name": "Old Community Runway",
     "round": {
      "c": [
-      -4209.17,
-      -22128.87
+      -4122.69,
+      -22126.08
      ],
      "r": 10
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49526,14 +49835,22 @@
     "name": "New Community Runway",
     "round": {
      "c": [
-      -3475.79,
-      -23247.02
+      -3085.11,
+      -23801.87
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
+     },
+     "wheels": {
+      "surface": 6
+     },
+     "draw": {
+      "look": "dirt",
+      "z": 0
      }
     }
    },
@@ -49542,14 +49859,15 @@
     "name": "New Community Runway",
     "round": {
      "c": [
-      -3623.04,
-      -22885.89
+      -3060.93,
+      -23821.2
      ],
      "r": 10
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49565,7 +49883,8 @@
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49581,7 +49900,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49590,14 +49910,22 @@
     "name": "Hiking Strip",
     "round": {
      "c": [
-      4221.68,
-      -16152.38
+      4449.33,
+      -16189.23
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
+     },
+     "wheels": {
+      "surface": 6
+     },
+     "draw": {
+      "look": "dirt",
+      "z": 0
      }
     }
    },
@@ -49606,14 +49934,15 @@
     "name": "Hiking Strip",
     "round": {
      "c": [
-      4323.94,
-      -16253.28
+      4429.9,
+      -16170.45
      ],
      "r": 10
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49629,7 +49958,8 @@
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49645,7 +49975,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49661,7 +49992,8 @@
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49677,7 +50009,8 @@
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49686,14 +50019,22 @@
     "name": "Cove Land",
     "round": {
      "c": [
-      3761.82,
-      -19854.49
+      4736.43,
+      -20269.85
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
+     },
+     "wheels": {
+      "surface": 6
+     },
+     "draw": {
+      "look": "gravel",
+      "z": 0
      }
     }
    },
@@ -49702,14 +50043,15 @@
     "name": "Cove Land",
     "round": {
      "c": [
-      3968.25,
-      -20149.67
+      4719.77,
+      -20231.42
      ],
      "r": 10
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49718,14 +50060,15 @@
     "name": "Cove Sea",
     "round": {
      "c": [
-      5876.89,
-      -17905.52
+      5801.75,
+      -19352.02
      ],
      "r": 15
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49741,7 +50084,8 @@
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49757,7 +50101,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49766,14 +50111,22 @@
     "name": "The Ridge",
     "round": {
      "c": [
-      -3999.82,
-      -15787.85
+      -3891.68,
+      -15742.84
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
+     },
+     "wheels": {
+      "surface": 6
+     },
+     "draw": {
+      "look": "dirt",
+      "z": 0
      }
     }
    },
@@ -49782,14 +50135,15 @@
     "name": "The Ridge",
     "round": {
      "c": [
-      -3918.84,
-      -15747.48
+      -3898.73,
+      -15746.86
      ],
      "r": 10
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49798,14 +50152,22 @@
     "name": "Bear Hilltop",
     "round": {
      "c": [
-      3356.62,
-      -6053.79
+      3201.51,
+      -6056.42
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
+     },
+     "wheels": {
+      "surface": 6
+     },
+     "draw": {
+      "look": "dirt",
+      "z": 0
      }
     }
    },
@@ -49814,14 +50176,22 @@
     "name": "Forest Air Club",
     "round": {
      "c": [
-      -5089.57,
-      -14180.57
+      -4803.38,
+      -13485.77
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
+     },
+     "wheels": {
+      "surface": 5
+     },
+     "draw": {
+      "look": "concrete",
+      "z": 0
      }
     }
    },
@@ -49830,14 +50200,15 @@
     "name": "Forest Air Club",
     "round": {
      "c": [
-      -4936.42,
-      -14513.08
+      -4800.83,
+      -13476.5
      ],
      "r": 10
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49846,14 +50217,22 @@
     "name": "Plateau Wild Strip",
     "round": {
      "c": [
-      885.1,
-      -8670.65
+      1107.18,
+      -9098.9
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
+     },
+     "wheels": {
+      "surface": 6
+     },
+     "draw": {
+      "look": "dirt",
+      "z": 0
      }
     }
    },
@@ -49862,14 +50241,15 @@
     "name": "Plateau Wild Strip",
     "round": {
      "c": [
-      895.55,
-      -8633.38
+      1142.92,
+      -9074.8
      ],
      "r": 10
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49878,14 +50258,22 @@
     "name": "Top of the World Strip",
     "round": {
      "c": [
-      -679.48,
-      -17233.53
+      -611.03,
+      -17182.33
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
+     },
+     "wheels": {
+      "surface": 6
+     },
+     "draw": {
+      "look": "dirt",
+      "z": 0
      }
     }
    },
@@ -49894,14 +50282,15 @@
     "name": "Top of the World Strip",
     "round": {
      "c": [
-      -700.17,
-      -17225.82
+      -584.43,
+      -17155.59
      ],
      "r": 10
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49910,14 +50299,22 @@
     "name": "Barely A Strip",
     "round": {
      "c": [
-      10856.25,
-      -5802.4
+      10780.47,
+      -5782.05
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
+     },
+     "wheels": {
+      "surface": 6
+     },
+     "draw": {
+      "look": "dirt",
+      "z": 0
      }
     }
    },
@@ -49926,14 +50323,22 @@
     "name": "Sand Bar",
     "round": {
      "c": [
-      8052.74,
-      140.59
+      8063.97,
+      170.89
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
+     },
+     "wheels": {
+      "surface": 22
+     },
+     "draw": {
+      "look": "sandwx",
+      "z": 0
      }
     }
    },
@@ -49942,14 +50347,15 @@
     "name": "High Lake",
     "round": {
      "c": [
-      5897.33,
-      -6399.98
+      6066.19,
+      -5760.66
      ],
      "r": 15
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49965,7 +50371,8 @@
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
      }
     }
    },
@@ -49974,14 +50381,22 @@
     "name": "Pacific Airfield Gravel",
     "round": {
      "c": [
-      -8021.49,
-      -19287.38
+      -8556.17,
+      -19196.29
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
+     },
+     "wheels": {
+      "surface": 22
+     },
+     "draw": {
+      "look": "sandwx",
+      "z": 0
      }
     }
    },
@@ -49990,14 +50405,15 @@
     "name": "Pacific Airfield Gravel",
     "round": {
      "c": [
-      -8289.26,
-      -19150.41
+      -8483.07,
+      -19239.43
      ],
      "r": 10
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -50006,14 +50422,15 @@
     "name": "Long Lake",
     "round": {
      "c": [
-      4020.68,
-      -6832.27
+      4784.23,
+      -8029.02
      ],
      "r": 15
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
      }
     }
    },
@@ -50022,14 +50439,22 @@
     "name": "Glider Field",
     "round": {
      "c": [
-      -1446.64,
-      -7978.23
+      -1568.79,
+      -8144.71
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
+     },
+     "wheels": {
+      "surface": 6
+     },
+     "draw": {
+      "look": "dirt",
+      "z": 0
      }
     }
    },
@@ -50038,14 +50463,15 @@
     "name": "Glider Field",
     "round": {
      "c": [
-      -1496.26,
-      -7980.06
+      -1560.59,
+      -8145.56
      ],
      "r": 10
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -50054,14 +50480,22 @@
     "name": "Deer's Bar",
     "round": {
      "c": [
-      -4698.14,
-      -15629
+      -4685.63,
+      -15553.95
      ],
-     "r": 15
+     "r": 10
     },
     "props": {
      "zone": {
-      "type": "plane_park"
+      "type": "plane_park",
+      "cat": "airfield"
+     },
+     "wheels": {
+      "surface": 6
+     },
+     "draw": {
+      "look": "dirt",
+      "z": 0
      }
     }
    },
@@ -50070,20 +50504,21 @@
     "name": "Deer's Bar",
     "round": {
      "c": [
-      -4694.62,
-      -15546.94
+      -4685.4,
+      -15547.32
      ],
      "r": 10
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
    {
     "id": "zh_HOME",
-    "name": "the WWII hangar",
+    "name": "the club hangar",
     "round": {
      "c": [
       -152.07,
@@ -50094,6 +50529,7 @@
     "props": {
      "zone": {
       "type": "hangar_spawn",
+      "cat": "airfield",
       "hangar": "HOME",
       "spots": [
        {
@@ -50118,6 +50554,7 @@
     "props": {
      "zone": {
       "type": "hangar_spawn",
+      "cat": "airfield",
       "hangar": "HOME.2",
       "spots": [
        {
@@ -50130,56 +50567,8 @@
     }
    },
    {
-    "id": "zh_w3",
-    "name": "Fishing Village Strip hangar",
-    "round": {
-     "c": [
-      -735,
-      -2359.35
-     ],
-     "r": 12
-    },
-    "props": {
-     "zone": {
-      "type": "hangar_spawn",
-      "hangar": "w3",
-      "spots": [
-       {
-        "x": -735,
-        "z": -2359.35,
-        "yaw": -0.79
-       }
-      ]
-     }
-    }
-   },
-   {
-    "id": "zh_mn_strip",
-    "name": "Copperhead Mine Street hangar",
-    "round": {
-     "c": [
-      7278,
-      -15318
-     ],
-     "r": 12
-    },
-    "props": {
-     "zone": {
-      "type": "hangar_spawn",
-      "hangar": "mn_strip",
-      "spots": [
-       {
-        "x": 7278,
-        "z": -15318,
-        "yaw": -3.1
-       }
-      ]
-     }
-    }
-   },
-   {
     "id": "zh_w1",
-    "name": "Cabin Strip hangar",
+    "name": "the Shed",
     "round": {
      "c": [
       2669.99,
@@ -50190,6 +50579,7 @@
     "props": {
      "zone": {
       "type": "hangar_spawn",
+      "cat": "airfield",
       "hangar": "w1",
       "spots": [
        {
@@ -50213,7 +50603,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "town"
      }
     }
    },
@@ -50229,7 +50620,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "town"
      }
     }
    },
@@ -50245,7 +50637,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "town"
      }
     }
    },
@@ -50261,7 +50654,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "harbour"
      }
     }
    },
@@ -50277,7 +50671,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "town"
      }
     }
    },
@@ -50293,7 +50688,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "harbour"
      }
     }
    },
@@ -50309,7 +50705,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "harbour"
      }
     }
    },
@@ -50325,7 +50722,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "landmark"
      }
     }
    },
@@ -50341,7 +50739,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "harbour"
      }
     }
    },
@@ -50357,7 +50756,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "town"
      }
     }
    },
@@ -50373,7 +50773,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "utilities"
      }
     }
    },
@@ -50389,7 +50790,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "town"
      }
     }
    },
@@ -50405,7 +50807,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "utilities"
      }
     }
    },
@@ -50421,7 +50824,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "harbour"
      }
     }
    },
@@ -50437,7 +50841,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "harbour"
      }
     }
    },
@@ -50453,7 +50858,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "town"
      }
     }
    },
@@ -50469,7 +50875,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "utilities"
      }
     }
    },
@@ -50485,7 +50892,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "utilities"
      }
     }
    },
@@ -50501,7 +50909,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "landmark"
      }
     }
    },
@@ -50517,7 +50926,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "landmark"
      }
     }
    },
@@ -50533,7 +50943,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "airfield"
      }
     }
    },
@@ -50549,7 +50960,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "harbour"
      }
     }
    },
@@ -50565,7 +50977,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "harbour"
      }
     }
    },
@@ -50581,7 +50994,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "harbour"
      }
     }
    },
@@ -50597,7 +51011,8 @@
     },
     "props": {
      "zone": {
-      "type": "car_park"
+      "type": "car_park",
+      "cat": "town"
      }
     }
    }

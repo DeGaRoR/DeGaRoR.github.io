@@ -2190,6 +2190,7 @@ function mount(host, ctx) {
       const Z = P.zone, TY = PG.PARK_ZONE_TYPES;
       sec('zone', String(Z.type).replace('_', ' ') + (a.name ? ' · ' + a.name : ''));
       rows.select(insp, 'type', TY.map(t => [t, t.replace('_', ' ')]), () => Z.type, v => edP('zone', q => { q.type = v; if (v !== 'hangar_spawn') delete q.hangar; }, 'zone type', 'zt'));
+      rows.select(insp, 'menu group', [['', '(by its type)']].concat(PG.PARK_ZONE_CATS.map(c => [c, c])), () => Z.cat || '', v => edP('zone', q => { if (v) q.cat = v; else delete q.cat; }, 'zone group', 'zc'));
       if (Z.type === 'hangar_spawn') {
         const H = Array.from(PG.zoneHangars(PG.normalise(rec)).values());
         rows.select(insp, 'hangar', [['', '(pick its hangar)']].concat(H.map(h => [h.id, h.id + (h.name ? ' - ' + h.name : h.runway ? ' (plot of ' + h.runway + ')' : '')])), () => Z.hangar || '', v => edP('zone', q => { if (v) q.hangar = v; else delete q.hangar; }, 'zone hangar', 'zh'));

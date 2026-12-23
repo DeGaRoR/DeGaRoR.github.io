@@ -6,16 +6,20 @@
 //   node tools/_zones_check.js [--selftest]      -> "GATE ZONES: PASS|FAIL"
 //
 // Holds, on the island record (tools/fixtures/island_jolene.json), through PREMISES_GEN's zone API (27_premises.js):
-//   1 THE RECORD'S ZONES ARE WELL MADE: no zone issue (a known type, a hangar spawn naming a real hangar, spots as
-//     points, one name per type), every zone named, at most one hangar spawn a hangar, no parking lot left as a
-//     legacy one (marks.kind 'parking' without a zone: each lot says its type);
+//   1 THE RECORD'S ZONES ARE WELL MADE: no zone issue (a known type and category, a hangar spawn naming a real hangar,
+//     spots as points, one name per type), every zone named and in a menu group (the user, 23 Dec: "Categorize the car
+//     possible locations because it becomes a lot"), no parking lot left as a legacy one (marks.kind 'parking' without a
+//     zone: each lot says its type); THE HANGAR SPAWNS ARE THE GAME'S THREE HANGARS (the user, 23 Dec: "There should be
+//     only 3 hangar spawn points for now"): one each for the club at HOME and 71_player_bases.js SANDBOX_HANGARS, no other;
 //   2 EVERY MENU PLACE HAS ITS ZONE: each runway a plane_park (inside its box + 300 m, or 60 m from one of its stands), named as the menus name the field
 //     (GAME_NAMES.fields, else the record's name); each land runway within the car's reach of a road (600 m, the car's
 //     own rule, vehicle_island.js) a car_park within 400 m of its plane_park, under the same name; each of the car's
-//     places (the town hall, drive_mode.js CAR_SITES, vehicle_island.js VI_CAR_PLACES) a car_park within 150 m;
+//     places (the town hall, drive_mode.js CAR_SITES, vehicle_island.js VI_CAR_PLACES) a car_park within 150 m; EVERY LAND
+//     STRIP HAS A PARK AND A TAXI PATH (the user, 23 Dec: "Remote strips should have tiny patches of dirt as parking, but
+//     all should have at least 1"): its record stand inside its plane_park and a taxiOut from it;
 //   3 A ZONE COMPOSES NOTHING AND STALES NO COOK: the record with its zones taken out by hand (props.zone and the area's
 //     name gone, a zone-only area dropped) composes the same v1 layers (expandAreas) and hashes the same for the cooks
-//     (recordForCook) as the record itself; a zone moved or renamed changes neither;
+//     (recordForCook) as the record itself; a zone renamed, or an invisible one moved, changes neither;
 //   4 THE EDITOR HAS ITS TOOL: premises_ui.js offers 'parkzone' in the AREAS tab, two clicks, and inspects props.zone.
 // `--selftest`: doctored records, each must go red (an unknown type, a lost hangar, a duplicate name, a field without its
 // zone, a car place without one, a legacy lot, a zone that composes, a cook hash that reads a zone).
@@ -36,6 +40,9 @@ const TOWN_SITE = (DM_SRC.match(/const TOWN = \{[^}]*site: '([^']+)'/) || [])[1]
 const CAR_SITES = JSON.parse(((DM_SRC.match(/const CAR_SITES = (\[[^\]]*\])/) || [])[1] || '[]').replace(/'/g, '"'));
 const VI = require(path.join(ROOT, 'src', 'vehicle', 'vehicle_island.js'));
 const UI_SRC = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'premises_ui.js'), 'utf8');
+// the hangars a player holds: the club at HOME and SANDBOX_HANGARS' plots (71_player_bases.js)
+const PB_SRC = fs.readFileSync(path.join(ROOT, 'src', 'core', '71_player_bases.js'), 'utf8');
+const HELD = ['HOME'].concat(Array.from(((PB_SRC.match(/const SANDBOX_HANGARS = (\[.*\]);/) || [])[1] || '').matchAll(/\['[^']*', '([^']+)', '[^']*'\]/g)).map(m => m[1]));
 
 const PLANE_R = 300, CAR_REACH = 600, CAR_BY_FIELD = 400, CAR_BY_PLACE = 150;
 function roadDistOf(rec, x, z) {
@@ -69,6 +76,10 @@ function check(rec, opts) {
   for (const z of Z) ok(!!z.name, '1 zone ' + z.id + ' (' + z.type + ') has no name: the menus would list it nameless');
   const perH = new Map(); for (const z of Z) if (z.type === 'hangar_spawn' && z.hangar) { if (perH.has(z.hangar)) out.push('1 hangar ' + z.hangar + ' has two spawns (' + perH.get(z.hangar) + ', ' + z.id + ')'); else perH.set(z.hangar, z.id); }
   for (const z of Z) ok(!z.legacy, '1 lot ' + z.id + ' is a parking lot without a zone (give it props.zone { type })');
+  for (const z of Z) ok(!!z.cat, '1 zone ' + z.id + ' (' + z.type + ') is in no menu group (props.zone.cat: ' + PG.PARK_ZONE_CATS.join(', ') + ')');
+  ok(HELD.length === 3, '1 the held hangars read ' + HELD.length + ' (want the club + SANDBOX_HANGARS: 3)');
+  for (const h of HELD) ok(Z.some(z => z.type === 'hangar_spawn' && z.hangar === h), '1 the held hangar ' + h + ' has no spawn');
+  for (const z of Z) if (z.type === 'hangar_spawn') ok(HELD.indexOf(z.hangar) >= 0, '1 spawn ' + z.id + ' is at ' + z.hangar + ', not one of the game\'s three hangars (' + HELD.join(', ') + ')');
   // 2 every menu place has its zone
   const near = (type, x, z, r) => Z.filter(q => q.type === type && Math.hypot(q.centre[0] - x, q.centre[1] - z) <= r);
   for (const rw of N.layers.runways) {
@@ -80,6 +91,12 @@ function check(rec, opts) {
     const p = pp.find(q => q.name === name);
     if (!p) { out.push('2 runway ' + rw.id + ': its plane_park is named "' + pp[0].name + '", the menus say "' + name + '"'); continue; }
     if (+rw.surface === PG.SURFACE.WATER) continue;
+    const st = rw.stand;
+    if (!st || !isFinite(+st.x) || !isFinite(+st.z)) out.push('2 runway ' + rw.id + ' (' + name + ') has no stand: no park a plane taxis from');
+    else {
+      if (!pp.some(q => Math.hypot(q.centre[0] - +st.x, q.centre[1] - +st.z) <= (q.r || 15) + 1)) out.push('2 runway ' + rw.id + ': its stand is in none of its plane parks');
+      if (!Array.isArray(rw.taxiOut) || !rw.taxiOut.length) out.push('2 runway ' + rw.id + ' (' + name + ') has no taxi path (taxiOut) from its stand');
+    }
     if (roadDistOf(N, p.centre[0], p.centre[1]) > CAR_REACH) continue;
     const cp = near('car_park', p.centre[0], p.centre[1], CAR_BY_FIELD);
     if (!cp.length) out.push('2 runway ' + rw.id + ' (' + name + '): a road within ' + CAR_REACH + ' m and no car_park within ' + CAR_BY_FIELD + ' m of its plane_park');
@@ -99,7 +116,7 @@ function check(rec, opts) {
   ok(v1(rec) === v1(bare), '3 the zones compose: the record\'s v1 layers differ from the record without its zones');
   const H = r => JSON.stringify((O.cookOf || PG.recordForCook)(JSON.parse(JSON.stringify(r))));
   ok(H(rec) === H(bare), '3 the cooks\' record hash reads a zone (recordForCook(record) != the record without its zones)');
-  const moved = JSON.parse(JSON.stringify(rec)); for (const a of moved.layers.areas) if (a && a.props && a.props.zone) { a.name = (a.name || '') + ' moved'; if (a.round) a.round.c = [a.round.c[0] + 7, a.round.c[1] - 3]; }
+  const moved = JSON.parse(JSON.stringify(rec)); for (const a of moved.layers.areas) if (a && a.props && a.props.zone) { a.name = (a.name || '') + ' moved'; if (a.round && Object.keys(a.props).length === 1) a.round.c = [a.round.c[0] + 7, a.round.c[1] - 3]; }   // (renamed: every zone; moved: an invisible one - a drawn patch is ground, and the cooks read it)
   ok(H(moved) === H(rec), '3 a zone moved or renamed changes the cooks\' record hash');
   // 4 the editor's tool
   const U = O.ui || UI_SRC;
@@ -130,6 +147,10 @@ if (SELF) {
   doc('a legacy lot', r => { r.layers.areas.push({ id: 'zt_l', name: 'a lot', rect: { c: [0, 0], hw: 10, hd: 8, yaw: 0, radius: 0 }, props: { wheels: { surface: PG.SURFACE.PAVED }, draw: { look: 'concrete', z: 0 }, marks: { kind: 'parking' } } }); });
   doc('a cook hash that reads the zones', r => {}, { cookOf: x => x });
   doc('the editor without its tool', r => {}, { ui: UI_SRC.replace(/'parkzone', /g, '') });
+  doc('a zone in no menu group', r => { const a = firstZ(r, 'car_park'); delete a.props.zone.cat; });
+  doc('a hangar spawn at a plot nobody holds', r => { r.layers.areas.push({ id: 'zt_w3', name: 'w3 shed', round: { c: [0, 0], r: 10 }, props: { zone: { type: 'hangar_spawn', cat: 'airfield', hangar: 'w3' } } }); });
+  doc('a strip without its taxi path', r => { const w = r.layers.runways.find(q => q.id === 'w24'); w.taxiOut = null; });
+  doc('a strip without its stand', r => { const w = r.layers.runways.find(q => q.id === 'w17'); w.stand = null; });
 }
 console.log('\nGATE ZONES: ' + (fail ? 'FAIL' : 'PASS'));
 process.exitCode = fail ? 1 : 0;
