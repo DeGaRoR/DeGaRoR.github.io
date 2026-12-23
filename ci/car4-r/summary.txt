@@ -13,3 +13,20 @@ G2 exit 0: mkdir -p /workspace/worker6/car4-r-master && git -C /workspace/DeGaRo
    M GATE UISMOKE: PASS
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^GATE |^M GATE |^master (HEAD|side exit))
 files: master/ (1 files, from /workspace/worker6/car4-r-master)
+
+== every GATE line, both sides (each gate's own line):
+  branch ade2dc38f: GATE INPUT: PASS
+  branch ade2dc38f: GATE VEHICLE: PASS
+  branch ade2dc38f: GATE DRIVE-TRIP: PASS
+  branch ade2dc38f: GATE UISMOKE: PASS
+  master 30bc6dbc9: GATE INPUT: PASS
+  master 30bc6dbc9: GATE VEHICLE: PASS
+  master 30bc6dbc9: GATE DRIVE-TRIP: PASS
+  master 30bc6dbc9: GATE UISMOKE: PASS
+
+== FAIL rows: none on either side (0 FAIL rows in G1.log and in master/run_gates.log)
+
+== DRIVE-TRIP's CAR-UI row in full, branch side (G1.log):
+ok   CAR-UI  driving, the corner buttons (map, view, photo, minimap) stay; the photo holds the moving car: yes, lets it go after: yes, a car the user paused stays paused: yes; a paused drive holds the world (FLYDIY_HELD: its traffic, sea, trees): yes; the Route chip follows the car's To while driving (a loop's leg home), the flight's otherwise: yes
+
+== skipped: PAGE (no gate of that name in run_gates.js on either commit); nothing else skipped. Master side = 30bc6dbc9 as named (origin/master was at dfbb58b97 when the job came in).
