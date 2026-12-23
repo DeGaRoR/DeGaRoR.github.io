@@ -6,3 +6,5 @@ nproc 4; node v22.23.5; mem 15 GiB, no swap; no real GPU (SwiftShader); ALONE on
 gates, each side, from flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TANKTAIL,BUILD,COMMITHYGIENE,EDBUGS,GARAGEFIRST,INSTANT,INSTANTREL ; then the browser gates --jobs=1 --only=UISMOKE,UISMOKE-PHONE,ENERGY,GARAGEBUGS (UISMOKE/UISMOKE-PHONE/ENERGY drive headless Chrome, GARAGEBUGS names SwiftShader)
 TANKTAIL is not on master (no tools/_tanktail_check.js, no run_gates id: master run_gates exits 2 on an unknown --only id), so the master side runs the other 10
 TANKTAIL has no --selftest (its header: 'node tools/_tanktail_check.js -> GATE TANKTAIL: PASS|FAIL')
+card build exit 0, 2026-12-23T02:17:29Z - 2026-12-23T02:17:33Z (not committed)
+card node gates exit 1, 2026-12-23T02:17:33Z - 2026-12-23T02:35:55Z
