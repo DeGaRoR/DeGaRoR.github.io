@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 64 PASS / 8 FAIL / 0 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 72 of 481 gates, 6 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 75 PASS / 9 FAIL / 0 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 84 of 481 gates, 7 of 44 batches
 
-COUNTS: PASS 64, FAIL 8, NO VERDICT 0, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 75, FAIL 9, NO VERDICT 0, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -235,6 +235,19 @@ SIMWORKER-START        PASS       B06   GATE SIMWORKER-START: PASS
 ONEWAYLAND             PASS       B06   GATE ONEWAYLAND: PASS
 TAILWHEEL              FAIL       B06   GATE TAILWHEEL: FAIL (1)
       FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+LEAVES                 PASS       B07   GATE LEAVES: PASS
+MONOWHEEL              PASS       B07   GATE MONOWHEEL: PASS
+HUB                    PASS       B07   GATE HUB: PASS
+NACELLE                PASS       B07   GATE NACELLE: PASS
+LIGHTWING              PASS       B07   GATE LIGHTWING: PASS
+RODROW                 PASS       B07   GATE RODROW: PASS
+ULTRALIGHT             PASS       B07   GATE ULTRALIGHT: PASS
+ENGINELESS             PASS       B07   GATE ENGINELESS: PASS
+WATERTANK              PASS       B07   GATE WATERTANK: PASS
+FLIGHTQ                FAIL       B07   GATE FLIGHTQ: FAIL (1)
+      FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+SAILPLANE              PASS       B07   GATE SAILPLANE: PASS
+PROFILE                PASS       B07   GATE PROFILE: PASS
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'
