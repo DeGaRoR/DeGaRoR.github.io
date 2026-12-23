@@ -1,3 +1,7 @@
+=================== attempt1-cut-line-23.log
+$ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
+# UTC start 2026-12-23T02:16:41Z
+## CUT: the container restarted (~02:50Z) while this line ran; no GATE line printed. Re-run from line 23 after the restart.
 =================== line-01.log
 $ git fetch -q --depth 1 origin master:refs/remotes/origin/master   # RUNNER: --depth 1 (this worktree is a depth-1 fetch of the SHA; a plain fetch of master would pull its whole history, 6+ GB)
 # UTC start 2026-12-22T20:21:16Z
@@ -5662,4 +5666,4 @@ BATTERY: PASS
 ## LINE EXIT CODE 0 at 2026-12-23T02:16:38Z
 =================== line-23.log
 $ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
-# UTC start 2026-12-23T02:16:41Z
+# UTC start 2026-12-23T02:53:29Z

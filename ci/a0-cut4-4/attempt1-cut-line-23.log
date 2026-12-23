@@ -1,0 +1,3 @@
+$ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
+# UTC start 2026-12-23T02:16:41Z
+## CUT: the container restarted (~02:50Z) while this line ran; no GATE line printed. Re-run from line 23 after the restart.
