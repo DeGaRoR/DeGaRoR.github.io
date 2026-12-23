@@ -150,8 +150,14 @@ console.log('6. the splice rules');
   yes(/c\.rho = rho; c\.base = inL\.base; c\.top = inL\.top;/.test(cj) && /A\.U\.veil\.value/.test(cj), 'clouds.js writes the veil and the slab from the day (the slab: the deck the eye is in)');
   yes(/\[\?&\]cloud=\(\[0-9\.\]\+\)\(\?:,\(\[a-z\]\{2\}\)\)\?/.test(src('viewer/day_clock.js')) && /o\.cloudUpper = c\[3\]/.test(src('viewer/day_clock.js')), '?cloud=<cover>[,<type>][;<cover>,<type>[,<base>]]* on the URL');
   // 2026-09-20: the low deck's cover and type moved from the brief's day slot to the clouds panel (one keeper); the day panel keeps a door to it
-  yes(/H\.range\(host, 'cover', 0, 1, 0\.05, \(\) => day\(\)\.cloudCover/.test(src('viewer/clouds_ui.js')) && /cf\.TYPE_ORDER\.map\(t => \(\{ label: cf\.TYPES\[t\]\.label, value: t \}\)\)/.test(src('viewer/clouds_ui.js')), 'the clouds panel carries the low deck\'s cover and type');
-  yes(!/flRange\(body, 'cloud cover'/.test(src('viewer/app.js')) && /ctx\.open\('clouds'\)/.test(src('viewer/day_ui.js')), 'the day slot no longer draws the cover itself; the day panel opens the clouds flyout');
+  // WX-MENU (23 Dec): ...and on to the WEATHER menu's clouds group (one keeper still: the cover a row, the type a select over
+  // the field's own type order); the day panel's door went with it (the decks sit in the same menu as the time)
+  { const WUs = src('viewer/weather_ui.js'), CF = src('core/08_cloud_field.js');
+    const ord = (/TYPE_ORDER = (\[[^\]]*\])/.exec(CF) || [])[1], mine = (/const TYPES = (\[[^\]]*\])/.exec(WUs) || [])[1];
+    yes(/k: 'low', +g: 'clouds', label: 'low cloud', +lo: 0, hi: 1/.test(WUs) && /k: 'lowType', +g: 'clouds', label: 'low type', +kind: 'select', opts: TYPES/.test(WUs)
+        && !!ord && !!mine && JSON.stringify(Function('return ' + ord)()) === JSON.stringify(Function('return ' + mine)()) && /cloudCover: V\.low, cloudType: V\.lowType/.test(WUs),
+        'the weather menu carries the low deck\'s cover and type (the field\'s own type order) and writes them as the day\'s'); }
+  yes(!/flRange\(body, 'cloud cover'/.test(src('viewer/app.js')) && !/ctx\.open\('clouds'\)/.test(src('viewer/day_ui.js')) && !/H\.range\(host, 'cover'/.test(src('viewer/clouds_ui.js')), 'the day slot draws no cover, the cloud look has none either: the weather menu is the one keeper');
   // G2760: the inspector's host argument is the editor's own name (`insp`, `P` since the scenery editor's
   // rework) - the gate holds the ROW and its label, not the variable it is built into
   yes(/rows\.slider\(\w+, 'cloud cover'/.test(src('viewer/premises_ui.js')) && /rows\.select\(\w+, 'cloud type'/.test(src('viewer/premises_ui.js')), 'the WORLD editor carries the cover and the type');
@@ -240,7 +246,7 @@ console.log('7b. several decks + the look: the march (static)');
   { const CU = src('viewer/clouds_ui.js');
     // WX-MENU (23 Dec): the decks are the WEATHER menu's rows (high cloud, its type, its base: fields of the day, one patch)
     { const WUs = src('viewer/weather_ui.js');
-      yes(/k: 'high', +g: 'clouds'/.test(WUs) && /k: 'highType', g: 'clouds'/.test(WUs) && /k: 'highBase', g: 'clouds', label: 'high base', lo: 500, hi: 9000/.test(WUs)
+      yes(/k: 'high', +g: 'clouds'/.test(WUs) && /k: 'highType', g: 'clouds'/.test(WUs) && /k: 'highBase', g: 'clouds', label: 'high base', +lo: 500, hi: 9000/.test(WUs)
           && /cloudUpper: up \? \[up\] : null/.test(WUs), 'the weather menu carries the upper deck (cover, type, base) and writes it as the day\'s cloudUpper'); }
     yes(/k: 'clouds', label: 'cloud look'/.test(A) && /window\.CLOUDS_UI\.mount\(body/.test(A) && /day: \(typeof DAY_CLOCK !== 'undefined'\) \? DAY_CLOCK : null/.test(A), 'the flight rail has the cloud look (DEV) and mounts the panel with the day clock');
     yes(/head\('low deck base'\)/.test(CU) && /head\('cirrus veil'\)/.test(CU) && /head\('look'\)/.test(CU) && /head\('motion'\)/.test(CU) && /head\('render'\)/.test(CU) && !/PRESETS = \[/.test(CU), 'the cloud look: the base override, the veil, the look, the motion, the render - and no presets of its own (the weather menu\'s are the only ones)');
@@ -252,8 +258,8 @@ console.log('7b. several decks + the look: the march (static)');
     // WX-MENU (23 Dec): the sandbox's clock is the WEATHER menu's (its presets set the hour; its time group the hour, the date,
     // the rate); the day panel keeps the career's clock, and the time card's free clock (hour, date, rate)
     { const WUs = src('viewer/weather_ui.js');
-      yes(/careerClock\(host, H, CK, head, refresh\)/.test(DU) && /head\('set the clock'\)/.test(DU) && /CK\.set\(\{ localHours: v \}\)/.test(DU) && /CK\.set\(\{ date: i\.value \}\)/.test(DU) && /CK\.rate\(o\.value\)/.test(DU)
-          && /head\('time'\)/.test(WUs) && /CK\.set\(\{ localHours: v \}\)/.test(WUs) && /CK\.set\(\{ date: i\.value \}\)/.test(WUs) && /CK\.rate\(o\.value\)/.test(WUs)
+      yes(/careerClock\(host, H, CK, head, refresh\)/.test(DU) && /head\('set the clock'\)/.test(DU) && /CK\.set\(\{ date: CK\.day\(\)\.localDate \|\| CK\.day\(\)\.date, localHours: v \}\)/.test(DU) && /CK\.set\(\{ date: i\.value, localHours: CK\.localHours\(\) \}\)/.test(DU) && /CK\.rate\(o\.value\)/.test(DU)
+          && /head\('time'\)/.test(WUs) && /CK\.set\(atLocal\(CK\.day\(\), v\)\)/.test(WUs) && /CK\.set\(\{ date: i\.value, localHours: CK\.localHours\(\) \}\)/.test(WUs) && /CK\.rate\(o\.value\)/.test(WUs)
           && /\$\('selCond'\)\.onchange/.test(A), 'the clock through DAY_CLOCK: the weather menu\'s time group, the career\'s clock and the time card; #selCond the scripts\' keeper'); }
     yes(/window\.DAY_UI\.mount\(body, \{ row: flRow, range: flRange, pills: flPills, note: flNote, select: flSelect, field: flField \}/.test(A) && /refresh: flRefreshDay, open: flyOpenSet/.test(A), 'the flight rail\'s day slot mounts it, the plate refreshed, the clouds a flyout away');
     // G760: the shed's night item holds the clouds too, each a fold: the day (+ weather) fold, the clouds fold, the light rows borrowed into their own

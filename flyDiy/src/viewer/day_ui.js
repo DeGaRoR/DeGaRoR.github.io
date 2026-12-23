@@ -53,10 +53,11 @@ var DAY_UI = (function () {
   // THE SANDBOX'S CLOCK: set it freely - the presets (they may go back), the next full moon, the hour, the date, the rate
   function freeClock(host, H, CK, head, refresh) {
     head('set the clock');   // (WX-MENU: the sun pills and the next full moon went - the weather menu's presets set the hour)
-    H.range(host, 'local hour', 0, 24, 1 / 12, () => CK.localHours(), v => { CK.set({ localHours: v }); refresh(); }, hhmm);
+    // (WX-MENU: the local date goes with the hour - on an evening the UT date is already tomorrow, and a bare localHours hopped a day)
+    H.range(host, 'local hour', 0, 24, 1 / 12, () => CK.localHours(), v => { CK.set({ date: CK.day().localDate || CK.day().date, localHours: v }); refresh(); }, hhmm);
     if (H.field) {
-      const i = document.createElement('input'); i.type = 'date'; i.value = CK.day().date;
-      i.onchange = () => { if (i.value) { CK.set({ date: i.value }); refresh(); } };
+      const i = document.createElement('input'); i.type = 'date'; i.value = CK.day().localDate || CK.day().date;
+      i.onchange = () => { if (i.value) { CK.set({ date: i.value, localHours: CK.localHours() }); refresh(); } };
       H.field(host, 'date', i);
     }
     H.pills(host, CK.RATES.map(r => ({ label: rateLabel(r), value: r, title: r === 0 ? 'The clock stands' : 'The clock runs at ' + r + '× with play' })),

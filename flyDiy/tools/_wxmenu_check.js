@@ -10,7 +10,7 @@
 //   TABLE      the presets: keys and labels unique, every group known, no two the same day (values and hour); every
 //              value already on its slider's grid (snap is a fixpoint), every key a slider's.
 //   PRESET     each preset picked on a fresh page: the day IS that preset (presetOf), at its hour (within the hour
-//              slider's 5 min), every slider showing the preset's value; the plan off.
+//              slider's 5 min), every slider showing the preset's value; the plan off; picked again, on the same local date.
 //   SLIDERS    each preset, then each live row moved one step (or to another option): the sliders show that ONE value
 //              changed (a row a value turns off excepted), the day's declared spec changed only in that row's fields,
 //              and the row reads "custom" (presetOf null).
@@ -122,6 +122,11 @@ for (const p of PRESETS) {
   ok(hourGap(hourOfDay(d), A.WU.hourOf(p, d)) < FIVE, 'PRESET: ' + p.k + ' lands at ' + hourOfDay(d).toFixed(3) + ' h, its hour ' + A.WU.hourOf(p, d).toFixed(3));
   ok(A.WU.same(A.WU.valuesOf(d), A.WU.full(p.v)), 'PRESET: ' + p.k + ' shows its own values on the sliders');
   ok(!d.planSpec, 'PRESET: ' + p.k + ' plays no plan');
+  // the local date holds (the island keeps ~8 h behind UT: a bare localHours on an evening hopped a day per set)
+  if (p.date !== 'fullmoon') {
+    const ld = d.localDate; A.WU.apply(A.DC, p); A.WU.apply(A.DC, p);
+    ok(A.day().localDate === ld, 'PRESET: ' + p.k + ' picked three times stays on ' + ld + ' (now ' + A.day().localDate + ')');
+  }
   if (p.date === 'fullmoon') { const m = SOLARmoon(d); ok(m > 0.95, 'PRESET: ' + p.k + ' is on a full moon (' + m.toFixed(2) + ' lit)'); }
   // ROUND TRIP
   const s0 = state(d);
@@ -141,10 +146,12 @@ for (const p of PRESETS) {
          'JSON: ' + p.k + ' export -> import lands on ' + C.WU.presetOf(C.day()) + ' at ' + hourOfDay(C.day()).toFixed(2) + ' h'); } }
   // SLIDERS: every live row moved one step
   const V0 = A.WU.valuesOf(A.day());
+  let prevK = null;
   for (const s of SL) {
     if (s.off && s.off(V0)) continue;
     const S = A; A.WU.apply(A.DC, p);          // the same page, the preset picked again (a world per row would cost ~25 builds a preset)
-    ok(A.WU.presetOf(A.day()) === p.k, 'SLIDERS: ' + p.k + ' picked again reads as itself');
+    { const e = A.day(), Vx = A.WU.valuesOf(e), dx = SL.filter(r => !(r.off && r.off(Vx)) && Vx[r.k] !== A.WU.full(p.v)[r.k]).map(r => r.k + ' ' + Vx[r.k]);
+      ok(A.WU.presetOf(e) === p.k, 'SLIDERS: ' + p.k + ' picked again after ' + (prevK || 'nothing') + ' reads ' + A.WU.presetOf(e) + ' (hour ' + hourOfDay(e).toFixed(4) + ' vs ' + A.WU.hourOf(p, e).toFixed(4) + ', date ' + e.date + (dx.length ? ', off: ' + dx.join(' ') : '') + ')'); }
     const v0 = S.WU.valuesOf(S.day())[s.k];
     let v1;
     if (s.kind === 'select' || s.kind === 'pills') v1 = s.opts.find(o => o !== v0);
@@ -153,13 +160,13 @@ for (const p of PRESETS) {
     const sp0 = specOf(S.day());
     S.WU.setValue(S.DC, s.k, v1);
     const V1 = S.WU.valuesOf(S.day());
-    const changed = SL.filter(r => !(r.off && r.off(V1) && r.off(V0)) && V1[r.k] !== V0[r.k] && r.k !== s.k).map(r => r.k + ' ' + V0[r.k] + '->' + V1[r.k]);
+    const changed = SL.filter(r => !(r.off && (r.off(V1) || r.off(V0))) && V1[r.k] !== V0[r.k] && r.k !== s.k)   // a row hidden on either side has nothing to show.map(r => r.k + ' ' + V0[r.k] + '->' + V1[r.k]);
     ok(V1[s.k] === v1 && !changed.length, 'SLIDERS: ' + p.k + ' / ' + s.k + ' ' + v0 + '->' + v1 + ' reads ' + V1[s.k] + (changed.length ? ', and moved ' + changed.join(', ') : ''));
     const sp1 = specOf(S.day());
     const fields = WEATHER_KEYS.filter(k => sp0[k] !== sp1[k] && !FIELDS[s.k].includes(k));
     ok(!fields.length, 'SLIDERS: ' + p.k + ' / ' + s.k + ' wrote other fields of the day: ' + fields.join(', '));
     ok(S.WU.presetOf(S.day()) === null, 'SLIDERS: ' + p.k + ' / ' + s.k + ' moved still reads ' + S.WU.presetOf(S.day()) + ', not custom');
-    moved++;
+    moved++; prevK = s.k;
   }
 }
 function SOLARmoon(d) { return CORE.SOLAR.moon({ jdn: d.jdn, utc: d.utc, lat: d.geo.lat, lon: d.geo.lon }).phase; }
