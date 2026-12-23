@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: busy
-- updated: 2026-12-23T01:07:10Z (UTC)
+- state: busy (2 jobs)
+- updated: 2026-12-23T01:16:01Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ws546-1 (from * Pilot; 115f506e9 build + 4 runs)
-- last progress: 01:07Z reds-pod3b-1 FINISHED; ws546-1 run 1/4 (rufus 6 deg) at ~12 min
+- running job: ws546-1 (run 2/4) AND reds-pod3b-2 (3f5fe96cd POD,COMMITHYGIENE,BUILT)
+- last progress: 01:16Z reds-pod3b-2 started
 - queue: empty
 
 ## Finished jobs
