@@ -116,7 +116,9 @@
     if (gpuHidden(s) && /GTX [4-8]\d\d|GeForce 8800|Radeon HD/i.test(s)) return { cls: 'potato', why: 'an older card' };
     // G1524 (POTATO-DEEP): the integrated parts and the phones take the LAPTOP rung (the user's EliteBook: an Intel HD 620, ~1/3
     // of the GTX 660 potato was cut for); Intel's Iris Xe (96 EU, about a GTX 660) stays potato
-    if (/Mali|Adreno|PowerVR|Apple A\d|Videocore/i.test(s)) return { cls: 'laptop', why: 'a phone or tablet graphics part' };
+    // WS-574b (the user testing on phones, 23 Dec): Samsung's Xclipse and ARM's Immortalis are phone parts too - a big Android
+    // tablet (no "Mobile" in its name, a screen over 1100 px) is found by its graphics part alone
+    if (/Mali|Adreno|PowerVR|Apple A\d|Videocore|Xclipse|Immortalis/i.test(s)) return { cls: 'laptop', why: 'a phone or tablet graphics part' };
     if (/Intel/i.test(s) && /\bIris\b/i.test(s) && /\bXe\b/i.test(s)) return { cls: 'potato', why: 'Intel Iris Xe graphics' };
     if (/Intel/i.test(s) && /\b(HD|UHD|Iris)\b/i.test(s)) return { cls: 'laptop', why: 'Intel integrated graphics' };
     if (/Radeon\(TM\) Graphics|Radeon Graphics|Radeon Vega \d+ Graphics|Vega \d+ Graphics/i.test(s)) return { cls: 'laptop', why: 'AMD integrated graphics' };
@@ -126,7 +128,7 @@
     // M4 base (3DMark Wild Life Extreme ~9,100, an M3's ~8,300 + 10 %) the 1 Laptop rung; the Pro, Max and Ultra by their
     // published scores against the table's own anchors (an M4 Pro ~ an RTX 4070 Laptop GPU: current). A later number reads
     // as the newest row known. Intel Macs: the Iris / UHD fall to the Intel rows above, the Radeon Pro parts below
-    if (/^Apple GPU$/i.test(s) || (gpuHidden(s) && /^Apple\b/i.test(s))) return { cls: 'laptop', why: 'a Mac whose browser hides its Apple chip: the safe choice' };
+    if (/^Apple GPU$/i.test(s) || (gpuHidden(s) && /^Apple\b/i.test(s))) return { cls: 'laptop', why: 'this browser hides the Apple chip\'s name: the safe choice' };
     if ((m = /^Apple M(\d+)(?:\s+(Pro|Max|Ultra))?\b/i.exec(s))) {
       const gen = +m[1], kind = (m[2] || '').toLowerCase();
       if (!kind) return gen <= 3 ? { cls: 'laptop', why: 'an Apple M' + gen + ' (the base chip): integrated graphics' } : { cls: 'potato', why: 'an Apple M' + gen + ' (the base chip)' };

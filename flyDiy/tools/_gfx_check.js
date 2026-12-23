@@ -415,6 +415,9 @@ console.log('GATE GFX');
     ['AMD Radeon Pro 560X', 'potato'], ['AMD Radeon Pro 555X', 'potato'], ['AMD Radeon Pro 580X', 'retro'],
     ['AMD Radeon Pro Vega 20', 'potato'], ['AMD Radeon Pro Vega 56', 'retro'], ['AMD Radeon Pro 5700 XT', 'current'],
     ['AMD Radeon Pro W5700X', 'current'], ['AMD Radeon Pro W6800X Duo', 'gamer'],
+    // WS-574b (phones, 23 Dec): the phone parts, Samsung's Xclipse and ARM's Immortalis among them
+    ['Adreno (TM) 740', 'laptop'], ['Mali-G78', 'laptop'], ['Mali-G710 MC10', 'laptop'], ['PowerVR Rogue GE8320', 'laptop'],
+    ['Samsung Xclipse 920', 'laptop'], ['Xclipse 940', 'laptop'], ['Immortalis-G715', 'laptop'], ['Mali-G720-Immortalis MC12', 'laptop'],
   ];
   const bad = GPUS.filter(([n, c, clean]) => WL.gpuClass(n).cls !== c || (clean && WL.cleanGpu(n) !== clean));
   for (const [n, c] of bad) console.log('    ' + JSON.stringify(n) + ' -> ' + WL.gpuClass(n).cls + ' (' + WL.cleanGpu(n) + '), want ' + c);
@@ -461,6 +464,23 @@ console.log('GATE GFX');
     const plain = GPUS.map(r => r[0]).filter(n => !/ANGLE \w+ Renderer:/i.test(n)), moved = plain.filter(n => oldClean(n) !== WL.cleanGpu(n));
     ok(!moved.length && oldClean('ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)') === 'ANGLE' && plain.length > 40,
       "WS-574 selftest: cleanGpu cleans the " + plain.length + " other sample names exactly as before; the old rule turned a Metal name into 'ANGLE'", moved.join(' | ')); }
+  // WS-574b (the user testing on an iPhone, 23 Dec): every phone and tablet ends on the Lab's path - the phone profile (mobile)
+  // or the HP's below - with the real user agents, pointers and screens; and the beta's menu keeps the Lab (hides Story alone)
+  { const IPH = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1';
+    const CRI = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/131.0.6778.73 Mobile/15E148 Safari/604.1';
+    const IPAD = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15';
+    const AND = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
+    const TAB = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+    const ph = (gpu, x) => desk(gpu, Object.assign({ ua: AND, uaMobile: true, coarse: true, fine: false, minSide: 412 }, x || {}));
+    const DEV = [['iPhone Safari', ph('Apple GPU', { ua: IPH, uaMobile: undefined, minSide: 393, mem: 0 })], ['iPhone Chrome', ph('Apple GPU', { ua: CRI, uaMobile: undefined, minSide: 393, mem: 0 })],
+      ['iPad (a Mac name), touch', ph('Apple GPU', { ua: IPAD, uaMobile: undefined, minSide: 1024, mem: 0 })], ['iPad + trackpad', ph('Apple GPU', { ua: IPAD, uaMobile: undefined, minSide: 1024, mem: 0, fine: true })],
+      ['Adreno 740', ph('Adreno (TM) 740')], ['ANGLE Adreno 650', ph('ANGLE (Qualcomm, Adreno (TM) 650, OpenGL ES 3.2)')], ['Mali-G78', ph('Mali-G78')], ['Mali-G710', ph('Mali-G710 MC10')],
+      ['PowerVR', ph('PowerVR Rogue GE8320')], ['Xclipse 920', ph('Samsung Xclipse 920')], ['Immortalis-G715', ph('Immortalis-G715')],
+      ['big Android tablet, Xclipse 540', ph('Xclipse 540', { ua: TAB, uaMobile: false, minSide: 1232 })], ['big Android tablet, Immortalis-G720', ph('Immortalis-G720', { ua: TAB, uaMobile: false, minSide: 1232 })],
+      ['big Android tablet, Adreno', ph('Adreno (TM) 740', { ua: TAB, uaMobile: false, minSide: 1232 })]];
+    const offLab = DEV.filter(([, e]) => { e.mobile = !!WL.mobileWhy(e); const d = D(e); return !(d.mobile || d.below); }).map(r => r[0]);
+    const betaRow = /if \(BETA && k === 'story'\) return el\('button', 'wmode'\);/.test(wsrc) && !/BETA && k !== 'sandbox'/.test(wsrc) && /if \(fit\.level\) card\.appendChild\(el\('div', 'wwarn'/.test(wsrc);
+    ok(!offLab.length && betaRow, 'WS-574b: every phone and tablet (' + DEV.length + ': iPhone Safari / Chrome, iPad as a Mac, Adreno, Mali, PowerVR, Xclipse, Immortalis, big Android tablets) ends on the Lab\'s path (mobile or below); the beta menu hides Story alone and warns', offLab.join(', ') || (betaRow ? '' : 'the beta rows in welcome.js moved')); }
   const seen = { 'flydiy.welcome': JSON.stringify({ gpu: 'NVIDIA GeForce RTX 3080', preset: 'ultra' }) };
   ok(D(desk('ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002206) Direct3D11 vs_5_0 ps_5_0, D3D11)'), seen).screen === 'none', 'remembered per card: the same card (its ANGLE name) is not asked again');
   ok(D(desk('NVIDIA GeForce RTX 4090'), seen).screen === 'welcome', '...a new card is');
