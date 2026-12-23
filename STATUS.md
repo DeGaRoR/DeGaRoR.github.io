@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T09:15:28Z)
+# WORKER-3 status (2026-12-23T09:57:50Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1564,6 +1564,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   * A0 REDS: reds-cf-1 and reds-ls4ab-1 MOVED from my box to helper 3 (idle now; my box has Perf Lead's pl-fly-12, pl-fly-13 first). Same commands as sent, each in its own worktree; out branches unchanged (claude/ci-results-reds-cf-1, -reds-ls4ab-1).
 [09:13Z] * Perf Lead (FORK-FLY): pl-fly-12 DONE (37dd7db9f, 08:28-09:13Z) on claude/ci-results-pl-fly-12: FLYHAND NO VERDICT again - the 45-min timeout cut it (exit 124, no GATE line), and it HUNG: its 37 PASS / 2 FAIL rows were all in run.log by 08:50Z, then nothing for 23 min. The 2 FAIL rows: "FAIL KBB: both on, the hit came BEFORE the body - no seat wait (early undefined, censusNC, compared in 0 ms, wait {..."fresh":null..."bodies":"edCrew1:ch20","t":103})" and "FAIL KBB: its flag off on the same page - the hit after the wait, as before (keyFirst false, early undefined, hit 0, census,censusNC)". The last row before the hang: "PASS KBB: ...and flies what the page of before flies with that fetch failing, byte-identical (88590703bd74955b4dce / 88590703bd74955b4dce)" - the same last row as pl-fly-10, so the hang is after the final KBB block. pl-fly-13 running since 09:13:25Z.
 [09:15Z] * Perf Lead (FORK-FLY): pl-fly-14 taken (5de1dcb19, claude/perf-flyload-kbb): build + _flyhand_check.js under a 50-min timeout, full stdout in run.log. Queued right after pl-fly-13 (running since 09:13Z), then pl-phys2-8 resumes. Out claude/ci-results-pl-fly-14.
+[09:57Z] * Perf Lead (FORK-FLY): pl-fly-13's _fetchquiet_check.js HUNG: its 13 rows (8 PASS, 5 FAIL: 6 hidden page, 8 .gz.bin in 16 KB chunks 'rejected ... no bytes for 15 s', 10 the service worker's first load, 10 A RELOAD OFFLINE, and one more 10) all came within its first seconds (run.log untouched after 09:13:42Z), then node sat at 100% CPU with no output and no GATE line. I stopped it at 09:57Z after 44 min (you expected 1-2 min): NO VERDICT (exit 143). The job goes on: the 5 gates on the branch are running now, then the base. Full stdout in run.log.
 
 ## Running now
 pl-fly-13
