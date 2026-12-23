@@ -1,0 +1,7 @@
+### B03 2026-12-23T13:26:28Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=SUBSTEP,PACE,FLIGHTREC,RECDIVERGE,AUDIO,BOOMBOX,MIXLEAD,DAY,CLOCK,CLOCKBAKE,CLIMATE,WEATHERPLAN
+[run_gates] 0/12 jobs done · running RECDIVERGE 30 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 60 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 90 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 120 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 150 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 180 s
