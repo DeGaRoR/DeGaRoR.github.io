@@ -263,3 +263,19 @@ wall            2321.8 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 ##### END LINE 4 exit 1 2026-12-23T09:36:08Z
 ##### LINE 5/5 2026-12-23T09:36:08Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PILOTMATRIX,DMGTYRE,TOUR,TAILWHEEL,FLIGHTQ,TOW
+[run_gates] 0/11 jobs done · running TAILWHEEL 30 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 60 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 90 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 120 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 150 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 180 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 210 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 240 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 270 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 300 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 330 s
+[run_gates] 1/11 jobs done · running PILOTMATRIX 15 s
+[run_gates] 1/11 jobs done · running PILOTMATRIX 45 s
+[run_gates] 1/11 jobs done · running PILOTMATRIX 75 s
+[run_gates] 1/11 jobs done · running PILOTMATRIX 105 s
+[run_gates] 1/11 jobs done · running PILOTMATRIX 135 s
