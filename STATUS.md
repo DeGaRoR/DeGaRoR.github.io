@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T02:02:27Z (UTC)
+- updated: 2026-12-23T02:10:14Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: a0-rt-reds-1 (A0 Assist, LANDING) HERE; next: nine64-c TOUR rerun (stopped at 00:54Z for a0-hp3b-bw3), then gliders-p1 if 7b has no container; helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, gliders-p1 sent to 7b
-- last progress: 02:02Z a0-rt-reds-1: 5/12 lines; 
+- last progress: 02:10Z a0-rt-reds-1: 8/12 lines; 
 - queue: empty
 
 ## With helpers / alongside
