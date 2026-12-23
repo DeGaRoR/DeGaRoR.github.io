@@ -1,1 +1,2 @@
 cmd (from flyDiy/): GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TOW
+[run_gates] 0/3 jobs done · running TOW/0 30 s, TOW/1 30 s
