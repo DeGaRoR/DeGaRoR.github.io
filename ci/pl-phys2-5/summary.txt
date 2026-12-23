@@ -1,4 +1,4 @@
-DONE pl-phys2-5 (FORK-PHYS)
+DONE pl-phys2-5 (FORK-PHYS): 14 PASS, 6 FAIL (CONTACT, FRAMECOST, ROUNDTRIP, FLIGHTQ, BENCH: both sides, the same rows; SNAPSAME (2): the known count, no gate on the base). SNAPSAME at 029138d85: re-running with a build.
 
 ref 09ea2b5b2e55dd87cdc39280e0b65b0f39501396 (claude/perf-phys2-1), built here (step 1, node tools/build.js, uncommitted, never pushed; build d889244fdc37). Steps 2-4 from flyDiy/, full stdout in run.log. Each red gate then once on the base 2de4d8476d952ebd9cdc98c3dc8c2c682101adc9 (built in its own worktree), marked both sides / branch only.
 
@@ -34,10 +34,84 @@ ref 09ea2b5b2e55dd87cdc39280e0b65b0f39501396 (claude/perf-phys2-1), built here (
   GATE BUILT: PASS
   GATE COMMITHYGIENE: PASS
 
-== every FAIL row, word for word (branch; then the base's rows for the same gate):
---- CONTACT: FAIL
---- FRAMECOST: FAIL (15)
---- ROUNDTRIP: FAIL (5)
---- FLIGHTQ: FAIL (1)
---- BENCH: FAIL
---- SNAPSAME: FAIL (2)
+== every FAIL row, word for word (branch, then the base 2de4d8476 for the same gate):
+--- CONTACT
+  branch:
+      FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+      FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+      FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+      FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+      FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+      FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+      FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  base:
+      FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+      FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+      FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+      FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+      FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+      FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+      FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+--- FRAMECOST
+  branch:
+      FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+      FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+      FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  base:
+      FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+      FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+      FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+--- ROUNDTRIP
+  branch:
+      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+  base:
+      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+--- FLIGHTQ
+  branch:
+      FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+  base:
+      FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+--- BENCH
+  branch:
+      FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 10; now 10, 11)
+  base:
+      FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 10; now 10, 11)
+--- SNAPSAME
+  branch:
+    FAIL 2 the Cub's circuit: 9000 snapshots, 0 differ; 4307 with a path: marker on 4306, 1 sent whole; bytes 40.54 MB against 373.86 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+    FAIL 3 the DC-3's circuit: 7200 snapshots, 0 differ; 4464 with a path: marker on 4463, 1 sent whole; bytes 35.95 MB against 568.31 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+  base: no such gate (ENV); the known count of the old gate (Perf Lead); see 'SNAPSAME at 029138d85' below
+
+== SNAPSAME at 029138d85: first try (05:15Z, no build as asked) threw STALE CORE (tools/flight_core.js built from other sources; the gate needs a built tree): ci/pl-phys2-5s/run.log. Re-run WITH node tools/build.js (uncommitted) queued next after pl-fly-8; its lines land here.
