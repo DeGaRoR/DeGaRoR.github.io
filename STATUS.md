@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 00:55Z
+# WORKER-2 status, 2026-12-23 01:02Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -695,6 +695,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - heatnet-4 DONE 00:13 (* Engines heat, e207beebc built): claude/ci-results-heatnet-4 9ef38281e, PASS 4 / FAIL 2: HEATNET, COOL, COWL, JOIN PASS; JOINPARITY FAIL (3: metal Cessna node = page mass 1069.480/1061.801 kg; twin floatplane mass 474.593/474.525 kg; metal Cessna engine nodes x -0.604 vs join -0.6035); ARCHETYPES FAIL (Caravan-alike circuit null + no full stop in 700 s; Archaeopteryx-alike rejected-takeoff; LS4-alike capsized). car1-a next
 - 23 Dec 00:56: A0's a0-skisnow-2 (SKIS x1 + SNOWMUDFX x3 interleaved, 7187fb26c vs master) sent to HELPER-A (idle; A0 had asked A directly); * Garage's ws533-rs to HELPER-D and car3-b to HELPER-E (both idle). Out branches as asked: claude/ci-results-a0-skisnow-2 / ws533-rs / car3-b. Here: car1-a running (branch side at _trailer_check), heatadv-1 next
 - 23 Dec 00:58: A0's a0-rt-fix-4 (WORKER-6c's backup: UISMOKE, UISMOKE-PHONE, UISMOKE-PHONEFLY, GARAGEFIRST, FRAMECOST, LIGHT, COMMITHYGIENE on 6cf0a0fea claude/a0-roundtrip) sent to HELPER-F (idle; A0 had asked HELPER-D directly, D has ws533-rs). Out: claude/ci-results-a0-rt-fix-4
+- * Garage: ws533-rs DONE on HELPER-D: claude/ci-results-ws533-rs 1c4ed67fd (out.txt word for word). car3-b keeps running on HELPER-E on ea07e76f9 and is pushed as is; the new tip 32a7512d9 runs as car3-c on HELPER-D now (in parallel), out claude/ci-results-car3-c. a0-rt-fix-4 pushed by HELPER-F at bf7178455 (checking)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
