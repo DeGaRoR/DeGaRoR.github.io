@@ -1,4 +1,5 @@
-FINISHING (3 more gates rerun alone: DMGOCCUPANT, FRAMECOST, CABINFAR) - pl-aero-g1, ref bb1d86b64f6341f22e14b76aed957cee148b364b (claude/perf-aerostep-1, built), core tier: 456 gates: 393 PASS, 59 FAIL, 4 NO VERDICT (after the 12 no-verdict gates were rerun alone).
+FAIL - pl-aero-g1, ref bb1d86b64f6341f22e14b76aed957cee148b364b (claude/perf-aerostep-1, built), core tier: 456 gates: 395 PASS, 60 FAIL, 1 NO VERDICT (after the 15 no-verdict gates were rerun alone).
+Comparison by name with master 28eb53644 (27 gates that have a master-side log here; see the end): red on the branch only: BEAMSIMD, CLOUDSOFT; red on master only: none; red on both: DERIVED, DESIGNCHECK, ENGCONFIG, FRAMECOST (the same rows), ENGTORQUE (the same two rows with other values: -36.8640 on the branch, -36.7590 on master).
 The first run (2026-12-22T06:31:54Z, node tools/run_gates.js --no-build --jobs=2 --verbose) was KILLED by a container restart at 01:53:30Z at 463/507 jobs; run_gates prints a gate only in list order, so only its first 56 gates got their output. The other 400 core gates are rerun in registry order, 10 batches of 40: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=<40 ids> (batch 00 was killed once more by a 2nd restart at ~02:27Z at 5/58 jobs, no verdict, and restarted).
 Verdicts: from each gate's own 'GATE <ID>:' lines (one per shard). Incidents during batch 00 (02:29-05:06Z): the disk was full 03:48-03:57Z and the kernel OOM-killed one process at ~04:42Z (other jobs ran beside it); batch 00's log holds no ENOSPC, 'no space left', SIGKILL or heap-out-of-memory line, and every one of its 40 gates printed GATE lines.
 Batch 02 (06:36-09:41Z) ran while the kernel OOM-killed processes three times (~04:42Z was before it; 08:19-08:27Z and ~08:3xZ during it; one victim was a DERIVED child of another job running beside it). In batch 02's log every one of its 40 gates printed GATE lines and the log holds no 'spawn error', '(exit code null)', SIGKILL or heap-out-of-memory line - BUT (corrected at the end of the job, when the FAIL rows were compared by name) three gates hold rows of a child process killed by a signal: DMGOCCUPANT 'FAIL  page: child exit null' (its only FAIL row), FRAMECOST 'FAIL cub: the page booted, rolled out and rendered its views  (exit null: ...' (beside 8 cessna 'rose' rows), CABINFAR 'FAIL RUN cub_2026-09-20_corrected the two pages ran | on exit null  | off exit 0' and 'FAIL RUN cessna172r_2026-11-08 ... | off exit null' (beside C15). They are counted NO VERDICT and rerun alone, like the others. (The first run's CLOUD rows 'no PROBE line (exit null)' are superseded by batch 00's clean CLOUD: PASS.) Batch 01's DMGGEAR has no verdict: '[spawn error] ETIMEDOUT after 1800000 ms' (run_gates' own per-gate limit); it is rerun alone at the end.
@@ -782,11 +783,11 @@ LAZY	FAIL (1)
   batch 09: WEARTAB,WEARPRICE,PROCURE,SNAPSHOTS,FREIGHT,PILOTS,NODUMMY,HANGAR,DERELICT,ENERGYBASE,ENERGY,TANKMOUNT,TANKBAYS,RPM,ENGTORQUE,HEADING,PANEL,DASH,ELEC,GPSFACE,WORLD,HYDRO,BIOME,SETTLE,AERO,PAGERIG,FLEX,LOAD,WINGFLEX,LINKFLEX,MOUNT,ENGCONFIG,ENGDRAWN,AUDIOENG,OBSTFRAME,SCENES,STRIPGROUND,GENPAIRS,BUILT,LAZY - done
 
 == RERUN ALONE (one gate per run, node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=<gate>, nothing heavy beside it; single-process probe flights of other jobs ran beside some)
-  CABINFAR  2026-12-23T19:19:58Z .. : NO VERDICT - no GATE line;  
+  CABINFAR  2026-12-23T19:19:58Z .. 2026-12-23T19:34:21Z rc=0: PASS
   COMPSTEPS  2026-12-23T15:59:58Z .. 2026-12-23T16:08:14Z rc=0: PASS
   DMGGEAR  2026-12-23T16:08:14Z .. 2026-12-23T16:35:05Z rc=0: FAIL
-  DMGOCCUPANT   .. : NO VERDICT - no GATE line;  
-  FRAMECOST   .. : NO VERDICT - no GATE line;  
+  DMGOCCUPANT  2026-12-23T19:34:21Z .. 2026-12-23T19:40:33Z rc=0: PASS
+  FRAMECOST  2026-12-23T19:40:33Z .. 2026-12-23T19:45:49Z rc=0: FAIL (15)
   HOUSEWORKER  2026-12-23T16:35:05Z .. 2026-12-23T16:50:07Z rc=0: PASS
   IMPSHARE  2026-12-23T16:50:07Z .. 2026-12-23T17:00:38Z rc=0: PASS
   NOCONES  2026-12-23T17:00:38Z .. 2026-12-23T17:13:15Z rc=0: PASS
@@ -804,6 +805,21 @@ LAZY	FAIL (1)
   [DMGGEAR]   FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
   [DMGGEAR]   FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
   [DMGGEAR]   FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, gearR:gear, wing0L:root, wing0R:root, wing1L:interplane, wing1L:strut, wing1R:strut, wing1R:interplane; a wing member broke
+  [FRAMECOST]   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  [FRAMECOST]   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  [FRAMECOST]   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  [FRAMECOST]   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+  [FRAMECOST]   FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  [FRAMECOST]   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+  [FRAMECOST]   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  [FRAMECOST]   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  [FRAMECOST]   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  [FRAMECOST]   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  [FRAMECOST]   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+  [FRAMECOST]   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  [FRAMECOST]   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+  [FRAMECOST]   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  [FRAMECOST]   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
   [ROUNDTRIP]   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
   [ROUNDTRIP]   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
   [ROUNDTRIP]   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
@@ -811,10 +827,10 @@ LAZY	FAIL (1)
   [ROUNDTRIP]   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 
 == FINAL TOTALS (the rerun-alone verdict replaces the batch's NO VERDICT)
-     59 FAIL
-      4 NO VERDICT
-    393 PASS
--- FAIL gates: ALTIPORT AUDIO BEAMSIMD BENCH BENCHTIME BETA CLOUDSOFT CONTACT DERIVED DESIGNCHECK DESTTO DMGCLUSTERS DMGDAMP DMGDETERMINISM DMGDRIVE DMGFABRIC DMGGEAR DMGLOOK DMGPAGEW DMGSCAR DMGSETTLE DMGSKINGPU DMGTYRE DMGWALL DMGWRECK ENGCONFIG ENGTORQUE FLIGHTQ HITBOX INSTANT JOINPARITY LAZY LINEUP MICRO OBSTACLE PHONETAP POD PREMCOOK PREMRASTER RADIALDIV REALBAND ROUNDTRIP ROUTE SCENERYED SKIS SLOPE SNOWMUDFX SOFTGROUND STOL STORYPACK TAILWHEEL TAKEOFF TAXICLEAR TERRAINMATCH TOW TREECRASH UNIFY WINGFLEX WORKBENCH
+     60 FAIL
+      1 NO VERDICT
+    395 PASS
+-- FAIL gates: ALTIPORT AUDIO BEAMSIMD BENCH BENCHTIME BETA CLOUDSOFT CONTACT DERIVED DESIGNCHECK DESTTO DMGCLUSTERS DMGDAMP DMGDETERMINISM DMGDRIVE DMGFABRIC DMGGEAR DMGLOOK DMGPAGEW DMGSCAR DMGSETTLE DMGSKINGPU DMGTYRE DMGWALL DMGWRECK ENGCONFIG ENGTORQUE FLIGHTQ FRAMECOST HITBOX INSTANT JOINPARITY LAZY LINEUP MICRO OBSTACLE PHONETAP POD PREMCOOK PREMRASTER RADIALDIV REALBAND ROUNDTRIP ROUTE SCENERYED SKIS SLOPE SNOWMUDFX SOFTGROUND STOL STORYPACK TAILWHEEL TAKEOFF TAXICLEAR TERRAINMATCH TOW TREECRASH UNIFY WINGFLEX WORKBENCH
 
 == BY-NAME COMPARISON with master
 Master side: the GATE lines of these logs run on master 28eb53644d1633992c9a4fd50a2f758dd4221a6e (built): a0-cand7-3r/run.log pl-master-tf/g1.log width-c7-2/B_gates.log a0-hp-5/BASE_L05.log a0-hp-5/BASE_L07.log a0-hp-5/BASE_L08.log a0-hp-5/BASE_derived.log a0-cand7-2/L0_head.log a0-cand7-2/L1_CLOUDSOFT.log
@@ -838,7 +854,7 @@ gate | branch bb1d86b64 | master 28eb53644 (@log)
   ENGMESH | PASS | PASS @width-c7-2/B_gates.log
   ENGTORQUE | FAIL (2) | FAIL (2) @width-c7-2/B_gates.log
   FMIST | PASS | PASS @a0-cand7-3r/run.log
-  FRAMECOST | NO VERDICT (no GATE line) | FAIL (15) @a0-cand7-3r/run.log
+  FRAMECOST | FAIL (15) | FAIL (15) @a0-cand7-3r/run.log
   GFX | PASS | PASS @pl-master-tf/g1.log
   GFXLOOK | PASS | PASS @a0-cand7-3r/run.log
   PARTS | PASS | PASS @width-c7-2/B_gates.log
@@ -896,7 +912,7 @@ gate | branch bb1d86b64 | master 28eb53644 (@log)
    master only:
      FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
      FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
--- FRAMECOST (branch: logs/pl-aero-g1/rerun/b02.log; master: a0-cand7-3r/run.log)
+-- FRAMECOST (branch: logs/pl-aero-g1/rerun/nov_FRAMECOST.log; master: a0-cand7-3r/run.log)
    on both:
      FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
      FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
@@ -906,10 +922,6 @@ gate | branch bb1d86b64 | master 28eb53644 (@log)
      FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-   branch only:
-     FAIL SELF-TEST: the injections ran
-     FAIL cub: the page booted, rolled out and rendered its views  (exit null:   (framecost: 120 more warm frames for both cover rings to go idle)
-   master only:
      FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
      FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
@@ -917,3 +929,5 @@ gate | branch bb1d86b64 | master 28eb53644 (@log)
      FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+   branch only:
+   master only:
