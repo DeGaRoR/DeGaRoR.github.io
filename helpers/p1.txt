@@ -19,21 +19,12 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01RorUqGN5dus4afKezCeetL
 
 YOUR JOBS (run them in this order, one at a time):
-JOB freight-dry-1 (from * Livery, a release blocker: GATE FREIGHT has two card-only reds on hp-test-3, c172stol and c172f "FREIGHT_CARDS = its build measured off its mesh"). Out: claude/ci-results-freight-dry-1.
-Ref: 5a71de4a3350e84e628c73f1f2b282632b937084 = claude/a0-hp-test-3b. Its built files are current: do NOT build before line 1. git fetch -q origin claude/a0-hp-test-3b, detached checkout of that sha, git rev-parse HEAD into meta.txt. Run from flyDiy/, push logs + summary.txt after each line.
- - line 1: node tools/_freight_site.js c172stol c172f > ../ci/freight-dry-1/measure.txt; then node -e "const C=require('./tools/flight_core.js');for(const k of ['c172stol','c172f'])console.log(k,JSON.stringify(C.FREIGHT_CARDS[k].mass),'cabinX1',C.FREIGHT_CARDS[k].cabinX1)" >> ../ci/freight-dry-1/measure.txt
-   (also dump all FREIGHT_CARDS as JSON to ci/freight-dry-1/cards_before.json, for the comparison below)
- - line 2: node tools/_freight_site.js --write; then git diff --stat, and git diff -U0 -- src/core/76_freight.js > ../ci/freight-dry-1/cards.diff. Copy src/core/76_freight.js to ci/freight-dry-1/76_freight.js (a source file: may be pushed).
- - line 3: node tools/build.js. The job asks to copy the files it changed into ci/freight-dry-1/built/: DO NOT (rule 2). Instead list each file `git status --short` shows (outside ci/) with its sha256 in summary.txt. Put build.js's build line in summary.txt. Then dump FREIGHT_CARDS again to cards_after.json.
- - line 4: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=FREIGHT,SNAPSHOTS,BUILT
-Commit nothing in the tree; push only ci/freight-dry-1/.
-summary.txt: each line's exit code, line 2's diff --stat, which cards the write changed (by id; from cards_before vs cards_after), and for each changed card the keys that differ (hold / doors / seats / cabinX1 / mass, and inside mass the old -> new values). Each gate's own GATE line word for word, with every FAIL row word for word. No GATE line = NO VERDICT with the reason. End with FREIGHTDRY DONE.
-
-JOB twin-sweep-1 (from * Livery, a release blocker: ARCHETYPES "Twin bush hauler: the circuit completes - capsized" on hp-test-3b, first failing with engrows-1's dry engine masses). Out: claude/ci-results-twin-sweep-1.
-Ref A: 74177bb0d1139f67afc1990ee8499ec8c2f9a510 = claude/livery-twin-probe (3b 5a71de4a3 + one scratch file tools/_twin_probe.js). Ref B: 7a4bed59873b3eb6c4947bfa9220840919db1b12 (just before engrows-1). B lacks the probe: copy flyDiy/tools/_twin_probe.js from A into B's checkout, don't commit it.
-For each ref: detached checkout (a separate worktree each), HEAD into meta.txt, node flyDiy/tools/build.js (uncommitted). Run from flyDiy/, one line at a time, push each line's log + summary.txt after it.
- - B line 1: node tools/_twin_probe.js
- - A line 1: node tools/_twin_probe.js
- - A lines 2-6: node tools/_twin_probe.js --set=wgDx:<v> for v = 0.06, 0.04, 0.02, 0.0, 0.10 (one line each)
- - A line 7: node tools/_arch_check.js --only=twinBush
-summary.txt: per line, the PROBE line, the SHAKEDOWN line and the FLIGHT line word for word, plus every verdict line after FLIGHT; each line's exit code. End with TWINSWEEP DONE.
+JOB twinbush-dry-1 (from * Livery, a release blocker for hp-test-3b). Out: claude/ci-results-twinbush-dry-1.
+Ref A: a5ef7d210bd74e203053840f9df9139bcd617201 = claude/twinbush-dry-wip (3b 5a71de4a3 + tools/_cage_design.js, twinBush wgDx 0.08 -> 0.04). Ref B: 5a71de4a3350e84e628c73f1f2b282632b937084.
+For each ref: detached checkout (a separate worktree each), HEAD into meta.txt, node flyDiy/tools/build.js (uncommitted, never pushed). From flyDiy/, one line at a time, push each line's log + summary.txt after it:
+ 1. A: node tools/run_gates.js --no-build --jobs=2 --verbose --only=ARCHETYPES,BATTPLACE,BUGBATCH,CLIMATE,COOL,DASH,DEFAULT,DESIGN,ENGINELESS,FIN,FRAMES,GAMEPREM,GLIDE,HANDLE,HITBOX,HUB,LEAVES,LIGHTWING,MONOWHEEL,NACELLE,NACLAG,NEWPLANE,PILLAR,PLANELISTS,PROCURE,PROPCLEAR,RETRACT,RODROW,ROLLANIM,SAILPLANE,SIMWORKER-START,SLOPE,SPAWNSEAT,STOL,SUBSTEP,TANKMOUNT,TAXICLEAR,TOW,TRAILER,ULTRALIGHT,UNIFY,WATERTANK,WEIGHT,WINCH,WINGFLEX,WIRES
+ 2. B: the same line.
+ 3. A: node tools/_arch_check.js --only=twinBush
+ 4. On A's checkout: copy flyDiy/tools/_twin_probe.js from commit 74177bb0d1139f67afc1990ee8499ec8c2f9a510 (git show 74177bb0d:flyDiy/tools/_twin_probe.js; don't commit it), then node tools/_twin_probe.js --set=wgDx:<v> for v = 0.05, 0.03, 0.02, 0.0, one line each.
+summary.txt: each gate's own GATE line and every FAIL row word for word, A and B side by side; the A-only reds (red on A, green on B) listed separately, word for word. For lines 3 and 4: the PROBE, FLIGHT and verdict lines word for word. End with TWINBUSH DONE.
+BEFORE you start: git ls-remote origin claude/ci-results-twinbush-dry-1 : if that branch already exists, WORKER-3's own box has taken this job: do nothing, say so and stop.
