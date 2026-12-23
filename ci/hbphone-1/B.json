@@ -1,0 +1,93 @@
+{
+ "size": [
+  844,
+  390
+ ],
+ "root": "/workspace/hb/B",
+ "cases": [
+  {
+   "case": "on",
+   "ok": false,
+   "tappedPicker": true,
+   "liftS": 26.4,
+   "state": {
+    "boot": "gone",
+    "bootGone": true,
+    "hbGone": true,
+    "showGone": true,
+    "over": [],
+    "hb": {
+     "seen": [
+      "04A",
+      "04B"
+     ],
+     "chap": 32,
+     "stateAtChap": "loading"
+    },
+    "topics": [
+     "04A:undefined",
+     "04B:undefined"
+    ],
+    "inLab": false,
+    "deck": [
+     null
+    ],
+    "hbReq": 0,
+    "hbLoaded": true,
+    "finish": [
+     632.9921875,
+     36
+    ]
+   },
+   "tap": [
+    "edTabFinish<edViewTabs<edProps<edWrap<wsUI"
+   ],
+   "errors": []
+  },
+  {
+   "case": "miss",
+   "ok": false,
+   "tappedPicker": true,
+   "liftS": 56.7,
+   "state": {
+    "boot": "gone",
+    "bootGone": true,
+    "hbGone": true,
+    "showGone": true,
+    "over": [],
+    "hb": {
+     "seen": [
+      "07B",
+      "07C"
+     ],
+     "chap": 31,
+     "stateAtChap": "loading"
+    },
+    "topics": [
+     "07B:undefined",
+     "07C:undefined"
+    ],
+    "inLab": false,
+    "deck": [
+     null
+    ],
+    "hbReq": 0,
+    "hbLoaded": true,
+    "finish": [
+     632.9921875,
+     36
+    ]
+   },
+   "tap": [
+    "edTabFinish<edViewTabs<edProps<edWrap<wsUI"
+   ],
+   "errors": []
+  }
+ ],
+ "fails": [
+  "on: the phone (the Lab) was dealt a chapter that is not a building one: 04A:undefined 04B:undefined",
+  "on: the phone is not dealt the Lab's deck (inLab false, topics in the deck [null])",
+  "miss: a chapter showed although the handbook file is missing"
+ ],
+ "secs": 61.1
+}

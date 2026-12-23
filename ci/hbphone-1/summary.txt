@@ -1,4 +1,4 @@
-RUNNING (A done; B running; C pending)
+RUNNING (A, B done; C running)
 
 A  ref 1807000c63e8cd8f3096341a7d1224816b192e32 (claude/planes-handbook-7, built here, build exit 0)
   GATE HBPHONE: PASS
@@ -7,6 +7,18 @@ A  ref 1807000c63e8cd8f3096341a7d1224816b192e32 (claude/planes-handbook-7, built
    on    boot gone after 21 s / liftS 22.4 / chap 22 / seen ["02E:build","03A:build"] / over 0 / tap ["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]
    miss  boot gone after 18 s / liftS 46.8 / chap 0 / seen [] / over 0 / tap ["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]
    slow  boot gone after 19 s / liftS 71.7 / chap 0 / seen [] / over 0 / tap ["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]
-   throw boot gone after 20 s / chap 0 / seen [] / over 0 / tap ["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]
-   off   boot gone after 19 s / chap 0 / seen [] / over 0 / tap ["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]
+   throw boot gone after 20 s / liftS 122.2 / chap 0 / seen [] / over 0 / tap ["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]
+   off   boot gone after 19 s / liftS 147.3 / chap 0 / seen [] / over 0 / tap ["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]
   touch emulation: the rig's log lines say nothing about touch/mobile emulation (no such line in A.log; grep -i touch = 0).
+
+B  ref d9249785f80c396838395a9d64e01b9a6d2257cb (BUILDERS-HANDBOOK-1's built commit, committed build, nothing built), cases on,miss
+  GATE HBPHONE: FAIL (3)
+  FAIL lines:
+   [30.5s] FAIL on: the phone (the Lab) was dealt a chapter that is not a building one: 04A:undefined 04B:undefined
+   [30.5s] FAIL on: the phone is not dealt the Lab's deck (inLab false, topics in the deck [null])
+   [60.9s] FAIL miss: a chapter showed although the handbook file is missing
+  per case:
+   on    boot gone after 25 s / liftS 26.4 / chap 32 / seen ["04A:undefined","04B:undefined"] / over 0 / tap ["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]
+   miss  boot gone after 24 s / liftS 56.7 / chap 31 / seen ["07B:undefined","07C:undefined"] / over 0 / tap ["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]
+  no case read "stuck": the loading screen lifted in both cases.
+  touch emulation: no rig log line about touch/mobile emulation in B.log.
