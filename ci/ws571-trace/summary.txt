@@ -1,0 +1,62 @@
+DONE ws571-trace: master 8dec759d6, both PC-6 candidate cards (node only, nothing edited). The validated landplane's empty CG of x 1.1485 m = 38.51 % MAC is not the pilot or the baggage: the ledger's payload rows (fuel, cabin = the one 80 kg occupant, cargo = the card's own spec.cabin.baggage 40 kg) are kept out of "empty". The 120 kg "pilot" of genfuel-4c is 80 kg occupant + 40 kg baggage, billed by sec('cargo') (61_gen_frame.js:4636-4655) between the last seat (2.801) and the box's rear ring (3.125): x 2.963. The empty CG is aft because the airframe's big rows sit aft of 25 % MAC (x 0.891) and only the engine row sits ahead: fuselage 199 kg @ 2.49, furnish 114 kg @ 1.83 (seats + an 90 kg furnishing lump split half on ring 1 at 0.755, half on the cabin's REAR ring at 3.125), gear 86 kg @ 2.50 (the mains at 0.088, but the tailwheel's 28.6 kg at 7.33), tail 61 kg @ 6.78, wings 309 kg @ 1.18. Against them the engine row (PT6A-27 149 + installation 14.9 on the CG node at -1.995, prop 26.7 at -2.605) is 201 kg @ -2.04, and outfit 88 kg @ -0.25. The floats card's empty CG (0.8747, 24.17 % MAC) sits forward only because its gear row (floats + their gear, 423 kg) centres at 0.21. Rows that differ between the cards: gear, wings, fuselage, furnish, tail, bracing, paint (mass and/or x); every other row is identical.
+
+Method: tools/ledger.js here. From master's flyDiy/: LB.loadBuild(card) with FLYDIY_JOIN_NOCACHE=1 and globalThis.GEN_MASS_TRACE=1, then C.buildGen(spec). def.parts.ledger rows: centroid x = mx/mass (mx is summed per node at each section switch, 61_gen_frame.js:720-735). Empty / cgEmptyX from genShakedown. %% MAC = (x - 0.413)/1.91. Card frame: x in m aft of the firewall (ring 0 = 0). Node sum = ledger sum = genShakedown mass, checked for both cards. Built files: master's committed build, nothing built here.
+
+== 1. def.parts.ledger, every row (sorted by the landplane's mass). Moment = mass x (x - that card's cgEmptyX), kg.m. PAY = payload (not in empty). * = mass or centroid differs between the cards ==
+landplane: empty 1178.388 kg, cgEmptyX 1.1485 (38.51 % MAC); total as drawn 1691.988 kg   |   floats: empty 1587.372 kg, cgEmptyX 0.8747 (24.17 % MAC); total 2100.972 kg
+row        pay |        kg        x    %MAC    moment |        kg        x    %MAC    moment | diff
+fuel       PAY |   393.600   1.0816    35.0    -26.33 |   393.600   1.0816    35.0     81.44 | 
+wings          |   308.551   1.1771    40.0      8.82 |   333.066   1.1771    40.0    100.72 | *
+engines        |   200.516  -2.0445  -128.7   -640.25 |   200.516  -2.0445  -128.7   -585.34 | 
+fuselage       |   198.627   2.4910   108.8    266.66 |   208.857   2.4910   108.8    337.58 | *
+furnish        |   113.566   1.8257    74.0     76.91 |   137.449   1.8455    75.0    133.44 | *
+outfit         |    87.904  -0.2455   -34.5   -122.54 |    87.904  -0.2455   -34.5    -98.47 | 
+gear           |    86.008   2.4978   109.2    116.05 |   422.648   0.2102   -10.6   -280.85 | *
+cabin      PAY |    80.000   0.2997    -5.9    -67.90 |    80.000   0.2997    -5.9    -46.00 | 
+tail           |    61.359   6.7788   333.3    345.47 |    69.719   6.7386   331.2    408.82 | *
+bracing        |    60.796   1.0732    34.6     -4.58 |    65.993   1.0732    34.6     13.10 | *
+cargo      PAY |    40.000   2.9630   133.5     72.58 |    40.000   2.9630   133.5     83.53 | 
+elec           |    22.811  -1.1076   -79.6    -51.46 |    22.811  -1.1076   -79.6    -45.22 | 
+vessel         |    16.185   1.0816    35.0     -1.08 |    16.185   1.0816    35.0      3.35 | 
+paint          |    12.365   2.5381   111.3     17.18 |    12.525   2.5844   113.7     21.41 | *
+panel          |     6.400   0.0000   -21.6     -7.35 |     6.400   0.0000   -21.6     -5.60 | 
+avionics       |     3.300   0.0000   -21.6     -3.79 |     3.300   0.0000   -21.6     -2.89 | 
+(moments of the non-payload rows sum to 0 about each card's own cgEmptyX: landplane 0.043, floats 0.048)
+
+== 2. Items (the same on both cards unless noted) ==
+OUTFIT row (outfitKg, 61_gen_frame.js:4584; billed at 4558-4580) - 87.904 kg in all, centroid -0.2455:
+  panel 2.052 kg + plumbing 29.560 kg (fuelKgFixed + fuelKgL x designL 492 L) + glazing 10.184 kg: all on ring 1 TOP, x 0.7547
+  cowl 8.330 kg: half on ring 0 top (x 0) and half on the engine pair ENG (x -2.6047), so x -1.302; exhaust 25.428 kg on ENG, x -2.6047
+  controls 12.350 kg: half on ring 1 bottom (0.7547), half on the cabin's rear ring 2 bottom (3.1253), so x 1.940
+  (node check: S0T 4.165 = cowl/2; S1T 41.796 = panel + plumbing + glazing; S1B and S2B 6.175 each = controls/2; ENG 29.593 = cowl/2 + exhaust)
+FURNISH row (61_gen_frame.js:4554-4592): landplane 113.566 kg @ 1.8257, floats 137.449 kg @ 1.8455. 8 sling seats x 3 kg at their seatsX (0.300 x2, 1.417 x2, 2.173 x2, 2.801 x2: 24 kg @ 1.673) + furnM = genFurnK(S) x (furnKgPerKg x W0 - offset) = 89.566 / 113.449 kg, half on ring 1 bottom (0.7547) and half on ring 2 bottom (3.1253), so x 1.940. furnM scales with the design gross W0, which is why the floats card carries more.
+ENGINE row 200.516 kg @ -2.0445: P&W PT6A-27, dry 149 kg + S.engInstallM 14.9 kg = 163.9 kg on its CG node CGE at x -1.9947 (S.engX -2.6047 + engCgAft 0.61; 61_gen_frame.js:1023, 1103); prop Hartzell 3-blade 2.54 m, 26.7338 kg, half on each ENG node at x -2.6047 (the prop flange = S.engX); the mount ring MNT 4 x 2.470 kg at x -0.400; and the firewall ring S0 -3.625 kg net (as billed in the engines section; not traced further)
+ELEC row 22.811 kg @ -1.1076 (61_gen_frame.js elec loop after 4382, rows from genSystemsResolve): battery:lead 7.000 kg, alternator:alt60 4.500 kg, starter:yes 4.000 kg, vac:pump 1.200 kg, harness 6.111 kg. Battery (no battPlace) on the firewall bottom pair, x 0; harness on the firewall top pair, x 0; alternator + starter + vacuum pump (9.7 kg) on the engine pair ENG, x -2.6047. There is no starter-generator item: the PT6A is billed with a 4 kg starter and a 4.5 kg alternator.
+AVIONICS 3.3 kg and PANEL 6.4 kg: on the firewall top pair, x 0.
+FUEL SYSTEM dry: the tank shell is the VESSEL row, 16.1851 kg @ 1.0816 (welded aluminium, 4.11 m2; on the wing spar nodes WF 0.6995 / WR 1.6545, the wingRoot bay); plumbing 29.560 kg is in OUTFIT on ring 1 top, x 0.7547 (not at the tank). The fuel itself is the FUEL row (payload) 393.6 kg @ 1.0816.
+GEAR row (parts.gearKg): landplane main 57.398 kg @ 0.0880, tailwheel 28.610 kg @ 7.3323; floats main 175.537 kg @ 1.2291, third 56.880 kg @ -3.4427, floats 190.231 kg @ 0.3624.
+
+== 3. The 120 kg "pilot" ==
+pc6_drafting_2026-11-11.json: CABIN row (payload) 80.000 kg, centroid 0.2997 (= seatsX[0] 0.2997); nodes (i, tag, dm, x): 0 S0BL 24.116 @ 0.0000; 1 S0BR 24.116 @ 0.0000; 4 S1BL 15.884 @ 0.7547; 5 S1BR 15.884 @ 0.7547
+   CARGO row (payload) 40.000 kg, centroid 2.9630; nodes: 4 S1BL 1.369 @ 0.7547; 5 S1BR 1.369 @ 0.7547; 8 S2BL 18.631 @ 3.1253; 9 S2BR 18.631 @ 3.1253
+pc6_floats_2026-11-13.json: CABIN row (payload) 80.000 kg, centroid 0.2997 (= seatsX[0] 0.2997); nodes (i, tag, dm, x): 0 S0BL 24.116 @ 0.0000; 1 S0BR 24.116 @ 0.0000; 4 S1BL 15.884 @ 0.7547; 5 S1BR 15.884 @ 0.7547
+   CARGO row (payload) 40.000 kg, centroid 2.9630; nodes: 4 S1BL 1.369 @ 0.7547; 5 S1BR 1.369 @ 0.7547; 8 S2BL 18.631 @ 3.1253; 9 S2BR 18.631 @ 3.1253
+WHERE THE 40 kg COMES FROM: the card itself, spec.cabin.baggage = 40 (both cards). 60_gen_spec.js:5633 S.baggage = S.cabin.baggage (default 10, 60_gen_spec.js:5004); 61_gen_frame.js:4636 sec('cargo'), 4640 load = S.baggage + S.cargoKg (0); no cargo bay (cargoLen 0), so 4652 billAt(0.5 x (lastSeat 2.8008 + box rear 3.1253)) = x 2.963. It is no seat, harness or minimum-crew rule: the occupant is 80 kg flat (61_gen_frame.js:4152 billAt(sx, 80, true)), and the seat is a 3 kg sling in FURNISH. It is payload (PAYLOAD_SECS has cargo, 61_gen_frame.js:709), so it is not in the empty CG. It IS in every one of the four W&B corners (all of them carry the 40 kg at 2.963).
+
+== 4. The five largest contributors to the empty CG sitting aft of 25 % MAC (x 0.891): mass x (x - 0.891), empty rows only, descending ==
+landplane (sum over all empty rows 303.48 kg.m = empty 1178.4 kg x (cgEmptyX 1.1485 - 0.891)):
+   tail        61.359 kg @  6.7788  ->   +361.27 kg.m
+   fuselage   198.627 kg @  2.4910  ->   +317.80 kg.m
+   gear        86.008 kg @  2.4978  ->   +138.20 kg.m
+   furnish    113.566 kg @  1.8257  ->   +106.15 kg.m
+   wings      308.551 kg @  1.1771  ->    +88.28 kg.m
+   ...the forward side: avionics -2.94, panel -5.70, elec -45.59, outfit -99.90, engines -588.61
+floats (sum over all empty rows -25.83 kg.m = empty 1587.4 kg x (cgEmptyX 0.8747 - 0.891)):
+   tail        69.719 kg @  6.7386  ->   +407.69 kg.m
+   fuselage   208.857 kg @  2.4910  ->   +334.17 kg.m
+   furnish    137.449 kg @  1.8455  ->   +131.20 kg.m
+   wings      333.066 kg @  1.1771  ->    +95.29 kg.m
+   paint       12.525 kg @  2.5844  ->    +21.21 kg.m
+   ...the forward side: avionics -2.94, panel -5.70, elec -45.59, outfit -99.90, gear -287.74, engines -588.61
+
+Files: ledger_master.json (every row with its nodeM, tags and x), ledger_master.log, tools/ledger.js, meta.txt.

@@ -1,0 +1,34 @@
+builds/candidates/pc6_drafting_2026-11-11.json empty 1178.3883 cgEmptyX 1.1485 mass 1691.9883 nodeSum 1691.9883 ledgerSum 1691.9883
+   fuel            393.6 PAY x 1.0816 nodes 4
+   wings        308.5511     x 1.1771 nodes 34
+   engines      200.5155     x -2.0445 nodes 11
+   fuselage     198.6271     x 2.491 nodes 30
+   furnish      113.5657     x 1.8257 nodes 10
+   outfit        87.9037     x -0.2455 nodes 10
+   gear          86.0083     x 2.4978 nodes 18
+   cabin              80 PAY x 0.2997 nodes 4
+   tail          61.3591     x 6.7788 nodes 55
+   bracing       60.7963     x 1.0732 nodes 30
+   cargo              40 PAY x 2.963 nodes 4
+   elec           22.811     x -1.1076 nodes 6
+   vessel        16.1851     x 1.0816 nodes 4
+   paint         12.3654     x 2.5381 nodes 99
+   panel             6.4     x 0 nodes 2
+   avionics          3.3     x 0 nodes 2
+builds/candidates/pc6_floats_2026-11-13.json empty 1587.3721 cgEmptyX 0.8747 mass 2100.9721 nodeSum 2100.9721 ledgerSum 2100.972
+   gear         422.6483     x 0.2102 nodes 42
+   fuel            393.6 PAY x 1.0816 nodes 4
+   wings        333.0656     x 1.1771 nodes 34
+   fuselage     208.8567     x 2.491 nodes 30
+   engines      200.5155     x -2.0445 nodes 11
+   furnish      137.4491     x 1.8455 nodes 10
+   outfit        87.9037     x -0.2455 nodes 10
+   cabin              80 PAY x 0.2997 nodes 4
+   tail          69.7186     x 6.7386 nodes 55
+   bracing       65.9934     x 1.0732 nodes 30
+   cargo              40 PAY x 2.963 nodes 4
+   elec           22.811     x -1.1076 nodes 6
+   vessel        16.1851     x 1.0816 nodes 4
+   paint          12.525     x 2.5844 nodes 99
+   panel             6.4     x 0 nodes 2
+   avionics          3.3     x 0 nodes 2

@@ -1,0 +1,4 @@
+JOB ws571-trace (WORKER-10 helper)
+master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 in /workspace/wt/mast, its committed build; nothing built or edited
+2026-12-23T11:26:02Z; nproc 4; node v22.24.0
+cmd (from flyDiy/): node ci/ws571-trace/tools/ledger.js ledger_master.json  (FLYDIY_JOIN_NOCACHE=1 and GEN_MASS_TRACE=1 are set inside)
