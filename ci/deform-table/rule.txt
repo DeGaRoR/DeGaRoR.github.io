@@ -1,14 +1,14 @@
-DONE deform-table: rule PASS 3/21, FAIL none; validated +7.80 kg (+0.55 %, 3 builds), user +0.00 kg (+0.00 %, 0 builds); not converging cessna172r_2026-11-08(12); NO VERDICT dc3_2026-10, stearman_2026-10, camel_2026-10, tigermoth_2026-10, archaeopteryx_2026-11-10, pc6_drafting_2026-11-11, ls4_2026-11, beaver_2026-12-04, chinook_modified_2026-12-04, chinook_stol_2026-12-04, christen_eagle_2026-12-04, garage_touring_prototype_2026-12-04, lazair_2026-12-04, minimax_2026-12-04, pa28_cherokee_2026-12-04, pipistrel_starter_2026-12-04, risen_2026-12-04, spitfire_wip_2026-12-04
+DONE deform-table: rule PASS 6/21, FAIL dc3_2026-10 (5.71 -> 5.70, ult 5.70), camel_2026-10 (6.55 -> 6.17, ult 5.70), pc6_drafting_2026-11-11 (6.13 -> 6.12, ult 5.70); validated +101.57 kg (+0.84 %, 9 builds), user +0.00 kg (+0.00 %, 0 builds); not converging cessna172r_2026-11-08(12), dc3_2026-10(4), archaeopteryx_2026-11-10(8), pc6_drafting_2026-11-11(3); NO VERDICT ls4_2026-11, beaver_2026-12-04, chinook_modified_2026-12-04, chinook_stol_2026-12-04, christen_eagle_2026-12-04, garage_touring_prototype_2026-12-04, lazair_2026-12-04, minimax_2026-12-04, pa28_cherokee_2026-12-04, pipistrel_starter_2026-12-04, risen_2026-12-04, spitfire_wip_2026-12-04
 
 cub_2026-09-20_corrected                      PASS  sized first break 6.01 vs ult 5.70; today 6.01 (ult 5.70)
 jodel_2026-09-20_corrected                    PASS  sized first break 6.01 vs ult 5.70; today 6.01 (ult 5.70)
 cessna172r_2026-11-08                         PASS  sized first break 6.98 vs ult 5.70; today 6.46 (ult 5.70)
-dc3_2026-10                                   NO VERDICT
-stearman_2026-10                              NO VERDICT
-camel_2026-10                                 NO VERDICT
-tigermoth_2026-10                             NO VERDICT
-archaeopteryx_2026-11-10                      NO VERDICT
-pc6_drafting_2026-11-11                       NO VERDICT
+dc3_2026-10                                   FAIL  sized first break 5.70 vs ult 5.70; today 5.71 (ult 5.70)  <-- below ult
+stearman_2026-10                              PASS  sized first break 6.10 vs ult 5.70; today 4.04 (ult 5.70)
+camel_2026-10                                 FAIL  sized first break 6.17 vs ult 5.70; today 6.55 (ult 5.70)  <-- earlier than today (6.17 < 6.55)
+tigermoth_2026-10                             PASS  sized first break 6.08 vs ult 5.70; today 5.44 (ult 5.70)
+archaeopteryx_2026-11-10                      PASS  sized first break 6.02 vs ult 5.70; today 6.02 (ult 5.70)
+pc6_drafting_2026-11-11                       FAIL  sized first break 6.12 vs ult 5.70; today 6.13 (ult 5.70)  <-- earlier than today (6.12 < 6.13)
 ls4_2026-11                                   NO VERDICT
 beaver_2026-12-04                             NO VERDICT
 chinook_modified_2026-12-04                   NO VERDICT
