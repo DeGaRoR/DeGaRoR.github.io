@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T23:49:50Z (UTC)
+- updated: 2026-12-23T23:59:06Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY (brutus1-fix1 and pavmask3-c here; brutus1-g4 on heads-1, overnight). Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE, BUSY (brutus1-fix1 here; brutus1-g4 on heads-1, overnight). Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -21,7 +21,6 @@
 
 ## Running
 - brutus1-fix1 (from * A0 Assist; card ad46a4256 = claude/a0-brutus-1, built; file brutus1-fix1.txt @67990f10d; PARTS, SKINMAT, SKIN, CREWSKIN, ANGLEDLEG, GEAR, GEARFALL, GARAGEIDS, LIVERY at --jobs=2, all node; card reds then on master 9bc7a13a5): HERE since 23:49Z. out: claude/ci-results-brutus1-fix1
-- pavmask3-c (from * World · airfields, WS-579; 1ba61d225 = claude/pav-mask-1 with the pass mask ON BY DEFAULT, built; replaces pavmask2-c, which had already finished; the other side is pavmask2-m): the job's 6 gates, HERE beside brutus1-fix1 since 23:49Z, at --jobs=1 so the two runs share the box (a note in meta). out: claude/ci-results-pavmask3-c
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
@@ -29,6 +28,7 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- pavmask3-c (from * World · airfields, WS-579; 1ba61d225, pass mask ON by default, built; HERE, at --jobs=1 beside brutus1-fix1): DONE 23:58Z. 5 PASS / 1 FAIL: PROGRAMS FAIL (1), the rock-map row word for word as on pavmask2-m (master's red). MICRO, PAVEMENT, WORLDRENDER, ROADLOD, COMMITHYGIENE PASS. Nothing red on the card only. (pavmask2-c had already finished when this replaced it.) out: claude/ci-results-pavmask3-c
 - pavmask2-c + pavmask2-m (from * World · airfields, WS-579; card c3839966c built vs master 9bc7a13a5): DONE 23:48Z. 5 PASS / 1 FAIL on each side. MICRO (with the 9h fix), PAVEMENT, WORLDRENDER, ROADLOD, COMMITHYGIENE PASS on both. PROGRAMS FAIL (1) on both, word for word ('FAIL 3 the rock map's sprite bake and map link each program once (0 links, 0 distinct)'): master's red. Nothing red on one side only. out: claude/ci-results-pavmask2-c, -m
 - ws553-a15 (from * A0 Assist; 45753b862, built; roster-cards helper; ran 23:3xZ, as the brief reached it late): DONE. PANELRULES --show exit 1 'GATE PANELRULES: FAIL (2)': 'the alt inside the pilot's cluster', 'the vsi inside the pilot's cluster'. DC-3 rows: 'dc3_2026-10: v1 18d/13s/0g lost []  v2 18d/13s/0g lost [] two-seat wide'; 'dial alt x 0.225 y 0.454'; 'dial vsi x 0.225 y 0.363'. From the JSON (not a verdict): v2.zone.pilot = [0.225, 0.775], so alt and vsi sit exactly on the zone's inner edge. Dumps v1 and v2 (exit 0): 18 dials, 13 switches, 0 screens, 14 breakers each, nothing without room, v1 = v2. out: claude/ci-results-ws553-a15
 - wxhw-probe (from * World · airfields, WS-549, a PROBE; 7b9cf1820, built 497688597ddf; HERE): DONE 23:33Z. The whole stdout is in probe_stdout.log. The gate inside gave 'GATE HOUSEWORKER: FAIL (1)' (cold 470 / 508, 8 entries named). The probe finds 38 differing entries (8 items, 30 houses). In ALL 228 part pairs it shows, the attribute digests [position uv aHouseAO aHouseLit aHouseWin normal i] are the same on both sides; only the material digest m= differs (local vs cold part on the MATERIAL, not the geometry). out: claude/ci-results-wxhw-probe
