@@ -1,0 +1,12 @@
+### B13 2026-12-23T19:37:20Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=CERTPACE,DMGWIND,DMGNOSE,DMGFALL,DMGCLUSTERS,DMGINST,DMGFPS,DMGINTEGRITY,DMGSKIN,DMGUPLOAD,DMGCRASHUI,DMGSETTLE
+[run_gates] 0/14 jobs done · running DMGWIND 30 s
+[run_gates] 0/14 jobs done · running DMGWIND 60 s
+[run_gates] 0/14 jobs done · running DMGWIND 90 s
+[run_gates] 0/14 jobs done · running DMGWIND 120 s
+[run_gates] 0/14 jobs done · running DMGWIND 150 s
+[run_gates] 0/14 jobs done · running DMGWIND 180 s
+[run_gates] 0/14 jobs done · running DMGWIND 210 s
+[run_gates] 0/14 jobs done · running DMGWIND 240 s
+[run_gates] 0/14 jobs done · running DMGWIND 270 s
+[run_gates] 0/14 jobs done · running DMGWIND 300 s
+[run_gates] 0/14 jobs done · running DMGWIND 330 s
