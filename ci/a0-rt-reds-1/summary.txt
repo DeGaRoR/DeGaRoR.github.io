@@ -6,10 +6,14 @@ per line (each gate's own GATE line(s) in that line; UISMOKE's three runs separa
   L3/12  exit 0 | (no GATE line) | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate
   L4/12  exit 0 | GATE COMMITHYGIENE: PASS | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE   # on the commit as pushed, B
   L5/12  exit 0 | (no GATE line) | node tools/build.js
+  L6/12  exit 1 | GATE ROUNDTRIP: FAIL (1) | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
+  L7/12  exit 0 | GATE UISMOKE: PASS | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
+  L8/12  exit 0 | GATE UISMOKE: PASS | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
 
 per gate (summ.js over the whole log; for UISMOKE see the per-line rows):
-ROUNDTRIP PENDING (not printed yet)
-UISMOKE PENDING (not printed yet)
+ROUNDTRIP FAIL  ((exit code 1))
+      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+UISMOKE PASS
 GARAGEFIRST PENDING (not printed yet)
 FRAMECOST PENDING (not printed yet)
 LIGHT PENDING (not printed yet)
@@ -18,4 +22,4 @@ BOOTLIFT PENDING (not printed yet)
 INSTANT PENDING (not printed yet)
 MICRO PENDING (not printed yet)
 
-totals: 1 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 8 PENDING (run still going) of 9
+totals: 2 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIPPED, 6 PENDING (run still going) of 9
