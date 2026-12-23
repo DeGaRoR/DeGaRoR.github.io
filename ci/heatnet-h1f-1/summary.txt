@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 117 PASS / 15 FAIL / 0 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 132 of 481 gates, 11 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 126 PASS / 18 FAIL / 0 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 144 of 481 gates, 12 of 44 batches
 
-COUNTS: PASS 117, FAIL 15, NO VERDICT 0, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 126, FAIL 18, NO VERDICT 0, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -306,6 +306,32 @@ TREECRASH              FAIL       B11   shard 0/3: GATE TREECRASH: PASS | shard 
       FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
       FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
       FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+DMGMEMBERS             PASS       B12   GATE DMGMEMBERS: PASS
+DMGCERT                PASS       B12   GATE DMGCERT: PASS
+DMGGEAR                FAIL       B12   GATE DMGGEAR: FAIL
+      FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+      FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+      FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+      FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+GEARFALL               PASS       B12   GATE GEARFALL: PASS
+WILGAGEAR              PASS       B12   GATE WILGAGEAR: PASS
+SKIS                   FAIL       B12   GATE SKIS: FAIL (7)
+      FAIL builds/cub_2026-09-20_corrected.json: def 4f568e062d9f, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 92c4c3242a44 / 4ca749961afd)
+      FAIL builds/jodel_2026-09-20_corrected.json: def d0da4394d5bc, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base 9ea24a29c4b0 / c9f7b25e9ea7 / d2c30578b0e1)
+      FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def 0772f3fabc28, sheet 9e05ebe66589, 300 steps 9d2f1c78cee2 (base 2338b1dd0e7f / 9e05ebe66589 / 9d2f1c78cee2)
+      FAIL bugReports/cessnaFloatsWOrks.json: def 81b8e686ae71, sheet cf274d3c334c, 300 steps 84d8e4a015f8 (base d007f378c201 / cf274d3c334c / 84d8e4a015f8)
+      FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def cbf5b643abce, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)
+      FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def 0802e007e052, sheet 92c375c98868, 300 steps c23f52c66f3b (base ca02248bb6d2 / 92c375c98868 / c23f52c66f3b)
+      FAIL builds/candidates/carbon_cub_ss.json: def 7ef1a38a5b71, sheet 924834f2cdda, 300 steps fb7e5546378d (base 951fb723ce84 / 924834f2cdda / fb7e5546378d)
+SKISFLY                PASS       B12   GATE SKISFLY: PASS
+SKISARDENT             FAIL       B12   GATE SKISARDENT: FAIL (1)
+      FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+BATTPLACE              PASS       B12   GATE BATTPLACE: PASS
+SKISEL                 PASS       B12   GATE SKISEL: PASS
+WORKSHOP               PASS       B12   GATE WORKSHOP: PASS
+EXPERIENCE             PASS       B12   GATE EXPERIENCE: PASS
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'
