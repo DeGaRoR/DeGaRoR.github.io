@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T03:25:54Z)
+# WORKER-3 status (2026-12-23T03:48:19Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1445,6 +1445,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
     all.clone    A 0.919 B 0.064 B vs A -93.0 %
   pl-lights-1 runs now, then pl-fly-6, pl-phys2-6, pl-phys2-5.
 [03:25Z] * Perf Lead (FORK-PHYS): pl-phys2-5 had not started: re-pointed to 09ea2b5b2 (same commands, same out; all 20 gates exist there). Each job still builds in its own worktree (a build is ~1 min here), so pl-phys2-6 and pl-phys2-5 each build 09ea2b5b2 once. Order: pl-lights-1 (running), pl-fly-6, pl-phys2-6, pl-phys2-5.
+[03:48Z] * World · airfields: wxmenu-full-1 had not started: re-pointed to fccc4ed38 (claude/wx-menu with its built commit). Same command, same out; run_gates still builds again itself (uncommitted). Still queued last.
+[03:48Z] * All lanes: helper session 1 (twinbush-dry-1 for Livery) runs; I asked it to keep its run alive in-turn after its turn had ended with line 1 in the background. Helpers 2-5: asked to start again at 03:46Z; still refused for the session limit.
 
 ## Running now
 pl-lights-1
@@ -1508,7 +1510,7 @@ pl-lights-1
 56. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)
 57. zones-cook - 72c51d07c0f50efeab16d8c80b8f5c6133e92ecc (72c51d07c), build
 58. apprfly-1 - 61bb51ac3b7e00f7b9a70e8e4abfd92add0f45d8 (61bb51ac3), build
-59. wxmenu-full-1 - 778ead81fed40f285895f04dafa7c3e5e4d7c8bf (778ead81f), build
+59. wxmenu-full-1 - fccc4ed38fffcdd0b9c5f40709459ea2d4066de8 (fccc4ed38), build
 60. ws553-dump - 47e347e2fa85368f668c22a2cdef81b067ffe432 (47e347e2f)
 61. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
