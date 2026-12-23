@@ -1104,32 +1104,64 @@
  {
   "id": "UISMOKE",
   "line": 18,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE UISMOKE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "UISMOKE-PHONE",
   "line": 18,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE UISMOKE-PHONE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "UISMOKE-PHONEFLY",
   "line": 18,
-  "v": "PENDING"
+  "v": "NO VERDICT",
+  "why": "THROW",
+  "gates": [
+   "(no GATE line: THROW)"
+  ],
+  "rows": [
+   "GATE UISMOKE: FAIL"
+  ]
  },
  {
   "id": "CTXRESTORE",
   "line": 18,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CTXRESTORE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "GLLOSS",
   "line": 18,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE GLLOSS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PHONEFX",
   "line": 18,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PHONEFX: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PHONEBENCH",

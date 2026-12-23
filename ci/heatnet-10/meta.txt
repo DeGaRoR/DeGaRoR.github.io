@@ -55,3 +55,5 @@ WITHHELD (17; each gate file and the local scripts it requires / spawns read, br
 2026-12-23T11:13:28Z line16 end rc=1
 2026-12-23T11:13:30Z line17 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEIGHT,DRAG,BIPLANE,MASS,TREE,SKIN -> line17.log
 2026-12-23T11:14:33Z line17 end rc=0
+2026-12-23T11:14:35Z line18 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,CTXRESTORE,GLLOSS,PHONEFX -> line18.log
+2026-12-23T11:17:38Z line18 end rc=1
