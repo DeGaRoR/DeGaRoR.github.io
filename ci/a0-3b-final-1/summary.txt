@@ -1,4 +1,4 @@
-DONE a0-3b-final-1: PASS 12 / FAIL 4 / NO VERDICT 0
+DONE a0-3b-final-1: PASS 13 / FAIL 3 / NO VERDICT 0
 
 a0-3b-final-1 (A0 Assist, PRIORITY, 3b final table): on 2a2269aaa (claude/a0-3b-lab, BUILT by Assist: not built here), list a0-3b-final-1.txt of claude/a0-hp3-jobs 15421b32b, every line as written, from flyDiy/. One row per gate: its verdict from its own GATE line(s), its wall time from run_gates' table, every FAIL row word for word. Logs whole: L03-L05.log. Known per the list: ARCHETYPES twinBush (2 rows, Livery fix pending), APSMOOTH 5 level rows (master).
 HEADCHECK git rev-parse HEAD = 2a2269aaa618cdaee3b6530a615b117cc50a9407 = the job's ref 2a2269aaa618cdaee3b6530a615b117cc50a9407
@@ -23,7 +23,7 @@ LINE 5 exit 1 | memory kills 0
   SIMWORKER    PASS                                     82.2 s
   DMGPOD       PASS                                     61.6 s
   SNAPSHOTS    PASS                                     0.0 s
-  PLANELISTS   reproduction 15, story 4, original 17, w 7.5 s
+  PLANELISTS   PASS                                     7.5 s
   LIVERYSET    PASS                                     58.5 s
   GPSFACE      PASS                                     330.2 s
   ENGCONFIG    FAIL                                     219.0 s
