@@ -14,3 +14,4 @@ commands: every non-# line of a0-hotfix1-1.txt, in order, each run with bash fro
   node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,FLOATKIT,GEN,DESIGNCHECK,ENGCONFIG,CREWLOAD
   node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER,GPSFACE
   node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
+HEAD b89159814ec069cbdea3719fa46c3c4636849c33, checked (2026-12-23T08:31:29Z)
