@@ -1,0 +1,15 @@
+  ok   cub: CONSTRUCTION the network inside the margin at 75 substeps  (2.158 <= 3)
+  ok   cub: REST idle finite
+  ok   cub: REST idle, the largest strain after 5 s  (0.0301 < 0.05)
+  ok   cub: REST idle, no turn on the spot  (0 deg, bound 5)
+  ok   cub: REST 30 % finite
+  ok   cub: REST 30 %, the largest strain after 5 s  (0.0305 < 0.05)
+    cub flight: {"phases":["0 TAXI","180 STOP","180 HOLD","182 ROLL","193 LIFTOFF","202 CLIMB"],"lof":192.9,"t":252.9,"alt":190,"trimmed":true,"trimT":28.6,"trimAt":{"ph":"DOWNWIND","vs":-0.06,"dv":-0.08,"bank":0,"yaw":0},"VC":31.3,"trim":{"de":-0.078,"da":0.001,"dr":-0.065,"thr":0.651},"hoTurn":-0.6,"hoBank":0.3}
+  ok   cub: FLIGHT finite
+  ok   cub: FLIGHT not ended by the pilot or the sim
+  ok   cub: FLIGHT airborne inside 300 s  (192.9)
+  ok   cub: FLIGHT 60 s after the lift-off  (60.0 s)
+  ok   cub: HANDS OFF from a trimmed level cruise - 4 s steady at VCruise 31.3 m/s inside 60 s of the DOWNWIND  (after 28.6 s)
+  ok   cub: HANDS OFF finite
+  ok   cub: HANDS OFF 20 s, the heading moved under 15 deg  (-0.6)
+GATE RADIALDIV: PASS

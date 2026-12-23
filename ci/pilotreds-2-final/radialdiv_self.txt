@@ -1,0 +1,36 @@
+  FAIL mosquito: CONSTRUCTION the network inside the margin at 166 substeps  (4.383 <= 3)
+  ok   mosquito: REST idle finite
+  ok   mosquito: REST idle, the largest strain after 5 s  (0.0044 < 0.05)
+  ok   mosquito: REST idle, no turn on the spot  (0 deg, bound 5)
+  FAIL mosquito_1: CONSTRUCTION the network inside the margin at 166 substeps  (4.510 <= 3)
+  ok   mosquito_1: REST idle finite
+  ok   mosquito_1: REST idle, the largest strain after 5 s  (0.0044 < 0.05)
+  ok   mosquito_1: REST idle, no turn on the spot  (0 deg, bound 5)
+  FAIL synth: CONSTRUCTION the network inside the margin at 165 substeps  (5.065 <= 3)
+  ok   synth: REST idle finite
+  FAIL synth: REST idle, the largest strain after 5 s  (52.9935 < 0.05)
+  ok   synth: REST idle, no turn on the spot  (0.44 deg, bound 5)
+  FAIL lazair: CONSTRUCTION the network inside the margin at 167 substeps  (5.431 <= 3)
+  FAIL lazair: REST idle finite  (NaN at 0 s)
+  ok   cub: CONSTRUCTION the network inside the margin at 75 substeps  (2.158 <= 3)
+  ok   cub: REST idle finite
+  ok   cub: REST idle, the largest strain after 5 s  (0.0301 < 0.05)
+  ok   cub: REST idle, no turn on the spot  (0 deg, bound 5)
+  ok   cub: REST 30 % finite
+  ok   cub: REST 30 %, the largest strain after 5 s  (0.0305 < 0.05)
+    cub flight: {"phases":["0 TAXI","180 STOP","180 HOLD","182 ROLL","193 LIFTOFF","202 CLIMB"],"lof":192.9,"t":252.9,"alt":190,"trimmed":true,"trimT":28.6,"trimAt":{"ph":"DOWNWIND","vs":-0.06,"dv":-0.08,"bank":0,"yaw":0},"VC":31.3,"trim":{"de":-0.078,"da":0.001,"dr":-0.065,"thr":0.651},"hoTurn":-76.5,"hoBank":24.2}
+  ok   cub: FLIGHT finite
+  ok   cub: FLIGHT not ended by the pilot or the sim
+  ok   cub: FLIGHT airborne inside 300 s  (192.9)
+  ok   cub: FLIGHT 60 s after the lift-off  (60.0 s)
+  ok   cub: HANDS OFF from a trimmed level cruise - 4 s steady at VCruise 31.3 m/s inside 60 s of the DOWNWIND  (after 28.6 s)
+  ok   cub: HANDS OFF finite
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg  (-76.5)
+  (red, as it must: the mutant) cub: HANDS OFF 20 s, the heading moved under 15 deg - -76.5
+  (red, as it must) mosquito: CONSTRUCTION the network inside the margin at 166 substeps - 4.383 <= 3
+  (red, as it must) mosquito_1: CONSTRUCTION the network inside the margin at 166 substeps - 4.510 <= 3
+  (red, as it must) synth: CONSTRUCTION the network inside the margin at 165 substeps - 5.065 <= 3
+  (red, as it must) synth: REST idle, the largest strain after 5 s - 52.9935 < 0.05
+  (red, as it must) lazair: CONSTRUCTION the network inside the margin at 167 substeps - 5.431 <= 3
+  (red, as it must) lazair: REST idle finite - NaN at 0 s
+GATE RADIALDIV selftest: MISSED [["mosquito: CONSTRUCTION","mosquito: REST"],["mosquito_1: CONSTRUCTION","mosquito_1: REST"]]

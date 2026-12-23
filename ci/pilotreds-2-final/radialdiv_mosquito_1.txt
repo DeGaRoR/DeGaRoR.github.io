@@ -1,0 +1,15 @@
+  ok   mosquito_1: CONSTRUCTION the network inside the margin at 166 substeps  (2.483 <= 3)
+  ok   mosquito_1: REST idle finite
+  ok   mosquito_1: REST idle, the largest strain after 5 s  (0.0044 < 0.05)
+  ok   mosquito_1: REST idle, no turn on the spot  (0 deg, bound 5)
+  ok   mosquito_1: REST 30 % finite
+  ok   mosquito_1: REST 30 %, the largest strain after 5 s  (0.0061 < 0.05)
+    mosquito_1 flight: {"phases":["0 TAXI","203 STOP","203 HOLD","205 ROLL","220 LIFTOFF","224 CLIMB","244 ENROUTE","269 DOWNWIND"],"lof":219.8,"t":279.8,"alt":333,"trimmed":true,"trimT":32.8,"trimAt":{"ph":"DOWNWIND","vs":-0.06,"dv":-0.04,"bank":-0.4,"yaw":0.08},"VC":50.4,"trim":{"de":-0.053,"da":0.003,"dr":-0.047,"thr":0.294},"hoTurn":-6.4,"hoBank":4.3}
+  ok   mosquito_1: FLIGHT finite
+  ok   mosquito_1: FLIGHT not ended by the pilot or the sim
+  ok   mosquito_1: FLIGHT airborne inside 300 s  (219.8)
+  ok   mosquito_1: FLIGHT 60 s after the lift-off  (60.0 s)
+  ok   mosquito_1: HANDS OFF from a trimmed level cruise - 4 s steady at VCruise 50.4 m/s inside 60 s of the DOWNWIND  (after 32.8 s)
+  ok   mosquito_1: HANDS OFF finite
+  ok   mosquito_1: HANDS OFF 20 s, the heading moved under 15 deg  (-6.4)
+GATE RADIALDIV: PASS
