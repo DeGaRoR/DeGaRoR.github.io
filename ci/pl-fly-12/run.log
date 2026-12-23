@@ -130,3 +130,4 @@ PASS KBB: another character on the garage's seat is a MISS - the page captures i
   carried, fetch fails at once, hand-over off boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
 PASS KBB: a fetch that fails at once ends as a MISS - the undressed seat captured on the page (hit 0, early undefined censusNC, a character failed here, own 1, bodies edCrew1:-, recheck nothing)
 PASS KBB: ...and flies what the page of before flies with that fetch failing, byte-identical (88590703bd74955b4dce / 88590703bd74955b4dce)
+##### _flyhand_check.js exit 124
