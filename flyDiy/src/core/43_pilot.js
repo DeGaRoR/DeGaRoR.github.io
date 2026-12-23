@@ -6173,7 +6173,7 @@ function makePilot(sim, def, world, opts) {
           // G381: a three-point arrival (the attitude at or above the rest
           // attitude, less 3 deg) is pinned from the first frame
           tdThree = !trike && th > (thRest != null ? thRest : A.liftoffTh) - 0.05;
-          ap.tdInfo = { sink: -vcg[1], z: sCr, x: sAl, V, drift: -vcg[0] * F.uz + vcg[2] * F.ux, three: tdThree, th };
+          ap.tdInfo = { sink: -vcg[1], z: sCr, x: sAl, V, drift: -vcg[0] * F.uz + vcg[2] * F.ux, three: tdThree, th, wx: cg[0], wz: cg[2] };
         }
         break;
       }
@@ -6417,7 +6417,20 @@ function makePilot(sim, def, world, opts) {
           // past East Point's end in the trees. The touch and the stop against the strip's two ends along the frame
           {
             const to = ap.route.to, sEnd = (to.x - F.ox) * F.ux + (to.z - F.oz) * F.uz + to.len / 2, sThr0 = sEnd - to.len;
-            const onS = ap.tdInfo.x >= sThr0 - 2 && sAl <= sEnd + 2 && Math.abs(sCr) <= (to.wid || 30) / 2 + 2;
+            // STRIP-JUDGE (A0 23 Dec, World's w23 record: a runway's band is drawn on EACH side of its wid, and on a soft strip it is
+            // cut and mown - w23 is a 5 m rolled line in a 48 m mown field): ON A SOFT STRIP THE MOWN BAND IS THE STRIP - but only
+            // where the ground model rolls it as the strip (A0's condition): the world's own surface at the touch AND at the stop
+            // is the strip's surface code. A paved strip's band is shoulder: wid/2 as before. The pilot still aims at the centreline
+            const hw0 = (to.wid || 30) / 2 + 2;
+            const bandOn = (() => {
+              if (to.surface === 5 || to.surface === 4 || !world || typeof world.surface !== 'function') return false;
+              const bd = to.band != null ? +to.band : 1.5;   // (the premises' default band for a soft class, PAVE_BAND grass)
+              if (!(bd > 0) || !(Math.abs(sCr) <= (to.wid || 30) / 2 + bd) || !(Math.abs(ap.tdInfo.z) <= (to.wid || 30) / 2 + bd)) return false;
+              const sS = world.surface(to.x, to.z);
+              return sS >= 0 && world.surface(cg[0], cg[2]) === sS && (ap.tdInfo.wx == null || world.surface(ap.tdInfo.wx, ap.tdInfo.wz) === sS);
+            })();
+            const onS = ap.tdInfo.x >= sThr0 - 2 && sAl <= sEnd + 2 && (Math.abs(sCr) <= hw0 || bandOn);
+            if (bandOn && Math.abs(sCr) > hw0) ap.report.landingBand = true;   // (STRIP-JUDGE: on the mown band, off the rolled line - on the record)
             if (ap.report.landing) { ap.report.landing.onStrip = onS; ap.report.landing.tdIn = Math.round(ap.tdInfo.x - sThr0); ap.report.landing.stopLeft = Math.round(sEnd - sAl); }
             if (!onS) say('off-the-strip', 'touched ' + Math.round(ap.tdInfo.x - sThr0) + ' m in, stopped ' + Math.round(sAl - sEnd) + ' m past the end of ' + Math.round(to.len) + ' m (' + Math.round(Math.abs(sCr)) + ' m off the centreline)');
           }
