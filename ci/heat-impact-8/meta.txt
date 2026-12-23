@@ -1,0 +1,7 @@
+SHA 49f4f28572fd4db15a8190a74e0119bac423cfd2 (HEAD checked); node tools/build.js (not committed)
+cmd (from flyDiy/): node tools/build.js > ../ci/heat-impact-8/build.log 2>&1 && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=HEATNET,COOL,COWL,JOIN,STOL,BENCH > ../ci/heat-impact-8/gates.log 2>&1 ; node --max-old-space-size=6144 tools/heat_real.js --rows=1,2,50,126,12,57,23,108,73,74,4 --json=../ci/heat-impact-8/heat_real.json > ../ci/heat-impact-8/heat_real.txt 2>&1 ; node --max-old-space-size=6144 tools/heat_impact.js --out=../ci/heat-impact-8/table.md > ../ci/heat-impact-8/heat_impact.log 2>&1
+HEAD 49f4f28572fd4db15a8190a74e0119bac423cfd2 start 2026-12-23T10:44:47Z
+build exit 0 build dd73cdf18167
+gates exit 0 2026-12-23T11:18:02Z
+heat_real exit 0 2026-12-23T11:19:38Z
+nproc 4, node v22.24.0; beside reds-gear-fix (DMGGEAR) and the tail of planes-cabin-1-a4
