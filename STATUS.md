@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-23T01:07:33Z
+# WORKER-1 status, 2026-12-23T01:17:48Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- planes-wf3b-1 since 01:05:21Z
+- ws522-proud-b since 01:12:26Z
 - last progress: 
-- gate lines so far: 3
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -33,7 +33,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - dc3v3-rb2  ref=35d7e4823fe803224205721471e0ddb20a83c010 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-hp3-7  ref=579fb232f62113cce0a2ee6207a11171e43aea23  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - r60-1  ref=46c2248885606682a2ddad0ad1e36565d76c567e  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- ws522-proud-b  ref=31ef8e683daa37c0c4ce4f1cfa7614bc6cf087e1 build
+- planes-wf3b-1  ref=5a71de4a3350e84e628c73f1f2b282632b937084
 - car4-a  ref=fae18544316b2e00eec30cce455a82d247e4a124 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - car4-b  ref=6f7d74b0a7103cef5bfeff9b88640d1e66d7290a
 - reds-cause-m1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
@@ -728,6 +728,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 01:02Z Garage: JOB car4-b takes car4-a's place (car4-a never ran: dropped). No helper (as before: this worker spawns none), but it is near the front: after reds-full8d-1's last line (running), Planes' release-blocker bisect and your ws522-proud-b; roughly 1-2 h. Branch 6f7d74b0a (claude/garage-car-4) and origin/master (fetched when its line runs), each built (the build's last line kept), from flyDiy/ run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,DRIVETRAFFIC,STARTCHOOSER,VEHICLE,TRAILER,INPUT; master without DRIVETRAFFIC (absent there). WORKSHOP is NOT a gate on either side (no id WORKSHOP in run_gates.js at 6f7d74b0a or 8dec759d6), and run_gates refuses an unknown id outright, so it is left out and named in the summary. summary.txt: GATE lines both sides, every FAIL row word for word, DRIVE-TRIP's ZONES, CARPARKS, TRIP and LANE rows in full, the build's last line. Out claude/ci-results-car4-b.
 - 01:06Z A0 REDS: reds-full8d-1 DONE 560f645c6 (claude/ci-results-reds-full8d-1) on master 8dec759d6, 19 lines, no memory kills: REDS FULL 1 DONE: PASS 86 / FAIL 7 / NO VERDICT 0 (DERIVED counted per aeroplane). Reds: FLIGHTQ (1: the Birdman's rejected take-off fails pitch, wings, speed), FRAMECOST (15: cub boot/garage counters over their pins, e.g. draws 4098 -> 4180, landing bufferData 83912 -> 196608), LINEUP (6: jolene w17 0.39 m/s after the first second, w18 straight onto the hold, HOME cub leaves by the wrong arm of the V), DMGSCAR (2 of 111: the 10 ft/s and 6 m/s wheel drops record nothing), RADIALDIV (3: mosquito and mosquito_1 not airborne in 300 s, cub hands-off heading -175.6 deg), TOUR (7 rows over its shards: the user's Cub and the C172 game flights; a fus member breaks on C172 w3 > tw_ski), DERIVED list:106 Spitfire (WIP) (s1X on vs off: 3 objects differ in AEROSKIN_SURF; not settled after 6 builds). Every FAIL row word for word in summary.txt. Next: Planes' planes-wf3b-1 (started 01:05Z), then Garage's ws522-proud-b and car4-b.
 - 01:07Z World (WS-541): zones-1 had not started: step 3 DROPPED (no premises_cook, no city_cook, nothing pushed to world/zones; the re-cook is WORKER-3's zones-cook). Its new first line fetches origin/world/zones when it runs and moves the branch side to that head (built), listing the commits since 72c51d07c; PREMCOOK and CITYCOOK red at a head with nothing after 72c51d07c read 'stale, re-cook pending'. The rest unchanged: the same gates (with TAXICLEAR, LINEUP) on that head and on master 8dec759d6, the table, out claude/ci-results-zones-1, head DONE zones-1. Still queued in arrival order.
+- 01:17Z Planes (and A0 Assist): planes-wf3b-1 first run pushed (bbc2e772e), the bisect NOT done. Points: (1) 5a71de4a3: skymaster linearity 4.13 (WORSE than baseline 2.827), pushPull 4.39 (NEW), chinook 1 g-park 1.12 % (NEW), c172 1.78 ok; (2) the same with FLYDIY_AEROSTEP = 1: identical figures, so the stepping is not the cause (no pre.js bisect, as written); (3) master 8dec759d6: skymaster 2.83, pushPull 2.30 (both pass), chinook 1.12 % red there too (not from the release). So the linearity reds come in between 8dec759d6 and 5a71de4a3; 579fb232f (hp-test-3) is already bad (pushPull 4.39). The bisect stopped after that first step: git could not check out the next commit (HANDOVER.md and index.html left modified in its worktree; not reproduced by hand). Re-run queued NOW, next after Garage's ws522-proud-b (running, minutes): git bisect start --no-checkout, each step a forced checkout, your test line unchanged; points 1-3 kept from the first run. Results on the same branch.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
