@@ -3,3 +3,6 @@ ref 8e52e7504bc4377db10663b962cb6b07d1c915ab (claude/planes-ws556-1 (= master 8d
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-23T12:24:02Z
 NOTE: Side A = 8e52e7504 as is. Side B = /workspace/wt-ws556-pick-1-B: the same commit, HEAD checked, then git checkout 8dec759d6 -- flyDiy/src/viewer/app.js flyDiy/tools/_cage_gear.js (probe kept). The probe reads dev.html's source scripts, so no build on either side. Gate line as sent minus: GARAGEBUGS-PAGE and GARAGETAPS SKIPPED-BROWSER (real garage via plane_shot.js); EDITOR does not exist in run_gates.js at 8e52e7504.
+S1-fetch: 2026-12-23T12:24:09Z -> 2026-12-23T12:25:42Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 8e52e7504bc4377db10663b962cb6b07d1c915ab && (git worktree remove --force /workspace/wt-ws556-pick-1 2>/dev/null; git worktree add -q --detach /workspace/wt-ws556-pick-1 8e52e7504bc4377db10663b962cb6b07d1c915ab)
+S2-head: 2026-12-23T12:25:42Z -> 2026-12-23T12:25:42Z exit 0: test "$(git rev-parse HEAD)" = "8e52e7504bc4377db10663b962cb6b07d1c915ab" && echo "HEAD 8e52e7504bc4377db10663b962cb6b07d1c915ab, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 8e52e7504bc4377db10663b962cb6b07d1c915ab, checked
