@@ -76,11 +76,11 @@ ENGINELESS PASS
 WATERTANK PASS
 FLIGHTQ FAIL | FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
 SAILPLANE PASS
-PROFILE (not run yet)
-DESTTO (not run yet)
-FINALCLEAR (not run yet)
-ROUTE (not run yet)
-VEHICLE (not run yet)
+PROFILE PASS
+DESTTO FAIL [3 shards: PASS,FAIL,PASS] | FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+FINALCLEAR PASS
+ROUTE FAIL [3 shards: PASS,FAIL,FAIL] | FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s (+2 more FAIL rows in G5.log)
+VEHICLE PASS
 TRAILER (not run yet)
 STABILATOR (not run yet)
 WINCH (not run yet)
@@ -456,7 +456,7 @@ DRIVE-TRIP SKIPPED SKIPPED-TIMING (_drive_trip_check.js:198 row('PERF', car_ms <
 AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (measured compose time))
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 67 / FAIL 8 / NO VERDICT 0 / SKIPPED 38 / not run yet 343 of 456
+totals: PASS 70 / FAIL 10 / NO VERDICT 0 / SKIPPED 38 / not run yet 338 of 456
 
 == every FAIL / NO VERDICT row, word for word:
 --- RADIALDIV: FAIL
@@ -522,3 +522,15 @@ totals: PASS 67 / FAIL 8 / NO VERDICT 0 / SKIPPED 38 / not run yet 343 of 456
 --- FLIGHTQ: FAIL
    GATE FLIGHTQ: FAIL (1)
       FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+--- DESTTO: FAIL
+   shard 0: GATE DESTTO: PASS
+   shard 1: GATE DESTTO: FAIL
+      FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+   shard 2: GATE DESTTO: PASS
+--- ROUTE: FAIL
+   shard 0: GATE ROUTE: PASS
+   shard 1: GATE ROUTE: FAIL
+      FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+   shard 2: GATE ROUTE: FAIL
+      FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+      FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s

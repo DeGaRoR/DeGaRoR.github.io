@@ -1,0 +1,172 @@
+[run_gates] 0/9 jobs done · running FINALCLEAR 30 s, DESTTO/0 30 s
+[run_gates] 0/9 jobs done · running FINALCLEAR 60 s, DESTTO/0 60 s
+[run_gates] 1/9 jobs done · running DESTTO/0 90 s, DESTTO/1 2 s
+[run_gates] 1/9 jobs done · running DESTTO/0 120 s, DESTTO/1 32 s
+[run_gates] 1/9 jobs done · running DESTTO/0 150 s, DESTTO/1 62 s
+[run_gates] 1/9 jobs done · running DESTTO/0 180 s, DESTTO/1 92 s
+[run_gates] 1/9 jobs done · running DESTTO/0 210 s, DESTTO/1 122 s
+[run_gates] 1/9 jobs done · running DESTTO/0 240 s, DESTTO/1 152 s
+[run_gates] 1/9 jobs done · running DESTTO/0 270 s, DESTTO/1 182 s
+[run_gates] 1/9 jobs done · running DESTTO/0 300 s, DESTTO/1 213 s
+[run_gates] 1/9 jobs done · running DESTTO/0 330 s, DESTTO/1 243 s
+[run_gates] 1/9 jobs done · running DESTTO/0 360 s, DESTTO/1 273 s
+[run_gates] 1/9 jobs done · running DESTTO/0 390 s, DESTTO/1 303 s
+[run_gates] 1/9 jobs done · running DESTTO/0 420 s, DESTTO/1 333 s
+[run_gates] 1/9 jobs done · running DESTTO/0 450 s, DESTTO/1 363 s
+[run_gates] 1/9 jobs done · running DESTTO/0 480 s, DESTTO/1 393 s
+[run_gates] 2/9 jobs done · running DESTTO/1 423 s, DESTTO/2 4 s
+[run_gates] 2/9 jobs done · running DESTTO/1 453 s, DESTTO/2 34 s
+[run_gates] 2/9 jobs done · running DESTTO/1 483 s, DESTTO/2 64 s
+[run_gates] 2/9 jobs done · running DESTTO/1 513 s, DESTTO/2 94 s
+[run_gates] 2/9 jobs done · running DESTTO/1 543 s, DESTTO/2 124 s
+[run_gates] 2/9 jobs done · running DESTTO/1 573 s, DESTTO/2 154 s
+[run_gates] 2/9 jobs done · running DESTTO/1 603 s, DESTTO/2 184 s
+[run_gates] 2/9 jobs done · running DESTTO/1 633 s, DESTTO/2 214 s
+[run_gates] 2/9 jobs done · running DESTTO/1 663 s, DESTTO/2 244 s
+[run_gates] 2/9 jobs done · running DESTTO/1 693 s, DESTTO/2 274 s
+[run_gates] 2/9 jobs done · running DESTTO/1 723 s, DESTTO/2 304 s
+[run_gates] 2/9 jobs done · running DESTTO/1 753 s, DESTTO/2 334 s
+[run_gates] 2/9 jobs done · running DESTTO/1 783 s, DESTTO/2 364 s
+[run_gates] 2/9 jobs done · running DESTTO/1 813 s, DESTTO/2 394 s
+[run_gates] 2/9 jobs done · running DESTTO/1 843 s, DESTTO/2 424 s
+[run_gates] 2/9 jobs done · running DESTTO/1 873 s, DESTTO/2 454 s
+[run_gates] 2/9 jobs done · running DESTTO/1 903 s, DESTTO/2 484 s
+[run_gates] 3/9 jobs done · running DESTTO/1 933 s, ROUTE/0 12 s
+[run_gates] 3/9 jobs done · running DESTTO/1 963 s, ROUTE/0 42 s
+[run_gates] 3/9 jobs done · running DESTTO/1 993 s, ROUTE/0 72 s
+[run_gates] 3/9 jobs done · running DESTTO/1 1023 s, ROUTE/0 102 s
+[run_gates] 3/9 jobs done · running DESTTO/1 1053 s, ROUTE/0 132 s
+[run_gates] 3/9 jobs done · running DESTTO/1 1083 s, ROUTE/0 162 s
+[run_gates] 3/9 jobs done · running DESTTO/1 1113 s, ROUTE/0 192 s
+[run_gates] 3/9 jobs done · running DESTTO/1 1143 s, ROUTE/0 222 s
+[run_gates] 3/9 jobs done · running DESTTO/1 1173 s, ROUTE/0 252 s
+[run_gates] 3/9 jobs done · running DESTTO/1 1203 s, ROUTE/0 282 s
+[run_gates] 4/9 jobs done · running ROUTE/0 312 s, ROUTE/1 19 s
+[run_gates] 4/9 jobs done · running ROUTE/0 342 s, ROUTE/1 49 s
+[run_gates] 4/9 jobs done · running ROUTE/0 372 s, ROUTE/1 79 s
+[run_gates] 4/9 jobs done · running ROUTE/0 402 s, ROUTE/1 109 s
+[run_gates] 4/9 jobs done · running ROUTE/0 432 s, ROUTE/1 139 s
+[run_gates] 5/9 jobs done · running ROUTE/1 169 s, ROUTE/2 24 s
+[run_gates] 5/9 jobs done · running ROUTE/1 199 s, ROUTE/2 54 s
+[run_gates] 5/9 jobs done · running ROUTE/1 229 s, ROUTE/2 84 s
+[run_gates] 5/9 jobs done · running ROUTE/1 259 s, ROUTE/2 114 s
+[run_gates] 5/9 jobs done · running ROUTE/1 289 s, ROUTE/2 144 s
+[run_gates] 5/9 jobs done · running ROUTE/1 319 s, ROUTE/2 174 s
+[run_gates] 5/9 jobs done · running ROUTE/1 349 s, ROUTE/2 204 s
+[run_gates] 5/9 jobs done · running ROUTE/1 379 s, ROUTE/2 234 s
+[run_gates] 5/9 jobs done · running ROUTE/1 409 s, ROUTE/2 264 s
+[run_gates] 5/9 jobs done · running ROUTE/1 439 s, ROUTE/2 294 s
+[run_gates] 5/9 jobs done · running ROUTE/1 469 s, ROUTE/2 324 s
+[run_gates] 7/9 jobs done · running ROUTE/2 354 s
+[run_gates] 8/9 jobs done · running PROFILE 29 s
+[run_gates] 8/9 jobs done · running PROFILE 59 s
+[run_gates] 8/9 jobs done · running PROFILE 89 s
+[run_gates] 8/9 jobs done · running PROFILE 119 s
+[run_gates] 8/9 jobs done · running PROFILE 149 s
+[run_gates] 8/9 jobs done · running PROFILE 179 s
+[run_gates] 8/9 jobs done · running PROFILE 209 s
+[run_gates] 8/9 jobs done · running PROFILE 239 s
+[run_gates] 8/9 jobs done · running PROFILE 269 s
+[run_gates] 8/9 jobs done · running PROFILE 299 s
+[run_gates] 8/9 jobs done · running PROFILE 329 s
+[run_gates] 8/9 jobs done · running PROFILE 359 s
+[run_gates] 8/9 jobs done · running PROFILE 389 s
+[run_gates] 8/9 jobs done · running PROFILE 420 s
+[run_gates] 8/9 jobs done · running PROFILE 450 s
+[run_gates] 8/9 jobs done · running PROFILE 480 s
+=== PROFILE ===
+  PASS  3 on final the lowest node >= 10 m over every tree top within 15 m of the track - 63.4 m (610 m before the threshold); the approach {"technique":"short","gs":0.099,"reqGs":0.046,"aimIn":10,"displaced":null}
+(506 s)
+GATE PROFILE: PASS
+=== DESTTO ===
+--- shard 0/3 (506.9 s) ---
+  air:metal: ok (150 s) [shard 0/3]
+DESTTO: 0 failure(s), 507 s [shard 0/3]
+GATE DESTTO: PASS
+--- shard 1/3 (1214.4 s) ---
+ltd:metal: ok (754 s) [shard 1/3]
+  ltd:jodel: ok (311 s) [shard 1/3]
+  store:cub: 1 failed (149 s) [shard 1/3]
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+DESTTO: 1 failure(s), 1214 s [shard 1/3]
+GATE DESTTO: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (502.3 s) ---
+  ltd:twinFloats: ok (225 s) [shard 2/3]
+DESTTO: 0 failure(s), 502 s [shard 2/3]
+GATE DESTTO: PASS
+=== FINALCLEAR ===
+finals into the ground: none | 7040 plans, 81 s
+GATE FINALCLEAR: PASS
+=== ROUTE ===
+--- shard 0/3 (438.4 s) ---
+  persona:student: ok (138 s) [shard 0/3]
+ROUTE: 0 failure(s), 438 s [shard 0/3]
+GATE ROUTE: PASS
+--- shard 1/3 (483.3 s) ---
+fly:jodel: WP1 63 m of 150, +3.5 m
+  fly:jodel: WP2 142 m of 232, -6.0 m
+  fly:jodel: WP3 30 m of 150, -0.3 m
+  fly:jodel: WP4 20 m of 150, -0.5 m
+  fly:jodel: WP5 0 m of 150, +1.3 m
+  fly:jodel: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>LOITER in 759 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.56 m/s past); route 102-609 s, min 151 m agl, reversals 2.0/15.2
+  fly:jodel: 1 failed (183 s) [shard 1/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 985 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.44 m/s past); route 80-629 s, min 151 m agl, reversals 1.2/8.4
+  fly:dest-air: ok (154 s) [shard 1/3]
+  fly:cub/hamfist: WP1 76 m of 150, +4.5 m
+  fly:cub/hamfist: WP2 114 m of 201, -5.6 m
+  fly:cub/hamfist: WP3 26 m of 150, +0.4 m
+  fly:cub/hamfist: WP4 17 m of 150, -1.6 m
+  fly:cub/hamfist: WP5 0 m of 150, +2.6 m
+  fly:cub/hamfist: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.1 s (worst 0.51, the hand-over's first 10 s -0.36 m/s past); route 82-631 s, min 149 m agl, reversals 103.1/87.2
+  persona:hamfist: ok (146 s) [shard 1/3]
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+ROUTE: 1 failure(s), 483 s [shard 1/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (354.9 s) ---
+fly:metal: WP1 113 m of 183, +5.2 m
+  fly:metal: WP2 324 m of 433, -9.5 m
+  fly:metal: WP3 63 m of 150, -1.2 m
+  fly:metal: WP4 38 m of 150, -1.4 m
+  fly:metal: WP5 0 m of 150, +1.9 m
+  fly:metal: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 710 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.50 m/s past); route 84-428 s, min 151 m agl, reversals 2.3/23.6
+  fly:metal: 2 failed (203 s) [shard 2/3]
+  fly:cub/club: WP1 76 m of 156, +4.0 m
+  fly:cub/club: WP2 128 m of 216, -5.7 m
+  fly:cub/club: WP3 27 m of 150, -0.5 m
+  fly:cub/club: WP4 17 m of 150, -1.0 m
+  fly:cub/club: WP5 0 m of 150, +1.3 m
+  fly:cub/club: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.10 m/s past); route 80-630 s, min 151 m agl, reversals 5.6/4.8
+  persona:club: ok (151 s) [shard 2/3]
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
+ROUTE: 2 failure(s), 355 s [shard 2/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+(exit code 1)
+=== VEHICLE ===
+ok   LIST      the user's statuses (15 Nov): van x3 + roadster validated, UTV + Dune Bug candidates, the Conquer selectable with no garage build
+ok   LIST      the Fleet's Vehicles tab (fleet_screen.js) reads the garage's vehicleLists door (VEHICLE_KIND.layers) and heads the layers: Validated, Candidates
+GATE VEHICLE: PASS
+
+──────── summary ────────
+PROFILE   PASS   505.5 s
+DESTTO    FAIL  1214.4 s  [3 shards]
+FINALCLEAR PASS    87.7 s
+ROUTE     FAIL   483.3 s  [3 shards]
+VEHICLE   PASS     9.7 s
+total           2300.6 s
+wall            2308.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
