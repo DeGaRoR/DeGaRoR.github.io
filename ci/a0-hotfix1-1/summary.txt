@@ -1,4 +1,10 @@
-# a0-hotfix1-1 summary (in progress) - b89159814ec069cbdea3719fa46c3c4636849c33, built, no build
+DONE a0-hotfix1-1 - 12 PASS / 3 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER (GARAGEBUGS, the list's own comment line; node-only runner). CARD b89159814ec069cbdea3719fa46c3c4636849c33 (built, no build, HEAD checked); verdicts from each gate's own GATE line, per shard.
+Red gates on the card: JOINPARITY (GATE: 2 FAIL), DESIGNCHECK, ENGCONFIG - each run once on BASE 1c9c5bc4399f985fefa7377e210c09844158b615 (the reds release card, built, HEAD checked, run_gates_long.js the same way; logs/base.log):
+  BASE: JOINPARITY GATE: 3 FAIL, DESIGNCHECK FAIL, ENGCONFIG FAIL.
+  NEW rows on the card (not word for word on the base): NONE for all three gates.
+  JOINPARITY: the card has 1 FAIL row fewer - the base's "twin floatplane node = page" row is not on the card; the 2 metal Cessna rows are word for word the same.
+  DESIGNCHECK and ENGCONFIG: every FAIL row word for word the same.
+No gate killed or OOM, so no alone reruns. No Chrome process seen during the run. (Lines 1-4 were first pushed with a summary that showed JOINPARITY as NO VERDICT: the extractor missed its indented GATE line; fixed from line 5 on, verdict FAIL.)
 
 COMMITHYGIENE PASS
 JOINPARITY FAIL
@@ -25,3 +31,23 @@ GPSFACE PASS
 INSTANT PASS
 
 TOTALS: 12 PASS, 3 FAIL, 0 NO VERDICT, 0 SKIPPED-BROWSER, 0 CUT
+
+======== card vs base, by row
+
+== JOINPARITY: card vs base 1c9c5bc43, by row (NEW = only on the card; same = word for word on both; only on base)
+same         (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+same         FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+same         FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+only on base FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+   -> 0 NEW, 3 same, 1 only on base
+
+== DESIGNCHECK: card vs base 1c9c5bc43, by row (NEW = only on the card; same = word for word on both; only on base)
+same         VALIDATED - no FAIL row
+same         FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+same         DESIGNCHECK: 31/32 ok, 1 FAIL
+   -> 0 NEW, 3 same, 0 only on base
+
+== ENGCONFIG: card vs base 1c9c5bc43, by row (NEW = only on the card; same = word for word on both; only on base)
+same         FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+same         FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+   -> 0 NEW, 2 same, 0 only on base

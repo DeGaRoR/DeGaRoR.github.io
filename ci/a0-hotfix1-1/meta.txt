@@ -15,3 +15,5 @@ commands: every non-# line of a0-hotfix1-1.txt, in order, each run with bash fro
   node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER,GPSFACE
   node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
 HEAD b89159814ec069cbdea3719fa46c3c4636849c33, checked (2026-12-23T08:31:29Z)
+base worktree HEAD 1c9c5bc4399f985fefa7377e210c09844158b615, checked (2026-12-23T09:46:25Z); base command: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=JOINPARITY,DESIGNCHECK,ENGCONFIG (run_gates_long.js made the same way)
+job end UTC: 2026-12-23T09:52:46Z (card line 7 end 09:46:03Z; base reds 09:46:20Z-09:52:19Z)
