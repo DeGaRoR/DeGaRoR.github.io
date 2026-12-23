@@ -77,6 +77,8 @@ const GEN_CERT = {
   uMember: 1.15,             // an ordinary member breaks at 1.5 F_l m x uMember
   uFit: 1,                   // a joint at 1.5 F_l m x uFit
   kappa: 0.1,                // the floor: kappa x the member's physics (the census: HANDOVER G1831, kappa.json)
+  hookSpread: 0.3,           // WS-524: the tow line's nodes, within this of the hook (tow.js TOW_CG.spread)
+  gustUde: 15.24,            // WS-539: 23.333(c)'s derived gust at V_C, 50 ft/s (the tail gust cases 23.425 / 23.443)
   dynCtl: 2,                 // the controls' hard-over cases, suddenly applied: twice the static load
   dropCap: true,             // the drop at 23.473(d)'s 10 ft/s cap rather than the build's own V (GATE TREECRASH drops there)
   flapN: 2.0,                // G1836 (DMG-D2b): 23.345's positive limit with the flaps extended (as recalled)
@@ -127,7 +129,7 @@ const GEN_CERT_RING = /^flown(Elev|Rud)/;
 // tube's fitting break (~25 kN) is one AN5 bolt in single shear (25.6 kN, the AN bolt table as recalled). Kept apart
 // from GEN_CERT: the envelope (and its cache key, DMGCERTCOST's reference) does not depend on it.
 const GEN_CERT_FLOOR = { body: 0.5 };
-const GEN_CERT_V = 7;        // the certificate's own version (a cached answer is only valid for the rules that made it);
+const GEN_CERT_V = 8;        // the certificate's own version (a cached answer is only valid for the rules that made it);
                              // 2: G1835-G1836 (DMG-D2b) - the gear's cases, the ground and water loads, the flaps;
                              // 3: G1891 (DMG-CERTCOST) - the settle shared, a wheel landing's window 1.2 s (the same envelope);
                              // 4: G1826 (DMG-DRIVE) - the engine's torque, side and gyroscopic loads on its mount (23.361 / .363 / .371)
@@ -135,6 +137,8 @@ const GEN_CERT_V = 7;        // the certificate's own version (a cached answer i
                              // 5: G2014 (DMG-NOSE) - the nose's 9 g reacted at either corner (impactNoseL / R), the mount's mirror pairs alike
                              // 6: G2361-G2363 (DMG-MOUNTRIG) - the nose engine on a mount ring (new members), its tubes and its isolators each one kind
                              // 7: G2366 (DMG-BUNDLE-GREEN) - the whole airframe built symmetric (every member and its mirror one envelope)
+                             // 8: WS-524 (Deform 22 Dec) - the static solve converges (round 0 capped, a line search, rounds on while
+                             //    the residual falls); a case that still does not is named (unconv), never stamped
 
 // is the damage layer on for this def? (30_solver's own DMG_ON: params.damage, else the page's ?damage, else the
 // default) - the page asks before it spends a thread on a certificate
@@ -318,10 +322,11 @@ function genCertForces(sysOf, F, cap) {
   const def = S.def, n = F.length / 3, dof = S.dof, B = def.beams, P = S.X, N = S.N;
   const u = new Float64Array(n * 3), x = new Float64Array(n * 3), r = new Float64Array(N);
   const out = new Float64Array(B.length), E = new Float64Array(B.length * 4);
+  let lam = 1;   // the share of the load applied (WS-524 round 3: the load steps below)
   const resid = () => {
     for (let i = 0; i < n * 3; i++) x[i] = P[i] + u[i];
     r.fill(0);
-    for (let i = 0; i < n * 3; i++) if (dof[i] >= 0) r[dof[i]] = F[i];
+    for (let i = 0; i < n * 3; i++) if (dof[i] >= 0) r[dof[i]] = lam * F[i];
     for (let bi = 0; bi < B.length; bi++) {
       const b = B[bi], k = S.kOf(b);
       if (!(k > 0)) { out[bi] = 0; continue; }
@@ -395,20 +400,59 @@ function genCertForces(sysOf, F, cap) {
     return null;
   };
   // Newton: the first step on the system's own factorisation (the linear answer), then the tangent's, to a micrometre
-  let it = 0, du = Infinity, T = S;
-  for (; it < 60 && du > 1e-6; it++) {
-    resid();
-    if (it === 1 || (it > 1 && it % 6 === 0)) T = tangent() || T;   // the tangent once, refreshed every 6 rounds
+  // WS-524 (Deform 22 Dec, A0's go): THE SOLVE THAT RAN AWAY. Round 0's linear step was taken whole; on a frame with a soft
+  // mode it ran metres down it (the LS4's stab swaying on its root ties: 6.1 m, then 59 rounds of 2 cm steps never walked
+  // back, residual 2.8e7 N - its 3.9 MN envelope stamped on a 4 kN fitting), and 49 of the fleet's 63 builds had such a
+  // case governing members (W4 deform-w4-certconv; the validated set among them). Now: (1) round 0 is capped too, at
+  // GEN_CERT_STEP0 (a frame's own deflection is centimetres; past it the linear step is the soft mode's guess); (2) a step
+  // that makes the residual clearly worse (x GEN_CERT_LS) is halved, up to 6 times; (3) past the 60 rounds the solve runs
+  // on, up to GEN_CERT_ROUNDS, while its residual still falls (-1 % over each 6 rounds); (4) out.res is the residual over
+  // the largest applied load, so a case at rest to that share is an answer even with a step still moving (put())
+  const rmax = () => { let m = 0; for (let i = 0; i < N; i++) { const a = Math.abs(r[i]); if (a > m) m = a; } return m; };
+  let Fm = 0; for (let i = 0; i < n * 3; i++) if (dof[i] >= 0 && Math.abs(F[i]) > Fm) Fm = Math.abs(F[i]);
+  let it = 0, du = Infinity, T = S, rn, rn6 = Infinity, every = 6, it0 = 0;
+  const u1 = new Float64Array(n * 3);
+  const newton = () => {
+  resid(); rn = rmax(); du = Infinity; rn6 = Infinity;
+  for (it0 = it; du > 1e-6 && it - it0 < GEN_CERT_ROUNDS; it++) {
+    const j = it - it0;
+    if (j % 6 === 0) { if (j >= 60 && !(rn < 0.99 * rn6)) break; rn6 = rn; }
+    if ((j === 0 && it0 > 0) || j === 1 || (j > 1 && j % every === 0)) T = tangent() || T;   // the tangent once, refreshed every 6 rounds (every round on the load steps)
     const y = genCertBack(T, r);
     // a step capped at 2 cm a node (the frame's own deflections are centimetres; a larger step is the slack modes'
-    // linear guess, never the answer)
+    // linear guess, never the answer) - round 0 at GEN_CERT_STEP0
     let ym = 0; for (let i = 0; i < N; i++) if (Math.abs(y[i]) > ym) ym = Math.abs(y[i]);
-    if (it > 0 && ym > 0.02) { const q = 0.02 / ym; for (let i = 0; i < N; i++) y[i] *= q; }
-    du = 0;
-    for (let i = 0; i < n * 3; i++) if (dof[i] >= 0) { const d = y[dof[i]]; u[i] += d; if (Math.abs(d) > du) du = Math.abs(d); }
+    // (WS-524 round 2: the 2 cm cap after round 0 is lifted to GEN_CERT_STEP0 too - the line search now refuses the
+    // soft mode's runaway, and a 15 m glass wing's tip moves more than 60 x 2 cm at its limit: the LS4's bench case
+    // stopped at round 60 still walking, conv 0.020 m, its envelope not stamped, its root fittings then sized to 9.9 kN)
+    const cS = GEN_CERT_STEP0;
+    if (ym > cS) { const q = cS / ym; for (let i = 0; i < N; i++) y[i] *= q; }
+    u1.set(u);
+    let a = 1, rn1;
+    for (let ls = 0; ; ls++) {
+      du = 0;
+      for (let i = 0; i < n * 3; i++) if (dof[i] >= 0) { const d = a * y[dof[i]]; u[i] = u1[i] + d; if (Math.abs(d) > du) du = Math.abs(d); }
+      resid(); rn1 = rmax();
+      if (!(rn1 > GEN_CERT_LS * rn) || ls >= 6) break;
+      a *= 0.5;
+    }
+    rn = rn1;
   }
-  resid();
-  out.U = i => u[i]; out.iters = it; out.conv = du;
+  };
+  newton();
+  // WS-524 round 3 (Deform 23 Dec): A SOLVE THAT STILL FAILS IS RETRIED IN LOAD STEPS. A 15 m glass wing at its limit
+  // bends through a geometry its unloaded tangent does not know (the LS4's own bench case: 60 rounds, residual 3.4 x the
+  // load, its root fittings then sized to 9.9 kN - W4 deform-w4-ls4g); the classic cure is continuation: from rest, a
+  // fifth of the load at a time, each step's answer the next one's start, the tangent refreshed every round. Only a case
+  // the plain solve left unanswered pays for it, so every converged certificate keeps its numbers to the bit.
+  if (!(du < GEN_CERT_CONV) && !(rn / Math.max(1, Fm) < GEN_CERT_RES)) {
+    const u0 = u.slice(), du0 = du, rn0 = rn, out0 = out.slice(), E0 = E.slice();
+    u.fill(0); every = 1;
+    for (const l of [0.2, 0.4, 0.6, 0.8, 1]) { lam = l; newton(); }
+    if (!(rn < rn0)) { u.set(u0); du = du0; rn = rn0; out.set(out0); E.set(E0); }   // (the steps did no better: the first answer stands)
+    out.steps = 5;
+  }
+  out.U = i => u[i]; out.iters = it; out.conv = du; out.res = rn / Math.max(1, Fm);
   return out;
 }
 
@@ -473,7 +517,7 @@ function genCertProbeSim(def) {
 }
 function genCertAeroLoads(def, sim, o) {
   const n = def.nodes.length, { M, c } = genCertMass(def), W = M * 9.81, V = o.V;
-  const vel = a => [-V * CORE_MATH.cos(a), -V * CORE_MATH.sin(a), 0];
+  const vel = a => [-V * CORE_MATH.cos(a), -V * CORE_MATH.sin(a), o.side || 0];   // (side: a lateral gust, m/s)
   const thr = o.thr == null ? 1 : o.thr;
   sim.ctl.de = o.de || 0; sim.ctl.da = o.da || 0; sim.ctl.dr = o.dr || 0; sim.ctl.flap = o.flap || 0; sim.ctl.thr = thr;
   const pr = a => sim.probe(vel(a), true);
@@ -982,6 +1026,11 @@ function genCertSink(def) {
 // G1891 (DMG-CERTCOST): genCertifySteps is the same computation as a generator - it yields the name of each case (or
 // group of cases) as it completes, and returns the certificate - so the bench worker can give its event loop a turn
 // between the cases; genCertify runs it to the end in one go
+const GEN_CERT_CONV = 1e-3;   // WS-524: a static case's last Newton step (m) under which it is an answer...
+const GEN_CERT_RES = 1e-4;    // ...or its residual, over the largest applied load, under which it is one
+const GEN_CERT_STEP0 = 0.1;   // WS-524: round 0's step cap (m)
+const GEN_CERT_LS = 1.2;      // WS-524: a step that leaves the residual past this x the last is halved
+const GEN_CERT_ROUNDS = 240;  // WS-524: the rounds a solve may run on while its residual falls
 function genCertify(def, opt) {
   const g = genCertifySteps(def, opt);
   let r = g.next();
@@ -997,7 +1046,16 @@ function* genCertifySteps(def, opt) {
   const sysOf = (key, o) => () => sysCache[key] || (sysCache[key] = genCertSystem(def, o));
   const flight = sysOf('flight', { kOf: kF, sub: genCertSubs(def), free: true });
   const cases = {};
-  const put = (name, Fb) => { if (!Fb) return; const t = new Float64Array(nb), c = new Float64Array(nb);
+  // WS-524 (Deform 22 Dec, A0's yes): A STATIC CASE THAT NEVER CONVERGED IS NAMED, NEVER STAMPED. genCertForces ends its
+  // Newton after 60 rounds whatever the step; on a frame with a soft mode its first (uncapped) linear step can run metres
+  // down that mode and the 2 cm steps after it never walk back - the LS4's stab swaying on its root ties (0.46 Hz): its
+  // elevator-up case ended at conv 0.020 m with a residual of 2.8e7 N, and its 3.9 MN "envelope" on a 4 kN tail fitting was
+  // stamped as the member's limit load. Such a case (out.conv >= GEN_CERT_CONV, the bench's own test) adds nothing to the
+  // envelope; it is listed on the certificate (unconv: name -> { conv, iters }) for the sheet and the gates to read
+  const unconv = {};
+  const put = (name, Fb) => { if (!Fb) return;
+    if (Fb.conv != null && !(Fb.conv < GEN_CERT_CONV) && !(Fb.res < GEN_CERT_RES)) { unconv[name] = { conv: Fb.conv, res: Fb.res, iters: Fb.iters }; return; }
+    const t = new Float64Array(nb), c = new Float64Array(nb);
     for (let bi = 0; bi < nb; bi++) { if (Fb[bi] > 0) t[bi] = Fb[bi]; else c[bi] = -Fb[bi]; } cases[name] = { t, c }; };
   const L = genCertLim(def);
   // the V-n corners and the controls (23.333, 23.337, 23.349, 23.423, 23.441), on the solver's own air
@@ -1068,6 +1126,85 @@ function* genCertifySteps(def, opt) {
           for (let i = 0; i < F2.length; i++) F2[i] *= GEN_CERT.dynCtl;
           put(nm + (sd > 0 ? 'uL' : 'uR'), genCertForces(flight, genCertRelieve(def, F2)));
         }
+      }
+    }
+  }
+  // WS-539 (Deform 23 Dec, A0's go): THE TAIL GUSTS (23.425 and 23.443, from the regulation's formulas). No case
+  // gusted the tail: the fin root was certified for the rudder hard over and for the share of the fuselage's bending
+  // it carries in a drop, with nothing in reserve, so an overload drop or a gust front broke it before the belly (the
+  // user: a PC-6's fin parted standing in a storm; the Bee's fin junction goes before its belly in hard landings; W4
+  // deform-w4-finroot). A real light aeroplane's fin is usually sized by 23.443's lateral gust at V_C. Each case: the
+  // aeroplane in level flight at V_C (trimmed), the gust's INCREMENT on the tail surface alone (the probe's load at the
+  // gusted airflow minus the level one, kept on the surface's own nodes - the wing and the fuselage keep their level
+  // loads, as the regulation's tail cases assume), the rest the rigid body's acceleration.
+  //   the alleviation  K = 0.88 mu / (5.3 + mu)
+  //   23.425 (stab):   mu = 2 (M / S) / (rho c a)                       the airplane's mass ratio, the wing's slope
+  //   23.443 (fin):    mu = 2 M / (rho c_t a_t S_t) x (k_z / l_t)^2      k_z the yaw radius of gyration, l_t the CG to the fin
+  //   the gust         K U_de at V_C, U_de = 50 ft/s (15.24 m/s), either way; the slopes Helmbold's (the fin's aspect
+  //                    ratio x 1.55, the fuselage's end plate)
+  {
+    const tC = genCertAeroLoads(def, PS, { V: VS.VC, nz: 1, trim: true });
+    const { M, c } = genCertMass(def), rho = RHO, Ude = GEN_CERT.gustUde, VC = VS.VC;
+    const slope = A => 2 * Math.PI * A / (2 + Math.sqrt(A * A + 4));
+    const geo = kind => {   // a surface's area, span (or height), mean chord, area centroid (x), its node mask
+      const msk = new Uint8Array(nN); let S = 0, cx = 0, zM = 0, yLo = Infinity, yHi = -Infinity, cA = 0;
+      for (const st of def.strips) if (st.kind === kind) {
+        S += st.area; cA += st.area * (st.chord || 0);
+        let x = 0, ws = 0;
+        for (const q of st.w) { const nd = def.nodes[q[0]]; msk[q[0]] = 1; x += nd.p[0] * q[1]; ws += q[1];
+          zM = Math.max(zM, Math.abs(nd.p[2])); yLo = Math.min(yLo, nd.p[1]); yHi = Math.max(yHi, nd.p[1]); }
+        cx += st.area * x / (ws || 1);
+      }
+      return S > 0 ? { S, msk, x: cx / S, c: cA / S || 1, b: 2 * zM, h: yHi - yLo } : null;
+    };
+    const Wg = geo('wing'), Hg = geo('stab'), Vg = geo('fin');
+    const gust = (nm, g, o) => {
+      const r1 = genCertAeroLoads(def, PS, Object.assign({ V: VC, alpha: tC.alpha, de: tC.de }, o));
+      const F = Float64Array.from(tC.raw);
+      for (let i = 0; i < nN; i++) if (g.msk[i]) for (let j = 0; j < 3; j++) F[i * 3 + j] += r1.raw[i * 3 + j] - tC.raw[i * 3 + j];
+      put(nm, genCertForces(flight, genCertRelieve(def, F)));
+    };
+    if (Wg && Hg && Wg.b > 0) {
+      const aW = slope(Wg.b * Wg.b / Wg.S), mu = 2 * (M / Wg.S) / (rho * (Wg.S / Wg.b) * aW), K = 0.88 * mu / (5.3 + mu);
+      const da = Math.atan(K * Ude / VC);
+      for (const sg of [1, -1]) gust(sg > 0 ? 'gustStabUp' : 'gustStabDn', Hg, { alpha: tC.alpha + sg * da });
+    }
+    if (Vg && Vg.h > 0) {
+      let Iy = 0; for (const nd of def.nodes) { const dx = nd.p[0] - c[0], dz = nd.p[2] - c[2]; Iy += nd.m * (dx * dx + dz * dz); }
+      const lt = Math.max(0.5, Math.abs(Vg.x - c[0])), aT = slope(1.55 * Vg.h * Vg.h / Vg.S);
+      const mu = 2 * M / (rho * Vg.c * aT * Vg.S) * (Iy / M) / (lt * lt), K = 0.88 * mu / (5.3 + mu);
+      for (const sg of [1, -1]) gust(sg > 0 ? 'gustFinR' : 'gustFinL', Vg, { side: sg * K * Ude });
+    }
+  }
+  // WS-524 (Deform 23 Dec, * Game + A0): THE LAUNCH HOOK (CS-22.581 aerotow, 22.585 winch - the factors and the
+  // angles AS RECALLED, A0 to open them). No case pulled the tow hook, so nothing sized the truss behind it: the
+  // Archaeopteryx's car tow broke a nose-pod diagonal (beam 46, a 0.35 kN compression cap) at 222 m. The line at the weak
+  // link (params.towLineN x GEN_RULES.towLine.weakK; without a line the sim's fall-backs) x the factor (aerotow 1.3, winch 1.2), on the nodes the sim pulls
+  // (src/vehicle/tow.js towHookNodes: refs.towHook[0] and every non-gear node within 0.3 m of it, equal shares), in the
+  // aerotow's directions (ahead, 20 deg up, 40 deg down, 30 deg either side) and the winch's (30, 60 and 75 deg below the
+  // horizon), on the aeroplane in level flight at V_A, the rest the rigid body's acceleration
+  {
+    const rf = def.refs || {}, h0 = Array.isArray(rf.towHook) ? rf.towHook[0] : rf.towHook, LN = def.params && +def.params.towLineN;
+    if (h0 != null && h0 >= 0) {
+      const gearN = new Set([].concat(rf.mains || [], rf.tw != null ? [rf.tw] : [], rf.tw2 != null ? [rf.tw2] : []));
+      const P0 = def.nodes[h0].p, hk = [];
+      def.nodes.forEach((nd, i) => { if (!gearN.has(i) && Math.hypot(nd.p[0] - P0[0], nd.p[1] - P0[1], nd.p[2] - P0[2]) <= GEN_CERT.hookSpread) hk.push(i); });
+      if (!hk.includes(h0)) hk.push(h0);
+      // the weak link the launch can pull: the card's line (towLineN x weakK) for both; without one the sim's own
+      // fall-backs (* Game: tow.js makeTowLine 6 kN, winch.js 1.6 x the weight), GEN_RULES.towLine.weakDefault when it exists
+      const TL = (typeof GEN_RULES !== 'undefined' && GEN_RULES.towLine) || {}, WD = TL.weakDefault || { tow: 6000, winchW: 1.6 };
+      const Wt = genCertMass(def).M * 9.81;
+      const weakT = LN > 0 ? LN * (TL.weakK || 2) : WD.tow, weakW = LN > 0 ? LN * (TL.weakK || 2) : WD.winchW * Wt;
+      const tH = genCertAeroLoads(def, PS, { V: VS.VA, nz: 1, trim: true });
+      const D2R = Math.PI / 180;
+      for (const [nm, fac, up, side] of [['hookAhead', 1.3, 0, 0], ['hookUp', 1.3, 20, 0], ['hookDown', 1.3, -40, 0],
+                                          ['hookSideR', 1.3, 0, 30], ['hookSideL', 1.3, 0, -30],
+                                          ['winch30', 1.2, -30, 0], ['winch60', 1.2, -60, 0], ['winch75', 1.2, -75, 0]]) {
+        // the line's direction from the hook (x aft, y up, z left): ahead is -x
+        const cu = Math.cos(up * D2R), u = [-cu * Math.cos(side * D2R), Math.sin(up * D2R), cu * Math.sin(side * D2R)];
+        const F = Float64Array.from(tH.raw), f = fac * (nm.startsWith('winch') ? weakW : weakT) / hk.length;
+        for (const i of hk) for (let j = 0; j < 3; j++) F[i * 3 + j] += f * u[j];
+        put(nm, genCertForces(flight, genCertRelieve(def, F)));
       }
     }
   }
@@ -1212,7 +1349,8 @@ function* genCertifySteps(def, opt) {
   return { v: GEN_CERT_V, key: genCertKey(def), nb, nN, limit: L, ult: genCertUlt(def), neg: -GEN_CERT.neg * L, m: GEN_CERT.m,
            sink, dropNz: drop ? drop.nz : null, flownNz: flown ? flown.nz : null, flownReached: flown ? flown.reached : null,
            Ft, Fc, byT, byC, names, cases, speeds: VS, aero, nw: ground && ground.nw != null ? ground.nw : null,
-           ms: { flight: tF - t0, bench: tB - tF, drop: tD - tB, total: tD - t0, cases: msC, frames: GEN_CERT_HOOK.steps - s0 } };
+           ms: { flight: tF - t0, bench: tB - tF, drop: tD - tB, total: tD - t0, cases: msC, frames: GEN_CERT_HOOK.steps - s0 },
+           ...(Object.keys(unconv).length ? { unconv } : {}) };
 }
 // THE ENVELOPE from the cases (each { t, c }: every member's peak at limit, tension and compression), in the cases' own
 // order (byT / byC: the governing case's index in `names`). G1890: its own function - the evidence re-reads it with a

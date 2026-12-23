@@ -264,6 +264,7 @@ const GEN_MATERIALS = {
     c:     { fus: 138,   wing: 450,   gear: 933 },
     refMass: 420,                       // tuned at the size this generator builds
     refGross: 600, coverGauged: true,   // a two-seat composite at that size; the laminate follows the load
+    skinShear: true,                    // WS-524: the wing's chordwise members are the skin's shear (61_gen_frame CHORD)
     cdWet: 0.0045,                      // moulded: the smoothest body on the list
     price: 165,                         // moulds, cloth, vacuum, and the hours
     cd0: 0.0004, clmaxK: 1.05,          // moulded: the best surface on the list
@@ -354,6 +355,7 @@ const GEN_MATERIALS = {
     c:     { fus: 222,   wing: 725,   gear: 2128 },
     refMass: 420,
     refGross: 600, coverGauged: true,
+    skinShear: true,                    // WS-524: the wing's chordwise members are the skin's shear (61_gen_frame CHORD)
     cdWet: 0.0045,                      // moulded, gelcoated: as smooth as the carbon
     price: 110,
     cd0: 0.0004, clmaxK: 1.05,
@@ -697,7 +699,9 @@ const GEN_SURF_MATERIALS = {
   //     W0)), so on a heavier aeroplane it breaks where its physics says. Measured (weight_proto/, the garage's destroy
   //     bench): the Archaeopteryx 6.3 g (certified), a Cub 3.7 g, a C172 2.7 g, a Caravan 1.6 g - the spar folding at
   //     its root. Without the certificate's part, a 31 kg wing on the C172 held 6 g: the exploit GATE LIGHTWING keeps shut.
-  dtube:  Object.assign({}, GEN_MATERIALS.carbon, { name: 'foot-launch D-tube', shop: 'composite', cover: 0.6,
+  // (WS-524: skinShear false - the D-tube's skin is its nose cell only, the rest is fabric: its ribs and drag diagonals
+  //  are the wing's own shear and drag path, billed whole. The Archaeopteryx is validated)
+  dtube:  Object.assign({}, GEN_MATERIALS.carbon, { skinShear: false, name: 'foot-launch D-tube', shop: 'composite', cover: 0.6,
             lin: Object.assign({}, GEN_MATERIALS.carbon.lin, { wing: GEN_MATERIALS.carbon.lin.wing * 0.3 }),
             k: Object.assign({}, GEN_MATERIALS.carbon.k, { wing: GEN_MATERIALS.carbon.k.wing * 0.5 }),
             refGross: 190, buildKg: 250, noFloor: true, kFloorK: 0.7,

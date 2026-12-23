@@ -551,6 +551,9 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // it reads; GEN_CRASH carries that material's ultimate and its elongation). Read by nothing else.
     {
       const bk = bucketB(bucketOf(cls, mnt), MM), g1 = bk && GG ? GG[bk] : 1;
+      // (WS-524: the SECTION reads the box webs' webK only - a composite skin's chordwise stand-ins keep their section; their
+      //  credit is in the mass below. W4 deform-w4-skinshear: applied here too it shrank 227-305 members' A on the D-tube,
+      //  the Mosquito and a player card, the Archaeopteryx's wing 6.17 -> 5.70 g)
       const webK = (opt && opt.web && MM.coverGauged) ? (R.boxWebK == null ? 1 : R.boxWebK) : 1;
       const lin = row(MM.lin, cls, tSecM);
       // ...but never under its CLASS's section (lin / rho of the row, ungauged: exactly what the load test judges a
@@ -632,7 +635,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       // follow the gauge; pass 2 bills at the solved factor.
       const bk = bucketB(bucketOf(cls, mnt), MM);
       const g1 = bk && GG ? GG[bk] : 1;
-      const webK = (opt && opt.web && MM.coverGauged) ? (R.boxWebK == null ? 1 : R.boxWebK) : 1;
+      const webK = (opt && (opt.web || (opt.chord && MM.skinShear)) && MM.coverGauged) ? (R.boxWebK == null ? 1 : R.boxWebK) : 1;   // (WS-524: a composite skin's chordwise stand-ins too)
       // BIPLANE-SIZING (2026-11-09): a member's own MASS factor (opt.massK: a braced spar's relief, a truss plane's box
       // stand-in) - the mass and the bill only; its stiffness, damping and section are the member's as before
       const mKm = (opt && opt.massK > 0) ? opt.massK : 1;
@@ -1300,6 +1303,12 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // compression tubes and drag wires, not spar caps). `standInK` on the row; absent = 1, every row but the ultralight's
   const MWk = genSurfMaterial(S, 'wing', k), SIK = MWk && MWk.standInK > 0 && MWk.standInK < 1 ? MWk.standInK : 1;
   const STAND = SIK < 1 ? { massK: SIK } : undefined;
+  // WS-524 (Deform 23 Dec, A0's go): A COMPOSITE WING'S SHEAR IS ITS SKIN. The wing plan's ribs and drag diagonals stand
+  // in for the shear the moulded skin carries - and the skin is billed (cover). On a row that says so (skinShear: glass,
+  // carbon) they bill as the box's webs do (GEN_RULES.boxWebK); their section stays the class's (bm.A's floor), so the
+  // strength is kept. Measured (W4 deform-w4-ls4mass): the LS4's wing 59 % of its empty (real ~40-45 %), the chordwise
+  // members 49 kg beside 41.5 kg of skin; its empty 292 kg against the real 238
+  const CHORD = { ...(STAND || {}), chord: true };
   const boxCloth = trussHere && !(GEN_SURF_MATERIALS && genSurfMaterial(S, 'wing', k).coverGauged);
   const boxK = R.trussBoxK == null ? 1 : R.trussBoxK;
   const TBOX = boxCloth && boxK !== 1 ? { massK: boxK } : undefined, TWEB = boxCloth && boxK !== 1 ? { web: true, massK: boxK } : null;
@@ -1544,9 +1553,9 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     const cF = [rootF, ...WF], cR = [rootR, ...WR];
     for (let i = 0; i < zs.length; i++) {
       B(cF[i], cF[i + 1], 'wing', 0, 0, 0, SPAR); B(cR[i], cR[i + 1], 'wing', 0, 0, 0, SPAR);   // the spars (BIPLANE-SIZING)
-      B(cF[i + 1], cR[i + 1], 'wing', 0, 0, 0, STAND);         // rib (UL-WING: a stand-in's share on the ultralight row)
+      B(cF[i + 1], cR[i + 1], 'wing', 0, 0, 0, CHORD);         // rib (UL-WING: a stand-in's share on the ultralight row)
       // rule 4 again: the wing plan bay is a quad and gets its diagonals
-      B(cF[i], cR[i + 1], 'wing', 0, 0, 0, STAND); B(cR[i], cF[i + 1], 'wing', 0, 0, 0, STAND);
+      B(cF[i], cR[i + 1], 'wing', 0, 0, 0, CHORD); B(cR[i], cF[i + 1], 'wing', 0, 0, 0, CHORD);
       const zi = i === 0 ? zRoot : zs[i - 1], zo = zs[i];
       cover(1.9 * (zo - zi) * 0.5 * (chordAt(zi) + chordAt(zo)),
             [cF[i], cF[i + 1], cR[i], cR[i + 1]]);
@@ -4741,6 +4750,24 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // on the elevator and the glider went to 75 deg. A hung pod keeps noseFrame -> tailMid, every bit as before WS-068
     ...(S.fuse && S.fuse.boom === 'rod' && !S.fuse.hang ? (() => { const iB = ST.findIndex(q => Math.abs(q.x - boxRear) < 1e-6);
       return iB > 0 ? { attAft: [F[iB].BL, F[iB].BR, F[iB].TL, F[iB].TR] } : {}; })() : {}),
+    // WS-557 (Game's gliders-watch1..4, 23 Dec: the Archaeopteryx's stab fittings rang at 9 Hz, +-1 kN, with the motor
+    // running only, growing with the thrust, the controls frozen or not): A HUNG POD'S FRAME OFF ITS WING ROOT BOX. Its axes
+    // ran from the pod (swung under the mast) to the tail post (wagging at the end of the rod), and the thrust is laid along
+    // xAft: the tail's own rocking turned the 400 N with it - a follower force that pumped the mode - and the AP's ailerons
+    // chattered on the same axes (WS-068's signature). The airframe of such an aeroplane is its wing: the root bay's spar
+    // nodes (both spars, their caps, the hub the rod and the mast end in) carry the whole basis - nose: the front spar's
+    // roots, aft: the rear spar's, the second line across the root bay (bay 0's left -> right) - with every axis's rest
+    // direction kept (30_solver genAttFrame's coefficients, the up too), so every reading at rest is the old one. The pod's
+    // own pitch never becomes the hands' (WS-134's trap). Only on a hung pod; every other build adds no key
+    ...(S.fuse && S.fuse.hang && wf.L && wf.R && wf.L.F && wf.R.F ? (() => {
+      const at = (sd, j) => [wf[sd].F[j], wf[sd].R[j], wf[sd].FB ? wf[sd].FB[j] : null, wf[sd].RB ? wf[sd].RB[j] : null].filter(q => q != null);
+      const nose = [...new Set([wf.L.F[0], wf.R.F[0], wf.L.FB ? wf.L.FB[0] : null, wf.R.FB ? wf.R.FB[0] : null].filter(q => q != null))];
+      const aft = [...new Set([wf.L.R[0], wf.R.R[0], wf.L.RB ? wf.L.RB[0] : null, wf.R.RB ? wf.R.RB[0] : null].filter(q => q != null))];
+      const lo = at('L', 0), hi = at('R', 0);
+      const c = ids => { let x = 0, y = 0, z = 0; for (const i of ids) { x += P[i][0]; y += P[i][1]; z += P[i][2]; } return [x / ids.length, y / ids.length, z / ids.length]; };
+      const d = (a, b) => { const A = c(a), B_ = c(b); return Math.hypot(A[0] - B_[0], A[1] - B_[1], A[2] - B_[2]); };
+      return nose.length && aft.length && lo.length && hi.length && d(nose, aft) > 0.15 && d(lo, hi) > 0.15
+        ? { attNose: nose, attAft: aft, attLo: lo, attHi: hi } : {}; })() : {}),
     fusDrag: [F[iCabR].BL, F[iCabR].BR, F[iCabR].TL, F[iCabR].TR],
     fusDragAft: [F[F.length-2].BL, F[F.length-2].BR, F[F.length-2].TL, F[F.length-2].TR],
     ...(strutDragRefs.length ? { strutDrag: strutDragRefs } : {}),   // STRUT-OPTIONS (the key only then)
