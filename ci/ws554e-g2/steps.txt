@@ -14,3 +14,5 @@ build wsm 89699ed6c55c1505e745205af097c9f6e37e54bd 2026-12-23T20:23:51Z
 ### ma_DERIVED STOPPED by me at 2026-12-23T20:30:04Z (reordered: master INSTANT/INSTANTREL, then the prelink jobs, master DERIVED last)
 ### ma_INSTANT tree wsm 89699ed6c55c1505e745205af097c9f6e37e54bd start 2026-12-23T20:30:04Z loadavg 1.46 1.54 1.52 free 15G :: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT
 ### ma_INSTANT end 2026-12-23T20:51:16Z exit 1
+### ma_INSTANTREL tree wsm 89699ed6c55c1505e745205af097c9f6e37e54bd start 2026-12-23T20:51:18Z loadavg 1.60 1.61 1.67 free 15G :: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANTREL
+### ma_INSTANTREL end 2026-12-23T21:21:19Z exit 1
