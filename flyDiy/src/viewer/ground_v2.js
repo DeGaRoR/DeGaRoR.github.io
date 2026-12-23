@@ -78,7 +78,7 @@ const GROUND_V2 = (() => {
     const rt = new THREE.WebGLRenderTarget(R, R, { type: THREE.HalfFloatType, format: THREE.RedFormat, depthBuffer: false, stencilBuffer: false,
       minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, generateMipmaps: false });
     rt.texture.name = name;
-    const mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false,
+    const mat = new THREE.RawShaderMaterial({ userData: { progOwner: 'terrain / ground v2 / noise bake (once)' }, glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false,
       vertexShader: 'in vec3 position; out vec2 vUv; void main(){ vUv = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }',
       fragmentShader: 'precision highp float; precision highp int; in vec2 vUv; out vec4 oC;\n' + G.glsl + BKV + '  void main(){ ' + body + ' }' });
     const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); quad.frustumCulled = false;
@@ -226,7 +226,7 @@ ${NOISE.on ? '  uniform sampler2D uV2Noise;   // the mask noise, baked (NOISE ab
     vec4 M = uSMatM[i]; float sh = M.y * 2.0;
     float m1 = clamp((gV2n1 - (0.52 - M.z)) * sh + 0.5, 0.0, 1.0), m2 = clamp((gV2n2 - (0.52 - M.w)) * sh + 0.5, 0.0, 1.0);
     // (PLATEAU-30 PROBE STRIPS, 23 Dec - dormant, a strip each: GS_V2NOTRI one set per code (no triple), GS_V2NOVARY no hue turn,
-    //  GS_V2NONOISE no mask noise, GS_V2ONECODE the dominant slot's colour only - what stage 1's patch costs, part by part)
+    //  GS_V2ONECODE the dominant slot's colour only - what stage 1's patch costs, part by part)
 #ifdef GS_V2NOTRI
     vec3 c = mix(uV2NA[i].rgb, uV2FA[i].rgb, gV2fb);
 #else
@@ -354,13 +354,8 @@ ${pools ? `#define V2_POOLS
       if (gV2k3 >= 0 && gV2w3 > dw) { dk = gV2k3; dw = gV2w3; }
       int dc = dk >= 0 ? v2DomOf(dk, sC, sO, sD, bank) : 0;
       float per = max(uSMatM[dc].x, 0.5) * 6.0;   // (the splat's period: 2x of the recipe's, sMat)
-#ifndef GS_V2NONOISE
       gV2n1 = v2MixN(xz, per); gV2n2 = v2MixN(xz + vec2(101.0, -77.0), per * 1.61);
-#endif
-#ifndef GS_V2NOVARY
-      gV2sh = ${NOISE.vary ? 'v2Shade' : 'gfShade'}(xz, uSVary[dc].z);
-#endif
-    }
+      gV2sh = ${NOISE.vary ? 'v2Shade' : 'gfShade'}(xz, uSVary[dc].z); }   // (no #if inside this block: GATE SPLAT strips it to its first #endif)
 #endif
     vec3 col = vec3(0.0); float wt = 0.0, wd = -1.0; int dom = -1;
 #ifdef GS_V2ONECODE
