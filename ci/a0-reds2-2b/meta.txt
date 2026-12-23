@@ -1,0 +1,10 @@
+job: a0-reds2-2 (A0 Assist, URGENT; via WORKER-2). Job file a0-reds2-2.txt on claude/a0-hp3-jobs (686e730eb). Out: claude/ci-results-a0-reds2-2b
+CARD = 1c9c5bc4399f985fefa7377e210c09844158b615 (claude/a0-reds-2) in /workspace/wt; MASTER = 30bc6dbc9c454b9a806e1f44de43fb22984d394e in /workspace/wtfix; both BUILT as committed: NOT built here; 'git status --porcelain' checked clean after each checkout
+run_gates_long.js: the job file's node -e line (run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000'), written in each worktree, never committed, deleted after
+lines 1-3 of the job file on the card (line 4 SLOPE,PILOT,APSMOOTH held by WORKER-2), each its own background task, capped at 110 min: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=<line>; a gate with no GATE line or a cut shard (ETIMEDOUT / exit code null) runs once more alone --jobs=1; then every card red once on master in lines of 6, --jobs=2
+card: checkout 1c9c5bc4399f985fefa7377e210c09844158b615; git status --porcelain after checkout: clean (built as committed)
+card: run_gates_long.js written
+card_L01.log: HEAD 1c9c5bc4399f985fefa7377e210c09844158b615, checked; nproc 4, loadavg 0.86 0.69 0.33 1/156 743; start 2026-12-23T08:03:28Z
+CORRECTION (WORKER-2, A0 Assist's own words): only the job file's lines 3 and 4 here; lines 1-2 (TAKEOFF..ROUTE, PILOTMATRIX..TOW) go to WORKER-6c. Line 1 had been started at 08:03:28Z on the card and was stopped at 0/13 jobs done (~1 min): its log is not in this branch and nothing of it was pushed.
+card_L03.log: HEAD 1c9c5bc4399f985fefa7377e210c09844158b615, checked; nproc 4, loadavg 1.32 0.91 0.43 2/157 942; start 2026-12-23T08:04:28Z
+card_L03.log: end 2026-12-23T09:20:33Z
