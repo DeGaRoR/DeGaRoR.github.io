@@ -1,4 +1,4 @@
-COUNTS 155 PASS / 20 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 267 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 157 PASS / 22 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 263 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -454,10 +454,34 @@ GREENGRASS       line30  PASS
     GATE GREENGRASS: PASS
 LAWN             line30  PASS
     GATE LAWN: PASS
-FRAMECOST        line30  PENDING (line running)
-CABINFAR         line30  PENDING (line running)
-GAUGECULL        line30  PENDING (line running)
-ROUNDTRIP        line30  PENDING (line running)
+FRAMECOST        line30  FAIL
+    GATE FRAMECOST: FAIL (15)
+    row:   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    row:   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    row:   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    row:   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+    row:   FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+    row:   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+    row:   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+    row:   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    row:   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    row:   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    row:   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+    row:   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+    row:   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+    row:   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+    row:   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+CABINFAR         line30  PASS
+    GATE CABINFAR: PASS
+GAUGECULL        line30  PASS
+    GATE GAUGECULL: PASS
+ROUNDTRIP        line30  FAIL
+    GATE ROUNDTRIP: FAIL (5)
+    row:   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    row:   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    row:   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    row:   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    row:   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 HOUSEWORKER      line31  PENDING
 PAVEXACT         line31  PENDING
 STRIPWORKER      line31  PENDING
