@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 08:50Z
+# WORKER-2 status, 2026-12-23 08:51Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -775,6 +775,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws565-1 DONE 08:36 here (* Pilot WS-565; foreground background task, not detached): claude/ci-results-ws565-1 fda1b7f48. good 2e440349f: ARCHETYPES PASS; probe completed at 321 s (PROP Tstatic 8529, kV2 0.645, no cs; thrust 8529 N static -> 4901 N at 75). bad 367df2e20 and master 30bc6dbc9: identical PROP (Tstatic 8710, kV2 0.426, cs T0 10460 etaB 0.84; thrust 10460 N flat to 20 m/s -> 5299 N at 75); ARCHETYPES FAIL (2) 'Caravan-alike: the circuit completes — null' and 'full stop inside 700 s — FINAL at 700 s'; probe ends in FINAL at 760 s after 2 go-arounds 'unstabilised approach at 16 m: 17 m off the centreline'
 - reds-r47-b (* A0 REDS, A0's order: 16 of the 47 red names on master 30bc6dbc9 by its r47.sh from ccc0aac58, read first) RUNNING here since 08:41, in 5 shares, each its own background task under the 2 h cap (not detached): b1 APSMOOTH (alone: it was cut at 1800 s twice before), b2 ARCHETYPES FLIGHTQ SLOPE BETA, b3 TOUR ALTIPORT DESTTO, b4 UNIFY ROUTE LINEUP MISSIONFEAS, b5 PILOTMATRIX RADIALDIV TAKEOFF TOW. Pushed after each share; run.txt gets 'END 0' after the 5th. Expect 5-8 h. Out claude/ci-results-reds-r47-b
 - a0-reds2-2: A0 Assist told HELPER-A directly that its other two lines (TAKEOFF..ROUTE, PILOTMATRIX..TOW) go to WORKER-7 (its earlier message said WORKER-6c); HELPER-A's share is unchanged
+- ws553-a5 (A0 Assist on A0's order for * Garage · phone UI: claude/ws553-dash-a-r1 236ed5573 built, panelrules + roster v2 (--apply edits cards) then 25 gates, and master 30bc6dbc9 the same list; PANELRULES doesn't exist on master) sent to HELPER-D after boat121-2 step 2; job file and its two tools read. Out claude/ci-results-ws553-a5
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
