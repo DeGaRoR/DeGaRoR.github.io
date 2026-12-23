@@ -1,0 +1,754 @@
+GATE HOUSEWORKER
+  local: 508 entries, 346 s, worker {"on":false,"why":"off (?housew=0)","ready":false,"failed":false,"results":0,"fetched":null,"initMs":0,"composeMs":0,"dispatched":0,"placed":0,"here":0,"prefetch":"off","tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  cold: 508 entries, 388 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"fetched":{"asked":811,"failed":0,"retried":0,"gone":0,"left":0},"initMs":18926,"composeMs":12422,"built":49,"hits":0,"misses":0,"genMs":9117,"cache":true,"mb":102,"moved":8058,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  (kept: /tmp/hw_probe_13699.json)
+  ok   local: no script, timer or frame of the page threw
+  ok   cold: no script, timer or frame of the page threw
+  local: the town step's generation on the page's thread {"HOUSE_GEN.build0":32,"HOUSE_KIT.bakeAO":126,"HOUSE_GEN.build1":43,"VILLAGE_GEN.finishPlot":40,"BIG_GEN.build":4,"SHED_GEN.build":8,"HANGAR_GEN.build":4,"TOWER_GEN.build":2,"NAVAID_GEN.build":2,"VILLAGE_GEN.lotGround":32,"VILLAGE_GEN.placeHouse":29,"VILLAGE_GEN.buildFence":98}
+  ok   local: the premises built (508 entries)
+  FAIL cold: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
+  ok   cold: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+  ok   every parked aeroplane registered its obstacle once the premises ticked (still pending: ["local ","cold "])
+  ok   cold: G844 the worker rasterised the bags, the page only its props (59 over the worker raster, 141 whole walks)
+  cold: garage:town 10193 ms wall here, 2 ms of it waiting on the worker (local: 17568 ms)
+  cold: garage:settle 62899 ms wall here, 3 ms of it waiting on the worker (local: 65000 ms)
+  cold: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   cold: the town step makes no house generation call on the page's thread (0)
+  ok   cold: the house worker ran (on)
+  ok   cold: every array the worker sent was transferred, not copied (8058 buffers, 102 MB; 0 copied)
+  ok   cold: the worker generated every entry (49 built, 0 from the cache)
+GATE HOUSEWORKER: FAIL (1)
+PROBE: the gate exited 1
+PROBE ENTRY s_club/clubhouse (item): parts 16 / 16
+  part 1
+    local Mesh:c3298b40a5 [position=7344bf uv=192a17 aHouseAO=83f4a5 aHouseLit=1c3dfa aHouseWin=3795bb normal=409c8d i=540a2a] m=eeab28
+    cold  Mesh:1e294e5963 [position=7344bf uv=192a17 aHouseAO=83f4a5 aHouseLit=1c3dfa aHouseWin=3795bb normal=409c8d i=540a2a] m=322799
+  part 2
+    local Mesh:55005f5f8e [position=fc9131 uv=64e95a aHouseAO=cb5079 aHouseLit=e4cd21 aHouseWin=f961c6 normal=4b3a92 i=921364] m=61a1eb
+    cold  Mesh:55005f5f8e [position=fc9131 uv=64e95a aHouseAO=cb5079 aHouseLit=e4cd21 aHouseWin=f961c6 normal=4b3a92 i=921364] m=76754b
+  part 3
+    local Mesh:bede68b861 [position=b5e441 uv=1df345 aHouseAO=dc26b4 aHouseLit=accbbd aHouseWin=d9a126 normal=61f3ec i=92e27f] m=30d0c9
+    cold  Mesh:bede68b861 [position=b5e441 uv=1df345 aHouseAO=dc26b4 aHouseLit=accbbd aHouseWin=d9a126 normal=61f3ec i=92e27f] m=0871dd
+  part 4
+    local Mesh:6fe1e03bcb [position=c769de uv=d192ab aHouseAO=24d423 aHouseLit=a22b34 aHouseWin=5be2b1 normal=292c39 i=e16d45] m=30d0c9
+    cold  Mesh:6fe1e03bcb [position=c769de uv=d192ab aHouseAO=24d423 aHouseLit=a22b34 aHouseWin=5be2b1 normal=292c39 i=e16d45] m=0871dd
+  part 5
+    local Mesh:edcdc5f9ba [position=585ba1 uv=d637ab aHouseAO=4b3239 aHouseLit=b39397 aHouseWin=6d5341 normal=07cbb1 i=a1da5d] m=3be4d4
+    cold  Mesh:edcdc5f9ba [position=585ba1 uv=d637ab aHouseAO=4b3239 aHouseLit=b39397 aHouseWin=6d5341 normal=07cbb1 i=a1da5d] m=3c3308
+  part 6
+    local Mesh:178ce065c6 [position=2ecc82 uv=e79833 aHouseAO=c284f6 aHouseLit=8bde06 aHouseWin=82ce2c normal=0b8ea6 i=acd819] m=e85017
+    cold  Mesh:178ce065c6 [position=2ecc82 uv=e79833 aHouseAO=c284f6 aHouseLit=8bde06 aHouseWin=82ce2c normal=0b8ea6 i=acd819] m=20426d
+PROBE ENTRY s_club/tools (item): parts 8 / 8
+  part 1
+    local Mesh:d99babd6d1 [position=0af0e9 uv=52fdb4 aHouseAO=a0fa20 aHouseLit=e47afc aHouseWin=b5ede5 normal=ba3609 i=955e39] m=bcf02d
+    cold  Mesh:d641697cdc [position=0af0e9 uv=52fdb4 aHouseAO=a0fa20 aHouseLit=e47afc aHouseWin=b5ede5 normal=ba3609 i=955e39] m=375d4c
+  part 2
+    local Mesh:b2a1ccf7b4 [position=234a7d uv=70f1f6 aHouseAO=c49547 aHouseLit=e4331b aHouseWin=47ed68 normal=789662 i=00d854] m=0cf083
+    cold  Mesh:b2a1ccf7b4 [position=234a7d uv=70f1f6 aHouseAO=c49547 aHouseLit=e4331b aHouseWin=47ed68 normal=789662 i=00d854] m=56b5c0
+  part 3
+    local Mesh:91360fc511 [position=e5eb4b uv=bb4020 aHouseAO=7b2de5 aHouseLit=0a182a aHouseWin=d752d6 normal=c7ea39 i=7d52be] m=091d9a
+    cold  Mesh:91360fc511 [position=e5eb4b uv=bb4020 aHouseAO=7b2de5 aHouseLit=0a182a aHouseWin=d752d6 normal=c7ea39 i=7d52be] m=970d1d
+  part 4
+    local Mesh:27f0391eb4 [position=56fe1a uv=1425ca aHouseAO=dd2fcd aHouseLit=4cf981 aHouseWin=0ee0c7 normal=42041f i=5a2f0b] m=0cf083
+    cold  Mesh:27f0391eb4 [position=56fe1a uv=1425ca aHouseAO=dd2fcd aHouseLit=4cf981 aHouseWin=0ee0c7 normal=42041f i=5a2f0b] m=56b5c0
+  part 5
+    local Mesh:eecd01f0c7 [position=636ce6 uv=045156 aHouseAO=36e8d4 aHouseLit=5d89f0 aHouseWin=1a0295 normal=859804 i=0145a2] m=0c8451
+    cold  Mesh:eecd01f0c7 [position=636ce6 uv=045156 aHouseAO=36e8d4 aHouseLit=5d89f0 aHouseWin=1a0295 normal=859804 i=0145a2] m=1b9fd4
+  part 6
+    local Mesh:170bb81743 [position=a93a39 uv=afcd10 aHouseAO=f6bb12 aHouseLit=374708 aHouseWin=17b076 normal=afefd1 i=4a16b8] m=0e31f1
+    cold  Mesh:170bb81743 [position=a93a39 uv=afcd10 aHouseAO=f6bb12 aHouseLit=374708 aHouseWin=17b076 normal=afefd1 i=4a16b8] m=e70444
+PROBE ENTRY af_s_pump/pump (item): parts 8 / 8
+  part 1
+    local Mesh:aa79e39c67 [position=0089e1 uv=ab7af2 aHouseAO=c884ba aHouseLit=e47afc aHouseWin=b5ede5 normal=c3135e i=955e39] m=da7907
+    cold  Mesh:0ab2da0a7b [position=0089e1 uv=ab7af2 aHouseAO=c884ba aHouseLit=e47afc aHouseWin=b5ede5 normal=c3135e i=955e39] m=ab9a32
+  part 2
+    local Mesh:a9e5124689 [position=8189eb uv=70f1f6 aHouseAO=1342d3 aHouseLit=e4331b aHouseWin=47ed68 normal=66d6c4 i=00d854] m=3e9d3f
+    cold  Mesh:a9e5124689 [position=8189eb uv=70f1f6 aHouseAO=1342d3 aHouseLit=e4331b aHouseWin=47ed68 normal=66d6c4 i=00d854] m=e18c02
+  part 3
+    local Mesh:69847574a2 [position=f6070f uv=bb4020 aHouseAO=bcfa37 aHouseLit=0a182a aHouseWin=d752d6 normal=906cbb i=7d52be] m=7ec63d
+    cold  Mesh:69847574a2 [position=f6070f uv=bb4020 aHouseAO=bcfa37 aHouseLit=0a182a aHouseWin=d752d6 normal=906cbb i=7d52be] m=641d49
+  part 4
+    local Mesh:ba84288b04 [position=3b0a7c uv=1425ca aHouseAO=4cb5a7 aHouseLit=4cf981 aHouseWin=0ee0c7 normal=023597 i=5a2f0b] m=3e9d3f
+    cold  Mesh:ba84288b04 [position=3b0a7c uv=1425ca aHouseAO=4cb5a7 aHouseLit=4cf981 aHouseWin=0ee0c7 normal=023597 i=5a2f0b] m=e18c02
+  part 5
+    local Mesh:c5b561ae0a [position=4d88d4 uv=045156 aHouseAO=009e8a aHouseLit=5d89f0 aHouseWin=1a0295 normal=859804 i=0145a2] m=d8c34b
+    cold  Mesh:c5b561ae0a [position=4d88d4 uv=045156 aHouseAO=009e8a aHouseLit=5d89f0 aHouseWin=1a0295 normal=859804 i=0145a2] m=5410f6
+  part 6
+    local Mesh:c9e0dfb460 [position=1fa778 uv=afcd10 aHouseAO=f6bb12 aHouseLit=374708 aHouseWin=17b076 normal=afefd1 i=4a16b8] m=87cbcf
+    cold  Mesh:c9e0dfb460 [position=1fa778 uv=afcd10 aHouseAO=f6bb12 aHouseLit=374708 aHouseWin=17b076 normal=afefd1 i=4a16b8] m=ddcf5a
+PROBE ENTRY af_s_pump/wood (item): parts 8 / 8
+  part 1
+    local Mesh:7027743973 [position=e8f4ca uv=6e5f7c aHouseAO=334ef7 aHouseLit=0fa764 aHouseWin=2803f2 normal=3e0be1 i=a50896] m=e33ed3
+    cold  Mesh:b61f09106b [position=e8f4ca uv=6e5f7c aHouseAO=334ef7 aHouseLit=0fa764 aHouseWin=2803f2 normal=3e0be1 i=a50896] m=f57645
+  part 2
+    local Mesh:9185bdfa6e [position=8ab842 uv=646038 aHouseAO=e719cd aHouseLit=89f716 aHouseWin=815a64 normal=8a50d4 i=9ce4bf] m=d78bb1
+    cold  Mesh:9185bdfa6e [position=8ab842 uv=646038 aHouseAO=e719cd aHouseLit=89f716 aHouseWin=815a64 normal=8a50d4 i=9ce4bf] m=601b61
+  part 3
+    local Mesh:b15fd44e6f [position=52bd27 uv=86ed33 aHouseAO=4ec499 aHouseLit=1a0295 aHouseWin=7636c9 normal=87042b i=ef79b3] m=b172ec
+    cold  Mesh:b15fd44e6f [position=52bd27 uv=86ed33 aHouseAO=4ec499 aHouseLit=1a0295 aHouseWin=7636c9 normal=87042b i=ef79b3] m=3c5ab0
+  part 4
+    local Mesh:1acc500811 [position=537799 uv=bd524f aHouseAO=5810d5 aHouseLit=615708 aHouseWin=61c9b8 normal=9e8885 i=64af29] m=d78bb1
+    cold  Mesh:1acc500811 [position=537799 uv=bd524f aHouseAO=5810d5 aHouseLit=615708 aHouseWin=61c9b8 normal=9e8885 i=64af29] m=601b61
+  part 5
+    local Mesh:b9bdb804ac [position=e5a953 uv=1674f9 aHouseAO=280015 aHouseLit=2ea9ab aHouseWin=2d5565 normal=c3abe7 i=111344] m=b5f88b
+    cold  Mesh:b9bdb804ac [position=e5a953 uv=1674f9 aHouseAO=280015 aHouseLit=2ea9ab aHouseWin=2d5565 normal=c3abe7 i=111344] m=d22aa4
+  part 6
+    local Mesh:5faf386a97 [position=d5ec0d uv=cb0424 aHouseAO=bf2500 aHouseLit=5d89f0 aHouseWin=1a0295 normal=4343f4 i=0145a2] m=65d1c2
+    cold  Mesh:5faf386a97 [position=d5ec0d uv=cb0424 aHouseAO=bf2500 aHouseLit=5d89f0 aHouseWin=1a0295 normal=4343f4 i=0145a2] m=db41a4
+PROBE ENTRY s_strip/hut (item): parts 16 / 16
+  part 1
+    local Mesh:abe4df27bb [position=ab40d1 uv=1d6281 aHouseAO=1f0bac aHouseLit=a429ab aHouseWin=162c57 normal=c7abf9 i=3e2639] m=449267
+    cold  Mesh:5c2c67e1ca [position=ab40d1 uv=1d6281 aHouseAO=1f0bac aHouseLit=a429ab aHouseWin=162c57 normal=c7abf9 i=3e2639] m=030a41
+  part 2
+    local Mesh:f0e1d87315 [position=7908a3 uv=469f94 aHouseAO=8beab6 aHouseLit=07fa8a aHouseWin=f57511 normal=4dc214 i=61a8cf] m=5b634f
+    cold  Mesh:f0e1d87315 [position=7908a3 uv=469f94 aHouseAO=8beab6 aHouseLit=07fa8a aHouseWin=f57511 normal=4dc214 i=61a8cf] m=59ed50
+  part 3
+    local Mesh:9beddf96d2 [position=39cd9c uv=4256cc aHouseAO=3b163a aHouseLit=755ba9 aHouseWin=3b628f normal=21e2a8 i=94b6be] m=c7aa73
+    cold  Mesh:9beddf96d2 [position=39cd9c uv=4256cc aHouseAO=3b163a aHouseLit=755ba9 aHouseWin=3b628f normal=21e2a8 i=94b6be] m=c59750
+  part 4
+    local Mesh:8607931bd5 [position=07b5e9 uv=1e3122 aHouseAO=103cd5 aHouseLit=17b076 aHouseWin=d2742c normal=f454ff i=856fc5] m=289c7e
+    cold  Mesh:8607931bd5 [position=07b5e9 uv=1e3122 aHouseAO=103cd5 aHouseLit=17b076 aHouseWin=d2742c normal=f454ff i=856fc5] m=129c03
+  part 5
+    local Mesh:213f7e860c [position=ba43af uv=f6b72b aHouseAO=ebcbda aHouseLit=efdcd9 aHouseWin=c7ca77 normal=0a73f8 i=63a5f9] m=5b634f
+    cold  Mesh:213f7e860c [position=ba43af uv=f6b72b aHouseAO=ebcbda aHouseLit=efdcd9 aHouseWin=c7ca77 normal=0a73f8 i=63a5f9] m=59ed50
+  part 6
+    local Mesh:41cbd68c0b [position=2ec61c uv=9979b5 aHouseAO=cb549c aHouseLit=73aa37 aHouseWin=9daf37 normal=d7b31d i=925f32] m=43b51a
+    cold  Mesh:41cbd68c0b [position=2ec61c uv=9979b5 aHouseAO=cb549c aHouseLit=73aa37 aHouseWin=9daf37 normal=d7b31d i=925f32] m=a9fc8e
+PROBE ENTRY s_strip/tools (item): parts 9 / 9
+  part 1
+    local Mesh:b87e998612 [position=98edc3 uv=52fdb4 aHouseAO=38edb1 aHouseLit=e47afc aHouseWin=b5ede5 normal=012ea3 i=955e39] m=f496a9
+    cold  Mesh:0f8a334a0e [position=98edc3 uv=52fdb4 aHouseAO=38edb1 aHouseLit=e47afc aHouseWin=b5ede5 normal=012ea3 i=955e39] m=41bde1
+  part 2
+    local Mesh:f128a1292e [position=be9b66 uv=70f1f6 aHouseAO=c36192 aHouseLit=e4331b aHouseWin=47ed68 normal=491a1b i=00d854] m=8b0275
+    cold  Mesh:f128a1292e [position=be9b66 uv=70f1f6 aHouseAO=c36192 aHouseLit=e4331b aHouseWin=47ed68 normal=491a1b i=00d854] m=9a24be
+  part 3
+    local Mesh:f72863f147 [position=0d0caf uv=bb4020 aHouseAO=4da430 aHouseLit=0a182a aHouseWin=d752d6 normal=50ce1b i=7d52be] m=08b198
+    cold  Mesh:f72863f147 [position=0d0caf uv=bb4020 aHouseAO=4da430 aHouseLit=0a182a aHouseWin=d752d6 normal=50ce1b i=7d52be] m=66f3fe
+  part 4
+    local Mesh:d7fa03bfdd [position=c47d66 uv=1425ca aHouseAO=3c619f aHouseLit=4cf981 aHouseWin=0ee0c7 normal=8cc657 i=5a2f0b] m=8b0275
+    cold  Mesh:d7fa03bfdd [position=c47d66 uv=1425ca aHouseAO=3c619f aHouseLit=4cf981 aHouseWin=0ee0c7 normal=8cc657 i=5a2f0b] m=9a24be
+  part 5
+    local Mesh:1c3808462c [position=17448e uv=045156 aHouseAO=36e8d4 aHouseLit=5d89f0 aHouseWin=1a0295 normal=859804 i=0145a2] m=7e5599
+    cold  Mesh:1c3808462c [position=17448e uv=045156 aHouseAO=36e8d4 aHouseLit=5d89f0 aHouseWin=1a0295 normal=859804 i=0145a2] m=d1a382
+  part 6
+    local Mesh:0f8509c5a4 [position=44c003 uv=afcd10 aHouseAO=f6bb12 aHouseLit=374708 aHouseWin=17b076 normal=afefd1 i=4a16b8] m=145a82
+    cold  Mesh:0f8509c5a4 [position=44c003 uv=afcd10 aHouseAO=f6bb12 aHouseLit=374708 aHouseWin=17b076 normal=afefd1 i=4a16b8] m=78aa29
+PROBE ENTRY z_village:r9:1 (house): parts 26 / 26
+  part 1
+    local Mesh:94f70486ac [position=a68e76 uv=ccf879 aHouseAO=c853f3 aHouseLit=508d7e aHouseWin=28c335 normal=f4a429 i=3ba55e] m=698f68
+    cold  Mesh:e8d3cab53f [position=a68e76 uv=ccf879 aHouseAO=c853f3 aHouseLit=508d7e aHouseWin=28c335 normal=f4a429 i=3ba55e] m=1e65c6
+  part 2
+    local Mesh:3357df6cf8 [position=6845a6 uv=0be9fa aHouseAO=7cfd96 aHouseLit=0cad78 aHouseWin=b5a642 normal=fedd68 i=ccb158] m=c62a76
+    cold  Mesh:3357df6cf8 [position=6845a6 uv=0be9fa aHouseAO=7cfd96 aHouseLit=0cad78 aHouseWin=b5a642 normal=fedd68 i=ccb158] m=c7fa8e
+  part 3
+    local Mesh:f1af15557e [position=aead7f uv=c6b2c9 aHouseAO=8ccbe2 aHouseLit=39a68c aHouseWin=423fdf normal=c47d9e i=6b2b03] m=68bf7e
+    cold  Mesh:f1af15557e [position=aead7f uv=c6b2c9 aHouseAO=8ccbe2 aHouseLit=39a68c aHouseWin=423fdf normal=c47d9e i=6b2b03] m=e3eb83
+  part 4
+    local Mesh:58465b2d21 [position=117666 uv=cb50ee aHouseAO=d78783 aHouseLit=e3c0d9 aHouseWin=519fac normal=e74c79 i=cdc78f] m=b68ae5
+    cold  Mesh:58465b2d21 [position=117666 uv=cb50ee aHouseAO=d78783 aHouseLit=e3c0d9 aHouseWin=519fac normal=e74c79 i=cdc78f] m=53ff12
+  part 5
+    local Mesh:f8fb2ee900 [position=4b23d0 uv=58b32c aHouseAO=df0654 aHouseLit=cd3c94 aHouseWin=9c8b42 normal=3e11b3 i=167512] m=68bf7e
+    cold  Mesh:f8fb2ee900 [position=4b23d0 uv=58b32c aHouseAO=df0654 aHouseLit=cd3c94 aHouseWin=9c8b42 normal=3e11b3 i=167512] m=e3eb83
+  part 6
+    local Mesh:3d8f6c888f [position=ac681c uv=9a3b3b aHouseAO=3e1ba6 aHouseLit=f7a53c aHouseWin=5a1c68 normal=dd60bf i=d3b930] m=faebf3
+    cold  Mesh:3d8f6c888f [position=ac681c uv=9a3b3b aHouseAO=3e1ba6 aHouseLit=f7a53c aHouseWin=5a1c68 normal=dd60bf i=d3b930] m=1b9056
+PROBE ENTRY z_village:r9:3 (house): parts 25 / 25
+  part 1
+    local Mesh:0efef5e141 [position=b99ec5 uv=2a6981 aHouseAO=6dc8f8 aHouseLit=8ca6ce aHouseWin=566c93 normal=8b37b3 i=59f0d8] m=6250f8
+    cold  Mesh:937e89de40 [position=b99ec5 uv=2a6981 aHouseAO=6dc8f8 aHouseLit=8ca6ce aHouseWin=566c93 normal=8b37b3 i=59f0d8] m=13a57a
+  part 2
+    local Mesh:f3f12b8c54 [position=aa8d97 uv=0dfe2c aHouseAO=689733 aHouseLit=a84786 aHouseWin=188684 normal=cba557 i=eb519b] m=53533c
+    cold  Mesh:f3f12b8c54 [position=aa8d97 uv=0dfe2c aHouseAO=689733 aHouseLit=a84786 aHouseWin=188684 normal=cba557 i=eb519b] m=ee31b5
+  part 3
+    local Mesh:0c63e97976 [position=cff8d0 uv=7ae5eb aHouseAO=1d816c aHouseLit=e80232 aHouseWin=2d07a4 normal=2bd333 i=4d30e5] m=24010a
+    cold  Mesh:0c63e97976 [position=cff8d0 uv=7ae5eb aHouseAO=1d816c aHouseLit=e80232 aHouseWin=2d07a4 normal=2bd333 i=4d30e5] m=48891a
+  part 4
+    local Mesh:fe499adca3 [position=0b8824 uv=13a0c1 aHouseAO=0809d8 aHouseLit=7b6436 aHouseWin=7dc88a normal=a4fecc i=a9878b] m=7d0787
+    cold  Mesh:fe499adca3 [position=0b8824 uv=13a0c1 aHouseAO=0809d8 aHouseLit=7b6436 aHouseWin=7dc88a normal=a4fecc i=a9878b] m=44b85a
+  part 5
+    local Mesh:1c53773684 [position=19acc7 uv=168d60 aHouseAO=3e1afe aHouseLit=6557cc aHouseWin=1afc74 normal=8a9bd0 i=866369] m=0e6a5c
+    cold  Mesh:1c53773684 [position=19acc7 uv=168d60 aHouseAO=3e1afe aHouseLit=6557cc aHouseWin=1afc74 normal=8a9bd0 i=866369] m=74a56f
+  part 6
+    local Mesh:c0a176b17f [position=8a13db uv=015b45 aHouseAO=fbd91b aHouseLit=75b1c3 aHouseWin=114a33 normal=aed475 i=69bdb9] m=756cd8
+    cold  Mesh:c0a176b17f [position=8a13db uv=015b45 aHouseAO=fbd91b aHouseLit=75b1c3 aHouseWin=114a33 normal=aed475 i=69bdb9] m=8ead92
+PROBE ENTRY z_village:r9:0 (house): parts 18 / 18
+  part 1
+    local Mesh:c5d860f52c [position=743b95 uv=512d01 aHouseAO=2532ac aHouseLit=3b3318 aHouseWin=697fd1 normal=a28738 i=3bb20b] m=cbdf90
+    cold  Mesh:d43b45e94b [position=743b95 uv=512d01 aHouseAO=2532ac aHouseLit=3b3318 aHouseWin=697fd1 normal=a28738 i=3bb20b] m=28c81e
+  part 2
+    local Mesh:450c4b1219 [position=e6dc4d uv=86cabe aHouseAO=93bb91 aHouseLit=3b8b40 aHouseWin=af1f0d normal=51a588 i=7ab886] m=97a34c
+    cold  Mesh:450c4b1219 [position=e6dc4d uv=86cabe aHouseAO=93bb91 aHouseLit=3b8b40 aHouseWin=af1f0d normal=51a588 i=7ab886] m=06570d
+  part 3
+    local Mesh:522f898281 [position=c15e78 uv=507a32 aHouseAO=ad4f9a aHouseLit=a0ee98 aHouseWin=e4331b normal=f7ca05 i=397bc6] m=a2430c
+    cold  Mesh:522f898281 [position=c15e78 uv=507a32 aHouseAO=ad4f9a aHouseLit=a0ee98 aHouseWin=e4331b normal=f7ca05 i=397bc6] m=cccaab
+  part 4
+    local Mesh:a7c4db2af9 [position=ef5f97 uv=db75cf aHouseAO=128599 aHouseLit=b5fdab aHouseWin=8e0708 normal=3c80aa i=6d0bf6] m=067fb4
+    cold  Mesh:a7c4db2af9 [position=ef5f97 uv=db75cf aHouseAO=128599 aHouseLit=b5fdab aHouseWin=8e0708 normal=3c80aa i=6d0bf6] m=177c75
+  part 5
+    local Mesh:f0f7008686 [position=75e128 uv=13e4e9 aHouseAO=cec012 aHouseLit=b2de6f aHouseWin=61cd95 normal=1147ab i=948d6c] m=a2430c
+    cold  Mesh:f0f7008686 [position=75e128 uv=13e4e9 aHouseAO=cec012 aHouseLit=b2de6f aHouseWin=61cd95 normal=1147ab i=948d6c] m=cccaab
+  part 6
+    local Mesh:5d709415f3 [position=1f0e2e uv=53aece aHouseAO=9c1d3d aHouseLit=175ff7 aHouseWin=9cc6c7 normal=ab6b72 i=b68ba4] m=06b081
+    cold  Mesh:5d709415f3 [position=1f0e2e uv=53aece aHouseAO=9c1d3d aHouseLit=175ff7 aHouseWin=9cc6c7 normal=ab6b72 i=b68ba4] m=e10c7f
+PROBE ENTRY z_village:r9:5 (house): parts 17 / 17
+  part 1
+    local Mesh:1c84d2a3b6 [position=f9d0f7 uv=c2bc5a aHouseAO=89f54c aHouseLit=042109 aHouseWin=4fd2d0 normal=1da8dc i=55bdc4] m=ef9313
+    cold  Mesh:95ff44f5e3 [position=f9d0f7 uv=c2bc5a aHouseAO=89f54c aHouseLit=042109 aHouseWin=4fd2d0 normal=1da8dc i=55bdc4] m=a3ddff
+  part 2
+    local Mesh:c7a60078d2 [position=4b15f3 uv=31deeb aHouseAO=a2b558 aHouseLit=f213a0 aHouseWin=4c68fb normal=fba32a i=699465] m=c2f2da
+    cold  Mesh:c7a60078d2 [position=4b15f3 uv=31deeb aHouseAO=a2b558 aHouseLit=f213a0 aHouseWin=4c68fb normal=fba32a i=699465] m=a3b08e
+  part 3
+    local Mesh:87ac23137e [position=3e3475 uv=68622a aHouseAO=f645f1 aHouseLit=7dabd0 aHouseWin=3743c2 normal=0f8b0c i=8dba8e] m=110ec2
+    cold  Mesh:87ac23137e [position=3e3475 uv=68622a aHouseAO=f645f1 aHouseLit=7dabd0 aHouseWin=3743c2 normal=0f8b0c i=8dba8e] m=d607e0
+  part 4
+    local Mesh:88a0eaf3f9 [position=d025cd uv=9ea9d1 aHouseAO=9beaf6 aHouseLit=86d2cf aHouseWin=7f3fa4 normal=6913d3 i=8a99ae] m=690105
+    cold  Mesh:88a0eaf3f9 [position=d025cd uv=9ea9d1 aHouseAO=9beaf6 aHouseLit=86d2cf aHouseWin=7f3fa4 normal=6913d3 i=8a99ae] m=99015b
+  part 5
+    local Mesh:54558370d2 [position=fc9c8e uv=da5fd0 aHouseAO=84357a aHouseLit=7e93c5 aHouseWin=95e53f normal=5687cb i=be6f47] m=3a87bf
+    cold  Mesh:54558370d2 [position=fc9c8e uv=da5fd0 aHouseAO=84357a aHouseLit=7e93c5 aHouseWin=95e53f normal=5687cb i=be6f47] m=e9aea2
+  part 6
+    local Mesh:e784be5f44 [position=12468e uv=1f16ad aHouseAO=401727 aHouseLit=1b3180 aHouseWin=a58c5c normal=44242f i=42a012] m=0b5b79
+    cold  Mesh:e784be5f44 [position=12468e uv=1f16ad aHouseAO=401727 aHouseLit=1b3180 aHouseWin=a58c5c normal=44242f i=42a012] m=107042
+PROBE ENTRY z_village:r9:2 (house): parts 19 / 19
+  part 1
+    local Mesh:b28c22d3f0 [position=e4411b uv=6da447 aHouseAO=63c8ba aHouseLit=e18292 aHouseWin=a1bfa9 normal=32cf1c i=2dfe96] m=3a6d33
+    cold  Mesh:f16d2a7e32 [position=e4411b uv=6da447 aHouseAO=63c8ba aHouseLit=e18292 aHouseWin=a1bfa9 normal=32cf1c i=2dfe96] m=9b3135
+  part 2
+    local Mesh:c229b76c6b [position=5a903a uv=95c462 aHouseAO=13c968 aHouseLit=e2c71e aHouseWin=6f302b normal=eb9646 i=3751fe] m=473c20
+    cold  Mesh:c229b76c6b [position=5a903a uv=95c462 aHouseAO=13c968 aHouseLit=e2c71e aHouseWin=6f302b normal=eb9646 i=3751fe] m=b83f79
+  part 3
+    local Mesh:a60dfc2364 [position=b864c5 uv=415c32 aHouseAO=edf69d aHouseLit=85e59f aHouseWin=1982ad normal=7a8f90 i=9c1ad8] m=98a246
+    cold  Mesh:a60dfc2364 [position=b864c5 uv=415c32 aHouseAO=edf69d aHouseLit=85e59f aHouseWin=1982ad normal=7a8f90 i=9c1ad8] m=782924
+  part 4
+    local Mesh:e1adecde55 [position=8a23c2 uv=cd73ec aHouseAO=1facdb aHouseLit=301efe aHouseWin=70bd84 normal=2f6474 i=3b0ae6] m=98a246
+    cold  Mesh:e1adecde55 [position=8a23c2 uv=cd73ec aHouseAO=1facdb aHouseLit=301efe aHouseWin=70bd84 normal=2f6474 i=3b0ae6] m=782924
+  part 5
+    local Mesh:17d1dc1f31 [position=bb5e36 uv=72bc7c aHouseAO=d16169 aHouseLit=6eb69e aHouseWin=80577f normal=a24c23 i=c7a501] m=d2c6eb
+    cold  Mesh:17d1dc1f31 [position=bb5e36 uv=72bc7c aHouseAO=d16169 aHouseLit=6eb69e aHouseWin=80577f normal=a24c23 i=c7a501] m=336b85
+  part 6
+    local Mesh:c05f92e168 [position=eabfc0 uv=69c090 aHouseAO=8f6917 aHouseLit=7dabd0 aHouseWin=3743c2 normal=a93583 i=38c04d] m=473c20
+    cold  Mesh:c05f92e168 [position=eabfc0 uv=69c090 aHouseAO=8f6917 aHouseLit=7dabd0 aHouseWin=3743c2 normal=a93583 i=38c04d] m=b83f79
+PROBE ENTRY z_village:r9:4 (house): parts 26 / 26
+  part 1
+    local Mesh:f8d95d7338 [position=297218 uv=09654d aHouseAO=7eaa50 aHouseLit=79a286 aHouseWin=2f8d87 normal=54ccba i=9f277a] m=069dea
+    cold  Mesh:ceeefaa7fb [position=297218 uv=09654d aHouseAO=7eaa50 aHouseLit=79a286 aHouseWin=2f8d87 normal=54ccba i=9f277a] m=e63261
+  part 2
+    local Mesh:0e2b2f0fd5 [position=40cc95 uv=c2cff2 aHouseAO=289d6a aHouseLit=60f403 aHouseWin=330f3a normal=efe4bb i=aa6c5d] m=5f3bc6
+    cold  Mesh:0e2b2f0fd5 [position=40cc95 uv=c2cff2 aHouseAO=289d6a aHouseLit=60f403 aHouseWin=330f3a normal=efe4bb i=aa6c5d] m=a0531c
+  part 3
+    local Mesh:b7b1fb3336 [position=24122e uv=3b80fb aHouseAO=f4cf01 aHouseLit=e5de30 aHouseWin=dbd7e2 normal=3ce31a i=f01d52] m=8a757b
+    cold  Mesh:b7b1fb3336 [position=24122e uv=3b80fb aHouseAO=f4cf01 aHouseLit=e5de30 aHouseWin=dbd7e2 normal=3ce31a i=f01d52] m=c8cb70
+  part 4
+    local Mesh:b8dbad4c2d [position=512ed3 uv=717ced aHouseAO=9d7373 aHouseLit=c1b830 aHouseWin=f93e95 normal=481a1b i=84e093] m=0e782c
+    cold  Mesh:b8dbad4c2d [position=512ed3 uv=717ced aHouseAO=9d7373 aHouseLit=c1b830 aHouseWin=f93e95 normal=481a1b i=84e093] m=de5e4e
+  part 5
+    local Mesh:60fff7cc5f [position=487ee6 uv=fb58b6 aHouseAO=b7796b aHouseLit=53192a aHouseWin=1e45ab normal=b189b1 i=f5cf97] m=a41784
+    cold  Mesh:60fff7cc5f [position=487ee6 uv=fb58b6 aHouseAO=b7796b aHouseLit=53192a aHouseWin=1e45ab normal=b189b1 i=f5cf97] m=27f2c6
+  part 6
+    local Mesh:47ac11d97e [position=815b91 uv=62267c aHouseAO=44360e aHouseLit=95af0e aHouseWin=532345 normal=5e0d83 i=79dbdf] m=a31045
+    cold  Mesh:47ac11d97e [position=815b91 uv=62267c aHouseAO=44360e aHouseLit=95af0e aHouseWin=532345 normal=5e0d83 i=79dbdf] m=c84a35
+PROBE ENTRY z_village:r8:7 (house): parts 17 / 17
+  part 1
+    local Mesh:3421489425 [position=37c5b4 uv=e9556c aHouseAO=2db522 aHouseLit=f44cb8 aHouseWin=17622c normal=9bf46c i=d9649e] m=cddb63
+    cold  Mesh:b551656a8f [position=37c5b4 uv=e9556c aHouseAO=2db522 aHouseLit=f44cb8 aHouseWin=17622c normal=9bf46c i=d9649e] m=fcbcf2
+  part 2
+    local Mesh:e8f2c3adab [position=ef11b6 uv=86f961 aHouseAO=11c938 aHouseLit=8f0c15 aHouseWin=bc7fb9 normal=0ce658 i=79750d] m=ac6484
+    cold  Mesh:e8f2c3adab [position=ef11b6 uv=86f961 aHouseAO=11c938 aHouseLit=8f0c15 aHouseWin=bc7fb9 normal=0ce658 i=79750d] m=e5cedd
+  part 3
+    local Mesh:69f44180c7 [position=8d2c39 uv=25a58c aHouseAO=47a799 aHouseLit=5626d9 aHouseWin=10e69d normal=3740af i=d69767] m=53b5d5
+    cold  Mesh:69f44180c7 [position=8d2c39 uv=25a58c aHouseAO=47a799 aHouseLit=5626d9 aHouseWin=10e69d normal=3740af i=d69767] m=123352
+  part 4
+    local Mesh:762ce03937 [position=d4e8e7 uv=883bdf aHouseAO=6884f9 aHouseLit=2d5565 aHouseWin=c51382 normal=79677a i=94b70a] m=9255ba
+    cold  Mesh:762ce03937 [position=d4e8e7 uv=883bdf aHouseAO=6884f9 aHouseLit=2d5565 aHouseWin=c51382 normal=79677a i=94b70a] m=8e24dd
+  part 5
+    local Mesh:755b6817aa [position=519e0d uv=fde558 aHouseAO=eb4ef5 aHouseLit=304a6a aHouseWin=3a747b normal=412b71 i=b4d988] m=3c1e64
+    cold  Mesh:755b6817aa [position=519e0d uv=fde558 aHouseAO=eb4ef5 aHouseLit=304a6a aHouseWin=3a747b normal=412b71 i=b4d988] m=2f00f5
+  part 6
+    local Mesh:bc6a3b63d2 [position=468d36 uv=7af062 aHouseAO=9974dc aHouseLit=bbc996 aHouseWin=b58f83 normal=62918c i=f62886] m=6ba3a3
+    cold  Mesh:bc6a3b63d2 [position=468d36 uv=7af062 aHouseAO=9974dc aHouseLit=bbc996 aHouseWin=b58f83 normal=62918c i=f62886] m=1de2bf
+PROBE ENTRY z_village:r8:6 (house): parts 25 / 25
+  part 1
+    local Mesh:499bbfe50f [position=9c4fc2 uv=676faf aHouseAO=b4945e aHouseLit=fdb7f4 aHouseWin=b4c7ce normal=b3b68f i=44c85b] m=4dbb12
+    cold  Mesh:f1a0430c8f [position=9c4fc2 uv=676faf aHouseAO=b4945e aHouseLit=fdb7f4 aHouseWin=b4c7ce normal=b3b68f i=44c85b] m=125af8
+  part 2
+    local Mesh:7691a767df [position=eac9d2 uv=4872c5 aHouseAO=69ef28 aHouseLit=0db12a aHouseWin=212682 normal=4f02c5 i=3e4ef6] m=f1372c
+    cold  Mesh:7691a767df [position=eac9d2 uv=4872c5 aHouseAO=69ef28 aHouseLit=0db12a aHouseWin=212682 normal=4f02c5 i=3e4ef6] m=001768
+  part 3
+    local Mesh:3518918754 [position=b043e1 uv=27dbb5 aHouseAO=6d102d aHouseLit=85e59f aHouseWin=1982ad normal=96f8aa i=9c1ad8] m=29dd70
+    cold  Mesh:3518918754 [position=b043e1 uv=27dbb5 aHouseAO=6d102d aHouseLit=85e59f aHouseWin=1982ad normal=96f8aa i=9c1ad8] m=746907
+  part 4
+    local Mesh:2067d3a27d [position=bc3d7c uv=c79db4 aHouseAO=be3d48 aHouseLit=7d2751 aHouseWin=ccb84e normal=d8d245 i=8a99ae] m=f5c1ad
+    cold  Mesh:2067d3a27d [position=bc3d7c uv=c79db4 aHouseAO=be3d48 aHouseLit=7d2751 aHouseWin=ccb84e normal=d8d245 i=8a99ae] m=ca1165
+  part 5
+    local Mesh:033d975caa [position=f37fd2 uv=f77371 aHouseAO=9382c2 aHouseLit=05c7e9 aHouseWin=eef308 normal=49ab66 i=1fe0fe] m=05f917
+    cold  Mesh:033d975caa [position=f37fd2 uv=f77371 aHouseAO=9382c2 aHouseLit=05c7e9 aHouseWin=eef308 normal=49ab66 i=1fe0fe] m=db683b
+  part 6
+    local Mesh:925f4663be [position=73b991 uv=cc09af aHouseAO=e75f3c aHouseLit=a9a099 aHouseWin=d5040a normal=5d253e i=50c33f] m=457a9a
+    cold  Mesh:925f4663be [position=73b991 uv=cc09af aHouseAO=e75f3c aHouseLit=a9a099 aHouseWin=d5040a normal=5d253e i=50c33f] m=3ee0e7
+PROBE ENTRY z_village:r10:0 (house): parts 26 / 26
+  part 1
+    local Mesh:6a45d8f116 [position=d4a9a4 uv=b30b2b aHouseAO=bcb354 aHouseLit=3cc2e2 aHouseWin=f74a6f normal=d8f0b5 i=a50797] m=d0e858
+    cold  Mesh:00005fc3d3 [position=d4a9a4 uv=b30b2b aHouseAO=bcb354 aHouseLit=3cc2e2 aHouseWin=f74a6f normal=d8f0b5 i=a50797] m=5ebed9
+  part 2
+    local Mesh:ac232ba1f3 [position=7aac03 uv=835a94 aHouseAO=0086b6 aHouseLit=a71a84 aHouseWin=d48e2c normal=2a5ef8 i=269757] m=5458dc
+    cold  Mesh:ac232ba1f3 [position=7aac03 uv=835a94 aHouseAO=0086b6 aHouseLit=a71a84 aHouseWin=d48e2c normal=2a5ef8 i=269757] m=a4e726
+  part 3
+    local Mesh:376f95ad1a [position=5ca9f3 uv=54c849 aHouseAO=91c120 aHouseLit=301efe aHouseWin=70bd84 normal=68a4c9 i=3b0ae6] m=ebbe1c
+    cold  Mesh:376f95ad1a [position=5ca9f3 uv=54c849 aHouseAO=91c120 aHouseLit=301efe aHouseWin=70bd84 normal=68a4c9 i=3b0ae6] m=ade4a5
+  part 4
+    local Mesh:414e79b800 [position=47bf8b uv=f2eed5 aHouseAO=09a662 aHouseLit=38723a aHouseWin=9af5ad normal=699ef1 i=18bf72] m=371b64
+    cold  Mesh:414e79b800 [position=47bf8b uv=f2eed5 aHouseAO=09a662 aHouseLit=38723a aHouseWin=9af5ad normal=699ef1 i=18bf72] m=3e4cce
+  part 5
+    local Mesh:35d2854289 [position=607dca uv=6aab64 aHouseAO=0def96 aHouseLit=0890fb aHouseWin=3652ff normal=888655 i=364d90] m=b644a5
+    cold  Mesh:35d2854289 [position=607dca uv=6aab64 aHouseAO=0def96 aHouseLit=0890fb aHouseWin=3652ff normal=888655 i=364d90] m=cf9624
+  part 6
+    local Mesh:835b24f106 [position=0b4d29 uv=17d04d aHouseAO=9c74cf aHouseLit=1191d9 aHouseWin=bb204e normal=a5d5b1 i=5aa583] m=4dd313
+    cold  Mesh:835b24f106 [position=0b4d29 uv=17d04d aHouseAO=9c74cf aHouseLit=1191d9 aHouseWin=bb204e normal=a5d5b1 i=5aa583] m=21c70e
+PROBE ENTRY z_village:r9:6 (house): parts 25 / 25
+  part 1
+    local Mesh:4d6c2218c9 [position=3242af uv=3b756d aHouseAO=5648e8 aHouseLit=e3e6af aHouseWin=d42121 normal=f13c01 i=2711cf] m=992088
+    cold  Mesh:c299221d74 [position=3242af uv=3b756d aHouseAO=5648e8 aHouseLit=e3e6af aHouseWin=d42121 normal=f13c01 i=2711cf] m=6e04ee
+  part 2
+    local Mesh:bfc4e690c2 [position=3276da uv=b2893e aHouseAO=a67d7a aHouseLit=81e083 aHouseWin=66adc3 normal=017c32 i=6405ad] m=c597e6
+    cold  Mesh:bfc4e690c2 [position=3276da uv=b2893e aHouseAO=a67d7a aHouseLit=81e083 aHouseWin=66adc3 normal=017c32 i=6405ad] m=63fa24
+  part 3
+    local Mesh:d84d04e026 [position=a98f62 uv=91bbc8 aHouseAO=21e36a aHouseLit=e4730b aHouseWin=ec8b6f normal=541573 i=80f5c7] m=d67454
+    cold  Mesh:d84d04e026 [position=a98f62 uv=91bbc8 aHouseAO=21e36a aHouseLit=e4730b aHouseWin=ec8b6f normal=541573 i=80f5c7] m=e7dd03
+  part 4
+    local Mesh:1c7b4f7c1a [position=009e6c uv=06e7fc aHouseAO=bcefb8 aHouseLit=b39397 aHouseWin=810418 normal=0cd256 i=a1da5d] m=c1af96
+    cold  Mesh:1c7b4f7c1a [position=009e6c uv=06e7fc aHouseAO=bcefb8 aHouseLit=b39397 aHouseWin=810418 normal=0cd256 i=a1da5d] m=52e935
+  part 5
+    local Mesh:d290c630a0 [position=077347 uv=dfcbb5 aHouseAO=86c6c6 aHouseLit=85bc17 aHouseWin=2a0f6f normal=816d89 i=c3efa9] m=d67454
+    cold  Mesh:d290c630a0 [position=077347 uv=dfcbb5 aHouseAO=86c6c6 aHouseLit=85bc17 aHouseWin=2a0f6f normal=816d89 i=c3efa9] m=e7dd03
+  part 6
+    local Mesh:ee83a09e32 [position=6ee377 uv=e1283d aHouseAO=fdef29 aHouseLit=fdfb1e aHouseWin=b4e144 normal=4cc455 i=466f37] m=4055a1
+    cold  Mesh:ee83a09e32 [position=6ee377 uv=e1283d aHouseAO=fdef29 aHouseLit=fdfb1e aHouseWin=b4e144 normal=4cc455 i=466f37] m=64902d
+PROBE ENTRY z_village:r10:1 (house): parts 17 / 17
+  part 1
+    local Mesh:b6466ccf25 [position=2d6c06 uv=e9556c aHouseAO=61704b aHouseLit=f44cb8 aHouseWin=17622c normal=a53d25 i=d9649e] m=86ca24
+    cold  Mesh:3a4a7486fb [position=2d6c06 uv=e9556c aHouseAO=61704b aHouseLit=f44cb8 aHouseWin=17622c normal=a53d25 i=d9649e] m=354c78
+  part 2
+    local Mesh:ea9a1c8650 [position=cb3f6e uv=42268e aHouseAO=d9c806 aHouseLit=8f0c15 aHouseWin=bc7fb9 normal=1b35b6 i=79750d] m=3ba530
+    cold  Mesh:ea9a1c8650 [position=cb3f6e uv=42268e aHouseAO=d9c806 aHouseLit=8f0c15 aHouseWin=bc7fb9 normal=1b35b6 i=79750d] m=1f2fa4
+  part 3
+    local Mesh:7f614b698b [position=b1a13f uv=25a58c aHouseAO=b4e4c1 aHouseLit=5626d9 aHouseWin=10e69d normal=367b08 i=d69767] m=7051dd
+    cold  Mesh:7f614b698b [position=b1a13f uv=25a58c aHouseAO=b4e4c1 aHouseLit=5626d9 aHouseWin=10e69d normal=367b08 i=d69767] m=e1fc82
+  part 4
+    local Mesh:8657aca419 [position=991fb1 uv=883bdf aHouseAO=4d30e8 aHouseLit=2d5565 aHouseWin=e47326 normal=79677a i=94b70a] m=311b9d
+    cold  Mesh:8657aca419 [position=991fb1 uv=883bdf aHouseAO=4d30e8 aHouseLit=2d5565 aHouseWin=e47326 normal=79677a i=94b70a] m=931e3d
+  part 5
+    local Mesh:2caef8e24d [position=41903c uv=3e5a89 aHouseAO=cacc03 aHouseLit=304a6a aHouseWin=3a747b normal=940352 i=b4d988] m=7d0ff3
+    cold  Mesh:2caef8e24d [position=41903c uv=3e5a89 aHouseAO=cacc03 aHouseLit=304a6a aHouseWin=3a747b normal=940352 i=b4d988] m=7a6783
+  part 6
+    local Mesh:0e34ac157e [position=f4ab0a uv=dfc496 aHouseAO=605cba aHouseLit=bbc996 aHouseWin=b58f83 normal=21efb5 i=f62886] m=3f6ba6
+    cold  Mesh:0e34ac157e [position=f4ab0a uv=dfc496 aHouseAO=605cba aHouseLit=bbc996 aHouseWin=b58f83 normal=21efb5 i=f62886] m=7dc1fd
+PROBE ENTRY z_village:r10:2 (house): parts 18 / 18
+  part 1
+    local Mesh:2fceb516ac [position=dfe9e8 uv=fab9c4 aHouseAO=735af1 aHouseLit=1a78e0 aHouseWin=2b66e8 normal=8507f3 i=8039cc] m=d0772e
+    cold  Mesh:f2e24f5085 [position=dfe9e8 uv=fab9c4 aHouseAO=735af1 aHouseLit=1a78e0 aHouseWin=2b66e8 normal=8507f3 i=8039cc] m=f72125
+  part 2
+    local Mesh:8de9de2c20 [position=4f1af5 uv=c1a9b3 aHouseAO=814a26 aHouseLit=736739 aHouseWin=5e2284 normal=58a01c i=65b1b7] m=15ccdb
+    cold  Mesh:8de9de2c20 [position=4f1af5 uv=c1a9b3 aHouseAO=814a26 aHouseLit=736739 aHouseWin=5e2284 normal=58a01c i=65b1b7] m=02b083
+  part 3
+    local Mesh:a2ff3307c4 [position=620db2 uv=b7eacd aHouseAO=85e36d aHouseLit=6cf1b5 aHouseWin=ee0d53 normal=937804 i=ad26cd] m=9b6965
+    cold  Mesh:a2ff3307c4 [position=620db2 uv=b7eacd aHouseAO=85e36d aHouseLit=6cf1b5 aHouseWin=ee0d53 normal=937804 i=ad26cd] m=3beed8
+  part 4
+    local Mesh:c8a664f7be [position=ac972d uv=04899e aHouseAO=c0e7d2 aHouseLit=5341e6 aHouseWin=9ac95a normal=2ffe60 i=445b7c] m=a1436a
+    cold  Mesh:c8a664f7be [position=ac972d uv=04899e aHouseAO=c0e7d2 aHouseLit=5341e6 aHouseWin=9ac95a normal=2ffe60 i=445b7c] m=71285c
+  part 5
+    local Mesh:37733102d4 [position=f0bc70 uv=19247e aHouseAO=02fb99 aHouseLit=b8165a aHouseWin=915732 normal=3b9df9 i=30320a] m=9b6965
+    cold  Mesh:37733102d4 [position=f0bc70 uv=19247e aHouseAO=02fb99 aHouseLit=b8165a aHouseWin=915732 normal=3b9df9 i=30320a] m=3beed8
+  part 6
+    local Mesh:a591babcb4 [position=967d40 uv=1ae44a aHouseAO=3c5cd2 aHouseLit=73aa37 aHouseWin=9daf37 normal=06a9d7 i=75e4f8] m=3579ab
+    cold  Mesh:a591babcb4 [position=967d40 uv=1ae44a aHouseAO=3c5cd2 aHouseLit=73aa37 aHouseWin=9daf37 normal=06a9d7 i=75e4f8] m=762856
+PROBE ENTRY z_village:r8:5 (house): parts 15 / 15
+  part 1
+    local Mesh:f28eab8c31 [position=727ea9 uv=ab126d aHouseAO=938fe4 aHouseLit=6d542f aHouseWin=10f9b1 normal=8a8973 i=3816ed] m=29e2e9
+    cold  Mesh:4b4c01b571 [position=727ea9 uv=ab126d aHouseAO=938fe4 aHouseLit=6d542f aHouseWin=10f9b1 normal=8a8973 i=3816ed] m=8559c2
+  part 2
+    local Mesh:19b19f94a7 [position=6d1343 uv=ad29af aHouseAO=aebd8e aHouseLit=a32fdf aHouseWin=2e3f4a normal=48c331 i=65c342] m=554618
+    cold  Mesh:19b19f94a7 [position=6d1343 uv=ad29af aHouseAO=aebd8e aHouseLit=a32fdf aHouseWin=2e3f4a normal=48c331 i=65c342] m=226289
+  part 3
+    local Mesh:19ed778905 [position=0d1fcd uv=d834f5 aHouseAO=e1df45 aHouseLit=f7f860 aHouseWin=e47afc normal=899d08 i=e7e255] m=8a5c1b
+    cold  Mesh:19ed778905 [position=0d1fcd uv=d834f5 aHouseAO=e1df45 aHouseLit=f7f860 aHouseWin=e47afc normal=899d08 i=e7e255] m=614809
+  part 4
+    local Mesh:fecd377a35 [position=900ace uv=18e4dc aHouseAO=57930e aHouseLit=046097 aHouseWin=059ba1 normal=125b85 i=111344] m=b6d048
+    cold  Mesh:fecd377a35 [position=900ace uv=18e4dc aHouseAO=57930e aHouseLit=046097 aHouseWin=059ba1 normal=125b85 i=111344] m=ff8e4d
+  part 5
+    local Mesh:9c7e62024a [position=9cfb21 uv=c582f6 aHouseAO=42b8e8 aHouseLit=155e43 aHouseWin=32ead7 normal=f2156e i=efa80f] m=876c30
+    cold  Mesh:9c7e62024a [position=9cfb21 uv=c582f6 aHouseAO=42b8e8 aHouseLit=155e43 aHouseWin=32ead7 normal=f2156e i=efa80f] m=a427c0
+  part 6
+    local Mesh:92c35347fd [position=b121b5 uv=37fac4 aHouseAO=36735b aHouseLit=da14ce aHouseWin=73e9fb normal=5a4e09 i=147233] m=7a78b3
+    cold  Mesh:92c35347fd [position=b121b5 uv=37fac4 aHouseAO=36735b aHouseLit=da14ce aHouseWin=73e9fb normal=5a4e09 i=147233] m=729d91
+PROBE ENTRY z_village:r8:4 (house): parts 26 / 26
+  part 1
+    local Mesh:606ba6028d [position=c8cd4d uv=bfa747 aHouseAO=79d229 aHouseLit=f2b0ea aHouseWin=3508b3 normal=399bf0 i=97970c] m=87b9dc
+    cold  Mesh:6f42ca0979 [position=c8cd4d uv=bfa747 aHouseAO=79d229 aHouseLit=f2b0ea aHouseWin=3508b3 normal=399bf0 i=97970c] m=ced635
+  part 2
+    local Mesh:e6c122e894 [position=e17732 uv=367319 aHouseAO=f0c2fd aHouseLit=4d43e2 aHouseWin=f425da normal=c068c6 i=f734c1] m=ae7ed8
+    cold  Mesh:e6c122e894 [position=e17732 uv=367319 aHouseAO=f0c2fd aHouseLit=4d43e2 aHouseWin=f425da normal=c068c6 i=f734c1] m=34668c
+  part 3
+    local Mesh:b73cbbaee9 [position=64ecbd uv=5bcdab aHouseAO=004ecb aHouseLit=dfdcfd aHouseWin=4306ac normal=5e41db i=5dd7c7] m=b903f6
+    cold  Mesh:b73cbbaee9 [position=64ecbd uv=5bcdab aHouseAO=004ecb aHouseLit=dfdcfd aHouseWin=4306ac normal=5e41db i=5dd7c7] m=eb0090
+  part 4
+    local Mesh:f56a964c1a [position=393cd3 uv=943888 aHouseAO=0913b7 aHouseLit=2ea9ab aHouseWin=99cba4 normal=8bcc13 i=111344] m=84000e
+    cold  Mesh:f56a964c1a [position=393cd3 uv=943888 aHouseAO=0913b7 aHouseLit=2ea9ab aHouseWin=99cba4 normal=8bcc13 i=111344] m=a7ec55
+  part 5
+    local Mesh:f96432156e [position=6e148b uv=aa71fa aHouseAO=e0f3d0 aHouseLit=3b628f aHouseWin=82763e normal=8dda22 i=6655ed] m=1f724e
+    cold  Mesh:f96432156e [position=6e148b uv=aa71fa aHouseAO=e0f3d0 aHouseLit=3b628f aHouseWin=82763e normal=8dda22 i=6655ed] m=f84ace
+  part 6
+    local Mesh:b50d16b3b0 [position=45ff03 uv=644e62 aHouseAO=6e61e8 aHouseLit=a9a099 aHouseWin=d5040a normal=a64935 i=e41145] m=6e0b07
+    cold  Mesh:b50d16b3b0 [position=45ff03 uv=644e62 aHouseAO=6e61e8 aHouseLit=a9a099 aHouseWin=d5040a normal=a64935 i=e41145] m=a08e94
+PROBE ENTRY z_village:r10:3 (house): parts 18 / 18
+  part 1
+    local Mesh:a4da09f02d [position=98b6c7 uv=85c46f aHouseAO=2b75e4 aHouseLit=c5bdb2 aHouseWin=566824 normal=6a62e8 i=4731f4] m=f7a8a6
+    cold  Mesh:69689570e3 [position=98b6c7 uv=85c46f aHouseAO=2b75e4 aHouseLit=c5bdb2 aHouseWin=566824 normal=6a62e8 i=4731f4] m=578438
+  part 2
+    local Mesh:9b6bcc1d66 [position=58de5d uv=30b637 aHouseAO=cb9aca aHouseLit=0413ab aHouseWin=d8a9e9 normal=2e0669 i=20a71b] m=651822
+    cold  Mesh:9b6bcc1d66 [position=58de5d uv=30b637 aHouseAO=cb9aca aHouseLit=0413ab aHouseWin=d8a9e9 normal=2e0669 i=20a71b] m=de71cc
+  part 3
+    local Mesh:eb529145c6 [position=e87565 uv=8a455e aHouseAO=f86d13 aHouseLit=606f55 aHouseWin=299407 normal=f66a9c i=ee5867] m=ac2553
+    cold  Mesh:eb529145c6 [position=e87565 uv=8a455e aHouseAO=f86d13 aHouseLit=606f55 aHouseWin=299407 normal=f66a9c i=ee5867] m=5e51c4
+  part 4
+    local Mesh:fc1f84f10e [position=9e2b55 uv=bc3e83 aHouseAO=1f861b aHouseLit=a98bfd aHouseWin=4b4f29 normal=a069aa i=2675db] m=0a67e5
+    cold  Mesh:fc1f84f10e [position=9e2b55 uv=bc3e83 aHouseAO=1f861b aHouseLit=a98bfd aHouseWin=4b4f29 normal=a069aa i=2675db] m=db8d56
+  part 5
+    local Mesh:8521deb1d1 [position=006aed uv=72d53d aHouseAO=10ce1e aHouseLit=b7a979 aHouseWin=61f6f6 normal=3908b9 i=0cc2b2] m=e65103
+    cold  Mesh:8521deb1d1 [position=006aed uv=72d53d aHouseAO=10ce1e aHouseLit=b7a979 aHouseWin=61f6f6 normal=3908b9 i=0cc2b2] m=15740b
+  part 6
+    local Mesh:1412951bff [position=b12cbd uv=ba8d4d aHouseAO=6353c3 aHouseLit=8f8d55 aHouseWin=583cda normal=067fa5 i=dd1368] m=3f71fc
+    cold  Mesh:1412951bff [position=b12cbd uv=ba8d4d aHouseAO=6353c3 aHouseLit=8f8d55 aHouseWin=583cda normal=067fa5 i=dd1368] m=f13b7b
+PROBE ENTRY z_village:r8:2 (house): parts 18 / 18
+  part 1
+    local Mesh:417b3bc08c [position=a43a08 uv=ca56bb aHouseAO=308662 aHouseLit=ee0d53 aHouseWin=47a22a normal=9a7dc3 i=cfd872] m=95feef
+    cold  Mesh:fce8fb37ce [position=a43a08 uv=ca56bb aHouseAO=308662 aHouseLit=ee0d53 aHouseWin=47a22a normal=9a7dc3 i=cfd872] m=977858
+  part 2
+    local Mesh:6958f5d915 [position=c86942 uv=185864 aHouseAO=906673 aHouseLit=82d58d aHouseWin=084331 normal=e636c2 i=b13d9b] m=6f2622
+    cold  Mesh:6958f5d915 [position=c86942 uv=185864 aHouseAO=906673 aHouseLit=82d58d aHouseWin=084331 normal=e636c2 i=b13d9b] m=9982d4
+  part 3
+    local Mesh:5066615add [position=02a881 uv=e2a110 aHouseAO=e7284c aHouseLit=d8d7fd aHouseWin=5dfc05 normal=b88793 i=cdd505] m=cbdc32
+    cold  Mesh:5066615add [position=02a881 uv=e2a110 aHouseAO=e7284c aHouseLit=d8d7fd aHouseWin=5dfc05 normal=b88793 i=cdd505] m=553099
+  part 4
+    local Mesh:e9a917be5e [position=496824 uv=31ace5 aHouseAO=3066f2 aHouseLit=b39397 aHouseWin=70a1e3 normal=06de20 i=a1da5d] m=cb2e0d
+    cold  Mesh:e9a917be5e [position=496824 uv=31ace5 aHouseAO=3066f2 aHouseLit=b39397 aHouseWin=70a1e3 normal=06de20 i=a1da5d] m=8e75bf
+  part 5
+    local Mesh:8df73cc734 [position=37fa6e uv=c72b58 aHouseAO=45208e aHouseLit=ea5712 aHouseWin=197016 normal=7472d2 i=229e8d] m=636ab3
+    cold  Mesh:8df73cc734 [position=37fa6e uv=c72b58 aHouseAO=45208e aHouseLit=ea5712 aHouseWin=197016 normal=7472d2 i=229e8d] m=dfa6ba
+  part 6
+    local Mesh:de6e5edc05 [position=d9e62c uv=72ba31 aHouseAO=0e3e15 aHouseLit=c778e9 aHouseWin=00cfa5 normal=5e3377 i=f54108] m=ff3fb5
+    cold  Mesh:de6e5edc05 [position=d9e62c uv=72ba31 aHouseAO=0e3e15 aHouseLit=c778e9 aHouseWin=00cfa5 normal=5e3377 i=f54108] m=163fe5
+PROBE ENTRY z_village:r8:0 (house): parts 26 / 26
+  part 1
+    local Mesh:7fe8909276 [position=dd14c5 uv=512d01 aHouseAO=378582 aHouseLit=3b3318 aHouseWin=697fd1 normal=6b4859 i=3bb20b] m=7c5b0e
+    cold  Mesh:cf7a246a62 [position=dd14c5 uv=512d01 aHouseAO=378582 aHouseLit=3b3318 aHouseWin=697fd1 normal=6b4859 i=3bb20b] m=0f0c53
+  part 2
+    local Mesh:8f352eed1c [position=4d1fd6 uv=33b550 aHouseAO=b1d595 aHouseLit=3b8b40 aHouseWin=af1f0d normal=697989 i=7ab886] m=d697f4
+    cold  Mesh:8f352eed1c [position=4d1fd6 uv=33b550 aHouseAO=b1d595 aHouseLit=3b8b40 aHouseWin=af1f0d normal=697989 i=7ab886] m=ec78f1
+  part 3
+    local Mesh:6a5c7cb5d0 [position=f6a592 uv=507a32 aHouseAO=9524ae aHouseLit=a0ee98 aHouseWin=e4331b normal=b4e607 i=397bc6] m=7f56aa
+    cold  Mesh:6a5c7cb5d0 [position=f6a592 uv=507a32 aHouseAO=9524ae aHouseLit=a0ee98 aHouseWin=e4331b normal=b4e607 i=397bc6] m=f7d6bb
+  part 4
+    local Mesh:9a13b25b04 [position=506fad uv=db75cf aHouseAO=55eb55 aHouseLit=b5fdab aHouseWin=306f08 normal=3c80aa i=6d0bf6] m=82895d
+    cold  Mesh:9a13b25b04 [position=506fad uv=db75cf aHouseAO=55eb55 aHouseLit=b5fdab aHouseWin=306f08 normal=3c80aa i=6d0bf6] m=8ea325
+  part 5
+    local Mesh:807a3a7d6f [position=c59c8b uv=6043e5 aHouseAO=1a9e0d aHouseLit=0299f7 aHouseWin=7e36be normal=640f1c i=639d30] m=7f56aa
+    cold  Mesh:807a3a7d6f [position=c59c8b uv=6043e5 aHouseAO=1a9e0d aHouseLit=0299f7 aHouseWin=7e36be normal=640f1c i=639d30] m=f7d6bb
+  part 6
+    local Mesh:e64896109e [position=2b73e9 uv=a3641f aHouseAO=388339 aHouseLit=75959d aHouseWin=b02d76 normal=02dbb6 i=8a3260] m=d4eea9
+    cold  Mesh:e64896109e [position=2b73e9 uv=a3641f aHouseAO=388339 aHouseLit=75959d aHouseWin=b02d76 normal=02dbb6 i=8a3260] m=c25fd5
+PROBE ENTRY z_village:r10:4 (house): parts 19 / 19
+  part 1
+    local Mesh:a9fe146600 [position=5771fd uv=c35c9b aHouseAO=f32a67 aHouseLit=933b47 aHouseWin=f397d4 normal=219cfd i=d5e3a5] m=9908f6
+    cold  Mesh:469f8aa6fc [position=5771fd uv=c35c9b aHouseAO=f32a67 aHouseLit=933b47 aHouseWin=f397d4 normal=219cfd i=d5e3a5] m=e6d58f
+  part 2
+    local Mesh:9ff13dc97e [position=e4ead1 uv=77c6c6 aHouseAO=399b20 aHouseLit=0413ab aHouseWin=d8a9e9 normal=3e5c1f i=20a71b] m=9d7d98
+    cold  Mesh:9ff13dc97e [position=e4ead1 uv=77c6c6 aHouseAO=399b20 aHouseLit=0413ab aHouseWin=d8a9e9 normal=3e5c1f i=20a71b] m=162106
+  part 3
+    local Mesh:ba0e55fb9b [position=37fe19 uv=4cb230 aHouseAO=107123 aHouseLit=755ba9 aHouseWin=3b628f normal=2729da i=94b6be] m=252daa
+    cold  Mesh:ba0e55fb9b [position=37fe19 uv=4cb230 aHouseAO=107123 aHouseLit=755ba9 aHouseWin=3b628f normal=2729da i=94b6be] m=99b785
+  part 4
+    local Mesh:36bd1606cc [position=e952fa uv=8ba025 aHouseAO=d6e013 aHouseLit=e80232 aHouseWin=2d07a4 normal=516c46 i=4d30e5] m=252daa
+    cold  Mesh:36bd1606cc [position=e952fa uv=8ba025 aHouseAO=d6e013 aHouseLit=e80232 aHouseWin=2d07a4 normal=516c46 i=4d30e5] m=99b785
+  part 5
+    local Mesh:7c4868ea55 [position=c5598b uv=04053a aHouseAO=1c370c aHouseLit=de20a5 aHouseWin=8c96fc normal=a22f0e i=2675db] m=ad449e
+    cold  Mesh:7c4868ea55 [position=c5598b uv=04053a aHouseAO=1c370c aHouseLit=de20a5 aHouseWin=8c96fc normal=a22f0e i=2675db] m=f72651
+  part 6
+    local Mesh:7a25d7f1f5 [position=7da12f uv=0a969c aHouseAO=285ae1 aHouseLit=0fa764 aHouseWin=2803f2 normal=453dc9 i=92ab53] m=79a496
+    cold  Mesh:7a25d7f1f5 [position=7da12f uv=0a969c aHouseAO=285ae1 aHouseLit=0fa764 aHouseWin=2803f2 normal=453dc9 i=92ab53] m=74da6b
+PROBE ENTRY z_village:r9:7 (house): parts 17 / 17
+  part 1
+    local Mesh:008cae3fa0 [position=c687cd uv=ba102a aHouseAO=ae966a aHouseLit=b77ee6 aHouseWin=e272a9 normal=46f929 i=dd581e] m=1a6d57
+    cold  Mesh:7721d8dee9 [position=c687cd uv=ba102a aHouseAO=ae966a aHouseLit=b77ee6 aHouseWin=e272a9 normal=46f929 i=dd581e] m=8a509a
+  part 2
+    local Mesh:e671e5ccc2 [position=8433f0 uv=c8a931 aHouseAO=147ba3 aHouseLit=668946 aHouseWin=151ff7 normal=86350e i=8185ce] m=f1a3fc
+    cold  Mesh:e671e5ccc2 [position=8433f0 uv=c8a931 aHouseAO=147ba3 aHouseLit=668946 aHouseWin=151ff7 normal=86350e i=8185ce] m=89d945
+  part 3
+    local Mesh:331f5bd480 [position=86c7a7 uv=bf630c aHouseAO=4390dd aHouseLit=bbffce aHouseWin=6557cc normal=614059 i=b820af] m=f1a3fc
+    cold  Mesh:331f5bd480 [position=86c7a7 uv=bf630c aHouseAO=4390dd aHouseLit=bbffce aHouseWin=6557cc normal=614059 i=b820af] m=89d945
+  part 4
+    local Mesh:9de15d19d2 [position=630104 uv=6379b1 aHouseAO=04598e aHouseLit=2ea9ab aHouseWin=e9e25c normal=b154cd i=111344] m=5b4d93
+    cold  Mesh:9de15d19d2 [position=630104 uv=6379b1 aHouseAO=04598e aHouseLit=2ea9ab aHouseWin=e9e25c normal=b154cd i=111344] m=bca69f
+  part 5
+    local Mesh:af33bdd88b [position=386a94 uv=93762d aHouseAO=c0df30 aHouseLit=f70702 aHouseWin=846889 normal=9978ef i=e0ebf0] m=f1a3fc
+    cold  Mesh:af33bdd88b [position=386a94 uv=93762d aHouseAO=c0df30 aHouseLit=f70702 aHouseWin=846889 normal=9978ef i=e0ebf0] m=89d945
+  part 6
+    local Mesh:16138687b5 [position=1afab4 uv=a40f48 aHouseAO=4d88c5 aHouseLit=19d8f0 aHouseWin=9d55c9 normal=1a2778 i=1c11c4] m=9e343c
+    cold  Mesh:16138687b5 [position=1afab4 uv=a40f48 aHouseAO=4d88c5 aHouseLit=19d8f0 aHouseWin=9d55c9 normal=1a2778 i=1c11c4] m=b8a82d
+PROBE ENTRY z_village:r8:3 (house): parts 17 / 17
+  part 1
+    local Mesh:f2b73496a9 [position=bf2e9e uv=ba0d00 aHouseAO=c5c756 aHouseLit=63bd65 aHouseWin=e0ac37 normal=9b6976 i=82aaca] m=b23609
+    cold  Mesh:e59333312b [position=bf2e9e uv=ba0d00 aHouseAO=c5c756 aHouseLit=63bd65 aHouseWin=e0ac37 normal=9b6976 i=82aaca] m=a7087b
+  part 2
+    local Mesh:d4087be72f [position=9f7cc0 uv=0ee68d aHouseAO=935900 aHouseLit=d02867 aHouseWin=8cd7d3 normal=6183af i=64f17b] m=a0ae63
+    cold  Mesh:d4087be72f [position=9f7cc0 uv=0ee68d aHouseAO=935900 aHouseLit=d02867 aHouseWin=8cd7d3 normal=6183af i=64f17b] m=2aa66e
+  part 3
+    local Mesh:9a61d2ca38 [position=2ea4e2 uv=0933bb aHouseAO=6b58fc aHouseLit=07fa8a aHouseWin=f57511 normal=83907a i=658dcb] m=34c3e8
+    cold  Mesh:9a61d2ca38 [position=2ea4e2 uv=0933bb aHouseAO=6b58fc aHouseLit=07fa8a aHouseWin=f57511 normal=83907a i=658dcb] m=ad1a60
+  part 4
+    local Mesh:cc92735e56 [position=4c6bb1 uv=6b634f aHouseAO=32602f aHouseLit=e2fc16 aHouseWin=e3955d normal=7c8937 i=2ba251] m=2fd805
+    cold  Mesh:cc92735e56 [position=4c6bb1 uv=6b634f aHouseAO=32602f aHouseLit=e2fc16 aHouseWin=e3955d normal=7c8937 i=2ba251] m=aeb3d2
+  part 5
+    local Mesh:d4d5985bcc [position=efbc1d uv=39ee52 aHouseAO=d54ae1 aHouseLit=a8c7aa aHouseWin=754fdb normal=dac62f i=e06cb6] m=64e466
+    cold  Mesh:d4d5985bcc [position=efbc1d uv=39ee52 aHouseAO=d54ae1 aHouseLit=a8c7aa aHouseWin=754fdb normal=dac62f i=e06cb6] m=a2ca76
+  part 6
+    local Mesh:6ae330f5b8 [position=932a0b uv=c13dfb aHouseAO=ec60dc aHouseLit=41b6f2 aHouseWin=307d07 normal=75139b i=691824] m=40f1cd
+    cold  Mesh:6ae330f5b8 [position=932a0b uv=c13dfb aHouseAO=ec60dc aHouseLit=41b6f2 aHouseWin=307d07 normal=75139b i=691824] m=3865a4
+PROBE ENTRY z_village:r9:10 (house): parts 18 / 18
+  part 1
+    local Mesh:35f02f4354 [position=45dec7 uv=34a741 aHouseAO=424893 aHouseLit=541ee1 aHouseWin=6ee832 normal=3e9f9a i=a98366] m=146a20
+    cold  Mesh:e5827e7808 [position=45dec7 uv=34a741 aHouseAO=424893 aHouseLit=541ee1 aHouseWin=6ee832 normal=3e9f9a i=a98366] m=99749f
+  part 2
+    local Mesh:4589e5f0b1 [position=7c7ae7 uv=46abeb aHouseAO=8e5b45 aHouseLit=d02867 aHouseWin=8cd7d3 normal=efb94c i=a2ac6a] m=2f6288
+    cold  Mesh:4589e5f0b1 [position=7c7ae7 uv=46abeb aHouseAO=8e5b45 aHouseLit=d02867 aHouseWin=8cd7d3 normal=efb94c i=a2ac6a] m=891034
+  part 3
+    local Mesh:971602f456 [position=8f7d64 uv=fa2654 aHouseAO=fa590d aHouseLit=9f9194 aHouseWin=b8d72c normal=fb0a15 i=c9cef2] m=360df0
+    cold  Mesh:971602f456 [position=8f7d64 uv=fa2654 aHouseAO=fa590d aHouseLit=9f9194 aHouseWin=b8d72c normal=fb0a15 i=c9cef2] m=0d53c3
+  part 4
+    local Mesh:6233177a03 [position=672737 uv=bdf1bf aHouseAO=e94be2 aHouseLit=e36e6b aHouseWin=52d4f8 normal=0ba78e i=2fa2a6] m=a966a8
+    cold  Mesh:6233177a03 [position=672737 uv=bdf1bf aHouseAO=e94be2 aHouseLit=e36e6b aHouseWin=52d4f8 normal=0ba78e i=2fa2a6] m=9b21f5
+  part 5
+    local Mesh:a6070296b4 [position=450334 uv=f2cf67 aHouseAO=56082c aHouseLit=7c46df aHouseWin=c84915 normal=6b2beb i=bf1227] m=0fe83d
+    cold  Mesh:a6070296b4 [position=450334 uv=f2cf67 aHouseAO=56082c aHouseLit=7c46df aHouseWin=c84915 normal=6b2beb i=bf1227] m=51510a
+  part 6
+    local Mesh:03f27d5e99 [position=07ac13 uv=5c0795 aHouseAO=d29413 aHouseLit=de676b aHouseWin=484eaa normal=0e4e9f i=7ddbbe] m=af5e39
+    cold  Mesh:03f27d5e99 [position=07ac13 uv=5c0795 aHouseAO=d29413 aHouseLit=de676b aHouseWin=484eaa normal=0e4e9f i=7ddbbe] m=b3766d
+PROBE ENTRY z_village:r8:1 (house): parts 19 / 19
+  part 1
+    local Mesh:084e710ee7 [position=11bf67 uv=a82f31 aHouseAO=76abb7 aHouseLit=a2fcc2 aHouseWin=d93e35 normal=2ec63e i=42f305] m=7ca311
+    cold  Mesh:2272baa20b [position=11bf67 uv=a82f31 aHouseAO=76abb7 aHouseLit=a2fcc2 aHouseWin=d93e35 normal=2ec63e i=42f305] m=54d999
+  part 2
+    local Mesh:68cdbd1a5e [position=cb3c4c uv=eb9933 aHouseAO=f56ff0 aHouseLit=a78865 aHouseWin=b2e438 normal=1e01dc i=b50420] m=9fb452
+    cold  Mesh:68cdbd1a5e [position=cb3c4c uv=eb9933 aHouseAO=f56ff0 aHouseLit=a78865 aHouseWin=b2e438 normal=1e01dc i=b50420] m=2c13c3
+  part 3
+    local Mesh:6848e29721 [position=86d4d6 uv=54cea8 aHouseAO=8776d2 aHouseLit=10e69d aHouseWin=c6fd4c normal=595dc2 i=afa1d4] m=c41df2
+    cold  Mesh:6848e29721 [position=86d4d6 uv=54cea8 aHouseAO=8776d2 aHouseLit=10e69d aHouseWin=c6fd4c normal=595dc2 i=afa1d4] m=a76fe6
+  part 4
+    local Mesh:8964623a09 [position=34186a uv=96c6fa aHouseAO=a477df aHouseLit=b7a979 aHouseWin=61f6f6 normal=5e57bd i=b0dce3] m=c41df2
+    cold  Mesh:8964623a09 [position=34186a uv=96c6fa aHouseAO=a477df aHouseLit=b7a979 aHouseWin=61f6f6 normal=5e57bd i=b0dce3] m=a76fe6
+  part 5
+    local Mesh:8eed0fb8f6 [position=153f3e uv=e604ba aHouseAO=c3e005 aHouseLit=a8ade9 aHouseWin=8dded4 normal=719655 i=661481] m=ab944a
+    cold  Mesh:8eed0fb8f6 [position=153f3e uv=e604ba aHouseAO=c3e005 aHouseLit=a8ade9 aHouseWin=8dded4 normal=719655 i=661481] m=1bd38a
+  part 6
+    local Mesh:ca2dfb5bc2 [position=f8e6eb uv=ee55e7 aHouseAO=5e4027 aHouseLit=0d7164 aHouseWin=175ff7 normal=f5299c i=346c82] m=568a54
+    cold  Mesh:ca2dfb5bc2 [position=f8e6eb uv=ee55e7 aHouseAO=5e4027 aHouseLit=0d7164 aHouseWin=175ff7 normal=f5299c i=346c82] m=587c6d
+PROBE ENTRY z_village:r9:11 (house): parts 26 / 26
+  part 1
+    local Mesh:4447c7c316 [position=575fca uv=171b93 aHouseAO=5755f3 aHouseLit=9a2e3e aHouseWin=4fd8ed normal=3f4eda i=3b05a3] m=c4b770
+    cold  Mesh:92c31156e9 [position=575fca uv=171b93 aHouseAO=5755f3 aHouseLit=9a2e3e aHouseWin=4fd8ed normal=3f4eda i=3b05a3] m=2263b3
+  part 2
+    local Mesh:9025682269 [position=7161ba uv=cf9dcb aHouseAO=cd806f aHouseLit=48fda8 aHouseWin=183a20 normal=387746 i=4fa15f] m=63f1d3
+    cold  Mesh:9025682269 [position=7161ba uv=cf9dcb aHouseAO=cd806f aHouseLit=48fda8 aHouseWin=183a20 normal=387746 i=4fa15f] m=721804
+  part 3
+    local Mesh:930cf70757 [position=efd23c uv=265d42 aHouseAO=10838b aHouseLit=144d26 aHouseWin=78fffd normal=d10460 i=e46d42] m=63f1d3
+    cold  Mesh:930cf70757 [position=efd23c uv=265d42 aHouseAO=10838b aHouseLit=144d26 aHouseWin=78fffd normal=d10460 i=e46d42] m=721804
+  part 4
+    local Mesh:87e25a97e8 [position=0dcebc uv=cb1fb5 aHouseAO=34cb5f aHouseLit=5d89f0 aHouseWin=c7d132 normal=8c18dd i=0145a2] m=4c123a
+    cold  Mesh:87e25a97e8 [position=0dcebc uv=cb1fb5 aHouseAO=34cb5f aHouseLit=5d89f0 aHouseWin=c7d132 normal=8c18dd i=0145a2] m=93b800
+  part 5
+    local Mesh:a475e79983 [position=f63639 uv=ea3406 aHouseAO=047e17 aHouseLit=bb69c1 aHouseWin=0a7328 normal=ab6200 i=70de4a] m=63f1d3
+    cold  Mesh:a475e79983 [position=f63639 uv=ea3406 aHouseAO=047e17 aHouseLit=bb69c1 aHouseWin=0a7328 normal=ab6200 i=70de4a] m=721804
+  part 6
+    local Mesh:f55dfb695b [position=275fbe uv=8ec640 aHouseAO=da1821 aHouseLit=263b21 aHouseWin=390550 normal=ca797b i=dae5af] m=5990db
+    cold  Mesh:f55dfb695b [position=275fbe uv=8ec640 aHouseAO=da1821 aHouseLit=263b21 aHouseWin=390550 normal=ca797b i=dae5af] m=237e45
+PROBE ENTRY z_village:r9:8 (house): parts 19 / 19
+  part 1
+    local Mesh:cd77dfc464 [position=36ce67 uv=02ce20 aHouseAO=595a5f aHouseLit=1fc68f aHouseWin=6f34b4 normal=7672cf i=8603fa] m=2ab779
+    cold  Mesh:8eb629c96b [position=36ce67 uv=02ce20 aHouseAO=595a5f aHouseLit=1fc68f aHouseWin=6f34b4 normal=7672cf i=8603fa] m=08f4d2
+  part 2
+    local Mesh:8d65b6f06d [position=841520 uv=42c8a7 aHouseAO=b9082f aHouseLit=c2387e aHouseWin=421ef6 normal=853a7d i=18fed5] m=791e1a
+    cold  Mesh:8d65b6f06d [position=841520 uv=42c8a7 aHouseAO=b9082f aHouseLit=c2387e aHouseWin=421ef6 normal=853a7d i=18fed5] m=c75f1b
+  part 3
+    local Mesh:031a40ec59 [position=7f2e33 uv=6d39cd aHouseAO=b55bcb aHouseLit=ff2b18 aHouseWin=48fe65 normal=1fb742 i=4e671e] m=8f2cda
+    cold  Mesh:031a40ec59 [position=7f2e33 uv=6d39cd aHouseAO=b55bcb aHouseLit=ff2b18 aHouseWin=48fe65 normal=1fb742 i=4e671e] m=bb8a2f
+  part 4
+    local Mesh:7c8fb15504 [position=a523cb uv=6612f4 aHouseAO=c9ecaf aHouseLit=2a42ca aHouseWin=58adda normal=575dad i=6f7f7f] m=8f2cda
+    cold  Mesh:7c8fb15504 [position=a523cb uv=6612f4 aHouseAO=c9ecaf aHouseLit=2a42ca aHouseWin=58adda normal=575dad i=6f7f7f] m=bb8a2f
+  part 5
+    local Mesh:3dd4ebd1ad [position=0a3150 uv=61eb17 aHouseAO=933009 aHouseLit=38723a aHouseWin=fd6b45 normal=7726fd i=18bf72] m=1246e4
+    cold  Mesh:3dd4ebd1ad [position=0a3150 uv=61eb17 aHouseAO=933009 aHouseLit=38723a aHouseWin=fd6b45 normal=7726fd i=18bf72] m=d5e938
+  part 6
+    local Mesh:2dde161cc0 [position=8a873a uv=e2e304 aHouseAO=47cf2d aHouseLit=fa15e8 aHouseWin=028fd3 normal=3a2325 i=200159] m=a86501
+    cold  Mesh:2dde161cc0 [position=8a873a uv=e2e304 aHouseAO=47cf2d aHouseLit=fa15e8 aHouseWin=028fd3 normal=3a2325 i=200159] m=32bb08
+PROBE ENTRY s1/i1 (item): parts 17 / 17
+  part 1
+    local Mesh:74c12f6ac9 [position=9a6c2f uv=45c56b aHouseAO=c932d1 aHouseLit=373e58 aHouseWin=36209b normal=55de20 i=01497a] m=07f14b
+    cold  Mesh:9fcb6b5395 [position=9a6c2f uv=45c56b aHouseAO=c932d1 aHouseLit=373e58 aHouseWin=36209b normal=55de20 i=01497a] m=d1c758
+  part 2
+    local Mesh:2f56492f31 [position=80edc9 uv=19f4a7 aHouseAO=850d34 aHouseLit=6f7021 aHouseWin=95af0e normal=61f089 i=3268f4] m=edfb19
+    cold  Mesh:2f56492f31 [position=80edc9 uv=19f4a7 aHouseAO=850d34 aHouseLit=6f7021 aHouseWin=95af0e normal=61f089 i=3268f4] m=40ffa4
+  part 3
+    local Mesh:29ca2d90aa [position=5301e9 uv=1c4e08 aHouseAO=d7067b aHouseLit=2dd231 aHouseWin=80b67b normal=e80156 i=472701] m=342497
+    cold  Mesh:29ca2d90aa [position=5301e9 uv=1c4e08 aHouseAO=d7067b aHouseLit=2dd231 aHouseWin=80b67b normal=e80156 i=472701] m=a99aa8
+  part 4
+    local Mesh:c987c78a41 [position=b2f83b uv=a9a0c0 aHouseAO=44e416 aHouseLit=17b076 aHouseWin=8b957a normal=f454ff i=856fc5] m=b8e8e9
+    cold  Mesh:c987c78a41 [position=b2f83b uv=a9a0c0 aHouseAO=44e416 aHouseLit=17b076 aHouseWin=8b957a normal=f454ff i=856fc5] m=a9d1bd
+  part 5
+    local Mesh:92456d82be [position=a5a6d6 uv=dc99ad aHouseAO=1d0367 aHouseLit=9bcc32 aHouseWin=c8719d normal=1aef8a i=681d41] m=edfb19
+    cold  Mesh:92456d82be [position=a5a6d6 uv=dc99ad aHouseAO=1d0367 aHouseLit=9bcc32 aHouseWin=c8719d normal=1aef8a i=681d41] m=40ffa4
+  part 6
+    local Mesh:77b585358e [position=596190 uv=28ca5a aHouseAO=30d234 aHouseLit=8573c4 aHouseWin=9b37f4 normal=c9f8df i=040ae1] m=67ad0b
+    cold  Mesh:77b585358e [position=596190 uv=28ca5a aHouseAO=30d234 aHouseLit=8573c4 aHouseWin=9b37f4 normal=c9f8df i=040ae1] m=42e7fd
+PROBE ENTRY z_village:r9:9 (house): parts 18 / 18
+  part 1
+    local Mesh:8c020605a3 [position=e0544f uv=8a5018 aHouseAO=783a9d aHouseLit=f0ce09 aHouseWin=a587f0 normal=618ebf i=4907c2] m=dbb3ae
+    cold  Mesh:6eec16b35d [position=e0544f uv=8a5018 aHouseAO=783a9d aHouseLit=f0ce09 aHouseWin=a587f0 normal=618ebf i=4907c2] m=54a63d
+  part 2
+    local Mesh:88a869afc6 [position=a54572 uv=e11a60 aHouseAO=0127ff aHouseLit=b8babb aHouseWin=b17507 normal=a40d9b i=bd9277] m=67989b
+    cold  Mesh:88a869afc6 [position=a54572 uv=e11a60 aHouseAO=0127ff aHouseLit=b8babb aHouseWin=b17507 normal=a40d9b i=bd9277] m=7064b9
+  part 3
+    local Mesh:d4e699382a [position=80022c uv=54b09b aHouseAO=5efec3 aHouseLit=e31c80 aHouseWin=ddf456 normal=776d8c i=aeb0a4] m=ad29f2
+    cold  Mesh:d4e699382a [position=80022c uv=54b09b aHouseAO=5efec3 aHouseLit=e31c80 aHouseWin=ddf456 normal=776d8c i=aeb0a4] m=423334
+  part 4
+    local Mesh:663e5bd8ed [position=f74a39 uv=109891 aHouseAO=2aed49 aHouseLit=a5447f aHouseWin=dec5ee normal=73538d i=94b70a] m=764d6d
+    cold  Mesh:663e5bd8ed [position=f74a39 uv=109891 aHouseAO=2aed49 aHouseLit=a5447f aHouseWin=dec5ee normal=73538d i=94b70a] m=78263f
+  part 5
+    local Mesh:8d6e63427b [position=c3aec8 uv=1b6e0f aHouseAO=80d5cf aHouseLit=05c9b8 aHouseWin=3668b4 normal=f37539 i=41002e] m=ad29f2
+    cold  Mesh:8d6e63427b [position=c3aec8 uv=1b6e0f aHouseAO=80d5cf aHouseLit=05c9b8 aHouseWin=3668b4 normal=f37539 i=41002e] m=423334
+  part 6
+    local Mesh:5eabc3b6ae [position=aeb20d uv=352618 aHouseAO=08c963 aHouseLit=175ff7 aHouseWin=9cc6c7 normal=049fbc i=f359fd] m=386348
+    cold  Mesh:5eabc3b6ae [position=aeb20d uv=352618 aHouseAO=08c963 aHouseLit=175ff7 aHouseWin=9cc6c7 normal=049fbc i=f359fd] m=446f1c
+PROBE ENTRY z_harbour:r8:0 (house): parts 26 / 26
+  part 1
+    local Mesh:5ab21f2db1 [position=217dce uv=f8315c aHouseAO=673ce7 aHouseLit=0fc8b6 aHouseWin=4eeb73 normal=122b9e i=f19e1c] m=983f77
+    cold  Mesh:2ca64557d4 [position=217dce uv=f8315c aHouseAO=673ce7 aHouseLit=0fc8b6 aHouseWin=4eeb73 normal=122b9e i=f19e1c] m=80698a
+  part 2
+    local Mesh:032be49066 [position=36e3c4 uv=221cbd aHouseAO=90acf4 aHouseLit=75d8b1 aHouseWin=795434 normal=14a7ed i=63e036] m=a03a8a
+    cold  Mesh:032be49066 [position=36e3c4 uv=221cbd aHouseAO=90acf4 aHouseLit=75d8b1 aHouseWin=795434 normal=14a7ed i=63e036] m=19f204
+  part 3
+    local Mesh:8bf67582ef [position=818a41 uv=6144a2 aHouseAO=d03ec6 aHouseLit=57ad9e aHouseWin=6d9f44 normal=5bcf8f i=9a79b1] m=698f69
+    cold  Mesh:8bf67582ef [position=818a41 uv=6144a2 aHouseAO=d03ec6 aHouseLit=57ad9e aHouseWin=6d9f44 normal=5bcf8f i=9a79b1] m=f069ff
+  part 4
+    local Mesh:61d7ef11f8 [position=81e521 uv=51a8cf aHouseAO=ed733c aHouseLit=4beb64 aHouseWin=745306 normal=49633f i=0f8b5c] m=9e54e3
+    cold  Mesh:61d7ef11f8 [position=81e521 uv=51a8cf aHouseAO=ed733c aHouseLit=4beb64 aHouseWin=745306 normal=49633f i=0f8b5c] m=f70f62
+  part 5
+    local Mesh:02b6c7549e [position=6501db uv=f9ab46 aHouseAO=f62263 aHouseLit=e43186 aHouseWin=404b5c normal=1b6cae i=c34f9b] m=d27123
+    cold  Mesh:02b6c7549e [position=6501db uv=f9ab46 aHouseAO=f62263 aHouseLit=e43186 aHouseWin=404b5c normal=1b6cae i=c34f9b] m=e1d37e
+  part 6
+    local Mesh:44fde74b30 [position=2e1325 uv=62212f aHouseAO=1b3e83 aHouseLit=7d2746 aHouseWin=926100 normal=30d1ad i=b2fe25] m=fa1dc9
+    cold  Mesh:44fde74b30 [position=2e1325 uv=62212f aHouseAO=1b3e83 aHouseLit=7d2746 aHouseWin=926100 normal=30d1ad i=b2fe25] m=076376
+PROBE ENTRY z_village:r9:14 (house): parts 16 / 16
+  part 1
+    local Mesh:eb8c0e09b5 [position=003913 uv=2eb6c0 aHouseAO=e4d65a aHouseLit=758391 aHouseWin=a8ef0c normal=2a6b81 i=f0ff4e] m=c9c796
+    cold  Mesh:bdb7420534 [position=003913 uv=2eb6c0 aHouseAO=e4d65a aHouseLit=758391 aHouseWin=a8ef0c normal=2a6b81 i=f0ff4e] m=4f19e0
+  part 2
+    local Mesh:d34bb8c48b [position=560af2 uv=6e8d06 aHouseAO=8f6f7b aHouseLit=ae1266 aHouseWin=8bde06 normal=a6fd44 i=25405f] m=04f488
+    cold  Mesh:d34bb8c48b [position=560af2 uv=6e8d06 aHouseAO=8f6f7b aHouseLit=ae1266 aHouseWin=8bde06 normal=a6fd44 i=25405f] m=5f0fbc
+  part 3
+    local Mesh:6195c81b89 [position=299ff4 uv=ef1cff aHouseAO=4c878d aHouseLit=36a26e aHouseWin=9428e9 normal=eb57e9 i=d3b26d] m=51883c
+    cold  Mesh:6195c81b89 [position=299ff4 uv=ef1cff aHouseAO=4c878d aHouseLit=36a26e aHouseWin=9428e9 normal=eb57e9 i=d3b26d] m=5fc75d
+  part 4
+    local Mesh:9e6a8291db [position=e05700 uv=3f1cdc aHouseAO=f3f565 aHouseLit=43469c aHouseWin=c05e44 normal=01abcd i=6d0bf6] m=075b54
+    cold  Mesh:9e6a8291db [position=e05700 uv=3f1cdc aHouseAO=f3f565 aHouseLit=43469c aHouseWin=c05e44 normal=01abcd i=6d0bf6] m=00b160
+  part 5
+    local Mesh:0b0136e88c [position=ad2bdd uv=ecfe71 aHouseAO=5437a2 aHouseLit=a49d31 aHouseWin=bb1004 normal=f6c16e i=a5220c] m=017058
+    cold  Mesh:0b0136e88c [position=ad2bdd uv=ecfe71 aHouseAO=5437a2 aHouseLit=a49d31 aHouseWin=bb1004 normal=f6c16e i=a5220c] m=50201a
+  part 6
+    local Mesh:dc3efa8f9b [position=4e6639 uv=c72f80 aHouseAO=1905e4 aHouseLit=50c58e aHouseWin=cf0c3f normal=1fe785 i=4ae8a1] m=9aca61
+    cold  Mesh:dc3efa8f9b [position=4e6639 uv=c72f80 aHouseAO=1905e4 aHouseLit=50c58e aHouseWin=cf0c3f normal=1fe785 i=4ae8a1] m=245727
+PROBE ENTRY z_village:r9:12 (house): parts 24 / 24
+  part 1
+    local Mesh:d20dbc0eee [position=de2181 uv=08e5b2 aHouseAO=63c7d8 aHouseLit=551016 aHouseWin=518d3c normal=5d46ce i=6d4149] m=8f287c
+    cold  Mesh:32d62c4145 [position=de2181 uv=08e5b2 aHouseAO=63c7d8 aHouseLit=551016 aHouseWin=518d3c normal=5d46ce i=6d4149] m=377b2d
+  part 2
+    local Mesh:6b89fdd065 [position=be7e70 uv=5c7f9b aHouseAO=b7437c aHouseLit=2de196 aHouseWin=f8bb27 normal=caff45 i=130e90] m=325a39
+    cold  Mesh:6b89fdd065 [position=be7e70 uv=5c7f9b aHouseAO=b7437c aHouseLit=2de196 aHouseWin=f8bb27 normal=caff45 i=130e90] m=6da9fc
+  part 3
+    local Mesh:73d80955ee [position=490a8d uv=9cffc5 aHouseAO=6a1c97 aHouseLit=89f716 aHouseWin=815a64 normal=cdd63c i=9ce4bf] m=f1846d
+    cold  Mesh:73d80955ee [position=490a8d uv=9cffc5 aHouseAO=6a1c97 aHouseLit=89f716 aHouseWin=815a64 normal=cdd63c i=9ce4bf] m=6ac7c7
+  part 4
+    local Mesh:1a5ef76745 [position=eae8bb uv=e87b98 aHouseAO=201427 aHouseLit=10e69d aHouseWin=c6fd4c normal=20233f i=f77311] m=f1846d
+    cold  Mesh:1a5ef76745 [position=eae8bb uv=e87b98 aHouseAO=201427 aHouseLit=10e69d aHouseWin=c6fd4c normal=20233f i=f77311] m=6ac7c7
+  part 5
+    local Mesh:42ff85a533 [position=938068 uv=1ba063 aHouseAO=f0c9dc aHouseLit=e8e604 aHouseWin=6035d2 normal=2f5916 i=d5d352] m=26b1fa
+    cold  Mesh:42ff85a533 [position=938068 uv=1ba063 aHouseAO=f0c9dc aHouseLit=e8e604 aHouseWin=6035d2 normal=2f5916 i=d5d352] m=67fbbb
+  part 6
+    local Mesh:6d531ea868 [position=5f1038 uv=1a95de aHouseAO=35747e aHouseLit=0db12a aHouseWin=212682 normal=1910e7 i=ec2103] m=b6d18c
+    cold  Mesh:6d531ea868 [position=5f1038 uv=1a95de aHouseAO=35747e aHouseLit=0db12a aHouseWin=212682 normal=1910e7 i=ec2103] m=f4f158
+PROBE ENTRY z_village:r9:13 (house): parts 17 / 17
+  part 1
+    local Mesh:c5f6d211d1 [position=3df4f3 uv=0b2759 aHouseAO=2fc8c5 aHouseLit=4b52ef aHouseWin=adffb4 normal=c0d4d7 i=846d30] m=03bc3f
+    cold  Mesh:569022cf27 [position=3df4f3 uv=0b2759 aHouseAO=2fc8c5 aHouseLit=4b52ef aHouseWin=adffb4 normal=c0d4d7 i=846d30] m=401e4e
+  part 2
+    local Mesh:445aead73b [position=f95697 uv=73a0fa aHouseAO=7ad5ee aHouseLit=1c57a5 aHouseWin=fc5fc3 normal=7c0907 i=29d637] m=eae652
+    cold  Mesh:445aead73b [position=f95697 uv=73a0fa aHouseAO=7ad5ee aHouseLit=1c57a5 aHouseWin=fc5fc3 normal=7c0907 i=29d637] m=5eee8c
+  part 3
+    local Mesh:e362c2905a [position=763829 uv=9c424d aHouseAO=0bc67f aHouseLit=9232cc aHouseWin=49e387 normal=224568 i=5b5c6e] m=71e6c5
+    cold  Mesh:e362c2905a [position=763829 uv=9c424d aHouseAO=0bc67f aHouseLit=9232cc aHouseWin=49e387 normal=224568 i=5b5c6e] m=1663d6
+  part 4
+    local Mesh:1078a8abfc [position=64d513 uv=e79281 aHouseAO=8d2792 aHouseLit=b5fdab aHouseWin=ce49fc normal=1c8b35 i=6d0bf6] m=0e5a97
+    cold  Mesh:1078a8abfc [position=64d513 uv=e79281 aHouseAO=8d2792 aHouseLit=b5fdab aHouseWin=ce49fc normal=1c8b35 i=6d0bf6] m=f90bc0
+  part 5
+    local Mesh:c6fc8013a5 [position=cdf0c1 uv=ee9e0d aHouseAO=46ba37 aHouseLit=c1ede8 aHouseWin=014391 normal=7ea3fd i=033ed7] m=eae652
+    cold  Mesh:c6fc8013a5 [position=cdf0c1 uv=ee9e0d aHouseAO=46ba37 aHouseLit=c1ede8 aHouseWin=014391 normal=7ea3fd i=033ed7] m=5eee8c
+  part 6
+    local Mesh:deb16175ad [position=e58422 uv=a8a11e aHouseAO=f9965e aHouseLit=8495bb aHouseWin=dec527 normal=05c347 i=dc11b1] m=778d0d
+    cold  Mesh:deb16175ad [position=e58422 uv=a8a11e aHouseAO=f9965e aHouseLit=8495bb aHouseWin=dec527 normal=05c347 i=dc11b1] m=a0f955
+PROBE ENTRY s30/i1 (item): parts 22 / 22
+  part 1
+    local Mesh:ee49a39816 [position=204169 uv=d2a87a aHouseAO=9b0d2a aHouseLit=8349b0 aHouseWin=29998c normal=f4e6a7 i=83285a] m=f32e41
+    cold  Mesh:4d92c6cc5d [position=204169 uv=d2a87a aHouseAO=9b0d2a aHouseLit=8349b0 aHouseWin=29998c normal=f4e6a7 i=83285a] m=85c0a3
+  part 2
+    local Mesh:1ed8ab2e95 [position=3082df uv=611ba5 aHouseAO=586904 aHouseLit=90b446 aHouseWin=ccc1a1 normal=8606c2 i=ff0377] m=5f790c
+    cold  Mesh:1ed8ab2e95 [position=3082df uv=611ba5 aHouseAO=586904 aHouseLit=90b446 aHouseWin=ccc1a1 normal=8606c2 i=ff0377] m=0ca762
+  part 3
+    local Mesh:f38e5281d0 [position=3d9163 uv=ea95c3 aHouseAO=df4b8a aHouseLit=a3166e aHouseWin=5bcba6 normal=2e77bb i=9eeffd] m=be6fed
+    cold  Mesh:f38e5281d0 [position=3d9163 uv=ea95c3 aHouseAO=df4b8a aHouseLit=a3166e aHouseWin=5bcba6 normal=2e77bb i=9eeffd] m=2e2950
+  part 4
+    local Mesh:b65531f48b [position=c16632 uv=d1325a aHouseAO=b0ed5b aHouseLit=e2fc16 aHouseWin=4926f8 normal=df874b i=2ba251] m=f1be0f
+    cold  Mesh:b65531f48b [position=c16632 uv=d1325a aHouseAO=b0ed5b aHouseLit=e2fc16 aHouseWin=4926f8 normal=df874b i=2ba251] m=52ad63
+  part 5
+    local Mesh:1bad40425c [position=0f95bb uv=4108fa aHouseAO=541237 aHouseLit=ac73ce aHouseWin=12d4a1 normal=1ae14e i=579315] m=8a72c5
+    cold  Mesh:1bad40425c [position=0f95bb uv=4108fa aHouseAO=541237 aHouseLit=ac73ce aHouseWin=12d4a1 normal=1ae14e i=579315] m=057f31
+  part 6
+    local Mesh:02969b8662 [position=d06927 uv=9a6720 aHouseAO=247ca3 aHouseLit=c858b2 aHouseWin=39a732 normal=6d53cd i=dd238f] m=3e164b
+    cold  Mesh:02969b8662 [position=d06927 uv=9a6720 aHouseAO=247ca3 aHouseLit=c858b2 aHouseWin=39a732 normal=6d53cd i=dd238f] m=e39235
+PROBE ENTRY s31/i1 (item): parts 17 / 17
+  part 1
+    local Mesh:c1fc34bfc1 [position=1bf8b6 uv=eee43e aHouseAO=459454 aHouseLit=c13af5 aHouseWin=acd06a normal=1d4a28 i=6dcd25] m=f71ae3
+    cold  Mesh:8e05ead8f1 [position=1bf8b6 uv=eee43e aHouseAO=459454 aHouseLit=c13af5 aHouseWin=acd06a normal=1d4a28 i=6dcd25] m=e12079
+  part 2
+    local Mesh:1aa1b0126c [position=c8886d uv=dde5b9 aHouseAO=2d0792 aHouseLit=8f36e4 aHouseWin=532ec4 normal=2089bd i=bd045d] m=037235
+    cold  Mesh:1aa1b0126c [position=c8886d uv=dde5b9 aHouseAO=2d0792 aHouseLit=8f36e4 aHouseWin=532ec4 normal=2089bd i=bd045d] m=f2d2bb
+  part 3
+    local Mesh:300007ed64 [position=ea14f8 uv=b73983 aHouseAO=3de60e aHouseLit=4ea25e aHouseWin=4fb115 normal=790396 i=2e7910] m=410373
+    cold  Mesh:300007ed64 [position=ea14f8 uv=b73983 aHouseAO=3de60e aHouseLit=4ea25e aHouseWin=4fb115 normal=790396 i=2e7910] m=75d94f
+  part 4
+    local Mesh:9c8f8dacb3 [position=c70caf uv=0933d6 aHouseAO=bcbca4 aHouseLit=86d2cf aHouseWin=d1248c normal=83811d i=8a99ae] m=799b5f
+    cold  Mesh:9c8f8dacb3 [position=c70caf uv=0933d6 aHouseAO=bcbca4 aHouseLit=86d2cf aHouseWin=d1248c normal=83811d i=8a99ae] m=2e3586
+  part 5
+    local Mesh:b8bddedc52 [position=b76c28 uv=4bbb05 aHouseAO=3a6317 aHouseLit=63282c aHouseWin=a78865 normal=ddb3fc i=6c0661] m=b6600b
+    cold  Mesh:b8bddedc52 [position=b76c28 uv=4bbb05 aHouseAO=3a6317 aHouseLit=63282c aHouseWin=a78865 normal=ddb3fc i=6c0661] m=8e4284
+  part 6
+    local Mesh:8767ea1648 [position=553a1b uv=b2b6c6 aHouseAO=c9e815 aHouseLit=3cca6d aHouseWin=fb8f53 normal=de3b42 i=acae2e] m=f5665f
+    cold  Mesh:8767ea1648 [position=553a1b uv=b2b6c6 aHouseAO=c9e815 aHouseLit=3cca6d aHouseWin=fb8f53 normal=de3b42 i=acae2e] m=852024
+PROBE: 38 entries differ

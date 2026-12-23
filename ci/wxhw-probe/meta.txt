@@ -1,0 +1,6 @@
+SHA 7b9cf1820daa0d1b4376ac5b0bc1911cd7f90af1 (claude/wx-hw-probe), HEAD checked; node tools/build.js (build 497688597ddf, exit 0; not committed)
+cmd (in flyDiy/): node tools/build.js && node tools/_hw_diff_probe.js > probe_stdout.log 2>&1   (read first: it spawns only _houseworker_check.js --only local,cold --keep <tmp>, node; no browser)
+HEAD 7b9cf1820daa0d1b4376ac5b0bc1911cd7f90af1
+start 2026-12-23T23:21:15Z
+exit 0 end 2026-12-23T23:33:33Z
+nproc 4, node v22.24.0; alone on the box

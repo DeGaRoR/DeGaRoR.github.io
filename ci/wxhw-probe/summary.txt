@@ -1,0 +1,10 @@
+DONE - wxhw-probe (from * World · airfields, WS-549; a PROBE, never a ready), 7b9cf1820 (claude/wx-hw-probe), build 497688597ddf. node tools/_hw_diff_probe.js exit 0; the whole stdout is probe_stdout.log (754 lines).
+The gate inside it (local + cold children, HOUSEWORKER_DETAIL=1):
+  FAIL cold: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
+  GATE HOUSEWORKER: FAIL (1)
+The probe's own lines:
+  PROBE: the gate exited 1
+  PROBE: 38 entries differ
+  The differing entries (38): s_club/clubhouse (item), s_club/tools (item), af_s_pump/pump (item), af_s_pump/wood (item), s_strip/hut (item), s_strip/tools (item), z_village:r9:1 (house), z_village:r9:3 (house), z_village:r9:0 (house), z_village:r9:5 (house), z_village:r9:2 (house), z_village:r9:4 (house), z_village:r8:7 (house), z_village:r8:6 (house), z_village:r10:0 (house), z_village:r9:6 (house), z_village:r10:1 (house), z_village:r10:2 (house), z_village:r8:5 (house), z_village:r8:4 (house), z_village:r10:3 (house), z_village:r8:2 (house), z_village:r8:0 (house), z_village:r10:4 (house), z_village:r9:7 (house), z_village:r8:3 (house), z_village:r9:10 (house), z_village:r8:1 (house), z_village:r9:11 (house), z_village:r9:8 (house), s1/i1 (item), z_village:r9:9 (house), z_harbour:r8:0 (house), z_village:r9:14 (house), z_village:r9:12 (house), z_village:r9:13 (house), s30/i1 (item), s31/i1 (item)
+
+WORKER-9's count from the stdout (not judged by any gate): the probe shows 228 local/cold part pairs. In ALL of them the bracketed attribute digests [position uv aHouseAO aHouseLit aHouseWin normal i] are the same on both sides. Only the material digest m= differs, and sometimes the Mesh id. So in the parts shown, local and cold part on the MATERIAL, not on the geometry. The gate's cold row names 8 entries (470 / 508); with per-object detail the probe finds 38.
