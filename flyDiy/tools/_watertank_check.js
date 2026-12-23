@@ -125,6 +125,10 @@ console.log('E. THE GARAGE');
 { const C0 = SH.context(), W = C0.ctx; SH.stubCanvas();
   const E = W.CAGE_ENERGY;
   const A = D.ARCHETYPES.find(x => x.key === 'archaeopteryx'), birth = C.genNormaliseSpec(D.designBake(A.sel, A.over));
+  // (WS-563: D's card bake is a LOAD now - the Archaeopteryx's water tank is on the layer, as the editor's file door leaves
+  //  it; a fuel list alone KEEPS the layer's water by design (fromSpec keepW). This row asks about a layer with no water:
+  //  a build without any is loaded first, the editor's own door)
+  E.fromSpec(null, {});
   E.fromSpec(birth.energy);
   ok(E.toWater() === undefined && !E.EN.vessels.some(v => v.holds === 'water'), 'E a fuel list seeded alone: the water unknown (the join leaves the spec\'s)');
   E.fromSpec(birth.energy, birth);

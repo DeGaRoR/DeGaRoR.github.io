@@ -331,22 +331,24 @@ console.log('THE LOAD DOOR (WS-563: a card baked after another engine\'s card me
 {
   const BJ = require('./_bake_joined.js');
   const rd = f => { const j = JSON.parse(require('fs').readFileSync(path.join(ROOT, f), 'utf8')); return j.spec || j; };
-  const BARON = rd('builds/player/baron_2026-12-20.json'), DC3 = rd('builds/candidates/dc3_2026-10.json');
+  // (the other engine's card: the C172-alike archetype, its O-360 preset - a committed card; the cloud has no builds/player/)
+  const { D: DS } = BJ.loadPanel(), A172 = DS.ARCHETYPES.find(x => x.key === 'c172');
+  const OTHER = DS.designBake(A172.sel, A172.over), DC3 = rd('builds/candidates/dc3_2026-10.json');
   const faceOf = r => (r.spec.cooling || {}).face;
   const ap = r => { const L = r.W.COWL_GEN.apertureList(); return L.length ? L[0].w : 0; };
-  BJ.bakeJoined(BARON);
+  BJ.bakeJoined(OTHER);
   const a = BJ.bakeJoined(DC3), fa = faceOf(a), wa = ap(a), lobes = a.W.COWL_GEN.P.lobeN, lid = a.W.COWL_GEN.P.lidR;
   const b = BJ.bakeJoined(DC3), fb = faceOf(b);
   // the open annulus of its NACA cowl: the face's aperture (cw_apW 0.4007, round) less the spinner (cw_spinR 0.101)
   const annulus = Math.PI * (0.4007 * 0.4007 - 0.101 * 0.101);
   ok(fa === fb && Math.abs(fa - annulus) < 0.01 * annulus && Math.abs(wa - 0.4007) < 1e-6 && lobes === 14 && Math.abs(lid - 0.17) < 1e-9,
-     'list:12 DC-3-alike baked after the Baron: its NACA cowl\'s face ' + fa + ' m2 = baked again ' + fb + ' = its open annulus ' + r3(annulus) +
+     'list:12 DC-3-alike baked after the C172-alike: its NACA cowl\'s face ' + fa + ' m2 = baked again ' + fb + ' = its open annulus ' + r3(annulus) +
      ' (aperture ' + wa + ', its own 14 lobes and lid ' + lid + ', not the R-1830 preset\'s)');
   // the old door (a second build as a slider drag) on the same two cards: the row above would see it
-  BJ.bakeJoined(BARON, { slider: true });
+  BJ.bakeJoined(OTHER, { slider: true });
   const s = BJ.bakeJoined(DC3, { slider: true }), fs0 = faceOf(s);
-  ok(fs0 < 0.2 * annulus, 'the old door (no load, the Baron then the DC-3-alike as slider drags) still gives the preset\'s cowl: face ' + fs0 + ' m2 - the row above tells them apart');
-  const again = BJ.bakeJoined(BARON), back = BJ.bakeJoined(DC3);
+  ok(Math.abs(fs0 - fa) > 0.05 * fa, 'the old door (no load, the C172-alike then the DC-3-alike as slider drags) still gives another cowl: face ' + fs0 + ' m2 against its own ' + fa + ' - the row above tells them apart');
+  const again = BJ.bakeJoined(OTHER), back = BJ.bakeJoined(DC3);
   ok(faceOf(back) === fa && faceOf(again) > 0, 'the load door after the old one: the DC-3-alike reads ' + faceOf(back) + ' again (nothing is left behind)');
 }
 console.log(`GATE COOL: ${fails ? 'FAIL' : 'PASS'}`);
