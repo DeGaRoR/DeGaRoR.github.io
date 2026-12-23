@@ -1,9 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T00:34:48Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.48 4.01 4.01
+- State: ALIVE. Updated: 2026-12-23T00:49:04Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 6.58 5.64 4.50
 
 ## Running now (here)
+- deform-hookcase (Deform) light node probes, in the idle room beside T3 since 00:40Z: genCertify card 6b6149315 vs base 848e68ccb on the Archaeopteryx (done), the car tow (glider_probe archae cartow, with damage peaks), genFicheDestroy; the tow-line card scan -> claude/ci-results-deform-hookcase
 - reds-ws189-5m-1 (419e47b2d [build], 12 gates + V0 sweep) then reds-ws189-5b-1 (7187fb26c, 12 gates, + a 5m vs 5b table): HANDED at 00:18Z to my existing idle helper (deform-ws189-2 MASTER side helper; no new spawn), one after the other -> claude/ci-results-reds-ws189-5m-1, claude/ci-results-reds-ws189-5b-1
 - lane T3: deform-settle-a (card b718b8661 vs master 8dec759d6) running since 23:50Z, alone; then PL2 (openorder-2, genfuel-4); then the join gates.
 - ws534-cabin: the helper STOPPED it cleanly (the draft aborted: island_jolene.json does not round-trip; nothing pushed but claude/ci-results-ws534-cabin). ws534-cabin-b (ref 66cecc206) HANDED to the same helper at 23:41Z -> claude/ci-results-ws534-cabin-b; ws534-cabin-c (ref c5892079d, CORE_MATH fix) HANDED to it at 23:46Z -> claude/ci-results-ws534-cabin-c.
@@ -52,7 +53,7 @@
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
 
 ## Lanes (each job holds while an INSTANT runs)
-- QUEUED after PL2, in order: the join gates for deform-monomain (card 930d13e9b) and deform-tipfloat (card c6e91e1d6) + one master run; then deform-hookcase (Deform, node probe: claude/deform-hookpair 6b6149315 vs claude/gliders-wip 848e68ccb: genCertify hook cases, the car tow, genFicheDestroy).
+- QUEUED after PL2, in order: the join gates for deform-monomain (card 930d13e9b) and deform-tipfloat (card c6e91e1d6) + one master run; then ws515-g1 (* Pilot, b00e34dc3 [build]: _ws109_check --selftest + 10 gates WS109,PILOT,TOUR,ALTIPORT,NINESTRIPS,ONEWAYLAND,STOL,PILOTMATRIX,TAKEOFF,LINEUP).
 - PL (* Planes · fleet fixes), after 4m-1, each step waiting for 8 GB free and no CABINFAR running: openorder-2 (25ba1db27) then genfuel-4 (d2924de53). Each: branch built here + its --only list; master 8dec759d6 (committed build) the same list; FAIL rows word for word, branch vs master. genfuel-4 adds the load-door fuel table (litres, tanks and place, fuel kg, take-off kg, CG % MAC) for pc6_skis and every plane-list card whose fuel moves, Beaver row 102 always shown. GENFUEL has no row on master (branch only).
     DECLINED in both: step 1, the commit of the built files and its push to claude/planes-openorder-2 / claude/planes-genfuel-4 (this worker never commits or pushes built files; no new SHA or build id from here - the build id of the uncommitted build is in the log).
 - HB (after bt1-five, waits for 8 GB free): reds-ws189-4m-1-hitbox, then it starts T3.
