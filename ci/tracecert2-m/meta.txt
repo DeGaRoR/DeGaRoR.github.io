@@ -1,0 +1,11 @@
+job: tracecert2-m (* Pilot, the base side of tracecert2-t; each gate's wall time is run_gates' own table)
+ref: 3def14c7662a2cf88b20f199f2f8915e2790c163 (claude/deform-certattach-r, WS-548 (built)) in /workspace/wt
+no build, as asked (the ref as committed)
+cmd (from flyDiy/, capped at 4 h outside): node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=ALTIPORT,PILOTCANFLY,CESSNAVREF,DEFAULT,DMGINST,DMGTYRE,FLIGHTQ,HITBOX,JOINPARITY,LEAVES,PLAN,PROFILE,ROUTE,RWYTREES,SLOPE,SPAWNSEAT,STAGES,TAXICLEAR,TOUR,UNIFY,WINGFLEX,WS109
+a gate whose section shows a killed child or has no GATE line runs once more alone (--jobs=1): L01_rerun_<GATE>.log
+start: 2026-12-23T02:43:12Z
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD 3def14c7662a2cf88b20f199f2f8915e2790c163, checked (/workspace/wt)
+build: ===== no build: EXIT 0 (as asked)
+memory kills during the line: 0
+end: 2026-12-23T06:03:41Z
