@@ -1384,9 +1384,9 @@ BENCHTIME        line0  SKIPPED-TIMING (withheld by the runner: its verdict is w
     [same]     FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
     [same]     FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
 
-### SKIS: ours FAIL | master PENDING [base log: base.log]
+### SKIS: ours FAIL | master PASS [base log: base-extra-d.log (see summary head)]
   ours GATE: GATE SKIS: FAIL (7)
-  base GATE: 
+  base GATE: GATE SKIS: PASS
   OUR ROWS (7):
       FAIL builds/cub_2026-09-20_corrected.json: def 4f568e062d9f, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 92c4c3242a44 / 4ca749961afd)
       FAIL builds/jodel_2026-09-20_corrected.json: def d0da4394d5bc, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base 9ea24a29c4b0 / c9f7b25e9ea7 / d2c30578b0e1)
@@ -1413,70 +1413,70 @@ BENCHTIME        line0  SKIPPED-TIMING (withheld by the runner: its verdict is w
     [NEW]      FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def 0802e007e052, sheet 92c375c98868, 300 steps c23f52c66f3b (base ca02248bb6d2 / 92c375c98868 / c23f52c66f3b)
     [NEW]      FAIL builds/candidates/carbon_cub_ss.json: def 253f2cd8daa1, sheet 924834f2cdda, 300 steps fb7e5546378d (base 951fb723ce84 / 924834f2cdda / fb7e5546378d)
 
-### DMGCLUSTERS: ours FAIL | master PENDING [base log: base.log]
+### DMGCLUSTERS: ours FAIL | master FAIL [base log: base-extra-d.log (see summary head)]
   ours GATE: GATE DMGCLUSTERS: FAIL
-  base GATE: 
+  base GATE: GATE DMGCLUSTERS: FAIL
   OUR ROWS (3):
       FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
       FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
       FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
-  MASTER ROWS (0):
-  OUR ROWS NOT WORD FOR WORD ON MASTER (3):
+  MASTER ROWS (3):
       FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
       FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
       FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
-  PER ROW: 0 same word for word / 3 NEW (card only) / 0 only on master
-    [NEW]      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
-    [NEW]      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
-    [NEW]      FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+  OUR ROWS NOT WORD FOR WORD ON MASTER (0):
+  PER ROW: 3 same word for word / 0 NEW (card only) / 0 only on master
+    [same]     FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+    [same]     FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+    [same]     FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
 
-### DMGSETTLE: ours FAIL | master PENDING [base log: base.log]
+### DMGSETTLE: ours FAIL | master FAIL [base log: base-extra-d.log (see summary head)]
   ours GATE: GATE DMGSETTLE: FAIL
-  base GATE: 
+  base GATE: GATE DMGSETTLE: FAIL
   OUR ROWS (2):
       FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
       FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
-  MASTER ROWS (0):
-  OUR ROWS NOT WORD FOR WORD ON MASTER (2):
+  MASTER ROWS (2):
       FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
       FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
-  PER ROW: 0 same word for word / 2 NEW (card only) / 0 only on master
-    [NEW]      FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
-    [NEW]      FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
+  OUR ROWS NOT WORD FOR WORD ON MASTER (0):
+  PER ROW: 2 same word for word / 0 NEW (card only) / 0 only on master
+    [same]     FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+    [same]     FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
 
-### DMGWALL: ours FAIL | master PENDING [base log: base.log]
+### DMGWALL: ours FAIL | master FAIL [base log: base-extra-d.log (see summary head)]
   ours GATE: GATE DMGWALL: FAIL
-  base GATE: 
+  base GATE: GATE DMGWALL: FAIL
   OUR ROWS (2):
       FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
       FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
-  MASTER ROWS (0):
-  OUR ROWS NOT WORD FOR WORD ON MASTER (2):
+  MASTER ROWS (2):
       FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
       FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
-  PER ROW: 0 same word for word / 2 NEW (card only) / 0 only on master
-    [NEW]      FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
-    [NEW]      FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
+  OUR ROWS NOT WORD FOR WORD ON MASTER (0):
+  PER ROW: 2 same word for word / 0 NEW (card only) / 0 only on master
+    [same]     FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
+    [same]     FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
 
-### DMGDAMP: ours FAIL | master PENDING [base log: base.log]
+### DMGDAMP: ours FAIL | master FAIL [base log: base-extra-d.log (see summary head)]
   ours GATE: GATE DMGDAMP: FAIL (4)
-  base GATE: 
+  base GATE: GATE DMGDAMP: FAIL (4)
   OUR ROWS (4):
     FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
     FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
     FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
     FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
-  MASTER ROWS (0):
-  OUR ROWS NOT WORD FOR WORD ON MASTER (4):
+  MASTER ROWS (4):
     FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
     FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
     FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
     FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
-  PER ROW: 0 same word for word / 4 NEW (card only) / 0 only on master
-    [NEW]    FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
-    [NEW]    FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
-    [NEW]    FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
-    [NEW]    FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+  OUR ROWS NOT WORD FOR WORD ON MASTER (0):
+  PER ROW: 4 same word for word / 0 NEW (card only) / 0 only on master
+    [same]   FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+    [same]   FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+    [same]   FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+    [same]   FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
 
 ### DMGTYRE: ours FAIL | master PENDING [base log: base.log]
   ours GATE: GATE DMGTYRE: FAIL (5)
