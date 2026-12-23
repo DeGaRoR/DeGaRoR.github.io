@@ -200,6 +200,9 @@ const MANIFEST = {
     // THE FICHE'S PHYSICS PAGES (PHYSICS-PAGES): readouts of the load test, the bench to destruction, the drag build-up,
     // the electrics and the tanks for the fiche's pages - no physics of its own; after the certificate it reads
     '66c_gen_fiche_pages.js',
+    // THE PERFORMANCE CHARTS (WS-547): the power curve, the climb, the engine, the thrust and the height table, read off
+    // the sim's probe and the one thrust model - data only (src/viewer/perf_charts.js draws it); after the fiche pages
+    '66d_gen_perf_charts.js',
     // THE LIVERIES (LIVERY-MANAGER, the user 13 Nov): a plane's saved liveries - what one holds (paint but its job,
     // finish but its wear), wearing one, the library's operations, what the save's envelope carries; pure
     '66c_livery.js',
@@ -670,7 +673,7 @@ const MANIFEST = {
     // stands its planes in app.js's REF_MOUNT.bpGroup.
     // blueprint_library.js before it (G573.2): the prepared sheets, a plain
     // table (window.BLUEPRINT_LIBRARY) that blueprint.js reads lazily.
-              'wing_struct.js', 'vehicle_kind.js', 'ref_block.js', 'garage.js', 'plane_thumb.js', 'plane_fiche.js', 'fiche_board.js', 'fiche_mass.js', 'fiche_kit.js', 'fiche_physics.js', 'storage_ui.js', 'workshop.js', 'plaque.js', 'stickers.js', 'bench_worker.js', 'bench.js', 'accept_rec.js', 'refplane.js', 'blueprint_library.js', 'blueprint.js', 'bp_view.js', 'ref_wizard.js',
+              'wing_struct.js', 'vehicle_kind.js', 'ref_block.js', 'garage.js', 'plane_thumb.js', 'plane_fiche.js', 'fiche_board.js', 'fiche_mass.js', 'fiche_kit.js', 'perf_charts.js', 'fiche_physics.js', 'storage_ui.js', 'workshop.js', 'plaque.js', 'stickers.js', 'bench_worker.js', 'bench.js', 'accept_rec.js', 'refplane.js', 'blueprint_library.js', 'blueprint.js', 'bp_view.js', 'ref_wizard.js',
               'sim_host.js', 'sim_view.js', 'sim_link.js', 'sheet_link.js',
     // plane_thumb.js (G3800, the user's VIGNETTE) after garage.js: window.PLANE_THUMB, the plane cards' side profile -
     // drawn by the page's renderer once a saved build stands still (garage.js saveAs / loadSlot), the stock / candidate
