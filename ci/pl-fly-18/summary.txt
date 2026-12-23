@@ -1,1 +1,13 @@
-PARTIAL pl-fly-18: FLYTANK done (FAIL (1): rows 1-7 PASS, row 8 FAIL; flytank.log, flytank/*.png). The 13 gates and INSTANT are still running; summary to follow.
+PARTIAL pl-fly-18 (branch 042846488 vs base 30bc6dbc9, both built here, uncommitted). Still to come: the base INSTANT (running), then the branch's ROUNDTRIP and CREWSEATS, each re-run alone.
+ONE BRANCH-ONLY RED: CREWSEATS FAIL (1), "FAIL 7b the snapshot's key carries the job (and syncApply records it so: no snapshot every roll-out)". The base passes CREWSEATS. A re-run alone (--jobs=1) is queued to confirm it outside the batch.
+gate              branch                       base                         same rows?
+FLYTANK           FAIL (1): row 8 "the still pair ... (0 triangles), 35 views: the tank shows in 0"; rows 1-7 PASS (flytank.log, flytank/*.png)   n/a (no such file on the base)
+UISMOKE           PASS                         PASS
+UISMOKE-PHONE     PASS                         PASS
+UISMOKE-PHONEFLY  FAIL "Error: the phone test flight is not on the test field (flat true)" (test_ui_smoke.js:584)   FAIL, the same Error    YES
+CREWSEATS         FAIL (1) row 7b              PASS                         BRANCH ONLY
+BOOT, PHONETRIP, COMMITHYGIENE, CREWLOAD, ENERGY, TANKMOUNT, TANKBAYS   PASS   PASS
+JOINPARITY        3 FAIL (metal Cessna node=page mass, twin floatplane node=page mass, metal Cessna engine nodes x)   3 FAIL, the same rows   YES
+ROUNDTRIP         FAIL (4); one row is "cub: the page booted and made its five trips (exit null)": the kernel killed a node child for memory at ~11:53Z inside this batch. Its other 3 rows are among the base's 5. NOT A VERDICT TO READ until the alone re-run.   FAIL (5), the rows seen on master all day
+INSTANT (alone)   FAIL (4 rows: halfW, roofY, noseDroop, dashBack, "DIFFER 311"), the same 4 rows master 8dec759d6 showed this morning   (running)
+Note: INSTANT ran alone at --jobs=1 instead of inside the --jobs=2 list (A0 default 3: INSTANT takes ~10 GB and was OOM-killed beside other gates on this box today). PROGRAMS not in the list. No SKIPPED-BROWSER gate in this list.
