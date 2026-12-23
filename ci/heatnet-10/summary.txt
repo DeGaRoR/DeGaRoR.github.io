@@ -1,4 +1,4 @@
-COUNTS 240 PASS / 29 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 173 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 245 PASS / 29 FAIL / 2 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 167 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -707,12 +707,18 @@ DESIGNCHECK      line45  FAIL
     row: DESIGNCHECK: 31/32 ok, 1 FAIL
 PROPCLEAR        line45  PASS
     GATE PROPCLEAR: PASS
-SPECFIX          line46  PENDING
-JOINPARITY       line46  PENDING
-CREWLOAD         line46  PENDING
-CREWSEATS        line46  PENDING
-CREWSYM          line46  PENDING
-ENGINE           line46  PENDING
+SPECFIX          line46  PASS
+    GATE SPECFIX: PASS
+JOINPARITY       line46  NO VERDICT (no GATE line)
+    (no GATE line: no GATE line)
+CREWLOAD         line46  PASS
+    GATE CREWLOAD: PASS
+CREWSEATS        line46  PASS
+    GATE CREWSEATS: PASS
+CREWSYM          line46  PASS
+    GATE CREWSYM: PASS
+ENGINE           line46  PASS
+    GATE ENGINE: PASS
 ENGID            line47  PENDING
 ENGINEDIALS      line47  PENDING
 STARTER          line47  PENDING
