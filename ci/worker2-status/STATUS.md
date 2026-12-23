@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-23 11:02Z
+# WORKER-2 status, 2026-12-23 11:03Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **reds-r47-b/b4**, started 10:37Z
 - **tracecert2-m/rwytrees-alone**, started 10:40Z
+- **reds-r47-b/b5**, started 11:03Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -797,6 +797,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws553-a7 DONE 10:59 here: claude/ci-results-ws553-a7 6915214ef. c47b81eb4 built; panelrules --show exit 0 (GATE PANELRULES: PASS, the cessna172r+navigator row cleared), --selftest 0; COMMITHYGIENE PASS; no FAIL rows. Throwaway worktree removed
 - ws553-a7: A0 Assist dropped it (replaced, the code moved) after it had already finished and been pushed (6915214ef); the result stays on its branch, nothing more to do. ws553-a5's branch L3, L5 and master L2-L5 (minus OPENORDER) still wanted: HELPER-D on it, one line at a time
 - A0 Integration's defaults for cloud workers noted (results to claude/ci-results-<id>; a red matching master = known; OOM/timeout = split and retry once, else 'no verdict'; finish superseded jobs unless dropped). WORKER-2 already works that way. Procedural questions here are settled by the defaults: the local queue stays as background tasks under the 2 h cap (no detaching); PILOTPAGE stays NO VERDICT (no software-GL retry unless its owner asks). Archiving a helper session stays with the user
+- reds-r47-b share b4 (master 30bc6dbc9): UNIFY FAIL x4 (every shard), ROUTE FAIL/FAIL/PASS, LINEUP FAIL (6), MISSIONFEAS FAIL (2); 26 min, 7 shards, no cut; pushed a80263ba7. Last share b5 (PILOTMATRIX, RADIALDIV, TAKEOFF, TOW) started 11:03
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -806,6 +807,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | job | ended | how | summary |
 |---|---|---|---|
 | ws553-a7 | 10:59 | end | DONE ws553-a7 (A0 Assist for * Garage · phone UI): c47b81eb461146a6199be38afcf850171b97c31b, built here (not committed), every step run; HEAD c47b81eb461146a6199be38afcf850171b97c31b, checked; build exit 0; panelrules --show exit 0; panelrules --selftest exit 0; commithygiene run exit 0 (in a worktree with the build's files uncommitted, as the job orders it); end 2026-12-23T10:58:54Z; GATE lines:; GATE COMMITHYGIENE: PASS; GATE PANELRULES: PASS in 139.9 s; FAIL rows (word for word): |
+| reds-r47-b/b4 | 11:03 | end |  |
 | ws553-a6 | 10:40 | end | DONE ws553-a6 (A0 Assist for * Garage · phone UI): 20f826e2337f7150f9740b8ff80ba2e13f6b3e62, built here (not committed), every step run; no master side (ws553-a5's master lines cover these gates); HEAD 20f826e2337f7150f9740b8ff80ba2e13f6b3e62, checked; build exit 0; panelrules --show exit 1; panelrules --selftest exit 0; roster exit 0; apply exit 0; gates exit 1 (124 = cut at 6000 s); digest exit 0; end 2026-12-23T10:40:37Z; GATE lines:; GATE CARDS: PASS; GATE PANEL: PASS; GATE DASH: PASS |
 | reds-r47-b/b3 | 10:37 | end |  |
 | reds-r47-b/b2 | 09:29 | end |  |
