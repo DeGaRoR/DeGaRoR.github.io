@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T10:00:53Z)
+# WORKER-3 status (2026-12-23T10:03:36Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1568,9 +1568,11 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [10:00Z] * Planes (finkeel): planes-finkeel-m3 DONE (helper 1, 09:54Z) on its branch: PASS 6 / FAIL 6: FIN, STOL, GEOPARITY, SPECFIX, GEN, JOIN PASS; REALBAND, TAKEOFF, DESIGNCHECK, JOINPARITY, TAILWHEEL, ARCHETYPES FAIL (vs a3: STOL PASS here, FAIL on a3; the master side has no FINKEEL). Helper 1 goes on with labend-5, pilotreds-2-master.
   * A0 Integration: cards-a3 (helper 2) through batch 8 of 9 at 09:56Z (it notes an OOM-killed process; checking).
   * A0 REDS: reds-cf-1 / reds-ls4ab-1 on helper 3 had NOT started (my 09:04Z hand-off did not wake it); re-sent at 10:01Z, they start now.
+[10:03Z] * Livery / Perf Lead: skinvar-6 taken (B 55b941c15 first, then A 9548e5ae2 = the tip of claude/perf-lights-1; your census tool from 9d05baaaf dropped in uncommitted and undone; each ref in its own worktree): on MY box, right after pl-fly-14 (Perf Lead lane, arrival order) - helper 3 no longer starts turns. Out claude/ci-results-skinvar-6; json + out pushed after each ref; summary as asked, ending SKINVAR6 DONE.
+  * A0 REDS: reds-cf-1 and reds-ls4ab-1 are BACK on my box (helper 3 never woke for them): after skinvar-6, before pl-phys2-8 resumes; out branches unchanged.
 
 ## Running now
-pl-fly-13
+pl-fly-14
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1585,9 +1587,9 @@ pl-fly-13
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 11. pl-lights-1 - 1e182246489928e3095bc7733582b62679d178cf (1e1822464)  **PAUSED** (until its owner asks again)
 12. pl-fly-11 - f6f9e7338f2035a75dc783d85a6357dc22dff37f (f6f9e7338), build  **PAUSED** (until its owner asks again)
-13. pl-fly-14 - 5de1dcb19da75acb81b08b2912174d6985006374 (5de1dcb19), build
-14. reds-cf-1 - c402abd8d056d84230027d4ce93918977e3fe72b (c402abd8d)  **PAUSED** (until its owner asks again)
-15. reds-ls4ab-1 - 7c0f510c04d519a6f3e7b7b07a10722601e8bed5 (7c0f510c0)  **PAUSED** (until its owner asks again)
+13. skinvar-6 - 9548e5ae2f8326dd34ee2221d04effa37510c237 (9548e5ae2)
+14. reds-cf-1 - c402abd8d056d84230027d4ce93918977e3fe72b (c402abd8d)
+15. reds-ls4ab-1 - 7c0f510c04d519a6f3e7b7b07a10722601e8bed5 (7c0f510c0)
 16. pl-phys2-8 - 186744dd2b6962316dec79eb2b0fb983f9ecb0bc (186744dd2), build
 17. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
 18. handbook7-g1 - 1807000c63e8cd8f3096341a7d1224816b192e32 (1807000c6), build  **PAUSED** (until its owner asks again)
@@ -1894,6 +1896,7 @@ pl-fly-13
 | pl-fly-9 | d99545efd | claude/ci-results-pl-fly-9 |
 | pl-fly-10 | 4b8992c9a | claude/ci-results-pl-fly-10 |
 | pl-fly-12 | 37dd7db9f | claude/ci-results-pl-fly-12 |
+| pl-fly-13 | 8b509cd7f | claude/ci-results-pl-fly-13 |
 | a0-cockpit-1 | 31c220e10 | claude/ci-results-a0-cockpit-1 |
 | snow-cook-1 | 7947b954d | claude/ci-results-snow-cook-1 |
 | openfus-p2 | 54f1f2bb8 | claude/ci-results-openfus-p2 |
