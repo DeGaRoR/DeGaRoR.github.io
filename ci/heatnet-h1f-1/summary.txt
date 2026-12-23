@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 57 PASS / 5 FAIL / 0 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 62 of 481 gates, 5 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 64 PASS / 8 FAIL / 0 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 72 of 481 gates, 6 of 44 batches
 
-COUNTS: PASS 57, FAIL 5, NO VERDICT 0, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 64, FAIL 8, NO VERDICT 0, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -213,6 +213,28 @@ ALTIPORT               FAIL       B06   shard 0/4: GATE ALTIPORT: FAIL (2) | sha
       FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":823,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 823 member(s) yielded (first: {"beam":443,"cls":"fus","t":1137.0770831435598});
       FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 823 member(s) yielded (first: {"beam":443,"cls":"fus","t":1137.0770831435598}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); d
       FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1666.8 m out)
+GLIDE                  PASS       B06   shard 0/4: GATE GLIDE: PASS | shard 1/4: GATE GLIDE: PASS | shard 2/4: GATE GLIDE: PASS | shard 3/4: GATE GLIDE: PASS
+UNIFY                  FAIL       B06   shard 0/4: GATE UNIFY: FAIL | shard 1/4: GATE UNIFY: FAIL | shard 2/4: GATE UNIFY: FAIL | shard 3/4: GATE UNIFY: FAIL
+      FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+      FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+      FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+      FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+      FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+CESSNAVREF             PASS       B06   shard 0/2: GATE CESSNAVREF: PASS | shard 1/2: GATE CESSNAVREF: PASS
+PLAN                   PASS       B06   GATE PLAN: PASS
+LINEUP                 FAIL       B06   GATE LINEUP: FAIL (6)
+      FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+      FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+      FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+      FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+      FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+      FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+SLOPE                  PASS       B06   GATE SLOPE: PASS
+SPAWNSEAT              PASS       B06   GATE SPAWNSEAT: PASS
+SIMWORKER-START        PASS       B06   GATE SIMWORKER-START: PASS
+ONEWAYLAND             PASS       B06   GATE ONEWAYLAND: PASS
+TAILWHEEL              FAIL       B06   GATE TAILWHEEL: FAIL (1)
+      FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'
