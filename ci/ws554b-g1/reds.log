@@ -233,3 +233,36 @@ INSTANT   FAIL   942.3 s
 total            942.3 s
 
 BATTERY: FAIL — never deliver red.
+=== INSTANTREL ===
+== dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the wing moved under its engines)  (19.9 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1182/1182  same  (noise 3)  release: whole (the wing moved under its engines)  (18.8 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (15.3 s)
+  s1X          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (19.0 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the sit turned under the crew)  (18.7 s)
+  seatH        previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (24.3 s)
+  wall dc3: 401 s (boot 225 s; slowest rows seatH 24 s, wgSpan 20 s, s1X 19 s)
+  == petrel  boot spec c2b15f798b0186cf  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (49.6 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (21.2 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (17.9 s)
+  s1X          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (18.9 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the sit turned under the crew)  (21.9 s)
+  seatH        previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (18.7 s)
+  wall petrel: 587 s (boot 359 s; slowest rows wgSpan 50 s, s1Z 22 s, wgChord 21 s)
+  == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (9.2 s)
+  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.6 s)
+  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.9 s)
+  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.6 s)
+  s1Z          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the sit turned under the crew)  (9.4 s)
+  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (9.8 s)
+  wall cub: 354 s (boot 274 s; slowest rows seatH 10 s, s1Z 9 s, wgSpan 9 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+
+──────── summary ────────
+INSTANTREL PASS  1343.0 s
+total           1343.0 s
+
+BATTERY: PASS

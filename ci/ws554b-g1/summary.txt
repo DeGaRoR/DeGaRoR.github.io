@@ -1,4 +1,4 @@
-PARTIAL (2026-12-23T12:31:40Z) - B-2 run going; gates without a verdict yet show '-'
+PARTIAL (2026-12-23T12:47:05Z) - B-2 run going; gates without a verdict yet show '-'
 JOB ws554b-g1 (from * Planes · fleet fixes), re-pointed twice (e913e72d3 -> b59088e36 -> da5c7bae6); the earlier runs were stopped and are not reported.
 B-2:    da5c7bae631398ca02a6d410c431ff5c22e749f7 (claude/planes-ws554b-2), HEAD checked, built in my tree only (build ae6ba00cf845, not committed)
 REDS:   f9bb4cb185f53f97873b351a8aa7976ccdbd0bd5 (claude/reds-cowlframe-1), failing gates only, build 99edfaf4576f
@@ -8,9 +8,10 @@ Ids matching GEAR/RETRACT/WELL/DOOR/NOSE/COWL that exist: COWL DMGGEAR DMGNOSE D
 B-2 cmd (from flyDiy/): node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT,INSTANTREL,JOINPARITY,DERIVED,GARAGEBUGS,UISMOKE,COMMITHYGIENE,COWL,DMGGEAR,DMGNOSE,DMGNOSEOVER,GEAR,GEARFALL,PANELGEAR,RETRACT,WILGAGEAR
   2026-12-23T07:30:36Z -> 2026-12-23T12:02:52Z exit 1
 M1: node tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGGEAR,INSTANT,INSTANTREL (from flyDiy/ of a clean worktree at 8dec759d6; first batch of the branch's failing gates, run while the branch's DERIVED ran) | 2026-12-23T07:07:11Z -> 2026-12-23T08:09:05Z exit 1
+M2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANTREL (from /tmp/claude-0/s/446937705090/scratchpad/wsm/flyDiy) | 2026-12-23T12:46:16Z ->  exit 
 R1: node tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGGEAR (from flyDiy/ of my tree at f9bb4cb18, built, not committed) | 2026-12-23T08:00:48Z -> 2026-12-23T08:26:05Z exit 1
 R2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT (from /tmp/claude-0/s/446937705090/scratchpad/rd/flyDiy) | 2026-12-23T12:08:11Z -> 2026-12-23T12:23:53Z exit 1
-R3: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANTREL (from /tmp/claude-0/s/446937705090/scratchpad/rd/flyDiy) | 2026-12-23T12:23:53Z ->  exit 
+R3: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANTREL (from /tmp/claude-0/s/446937705090/scratchpad/rd/flyDiy) | 2026-12-23T12:23:53Z -> 2026-12-23T12:46:16Z exit 0
 
 OUT-OF-MEMORY KILLS (this container: 4 cores, one ~15 GB memory limit shared by every command; INSTANT and INSTANTREL each grow to ~10 GB):
 - master INSTANTREL in run M1 ended "(exit code null)": the kernel OOM-killed its node (10.7 GB) while B-2's run and REDS' DMGGEAR ran beside it. NO VERDICT for that try; re-run ONCE ALONE (M2). Its first try stays in master_M1_full.log.
@@ -18,7 +19,7 @@ OUT-OF-MEMORY KILLS (this container: 4 cores, one ~15 GB memory limit shared by 
 
 gate | B-2 da5c7bae | REDS f9bb4cb | master 8dec759d6
 INSTANT | FAIL | FAIL | FAIL
-INSTANTREL | FAIL | - | NO VERDICT (no GATE line)
+INSTANTREL | FAIL | PASS | -
 JOINPARITY | FAIL | - | -
 DERIVED | FAIL (17 PASS, 1 FAIL, 0 no GATE line [0 CUT by ETIMEDOUT] of 18 shards) | - | -
 GARAGEBUGS | PASS | - | -
@@ -166,6 +167,27 @@ INSTANT on REDS - its 'cowl table:', 'posed', 'wheels moved', 'same' and GATE li
   5 row(s) differ
 GATE INSTANT: FAIL (5 row(s) differ)
 
+INSTANTREL on REDS - its 'cowl table:', 'posed', 'wheels moved', 'same' and GATE lines, word for word:
+  wgSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the wing moved under its engines)  (19.9 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1182/1182  same  (noise 3)  release: whole (the wing moved under its engines)  (18.8 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (15.3 s)
+  s1X          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (19.0 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the sit turned under the crew)  (18.7 s)
+  seatH        previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (24.3 s)
+  wgSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (49.6 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (21.2 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (17.9 s)
+  s1X          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (18.9 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the sit turned under the crew)  (21.9 s)
+  seatH        previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (18.7 s)
+  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (9.2 s)
+  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.6 s)
+  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.9 s)
+  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.6 s)
+  s1Z          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the sit turned under the crew)  (9.4 s)
+  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (9.8 s)
+GATE INSTANTREL: PASS
+
 INSTANT on master - its 'cowl table:', 'posed', 'wheels moved', 'same' and GATE lines, word for word:
   wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.4 s)
   wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (6.5 s)
@@ -191,20 +213,6 @@ INSTANT on master - its 'cowl table:', 'posed', 'wheels moved', 'same' and GATE 
   shoulderT    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (12.8 s)
   4 row(s) differ
 GATE INSTANT: FAIL (4 row(s) differ)
-
-INSTANTREL on master - its 'cowl table:', 'posed', 'wheels moved', 'same' and GATE lines, word for word:
-  wgSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the wing moved under its engines)  (24.9 s)
-  wgChord      previews 4/4 (deformed 0)  objects 1182/1182  same  (noise 3)  release: whole (the wing moved under its engines)  (25.3 s)
-  stSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (16.5 s)
-  s1X          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (19.7 s)
-  s1Z          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the sit turned under the crew)  (17.3 s)
-  seatH        previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (20.2 s)
-  wgSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (56.4 s)
-  wgChord      previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (30.2 s)
-  stSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (26.2 s)
-  s1X          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (31.4 s)
-  s1Z          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the sit turned under the crew)  (31.3 s)
-  seatH        previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (28.4 s)
 
 --- INSTANT on B-2: FAIL - last 30 lines of its block:
   stickX       previews 4/4 (deformed 0, posed 4)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (9.0 s)
@@ -333,33 +341,6 @@ GATE INSTANT: FAIL (4 row(s) differ)
   4 row(s) differ
 GATE INSTANTREL: FAIL (4 row(s) differ)
 (exit code 1)
-
---- INSTANTREL on master: NO VERDICT (no GATE line) - last 30 lines of its block:
-== dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
-  wgSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the wing moved under its engines)  (24.9 s)
-  wgChord      previews 4/4 (deformed 0)  objects 1182/1182  same  (noise 3)  release: whole (the wing moved under its engines)  (25.3 s)
-  stSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (16.5 s)
-  s1X          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (19.7 s)
-  s1Z          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the sit turned under the crew)  (17.3 s)
-  seatH        previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (20.2 s)
-  wall dc3: 454 s (boot 270 s; slowest rows wgChord 25 s, wgSpan 25 s, seatH 20 s)
-  == petrel  boot spec c2b15f798b0186cf  chain ok, 17 layers
-  wgSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (56.4 s)
-  wgChord      previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (30.2 s)
-  stSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (26.2 s)
-  s1X          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (31.4 s)
-  s1Z          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the sit turned under the crew)  (31.3 s)
-  seatH        previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (28.4 s)
-  wall petrel: 716 s (boot 408 s; slowest rows wgSpan 56 s, s1X 31 s, s1Z 31 s)
-(exit code null)
-
-──────── summary ────────
-DMGGEAR   FAIL  1253.4 s
-INSTANT   FAIL  1065.0 s
-INSTANTREL FAIL  1395.7 s
-total           3714.1 s
-
-BATTERY: FAIL — never deliver red.
 
 --- JOINPARITY on B-2: FAIL - last 30 lines of its block:
 PASS Cub: the nose tank's nodes as written 0.924 m over the firewall's foot, in the game 0.924; 476.14 kg as written (box), 477.30 in the game (deck, the tank 45 L)
