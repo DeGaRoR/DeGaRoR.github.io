@@ -1,0 +1,7 @@
+ref: pl-fast-m1
+sha: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+cmd: cd flyDiy && node tools/build.js && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=BUILD,COMMITHYGIENE,UISMOKE,BOOT,GARAGEFIRST,GARAGERES,GARAGEBUGS,EDBUGS,INSTANT,INSTANTREL,DERIVED
+ran: cd flyDiy && node tools/build.js && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILD,COMMITHYGIENE,UISMOKE,BOOT,GARAGEFIRST,GARAGERES,GARAGEBUGS,EDBUGS,INSTANT,INSTANTREL; e1=$?; node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=DERIVED; e2=$?; [ $e1 = 0 ] && [ $e2 = 0 ]
+start: 2026-12-23T07:08:28Z
+end: 2026-12-23T09:51:42Z
+node: v22.24.0
