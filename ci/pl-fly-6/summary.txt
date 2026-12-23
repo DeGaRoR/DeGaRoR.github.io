@@ -1,13 +1,75 @@
-FLYHAND-DESKTOP PENDING (not run yet)
-UISMOKE PENDING (not run yet)
-UISMOKE-PHONE PENDING (not run yet)
-UISMOKE-PHONEFLY PENDING (not run yet)
-FLOWNBAKE PENDING (not run yet)
-CREWSEATS PENDING (not run yet)
-PHONETRIP PENDING (not run yet)
-BOOT PENDING (not run yet)
-HWCOV PENDING (not run yet)
-PHONELAND PENDING (not run yet)
-GARAGEFIRST PENDING (not run yet)
-COMMITHYGIENE PENDING (not run yet)
-BUILD PENDING (not run yet)
+DONE pl-fly-6 (FORK-FLY): FLYHAND: FAIL (1); run_gates PASS 13 / FAIL 0 / NO VERDICT 0 (13 gates)
+
+ref da638a0ebfcd9facc63f3e216c42fdbf5a0f3fdb (claude/perf-flyload-1), built here (uncommitted, never pushed). _flyhand_check.js full stdout in run.log; then run_gates --jobs=2 on the 13 gates (all exist). Browser gates on SwiftShader (no real GPU).
+
+== _flyhand_check.js: GATE line, every FAIL row, exit (word for word):
+  FAIL (c) IDENTITY: the visual the fixed page flies is the page of before's last one, the same structure, 754 numbers within 64 ulp of rounding (at most 4), the largest step 8.881784197001252e-16, structure 0 (9f456d95c92596432ec7 / 12a65b76b5ab811c4f31)
+  GATE FLYHAND: FAIL (1)
+  ##### _flyhand_check.js exit 1
+
+== its "where the visual that flies differs" lines, word for word:
+    where the visual that flies differs, hand-over off -> both off: structure 0 leaves, numbers 754 values, the most 64 ulp, the largest step 8.881784197001252e-16
+      v.people.0{ch20}.jobs.0.p.0: 0.054932710542323626 -> 0.05493271054232407 (64 ulp, step 4.440892098500626e-16)
+      v.parts.28.pivot.1: -0.02782947391034435 -> -0.02782947391034446 (32 ulp, step 1.1102230246251565e-16)
+      v.people.0{ch20}.jobs.1.p.0: -0.10920863473773057 -> -0.10920863473773101 (32 ulp, step 4.440892098500626e-16)
+      v.parts.62.pivot.1: 0.08235591557374419 -> 0.08235591557374386 (24 ulp, step 3.3306690738754696e-16)
+      v.parts.26.pivot.1: -0.04677637559078675 -> -0.04677637559078687 (18 ulp, step 1.249000902703301e-16)
+      v.parts.50.pivot.1: 0.037952257710637954 -> 0.03795225771063784 (16 ulp, step 1.1102230246251565e-16)
+      v.parts.51.pivot.1: 0.037958348359052735 -> 0.037958348359052624 (16 ulp, step 1.1102230246251565e-16)
+      v.parts.52.pivot.1: 0.037958348359052735 -> 0.037958348359052624 (16 ulp, step 1.1102230246251565e-16)
+      v.parts.57.pivot.1: 0.03810826907320522 -> 0.03810826907320511 (16 ulp, step 1.1102230246251565e-16)
+      v.parts.58.pivot.1: 0.03810826907320525 -> 0.03810826907320514 (16 ulp, step 1.1102230246251565e-16)
+      v.parts.59.pivot.1: 0.03810217633258678 -> 0.03810217633258667 (16 ulp, step 1.1102230246251565e-16)
+      v.parts.60.pivot.1: 0.03808942268286905 -> 0.03808942268286894 (16 ulp, step 1.1102230246251565e-16)
+      v.parts.32.pivot.1: 0.19384254652706817 -> 0.19384254652706784 (12 ulp, step 3.3306690738754696e-16)
+      v.parts.49.pivot.1: 0.03789153010189625 -> 0.037891530101896165 (12 ulp, step 8.326672684688674e-17)
+      v.parts.53.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
+      v.parts.54.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
+      v.parts.55.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
+      v.parts.56.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
+      v.parts.45.pivot.1: 0.09448912667514839 -> 0.09448912667514828 (8 ulp, step 1.1102230246251565e-16)
+      v.parts.61.pivot.1: 0.08235272716131428 -> 0.08235272716131417 (8 ulp, step 1.1102230246251565e-16)
+      v.parts.64.pivot.1: 0.08236548081103251 -> 0.0823654808110324 (8 ulp, step 1.1102230246251565e-16)
+      v.parts.65.pivot.1: 0.08237185763589114 -> 0.08237185763589125 (8 ulp, step 1.1102230246251565e-16)
+      v.parts.68.pivot.1: 0.08238779969803878 -> 0.08238779969803867 (8 ulp, step 1.1102230246251565e-16)
+      v.parts.33.pivot.1: 0.283998416101659 -> 0.28399841610165866 (6 ulp, step 3.3306690738754696e-16)
+    where the visual that flies differs, hand-over off -> both off: structure 0 leaves, numbers 754 values, the most 64 ulp, the largest step 8.881784197001252e-16
+      v.people.0{ch20}.jobs.0.p.0: 0.054932710542323626 -> 0.05493271054232407 (64 ulp, step 4.440892098500626e-16)
+      v.parts.28.pivot.1: -0.02782947391034435 -> -0.02782947391034446 (32 ulp, step 1.1102230246251565e-16)
+      v.people.0{ch20}.jobs.1.p.0: -0.10920863473773057 -> -0.10920863473773101 (32 ulp, step 4.440892098500626e-16)
+      v.parts.62.pivot.1: 0.08235591557374419 -> 0.08235591557374386 (24 ulp, step 3.3306690738754696e-16)
+      v.parts.26.pivot.1: -0.04677637559078675 -> -0.04677637559078687 (18 ulp, step 1.249000902703301e-16)
+      v.parts.50.pivot.1: 0.037952257710637954 -> 0.03795225771063784 (16 ulp, step 1.1102230246251565e-16)
+      v.parts.51.pivot.1: 0.037958348359052735 -> 0.037958348359052624 (16 ulp, step 1.1102230246251565e-16)
+      v.parts.52.pivot.1: 0.037958348359052735 -> 0.037958348359052624 (16 ulp, step 1.1102230246251565e-16)
+      v.parts.57.pivot.1: 0.03810826907320522 -> 0.03810826907320511 (16 ulp, step 1.1102230246251565e-16)
+      v.parts.58.pivot.1: 0.03810826907320525 -> 0.03810826907320514 (16 ulp, step 1.1102230246251565e-16)
+      v.parts.59.pivot.1: 0.03810217633258678 -> 0.03810217633258667 (16 ulp, step 1.1102230246251565e-16)
+      v.parts.60.pivot.1: 0.03808942268286905 -> 0.03808942268286894 (16 ulp, step 1.1102230246251565e-16)
+      v.parts.32.pivot.1: 0.19384254652706817 -> 0.19384254652706784 (12 ulp, step 3.3306690738754696e-16)
+      v.parts.49.pivot.1: 0.03789153010189625 -> 0.037891530101896165 (12 ulp, step 8.326672684688674e-17)
+      v.parts.53.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
+      v.parts.54.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
+      v.parts.55.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
+      v.parts.56.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
+      v.parts.45.pivot.1: 0.09448912667514839 -> 0.09448912667514828 (8 ulp, step 1.1102230246251565e-16)
+      v.parts.61.pivot.1: 0.08235272716131428 -> 0.08235272716131417 (8 ulp, step 1.1102230246251565e-16)
+      v.parts.64.pivot.1: 0.08236548081103251 -> 0.0823654808110324 (8 ulp, step 1.1102230246251565e-16)
+      v.parts.65.pivot.1: 0.08237185763589114 -> 0.08237185763589125 (8 ulp, step 1.1102230246251565e-16)
+      v.parts.68.pivot.1: 0.08238779969803878 -> 0.08238779969803867 (8 ulp, step 1.1102230246251565e-16)
+      v.parts.33.pivot.1: 0.283998416101659 -> 0.28399841610165866 (6 ulp, step 3.3306690738754696e-16)
+
+== run_gates, each gate's own GATE line + FAIL rows:
+  GATE FLYHAND-DESKTOP: PASS
+  GATE UISMOKE: PASS
+  GATE UISMOKE-PHONE: PASS
+  GATE UISMOKE-PHONEFLY: PASS
+  GATE FLOWNBAKE: PASS
+  GATE CREWSEATS: PASS
+  GATE PHONETRIP: PASS
+  GATE BOOT: PASS
+  GATE HWCOV: PASS
+  GATE PHONELAND: PASS
+  GATE GARAGEFIRST: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE BUILD: PASS
