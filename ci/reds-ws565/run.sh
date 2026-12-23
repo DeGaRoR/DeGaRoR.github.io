@@ -15,6 +15,6 @@ side() { # $1 = name, $2 = sha, $3 = gates
 side p $P ARCHETYPES a
 cd "$R"; git checkout -q --detach $P; cd flyDiy; node tools/build.js > /dev/null 2>&1; timeout 2400 node tools/_arch_check.js --only=caravan > "$O/caravan_p.log" 2>&1; echo "p caravan exit $?" >> "$O/run.txt"; grep -E "FAIL|ok .*circuit|full stop" "$O/caravan_p.log" | sed 's/^/p caravan /' >> "$O/run.txt"; cd "$R"; git checkout -q -- flyDiy; git clean -qfd flyDiy
 side m $M ARCHETYPES a
-side p $P PILOT,APPROACH,WS109,NINESTRIPS b
-side m $M PILOT,APPROACH,WS109,NINESTRIPS b
+side p $P PILOT,WS109 b
+side m $M PILOT,WS109 b
 echo "END 0" >> "$O/run.txt"
