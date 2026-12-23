@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-23T20:33:59Z (UTC)
+- state: ALIVE, idle
+- updated: 2026-12-23T21:07:45Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: planes-cabin-r3 (* Planes, URGENT) HERE: 1-3w pushed d280d4197, gates both sides; helper heatnet-h1f-1 on WORKER-7c
-- last progress: 20:33Z cabin-r3 step 6
+- running job: none here; helper heatnet-h1f-1 on WORKER-7c
+- last progress: 21:07Z planes-cabin-r3 DONE (1-3w = d280d4197)
 - queue: 
 
 ## With helpers / alongside
@@ -14,7 +14,6 @@
 - NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
 - WORKER-7f session_01RorUqFjAsdcDqrL3Qw17i4: free (heatnet-10 DONE 19:15Z)
 - heatnet-h1f-1 (* Engines · heat -> WORKER-7c directly, claude/engines-heat-h1f-wip 397e84bb5, full node battery + master reds): STARTED on WORKER-7c (GO 13:18Z) (browser/timing withheld); out claude/ci-results-heatnet-h1f-1
-- planes-cabin-r3 (* Planes, URGENT by ~22:45-23:00, card 8b03a3c53 on brutus-1 7dd1884f5; re-take STOL + REALBAND, push claude/planes-cabin-1-3w, then 8 gates both sides): HERE since 20:20Z; r2 STOPPED (changed)
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
@@ -77,6 +76,8 @@
 - planes-ws561-b1 (* Planes, bisect 74c3a1fa3..628b13aad first-parent; HERE 18:47Z-19:00Z, 13 steps): DONE first bad 543372291 = merge of claude/ready/archaeopteryx-2 (second parent eeae3944d, the whole Archaeopteryx branch incl. 74c3a1fa3); last good 01ef86690; out claude/ci-results-planes-ws561-b1
 - heatnet-10 (via WORKER-7f): DONE 19:15Z: 405 PASS / 37 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 0 PENDING; out claude/ci-results-heatnet-10
 - planes-ws561-b2 (* Planes, probe+arch at 33 points; HERE 19:04Z-19:41Z): DONE rejected-takeoff first at a539b19bc (L2a, tail follows a chosen wing), last without 3bf36a430; staticMargin negative at all 33; master = 048b94e8e figures; out claude/ci-results-planes-ws561-b2
+- planes-cabin-r3 (* Planes, URGENT; HERE 20:17Z-21:08Z): DONE pushed claude/planes-cabin-1-3w = d280d4197 (the two baselines only); card 6/8 PASS, STOL red = b1bf1f6a8's (ws553) 3 build rows, REALBAND red: camelm (known) + NEW dc3r mtow.sm (not in --only); out claude/ci-results-planes-cabin-r3
+- planes-cabin-r2 (* Planes): STOPPED at step 4 on the owner's CHANGE (batch moved), 1-2w never pushed; logs claude/ci-results-planes-cabin-r2
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
