@@ -12,3 +12,4 @@ LINE 02/2 start 08:57:28, from the repo root: node --max-old-space-size=4096 fly
 LINE 02 exit 1, 3995 s | 42 GATE lines, 7 FAIL
 LINE 02: JOINPARITY has no GATE line or a page killed: run once more ALONE, --jobs=1
 LINE 02 JOINPARITY alone exit 1 | GATE JOINPARITY: 3 FAIL | JOINPARITY FAIL    41.9 s
+=== CMD exit=1 2026-12-23T10:04:52Z

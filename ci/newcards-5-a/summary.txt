@@ -1,5 +1,6 @@
-newcards-5-a (Livery, A0 order 22 Dec, WS-517: the card side of every card gate on the user's new cards): on a1d3db5e0 (claude/newcards5-onmaster, a TEST MERGE of claude/newcards5-wip 212015fd8 into master 8dec759d6), node flyDiy/tools/build.js first (not committed); the 2 lines from the repo root; in progress. L01.log, L02.log; HEAD in meta.txt.
+DONE newcards-5-a: PASS 64 / FAIL 11 / NO VERDICT 1
 
+newcards-5-a (Livery, A0's order 22 Dec, WS-517: every card gate on the user's new cards; the card side only, master's side is reds-full8d-*): on a1d3db5e0 (claude/newcards5-onmaster, a TEST MERGE of claude/newcards5-wip 212015fd8 into master 8dec759d6; HEADCHECK and HEAD in meta.txt), a real checkout with .git (a worktree), node flyDiy/tools/build.js first (its committed built files are master's, stale against its source: rebuilt, never committed). Your 2 lines from the repo root, in order, red or not, pushed after every line (HEAD never moved: result commits built off a temp index). A gate with no GATE line or a killed page ran once more alone, --jobs=1, with the uncommitted 3 h copy (L<nn>_<GATE>_alone.log), both reported. Pages ran with this box's chromium (software GL).
 HEADCHECK git rev-parse HEAD = a1d3db5e0fd4491002b72180d56f2e19d9076650 = the job's ref a1d3db5e0fd4491002b72180d56f2e19d9076650
 MASTERFETCH origin/master = 30bc6dbc9c454b9a806e1f44de43fb22984d394e (2026-12-23T06:01:33Z)
 === build exit=0
@@ -327,5 +328,5 @@ LINE 02 JOINPARITY alone exit 1 | GATE JOINPARITY: 3 FAIL | JOINPARITY FAIL    4
   PHONETRIP        PASS       line 02: GATE PHONETRIP: PASS
   PHYSPAGES        PASS       line 02: GATE PHYSPAGES: PASS
 
-SO FAR: PASS 64 / FAIL 11 / NO VERDICT 1
-NEWCARDS5 SO FAR: PASS 64 / FAIL 11 / NO VERDICT 1
+DONE newcards-5-a: PASS 64 / FAIL 11 / NO VERDICT 1
+NEWCARDS5 DONE: PASS 64 / FAIL 11 / NO VERDICT 1
