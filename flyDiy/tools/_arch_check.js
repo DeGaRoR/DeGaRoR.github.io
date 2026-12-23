@@ -307,6 +307,27 @@ if (!process.argv.includes('--selftest')) {
         }
         if (process.env.ARCH_GAMETAIL) game = gT;
       }
+      // (WS-582 probe, never to land) ARCH_KNOB = prop | z | fuel | all: ONE thing of the game birth put back as designBake
+      // has it - prop: the declared prop (none -> absent); z: the second of each pair of wing engines at the same z
+      // mirrored to -z; fuel: designBake's fuel block
+      const KN = process.env.ARCH_KNOB || '';
+      if (KN && game) {
+        game = JSON.parse(JSON.stringify(game));
+        if (KN === 'prop' || KN === 'all') { if (spec.prop === undefined) delete game.prop; else game.prop = JSON.parse(JSON.stringify(spec.prop)); }
+        if (KN === 'z' || KN === 'all') {
+          const used = [];
+          for (const e of game.engines || []) {
+            if (!e || e.mount !== 'wing' || typeof e.z !== 'number' || !(e.z > 0)) continue;
+            const k = e.z.toFixed(4); if (used.includes(k)) { e.z = -e.z; used.splice(used.indexOf(k), 1); } else used.push(k);
+          }
+        }
+        if (KN === 'fuel' || KN === 'all') game.fuel = JSON.parse(JSON.stringify(spec.fuel));
+        console.log('           ARCH_KNOB=' + KN + ': engines z ' + (game.engines || []).map(e => e && e.z != null ? (+e.z).toFixed(2) : '.').join('/') + ', prop ' + (game.prop ? 'D' + game.prop.D : 'absent') + ', fuel ' + JSON.stringify(game.fuel || null).slice(0, 60));
+      }
+      if (process.env.ARCH_PAGE && game) {   // (WS-582 probe) the spec the PAGE's load door built (page_birth.js), flown instead
+        const PB = JSON.parse(require('fs').readFileSync(process.env.ARCH_PAGE, 'utf8')).builds[a.key];
+        if (PB) { game = PB.spec; console.log('           ARCH_PAGE: the page birth (GARAGE_SPEC.get after the load door), engines z ' + (game.engines || []).map(e => e && e.z != null ? (+e.z).toFixed(2) : '.').join('/') + ', prop ' + (game.prop ? 'D' + game.prop.D : 'absent') + ', fuel ' + JSON.stringify(game.fuel || null).slice(0, 60)); }
+      }
       if (!sailplane(game) && !process.env.ARCH_ALLGAME) game = null;
     }
     const fs0 = game || spec, half = fs0.fuel && fs0.fuel.litres > 0 ? genSpecAtFuel(fs0, fs0.fuel.litres / 2) : fs0;

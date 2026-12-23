@@ -1,13 +1,11 @@
-// REDS probe (never to land): the paths where two CAGE_JOIN exports differ. node diff.js A.json B.json
+// REDS: the paths where two specs differ (a key on one side only included). node ws576d_diff.js A.json B.json
 'use strict';
 const fs = require('fs'), [a, b] = process.argv.slice(2).map(f => JSON.parse(fs.readFileSync(f, 'utf8')));
-const out = [];
+const out = [], S = v => v === undefined ? '(absent)' : JSON.stringify(v).slice(0, 110);
 const walk = (x, y, p) => {
-  if (out.length > 60) return;
-  if (typeof x !== typeof y || Array.isArray(x) !== Array.isArray(y) || x === null || y === null || typeof x !== 'object') {
-    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + JSON.stringify(x).slice(0, 120) + '  vs  ' + JSON.stringify(y).slice(0, 120));
-    return; }
-  for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) walk(x[k], y[k], p + '.' + k);
+  if (x && y && typeof x === 'object' && typeof y === 'object' && Array.isArray(x) === Array.isArray(y)) {
+    for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) walk(x[k], y[k], p + '.' + k); return; }
+  if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': ' + S(x) + '  vs  ' + S(y));
 };
 walk(a, b, '');
 console.log(out.length ? out.join('\n') : 'IDENTICAL');
