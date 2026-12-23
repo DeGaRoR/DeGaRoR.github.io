@@ -88,6 +88,8 @@ const U = 'media/geo/test/thing.bin';
 const BYTES = new Uint8Array(200000).map((_, i) => (i * 7919) & 255);
 
 (async () => {
+  // 0. the clock's value in a page that sets no knob
+  { const P = page(); ok(P.Q().ms === 15000 && P.Q().tries === 3, '0 the silence clock is 15 s, 3 tries (' + P.Q().ms + ' ms, ' + P.Q().tries + ')'); }
   // 1. a held request: fails at 15 s, the next try delivers
   { const P = page(); let n = 0; P.set((u, opt) => (++n === 1 ? held(opt) : streamed(P, BYTES, {}, opt)));
     const r = await P.drive(P.ctx.ASSET_FETCH_FRESH(U));
@@ -188,6 +190,7 @@ async function pageRow(GZ) {
   const P = await openPage({ quiet: true, storage: { 'flydiy.wip': WIP }, query: 'profile=phone&fleet=0',
     hooks: { beforeScript(name, P) {
       if (set) return; set = true;
+      P.win.FLYDIY_FETCHQUIET_MS = 300;   // (15 s of the node page's clock is 900 drawn frames: the rows above hold the 15 s)
       const f0 = P.win.fetch;
       P.win.fetch = function (u, opt) {
         const s = String(typeof u === 'string' ? u : (u && u.url) || u);
@@ -199,11 +202,15 @@ async function pageRow(GZ) {
       };
     } } });
   const W = P.win;
-  await P.until(() => W.BOOT && W.BOOT.state === 'gone', 900000);
-  await P.until(() => /:ch20(,|$)/.test(String(W.CAGE_CREW && W.CAGE_CREW.bodies || '')), 120000);
+  // (8 min of wall time at most: a page that never comes up fails the row, it does not hang the gate)
+  const dl = Date.now() + 8 * 60000; let hung = false;
+  const cut = c => () => { if (c()) return true; if (Date.now() > dl) { hung = true; return true; } return false; };
+  await P.until(cut(() => W.BOOT && W.BOOT.state === 'gone'), 900000);
+  if (!hung) await P.until(cut(() => /:ch20(,|$)/.test(String(W.CAGE_CREW && W.CAGE_CREW.bodies || ''))), 120000);
+  if (hung) console.log('  HUNG: boot ' + (W.BOOT && W.BOOT.state) + ', page clock ' + Math.round(P.clock.t) + ' ms, held ' + H.held + ', ch20 asked ' + H.n + ', door ' + JSON.stringify(W.FLYDIY_FETCHQUIET || null));
   const bodies = String(W.CAGE_CREW && W.CAGE_CREW.bodies || ''), Q = W.FLYDIY_FETCHQUIET || {};
   const fails = (W.BOOT && W.BOOT.failed) || [];
-  ok(H.held === 1 && H.n >= 2 && Q.retried >= 1 && /:ch20(,|$)/.test(bodies) && !fails.some(f => /^crew\b/.test(f)),
-     '12 THE PAGE: the phone garage with its pilot\'s first character request held - the door\'s retry dresses the pilot (held ' + H.held + ', ch20 asked ' + H.n + ' times, retried ' + Q.retried + ', bodies ' + bodies + ', boot failures ' + (fails.join(', ') || 'none') + ')');
+  ok(!hung && H.held === 1 && H.n >= 2 && Q.retried >= 1 && /:ch20(,|$)/.test(bodies) && !fails.some(f => /^crew\b/.test(f)),
+     '12 THE PAGE (its clock 300 ms: ' + Q.ms + '): the phone garage with its pilot\'s first character request held - the door\'s retry dresses the pilot (held ' + H.held + ', ch20 asked ' + H.n + ' times, retried ' + Q.retried + ', bodies ' + bodies + ', boot failures ' + (fails.join(', ') || 'none') + ')');
   try { P.close(); } catch (e) {}
 }

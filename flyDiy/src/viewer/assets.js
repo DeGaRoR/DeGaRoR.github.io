@@ -102,8 +102,10 @@
   const BUFS = new Map();   // url -> Promise<Uint8Array>
   const GZ_BIN = /\.gz\.bin$/;
   // ---- WS-566: the silence clock (above) ----
-  const QUIET_MS = 15000, QUIET_TRIES = 3;
   const G = typeof window !== 'undefined' ? window : globalThis;
+  // (window.FLYDIY_FETCHQUIET_MS: a rig's knob, set before this file - GATE FETCHQUIET's node page uses 300 ms, as 15 s of its
+  // page clock is 900 drawn frames; nothing in the game sets it)
+  const QUIET_MS = +G.FLYDIY_FETCHQUIET_MS > 0 ? +G.FLYDIY_FETCHQUIET_MS : 15000, QUIET_TRIES = 3;
   const qNow = () => (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now());
   let quietOn = true;
   try { if (/[?&]fetchquiet=0(&|$)/.test((G.location && G.location.search) || '')) quietOn = false; } catch (e) {}
