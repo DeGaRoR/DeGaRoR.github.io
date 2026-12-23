@@ -18246,9 +18246,15 @@
         const go = () => { const h = FLY_HAND.wait(); return h ? h.then(go0) : go0(); };
         // only a SEAT STILL UNDRESSED (the crew's stamp: 'edCrew1:-') with a character on the wire: CAGE_CREW_PENDING alone stays
         // true through the roll-out for other bodies (the page proof, 21 Dec: 3.4 s waited with the pilot already dressed)
-        const w = crewSeatWait(() => typeof window.CAGE_CREW_PENDING === 'function' && !!window.CAGE_CREW_PENDING() && crewUndressed(),
-          f => BOOT.phase('snapshot', 'seating the pilot\u2026', f), CREW_SEAT_CAP_MS);
-        return w ? w.then(r => { window.FLYDIY_CREW_WAIT = r; seatFresh(r); crewAfter(r); return go(); }) : go();   // (PERF-FLYLOAD (c): seatFresh, above)
+        const seat = () => {
+          const w = crewSeatWait(() => typeof window.CAGE_CREW_PENDING === 'function' && !!window.CAGE_CREW_PENDING() && crewUndressed(),
+            f => BOOT.phase('snapshot', 'seating the pilot\u2026', f), CREW_SEAT_CAP_MS);
+          return w ? w.then(r => { window.FLYDIY_CREW_WAIT = r; seatFresh(r); crewAfter(r); return go(); }) : go();   // (PERF-FLYLOAD (c): seatFresh, above)
+        };
+        // KEY-BEFORE-BODY (FLY_HAND.early): the garage's record before the body lands, else the wait and the take as before
+        const e = FLY_HAND.early(() => tripSync || (tripSync = tripExport()),
+          () => typeof window.CAGE_CREW_PENDING === 'function' && !!window.CAGE_CREW_PENDING() && crewUndressed());
+        return e ? e.then(hit => { if (!hit) return seat(); window.FLYDIY_CREW_WAIT = { waited: 0, early: true }; }) : seat();
       } },
     // C4a (G870) / C4b (G875): THE FLOWN BAKE (flown_bake.js) - the snapshot's exterior and cabin baked into their atlases,
     // or read from the IndexedDB cache. G1027: the landed interface, FLOWN_BAKE.step({ payload, spec, phase, rebuild }) ->
@@ -19191,15 +19197,16 @@
     // what the capture reads off the editor, as one short string (FNV-1a over the bits)
     // (one hash a object - its name, type, visibility, local matrix, position bits, index length - and the list of them: the
     // record carries the list, so a miss on the census says WHICH objects differ: FLYDIY_FLYHAND.censusDiff)
-    let lastList = null;
+    let lastList = null, lastNC = null;
     const census = () => {
-      let h = 0x811c9dc5 | 0, all = 0x811c9dc5 | 0, n = 0, nv = 0;
+      let h = 0x811c9dc5 | 0, all = 0x811c9dc5 | 0, allNC = 0x811c9dc5 | 0, n = 0, nv = 0;
       const u = new Uint32Array(1), f = new Float32Array(u.buffer), list = [];
       const num = x => { f[0] = x; h = Math.imul(h ^ u[0], 16777619); };
       const str = s => { for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h = Math.imul(h ^ 0x2f, 16777619); };
       edSitP.updateMatrixWorld(true);
-      const walk = (o, path) => {
+      const walk = (o, path, crew) => {
         if (o.userData && o.userData.edHi) return;   // (the editor's highlight: snapshotAt skips it too)
+        crew = crew || o.name === 'cageLayer:crew';   // (KEY-BEFORE-BODY: the crew layer's own objects, out of censusNC)
         n++; h = 0x811c9dc5 | 0; str(o.name || ''); str(o.type || ''); num(o.visible ? 1 : 0);
         // (THE BEACON'S MIRROR turns with the wall clock - _cage_light.js liRotor_*, driveRotor: beaconPhase(performance.now()) - and
         // a snapshot bakes it at whatever angle the clock had: two captures of one build differ there and nowhere else, so its
@@ -19214,13 +19221,18 @@
         }
         list.push(path + (o.name || o.type || '?') + ':' + (o.visible ? 1 : 0) + ':' + (p ? p.count : '-') + ':' + (h >>> 0).toString(16));
         all = Math.imul(all ^ h, 16777619);
+        if (!crew) allNC = Math.imul(allNC ^ h, 16777619);
         const pre = path.length < 120 ? path + (o.name || '') + '/' : path;
-        for (const c of o.children) walk(c, pre);
+        for (const c of o.children) walk(c, pre, crew);
       };
-      walk(edSitP, '');
-      lastList = list;
+      walk(edSitP, '', false);
+      lastList = list; lastNC = (allNC >>> 0).toString(16);
       return n + 'o' + nv + 'v' + (all >>> 0).toString(16);
     };
+    // KEY-BEFORE-BODY: a crew stamp's characters with their asset files ('edCrew1:ch20' -> 'ch20=media/chars/...'), '' for none
+    const crewAssets = stamp => { try { const L = W.CAGE_CHAR && W.CAGE_CHAR.list ? W.CAGE_CHAR.list() : [], by = {};
+      for (const ch of L) if (ch && ch.key) by[ch.key] = ch.bin || '?';
+      return stamp.split(',').filter(Boolean).map(e => { const k = e.slice(e.indexOf(':') + 1); return k + '=' + (k === '-' ? '-' : (by[k] || '?')); }).join(','); } catch (e) { return '?'; } };
     // the inputs, part by part (null: the hand-over is off on this page)
     const key = (x, flown) => {
       if (!S.on || !x || x.key == null) return null;
@@ -19228,12 +19240,62 @@
         if (W.CAGE_UI && typeof W.CAGE_UI.sliceFlush === 'function') W.CAGE_UI.sliceFlush();   // (snapshotAt's own first act)
         return { build: String(W.FLYDIY_BUILD || 'dev') + '|' + (typeof GEN_SPEC_V !== 'undefined' ? GEN_SPEC_V : '-'),
                  eye: String(typeof W.CAGE_EYE_VARIANT_OF === 'function' ? W.CAGE_EYE_VARIANT_OF() : '-'),
-                 snap: snapKey(x.key), flown: specKey(flown), census: census() };
+                 snap: snapKey(x.key), flown: specKey(flown), census: census(), censusNC: lastNC,
+                 crewAssets: crewAssets(String(W.CAGE_CREW && W.CAGE_CREW.bodies || '')) };
       } catch (e) { S.why = 'key: ' + (e && e.message); return null; }
     };
     const same = (a, b) => !!a && !!b && a.build === b.build && a.eye === b.eye && a.snap === b.snap && a.flown === b.flown && a.census === b.census;
+    // ---- KEY-BEFORE-BODY (A0 23 Dec 2026, after the HP A/B: a hit still waited 3.25 s for the pilot's body before its key).
+    // On the test field, while the pilot's seat is still undressed with its character on the wire, the record is compared
+    // NOW: the build, the eye, the flown spec, the export and the crew's job as today; the census WITHOUT the crew layer's
+    // own objects (censusNC); the crew by the characters each seat WILL wear (CAGE_CREW.wants) against the ones the garage's
+    // seats wore (its snapshot key's bodies), every one dressed there, with the same asset files (crewAssets), none failed
+    // here (CAGE_CREW_CHAR_STATE). A match flies the garage's capture with no wait, and the trip records the garage's
+    // dressed snapshot key (handedSnap, read by syncApply): when this page's body lands its key IS that key and nothing is
+    // taken again; a body that fails here leaves the seat undressed, the key differs, and the next look at the keys (the
+    // boot's recheck) captures this page's own - the page of before's result. Anything else: the wait and take() as before.
+    // OFF: sessionStorage 'flydiy.keyfirst' = '0' or ?keyfirst=0 (set before the field page loads). GATE FLYHAND (KBB rows)
+    let keyFirst = !off;
+    try { if (/[?&]keyfirst=0(&|$)/.test(location.search || '')) keyFirst = false; } catch (e) {}
+    try { if (W.sessionStorage && W.sessionStorage.getItem('flydiy.keyfirst') === '0') keyFirst = false; } catch (e) {}
+    S.keyFirst = keyFirst;
+    let handed = null;   // { xkey, snap }: the export the early hit flew, and the garage's dressed snapshot key for it
+    const snapNoBodies = k => k + (W.FLYDIY_CREW_JOB ? '|crew ' + JSON.stringify(W.FLYDIY_CREW_JOB) : '');
+    const early = (getX, undressed) => {
+      if (!S.on || !keyFirst || role !== 'read' || S.hit || !undressed()) return null;
+      const t0 = perfNow();
+      const go = () => {
+        try {
+          if (!rec || !rec.parts || rec.parts.censusNC == null) { S.earlyWhy = rec ? 'an old record' : 'no record'; return false; }
+          const x = getX(); if (!x || x.key == null || x.failed) { S.earlyWhy = 'no export'; return false; }
+          const flown = W.GARAGE_SPEC.preview ? W.GARAGE_SPEC.preview(x.spec) : x.spec;
+          const k = key(x, flown); if (!k) { S.earlyWhy = S.why; return false; }
+          const wants = String(W.CAGE_CREW && W.CAGE_CREW.wants || ''), R = rec.parts;
+          const st = typeof W.CAGE_CREW_CHAR_STATE === 'function' ? W.CAGE_CREW_CHAR_STATE : () => 'idle';
+          const keys = wants.split(',').filter(Boolean).map(e => e.slice(e.indexOf(':') + 1));
+          const bad = [];
+          if (R.build !== k.build) bad.push('build'); if (R.eye !== k.eye) bad.push('eye'); if (R.flown !== k.flown) bad.push('flown');
+          if (R.censusNC !== k.censusNC) bad.push('censusNC');
+          if (!wants || /:-(,|$)/.test(wants)) bad.push('a seat with no character');
+          if (R.snap !== snapNoBodies(x.key) + '|bodies ' + wants) bad.push('snap or bodies');
+          if (R.crewAssets !== crewAssets(wants)) bad.push('crew assets');
+          if (keys.some(q => st(q) === 'fail')) bad.push('a character failed here');
+          S.earlyMs = Math.round(perfNow() - t0);
+          if (bad.length) { S.earlyWhy = bad.join(', '); return false; }
+          x.flown = flown;
+          W.CAGE_VISUAL = rec.visual; handed = { xkey: x.key, snap: R.snap };
+          if (W.FLOWN_BAKE) W.FLOWN_BAKE.note(W.CAGE_VISUAL);
+          rec = null; S.hit++; S.why = 'hit'; S.parts = []; S.early = true; S.earlyWhy = null;
+          return true;
+        } catch (e) { S.earlyWhy = 'error: ' + (e && e.message); return false; }
+      };
+      const h = (readDone || !readP) ? null : Promise.race([readP, new Promise(res => setTimeout(res, 4000))]);
+      return h ? h.then(go) : Promise.resolve(go());
+    };
     return {
-      S, key,
+      S, key, early,
+      // syncApply: the snapshot key a key-before-body hit stands for (the garage's, its bodies dressed), once, for that export
+      handedSnap: xkey => { if (!handed || handed.xkey !== xkey) return null; const k = handed.snap; handed = null; return k; },
       // the field page: a promise while the record is still being read (the snapshot step waits on it, 4 s at most), else null
       wait: () => (readDone || !readP) ? null : Promise.race([readP, new Promise(res => setTimeout(res, 4000))]),
       // the field page: the garage's visual for exactly these inputs, or null (why in S.why / S.parts)
@@ -19310,6 +19372,7 @@
       if (x.failed) return ['export failed: ' + x.failed];
       (window.GARAGE_SPEC.update || window.GARAGE_SPEC.set)(x.spec);
       tripKeys.snapshot = snapKey(x.key); tripKeys.spec = x.key;   // (G2715: the snapshot took the crew's job too)
+      { const hs = FLY_HAND.handedSnap(x.key); if (hs) tripKeys.snapshot = hs; }   // (KEY-BEFORE-BODY: the garage's dressed key, FLY_HAND.early)
       if (!inTrip) delete tripKeys.bake;   // a sync outside the steps (the bench's test, a load) baked nothing: the next roll-out bakes
       return (window.CAGE_JOIN.errors && window.CAGE_JOIN.errors()) || [];
     } catch (e) {
