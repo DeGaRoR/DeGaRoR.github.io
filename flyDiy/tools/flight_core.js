@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 04c15257bd9f9bf0
+// body-sha256: 296e0f0e76d814d3
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -16905,7 +16905,7 @@ const OBSTACLES = (() => {
       } else C = G.cells[gj * G.nx + gi];
       if (!C) return null;
     }
-    let best = Infinity, bx = 0, by = 0, bz = 0, any = false;
+    let best = Infinity, bx = 0, by = 0, bz = 0, any = false, bTd = 0;
     const nC = C ? C.length : L.length;
     for (let c = 0; c < nC; c++) {
       const i = C ? C[c] : c, pc = L[i];
@@ -16913,6 +16913,12 @@ const OBSTACLES = (() => {
       any = true;
       const P = pc.planes, grounded = pc.bb[1] < 0.25;
       const noUp = y0 !== undefined && y0 < pc.bb[4], noDown = y0 !== undefined && y0 > pc.bb[1];
+      // (REDS 22 Dec, Deform's rule: the skips below choose the push's DIRECTION, never its DEPTH. The depth handed to the
+      // solver's side law, q[4], is the node's true depth in the piece - its nearest face over all of them, skipped or not.
+      // With the skipped face's own depth the lower wing's tip, 6 mm into the float's pontoon with only the far end left as a
+      // way out, was read 9.87 m deep and the side spring threw it at 550 m/s in four substeps - GATE OBSTACLE's drift at
+      // 1.0 m/s, probe claude/reds-ws189-probe, JOB reds-ws189-ctl2)
+      let td = -1;
       for (let m = 0; m < P.length; m += 4) {
         const depth = P[m + 3] - (P[m] * lx + P[m + 1] * y + P[m + 2] * lz);
         if (depth >= best) continue;
@@ -16923,11 +16929,13 @@ const OBSTACLES = (() => {
         for (let j = 0; j < L.length && !inner; j++) if (j !== i && inBox(L[j].bb, qx, qy, qz) && sdist(L[j], qx, qy, qz) < 0) inner = true;
         if (inner) continue;                                      // a face shared with the next piece is no way out
         best = depth; bx = P[m]; by = P[m + 1]; bz = P[m + 2];
+        if (td < 0) { td = Infinity; for (let t = 0; t < P.length; t += 4) td = Math.min(td, P[t + 3] - (P[t] * lx + P[t + 1] * y + P[t + 2] * lz)); }
+        bTd = td;
       }
     }
     if (!any) return null;
-    if (best === Infinity) { best = S.top - y; bx = 0; by = 1; bz = 0; }   // deep in a knot of pieces: over the top
-    return [bx, by, bz, best];
+    if (best === Infinity) { best = S.top - y; bx = 0; by = 1; bz = 0; bTd = best; }   // deep in a knot of pieces: over the top
+    return [bx, by, bz, best, bTd];
   }
 
   // ---- A PARKED AEROPLANE FROM ITS OWN SPEC (G1060) -------------------------------------------------------------
@@ -17169,6 +17177,18 @@ const OBSTACLES = (() => {
   // out) and the hull was pushed up the flank, a slope with no friction, until it rolled over. Without `py0` (the
   // tools' census, GATE HITBOX's probes) the answer is the old shortest way.
   const MARGIN = 0.05;
+  // WS-189: HOW DEEP, for the solver's push (out[3], written only into an `out` four long; the way out itself is as it was).
+  // The grid's way out is a whole cell's, the same anywhere in it: a node a millimetre through a wall of 1 m cells was read
+  // 1.55 m deep, shoved back by a constant force and given its speed back on the way out. The depth is the distance to
+  // the drawn face: the distance field moved onto the cells' edges (the 3-4 chamfer counts whole cells: half a cell off each
+  // side) and read between the cells' centres - 0 on a straight face, a metre per metre inside it; a corner is rounded by
+  // a fraction of a cell. A piece's is its face's own distance; up and down are the column's
+  function gridDepth(S, lx, lz) {
+    const u = (lx - S.ox) / S.cell - 0.5, w = (lz - S.oz) / S.cell - 0.5, i0 = Math.floor(u), j0 = Math.floor(w), fu = u - i0, fw = w - j0, h = S.cell * 0.5;
+    const at = (i, j) => { if (i < 0 || j < 0 || i >= S.nx || j >= S.nz) return h; const d = S.d[j * S.nx + i]; return d < 0 ? d + h : d - h; };
+    const s = (at(i0, j0) * (1 - fu) + at(i0 + 1, j0) * fu) * (1 - fw) + (at(i0, j0 + 1) * (1 - fu) + at(i0 + 1, j0 + 1) * fu) * fw;
+    return s < 0 ? -s : 0;
+  }
   function penetration(rec, px, py, pz, out, py0) {
     const S = rec.shape;
     const dx = px - rec.x, dz = pz - rec.z;
@@ -17180,6 +17200,7 @@ const OBSTACLES = (() => {
       const q = penPieces(S, lx, py - rec.y0, lz, ly0); if (!q) return null;
       const o = out || [0, 0, 0], e = q[3] + MARGIN;
       o[0] = (q[0] * rec.c + q[2] * rec.s) * e; o[1] = q[1] * e; o[2] = (-q[0] * rec.s + q[2] * rec.c) * e;
+      if (o.length > 3) o[3] = q[4];
       return o;
     }
     const i = Math.floor((lx - S.ox) / S.cell), j = Math.floor((lz - S.oz) / S.cell);
@@ -17201,10 +17222,11 @@ const OBSTACLES = (() => {
     const fromUp = ly0 === undefined || ly0 >= S.hi[k], fromDown = ly0 === undefined || ly0 <= S.lo[k];
     // down only from under something that stands clear of the ground (a deck on posts, a wing): a
     // box on the ground never pushes a node into the ground
-    if (fromDown && S.lo[k] > 0.25 && (!fromUp || down < up) && down < side) { o[0] = 0; o[1] = -down; o[2] = 0; return o; }
-    if (fromUp && up <= side) { o[0] = 0; o[1] = up; o[2] = 0; return o; }
+    if (fromDown && S.lo[k] > 0.25 && (!fromUp || down < up) && down < side) { o[0] = 0; o[1] = -down; o[2] = 0; if (o.length > 3) o[3] = down; return o; }
+    if (fromUp && up <= side) { o[0] = 0; o[1] = up; o[2] = 0; if (o.length > 3) o[3] = up; return o; }
     // local (gx, gz) -> world through the yaw (world = R(yaw) local: wx = lx c + lz s, wz = -lx s + lz c)
     o[0] = (gx * rec.c + gz * rec.s) * side; o[1] = 0; o[2] = (-gx * rec.s + gz * rec.c) * side;
+    if (o.length > 3) o[3] = gridDepth(S, lx, lz);
     return o;
   }
 
@@ -19802,7 +19824,7 @@ function makeSim(def, world) {
       DMG.sinking = DMG.sunk === null && !!WB.wet && simT - DMG.deepAt <= 4 * HYDRO.WB_WRECK_TAU;
     }
   }
-  const _treeScratch = [], _obstScratch = [], _obstRecs = [], _pen = [0, 0, 0];
+  const _treeScratch = [], _obstScratch = [], _obstRecs = [], _pen = [0, 0, 0, 0];
   // WS-193: the way each node was last pushed out of an obstacle (0 free, 1 up, 2 down, 3 sideways)
   let _obWay = new Uint8Array(0), _obLive = false;
   // the obstacles this frame can touch (G433): the registry's bins round the CG, kept to the shapes
@@ -20112,7 +20134,7 @@ function makeSim(def, world) {
   const NOSE = DRV && typeof genNoseSpec === 'function' ? genNoseSpec(def) : null;
   const NZ = NOSE ? { c: new Float64Array(NOSE.length), im: new Float64Array(NOSE.length), it: new Int32Array(NOSE.length).fill(-2),
                       g: new Float64Array(NOSE.length * 4), gy: new Float64Array(NOSE.length), gs: new Uint8Array(NOSE.length),
-                      arm: new Uint8Array(NOSE.length), node: new Int8Array(n), beam: new Uint8Array(nb), K: new Float64Array(NOSE.length),
+                      arm: new Uint8Array(NOSE.length), ob: new Uint8Array(NOSE.length), node: new Int8Array(n), beam: new Uint8Array(nb), K: new Float64Array(NOSE.length),
                       C: new Float64Array(NOSE.length), wt: new Float64Array(8), sub: 0 } : null;
   let noseArm = false;
   if (NOSE) {
@@ -20139,7 +20161,7 @@ function makeSim(def, world) {
   function KGn0(i) { const mi = def.nodes[i].m; return mi <= 6 ? Math.min(9e4, 2.5e5 * mi) : 1.5e4 * mi; }
   // engine k's nose now: its centre (the spinner's tip less Rn along the engine's own axis - its mass centre to its thrust
   // nodes, which a bent mount tilts) into NZ.g, its body's velocity into _nzV; false for no nose
-  const _nzV = new Float64Array(3);
+  const _nzV = new Float64Array(3), _nzA = new Float64Array(2), _nzO = new Float64Array(3);   // (WS-189: its axis across the ground; noseOb's answer)
   function noseGeo(k) {
     const N = NOSE[k]; if (!N) return false;
     let hx = 0, hy = 0, hz = 0, cx = 0, cy = 0, cz = 0, vx = 0, vy = 0, vz = 0;
@@ -20151,7 +20173,27 @@ function makeSim(def, world) {
     const s = N.Ls - N.Rn, o = k * 4;
     NZ.g[o] = hx + ax * s; NZ.g[o+1] = hy + ay * s; NZ.g[o+2] = hz + az * s; NZ.g[o+3] = N.Rn;
     _nzV[0] = vx; _nzV[1] = vy; _nzV[2] = vz;
+    const ah = Math.sqrt(ax*ax + az*az); _nzA[0] = ah > 1e-6 ? ax / ah : 0; _nzA[1] = ah > 1e-6 ? az / ah : 0;
     return true;
+  }
+  // WS-189: engine k's nose against THE OBSTACLES (walls, houses, parked aeroplanes: _obstRecs) - five points of its circle's
+  // front half at the hub's height, `grow` m further out (the arming's reach), the deepest one that goes out SIDEWAYS: its
+  // depth, the way out in _nzO. A thing the nose would go over or under is the nodes' own
+  function noseOb(k, grow, dt) {
+    const o = k * 4, gx = NZ.g[o], gy = NZ.g[o+1], gz = NZ.g[o+2], R = NZ.g[o+3] + grow, ax = _nzA[0], az = _nzA[1], y0 = gy - _nzV[1] * dt;
+    let best = 0;
+    if (ax === 0 && az === 0) return 0;
+    for (let q = 0; q < 5; q++) {
+      const c = q === 0 ? 1 : q < 3 ? Math.SQRT1_2 : 0, s = q === 0 ? 0 : (q & 1 ? 1 : -1) * (q < 3 ? Math.SQRT1_2 : 1);
+      const x = gx + R * (c * ax - s * az), z = gz + R * (s * ax + c * az);
+      for (const r of _obstRecs) {
+        if (!OBSTACLES.penetration(r, x, gy, z, _pen, y0)) continue;
+        const L = hyp3(_pen[0], _pen[1], _pen[2]) || 1e-6, h = hyp2(_pen[0], _pen[2]) || 1e-6;
+        if (Math.abs(_pen[1]) > 0.5 * L || _pen[3] <= best) continue;
+        best = _pen[3]; _nzO[0] = _pen[0] / h; _nzO[2] = _pen[2] / h;
+      }
+    }
+    return best;
   }
   // ONCE A FRAME: is anything in the nose's reach - a trunk trunkFrame gathered (its circle within the nose's and a frame's
   // travel, its height spanning it), the ground under the disc (DMG-DRIVE's own sample) within half a metre? Then the
@@ -20174,6 +20216,7 @@ function makeSim(def, world) {
         const yb = gyc - Rn;
         if (!NZ.gs[k] || yb - NZ.gy[k] < 0.5 + mgY) { const g = world.terrainH(gx, gz); if (yb - g < mgY) { NZ.arm[k] |= 2; NZ.gy[k] = g; } }
       }
+      if (_obstRecs.length && (noseOb(k, mg, 0) > 0 || noseOb(k, 0, 0) > 0)) NZ.arm[k] |= 4;   // WS-189
       if (NZ.arm[k]) { noseArm = true; DRV.st[k].crushArm++; }   // (the frames it was armed: GATE DMGNOSE's normal operations)
     }
   }
@@ -20182,15 +20225,18 @@ function makeSim(def, world) {
   function nosePass(dt) {
     NZ.sub++;
     for (let k = 0; k < NOSE.length; k++) {
+      NZ.ob[k] = 0;
       const N = NOSE[k]; if (!N || !NZ.arm[k] || !noseGeo(k)) continue;
       const o = k * 4, gx = NZ.g[o], gyc = NZ.g[o+1], gz = NZ.g[o+2], Rn = NZ.g[o+3];
-      let best = 0, nx = 0, ny = 0, nz = 0, onT = false;
+      let best = 0, nx = 0, ny = 0, nz = 0, onT = false, onO = false;
       if (NZ.arm[k] & 1) for (let t = 0; t < _tkN; t++) {
         const q = t * 5, dx = gx - _tk[q], dz = gz - _tk[q+1], d = Math.sqrt(dx*dx + dz*dz) || 1e-6, pen = _tk[q+3] + Rn - d;
         if (pen <= best || gyc - Rn > _tk[q+4] || gyc + Rn < _tk[q+2] - 1) continue;
         best = pen; nx = dx / d; ny = 0; nz = dz / d; onT = true;
       }
       if (NZ.arm[k] & 2) { const pen = NZ.gy[k] - (gyc - Rn); if (pen > best) { best = pen; nx = 0; ny = 1; nz = 0; onT = false; } }
+      // WS-189: an obstacle's side is as hard as a trunk: the same stack, the same core behind it (no bark to dig into)
+      if (NZ.arm[k] & 4) { const pen = noseOb(k, 0, dt); if (pen > best) { best = pen; nx = _nzO[0]; ny = 0; nz = _nzO[2]; onT = true; onO = true; NZ.ob[k] = 1; } }
       if (best <= 0) continue;
       const st = DRV.st[k], keep = st.bladeLost > 0 ? Math.max(0, N.blades - st.bladeLost) / N.blades : 1;
       const vin = -(_nzV[0] * nx + _nzV[1] * ny + _nzV[2] * nz);   // the nose's speed INTO the obstacle
@@ -20210,20 +20256,20 @@ function makeSim(def, world) {
       } else F = Math.max(0, genNoseF(N, c0, keep) - TK_RU * NZ.K[k] * (c0 - best));   // unloaded: a tenth comes back
       if (!(F > 0)) continue;
       if (F > st.crushF) st.crushF = F;
-      st.crush = NZ.c[k]; st.crushOf = N.Dc; st.crushOn = onT ? 'trunk' : 'ground';
+      st.crush = NZ.c[k]; st.crushOf = N.Dc; st.crushOn = onO ? 'obstacle' : onT ? 'trunk' : 'ground';
       if (!DMG.noseAt) noseAt(genNoseLayer(N, NZ.c[k]) || 'spinner', onT ? 'rigid' : 'soft', NZ.c[k], 0);   // NOSE-STRIKE
       // the crush past the spinner reaches the propeller: a prop still turning stops on it (DMG-DRIVE grades the strike:
       // a stoppage, or a separation at a tip faster than its blade takes)
       // (TAXI-STRIKE: a prop that only lost a tip and runs on is stopped by its hub in the ground all the same)
       if (NZ.c[k] > N.layers[0].d1 - 1e-9 && N.layers[0].cone && !eng[k].seized && st.strike !== 'stoppage' && (st.strike !== 'separation' || !onT))
-        propStrike(k, onT ? 'trunk' : 'ground', DRV.sp.R, onT ? 'rigid' : 'soft');
+        propStrike(k, onO ? 'obstacle' : onT ? 'trunk' : 'ground', DRV.sp.R, onT ? 'rigid' : 'soft');
       let fx = F * nx, fy = F * ny, fz = F * nz;
       if (!onT) {                                    // the nose scraping the ground
         const sp = Math.sqrt(_nzV[0]*_nzV[0] + _nzV[2]*_nzV[2]);
         if (sp > 1e-6) { const kf = Math.min(GEN_NOSE.mu * F / sp, N.mT / dt); fx -= kf * _nzV[0]; fz -= kf * _nzV[2];
           if (SCR !== null) scarHit(SCR, n + k, gx, gz, F, _nzV[1], kf * sp * sp, dt); }   // G2357: the nose's furrow
         else if (SCR !== null) scarHit(SCR, n + k, gx, gz, F, _nzV[1], 0, dt);
-      } else {                                       // ...and sliding on the trunk's bark: the crushed cowl and the stopped
+      } else if (!onO) {                             // ...and sliding on the trunk's bark: the crushed cowl and the stopped
         // prop dig in (GEN_NOSE.muBark). Without it a corner hit slid off the trunk with its energy kept and swung the cabin's
         // corner into it (the Cub, 7.5 m/s across: a 7 kN blow on VSNR tore a mount fitting the corner push had not)
         const vt = -_nzV[0] * nz + _nzV[2] * nx;     // the slip along the trunk (the horizontal tangent (-nz, nx))
@@ -20245,7 +20291,7 @@ function makeSim(def, world) {
       for (let j = 0; j < TN.length; j++) {
         const i = TN[j], i3 = i * 3, w = NZ.wt[j];
         f[i3] += fx * w; f[i3+1] += fy * w; f[i3+2] += fz * w;
-        if (tkPush !== null && onT) tkPush[i] += F * w;
+        if (tkPush !== null && onT && !onO) tkPush[i] += F * w;
         if (DMG_ON) {                                // G4101: the nose's mark (the record only: no force, no state the step reads)
           let sx = _nzV[0], sy = _nzV[1], sz = _nzV[2];
           if (onT) { const vt = -sx * nz + sz * nx; sx = -vt * nz; sy = 0; sz = vt * nx; } else sy = 0;
@@ -20254,7 +20300,7 @@ function makeSim(def, world) {
         }
       }
       cIx += fx * dt; cIy += fy * dt; cIz += fz * dt;
-      if (onT) _tkHits++;
+      if (onT && !onO) _tkHits++;
     }
   }
   // THE TRUNK PAIR q IS THE NOSE'S (G2013): its member inside an engine's nose - both ends in the engine's body (the crankcase
@@ -22922,6 +22968,7 @@ function makeSim(def, world) {
     // (No contact friction: a Coulomb 0.3 here was tried and cut, 8 Dec - the float rows pass without it, and GATE
     // OBSTACLE's wall row rebounded harder with it, 6.8 against master's 5.5 m/s: the way out alone is the fix)
     out.obst = 0;
+    if (noseArm) for (let k = 0; k < NOSE.length; k++) out.obst += NZ.ob[k];   // WS-189: a nose on an obstacle (its engine's nodes are skipped below)
     if (_obstRecs.length) {
       if (_obWay.length < n) _obWay = new Uint8Array(n);
       for (let i = 0; i < n; i++) {
@@ -22933,7 +22980,30 @@ function makeSim(def, world) {
           const px = _pen[0], py = _pen[1], pz = _pen[2], L = hyp3(px, py, pz) || 1e-6;
           const nx = px / L, ny = py / L, nz = pz / L;
           const vn = v[i3]*nx + v[i3+1]*ny + v[i3+2]*nz;               // the velocity into the thing, damped; the rest kept
-          const fk = KTn[i] * L - (vn < 0 ? CTn[i] * vn : 0);
+          // WS-189: out through the SIDE as out of a trunk - the ground's spring on the depth behind the drawn face and its damper
+          // both ways, never pulling (the woodland's KTn on the whole cell's way out, hardly damped, threw the aeroplane back at
+          // three quarters of its speed). An engine's own nodes behind a nose on an obstacle are the nose's (noseIn's rule);
+          // up and down, a top ridden, as they were - and all of it with the damage off (params.damage === false keeps its bits: with
+          // no crush and no set the harder contact gave back 4.84 of 8 m/s, the old one 1.80)
+          const side = ny < 0.5 && ny > -0.5;
+          if (side && NOSE && NZ.node[i] && NZ.ob[NZ.node[i] - 1] && noseArm) { if (!way) way = 3; out.obst++; continue; }
+          // (No crush give-back per node here, the trunk's TK_RU: tried 10 Dec - the wall row as it was, 2.93 against 2.91 m/s, and the
+          // Petrel drifting beam-on into the float put a hull node 4 cm over its deck, GATE OBSTACLE 6)
+          // (REDS 22-23 Dec, on the hp-test-3 cut, Deform's law: the side spring is PROGRESSIVE on the node's true depth d
+          // (29_obstacles penPieces, rule 1): min(KGn, 2.5 KTn (1 + d / 0.10 m)). With KGn the Super Petrel drifting beam-on into
+          // the float (GATE OBSTACLE 6) sat on a knife-edge: it rolls ~5 deg away from the float and its near chine passes over
+          // the deck's edge - 0.06 m over at 1.5 m/s once engrows-1 (WS-425) lightened its Rotax 58 -> 52.7 kg, ok at 1.25 and
+          // 1.75; no side push ever had an upward part (a traced probe). Soft at the first touch (what lets the hull settle off
+          // the edge), KGn again a few cm in (what holds the nose out of the wall at a high throttle). Swept on the cut, drift
+          // 1.0-2.0 m/s and the wall held at throttle 0.30-0.45 (claude/reds-ws189-probe, JOBs reds-ws189-v-1 .. -pd12):
+          // the damper inward only, half CGn, a damper x1.5-2 and KTn x1.5-2 each failed a row at some drift; a FIXED cap
+          // 2.25-3 KTn held every drift but let the nose too deep into the wall at 0.40-0.45 (2.5: 12.4 cm against KGn's 8.4).
+          // The band, every row at every drift and throttle: d0 <= 5 cm = the chine over the deck at 1.5 m/s (KGn's knife-edge
+          // again); 6.5, 8, 10 and 12 cm all hold; no upper edge found by 12 cm (its limit, a large d0, is the fixed 2.5 KTn
+          // that fails the wall). 10 cm, the middle: the wall 2.51/5.87/7.33/8.53 cm at 0.30-0.45 (KGn 2.36/5.60/7.16/8.38),
+          // the keel 7.0-11.2 cm into the float (KGn 6.6-10.9), the throw-back 2.22-3.54 m/s = KGn's, the lower-wing row 0.24 at
+          // 1.0 m/s = KGn's. A light node whose 2.5 KTn (1 + d/d0) passes KGn keeps KGn itself)
+          const fk = side && DMG_ON ? Math.max(0, Math.min(KGn[i], 2.5 * KTn[i] * (1 + _pen[3] / 0.10)) * _pen[3] - CGn[i] * vn) : KTn[i] * L - (vn < 0 ? CTn[i] * vn : 0);
           f[i3] += fk*nx; f[i3+1] += fk*ny; f[i3+2] += fk*nz;
           cIx += fk * nx * dt; cIy += fk * ny * dt; cIz += fk * nz * dt;
           if (ny > 0.5) way = 1; else if (ny < -0.5) { if (way !== 1) way = 2; } else if (!way) way = 3;
@@ -31169,6 +31239,17 @@ function makePilot(sim, def, world, opts) {
     : clamp((A.bankLim ?? 0.30) * ST.bank, 0.15, 0.55);
   const Rturn = VTurn * VTurn / (9.81 * Math.tan(bankLim));
   const lookC = A.lookCruise ?? 150, lookA = A.lookAppr ?? 100;
+  // REDS 9 Dec (GATE ENGCONFIG 5, the quad): THE L1 PERIOD KEEPS CLEAR OF THE BANK'S OWN TIME. pathFollow's L1 law closes
+  // with a period of pi sqrt2 L1 / V (Park), 17.8 s at the fleet's 4 s of ground speed - fine while the bank reverses
+  // well inside it. The quad (four engines out on the wing, bankSlew 0.13 = 0.05 wRoll) needs 2 bankLim / bankSlew =
+  // 6.15 s to reverse its bank: 2.9 of them a period, and it S-turned +-40 deg at the bank limit for the whole downwind
+  // (L1 5-8 s levelled it at t+24-29 s, so did bankSlew x2). The period is held to at least 3.5 reversals: every file
+  // in builds/ and tools/fixtures/ reverses in 5.06 s or less (the STOL C172 4.55) and keeps 4.0 exactly; the sesqui as
+  // the game JOINS it takes 5.37 s, so 4.23 (20 Dec: w2 > w2 in calm and 8 kt, flown the same within noise). tau reads the
+  // CARD's A.bankLim, not the flown bankLim (x ST.bank, PRF.bankK) - on purpose: conservative, and the fleet stays bit for
+  // bit (an Expert's ST.bank would push a slow-rolling card past 4.0). Not the inner loop either: bankSlew 0.13 IS the
+  // quad's roll inertia (* Pilot's review 9 Dec)
+  const l1T = Math.max(4.0, 3.5 * (2 * (A.bankLim ?? 0.30) / (A.bankSlew ?? 0.18)) / (Math.PI * Math.SQRT2));
   const windAt = (a, h) => {
     if (!world || !world.wind) return [0, 0];
     const wv = world.wind(a.x, (a.elev || 0) + (h || 30), a.z, ap.t);
@@ -32490,7 +32571,7 @@ function makePilot(sim, def, world, opts) {
       let L = pathLocate(airPath, airPathI, cg[0], cg[2]);
       const P = airPath.pts;
       const Vg2 = Math.max(o_.Vg ?? Vg, 8);
-      const L1 = Math.max(60, 4.0 * Vg2);
+      const L1 = Math.max(60, l1T * Vg2);   // l1T: 4.0, longer only for a bank slower than the fleet's (above)
       // P1 (found on the A3 cross-countries: every archetype flew away
       // from the strip for 900 s): the locate window is 60 points (300 m)
       // about the last index — an aeroplane that left the path during the

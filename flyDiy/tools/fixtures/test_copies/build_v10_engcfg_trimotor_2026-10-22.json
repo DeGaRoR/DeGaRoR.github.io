@@ -126,6 +126,11 @@
    "rodY": 0,
    "rodD": 0.12,
    "rodIncl": 0,
+   "rodRootAft": 0,
+   "rodSocket": 0,
+   "rodSocketLen": 0.12,
+   "rodSocketGap": 0.012,
+   "rodSocketWall": 0.33,
    "boomTwin": 0,
    "boomX": 1.2,
    "boomWf": 0.16,
@@ -149,6 +154,7 @@
    "aeroAftTip": 0.5,
    "aeroAftShape": 0,
    "aeroAftEdge": 0.6,
+   "aeroAftOver": 0,
    "crestH": 0,
    "crestAt": 0.55,
    "crestLoops": 1,
@@ -419,6 +425,7 @@
    "finVentralC": 0.6,
    "finVentralZ": 0.08,
    "finVentralTip": 0.35,
+   "finVentralShape": 0,
    "finCutGap": 0.012,
    "finSolid": 1,
    "finThick": 0.06,
@@ -426,6 +433,7 @@
    "tailRimN": 4,
    "finFillet": 0.035,
    "finCons": 0,
+   "finDorsalTube": 0,
    "finDorsal": 1,
    "finRootGuard": 1,
    "finKeel": 1,
@@ -502,6 +510,8 @@
    "whCap": 1,
    "whValve": 1,
    "whBrake": 0,
+   "brkHold": 0,
+   "whSlick": 0,
    "whBulge": 1,
    "beamAng": 62,
    "beamW": 0.075,
@@ -618,6 +628,11 @@
    "bpInterZ": 0,
    "bpWires": 1,
    "bpWireD": 5,
+   "bpStrutK": 1,
+   "bpCabDraw": 1,
+   "bpCabPylon": 0,
+   "bpPylonZ": 0,
+   "bpPylonLen": 0,
    "wingOn": 1,
    "wgSpan": 11,
    "wgChord": 1.6,
@@ -625,6 +640,16 @@
    "wgTipX": 0,
    "wgCrankChord": 1.6,
    "wgCrankX": 0,
+   "wgPlan": 0,
+   "wgPlanAxis": 0.3,
+   "radMode": 0,
+   "radX": 0.75,
+   "radAt": 0.35,
+   "radLen": 1.3,
+   "radW": 0.42,
+   "radH": 0.24,
+   "radFlap": 8,
+   "radOilK": 0.55,
    "wgDihedral": 3,
    "wgIncidence": 1.5,
    "wgWashout": 1.5,
@@ -652,6 +677,14 @@
    "wgAilSpan": 0.38,
    "wgAilChord": 0.22,
    "wgCons": 0,
+   "wgSlat": 0,
+   "wgSlatSpan": 1,
+   "wgVG": 0,
+   "wgFence": 0,
+   "wgCuff": 0,
+   "wgCuffSpan": 0.4,
+   "wgDroop": 0,
+   "wgFowlerGrow": 0,
    "w2On": 0,
    "w2Pos": 2,
    "w2ParaH": 0.45,
@@ -661,6 +694,8 @@
    "w2Chord": 1.6,
    "w2ChordTip": 1.6,
    "w2TipX": 0,
+   "w2Plan": 0,
+   "w2PlanAxis": 0.3,
    "w2CrankAt": 0,
    "w2CrankChord": 1.6,
    "w2CrankX": 0,
@@ -691,6 +726,15 @@
    "engNacAt": 0.35,
    "engNacAt2": 0.62,
    "engPylonH": 0.3,
+   "engPylonFair": 0,
+   "engPylonForm": 0,
+   "engPylonAt": 0,
+   "engPylonAft": 0.15,
+   "engPylonFwd": 0,
+   "engFinAt": 0.55,
+   "engFinFwd": 0,
+   "engNacOver": 0,
+   "engNacLift": 0,
    "engBlockZ": 0,
    "engBlockY": 0,
    "engAim": 0,
@@ -744,6 +788,7 @@
    "eng_intake": 1,
    "eng_exStyle": 1,
    "eng_exDrop": 1.5,
+   "eng_exPair": 0,
    "eng_exOut": 0,
    "eng_exAim": 0,
    "eng_exOutX": 0,
@@ -835,13 +880,13 @@
    "cw_ductFlare": 0,
    "cw_scoopOn": 1,
    "cw_scoopZ": 0,
-   "cw_scoopLen": 0.22,
-   "cw_scoopW": 0.065,
-   "cw_scoopH": 0.055,
+   "cw_scoopLen": 0.432,
+   "cw_scoopW": 0.165,
+   "cw_scoopH": 0.135,
    "cw_scoopSq": 0.5,
    "cw_scoopDrop": 0.7,
    "cw_scoopRake": 0.18,
-   "cw_scoopAp": 0.68,
+   "cw_scoopAp": 0.9,
    "cw_scoopLipH": 0.011,
    "cw_scoopLipDepth": 0.032,
    "cw_scoopDuct": 0.125,
@@ -930,16 +975,13 @@
    "pedalH": 0.18,
    "pedalSpread": 0.1,
    "pedalAngle": 25,
-   "dumOn": 1,
-   "dumSize": 1,
-   "dumElbows": 0.08,
-   "dumKnees": 0,
-   "dumRecline": 0,
-   "dumMarkers": 1,
-   "pilotWho": 0,
-   "copWho": 0,
-   "dumFist": 0.5,
-   "dumIdle": 1,
+   "pilOn": 1,
+   "pilElbows": 0.08,
+   "pilKnees": 0,
+   "pilRecline": 0,
+   "cabWho": 0,
+   "pilFist": 0.5,
+   "pilIdle": 1,
    "swMaster": 0,
    "swAlt": 0,
    "swAvionics": 0,
@@ -948,12 +990,13 @@
    "paxFeetY": 0,
    "paxFeetX": 0.14,
    "paxIdle": 1,
-   "dumHandGrip": 0.075,
-   "dumHandsApart": 0,
-   "dumFistL": 0.5,
-   "dumFistR": 0.5,
-   "dumGripL": 0.075,
-   "dumGripR": 0.075,
+   "pilHandGrip": 0.075,
+   "pilStickFwd": 0,
+   "pilHandsApart": 0,
+   "pilFistL": 0.5,
+   "pilFistR": 0.5,
+   "pilGripL": 0.075,
+   "pilGripR": 0.075,
    "cabOcc": 0,
    "paxOcc1": 0,
    "paxOcc2": 0,
@@ -963,7 +1006,6 @@
    "flapX": 0,
    "flapZ": 0,
    "paxSeatZ": 0,
-   "paxSize": 1,
    "paxRecline": 0,
    "fltPreset": 15,
    "fltDetail": 1,
@@ -988,6 +1030,7 @@
    "fltFlare": 4,
    "fltMass": 27.200000000000003,
    "fltSpreadAft": 0.36,
+   "fltStyle": 0,
    "fltZ": 0,
    "fltDrop": 0.55,
    "fltInc": 0,
@@ -995,7 +1038,14 @@
    "fltStrutR": 0.018,
    "fltWires": 1,
    "fltStrutAng": 55,
+   "fltFrontRing": 0,
    "fltSpread": 1,
+   "fltBoard": 0,
+   "fltKit": 0,
+   "fltKitPrevD": 0,
+   "fltKitPrevN": 0,
+   "fltKitPrevMat": 0,
+   "fltKitPrevPitch": -1,
    "acc_fuelCap_sL": 0,
    "acc_fuelCap_lv": 0,
    "acc_fuelCapWing_sL": 0,
@@ -1039,7 +1089,9 @@
    "acc_grabHandle_sL": 0,
    "acc_grabHandle_lv": 0,
    "acc_tieDownTail_sL": 0,
-   "acc_tieDownTail_lv": 0
+   "acc_tieDownTail_lv": 0,
+   "cw_scoopFollow": 1,
+   "cw_scoopHold": 0.33
   },
   "wings": [
    {
@@ -1058,8 +1110,11 @@
      "dy": 0
     },
     "tipX": 0,
+    "plan": null,
+    "planAxis": null,
     "panels": 3,
     "cabaneH": null,
+    "tipShape": null,
     "crankAt": 0,
     "crankChord": null,
     "crankX": null,
@@ -1071,6 +1126,7 @@
      1.15,
      1.49
     ],
+    "stol": null,
     "material": null,
     "xLE": 0.6177499999999997,
     "yRoot": 0.7296178709043767
@@ -1079,6 +1135,9 @@
   "bracing": {
    "type": "strut",
    "struts": 2,
+   "section": null,
+   "jury": null,
+   "wireSection": null,
    "cabane": "N",
    "interplane": "none",
    "interplaneAt": 0.62,
@@ -1126,8 +1185,8 @@
      "dx": 0,
      "dy": 0
     },
-    "x": 0.011293968255324138,
-    "y": 0.8813408843646888,
+    "x": 0.011293967634442126,
+    "y": 0.8813408968447609,
     "z": 1.9249999999999998,
     "sound": {
      "cyl": 4,
@@ -1144,8 +1203,8 @@
      "dx": 0,
      "dy": 0
     },
-    "x": 0.011293968255324138,
-    "y": 0.8813408843646888,
+    "x": 0.011293967634442126,
+    "y": 0.8813408968447538,
     "z": 1.9249999999999998,
     "sound": {
      "cyl": 4,
@@ -1331,7 +1390,7 @@
    }
   },
   "fuel": {
-   "litres": 45,
+   "litres": 54,
    "tank": "nose"
   },
   "systems": {
@@ -1354,16 +1413,6 @@
    "look": {
     "bezel": "plastic",
     "sw": "toggle"
-   },
-   "lights": {
-    "nav": 3,
-    "beacon": 1,
-    "taxi": 1,
-    "land": 1,
-    "flood": 1,
-    "pedal": 1,
-    "pax": 3,
-    "instr": 1
    }
   },
   "paint": {
@@ -1387,6 +1436,34 @@
     "dia": 0.17
    }
   },
+  "cooling": {
+   "face": 0.06711,
+   "scoop": 0.05362,
+   "scoopAlt": 0.05362,
+   "scoopRev": 0,
+   "nacInlet": 0,
+   "exit": 0,
+   "gills": 0,
+   "units": [
+    {
+     "aft": 0,
+     "k": 1,
+     "turned": 0
+    },
+    {
+     "aft": 0,
+     "k": 0.11823305430598326,
+     "turned": 0
+    },
+    {
+     "aft": 0,
+     "k": 0.11823305430598326,
+     "turned": 0
+    }
+   ],
+   "headsOut": 0,
+   "headsAll": 0.09665
+  },
   "tail": {
    "hSpan": 2.6496656489372254,
    "hChord": 0.8149789602104058,
@@ -1399,8 +1476,11 @@
    "vRootDrop": 0,
    "Sh": 2.15942175547609,
    "Sv": 1.2039995420148555,
+   "ctl": null,
+   "stabUp": null,
+   "stabDn": null,
    "hTaper": 0.5505598423927262,
-   "vTaper": 0.47686486988917876,
+   "vTaper": 0.5339484236420776,
    "dorsal": {
     "area": 0.14387090714383105,
     "len": 0.34,
@@ -1430,21 +1510,6 @@
     "dx": 0
    }
   },
-  "outfit": {
-   "seats": "sling",
-   "drawn": {
-    "board": 0.3543,
-    "dash": 0.3667,
-    "shoulder": 0.625,
-    "door": 0,
-    "floor": 0.6166,
-    "console": 0
-   },
-   "ctl": {
-    "stations": 2,
-    "kind": "stick"
-   }
-  },
   "v": 10,
   "meta": {
    "name": "Garage Special",
@@ -1466,21 +1531,36 @@
    "vessels": [
     {
      "bay": "nose",
-     "capacity": 45,
-     "along": -0.15104165931092153,
-     "lv": 0.5178571428571428,
+     "capacity": 54,
+     "along": -0.1975,
+     "lv": 0.5208,
      "rot": 0,
-     "form": "box",
+     "form": "deck",
      "dims": {
-      "L": 0.262,
-      "W": 0.864,
-      "H": 0.234
+      "L": 0.205,
+      "W": 1.043,
+      "H": 0.326,
+      "profile": [
+       1,
+       0.99,
+       0.981,
+       0.962,
+       0.934,
+       0.898,
+       0.847,
+       0.783,
+       0.688
+      ]
      },
      "finish": null,
      "hue": null,
-     "tint": null
+     "tint": null,
+     "fit": "auto"
     }
    ]
+  },
+  "outfit": {
+   "seats": "sling"
   },
   "cowl": {
    "fillet": 0.1,

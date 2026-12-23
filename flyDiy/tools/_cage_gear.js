@@ -2135,7 +2135,9 @@ function doorBuild(P, fit, mech, swing, ctx, group, FS, AF, KT, CM) {
       wingF.push(f);
     }
   });
-  const darkM = (window.CAGE_MAT_OF && window.CAGE_MAT_OF('wheelWell')) || GG.gearMat('dark');
+  // (the doors' dark backs are a Bag mesh with no aStruct: the well's material on the surface branch 0, asked by name -
+  //  _cage_ui.js matOf, 8 Dec: the branch is in the key, or the cage's fielded wheelWell slot and this one swap by build order)
+  const darkM = (window.CAGE_MAT_OF && window.CAGE_MAT_OF('wheelWell', undefined, 0)) || GG.gearMat('dark');
   // each unit's LEG DOOR SHARE, its stowed plan footprint (u, v) = (z, -x): the leg from its trunnion and the wheel's half
   // on the trunnion's side of the axle, short of it by a fifth of the radius (GR, the user: "you put the whole part of
   // the cut on top of the wheel, of course, then the wheel wouldn't be able to roll because that would hit the ground ...
@@ -4448,7 +4450,7 @@ PAGE.post = ctx => {
         const bx = new THREE.BoxGeometry(w.max[0] - w.min[0], w.max[1] - w.min[1], w.max[2] - w.min[2]);
         const ls = new THREE.LineSegments(new THREE.EdgesGeometry(bx), lm);
         ls.position.set((w.min[0] + w.max[0]) / 2, (w.min[1] + w.max[1]) / 2, (w.min[2] + w.max[2]) / 2);
-        ls.renderOrder = 999; wg.add(ls); bx.dispose();
+        ls.renderOrder = 999; ls.userData.noPick = true; wg.add(ls); bx.dispose();   // WS-556: a design aid drawn over everything, never a click target
       }
       group.add(wg);
     }

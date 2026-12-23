@@ -195,7 +195,9 @@ console.log('4. the solver stops at a wall');
     for (let f = 0; f < 120; f++) sim.step(1 / 60);
     const c0 = sim.cgPos();
     sim.ctl.thr = 1;
-    let fx = 0, fz = 0, stood = false, maxNose = -Infinity, maxObst = 0, bad = false, along = 0, vmax = 0;
+    let fx = 0, fz = 0, stood = false, maxNose = -Infinity, maxObst = 0, bad = false, along = 0, vmax = 0, vIn = null, back = 0, uP = 0, M = 0;
+    for (let i = 0; i < sim.n; i++) M += sim.m[i];
+    const cgV = () => { let u = 0; for (let i = 0; i < sim.n; i++) u += sim.m[i] * (sim.v[i * 3] * fx + sim.v[i * 3 + 2] * fz); return u / M; };   // the whole aeroplane's speed INTO the wall
     const noseOf = () => { let m = -Infinity; for (let i = 0; i < sim.n; i++) { const a = (sim.p[i * 3] - c0[0]) * fx + (sim.p[i * 3 + 2] - c0[2]) * fz; if (a > m) m = a; } return m; };
     for (let f = 0; f < 14 * 60; f++) {
       sim.step(1 / 60);
@@ -206,11 +208,13 @@ console.log('4. the solver stops at a wall');
         if (wall) reg.add({ x: c0[0] + fx * (D + 4), z: c0[2] + fz * (D + 4), yaw: Math.atan2(fx, fz), y0: strip.elev, shape: OB.box(8, 30, 5, 1.0), tag: 'wall' });
         sim.ctl.thr = 0.35;   // enough to keep rolling on the ground, not to fly
       }
-      if (stood) { maxNose = Math.max(maxNose, noseOf()); maxObst = Math.max(maxObst, sim.out.obst || 0); along = dx * fx + dz * fz; vmax = Math.max(vmax, sim.out.V || 0); }
+      if (stood) { maxNose = Math.max(maxNose, noseOf()); maxObst = Math.max(maxObst, sim.out.obst || 0); along = dx * fx + dz * fz; vmax = Math.max(vmax, sim.out.V || 0);
+        const u = cgV(); if (vIn === null && sim.out.obst > 0) vIn = uP; if (vIn !== null) back = Math.max(back, -u); uP = u; }
       if (stood && sim.wheelsOnGround && sim.wheelsOnGround() === 0 && !wall) { sim.ctl.thr = 0; }
     }
     // (T41b: the speed split against the wall - INTO / away from it along the run's line, and ALONG its face)
-    return { bad, stood, maxNose, maxObst, along, speed: Math.hypot(sim.v[0], sim.v[2]), vN: Math.abs(sim.v[0] * fx + sim.v[2] * fz), vT: Math.abs(-sim.v[0] * fz + sim.v[2] * fx), vmax };
+    const nose = ((sim.damage ? sim.damage().drive : null) || [])[0] || {};
+    return { vIn, back, crush: nose.crush || 0, crushOn: nose.crushOn || null, bad, stood, maxNose, maxObst, along, speed: Math.hypot(sim.v[0], sim.v[2]), vN: Math.abs(sim.v[0] * fx + sim.v[2] * fz), vT: Math.abs(-sim.v[0] * fz + sim.v[2] * fx), vmax };
   };
   const hit = run(true), free = run(false);
   yes(!hit.bad && !free.bad && hit.stood && free.stood, 'both runs finite and rolling (' + free.vmax.toFixed(1) + ' m/s at the most)');
@@ -222,6 +226,19 @@ console.log('4. the solver stops at a wall');
   // the wall (master: 7.25 m/s back - a near-elastic rebound, the old rigid nose); it stays against it and, under its
   // third of throttle, rolls along the face. The row holds what the wall is for: no rebound and no push-through
   yes(hit.vN < 1.5, 'against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (' + hit.vN.toFixed(2) + ' m/s into / off the wall; along its face ' + hit.vT.toFixed(2) + ' m/s, reported)');
+  // WS-189 (* Deform, 10 Dec): THE WORST SPEED BACK, not the last frame's - an aeroplane thrown back at 5.7 m/s had stopped again by then.
+  // What a real one does, INFERRED (no test of this case was found): cars into a fixed barrier at 4.3-15.2 m/s come back at 0.33 of
+  // their speed from light hits, about 0.15 once the crush passes 0.2 m (SAE 2010-01-0069, its abstract only) - 1.2 to 2.6 m/s of
+  // this 7.9. And the nose folds: full-scale steel-tube two-seaters met 26-33 g at the cabin floor at any speed from 42 to 60 mph
+  // (NACA TN 2991; a sloped EARTH bank, not a wall), which stops 7.9 m/s in no less than 0.10-0.12 m.
+  // A READ LINE, NOT A ROW YET (A0, 15 Dec, option a): the wall's own push is fixed here (29_obstacles: the depth behind the drawn
+  // face, not a whole cell's way out: 6.0 -> 2.9 m/s back, the nose crushes its 43 cm), and what is left is the FRONT FRAME as a
+  // spring - the fabric-tube fuselage rows sit ~12x under EA/L (60_gen_spec), so they store ~12x the energy and give it back (the
+  // 10 Dec ledger: 1820 J in stretched members at standstill); even master's damage-off contact comes back at 1.8. Owner * Deform,
+  // WS-189 PART 2 (the frame's give-back: a fleet proposal, every crash moves, no code before the user's yes). When part 2 lands this
+  // line becomes the row at 1.5 m/s; it is never a row at whatever number it reads today
+  console.log('  (read, WS-189 part 2: no limit yet; the target 1.5) the wall throws it back: in at ' + (hit.vIn === null ? '-' : hit.vIn.toFixed(2)) + ' m/s, the worst speed back ' + hit.back.toFixed(2) + ' m/s');
+  console.log('  (read, no limit) the nose crushed ' + (hit.crush * 100).toFixed(1) + ' cm on ' + hit.crushOn);
 }
 
 console.log('5. the world');

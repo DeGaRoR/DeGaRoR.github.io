@@ -11,7 +11,8 @@
 // The beta: beta.html -> index.html?beta=1, remembered as localStorage flydiy.beta (welcome.js's menu, garage.js isBeta).
 // Boots of the real garage (tools/plane_shot.js, SwiftShader, a fresh profile each; plane_shot's page is a rig, so the
 // first-load Cub is asked with ?firstcub=1):
-//   BETA (?beta=1)   the mode menu holds only Sandbox and Settings; the plane list is EXACTLY builds/lists/official_planes.json's
+//   BETA (?beta=1)   the mode menu is the normal one minus Story (USER 23 Dec; was Sandbox + Settings only), its below-minimum
+//                    warning included; the plane list is EXACTLY builds/lists/official_planes.json's
 //                    rows, in its order; every picker empty of the rest: no candidates, no official pool (New Plane's
 //                    pools); the fresh profile opened the plane list's row 1 itself (its file); every beta row's thumbnail
 //                    and hero resolve on the live paths; the plaque's Retake picture shoots the stand as the row's picture
@@ -93,7 +94,13 @@ const PROBE = String.raw`(async () => {
   try {
     if (WE && WE.menu) { WE.menu(); await W(400);
       out.menu = [...document.querySelectorAll('#welcome .wmode')].map(b => b.dataset.mode);
-      const o = document.getElementById('welcome'); if (o) o.remove(); }
+      const o = document.getElementById('welcome'); if (o) o.remove();
+      // WS-574 / BETA-MENU (USER 23 Dec): a machine below the full game's minimum (decide's below: the HP's Intel, a base Mac)
+      // sees the warning and the greyed rows on this page too - the menu opened once more on such a decision, then put back
+      const was = WE.decision;
+      try { WE.decision = Object.assign({}, was || {}, { below: 'Intel integrated graphics' }); WE.menu(); await W(400);
+        out.lowWarn = !!document.querySelector('#welcome .wwarn'); out.lowDim = [...document.querySelectorAll('#welcome .wmode.wdim')].map(b => b.dataset.mode);
+        const o2 = document.getElementById('welcome'); if (o2) o2.remove(); } finally { WE.decision = was; } }
   } catch (e) { out.menuErr = String(e); }
   try { localStorage.removeItem('flydiy.beta'); } catch (e) {}   // (the rig's profile left as the normal page)
   return out;
@@ -148,8 +155,12 @@ console.log('BETA the beta boot (?beta=1)');
   if (ok(P, 'BETA: the garage booted in beta and the probe ran', P ? '' : tail)) {
     ok(P.beta === true, 'BETA: the page is the beta (?beta=1 / flydiy.beta)');
     const menu = P.menu || [];
-    ok(menu.length === 2 && menu.includes('sandbox') && menu.includes('settings'),
-      'BETA: the mode menu holds only Sandbox and Settings (story, career, garage-only, mission editor hidden)', JSON.stringify(menu) + (P.menuErr ? ' ' + P.menuErr : ''));
+    // BETA-MENU (USER 23 Dec: "Hotfix the beta. The rule is that it's the normal menu minus the story button"; re-pinned from the
+    // 3 Dec rule, "the mode menu holds only Sandbox and Settings"): Lab, Sandbox and Settings, no Story
+    ok(menu.length === 3 && menu.includes('lab') && menu.includes('sandbox') && menu.includes('settings') && !menu.includes('story'),
+      'BETA: the mode menu is the normal one minus Story (Lab, Sandbox, Settings; USER 23 Dec)', JSON.stringify(menu) + (P.menuErr ? ' ' + P.menuErr : ''));
+    ok(P.lowWarn === true && (P.lowDim || []).join() === 'sandbox',
+      'BETA: below the minimum the beta warns and greys Sandbox as the normal menu does (the Lab first; USER 23 Dec, WS-574)', 'warn ' + P.lowWarn + ', greyed ' + JSON.stringify(P.lowDim) + (P.menuErr ? ' ' + P.menuErr : ''));
     const want = (P.file || []).filter(n => !(P.deleted || []).includes(n));
     ok(Array.isArray(P.list) && JSON.stringify(P.list) === JSON.stringify(want),
       'BETA: the plane list (Fleet, New Plane\'s real planes) is exactly official_planes.json\'s rows, in its order', 'list ' + JSON.stringify(P.list) + ' / file ' + JSON.stringify(want));
