@@ -1,1 +1,65 @@
-PARTIAL ninefl-5m on master 8dec759d6: gates running (9/13 jobs at 03:29Z); no verdicts yet.
+DONE ninefl-5m on master 8dec759d6: PASS 3 / FAIL 2 / NO VERDICT 0 (of 5; NINESTRIPS not on master)
+
+per gate, from each gate's own GATE line(s) in run.log:
+  WS109     PASS (4 shards: PASS; PASS; PASS; PASS)
+  STOL      PASS
+  ALTIPORT  FAIL (4 shards: FAIL (2); FAIL (2); FAIL (4); PASS)
+  PILOT     PASS (3 shards: PASS; PASS; PASS)
+  TAKEOFF   FAIL
+  NINESTRIPS: not on master (no such gate id at 8dec759d6)
+run.log ends: BATTERY: FAIL — never deliver red. (the runner's exit 1)
+
+FAIL rows on master, word for word:
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 194 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.909909893821}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 1 nodes))
+  FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":961,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
+
+BY-NAME COMPARISON with ninefl-5 (the card e7f7f0e1b; claude/ci-results-ninefl-5, ci/ninefl-5/run.log; its TOTALS 1 PASS / 5 FAIL).
+A check is matched by its name: the row's text before its detail in '  (...)' or after ' — '. Run times are not part of any row.
+
+WS109: master PASS; PASS; PASS; PASS | card PASS; FAIL (2); PASS; PASS
+  only on the card:
+    FAIL 4 jodel:w4:student never rolls back more than 3 m
+  only on the card:
+    FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
+NINESTRIPS: master not on master (no such gate id at 8dec759d6) | card PASS; PASS; PASS; FAIL (1); PASS; PASS; PASS; PASS; PASS; PASS
+  only on the card:
+    FAIL stol w17 8/250 a: stopped on it, no fault  (off-strip: the landing roll left w17's box)
+STOL: master PASS | card FAIL
+  only on the card:
+    FAIL a shorter lift-off run (126.6 vs 105.5 m)
+ALTIPORT: master FAIL (2); FAIL (2); FAIL (4); PASS | card FAIL (2); FAIL (1); FAIL (4); FAIL (1)
+  on both (identical):
+    FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  on both (same check, the detail differs):
+    master: FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+    card:   FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.3 m MSL, 1387.8 m out (112.4 m over the strip's highest ground; the circuit 305 m))
+  on both (same check, the detail differs):
+    master: FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+    card:   FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.2 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.1 m/s for 18.3) but committed - landing it)
+  on both (identical):
+    FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+  on both (same check, the detail differs):
+    master: FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":961,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+    card:   FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box)
+  on both (same check, the detail differs):
+    master: FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+    card:   FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":278,"sink":-2.78,"V":33.6,"offCentre":17.6,"pastAim":43,"k":1,"three":false,"onStrip":true,"tdIn":53,"stopLeft":3}, faults off-strip: the landing roll left tw_ski's box)
+  on both (same check, the detail differs):
+    master: FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
+    card:   FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.9 m MSL, 1677.1 m out)
+  only on the card:
+    FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)b: the run fits the 333.7 m strip from its top end with 10 m to spare (the pilot lines up 36 m below the top: Pilot's)  (327.4 m)
+  only on master:
+    FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 194 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.909909893821}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 1 nodes))
+PILOT: master PASS; PASS; PASS | card PASS; PASS; PASS
+TAKEOFF: master FAIL | card FAIL
+  on both (same check, the detail differs):
+    master: FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+    card:   FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -19.3 m past an end

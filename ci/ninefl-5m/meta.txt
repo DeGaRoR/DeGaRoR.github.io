@@ -1,0 +1,12 @@
+job: ninefl-5m (Pilot: the master side of ninefl-5 (e7f7f0e1b), to compare by name; the whole log kept)
+ref: master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; git rev-parse HEAD (fresh detached worktree, the one reds-jp7-metal-1 used and restored, git status clean but ci/ before the build): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+build (from flyDiy/): node tools/build.js  exit 0  UTC 2026-12-23T02:54:48Z -> 2026-12-23T02:54:50Z; not committed
+Pilot's command as sent:
+  node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=WS109,NINESTRIPS,STOL,ALTIPORT,PILOT,TAKEOFF > run.log 2>&1
+CHANGE (WORKER-4's, checked here too): NINESTRIPS is not a gate on master 8dec759d6 (grep NINESTRIPS tools/run_gates.js: 0; tools/_ninestrips_check.js absent), and master's run_gates.js exits 2 on an unknown --only id, so it was dropped. Command run (from flyDiy/):
+  node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=WS109,STOL,ALTIPORT,PILOT,TAKEOFF > run.log 2>&1
+  UTC 2026-12-23T02:54:53Z -> 2026-12-23T03:41:27Z; EXIT=1
+ws553-a3 (about 15 min, light) ran beside it, as asked.
+the comparison: compare_by_name.py (committed here) over this run.log and the card's ci/ninefl-5/run.log from origin/claude/ci-results-ninefl-5
+nproc: 4
+node -v: v22.24.0
