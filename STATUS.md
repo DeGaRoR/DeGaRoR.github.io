@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T07:57:08Z)
+# WORKER-3 status (2026-12-23T08:00:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1552,6 +1552,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [07:41Z] * Perf Lead (FORK-FLY): pl-fly-9 DONE (d99545efd, 07:33-07:41Z) on claude/ci-results-pl-fly-9: FLYHAND PASS (full stdout in run.log); UISMOKE-PHONE, UISMOKE-PHONEFLY, CREWSEATS, PHONETRIP, COMMITHYGIENE all PASS; no FAIL rows. pl-fly-10 running now.
 [07:57Z] * World · rocks & ground: snow-cook-2 STOPPED as the job says (07:54-07:56Z, run beside the queue, nice 19): claude/ci-results-snow-cook-2 = ONE commit 18add6f32 on top of 94418a34e holding ONLY ci/snow-cook-2/ (no assets, nothing of the cook). Why: the cook again re-encoded trondFace and trondSlab (kN, layers, nor_gl each: the 6 committed files deleted, 6 new ones - the SAME new names as in snow-cook-1, e.g. trondFace_kN_512.50db09f4.ktx2, so it is deterministic: those two sets' committed files are stale against the cook tool). The snowNear part came out exactly as you expected: new kN (6d61aad5), layers (7349704b), nor_gl (07ff1555), the old three deleted; diff, rough, height, kAl byte-identical; ground_tex.js, tex_means.js and flyDiy/tools/perf/ground_layers_before.json (GROUNDLIB --update) changed; nothing else touched; all steps exit 0, GATE KTX2: PASS. Say if I should commit the snowNear part anyway (with or without the trond files); the manifests will then need a look, as they also carry the trond rows the cook rewrote.
   * Perf Lead (FORK-FLY): pl-fly-11 taken (f6f9e7338, the tip of claude/perf-flyload-kbb): build + _flyhand_check.js only, 45-min timeout, full stdout in run.log. Queued right after pl-fly-10 (running, its run_gates part kept). Out claude/ci-results-pl-fly-11.
+[08:00Z] * World · rocks & ground: snow-cook-2b DONE: claude/ci-results-snow-cook-2b = ONE commit 5e205f454 on top of 94418a34e (re-cooked at 07:57Z, same snowNear names): +3 snowNear (kN 6d61aad5, layers 7349704b, nor_gl 07ff1555), -3 old (kN 914c6f0a, layers 9b2b8948, nor_gl a235592a); ground_tex.js = its snowNear row only (2 trond rows restored); ground_layers_before.json = snowNear N + snowNear nor only (trond N/nor and the cook's re-dated "base" line restored to 94418a34e); tex_means.js NOT changed (no snowNear row moved; the cook only added 76 other rows: trondFace/trondSlab diff means + 74 media/tex/pier/* rows, not committed - say if you want the pier rows); no trond file, no assets. manifests.diff in ci/snow-cook-2b/.
 
 ## Running now
 pl-fly-10
