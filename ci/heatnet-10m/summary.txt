@@ -2,9 +2,9 @@ PARTIAL - heatnet-10m (from * Engines · heat, a PHYSICS-REL ready): heatnet-10'
 Run as heatnet-10 ran: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=<line> (run_gates_long.js = run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000', made in each worktree, never committed); INSTANT alone at --jobs=1. All 38 are node; none was skipped.
 Split over three boxes at the same SHA: here/ (WORKER-9: the engine gates first), b/ (the baron-1 helper), c/ (the heads-1 helper). Branch side = claude/ci-results-heatnet-10's line logs (WORKER-7f), red rows read with the same reader. A red row = a line starting FAIL / REGRESSED, or an INSTANT row with DIFFER > 0. NOT RUN = not finished yet.
 
-master: 23 FAIL, 10 NOT, 5 PASS of 38 gates
+master: 26 FAIL, 6 NOT, 6 PASS of 38 gates
 
-gates with branch-only reds: TOW, SKIS, DMGWALL, DMGDAMP, DMGTYRE, DMGSCAR, FRAMECOST, ROUNDTRIP, PAVEXACT, PATCHWORKER, REALREFS, PARTS, ENGUNITS, INSTANT
+gates with branch-only reds: TOW, SKIS, DMGWALL, DMGDAMP, DMGTYRE, DMGSCAR, ROUNDTRIP, PAVEXACT, PATCHWORKER, REALREFS, PARTS, ENGUNITS, INSTANT
 
 gate              master 30bc6dbc9          branch (heatnet-10, b14221be0)
 ------------------------------------------------------------------------------------
@@ -29,10 +29,10 @@ DMGWALL           NOT RUN                     FAIL [FAIL]
 DMGDAMP           NOT RUN                     FAIL [FAIL (4)]
 DMGTYRE           NOT RUN                     FAIL [FAIL (5)]
 DMGSCAR           NOT RUN                     FAIL [FAIL (2 of 111)]
-FRAMECOST         NOT RUN                     FAIL [FAIL (15)]
-ROUNDTRIP         NOT RUN                     FAIL [FAIL (5)]
-PAVEXACT          NOT RUN                     FAIL [FAIL]
-STRIPWORKER       NOT RUN                     FAIL [FAIL]
+FRAMECOST         FAIL [FAIL (15)]            FAIL [FAIL (15)]
+ROUNDTRIP         FAIL [FAIL (2)]             FAIL [FAIL (5)]
+PAVEXACT          PASS [PASS]                 FAIL [FAIL]
+STRIPWORKER       FAIL [FAIL]                 FAIL [FAIL]
 PATCHWORKER       PASS [PASS]                 FAIL [FAIL]
 REALREFS          PASS [PASS]                 FAIL [FAIL]
 CONTACT           FAIL [FAIL]                 FAIL [FAIL]
@@ -189,8 +189,8 @@ INSTANT           NOT RUN                     FAIL [FAIL (4 row(s) differ)]
     FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
     FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
 
-[FRAMECOST] master NOT RUN | branch FAIL -> BRANCH-ONLY ROWS
-  BRANCH-ONLY (15):
+[FRAMECOST] master FAIL | branch FAIL -> same rows as master (master's red)
+  word for word on both (15):
     FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
     FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
     FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
@@ -207,19 +207,20 @@ INSTANT           NOT RUN                     FAIL [FAIL (4 row(s) differ)]
     FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
     FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
-[ROUNDTRIP] master NOT RUN | branch FAIL -> BRANCH-ONLY ROWS
+[ROUNDTRIP] master FAIL | branch FAIL -> BRANCH-ONLY ROWS
   BRANCH-ONLY (5):
     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+  only on master (2):
+    FAIL cub: the page booted and made its five trips  (exit null: )
+    FAIL cessna: the page booted and made its five trips  (exit null: )
 
-[PAVEXACT] master NOT RUN | branch FAIL -> BRANCH-ONLY ROWS
+[PAVEXACT] master PASS | branch FAIL -> BRANCH-ONLY RED GATE
   BRANCH-ONLY (1):
     FAIL the new child: exit null
-
-[STRIPWORKER] master NOT RUN | branch FAIL -> same rows as master (master's red)
 
 [PATCHWORKER] master PASS | branch FAIL -> BRANCH-ONLY RED GATE
   BRANCH-ONLY (1):

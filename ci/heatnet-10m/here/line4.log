@@ -1,0 +1,1 @@
+cmd (from flyDiy/): GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TOW
