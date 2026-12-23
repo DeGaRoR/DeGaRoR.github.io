@@ -1,0 +1,3 @@
+A: HEAD 2abad8927bcd93cf771e43c5139290026084cabf, checked (claude/floatcg-race-1 = 2abad8927bcd93cf771e43c5139290026084cabf)
+CONTROL: second worktree of A, HEAD 2abad8927bcd93cf771e43c5139290026084cabf, checked; edit in control.diff, never committed or pushed
+M: HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (master 8dec759d6)

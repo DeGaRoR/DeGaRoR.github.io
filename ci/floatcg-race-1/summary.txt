@@ -1,0 +1,38 @@
+PARTIAL floatcg-race-1: steps 1-3 done, step 4 running
+
+A (claude/floatcg-race-1) 2abad8927bcd93cf771e43c5139290026084cabf
+M (master)                8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+
+== jp_branch.log: check 7 lines ==
+== 7. the page's CG handshake whatever the worker's timing (WS-552) ==
+PASS twin floatplane, the worker FAST (the load's answer at once): the page's float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; 2 answers, 1 builds, stood on [[1.03394,0.66529],[0.96295,0.65791]])
+PASS twin floatplane, the worker SLOW (an older aeroplane's answer after the load): the page's float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; 3 answers, 1 builds, stood on [[1.03394,0.66529],[0.96295,0.65791]])
+PASS twin floatplane, SLOW: the older aeroplane's answer was handed in (3 answers) - the row tests the race
+last line: GATE JOINPARITY: 3 FAIL
+
+== jp_control.log: check 7 lines ==
+== 7. the page's CG handshake whatever the worker's timing (WS-552) ==
+PASS twin floatplane, the worker FAST (the load's answer at once): the page's float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; 2 answers, 1 builds, stood on [[1.03394,0.66529],[0.96295,0.65791]])
+PASS twin floatplane, the worker SLOW (an older aeroplane's answer after the load): the page's float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; 4 answers, 2 builds, stood on [[1.03394,0.66529],[0.94984,0.72666],[0.96295,0.65791]])
+PASS twin floatplane, SLOW: the older aeroplane's answer was handed in (4 answers) - the row tests the race
+last line: GATE JOINPARITY: 3 FAIL
+
+CONTROL VERDICT: check 7 SLOW PASSED in the control (expected FAIL). With balanceApply(r, false) the SLOW row still lands on node within 5 mm; the control takes 4 answers / 2 builds against the branch's 3 answers / 1 build, so the stale answer was applied and then corrected by a rebuild, and the row did not catch it.
+Both logs: GATE JOINPARITY: 3 FAIL, the same three check-1 rows in each (metal Cessna x2, twin floatplane node = page), not check 7.
+
+== built files (NOT committed, NOT pushed; rule 2; sha256) ==
+A b469307b80d1f36bf0a5b9cec6cf8244fb5836bdec16defc61fb0cfa93f9a066  flyDiy/index.html
+A 1cf6fb534aa891cef69a54b6e5caa890a7154baf6e547d7473d2a2df24a275d7  flyDiy/dev.html
+A 17088f93f3dcca6536a345b3cc4aaf9a0377c614000aca02fe4cf4434cacb728  flyDiy/sw.js
+A 177b9c2593d7f08fade9b1ab9049a89d48853b8b3e4f5dafb2c0896f7ac61fd4  flyDiy/version.json
+A 494452358858eedeb337c175a626838e4190a3603c6a35fad834901000f72b4e  flyDiy/tools/flight_core.js
+A 965f04ea66f79c3ba2fb4234ab888e1f4e52c78bb033346560d52d97694655c6  flyDiy/career_core.965f04ea.js
+A 551be74d2c89e28d436964af38f02214f9637d43a877f9adde0e8582ac5b5654  flyDiy/route_draw.551be74d.js
+M 205aa2b4b4245f5d2550dac4880cbf428cfa89c95163422cbd745f0f33493e39  flyDiy/index.html
+M c37ab1b30c9b375f859e3e7ba0466146c726582326763dec7fd4615fa7c1dcc5  flyDiy/dev.html
+M 16ef82f00075f62fece3556300654c8482d9fd33f412618fdfd11302039950d8  flyDiy/sw.js
+M f18bd73830111eb070e185a9b99b725fa17de95e00da6f77ac14c13269873d50  flyDiy/version.json
+M 494452358858eedeb337c175a626838e4190a3603c6a35fad834901000f72b4e  flyDiy/tools/flight_core.js
+M 965f04ea66f79c3ba2fb4234ab888e1f4e52c78bb033346560d52d97694655c6  flyDiy/career_core.965f04ea.js
+M 551be74d2c89e28d436964af38f02214f9637d43a877f9adde0e8582ac5b5654  flyDiy/route_draw.551be74d.js
+(M rebuilt from source equals its committed built files: git status clean after build)
