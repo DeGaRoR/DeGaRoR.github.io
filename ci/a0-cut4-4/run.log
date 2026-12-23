@@ -5718,3 +5718,5 @@ total           1755.1 s
 
 BATTERY: PASS
 ## LINE EXIT CODE 0 at 2026-12-23T04:02:12Z
+=================== line-24.log
+SKIPPED (every gate of this line withheld by the runner): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
