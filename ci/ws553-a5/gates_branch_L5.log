@@ -1,0 +1,226 @@
+===== branch L5 2026-12-23T11:40:23Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=TAILSKIN,TIPROW,MISSIONFEAS,BOATLAB,MASS,COMMITHYGIENE
+[run_gates] 0/6 jobs done · running MISSIONFEAS 30 s, TAILSKIN 30 s
+[run_gates] 0/6 jobs done · running MISSIONFEAS 60 s, TAILSKIN 60 s
+[run_gates] 0/6 jobs done · running MISSIONFEAS 90 s, TAILSKIN 90 s
+[run_gates] 0/6 jobs done · running MISSIONFEAS 120 s, TAILSKIN 120 s
+[run_gates] 0/6 jobs done · running MISSIONFEAS 150 s, TAILSKIN 150 s
+[run_gates] 1/6 jobs done · running MISSIONFEAS 180 s, BOATLAB 5 s
+[run_gates] 1/6 jobs done · running MISSIONFEAS 210 s, BOATLAB 35 s
+[run_gates] 1/6 jobs done · running MISSIONFEAS 240 s, BOATLAB 65 s
+[run_gates] 1/6 jobs done · running MISSIONFEAS 270 s, BOATLAB 95 s
+[run_gates] 1/6 jobs done · running MISSIONFEAS 300 s, BOATLAB 125 s
+[run_gates] 1/6 jobs done · running MISSIONFEAS 330 s, BOATLAB 155 s
+=== MASS ===
+-- the door (B1/B3) --
+  ok     door: totalM follows the drain, live (-20.0 kg for -20)
+  ok     door: cgPos stays exact through a drain (err 0.0e+0)
+  ok     door: reset() restores the design mass (err 0.0e+0)
+-- the fuel record --
+  ok     fuel: the recorded kilos ARE the billed kilos (86.4 of 86.4)
+  ok     fuel: on exactly the four tank nodes, a pair at each spar (4)
+-- the integrator at dry mass (B2) --
+  ok     substeps: sized so the DRY airframe stays under the stability bound (0.449)
+  ok     substeps: a fuel beam stiffens as it drains (x1.16) — the mechanism is real
+  ok     substeps: dry sizing never asks for less than full (78.8 vs 78.8)
+-- the taxi feedforward (B4) --
+  ok     taxi: the feedforward follows the live mass (0.215 -> 0.179)
+-- the sheet at reserves (B5) --
+  ok     reserve: the sheet at reserves exists when there is fuel
+  ok     reserve: it is lighter (452 vs 526 kg)
+  ok     reserve: the CG MOVES with the fuel (0.833 vs 0.848 m) — the single-number plaque was the lie
+  ok     reserve: ...and so does the static margin (0.1906 vs 0.1911)
+  ok     reserve: no sheet when there is no fuel to burn
+-- the CG envelope (2026-09-03) --
+  ok     envelope: the four loading corners exist
+  ok     envelope: the aft corner IS the aft-most (full cabin · full fuel)
+  ok     envelope: the reported margin is the WORST corner's (0.159)
+  ok     envelope: filling the cabin moves the CG aft (73 mm)
+  ok     envelope: the as-drawn loading is never worse than the worst corner
+   solo · full fuel           cg  29% MAC  margin 0.191
+   solo · reserves            cg  28% MAC  margin 0.191
+   full cabin · full fuel     cg  34% MAC  margin 0.175
+   full cabin · reserves      cg  34% MAC  margin 0.159
+-- the twin guard (B8) --
+  ok     twin: a second engine is clamped out until the mounts are real (1)
+GATE MASS: PASS
+=== BOATLAB ===
+L1 the list
+  ok   the boat lab holds 9 rows (9 cards)
+  ok   aftBlade: row 114 "Boat lab: Aft blade pusher", named and noted uncertified
+  ok   seawind: row 115 "Boat lab: Fin tractor on tip floats", named and noted uncertified
+  ok   pylonTractor: row 116 "Boat lab: Pylon tractor", named and noted uncertified
+  ok   be103: row 117 "Boat lab: Twin on the hull", named and noted uncertified
+  ok   tandem: row 118 "Boat lab: Tandem pylon push-pull", named and noted uncertified
+  ok   rodBoat: row 119 "Boat lab: Rod boat", named and noted uncertified
+  ok   twoStep: row 120 "Boat lab: Two-step hull", named and noted uncertified
+  ok   fourBare: row 121 "Boat lab: Four bare engines", named and noted uncertified
+  ok   pushAft: row 122 "Boat lab: Twin-boom pusher", named and noted uncertified
+L2 never on the beta
+  ok   no boatlab row on official_planes.json
+  ok   the normal game's classes hold it: ['reproduction', 'story', 'original', 'wip', 'boatlab']
+  ok   planeLists found in garage.js
+  ok   /flyDiy/dev.html?beta=1 (dev): 0 boat lab rows of 36 (want 0)
+  ok   /flyDiy/index.html?beta=1: 0 boat lab rows of 36 (want 0)
+  ok   /flyDiy/index.html: 9 boat lab rows of 53 (want 9)
+  ok   /flyDiy/dev.html (dev): 9 boat lab rows of 115 (want 9)
+card aftBlade
+  ok   aftBlade: B1 loads, joins, 0 error lines
+  ok   aftBlade: B2 the joined spec is finite
+  ok   aftBlade: B2 built, 137 finite nodes, 775 kg
+  ok   aftBlade: B3 upright (up axis 1.00)
+  ok   aftBlade: B3 the water carries it (lift/weight 1.002)
+  ok   aftBlade: B3 deck 0.40 m over the water, roll 2.3 deg
+  ok   aftBlade: B3 the propellers stay dry
+card seawind
+  ok   seawind: B1 loads, joins, 0 error lines
+  ok   seawind: B2 the joined spec is finite
+  ok   seawind: B2 built, 144 finite nodes, 841 kg
+  ok   seawind: B3 upright (up axis 1.00)
+  ok   seawind: B3 the water carries it (lift/weight 1.004)
+  ok   seawind: B3 deck 0.49 m over the water, roll 2.8 deg
+  ok   seawind: B3 the propellers stay dry
+card pylonTractor
+  ok   pylonTractor: B1 loads, joins, 0 error lines
+  ok   pylonTractor: B2 the joined spec is finite
+  ok   pylonTractor: B2 built, 133 finite nodes, 903 kg
+  ok   pylonTractor: B3 upright (up axis 1.00)
+  ok   pylonTractor: B3 the water carries it (lift/weight 0.998)
+  ok   pylonTractor: B3 deck 0.31 m over the water, roll 2.5 deg
+  ok   pylonTractor: B3 the propellers stay dry
+card be103
+  ok   be103: B1 loads, joins, 0 error lines
+  ok   be103: B2 the joined spec is finite
+  ok   be103: B2 built, 142 finite nodes, 1007 kg
+  ok   be103: B3 upright (up axis 1.00)
+  ok   be103: B3 the water carries it (lift/weight 1.000)
+  ok   be103: B3 deck 0.58 m over the water, roll 0.0 deg
+  ok   be103: B3 the propellers stay dry
+card tandem
+  ok   tandem: B1 loads, joins, 0 error lines
+  ok   tandem: B2 the joined spec is finite
+  ok   tandem: B2 built, 136 finite nodes, 841 kg
+  ok   tandem: B3 upright (up axis 1.00)
+  ok   tandem: B3 the water carries it (lift/weight 0.998)
+  ok   tandem: B3 deck 0.32 m over the water, roll 0.3 deg
+  ok   tandem: B3 the propellers stay dry
+card rodBoat
+  ok   rodBoat: B1 loads, joins, 0 error lines
+  ok   rodBoat: B2 the joined spec is finite
+  ok   rodBoat: B2 built, 133 finite nodes, 746 kg
+  ok   rodBoat: B3 upright (up axis 1.00)
+  ok   rodBoat: B3 the water carries it (lift/weight 1.000)
+  ok   rodBoat: B3 deck 0.41 m over the water, roll 1.4 deg
+  ok   rodBoat: B3 the propellers stay dry
+card twoStep
+  ok   twoStep: B1 loads, joins, 0 error lines
+  ok   twoStep: B2 the joined spec is finite
+  ok   twoStep: B2 built, 133 finite nodes, 902 kg
+  ok   twoStep: B3 upright (up axis 1.00)
+  ok   twoStep: B3 the water carries it (lift/weight 0.997)
+  ok   twoStep: B3 deck 0.36 m over the water, roll 2.4 deg
+  ok   twoStep: B3 the propellers stay dry
+card fourBare
+  ok   fourBare: B1 loads, joins, 0 error lines
+  ok   fourBare: B2 the joined spec is finite
+  ok   fourBare: B2 built, 142 finite nodes, 994 kg
+  ok   fourBare: B3 upright (up axis 1.00)
+  ok   fourBare: B3 the water carries it (lift/weight 1.001)
+  ok   fourBare: B3 deck 0.28 m over the water, roll 1.1 deg
+  ok   fourBare: B3 the propellers stay dry
+card pushAft
+  ok   pushAft: B1 loads, joins, 0 error lines
+  ok   pushAft: B2 the joined spec is finite
+  ok   pushAft: B2 built, 161 finite nodes, 766 kg
+  ok   pushAft: B3 known not to float (up axis -1.00)
+  ok   pushAft: B3 and its card says so: "Prototype, uncertified. One pusher behind the cabin, the tail on twin booms. In the basic test it turns over on the water."
+BOATLAB: 78 ok, 0 failed
+GATE BOATLAB: PASS
+=== TAILSKIN ===
+ok   Piper Cub (cub_2026-09-20_corrected.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Jodel D112 (jodel_2026-09-20_corrected.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Chinook (chinook_modified_2026-12-04.json): 4 tail skin(s) finSkin:aluFabric finRud:aluFabric stabSkin:aluFabric stabElev:aluFabric
+  ok   Stearman-alike (stearman_2026-10.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Tiger Moth-alike (tigermoth_2026-10.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Camel-alike (camel_2026-10.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   DC-3-alike (dc3_2026-10.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   PA-18 on floats (pa18_floats_2026-10-23.json): 5 tail skin(s) finSkin:steel finRud:steel finVentral:steel stabSkin:steel stabElev:steel
+  ok   Super Petrel LS (superpetrel_V4_2.json): 4 tail skin(s) finSkin:aluFabric finRud:aluFabric stabSkin:aluFabric stabElev:aluFabric
+  ok   Ruckus Solo 103 (ruckus_std_2026-11-09.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   Ruckus Back-Country (ruckus_2026-11-09.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   Carbon Cub SS (carbon_cub_ss.json): 4 tail skin(s) finSkin:fabricAlu finRud:fabricAlu stabSkin:fabricAlu stabElev:fabricAlu
+  ok   Cessna 172 (cessna172r_2026-11-08.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Electric trainer (electric_trainer.json): 5 tail skin(s) finSkin:glass finRud:glass finVentral:glass stabSkin:glass stabElev:glass
+  ok   Cessna 172 floats (career) (cessnaFloatsWOrks.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   Rufus (rufus_2026-10-18_certified.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Client Cub (cub_2026-09-20.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Twin busher floats 4b (Twin_busher_floats_4b.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   STOL Cub (stol_cub_showcase.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   ugly bi (ugly_bi.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   mosquito (mosquito.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   pusherLight (build_v8_pusher_2026-09-11.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   twinBoomFail (flydiy-build (4).json): 5 tail skin(s) finSkin:steel finRud:steel finVentral:steel stabSkin:steel stabElev:steel
+  ok   B-ITES (B-ITES.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Ultralight twin on floats (build_v7_ultralight_2026-09-05_floats.json): 5 tail skin(s) finSkin:steel finRud:steel finVentral:steel stabSkin:steel stabElev:steel
+  ok   Pawnee (pawnee (1).json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   sailPlane (sailPlane.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   Archaeopteryx-alike (archaeopteryx_2026-11-10.json): 4 tail skin(s) finSkin:dtube finRud:dtube stabSkin:dtube stabElev:dtube
+  ok   PC-6 Turbo Porter (pc6_drafting_2026-11-11.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   PC-6 on Wiplines (pc6_floats_2026-11-13.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   LS4-alike (ls4_2026-11.json): 4 tail skin(s) finSkin:glass finRud:glass stabSkin:glass stabElev:glass
+  ok   Beaver (beaver_2026-12-04.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Christen Eagle (christen_eagle_2026-12-04.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Lazair (lazair_2026-12-04.json): 2 tail skin(s) stabSkin:aluFabric stabElev:aluFabric
+  ok   Mini-Max (minimax_2026-12-04.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Spitfire (WIP) (spitfire_wip_2026-12-04.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Chinook STOL (chinook_stol_2026-12-04.json): 4 tail skin(s) finSkin:aluFabric finRud:aluFabric stabSkin:aluFabric stabElev:aluFabric
+  ok   Garage Touring Prototype (garage_touring_prototype_2026-12-04.json): 4 tail skin(s) finSkin:glass finRud:glass stabSkin:glass stabElev:glass
+  ok   PA-28 Cherokee (pa28_cherokee_2026-12-04.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Pipistrel Starter (pipistrel_starter_2026-12-04.json): 4 tail skin(s) finSkin:glass finRud:glass stabSkin:glass stabElev:glass
+  ok   Risen (risen_2026-12-04.json): 2 tail skin(s) stabSkin:carbon stabElev:carbon
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  MEMBER: 42 cards, 171 tail skins; the alloy stab's member print 0.0011,0.03,0.12,0.3 (the wing's 0.0011,0.03,0.12,0.3)
+GATE TAILSKIN: PASS
+=== COMMITHYGIENE ===
+note: 6 commit(s) since origin/master (merge-base 30bc6dbc9)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== TIPROW ===
+GATE TIPROW
+  PASS the core holds certTipKeys (the keys of the same wing)
+  PASS a tip under its root gains no other key (89 files)
+  PASS the four listed cards with a tip wider than the root are found: 1, 26, 18, 21, 92, 14, 16, 75, 76, 77, 84
+  PASS 1 Piper Cub: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 26 Client Cub: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 18 mosquito: signed at 1.75 held at 1.45 and back; every wider row hashed in full held (152/152); 1.35 lapses; the tip and the span lapse
+  PASS 21 pusherLight: signed at 1.45 held at 1.35 and back; every wider row hashed in full held (155/155); 1.25 lapses; the tip and the span lapse
+  PASS 92 Test copy: Cub with the heads out (GATE COOL): signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 14 Test copy: Cub with the STOL kit: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 16 Test copy: Cub with the drawn rear window: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 75 Test copy: Mosquito repro: signed at 1.75 held at 1.45 and back; every wider row hashed in full held (152/152); 1.35 lapses; the tip and the span lapse
+  PASS 76 Test copy: Mosquito repro 1: signed at 1.75 held at 1.45 and back; every wider row hashed in full held (152/152); 1.35 lapses; the tip and the span lapse
+  PASS 77 Test copy: Mosquito repro 2: signed at 1.75 held at 1.65 and back; every wider row hashed in full held (145/145); 1.55 lapses; the tip and the span lapse
+  PASS 84 Test copy: Cub, garage-lag save: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS the career: a maker's Cub signed at 1.75 and saved at 1.7 keeps its certificate, unbilled, re-signed (re-signed: the tip row as the wing flies it (WS-274))
+  PASS the career: the same Cub saved with its tip really cut to 1.60 is modified
+GATE TIPROW: PASS
+[run_gates] 5/6 jobs done · running MISSIONFEAS 360 s
+[run_gates] 5/6 jobs done · running MISSIONFEAS 390 s
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (913.4 m)
+  (418 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+MASS      PASS     5.9 s
+BOATLAB   PASS   169.0 s
+TAILSKIN  PASS   175.6 s
+COMMITHYGIENE PASS     1.2 s
+TIPROW    PASS     3.7 s
+MISSIONFEAS FAIL   418.1 s
+total            773.5 s
+wall             418.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-23T11:47:21Z

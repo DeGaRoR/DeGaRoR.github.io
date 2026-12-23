@@ -24,3 +24,6 @@ branch L4 pushed: 458093a0af CI ws553-a5 (branch L4; RUNNING) 10:35:47
 branch L3: STOPPED by me 2026-12-23T11:38:52Z at 10/21 jobs, 10 min before its cap (it could not end in time: DERIVED needs ~3-4 h); log kept as gates_branch_L3_cut1.log, no verdicts in it. On WORKER-2's word: FLEET,BENCH,CANDIDATES rerun as one line; DERIVED by shard, the gate file run directly
 branch L3: start 2026-12-23T11:39:41Z --only=FLEET,BENCH,CANDIDATES
 branch L3: end 2026-12-23T11:40:19Z: ===== EXIT 0 2026-12-23T11:40:19Z
+branch L3 pushed: 67a22481d4 CI ws553-a5 (branch L3; RUNNING) 11:40:23
+branch L5: start 2026-12-23T11:40:23Z --only=TAILSKIN,TIPROW,MISSIONFEAS,BOATLAB,MASS,COMMITHYGIENE
+branch L5: end 2026-12-23T11:47:21Z: ===== EXIT 1 2026-12-23T11:47:21Z
