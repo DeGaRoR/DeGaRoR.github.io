@@ -21,7 +21,7 @@ const [GX, GY] = opt('grid', '48x28').split('x').map(Number);
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 900000);
   await P.until(() => !!W.CAGE_UI && !!W.FLIGHT_PROBE, 60000);
   await P.until(() => false, 8000);
-  const FP = W.FLIGHT_PROBE, cam = FP.camera, G = FP.garage();
+  const FP = W.FLIGHT_PROBE, cam = typeof FP.camera === 'function' ? FP.camera() : FP.camera, G = FP.garage();   // (app.js: camera: () => camera)
   // the stand: the group the pick casts into is app.js's edSitP; found here as the parent of the cage's layers
   let stand = null; const all = [];
   G.scene.traverse(o => { all.push(o); if (!stand && /^cageLayer:/.test(o.name || '')) stand = o.parent; });
