@@ -1,4 +1,4 @@
-DONE deform-hookcase (Deform). CARD claude/deform-hookpair 6b6149315 vs BASE claude/gliders-wip 848e68ccb, each built in its own worktree (build.js, not committed). Node only, probes (no gate). WORKER-10, 23 Dec 00:40-01:20Z.
+DONE deform-hookcase (Deform). CARD claude/deform-hookpair 6b6149315 vs BASE claude/gliders-wip 848e68ccb, each built in its own worktree (build.js, not committed). Node only, probes (no gate). WORKER-10, 23 Dec 00:40-01:08Z.
 CARDS WITH params.towLineN (probe/towlist.out: every plane_lists row with a file, gameSpec + genMigrateSpec + buildGen): ONLY the Archaeopteryx-alike (n=85, towLineN 800 N, towHook [131], gear.towHook nose). The LS4 has none.
 
 (1) genCertify on the Archaeopteryx (probe/hk_cert.js, probe/hk_cmp_arch.txt whole; cert JSON gz beside it)
