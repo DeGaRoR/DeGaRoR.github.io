@@ -1,0 +1,6 @@
+ref: pl-matonce-6
+sha: d1238e814f6718925680ea4da11d0cd3e7a8a0d3
+cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --only=BOOT,UISMOKE,GARAGEFIRST,ROUNDTRIP,FRAMECOST,WATER,LIGHT,COMMITHYGIENE --jobs=1
+start: 2026-12-23T17:56:05Z
+end: 2026-12-23T18:17:08Z
+node: v22.24.0
