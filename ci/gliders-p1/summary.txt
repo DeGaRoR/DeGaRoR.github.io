@@ -14,3 +14,11 @@ m | ls4_winch | 0 | 278 | END ls4 winch: phase STOPPED, outcome completed; at HO
 m | ls4_cartow | 0 | 310 | END ls4 cartow: phase STOPPED, outcome completed; at HOME (734 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.6; glider Jolene AFB 02/20 burn>downwind>base>final; landing OFF  sink 0.36; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
 m | archae_cartow | 0 | 51 | END archae cartow: phase ROLL, outcome null; at HOME (331 m from its centre), surface 5, wet ?; breaks 2, yields 43807, crashed true (a fus member broke), gPeak 1.5; glider -; landing -; phases 
 m | archae_winch | 0 | 241 | END archae winch: phase STOPPED, outcome completed; at w2 (25 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.8; glider Jolene AFB 02/20 downwind>base>final; landing ON  sink 0.38; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+
+# p vs m, last line:
+archae_self_w23: last line differs
+archae_self_HOME: last line same
+ls4_winch: last line same
+ls4_cartow: last line same
+archae_cartow: last line same
+archae_winch: last line same
