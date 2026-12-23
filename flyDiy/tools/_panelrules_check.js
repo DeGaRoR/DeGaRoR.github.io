@@ -19,7 +19,9 @@
 //   3. CONTROLS LOW: the switches sit lower than the dials, on average, and every switch in the plate's lower half
 //      unless the plate is a single short band (under 0.16 m)
 //   4. FLAPS IN REACH: the flap switch within V2.reach of the pilot's line, never past the middle of a two-seat panel
-//   5. COMPASS OFF: a tier's list resolves without the compass on a v2 fit (a list of the player's own keeps it)
+//   5. LAYOUT ONLY (A0, 23 Dec): the v2 layout changes WHERE things are, never WHAT is fitted - the same list resolved
+//      (the compass included) as v1 on the same card, so a card moved to v2 keeps its mass; the compass is off only on a
+//      NEW build's tier (`noCompass`, written at birth), and a list of the player's own keeps what it names
 //   6. CLUSTERS (a board wider than V2.wide with a seat beside the pilot): the flight group inside the pilot's cluster,
 //      the engine group inside the passenger's, each cluster at most V2.cluster wide
 //   7. DETERMINISM: the same card laid out twice is the same layout, to the bit
@@ -75,7 +77,7 @@ function layOut(card, v2) {
   console.error = cerr;
   const last = W.CAGE_PANEL.last && W.CAGE_PANEL.last();
   if (err || !args || !last) return { err: err || 'no layout' };
-  return { L: last.layout, A: args.A, o: args.o, R: W.CAGE_PANEL.resolve(null, true), spec };
+  return { L: last.layout, A: args.A, o: args.o, R: W.CAGE_PANEL.resolve(null, true), R0: W.CAGE_PANEL.resolve(null, false), spec };
 }
 
 // the rules on one v2 layout (and its v1 twin); returns the failures, each a line
@@ -126,12 +128,10 @@ function judge(name, v1, v2, G) {
       if (info.twoSeat) bad(sP * fl.x >= -0.02 - 1e-9, 'the flap switch not past the middle');
     }
   }
-  // 5. COMPASS OFF (a tier's list)
-  const tierList = !Array.isArray(v2.spec.systems.items);
-  if (tierList) {
-    bad(!(v2.R.items || []).includes('compass'), 'a tier\'s list resolves without the compass on a v2 fit');
-    bad(!(L.dials || []).some(d => d.k === 'compass'), 'no compass drawn on a tier\'s list');
-  }
+  // 5. LAYOUT ONLY: the same fit resolved (before what the dash had no room for), the compass drawn when fitted
+  const fitOf = Rx => JSON.stringify([(Rx.items || []).slice().sort(), Rx.elec, Rx.avionics]);
+  bad(fitOf(v2.R0) === fitOf(v1.R0), 'the v2 layout fits what v1 fits (layout only: the list, the electrics, the radios)');
+  bad((v2.R0.items || []).includes('compass') === (L.dials || []).some(d => d.k === 'compass'), 'the compass drawn exactly when fitted');
   // 6. CLUSTERS
   if (info.wide) {
     const zP = info.zone.pilot, zC = info.zone.copilot;
@@ -186,9 +186,11 @@ function run() {
     const R = C.genSystemsResolve(C.resolveSpec(S).spec);
     return R.items.includes('compass');
   };
-  if (!has({ fit: 'basic' })) G.fails.push('a v1 basic fit keeps its compass (old cards unchanged)');
-  if (has({ fit: 'basic', layoutV: 2 })) G.fails.push('a v2 basic fit has no compass');
-  if (!has({ fit: 'custom', items: ['asi', 'alt', 'compass'], layoutV: 2 })) G.fails.push('a v2 list of the player\'s own keeps its compass');
+  if (!has({ fit: 'basic' })) G.fails.push('a basic fit keeps its compass (old cards unchanged)');
+  if (!has({ fit: 'basic', layoutV: 2 })) G.fails.push('a card moved to v2 keeps its compass (layout only)');
+  if (has({ fit: 'basic', layoutV: 2, noCompass: true })) G.fails.push('a new build\'s tier has no compass');
+  if (!has({ fit: 'custom', items: ['asi', 'alt', 'compass'], noCompass: true })) G.fails.push('a list of the player\'s own keeps its compass');
+  if (sp({ noCompass: true }).noCompass !== true || 'noCompass' in sp({ noCompass: 1 }) || 'noCompass' in sp({})) G.fails.push('noCompass survives the clamp only when true');
   return G;
 }
 
@@ -199,7 +201,7 @@ function selftest() {
   if (v1.err || v2.err) return ['the selftest card laid out'];
   const misses = [];
   const breakIt = (what, mut) => {
-    const b = { L: cl(v2.L), A: v2.A, o: v2.o, R: cl(v2.R), spec: cl(v2.spec) };
+    const b = { L: cl(v2.L), A: v2.A, o: v2.o, R: cl(v2.R), R0: cl(v2.R0), spec: cl(v2.spec) };
     mut(b);
     const G = { notes: [] };
     if (!judge('selftest', v1, b, G).length) misses.push(what);
@@ -207,7 +209,7 @@ function selftest() {
   const xP = v2.L.v2.xP;
   breakIt('a flap switch out of reach', b => { const f = b.L.switches.find(s => s.kind === 'flap'); if (f) f.x = xP + Math.sign(xP || 1) * 0.6; else b.o = Object.assign({}, b.o, { flapSwitch: true }); });
   breakIt('a flap switch past the middle', b => { const f = b.L.switches.find(s => s.kind === 'flap'); if (f) f.x = -Math.sign(xP || 1) * 0.10; else b.o = Object.assign({}, b.o, { flapSwitch: true }); });
-  breakIt('a compass on a tier\'s list', b => { b.spec.systems.items = null; b.R.items = b.R.items.concat('compass'); });
+  breakIt('a dial fitted by the layout', b => { b.R0 = Object.assign({}, b.R0, { items: b.R0.items.filter(k => k !== 'asi') }); });
   breakIt('the T on the passenger\'s side', b => { for (const d of b.L.dials) if (T_SET.has(d.k)) d.cx = -d.cx; });
   breakIt('a control lost', b => { b.L.swLost = ['master']; });
   breakIt('the switches above the dials', b => { for (const s of b.L.switches) s.y = b.L.yTop; });
