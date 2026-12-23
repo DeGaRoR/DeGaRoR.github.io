@@ -1,4 +1,4 @@
-validated A +81.75 kg (+0.80 %, 6) / K +61.70 kg (+0.60 %, 6); user A +0.00 kg (+0.00 %, 0) / K +0.00 kg (+0.00 %, 0); NO VERDICT tigermoth_2026-10 A, tigermoth_2026-10 K, archaeopteryx_2026-11-10 A, archaeopteryx_2026-11-10 K, pc6_drafting_2026-11-11 A, pc6_drafting_2026-11-11 K, ls4_2026-11 A, ls4_2026-11 K, beaver_2026-12-04 A, beaver_2026-12-04 K, chinook_modified_2026-12-04 A, chinook_modified_2026-12-04 K, chinook_stol_2026-12-04 A, chinook_stol_2026-12-04 K, christen_eagle_2026-12-04 A, christen_eagle_2026-12-04 K, garage_touring_prototype_2026-12-04 A, garage_touring_prototype_2026-12-04 K, lazair_2026-12-04 A, lazair_2026-12-04 K, minimax_2026-12-04 A, minimax_2026-12-04 K, pa28_cherokee_2026-12-04 A, pa28_cherokee_2026-12-04 K, pipistrel_starter_2026-12-04 A, pipistrel_starter_2026-12-04 K, risen_2026-12-04 A, risen_2026-12-04 K, spitfire_wip_2026-12-04 A, spitfire_wip_2026-12-04 K
+validated A +82.07 kg (+0.76 %, 7) / K +62.00 kg (+0.57 %, 7); user A +0.00 kg (+0.00 %, 0) / K +0.00 kg (+0.00 %, 0); NO VERDICT archaeopteryx_2026-11-10 A, archaeopteryx_2026-11-10 K, pc6_drafting_2026-11-11 A, pc6_drafting_2026-11-11 K, ls4_2026-11 A, ls4_2026-11 K, beaver_2026-12-04 A, beaver_2026-12-04 K, chinook_modified_2026-12-04 A, chinook_modified_2026-12-04 K, chinook_stol_2026-12-04 A, chinook_stol_2026-12-04 K, christen_eagle_2026-12-04 A, christen_eagle_2026-12-04 K, garage_touring_prototype_2026-12-04 A, garage_touring_prototype_2026-12-04 K, lazair_2026-12-04 A, lazair_2026-12-04 K, minimax_2026-12-04 A, minimax_2026-12-04 K, pa28_cherokee_2026-12-04 A, pa28_cherokee_2026-12-04 K, pipistrel_starter_2026-12-04 A, pipistrel_starter_2026-12-04 K, risen_2026-12-04 A, risen_2026-12-04 K, spitfire_wip_2026-12-04 A, spitfire_wip_2026-12-04 K
 
 cub_2026-09-20_corrected                 sized 1st break A 6.01 K 6.01 (ult 5.70) | kg A +0.79 K +0.77 | atCap A 0 K 0 | stillUnder A 0 K 0 | unconv(max/round) A 0 K 0
 jodel_2026-09-20_corrected               sized 1st break A 6.01 K 6.01 (ult 5.70) | kg A +0.16 K +0.15 | atCap A 0 K 0 | stillUnder A 0 K 0 | unconv(max/round) A 0 K 0
@@ -6,6 +6,7 @@ cessna172r_2026-11-08                    sized 1st break A 6.98 K 6.90 (ult 5.70
 dc3_2026-10                              sized 1st break A 5.70 K 5.70 (ult 5.70) | kg A +47.68 K +48.89 | atCap A 4 K 4 | stillUnder A 4 K 4 | unconv(max/round) A 0 K 0
 stearman_2026-10                         sized 1st break A 6.10 K 6.10 (ult 5.70) | kg A +6.63 K +5.44 | atCap A 0 K 0 | stillUnder A 0 K 0 | unconv(max/round) A 0 K 0
 camel_2026-10                            sized 1st break A 6.17 K 6.17 (ult 5.70) | kg A +19.64 K +0.10 | atCap A 0 K 0 | stillUnder A 0 K 0 | unconv(max/round) A 0 K 0
+tigermoth_2026-10                        sized 1st break A 6.08 K 5.95 (ult 5.70) | kg A +0.32 K +0.30 | atCap A 0 K 0 | stillUnder A 0 K 0 | unconv(max/round) A 0 K 0
 
 == builds/cub_2026-09-20_corrected.json [validated]   ties: beams A 404, frame 424 (+20), K 422; shortest tie 0.146 m; minL 0.18 drops 2: HB-S6BR 0.146, HB-S6BL 0.146
   A: beams 404; unconv round 0 (rr) none; unconv per round [0, 0, 0]; under per round [16, 6, 0]; stillUnder 0
@@ -95,13 +96,24 @@ camel_2026-10                            sized 1st break A 6.17 K 6.17 (ult 5.70
      sized   ult 5.70 | first break 6.17 | BROKE AT 6.17 g (lets go 6.17) | first broken WF-WF b473 wire fitting tension
   K vs A: frame alone (empty0) +1.07 kg; sized kg +0.10 vs +19.64; sized first break 6.17 vs 6.17 (ult 5.70); lets go 6.17 vs 6.36; atCap 0 vs 0; stillUnder 0 vs 0; unconv round 0 0 vs 0, max per round 0 vs 0
 == builds/candidates/tigermoth_2026-10.json [validated]   ties: beams A 685, frame 705 (+20), K 705; shortest tie 0.206 m; minL 0.18 drops 0
-  A: NO VERDICT YET / FAILED (rr True sz False d False)
-  K: NO VERDICT YET / FAILED (rr True sz False d False)
+  A: beams 685; unconv round 0 (rr) none; unconv per round [0, 0, 0, 0]; under per round [9, 7, 2, 0]; stillUnder 0
+     empty0 524.89 -> empty1 525.21 kg (+0.32, +0.06 %); sized 9; kgByClass {'fittings': 0.28, 'tail': 0.04, 'wing': 0, 'fuselage': 0}
+     REALBAND real empty 506 kg: before +3.7 %, after +3.8 %  <-- OVER REAL + 3 %
+     atCap 0 
+     unsized ult 5.70 | first break 5.44 | BROKE AT 5.46 g (lets go 5.46) | first broken WF-WF b475 wire fitting tension
+     sized   ult 5.70 | first break 6.08 | BROKE AT 6.09 g (lets go 6.09) | first broken WB-WF b367 wing bond tension
+  K: beams 705; unconv round 0 (rr) none; unconv per round [0, 0, 0, 0]; under per round [8, 2, 2, 0]; stillUnder 0
+     empty0 525.97 -> empty1 526.27 kg (+0.30, +0.06 %); sized 8; kgByClass {'fittings': 0.28, 'tail': 0.02, 'wing': 0, 'fuselage': 0}
+     REALBAND real empty 506 kg: before +3.9 %, after +4.0 %  <-- OVER REAL + 3 %
+     atCap 0 
+     unsized ult 5.70 | first break 5.44 | BROKE AT 5.44 g (lets go 5.44) | first broken WF-WF b475 wire fitting tension
+     sized   ult 5.70 | first break 5.95 | BROKE AT 5.99 g (lets go 5.99) | first broken WB-WB b437 wing bond tension
+  K vs A: frame alone (empty0) +1.08 kg; sized kg +0.30 vs +0.32; sized first break 5.95 vs 6.08 (ult 5.70); lets go 5.99 vs 6.09; atCap 0 vs 0; stillUnder 0 vs 0; unconv round 0 0 vs 0, max per round 0 vs 0
 == builds/archaeopteryx_2026-11-10.json [validated]   ties: beams A 713, frame 733 (+20), K 733; shortest tie 0.205 m; minL 0.18 drops 0
-  A: NO VERDICT YET / FAILED (rr True sz False d False)
-  K: NO VERDICT YET / FAILED (rr False sz False d False)
+  A: NO VERDICT YET / FAILED (rr True sz True d False)
+  K: NO VERDICT YET / FAILED (rr True sz False d False)
 == builds/candidates/pc6_drafting_2026-11-11.json [validated]   ties: beams A 517, frame 537 (+20), K 537; shortest tie 0.356 m; minL 0.18 drops 0
-  A: NO VERDICT YET / FAILED (rr False sz False d False)
+  A: NO VERDICT YET / FAILED (rr True sz False d False)
   K: NO VERDICT YET / FAILED (rr False sz False d False)
 == builds/candidates/ls4_2026-11.json [validated]   ties: beams A 492, frame 512 (+20), K 508; shortest tie 0.122 m; minL 0.18 drops 4: VX-S6BL 0.168, VX-S6BR 0.122, VX-S6BL 0.122, VX-S6BR 0.168
   A: NO VERDICT YET / FAILED (rr False sz False d False)
