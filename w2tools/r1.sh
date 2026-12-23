@@ -16,7 +16,7 @@ TT="$ID ($FROM): ref $REF ($BR), $([ "$BLD" = 1 ] && echo "built here first (not
 if ! tail -1 $O/build.log | grep -q 'EXIT 0 '; then python3 $S/gsum.py $O $O/lines.txt "$TT" "STOPPED $ID: the build failed (build.log); no gate run" >/dev/null; $S/push3.sh $ID $OUT $REF $O " (build failed) FAIL" >/dev/null 2>&1; echo "STOPPED $ID build"; echo "END $ID $(date -u +%T)"; exit 4; fi
 F=$O/L01.log; k0=$(oc); ( cd $W/flyDiy && echo "===== LINE 1/1 $(date -u +%FT%TZ): $L" && $S/cap.sh 14400 "$L"; echo "===== EXIT $? $(date -u +%FT%TZ)" ) > $F 2>&1; echo "memory kills during the line: $(( $(oc) - k0 ))" >> $O/meta.txt
 for g in $(echo $GL | tr , ' '); do s=$(awk -v h="=== $g ===" '$0==h{f=1;next} /^=== [^ ]+ ===$/{f=0} f' $F)
-  if ! grep -qE "^GATE $g: " $F || echo "$s" | grep -qiE 'exit null|SIGKILL|signal|out of memory|heap limit'; then
+  if ! grep -qE "^GATE $g: " $F || echo "$s" | grep -qiE 'exit null|exit code null|ETIMEDOUT|spawn error|SIGKILL|signal|out of memory|heap limit'; then
   ( cd $W/flyDiy && echo "===== ALONE AGAIN $(date -u +%FT%TZ): $P --jobs=1 --verbose --only=$g" && $S/cap.sh 14400 "$P --jobs=1 --verbose --only=$g"; echo "===== EXIT $? $(date -u +%FT%TZ)" ) > $O/L01_rerun_$g.log 2>&1; fi; done
 echo "end: $(date -u +%FT%TZ)" >> $O/meta.txt; V=$(python3 $S/gsum.py $O $O/lines.txt "$TT" final)
 python3 $S/frows_all.py $F >> $O/summary.txt; for r in $O/L01_rerun_*.log; do [ -f $r ] && { g=${r##*_rerun_}; g=${g%.log}; python3 $S/frows_all.py $r | sed "1s/.*/\nFAIL rows of the run alone ($g):/"; } >> $O/summary.txt; done
