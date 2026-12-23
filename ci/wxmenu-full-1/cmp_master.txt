@@ -1,8 +1,8 @@
 CARD (wxmenu-full-1, claude/wx-menu-2 d08f48b61) vs MASTER (wxmenu-full-m1, 30bc6dbc9, run by W8's helper session_01RorUqFCui9LgLAoFtbC3uV, the same 440 node-only core rows + WXMENU on the card; both --jobs=3, both 4-core boxes).
-Both sides' verdicts read by the same reader (W8's gsum.js) from each gate's own GATE line, per shard. Card retries applied (DMGGEAR, INSTANT, STRIPINC); master retries NOT yet run (W8 runs INSTANT and STRIPINC alone on master next).
+Both sides' verdicts read by the same reader (W8's gsum.js) from each gate's own GATE line, per shard. Card retries applied (DMGGEAR, INSTANT, STRIPINC); master retries run since (INSTANT FAIL = card rows, STRIPINC PASS).
 
 1. GATES WHOSE VERDICT DIFFERS (per shard):
-   DERIVED [shard 0/18]     card FAIL        master PASS
+   DERIVED [shard 0/18]     card FAIL        master PASS   -> card retry alone: PASS on all 18 shards (the red was an OOM kill)
    DMGGEAR                  card NO VERDICT  master FAIL
    DMGPAGEW                 card FAIL        master PASS
    GPSFACE                  card FAIL        master PASS
@@ -125,3 +125,6 @@ Both sides' verdicts read by the same reader (W8's gsum.js) from each gate's own
    - DERIVED shard 0 card-only row: 'FAIL list:12 DC-3-alike: NO VERDICT, its process ended first (signal SIGKILL)' - an OOM kill, not a measured red: W8 retries DERIVED alone on the card.
    - Wall-clock rows (measured on a loaded 4-core box; a TIMING reading, not a verdict on the card): TOW 'PERF the glider's frame ... ms' (card), WINCH 'PERF ... ms' (master), GPSFACE 'allocating nothing - 16.31 / 0.31 bytes' (card), ROLLANIM '64.1 bytes / frame (bound 64)' (master).
    - REALREFS master-only: 'PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final' (reads a branch).
+
+RETRY (W8, 23:21Z): DERIVED alone (--jobs=1; shardAlone: its 18 shards one after another) in a fresh worktree built again (retry_DERIVED_build.log): GATE DERIVED: PASS on all 18 shards, exit 0 (retry_DERIVED.log). The battery's DERIVED [shard 0/18] red was the OOM-killed row (list:12 DC-3-alike SIGKILL), not a measured fail.
+MASTER RETRIES (pushed on claude/ci-results-wxmenu-full-m1, W8_retries.txt): INSTANT FAIL with the card's 4 rows word for word (KNOWN), STRIPINC PASS.

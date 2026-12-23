@@ -698,3 +698,6 @@ DMGGEAR GATE DMGGEAR: FAIL   [retry_DMGGEAR.log, exit 1]
       FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
 
 CARD vs MASTER: see cmp_master.txt (gates whose verdict differs, FAIL rows shared / card-only / master-only). Differing verdicts: DERIVED[0/18] card FAIL (an OOM-killed row) / master PASS; DMGPAGEW, GPSFACE, HOUSEWORKER card FAIL / master PASS; REALREFS, ROLLANIM, WINCH card PASS / master FAIL; DMGGEAR card retry FAIL = master FAIL (same rows).
+
+RETRY (W8, 23:21Z): DERIVED alone (--jobs=1; shardAlone: its 18 shards one after another) in a fresh worktree built again (retry_DERIVED_build.log): GATE DERIVED: PASS on all 18 shards, exit 0 (retry_DERIVED.log). The battery's DERIVED [shard 0/18] red was the OOM-killed row (list:12 DC-3-alike SIGKILL), not a measured fail.
+MASTER RETRIES (pushed on claude/ci-results-wxmenu-full-m1, W8_retries.txt): INSTANT FAIL with the card's 4 rows word for word (KNOWN), STRIPINC PASS.
