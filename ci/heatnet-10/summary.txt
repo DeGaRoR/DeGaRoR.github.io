@@ -1,4 +1,4 @@
-COUNTS 229 PASS / 28 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 185 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 235 PASS / 28 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 179 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -680,12 +680,18 @@ QSPARITY         line43  PASS
     GATE QSPARITY: PASS
 QSCUT            line43  PASS
     GATE QSCUT: PASS
-WORKBENCH        line44  PENDING
-COMMITHYGIENE    line44  PENDING
-QUADWIN          line44  PENDING
-FIN              line44  PENDING
-COWL             line44  PENDING
-NACLAG           line44  PENDING
+WORKBENCH        line44  PASS
+    GATE WORKBENCH: PASS
+COMMITHYGIENE    line44  PASS
+    GATE COMMITHYGIENE: PASS
+QUADWIN          line44  PASS
+    GATE QUADWIN: PASS
+FIN              line44  PASS
+    GATE FIN: PASS
+COWL             line44  PASS
+    GATE COWL: PASS
+NACLAG           line44  PASS
+    GATE NACLAG: PASS
 ENGMESH          line45  PENDING
 GEOPARITY        line45  PENDING
 WINGROWS         line45  PENDING
