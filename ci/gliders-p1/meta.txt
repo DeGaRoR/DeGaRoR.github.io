@@ -1,0 +1,19 @@
+job id: gliders-p1 (from * Pilot via WORKER-7; not a landing job)
+runner: WORKER-7b (cloud, spawned by WORKER-7)
+side p ref: dbaec3276969bc0212ff1965dd960478319d5bfe
+side m ref: 007ca32a159545fcda6f2c0c1f5702a570981e3c
+nproc: 4
+node: v22.24.0
+start UTC: 2026-12-23T01:49:09Z
+node only: glider_probe.js and its requires (flight_core, island_node, _load_build, src/vehicle/*) use no browser
+commands per side, each in its own detached worktree: 'node flyDiy/tools/build.js' from the repo root (log <side>_build.txt, never committed), then from flyDiy/, one after another:
+  archae_self_w23:  node tools/glider_probe.js archae self w23 --T=600 --trace --dt=2
+  archae_self_HOME:  node tools/glider_probe.js archae self HOME --T=600 --trace --dt=2
+  ls4_winch:  node tools/glider_probe.js ls4 winch w23 --T=600 --trace --dt=2
+  ls4_cartow:  node tools/glider_probe.js ls4 cartow w23 --T=600 --trace --dt=2
+  archae_cartow:  node tools/glider_probe.js archae cartow w23 --T=600 --trace --dt=2
+  archae_winch:  node tools/glider_probe.js archae winch w23 --T=600 --trace --dt=2
+each run's whole stdout+stderr -> ci/gliders-p1/<side>_<name>.txt
+side p: HEAD dbaec3276969bc0212ff1965dd960478319d5bfe, checked (2026-12-23T01:49:09Z)
+side p: build exit 0, 3 s, version.json: 64f1ea7cae74 (2026-12-23T01:49:12Z)
+side p end UTC 2026-12-23T02:07:42Z
