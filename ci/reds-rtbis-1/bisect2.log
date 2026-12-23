@@ -2,3 +2,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 3 revisions left to test after this (roughly 2 steps)
 [56b5c9f0e569cd88ef60114b38cec6f2cd9a4dd0] Merge commit '628b13aad' into claude/planes-fold-shadow
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 1 step)
+[92d8f2d6cf332c4647eaea67d2bf4b3fa20ea17f] PLANE-FOLD A (built): index.html, dev.html, sw.js, version.json
+running 'bash' '/tmp/reds-bis/step.sh'

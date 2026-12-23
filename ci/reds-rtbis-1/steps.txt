@@ -12,3 +12,4 @@ dcdbcb465 exit 0 | 2026-12-13 hotfix 173 - mapreds-r39-fix-1 (17aaa7cf0, World m
 e4d80c536 exit 0 | 2026-12-14 hotfix 174 - mapreds-r39-fix-2 (7c0810bd6, World map reds): TERRAINMATCH ALLOWs for the ten rev-39 rows the u
 08039aea8 exit 1 | 2026-12-14 hotfix 175 - planes-fold-1 (7604ddfb1, Planes, WS-299/300 track 4.3): the aeroplane's shadow casters folded i
 bc0363121 exit 1 | 2026-12-13 Merge commit 'ec985f9ae' into claude/planes-fold-shadow
+56b5c9f0e exit 1 | 2026-12-13 Merge commit '628b13aad' into claude/planes-fold-shadow
