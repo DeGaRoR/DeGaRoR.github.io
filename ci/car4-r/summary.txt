@@ -1,4 +1,4 @@
-RUNNING car4-r: batch 2 of 2 since 2026-12-23T12:31:00Z
+DONE car4-r on ade2dc38f: 2 commands run (exit codes below)
 G1 exit 0: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=DRIVE-TRIP,VEHICLE,UISMOKE,INPUT
    GATE INPUT: PASS
    GATE VEHICLE: PASS
