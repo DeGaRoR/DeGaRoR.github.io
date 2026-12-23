@@ -4,7 +4,7 @@ build: cd flyDiy && node tools/build.js > ../ci/ninefl-8/build.log 2>&1 ; exit c
 (1) node --max-old-space-size=3500 tools/final_probe.js --cells jodel:w4:student,jodel:w4:expert,jodel:w4:club --out ../ci/ninefl-8/probe --json ../ci/ninefl-8/probe/probe.json > ../ci/ninefl-8/probe.log 2>&1
     exit code: 0 ; UTC 2026-12-23T06:26:06Z -> 2026-12-23T06:49:06Z
 (2) node tools/run_gates.js --no-build --jobs=2 --verbose --only=WS109,NINESTRIPS,STOL,PILOTMATRIX,APSMOOTH,ALTIPORT > ../ci/ninefl-8/gates.log 2>&1
-    exit code: (running / not started) ; UTC end (running)
+    exit code: 1 ; UTC end 2026-12-23T09:55:48Z
 UTC start (build): 2026-12-23T06:26:02Z
 nproc: 4  node -v: v22.24.0  memory: 16087 MB  ran beside: nothing else of this helper's
 git status --porcelain (worktree):

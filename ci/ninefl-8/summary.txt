@@ -1,4 +1,4 @@
-RUNNING — partial: ninefl-8 on f66a40914: gates PASS 1 / FAIL 1 / NO VERDICT 0 of 6; probe exit 0 (4 pending)
+ninefl-8 on f66a40914: gates PASS 2 / FAIL 3 / NO VERDICT 1 of 6; probe exit 0
 
 == probe ==
 probe exit code: 0
@@ -6,16 +6,31 @@ probe last line: jodel:w4:club             completed  0  | 931m/40.7s/114m 23deg
 probe files: probe/jodel_w4_club.csv, probe/jodel_w4_expert.csv, probe/jodel_w4_student.csv, probe/probe.json
 
 == per gate: verdict and GATE line(s) word for word ==
--- WS109: pending
-   (no section in gates.log)
--- NINESTRIPS: pending
-   (no section in gates.log)
+-- WS109: PASS
+   --- shard 0/4 (388.3 s) ---  GATE WS109: PASS
+   --- shard 1/4 (1199.1 s) ---  GATE WS109: PASS
+   --- shard 2/4 (822.9 s) ---  GATE WS109: PASS
+   --- shard 3/4 (572.8 s) ---  GATE WS109: PASS
+-- NINESTRIPS: FAIL
+   --- shard 0/10 (1034.9 s) ---  GATE NINESTRIPS: PASS
+   --- shard 1/10 (669.6 s) ---  GATE NINESTRIPS: PASS
+   --- shard 2/10 (1193.0 s) ---  GATE NINESTRIPS: PASS
+   --- shard 3/10 (836.4 s) ---  GATE NINESTRIPS: FAIL (1)
+   --- shard 3/10 (836.4 s) ---  (exit code 1)
+   --- shard 4/10 (876.8 s) ---  GATE NINESTRIPS: PASS
+   --- shard 5/10 (577.0 s) ---  GATE NINESTRIPS: PASS
+   --- shard 6/10 (990.9 s) ---  GATE NINESTRIPS: PASS
+   --- shard 7/10 (1171.2 s) ---  GATE NINESTRIPS: PASS
+   --- shard 8/10 (1111.5 s) ---  GATE NINESTRIPS: PASS
+   --- shard 9/10 (684.5 s) ---  GATE NINESTRIPS: PASS
 -- STOL: PASS
    GATE STOL: PASS
--- PILOTMATRIX: pending
-   (no section in gates.log)
--- APSMOOTH: pending
-   (no section in gates.log)
+-- PILOTMATRIX: FAIL
+   GATE PILOTMATRIX: FAIL (3 regressed)
+   (exit code 1)
+-- APSMOOTH: NO VERDICT
+   [spawn error] ETIMEDOUT after 1800000 ms
+   (exit code null)
 -- ALTIPORT: FAIL
    --- shard 0/4 (1241.3 s) ---  GATE ALTIPORT: FAIL (2)
    --- shard 0/4 (1241.3 s) ---  (exit code 1)
@@ -27,6 +42,17 @@ probe files: probe/jodel_w4_club.csv, probe/jodel_w4_expert.csv, probe/jodel_w4_
    --- shard 3/4 (191.2 s) ---  (exit code 1)
 
 == every FAIL row word for word ==
+-- NINESTRIPS
+stol w16: FAIL w16 > w16              259 s | dep: turned 0 deg, roll 66.7 m in, lift-off 115.4 m | final 1392.2 m / 708.6 m, clear 18.3 m (ground) | td sink -2.2 m/s, 17.6 m/s, run 54 m, off -0.7 m | fuel 209.2 L | FAULTS off-strip (the take-off roll left w16's box) |  (296 s)
+  stol w17 8/250: FAIL w17 > w17              306 s | dep: turned 0 deg, roll 81.8 m in, lift-off 101.2 m | final 1011.5 m / 382.4 m, clear 38.9 m (ground) | td sink -1.19 m/s, 20.5 m/s, run 0 m, off 2.3 m | fuel 208.5 L | FAULTS off-strip (the landing roll left w17's box) | ph (379 s)
+  FAIL stol w17 8/250 a: stopped on it, no fault  (off-strip: the landing roll left w17's box)
+GATE NINESTRIPS: FAIL (1)
+-- PILOTMATRIX
+  REGRESSED cub:HOME:x2: verdict true -> warn
+  REGRESSED stearman:HOME:x2: swing 1.8 -> 6.9
+  REGRESSED stearman:HOME:x4: swing 5.1 -> 13.4
+  ratchet: 3 regressed against pilot_baseline.json; 3 known bad, 5 warn
+GATE PILOTMATRIX: FAIL (3 regressed)
 -- ALTIPORT
   FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
   FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.3 m MSL, 1387.8 m out (112.4 m over the strip's highest ground; the circuit 305 m))
@@ -41,3 +67,17 @@ the metal Cessna: FAIL HOME > tw_ski         1078 s | dep: turned 294.4 deg (U-t
 GATE ALTIPORT: FAIL (4)
   FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)b: the run fits the 333.7 m strip from its top end with 10 m to spare (the pilot lines up 36 m below the top: Pilot's)  (327.4 m)
 GATE ALTIPORT: FAIL (1)
+
+== run_gates own summary ==
+STOL      PASS   573.2 s
+ALTIPORT  FAIL  1247.8 s  [4 shards]
+NINESTRIPS FAIL  1193.0 s  [10 shards]
+WS109     PASS  1199.1 s  [4 shards]
+PILOTMATRIX FAIL  1086.7 s
+APSMOOTH  FAIL  1800.0 s
+total           7099.8 s
+wall            11201.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+note: run_gates' own summary lists APSMOOTH as FAIL; it has no GATE line (ETIMEDOUT after 1800000 ms, exit code null), so here it is NO VERDICT. It was a timeout, not a restart cut, so no --jobs=1 rerun was made (the Pilot's rerun rule covers restart cuts).
