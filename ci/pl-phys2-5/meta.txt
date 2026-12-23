@@ -13,3 +13,5 @@ out: claude/ci-results-pl-phys2-5 (claude/ci-results/<id> cannot be pushed: clau
 reds for the base: CONTACT,FRAMECOST,ROUNDTRIP,FLIGHTQ,BENCH
 base HEAD 2de4d8476d952ebd9cdc98c3dc8c2c682101adc9 (want 2de4d8476d952ebd9cdc98c3dc8c2c682101adc9), checked
 base build exit 0 (build 42e31abd5014)
+exit: 0
+end: 2026-12-23T05:15:17Z

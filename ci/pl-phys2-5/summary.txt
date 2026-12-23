@@ -1,4 +1,4 @@
-PARTIAL pl-phys2-5 (FORK-PHYS)
+DONE pl-phys2-5 (FORK-PHYS)
 
 ref 09ea2b5b2e55dd87cdc39280e0b65b0f39501396 (claude/perf-phys2-1), built here (step 1, node tools/build.js, uncommitted, never pushed; build d889244fdc37). Steps 2-4 from flyDiy/, full stdout in run.log. Each red gate then once on the base 2de4d8476d952ebd9cdc98c3dc8c2c682101adc9 (built in its own worktree), marked both sides / branch only.
 
@@ -13,17 +13,17 @@ ref 09ea2b5b2e55dd87cdc39280e0b65b0f39501396 (claude/perf-phys2-1), built here (
   ##### step 3 exit 0 (04:15:13)
 
 == step 4: run_gates --all --no-build --jobs=2 on the 20 gates. Every GATE line word for word (+ the base for reds):
-  GATE CONTACT: FAIL
-  GATE FRAMECOST: FAIL (15)
-  GATE ROUNDTRIP: FAIL (5)
+  GATE CONTACT: FAIL | base: FAIL -> both sides
+  GATE FRAMECOST: FAIL (15) | base: FAIL (15) -> both sides
+  GATE ROUNDTRIP: FAIL (5) | base: FAIL (5) -> both sides
   GATE PILOTCANFLY: PASS
-  GATE FLIGHTQ: FAIL (1)
+  GATE FLIGHTQ: FAIL (1) | base: FAIL (1) -> both sides
   GATE POSEBACK: PASS
   GATE SKIS: PASS
   GATE HOTHIGH: PASS
   GATE SOFTGROUND: PASS
   GATE WATERDAMP: PASS
-  GATE BENCH: FAIL
+  GATE BENCH: FAIL | base: FAIL -> both sides
   GATE BENCHTIME: PASS
   GATE SIMWORKER: PASS
   GATE SNAPSAME: FAIL (2) | base: ENV (no such gate on the base)
