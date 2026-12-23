@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-23T13:27:11Z (UTC)
+- updated: 2026-12-23T13:27:14Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: ws556-pick-2 (* Planes · fleet fixes (WS-556, the probe fixed); ref cb955e444)
-- last progress: 2026-12-23T13:27:11Z ws556-pick-2: DONE
+- running: none
+- last progress: 2026-12-23T13:27:14Z ws556-pick-2 finished
 
 ## Queue (in order)
 
@@ -18,3 +18,4 @@
 - pl-edit-pa3: DONE pl-edit-pa3 on 5f3ae2b3f: 1 commands run (exit codes below) -> claude/ci-results-pl-edit-pa3
 - car4-r: DONE car4-r on ade2dc38f: 2 commands run (exit codes below) -> claude/ci-results-car4-r
 - ws556-pick-1: DONE ws556-pick-1 on 8e52e7504: 3 commands run (exit codes below) -> claude/ci-results-ws556-pick-1
+- ws556-pick-2: DONE ws556-pick-2 on cb955e444: 2 commands run (exit codes below) -> claude/ci-results-ws556-pick-2
