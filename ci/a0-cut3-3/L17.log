@@ -26,11 +26,11 @@ GATE PROFILE - the climb on speed, the planned vertical profile, the rough perce
 3 AN APPROACH OVER TREES (Jolene 'today', East Point Clearing, the Cub's circuit to a stop)
   PASS  3 the Cub flies East Point's circuit (airborne >= 30 m) to a stop and touches no tree - STOPPED at 256 s, highest 282.4 m over the ground, completed, 0 contacts, nearest node to a cylinder 68.3 m; 0 go-arounds; vx-climb@32.9
   PASS  3 on final the lowest node >= 10 m over every tree top within 15 m of the track - 63.4 m (610 m before the threshold); the approach {"technique":"short","gs":0.099,"reqGs":0.046,"aimIn":10,"displaced":null}
-(474 s)
+(514 s)
 GATE PROFILE: PASS
 
 ──────── summary ────────
-PROFILE   PASS   473.8 s
-total            473.8 s
+PROFILE   PASS   513.7 s
+total            513.7 s
 
 BATTERY: PASS
