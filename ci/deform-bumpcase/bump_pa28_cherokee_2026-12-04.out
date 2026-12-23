@@ -1,0 +1,7 @@
+pa28_cherokee_2026-12-04.json bumpRoll ms 2852.319217999997 total s 23.6 -> 29.8
+ governed by bumpRoll: 4 members; top (beam, tags, cls, Ft kN before->after, Fc before->after):
+   [22,"S3BL-S3TR","fus",0.14,0.14,0.06,0.08]
+   [23,"S3BR-S3TL","fus",0.14,0.14,0.06,0.08]
+   [70,"S2BL-S3BR","fus",0.49,0.49,0.23,0.24]
+   [71,"S2BR-S3BL","fus",0.49,0.49,0.23,0.24]
+exit 0 wall 62 s

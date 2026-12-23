@@ -1,0 +1,37 @@
+DONE deform-bumpcase: LS4 477 Ft 4.77 -> 4.77 kN (on this side 477 is TOWH-S2TR fus, not a gear member; no LS4 gear member moved), 02/20 roll clean (fallback 28 m/s roll; also clean with NO certificate, so it does not reproduce the gliders-p2 break); cert time +2.9 s avg; bumpRoll governs 26.6 members avg (gear 0.75: DC-3 3, PC-6 3, all others 0); no case turns unconverged, 0 stats().bad in bumpRoll.
+
+Side: origin/claude/deform-tailgust-wip a9ac6c409af77b32a034e06626ecc78eedb682fe (WS-557 bumpRoll), detached worktree, node tools/build.js -> build de5cbf156323 (never committed).
+bump_chk.js VERBATIM, from flyDiy/, one card at a time (runall.sh; bump_<card>.out; run.log).
+
+PER CARD (bump_chk.js; total s = genCertify wall, bump off -> on; governed = members whose Ft or Fc case is bumpRoll, by class from bump_gov.js):
+  ls4 477     bumpRoll 2.87 s, total 63.5 -> 64.7 s; governs 1 (tail: 466 FIN-VF Fc 0.04 -> 0.05); watch 477 TOWH-S2TR fus Ft 4.77 -> 4.77, Fc 1.70 -> 1.70 (by winch75 / hookSideL)
+  cub         bumpRoll 1.05 s, total  9.4 ->  9.8 s; governs 0
+  c172r       bumpRoll 2.35 s, total 23.9 -> 20.0 s; governs 3 (fus: 109 ENGL-ENGR Fc 2.63 -> 2.91; 110/111 CGE-ENGL/R Ft 3.38 -> 3.71)
+  archae      bumpRoll 4.15 s, total 44.3 -> 47.4 s; governs 6 (fus 4, tail 2; biggest 37 S6TL-S6TR Ft 0.99 -> 1.07)
+  pc6         bumpRoll 2.53 s, total 224.7 -> 239.4 s; governs 72 (fus 46, wing 11, tail 10, GEAR 3, wire 2; 139/205 WR-S1BR/L wing Ft 3.00 -> 5.81)
+  dc3         bumpRoll 2.66 s, total 29.9 -> 32.1 s; governs 37 (wing 20, tail 11, fus 3, GEAR 3; 183/271 WF-WR Ft 13.86 -> 17.86, Fc 14.55 -> 21.04; 607/610 AXLEL/R-S2BL/R gear Ft 8.53 -> 11.73)
+  pa28        bumpRoll 2.85 s, total 23.6 -> 29.8 s; governs 4 (fus, all tiny: Fc 0.06 -> 0.08, 0.23 -> 0.24)
+  lazair      bumpRoll 4.76 s, total 43.4 -> 42.6 s; governs 90 (fus 52, cabane 31, tail 4, wing 3; 282/283 MST-MST Ft 0.41 -> 0.77, 44/45 S0-S1 TL/TR Ft 0.65 -> 1.15)
+  Every governed member was RAISED (Ft or Fc up). Avg bumpRoll case 2.90 s; avg total delta +2.9 s (the totals are wall clock on a shared 4-CPU box: C172 and Lazair came out
+  FASTER with the case added, so read the per-case ms, not the totals). Members governed: 213 / 8 = 26.6 avg; gear 6 / 8 = 0.75 (DC-3 3, PC-6 3).
+  Unconverged (genCertify's `unconv` field, present only when a case is unconverged): 7 cards have none, bump off or on. The PC-6 has 29 unconverged cases
+  (pullA ... gTailSideL, res 0.84-1.45 against conv 0.1, 360-540 iters; gSideR/L res 0.0017 at 1260 iters) - the SAME list, the same residuals to the last digit,
+  bump off and on: none of them is bumpRoll, and no case turns unconverged with the bump in.
+  stats().bad in bumpRoll: NONE - watched on every bumpRoll frame through C.GEN_CERT_HOOK.frame (160-166 frames per card, 0 bad on all 8).
+
+THE LS4's 477 (the member the brief names): on THIS side beam 477 is TOWH-S2TR (cls fus, the tow hook's tie), not a gear member. gliders-p2's 477 (side 93c618a69:
+  cls gear, seam fitting, caps 3.97 / 2.13 kN) is a different numbering (that side's card/core builds other members). bump_gear.js lists all 20 LS4 gear members
+  (468-473 AXLEC, 478-483 TW, 484-491 SK): every one Ft/Fc IDENTICAL bump off vs on - bumpRoll governs no LS4 gear member; their cases are dropOne / flown /
+  flownRud / impactNoseR / elevUpD / taxiRough. The members with a cap within 0.15 kN of 3.97 or 2.13 are listed there (only TW-TPB 478 is gear: Ft 2.50 Fc 2.18).
+  So on the LS4 the new case adds nothing to the gear: if the gliders-p2 break is a gear fitting, bumpRoll will not stop it.
+
+THE 02/20 ROLL (roll.js): Game's gliders-p2 roll could NOT be used: that branch holds only outputs, and its probe (tools/glider_probe.js, from 0e8dcc854) needs
+  src/vehicle/vehicle_island.js and winch.js, which are not on this side. FALLBACK used, as the brief says: the LS4 (builds/candidates/ls4_2026-11.json) placed with
+  placeAtLineup on jolene's w2 (Jolene AFB 02/20) at its touchdown point, landing heading 1.9908, settled 2 s, then 28 m/s along the nose, throttle closed, the rudder on the
+  heading (3 dh, as genCertBump), the ailerons on the wings level, the elevator 0; still air; to V < 2 m/s.
+  none   (no certificate):                     38.2 s, 563 m, 0 breaks, 0 yields; 477 peak 0.29 kN tension / 0.28 kN compression; bad false
+  nobump (GEN_CERT.bump = null, genCertAttach): identical - 0 breaks, 0 yields
+  bump   (genCertAttach on this core, 75 s):    identical - 0 breaks, 0 yields; 477's sim cap 32.15 kN
+  -> 477 does not break. BUT the roll is clean even with no certificate at all and the three runs print identical numbers (the certificate changes no cap this roll gets near), so this fallback does
+  NOT reproduce the gliders-p2 break (that one came at the end of a flown circuit: ROLLOUT from t 329.6 s at V 27.2, bank up to 4 deg, nz 1.1, first break (beam 477 gear fitting, tension) at t 334.5 s, about 5 s into the roll-out).
+  It cannot decide whether bumpRoll cures it; a flown landing on this side (the gliders-p2 probe ported, or its src/vehicle files) would.

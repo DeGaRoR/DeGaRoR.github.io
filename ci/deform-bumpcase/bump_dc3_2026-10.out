@@ -1,0 +1,9 @@
+dc3_2026-10.json bumpRoll ms 2656.0222480000084 total s 29.9 -> 32.1
+ governed by bumpRoll: 37 members; top (beam, tags, cls, Ft kN before->after, Fc before->after):
+   [183,"WF-WR","wing",13.86,17.86,14.55,21.04]
+   [271,"WF-WR","wing",13.86,17.86,14.55,21.04]
+   [208,"WB-WB","wing",9.91,14.26,11.12,12.48]
+   [296,"WB-WB","wing",9.91,14.26,11.12,12.48]
+   [607,"AXLEL-S2BL","gear",8.53,11.73,149.31,149.31]
+   [610,"AXLER-S2BR","gear",8.53,11.73,149.31,149.31]
+exit 0 wall 78 s
