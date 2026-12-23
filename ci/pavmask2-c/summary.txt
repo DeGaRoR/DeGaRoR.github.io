@@ -1,0 +1,13 @@
+DONE - pavmask2-c (from * World · airfields, WS-579), c3839966c (claude/pav-mask-1), build 1086cb93bd05: 5 PASS, 1 FAIL, 0 NO VERDICT.
+Each gate's own GATE line:
+  GATE WORLDRENDER: PASS
+  GATE PROGRAMS: FAIL (1)
+  GATE ROADLOD: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE PAVEMENT: PASS
+  GATE MICRO: PASS
+
+FAIL rows, word for word:
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+
+Card vs master by row: the only red row, PROGRAMS 'FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)', is word for word the same on both sides (pavmask2-c and pavmask2-m): master's red. No row red on one side only. MICRO (with the 9h fix) PASSes on the card.

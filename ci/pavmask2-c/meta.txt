@@ -1,0 +1,6 @@
+SHA c3839966cbe259098a605ae88a967ecf36bae100 (claude/pav-mask-1), HEAD checked; build 1086cb93bd05
+cmd (in flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=MICRO,PAVEMENT,PROGRAMS,WORLDRENDER,ROADLOD,COMMITHYGIENE
+HEAD c3839966cbe259098a605ae88a967ecf36bae100
+start 2026-12-23T23:42:18Z
+exit 0 end 2026-12-23T23:48:25Z
+nproc 4, node v22.24.0; side by side with the other side, --jobs=2 each
