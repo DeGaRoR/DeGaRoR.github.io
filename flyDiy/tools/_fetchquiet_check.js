@@ -57,6 +57,12 @@ function page(o) {
       for (let i = 0; i < 6; i++) await tick();
       if (st) return st;
       timers.sort((a, b) => a.at - b.at || a.id - b.id);
+      // THE PLATFORM'S OWN WORK TAKES REAL TIME (pl-fly-13/15: rows 8 and 10 read "rejected undefined" - the drive gave up as
+      // PENDING while DecompressionStream was still inflating 1.2 MB on node's thread pool, no page timer left to run): before
+      // the page clock moves on, a few real milliseconds; with no timer due in range, up to 5 s of real time for the jobs to land
+      { const far = !timers[0] || timers[0].at > end, cap = far ? 5000 : 20, w0 = Date.now();
+        while (!st && Date.now() - w0 < cap) await new Promise(r => setTimeout(r, far ? 5 : 1));
+        if (st) return st; }
       const nx = timers[0];
       if (!nx || nx.at > end) { clock.t = end; return { pending: true, t: clock.t }; }
       timers.shift(); clock.t = Math.max(clock.t, nx.at);
