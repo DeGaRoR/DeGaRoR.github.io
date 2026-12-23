@@ -88,3 +88,21 @@ done builds/candidates/cub_chord160.json nb 404 cert 16393 ms under 20 (t 1 c 19
 ### node --max-old-space-size=3000 under.js $PWD builds/candidates/pa18_floats_chord160.json builds/candidates__pa18_floats_chord160.json   (04:07:53)
 done builds/candidates/pa18_floats_chord160.json nb 486 cert 16494 ms under 170 (t 76 c 146) tailJ 24 excl {"gear":106,"engine":3,"noPhysics":0}
 # exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/archaeopteryx_2026-11-10.json builds/archaeopteryx_2026-11-10.json   (04:08:12)
+done builds/archaeopteryx_2026-11-10.json nb 713 cert 46318 ms under 82 (t 21 c 70) tailJ 24 excl {"gear":22,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/jodel_geo.json builds/candidates__jodel_geo.json   (04:08:58)
+done builds/candidates/jodel_geo.json nb 502 cert 23981 ms under 13 (t 0 c 13) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/cool_heads_out_cub.json builds/tools__fixtures__test_copies__cool_heads_out_cub.json   (04:09:23)
+done tools/fixtures/test_copies/cool_heads_out_cub.json nb 380 cert 16140 ms under 14 (t 0 c 14) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/carbon_cub_ss_pod.json builds/tools__fixtures__test_copies__carbon_cub_ss_pod.json   (04:09:39)
+done tools/fixtures/test_copies/carbon_cub_ss_pod.json nb 417 cert 18281 ms under 10 (t 1 c 9) tailJ 24 excl {"gear":37,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/carbon_cub_ss_skis.json builds/tools__fixtures__test_copies__carbon_cub_ss_skis.json   (04:09:57)
+done tools/fixtures/test_copies/carbon_cub_ss_skis.json nb 395 cert 18227 ms under 10 (t 1 c 9) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/pc6_skis.json builds/tools__fixtures__test_copies__pc6_skis.json   (04:10:16)
+done tools/fixtures/test_copies/pc6_skis.json nb 526 cert 194206 ms under 70 (t 36 c 70) tailJ 24 excl {"gear":22,"engine":3,"noPhysics":0}
+# exit 0
