@@ -1,4 +1,4 @@
-RUNNING a0-cut4-2: L26 skipped (browser) 2026-12-23T07:02:04Z
+RUNNING a0-cut4-2: the 0 red gates on the base 8dec759d6 (14 reused) 2026-12-23T07:02:11Z
 counts: PASS 99 / FAIL 14 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 0 of 123
 
 == one row per gate (verdict from its own GATE line):
