@@ -17,3 +17,4 @@ part 3 (DERIVED, --jobs=2, beside part 2, through run_gates_long.js = run_gates 
 2026-12-23T10:09:36Z killed runner child 23320 (--shard=16): that shard runs on heads-1 (planes-cabin-1-a4-d)
 2026-12-23T10:09:41Z killed runner child 23350 (--shard=17): that shard runs on heads-1 (planes-cabin-1-a4-d)
 part 2 exit 1 end 2026-12-23T10:11:50Z
+rerun TAXICLEAR shard 3/4 start 2026-12-23T10:12:27Z: node _taxiclear_check.js --shard=3/4 (cwd tools, no timeout)
