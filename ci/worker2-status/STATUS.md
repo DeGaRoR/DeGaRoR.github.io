@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 06:50Z
+# WORKER-2 status, 2026-12-23 06:56Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -759,6 +759,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - heatnet-9 STOPPED (HELPER-A, claude/ci-results-heatnet-9 b03122fe: B built, L01 stopped ~1 min in, no GATE lines). heatnet-8's partials: L01 24 PASS; L02 22 PASS + AUDIO FAIL (2) + STOL FAIL; L03 stopped at 19/41. HELPER-A free, so a0-dc3-m1 and skinvar-1 (lines 1, 2, 4) moved to it from HELPER-D; HELPER-D keeps reds-archbis-archae (running) -> boat121-2 step 2
 - reds-archbis-archae DONE (HELPER-D): END 2, no GOOD candidate probes good: BAD 8dec759d6 and all four goods (4162234b1, c956af2e7, 6c43b5db8, 9349a62c1) probe exit 1 (Archaeopteryx-alike fails back to 20 Nov). reds-archbis-archae2 (* A0 REDS: goods 4dc7bebc2 12 Nov, 05f95aa76 3 Nov, 9b9caf0a5 24 Oct, 9ded1303f 12 Oct; up to 1346 first-parent commits) sent to HELPER-D next, ahead of boat121-2 step 2. Out claude/ci-results-reds-archbis-archae2
 - planes-ws551-m1 DONE 06:49 here (* Planes WS-551, master 8dec759d6 built; 26 gates): PASS 24 / FAIL 2, no shard cut. STORYPACK FAIL: '13 EVERY aerodrome of the island is a place of some mission (w9..w24)'. PHONETAP FAIL (2) = ENV in substance (both rows 'page_rig: not on a real GPU: ... SwiftShader'). TUTORFLY PASS in 2742 s. planes-ws551-a1 (cbd314a6f) started 06:49; the a1-vs-m1 table follows it
+- a0-dc3-m1 DONE on HELPER-A (A0 Assist; master 8dec759d6 built; run on HELPER-A, not dc3v3-b's machine): claude/ci-results-a0-dc3-m1 86339955. DMGCERTCOST PASS (372 s; the 42 s-ceiling row 35.8 s on master vs 33.7 s on dc3v3-b; '44 vs 42 s' not found in dc3v3-b's results). DMGDETERMINISM FAIL (1378 s): its 20 FAIL rows are IDENTICAL word for word to dc3v3-b's, incl. '2 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos' and the 18 Chromium-vs-node rows: pre-existing on master. Chromium 159.0.8154.112 ran. HELPER-A now on skinvar-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
