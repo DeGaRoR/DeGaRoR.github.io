@@ -187,14 +187,19 @@ R.cull.mode = MODE0;
         let a = Math.abs(Math.atan2(v.x, v.z) - yaw); if (a > Math.PI) a = 2 * Math.PI - a; mx = Math.max(mx, a); }
       for (const py of [-1, 1]) { q.set(c.position.x, c.position.y + py * 1000, c.position.z); const z = q.clone().applyMatrix4(c.matrixWorldInverse).z, n = q.clone().project(c); if (z < 0 && Math.abs(n.x) <= 1 && Math.abs(n.y) <= 1) pole = true; }
       return { mx, pole }; };
-    const cases = [['level', 16 / 9, 0, 0, 0], ['down 30', 16 / 9, 30, 0], ['down 60', 16 / 9, 60, 0], ['down 85 (nadir in view)', 16 / 9, 85, 0], ['up 45', 16 / 9, -45, 0], ['up 75 (zenith in view)', 16 / 9, -75, 0],
+    const cases = [['level', 16 / 9, 0, 0, 0], ['down 30', 16 / 9, 30, 0], ['down 55', 16 / 9, 55, 0], ['down 85 (nadir in view)', 16 / 9, 85, 0], ['up 45', 16 / 9, -45, 0], ['up 75 (zenith in view)', 16 / 9, -75, 0],
       ['roll 45', 16 / 9, 0, 45], ['roll 90 down 30', 16 / 9, 30, 90], ['zoom 2 down 20', 16 / 9, 20, 0, 2], ['portrait 0.5 down 50', 0.5, 50, 0], ['5K 3.56 down 10 roll 20', 3.56, 10, 20],
-      ['jitter (view offset 0.4, -0.3 px)', 16 / 9, 15, 0, 1, [1920, 1080, 0.4, -0.3, 1920, 1080]], ['a tile (the right half of 3840)', 16 / 9, 25, 10, 1, [3840, 1080, 1920, 0, 1920, 1080]]];
-    for (const [name, asp, d, r, zoom, off] of cases) { const c = new THREE.PerspectiveCamera(60, asp, 1, 50000); c.zoom = zoom || 1; if (off) c.setViewOffset(...off); c.updateProjectionMatrix(); put(c, 0, 30, 0, 137, d, r);
-      const V = P.roadCullView(c, 0, {}), B = brute(c), okPole = (V.half >= Math.PI) === B.pole || (V.half >= Math.PI && B.mx > 160 * D2R);
-      const ok = okPole && (V.half >= Math.PI || (V.half >= B.mx - 1e-6 && V.half <= B.mx + 1e-6));
+      ['jitter (view offset 0.4, -0.3 px)', 16 / 9, 15, 0, 1, [1920, 1080, 0.4, -0.3, 1920, 1080]], ['a tile (the right half of 3840)', 16 / 9, 25, 10, 1, [3840, 1080, 1920, 0, 1920, 1080]],
+      // THE EDGE (pl-road-6's red, 23 Dec): 60 down + the half-field 30 puts the nadir ON the bottom edge. roadCullView counts the boundary as
+      // inside (PI, nothing cut: the safe side) where the sweep's NDC test (|y| <= 1, in floating point) lands it outside and reads the bottom
+      // corners at bearing 90 (pl-road-6: view 180, sweep 90). Either answer cuts nothing visible; here the row asks only that the view is never NARROWER than the sweep
+      ['down 60: the nadir ON the bottom edge', 16 / 9, 60, 0, 1, null, true]];
+    for (const [name, asp, d, r, zoom, off, edge] of cases) { const c = new THREE.PerspectiveCamera(60, asp, 1, 50000); c.zoom = zoom || 1; if (off) c.setViewOffset(...off); c.updateProjectionMatrix(); put(c, 0, 30, 0, 137, d, r);
+      // safe: never narrower than the sweep (PI whenever the sweep sees a pole); exact: PI exactly when it does, else equal to its widest ray
+      const V = P.roadCullView(c, 0, {}), B = brute(c), safe = V.half >= Math.PI || (!B.pole && V.half >= B.mx - 1e-6);
+      const exact = (V.half >= Math.PI) === B.pole && (V.half >= Math.PI || V.half <= B.mx + 1e-6), ok = edge ? safe : safe && exact;
       if (!ok) bad.push(name + ': view ' + (V.half * 180 / Math.PI).toFixed(2) + ' deg, sweep ' + (B.mx * 180 / Math.PI).toFixed(2) + (B.pole ? ' (a pole in view)' : '')); }
-    verdict(bad.length === 0, "8a. roadCullView's span = the brute-force sweep's widest ray in " + (cases.length - bad.length) + ' of ' + cases.length + ' views (level, down to the nadir, UP to the zenith, roll, zoom, portrait, 5K, a jitter, a tile)' + (bad.length ? ': ' + bad.join('; ') : '')); }
+    verdict(bad.length === 0, "8a. roadCullView's span = the brute-force sweep's widest ray in " + (cases.length - bad.length) + ' of ' + cases.length + ' views (level, down to the nadir, UP to the zenith, roll, zoom, portrait, 5K, a jitter, a tile: exact; the nadir on the bottom edge: never narrower)' + (bad.length ? ': ' + bad.join('; ') : '')); }
   // 8b. the composing camera draws its culled index, no hole; a camera turned 180 deg in ONE frame with no compose yet (the WHIP) draws the
   // full index on that draw (C.fb + 1), no hole, the culled index back after; the next tick composes at once and the draw is culled again
   put(cam, 0, 30, 0, 90, 0); tick(cam);
