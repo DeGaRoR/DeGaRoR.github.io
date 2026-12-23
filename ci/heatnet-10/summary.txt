@@ -1,4 +1,4 @@
-COUNTS 235 PASS / 28 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 179 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 240 PASS / 29 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 173 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -692,12 +692,21 @@ COWL             line44  PASS
     GATE COWL: PASS
 NACLAG           line44  PASS
     GATE NACLAG: PASS
-ENGMESH          line45  PENDING
-GEOPARITY        line45  PENDING
-WINGROWS         line45  PENDING
-TIPROW           line45  PENDING
-DESIGNCHECK      line45  PENDING
-PROPCLEAR        line45  PENDING
+ENGMESH          line45  PASS
+    GATE ENGMESH: PASS
+GEOPARITY        line45  PASS
+    GATE GEOPARITY: PASS
+WINGROWS         line45  PASS
+    GATE WINGROWS: PASS
+TIPROW           line45  PASS
+    GATE TIPROW: PASS
+DESIGNCHECK      line45  FAIL
+    GATE DESIGNCHECK: FAIL
+    row: VALIDATED - no FAIL row
+    row:   FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+    row: DESIGNCHECK: 31/32 ok, 1 FAIL
+PROPCLEAR        line45  PASS
+    GATE PROPCLEAR: PASS
 SPECFIX          line46  PENDING
 JOINPARITY       line46  PENDING
 CREWLOAD         line46  PENDING

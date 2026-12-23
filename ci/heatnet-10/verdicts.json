@@ -2846,32 +2846,66 @@
  {
   "id": "ENGMESH",
   "line": 45,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ENGMESH: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "GEOPARITY",
   "line": 45,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE GEOPARITY: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WINGROWS",
   "line": 45,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WINGROWS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "TIPROW",
   "line": 45,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE TIPROW: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DESIGNCHECK",
   "line": 45,
-  "v": "PENDING"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE DESIGNCHECK: FAIL"
+  ],
+  "rows": [
+   "VALIDATED - no FAIL row",
+   "  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)",
+   "DESIGNCHECK: 31/32 ok, 1 FAIL"
+  ]
  },
  {
   "id": "PROPCLEAR",
   "line": 45,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PROPCLEAR: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SPECFIX",
