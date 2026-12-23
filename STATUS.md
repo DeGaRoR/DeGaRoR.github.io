@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T15:54:24Z (UTC)
+- updated: 2026-12-23T15:54:27Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: pilot-bs-b-bsD (* Pilot (release red; bsD = 26ee03a39 + c0efb2e30 cherry-picked ALONE; Pilot's amendment, in place of bs3/bs4); ref b3382416f)
-- last progress: 2026-12-23T15:54:24Z pilot-bs-b-bsD: DONE
+- running: none
+- last progress: 2026-12-23T15:54:27Z pilot-bs-b-bsD finished
 
 ## Queue (in order)
 RUNNING ALONE (one lane): pilot-bs-b bsC then bsD (* Pilot, release red), from 15:3xZ; then a0-cut4-1 resumes from L08.
@@ -63,6 +63,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - pilot-bs-b-bs3: DONE pilot-bs-b-bs3 on 2a4718ef7: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: WS109 -> claude/ci-results-pilot-bs-b
 - pilot-bs-b-bs4: DONE pilot-bs-b-bs4 on 3058eca60: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: WS109 -> claude/ci-results-pilot-bs-b
 - pilot-bs-b-bsC: DONE pilot-bs-b-bsC on 2c44e1094: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: WS109 -> claude/ci-results-pilot-bs-b
+- pilot-bs-b-bsD: DONE pilot-bs-b-bsD on b3382416f: PASS 1 / FAIL 0 / NO VERDICT 0 of 1 -> claude/ci-results-pilot-bs-b
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
