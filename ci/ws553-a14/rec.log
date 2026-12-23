@@ -1,0 +1,7 @@
+  take cub (builds/cub_2026-09-20_corrected.json): the join carries systems.layoutV 2, and is the old record to the bit without it
+  take jodel (builds/jodel_2026-09-20_corrected.json): the join carries systems.layoutV 2, and is the old record to the bit without it
+  take metal (builds/cessna172r_2026-11-08.json): the join carries systems.layoutV 2, and is the old record to the bit without it
+  same floats: not a moved card - the join is the record
+  same twinFloats: not a moved card - the join is the record
+  same rufus: not a moved card - the join is the record
+WS553 STOL REC: WROTE cub, jodel, metal
