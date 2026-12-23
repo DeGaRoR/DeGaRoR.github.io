@@ -1,0 +1,21 @@
+$ (in worktree of 30bc6dbc9, flyDiy/) node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGTYRE,DMGSCAR,FRAMECOST,ROUNDTRIP,REALREFS,CONTACT
+start 2026-12-23T22:18:22Z HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e
+[run_gates] 0/6 jobs done · running DMGSCAR 30 s
+[run_gates] 0/6 jobs done · running DMGSCAR 60 s
+[run_gates] 0/6 jobs done · running DMGSCAR 90 s
+[run_gates] 0/6 jobs done · running DMGSCAR 120 s
+[run_gates] 0/6 jobs done · running DMGSCAR 150 s
+[run_gates] 0/6 jobs done · running DMGSCAR 180 s
+[run_gates] 0/6 jobs done · running DMGSCAR 210 s
+[run_gates] 0/6 jobs done · running DMGSCAR 240 s
+[run_gates] 0/6 jobs done · running DMGSCAR 270 s
+[run_gates] 0/6 jobs done · running DMGSCAR 300 s
+[run_gates] 0/6 jobs done · running DMGSCAR 330 s
+[run_gates] 0/6 jobs done · running DMGSCAR 360 s
+[run_gates] 0/6 jobs done · running DMGSCAR 390 s
+[run_gates] 0/6 jobs done · running DMGSCAR 420 s
+[run_gates] 0/6 jobs done · running DMGSCAR 450 s
+[run_gates] 0/6 jobs done · running DMGSCAR 480 s
+[run_gates] 0/6 jobs done · running DMGSCAR 510 s
+[run_gates] 0/6 jobs done · running DMGSCAR 540 s
+[run_gates] 0/6 jobs done · running DMGSCAR 570 s
