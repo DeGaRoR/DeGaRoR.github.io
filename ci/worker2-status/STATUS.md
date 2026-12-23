@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-23 18:51Z
+# WORKER-2 status, 2026-12-23 19:07Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **zones-full-1/L05**, started 18:29Z
-- **reds-ws582-1/C**, started 18:51Z
+- **reds-ws582-1/D**, started 19:06Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -852,6 +852,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - zones-full-1 L04 DONE 18:29 (16:55-18:29, 1 h 34 min): 16 of 21 PASS. FAIL: APSMOOTH, MICRO; COMPSTEPS FAIL in the line ('the steps child: exit null') but PASS alone; OPENORDER FAIL (2) on the batch line, but shards 0-2 ended '(exit code null)' after their rows (no ETIMEDOUT, oom_kill 0) = NO VERDICT for those shards until rerun directly (queued after L08); UISMOKE-PHONEFLY NO VERDICT (THROW) twice: 'Error: the phone test flight is not on the test field (flat true)'. L05 STARTED 18:29
 - zones-full-1-a (HELPER-A) after L10: 99aa64105, PASS 41 / FAIL 4 / NV 0, no cuts. L09: DESTTO FAIL ('store:cub outside: took off (30 m up), no crash - t 300 s, ...'), MISSIONFEAS FAIL (2) (TAXI-HOME + stops on the stand 913.4 m: same pair as master in a0-reds2-2b). L10: TREECRASH PASS/FAIL/FAIL (cub/trunk25, metal/trunk0 MOVED; load test 'at 5.7 g BROKE UP, 4 BROKEN'), IMPSHARE FAIL (only row 'the page run threw: Error: page_rig: a page call took over 150 s': box suspect). L11 running
 - reds-ws582-1 part B DONE 18:51 (65fdb1745): 15 A/Bs (da62, twinBush, pushPull x none/prop/z/fuel/all). da62: circuit FAILS under every knob (capsized / rejected-takeoff), full stop ok. twinBush: circuit FAILS under every knob (capsized; all = gave-up); full stop ok with prop or fuel, FLARE at 700 s with none or z, GOAROUND with all. pushPull: both FAIL under every knob (null, BASE at 700 s). Part C (skymaster mw5 pittsAlike) STARTED 18:51
+- reds-ws582-1 part C DONE 19:06 (e82880487): skymaster both FAIL under every knob (null, FINAL at 700 s); mw5 and pittsAlike circuit FAIL under every knob (rejected-takeoff), full stop ok. No knob changes any of the 3. Part D (p38 fourEngine + page births flown + END 0) STARTED 19:07
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -860,6 +861,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| reds-ws582-1/C | 19:06 | end |  |
 | reds-ws582-1/B | 18:51 | end |  |
 | zones-full-1/L04 | 18:29 | end |  |
 | zones-full-1/L03 | 16:55 | end |  |
