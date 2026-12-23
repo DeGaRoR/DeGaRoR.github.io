@@ -97,7 +97,7 @@ async function stripSide(fault) {
   { let same = true; for (const b of [[0.3, 0.12, 0.04], [0.1, 0.11, 0.03], [0.5, 0.2, 0.3]]) for (const t of Object.values(GROUNDS)) for (const a of [0.2, 0.45, 1]) { const r = read(t, b, a, F.tone); if (r.gS !== 0 || r.c.some((v, i) => v !== mix(t, b, a)[i])) same = false; } ok(same, '2 a bush\'s sprite is mixed as before'); }
   const s = await stripSide();
   ok(s.n > 500 && s.n === s.stones, '3 every strip stone has its shade', s.n + ' shades, ' + s.stones + ' stones');
-  ok(s.farQuads === s.n, '3 WS-577: a stone cell\'s far level holds the same shades as its near level (one level is drawn at a time)', s.farQuads + ' far shades, ' + s.n + ' near');
+  ok(s.farQuads === 0 || s.farQuads === s.n, '3 WS-577: a stone cell draws one set of shades - no far level (per stone, the far copy is in the same batch), or one holding the same shades as its near level', s.farQuads + ' far shades, ' + s.n + ' near');
   ok(s.worst > 0.02 && s.worst <= BOUND + EPS, '3 the ground under a strip\'s stones is at most 15 % darker, shades over one another counted', 'the most ' + pc(s.worst) + ', ' + s.over + ' points under two or more');
   ok(s.pairs === s.n && s.offC < 0.03 && s.rLo > s.wide - 0.05 && s.rHi < s.wide + 0.05, '4 each shade lies on its stone\'s outline at the ground, as long and as wide', 'off centre ' + pc(s.offC) + ', size x' + s.rLo.toFixed(2) + ' - ' + s.rHi.toFixed(2) + ' of the outline, ' + s.pairs + ' stones paired');
   { const w = darkest(F.grey, { keep: 0.5, mix: F.tone.mix }); ok(w.w > BOUND + EPS, 'SELF-TEST the far tone at half the ground\'s brightness is seen', pc(w.w)); }

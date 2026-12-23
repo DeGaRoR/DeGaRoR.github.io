@@ -264,6 +264,21 @@ async function stonesSide(batch, query, perturb) {
         farTris[0] += (src && src.index ? src.index.count : 0) / 3; farTris[1] += (G.index ? G.index.count : 0) / 3; } }   // (WS-577: the far level - the same stones in the parts' far copies)
     else if (o.isBatchedMesh) { meshes++; mats.add(o.material); for (let i = 0; i < o.instanceCount; i++) { if (!o.getVisibleAt(i)) continue; o.getMatrixAt(i, M4); W.multiplyMatrices(o.matrixWorld, M4); const G = o.userData.geos[o.getGeometryIdAt(i)]; stones.push([geoLab.get(G), W.elements.map(v => v.toFixed(5)).join(','), matVal(o.material, picOf(o.material, G)), o.castShadow ? 1 : 0].join('|')); } }
   });
+  // WS-577 PER STONE: the far list = every stone on its far copy (each batch's stoneLod.all(true)), read the way the far level is read;
+  // eyeTris = the triangles a standing eye at the strip's threshold (x -40, 1.6 m) draws with each stone on its own copy, against all near
+  const lods = []; scene.traverse(o => { if (o.isBatchedMesh && o.userData.stoneLod) lods.push(o); });
+  const triOf = g => (g && g.index ? g.index.count : 0) / 3, eyeTris = [0, 0], perOk = [0, 0];
+  if (lods.length) {
+    const srcOf = new Map(); for (const [k, v] of parts.farOf) srcOf.set(v, k);
+    for (const o of lods) { const Lz = o.userData.stoneLod; Lz.all(true);
+      for (let i = 0; i < o.instanceCount; i++) { if (!o.getVisibleAt(i)) continue; o.getMatrixAt(i, M4); W.multiplyMatrices(o.matrixWorld, M4); const G = o.userData.geos[o.getGeometryIdAt(i)], src = srcOf.get(G) || G;
+        far.push([geoLab.get(src), W.elements.map(v => v.toFixed(5)).join(','), matVal(o.material, picOf(o.material, G)), o.castShadow ? 1 : 0].join('|')); farTris[0] += triOf(src); farTris[1] += triOf(G); }
+      Lz.all(false); o.getMatrixAt(0, M4); W.multiplyMatrices(o.matrixWorld, M4);
+      // a stone at the eye keeps its part, a stone past its own distance wears its far copy
+      Lz.to(Lz.x[0], Lz.z[0]); perOk[1]++; if (o.getGeometryIdAt(0) === Lz.near[0] && Lz.cur.every((c, i) => ((Lz.x[i] - Lz.x[0]) ** 2 + (Lz.z[i] - Lz.z[0]) ** 2 < Lz.sw2[i]) === (c === Lz.near[i]))) perOk[0]++;
+      Lz.to(-40, 0); for (let i = 0; i < o.instanceCount; i++) { eyeTris[0] += triOf(o.userData.geos[Lz.near[i]]); eyeTris[1] += triOf(o.userData.geos[o.getGeometryIdAt(i)]); }
+      Lz.all(false); }
+  }
   // a frame from above each cell of the strip (the cells' LODs pick their level from the eye): the draws, their states
   let draws = [];
   for (let x = 200; x < len; x += 400) { const c = new THREE.PerspectiveCamera(110, 1, 0.1, 1e5); c.position.set(x, 80, 0); c.lookAt(x, 0, 0.01); c.updateMatrixWorld(); draws = draws.concat(E.frame(scene, c)); }
@@ -271,7 +286,7 @@ async function stonesSide(batch, query, perturb) {
   const states = new Set([].concat(...draws.map(d => { const u = Object.assign({}, d.u); for (const k of Object.keys(u)) if (/batching|modelMatrix|modelViewMatrix|normalMatrix|@tex$|^rockMap\d$/.test(k) || (k + '@tex') in d.u) delete u[k]; return (d.mat.userData.rockMaps || [d.mat.map]).map(t => JSON.stringify([u, matVal(d.mat, t)])); })));
   let perCell = 0; for (const o of stood) perCell = Math.max(perCell, (o.userData.rockBatches || []).filter(b => !b.userData.far).length);
   let frag = ''; for (const m of mats) if (m.userData.rockMaps) { const sh = { uniforms: {}, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader }; (m._atmoHook || m.onBeforeCompile).call(m, sh); frag = sh.fragmentShader; }
-  return { perCell, frag, stones: stones.sort(), meshes, mats: mats.size, draws: draws.length, states, parts, ctx, cells: stood.map(o => o.userData.stones).filter(Boolean), far: far.sort(), farTris };
+  return { perCell, frag, stones: stones.sort(), meshes, mats: mats.size, draws: draws.length, states, parts, ctx, cells: stood.map(o => o.userData.stones).filter(Boolean), far: far.sort(), farTris, eyeTris, perOk, lods: lods.length };
 }
 
 // ---- 4. the program keys -----------------------------------------------------------------------------------------
@@ -476,8 +491,13 @@ function editCheck() {
       ok(small(SR.cells) > 0.15 * 730 + 100 * Math.SQRT1_2 + 1, 'SELF-TEST 3 WS-577: the old cells fail the 7-15 cm reach', small(SR.cells).toFixed(0) + ' m');
       // THE FAR STONE: every class cell's far level holds the same stones (part, matrix, material, caster) in the parts' far copies, at under a third
       // of the triangles, between its own near distance and its cut; ?stonelod=0 has no far level (the same stones as the old cells either way)
-      const SL = await stonesSide(true, '?stonelod=0'), nearOk = SB.cells.every(c => c.near != null && c.near > c.reach && c.near < c.cut);
-      ok(SB.far.length === SB.stones.length && SB.far.every((s, i) => s === SB.stones[i]) && SB.farTris[1] > 0 && SB.farTris[1] * 3 < SB.farTris[0] && nearOk, '3 WS-577: the far level holds the same stones in the parts\' far copies, under a third of the triangles', SB.far.length + ' stones, triangles ' + SB.farTris[0].toFixed(0) + ' -> ' + SB.farTris[1].toFixed(0) + ' (' + (SB.farTris[1] / Math.max(1, SB.farTris[0]) * 100).toFixed(0) + ' %); near distances ' + (nearOk ? 'between reach and cut' : 'OFF'));
+      const SL = await stonesSide(true, '?stonelod=0'), SC = await stonesSide(true, '?stonelod=cell'), nearOk = SC.cells.every(c => c.near != null && c.near > c.reach && c.near < c.cut);
+      // PER STONE (the user 23 Dec, Plateau 30): every batch holds both copies; all on the far copy = the same stones at under a third of the triangles;
+      // a stone at the eye keeps its part and every other stone wears the copy its own distance says; the threshold eye draws under half of all-near
+      ok(SB.lods > 0 && SB.cells.every(c => c.per) && SB.far.length === SB.stones.length && SB.far.every((s, i) => s === SB.stones[i]) && SB.farTris[1] > 0 && SB.farTris[1] * 3 < SB.farTris[0], '3 WS-577 PER STONE: every stone has its far copy in its own batch - the same stones (part, matrix, material, caster), under a third of the triangles', SB.lods + ' batches, ' + SB.far.length + ' stones, triangles ' + SB.farTris[0] + ' -> ' + SB.farTris[1]);
+      ok(SB.perOk[1] > 0 && SB.perOk[0] === SB.perOk[1] && SB.eyeTris[1] > 0 && SB.eyeTris[1] * 2 < SB.eyeTris[0], '3 WS-577 PER STONE: a stone at the eye keeps its part, each other wears the copy of its own distance; a standing eye at the threshold draws under half the near triangles', SB.perOk[0] + ' of ' + SB.perOk[1] + ' batches; the threshold eye ' + SB.eyeTris[1] + ' of ' + SB.eyeTris[0]);
+      const SBx = SC;   // (the cell's far level: ?stonelod=cell)
+      ok(SBx.far.length === SB.stones.length && SBx.far.every((s, i) => s === SB.stones[i]) && SBx.farTris[1] > 0 && SBx.farTris[1] * 3 < SBx.farTris[0] && nearOk, '3 WS-577 ?stonelod=cell: the far level holds the same stones in the parts\' far copies, under a third of the triangles', SBx.far.length + ' stones, triangles ' + SBx.farTris[0].toFixed(0) + ' -> ' + SBx.farTris[1].toFixed(0) + ' (' + (SBx.farTris[1] / Math.max(1, SBx.farTris[0]) * 100).toFixed(0) + ' %); near distances ' + (nearOk ? 'between reach and cut' : 'OFF'));
       ok(!SL.far.length && SL.stones.length === SB.stones.length && SL.stones.every((s, i) => s === SB.stones[i]), '3 WS-577: ?stonelod=0 stands no far level, the same stones', SL.far.length + ' far stones'); }
     { const b = SB.frag, n = (b.match(/textureGrad\(/g) || []).length; ok(n === 7 && !/texture2D\(\s*(map|rockMap)/.test(b) && b.indexOf('dFdx(vMapUv)') < b.indexOf('if (vRockM'), '3 the shader reads one picture behind a branch, its gradients taken before', n + ' reads'); }
     const CL = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'cliffs.js'), 'utf8');
