@@ -1,7 +1,8 @@
-JOB ws565-g1 (WS-565 release red, landing priority; for * A0 REDS / * Pilot) — helper heads-1 of WORKER-9
-worktree SHA: ba9a8ec64e9a74d7e58cda0a7321cb8ff22ae3b1  HEAD at start ba9a8ec64e9a74d7e58cda0a7321cb8ff22ae3b1
-script checks out inside the worktree: p = 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3 (claude/ws565-slip-1), m = 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master); both builds never committed
-nproc: 4   node: v22.24.0   nothing else running beside it
-COMMAND (from the worktree root; the job said /tmp/ws565.sh, the scratchpad path was used instead):
-  cp ci/reds-ws565/run.sh /tmp/claude-0/s/847602218536/scratchpad/ws565.sh && OUT=ci/ws565-g1 bash /tmp/claude-0/s/847602218536/scratchpad/ws565.sh > /tmp/claude-0/s/847602218536/scratchpad/ws565_stdout.log 2>&1
-UTC: START 2026-12-23T13:34:08Z 
+job: ws565-g1 (* Pilot, WS-565: the Caravan's slip arm; via WORKER-2)
+p = 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3 (claude/ws565-slip-1 = master 30bc6dbc9 + one pilot commit) in /workspace/wta2; m = 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master) in /workspace/wtfix
+Pilot listed 11 gates; NINESTRIPS and APPROACH are not gate ids on either side: missing, not run
+per side, from flyDiy, each line its own background task, capped at 110 min: node tools/run_gates.js --no-build --verbose --jobs=2 --only=<line> > <p|m>_L<n>.log; line 1: ARCHETYPES,PILOT,WS109,STOL,TAKEOFF; line 2: PILOTMATRIX,ALTIPORT,TAILWHEEL,APSMOOTH
+a gate with no GATE line or a cut shard (ETIMEDOUT / exit code null) reruns once alone --jobs=1 (<p|m>_alone_<GATE>.log); on p only: node tools/_arch_check.js --only=caravan > p_caravan.txt
+p: clean checkout of 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3 in /workspace/wta2; built: syntax OK, build 6a015390f230
+p_L1.log: HEAD 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3, checked; nproc 4, loadavg 0.95 1.63 2.22 1/149 7535; start 2026-12-23T12:56:26Z
+p_L1.log: end 2026-12-23T13:48:57Z

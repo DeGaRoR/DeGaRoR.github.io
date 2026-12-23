@@ -1,27 +1,29 @@
-IN PROGRESS — JOB ws565-g1, ref ba9a8ec64e9a74d7e58cda0a7321cb8ff22ae3b1. p = 94de2e1c1 (claude/ws565-slip-1), m = 30bc6dbc9 (master). 1 RUNNING, 6 PENDING.
-Verdict = each gate's / shard's own GATE line. THROW, kill or missing GATE line = NO VERDICT; ETIMEDOUT = CUT.
+RUNNING ws565-g1: p PASS 3 / FAIL 2 / NO VERDICT 0; m PASS 0 / FAIL 0 / NO VERDICT 0 (not all in yet)
+ws565-g1 (* Pilot, WS-565): p = 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3 (claude/ws565-slip-1) vs m = 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master); each built here (never committed); verdicts from each gate's own GATE line only
 
-side | gate/shard                                 | verdict | its own GATE line
-----------------------------------------------------------------------------------------------------
-p    | ARCHETYPES                                 | RUNNING | (no section printed yet)
-m    | ARCHETYPES                                 | PENDING | (no section printed yet)
-p    | PILOT                                      | PENDING | (no section printed yet)
-p    | WS109                                      | PENDING | (no section printed yet)
-m    | PILOT                                      | PENDING | (no section printed yet)
-m    | WS109                                      | PENDING | (no section printed yet)
-p    | caravan alone (_arch_check --only=caravan) | PENDING | (not started)
+  gate         | p                                        | m
+  ARCHETYPES   | PASS / PASS / FAIL (1) / FAIL (1)        | not run yet
+  PILOT        | PASS / PASS / PASS                       | not run yet
+  WS109        | PASS / PASS / PASS / PASS                | not run yet
+  STOL         | PASS                                     | not run yet
+  TAKEOFF      | FAIL                                     | not run yet
+  PILOTMATRIX  | not run yet                              | not run yet
+  ALTIPORT     | not run yet                              | not run yet
+  TAILWHEEL    | not run yet                              | not run yet
+  APSMOOTH     | not run yet                              | not run yet
+  NINESTRIPS   | missing (not a gate id on either side): not run
+  APPROACH     | missing (not a gate id on either side): not run
 
-==== FAIL rows, word for word (by side / gate / shard) ====
-(none)
+== p-only reds (FAIL rows by gate, word for word) - so far
+  ARCHETYPES: FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ARCHETYPES: FAIL   LS4-alike: the circuit completes — capsized
+  TAKEOFF: FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 
-==== p vs m by name (numbers stripped to #; per gate/shard) ====
--- only on p (0) --
-(none)
--- only on m (0) --
-(none)
--- both (0) --
-(none)
+== m-only reds (FAIL rows by gate, word for word) - so far
+  none
 
-==== run.txt ====
-p HEAD 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3
-p build exit 0
+== shared (FAIL rows by gate, word for word) - so far
+  none
+
+== p only: node tools/_arch_check.js --only=caravan (p_caravan.txt)
+  not run yet
