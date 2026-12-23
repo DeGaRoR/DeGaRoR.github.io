@@ -1,4 +1,4 @@
-IN PROGRESS — JOB heatnet-10m part C (LANDING), ref 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master, built). 3 PASS, 4 FAIL, 7 PENDING.
+IN PROGRESS — JOB heatnet-10m part C (LANDING), ref 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master, built). 3 PASS, 7 FAIL, 4 PENDING.
 Verdict = each gate's / shard's own GATE line. THROW, kill or missing = NO VERDICT; ETIMEDOUT = CUT. Gate timeout 10800 s (runner copy).
 
 line | gate/shard       | verdict | its own GATE line
@@ -10,9 +10,9 @@ C1   | TREECRASH/0 of 3 | PASS | GATE TREECRASH: PASS
 C1   | TREECRASH/1 of 3 | FAIL | GATE TREECRASH: FAIL
 C1   | TREECRASH/2 of 3 | FAIL | GATE TREECRASH: FAIL
 C1   | TAILWHEEL        | FAIL | GATE TAILWHEEL: FAIL (1)
-C2   | DMGGEAR          | PENDING | (waiting)
-C2   | DMGCLUSTERS      | PENDING | (waiting)
-C2   | DMGSETTLE        | PENDING | (waiting)
+C2   | DMGGEAR          | FAIL | GATE DMGGEAR: FAIL
+C2   | DMGCLUSTERS      | FAIL | GATE DMGCLUSTERS: FAIL
+C2   | DMGSETTLE        | FAIL | GATE DMGSETTLE: FAIL
 C3   | DMGWALL          | PENDING | (waiting)
 C3   | DMGDAMP          | PENDING | (waiting)
 C3   | DMGTYRE          | PENDING | (waiting)
@@ -28,3 +28,17 @@ C3   | DMGSCAR          | PENDING | (waiting)
   FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
 -- C1 TAILWHEEL --
   FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+-- C2 DMGGEAR --
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+  FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+-- C2 DMGCLUSTERS --
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+-- C2 DMGSETTLE --
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
