@@ -1,0 +1,59 @@
+DONE car4-c: branch cda789f72 INPUT: PASS VEHICLE: PASS DRIVE-TRIP: PASS DRIVETRAFFIC: PASS TOW: FAIL TOW: PASS TOW: PASS TRAILER: PASS UISMOKE: PASS BUGPILL: PASS STARTCHOOSER: PASS PREMISES: PASS | master 8dec759d6 INPUT: PASS VEHICLE: PASS DRIVE-TRIP: PASS TOW: FAIL TOW: PASS TOW: PASS TRAILER: PASS UISMOKE: PASS BUGPILL: PASS STARTCHOOSER: PASS PREMISES: PASS
+
+car4-c (Garage; A0 Integration through Garage; car4-b had already run, so both are kept): branch cda789f72 (claude/garage-car-4: car-1 + car-3 + GSEL + B.1 + player driving + the 27_premises.js overlay change), HEAD checked (meta.txt); origin/master fetched when its line ran, own worktree. Each side built (node flyDiy/tools/build.js, not committed; logs build_branch.log / build_master.log), then from flyDiy/ run_gates.js --no-build --jobs=2 --verbose --only=<the list> (--no-build since it was just built; --verbose for the rows). WORKSHOP and COREFRESH are not gates on either side (DRIVETRAFFIC not on master); run_gates refuses an unknown id, so they are skipped, as asked. Logs whole: branch.log, master.log.
+HEADCHECK git rev-parse HEAD = cda789f7242d0aa5263c381b9b7f0476111831f7 = the job's ref cda789f7242d0aa5263c381b9b7f0476111831f7
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T01:41:31Z)
+LINE 1/2 start 01:41:31: branch cda789f72 (claude/garage-car-4): node flyDiy/tools/build.js (build_branch.log, not committed), then from flyDiy/ node tools/run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,DRIVETRAFFIC,VEHICLE,TOW,TRAILER,STARTCHOOSER,INPUT,PREMISES,UISMOKE,BUGPILL (WORKSHOP, COREFRESH: no such gate here, skipped)
+build exit 0 | last line: tools/flight_core.js (5229.0 KB), index.html (21240.1 KB), dev.html (153.3 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build a4bffcaecf02 (497 named inputs
+LINE 1 exit 1
+LINE 2/2 start 01:58:35: origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (fetched now), own worktree, built (build_master.log), --only=DRIVE-TRIP,VEHICLE,TOW,TRAILER,STARTCHOOSER,INPUT,PREMISES,UISMOKE,BUGPILL (DRIVETRAFFIC, WORKSHOP, COREFRESH: no such gate there, skipped)
+build exit 0 | last line: tools/flight_core.js (5228.3 KB), index.html (21224.4 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f78a66a730ee (496 named inputs
+LINE 2 exit 1
+
+## branch cda789f7242d0aa5263c381b9b7f0476111831f7
+# build last line: tools/flight_core.js (5229.0 KB), index.html (21240.1 KB), dev.html (153.3 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build a4bffcaecf02 (497 named inputs), 2437 ms
+# GATE lines:
+  GATE INPUT: PASS
+  GATE VEHICLE: PASS
+  GATE DRIVE-TRIP: PASS
+  GATE DRIVETRAFFIC: PASS
+  GATE TOW: FAIL
+  GATE TOW: PASS
+  GATE TOW: PASS
+  GATE TRAILER: PASS
+  GATE UISMOKE: PASS
+  GATE BUGPILL: PASS
+  GATE STARTCHOOSER: PASS
+  GATE PREMISES: PASS
+  WORKSHOP, COREFRESH: no such gate on this side, skipped (run_gates refuses an unknown id)
+# every FAIL row, word for word:
+  TOW: FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+  TOW: FAIL PERF     the glider's frame 4.401 ms without the line, 7.203 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+# the HANDS, CARPARKS, ZONES, CAR-VIEW and CAR-LOG rows, in full (with their gate):
+  DRIVE-TRIP: ok   CARPARKS car parks on the map: P terminal (a60, 29.9 km, 18 m off a road); P the ferry dock (a22+a23, 36.1 km, 14 m off a road); P general store (a15, 13.1 km, 31 m off a road); HOME -> P the ferry dock: setDest replan, ARRIVED in 49.2 min, parked 0.60 m from the lot's middle (< 1.5), the body on its paving: yes
+  DRIVE-TRIP: ok   ZONES   a record with zones: Ferry dock [Harbour & water], Jolene AFB 13/31 [Airfields], Jolene Island fuel storage [Utilities], Mini-mart [Town & shops], Lighthouse [Harbour & water], Odd lot [Landmarks] (want 6, each named by its zone, no "P "); the plane_park and the bare parking marks left out; its graph: zones true, 6 zone places on the network, 21 field stands kept for the tow (off the menus); the menus read it (drive_mode carDest, the To picker's optgroups, the start chooser's headers): yes; this record (no zones): the parking-marks read as before: yes
+  DRIVE-TRIP: ok   CAR-VIEW the driver's eye: 5 stock cars, each inside its body, the driver's side, over the CG; the Conquer's measured: yes; the view key cycles chase/cockpit/orbit driving: yes; the head camera placed there: yes
+  DRIVE-TRIP: ok   CAR-LOG the drive in the flight log: the car's state (DM.rec) yes, the row the car's while driving yes, its place yes, the start a flight event naming the car yes, the phases as drive events yes
+  DRIVETRAFFIC: ok   HANDS     the player drives the van: forward 19.1 m/s after 6 s (> 8), steering right turns it right 78.8 deg, the brake stops it in 2.3 s, held there it backs up -5.9 m/s (gear -1), the throttle then goes forward 16.3 m/s (gear 1), nothing pressed creeps 0.000 m in 3 s; the drive mode steps the hands, app.js hands it the flight controls, a hand takes the car, the key gives it back, the parked aeroplane stays out: yes
+
+## master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+# build last line: tools/flight_core.js (5228.3 KB), index.html (21224.4 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f78a66a730ee (496 named inputs), 2588 ms
+# GATE lines:
+  GATE INPUT: PASS
+  GATE VEHICLE: PASS
+  GATE DRIVE-TRIP: PASS
+  GATE TOW: FAIL
+  GATE TOW: PASS
+  GATE TOW: PASS
+  GATE TRAILER: PASS
+  GATE UISMOKE: PASS
+  GATE BUGPILL: PASS
+  GATE STARTCHOOSER: PASS
+  GATE PREMISES: PASS
+  WORKSHOP, COREFRESH, DRIVETRAFFIC: no such gate on this side, skipped (run_gates refuses an unknown id)
+# every FAIL row, word for word:
+  TOW: FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+  TOW: FAIL PERF     the glider's frame 3.330 ms without the line, 6.281 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+# the HANDS, CARPARKS, ZONES, CAR-VIEW and CAR-LOG rows, in full (with their gate):
+  (none of them on this side)
+

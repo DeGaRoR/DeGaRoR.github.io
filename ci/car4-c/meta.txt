@@ -1,0 +1,11 @@
+job car4-c
+ref cda789f7242d0aa5263c381b9b7f0476111831f7 -> cda789f7242d0aa5263c381b9b7f0476111831f7
+start 2026-12-23T01:41:31Z
+nproc 4
+build 0
+cwd /workspace/wt-job-car4-c
+cmd:
+O=$PWD/ci/car4-c; mkdir -p $O; echo "LINE 1/2 start $(date -u +%T): branch cda789f72 (claude/garage-car-4): node flyDiy/tools/build.js (build_branch.log, not committed), then from flyDiy/ node tools/run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,DRIVETRAFFIC,VEHICLE,TOW,TRAILER,STARTCHOOSER,INPUT,PREMISES,UISMOKE,BUGPILL (WORKSHOP, COREFRESH: no such gate here, skipped)"; node flyDiy/tools/build.js > $O/build_branch.log 2>&1; echo "build exit $? | last line: $(tail -1 $O/build_branch.log | cut -c1-200)"; cd flyDiy; node tools/run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,DRIVETRAFFIC,VEHICLE,TOW,TRAILER,STARTCHOOSER,INPUT,PREMISES,UISMOKE,BUGPILL > $O/branch.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/branch.log | cut -c1-80; echo "LINE 1 exit $e"
+O=$PWD/ci/car4-c; git fetch -q origin master; A=$(git rev-parse FETCH_HEAD); echo "LINE 2/2 start $(date -u +%T): origin/master = $A (fetched now), own worktree, built (build_master.log), --only=DRIVE-TRIP,VEHICLE,TOW,TRAILER,STARTCHOOSER,INPUT,PREMISES,UISMOKE,BUGPILL (DRIVETRAFFIC, WORKSHOP, COREFRESH: no such gate there, skipped)"; echo "MASTER SHA $A" > $O/master_sha.txt; git worktree add -q --detach /workspace/wt-c4c-master $A && cd /workspace/wt-c4c-master && node flyDiy/tools/build.js > $O/build_master.log 2>&1; echo "build exit $? | last line: $(tail -1 $O/build_master.log | cut -c1-200)"; cd /workspace/wt-c4c-master/flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,VEHICLE,TOW,TRAILER,STARTCHOOSER,INPUT,PREMISES,UISMOKE,BUGPILL > $O/master.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/master.log | cut -c1-80; cd /; git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-c4c-master; echo "LINE 2 exit $e"
+HEADCHECK git rev-parse HEAD = cda789f7242d0aa5263c381b9b7f0476111831f7 = the job's ref cda789f7242d0aa5263c381b9b7f0476111831f7
+end 2026-12-23T02:11:05Z
