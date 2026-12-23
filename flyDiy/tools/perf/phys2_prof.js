@@ -11,6 +11,10 @@
 //        [--nometa]                 no snapshot per frame (the solver and the pilot alone)
 //        [--world flat|none|jolene] the test field (default), the analytic world, Jolene with its premises
 //        [--lineup]                 start lined up (the skip), else on the runway's spawn
+//        [--stand]                  start at HOME's stand (the Lab's flight: TAXI, HOLD, LINEUP before the roll)
+//        [--prof] also prints PARTS: every sample put on the part of the step it was in - the child of the deepest
+//                 substep / step / H.step frame on its stack (substep > aeroPass, step > ..., H.step > update ...) - with
+//                 ms a step (its share of the in-step samples x the profiled frames' mean step; best with --nometa)
 //        [--host <sim_host.js>]     another worker host (the A of an A/B); --metahash / --metasize: the snapshot's bytes
 //   AB mode: node tools/perf/phys2_prof.js ab <coreA> <coreB> <rounds> -- <args...>   interleaved fresh processes,
 //        the median step / meta ms per phase group (ground, air) of each, and B vs A
@@ -60,7 +64,7 @@ else {
 }
 const sim = C.makeSim(def, W);
 const H = SH.makeSimHost(C, { keepSim: { def, sim }, world: {}, withV: true,   // (no `day`: the day ticks, nothing set)
-  place: { from: 'HOME', stand: false, seat: true, lineup: has('lineup') } }, W);
+  place: { from: 'HOME', stand: has('stand'), seat: true, lineup: has('lineup') } }, W);
 H.queueCmd({ cmd: 'start' });
 const secs = +arg('secs', 150), warm = +arg('warm', 5), META = !has('nometa');
 const buf = new Float64Array(H.len);
@@ -71,7 +75,7 @@ const eat = a => { const u = new Uint8Array(a.buffer, a.byteOffset, a.byteLength
 const ro = new Float64Array(6);
 const GROUND = ['DEPART', 'TAXI', 'LINEUP', 'HOLD', 'STOP', 'ROLL', 'LIFTOFF', 'ROLLOUT', 'STOPPED', 'ABORT', 'PUTDOWN'];
 const rows = {}, order = [], grp = { ground: { step: [], meta: [], clone: [] }, air: { step: [], meta: [], clone: [] }, all: { step: [], meta: [], clone: [] } };
-let prof = null;
+let prof = null, profSteps = 0, profMs = 0;
 // --metahash: every snapshot's meta, as the structured clone writes it (v8.serialize), into one FNV line - what the page receives, to the byte
 // --metasize: at each new phase, the biggest keys of the meta and of its pilot fields (serialized bytes)
 const V8 = require('v8'), MHASH = has('metahash'), MSIZE = has('metasize');
@@ -99,7 +103,7 @@ function run() {
     if (s < warm * 60) continue;
     const ph = H.ap.phase || '?';
     let r = rows[ph]; if (!r) { r = rows[ph] = { step: [], meta: [], clone: [] }; order.push(ph); }
-    r.step.push(b - a); r.meta.push(c1 - b); r.clone.push(c - c1);
+    r.step.push(b - a); r.meta.push(c1 - b); r.clone.push(c - c1); profSteps++; profMs += b - a;
     const g = GROUND.indexOf(ph) >= 0 ? grp.ground : grp.air;
     g.step.push(b - a); g.meta.push(c1 - b); g.clone.push(c - c1); grp.all.step.push(b - a); grp.all.meta.push(c1 - b); grp.all.clone.push(c - c1);
   }
@@ -129,6 +133,22 @@ function report(profile) {
     }
     console.log(`PROFILE ${tot} samples (self %, top ${TOPN})`);
     for (const [k, c] of [...self].sort((a, b) => b[1] - a[1]).slice(0, TOPN)) console.log('  self ' + (100 * c / tot).toFixed(2).padStart(6) + ' % ' + k);
+    // PARTS: the sample's part of the step - the child of the deepest substep / step / H.step frame on its stack
+    {
+      const MARK = new Set(['substep', 'step', 'H.step']), part = new Map(); let inStep = 0;
+      for (const [id, c] of cnt) {
+        const st = []; let k = id; while (k != null) { st.push(byId.get(k).callFrame.functionName || '(anon)'); k = parent.get(k); }
+        st.reverse();   // root .. leaf
+        let d = -1; for (let i = st.length - 1; i >= 0; i--) if (MARK.has(st[i])) { d = i; break; }
+        let kk;
+        if (d < 0) kk = '(outside a step: ' + st[st.length - 1] + ')';
+        else { inStep += c; const ch = st[d + 1]; kk = st[d] + ' > ' + (ch == null ? '(self)' : /^wasm-function|^js-to-wasm|^\$/.test(ch) ? '(wasm beams)' : ch); }
+        part.set(kk, (part.get(kk) || 0) + c);
+      }
+      const mean = profSteps ? profMs / profSteps : NaN;
+      console.log(`PARTS (samples in a step ${(100 * inStep / tot).toFixed(1)} %; mean step ${mean.toFixed(3)} ms over ${profSteps} steps; ms = share of the in-step samples x mean step)`);
+      for (const [kk, c] of [...part].sort((a, b) => b[1] - a[1]).slice(0, 40)) console.log('  ' + (100 * c / tot).toFixed(2).padStart(6) + ' %  ' + (kk.startsWith('(outside') ? '      -' : (mean * c / inStep).toFixed(3).padStart(7)) + ' ms  ' + kk);
+    }
     console.log(`PROFILE total % (inclusive, top ${TOPN})`);
     for (const [k, c] of [...total].sort((a, b) => b[1] - a[1]).slice(0, TOPN)) console.log('  incl ' + (100 * c / tot).toFixed(2).padStart(6) + ' % ' + k);
     // the hottest LINES of the hottest functions (positionTicks), with the source line, so a site can be found in src/core
