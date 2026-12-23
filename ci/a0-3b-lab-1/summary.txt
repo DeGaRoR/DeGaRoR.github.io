@@ -1,6 +1,6 @@
-RUNNING a0-3b-lab-1: 6 lines done
+RUNNING a0-3b-lab-1: 7 lines done
 
-DONE a0-3b-lab-1: PASS 9 / FAIL 0 / NO VERDICT 1
+DONE a0-3b-lab-1: PASS 10 / FAIL 0 / NO VERDICT 0
 # per gate: the verdict from its own GATE line(s), its wall time from run_gates' table, every FAIL row word for word
   PHONETRIP    PASS                                     395.9 s
   TESTFIELD    PASS                                     181.8 s
@@ -11,7 +11,7 @@ DONE a0-3b-lab-1: PASS 9 / FAIL 0 / NO VERDICT 1
   UISMOKE      PASS                                     156.0 s
   GARAGEFIRST  PASS                                     0.2 s
   LIGHT        PASS                                     9.3 s
-  BETA         NO VERDICT                               (no time in the table)
+  BETA         PASS                                     354.8 s
 
 # run_gates' own table, whole:
 PHONETRIP PASS   395.9 s
@@ -75,3 +75,9 @@ GARAGEFIRST PASS     0.2 s
 LIGHT     PASS     9.3 s
 total              9.5 s
 wall               9.3 s  (jobs 2)
+BETA      PASS   354.8 s
+total            354.8 s
+
+BATTERY: PASS
+
+

@@ -39,3 +39,8 @@ LINE 6/7 start 02:51:51: node tools/run_gates_long.js --no-build --jobs=2 --verb
 GATE GARAGEFIRST: PASS
 GATE LIGHT: PASS
 LINE 6 exit 0 | memory kills 0
+=== CMD exit=0 2026-12-23T02:52:03Z
+=== CMD 2026-12-23T02:52:03Z: O=$PWD/ci/a0-3b-lab-1; cd flyDiy; echo "LINE 7/7 start $(date -u +%T): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA > $O/L07.log 2>&1; e=$?; grep -E '^GATE [A-Z0-9_-]+: ' $O/L07.log | cut -c1-80; echo "LINE 7 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"; bash /tmp/claude-0/s/347597138356/scratchpad/q/a3l_push.sh
+LINE 7/7 start 02:52:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA
+GATE BETA: PASS
+LINE 7 exit 0 | memory kills 0
