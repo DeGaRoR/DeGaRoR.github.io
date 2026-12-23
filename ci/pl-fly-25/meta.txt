@@ -1,0 +1,7 @@
+JOB pl-fly-25 (WORKER-10 helper)
+start 2026-12-23T13:58:18Z HEAD 68a0c1c6af93c89462369ffbbacfcbcb2359fc3b nproc 4 node v22.24.0 loadavg 0.45 0.15 0.05
+flytank start 2026-12-23T13:58:22Z
+flytank end 2026-12-23T14:13:26Z
+gates start 2026-12-23T14:13:29Z loadavg 1.37 1.56 1.08
+gates end 2026-12-23T14:24:15Z
+cmds (from flyDiy/): node tools/build.js; timeout 3000 node --max-old-space-size=8192 tools/_flytank_check.js --stills ci_out/flytank > flytank.log; node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=CREWSEATS,PHONETRIP,BOOT,UISMOKE-PHONE,COMMITHYGIENE,CREWLOAD,ENERGY,TANKMOUNT > gates.log
