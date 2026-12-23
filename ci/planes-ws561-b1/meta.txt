@@ -1,0 +1,4 @@
+job: planes-ws561-b1 (* Planes, scratch bisect, never lands)
+good 74c3a1fa3025c485ba76c2380ee5103e65efa51a, bad 628b13aad591db88d1d8a10184a020d4ff0a0484; probe v2 e35b528f6738011194a6500e0cbdc5d87084bf84:flyDiy/tools/_scratch_archcg.js
+each step: fresh detached worktree, HEAD checked; from flyDiy/: node tools/build.js; node tools/_scratch_archcg.js > probe.log; node tools/_arch_check.js --only=archaeopteryx > arch.log (steps/<sha9>/)
+utc start 2026-12-23T18:48:08Z; nproc 4; node v22.24.0; runner WORKER-7 (cloud)

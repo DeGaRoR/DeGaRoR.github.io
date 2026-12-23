@@ -1,0 +1,6 @@
+RUNNING
+range: first-parent commits of 628b13aad (bad: rejected-takeoff) not reachable from 74c3a1fa3 (good: no rejected-takeoff, it capsizes) = 570 commits (74c3a1fa3 itself is not on 628b13aad's first-parent line: a merge brings it in, as git bisect --first-parent would treat it). Bisected 4-way: 3 steps per round side by side (a fresh worktree each, probe v2 written in from e35b528f6 and never committed, node tools/build.js not committed, then node tools/_scratch_archcg.js and node tools/_arch_check.js --only=archaeopteryx); BAD = 'rejected-takeoff' in the arch log, GOOD otherwise, SKIP = would not build.
+
+per step (index in the 570, sha, verdict, DEF mass/xCG/yCG):
+
+
