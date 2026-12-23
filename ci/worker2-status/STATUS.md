@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-23 12:08Z
+# WORKER-2 status, 2026-12-23 12:12Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-reds2-ws109**, started 11:34Z: RUNNING a0-reds2-ws109 (A0 Assist, via HELPER-A): GATE WS109's jodel:w4 rows at the 3 merges that touch src/core, then the card again (a repeat); step1 18d5a4780b22452d54b265a985db8ecf31160f29 HEAD checked; built in place, exit 0 (not committed); Rows word for word above (each FAIL/PASS row as the g
+- **a0-reds2-ws109**, started 11:34Z: RUNNING a0-reds2-ws109 (A0 Assist, via HELPER-A): GATE WS109's jodel:w4 rows at the 3 merges that touch src/core, then the card again (a repeat); step1 18d5a4780b22452d54b265a985db8ecf31160f29 HEAD checked; built in place, exit 0 (not committed); step2 9cf43f26d645332a6ae750bc7922abcc76abec67 HEAD c
 - **zones-cook2-m**, started 12:08Z
 
 ## Waiting beside the queue (side worktrees)
@@ -814,6 +814,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - wxmenu-tgt-m STARTED on HELPER-A at ~11:59 (master 30bc6dbc9, L1 of 4)
 - zones-cook2 DONE 12:08 here: re-cook a30690e35 pushed to world/zones as a fast-forward of edc1cbb27 (no force; 4 files +20/-20: premises_packs.json, city_packs.json, jolene premises r_0_2.38d3bb14.bin pruned -> r_0_2.550ea17b.bin; COMMITHYGIENE PASS; built files not committed). premises_cook exit 0 in 453 s, city_cook exit 0 in 22 s. 'premises dress site' errors: the same 9 sites as this morning (s36 s41 s54 s56 s57 s58 s67 s68 s83, each 'Cannot read properties of null (reading '0')', each printed twice = 18 lines). Gates on the re-cook: PREMISES, ZONES, CITYCOOK PASS; PREMCOOK FAIL, still 'worst 47.0 mm at (49.3, -10603.4)' (p99 0.95 mm, p99.9 3.6 mm). Results claude/ci-results-zones-cook2 31c225d65.
 - zones-cook2-m STARTED 12:08 here in the side worktree
+- zones-cook2: World sent DROP after it had finished, saying WORKER-3 had pushed a30690e35. CORRECTION: a30690e35 on world/zones and claude/ci-results-zones-cook2 31c225d65 were pushed by WORKER-2 (this session; the commit carries its Claude-Session line); world/zones was checked at edc1cbb27 just before the FF push. World told; WORKER-3 should not push a second re-cook on top. zones-cook2-m (kept) running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
