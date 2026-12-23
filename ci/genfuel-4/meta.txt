@@ -1,0 +1,14 @@
+JOB genfuel-4 (WORKER-10's helper session)
+branch SHA d2924de53b1996324d2a44474aecd12fff85866d (worktree /workspace/wt/gf), build 053df0989b42 uncommitted
+master SHA 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (worktree /workspace/wt/mast), committed build
+UTC start: 2026-12-23T06:44:27Z
+UTC end: 2026-12-23T09:11:06Z
+nproc: 4
+node: v22.24.0
+commands:
+  node flyDiy/tools/build.js   [in /workspace/wt/gf]
+  cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=GENFUEL,SKIS,SKISFLY,SNOWFLY,ENGCONFIG,SLOPE,TOW,DESIGNCHECK,JOINPARITY,WEIGHT,REALBAND,GEN,BUILT,COMMITHYGIENE   [in /workspace/wt/gf]
+  cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=SKIS,SKISFLY,SNOWFLY,ENGCONFIG,SLOPE,TOW,DESIGNCHECK,JOINPARITY,WEIGHT,REALBAND,GEN,BUILT,COMMITHYGIENE   [in /workspace/wt/mast]
+  cd flyDiy && node /tmp/claude-0/s/107926742082/scratchpad/probe/fueltab.js /workspace/wt/res12/ci/genfuel-4/fuel_branch.json   [in /workspace/wt/gf]
+  cd flyDiy && node /tmp/claude-0/s/107926742082/scratchpad/probe/fueltab.js /workspace/wt/res12/ci/genfuel-4/fuel_master.json   [in /workspace/wt/mast]
+files: run.log (build), branch.log, master.log, fuel.log, fuel_branch.json, fuel_master.json, summary.txt; tools/fueltab.js is WORKER-10's, unchanged
