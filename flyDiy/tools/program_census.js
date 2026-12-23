@@ -112,8 +112,10 @@ async function boot(n) {
     }
     const links = JSON.parse(await ev('JSON.stringify(__LINKS)'));
     const keys = JSON.parse(await ev('JSON.stringify(__KEYS)'));
+    // the sources of every program linked more than once (to read what keyed them apart)
+    const src = JSON.parse(await ev("(() => { const c = {}; for (const l of __LINKS) { const k = l.vs + ':' + l.fs; c[k] = (c[k] || 0) + 1; } const o = {}; for (const l of __LINKS) if (c[l.vs + ':' + l.fs] > 1) { o[l.vs] = __SRC[l.vs]; o[l.fs] = __SRC[l.fs]; } return JSON.stringify(o); })()"));
     const steps = JSON.parse(await ev("JSON.stringify(BOOT.log.filter(e => e.k === 'step').map(e => ({ id: e.id, programs: e.programs })))"));
-    return { links, reveal, steps, keys };
+    return { links, reveal, steps, keys, src };
   } finally { try { ch.kill(); } catch (e) {} await sleep(1500); }
 }
 
@@ -152,7 +154,7 @@ async function boot(n) {
   const late = runs[runs.length - 1].links.filter(l => l.set === 'rollout' && l.phase === 'frames');
   for (const l of late) console.log('    linked in the first frames: ' + l.at.slice(0, 160));
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
-  fs.writeFileSync(OUT, JSON.stringify({ url: URL, linkless: LINKLESS, drain: DRAIN, rows, boots: runs.map(r => ({ steps: r.steps, keys: r.keys, links: r.links.map(l => ({ vs: l.vs, fs: l.fs, vsLen: l.vsLen, fsLen: l.fsLen, key: l.key, set: l.set, phase: l.phase, at: l.at })) })) }, null, 1));
+  fs.writeFileSync(OUT, JSON.stringify({ url: URL, linkless: LINKLESS, drain: DRAIN, rows, boots: runs.map(r => ({ steps: r.steps, keys: r.keys, src: r.src, links: r.links.map(l => ({ vs: l.vs, fs: l.fs, vsLen: l.vsLen, fsLen: l.fsLen, key: l.key, set: l.set, phase: l.phase, at: l.at })) })) }, null, 1));
   console.log('program_census: ' + OUT);
   process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });
