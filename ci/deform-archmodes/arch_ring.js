@@ -201,6 +201,13 @@ if (MODE === 'ap') {
   log('  breaks: ' + (rec.brk.length ? rec.brk.map(b => 't ' + b.t + ' s ' + JSON.stringify(b.m) + ' (thr ' + b.thr + ', thrust ' + b.thrust + ' N, ' + b.rpm + ' rpm)').join('; ') : 'none') + '; throttle over the run: ' + series(rec.thrust.filter((v, j) => j % 60 === 0), 1) + ' N (thrust, each s)');
   log('  536 / 582 every 100 ms (N): 536 ' + series(rec.F[1], 60) + '\n                            582 ' + series(rec.F[3], 60));
   const sa = selfRing('SELF (the autopilot flying, motor on, no kick, ' + TA + ' s)', rec, TA);
+  { const A = anti(rec), tb = rec.brk.length ? rec.brk[0].t : TA, nb = Math.floor(tb * FS), per = [];
+    for (let k = 0; k < Math.ceil(TA); k++) { const seg = A.slice(k * FS, (k + 1) * FS); if (seg.length) per.push(f(Math.max(...seg.map(Math.abs)), 0)); }
+    const pre = A.slice(0, nb), sp = spectrum(pre, FS, 2, 30);
+    log('  THE RINGING AMPLITUDE: |(F536 - F582)/2| max per second (N): ' + per.join(' ') + ' (after ' + f(tb, 2) + ' s a member of the pair is broken: its force reads 0); before the first break: max ' + f(Math.max(...pre.map(Math.abs)), 1) + ' N, rms ' + f(rms(pre.map(v => v - mean(pre))), 1) + ' N, its line ' + f(sp.pk[0], 2) + ' Hz (' + f(sp.pk[1], 1) + ' N); 536 alone max |F| ' + f(Math.max(...rec.F[1].slice(0, nb).map(Math.abs)), 1) + ' N against its limits Ft ' + f(def.cert.Ft[536], 0) + ' / Fc ' + f(def.cert.Fc[536], 0) + ' N');
+    const da = rec.da, sdp = spectrum(da.slice(0, Math.floor(tb * 60)), 60, 2, 29.9);
+    log('  ctl.da before the first break: spectrum peak above 2 Hz ' + f(sdp.pk[0], 2) + ' Hz (' + f(sdp.pk[1], 5) + ')');
+    out.apPre = { max: Math.max(...pre.map(Math.abs)), f: sp.pk[0], tb, daPk: sdp.pk }; }
   const da = rec.da, dm = mean(da), sd = spectrum(da, 60, 0.2, 29.9), sd2 = spectrum(da, 60, 2, 29.9);
   log('  THE AILERON COMMAND ctl.da (60 Hz, per frame): mean ' + f(dm, 5) + ', rms about it ' + f(rms(da.map(v => v - dm)), 5) + ', min ' + f(Math.min(...da), 4) + ' max ' + f(Math.max(...da), 4) + '; spectrum peak 0.2-29.9 Hz ' + f(sd.pk[0], 2) + ' Hz (' + f(sd.pk[1], 5) + '), above 2 Hz ' + f(sd2.pk[0], 2) + ' Hz (' + f(sd2.pk[1], 5) + '); the top lines above 2 Hz: ' + sd2.out.filter((q, j, a) => j > 0 && j < a.length - 1 && q[1] >= a[j - 1][1] && q[1] >= a[j + 1][1]).sort((a, b) => b[1] - a[1]).slice(0, 5).map(q => f(q[0], 2) + ' Hz ' + f(q[1], 5)).join(', '));
   const de = rec.de, dme = mean(de), se = spectrum(de, 60, 2, 29.9);

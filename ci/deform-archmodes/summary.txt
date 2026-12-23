@@ -1,2 +1,77 @@
-RUNNING deform-archmodes: parts 1-3 done (arch_modes.out, arch_ring_off.out, arch_ring_on.out + arch_ring_on_capture.out); part 4 in progress.
-Side: origin/master 8dec759d69ab, built in a worktree (build f78a66a730ee, uncommitted, not pushed).
+DONE deform-archmodes: mode 9 7.27 Hz (the stab rocking antisymmetrically about the boom; 7.55 Hz in the running sim), damping zeta 0.017 / log decrement 0.105 motor off (decays); motor on: GROWS by itself at ~9.0 Hz (+1.0 to +2.2 1/s) to about +-1000 N antisymmetric in 536/582 within 1.5-2 s, 259 member yields in 3 s at full throttle (cause: the prop wash on the stab strips); autopilot: +-990 N at 9.2 Hz, 536 broken at 5.35 s and 581 at 12.5 s, aileron peak 8.96 Hz (9.26 Hz before the first break).
+
+Side: origin/master 8dec759d69ab, built in a worktree (build f78a66a730ee, uncommitted, never pushed). Build: builds/archaeopteryx_2026-11-10.json through
+def = C.buildGen(C.genMigrateSpec(LB.gameSpec(JSON.parse(file)))), run from flyDiy/; 137 nodes, 713 members, 2 clusters, 166.1 kg, substeps 200.
+Files: arch_modes.js/.out (part 1); arch_lib.js + arch_ring.js (parts 2-4), arch_ring_off.out (2), arch_ring_on.out (3), arch_ring_on_capture.out (3, the first attempt:
+a motor-ON trim capture, where 535 and 582 broke), arch_ring_ap.out (4). The method of part 1 is WORKER-10's petrel_modes.js (eigSym and assemble copied verbatim).
+
+1) THE LOWEST 15 ELASTIC MODES (free body, K as genCertSystem assembles it with no eps; 6 rigid modes found, as expected)
+   Members checked first: 535 = 93 HTL - 26 S6TL, 536 = 93 HTL - 24 S6BL, 581 = 94 HTR - 27 S6TR, 582 = 94 HTR - 25 S6BR; all are cls tail, seam fitting,
+   k 1.80e5 N/m (no kTrue), L 1.27 / 1.31 m. These are the stab fittings to station 6, as expected. The centreline is the z axis (all 137 nodes have a mirror partner).
+   mode | Hz    | sym  | strain energy % tail wing fus other | 535%  536%  581%  582% | 536 vs 582
+     1  |  2.71 | ANTI |  1.0  2.9 76.0 20.0 | 0.23 0.21 0.23 0.21 | opposite   (fin / boom side bending)
+     2  |  2.76 | ANTI |  4.0  0.5 31.7 63.9 | 0.88 0.88 0.88 0.88 | opposite   (fin + stab, boom torsion)
+     3  |  3.22 | SYM  |  0.0 91.3  6.1  2.6 | 0.01 ...            | same       (wing bending)
+     4  |  5.16 | ANTI |  0.7 47.0 45.5  6.9 | 0.03 0.04 0.03 0.04 | opposite
+     5  |  5.61 | ANTI |  1.5  8.8 50.6 39.2 | 0.03 0.04 0.04 0.05 | opposite   (the engine nodes)
+     6  |  6.05 | SYM  |  3.0  0.2 92.6  4.2 | 0.41 0.48 0.40 0.47 | same       (stab bouncing on the boom)
+     7  |  6.94 | ANTI | 27.7  0.2  7.7 64.4 | 1.47 1.39 1.47 1.40 | OPPOSITE   (fin + stab rocking)
+     8  |  7.17 | ANTI |  2.5 10.4 22.9 64.2 | 0.16 0.19 0.16 0.19 | opposite   (the gear axle)
+     9  |  7.27 | ANTI | 58.3  5.9 17.7 18.1 | 0.78 1.07 0.79 1.08 | OPPOSITE   (THE STAB ROCKING about the boom: HF/HB nodes lead)
+    10  |  7.56 | ANTI |  0.1 21.7 39.3 38.9 | 0.02 0.01 0.02 0.01 | opposite   (the axle)
+    11  |  8.73 | SYM  |  8.2  5.9 74.2 11.7 | 0.92 1.46 0.94 1.49 | same
+    12  |  9.87 | (mixed: a near-degenerate pair with 13, parity residual 0.54) | 4.0 1.9 88.3 5.8 | 0.62 0.64 0.24 0.36 | same
+    13  |  9.96 | (mixed, residual 0.62) |  5.5  1.8 86.6  6.2 | 0.54 0.72 0.89 0.97 | same
+    14  | 10.73 | ANTI |  0.1  0.1 61.1 38.8 | ~0                  | opposite   (nose)
+    15  | 11.24 | SYM  | 31.4 33.3 24.6 10.7 | 1.12 1.77 1.12 1.76 | same
+   ("other" = cabane, wire, gear and the two clusters' lin blocks.)
+   Modes in 6-12 Hz in which 536/582 move antisymmetrically: mode 9 at 7.27 Hz (the stab rocking/twisting about the boom: 58 % of its strain in the tail,
+   536+582 together 2.15 %) and mode 7 at 6.94 Hz (fin + stab, tail 28 %, 536+582 2.79 %). Modes 8 and 10 (7.17 and 7.56 Hz) are antisymmetric too, but they are
+   the gear axle (536+582 under 0.4 %).
+
+2) THE DAMPING IN THE SOLVER, MOTOR OFF, CONTROLS FROZEN (arch_ring_off.out)
+   How it was held: genCertAttach(def), then makeSim(def, Jolene world), W.setWind(null) (still air), 600 m over HOME. A capture controller flew it for 40 s:
+   the elevator held the pitch attitude (PI), with that attitude set by a slow PI on V - 17.8 m/s; the ailerons held the wings level; the rudder damped the yaw rate.
+   Then the controls were FROZEN at their means over the last 8 s (de 0.0210, da -1.4e-5, dr -1.9e-5, thr 0). At hand-over: V 17.87 m/s, nz 1.000 g, roll -0.001 deg,
+   alpha 4.72 deg, pitch -6.64 deg. It is not level: with the motor off at 1 g it is a steady glide, sinking 1.13 m/s on a -3.62 deg flight path (nz stays 1.000 for
+   the 3 s). Nothing broke during the capture. Each run starts from that one snapshot (snap/unsnap).
+   Kicks, each with 536/582 axial force logged at 600 Hz for 3 s, minus a no-kick baseline:
+     mode 9's shape as a velocity (0.10 m/s): rings at 7.55 Hz, zeta 0.0166, log decrement 0.104 (536/582 antisymmetric force: 7.52 Hz, zeta 0.017, 5.9 -> 0.2 N)
+     mode 7's shape as a velocity: rings at the same 7.53 Hz, zeta 0.0178, log decrement 0.112 (in flight modes 7 and 9 merge into one 7.5 Hz stab-rocking ring)
+     a 0.05 s antisymmetric 20 N vertical pulse on the stab tips 93/94 (HTL/HTR): 7.4-7.6 Hz, zeta 0.018 (modal), a 9.86 Hz line also excited; 162 N peak in the fitting
+   So it DECAYS: zeta ~0.017. The members' own dashpots (F = k (L - L0) + c vrel) account for only zeta 0.0036 of mode 9 (0.0021 of mode 7); the rest comes from
+   the aero. The no-kick baseline already has a small ring at 7.62 Hz (0.30 N rms, 2.9 N peak to peak).
+
+3) MOTOR AT FULL POWER, CONTROLS FROZEN (arch_ring_on.out)
+   The drive: the card's engine is eppg_direct_130 ("e-PPG 12 kW direct drive", pusher); no "Ruppert" is named in the core. The card's own prop is 2 blades,
+   D 0.95 m, Tstatic 331 N, I 0.0197 kg m2. At 17.8 m/s and full throttle: shaft 2432 rpm, 1P 40.5 Hz, BLADE PASS 81.1 Hz, thrust 305 N, reaction torque 45.8 N.m,
+   gyro H 5.0 kg m2/s. Neither 1P nor blade pass is near 9 Hz, so this is not a forced response.
+   Which nodes carry it: the THRUST goes on refs.engine, split evenly, along -xAft: nodes 90 ENGL and 91 ENGR. The TORQUE (reaction, gyro, P-factor) goes as a pure
+   couple (applyCouple) on ENG_SET = 72, 73, 76, 77 MST, 90 ENGL, 91 ENGR, 92 CGE.
+   The ringing APPEARS AND GROWS BY ITSELF:
+     full-throttle step from the motor-off trim: 9.07 Hz, GROWS +1.38 1/s (log increment 0.15 a cycle), 8 N -> about +-1000 N antisymmetric (536 up to about
+       -1130 N) by 1.5-2 s, where it saturates; 259 member yields in 3 s; no break in 3 s (the certificate's limits are Ft 12-13 kN, Fc 2.1-2.2 kN)
+     throttle ramped 0 -> 1 over 3 s: grows +1.94 1/s at 8.7-8.9 Hz, 0.7 -> 110 N by 6 s
+     half-throttle step (152 N): grows +1.0 1/s at 9.2 Hz
+   A/B on the cause (the full-throttle step, 2 s):
+     the prop's moments (C.PAR.propFx before makeSim): torque, gyro, P-factor and swirl all OFF -> still grows +2.25 1/s; each one off alone, or only torque on -> the same.
+       NOT the moments.
+     THE PROP WASH ON THE STAB (def.strips[].wash: stab 0.6, fin 1, wing 0 in this card): stab wash 0 -> DECAYS (9.64 Hz, zeta 0.014, 6 -> 2 N, 0 yields);
+       fin wash 0 -> still grows. The slipstream on the stab strips drives it: an aeroelastic stab-rocking instability at about 9 Hz, with the fittings 535/536/581/582
+       carrying it.
+   The first attempt (a motor-ON trim capture from level at 17.8 m/s, controller active; arch_ring_on_capture.out): 535 BROKE at 1.15 s and 582 at 1.33 s,
+   at nz only 1.12-1.14 g.
+
+4) THE AUTOPILOT FLYING, MOTOR ON (arch_ring_ap.out)
+   C.makePilot(sim, def, W), setRoute(HOME, the farthest field), reEngage({ phase: 'CLIMB' }), starting from the motor-off trim with the engine switched on;
+   the pilot ran full throttle; 20 s. (tools/glider_probe.js does not exist in this tree; makePilot is used as in tools/_glide_check.js.)
+   The ringing: |(F536 - F582)/2| max per second 330, 918, 992, 870, 939 N ... (before the first break: max 992 N, rms 513 N, line 9.22 Hz; 536 alone up to 1310 N).
+   536 BROKE at 5.35 s and 581 at 12.5 s (thrust 303-308 N, ~2430 rpm). After a break, that member's force reads 0, so the later seconds understate the ringing.
+   The aileron command ctl.da: rms 0.114 about its mean, saturating at +-0.3. Its spectral peak is 8.96 Hz over the 20 s and 9.26 Hz before the first break, plus
+   a line at 2.3 Hz; the elevator's peak above 2 Hz is 4.5 Hz. So the pilot's ailerons chase the 9 Hz ring. The ring also grows with the controls frozen (part 3),
+   so the pilot is not its root cause.
+   A mode-9 kick with the pilot flying: 8.6 Hz, grows +0.6 to +1.1 1/s.
+
+Not done / caveats: "level at 1 g" with the motor off is a -3.6 deg glide at nz 1.000, not level flight. Parts 3 and 4 start from the motor-off trim with the
+motor brought in, because the motor-on trim capture broke members (the snapshot needs a whole aeroplane); that capture is reported as-is. Nothing was built
+into a commit; no gate was run or edited.
