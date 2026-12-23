@@ -227,132 +227,220 @@ TREECRASH: FAIL | GATE TREECRASH: FAIL
 TREECRASH: FAIL | GATE TREECRASH: FAIL
       FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
       FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
-DMGMEMBERS: NO VERDICT
-DMGCERT: NO VERDICT
-DMGGEAR: NO VERDICT
-GEARFALL: NO VERDICT
-WILGAGEAR: NO VERDICT
-SKIS: NO VERDICT
-WORKSHOP: NO VERDICT
-EXPERIENCE: NO VERDICT
-CERTPACE: NO VERDICT
-DMGWIND: NO VERDICT
-DMGNOSE: NO VERDICT
-DMGFALL: NO VERDICT
-DMGCLUSTERS: NO VERDICT
-DMGINST: NO VERDICT
-DMGFPS: NO VERDICT
-DMGINTEGRITY: NO VERDICT
-DMGSKIN: NO VERDICT
-DMGSETTLE: NO VERDICT
-DMGDRIVE: NO VERDICT
-DMGNOSEOVER: NO VERDICT
-DMGSKINGPU: NO VERDICT
-DMGPAGEW: NO VERDICT
-DMGWRECK: NO VERDICT
-DMGWALL: NO VERDICT
-DMGLOOK: NO VERDICT
-DMGHEAL: NO VERDICT
-DMGDAMP: NO VERDICT
-DMGTYRE: NO VERDICT
-DMGFABRIC: NO VERDICT
-DMGCOMPOSITE: NO VERDICT
-DMGSCAR: NO VERDICT
-DMGOCCUPANT: NO VERDICT
-DMGSCUFF: NO VERDICT
-GFX: NO VERDICT
-BACKGUARD: NO VERDICT
-PROGRAMS: NO VERDICT
-CUTFOLD: NO VERDICT
-COVER: NO VERDICT
-COVERGROW: NO VERDICT
-COVERBLOCKS: NO VERDICT
-WORLDRAIL: NO VERDICT
-TREEPACKJS: NO VERDICT
-GRASSSIDES: NO VERDICT
-GREENGRASS: NO VERDICT
-LAWN: NO VERDICT
-FRAMECOST: NO VERDICT
-CABINFAR: NO VERDICT
-GAUGECULL: NO VERDICT
-ROUNDTRIP: NO VERDICT
-HOUSEWORKER: NO VERDICT
-PAVEXACT: NO VERDICT
-STRIPWORKER: NO VERDICT
-ROADLOD: NO VERDICT
-SMALLFAR: NO VERDICT
+DMGMEMBERS: PASS | GATE DMGMEMBERS: PASS
+DMGCERT: PASS | GATE DMGCERT: PASS
+DMGGEAR: FAIL | GATE DMGGEAR: FAIL
+      FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+      FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+      FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+      FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+GEARFALL: PASS | GATE GEARFALL: PASS
+WILGAGEAR: PASS | GATE WILGAGEAR: PASS
+SKIS: PASS | GATE SKIS: PASS
+WORKSHOP: PASS | GATE WORKSHOP: PASS
+EXPERIENCE: PASS | GATE EXPERIENCE: PASS
+CERTPACE: PASS | GATE CERTPACE: PASS
+DMGWIND: PASS | GATE DMGWIND: PASS
+DMGNOSE: PASS | GATE DMGNOSE: PASS
+DMGFALL: PASS | GATE DMGFALL: PASS
+DMGCLUSTERS: FAIL | GATE DMGCLUSTERS: FAIL
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+      FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+DMGINST: PASS | GATE DMGINST: PASS
+DMGFPS: PASS | GATE DMGFPS: PASS
+DMGINTEGRITY: PASS | GATE DMGINTEGRITY: PASS
+DMGSKIN: PASS | GATE DMGSKIN: PASS
+DMGSETTLE: FAIL | GATE DMGSETTLE: FAIL
+      FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+      FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
+DMGDRIVE: PASS | GATE DMGDRIVE: PASS
+DMGNOSEOVER: PASS | GATE DMGNOSEOVER: PASS
+DMGSKINGPU: PASS | GATE DMGSKINGPU: PASS
+DMGPAGEW: PASS | GATE DMGPAGEW: PASS
+DMGWRECK: PASS | GATE DMGWRECK: PASS
+DMGWALL: FAIL | GATE DMGWALL: FAIL
+      FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
+      FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
+DMGLOOK: PASS | GATE DMGLOOK: PASS
+DMGHEAL: PASS | GATE DMGHEAL: PASS
+DMGDAMP: FAIL | GATE DMGDAMP: FAIL (4)
+    FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+    FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+    FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+    FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+DMGTYRE: FAIL | GATE DMGTYRE: FAIL (5)
+    FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+    FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+    FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+DMGFABRIC: PASS | GATE DMGFABRIC: PASS
+DMGCOMPOSITE: PASS | GATE DMGCOMPOSITE: PASS
+DMGSCAR: FAIL | GATE DMGSCAR: FAIL (2 of 111)
+      FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+      FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+DMGOCCUPANT: PASS | GATE DMGOCCUPANT: PASS
+DMGSCUFF: PASS | GATE DMGSCUFF: PASS
+GFX: PASS | GATE GFX: PASS
+BACKGUARD: PASS | GATE BACKGUARD: PASS
+PROGRAMS: PASS | GATE PROGRAMS: PASS
+CUTFOLD: PASS | GATE CUTFOLD: PASS
+COVER: PASS | GATE COVER: PASS
+COVERGROW: PASS | GATE COVERGROW: PASS
+COVERBLOCKS: PASS | GATE COVERBLOCKS: PASS
+WORLDRAIL: PASS | GATE WORLDRAIL: PASS
+TREEPACKJS: PASS | GATE TREEPACKJS: PASS
+GRASSSIDES: PASS | GATE GRASSSIDES: PASS
+GREENGRASS: PASS | GATE GREENGRASS: PASS
+LAWN: PASS | GATE LAWN: PASS
+FRAMECOST: FAIL | GATE FRAMECOST: FAIL (15)
+      FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+      FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+      FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+CABINFAR: PASS | GATE CABINFAR: PASS
+GAUGECULL: PASS | GATE GAUGECULL: PASS
+ROUNDTRIP: FAIL | GATE ROUNDTRIP: FAIL (5)
+      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+HOUSEWORKER: PASS | GATE HOUSEWORKER: PASS
+PAVEXACT: FAIL | GATE PAVEXACT: FAIL
+    FAIL the old child: exit null 
+STRIPWORKER: PASS | GATE STRIPWORKER: PASS
+ROADLOD: PASS | GATE ROADLOD: PASS
+SMALLFAR: PASS | GATE SMALLFAR: PASS
 STRIPINC: NO VERDICT
-PATCHWORKER: NO VERDICT
-COMPSTEPS: NO VERDICT
-GARAGEFIRST: NO VERDICT
-STAND: NO VERDICT
-ROLLANIM: NO VERDICT
-ROLLSND: NO VERDICT
-PWA: NO VERDICT
-WINGSMITH: NO VERDICT
-UPDATE: NO VERDICT
-UILAYER: NO VERDICT
-PLANETHUMB: NO VERDICT
-PLANELISTS: NO VERDICT
-BOATLAB: NO VERDICT
-REALREFS: NO VERDICT
-REALBAND: NO VERDICT
-CARDDRAG: NO VERDICT
-FADES: NO VERDICT
-CONTACT: NO VERDICT
-TERRAINMATCH: NO VERDICT
-SHADOWSKY: NO VERDICT
-LOOKS: NO VERDICT
-RWYKIT: NO VERDICT
-RWYLIGHTS: NO VERDICT
-LAKEBED: NO VERDICT
-MEDIA: NO VERDICT
-ASSETS: NO VERDICT
-MATLIB: NO VERDICT
-GEO: NO VERDICT
-GROUNDLIB: NO VERDICT
-KTX2: NO VERDICT
-BUILD: NO VERDICT
-SKINMAT: NO VERDICT
-TAILSKIN: NO VERDICT
-LIVERYREACH: NO VERDICT
-LIVERY: NO VERDICT
-LIVERYFRAME: NO VERDICT
-STICKERFIT: NO VERDICT
-LIVERYSET: NO VERDICT
-LIVERYTEXT: NO VERDICT
-LIVERYSTICKERS: NO VERDICT
-LIVERYSTROKE: NO VERDICT
-LIVERY10: NO VERDICT
-WEATHER: NO VERDICT
-SURF: NO VERDICT
-LIGHT: NO VERDICT
-CABINLAMP: NO VERDICT
-EDBUGS: NO VERDICT
-HISTORY: NO VERDICT
-BUGPILL: NO VERDICT
-REFLOCK: NO VERDICT
-FIT: NO VERDICT
-HANDLE: NO VERDICT
-PILLAR: NO VERDICT
-FITMANUAL: NO VERDICT
-RAYINDEX: NO VERDICT
+PATCHWORKER: FAIL | GATE PATCHWORKER: FAIL
+      FAIL the inline child: exit null 
+COMPSTEPS: PASS | GATE COMPSTEPS: PASS
+GARAGEFIRST: PASS | GATE GARAGEFIRST: PASS
+STAND: PASS | GATE STAND: PASS
+ROLLANIM: FAIL | GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+      FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+ROLLSND: PASS | GATE ROLLSND: PASS
+PWA: PASS | GATE PWA: PASS
+WINGSMITH: PASS | GATE WINGSMITH: PASS
+UPDATE: PASS | GATE UPDATE: PASS
+UILAYER: PASS | GATE UILAYER: PASS
+PLANETHUMB: PASS | GATE PLANETHUMB: PASS
+PLANELISTS: PASS | GATE PLANELISTS: PASS
+BOATLAB: PASS | GATE BOATLAB: PASS
+REALREFS: FAIL | GATE REALREFS: FAIL
+      FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
+REALBAND: PASS | GATE REALBAND: PASS
+CARDDRAG: PASS | GATE CARDDRAG: PASS
+FADES: PASS | GATE FADES: PASS
+CONTACT: FAIL | GATE CONTACT: FAIL
+      FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+      FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+      FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+      FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+      FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+      FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+      FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+TERRAINMATCH: FAIL | GATE TERRAINMATCH: FAIL
+      FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+      FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+      FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+      FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3915488 (patch 473472, pavement 3433824, tier 8192))
+      FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
+      FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+      FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+SHADOWSKY: PASS | GATE SHADOWSKY: PASS
+LOOKS: PASS | GATE LOOKS: PASS
+RWYKIT: PASS | GATE RWYKIT: PASS
+RWYLIGHTS: PASS | GATE RWYLIGHTS: PASS
+LAKEBED: PASS | GATE LAKEBED: PASS
+MEDIA: PASS | GATE MEDIA: PASS
+ASSETS: PASS | GATE ASSETS: PASS
+MATLIB: PASS | GATE MATLIB: PASS
+GEO: PASS | GATE GEO: PASS
+GROUNDLIB: PASS | GATE GROUNDLIB: PASS
+KTX2: PASS | GATE KTX2: PASS
+BUILD: PASS | GATE BUILD: PASS
+SKINMAT: PASS | GATE SKINMAT: PASS
+TAILSKIN: PASS | GATE TAILSKIN: PASS
+LIVERYREACH: PASS | GATE LIVERYREACH: PASS
+LIVERY: PASS | GATE LIVERY: PASS
+LIVERYFRAME: PASS | GATE LIVERYFRAME: PASS
+STICKERFIT: PASS | GATE STICKERFIT: PASS
+LIVERYSET: PASS | GATE LIVERYSET: PASS
+LIVERYTEXT: PASS | GATE LIVERYTEXT: PASS
+LIVERYSTICKERS: PASS | GATE LIVERYSTICKERS: PASS
+LIVERYSTROKE: PASS | GATE LIVERYSTROKE: PASS
+LIVERY10: PASS | GATE LIVERY10: PASS
+WEATHER: PASS | GATE WEATHER: PASS
+SURF: PASS | GATE SURF: PASS
+LIGHT: PASS | GATE LIGHT: PASS
+CABINLAMP: PASS | GATE CABINLAMP: PASS
+EDBUGS: PASS | GATE EDBUGS: PASS
+HISTORY: PASS | GATE HISTORY: PASS
+BUGPILL: PASS | GATE BUGPILL: PASS
+REFLOCK: PASS | GATE REFLOCK: PASS
+FIT: PASS | GATE FIT: PASS
+HANDLE: PASS | GATE HANDLE: PASS
+PILLAR: PASS | GATE PILLAR: PASS
+FITMANUAL: PASS | GATE FITMANUAL: PASS
+RAYINDEX: PASS | GATE RAYINDEX: PASS
 INSTANT: NO VERDICT
-DERIVED (x18 shards): NO VERDICT
-PANELGEAR: NO VERDICT
-SHEDSHADOW: NO VERDICT
-ROOMMERGE: NO VERDICT
-HANGARVIEW: NO VERDICT
-GARAGEVIEW: NO VERDICT
-HINGE: NO VERDICT
-CLIP: NO VERDICT
-WINGSPLIT: NO VERDICT
-CAGEFIT: NO VERDICT
-FRAMES: NO VERDICT
-KNIFE: NO VERDICT
-INTERIORCUT: NO VERDICT
-BUGBATCH: NO VERDICT
-DRAFTING: NO VERDICT
+DERIVED: PASS | GATE DERIVED: PASS
+DERIVED: FAIL | GATE DERIVED: FAIL
+      FAIL list:41 Super Petrel LS: NO VERDICT, its process ended first (signal SIGKILL)
+DERIVED: PASS | GATE DERIVED: PASS
+DERIVED: PASS | GATE DERIVED: PASS
+DERIVED: PASS | GATE DERIVED: PASS
+DERIVED: PASS | GATE DERIVED: PASS
+DERIVED: PASS | GATE DERIVED: PASS
+DERIVED: PASS | GATE DERIVED: PASS
+DERIVED: PASS | GATE DERIVED: PASS
+DERIVED: PASS | GATE DERIVED: PASS
+DERIVED: PASS | GATE DERIVED: PASS
+DERIVED: PASS | GATE DERIVED: PASS
+DERIVED: PASS | GATE DERIVED: PASS
+DERIVED: PASS | GATE DERIVED: PASS
+DERIVED: PASS | GATE DERIVED: PASS
+DERIVED: PASS | GATE DERIVED: PASS
+DERIVED: PASS | GATE DERIVED: PASS
+DERIVED: PASS | GATE DERIVED: PASS
+PANELGEAR: PASS | GATE PANELGEAR: PASS
+SHEDSHADOW: PASS | GATE SHEDSHADOW: PASS
+ROOMMERGE: PASS | GATE ROOMMERGE: PASS
+HANGARVIEW: PASS | GATE HANGARVIEW: PASS
+GARAGEVIEW: PASS | GATE GARAGEVIEW: PASS
+HINGE: PASS | GATE HINGE: PASS
+CLIP: PASS | GATE CLIP: PASS
+WINGSPLIT: PASS | GATE WINGSPLIT: PASS
+CAGEFIT: PASS | GATE CAGEFIT: PASS
+FRAMES: PASS | GATE FRAMES: PASS
+KNIFE: PASS | GATE KNIFE: PASS
+INTERIORCUT: PASS | GATE INTERIORCUT: PASS
+BUGBATCH: PASS | GATE BUGBATCH: PASS
+DRAFTING: PASS | GATE DRAFTING: PASS
 QSPARITY: NO VERDICT
 QSCUT: NO VERDICT
 WORKBENCH: NO VERDICT
@@ -541,7 +629,7 @@ STRIPGROUND: NO VERDICT
 GENPAIRS: NO VERDICT
 BUILT: NO VERDICT
 
-TOTALS: gate verdict lines PASS 129, FAIL 23, SKIP 0, gates with NO VERDICT 314 (of 440 gates run)
+TOTALS: gate verdict lines PASS 254, FAIL 39, SKIP 0, gates with NO VERDICT 190 (of 440 gates run)
 run status: still running (no exit line yet)
 
 NOT RUN:
