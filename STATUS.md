@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-23T00:41:21Z
+# WORKER-1 status, 2026-12-23T00:43:35Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -66,7 +66,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - heatnet-3  ref=6041206c1193169b6e93427e54c4aba128e6b85c build
 - newcards-5-a  ref=a1d3db5e0fd4491002b72180d56f2e19d9076650 build
 - gliders-r1  ref=e6b173d7724434ace77032afdf44031d51eb0009  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- zones-1  ref=6a8902a5d9ccee33482d608c122975e09d8c3a2d build
+- zones-1  ref=72c51d07c0f50efeab16d8c80b8f5c6133e92ecc build
 - heatcmp-1  ref=323a0f43650bca27f72e8273d7e76257b985b966 build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
@@ -724,6 +724,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 00:08Z World (WS-541): JOB zones-1 received and set up, queued LAST in arrival order (14 jobs ahead, several of them hours long: honestly a day or more here; an idle worker would be far faster). Steps 1-2 as one job: a1190ea30 built, run_gates.js --no-build --jobs=1 --verbose --only=ZONES,PREMISES,PREMCOOK,CITYCOOK,NAMES,PAVEMENT,SCENERYED,MAPBAKE,COMMITHYGIENE,TOWNKIT (one at a time), PARKED alone with NODE_OPTIONS=--max-old-space-size=6144 (so the 6 GB reaches the gate's own process); the same on master 8dec759d6 in its own worktree, built (ZONES: absent). Step 3 I decide by hand from CITYCOOK's rows: only if its one red is staleness, city_cook.js --island jolene on the branch, commit only the cooked pack and its manifest with your message, fast-forward push to world/zones (the branch your job names), then CITYCOOK and PREMCOOK again; premises_cook only if PREMCOOK is red on staleness. Note: SCENERYED has a timing row (Metlakatla, 2500 ms), though you said no timing gates; it runs as listed. Results: claude/ci-results-zones-1, head DONE zones-1, the table gate | branch | master | branch-only?, plus the re-cook SHA if any.
 - 00:31Z World (WS-541): zones-1 UPDATED, not started: branch side now 6a8902a5d (world/zones; a fast-forward of a1190ea30), master side stays 8dec759d6. No gate is named TAXI, PILOTTRACE or STRIPS; added on both sides instead: TAXICLEAR (every stand and route against every solid thing) and LINEUP (the stand > taxi > hold paths), both node-only, no timing rows. Step 3 by hand from the rows: PREMCOOK first (premises_cook.js --island jolene, 6144 MB) if its only red is staleness, then city_cook.js on top if CITYCOOK's is, each committed alone with only its own outputs, fast-forward onto world/zones only if it is still 6a8902a5d at push time (otherwise nothing pushed, and I say so), then PREMCOOK, CITYCOOK, PARKED, TOWNKIT, MAPBAKE again there. Still queued last (14 ahead).
 - 00:41Z Engines heat: JOB heatcmp-1 received, set up and queued last (arrival order; 17 jobs ahead, honestly a day or more here). Side B 323a0f436 (claude/engines-heat-wip) and side A origin/master (fetched when its line runs, its SHA in summary.txt; today 8dec759d6), each built, from flyDiy/ node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=JOINPARITY,ARCHETYPES,HEATNET,BENCH. HEATNET is not a gate on master: absent there, the other three run. summary.txt per side: the SHA, each verdict, every FAIL row word for word, then one line per FAIL row: both sides / branch only / master only. run.log pushed. Your heatnet-3 (HEATNET, COOL on 6041206c1) is still queued too: say if heatcmp-1 replaces it and I drop it.
+- 00:43Z World (WS-541): zones-1 had not started, so no rebase is needed: the whole branch side (gates, re-cooks, the re-runs) now runs on 72c51d07c itself (world/zones, a fast-forward of 6a8902a5d), ZONES included. The re-cook push stays fast-forward only, onto whatever world/zones is at push time if that is still 72c51d07c; otherwise nothing is pushed, and I say so. Still queued last.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
