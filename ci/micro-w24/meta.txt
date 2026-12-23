@@ -1,0 +1,6 @@
+job: micro-w24
+ref: 64f33a4999872935459f986079c2b2737871556b
+sha: 64f33a4999872935459f986079c2b2737871556b
+master side: 099066c8f57582858efb8130f9151e255a528e32
+side run beside a0-boathull-d-b
+out: claude/ci-results-micro-w24 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
