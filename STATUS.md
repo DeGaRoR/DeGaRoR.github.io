@@ -1,14 +1,13 @@
-2026-12-23T01:46:20Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 463/507 at 01:46Z; the DMG group) | gliders-fix6 since 01:00Z (superseded by fix7, but it had started, so it finishes) + gliders-fix7 since 01:12Z HERE (USER-ASKED) | ninefl-js since 01:18Z HERE (side p, then m) | heat-impact-6 since 01:29Z HERE | ON HELPERS: cards-ma4 ; cards-mb4 + hbphone-1 (both connected 01:46Z after the nudge) | reds-jp6-bis-1 DONE on a helper (verified; see its worker5_check.txt) | To * Perf Lead: pl-edit-r1 - BUSY (not queued, as the job asks) | heads-3 queued HERE right after pl-aero-g1; side A = 5f5348da0 (amendment), B 5a71de4a3
-QUEUE PLACES: 1 gliders-fix6 / 2 gliders-fix7 / 3 ninefl-js / 4 heat-impact-6 (here) / 5 heads-3 (here, after pl-aero-g1) / 6 cards-ma4 / 7 cards-mb4 / 8 hbphone-1 (helpers) / 9 cards-a4 rerun DERIVED,OPENORDER (here, after heads-3)
+2026-12-23T01:50:30Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 463/507 at 01:50Z; the DMG group) | gliders-fix6 since 01:00Z (superseded by fix7, but it had started, so it finishes) + gliders-fix7 since 01:12Z HERE (USER-ASKED) | heat-impact-6 since 01:29Z HERE | ON HELPERS: cards-ma4 ; cards-mb4 + hbphone-1 (both connected 01:46Z after the nudge) | To * Perf Lead: pl-edit-r1 - BUSY (not queued, as the job asks) | heads-3 queued HERE right after pl-aero-g1; side A = 5f5348da0 (amendment), B 5a71de4a3
+QUEUE PLACES: 1 gliders-fix6 / 2 gliders-fix7 / 3 heat-impact-6 (here) / 4 heads-3 (here, after pl-aero-g1) / 5 cards-ma4 / 6 cards-mb4 / 7 hbphone-1 (helpers) / 8 cards-a4 rerun DERIVED,OPENORDER (here, after heads-3)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 163; every result is on its claude/ci-results-<id> branch)
-- gliders-trace2 DONE (here; 74ec64bad no build): ls4 cartow tail break 41.5 s; winch released 374 m, wing break 38.3 s
+(last 36 of 164; every result is on its claude/ci-results-<id> branch)
 - gliders-fix2 DONE (here; 53180ab72 built 87b59284fab6 in worktree): ls4 cartow tail break 41.5 s (same as trace2); winch released 363 m, NO break, ends in GLIDE
 - heat-impact-2 DONE (here; 8bfdaf0e7 built): HEATNET PASS; heat_impact exit 0, PASS->FAIL 45, FAIL->PASS 0, of 120 rows
 - derived106-1 DONE (helper 95d945130; verified by WORKER-5): branch 6c4aa071b 8 PASS (DERIVED NO VERDICT on shard 8 in the battery -> rerun alone PASS 18/18); master 8dec759d6 DERIVED FAIL only shard 17 'FAIL list:106 Spitfire (WIP)'; branch list:106 ok; PAINT no gate id
@@ -44,3 +43,4 @@ BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a
 - gliders-prop3 DONE (here; 7673cce77 built): 15 prop runs; tail-down margin reaches +0.003 only at engY -0.09 D 0.95
 - heat-impact-5 DONE (here; d63be1362 built): HEATNET FAIL 6, COOL PASS; PASS->FAIL 30/119
 - reds-jp6-bis-1 DONE (helper; verified): END 0; stage 1 first bad 0b7b349fb, stage 2 first bad 04d475f47 (tools-only commit, same page build both sides - noted)
+- ninefl-js DONE (here; p e7f7f0e1b / m 8dec759d6, built): p capsized, m completed
