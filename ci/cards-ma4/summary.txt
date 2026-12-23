@@ -1,1 +1,1 @@
-IN PROGRESS (Wed Dec 23 01:07:52 UTC 2026): run 1 killed by a worker restart at 47/84 jobs; run 2 started Wed Dec 23 01:07:00 UTC 2026
+IN PROGRESS (Wed Dec 23 03:51:09 UTC 2026): run 2 [run_gates] 42/84 jobs done · running DERIVED/11 155 s, DERIVED/12 145 s
