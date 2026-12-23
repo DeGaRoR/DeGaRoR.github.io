@@ -2,3 +2,7 @@ JOB reds-r47-c (* A0 REDS, on A0's order): probe ref ccc0aac5835bb84556b87294e9e
 origin/master fetched at job start (2026-12-23T09:03:08Z): 30bc6dbc9c454b9a806e1f44de43fb22984d394e
 nproc 4; node v22.23.5; alone on WORKER-4
 start 2026-12-23T09:03:08Z
+r47.sh exit 0, end 2026-12-23T13:14:28Z
+no GATE line in the --jobs=2 run (NO VERDICT there): INSTANT
+rerun worktree HEAD checked (30bc6dbc9c454b9a806e1f44de43fb22984d394e)
+RE-RUN alone --jobs=1 --only=INSTANT exit 1, 2026-12-23T13:15:02Z - 2026-12-23T13:34:54Z
