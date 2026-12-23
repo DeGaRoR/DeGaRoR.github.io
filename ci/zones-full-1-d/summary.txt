@@ -1,7 +1,7 @@
-RUNNING zones-full-1-d  PASS 43 / FAIL 3 / NO VERDICT 0
+RUNNING zones-full-1-d  PASS 66 / FAIL 5 / NO VERDICT 0
 zones-full-1-d (WORKER-2, a share of zones-full-1, * World's full run of world/zones): ref c383342fa7533b54d4aec1e674dc864f0fbd0a6d, built once in flyDiy (node tools/build.js, not committed); each line: timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=<line>, one line at a time; a gate with no GATE line (or [spawn error] ETIMEDOUT / exit code null) alone: --jobs=1, timeout 1900
 verdicts from each gate's own GATE line(s) only; every gate id checked on the ref first (none missing, so no ENV); DERIVED is not in this share (WORKER-2 runs it by shard)
-lines run: 2 of 10; not run yet: L15 L16 L17 L18 L19 L20 L21 L22
+lines run: 3 of 10; not run yet: L16 L17 L18 L19 L20 L21 L22
 
 L13 FLIGHTREC        PASS  GATE FLIGHTREC: PASS
 L13 STOL             PASS  GATE STOL: PASS
@@ -49,11 +49,95 @@ L14 TREESHEETS       FAIL  GATE TREESHEETS: FAIL
 L14 PODEDITOR        PASS  GATE PODEDITOR: PASS
 L14 MISSIONS         PASS  GATE MISSIONS: PASS
 L14 ENERGY           PASS  GATE ENERGY: PASS
+L15 PACKINPUTS       PASS  GATE PACKINPUTS: PASS
+L15 STEADY20         PASS  GATE STEADY20: PASS
+L15 AUDIO            PASS  GATE AUDIO: PASS
+L15 CLOCKBAKE        PASS  GATE CLOCKBAKE: PASS
+L15 SWAY             PASS  GATE SWAY: PASS
+L15 MONOWHEEL        PASS  GATE MONOWHEEL: PASS
+L15 ENGINELESS       PASS  GATE ENGINELESS: PASS
+L15 TOTEM            PASS  GATE TOTEM: PASS
+L15 DMGNOSE          PASS  GATE DMGNOSE: PASS
+L15 DMGUPLOAD        PASS  GATE DMGUPLOAD: PASS / GATE DMGUPLOAD: PASS / GATE DMGUPLOAD: PASS
+L15 TREEPACKJS       PASS  GATE TREEPACKJS: PASS
+L15 TERRAINMATCH     FAIL  GATE TERRAINMATCH: FAIL
+L15 RWYLIGHTS        PASS  GATE RWYLIGHTS: PASS
+L15 BUGPILL          PASS  GATE BUGPILL: PASS
+L15 GARAGETAPS       PASS  GATE GARAGETAPS: PASS
+L15 JOIN             PASS  GATE JOIN: PASS
+L15 JOINPARITY       FAIL  GATE JOINPARITY: 3 FAIL
+L15 ENGUNITS         PASS  GATE ENGUNITS: PASS
+L15 STARTCHOOSER     PASS  GATE STARTCHOOSER: PASS
+L15 BC7              PASS  GATE BC7: PASS
+L15 SNOWFLY          PASS  GATE SNOWFLY: PASS
+L15 IMPHOLD          PASS  GATE IMPHOLD: PASS
+L15 PRICE            PASS  GATE PRICE: PASS
+L15 LINKFLEX         PASS  GATE LINKFLEX: PASS
+L15 SCENES           PASS  GATE SCENES: PASS
 
 FAIL rows, word for word:
   L13 LAZY:
     FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
   L14 TREESHEETS:
     FAIL P0  the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+  L15 TERRAINMATCH:
+    FAIL gamer w2 stand: |drawn - terrainH| p95 0.3 mm (<= 5), worst 38.6 (<= 30) off 0 creased / stepped points  (worst at 217.1,637.2 on apron:concrete)
+    FAIL gamer xw_rough stand: |drawn - terrainH| p95 5.7 mm (<= 5), worst 24.6 (<= 30) off 0 creased / stepped points  (worst at 461.1,272.4 on apron:gravel)
+    FAIL gamer w6 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 24.8 (<= 30) off 0 creased / stepped points  (worst at -4127.5,-22125.7 on apron:gravel)
+    FAIL gamer w7 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at -3079.1,-23807.9 on apron:dirt)
+    FAIL gamer w7 lane: |drawn - terrainH| p95 5.3 mm (<= 5), worst 14.6 (<= 30) off 0 creased / stepped points  (worst at -3088.2,-23809.4 on apron:dirt)
+    FAIL gamer w8 stand: |drawn - terrainH| p95 10.2 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at 4455.3,-16195.2 on apron:dirt)
+    FAIL gamer w9 stand: |drawn - terrainH| p95 7.5 mm (<= 5), worst 26.1 (<= 30) off 0 creased / stepped points  (worst at 4742.9,-20274.8 on apron:gravel)
+    FAIL gamer w12 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at -3897.7,-15736.8 on apron:dirt)
+    FAIL gamer w13 stand: |drawn - terrainH| p95 10.2 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at 3195.5,-6050.4 on apron:dirt)
+    FAIL gamer w14 stand: |drawn - terrainH| p95 6.4 mm (<= 5), worst 39.5 (<= 30) off 0 creased / stepped points  (worst at -4797.4,-13491.8 on apron:concrete)
+    FAIL gamer w15 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 39.8 (<= 30) off 0 creased / stepped points  (worst at 1113.2,-9104.9 on apron:dirt)
+    FAIL gamer w16 stand: |drawn - terrainH| p95 7.8 mm (<= 5), worst 39.8 (<= 30) off 0 creased / stepped points  (worst at -617,-17176.3 on apron:dirt)
+    FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+    FAIL gamer w16 lane: |drawn - terrainH| p95 11.1 mm (<= 5), worst 29.3 (<= 30) off 0 creased / stepped points  (worst at -604.9,-17188 on apron:dirt)
+    FAIL gamer w17 stand: |drawn - terrainH| p95 5.5 mm (<= 5), worst 39.5 (<= 30) off 1 creased / stepped points  (worst at 10786.5,-5788.1 on apron:dirt)
+    FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+    FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+    FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+    FAIL gamer w17 lane: |drawn - terrainH| p95 8.1 mm (<= 5), worst 15.7 (<= 30) off 31 creased / stepped points  (worst at 10774.6,-5769.1 on apron:grass)
+    FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+    FAIL gamer w23 stand: |drawn - terrainH| p95 7.9 mm (<= 5), worst 39.6 (<= 30) off 2 creased / stepped points  (worst at -1574.8,-8138.7 on apron:dirt)
+    FAIL gamer w23 lane: |drawn - terrainH| p95 6.4 mm (<= 5), worst 18.5 (<= 30) off 0 creased / stepped points  (worst at -1576.5,-8147.6 on apron:dirt)
+    FAIL gamer w24 stand: |drawn - terrainH| p95 7.7 mm (<= 5), worst 39.9 (<= 30) off 0 creased / stepped points  (worst at -4691.6,-15548 on apron:dirt)
+    FAIL gamer w24 lane: |drawn - terrainH| p95 6.1 mm (<= 5), worst 25.6 (<= 30) off 0 creased / stepped points  (worst at -4688,-15545.9 on apron:dirt)
+    FAIL the drawn ground under every wheel within 11 mm of terrainH  (worst -20.1 mm, w17 jodel on tier (patch))
+    FAIL potato w2 stand: |drawn - terrainH| p95 0.3 mm (<= 5), worst 38.6 (<= 30) off 0 creased / stepped points  (worst at 217.1,637.2 on apron:concrete)
+    FAIL potato xw_rough stand: |drawn - terrainH| p95 5.7 mm (<= 5), worst 24.6 (<= 30) off 0 creased / stepped points  (worst at 461.1,272.4 on apron:gravel)
+    FAIL potato w6 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 24.8 (<= 30) off 0 creased / stepped points  (worst at -4127.5,-22125.7 on apron:gravel)
+    FAIL potato w7 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at -3079.1,-23807.9 on apron:dirt)
+    FAIL potato w7 lane: |drawn - terrainH| p95 5.3 mm (<= 5), worst 14.6 (<= 30) off 0 creased / stepped points  (worst at -3088.2,-23809.4 on apron:dirt)
+    FAIL potato w8 stand: |drawn - terrainH| p95 10.2 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at 4455.3,-16195.2 on apron:dirt)
+    FAIL potato w9 stand: |drawn - terrainH| p95 7.5 mm (<= 5), worst 26.1 (<= 30) off 0 creased / stepped points  (worst at 4742.9,-20274.8 on apron:gravel)
+    FAIL potato w12 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at -3897.7,-15736.8 on apron:dirt)
+    FAIL potato w13 stand: |drawn - terrainH| p95 10.2 mm (<= 5), worst 39.7 (<= 30) off 0 creased / stepped points  (worst at 3195.5,-6050.4 on apron:dirt)
+    FAIL potato w14 stand: |drawn - terrainH| p95 6.4 mm (<= 5), worst 39.5 (<= 30) off 0 creased / stepped points  (worst at -4797.4,-13491.8 on apron:concrete)
+    FAIL potato w15 stand: |drawn - terrainH| p95 7.6 mm (<= 5), worst 39.8 (<= 30) off 0 creased / stepped points  (worst at 1113.2,-9104.9 on apron:dirt)
+    FAIL potato w16 stand: |drawn - terrainH| p95 7.8 mm (<= 5), worst 39.8 (<= 30) off 0 creased / stepped points  (worst at -617,-17176.3 on apron:dirt)
+    FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+    FAIL potato w16 lane: |drawn - terrainH| p95 11.1 mm (<= 5), worst 29.3 (<= 30) off 0 creased / stepped points  (worst at -604.9,-17188 on apron:dirt)
+    FAIL potato w17 stand: |drawn - terrainH| p95 5.5 mm (<= 5), worst 39.5 (<= 30) off 1 creased / stepped points  (worst at 10786.5,-5788.1 on apron:dirt)
+    FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+    FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+    FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+    FAIL potato w17 lane: |drawn - terrainH| p95 8.1 mm (<= 5), worst 15.7 (<= 30) off 31 creased / stepped points  (worst at 10774.6,-5769.1 on apron:grass)
+    FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+    FAIL potato w23 stand: |drawn - terrainH| p95 7.9 mm (<= 5), worst 39.6 (<= 30) off 2 creased / stepped points  (worst at -1574.8,-8138.7 on apron:dirt)
+    FAIL potato w23 lane: |drawn - terrainH| p95 6.4 mm (<= 5), worst 18.5 (<= 30) off 0 creased / stepped points  (worst at -1576.5,-8147.6 on apron:dirt)
+    FAIL potato w24 stand: |drawn - terrainH| p95 7.7 mm (<= 5), worst 39.9 (<= 30) off 0 creased / stepped points  (worst at -4691.6,-15548 on apron:dirt)
+    FAIL potato w24 lane: |drawn - terrainH| p95 6.1 mm (<= 5), worst 25.6 (<= 30) off 0 creased / stepped points  (worst at -4688,-15545.9 on apron:dirt)
+    FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+    FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3917336 (patch 473472, pavement 3435672, tier 8192))
+    FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4143844 (patch 455536, pavement 3680116, tier 8192))
+    FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4694376 (patch 1250512, pavement 3435672, tier 8192))
+    FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4976180 (patch 1287872, pavement 3680116, tier 8192))
+  L15 JOINPARITY:
+    FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 
 SKIPs: none
