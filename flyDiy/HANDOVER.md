@@ -50776,6 +50776,16 @@ the user's eye on every code) and then in the game's island ground hook. One rec
   struct through the chain (no `out` params); `precision highp sampler2DArray` by hand; GLSL3 out
   by hand on a ShaderMaterial; an SRGB8_ALPHA8 array texture upload is refused (GL 1281) - the
   shader decodes; backticks in a GLSL comment close the JS template literal.
+  RE-TESTED 22 Dec 2026 (WS-445, * World · water; the box: Chrome 159.0.8154.113, ANGLE D3D11
+  vs_5_0/ps_5_0, RTX 3080, NVIDIA driver 621.24; cold_links_bench.js, a fresh profile): textureGrad on
+  a sampler2DArray LINKS, with no internal error. The probe, whole: `uniform sampler2DArray s; void
+  main(){ vec2 uv = gl_FragCoord.xy * 0.01; o = textureGrad(s, vec3(uv, 1.0), dFdx(uv), dFdy(uv)); }`
+  0.26 s; the same in a loop of 3 under a branch 0.10 s; the full coarse ring on chain-rule gradients
+  35.1 / 33.6 s (base 38.5 / 33.8). So the splat's material chain (splat_ground.js) now reads its
+  tiles with textureGrad on gradients carried from dFdx/dFdy(vWPi), and that is what lets the chain
+  run as ONE loop: 34.5 -> 15 s cold per ground program. textureLod stays out (it drops the
+  anisotropic filter). pavement.js and ground_v2.js keep the implicit texture() rule. GATE SPLAT
+  holds the scoped rule (textureGrad only the chain's own).
 - bench/ WAS WIPED TWICE (18:22, 20:06): another session's landing recipe junctioned flyDiy/bench
   into a temporary build worktree and `git worktree remove --force` FOLLOWED THE JUNCTION into the
   main checkout (G434.1 had recorded the trap). Every chantier's staged bakes under bench/ are gone
