@@ -265,7 +265,9 @@ function genTrim(def) {
       const Vf = A.VAppr * VsF / Math.max(1e-6, g.VsFlap), Vtd = 1.10 * VsF;
       sim.ctl.flap = f;
       const de = deAt(Vf, genAlphaForLift(sim, Vf, W, aMax)), deF = deAt(Vtd, genAlphaForLift(sim, Vtd, W, aMax));
-      return { f, VsF, ok: Math.abs(de) <= trimBudget(de) && deF <= 0.35 };
+      const r = { f, VsF, ok: Math.abs(de) <= trimBudget(de) && deF <= 0.35 };
+      if (typeof GEN_TRIM_TRACE === 'function') GEN_TRIM_TRACE('notch', { f, VsF, Vf, de, deF, budget: trimBudget(de), ok: r.ok });   // (GLIDERS WS-524: a tool's window on the verdict - glider_polar; nothing reads it in the game)
+      return r;
     };
     const landPartial = () => {
       if (g.landsPartialFlap != null || !(ldg > 0)) return null;
@@ -280,11 +282,13 @@ function genTrim(def) {
       g.VsFlap = best.VsF; g.landsPartialFlap = best.f; g.flapLdgFull = ldg;
       return genTrim(def);               // re-measure the lot at the notch
     };
+    if (typeof GEN_TRIM_TRACE === 'function' && ldg > 0) GEN_TRIM_TRACE('appr', { ldg, deAppr: g.deAppr, budget: trimBudget(g.deAppr), VAppr: A.VAppr, VsFlap: g.VsFlap });
     if (Math.abs(g.deAppr) > trimBudget(g.deAppr) && ldg > 0) {
       { const d2 = landPartial(); if (d2) return d2; }
       sim.ctl.flap = 0;
       const Va0 = A.VAppr * rat;
       const de0 = deAt(Va0, genAlphaForLift(sim, Va0, W, aMax));
+      if (typeof GEN_TRIM_TRACE === 'function') GEN_TRIM_TRACE('appr-flapless', { de0, Va0 });
       if (Math.abs(de0) < Math.abs(g.deAppr)) return landFlapless();
     }
     // G970: THE FLARE HAS A BUDGET TOO. The trim budget asks the approach;
@@ -309,11 +313,13 @@ function genTrim(def) {
       sim.ctl.flap = ldg;
       const Vtd = 1.10 * (g.VsFlapAP || g.VsFlap);       // G2826: a STOL wing's held touchdown
       g.deFlare = deAt(Vtd, genAlphaForLift(sim, Vtd, W, aMax));
+      if (typeof GEN_TRIM_TRACE === 'function') GEN_TRIM_TRACE('flare', { ldg, deFlare: g.deFlare, Vtd });
       if (g.deFlare > 0.35) {
         { const d2 = landPartial(); if (d2) return d2; }
         sim.ctl.flap = 0;
         const V0 = 1.10 * g.Vs;
         const deF0 = deAt(V0, genAlphaForLift(sim, V0, W, aMax));
+        if (typeof GEN_TRIM_TRACE === 'function') GEN_TRIM_TRACE('flare-flapless', { deF0, V0 });
         if (deF0 < g.deFlare) { g.flareFlapless = g.deFlare; return landFlapless(); }
       }
       sim.ctl.flap = flapWas;

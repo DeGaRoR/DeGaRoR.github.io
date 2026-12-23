@@ -15,6 +15,8 @@ const LB = require(T + '_load_build.js');
 const C = require(T + 'flight_core.js');
 const RAW = JSON.parse(fs.readFileSync(path.join(T, '..', FILES[plane]), 'utf8')), RS = RAW.spec || RAW;
 if (arg('cage')) { RS.cage = Object.assign({}, RS.cage); for (const kv of arg('cage').split(',')) { const [k, v] = kv.split(':'); RS.cage[k] = +v; } }
+// (the landing flap's verdict as genTrim reached it: 64_gen_build's GEN_TRIM_TRACE hook, a tool's window only)
+const TRIMLOG = []; global.GEN_TRIM_TRACE = (k, o) => TRIMLOG.push(k + ' ' + JSON.stringify(o, (kk, v) => typeof v === 'number' ? +v.toFixed(4) : v));
 const lb = LB.loadBuild(RAW);
 const def = C.buildGen(C.genMigrateSpec(lb.spec));
 const sim = C.makeSim(def, null); sim.reset(0);
@@ -34,6 +36,7 @@ const rows = Object.entries(D).filter(([k, v]) => typeof v === 'number' && v > 0
 console.log('AXIAL ROWS (CdA m^2): ' + rows);
 // (the landing flap's verdict, genTrim's G2034 / G970 / G2810 - why a card lands flapless: the approach trim against its budget, the
 //  flare's elevator at 1.10 Vs of the landing setting against 0.35, the notch landPartial found)
+for (const l of TRIMLOG) console.log('  TRIM ' + l);
 console.log('LANDING FLAP ' + JSON.stringify({ flaps: def.params.flaps, deAppr: g.deAppr, deFlare: g.deFlare, flareFlapless: g.flareFlapless, landsFlapless: g.landsFlapless, landsPartialFlap: g.landsPartialFlap, flapLdgFull: g.flapLdgFull, apprTrimFail: g.apprTrimFail, VsFlap: g.VsFlap, VsFlapAP: g.VsFlapAP, VAppr: def.params.ap && def.params.ap.VAppr }, (k, v) => typeof v === 'number' ? +v.toFixed(4) : v));
 const sh = C.genShakedown(def, { corners: false }); sim.ctl.flap = FLAP;   // (the shakedown may leave the flap where it measured)
 console.log('FLAP ' + f(FLAP, 2) + (FLAP > 0 ? ' (the card\'s landing setting ' + f(def.params.flaps && def.params.flaps.ldg, 2) + ')' : ' (clean)'));
