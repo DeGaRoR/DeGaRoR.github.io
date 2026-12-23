@@ -63,3 +63,14 @@
 [run_gates] 6/55 jobs done · running OPENORDER/0 787 s, OPENORDER/1 656 s
 [run_gates] 6/55 jobs done · running OPENORDER/0 817 s, OPENORDER/1 686 s
 [run_gates] 6/55 jobs done · running OPENORDER/0 847 s, OPENORDER/1 716 s
+[run_gates] 7/55 jobs done · running OPENORDER/1 746 s, OPENORDER/2 27 s
+[run_gates] 7/55 jobs done · running OPENORDER/1 776 s, OPENORDER/2 57 s
+[run_gates] 8/55 jobs done · running OPENORDER/2 87 s, OPENORDER/3 9 s
+[run_gates] 8/55 jobs done · running OPENORDER/2 117 s, OPENORDER/3 39 s
+[run_gates] 8/55 jobs done · running OPENORDER/2 147 s, OPENORDER/3 69 s
+[run_gates] 8/55 jobs done · running OPENORDER/2 178 s, OPENORDER/3 99 s
+[run_gates] 8/55 jobs done · running OPENORDER/2 208 s, OPENORDER/3 129 s
+[run_gates] 8/55 jobs done · running OPENORDER/2 238 s, OPENORDER/3 159 s
+[run_gates] 8/55 jobs done · running OPENORDER/2 268 s, OPENORDER/3 189 s
+[run_gates] 8/55 jobs done · running OPENORDER/2 298 s, OPENORDER/3 219 s
+[run_gates] 8/55 jobs done · running OPENORDER/2 328 s, OPENORDER/3 249 s
