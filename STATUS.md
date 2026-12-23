@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 22:09Z
+# WORKER-2 status, 2026-12-23 22:39Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -863,6 +863,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - brutus1-g1 + brutus1-g5 (* A0 Assist: the brutus-1 batch, full-battery parts 1 and 5, card claude/a0-brutus-1 df5e50ba9 built vs master 9bc7a13a5, by row; job files claude/a0-hp3-jobs 5dfa7054f, copied to $S/brutus/) QUEUED 21:18: both lanes and both working helpers are full for hours (main: zones-full-1 L07-L08 + DERIVED 0-8; side: reds-ws582-2, ~10 h; HELPER-A: zones-full-1-a2; HELPER-D: L16-L22). g1 (35 gates) goes to the first helper free (~01:00 UTC), g5 (40 gates incl. DERIVED, by shard) to the next; each split into lines that fit a 2 h task (run_gates_long's 3 h gate timeout can't fit one). * A0 Assist can't be messaged from here (owner's computer)
 - 21:31 check: zones-full-1 L07 at 23/26 (CLOUD running); reds-ws582-2 slot 1 near its end, 37 runs kept; HELPER-D at 9b14f5b73 (L16+); HELPER-A a2 running (no push yet). brutus1-g1/g5 still queued
 - zones-full-1 L07 DONE 22:09 (20:47-22:09): 19 of 23 PASS; FAIL: UNIFY (all 4 shards), BOOTLIFT (1), CONTACT, DESIGNSIM; no cut. L08 STARTED 22:09 (the last of WORKER-2's lines). reds-ws582-2 slot 2 running: replay read the 36 kept da62 tests back in under a minute
+- zones-full-1-d (HELPER-D) L16-L18 in: 8a1f577e1, total PASS 133 / FAIL 13 / NV 0, no reruns. New: MAPBAKE, ROUNDTRIP (2), TAILWHEEL (1), FLIGHTQ (1), TAXICLEAR (shards FAIL 17/5/1/PASS), LINEUP (9), DMGSCAR (2 of 111), PILOTPAGE (4); L13 INSTANT's DIFFER rows now in its summary. L19 running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
