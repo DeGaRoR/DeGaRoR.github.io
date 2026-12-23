@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-23T13:15:50Z
-RUNNING: reds-r47-c since 09:03Z (master 30bc6dbc9: 19 red names incl. DERIVED x18, OPENORDER x4, INSTANT, ROUNDTRIP; --jobs=2)
-QUEUE PLACES: 1 stone-master-1 (WORKER-4 NEXT after reds-r47-c: master dfbb58b97, the 5 stone gates --jobs=1 + the core tier --jobs=2; the master side of stone-reach-1 and gamer-medium-1) / 2 helper 8: deform-pc6lock 41 gates on F (restarted 12:31Z) / 3 helper 9: tailgust, then certattach re-runs (APSMOOTH uncapped, DMGCERTCOST alone) / 4 helper 19: ninefl-9 (* Pilot), then stone-reach-1 on b602880515 (step 1 again + core + summary) / 5 helper 20: ws547-5 (Livery; A 80/510 at 12:45Z) / 6 helper 23: gamer-medium-1 core (GFX PASS) / 7 helper 25: heatnet-h1d-1 (* Engines · heat; 105/511 at 12:20Z)
+2026-12-23T13:36:13Z
+RUNNING: stone-master-1 since 13:36Z (master dfbb58b97: the 5 stone gates --jobs=1, then the core tier --jobs=2; the master side of stone-reach-1 + gamer-medium-1)
+QUEUE PLACES: 1 helper 8: deform-pc6lock 41 gates on F (restarted 12:31Z) / 2 helper 9: tailgust, then certattach re-runs (APSMOOTH uncapped, DMGCERTCOST alone) / 3 helper 19: ninefl-9 (* Pilot), then stone-reach-1 on b602880515 (step 1 again + core + summary) / 4 helper 20: ws547-5 (Livery; A 80/510 at 12:45Z) / 5 helper 23: gamer-medium-1 core (GFX PASS) / 6 helper 25: heatnet-h1d-1 (* Engines · heat; 105/511 at 12:20Z)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
@@ -357,3 +357,5 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - gamer-medium-1 core (helper 23, 13:10Z): 2/510 after 27 min (heavy gates first: CLOUDSOFT, INSTANT, NOCONES); 4 OOM kills since its start (3 Chromium, one 8.9 GB node); kept at --jobs=2 as sent; reruns alone at the end (no GATE line, or a FAIL showing a killed child)
 - reds-r47-c main run ended (~13:15Z; read in WORKER-4's gates.log): GATE lines: FAIL: BOOTLIFT (1), DERIVED (shard 17; 17 shards PASS), DESIGNCHECK, DESIGNSIM, ENGCONFIG, FRAMECOST (15), JOINPARITY '3 FAIL', LAZY (1), MICRO, OPENORDER x4 shards, ROUNDTRIP (4), TERRAINMATCH, WINGFLEX (3); PASS: PREMCOOK, PREMRASTER, REALBAND, SCENERYED, STORYPACK; INSTANT: '(exit code null)', no GATE line (the 09:13Z OOM kill) = NO VERDICT; its rerun alone at --jobs=1 (10800 s) is running now
 - stone-reach-1 UPDATE (* World · rocks & ground ~13:20Z): source now b602880515 (one commit on b18317c1f: the far stone + new MATLIB rows; checked); keep b18317c1f's step 1 as stones_b1.txt; step 1 again and the core tier on b602880515; results branch 'on top of b602880515' via a merge (no force) -> helper 19 after ninefl-9; master side unchanged (stone-master-1)
+- reds-r47-c DONE reds-r47-c on master 30bc6dbc9 (--jobs=2): PASS 5 / FAIL 13 / NO VERDICT 1 (of 19); run.txt ends 'END 0'; re-run alone at --jobs=1: INSTANT FAIL -> claude/ci-results-reds-r47-c
+- heatnet-h1d-1 not run on WORKER-4: moved to helper 25 (~08:50Z)
