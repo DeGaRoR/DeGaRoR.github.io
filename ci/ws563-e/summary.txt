@@ -3,3 +3,20 @@ G1 exit 0: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --
    GATE WATERTANK: PASS
    GATE COOL: PASS
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^GATE )
+
+== every GATE line (G1.log), word for word:
+GATE WATERTANK: PASS
+GATE COOL: PASS
+
+== every FAIL row word for word, by gate block:
+
+== WATERTANK's section E in full:
+E. THE GARAGE
+  ok   E a fuel list seeded alone: the water unknown (the join leaves the spec's)
+  ok   E seeded with the spec: 3 vessels (the water tank among them), the energy's own 2
+  ok   E toWater: [["nose",5,1]]
+  ok   E drawn: the shell, the water, the outlet and its valve (edVessel_2_shell edVessel_2_hard edVessel_2_seal edVessel_2_mark edFuel_2 edVessel_2_outlet edVessel_2_valve)
+  ok   E the outlet's run judged: {"ok":true,"len":"0.090","why":null}
+  ok   E the shell blue polyethylene (#2f6fd0)
+
+== skipped: none (node gates only)
