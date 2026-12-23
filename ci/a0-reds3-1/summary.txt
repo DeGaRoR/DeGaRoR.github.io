@@ -1,0 +1,3 @@
+PARTIAL a0-reds3-1: card ea6330c02 batch 1 done; INSTANT (alone, --jobs=1) running since 2026-12-23T15:45:21Z; then batch 3; then master 153f9bd52 for every red.
+card batch 1: BUILT PASS, MICRO PASS, BOOTLIFT PASS, TANKTAIL PASS, DESIGNSIM PASS, COMMITHYGIENE FAIL:
+  FAIL built file(s) in source commit ea6330c02 "reds-3 (built, on hotfix 3): index.html, dev.html, sw.js, version.json": flyDiy/dev.html, flyDiy/index.html, flyDiy/lab/index.html, flyDiy/lab/sw.js, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit

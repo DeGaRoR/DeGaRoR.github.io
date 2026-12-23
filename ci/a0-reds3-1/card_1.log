@@ -1,0 +1,245 @@
+[run_gates] 0/6 jobs done · running BOOTLIFT 30 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 60 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 90 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 120 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 150 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 180 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 210 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 240 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 270 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 300 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 330 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 360 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 390 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 420 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 450 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 480 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 510 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 541 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 571 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 601 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 631 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 661 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 691 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 721 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 751 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 781 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 811 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 841 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 871 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 901 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 931 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 961 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 991 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1021 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1051 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1081 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1111 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1141 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1171 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1201 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1231 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1261 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1291 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1321 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1351 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1381 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1411 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1441 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1471 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1501 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1531 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1561 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1591 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1621 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1652 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1682 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1712 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1742 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1772 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1802 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1832 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1862 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1892 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1922 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1952 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 1982 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 2012 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 2042 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 2072 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 2102 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 2132 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 2162 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 2192 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 2222 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 2252 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 2282 s
+[run_gates] 0/6 jobs done · running BOOTLIFT 2312 s
+=== BOOTLIFT ===
+fly (339 s)
+  ok   fly: the screen lifted at compile (the chain still running: true)
+  ok   fly: Fly mid-chain - the roll-out landed (trip {"kind":"rollout","done":true,"ran":["craft","shedWarm","frames"]})
+  ok   fly: the world drawn after the roll-out (60 renders in 60 frames)
+  ok   fly: a reveal marked (2)
+  ok   fly: no roll-out screen gave up (["hard timeout (GATE BOOTLIFT)"])
+  ok   fly: no page error ([])
+stay (338 s)
+  ok   stay: the screen lifted at compile
+  ok   stay: the shed drawn while the chain finished under it (72 renders in 60 frames)
+  ok   stay: the lifted chain ran to its end (["firstFrame","frames","craft","recheck"])
+  ok   stay: the shed still drawn after it (30)
+  ok   stay: then Fly - the roll-out landed ({"kind":"rollout","done":true,"ran":[]}, the screen: garage)
+  ok   stay: the world drawn (60)
+  ok   stay: a reveal marked with or without a roll-out screen (1)
+  ok   stay: no page error ([])
+hard (282 s)
+  ok   hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails [], 5 virtual s)
+  ok   hard: the watchdog looked past the timeout while the chain still ran (2 looks: none = the row above proves nothing)
+  ok   hard: no page error ([])
+under (354 s)
+  ok   under: the app behind the cover is inert while it is up (#ui, #edView: [true,true])
+  ok   under: Go under the cover refused - no roll-out, the garage chain goes on (the door)
+  ok   under: then a Go past the door, before first light (["world","town","parking"])
+  ok   under: the roll-out landed (trip {"kind":"rollout","done":true,"ran":["snapshot","spec","craft","shedWarm","restore","trees","ring","settle","images","upload","worldCompile","frames"]}, first light ever: false)
+  ok   under: the world drawn after it - the loop started (60 renders in 60 frames; BOOT-LOOP-GUARD)
+  ok   under: the roll-out screen did not give up ([])
+  ok   under: no page error ([])
+diag (1016 s)
+  ok   diag: ?diag=quick ran to its report, every variant measured frames (["base:280","shadows=off:300","glare=off:300","cover=off:300","mist=off:300","terrain=6:300","scenery=low:300","rails=off:300","poles=off:300","clouds=off:300","mirror=off:300","aa=off:300","bloom=off:300","scale=0.5:300","base2:300","ground=plain:300"])
+  ok   diag: the census by owner (43 owners), the GL facts, the text report (32 lines)
+  ok   diag: the graphics put back exactly as they were
+  ok   diag: no page error ([])
+GATE BOOTLIFT: PASS
+[run_gates] 1/6 jobs done · running DESIGNSIM 14 s, MICRO 14 s
+[run_gates] 1/6 jobs done · running DESIGNSIM 44 s, MICRO 44 s
+[run_gates] 1/6 jobs done · running DESIGNSIM 74 s, MICRO 74 s
+[run_gates] 1/6 jobs done · running DESIGNSIM 104 s, MICRO 104 s
+[run_gates] 2/6 jobs done · running MICRO 134 s, TANKTAIL 5 s
+[run_gates] 2/6 jobs done · running MICRO 164 s, TANKTAIL 35 s
+=== COMMITHYGIENE ===
+note: 41 commit(s) since origin/master (merge-base 153f9bd52)
+  FAIL built file(s) in source commit ea6330c02 "reds-3 (built, on hotfix 3): index.html, dev.html, sw.js, version.json": flyDiy/dev.html, flyDiy/index.html, flyDiy/lab/index.html, flyDiy/lab/sw.js, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  1 finding(s)
+GATE COMMITHYGIENE: FAIL
+(exit code 1)
+=== DESIGNSIM ===
+THE MODEL AGAINST THE SIM (the spiral, hands off, banked 2 deg each way)
+  ok     cub: trimmed level at VCruise 31.3 m/s before the hands-off flight (right steady after 46.3 s, left steady after 46.3 s)
+  ok     cub: predicted spiral root 0.0457 /s, flown 0.0504 /s (bank doubling 15.2 s vs 13.7 s)
+  ok     cub: mutant - the prediction's sign flipped (-0.0457 /s) is refused against the same flight
+  ok     mosquito_3: trimmed level at VCruise 39 m/s before the hands-off flight (right steady after 28.6 s, left steady after 28.6 s)
+  ok     mosquito_3: predicted spiral root -0.0475 /s, flown -0.0224 /s (bank doubling stable vs stable)
+  ok     mosquito_3: mutant - the prediction's sign flipped (0.0475 /s) is refused against the same flight
+
+DESIGNCHECK: 6/6 ok
+GATE DESIGNSIM: PASS
+[run_gates] 5/6 jobs done · running MICRO 194 s
+=== MICRO ===
+the saves read: AFB (39), AFB (41)
+PASS Jolene as shipped is bumpy at the user's marks (the saves) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+PASS Jolene with every strip's micro taken out publishes none (0)
+PASS chaos 0 is off whatever the other knobs say: 0 of 3000 points moved, 0 published
+PASS deterministic: two fields of one record agree bit for bit (0 differ)
+PASS 0 outside the strip's box (0 of the outside points not 0)
+PASS on the last half metre inside an edge only the crown (0 at the edge itself): 0 points carry bumps
+PASS never over its ceiling 1.182 m (0 over, 10874 inside)
+PASS ISO 8608 roughness: chaos 0.4 sd 1.41 cm (class C 0.5-2), 0.8 sd 5.62 cm (class E 2.5-7)
+PASS potholes: 30 on 400 m (expected ~31), 24 in the wheel lanes, 0 reaching the edge taper or the ends
+PASS the bumpy strip is published (1)
+PASS terrainH on w7 = the shipped ground + STRIP_MICRO.at + the stones' bodies to 13.3 mm (the raster's lattice; 303 points, bumps to 25.6 cm)
+PASS off the strip's box nothing moved (0 points)
+PASS the analytic path: the premises' terrainAt carries the field exactly (3.6e-15 m)
+PASS the ground's ceiling holds over the bumps: 0 of 400 rectangles have a point above groundMaxRect
+PASS the stones grow with chaos: the widest 27 cm at 0.2 (cap 28), 54 cm at 0.8
+PASS the clear band and the end pads: 5529 stones reach within 3 m of the centreline or into a pad (70 m on a 600 m strip, 41 m on 250 m), the tallest 6.0 cm proud (cap 6.0 cm); outside, up to 19.8 cm
+PASS the stones on w7 at chaos 0.8: 579, 14-54 cm across, whole inside the strip, none in a rut (0 not)
+PASS the wheels feel them: terrainH = the ground + the stone's body to 0.6 mm at 45 points on stones (bodies to 6.0 cm)
+PASS the drawn ground (terrainH - stoneH) carries none of them: 0.6 mm (0 where stoneH is not the field's)
+PASS the ground's ceiling holds over the stones (0 under)
+PASS no puddle with puddles 0 (0) or a dry soil (0)
+PASS puddles 1, wet 0.9: water in 1095 of 30000 points, never deeper than its hole (0)
+PASS none on a 5 % strip (0)
+  taxi chaos 0: 380 m, vertical accel rms 0.00 m/s2 (peak 0.0), airborne 0.00 s, roll 0.2 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 0.4: 380 m, vertical accel rms 0.92 m/s2 (peak 6.0), airborne 0.00 s, roll 2.0 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 0.8: 380 m, vertical accel rms 2.12 m/s2 (peak 7.2), airborne 0.00 s, roll 4.7 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 1: 380 m, vertical accel rms 2.73 m/s2 (peak 16.2), airborne 0.00 s, roll 5.8 deg, under-ground frames 0, breaks 0, yields 0
+PASS the Cub taxies 300 m+ over every chaos upright, undamaged, never under the ground
+  taxi through a row of stones: 380 m, vertical accel peak 17.4 m/s2 (the flat's 0.0), roll 0.2 deg, under 0, breaks 0, yields 0
+PASS the Cub through a row of 40 cm stones: upright, undamaged, never under, the jolt felt (17.4 against 0.0 m/s2 flat)
+PASS the bumps are felt and grow with chaos: rms 0.00 < 0.92 < 2.12 < 2.73 m/s2
+  the ribbon over w7 at chaos 0.8 (1020 x 9 m): rows as before 17719 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm; refined to 0.3 m 176865 vertices, p50 0.3 p99 1.9 max 3.3 mm
+PASS the drawn ribbon is the wheels' ground: p99 1.9 mm (< 10), max 3.3 mm (< 40: a rut's wall between two rows), 176865 vertices (< 300 k: the rut walls' 5 cm rows, DIRT-STRIP 9 Nov)
+  rung x2 (0.60 m x 10 cm): 50431 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm
+  rung x4 (0.75 m x 20 cm): 31349 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm
+PASS the bump ladder: the drawn-vs-felt gap per rung within the drift study's growth - x2 p99 6.3 (< 30) max 9.6 (< 85) mm, x4 p99 6.3 (< 90) max 9.6 (< 245) mm; vertices x1 176865 > x2 50431 > x4 31349 > the plain form 17719 (every rung refined)
+PASS 144 hazards over 4 chaos x 4 strips x 6 seeds: inside 0.3 m of the centreline to 0.5 m of the edge on ONE side, clear of the ends, the other half untouched
+PASS how many: none at chaos 0.1, at most 1 at 0.3, 3 at 0.9 where they fit (000000000000000000000000 / 111111111111111111111111 / 222222222222222222222222 / 333333333333333333333333)
+PASS a hazard's hole holds water when the soil is wet (17 of the holes tried, no potholes on)
+PASS the shader's holes, hazards and relief are the field's, line for line (37 GLSL lines, 28 JS lines), on the field's v (the ribbon's flipped)
+PASS the ribbon's (u, v) is the field's (u, -v) at 60 vertices of w7 (0 off by more than 1 cm)
+PASS the detail rung: full is the shader's text byte for byte, low cuts pvTread, pvBand, pvRuts2, pvHoles, min those and pvWays, nothing else moves (the table's text 25830 / 21465 / 19681 characters), three program keys - on low / min the wheels feel what is not drawn
+PASS exit and lean: on by default, each taken out by its own ?pav...=0 with nothing else of the text moved (1 / 1 texts without the switches), 5 program keys of 5, the uniform under ?pavcuts=live alone, whole quads leave or none
+PASS the strip inspector carries the bumps: the bumpiness and every knob row (crown, ruts, rut, lumps, swell, holes, holeDepth, hazards, hazardSize, puddles, rocks, seed) through PG.microSet
+PASS w5 Cannery Runway: lumps 25 cm and swell 50 cm set through the editor's setter move the ground under the wheels (41.9 cm at most over 60 points of its lanes)
+PASS the editor's save -> load keeps them: lumps 25, swell 50, the same ground bit for bit
+PASS bumpiness 0 takes the field away (no micro key, w5 published no more)
+GATE MICRO: PASS
+=== TANKTAIL ===
+ok   1a the page made its readouts worker from its own source, and the source runs
+  ok   1b a readouts job answers, no error
+  ok   1c its shakedown is the core's own (genShakedown on buildGen), byte for byte (cgX 0.7421588903070208, mass 459.91753442251854)
+  ok   1d its fill litres are the resolved spec's (50)
+  ok   1e its fill shakedown is the core's own, byte for byte
+  ok   1f the page keeps its worker after the readouts answer (workerDead false)
+  ok   2a one answer each way (worker 1, page 1)
+  ok   2b the worker's balance answer is the page's own, every field but the clock (cgX 0.7421588903070208, npX 1.1446550681385013)
+  ok   3 src/core/54_decimate.js meshDecimate(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/bench_worker.js benchWorkerBody(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js toksvig(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js dilate(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js mipSteps(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js wkMain(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packDrawer(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packStack(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packBc7(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/render_world.js ROCK_BIAS(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 tools/_cage_energy.js readoutCompute(): serialised into a worker, reads no renamed global the worker lacks (the file's aliases: MathL)
+  ok   3 tools/_cage_energy.js balanceCompute(): serialised into a worker, reads no renamed global the worker lacks (the file's aliases: MathL)
+  ok   3z the energy layer's two serialised functions were read (readoutCompute, balanceCompute: 2; 12 in all)
+  ok   4a the same spec asked twice while out: one post, the second waiting (posted 1)
+  ok   4b the answer lands: the waiting request is the spec just answered - not posted again (posted 1, deduped 1)
+  ok   4c the posts are told once (1)
+  ok   4d a newer spec while one is out: asked when the answer lands (posted 3)
+  ok   4e the newest aeroplane's answer lands last (answers #1 #2 #3)
+  ok   4f nothing left out or waiting
+  ok   5a floats on: the same-spec request is posted again, as before (posted 2, deduped 0)
+  ok   6a the first walk builds the soup (102 of 102 triangles, built 1)
+  ok   6b the same objects: the key holds, as before
+  ok   6c the layers made again with the same triangles (new objects, new arrays): the soup stands (built 1, kept 1)
+  ok   6d ...and the obstacle grid on it stands
+  ok   6e it stands under the new objects' key: the next ask is the key's own hit
+  ok   6f the kept soup IS a fresh walk's: n, sheet, key, every double and every tag, byte for byte
+  ok   6g one vertex moved by a micrometre: walked again (built 3)
+  ok   6h a mesh moved by a nanometre (its matrixWorld): walked again
+  ok   6i the layer frame moved by a nanometre: walked again
+  ok   6j the plane's scale changed: walked again
+  ok   6k the same floats read another way (interleaved -> plain, the stride gone): walked again
+  ok   6l TANK_SOUP_KEEP_OFF: every new set of objects walked, as before (the A/B)
+GATE TANKTAIL: PASS
+=== BUILT ===
+fresh build 2835524a4b3d (496 named inputs) in /tmp/flydiy-built-fWtmSl
+  the working tree's outputs = the fresh build (9 files)
+  HEAD ea6330c02a's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+BOOTLIFT  PASS  2328.5 s
+COMMITHYGIENE FAIL     1.9 s
+DESIGNSIM PASS   128.7 s
+MICRO     PASS   209.6 s
+TANKTAIL  PASS    37.3 s
+BUILT     PASS     3.8 s
+total           2709.8 s
+wall            2538.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
