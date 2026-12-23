@@ -1,0 +1,307 @@
+##### step 2: cd flyDiy && node tools/perf/phys2_prof.js --build builds/candidates/dc3_2026-10.json --stand --secs 200 --warm 3 --nometa --prof 50 --lines 15 --linefns 12 (03:55:41)
+builds/candidates/dc3_2026-10.json · world flat · 140 nodes, 621 beams, substeps 120 · 200 s timed after 3 s
+phase          frames | step med/p90 ms | meta (write+meta) med/p90 ms | clone med/p90 ms
+TAXI             7200 | 4.334 4.849 | 0.000 0.000 | 0.001 0.001
+STOP               81 | 3.560 3.932 | 0.000 0.000 | 0.000 0.001
+HOLD              363 | 3.996 4.491 | 0.000 0.000 | 0.001 0.001
+LINEUP            398 | 3.677 4.107 | 0.000 0.000 | 0.001 0.001
+ROLL             2901 | 4.322 4.880 | 0.000 0.000 | 0.001 0.001
+LIFTOFF           457 | 2.873 4.642 | 0.000 0.000 | 0.001 0.001
+CLIMB             600 | 2.399 2.792 | 0.000 0.000 | 0.000 0.001
+GROUP ground   11400 frames | step med 4.285 ms | meta med 0.000 ms | clone med 0.001 ms
+GROUP air        600 frames | step med 2.399 ms | meta med 0.000 ms | clone med 0.000 ms
+GROUP all      12000 frames | step med 4.251 ms | meta med 0.000 ms | clone med 0.001 ms
+PROFILE 136640 samples (self %, top 50)
+  self  24.78 % aeroPass flight_core.js:21294
+  self  20.72 % wasm-function[0] d0776442:1
+  self   7.57 % substep flight_core.js:22605
+  self   6.75 % applyInduction flight_core.js:20818
+  self   4.73 % hyp3 flight_core.js:332
+  self   4.59 % integrate flight_core.js:22116
+  self   2.66 % polar flight_core.js:21030
+  self   2.58 % shapeMatch flight_core.js:18216
+  self   1.93 % (garbage collector) :0
+  self   1.81 % rotateRing flight_core.js:18093
+  self   1.60 % twistGeom flight_core.js:18072
+  self   1.57 % step flight_core.js:22972
+  self   1.30 % terrainH flight_core.js:5407
+  self   1.02 % weighSources flight_core.js:20807
+  self   0.90 % extractRotation flight_core.js:18181
+  self   0.85 % _fdKCos flight_core.js:152
+  self   0.78 % fpow flight_core.js:182
+  self   0.75 % beamPassFlat flight_core.js:22544
+  self   0.70 % applyCouple flight_core.js:21181
+  self   0.67 % csThrust flight_core.js:20526
+  self   0.66 % propMoments flight_core.js:21208
+  self   0.64 % _fdRem flight_core.js:102
+  self   0.59 % fcos flight_core.js:167
+  self   0.59 % armFrame flight_core.js:19422
+  self   0.53 % blob flight_core.js:21710
+  self   0.53 % beamFlatten flight_core.js:22531
+  self   0.46 % twistHold flight_core.js:18108
+  self   0.45 % cen flight_core.js:18073
+  self   0.45 % _fdKSin flight_core.js:145
+  self   0.44 % ap.update flight_core.js:32336
+  self   0.40 % burn flight_core.js:20558
+  self   0.40 % buildAIC flight_core.js:20734
+  self   0.38 % vkSegment flight_core.js:17738
+  self   0.37 % H.step sim_host.js:815
+  self   0.34 % bodyRate flight_core.js:21136
+  self   0.32 % bodyAxes flight_core.js:21014
+  self   0.28 % twLine flight_core.js:21936
+  self   0.23 % airNow flight_core.js:6125
+  self   0.21 % padRamp flight_core.js:5077
+  self   0.19 % wind flight_core.js:4286
+  self   0.19 % regSurf flight_core.js:5503
+  self   0.19 % treesNear flight_core.js:5732
+  self   0.17 % sstep flight_core.js:4893
+  self   0.16 % avgP flight_core.js:21011
+  self   0.10 % vkHorseshoe flight_core.js:17768
+  self   0.09 % airOf flight_core.js:17976
+  self   0.09 % driveRpm flight_core.js:20306
+  self   0.09 % atmosPropScale flight_core.js:2041
+  self   0.08 % cutX flight_core.js:19051
+  self   0.08 % rho flight_core.js:1896
+PARTS (samples in a step 97.9 %; mean step 4.135 ms over 12000 steps; ms = share of the in-step samples x mean step)
+   46.91 %    1.981 ms  substep > aeroPass
+   21.46 %    0.906 ms  substep > beamPassFlat
+    7.57 %    0.320 ms  substep > (self)
+    5.18 %    0.219 ms  substep > twistHold
+    4.55 %    0.192 ms  substep > integrate
+    3.52 %    0.149 ms  substep > shapeMatch
+    1.93 %        - ms  (outside a step: (garbage collector))
+    1.57 %    0.066 ms  step > (self)
+    1.07 %    0.045 ms  substep > terrainH
+    0.86 %    0.036 ms  H.step > ap.update
+    0.63 %    0.027 ms  substep > flatSurface
+    0.59 %    0.025 ms  step > armFrame
+    0.53 %    0.022 ms  step > beamFlatten
+    0.52 %    0.022 ms  H.step > H.dayTick
+    0.38 %    0.016 ms  step > terrainH
+    0.37 %    0.016 ms  H.step > (self)
+    0.35 %    0.015 ms  step > burn
+    0.28 %    0.012 ms  substep > twLine
+    0.15 %    0.006 ms  substep > treesNear
+    0.12 %    0.005 ms  substep > hyp3
+    0.08 %    0.003 ms  step > readPanel
+    0.08 %    0.003 ms  substep > wind
+    0.08 %    0.003 ms  step > cutX
+    0.07 %        - ms  (outside a step: run)
+    0.07 %    0.003 ms  substep > polar
+    0.05 %    0.002 ms  substep > fcos
+    0.05 %    0.002 ms  H.step > burn
+    0.05 %    0.002 ms  substep > fsin
+    0.04 %    0.002 ms  step > twistHold
+    0.04 %    0.002 ms  substep > extractRotation
+    0.04 %    0.002 ms  step > driveFrame
+    0.04 %    0.002 ms  step > clCuts
+    0.04 %    0.002 ms  step > integrate
+    0.04 %        - ms  (outside a step: (anon))
+    0.03 %    0.001 ms  step > aeroPass
+    0.03 %    0.001 ms  substep > twistGeom
+    0.03 %        - ms  (outside a step: nowMs)
+    0.03 %    0.001 ms  step > treesNear
+    0.03 %    0.001 ms  step > wetArmFrame
+    0.03 %    0.001 ms  substep > bodyAxes
+PROFILE total % (inclusive, top 50)
+  incl 100.00 % (root) :0
+  incl  98.07 %  phys2_prof.js:173
+  incl  98.04 % run phys2_prof.js:91
+  incl  97.91 % H.step sim_host.js:815
+  incl  95.98 % step flight_core.js:22972
+  incl  92.01 % substep flight_core.js:22605
+  incl  46.94 % aeroPass flight_core.js:21294
+  incl  21.47 % beamPassFlat flight_core.js:22544
+  incl  20.72 % wasm-function[0] d0776442:1
+  incl   7.75 % applyInduction flight_core.js:20818
+  incl   5.22 % twistHold flight_core.js:18108
+  incl   4.73 % hyp3 flight_core.js:332
+  incl   4.59 % integrate flight_core.js:22116
+  incl   4.02 % polar flight_core.js:21030
+  incl   3.68 % norm3 flight_core.js:21008
+  incl   3.53 % shapeMatch flight_core.js:18216
+  incl   2.51 % twistGeom flight_core.js:18072
+  incl   2.17 % rotateRing flight_core.js:18093
+  incl   1.93 % (garbage collector) :0
+  incl   1.91 % propMoments flight_core.js:21208
+  incl   1.74 % terrainH flight_core.js:5407
+  incl   1.65 % fsin flight_core.js:160
+  incl   1.02 % weighSources flight_core.js:20807
+  incl   0.96 % extractRotation flight_core.js:18181
+  incl   0.94 % buildAIC flight_core.js:20734
+  incl   0.90 % applyCouple flight_core.js:21181
+  incl   0.86 % ap.update flight_core.js:32336
+  incl   0.85 % _fdKCos flight_core.js:152
+  incl   0.78 % fpow flight_core.js:182
+  incl   0.77 % csThrust flight_core.js:20526
+  incl   0.75 % fcos flight_core.js:167
+  incl   0.71 % sigma flight_core.js:1895
+  incl   0.67 % p flight_core.js:1882
+  incl   0.66 % _fdRem flight_core.js:102
+  incl   0.66 % bodyAxes flight_core.js:21014
+  incl   0.64 % flatSurface flight_core.js:5968
+  incl   0.64 % aeroSurfRaw flight_core.js:5564
+  incl   0.64 % aeroSurfAll flight_core.js:5573
+  incl   0.61 % regSurf flight_core.js:5503
+  incl   0.59 % armFrame flight_core.js:19422
+  incl   0.54 % blob flight_core.js:21710
+  incl   0.53 % beamFlatten flight_core.js:22531
+  incl   0.52 % H.dayTick sim_host.js:814
+  incl   0.49 % dayTick flight_core.js:6152
+  incl   0.46 % vkHorseshoe flight_core.js:17768
+  incl   0.45 % cen flight_core.js:18073
+  incl   0.45 % _fdKSin flight_core.js:145
+  incl   0.44 % rho flight_core.js:1896
+  incl   0.43 % tV2 flight_core.js:5171
+  incl   0.43 % baseH flight_core.js:5237
+PROFILE hot lines (top 15 lines of the top 12 functions by self; % of all samples)
+  aeroPass flight_core.js:21294
+      2.94 % L21572  let al = Math.atan2(w_, u);
+      1.99 % L21685  const i = SWI[q], w = SWW[q]; f[i] += Fx*w; f[i+1] += Fy*w; f[i+2] += Fz*w;
+      1.36 % L338  return Math.sqrt(s1 + (d * d - ((s1 - q0) - q1))) * M;
+      1.34 % L21009  a[0] /= L; a[1] /= L; a[2] /= L; return a; };
+      1.33 % L21008  const norm3 = a => { const L = hyp3(a[0], a[1], a[2]) || 1e-9;
+      0.87 % L21548  vx+=v[i]*w; vy+=v[i+1]*w; vz+=v[i+2]*w;
+      0.86 % L21704  f[i*3] += Fc*w*sn[0]; f[i*3+1] += Fc*w*sn[1]; f[i*3+2] += Fc*w*sn[2];
+      0.78 % L21298  for (let i = 0; i < n; i++) { vmx+=v[i*3]*m[i]; vmy+=v[i*3+1]*m[i]; vmz+=v[i*3+2]*m[i];
+      0.66 % L21557  if (world && world.wind) { const wv = world.wind(spx, spy, spz, simT); wx_ = wv[0]; wy_ = wv[1]; wz_ = wv[2]; }
+      0.57 % L21508  sc[0]=(p[ri]+(p[ro]-p[ri])*t)-(p[fi]+(p[fo]-p[fi])*t);
+      0.55 % L337  const a = x / M, b = y / M, d = z / M, q0 = a * a, q1 = b * b, s1 = q0 + q1;
+      0.43 % L21546  for (let q = SWO[stripIdx], e = SWO[stripIdx+1]; q < e; q++) {
+      0.42 % L21549  spx+=p[i]*w; spy+=p[i+1]*w; spz+=p[i+2]*w;
+      0.42 % L21514  sn[0]=sw_[1]*sc[2]-sw_[2]*sc[1];
+      0.39 % L21625  ? polar(al, P, sig, (FP.dCl0 || 0) * fl, (FP.dCd0 || 0) * fl, (FP.dAStall || 0) * fl)
+  wasm-function[0] d0776442:1
+     20.72 % L1  
+  substep flight_core.js:22605
+      1.36 % L22662  if (c > 0 && c * c > coneS2 * (dx * dx + dz * dz)) { out.gndSkipped++; if (SKI !== null && SKI.of[i] >= 0) skiAir(SKI.C[SKI.of[i]]); continue; }
+      1.11 % L22661  const c = p[i3+1] - rC[i] - gcy[i] - GROUND_CONE_EPS;
+      1.02 % L22614  if (kF === 1) aeroPass(false);
+      0.95 % L22613  for (let i = 0; i < n; i++) { f[i*3]=0; f[i*3+1]=G*m[i]; f[i*3+2]=0; }
+      0.67 % L22660  const dx = p[i3] - gcx[i], dz = p[i3+2] - gcz[i];
+      0.23 % L22952  for (const C of clusters) { if (C.off) continue; shapeMatch(C, dt); twistHold(C, dt); }
+      0.18 % L22656  for (let i = 0; i < n; i++) {
+      0.17 % L22663  gy = gH(p[i3], p[i3+2]); gcx[i] = p[i3]; gcz[i] = p[i3+2]; gcy[i] = gy; out.gndSampled++;
+      0.17 % L22616  if (aeroPh === 0) { roPass = subLeft <= AERO_K; aeroPass(false); roPass = false; for (let i = 0, i3 = 0; i < n; i++, i3 += 3) { fAero[i3] = f[i3]; fAe
+      0.11 % L22659  if (coneLive) {
+      0.11 % L22610  for (let i = 0, i3 = 0; i < n; i++, i3 += 3) { f[i3] = 0 + fAero[i3]; f[i3+1] = G*m[i] + fAero[i3+1]; f[i3+2] = 0 + fAero[i3+2]; }
+      0.10 % L22754  const su = sc !== -1 ? (GROUND_SURF[sc] || GROUND_DEF) : GROUND_DEF;
+      0.09 % L22756  const bkI = !isMain ? 0 : ctl.brakeD ? Math.max(0, Math.min(1, ctl.brake + (def.nodes[i].p[2] > 1e-6 ? 1 : def.nodes[i].p[2] < -1e-6 ? -1 : 0) * ctl.b
+      0.09 % L22897  if (ENGLUMP !== null && (noseArm || DMG.crashed)) lumpPass(dt);   // ENGINE-LUMP: the crankcase a lump (armed / a crash only)
+      0.08 % L359  return Math.sqrt(s) * m;
+  applyInduction flight_core.js:20818
+      4.47 % L20825  vi[ti*3] += AIC[q*3] * g; vi[ti*3+1] += AIC[q*3+1] * g; vi[ti*3+2] += AIC[q*3+2] * g;
+      0.90 % L20822  const g = Wg[PQj[q]];
+      0.39 % L20821  if (PQv[q] === 0) continue;
+      0.35 % L20824  const ti = PQt[q];
+      0.33 % L20820  for (let q = 0; q < NP; q++) {
+      0.14 % L20823  if (!g) continue;
+      0.13 % L20819  vi.fill(0); weighSources();
+      0.02 % L20827  }
+      0.02 % L20818  function applyInduction() {
+  hyp3 flight_core.js:332
+      2.94 % L338  return Math.sqrt(s1 + (d * d - ((s1 - q0) - q1))) * M;
+      0.85 % L337  const a = x / M, b = y / M, d = z / M, q0 = a * a, q1 = b * b, s1 = q0 + q1;
+      0.32 % L333  x = Math.abs(x); y = Math.abs(y); z = Math.abs(z);
+      0.26 % L332  function hyp3(x, y, z) {
+      0.14 % L336  if (M > 0 && M < Infinity && x === x && y === y && z === z) {
+      0.11 % L335  let M = x > y ? x : y; if (z > M) M = z;
+      0.07 % L342  if (m !== m || x !== x || y !== y || z !== z) return NaN;
+      0.04 % L340  if (x === Infinity || y === Infinity || z === Infinity) return Infinity;
+  integrate flight_core.js:22116
+      0.73 % L22157  const vx = v[i3] += f[i3]*im, vy = v[i3+1] += f[i3+1]*im, vz = v[i3+2] += f[i3+2]*im;
+      0.73 % L22160  Lx += my*vz - mz*vy; Ly += mz*vx - mx*vz; Lz += mx*vy - my*vx;
+      0.46 % L22197  const nx = rgx + (v[i3] - rgx) * dp, ny = rgy + (v[i3+1] - rgy) * dp, nz = rgz + (v[i3+2] - rgz) * dp;
+      0.35 % L22155  } else for (let i = 0; i < n; i++) {
+      0.33 % L22199  p[i3] = px + nx*dt; p[i3+1] = py + ny*dt; p[i3+2] = pz + nz*dt;
+      0.31 % L22158  const mx = mi*(p[i3] - ox), my = mi*(p[i3+1] - oy), mz = mi*(p[i3+2] - oz);
+      0.29 % L22198  v[i3] = nx; v[i3+1] = ny; v[i3+2] = nz;
+      0.29 % L22195  const i3 = i*3, px = p[i3], py = p[i3+1], pz = p[i3+2];
+      0.24 % L22196  const rgx = gx + wy*pz - wz*py, rgy = gy + wz*px - wx*pz, rgz = gz + wx*py - wy*px;
+      0.20 % L22159  Px += mi*vx; Py += mi*vy; Pz += mi*vz; Rx += mx; Ry += my; Rz += mz;
+      0.18 % L22156  const i3 = i*3, mi = m[i], im = dt/mi;
+      0.17 % L22194  for (let i = 0; i < n; i++) {
+      0.04 % L22163  const iM = 1 / totalM, ux = Px*iM, uy = Py*iM, uz = Pz*iM, cx = Rx*iM, cy = Ry*iM, cz = Rz*iM;
+      0.03 % L22116  function integrate(dt) {
+      0.02 % L22173  rigS[1] = s1 + 2 * (wz*s3 - wx*s5);
+  polar flight_core.js:21030
+      0.85 % L21039  const CdAtt = P.Cd0 + dCd0 + sig * Cl * Cl / P.eAR;
+      0.32 % L165  switch (n & 3) { case 0: return _fdKSin(y0, y1, 1); case 1: return _fdKCos(y0, y1); case 2: return -_fdKSin(y0, y1, 1); default: return -_fdKCos(y0, y
+      0.32 % L21031  const s = Math.min(1, Math.max(0, (Math.abs(al) - (P.aStall - dAStall)) / 0.10));
+      0.18 % L21030  function polar(al, P, sig = 1, dCl0 = 0, dCd0 = 0, dAStall = 0) {
+      0.18 % L21033  if (sig < 1) a3 = 1 / (1 / P.a3d - (1 - sig) / P.eAR);
+      0.16 % L21037  const Ca = (P.Cl0 + dCl0 + a3 * al) * (1 - s);
+      0.16 % L21042  return [Cl, Cd];
+      0.14 % L21041  if (s > 0 || Cd === 0) { const sa = CORE_MATH.sin(al); Cd += (P.Cd0 + dCd0 + 1.9 * sa * sa) * s; }
+      0.10 % L164  const n = _fdRem(x, _fdKy), y0 = _fdKy[0], y1 = _fdKy[1];
+      0.09 % L21038  const Cl = s > 0 || Ca === 0 ? Ca + 1.1 * CORE_MATH.sin(2 * al) * s : Ca;
+      0.08 % L162  if (ax < _FD_HI_PIO4) return _fdKSin(x, 0, 0);
+      0.06 % L21040  let Cd = CdAtt * (1 - s);
+      0.01 % L163  if (!(ax < Infinity)) return x - x;
+      0.00 % L161  const ax = Math.abs(x);
+      0.00 % L21032  let a3 = P.a3d;
+  shapeMatch flight_core.js:18216
+      0.23 % L18264  p[i3] += al * ex; p[i3+1] += al * ey; p[i3+2] += al * ez;
+      0.21 % L18221  cx += p[i*3] * mi; cy += p[i*3+1] * mi; cz += p[i*3+2] * mi; M += mi;
+      0.20 % L18239  qbx += mi * C.q[k*3]; qby += mi * C.q[k*3+1]; qbz += mi * C.q[k*3+2];
+      0.19 % L18263  const ex = gx - p[i3], ey = gy - p[i3+1], ez = gz - p[i3+2];
+      0.18 % L18248  A[0] += mi*dx*qx; A[1] += mi*dx*qy; A[2] += mi*dx*qz;
+      0.15 % L18246  const dx = p[i*3] - cx, dy = p[i*3+1] - cy, dz = p[i*3+2] - cz;
+      0.14 % L18249  A[3] += mi*dy*qx; A[4] += mi*dy*qy; A[5] += mi*dy*qz;
+      0.14 % L18265  v[i3] += inv * ex; v[i3+1] += inv * ey; v[i3+2] += inv * ez;
+      0.14 % L18250  A[6] += mi*dz*qx; A[7] += mi*dz*qy; A[8] += mi*dz*qz;
+      0.14 % L18247  const qx = C.q[k*3] - qbx, qy = C.q[k*3+1] - qby, qz = C.q[k*3+2] - qbz;
+      0.10 % L18259  const qx = C.q[k*3] - qbx, qy = C.q[k*3+1] - qby, qz = C.q[k*3+2] - qbz;
+      0.09 % L18220  const i = C.idx[k], mi = m[i];
+      0.07 % L18257  for (let k = 0; k < n2; k++) {
+      0.07 % L18262  const gz = R[6]*qx + R[7]*qy + R[8]*qz + cz;
+      0.06 % L18219  for (let k = 0; k < n2; k++) {
+  rotateRing flight_core.js:18093
+      0.54 % L18104  v[i3] += ex / dt; v[i3+1] += ey / dt; v[i3+2] += ez / dt;
+      0.28 % L18098  const i3 = i*3, x = p[i3] - c[0], y = p[i3+1] - c[1], z = p[i3+2] - c[2];
+      0.20 % L18099  const nx = x*(cw + kx*kx*t) + y*(kx*ky*t - kz*sw) + z*(kx*kz*t + ky*sw);
+      0.14 % L18100  const ny = x*(ky*kx*t + kz*sw) + y*(cw + ky*ky*t) + z*(ky*kz*t - kx*sw);
+      0.14 % L18097  for (const i of r) {
+      0.11 % L18095  const [kx, ky, kz] = a;
+      0.09 % L18101  const nz = x*(kz*kx*t - ky*sw) + y*(kz*ky*t + kx*sw) + z*(cw + kz*kz*t);
+      0.07 % L18103  p[i3] += ex; p[i3+1] += ey; p[i3+2] += ez;
+      0.06 % L18094  const cw = CORE_MATH.cos(phi), sw = CORE_MATH.sin(phi), t = 1 - cw;
+      0.04 % L18102  const ex = nx - x, ey = ny - y, ez = nz - z;
+      0.04 % L148  if (iy === 0) return x + v * (_FD_S1 + z * r);
+      0.04 % L18093  function rotateRing(r, c, a, phi, dt, Cm) {
+      0.02 % L18096  const nm = Cm ? Cm.nm : null;
+      0.01 % L147  const z = x * x, v = z * x, r = _FD_S2 + z * (_FD_S3 + z * (_FD_S4 + z * (_FD_S5 + z * _FD_S6)));
+      0.01 % L146  if (Math.abs(x) < _FD_2M27) return x;
+  twistGeom flight_core.js:18072
+      0.53 % L18090  return { c0, c1, ax: [ax, ay, az], theta: Math.atan2(s, c), L, I0: inertia(r0, c0), I1: inertia(r1, c1) };
+      0.18 % L18080  ax /= L; ay /= L; az /= L;
+      0.17 % L18083  const inertia = (r, c) => { let I = 0; for (let k = 0; k < r.length; k++) { const i = r[k], i3 = i*3, x = p[i3] - c[0], y = p[i3+1] - c[1], z = p[i3+2
+      0.16 % L18084  d = x * ax + y * ay + z * az, q0 = x - d * ax, q1 = y - d * ay, q2 = z - d * az; I += m[i] * (q0*q0 + q1*q1 + q2*q2); } return I; };
+      0.10 % L18086  const lu = hyp3(u[0], u[1], u[2]), lv = hyp3(v[0], v[1], v[2]);
+      0.09 % L18078  const L = hyp3(ax, ay, az);
+      0.08 % L18081  const perp = (i, c) => { let x = p[i*3] - c[0], y = p[i*3+1] - c[1], z = p[i*3+2] - c[2];
+      0.06 % L18076  const c0 = cen(r0, [0, 0, 0]), c1 = cen(r1, [0, 0, 0]);
+      0.06 % L18072  function twistGeom(r0, r1) {
+      0.04 % L18082  const d = x * ax + y * ay + z * az; return [x - d * ax, y - d * ay, z - d * az]; };
+      0.04 % L18077  let ax = c1[0] - c0[0], ay = c1[1] - c0[1], az = c1[2] - c0[2];
+      0.04 % L18073  const cen = (r, o) => { let x = 0, y = 0, z = 0, M = 0;
+      0.03 % L18089  const s = (cx * ax + cy * ay + cz * az) / (lu * lv), c = (u[0]*v[0] + u[1]*v[1] + u[2]*v[2]) / (lu * lv);
+      0.01 % L18085  const u = perp(r0[0], c0), v = perp(r1[0], c1);
+      0.01 % L18088  const cx = u[1]*v[2] - u[2]*v[1], cy = u[2]*v[0] - u[0]*v[2], cz = u[0]*v[1] - u[1]*v[0];
+  step flight_core.js:22972
+      0.45 % L23014  armFrame();
+      0.30 % L23022  if (BEAM_FLAT && !armed && !postLive && subHook === null && !occRec && sub > 0) { beamFlatten(); bmFlat = true; }   // BEAM-FLAT
+      0.28 % L22573  function beamStrains() { for (let i = 0; i < nb; i++) { const b = beams[i]; b.strain = (bmS[i] - b.L0) / b.L0 * b.sK; } }
+      0.23 % L23030  substep(dt);
+      0.11 % L22992  for (let i = 0; i < n; i++) { gcx[i] = p[i*3]; gcz[i] = p[i*3+2]; gcy[i] = gH(p[i*3], p[i*3+2]); }
+      0.04 % L23033  simT += dt; burn(dt);
+      0.03 % L23040  readPanel(dtFrame);
+      0.02 % L23031  if (clMs) clCuts();
+      0.02 % L22972  function step(dtFrame, sub = subN) {
+      0.02 % L23032  if (clQ.length) clApply();
+      0.01 % L23042  if (DRV) driveFrame(dtFrame);                   // G1826 (DMG-DRIVE)
+      0.01 % L23041  dmgFrame(dtFrame);
+      0.01 % L22988  if (world && typeof world.roughAt === 'function') envFrame(world.roughAt, dtFrame);   // ROUGH GROUND: the wheels' profiles
+      0.01 % L23010  trunkFrame(dtFrame);
+      0.00 % L23029  if (clMs) cutX();
+##### step 2 exit 0 (03:56:45)
