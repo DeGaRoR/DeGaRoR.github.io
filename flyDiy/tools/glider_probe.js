@@ -89,6 +89,17 @@ const tkuTick = (t, Vg, fr) => { if (!TKU || TKU.done || !TKU.tips) return; cons
   if (fr % Math.max(1, Math.round(TKU.dt * 60)) === 0) { const th = i => sim.p[i*3+1] - W.terrainH(sim.p[i*3], sim.p[i*3+2]), om = sim.omega ? sim.omega() : [0, 0, 0];
     console.log('TK ' + f(t, 2) + ' V ' + f(Vg, 2) + ' bank ' + f(bk, 1) + ' pitch ' + f(pi, 1) + ' roll ' + f((om[0] || 0) * 57.3, 1) + ' deg/s line ' + (line ? (line.on ? f((line.T || 0) / 1000, 3) : 'off') : '-') + ' kN tipL ' + f(th(TKU.tips[0]), 3) + ' tipR ' + f(th(TKU.tips[1]), 3) + ' m'); }
   if (!sim.wheelsOnGround() && t > 1) { TKU.done = true; console.log('TAKEUP (the gate\'s read, V < 10 m/s): worst bank ' + f(TKU.bank, 2) + ' deg, nose ' + f(TKU.down, 2) + ' deg under its rest (' + f(TKU.p0, 1) + '); lift-off ' + f(t, 2) + ' s at ' + f(Vg, 2) + ' m/s'); } };
+// (THE LINE'S PEAK, * Deform 23 Dec - the certificate's launch-hook cases checked against flown numbers: on a tow or a winch,
+//  the tension's peak and where it pulled - its angle under the body's forward axis (+ = below it, in the plane of symmetry),
+//  sideways (+ = to the right), and above the horizon - with V, the height and the time; printed at the end as LINEPEAK, and
+//  the same for each launch phase: on the ground / under 10 m / the climb)
+const LPK = { hk: null, hw: null, end: null, pk: {}, set(h, w, e) { this.hk = h; this.hw = w; this.end = e; },
+  tick(t, agl, Vg) { if (!line || !line.on || !this.hk || !(line.T > 0)) return; const ph = sim.wheelsOnGround() ? 'ground' : agl < 10 ? 'low' : 'climb', P = this.pk[ph];
+    if (P && P.T >= line.T) return; const H = [0, 0, 0]; this.hk.forEach((i, k) => { const w = this.hw ? this.hw[k] : 1 / this.hk.length; H[0] += sim.p[i*3] * w; H[1] += sim.p[i*3+1] * w; H[2] += sim.p[i*3+2] * w; });
+    const E = this.end(), d = [E[0]-H[0], E[1]-H[1], E[2]-H[2]], l = Math.hypot(...d) || 1, A = sim.axes(), fw = [-A[0][0], -A[0][1], -A[0][2]], up = A[1], rt = A[2];
+    const a = (d[0]*fw[0]+d[1]*fw[1]+d[2]*fw[2]) / l, u = (d[0]*up[0]+d[1]*up[1]+d[2]*up[2]) / l, r = (d[0]*rt[0]+d[1]*rt[1]+d[2]*rt[2]) / l;
+    this.pk[ph] = { T: line.T, t, agl, V: Vg, below: Math.atan2(-u, a) * 57.3, side: Math.atan2(r, Math.hypot(a, u)) * 57.3, horiz: Math.asin(Math.max(-1, Math.min(1, d[1] / l))) * 57.3, W: line.T / (sim.totalM * 9.81) }; },
+  report() { const ks = Object.keys(this.pk); if (!ks.length) return; for (const k of ks) { const P = this.pk[k]; console.log('LINEPEAK ' + k.padEnd(6) + ' ' + f(P.T / 1000, 2) + ' kN (' + f(P.W, 2) + ' W) at t ' + f(P.t, 1) + ' s, V ' + f(P.V, 1) + ' m/s, h ' + f(P.agl, 1) + ' m; the line ' + f(P.below, 1) + ' deg under the forward axis, ' + f(P.side, 1) + ' deg to the right, ' + f(P.horiz, 1) + ' deg above the horizon'); } } };
 const watchRest = () => { if (WATCH) for (const bi of WATCH.b) { const bm = def.beams[bi], A = bm.a ?? bm[0], B = bm.b ?? bm[1]; WATCH.L0[bi] = Math.hypot(sim.p[A*3]-sim.p[B*3], sim.p[A*3+1]-sim.p[B*3+1], sim.p[A*3+2]-sim.p[B*3+2]); } };
 // (the machine sheet handed as pilot_trace and the page do: without it the glider's field choice took a 15:1 stand-in and
 //  found the Glider Field out of reach - * Pilot, 23 Dec)
@@ -123,7 +134,7 @@ if (mode === 'self') {
     car = V.makeVehicle(V.vehicleDef(SHEET), W); const rear = car.def.foot.rear, L0 = 400;
     car.place(hp[0] + dx * (L0 - 2 + rear), hp[1] + dz * (L0 - 2 + rear), Math.atan2(dz, dx)); for (let i = 0; i < 30; i++) car.step(1 / 60);
     D = Dr.makeDriver(car, G, { vCruise: plan.v }); D.setDest('rwy:HOME:1');
-    line = TW.makeTowLine(sim, car, { L0, hook, weak: plan.weak, groundAt: (x, z) => W.terrainH(x, z) }); drv = TW.makeTowDriver(D, line, plan, sim);
+    line = TW.makeTowLine(sim, car, { L0, hook, weak: plan.weak, groundAt: (x, z) => W.terrainH(x, z) }); LPK.set(hook, null, () => line.carP); drv = TW.makeTowDriver(D, line, plan, sim);
     hands = TW.makeTowHands(sim, { ground: W.terrainH(hp[0], hp[1]), maxPitch: plan.maxPitch, pull: plan.pull });
     console.log('TOW plan v ' + f(plan.v) + ' m/s, pull ' + f(plan.pull, 2) + ' x W' + (plan.lineN ? ' (the card\'s ' + f(plan.lineN / 10, 0) + ' daN)' : '') + ', weak ' + f(line.weak / 1000, 1) + ' kN, hook nodes ' + hook.length);
   } else if (mode === 'winch') {
@@ -131,7 +142,7 @@ if (mode === 'self') {
     const L = 1000, ax = hx + dx * L, az = hz + dz * L, anchor = [ax, W.terrainH(ax, az) + WI.WINCH_FAIRLEAD.y, az];
     const WL = WI.winchLimits ? WI.winchLimits(def) : {};   // (winch_mode.js winchStart)
     const vT = Math.max(1.6 * sheet.Vs, def.params.ap.VClimb * 1.15), wn = WI.makeWinch({ anchor, Fmax: WL.Fmax });
-    line = WI.makeWinchLine(sim, wn, { hook, vTarget: vT, weak: WL.weak, groundAt: (x, z) => W.terrainH(x, z) });
+    line = WI.makeWinchLine(sim, wn, { hook, vTarget: vT, weak: WL.weak, groundAt: (x, z) => W.terrainH(x, z) }); LPK.set(hook.nodes, hook.w, () => anchor);
     hands = WI.makeWinchHands(sim, { ground: W.terrainH(hx, hz), vMin: 1.25 * sheet.Vs });
     console.log('WINCH vT ' + f(vT) + ' m/s, weak ' + f(line.weak / 1000, 1) + ' kN, hook nodes ' + hook.nodes.length);
   }
@@ -170,7 +181,7 @@ for (let fr = 0; fr < TMAX * 60; fr++) {
   if (D) { D.step(dt); car.step(dt); }
   if (sim.stats().bad) { R.bad = true; console.log('SIM BAD at ' + f(t) + ' s'); break; }
   const cg = sim.cgPos(), cv = sim.cgVel(), agl = cg[1] - W.terrainH(cg[0], cg[2]), Vg = Math.hypot(...cv);
-  tkuTick(t, Vg, fr);
+  tkuTick(t, Vg, fr); LPK.tick(t, agl, Vg);
   R.maxH = Math.max(R.maxH, agl);
   if (line && line.Tmax) R.lineMax = Math.max(R.lineMax, line.Tmax);
   if (!R.lift && t > 1 && !sim.wheelsOnGround()) { R.lift = { t, V: Vg, x: Math.hypot(cg[0] - x0, cg[2] - z0) }; console.log(f(t).padStart(6) + ' LIFT-OFF ' + f(Vg) + ' m/s, ' + f(R.lift.x, 0) + ' m from the start'); }
@@ -195,7 +206,7 @@ console.log('END ' + plane + ' ' + mode + ': phase ' + ap.phase + ', outcome ' +
   '; breaks ' + (Dm.breaks || 0) + ', yields ' + (Dm.yields || 0) + ', crashed ' + !!Dm.crashed + (Dm.reason ? ' (' + Dm.reason + ')' : '') + ', gPeak ' + f(Dm.gPeak, 1) +
   '; glider ' + (Gd ? Gd.field + ' ' + Gd.stages.map(q => q.stage).join('>') : '-') + '; landing ' + (Ld ? (Ld.onStrip ? 'ON ' : 'OFF ') + (Ld.field || '') + ' sink ' + f(Ld.sink, 2) : '-') +
   '; phases ' + (ap.report.phases || []).map(q => q.phase).join('>'));
-console.log('WHERE ' + onStrip(sim.cgPos()));
+console.log('WHERE ' + onStrip(sim.cgPos())); LPK.report();
 if (YLD && YLD.L0) { const N = def.nodes, ord = [...YLD.at.keys()].filter(i => YLD.at[i] > 0 || YLD.inY[i] > 0).sort((p, q) => (YLD.inY[q] - YLD.inY[p]) || (YLD.at[q] - YLD.at[p])).slice(0, YLD.n);
   console.log('YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): ' + ord.length + ' members');
   for (const i of ord) { const b = def.beams[i], A = b.a ?? b[0], Bb = b.b ?? b[1]; console.log('  Y ' + i + ' ' + (N[A].tag || A) + '-' + (N[Bb].tag || Bb) + ' ' + b.cls + ' atCap ' + YLD.at[i] + ' inYield ' + YLD.inY[i] + ' peak ' + f(YLD.pk[i], 2) + 'x cap (' + f(YLD.pkF[i] / 1000, 3) + ' kN)'); } }
