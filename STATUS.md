@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-23 08:13Z
+# WORKER-2 status, 2026-12-23 08:36Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **ws565-1**, started 08:11Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -772,6 +771,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-reds2-2 ANSWERED (A0 Assist's words, quoted by HELPER-D): run only MISSIONFEAS, RADIALDIV, UNIFY, ALTIPORT, WS109, SKISFLY and SLOPE, PILOT, APSMOOTH on the card 1c9c5bc43 (then its reds on master 30bc6dbc9); TAKEOFF..ROUTE and PILOTMATRIX..TOW go to WORKER-6c. HELPER-A corrected: stop TAKEOFF..ROUTE if started, run the two lines
 - ws565-1 (* Pilot WS-565: the Caravan's ARCHETYPES rows since the governed prop; good 2e440349f, bad 367df2e20, master 30bc6dbc9, each built; probe from fcef3b8fa read: it flies the Caravan and prints, nothing else) RUNNING here since 08:11 as a background task under the 2 h cap (not detached); out claude/ci-results-ws565-1
 - a0-reds2-2: A0 Assist confirms by gate names (MISSIONFEAS..SKISFLY and SLOPE, PILOT, APSMOOTH here; TAKEOFF..ROUTE and PILOTMATRIX..TOW are WORKER-6c's), which is what HELPER-A is running since 08:04 (its brief TAKEOFF..ROUTE start was stopped 1 min in, nothing pushed). A0 Assist can't receive cloud messages: the result branch claude/ci-results-a0-reds2-2b is the report
+- ws565-1 DONE 08:36 here (* Pilot WS-565; foreground background task, not detached): claude/ci-results-ws565-1 fda1b7f48. good 2e440349f: ARCHETYPES PASS; probe completed at 321 s (PROP Tstatic 8529, kV2 0.645, no cs; thrust 8529 N static -> 4901 N at 75). bad 367df2e20 and master 30bc6dbc9: identical PROP (Tstatic 8710, kV2 0.426, cs T0 10460 etaB 0.84; thrust 10460 N flat to 20 m/s -> 5299 N at 75); ARCHETYPES FAIL (2) 'Caravan-alike: the circuit completes — null' and 'full stop inside 700 s — FINAL at 700 s'; probe ends in FINAL at 760 s after 2 go-arounds 'unstabilised approach at 16 m: 17 m off the centreline'
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -780,6 +780,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| ws565-1 | 08:36 | end | DONE ws565-1 (* Pilot, WS-565: the Caravan's ARCHETYPES rows since the governed prop). Sides built here one after another in a reset+cleaned worktree; probe = each side's own _arch_check.js head up to 'const fails = [];' + _p_ws565_tail.js from fcef3b8fa; -- probe (END / VERDICT / PHASE / THRUSTAT / PROP lines):; PROP {"Tstatic":8529.066173894334,"kV2":0.6449102195516265,"D":2.7}; THRUSTAT [[0,8529],[20,8271],[30,7949],[35,7739],[40,7497],[50,6917],[60,6207],[75,4901]]; PHASE 0.0 ROLL agl 0 V 0.0; PHASE 6.8 LIFTOFF agl 0 V 30.4; PHASE 11.0 CLIMB agl 23 V 40.9; PHASE 22.5 CROSSWIND agl 183 V 51 |
 | planes-ws551-a2 | 07:32 | end | DONE  PASS 6 / FAIL 0 / NO VERDICT 0; planes-ws551-a2 (* Planes, WS-551: the fiche entry wiring (garage.js) since a1): ref 1cb87c2c8c06e971c5a9d21d63bce1ada80a13f1 (claude/planes-ws551-1 1cb87c2c8, built here), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 UISMOKE        PASS; L01 GARAGEFIRST    PASS; L01 GARAGEBUGS     PASS; L01 BOOT           PASS; L01 CTXRESTORE     PASS; L01 COMMITHYGIENE  PASS; FAIL rows with their detail (the li |
 | planes-ws551-a1 | 07:29 | end | FAIL  PASS 23 / FAIL 3 / NO VERDICT 0; planes-ws551-a1 (* Planes, WS-551 (the garage's plane menu)): ref cbd314a6ff2178aa798d528f94f3746d89b2c649 (claude/planes-ws551-1 cbd314a6f, built here), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 REFBLOCK       PASS; L01 REF            PASS; L01 REFLOCK        PASS; L01 DRAFTING       PASS; L01 STORY          PASS; L01 STORYPACK      FAIL; L01 TUTORLOCK      PASS; L01 TUTORFLY       PASS; L01 |
 | planes-ws551-m1 | 06:49 | end | FAIL  PASS 24 / FAIL 2 / NO VERDICT 0; planes-ws551-m1 (* Planes, WS-551: the master side (compare by gate in planes-ws551-a1)): ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master 8dec759d6, built here), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 REFBLOCK       PASS; L01 REF            PASS; L01 REFLOCK        PASS; L01 DRAFTING       PASS; L01 STORY          PASS; L01 STORYPACK      FAIL; L01 TUTORLOCK      PASS; L01 TUTO |
