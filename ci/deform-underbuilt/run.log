@@ -106,3 +106,21 @@ done tools/fixtures/test_copies/carbon_cub_ss_skis.json nb 395 cert 18227 ms und
 ### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/pc6_skis.json builds/tools__fixtures__test_copies__pc6_skis.json   (04:10:16)
 done tools/fixtures/test_copies/pc6_skis.json nb 526 cert 194206 ms under 70 (t 36 c 70) tailJ 24 excl {"gear":22,"engine":3,"noPhysics":0}
 # exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/trailer_hull_classic_pylon.json builds/tools__fixtures__test_copies__trailer_hull_classic_pylon.json   (04:13:32)
+done tools/fixtures/test_copies/trailer_hull_classic_pylon.json nb 565 cert 32685 ms under 172 (t 80 c 162) tailJ 24 excl {"gear":136,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json builds/tools__fixtures__test_copies__cessna172_2026-09-20_corrected.json   (04:14:05)
+done tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json nb 467 cert 24223 ms under 84 (t 33 c 76) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/stol_cub_kit.json builds/tools__fixtures__test_copies__stol_cub_kit.json   (04:14:30)
+done tools/fixtures/test_copies/stol_cub_kit.json nb 404 cert 18062 ms under 16 (t 1 c 15) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/cub_quadwin_2026-10.json builds/tools__fixtures__test_copies__cub_quadwin_2026-10.json   (04:14:48)
+done tools/fixtures/test_copies/cub_quadwin_2026-10.json nb 404 cert 17371 ms under 20 (t 1 c 19) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json builds/tools__fixtures__test_copies__build_v10_birdman_2026-09-18.json   (04:15:05)
+done tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json nb 391 cert 27555 ms under 46 (t 18 c 34) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/build_v7_twin_2026-09-04.json builds/tools__fixtures__test_copies__build_v7_twin_2026-09-04.json   (04:15:33)
+done tools/fixtures/test_copies/build_v7_twin_2026-09-04.json nb 409 cert 21059 ms under 41 (t 14 c 30) tailJ 24 excl {"gear":15,"engine":2,"noPhysics":0}
+# exit 0
