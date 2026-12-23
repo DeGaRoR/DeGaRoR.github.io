@@ -163,6 +163,14 @@ function runTrace(o) {
   if (o.surface != null) to.surface = o.surface;         // P1.B: the fixture's surface
   if (o.circuit) to.circuit = o.circuit;                 // P1.E: the fixture's protocol
   const def = C.buildGen(S.spec);
+  // TRACE-CERT (* Deform via * Game, 23 Dec): THE GAME FLIES A DAMAGEABLE BUILD WITH ITS CERTIFICATE (app.js certKick: def.cert, the
+  // members' certified limits); made without it, every member broke at its bare material cap - the Archaeopteryx's fuselage diagonal
+  // at 0.35 kN against 0.61-0.78 certified - and a trace could show breaks the game never has. Attached as the page does, when
+  // damage is on (genDamageOn); --nocert flies the old way
+  if (!process.argv.includes('--nocert') && typeof C.genCertAttach === 'function' && typeof C.genDamageOn === 'function' && C.genDamageOn(def)) {
+    const t0c = Date.now(); let CC = null; try { CC = C.genCertAttach(def); } catch (e) { console.log('CERT failed: ' + e.message); }
+    if (CC) console.log('CERT attached, limit ' + (+CC.limit).toFixed(2) + ' g, ' + (Date.now() - t0c) + ' ms');
+  }
   const sim = C.makeSim(def, world);
   sim.reset(0);
   // an island's HOME is not the spawn identity (G434): placed like any other strip; --stand starts on
