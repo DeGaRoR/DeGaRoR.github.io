@@ -1577,18 +1577,76 @@ const GEN_SIZE_V = 1;
 let GEN_SIZE_MAP = null, GEN_SIZE_OVERRIDE;
 function genSizeMapSet(m) { GEN_SIZE_OVERRIDE = m === undefined ? undefined : (m && Object.keys(m).length ? m : null); }
 function genSizeKey(b) { return b.a < b.b ? b.a + ',' + b.b : b.b + ',' + b.a; }
-// the frame a map was cut on: every member's ends, class, material, seam and UNSIZED section (a sized member's A / r),
-// so the same signature comes from the unsized build and from the sized one
-function genSizeSig(beams, map) {
+// the frame a map was cut on AND THE RATING it was cut for (USER 23 Dec: the structure follows the rating and the
+// materials): every member's ends, class, material, seam and UNSIZED section (a sized member's A / r), so the same
+// signature comes from the unsized build and from the sized one; `cat` the resolved spec's category (absent = normal)
+function genSizeSig(beams, map, cat) {
   let h = 0x811c9dc5;
   const mix = s => { for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; };
-  mix('size' + GEN_SIZE_V + ':' + beams.length);
+  mix('size' + GEN_SIZE_V + ':' + beams.length + ':' + (cat || 'normal'));
   for (const b of beams) {
     const r = map ? map[genSizeKey(b)] : 0, A = b.A > 0 ? b.A / (r > 1 ? r : 1) : 0;
     mix('|' + b.a + ',' + b.b + ',' + (b.cls || '') + ',' + (b.mat || '') + ',' + (b.seam || '') + ',' + (A > 0 ? +A.toPrecision(6) : 0));
   }
   return h.toString(16);
 }
+// THE PASS (the probe's rounds, in the core: the bench's background 'size' job and tools/size_cards.js run the same):
+// certify, read every member's physics ceiling (the solver's own fu / fc0: the section x material, Euler, the seams),
+// grow each member the certificate asks more of by r = ask / ceiling (Euler-governed compression by its square root: the
+// solver's Euler goes with A^2), certify the grown aeroplane again, up to `rounds` times, until no member is past `tol`.
+// Not sized: the gear (its own bracket) and the engine's own members (both ends on ENG / CGE). A member is capped at
+// `cap` x (a fitting at `capfit`). Yields after every certificate case and every round ({ round, under }); returns the
+// card's spec.sizing (USER 23 Dec production settings: tol 1.02, 5 rounds, cap 8)
+const GEN_SIZE_PASS = { tol: 1.02, rounds: 5, cap: 8 };
+function genSizeClass(b) { return b.seam === 'fitting' ? 'fittings' : b.cls === 'tail' ? 'tail'
+  : /^(wing|strut|interplane|cabane|wire|bracing)$/.test(b.cls || '') ? 'wing' : 'fuselage'; }
+function genSizeRatios(def, cert) {
+  const K = GEN_CERT, DS = makeSim(Object.assign({}, def, { cert: null, params: Object.assign({}, def.params, { damage: true }) }), null);
+  const isEng = i => /^(ENG|CGE)/.test(def.nodes[i].tag || '');
+  const out = [];
+  def.beams.forEach((b, i) => {
+    if (b.cls === 'gear' || (isEng(b.a) && isEng(b.b))) return;
+    const s = DS.beams[i], fuP = s.fu, fcP = s.fc0;
+    if (!(fuP < Infinity) && !(fcP < Infinity)) return;
+    const rt = fuP < Infinity ? 1.5 * K.m * cert.Ft[i] * (b.seam ? K.uFit : K.uMember) / fuP : 0;
+    let rc = 0;
+    if (!b.tens && fcP < Infinity && fcP > 0) {
+      rc = 1.5 * K.m * cert.Fc[i] * K.uMember / fcP;
+      const Rw = GEN_CRASH[b.mat], crush = Rw && Rw.cy ? Rw.cy * b.A : 0;
+      if (rc > 1 && crush > 0 && fcP < 0.999 * crush) rc = Math.sqrt(rc);
+    }
+    const r = Math.max(rt, rc);
+    if (r > 1) out.push({ i, key: genSizeKey(b), r, cls: genSizeClass(b), seam: b.seam, tags: (def.nodes[b.a].tag || b.a) + '-' + (def.nodes[b.b].tag || b.b),
+                          by: rt >= rc ? (cert.names[cert.byT[i]] || '?') : (cert.names[cert.byC[i]] || '?') });
+  });
+  return out;
+}
+function* genSizeSteps(spec, opt) {
+  const o = Object.assign({}, GEN_SIZE_PASS, opt || {}), CAPF = o.capfit || o.cap;
+  const empty = d => { const L = (d.parts && d.parts.ledger) || {}; let e = 0; for (const k in L) if (!L[k].payload) e += L[k].mass; return e; };
+  const bld = m => { const prev = GEN_SIZE_OVERRIDE; GEN_SIZE_OVERRIDE = m && Object.keys(m).length ? m : null; try { return buildGen(spec); } finally { GEN_SIZE_OVERRIDE = prev; } };
+  const map = {}, d0 = bld(null);
+  let def = d0, short = 0, under = [], rounds = 0;
+  for (let k = 0; k <= o.rounds; k++) {
+    const world = def.parts && def.parts.floats && typeof makeWorld === 'function' ? makeWorld() : null;
+    const cert = yield* genCertifySteps(def, { world });
+    const over = genSizeRatios(def, cert).filter(x => x.r > o.tol).sort((a, b) => b.r - a.r);
+    rounds = k; yield { round: k, of: o.rounds, under: over.length };
+    if (!over.length || k === o.rounds) { short = over.length; under = over.slice(0, 8).map(x => [x.tags, x.cls, +x.r.toFixed(2), x.by]); break; }
+    for (const x of over) map[x.key] = Math.min(x.seam === 'fitting' ? CAPF : o.cap, (map[x.key] || 1) * x.r);
+    def = bld(map);
+  }
+  const e0 = empty(d0), cls = {}, kg = {};
+  d0.beams.forEach(b => { cls[genSizeKey(b)] = genSizeClass(b); });
+  for (const c of ['fittings', 'tail', 'wing', 'fuselage']) {
+    const m = {}; for (const k in map) if (cls[k] === c) m[k] = map[k];
+    kg[c] = Object.keys(m).length ? +(empty(bld(m)) - e0).toFixed(2) : 0;
+  }
+  kg.total = +(empty(Object.keys(map).length ? bld(map) : d0) - e0).toFixed(2);
+  return { v: GEN_SIZE_V, of: genSizeSig(d0.beams, null, d0.spec.category), rating: d0.spec.category || 'normal',
+           kg, short, under, rounds, pass: { tol: o.tol, rounds: o.rounds, cap: o.cap, capfit: CAPF }, map };
+}
+function genSize(spec, opt) { const g = genSizeSteps(spec, opt); let r = g.next(); while (!r.done) r = g.next(); return r.value; }
 // THE CACHE: one certificate per build (its spec hash), a few builds deep
 const GEN_CERT_CACHE = new Map();
 function genCertAttach(def, opt) {

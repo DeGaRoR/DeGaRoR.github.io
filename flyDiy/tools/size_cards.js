@@ -48,7 +48,7 @@ function sizingOf(spec, map, under, short) {
   }
   const d1 = build(spec, map);
   kg.total = +(emptyOf(d1) - e0).toFixed(2);
-  return { v: C.GEN_SIZE_V || 1, of: C.genSizeSig(d0.beams, null), cut: CUT, user: 'USER 23 Dec', kg, short: short | 0, under, map };
+  return { v: C.GEN_SIZE_V || 1, of: C.genSizeSig(d0.beams, null, d0.spec.category), rating: d0.spec.category || 'normal', cut: CUT, user: 'USER 23 Dec', kg, short: short | 0, under, map };
 }
 function readCard(f) {
   const txt = fs.readFileSync(path.join(ROOT, f), 'utf8'), j = JSON.parse(txt), ind = /\n/.test(txt.trim()) ? 2 : 0;

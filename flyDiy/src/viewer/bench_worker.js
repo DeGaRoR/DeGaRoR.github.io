@@ -344,6 +344,16 @@ function benchWorkerBody(CORE, BW) {
         post(r.value, [r.value.Ft.buffer, r.value.Fc.buffer]);
         return;
       }
+      if (J.kind === 'size') {
+        // WS-524 / WS-585 (USER 23 Dec): THE STRUCTURE BUILT TO ITS RATING - the core's pass (66_gen_cert genSizeSteps), a
+        // certificate case a turn like the certificate, paced the same way (WS-453); a line per round, the sizing at the end
+        if (held) { setTimeout(loop, 250); return; }
+        const r = J.it.next();
+        if (!r.done) { if (r.value && r.value.round != null) post({ kind: 'size', seq: J.seq, progress: r.value }); setTimeout(loop, 0); return; }
+        cur = null;
+        post({ kind: 'size', seq: J.seq, key: J.key, sizing: r.value });
+        return;
+      }
       if (J.kind === 'xwind') {
         const fresh = J.run.pump(60);
         const s = J.run.snapshot(); s.seq = J.seq; s.fresh = fresh;
@@ -405,6 +415,10 @@ function benchWorkerBody(CORE, BW) {
       } else if (job.kind === 'xwind') {
         cur = { kind: 'xwind', run: BW.benchXwindRun(CORE, job), seq: job.seq };
         loop();
+      } else if (job.kind === 'size') {
+        // WS-585: the pass on the page's spec (job.spec), its settings the core's (GEN_SIZE_PASS) unless the page says
+        cur = { kind: 'size', seq: job.seq, key: job.key, it: CORE.genSizeSteps(job.spec, job.opt || null) };
+        loop();
       }
     } catch (err) {
       post({ kind: job.kind, seq: job.seq, error: String(err && err.stack || err) });
@@ -424,7 +438,8 @@ function benchWorkerSource(base, ver, coreVer) {
     'importScripts(' + JSON.stringify(base + 'tools/flight_core.js' + q(coreVer)) + ');\n' +
     'const CORE = { buildGen, makeSim, makeLoadTest, makeCrosswindProbe, makeWorld, genSurfKey, genCertify, genCertAttach, GEN_LOAD_ULT, genShakedown,\n' +
     '  genCertifySteps: typeof genCertifySteps === "function" ? genCertifySteps : null,\n' +
-    '  genAidLevers: typeof genAidLevers === "function" ? genAidLevers : null };\n' +
+    '  genAidLevers: typeof genAidLevers === "function" ? genAidLevers : null,\n' +
+    '  genSizeSteps: typeof genSizeSteps === "function" ? genSizeSteps : null };\n' +
     '(' + benchWorkerBody.toString() + ')(CORE, BW);\n';
 }
 

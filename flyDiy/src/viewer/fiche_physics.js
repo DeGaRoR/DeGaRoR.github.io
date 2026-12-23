@@ -1022,10 +1022,12 @@
   // WS-524 THE SIZING (USER 23 Dec): [label, figure, words] - what the card's sizing added, or that it does not apply
   function sizingRow(Z) {
     if (!Z) return null;
-    if (Z.stale) return ['not sized', 'unsized', 'this design changed after its structure was sized: it flies on its own members until sized again'];
+    // (USER 23 Dec: no sized / unsized state for the player - the structure follows the rating and the materials; a
+    //  design whose structure is still being worked out says so, and the roll-out waits for it)
+    if (Z.stale) return ['structure', 'computing', 'the structure is being worked out for this rating and these materials'];
     const parts = ['fittings', 'tail', 'wing', 'fuselage'].filter(k => Z.kg[k] >= 0.05).map(k => k + ' ' + r1(Z.kg[k]));
-    return ['structure sized', '+' + r1(Z.kgTot) + ' kg', 'members grown to hold their certified loads' + (parts.length ? ': ' + parts.join(', ') + ' kg' : '')
-      + (Z.under ? '; ' + Z.under + ' still short (the tail cases)' : '')];
+    return ['built to its rating', '+' + r1(Z.kgTot) + ' kg', 'members grown to hold the rating\'s loads' + (parts.length ? ': ' + parts.join(', ') + ' kg' : '')
+      + (Z.under ? '; ' + Z.under + ' still short' : '')];
   }
   function phoneLoad(D, o, th, K, C) {
     const M = D.model, Ld = D.load, Ds = D.destroy;
