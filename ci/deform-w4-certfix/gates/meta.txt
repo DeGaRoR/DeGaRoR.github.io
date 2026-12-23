@@ -1,0 +1,23 @@
+JOB deform-w4-certfix GATES (part 3)
+card SHA asked: 575b381341bc369fe985e64e0285c280fe904195; worktree git rev-parse HEAD: 575b381341bc369fe985e64e0285c280fe904195
+master SHA asked: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; worktree git rev-parse HEAD: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+card diff vs master: flyDiy/src/core/66_gen_cert.js only (git diff --stat)
+nproc: 4
+node -v: v22.24.0
+
+each side, from its own fresh worktree's flyDiy/, one script, detached (setsid nohup), the sides one after the other (card first):
+  node tools/build.js   (not committed)
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGCERT,DMGCERTCOST,CERTGATES,REALBAND,REALREFS,DRAFTING,LOADS,LOAD,BENCH,PLANEFICHE,DMGCOMPOSITE,LIGHTWING,ULTRALIGHT,SAILPLANE,DMGNOSE,DMGDRIVE,ARCHETYPES > <side>_run.log 2>&1
+card: build exit=0 UTC 2026-12-22T22:00:16Z -> 2026-12-22T22:00:18Z; run UTC 2026-12-22T22:00:18Z -> 2026-12-22T23:12:42Z; RUN_EXIT=1 (BATTERY: FAIL)
+master: build exit=0 UTC 2026-12-22T23:12:42Z -> 2026-12-22T23:12:45Z; run UTC 2026-12-22T23:12:45Z -> 2026-12-23T00:29:30Z; RUN_EXIT=1 (BATTERY: FAIL)
+the run logs hold stdout+stderr (incl. '[run_gates] n/20 jobs done' ticks) plus one RUN_EXIT line appended
+ARCHETYPES ran inside the same run (no memory trouble; not split out)
+
+git status --porcelain after, card:
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+git status --porcelain after, master:
+(empty)

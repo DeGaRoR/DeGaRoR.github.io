@@ -1,0 +1,49 @@
+DONE deform-w4-certfix gates - card 575b38134: PASS 13 / FAIL 4 / NO VERDICT 0 / SKIPPED 0; master: PASS 14 / FAIL 3 / NO VERDICT 0 / SKIPPED 0 (of 17); red on the card only: DMGDRIVE
+
+card claude/deform-certconv-wip 575b381341bc369fe985e64e0285c280fe904195 vs master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, the same 17 gates, the sides one after the other.
+Verdicts from each gate's own GATE line (ARCHETYPES: 4 shards, each with its own GATE line). SKIPPED: no gate printed that it needs a browser/GPU or was skipped; DMGCERTCOST ran and printed 'GATE DMGCERTCOST: PASS' on both sides. (ARCHETYPES' own lines '8 archetypes flown [shard i/4], 2 skipped with reasons (the backlog above)' are archetypes inside the gate, the same on both sides, not a skipped gate.)
+
+gate          | card                                   | master
+LIGHTWING     | PASS                                   | PASS
+ULTRALIGHT    | PASS                                   | PASS
+SAILPLANE     | PASS                                   | PASS
+LOADS         | PASS                                   | PASS
+DMGCERT       | PASS                                   | PASS
+DMGCERTCOST   | PASS                                   | PASS
+DMGNOSE       | PASS                                   | PASS
+DMGDRIVE      | FAIL                                   | PASS
+DMGCOMPOSITE  | PASS                                   | PASS
+REALREFS      | FAIL                                   | FAIL
+REALBAND      | FAIL                                   | FAIL
+DRAFTING      | PASS                                   | PASS
+BENCH         | PASS                                   | PASS
+ARCHETYPES    | FAIL (shards 0,1 PASS; 2 FAIL (3); 3 FAIL (1)) | FAIL (shards 0,1 PASS; 2 FAIL (3); 3 FAIL (1))
+PLANEFICHE    | PASS                                   | PASS
+CERTGATES     | PASS                                   | PASS
+LOAD          | PASS                                   | PASS
+
+== FAIL ROWS, compared by name ==
+
+-- card only --
+DMGDRIVE (card_run.log; GATE DMGDRIVE: FAIL, 161/162 checks; master: GATE DMGDRIVE: PASS, 162/162 checks):
+  FAIL    ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 9.75 cm, one frame of the shaking hub) stops it 2 frame(s) later (the next frame at the latest)
+
+-- master only --
+none
+
+-- same name on both sides, text differs --
+REALBAND, the dc3r row (only the new core hash differs):
+  card:  FAIL dc3r moved, the core changed (3fce445188586285 -> c2dea3b48fc10312): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  master: FAIL dc3r moved, the core changed (3fce445188586285 -> 95a7e78978130e6d): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+
+-- the same on both sides, word for word (listed for completeness) --
+REALREFS:
+  FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
+REALBAND:
+  FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+ARCHETYPES (shard 2/4: FAIL (3), shard 3/4: FAIL (1)):
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  FAIL   LS4-alike: the circuit completes — capsized
