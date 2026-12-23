@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T21:08:48Z (UTC)
+- updated: 2026-12-23T21:10:07Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: openfus1-gates-b (* Garage (from A0, first in line): the full core node battery for one ready covering WS-009/489/006/035; ref 392d1499e)
-- last progress: 2026-12-23T21:08:48Z openfus1-gates-b: batch 2 starts
+- running: dc3v3-pics (A0 Integration (the DC-3 v3 card branch with its pictures); ref a7ba2a271)
+- last progress: 2026-12-23T21:10:07Z dc3v3-pics: started
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut4-1 (* A0 Assist; 4320f7a86; built), RESUMED from L08 at 15:54Z (paused 15:3xZ for pilot-bs-b).
