@@ -1,0 +1,22 @@
+pl-wslook-g1 (Perf Lead): on 7affbc945 (claude/a0-fieldgrid-live), from flyDiy/, run_gates builds (no --no-build), the 13 gates --jobs=2 --verbose; in progress.
+
+HEADCHECK git rev-parse HEAD = 7affbc94521190133f5b86f693ccbece188d64f4 = the job's ref 7affbc94521190133f5b86f693ccbece188d64f4
+MASTERFETCH origin/master = a813c6357477edd5c07838405346a5e4f654563b (2026-12-23T13:33:36Z)
+LINE 01/1 start 13:33:36, from flyDiy/ (cd flyDiy && ...), as sent: node tools/run_gates.js --jobs=2 --verbose --only=BUILD,WORKSHOP,TESTFIELD,PHONETRIP,BEAMSIMD,COMPSTEPS,GFX,UISMOKE,BOOT,GARAGEFIRST,ROUNDTRIP,FRAMECOST,COMMITHYGIENE (no --no-build: run_gates builds, the built files never committed)
+
+# one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
+  BUILD            RUNNING    (line 01)
+  WORKSHOP         RUNNING    (line 01)
+  TESTFIELD        RUNNING    (line 01)
+  PHONETRIP        RUNNING    (line 01)
+  BEAMSIMD         RUNNING    (line 01)
+  COMPSTEPS        RUNNING    (line 01)
+  GFX              RUNNING    (line 01)
+  UISMOKE          RUNNING    (line 01)
+  BOOT             RUNNING    (line 01)
+  GARAGEFIRST      RUNNING    (line 01)
+  ROUNDTRIP        RUNNING    (line 01)
+  FRAMECOST        RUNNING    (line 01)
+  COMMITHYGIENE    RUNNING    (line 01)
+
+SO FAR: PASS 0 / FAIL 0 / NO VERDICT 0
