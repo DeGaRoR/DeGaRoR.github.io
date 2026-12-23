@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-23T21:14:50Z (UTC)
+- updated: 2026-12-23T21:14:52Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: ws563-d (* Garage (WS-563, a re-run of three gates from ws563-c); ref c37df4fb4)
-- last progress: 2026-12-23T21:14:50Z ws563-d: DONE
+- running: none
+- last progress: 2026-12-23T21:14:52Z ws563-d finished
 
 ## Queue (in order)
 
@@ -21,3 +21,4 @@
 - ws556-pick-2: DONE ws556-pick-2 on cb955e444: 2 commands run (exit codes below) -> claude/ci-results-ws556-pick-2
 - ws556-row-1: DONE ws556-row-1 on 4783b05d8: 2 commands run (exit codes below) -> claude/ci-results-ws556-row-1
 - ws563-c: DONE ws563-c on 3ff81d39c: 2 commands run (exit codes below) -> claude/ci-results-ws563-c
+- ws563-d: DONE ws563-d on c37df4fb4: 1 commands run (exit codes below) -> claude/ci-results-ws563-d
