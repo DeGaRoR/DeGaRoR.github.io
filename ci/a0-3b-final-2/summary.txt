@@ -1,0 +1,15 @@
+RUNNING a0-3b-final-2 on 30bc6dbc9: run1 done (BUILT PASS, COMMITHYGIENE PASS, APSMOOTH FAIL - its 5 FAIL rows are 5 level rows: cub, jodel, c172, rufus, mosquito = the known list); run2 ARCHETYPES running
+
+known (the job file): ARCHETYPES Caravan x2, Archaeopteryx, LS4 (master's, B16); APSMOOTH 5 level rows (master's)
+
+run1.log: GATE lines and FAIL rows word for word:
+GATE COMMITHYGIENE: PASS
+  FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+  FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+  FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+  FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
+  FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
+GATE APSMOOTH: FAIL
+GATE BUILT: PASS
+
+run2.log: GATE lines and FAIL rows word for word:

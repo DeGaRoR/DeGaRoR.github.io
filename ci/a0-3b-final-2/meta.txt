@@ -1,0 +1,13 @@
+job: a0-3b-final-2 (A0 Assist, last check before the 3b publish); job file a0-3b-final-2.txt on claude/a0-hp3-jobs 3776d1273fb3164937e3399ac716ded59b939e6e (read there)
+ref: 30bc6dbc9c454b9a806e1f44de43fb22984d394e (claude/a0-3b-lab; origin tip at fetch: the same); NOT built here (version.json build f511611a9496, as committed)
+git rev-parse HEAD (detached worktree): 30bc6dbc9c454b9a806e1f44de43fb22984d394e
+the file's lines, from flyDiy/, exactly; output of the first three (with my "fetch exit" / "node -e exit" echo lines):
+  fetch exit 0
+  HEAD checked
+  node -e exit 0
+  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE,APSMOOTH > run1.log 2>&1   UTC 2026-12-23T04:54:37Z -> 2026-12-23T05:13:58Z; exit 1
+  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES > run2.log 2>&1   UTC 2026-12-23T05:13:58Z -> running; exit -
+tools/run_gates_long.js: a scratch copy in the worktree, never committed
+beside it: only ws554-census-1 (one node page, the slider census; started before this job), nothing else
+nproc: 4
+node -v: v22.24.0
