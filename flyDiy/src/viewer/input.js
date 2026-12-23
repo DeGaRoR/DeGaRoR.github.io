@@ -114,6 +114,15 @@
     // retract rows; the key itself stays bound, inert on a fixed build)
     { id: 'gear', kind: 'step', ctl: 'gear', label: 'landing gear', group: 'flying', lab: true,
       hint: 'UP · DOWN (retractable gear only)', keys: { key: 'Digit9' } },
+    // WS-496 (the user 22 Dec: "all options requiring inside controls are modeled"): THE GEAR'S EMERGENCY EXTENSION - the
+    // solver had it (gearEmergency, the autopilot's door) and no hand reached it: the red knob in the cockpit or this key
+    // blows the gear DOWN (ctl.gearEmg, held till a reset); inert on a fixed gear
+    { id: 'gearEmg', kind: 'step', ctl: 'gear', label: 'gear emergency extension', group: 'flying', lab: true,
+      hint: 'blows the gear DOWN (retractable gear only)', keys: { key: 'Digit5' } },
+    // WS-496: THE TOW RELEASE (the yellow knob) as a bindable step - the page's R key stays as it was; a click on the knob
+    // or a binding fires this, the page lets go of the line (a tow hook only)
+    { id: 'towRelease', kind: 'step', ctl: null, label: 'tow release', group: 'flying',
+      hint: 'lets go of the tow line (a tow hook only; R in flight)', keys: null },
     // SKIS (13 Nov): THE WHEEL-SKIS' SELECTOR (30_solver ctl.ski: 1 down - the aeroplane on its skis -, 0 up - on its
     // wheels through the skis' cutouts). Unset (null) the skis follow the surface under the mains; the first press takes
     // them from where they are (the solver's out.ski, skiFrom), then UP <-> DOWN. Inert on every other build
@@ -538,6 +547,7 @@
     let twLock = 1;                         // G3800: the tailwheel lock - 1 in (straight), 0 out (castoring)
     let twLockable = false;                 // DC3-HAND (3 Dec): the aeroplane has a lockable tail wheel (aircraft({ twLockable }))
     let gearH = 1;                          // RETRACT-1: the gear handle - 1 down, 0 up (written only on a retract build)
+    let gearEmgH = 0;                       // WS-496: the emergency extension pulled (1, till a reset)
     let skiH = null, skiPosFn = null;       // SKIS: the wheel-skis' selector (null: the surface's), the skis' place
     let dumpH = 0;                          // WATER TANKS: the dump valve - 1 open (written only on a build with water)
     let abH = 0;                            // AIRBRAKES: the blue handle, 0 in .. 1 out (written only on a build with brakes)
@@ -818,6 +828,7 @@
       wr = null;
       twLock = c.twLock === 0 ? 0 : 1;        // G3800: the hand takes the lock as the aeroplane has it
       gearH = c.gear === 0 ? 0 : 1;          // RETRACT-1: the handle where the aeroplane has it (the AP's or the reset's)
+      gearEmgH = c.gearEmg ? 1 : 0;          // WS-496: ...and the emergency knob
       for (const id of ['eng1', 'eng2', 'eng3', 'eng4']) if (S[id]) { const e = engOf(c, id); S[id].owner = null; S[id].kb = clamp(fin(e && e.thr, 1), 0, 1); S[id].seeded = true; }   // HOTAS-FIX-1: the engines back to the main throttle (E2: each lever at the share the aeroplane has)
       skiH = c.ski === 0 || c.ski === 1 ? c.ski : null;   // SKIS: the selector as the aeroplane has it
       dumpH = c.dump ? 1 : 0;                // WATER TANKS: the valve as the aeroplane has it (a reset closes it)
@@ -975,6 +986,7 @@
         else if (id === 'waterRudder') wr = wr === null ? 0 : wr === 0 ? 1 : null;   // AUTO -> UP -> DOWN -> AUTO
         else if (id === 'twLock') twLock = twLock ? 0 : 1;                              // G3800: IN <-> OUT
         else if (id === 'gear') gearH = gearH === 0 ? 1 : 0;                           // RETRACT-1: UP <-> DOWN
+        else if (id === 'gearEmg') { gearEmgH = 1; gearH = 1; }                       // WS-496: blown down (the handle follows)
         // SKIS: UP <-> DOWN FROM WHERE THEY ARE ASKED TO BE (A0-SKIS 22 Dec, WS-247's third report): the aeroplane's own selector
         // (app.js skiFrom: ctl.ski when set, else the skis' place) - never this hand's last value alone: under the autopilot the
         // pilot moves the skis itself (it taxis on its wheels, lowers them at the hold), and a press that flipped the stale hand
@@ -1033,6 +1045,7 @@
       ctl.wr = wr;
       ctl.twLock = twLock;                             // G3800: the tailwheel lock (read by a lockable wheel only)
       if ('gear' in ctl) ctl.gear = gearH;   // RETRACT-1: a fixed build's ctl has no gear key, and gets none
+      if ('gear' in ctl && (gearEmgH || 'gearEmg' in ctl)) ctl.gearEmg = gearEmgH;   // WS-496: the emergency knob (written once pulled)
       if ('ski' in ctl && skiH !== null) ctl.ski = skiH;   // SKIS: a ski build's only; unset leaves the surface's rule
       if ('dump' in ctl) ctl.dump = dumpH;   // WATER TANKS: a build without water has no dump key, and gets none
       if ('airbrake' in ctl) ctl.airbrake = abH;   // AIRBRAKES: a build without brakes has no handle, and gets none
@@ -1101,9 +1114,12 @@
       waterRudder: () => wr,
       twLock: () => twLock, setTwLock: v => { twLock = v ? 1 : 0; },   // G3800 (the hand-off seeds it from the aeroplane's)
       gear: () => gearH,                     // RETRACT-1: the gear handle (1 down, 0 up)
+      gearEmg: () => gearEmgH,               // WS-496: the emergency extension (1 pulled)
       ski: () => skiH, skiFrom: f => { skiPosFn = typeof f === 'function' ? f : null; },   // SKIS: the selector, the skis' place
       dump: () => dumpH,                     // WATER TANKS: the dump valve (1 open)
       airbrake: () => abH,                   // AIRBRAKES: the blue handle (0 in .. 1 out)
+      // WS-493: the cockpit's own hand on the blue handle (cockpit.js 'airbrake' pick: a click a fifth further, the drag)
+      setAirbrake: v => { abH = clamp(Math.round(fin(v, abH) * 100) / 100, 0, 1); touchedAt = t; },
       opt: k => profile.opts ? profile.opts[k] : undefined,
       // HOTAS-2: an action's value (a held button's ramp, an axis' out) - no allocation, read every frame by the head;
       // liveAx: an axis's value while a device owns it (it moved, or it holds it), else null (the dimmers' axes)
