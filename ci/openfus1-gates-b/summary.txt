@@ -1,4 +1,4 @@
-RUNNING openfus1-gates-b: batch 2 of 18 since 2026-12-22T07:52:25Z
+RUNNING openfus1-gates-b
 COVERIDLE PASS
 NIGHTVISIBILITY PASS
 NIGHTEXPOSURE PASS
@@ -9,7 +9,7 @@ HULLWARM PASS
 COOKWAIT PASS
 FLIGHTEVIDENCE PASS
 WINDRASTER PASS
-SCENEDETAIL PASS
+SCENEDETAIL SKIPPED SKIPPED-TIMING (_scenedetail_check.js: assert(b-a<50) us per frame, measured with performance.now()) - it RAN in batch 1, before the scan was widened; its GATE line is in G1.log and is not used
 GROUNDQUERY PASS
 PLOTQUERY PASS
 PATCHBOUNDS PASS
@@ -32,7 +32,7 @@ MIXLEAD PASS
 DAY PASS
 CLOCK PASS
 CLOCKBAKE PASS
-CLIMATE PASS
+CLIMATE SKIPPED SKIPPED-TIMING (test_climate.js:150 R.ms < 6000 and :287 us < 60 (measured)) - it RAN in batch 1, before the scan was widened; its GATE line is in G1.log and is not used
 WEATHERPLAN PASS
 FOG PASS
 ATMO PASS
@@ -48,7 +48,6 @@ STOL PASS
 STRESS PASS
 FLIGHTSCRIPT PASS
 GEN PASS [4 shards: PASS,PASS,PASS,PASS]
-PILOT (not run yet)
 PILOTCANFLY (not run yet)
 NAV (not run yet)
 STRIPSURF (not run yet)
@@ -82,8 +81,6 @@ DESTTO (not run yet)
 FINALCLEAR (not run yet)
 ROUTE (not run yet)
 VEHICLE (not run yet)
-DRIVE-TRIP (not run yet)
-TOW (not run yet)
 TRAILER (not run yet)
 STABILATOR (not run yet)
 WINCH (not run yet)
@@ -193,7 +190,6 @@ FADES (not run yet)
 CONTACT (not run yet)
 TERRAINMATCH (not run yet)
 SHADOWSKY (not run yet)
-LOOKS (not run yet)
 RWYKIT (not run yet)
 RWYLIGHTS (not run yet)
 LAKEBED (not run yet)
@@ -263,7 +259,6 @@ DESIGNCHECK (not run yet)
 PROPCLEAR (not run yet)
 SPECFIX (not run yet)
 JOINPARITY (not run yet)
-CREWLOAD (not run yet)
 CREWSEATS (not run yet)
 CREWSYM (not run yet)
 ENGINE (not run yet)
@@ -333,10 +328,8 @@ PARKED (not run yet)
 FLOWNBAKE (not run yet)
 OBSTACLE (not run yet)
 HITBOX (not run yet)
-HYDRODYN (not run yet)
 WATER (not run yet)
 DRYHULL (not run yet)
-SINKVIS (not run yet)
 MUDCOAT (not run yet)
 DEPOSITCOST (not run yet)
 MIRROWN (not run yet)
@@ -349,7 +342,6 @@ MUDLADDER (not run yet)
 WETFX (not run yet)
 PAVEMENT (not run yet)
 MICRO (not run yet)
-AFB0220 (not run yet)
 RWYTREES (not run yet)
 COVERBOOT (not run yet)
 ROCKDARK (not run yet)
@@ -412,7 +404,6 @@ ELEC (not run yet)
 GPSFACE (not run yet)
 WORLD (not run yet)
 HYDRO (not run yet)
-BIOME (not run yet)
 SETTLE (not run yet)
 AERO (not run yet)
 FLEX (not run yet)
@@ -455,19 +446,14 @@ DMGSCUFF SKIPPED SKIPPED-TIMING (a verdict row on a measured time: ms / p99 / CP
 ROCKMAP SKIPPED SKIPPED-TIMING (a verdict row on a measured time: ms / p99 / CPU-seconds ceiling; timing gates are refused here)
 DUST SKIPPED SKIPPED-TIMING (a verdict row on a measured time: ms / p99 / CPU-seconds ceiling; timing gates are refused here)
 SNOWMUDFX SKIPPED SKIPPED-TIMING (a verdict row on a measured time: ms / p99 / CPU-seconds ceiling; timing gates are refused here)
+PILOT SKIPPED SKIPPED-TIMING (test_pilot.js:697 check(... dtq < 40 ...) the first ap.stol read in < 40 ms)
+LOOKS SKIPPED SKIPPED-TIMING (_looks_check.js:86 ok(ms < 1500, 'the field is made in the scene's build time'))
+TOW SKIPPED SKIPPED-TIMING (_tow_check.js:205 row('PERF', b < a * 1.5 + 0.3) on hrtime-measured frame ms)
+SINKVIS SKIPPED SKIPPED-TIMING (_sinkvis_check.js:98 yes(us < 5, 'the frame's work under 5 us'))
+BIOME SKIPPED SKIPPED-TIMING (test_biome.js:133 checks['surface perf<5us'] = us < 5)
+CREWLOAD SKIPPED SKIPPED-TIMING (_crewload_check.js:84 retries must land 1800-3000 / 5600-7500 ms apart on the real clock)
+DRIVE-TRIP SKIPPED SKIPPED-TIMING (_drive_trip_check.js:198 row('PERF', car_ms < 2.5 && drv_ms < 1 ...))
+AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (measured compose time))
+HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 49 / FAIL 0 / NO VERDICT 0 / SKIPPED 27 / not run yet 380 of 456
-
-== TIMING-DEPENDENT verdicts (WORKER-6's timing scan was widened at 09:2xZ on 22 Dec, after this job had started; its batch commands were fixed, so these gates RAN):
-   each decides at least one verdict on measured wall-clock / CPU time, which this node-only worker should have skipped. Their GATE lines stay in the logs; do not rely on them as verdicts (treat as SKIPPED-TIMING):
-   PILOT : test_pilot.js:697 check(... dtq < 40 ...) the first ap.stol read in < 40 ms
-   CLIMATE : test_climate.js:150 R.ms < 6000 and :287 us < 60 (measured)
-   LOOKS : _looks_check.js:86 ok(ms < 1500, 'the field is made in the scene's build time')
-   TOW : _tow_check.js:205 row('PERF', b < a * 1.5 + 0.3) on hrtime-measured frame ms
-   SINKVIS : _sinkvis_check.js:98 yes(us < 5, 'the frame's work under 5 us')
-   BIOME : test_biome.js:133 checks['surface perf<5us'] = us < 5
-   CREWLOAD : _crewload_check.js:84 retries must land 1800-3000 / 5600-7500 ms apart on the real clock
-   DRIVE-TRIP : _drive_trip_check.js:198 row('PERF', car_ms < 2.5 && drv_ms < 1 ...)
-   AFB0220 : _afb0220_check.js:310 yes(tCompose < 60000) (measured compose time)
-   SCENEDETAIL : _scenedetail_check.js: assert(b-a<50) us per frame, measured with performance.now()
-   HYDRODYN : _hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step
+totals: PASS 47 / FAIL 0 / NO VERDICT 0 / SKIPPED 38 / not run yet 371 of 456
