@@ -1,0 +1,3 @@
+=== DERIVED ===
+--- shard 13/18 (run directly on WORKER-9's box: the runner's own child was killed for heads-1, which ran 14-17 only)
+  GATE DERIVED [shard 13/18]: 42 aeroplanes, a process each
