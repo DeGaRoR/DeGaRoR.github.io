@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-23T12:25:48Z (UTC)
+- updated: 2026-12-23T12:25:51Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: ws556-pick-1 (* Planes · fleet fixes (WS-556, moved to WORKER-6d by A0); ref 8e52e7504)
-- last progress: 2026-12-23T12:25:48Z ws556-pick-1: batch 1 starts
+- running: car4-r (* Garage (CAR lane WS-541; A0 Integration named WORKER-6d idle); ref ade2dc38f)
+- last progress: 2026-12-23T12:25:51Z car4-r: batch 1 starts
 
 ## Queue (in order)
 
