@@ -322913,3 +322913,25 @@ row is red on the old source. Nothing drawn or planted changes; no setting chang
 - The user, 21 Dec, a laptop's first visit: "In a first visit, I'd want the cub latest version to be loaded, not the new plane menu." The garage already stood the plane list's Cub (row 1) on a fresh profile (BETA-TRIAGE, 3 Dec), but the first-launch chooser (new_plane.js, which holds the render loop) opened over it 400 ms after the boot.
 - Now garage.js sets window.GARAGE_FIRST_CUB_P at once on a fresh profile (true: the Cub is coming; false: no list, no row 1, a build saved meanwhile) and design_flow.js's first-launch door opens the chooser only on false. New Aeroplane stays one click away; the story starter, a career and NEWPLANE-LATE still keep it shut as before. ?newplane=1 asks for the Cub as ?firstcub=1 does. A plane list silent for 8 s (a stalled fetch) counts as no Cub: the chooser opens, and a late list stands no Cub under it (Assist).
 - GATE NEWPLANE 5 (new): both blocks lifted from the source and run on stubs. A first visit and a rig with ?newplane=1: the Cub, the chooser closed; no row 1 in the list, or a list that never answers: the chooser opens. On master 28eb53644 the first two are red (the Cub and the chooser both; the rig neither Cub nor closed chooser).
+
+## WINGFLEX-AFLOOR: THE 2 G HOLD KEEPS THE REAR SPAR ITS SHARE WHERE THE CG STANDS AHEAD OF THE FRONT SPAR (23 Dec 2026, * Planes; A0's yes)
+- THE RED: after engrows-1 (90a50484c, lighter IO-360 centre engines) GATE WINGFLEX read the push-pull twin-booms' 2 g
+  linearity 4.39 (arch pushPull, NEW) and 4.13 (arch skymaster, worse than its KNOWN 2.83); 3b carried it KNOWN.
+- NOT THE CLAMP AS A MOMENT, NOT PLASTICITY, NOT THE CERTIFICATE: a tail-balance fix (claude/planes-wingflex-tail-1,
+  withdrawn) barely moved the twins and broke the LS4. planes-wfyield-1 named the members: 4-6 per twin take a small set
+  (<= 0.6 %) by 2 g at EVERY point, before engrows-1 too (the alloy lift struts at the wing; after it, the chordwise
+  WF-WR members of the bay at |z| 2.93); the c172 none. The gate builds with no def.cert, so certStamp never runs there
+  (30_solver.js `if (PHY && def.cert)`): the members yield at TREE-CRASH physics.
+- THE CAUSE: the hold's front / rear split puts the lift's centre over the CG; with the CG ahead of the front spar it
+  CLAMPED at 1 - all the lift on the front spar, the rear spar's (n - 1) weight carried forward through the chordwise
+  members: a torsion the hold invents (* Deform agreed: the ribs' couple). planes-wfafloor-1: with the rear spar given
+  0.20 or 0.30, the twins read 1.84-1.88 and nothing yields.
+- THE FIX (tools/_wingflex_check.js): where the split clamps (aF at 1) the rear spar keeps the lever share of a
+  quarter-chord lift on GEN_RULES' spar stations, (0.25 - 0.15) / (0.65 - 0.15) = 0.20 (plain statics; the quarter-chord
+  lift: Princeton maelabs/hpt mater_86, PolyU's wing-box module). 7 cards clamp (Cessna floats, arch motorglider,
+  etrainer, ls4, skymaster, pushPull, beaver); their card line says so. Every other card is untouched bit for bit. A split
+  row; the selftest plants the T-RUEX nose-ballasted 5 cm ahead of its front spar - red on the split without the floor.
+- MEASURED (planes-wfafloor-a1, d285436cd vs master 8dec759d6): the 7 in band or KNOWN as before (motorglider 2.81 ->
+  2.80 %, ls4 6.04 -> 6.00 %), skymaster 2.83 -> 1.83 (its baseline line dropped: CLEARED), pushPull 2.30 -> 1.85;
+  every other card line byte-identical; both selftests ok. arch chinook 1.12 % stays red on both sides (WS-332, Deform).
+  No band moved; nothing in the game changes.
