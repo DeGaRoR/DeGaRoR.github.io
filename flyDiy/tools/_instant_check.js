@@ -48,7 +48,7 @@ const WHEEL_AT = `(() => { const S = window.CAGE_UI_SCENE; if (!S || !window.THR
   const v = new THREE.Vector3(), a = [0, 0, 0]; let n = 0;
   S.traverse(o => { if (/^edWheel/.test(o.name || '') && o.visible) { o.getWorldPosition(v); a[0] += v.x; a[1] += v.y; a[2] += v.z; n++; } });
   return n ? JSON.stringify([a[0] / n, a[1] / n, a[2] / n, n]) : null; })()`;
-const POSE_ROW = /^((stick|thr|park|fsel|trim)[XYZ]|gearPos)$/;
+const POSE_ROW = /^((stick|thr|park|fsel|trim)[XYZ]|gearPos|gm[12]Ang|gn[12]Ang|gmTwist|gnTwist|gearRetFrac|gearShort|gearShortNose)$/;
 const log = s => console.log('  ' + s);
 // --settle: the page's ms after the release (the floats' CG handshake - the balance's answer, a rebuild when the CG
 // moved 2 cm - closes over a few seconds of the page's clock; a drag compared before it closes compares two moments)
@@ -127,6 +127,25 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     if (FL) log('fleet: on ' + W.PARKED.fleetOn() + ', stood ' + (W.FLEET_STAND ? W.FLEET_STAND.state.holders.length : 0) + ', queued ' + FL.stats.queued + ', captures so far ' + FL.stats.captures + ', queue ' + FL.queue.join(' '));
     let dragCaps = 0;
     const tBoot = Date.now() - tB;
+    // WS-554 B + COWL-FRAME (REDS): THE KEPT COWL TABLE FOLLOWS THE LAYERS' FRAME. The shells' root is turned and lifted (a
+    // stand move: the layers' frame moves with it): the table must be the KEPT one (the same object) and agree with a fresh
+    // slice to 1e-9 m at nine stations; put back, the same. A plane without a cowl says so and is not judged
+    { const CT = W.CAGE_COWL_TAB, sh = W.CAGE_COWL_SHELLS;
+      if (!CT || !sh || !sh.length || !CT.table()) log('cowl table: no cowl on this plane (not judged)');
+      else {
+        let root = sh[0]; while (root.parent) root = root.parent;
+        const cmp = (A, B) => { if (!A || !B) return 'missing'; let w = Math.abs(A.z1 - B.z1) + Math.abs(A.z0 - B.z0);
+          for (let i = 0; i <= 8; i++) { const z = A.z0 + (A.z1 - A.z0) * i / 8; w = Math.max(w, Math.abs(A.halfWAt(z) - B.halfWAt(z)), Math.abs(A.heightAt(z) - B.heightAt(z))); }
+          return w; };
+        const t0 = CT.table(), r0 = root.rotation.y, y0 = root.position.y;
+        root.rotation.y = r0 + 0.7; root.position.y = y0 + 0.3; root.updateMatrixWorld(true);
+        const t1 = CT.table(), d1 = cmp(t1, CT.fresh());
+        root.rotation.y = r0; root.position.y = y0; root.updateMatrixWorld(true);
+        const t2 = CT.table(), d2 = cmp(t2, CT.fresh());
+        const good = t1 === t0 && t2 === t0 && typeof d1 === 'number' && d1 < 1e-9 && typeof d2 === 'number' && d2 < 1e-9;
+        if (!good) bad++;
+        log('cowl table: ' + (good ? 'ok' : 'RED') + ' - after a stand move kept ' + (t1 === t0) + ', vs fresh ' + d1 + ' m; put back kept ' + (t2 === t0) + ', vs fresh ' + d2 + ' m (z ' + t0.z0.toFixed(3) + '..' + t0.z1.toFixed(3) + ')');
+      } }
     for (const k of ROWS) {
       const tR = Date.now();
       const el = D.getElementById('p_' + k);

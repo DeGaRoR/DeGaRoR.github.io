@@ -3322,10 +3322,17 @@ const dispose = o => {
 // measured the cowl deck 2 cm aft of the body's closing end (cowlDeck 0.6847 against node's 0.6781, 1069.586 vs 1069.480 kg).
 // Without a stand (node's load, the headless builds) the layers' frame is the identity and the table is the same to the bit.
 let cowlRef = null;                                  // the layers' frame, set by this layer's post (ctx.scene)
-function cowlTable() {
-  const sh = typeof window !== 'undefined' && window.CAGE_COWL_SHELLS;
-  if (!sh || !sh.length || !GG.meshAirframe || typeof THREE === 'undefined') return null;
-  const V = [], F = [], q = new THREE.Vector3(), inv = new THREE.Matrix4(), M = new THREE.Matrix4();
+// WS-554 B: THE TABLE KEPT WHILE THE COWL STANDS. The census (DC-3, Lab, HP) found this slice in every gear build - ~60 ms
+// a build there, the gear layer's largest single cost, on every drag tick of a gear row - while the cowl layer had not run
+// (its shells the same meshes, the same geometry, the same place). ONE READER, cowlMeshes, gives each shell mesh and the
+// matrix it is read through (COWL-FRAME's inverse(layers' frame) x matrixWorld); the key is built from exactly that - each
+// mesh's geometry (uuid, position and index versions and counts) and its matrix, in order - and the slice applies the same
+// matrices, so the key cannot miss what the slice reads. A stand move leaves the matrices in the layers' frame unchanged
+// (the table there IS the same: it stays); a cowl or body move changes them (it slices again). The table is read-only
+// (meshAirframe's closures over its own arrays), so the kept one answers to the bit
+let COWL_TAB = null;
+function cowlMeshes(sh) {
+  const out = [], inv = new THREE.Matrix4();
   for (const s of sh) {
     if (!s || !s.traverse) continue;
     let root = s; while (root.parent) root = root.parent;
@@ -3333,15 +3340,36 @@ function cowlTable() {
     if (cowlRef && cowlRef.matrixWorld) inv.copy(cowlRef.matrixWorld).invert(); else inv.identity();
     s.traverse(o => {
       if (!o.isMesh || !o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return;
-      const pos = o.geometry.attributes.position, base = V.length, idx = o.geometry.index;
-      M.multiplyMatrices(inv, o.matrixWorld);
-      for (let i = 0; i < pos.count; i++) { q.fromBufferAttribute(pos, i).applyMatrix4(M); V.push([q.x, q.y, q.z]); }
-      if (idx) for (let i = 0; i + 2 < idx.count; i += 3) F.push([base + idx.getX(i), base + idx.getX(i + 1), base + idx.getX(i + 2)]);
-      else for (let i = 0; i + 2 < pos.count; i += 3) F.push([base + i, base + i + 1, base + i + 2]);
+      out.push({ o, M: new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld) });
     });
+  }
+  return out;
+}
+function cowlTable() {
+  const sh = typeof window !== 'undefined' && window.CAGE_COWL_SHELLS;
+  if (!sh || !sh.length || !GG.meshAirframe || typeof THREE === 'undefined') return null;
+  const ms = cowlMeshes(sh);
+  let key = '';
+  for (const { o, M } of ms) { const g = o.geometry;
+    key += g.uuid + ':' + g.attributes.position.version + ':' + g.attributes.position.count + ':' + (g.index ? g.index.version + '/' + g.index.count : '-') + ':' + M.elements.join(',') + ';'; }
+  if (COWL_TAB && COWL_TAB.key === key) return COWL_TAB.AF;
+  const AF = cowlSlice(ms);
+  COWL_TAB = { key, AF };
+  return AF;
+}
+function cowlSlice(ms) {
+  const V = [], F = [], q = new THREE.Vector3();
+  for (const { o, M } of ms) {
+    const pos = o.geometry.attributes.position, base = V.length, idx = o.geometry.index;
+    for (let i = 0; i < pos.count; i++) { q.fromBufferAttribute(pos, i).applyMatrix4(M); V.push([q.x, q.y, q.z]); }
+    if (idx) for (let i = 0; i + 2 < idx.count; i += 3) F.push([base + idx.getX(i), base + idx.getX(i + 1), base + idx.getX(i + 2)]);
+    else for (let i = 0; i + 2 < pos.count; i += 3) F.push([base + i, base + i + 1, base + i + 2]);
   }
   return F.length ? GG.meshAirframe(V, F) : null;
 }
+// (WS-554 B: GATE INSTANT reads the kept table beside a fresh slice - the same matrices, read again)
+if (typeof window !== 'undefined') window.CAGE_COWL_TAB = { table: () => cowlTable(), kept: () => (COWL_TAB ? COWL_TAB.AF : null),
+  fresh: () => { const sh = window.CAGE_COWL_SHELLS; return sh && sh.length && typeof THREE !== 'undefined' ? cowlSlice(cowlMeshes(sh)) : null; } };
 let cowlAF = null;
 function withCowl(AF) {
   if (!AF) return AF;
