@@ -80,6 +80,11 @@ const GEN_CERT = {
   hookSpread: 0.3,           // WS-524: the tow line's nodes, within this of the hook (tow.js TOW_CG.spread)
   gustUde: 15.24,            // WS-539: 23.333(c)'s derived gust at V_C, 50 ft/s (the tail gust cases 23.425 / 23.443)
   dynCtl: 2,                 // the controls' hard-over cases, suddenly applied: twice the static load
+  // WS-557/the census (Deform 23 Dec, A0: THE USER DECIDES): the elevator's sizing case. 'harsh' (the game's, G1830): full at V_D,
+  // x dynCtl - most tails' governing case, ~5-6 x 23.423's, and above their members' physics on 99 of 100 builds (certStamp
+  // clips it). 'reg': 23.423 - full at V_A, a third at V_D, static (dyn 1) - and the harsh one flown as a WARNING only
+  // (cert.stick: the members it would break, 'the stick can break it'), never in the envelope
+  tailCase: 'harsh',
   dropCap: true,             // the drop at 23.473(d)'s 10 ft/s cap rather than the build's own V (GATE TREECRASH drops there)
   flapN: 2.0,                // G1836 (DMG-D2b): 23.345's positive limit with the flaps extended (as recalled)
   ctlFlown: { hold: 0.3 },   // G1836: the controls flown at V_A - full one way, full the other, s each
@@ -1052,7 +1057,7 @@ function* genCertifySteps(def, opt) {
   // elevator-up case ended at conv 0.020 m with a residual of 2.8e7 N, and its 3.9 MN "envelope" on a 4 kN tail fitting was
   // stamped as the member's limit load. Such a case (out.conv >= GEN_CERT_CONV, the bench's own test) adds nothing to the
   // envelope; it is listed on the certificate (unconv: name -> { conv, iters }) for the sheet and the gates to read
-  const unconv = {};
+  const unconv = {}, stickWarn = {};
   const put = (name, Fb) => { if (!Fb) return;
     if (Fb.conv != null && !(Fb.conv < GEN_CERT_CONV) && !(Fb.res < GEN_CERT_RES)) { unconv[name] = { conv: Fb.conv, res: Fb.res, iters: Fb.iters }; return; }
     const t = new Float64Array(nb), c = new Float64Array(nb);
@@ -1109,8 +1114,21 @@ function* genCertifySteps(def, opt) {
   // 23.349's rolling condition above, full at V_A with 2/3 of the limit, for the same reason.)
   {
     const tD = genCertAeroLoads(def, PS, { V: VS.VD, nz: 1, trim: true }), tA = genCertAeroLoads(def, PS, { V: VS.VA, nz: 1, trim: true });
-    for (const [nm, k, d, t1, V] of [['elevUpD', 'de', 1, tD, VS.VD], ['elevDownD', 'de', -1, tD, VS.VD], ['rudRA', 'dr', 1, tA, VS.VA], ['rudLA', 'dr', -1, tA, VS.VA]]) {
-      const o = { V, alpha: t1.alpha, de: t1.de, dyn: GEN_CERT.dynCtl }; o[k] = d; const r = A(nm, o);
+    const REG = GEN_CERT.tailCase === 'reg', DY = GEN_CERT.dynCtl;
+    const CT = REG ? [['elevUpA', 'de', 1, tA, VS.VA, 1], ['elevDownA', 'de', -1, tA, VS.VA, 1], ['elevUpD', 'de', 1 / 3, tD, VS.VD, 1], ['elevDownD', 'de', -1 / 3, tD, VS.VD, 1]]
+                   : [['elevUpD', 'de', 1, tD, VS.VD, DY], ['elevDownD', 'de', -1, tD, VS.VD, DY]];
+    // (WS-557 'reg': the harsh pair flown too, kept apart - stickWarn below - for the certificate's warning line)
+    if (REG) for (const [nm, d] of [['stickUp', 1], ['stickDown', -1]]) {
+      const r = genCertAeroLoads(def, PS, { V: VS.VD, alpha: tD.alpha, de: d });
+      for (let i = 0; i < r.F.length; i++) r.F[i] *= DY;
+      const Fb = genCertForces(flight, r.F);
+      if (Fb && !(Fb.conv != null && !(Fb.conv < GEN_CERT_CONV) && !(Fb.res < GEN_CERT_RES))) {
+        const t = new Float64Array(nb), c = new Float64Array(nb);
+        for (let bi = 0; bi < nb; bi++) { if (Fb[bi] > 0) t[bi] = Fb[bi]; else c[bi] = -Fb[bi]; } stickWarn[nm] = { t, c };
+      }
+    }
+    for (const [nm, k, d, t1, V, dy] of [...CT, ['rudRA', 'dr', 1, tA, VS.VA, DY], ['rudLA', 'dr', -1, tA, VS.VA, DY]]) {
+      const o = { V, alpha: t1.alpha, de: t1.de, dyn: dy }; o[k] = d; const r = A(nm, o);
       // G1836 (DMG-D2b, dm14): THE UNSYMMETRICAL TAIL LOAD (23.427(b), as recalled - A0 to open it): 100 % of the
       // symmetrical case's stab load on one side, 100 - 10 (n - 1) % (at most 80 %) on the other. Without it nothing
       // loaded the stab's centre section (the rear spar across the fuselage, HR-HR): its yield sat on the floor and an
@@ -1123,7 +1141,7 @@ function* genCertifySteps(def, opt) {
           const F2 = Float64Array.from(r.raw);
           for (let i = 0; i < nN; i++) if (Sn[i] && sd * def.nodes[i].p[2] > 0.01)
             for (let j = 0; j < 3; j++) F2[i * 3 + j] -= (1 - pct) * (r.raw[i * 3 + j] + (j === 1 ? def.nodes[i].m * 9.81 : 0));
-          for (let i = 0; i < F2.length; i++) F2[i] *= GEN_CERT.dynCtl;
+          for (let i = 0; i < F2.length; i++) F2[i] *= dy;
           put(nm + (sd > 0 ? 'uL' : 'uR'), genCertForces(flight, genCertRelieve(def, F2)));
         }
       }
@@ -1350,7 +1368,23 @@ function* genCertifySteps(def, opt) {
            sink, dropNz: drop ? drop.nz : null, flownNz: flown ? flown.nz : null, flownReached: flown ? flown.reached : null,
            Ft, Fc, byT, byC, names, cases, speeds: VS, aero, nw: ground && ground.nw != null ? ground.nw : null,
            ms: { flight: tF - t0, bench: tB - tF, drop: tD - tB, total: tD - t0, cases: msC, frames: GEN_CERT_HOOK.steps - s0 },
-           ...(Object.keys(unconv).length ? { unconv } : {}) };
+           ...(Object.keys(unconv).length ? { unconv } : {}),
+           ...(Object.keys(stickWarn).length ? { stick: genCertStick(def, stickWarn, Ft, Fc) } : {}) };
+}
+// WS-557 ('reg'): THE STICK CAN BREAK IT - the members the harsh elevator (full at V_D, x dynCtl) would load past their
+// certified ultimate (1.5 m u x the envelope): { n, worst: [[beam, ratio, case, 't'|'c'], ...] } the 12 worst. A warning on
+// the sheet, never a limit
+function genCertStick(def, W, Ft, Fc) {
+  const K = GEN_CERT, out = [];
+  for (const nm of Object.keys(W)) for (let bi = 0; bi < def.beams.length; bi++) {
+    const b = def.beams[bi], u = 1.5 * K.m * (b.seam ? K.uFit : K.uMember);
+    if (Ft[bi] > 0 && W[nm].t[bi] > u * Ft[bi]) out.push([bi, W[nm].t[bi] / (u * Ft[bi]), nm, 't']);
+    if (!b.tens && Fc[bi] > 0 && W[nm].c[bi] > 1.5 * K.m * K.uMember * Fc[bi]) out.push([bi, W[nm].c[bi] / (1.5 * K.m * K.uMember * Fc[bi]), nm, 'c']);
+  }
+  out.sort((a, b) => b[1] - a[1]);
+  const seen = new Set(), worst = [];
+  for (const r of out) { if (seen.has(r[0])) continue; seen.add(r[0]); if (worst.length < 12) worst.push([r[0], +r[1].toFixed(3), r[2], r[3]]); }
+  return { n: seen.size, worst };
 }
 // THE ENVELOPE from the cases (each { t, c }: every member's peak at limit, tension and compression), in the cases' own
 // order (byT / byC: the governing case's index in `names`). G1890: its own function - the evidence re-reads it with a
