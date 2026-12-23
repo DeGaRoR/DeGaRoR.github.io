@@ -1,0 +1,492 @@
+=== PROGRAMS ===
+GATE PROGRAMS
+  ok   1 the first frame links nothing the compile step did not (22 programs warmed)
+  ok   1 CONTROL: the old warm-up (RGBA packing, per side, no lights) leaves the shadow pass its own programs to link  (8 depth programs on the first frame)
+  ok   1 a point light's shadow (distance programs) is warmed too
+  ok   1 a caster switched off by distance (userData.mayCast) has its depth program warmed: its shadow coming on links nothing (0; CONTROL without the flag: 1)
+  ok   1 the warm-up's stand-ins leave the casters where they are (11 stand-ins; none of the casters' listeners fired)
+  ok   2 two boots key the same programs  (22 programs)
+  ok   2 two boots link the same sources  (22 links)
+  ok   2 no program key or source carries a uuid
+  ok   2 no customProgramCacheKey in src/viewer reads a uuid, an id, a clock or a counter
+  ok   3 the rock map's sprite bake and map link each program once  (3 links, 3 distinct)
+  ok   3 a recentre of the rock map re-links nothing  (0 links)
+  ok   3 a kept PMREMGenerator bakes again on no link; a new one after a dispose links again (three's rule the kept one avoids)  (2 / 0 / 2 links)
+  ok   3 bakeHangarEnv keeps its generators (envGen), none made or disposed per bake
+  ok   4 aa_resolve, post_fx and clouds publish warmList()
+  ok   4 the roll-out's compile step warms the depth variants in the lit scene and every listed pass
+  ok   4 the shed's boot compile warms its depth variants and the passes (compileDepthVariants(hangarScene))
+  ok   4 PMREM warms before the placeholder draw; room and shadow programs warm before the cube bake
+  ok   4 probeLightPadding is found beside probeCompileDress (the dress calls it)
+  ok   4 probe compile uses cube visibility/layers and restores every field even on failure
+  ok   4 nothing else in src/viewer declares PROG_WARM
+  ok   4 shader_warm.js ships before app.js
+  ok   5 pattern overlay rebuilds retain their warmed programs  (3 / 3 / 3 / 3)
+  ok   5 the phone's bare field (WS-391) asks for no ribbon and links nothing  (0 links)
+  ok   5 control: releasing every pattern holder makes the same programs link again  (3)
+  ok   6a every gl.linkProgram has a row, numbered as the recorder numbers its link events  (11 rows, 11 links)
+  ok   6a every row is a three.js program (type, name, key) and every live three.js program has its row  (11 live programs)
+  ok   6a a row's fingerprint and sizes are those of the very source its link compiled
+  ok   6b the inline form (userData.progOwner in the constructor) and PROGRAMS.own() both name the material's programs
+  ok   6b a clone is its source's (Material.copy carries userData)
+  ok   6b a material with two owners gives its program both
+  ok   6b two materials on ONE program: both owners, and the census counts 2 holders under 2 names (three writes the first one's name into the source)  (crate / barrel)
+  ok   6b an undeclared material's programs are UNOWNED, and counted  (1 unowned: MeshPhongMaterial)
+  ok   6b the shadow pass's depth programs are owned by the casters they are warmed for  (4 depth programs: shadow pass / depth <- town / houses / walls)
+  ok   6a each row says how it was made (compile) and into which target
+  ok   6a the variant is readable: the #defines of three's prefix  (HAS_NORMAL SHADOWMAP_TYPE_PCF STANDARD USE_FOG USE_REVERSED_DEPTH_BUFFER USE_SHADOWMAP ... (11))
+  ok   6a the variant carries the body's axes too: light and shadow counts, tone mapping, output transfer, OPAQUE  (LIGHTS=1.0.0.1 SHADOWS=1.0.0 TONE=ACESFilmic OUT=sRGB OPAQUE)
+  ok   6a every lit program has its light counts; a depth program (drawn into a shadow map) has no tone mapping; every text was read when the table was asked  (11 texts read)
+  ok   6a the log has one prog event a program (owner, fingerprint, step) joined to its link event by number
+  ok   6f the first frame links nothing more; each program it draws with has its first draw logged, none before it was ready  (9 drawn of 11)
+  ok   6c declared or not: the same program keys and the same sources (the owner is in neither)  (11 programs)
+  ok   6c no owner string in any key or source
+  ok   6d a program first made by a frame is LATE: made in a render, owned, with the object that drew it  (render world/pier/lamp)
+  ok   6d a late program nobody declared is unowned, and the row still says which object drew it  (world/pier/stray)
+  ok   6d a depth program the warm-up missed is named as the shadow pass's (made in the shadow pass)  (0 late depth)
+  ok   6e a link the driver finishes after 3 polls: last seen pending and first seen ready are the times three asked  (1030 / 1040)
+  ok   6e with the registry the context is asked exactly what it is asked without it (no status poll, no getError added)  ({"linkProgram":7,"getProgramParameter":28,"poll":28})
+  ok   6e a progready event a program: ms since its link, the last pending time, how it was seen
+  ok   6e awaiting(t): the programs submitted and not yet seen ready at t
+  ok   6f a program a draw WAITED on is flagged with the ms, its readiness ended by that status query, and the recorder's linkwait event names it  (9 held draws, 40 ms each)
+  ok   6h a program's FIRST USE has its cost: from three's first status query of it to the switch (here the 40 ms its link held the draw)  (9 first uses, 40 ms)
+  ok   6h the frame's new GPU data is an event: the buffers created, their ms and KB (the calls themselves unchanged)  ({"at":"loop","tex":[2,0,0.5,0],"buf":[4,8,1],"sub":[0,0],"mip":[0,0],"geo":0,"texNew":0})
+  ok   6h the next frame, which makes nothing new, logs no program and no GPU-data event
+  ok   6i ?recup=1 wraps the three needsUpdate setters (BufferAttribute, InterleavedBuffer, Texture)  ([true,true,true])
+  ok   6i the scenes kept for the naming are the 64 drawn most RECENTLY (70 bakes kept alive, then two more: the last drawn first, the oldest bake dropped)  (64 kept)
+  ok   6i the wrapped setters still do three's own work (the versions move as before)  (96 / 96)
+  ok   6i an attribute rewritten every frame: its mesh, its material's owner, every frame, its bytes, its content CHANGED  ({"kind":"attr","what":"position","owner":"terrain / island ground / splat","at":"world/wing","name":null,"site":"Object.run@_progid_check.js:234 < Object.<anonymous>@_program_check.js:279","dim":"24 x 3 Float32","marks":96,"frames":96,"per100":100,"KB":0,"MB":0,"sampled":2,"unchanged":0})
+  ok   6i a table texture marked every frame with the same bytes: named by the material that holds it, and flagged UNCHANGED  ({"kind":"tex","what":"userData table","owner":"town / houses / roofs","at":"world/town/roof","name":null,"site":"Object.run@_progid_check.js:234 < Object.<anonymous>@_program_check.js:279","dim":"64x64 data","marks":96,"frames":96,"per100":100,"KB":16,"MB":1.5,"sampled":2,"unchanged":2})
+  ok   6i an attribute marked once is counted once  (1)
+  ok   6i an object marked three times a frame is three marks and ONE upload a frame (its bytes once)  (288 marks, 96 frames, 1.5 MB)
+  ok   6i an object no scene holds still says who marked it (the caller of the setter, at its first mark) and what it is  (Object.run@_progid_check.js:235 < Object.<anonymous>@_program_check.js:279 | 64x64 data | 24 x 3 Float32)
+  ok   6i the GL's own count: the attribute three re-uploads every frame has its row by its ARRAY - made once then updated in place, every frame, its owner, and the game's function that asked for the render  ({"kind":"buf","call":"bufferData+bufferSubData","what":"position","owner":"terrain / island ground / splat","at":"world/wing","site":"Object.run@_progid_check.js:228 < Object.<anonymous>@_program_check.js:279","dim":"Float32Array 72","calls":97,"frames":96,"per100":100,"KB":0,"MB":0})
+  ok   6i a raw GL upload (no three object, no setter) has its row too: its calls, its bytes, and who called  ({"kind":"buf","call":"bufferSubData","what":null,"owner":null,"at":"not in a drawn scene","site":"Object.run@_progid_check.js:236 < Object.<anonymous>@_program_check.js:279","dim":"Float32Array 1000","calls":96,"frames":96,"per100":100,"KB":4,"MB":0.4})
+  ok   6i the GL table says how much of its bytes a drawn scene could name  (0 of 2.4 MB, 8 rows named)
+  ok   6i the table says how many frames it covers and how much of the bytes it could name  (96 frames, 1.5 of 5 MB)
+  ok   6i ?recup=1 never walks a scene during the frames
+  ok   6i ?recup=2: an object gone from the scene before the table is asked keeps the owner a walk gave it, in both tables  (terrain / island ground / splat @world/shortlived)
+  ok   6i ... and each walk is an event with its ms (the diagnostic's own spike, named as such by the ledger)  (2 walks)
+  ok   6i without the switch the setters are three's own and no table exists
+  ok   6i the saved log carries the table (null without the switch)
+  ok   6a three point lights that cast nothing read LIGHTS=1.3.0.0 / SHADOWS=1.0.0 (the text indexes pointLightShadows[ 2 ] in its unrolled loop: that is not a count)  (LIGHTS=1.3.0.0 SHADOWS=1.0.0 TONE=ACESFilmic OUT=sRGB OPAQUE)
+  ok   6j a frame whose work reached 50 ms logs its laps once (the frame's start, then each lap's slot in order); the shorter frames log none  (1 events, 4 laps)
+  ok   6j each lap carries the time it ended: the mirror's window is [start, +30], the render's the 31 ms after it  (30 / 31)
+  ok   6j ?reclaps=4: one short frame in four is kept for the steady census - the log's `laps` table, [work, then the laps] a row; no event, nothing allocated in the frame  (3 of 12 frames)
+  ok   6j by default the census keeps one frame in 256 (none of three)
+  ok   6g ?progid=0 leaves the page unhooked: the same links, keys and program switches on, off and lite  (11 links, 2000 switches)
+  ok   6g the registry's own cost: the hash of both sources a link, an owner look-up a compile that made programs  (0.186 ms a program (62 KB of GLSL, 2.9 ns a char); 2 owner look-ups; warm + 200 frames: on 84 ms, off 71 ms, lite 70 ms)
+  ok   6g ?progid=lite: no source hash, no defines; the sizes and the owners stay
+  ok   7 the scan finds the game's material sites (src/ and the shipped generators)  (388 sites in 92 files)
+  ok   7 every material site declares its owner (userData.progOwner, MATLIB's owner argument, or a declaration just after)  (379 declared, 9 tagged)
+  ok   7 every owner reads feature / system / variant, its feature one of the table's (24)
+  ok   7 the sites declared by a tag (a comment: the owner is set where the scanner cannot follow) stay few, and are listed  (viewer/flown_bake.js:851, viewer/flown_bake.js:852, viewer/hangar.js:1786, viewer/parked.js:1423, viewer/parked.js:1424, viewer/shader_warm.js:94, viewer/shader_warm.js:94, viewer/workshop.js:131, tools/_hangar_gen.js:305)
+  ok   7 no file puts progOwner into a cache key, a material name or a shader
+  ok   9a the scan finds the game's Worker sites (src/ and the shipped tools)  (11 sites in 10 files)
+  ok   9a every Worker is made with a name (new Worker(url, { name: 'feature / system / what' }))  (garage / bench / checks and the performance sheet | terrain / flown ground / bake | town / houses / texture array pack | town / houses / builder | ui / map / paper edge | fleet / parked aircraft / decimate | terrain / rock bias / island bake | terrain / rock ring / chunks | terrain / rock ring / map tiles  | aircraft / flight physics / sim host | garage / readouts / energy and balance)
+  ok   9a every worker's name begins with one of the table's features
+  ok   9b the page's Worker is wrapped, on the same prototype
+  ok   9b new Worker() gives the page's own worker object, made with the very arguments of the site (one argument stays one)
+  ok   9b a message is passed on untouched: the same object, the same transfer list, the same return
+  ok   9b the site's handler is still its own: read back as set, called once a reply with the worker as this, its return kept
+  ok   9b terminate() reaches the worker each time it is called
+  ok   9b the header lists the workers by name (a site without a name reads UNNAMED), without the buckets  (town / houses / builder | UNNAMED)
+  ok   9b a worker's row: made, first sent, last reply, ended; sent, received, the most requests out, the main thread's ms in its handler  ({"n":1,"name":"town / houses / builder","t":1000,"end":5100,"sent":2,"received":2,"handlerMs":20,"handlerMaxMs":20,"open":0,"maxOpen":2,"firstSent":1000,"lastReply":5000,"cut":false,"bucketMs":250})
+  ok   9b its traffic in 250 ms buckets: [bucket, sent, received, handler ms, still out]  ([4,2,0,0,2,6,0,1,20,1,20,0,1,0,0])
+  ok   9b a worker that never spoke has an empty row
+  ok   9b made and ended are events (ended once, however often terminate is called)
+  ok   9b a reply whose handler held the main thread 16 ms or more is an event, by the worker's name (the quick one is not)  ([[1600,"wkmsg",20,"town / houses / builder"]])
+  ok   9b a handler set to null is null on the worker
+  ok   9b ?recwk=0 leaves the page's Worker untouched, and the log says null
+  ok   9b ?rec=0 leaves the page's Worker untouched, and the log says null
+  ok   9c a step that ends with the reply of a worker it had a request out to: bound by that worker, by name  (it ended with a reply of town / houses / builder (a request out for 8 of its 8 s; replies are timed to 250 ms))
+  ok   9c a worker in constant traffic is at every step's end: it is listed, never named as the bound  (main thread busy 0 s of 4; no program awaited; network not recorded; workers: aircraft / flight physics / sim host (a request out 4 s, 16 replies, constant traffic))
+  ok   9c a step no worker was out for says so  (main thread busy 0 s of 3; no program awaited; network not recorded; no worker had a request out)
+  ok   9c the timeline has a lane a worker and the slow reply handler among the named tasks  (worker 01: town / houses / builder | worker 02: aircraft / flight physics / sim host)
+  ok   9c a log without the table still says "workers not recorded", and proves nothing
+  ok   10a without the switch: no table, no chain  (30 queries for 40 frames (the whole frame's, 3 frames in 4))
+  ok   10a without the switch a frame opens at most one query  (30)
+  ok   10b the chain never nests a query (each ends before the next begins)  (268 queries begun)
+  ok   10b one frame in 4 is timed pass by pass and its row is kept  (16 frames, labels: world | scene | hud | mirror | render | shadow | other | clouds march | scene pass | clouds overlay | aa resolve | post)
+  ok   10b each pass gets the GPU time spent between its boundaries (the mirror 6, the clouds' march 2, the scene pass 14 with the shadow maps' 3 apart, overlay 1.5, resolve 4, post 0.5)  (world 0.4, scene 0, hud 0, mirror 6, render 0, shadow 3, other 0.35, clouds march 2, scene pass 14, clouds overlay 1.5, aa resolve 4, post 0.5)
+  ok   10b the laps without a mark are their slot's (world 0.4, other 0.1 + 0.25, scene and hud 0); a slot that never had a segment is not a column  (world | scene | hud | mirror | render | shadow | other | clouds march | scene pass | clouds overlay | aa resolve | post)
+  ok   10b each segment keeps the draw calls of the render that returned in it
+  ok   10b the passes sum to the frame (31.75)  (31.75)
+  ok   10b the header counts them, and the whole-frame coverage does not drop (a pass frame's gpu is its sum)  ({"every":4,"frames":16,"lost":0,"disjoint":0,"segMax":14,"lostBy":[0,0,0,0,0,0,0]} coverage 0.95)
+  ok   10d tools/gpu_passes.js: the passes by median, the largest first, their sum beside the whole frame's  (scene pass 14, mirror 6, aa resolve 4, shadow 3, clouds march 2, clouds overlay 1.5, post 0.5, world 0.4, other 0.35, scene 0, hud 0, render 0)
+  ok   10d its text names the passes
+  ok   10c another module's timer on a pass frame spoils that frame (counted: lost, rogue), the chain is closed first  (lost 1, rogue 1, nested 0)
+  ok   10c no row of a spoiled frame is kept
+  ok   10c the lost frame says why (lostBy.foreign)  ({"segments":0,"noQuery":0,"open":0,"broken":0,"empty":0,"ring":0,"foreign":1})
+  ok   10e seventy renders under the post mark lose no frame (the shadow map's wrapper splits a segment only inside the scene pass and the unmarked laps)  (lost 0, kept 9, the most segments in a frame 14 of 128)
+  ok   10e those renders add no segment, and the cap is far above a frame's count  (14 of 128)
+  ok   10e the shadow maps of the scene pass keep their own segment (3), the mirror its 6, the post mark its seventy draws  (shadow 3, scene pass 14, post draws 70)
+  ok   10e a frame over the cap is dropped whole and counted under lostBy.segments  ({"segments":3,"noQuery":0,"open":0,"broken":0,"empty":0,"ring":0,"foreign":0})
+  ok   10 the switch is ?recgpu=pass[:N] and the chain's state exists only under it
+  ok   10 aa_resolve.js marks its six passes
+  ok   8a POLL-GAP: a program first seen ready with no poll in the 2 s before is an upper bound (sure part 0 s, ranked by it), a polled one keeps its pending time  ({"b1":{"n":1,"who":"test / blind / never polled","submit":1,"pendingUntil":null,"ready":101,"via":"poll","pendingS":100,"bound":true,"surePendingS":0,"blindS":100,"shareS":0,"crowd":null,"kb":2,"ctx":"compile","step":"garage:world","drawn":null,"waitMs":null},"b2":{"n":2,"who":"test / seen / polled","submit":1,"pendingUntil":5.7,"ready":5.8,"via":"poll","pendingS":4.8,"bound":false,"surePendingS":4.8,"blindS":0.1,"shareS":4.8,"crowd":0,"kb":2,"ctx":"compile","step":"garage:world","drawn":null,"waitMs":null}})
+  ok   8a ...its queue share counts only its sure part, and the text prints it "<=" with the reason
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+=== COMMITHYGIENE ===
+note: 9255 commit(s) since origin/master (merge-base 099066c8f)
+  FAIL built file(s) in source commit 2a02cbf17 "TAXI-HOME (built, on Pilot's TAXI-HOME STOP fefe7ff2c): index.html, de": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/tools/flight_core.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 2aa7c2bb3 "PLAY-PLAN (built, on master 5bc7de1c9): index.html, dev.html, sw.js, v": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit ee371491a "HOME-DERELICT (built, on bda599c08 (L38a + HOTFIX 4)): index.html, dev": flyDiy/career_core.9aefed9d.js, flyDiy/career_core.f5905185.js, flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/tools/flight_core.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit bda599c08 "HOTFIX 4 phone import: the divider band (phDiv, z 48) lay over the sav": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 2a3e6699d "Revert "train L37b: merge origin/claude/ready/float-deck" - PROCURE (f": flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 20d19379d "Revert "train L37a: merge origin/claude/ready/real-figures-3"": flyDiy/career_core.4f7bd4d0.js, flyDiy/career_core.83a514a5.js, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 5bc326f4f "HANGAR-VIEW C (built, on e79a114d8): index.html, dev.html, sw.js, vers": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 3a2ac346d "Revert "train L36d: merge origin/claude/ready/home-layout"": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/tools/flight_core.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 2acfd0504 "HOME-LAYOUT (built, city pack): index.html, dev.html, sw.js, version.j": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 6d1b2e108 "train L35d: Communications (comms-section 096ce99e6) taken back out - ": flyDiy/career_core.1fc890d0.js, flyDiy/career_core.2063356a.js, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit a73acaf86 "Draft: retain warmed pattern programs across route rebuilds": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit fb0ca68c9 "RETRACT GR Catalina v2 (built, WIP): index.html, dev.html, sw.js, vers": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 7614177a4 "TANK-FIT 16: gated on L30a (21 pass; TECH NODUMMY HANDLE BENCHTIME as ": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/tools/flight_core.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit e95761268 "WINDOWS-FREE (built + parked cook) on master 20a534e89": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 233cc76da "Spitfire groundwork: a truly elliptic planform, the Merlin 66, side ej": flyDiy/career_core.1b62cb44.js, flyDiy/career_core.9d479eec.js, flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/tools/flight_core.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 75b2b0ec7 "Moth matched in the user's order (prop datum); cowl fitting tools; pro": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/tools/flight_core.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit d0437d850 "NEW-SHAPES-1: the method validated on the Stearman and the Tiger Moth ": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit cc1a158ec "NEW-SHAPES-1: the Camel measured to a reference model, and the tools t": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit ea9504d96 "NEW-SHAPES-1: the Camel's own engine - a Clerget 9B rotary (9 cyl, 97 ": flyDiy/career_core.1b62cb44.js, flyDiy/career_core.ec46df72.js, flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/tools/flight_core.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit f92c50be4 "G3444-G3445 HYDRO-TRIM (the user's rulings, 25 Oct): the pilot's stick": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/tools/flight_core.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 4d1071905 "G3440-G3443 HYDRO-TRIM: the stock 172R gets off Wipaire's exact float": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/tools/flight_core.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit fa2416cd0 "G2400: flight_core.js (generated) back to the base - committed by mist": flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 3895ef000 "G2400 FREIGHT-STRAP: the 03:00 CPU slot's reds fixed - FREIGHT / SIMWO": flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit da8bb6bb8 "G2650-G2659 SIM-CLOCK: the one clock as game state - the career's day ": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/tools/flight_core.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 41e72b073 "METLA-RETURN G1190-G1195: the lazy generators after HOUSE_KIT; the tow": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 7ff0f99f1 "LOC-SWITCH G1180-G1182: the location-switch "freeze" was a screen step": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 7d8fed1fb "train 17 (built, midpoint): flight_core.js, index.html, dev.html, sw.j": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/tools/flight_core.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 64507ef47 "G583: THE LOW TIERS, RETUNED (written 2026-09-24 as G570 on a side bra": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 6f4a50637 "G581: THREE DEAD HOUSE DIALS, MENDED (the user's ruling: "the tile siz": flyDiy/dev.html, flyDiy/index.html, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 7cc41147c "G549.1: a revisit is not a defect; a revisit that TURNS BACK is": flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit a4976f761 "the merge's own fixes: the town as a part, and what the new gate found": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/tools/flight_core.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit eb3449303 "G511.7: full conifers, placed - the painted route is correct and canno": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit b5446b722 "G511.6: the boot curve, measured - the town costs 4.4 ms a plot and I ": flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 0ce64b9ee "G511.5: the plot dial and the boot curve - the instrument for a stall ": flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit d6dfcfddc "G511.4: a premises with no renderer said nothing at all": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 25b1df3b5 "G511.3: no tree is a fixture - the town plants nothing of its own, and": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/tools/flight_core.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 257254024 "G523: THE WORLD SHIPS - Jolene leaves the gitignored bench/ for media/": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit c8f0e72c1 "G511.2: houses in the carriageway, and the forest the user drew on a s": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/tools/flight_core.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit d14070336 "G511.1: THE GAME HAD NEVER DRAWN A RECORD TREE, and four things the us": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 7f7f14d37 "G506.1: the brace that turned a gate off - GATE POSTFX red since G505,": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 76d3bc3a3 "G505.1: `visM` is not a visibility, and the file now says so - F1's th": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 1ba5b4c36 "G460.11.7: the island lake quads take waterH - the DEM's lake level an": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 8acc1782b "G436.9: the clouds' own panel on the flight rail (clouds_ui.js) - pres": flyDiy/dev.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit e08f2d83d "G436.3: the craft's own shadow map (shadow_near.js) - a black second l": flyDiy/dev.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 29fad958f "last builds + bugreports folders": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 55e50c52f "manual commit, volerexploiter and last updates claude flydiy": flyDiy/tools/flight_core.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 1e6e0a453 "G421.1: the eager tables close, and the roll-out waits for the world's": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/tools/flight_core.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 3ec794462 "Updates Monday all": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/tools/flight_core.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit eea5985c9 "G421: the bytes - textures prepped by the bakers, sets that load when ": flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/version.json  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 2bac83623 "G396.4: the base plane flies off the water - composite floats (27 kg, ": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 8cfab1675 "G420: the roll-out screen, and a ring that thins instead of popping (L": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 23507ba2e "G414.4: the sports bench draws on selection - SPORT_GEN's stats.ground": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit a17546725 "G414.3: the derelict's roof slab is one plane (a non-planar ring had f": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 1b55803f1 "G414.2: the engine's map punched (tone contrast x1.1, brightness x1.1 ": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 59b05d431 "G414.1: the cab's windows are the house's glass (reflective, lit on th": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit af0b6608b "G418: the pilot's ground is the SURFACE the aeroplane rides on (ground": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 67ee302df "G396.2 + G396.3: the drawn aeroplane stood 1.7 m from its lattice (the": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit c1bd13a1c "G414: the control towers and the fire trucks - TOWER_GEN (tools/_tower": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit fd4667cbe "G413: the blend - the map's lakes and the bake's rivers between them (": flyDiy/dev.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit bef507643 "G407: the shaders compile in parallel, and the CPU cuts (LOADING S2) -": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit ef6b31eed "G405.3: the hangar shell as-is and its materials as a global library -": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 5f8dc26d7 "G407: water without polygons - every lake flattened in the DEM to one ": flyDiy/dev.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 7f0498856 "G405.2: no blank sign board over a hangar door without a billboard (it": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit d1b43de3f "G406: one level per lake (the mask flooded into components, the surfac": flyDiy/dev.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit ebfa144d6 "G405.1: the hangar shell is hangar.js own - genHangarBuild(exterior) b": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 1aa8d2b0c "G405: the maps as metadata - a terrain-type map derived from class x N": flyDiy/dev.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 26b1dc387 "G406: the loading screen - the garage is FINISHED before it shows (LOA": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit a3303070d "G405: the hangar shells as assets (HANGAR_GEN: the garage three famili": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit c9ac4862f "G401.1: the diamond centre - the infield layers 3 cm apart with polygo": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit a8f6b17db "G401: the lot laws - one ground per category (residential: fence, gate": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 61c7bf877 "G400: impostors to the eye - the fill ungated from the woodland (the i": flyDiy/dev.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 1de54c041 "G393.3: the sports ground is a SITE (VILLAGE_GEN theme: the ball park,": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit ce5732f68 "G398: the island's own ground - the bench's stack baked to an unlit al": flyDiy/dev.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit dc76d2c0d "G396.1: the card nosed over in the game and not in the gate - the stal": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit f51f87739 "G397: Jolene in the game - the port (W2): dev.html?world=jolene boots ": flyDiy/dev.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 6cbd6f098 "G393.1: finished and mounted - the sports grounds in the premises edit": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit bb67d0c19 "G396: the floatplane is a card (the twin-582 ultralight on floats, nex": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 31cb50d7e "G393: the review answered - categories as data (residential/shed/comme": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit e46e590f9 "G392: the institutions, the signs, the tower, the wing, the sports gro": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 85531e0d1 "sync commit to be clean": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 5351f74ca "The colour ruling: MANAGED + Cineon, as the user tested it; the exposu": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 3176e5eef "W0.5b: the renderer flag (dev.html?tsl=1 boots on WebGPURenderer), the": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 1b90136c3 "W0.5a: three.js r128 -> r186 on WebGLRenderer, the vendor built not ve": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 880dfed13 "mostmly new screenshots, and a few updates": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit e03cfde3d "trees bench": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit fba0616c1 "G222: the tape lines and the fastener lines are the same lines": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit e2375069a "G216-G217: the join audit, and the user's own numbers as the defaults": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 9fe0bdab3 "tail chantier, aircraft shader, mixamo integration": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit e6c865c01 "G213.1: the fabric wing's stiffness set by the integrator's own budget": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 7246cb0ef "G214-G215: the skin is screwed to its frame (painted heads along the r": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 330fe47ad "G213: wings and tails are fabric over a structure, not the fuselage's ": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit f7fcf5f84 "G207: the door gap audited and built (a cut door shrinks by half its s": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit bc0d4506f "G206.3: the lab opens on what the aeroplane wears (the fuselage's fini": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit f3e1002c0 "G206.2: the pane has an edge — the acrylic's thickness extruded off ev": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 4537577d7 "G206.1: the cabin is darker than the day — an `inside` fact per sectio": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 3095dd2da "G206: the materials pass — the glass is TWO DRAWS (a multiply companio": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit f10948e0f "autopilot revamp + test archetypes": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 0593dc760 "major working session on archetypes and options for planes. All archet": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit e9a024a05 "G185: the biplane — a second plane, a cabane, a truss of struts and wi": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 2bfbaa4f0 "G184: the fleet retires, external assets leave the repo, stale benches": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit a9a91f6b3 "G182.1-G182.2: the tank's look moves to the FINISH tab, and it is per ": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 905af2709 "finish fuel tank and batteries, deformation fixes, double boom, wing m": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 88d3c6d5e "G179: twin-boom spec session 3, cut 1 — the twin booms (wing-rooted tu": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 4922ed5be "G177: twin-boom spec session 1 — the engine block + aim, the glazing s": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit f11665ef3 "G175-G176: the tiles come home, the archetype bench grows to seventeen": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit c6a0bf938 "G171-G174: the wheel vs the fitting, the naked frame flies naked, V/T ": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit ff5d9da82 "G169-G170: the left bar back, the taxi that reaches the runway, the st": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit c7b65aa6c "G101: the balance chart — the code": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit ce0178130 "G100: the CG as a function of fill — one door for a fuel state, the sl": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 5e82320a9 "G99 UI: the tanks, drawn, moved and read — the energy arc's visible ha": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 21746e9a0 "Rebuild index.html and dev.html for G158-G160": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit d244cabfd "G158-G160: the propeller ceiling, the light airframe, and a registrati": flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit a7019227e "G157: the amateur radials, and an inline engine drawn sideways": flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 42c8c0f75 "G156: the engine braces are paintable, and the colours are remembered": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit da55d29b6 "G154-G155: the cowl follows the engine, and the exhaust outlet is plac": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit e361aab31 "G150-G153: the friction pass — sweep-30 ruled, the aeroplane taxis out": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 60fbe49f0 "G149: externalize the assets - media/ store, multi-file artifact, ceil": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 628c68535 "night update befoire file split": flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 64e922bd8 "big updtae, mostly fixes, hangar new, etc": flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit c7a065cc7 "bug fixes and fedback. Per part livery editor, Quality and architectur": flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 7dab72757 "big progress flydiy, accessories, paint, uI revamp, fuel systems, ligh": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 1c03fe6e7 "massive flysiy progress; hangar, flight physics, UV mapping, etc.": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 00d2c9bf7 "integration of the cage into the game, big milestones. New aurplanes c": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 03854794e "G51: the overlay view, and the third wheel is measured": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 3b9708122 "G49: the fuselage knobs are measured — the join reads the cage's own a": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 679a4f09d "G48: the measured rows actually arrive — the join writes sectioned key": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 83fe8a037 "G47.2a: the fuselage flies its sections — multi-material meshes split ": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 075b4d113 "G47.1: ROLL OUT & FLY flies what you designed — an open editor exports": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 40aaf792a "G47: the visual sits on its wheels (CG-relative calibration), shows it": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 587b5fe31 "G46: the aeroplane you built is the aeroplane that flies — the cage vi": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit cb732c823 "G45: THE JOIN — the declared table, and the first design->fly turn (bu": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 66dc3285a "G44.2: the horizon roll-off — outdoors unfogged, the ground curves und": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 647d1449b "G44: the 4k sky, and the quick runway out the door": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 67a35a805 "G43: the wing panels loft at the centre's own density (NAF 9 -> GEN_AF": flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 6de684ad4 "G42: roughness told the truth (value-exact EXR conversion), and the ce": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit d0429d335 "G41.2: world math under the mount — the sight line rides the aeroplane": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit eaae9a99a "G41: the part system — a material library over the whole hangar, alps ": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 6d09867df "G40: the wall wardrobe — six sets on metric world-aligned UVs, and the": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit c95358cc0 "G39: the orbit is smoothed — input writes targets, the loop eases — an": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit bb319c02f "G38: one material recipe for every part in the editor, and the wing we": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit e35985c17 "G37: the orbit centres on the build, and the hangar floor wears the sc": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 838a8fe55 "G36: one renderer — the cage build moves into the game's own scene, th": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit c856d1818 "G35.4: the room's own ambient — PMREM bake + sRGB output while the han": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit e8932d996 "G35.3: the room speaks PBR — Lambert understudied by Standard while th": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 7e12c9624 "G35.2: the backdrop sits on the gear plane, and the hemi yields to the": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 254813896 "P3 opens: the cage editor embeds in the game, the old panel archived (": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit bbe4918f0 "engine bench: the electric (G25) — three styles dressed, torque physic": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit d7aaffc58 "integration of cowl and drivetrain": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 1cc60157e "progress": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 1ff16faa8 "more options in flydiy for the tail and visuals Vivarioops new gene": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 73857d970 "save/export/import": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 003335cde "flydiy editeur amélioré et perception sur vivarioops": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 55866fb07 "progress flydiy and vivarioops": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 54fa385b8 "flydiy editor and vivarioops geometry fixes phase": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit c93098386 "vivarioops progress and flyfiy pbr": flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 317493965 "flyDiy: cull the tree field, and a gate that proves it": flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit e7b293504 "big locomotion revamp on vivarioop and progress on fly diy": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit a0791237b "flyDiy: world W12 — stage 5 cliffs: strata terracing, the pipeline is ": flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit d0d588307 "flyDiy: world W11 — spawn at any aerodrome, chainable legs": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 15da8a42f "flyDiy: world W10 — AP reads aerodromes: fly between the towns": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 127637ad0 "flyDiy: world W9 — stage 4 aerodromes: town fields + fly-in strips": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit a33a3f91a "flyDiy: world W8 — terrain colour pass: upland palette + veg mottling": flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 46f72514f "flyDiy: world W7 — domain warp: the landform character pass": flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit fd13d408f "flyDiy: world W6 — domain growth 9->24 km, the proceduralness test": flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit b771f6e81 "flyDiy: world W5 — stage 3: settlements, roads, bridges, buildings": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 8e98e237b "flyDiy: world W4 — stage 2 biomes: surface classifier, species forests": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit e9e32d41d "flyDiy: world W3 — water rendering: river ribbons, lake surfaces": flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 05696a301 "flyDiy: world W2 — stage 1 hydrology: rivers, lakes, HYDRO gate": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit b0c76a1e1 "update": flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 8bd973bc7 "flyDiy: flexbody E — PA-18 Super Cub fiche flies flapped circuits, car": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit ddf2d7535 "flyDiy: flexbody D — flaps rigged, full interior baked, payload v3": flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 2237d90de "flyDiy: flexbody port B — viewer skin transplant + bSkin toggle": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 4e3c6d0a9 "flyDiy: flexbody port A — codec into core, PA-18 payload + MODELS buil": flyDiy/dev.html, flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 5c06b6b7f "flyDiy: UI trim — two thin bars, responsive, aircraft dropdown, on-dem": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 1755b6a6b "flyDiy: whole fleet gated in crosswind; slip-trim closes the last offs": flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 08cc2ccc3 "flydiy flexbody branch not integrated yet and vivarioops food update": flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit c45f1f713 "flyDiy: session 3 — wind & gusts, course-over-ground guidance + WIND g": flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit f9cee19c8 "flyDiy: session 2 — high-lift devices (flaps/flaperons) + FLAPS gate": flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 7119cb3f9 "flyDiy: session 1 — ground effect (McCormick per wing strip) + GE gate": flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit c2a66e06d "flyDiy: chinook stands on its tail now, drone gear un-latches, runway ": flyDiy/index.html, flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit e2a8f3165 "flyDiy: HANDOVER rewrite (roadmap w/ hook anchors), drop dead M1 globa": flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 991bcbe09 "flyDiy: port golden-hour graphic redesign into the split viewer": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit acb82cf6a "flyDiy: split viewer into src/viewer parts, vendor three.js, self-cont": flyDiy/dev.html, flyDiy/index.html  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 968c16c52 "flyDiy: split flight core into src/core parts, node build generates fl": flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  FAIL built file(s) in source commit 88cd9b909 "cybernetic experiments, fly diy, progress on vivarioops core engine": flyDiy/tools/flight_core.js  -> move them to a separate "(built)" commit
+  185 finding(s)
+GATE COMMITHYGIENE: FAIL
+(exit code 1)
+=== WATER ===
+1. PARITY - the shipped GLSL against world.waterH
+PASS the world exports sea / setSea
+PASS setSea made 32 trains (the uniform array holds 32)
+PASS a sea point found on the analytic world
+PASS 3000 samples, t up to 1e5 s: max |waterH - gerstnerJS| = 1.09e-11 m (at t 78517)
+PASS the Gerstner GLSL stays inside the transpiler's subset
+PASS the GLSL is the reduced-phase form (cos(k d - phase), phase = mod(om t - ph, 2 pi))
+PASS one wGerstnerH in water.js, spliced into both stages from the one string
+PASS 30_solver.js publishes its clock (get t)
+PASS app.js hands the solver's clock to WATER.setTime after the step (sim.t, or the drawn pose's time: G1100)
+PASS no trains: 0
+PASS the felt band: 8 trains felt (the swell band, L >= 0.75 L), 24 drawn as slope only
+PASS waterH is the felt band, not the sum of all 32 (the two differ)
+PASS the two-train sea is felt whole
+PASS the golden: setWind([3,0,4]) draws 32 trains, A 0.0900 L 10.000, FNV 63eccad3 (pinned 63eccad3)
+
+2. THE RULES
+PASS one onBeforeCompile assignment in water.js (1)
+PASS ATMO.inject(sh) is the hook's first statement
+PASS nothing interpolated into the hook's GLSL (the cache key is the hook's source)
+PASS the uniform arrays hold 32 trains
+PASS seaFrom at 30 m/s: 32 trains <= 32
+PASS render_world.js lifts the patch on the GPU (the CPU loop is the no-shader path only)
+PASS the far plane is at the level on every tier (the stock tier steps under the wavy patch only while it is up)
+PASS the buoys and the patch read the shader's clock (the solver's)
+PASS the sea, the patch and the lakes take the one material with their body attribute
+PASS the coast and lake fields reach the water
+PASS the wind reaches the water (setWindVis)
+PASS build.js lists water.js before render_world.js
+PASS dev.html carries water.js
+PASS five samplers of its own: uWSdf, uWCalm, uWDetail, uWInter, uWMirror
+PASS the mirror reprojection (?mirrorrp=1): one sampler (the capture depth) under #ifdef W_MIRRP, defined only with the switch, off by default; only the frames that reuse a capture read through its depth
+PASS the interaction slot (setInteraction) exists and the shader reads it
+
+3. THE LAWS
+PASS preset sea: abs 0.46/0.36/1.28 opa 2.17 sct 0.010/0.014/0.004 wave 1 detail 1 depth 14 m
+PASS preset lake: abs 0.55/0.72/2.70 opa 1.56 sct 0.001/0.001/0.000 wave 0 detail 0.55 depth 4 m
+PASS preset river: abs 0.40/0.34/1.11 opa 1.71 sct 0.009/0.011/0.004 wave 0 detail 0.35 depth 1.5 m
+PASS preset premises: abs 0.46/0.36/1.28 opa 2.17 sct 0.010/0.014/0.004 wave 0 detail 0.7 depth 6 m
+PASS clear water is blue (0.0010/0.0063/0.0303)
+PASS a muskeg lake is near-black (0.0011/0.0011/0.0005)
+PASS a bloom is green (0.0022/0.0080/0.0033)
+PASS a silted river is milky (0.0696/0.1409/0.0944)
+PASS the sea upwells under 2 %, green over blue - no lagoon (0.0105/0.0138/0.0042)
+PASS every body is three constituents (cdom, chl, sed)
+PASS the mirror replaces the IBL only where the capture has something, its colour un-premultiplied (alphaToCoverage resolves to a partial alpha)
+PASS the capture is multisampled (its depth texture a resolve: the clouds' composite samples it while drawing into it)
+PASS the capture hides the water, reuses the shadow maps, restores the target and the background
+PASS the capture draws the sky dome at the mirrored eye first (and hands it back to its parent)
+PASS app.js hands the world's sky dome to the capture
+PASS the sky pass makes the dome VISIBLE for its own draw (opts.hide had already silenced it) and puts it back
+PASS Bruneton's mean Fresnel is applied AFTER the mirror's mix (the probe and the capture dim alike)
+PASS the mirror API, 'off' by default (the GRAPHICS row hands its own: G2830)
+PASS the mirror's clock is real seconds (never a count of calls)
+PASS the mirror is projected from the undisplaced position (never the faceted one)
+PASS the slope walks the POINT on the water (the mirrored eye's reflected ray back to the plane), never the capture's uv
+PASS the mirror's plane rides uWMirror4.w (the walk needs it) and the walk is capped at 15 % of the view distance
+PASS a 'periodic' mirror fades out with altitude (full to 500 m, gone by 900 m) - never a cliff; an ON (live) one has no ceiling, an AUTO one fades like master (G2830)
+PASS the re-capture distance scales with the eye's height (3 m at the dock, 5 % of the altitude above it)
+PASS the walk over 2000 eyes: flat water gives back the point (0 misses), it stays on the plane (0), it never exceeds the cap (0)
+PASS the eye re-captures at 3 m / 3 deg, a jump (15 m / 12 deg) at once
+PASS GRAPHICS has the reflections row and hands it to the water
+PASS the mirror is AUTO on current, gamer and ultra (the user's ladder, 4 Dec, 4f176f1f8), off on laptop, potato and retro ({"laptop":"off","potato":"off","retro":"off","current":"auto","gamer":"auto","ultra":"auto"})
+PASS the reflections row: sky only / auto / on (three ways, the menu's ON is 'live')
+PASS an unknown reflections value is 'off', never 'periodic' (periodic/off/live/auto)
+PASS AUTO is the ring: no switch over land (the plane kept, the inland dissolve), faded out from fadeFrom to maxAgl; ?wrefl=legacy = master's old AUTO; ON (live): the sticky sliding plane, no ceiling
+PASS app.js hands the water under the eye (null over land) every frame and never switches the mirror off at a shore
+PASS the plane: sea 0, over land 10 s later 0 (kept), a lake 22 m below slides 1.78 -> 24.1 -> 38.2 (never a jump), a pond 507 m below leaves it 38.2, an eye under the kept lake level takes the sea's 0, a cut snaps 5.5
+PASS a water body off the capture's plane keeps the probe (one plane, one body; the slide makes the hand-over a dissolve)
+PASS THE WATER SEEN: seen 1111, hidden 11000, out of view 0000, back 0011 (the answers land two polls late; the capture runs on 1); the queries are freed on leaving live
+PASS a live capture is skipped while the newest answered frame drew no water pixel (the last capture stays bound)
+PASS a context with no occlusion queries answers seen (the capture runs)
+PASS WS-395: the water's draws ask a query only while a capture reads them (a poll in the last second) and never past 512 pending - no pile-up for the first capture after a long stretch without one (asked in the gap 0 (pending 4), pending at most 512, after 3 polls 0, back 0011)
+PASS G2839 SHIPPED: without ?wrefl the ring, the hull's reflection and the shadow are the water (?wrefl=legacy / b / c / bc for the rigs); the hull's uniforms under #ifdef W_HULL
+PASS the hull's sampler and block live under #ifdef W_HULL, defined on the material with the hull (the default; not under ?wrefl=legacy / c) - nothing interpolated
+PASS the ring: full to 1000 m from land and 300 m up, gone by 1300 / 400 m (the fades outside the user's numbers); AUTO's, the default (?wrefl=legacy: none)
+PASS the ring keeps the sky and the clouds in its capture (MIR.ringSky, G2839 (b): one sky within the ring; false = the probe through alpha 0), weighted by height x distance to land
+PASS mirror every N: 30 frames parked capture 30 / 15 / 10 times at N = 1 / 2 / 3 (20 kept), 10 rolling at N = 3; a jump or a turn captures at once; the count comes BEFORE the split capture's parts, which wait (Perf Lead's parked finding, 23 Dec); N = 1 by default (the user tried N3 in flight, 23 Dec: "quite noticeable"; ?mirrorevery=3 = that try)
+PASS the lake's mirror is gone by 105 m from its shore, by 150 m with 'lake reflections: far'; the sea's 150 m stays, and ?mirlakein= is left alone
+PASS lakes keep today's full mirror: a plane over the sea's level is a lake - today's height fade and capture (grass and cover in it), the inland dissolve only
+PASS the aircraft's own reflection only while the mirror is not OFF (OFF = the sky; the shadow stays everywhere)
+PASS the ring's distances to land and water come from the coast and lake fields on the CPU (no terrain queries, no streaming)
+PASS one sky: under the mirror's weight the probe's lobe scales by MIR.skyK (1: today's lobe by default) and its level rises to the capture's (1 / the scene's environmentIntensity under the ring; 1 elsewhere)
+PASS the switch: the sea's mirror off (lakes kept), the hull capture under b, the sea receiving the shadow under c
+PASS perspBounds: no offset = the symmetric frustum, a whole-frame offset the same, the lower-right quarter [0, 0.513] x [0, -0.289]
+PASS the worker's snapshot carries each float's water level and the page takes it (the spray's y)
+PASS the spray never throws from a missing level (the drawn water under the keel)
+PASS the wake's foam (the field's) is drawn on every tier; the whitecaps and the shore's lap stay the full tier's
+PASS sigma^2 grows with the footprint
+PASS sigma^2 grows with the wind
+PASS sigma^2 inside Cox-Munk's total, roughness inside [0.05, 1]
+PASS at 7 m/s: the horizon's sigma^2 0.0388 (roughness 0.44), the dock's 0.00000 (roughness 0.06)
+
+4. THE TILE
+PASS deterministic (64x64, two bakes byte-equal), no NaN
+PASS the bake in steps is the one-task bake byte for byte (64 yields: every row)
+PASS periodic across the seam: mean step 5.56 at the wrap vs 6.32 inside
+PASS zero-mean slope (0.000, -0.000)
+
+5. THE FIELD
+PASS the field's API (stamp / fieldStep / fieldOn), 384^2 texels over 192 m
+PASS the kernel's response is never negative (min 0.0066 on the axis, 0.0260 on the diagonal)
+PASS the kernel sums to zero (-1.8e-9)
+PASS the response is |k| over the band: 0.50 |k| at lambda 31 texels, 1.00 at 12.6, 0.98 at 6.3
+PASS the fine level's highest mode: omega dt = 0.148 at the 1/30 s clamp (< 0.5)
+PASS two levels over 192 m (384 / 96: 0.50 / 2.0 m texels), viscosity 0.04
+PASS the derive pass sums both levels' slopes
+PASS damping per SECOND: a wave's e-fold 8 s, the foam's 2 s (never per frame)
+PASS a stamp displaces h and h_prev together (never a velocity)
+PASS the absorbing rim (0.04 of the box)
+PASS the derive pass writes the slot's encode (slope over [-2, 2]) and the shader decodes the same
+PASS the state is cleared to 0 on first use (not the scene's sky colour)
+PASS the slot is half float (a byte slot cannot hold a zero slope: 127.5 rounds to a tilt over the whole box)
+PASS fieldStep reads the caller's target before its clears and restores it after its passes
+PASS app.js stamps press / ring / foam from the hydro's own numbers
+PASS the wake ribbons are retired (the field carries the wake)
+PASS app.js steps the field at the CG (with its velocity) every frame while a floatplane is over water, on the frame's own dt (G586)
+PASS without hydro the field runs only when the dev panel forces it, something ASKS for it, or the wet body is in contact (each ask expires)
+PASS the ask EXPIRES (half a second) and is read off window.WATER (a bare WATER throws where the layer is absent - GATE UISMOKE caught exactly that)
+
+6. THE SPRAY
+PASS spray.js loads headless: make + the two kinds
+PASS the puff is a heavy drop (gravity 1, grow 1, 0.005-0.012 m), streaked, ringing the water where it lands; a faint mist beside
+PASS droplet: life 0.5-0.9 s, size 0.003-0.009 m, grow 1, drag 0.12, gravity 1
+PASS puff: life 0.7-1.3 s, size 0.005-0.012 m, grow 1, drag 0.15, gravity 1
+PASS mist: life 1-1.6 s, size 0.25-0.45 m, grow 1.3, drag 2.2, gravity 0.1
+PASS the sprite shader splices the log-depth chunks (both stages)
+PASS the sprite shader ends in three's tone-mapping and colour-space chunks
+PASS the sprite is stretched along its velocity
+PASS the sprite is lit by the sun and the sky, alpha-blended (never additive)
+PASS app.js draws the spray through spray.js (both kinds emitted, lit each frame)
+PASS build.js lists spray.js beside water.js
+PASS the bow wave: a press ahead of the stem while under way
+PASS spray.js makes the chine sheets (log-depth + tone-mapping chunks)
+PASS the spray, violent: drops 0.003-0.009 / 0.005-0.012 m held at ~1 px and streaked; the sheets gust, shake, tear in travelling holes and shed chunks
+PASS the chine sheets: three layers, a thin film (clear face-on, dense at grazing), soft at the waterline, torn into speckle, the sun through them
+PASS app.js builds two sheets per float off the wet chine stations and commits them each frame
+PASS the droplets peel off the sheet's far edge with its velocity (G2838b: a wider spread)
+PASS the join lists floatStrut among the truss kinds (its members exported for app.js's two-end follow)
+
+7. THE BAYS
+PASS the analytic world has no shelter (calmField null, calmAt 1): its sea is as it was
+PASS Jolene composes in node (the shelter is read on the shipped island)
+PASS the shelter: 310 x 392 cells of 100 m, built once on first use in 82 ms
+PASS the open sea untouched: 96.2 % of the sea's cells at calm 1 exactly
+PASS the south fjord, its head (-500, -5800): calm 0.000 (sheltered: under 0.05)
+PASS the south fjord, mid (300, -3600): calm 0.000 (sheltered: under 0.05)
+PASS Port Chester, its head (-1350, -8550): calm 0.000 (sheltered: under 0.05)
+PASS the south fjord, its mouth (2500, 1300): calm 1.000 (open: 1 exactly)
+PASS the open west sea (-10500, -9000): calm 1.000 (open: 1 exactly)
+PASS the far sea (20000, -10000): calm 1.000 (open: 1 exactly)
+PASS the fjord's mouth is a dissolve: the steepest step along the fjord 0.195 per ~98 m (<= 0.25)
+PASS the wind's ripple kept in a bay: waveK 0.25 at the fjord's head (the dial 0.25), 1 on the open sea
+PASS waterH(x, z, t) on 2914 sea points: 2791 open (the unscaled sum to the bit), 123 waveK x the sum (20 of them deep in a bay: the ripple)
+PASS the bay at the SEA base (300, -3600): 0.026 m of ripple at a 5 m/s sea, 0 in calm air (glassy only when the wind is)
+PASS one source: WATER.calmAt / waveK (the ring, the shader's bytes and ripple) against the world's at 3000 points each, worst 0.0e+0 / 0.0e+0
+PASS no field set: the water reads calm 1 everywhere (the analytic world, the flat field)
+PASS the shader: on the sea's body the shelter blends the swell's slopes and the ripple row toward the lake's and thins the whitecaps; a lake / river / premises row untouched
+PASS the near patch is lifted by the same factor the floats feel (waterH x waveK, the field's ripple dial) - the hull sits in the wave it is drawn in
+PASS render_world hands the world's own field to the water (no second shelter)
+PASS the ring over a bay takes the lake's rule by the bay's weight - after the 'off' return (the reflections off still pay nothing)
+
+GATE WATER: PASS
+
+──────── summary ────────
+PROGRAMS  PASS     4.6 s
+COMMITHYGIENE FAIL   132.0 s
+WATER     PASS     8.5 s
+total            145.1 s
+
+BATTERY: FAIL — never deliver red.
