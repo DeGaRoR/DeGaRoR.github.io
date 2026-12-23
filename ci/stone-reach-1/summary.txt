@@ -1,6 +1,7 @@
-RUNNING stone-reach-1 (helper 19): step 1 on b602880515: stones PASS 1 / FAIL 3 / NO VERDICT 1 of 5 (STRIPINC no GATE line, OOM kill; its rerun alone --jobs=1: GATE STRIPINC: PASS); core next on 373c4c8ad (the owner's second update), then MATLIB alone on 373c4c8ad
+RUNNING stone-reach-1 (helper 19): step 1 on b602880515: stones PASS 1 / FAIL 3 / NO VERDICT 1 of 5 (STRIPINC no GATE line, OOM kill; its rerun alone --jobs=1: GATE STRIPINC: PASS); MATLIB alone on 373c4c8ad: GATE MATLIB: FAIL (1); core on 373c4c8ad running
 
 files and the SHA each ran on:
+  matlib_373c4c8ad.txt: 373c4c8ad (helper 19; node tools/run_gates.js --only=MATLIB --verbose --jobs=1, build in the worktree, not committed)
   stones.txt, stones_rerun_STRIPINC.txt: b602880515 (helper 19)
   stones_b1.txt, stones_rerun_STRIPINC_b1.txt, summary_b1.txt: b18317c1f (helper 23)
 
@@ -26,3 +27,7 @@ FAIL rows (stones.txt) word for word:
   FAIL 4 each shade lies on its stone's outline at the ground, as long and as wide  (off centre 0.0 %, size x1.35 - 1.35 of the outline, 1820 stones paired)
 
 vs b18317c1f's step 1 (stones_b1.txt): CONTACT's 7 rows and MATLIB's row identical; ROCKDARK is NEW red on b602880515 (PASS on b18317c1f): its 3 rows above.
+
+MATLIB alone on 373c4c8ad (matlib_373c4c8ad.txt), GATE line and FAIL row word for word:
+GATE MATLIB: FAIL (1)
+  FAIL 3 WS-577: the size classes stand the same stones (geometry, matrix to a millimetre, material, caster) as the old cells  (1820 stones, 49 class cells against 9; the largest matrix difference NaN; first other stone coast_land_rocks_02|-0.01602,0.00000,0.13865,0.00000,0.00000,0.13957,0.00000,0.00000,-0.13865,0.00000,-0.01602,0.00000,341.81831,5.72100,-18.24522,1.00000|MeshStandardMaterial/map1/1/0/ffffff/0/false vs coast_land_rocks_02|-0.01602,0.00000,0.13865,0.00000,0.00000,0.13957,0.00000,0.00000,-0.13865,0.00000,-0.01602,0.00000,341.81830,5.72100,-18.24522,1.00000|MeshStandardMaterial/map1/1/0/ffffff/0/false)
