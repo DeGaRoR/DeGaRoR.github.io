@@ -27,6 +27,20 @@
 //   node tools/_wingflex_check.js [--selftest] [--verbose] [--only=<regex>] [--rebase]   -> "GATE WINGFLEX: PASS|FAIL"
 // The SELFTEST runs every time after the fleet (--selftest: it alone): the T-RUEX with WS-122's carry-through taken
 // out must go red on its band, its linearity and the lint.
+// THE CHORDWISE SPLIT (WINGFLEX-AFLOOR, 23 Dec 2026, A0's yes): the n g hold is moment-free - the front / rear spar
+// shares put the lift's centre over the CG - but the two spars can only place it between them, and where the CG stands
+// AHEAD of the front spar the split clamped at 1: ALL the lift on the front spar, the rear spar's (n - 1) of weight
+// carried forward through the bays' chordwise members (WF-WR, the drag diagonals) - a torsion a real wing never sees.
+// Measured (planes-wfyield-1, planes-wfafloor-1): both push-pull twin-booms (CG 3-6 cm ahead of the front spar) read a
+// 2 g linearity of 4.13 / 4.39 after engrows-1 with 4-6 chordwise members of the bay at |z| 2.93 taking a set; with the
+// rear spar given its share they read 1.84-1.88 and nothing yields. A wing's lift acts near its quarter chord (the
+// aerofoil's aerodynamic centre: Princeton's materials notes, maelabs/hpt mater_86; PolyU's wing-box module); on the
+// generator's own spar stations (GEN_RULES sparFront 0.15, sparRear 0.65 of the chord) plain statics - the lever rule -
+// gives the rear spar (0.25 - 0.15) / (0.65 - 0.15) = 0.20 of it. So where the split CLAMPS (aF at 1, the CG outside
+// the spars) the rear spar keeps that lever share and the lift's small offset ahead of the CG is left to the free-free
+// hold (the unspin), as on the twins it holds; every card whose CG stands between the spars is untouched, bit for bit.
+// A CG behind the rear spar (aF at 0) is left as before: no card in the fleet has one. The selftest plants an offset
+// CG (the T-RUEX nose-ballasted ahead of its front spar): its split row is red without the floor.
 'use strict';
 const path = require('path');
 const T = __dirname;
@@ -41,6 +55,10 @@ const dt = 1 / 60, g = 9.81;
 
 const BAND = { braced: 1.0, cantilever: 2.0, sailplane: 6.0 };
 const LIN = [1.6, 2.3], EIG_MIN = 0.10;
+// the rear spar's lever share of a quarter-chord lift on the generator's spar stations (header: THE CHORDWISE SPLIT)
+const SPAR_F = C.GEN_RULES && C.GEN_RULES.sparFront != null ? C.GEN_RULES.sparFront : 0.15;
+const SPAR_R = C.GEN_RULES && C.GEN_RULES.sparRear != null ? C.GEN_RULES.sparRear : 0.65;
+const REAR_LEVER = (0.25 - SPAR_F) / (SPAR_R - SPAR_F);
 
 function construction(spec) {
   const w = (spec.wings && spec.wings[0]) || spec.wing || {};
@@ -74,8 +92,8 @@ function footEig(def, foot) {
   return Math.min(A[0][0], A[1][1], A[2][2]);
 }
 
-function measure(def) {
-  const N = def.nodes;
+function measure(def, opt) {
+  const N = def.nodes, FLOOR = !(opt && opt.floor === false);
   let tipF = -1, tipR = -1;
   N.forEach((n, i) => { if ((n.plane || 0) !== 0 || n.p[2] <= 0) return;
     if (n.tag === 'WF' && (tipF < 0 || n.p[2] > N[tipF].p[2])) tipF = i;
@@ -94,7 +112,8 @@ function measure(def) {
   let sF = 0, sR = 0, xF = 0, xR = 0;
   for (const i of spar) { const w = strip(+Math.abs(N[i].p[2]).toFixed(3)); if (N[i].tag === 'WF') { sF += w; xF += w * N[i].p[0]; } else { sR += w; xR += w * N[i].p[0]; } }
   xF /= sF || 1; xR /= sR || 1;
-  const aF = Math.abs(xR - xF) > 1e-6 ? Math.max(0, Math.min(1, (xR - xCG) / (xR - xF))) : 0.5;
+  const aF0 = Math.abs(xR - xF) > 1e-6 ? Math.max(0, Math.min(1, (xR - xCG) / (xR - xF))) : 0.5;
+  const aF = FLOOR && aF0 >= 1 ? 1 - REAR_LEVER : aF0;     // (header: THE CHORDWISE SPLIT - only where the split clamps)
   let wSum = 0; const lp = spar.map(i => { const w = strip(+Math.abs(N[i].p[2]).toFixed(3)) * (N[i].tag === 'WF' ? aF / (sF || 1) : (1 - aF) / (sR || 1)); wSum += w; return [i, w]; });
   // TWO SIMS. PARKED: on its wheels on the flat plane. FLOWN: the same aeroplane let go in the air (no ground under
   // it), so the n g state starts from rest with no gear spring to kick it into a tumble: an aeroplane lifted off its
@@ -150,22 +169,25 @@ function measure(def) {
   const semi = N[tipF].p[2];
   const bad = (sim.stats && sim.stats().bad) || !(spread <= worst);
   return { semi, M, jig, park, g1, g2, bad, droop: 100 * (park - jig) / semi, one: 100 * (g1 - park) / semi,
-           cm1: 100 * (g1 - park), lin: (g2 - park) / (g1 - park), spread };
+           cm1: 100 * (g1 - park), lin: (g2 - park) / (g1 - park), spread, aF0, aF, xCG, xF };
 }
 
-function judge(name, spec, def) {
+function judge(name, spec, def, opt) {
   const kind = construction(spec), band = BAND[kind];
-  const m = measure(def);
+  const m = measure(def, opt);
   if (!m) { console.log(`  ${name}: no wing tip / cabin to measure - skipped`); return null; }
   const fin = [m.droop, m.one, m.lin].every(Number.isFinite) && !m.bad;
   console.log(`  ${name.padEnd(30)} ${kind.padEnd(10)} semi ${m.semi.toFixed(2)} m | park-jig ${(m.droop).toFixed(2)} % | ` +
-    `1 g-park ${m.cm1.toFixed(1)} cm = ${m.one.toFixed(2)} % (band <= ${band}) | linearity ${m.lin.toFixed(2)}`);
+    `1 g-park ${m.cm1.toFixed(1)} cm = ${m.one.toFixed(2)} % (band <= ${band}) | linearity ${m.lin.toFixed(2)}` +
+    (m.aF0 >= 1 ? ` | CG ${((m.xF - m.xCG) * 100).toFixed(1)} cm ahead of the front spar: rear spar ${(100 * (1 - m.aF)).toFixed(0)} %` : ''));
   const out = { name, kind, m, fails: [], finds: [] };
   // a finding: { key, v, label }; the ratchet (below) decides red or KNOWN - the lint is never known
   const own = (ok, id, v, label) => { if (!ok) out.finds.push({ key: name + '|' + id, id, v, label: name + ': ' + label }); };
   own(fin, 'settled', m.spread || 0, `finite and settled (the tip's spread over the last second ${((m.spread || 0) * 1000).toFixed(1)} mm)`);
   own(m.one <= band && m.one > -0.05, 'band', m.one, `1 g - park ${m.one.toFixed(2)} % of the semispan within the ${kind} band (<= ${band} %)`);
   own(Math.abs(m.droop) <= band / 2, 'park', Math.abs(m.droop), `parked ${m.droop.toFixed(2)} % off the jig within half the band (${(band / 2).toFixed(2)} %)`);
+  // the chordwise split: a CG ahead of the front spar still leaves the rear spar its lever share (header)
+  if (m.aF0 >= 1) own(1 - m.aF >= REAR_LEVER - 1e-9, 'split', 1 - m.aF, `the rear spar carries its lever share of the lift with the CG ahead of the front spar: ${(100 * (1 - m.aF)).toFixed(0)} % >= ${(100 * REAR_LEVER).toFixed(0)} %`);
   own(m.lin >= LIN[0] && m.lin <= LIN[1], 'lin', m.lin, `linear: (2 g - park) / (1 g - park) ${m.lin.toFixed(2)} in [${LIN[0]}, ${LIN[1]}]`);
   // the lint: every lift-strut foot held in three directions
   const WF = def.parts && def.parts.wf;
@@ -202,7 +224,24 @@ function selftest() {
   const miss = want.filter(w => !r || !r.fails.some(f => f.indexOf(w) >= 0));
   const okSelf = off === 3 && miss.length === 0;
   console.log((okSelf ? '  ok   ' : '  FAIL ') + 'SELFTEST: the planted defect is red on its band, its linearity and the lint' + (miss.length ? ' (missed: ' + miss.join(', ') + ')' : ''));
-  return okSelf;
+  // THE OFFSET CG, PLANTED (WINGFLEX-AFLOOR): the T-RUEX ballasted at its nose until its CG stands 5 cm ahead of its
+  // front spar; without the floor the split row is red (all the lift on the front spar), with it the row holds
+  console.log('GATE WINGFLEX --selftest: the T-RUEX nose-ballasted ahead of its front spar');
+  const spec2 = LB.loadValidated('metal').spec, def2 = C.buildGen(spec2), N2 = def2.nodes;
+  const wf = N2.filter(n => n.tag === 'WF'), xF2 = Math.min(...wf.map(n => n.p[0])), xT = xF2 - 0.05;
+  let nose = 0; N2.forEach((n, i) => { if (n.p[0] < N2[nose].p[0]) nose = i; });
+  const M2 = N2.reduce((a, n) => a + n.m, 0), xC2 = N2.reduce((a, n) => a + n.m * n.p[0], 0) / M2;
+  const dm = xC2 > xT ? M2 * (xC2 - xT) / (xT - N2[nose].p[0]) : 0;
+  N2[nose].m += dm;
+  console.log(`  ${dm.toFixed(1)} kg on the nose node (${N2[nose].tag || nose}): the CG from x ${xC2.toFixed(3)} to ${xT.toFixed(3)}, the front spar's foremost station ${xF2.toFixed(3)}`);
+  const rOff = judge('T-RUEX, offset CG, no floor', spec2, def2, { floor: false }); fails.length = 0;
+  const def3 = C.buildGen(spec2); def3.nodes[nose].m += dm;
+  const rOn = judge('T-RUEX, offset CG', spec2, def3); fails.length = 0;
+  const redOff = !!(rOff && rOff.finds.some(f => f.id === 'split')), okOn = !!(rOn && !rOn.finds.some(f => f.id === 'split'));
+  const okCg = dm > 0 && redOff && okOn;
+  console.log((okCg ? '  ok   ' : '  FAIL ') + 'SELFTEST: the offset CG is red on the split without the floor and holds with it' +
+    (rOff && rOn ? ` (linearity ${rOff.m.lin.toFixed(2)} without, ${rOn.m.lin.toFixed(2)} with)` : ''));
+  return okSelf && okCg;
 }
 
 if (SELFTEST) {
