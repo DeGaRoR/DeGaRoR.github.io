@@ -1,0 +1,8 @@
+### B05 2026-12-23T14:03:59Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=STRESS,FLIGHTSCRIPT,GEN,PILOT,PILOTCANFLY,NAV,STRIPSURF,SOFTGROUND,TAKEOFF,RADIALDIV,PILOTACT,TAXICLEAR
+[run_gates] 0/20 jobs done · running FLIGHTSCRIPT 30 s, RADIALDIV 30 s
+[run_gates] 0/20 jobs done · running FLIGHTSCRIPT 60 s, RADIALDIV 60 s
+[run_gates] 0/20 jobs done · running FLIGHTSCRIPT 90 s, RADIALDIV 90 s
+[run_gates] 0/20 jobs done · running FLIGHTSCRIPT 120 s, RADIALDIV 120 s
+[run_gates] 0/20 jobs done · running FLIGHTSCRIPT 150 s, RADIALDIV 150 s
+[run_gates] 0/20 jobs done · running FLIGHTSCRIPT 180 s, RADIALDIV 180 s
+[run_gates] 0/20 jobs done · running FLIGHTSCRIPT 210 s, RADIALDIV 210 s
