@@ -39,7 +39,8 @@ const VD_JOIN = 25;           // a join from the vehicle goes to the first node 
 const VD_UTURN_COST = 80;     // a U-turn's cost in the router, metres of road
 const VD_JUNCTION_EXTRA = 40; // (TOW-LAUNCH) a U-turn in a side street costs this much more than at an apron
 const VD_TURN_CANDIDATES = 12; // the nearest turning places priced by route()
-const VD_LANE_RAMP = 10;      // (WS-531) the lane's offset changes 1 m in this many metres of road at most (10, was 15: a stop 17 m past a junction's turn reaches its lane - DRIVE-TRIP LANE, Cedar Harbour)
+const VD_LANE_RAMP = 15;      // (WS-531) the lane's offset changes 1 m in this many metres of road at most
+const VD_LANE_RAMP_END = 10;  // ...and onto the STOP, the leg's last vertex (slow there): a stop 17 m past a junction's turn reaches its lane (DRIVE-TRIP LANE, Cedar Harbour); 10 all along kinked a sharp right turn's way out (CARPLACES' roadster, 1.5 m off)
 
 const vdWrap = a => { a = (a + Math.PI) % (2 * Math.PI); if (a < 0) a += 2 * Math.PI; return a - Math.PI; };
 const vdClamp = (x, a, b) => x < a ? a : x > b ? b : x;
@@ -863,7 +864,7 @@ function makeDriver(car, G, tune) {
       const Rb = th > 1e-4 ? (la + lb) / 2 / th : Infinity;
       if (Rb < 40) o[i] *= Math.max(0.4, Math.min(1, (Rb - 10) / 30));
     }
-    for (let i = 1; i < n; i++) o[i] = Math.min(o[i], o[i - 1] + (s[i] - s[i - 1]) / VD_LANE_RAMP);
+    for (let i = 1; i < n; i++) o[i] = Math.min(o[i], o[i - 1] + (s[i] - s[i - 1]) / (i === n - 1 ? VD_LANE_RAMP_END : VD_LANE_RAMP));
     for (let i = n - 2; i >= 1; i--) o[i] = Math.min(o[i], o[i + 1] + (s[i + 1] - s[i]) / VD_LANE_RAMP);
     const nrm = i => { const a = poly[i], b = poly[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1e-9; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; };
     const out = [poly[0].slice()];
