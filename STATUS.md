@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T19:17:11Z (UTC)
+- updated: 2026-12-23T19:25:09Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -18,7 +18,7 @@
 - For WORKER-2 (ws565-g1): heads-1's single commit 839c0e027 ('ci ws565-g1: started', 13:34Z) sits under your a7e0132c6 on claude/ci-results-ws565-g1, so your tree may still hold its files (summary.txt, meta.txt, run.txt, build_p.log). heads-1 pushed nothing more there; its full run is on claude/ci-results-ws565-g1-w9.
 
 ## Running
-- heatnet-10m (from * Engines · heat, a PHYSICS-REL ready, LANDING: A0 Assist holds the merge): heatnet-10's 38 red gates on master 30bc6dbc9 as the job names it (origin/master has since moved to a6ee96595; the named SHA is used). BUILT, so no build step. GATES_CORE=1 and a 3 h runner copy; INSTANT alone at --jobs=1; all 38 node. Split three ways from 19:17Z: HERE the 4 engine gates first (ENGUNITS, JOINPARITY, PARTS, ENGCONFIG) plus 14 others; baron-1 gets UNIFY, ALTIPORT, TAXICLEAR, RADIALDIV, FLIGHTQ, SKIS, ROUTE, UISMOKE-PHONEFLY; heads-1 gets DESTTO, TREECRASH, TAILWHEEL and the 7 DMG gates. A helper that doesn't start gets its share run here. out: claude/ci-results-heatnet-10m (master vs heatnet-10 by row, word for word)
+- heatnet-10m (from * Engines · heat, a PHYSICS-REL ready, LANDING: A0 Assist holds the merge): heatnet-10's 38 red gates on master 30bc6dbc9 as the job names it (origin/master has since moved to a6ee96595; the named SHA is used). BUILT, so no build step. GATES_CORE=1 and a 3 h runner copy; INSTANT alone at --jobs=1; all 38 node. Split three ways from 19:17Z: HERE the 4 engine gates first (ENGUNITS, JOINPARITY, PARTS, ENGCONFIG) plus 14 others; baron-1 gets UNIFY, ALTIPORT, TAXICLEAR, RADIALDIV, FLIGHTQ, SKIS, ROUTE, UISMOKE-PHONEFLY; heads-1 gets DESTTO, TREECRASH, TAILWHEEL and the 7 DMG gates. Both helpers started at ~19:17Z (out: claude/ci-results-heatnet-10m-b, -c; merged into the final). out: claude/ci-results-heatnet-10m (master vs heatnet-10 by row, word for word)
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
