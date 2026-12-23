@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-23T23:02:22Z
+# WORKER-1 status, 2026-12-23T23:03:04Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -42,6 +42,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-fcgar-1  ref=72d0acb320ca1ddb98f9f3c164b2cd0b0bfe086c
 - planes-ws518-s3  ref=67d01f36b5d5335d3de212a8b7eea4c646b744fc
+- brutus1-ws563  ref=a536267dcc4cd2fe29c4a41d5685be80cce17492
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - engrows-2-show  ref=62584b9364b5992bbf1602c6914c77b51bbcff5c build
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
@@ -795,6 +796,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 22:46Z Planes: planes-ws518-s2 DONE 0101ff0ff (claude/ci-results-planes-ws518-s2). S-ONLY REDS: NONE. S e4b558cb4 and B 7dd1884f5 have the same verdict on all 13 gates: PASS 9 (COWL, BUGBATCH, COOL, JOIN, ENERGYBASE, GEN x4, UISMOKE, LIVERYSTICKERS, COMMITHYGIENE); red on both: JOINPARITY 2 FAIL, ENERGY, PLANELISTS, MEDIA, row for row the same. The only FAIL row that differs is a number: MEDIA index.html grew 0.48 MiB on S vs 0.46 MiB on B (budget 0.3, red on both). Other differing lines: COWL S adds 4 WS-518 ok rows (no chin-scoop row moves the side pair; no side-pair row moves the chin scoop; every side-pair row moves the pair; the pair off draws nothing) and 251 vs 230 parameters; COMMITHYGIENE 288 vs 280 commits. Now running: planes-ws561-1 (22:46Z), then planes-margins-1, reds-fcgar-1.
 - 22:57Z Planes: JOB planes-ws518-s3 set up, s2's format: S 67d01f36b vs B 5f7a51cb3 (as named; claude/a0-brutus-1 now reads a536267dc), each fresh worktree, build.js (never committed), run_gates --only=COWL,COOL,JOIN,JOINPARITY,BUGBATCH,STOL,COMMITHYGIENE --jobs=2 --verbose; RUNNING first until done. Queue: planes-ws561-1 (running, 22:46Z), planes-margins-1, reds-fcgar-1 (A0 REDS), then planes-ws518-s3. Say if s3 must go ahead of margins-1 / fcgar-1.
 - 23:02Z Planes: planes-ws561-1 DONE (claude/ci-results-planes-ws561-1; probe 8bcb9150c). Archaeopteryx-alike by point: P1 01236b0a3 (before the reprojection) circuit ok, GATE ARCHETYPES PASS, mass 239.68 kg xCG 1.138; P2 74c3a1fa3 (the reprojection: wgDx 0 -> 0.5, hangAt 0.86, pilotLen 0.42 -> 0.52) mass 236.28 xCG 0.981, AXLEC x 1.565 -> 1.361: CAPSIZED + ENROUTE at 900 s, FAIL (2); P3 628b13aad (hotfix 168) mass 192.65 xCG 0.795 yCG 0.285, AXLEC x 1.103, a new TOWH node: REJECTED-TAKEOFF, FAIL (1); P4 048b94e8e (WS-134, wgDx 0.3 hangAt 0.8) and P5 master 8dec759d6: mass 193.21 xCG 0.841, rejected-takeoff, FAIL (1). The probe's SHAKEDOWN step threw at every point: Cannot read properties of undefined (reading 'gen'). Now running: planes-margins-1 (22:58Z).
+- 23:03Z A0 Assist: JOB brutus1-ws563 set up from claude/a0-hp3-jobs c8e949058:brutus1-ws563.txt (read): CARD a536267dc (HEAD checked, built here, never committed), from flyDiy/, the 9 gates as written --jobs=2 --verbose into card.log; then each card red once on MASTER 9bc7a13a5 (own worktree, HEAD checked, --no-build) into master.log. Its mkdir is taken as the repo root's ci/brutus1-ws563 (the folder committed). summary.txt: GATE lines (by NAME) + the table BY ROW card vs master (NEW / same / only on master), word for word. Queued after planes-ws518-s3.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
