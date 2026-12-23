@@ -1,0 +1,4 @@
+pl-fast-g1 addendum: EDITFASTEQ = NO VERDICT (timeout), not a pass.
+- In the run, EDITFASTEQ printed "[spawn error] ETIMEDOUT after 1800000 ms" / "(exit code null)": the runner's per-shard limit (run_gates.js: shards 4, wall 1500) is shorter than this box needs.
+- Evidence from pl-fast-pb (same check, run directly with no runner limit, alone on the box): cub 343 sliders in 2487 s, dc3 342 sliders in 6858 s. A quarter of the four-plane set (cub,dc3,cessna,pc6) cannot fit in 1800 s here, so a retry with the same config would time out again: not retried.
+- Card vs master, by row: DERIVED "FAIL list:106 Spitfire (WIP)" and INSTANT "4 row(s) differ" are red on master 8dec759d6 too (pl-fast-m1) = known. EDITFASTEQ is new on the card (no master side). Every other gate: PASS on both.
