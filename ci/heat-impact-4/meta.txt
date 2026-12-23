@@ -1,0 +1,10 @@
+job heat-impact-4 (from * Engines · heat)
+ref claude/engines-heat-impact-wip = 9e55308eeadedbff2c76845e11bd7af0a999f0fd (a test merge)
+HEAD 9e55308eeadedbff2c76845e11bd7af0a999f0fd
+HEAD check: match
+start 2026-12-22T23:07:39Z
+end 2026-12-23T00:06:49Z
+build: node tools/build.js -> exit 0, not committed
+cmd (as sent, from the worktree root; ci/heat-impact-4/ made first; nice 10): cd flyDiy && node tools/build.js && node --max-old-space-size=6144 tools/heat_impact.js --files=builds/demo/dart40_side_scoops.json --out=../ci/heat-impact-4/table.md
+queued behind heat-impact-3 and dart40-net-1 as asked; started 23:07:39Z
+nproc 4; node v22.23.5
