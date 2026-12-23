@@ -1,4 +1,4 @@
-RUNNING ws553-a5  PASS 26 / FAIL 5 / NO VERDICT 0 (ENV 1)
+RUNNING ws553-a5  PASS 29 / FAIL 5 / NO VERDICT 0 (ENV 1)
 ws553-a5 (WORKER-2, from A0 Assist on A0's order, for * Garage · phone UI): job file ws553-a5.txt on claude/a0-hp3-jobs f5b2cbc8f. branch = 236ed5573 (claude/ws553-dash-a-r1, on master 30bc6dbc9), built here, then the file's lines in flyDiy/ (panelrules --show/--selftest, roster, digest, --apply, git diff --stat); master = 30bc6dbc9, its committed build (not built)
 first try: the whole list as one line on the branch side was STOPPED by me at 9/45 jobs, on WORKER-2's word (run_gates prints the GATE lines only at the end, so a cut at the cap would lose them all); its log is gates_branch_try1.log, no verdicts taken from it
 rerun on the SAME trees (branch: already built and --applied, not rebuilt or re-applied; master: its committed build), in five lines, each its own process, at most 2 at once (4 cores): node tools/run_gates.js --no-build --jobs=2 --verbose --only=<line>, cap 100 min each; a gate with no GATE line (or cut) ran once more alone --jobs=1, cap 100 min
@@ -21,9 +21,9 @@ Every GATE line, branch vs master:
   PLANELISTS    PASS        PASS        | branch L2: GATE PLANELISTS: PASS  || master L2: GATE PLANELISTS: PASS
   PLANEFICHE    PASS        PASS        | branch L2: GATE PLANEFICHE: PASS  || master L2: GATE PLANEFICHE: PASS
   MEDIA         PASS        PASS        | branch L2: GATE MEDIA: PASS  || master L2: GATE MEDIA: PASS
-  FLEET         PASS        not run yet | branch L3: GATE FLEET: PASS  || master L3: not run yet
-  BENCH         PASS        not run yet | branch L3: GATE BENCH: PASS  || master L3: not run yet
-  CANDIDATES    PASS        not run yet | branch L3: GATE CANDIDATES: PASS  || master L3: not run yet
+  FLEET         PASS        PASS        | branch L3: GATE FLEET: PASS  || master L3: GATE FLEET: PASS
+  BENCH         PASS        PASS        | branch L3: GATE BENCH: PASS  || master L3: GATE BENCH: PASS
+  CANDIDATES    PASS        PASS        | branch L3: GATE CANDIDATES: PASS  || master L3: GATE CANDIDATES: PASS
   DERIVED       FAIL        not run yet | branch by shard (the gate file run directly, timeout 2400 s each): 18/18 shard GATE lines; s0:PASS s1:PASS s2:PASS s3:PASS s4:PASS s5:PASS s6:PASS s7:PASS s8:PASS s9:PASS s10:PASS s11:PASS s12:PASS s13:PASS s14:PASS s15:PASS s16:PASS s17:FAIL  || master master DERIVED: shard 17 only (the branch's only red shard); shards 0-16 PASS on the branch, not run on master; s17: -
   JOIN          PASS        not run yet | branch L4: GATE JOIN: PASS  || master L4: not run yet
   JOINPARITY    FAIL        not run yet | branch L4: GATE JOINPARITY: 3 FAIL  || master L4: not run yet
@@ -40,9 +40,6 @@ Every GATE line, branch vs master:
 
 the gates that differ:
   GPSFACE: branch FAIL / master PASS
-  FLEET: branch PASS / master not run yet
-  BENCH: branch PASS / master not run yet
-  CANDIDATES: branch PASS / master not run yet
   DERIVED: branch FAIL / master not run yet
   JOIN: branch PASS / master not run yet
   JOINPARITY: branch FAIL / master not run yet
