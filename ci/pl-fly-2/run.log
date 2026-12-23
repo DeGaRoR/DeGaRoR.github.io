@@ -1,0 +1,67 @@
+##### _flyhand_check.js (01:00:41)
+PASS the phone garage is the writer (role write, on true)
+PASS it keeps its snapshot (1 written, the last put 0 ms, error null, record true)
+  the record's parts: build b13050e450ee|10, eye 3, census 697o267552vcff47f59, snap 21644 chars, flown 22891 chars
+  the garage page in 24359 ms wall; visuals set [["7fcd221d4fd1b12bba17",103]]
+  garage trip boot 154 ms: snapshot(first), spec(first)
+  garage crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false,"fresh":true}
+  garage boot steps treeBins,aircraft,garage,editor,seed,snapshot,spec,restore,compile,firstFrame,recheck
+  the garage's seat wait {"waited":100,"timedOut":false,"fresh":true}
+PASS its Fly stores the intent and reloads after the record landed (reload 1, intent true)
+  the field page (both on) in 33706 ms wall; visuals set [["76371ac8cd1d2cd2cc88",103]]; the boot's recheck ran nothing; seat wait {"waited":100,"timedOut":false,"fresh":true}
+  both on: the census differs - garage only ["/cageLayer:light/liRotor_beacon:1:-:84a1ef39"] / field only ["/cageLayer:light/liRotor_beacon:1:-:aefaf2e5"] (objects 697,697)
+  both on trip boot 150 ms: world(no key), snapshot(first), spec(first), upload(first), worldCompile(first), frames(first), craft(first)
+  both on trip rollout 0 ms: nothing ran
+  both on crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false,"fresh":true}
+  both on boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
+PASS the field page reads the record (role read, read found)
+FAIL (b) its boot snapshot is the garage's (hit 0, inputs differ, parts that differ: census)
+PASS (c) one visual, the boot's recheck runs nothing (1 set, recheck nothing)
+  the field page (hand-over off) in 31393 ms wall; visuals set [["76371ac8cd1d2cd2cc88",103]]; the boot's recheck ran nothing; seat wait {"waited":100,"timedOut":false,"fresh":true}
+  hand-over off trip boot 150 ms: world(no key), snapshot(first), spec(first), upload(first), worldCompile(first), frames(first), craft(first)
+  hand-over off trip rollout 0 ms: nothing ran
+  hand-over off crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false,"fresh":true}
+  hand-over off boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
+PASS (b) the flag turns the hand-over off (on false, read null, hit 0)
+PASS (c) alone: one visual, the recheck runs nothing (1 set, recheck nothing, the export moved during the seat wait: true)
+  the field page (both off) in 35191 ms wall; visuals set [["0398961dd78421051d14",103],["6d85cbf6c8886ec1c3b8",109]]; the boot's recheck ran snapshot,spec,craft; seat wait {"waited":100,"timedOut":false}
+  both off trip boot 150 ms: world(no key), snapshot(first), spec(first), upload(first), worldCompile(first), frames(first), craft(first)
+  both off trip recheck 1 ms: snapshot(key), spec(key), craft(key)
+    snapshot: the key moved at char 18159 of 21538 -> 21644: was "...avgas100LL","hue":0,"kind":"fuel","tint":null,"vessel":null,"vessels":[{"along":null,"bay":"nose","capacity":45,"dims":null,"finish":null,"form":"box","hue":null,"lv":0.9,"rot":0,"tint":null}]},"engin..." now "...avgas100LL","hue":0,"kind":"fuel","tint":null,"vessel":null,"vessels":[{"along":-0.17,"bay":"nose","capacity":45,"dims":{"H":0.354,"L":0.275,"W":0.606,"profile":[1,0.987,0.974,0.948,0.915,0.878,0.83,0..."
+    spec: the key moved at char 18159 of 21518 -> 21624: was "...avgas100LL","hue":0,"kind":"fuel","tint":null,"vessel":null,"vessels":[{"along":null,"bay":"nose","capacity":45,"dims":null,"finish":null,"form":"box","hue":null,"lv":0.9,"rot":0,"tint":null}]},"engin..." now "...avgas100LL","hue":0,"kind":"fuel","tint":null,"vessel":null,"vessels":[{"along":-0.17,"bay":"nose","capacity":45,"dims":{"H":0.354,"L":0.275,"W":0.606,"profile":[1,0.987,0.974,0.948,0.915,0.878,0.83,0..."
+    craft: the key moved at char 1 of 946 -> 946: was "...m1|w|{"build":"laptop","pv":20,"steady":"on","ground":"plain","scale":0.5,"cover":"off","scenery":"low","drawDist":"vis",..." now "...m2|w|{"build":"laptop","pv":20,"steady":"on","ground":"plain","scale":0.5,"cover":"off","scenery":"low","drawDist":"vis",..."
+  both off trip rollout 0 ms: nothing ran
+  both off crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false}
+  both off boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
+PASS the page of before (both flags off): 2 visual(s) set, its recheck ran snapshot,spec,craft
+FAIL IDENTITY: the visual the field page flies is byte-identical, both on / (c) alone / the page of before (76371ac8cd1d2cd2cc88 / 76371ac8cd1d2cd2cc88 / 6d85cbf6c8886ec1c3b8)
+FAIL IDENTITY: the garage's record is the field page's own capture (7fcd221d4fd1b12bba17 / 76371ac8cd1d2cd2cc88)
+PASS IDENTITY: spec the same (d999e7dbcfe7be1b9138 / d999e7dbcfe7be1b9138 / d999e7dbcfe7be1b9138)
+PASS IDENTITY: cg the same ([0.6767975977661469,0.5843553081751639] / [0.6767975977661469,0.5843553081751639] / [0.6767975977661469,0.5843553081751639])
+PASS IDENTITY: mass the same (477.2991557172329 / 477.2991557172329 / 477.2991557172329)
+PASS IDENTITY: bench the same (48a0497e2c0c6981932f / 48a0497e2c0c6981932f / 48a0497e2c0c6981932f)
+PASS IDENTITY: plaque the same (b51a60734da64be0e618 / b51a60734da64be0e618 / b51a60734da64be0e618)
+PASS IDENTITY: keys the same (cfd3ffd79ce42d725e4f / cfd3ffd79ce42d725e4f / cfd3ffd79ce42d725e4f)
+PASS IDENTITY: sim the same ({"n":97,"m":477.29276347272514,"beams":404} / {"n":97,"m":477.29276347272514,"beams":404} / {"n":97,"m":477.29276347272514,"beams":404})
+PASS a changed build rebuilds (hit 0, inputs differ, parts snap,flown,census)
+PASS its visual is its own, not the record's (76371ac8cd1d2cd2cc88 / 7fcd221d4fd1b12bba17)
+  field changed trip boot 150 ms: world(no key), snapshot(first), spec(first), upload(first), worldCompile(first), frames(first), craft(first)
+  field changed trip rollout 0 ms: nothing ran
+  field changed crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false,"fresh":true}
+  field changed boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
+GATE FLYHAND: FAIL (3)
+##### _flyhand_check.js exit 1
+[run_gates] 0/12 jobs done · running PHONETRIP 30 s, ROUNDTRIP 30 s
+[run_gates] 0/12 jobs done · running PHONETRIP 60 s, ROUNDTRIP 60 s
+[run_gates] 0/12 jobs done · running PHONETRIP 90 s, ROUNDTRIP 90 s
+[run_gates] 0/12 jobs done · running PHONETRIP 120 s, ROUNDTRIP 120 s
+[run_gates] 0/12 jobs done · running PHONETRIP 150 s, ROUNDTRIP 150 s
+[run_gates] 0/12 jobs done · running PHONETRIP 180 s, ROUNDTRIP 180 s
+[run_gates] 0/12 jobs done · running PHONETRIP 210 s, ROUNDTRIP 210 s
+[run_gates] 0/12 jobs done · running PHONETRIP 240 s, ROUNDTRIP 240 s
+[run_gates] 0/12 jobs done · running PHONETRIP 270 s, ROUNDTRIP 270 s
+[run_gates] 0/12 jobs done · running PHONETRIP 300 s, ROUNDTRIP 300 s
+[run_gates] 1/12 jobs done · running ROUNDTRIP 330 s, CREWSEATS 12 s
+[run_gates] 1/12 jobs done · running ROUNDTRIP 360 s, CREWSEATS 42 s
+[run_gates] 2/12 jobs done · running ROUNDTRIP 390 s, UISMOKE 19 s
+[run_gates] 2/12 jobs done · running ROUNDTRIP 420 s, UISMOKE 49 s
