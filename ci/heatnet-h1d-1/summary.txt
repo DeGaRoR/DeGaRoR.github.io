@@ -1,5 +1,5 @@
 RUNNING heatnet-h1d-1 on b461c3ade (claude/engines-heat-h1d-wip), the FULL battery: PASS 55 / FAIL 3 / NO VERDICT 0 (of 58 gates so far)
 
-as of 2026-12-23T14:08:37Z; runner progress: [run_gates] 459/511 jobs done · running DMGGEAR 584 s
+as of 2026-12-23T14:45:34Z; runner progress: [run_gates] 463/511 jobs done · running DMGDRIVE 292 s
 skip: 0. run_gates prints a gate only when it and every earlier gate in its list are done, so 'so far' lags the job count.
 the full summary (every verdict, HEATNET's section, FAIL rows by side) comes when the run ends.
