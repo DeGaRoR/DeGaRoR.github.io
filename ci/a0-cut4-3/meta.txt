@@ -24,3 +24,4 @@ L16: 2026-12-23T10:18:21Z -> 2026-12-23T10:29:09Z exit 0: node tools/run_gates_l
 L17: 2026-12-23T10:29:13Z -> 2026-12-23T10:39:15Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
 L18: 2026-12-23T10:39:20Z -> 2026-12-23T10:52:29Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
 L19: 2026-12-23T10:52:34Z -> 2026-12-23T11:08:06Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
+L20: 2026-12-23T11:08:11Z -> 2026-12-23T11:27:30Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
