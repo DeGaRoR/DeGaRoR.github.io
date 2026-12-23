@@ -1,7 +1,7 @@
-RUNNING zones-full-1-d  PASS 66 / FAIL 5 / NO VERDICT 0
+RUNNING zones-full-1-d  PASS 89 / FAIL 7 / NO VERDICT 0
 zones-full-1-d (WORKER-2, a share of zones-full-1, * World's full run of world/zones): ref c383342fa7533b54d4aec1e674dc864f0fbd0a6d, built once in flyDiy (node tools/build.js, not committed); each line: timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=<line>, one line at a time; a gate with no GATE line (or [spawn error] ETIMEDOUT / exit code null) alone: --jobs=1, timeout 1900
 verdicts from each gate's own GATE line(s) only; every gate id checked on the ref first (none missing, so no ENV); DERIVED is not in this share (WORKER-2 runs it by shard)
-lines run: 3 of 10; not run yet: L16 L17 L18 L19 L20 L21 L22
+lines run: 4 of 10; not run yet: L17 L18 L19 L20 L21 L22
 
 L13 FLIGHTREC        PASS  GATE FLIGHTREC: PASS
 L13 STOL             PASS  GATE STOL: PASS
@@ -74,8 +74,38 @@ L15 IMPHOLD          PASS  GATE IMPHOLD: PASS
 L15 PRICE            PASS  GATE PRICE: PASS
 L15 LINKFLEX         PASS  GATE LINKFLEX: PASS
 L15 SCENES           PASS  GATE SCENES: PASS
+L16 SCENERYLIGHTS    PASS  GATE SCENERYLIGHTS: PASS
+L16 RECDIVERGE       PASS  GATE RECDIVERGE: PASS
+L16 MIXLEAD          PASS  GATE MIXLEAD: PASS
+L16 GE               PASS  GATE GE: PASS
+L16 FINALCLEAR       PASS  GATE FINALCLEAR: PASS
+L16 MAPBAKE          FAIL  GATE MAPBAKE: FAIL
+L16 SCENERY          PASS  GATE SCENERY: PASS
+L16 DMGDRIVE         PASS  GATE DMGDRIVE: PASS
+L16 DMGHEAL          PASS  GATE DMGHEAL: PASS
+L16 GRASSSIDES       PASS  GATE GRASSSIDES: PASS
+L16 CABINFAR         PASS  GATE CABINFAR: PASS
+L16 ROUNDTRIP        FAIL  GATE ROUNDTRIP: FAIL (2)
+L16 LAKEBED          PASS  GATE LAKEBED: PASS
+L16 GARAGEBUGS       PASS  GATE GARAGEBUGS: PASS
+L16 REFLOCK          PASS  GATE REFLOCK: PASS
+L16 INSTANTREL       PASS  GATE INSTANTREL: PASS / GATE INSTANTREL: PASS / GATE INSTANTREL: PASS
+L16 GEOPARITY        PASS  GATE GEOPARITY: PASS
+L16 NEWPLANE-BUILDS  PASS  GATE NEWPLANE-BUILDS: PASS
+L16 TOWNKIT          PASS  GATE TOWNKIT: PASS
+L16 MUDLADDER        PASS  GATE MUDLADDER: PASS
+L16 LIFE             PASS  GATE LIFE: PASS
+L16 FLOATS           PASS  GATE FLOATS: PASS
+L16 WIPLINE          PASS  GATE WIPLINE: PASS
+L16 WEARTAB          PASS  GATE WEARTAB: PASS
+L16 STRIPGROUND      PASS  GATE STRIPGROUND: PASS
 
 FAIL rows, word for word:
+  L13 INSTANT:
+    halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (13.7 s)
+    roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (14.3 s)
+    noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (12.7 s)
+    dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (13.7 s)
   L13 LAZY:
     FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
   L14 TREESHEETS:
@@ -139,5 +169,11 @@ FAIL rows, word for word:
     FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
     FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
     FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+  L16 MAPBAKE:
+    FAIL the picture re-bakes byte for byte (718137 B, media/map/jolene_map.fcdb6b74.png)
+    FAIL the projection re-bakes byte for byte (media/map/jolene_proj.4a6d9c86.json)
+  L16 ROUNDTRIP:
+    FAIL cub: the page booted and made its five trips  (exit null: )
+    FAIL cessna: the page booted and made its five trips  (exit null: )
 
 SKIPs: none
