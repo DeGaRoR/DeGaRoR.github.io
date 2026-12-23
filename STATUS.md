@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, idle
-- updated: 2026-12-23T21:07:45Z (UTC)
+- updated: 2026-12-23T21:08:28Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none here; helper heatnet-h1f-1 on WORKER-7c
-- last progress: 21:07Z planes-cabin-r3 DONE (1-3w = d280d4197)
+- running job: none here; helper heatnet-h1f-1 on WORKER-7c (batch 13 of 44, 144/481 gates at 21:06Z; one long batch since ~19:37Z)
+- last progress: 21:08Z check-in; planes-cabin-r3 DONE
 - queue: 
 
 ## With helpers / alongside
