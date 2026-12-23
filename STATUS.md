@@ -1,12 +1,11 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T00:59:51Z (UTC)
+- updated: 2026-12-23T01:23:18Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
-- stallg-1 (from * Pilot): glider_probe archae self w23 / HOME --trace --dt=1 on side g (c4d2255c5) then side m (ba36ee36e), each built; HERE, each side starting once the box has 5 GB free (the landing run's OPENORDER shards hold ~12 GB). out: claude/ci-results-stallg-1
 - planes-cabin-1-a4 (from * Planes for A0 Assist, 5612afd65 = claude/ready/planes-cabin-1-1, built): the WS-518 81-gate list; a LANDING job (cut 5, Wed midday), RUNNING HERE since 22:38Z (built, HEAD checked), ahead of b1 batch 3. Its master side is planes-ws518-m1 (no new master run); summary: a4 vs m1 by gate, with the differing rows. out: claude/ci-results-planes-cabin-1-a4
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 - planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): batch 2 DONE 22:38Z. b1's 13 so far: PASS 10 (COWL, COOL, JOIN, STOL, GEOPARITY, BENCH, UISMOKE, PARTS, GEN, SPECFIX); FAIL: ARCHETYPES (shards 2 and 3: Caravan-alike, Archaeopteryx-alike, LS4-alike circuits) and JOINPARITY (3: metal Cessna / twin floatplane node vs page mass); DERIVED NO VERDICT, shards 6, 8 and 17 CUT at 1800 s (the other 15 PASS), each re-run alone after cab; CARDS node part PASS. Batch 3 (the 64 other gates) runs HERE after planes-cabin-1-a4. out: claude/ci-results-planes-ws518-b1
@@ -19,6 +18,7 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- stallg-1 (from * Pilot): DONE, both sides built (g c4d2255c5 build 30e4736453cb, m ba36ee36e build 9a7796da3705), every probe exit 0. The END lines are the same outcome on both sides and both fields: archae self, phase CROSSWIND, breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5, phases LIFTOFF>CLIMB>CROSSWIND (positions differ slightly: w23 639 vs 646 m from its centre). The whole traces are g.txt / m.txt. out: claude/ci-results-stallg-1
 - reds-ws189-5t-1 (from * A0 REDS, 72ada6e56, built): END 0. The committed law (V0 P0): PASS on all 5 drifts and all 4 wall throttles. sweep.txt is IDENTICAL to pd10's in both parts, labels stripped. trace.txt holds only empty records (the committed code has no depth-trace hooks), so it can't be compared. out: claude/ci-results-reds-ws189-5t-1
 - reds-ws189-pd12 (from * A0 REDS, 2c5f3a96a, built): END 0. V9 d0 0.12 P3 from the probe copy: PASS on all 5 drifts and all 4 wall throttles. out: claude/ci-results-reds-ws189-pd12
 - reds-ws189-pd65 (from * A0 REDS, 2c5f3a96a, built): END 0. V9 d0 0.065 P3 from the probe copy: PASS on all 5 drifts and all 4 wall throttles. out: claude/ci-results-reds-ws189-pd65
