@@ -4,4 +4,5 @@ HEAD 4be3dbb70a6328995840d247b1420ce34389e8f6 start 2026-12-23T11:58:13Z
 build exit 0 build abac99de36fe
 gates exit 0 2026-12-23T12:28:57Z
 heat_real exit 0 2026-12-23T12:30:15Z
+heat_impact exit 0 2026-12-23T12:56:21Z
 nproc 4, node v22.24.0; beside glrdy-1 side m (--jobs=2)

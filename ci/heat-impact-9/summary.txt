@@ -1,7 +1,8 @@
-IN PROGRESS - heat-impact-9 (from * Engines · heat), 4be3dbb70 (claude/engines-heat-impact-h1d-wip = 49f4f2857 + the H1f ring-0 fix 397e84bb5), built build abac99de36fe.
+DONE - heat-impact-9 (from * Engines · heat), 4be3dbb70 (claude/engines-heat-impact-h1d-wip = 49f4f2857 + the H1f ring-0 fix 397e84bb5), built build abac99de36fe.
 build exit 0 build abac99de36fe
 gates exit 0 2026-12-23T12:28:57Z
 heat_real exit 0 2026-12-23T12:30:15Z
+heat_impact exit 0 2026-12-23T12:56:21Z
 
 gate verdicts  (each gate's own GATE line, every shard):
 HEATNET        PASS  [PASS]
@@ -14,4 +15,4 @@ counts: PASS 6
 
 ==== FAIL rows word for word (A) ====
 heat_real.txt pushed.
-heat_impact.js: after heat_real
+table.md pushed (heat_impact.js).
