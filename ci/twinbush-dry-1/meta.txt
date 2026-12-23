@@ -1,0 +1,9 @@
+JOB twinbush-dry-1 (helper p1 of WORKER-3)
+A: HEAD a5ef7d210bd74e203053840f9df9139bcd617201, checked (expected a5ef7d210bd74e203053840f9df9139bcd617201)
+B: HEAD 5a71de4a3350e84e628c73f1f2b282632b937084, checked (expected 5a71de4a3350e84e628c73f1f2b282632b937084)
+builds: node flyDiy/tools/build.js in each worktree, uncommitted, not pushed
+A sha256 667fd6116513615fb11ea0832a1b9873ec8664d414aa254edbb2c0d21244493f index.html
+A sha256 80e3289355227b737aaef6b0a86e3d3792c5fc1db77baf8afa714ac06b768f24 flyDiy/tools/flight_core.js
+B sha256 667fd6116513615fb11ea0832a1b9873ec8664d414aa254edbb2c0d21244493f index.html
+B sha256 80e3289355227b737aaef6b0a86e3d3792c5fc1db77baf8afa714ac06b768f24 flyDiy/tools/flight_core.js
+node v22.24.0, 4 cpu
