@@ -1,0 +1,79 @@
+SPEC engines [{"type":"e811_velis","mount":"nose","place":{"dx":0,"dy":0},"sense":1,"none":true}] prop {"D":1.91,"blades":2,"material":"wood","pitch":"standard","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 34 engModel undefined cw_propD 1.91
+SIZEMAP tools/_trial_maps/r0_ls4.json: 42 entries set
+SIZEMAP frame checked: d0ebf581 (v2, rating sailplane, on the migrated spec)
+SIZEMAP matched 42 of 42
+DEF powerplant e811_velis spec.prop {"pitch":"standard","pitchUsed":"standard","D":1.91,"powerW":0}
+CERT attached, limit 5.30 g, ult 7.95 g, 39546 ms
+PROP standard D 1.91 P 0.0 kW: Tstatic 0 N, kV2 0.0000; T at 10 / 15 / 20.8 m/s 0 / 0 / 0 N; launch wheel none
+WING stall AoA 14.8 deg (incidence 1.5 deg), Vs 21.8 m/s
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 509 kg, Vs 21.8 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+WINCH vT 34.9 m/s, weak 8.0 kN, hook nodes 1
+REST lowest node 107 at 0.070 m above the ground; wheels on ground 2; pitch 3.9 deg
+   0.0   h 1 V 0.0 vs 0.0 pitch 4 bank 0 aoa -104.8 (-709% of stall) V/Vs 0.00 line on 0.00 kN q 0.0 nz 1.04 de 0.00 thr 0.00 to 7516 m
+   5.0   h 1 V 28.7 vs 0.5 pitch 6 bank 0 aoa 9.2 (62% of stall) V/Vs 1.31 line on 2.50 kN q 7.2 nz 1.07 de 0.14 thr 0.00 to 7554 m
+   5.2 LIFT-OFF 29.4 m/s, 58 m from the start
+  10.0   h 30 V 34.0 vs 14.5 pitch 32 bank 0 aoa 10.8 (73% of stall) V/Vs 1.56 line on 4.15 kN q 10.5 nz 1.46 de 0.18 thr 0.00 to 7667 m
+  15.0   h 141 V 35.5 vs 21.8 pitch 41 bank -1 aoa 7.3 (50% of stall) V/Vs 1.63 line on 5.04 kN q -0.6 nz 0.64 de 0.10 thr 0.00 to 7768 m
+  20.0   h 242 V 35.5 vs 18.3 pitch 38 bank 0 aoa 9.7 (65% of stall) V/Vs 1.62 line on 5.62 kN q -3.2 nz 0.71 de 0.43 thr 0.00 to 7870 m
+  25.0   h 286 V 36.8 vs 0.1 pitch 1 bank -11 aoa 10.7 (72% of stall) V/Vs 1.68 line on 2.43 kN q 21.0 nz 0.99 de 0.80 thr 0.00 to 8008 m
+  30.0   h 259 V 35.7 vs -24.3 pitch -34 bank -24 aoa 0.9 (6% of stall) V/Vs 1.63 line on 0.00 kN q -11.5 nz 0.19 de 0.16 thr 0.00 to 8137 m
+  31.3 RELEASED 217 m (the top of the launch (the line slack at 216 m)), line max 5.68 kN
+  33.4 PHASE GLIDE agl 137 V 52.3 water 170.0 kg (dumping 0.83 kg/s)
+  35.0   h 70 V 54.1 vs -45.5 pitch -46 bank -40 aoa 5.7 (39% of stall) V/Vs 2.48 line off q -13.8 nz 1.48 de -0.11 thr 0.00 GLIDE to 8253 m
+        at HOME along -206.9 m, across 116.0 m (half-width 22.5)
+  35.5 BREAK x4 (total 4) agl 45.1 V 55.4 gPeak 1.3 first {"beam":191,"cls":"wing","t":37.53716666663248,"seam":"bond","grp":-1,"how":"tension"}
+       first break beam 191 cap tension 8.79 kN, compression 13.23 kN
+       its ends [35,"WF",[1.66,0.71,4.63],48,"WB",[1.66,0.67,5.11]] cls wing L 0.480
+  35.5 CRASHED: a wing member broke at 37.54999999996624
+AOA PEAK on the line: 440% of the stall AoA at t 28.6 s, agl 279 m, V 34.1 m/s (1.56 Vs), pitch -42 deg, line 0.88 kN
+END ls4 winch: phase GLIDE, outcome capsized; at HOME (237 m from its centre), surface 3, wet ?; breaks 4, yields 8, crashed true (a wing member broke), gPeak 1.3; glider Jolene AFB 02/20 ; landing -; phases CLIMB>GLIDE
+WHERE HOME along -206.9 m, across 116.0 m (half-width 22.5)
+LINEPEAK ground 5.49 kN (1.10 W) at t 2.6 s, V 9.6 m/s, h 0.5 m; the line 7.6 deg under the forward axis, 0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    2.41 kN (0.48 W) at t 5.2 s, V 29.4 m/s, h 0.9 m; the line 10.4 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK climb  5.68 kN (1.14 W) at t 19.9 s, V 35.5 m/s, h 239.4 m; the line 64.9 deg under the forward axis, 14.3 deg to the right, -25.6 deg above the horizon
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 10 members
+  Y 480 AXLEC-S1TL gear atCap 1931 inYield 1 peak 2.17x cap (4.264 kN)
+  Y 481 AXLEC-S1TR gear atCap 1931 inYield 1 peak 2.14x cap (4.208 kN)
+  Y 164 WF-WB wing atCap 1 inYield 1 peak 5.69x cap (-38.645 kN)
+  Y 165 WR-WB wing atCap 1 inYield 1 peak 9.46x cap (46.363 kN)
+  Y 191 WF-WB wing atCap 1 inYield 1 peak 7.09x cap (62.249 kN)
+  Y 192 WB-WF wing atCap 1 inYield 1 peak 4.36x cap (-47.997 kN)
+  Y 472 HTL-VX wire atCap 442 inYield 0 peak 2.60x cap (-26.368 kN)
+  Y 474 HTR-VX wire atCap 264 inYield 0 peak 1.76x cap (-17.866 kN)
+  Y 478 AXLEC-S3BL gear atCap 2 inYield 0 peak 1.07x cap (3.244 kN)
+  Y 479 AXLEC-S3BR gear atCap 1 inYield 0 peak 1.15x cap (3.475 kN)
+WATCH 31 members on VX-S6T,VX-TPB,VX-TPT,HF-S6T,HTL-VX,HTR-VX,AXLEC,S0TL,S0TR
+  W 1 S0TL-S0TR fus peak 0.02x cap (0.407 kN) atCap 0 inYield 0
+  W 2 S0BL-S0TL fus peak 0.02x cap (0.738 kN) atCap 0 inYield 0
+  W 3 S0BR-S0TR fus peak 0.02x cap (-0.691 kN) atCap 0 inYield 0
+  W 4 S0BL-S0TR fus peak 0.01x cap (0.308 kN) atCap 0 inYield 0
+  W 5 S0BR-S0TL fus peak 0.01x cap (0.207 kN) atCap 0 inYield 0
+  W 44 S0TL-S1TL fus peak 0.07x cap (1.296 kN) atCap 0 inYield 0
+  W 45 S0TR-S1TR fus peak 0.08x cap (1.341 kN) atCap 0 inYield 0
+  W 46 S0TL-S1BL fus peak 0.04x cap (-1.345 kN) atCap 0 inYield 0
+  W 47 S0TR-S1BR fus peak 0.04x cap (-1.331 kN) atCap 0 inYield 0
+  W 48 S0TL-S1TR fus peak 0.06x cap (1.283 kN) atCap 0 inYield 0
+  W 49 S0TR-S1TL fus peak 0.06x cap (1.106 kN) atCap 0 inYield 0
+  W 110 ENGL-S0TL fus peak 0.01x cap (0.202 kN) atCap 0 inYield 0
+  W 113 ENGR-S0TR fus peak 0.01x cap (0.147 kN) atCap 0 inYield 0
+  W 385 VX-TPT tail peak 0.59x cap (1.238 kN) atCap 0 inYield 0
+  W 386 VX-TPB tail peak 0.35x cap (1.860 kN) atCap 0 inYield 0
+  W 387 VX-S6TL tail peak 0.68x cap (2.219 kN) atCap 0 inYield 0
+  W 388 VX-S6TR tail peak 0.51x cap (1.063 kN) atCap 0 inYield 0
+  W 389 VX-TPT tail peak 0.56x cap (1.161 kN) atCap 0 inYield 0
+  W 390 VX-TPB tail peak 0.29x cap (-1.681 kN) atCap 0 inYield 0
+  W 391 VX-S6TL tail peak 0.27x cap (-0.980 kN) atCap 0 inYield 0
+  W 392 VX-S6TR tail peak 0.66x cap (2.165 kN) atCap 0 inYield 0
+  W 472 HTL-VX wire peak 2.60x cap (-26.368 kN) atCap 442 inYield 0
+  W 473 HTL-VX wire peak 0.68x cap (-6.874 kN) atCap 0 inYield 0
+  W 474 HTR-VX wire peak 1.76x cap (-17.866 kN) atCap 264 inYield 0
+  W 475 HTR-VX wire peak 0.74x cap (-7.549 kN) atCap 0 inYield 0
+  W 476 AXLEC-S1BL gear peak 0.83x cap (-2.716 kN) atCap 0 inYield 0
+  W 477 AXLEC-S1BR gear peak 0.75x cap (-2.437 kN) atCap 0 inYield 0
+  W 478 AXLEC-S3BL gear peak 1.07x cap (3.244 kN) atCap 2 inYield 0
+  W 479 AXLEC-S3BR gear peak 1.15x cap (3.475 kN) atCap 1 inYield 0
+  W 480 AXLEC-S1TL gear peak 2.17x cap (4.264 kN) atCap 1931 inYield 1
+  W 481 AXLEC-S1TR gear peak 2.14x cap (4.208 kN) atCap 1931 inYield 1
+WATER at the end 168.2 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS [{"t":0,"code":"stall-guard","note":"the wing at 137 % of its stall angle at 51.9 m/s - nose down, bank off"},{"t":0,"code":"glider-divert","note":"landing at Jolene AFB 02/20 instead of Glider Field"},{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 137 m up — gliding to Jolene AFB 02/20, 1118 m away - a glider's circuit, left-hand, landing heading 204 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 170 kg, 509 kg aboard"},{"t":0.6,"code":"capsized","note":"on its back in GLIDE at 50.1 m/s (bank 104 deg)"}]
+GLIDER {"field":"Jolene AFB 02/20","way":"heading 204 deg","side":"left","W":400,"E":4,"Em":0.9,"stages":[],"aim":372,"abMax":0}

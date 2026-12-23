@@ -1,0 +1,640 @@
+== archae winch r0   rc=0
+SIZEMAP tools/_trial_maps/r0_archae.json: 52 entries set
+SIZEMAP frame checked: 251d23cf (v2, rating normal, on the migrated spec)
+SIZEMAP matched 52 of 52
+   5.2 LIFT-OFF 17.6 m/s, 37 m from the start
+  54.5 RELEASED 233 m (the top of the launch (the back-release: the line 70° up)), line max 1.04 kN
+END archae winch: phase STOPPED, outcome completed; at w2 (36 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 2.0; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.39; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w2 along 35.5 m, across 0.1 m (half-width 7.5)
+LINEPEAK ground 0.83 kN (0.51 W) at t 1.0 s, V 0.2 m/s, h 0.5 m; the line 0.8 deg under the forward axis, -0.8 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.81 kN (0.49 W) at t 5.5 s, V 18.4 m/s, h 1.0 m; the line 13.1 deg under the forward axis, 0.1 deg to the right, -0.2 deg above the horizon
+LINEPEAK climb  1.04 kN (0.63 W) at t 15.9 s, V 18.2 m/s, h 64.7 m; the line 33.0 deg under the forward axis, 0.0 deg to the right, -4.9 deg above the horizon
+WATCH 37 members on VX-S6T,VX-TPB,VX-TPT,HF-S6T,HTL-VX,HTR-VX,AXLEC,S0TL,S0TR
+  W 1 S0TL-S0TR fus peak 0.04x cap (-0.038 kN) atCap 0 inYield 0
+  W 2 S0BL-S0TL fus peak 0.02x cap (-0.018 kN) atCap 0 inYield 0
+  W 3 S0BR-S0TR fus peak 0.02x cap (-0.017 kN) atCap 0 inYield 0
+  W 4 S0BL-S0TR fus peak 0.02x cap (-0.012 kN) atCap 0 inYield 0
+  W 5 S0BR-S0TL fus peak 0.03x cap (-0.012 kN) atCap 0 inYield 0
+  W 44 S0TL-S1TL fus peak 0.19x cap (-0.583 kN) atCap 0 inYield 0
+  W 45 S0TR-S1TR fus peak 0.16x cap (-0.492 kN) atCap 0 inYield 0
+  W 46 S0TL-S1BL fus peak 0.15x cap (-0.660 kN) atCap 0 inYield 0
+  W 47 S0TR-S1BR fus peak 0.15x cap (-0.649 kN) atCap 0 inYield 0
+  W 48 S0TL-S1TR fus peak 0.17x cap (-0.205 kN) atCap 0 inYield 0
+  W 49 S0TR-S1TL fus peak 0.20x cap (-0.248 kN) atCap 0 inYield 0
+  W 449 KEELL-S0TL fus peak 0.01x cap (0.188 kN) atCap 0 inYield 0
+  W 451 KEELR-S0TR fus peak 0.01x cap (0.181 kN) atCap 0 inYield 0
+  W 493 HF-S6TL tail peak 0.06x cap (0.040 kN) atCap 0 inYield 0
+  W 539 HF-S6TR tail peak 0.05x cap (0.033 kN) atCap 0 inYield 0
+  W 594 VX-TPT tail peak 0.03x cap (-0.022 kN) atCap 0 inYield 0
+  W 595 VX-TPB tail peak 0.06x cap (-0.038 kN) atCap 0 inYield 0
+  W 596 VX-S6TL tail peak 0.06x cap (0.039 kN) atCap 0 inYield 0
+  W 597 VX-S6TR tail peak 0.08x cap (0.051 kN) atCap 0 inYield 0
+  W 598 VX-TPT tail peak 0.04x cap (-0.024 kN) atCap 0 inYield 0
+  W 599 VX-TPB tail peak 0.06x cap (-0.039 kN) atCap 0 inYield 0
+  W 600 VX-S6TL tail peak 0.08x cap (0.054 kN) atCap 0 inYield 0
+  W 601 VX-S6TR tail peak 0.06x cap (0.038 kN) atCap 0 inYield 0
+  W 670 AXLEC-MST gear peak 0.43x cap (-0.242 kN) atCap 0 inYield 0
+  W 671 AXLEC-MST gear peak 0.29x cap (-0.164 kN) atCap 0 inYield 0
+  W 672 AXLEC-MST gear peak 0.32x cap (-0.419 kN) atCap 0 inYield 0
+  W 673 AXLEC-MST gear peak 0.44x cap (-0.579 kN) atCap 0 inYield 0
+  W 674 AXLEC-MST gear peak 0.29x cap (0.187 kN) atCap 0 inYield 0
+  W 675 AXLEC-MST gear peak 0.31x cap (0.200 kN) atCap 0 inYield 0
+  W 676 AXLEC-MST gear peak 0.33x cap (0.214 kN) atCap 0 inYield 0
+  W 677 AXLEC-MST gear peak 0.34x cap (0.223 kN) atCap 0 inYield 0
+  W 684 TW-S0TL gear peak 0.51x cap (-1.379 kN) atCap 0 inYield 0
+  W 685 TW-S0TR gear peak 0.48x cap (0.313 kN) atCap 0 inYield 0
+  W 696 VSNL-S0TL fus peak 0.03x cap (-0.470 kN) atCap 0 inYield 0
+  W 697 VSNL-S0TR fus peak 0.04x cap (0.652 kN) atCap 0 inYield 0
+  W 700 VSNR-S0TL fus peak 0.04x cap (0.655 kN) atCap 0 inYield 0
+  W 701 VSNR-S0TR fus peak 0.03x cap (-0.469 kN) atCap 0 inYield 0
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+== archae winch none   rc=0
+   5.1 LIFT-OFF 17.5 m/s, 35 m from the start
+  54.7 RELEASED 237 m (the top of the launch (the back-release: the line 70° up)), line max 1.03 kN
+ 332.4 BREAK x4 (total 4) agl 0.5 V 6.0 gPeak 1.8 first {"beam":44,"cls":"fus","t":334.4102500013644,"seam":"opening","grp":-1,"how":"kink"}
+END archae winch: phase ROLLOUT, outcome null; at w2 (24 m from its centre), surface 5, wet ?; breaks 4, yields 2724, crashed true (a fus member broke), gPeak 1.8; glider Jolene AFB 02/20 burn>downwind>base>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+WHERE w2 along 23.9 m, across 0.1 m (half-width 7.5)
+LINEPEAK ground 0.84 kN (0.52 W) at t 1.0 s, V 0.1 m/s, h 0.5 m; the line 0.1 deg under the forward axis, 0.9 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.81 kN (0.50 W) at t 5.4 s, V 18.3 m/s, h 1.1 m; the line 13.2 deg under the forward axis, -0.1 deg to the right, -0.2 deg above the horizon
+LINEPEAK climb  1.03 kN (0.63 W) at t 14.0 s, V 17.7 m/s, h 52.8 m; the line 32.2 deg under the forward axis, 0.0 deg to the right, -3.9 deg above the horizon
+WATCH 37 members on VX-S6T,VX-TPB,VX-TPT,HF-S6T,HTL-VX,HTR-VX,AXLEC,S0TL,S0TR
+  W 1 S0TL-S0TR fus peak 0.04x cap (-0.039 kN) atCap 0 inYield 0
+  W 2 S0BL-S0TL fus peak 0.03x cap (-0.033 kN) atCap 0 inYield 0
+  W 3 S0BR-S0TR fus peak 0.03x cap (-0.032 kN) atCap 0 inYield 0
+  W 4 S0BL-S0TR fus peak 0.02x cap (-0.009 kN) atCap 0 inYield 0
+  W 5 S0BR-S0TL fus peak 0.02x cap (-0.010 kN) atCap 0 inYield 0
+  W 44 S0TL-S1TL fus peak 4.70x cap (-1.663 kN) atCap 4 inYield 4
+  W 45 S0TR-S1TR fus peak 4.62x cap (-1.638 kN) atCap 3 inYield 4
+  W 46 S0TL-S1BL fus peak 1.68x cap (-0.588 kN) atCap 3029 inYield 0
+  W 47 S0TR-S1BR fus peak 1.67x cap (-0.584 kN) atCap 3025 inYield 0
+  W 48 S0TL-S1TR fus peak 4.91x cap (-1.438 kN) atCap 3 inYield 3
+  W 49 S0TR-S1TL fus peak 4.89x cap (-1.434 kN) atCap 3 inYield 4
+  W 449 KEELL-S0TL fus peak 0.01x cap (0.265 kN) atCap 0 inYield 0
+  W 451 KEELR-S0TR fus peak 0.01x cap (0.272 kN) atCap 0 inYield 0
+  W 493 HF-S6TL tail peak 0.03x cap (0.024 kN) atCap 0 inYield 0
+  W 539 HF-S6TR tail peak 0.03x cap (0.025 kN) atCap 0 inYield 0
+  W 594 VX-TPT tail peak 0.03x cap (-0.020 kN) atCap 0 inYield 0
+  W 595 VX-TPB tail peak 0.04x cap (-0.026 kN) atCap 0 inYield 0
+  W 596 VX-S6TL tail peak 0.04x cap (0.024 kN) atCap 0 inYield 0
+  W 597 VX-S6TR tail peak 0.08x cap (0.050 kN) atCap 0 inYield 0
+  W 598 VX-TPT tail peak 0.03x cap (-0.020 kN) atCap 0 inYield 0
+  W 599 VX-TPB tail peak 0.04x cap (-0.026 kN) atCap 0 inYield 0
+  W 600 VX-S6TL tail peak 0.08x cap (0.053 kN) atCap 0 inYield 0
+  W 601 VX-S6TR tail peak 0.04x cap (0.024 kN) atCap 0 inYield 0
+  W 670 AXLEC-MST gear peak 0.45x cap (-0.245 kN) atCap 0 inYield 0
+  W 671 AXLEC-MST gear peak 0.35x cap (-0.190 kN) atCap 0 inYield 0
+  W 672 AXLEC-MST gear peak 0.24x cap (-0.313 kN) atCap 0 inYield 0
+  W 673 AXLEC-MST gear peak 0.24x cap (-0.310 kN) atCap 0 inYield 0
+  W 674 AXLEC-MST gear peak 0.25x cap (0.161 kN) atCap 0 inYield 0
+  W 675 AXLEC-MST gear peak 0.32x cap (0.205 kN) atCap 0 inYield 0
+  W 676 AXLEC-MST gear peak 0.29x cap (0.186 kN) atCap 0 inYield 0
+  W 677 AXLEC-MST gear peak 0.34x cap (0.216 kN) atCap 0 inYield 0
+  W 684 TW-S0TL gear peak 0.58x cap (-1.164 kN) atCap 0 inYield 0
+  W 685 TW-S0TR gear peak 0.58x cap (-1.161 kN) atCap 0 inYield 0
+  W 696 VSNL-S0TL fus peak 0.02x cap (-0.423 kN) atCap 0 inYield 0
+  W 697 VSNL-S0TR fus peak 0.04x cap (0.598 kN) atCap 0 inYield 0
+  W 700 VSNR-S0TL fus peak 0.04x cap (0.603 kN) atCap 0 inYield 0
+  W 701 VSNR-S0TR fus peak 0.02x cap (-0.425 kN) atCap 0 inYield 0
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+== archae cartow r0   rc=0
+SIZEMAP tools/_trial_maps/r0_archae.json: 52 entries set
+SIZEMAP frame checked: 251d23cf (v2, rating normal, on the migrated spec)
+SIZEMAP matched 52 of 52
+  11.6 LIFT-OFF 17.2 m/s, 65 m from the start
+ 110.1 RELEASED 362 m (the top of the launch (the line 65 deg up)), line max 1.12 kN
+END archae cartow: phase STOPPED, outcome completed; at w2 (13 m from its centre), surface 5, wet ?; breaks 0, yields 465, crashed false, gPeak 1.6; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.39; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w2 along 13.2 m, across -0.2 m (half-width 7.5)
+LINEPEAK ground 0.72 kN (0.44 W) at t 4.0 s, V 0.1 m/s, h 0.5 m; the line 0.8 deg under the forward axis, -1.5 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.58 kN (0.35 W) at t 11.6 s, V 17.3 m/s, h 0.7 m; the line 11.4 deg under the forward axis, 0.2 deg to the right, -0.3 deg above the horizon
+LINEPEAK climb  1.12 kN (0.68 W) at t 56.4 s, V 22.3 m/s, h 252.5 m; the line 51.6 deg under the forward axis, 0.0 deg to the right, -39.3 deg above the horizon
+WATCH 37 members on VX-S6T,VX-TPB,VX-TPT,HF-S6T,HTL-VX,HTR-VX,AXLEC,S0TL,S0TR
+  W 1 S0TL-S0TR fus peak 0.05x cap (-0.047 kN) atCap 0 inYield 0
+  W 2 S0BL-S0TL fus peak 0.01x cap (-0.014 kN) atCap 0 inYield 0
+  W 3 S0BR-S0TR fus peak 0.01x cap (-0.010 kN) atCap 0 inYield 0
+  W 4 S0BL-S0TR fus peak 0.05x cap (-0.024 kN) atCap 0 inYield 0
+  W 5 S0BR-S0TL fus peak 0.04x cap (-0.020 kN) atCap 0 inYield 0
+  W 44 S0TL-S1TL fus peak 0.11x cap (-0.331 kN) atCap 0 inYield 0
+  W 45 S0TR-S1TR fus peak 0.09x cap (-0.265 kN) atCap 0 inYield 0
+  W 46 S0TL-S1BL fus peak 0.20x cap (-0.841 kN) atCap 0 inYield 0
+  W 47 S0TR-S1BR fus peak 0.19x cap (-0.835 kN) atCap 0 inYield 0
+  W 48 S0TL-S1TR fus peak 0.09x cap (-0.115 kN) atCap 0 inYield 0
+  W 49 S0TR-S1TL fus peak 0.12x cap (-0.151 kN) atCap 0 inYield 0
+  W 449 KEELL-S0TL fus peak 0.01x cap (0.287 kN) atCap 0 inYield 0
+  W 451 KEELR-S0TR fus peak 0.01x cap (0.283 kN) atCap 0 inYield 0
+  W 493 HF-S6TL tail peak 0.29x cap (0.184 kN) atCap 0 inYield 0
+  W 539 HF-S6TR tail peak 0.28x cap (0.176 kN) atCap 0 inYield 0
+  W 594 VX-TPT tail peak 0.04x cap (0.027 kN) atCap 0 inYield 0
+  W 595 VX-TPB tail peak 0.07x cap (-0.044 kN) atCap 0 inYield 0
+  W 596 VX-S6TL tail peak 0.05x cap (0.035 kN) atCap 0 inYield 0
+  W 597 VX-S6TR tail peak 0.08x cap (0.052 kN) atCap 0 inYield 0
+  W 598 VX-TPT tail peak 0.04x cap (-0.023 kN) atCap 0 inYield 0
+  W 599 VX-TPB tail peak 0.07x cap (0.056 kN) atCap 0 inYield 0
+  W 600 VX-S6TL tail peak 0.10x cap (0.066 kN) atCap 0 inYield 0
+  W 601 VX-S6TR tail peak 0.06x cap (0.036 kN) atCap 0 inYield 0
+  W 670 AXLEC-MST gear peak 0.50x cap (-0.280 kN) atCap 0 inYield 0
+  W 671 AXLEC-MST gear peak 0.44x cap (-0.248 kN) atCap 0 inYield 0
+  W 672 AXLEC-MST gear peak 0.25x cap (-0.323 kN) atCap 0 inYield 0
+  W 673 AXLEC-MST gear peak 0.19x cap (-0.252 kN) atCap 0 inYield 0
+  W 674 AXLEC-MST gear peak 0.31x cap (0.202 kN) atCap 0 inYield 0
+  W 675 AXLEC-MST gear peak 0.32x cap (0.205 kN) atCap 0 inYield 0
+  W 676 AXLEC-MST gear peak 0.36x cap (0.231 kN) atCap 0 inYield 0
+  W 677 AXLEC-MST gear peak 0.37x cap (0.240 kN) atCap 0 inYield 0
+  W 684 TW-S0TL gear peak 0.74x cap (0.478 kN) atCap 0 inYield 0
+  W 685 TW-S0TR gear peak 0.71x cap (0.459 kN) atCap 0 inYield 0
+  W 696 VSNL-S0TL fus peak 0.02x cap (0.384 kN) atCap 0 inYield 0
+  W 697 VSNL-S0TR fus peak 0.02x cap (-0.295 kN) atCap 0 inYield 0
+  W 700 VSNR-S0TL fus peak 0.03x cap (-0.302 kN) atCap 0 inYield 0
+  W 701 VSNR-S0TR fus peak 0.02x cap (0.345 kN) atCap 0 inYield 0
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+== archae cartow none   rc=0
+  11.5 LIFT-OFF 17.1 m/s, 63 m from the start
+  50.5 BREAK x2 (total 2) agl 227.4 V 20.7 gPeak 1.5 first {"beam":46,"cls":"fus","t":52.47366666712832,"seam":null,"grp":-1,"how":"kink"}
+END archae cartow: phase ROLL, outcome null; at HOME (313 m from its centre), surface 5, wet ?; breaks 2, yields 53027, crashed true (a fus member broke), gPeak 1.5; glider -; landing -; phases 
+WHERE HOME along -312.8 m, across -0.2 m (half-width 22.5)
+LINEPEAK ground 0.73 kN (0.45 W) at t 4.0 s, V 0.1 m/s, h 0.5 m; the line -0.0 deg under the forward axis, 1.5 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.59 kN (0.36 W) at t 11.5 s, V 17.1 m/s, h 0.6 m; the line 11.1 deg under the forward axis, -0.0 deg to the right, -0.3 deg above the horizon
+LINEPEAK climb  1.01 kN (0.62 W) at t 49.5 s, V 20.5 m/s, h 223.3 m; the line 48.0 deg under the forward axis, 0.0 deg to the right, -34.1 deg above the horizon
+WATCH 37 members on VX-S6T,VX-TPB,VX-TPT,HF-S6T,HTL-VX,HTR-VX,AXLEC,S0TL,S0TR
+  W 1 S0TL-S0TR fus peak 0.05x cap (-0.043 kN) atCap 0 inYield 0
+  W 2 S0BL-S0TL fus peak 0.01x cap (0.052 kN) atCap 0 inYield 0
+  W 3 S0BR-S0TR fus peak 0.01x cap (0.052 kN) atCap 0 inYield 0
+  W 4 S0BL-S0TR fus peak 0.04x cap (-0.020 kN) atCap 0 inYield 0
+  W 5 S0BR-S0TL fus peak 0.04x cap (-0.021 kN) atCap 0 inYield 0
+  W 44 S0TL-S1TL fus peak 0.13x cap (-0.045 kN) atCap 0 inYield 0
+  W 45 S0TR-S1TR fus peak 0.13x cap (-0.046 kN) atCap 0 inYield 0
+  W 46 S0TL-S1BL fus peak 5.35x cap (-1.866 kN) atCap 2355 inYield 144
+  W 47 S0TR-S1BR fus peak 5.27x cap (-1.839 kN) atCap 2357 inYield 143
+  W 48 S0TL-S1TR fus peak 0.11x cap (-0.032 kN) atCap 0 inYield 0
+  W 49 S0TR-S1TL fus peak 0.11x cap (-0.032 kN) atCap 0 inYield 0
+  W 449 KEELL-S0TL fus peak 0.01x cap (0.320 kN) atCap 0 inYield 0
+  W 451 KEELR-S0TR fus peak 0.01x cap (0.316 kN) atCap 0 inYield 0
+  W 493 HF-S6TL tail peak 0.14x cap (-0.090 kN) atCap 0 inYield 0
+  W 539 HF-S6TR tail peak 0.15x cap (-0.096 kN) atCap 0 inYield 0
+  W 594 VX-TPT tail peak 0.03x cap (-0.022 kN) atCap 0 inYield 0
+  W 595 VX-TPB tail peak 0.08x cap (-0.055 kN) atCap 0 inYield 0
+  W 596 VX-S6TL tail peak 0.05x cap (0.034 kN) atCap 0 inYield 0
+  W 597 VX-S6TR tail peak 0.10x cap (0.061 kN) atCap 0 inYield 0
+  W 598 VX-TPT tail peak 0.03x cap (-0.022 kN) atCap 0 inYield 0
+  W 599 VX-TPB tail peak 0.09x cap (-0.059 kN) atCap 0 inYield 0
+  W 600 VX-S6TL tail peak 0.08x cap (0.053 kN) atCap 0 inYield 0
+  W 601 VX-S6TR tail peak 0.06x cap (0.038 kN) atCap 0 inYield 0
+  W 670 AXLEC-MST gear peak 0.53x cap (-0.287 kN) atCap 0 inYield 0
+  W 671 AXLEC-MST gear peak 0.38x cap (-0.206 kN) atCap 0 inYield 0
+  W 672 AXLEC-MST gear peak 0.12x cap (0.419 kN) atCap 0 inYield 0
+  W 673 AXLEC-MST gear peak 0.12x cap (0.436 kN) atCap 0 inYield 0
+  W 674 AXLEC-MST gear peak 0.26x cap (0.169 kN) atCap 0 inYield 0
+  W 675 AXLEC-MST gear peak 0.34x cap (0.219 kN) atCap 0 inYield 0
+  W 676 AXLEC-MST gear peak 0.31x cap (0.197 kN) atCap 0 inYield 0
+  W 677 AXLEC-MST gear peak 0.36x cap (0.230 kN) atCap 0 inYield 0
+  W 684 TW-S0TL gear peak 0.58x cap (0.374 kN) atCap 0 inYield 0
+  W 685 TW-S0TR gear peak 0.58x cap (0.375 kN) atCap 0 inYield 0
+  W 696 VSNL-S0TL fus peak 0.02x cap (0.298 kN) atCap 0 inYield 0
+  W 697 VSNL-S0TR fus peak 0.02x cap (-0.237 kN) atCap 0 inYield 0
+  W 700 VSNR-S0TL fus peak 0.02x cap (-0.233 kN) atCap 0 inYield 0
+  W 701 VSNR-S0TR fus peak 0.02x cap (0.266 kN) atCap 0 inYield 0
+WATER at the end 5.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+== ls4 winch r0   rc=0
+SIZEMAP tools/_trial_maps/r0_ls4.json: 42 entries set
+SIZEMAP frame checked: d0ebf581 (v2, rating sailplane, on the migrated spec)
+SIZEMAP matched 42 of 42
+   5.2 LIFT-OFF 29.4 m/s, 58 m from the start
+  31.3 RELEASED 217 m (the top of the launch (the line slack at 216 m)), line max 5.68 kN
+  35.5 BREAK x4 (total 4) agl 45.1 V 55.4 gPeak 1.3 first {"beam":191,"cls":"wing","t":37.53716666663248,"seam":"bond","grp":-1,"how":"tension"}
+END ls4 winch: phase GLIDE, outcome capsized; at HOME (237 m from its centre), surface 3, wet ?; breaks 4, yields 8, crashed true (a wing member broke), gPeak 1.3; glider Jolene AFB 02/20 ; landing -; phases CLIMB>GLIDE
+WHERE HOME along -206.9 m, across 116.0 m (half-width 22.5)
+LINEPEAK ground 5.49 kN (1.10 W) at t 2.6 s, V 9.6 m/s, h 0.5 m; the line 7.6 deg under the forward axis, 0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    2.41 kN (0.48 W) at t 5.2 s, V 29.4 m/s, h 0.9 m; the line 10.4 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK climb  5.68 kN (1.14 W) at t 19.9 s, V 35.5 m/s, h 239.4 m; the line 64.9 deg under the forward axis, 14.3 deg to the right, -25.6 deg above the horizon
+WATCH 31 members on VX-S6T,VX-TPB,VX-TPT,HF-S6T,HTL-VX,HTR-VX,AXLEC,S0TL,S0TR
+  W 1 S0TL-S0TR fus peak 0.02x cap (0.407 kN) atCap 0 inYield 0
+  W 2 S0BL-S0TL fus peak 0.02x cap (0.738 kN) atCap 0 inYield 0
+  W 3 S0BR-S0TR fus peak 0.02x cap (-0.691 kN) atCap 0 inYield 0
+  W 4 S0BL-S0TR fus peak 0.01x cap (0.308 kN) atCap 0 inYield 0
+  W 5 S0BR-S0TL fus peak 0.01x cap (0.207 kN) atCap 0 inYield 0
+  W 44 S0TL-S1TL fus peak 0.07x cap (1.296 kN) atCap 0 inYield 0
+  W 45 S0TR-S1TR fus peak 0.08x cap (1.341 kN) atCap 0 inYield 0
+  W 46 S0TL-S1BL fus peak 0.04x cap (-1.345 kN) atCap 0 inYield 0
+  W 47 S0TR-S1BR fus peak 0.04x cap (-1.331 kN) atCap 0 inYield 0
+  W 48 S0TL-S1TR fus peak 0.06x cap (1.283 kN) atCap 0 inYield 0
+  W 49 S0TR-S1TL fus peak 0.06x cap (1.106 kN) atCap 0 inYield 0
+  W 110 ENGL-S0TL fus peak 0.01x cap (0.202 kN) atCap 0 inYield 0
+  W 113 ENGR-S0TR fus peak 0.01x cap (0.147 kN) atCap 0 inYield 0
+  W 385 VX-TPT tail peak 0.59x cap (1.238 kN) atCap 0 inYield 0
+  W 386 VX-TPB tail peak 0.35x cap (1.860 kN) atCap 0 inYield 0
+  W 387 VX-S6TL tail peak 0.68x cap (2.219 kN) atCap 0 inYield 0
+  W 388 VX-S6TR tail peak 0.51x cap (1.063 kN) atCap 0 inYield 0
+  W 389 VX-TPT tail peak 0.56x cap (1.161 kN) atCap 0 inYield 0
+  W 390 VX-TPB tail peak 0.29x cap (-1.681 kN) atCap 0 inYield 0
+  W 391 VX-S6TL tail peak 0.27x cap (-0.980 kN) atCap 0 inYield 0
+  W 392 VX-S6TR tail peak 0.66x cap (2.165 kN) atCap 0 inYield 0
+  W 472 HTL-VX wire peak 2.60x cap (-26.368 kN) atCap 442 inYield 0
+  W 473 HTL-VX wire peak 0.68x cap (-6.874 kN) atCap 0 inYield 0
+  W 474 HTR-VX wire peak 1.76x cap (-17.866 kN) atCap 264 inYield 0
+  W 475 HTR-VX wire peak 0.74x cap (-7.549 kN) atCap 0 inYield 0
+  W 476 AXLEC-S1BL gear peak 0.83x cap (-2.716 kN) atCap 0 inYield 0
+  W 477 AXLEC-S1BR gear peak 0.75x cap (-2.437 kN) atCap 0 inYield 0
+  W 478 AXLEC-S3BL gear peak 1.07x cap (3.244 kN) atCap 2 inYield 0
+  W 479 AXLEC-S3BR gear peak 1.15x cap (3.475 kN) atCap 1 inYield 0
+  W 480 AXLEC-S1TL gear peak 2.17x cap (4.264 kN) atCap 1931 inYield 1
+  W 481 AXLEC-S1TR gear peak 2.14x cap (4.208 kN) atCap 1931 inYield 1
+WATER at the end 168.2 kg (A0 23 Dec: a local circuit dumps before downwind)
+== ls4 winch none   rc=0
+   5.1 LIFT-OFF 29.1 m/s, 56 m from the start
+  31.1 RELEASED 378 m (the top of the launch (the back-release: the line 70° up)), line max 5.56 kN
+END ls4 winch: phase ROLLOUT, outcome null; at w23 (37 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.8; glider Glider Field downwind>base>final; landing ON  sink 0.38; phases CLIMB>GLIDE>FLARE>ROLLOUT
+WHERE w23 along -36.5 m, across 1.6 m (half-width 2.5)
+LINEPEAK ground 5.45 kN (1.10 W) at t 2.6 s, V 9.4 m/s, h 0.5 m; the line 7.6 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    2.46 kN (0.50 W) at t 5.1 s, V 29.1 m/s, h 0.9 m; the line 10.5 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK climb  5.56 kN (1.12 W) at t 10.7 s, V 36.1 m/s, h 49.0 m; the line 46.5 deg under the forward axis, 0.0 deg to the right, -3.8 deg above the horizon
+WATCH 31 members on VX-S6T,VX-TPB,VX-TPT,HF-S6T,HTL-VX,HTR-VX,AXLEC,S0TL,S0TR
+  W 1 S0TL-S0TR fus peak 0.01x cap (0.149 kN) atCap 0 inYield 0
+  W 2 S0BL-S0TL fus peak 0.01x cap (0.281 kN) atCap 0 inYield 0
+  W 3 S0BR-S0TR fus peak 0.00x cap (-0.120 kN) atCap 0 inYield 0
+  W 4 S0BL-S0TR fus peak 0.00x cap (-0.151 kN) atCap 0 inYield 0
+  W 5 S0BR-S0TL fus peak 0.01x cap (0.262 kN) atCap 0 inYield 0
+  W 44 S0TL-S1TL fus peak 0.05x cap (0.826 kN) atCap 0 inYield 0
+  W 45 S0TR-S1TR fus peak 0.02x cap (0.285 kN) atCap 0 inYield 0
+  W 46 S0TL-S1BL fus peak 0.02x cap (-0.671 kN) atCap 0 inYield 0
+  W 47 S0TR-S1BR fus peak 0.01x cap (0.278 kN) atCap 0 inYield 0
+  W 48 S0TL-S1TR fus peak 0.01x cap (-0.280 kN) atCap 0 inYield 0
+  W 49 S0TR-S1TL fus peak 0.03x cap (0.477 kN) atCap 0 inYield 0
+  W 110 ENGL-S0TL fus peak 0.00x cap (0.045 kN) atCap 0 inYield 0
+  W 113 ENGR-S0TR fus peak 0.00x cap (0.047 kN) atCap 0 inYield 0
+  W 385 VX-TPT tail peak 0.12x cap (0.245 kN) atCap 0 inYield 0
+  W 386 VX-TPB tail peak 0.18x cap (0.739 kN) atCap 0 inYield 0
+  W 387 VX-S6TL tail peak 0.36x cap (0.919 kN) atCap 0 inYield 0
+  W 388 VX-S6TR tail peak 0.29x cap (0.605 kN) atCap 0 inYield 0
+  W 389 VX-TPT tail peak 0.12x cap (0.245 kN) atCap 0 inYield 0
+  W 390 VX-TPB tail peak 0.14x cap (0.599 kN) atCap 0 inYield 0
+  W 391 VX-S6TL tail peak 0.27x cap (0.569 kN) atCap 0 inYield 0
+  W 392 VX-S6TR tail peak 0.39x cap (0.982 kN) atCap 0 inYield 0
+  W 472 HTL-VX wire peak 1.44x cap (-14.620 kN) atCap 3 inYield 0
+  W 473 HTL-VX wire peak 0.29x cap (-2.898 kN) atCap 0 inYield 0
+  W 474 HTR-VX wire peak 0.92x cap (-9.319 kN) atCap 0 inYield 0
+  W 475 HTR-VX wire peak 0.36x cap (-3.632 kN) atCap 0 inYield 0
+  W 476 AXLEC-S1BL gear peak 0.91x cap (-2.899 kN) atCap 0 inYield 0
+  W 477 AXLEC-S1BR gear peak 0.57x cap (-1.810 kN) atCap 0 inYield 0
+  W 478 AXLEC-S3BL gear peak 0.39x cap (-2.082 kN) atCap 0 inYield 0
+  W 479 AXLEC-S3BR gear peak 0.44x cap (1.513 kN) atCap 0 inYield 0
+  W 480 AXLEC-S1TL gear peak 1.82x cap (3.548 kN) atCap 28025 inYield 0
+  W 481 AXLEC-S1TR gear peak 1.78x cap (3.474 kN) atCap 27993 inYield 0
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+== ls4 cartow r0   rc=0
+SIZEMAP tools/_trial_maps/r0_ls4.json: 42 entries set
+SIZEMAP frame checked: d0ebf581 (v2, rating sailplane, on the migrated spec)
+SIZEMAP matched 42 of 42
+  94.5 RELEASED 1 m (the car stopped), line max 1.37 kN
+END ls4 cartow: phase STOPPED, outcome rejected-takeoff; at w2 (1192 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.3; glider -; landing -; phases CLIMB>ROLL>ABORT>STOPPED
+WHERE w2 along 1059.9 m, across -545.7 m (half-width 7.5)
+LINEPEAK ground 1.34 kN (0.27 W) at t 12.9 s, V 2.6 m/s, h 0.5 m; the line 7.1 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+WATCH 31 members on VX-S6T,VX-TPB,VX-TPT,HF-S6T,HTL-VX,HTR-VX,AXLEC,S0TL,S0TR
+  W 1 S0TL-S0TR fus peak 0.01x cap (0.255 kN) atCap 0 inYield 0
+  W 2 S0BL-S0TL fus peak 0.01x cap (-0.245 kN) atCap 0 inYield 0
+  W 3 S0BR-S0TR fus peak 0.01x cap (-0.250 kN) atCap 0 inYield 0
+  W 4 S0BL-S0TR fus peak 0.00x cap (0.091 kN) atCap 0 inYield 0
+  W 5 S0BR-S0TL fus peak 0.00x cap (0.091 kN) atCap 0 inYield 0
+  W 44 S0TL-S1TL fus peak 0.03x cap (0.545 kN) atCap 0 inYield 0
+  W 45 S0TR-S1TR fus peak 0.03x cap (0.580 kN) atCap 0 inYield 0
+  W 46 S0TL-S1BL fus peak 0.02x cap (0.485 kN) atCap 0 inYield 0
+  W 47 S0TR-S1BR fus peak 0.02x cap (0.509 kN) atCap 0 inYield 0
+  W 48 S0TL-S1TR fus peak 0.01x cap (-0.468 kN) atCap 0 inYield 0
+  W 49 S0TR-S1TL fus peak 0.02x cap (-0.494 kN) atCap 0 inYield 0
+  W 110 ENGL-S0TL fus peak 0.00x cap (0.085 kN) atCap 0 inYield 0
+  W 113 ENGR-S0TR fus peak 0.00x cap (0.084 kN) atCap 0 inYield 0
+  W 385 VX-TPT tail peak 0.06x cap (0.118 kN) atCap 0 inYield 0
+  W 386 VX-TPB tail peak 0.07x cap (0.369 kN) atCap 0 inYield 0
+  W 387 VX-S6TL tail peak 0.19x cap (0.615 kN) atCap 0 inYield 0
+  W 388 VX-S6TR tail peak 0.09x cap (0.181 kN) atCap 0 inYield 0
+  W 389 VX-TPT tail peak 0.06x cap (0.131 kN) atCap 0 inYield 0
+  W 390 VX-TPB tail peak 0.07x cap (0.387 kN) atCap 0 inYield 0
+  W 391 VX-S6TL tail peak 0.15x cap (0.323 kN) atCap 0 inYield 0
+  W 392 VX-S6TR tail peak 0.13x cap (0.419 kN) atCap 0 inYield 0
+  W 472 HTL-VX wire peak 0.91x cap (-9.196 kN) atCap 0 inYield 0
+  W 473 HTL-VX wire peak 0.23x cap (-2.306 kN) atCap 0 inYield 0
+  W 474 HTR-VX wire peak 0.78x cap (-7.925 kN) atCap 0 inYield 0
+  W 475 HTR-VX wire peak 0.13x cap (0.993 kN) atCap 0 inYield 0
+  W 476 AXLEC-S1BL gear peak 0.52x cap (-1.702 kN) atCap 0 inYield 0
+  W 477 AXLEC-S1BR gear peak 0.51x cap (-1.667 kN) atCap 0 inYield 0
+  W 478 AXLEC-S3BL gear peak 0.42x cap (1.268 kN) atCap 0 inYield 0
+  W 479 AXLEC-S3BR gear peak 0.41x cap (1.246 kN) atCap 0 inYield 0
+  W 480 AXLEC-S1TL gear peak 1.83x cap (3.594 kN) atCap 4131 inYield 0
+  W 481 AXLEC-S1TR gear peak 1.84x cap (3.615 kN) atCap 4107 inYield 0
+WATER at the end 170.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+== ls4 cartow none   rc=0
+  28.6 LIFT-OFF 27.4 m/s, 274 m from the start
+  70.8 RELEASED 363 m (the top of the launch (the line 65 deg up)), line max 3.98 kN
+END ls4 cartow: phase STOPPED, outcome completed; at w23 (3 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 2.1; glider Glider Field direct>downwind>base>final; landing ON  sink 0.48; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along 2.8 m, across 0.1 m (half-width 2.5)
+LINEPEAK ground 1.33 kN (0.27 W) at t 12.9 s, V 2.6 m/s, h 0.5 m; the line 7.1 deg under the forward axis, 0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.81 kN (0.16 W) at t 29.2 s, V 27.8 m/s, h 1.8 m; the line 11.6 deg under the forward axis, 0.0 deg to the right, -0.4 deg above the horizon
+LINEPEAK climb  3.98 kN (0.80 W) at t 50.0 s, V 33.8 m/s, h 198.4 m; the line 59.1 deg under the forward axis, -0.0 deg to the right, -29.8 deg above the horizon
+WATCH 31 members on VX-S6T,VX-TPB,VX-TPT,HF-S6T,HTL-VX,HTR-VX,AXLEC,S0TL,S0TR
+  W 1 S0TL-S0TR fus peak 0.01x cap (0.168 kN) atCap 0 inYield 0
+  W 2 S0BL-S0TL fus peak 0.00x cap (-0.146 kN) atCap 0 inYield 0
+  W 3 S0BR-S0TR fus peak 0.01x cap (0.275 kN) atCap 0 inYield 0
+  W 4 S0BL-S0TR fus peak 0.01x cap (0.275 kN) atCap 0 inYield 0
+  W 5 S0BR-S0TL fus peak 0.01x cap (-0.158 kN) atCap 0 inYield 0
+  W 44 S0TL-S1TL fus peak 0.02x cap (0.345 kN) atCap 0 inYield 0
+  W 45 S0TR-S1TR fus peak 0.05x cap (0.847 kN) atCap 0 inYield 0
+  W 46 S0TL-S1BL fus peak 0.01x cap (0.335 kN) atCap 0 inYield 0
+  W 47 S0TR-S1BR fus peak 0.02x cap (-0.675 kN) atCap 0 inYield 0
+  W 48 S0TL-S1TR fus peak 0.03x cap (0.520 kN) atCap 0 inYield 0
+  W 49 S0TR-S1TL fus peak 0.01x cap (-0.263 kN) atCap 0 inYield 0
+  W 110 ENGL-S0TL fus peak 0.00x cap (0.053 kN) atCap 0 inYield 0
+  W 113 ENGR-S0TR fus peak 0.00x cap (0.044 kN) atCap 0 inYield 0
+  W 385 VX-TPT tail peak 0.10x cap (0.199 kN) atCap 0 inYield 0
+  W 386 VX-TPB tail peak 0.16x cap (0.659 kN) atCap 0 inYield 0
+  W 387 VX-S6TL tail peak 0.28x cap (0.710 kN) atCap 0 inYield 0
+  W 388 VX-S6TR tail peak 0.26x cap (0.547 kN) atCap 0 inYield 0
+  W 389 VX-TPT tail peak 0.12x cap (0.245 kN) atCap 0 inYield 0
+  W 390 VX-TPB tail peak 0.13x cap (0.525 kN) atCap 0 inYield 0
+  W 391 VX-S6TL tail peak 0.24x cap (0.504 kN) atCap 0 inYield 0
+  W 392 VX-S6TR tail peak 0.32x cap (0.799 kN) atCap 0 inYield 0
+  W 472 HTL-VX wire peak 1.26x cap (-12.768 kN) atCap 2 inYield 0
+  W 473 HTL-VX wire peak 0.26x cap (-2.625 kN) atCap 0 inYield 0
+  W 474 HTR-VX wire peak 1.37x cap (-13.851 kN) atCap 45 inYield 0
+  W 475 HTR-VX wire peak 0.27x cap (-2.704 kN) atCap 0 inYield 0
+  W 476 AXLEC-S1BL gear peak 0.61x cap (-1.966 kN) atCap 0 inYield 0
+  W 477 AXLEC-S1BR gear peak 0.85x cap (-2.731 kN) atCap 0 inYield 0
+  W 478 AXLEC-S3BL gear peak 0.47x cap (1.604 kN) atCap 0 inYield 0
+  W 479 AXLEC-S3BR gear peak 0.49x cap (-2.651 kN) atCap 0 inYield 0
+  W 480 AXLEC-S1TL gear peak 1.78x cap (3.473 kN) atCap 29210 inYield 0
+  W 481 AXLEC-S1TR gear peak 1.81x cap (3.531 kN) atCap 29213 inYield 0
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+== archae self HOME r0   rc=0
+SIZEMAP tools/_trial_maps/r0_archae.json: 52 entries set
+SIZEMAP frame checked: 251d23cf (v2, rating normal, on the migrated spec)
+SIZEMAP matched 52 of 52
+   6.5 LIFT-OFF 13.1 m/s, 41 m from the start
+END archae self: phase STOPPED, outcome completed; at HOME (558 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing ON  sink 0.39; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED
+WHERE HOME along 557.9 m, across 0.0 m (half-width 22.5)
+WATCH 37 members on VX-S6T,VX-TPB,VX-TPT,HF-S6T,HTL-VX,HTR-VX,AXLEC,S0TL,S0TR
+  W 1 S0TL-S0TR fus peak 0.03x cap (-0.025 kN) atCap 0 inYield 0
+  W 2 S0BL-S0TL fus peak 0.00x cap (-0.002 kN) atCap 0 inYield 0
+  W 3 S0BR-S0TR fus peak 0.00x cap (-0.002 kN) atCap 0 inYield 0
+  W 4 S0BL-S0TR fus peak 0.02x cap (-0.009 kN) atCap 0 inYield 0
+  W 5 S0BR-S0TL fus peak 0.02x cap (-0.009 kN) atCap 0 inYield 0
+  W 44 S0TL-S1TL fus peak 0.02x cap (0.219 kN) atCap 0 inYield 0
+  W 45 S0TR-S1TR fus peak 0.02x cap (0.205 kN) atCap 0 inYield 0
+  W 46 S0TL-S1BL fus peak 0.10x cap (-0.429 kN) atCap 0 inYield 0
+  W 47 S0TR-S1BR fus peak 0.10x cap (-0.423 kN) atCap 0 inYield 0
+  W 48 S0TL-S1TR fus peak 0.01x cap (0.095 kN) atCap 0 inYield 0
+  W 49 S0TR-S1TL fus peak 0.01x cap (0.104 kN) atCap 0 inYield 0
+  W 449 KEELL-S0TL fus peak 0.00x cap (0.028 kN) atCap 0 inYield 0
+  W 451 KEELR-S0TR fus peak 0.00x cap (-0.018 kN) atCap 0 inYield 0
+  W 493 HF-S6TL tail peak 0.08x cap (0.054 kN) atCap 0 inYield 0
+  W 539 HF-S6TR tail peak 0.10x cap (-0.074 kN) atCap 0 inYield 0
+  W 594 VX-TPT tail peak 0.06x cap (0.039 kN) atCap 0 inYield 0
+  W 595 VX-TPB tail peak 0.14x cap (0.108 kN) atCap 0 inYield 0
+  W 596 VX-S6TL tail peak 0.11x cap (-0.107 kN) atCap 0 inYield 0
+  W 597 VX-S6TR tail peak 0.33x cap (0.212 kN) atCap 0 inYield 0
+  W 598 VX-TPT tail peak 0.05x cap (0.031 kN) atCap 0 inYield 0
+  W 599 VX-TPB tail peak 0.15x cap (-0.100 kN) atCap 0 inYield 0
+  W 600 VX-S6TL tail peak 0.36x cap (0.228 kN) atCap 0 inYield 0
+  W 601 VX-S6TR tail peak 0.09x cap (-0.089 kN) atCap 0 inYield 0
+  W 670 AXLEC-MST gear peak 0.50x cap (-0.285 kN) atCap 0 inYield 0
+  W 671 AXLEC-MST gear peak 0.37x cap (-0.210 kN) atCap 0 inYield 0
+  W 672 AXLEC-MST gear peak 0.12x cap (0.422 kN) atCap 0 inYield 0
+  W 673 AXLEC-MST gear peak 0.15x cap (0.563 kN) atCap 0 inYield 0
+  W 674 AXLEC-MST gear peak 0.28x cap (0.181 kN) atCap 0 inYield 0
+  W 675 AXLEC-MST gear peak 0.29x cap (0.190 kN) atCap 0 inYield 0
+  W 676 AXLEC-MST gear peak 0.31x cap (0.199 kN) atCap 0 inYield 0
+  W 677 AXLEC-MST gear peak 0.31x cap (0.198 kN) atCap 0 inYield 0
+  W 684 TW-S0TL gear peak 0.49x cap (0.316 kN) atCap 0 inYield 0
+  W 685 TW-S0TR gear peak 0.48x cap (0.313 kN) atCap 0 inYield 0
+  W 696 VSNL-S0TL fus peak 0.01x cap (0.136 kN) atCap 0 inYield 0
+  W 697 VSNL-S0TR fus peak 0.01x cap (-0.171 kN) atCap 0 inYield 0
+  W 700 VSNR-S0TL fus peak 0.01x cap (-0.170 kN) atCap 0 inYield 0
+  W 701 VSNR-S0TR fus peak 0.01x cap (0.137 kN) atCap 0 inYield 0
+WATER at the end 5.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+== archae self w23 r0   rc=0
+SIZEMAP tools/_trial_maps/r0_archae.json: 52 entries set
+SIZEMAP frame checked: 251d23cf (v2, rating normal, on the migrated spec)
+SIZEMAP matched 52 of 52
+  10.3 LIFT-OFF 12.9 m/s, 66 m from the start
+END archae self: phase STOPPED, outcome completed; at w23 (32 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.6; glider -; landing ON  sink 0.65; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED
+WHERE w23 along -32.3 m, across 0.5 m (half-width 2.5)
+WATCH 37 members on VX-S6T,VX-TPB,VX-TPT,HF-S6T,HTL-VX,HTR-VX,AXLEC,S0TL,S0TR
+  W 1 S0TL-S0TR fus peak 0.03x cap (-0.026 kN) atCap 0 inYield 0
+  W 2 S0BL-S0TL fus peak 0.01x cap (-0.006 kN) atCap 0 inYield 0
+  W 3 S0BR-S0TR fus peak 0.01x cap (-0.006 kN) atCap 0 inYield 0
+  W 4 S0BL-S0TR fus peak 0.02x cap (-0.007 kN) atCap 0 inYield 0
+  W 5 S0BR-S0TL fus peak 0.02x cap (-0.008 kN) atCap 0 inYield 0
+  W 44 S0TL-S1TL fus peak 0.12x cap (-0.357 kN) atCap 0 inYield 0
+  W 45 S0TR-S1TR fus peak 0.11x cap (-0.337 kN) atCap 0 inYield 0
+  W 46 S0TL-S1BL fus peak 0.10x cap (-0.431 kN) atCap 0 inYield 0
+  W 47 S0TR-S1BR fus peak 0.10x cap (-0.433 kN) atCap 0 inYield 0
+  W 48 S0TL-S1TR fus peak 0.12x cap (-0.145 kN) atCap 0 inYield 0
+  W 49 S0TR-S1TL fus peak 0.12x cap (-0.150 kN) atCap 0 inYield 0
+  W 449 KEELL-S0TL fus peak 0.00x cap (0.084 kN) atCap 0 inYield 0
+  W 451 KEELR-S0TR fus peak 0.00x cap (0.086 kN) atCap 0 inYield 0
+  W 493 HF-S6TL tail peak 0.06x cap (0.039 kN) atCap 0 inYield 0
+  W 539 HF-S6TR tail peak 0.08x cap (0.050 kN) atCap 0 inYield 0
+  W 594 VX-TPT tail peak 0.04x cap (-0.026 kN) atCap 0 inYield 0
+  W 595 VX-TPB tail peak 0.08x cap (-0.055 kN) atCap 0 inYield 0
+  W 596 VX-S6TL tail peak 0.05x cap (-0.048 kN) atCap 0 inYield 0
+  W 597 VX-S6TR tail peak 0.19x cap (0.118 kN) atCap 0 inYield 0
+  W 598 VX-TPT tail peak 0.04x cap (-0.026 kN) atCap 0 inYield 0
+  W 599 VX-TPB tail peak 0.08x cap (0.060 kN) atCap 0 inYield 0
+  W 600 VX-S6TL tail peak 0.16x cap (0.103 kN) atCap 0 inYield 0
+  W 601 VX-S6TR tail peak 0.05x cap (-0.051 kN) atCap 0 inYield 0
+  W 670 AXLEC-MST gear peak 0.92x cap (-0.518 kN) atCap 0 inYield 0
+  W 671 AXLEC-MST gear peak 0.22x cap (1.022 kN) atCap 0 inYield 0
+  W 672 AXLEC-MST gear peak 0.47x cap (-0.618 kN) atCap 0 inYield 0
+  W 673 AXLEC-MST gear peak 0.28x cap (-0.365 kN) atCap 0 inYield 0
+  W 674 AXLEC-MST gear peak 0.30x cap (0.195 kN) atCap 0 inYield 0
+  W 675 AXLEC-MST gear peak 0.54x cap (0.353 kN) atCap 0 inYield 0
+  W 676 AXLEC-MST gear peak 0.26x cap (0.171 kN) atCap 0 inYield 0
+  W 677 AXLEC-MST gear peak 0.45x cap (0.292 kN) atCap 0 inYield 0
+  W 684 TW-S0TL gear peak 0.39x cap (0.252 kN) atCap 0 inYield 0
+  W 685 TW-S0TR gear peak 0.40x cap (0.257 kN) atCap 0 inYield 0
+  W 696 VSNL-S0TL fus peak 0.02x cap (-0.284 kN) atCap 0 inYield 0
+  W 697 VSNL-S0TR fus peak 0.03x cap (0.479 kN) atCap 0 inYield 0
+  W 700 VSNR-S0TL fus peak 0.03x cap (0.476 kN) atCap 0 inYield 0
+  W 701 VSNR-S0TR fus peak 0.02x cap (-0.283 kN) atCap 0 inYield 0
+WATER at the end 5.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+== archae self HOME r0 0.80 -0.20 rc=0
+SIZEMAP tools/_trial_maps/r0_archae.json: 52 entries set
+SIZEMAP FRAME MISMATCH: the map was cut on 251d23cf, this build is 1e4c17e - flown anyway (--sizemap-force)
+SIZEMAP matched 52 of 52
+   7.2 LIFT-OFF 12.9 m/s, 44 m from the start
+END archae self: phase STOPPED, outcome completed; at HOME (562 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing ON  sink 0.37; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED
+WHERE HOME along 561.9 m, across 0.0 m (half-width 22.5)
+WATCH 37 members on VX-S6T,VX-TPB,VX-TPT,HF-S6T,HTL-VX,HTR-VX,AXLEC,S0TL,S0TR
+  W 1 S0TL-S0TR fus peak 0.03x cap (-0.027 kN) atCap 0 inYield 0
+  W 2 S0BL-S0TL fus peak 0.00x cap (-0.003 kN) atCap 0 inYield 0
+  W 3 S0BR-S0TR fus peak 0.00x cap (-0.002 kN) atCap 0 inYield 0
+  W 4 S0BL-S0TR fus peak 0.02x cap (-0.010 kN) atCap 0 inYield 0
+  W 5 S0BR-S0TL fus peak 0.02x cap (-0.009 kN) atCap 0 inYield 0
+  W 44 S0TL-S1TL fus peak 0.02x cap (0.217 kN) atCap 0 inYield 0
+  W 45 S0TR-S1TR fus peak 0.02x cap (0.243 kN) atCap 0 inYield 0
+  W 46 S0TL-S1BL fus peak 0.10x cap (-0.448 kN) atCap 0 inYield 0
+  W 47 S0TR-S1BR fus peak 0.11x cap (-0.458 kN) atCap 0 inYield 0
+  W 48 S0TL-S1TR fus peak 0.01x cap (0.107 kN) atCap 0 inYield 0
+  W 49 S0TR-S1TL fus peak 0.01x cap (-0.014 kN) atCap 0 inYield 0
+  W 449 KEELL-S0TL fus peak 0.00x cap (0.039 kN) atCap 0 inYield 0
+  W 451 KEELR-S0TR fus peak 0.00x cap (0.033 kN) atCap 0 inYield 0
+  W 493 HF-S6TL tail peak 0.11x cap (-0.087 kN) atCap 0 inYield 0
+  W 539 HF-S6TR tail peak 0.12x cap (-0.092 kN) atCap 0 inYield 0
+  W 594 VX-TPT tail peak 0.09x cap (0.059 kN) atCap 0 inYield 0
+  W 595 VX-TPB tail peak 0.20x cap (-0.130 kN) atCap 0 inYield 0
+  W 596 VX-S6TL tail peak 0.13x cap (-0.165 kN) atCap 0 inYield 0
+  W 597 VX-S6TR tail peak 0.52x cap (0.328 kN) atCap 0 inYield 0
+  W 598 VX-TPT tail peak 0.08x cap (0.054 kN) atCap 0 inYield 0
+  W 599 VX-TPB tail peak 0.20x cap (-0.133 kN) atCap 0 inYield 0
+  W 600 VX-S6TL tail peak 0.51x cap (0.324 kN) atCap 0 inYield 0
+  W 601 VX-S6TR tail peak 0.12x cap (-0.153 kN) atCap 0 inYield 0
+  W 670 AXLEC-MST gear peak 0.69x cap (-0.389 kN) atCap 0 inYield 0
+  W 671 AXLEC-MST gear peak 0.25x cap (-0.142 kN) atCap 0 inYield 0
+  W 672 AXLEC-MST gear peak 0.13x cap (-0.194 kN) atCap 0 inYield 0
+  W 673 AXLEC-MST gear peak 0.18x cap (0.640 kN) atCap 0 inYield 0
+  W 674 AXLEC-MST gear peak 0.25x cap (0.163 kN) atCap 0 inYield 0
+  W 675 AXLEC-MST gear peak 0.35x cap (0.225 kN) atCap 0 inYield 0
+  W 676 AXLEC-MST gear peak 0.30x cap (0.192 kN) atCap 0 inYield 0
+  W 677 AXLEC-MST gear peak 0.36x cap (0.230 kN) atCap 0 inYield 0
+  W 684 TW-S0TL gear peak 0.49x cap (0.318 kN) atCap 0 inYield 0
+  W 685 TW-S0TR gear peak 0.49x cap (0.320 kN) atCap 0 inYield 0
+  W 696 VSNL-S0TL fus peak 0.01x cap (0.142 kN) atCap 0 inYield 0
+  W 697 VSNL-S0TR fus peak 0.02x cap (-0.178 kN) atCap 0 inYield 0
+  W 700 VSNR-S0TL fus peak 0.02x cap (-0.181 kN) atCap 0 inYield 0
+  W 701 VSNR-S0TR fus peak 0.01x cap (0.161 kN) atCap 0 inYield 0
+WATER at the end 5.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+== archae self w23 r0 0.80 -0.20 rc=0
+SIZEMAP tools/_trial_maps/r0_archae.json: 52 entries set
+SIZEMAP FRAME MISMATCH: the map was cut on 251d23cf, this build is 1e4c17e - flown anyway (--sizemap-force)
+SIZEMAP matched 52 of 52
+  12.3 LIFT-OFF 12.5 m/s, 76 m from the start
+END archae self: phase DOWNWIND, outcome null; at w23 (494 m from its centre), surface 3, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND
+WHERE w23 along 324.8 m, across -372.7 m (half-width 2.5)
+WATCH 37 members on VX-S6T,VX-TPB,VX-TPT,HF-S6T,HTL-VX,HTR-VX,AXLEC,S0TL,S0TR
+  W 1 S0TL-S0TR fus peak 0.03x cap (-0.024 kN) atCap 0 inYield 0
+  W 2 S0BL-S0TL fus peak 0.00x cap (-0.004 kN) atCap 0 inYield 0
+  W 3 S0BR-S0TR fus peak 0.01x cap (-0.006 kN) atCap 0 inYield 0
+  W 4 S0BL-S0TR fus peak 0.02x cap (-0.009 kN) atCap 0 inYield 0
+  W 5 S0BR-S0TL fus peak 0.02x cap (-0.008 kN) atCap 0 inYield 0
+  W 44 S0TL-S1TL fus peak 0.02x cap (-0.069 kN) atCap 0 inYield 0
+  W 45 S0TR-S1TR fus peak 0.03x cap (-0.080 kN) atCap 0 inYield 0
+  W 46 S0TL-S1BL fus peak 0.10x cap (-0.412 kN) atCap 0 inYield 0
+  W 47 S0TR-S1BR fus peak 0.10x cap (-0.442 kN) atCap 0 inYield 0
+  W 48 S0TL-S1TR fus peak 0.03x cap (-0.040 kN) atCap 0 inYield 0
+  W 49 S0TR-S1TL fus peak 0.03x cap (-0.036 kN) atCap 0 inYield 0
+  W 449 KEELL-S0TL fus peak 0.00x cap (0.045 kN) atCap 0 inYield 0
+  W 451 KEELR-S0TR fus peak 0.00x cap (0.054 kN) atCap 0 inYield 0
+  W 493 HF-S6TL tail peak 0.09x cap (-0.074 kN) atCap 0 inYield 0
+  W 539 HF-S6TR tail peak 0.10x cap (-0.078 kN) atCap 0 inYield 0
+  W 594 VX-TPT tail peak 0.07x cap (0.046 kN) atCap 0 inYield 0
+  W 595 VX-TPB tail peak 0.16x cap (-0.106 kN) atCap 0 inYield 0
+  W 596 VX-S6TL tail peak 0.11x cap (-0.141 kN) atCap 0 inYield 0
+  W 597 VX-S6TR tail peak 0.39x cap (0.248 kN) atCap 0 inYield 0
+  W 598 VX-TPT tail peak 0.07x cap (0.043 kN) atCap 0 inYield 0
+  W 599 VX-TPB tail peak 0.19x cap (-0.124 kN) atCap 0 inYield 0
+  W 600 VX-S6TL tail peak 0.48x cap (0.306 kN) atCap 0 inYield 0
+  W 601 VX-S6TR tail peak 0.09x cap (-0.109 kN) atCap 0 inYield 0
+  W 670 AXLEC-MST gear peak 1.07x cap (-0.609 kN) atCap 322 inYield 0
+  W 671 AXLEC-MST gear peak 0.18x cap (0.839 kN) atCap 0 inYield 0
+  W 672 AXLEC-MST gear peak 0.33x cap (-0.483 kN) atCap 0 inYield 0
+  W 673 AXLEC-MST gear peak 0.16x cap (0.578 kN) atCap 0 inYield 0
+  W 674 AXLEC-MST gear peak 0.35x cap (0.227 kN) atCap 0 inYield 0
+  W 675 AXLEC-MST gear peak 0.64x cap (0.417 kN) atCap 0 inYield 0
+  W 676 AXLEC-MST gear peak 0.27x cap (0.177 kN) atCap 0 inYield 0
+  W 677 AXLEC-MST gear peak 0.50x cap (0.324 kN) atCap 0 inYield 0
+  W 684 TW-S0TL gear peak 0.39x cap (0.253 kN) atCap 0 inYield 0
+  W 685 TW-S0TR gear peak 0.40x cap (0.257 kN) atCap 0 inYield 0
+  W 696 VSNL-S0TL fus peak 0.01x cap (0.155 kN) atCap 0 inYield 0
+  W 697 VSNL-S0TR fus peak 0.01x cap (-0.155 kN) atCap 0 inYield 0
+  W 700 VSNR-S0TL fus peak 0.01x cap (-0.146 kN) atCap 0 inYield 0
+  W 701 VSNR-S0TR fus peak 0.01x cap (0.159 kN) atCap 0 inYield 0
+WATER at the end 5.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+== archae self HOME r0 0.75 -0.18 rc=0
+SIZEMAP tools/_trial_maps/r0_archae.json: 52 entries set
+SIZEMAP FRAME MISMATCH: the map was cut on 251d23cf, this build is c15d3396 - flown anyway (--sizemap-force)
+SIZEMAP matched 52 of 52
+   7.4 LIFT-OFF 12.8 m/s, 45 m from the start
+END archae self: phase STOPPED, outcome completed; at HOME (564 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing ON  sink 0.35; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED
+WHERE HOME along 563.7 m, across 0.1 m (half-width 22.5)
+WATCH 37 members on VX-S6T,VX-TPB,VX-TPT,HF-S6T,HTL-VX,HTR-VX,AXLEC,S0TL,S0TR
+  W 1 S0TL-S0TR fus peak 0.03x cap (-0.027 kN) atCap 0 inYield 0
+  W 2 S0BL-S0TL fus peak 0.00x cap (-0.003 kN) atCap 0 inYield 0
+  W 3 S0BR-S0TR fus peak 0.00x cap (-0.002 kN) atCap 0 inYield 0
+  W 4 S0BL-S0TR fus peak 0.02x cap (-0.011 kN) atCap 0 inYield 0
+  W 5 S0BR-S0TL fus peak 0.02x cap (-0.010 kN) atCap 0 inYield 0
+  W 44 S0TL-S1TL fus peak 0.02x cap (0.210 kN) atCap 0 inYield 0
+  W 45 S0TR-S1TR fus peak 0.02x cap (0.248 kN) atCap 0 inYield 0
+  W 46 S0TL-S1BL fus peak 0.11x cap (-0.456 kN) atCap 0 inYield 0
+  W 47 S0TR-S1BR fus peak 0.11x cap (-0.472 kN) atCap 0 inYield 0
+  W 48 S0TL-S1TR fus peak 0.01x cap (0.106 kN) atCap 0 inYield 0
+  W 49 S0TR-S1TL fus peak 0.01x cap (-0.013 kN) atCap 0 inYield 0
+  W 449 KEELL-S0TL fus peak 0.00x cap (0.039 kN) atCap 0 inYield 0
+  W 451 KEELR-S0TR fus peak 0.00x cap (0.038 kN) atCap 0 inYield 0
+  W 493 HF-S6TL tail peak 0.14x cap (-0.107 kN) atCap 0 inYield 0
+  W 539 HF-S6TR tail peak 0.14x cap (-0.112 kN) atCap 0 inYield 0
+  W 594 VX-TPT tail peak 0.11x cap (0.070 kN) atCap 0 inYield 0
+  W 595 VX-TPB tail peak 0.19x cap (-0.129 kN) atCap 0 inYield 0
+  W 596 VX-S6TL tail peak 0.15x cap (-0.196 kN) atCap 0 inYield 0
+  W 597 VX-S6TR tail peak 0.53x cap (0.333 kN) atCap 0 inYield 0
+  W 598 VX-TPT tail peak 0.10x cap (0.063 kN) atCap 0 inYield 0
+  W 599 VX-TPB tail peak 0.21x cap (-0.142 kN) atCap 0 inYield 0
+  W 600 VX-S6TL tail peak 0.56x cap (0.358 kN) atCap 0 inYield 0
+  W 601 VX-S6TR tail peak 0.13x cap (-0.177 kN) atCap 0 inYield 0
+  W 670 AXLEC-MST gear peak 0.69x cap (-0.390 kN) atCap 0 inYield 0
+  W 671 AXLEC-MST gear peak 0.25x cap (-0.143 kN) atCap 0 inYield 0
+  W 672 AXLEC-MST gear peak 0.14x cap (-0.195 kN) atCap 0 inYield 0
+  W 673 AXLEC-MST gear peak 0.18x cap (0.660 kN) atCap 0 inYield 0
+  W 674 AXLEC-MST gear peak 0.25x cap (0.164 kN) atCap 0 inYield 0
+  W 675 AXLEC-MST gear peak 0.35x cap (0.225 kN) atCap 0 inYield 0
+  W 676 AXLEC-MST gear peak 0.30x cap (0.195 kN) atCap 0 inYield 0
+  W 677 AXLEC-MST gear peak 0.36x cap (0.232 kN) atCap 0 inYield 0
+  W 684 TW-S0TL gear peak 0.49x cap (0.316 kN) atCap 0 inYield 0
+  W 685 TW-S0TR gear peak 0.50x cap (0.321 kN) atCap 0 inYield 0
+  W 696 VSNL-S0TL fus peak 0.01x cap (0.147 kN) atCap 0 inYield 0
+  W 697 VSNL-S0TR fus peak 0.01x cap (-0.176 kN) atCap 0 inYield 0
+  W 700 VSNR-S0TL fus peak 0.02x cap (-0.181 kN) atCap 0 inYield 0
+  W 701 VSNR-S0TR fus peak 0.01x cap (0.165 kN) atCap 0 inYield 0
+WATER at the end 5.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+== archae self w23 r0 0.75 -0.18 rc=0
+SIZEMAP tools/_trial_maps/r0_archae.json: 52 entries set
+SIZEMAP FRAME MISMATCH: the map was cut on 251d23cf, this build is c15d3396 - flown anyway (--sizemap-force)
+SIZEMAP matched 52 of 52
+  13.4 LIFT-OFF 12.6 m/s, 83 m from the start
+ 145.4 BREAK x1 (total 1) agl 296.6 V 17.4 gPeak 1.5 first {"beam":566,"cls":"tail","t":147.37975000030735,"seam":null,"grp":-1,"how":"kink"}
+END archae self: phase CROSSWIND, outcome null; at w23 (127 m from its centre), surface 3, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND
+WHERE w23 along 46.6 m, across -118.3 m (half-width 2.5)
+WATCH 37 members on VX-S6T,VX-TPB,VX-TPT,HF-S6T,HTL-VX,HTR-VX,AXLEC,S0TL,S0TR
+  W 1 S0TL-S0TR fus peak 0.03x cap (-0.025 kN) atCap 0 inYield 0
+  W 2 S0BL-S0TL fus peak 0.01x cap (-0.014 kN) atCap 0 inYield 0
+  W 3 S0BR-S0TR fus peak 0.02x cap (-0.015 kN) atCap 0 inYield 0
+  W 4 S0BL-S0TR fus peak 0.04x cap (-0.019 kN) atCap 0 inYield 0
+  W 5 S0BR-S0TL fus peak 0.04x cap (-0.017 kN) atCap 0 inYield 0
+  W 44 S0TL-S1TL fus peak 0.02x cap (0.281 kN) atCap 0 inYield 0
+  W 45 S0TR-S1TR fus peak 0.02x cap (-0.074 kN) atCap 0 inYield 0
+  W 46 S0TL-S1BL fus peak 0.11x cap (-0.464 kN) atCap 0 inYield 0
+  W 47 S0TR-S1BR fus peak 0.10x cap (-0.449 kN) atCap 0 inYield 0
+  W 48 S0TL-S1TR fus peak 0.03x cap (-0.038 kN) atCap 0 inYield 0
+  W 49 S0TR-S1TL fus peak 0.03x cap (-0.035 kN) atCap 0 inYield 0
+  W 449 KEELL-S0TL fus peak 0.00x cap (-0.038 kN) atCap 0 inYield 0
+  W 451 KEELR-S0TR fus peak 0.00x cap (-0.047 kN) atCap 0 inYield 0
+  W 493 HF-S6TL tail peak 0.31x cap (-0.249 kN) atCap 0 inYield 0
+  W 539 HF-S6TR tail peak 0.31x cap (0.201 kN) atCap 0 inYield 0
+  W 594 VX-TPT tail peak 0.20x cap (0.124 kN) atCap 0 inYield 0
+  W 595 VX-TPB tail peak 0.25x cap (-0.168 kN) atCap 0 inYield 0
+  W 596 VX-S6TL tail peak 0.13x cap (-0.177 kN) atCap 0 inYield 0
+  W 597 VX-S6TR tail peak 0.67x cap (0.426 kN) atCap 0 inYield 0
+  W 598 VX-TPT tail peak 0.12x cap (0.077 kN) atCap 0 inYield 0
+  W 599 VX-TPB tail peak 0.28x cap (-0.186 kN) atCap 0 inYield 0
+  W 600 VX-S6TL tail peak 0.57x cap (0.360 kN) atCap 0 inYield 0
+  W 601 VX-S6TR tail peak 0.17x cap (-0.225 kN) atCap 0 inYield 0
+  W 670 AXLEC-MST gear peak 1.08x cap (-0.612 kN) atCap 347 inYield 0
+  W 671 AXLEC-MST gear peak 0.20x cap (0.929 kN) atCap 0 inYield 0
+  W 672 AXLEC-MST gear peak 0.31x cap (-0.450 kN) atCap 0 inYield 0
+  W 673 AXLEC-MST gear peak 0.19x cap (0.685 kN) atCap 0 inYield 0
+  W 674 AXLEC-MST gear peak 0.35x cap (0.228 kN) atCap 0 inYield 0
+  W 675 AXLEC-MST gear peak 0.64x cap (0.417 kN) atCap 0 inYield 0
+  W 676 AXLEC-MST gear peak 0.30x cap (0.194 kN) atCap 0 inYield 0
+  W 677 AXLEC-MST gear peak 0.51x cap (0.332 kN) atCap 0 inYield 0
+  W 684 TW-S0TL gear peak 0.41x cap (0.267 kN) atCap 0 inYield 0
+  W 685 TW-S0TR gear peak 0.42x cap (0.274 kN) atCap 0 inYield 0
+  W 696 VSNL-S0TL fus peak 0.01x cap (0.181 kN) atCap 0 inYield 0
+  W 697 VSNL-S0TR fus peak 0.01x cap (-0.165 kN) atCap 0 inYield 0
+  W 700 VSNR-S0TL fus peak 0.01x cap (-0.158 kN) atCap 0 inYield 0
+  W 701 VSNR-S0TR fus peak 0.01x cap (0.161 kN) atCap 0 inYield 0
+WATER at the end 5.0 kg (A0 23 Dec: a local circuit dumps before downwind)

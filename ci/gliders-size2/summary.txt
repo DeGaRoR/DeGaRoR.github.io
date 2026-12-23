@@ -1,0 +1,26 @@
+gliders-size2 DONE - 14 flights, all rc=0 (each flight's whole log beside this file; run.log = the job's own echo/grep output)
+ref 0d776427f3d4b8143c2badeed691780db9670103 (claude/gliders-size-trial4), HEAD checked
+
+flight | outcome (END line) | breaks
+  archae winch r0                    | phase STOPPED, outcome completed | breaks 0, crashed false, gPeak 2.0
+  archae winch none                  | phase ROLLOUT, outcome null | breaks 4, crashed true (a fus member broke), gPeak 1.8
+  archae cartow r0                   | phase STOPPED, outcome completed | breaks 0, crashed false, gPeak 1.6
+  archae cartow none                 | phase ROLL, outcome null | breaks 2, crashed true (a fus member broke), gPeak 1.5
+  ls4 winch r0                       | phase GLIDE, outcome capsized | breaks 4, crashed true (a wing member broke), gPeak 1.3
+  ls4 winch none                     | phase ROLLOUT, outcome null | breaks 0, crashed false, gPeak 1.8
+  ls4 cartow r0                      | phase STOPPED, outcome rejected-takeoff | breaks 0, crashed false, gPeak 1.3
+  ls4 cartow none                    | phase STOPPED, outcome completed | breaks 0, crashed false, gPeak 2.1
+  archae self HOME r0                | phase STOPPED, outcome completed | breaks 0, crashed false, gPeak 1.5
+  archae self w23 r0                 | phase STOPPED, outcome completed | breaks 0, crashed false, gPeak 1.6
+  archae self HOME r0 0.80 -0.20     | phase STOPPED, outcome completed | breaks 0, crashed false, gPeak 1.5
+  archae self w23 r0 0.80 -0.20      | phase DOWNWIND, outcome null | breaks 0, crashed false, gPeak 1.5
+  archae self HOME r0 0.75 -0.18     | phase STOPPED, outcome completed | breaks 0, crashed false, gPeak 1.5
+  archae self w23 r0 0.75 -0.18      | phase CROSSWIND, outcome null | breaks 1, crashed true (a tail member broke), gPeak 1.5
+
+first BREAK rows (word for word):
+  == archae winch none:  332.4 BREAK x4 (total 4) agl 0.5 V 6.0 gPeak 1.8 first {"beam":44,"cls":"fus","t":334.4102500013644,"seam":"opening","grp":-1,"how":"kink"}
+  == archae cartow none:   50.5 BREAK x2 (total 2) agl 227.4 V 20.7 gPeak 1.5 first {"beam":46,"cls":"fus","t":52.47366666712832,"seam":null,"grp":-1,"how":"kink"}
+  == ls4 winch r0:   35.5 BREAK x4 (total 4) agl 45.1 V 55.4 gPeak 1.3 first {"beam":191,"cls":"wing","t":37.53716666663248,"seam":"bond","grp":-1,"how":"tension"}
+  == archae self w23 r0 0.75 -0.18:  145.4 BREAK x1 (total 1) agl 296.6 V 17.4 gPeak 1.5 first {"beam":566,"cls":"tail","t":147.37975000030735,"seam":null,"grp":-1,"how":"kink"}
+
+SIZEMAP: r0_archae 52 of 52 matched on every r0 archae flight; r0_ls4 42 of 42. The four --sizemap-force flights print 'SIZEMAP FRAME MISMATCH ... flown anyway (--sizemap-force)' (D0.80/-0.20: build 1e4c17e; D0.75/-0.18: build c15d3396; the map was cut on 251d23cf) and flew, as expected by the job.

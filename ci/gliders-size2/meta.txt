@@ -1,0 +1,7 @@
+HEAD 0d776427f3d4b8143c2badeed691780db9670103
+start 2026-12-23T21:04:13Z
+build: build exit 0, never committed; build a4b6df3dae4d
+end 2026-12-23T22:45:55Z
+nproc 4; node v22.23.5; built in a throwaway worktree (node flyDiy/tools/build.js), never committed; run from flyDiy/ at nice 5, beside other jobs (heads-3, then brutus1-heads)
+command (as sent):
+export FLYDIY_JOIN_NOCACHE=1; mkdir -p ci/gliders-size2; W="--watch-tags=VX-S6T,VX-TPB,VX-TPT,HF-S6T,HTL-VX,HTR-VX,AXLEC,S0TL,S0TR"; for R in "archae winch:r0" "archae winch:none" "archae cartow:r0" "archae cartow:none" "ls4 winch:r0" "ls4 winch:none" "ls4 cartow:r0" "ls4 cartow:none" "archae self HOME:r0" "archae self w23:r0" "archae self HOME:r0:0.80:-0.20" "archae self w23:r0:0.80:-0.20" "archae self HOME:r0:0.75:-0.18" "archae self w23:r0:0.75:-0.18"; do L=$(echo "$R" | cut -d: -f1); M=$(echo "$R" | cut -d: -f2); D=$(echo "$R" | cut -d: -f3); Y=$(echo "$R" | cut -d: -f4); P=$(echo $L | cut -d' ' -f1); n=$(echo $L | tr ' ' _)_$M; X=""; [ "$M" = r0 ] && X="--sizemap=tools/_trial_maps/r0_$P.json"; [ -n "$D" ] && { n=${n}_D${D}_Y${Y}; X="$X --sizemap-force --cage=engY:$Y,cw_propD:$D"; }; TT=900; [ "$(echo $L | cut -d' ' -f2)" = self ] && TT=600; timeout 1500 node tools/glider_probe.js $L --T=$TT --trace --dt=5 --yields=10 $W $X > ci/gliders-size2/$n.log 2>&1; echo "== $L $M $D $Y rc=$?"; grep -E "^SIZEMAP|^RULE|^END|^WHERE|BREAK|LIFT-OFF|RELEASED|^LINEPEAK|^WATER|^WATCH|^  W " ci/gliders-size2/$n.log | cut -c1-300; done

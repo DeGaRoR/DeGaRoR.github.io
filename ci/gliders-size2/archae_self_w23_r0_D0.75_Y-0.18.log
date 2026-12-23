@@ -1,0 +1,100 @@
+SPEC engines [{"type":"ruppert_e105","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1847111894549562,"y":0.5082214293918417,"z":0,"sense":1}] prop {"pitch":"maker","D":0.75,"blades":2,"material":"carbon","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 77 engModel undefined cw_propD 0.75
+SIZEMAP tools/_trial_maps/r0_archae.json: 52 entries set
+SIZEMAP FRAME MISMATCH: the map was cut on 251d23cf, this build is c15d3396 - flown anyway (--sizemap-force)
+SIZEMAP matched 52 of 52
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.75,"powerW":10500}
+CERT attached, limit 3.80 g, ult 5.70 g, 47830 ms
+PROP maker D 0.75 P 10.5 kW: Tstatic 370 N, kV2 0.0000; T at 10 / 15 / 20.8 m/s 370 / 370 / 370 N (maker: law 497, momentum 369); launch wheel fitted
+WING stall AoA 15.7 deg (incidence 1.5 deg), Vs 11.5 m/s
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 168 kg, Vs 11.5 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+REST lowest node 132 at 0.102 m above the ground; wheels on ground 2; pitch -3.9 deg
+   0.0 PHASE ROLL agl 1 V 0.2 water 5.0 kg
+   0.0   h 1 V 0.2 vs -0.1 pitch -4 bank -0 aoa 170.3 (1086% of stall) V/Vs 0.02 q 0.0 nz 0.96 de 0.02 thr 0.00 to 175 m
+   5.0   h 1 V 4.6 vs 0.3 pitch -3 bank 1 aoa 2.5 (16% of stall) V/Vs 0.40 q 0.5 nz 0.99 de 0.02 thr 1.00 to 166 m
+  10.0   h 1 V 9.5 vs 0.6 pitch -3 bank 2 aoa 2.2 (14% of stall) V/Vs 0.83 q 2.9 nz 1.03 de 0.02 thr 1.00 to 130 m
+  13.4 LIFT-OFF 12.6 m/s, 83 m from the start
+  13.5 PHASE LIFTOFF agl 1 V 12.6 water 5.0 kg
+  15.0   h 2 V 13.5 vs 1.6 pitch 8 bank -2 aoa 10.3 (66% of stall) V/Vs 1.17 q 1.3 nz 0.99 de 0.07 thr 1.00 to 72 m
+  20.0   h 9 V 15.2 vs 1.5 pitch 4 bank 1 aoa 7.6 (48% of stall) V/Vs 1.32 q -0.7 nz 1.01 de -0.06 thr 1.00 to 2 m
+  21.1 PHASE CLIMB agl 11 V 15.7 water 5.0 kg
+  25.0   h 19 V 16.6 vs 2.2 pitch 5 bank -1 aoa 6.9 (44% of stall) V/Vs 1.44 q 0.6 nz 0.99 de -0.03 thr 1.00 to 78 m
+  26.4 PHASE CROSSWIND agl 22 V 16.8 water 5.0 kg
+  30.0   h 31 V 16.7 vs 2.6 pitch 9 bank -20 aoa 7.7 (49% of stall) V/Vs 1.46 q -0.7 nz 1.07 de 0.02 thr 1.00 to 158 m
+  35.0   h 52 V 15.9 vs 2.6 pitch 8 bank -5 aoa 7.5 (48% of stall) V/Vs 1.38 q -0.3 nz 0.97 de -0.02 thr 1.00 to 213 m
+  40.0   h 53 V 15.7 vs 2.5 pitch 8 bank -4 aoa 7.7 (49% of stall) V/Vs 1.36 q 1.0 nz 0.96 de -0.01 thr 1.00 to 258 m
+  45.0   h 77 V 15.6 vs 2.5 pitch 8 bank 3 aoa 7.8 (50% of stall) V/Vs 1.36 q 0.5 nz 0.97 de -0.02 thr 1.00 to 308 m
+  50.0   h 91 V 15.6 vs 2.4 pitch 8 bank -0 aoa 7.8 (50% of stall) V/Vs 1.35 q -0.4 nz 0.97 de -0.02 thr 1.00 to 368 m
+  55.0   h 100 V 15.6 vs 2.4 pitch 8 bank -0 aoa 7.7 (49% of stall) V/Vs 1.36 q -0.2 nz 0.97 de -0.01 thr 1.00 to 435 m
+  60.0   h 109 V 15.4 vs 2.2 pitch 7 bank -17 aoa 8.3 (53% of stall) V/Vs 1.34 q 2.0 nz 0.95 de 0.02 thr 1.00 to 505 m
+  65.0   h 123 V 16.0 vs 2.6 pitch 8 bank -21 aoa 8.4 (53% of stall) V/Vs 1.39 q 0.2 nz 1.03 de 0.02 thr 1.00 to 546 m
+  70.0   h 140 V 16.0 vs 2.5 pitch 8 bank -20 aoa 8.3 (53% of stall) V/Vs 1.39 q 0.0 nz 1.04 de 0.03 thr 1.00 to 510 m
+  75.0   h 150 V 16.0 vs 2.5 pitch 8 bank -20 aoa 8.3 (53% of stall) V/Vs 1.39 q 0.0 nz 1.03 de 0.03 thr 1.00 to 436 m
+  80.0   h 157 V 15.6 vs 2.4 pitch 9 bank 7 aoa 8.1 (52% of stall) V/Vs 1.36 q -0.2 nz 0.97 de -0.01 thr 1.00 to 403 m
+  85.0   h 178 V 15.5 vs 2.5 pitch 8 bank 9 aoa 8.2 (53% of stall) V/Vs 1.35 q 0.2 nz 0.97 de -0.00 thr 1.00 to 370 m
+  90.0   h 186 V 16.3 vs 2.0 pitch 9 bank -21 aoa 8.7 (55% of stall) V/Vs 1.41 q -0.3 nz 1.08 de 0.05 thr 1.00 to 327 m
+  95.0   h 194 V 15.7 vs 2.5 pitch 8 bank -4 aoa 8.2 (52% of stall) V/Vs 1.37 q 0.4 nz 0.98 de -0.00 thr 1.00 to 366 m
+ 100.0   h 198 V 16.2 vs 2.8 pitch 9 bank 22 aoa 9.4 (60% of stall) V/Vs 1.41 q 8.6 nz 1.07 de 0.03 thr 1.00 to 429 m
+ 105.0   h 211 V 15.3 vs 2.1 pitch 9 bank 19 aoa 10.1 (64% of stall) V/Vs 1.33 q 6.8 nz 1.06 de -0.05 thr 1.00 to 424 m
+ 110.0   h 220 V 14.9 vs 2.5 pitch 10 bank -5 aoa 9.1 (58% of stall) V/Vs 1.30 q 0.4 nz 0.96 de 0.02 thr 1.00 to 370 m
+ 115.0   h 230 V 14.6 vs 2.4 pitch 10 bank -0 aoa 9.4 (60% of stall) V/Vs 1.27 q -0.1 nz 0.95 de 0.01 thr 1.00 to 329 m
+ 120.0   h 242 V 14.6 vs 2.3 pitch 10 bank -0 aoa 9.5 (60% of stall) V/Vs 1.27 q 0.0 nz 0.96 de 0.01 thr 1.00 to 305 m
+ 125.0   h 251 V 14.5 vs 2.2 pitch 10 bank 17 aoa 9.2 (59% of stall) V/Vs 1.26 q 0.5 nz 0.93 de 0.01 thr 1.00 to 298 m
+ 130.0   h 266 V 15.6 vs 2.8 pitch 9 bank 21 aoa 9.2 (59% of stall) V/Vs 1.36 q 0.3 nz 1.05 de 0.04 thr 1.00 to 263 m
+ 135.0   h 281 V 15.0 vs 2.6 pitch 10 bank -7 aoa 9.0 (57% of stall) V/Vs 1.31 q 2.1 nz 0.98 de -0.01 thr 1.00 to 192 m
+ 140.0   h 290 V 15.8 vs 2.5 pitch 11 bank -17 aoa 7.7 (49% of stall) V/Vs 1.38 q 3.4 nz 0.88 de -0.11 thr 1.00 to 118 m
+ 145.0   h 296 V 17.3 vs 1.1 pitch 1 bank -25 aoa 7.8 (50% of stall) V/Vs 1.50 q -5.2 nz 0.99 de 0.12 thr 0.94 to 121 m
+        at w23 along 46.6 m, across -118.3 m (half-width 2.5)
+ 145.4 BREAK x1 (total 1) agl 296.6 V 17.4 gPeak 1.5 first {"beam":566,"cls":"tail","t":147.37975000030735,"seam":null,"grp":-1,"how":"kink"}
+       first break beam 566 cap tension 1.15 kN, compression 0.89 kN
+       its ends [110,"HB",[4.78,1.17,0.1],108,"HR",[4.95,1.24,0.71]] cls tail L 0.640
+ 145.4 CRASHED: a tail member broke at 147.3833333336402
+END archae self: phase CROSSWIND, outcome null; at w23 (127 m from its centre), surface 3, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND
+WHERE w23 along 46.6 m, across -118.3 m (half-width 2.5)
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 6 members
+  Y 533 HTL-TPT wire atCap 2 inYield 1 peak 1.11x cap (-10.432 kN)
+  Y 566 HB-HR tail atCap 1 inYield 1 peak 1.57x cap (-1.397 kN)
+  Y 580 HTR-TPB wire atCap 1 inYield 1 peak 0.99x cap (-9.329 kN)
+  Y 530 HTL-HF tail atCap 0 inYield 1 peak 0.93x cap (0.678 kN)
+  Y 670 AXLEC-MST gear atCap 347 inYield 0 peak 1.08x cap (-0.612 kN)
+  Y 579 HTR-TPT wire atCap 1 inYield 0 peak 1.02x cap (-9.555 kN)
+WATCH 37 members on VX-S6T,VX-TPB,VX-TPT,HF-S6T,HTL-VX,HTR-VX,AXLEC,S0TL,S0TR
+  W 1 S0TL-S0TR fus peak 0.03x cap (-0.025 kN) atCap 0 inYield 0
+  W 2 S0BL-S0TL fus peak 0.01x cap (-0.014 kN) atCap 0 inYield 0
+  W 3 S0BR-S0TR fus peak 0.02x cap (-0.015 kN) atCap 0 inYield 0
+  W 4 S0BL-S0TR fus peak 0.04x cap (-0.019 kN) atCap 0 inYield 0
+  W 5 S0BR-S0TL fus peak 0.04x cap (-0.017 kN) atCap 0 inYield 0
+  W 44 S0TL-S1TL fus peak 0.02x cap (0.281 kN) atCap 0 inYield 0
+  W 45 S0TR-S1TR fus peak 0.02x cap (-0.074 kN) atCap 0 inYield 0
+  W 46 S0TL-S1BL fus peak 0.11x cap (-0.464 kN) atCap 0 inYield 0
+  W 47 S0TR-S1BR fus peak 0.10x cap (-0.449 kN) atCap 0 inYield 0
+  W 48 S0TL-S1TR fus peak 0.03x cap (-0.038 kN) atCap 0 inYield 0
+  W 49 S0TR-S1TL fus peak 0.03x cap (-0.035 kN) atCap 0 inYield 0
+  W 449 KEELL-S0TL fus peak 0.00x cap (-0.038 kN) atCap 0 inYield 0
+  W 451 KEELR-S0TR fus peak 0.00x cap (-0.047 kN) atCap 0 inYield 0
+  W 493 HF-S6TL tail peak 0.31x cap (-0.249 kN) atCap 0 inYield 0
+  W 539 HF-S6TR tail peak 0.31x cap (0.201 kN) atCap 0 inYield 0
+  W 594 VX-TPT tail peak 0.20x cap (0.124 kN) atCap 0 inYield 0
+  W 595 VX-TPB tail peak 0.25x cap (-0.168 kN) atCap 0 inYield 0
+  W 596 VX-S6TL tail peak 0.13x cap (-0.177 kN) atCap 0 inYield 0
+  W 597 VX-S6TR tail peak 0.67x cap (0.426 kN) atCap 0 inYield 0
+  W 598 VX-TPT tail peak 0.12x cap (0.077 kN) atCap 0 inYield 0
+  W 599 VX-TPB tail peak 0.28x cap (-0.186 kN) atCap 0 inYield 0
+  W 600 VX-S6TL tail peak 0.57x cap (0.360 kN) atCap 0 inYield 0
+  W 601 VX-S6TR tail peak 0.17x cap (-0.225 kN) atCap 0 inYield 0
+  W 670 AXLEC-MST gear peak 1.08x cap (-0.612 kN) atCap 347 inYield 0
+  W 671 AXLEC-MST gear peak 0.20x cap (0.929 kN) atCap 0 inYield 0
+  W 672 AXLEC-MST gear peak 0.31x cap (-0.450 kN) atCap 0 inYield 0
+  W 673 AXLEC-MST gear peak 0.19x cap (0.685 kN) atCap 0 inYield 0
+  W 674 AXLEC-MST gear peak 0.35x cap (0.228 kN) atCap 0 inYield 0
+  W 675 AXLEC-MST gear peak 0.64x cap (0.417 kN) atCap 0 inYield 0
+  W 676 AXLEC-MST gear peak 0.30x cap (0.194 kN) atCap 0 inYield 0
+  W 677 AXLEC-MST gear peak 0.51x cap (0.332 kN) atCap 0 inYield 0
+  W 684 TW-S0TL gear peak 0.41x cap (0.267 kN) atCap 0 inYield 0
+  W 685 TW-S0TR gear peak 0.42x cap (0.274 kN) atCap 0 inYield 0
+  W 696 VSNL-S0TL fus peak 0.01x cap (0.181 kN) atCap 0 inYield 0
+  W 697 VSNL-S0TR fus peak 0.01x cap (-0.165 kN) atCap 0 inYield 0
+  W 700 VSNR-S0TL fus peak 0.01x cap (-0.158 kN) atCap 0 inYield 0
+  W 701 VSNR-S0TR fus peak 0.01x cap (0.161 kN) atCap 0 inYield 0
+WATER at the end 5.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS [{"t":21.1,"code":"vx-climb","note":"ground ahead above the aeroplane — climbing at Vx 16.0 m/s until clear"},{"t":26.4,"code":"terrain-turn","note":"the ground ahead climbs faster than the aeroplane — turning at 29 m"}]
+GLIDER null
