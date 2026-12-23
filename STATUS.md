@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-23 11:38Z
+# WORKER-2 status, 2026-12-23 11:49Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **a0-reds2-ws109**, started 11:34Z
+- **zones-cook2**, started 11:49Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -807,6 +808,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-r47-b DONE 11:34 (A0 REDS; all 16 gates on master 30bc6dbc9 in 5 shares, no shard cut, no OOM): claude/ci-results-reds-r47-b 4105b30d3. PASS: SLOPE, BETA. FAIL: APSMOOTH, ARCHETYPES (2 of 4 shards), FLIGHTQ (1), TOUR (3 of 4), ALTIPORT (3 of 4), DESTTO (1 of 3), UNIFY (4 of 4), ROUTE (2 of 3), LINEUP (6), MISSIONFEAS (2), PILOTMATRIX (6 regressed), RADIALDIV (3), TAKEOFF, TOW (1 of 3). Summary first line DONE, run.txt END 0.
 - a0-reds2-ws109 STARTED 11:34 here in the main lane
 - ws553-a5 (HELPER-D): DERIVED (18 shards, 3-4 h at --jobs=2) can't fit any capped run_gates line, and a cut loses the whole line. Now: DERIVED by shard (node tools/_derived_check.js --shard=i/18 directly, one at a time, ~4-5 shards per capped task), branch side; master DERIVED only if the branch side shows FAIL rows. FLEET, BENCH, CANDIDATES rerun without it
+- zones-cook2 (* World, moved from WORKER-3 by A0): STARTED 11:49 here in the side worktree. world/zones still edc1cbb27 at start. Build, premises_cook --island jolene, city_cook; commit ONLY the cook outputs; fast-forward world/zones (only if still edc1cbb27, never force; stops if the cooks touch anything else); then PREMCOOK, CITYCOOK, ZONES, PREMISES --jobs=1. Out claude/ci-results-zones-cook2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
