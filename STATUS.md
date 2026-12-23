@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T14:14:14Z (UTC)
+- updated: 2026-12-23T14:18:33Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: pilot-rv-b-rv4 (* Pilot (release red; rv4 = claude/a0-reds-2 minus 5e3b9f0ea; run ahead of the rest of rds-slope, as asked); ref e836fb13e)
-- last progress: 2026-12-23T14:14:14Z pilot-rv-b-rv4: batch 1 starts
+- running: pilot-rv-b rv4 (* Pilot, release red; e836fb13e; local build; alone)
+- last progress: 2026-12-23T14:18:33Z rds-slope part 1 DONE: WS109 FAIL (jodel:w4:student capsized); RADIALDIV, TAILWHEEL PASS; TAXICLEAR follows pilot-rv-b
 
 ## Queue (in order)
-RUNNING ALONE (one lane): rds-slope (* Pilot; a3c909198 [build]), from 13:2xZ.
+RUNNING ALONE (one lane): pilot-rv-b rv4 (* Pilot; e836fb13e [build]), from 14:1xZ; then rv5.
 NEXT (one lane each, here): a0-cut4-3 (RUNNING); then rds-slope (* Pilot, for A0 reds-2; a3c909198 [build]; WS109 then RADIALDIV,TAILWHEEL; TAXI is not a gate); then pilot-rv-b (* Pilot, release red: WS109 on rv4 e836fb13e, then rv5 d9aadac93; each built); then TAXICLEAR for rds-slope (Pilot: in place of TAXI; same ref, same out branch); then a0-cut4-1 ONLY IF its branch does not exist by then. ON HELPERS: a0-cut4-1 offered to 6e at 10:4xZ (6e finished a0-cut3-3). WITHDRAWN: a0-rt-fix-4, ws522-b. WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
 (SUPERSEDED by the order above, 02:2xZ) ORDER DECIDED (11:5xZ): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
@@ -55,6 +55,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - a0-cut4-3: DONE a0-cut4-3 on 4320f7a86: PASS 101 / FAIL 10 / NO VERDICT 1 / SKIPPED 11 (browser 5, timing 6) of 123; red: FARSLOTS,OBSTACLE,DMGSETTLE,DMGWALL,PREMCOOK,SKISARDENT,TREECRASH,ROUNDTRIP,PILOTMATRIX,INSTANT,OPENORDER; rows NOT word for word on the base 8dec759d6: PREMCOOK (1) -> claude/ci-results-a0-cut4-3
 - a0-cut4-3 (* A0 Assist, cut 4; WORKER-6; 4320f7a86, HEAD checked; ALONE): DONE 13:23Z. PASS 101 / FAIL 10 / NO VERDICT 1 / SKIPPED 11 (browser 5, timing 6) of 123. NEW on cut 4: FARSLOTS NO VERDICT, twice (THROW: 'ReferenceError: FSHARE is not defined' in _farslots_check.js's eval of buildQuadSlots; FSHARE is new in cut 4, render_world.js:3801), base 8dec759d6 PASS (run fresh); see ci/a0-cut4-3/NOTE-FARSLOTS.txt. Red: OBSTACLE, DMGSETTLE, DMGWALL, PREMCOOK, SKISARDENT, TREECRASH, ROUNDTRIP, PILOTMATRIX, INSTANT, OPENORDER (the same 10 as cut3-3); ALL also FAIL on the base with the same rows, except PREMCOOK's 1 row: p99.9 3.5 mm against the base's 3.6 (the same check). OPENORDER's rows are now the same as the base word for word (cut 3's Lazair 4-against-2 difference is gone) -> claude/ci-results-a0-cut4-3
 - rds-slope: DONE rds-slope on a3c909198: PASS 2 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 of 4; red: WS109 -> claude/ci-results-rds-slope
+- rds-slope (* Pilot, A0 reds-2's Jodel w4 student capsize; a3c909198 (the corrected ref), local build; ALONE): first part DONE 14:1xZ. WS109 FAIL [4 shards PASS,FAIL,PASS,PASS]: 'FAIL 4 jodel:w4:student completed (no capsize) (capsized)'; '.. jodel:w4:expert: completed, 0 GA (303 s)', '.. jodel:w4:student: capsized, 0 GA (259 s)' (all '..' lines in summary.txt). RADIALDIV PASS, TAILWHEEL PASS. TAXI: no such gate; Pilot's correction: TAXICLEAR runs as rds-slope-taxiclear after pilot-rv-b (same out branch, ci/rds-slope-taxiclear/) -> claude/ci-results-rds-slope
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
