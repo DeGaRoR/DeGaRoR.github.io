@@ -1,0 +1,18 @@
+builds/candidates/build_v8_pusher_2026-09-11.json power: cert attached (15.9 s); Vs 17.28, VD 62.9 m/s; lowest tail mode 1.36 Hz stab rock antisym (tail 67.2 %, stab KE share 0.8362); watch 252 HF-S6TR & 194 HF-S6TL (topFit [[252,"HF-S6TR","stab",0.0477],[194,"HF-S6TL","stab",0.0477],[256,"HR-S6TR","stab",0.0424],[198,"HR-S6TL","stab",0.0424]])
+  stab: 13 strips, wash 0.600, b 0.3628 m (mid-span t 0.500); stab nodes 26, m_stab 8.561 kg, span 2.840 m
+TRIAL frozen: trim V 22.37 (asked 22.47) nz 0.999 pitch 2.4 deg, ctl {"de":0.0277,"da":0,"dr":0,"thr":0}
+  controls frozen: antisym max per 0.5 s 53 30 25 15 30 28 N | sym 50 13 22 39 67 102 N; yields 0, breaks 0; nz -1.35..1.02, pitch min -74.1 deg  -> DIVES
+  antisym 0.5-3 Hz band: ring 1.00 Hz (spectrum peak 1.00 Hz, 27.92 N); sigma NaN 1/s DECAYS (2 peaks: few - 3 s holds few low cycles)
+  antisym 3-30 Hz band: ring 4.95 Hz (spectrum peak 4.90 Hz, 3.55 N); sigma -3.199 1/s DECAYS (zeta 0.1028, 7.02 -> 0.60 N over 9 peaks)
+  sym:     ring 3.33 Hz; sigma -1.929 1/s DECAYS
+  V (last 2 s) 33.38 m/s, out.wash 10.12 m/s x st.wash 0.600 -> V_washed 39.45 m/s; b 0.3628 m; k = f b / V_washed = 0.0456; rho 1.1622, mu = 6.27
+RESULT {"lowBand":{"f":1.0000000000000004,"sigma":null,"n":2},"file":"builds/candidates/build_v8_pusher_2026-09-11.json","case":"power","dvf":null,"capBreaks":null,"holdE":false,"dive":true,"f":4.9534525947194,"sigma":-3.199161612542619,"bins":"53 30 25 15 30 28","Vw":39.45085951418311,"b":0.36279801039188253,"k":0.04555294277653505,"mu":6.272383401127083,"mStab":8.560741844066046,"span":2.8400741314888,"rho":1.1621694680645884,"keStab":0.8362,"tailHz":1.36,"brk":0,"yields":0,"trimV":22.373868121413963,"trimPitch":0.042460776141219375}
+  frozen controls dive -> again with the elevator held on the capture loop
+TRIAL elevator held: trim V 22.37 (asked 22.47) nz 0.999 pitch 2.4 deg, ctl {"de":0.0277,"da":0,"dr":0,"thr":0}
+  ELEVATOR HELD (ailerons, rudder frozen): antisym max per 0.5 s 50 48 40 34 44 54 N | sym 50 21 22 26 27 28 N; yields 0, breaks 0; nz 0.76..1.10, pitch min -3.5 deg
+  antisym 0.5-3 Hz band: ring 0.90 Hz (spectrum peak 0.90 Hz, 35.77 N); sigma NaN 1/s DECAYS (2 peaks: few - 3 s holds few low cycles)
+  antisym 3-30 Hz band: ring 7.27 Hz (spectrum peak 7.22 Hz, 10.34 N); sigma -1.579 1/s DECAYS (zeta 0.0346, 19.40 -> 1.82 N over 15 peaks)
+  sym:     ring 7.33 Hz; sigma -0.600 1/s DECAYS
+  V (last 2 s) 28.80 m/s, out.wash 11.56 m/s x st.wash 0.600 -> V_washed 35.74 m/s; b 0.3628 m; k = f b / V_washed = 0.0738; rho 1.1622, mu = 6.27
+RESULT {"lowBand":{"f":0.9000000000000004,"sigma":null,"n":2},"file":"builds/candidates/build_v8_pusher_2026-09-11.json","case":"power","dvf":null,"capBreaks":null,"holdE":true,"dive":false,"f":7.266079706394098,"sigma":-1.5790164800256894,"bins":"50 48 40 34 44 54","Vw":35.736207623875536,"b":0.36279801039188253,"k":0.07376606070162321,"mu":6.272383401127083,"mStab":8.560741844066046,"span":2.8400741314888,"rho":1.1621694680645884,"keStab":0.8362,"tailHz":1.36,"brk":0,"yields":0,"trimV":22.373868121413963,"trimPitch":0.042460776141219375}
+exit 0

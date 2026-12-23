@@ -1,0 +1,9 @@
+builds/rufus_2026-10-18_certified.json power: cert attached (19.3 s); Vs 14.61, VD 52.8 m/s; lowest tail mode 2.16 Hz stab rock antisym (tail 88.0 %, stab KE share 0.8736); watch 264 HB-S6TR & 206 HB-S6TL (topFit [[264,"HB-S6TR","stab",0.0938],[206,"HB-S6TL","stab",0.0938],[204,"HB-TPB","stab",0.0918],[262,"HB-TPB","stab",0.0918]])
+  stab: 13 strips, wash 0.600, b 0.5470 m (mid-span t 0.500); stab nodes 26, m_stab 12.406 kg, span 3.058 m
+TRIAL frozen: trim V 18.79 (asked 18.99) nz 0.999 pitch 1.8 deg, ctl {"de":0.3359,"da":0.0002,"dr":0,"thr":0}
+  controls frozen: antisym max per 0.5 s 123 77 71 53 23 13 N | sym 57 14 7 4 4 19 N; yields 0, breaks 0; nz 0.91..1.71, pitch min 1.8 deg
+  antisym: ring 7.96 Hz (spectrum peak 7.74 Hz, 28.64 N); sigma -2.274 1/s DECAYS (zeta 0.0454, 31.81 -> 1.78 N over 18 peaks)
+  sym:     ring 1.00 Hz; sigma NaN 1/s DECAYS
+  V (last 2 s) 17.53 m/s, out.wash 15.58 m/s x st.wash 0.600 -> V_washed 26.88 m/s; b 0.5470 m; k = f b / V_washed = 0.1621; rho 1.1623, mu = 3.71
+RESULT {"file":"builds/rufus_2026-10-18_certified.json","case":"power","dvf":null,"capBreaks":null,"holdE":false,"dive":false,"f":7.964920528431322,"sigma":-2.2736123064131837,"bins":"123 77 71 53 23 13","Vw":26.88262639564526,"b":0.5469576629487967,"k":0.16205538304506584,"mu":3.7138270236105115,"mStab":12.405694825381607,"span":3.057832114696503,"rho":1.1623274350383834,"keStab":0.8736,"tailHz":2.16,"brk":0,"yields":0,"trimV":18.78792704763032,"trimPitch":0.03099444694679723}
+exit 0

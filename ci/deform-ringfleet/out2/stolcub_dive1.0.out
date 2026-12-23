@@ -1,0 +1,10 @@
+builds/candidates/stol_cub_showcase.json dive: cert attached (14.3 s); Vs 13.40, VD 57.0 m/s; lowest tail mode 4.16 Hz stab rock antisym (tail 65.6 %, stab KE share 0.9126); watch 199 HF-S6BL & 257 HF-S6BR (topFit [[199,"HF-S6BL","stab",0.0469],[257,"HF-S6BR","stab",0.0469],[198,"HF-S6TL","stab",0.0468],[256,"HF-S6TR","stab",0.0468]])
+  stab: 13 strips, wash 0.600, b 0.5643 m (mid-span t 0.500); stab nodes 26, m_stab 13.823 kg, span 3.545 m
+TRIAL frozen: trim V 55.63 (asked 57.02) nz 0.264 pitch -42.9 deg, ctl {"de":-0.0182,"da":0.0023,"dr":0.005,"thr":0}
+  controls frozen: antisym max per 0.5 s 243 185 265 228 268 147 N | sym 552 615 340 625 444 581 N; yields 0, breaks 0; nz -2.01..3.87, pitch min -60.7 deg  -> DIVES
+  antisym 0.5-3 Hz band: ring 1.08 Hz (spectrum peak 1.08 Hz, 105.33 N); sigma NaN 1/s DECAYS (2 peaks: few - 3 s holds few low cycles)
+  antisym 3-30 Hz band: ring 7.63 Hz (spectrum peak 7.76 Hz, 79.48 N); sigma -1.866 1/s DECAYS (zeta 0.0389, 84.83 -> 8.24 N over 15 peaks)
+  sym:     ring 3.00 Hz; sigma -0.178 1/s DECAYS
+  V (last 2 s) 56.69 m/s, out.wash -2.87 m/s x st.wash 0.600 -> V_washed 54.97 m/s; b 0.5643 m; k = f b / V_washed = 0.0784; rho 0.9908, mu = 3.93
+RESULT {"lowBand":{"f":1.0800000000000005,"sigma":null,"n":2},"file":"builds/candidates/stol_cub_showcase.json","case":"dive","dvf":1,"capBreaks":null,"holdE":false,"dive":true,"f":7.632370008803837,"sigma":-1.8661112208109594,"bins":"243 185 265 228 268 147","Vw":54.97247320263714,"b":0.5643314687062229,"k":0.07835169723764533,"mu":3.933680606937942,"mStab":13.823005325551996,"span":3.5449099159240727,"rho":0.9907857867585855,"keStab":0.9126,"tailHz":4.16,"brk":0,"yields":0,"trimV":55.627736410545374,"trimPitch":-0.7487002977255287}
+exit 0

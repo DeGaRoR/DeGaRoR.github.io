@@ -1,0 +1,10 @@
+builds/rufus_2026-10-18_certified.json dive: cert attached (16.5 s); Vs 14.61, VD 52.8 m/s; lowest tail mode 2.16 Hz stab rock antisym (tail 88.0 %, stab KE share 0.8736); watch 264 HB-S6TR & 206 HB-S6TL (topFit [[264,"HB-S6TR","stab",0.0938],[206,"HB-S6TL","stab",0.0938],[204,"HB-TPB","stab",0.0918],[262,"HB-TPB","stab",0.0918]])
+  stab: 13 strips, wash 0.600, b 0.5470 m (mid-span t 0.500); stab nodes 26, m_stab 12.406 kg, span 3.058 m
+TRIAL frozen: trim V 52.98 (asked 52.80) nz 0.863 pitch -30.7 deg, ctl {"de":-0.0968,"da":0,"dr":0,"thr":0}
+  controls frozen: antisym max per 0.5 s 44 7 4 3 2 1 N | sym 17 17 17 17 17 17 N; yields 0, breaks 0; nz 0.86..0.88, pitch min -30.7 deg
+  antisym 0.5-3 Hz band: ring 0.50 Hz (spectrum peak 0.50 Hz, 0.40 N); sigma NaN 1/s DECAYS (1 peaks: few - 3 s holds few low cycles)
+  antisym 3-30 Hz band: ring 15.55 Hz (spectrum peak 15.58 Hz, 2.16 N); sigma -3.463 1/s DECAYS (zeta 0.0355, 7.27 -> 0.04 N over 36 peaks)
+  sym:     ring 7.39 Hz; sigma -6.208 1/s DECAYS
+  V (last 2 s) 52.86 m/s, out.wash -2.71 m/s x st.wash 0.600 -> V_washed 51.23 m/s; b 0.5470 m; k = f b / V_washed = 0.1660; rho 0.9837, mu = 4.39
+RESULT {"lowBand":{"f":0.5,"sigma":null,"n":1},"file":"builds/rufus_2026-10-18_certified.json","case":"dive","dvf":1,"capBreaks":null,"holdE":false,"dive":false,"f":15.54597652370401,"sigma":-3.463187586433107,"bins":"44 7 4 3 2 1","Vw":51.22971738417152,"b":0.5469576629487967,"k":0.16597770633591621,"mu":4.388404466575966,"mStab":12.405694825381607,"span":3.057832114696503,"rho":0.9836566049021258,"keStab":0.8736,"tailHz":2.16,"brk":0,"yields":0,"trimV":52.981691821417854,"trimPitch":-0.536104775207279}
+exit 0

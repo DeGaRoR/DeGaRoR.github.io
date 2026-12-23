@@ -1,0 +1,10 @@
+builds/cub_2026-09-20_corrected.json power: cert attached (12.1 s); Vs 16.00, VD 58.0 m/s; lowest tail mode 18.78 Hz stab bend antisym (tail 83.2 %, stab KE share 0.7496); watch 310 HTR-S6TR & 252 HTL-S6TL (topFit [[310,"HTR-S6TR","stab",0.0048],[252,"HTL-S6TL","stab",0.0048],[258,"HR-TPB","stab",0.003],[200,"HR-TPB","stab",0.003]])
+  stab: 13 strips, wash 0.600, b 0.5626 m (mid-span t 0.500); stab nodes 26, m_stab 11.823 kg, span 2.839 m
+TRIAL frozen: trim V 20.56 (asked 20.80) nz 1.000 pitch -3.1 deg, ctl {"de":0.2927,"da":0,"dr":0,"thr":0}
+  controls frozen: antisym max per 0.5 s 220 171 122 113 109 110 N | sym 212 144 144 136 122 103 N; yields 0, breaks 0; nz 1.01..1.52, pitch min -3.1 deg
+  antisym 0.5-3 Hz band: ring 0.88 Hz (spectrum peak 0.88 Hz, 8.51 N); sigma -9.895 1/s DECAYS (3 peaks: few - 3 s holds few low cycles)
+  antisym 3-30 Hz band: ring 10.80 Hz (spectrum peak 10.82 Hz, 9.13 N); sigma -3.388 1/s DECAYS (zeta 0.0499, 27.11 -> 0.53 N over 20 peaks)
+  sym:     ring 24.58 Hz; sigma -5.747 1/s DECAYS
+  V (last 2 s) 20.21 m/s, out.wash 12.34 m/s x st.wash 0.600 -> V_washed 27.61 m/s; b 0.5626 m; k = f b / V_washed = 0.2201; rho 1.1615, mu = 3.61
+RESULT {"lowBand":{"f":0.8800000000000003,"sigma":-9.894579783635368,"n":3},"file":"builds/cub_2026-09-20_corrected.json","case":"power","dvf":null,"capBreaks":null,"holdE":false,"dive":false,"f":10.79976828144081,"sigma":-3.3883767234965805,"bins":"220 171 122 113 109 110","Vw":27.608739587912392,"b":0.5625880186144182,"k":0.22006872930956725,"mu":3.6058771457122014,"mStab":11.823419373862183,"span":2.8391359901428226,"rho":1.1614891116327313,"keStab":0.7496,"tailHz":18.78,"brk":0,"yields":0,"trimV":20.56241469439188,"trimPitch":-0.05390913682149911}
+exit 0

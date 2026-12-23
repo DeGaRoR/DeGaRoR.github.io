@@ -1,0 +1,10 @@
+builds/player/chinook_modified_2026-12-04.json power: cert attached (17.9 s); Vs 17.67, VD 64.7 m/s; lowest tail mode 2.68 Hz stab rock antisym (tail 57.7 %, stab KE share 0.7604); watch 214 HB-S6TL & 272 HB-S6TR (topFit [[214,"HB-S6TL","stab",0.0466],[272,"HB-S6TR","stab",0.0466],[206,"HF-S6TL","stab",0.0444],[264,"HF-S6TR","stab",0.0444]])
+  stab: 13 strips, wash 0.600, b 0.6086 m (mid-span t 0.500); stab nodes 26, m_stab 8.921 kg, span 3.124 m
+TRIAL frozen: trim V 22.91 (asked 22.97) nz 1.000 pitch -2.6 deg, ctl {"de":0.0438,"da":0,"dr":0,"thr":0}
+  controls frozen: antisym max per 0.5 s 111 80 63 65 67 75 N | sym 179 161 118 101 88 73 N; yields 0, breaks 0; nz 0.36..1.02, pitch min -26.7 deg
+  antisym 0.5-3 Hz band: ring 0.88 Hz (spectrum peak 0.88 Hz, 13.35 N); sigma NaN 1/s DECAYS (1 peaks: few - 3 s holds few low cycles)
+  antisym 3-30 Hz band: ring 12.18 Hz (spectrum peak 12.12 Hz, 14.78 N); sigma -2.562 1/s DECAYS (zeta 0.0335, 17.30 -> 2.72 N over 22 peaks)
+  sym:     ring 15.55 Hz; sigma -0.881 1/s DECAYS
+  V (last 2 s) 30.96 m/s, out.wash 11.05 m/s x st.wash 0.600 -> V_washed 37.59 m/s; b 0.6086 m; k = f b / V_washed = 0.1972; rho 1.1617, mu = 2.11
+RESULT {"lowBand":{"f":0.8800000000000003,"sigma":null,"n":1},"file":"builds/player/chinook_modified_2026-12-04.json","case":"power","dvf":null,"capBreaks":null,"holdE":false,"dive":false,"f":12.179691006295114,"sigma":-2.561985033829552,"bins":"111 80 63 65 67 75","Vw":37.58702279002519,"b":0.608632716910928,"k":0.19722121833667108,"mu":2.1118831373814655,"mStab":8.920544555074885,"span":3.124329469203949,"rho":1.1617273081523618,"keStab":0.7604,"tailHz":2.68,"brk":0,"yields":0,"trimV":22.91449383410052,"trimPitch":-0.045382368451310905}
+exit 0

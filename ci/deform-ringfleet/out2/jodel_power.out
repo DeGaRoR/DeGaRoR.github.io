@@ -1,0 +1,10 @@
+builds/jodel_2026-09-20_corrected.json power: cert attached (24.3 s); Vs 18.95, VD 67.5 m/s; lowest tail mode 9.46 Hz stab rock antisym (tail 60.1 %, stab KE share 0.7673); watch 366 HF-S6TR & 320 HF-S6TL (topFit [[366,"HF-S6TR","stab",0.0763],[320,"HF-S6TL","stab",0.0763],[323,"HR-TPT","stab",0.0588],[369,"HR-TPT","stab",0.0588]])
+  stab: 9 strips, wash 0.600, b 0.4139 m (mid-span t 0.500); stab nodes 20, m_stab 12.818 kg, span 2.714 m
+TRIAL frozen: trim V 24.44 (asked 24.64) nz 0.993 pitch 2.1 deg, ctl {"de":0.0643,"da":-0.0013,"dr":0,"thr":0}
+  controls frozen: antisym max per 0.5 s 300 154 51 28 30 28 N | sym 41 15 7 7 7 7 N; yields 0, breaks 0; nz 1.00..1.30, pitch min 2.1 deg
+  antisym 0.5-3 Hz band: ring 0.50 Hz (spectrum peak 0.50 Hz, 12.31 N); sigma NaN 1/s DECAYS (2 peaks: few - 3 s holds few low cycles)
+  antisym 3-30 Hz band: ring 11.01 Hz (spectrum peak 10.52 Hz, 25.12 N); sigma -3.719 1/s DECAYS (zeta 0.0538, 146.51 -> 0.29 N over 34 peaks)
+  sym:     ring 21.68 Hz; sigma -5.411 1/s DECAYS
+  V (last 2 s) 26.07 m/s, out.wash 9.72 m/s x st.wash 0.600 -> V_washed 31.91 m/s; b 0.4139 m; k = f b / V_washed = 0.1428; rho 1.1639, mu = 7.54
+RESULT {"lowBand":{"f":0.5,"sigma":null,"n":2},"file":"builds/jodel_2026-09-20_corrected.json","case":"power","dvf":null,"capBreaks":null,"holdE":false,"dive":false,"f":11.006584852003396,"sigma":-3.718589140286935,"bins":"300 154 51 28 30 28","Vw":31.907844664125403,"b":0.41393805903453906,"k":0.14278759402886565,"mu":7.539061552909712,"mStab":12.817832049589532,"span":2.7136949479579924,"rho":1.1639000074890502,"keStab":0.7673,"tailHz":9.46,"brk":0,"yields":0,"trimV":24.44468380632829,"trimPitch":0.03611328831108149}
+exit 0

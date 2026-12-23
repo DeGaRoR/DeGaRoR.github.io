@@ -1,0 +1,41 @@
+DONE deform-ringfleet: grows on none / decays on all 7 at full power (Stearman, STOL Cub, Chinook, Rufus, Jodel, Cub frozen; pusherLight and STOL Cub also with the elevator held); k at the boundary: none found - the rings decay at k = 0.074-0.220 (pusherLight 0.074 held, Stearman 0.137, Jodel 0.143, Rufus 0.162, Chinook 0.197, STOL Cub 0.195-0.220, Cub 0.220), so the Archaeopteryx's 0.125-0.135 is not universal; mass ratio mu 2.1-7.8 (Chinook 2.1 ... Stearman 6.7, Jodel 7.5). 1.2 V_D: NOT REACHED on any of the 7 - every airframe breaks during the dive capture first (below).
+
+Side: origin/master 30bc6dbc9c454b9a806e1f44de43fb22984d394e (built, = committed build), certificate attached (genCertAttach). Scripts: rf_ring.js (pass 1, out/), rf_ring2.js
+(pass 2 = pass 1 + raw signals in sig/ + the antisym ring read in two bands, 0.5-3 and 3-30 Hz; out2/ - the numbers below), tm_modes.js (the lowest tail mode and its top
+stab fittings), arch_lib.js (trimCapture with a speed ramp option for the dive), tm_lib.js. Runners runrf.sh / runrf2.sh.
+
+THE STEP (power): motor-off trim at 1.3 Vs (machineSheet Vs; trimCapture h 600 m, 30 s, controls frozen at the last 6 s means), then every engine on, thr 1, controls frozen,
+  3 s. Watched: the stab fitting with the largest strain in the lowest tail mode + its mirror (antisym (Fa - Fb)/2). If it DIVES (nz < 0, pitch 25 deg under trim, or a
+  non-tail break) it is run again with the ELEVATOR held on the capture's attitude loop, ailerons and rudder frozen.
+  b = stab semichord at mid-span; V_washed = V + st.wash x out.wash (mean of the last 2 s); k = f b / V_washed with f the 3-30 Hz antisym ring;
+  mu = m_stab / (rho pi b^2 span_stab), m_stab = the stab nodes' (H*) mass, span = their lateral extent, rho = sim.out.rho at the trim.
+
+card        | lowest tail mode (free body)   | power: ring, sigma (1/s), max per 0.5 s (N)                              | V_washed  b      k      | m_stab span  mu  | stab KE share
+Stearman    | 5.32 Hz stab rock antisym      | 10.98 Hz, -1.70 DECAYS; 257 164 143 70 60 80                             | 39.20  0.489  0.137   | 23.22 kg 3.94 m  mu 6.73 | 0.794
+STOL Cub    | 4.16 Hz stab rock antisym      | frozen DIVES (nz 0.70, pitch -23.5): 11.66 Hz -1.99 DECAYS; held 11.44 Hz -1.86 DECAYS; 136 176 132 117 98 75 | 29.91 / 33.08  0.564  0.220 / 0.195 | mu 3.36 | 0.913
+Chinook (P) | 2.68 Hz stab rock antisym      | 12.18 Hz, -2.56 DECAYS; 111 80 63 65 67 75 (pitch fell to -26.7 deg, nz >= 0.36)   | 37.59  0.609  0.197   | mu 2.11 | 0.760
+pusherLight | 1.36 Hz stab rock antisym      | frozen DIVES (nz -1.35, pitch -74): 4.95 Hz -3.20 DECAYS; held 7.27 Hz -1.58 DECAYS; 50 48 40 34 44 54 (low band ~0.9 Hz: 2 peaks in 3 s, no growth read; the bins are flat) | 35.74 (held)  0.363  0.074 | mu 6.27 | 0.836
+Rufus       | 2.16 Hz stab rock antisym      | 7.96 Hz, -2.27 DECAYS; 123 77 71 53 23 13                                | 26.88  0.547  0.162   | mu 3.71 | 0.874
+Jodel (V)   | 9.46 Hz stab rock antisym      | 11.01 Hz, -3.72 DECAYS; 300 154 51 28 30 28                              | 31.91  0.414  0.143   | mu 7.54 | 0.767
+Cub (V)     | 18.78 Hz stab bend antisym     | 10.80 Hz, -3.39 DECAYS; 220 171 122 113 109 110                          | 27.61  0.563  0.220   | mu 3.61 | 0.750
+m_stab kg / span m: Stearman 23.22 / 3.94, STOL Cub 13.82 / 3.55, Chinook 8.92 / 3.12, pusherLight 8.56 / 2.84, Rufus 12.41 / 3.06, Jodel 12.82 / 2.71, Cub 11.82 / 2.84.
+  READING: no card's stab ring grows at full power. The ring seen in flight is 7-12 Hz on every card - NOT the free-body stab-rock frequency (1.36 / 2.16 / 2.68 / 4.16 /
+  5.32 Hz): the low free-body rocks do not show as a ring in the 3 s (the 0.5-3 Hz band holds 1-3 peaks and no growth on any card). So k computed from the free-body Hz
+  (Deform's list: pusherLight 1.36, Rufus 2.16, Chinook 2.68, STOL Cub 4.16, Stearman 5.32) does not predict these rings; computed from the in-flight ring, every card
+  decays at k 0.074-0.220, on both sides of the Archaeopteryx's 0.125-0.135. The Archaeopteryx's growth is not a k threshold the fleet shares.
+
+1.2 V_D DIVE (throttle closed, controls frozen): the dive capture (level at 1.3 Vs at 3000 m, motor off, the speed asked ramped to 1.2 V_D over 40 s, pitch command to -1.2
+  rad) BREAKS every airframe before 1.2 V_D. First breaks in the capture (pass 1, out/<card>_dive<f>.out), with the speed and nz at that instant:
+  Stearman (VD 76.8): 597 HF-HR tail at 77.3 m/s (1.01 VD), nz 0.77; at the 1.0 VD ask 75.4 m/s, nz 1.01
+  STOL Cub (VD 57.0): 98 S5TL-S6TR fus (+99, 250 HTL-TPT wire fitting) at 61.0 m/s (1.07 VD), nz -1.48
+  Chinook  (VD 64.7): 62-71 S2/S3 fus (10 members at once) at 49.3 m/s (0.76 VD), nz 0.23; again at 49.7 (1.0 ask) and 48.2 m/s (0.9 ask), nz ~0
+  pusherLight (VD 62.9): 141 WF-S0TL wing fitting (then 111 WF-S0TR) at 44.9 / 44.3 / 44.0 m/s (0.70 VD), nz 0.68-0.72
+  Rufus    (VD 52.8): 62-71 S2/S3 fus at 60.8 m/s (1.15 VD), nz 0.45
+  Jodel    (VD 67.5): 316 WB-WF wing (+249 WF-WB bond) at 36.3 / 34.9 / 34.0 m/s (0.50-0.54 VD), nz 0.91-0.94
+  Cub      (VD 58.0): 161 S1BR-WR wing fitting at 61.4 m/s (1.06 VD), nz 0.69; at the 1.0 VD ask 57.7 m/s, nz 0.98
+  These breaks come at nz < 1 (not a g overload) during a smooth speed ramp: a speed-driven failure (or my capture loop's elevator, which saturates near the end) - worth a
+  look of its own; the Jodel at half V_D and the pusherLight / Chinook at 0.7-0.76 V_D stand out.
+  THE HIGHEST DIVE REACHED WITHOUT A BREAK (pass 2, frozen 3 s, stab kicked +-0.3 m/s antisym at t 0): Stearman 0.9 VD (69.0 m/s): 11.56 Hz -1.60 DECAYS, k 0.087, mu 7.81;
+  STOL Cub 1.0 VD (55.6 m/s): 7.63 Hz -1.87 DECAYS, k 0.078 (but nz swings -2.0..3.9); Rufus 1.0 VD (53.0): 15.55 Hz -3.46 DECAYS, k 0.166; Cub 0.9 VD (52.7): 16.26 Hz -3.83
+  DECAYS, k 0.180. Chinook, pusherLight, Jodel: none (they break at 0.9 VD).
+  -> where reached, the stab decays in the dive with no wash; 1.2 V_D itself is not reached by any card.

@@ -1,0 +1,10 @@
+builds/candidates/stearman_2026-10.json power: cert attached (26.8 s); Vs 22.00, VD 76.8 m/s; lowest tail mode 5.32 Hz stab rock antisym (tail 61.9 %, stab KE share 0.7944); watch 560 HF-S6TR & 490 HF-S6TL (topFit [[560,"HF-S6TR","stab",0.0533],[490,"HF-S6TL","stab",0.0533],[493,"HR-TPT","stab",0.0499],[563,"HR-TPT","stab",0.0499]])
+  stab: 17 strips, wash 0.600, b 0.4889 m (mid-span t 0.500); stab nodes 32, m_stab 23.223 kg, span 3.938 m
+TRIAL frozen: trim V 28.41 (asked 28.60) nz 0.999 pitch 0.9 deg, ctl {"de":0.1027,"da":0,"dr":0,"thr":0}
+  controls frozen: antisym max per 0.5 s 257 164 143 70 60 80 N | sym 19 20 24 24 21 17 N; yields 0, breaks 0; nz 1.01..1.29, pitch min 0.9 deg
+  antisym 0.5-3 Hz band: ring 0.56 Hz (spectrum peak 0.56 Hz, 25.29 N); sigma NaN 1/s DECAYS (2 peaks: few - 3 s holds few low cycles)
+  antisym 3-30 Hz band: ring 10.98 Hz (spectrum peak 10.92 Hz, 25.48 N); sigma -1.699 1/s DECAYS (zeta 0.0246, 41.59 -> 1.45 N over 28 peaks)
+  sym:     ring 3.35 Hz; sigma -2.903 1/s DECAYS
+  V (last 2 s) 31.24 m/s, out.wash 13.26 m/s x st.wash 0.600 -> V_washed 39.20 m/s; b 0.4889 m; k = f b / V_washed = 0.1369; rho 1.1670, mu = 6.73
+RESULT {"lowBand":{"f":0.56,"sigma":null,"n":2},"file":"builds/candidates/stearman_2026-10.json","case":"power","dvf":null,"capBreaks":null,"holdE":false,"dive":false,"f":10.980225036287612,"sigma":-1.698693489929629,"bins":"257 164 143 70 60 80","Vw":39.20191479814533,"b":0.4888612426101977,"k":0.1369271496818089,"mu":6.731487314599535,"mStab":23.223385964794417,"span":3.9375700044631956,"rho":1.1669846215077966,"keStab":0.7944,"tailHz":5.32,"brk":0,"yields":0,"trimV":28.412843914696325,"trimPitch":0.01629529254813899}
+exit 0

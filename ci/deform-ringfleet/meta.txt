@@ -1,0 +1,3 @@
+job: deform-ringfleet (WORKER-10's helper); side origin/master 30bc6dbc9c454b9a806e1f44de43fb22984d394e, worktree /workspace/wt/tm (built = committed f511611a9496), certificate attached
+runs from flyDiy/: runrf.sh (rf_ring.js: power + dive 1.2 -> 1.0 -> 0.9 V_D until one does not break in the capture; out/), runrf2.sh (rf_ring2.js: power on all 7 and the
+  highest unbroken dive; out2/, raw signals sig/); 4 cards at a time; nproc 4, node v22.24.0
