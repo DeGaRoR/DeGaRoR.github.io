@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 06:25Z
+# WORKER-2 status, 2026-12-23 06:30Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -757,6 +757,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - heatnet-8 STOPPED pushed by HELPER-A: 19e0c38e. L03 was slow, not hung (19/41 at 06:21, ALTIPORT shards 0 and 1 at 976 s and 765 s; PILOT/GEN/TAKEOFF-class sims and ALTIPORT in it). Kit fix: heatnet9_lines.txt had a bogus L21 with all 460 ids (my glob caught the full list); fixed in the kit, though heatnet-9 is withdrawn
 - reds-rt-noderived DONE on HELPER-D (* A0 REDS; a97a80985 with planes-derived106-1's _cage_gear.js + _cage_ui.js taken back): claude/ci-results-reds-rt-noderived 6cd927a9f, run.txt ends END 0. ROUNDTRIP FAIL (1): 'no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers (MB 22 / 40 / 0 ...)'. FRAMECOST FAIL (15): cub and cessna boot/garage counters rising (landing bufferData 83912->196608 cub, 0->196608 cessna; firstFrame draws 4098->4180 / 4726->4840; ...), the same rows as a0-rt-fix-4. So taking the derived106 files back does NOT clear either red. reds-archbis-archae: first try pushed NO VERDICT (env: history incomplete, 916936e40) before the unshallow finished; restarted 06:22 with full history (189), commits stack on the same branch. a0-dc3-m1 restarts after it
 - heatnet-9 STOPPED (HELPER-A, claude/ci-results-heatnet-9 b03122fe: B built, L01 stopped ~1 min in, no GATE lines). heatnet-8's partials: L01 24 PASS; L02 22 PASS + AUDIO FAIL (2) + STOL FAIL; L03 stopped at 19/41. HELPER-A free, so a0-dc3-m1 and skinvar-1 (lines 1, 2, 4) moved to it from HELPER-D; HELPER-D keeps reds-archbis-archae (running) -> boat121-2 step 2
+- reds-archbis-archae DONE (HELPER-D): END 2, no GOOD candidate probes good: BAD 8dec759d6 and all four goods (4162234b1, c956af2e7, 6c43b5db8, 9349a62c1) probe exit 1 (Archaeopteryx-alike fails back to 20 Nov). reds-archbis-archae2 (* A0 REDS: goods 4dc7bebc2 12 Nov, 05f95aa76 3 Nov, 9b9caf0a5 24 Oct, 9ded1303f 12 Oct; up to 1346 first-parent commits) sent to HELPER-D next, ahead of boat121-2 step 2. Out claude/ci-results-reds-archbis-archae2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
