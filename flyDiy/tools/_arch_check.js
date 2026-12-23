@@ -196,6 +196,10 @@ function fly(spec, maxS) {
 // helper), the game's pilot taking it 2 s after the release (the page's handover) for its circuit back to HOME. The
 // same checks and the same bound as every card; the water stays aboard as the game launches it (full - the user 23 Dec)
 // and the dump before landing is the pilot's (43_pilot.js), not this gate's.
+// TODO (A0 23 Dec): on master's pilot today (no dump, no airbrake) the LS4 lands LONG - touched 691 m in, stopped 424 m past
+// the end of HOME's 1100 m, on the centreline (reds-ls4arch-1): "completed", by the same rule as every card. Once the
+// water dump and the airbrake are on master (glider-airbrake-1, Game / Pilot's glider work), this row REQUIRES ON THE
+// STRIP for the sailplane, as the glider trial branch already lands it at w23.
 const LB = require(path.join(T, '_load_build.js')), WL = require(path.join(T, '_winch_launch.js'));
 const sailplane = s => !!(s && Array.isArray(s.engines) && s.engines.length && s.engines.every(e => e && e.none));
 function flyWinch(spec, maxS) {
