@@ -4,4 +4,5 @@ HEAD 49f4f28572fd4db15a8190a74e0119bac423cfd2 start 2026-12-23T10:44:47Z
 build exit 0 build dd73cdf18167
 gates exit 0 2026-12-23T11:18:02Z
 heat_real exit 0 2026-12-23T11:19:38Z
+heat_impact exit 0 2026-12-23T11:48:41Z
 nproc 4, node v22.24.0; beside reds-gear-fix (DMGGEAR) and the tail of planes-cabin-1-a4
