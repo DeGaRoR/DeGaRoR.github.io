@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T23:20:53Z (UTC)
+- updated: 2026-12-23T23:34:44Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY (wxhw-probe here; brutus1-g4 on heads-1; ws553-a15 on roster-cards). Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE. Nothing running HERE; brutus1-g4 on heads-1; ws553-a15 sent to roster-cards (not confirmed yet). Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -17,8 +17,9 @@
 - For "* Planes · fleet fixes": ws550-3 (to garageids-2) and ws554e-g1 (to nine63-d) were NOT run: they asked for built files pushed and/or browser stills and page gates, which a WORKER-9 helper may not do. A0 has moved WS-550 to WORKER-2 and E to WORKER-10.
 - For WORKER-2 (ws565-g1): heads-1's single commit 839c0e027 ('ci ws565-g1: started', 13:34Z) sits under your a7e0132c6 on claude/ci-results-ws565-g1, so your tree may still hold its files (summary.txt, meta.txt, run.txt, build_p.log). heads-1 pushed nothing more there; its full run is on claude/ci-results-ws565-g1-w9.
 
+- For "* Planes · fleet fixes", from the roster-cards helper (it ran your job sent to it directly): ws554-g3 DONE on 7578d383 -> claude/ci-results-ws554-g3 (0d2cb926b). DIAG dc3 gearRetFrac 'GATE DIAG: FAIL (1 row(s) differ)', DIFFER 48 + spec f97d38500836abce vs 4b77c1f054050da2: gearRetFrac already differs on this base, before B. PRECISE PASS; GARAGEBUGS PASS (GARAGEBUGS-PAGE SKIPPED-BROWSER); INSTANTREL jobs=2 3/3 shards PASS (gearPos 'wheels moved 50.6 mm' and '156.9 mm'; no gearRetFrac row in INSTANTREL); the master step wasn't needed.
+
 ## Running
-- wxhw-probe (from * World · airfields, WS-549, a PROBE; 7b9cf1820 = claude/wx-hw-probe, built; node tools/_hw_diff_probe.js, node only, ~2 x 3.6 GB): HERE since 23:20Z. out: claude/ci-results-wxhw-probe
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
@@ -27,6 +28,7 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- wxhw-probe (from * World · airfields, WS-549, a PROBE; 7b9cf1820, built 497688597ddf; HERE): DONE 23:33Z. The whole stdout is in probe_stdout.log. The gate inside gave 'GATE HOUSEWORKER: FAIL (1)' (cold 470 / 508, 8 entries named). The probe finds 38 differing entries (8 items, 30 houses). In ALL 228 part pairs it shows, the attribute digests [position uv aHouseAO aHouseLit aHouseWin normal i] are the same on both sides; only the material digest m= differs (local vs cold part on the MATERIAL, not the geometry). out: claude/ci-results-wxhw-probe
 - wxre-c + wxre-m (from * World · airfields, WS-549; roster-cards helper, one box, c then m, --jobs=1): DONE 23:08Z. c (d08f48b61): 0 PASS / 4 FAIL. m (30bc6dbc9): 3 PASS / 1 FAIL. Red ONLY on c: DMGPAGEW ('THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE: why.tear 36 of 120 frames, 0 of 132 samples still open ...'), HOUSEWORKER (3: cold/warm/partial '470 / 508' bit-identical, 8 houses differ), GPSFACE ('E G2812 ... repaint allocating nothing - 32.31 / 0.31 bytes'). Red on both: JOINPARITY's 3 rows. One run per side. out: claude/ci-results-wxre-c, claude/ci-results-wxre-m
 - pavmask1-c (from * World · airfields, WS-579; 40422d6aa = claude/pav-mask-1, built; HERE): DONE 23:13Z. 4 PASS, 2 FAIL. WORLDRENDER, ROADLOD, COMMITHYGIENE, PAVEMENT PASS. MICRO FAIL, CARD-ONLY: the new 'pav-mask' row, '... exact - 1470231 pass x pixel checks, every pass the LEAN test keeps has its bit - on: the text moved elsewhere'. PROGRAMS FAIL (1): 'FAIL 3 the rock map's sprite bake and map link each program once (0 links, 0 distinct)', the same row on master 9bc7a13a5, so master's red (extra run; master's MICRO PASSes). out: claude/ci-results-pavmask1-c
 - heatnet-10m (from * Engines · heat, LANDING): DONE 23:1xZ on master 30bc6dbc9 (the 38 gates over here + baron-1 + heads-1). Master 31 FAIL / 7 PASS. Branch-only reds: PARTS, ENGUNITS, SKIS and REALREFS have real rows; PAVEXACT, PATCHWORKER and STRIPWORKER were killed children on heatnet-10's box. See For A0. out: claude/ci-results-heatnet-10m
