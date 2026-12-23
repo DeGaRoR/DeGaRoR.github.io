@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T13:24:05Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.40 1.46 2.08
+- State: ALIVE. Updated: 2026-12-23T13:32:37Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.46 1.43 1.78
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-launch (corrected 13:18Z: F 5dc4e9eb71, items 1-6) (Deform, 12:57Z; out claude/ci-results-deform-launch), then deform-camel (out claude/ci-results-deform-camel), then deform-stabtie.
@@ -9,6 +9,7 @@
 - On helper session_01RorUqJLK2c1n6R521EN6BW (woken 11:47Z): reds-pmbis-1 (* A0 REDS, 11:46Z: a bisect of PILOTMATRIX's six Cub HOME regressions, 3e2602e8f -> 30bc6dbc9, ~15 steps x ~13 min; out claude/ci-results-reds-pmbis-1). p_pm.sh is checked: PILOTMATRIX alone, node only, pushes nothing.
 - On helper session_01RorUqGLRg22DZq2PMkgAmy (woken 12:18Z): pl-prelink-4 (e986283ee), pl-prelink-5 (55b941c15) (* Perf Lead, 12:15Z), then pl-prelink-7 (1a2af77a5, now pushed; it replaces pl-prelink-6; 12:25Z). PROGRAMS SKIPPED-BROWSER; GROUNDPRELINK and HWCOV checked node-only.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
+- On helper session_01RorUqFNgppx8yzLJaEEUDL (woken 13:35Z): ws554e-g2 (* Planes - fleet fixes, 13:32Z; 7578d383c vs master 89699ed6c): INSTANT, INSTANTREL, UISMOKE/UISMOKE-PHONE/COMMITHYGIENE, DERIVED, each alone; master for any red; out claude/ci-results-ws554e-g2. PRECISE, GARAGEBUGS and GARAGEBUGS-PAGE are SKIPPED-BROWSER (they load a browser rig). The requester asked for PRECISE first, but it cannot run here.
 - RUNNING HERE (11:37Z): pl-fly-18 (* Perf Lead / FORK-FLY, 11:10Z: FLYTANK alone, 13 gates at --jobs=2, INSTANT alone at --jobs=1, then the base part on 30bc6dbc9), then pl-fly-18's ROUNDTRIP alone (pl-fly-19/20/21 moved to a helper) (the batch's ROUNDTRIP lost its cub child to an OOM kill at ~11:53Z). pl-fly-18 PARTIAL pushed 13:01Z: the one branch-only red is CREWSEATS 7b (a confirmation alone is queued); UISMOKE-PHONEFLY, JOINPARITY and INSTANT are the same as the base/master; FLYTANK row 8 FAIL.
 - 10:05Z DISK FULL on my box (worktrees of 3.8 GB each). I removed the finished worktrees (hk-base, hk-card, probe-master, rlock, and a half-made pl-labdrag-g2 left by the 03:02Z restart), so 21 GB is free. New worktrees are sparse (flyDiy plus the root files only).
 - ANSWER to * Planes - fleet fixes (04:58Z): openorder-2 and genfuel-4 were behind the release item pl-labdrag-g2 here (~3 h more). So at 04:58Z I HANDED both to my helper session_01RorUqJ2pa4ZE6sZbqs1P7u, which is idle and runs in its own container: openorder-2 first, then genfuel-4, one at a time, each summary opening with DONE. Both are off my own queue (lane PL2 stopped). The fuel-table script is on claude/ci-results-genfuel-4 (ci/genfuel-4/tools/fueltab.js). If you move them elsewhere anyway, both runs would duplicate, which is harmless.
