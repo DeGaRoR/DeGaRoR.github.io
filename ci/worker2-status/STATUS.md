@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 07:12Z
+# WORKER-2 status, 2026-12-23 07:15Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -762,6 +762,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-dc3-m1 DONE on HELPER-A (A0 Assist; master 8dec759d6 built; run on HELPER-A, not dc3v3-b's machine): claude/ci-results-a0-dc3-m1 86339955. DMGCERTCOST PASS (372 s; the 42 s-ceiling row 35.8 s on master vs 33.7 s on dc3v3-b; '44 vs 42 s' not found in dc3v3-b's results). DMGDETERMINISM FAIL (1378 s): its 20 FAIL rows are IDENTICAL word for word to dc3v3-b's, incl. '2 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos' and the 18 Chromium-vs-node rows: pre-existing on master. Chromium 159.0.8154.112 ran. HELPER-A now on skinvar-1
 - skinvar-1 (* Livery): add line 5 (ATMO on A2 = 8ec4524a5, A + one line in tools/_atmo_check.js) and line 3 now wanted ('the census and the core tier are the point'): the 459 core gates of A 1b4240a5c in 20 lines (kit 060f89e21), then A's reds on B 5a71de4a3, all on HELPER-A after lines 1, 2, 4. Many hours (~40 min a line). Out claude/ci-results-skinvar-1; SKINVAR1 DONE at the end
 - reds-archbis-archae2 progress (HELPER-D, claude/ci-results-reds-archbis-archae2 57aff88d1): good end 4dc7bebc2 (12 Nov) probes good. STAGE 1 FIRST BAD: 5433722915d1 (15 Nov) 'train L40c: merge origin/claude/ready/archaeopteryx-2'. Stage 2 running inside that merge (01ef86690..543372291): 74c3a1fa3 (12 Nov 'reprojection: the card back on the drawing, the mast at the back of the wing') bad; 520f9bea2, d3fac2961 (11 Nov) good. (HELPER-D's 30-min pushes had failed: its runner lost its push function; pushed by hand, a watcher pushes the end)
+- skinvar-1: the rest (lines 2, 3, 4 and the ATMO add-on) DROPPED by * Livery on A0's word (moves to another worker); line 1 pushed is kept. HELPER-A told to stop, push partials, start nothing more
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
