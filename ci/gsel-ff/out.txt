@@ -1,0 +1,55 @@
+FAIL firefox: could not launch (browserType.launch: Executable doesn't exist at /opt/pw-browsers/firefox-1543/firefox/firefox)
+ok   chromium: a click opens the game's list - headers ["Airfields","Town & shops","Harbour & water","Utilities","Landmarks"], 12 rows, 1 greyed, its panel rgb(32, 29, 26)
+ok   chromium: a click on a row picks it (Ferry dock, change x1) and shuts the list
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#gsel .gsO.dis')[22m
+[2m    - locator resolved to <div data-i="9" role="option" class="gsO dis ing" aria-disabled="true">…</div>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not enabled[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at /tmp/claude-0/s/252488231960/scratchpad/wtgs/flyDiy/tools/gsel_shot.js:47:41 {
+  log: [
+    "  - waiting for locator('#gsel .gsO.dis')",
+    '    - locator resolved to <div data-i="9" role="option" class="gsO dis ing" aria-disabled="true">…</div>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not enabled',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not enabled',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    58 × waiting for element to be visible, enabled and stable',
+    '       - element is not enabled',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0
+
+--- appended by the CI runner (not the script's output) ---
+FIREFOX COULD NOT LAUNCH: it is not installed in this container (/opt/pw-browsers holds chromium only), and installing it was REFUSED by the container's network policy:
+`node /opt/node-tools/node_modules/playwright/cli.js install firefox` (the installed Playwright 1.63.0's own CLI) -> HTTP 403 "request blocked: no rule or allowlist entry allows host "playwright.download.prss.microsoft.com"" (the proxy also refused cdn.playwright.dev). Exit 1. No other source was tried (meta.txt has the output).
+CHROMIUM: 2 checks ok, then the script stopped with an uncaught TimeoutError at flyDiy/tools/gsel_shot.js:47:41:
+- page.click('#gsel .gsO.dis') waited 30 s on "element is not enabled", because Playwright refuses to click an element with aria-disabled="true";
+- so the "a disabled row cannot be picked" check never ran, and neither did the key checks after it nor the data-native check;
+- chromium.png was written; there is no firefox.png.

@@ -1,0 +1,26 @@
+job: gsel-ff
+ref: claude/garage-car-4 ee0b6faaaac10e0dfb749a19a41d8f1748927270; worktree (git worktree add --detach) git rev-parse HEAD = ee0b6faaaac10e0dfb749a19a41d8f1748927270
+playwright: require('playwright') -> /opt/node-tools/node_modules/playwright, version 1.63.0; /opt/pw-browsers: chromium-1243 only (no firefox)
+install command (UTC 2026-12-23T01:08:48Z -> 2026-12-23T01:08:53Z): node /opt/node-tools/node_modules/playwright/cli.js install firefox
+its output (last lines, word for word):
+      at IncomingMessage.emit (node:events:531:35)
+      at endReadableNT (node:internal/streams/readable:1698:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+  Downloading Firefox 155.0 (playwright firefox v1543) from https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1543/firefox-ubuntu-24.04.zip
+  Error: Download failed: server returned code 403 body 'request blocked: no rule or allowlist entry allows host "playwright.download.prss.microsoft.com"'. URL: https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1543/firefox-ubuntu-24.04.zip
+      at IncomingMessage.handleError (/opt/node-tools/node_modules/playwright-core/lib/coreBundle.js:32551:23)
+      at IncomingMessage.emit (node:events:531:35)
+      at endReadableNT (node:internal/streams/readable:1698:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+  Failed to install browsers
+  Error: Failed to download Firefox 155.0 (playwright firefox v1543), caused by
+  Error: Download failure, code=1
+      at ChildProcess.<anonymous> (/opt/node-tools/node_modules/playwright-core/lib/coreBundle.js:32428:32)
+      at ChildProcess.emit (node:events:519:28)
+      at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+  exit 1
+  [the container's proxy reported: playwright.download.prss.microsoft.com:443 connect_rejected HTTP 403 x2; cdn.playwright.dev:443 connect_rejected HTTP 403 x3]
+run (from the checkout's root, UTC 2026-12-23T01:08:58Z -> 2026-12-23T01:09:29Z): mkdir -p ci/gsel-ff; node flyDiy/tools/gsel_shot.js ci/gsel-ff > ci/gsel-ff/out.txt 2>&1 ; echo "exit $?" >> ci/gsel-ff/meta.txt
+the script's exit line, as written: exit 1
+pngs written: chromium.png (firefox.png: none)
+node -v: v22.24.0; nproc 4 (skinshear's probes and gates were running beside it)
