@@ -1,4 +1,4 @@
-COUNTS 138 PASS / 17 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 287 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 139 PASS / 17 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 286 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -403,7 +403,8 @@ DMGWALL          line26  FAIL
     row:   FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
 DMGLOOK          line26  PASS
     GATE DMGLOOK: PASS
-DMGHEAL          line27  PENDING (line running)
+DMGHEAL          line27  PASS
+    GATE DMGHEAL: PASS
 DMGDAMP          line27  PENDING (line running)
 DMGTYRE          line27  PENDING (line running)
 DMGFABRIC        line27  PENDING (line running)

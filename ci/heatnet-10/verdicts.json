@@ -1677,8 +1677,12 @@
  {
   "id": "DMGHEAL",
   "line": 27,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGHEAL: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGDAMP",
