@@ -1,0 +1,113 @@
+DONE planes-genfuel-3 on 7d059d2eb: PASS 8 / FAIL 6 / NO VERDICT 0 (of 14)
+
+run_gates exit code: 1
+
+GENFUEL: PASS  (2 shard GATE lines; FAIL if any shard FAILs)
+SKIS: PASS
+SKISFLY: PASS
+SNOWFLY: PASS
+ENGCONFIG: FAIL
+SLOPE: FAIL
+TOW: FAIL  (3 shard GATE lines; FAIL if any shard FAILs)
+DESIGNCHECK: FAIL
+JOINPARITY: FAIL
+WEIGHT: PASS
+REALBAND: FAIL
+GEN: PASS  (4 shard GATE lines; FAIL if any shard FAILs)
+BUILT: PASS
+COMMITHYGIENE: PASS
+
+FAIL rows (word for word, from run.log):
+[ENGCONFIG]
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+[SLOPE]
+  FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+  FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+  FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+[TOW]
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.6 s, 17.1 m/s, 265 m down the slope; to Glider Field (divert Glider Field 603 m, burn 442 m, downwind 182 m, base 99 m, final 64 m); landed OFF it 348 m in, 1.9 m off the centreline, -128 m left (completed)
+FAIL PERF     the glider's frame 3.266 ms without the line, 6.848 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+[DESIGNCHECK]
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+[JOINPARITY]
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+[REALBAND]
+  FAIL dc3r moved, the core changed (3fce445188586285 -> ea7daad8996024c8): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+
+BY-NAME comparison with planes-reds-m (master 6167a7873), FAIL rows with run times dropped:
+[GENFUEL] no master side in planes-reds-m
+[SKIS] branch PASS / master PASS
+  on both: 0
+  only on the branch: 0
+  only on master: 0
+[SKISFLY] branch PASS / master PASS
+  on both: 0
+  only on the branch: 0
+  only on master: 0
+[SNOWFLY] branch PASS / master PASS
+  on both: 0
+  only on the branch: 0
+  only on master: 0
+[ENGCONFIG] branch FAIL / master FAIL
+  on both: 7
+    FAIL  quad level: never wings-level on the downwind
+    FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+    FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+    FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+    FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+    FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+    FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  only on the branch: 0
+  only on master: 0
+[SLOPE] branch FAIL / master FAIL
+  on both: 3
+    FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+    FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+    FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+  only on the branch: 0
+  only on master: 0
+[TOW] branch FAIL / master FAIL
+  on both: 0
+  only on the branch: 2
+    FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.6 s, 17.1 m/s, 265 m down the slope; to Glider Field (divert Glider Field 603 m, burn 442 m, downwind 182 m, base 99 m, final 64 m); landed OFF it 348 m in, 1.9 m off the centreline, -128 m left (completed)
+    FAIL PERF     the glider's frame 3.266 ms without the line, 6.848 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+  only on master: 1
+    FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+[DESIGNCHECK] no master side in planes-reds-m
+[JOINPARITY] no master side in planes-reds-m
+[WEIGHT] no master side in planes-reds-m
+[REALBAND] no master side in planes-reds-m
+[GEN] no master side in planes-reds-m
+[BUILT] no master side in planes-reds-m
+[COMMITHYGIENE] no master side in planes-reds-m
+
+run_gates' own closing table (copied from run.log):
+──────── summary ────────
+GEN       PASS   317.5 s  [4 shards]
+SLOPE     FAIL    67.0 s
+TOW       FAIL   347.3 s  [3 shards]
+WEIGHT    PASS    25.6 s
+SKIS      PASS   106.3 s
+SKISFLY   PASS   262.6 s
+REALBAND  FAIL   172.5 s
+COMMITHYGIENE PASS     4.3 s
+DESIGNCHECK FAIL   151.9 s
+JOINPARITY FAIL    97.3 s
+SNOWFLY   PASS   250.6 s
+GENFUEL   PASS    91.6 s  [2 shards]
+ENGCONFIG FAIL   216.5 s
+BUILT     PASS     2.7 s
+total           2113.7 s
+wall            1899.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
