@@ -1,3 +1,5 @@
+DROPPED at 04:54:41Z at the owner's word (* Engines · heat: moved to WORKER-4 as heat-impact-7 on a newer tip). What stands below is all this job produced.
+
 RUNNING (partial) - heat-impact-6, ref 9e2bc839c9a74c0cc55e7ebfef8f764c7de2684a, built, never committed
 Gates (from each GATE line):
 HEATNET	FAIL (6)
@@ -13,4 +15,4 @@ HEATNET FAIL rows, word for word:
   FAIL   Jodel: the advice is the network's own verdict, on the climb row - 1.24 pass (engine)
   FAIL   Super Petrel (pusher): the advice is the network's own verdict, on the climb row - 0 fail (outlet): no way out for the air: add gills - their whole plate extracts, whichever way they face - or open the face round the spinner (a pusher's way out)
 
-heat_impact.js: being rerun (cut by the 2nd container restart).
+heat_impact.js: cut by the 2nd container restart; its rerun was stopped at 04:27Z for memory (heat_impact_stopped.log) and not run again (dropped).

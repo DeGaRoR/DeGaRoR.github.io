@@ -1,0 +1,3 @@
+== heat_impact.js RERUN after the 2nd container restart (04:14:53Z)
+....................................
+## STOPPED by WORKER-5 at 04:25:41Z (memory 13/15 GB beside two 4.9 GB DERIVED shards of gliders-lam1); rerun after lam1
