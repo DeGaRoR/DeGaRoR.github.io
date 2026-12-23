@@ -1,15 +1,16 @@
 reds-ws189-4ab (WORKER-8): B = 7edf76140 built here, A = 579fb232f621 as committed; --jobs=2 both, run one after the other. Verdicts from each gate's own GATE line; red rows word for word.
 
-OBSTACLE               B PASS  |  A PENDING
-DMGTYRE                B FAIL  |  A PENDING
-   B  FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)   [B ONLY]
-   B  FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)   [B ONLY]
-   B  FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)   [B ONLY]
-   B  FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95   [B ONLY]
-   B  FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95   [B ONLY]
-DMGSCAR                B FAIL  |  A PENDING
-   B  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar   [B ONLY]
-   B  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar   [B ONLY]
+OBSTACLE               B PASS  |  A FAIL
+   A  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)   [A only: cured on B]
+DMGTYRE                B FAIL  |  A FAIL
+   B  FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)   [also on A]
+   B  FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)   [also on A]
+   B  FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)   [also on A]
+   B  FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95   [also on A]
+   B  FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95   [also on A]
+DMGSCAR                B FAIL  |  A FAIL
+   B  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar   [also on A]
+   B  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar   [also on A]
 DMGGEAR                B FAIL  |  A FAIL
    B  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)   [also on A]
    B  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)   [also on A]
@@ -21,18 +22,18 @@ DMGCLUSTERS            B FAIL  |  A FAIL
    B  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17   [also on A]
    B  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15   [also on A]
    B  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts   [also on A]
-DMGDAMP                B FAIL  |  A PENDING
-   B  FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)   [B ONLY]
-   B  FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)   [B ONLY]
-   B  FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)   [B ONLY]
-   B  FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)   [B ONLY]
-DMGSETTLE              B FAIL  |  A PENDING
-   B  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)   [B ONLY]
-   B  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)   [B ONLY]
-DMGWALL                B FAIL  |  A PENDING
-   B  FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)   [B ONLY]
-   B  FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)   [B ONLY]
-DMGLOOK                B FAIL  |  A PENDING
+DMGDAMP                B FAIL  |  A FAIL
+   B  FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)   [also on A]
+   B  FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)   [also on A]
+   B  FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)   [also on A]
+   B  FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)   [also on A]
+DMGSETTLE              B FAIL  |  A FAIL
+   B  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)   [also on A]
+   B  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)   [also on A]
+DMGWALL                B FAIL  |  A FAIL
+   B  FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)   [also on A]
+   B  FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)   [also on A]
+DMGLOOK                B FAIL  |  A PASS
    B  FAIL cub trunk-0 (12 s, broken 74, 219 event frames, slots 14 max 14) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.36 ms over 32 events (measure 6.4 ms once); stations {"whole":3,"unparted":6,"station":65}   [B ONLY]
 TAXICLEAR [shard 0/4]  B FAIL  |  A FAIL
    B  FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)   [also on A]
@@ -49,7 +50,7 @@ TAXICLEAR [shard 1/4]  B FAIL  |  A FAIL
 TAXICLEAR [shard 2/4]  B FAIL  |  A FAIL
    B  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)   [also on A]
 TAXICLEAR [shard 3/4]  B PASS  |  A PASS
-HITBOX                 B PASS  |  A PENDING
+HITBOX                 B PASS  |  A PASS
    HITBOX rows with ms (wall-clock; on a shared CPU box a timing row is not a verdict on the code):
      B ok   cub stands a shape  (62 pieces, 100 ms)
      B ok   pietenpol stands a shape  (68 pieces, 74 ms)
@@ -63,23 +64,20 @@ HITBOX                 B PASS  |  A PENDING
      B ok   chinook stands a shape  (61 pieces, 43 ms)
      B ok   caravan stands a shape  (50 pieces, 70 ms)
      B ok   rv stands a shape  (43 pieces, 37 ms)
+     A ok   cub stands a shape  (62 pieces, 171 ms)
+     A ok   pietenpol stands a shape  (68 pieces, 116 ms)
+     A ok   tigermoth stands a shape  (84 pieces, 74 ms)
+     A ok   stearman stands a shape  (102 pieces, 150 ms)
+     A ok   camel stands a shape  (112 pieces, 378 ms)
+     A ok   pittsAlike stands a shape  (87 pieces, 196 ms)
+     A ok   sesqui stands a shape  (104 pieces, 218 ms)
+     A ok   jodel stands a shape  (44 pieces, 43 ms)
+     A ok   c172 stands a shape  (45 pieces, 47 ms)
+     A ok   chinook stands a shape  (61 pieces, 67 ms)
+     A ok   caravan stands a shape  (50 pieces, 92 ms)
+     A ok   rv stands a shape  (43 pieces, 96 ms)
 
 rows red on B but not on A: 
-   DMGTYRE: FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
-   DMGTYRE: FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
-   DMGTYRE: FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
-   DMGTYRE: FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
-   DMGTYRE: FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
-   DMGSCAR: FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
-   DMGSCAR: FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
-   DMGDAMP: FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
-   DMGDAMP: FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
-   DMGDAMP: FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
-   DMGDAMP: FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
-   DMGSETTLE: FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
-   DMGSETTLE: FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
-   DMGWALL: FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
-   DMGWALL: FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
    DMGLOOK: FAIL cub trunk-0 (12 s, broken 74, 219 event frames, slots 14 max 14) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.36 ms over 32 events (measure 6.4 ms once); stations {"whole":3,"unparted":6,"station":65}
 
-totals B: {"PASS":3,"FAIL":11}   A: {"PENDING":8,"FAIL":5,"PASS":1}   RUNNING
+totals B: {"PASS":3,"FAIL":11}   A: {"FAIL":11,"PASS":3}   DONE
