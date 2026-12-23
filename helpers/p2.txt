@@ -56,3 +56,11 @@ Then, in flyDiy/, four runs, one after another. Push after EACH run (its .json a
   D oswald:  FLYDIY_PROBE_OSWALD_OLD=1 <the same> with D.json / D.log
 (pilot_matrix.js at this ref lists 'hamfist' among its personas, so the 4-part cell should parse. If it is refused anyway, write that in the summary word for word and run the four via --set quick instead, which includes the hamfist cell.)
 summary.txt: for each run (A, B, C, D, with its env knob and exit code), every cell's row as printed (sink, swing, V/Vs, aim, verdict and the deltas vs the baseline), word for word. End with PILOTHAMKO DONE. Keep your turn open while the runs go (poll in ≤10-min steps); end with a one-line result.
+
+=== ROUND 4 (18:36Z): rockmap-black-1, for * World · rocks & ground. Out: claude/ci-results-rockmap-black-1 (hyphen). Commit ONLY ci/rockmap-black-1/ files; built files are NEVER committed or pushed.
+Branch: git fetch origin claude/rockmap-black-1; a worktree --detach c2712d4d84ebfd28d652c66d0be35f1fad9ee919 (check HEAD).
+Master: a worktree --detach 099066c8f57582858efb8130f9151e255a528e32 (check HEAD).
+For each side, in its own worktree: cd flyDiy && node tools/build.js (uncommitted), then
+  node tools/run_gates.js --no-build --only=ROCKMAP,COVERBOOT,FRAMECOST,COVER,GFX --verbose --jobs=1 > <worktree root>/ci/rockmap-black-1/<branch|master>.txt 2>&1
+  (the branch output is branch.txt, the master output is master.txt). Run the branch first, then master, never both at once. Push branch.txt as soon as it ends.
+summary.txt: each gate's GATE line, branch | master (no GATE line = NO VERDICT, a throw or a kill is never a pass); every FAIL row word for word, each marked "branch only", "master only" or "both" (FRAMECOST is known red on master: name its branch-only rows). End with ROCKMAPBLACK1 DONE. Keep your turn open while it runs (poll in ≤10-min steps); end with a one-line result.
