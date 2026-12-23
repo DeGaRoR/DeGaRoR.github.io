@@ -37,7 +37,7 @@ FIN            pending
 FLEET          pending
 FLEX           pending
 FREIGHT        pending
-GEN            pending
+GEN            PASS  [PASS / PASS / PASS / PASS]
 GEOPARITY      pending
 GPSFACE        pending
 HANDLE         pending
@@ -62,7 +62,7 @@ PERFBENCH      pending
 PHONEFX        pending
 PHONETRIP      pending
 PILLAR         pending
-PILOT          pending
+PILOT          PASS  [PASS / PASS / PASS]
 PILOTCANFLY    pending
 PLANEFICHE     pending
 PLANELISTS     pending
@@ -86,7 +86,7 @@ TIPROW         pending
 UISMOKE        pending
 WINGFLEX       pending
 WINGSTRUCT     pending
-counts: pending 76, PASS 1
+counts: pending 74, PASS 3
 
 gate verdicts m1 (each gate's own GATE line, every shard):
 ACCEPT         pending
