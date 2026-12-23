@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T10:08:18Z (UTC)
+- updated: 2026-12-23T10:16:13Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: a0-reds2-2a (A0 Assist, LANDING: the reds release) HERE - lines 4-5, then master 30bc6dbc9 for its reds; helpers: heatnet-10 on 7f, gliders-ab2 then ab3 sent to 7b
-- last progress: 10:08Z a0-reds2-2a: 4/5 lines; 6/11 jobs done · running TOUR/0 919 s, TOUR/1 688 s · master: MASTER TAXICLEAR start 2026-12-23T · helpers: heatnet-10 7f d17820153, gliders-ab2 7b 
+- last progress: 10:16Z a0-reds2-2a: 4/5 lines; 8/11 jobs done · running TOUR/2 227 s, TOUR/3 199 s · master: MASTER TAXICLEAR start 2026-12-23T · helpers: heatnet-10 7f 4cfd86ab0, gliders-ab2 7b 
 - queue: planes-wfafloor-a2 + m2 (after a0-reds2-2a)
 
 ## With helpers / alongside
