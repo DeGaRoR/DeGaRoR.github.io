@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T22:01:52Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.96 6.17 6.20
+- State: ALIVE. Updated: 2026-12-23T23:20:06Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.24 2.44 2.32
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-tfdef (Deform, 21:44Z: the 21 builds A vs K on 04a9abd01e + * Game's LS4 card; out claude/ci-results-deform-tfdef), then deform-stabtie.
@@ -84,6 +84,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- v2-noisetex-2 (* World - rocks & ground, a ready head) -> claude/ci-results-v2-noisetex-2: DONE 23:20Z. ready/v2-noisetex-1 5999df581: GFX, GROUNDLIB, LOOKS, GREENGRASS, PAVEMENT and KTX2 PASS (6/6).
 - pl-ft2-1 (* Perf Lead, release tree) -> claude/ci-results-pl-ft2-1: DONE 22:03Z. 4f3fef74d: FLYTANK PASS (row 8 too), ENERGY, TANKMOUNT, TANKBAYS and CREWSEATS PASS. COMMITHYGIENE FAIL (1): reds-3's built commit ea6330c02 is read as a source commit. The base has the same row.
 - pl-ft2-2 (* Perf Lead, the base) -> claude/ci-results-pl-ft2-2: DONE 22:03Z. 53403ca50: 4 PASS, COMMITHYGIENE FAIL (the same row); FLYTANK ABSENT (exit 2 "unknown gate id", re-run without it).
 - deform-tfcap (helper) -> claude/ci-results-deform-tfcap: DONE deform-tfcap: LS4 (on E = tailRootFrame=1 + minL 0.2), sized first break / atCap / stillUnder / kg: E 7.01 / 2 / 25 / +21.34; G (capfit 20) 6.78 / 0 / 6 / +21.65; H (box 0.20) 7.02 / 2 / 11 / +21.54; I (box 0.26) 7.43 / 0 / 12 / +27.42; J (box 0.20 + capfit 20) 7.02 / 0 / 5 / +21.43. All below 
