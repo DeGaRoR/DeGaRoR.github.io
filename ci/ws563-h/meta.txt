@@ -1,0 +1,5 @@
+job ws563-h from * Garage (WS-563, two sequence runs with PROBE_CLEAR)
+ref 17539a3d30a0533bf32236ae47e46afc4ffe00e5 (claude/garage-ws563-probe (not to land); built here, never committed) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-23T22:06:33Z
+NOTE: No gates, branch side only. The two commands as sent, output files in /workspace/worker6/ws563-h-files, each exit code echoed into the G logs.
