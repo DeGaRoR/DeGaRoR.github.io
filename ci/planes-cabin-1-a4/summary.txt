@@ -1,5 +1,5 @@
 IN PROGRESS - JOB planes-cabin-1-a4 (5612afd65adce5abc8e7f7bb6348f7a50dc4d0b6, claude/planes-cabin-1 = claude/ready/planes-cabin-1-1), the WS-518 81-gate list (77 run by run_gates, CARDS's node part alone, 3 SKIPPED-BROWSER). Run alone on WORKER-9's box, in three parts: a worker restart rebooted the box at ~03:16Z with the first run at 50/113 jobs, and only STOL, GEN, PILOT had printed (run_part1.log). Part 2 (run_part2.log) re-ran the other 73 gates but DERIVED, at --jobs=2; part 3 (run_part3.log) ran DERIVED alone at --jobs=3. Verdicts only from each gate's own GATE line (every shard).
-Master side = planes-ws518-m1 (8dec759d6, the same 77), run on a WORKER-9 helper: its run.log from claude/ci-results-planes-ws518-m1 @ 867512ede - IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 43 PASS, 8 FAIL, 39 PENDING, 1 3, 3 SKIPPED-BROWSER (rows = gates and shards).
+Master side = planes-ws518-m1 (8dec759d6, the same 77), run on a WORKER-9 helper: its run.log from claude/ci-results-planes-ws518-m1 @ 58b352ac1 - IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 53 PASS, 13 FAIL, 27 PENDING, 1 3, 3 SKIPPED-BROWSER (rows = gates and shards).
 
 Rows set by hand (not in run_gates), a4:
 CARDS          PASS - node part only: node tools/_cards_check.js --no-browser (S1 the scan, S2 the cards' own rules); D, the Chrome boxes, not run (cards.log)
@@ -127,18 +127,18 @@ JOINPARITY     FAIL  [3 FAIL]
 LEAVES         PASS  [PASS]
 LIVERYFRAME    PASS  [PASS]
 LIVERYSET      PASS  [PASS]
-LIVERYSTICKERS NO VERDICT (no output)
-LOAD           NO VERDICT (no output)
-MEDIA          NO VERDICT (no output)
-MISSIONFEAS    NO VERDICT (no output)
-MISSIONS       NO VERDICT (no output)
-MUDCOAT        NO VERDICT (no output)
-NACLAG         NO VERDICT (no output)
-NAMES          NO VERDICT (no output)
-NEWPLANE       NO VERDICT (no output)
-OPENORDER      NO VERDICT (no output)
-PARTS          NO VERDICT (no output)
-PERFBENCH      NO VERDICT (no output)
+LIVERYSTICKERS PASS  [PASS]
+LOAD           PASS  [PASS]
+MEDIA          PASS  [PASS]
+MISSIONFEAS    FAIL  [FAIL (2)]
+MISSIONS       PASS  [PASS]
+MUDCOAT        PASS  [PASS]
+NACLAG         PASS  [PASS]
+NAMES          PASS  [PASS]
+NEWPLANE       PASS  [PASS]
+OPENORDER      FAIL  [FAIL (2) / FAIL (3) / FAIL (1) / FAIL (2)]
+PARTS          PASS  [PASS]
+PERFBENCH      PASS  [PASS]
 PHONEFX        NO VERDICT (no output)
 PHONETRIP      NO VERDICT (no output)
 PILLAR         NO VERDICT (no output)
@@ -166,7 +166,7 @@ TIPROW         NO VERDICT (no output)
 UISMOKE        NO VERDICT (no output)
 WINGFLEX       NO VERDICT (no output)
 WINGSTRUCT     NO VERDICT (no output)
-counts: PASS 33, FAIL 6, NO 38
+counts: PASS 43, FAIL 8, NO 26
 
 ==== FAIL rows word for word (a4) ====
 
@@ -387,6 +387,26 @@ FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-l
 FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
 FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
 FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+-- MISSIONFEAS: GATE MISSIONFEAS: FAIL (2)
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (913.6 m)
+-- OPENORDER: GATE OPENORDER: FAIL (2) | GATE OPENORDER: FAIL (3) | GATE OPENORDER: FAIL (1) | GATE OPENORDER: FAIL (2)
+  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+  FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+  FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+  FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+-- PERFBENCH: GATE PERFBENCH: PASS
+FAIL 1 the game menu's row "Benchmark"
+  FAIL 1 the resume disarms first (a reload in the run starts nothing)
+  FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+  FAIL 2 until.stoppedAt: STOPPED on that strip
+  FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+  FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+  FAIL 6 cold AND warm: a second launch with the cache kept
 
 ==== red rows only on a4 (by name, numbers stripped) ====
 (none)
@@ -601,6 +621,23 @@ ENGCONFIG: FAILED: quad level: never wings-level on the downwind; quad cut 0: ne
 JOINPARITY: FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
 JOINPARITY: FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
 JOINPARITY: FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+MISSIONFEAS: FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+MISSIONFEAS: FAIL 3d ...and stops on the stand  (913.6 m)
+OPENORDER: FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+OPENORDER: FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+OPENORDER: FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+OPENORDER: FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+OPENORDER: FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+OPENORDER: FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+OPENORDER: FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+OPENORDER: FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+PERFBENCH: FAIL 1 the game menu's row "Benchmark"
+PERFBENCH: FAIL 1 the resume disarms first (a reload in the run starts nothing)
+PERFBENCH: FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+PERFBENCH: FAIL 2 until.stoppedAt: STOPPED on that strip
+PERFBENCH: FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+PERFBENCH: FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+PERFBENCH: FAIL 6 cold AND warm: a second launch with the cache kept
 
 ==== same row on both, numbers differ (a4 then m1) ====
 (none)
