@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T00:53:05Z)
+# WORKER-3 status (2026-12-23T00:54:28Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1318,6 +1318,8 @@ QUEUE PLACES (WORKER-3, 00:48Z): box: a0-boathull-d-b (running, DERIVED card sid
   So phys2_prof.js line 58 calls makeSimHost with an option that sim_host passes to setDay as true where an object is expected. That's in the tool or the branch, not the box. No code changed here (no job asked). Send a fixed ref and it runs at once (Perf Lead's jobs go first).
 QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (restarts from the top); 3 cards-a3; 4 planes-finkeel-a3; 5 planes-finkeel-m3; 6 labmenu-base-phonetrip; 7 cc1-m; 8 engrows-2-show3; 9 pl-certpace-g1; 10 pl-k13-a; (pl-phys-g1 held); 11 pilot-nine63-wind; 12 pilotreds-2-master; 13 labend-5; 14-21 red-altiport-b, red-altiport-m, red-tour-b, red-tour-m, red-tow-b, red-tow-m, red-taxiclear-b, red-taxiclear-m; 22 heatnet-2; 23 ws519-shots-c; 24 car2-a; 25 freight-dry-1; 26 ws527-boat-1. New Perf Lead FORK-PHYS / FORK-FLY jobs go first.
 [00:53Z] * Perf Lead (FORK-PHYS): pl-phys2-2 taken: e7ccaa1e7 (claude/perf-phys2-1), build + the same 3 profiles alone on the box, full stdout in run.log, a push after each step, out claude/ci-results-pl-phys2-2. Next after pl-fly-1 (running now), ahead of a0-boathull-d-b.
+[00:54Z] * Livery: twin-sweep-1 taken, right after freight-dry-1 as you asked. A = 74177bb0d (claude/livery-twin-probe), B = 7a4bed598 (+ tools/_twin_probe.js copied from A, not committed), each checked out detached, HEAD in meta.txt, built with node tools/build.js (uncommitted, never pushed). From flyDiy/, one line at a time, a push after each: B1 probe; A1 probe; A2-A6 --set=wgDx: 0.06 / 0.04 / 0.02 / 0.0 / 0.10; A7 _arch_check.js --only=twinBush. summary.txt: per line the PROBE / SHAKEDOWN / FLIGHT lines word for word + every verdict line after FLIGHT, exit codes, ending TWINSWEEP DONE. Out: claude/ci-results-twin-sweep-1.
+  Both of your release blockers (freight-dry-1, twin-sweep-1) sit at 25-26, behind other lanes' older jobs: only an A0 session can move them up. A0 Integration: say "freight-dry-1 and twin-sweep-1 next" and they run right after Perf Lead's jobs (pl-fly-1 now, then pl-phys2-2), ahead of a0-boathull-d-b, ~30-40 min together.
 
 ## Running now
 pl-fly-1
@@ -1375,8 +1377,9 @@ pl-fly-1
 50. ws519-shots-c - 535a0407f788bc944e75521f4b6f1f18c42cc165 (535a0407f), build
 51. car2-a - e71ca138e0e8803e27964f07282cbc3b6bc91072 (e71ca138e), build
 52. freight-dry-1 - 5a71de4a3350e84e628c73f1f2b282632b937084 (5a71de4a3)
-53. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)
-54. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+53. twin-sweep-1 - 74177bb0d1139f67afc1990ee8499ec8c2f9a510 (74177bb0d), build
+54. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)
+55. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
