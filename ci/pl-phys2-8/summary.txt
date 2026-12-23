@@ -1,4 +1,4 @@
-PARTIAL pl-phys2-8 (FORK-PHYS)
+DONE pl-phys2-8 (FORK-PHYS)
 
 ref 186744dd2b6962316dec79eb2b0fb983f9ecb0bc (claude/perf-aeroground-x1), built here (step 1, node tools/build.js, uncommitted, never pushed; build 3d418244e5ae). Steps 2-4 from flyDiy/, full stdout in run.log. Each red gate then once on the base 55b941c153a8104c298f472ed7ebcbfd2de4dc59 (built in its own worktree), marked both sides / branch only.
 
@@ -15,27 +15,27 @@ ref 186744dd2b6962316dec79eb2b0fb983f9ecb0bc (claude/perf-aeroground-x1), built 
   ##### step 2 exit 0 (06:27:32)
 
 == step 3: run_gates --all --no-build --jobs=2 on the 22 gates (nothing re-pinned). Every GATE line word for word (+ the base for reds):
-  GATE TAKEOFF: FAIL
-  GATE LINEUP: FAIL (6)
-  GATE TAILWHEEL: FAIL (1)
+  GATE TAKEOFF: FAIL | base: FAIL -> both sides
+  GATE LINEUP: FAIL (6) | base: FAIL (6) -> both sides
+  GATE TAILWHEEL: FAIL (1) | base: FAIL (1) -> both sides
   GATE MONOWHEEL: PASS
-  GATE TAXICLEAR: PASS
+  GATE TAXICLEAR: PASS | base: FAIL (shard 0/4 FAIL (9); shard 1/4 FAIL (1); shard 2/4 FAIL (1); 1 shard(s) PASS) -> both sides
   GATE PILOT: PASS
   GATE PILOTCANFLY: PASS
   GATE STOL: PASS
-  GATE SOFTGROUND: FAIL (7)
+  GATE SOFTGROUND: FAIL (7) | base: PASS -> branch only
   GATE SKIS: PASS
-  GATE SKISARDENT: FAIL (1)
+  GATE SKISARDENT: FAIL (1) | base: FAIL (1) -> both sides
   GATE ROUGHWHEEL: PASS
   GATE AFB0220: PASS
-  GATE CONTACT: FAIL
-  GATE DMGGEAR: FAIL
+  GATE CONTACT: FAIL | base: FAIL -> both sides
+  GATE DMGGEAR: FAIL | base: FAIL -> both sides
   GATE GEAR: PASS
   GATE ULTRALIGHT: PASS
   GATE WILGAGEAR: PASS
   GATE DMGFABRIC: PASS
-  GATE FLIGHTQ: FAIL (1)
-  GATE ROUNDTRIP: FAIL (5)
+  GATE FLIGHTQ: FAIL (1) | base: FAIL (1) -> both sides
+  GATE ROUNDTRIP: FAIL (5) | base: FAIL (5) -> both sides
   GATE SIMWORKER: PASS
 
 == every FAIL row, word for word (branch; then the base's rows for the same gate):

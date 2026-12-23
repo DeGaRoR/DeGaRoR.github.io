@@ -1,0 +1,866 @@
+##### base reds: cd flyDiy && node tools/run_gates.js --all --no-build --jobs=2 --verbose --only=TAKEOFF,LINEUP,TAILWHEEL,TAXICLEAR,SOFTGROUND,SKISARDENT,CONTACT,DMGGEAR,FLIGHTQ,ROUNDTRIP (13:19:19)
+[run_gates] 0/13 jobs done · running DMGGEAR 30 s
+[run_gates] 0/13 jobs done · running DMGGEAR 60 s
+[run_gates] 0/13 jobs done · running DMGGEAR 90 s
+[run_gates] 0/13 jobs done · running DMGGEAR 120 s
+[run_gates] 0/13 jobs done · running DMGGEAR 150 s
+[run_gates] 0/13 jobs done · running DMGGEAR 180 s
+[run_gates] 0/13 jobs done · running DMGGEAR 210 s
+[run_gates] 0/13 jobs done · running DMGGEAR 240 s
+[run_gates] 0/13 jobs done · running DMGGEAR 270 s
+[run_gates] 0/13 jobs done · running DMGGEAR 300 s
+[run_gates] 0/13 jobs done · running DMGGEAR 330 s
+[run_gates] 0/13 jobs done · running DMGGEAR 360 s
+[run_gates] 0/13 jobs done · running DMGGEAR 390 s
+[run_gates] 0/13 jobs done · running DMGGEAR 420 s
+[run_gates] 0/13 jobs done · running DMGGEAR 450 s
+[run_gates] 0/13 jobs done · running DMGGEAR 480 s
+[run_gates] 0/13 jobs done · running DMGGEAR 510 s
+[run_gates] 0/13 jobs done · running DMGGEAR 541 s
+[run_gates] 0/13 jobs done · running DMGGEAR 571 s
+[run_gates] 0/13 jobs done · running DMGGEAR 601 s
+[run_gates] 0/13 jobs done · running DMGGEAR 631 s
+[run_gates] 0/13 jobs done · running DMGGEAR 661 s
+[run_gates] 0/13 jobs done · running DMGGEAR 691 s
+[run_gates] 0/13 jobs done · running DMGGEAR 721 s
+[run_gates] 0/13 jobs done · running DMGGEAR 751 s
+[run_gates] 0/13 jobs done · running DMGGEAR 781 s
+[run_gates] 0/13 jobs done · running DMGGEAR 811 s
+[run_gates] 0/13 jobs done · running DMGGEAR 841 s
+[run_gates] 0/13 jobs done · running DMGGEAR 871 s
+[run_gates] 0/13 jobs done · running DMGGEAR 901 s
+[run_gates] 0/13 jobs done · running DMGGEAR 931 s
+[run_gates] 0/13 jobs done · running DMGGEAR 961 s
+[run_gates] 0/13 jobs done · running DMGGEAR 991 s
+[run_gates] 0/13 jobs done · running DMGGEAR 1021 s
+[run_gates] 0/13 jobs done · running DMGGEAR 1051 s
+[run_gates] 0/13 jobs done · running DMGGEAR 1081 s
+[run_gates] 0/13 jobs done · running DMGGEAR 1111 s
+[run_gates] 0/13 jobs done · running DMGGEAR 1141 s
+[run_gates] 0/13 jobs done · running DMGGEAR 1171 s
+[run_gates] 0/13 jobs done · running DMGGEAR 1201 s
+[run_gates] 0/13 jobs done · running DMGGEAR 1231 s
+[run_gates] 0/13 jobs done · running DMGGEAR 1261 s
+[run_gates] 0/13 jobs done · running DMGGEAR 1291 s
+[run_gates] 0/13 jobs done · running DMGGEAR 1321 s
+[run_gates] 1/13 jobs done · running SKISARDENT 9 s, ROUNDTRIP 9 s
+[run_gates] 1/13 jobs done · running SKISARDENT 39 s, ROUNDTRIP 39 s
+[run_gates] 1/13 jobs done · running SKISARDENT 69 s, ROUNDTRIP 69 s
+[run_gates] 1/13 jobs done · running SKISARDENT 99 s, ROUNDTRIP 99 s
+[run_gates] 1/13 jobs done · running SKISARDENT 129 s, ROUNDTRIP 129 s
+[run_gates] 1/13 jobs done · running SKISARDENT 159 s, ROUNDTRIP 159 s
+[run_gates] 1/13 jobs done · running SKISARDENT 189 s, ROUNDTRIP 189 s
+[run_gates] 1/13 jobs done · running SKISARDENT 219 s, ROUNDTRIP 219 s
+[run_gates] 1/13 jobs done · running SKISARDENT 249 s, ROUNDTRIP 249 s
+[run_gates] 1/13 jobs done · running SKISARDENT 279 s, ROUNDTRIP 279 s
+[run_gates] 1/13 jobs done · running SKISARDENT 309 s, ROUNDTRIP 309 s
+[run_gates] 1/13 jobs done · running SKISARDENT 339 s, ROUNDTRIP 339 s
+[run_gates] 1/13 jobs done · running SKISARDENT 369 s, ROUNDTRIP 369 s
+[run_gates] 1/13 jobs done · running SKISARDENT 399 s, ROUNDTRIP 399 s
+[run_gates] 1/13 jobs done · running SKISARDENT 429 s, ROUNDTRIP 429 s
+[run_gates] 1/13 jobs done · running SKISARDENT 459 s, ROUNDTRIP 459 s
+[run_gates] 1/13 jobs done · running SKISARDENT 489 s, ROUNDTRIP 489 s
+[run_gates] 1/13 jobs done · running SKISARDENT 519 s, ROUNDTRIP 519 s
+[run_gates] 1/13 jobs done · running SKISARDENT 549 s, ROUNDTRIP 549 s
+[run_gates] 1/13 jobs done · running SKISARDENT 579 s, ROUNDTRIP 579 s
+[run_gates] 1/13 jobs done · running SKISARDENT 609 s, ROUNDTRIP 609 s
+[run_gates] 1/13 jobs done · running SKISARDENT 639 s, ROUNDTRIP 639 s
+[run_gates] 1/13 jobs done · running SKISARDENT 669 s, ROUNDTRIP 669 s
+[run_gates] 1/13 jobs done · running SKISARDENT 699 s, ROUNDTRIP 699 s
+[run_gates] 1/13 jobs done · running SKISARDENT 729 s, ROUNDTRIP 729 s
+[run_gates] 1/13 jobs done · running SKISARDENT 759 s, ROUNDTRIP 759 s
+[run_gates] 1/13 jobs done · running SKISARDENT 789 s, ROUNDTRIP 789 s
+[run_gates] 1/13 jobs done · running SKISARDENT 820 s, ROUNDTRIP 820 s
+[run_gates] 1/13 jobs done · running SKISARDENT 850 s, ROUNDTRIP 850 s
+[run_gates] 1/13 jobs done · running SKISARDENT 880 s, ROUNDTRIP 880 s
+[run_gates] 1/13 jobs done · running SKISARDENT 910 s, ROUNDTRIP 910 s
+[run_gates] 1/13 jobs done · running SKISARDENT 940 s, ROUNDTRIP 940 s
+[run_gates] 1/13 jobs done · running SKISARDENT 970 s, ROUNDTRIP 970 s
+[run_gates] 1/13 jobs done · running SKISARDENT 1000 s, ROUNDTRIP 1000 s
+[run_gates] 2/13 jobs done · running ROUNDTRIP 1030 s, FLIGHTQ 30 s
+[run_gates] 3/13 jobs done · running ROUNDTRIP 1060 s, TAKEOFF 8 s
+[run_gates] 3/13 jobs done · running ROUNDTRIP 1090 s, TAKEOFF 38 s
+[run_gates] 3/13 jobs done · running ROUNDTRIP 1120 s, TAKEOFF 68 s
+[run_gates] 3/13 jobs done · running ROUNDTRIP 1150 s, TAKEOFF 98 s
+[run_gates] 3/13 jobs done · running ROUNDTRIP 1180 s, TAKEOFF 128 s
+[run_gates] 3/13 jobs done · running ROUNDTRIP 1210 s, TAKEOFF 158 s
+[run_gates] 3/13 jobs done · running ROUNDTRIP 1240 s, TAKEOFF 188 s
+[run_gates] 3/13 jobs done · running ROUNDTRIP 1270 s, TAKEOFF 218 s
+[run_gates] 3/13 jobs done · running ROUNDTRIP 1300 s, TAKEOFF 248 s
+[run_gates] 3/13 jobs done · running ROUNDTRIP 1330 s, TAKEOFF 278 s
+[run_gates] 3/13 jobs done · running ROUNDTRIP 1360 s, TAKEOFF 308 s
+[run_gates] 3/13 jobs done · running ROUNDTRIP 1390 s, TAKEOFF 338 s
+[run_gates] 4/13 jobs done · running ROUNDTRIP 1420 s, LINEUP 7 s
+[run_gates] 5/13 jobs done · running LINEUP 37 s, SOFTGROUND 4 s
+[run_gates] 5/13 jobs done · running LINEUP 68 s, SOFTGROUND 34 s
+[run_gates] 5/13 jobs done · running LINEUP 98 s, SOFTGROUND 64 s
+=== SOFTGROUND ===
+(94 s)
+GATE SOFTGROUND: PASS
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 19.2 s CPU, 19.3 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.2 Vr 24.5 Vlof 28.1 (1.16 Vs)  lifts 1 (first at 28.1)  touch-after 0  qMax 9.2 deg/s  run 339 m  to 15 m 504 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+[run_gates] 6/13 jobs done · running LINEUP 128 s, TAXICLEAR/0 0 s
+[run_gates] 6/13 jobs done · running LINEUP 158 s, TAXICLEAR/0 30 s
+[run_gates] 6/13 jobs done · running LINEUP 188 s, TAXICLEAR/0 60 s
+[run_gates] 6/13 jobs done · running LINEUP 218 s, TAXICLEAR/0 90 s
+[run_gates] 6/13 jobs done · running LINEUP 248 s, TAXICLEAR/0 120 s
+[run_gates] 6/13 jobs done · running LINEUP 278 s, TAXICLEAR/0 150 s
+[run_gates] 6/13 jobs done · running LINEUP 308 s, TAXICLEAR/0 180 s
+[run_gates] 6/13 jobs done · running LINEUP 338 s, TAXICLEAR/0 210 s
+[run_gates] 7/13 jobs done · running TAXICLEAR/0 240 s, TAXICLEAR/1 24 s
+[run_gates] 7/13 jobs done · running TAXICLEAR/0 270 s, TAXICLEAR/1 54 s
+[run_gates] 7/13 jobs done · running TAXICLEAR/0 300 s, TAXICLEAR/1 84 s
+[run_gates] 8/13 jobs done · running TAXICLEAR/1 114 s, TAXICLEAR/2 17 s
+[run_gates] 8/13 jobs done · running TAXICLEAR/1 144 s, TAXICLEAR/2 47 s
+[run_gates] 8/13 jobs done · running TAXICLEAR/1 174 s, TAXICLEAR/2 77 s
+[run_gates] 8/13 jobs done · running TAXICLEAR/1 204 s, TAXICLEAR/2 107 s
+[run_gates] 8/13 jobs done · running TAXICLEAR/1 234 s, TAXICLEAR/2 137 s
+[run_gates] 8/13 jobs done · running TAXICLEAR/1 264 s, TAXICLEAR/2 167 s
+[run_gates] 8/13 jobs done · running TAXICLEAR/1 294 s, TAXICLEAR/2 197 s
+[run_gates] 9/13 jobs done · running TAXICLEAR/2 227 s, TAXICLEAR/3 17 s
+[run_gates] 9/13 jobs done · running TAXICLEAR/2 257 s, TAXICLEAR/3 47 s
+[run_gates] 9/13 jobs done · running TAXICLEAR/2 287 s, TAXICLEAR/3 77 s
+[run_gates] 9/13 jobs done · running TAXICLEAR/2 317 s, TAXICLEAR/3 107 s
+[run_gates] 9/13 jobs done · running TAXICLEAR/2 347 s, TAXICLEAR/3 138 s
+[run_gates] 10/13 jobs done · running TAXICLEAR/3 168 s, CONTACT 30 s
+[run_gates] 10/13 jobs done · running TAXICLEAR/3 198 s, CONTACT 60 s
+[run_gates] 10/13 jobs done · running TAXICLEAR/3 228 s, CONTACT 90 s
+[run_gates] 10/13 jobs done · running TAXICLEAR/3 258 s, CONTACT 120 s
+[run_gates] 10/13 jobs done · running TAXICLEAR/3 288 s, CONTACT 150 s
+[run_gates] 10/13 jobs done · running TAXICLEAR/3 318 s, CONTACT 180 s
+[run_gates] 10/13 jobs done · running TAXICLEAR/3 348 s, CONTACT 210 s
+[run_gates] 10/13 jobs done · running TAXICLEAR/3 378 s, CONTACT 240 s
+[run_gates] 10/13 jobs done · running TAXICLEAR/3 408 s, CONTACT 270 s
+[run_gates] 10/13 jobs done · running TAXICLEAR/3 438 s, CONTACT 300 s
+[run_gates] 10/13 jobs done · running TAXICLEAR/3 468 s, CONTACT 330 s
+[run_gates] 10/13 jobs done · running TAXICLEAR/3 498 s, CONTACT 360 s
+[run_gates] 10/13 jobs done · running TAXICLEAR/3 528 s, CONTACT 390 s
+[run_gates] 11/13 jobs done · running TAXICLEAR/3 558 s
+[run_gates] 11/13 jobs done · running TAXICLEAR/3 588 s
+=== TAXICLEAR ===
+--- shard 0/4 (313.4 s) ---
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Cessna 172 (F-HCSN): not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  11a the Cessna 172 (F-HCSN) 360 turn-around plans, the tightest -1.25 m over its need (w11 end1 -150 m the Cessna 172 (F-HCSN))
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 59 s
+GATE TAXICLEAR: FAIL (9)
+[stderr]
+SHARD 0/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 1/4 (306.6 s) ---
+Jolene: 525 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 0 (), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 11 (aaaaaaaaaaa), w8 12 (aaaaaaarrrrr), w1 4 (saar), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaarrrrrr), w12 0 (), w13 12 (aaaaarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 3 (rrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (), w20 12 (aaaarrrrrrrr), w21 12 (aaaaaarrrrrr), w22 0 (), w23 12 (rrrrrrrrrrrr), w24 1 (r); 51211 rows in 3.1 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 1/4] in 288 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 2/4 (347.3 s) ---
+KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 61 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   360 turn-around plans, the tightest 2.14 m over its need (tw_ski end1 -25 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 99 s, the wing 5.56 m off (prop ob:tw_o19 at (314.7, -7809.3) in TAXI, t 70 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 2/4] in 133 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 2/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 3/4 (603.4 s) ---
+the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        360 turn-around plans, the tightest 3.34 m over its need (tw_ski end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: airborne at 71 s, the wing 5.10 m off (prop ob:tw_o19 at (314.0, -7808.6) in TAXI, t 40 s), 0 contacts | 
+  11 the turn-around [shard 3/4] in 546 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: PASS
+[stderr]
+SHARD 3/4: 4 of 16 heavy jobs
+=== LINEUP ===
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+GATE LINEUP: FAIL (6)
+(exit code 1)
+[run_gates] 12/13 jobs done · running TAILWHEEL 14 s
+[run_gates] 12/13 jobs done · running TAILWHEEL 45 s
+[run_gates] 12/13 jobs done · running TAILWHEEL 75 s
+[run_gates] 12/13 jobs done · running TAILWHEEL 105 s
+[run_gates] 12/13 jobs done · running TAILWHEEL 135 s
+[run_gates] 12/13 jobs done · running TAILWHEEL 165 s
+[run_gates] 12/13 jobs done · running TAILWHEEL 195 s
+[run_gates] 12/13 jobs done · running TAILWHEEL 225 s
+[run_gates] 12/13 jobs done · running TAILWHEEL 255 s
+[run_gates] 12/13 jobs done · running TAILWHEEL 285 s
+[run_gates] 12/13 jobs done · running TAILWHEEL 315 s
+[run_gates] 12/13 jobs done · running TAILWHEEL 345 s
+[run_gates] 12/13 jobs done · running TAILWHEEL 375 s
+[run_gates] 12/13 jobs done · running TAILWHEEL 405 s
+=== TAILWHEEL ===
+A. THE STEERABLE WHEEL (law 1)
+  ok   A1 the Cub pivots 180 deg on the brake in 4.73 s, the CG within 0.19 spans (<= 2), broken out at 1.25 s
+  ok   A1 ...released, it re-locks (4.52 s) and rolls straight (7.9 deg < 10)
+  ok   A2 cub: a brake-free 180 deg on full rudder and power in 4.28 s (< 20), the circle 2.07 m
+  ok   A2 jodel: a brake-free 180 deg on full rudder and power in 4.2 s (< 20), the circle 1.98 m
+  ok   A2 rufus: a brake-free 180 deg on full rudder and power in 3.35 s (< 20), the circle 1.66 m
+  ok   A3 cub: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 1.31 deg, the roll-out 5.56 deg, the touchdown 1.11 m/s
+  ok   A3 jodel: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 0.9 deg, the roll-out 3.1 deg, the touchdown 1.21 m/s
+  ok   A3 rufus: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 0.76 deg, the roll-out 0.48 deg, the touchdown 0.45 m/s
+B. THE LOCKABLE WHEEL (law 2, the DC-3)
+  ok   B locked: the DC-3's full-power roll holds 0.26 deg / 0.29 m (< 2, < 2), never castoring
+  ok   B unlocked: the brake pivot turns 180 deg in 14.33 s (< 40)
+C. FIXED AND THE SKID (laws 3, 4), the Tiger Moth-alike
+  ok   C the skid build stands on its shoe (law 4)
+  ok   C the skid stops it from 12 m/s on grass, no brake, in 62.43 m / 13.5 s (the wheel's 123.2 m / 21.18 s)
+  ok   C ...on pavement in 65.36 m (its wheel's 228.36 m: the mains roll further there, the shoe drags harder)
+  ok   C fixed: the take-off roll 7.23 deg (< 10)
+D. TWIN BOOMS, A TAILWHEEL A BOOM
+  ok   D it stands on both tail contacts (clear [0,0] m) and both mains, deck 4.58 deg
+  ok   D it rolls straight at full power (0.04 deg)
+  ok   D it turns 180 deg on the brake in 4.57 s within 0.23 spans
+  ok   D it flies HOME's circuit and lands (1.53 m/s), the roll-out 1.95 deg
+E. THE INVERTED V ON TWIN BOOMS, ON ITS TIP WHEELS
+  ok   E it stands on its two tip wheels (the V at 30 deg, clear [0,0] m), deck 1.29 deg tail-down
+  ok   E it turns 180 deg on the brake in 5.85 s within 0.23 spans
+  ok   E it takes off, flies HOME's circuit and lands (2.58 m/s), the roll-out 4.25 deg (< 20)
+F. THE INVERTED V'S CONTROLS AND VOLUMES
+  ok   F 25 deg: dYaw/dr 8142 (twin conv 5478), dPitch/de 16133 (11398), x-talk 1.0 %
+  ok   F 25 deg: S 5.99 m2, the design check's Vh 0.922 (pass) Vv 0.032 (pass) on its projections
+  ok   F 35 deg: dYaw/dr 10768 (twin conv 5478), dPitch/de 14097 (11398), x-talk 0.5 %
+  ok   F 35 deg: S 3.58 m2, the design check's Vh 0.45 (pass) Vv 0.035 (pass) on its projections
+  ok   F 45 deg: dYaw/dr 17057 (twin conv 5478), dPitch/de 15576 (11398), x-talk 0.3 %
+  ok   F 45 deg: S 4.81 m2, the design check's Vh 0.45 (pass) Vv 0.072 (pass) on its projections
+  ok   F 55 deg: dYaw/dr 27611 (twin conv 5478), dPitch/de 17551 (11398), x-talk 0.1 %
+  ok   F 55 deg: S 7.30 m2, the design check's Vh 0.45 (pass) Vv 0.147 (pass) on its projections
+G. OLD SAVES
+  ok   G a spec's twSwivel: true clamps to twMode 'lock' (lock)
+  ok   G no key: the steerable wheel (params.twMode absent = law 1)
+  ok   G the Cub saved with s2Steer 0 / 1 / 2 loads as steerable / steerable / lock
+I. THE V FROM THE BOOMS, THE OTHER THREE WAYS
+  ok   I down & out: stands on its two tip wheels (clear [0,0] m), deck 0.31 deg tail-down
+  ok   I down & out: turns 180 deg on the brake in 6.12 s within 0.23 spans
+  FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+  ok   I up & in: stands on its two boom tailwheels (clear [0,0] m), deck 4.58 deg tail-down
+  ok   I up & in: turns 180 deg on the brake in 7.7 s within 0.26 spans
+  ok   I up & in: takes off, flies HOME's circuit and lands (2.5 m/s), the roll-out 1 deg (< 20)
+  ok   I up & out: stands on its two boom tailwheels (clear [0,0] m), deck 4.58 deg tail-down
+  ok   I up & out: turns 180 deg on the brake in 6.82 s within 0.25 spans
+  ok   I up & out: takes off, flies HOME's circuit and lands (1.37 m/s), the roll-out 4.53 deg (< 20)
+  ok   I downOut 25 deg: dYaw/dr 8518, dPitch/de 16152 (the conventional's signs), x-talk 0.9 % (< 4)
+  ok   I downOut 40 deg: dYaw/dr 13915, dPitch/de 14836 (the conventional's signs), x-talk 0.4 % (< 4)
+  ok   I downOut 55 deg: dYaw/dr 28244, dPitch/de 17723 (the conventional's signs), x-talk 0.2 % (< 4)
+  ok   I upIn 25 deg: dYaw/dr 7941, dPitch/de 15726 (the conventional's signs), x-talk 1.9 % (< 4)
+  ok   I upIn 40 deg: dYaw/dr 13118, dPitch/de 14419 (the conventional's signs), x-talk 1.7 % (< 4)
+  ok   I upIn 55 deg: dYaw/dr 26548, dPitch/de 17240 (the conventional's signs), x-talk 3.0 % (< 4)
+  ok   I upOut 25 deg: dYaw/dr 7902, dPitch/de 15708 (the conventional's signs), x-talk 1.9 % (< 4)
+  ok   I upOut 40 deg: dYaw/dr 13047, dPitch/de 14450 (the conventional's signs), x-talk 1.7 % (< 4)
+  ok   I upOut 55 deg: dYaw/dr 26869, dPitch/de 17599 (the conventional's signs), x-talk 2.9 % (< 4)
+  ok   I the clamp: an unknown way drops (undefined), an inward V keeps no reach (undefined), an outward one's 5 m reads 2
+J. THE PUSHER WITH THE A (the chooser's path)
+  ok   J the A on the chooser's twin-boom pusher taildragger: the disc clears the tail by 3.35 m, Vv 0.031 Vh 0.489, the deck 6.33 deg (named, not counted: join: prop: through the wing (15 of 288 points) | stance: three-point deck 6.33 deg (7-17))
+  ok   J the inverted V on the chooser's twin-boom pusher taildragger: the disc clears the tail by 3.41 m, Vv 0.031 Vh 0.489, the deck 9.82 deg (named, not counted: join: prop: through the wing (15 of 288 points))
+H. THE INVERTED V'S HARDWARE
+  ok   H down & in build_v8_twin-boom_2026-09-11: the links 0.09 / 0.09 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 15 mm / 15 mm
+  ok   H down & in Twin_busher_floats_2: the links 0.10 / 0.10 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 33 mm / 33 mm
+  ok   H down & in build_v10_engcfg_pushpull_2026-10-22: the links 0.14 / 0.14 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 18 mm / 19 mm
+  ok   H down & out build_v8_twin-boom_2026-09-11: the links 0.09 / 0.09 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 15 mm / 15 mm
+  ok   H down & out Twin_busher_floats_2: the links 0.10 / 0.10 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 33 mm / 33 mm
+  ok   H down & out build_v10_engcfg_pushpull_2026-10-22: the links 0.14 / 0.14 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 19 mm / 18 mm
+  ok   H up & in build_v8_twin-boom_2026-09-11: the links 0.11 / 0.11 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 16 mm / 16 mm
+  ok   H up & in Twin_busher_floats_2: the links 0.12 / 0.12 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 33 mm / 34 mm
+  ok   H up & in build_v10_engcfg_pushpull_2026-10-22: the links 0.15 / 0.15 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 18 mm / 18 mm
+  ok   H up & out build_v8_twin-boom_2026-09-11: the links 0.11 / 0.11 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 16 mm / 16 mm
+  ok   H up & out Twin_busher_floats_2: the links 0.12 / 0.12 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 34 mm / 33 mm
+  ok   H up & out build_v10_engcfg_pushpull_2026-10-22: the links 0.15 / 0.15 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 18 mm / 18 mm
+K. THE V HUNG DOWN ON A SINGLE BOOM (LAZAIR)
+  ok   K1 the drawn V at -25 deg: the panels mirrored true, the tips 0.826,-0.465,-1.834 / -0.826,-0.465,-1.834 under the root (-0.047), a wheel contact under each true (-0.826,-0.595,-1.834 / 0.826,-0.595,-1.834), the fin layer stood down
+  ok   K1 the join: tail.type v, vAngle -25, Svt 1.6589 m2 = the drawn panels' 1.6589 m2 
+  ok   K1 the drawn ruddervators' trailing edges to port on dr > 0: 19 mm / 19 mm
+  ok   K2 the V at +30 deg: dPitchUp/de 22008 (> 0), dYawLeft/dr 13844 (> 0), the rudder's pitch 0.5 % (< 2), at zero input yaw 0.0e+0 roll 2.3e-13
+  ok   K2 the V at -30 deg: dPitchUp/de 21811 (> 0), dYawLeft/dr 14089 (> 0), the rudder's pitch 0.5 % (< 2), at zero input yaw -5.7e-14 roll 8.0e-13
+  ok   K2 the tail's sideslip roll couple at 30 deg: up -182.8, hung down 222.8 N m (opposite signs)
+  ok   K2 the V at +55 deg: dPitchUp/de 23841 (> 0), dYawLeft/dr 36843 (> 0), the rudder's pitch 1.3 % (< 2), at zero input yaw -5.7e-14 roll 6.3e-13
+  ok   K2 the V at -55 deg: dPitchUp/de 23036 (> 0), dYawLeft/dr 37216 (> 0), the rudder's pitch 1.6 % (< 2), at zero input yaw 0.0e+0 roll 5.7e-13
+  ok   K2 the tail's sideslip roll couple at 55 deg: up -612.8, hung down 784.3 N m (opposite signs)
+  ok   K3 off: no tip contact - the Chinook's one tailwheel on the centreline (z 0.000), no vTip, no tw2, no extra wheels
+  ok   K3 as the tail wheel: the tail contacts are the two tips (z -0.826 / 0.826, drawn x -0.826 / 0.826), 2 tail nodes, no other
+  ok   K3 as the tail wheel: it stands on its mains and both tip wheels, clear 0.000 / -0.000 / -0.000 / -0.000 m (< 0.03), nothing else down (none)
+  ok   K3 extra wheels on the Cessna's tricycle: two more contacts at the tips (5.50,0.49,-0.82 / 5.50,0.49,0.82), castoring, the nose wheel and the mains where they were
+  ok   K4 vtD 0.30 / vtFork 0.10: the drawn wheel R 0.15 / 0.15, its hub -120 mm, the flown contact R 0.15, -120 mm (-120 each)
+  ok   K5 the Chinook as a Lazair: it stands on its two tip wheels (the V at -25 deg, clear [0,0] m), deck 1.34 deg tail-down
+  ok   K5 it turns 180 deg on the brake in 7.1 s within 0.19 spans
+  ok   K5 it takes off, flies HOME's circuit and lands (0.86 m/s), the roll-out 0.55 deg (< 20)
+K9-K10. THE SWIVEL ON ITS AXIS (WS-076)
+  ok   K9 the PC-6 (its oleo tail) pivots on the brake and is released: broken out 3x (1.3 s), re-engaged 3x (4.55 s), -180 deg, 120 substeps
+  ok   K9 the wheel on its cylinder's line after every substep: 0 mm off (< 1; the hold's worst correction 0.0633 mm), the stroke 191.39 mm
+  ok   K9 the fork's angle (out.twAng) steps under 2 deg a substep: 1.7377 deg worst, 1.7377 at the breakout and the re-engage
+  ok   K9 the drawn rig coaxial: the slider, the V's bands and the cables' ears ride the travel along the axis only (3 of 3), the slider and the collar turn by the solver's fork (2 of 2)
+  ok   K10 the Cub's take-off roll never castors (no breakout): the castor's own constants (wRl, E) cannot touch it - b3727dd2133a848a = b3727dd2133a848a
+  ok   K10 the DC-3's locked roll never castors: the lock's settling rate cannot touch it - 46dbefdbfeba0bfe = 46dbefdbfeba0bfe
+(429 s)
+GATE TAILWHEEL: FAIL (1)
+(exit code 1)
+=== FLIGHTQ ===
+1. the summary (pilotFqSummary)
+  ok     a steady circuit passes every row: fq.pitch 2, fq.bank 4, fq.vs 0.25, fq.att 24 / 12 / -6, fq.speed 1.2, fq.stops 0 % / 0 s
+  ok     a pitch swing past 8 deg (porpoising): fq.pitch fails, and only it
+  ok     wing rock past 15 deg: fq.bank fails, and only it
+  ok     a vertical speed scatter past 1 m/s: fq.vs fails, and only it
+  ok     a bank of 50 deg: fq.att fails, and only it
+  ok     the nose -25 deg down: fq.att fails, and only it
+  ok     0.95 x the stall speed: fq.speed fails, and only it
+  ok     the elevator on its stop 20 % of the flight: fq.stops fails, and only it
+  ok     between the two bounds: a warning, not a fail (6.5 deg)
+  ok     no settled leg (15 s): said, not judged
+  ok     nothing airborne: no verdict
+2. the judge (bench.js flight)
+  ok     the flight card loaded (bench.js)
+  ok     an arrival that flew well certifies: FLEW THE CIRCUIT
+  ok     an arrival that flew badly does not: ARRIVED, BUT FLEW BADLY - Not certified - it landed, but flew badly: pitch held on the settled leg (15 deg; the nose within 5 deg of its own trend (fails past 8)) - a pitch oscillation: 
+  ok     a warning certifies (FLEW THE CIRCUIT)
+  ok     a hand-flown arrival keeps "a landing is a landing" (ARRIVED, BY HAND)
+  ok     a report from before the measure keeps the arrival's rule
+  ok     no arrival, no certificate (REJECTED TAKEOFF)
+3. the recorder only reads
+  ok     fqStep writes no control, changes no phase, engages no mode (1652 chars scanned)
+  ok     it runs every step and keeps report.quality fresh
+4. flown: the pilot's own circuit on the default field
+  ok     the user's Cub flies a clean circuit - pass: pitch 2.1, bank 4.8, vs 0.25, att 24 / 8 / -12, speed 1.21, stops 0 % / 0 s
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+5. the rudder row (genRudderHold)
+  ok     the Risen's case (Cn_beta -0.001): no steady sideslip to hold: the weathercock stability is -0.0010 per rad (it must be above 0), so the aeroplane does not return to the wind and full rudder starts a yaw that keeps growing
+  ok     Cn_beta exactly 0: no sideslip held, fail
+  ok     a tiny positive Cn_beta: printed capped at the fin's stall - full rudder holds more than 34.38 deg of sideslip at 74.88 km/h (past the fin's stall: counted as 34.38)
+  ok     an ordinary fin: full rudder holds 19.1 deg of sideslip at 74.88 km/h
+  ok     the user's Cub's row is what it was: 13.62 kt, full rudder holds 19.68 deg of sideslip at 74.88 km/h
+GATE FLIGHTQ: FAIL (1)
+(exit code 1)
+=== DMGGEAR ===
+(1342 s, 6 builds; on the certificate, 66_gen_cert.js)
+Cub:
+1. the bracket (taildragger, bungee)
+  ok    15 gear joints, every one stamped from its own envelope
+  ok    a wheel's gear gives in compression past its limit (F_l,c x 1.18, where its steel sized for the ultimate yields) over its travel (0.04 of a member's length); limits 1.39-7.84 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 1.84-6.78 kN
+  ok    the drop at its FAR 23.473 limit sink (2.13 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.67 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds, just under its yield (1.18 F_l), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 2.09 g
+  ok    NASA 172 Test 1 (7 m/s down, 18 m/s forward): it breaks, the gear first (TW-TPT, kink) - set 0 gear / 18 airframe, broken 15 / 2, the first group tw:gear, 1.95 g, a gear member broke
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.30 (gear AXLER-S0TR, compression)
+  ok    a touchdown at a firm one, 1.5 m/s: 0.39 (gear AXLER-S0TR, compression)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.13 m/s (the gear's own limit case): the airframe 0.29 (S1BL-S2TL), the gear 0.53 (AXLER-S0TR)
+  ok    a taxi on grass at 8 m/s: 0.23 (gear AXLER-S0BR, compression)
+  ok    a taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s: 0.28 (gear TW-TPT, compression)
+  ok    a taxi on the rough field at 12 m/s: 0.26 (gear AXLER-S0BR, compression)
+  ok    the circuit (null, 340 s): 0.23 (gear AXLER-S0BR, compression, ROLL)
+  ok    a crosswind circuit (2.88 m/s across, 0.2 V_S0) (null, 340 s): 0.23 (gear AXLEL-S0BL, compression, ROLL)
+3. §7.4's gear rows
+  --    REPORT the ground loop (15 m/s, swung 20 deg at 120 deg/s, the base's staging): groups none, the lowest wingtip -0.02 m (struck) - the wheels slide
+  ok    the ground loop (15 m/s, swung 30 deg at 180 deg/s): a main gear folds (gearL:gear), the low wing strikes (at 4.43 s); the groups in order gearL:gear > wing0L:strut; a wing member broke
+Jodel:
+1. the bracket (taildragger, oleo)
+  ok    15 gear joints, every one stamped from its own envelope
+  ok    a wheel's gear gives in compression past its limit (F_l,c x 1.18, where its steel sized for the ultimate yields) over its travel (0.1 of a member's length); limits 1.36-9.99 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 1.81-11.34 kN
+  ok    the drop at its FAR 23.473 limit sink (2.18 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.84 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear yields, nothing breaks, the airframe takes no set - set 2 gear / 0 airframe, broken 0 / 0, 2.43 g
+  ok    NASA 172 Test 1 (7 m/s down, 18 m/s forward): it breaks, the gear first (AXLEL-AXLER, ragged) - set 2 gear / 1 airframe, broken 9 / 2, the first group gearR:gear, 1.55 g, a gear member broke
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.32 (gear AXLER-S0BR, compression)
+  ok    a touchdown at a firm one, 1.5 m/s: 0.44 (gear TW-TPT, compression)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.18 m/s (the gear's own limit case): the airframe 0.27 (WB-S0TR), the gear 0.63 (TW-TPT)
+  ok    a taxi on grass at 8 m/s: 0.14 (gear AXLER-S0BR, compression)
+  ok    a taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s: 0.47 (gear AXLEL-S0TL, tension)
+  ok    a taxi on the rough field at 12 m/s: 0.45 (gear AXLER-S0TR, tension)
+  ok    the circuit (null, 340 s): 0.17 (gear AXLER-S0TR, tension, FINAL)
+  ok    a crosswind circuit (3.43 m/s across, 0.2 V_S0) (null, 340 s): 0.17 (gear AXLER-S0TR, tension, FINAL)
+3. §7.4's gear rows
+  --    REPORT the ground loop (15 m/s, swung 20 deg at 120 deg/s): groups none, the lowest wingtip 0.97 m - on flat grass the wheels slide (friction-limited side load)
+metal Cessna:
+1. the bracket (tricycle, spring)
+  ok    15 gear joints, every one stamped from its own envelope
+  ok    a wheel's gear gives in compression past its limit (F_l,c x 1.18, where its steel sized for the ultimate yields) over its travel (0.15 / 0.06 of a member's length); limits 3.11-26.31 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 4.13-21.11 kN
+  ok    the drop at its FAR 23.473 limit sink (2.56 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 2.13 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds, just under its yield (1.18 F_l), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 2.60 g
+  ok    NASA 172 Test 1 (7 m/s down, 18 m/s forward): it breaks, the gear first (TW-MNTBL, kink) - set 4 gear / 1 airframe, broken 6 / 0, the first group tw:gear, 2.57 g, a gear member broke
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.30 (gear AXLER-S2BR, compression)
+  ok    a touchdown at a firm one, 1.5 m/s: 0.40 (gear AXLER-S2BR, compression)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.56 m/s (the gear's own limit case): the airframe 0.39 (WF-WF), the gear 0.60 (AXLER-S2BR)
+  ok    a taxi on grass at 8 m/s: 0.26 (gear TW-S1BL, compression)
+  ok    a taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s: 0.47 (gear TW-MNTBL, compression)
+  ok    a taxi on the rough field at 12 m/s: 0.48 (gear AXLEL-S1BR, compression)
+  ok    the circuit (null, 340 s): 0.25 (gear TW-S1BL, compression, ROLL)
+  ok    a crosswind circuit (4.37 m/s across, 0.2 V_S0) (null, 340 s): 0.31 (tail VX-TPB, compression, ROLL)
+3. §7.4's gear rows
+  ok    the porpoise (nose-first at 25 m/s, 5 deg down, the bounces at 3 / 4 / 5 / 6 m/s): the nose gear collapses on bounce 3 (the third since GEAR-FALLS, the ruling of 4 Nov: its first strut kinked lets the leg go; the fourth from G2365, accepted by name 8 Oct, was that kink with the leg left standing) - 1: whole; 2: whole; 3: tw:gear; the prop strikes; a gear member broke
+Cessna floats:
+1. the bracket (floats, spring)
+  ok    20 gear joints, every one stamped from its own envelope
+  ok    a float's struts and spreaders crush at the ultimate (no spring): 12.80-92.89 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 10.10-101.67 kN
+  ok    the drop at its FAR 23.473 limit sink (2.49 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.66 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds (a float installation has no spring), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 1.74 g
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.44 (wing WR-WR, tension)
+  ok    a touchdown at a firm one, 1.5 m/s: 0.48 (wing WR-WR, tension)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.49 m/s (the gear's own limit case): the airframe 0.59 (WR-WR), the gear 0.46 (FLD-S1BR)
+  ok    a taxi on the water at 4 m/s: 0.14 (tail HTL-S6BL, compression)
+  ok    a taxi on the water at 4 m/s in a light chop (5 m/s of wind): 0.14 (gear FLD-S1BL, compression)
+  ok    the circuit (null, 340 s): 0.29 (wing WB-WF, tension, FINAL)
+  ok    a crosswind circuit (4.96 m/s across, 0.2 V_S0) (null, 340 s): 0.27 (wing WB-WF, tension, FINAL)
+3. §7.4's gear rows
+  ok    the float nose-in at its own V_S0, 89.2 km/h, 4.96 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  ok    the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload (floatL:strut, floatR:strut) - the first group floatL:strut (FLD-S1BL, root-twist); then floatR:strut, wing0L:root; broke up: the fuselage parted (TPB off the core)
+twin floatplane:
+1. the bracket (floats, spring)
+  ok    20 gear joints, every one stamped from its own envelope
+  ok    a float's struts and spreaders crush at the ultimate (no spring): 2.78-36.00 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 2.39-17.31 kN
+  ok    the drop at its FAR 23.473 limit sink (2.13 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.67 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds (a float installation has no spring), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 1.96 g
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  ok    a touchdown at the build's FAR 23.473 limit sink, 2.13 m/s (the gear's own limit case): the airframe 0.36 (HB-HB), the gear 0.33 (FLD-S2TR)
+  ok    a taxi on the water at 4 m/s: 0.10 (gear FLD-S1TR, compression)
+  ok    a taxi on the water at 4 m/s in a light chop (5 m/s of wind): 0.15 (gear FLD-S1TL, compression)
+  ok    the circuit (null, 340 s): 0.25 (tail HB-HB, compression, CLIMB)
+  OPEN  a crosswind circuit (2.82 m/s across) - the twin skips, owner DMG-RECAL2: 0.25 (tail HB-HB, compression, LIFTOFF)
+3. §7.4's gear rows
+  ok    the float nose-in at its own V_S0, 50.8 km/h, 2.82 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  ok    SEVERE for the twin: the 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 water load, past its ultimate): the airframe holds - the boom root at 0.96 of its limit (DMGCLUSTERS) since G2640 drew the fin where it is - no group off, at most a float's own member (FLD-FLD gear tension at 2.57 s, 1 broken, groups none)
+  ok    the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload (floatL:strut, floatR:strut) - the first group floatL:strut (FLD-S2TL, tension); then floatR:strut, wing0R:root, wing0L:root, engR:mount; broke up: the fuselage parted (TPB off the core)
+Super Petrel:
+1. the bracket (tricycle, oleo)
+  ok    35 gear joints, every one stamped from its own envelope
+  ok    a wheel's gear gives in compression past its limit (F_l,c x 1.18, where its steel sized for the ultimate yields) over its travel (0.1 / 0.06 of a member's length); limits 1.68-8.05 kN
+  ok    in tension every gear joint is its lug, brittle at 1.5 F_l,t m: 2.23-58.63 kN
+  ok    the drop at its FAR 23.473 limit sink (2.27 m/s): no set - set 0 gear / 0 airframe, broken 0 / 0, 1.56 g
+  ok    the drop at 1.2 x the certificate's sink (3.66 m/s, 23.727): the gear holds, just under its yield (1.18 F_l), nothing breaks, the airframe takes no set - set 0 gear / 0 airframe, broken 0 / 0, 1.76 g
+2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)
+  ok    a touchdown at the normal sink, 1.0 m/s: 0.58 (tail VF-S4TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+  ok    a taxi on the water at 4 m/s: 0.24 (tail HTR-S6TR, compression)
+  ok    a taxi on the water at 4 m/s in a light chop (5 m/s of wind): 0.33 (tail HTR-S6TR, compression)
+  ok    the circuit (null, 340 s): 0.41 (tail HTR-S6TR, compression, ROLL)
+  ok    a crosswind circuit (4.14 m/s across, 0.2 V_S0) (null, 340 s): 0.59 (tail HTR-S6TR, compression, ROLL)
+3. §7.4's gear rows
+  FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+THE HEADROOM TABLE (the worst member over its certified yield; the 23.473 row: the airframe):
+  Cub             td 1.0 0.30 | td 1.5 0.39 | td 23.473 0.29 | taxi on grass at 8 m/s 0.23 | taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s 0.28 | taxi on the rough field at 12 m/s 0.26 | circuit 0.23 | crosswind circuit 0.23
+  Jodel           td 1.0 0.32 | td 1.5 0.44 | td 23.473 0.27 | taxi on grass at 8 m/s 0.14 | taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s 0.47 | taxi on the rough field at 12 m/s 0.45 | circuit 0.17 | crosswind circuit 0.17
+  metal Cessna    td 1.0 0.30 | td 1.5 0.40 | td 23.473 0.39 | taxi on grass at 8 m/s 0.26 | taxi on a rough field (2 cm bumps, 3 m apart) at 8 m/s 0.47 | taxi on the rough field at 12 m/s 0.48 | circuit 0.25 | crosswind circuit 0.31
+  Cessna floats   td 1.0 0.44 | td 1.5 0.48 | td 23.473 0.59 | taxi on the water at 4 m/s 0.14 | taxi on the water at 4 m/s in a light chop (5 m/s of wind) 0.14 | circuit 0.29 | crosswind circuit 0.27
+  twin floatplane td 1.0 0.78 | td 1.5 1.06 | td 23.473 0.36 | taxi on the water at 4 m/s 0.10 | taxi on the water at 4 m/s in a light chop (5 m/s of wind) 0.15 | circuit 0.25 | crosswind circuit (OPEN) 0.25
+  Super Petrel    td 1.0 0.58 | td 1.5 0.69 | td 23.473 0.91 | taxi on the water at 4 m/s 0.24 | taxi on the water at 4 m/s in a light chop (5 m/s of wind) 0.33 | circuit 0.41 | crosswind circuit 0.59
+  80/86 checks
+OPEN (split out of the gate until their owner lands; not counted):
+  the twin on floats, its crosswind water circuit: 0.25 (owner DMG-RECAL2, opened 2026-10-07 at 2.00)
+GATE DMGGEAR: FAIL
+(exit code 1)
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":1036.9,"maxSkiSinkCm":19.3,"maxSoftZcm":19.3,"skiPos":[1,1],"landing":{"run":89,"sink":-1.36,"V":22,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":27,"stopLeft":93},"stopLeft":35,"wallS":965}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":73.8,"maxSkiSinkCm":18.9,"maxSoftZcm":18.9,"skiPos":[0.98],"roll":63,"vLiftoff":22.2,"tRoll":34.3,"holdSlide":14.5,"to15m":272,"stripLeftAtLiftoff":119,"wallS":256}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":1036.9,"ph":"ROLLOUT","V":6.83,"tail":{"s":195.8,"off":3.1,"clr":0.44,"ground":1053.6},"cg":{"s":202.3,"off":4},"reason":null},"damage":{"yields":4511,"breaks":11,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"ROLLOUT","t":1040.9,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":959}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":134.9,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"roll":49,"vLiftoff":28,"tRoll":93.2,"holdSlide":29.2,"to15m":215,"stripLeftAtLiftoff":127,"wallS":467}
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 27 m in at 22 m/s, run 89 m, stopped with 35 m left, no damage
+  ok   ...the skis in powder: a 19.3 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 63 m (119 m of the strip left), 15 m over the lift-off point at 272 m, no damage
+  ok   PACKED, TAKE-OFF: off in 49 m (127 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (1)
+(exit code 1)
+=== ROUNDTRIP ===
+GATE ROUNDTRIP
+  ---- the trips, cub (the first boot)
+  ok   cub: the page booted and made its five trips
+  ok   the ONE LOADING ran the world's steps and the aeroplane's programs in its light  (ran world town parking trees ring settle snapshot spec images upload worldCompile frames craft)
+  ok   untouched, the loading screen lifted by itself (no hold, no wait)  (ready)
+  ok   G3649: the default boot runs the flight layout fl2 - no setup panel on its loading screen (the setup screen is the old layout, ?flui=old)  (FLYDIY_FL2.on true)
+  the world settled at the stand: {"n":489,"ms":2015,"rest":true,"near":0,"fill":{"live":247,"base":247,"fill":85,"queued":0,"busy":false,"budgetMs":4,"paceK":1,"paceMs":4,"paceMaxMs":10,"trees":939393,"gens":332},"why":"rest","rule":"all","looks":45,"naps":0,"held":{"geo":45,"fill":41,"cover":20,"grass":3,"rocks":25,"hlod":13,"hit":3,"count":1},"last":{"geo":[489,2015],"fill":[263,1853],"cover":[68,957],"grass":[5,154],"rocks":[101,1172],"hlod":[40,643],"hit":[5,154],"count":[282,1893]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"stripsFar":0,"hlod":0,"hit":0,"life":0}}
+  boot rows (the world's, now in the one loading):
+    world         links 18, gl.calls 121814, draws.total 9072, bytes.bufferData 414037798, world.terrainH 9123613, three.updateMatrixWorld 99519
+    town          links 61, gl.calls 1933, draws.total 238, world.terrainH 293612, three.updateMatrixWorld 8917
+    parking       gl.calls 4698, draws.total 524, bytes.bufferData 262144, three.updateMatrixWorld 4580
+    trees         nothing
+    ring          gl.calls 1043, draws.total 240, world.terrainH 1477082, three.updateMatrixWorld 6730
+    settle        links 25, gl.calls 53262, draws.total 7142, bytes.bufferData 27194656, world.terrainH 12088038, three.updateMatrixWorld 37269
+    images        gl.calls 71, draws.total 3, world.terrainH 21, three.updateMatrixWorld 265
+    upload        gl.calls 4219
+    worldCompile  links 3, gl.calls 110, draws.total 3, world.terrainH 21, three.updateMatrixWorld 265
+    frames        links 7, gl.calls 132655, draws.total 9085, bytes.bufferData 533924854, bytes.bufferSubData 4976824, world.terrainH 18899, three.updateMatrixWorld 142903
+    craft         links 7, gl.calls 2554, draws.total 113, world.terrainH 27, three.updateMatrixWorld 42835
+    compile       links 64, gl.calls 38181, draws.total 6367, bytes.bufferData 1686848, three.updateMatrixWorld 17115
+    firstFrame    gl.calls 42853, draws.total 4180, bytes.bufferData 13135484, world.terrainH 3, three.updateMatrixWorld 2548
+  roll-out 1 (after the boot): ran [restore] skipped [snapshot bake spec craft shedWarm world stages town parking trees ring settle images upload worldCompile frames] anim played, 661 frames; cost gl.calls 6499509, draws.total 953053, bytes.bufferData 5770492, bytes.bufferSubData 790366224, world.terrainH 54225, three.updateMatrixWorld 1957452
+      rollout:restore       gl.calls 559, draws.total 48, bytes.bufferData 630592, world.terrainH 48739, three.updateMatrixWorld 11236
+  ok   roll-out 1 (after the boot): done
+  back 1: ran [shed board frames] skipped [] anim null, 3 frames; cost links 16, gl.calls 66056, draws.total 13017, bytes.bufferData 6408632, bytes.bufferSubData 1920, world.terrainH 9, three.updateMatrixWorld 20447
+      garage:shed           links 1, gl.calls 3175, draws.total 393, three.updateMatrixWorld 5556
+      garage:board          gl.calls 1042, draws.total 240, three.updateMatrixWorld 6259
+      garage:frames         links 15, gl.calls 61839, draws.total 12384, bytes.bufferData 6408632, bytes.bufferSubData 1920, world.terrainH 9, three.updateMatrixWorld 8632
+      linked by: no name, key depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < renderer.render (flight_recorder.js:861:55) < CS.bake [as bakeCraftShadow] (hangar.js:4628:18) [drawing char:ch20:Ch20 SkinnedMesh skinned, under Ch20 (1 up), material char:ch20:Ch20_body MeshStandardMaterial side 2, drawn with no name MeshDepthMaterial side 2]
+          the closest of its kind alive (no name) differs in 1: is skinning: no -> yes
+          that one whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8529937,srgb,atmo.inject
+          its key whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8529969,srgb,atmo.inject
+      linked by: no name, key depth,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Jd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < SM.render (shadow_near.js:350:71) [drawing char:ch20:Ch20 SkinnedMesh skinned, under Ch20 (1 up), material char:ch20:Ch20_body MeshStandardMaterial side 2, drawn with no name MeshDepthMaterial side 2]
+          the closest of its kind alive (no name) differs in 4: mapUv: false -> uv | fogExp2:  -> false | is fog: yes -> no | is shadowMapEnabled: no -> yes
+          that one whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8529969,srgb,atmo.inject
+          its key whole: depth,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8530992,srgb,atmo.inject
+      linked by: no name, key depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Jd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < SM.render (shadow_near.js:350:71) [drawing no name Mesh plain, under cageLayer:cowl (2 up), material no name MeshPhysicalMaterial side 2, drawn with no name MeshDepthMaterial side 2]
+          the closest of its kind alive (no name) differs in 2: mapUv: uv -> false | is skinning: yes -> no
+          that one whole: depth,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8530992,srgb,atmo.inject
+          its key whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8530960,srgb,atmo.inject
+      linked by: no name, key sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Jd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < renderer.render (flight_recorder.js:861:55) [drawing no name Sprite plain, under craft (2 up), material no name SpriteMaterial side 0]
+          THE SAME KEY WAS LINKED 1 TIME(S) BEFORE AND RELEASED: no variant is missing, the program was let go
+          the closest of its kind alive (no name) differs in 2: sizeAttenuation: true -> false | is useFog: no -> yes
+          that one whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,true,0,,0,1,4,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,0,8389649,srgb,atmo.inject
+          its key whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,1,4,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,0,8389651,srgb,atmo.inject
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < D (app.js:25125:30) < tick (app.js:25159:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < D (app.js:25125:30) < tick (app.js:25159:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < D (app.js:25125:30) < tick (app.js:25159:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < D (app.js:25125:30) < tick (app.js:25159:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < D (app.js:25125:30) < tick (app.js:25159:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < craftInShed (app.js:17884:18) < src/viewer/app.js:2072:99
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < craftInShed (app.js:17884:18) < src/viewer/app.js:2072:99
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < craftInShed (app.js:17884:18) < src/viewer/app.js:2072:99
+  ok   back 1: done
+  roll-out 2 (a slider moved): ran [snapshot spec craft shedWarm] skipped [bake world stages restore town parking trees ring settle images upload worldCompile frames] anim played, 661 frames; cost links 19, gl.calls 6430835, draws.total 963366, bytes.bufferData 60167584, bytes.bufferSubData 791176944, world.terrainH 16169, three.updateMatrixWorld 2088033
+      the export against the build last committed: @281: 1.876,"glazing":"glass","glazingMat":"acrylic","h":1.304881818,"halfW":0.3719116556,"len":1.31356348,"noseGap":0.99029896,"occupied":[1,0],"  VS  1.876,"glazing":"glass","glazingMat":"acrylic","h":1.304881818,"halfW":0.371911666,"len":1.31356348,"noseGap":0.99029896,"occupied":[1,0],"p
+      craft re-keyed: @1: m1|w|{"build":"gamer","pv":20,"steady":"on","ground":"far1","  VS  m3|w|{"build":"gamer","pv":20,"steady":"on","ground":"far1","
+      shedWarm re-keyed: @1: m1|{"build":"gamer","pv":20,"steady":"on","ground":"far1","sc  VS  m3|{"build":"gamer","pv":20,"steady":"on","ground":"far1","sc
+      rollout:snapshot      three.updateMatrixWorld 1410
+      rollout:spec          gl.calls 1043, draws.total 240, world.terrainH 2952, three.updateMatrixWorld 7153
+      rollout:craft         links 19, gl.calls 17164, draws.total 415, bytes.bufferData 57046624, world.terrainH 27, three.updateMatrixWorld 114052
+      rollout:shedWarm      gl.calls 6412628, draws.total 962711, bytes.bufferData 3120960, bytes.bufferSubData 791176944, world.terrainH 13190, three.updateMatrixWorld 1963312
+      linked by: no name, key sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < craftInWorldNow (app.js:17805:18) < tick (app.js:25159:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < craftInShed (app.js:17884:18) < inS (app.js:17691:22)
+      linked by: no name, key basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < craftInShed (app.js:17884:18) < inS (app.js:17691:22)
+      linked by: no name, key 17,29,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < craftInShed (app.js:17884:18) < inS (app.js:17691:22)
+      linked by: no name, key sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < craftInShed (app.js:17884:18) < inS (app.js:17691:22)
+      linked by: no name, key physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false,false,false,uv,false,false,false,uv,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < probeCompileDress (app.js:1422:14) < src/viewer/app.js:17697:78
+      linked by: no name, key physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false,false,false,uv,false,false,false,uv,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < probeCompileDress (app.js:1422:14) < src/viewer/app.js:17697:78
+      linked by: no name, key lambert,highp,srgb-linear,306,1024,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < probeCompileDress (app.js:1422:14) < src/viewer/app.js:17697:78
+      linked by: no name, key lambert,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < probeCompileDress (app.js:1422:14) < src/viewer/app.js:17697:78
+      linked by: no name, key physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < probeCompileDress (app.js:1422:14) < src/viewer/app.js:17697:78
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < probeCompileDress (app.js:1422:14) < src/viewer/app.js:17697:78
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < probeCompileDress (app.js:1422:14) < src/viewer/app.js:17697:78
+  ok   roll-out 2 (a slider moved): done
+  back 2: ran [shed board frames] skipped [] anim null, 3 frames; cost links 1, gl.calls 58499, draws.total 12999, bytes.bufferData 860, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 20000
+      garage:shed           gl.calls 3136, draws.total 393, three.updateMatrixWorld 5578
+      garage:board          gl.calls 1042, draws.total 240, three.updateMatrixWorld 6281
+      garage:frames         links 1, gl.calls 54321, draws.total 12366, bytes.bufferData 860, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 8141
+      linked by: no name, key sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Jd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < renderer.render (flight_recorder.js:861:55) [drawing no name Sprite plain, under craft (2 up), material no name SpriteMaterial side 0]
+          THE SAME KEY WAS LINKED 3 TIME(S) BEFORE AND RELEASED: no variant is missing, the program was let go
+          the closest of its kind alive (no name) differs in 2: sizeAttenuation: true -> false | is useFog: no -> yes
+          that one whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,true,0,,0,1,4,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,0,8389649,srgb,atmo.inject
+          its key whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,1,4,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,0,8389651,srgb,atmo.inject
+  ok   back 2: done
+  roll-out 3 (no change): ran [] skipped [snapshot bake spec craft shedWarm world stages restore town parking trees ring settle images upload worldCompile frames] anim played, 660 frames; cost links 1, gl.calls 5070455, draws.total 507776, bytes.bufferData 616320, bytes.bufferSubData 790750704, world.terrainH 6096, three.updateMatrixWorld 1934189
+      linked by: no name, key depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Jd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < SM.render (shadow_near.js:350:71) [drawing craftShadowFold SkinnedMesh skinned, under craft (2 up), material craftShadowFold MeshBasicMaterial side 0, drawn with no name MeshDepthMaterial side 1]
+          the closest of its kind alive (no name) differs in 1: numPointLights: 3 -> 4
+          that one whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,0,1,3,6,0,0,0,0,1,0,5,0,0,1,0,0,0,3200,0,8533040,srgb,atmo.inject
+          its key whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,0,1,4,6,0,0,0,0,1,0,5,0,0,1,0,0,0,3200,0,8533040,srgb,atmo.inject
+  ok   roll-out 3 (no change): done
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  ok   a slider of the editor was moved in the shed  (noseLen 0.48 -> 0.49)
+  ok   roll-out 2 (a slider moved) runs ONLY the aircraft's steps  (ran snapshot:key spec:key craft:key shedWarm:key)
+  ok   roll-out 2 runs no world step  (none)
+  ok   roll-out 2 uploads no world texture and samples no ground en masse  (links 19, gl.calls 6430835, draws.total 963366, bytes.bufferData 60167584, bytes.bufferSubData 791176944, world.terrainH 16169, three.updateMatrixWorld 2088033)
+  ok   the way back runs the shed's three steps only  (shed board frames)
+  ok   the way back runs the shed's three steps only  (shed board frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - after the boot  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 30 frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - the shed, the slider moved in it  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 40 frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - the shed, untouched  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 40 frames)
+  the first 40 frames after roll-out 1: gl.calls 370916, draws.total 41879, bytes.bufferData 15376282, bytes.bufferSubData 180768576, world.terrainH 29746, three.updateMatrixWorld 426251
+  the first 40 frames after roll-out 2: gl.calls 374902, draws.total 42188, bytes.bufferData 29530988, bytes.bufferSubData 179778408, world.terrainH 64932, three.updateMatrixWorld 426851
+  the first 40 frames after roll-out 3: gl.calls 366582, draws.total 41961, bytes.bufferSubData 171916568, world.terrainH 5381, three.updateMatrixWorld 425722
+  ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+  ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 15 / 30 / 0 (roll-out 2: the new aeroplane's own))
+  ok   the one loading let the world come to rest at the stand (the stream's near queue empty, the fill idle)  ({"n":489,"ms":2015,"rest":true,"near":0,"fill":{"live":247,"base":247,"fill":85,"queued":0,"busy":false,"budgetMs":4,"paceK":1,"paceMs":4,"paceMaxMs":10,"trees":939393,"gens":332},"why":"rest","rule":"all","looks":45,"naps":0,"held":{"geo":45,"fill":41,"cover":20,"grass":3,"rocks":25,"hlod":13,"hit":3,"count":1},"last":{"geo":[489,2015],"fill":[263,1853],"cover":[68,957],"grass":[5,154],"rocks":[101,1172],"hlod":[40,643],"hit":[5,154],"count":[282,1893]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"stripsFar":0,"hlod":0,"hit":0,"life":0}})
+  ok   the counters can see: in flight the world ticks  (worldUpdate 40, world updateMatrixWorld 414356 over 40 frames)
+  ok   trips: no script, timer or frame of the page threw
+  ok   the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":3,"inline":0,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":15022.041790999996,"readyWaitFrames":2,"said":4} - the boot: flights 0, inline 0; roll-out 1: flights 1, inline 0; roll-out 2: flights 2, inline 0; roll-out 3: flights 3, inline 0)
+  ok   a flight started at a chosen strip (w6) stands there, and the physics worker flies it  ({"id":"w6","spawn":"w6","from":"w6","done":true,"off":1,"flights":1,"inline":0,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"by":["roll-out 4 from w6: flights 4, inline 0"]})
+  ---- the trips, cessna (builds/cessna172r_2026-11-08.json)
+  ok   cessna: the page booted and made its five trips
+  ok   the ONE LOADING ran the world's steps and the aeroplane's programs in its light  (ran world town parking trees ring settle snapshot spec images upload worldCompile frames craft)
+  ok   untouched, the loading screen lifted by itself (no hold, no wait)  (ready)
+  ok   G3649: the default boot runs the flight layout fl2 - no setup panel on its loading screen (the setup screen is the old layout, ?flui=old)  (FLYDIY_FL2.on true)
+  the world settled at the stand: {"n":489,"ms":2015,"rest":true,"near":0,"fill":{"live":247,"base":247,"fill":85,"queued":0,"busy":false,"budgetMs":4,"paceK":1,"paceMs":4,"paceMaxMs":10,"trees":939393,"gens":332},"why":"rest","rule":"all","looks":45,"naps":0,"held":{"geo":45,"fill":41,"cover":20,"grass":3,"rocks":25,"hlod":13,"hit":3,"count":1},"last":{"geo":[489,2015],"fill":[263,1853],"cover":[68,957],"grass":[5,154],"rocks":[101,1172],"hlod":[40,643],"hit":[5,154],"count":[282,1893]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"stripsFar":0,"hlod":0,"hit":0,"life":0}}
+  boot rows (the world's, now in the one loading):
+    world         links 18, gl.calls 121814, draws.total 9072, bytes.bufferData 414037798, world.terrainH 9123613, three.updateMatrixWorld 121828
+    town          links 61, gl.calls 1933, draws.total 238, world.terrainH 293612, three.updateMatrixWorld 13557
+    parking       gl.calls 4698, draws.total 524, bytes.bufferData 262144, three.updateMatrixWorld 3606
+    trees         nothing
+    ring          world.terrainH 1474130
+    settle        links 25, gl.calls 53245, draws.total 7141, bytes.bufferData 27194656, world.terrainH 12088038, three.updateMatrixWorld 38561
+    images        gl.calls 61, draws.total 3, world.terrainH 21, three.updateMatrixWorld 534
+    upload        gl.calls 4220
+    worldCompile  links 2, gl.calls 99, draws.total 3, world.terrainH 21, three.updateMatrixWorld 534
+    frames        links 7, gl.calls 136033, draws.total 9467, bytes.bufferData 536594134, bytes.bufferSubData 3783028, world.terrainH 19495, three.updateMatrixWorld 144983
+    craft         links 7, gl.calls 2762, draws.total 115, world.terrainH 27, three.updateMatrixWorld 45774
+    compile       links 66, gl.calls 38268, draws.total 6367, bytes.bufferData 1686848, three.updateMatrixWorld 19838
+    firstFrame    gl.calls 49751, draws.total 4840, bytes.bufferData 15703362, world.terrainH 3, three.updateMatrixWorld 2947
+  roll-out 1 (after the boot): ran [restore] skipped [snapshot bake spec craft shedWarm world stages town parking trees ring settle images upload worldCompile frames] anim played, 675 frames; cost gl.calls 7206792, draws.total 1062173, bytes.bufferData 5912736, bytes.bufferSubData 579888296, world.terrainH 54297, three.updateMatrixWorld 2564143
+      rollout:restore       gl.calls 559, draws.total 48, bytes.bufferData 772836, world.terrainH 48739, three.updateMatrixWorld 11943
+  ok   roll-out 1 (after the boot): done
+  back 1: ran [shed board frames] skipped [] anim null, 3 frames; cost links 16, gl.calls 74713, draws.total 15005, bytes.bufferData 6408632, bytes.bufferSubData 1920, world.terrainH 9, three.updateMatrixWorld 25053
+      garage:shed           links 1, gl.calls 3305, draws.total 398, three.updateMatrixWorld 6595
+      garage:board          gl.calls 1042, draws.total 240, three.updateMatrixWorld 7557
+      garage:frames         links 15, gl.calls 70366, draws.total 14367, bytes.bufferData 6408632, bytes.bufferSubData 1920, world.terrainH 9, three.updateMatrixWorld 10901
+      linked by: no name, key depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < renderer.render (flight_recorder.js:861:55) < CS.bake [as bakeCraftShadow] (hangar.js:4628:18) [drawing char:ch20:Ch20 SkinnedMesh skinned, under Ch20 (1 up), material char:ch20:Ch20_body MeshStandardMaterial side 2, drawn with no name MeshDepthMaterial side 2]
+          the closest of its kind alive (no name) differs in 1: is skinning: no -> yes
+          that one whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8529937,srgb,atmo.inject
+          its key whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8529969,srgb,atmo.inject
+      linked by: no name, key depth,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Jd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < SM.render (shadow_near.js:350:71) [drawing char:ch20:Ch20 SkinnedMesh skinned, under Ch20 (1 up), material char:ch20:Ch20_body MeshStandardMaterial side 2, drawn with no name MeshDepthMaterial side 2]
+          the closest of its kind alive (no name) differs in 4: mapUv: false -> uv | fogExp2:  -> false | is fog: yes -> no | is shadowMapEnabled: no -> yes
+          that one whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8529969,srgb,atmo.inject
+          its key whole: depth,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8530992,srgb,atmo.inject
+      linked by: no name, key depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Jd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < SM.render (shadow_near.js:350:71) [drawing no name Mesh plain, under cageLayer:cowl (2 up), material no name MeshPhysicalMaterial side 2, drawn with no name MeshDepthMaterial side 2]
+          the closest of its kind alive (no name) differs in 2: mapUv: uv -> false | is skinning: yes -> no
+          that one whole: depth,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8530992,srgb,atmo.inject
+          its key whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8530960,srgb,atmo.inject
+      linked by: no name, key sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Jd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < renderer.render (flight_recorder.js:861:55) [drawing no name Sprite plain, under craft (2 up), material no name SpriteMaterial side 0]
+          THE SAME KEY WAS LINKED 1 TIME(S) BEFORE AND RELEASED: no variant is missing, the program was let go
+          the closest of its kind alive (no name) differs in 2: sizeAttenuation: true -> false | is useFog: no -> yes
+          that one whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,true,0,,0,1,4,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,0,8389649,srgb,atmo.inject
+          its key whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,1,4,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,0,8389651,srgb,atmo.inject
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < D (app.js:25125:30) < tick (app.js:25159:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < D (app.js:25125:30) < tick (app.js:25159:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < D (app.js:25125:30) < tick (app.js:25159:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < D (app.js:25125:30) < tick (app.js:25159:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < D (app.js:25125:30) < tick (app.js:25159:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < craftInShed (app.js:17884:18) < src/viewer/app.js:2072:99
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < craftInShed (app.js:17884:18) < src/viewer/app.js:2072:99
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < craftInShed (app.js:17884:18) < src/viewer/app.js:2072:99
+  ok   back 1: done
+  roll-out 2 (a slider moved): ran [snapshot spec craft shedWarm] skipped [bake world stages restore town parking trees ring settle images upload worldCompile frames] anim played, 675 frames; cost links 19, gl.calls 7091148, draws.total 1069190, bytes.bufferData 67123704, bytes.bufferSubData 580619528, world.terrainH 16853, three.updateMatrixWorld 2713847
+      the export against the build last committed: @107: nterplane":"none","interplaneAt":0.62,"jury":null,"section":null,"strutFoot":0.6851,"struts":1,"type":"strut","wireSection":null,"wires":"bo  VS  nterplane":"none","interplaneAt":0.62,"jury":null,"section":null,"strutFoot":0.6926,"struts":1,"type":"strut","wireSection":null,"wires":"bo
+      craft re-keyed: @1: m1|w|{"build":"gamer","pv":20,"steady":"on","ground":"far1","  VS  m2|w|{"build":"gamer","pv":20,"steady":"on","ground":"far1","
+      shedWarm re-keyed: @1: m1|{"build":"gamer","pv":20,"steady":"on","ground":"far1","sc  VS  m2|{"build":"gamer","pv":20,"steady":"on","ground":"far1","sc
+      rollout:snapshot      three.updateMatrixWorld 1938
+      rollout:spec          gl.calls 4691, draws.total 240, world.terrainH 2972, three.updateMatrixWorld 8900
+      rollout:craft         links 19, gl.calls 18107, draws.total 442, bytes.bufferData 63865028, world.terrainH 27, three.updateMatrixWorld 128181
+      rollout:shedWarm      gl.calls 7068350, draws.total 1068508, bytes.bufferData 3258676, bytes.bufferSubData 580619528, world.terrainH 13854, three.updateMatrixWorld 2571945
+      linked by: no name, key sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < craftInWorldNow (app.js:17805:18) < tick (app.js:25159:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < craftInShed (app.js:17884:18) < inS (app.js:17691:22)
+      linked by: no name, key basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < craftInShed (app.js:17884:18) < inS (app.js:17691:22)
+      linked by: no name, key 17,29,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < craftInShed (app.js:17884:18) < inS (app.js:17691:22)
+      linked by: no name, key sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < craftInShed (app.js:17884:18) < inS (app.js:17691:22)
+      linked by: no name, key physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false,false,false,uv,false,false,false,uv,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < probeCompileDress (app.js:1422:14) < src/viewer/app.js:17697:78
+      linked by: no name, key physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false,false,false,uv,false,false,false,uv,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < probeCompileDress (app.js:1422:14) < src/viewer/app.js:17697:78
+      linked by: no name, key lambert,highp,srgb-linear,306,1024,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < probeCompileDress (app.js:1422:14) < src/viewer/app.js:17697:78
+      linked by: no name, key lambert,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < probeCompileDress (app.js:1422:14) < src/viewer/app.js:17697:78
+      linked by: no name, key physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < probeCompileDress (app.js:1422:14) < src/viewer/app.js:17697:78
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < probeCompileDress (app.js:1422:14) < src/viewer/app.js:17697:78
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:25177:30 < probeCompileDress (app.js:1422:14) < src/viewer/app.js:17697:78
+  ok   roll-out 2 (a slider moved): done
+  back 2: ran [shed board frames] skipped [] anim null, 3 frames; cost links 1, gl.calls 70443, draws.total 14989, bytes.bufferData 860, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 24065
+      garage:shed           gl.calls 3164, draws.total 398, three.updateMatrixWorld 6617
+      garage:board          gl.calls 1042, draws.total 240, three.updateMatrixWorld 7579
+      garage:frames         links 1, gl.calls 66237, draws.total 14351, bytes.bufferData 860, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 9869
+      linked by: no name, key sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Jd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < renderer.render (flight_recorder.js:861:55) [drawing no name Sprite plain, under craft (2 up), material no name SpriteMaterial side 0]
+          THE SAME KEY WAS LINKED 2 TIME(S) BEFORE AND RELEASED: no variant is missing, the program was let go
+          the closest of its kind alive (no name) differs in 2: sizeAttenuation: true -> false | is useFog: no -> yes
+          that one whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,true,0,,0,1,4,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,0,8389649,srgb,atmo.inject
+          its key whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,1,4,6,0,0,0,0,1,0,5,0,0,1,0,0,0,0,0,8389651,srgb,atmo.inject
+  ok   back 2: done
+  roll-out 3 (no change): ran [] skipped [snapshot bake spec craft shedWarm world stages restore town parking trees ring settle images upload worldCompile frames] anim played, 667 frames; cost links 1, gl.calls 5301218, draws.total 525613, bytes.bufferData 699648, bytes.bufferSubData 580259368, world.terrainH 6736, three.updateMatrixWorld 2514977
+      linked by: no name, key depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Jd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < SM.render (shadow_near.js:350:71) [drawing craftShadowFold SkinnedMesh skinned, under craft (2 up), material craftShadowFold MeshBasicMaterial side 0, drawn with no name MeshDepthMaterial side 1]
+          the closest of its kind alive (no name) differs in 1: numPointLights: 3 -> 4
+          that one whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,0,1,3,6,0,0,0,0,1,0,5,0,0,1,0,0,0,3200,0,8533040,srgb,atmo.inject
+          its key whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,0,1,4,6,0,0,0,0,1,0,5,0,0,1,0,0,0,3200,0,8533040,srgb,atmo.inject
+  ok   roll-out 3 (no change): done
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  ok   a slider of the editor was moved in the shed  (noseLen 0.9 -> 0.91)
+  ok   roll-out 2 (a slider moved) runs ONLY the aircraft's steps  (ran snapshot:key spec:key craft:key shedWarm:key)
+  ok   roll-out 2 runs no world step  (none)
+  ok   roll-out 2 uploads no world texture and samples no ground en masse  (links 19, gl.calls 7091148, draws.total 1069190, bytes.bufferData 67123704, bytes.bufferSubData 580619528, world.terrainH 16853, three.updateMatrixWorld 2713847)
+  ok   the way back runs the shed's three steps only  (shed board frames)
+  ok   the way back runs the shed's three steps only  (shed board frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - after the boot  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 30 frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - the shed, the slider moved in it  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 40 frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - the shed, untouched  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 40 frames)
+  the first 40 frames after roll-out 1: gl.calls 379293, draws.total 41970, bytes.bufferData 23164070, bytes.bufferSubData 137004400, world.terrainH 29788, three.updateMatrixWorld 449466
+  the first 40 frames after roll-out 2: gl.calls 383257, draws.total 42275, bytes.bufferData 39867760, bytes.bufferSubData 135973672, world.terrainH 64941, three.updateMatrixWorld 450193
+  the first 40 frames after roll-out 3: gl.calls 375418, draws.total 42158, bytes.bufferSubData 130395032, world.terrainH 5390, three.updateMatrixWorld 448886
+  ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+  ok   the one loading let the world come to rest at the stand (the stream's near queue empty, the fill idle)  ({"n":489,"ms":2015,"rest":true,"near":0,"fill":{"live":247,"base":247,"fill":85,"queued":0,"busy":false,"budgetMs":4,"paceK":1,"paceMs":4,"paceMaxMs":10,"trees":939393,"gens":332},"why":"rest","rule":"all","looks":45,"naps":0,"held":{"geo":45,"fill":41,"cover":20,"grass":3,"rocks":25,"hlod":13,"hit":3,"count":1},"last":{"geo":[489,2015],"fill":[263,1853],"cover":[68,957],"grass":[5,154],"rocks":[101,1172],"hlod":[40,643],"hit":[5,154],"count":[282,1893]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"stripsFar":0,"hlod":0,"hit":0,"life":0}})
+  ok   the counters can see: in flight the world ticks  (worldUpdate 40, world updateMatrixWorld 429731 over 40 frames)
+  ok   trips: no script, timer or frame of the page threw
+  ok   the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":3,"inline":0,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":10398.938242000004,"readyWaitFrames":2,"said":4} - the boot: flights 0, inline 0; roll-out 1: flights 1, inline 0; roll-out 2: flights 2, inline 0; roll-out 3: flights 3, inline 0)
+  ok   a flight started at a chosen strip (w6) stands there, and the physics worker flies it  ({"id":"w6","spawn":"w6","from":"w6","done":true,"off":1,"flights":1,"inline":0,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"by":["roll-out 4 from w6: flights 4, inline 0"]})
+  ok   setup: the page booted touched and lifted on Fly
+  ok   G3649: the setup child runs the old layout (?flui=old), where the setup screen lives  (FLYDIY_FL2.on false)
+  ok   the setup screen mounts the rail's sections  (route drawn start engines controls camera instruments map trace screen night weather sound; 98 rows, 70 pills)
+  ok   ONE REGISTRY: every section, row and pill of the setup screen is the rail's  ({"sections":[],"rows":[],"pills":[]})
+  ok   GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)  (door {"row":true,"pill":true,"item":true}; on no page none; still on the panel none)
+  ok   nothing that reloads the page can be picked from the setup screen (its graphics screen locks those choices)  (on the panel none; the screen open true; 16 reloading choices, live none)
+  ok   the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["night","weather"]},{"k":"graphics","secs":["graphics"]},{"k":"audio","secs":["sound"]}])
+  ok   a touch on the setup screen holds the auto-start  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, hold logged true)
+  ok   G1065 Fly pulses once the setup is touched (not before; still when the load is done and it waits)  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, after {"touched":true,"boot":"loading","fly":false,"pulse":true}, 60 frames on {"state":"waiting","fly":true,"pulse":true,"flyText":"Fly"})
+  ok   a graphics pick made from the setup screen waits for Apply, then holds (the screen closed)  ({"row":"anti-aliasing","was":"auto","picked":"off","pending":"auto","gfx":"off","closed":true})
+  ok   LIVE: a switch flipped on the setup screen shows in the rail  ({"before":{"setup":true,"rail":true},"after":{"setup":false,"rail":false}})
+  ok   LIVE: a switch flipped in the rail shows on the setup screen  ({"before":{"setup":false,"rail":false},"after":{"setup":true,"rail":true}})
+  ok   touched: the load finishes and the screen WAITS, Fly lit (60 frames on)  ({"state":"waiting","fly":true,"pulse":true,"flyText":"Fly"})
+  ok   a graphics row picked while it waited is compiled BEFORE the lift  (shadows full -> off; the settle ran craft restore worldCompile frames shedCompile; links 142, gl.calls 116524, draws.total 7575, bytes.bufferData 1532852, bytes.bufferSubData 5450164, world.terrainH 411, three.updateMatrixWorld 112763)
+  ok   after the lift, nothing links (30 frames)  (gl.calls 234745, draws.total 25509, bytes.bufferData 196608, bytes.bufferSubData 19200, world.terrainH 15, three.updateMatrixWorld 82047)
+  ok   the setup screen goes with the loading screen
+  ok   setup: no script, timer or frame of the page threw
+  wall 1445.7 s
+GATE ROUNDTRIP: FAIL (5)
+(exit code 1)
+=== CONTACT ===
+ok   SINK.liftIn is a metre or two  (1.5)
+  ok   the side and the edge keep the whole lift
+  ok   from liftIn in the lift is 0 on every class (concrete, grass, gravel)
+  ok   the ground sinks at least what the pavement lost (SINK.pre by the same law), 0..liftIn
+  ok   the deep sink still reaches S past d0 + ramp
+  ok   a strip on the patch pins a row at liftIn inside its edge
+  ok   every strip vertex from liftIn in is AT heightAt  (6.4e-8)
+  ok   off the patch (no sinkD0) a strip keeps its constant lift  (0.0700)
+  ok   Jolene road past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 389993, mean 0, p5 -2.8, p95 2.9 mm)
+  ok   Jolene apron past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 383023, mean 0.5, p5 -6.7, p95 9.9 mm)
+  ok   Jolene strip:concrete past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 97492, mean 0, p5 0, p95 0 mm)
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+  FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+  ok   Jolene road band: pavement points within 5 mm of the ground no more than rev 28's 196 (+ slack)  (212 of 2402698 <= 236)
+  ok   Jolene road edge: pavement points within 5 mm of the ground no more than rev 28's 331 (+ slack)  (302 of 982046 <= 384)
+  FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+  ok   Jolene concrete edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 26498 <= 20)
+  ok   Jolene concrete band: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (6 of 244668 <= 20)
+  ok   Jolene concrete side: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 39793 <= 20)
+  ok   Jolene gravel edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (11 of 30015 <= 20)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  ok   at rest: a blob under each wheel and one under the body  (4 for 3 wheels)
+  ok   at rest the wheels' blobs are at full strength (halo and core, G2055)  (0.80/0.90 0.80/0.90 0.80/0.90 0.24/0.00)
+  ok   each wheel's blob is straight under its node, on the ground
+  ok   20 cm up the blobs are fainter  (0.398)
+  ok   lifted past coreReach: the core is gone, the halo stays  (0.000 / 0.706)
+  ok   lifted, the halo spreads  (0.675 -> 0.703 m)
+  ok   pressed 2 cm in, the footprint lengthens  (0.179 -> 0.266 m)
+  ok   the core is as wide as the drawn tyre
+  ok   past reach: no blob
+  ok   on a floor 3 m up: the same blobs, on the floor  (4)
+  ok   past `reach` the wheels cast no blob  (1 left (the body's fades by bodyReach))
+  ok   on floats (sim.hydro) no blob
+  ok   over drawn water no wheel blob
+  ok   one InstancedMesh, transparent, no depth write, after the pavement (renderOrder 4), casting nothing
+  ok   the shader: pulled toward the eye on its ray, halo and core composed as occlusions, black (the ground multiplied)
+  ok   update writes one instance a blob  (4)
+  ok   the first blob sits on the sloped ground, on its plane  (y 0.0454, tilt 0.000 deg)
+  ok   every instance right-handed, its front face up the normal (G1002's were mirrored and culled)  (4/4 unmirrored, 4 facing up)
+  ok   its halo, core and footprint ride the instance attribute
+  ok   no blob: nothing drawn
+  ok   app.js poses the contact shadows right after poseModel in the frame
+  ok   contact negative: moving contact shadow before pose is rejected
+  ok   contact: removing optional pose timing preserves the wiring
+  ok   build.js ships contact_shadow.js before app.js
+  ok   app.js makes the world's and the shed's blob meshes at load, in their scenes
+  ok   in the shed: the cage's contacts or the flown wheels, on the floor
+  ok   the premises answer pavedNear
+  ok   13/31's centre is 13/31  (HOME)
+  ok   skipped by its own id, 13/31 does not answer for itself  (null)
+  ok   0.3 m off its edge: near within 0.5 m, not on it
+  ok   ...and its own band stones there are not refused by their own strip
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  ok   13/31's gravel shoulders are gone (rev 28): no y_sh surface shipped
+  ok   the pad (a PAVED surface polygon and its look polygon) answers
+  ok   render_world standRocks refuses a stone on or within its size + 0.5 m of another pavement
+  ok   scenery_life: litter never lies on a pavement
+  ok   scenery_life: a road's things keep off every pavement but their road, an apron's off every pavement
+  ok   scenery_life: the apron's clutter and cones stand outside it
+  ok   render_premises hands the life its pavedNear
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH analytic (FLYDIY_GROUND_RASTER unset); 362 pavement meshes, 4987 patch chunks
+  ok   app.js TW_DRAW_DROP is 0 (G1543: the drawn tail gear on its node)
+  ok   render_premises.js drops the patch by patchDrop (G1541), not a flat 2 cm
+  ok   the patch at terrainH on the open grass round Jolene's aerodromes (no drop 3 m and more off a pavement)  (2640 points, 0 dropped)
+  ok   ...and 2 cm under a pavement, where its interior and side are drawn over it (none under a grass road: its own 1 cm, G2115)  (1202 points, 0 not)
+  ok   inside a residential zone (z_village) the lots keep the patch 2 cm under them (G434.2)  (20.0 mm)
+  ok   mn_strip's stand is the start of mn_stand_lane  (0.00 m)
+  ok   mn_strip's stand stands on its drawn pad (mn_y_stand_d)  (paved true)
+  ok   the pad has an open edge (grass 1.5 m out)
+  ok   G1542: 1.5 m off the stand pad's open edge nothing is paved, nothing sunk, the drawn patch within 3 cm of the ground (the side tuck, no pit at the pad's edge)  (-21.2 mm)
+  ok   ...1 m inside the pad the patch takes the edge's 7 cm, not the deep sink  (5.2 cm)
+  ok   ...6 m inside, the deep sink  (0.80 m)
+  ok   HOME: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:concrete 0.7/0.0, apron:concrete 0.5/0.0, apron:concrete -1.3/0.0)
+  ok   w3: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch -1.5/2.0, patch -1.6/2.1, patch -1.2/0.1)
+  ok   mn_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/0.0, apron:gravel -1.3/0.0)
+  ok   nv_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 2.3/-1.6, apron:grass 2.4/-2.0, road -1.3/-0.0)
+  ok   tw_ski: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 0.7/0.0, apron:grass 0.4/0.1, apron:grass -1.4/0.0)
+  ok   w4: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.9/-0.2, apron:gravel 0.9/-0.3, apron:gravel -1.2/-0.2)
+  ok   w1: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/-0.0, apron:gravel -1.3/0.0)
+  ok   mt_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:snow 0.7/0.0, apron:snow 0.5/-0.0, apron:snow -1.3/-0.0)
+  ok   w11: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:dirt 0.7/-0.0, apron:dirt 0.5/-0.0, apron:dirt -1.3/-0.0)
+  ok   w20: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:concrete 0.8/-0.3, apron:concrete 0.9/-0.5, apron:concrete -0.5/-0.4)
+  ok   the metal Cessna (tricycle): stance turns the airframe onto its three wheels (not refused)  (-4.57 deg)
+  ok   the metal Cessna (tricycle): the stance holds - parked 2 s, the third wheel where it stood against the mains  (9.8 mm)
+  ok   the metal Cessna (tricycle): nothing but a wheel within 10 cm of the ground  (48.1 cm the lowest)
+  ok   the metal Cessna (tricycle): the lowest contact no higher than reset left it (no drop at the first step)  (0.0 mm)
+  ok   the Cub (taildragger): stance turns the airframe onto its three wheels (not refused)  (-11.41 deg)
+  ok   the Cub (taildragger): the stance holds - parked 2 s, the third wheel where it stood against the mains  (13.3 mm)
+  ok   the Cub (taildragger): nothing but a wheel within 10 cm of the ground  (28.9 cm the lowest)
+  ok   the Cub (taildragger): the lowest contact no higher than reset left it (no drop at the first step)  (-15.7 mm)
+GATE CONTACT: FAIL
+(exit code 1)
+
+──────── summary ────────
+SOFTGROUND PASS    94.3 s
+TAKEOFF   FAIL   360.9 s
+TAXICLEAR FAIL   603.4 s  [4 shards]
+LINEUP    FAIL   344.0 s
+TAILWHEEL FAIL   429.6 s
+FLIGHTQ   FAIL    51.5 s
+DMGGEAR   FAIL  1342.6 s
+SKISARDENT FAIL  1000.1 s
+ROUNDTRIP FAIL  1445.7 s
+CONTACT   FAIL   393.4 s
+total           6065.5 s
+wall            4438.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+##### base exit 1
