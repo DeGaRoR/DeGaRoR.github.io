@@ -1,0 +1,11 @@
+job: heatadv-2 (* Engines heat (cooling revamp), replaces heatadv-1)
+ref: e34907ee81c44a270f724c6289f2dabdae6b0e38 (claude/engines-heat-wip e34907ee8, built here) in /workspace/wt
+build first, as asked: node tools/build.js in the worktree; never committed or pushed
+cmd (from flyDiy/, capped at 4 h outside): node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=1 --only=HEATNET,COOL
+a gate whose section shows a killed child or has no GATE line runs once more alone (--jobs=1): L01_rerun_<GATE>.log
+start: 2026-12-23T01:50:44Z
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD e34907ee81c44a270f724c6289f2dabdae6b0e38, checked (/workspace/wt)
+build: ===== EXIT 0 2026-12-23T01:50:48Z
+memory kills during the line: 0
+end: 2026-12-23T01:53:27Z
