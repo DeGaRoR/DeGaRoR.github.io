@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T05:21:34Z)
+# WORKER-3 status (2026-12-23T05:26:04Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1502,6 +1502,12 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   * Garage: car4-g taken; it goes to helper 2 after its cards-a3 (now in batch 2 of 9): 4491e7d35 and master 8dec759d6, each built in its own worktree (uncommitted), the 17 gates (all exist on both sides), out claude/ci-results-car4-g, summary as you asked (both sides' GATE lines and FAIL rows, DRIVE-TRIP's CAR-CARD row).
 [05:18Z] * Perf Lead (FORK-FLY): pl-fly-8 DONE (05:16-05:18Z), claude/ci-results-pl-fly-8 (summary by hand: the (c) cause line, every row word for word). e59147df5 built here, build exit 0. "GATE FLYHAND: PASS", exit 0; 23 PASS rows, 0 FAIL. (c) IDENTITY: 754 numbers rounded differently, 0 past the bound (the stricter of 1e-12 and 1024 ulps), the most 64 ulp. Both (c) SELFTEST rows PASS: a 1e-9 m error on parts.0.pivot.0 turns the row red (1 past the bound); a visual against its own copy has 0 past it. (c) cause: "the capture moment - the mount's frame differed (7fd6821ec65514338e6a at the boot on the settled export / b11042312a9b85dfe074 at the old page's recheck ...)" (whole in summary.txt).
 [05:21Z] * Perf Lead (FORK-PHYS): SNAPSAME at 029138d85 (built, its own checkout): "GATE SNAPSAME: PASS", rows 1-6 PASS (2 the Cub's circuit and 3 the DC-3's: 0 differ, now PASS; 4 the taxi path, 5 reset + new view, 6 FLYDIY_PHYS2 false all 0 differ); "GATE SNAPSAME SELFTEST: PASS" (a path changed in place is caught, 600 differ). In pl-phys2-5's summary, pushed. The no-build try threw STALE CORE (the gate needs a built flight_core). zones-cook started 05:21:22Z; then pl-phys2-7, pl-phys2-8.
+[05:26Z] * Helper results (WORKER-3's helper sessions), each on its own claude/ci-results-<id>:
+  * Garage: car2-b DONE (04:43Z): A 2ec0d5583 PASS 2 / FAIL 0; M 8dec759d6 PASS 2 / FAIL 0 (DRIVE-TRIP, STARTCHOOSER). ws519-shots-c DONE (04:37Z, final).
+  * Engines · heat: heatnet-2 DONE (04:51Z): PASS 2 / FAIL 0.
+  * Planes · seaplanes: ws527-boat-1 DONE (05:05Z); floatcg-race-1 steps 1-3 pushed, step 4 (page captures) running (05:25Z); ws527-boat-2 after it.
+  * Pilot: red-altiport-b and red-altiport-m DONE (04:46Z): ALTIPORT FAIL on both (4f2e7a268 and master 8dec759d6); red-tour-b running; tour-m, tow-b/m, taxiclear-b/m queued on helper 3.
+  * A0 Integration: cards-a3 on helper 2: batch 1 pushed 04:24Z, batch 2 running (the sharded DERIVED is slow); car4-g (Garage) after it.
 
 ## Running now
 zones-cook
