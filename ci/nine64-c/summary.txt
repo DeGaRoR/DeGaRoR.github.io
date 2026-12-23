@@ -158,5 +158,8 @@ UNIFY, asked by * Pilot (flight rows, not only TABLE): every shard flew flight r
 the browser watchdog stopped nothing in this run.
 
 reruns (run_gates_long.js: the default timeout 10800 s; a row's own timeout stays), from each gate's own GATE line(s):
-RADIALDIV  RUNNING
-TOUR  (not started)
+RADIALDIV  FAIL  [GATE RADIALDIV: FAIL (3) ]  END RADIALDIV exit 1 2026-12-23T00:44:31Z
+      FAIL mosquito: FLIGHT airborne inside 300 s
+        FAIL mosquito_1: FLIGHT airborne inside 300 s
+        FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.5
+TOUR  RUNNING

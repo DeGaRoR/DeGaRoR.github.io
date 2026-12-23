@@ -4,3 +4,19 @@
 RERUN BATCH DONE (stopped)
 ##### RERUN RADIALDIV --jobs=1 (run_gates_long.js = run_gates.js with the default timeout 1800_000 -> 10800_000; a row's own timeout stays), start 2026-12-23T00:13:52Z
 ##### cmd: cd flyDiy && node --max-old-space-size=3500 tools/run_gates_long.js --no-build --verbose --jobs=1 --only=RADIALDIV
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.5
+GATE RADIALDIV: FAIL (3)
+(exit code 1)
+
+──────── summary ────────
+RADIALDIV FAIL  1838.1 s
+total           1838.1 s
+
+BATTERY: FAIL — never deliver red.
+##### END RADIALDIV exit 1 2026-12-23T00:44:31Z
+##### RERUN TOUR --jobs=4 (run_gates_long.js = run_gates.js with the default timeout 1800_000 -> 10800_000; a row's own timeout stays), start 2026-12-23T00:44:31Z
+##### cmd: cd flyDiy && node --max-old-space-size=3500 tools/run_gates_long.js --no-build --verbose --jobs=4 --only=TOUR
+[run_gates] 0/4 jobs done · running TOUR/1 30 s, TOUR/0 30 s, TOUR/2 30 s, TOUR/3 30 s
