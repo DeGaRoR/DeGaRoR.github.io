@@ -1,4 +1,4 @@
-COUNTS 161 PASS / 24 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 257 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 166 PASS / 25 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 251 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -495,12 +495,19 @@ SMALLFAR         line31  PASS
     GATE SMALLFAR: PASS
 STRIPINC         line31  PASS
     GATE STRIPINC: PASS
-PATCHWORKER      line32  PENDING
-COMPSTEPS        line32  PENDING
-GARAGEFIRST      line32  PENDING
-STAND            line32  PENDING
-ROLLANIM         line32  PENDING
-ROLLSND          line32  PENDING
+PATCHWORKER      line32  FAIL
+    GATE PATCHWORKER: FAIL
+    row:   FAIL the inline child: exit null 
+COMPSTEPS        line32  PASS
+    GATE COMPSTEPS: PASS
+GARAGEFIRST      line32  PASS
+    GATE GARAGEFIRST: PASS
+STAND            line32  PASS
+    GATE STAND: PASS
+ROLLANIM         line32  PASS
+    GATE ROLLANIM: PASS
+ROLLSND          line32  PASS
+    GATE ROLLSND: PASS
 PWA              line33  PENDING
 WINGSMITH        line33  PENDING
 UPDATE           line33  PENDING

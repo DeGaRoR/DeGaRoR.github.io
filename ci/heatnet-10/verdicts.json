@@ -2021,32 +2021,64 @@
  {
   "id": "PATCHWORKER",
   "line": 32,
-  "v": "PENDING"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE PATCHWORKER: FAIL"
+  ],
+  "rows": [
+   "  FAIL the inline child: exit null "
+  ]
  },
  {
   "id": "COMPSTEPS",
   "line": 32,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE COMPSTEPS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "GARAGEFIRST",
   "line": 32,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE GARAGEFIRST: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "STAND",
   "line": 32,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STAND: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ROLLANIM",
   "line": 32,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ROLLANIM: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ROLLSND",
   "line": 32,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ROLLSND: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PWA",
