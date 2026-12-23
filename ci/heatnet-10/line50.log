@@ -1,0 +1,159 @@
+$ GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LODS,VILLAGE,BAY,BEACON,PARTS,ENGUNITS
+start 2026-12-23T17:04:08Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
+[run_gates] 0/6 jobs done · running ENGUNITS 30 s, VILLAGE 30 s
+[run_gates] 0/6 jobs done · running ENGUNITS 60 s, VILLAGE 60 s
+[run_gates] 1/6 jobs done · running ENGUNITS 90 s, LODS 6 s
+[run_gates] 1/6 jobs done · running ENGUNITS 120 s, LODS 36 s
+=== LODS ===
+GATE LODS: 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5
+  open structures, no closure rows: 19 (marine/boat harbour floats, marine/breakwater, marine/breakwater, light, marine/landing float, marine/net pens, marine/net pens, large, marine/seaplane float, marine/seaplane ramp, marine/trestle pier, marine/trestle pier, long, marine/wharf deck, marine/wharf deck, small, sport/ball park, lit, sport/baseball diamond, sport/gravel pitch, sport/hard court, sport/running track, sport/soccer field, sport/soccer, turf, lit)
+  ledger (shipped today, held at its number): 2
+    far town | HLOD.gain = 0.2
+    city pack | farGain = 0.2
+GATE LODS: PASS
+=== VILLAGE ===
+seed 3: 9 plots, 9 houses, 5 piers, 29 fence runs
+seed 11: 13 plots, 13 houses, 5 piers, 43 fence runs
+seed 27: 10 plots, 10 houses, 5 piers, 31 fence runs
+seed 5: 13 plots, 13 houses, 6 piers, 43 fence runs
+seed 8: 11 plots, 11 houses, 5 piers, 36 fence runs
+seed 20: 10 plots, 10 houses, 6 piers, 31 fence runs
+seed 44: 13 plots, 13 houses, 6 piers, 42 fence runs
+seed 61: 13 plots, 13 houses, 6 piers, 43 fence runs
+13237 checks
+GATE VILLAGE: PASS
+=== BAY ===
+=== BAY ===
+  ok    bayCage is present in _cage_wing.js
+  ok    bayCage lifted and callable
+  ok    square band, 4 stations: a cage was built (32 tris)
+  ok    square band, 4 stations: no degenerate triangles (0)
+  ok    square band, 4 stations: no coplanar triangle overlaps (0)
+  ok    square band, 4 stations: the aft wall spans every station and both ribs are filled
+  ok    square band, 4 stations: both ribs are present (26 triangles)
+  ok    square band, 4 stations: the ribs stand clear of the cut plane (3.0 mm)
+  ok    tapered band, 6 stations: a cage was built (48 tris)
+  ok    tapered band, 6 stations: no degenerate triangles (0)
+  ok    tapered band, 6 stations: no coplanar triangle overlaps (0)
+  ok    tapered band, 6 stations: the aft wall spans every station and both ribs are filled
+  ok    tapered band, 6 stations: both ribs are present (38 triangles)
+  ok    tapered band, 6 stations: the ribs stand clear of the cut plane (3.0 mm)
+  ok    coarse band, 3 stations: a cage was built (18 tris)
+  ok    coarse band, 3 stations: no degenerate triangles (0)
+  ok    coarse band, 3 stations: no coplanar triangle overlaps (0)
+  ok    coarse band, 3 stations: the aft wall spans every station and both ribs are filled
+  ok    coarse band, 3 stations: both ribs are present (14 triangles)
+  ok    coarse band, 3 stations: the ribs stand clear of the cut plane (3.0 mm)
+  ok    one cell with dihedral: a cage was built (22 tris)
+  ok    one cell with dihedral: no degenerate triangles (0)
+  ok    one cell with dihedral: no coplanar triangle overlaps (0)
+  ok    one cell with dihedral: the aft wall spans every station and both ribs are filled
+  ok    one cell with dihedral: both ribs are present (20 triangles)
+  ok    one cell with dihedral: the ribs stand clear of the cut plane (3.0 mm)
+  ok    section lifted from the wing layer
+  ok    lampFit lifted from the light layer
+  ok    one cell, dihedral 3 deg: the bay reports a section (2 stations)
+  ok    one cell, dihedral 3 deg: a lamp was fitted (r = 43.3 mm)
+  ok    one cell, dihedral 3 deg: the reflector is inside the aerofoil (worst -7.6 mm, negative is clear)
+  ok    one cell, dihedral 3 deg: and it stops short of the aft wall
+  ok    one cell, flat: the bay reports a section (2 stations)
+  ok    one cell, flat: a lamp was fitted (r = 44.3 mm)
+  ok    one cell, flat: the reflector is inside the aerofoil (worst -7.9 mm, negative is clear)
+  ok    one cell, flat: and it stops short of the aft wall
+  ok    one cell, strong taper: the bay reports a section (2 stations)
+  ok    one cell, strong taper: a lamp was fitted (r = 35.5 mm)
+  ok    one cell, strong taper: the reflector is inside the aerofoil (worst -7.6 mm, negative is clear)
+  ok    one cell, strong taper: and it stops short of the aft wall
+  ok    deep setback: the bay reports a section (2 stations)
+  ok    deep setback: a lamp was fitted (r = 26.4 mm)
+  ok    deep setback: the reflector is inside the aerofoil (worst -33.3 mm, negative is clear)
+  ok    deep setback: and it stops short of the aft wall
+  ok    shallow setback: the bay reports a section (2 stations)
+  ok    shallow setback: a lamp was fitted (r = 35.4 mm)
+  ok    shallow setback: the reflector is inside the aerofoil (worst -7.5 mm, negative is clear)
+  ok    shallow setback: and it stops short of the aft wall
+  ok    wide bay, 4 cells: the bay reports a section (5 stations)
+  ok    wide bay, 4 cells: a lamp was fitted (r = 39.6 mm)
+  ok    wide bay, 4 cells: the reflector is inside the aerofoil (worst -7.6 mm, negative is clear)
+  ok    wide bay, 4 cells: and it stops short of the aft wall
+GATE BAY: PASS
+=== BEACON ===
+=== BEACON ===
+  ok    the flash law is lifted from _cage_light.js
+  ok    the beacon declares a rotation rate
+  ok    and it is a sane one for the type (20..90 rpm, got 45)
+  ok    at 45 rpm there is one flash per revolution (6 in 8 s, expected 6)
+  ok    at 30 rpm there is one flash per revolution (4 in 8 s, expected 4)
+  ok    at 90 rpm there is one flash per revolution (12 in 8 s, expected 12)
+  ok    four observers a quarter turn apart see the flash at four different moments (0.75, 0.50, 0.25, 0.00 turns)
+  ok    and each of them sees a full-brightness flash (1.00, 1.00, 1.00, 1.00)
+  ok    the beam points at the observer at the moment of the flash (8 bearings, within 2 degrees)
+  ok    it is bright for a short part of the turn (8.0% above half)
+  ok    the dome never goes black (floor 0.120)
+  ok    an observer directly above the beacon sees no sweep, only the dome
+  ok    rpm 0 holds the phase still (no flash)
+GATE BEACON: PASS
+=== PARTS ===
+selftest caught  taper eye test, the inner skin pushed outside the outer (rod + taper panels)
+  selftest caught  taper eye test, the inner skin pushed outside the outer (the Chinook)
+  WS-103 ok   follow = the corners, bit for bit (the Chinook, derived top 0.905)
+  WS-103 ok   top set to 0.655: 154 -> 155 members, 1 across at that height
+  WS-103 ok   the lowered cover faces out: 196 rays, 0 met a back face
+  9 assemblies, 51 parts, 1696 rows, 87 sections over 17 shapes
+  body by zone: tail 704, boom 520, pax 456, cabin 784, nose 544, aftCabin 32, aftDeck 24
+  joint by zone: pax 28593, cabin 54811, nose 5432, aftCabin 731, aftDeck 411
+  waistband by zone: tail 224, boom 112, pax 160, cabin 272, nose 136, taper 8, aftCabin 16, aftDeck 8
+  ceilingLoop by zone: tail 224, boom 112, pax 16, taper 8
+  floorLoop by zone: tail 240, boom 136, pax 160, cabin 272, nose 272, taper 8, aftCabin 16, aftDeck 8
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — cowlBodyGap
+  FAIL selecting the root does not show every row the editor renders — 1695 vs 1696
+GATE PARTS: FAIL
+(exit code 1)
+[run_gates] 5/6 jobs done · running ENGUNITS 150 s
+[run_gates] 5/6 jobs done · running ENGUNITS 180 s
+[run_gates] 5/6 jobs done · running ENGUNITS 210 s
+[run_gates] 5/6 jobs done · running ENGUNITS 240 s
+[run_gates] 5/6 jobs done · running ENGUNITS 270 s
+[run_gates] 5/6 jobs done · running ENGUNITS 300 s
+=== ENGUNITS ===
+PASS 1 the mapping: 20 engMount layouts and row variants name their units by the user's kinds
+PASS 1 the four is ONE wing unit, 2 per wing at engNacAt and engNacAt2; the pair's station is engNacAt
+PASS 1 the fin engine: in a nacelle when engFinFwd > 0
+PASS 1 a cage that carries its own list (E1 on) is read as it is, not derived
+PASS 2 the engine count from the list: 0:1 1:1 2:1 3:2 4:2 5:3 6:4 7:2 8:1 (the tandem 2, was 1 in the old table)
+PASS 2 the engine layer counts from the list and says the fin's own reason (no more "no wing to hang the nacelles on" for a fin or a tandem)
+PASS 3 the tree: one part per further unit, after unit 1's rows and before the fuel, claiming no row; Engine 1 named by its kind only with more than one engine
+PASS 3 the tree goes back to the declared table exactly (engine off, or one engine): no part left, the name restored
+PASS 3b the editor has the block that redraws a changed engine list
+PASS 3b Engine 2 selected, a plane without one loaded: Engine 1 is selected and drawn
+PASS 3b ...a plane whose second unit is another: drawn again under its new name
+PASS 3b the same engines: nothing is drawn again
+PASS 3b a slider in hand is not pulled away: the redraw waits for the release
+PASS 3b ...and a menu pressed holds nothing back
+PASS 3b a single engine, any mount: the panel it always had
+PASS 3b the editor has the memory of what a selection shows
+PASS 3b another plane's second unit heads its own section
+PASS 3b ...and the whole powerplant shows this plane's engines
+PASS 4 no code writes a cage's engUnits in E0 (static scan of tools, src/viewer, src/core)
+PASS 5 every official row has its card file (36 of 36)
+PASS 5 the base layers (c1d0e0def: _cage_cowl.js, _cage_eng.js, _cage_parts.js) load from git
+PASS 5 every card and layout loads through the game's chain, both sides
+FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 17 of 49 (36 official planes + 13 engine layouts), 323 s  <- #1 Piper Cub, #2 Jodel D112, #10 Tiger Moth-alike, #25 PA-18 on floats, #47 Carbon Cub SS, #50 Cessna 172
+PASS 5 the join's errors are the base's, but for the lost-engine reasons E0 fixed
+PASS 5 no card's spec carries a cage engUnits
+
+GATE ENGUNITS: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+LODS      PASS    44.1 s
+VILLAGE   PASS    84.0 s
+BAY       PASS     0.1 s
+BEACON    PASS     0.1 s
+PARTS     FAIL     7.3 s
+ENGUNITS  FAIL   324.3 s
+total            459.9 s
+wall             324.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+rc=1 end 2026-12-23T17:09:51Z

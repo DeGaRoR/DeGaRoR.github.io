@@ -1,4 +1,4 @@
-COUNTS 263 PASS / 30 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 149 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 267 PASS / 32 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 143 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -762,12 +762,21 @@ RETRACT          line49  PASS
     GATE RETRACT: PASS
 HOUSE            line49  PASS
     GATE HOUSE: PASS
-LODS             line50  PENDING
-VILLAGE          line50  PENDING
-BAY              line50  PENDING
-BEACON           line50  PENDING
-PARTS            line50  PENDING
-ENGUNITS         line50  PENDING
+LODS             line50  PASS
+    GATE LODS: PASS
+VILLAGE          line50  PASS
+    GATE VILLAGE: PASS
+BAY              line50  PASS
+    GATE BAY: PASS
+BEACON           line50  PASS
+    GATE BEACON: PASS
+PARTS            line50  FAIL
+    GATE PARTS: FAIL
+    row:   FAIL rows the editor renders that no part claims (they would vanish from the part tree) — cowlBodyGap
+    row:   FAIL selecting the root does not show every row the editor renders — 1695 vs 1696
+ENGUNITS         line50  FAIL
+    GATE ENGUNITS: FAIL (1)
+    row: FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 17 of 49 (36 official planes + 13 engine layouts), 323 s  <- #1 Piper Cub, #2 Jodel D112, #10 Tiger Moth-alike, #25 PA-18 on floats, #47 Carbon Cub SS, #50 Cessna 172
 SHOULDER         line51  PENDING
 DESIGN           line51  PENDING
 SPITFIX          line51  PENDING

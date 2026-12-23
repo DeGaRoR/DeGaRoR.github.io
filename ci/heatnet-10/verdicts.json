@@ -3344,32 +3344,67 @@
  {
   "id": "LODS",
   "line": 50,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE LODS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "VILLAGE",
   "line": 50,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE VILLAGE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "BAY",
   "line": 50,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE BAY: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "BEACON",
   "line": 50,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE BEACON: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PARTS",
   "line": 50,
-  "v": "PENDING"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE PARTS: FAIL"
+  ],
+  "rows": [
+   "  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — cowlBodyGap",
+   "  FAIL selecting the root does not show every row the editor renders — 1695 vs 1696"
+  ]
  },
  {
   "id": "ENGUNITS",
   "line": 50,
-  "v": "PENDING"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE ENGUNITS: FAIL (1)"
+  ],
+  "rows": [
+   "FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 17 of 49 (36 official planes + 13 engine layouts), 323 s  <- #1 Piper Cub, #2 Jodel D112, #10 Tiger Moth-alike, #25 PA-18 on floats, #47 Carbon Cub SS, #50 Cessna 172"
+  ]
  },
  {
   "id": "SHOULDER",
