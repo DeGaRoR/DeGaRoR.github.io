@@ -1,4 +1,4 @@
-RUNNING a0-reds2-2: card lines 1 of 2 done (the job file lines 3 and 4; its lines 1-2 went to WORKER-6c), card PASS 2 / FAIL 4 / NO VERDICT 0; card reds on master: 0 of 4 run
+RUNNING a0-reds2-2: card lines 2 of 2 done (the job file lines 3 and 4; its lines 1-2 went to WORKER-6c), card PASS 5 / FAIL 4 / NO VERDICT 0; card reds on master: 0 of 4 run
 a0-reds2-2 (A0 Assist): CARD 1c9c5bc4399f985fefa7377e210c09844158b615 (claude/a0-reds-2) vs MASTER 30bc6dbc9c454b9a806e1f44de43fb22984d394e; both BUILT as committed (not built here); run_gates_long.js (3 h gate timeout); verdicts from each gate's own GATE line only
 
 == EVERY GATE LINE, card | master (master only for the card's reds)
@@ -8,9 +8,9 @@ a0-reds2-2 (A0 Assist): CARD 1c9c5bc4399f985fefa7377e210c09844158b615 (claude/a0
   ALTIPORT     card: GATE ALTIPORT: FAIL (1) / FAIL (2) / FAIL (3) / PASS [card_L03.log]  ||  master: not run yet
   WS109        card: GATE WS109: PASS / FAIL (1) / PASS / PASS [card_L03.log]  ||  master: not run yet
   SKISFLY      card: GATE SKISFLY: PASS [card_L03.log]  ||  master: -
-  SLOPE        card: not run yet  ||  master: -
-  PILOT        card: not run yet  ||  master: -
-  APSMOOTH     card: not run yet  ||  master: -
+  SLOPE        card: GATE SLOPE: PASS [card_L04.log]  ||  master: -
+  PILOT        card: GATE PILOT: PASS / PASS / PASS [card_L04.log]  ||  master: -
+  APSMOOTH     card: GATE APSMOOTH: PASS [card_L04.log]  ||  master: -
 
 == THE CARD vs MASTER TABLE, BY FAIL ROW (NEW = card only, same = both, only on master)
   MISSIONFEAS: card GATE MISSIONFEAS: FAIL (2) | master not run yet
@@ -30,3 +30,4 @@ a0-reds2-2 (A0 Assist): CARD 1c9c5bc4399f985fefa7377e210c09844158b615 (claude/a0
 
 == LOGS
   card_L03.log
+  card_L04.log

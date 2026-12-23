@@ -1,0 +1,323 @@
+===== card_L04.log 1c9c5bc4399f985fefa7377e210c09844158b615 2026-12-23T09:20:50Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SLOPE,PILOT,APSMOOTH
+[run_gates] 0/5 jobs done · running APSMOOTH 30 s
+[run_gates] 0/5 jobs done · running APSMOOTH 60 s
+[run_gates] 0/5 jobs done · running APSMOOTH 90 s
+[run_gates] 0/5 jobs done · running APSMOOTH 120 s
+[run_gates] 0/5 jobs done · running APSMOOTH 150 s
+[run_gates] 0/5 jobs done · running APSMOOTH 180 s
+[run_gates] 0/5 jobs done · running APSMOOTH 210 s
+[run_gates] 0/5 jobs done · running APSMOOTH 240 s
+[run_gates] 0/5 jobs done · running APSMOOTH 270 s
+[run_gates] 0/5 jobs done · running APSMOOTH 300 s
+[run_gates] 0/5 jobs done · running APSMOOTH 330 s
+[run_gates] 0/5 jobs done · running APSMOOTH 360 s
+[run_gates] 0/5 jobs done · running APSMOOTH 390 s
+[run_gates] 0/5 jobs done · running APSMOOTH 420 s
+[run_gates] 0/5 jobs done · running APSMOOTH 450 s
+[run_gates] 0/5 jobs done · running APSMOOTH 480 s
+[run_gates] 0/5 jobs done · running APSMOOTH 510 s
+[run_gates] 0/5 jobs done · running APSMOOTH 541 s
+[run_gates] 0/5 jobs done · running APSMOOTH 571 s
+[run_gates] 0/5 jobs done · running APSMOOTH 601 s
+[run_gates] 0/5 jobs done · running APSMOOTH 631 s
+[run_gates] 0/5 jobs done · running APSMOOTH 661 s
+[run_gates] 0/5 jobs done · running APSMOOTH 691 s
+[run_gates] 0/5 jobs done · running APSMOOTH 721 s
+[run_gates] 0/5 jobs done · running APSMOOTH 751 s
+[run_gates] 0/5 jobs done · running APSMOOTH 781 s
+[run_gates] 0/5 jobs done · running APSMOOTH 811 s
+[run_gates] 0/5 jobs done · running APSMOOTH 841 s
+[run_gates] 0/5 jobs done · running APSMOOTH 871 s
+[run_gates] 0/5 jobs done · running APSMOOTH 901 s
+[run_gates] 0/5 jobs done · running APSMOOTH 931 s
+[run_gates] 0/5 jobs done · running APSMOOTH 961 s
+[run_gates] 0/5 jobs done · running APSMOOTH 991 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1021 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1051 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1081 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1111 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1141 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1171 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1201 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1231 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1261 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1291 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1321 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1351 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1381 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1411 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1441 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1471 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1501 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1531 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1561 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1592 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1622 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1652 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1682 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1712 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1742 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1772 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1802 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1832 s
+[run_gates] 0/5 jobs done · running APSMOOTH 1862 s
+[run_gates] 1/5 jobs done · running PILOT/0 20 s, PILOT/1 20 s
+[run_gates] 1/5 jobs done · running PILOT/0 50 s, PILOT/1 50 s
+[run_gates] 1/5 jobs done · running PILOT/0 80 s, PILOT/1 80 s
+[run_gates] 1/5 jobs done · running PILOT/0 110 s, PILOT/1 110 s
+[run_gates] 1/5 jobs done · running PILOT/0 141 s, PILOT/1 141 s
+[run_gates] 1/5 jobs done · running PILOT/0 171 s, PILOT/1 171 s
+[run_gates] 1/5 jobs done · running PILOT/0 201 s, PILOT/1 201 s
+[run_gates] 2/5 jobs done · running PILOT/0 231 s, PILOT/2 20 s
+[run_gates] 2/5 jobs done · running PILOT/0 261 s, PILOT/2 50 s
+[run_gates] 2/5 jobs done · running PILOT/0 291 s, PILOT/2 80 s
+[run_gates] 3/5 jobs done · running PILOT/2 110 s, SLOPE 8 s
+[run_gates] 3/5 jobs done · running PILOT/2 140 s, SLOPE 38 s
+[run_gates] 3/5 jobs done · running PILOT/2 170 s, SLOPE 68 s
+[run_gates] 3/5 jobs done · running PILOT/2 200 s, SLOPE 98 s
+[run_gates] 3/5 jobs done · running PILOT/2 230 s, SLOPE 128 s
+[run_gates] 3/5 jobs done · running PILOT/2 260 s, SLOPE 158 s
+=== PILOT ===
+--- shard 0/3 (312.9 s) ---
+-- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
+   8s rejected-takeoff — not accelerating (0.00 m/s^2 at V=0.2) — thrust is going nowhere
+  ok     heavy: no NaN
+  ok     heavy: the takeoff is REJECTED
+  ok     heavy: rejected and stopped inside 60 s
+  ok     heavy: never airborne (agl max 0.0 m)
+  ok     heavy: the verdict says why, on the record
+-- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
+   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
+  ok     stance: the airframe was pitched onto its third wheel
+  ok     stance: the short leg keeps its direction
+  ok     stance: the short leg stays under a fifth of strain
+  ok     stance: the level drop is worse than the stance on the same build
+-- HOVER: rotax582 + 360 kg cargo --
+   (flown in another shard)
+-- CARD: the stock build, asked for 70 m and 25 m/s --
+   (flown in another shard)
+-- FAST: the stock build, asked for 50 m/s it does not have --
+   148.6s cant-hold-speed — full throttle holds 147 of the 180 km/h asked
+  ok     fast: the pilot still completes, flying what it CAN
+  ok     fast: an impossible speed ask is SAID, not silently missed
+  ok     fast: the flown speed is the aeroplane's truth (41.2 m/s of 50 asked)
+-- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
+   (flown in another shard)
+-- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
+   (flown in another shard)
+-- TRIKE: the stock build on a nosewheel --
+   lift-off run 143 m of a 151 m sheet
+  ok     trike: the tricycle completes its circuit
+  ok     trike: lifts off inside 1.5x the sheet run (143 of 151 m)
+  ok     trike: a landing, not an arrival (0.59 m/s)
+-- TRIKE-XWIND: the user's pusher across 2 m/s --
+   (flown in another shard)
+-- FLAPS + STATUS: the ultralight fixture from the stand --
+   (flown in another shard)
+-- BOX: the modes as a device, over the pilot and over a hand --
+   alt 0.7 m, hdg 0.0 deg, ias 0.1 m/s, vs 0.03 m/s | hand da 0.05, alt 4.8 m | nav xtk 2 m, 2017 m nearer | completed at 551 s
+  ok     box: no NaN
+  ok     box: the phase and the status say the box is flying
+  ok     box: ALT holds the selected altitude (0.7 m off)
+  ok     box: HDG holds the selected heading (0.0 deg off)
+  ok     box: SPD holds the selected airspeed (0.1 m/s off)
+  ok     box: VS holds the selected vertical speed (0.03 m/s off)
+  ok     box: an axis released to the hand is left untouched (da 0.05)
+  ok     box: ALT still holds while the hand rolls (4.8 m)
+  ok     box: NAV direct-to converges on the course (xtk 2 m)
+  ok     box: NAV closes on the waypoint (2017 m nearer)
+  ok     box: the pilot resumes on disengage and lands
+-- LAND-WAY: the landing way the pilot would plan from here --
+   (flown in another shard)
+-- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
+   (flown in another shard)
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   showcase {"on":true,"ratio":0.848,"Vs0":11.8,"VsPlain0":13.92} | kit {"on":false,"ratio":1.018,"Vs0":14.05,"VsPlain0":13.8}
+  ok     STOL: the showcase STOL Cub qualifies (its Vs0 0.848 x its wing without the devices)
+  ok     STOL: the kit Cub does not (the elevator-held Vs0, 1.018 x - its tail cannot use the slot)
+   validated: cub null, jodel null, metal null, floats null, twinFloats null, petrel null, rufus null, c172 null
+  ok     STOL: no validated build (cub, jodel, metal, floats, twinFloats, petrel, rufus, c172) carries a STOL device - the law is never even probed
+   qualified: expert true, bush true, club false, student false, hamfist false | custom true, custom with the knob off false
+  ok     STOL: the qualification - the expert and the bush pilot fly the law; the club pilot, the student, the ham-fist do not; the knob decides a custom person
+   the shakedown's stolGain {"gain":0.8477895824646486,"VsPlain0":13.92303536164501}, the first ap.stol read with it 1 ms
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 1 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 111 s wall]
+GATE PILOT: PASS
+[stderr]
+SHARD 0/3: 5 of 13 heavy jobs
+--- shard 1/3 (211.0 s) ---
+-- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
+   (flown in another shard)
+-- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
+   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
+  ok     stance: the airframe was pitched onto its third wheel
+  ok     stance: the short leg keeps its direction
+  ok     stance: the short leg stays under a fifth of strain
+  ok     stance: the level drop is worse than the stance on the same build
+-- HOVER: rotax582 + 360 kg cargo --
+   39.6s rejected-takeoff — nose-over: 12 deg nose-down on the wheels at V=21.3 — the thrust line is pushing the nose into the ground (a high pusher, the mains under the CG)
+  ok     hover: no NaN
+  ok     hover: put back down = a rejected takeoff
+  ok     hover: the wont-climb (or rejected-takeoff) verdict is on the record
+  ok     hover: down and stopped inside 150 s — the donor hangs here forever
+-- CARD: the stock build, asked for 70 m and 25 m/s --
+   (flown in another shard)
+-- FAST: the stock build, asked for 50 m/s it does not have --
+   (flown in another shard)
+-- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
+  ok     good: no NaN
+  ok     good: full stop inside 440 s
+  ok     good: outcome is completed
+  ok     good: no rejection and no giving up on a sound aeroplane
+  ok     good: the landing run came back (227 m)
+  ok     good: touched within 200 m of the aim (72 m)
+  ok     good: a landing, not an arrival (0.62 m/s)
+   77.5s vx-climb — ground ahead above the aeroplane — climbing at Vx 24.3 m/s until clear
+   second leg: TAXI STOP HOLD ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED | completed at 433 s
+  ok     again: a second leg was flown from the stopped pose
+  ok     again: it taxied (the turn-around) to a hold before rolling
+  ok     again: the second circuit completes inside 560 s
+  ok     again: no rejection and no lost taxi on the turn-around
+-- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
+   (flown in another shard)
+-- TRIKE: the stock build on a nosewheel --
+   (flown in another shard)
+-- TRIKE-XWIND: the user's pusher across 2 m/s --
+   roll: pursuit 3.1 deg, 0 rudder reversals, bank 1.3 deg on the ground, lift-off -0.5 m off the centreline after 113 m of a 115 m sheet
+  ok     trike-xwind: the pusher completes its circuit across the wind
+  ok     trike-xwind: the roll holds its pursuit line (3.1 deg, bound 12)
+  ok     trike-xwind: no rudder limit cycle on the roll (0 reversals past 0.2, bound 4)
+  ok     trike-xwind: wings level on three wheels (1.3 deg of bank on the ground, bound 5)
+  ok     trike-xwind: lifts off near the centreline (-0.5 m, bound 5)
+  ok     trike-xwind: rotates, not floats (113 of 115 m sheet, bound 1.6x)
+-- FLAPS + STATUS: the ultralight fixture from the stand --
+   (flown in another shard)
+-- BOX: the modes as a device, over the pilot and over a hand --
+   (flown in another shard)
+-- LAND-WAY: the landing way the pilot would plan from here --
+   calm: from the +hdg end 1 (wind 0.0), from the -hdg end -1 (wind 0.0)
+   wind along hdg: from the +hdg end -1 (wind 8.0), from the -hdg end -1 (wind 8.0)
+   wind against hdg: from the +hdg end 1 (wind 8.0), from the -hdg end 1 (wind 8.0)
+  ok     LAND-WAY: landWayFrom answers { u (unit), way +-1 along the runway heading, why } from both ends
+  ok     LAND-WAY: asking changes nothing (dirWhy, phase, verdicts as they were)
+  ok     LAND-WAY: 8 m/s down the runway - both ends answer into the wind
+  ok     LAND-WAY: no aerodrome or no point - null
+   finalFrom calm: way 1 aim -125,0 (-395 m along from the centre) aimY 1 gs 5.8 % | way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 %
+   finalFrom wind along hdg: way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 % | way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 %
+  ok     FINAL-FROM: { u, way, why, aim, aimY, gs, dIaf } - the way landWayFrom gives, a finite aim, a slope in 2-30 %, the IAF out
+  ok     FINAL-FROM: the aim is on the centreline through the field, inside the strip
+  ok     FINAL-FROM: asking plans nothing (frame, aim, slope, plan, approach as they were; nothing said)
+-- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
+   (flown in another shard)
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+[stderr]
+SHARD 1/3: 4 of 13 heavy jobs
+--- shard 2/3 (289.6 s) ---
+-- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
+   (flown in another shard)
+-- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
+   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
+  ok     stance: the airframe was pitched onto its third wheel
+  ok     stance: the short leg keeps its direction
+  ok     stance: the short leg stays under a fifth of strain
+  ok     stance: the level drop is worse than the stance on the same build
+-- HOVER: rotax582 + 360 kg cargo --
+   (flown in another shard)
+-- CARD: the stock build, asked for 70 m and 25 m/s --
+   0s card-clamped — speed 25.0 m/s asked, 25.5 m/s flown (92 km/h) — not slower than the approach, not absurd
+  ok     card: the carded circuit completes
+  ok     card: the ask is on the report, unclamped
+  ok     card: held the asked altitude (78 m of 70)
+  ok     card: held the asked speed (25.5 m/s of 25)
+-- FAST: the stock build, asked for 50 m/s it does not have --
+   (flown in another shard)
+-- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
+   (flown in another shard)
+-- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
+   190.4s vx-climb — ground ahead above the aeroplane — climbing at Vx 24.3 m/s until clear
+   landed along [1,0] in 544 s
+  ok     wind: the windy circuit completes
+  ok     wind: the landing is INTO the wind
+  ok     wind: touched within 200 m of the aim (51 m)
+-- TRIKE: the stock build on a nosewheel --
+   (flown in another shard)
+-- TRIKE-XWIND: the user's pusher across 2 m/s --
+   (flown in another shard)
+-- FLAPS + STATUS: the ultralight fixture from the stand --
+   51.6s vx-climb — ground ahead above the aeroplane — climbing at Vx 18.5 m/s until clear
+   flap at the flare 1.00 | roll status: accelerating to rotation speed [RWY PITCH SET]
+  ok     flaps: the flapped build completes from the stand
+  ok     flaps: the flare flies the build's own landing flap (1.00 of 1.00)
+  ok     status: the roll says its goal and its conditions (airspeed, runway left)
+  ok     status: the AFCS modes are annunciated
+-- BOX: the modes as a device, over the pilot and over a hand --
+   (flown in another shard)
+-- LAND-WAY: the landing way the pilot would plan from here --
+   (flown in another shard)
+-- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
+   stock Cub (GATE STOL's baseline lap): lift-off run 105.5 m, landing 93 m
+   STOL Cub:   completed, lift-off run 36.9 m, landing {"run":28,"sink":1.32,"V":11.2,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":25,"stopLeft":1047}, appr {"tq":"short","Vref":14.2,"aimIn":10,"gs":0.12,"stol":true}, dep {"technique":"short","Vx":16.5,"runNeed":52,"len":1100,"surface":0,"stol":true}
+  ok     STOL: the showcase flies the STOL law - the plan says so, landed first time
+  ok     STOL: the approach slope 6.8 deg (gsStol 0.12 = 6.8 deg)
+  ok     STOL: a three-point touch at the stall (11.2 m/s for a Vs0 of 11.80, three true) and not hard (1.32 m/s, 1.6 at most)
+  ok     STOL: the landing roll 28 m, at most 0.60 x the stock Cub's 93 m
+  ok     STOL: on the aim (15 m past it, 30 m at most)
+  ok     STOL: the lift-off run 36.9 m under 0.6 x the stock Cub's 105.5
+   [STOL part: 57 s wall]
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+[stderr]
+SHARD 2/3: 4 of 13 heavy jobs
+[run_gates] 4/5 jobs done · running SLOPE 188 s
+=== SLOPE ===
+SLOPE: the motorglider (105 nodes) at tw_ski (rows 1-3 on its ground without the micro), grass Crr 0.05; steep station s -13.150000000000006 grade 11.22 %, mild station s -64.85 grade 2.92 %
+  ok   0 the stations: a steep one over Crr and a mild one under it - steep 11.22 %, mild 2.92 %
+  ok   1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.463 m/s2, the law 0.461 (0.3 %), 27.9 m in 10 s
+  ok   2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.629 m/s2, the law -1.629 (0.0 %)
+  ok   2 it stops and rolls back down - vAlong at 8 s -3.28 m/s
+  ok   3 parked on 2.9 % (under Crr), no brake: it stays - 0.08 cm in 2-10 s (0.00 cm in 6-10 s)
+  ok   1b the free roll on the real strip (its micro): it rolls, the bumps cost 0.001-0.006 of Crr on top (measured 0.0038) - Crr paid 0.0538 (grass 0.05, bumps +0.0038), 27.1 m in 10 s, the station 11.39 %
+  ok   2b pushed uphill on the real strip: the bumps cost 0.001-0.006 of Crr on top (measured 0.0042), it rolls back - Crr paid 0.0542 (bumps +0.0042), vAlong at 8 s -3.15 m/s
+  ok   3b parked on the real strip at 3.0 % (under Crr), no brake: it settles (6-10 s under 2 cm; measured 0.87 cm, 3.22 cm in 2-10 s) - 0.87 cm in 6-10 s (3.22 cm in 2-10 s: the settle into the bumps)
+  ok   4 parked on ~9 % with the brakes on: it holds - 0.42 cm in 2-10 s (0.12 cm in 6-10 s)
+  ok   5 parked across ~9 %, no brake: the side grip holds - 1.33 cm across the wheels in 2-10 s (rolled -3.68 cm along them, 3.91 cm in all)
+  ok   5 parked across ~9 %, no brake: it settles - 0.50 cm in 6-10 s
+11 checks, 0 failed
+GATE SLOPE: PASS
+=== APSMOOTH ===
+APSMOOTH - the game's flight, the game's day; thresholds: roll <= 6 deg (tail-up to lift-off), air (expert) <= 10 deg, level h rms <= 5 m (from the capture; past the plan <= 10 m), hands <= 15 /min, touch <= 1.35 Vs
+  ok   cub expert         roll   1.0 deg (tail-up -> lift-off) | air 15 s   0.6 deg
+  ok   cub club           roll   1.0 deg (tail-up -> lift-off) | air 15 s   0.8 deg (KNOWN: the persona air weave)
+  ok   cub student        roll   0.9 deg (tail-up -> lift-off) | air 15 s   1.5 deg (KNOWN: the persona air weave)
+  ok   cub level          HOME,w3: completed, h rms 1.52 m (peak 5), hands da/dr/de 3.07/4.91/3.99 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.35 s (worst 7.91 m; closing judged), past the plan 0.89 m (<= 10)
+  ok   jodel expert       roll   0.5 deg (tail-up -> lift-off) | air 15 s   1.3 deg
+  ok   jodel club         roll   0.6 deg (tail-up -> lift-off) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  ok   jodel student      roll   0.5 deg (tail-up -> lift-off) | air 15 s   2.3 deg (KNOWN: the persona air weave)
+  ok   jodel level        HOME,HOME: completed, h rms 1.03 m (peak 4.99), hands da/dr/de 2.39/2.39/1.2 /min, touch 1.06 Vs, go-arounds 0 | before the capture 52.25 s (worst 121.94 m; closing judged), past the plan 0.66 m (<= 10)
+  ok   c172 expert        roll   3.5 deg (whole roll) | air 15 s   1.2 deg
+  ok   c172 club          roll   3.6 deg (whole roll) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  ok   c172 student       roll   3.6 deg (whole roll) | air 15 s   3.0 deg (KNOWN: the persona air weave)
+  ok   c172 level         HOME,w3: completed, h rms 1.26 m (peak 4.98), hands da/dr/de 3.8/6.22/3.46 /min, touch 1.12 Vs, go-arounds 0 | before the capture 4.05 s (worst 13.47 m; closing judged), past the plan 4.65 m (<= 10)
+  ok   rufus expert       roll   0.6 deg (tail-up -> lift-off) | air 15 s   4.2 deg
+  ok   rufus club         roll   0.6 deg (tail-up -> lift-off) | air 15 s   5.0 deg (KNOWN: the persona air weave)
+  ok   rufus student      roll   0.6 deg (tail-up -> lift-off) | air 15 s   7.0 deg (KNOWN: the persona air weave)
+  ok   rufus level        HOME,w3: completed, h rms 0.76 m (peak 4.99), hands da/dr/de 4.65/5.97/2.32 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.72 s (worst 9.57 m; closing judged), past the plan 0.62 m (<= 10)
+  ok   mosquito expert    roll   1.1 deg (tail-up -> lift-off) | air 15 s   1.6 deg
+  ok   mosquito club      roll   1.0 deg (tail-up -> lift-off) | air 15 s   1.8 deg (KNOWN: the persona air weave)
+  ok   mosquito student   roll   1.3 deg (tail-up -> lift-off) | air 15 s   1.9 deg (KNOWN: the persona air weave)
+  ok   mosquito level     HOME,w3: completed, h rms 0.96 m (peak 4.99), hands da/dr/de 4.77/4.77/4.47 /min, touch 1.34 Vs, go-arounds 0 | before the capture 18.45 s (worst 111.52 m; closing judged), past the plan 1.62 m (<= 10)
+  INFO jodel HOME,w2      (w2 into the tailwind): completed, h rms 3.24 m, hands da/dr/de 4.72/5.9/2.95 /min, go-arounds 0, touch 1.09 Vs (never judged)
+GATE APSMOOTH: PASS
+
+──────── summary ────────
+PILOT     PASS   312.9 s  [3 shards]
+SLOPE     PASS   208.3 s
+APSMOOTH  PASS  1871.4 s
+total           2392.6 s
+wall            2392.6 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-23T10:00:43Z

@@ -8,3 +8,5 @@ card_L01.log: HEAD 1c9c5bc4399f985fefa7377e210c09844158b615, checked; nproc 4, l
 CORRECTION (WORKER-2, A0 Assist's own words): only the job file's lines 3 and 4 here; lines 1-2 (TAKEOFF..ROUTE, PILOTMATRIX..TOW) go to WORKER-6c. Line 1 had been started at 08:03:28Z on the card and was stopped at 0/13 jobs done (~1 min): its log is not in this branch and nothing of it was pushed.
 card_L03.log: HEAD 1c9c5bc4399f985fefa7377e210c09844158b615, checked; nproc 4, loadavg 1.32 0.91 0.43 2/157 942; start 2026-12-23T08:04:28Z
 card_L03.log: end 2026-12-23T09:20:33Z
+card_L04.log: HEAD 1c9c5bc4399f985fefa7377e210c09844158b615, checked; nproc 4, loadavg 1.33 1.89 1.96 2/153 1748; start 2026-12-23T09:20:50Z
+card_L04.log: end 2026-12-23T10:00:43Z
