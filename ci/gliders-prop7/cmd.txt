@@ -1,0 +1,1 @@
+mkdir -p ci/gliders-prop7; node tools/glider_prop.js archae --near 2>&1 | tee ci/gliders-prop7/near.log | cut -c1-260

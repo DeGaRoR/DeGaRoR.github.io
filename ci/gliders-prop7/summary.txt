@@ -1,0 +1,27 @@
+DONE - gliders-prop7 (* Game, USER-ASKED, WS-524), 375c709713557f03c9fe696f93f4ab3d5a95301c. near.log whole (24 lines).
+
+stdout (word for word, lines cut at 260 as sent):
+DISC archae cw_propD 0.95 engY -0.290: drawn radius 0.475 m (D 0.950), hub x 0.000 y -0.033 z 0.424, blades fore-aft 0.389..0.458
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+  NEAR eng/edEng                               0.617 m at -0.000 -0.010 1.040  5896 tris  <edEng<cageLayer:eng
+  NEAR eng/edSpinner                           0.028 m at 0.000 -0.033 0.395  1520 tris  <edSpinner<edEng<cageLayer:eng
+  NEAR wing/cageLayer:wing                     0.966 m at 0.000 0.499 1.229  2454 tris  <cageLayer:wing
+  NEAR wing/edSurf_flapR                       1.058 m at 0.289 0.589 1.230  318 tris  <edSurf_flapR<cageLayer:wing
+  NEAR wing/edHinge_flapR_metal                1.171 m at 0.399 0.583 1.336  2728 tris  <edHinge_flapR_metal<edSurf_flapR<cageLayer:wing
+  NEAR wing/edSurf_flapL                       1.058 m at -0.289 0.589 1.230  318 tris  <edSurf_flapL<cageLayer:wing
+  NEAR wing/edHinge_flapL_metal                1.184 m at -0.435 0.584 1.335  2728 tris  <edHinge_flapL_metal<edSurf_flapL<cageLayer:wing
+  NEAR hangMast/hangMast                       0.942 m at -0.000 -0.227 1.346  540 tris  <hangMast<cageLayer:hangMast
+  NEAR hangMast/hangMastJoint                  1.011 m at -0.000 0.501 1.282  360 tris  <hangMastJoint<cageLayer:hangMast
+  NEAR hangMast/hangKeel                       1.142 m at 0.000 -0.149 1.560  896 tris  <hangKeel<cageLayer:hangMast
+  NEAR hubSocket/rodHubSocket                  1.163 m at -0.000 0.505 1.455  192 tris  <rodHubSocket<cageLayer:hubSocket
+  NEAR hubSocket/rodHubRing                    0.953 m at -0.000 0.503 1.211  864 tris  <rodHubRing<cageLayer:hubSocket
+  NEAR gear/edWheelR                           0.847 m at 0.000 -0.352 1.208  1920 tris  <edWheelR<cageLayer:gear
+  NEAR gear/edWheelR                           0.875 m at -0.017 -0.363 1.234  384 tris  <edWheelR<cageLayer:gear
+  NEAR gear/edWheelR                           0.889 m at 0.005 -0.388 1.238  1704 tris  <edWheelR<cageLayer:gear
+  NEAR gear/edWheelR                           1.054 m at -0.001 -0.314 1.439  84 tris  <edWheelR<cageLayer:gear
+  NEAR gear/edLegR                             0.938 m at -0.030 -0.191 1.348  136 tris  <edLegR<cageLayer:gear
+  (drive) eng/edSpinner                        radial -0.475 at y -0.033 z 0.395   INSIDE THE DISC: gap -0.034 at x -0.035 y -0.033 z 0.423
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.508 z 0.424):
+  on the skid (the run):  0.135 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 7.1 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.121 m over its bottom)
+  tail down (rotation):   -0.201 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
