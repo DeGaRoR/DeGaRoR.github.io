@@ -1,6 +1,6 @@
-2026-12-23T05:35:28Z
-RUNNING: pl-aero-g1: rerun batch 01 of 10 (96 of 456 core gates have a verdict; pushed 8373a14b5) | gliders-lam2 since 05:26Z (USER-ASKED, c05cd1f60; each gate alone with --jobs=1 as sent) | gliders-fix7's rest since 05:26Z (ls4 cartow, ls4 winch, winch card) | gliders-roll1 (USER-ASKED, 2114951e9) starting now | after lam2: lam1's master-side 5 cut gates alone, no cap | DONE since: gliders-trial1 d84120fba, gliders-lam1 partial 3d45a8b3a (the job's 2400 s cap cut both sides: DRAG PASS both, 5 NO VERDICT both), gliders-strip2 52d39b117 (strip1 void per its owner) | DROPPED at their owners' word: ws550-1 (A0 moved it; its pending helper archived, nothing pushed), heat-impact-6 (moved to WORKER-4) | ON HELPERS: cards-ma4 ; cards-mb4
-QUEUE PLACES: 1 pl-aero-g1 rest (here) / 2 gliders-lam2 / 3 gliders-roll1 / 4 gliders-fix7 rest / 5 lam1 master cut gates / 6 heads-3 (after pl-aero-g1; A = 5f5348da0) / 7 cards-a4 rerun DERIVED,OPENORDER (after heads-3) / helpers: cards-ma4, cards-mb4
+2026-12-23T05:52:00Z
+RUNNING: pl-aero-g1: rerun batch 01 of 10 (96 of 456 core gates have a verdict; pushed 8373a14b5) | gliders-lam2 since 05:26Z (USER-ASKED, c05cd1f60; each gate alone, --jobs=1 as sent; DRAG PASS, DESIGNCHECK FAIL so far) | after lam2: lam1's master-side 5 cut gates alone, no cap | DONE since: gliders-roll1 0e675b120, gliders-fix7 e368a4d1a (WINCH card PASS; ls4 gear breaks in the roll-out), gliders-trial1 d84120fba, gliders-lam1 partial 3d45a8b3a, gliders-strip2 52d39b117 | DROPPED at their owners' word: ws550-1 (helper archived, nothing pushed), heat-impact-6 (moved to WORKER-4) | ON HELPERS: cards-ma4 ; cards-mb4
+QUEUE PLACES: 1 pl-aero-g1 rest (here) / 2 gliders-lam2 / 3 lam1 master cut gates / 4 heads-3 (after pl-aero-g1; A = 5f5348da0) / 5 cards-a4 rerun DERIVED,OPENORDER (after heads-3) / helpers: cards-ma4, cards-mb4
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
