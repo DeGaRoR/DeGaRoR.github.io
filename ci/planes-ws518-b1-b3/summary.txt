@@ -1,4 +1,4 @@
-IN PROGRESS — JOB planes-ws518-b1 batch 3, ref 212015fd840ef0dfc7a92f7be92c7afc028c462a. 37 PASS, 7 FAIL, 30 PENDING (rows = gates and shards; part B = the 3 DERIVED shards re-run alone).
+IN PROGRESS — JOB planes-ws518-b1 batch 3, ref 212015fd840ef0dfc7a92f7be92c7afc028c462a. 48 PASS, 11 FAIL, 18 PENDING (rows = gates and shards; part B = the 3 DERIVED shards re-run alone).
 Verdict = each gate's / shard's own GATE line. THROW, kill or missing GATE line = NO VERDICT; timeout = CUT.
 
 gate/shard                | verdict | its own GATE line
@@ -44,21 +44,24 @@ MISSIONFEAS               | FAIL | GATE MISSIONFEAS: FAIL (2)
 MISSIONS                  | PASS | GATE MISSIONS: PASS
 MUDCOAT                   | PASS | GATE MUDCOAT: PASS
 NACLAG                    | PASS | GATE NACLAG: PASS
-NAMES                     | PENDING | (no section in run.log)
-NEWPLANE                  | PENDING | (no section in run.log)
-OPENORDER                 | PENDING | (no section in run.log)
-PERFBENCH                 | PENDING | (no section in run.log)
-PHONEFX                   | PENDING | (no section in run.log)
-PHONETRIP                 | PENDING | (no section in run.log)
-PILLAR                    | PENDING | (no section in run.log)
+NAMES                     | PASS | GATE NAMES: PASS
+NEWPLANE                  | PASS | GATE NEWPLANE: PASS
+OPENORDER/0 of 4          | FAIL | GATE OPENORDER: FAIL (2)
+OPENORDER/1 of 4          | FAIL | GATE OPENORDER: FAIL (3)
+OPENORDER/2 of 4          | FAIL | GATE OPENORDER: FAIL (2)
+OPENORDER/3 of 4          | FAIL | GATE OPENORDER: FAIL (1)
+PERFBENCH                 | PASS | GATE PERFBENCH: PASS
+PHONEFX                   | PASS | GATE PHONEFX: PASS
+PHONETRIP                 | PASS | GATE PHONETRIP: PASS
+PILLAR                    | PASS | GATE PILLAR: PASS
 PILOT/0 of 3              | PASS | GATE PILOT: PASS
 PILOT/1 of 3              | PASS | GATE PILOT: PASS
 PILOT/2 of 3              | PASS | GATE PILOT: PASS
-PILOTCANFLY               | PENDING | (no section in run.log)
-PLANEFICHE                | PENDING | (no section in run.log)
-PLANELISTS                | PENDING | (no section in run.log)
-POD                       | PENDING | (no section in run.log)
-PRICE                     | PENDING | (no section in run.log)
+PILOTCANFLY               | PASS | GATE PILOTCANFLY: PASS
+PLANEFICHE                | PASS | GATE PLANEFICHE: PASS
+PLANELISTS                | PASS | GATE PLANELISTS: PASS
+POD                       | PASS | GATE POD: PASS
+PRICE                     | PASS | GATE PRICE: PASS
 PROCURE                   | PENDING | (no section in run.log)
 PROFILE                   | PENDING | (no section in run.log)
 PROPCLEAR                 | PENDING | (no section in run.log)
@@ -296,6 +299,26 @@ FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-l
 -- MISSIONFEAS --
 FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
   FAIL 3d ...and stops on the stand  (913.6 m)
+-- OPENORDER/0 of 4 --
+  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+-- OPENORDER/1 of 4 --
+  FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 53 Ruckus Solo 103: the same after the page's own and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+-- OPENORDER/2 of 4 --
+  FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+  FAIL 102 Beaver: the same after PC-6 on Wiplines and after Christen Eagle - spec 1, errors 0, notes 0, drawn 2 differ
+-- OPENORDER/3 of 4 --
+  FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+-- PERFBENCH --
+FAIL 1 the game menu's row "Benchmark"
+  FAIL 1 the resume disarms first (a reload in the run starts nothing)
+  FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+  FAIL 2 until.stoppedAt: STOPPED on that strip
+  FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+  FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+  FAIL 6 cold AND warm: a second launch with the cache kept
 
 ==== totals ====
-PASS: 37, FAIL: 7, PENDING: 30  (74 rows)
+PASS: 48, FAIL: 11, PENDING: 18  (77 rows)
