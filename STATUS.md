@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 15:55Z
+# WORKER-2 status, 2026-12-23 16:05Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -838,6 +838,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws550-4 DONE 15:24 here: claude/ci-results-ws550-4. e5ca41683: PLANEFICHE now PASS (the WS-550 certificate row gone); 9 of 11 PASS; PLANELISTS ('fleet: a list tile opens through the garage (openListed), behind the spinner') and CANDIDATES ('fleet: the Fleet's pool tiles open the candidate') still FAIL on the branch and PASS on master 8dec759d6 = still BRANCH ONLY. fleet --selftest 0
 - reds-ws582-1 (* A0 REDS, WS-582: 4 specs through the page's load door, 40 single-knob _arch_check A/Bs, 4 page births flown; no build) STARTED 15:35 here in the side worktree. ~44 arch runs of ~3-5 min won't fit one 2 h task, so run3.sh's own commands in 3 parts (A: page birth + diffs + da62 twinBush pushPull; B: skymaster mw5 pittsAlike; C: p38 fourEngine + page births flown + END 0), push after each. zones-full-1 L02 meanwhile in the main lane. Out claude/ci-results-reds-ws582-1
 - ws550-5 (* Planes fleet fixes: PLANELISTS + CANDIDATES re-pinned by their owner on claude/planes-ws550-3 6fdf9cf21; checked: only _planelists_check.js and _candidates_check.js changed since e5ca41683, +6/-2; 5 gates --jobs=1) STARTED 15:55 here in a throwaway worktree (both lanes busy). (A first start at 15:4x was launched by mistake outside the task system; I stopped it within seconds and removed its worktree; nothing pushed.) Out claude/ci-results-ws550-5
+- ws550-5 DONE 16:04 here: claude/ci-results-ws550-5. 6fdf9cf21: PLANELISTS, FLEET, PLANEFICHE, COMMITHYGIENE PASS; CANDIDATES FAIL, branch only (master PASS), now on its own self-test: 'selftest the candidate opened without its reference: GREEN - the check is inert' (the re-pin made that row inert); the ws550-4 row is gone
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -846,6 +847,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| ws550-5 | 16:04 | end | DONE ws550-5 (* Planes fleet fixes): claude/planes-ws550-3 6fdf9cf21 (built in the tree only, never committed) vs master 8dec759d6 (its committed build, only for gates red on the branch), --jobs=1; branch: HEAD 6fdf9cf2198e9ad96f6f036934b7187ab14c886c, checked; build exit 0 (in the tree only; never committed or pushed); branch gates exit 1, wall 280 s (124 = cut at 4000 s); red or no verdict on the branch: CANDIDATES; master: HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked; master gates (CANDIDATES) exit 0, wall 252 s (its committed build); gate             / branch                   /  |
 | ws550-4 | 15:24 | end | DONE ws550-4 (* Planes fleet fixes): claude/planes-ws550-3 e5ca41683 (built in the tree only, never committed) vs master 8dec759d6 (its committed build, only for gates red on the branch), --jobs=1; branch: HEAD e5ca41683acf8ac5d50c880e0e43010cda66533a, checked; build exit 0 (in the tree only; never committed or pushed); fleet --selftest exit 0; branch gates exit 1, wall 998 s (124 = cut at 4000 s); red or no verdict on the branch: PLANELISTS,CANDIDATES; master: HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked; master gates (PLANELISTS,CANDIDATES) exit 0, wall 292 s (its committed build); |
 | zones-full-1/L01 | 15:30 | end |  |
 | ws550-3/m2 | 14:58 | end |  |
