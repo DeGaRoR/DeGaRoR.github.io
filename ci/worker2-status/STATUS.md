@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 01:13Z
+# WORKER-2 status, 2026-12-23 01:18Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -702,6 +702,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-skisnow-2 DONE on HELPER-A (A0, release-critical): claude/ci-results-a0-skisnow-2 25bc2c2f2, PASS 8 / FAIL 0 / NO VERDICT 0, nproc 4, nothing else running. SKIS PASS on CARD 7187fb26c and MASTER 8dec759d6; SNOWMUDFX PASS x3 each, interleaved. Plain run_gates prints no cost numbers, so A added a labelled SUPPLEMENT (the gate file's own --show, 3x per side, ci/a0-skisnow-2/show/, all PASS; gate file byte-identical both sides). Powder take-off median/p99 us (bound p99 < 1000): CARD 125/674, 93/594, 108/661; MASTER 150/722, 119/628, 92/553. Mud: CARD 50/528, 55/593, 75/655; MASTER 84/491, 78/514, 71/458. No FAIL rows
 - car1-a DONE 01:13 (* Garage, WS-531): claude/ci-results-car1-a c083322fa. Branch 2fe53f33d: DRIVE-TRIP FAIL, VEHICLE PASS, TOW FAIL, TRAILER PASS. Master 8dec759d6: DRIVE-TRIP PASS, VEHICLE PASS, TOW FAIL, TRAILER PASS. Branch's own red row: TRIP (the body's corners off the road 1.52 m at most, 29 corner-samples past 0.3 m, worst at -3275, -8902; master 0.45 m, 3 samples). TOW's ALTIPORT (landed OFF Glider Field) and PERF (glider frame 9.974 ms with the line, master 8.594) red on both. LANE ok on the branch (0.00 m median, 91 % within 0.3 m); master prints no LANE row. PLAIN, RUNWAY, CARPLACES ok both. heatadv-1 STARTED 01:13
 - * Pilot: tracecert-m (22 gates on master 8dec759d6, whole log, each gate's wall time) sent to HELPER-A (idle), split into lines of a few gates so the 2 h cap can't lose a batch; out claude/ci-results-tracecert-m
+- * A0 REDS: reds-pilotpage-1 (PILOTPAGE alone on master 8dec759d6, --jobs=1; note.txt with free -m and Chromium version if 'no page target' again) sent to HELPER-G (idle); out claude/ci-results-reds-pilotpage-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
