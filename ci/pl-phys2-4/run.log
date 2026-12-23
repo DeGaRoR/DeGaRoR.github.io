@@ -23,3 +23,15 @@ GATE SNAPSAME SELFTEST: PASS
 ##### step 5: cd flyDiy && node tools/perf/phys2_ident.js /tmp/coreA.js /tmp/hostA.js (02:36:05)
 IDENT TRACE cub    2512 chars
 IDENT HOST  cub    A HASH 7f7bdb5c phase DOWNWIND cg -1534.255900,302.681495,555.151475 | B HASH 7f7bdb5c phase DOWNWIND cg -1534.255900,302.681495,555.151475
+IDENT TRACE ls4    1001 chars
+IDENT HOST  ls4    A HASH 1db27228 phase STOPPED cg 1.708585,0.521571,-0.049415 | B HASH 1db27228 phase STOPPED cg 1.708585,0.521571,-0.049415
+IDENT TRACE dc3    2572 chars
+IDENT HOST  dc3    A HASH 1bfb762a phase DOWNWIND cg -710.264261,305.695400,1799.682255 | B HASH 1bfb762a phase DOWNWIND cg -710.264261,305.695400,1799.682255
+##### RESUMED after a container restart at ~02:52Z (step 5 was cut at its start; steps 1-4 kept above; the base /tmp/phys2A, /tmp/coreA.js and /tmp/hostA.js and this worktree survived on disk) (02:54:04)
+##### step 5: cd flyDiy && node tools/perf/phys2_ident.js /tmp/coreA.js /tmp/hostA.js (02:54:04)
+IDENT TRACE cub    2512 chars
+IDENT HOST  cub    A HASH 7f7bdb5c phase DOWNWIND cg -1534.255900,302.681495,555.151475 | B HASH 7f7bdb5c phase DOWNWIND cg -1534.255900,302.681495,555.151475
+IDENT TRACE ls4    1001 chars
+IDENT HOST  ls4    A HASH 1db27228 phase STOPPED cg 1.708585,0.521571,-0.049415 | B HASH 1db27228 phase STOPPED cg 1.708585,0.521571,-0.049415
+IDENT TRACE dc3    2572 chars
+IDENT HOST  dc3    A HASH 1bfb762a phase DOWNWIND cg -710.264261,305.695400,1799.682255 | B HASH 1bfb762a phase DOWNWIND cg -710.264261,305.695400,1799.682255
