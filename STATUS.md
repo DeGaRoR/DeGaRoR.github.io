@@ -2,8 +2,8 @@
 
 - updated: 2026-12-23T21:20:41Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: none
-- last progress: 2026-12-23T21:20:41Z size-a finished
+- running: ws563-e (* Garage (WS-563, a re-run of WATERTANK and COOL after ws563-d); ref af9de7696)
+- last progress: 2026-12-23T21:20:41Z ws563-e: ready, gates next
 
 ## Queue (in order)
 
