@@ -3,3 +3,7 @@ PROBE: bash /tmp/reds-bis/p_rt.sh
 BAD end 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 probe exit 1
 GOOD candidate 4162234b1cae1a1ed91526ac5019a6035a3f330e probe exit 1
 GOOD candidate c956af2e7803 probe exit 1
+GOOD candidate 6c43b5db8a6f probe exit 0
+== stage 1: first-parent 6c43b5db8a6f..8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+Bisecting: 242 revisions left to test after this (roughly 8 steps)
+[23d8eeab228c3854806bfc1f0dcfab2c38f643c5] LOG-CENSUS: every 10 s, one frame's draws, triangles and geometry/texture bytes per owner, the shadow pass apart (a 'census' event; ?reccensus=0 off) - the user's ask: the log names the culprit, not only the situation
