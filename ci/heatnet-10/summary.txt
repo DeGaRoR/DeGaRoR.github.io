@@ -1,4 +1,4 @@
-COUNTS 30 PASS / 0 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 413 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 36 PASS / 0 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 407 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -60,12 +60,18 @@ HYPOT            line5  PASS
     GATE HYPOT: PASS
 BEAMSIMD         line5  PASS
     GATE BEAMSIMD: PASS
-SUBSTEP          line6  PENDING
-PACE             line6  PENDING
-FLIGHTREC        line6  PENDING
-BOOMBOX          line6  PENDING
-MIXLEAD          line6  PENDING
-DAY              line6  PENDING
+SUBSTEP          line6  PASS
+    GATE SUBSTEP: PASS
+PACE             line6  PASS
+    GATE PACE: PASS
+FLIGHTREC        line6  PASS
+    GATE FLIGHTREC: PASS
+BOOMBOX          line6  PASS
+    GATE BOOMBOX: PASS
+MIXLEAD          line6  PASS
+    GATE MIXLEAD: PASS
+DAY              line6  PASS
+    GATE DAY: PASS
 CLOCK            line7  PENDING
 CLOCKBAKE        line7  PENDING
 CLIMATE          line7  PENDING

@@ -302,32 +302,64 @@
  {
   "id": "SUBSTEP",
   "line": 6,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SUBSTEP: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PACE",
   "line": 6,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PACE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "FLIGHTREC",
   "line": 6,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FLIGHTREC: PASS"
+  ],
+  "rows": [
+   "PASS   a session with a 150 ms freeze, 4 s at 20 fps climbing, a 40 fps taxi, a 1.2 s task: frame100 FAIL, slow3s FAIL, stand50 PASS, taxi50 FAIL, task1s FAIL"
+  ]
  },
  {
   "id": "BOOMBOX",
   "line": 6,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE BOOMBOX: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "MIXLEAD",
   "line": 6,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE MIXLEAD: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DAY",
   "line": 6,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DAY: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CLOCK",
