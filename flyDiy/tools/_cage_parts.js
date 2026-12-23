@@ -1024,7 +1024,9 @@ const CAGE_PARTS = [
       // then the detail and the accessories; the fuselage's own words where they mean the same: its 'frames'): the cowl's
       // groups in that order, the 'section at ...' groups named as the fuselage names its sections. The rows are as before
       // `cowlLoops/Ease/Bulge` -> `nose`: they loft the CAGE's nose cap, not this layer
-      ['fitted', ['cowlOn', 'fitNose', 'cowlGap']],
+      // (HEAT-NET H1b: cowlBodyGap, the on-body cowl's gap to its firewall, beside the off-body stand-off cowlGap - only one
+      // of the two shows for a mount; GATE PARTS: every row the editor renders is claimed by a part)
+      ['fitted', ['cowlOn', 'fitNose', 'cowlGap', 'cowlBodyGap']],
       ['length & size', ['cw_cowlLen', 'cw_aftW', 'cw_aftH', 'cw_taperW',
                   'cw_taperH', 'cw_lidRise']],
       ['firewall frame', ['cw_waist', 'cw_deckH', 'cw_keelH',

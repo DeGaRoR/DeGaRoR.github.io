@@ -37,7 +37,14 @@ if (process.argv.includes('--worker')) {
   let out;
   try {
     const r = require(path.join(T, '_load_build.js')).gameSpecFull(job.raw || JSON.parse(fs.readFileSync(path.join(ROOT, job.file), 'utf8')));
-    out = { h: crypto.createHash('sha1').update(JSON.stringify(r.spec)).digest('hex'), errors: r.errors || [],
+    // HEAT-NET ADVISORY (the user 23 Dec: "advisory only for now"): the keys this tree's cowl measures for the advisory air
+    // model alone (ring, band, gill plate) cannot come out of the BASE's cowl layer, which has no such measure - they leave
+    // both sides through the core's own genHeatAdviceOff, the function the certificate store's key drops them with (a no-op
+    // once GEN_RULES.heatNet decides: then they are the certificate's and count here). The list is pinned in 5 below.
+    const C = require(path.join(T, 'flight_core.js'));
+    const spec = r.spec && r.spec.cooling && typeof C.genHeatAdviceOff === 'function'
+      ? Object.assign({}, r.spec, { cooling: C.genHeatAdviceOff(r.spec.cooling) }) : r.spec;
+    out = { h: crypto.createHash('sha1').update(JSON.stringify(spec)).digest('hex'), errors: r.errors || [],
             carried: !!(r.spec && r.spec.cage && r.spec.cage.engUnits != null) };
   } catch (e) { out = { err: String(e.message || e).slice(0, 200) }; }
   process.stdout.write('\u0001' + JSON.stringify(out));
@@ -209,6 +216,34 @@ else {
     sp.cage = Object.assign({}, sp.cage, cage);
     return j;
   })() }));
+  // HEAT-NET ADVISORY: THE KEYS THE A/B LETS GO, BY NAME (A0 23 Dec: a gate must not follow a core mistake) - the ring, the
+  // gap's band, the gill plate, on the cowl and on each unit. The core's list must be exactly these and its function must
+  // drop exactly these, on a block that carries real keys beside them; a real key slipped into the list turns this red
+  {
+    const C = require(path.join(T, 'flight_core.js'));
+    const EXPECT = ['band', 'gillsPlate', 'ring'];
+    const probe = { face: 0.02, exit: 0.01, gills: 0.006, scoop: 0.003, ring: 0.03, band: 0.01, gillsPlate: 0.06,
+                    units: [{ face: 0.01, exit: 0.005, ring: 0.02, band: 0.004, gillsPlate: 0.03 }] };
+    const dropsOnly = () => {
+      if (typeof C.genHeatAdviceOff !== 'function' || !Array.isArray(C.GEN_HEAT_ADVICE_KEYS)) return false;
+      const o = C.genHeatAdviceOff(probe), gone = (b, ob) => Object.keys(b).filter(k => k !== 'units' && !(k in ob)).sort().join();
+      return C.GEN_HEAT_ADVICE_KEYS.slice().sort().join() === EXPECT.join()
+        && gone(probe, o) === EXPECT.join() && gone(probe.units[0], o.units[0]) === EXPECT.join();
+    };
+    const okList = dropsOnly();
+    check(okList, '5 the A/B leaves out only the advisory air model\'s measured keys (' + EXPECT.join(', ') + '), on the cowl and each unit - the core\'s list is exactly these',
+      'the core: ' + (Array.isArray(C.GEN_HEAT_ADVICE_KEYS) ? C.GEN_HEAT_ADVICE_KEYS.join(', ') : 'none'));
+    // NEGATIVE-VERIFIED: the face (a real inlet) slipped into the core's list turns the row above red - and a real face
+    // change would then hash the same on both sides, unseen by the A/B
+    let caught = false;
+    if (okList) {
+      C.GEN_HEAT_ADVICE_KEYS.push('face');
+      const blind = JSON.stringify(C.genHeatAdviceOff(probe)) === JSON.stringify(C.genHeatAdviceOff(Object.assign({}, probe, { face: 0.05 })));
+      caught = !dropsOnly() && blind;
+      C.GEN_HEAT_ADVICE_KEYS.pop();
+    }
+    check(caught && dropsOnly(), '5 NEG: the face added to the core\'s list turns the row above red (and would have hidden a real inlet change from the A/B); restored');
+  }
   // the base copies of E0's three layers
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'engunits_base_'));
   let baseOk = true;
