@@ -1,1 +1,22 @@
-RUNNING red-taxiclear-b (partial push)
+DONE red-taxiclear-b: TAXICLEAR FAIL
+HEAD 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35, checked
+job red-taxiclear-b gate TAXICLEAR
+end 2026-12-23T06:59:10Z exit 1
+B-side build: cd flyDiy && node tools/build.js in the worktree, uncommitted, NOT pushed; sha256 of built files:
+  bcb38230e5906d228175cb154859a8513a6ae5a08746b67c29909ff84994b3bc  index.html
+  5030283de2fbb27da38ec9a9687f1e5a004c5380de13fed022a94eb8acf4d5b9  dev.html
+  b58e4ce268a9dc790894bc383250f2f1a3da6242423b0ce7d7a1068a6c3dcf3a  sw.js
+  041f7226c21dafffa803b674829d15ac131a4c8b1a7fb1e8629da054c19d8132  version.json
+  d32e4de5b44c65000832516d4194dcd2051dafcd16c7772c88b7c9fe90ae636e  tools/flight_core.js
+  965f04ea66f79c3ba2fb4234ab888e1f4e52c78bb033346560d52d97694655c6  career_core.965f04ea.js
+  551be74d2c89e28d436964af38f02214f9637d43a877f9adde0e8582ac5b5654  route_draw.551be74d.js
+
+GATE lines (4 of 4 shards):
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: PASS
+
+red rows (word for word):
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)

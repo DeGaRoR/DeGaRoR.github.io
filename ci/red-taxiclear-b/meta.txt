@@ -1,1 +1,6 @@
-HEAD 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35, checked (pre-run)
+HEAD 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35, checked
+job red-taxiclear-b gate TAXICLEAR
+B side: reds helper tip, built in worktree (uncommitted, not pushed)
+cmd: cd flyDiy && node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=TAXICLEAR
+start 2026-12-23T06:44:07Z
+end 2026-12-23T06:59:10Z exit 1
