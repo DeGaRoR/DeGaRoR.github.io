@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T07:03:56Z (UTC)
+- updated: 2026-12-23T07:04:56Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-cut4-3 (* A0 Assist, cut 4; 4320f7a86; alone)
-- last progress: 2026-12-23T07:03:56Z a0-cut4-2 DONE: 14 red, all red on the base, nothing new
+- running: a0-cut4-3 (* A0 Assist, HOTFIX CANDIDATE a0-cut4 (cut 4 release); run by WORKER-6 itself; ref 4320f7a86, 25 lines, one lane)
+- last progress: 2026-12-23T07:04:56Z L06 done; rerun FARSLOTS
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut4-3 (* A0 Assist; 4320f7a86; built), from 07:02Z.
