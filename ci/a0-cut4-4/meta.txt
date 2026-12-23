@@ -40,3 +40,8 @@ commands as run, from flyDiy/, in order (a '#WITHHELD-ALL' line was not run):
     23	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
     24	#WITHHELD-ALL node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
     25	#WITHHELD-ALL node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
+UTC end: 2026-12-23T04:03:35Z
+re-runs (README: OOM / no GATE line): none needed - every gate printed its GATE line
+extra re-run: REALREFS alone --jobs=1 after 'git fetch --depth 1 origin claude/cessna-final:refs/remotes/origin/claude/cessna-final' in this checkout -> PASS (rerun-REALREFS.log); the list's FAIL kept
+base 8dec759d6: every red gate had full logs on exactly 8dec759d6 (named per gate in summary.txt); no base run needed here
+watchdog: no chrome process seen under any gate
