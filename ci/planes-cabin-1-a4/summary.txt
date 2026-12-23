@@ -1,5 +1,5 @@
 IN PROGRESS - JOB planes-cabin-1-a4 (5612afd65adce5abc8e7f7bb6348f7a50dc4d0b6, claude/planes-cabin-1 = claude/ready/planes-cabin-1-1), the WS-518 81-gate list (77 run by run_gates, CARDS's node part alone, 3 SKIPPED-BROWSER). Run alone on WORKER-9's box, in three parts: a worker restart rebooted the box at ~03:16Z with the first run at 50/113 jobs, and only STOL, GEN, PILOT had printed (run_part1.log). Part 2 (run_part2.log) re-ran the other 73 gates but DERIVED, at --jobs=2; part 3 (run_part3.log) ran DERIVED beside part 2 at --jobs=2, through a copy of run_gates with the per-job timeout raised to 10800 s (shared cores; a shard is never cut early). Verdicts only from each gate's own GATE line (every shard).
-Master side = planes-ws518-m1 (8dec759d6, the same 77), run on a WORKER-9 helper: its run.log from claude/ci-results-planes-ws518-m1 @ bac7736e5 - IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 77 PASS, 17 FAIL, 2 PENDING, 1 3, 3 SKIPPED-BROWSER (rows = gates and shards).
+Master side = planes-ws518-m1 (8dec759d6, the same 77), run on a WORKER-9 helper: its run.log from claude/ci-results-planes-ws518-m1 @ 1fed1a11c - DONE — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 95 PASS, 19 FAIL, 3 SKIPPED-BROWSER (rows = gates and shards).
 
 Rows set by hand (not in run_gates), a4:
 CARDS          PASS - node part only: node tools/_cards_check.js --no-browser (S1 the scan, S2 the cards' own rules); D, the Chrome boxes, not run (cards.log)
@@ -104,7 +104,7 @@ COOL           PASS  [PASS]
 COWL           PASS  [PASS]
 CREWSEATS      PASS  [PASS]
 CTXRESTORE     PASS  [PASS]
-DERIVED        NO VERDICT (no output)
+DERIVED        FAIL  [PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / FAIL]
 DESIGNCHECK    FAIL  [FAIL]
 DESIGNSIM      FAIL  [FAIL]
 DMGMEMBERS     PASS  [PASS]
@@ -166,7 +166,7 @@ TIPROW         PASS  [PASS]
 UISMOKE        PASS  [PASS]
 WINGFLEX       FAIL  [FAIL (1)]
 WINGSTRUCT     PASS  [PASS]
-counts: PASS 66, FAIL 10, NO 1
+counts: PASS 66, FAIL 11
 
 ==== FAIL rows word for word (a4) ====
 
@@ -369,6 +369,9 @@ counts: PASS 66, FAIL 10, NO 1
   FAIL  single discs, cable on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
   FAIL  double discs on 26" tundra (R 0.33): the brake's record (double, its port 0.50 R off the axle, inboard)
   FAIL  sailplane drum on 26" tundra (R 0.33): the brake's record (sail, its port 0.50 R off the axle, inboard)
+-- DERIVED: GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: PASS | GATE DERIVED: FAIL
+     s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+  FAIL list:106 Spitfire (WIP)
 -- DESIGNCHECK: GATE DESIGNCHECK: FAIL
   FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
 -- DESIGNSIM: GATE DESIGNSIM: FAIL
@@ -621,6 +624,8 @@ BRAKEDRAW: FAIL  single discs on 26" tundra (R 0.33): the brake's record (disc, 
 BRAKEDRAW: FAIL  single discs, cable on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
 BRAKEDRAW: FAIL  double discs on 26" tundra (R 0.33): the brake's record (double, its port 0.50 R off the axle, inboard)
 BRAKEDRAW: FAIL  sailplane drum on 26" tundra (R 0.33): the brake's record (sail, its port 0.50 R off the axle, inboard)
+DERIVED: s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+DERIVED: FAIL list:106 Spitfire (WIP)
 DESIGNCHECK: FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
 DESIGNSIM: FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
 DESIGNSIM: FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0177 /s (bank doubling stable vs 39.2 s)
