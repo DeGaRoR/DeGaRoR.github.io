@@ -247,6 +247,14 @@ if (!process.argv.includes('--selftest')) {
     eligible++;
     if (!SH.take()) continue;
     let spec;
+    // (WS-582 probe, Garage ws563-j) ARCH_WARM=1: one throwaway designBake + designFull + tail build first, so the flown
+    // spec is the process's SECOND bake (the settled one an in-sequence card reads); prints whether the two bakes differ
+    let warm0 = null;
+    if (process.env.ARCH_WARM) {
+      try { const s0 = D.designBake(a.sel, a.over); const f0 = D.designFull(a.sel, a.over).full; const t0 = TH.tailBuild(f0, { level: 2 });
+        if (!t0.approx.length) TH.tailApply(s0, TH.tailRows(t0)); warm0 = JSON.stringify(s0); }
+      catch (e) { console.log('           ARCH_WARM: the throwaway bake threw: ' + e.message); }
+    }
     try { spec = D.designBake(a.sel, a.over); }
     catch (e) { check(false, a.name + ': designBake', e.message); continue; }
     // TAIL CHANTIER 2 P5 (ruling (s)): THE DRAWN TAIL FLIES HERE. The fin
@@ -260,6 +268,13 @@ if (!process.argv.includes('--selftest')) {
       const full = D.designFull(a.sel, a.over).full;
       const tb = TH.tailBuild(full, { level: 2 });
       if (!tb.approx.length) { TH.tailApply(spec, TH.tailRows(tb)); tailNote = 'DRAWN tail'; }
+      if (warm0 != null) {
+        const s1 = JSON.stringify(spec), pa = [], A = JSON.parse(warm0), B = JSON.parse(s1);
+        const walk = (x, y, p) => { if (x && y && typeof x === 'object' && typeof y === 'object') { for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) walk(x[k], y[k], p ? p + '.' + k : k); return; }
+          if (JSON.stringify(x) !== JSON.stringify(y)) pa.push(p + ' ' + JSON.stringify(x) + ' -> ' + JSON.stringify(y)); };
+        walk(A, B, '');
+        console.log('           ARCH_WARM: 1st vs 2nd bake (tailed) ' + (pa.length ? 'DIFFER at ' + pa.length + ': ' + pa.slice(0, 12).join(' | ') : 'SAME'));
+      }
       else tailNote = 'rule tail — ' + tb.approx.join('; ');
     } catch (e) { tailNote = 'rule tail — the headless build threw: ' + e.message; }
     console.log('  ' + a.name + ': flies the ' + tailNote);
