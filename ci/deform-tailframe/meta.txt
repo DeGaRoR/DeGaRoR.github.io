@@ -1,0 +1,1 @@
+job deform-tailframe. side 3891dbec359cefff6931c4dcbf9cd80ae5dfd661 (origin/claude/deform-sizing-wip, /workspace/wt/tf, built e41c0e82bcd3, uncommitted). tracked tools/_size_probe.js --tol=1.02 --rounds=5 --cap=8 --mapdir; sz2t.js (= sz2c + --rule); rr.js. P=3 nproc 4 node v22.24.0

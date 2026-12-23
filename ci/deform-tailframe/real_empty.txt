@@ -1,0 +1,10 @@
+builds/cub_2026-09-20_corrected.json cub ref=cub empty=345
+builds/jodel_2026-09-20_corrected.json jodel ref=d112 empty=320
+builds/cessna172r_2026-11-08.json cessna ref=c172r empty=736 | c172v2 ref=c172r empty=736
+builds/candidates/dc3_2026-10.json dc3r ref=dc3 empty=7650 | dc3 ref=dc3 empty=7650
+builds/candidates/stearman_2026-10.json stearman ref=stearman empty=876
+builds/candidates/camel_2026-10.json camelm ref=camel empty=421 | camel ref=camel empty=421
+builds/candidates/tigermoth_2026-10.json tigermothm ref=tigermoth empty=506 | tigermoth ref=tigermoth empty=506
+builds/archaeopteryx_2026-11-10.json archaeo ref=archaeo empty=54
+builds/candidates/pc6_drafting_2026-11-11.json pc6 ref=pc6 empty=1250
+builds/candidates/ls4_2026-11.json ls4 ref=ls4 empty=238
