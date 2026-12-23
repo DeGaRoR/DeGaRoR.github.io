@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, idle
-- updated: 2026-12-23T21:08:28Z (UTC)
+- updated: 2026-12-23T21:22:03Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none here; helper heatnet-h1f-1 on WORKER-7c (batch 13 of 44, 144/481 gates at 21:06Z; one long batch since ~19:37Z)
-- last progress: 21:08Z check-in; planes-cabin-r3 DONE
+- running job: none here; helper heatnet-h1f-1 on WORKER-7c
+- last progress: 21:22Z planes-cabin-r4 DONE (1-3x = c5afbff00)
 - queue: 
 
 ## With helpers / alongside
@@ -78,6 +78,7 @@
 - planes-ws561-b2 (* Planes, probe+arch at 33 points; HERE 19:04Z-19:41Z): DONE rejected-takeoff first at a539b19bc (L2a, tail follows a chosen wing), last without 3bf36a430; staticMargin negative at all 33; master = 048b94e8e figures; out claude/ci-results-planes-ws561-b2
 - planes-cabin-r3 (* Planes, URGENT; HERE 20:17Z-21:08Z): DONE pushed claude/planes-cabin-1-3w = d280d4197 (the two baselines only); card 6/8 PASS, STOL red = b1bf1f6a8's (ws553) 3 build rows, REALBAND red: camelm (known) + NEW dc3r mtow.sm (not in --only); out claude/ci-results-planes-cabin-r3
 - planes-cabin-r2 (* Planes): STOPPED at step 4 on the owner's CHANGE (batch moved), 1-2w never pushed; logs claude/ci-results-planes-cabin-r2
+- planes-cabin-r4 (* Planes, URGENT; HERE 21:13Z-21:21Z): DONE pushed claude/planes-cabin-1-3x = c5afbff00 (realband_baseline.json only; dc3r mtow.sm 7.39453 -> 6.25998); REALBAND FAIL camelm only; COMMITHYGIENE PASS; out claude/ci-results-planes-cabin-r4
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
