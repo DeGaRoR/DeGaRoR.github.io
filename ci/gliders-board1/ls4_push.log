@@ -1,0 +1,24 @@
+SPEC engines [{"type":"e811_velis","mount":"nose","place":{"dx":0,"dy":0},"sense":1,"none":true}] prop {"D":1.91,"blades":2,"material":"wood","pitch":"standard","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 34 engModel undefined cw_propD 1.91
+DEF powerplant e811_velis spec.prop {"pitch":"standard","pitchUsed":"standard","D":1.91,"powerW":0}
+CERT attached, limit 5.30 g, ult 7.95 g, 34205 ms
+PROP standard D 1.91 P 0.0 kW: Tstatic 0 N, kV2 0.0000; T at 10 / 15 / 20.8 m/s 0 / 0 / 0 N; launch wheel none
+WING stall AoA 14.8 deg (incidence 1.5 deg), Vs 22.2 m/s
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 525 kg, Vs 22.2 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+REST lowest node 107 at 0.070 m above the ground; wheels on ground 2; pitch -0.2 deg
+   0.0   h 1 V 0.8 vs -0.2 pitch -0 bank -0 aoa 20.9 (141% of stall) V/Vs 0.04 q 0.0 nz 0.91 de 0.00 thr 0.00 to 1909 m
+   5.0   h 1 V 6.8 vs -0.9 pitch -4 bank -0 aoa 8.3 (56% of stall) V/Vs 0.31 q 0.2 nz 1.07 de 0.00 thr 0.00 to 1901 m
+  10.0   h 1 V 11.8 vs -1.0 pitch -1 bank 0 aoa 8.2 (55% of stall) V/Vs 0.53 q 7.6 nz 1.04 de 0.00 thr 0.00 to 1884 m
+  15.0   h 1 V 12.3 vs -0.3 pitch 4 bank 0 aoa 9.6 (65% of stall) V/Vs 0.56 q -3.4 nz 0.89 de 0.00 thr 0.00 to 1861 m
+  20.0   h 1 V 13.3 vs -2.1 pitch -4 bank 0 aoa 8.3 (56% of stall) V/Vs 0.60 q -4.7 nz 0.91 de 0.00 thr 0.00 to 1842 m
+  25.0   h 1 V 16.2 vs -1.6 pitch -2 bank 1 aoa 8.0 (54% of stall) V/Vs 0.73 q 11.4 nz 1.22 de 0.28 thr 0.00 to 1820 m
+  26.1 LIFT-OFF 16.6 m/s, 279 m from the start
+        at tw_ski along -270.4 m, across -16.4 m (half-width 3.0)
+  29.1 BREAK x6 (total 6) agl 0.5 V 12.2 gPeak 2.8 first {"beam":477,"cls":"gear","t":31.05999999979087,"seam":"fitting","grp":5,"how":"tension"}
+       first break beam 477 cap tension 8.20 kN, compression 4.46 kN
+       its ends [105,"AXLEC",[1.5,0.03,0],5,"S1BR",[0.76,-0.02,0.32]] cls gear L 0.806
+  29.1 CRASHED: a gear member broke at 31.066666666457472
+END ls4 push: phase ROLL, outcome null; at tw_ski (271 m from its centre), surface 0, wet ?; breaks 6, yields 0, crashed true (a gear member broke), gPeak 2.8; glider -; landing -; phases 
+WHERE tw_ski along -270.4 m, across -16.4 m (half-width 3.0)
+WATER at the end 170.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS []
+GLIDER null

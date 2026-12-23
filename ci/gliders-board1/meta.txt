@@ -1,0 +1,6 @@
+HEAD e404b3bd1546a263d6feb3f8f1c44da285dd14aa
+start 2026-12-23T11:42:48Z
+build: build exit 0, never committed; build dd577b7d34f4
+end 2026-12-23T12:28:02Z
+nproc 4; node v22.23.5
+ref e404b3bd1 = e404b3bd1546a263d6feb3f8f1c44da285dd14aa (claude/gliders-full-trial). Built in a throwaway worktree first (build.log), nothing committed; then from flyDiy: cmd.txt. Started behind a wait for 5 GB of free memory (pl-aero-g1's DERIVED ran beside it).
