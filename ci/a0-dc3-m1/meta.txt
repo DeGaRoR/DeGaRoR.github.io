@@ -1,0 +1,12 @@
+job: a0-dc3-m1 (A0 Assist, A0 first; from HELPER-D's queue via WORKER-2). Job file a0-dc3-m1.txt on claude/a0-hp3-jobs (unchanged since 37e29d2b9)
+ref: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master) in /workspace/wt
+run on HELPER-A, not dc3v3-b's machine (the job file asks for dc3v3-b's machine, HELPER-C's: not possible)
+the job file says the ref is BUILT and not to build; WORKER-2 asked to build once here (node tools/build.js, build.log, never committed): done, so the gates ran on this session's build of master
+run_gates_long.js: written from flyDiy with the job file's node -e line (run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000'), never committed, deleted after
+each gate: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<GATE>, its own background task and log, capped at 110 min
+run_gates_long.js written: 2 changed lines
+DMGCERTCOST: HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked; nproc 4, loadavg 0.49 1.30 1.72 1/155 6840; start 2026-12-23T06:25:54Z
+DMGCERTCOST: end 2026-12-23T06:32:06Z
+DMGDETERMINISM: HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked; nproc 4, loadavg 1.11 1.52 1.75 2/154 7279; start 2026-12-23T06:32:13Z
+DMGDETERMINISM: end 2026-12-23T06:55:11Z
+run_gates_long.js deleted 2026-12-23T06:55:43Z
