@@ -1,0 +1,53 @@
+  reference (shaped in the layout) (128 s wall): captures ["steps@730 tank"]; shapings {"sync":0,"sliced":3,"syncNow":0,"frames":1,"ms":16.646666666666675}; snapshot-tank {"on":true,"cap":8000,"stale":false,"waits":[],"taken":1,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":[]},{"kind":"rollout","snap":["skip:same"]}]; tank null, energy 4f582be3d22d2df1
+  field page (42 s wall): captures ["steps@103 tank","steps@109 tank"]; shapings {"sync":3,"sliced":0,"syncNow":3,"frames":null,"ms":null}; snapshot-tank {"on":true,"cap":8000,"stale":false,"waits":[],"taken":2,"staleTaken":0,"syncNow":6}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":["ran:key"]},{"kind":"rollout","snap":["skip:same"]}]; tank null, energy 4f582be3d22d2df1
+  field page, off switch (44 s wall): captures ["steps@103 NO TANK (shaping pending)"]; shapings {"sync":0,"sliced":4,"syncNow":0,"frames":6,"ms":99.90000000000012}; snapshot-tank {"on":false,"cap":8000,"stale":false,"waits":[],"taken":1,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"rollout","snap":["skip:same"]}]; tank null, energy 4f582be3d22d2df1
+  full game (151 s wall): captures ["steps@880 tank"]; shapings {"sync":0,"sliced":3,"syncNow":0,"frames":6,"ms":499.98}; snapshot-tank {"on":true,"cap":8000,"stale":false,"waits":[{"waited":150,"timedOut":false}],"taken":1,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":[]},{"kind":"rollout","snap":["skip:same"]}]; tank null, energy 4f582be3d22d2df1
+  full game, off switch (181 s wall): captures ["steps@730 NO TANK (shaping pending)","steps@1125 tank"]; shapings {"sync":0,"sliced":3,"syncNow":0,"frames":6,"ms":750.0200000000001}; snapshot-tank {"on":false,"cap":8000,"stale":false,"waits":[],"taken":2,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":[]},{"kind":"rollout","snap":["ran:key"]}]; tank null, energy 4f582be3d22d2df1
+  full game, cap 40 ms (192 s wall): captures ["steps@780 NO TANK (shaping pending)","steps@1075 tank"]; shapings {"sync":0,"sliced":3,"syncNow":0,"frames":6,"ms":700.0200000000001}; snapshot-tank {"on":true,"cap":40,"stale":false,"waits":[{"waited":50,"timedOut":true}],"taken":2,"staleTaken":1,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]},{"kind":"recheck","snap":[]},{"kind":"rollout","snap":["ran:no key"]}]; tank null, energy 4f582be3d22d2df1
+  phone garage (45 s wall): captures ["steps@253 tank"]; shapings {"sync":0,"sliced":4,"syncNow":0,"frames":6,"ms":99.98000000000005}; snapshot-tank {"on":true,"cap":8000,"stale":false,"waits":[{"waited":150,"timedOut":false}],"taken":1,"staleTaken":0,"syncNow":0}; trips [{"kind":"boot","snap":["ran:first"]}]; tank b787f23fcc62ea32, energy 4f582be3d22d2df1
+PASS 1 the field page shapes the tank at once under its screen (3 shaping(s)) and every capture holds it (5,5 tank meshes)
+PASS 2 the off switch: the field page captures WITHOUT the tank (today's flight; 0p; the shaping took 6 frames)
+PASS 3 the full game: every capture holds the tank, the boot's and the roll-out's (steps:5; waits [{"waited":150,"timedOut":false}])
+PASS 4 the off switch: the full game captures WITHOUT the tank (0p,5)
+PASS 5 the cap cut to 40 ms: a capture taken while the shaping was pending is stale (1), a later trip takes the snapshot again (true) and the last capture holds the tank (0p,5)
+PASS 6 the phone garage keeps its slicing (4 sliced, 0 at once) and its captures hold the tank (5)
+PASS 7 IDENTITY: the tank each page flies and the export's energy section are the reference's (b787f23fcc62ea32 / 4f582be3d22d2df1; field page b787f23fcc62ea32 / 4f582be3d22d2df1; full game b787f23fcc62ea32 / 4f582be3d22d2df1; full game, cap 40 ms b787f23fcc62ea32 / 4f582be3d22d2df1; phone garage b787f23fcc62ea32 / 4f582be3d22d2df1)
+  the still pair: 318343 triangles, 1980 of the tank; the pilot's eye [0,0.317,1.408] (Head), forward +z
+    out_az0_el8: tank pixels visible 0 (pixels that change without it 0)
+    out_az45_el8: tank pixels visible 126 (pixels that change without it 126)
+    out_az90_el8: tank pixels visible 50 (pixels that change without it 50)
+    out_az135_el8: tank pixels visible 172 (pixels that change without it 172)
+    out_az180_el8: tank pixels visible 50 (pixels that change without it 50)
+    out_az225_el8: tank pixels visible 158 (pixels that change without it 158)
+    out_az270_el8: tank pixels visible 50 (pixels that change without it 50)
+    out_az315_el8: tank pixels visible 126 (pixels that change without it 126)
+    out_az0_el25: tank pixels visible 83 (pixels that change without it 83)
+    out_az45_el25: tank pixels visible 178 (pixels that change without it 178)
+    out_az90_el25: tank pixels visible 210 (pixels that change without it 210)
+    out_az135_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az180_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az225_el25: tank pixels visible 0 (pixels that change without it 0)
+    out_az270_el25: tank pixels visible 210 (pixels that change without it 210)
+    out_az315_el25: tank pixels visible 177 (pixels that change without it 177)
+    out_az0_el50: tank pixels visible 211 (pixels that change without it 211)
+    out_az45_el50: tank pixels visible 246 (pixels that change without it 246)
+    out_az90_el50: tank pixels visible 263 (pixels that change without it 263)
+    out_az135_el50: tank pixels visible 93 (pixels that change without it 93)
+    out_az180_el50: tank pixels visible 26 (pixels that change without it 26)
+    out_az225_el50: tank pixels visible 94 (pixels that change without it 94)
+    out_az270_el50: tank pixels visible 262 (pixels that change without it 262)
+    out_az315_el50: tank pixels visible 246 (pixels that change without it 246)
+    out_az45_below: tank pixels visible 103 (pixels that change without it 103)
+    out_az135_below: tank pixels visible 183 (pixels that change without it 183)
+    out_az225_below: tank pixels visible 178 (pixels that change without it 178)
+    out_az315_below: tank pixels visible 104 (pixels that change without it 104)
+    cockpit_fwd: tank pixels visible 9425 (pixels that change without it 9425)
+    cockpit_fwd_down: tank pixels visible 8110 (pixels that change without it 8110)
+    cockpit_down: tank pixels visible 7423 (pixels that change without it 7423)
+    cockpit_left: tank pixels visible 988 (pixels that change without it 988)
+    cockpit_right: tank pixels visible 4884 (pixels that change without it 4884)
+    cockpit_left_down: tank pixels visible 6498 (pixels that change without it 6498)
+    cockpit_right_down: tank pixels visible 10019 (pixels that change without it 10019)
+PASS 8 the still pair is drawn on the field page's aeroplane holding its tank (1980 triangles), 35 views: the tank shows in 31 (out_az45_el8 126 px, out_az90_el8 50 px, out_az135_el8 172 px, out_az180_el8 50 px, out_az225_el8 158 px, out_az270_el8 50 px, out_az315_el8 126 px, out_az0_el25 83 px, out_az45_el25 178 px, out_az90_el25 210 px, out_az270_el25 210 px, out_az315_el25 177 px, out_az0_el50 211 px, out_az45_el50 246 px, out_az90_el50 263 px, out_az135_el50 93 px, out_az180_el50 26 px, out_az225_el50 94 px, out_az270_el50 262 px, out_az315_el50 246 px, out_az45_below 103 px, out_az135_below 183 px, out_az225_below 178 px, out_az315_below 104 px, cockpit_fwd 9425 px, cockpit_fwd_down 8110 px, cockpit_down 7423 px, cockpit_left 988 px, cockpit_right 4884 px, cockpit_left_down 6498 px, cockpit_right_down 10019 px); PNGs in ci_out/flytank
+GATE FLYTANK: PASS
+exit 0
