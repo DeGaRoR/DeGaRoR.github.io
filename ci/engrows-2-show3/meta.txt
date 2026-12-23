@@ -1,0 +1,12 @@
+origin/master a6ee96595 (fetched at job start)
+job: engrows-2-show3
+ref: d4df2b2da
+sha: d4df2b2da5acfab7548ec9f71f521a012f245458
+start: 2026-12-23T20:01:29Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/engrows.sh
+A HEAD d4df2b2da5acfab7548ec9f71f521a012f245458, checked (20:01:33)
+out: claude/ci-results-engrows-2-show3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
