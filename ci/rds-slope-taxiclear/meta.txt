@@ -1,0 +1,5 @@
+job rds-slope-taxiclear from * Pilot (rds-slope correction: TAXICLEAR in place of TAXI, run after the other gates)
+ref a3c9091985c715201ea0daeee45bd6a1b88d8e39 (a3c909198 claude/a0-reds-2-slope ([build]: build.js once, local only, never pushed)) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-23T14:41:27Z
+NOTE: The rest of job rds-slope: TAXICLEAR (4 shards, each read from its own GATE line), on the same ref, run after rds-slope's WS109, RADIALDIV, TAILWHEEL. It has its own worktree and build, because the correction came while rds-slope was already running. Same out branch; its files are under ci/rds-slope-taxiclear/, and its FAIL rows are copied word for word into ci/rds-slope/summary.txt.
