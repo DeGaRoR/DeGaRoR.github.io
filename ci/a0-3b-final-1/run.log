@@ -33,3 +33,13 @@ GATE COOL: PASS
 GATE GPSFACE: PASS
 GATE ENGCONFIG: FAIL
 LINE 4 exit 1 | memory kills 0
+=== CMD exit=0 2026-12-23T03:42:44Z
+=== CMD 2026-12-23T03:42:44Z: O=$PWD/ci/a0-3b-final-1; cd flyDiy; echo "LINE 5/5 start $(date -u +%T): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=APSMOOTH,ARCHETYPES,BENCH"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=APSMOOTH,ARCHETYPES,BENCH > $O/L05.log 2>&1; e=$?; grep -E '^GATE [A-Z0-9_-]+: ' $O/L05.log | cut -c1-80; echo "LINE 5 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"; bash /tmp/claude-0/s/347597138356/scratchpad/q/a3f_push.sh
+LINE 5/5 start 03:42:44: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=APSMOOTH,ARCHETYPES,BENCH
+GATE BENCH: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: FAIL (2)
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: FAIL (1)
+GATE APSMOOTH: FAIL
+LINE 5 exit 1 | memory kills 0
