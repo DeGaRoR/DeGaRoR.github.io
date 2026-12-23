@@ -1,4 +1,4 @@
-COUNTS 279 PASS / 32 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 131 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 285 PASS / 32 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 125 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -801,12 +801,18 @@ PROPFIT          line52  PASS
     GATE PROPFIT: PASS
 IDLEPROP         line52  PASS
     GATE IDLEPROP: PASS
-DRAGROWS         line53  PENDING
-REF              line53  PENDING
-BLUEPRINT        line53  PENDING
-REFBLOCK         line53  PENDING
-SITE             line53  PENDING
-HONESTY          line53  PENDING
+DRAGROWS         line53  PASS
+    GATE DRAGROWS: PASS
+REF              line53  PASS
+    GATE REF: PASS
+BLUEPRINT        line53  PASS
+    GATE BLUEPRINT: PASS
+REFBLOCK         line53  PASS
+    GATE REFBLOCK: PASS
+SITE             line53  PASS
+    GATE SITE: PASS
+HONESTY          line53  PASS
+    GATE HONESTY: PASS
 PREMISES         line54  PENDING
 BLDLIGHT         line54  PENDING
 PARKING          line54  PENDING

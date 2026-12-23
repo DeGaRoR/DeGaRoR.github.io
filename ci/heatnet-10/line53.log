@@ -1,0 +1,97 @@
+$ GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DRAGROWS,REF,BLUEPRINT,REFBLOCK,SITE,HONESTY
+start 2026-12-23T17:11:24Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
+=== DRAGROWS ===
+the float Super Cub: floats 0.195 m2 (2 x 0.25 x 0.74 x 0.53), struts 0.115 (19.2 m), lift struts 0.040; gear row 0.350
+  ok     1. the floats and their struts are billed as stated
+  ok     1. the gear row is the floats, their struts and the lift struts - no wheel, no leg
+  ok     1. ...where it was a phantom wheeled gear (0.202 m2)
+  ok     2. the stock landplane: its gear row is genGearCdA's own, and it carries none of the three keys
+  ok     3. the Super Petrel is a hull (gear.hull) and says so (hullK 1.5)
+  ok     3. its body row is hullK x the wetted build-up (0.164 = 1.5 x 0.109 m2)
+the Stearman-alike: a bare radial, its disc over 51 % of the body's frontal; body 0.361 -> 0.315 m2
+  ok     4. a bare radial on the nose: the body row less the form share its disc covers (0.047 m2)
+  ok     4. an inline engine's body is whole (the Tiger Moth-alike)
+  ok     4. a measured cowl's body is whole (the Camel-alike: cooling by momentum)
+GATE DRAGROWS: PASS
+=== REF ===
+pa18: 13 groups, 20777 verts, 33530 tris · span 10.713 m · length 6.925 m · height 2.699 m (measured, not checked) · minY -1.3516
+  c172: 27 groups, 120079 verts, 185624 tris · span 10.998 m · length 8.229 m · height 2.673 m (measured, not checked) · minY 0.0098
+  d112: 27 groups, 86654 verts, 115458 tris · span 8.211 m · length 6.495 m · height 2.072 m (measured, not checked) · minY -1.0380
+  pio200: 18 groups, 32863 verts, 39080 tris · span 7.509 m · length 6.037 m · height 2.699 m (measured, not checked) · minY -1.1006
+  c195: 34 groups, 168905 verts, 189180 tris · span 10.980 m · length 8.249 m · height 3.302 m (measured, not checked) · minY -1.6553
+  da40: 41 groups, 80130 verts, 96656 tris · span 11.899 m · length 8.087 m · height 2.175 m (measured, not checked) · minY -0.9888
+  g115: 39 groups, 76091 verts, 69024 tris · span 10.010 m · length 7.807 m · height 2.815 m (measured, not checked) · minY -1.3986
+  stemme: 37 groups, 23902 verts, 34177 tris · span 17.927 m · length 8.465 m · height 2.428 m (measured, not checked) · minY -1.1968
+  guepard: 26 groups, 29973 verts, 42784 tris · span 9.790 m · length 5.998 m · height 2.487 m (measured, not checked) · minY 0.0000
+  yak18t: 59 groups, 61151 verts, 79536 tris · span 11.135 m · length 8.389 m · height 3.407 m (measured, not checked) · minY -1.7205
+  eiii: 12 groups, 90403 verts, 98768 tris · span 9.445 m · length 7.172 m · height 2.676 m (measured, not checked) · minY -1.1974
+  pa28: 42 groups, 81561 verts, 89152 tris · span 10.546 m · length 7.154 m · height 2.726 m (measured, not checked) · minY -1.3983
+  13 presets, 12 with geometry, 7 spec doors held shut
+GATE REF: PASS
+=== BLUEPRINT ===
+frames: worst round-trip 6.4e-14 px · fixture: 8.00 mm/px · length 6.984 m · span 10.757 m · ground 12.00 deg nose-up · 3 views
+  library: chinook2s 5.33 m long · 11.36 m span · 6.9 deg · NOT FOR RELEASE
+  library: 1 entry marked release: false (chinook2s) - delete the row, its image and its CREDITS line before a release
+GATE BLUEPRINT: PASS
+=== REFBLOCK ===
+ok   table -> desk -> table, the PC-6 as fitted: every pixel at the same metres (worst 0.0e+0 m)
+  ok   table -> desk -> table, the PC-6 tilted 4.8 deg: every pixel at the same metres (worst 3.1e-15 m)
+  ok   table -> desk -> table, the PC-6 stretched 3 % down the sheet: every pixel at the same metres (worst 0.0e+0 m)
+  ok   table -> desk -> table, the PC-6 mirrored: every pixel at the same metres (worst 8.3e-17 m)
+  ok   table -> desk -> table, the PC-6 turned a quarter more: every pixel at the same metres (worst 8.9e-16 m)
+  ok   desk -> table: 360 sheet pixels over every turn and mirror map where the desk maps them (worst 4.0e-15 m)
+  ok   a view's paper is its extent, straight in its own metres at any cut angle (worst 0.10 mm)
+  ok   the fixture's three views each have a table projection
+  ok   the side view's origin is its nose, mid-height (0.0e+0,0.0e+0)
+  ok   the side view's tail is the desk's own length aft (6.9840 vs 6.9840 m)
+  ok   the front view's hub stands as high over its ground as the side view's origin (0.6888 vs 0.6888 m)
+  ok   the nudge moves the drawing by its metres (0.037000, -0.052000)
+  ok   a figure typed: a number, a decimal comma, nothing
+  ok   a range, and its middle
+  ok   words are kept as typed
+  ok   a new figure takes the form's unit and says who typed it
+  ok   an emptied box takes the figure away (partial, never a guess)
+  ok   the PC-6's basic operating mass answers for its empty mass
+  ok   an edited figure keeps its own unit and source
+  ok   the plaque: a figure matched is a match
+  ok   the plaque: 5 % long is red on a length (2 % plain, 5 % amber)
+  ok   the plaque: the empty mass read off its alias (the basic operating mass)
+  ok   the plaque: a figure the comparison has no number for is left out
+  ok   the plaque: feet and knots converted, a range matched inside, words never compared
+  ok   the plaque: an unknown unit is left out, never guessed
+  ok   the plaque: no reference, no rows
+  ok   collect in the mount's frame reads the parked aeroplane as the one at rest (worst 9.4e-16 m)
+  ok   the read in 14 slices is the whole read, byte for byte (4461 triangles)
+  ok   the raster in slices of 97 triangles is the whole raster
+  ok   the edges in bands of 13 rows are the whole edges
+  ok   the guide names its rows for the side, top and front steps
+  ok   the guide's side step: 25 rows, each a row of the part table
+  ok   the guide's top step: 17 rows, each a row of the part table
+  ok   the guide's front step: 7 rows, each a row of the part table
+  ok   the guide's 9 quick figures are the form's own
+  ok   the column is cut by the panel's own visibility pass (editor.js applyVis reads the guide's set)
+  60 table pixels round-tripped, worst 3.1e-15 m
+GATE REFBLOCK: PASS
+=== SITE ===
+262 checks
+GATE SITE: PASS
+[run_gates] 5/6 jobs done · running HONESTY 30 s
+=== HONESTY ===
+STAND: 24 placements (2 builds x every Jolene stand, HOME walked to HD 20 and 26): the lowest contact within 0.0 cm of 1 cm clear, settle <= 6.3 cm (the sag); the pre-G700 walked placement caught 4/4; TAS at rest in calm stock 0.00, cessnaMetal 0.00 km/h
+WIRING: applyRoute reads the walked stand's ground and seats the wheels
+GARAGE: the overflow bar counts only rows it would show (pools: materials, decals; retired: dims box)
+90 checks, 0 failed
+GATE HONESTY: PASS
+
+──────── summary ────────
+DRAGROWS  PASS     1.2 s
+REF       PASS     0.6 s
+BLUEPRINT PASS     0.1 s
+REFBLOCK  PASS     0.1 s
+SITE      PASS     8.8 s
+HONESTY   PASS    58.8 s
+total             69.6 s
+wall              58.8 s  (jobs 2)
+
+BATTERY: PASS
+rc=0 end 2026-12-23T17:12:27Z

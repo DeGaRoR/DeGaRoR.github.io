@@ -3529,32 +3529,62 @@
  {
   "id": "DRAGROWS",
   "line": 53,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DRAGROWS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "REF",
   "line": 53,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE REF: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "BLUEPRINT",
   "line": 53,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE BLUEPRINT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "REFBLOCK",
   "line": 53,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE REFBLOCK: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SITE",
   "line": 53,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SITE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HONESTY",
   "line": 53,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HONESTY: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PREMISES",
