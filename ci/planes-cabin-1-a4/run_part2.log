@@ -879,3 +879,20 @@ GATE LEAVES: PASS
 [run_gates] 73/87 jobs done · running NEWPLANE 62 s, CONTRACTS 45 s
 [run_gates] 73/87 jobs done · running NEWPLANE 92 s, CONTRACTS 75 s
 [run_gates] 73/87 jobs done · running NEWPLANE 122 s, CONTRACTS 105 s
+[run_gates] 77/87 jobs done · running ECON 13 s, PRICE 7 s
+[run_gates] 77/87 jobs done · running ECON 43 s, PRICE 37 s
+[run_gates] 80/87 jobs done · running ECON 73 s, PLANEFICHE 1 s
+[run_gates] 82/87 jobs done · running PLANEFICHE 31 s
+[run_gates] 83/87 jobs done · running PROFILE 28 s
+[run_gates] 83/87 jobs done · running PROFILE 58 s
+[run_gates] 83/87 jobs done · running PROFILE 88 s
+[run_gates] 83/87 jobs done · running PROFILE 118 s
+[run_gates] 83/87 jobs done · running PROFILE 149 s
+[run_gates] 83/87 jobs done · running PROFILE 179 s
+[run_gates] 83/87 jobs done · running PROFILE 209 s
+[run_gates] 83/87 jobs done · running PROFILE 239 s
+[run_gates] 83/87 jobs done · running PROFILE 269 s
+[run_gates] 83/87 jobs done · running PROFILE 299 s
+[run_gates] 83/87 jobs done · running PROFILE 329 s
+[run_gates] 83/87 jobs done · running PROFILE 359 s
+[run_gates] 83/87 jobs done · running PROFILE 389 s
