@@ -29,3 +29,54 @@
 [run_gates] 2/14 jobs done · running TREECRASH/2 89 s
 [run_gates] 2/14 jobs done · running TREECRASH/2 119 s
 [run_gates] 2/14 jobs done · running TREECRASH/2 149 s
+[run_gates] 2/14 jobs done · running TREECRASH/2 179 s
+[run_gates] 2/14 jobs done · running TREECRASH/2 209 s
+[run_gates] 2/14 jobs done · running TREECRASH/2 239 s
+[run_gates] 2/14 jobs done · running TREECRASH/2 269 s
+[run_gates] 2/14 jobs done · running TREECRASH/2 299 s
+[run_gates] 2/14 jobs done · running TREECRASH/2 329 s
+[run_gates] 2/14 jobs done · running TREECRASH/2 359 s
+[run_gates] 2/14 jobs done · running TREECRASH/2 389 s
+[run_gates] 2/14 jobs done · running TREECRASH/2 419 s
+[run_gates] 2/14 jobs done · running TREECRASH/2 449 s
+[run_gates] 2/14 jobs done · running TREECRASH/2 479 s
+[run_gates] 2/14 jobs done · running TREECRASH/2 509 s
+[run_gates] 2/14 jobs done · running TREECRASH/2 539 s
+[run_gates] 2/14 jobs done · running TREECRASH/2 569 s
+=== SCENERY ===
+17 rows, 21 levels, 227967 L0 tris
+GATE SCENERY: PASS
+=== CARS ===
+13 props (5 levels), 1 car(s)
+GATE CARS: PASS
+=== NAVAID ===
+  5 sites: hy_s_upper 0.0 m off its point
+  5 sites: hy_s_bayside 0.0 m off its point
+GATE NAVAID: PASS
+=== ASSETBUDGET ===
+  8 report totems: 6 props, worst L0 totem_claws 12000 tris, 0 without levels, 6 / 6 map slots without a KTX2 twin
+  8 report loads: 14 props, worst L0 load_generator 26419 tris, 0 without levels, 43 / 43 map slots without a KTX2 twin
+GATE ASSETBUDGET: PASS
+=== ANIMALS ===
+6 animals, 10 levels, 34 clips, 26,268 base triangles
+GATE ANIMALS: PASS
+=== ANIMOTION ===
+  C the control (motion rules off): the head's worst frame 17.40 deg (bear lie:Lying_Breathing_01 -> fromLie:Trans_Lying_to_Stand at 0.85, frame 6)
+  C the body control (motion rules off): 524 bone-frames over, worst by 6.07 deg (bear browse:Stand_Eating_01 -> idle:Stand_Idle_02 at 0.2, frame 6, RigHead_021 14.21 deg vs the clips own 3.76)
+GATE ANIMOTION: PASS
+=== CHARS ===
+PASS 8 ch01 stands 1.73 m (1.6-1.9)
+PASS 8 ch20 stands 1.77 m (1.6-1.9)
+GATE CHARS: PASS
+=== CABIN ===
+103 checks
+GATE CABIN: PASS
+=== SEATS ===
+5 the cabin seat
+6 the mass reaches the build
+GATE SEATS: PASS
+=== TREES ===
+  551,223 vertices · 552,017 triangles · 11.03 MB
+  reach: Metlakatla cut, 3 of 48 collections unreached (birch_autumn, grass_scan, maple); the town on, 2 (birch_autumn, grass_scan)
+GATE TREES: PASS
+[run_gates] 13/14 jobs done · running TREEHIT 10 s

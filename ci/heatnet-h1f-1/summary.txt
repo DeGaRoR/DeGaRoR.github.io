@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 106 PASS / 14 FAIL / 0 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 120 of 481 gates, 10 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 116 PASS / 14 FAIL / 0 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 130 of 481 gates, 10 of 44 batches
 
-COUNTS: PASS 106, FAIL 14, NO VERDICT 0, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 116, FAIL 14, NO VERDICT 0, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -291,6 +291,16 @@ WORLDRENDER            PASS       B10   GATE WORLDRENDER: PASS
 PROPS                  PASS       B10   GATE PROPS: PASS
 LOADS                  PASS       B10   GATE LOADS: PASS
 TOTEM                  PASS       B10   GATE TOTEM: PASS
+SCENERY                PASS       B11   GATE SCENERY: PASS
+CARS                   PASS       B11   GATE CARS: PASS
+NAVAID                 PASS       B11   GATE NAVAID: PASS
+ASSETBUDGET            PASS       B11   GATE ASSETBUDGET: PASS
+ANIMALS                PASS       B11   GATE ANIMALS: PASS
+ANIMOTION              PASS       B11   GATE ANIMOTION: PASS
+CHARS                  PASS       B11   GATE CHARS: PASS
+CABIN                  PASS       B11   GATE CABIN: PASS
+SEATS                  PASS       B11   GATE SEATS: PASS
+TREES                  PASS       B11   GATE TREES: PASS
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'
