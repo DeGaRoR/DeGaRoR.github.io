@@ -255,6 +255,31 @@ const WATER = (() => {
     #endif
     uniform sampler2D uWMirror; uniform mat4 uWMirrorVP; uniform vec4 uWMirror4; uniform vec2 uWRes; uniform vec4 uWSky; uniform vec4 uWNight; uniform vec4 uWNight2; uniform float uWStretch; uniform vec4 uWGlint; uniform vec4 uWDisc; uniform vec2 uWStrL; uniform vec4 uWStar, uWStar2; uniform float uWMirMax; uniform vec4 uWDirN; uniform vec4 uWLampP[12]; uniform vec4 uWLampC[12]; uniform vec4 uWLampK;   // the planar mirror (G460.11): its capture's view-projection; x: the WEIGHT (G522: 1 under fadeFrom, easing to 0 at maxAgl), y: the slope's walk as a fraction of the view distance, z: the lod per roughness, w: the mirror's plane y (G460.11.9)
     vec3 wIblP;   // (G2839, debug view 14: the probe lookup itself, before the mirror's mix)
+    // MIRROR REPROJECTION (WS-575, ?mirrorrp=1; the user, 23 Dec: "N3 is quite noticeable in flight. Maybe we should smooth and interpolate"): on a frame that
+    // shows an older capture, the pixel follows ITS reflected ray - from today's mirrored eye through the point on the water - into that capture's own depth
+    // (2-3 steps of a fixed point: the surface the old capture saw where the ray is guessed to end, the ray's length to it), so what stands still stands still
+    // at every distance. Our own aeroplane moved since: a surface inside its sphere at the capture is moved by its move (uWMirCd). Not on a fresh capture (x 0).
+    // Under #ifdef W_MIRRP, defined only with the switch: the default program keeps its samplers (G424's budget)
+    #ifdef W_MIRRP
+    uniform sampler2D uWMirrorD; uniform mat4 uWMirrorW; uniform vec4 uWMirPk, uWMirZ, uWMirRp, uWMirCr, uWMirCd;
+    vec3 wMirSurf(vec2 uv) {   // the old capture's surface at uv, in the world (its depth: reversed-z through its own matrix, or three's log depth)
+      float d = textureLod(uWMirrorD, uv, 0.0).x;
+      vec2 n = uv * 2.0 - 1.0; float a = (n.x + uWMirPk.z) / uWMirPk.x, b = (n.y + uWMirPk.w) / uWMirPk.y, vz;
+      if (uWMirRp.y > 0.5) { float den = d - uWMirZ.x * a - uWMirZ.y * b + uWMirZ.z; vz = (d <= 1.0e-7 || den <= 0.0) ? 1.0e5 : min(uWMirZ.w / den, 1.0e5); }
+      else vz = d >= 0.99999 ? 1.0e5 : exp2(d * uWMirRp.z) - 1.0;
+      vec3 X = (uWMirrorW * vec4(a * vz, b * vz, -vz, 1.0)).xyz;
+      if (uWMirCr.w > 0.0 && distance(X, uWMirCr.xyz) < uWMirCr.w) X += uWMirCd.xyz;
+      return X;
+    }
+    vec4 wMirReproj(vec3 Q, vec3 eye, vec4 mp0) {
+      if (mp0.w <= 0.0) return mp0;
+      vec3 E = vec3(eye.x, 2.0 * uWMirror4.w - eye.y, eye.z), D = normalize(Q - E);
+      float s = max(dot(wMirSurf(clamp(mp0.xy / mp0.w * 0.5 + 0.5, 0.0, 1.0)) - Q, D), 0.0);
+      for (int i = 0; i < 2; i++) { vec4 m = uWMirrorVP * vec4(Q + D * s, 1.0); if (m.w <= 0.0) return mp0; s = max(dot(wMirSurf(clamp(m.xy / m.w * 0.5 + 0.5, 0.0, 1.0)) - Q, D), 0.0); }
+      vec4 mp = uWMirrorVP * vec4(Q + D * s, 1.0);
+      return mp.w > 0.0 ? mp : mp0;
+    }
+    #endif
     float wIblR, wIblR0;   // (G2839, debug views 15 / 17: the lookup's roughness, the material's)
     uniform vec4 uWNear;       // ox, oz, half, on - the near patch's box (the far plane is cut out of it)
     uniform vec4 uWFoam;       // x: the fold's RMS Q sqrt(sum (A k)^2 / 2), y: the whitecap cover (Monahan, of the wind), z: the swell's A (m), w: 0
@@ -601,6 +626,9 @@ const WATER = (() => {
             vec3 mD = vec3(mEye.x + mR.x * mT, vWP0.y, mEye.z + mR.z * mT) - vWP0;
             mD *= min(1.0, mLim / max(length(mD), 1.0e-4));
             vec4 mp = uWMirrorVP * vec4(vWP0 + mD, 1.0);
+            #ifdef W_MIRRP
+            if (uWMirRp.x > 0.5) mp = wMirReproj(vWP0 + mD, mEye, mp);   // MIRROR REPROJECTION (WS-575, ?mirrorrp=1): reused frames only
+            #endif
             if (mp.w > 0.0) {
               vec2 muv = mp.xy / mp.w * 0.5 + 0.5;
               if (muv.x > 0.0 && muv.x < 1.0 && muv.y > 0.0 && muv.y < 1.0) {
@@ -851,7 +879,8 @@ const WATER = (() => {
       uWSdf: { value: null }, uWGrid: { value: v4(0, 0, 1, 1) }, uWSdfOn: { value: 0 },
       uWCalm: { value: null }, uWCalmG: { value: v4(0, 0, 1, 1) }, uWCalmOn: { value: 0 }, uWRipple: { value: 1 },   // BAY-MIRROR
       uWDetail: { value: null }, uWInter: { value: null }, uWInterBox: { value: v4() },
-      uWMirror: { value: null }, uWMirrorVP: { value: new THREE.Matrix4() }, uWMirror4: { value: v4() }, uWRes: { value: new THREE.Vector2(1920, 1080) },
+      uWMirror: { value: null }, uWMirrorVP: { value: new THREE.Matrix4() }, uWMirror4: { value: v4() },
+      uWMirrorD: { value: null }, uWMirrorW: { value: new THREE.Matrix4() }, uWMirPk: { value: v4(1, 1, 0, 0) }, uWMirZ: { value: v4() }, uWMirRp: { value: v4() }, uWMirCr: { value: v4() }, uWMirCd: { value: v4() },   // MIRROR REPROJECTION (WS-575) uWRes: { value: new THREE.Vector2(1920, 1080) },
       uWHull: { value: null }, uWHullVP: { value: new THREE.Matrix4() }, uWHull4: { value: v4() },   // G2831 (prototype b)
       uWDisc: { value: new THREE.Vector4(0, 1, 0, 0) },   // NIGHT-SUN (frame()): xyz the key moon's direction, w the weight of "the disc out of the probe's reflection" (the deep night's ramp; 0 by day)
       uWGlint: { value: new THREE.Vector4(1, 1, 0, 0) },   // LOOK-GLINT (frame()): x the key light's visibility from the glint (NIGHT-SUN: at every hour), y gain, z the hidden sun's cap (r3), w the day's weight
@@ -1274,6 +1303,9 @@ const WATER = (() => {
     // N = 1 BY DEFAULT AGAIN (A0, 23 Dec 20:30): the user tried N3 in flight, "N3 is quite noticeable in flight" - the reused frames swim by the eye's move and
     // snap back on each capture. Every frame until the user has seen a reprojected N3; ?mirrorevery=3 = the user's N3 try (the parked fix stays)
     everyN: 1, everyC: 0, everyK: 1, everyKept: 0,
+    // MIRROR REPROJECTION (WS-575, ?mirrorrp=1, off by default until the user has seen it): the frames between read the old capture through its depth (the shader's
+    // wMirReproj); rz: the capture's depth is reversed-z (else three's log depth); craft: our own aeroplane at the capture (its sphere moves with it). rpN: frames so read
+    rp: false, rz: false, rpN: 0, craft: null, craftAt: null,
     cull: true, matOnce: true, perLake: true, smallPx: 1.5, thinR: 0.5, culled: [0, 0, 0, 0], cullMs: 0,
     overBox: false,   // (MIR-OVER: true = anywhere in a lake's bounding box counts as over the water, as before 16 Dec; ?mirover=0, or live for a paired window)
     starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
@@ -1289,7 +1321,8 @@ const WATER = (() => {
     if (qp && +qp[1] > 0) { MIR.pace = true; if (+qp[1] !== 1) MIR.paceK = +qp[1] / 100; }
     MIR.cull = !/[?&]mircull=0(?:&|$)/.test(S); MIR.perLake = !/[?&]mirperlake=0(?:&|$)/.test(S);   // PER LAKE (mirrorCull)
     MIR.split = !/[?&]mirsplit=0(?:&|$)/.test(S);   // MIRROR PARTS
-    MIR.matOnce = !/[?&]mirmat=0(?:&|$)/.test(S);   // MATRIX ONCE (WS-575, mirrorRender)
+    MIR.matOnce = !/[?&]mirmat=0(?:&|$)/.test(S);
+    MIR.rp = /[?&]mirrorrp=1(?:&|$)/.test(S);   // MIRROR REPROJECTION (WS-575)   // MATRIX ONCE (WS-575, mirrorRender)
     { const en = /[?&]mirrorevery=([0-9]+)(?:&|$)/.exec(S); if (en && +en[1] >= 1) MIR.everyN = Math.min(8, +en[1]);   // MIRROR EVERY N
       const ek = /[?&]mirfollow=([0-9.]+)(?:&|$)/.exec(S); if (ek) MIR.everyK = Math.max(0, Math.min(1, +ek[1])); }
     { const li = /[?&]mirlakein=([0-9.]+)(?:&|$)/.exec(S); if (li && +li[1] > 0) { MIR.lakeIn = Math.min(MIR.ringIn, +li[1]); MIR.lakeInQ = true; } }
@@ -1583,9 +1616,12 @@ const WATER = (() => {
     const reach = MIR.splitK * Math.max(eyeAgl, MIR.waterD === Infinity ? 0 : MIR.waterD) / Math.max(0.2, wK), partsN = Math.min(MIR.parts, Math.floor(reach / Math.max(1e-6, 2 * step)));
     const halves = MIR.split && live && !!MIR.last && MIR.shown && partsN >= 2 && turnOf(MIR.last) <= 0.5 * (MIR.last.margin || 0) && Math.abs(waterY - MIR.last.wy) <= 0.05;
     const part = MIR.part; MIR.part = null;
+    U.uWMirRp.value.x = 0;
     if (live && mirrorEveryKeep(pos, turnOf, waterY)) {   // MIRROR EVERY N (WS-575): before the parts, which wait (part.n moves on with the frame)
       if (part) { part.n = calls0; MIR.part = part; }
-      mirrorFollow(pos, MIR.everyK); U.uWMirror4.value.x = wK; return false;
+      if (MIR.rp && U.uWMirrorD.value) { mirrorFollow(pos, 0); mirrorCraftMove(); U.uWMirRp.value.x = 1; MIR.rpN++; }   // (REPROJECTION: the capture's own matrix, its depth)
+      else mirrorFollow(pos, MIR.everyK);
+      U.uWMirror4.value.x = wK; return false;
     }
     if (part && halves && part.n === calls0 - 1) { mirrorSecond(renderer, scene, opts, part); if (part.rest.length) { part.n = calls0; MIR.part = part; mirrorFollow(pos); U.uWMirror4.value.x = wK; } else mirrorShow(part, pos, wK, size0(renderer)); return true; }
     if (MIR.shown && MIR.last && live) mirrorFollow(pos);
@@ -1755,6 +1791,7 @@ const WATER = (() => {
     // a tile streamed in) is placed by its own chain (mirrorCull, MIR_SEEN). Everything else is at most one frame old in the reflection. ?mirmat=0 = before
     const mwa = scene.matrixWorldAutoUpdate, once = MIR.matOnce && MIR.cull;
     if (once) { for (const c of scene.children) if (/^craft/.test(c.name || '')) c.updateMatrixWorld(true); scene.matrixWorldAutoUpdate = false; }
+    MIR.rz = RZ; MIR.T3 = THREE; MIR.craft = null; if (MIR.rp) for (const c of scene.children) if (c.name === 'craft') MIR.craft = c;
     if (MIR.cull) mirrorCull(scene, camera, mc, waterY, G, h, RB);
     const rest = halves ? mirrorHalf(scene, partsN) : null; MIR.rt.texture.generateMipmaps = !rest;
     MIR.capturing = true;
@@ -1778,7 +1815,22 @@ const WATER = (() => {
     U.uWMirrorVP.value.multiplyMatrices(mc.projectionMatrix, mc.matrixWorldInverse); (MIR.vp || (MIR.vp = U.uWMirrorVP.value.clone())).copy(U.uWMirrorVP.value);
     U.uWMirror4.value.set(wK, MIR.perturb, MIR.lod, P.last.wy);   // x: the mirror's WEIGHT (G522, the altitude fade; ?mirown: coming in); w: the mirror's plane, which the slope's walk needs (G460.11.9)
     U.uWRes.value.set(size.x, size.y);
+    if (MIR.rp) mirrorRpShow(mc);
     mirrorFollow(pos); }
+  // mirrorRpShow(mc): MIRROR REPROJECTION's half of a capture shown - its depth, its camera, its projection's terms, our aeroplane's sphere (WS-575)
+  const RP_R = new WeakMap();
+  function mirrorRpShow(mc) {
+    const e = mc.projectionMatrix.elements, c = MIR.craft;
+    U.uWMirrorD.value = MIR.rt.depthTexture || null; U.uWMirrorW.value.copy(mc.matrixWorld);
+    U.uWMirPk.value.set(e[0], e[5], e[8], e[9]); U.uWMirZ.value.set(e[2], e[6], e[10], e[14]);
+    U.uWMirRp.value.set(0, MIR.rz ? 1 : 0, Math.log2(mc.far + 1), 0);
+    if (c && c.position) { const p = c.position, T = MIR.T3; let r = RP_R.get(c);   // (the craft is the scene's child: its position is its place in the world)
+      if (r === undefined && T && T.Box3) { const b = new T.Box3().setFromObject(c), sz = b.getSize(new T.Vector3()); r = Number.isFinite(sz.x) ? Math.min(30, 0.6 * Math.max(sz.x, sz.y, sz.z) + 1) : 9; RP_R.set(c, r); }
+      MIR.craftAt = [p.x, p.y, p.z]; U.uWMirCr.value.set(p.x, p.y, p.z, r || 9); }
+    else { MIR.craftAt = null; U.uWMirCr.value.set(0, 0, 0, 0); }
+    U.uWMirCd.value.set(0, 0, 0, 0); }
+  function mirrorCraftMove() { const c = MIR.craft, a = MIR.craftAt;
+    if (c && a && c.position) { const p = c.position; U.uWMirCd.value.set(p.x - a[0], p.y - a[1], p.z - a[2], 0); } else U.uWMirCd.value.set(0, 0, 0, 0); }
   // mirrorFollow(pos): the read of a capture taken from another place: what stands far behind the water keeps its direction from the eye, the water's
   // edge its place - followK between the two. (nothing at the eye it was taken from)
   // mirrorEveryKeep(pos, turnOf, waterY): MIRROR EVERY N - true on the frames that show the last capture (everyKept counts them), false on the frame that
@@ -2070,6 +2122,7 @@ const WATER = (() => {
     if (DOTS_PROG === null) DOTS_PROG = !!MIR.dots;
     if (DOTS_PROG) U.uWDots = { value: new THREE.Vector4() };   // (0 = the water's own draw)
     if (DOTS_PROG) mat.defines = Object.assign(mat.defines || {}, { W_DOTS: '' });   // (the grid's test under #ifdef W_DOTS: a define is in the program's cache key, nothing interpolated - GATE WATER)
+    if (MIR.rp) mat.defines = Object.assign(mat.defines || {}, { W_MIRRP: '' });   // MIRROR REPROJECTION (WS-575, ?mirrorrp=1): its sampler and block only then
     if (PROTO.hull) mat.defines = Object.assign(mat.defines || {}, { W_HULL: '' });   // (G2839: the default - its sampler fits the program: it linked and drew under ?wrefl=ring in every round)   // (G2831 prototype b: the hull's sampler and block exist only under ?wrefl=b / bc - the program's sampler budget)
     if (THREE.DataTexture) U.uWDetail.value = makeTile(THREE);
     U.uWDetailK.value.w = tile ? tile.userData.bake.w : 1;

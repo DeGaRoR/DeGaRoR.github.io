@@ -133,8 +133,14 @@ console.log('\n2. THE RULES');
   // the samplers the hook declares: the detail tile, the fields, the interaction slot, the mirror, the shelter - no more
   // (BAY-MIRROR, 2026-11-03: + uWCalm, the sea's shelter - 100 m cells, so it could not ride the 10 m ground pack whose four
   // channels are all taken; the program's units are counted off the GL program by tools/perf/bay_stage.js, G424's rule)
-  const samplers = (W.GLSL.frag.replace(/#ifdef W_HULL[\s\S]*?#endif/g, '').match(/sampler2D\s+\w+/g) || []).map(s => s.split(/\s+/)[1]);   // (G2831: the hull's sampler only under #ifdef W_HULL - counted by its own row)
+  const samplers = (W.GLSL.frag.replace(/#ifdef (?:W_HULL|W_MIRRP)[\s\S]*?#endif/g, '').match(/sampler2D\s+\w+/g) || []).map(s => s.split(/\s+/)[1]);   // (G2831: the hull's sampler only under #ifdef W_HULL - counted by its own row; WS-575's reprojection under W_MIRRP, its own row)
   verdict(samplers.length === 5 && samplers.includes('uWDetail') && samplers.includes('uWSdf') && samplers.includes('uWInter') && samplers.includes('uWMirror') && samplers.includes('uWCalm'), `five samplers of its own: ${samplers.join(', ')}`);
+  // MIRROR REPROJECTION (WS-575, ?mirrorrp=1; the user, 23 Dec: "N3 is quite noticeable in flight ... interpolate"): its one sampler (the capture's depth) and its
+  // block only under #ifdef W_MIRRP, defined only with the switch; off by default; the reused frames alone turn it on
+  { const rpS = (W.GLSL.frag.match(/#ifdef W_MIRRP[\s\S]*?#endif/g) || []).join('\n').match(/sampler2D\s+\w+/g) || [], wsrc = src('src/viewer/water.js');
+    verdict(rpS.length === 1 && /uWMirrorD/.test(rpS[0]) && W.mirror.rp === false && /if \(MIR\.rp\) mat\.defines = Object\.assign\(mat\.defines \|\| \{\}, \{ W_MIRRP: '' \}\);/.test(wsrc)
+      && /U\.uWMirRp\.value\.x = 0;\n    if \(live && mirrorEveryKeep\(/.test(wsrc) && /if \(MIR\.rp && U\.uWMirrorD\.value\) \{ mirrorFollow\(pos, 0\); mirrorCraftMove\(\); U\.uWMirRp\.value\.x = 1;/.test(wsrc),
+      'the mirror reprojection (?mirrorrp=1): one sampler (the capture depth) under #ifdef W_MIRRP, defined only with the switch, off by default; only the frames that reuse a capture read through its depth'); }
   verdict(typeof W.setInteraction === 'function' && /uWInterBox/.test(W.GLSL.frag), 'the interaction slot (setInteraction) exists and the shader reads it');
 }
 
