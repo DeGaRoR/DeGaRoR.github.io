@@ -1,1 +1,20 @@
-RUNNING pl-tank-1: card eb978df39 vs master 8dec759d6, 11 gates
+DONE pl-tank-1 - card eb978df39: PASS 10 / FAIL 0 / NO VERDICT 1; master 8dec759d6: PASS 9 / FAIL 0 / NO VERDICT 1 (of 11; not on master: TANKTAIL); red on the card only: none
+
+Verdicts only from each gate's own GATE line; a timeout, crash, kill or missing GATE line is NO VERDICT. Logs: card_node.log, card_browser.log, master_node.log, master_browser.log. Commands and times: meta.txt.
+
+gate            | card       | master
+TANKTAIL        | PASS       | not on master
+BUILD           | PASS       | PASS
+COMMITHYGIENE   | PASS       | PASS
+EDBUGS          | PASS       | PASS
+GARAGEFIRST     | PASS       | PASS
+INSTANT         | NO VERDICT | NO VERDICT
+INSTANTREL      | PASS       | PASS
+UISMOKE         | PASS       | PASS
+UISMOKE-PHONE   | PASS       | PASS
+ENERGY          | PASS       | PASS
+GARAGEBUGS      | PASS       | PASS
+
+== FAIL rows by name (run times dropped): card only / master only, word for word ==
+
+== the rows on both, word for word ==
