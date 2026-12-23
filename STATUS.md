@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-23T00:13:42Z
+2026-12-23T00:14:25Z
 RUNNING: pl-edit-d0 since 23:57Z (53a1aa716, _instant_pick_check --builds dc3 --all --part 0/4, ALONE)
 QUEUE PLACES: 1 pl-tank-1 (* Perf Lead, release blocker Wed 12:00 - A0: next after pl-edit-d0; claude/perf-tank-1 eb978df39 vs master, build + 11 gates) / 2 pl-tank-2 (* Perf Lead, release: right after pl-tank-1, same heavy slot; claude/perf-tank-1 bb0c4a2fc vs master, build + 9 commands + 6 gates) / 3 pl-rufus-1 (* Perf Lead, release - A0: after pl-tank-1; not yet received) / 4 cards-b3 (yields to the release jobs at A0's word; A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 5 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 6 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 7 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 8 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
-PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3-r4 at 23:54Z: 
+PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 00:14Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
