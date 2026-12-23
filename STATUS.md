@@ -1,11 +1,11 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T14:42:42Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.23 1.78 2.00
+- State: ALIVE. Updated: 2026-12-23T14:48:31Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.06 1.38 1.76
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-table (Deform, 14:16Z: 21 builds on b94549179b, the probe + destroy, the rule check; out claude/ci-results-deform-table; deform-launch stands as run, per Deform), then deform-camel (out claude/ci-results-deform-camel), then deform-stabtie.
-- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (14:42Z): ws554e-g2 (7578d383c vs master 89699ed6c; PRECISE, GARAGEBUGS and GARAGEBUGS-PAGE are SKIPPED-BROWSER), then pl-prelink-7 (1a2af77a5), pl-prelink-5 (55b941c15, the base), pl-prelink-4 (e986283ee). PROGRAMS is SKIPPED-BROWSER.
+- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (14:42Z): pl-ft2-1 (4f3fef74d) and pl-ft2-2 (53403ca50, the base) (* Perf Lead, release tree, 14:49Z; FIRST, after its current gate run), then ws554e-g2 (7578d383c vs master 89699ed6c; PRECISE, GARAGEBUGS and GARAGEBUGS-PAGE are SKIPPED-BROWSER), then pl-prelink-7 (1a2af77a5), pl-prelink-5 (55b941c15, the base), pl-prelink-4 (e986283ee). PROGRAMS is SKIPPED-BROWSER.
 - Three helpers (FNgppx, GLRg22, JLK2c) were briefed for one job only and handed back ws554e-g2, pl-prelink-4/5/7 and reds-pmbis-1 untouched; I saw it at 14:41Z. Nothing was run for them before then. The jobs are re-routed: see the lines above and below.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
 - NEXT HERE (landing, A0's order): a0-reds3-1 (* A0 Assist, 14:16Z; the file a0-reds3-1.txt on claude/a0-hp3-jobs 83f6b2d43): card ea6330c02 (built) vs master 153f9bd52 for its red gates, INSTANT at --jobs=1. It starts the moment gamer-medium-tgt ends. Then reds-pmbis-1 (* A0 REDS: the PILOTMATRIX bisect 3e2602e8f -> 30bc6dbc9 with the job's own bis.sh, ~15 steps x ~13 min), then the join gates resume.
