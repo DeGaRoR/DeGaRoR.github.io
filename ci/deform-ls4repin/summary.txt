@@ -1,4 +1,4 @@
-RUNNING — partial: DONE deform-ls4repin: baseline ls4 only yes; REALBAND pending, MONOWHEEL pending, STOL pending, RETRACT pending, GEAR pending
+DONE deform-ls4repin: baseline ls4 only yes; REALBAND PASS, MONOWHEEL PASS, STOL PASS, RETRACT PASS, GEAR PASS
 
 == baseline check ==
 only the "ls4" entry and one history line changed: yes
@@ -8,15 +8,26 @@ realband_write.log last line:   ls4 mtow.sm 41.9079 -> 38.8669
 other files in git diff --stat are the build's outputs (dev.html, index.html, lab/index.html, lab/sw.js, sw.js, tools/flight_core.js, version.json): see git_diff_stat.txt
 
 == GATE lines word for word ==
--- REALBAND: pending
-   (no section in gates.log)
--- MONOWHEEL: pending
-   (no section in gates.log)
--- STOL: pending
-   (no section in gates.log)
--- RETRACT: pending
-   (no section in gates.log)
--- GEAR: pending
-   (no section in gates.log)
+-- REALBAND: PASS
+   GATE REALBAND: PASS
+-- MONOWHEEL: PASS
+   GATE MONOWHEEL: PASS
+-- STOL: PASS
+   GATE STOL: PASS
+-- RETRACT: PASS
+   GATE RETRACT: PASS
+-- GEAR: PASS
+   GATE GEAR: PASS
 
 == every FAIL row word for word ==
+
+== run_gates own summary ==
+STOL      PASS   437.5 s
+MONOWHEEL PASS   387.4 s
+REALBAND  PASS   206.7 s
+GEAR      PASS     1.0 s
+RETRACT   PASS   842.0 s
+total           1874.6 s
+wall            1436.0 s  (jobs 2)
+
+BATTERY: PASS
