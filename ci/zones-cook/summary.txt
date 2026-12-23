@@ -1,0 +1,3 @@
+PARTIAL zones-cook: cooking
+
+ref world/zones = 72c51d07c0f50efeab16d8c80b8f5c6133e92ecc (master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 + sources), built here (uncommitted, never pushed).
