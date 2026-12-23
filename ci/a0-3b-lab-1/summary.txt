@@ -1,6 +1,24 @@
-RUNNING a0-3b-lab-1: 7 lines done
-
 DONE a0-3b-lab-1: PASS 10 / FAIL 0 / NO VERDICT 0
+
+a0-3b-lab-1 (A0 Assist, PRIORITY for the 3b release): on 310fc386 (claude/a0-3b-lab, unbuilt: built here, never committed), list a0-3b-lab-1.txt of claude/a0-hp3-jobs 226fbd7cd, every line as written, from flyDiy/. Browser gates run (SwiftShader, no GPU on this cloud box): none SKIPPED. One row per gate: its verdict from its own GATE line(s), its wall time from run_gates' table, every FAIL row word for word. BUILT/COMMITHYGIENE are not here (they run on Assist's committed build). Logs whole: L04-L07.log.
+HEADCHECK git rev-parse HEAD = 310fc386162c26e218fbd5eb57ec3d533e3f336d = the job's ref 310fc386162c26e218fbd5eb57ec3d533e3f336d
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T02:32:23Z)
+LINE 1/7 start 02:32:23: git fetch -q origin master:refs/remotes/origin/master; the HEAD check
+HEAD checked
+LINE 1 exit 0
+LINE 2/7 start 02:32:24: the run_gates_long.js copy (timeout 10800 s; not committed)
+LINE 2 exit 0
+LINE 3/7 start 02:32:24: node tools/build.js (not committed)
+LINE 3 exit 0
+LINE 4/7 start 02:32:26: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PHONETRIP,TESTFIELD,PWA,EXPERIENCE,GFX,STORYPACK
+LINE 4 exit 0 | memory kills 0
+LINE 5/7 start 02:39:05: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
+LINE 5 exit 0 | memory kills 0
+LINE 6/7 start 02:51:51: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GARAGEFIRST,LIGHT
+LINE 6 exit 0 | memory kills 0
+LINE 7/7 start 02:52:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA
+LINE 7 exit 0 | memory kills 0
+
 # per gate: the verdict from its own GATE line(s), its wall time from run_gates' table, every FAIL row word for word
   PHONETRIP    PASS                                     395.9 s
   TESTFIELD    PASS                                     181.8 s

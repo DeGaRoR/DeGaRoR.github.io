@@ -44,3 +44,4 @@ LINE 6 exit 0 | memory kills 0
 LINE 7/7 start 02:52:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA
 GATE BETA: PASS
 LINE 7 exit 0 | memory kills 0
+=== CMD exit=0 2026-12-23T02:58:00Z
