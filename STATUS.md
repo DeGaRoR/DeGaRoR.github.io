@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 03:09Z
+# WORKER-2 status, 2026-12-23 03:11Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -737,6 +737,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - HELPER-A reports (03:04): all its jobs today (skis-b1, nine64-b, a0-skisnow-2, a0-rt-fix-4, wxmenu-m1, reds-pilotpage-2) ran DETACHED with setsid nohup, outside the 2 h background-task cap (each capped inside by cap.sh). From heatnet-8 on it uses no setsid/nohup: each unit is its own background task under the cap. Flagged to the user, with the note that WORKER-2's own local queue here also runs detached (setsid nohup waiters), as it has all along
 - b2-probe DONE 03:1x here (* Garage, A0's CAR lane, 422b3c87f built, side lane, foreground): claude/ci-results-b2-probe f26feb842; both scripts exit 0; summary.txt = roadster.txt + sheet.txt word for word
 - car4-e DONE on HELPER-D (* Garage/A0, 10f9b7c41 branch only): claude/ci-results-car4-e 97def0b9b, PASS 9 / FAIL 1: all PASS but TOW (FAIL / PASS / PASS: ALTIPORT as in car4-d, PERF glider frame 4.535 -> 8.151 ms with the line); the same TOW red is on master (car4-d). CAR-UI, CAR-VIEW, CAR-LOG, HANDS ok. gsel: all 8 Chromium checks ok (the line-47 fix works); GSEL SHOT FAIL only because Firefox can't launch (known). HELPER-D now on boat121-2 step 1
+- skinvar-1 (* Livery, no rush): steps 1-2 (8 gates on A 1b4240a5c then on B 5a71de4a3; UI-LAYER and SHADERWARM are not gate ids on either ref) queued on HELPER-D after boat121-2 step 1; out claude/ci-results-skinvar-1, first line RUNNING. Step 3 (the core tier on A, 457 gates, then A's reds on B) DEFERRED like boat121-2 step 2 and heatnet-8: it waits for a free box; '--tier=core' isn't a flag WORKER-2 passes, and plain run_gates runs the core tier anyway
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
