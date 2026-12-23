@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T14:41:19Z (UTC)
+- updated: 2026-12-23T14:41:25Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none
-- last progress: 2026-12-23T14:41:19Z pilot-rv-b-rv5 finished
+- running: rds-slope-taxiclear (alone, one lane)
+- last progress: 2026-12-23T14:41:25Z rds-slope-taxiclear starts
 
 ## Queue (in order)
 RUNNING ALONE (one lane): pilot-rv-b rv4 (* Pilot; e836fb13e [build]), from 14:1xZ; then rv5.
