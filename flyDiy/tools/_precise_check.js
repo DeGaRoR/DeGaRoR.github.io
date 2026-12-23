@@ -46,6 +46,29 @@ const PROBE = String.raw`(async () => {
   const a0 = P[k]; await drag(120, false); out.dPlain = P[k] - a0;
   typed(mid); await W(1200);
   const b0 = P[k]; await drag(120, true); out.dShift = P[k] - b0;
+  // WS-554 E: SHIFT PRESSED AND LET GO MID-DRAG - three plain moves of 20 px, three with Shift, three plain again: the value
+  // after each switch moves by that move's own share (no jump), and the row wears its amber cue only while Shift holds
+  typed(mid); await W(1200);
+  { const r = rng.getBoundingClientRect(), TH = 14, w = r.width - TH, x0 = r.left + TH / 2 + (+rng.value - +rng.min) / (+rng.max - +rng.min) * w, y = r.top + r.height / 2;
+    const o = { bubbles: true, cancelable: true, pointerType: 'mouse', pointerId: 8, button: 0, buttons: 1, clientY: y }, v = [P[k]], cue = [];
+    rng.dispatchEvent(new PointerEvent('pointerdown', Object.assign({}, o, { clientX: x0 })));
+    for (let i = 1; i <= 9; i++) { const sh = i >= 4 && i <= 6; rng.dispatchEvent(new PointerEvent('pointermove', Object.assign({}, o, { clientX: x0 + 20 * i, shiftKey: sh }))); await W(30);
+      v.push(P[k]); cue.push(m.row.classList.contains('edFine')); }
+    rng.dispatchEvent(new PointerEvent('pointerup', Object.assign({}, o, { clientX: x0 + 180, buttons: 0 }))); await W(1500);
+    out.sw = { v, cue, unit: 20 / w * (+rng.max - +rng.min), cueAfter: m.row.classList.contains('edFine') }; }
+  // ...AND THE LAB'S KNOB (phone.js, which takes a mouse on the phone profile - the Lab on a computer): the same drag on the
+  // knob, Shift pressed and let go mid-drag (the finger's height held on the scale: the gain 1 there)
+  const ph = m.row.__ph || (m.row.closest && m.row.closest('.r') && m.row.closest('.r').__ph);
+  if (ph && ph.knob && ph.knob.offsetParent !== null) {
+    typed(mid); await W(1200);
+    const kb = ph.knob.getBoundingClientRect(), x0 = kb.left + kb.width / 2, y = kb.top + kb.height / 2, w = Math.max(40, rng.offsetWidth - 22);
+    const o = { bubbles: true, cancelable: true, pointerType: 'mouse', pointerId: 9, button: 0, buttons: 1, clientY: y }, v = [P[k]], cue = [];
+    ph.knob.dispatchEvent(new PointerEvent('pointerdown', Object.assign({}, o, { clientX: x0 })));
+    for (let i = 1; i <= 9; i++) { const sh = i >= 4 && i <= 6; ph.knob.dispatchEvent(new PointerEvent('pointermove', Object.assign({}, o, { clientX: x0 + 20 * i, shiftKey: sh }))); await W(60);
+      v.push(P[k]); cue.push(ph.knob.classList.contains('fine')); }
+    ph.knob.dispatchEvent(new PointerEvent('pointerup', Object.assign({}, o, { clientX: x0 + 180, buttons: 0 }))); await W(1500);
+    out.lab = { v, cue, unit: 20 / w * (+rng.max - +rng.min), cueAfter: ph.knob.classList.contains('fine') };
+  } else out.lab = null;
   // the arrow key in the typed value
   typed(mid); await W(1200);
   const c0 = P[k]; vf.focus(); vf.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true })); await W(1200);
@@ -93,6 +116,18 @@ console.log('PRECISE the rows of the real garage');
     ok(Math.abs(P.dPlain) > 10 * st, 'PRECISE: a mouse drag of 120 px moves the value', 'moved ' + P.dPlain);
     ok(P.dPlain && Math.abs(P.dShift - P.dPlain / 10) <= st + 1e-9 && Math.abs(P.dShift) > 0,
       'PRECISE: the same drag with Shift moves it a tenth as far (within a step)', 'plain ' + P.dPlain + ', shift ' + P.dShift + ', step ' + st);
+    if (ok(P.sw && P.sw.v && P.sw.v.length === 10, 'PRECISE: WS-554 E - a drag with Shift pressed and let go mid-drag ran', JSON.stringify(P.sw))) {
+      const v = P.sw.v, u = P.sw.unit, d = i => v[i] - v[i - 1];
+      ok(Math.abs(d(4) - u / 10) <= st + 1e-9 && Math.abs(d(5) - u / 10) <= st + 1e-9, 'PRECISE: WS-554 E - Shift pressed mid-drag: the next moves go a tenth of their share, no jump', 'moves ' + [4, 5, 6].map(d).join(', ') + ' vs ' + (u / 10));
+      ok(Math.abs(d(7) - u) <= st + 1e-9, 'PRECISE: WS-554 E - Shift let go mid-drag: the next move goes its whole share, no jump', 'move ' + d(7) + ' vs ' + u);
+      ok(P.sw.cue.join() === [0, 0, 0, 1, 1, 1, 0, 0, 0].map(Boolean).join() && !P.sw.cueAfter, 'PRECISE: WS-554 E - the knob is amber (.edFine) while Shift holds it fine, and only then', JSON.stringify(P.sw.cue) + ' after ' + P.sw.cueAfter);
+    }
+    if (P.lab) {
+      const v = P.lab.v, u = P.lab.unit, d = i => v[i] - v[i - 1];
+      ok(Math.abs(d(4) - u / 10) <= st + 1e-9 && Math.abs(d(5) - u / 10) <= st + 1e-9 && Math.abs(d(7) - u) <= st + 1e-9,
+        'PRECISE: WS-554 E - the Lab\'s knob with a mouse: Shift mid-drag = a tenth, let go = the whole share, no jump either way', 'moves ' + [2, 3, 4, 5, 6, 7, 8].map(d).join(', ') + ' vs ' + u);
+      ok(P.lab.cue.slice(3, 6).every(Boolean) && !P.lab.cue[6] && !P.lab.cueAfter, 'PRECISE: WS-554 E - the Lab\'s knob is amber while Shift holds it', JSON.stringify(P.lab.cue));
+    } else console.log('  (no phone knob on this page: the Lab knob rows are not run here)');
     ok(Math.abs(P.dArrow - st) < st * 0.01 + 1e-9, 'PRECISE: ArrowUp in the typed value = one step', 'moved ' + P.dArrow + ', step ' + st);
     ok(Math.abs(P.pFar - P.far) < 1e-6, 'PRECISE: a typed value half a range past the end is ACCEPTED (it stands in P)', 'typed ' + P.far + ', P ' + P.pFar);
     ok(P.amber && /outside the tested range/.test(P.title || ''), 'PRECISE: ...the row turns amber, "outside the tested range"', 'amber ' + P.amber + ', title ' + JSON.stringify(P.title));

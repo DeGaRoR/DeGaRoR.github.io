@@ -3479,10 +3479,17 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
       if (!e.shiftKey && Math.abs(e.clientX - thumbX) > TH) { val = mn + (e.clientX - r.left - TH / 2) / w * span; val = Math.max(mn, Math.min(mx, val)); push(val); }
       try { rng.setPointerCapture(e.pointerId); } catch (er) {}
       try { rng.focus({ preventScroll: true }); } catch (er) {}   // (the arrow keys step it next)
+      // WS-554 E (the user, 23 Dec: "the PC interface needs a precision mode like the lab, holding maj for example when
+      // dragging sliders"): THE CUE - the knob amber while Shift holds it fine (the phone's R9 colour), Shift pressed or let
+      // go with the mouse still as well as moving; the value integrates the travel, so the switch never jumps it
+      const rowEl = rng.closest('.r'), cue = on => { if (rowEl) rowEl.classList.toggle('edFine', !!on); };
+      const key = ev => { if (ev.key === 'Shift') cue(ev.type === 'keydown'); };
+      cue(e.shiftKey); window.addEventListener('keydown', key, true); window.addEventListener('keyup', key, true);
       const mv = ev => { val += (ev.clientX - lastX) / w * span * (ev.shiftKey ? 0.1 : 1); lastX = ev.clientX;
-        val = Math.max(mn, Math.min(mx, val)); push(val); };
+        cue(ev.shiftKey); val = Math.max(mn, Math.min(mx, val)); push(val); };
       const up = () => { rng.removeEventListener('pointermove', mv); rng.removeEventListener('pointerup', up);
-        rng.removeEventListener('lostpointercapture', up); rng.dispatchEvent(new Event('change', { bubbles: true })); };
+        rng.removeEventListener('lostpointercapture', up); window.removeEventListener('keydown', key, true); window.removeEventListener('keyup', key, true);
+        cue(false); rng.dispatchEvent(new Event('change', { bubbles: true })); };
       rng.addEventListener('pointermove', mv); rng.addEventListener('pointerup', up); rng.addEventListener('lostpointercapture', up);
     });
     rng.addEventListener('mousedown', e => { if (e.button === 0) e.preventDefault(); });   // (the native drag never starts beside ours)
