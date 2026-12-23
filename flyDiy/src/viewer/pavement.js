@@ -168,6 +168,11 @@ const PAVEMENT = (() => {
     // before it tears off into the island's ground - DRAWING ONLY: the strip keeps its declared width for the wheels, the
     // autopilot, the trees and the grass; -1 = out to the declared edge (today's). Absent: every strip draws as it did
     rutBand: 0, bareSide: -1,
+    // stoneW, stoneThin (WS-389, the user 20 Dec of 02/20: its border at 25 m "so the rocks disperse more naturally around the runway"): a
+    // STRIP's border stones (render_world standRocks). stoneW how far out they lie (m), apart from the band - the band is also the mown
+    // grass and the shoulder's mesh, and those stay; 0 / absent: the band's width. stoneThin 0 / absent: more of them outward, to the end;
+    // above 0 fewer outward, a stone kept by (1 - d / reach) ^ stoneThin - all at the edge, none at the end. A strip's own rows (`pav`)
+    stoneW: 0, stoneThin: 0,
     roadLane: 3.5, wheelPolish: 0.5,
     // THE BAND MEETS THE ISLAND (2026-09-23, the user on an aerial of Jolene: "there is a huge
     // difference in light and color between the runway sides and the surrounding terrain ... the
@@ -324,7 +329,7 @@ const PAVEMENT = (() => {
   ];
   // THE PER-ENTRY KNOBS: the handful a strip or a road may own (contract v1.16 `pav`); the rest is the
   // material's character, the premises' (rec.pavement) or the module's
-  const ENTRY_KNOBS = ['paintAge', 'crackK', 'rubberK', 'laneW', 'wet', 'mossK', 'patchK', 'rutBand', 'bareSide'];   // (WS-113: the last two a soft strip's)
+  const ENTRY_KNOBS = ['paintAge', 'crackK', 'rubberK', 'laneW', 'wet', 'mossK', 'patchK', 'rutBand', 'bareSide', 'stoneW', 'stoneThin'];   // (WS-113: rutBand, bareSide a soft strip's; WS-389: stoneW, stoneThin a strip's)
   // rutLaw(halfW, rutBand): WS-113's band law, the shader's pvRutLaw and 26b's laneLaw line for line - k the squeeze across (a band
   // narrower than today's), a the dilation (each side: the lanes' peaks spread into a plateau that wide), half the band's half-width
   // drawn (the bare sides start there). rutBand 0 / absent: k 1, a 0, half today's (the fleet's mean half-track + the lanes' spread)
@@ -434,6 +439,15 @@ const PAVEMENT = (() => {
   // (G2115: `tl` > 0 - a translucent pavement's - the patch drops tl from the edge in, by the same law: no pre-sink, no deep one)
   const sinkAt = (dE, d0, dPre, tl) => tl > 0 ? tl * ss01(0, SINK.liftIn, dPre !== undefined ? dPre : dE)
     : Math.max(SINK.pre * ss01(0, SINK.liftIn, dPre !== undefined ? dPre : dE), isFinite(d0) ? SINK.S * ss01(d0, d0 + SINK.ramp, dE) : 0);   // G1001: pre first
+  // (POTHOLE-GROUND, WS-389, 20 Dec 2026) UNDER A BUMPY STRIP (26b) the near level sits lower: its vertices stand 2 m apart, 9 cm under the
+  // ground at their own points, and a pothole or a lump's foot between two of them lies deeper than that - the ground showed through the
+  // strip's own bumps (231 points of Jolene's opaque bumpy strips, to 9.5 cm; 02/20's 68). From PIT.in m inside the edge the patch drops PIT.more
+  // further over 1.5 m, and the deep sink starts PIT.margin m past the opaque line, not a whole cell's diagonal. Measured on every strip
+  // (tools/ground_drawn.js's meshes): 20 points left, none on 02/20, and beside the edge no point lower than the edge's own law allows (GATE TERRAINMATCH 3).
+  // A matched grass or snow strip shows the ground on purpose (opaqueDepth Infinity): not lowered
+  const PIT = { more: 0.06, in: 0.5, margin: 0.6 };
+  const sinkBumpy = (dE, d0, dPre) => !isFinite(d0) ? 0 : Math.max(SINK.pre * ss01(0, SINK.liftIn, dPre !== undefined ? dPre : dE) + PIT.more * ss01(PIT.in, PIT.in + 1.5, dE),
+    SINK.S * ss01(d0 + PIT.margin, d0 + PIT.margin + SINK.ramp, dE));
   const liftK = (dE, d0) => 1 - ss01(0, SINK.liftIn, dE);   // G1001: d0 no longer delays it (kept in the signature)
   // a builder's lift at a vertex: o.sinkD0 (the caller's opaqueDepth) says the ground under it is sunk
   // G2115 (TERRAIN-MATCH): and o.liftAt(x, z) (liftOver below), when given, takes the lift off where the vertex lies on ANOTHER
@@ -689,6 +703,72 @@ const PAVEMENT = (() => {
     return g;
   }
 
+  // ---- A ROAD'S BORDER OVER THE DRAWN GROUND (WS-336, 16 Dec 2026) ----------------
+  // The border (the shoulder and the fade, outside the edge) followed the TRUE ground at its vertices, but the ground that
+  // is SEEN is the premises' patch: flat triangles on a 2 m lattice (render_premises PL.res[0], the diagonal (i + 1, j) -
+  // (i, j + 1)). Where a flat verge meets a steep bank, a triangle spans the hollow corner and stands over the border: on
+  // Jolene's hill roads the ground cut through the road's uphill side in steps, to 26 cm. So the border is raised onto
+  // that lattice: never under it at a vertex, then at the samples between (the chord over a crest), the second by SIDE.cap at
+  // most. The edge and the paved width do not move, and neither do the wheels' ground and the triangles' count. The lattice is
+  // read at the true ground, over the patch's own (it is tucked and dropped from it): on the safe side, and no patch is
+  // needed here, so the page and the house worker build the same bytes. Only over a premises' patch (o.sinkD0), and not
+  // where the border crosses another pavement (o.liftAt < 1: the ground there is sunk). Where the border's own vertices show an
+  // even slope (SIDE.flat: no bend over 3 cm, along or across, here or a station either way) the lattice cannot pass the lift: no
+  // ground is read there, which is most of a road
+  const SIDE = { grid: 2, over: 0.01, cap: 0.5, capAll: 1.0, flat: 0.03 };   // (capAll: the two passes together - a 45 deg bank on the 2 m lattice needs more than cap 0.5 (GATE PAVEMENT 1b, sidecap-2), the sea's 5-9 m climbs none of it)
+  function sideOver(pos, U, V, nU, halfW, o) {
+    const nV = V.length, R = SIDE.grid, M = new Map(), out = V.map(v => Math.abs(v) > halfW + 1e-6);
+    const h = (i, j) => { const k = i > -16384 && i < 16384 && j > -16384 && j < 16384 ? (i + 16384) * 32768 + j + 16384 : -1 - (i * 1048576 + j);   // (a small integer key: 30 bits for 32 km either way at 2 m)
+      let y = M.get(k); if (y === undefined) { if (o.latticeAt) y = o.latticeAt(i, j); if (y === undefined) y = o.heightAt(i * R, j * R); M.set(k, y); } return y; };   // (latticeAt: the same heights, where the house worker has just read them for the patch)
+    // the last cell asked (a triangle's ten samples and its neighbour's fall in one or two cells): its corners kept, the far one only once asked
+    let ci = NaN, cj = NaN, c00 = 0, c10 = 0, c01 = 0, c11 = NaN;
+    const at = (x, z) => { const i = Math.floor(x / R), j = Math.floor(z / R), u = x / R - i, w = z / R - j;
+      if (i !== ci || j !== cj) { ci = i; cj = j; c10 = h(i + 1, j); c01 = h(i, j + 1); c00 = NaN; c11 = NaN; }
+      if (u + w <= 1) { if (c00 !== c00) c00 = h(i, j); return c00 * (1 - u - w) + c10 * u + c01 * w; }
+      if (c11 !== c11) c11 = h(i + 1, j + 1); return c11 * (u + w - 1) + c10 * (1 - w) + c01 * (1 - u); };
+    const Y = (i, j) => pos[(i * nV + j) * 3 + 1], S = i => i * nV * 4, e0 = out.indexOf(false), e1 = nV - 1 - e0;   // the edge rows: 0..e0 and e1..nV-1 are the border's
+    const bent = new Uint8Array(nU * 2), bend = new Uint8Array(nU * 2);
+    for (let i = 0; i < nU; i++) for (let side = 0; side < 2; side++) {
+      const j0 = side ? e1 : 0, j1 = side ? nV - 1 : e0; let m = 0;   // (not the paved side's rows: the lift falls there)
+      for (let j = j0; j <= j1 && m <= SIDE.flat; j++) {
+        if (j > j0 && j < j1) { const t = (V[j] - V[j - 1]) / (V[j + 1] - V[j - 1]); m = Math.max(m, Math.abs(Y(i, j) - Y(i, j - 1) * (1 - t) - Y(i, j + 1) * t)); }
+        if (i > 0 && i < nU - 1) { const a = U[S(i - 1)], b = U[S(i + 1)], t = (U[S(i)] - a) / (b - a || 1); m = Math.max(m, Math.abs(Y(i, j) - Y(i - 1, j) * (1 - t) - Y(i + 1, j) * t)); }
+      }
+      if (m > SIDE.flat) bend[i * 2 + side] = 1;
+    }
+    for (let i = 0; i < nU; i++) for (let side = 0; side < 2; side++) bent[i * 2 + side] = bend[i * 2 + side] || (i > 0 && bend[i * 2 - 2 + side]) || (i < nU - 1 && bend[i * 2 + 2 + side]) ? 1 : 0;
+    const FREE = new Int8Array(nU * nV), free = k => { if (!FREE[k]) FREE[k] = out[k % nV] && !(o.liftAt && o.liftAt(pos[k * 3], pos[k * 3 + 2]) < 1) ? 1 : -1; return FREE[k] > 0 ? 1 : 0; };   // (asked only where something would rise)
+    const got = new Float32Array(nU * nV);   // (the vertex pass's own lift: the two passes together stay within SIDE.capAll)
+    for (let i = 0, k = 0; i < nU; i++) for (let j = 0; j < nV; j++, k++) {
+      if (!out[j] || !bent[i * 2 + (j > e0 ? 1 : 0)]) continue;
+      // (WS-369, A0 22 Dec: capped as the pass between the vertices is - SIDE.cap. Uncapped, the coast roads' outer rows over the sea
+      // (the true ground the seabed, -5 m) climbed 5-9 m to the drawn shore: mk_r_graveyard 8.9 m, r5 6.6 m - 1,723 vertices over 0.5 m of 3.1 M)
+      const y = Math.min(at(pos[k * 3], pos[k * 3 + 2]) + SIDE.over, pos[k * 3 + 1] + SIDE.cap);
+      if (y > pos[k * 3 + 1] && free(k)) { got[k] = y - pos[k * 3 + 1]; pos[k * 3 + 1] = y; }
+    }
+    // between the vertices: each border triangle at its edges' quarters and its inside
+    const up = new Float32Array(nU * nV), tri = (a, b, c) => {
+      const ja = out[a % nV], jb = out[b % nV], jc = out[c % nV]; let fa = ja ? 1 : 0, fb = jb ? 1 : 0, fc = jc ? 1 : 0, asked = false;
+      const xa = pos[a * 3], ya = pos[a * 3 + 1], za = pos[a * 3 + 2], xb = pos[b * 3], yb = pos[b * 3 + 1], zb = pos[b * 3 + 2], xc = pos[c * 3], yc = pos[c * 3 + 1], zc = pos[c * 3 + 2];   // (read once: the same values, ten samples)
+      for (const W of SIDE_AT) {
+        const w0 = W[0], w1 = W[1], w2 = W[2];
+        let f = w0 * fa + w1 * fb + w2 * fc; if (f < 0.2) continue;   // (hard by the edge, which stays)
+        const x = w0 * xa + w1 * xb + w2 * xc, z = w0 * za + w1 * zb + w2 * zc;
+        const d = at(x, z) + SIDE.over - (w0 * ya + w1 * yb + w2 * yc); if (d <= 0) continue;
+        if (!asked) { asked = true; fa = fa && free(a); fb = fb && free(b); fc = fc && free(c); f = w0 * fa + w1 * fb + w2 * fc; if (f < 0.2) continue; }
+        const r = Math.min(SIDE.cap, d / f);
+        if (fa && r > up[a]) up[a] = r; if (fb && r > up[b]) up[b] = r; if (fc && r > up[c]) up[c] = r;
+      }
+    };
+    for (let i = 0; i < nU - 1; i++) for (let j = 0; j < nV - 1; j++) {
+      if (!out[j] && !out[j + 1]) continue;
+      { const sd = j >= e1 ? 1 : 0; if (!bent[i * 2 + sd] && !bent[i * 2 + 2 + sd]) continue; }
+      const a = i * nV + j, b = a + nV; tri(a, b, a + 1); tri(a + 1, b, b + 1);
+    }
+    for (let k = 0; k < up.length; k++) if (up[k] > 0) pos[k * 3 + 1] += Math.min(up[k], SIDE.capAll - got[k]);
+  }
+  const SIDE_AT = [[0.5, 0.5, 0], [0, 0.5, 0.5], [0.5, 0, 0.5], [0.75, 0.25, 0], [0.25, 0.75, 0], [0, 0.75, 0.25], [0, 0.25, 0.75], [0.75, 0, 0.25], [0.25, 0, 0.75], [0.34, 0.33, 0.33]];
+
   // ---- the attributes: road --------------------------------------------------
   // A ribbon along a polyRoad (27_premises.js: arclength s, at(t) -> { p, tg, n }), u = arclength,
   // v across on n (the right-hand side), dEdge = w/2 - |v| (exact on the straights; a mitred corner
@@ -730,6 +810,7 @@ const PAVEMENT = (() => {
         uv[k * 2] = S[i]; uv[k * 2 + 1] = v;
       }
     }
+    if (o.side !== false && o.heightAt && o.sinkD0 !== undefined && o.sinkD0 !== null) sideOver(pos, pav, V, nU, halfW, o);   // WS-336: the border over the drawn ground
     const idx = new (n > 65535 ? Uint32Array : Uint16Array)((nU - 1) * (nV - 1) * 6);
     let q = 0;
     for (let i = 0; i < nU - 1; i++) for (let j = 0; j < nV - 1; j++) {
@@ -2300,10 +2381,61 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   if (WAY_ON) PV_VEC.push('uMicroWay');
   if (STATIC_ON) PV_VEC.push('uMicroStatic');
   const PV = { K: PV_VEC.length, N: PV_VEC.length + 1, G: PV_VEC.length + 2 };
-  PV.T = PV.G + 8; PV.KA = PV.T + 8; PV.KB = PV.KA + NKEEP; PV.S = PV.KB + NKEEP; PV.SK = PV.S + NSEG; PV.MR = PV.SK + NSEG; PV.MK = PV.MR + NMARK; PV.W = PV.MK + NMARK;
+  PV.T = PV.G + 8; PV.KA = PV.T + 8; PV.KB = PV.KA + NKEEP; PV.S = PV.KB + NKEEP; PV.SK = PV.S + NSEG; PV.MR = PV.SK + NSEG; PV.MK = PV.MR + NMARK; PV.E = PV.MK + NMARK; PV.W = PV.E + 1;   // (PV.E .x: the part's shoulder width, POINTS36)
   // ?pave=old: every pavement its own material and mesh, as shipped before G925 (the A/B); default: the table
   const MODE = { table: true, ab: false };
   try { const q = typeof location !== 'undefined' && /[?&]pave=([^&]*)/.exec(location.search); if (q) { MODE.ab = true; MODE.table = !/^old$/i.test(decodeURIComponent(q[1])); } } catch (e) {}
+  // ---- POINTS36 (World, 16 Dec 2026; the plan: flydiy-notes PAVEMENT-MEMORY-RETRO.md, step 1) -----------------------
+  // OFF BY DEFAULT until it is measured (A0, 19 Dec): ?pav36=1 turns it on.
+  // A table pavement's point is 56 bytes: position 12, aPav 16 (u, v, dEdge, the shoulder's width), aPavT 12 (the tangent and the
+  // shoulder's keep), normal 12, aPavId 4. With ?pav36=1 it is 36, and the shader reads the same values:
+  //   position  3 x float     as it was: the drawn surface is the wheels', to the bit
+  //   aPav      2 x float     u, v as they were
+  //   aPavT     4 x int16     [the tangent's angle / PI, the shoulder's keep, dEdge / P36.D, the row's number / 32767]
+  //   normal    4 x int16     x, y, z, 0 (four: a 3 x int16 attribute has no native form on D3D11, ANGLE would widen it)
+  // dEdge steps by 2 mm and stops at +-65.5 m (the shader's widest look inside an edge is 10 m, the shoulder's reach 20); the
+  // shoulder's width is one number a part: the row's (PV.E). Without the flag: the 56-byte points, as they were.
+  // point36() makes them where a part takes its row (make, and the far form of a strip); point() reads either kind.
+  const P36 = { on: typeof location !== 'undefined' && /[?&]pav36=1(?:&|$)/.test(location.search || ''), D: 65.534, N: 32767,
+    // the shoulder's width out of the row's table ONCE A POINT, in the vertex shader (the table's own value, the same on every point of a
+    // part): fetched a pixel it cost 0.9 ms of the GPU at Perf Lead's 'low' view (Gamer 5K, 3080, 21 Dec: near pavement filling the frame).
+    // ?pav36vs=0 = the fetch a pixel, the A/B
+    vs: !(typeof location !== 'undefined' && /[?&]pav36vs=0(?:&|$)/.test(location.search || '')) };
+  const i16 = v => Math.round(Math.max(-1, Math.min(1, v)) * P36.N);
+  const norm16 = N => { const n = N.length / 3, a = new Int16Array(n * 4); for (let i = 0; i < n; i++) { a[i * 4] = i16(N[i * 3]); a[i * 4 + 1] = i16(N[i * 3 + 1]); a[i * 4 + 2] = i16(N[i * 3 + 2]); } return a; };
+  // the row's number on every point of a part, and the attributes the table does not carry dropped
+  function tagRow(THREE, g, row) {
+    const A = g.attributes, n = A.position.count;
+    if (A.aPavK) g.deleteAttribute('aPavK'); if (A.uv) g.deleteAttribute('uv');
+    if (!P36.on) { g.setAttribute('aPavId', new THREE.BufferAttribute(new Float32Array(n).fill(row), 1)); return g; }
+    const pv = A.aPav.array, pt = A.aPavT.array, uv = new Float32Array(n * 2), t = new Int16Array(n * 4);
+    let tx = NaN, tz = NaN, an = 0;   // (a part's neighbours share a tangent: one atan2 a station)
+    for (let i = 0; i < n; i++) {
+      uv[i * 2] = pv[i * 4]; uv[i * 2 + 1] = pv[i * 4 + 1];
+      if (pt[i * 3] !== tx || pt[i * 3 + 2] !== tz) { tx = pt[i * 3]; tz = pt[i * 3 + 2]; an = i16(Math.atan2(tz, tx) / Math.PI); }
+      t[i * 4] = an; t[i * 4 + 1] = i16(pt[i * 3 + 1]); t[i * 4 + 2] = i16(pv[i * 4 + 2] / P36.D); t[i * 4 + 3] = row;
+    }
+    g.setAttribute('aPav', new THREE.BufferAttribute(uv, 2));
+    g.setAttribute('aPavT', new THREE.BufferAttribute(t, 4, true));
+    g.setAttribute('normal', new THREE.BufferAttribute(norm16(A.normal.array), 4, true));
+    return g;
+  }
+  // the same point read back, whichever kind the geometry holds (the roads' far index, the probes, the gates)
+  function point(g) {
+    const A = g.attributes, p = A.aPav.array, t = A.aPavT.array, id = A.aPavId, N = A.normal ? A.normal.array : null;
+    if (A.aPav.itemSize === 4) return { wide: true, u: i => p[i * 4], v: i => p[i * 4 + 1], d: i => p[i * 4 + 2], keep: i => t[i * 3 + 1], tx: i => t[i * 3], tz: i => t[i * 3 + 2], row: i => id ? id.getX(i) : -1, n: i => [N[i * 3], N[i * 3 + 1], N[i * 3 + 2]] };
+    return { wide: false, u: i => p[i * 2], v: i => p[i * 2 + 1], d: i => t[i * 4 + 2] / P36.N * P36.D, keep: i => t[i * 4 + 1] / P36.N, tx: i => Math.cos(t[i * 4] / P36.N * Math.PI), tz: i => Math.sin(t[i * 4] / P36.N * Math.PI), row: i => t[i * 4 + 3], n: i => [N[i * 4] / P36.N, N[i * 4 + 1] / P36.N, N[i * 4 + 2] / P36.N] };
+  }
+  // does it wear the table's row? (either kind)
+  const hasRow = g => !!(g.attributes.aPavId || (g.attributes.aPav && g.attributes.aPav.itemSize === 2 && g.attributes.aPavT));
+  // a strip moved (the soil's rung re-drapes a bumpy one): its normals again. Never computeVertexNormals on 16-bit normals - three
+  // sums the faces' areas in the attribute itself, where they would be cut at 1
+  function renormal(THREE, g) {
+    const N = g.attributes.normal;
+    if (!N || N.itemSize === 3) { g.computeVertexNormals(); return; }
+    const w = new THREE.BufferGeometry(); w.setAttribute('position', g.attributes.position); w.setIndex(g.index); w.computeVertexNormals();
+    N.array.set(norm16(w.attributes.normal.array)); N.needsUpdate = true;
+  }
   let GLSLT = null;
   function tableGLSL() {
     const cachedNoise = noiseActive();
@@ -2319,6 +2451,12 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     const rep = (s, a, b) => { if (s.indexOf(a) < 0) { miss.push(a.slice(0, 80)); return s; } return s.split(a).join(b); };
     T.vertex = rep(rep(GLSL.vertex, 'attribute vec4 aPavK;', 'attribute float aPavId;'), 'varying vec4 vPavK;', 'flat varying float vPavId;');
     T.vertexBody = rep(GLSL.vertexBody, 'vPavK = aPavK;', 'vPavId = aPavId;');
+    if (P36.on) {   // POINTS36: the same varyings, out of the 36-byte point
+      T.vertex = rep(T.vertex, 'attribute vec4 aPav; attribute float aPavId; attribute vec3 aPavT;', 'attribute vec2 aPav; attribute vec4 aPavT;' + (P36.vs ? ' uniform highp sampler2D uPavT;' : ''));
+      T.vertexBody = rep(T.vertexBody, 'vPav = aPav;', P36.vs ? `vPav = vec4(aPav, aPavT.z * ${P36.D}, texelFetch(uPavT, ivec2(${PV.E}, int(floor(aPavT.w * ${P36.N}.0 + 0.5))), 0).x);` : `vPav = vec4(aPav, aPavT.z * ${P36.D}, 0.0);`);
+      T.vertexBody = rep(T.vertexBody, 'vPavId = aPavId;', `vPavId = floor(aPavT.w * ${P36.N}.0 + 0.5);`);
+      T.vertexBody = rep(T.vertexBody, 'vec4(aPavT.x, 0.0, aPavT.z, 0.0)', 'vec4(cos(aPavT.x * 3.14159265359), 0.0, sin(aPavT.x * 3.14159265359), 0.0)');
+    }
     let c = cachedNoise ? PAVEMENT_NOISE_CACHE.patch(GLSL.common) : GLSL.common;
     if (cachedNoise) c = c.replace('\nuniform vec4 uMicroCache;', '');
     if (cachedFields) c = PAVEMENT_FIELD_CACHE.common(c,{bytes:FIELD_BYTE}).replace('\nuniform vec4 uMicroField;', '');
@@ -2360,6 +2498,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     T.common = c;
     T.map = rep(GLSL.map, 'float cls = floor(vPavK.x + 0.5), seed = floor(vPavK.y * 37.0 + 0.5) / 37.0, halfW = vPavK.z, halfL = vPavK.w;',
       `pvLoad(); vec4 pvK = PVT(${PV.K});   // G925: the row (the table), cls/seed/halfW/halfL exact per part\n    float cls = floor(pvK.x + 0.5), seed = floor(pvK.y * 37.0 + 0.5) / 37.0, halfW = pvK.z, halfL = pvK.w;`);
+    if (P36.on && !P36.vs) { T.map = rep(T.map, 'dE = vPav.z, shW = vPav.w;', 'dE = vPav.z, shW;   // POINTS36: the width is the row\'s'); T.map = rep(T.map, 'halfW = pvK.z, halfL = pvK.w;', `halfW = pvK.z, halfL = pvK.w; shW = PVT(${PV.E}).x;`); }
     if (cachedNoise) T.map = T.map.replace('if (uMicro2.w > 0.5 && !grassy) {', 'if (uMicro2.w > 0.5 && !grassy) {\n        gMicroHeader = int(uMicroCache.x + 0.5);');
     if (cachedFields) T.map = PAVEMENT_FIELD_CACHE.map(T.map);
     for (const k of ['rough', 'normal', 'lights', 'debug']) T[k] = GLSL[k];
@@ -2662,7 +2801,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     const d = TAB.data, o = P.row * PV.W * 4, U = P.uniforms;
     const put = (i, v) => { const k = o + i * 4; d[k] = v.x; d[k + 1] = v.y; d[k + 2] = v.z; d[k + 3] = v.w; };
     for (let i = 0; i < PV_VEC.length; i++) put(i, U[PV_VEC[i]].value);
-    d.set(P.pk, o + PV.K * 4);
+    d.set(P.pk, o + PV.K * 4); d[o + PV.E * 4] = P.shW;
     const n = o + PV.N * 4; d[n] = U.uMarkN.value; d[n + 1] = U.uSegN.value; d[n + 2] = U.uKeepN.value;
     { let hw = 0; for (let i = 0; i < U.uSegN.value; i++) hw = Math.max(hw, Math.fround(U.uSegK.value[i].x) * 0.5); d[n + 3] = hw; }   // the widest segment's half-width (the segments' early out)
     for (let i = 0; i < 8; i++) { put(PV.G + i, U.uGrade.value[i]); put(PV.T + i, U.uTint.value[i]); }
@@ -2682,7 +2821,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uPavHexC: HEXC, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:T' + (P36.on ? (P36.vs ? ':p36v:' : ':p36:') : '') + hookT.toString().length + PT.key + MICRO_KEY + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);
@@ -2702,7 +2841,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (!MODE.table || !THREE.DataTexture || THREE.FloatType === undefined) return null;
     if (WARM) return WARM;
     const g = new THREE.BufferGeometry();
-    for (const [k, n] of [['position', 3], ['normal', 3], ['aPav', 4], ['aPavT', 3], ['aPavId', 1]]) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(3 * n), n));
+    for (const [k, n] of [['position', 3], ['normal', 3], ['aPav', 4], ['aPavT', 3]]) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(3 * n), n));
+    tagRow(THREE, g, 0);   // (the attributes as make() leaves them)
     const m = new THREE.Mesh(g, tableMat(THREE));
     m.name = 'pavement:warm'; m.receiveShadow = true; m.renderOrder = 3; m.frustumCulled = false;
     return (WARM = m);
@@ -2793,9 +2933,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       s = s.replace(k, 'gPavA = min(gPavA, uSide.z);   // PAVTEST t2: the interior at the side band\'s alpha\n    ' + k);
     }
     if (PT.mode === 't8') {
-      const a = '    float u = vPav.x, v = vPav.y, dE = vPav.z, shW = vPav.w;', k = 'diffuseColor.rgb = col; diffuseColor.a = gPavA;';
+      const a = 'dE = vPav.z, shW', k = 'diffuseColor.rgb = col; diffuseColor.a = gPavA;';
       if (s.indexOf(a) < 0 || s.indexOf(k) < 0) { console.error('PAVTEST t8: the dE / alpha lines were not found - NOT applied'); return src; }
-      s = s.replace(a, '    float u = vPav.x, v = vPav.y, dE = min(vPav.z, -0.3), shW = vPav.w;   // PAVTEST t8: every pixel a band pixel')
+      s = s.replace(a, 'dE = min(vPav.z, -0.3), shW')   // (every pixel a band pixel)
            .replace(k, 'gPavA = 1.0;   // PAVTEST t8: full alpha\n    ' + k);
     }
     if (PT.mode === 't5') {
@@ -2905,7 +3045,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   function make(THREE, o) {
     const lib = o.lib, cls = o.cls || 'concrete';
     const table = MODE.table && o.geo && lib && lib === SHARED && o.geo.attributes && o.geo.attributes.aPavK && THREE.DataTexture && THREE.FloatType !== undefined;
-    const m = table ? { isPavPart: true, uniforms: null, userData: {}, row: -1, pk: null } : pavMat(THREE);
+    const m = table ? { isPavPart: true, uniforms: null, userData: {}, row: -1, pk: null, shW: 0 } : pavMat(THREE);
     const v4 = () => ({ value: new THREE.Vector4() });
     const marks = (CLASS_DEF[cls].marks ? o.marks : null) || { rects: [], segs: [] };
     const mR = [], mK = [];
@@ -2929,8 +3069,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (o.band !== undefined && o.band !== null) m.userData.pavBand = +o.band;
     if (table) {
       // THE ROW: cls, seed, halfW, halfL off the geometry's aPavK (constant over a part), the row id on every vertex
-      const g = o.geo, K = g.attributes.aPavK, n = g.attributes.position.count;
-      m.pk = new Float32Array([K.getX(0), K.getY(0), K.getZ(0), K.getW(0)]);
+      const g = o.geo, K = g.attributes.aPavK;
+      m.pk = new Float32Array([K.getX(0), K.getY(0), K.getZ(0), K.getW(0)]); m.shW = g.attributes.aPav.array[3];
       if (NOISE_ON && typeof PAVEMENT_NOISE_CACHE !== 'undefined') {
         if (!noiseCache) noiseCache = PAVEMENT_NOISE_CACHE.create(THREE, NOISE_U);
         const q = m.userData.pavMicro;
@@ -2952,8 +3092,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
         if (q && q[7] > .5 && cls !== 'grass' && cls !== 'concrete' && cls !== 'asphalt') m.uniforms.uMicroStatic.value.fromArray(staticCache.register(q[0], m.pk[3] * 2, m.pk[2], q[5]));
       }
       m.row = rowAlloc(THREE);
-      g.setAttribute('aPavId', new THREE.BufferAttribute(new Float32Array(n).fill(m.row), 1));
-      g.deleteAttribute('aPavK'); if (g.attributes.uv) g.deleteAttribute('uv');
+      tagRow(THREE, g, m.row);   // (the row on every point, POINTS36)
       g.userData.pavRow = m;
       if (o.under !== undefined && o.under !== null && isFinite(o.under)) m.under = { d0: o.under, from: Math.max(SINK.liftIn, o.under + 0.3), a: +o.fadeA > 0 ? +o.fadeA : -Infinity, b: +o.fadeB || 0, len: 2 * m.pk[3] };   // PAVE-UNDER
       if (PT.mode === 't1') { m.userData.pavNM = [m.uniforms.uMarkN.value, m.uniforms.uSegN.value]; m.uniforms.uMarkN.value = 0; m.uniforms.uSegN.value = 0; }
@@ -3052,7 +3191,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   function* mergeSteps(THREE, parts, o, out) {
     o = o || {};
     const C = o.cell || BATCH.cell, ZG = BATCH.zoneGrid;
-    const list = parts.map((p, i) => ({ g: p.geo, order: +p.order || 0, i })).filter(p => p.g && p.g.index && p.g.attributes.position)
+    const list = parts.map((p, i) => ({ g: p.geo, order: +p.order || 0, i, key: p.key || null })).filter(p => p.g && p.g.index && p.g.attributes.position)
       .sort((a, b) => a.order - b.order || a.i - b.i);
     if (!list.length) return out;
     const names = Object.keys(list[0].g.attributes).sort(), sig = g => Object.keys(g.attributes).sort().map(k => k + g.attributes[k].itemSize).join();
@@ -3151,9 +3290,12 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       for (const k of names) { const A = list[0].g.attributes[k]; arrays[k] = new A.array.constructor(nV * A.itemSize); }
       const index = new (nV > 65535 ? Uint32Array : Uint16Array)(nI);
       let vo = 0, io = 0, order = Infinity;
-      const rows = [], grids = [];
+      const rows = [], grids = [], where = [];
       for (const e of cl) {
         const G = e.p.g;
+        // (WS-369) where each part's vertices start, for the border laid later (sideApply): a whole road grid's slots are known from its rows
+        { const q = G.userData.pav, whole = !!(q && q.kind === 'road' && e.idx.length === (q.rows - 1) * (q.cols - 1) * 6 && e.verts.length === q.rows * q.cols);
+          where.push({ key: e.p.key, vo, n: e.verts.length, rows: whole ? q.rows : 0 }); }
         // ROAD-FAR-LOD: a whole road part is a grid (rows across, cols along) - where its triangles start, for roadLod below
         { const q = G.userData.pav; if (q && q.kind === 'road' && e.idx.length === (q.rows - 1) * (q.cols - 1) * 6) grids.push({ at: io, rows: q.rows, cols: q.cols }); }
         for (const k of names) { const A = G.attributes[k], s = A.itemSize, src = A.array, dst = arrays[k]; let w = vo * s;
@@ -3184,7 +3326,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
             yield 'pavement:sphere'; }
           g.boundingSphere = new THREE.Sphere(new THREE.Vector3(cx, cy, cz), Math.sqrt(r2));
         } }
-      g.userData.pavRows = rows; if (grids.length && grids.length === cl.length) g.userData.pavGrids = grids;
+      g.userData.pavRows = rows; g.userData.pavParts = where; if (grids.length && grids.length === cl.length) g.userData.pavGrids = grids;
       g.userData.pav = { kind: 'merged', parts: new Set(cl.map(e => e.p.i)).size, verts: nV, tris: nI / 3 };
       out.push({ geo: g, order, parts: g.userData.pav.parts });
       yield 'pavement:merge';
@@ -3192,6 +3334,38 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     for (const p of list) delete p.g.userData.pavRow;   // the rows are the merged geometries' now
     return out;
   }
+  // ---- WS-369 (A0 22 Dec 2026): THE BORDER LAID LATER ----------------------------------------------------------
+  // The border rule (sideOver) costs the page 3-4.5 s of waiting for the roads (the card, 22 Dec: 10.8 s without, 13.9-15.3 s with).
+  // So the roads are built WITHOUT it for the first frame, and the house worker builds each again WITH it once the player flies,
+  // at its lowest priority; only the heights and the normals come back (the rule moves heights alone: the same vertices, the same
+  // triangles), copied into the drawn geometry a few thousand vertices a frame. sideSlot: the slot of a whole road grid's vertex v
+  // in a merged geometry - mergeSteps copies a part's vertices in their first use (a, b, a+1, a+1, b, b+1 a quad): the first two
+  // stations interleaved, then in order; slotOf its inverse. sideApply: slots [q0, q1) of the part at vo (mapped: merged; else the
+  // road's own geometry, slot = vertex). The bytes are a side-on build's (GATE PAVEMENT 1c)
+  const SIDELATE = { budget: 24576 };   // vertices a frame (24 bytes each: 3 heights' floats and 3 normals' uploaded)
+  const sideSlot = (q, nV) => q < 2 * nV ? (q & 1 ? nV + (q >> 1) : q >> 1) : q;
+  const sideSlotOf = (v, nV) => v < nV ? 2 * v : v < 2 * nV ? 2 * (v - nV) + 1 : v;
+  // st (optional): the lift seen, { max (m), n1 (vertices raised over 1 cm), n5 (over 5 cm) } - what the player may see move
+  function sideApply(P, N, vo, nV, y, nrm, q0, q1, mapped, st) {
+    for (let q = q0; q < q1; q++) { const v = mapped ? sideSlot(q, nV) : q, d = (vo + q) * 3, e = v * 3;
+      if (st) { const L = y[v] - P[d + 1]; if (L > st.max) st.max = L; if (L > 0.01) { st.n1++; if (L > 0.05) st.n5++; } }
+      P[d + 1] = y[v]; N[d] = nrm[e]; N[d + 1] = nrm[e + 1]; N[d + 2] = nrm[e + 2]; }
+  }
+  // the part's x, z at three vertices against the worker's (xz: v 0, the middle, the last): a part that is not where it is thought stays as it is
+  function sideCheck(P, vo, nV, n, xz, mapped) {
+    const vs = [0, n >> 1, n - 1];
+    for (let k = 0; k < 3; k++) { const q = mapped ? sideSlotOf(vs[k], nV) : vs[k], d = (vo + q) * 3; if (P[d] !== xz[k * 2] || P[d + 2] !== xz[k * 2 + 1]) return false; }
+    return true;
+  }
+  // the worker's answer from a side-on build: heights, normals, the three x, z (house_worker.js pave, m.side)
+  function sidePack(g) {
+    const P = g.attributes.position.array, n = P.length / 3, y = new Float32Array(n), xz = new Float32Array(6);
+    for (let v = 0; v < n; v++) y[v] = P[v * 3 + 1];
+    [0, n >> 1, n - 1].forEach((v, k) => { xz[k * 2] = P[v * 3]; xz[k * 2 + 1] = P[v * 3 + 2]; });
+    const nrm = g.attributes.normal.array;
+    return { r: { n, y, nrm, xz }, tr: [y.buffer, nrm.buffer] };
+  }
+
   // ---- PAVE-UNDER (A0, the user 20 Dec 2026: "clear next priority, the 30 FPS comfortable at home"): THE GROUND UNDER A SOLID
   // PAVEMENT IS NOT SHADED -----------------------------------------------------------------------------------------
   // The pavement is transparent (its sides fade) and writes no depth, so the ground - the dearest pixels of the frame - was shaded
@@ -3270,13 +3444,13 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function roadLodBuild(L) {
     const g = L.g, G = g.userData.pavGrids;
-    const I = L.fullAttr.array, P = g.attributes.position.array, A = g.attributes.aPav.array, ch = [], far = [];
+    const I = L.fullAttr.array, P = g.attributes.position.array, A = point(g), ch = [], far = [];
     for (const q of G) {
       const m = q.rows - 1, n = q.cols - 1;
       // the vertex at station i, row j, read off the quads (a, b, a+1, a+1, b, b+1: i the station, b the next one)
       const at = (i, j) => { const ii = Math.min(i, n - 1), jj = Math.min(j, m - 1), k = q.at + (ii * m + jj) * 6; return I[k + (i > ii ? (j > jj ? 5 : 1) : (j > jj ? 2 : 0))]; };
-      const keep = [0], d = []; for (let j = 0; j <= m; j++) d.push(A[at(0, j) * 4 + 2]);   // dEdge per row
-      const v = j => A[at(0, j) * 4 + 1];
+      const keep = [0], d = []; for (let j = 0; j <= m; j++) d.push(A.d(at(0, j)));   // dEdge per row
+      const v = j => A.v(at(0, j));
       const pin = new Set([m]); for (const s of [-1, 1]) for (const t of [0, SINK.liftIn]) { let b = -1, e = 0.05; for (let j = 0; j <= m; j++) if (Math.sign(v(j)) === s && Math.abs(d[j] - t) < e) { b = j; e = Math.abs(d[j] - t); } if (b >= 0) pin.add(b); }
       for (let j = 0; j <= m; j++) if (Math.abs(v(j)) < 1e-4) pin.add(j);
       for (let j = 1; j <= m; j++) if (pin.has(j) || v(j + 1 > m ? m : j + 1) - v(keep[keep.length - 1]) > ROADLOD.GAP) keep.push(j);
@@ -3399,7 +3573,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    UNDER, underStrip, underMerged, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
+    UNDER, underStrip, underMerged, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
@@ -3411,6 +3585,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     microWayReference: on => { wayReference = !!on; GLSLT = null; if (TAB.mat) TAB.mat.needsUpdate = true; },
     microStaticStats: () => ({ enabled: STATIC_ON && !staticReference, reference: staticReference, ...(staticCache ? staticCache.stats : {}) }),
     microStaticReference: on => { staticReference = !!on; GLSLT = null; if (TAB.mat) TAB.mat.needsUpdate = true; },
+    P36, tagRow, point, hasRow, renormal,   // POINTS36
     setSoilWet, WET, cuts, CUT, CUTS_DEF, CUTS_GLSL, setSnowline, SNOWLINE, PV, PV_VEC, MODE, TAB, BATCH, tableGLSL, hookT, tableMat, isTable, DETAIL_CUT, detail, detailText, pack, merge, mergeSteps, onRebuild, ab, census, get table() { return MODE.table; } };
   return api;
 })();

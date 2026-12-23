@@ -867,7 +867,9 @@ function make(THREE, scene, world, rec0, opts) {
   // pavement.js REFINE: within 5 mm of terrainH, so 7 + 2 cm stand the patch clear of it). Under the town's roads (their 3 m
   // rows unrefined on rough ground, a road too narrow to reach the deep sink with the margin) the near level keeps G660's
   // sink from the opaque line: 227 points of Metlakatla's roads came within 5 mm of the patch without it (GATE CONTACT)
-  const sinkNear = (q, pavR) => q && pavR ? PAVEMENT.sinkAt(q.d - (refinedPave(q.id) ? sink0In() : 0), PAVEMENT.opaqueDepth(q.cls, q.halfW, pavR, q.kind), q.dPre, PAVEMENT.translucent && PAVEMENT.translucent(q.cls, q.kind) ? PAVEMENT.SINK.tl : 0) : 0;
+  // (POTHOLE-GROUND: under a bumpy strip the near level sits lower, so no pothole reaches it - pavement.js sinkBumpy)
+  const bumpySink = (q, pavR) => q.kind === 'strip' && typeof STRIP_MICRO !== 'undefined' && STRIP_MICRO.has(q.id) ? PAVEMENT.sinkBumpy(q.d, PAVEMENT.opaqueDepth(q.cls, q.halfW, pavR, q.kind), q.dPre) : 0;
+  const sinkNear = (q, pavR) => q && pavR ? Math.max(bumpySink(q, pavR), PAVEMENT.sinkAt(q.d - (refinedPave(q.id) ? sink0In() : 0), PAVEMENT.opaqueDepth(q.cls, q.halfW, pavR, q.kind), q.dPre, PAVEMENT.translucent && PAVEMENT.translucent(q.cls, q.kind) ? PAVEMENT.SINK.tl : 0)) : 0;
   // the near level's vertex at (x, z) over the ground h there: buildPatchSteps' Y0 less sinkNear (the tier's law with terrainH)
   const nearY = (h, x, z, pavR) => { const r = Math.min(1, patchDepth(x, z) / PATCH_TUCK.tuckW); return h - patchDrop(x, z) * r - PATCH_TUCK.tuck * (1 - r) * (1 - r) - (pavR && O.pavedAt ? sinkNear(O.pavedAt(x, z), pavR) : 0); };
   let patchB = null;
@@ -1026,6 +1028,61 @@ function make(THREE, scene, world, rec0, opts) {
     const M = patchWarmMesh.material;
     return [{ name: 'premises-patch', key: M.customProgramCacheKey(), material: M, mesh: patchWarmMesh }];
   }
+  // PERF-MEM (19 Dec 2026; MEM_TRIAL, by the preset): THE 2 M LEVEL ONLY WHERE THE EYE IS. Every block of every aerodrome and
+  // town put all four of its levels on the card as it was built, and the nearest (2 m) is three quarters of those bytes (64 a
+  // vertex with its index) - of fields 20 km away too, where the block is drawn at 16 m or as its super-cell's merge. Under the
+  // trial a block keeps its 2 m level as its SAMPLES (the height, the normal, the sink: 9 bytes a vertex) and the mesh is made of
+  // them when the eye comes within NEAR.lead of the distance it is drawn from, and given back past NEAR.drop: the same vertices
+  // in the same order, the same triangles. Until it is made the mesh wears the block's 4 m level: never a hole.
+  const NEAR = { on: typeof MEM_TRIAL === 'function' && MEM_TRIAL('levels'), lead: 250, drop: 600, cooks: 0, drops: 0 };
+  const NEAR_EDGE = n => [k => [k, 0], k => [n, k], k => [n - k, n], k => [0, n - k]];
+  function nearGeometry(R) {
+    const n = R.n, per = (n + 1) * (n + 1), RES = PL.res[0], C = R.chunks.length;
+    let nV = C * per, nT = C * n * n * 2; for (let c = 0; c < C; c++) for (let e = 0; e < 4; e++) if (R.skirts[c] >> e & 1) { nV += n + 1; nT += n * 2; }
+    const pos = new Float32Array(nV * 3), nrm = new Float32Array(nV * 3), uv = new Float32Array(nV * 2), pav = R.pav ? new Float32Array(nV) : null, idx = nV > 65535 ? new Uint32Array(nT * 3) : new Uint16Array(nT * 3);
+    let v = 0, q = 0;
+    const E = NEAR_EDGE(n);
+    for (let c = 0; c < C; c++) {
+      const ci = R.chunks[c][0], cj = R.chunks[c][1], base = v, f0 = c * per;
+      const put = (i, j, dy) => {
+        const f = f0 + j * (n + 1) + i, x = ci * PCH + i * RES, z = cj * PCH + j * RES, nx = R.nrm[f * 2] / 32767, nz = R.nrm[f * 2 + 1] / 32767, w = R.uvOf ? R.uvOf(x, z) : null;
+        pos[v * 3] = x - R.cx; pos[v * 3 + 1] = R.y[f] - dy - R.ly; pos[v * 3 + 2] = z - R.cz;
+        nrm[v * 3] = nx; nrm[v * 3 + 1] = Math.sqrt(Math.max(0, 1 - nx * nx - nz * nz)); nrm[v * 3 + 2] = nz;
+        if (w) { uv[v * 2] = w[0]; uv[v * 2 + 1] = w[1]; }
+        if (pav) pav[v] = R.pav[f] / 255;
+        return v++;
+      };
+      for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) put(i, j, 0);
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = base + j * (n + 1) + i, b2 = a + 1, cc = a + n + 1, dd = cc + 1; idx[q++] = a; idx[q++] = cc; idx[q++] = b2; idx[q++] = b2; idx[q++] = cc; idx[q++] = dd; }
+      for (let e = 0; e < 4; e++) if (R.skirts[c] >> e & 1) {
+        const top = [], bot = [];
+        for (let k = 0; k <= n; k++) { const [i, j] = E[e](k); top.push(base + j * (n + 1) + i); bot.push(put(i, j, R.drop)); }
+        for (let k = 0; k < n; k++) { idx[q++] = top[k]; idx[q++] = top[k + 1]; idx[q++] = bot[k]; idx[q++] = top[k + 1]; idx[q++] = bot[k + 1]; idx[q++] = bot[k]; }
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    if (pav) g.setAttribute('aPav', new THREE.BufferAttribute(pav, 1));
+    g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeBoundingSphere();
+    return g;
+  }
+  function nearTick(eye, all) {
+    if (!NEAR.on || !patch || !eye) return;
+    const due = []; let held = 0, n = 0;
+    for (const lod of patch.children) {
+      const N = lod.userData.near; if (!N) continue; n++;
+      const w = lod.matrixWorld.elements, D = Math.hypot(w[12] - eye.x, w[13] - eye.y, w[14] - eye.z);
+      if (!N.g && D < N.d + NEAR.lead) due.push([D - N.d, N]);
+      else if (N.g && D > N.d + NEAR.drop) { N.mesh.geometry = N.far; N.g.dispose(); N.g = null; NEAR.drops++; }
+      if (N.g) held++;
+    }
+    due.sort((a, b) => a[0] - b[0]);
+    // one a pass on the way in (they come a block at a time); what is drawn already, four
+    for (let i = 0; i < due.length && (all || i < (due[i][0] < 0 ? 4 : 1)); i++) {
+      const N = due[i][1]; N.g = nearGeometry(N.rec); if (typeof GPU_ONLY_GEO === 'function') GPU_ONLY_GEO(N.g); N.mesh.geometry = N.g; NEAR.cooks++; held++;
+    }
+    stats.patchNear = { blocks: n, held, waiting: due.length, cooks: NEAR.cooks, drops: NEAR.drops };
+  }
   function* buildPatchSteps(part) {
     const patchDue = () => { const Bd = part || typeof window === 'undefined' ? null : window.FLYDIY_WORLD_BUDGET; return !!(Bd && typeof Bd.left === 'function' && Bd.left() <= 0); };   // (PERF-WORLDBUILD: the roll-out's build under a host's budget)
     const b = extentWorld();
@@ -1158,6 +1215,23 @@ function make(THREE, scene, world, rec0, opts) {
         }
         const d = L === 0 ? 0 : Math.max(dPrev, half + Math.max(err * PL.focal / PL.tolPx, pierce * PL.focal, PL.res[L] * PL.minQuads));
         dPrev = d;
+        if (NEAR.on && L === 0) {   // PERF-MEM: the 2 m level as its samples (nearGeometry above makes the mesh of them)
+          const C = B.cs.length, R = { n, cx, cz, ly: lod.position.y, drop: PL.skirt[0], uvOf: (B.k && o.patchUV2) || o.patchUV || null, chunks: B.cs.map(c => list[c].split(',').map(Number)),
+            skirts: new Uint8Array(C), y: new Float32Array(C * per), nrm: new Int16Array(C * per * 2), pav: sinkOf && PAVs && PAVs.SINK && sunk ? new Uint8Array(C * per) : null };
+          const pS = R.pav ? PAVs.SINK.S * 0.98 : 0; let nE = 0;
+          B.cs.forEach((c, a) => {
+            const [ci, cj] = R.chunks[a];
+            [ck(ci, cj - 1), ck(ci + 1, cj), ck(ci, cj + 1), ck(ci - 1, cj)].forEach((nk, e) => { const nc = chunkIdx.get(nk); if (R.drop > 0 && !(nc !== undefined && KIND[nc] === KIND[c] && blockOf(nc) === blockOf(c))) { R.skirts[a] |= 1 << e; nE++; } });   // (G2115's rule, below)
+            for (let k = 0; k < per; k++) { const f = c * per + k, t = a * per + k;
+              R.y[t] = Y1[f]; R.nrm[t * 2] = Math.round(NRM[f * 3] * 32767); R.nrm[t * 2 + 1] = Math.round(NRM[f * 3 + 2] * 32767);
+              if (R.pav) R.pav[t] = Math.min(255, Math.max(0, Math.floor((Y0[f] - Y[f]) / pS * 255))); }
+          });
+          const mesh = new THREE.Mesh(new THREE.BufferGeometry(), matOwn(B.k)), t = C * n * n * 2 + nE * n * 2;
+          mesh.receiveShadow = true; mesh.name = 'premises:patch'; mesh.renderOrder = PATCH_ORDER; mesh.matrixAutoUpdate = false;   // PATCH-FIRST, as the levels below
+          lod.addLevel(mesh, d); lod.userData.near = { rec: R, mesh, g: null, far: null, d: 0, tris: t };
+          tris0 += t; trisAll += t;
+          continue;
+        }
         // the geometry: the chunk grids at stride s, plus a skirt round each chunk
         const drop = PL.skirt[L], vPer = (m + 1) * (m + 1) + 4 * (m + 1);
         const nV = B.cs.length * vPer, pos = new Float32Array(nV * 3), nrm = new Float32Array(nV * 3), uv = new Float32Array(nV * 2), idx = [];
@@ -1212,6 +1286,7 @@ function make(THREE, scene, world, rec0, opts) {
         mesh.receiveShadow = true; mesh.name = 'premises:patch'; mesh.renderOrder = PATCH_ORDER;   // the ground, after the occluders (render_world.js ORDER_NOTE)
         mesh.matrixAutoUpdate = false;
         lod.addLevel(mesh, d);
+        if (L === 1 && lod.userData.near) { const N = lod.userData.near; N.far = N.mesh.geometry = g; N.d = d; }   // PERF-MEM: the 4 m level stands in for the 2 m one until it is made
         if (L === 0) tris0 += idx.length / 3;
         trisAll += idx.length / 3;
       }
@@ -1231,7 +1306,7 @@ function make(THREE, scene, world, rec0, opts) {
         THREE.Object3D.prototype.updateMatrixWorld.call(lod, true);
         lod.traverse(m => { m.matrixAutoUpdate = false; m.matrixWorldAutoUpdate = false; });
       }
-      let t0 = 0, ta = 0; for (const lod of patch.children) (lod.levels || []).forEach((lv, i) => { const g = lv.object.geometry, t = g && g.index ? g.index.count / 3 : 0; if (!i) t0 += t; ta += t; });
+      let t0 = 0, ta = 0; for (const lod of patch.children) (lod.levels || []).forEach((lv, i) => { const g = lv.object.geometry, t = !i && lod.userData.near ? lod.userData.near.tris : g && g.index ? g.index.count / 3 : 0; if (!i) t0 += t; ta += t; });
       Object.assign(patch.userData, { chunks: [...A.act].sort(), neighbours: A, tris: t0, trisAll: ta, blocks: patch.children.filter(c => c.isLOD).length, sunk: (patch.userData.sunk || 0) + sunk, sinkDeep: Math.max(patch.userData.sinkDeep || 0, sinkDeep) });
       patchKey = key;
     } else {
@@ -1239,6 +1314,7 @@ function make(THREE, scene, world, rec0, opts) {
     patch = group; patchKey = key;
     G.ground.add(patch);
     }
+    if (NEAR.on && o.eye) { patch.updateMatrixWorld(true); nearTick(o.eye(), true); }   // PERF-MEM: what the eye is near is made with the build
     farRebuild(part ? part.blocks : null);   // (G3088) the super-cells these blocks are in: merged again
     // G1200 (MEM-DIET): the sampling's grids go with the build. The patch materials' hooks (matOwn, cached across
     // rebuilds) are closures of this generator: its context - these four grids with it - lived as long as they did
@@ -1379,8 +1455,19 @@ function make(THREE, scene, world, rec0, opts) {
   // merges stay here. A miss, a stale answer, the editor's rebuilds, a part build: built here, as before. GATE PATCHWORKER.
   const ROADW = { on: wbSwitch('roadw', true), jobs: new Map(), seq: 0, epoch: -1, asked: 0, used: 0, here: 0, missed: 0, workerMs: 0, waitMs: 0, why: null };
   if (typeof window !== 'undefined' && o.game) window.FLYDIY_ROADW = ROADW;
-  const roadSpec = (rd, RS) => ({ w: rd.w, shoulderW: PAV.shoulderFor(RS.band, RS.recipe), cls: RS.cls, seed: pavSeed(rd.id), lift: 0.07, step: 3, resV: Math.max(0.5, rd.w / 6),
+  const ROAD_SIDE = !(typeof location !== 'undefined' && /[?&]roadside=0(?:&|$)/.test(location.search || ''));   // WS-336 (pavement.js sideOver): a road's border over the drawn ground; ?roadside=0 as before
+  // WS-369 (A0 22 Dec): THE BORDER LAID LATER. The rule made the page wait 3-4.5 s more for the roads (the card, 22 Dec), so the roads the
+  // worker builds for the first frame come WITHOUT it (?roadside=0's bytes, today's wait); once the player flies (the boot gone, mode-fly,
+  // nothing waited on, 20 s steady) the worker builds those again WITH it at its lowest priority (house_worker PRI.side), the far roads
+  // first and the player's own last, and only their heights and normals come back, laid into the drawn geometry SIDELATE.budget vertices a
+  // frame (pavement.js sideApply: the same bytes as a side-on build, GATE PAVEMENT 1c). ?roadsidelate=0: the rule inside the build as before.
+  // A road built here (no worker, an edit, a miss) carries the rule at once, as before
+  const SIDEL = { on: ROAD_SIDE && wbSwitch('roadsidelate', true), ids: new Set(), state: 'idle', epoch: -1, ready: 0, jobs: new Map(), q: [], where: null,
+    asked: 0, got: 0, missed: 0, bad: 0, applied: 0, verts: 0, frames: 0, ms: 0, maxMs: 0, workerMs: 0, tAsk: 0, tDone: 0, lift: { max: 0, n1: 0, n5: 0 } };
+  if (typeof window !== 'undefined' && o.game) window.FLYDIY_SIDEL = SIDEL;
+  const roadSpec = (rd, RS, late) => ({ w: rd.w, shoulderW: PAV.shoulderFor(RS.band, RS.recipe), cls: RS.cls, seed: pavSeed(rd.id), lift: 0.07, step: 3, resV: Math.max(0.5, rd.w / 6),
     sinkD0: o.game ? PAV.opaqueDepth(RS.cls, rd.w / 2, RS.recipe, 'road') : null,   // the patch is sunk under it (G660)
+    side: ROAD_SIDE && !late,   // (WS-369: late - built without the border for the first frame, the border laid once the player flies: SIDEL)
     refine: nearRunway(rd.pts) });   // G2115: an aerodrome's taxiway or lane: its stations where the ground curves (pavement.js REFINE)
   const polySpec = (pp, RS) => ({ cls: RS.cls, seed: pavSeed(pp.id), shoulderW: PAV.shoulderFor(RS.band, RS.recipe), lift: 0.08, res: 2, yaw: (pp.yaw || 0) + O.frame.yaw,
     sinkD0: o.game ? PAV.opaqueDepth(RS.cls, 1e3, RS.recipe, 'poly') : null,
@@ -1389,24 +1476,75 @@ function make(THREE, scene, world, rec0, opts) {
   const paveKey = spec => JSON.stringify([spec, paveLift(), world.wearScales ? world.wearScales() : null, PAV.recipe ? PAV.recipe.fadeW : null]);
   function paveAsk() {
     if (ROADW.epoch === GEO.epoch) return;
-    ROADW.epoch = GEO.epoch; ROADW.jobs.clear();
+    ROADW.epoch = GEO.epoch; ROADW.jobs.clear(); ROADW.late = false;
+    SIDEL.epoch = GEO.epoch; SIDEL.ids.clear(); SIDEL.jobs.clear(); SIDEL.q.length = 0; SIDEL.where = null; SIDEL.state = 'idle'; SIDEL.ready = 0; SIDEL.lift = { max: 0, n1: 0, n5: 0 };
     if (!ROADW.on) { ROADW.why = 'off'; return; }
     if (!(typeof window !== 'undefined' && window.FLYDIY_WORLD_ASYNC === true)) { ROADW.why = 'no host to wait'; return; }
     if (!PAV || !PAV.pavUnpack || !hwOn() || !world.wearScales || (o.editing && o.editing())) { ROADW.why = 'no worker'; return; }
+    ROADW.late = SIDEL.on;
     const jobs = [], lift = paveLift(), add = (kind, id, spec, extra) => { const seq = ++ROADW.seq;
       ROADW.jobs.set(kind + ':' + id, { seq, key: paveKey(spec), r: null, done: false, miss: null });
       jobs.push({ seq, kind, id, lift, o: Object.assign({}, extra, spec) }); };
     for (const rd of O.roads) { if (rd.ribbon === false || geoLater(rd)) continue; const L = PG.RUNWAY_LOOKS[rd.look]; if (!L || !L.cls) continue;
-      const RS = PAV.resolve(rd, O.rec, L), spec = roadSpec(rd, RS);
+      const RS = PAV.resolve(rd, O.rec, L), spec = roadSpec(rd, RS, ROADW.late);
       // (the recipe's fade and the refinement's reuse flag are the PAGE's: named, where the builder reads its own module's)
       add('road', rd.id, spec, { fadeW: Math.min(PAV.recipe.fadeW, spec.shoulderW * 0.6), reuseRefine: !!(PAV.REFINE && PAV.REFINE.reuseHeight) }); }
     for (const pp of O.pavePolys || []) { if (geoLater(pp)) continue; const L = PG.RUNWAY_LOOKS[pp.look]; if (!L || !L.cls) continue;
       add('poly', pp.id, polySpec(pp, PAV.resolve(pp, O.rec, L)), {}); }
-    if (!jobs.length) { ROADW.why = 'nothing to ask'; return; }
-    HWK.onPave = m => { for (const [, J] of ROADW.jobs) if (J.seq === m.seq) { J.done = true; J.r = m.r || null; J.miss = m.miss || null; ROADW.workerMs += m.ms || 0; } };
-    const keepSrc = 'const KB = { O: null, bbO: null, rw: null, pp: null, bb: new WeakMap() };\nconst bbOf = ' + String(bbOf) + ';\nconst bbFar = ' + String(bbFar) + ';\nconst keepBoxes = ' + String(keepBoxes) + ';\nconst stripKeep = ' + String(stripKeep) + ';\nreturn stripKeep;';
-    if (!HWK.post({ cmd: 'pave', epoch: HWQ.epoch, wear: world.wearScales(), keepSrc, jobs })) { ROADW.jobs.clear(); ROADW.why = 'post failed'; return; }
+    if (!jobs.length) { ROADW.why = 'nothing to ask'; ROADW.late = false; return; }
+    HWK.onPave = m => { if (SIDEL.jobs.has(m.seq)) { sideIn(m); return; } for (const [, J] of ROADW.jobs) if (J.seq === m.seq) { J.done = true; J.r = m.r || null; J.miss = m.miss || null; ROADW.workerMs += m.ms || 0; } };
+    const keepSrc = keepSrcOf();
+    if (!HWK.post({ cmd: 'pave', epoch: HWQ.epoch, wear: world.wearScales(), keepSrc, jobs })) { ROADW.jobs.clear(); ROADW.why = 'post failed'; ROADW.late = false; return; }
     ROADW.asked = jobs.length; ROADW.used = 0; ROADW.here = 0; ROADW.missed = 0; ROADW.why = 'asked';
+  }
+  const keepSrcOf = () => 'const KB = { O: null, bbO: null, rw: null, pp: null, bb: new WeakMap() };\nconst bbOf = ' + String(bbOf) + ';\nconst bbFar = ' + String(bbFar) + ';\nconst keepBoxes = ' + String(keepBoxes) + ';\nconst stripKeep = ' + String(stripKeep) + ';\nreturn stripKeep;';
+  // (WS-369) THE BORDER LAID LATER: asked once the player flies, the far roads first; each answer laid a slice a frame
+  const sideReady = () => { if (typeof window === 'undefined' || typeof document === 'undefined' || !document.body || !document.body.classList) return false;
+    const B = window.BOOT, c = document.body.classList; return !(B && B.state !== 'gone') && c.contains('mode-fly') && !c.contains('mode-ws') && !window.FLYDIY_WORLD_WAIT && hwOn(); };   // (not GEO.pending: the town's roads wait for the player to come near - built on the page, with the rule)
+  function sideAsk() {
+    const S = SIDEL, e = o.eye ? o.eye() : null, list = [];
+    for (const rd of O.roads) { if (!S.ids.has(rd.id) || !rd.pts) continue; const L = PG.RUNWAY_LOOKS[rd.look]; if (!L || !L.cls) continue;
+      let d = 0; if (e) { d = Infinity; for (const p of rd.pts) { const w = O.frame.toWorld(p[0], p[1]); d = Math.min(d, Math.hypot(w[0] - e.x, w[1] - e.z)); } }
+      list.push({ d, rd, spec: roadSpec(rd, PAV.resolve(rd, O.rec, L), false) }); }
+    list.sort((a, b) => b.d - a.d);   // the far roads first, the player's own last
+    const jobs = [], lift = paveLift();
+    for (const J of list) { const seq = ++ROADW.seq; S.jobs.set(seq, J.rd.id);
+      jobs.push({ seq, kind: 'road', id: J.rd.id, lift, o: Object.assign({ fadeW: Math.min(PAV.recipe.fadeW, J.spec.shoulderW * 0.6), reuseRefine: !!(PAV.REFINE && PAV.REFINE.reuseHeight) }, J.spec) }); }
+    S.state = 'asked'; S.asked = jobs.length; S.tAsk = performance.now();
+    if (!jobs.length || !HWK.post({ cmd: 'pave', side: true, epoch: HWQ.epoch, wear: world.wearScales(), keepSrc: keepSrcOf(), jobs })) { S.jobs.clear(); S.state = 'done'; S.why = jobs.length ? 'post failed' : 'nothing'; }
+  }
+  function sideIn(m) {
+    const S = SIDEL, id = S.jobs.get(m.seq); S.jobs.delete(m.seq); S.workerMs += m.ms || 0;
+    if (!m.side || m.epoch !== HWQ.epoch || S.epoch !== GEO.epoch) { S.missed++; return; }
+    S.got++; S.q.push({ id, r: m.side, q: 0, at: null });
+  }
+  // where a road's vertices are drawn now: a merged mesh's part (pavParts, a whole grid) or the road's own mesh
+  function sideWhere() {
+    const W = new Map();
+    for (const c of G.roads.children) { const g = c.isMesh && c.geometry, P = g && g.attributes.position, N = g && g.attributes.normal; if (!P || !N) continue;
+      if (c.userData.pavMerged && g.userData.pavParts) { for (const p of g.userData.pavParts) if (p.key && p.rows > 1) W.set(p.key, { g, vo: p.vo, n: p.n, nV: p.rows, mapped: true }); }
+      else if (/^road:/.test(c.name) && g.userData.pav && g.userData.pav.kind === 'road') W.set(c.name, { g, vo: 0, n: P.count, nV: g.userData.pav.rows, mapped: false }); }
+    return W;
+  }
+  function sideTick() {
+    const S = SIDEL;
+    if (S.epoch !== GEO.epoch || ROADW.epoch !== GEO.epoch) return;   // (a rebuild under way: paveAsk starts it again)
+    if (S.state === 'idle') { if (freezeTick % 30) return; if (!sideReady()) { S.ready = 0; return; } if (++S.ready >= 40) sideAsk(); return; }   // (40 looks 30 frames apart: 20 s steady at 60 fps - the world settled first, A0 22 Dec)
+    if (!S.q.length) { if (S.state === 'asked' && !S.jobs.size) { S.state = 'done'; S.tDone = performance.now(); } return; }
+    const t0 = performance.now(); let left = PAV.SIDELATE.budget;
+    while (left > 0 && S.q.length) {
+      const J = S.q[0];
+      if (!J.at) { if (!S.where) S.where = sideWhere(); const A = S.where.get('road:' + J.id);
+        if (!A || A.n !== J.r.n || !PAV.sideCheck(A.g.attributes.position.array, A.vo, A.nV, A.n, J.r.xz, A.mapped)) { S.bad++; S.q.shift(); continue; }
+        J.at = A; if (!A.g.userData.sideGrown && A.g.boundingSphere) { A.g.boundingSphere.radius += PAV.SIDE.cap; A.g.userData.sideGrown = true; } }   // (the border rises by at most SIDE.cap)
+      const A = J.at, q1 = Math.min(J.r.n, J.q + left), pa = A.g.attributes.position, na = A.g.attributes.normal;
+      PAV.sideApply(pa.array, na.array, A.vo, A.nV, J.r.y, J.r.nrm, J.q, q1, A.mapped, S.lift);
+      pa.addUpdateRange((A.vo + J.q) * 3, (q1 - J.q) * 3); na.addUpdateRange((A.vo + J.q) * 3, (q1 - J.q) * 3); pa.needsUpdate = true; na.needsUpdate = true;
+      left -= q1 - J.q; S.verts += q1 - J.q; J.q = q1;
+      if (J.q >= J.r.n) { S.q.shift(); S.applied++; S.ids.delete(J.id); }
+    }
+    const ms = performance.now() - t0; S.frames++; S.ms += ms; if (ms > S.maxMs) S.maxMs = ms;
+    if (!S.q.length && !S.jobs.size) { S.state = 'done'; S.tDone = performance.now(); }
   }
   // a job still in the worker (the caller's generator sleeps on it), and the geometry: the worker's when it is in and still
   // the entry's (the same options, the same scales), else null - built here
@@ -1606,10 +1744,11 @@ function make(THREE, scene, world, rec0, opts) {
         const RS = PAV.resolve(rd, O.rec, L);
         const pr = PG.polyRoad(rd.pts, rd.w);
         // (PERF-WORLDBUILD ?roadw=1: the ribbon's geometry the house worker's when it was asked - roadSpec holds the options)
-        const RSP = roadSpec(rd, RS), jk = 'road:' + rd.id;
+        const jk = 'road:' + rd.id, late = !!(ROADW.late && !part && ROADW.jobs.has(jk)), RSP = roadSpec(rd, RS, late);   // (WS-369: late - the border laid once the player flies)
         if (paveWaiting(jk)) { const tW = performance.now(); while (paveWaiting(jk)) { window.FLYDIY_WORLD_WAIT = HWK.next(); yield 'roads: its geometry'; } ROADW.waitMs += performance.now() - tW; }
         let geo = part ? null : paveTake(jk, RSP);
-        if (!geo) { ROADW.here++; geo = PAV.roadGeometry(THREE, Object.assign({}, RSP, { road: pr, toWorld: (x, z) => O.frame.toWorld(x, z), heightAt, shoulderK: stripKeep,
+        if (geo && late) SIDEL.ids.add(rd.id);
+        if (!geo) { ROADW.here++; geo = PAV.roadGeometry(THREE, Object.assign({}, late ? roadSpec(rd, RS, false) : RSP, { road: pr, toWorld: (x, z) => O.frame.toWorld(x, z), heightAt, shoulderK: stripKeep,
           liftAt: o.game && O.pavedAt && PAV.liftOver ? PAV.liftOver(O.pavedAt, rd.id) : null })); }   // G2115: no lift over another pavement
         const marks = RS.marks === 'none' ? { rects: [], segs: [], wid: rd.w } : PAV.roadMarks(pr.length, rd.w, RS.cls, RS.recipe);
         if (RS.marks === 'edges') marks.rects = marks.rects.filter(r => !(r[5] > 0)); else if (RS.marks === 'centre') marks.rects = marks.rects.filter(r => r[5] > 0);
@@ -1669,7 +1808,7 @@ function make(THREE, scene, world, rec0, opts) {
     for (const [k, list] of buckets) {
       if (!part && PC.keepMerged.has(k)) continue;   // (G3101: never happens - a kept bucket's sources stay out - but a stray one is not merged twice)
       const out = [];
-      yield* PAV.mergeSteps(THREE, list.map(m => ({ geo: m.geometry, order: m.renderOrder })), null, out);
+      yield* PAV.mergeSteps(THREE, list.map(m => ({ geo: m.geometry, order: m.renderOrder, key: m.name })), null, out);
       const made = [];   // (G3101: this merge's own meshes - the town's later merges carry the same name)
       for (const c of out) {
         const m = new THREE.Mesh(c.geo, list[0].material);
@@ -2632,7 +2771,7 @@ function make(THREE, scene, world, rec0, opts) {
     }, () => {});
   }
   function meanOf(tex) {
-    const img = tex && tex.image; if (!img) return null;
+    const img = tex && ((tex.userData && tex.userData.rawImage) || tex.image); if (!img) return null;
     if (texMean.has(img)) return texMean.get(img);
     const M = typeof TEX_MEANS !== 'undefined' ? TEX_MEANS : null, k = meanKey(img), m = M && k ? M[k] : null;
     if (m) { const c = new THREE.Color().setRGB(m[0] / 255, m[1] / 255, m[2] / 255, THREE.SRGBColorSpace); texMean.set(img, c); return c; }   // (the table answers an image still decoding too)
@@ -3656,6 +3795,7 @@ function make(THREE, scene, world, rec0, opts) {
     t1 = tmNow(); TM.ms[TMI.rise] += t1 - t; t = t1;
     if (++freezeTick % 60 === 0) freezeStatic(true);
     if (typeof WALK_SKIP !== 'undefined' && WALK_SKIP.on) WALK_SKIP.tick(THREE, G, FROZEN_GROUPS, root);   // (?mwfix=1: what stands frozen leaves three's matrix walk)
+    if (NEAR.on && freezeTick % 5 === 2 && o.eye) nearTick(o.eye());   // PERF-MEM
     if (freezeTick % 10 === 5 && FAR.cells.size && o.eye) farTick(o.eye());   /* (G3088) */
     t1 = tmNow(); TM.ms[TMI.freeze] += t1 - t; t = t1;
     if ((SMALLF.on || SMALLF.hidden) && freezeTick % 7 === 3 && o.eye && o.focalPx) { const e = o.eye(); if (e) smallFarTick(e, o.focalPx()); }   // SMALL-FAR
@@ -3663,6 +3803,7 @@ function make(THREE, scene, world, rec0, opts) {
     TM.ms[TMI.pwr] += tmNow() - t;
   }
   function tickPost(dt) {
+    if (SIDEL.ids.size) sideTick();   // (WS-369: the roads' border laid once the player flies)
     let t = tmNow(), t1;
     hitPendingStep();
     t1 = tmNow(); TM.ms[TMI.hit] += t1 - t; t = t1;

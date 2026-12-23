@@ -1136,6 +1136,7 @@
           else if (LAB.groundFirst && (lab === 'ring lod' || lab === 'far terrain' || lab === 'water')) groundFirstHand(lab); } } while (!r.done && !window.FLYDIY_WORLD_WAIT && performance.now() - t0 < SL); }
         catch (e) { console.error('world build:', e); window.FLYDIY_WORLD_ASYNC = false; window.FLYDIY_WORLD_WAIT = null; res(); return; }
         worst = Math.max(worst, performance.now() - t0);
+        wsliceLog('world', performance.now() - t0, { lab: String(lab || '(the last)').slice(0, 80), n });   // WSLICE (WS-380)
         if (gfLive()) { const G = LAB.gfS, ms = performance.now() - t0; G.slices++; if (ms > G.worstSlice) { G.worstSlice = Math.round(ms); G.worstLab = lab; }   // (the longest slice behind the live garage, and its label)
           // ...and every slice over 50 ms by the label it ended on [count, ms in all, the longest]: the garage's freezes, named for PERF-WORLDBUILD
           if (ms > 50) { const L = G.long || (G.long = {}), k = lab || '(the last)', e = L[k] || (L[k] = [0, 0, 0]); e[0]++; e[1] += Math.round(ms); if (ms > e[2]) e[2] = Math.round(ms);
@@ -2227,6 +2228,25 @@
   // disposing a prop mesh's geometry would take out every future instance of
   // that prop as well. props.js marks them; everything else is the room's own
   // and is disposed here, or a few slider drags leak a shed each.
+  // TRANS-FREE (PERF-LEAD 15 Dec, A0's GO for Dylan): THE SHED GLASS'S TARGET IS NOT THE FLIGHT'S. three r186 draws a transmissive material
+  // (the shed's window glass, transmission 0.90 - hangar.js) through its own TRANSMISSION target: the drawing buffer's size, half float,
+  // mipmapped, max(4, ...) samples - kept in the scene's render state for the whole session. The 5120 x 1440 gamer log (15 Dec) held it
+  // live in flight: 225 MB (4x colour) + 84 MB (4x depth) + 79 MB (the mipmapped texture), ~390 MB (~110 MB at 1080p). Freed when the
+  // flight shows (the roll-out's reveal), through the glass's own uniform (its texture's .renderTarget); three allocates it again the
+  // next time the glass draws (setRenderTarget re-inits a disposed target), so the shed looks the same. FLYDIY_TRANSFREE: the count
+  function freeShedTransmission() {
+    const R = (typeof window !== 'undefined' && (window.FLYDIY_TRANSFREE || (window.FLYDIY_TRANSFREE = { seen: 0, freed: 0, px: 0 }))) || { seen: 0, freed: 0, px: 0 };
+    const glassRT = () => { const g = hangar && hangar.mats && hangar.mats.glass, P = renderer && renderer.properties; if (!g || !P) return null;
+      const u = P.get(g).uniforms, t = u && u.transmissionSamplerMap && u.transmissionSamplerMap.value; return t && t.renderTarget && t.renderTarget.isRenderTarget ? t.renderTarget : null; };
+    // live(): the target holds GL storage now (a probe's word: false in flight after the reveal, true again once the shed glass draws)
+    if (!R.live) R.live = () => { try { const rt = glassRT(); return !!(rt && renderer.properties.get(rt).__webglFramebuffer !== undefined); } catch (e) { return null; } };
+    try {
+      const P = renderer && renderer.properties, rt = glassRT();
+      if (!P) return R;
+      if (rt) { R.seen++; if (P.get(rt).__webglFramebuffer !== undefined) { R.px = rt.width * rt.height; rt.dispose(); R.freed++; } }
+    } catch (e) { R.err = String(e && e.message || e); }
+    return R;
+  }
   function disposeHangar() {
     if (!hangar) return;
     if (hangar.disposeGroundShadow) hangar.disposeGroundShadow();
@@ -17186,7 +17206,7 @@
       if (!G.running && !G.done && G.armed && GF_BOOT) gfRun();   // (24 Nov: Go inside the run's start delay BEGINS it - the old path froze the garage 28 s and never linked the crash's programs)
       if (G.running) { gfJoin(() => rollOut(after, sync)); return; }
       if (!G.done) { G.done = true; G.why = 'Go before the background load began'; } }
-    const reveal = () => { flRevealStart(); if (after) after(); };
+    const reveal = () => { flRevealStart(); freeShedTransmission(); if (after) after(); };   // TRANS-FREE: the shed glass's target, freed as the flight shows
     rollHold = false;   // G690: a screen cut short (a roll-in over it) must not hold the next flight
     if (!screenCan()) {
       if (sync && window.CAGE_UI) syncBuild();
@@ -18347,11 +18367,15 @@
       let built = 0;
       return new Promise(res => {
         const tick = () => {
+          const t0 = performance.now();
           let r; try { r = WF.premisesPrewarm(cg, { budgetMs: gfSliceMs() }); } catch (e) { console.warn('town:', e && e.message); res(); return; }
+          const tms = performance.now() - t0;
+          if (tms > 250) { let hw = null, slow = null; try { const P = WF.premises, Q = P && P.hw; if (Q) hw = { dead: Q.dead ? 1 : 0, local: Q.local || 0, order: Q.order ? Q.order.length : null, jobs: Q.jobs ? Q.jobs.size : null, errors: Q.errors || 0 }; if (P && P.streamState && P.streamState.slow) slow = P.streamState.slow.slice(-3); } catch (e) {}
+            wsliceLog('town', tms, { built: r && r.built, near: r && r.near, wait: r && r.wait ? 1 : 0, hw, slow }); }   // WSLICE (WS-380)
           built += r.built || 0;
           geoFlush();   // G1230
           BOOT.phase('town', 'building the field ' + built + ' / ' + (built + (r.near || 0)), (built + (r.near || 0)) ? built / (built + (r.near || 0)) : 1);
-          if (r.done) res(); else if (r.wait) workerNap(r.wait).then(() => setTimeout(tick, 0)); else setTimeout(tick, 0);   // G830: the house worker's next answer
+          if (r.done) res(); else if (wguardHold('town', tms, tick)) return; else if (r.wait) workerNap(r.wait).then(() => setTimeout(tick, 0)); else setTimeout(tick, 0);   // G830: the house worker's next answer (WGUARD: a runaway waits for Go)
         };
         tick();
       });
@@ -18382,11 +18406,13 @@
       return new Promise(res => {
         let ticks = 0;
         const tick = () => {
+          const t0 = performance.now();
           let r; try { r = WF.prewarm(cg, { budgetMs: gfSliceMs(), reach: RING_REACH }); } catch (e) { console.warn('prewarm:', e && e.message); res(); return; }
+          const tms = performance.now() - t0; wsliceLog('ring', tms, { ticks });   // WSLICE (WS-380)
           geoFlush();   // G1230
           const doneN = (r.base || 0) + (r.fill || 0), want = doneN + (r.queued || 0);
           BOOT.phase('ring', 'growing the forest ' + doneN + ' / ' + Math.max(want, 1), want ? doneN / want : 0);
-          if (r.done || ++ticks > 900) res(); else setTimeout(tick, 0);
+          if (r.done || ++ticks > 900) res(); else if (wguardHold('ring', tms, tick)) return; else setTimeout(tick, 0);   // (WGUARD: a runaway waits for Go)
         };
         tick();
       });
@@ -18546,6 +18572,39 @@
   function gfMark(id) { const G = LAB.gfS; G.passed[id] = true; const w = G.waits[id]; if (w) { delete G.waits[id]; w(); } }
   function gfWait(id) { const G = LAB.gfS; return (G.passed[id] || !G.running) ? Promise.resolve() : new Promise(res => { const w = G.waits[id]; G.waits[id] = () => { if (w) w(); res(); }; }); }
   function gfEvent(ms, d) { try { if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('gf', ms, d); } catch (e) {} }
+  // WSLICE (PERF-LEAD 21 Dec, WS-380): the user's first load of 200 crashed the tab behind the garage. Its log: the 'world' step
+  // ended at 90.7 s, 'town' began at 91.4 s and never ended - its tick (WF.premisesPrewarm, a 40 ms budget) took 0.25 s, then
+  // 1.5-3.5 s a call, growing, while the heap went 2.9 -> 11.9 GB and the house worker answered no more after 107 s; nothing
+  // named the step. A background build's task over 250 ms is written to the flight log: the step, the ms, the heap, and what
+  // the step says of itself (the town: built / near / the worker's queue / the last slow houses)
+  function wsliceLog(step, ms, d) {
+    if (!(ms > 250)) return;
+    try { if (!(window.FLIGHT_REC && window.FLIGHT_REC.event)) return; const pm = typeof performance !== 'undefined' && performance.memory;
+      window.FLIGHT_REC.event('wslice', Math.round(ms), Object.assign({ step, gf: LAB.gfS.step, heapMB: pm ? Math.round(pm.usedJSHeapSize / 1048576) : null, live: gfLive() ? 1 : 0 }, d || {})); } catch (e) {}
+  }
+  // WGUARD (PERF-LEAD 21 Dec, WS-380; A0: a GUARD, NOT THE FIX - the fix waits for the step's name): behind the live garage,
+  // a background step whose tasks run over 1 s three times in a row while the heap has grown over 2 GB since the run began
+  // (a page without performance.memory, Firefox: five in a row) is a runaway - it PAUSES there (the garage stays usable, the
+  // tab is not eaten in the garage) and goes on when Go joins the load, under the roll-out's screen. A healthy cold load
+  // never trips it: its long tasks come one at a time (the 1660 / 3080 cold loads of 21 Dec: one over 1 s each). The
+  // decision is wguardStep's alone (GATE FLIGHTREC reads it on a runaway, a healthy load, a slow machine and a page with no
+  // heap figure); wguardHold parks the step's next task and wguardGo, at Go, sends it on
+  function wguardStep(S, ms, heapMB) {
+    S.run = ms > 1000 ? (S.run || 0) + 1 : 0;
+    if (heapMB == null) return S.run >= 5;
+    if (S.heap0 == null) S.heap0 = heapMB;
+    return S.run >= 3 && heapMB - S.heap0 > 2048;
+  }
+  function wguardHold(step, ms, go) {
+    const G = LAB.gfS; if (!gfLive() || G.wgOff) return false;
+    const S = G.wg || (G.wg = { run: 0, heap0: null, trips: 0 }), pm = typeof performance !== 'undefined' && performance.memory;
+    if (!wguardStep(S, ms, pm ? pm.usedJSHeapSize / 1048576 : null)) return false;
+    S.trips++; S.run = 0; G.wgPaused = step; G.wgResume = go;
+    try { if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('wguard', Math.round(ms), { step, heapMB: pm ? Math.round(pm.usedJSHeapSize / 1048576) : null, heap0: S.heap0 == null ? null : Math.round(S.heap0), why: 'paused behind the garage until Go' }); } catch (e) {}
+    console.warn('flyDiy: the world\'s ' + step + ' step ran away behind the garage (WS-380) - paused until Go');
+    return true;
+  }
+  function wguardGo() { const G = LAB.gfS, go = G.wgResume; G.wgResume = null; G.wgPaused = null; if (typeof go === 'function') setTimeout(go, 0); }
   // armed as the boot's screen is done with: the run starts gfS.delayMs after the garage is on screen
   // MOBILE-LOOP 3 (the S20, 29 Nov): on a driver WITHOUT KHR_parallel_shader_compile every program link blocks the page, and
   // the world built behind the live garage froze the phone's garage for seconds at a time (its own log: 'world' 10.5 s with
@@ -18620,6 +18679,7 @@
   // (gfS.fast: 40 ms slices, the aeroplane lent to the world, the picture held), and the roll-out goes on when they are in
   function gfJoin(cb) {
     const G = LAB.gfS; G.joining = true; G.fast = true; G.joinAt = performance.now(); G.joinStep = G.step;
+    wguardGo();   // WGUARD (WS-380): a step paused behind the garage goes on now, under the roll-out's screen (gfS.fast: never paused again)
     const left = GF_IDS.filter(id => TRIP_BY[id] && !G.passed[id]);
     const fin = () => { G.joining = false; G.joinMs = Math.round(performance.now() - G.joinAt); holdRender = false; cb(); };
     gfEvent(null, 'Go pressed with ' + left.length + ' step(s) left, at ' + G.step);
