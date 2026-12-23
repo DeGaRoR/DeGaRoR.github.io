@@ -1159,6 +1159,19 @@ const SPLAT_GROUND = (() => {
           for (let ch = 0; ch < 3; ch++) N[ch] += w * tg[ch] / Math.max(mean[k][ch], 1e-4);
           den[k] = (den[k] || 0) + w; });
       }
+      // WS-488: A SET DRAWN ONLY AS A FAR TIER (snowAir, since the snow took a near set) takes its gain from the codes it is the far
+      // set of - on master it was code 9's near set and took code 9's (the same ratio: one code, the weight cancels). Left out it
+      // shipped ungraded (0.25, bluish) under the graded near snowNear, and light/dark tiles showed on the peaks wherever the near
+      // and far tiers met, on every ground step (1060 stills, 23 Dec). A set some code draws near keeps the near pass's gain alone
+      { const inTex = new Set(Object.keys(num));
+        for (let c = 2; c < 16; c++) {
+          const row = R.codes[c]; if (!row || !row.far) continue;
+          const tg = target[parent[c] || c]; if (!tg) continue;
+          row.far.forEach((k, si) => { if (!k || !mean[k] || inTex.has(k)) return;
+            const w = tg[3] * SLOT[si]; const N = num[k] || (num[k] = [0, 0, 0]);
+            for (let ch = 0; ch < 3; ch++) N[ch] += w * tg[ch] / Math.max(mean[k][ch], 1e-4);
+            den[k] = (den[k] || 0) + w; });
+        } }
       // A MINERAL SET KEEPS ITS HUE (the user, 2026-09-22: "you have coloured the rocks a little too much"):
       // the imagery's rock cells are forested rock (green) and its scree a bright grey - a per-channel
       // gain turned the boulders green-blue. Rock, cliff, shingle, sand, dirt take ONE luminance gain,
