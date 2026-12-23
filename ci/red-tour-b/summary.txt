@@ -143,3 +143,13 @@ red rows (word for word):
   FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: a fus member broke; yield: 121 member(s) yielded (first: {"beam":128,"cls":"fus","t":880.1550616525856}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 880.1); dent: the airframe dented)
   FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
   FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+
+red rows NOT word for word in red-tour-m (leading spaces and trailing (N s) ignored):
+  FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: a fus member broke; yield: 121 member(s) yielded (first: {"beam":128,"cls":"fus","t":880.1550616525856}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 880.1); dent: the airframe dented)
+  FAIL 5 the user's Cub mn_strip > nv_strip: landed on its To (the landing judged on null)
+  FAIL 5 the user's Cub mn_strip > nv_strip: stopped at its To with no fault  (where: flightLeg put the From at tw_ski (runway), not mn_strip)
+  FAIL 5 the user's Cub tw_ski > mn_strip: landed on its To (the landing judged on null)
+  FAIL 5 the user's Cub tw_ski > mn_strip: the roll began at the strip's hold or nearer the end  (null m (the hold 96 m in))
+  FAIL 5 the user's Cub tw_ski > mn_strip: turned round on the ground before the roll (a one-way strip)  (117.5 deg)
+  FAIL 5 the user's Cub: the tour is complete, back at HOME  (4 of 6 legs)
+(end of list)
