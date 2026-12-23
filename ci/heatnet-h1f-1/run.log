@@ -4748,3 +4748,76 @@ wall             738.2 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ### B18 END 2026-12-23T23:55:30Z rc=1
+### B19 2026-12-23T23:55:32Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=RWYKIT,RWYLIGHTS,LAKEBED,MEDIA,ASSETS,MATLIB,GEO,GROUNDLIB,KTX2,BUILD,SKINMAT,TAILSKIN
+[run_gates] 0/12 jobs done · running KTX2 30 s, TAILSKIN 30 s
+[run_gates] 0/12 jobs done · running KTX2 60 s, TAILSKIN 60 s
+[run_gates] 1/12 jobs done · running TAILSKIN 90 s, MATLIB 18 s
+[run_gates] 2/12 jobs done · running TAILSKIN 120 s, ASSETS 1 s
+[run_gates] 3/12 jobs done · running TAILSKIN 150 s, RWYKIT 7 s
+=== RWYKIT ===
+GATE RWYKIT - the runway kit (WS-138)
+  53 ok, 0 failed
+GATE RWYKIT: PASS
+=== RWYLIGHTS ===
+  the procedural world: 274 lights on 8 strips - 274 elevated, 0 flush, 0 left out
+  165 checks
+GATE RWYLIGHTS: PASS
+=== LAKEBED ===
+  ok   4 the ground is continuous over the bank reach (no jump over the raw DEM own + 0.5 m on a 0.25 m walk)  (0 steps; worst +0.30 m)
+  ok   4 the bank shelves into the water (2-4 m out, under a bank a metre and a half over the water: the ground within 1.5 m of it)  (1192 of 1192)
+GATE LAKEBED: PASS
+=== MEDIA ===
+  4872 references from 112 manifests, 4872 files in media/ · index.html 20.90 MiB, 7.05 MiB gzipped (budget 7.5), +35.2 KB over HEAD (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 21918649 B (21404.9 KB, 7216.6 KB gzipped) · the career core career_core.67203272.js 687.4 KB (218.3 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed
+GATE MEDIA: PASS
+=== ASSETS ===
+  note: mats can tighten (run --baseline): src/viewer/pattern_vis.js 2/3, src/viewer/rock_map.js 1/2
+  (23.3 s)
+GATE ASSETS: PASS
+=== MATLIB ===
+  materials by uuid -> the families' records: props 1127 -> 300, trees 317 -> 92, strip stones 19 -> 1
+  wall 46.9 s
+GATE MATLIB: PASS
+=== GEO ===
+  media/geo: 673 bins, 673 decoded; 673 manifest records, 673 layout-checked
+  wire 70.52 MiB (one gzip stream each) -> as-is 107.20 MiB decoded (65.8 %)
+GATE GEO: PASS
+[run_gates] 9/12 jobs done · running GROUNDLIB 2 s, BUILD 1 s
+=== GROUNDLIB ===
+PASS 5 no canvas in the ground's array path (pavement.js library, splat_ground.js, ground_lib.js)
+  66 sets (57 cooked), aliases: splat 22, pavement 35, lot 5, site 10; 2.0 s
+GATE GROUNDLIB: PASS
+=== KTX2 ===
+SKIP 8 the encoder: no basisu v1.16.4 here (cd flyDiy && npm install) - the files are held by 3-6
+  72.5 s
+GATE KTX2: PASS
+=== BUILD ===
+  ok     the clock, the date and the run all ride the save envelope
+
+GATE BUILD: PASS
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 113 names over 9 layers
+GATE SKINMAT: PASS
+=== TAILSKIN ===
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  MEMBER: 42 cards, 171 tail skins; the alloy stab's member print 0.0011,0.03,0.12,0.3 (the wing's 0.0011,0.03,0.12,0.3)
+GATE TAILSKIN: PASS
+
+──────── summary ────────
+RWYKIT    PASS    15.6 s
+RWYLIGHTS PASS     8.7 s
+LAKEBED   PASS     9.3 s
+MEDIA     PASS     1.8 s
+ASSETS    PASS    23.4 s
+MATLIB    PASS    47.0 s
+GEO       PASS     0.9 s
+GROUNDLIB PASS     2.0 s
+KTX2      PASS    72.6 s
+BUILD     PASS     1.5 s
+SKINMAT   PASS     3.2 s
+TAILSKIN  PASS   177.7 s
+total            363.7 s
+wall             183.3 s  (jobs 2)
+
+BATTERY: PASS
+### B19 END 2026-12-23T23:58:36Z rc=0

@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 185 PASS / 30 FAIL / 1 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 216 of 481 gates, 18 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 197 PASS / 30 FAIL / 1 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 228 of 481 gates, 19 of 44 batches
 
-COUNTS: PASS 185, FAIL 30, NO VERDICT 1, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 197, FAIL 30, NO VERDICT 1, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -462,6 +462,18 @@ TERRAINMATCH           FAIL       B18   GATE TERRAINMATCH: FAIL
       FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
 SHADOWSKY              PASS       B18   GATE SHADOWSKY: PASS
 LOOKS                  PASS       B18   GATE LOOKS: PASS
+RWYKIT                 PASS       B19   GATE RWYKIT: PASS
+RWYLIGHTS              PASS       B19   GATE RWYLIGHTS: PASS
+LAKEBED                PASS       B19   GATE LAKEBED: PASS
+MEDIA                  PASS       B19   GATE MEDIA: PASS
+ASSETS                 PASS       B19   GATE ASSETS: PASS
+MATLIB                 PASS       B19   GATE MATLIB: PASS
+GEO                    PASS       B19   GATE GEO: PASS
+GROUNDLIB              PASS       B19   GATE GROUNDLIB: PASS
+KTX2                   PASS       B19   GATE KTX2: PASS
+BUILD                  PASS       B19   GATE BUILD: PASS
+SKINMAT                PASS       B19   GATE SKINMAT: PASS
+TAILSKIN               PASS       B19   GATE TAILSKIN: PASS
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'
