@@ -1,0 +1,21 @@
+tools/flight_core.js (5262.2 KB), index.html (21383.2 KB), dev.html (154.1 KB), career_core.67203272.js (687.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 781b9721be43 (496 named inputs), 3093 ms
+=== UISMOKE ===
+G1090 the top bar holds one size over 47 texts (29 phase labels): desktop 540 x 143, desktop small 448 x 76, phone screen x 132, phone small screen x 76; the pilot's area 35 px, two lines clamped + the plan line
+ran app block: raf x1997, handlers wired: _ce1002 _ce1006 _ce1012 _ce1019 _ce102 _ce1023 _ce1027 _ce1031 _ce1035 _ce1039 _ce1043 _ce1047 _ce105 _ce1051 _ce1055 _ce1059 _ce1065 _ce1069 _ce1073 _ce1076 _ce108 _ce1082 _ce1085 _ce1086 _ce1087 _ce1090 _ce1100 _ce1101 _ce1105 _ce1108 _ce111 _ce1119 _ce1127 _ce1130 _ce1136 _ce114 _ce1140 _ce1146 _ce1150 _ce1154 _ce1158 _ce1162 _ce1170 _ce1176 _ce1179 _ce1186 _ce1187 _ce1191 _ce1192 _ce1193 _ce1194 _ce1195 _ce1196 _ce1216 _ce1221 _ce1222 _ce1223 _ce1224 _ce1225 _ce1228 _ce1232 _ce1236 _ce124 _ce1240 _ce1244 _ce1248 _ce1252 _ce1256 _ce1260 _ce1264 _ce1269 _ce1270 _ce1271 _ce1274 _ce1278 _ce1282 _ce1286 _ce1293 _ce1296 _ce1301 _ce1302 _ce1304 _ce1305 _ce1306 _ce1309 _ce1313 _ce1317 _ce1321 _ce1327 _ce1334 _ce1338 _ce1342 _ce1346 _ce1350 _ce1354 _ce1358 _ce1362 _ce1366 _ce1370 _ce1374 _ce1380 _ce1384 _ce1388 _ce1391 _ce1397 _ce1400 _ce1401 _ce1402 _ce1405 _ce1415 _ce1416 _ce1420 _ce1423 _ce143 _ce1431 _ce1436 _ce1437 _ce1438 _ce1439 _ce1440 _ce1441 _ce1442 _ce1443 _ce1445 _ce1448 _ce1450 _ce1454 _ce1455 _ce1456 _ce1457 _ce1458 _ce1463 _ce1465 _ce1469 _ce1475 _ce1479 _ce1484 _ce1485 _ce1487 _ce1488 _ce1491 _ce1495 _ce1499 _ce1503 _ce1507 _ce1511 _ce1515 _ce1519 _ce1530 _ce1534 _ce1538 _ce1542 _ce1550 _ce1556 _ce1559 _ce1563 _ce1571 _ce1576 _ce1577 _ce1578 _ce1579 _ce1580 _ce1581 _ce1582 _ce1583 _ce1585 _ce1588 _ce159 _ce1590 _ce1594 _ce1595 _ce1596 _ce1597 _ce1598 _ce1603 _ce1605 _ce1627 _ce1633 _ce1637 _ce164 _ce1645 _ce1648 _ce1655 _ce1663 _ce1667 _ce1671 _ce1679 _ce1682 _ce1689 _ce1697 _ce1701 _ce1705 _ce1713 _ce1716 _ce1720 _ce1727 _ce1735 _ce1739 _ce1743 _ce1751 _ce1754 _ce1758 _ce1765 _ce1773 _ce1781 _ce1782 _ce1785 _ce1794 _ce180 _ce1802 _ce1805 _ce1809 _ce1816 _ce1824 _ce1828 _ce1832 _ce1840 _ce1843 _ce185 _ce1850 _ce1858 _ce1862 _ce201 _ce206 _ce222 _ce227 _ce243 _ce248 _ce264 _ce269 _ce288 _ce307 _ce326 _ce34 _ce345 _ce364 _ce383 _ce39 _ce402 _ce421 _ce444 _ce463 _ce486 _ce497 _ce505 _ce508 _ce514 _ce518 _ce524 _ce528 _ce532 _ce536 _ce540 _ce548 _ce55 _ce554 _ce557 _ce564 _ce565 _ce570 _ce573 _ce578 _ce579 _ce581 _ce582 _ce585 _ce589 _ce593 _ce597 _ce60 _ce603 _ce610 _ce614 _ce618 _ce622 _ce626 _ce630 _ce634 _ce638 _ce642 _ce646 _ce650 _ce656 _ce660 _ce664 _ce667 _ce673 _ce676 _ce677 _ce678 _ce681 _ce691 _ce692 _ce696 _ce699 _ce707 _ce712 _ce713 _ce714 _ce715 _ce716 _ce717 _ce718 _ce719 _ce721 _ce724 _ce726 _ce730 _ce731 _ce732 _ce733 _ce734 _ce739 _ce74 _ce741 _ce75 _ce76 _ce763 _ce769 _ce77 _ce777 _ce778 _ce78 _ce783 _ce786 _ce79 _ce792 _ce797 _ce80 _ce801 _ce805 _ce809 _ce81 _ce813 _ce817 _ce821 _ce825 _ce829 _ce833 _ce837 _ce84 _ce841 _ce845 _ce848 _ce856 _ce859 _ce866 _ce87 _ce874 _ce882 _ce883 _ce886 _ce895 _ce90 _ce906 _ce914 _ce917 _ce923 _ce927 _ce93 _ce933 _ce937 _ce941 _ce945 _ce949 _ce957 _ce96 _ce963 _ce966 _ce973 _ce974 _ce979 _ce982 _ce987 _ce988 _ce99 _ce990 _ce991 _ce994 _ce998 bAP bArrivalHangar bArrivalKeep bBring bEdit bGo bHangar2 bLog bMood bPause bReset bSkin bSkip bWhy edClose flLine mm pfdFold selAc selCond selDest selPersona selPilot tabBench tabDesign
+GATE UISMOKE: PASS
+=== FLYPOSE ===
+PASS 3 THE LIVE PILOT IS UNCHANGED: the people record the flight poses it from is the same on and off, at both moments (be208fc80695d60a0ba2 / be208fc80695d60a0ba2 / be208fc80695d60a0ba2 / be208fc80695d60a0ba2); its 7 skinned meshes are live, never baked
+PASS 4 baked passengers are aboard (11 baked skinned meshes, bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42) and the capture put 4 crew on their dressed pose
+GATE FLYPOSE: PASS
+=== COMMITHYGIENE ===
+note: 172 commit(s) since origin/master (merge-base 8dec759d6)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+UISMOKE   PASS   115.5 s
+FLYPOSE   PASS    66.9 s
+COMMITHYGIENE PASS     3.0 s
+total            185.4 s
+
+BATTERY: PASS

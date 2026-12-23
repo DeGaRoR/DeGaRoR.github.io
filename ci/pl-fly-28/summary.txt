@@ -1,0 +1,20 @@
+No gate said SKIPPED-BROWSER (Chromium, headless, SwiftShader on this box).
+pl-fly-28 at be7372702476730df437178637414379e78d8363 (rev-parse be7372702476730df437178637414379e78d8363); local build 781b9721be43, not committed; alone on the box; command run exactly as given; every gate id exists in this tree
+ref sha: be7372702476730df437178637414379e78d8363
+exit code: 0
+build id: 781b9721be43
+
+== GATE lines ==
+GATE UISMOKE: PASS
+GATE FLYPOSE: PASS
+GATE COMMITHYGIENE: PASS
+
+== FAIL rows (all gates) ==
+
+== gate time table ==
+──────── summary ────────
+UISMOKE   PASS   115.5 s
+FLYPOSE   PASS    66.9 s
+COMMITHYGIENE PASS     3.0 s
+total            185.4 s
+BATTERY: PASS
