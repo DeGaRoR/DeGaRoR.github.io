@@ -4171,7 +4171,11 @@ function makePilot(sim, def, world, opts) {
           if (G.stage === 'final') {
             // (the centreline pursued 3 s ahead, 150 m at the least: 600 m ahead the C172-alike - 30 m/s, a 400 m final -
             //  was still 45 m off it at the touchdown)
-            trk = wp(F, Math.max(sN, G.sAim - 300) + Math.max(150, 3 * V), 0);
+            // (GLIDER-LINEUP, gliders-ab1: the LS4's winch final touched 14 m off w23's 5 m strip - 150 m ahead the pursuit asked 5 deg
+            //  for 14 m and the height's bank cap let it have 4-6. A glider's final is short and its strip narrow: under 40 m the point
+            //  pursued comes in to 2.5 s ahead (70 m at the least), so the same offset asks twice the heading)
+            const Lpur = Math.max(150, 3 * V), Lpur0 = Math.max(70, 2.5 * V);
+            trk = wp(F, Math.max(sN, G.sAim - 300) + (glideKind === 'glider' ? Lpur0 + (Lpur - Lpur0) * clamp(aglG / 40, 0, 1) : Lpur), 0);
             ias = G.abk ? Vap * (1 + 0.06 * G.ab) : Vap;   // (GLIDER-AIRBRAKE 2: the brakes spoil the lift on their span - the speed a little up with the handle)
             const dAim = G.sAim - sN;
             // (the landing flap once the aim is made WITH it - the glide at 0.6 of the ratio: flown from 60 m whatever the
