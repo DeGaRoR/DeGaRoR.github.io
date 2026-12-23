@@ -1555,8 +1555,12 @@ function makePilot(sim, def, world, opts) {
       //  a 10 s float allowed at 35 m/s, the airbrakes never touched. A GLIDER WITH AIRBRAKES aims where a glider pilot does on a
       //  field under 700 m: 15 m in (5 % of the field at most 35 m) - the brakes, not a float, take it there)
       const abkA = !!(sim.ctl && 'airbrake' in sim.ctl) && glideKind === 'glider';
-      const sAimAb = abkA && a.len < 700 ? sThrA + clamp(0.05 * a.len, 15, 35) : Infinity;
-      return { F: P.F, sAim: Math.min(tailShort ? Math.min(P.sAim, sThrA + 10) : P.sAim, sAimAb), abk: abkA, sThr: sThrA, len: a.len, ab: 0, abMax: 0, floatK: tailShort ? (VapA + tailA) / VapA : 1, tail: Math.round(tailA * 10) / 10,
+      // (GLIDER-SHORTFIELD, Game's gliders-push1: the Archaeopteryx - no airbrakes, plain flaps - pushed off Skyline came down
+      //  to w23's 378 m at the powered aim and a 180 m float and touched 394 m in. A glider without brakes on a field under 700 m
+      //  aims 12 % in (30-60 m: the margin it cannot take back), the float a 4 s one at its own speed)
+      const sAimAb = abkA && a.len < 700 ? sThrA + clamp(0.05 * a.len, 15, 35)
+                   : glideKind === 'glider' && a.len < 700 ? sThrA + clamp(0.12 * a.len, 30, 60) : Infinity;
+      return { F: P.F, sAim: Math.min(tailShort ? Math.min(P.sAim, sThrA + 10) : P.sAim, sAimAb), abk: abkA, shortG: !abkA && sAimAb < Infinity, sThr: sThrA, len: a.len, ab: 0, abMax: 0, floatK: tailShort ? (VapA + tailA) / VapA : 1, tail: Math.round(tailA * 10) / 10,
                side: P.side || 1, W: clamp(0.6 * (P.W || 500), 220, 420), E: 0.6 * LD, LD, stage: 'key', t0: ap.t,
                id: a.id, name: a.name || a.id, way: 'heading ' + deg + ' deg', log: [] };
     } catch (e) { return null; }
@@ -4115,7 +4119,7 @@ function makePilot(sim, def, world, opts) {
           //  glide meets the ground - the way the height must cover ends that far short of the aim: 534 m long without it)
           //  - a clean glider's: the float bleeds the approach speed at g/E, so a draggy one floats less: x E/14, the
           //  motorglider's ratio; the C172-alike gliding at 6.5 floated 280 m in the plan and came in 16 m short)
-          const floatD = G.abk ? 3 * Vap * (G.floatK || 1) : 10 * Math.max(ap.VAppr || 0, A.VAppr || 0, 18) * clamp(G.E / 14, 0.3, 1) * (G.floatK || 1);
+          const floatD = G.abk ? 3 * Vap * (G.floatK || 1) : G.shortG ? 4 * Vap * (G.floatK || 1) : 10 * Math.max(ap.VAppr || 0, A.VAppr || 0, 18) * clamp(G.E / 14, 0.3, 1) * (G.floatK || 1);
           // (GLIDER-AIRBRAKE: the ratio with the handle full out, for the path the brakes can still take down - a quarter of the
           //  clean polar's best, the LS4's ~27 down to ~7, the sailplane's full-brake approach of 7-8 deg)
           const Ecl = 0.9 * (G.LD || 12), Efull = Math.max(4, Ecl / 4);
