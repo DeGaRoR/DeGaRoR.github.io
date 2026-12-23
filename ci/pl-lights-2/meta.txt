@@ -1,0 +1,7 @@
+job: pl-lights-2
+ref: claude/perf-lights-1
+sha: c8f3ac9bed293c43f4383be58282d3c758157d7b
+cmd: build; _lightone_check.js --census x4; _lightone_check.js; run_gates --only=PROGRAMS,LIGHT,GFX,ROUNDTRIP,FRAMECOST,LIGHTKEY,LIGHTONE (jobs=1)
+start: 2026-12-23T13:25:03Z
+end: 2026-12-23T13:56:54Z
+node: v22.24.0
