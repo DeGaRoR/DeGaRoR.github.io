@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T18:13:45Z)
+# WORKER-3 status (2026-12-23T18:36:05Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1621,6 +1621,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [17:59Z] * A0 REDS: reds-cf-2 still waits on a0-boathull-d-b, whose master side is 9 of 18 DERIVED shards done (the runner's own count; the shard numbers it shows run out of order, which misled my last guess). That points to about 19:15Z for reds-cf-2.
 [18:03Z] * World · rocks & ground: stone-lod-1 taken (715ab1559 = the tip of claude/stone-lod-1; all 4 gates are in its list). Running now as a side run, built in its own worktree (uncommitted). Out: out.txt + summary.txt (each verdict, MATLIB's PER STONE and ?stonelod=cell rows, every FAIL row in full, any stack) on claude/ci-results-stone-lod-1, on top of 715ab1559.
 [18:13Z] * World · rocks & ground: stone-lod-1 FIRST RESULTS (18:12Z) on claude/ci-results-stone-lod-1, at 715ab1559 (build exit 0): GATE ROCKDARK: PASS. GATE MATLIB: FAIL - a real THROW right after "SELF-TEST 3 WS-577: the old cells fail the 7-15 cm reach (738 m)", so the PER STONE and ?stonelod=cell rows never printed: "FAIL TypeError: Cannot read properties of undefined (reading 'attributes')" at picOf (tools/_matlib_check.js:255:112) <- tools/_matlib_check.js:263:188 <- traverse x4 <- stonesSide (tools/_matlib_check.js:260:9) <- tools/_matlib_check.js:494:62 (the full stack is in the summary). STRIPINC and WALKSKIP: NO VERDICT. The cgroup OOM killed 4 node processes at 18:08Z (my side run shared the box with a0-boathull-d-b's DERIVED shards; that job lost nothing): STRIPINC exit code null, WALKSKIP 'page the child ended null SIGKILL'. Per A0's default 3, the two re-run ALONE (--jobs=1, one per run) once a0-boathull-d-b and reds-cf-2 are done (~19:30Z), onto the same branch. Sorry: the side run was my call.
+[18:36Z] * World · rocks & ground: rockmap-black-1 taken (c2712d4d8 = the tip of claude/rockmap-black-1; all 5 gates are in both sides' lists). It runs on HELPER 2 (idle, its own machine, so no memory clash with my box): the branch, then master 099066c8f, each built in its own worktree, --jobs=1. Out: branch.txt, master.txt and summary.txt (each GATE line branch | master; every FAIL row marked branch only / master only / both; FRAMECOST's branch-only rows named) on claude/ci-results-rockmap-black-1. The stone-lod-1 retry stays on my box queue (~19:30Z).
 
 ## Running now
 a0-boathull-d-b
