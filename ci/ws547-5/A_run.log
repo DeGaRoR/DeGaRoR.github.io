@@ -1332,3 +1332,68 @@ GATE TAKEOFF: FAIL
 [run_gates] 371/510 jobs done · running FLOATKIT 37 s, HOUSE 24 s
 [run_gates] 375/510 jobs done · running LODS 27 s, PARTS 7 s
 [run_gates] 377/510 jobs done · running LODS 57 s, DESIGN 19 s
+[run_gates] 385/510 jobs done · running NEWPLANE 30 s, SITE 10 s
+[run_gates] 386/510 jobs done · running NEWPLANE 60 s, PREMISES 26 s
+[run_gates] 388/510 jobs done · running PREMISES 56 s, PARKING 7 s
+[run_gates] 390/510 jobs done · running PREMISES 86 s, SCENERYED 19 s
+[run_gates] 391/510 jobs done · running SCENERYED 49 s, PATCHFAR 0 s
+[run_gates] 394/510 jobs done · running PREMRASTER 30 s, TARR 1 s
+[run_gates] 396/510 jobs done · running PREMRASTER 60 s, TOWNKIT 29 s
+[run_gates] 397/510 jobs done · running PREMRASTER 90 s, KITHOST 15 s
+[run_gates] 398/510 jobs done · running PREMRASTER 120 s, CITYHOST 6 s
+[run_gates] 399/510 jobs done · running PREMRASTER 150 s, METKIT 5 s
+[run_gates] 399/510 jobs done · running PREMRASTER 180 s, METKIT 35 s
+[run_gates] 401/510 jobs done · running PREMRASTER 210 s, OBSTACLE 6 s
+[run_gates] 401/510 jobs done · running PREMRASTER 240 s, OBSTACLE 36 s
+[run_gates] 401/510 jobs done · running PREMRASTER 270 s, OBSTACLE 66 s
+[run_gates] 401/510 jobs done · running PREMRASTER 300 s, OBSTACLE 96 s
+[run_gates] 401/510 jobs done · running PREMRASTER 330 s, OBSTACLE 126 s
+[run_gates] 402/510 jobs done · running PREMRASTER 360 s, HYDRODYN 20 s
+[run_gates] 402/510 jobs done · running PREMRASTER 390 s, HYDRODYN 50 s
+[run_gates] 405/510 jobs done · running HYDRODYN 80 s, WETFX 2 s
+[run_gates] 405/510 jobs done · running HYDRODYN 110 s, WETFX 32 s
+[run_gates] 406/510 jobs done · running HYDRODYN 140 s, PAVEMENT 21 s
+[run_gates] 410/510 jobs done · running HYDRODYN 170 s, GAMEPREM 7 s
+[run_gates] 420/510 jobs done · running CONTRACTS 13 s, ECON 8 s
+[run_gates] 420/510 jobs done · running CONTRACTS 43 s, ECON 38 s
+[run_gates] 429/510 jobs done · running ENERGY 10 s, TANKMOUNT 2 s
+[run_gates] 429/510 jobs done · running ENERGY 40 s, TANKMOUNT 32 s
+[run_gates] 430/510 jobs done · running TANKMOUNT 62 s, RPM 19 s
+[run_gates] 432/510 jobs done · running TANKMOUNT 92 s, DASH 26 s
+[run_gates] 432/510 jobs done · running TANKMOUNT 122 s, DASH 56 s
+[run_gates] 432/510 jobs done · running TANKMOUNT 152 s, DASH 86 s
+[run_gates] 433/510 jobs done · running TANKMOUNT 182 s, ELEC 1 s
+[run_gates] 434/510 jobs done · running TANKMOUNT 212 s, WORLD 28 s
+[run_gates] 437/510 jobs done · running TANKMOUNT 242 s, SETTLE 1 s
+[run_gates] 441/510 jobs done · running TANKMOUNT 272 s, PLANELISTS 3 s
+[run_gates] 454/510 jobs done · running TANKMOUNT 303 s, PLANEFICHE 17 s
+[run_gates] 457/510 jobs done · running TANKMOUNT 333 s
+[run_gates] 457/510 jobs done · running TANKMOUNT 363 s
+[run_gates] 457/510 jobs done · running TANKMOUNT 393 s
+[run_gates] 457/510 jobs done · running TANKMOUNT 423 s
+[run_gates] 457/510 jobs done · running TANKMOUNT 453 s
+[run_gates] 457/510 jobs done · running TANKMOUNT 483 s
+[run_gates] 457/510 jobs done · running TANKMOUNT 513 s
+[run_gates] 457/510 jobs done · running TANKMOUNT 543 s
+[run_gates] 458/510 jobs done · running DMGGEAR 18 s
+[run_gates] 458/510 jobs done · running DMGGEAR 48 s
+[run_gates] 458/510 jobs done · running DMGGEAR 78 s
+[run_gates] 458/510 jobs done · running DMGGEAR 108 s
+[run_gates] 458/510 jobs done · running DMGGEAR 138 s
+[run_gates] 458/510 jobs done · running DMGGEAR 168 s
+[run_gates] 458/510 jobs done · running DMGGEAR 198 s
+[run_gates] 458/510 jobs done · running DMGGEAR 228 s
+[run_gates] 458/510 jobs done · running DMGGEAR 258 s
+[run_gates] 458/510 jobs done · running DMGGEAR 288 s
+[run_gates] 458/510 jobs done · running DMGGEAR 318 s
+[run_gates] 458/510 jobs done · running DMGGEAR 348 s
+[run_gates] 458/510 jobs done · running DMGGEAR 378 s
+[run_gates] 458/510 jobs done · running DMGGEAR 408 s
+[run_gates] 458/510 jobs done · running DMGGEAR 438 s
+[run_gates] 458/510 jobs done · running DMGGEAR 468 s
+[run_gates] 458/510 jobs done · running DMGGEAR 498 s
+[run_gates] 458/510 jobs done · running DMGGEAR 528 s
+[run_gates] 458/510 jobs done · running DMGGEAR 558 s
+[run_gates] 458/510 jobs done · running DMGGEAR 588 s
+[run_gates] 458/510 jobs done · running DMGGEAR 618 s
+[run_gates] 458/510 jobs done · running DMGGEAR 648 s
