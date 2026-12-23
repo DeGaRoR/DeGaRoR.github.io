@@ -1,5 +1,5 @@
-RUNNING a0-cut4-2: L22 of L26 started 2026-12-23T06:19:27Z
-counts: PASS 98 / FAIL 14 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 1 of 123
+RUNNING a0-cut4-2: L23 of L26 started 2026-12-23T06:42:17Z
+counts: PASS 99 / FAIL 14 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 0 of 123
 
 == one row per gate (verdict from its own GATE line):
   PACKINPUTS       | PASS   [L04.log]
@@ -121,7 +121,7 @@ counts: PASS 98 / FAIL 14 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this
   BETA             | SKIPPED-BROWSER (node-only worker): boots the real garage in Chrome via tools/plane_shot.js
   STRIPWORKER      | PASS   [L21.log]
   SIMWORKER-PAGE   | PASS   [L22.log]
-  SIMWORKER-PLACE  | (not run yet, line 23)
+  SIMWORKER-PLACE  | PASS   [L23.log]
   CLOUDSOFT        | SKIPPED-BROWSER (node-only worker): _cloudsoft_check.js drives tools/page_rig.js (Chrome)
   TREESHEETS       | SKIPPED-BROWSER (node-only worker): _treesheets_check.js drives tools/page_rig.js (Chrome)
   PILOTPAGE        | SKIPPED-BROWSER (node-only worker): _pilotpage_check.js runs tools/tour_real.js and rollout_perf.js (Chrome)
