@@ -1,1 +1,38 @@
-RUNNING pl-tank-3: card 211eaf5ad vs master 8dec759d6
+DONE pl-tank-3 - card 211eaf5ad: PASS 22 / FAIL 1 / NO VERDICT 0; master 8dec759d6: PASS 21 / FAIL 1 / NO VERDICT 0 / not on master 1 (of 23 lines); red on the card only: none
+
+One line per command/gate as sent; verdicts only from GATE lines (a direct command's line lists every GATE line it printed); a timeout, crash, kill or missing GATE line is NO VERDICT. Logs: card_d*.log, card_rg*.log, master_*. Commands, exits and times: meta.txt.
+
+line                                        | card | master
+node tools/test_build.js                    | PASS (BUILD PASS) | PASS (BUILD PASS)
+node tools/_commit_hygiene.js               | PASS (COMMITHYGIENE PASS) | PASS (COMMITHYGIENE PASS)
+node tools/_tanktail_check.js               | PASS (TANKTAIL PASS) | not on this side
+node tools/_energy_check.js                 | PASS (ENERGY PASS) | PASS (ENERGY PASS)
+node tools/test_ui_smoke.js                 | PASS (UISMOKE PASS) | PASS (UISMOKE PASS)
+node tools/test_ui_smoke.js --phone         | PASS (UISMOKE-PHONE PASS) | PASS (UISMOKE-PHONE PASS)
+node tools/_garagebugs_check.js --only=node | PASS (GARAGEBUGS PASS) | PASS (GARAGEBUGS PASS)
+node tools/_edbugs_check.js                 | PASS (EDBUGS PASS) | PASS (EDBUGS PASS)
+node tools/_garagefirst_check.js            | PASS (GARAGEFIRST PASS) | PASS (GARAGEFIRST PASS)
+run_gates INSTANT                           | FAIL | FAIL
+run_gates ENERGYBASE                        | PASS | PASS
+run_gates TANKBAYS                          | PASS | PASS
+run_gates INSTANTREL                        | PASS | PASS
+run_gates WEATHER                           | PASS | PASS
+run_gates GFXLOOK                           | PASS | PASS
+run_gates MUDCOAT                           | PASS | PASS
+run_gates RAIN                              | PASS | PASS
+run_gates TANKMOUNT                         | PASS | PASS
+run_gates WATERTANK                         | PASS | PASS
+run_gates SKINMAT                           | PASS | PASS
+run_gates FLOWNBAKE                         | PASS | PASS
+run_gates LIVERY                            | PASS | PASS
+run_gates DMGGLASS                          | PASS | PASS
+
+== FAIL rows (run times dropped): card only / master only, word for word ==
+run_gates INSTANT: the same 4 rows on both
+
+== the rows on both, word for word ==
+-- run_gates INSTANT
+   dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)
+   halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)
+   noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)
+   roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)
