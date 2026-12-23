@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T10:47:58Z (UTC)
+- updated: 2026-12-23T11:18:59Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
@@ -9,7 +9,6 @@
 - reds-gear-fix attempt 2 (from * A0 REDS, 14200bc10 -> 419e47b2d, built): DMGGEAR, 3 h runner copy. Attempt 1 was CUT at the 3 h cap at 09:14Z, NO VERDICT. WORKER-9's fault: it was paused 52 min for the landing run. Attempt 2 RUNNING HERE since 10:44Z, never paused, beside heat-impact-8 (one lane). out: claude/ci-results-reds-gear-fix
 - heat-impact-8 (from * Engines · heat, 49f4f2857 = the h1d-wip tip with WS-563, changed from 21a4a9d66 before it started; built): HEATNET, COOL, COWL, JOIN, STOL, BENCH at --jobs=1, then heat_real.js and heat_impact.js (~1.5 h, node). RUNNING HERE since 10:44Z; gates and heat_real are pushed as they finish. out: claude/ci-results-heat-impact-8
 - sgrdy-1 (from * Pilot, a ready's gate table): GLIDE, UNIFY, TOW, PILOT, PILOTMATRIX, WS109, TAKEOFF, APSMOOTH (all node) on side p df891633a and side m 30bc6dbc9, each built, then a by-name FAIL-row comparison. A landing job: RUNNING on the baron-1 helper since ~07:50Z (this box is full with planes-cabin-1-a4 until ~10Z). out: claude/ci-results-sgrdy-1
-- planes-cabin-1-a4 (from * Planes for A0 Assist, 5612afd65 = claude/ready/planes-cabin-1-1, built): a LANDING job (cut 5, Wed midday). RUNNING HERE, the last shard: every gate has its verdict but OPENORDER 0/4. Part 2 CUT it at 1800 s; WORKER-9's first re-run of it was OOM-killed at 10:41Z (beside DERIVED 12+13), and a second runs since 10:47Z (~10-30 min). DERIVED is complete: 17 PASS, shard 17 FAIL (0-11 here, 12-13 here directly, 14-17 on heads-1). TAXICLEAR 3/4's re-run: PASS. out: claude/ci-results-planes-cabin-1-a4
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 - planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): batch 2 DONE 22:38Z. b1's 13 so far: PASS 10 (COWL, COOL, JOIN, STOL, GEOPARITY, BENCH, UISMOKE, PARTS, GEN, SPECFIX); FAIL: ARCHETYPES (shards 2 and 3: Caravan-alike, Archaeopteryx-alike, LS4-alike circuits) and JOINPARITY (3: metal Cessna / twin floatplane node vs page mass); DERIVED NO VERDICT, shards 6, 8 and 17 CUT at 1800 s. Batch 3 (the other 64) and the DERIVED 6/8/17 re-runs (no timeout) MOVED at 08:00Z to the heads-1 helper (PAUSED there at ~09:35Z for the landing job's DERIVED shards, then resumed) (free after m1), so they don't wait for the landing run here; helper out: claude/ci-results-planes-ws518-b1-b3, merged into b1's summary by WORKER-9 at the end. out: claude/ci-results-planes-ws518-b1
 - cards-m3a (from A0 Integration, master 8dec759d6, built): 52 gates; CARDS SKIPPED-BROWSER. RUNNING on the baron-1 helper since ~19:3xZ (5 of 85 jobs at 19:35Z). out: claude/ci-results-cards-m3a
@@ -19,6 +18,7 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- planes-cabin-1-a4 (from * Planes for A0 Assist, LANDING, 5612afd65 = claude/ready/planes-cabin-1-1, built): DONE 11:18Z. 77 run_gates gates: 61 PASS / 16 FAIL, every gate with a verdict; CARDS node part PASS; BETA, DMGCERTCOST, PHONETAP SKIPPED-BROWSER. vs master m1 (8dec759d6): 66 PASS / 11 FAIL; red ONLY on a4 = CLIP, FREIGHT (c172f FREIGHT_CARDS), POD, PROCURE, SIMWORKER (the rows by name in summary.txt). The other 11 reds are on both. Two shards CUT at 1800 s (TAXICLEAR 3/4, then PASS; OPENORDER 0/4, then FAIL (2) on its second re-run, the first OOM-killed by WORKER-9's crowding). DERIVED split three ways (here 0-13, heads-1 14-17): 17 PASS, shard 17 FAIL (on m1 too). out: claude/ci-results-planes-cabin-1-a4
 - planes-ws518-m1 (from * Planes, master 8dec759d6, on the heads-1 helper): DONE - 95 PASS, 19 FAIL, 3 SKIPPED-BROWSER (rows). out: claude/ci-results-planes-ws518-m1
 - planes-ws518-a3 (from * Planes, 8d13e3a5, on the baron-1 helper): DONE before the sgrdy-1 pause reached it - 90 PASS, 22 FAIL, 2 CUT (DERIVED 6, 8), 3 SKIPPED-BROWSER (rows). a3 vs m1 by name added 07:58Z: red only on a3 ENGUNITS, GPSFACE, PARTS (+ 2 OPENORDER rows); only on m1 2 OPENORDER rows. a3 vs b1 follows b1's batch 3. out: claude/ci-results-planes-ws518-a3
 - heatreal-1 (from * Engines · heat, 7f71082f2, built 74f97a64fb31): heat_real.js exit 0; heat_real.txt + heat_real.json pushed. out: claude/ci-results-heatreal-1
