@@ -1,0 +1,5 @@
+job pilot-bs-b-bs4 from * Pilot (release red; bs4 = + pilotreds-1 up to 4f1063914)
+ref 3058eca607bb9c8dccbd5a014dd116ab1c4a630b (3058eca60 bs4 ([build]: build.js once, local only, never pushed)) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-23T15:08:30Z
+NOTE: The command as sent (WS109, all 4 shards; each shard's own GATE line is read). The per-ref '..' lines, jodel:w4 ok/FAIL lines and GATE lines are copied word for word into ci/pilot-bs-b/summary.txt.
