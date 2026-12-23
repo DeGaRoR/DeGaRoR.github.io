@@ -3649,32 +3649,62 @@
  {
   "id": "PIERS",
   "line": 55,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PIERS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SCENERYED",
   "line": 55,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SCENERYED: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PATCHFAR",
   "line": 55,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PATCHFAR: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "GROUNDBOX",
   "line": 55,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE GROUNDBOX: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PREMRASTER",
   "line": 55,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PREMRASTER: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PREMCOOK",
   "line": 55,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PREMCOOK: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "COOKRETRY",
