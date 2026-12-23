@@ -166,10 +166,10 @@ R.cull.mode = MODE0;
   const tick = c => P.roadLodTick(c.position, true, R.near, c);
   const frus = new THREE.Frustum(), PV = new THREE.Matrix4(), sp = new THREE.Sphere(new THREE.Vector3(), 0);
   let FULLSEEN = 0;   // draws on the full-resolution index while the LOD is on (8j2: never)
-  // fb: the draw fell back (not the cut index); lay: on the uncut layout; fi: on the full-resolution index; cnt: its draw range; set: (collect) its triangles
+  // fb: the draw fell back (not the cut half: ROAD-CULL-6 keeps the layout in the cut's own buffer, past L.lb); lay: on the uncut layout; fi: on the full-resolution index; cnt: its draw range; set: (collect) its triangles
   const look = (c, collect) => {
     c.updateMatrixWorld(true); MESH.onBeforeRender(null, null, c, g, MESH.material, null);
-    const I = g.index.array, s0 = g.drawRange.start, n = Math.min(g.drawRange.count, g.index.count - s0), fb = g.index !== L.attr, lay = g.index === L.lay, fi = g.index === L.fullAttr, cnt = g.drawRange.count, mark = new Uint8Array(g.attributes.position.count), set = collect ? new Set() : null;
+    const I = g.index.array, s0 = g.drawRange.start, n = Math.min(g.drawRange.count, g.index.count - s0), fb = g.index !== L.attr || s0 !== 0, lay = !!L.lay && g.index === L.lay && s0 === L.layBase && s0 > 0, fi = g.index === L.fullAttr, cnt = g.drawRange.count, mark = new Uint8Array(g.attributes.position.count), set = collect ? new Set() : null;
     if (L.on && fi) FULLSEEN++;
     for (let k = s0; k + 2 < s0 + n; k += 3) { const a = I[k], b = I[k + 1], d = I[k + 2]; if (a || b || d) { mark[a] = mark[b] = mark[d] = 1; if (set) set.add(a + ',' + b + ',' + d); } }
     MESH.onAfterRender(null, null, c, g, MESH.material, null);
@@ -279,33 +279,34 @@ R.cull.mode = MODE0;
     verdict(a === false && b === false && c === true, '8i2. the off switch: ?roadcull=0 -> ' + a + ', sessionStorage flydiy.roadcull=0 -> ' + b + ', neither -> ' + c); }
   C.mode = MODE1; R.every = EV1; }
 
-// ---- 9. ROAD-CULL-4: NO NEW INDEX BUFFER IN FLIGHT (Assist 23 Dec: GATE ROUNDTRIP read 41 MB of bufferData in the first 40 frames after
+// ---- 9. ROAD-CULL-4/6: NO NEW INDEX BUFFER IN FLIGHT (Assist 23 Dec: GATE ROUNDTRIP read 41 MB of bufferData in the first 40 frames after
 // roll-out 1 on reds-3b, 14 before roadcull-3 - the uncut layout and the under copy's cut index were new attributes made at the first cut
-// compose, sent whole on their first draw). Primed (ROADLOD.prime = true here; in the game: the cut on and the gfx row's LOD on), the road's
-// own index is ONE buffer [itself | the layout's room] and the under copy's [itself | its cut copy], both drawn on their first half from the
-// setup on - the load sends them. Counted with a THREE whose BufferAttribute counts its constructions: the setup makes the two, the first
-// compose only the cut index (as master's layout did), and NO compose after it makes any; the layout and the copy stay the same objects,
-// written as ranges; the fallback draws the layout's half with no hole; 'full' puts the first halves back; ?roadcull=0 never primes.
+// compose, sent whole on their first draw; roadcull-5, the road's index primed [itself | the layout's room], still 37: a layout bigger
+// than the room took a buffer of its own, first drawn by rollanim's fallback). ROAD-CULL-6: the uncut layout lives in the SECOND HALF of
+// the cut's own buffer (L.attr = [the cut | the layout], L.lb), made at the compose where master made its one layout buffer and drawn by
+// the main camera from then on - its first draw sends both halves; the road's own index is untouched (no 2N copy); the under copy primed
+// ([itself | its cut copy] as its own index, ROADLOD.prime = true here; in the game: the cut on and the gfx row's LOD on). Counted with a
+// THREE whose BufferAttribute counts its constructions: the setup makes 1 (the copy's), the first compose 1 (the cut + layout buffer, as
+// master's layout), no compose after it any; the fallback draws the layout's half with no hole; 'full' puts the own indices back.
 { const C = R.cull, MODE2 = C.mode, EV2 = R.every, PR0 = R.prime, D2R = Math.PI / 180; C.mode = 'zero'; R.every = 0;
   let made = 0; const T2 = Object.create(THREE, { BufferAttribute: { value: class extends THREE.BufferAttribute { constructor(...a) { super(...a); made++; } } } });   // (the module's exports are getters: a shadowing property)
   const o2 = P.merge(THREE, [mk([[-3000, -200], [-1500, -60], [0, 60], [1500, 220], [3000, 300]], 5), mk([[0, -3000], [80, -1000], [-40, 1000], [0, 3000]], 7)].map(q => ({ geo: q, order: 0 })), null);
-  const g2 = o2[0].geo, own = g2.index.array.slice(), N2 = own.length, M2 = new THREE.Mesh(g2, new THREE.MeshBasicMaterial());
+  const g2 = o2[0].geo, own = g2.index.array.slice(), N2 = own.length, M2 = new THREE.Mesh(g2, new THREE.MeshBasicMaterial()), B = g2.index;
   R.prime = true; const L2 = P.roadLod(T2, g2, M2);
   const pick = [], src = []; for (let t = 0; t < N2 / 3; t++) if (t % 5 === 0) { src.push(t); pick.push(own[3 * t], own[3 * t + 1], own[3 * t + 2]); }
   const UG = new THREE.BufferGeometry(); UG.setAttribute('position', g2.attributes.position); UG.setIndex(new THREE.BufferAttribute(Uint32Array.from(pick), 1));
   const UM = new THREE.Mesh(UG, new THREE.MeshBasicMaterial()), U2 = P.roadCullUnderLink(g2, UM, UG, src), NU = pick.length;
-  const B = g2.index, UB = UG.index;
-  let same = B.array.length === 2 * N2 && g2.drawRange.start === 0 && g2.drawRange.count === N2 && L2.fullAttr === B && L2.lay === B && L2.layBase === N2;
-  for (let k = 0; k < N2 && same; k++) if (B.array[k] !== own[k]) same = false;
+  const UB = UG.index;
+  const same = g2.index === B && L2.fullAttr === B && B.array.length === N2 && g2.drawRange.start === 0 && !(g2.drawRange.count < N2) && L2.attr === null && L2.lay === null;
   let uSame = !!U2 && UB.array.length === 2 * NU && UG.drawRange.start === 0 && UG.drawRange.count === NU && U2.full === UB && U2.attr === UB;
   for (let k = 0; k < NU && uSame; k++) if (UB.array[k] !== pick[k] || UB.array[NU + k] !== pick[k]) uSame = false;
-  verdict(same && uSame && made === 2, '9a. primed at the setup: the road\'s index = one buffer [its ' + N2 / 3 + ' triangles | the layout\'s room], drawn 0..' + N2 + '; the under copy\'s = [itself | its cut copy] drawn 0..' + NU + '; ' + made + ' attributes made (want 2)');
+  verdict(same && uSame && made === 1, '9a. at the setup: the road\'s own index untouched (' + N2 / 3 + ' triangles, no copy of it, nothing made for it); the under copy primed [itself | its cut copy], drawn 0..' + NU + '; ' + made + ' attribute made (want 1, the copy\'s)');
   const cam = new THREE.PerspectiveCamera(60, 16 / 9, 1, 50000);
   const put = (x, y, z, b, d) => { cam.rotation.order = 'YXZ'; cam.position.set(x, y, z); cam.rotation.set(-d * D2R, b * D2R - Math.PI, 0); cam.updateMatrixWorld(true); };
   const tick = () => P.roadLodTick(cam.position, true, R.near, cam);
   put(0, 30, 0, 90, 0); const m0 = made; tick(); const m1 = made, A1 = L2.attr;
-  verdict(m1 - m0 === 1 && L2.lay === B && U2.attr === UB && C.cut > 0 && UG.drawRange.start === NU && L2.layW > 0 && (B.updateRanges || []).length > 0 && (B.updateRanges || []).every(r => r.start >= N2),
-    '9b. the first cut compose (' + Math.round(C.cut) + ' far triangles cut) makes ' + (m1 - m0) + ' attribute (the cut index, as master\'s layout did) and writes the layout INTO the room as ' + (B.updateRanges || []).length + ' range(s) past ' + N2 + ' (bufferSubData), the copy drawn on its cut half');
+  verdict(m1 - m0 === 1 && !!A1 && L2.lay === A1 && L2.layBase === L2.lb && L2.lb >= L2.far.length && A1.array.length - L2.lb >= L2.layW && L2.layW > L2.far.length && g2.index === A1 && g2.drawRange.start === 0 && g2.drawRange.count === L2.w && L2.w <= L2.lb && U2.attr === UB && C.cut > 0 && UG.drawRange.start === NU,
+    '9b. the first cut compose (' + Math.round(C.cut) + ' far triangles cut) makes ' + (m1 - m0) + ' attribute: ONE buffer [the cut 0..' + (A1 ? L2.w : '?') + ' of ' + L2.lb + ' | the uncut layout ' + L2.lb + '.. (' + L2.layW + ')], the main camera drawing its cut half - so its first draw sends both; the copy drawn on its cut half');
   // the fallback: a whip draws the layout's half, every in-view chunk's far triangles referenced (no hole)
   put(0, 30, 0, 270, 0); M2.onBeforeRender(null, null, cam, g2, M2.material, null);
   const fbIdx = g2.index, fbS = g2.drawRange.start, fbN = g2.drawRange.count, mark = new Uint8Array(g2.attributes.position.count), I2 = g2.index.array;
@@ -314,17 +315,77 @@ R.cull.mode = MODE0;
   const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)), sp = new THREE.Sphere(new THREE.Vector3(), 0);
   let inV = 0, holes = 0; for (const ch of L2.ch) { sp.center.set(ch.x, ch.y, ch.z); sp.radius = ch.r; if (!fr.intersectsSphere(sp)) continue; inV++; for (let k = ch.f0; k < ch.f1; k++) if (!mark[L2.far[k]]) { holes++; break; } }
   UM.onBeforeRender(null, null, cam, UG, UM.material, null); const uf = [UG.index === UB, UG.drawRange.start, UG.drawRange.count]; UM.onAfterRender(null, null, cam, UG, UM.material, null);
-  verdict(fbIdx === B && fbS === N2 && fbN === L2.layW && inV > 0 && holes === 0 && g2.index === A1 && uf[0] && uf[1] === 0 && uf[2] === NU,
-    '9c. a whip with no compose: the road draws the layout\'s half (' + fbS + ', ' + fbN + '), ' + inV + ' chunks in view, ' + holes + ' holes; the copy draws its own half (0, ' + uf[2] + '); the cut index back after');
+  verdict(fbIdx === A1 && fbS === L2.lb && fbN === L2.layW && inV > 0 && holes === 0 && g2.index === A1 && g2.drawRange.start === 0 && uf[0] && uf[1] === 0 && uf[2] === NU,
+    '9c. a whip with no compose: the road draws the SAME buffer\'s layout half (' + fbS + ', ' + fbN + '), ' + inV + ' chunks in view, ' + holes + ' holes; the copy draws its own half (0, ' + uf[2] + '); the cut half back after');
   // later composes: turns, a nod, moves near and far - no attribute made, the same objects
   const m2 = made; for (let i = 0; i < 24; i++) { put(40 * i, 30 + (i % 4) * 40, 25 * (i % 7), (i * 37) % 360, (i % 5) * 8); tick(); }
-  verdict(made === m2 && L2.lay === B && L2.attr === A1 && U2.attr === UB && UG.index === UB && g2.index === A1 && R.composed > 0,
-    '9d. 24 composes after it (turns, nods, moves up to ' + 40 * 23 + ' m): ' + (made - m2) + ' attributes made, the layout, the cut index and the copy the same objects');
-  P.roadLodTick(cam.position, false, R.near); const offOk = g2.index === B && g2.drawRange.start === 0 && g2.drawRange.count === N2 && UG.drawRange.start === 0 && UG.drawRange.count === NU && !U2.cutOn;
-  const m3 = made; put(0, 30, 0, 90, 0); tick(); verdict(offOk && made === m3 && UG.drawRange.start === NU, "9e. 'full': the road and the copy draw their own first halves; on again: no attribute made, the copy's cut half again");
+  verdict(made === m2 && L2.lay === A1 && L2.attr === A1 && U2.attr === UB && UG.index === UB && g2.index === A1 && R.composed > 0,
+    '9d. 24 composes after it (turns, nods, moves up to ' + 40 * 23 + ' m): ' + (made - m2) + ' attributes made, the cut + layout buffer and the copy the same objects');
+  P.roadLodTick(cam.position, false, R.near); const offOk = g2.index === B && g2.drawRange.start === 0 && !(g2.drawRange.count < N2) && UG.drawRange.start === 0 && UG.drawRange.count === NU && !U2.cutOn;
+  const m3 = made; put(0, 30, 0, 90, 0); tick(); verdict(offOk && made === m3 && UG.drawRange.start === NU && g2.index === A1, "9e. 'full': the road its own index, the copy its own first half; on again: no attribute made, the cut + layout buffer and the copy's cut half again");
   R.prime = null; const c0 = C.on; C.on = false; const g3 = P.merge(THREE, [mk([[0, 0], [900, 40]], 3)].map(q => ({ geo: q, order: 0 })), null)[0].geo, i3 = g3.index, L3 = P.roadLod(THREE, g3, null); C.on = c0;
-  verdict(!!L3 && L3.fullN === 0 && g3.index === i3 && L3.lay === null, '9f. ?roadcull=0 (cull off at the setup) never primes: the mesh\'s own index untouched, no layout made (master\'s path)');
+  verdict(!!L3 && L3.prU === false && g3.index === i3 && L3.lay === null, '9f. ?roadcull=0 (cull off at the setup) primes nothing: the mesh\'s own index untouched, no layout made, the copy would keep its own index (master\'s path)');
   R.prime = PR0; C.mode = MODE2; R.every = EV2; }
+
+// ---- 10. ROAD-CULL-6: THE BYTES SENT, AS three r186 SENDS THEM (GATE ROUNDTRIP: "the first 40 frames after roll-outs 1 and 3 upload
+// under 16 MB of buffers" counts bufferData - a GL buffer MADE in flight; Cub 37 MB on roadcull-5 against master's 14). A stub renderer
+// draws each mesh as three does (onBeforeRender, then its index and draw range through WebGLAttributes.update: an attribute never drawn
+// is MADE and sent whole = bufferData; a moved version sends its update ranges, merged as three merges them, or the whole array when it
+// has none = bufferSubData; onUploadCallback after) and keeps a SHADOW of what the card holds, so a draw that reads a stale index (a range
+// dropped before it was sent) is counted. Round HOME, as the merge makes them: the long crossing and a SHORT road mostly near (F + n > N,
+// the case -5's room did not hold), each with its under copy; the cut on, the copies primed as in the game, the shipped throttle.
+//   10a THE LOAD    each mesh drawn once on its own index before the LOD's first tick, then 2 x every + 2 frames of tick + the main camera's draws
+//   10b THE ROLL-OUT  the main camera still, 40 frames of tick + its draws + a 'rollanim' camera's (every one a fallback): 0 bytes of
+//                   bufferData, 0 of bufferSubData, no stale draw
+//   10c A SLOW FLIGHT 240 frames, the main camera 0.6 m and 0.25 deg a frame (36 m/s, 15 deg/s) + rollanim's draws: 0 bufferData; no byte
+//                   sent on a frame that wrote nothing; the bytes sent no more than the indices the composes wrote (cut, layout, copy) x 4
+//   10d OUT OF VIEW  the short road not drawn over 8 composes (turns, moves), then drawn: no stale index, less than its whole buffer sent
+{ const C = R.cull, MODE4 = C.mode, EV4 = R.every, PR4 = R.prime, D2R = Math.PI / 180; C.mode = 'zero';
+  const GL = { m: new WeakMap(), bd: 0, bsd: 0, stale: 0,
+    up(A) { const bpe = A.array.BYTES_PER_ELEMENT; let d = this.m.get(A);
+      if (!d) { this.m.set(A, { v: A.version, sh: A.array.slice() }); this.bd += A.array.byteLength; A.onUploadCallback(); return; }
+      if (d.v >= A.version) return;
+      const RG = A.updateRanges;
+      if (!RG.length) { d.sh.set(A.array); this.bsd += A.array.byteLength; }
+      else { const r = RG.map(q => ({ start: q.start, count: q.count })).sort((a, b) => a.start - b.start); let u = 0;
+        for (let i = 1; i < r.length; i++) { const p = r[u], q = r[i]; if (q.start <= p.start + p.count + 1) p.count = Math.max(p.count, q.start + q.count - p.start); else r[++u] = q; }
+        r.length = u + 1; for (const q of r) { d.sh.set(A.array.subarray(q.start, q.start + q.count), q.start); this.bsd += q.count * bpe; } A.clearUpdateRanges(); }
+      d.v = A.version; A.onUploadCallback(); },
+    draw(mesh, cam) { const g = mesh.geometry; mesh.onBeforeRender(null, null, cam, g, mesh.material, null); const A = g.index; this.up(A);
+      const d = this.m.get(A), s0 = g.drawRange.start, n = Math.min(g.drawRange.count, A.count - s0);
+      for (let k = s0; k < s0 + n; k++) if (d.sh[k] !== A.array[k]) { this.stale++; break; }
+      mesh.onAfterRender(null, null, cam, g, mesh.material, null); } };
+  R.prime = true;
+  const road = pts => { const g = P.merge(THREE, [mk(pts, 11)].map(q => ({ geo: q, order: 0 })), null)[0].geo, M = new THREE.Mesh(g, new THREE.MeshBasicMaterial()), Lr = P.roadLod(THREE, g, M), I = g.index.array, src = [], pick = [];
+    for (let t = 0; t < I.length / 3; t++) if (t % 5 === 0) { src.push(t); pick.push(I[3 * t], I[3 * t + 1], I[3 * t + 2]); }
+    const UG = new THREE.BufferGeometry(); UG.setAttribute('position', g.attributes.position); UG.setIndex(new THREE.BufferAttribute(Uint32Array.from(pick), 1));
+    const UM = new THREE.Mesh(UG, new THREE.MeshBasicMaterial()); P.roadCullUnderLink(g, UM, UG, src); return { g, M, L: Lr, UM }; };
+  const cross = road([[-3000, -200], [-1500, -60], [0, 60], [1500, 220], [3000, 300]]), short = road([[-700, -20], [300, 20]]), all = [cross, short];
+  const cam = new THREE.PerspectiveCamera(60, 16 / 9, 1, 50000), ra = new THREE.PerspectiveCamera(50, 16 / 9, 0.5, 20000); ra.name = 'rollanim';
+  const put = (x, y, z, b, d) => { cam.rotation.order = 'YXZ'; cam.position.set(x, y, z); cam.rotation.set(-d * D2R, b * D2R - Math.PI, 0); cam.updateMatrixWorld(true); };
+  const tick = () => P.roadLodTick(cam.position, true, R.near, cam);
+  const frame = (i, skip) => { tick(); for (const o of all) if (o !== skip) { GL.draw(o.M, cam); GL.draw(o.UM, cam); }
+    if (i >= 0) { const a = i * 3 * D2R; ra.position.set(cam.position.x + 40 * Math.sin(a), 32, cam.position.z + 40 * Math.cos(a)); ra.lookAt(cam.position.x, 30, cam.position.z); ra.updateMatrixWorld(true);
+      for (const o of all) if (o !== skip) { GL.draw(o.M, ra); GL.draw(o.UM, ra); } } };
+  // 10a. the load
+  for (const o of all) { GL.draw(o.M, cam); GL.draw(o.UM, cam); }
+  R.every = EVERY0; put(0, 30, 0, 90, 0); for (let i = 0; i < 2 * EVERY0 + 2; i++) frame(-1);
+  const S = short.L, Fs = S.far ? S.far.length : 0, ns = S.ch ? S.ch.reduce((a, c) => a + (c.n ? c.e - c.s : 0), 0) : 0, Ns = S.fullAttr.array.length;
+  verdict(cross.L.cut > 0 && S.cut > 0 && Fs + ns > Ns && GL.stale === 0, '10a. the load: ' + (GL.bd / 1e6).toFixed(2) + ' MB made on the card (own indices, the copies, the cut + layout buffers); the short road\'s layout F + n = ' + (Fs + ns) + ' > its N ' + Ns + ' (-5\'s room too small: its own buffer then), both roads cut (' + Math.round(cross.L.cut) + ', ' + Math.round(S.cut) + ' far triangles)');
+  // 10b. the roll-out, the main camera still
+  { const bd0 = GL.bd, bsd0 = GL.bsd, st0 = GL.stale, fb0 = C.fb; for (let i = 0; i < 40; i++) frame(i);
+    verdict(GL.bd === bd0 && GL.bsd === bsd0 && GL.stale === st0 && C.fb - fb0 >= 80, '10b. the roll-out, 40 frames, the main camera still + rollanim\'s ' + (C.fb - fb0) + ' fallback draws: ' + (GL.bd - bd0) + ' bytes of bufferData, ' + (GL.bsd - bsd0) + ' of bufferSubData, ' + (GL.stale - st0) + ' stale draws (want 0 / 0 / 0)'); }
+  // 10c. a slow flight
+  { const bd0 = GL.bd, bsd0 = GL.bsd, st0 = GL.stale, w0 = R.sent + C.laySent + C.uSent; let idle = 0, idleB = 0, frames = 0, wrote = 0;
+    for (let i = 0; i < 240; i++) { put(0.6 * i, 30, 0, 90 + 0.25 * i, 0); const b0 = GL.bsd + GL.bd, s0 = R.sent + C.laySent + C.uSent; frame(i); frames++;
+      if (R.sent + C.laySent + C.uSent === s0) { idle++; idleB += GL.bsd + GL.bd - b0; } else wrote++; }
+    const W = 4 * (R.sent + C.laySent + C.uSent - w0), B = GL.bsd - bsd0;
+    verdict(GL.bd === bd0 && idleB === 0 && B <= W + 64 && wrote > 0 && GL.stale === st0, '10c. a slow flight, ' + frames + ' frames (144 m, 60 deg) + rollanim\'s draws: ' + (GL.bd - bd0) + ' bytes of bufferData; ' + wrote + ' frames wrote, ' + idle + ' wrote nothing and sent ' + idleB + ' bytes; ' + (B / 1e3).toFixed(1) + ' KB sent for ' + (W / 1e3).toFixed(1) + ' KB written (' + (B / Math.max(1, frames) / 1e3).toFixed(2) + ' KB a frame); ' + (GL.stale - st0) + ' stale draws'); }
+  // 10d. the short road out of view (three's frustum culls its mesh) over 8 composes, then drawn
+  { const st0 = GL.stale; for (let i = 0; i < 8; i++) { put(144 + 45 * i, 30, 0, 150 + 25 * i, 0); frame(-1, short); }
+    put(144 + 45 * 8, 30, 0, 150, 0); frame(-1, short); const b0 = GL.bsd, d0 = GL.bd; GL.draw(short.M, cam); GL.draw(short.UM, cam); const sent = GL.bsd - b0, whole = short.L.attr.array.byteLength + short.UM.geometry.index.array.byteLength;
+    verdict(GL.stale === st0 && GL.bd === d0 && sent < whole, '10d. the short road undrawn over 8 composes (turns + 45 m moves), then drawn: ' + (GL.stale - st0) + ' stale draws (every range written while it was out of view sent), ' + (sent / 1e3).toFixed(1) + ' KB sent for it, under its whole buffers (' + (whole / 1e3).toFixed(1) + ' KB), no buffer made'); }
+  R.prime = PR4; C.mode = MODE4; R.every = EV4; }
 
 console.log('GATE ROADLOD: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
