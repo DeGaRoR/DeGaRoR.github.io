@@ -55,7 +55,34 @@ d5989519e  hp-test-3: merge perf-aerostep-3 (2e118528d)  PASS
     ok     Twin bush hauler: the circuit completes
     ok     Twin bush hauler: full stop inside 700 s
     GATE ARCHETYPES: PASS
-612192425  hp-test-3: merge width-1-3 (fe7c6c7bc, STOL record re-taken)  RUNNING
+612192425  hp-test-3: merge width-1-3 (fe7c6c7bc, STOL record re-taken)  PASS
+    Twin bush hauler: flies the DRAWN tail
+    ok     Twin bush hauler: clamp did not bite the declared span
+    ok     Twin bush hauler: clamp did not bite the declared chord
+    ok     Twin bush hauler: the shakedown clears it for a circuit
+    ok     Twin bush hauler: no NaN in flight
+    ok     Twin bush hauler: the circuit completes
+    ok     Twin bush hauler: full stop inside 700 s
+    GATE ARCHETYPES: PASS
+7a4bed598  hp-test-3: merge a0-sound-lab-1 (b9c44f56b)  PASS
+    Twin bush hauler: flies the DRAWN tail
+    ok     Twin bush hauler: clamp did not bite the declared span
+    ok     Twin bush hauler: clamp did not bite the declared chord
+    ok     Twin bush hauler: the shakedown clears it for a circuit
+    ok     Twin bush hauler: no NaN in flight
+    ok     Twin bush hauler: the circuit completes
+    ok     Twin bush hauler: full stop inside 700 s
+    GATE ARCHETYPES: PASS
+90a50484c  hp-test-3: merge engrows-1 (9aaa36142, WS-425/426; its STOL floats record supers  FAIL
+    Twin bush hauler: flies the DRAWN tail
+    ok     Twin bush hauler: clamp did not bite the declared span
+    ok     Twin bush hauler: clamp did not bite the declared chord
+    ok     Twin bush hauler: the shakedown clears it for a circuit
+    ok     Twin bush hauler: no NaN in flight
+    FAIL   Twin bush hauler: the circuit completes — capsized
+    FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s
+    GATE ARCHETYPES: FAIL (2)
+45573ee66  hp-test-3: merge reds-hp3-1 (f020d5a3b: DMGFABRIC re-pinned to AEROSTEP with its  RUNNING
     Twin bush hauler: flies the DRAWN tail
     ok     Twin bush hauler: clamp did not bite the declared span
     ok     Twin bush hauler: clamp did not bite the declared chord
