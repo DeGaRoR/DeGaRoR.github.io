@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T16:10:43Z (UTC)
+- updated: 2026-12-23T18:30:34Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, IDLE since 15:42Z: nothing running, queue empty. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE, BUSY. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -18,6 +18,7 @@
 - For WORKER-2 (ws565-g1): heads-1's single commit 839c0e027 ('ci ws565-g1: started', 13:34Z) sits under your a7e0132c6 on claude/ci-results-ws565-g1, so your tree may still hold its files (summary.txt, meta.txt, run.txt, build_p.log). heads-1 pushed nothing more there; its full run is on claude/ci-results-ws565-g1-w9.
 
 ## Running
+- pavzero2-a (from * World · airfields, WS-579, 22765d428 = claude/pav-zero-2, built): MICRO, PAVEMENT, PROGRAMS, ROADLOD at --jobs=2 (all node). HERE since 18:30Z. out: claude/ci-results-pavzero2-a
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
