@@ -1,0 +1,27 @@
+archae cartow rc=0
+  11.5 LIFT-OFF 17.1 m/s, 63 m from the start
+  49.4 BREAK x2 (total 2) agl 222.3 V 20.8 gPeak 1.5 first {"beam":46,"cls":"fus","t":51.3545000004245,"seam":null,"grp":-1,"how":"kink"}
+  49.4 CRASHED: a fus member broke at 51.36666666709157
+AOA PEAK on the line: 72% of the stall AoA at t 11.5 s, agl 1 m, V 17.1 m/s (1.50 Vs), pitch 3 deg, line 0.60 kN
+END archae cartow: phase ROLL, outcome null; at HOME (334 m from its centre), surface 5, wet ?; breaks 2, yields 42844, crashed true (a fus member broke), gPeak 1.5; glider -; landing -; phases 
+archae winch rc=0
+  35.1 LIFT-OFF 16.3 m/s, 422 m from the start
+  74.9 RELEASED 61 m (the top of the launch (the back-release: the line 70° up)), line max 0.84 kN
+AOA PEAK on the line: 90% of the stall AoA at t 51.4 s, agl 38 m, V 12.5 m/s (1.09 Vs), pitch 11 deg, line 0.28 kN
+END archae winch: phase STOPPED, outcome completed; at w2 (1092 m from its centre), surface 5, wet ?; breaks 0, yields 7502, crashed false, gPeak 1.5; glider -; landing OFF  sink 0.38; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+ls4 cartow rc=0
+  30.2 LIFT-OFF 28.1 m/s, 314 m from the start
+  79.5 RELEASED 364 m (the top of the launch (the line 65 deg up)), line max 3.73 kN
+AOA PEAK on the line: 71% of the stall AoA at t 30.2 s, agl 1 m, V 28.1 m/s (1.25 Vs), pitch 9 deg, line 0.45 kN
+END ls4 cartow: phase ROLLOUT, outcome null; at HOME (701 m from its centre), surface 11, wet ?; breaks 0, yields 0, crashed false, gPeak 1.7; glider Jolene AFB 02/20 burn>downwind>base>final; landing OFF  sink 0.36; phases CLIMB>GLIDE>FLARE>ROLLOUT
+ls4 winch rc=0
+   5.4 LIFT-OFF 29.9 m/s, 63 m from the start
+  30.6 RELEASED 370 m (the top of the launch (the back-release: the line 70° up)), line max 6.22 kN
+AOA PEAK on the line: 74% of the stall AoA at t 10.1 s, agl 28 m, V 33.5 m/s (1.49 Vs), pitch 30 deg, line 3.96 kN
+END ls4 winch: phase STOPPED, outcome completed; at w2 (448 m from its centre), surface 12, wet ?; breaks 0, yields 0, crashed false, gPeak 1.4; glider Jolene AFB 02/20 burn>downwind>base>final; landing OFF  sink 0.36; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+winch card rc=1
+FAIL RUNNER    the LS4 (one wheel, let down on a tip) on the cable: the hand at the tip 41 N at most (without the runner 0); the bank on the ground run 0.4 deg settled, 1.6 as the runner lets go at 6 m/s (without: 1.2), 2.4 at most (without
+GATE WINCH: FAIL
+winch master rc=1
+FAIL PERF      the glider's frame 9.404 ms without the line, 15.004 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
+GATE WINCH: FAIL

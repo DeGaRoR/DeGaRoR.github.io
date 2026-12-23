@@ -1,0 +1,9 @@
+HEAD 848e68ccbc805f338a4935297181498afb0a5d89
+start 2026-12-22T23:57:07Z
+build: build exit 0, never committed; build 1f107c9fcb75
+end 2026-12-23T00:54:14Z
+HEAD check: match
+ref 848e68ccb (origin/claude/gliders-wip); node tools/build.js in the throwaway worktree (never committed; build.log)
+master side: worktree of origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, built there too (never committed); put at $scratchpad/wm_fix5 in place of /tmp/wm (the session's temp files go in its scratchpad)
+cmd (from flyDiy/, nice 5): mkdir -p ci/gliders-fix5 && for p in archae ls4; do for m in cartow winch; do timeout 900 node tools/glider_probe.js $p $m w23 --T=600 --trace --dt=2 > ci/gliders-fix5/${p}_$m.log 2>&1; echo "$p $m rc=$?"; grep -E "BREAK|RELEASED|LIFT|AOA PEAK|END|CRASH" ci/gliders-fix5/${p}_$m.log | head -6 | cut -c1-260; done; done; timeout 900 node tools/_winch_check.js > ci/gliders-fix5/winch_card.log 2>&1; echo "winch card rc=$?"; grep -E "PASS|FAIL" ci/gliders-fix5/winch_card.log | cut -c1-240; git worktree add -q /tmp/claude-0/s/667929134728/scratchpad/wm_fix5 origin/master && (cd /tmp/claude-0/s/667929134728/scratchpad/wm_fix5/flyDiy && node tools/build.js >/dev/null && timeout 900 node tools/_winch_check.js) > ci/gliders-fix5/winch_master.log 2>&1; echo "winch master rc=$?"; grep -E "PASS|FAIL" ci/gliders-fix5/winch_master.log | cut -c1-240
+nproc 4; node v22.23.5; the machine's load stayed about 9-10 on 4 CPUs (pl-aero-g1 and other jobs ran beside it)
