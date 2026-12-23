@@ -1,4 +1,4 @@
-COUNTS 80 PASS / 10 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 353 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 85 PASS / 11 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 347 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -243,12 +243,21 @@ VEHICLE          line15  PASS
     GATE VEHICLE: PASS
 DRIVE-TRIP       line15  PASS
     GATE DRIVE-TRIP: PASS
-TOW              line16  PENDING (line running)
-TRAILER          line16  PENDING (line running)
-STABILATOR       line16  PENDING (line running)
-WINCH            line16  PENDING (line running)
-DEFAULT          line16  PENDING (line running)
-HONEST           line16  PENDING (line running)
+TOW              line16  FAIL
+    [shard 0/3] GATE TOW: FAIL
+    [shard 1/3] GATE TOW: PASS
+    [shard 2/3] GATE TOW: PASS
+    row: FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+TRAILER          line16  PASS
+    GATE TRAILER: PASS
+STABILATOR       line16  PASS
+    GATE STABILATOR: PASS
+WINCH            line16  PASS
+    GATE WINCH: PASS
+DEFAULT          line16  PASS
+    GATE DEFAULT: PASS
+HONEST           line16  PASS
+    GATE HONEST: PASS
 WEIGHT           line17  PENDING
 DRAG             line17  PENDING
 BIPLANE          line17  PENDING
