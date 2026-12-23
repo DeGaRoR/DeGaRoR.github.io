@@ -1,10 +1,11 @@
-PARTIAL - pl-aero-g1, ref bb1d86b64f6341f22e14b76aed957cee148b364b (claude/perf-aerostep-1, built), core tier (456 gates). Rerun batches done: 7 of 10.
+PARTIAL - pl-aero-g1, ref bb1d86b64f6341f22e14b76aed957cee148b364b (claude/perf-aerostep-1, built), core tier (456 gates). Rerun batches done: 8 of 10.
 The first run (2026-12-22T06:31:54Z, node tools/run_gates.js --no-build --jobs=2 --verbose) was KILLED by a container restart at 01:53:30Z at 463/507 jobs; run_gates prints a gate only in list order, so only its first 56 gates got their output. The other 400 core gates are rerun in registry order, 10 batches of 40: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=<40 ids> (batch 00 was killed once more by a 2nd restart at ~02:27Z at 5/58 jobs, no verdict, and restarted).
 Verdicts: from each gate's own 'GATE <ID>:' lines (one per shard). Incidents during batch 00 (02:29-05:06Z): the disk was full 03:48-03:57Z and the kernel OOM-killed one process at ~04:42Z (other jobs ran beside it); batch 00's log holds no ENOSPC, 'no space left', SIGKILL or heap-out-of-memory line, and every one of its 40 gates printed GATE lines.
 Batch 02 (06:36-09:41Z) ran while the kernel OOM-killed processes three times (~04:42Z was before it; 08:19-08:27Z and ~08:3xZ during it; one victim was a DERIVED child of another job running beside it). In batch 02's log every one of its 40 gates printed GATE lines; each count-less FAIL has its own FAIL check rows and '(exit code 1)'; the log holds no 'spawn error', 'exit code null', SIGKILL or heap-out-of-memory line. Batch 01's DMGGEAR has no verdict: '[spawn error] ETIMEDOUT after 1800000 ms' (run_gates' own per-gate limit); it is rerun alone at the end.
-Batch 03 (09:41-10:29Z) ran beside another job's DERIVED (~6 GB a plane) and the machine reached 13 of 15 GB at ~09:59Z. Seven of its gates printed 'GATE <ID>: FAIL' only because their child processes were killed: their rows read 'exit null', 'the child failed (null)' or 'signal SIGKILL', and STRIPINC printed no GATE line at all ('(exit code null)'). These are NO VERDICT, not FAIL, and are counted so in the totals: ROUNDTRIP HOUSEWORKER PAVEXACT STRIPWORKER STRIPINC PATCHWORKER COMPSTEPS. (ROUNDTRIP's fourth row, G3649 'FLYDIY_FL2.on undefined', is a real check row; the gate is still rerun whole.) Each is rerun alone at the end, with nothing heavy beside it; that other job's DERIVED has since moved to a helper machine.
-Timing: every batch ran at --jobs=2 on 4 CPUs, often beside other jobs' probes (load 4-6). Gates that measure wall time (FRAMECOST in batch 02, BENCHTIME in batch 05: '8622 ms', '11158 ms' against <= 8000) read that load as well; their FAIL rows are given as printed.
+Batch 03 (09:41-10:29Z) ran beside another job's DERIVED (~6 GB a plane) and the machine reached 13 of 15 GB at ~09:59Z. Seven of its gates printed 'GATE <ID>: FAIL' only because their child processes were killed: their rows read 'exit null', 'the child failed (null)' or 'signal SIGKILL', and STRIPINC printed no GATE line at all ('(exit code null)'). These are NO VERDICT, not FAIL, and are counted so in the totals: ROUNDTRIP HOUSEWORKER PAVEXACT STRIPWORKER STRIPINC PATCHWORKER COMPSTEPS RWYTREES. (ROUNDTRIP's fourth row, G3649 'FLYDIY_FL2.on undefined', is a real check row; the gate is still rerun whole.) Each is rerun alone at the end, with nothing heavy beside it; that other job's DERIVED has since moved to a helper machine.
+Timing: every batch ran at --jobs=2 on 4 CPUs, often beside other jobs' probes (load 4-6). Gates that measure wall time (FRAMECOST in batch 02, BENCHTIME in batch 05: '8622 ms', '11158 ms' against <= 8000; in batch 07 HITBOX '233 ms against 170 ms' and SNOWMUDFX 'p99 1886 us' / 'p99 3841 us' against under 1 ms) read that load as well; their FAIL rows are given as printed.
 Batch 06: BRAKEDRAW prints 183 lines starting 'FAIL' inside its own section '5. the self-test: each broken copy of _gear_gen.js red' - the deliberately broken copies it expects red ('SELFTEST: 7/7 mutants red'); its GATE line is 'GATE BRAKEDRAW: PASS'. Those self-test lines are left out of the FAIL rows below (they are in rerun/b06.log).
+Batch 07 (13:38-15:05Z): RWYTREES ran in 5 shards; shards 0, 2, 3 and 4 print 'GATE RWYTREES: PASS', shard 1/5 printed '[spawn error] ETIMEDOUT after 1800000 ms' and '(exit code null)' (run_gates' own per-shard limit), then '(shard partition disagrees: 1/5 none 1/5 1/5 1/5 - a heavy job was dropped or flown twice)'. RWYTREES is NO VERDICT and is rerun alone at the end.
 Batch 01: PHONETAP's two FAIL rows say 'the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device ...))' - this cloud machine has no GPU, only SwiftShader; the gate's verdict is given as printed.
 
 == FIRST RUN, 56 gates
@@ -359,10 +360,52 @@ WATERRAMP	PASS
 PIERS	PASS
 SCENERYED	FAIL (1)
 
+== RERUN batch 07 (2026-12-23T13:38:36Z .. end 2026-12-23T15:05:30Z); run_gates' last line: BATTERY: FAIL — never deliver red.
+PATCHFAR	PASS
+GROUNDBOX	PASS
+PREMRASTER	FAIL
+PREMCOOK	FAIL
+COOKRETRY	PASS
+TARR	PASS
+BC7	PASS
+TOWNKIT	PASS
+KITHOST	PASS
+CITYHOST	PASS
+METKIT	PASS
+CITYCOOK	PASS
+PARKED	PASS
+FLOWNBAKE	PASS
+OBSTACLE	FAIL
+HITBOX	FAIL
+HYDRODYN	PASS
+WATER	PASS
+DRYHULL	PASS
+DUST	PASS
+SNOWMUDFX	FAIL (2)
+SINKVIS	PASS
+MUDCOAT	PASS
+DEPOSITCOST	PASS
+MIRROWN	PASS
+HULLOVER	PASS
+MUDDEPOSIT	PASS
+GFXLOOK	PASS
+WHEELSIZE	PASS
+ROUGHWHEEL	PASS
+MUDLADDER	PASS
+WATERDAMP	PASS
+WETFX	PASS
+PAVEMENT	PASS
+MICRO	FAIL
+AFB0220	PASS
+RWYTREES	4 x PASS
+COVERBOOT	PASS
+ROCKMAP	PASS
+ROCKDARK	PASS
+
 == TOTALS so far
-     48 FAIL
-      8 NO VERDICT
-    280 PASS
+     54 FAIL
+      9 NO VERDICT
+    313 PASS
 
 == FAIL rows, word for word
 -- first run
@@ -594,6 +637,14 @@ SCENERYED	FAIL (1)
   [BENCHTIME]   FAIL   cessna172r_2026-11-08: the wing loading, computed, in 11158 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
 -- batch 06
   [SCENERYED]   ! 20b ...and with Metlakatla put back under 2500 ms (3168 ms, 442 plots; 3.95 s before G3081 on the flight world)
+-- batch 07
+  [PREMRASTER] FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+  [PREMCOOK]   FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+  [OBSTACLE]   FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.57 m/s into / off the wall; along its face 0.55 m/s, reported)
+  [HITBOX]   FAIL arch:jodel e: the spec shape costs less than the raster it replaces  (233 ms against 170 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)
+  [SNOWMUDFX] FAIL E the cost on mud: the frame's simulation p99 under 1 ms (node), the batch within the pools - median 53 us, p99 1886 us, 606 instances
+  [SNOWMUDFX]   FAIL E the cost on powder: the frame's simulation p99 under 1 ms (node), the batch within the pools - median 90 us, p99 3841 us, 314 instances
+  [MICRO] FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
 
 == batches
   batch 00: CLOUD,RADIALDIV,PILOTACT,TAXICLEAR,ALTIPORT,GLIDE,UNIFY,PLAN,LINEUP,SLOPE,SPAWNSEAT,SIMWORKER-START,ONEWAYLAND,TAILWHEEL,LEAVES,MONOWHEEL,HUB,NACELLE,LIGHTWING,RODROW,ULTRALIGHT,ENGINELESS,WATERTANK,FLIGHTQ,SAILPLANE,PROFILE,DESTTO,FINALCLEAR,ROUTE,VEHICLE,DRIVE-TRIP,TOW,TRAILER,STABILATOR,WINCH,DEFAULT,HONEST,WEIGHT,DRAG,BIPLANE - done
@@ -603,6 +654,6 @@ SCENERYED	FAIL (1)
   batch 04: BUILD,SKINMAT,TAILSKIN,LIVERYREACH,LIVERY,LIVERYFRAME,STICKERFIT,LIVERYSET,LIVERYTEXT,LIVERYSTICKERS,LIVERYSTROKE,LIVERY10,WEATHER,SURF,LIGHT,CABINLAMP,EDBUGS,GARAGEBUGS,GARAGEBUGS-PAGE,BETA,HISTORY,PRECISE,BUGPILL,GARAGETAPS,REFLOCK,FIT,HANDLE,PILLAR,FITMANUAL,RAYINDEX,INSTANT,DERIVED,PANELGEAR,SHEDSHADOW,ROOMMERGE,HANGARVIEW,GARAGEVIEW,HINGE,CLIP,WINGSPLIT - done
   batch 05: CAGEFIT,FRAMES,KNIFE,INTERIORCUT,BUGBATCH,DRAFTING,QSPARITY,QSCUT,WORKBENCH,COMMITHYGIENE,QUADWIN,FIN,COWL,NACLAG,ENGMESH,JOIN,GEOPARITY,WINGROWS,TIPROW,DESIGNCHECK,PROPCLEAR,SPECFIX,JOINPARITY,CREWLOAD,CREWSEATS,CREWSYM,ENGINE,ENGID,ENGINEDIALS,STARTER,FLOATKIT,SAVE,BENCH,BENCHTIME,BENCHREPORT,CGBAND,AIDS,COOL,SIMWORKER,SHEETWORKER - done
   batch 06: POSEBACK,APHONEST,WS087,WS109,GEAR,BRAKEDRAW,RETRACT,HOUSE,LODS,VILLAGE,BAY,BEACON,PARTS,ENGUNITS,SHOULDER,DESIGN,SPITFIX,NEWPLANE,FLEET,STARTCHOOSER,VIEW,STRUT,STRUTOPT,WIRES,PROPFIT,IDLEPROP,DRAGROWS,REF,BLUEPRINT,REFBLOCK,SITE,HONESTY,PREMISES,BLDLIGHT,PARKING,FENCES,ROCKS,WATERRAMP,PIERS,SCENERYED - done
-  batch 07: PATCHFAR,GROUNDBOX,PREMRASTER,PREMCOOK,COOKRETRY,TARR,BC7,TOWNKIT,KITHOST,CITYHOST,METKIT,CITYCOOK,PARKED,FLOWNBAKE,OBSTACLE,HITBOX,HYDRODYN,WATER,DRYHULL,DUST,SNOWMUDFX,SINKVIS,MUDCOAT,DEPOSITCOST,MIRROWN,HULLOVER,MUDDEPOSIT,GFXLOOK,WHEELSIZE,ROUGHWHEEL,MUDLADDER,WATERDAMP,WETFX,PAVEMENT,MICRO,AFB0220,RWYTREES,COVERBOOT,ROCKMAP,ROCKDARK - running
-  batch 08: IMPHOLD,NOCONES,TREESHEETS,IMPSHARE,LIFE,FLOATS,WIPLINE,HULL,FLOATSCLASSIC,PETRELTRIM,FLOATLETTERS,PLANEFICHE,WINGSTRUCT,PLAYER,GAMEPREM,WS156,STORAGE,STOREDRAW,ACCEPT,POD,PODEDITOR,DMGPOD,CONTRACTS,MISSIONS,PERFBENCH,PROJECTS,STORYPACK,TUTORWALK,MISSIONPROPS,MISSIONLIVE,STAGES,STORY,TUTORLOCK,CANDIDATES,CERTGATES,NAMES,ROUTES,TECH,ECON,PRICE - pending
+  batch 07: PATCHFAR,GROUNDBOX,PREMRASTER,PREMCOOK,COOKRETRY,TARR,BC7,TOWNKIT,KITHOST,CITYHOST,METKIT,CITYCOOK,PARKED,FLOWNBAKE,OBSTACLE,HITBOX,HYDRODYN,WATER,DRYHULL,DUST,SNOWMUDFX,SINKVIS,MUDCOAT,DEPOSITCOST,MIRROWN,HULLOVER,MUDDEPOSIT,GFXLOOK,WHEELSIZE,ROUGHWHEEL,MUDLADDER,WATERDAMP,WETFX,PAVEMENT,MICRO,AFB0220,RWYTREES,COVERBOOT,ROCKMAP,ROCKDARK - done
+  batch 08: IMPHOLD,NOCONES,TREESHEETS,IMPSHARE,LIFE,FLOATS,WIPLINE,HULL,FLOATSCLASSIC,PETRELTRIM,FLOATLETTERS,PLANEFICHE,WINGSTRUCT,PLAYER,GAMEPREM,WS156,STORAGE,STOREDRAW,ACCEPT,POD,PODEDITOR,DMGPOD,CONTRACTS,MISSIONS,PERFBENCH,PROJECTS,STORYPACK,TUTORWALK,MISSIONPROPS,MISSIONLIVE,STAGES,STORY,TUTORLOCK,CANDIDATES,CERTGATES,NAMES,ROUTES,TECH,ECON,PRICE - running
   batch 09: WEARTAB,WEARPRICE,PROCURE,SNAPSHOTS,FREIGHT,PILOTS,NODUMMY,HANGAR,DERELICT,ENERGYBASE,ENERGY,TANKMOUNT,TANKBAYS,RPM,ENGTORQUE,HEADING,PANEL,DASH,ELEC,GPSFACE,WORLD,HYDRO,BIOME,SETTLE,AERO,PAGERIG,FLEX,LOAD,WINGFLEX,LINKFLEX,MOUNT,ENGCONFIG,ENGDRAWN,AUDIOENG,OBSTFRAME,SCENES,STRIPGROUND,GENPAIRS,BUILT,LAZY - pending
