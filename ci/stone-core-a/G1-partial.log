@@ -146,3 +146,123 @@
 [run_gates] 3/214 jobs done · running DMGDRIVE 535 s
 [run_gates] 3/214 jobs done · running DMGDRIVE 565 s
 [run_gates] 3/214 jobs done · running DMGDRIVE 595 s
+[run_gates] 3/214 jobs done · running DMGDRIVE 625 s
+[run_gates] 3/214 jobs done · running DMGDRIVE 655 s
+[run_gates] 3/214 jobs done · running DMGDRIVE 685 s
+[run_gates] 3/214 jobs done · running DMGDRIVE 715 s
+[run_gates] 3/214 jobs done · running DMGDRIVE 745 s
+[run_gates] 3/214 jobs done · running DMGDRIVE 775 s
+[run_gates] 3/214 jobs done · running DMGDRIVE 806 s
+[run_gates] 4/214 jobs done · running DMGWALL 20 s
+[run_gates] 4/214 jobs done · running DMGWALL 50 s
+[run_gates] 4/214 jobs done · running DMGWALL 81 s
+[run_gates] 4/214 jobs done · running DMGWALL 111 s
+[run_gates] 4/214 jobs done · running DMGWALL 141 s
+[run_gates] 4/214 jobs done · running DMGWALL 171 s
+[run_gates] 4/214 jobs done · running DMGWALL 201 s
+[run_gates] 4/214 jobs done · running DMGWALL 231 s
+[run_gates] 4/214 jobs done · running DMGWALL 261 s
+[run_gates] 4/214 jobs done · running DMGWALL 291 s
+[run_gates] 4/214 jobs done · running DMGWALL 321 s
+[run_gates] 4/214 jobs done · running DMGWALL 351 s
+[run_gates] 4/214 jobs done · running DMGWALL 381 s
+[run_gates] 4/214 jobs done · running DMGWALL 411 s
+[run_gates] 4/214 jobs done · running DMGWALL 441 s
+[run_gates] 4/214 jobs done · running DMGWALL 471 s
+[run_gates] 4/214 jobs done · running DMGWALL 501 s
+[run_gates] 4/214 jobs done · running DMGWALL 531 s
+[run_gates] 5/214 jobs done · running DMGSCAR 6 s
+[run_gates] 5/214 jobs done · running DMGSCAR 36 s
+[run_gates] 5/214 jobs done · running DMGSCAR 66 s
+[run_gates] 5/214 jobs done · running DMGSCAR 96 s
+[run_gates] 5/214 jobs done · running DMGSCAR 126 s
+[run_gates] 5/214 jobs done · running DMGSCAR 156 s
+[run_gates] 5/214 jobs done · running DMGSCAR 186 s
+[run_gates] 5/214 jobs done · running DMGSCAR 216 s
+[run_gates] 5/214 jobs done · running DMGSCAR 246 s
+[run_gates] 5/214 jobs done · running DMGSCAR 276 s
+[run_gates] 5/214 jobs done · running DMGSCAR 306 s
+[run_gates] 5/214 jobs done · running DMGSCAR 336 s
+[run_gates] 5/214 jobs done · running DMGSCAR 366 s
+[run_gates] 5/214 jobs done · running DMGSCAR 396 s
+[run_gates] 5/214 jobs done · running DMGSCAR 426 s
+[run_gates] 5/214 jobs done · running DMGSCAR 456 s
+[run_gates] 5/214 jobs done · running DMGSCAR 486 s
+[run_gates] 5/214 jobs done · running DMGSCAR 516 s
+[run_gates] 5/214 jobs done · running DMGSCAR 546 s
+[run_gates] 5/214 jobs done · running DMGSCAR 576 s
+[run_gates] 5/214 jobs done · running DMGSCAR 606 s
+[run_gates] 5/214 jobs done · running DMGSCAR 636 s
+[run_gates] 5/214 jobs done · running DMGSCAR 666 s
+[run_gates] 5/214 jobs done · running DMGSCAR 696 s
+[run_gates] 5/214 jobs done · running DMGSCAR 726 s
+[run_gates] 5/214 jobs done · running DMGSCAR 756 s
+[run_gates] 5/214 jobs done · running DMGSCAR 786 s
+[run_gates] 5/214 jobs done · running DMGSCAR 816 s
+[run_gates] 5/214 jobs done · running DMGSCAR 846 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 3 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 33 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 63 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 94 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 124 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 154 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 184 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 214 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 244 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 274 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 304 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 334 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 364 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 394 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 424 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 454 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 484 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 514 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 544 s
+[run_gates] 6/214 jobs done · running TAILWHEEL 574 s
+[run_gates] 7/214 jobs done · running MONOWHEEL 29 s
+[run_gates] 7/214 jobs done · running MONOWHEEL 60 s
+[run_gates] 7/214 jobs done · running MONOWHEEL 90 s
+[run_gates] 7/214 jobs done · running MONOWHEEL 120 s
+[run_gates] 7/214 jobs done · running MONOWHEEL 150 s
+[run_gates] 7/214 jobs done · running MONOWHEEL 180 s
+[run_gates] 7/214 jobs done · running MONOWHEEL 210 s
+[run_gates] 8/214 jobs done · running FINALCLEAR 1 s, PHONETRIP 1 s
+[run_gates] 8/214 jobs done · running FINALCLEAR 31 s, PHONETRIP 31 s
+[run_gates] 8/214 jobs done · running FINALCLEAR 61 s, PHONETRIP 61 s
+[run_gates] 8/214 jobs done · running FINALCLEAR 91 s, PHONETRIP 91 s
+[run_gates] 9/214 jobs done · running PHONETRIP 121 s, ROUNDTRIP 29 s
+[run_gates] 9/214 jobs done · running PHONETRIP 151 s, ROUNDTRIP 59 s
+[run_gates] 9/214 jobs done · running PHONETRIP 181 s, ROUNDTRIP 89 s
+[run_gates] 9/214 jobs done · running PHONETRIP 211 s, ROUNDTRIP 119 s
+[run_gates] 9/214 jobs done · running PHONETRIP 241 s, ROUNDTRIP 149 s
+[run_gates] 9/214 jobs done · running PHONETRIP 271 s, ROUNDTRIP 179 s
+[run_gates] 9/214 jobs done · running PHONETRIP 301 s, ROUNDTRIP 209 s
+[run_gates] 9/214 jobs done · running PHONETRIP 331 s, ROUNDTRIP 239 s
+[run_gates] 10/214 jobs done · running ROUNDTRIP 269 s, FLIGHTSCRIPT 16 s
+[run_gates] 10/214 jobs done · running ROUNDTRIP 299 s, FLIGHTSCRIPT 46 s
+[run_gates] 10/214 jobs done · running ROUNDTRIP 329 s, FLIGHTSCRIPT 76 s
+[run_gates] 10/214 jobs done · running ROUNDTRIP 359 s, FLIGHTSCRIPT 106 s
+[run_gates] 10/214 jobs done · running ROUNDTRIP 389 s, FLIGHTSCRIPT 136 s
+[run_gates] 10/214 jobs done · running ROUNDTRIP 420 s, FLIGHTSCRIPT 166 s
+[run_gates] 10/214 jobs done · running ROUNDTRIP 450 s, FLIGHTSCRIPT 196 s
+[run_gates] 10/214 jobs done · running ROUNDTRIP 480 s, FLIGHTSCRIPT 226 s
+[run_gates] 10/214 jobs done · running ROUNDTRIP 510 s, FLIGHTSCRIPT 256 s
+[run_gates] 10/214 jobs done · running ROUNDTRIP 540 s, FLIGHTSCRIPT 286 s
+[run_gates] 10/214 jobs done · running ROUNDTRIP 570 s, FLIGHTSCRIPT 316 s
+[run_gates] 10/214 jobs done · running ROUNDTRIP 600 s, FLIGHTSCRIPT 346 s
+[run_gates] 10/214 jobs done · running ROUNDTRIP 630 s, FLIGHTSCRIPT 376 s
+[run_gates] 10/214 jobs done · running ROUNDTRIP 660 s, FLIGHTSCRIPT 406 s
+[run_gates] 10/214 jobs done · running ROUNDTRIP 690 s, FLIGHTSCRIPT 436 s
+[run_gates] 10/214 jobs done · running ROUNDTRIP 720 s, FLIGHTSCRIPT 466 s
+[run_gates] 10/214 jobs done · running ROUNDTRIP 750 s, FLIGHTSCRIPT 496 s
+[run_gates] 11/214 jobs done · running ROUNDTRIP 780 s, RADIALDIV 26 s
+[run_gates] 11/214 jobs done · running ROUNDTRIP 810 s, RADIALDIV 56 s
+[run_gates] 11/214 jobs done · running ROUNDTRIP 840 s, RADIALDIV 86 s
+[run_gates] 11/214 jobs done · running ROUNDTRIP 870 s, RADIALDIV 116 s
+[run_gates] 11/214 jobs done · running ROUNDTRIP 900 s, RADIALDIV 146 s
+[run_gates] 11/214 jobs done · running ROUNDTRIP 930 s, RADIALDIV 176 s
+[run_gates] 11/214 jobs done · running ROUNDTRIP 960 s, RADIALDIV 206 s
+[run_gates] 11/214 jobs done · running ROUNDTRIP 990 s, RADIALDIV 236 s
+[run_gates] 11/214 jobs done · running ROUNDTRIP 1020 s, RADIALDIV 266 s
+[run_gates] 11/214 jobs done · running ROUNDTRIP 1050 s, RADIALDIV 296 s
