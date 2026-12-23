@@ -1,5 +1,17 @@
-UISMOKE PENDING (not run yet)
-UISMOKE-PHONE PENDING (not run yet)
-UISMOKE-PHONEFLY PENDING (not run yet)
-PHONEBENCH PENDING (not run yet)
-PHONELAND PENDING (not run yet)
+DONE pl-fly-1 (FORK-FLY): FLYHAND FAIL (2); UISMOKE PASS; UISMOKE-PHONE PASS; UISMOKE-PHONEFLY PASS; PHONEBENCH PASS; PHONELAND PASS
+
+ref 43257790944b5b925c5c280651c17faa85d3bc46 (claude/perf-flyload-1), built here (node tools/build.js, uncommitted, never pushed). _flyhand_check.js's FULL stdout is in run.log (lines from '##### _flyhand_check.js'); then run_gates --jobs=2 on the 5 gates. Browser gates on SwiftShader here (PHONEBENCH ran its own stub stats; no real-GPU frame times).
+
+== _flyhand_check.js: GATE line and every FAIL row, word for word:
+  FAIL its boot snapshot is the garage's (hit 0, inputs differ, parts that differ: census)
+  FAIL IDENTITY: the garage's record is the field page's own capture (be5c361f6f17f78bb4e9 / 0398961dd78421051d14)
+  GATE FLYHAND: FAIL (2)
+  ##### _flyhand_check.js exit 1
+
+== run_gates: each gate's own GATE line:
+  GATE UISMOKE: PASS
+  GATE UISMOKE-PHONE: PASS
+  GATE UISMOKE-PHONEFLY: PASS
+  GATE PHONEBENCH: PASS
+  GATE PHONELAND: PASS
+  red rows in the run_gates part: 15
