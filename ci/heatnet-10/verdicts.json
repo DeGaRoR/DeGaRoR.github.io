@@ -2666,32 +2666,62 @@
  {
   "id": "GARAGEVIEW",
   "line": 42,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE GARAGEVIEW: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HINGE",
   "line": 42,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HINGE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CLIP",
   "line": 42,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CLIP: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WINGSPLIT",
   "line": 42,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WINGSPLIT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CAGEFIT",
   "line": 42,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CAGEFIT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "FRAMES",
   "line": 42,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FRAMES: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "KNIFE",

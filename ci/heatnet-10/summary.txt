@@ -1,4 +1,4 @@
-COUNTS 217 PASS / 28 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 197 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 223 PASS / 28 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 191 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -656,12 +656,18 @@ ROOMMERGE        line41  PASS
     GATE ROOMMERGE: PASS
 HANGARVIEW       line41  PASS
     GATE HANGARVIEW: PASS
-GARAGEVIEW       line42  PENDING
-HINGE            line42  PENDING
-CLIP             line42  PENDING
-WINGSPLIT        line42  PENDING
-CAGEFIT          line42  PENDING
-FRAMES           line42  PENDING
+GARAGEVIEW       line42  PASS
+    GATE GARAGEVIEW: PASS
+HINGE            line42  PASS
+    GATE HINGE: PASS
+CLIP             line42  PASS
+    GATE CLIP: PASS
+WINGSPLIT        line42  PASS
+    GATE WINGSPLIT: PASS
+CAGEFIT          line42  PASS
+    GATE CAGEFIT: PASS
+FRAMES           line42  PASS
+    GATE FRAMES: PASS
 KNIFE            line43  PENDING
 INTERIORCUT      line43  PENDING
 BUGBATCH         line43  PENDING
