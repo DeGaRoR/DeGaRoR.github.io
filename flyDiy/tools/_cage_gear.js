@@ -3321,20 +3321,26 @@ const dispose = o => {
 // turned 90 degrees (its z span -0.51..0.51 m, behind the body's front at 3.13), withCowl kept the body alone, and the join
 // measured the cowl deck 2 cm aft of the body's closing end (cowlDeck 0.6847 against node's 0.6781, 1069.586 vs 1069.480 kg).
 // Without a stand (node's load, the headless builds) the layers' frame is the identity and the table is the same to the bit.
+// THE MATRIX IS BUILT FROM THE LOCAL MATRICES between the layers' scene and the mesh, top-down from the identity - THREE's own
+// matrixWorld sums with the scene at the identity - so nothing of the stand or the sit's pitch enters it, not even its
+// rounding: read as inverse(scene's matrixWorld) x the mesh's, GATE INSTANT's metal wgSpan row (* Planes · fleet fixes,
+// ws554b-g1) measured cowlDeck one ulp apart the short way and the long way (0.6780604099799512 / ...511, the drag had moved
+// the sit's pitch). A mesh not under the layers' scene (no post yet) is read through its matrixWorld, as before the fix.
 let cowlRef = null;                                  // the layers' frame, set by this layer's post (ctx.scene)
 function cowlTable() {
   const sh = typeof window !== 'undefined' && window.CAGE_COWL_SHELLS;
   if (!sh || !sh.length || !GG.meshAirframe || typeof THREE === 'undefined') return null;
-  const V = [], F = [], q = new THREE.Vector3(), inv = new THREE.Matrix4(), M = new THREE.Matrix4();
+  const V = [], F = [], q = new THREE.Vector3(), M = new THREE.Matrix4(), chain = [];
   for (const s of sh) {
     if (!s || !s.traverse) continue;
     let root = s; while (root.parent) root = root.parent;
     root.updateMatrixWorld(true);
-    if (cowlRef && cowlRef.matrixWorld) inv.copy(cowlRef.matrixWorld).invert(); else inv.identity();
     s.traverse(o => {
       if (!o.isMesh || !o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return;
       const pos = o.geometry.attributes.position, base = V.length, idx = o.geometry.index;
-      M.multiplyMatrices(inv, o.matrixWorld);
+      chain.length = 0; let p = o; while (p && p !== cowlRef) { chain.push(p); p = p.parent; }
+      if (cowlRef && p === cowlRef) { M.identity(); for (let i = chain.length - 1; i >= 0; i--) M.multiply(chain[i].matrix); }
+      else M.copy(o.matrixWorld);
       for (let i = 0; i < pos.count; i++) { q.fromBufferAttribute(pos, i).applyMatrix4(M); V.push([q.x, q.y, q.z]); }
       if (idx) for (let i = 0; i + 2 < idx.count; i += 3) F.push([base + idx.getX(i), base + idx.getX(i + 1), base + idx.getX(i + 2)]);
       else for (let i = 0; i + 2 < pos.count; i += 3) F.push([base + i, base + i + 1, base + i + 2]);
