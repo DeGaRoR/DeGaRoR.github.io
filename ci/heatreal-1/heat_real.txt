@@ -1,0 +1,132 @@
+
+== row 1 Piper Cub (builds/cub_2026-09-20_corrected.json)
+engine Continental A-65 x1, - kW, cyl ?; kind measured; VClimb 22.7 m/s EAS
+hot climb: margin 1.092 (engine), heat to the air 20.0 kW, dT 36.6 K, OAT 38.0 C, rho 1.1344
+  air: need 0.5437 kg/s, through the bay 0.5939, bare heads 0.0000; taxi 2.954
+  sizes for 1.00: inlets 0.0396 m2, outlets 0.0454 m2 (1.15: 0.1354 / -)
+  network: V 23.6 m/s TAS, q 315 Pa; pIn 662 Pa (2.099 q), pOut -73 Pa (-0.233 q)
+  fins: 509 Pa at the need (law), kCore 3906.2; Cd 0.65
+  drawn: inlets 0.0633 m2 (98 sq in), outlets 0.1007 m2 (156 sq in); m 0.5939 (closed form again 0.5939)
+    IN  face         0.0568 m2    88 sq in  p    664 Pa  cp   2.104  m 0.5326
+    IN  scoop        0.0065 m2    10 sq in  p    649 Pa  cp   2.058  m 0.0614
+    OUT ring         0.1007 m2   156 sq in  p    -73 Pa  cp  -0.233  m -0.5939
+  cooling block: {"face":0.05675,"scoop":0.00654,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"headsOut":0,"headsAll":0.15727,"ring":0.10068,"band":0,"units":[{"aft":0,"k":1,"turned":0,"ring":0.10068,"band":0}]}
+
+== row 2 Jodel D112 (builds/jodel_2026-09-20_corrected.json)
+engine Continental A-65 x1, - kW, cyl ?; kind measured; VClimb 27.1 m/s EAS
+hot climb: margin 1.237 (engine), heat to the air 20.0 kW, dT 36.6 K, OAT 38.0 C, rho 1.1344
+  air: need 0.5437 kg/s, through the bay 0.6728, bare heads 0.0000; taxi 3.242
+  sizes for 1.00: inlets 0.0318 m2, outlets 0.0303 m2 (1.15: 0.0562 / 0.0493)
+  network: V 28.2 m/s TAS, q 451 Pa; pIn 741 Pa (1.644 q), pOut -113 Pa (-0.250 q)
+  fins: 509 Pa at the need (law), kCore 3906.2; Cd 0.65
+  drawn: inlets 0.1803 m2 (279 sq in), outlets 0.0891 m2 (138 sq in); m 0.6728 (closed form again 0.6728)
+    IN  face         0.1585 m2   246 sq in  p    742 Pa  cp   1.648  m 0.5914
+    IN  scoop        0.0218 m2    34 sq in  p    728 Pa  cp   1.616  m 0.0814
+    OUT ring         0.0891 m2   138 sq in  p   -113 Pa  cp  -0.250  m -0.6728
+  cooling block: {"face":0.15845,"scoop":0.02182,"scoopAlt":0.02182,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"headsOut":0,"headsAll":0.15727,"ring":0.0891,"band":0,"units":[{"aft":0,"k":1,"turned":0,"ring":0.0891,"band":0}]}
+
+== row 50 Cessna 172 (builds/cessna172r_2026-11-08.json)
+engine modified Continental A-65 x1, - kW, cyl 4; kind measured; VClimb 33.8 m/s EAS
+hot climb: margin 0.533 (outlet), heat to the air 45.1 kW, dT 36.6 K, OAT 38.0 C, rho 1.1344
+  air: need 1.2254 kg/s, through the bay 0.6532, bare heads 0.0000; taxi 1.322
+  sizes for 1.00: inlets - m2, outlets - m2 (1.15: - / -)
+  network: V 35.1 m/s TAS, q 699 Pa; pIn 1192 Pa (1.705 q), pOut -113 Pa (-0.161 q)
+  fins: 1244 Pa at the need (law), kCore 1879.8; Cd 0.65
+  drawn: inlets 0.0932 m2 (144 sq in), outlets 0.0222 m2 (34 sq in); m 0.6532 (closed form again 0.6532)
+    IN  face         0.0761 m2   118 sq in  p   1195 Pa  cp   1.709  m 0.5335
+    IN  scoop        0.0171 m2    26 sq in  p   1178 Pa  cp   1.686  m 0.1198
+    OUT ring         0.0222 m2    34 sq in  p   -113 Pa  cp  -0.161  m -0.6532
+  cooling block: {"face":0.07612,"scoop":0.01709,"scoopAlt":0.01709,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"headsOut":0,"headsAll":0.21808,"ring":0.02224,"band":0,"units":[{"aft":0,"k":1,"turned":0,"ring":0.02224,"band":0}]}
+
+== row 126 Baron (builds/player/baron_2026-12-20.json)
+engine Rotax 915 iS x2, - kW, cyl ?; kind measured; VClimb 39.8 m/s EAS
+hot climb: margin 0.000 (outlet), heat to the air 44.1 kW, dT 39.6 K, OAT 38.0 C, rho 1.1344
+  air: need 1.1081 kg/s, through the bay 0.0000, bare heads 0.0000; taxi 0.000
+  sizes for 1.00: inlets - m2, outlets - m2 (1.15: - / -)
+  network: V 41.3 m/s TAS, q 968 Pa; pIn 1840 Pa (1.901 q), pOut 1840 Pa (1.901 q)
+  fins: 500 Pa at the need (liquid), kCore 923.9; Cd 0.65
+  drawn: inlets 0.0871 m2 (135 sq in), outlets 0.0000 m2 (0 sq in); m 0.0000 (closed form again 0.0000)
+    IN  face         0.0871 m2   135 sq in  p   1840 Pa  cp   1.901  m 0.0000
+  cooling block: {"face":0.0871,"scoop":0,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"headsOut":0,"headsAll":0.10616,"ring":0,"band":0,"units":[{"aft":0,"k":1,"turned":0,"ring":0,"band":0},{"aft":0,"k":1,"turned":0,"ring":0,"band":0}]}
+
+== row 12 DC-3-alike (builds/candidates/dc3_2026-10.json)
+engine P&W R-1830 Twin Wasp x2, - kW, cyl ?; kind measured; VClimb 39.8 m/s EAS
+hot climb: margin 0.000 (outlet), heat to the air 402.8 kW, dT 36.6 K, OAT 38.0 C, rho 1.1344
+  air: need 10.9494 kg/s, through the bay 0.0000, bare heads 0.0000; taxi 0.000
+  sizes for 1.00: inlets - m2, outlets - m2 (1.15: - / -)
+  network: V 41.4 m/s TAS, q 972 Pa; pIn 2675 Pa (2.751 q), pOut 2675 Pa (2.751 q)
+  fins: 3169 Pa at the need (law), kCore 60.0; Cd 0.65
+  drawn: inlets 0.0235 m2 (36 sq in), outlets 0.0000 m2 (0 sq in); m 0.0000 (closed form again 0.0000)
+    IN  face         0.0235 m2    36 sq in  p   2675 Pa  cp   2.751  m 0.0000
+  cooling block: {"face":0.02348,"scoop":0,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"headsOut":0,"headsAll":1.13689,"ring":0,"band":0,"units":[{"aft":0,"k":1,"turned":0,"ring":0,"band":0},{"aft":0,"k":1,"turned":0,"ring":0,"band":0}]}
+
+== row 57 PC-6 Turbo Porter (builds/candidates/pc6_drafting_2026-11-11.json)
+engine P&W PT6A-27 x1, - kW, cyl ?; kind measured; VClimb 33.5 m/s EAS
+hot climb: margin 2.572 (engine), heat to the air 20.5 kW, dT 26.0 K, OAT 38.0 C, rho 1.1344
+  air: need 0.7848 kg/s, through the bay 2.0183, bare heads 0.0000; taxi 4.555
+  sizes for 1.00: inlets 0.0213 m2, outlets 0.0283 m2 (1.15: 0.0250 / 0.0336)
+  (no network: measured - today's law)
+  cooling block: {"face":0,"scoop":0.10029,"scoopAlt":0.12463,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"headsOut":null,"headsAll":null,"ring":0,"band":0,"units":[{"aft":0,"k":1,"turned":0,"ring":0,"band":0}]}
+
+== row 23 B-ITES (builds/candidates/B-ITES.json)
+engine Lycoming IO-360-L2A x1, - kW, cyl ?; kind measured; VClimb 30.6 m/s EAS
+hot climb: margin 0.691 (outlet), heat to the air 55.3 kW, dT 36.6 K, OAT 38.0 C, rho 1.1344
+  air: need 1.5022 kg/s, through the bay 0.9844, bare heads 0.0529; taxi 1.869
+  sizes for 1.00: inlets - m2, outlets - m2 (1.15: - / -)
+  network: V 31.8 m/s TAS, q 572 Pa; pIn 1521 Pa (2.658 q), pOut -184 Pa (-0.321 q)
+  fins: 1557 Pa at the need (law), kCore 1565.1; Cd 0.65
+  drawn: inlets 0.0722 m2 (112 sq in), outlets 0.0347 m2 (54 sq in); m 0.9844 (closed form again 0.9844)
+    IN  face         0.0671 m2   104 sq in  p   1524 Pa  cp   2.664  m 0.9146
+    IN  scoop        0.0051 m2     8 sq in  p   1479 Pa  cp   2.585  m 0.0698
+    OUT ring         0.0347 m2    54 sq in  p   -184 Pa  cp  -0.321  m -0.9844
+  cooling block: {"face":0.06711,"scoop":0.00512,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"headsOut":0.00186,"headsAll":0.26756,"ring":0.03465,"band":0,"units":[{"aft":0,"k":1,"turned":0,"ring":0.03465,"band":0}]}
+
+== row 108 Garage Touring Prototype (builds/player/garage_touring_prototype_2026-12-04.json)
+engine Lycoming IO-360-L2A x1, - kW, cyl ?; kind measured; VClimb 28.5 m/s EAS
+hot climb: margin 0.373 (outlet), heat to the air 55.3 kW, dT 36.6 K, OAT 38.0 C, rho 1.1344
+  air: need 1.5022 kg/s, through the bay 0.5596, bare heads 0.0000; taxi 1.008
+  sizes for 1.00: inlets - m2, outlets - m2 (1.15: - / -)
+  network: V 29.7 m/s TAS, q 499 Pa; pIn 1294 Pa (2.593 q), pOut -138 Pa (-0.277 q)
+  fins: 1557 Pa at the need (law), kCore 1565.1; Cd 0.65
+  drawn: inlets 0.1685 m2 (261 sq in), outlets 0.0165 m2 (26 sq in); m 0.5596 (closed form again 0.5596)
+    IN  face         0.1642 m2   255 sq in  p   1295 Pa  cp   2.595  m 0.5453
+    IN  scoop        0.0043 m2     7 sq in  p   1259 Pa  cp   2.524  m 0.0143
+    OUT ring         0.0165 m2    26 sq in  p   -138 Pa  cp  -0.277  m -0.5596
+  cooling block: {"face":0.16421,"scoop":0.0043,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"headsOut":0,"headsAll":0.26756,"ring":0.01647,"band":0,"units":[{"aft":0,"k":1,"turned":0,"ring":0.01647,"band":0}]}
+
+== row 73 Test copy: DC-3 study (tools/fixtures/test_copies/dc3_study_2026-10-23.json)
+engine P&W R-1830 Twin Wasp x2, - kW, cyl ?; kind measured; VClimb 39.7 m/s EAS
+hot climb: margin 0.808 (inlet), heat to the air 402.8 kW, dT 36.6 K, OAT 38.0 C, rho 1.1344
+  air: need 10.9494 kg/s, through the bay 0.0000, bare heads 8.8465; taxi 1.789
+  sizes for 1.00: inlets - m2, outlets - m2 (1.15: - / -)
+  network: V 41.3 m/s TAS, q 967 Pa; pIn 67 Pa (0.070 q), pOut 67 Pa (0.070 q)
+  fins: 3169 Pa at the need (law), kCore 60.0; Cd 0.65
+  drawn: inlets 0.0000 m2 (0 sq in), outlets 0.0387 m2 (60 sq in); m 0.0000 (closed form again 0.0000)
+    OUT ring         0.0387 m2    60 sq in  p     67 Pa  cp   0.070  m 0.0000
+  cooling block: {"face":0,"scoop":0,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"headsOut":0.27069,"headsAll":1.13689,"ring":0.03869,"band":0,"units":[{"aft":0,"k":1,"turned":0,"ring":0.03869,"band":0},{"aft":0,"k":1,"turned":0,"ring":0.03869,"band":0}]}
+
+== row 74 Test copy: DC-3 study, full size (tools/fixtures/test_copies/dc3_study_fullsize_2026-10-23.json)
+engine P&W R-1830 Twin Wasp x2, - kW, cyl ?; kind measured; VClimb 50.1 m/s EAS
+hot climb: margin 1.126 (outlet), heat to the air 402.8 kW, dT 36.6 K, OAT 38.0 C, rho 1.1344
+  air: need 10.9494 kg/s, through the bay 2.0053, bare heads 10.3250; taxi 2.302
+  sizes for 1.00: inlets 0.0131 m2, outlets 0.0127 m2 (1.15: - / 0.0525)
+  network: V 52.1 m/s TAS, q 1539 Pa; pIn 2446 Pa (1.590 q), pOut -127 Pa (-0.082 q)
+  fins: 3169 Pa at the need (law), kCore 60.0; Cd 0.65
+  drawn: inlets 0.1043 m2 (162 sq in), outlets 0.0449 m2 (70 sq in); m 2.0053 (closed form again 2.0053)
+    IN  face         0.0988 m2   153 sq in  p   2447 Pa  cp   1.590  m 1.8983
+    IN  scoop        0.0056 m2     9 sq in  p   2425 Pa  cp   1.576  m 0.1071
+    OUT ring         0.0449 m2    70 sq in  p   -127 Pa  cp  -0.082  m -2.0053
+  cooling block: {"face":0.09877,"scoop":0.00557,"scoopAlt":0.00219,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"headsOut":0.28648,"headsAll":1.13689,"ring":0.0449,"band":0,"units":[{"aft":0,"k":1,"turned":0,"ring":0.0449,"band":0},{"aft":0,"k":1,"turned":0,"ring":0.0449,"band":0}]}
+
+== row 4 Cessna 172 floats (career) (bugReports/cessnaFloatsWOrks.json)
+engine Lycoming O-540-B2C5 x1, - kW, cyl ?; kind measured; VClimb 27.1 m/s EAS
+hot climb: margin 0.950 (engine), heat to the air 72.2 kW, dT 36.6 K, OAT 38.0 C, rho 1.1344
+  air: need 1.9618 kg/s, through the bay 1.5650, bare heads 0.2994; taxi 2.552
+  sizes for 1.00: inlets 0.2098 m2, outlets 0.0938 m2 (1.15: - / -)
+  network: V 28.2 m/s TAS, q 449 Pa; pIn 1412 Pa (3.141 q), pOut -141 Pa (-0.313 q)
+  fins: 1337 Pa at the need (law), kCore 787.9; Cd 0.65
+  drawn: inlets 0.1043 m2 (162 sq in), outlets 0.0740 m2 (115 sq in); m 1.5650 (closed form again 1.5650)
+    IN  face         0.0988 m2   153 sq in  p   1414 Pa  cp   3.146  m 1.4815
+    IN  scoop        0.0056 m2     9 sq in  p   1370 Pa  cp   3.048  m 0.0835
+    OUT ring         0.0740 m2   115 sq in  p   -141 Pa  cp  -0.313  m -1.5650
+  cooling block: {"face":0.09877,"scoop":0.00557,"scoopAlt":0.00219,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"headsOut":0.01115,"headsAll":0.40134,"ring":0.07396,"band":0,"units":[{"aft":0,"k":1,"turned":0,"ring":0.07396,"band":0}]}

@@ -1,0 +1,8 @@
+SHA 7f71082f2bd04ed90d6af22a0f44b47c867cd57b (claude/engines-heat-impact-h1d-wip), HEAD checked; node tools/build.js (not committed)
+cmd (worktree root): mkdir -p ci/heatreal-1 && cd flyDiy && node tools/build.js && node --max-old-space-size=6144 tools/heat_real.js --rows=1,2,50,126,12,57,23,108,73,74,4 --json=../ci/heatreal-1/heat_real.json > ../ci/heatreal-1/heat_real.txt 2>&1
+HEAD 7f71082f2bd04ed90d6af22a0f44b47c867cd57b start 2026-12-23T07:19:26Z
+run start 2026-12-23T07:21:26Z (after the landing run's ALTIPORT)
+build exit 0 build 74f97a64fb31
+heat_real exit 0
+end 2026-12-23T07:23:27Z
+nproc 4, node v22.24.0; beside planes-cabin-1-a4
