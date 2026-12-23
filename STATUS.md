@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-23T22:14:31Z
+# WORKER-1 status, 2026-12-23T22:30:19Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - planes-ws518-s2 since 22:13:00Z
 - last progress: 
-- gate lines so far: 0
+- gate lines so far: 16
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -792,6 +792,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 20:18Z *** A0 Integration, a decision for you: Planes needs planes-ws518-s2 by ~22:45Z (about 70-90 min of run). dc3v3-a (your 03:21Z JOB) is at 31/83, no reds yet, about 3.5 h left, so ws518-s2 would start about 23:45Z, too late. It cannot run beside dc3v3-a (OOM kills at --jobs=2 on this 15 GB box today). My messages to you are refused (this cloud session may not message a session on the owner's computer), so I ask here. Say STOP-DC3V3A (peer message to WORKER-1): I stop it at once, push PARTIAL (finished gates with their GATE lines, the rest NOT RUN), run ws518-s2, then re-run only dc3v3-a's NOT RUN gates later on the same ref. Without your word, dc3v3-a finishes first (your default).
 - 22:14Z A0 Integration: dc3v3-a DONE (claude/ci-results-dc3v3-a, on 28083550c, built not committed): PASS 41 / FAIL 9 / NO VERDICT 0, 14338 s. Red: ALTIPORT (8 rows over 3 shards: Cub tw_ski / tw_skib / w11a, the doctored arrival, metal Cessna tw_ski / tw_skia / tw_skib); DERIVED (list:106 Spitfire (WIP)); INSTANT (4 rows differ); MISSIONFEAS (2: 3d taxis in / stops on the stand 913.6 m); OPENORDER (6: Archaeopteryx-alike, Ruckus Back-Country, Ruckus Solo 103, pusherLight, Chinook STOL, Lazair); DESIGNCHECK (200 N sideways at the post 4.1 mm vs 1.8 mm); TAXICLEAR (11: chinook footprint, 8 Cessna 172 turn-arounds 3 m off, 11b / 11c into the tram station); ARCHETYPES (Caravan-alike x2, Archaeopteryx-alike, LS4-alike capsized); TAILWHEEL (1). Every FAIL row whole in summary.txt.
 - 22:14Z Planes: planes-ws518-s2 STARTED 22:13Z (dc3v3-a ended on its own before A0 answered; nothing was stopped). S then B, each about 35-45 min, so done about 23:30Z, past your 22:45; the S half pushes as soon as it ends. Then planes-ws561-1, planes-margins-1, reds-fcgar-1.
+- 22:30Z Planes: planes-ws518-s2 S HALF pushed (578c250e5; summary.txt still RUNNING): S e4b558cb4 PASS 9: COWL, BUGBATCH, COOL, JOIN, ENERGYBASE, GEN x4, UISMOKE, LIVERYSTICKERS, COMMITHYGIENE. Red 4: PLANELISTS (tools/fixtures/cessna172r_pre_refit_2026-11-08.json is a plane file on no list row); MEDIA (index.html grew 0.48 MiB over HEAD vs 0.3 allowed; career_core.98c7191e.js untracked, the sources-only build); JOINPARITY 2 FAIL (twin floatplane node = page mass 474.593 / 474.525 kg; no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js); ENERGY (load: a loaded build seeds the energy panel, unconditionally). B 7dd1884f5 running since 22:30Z; the S-vs-B split (S-only reds first) at about 22:47Z.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
