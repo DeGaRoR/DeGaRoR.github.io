@@ -1,0 +1,22 @@
+program_census: 1 boot(s), linkless, profile /tmp/flydiy_program_census_1798023420948
+  boot 1: the shed at 29 s
+  boot 1: revealed at 126 s, 326 links
+  boot 1: 326 links, 321 programs, 5 re-links; roll-out links by step {"world":6,"restore":8,"town":60,"ring":13,"settle":4,"upload":36,"worldCompile":15,"frames":5,"craft":9}
+  boot 1: 5 sources linked more than once:
+    x2 fs 12567 B, vs 14831 B; garage/garage garage/compile; KEYED APART: "alse,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8529937" vs "alse,false,false,false,false,,false,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8529936"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24854:54)
+    x2 fs 27086 B, vs 1753 B; garage/compile garage/compile; KEYED APART: "alse,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8388608,8523793" vs "alse,false,false,false,false,,false,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8388608,8523792"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.renderBufferDirect (flight_recorder.js:939:24) < at renderer.renderBufferDirect (shader_warm.js:188:19)
+    x2 fs 40245 B, vs 1753 B; garage/compile garage/-; KEYED APART: "alse,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8388608,8392721" vs "alse,false,false,false,false,,false,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8388608,8392720"
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24857:17)
+    x2 fs 2099 B, vs 1656 B; garage/- garage/world; same key or gone (gone,1155a8c0): released and made anew
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.renderBufferDirect (flight_recorder.js:939:24) < at renderer.renderBufferDirect (shader_warm.js:188:19)
+    x2 fs 103582 B, vs 19704 B; rollout/upload rollout/frames; same key or gone (ea9ab4a9): released and made anew
+       at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24854:54)
+  boot 1: 3 keyed apart, 2 released and made anew
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24854:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24854:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24854:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24854:54)
+    linked in the first frames: at gl.linkProgram (flight_recorder.js:980:27) < at renderer.compile (program_id.js:194:93) < at renderer.compile (app.js:24854:54)
+program_census: ci/skinvar-6/census_A.json

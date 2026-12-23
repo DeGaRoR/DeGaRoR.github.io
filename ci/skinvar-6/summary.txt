@@ -1,1 +1,1 @@
-PARTIAL skinvar-6: B done
+PARTIAL skinvar-6: A done
