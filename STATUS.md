@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T14:48:31Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.06 1.38 1.76
+- State: ALIVE. Updated: 2026-12-23T14:58:01Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.97 1.76 1.66
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-table (Deform, 14:16Z: 21 builds on b94549179b, the probe + destroy, the rule check; out claude/ci-results-deform-table; deform-launch stands as run, per Deform), then deform-camel (out claude/ci-results-deform-camel), then deform-stabtie.
@@ -17,7 +17,7 @@
 - OOM 04:51Z and 04:55Z on this box: the kernel killed two node processes (7.7 GB and 8.2 GB) inside pl-labdrag-g2's card run_gates (ROUNDTRIP, PARKED and ENGUNITS were running then; jobs=2). The gates they belonged to will read NO VERDICT; I re-run those alone after the batch.
 - RESTART 03:02Z: the container restarted again (uptime 0) while I was inside a turn, polling. pl-rufus-2 had already finished (its logs were complete); summary written by hand. Lanes restarted 03:06Z: LD (pl-labdrag-g2) is running now, then PL2.
 - RECLAIM 01:24Z (MY MISTAKE): I ended my turn at ~01:14Z with lanes running, and the container was reclaimed ~10 min later (uptime 0, every process gone, files kept). Lost: deform-settle-a's master side at 4/14 (the card side was complete and is saved). Restarted 01:27Z: laneT3m (the master side only, a re-run in the same worktree), then laneLD (pl-labdrag-g2), then lanePL2. From now on I stay in the turn and poll while anything runs.
-- QUEUE ORDER NOW (14:42Z), here: gamer-medium-tgt (master side), then a0-reds3-1, then reds-pmbis-1, then the deform-monomain / deform-tipfloat join gates. Helpers: see the "On helper" lines.
+- QUEUE ORDER NOW (14:42Z), here: gamer-medium-tgt (master side), then a0-reds3-1, then reds-pmbis-1, then the deform-monomain / deform-tipfloat join gates, then pl-matonce-1 (b1bedc762) and pl-matonce-2 (30bc6dbc9) (* Perf Lead, 14:58Z). Helpers: see the "On helper" lines.
 - pl-labdrag-g2 SCOPE, my call: the job says the node gates of the whole battery on 584b96ced and on master. The node part of the battery is 451 gates, and run_gates' own walls for 276 of them sum to 26 h serial. Two sides at jobs=2 cannot finish by 12:00. The diff is _cage_ui.js (the drag budget) + the new LABMOUSE gate, so I run the 38 node gates whose own file drives the editor drag/CAGE_UI (AUDIO,BOOMBOX,UISMOKE,CTXRESTORE,PHONEFX,PHONETRIP,PHONELAND,LABMOUSE,BATTPLACE,BACKGUARD,FRAMECOST,ROUNDTRIP,ROLLANIM,CARDDRAG,BUILD,SKINMAT,TAILSKIN,LIVERY,WEATHER,CABINLAMP,EDBUGS,INSTANT,INSTANTREL,DERIVED,NACLAG,WINGROWS,OPENORDER,CREWLOAD,FLOATKIT,SAVE,ENGUNITS,PARKED,STORAGE,STORY,TANKMOUNT,GPSFACE,HANDLE,FIT; about 3.6 h serial), on both sides. First the probes: labmouse, labmouse --selftest, instant lite/held/plain, each on both refs. SKIPPED-BROWSER in that set: PHONETAP, FLOATDUP, GARAGEBUGS, PRECISE, GARAGETAPS, SHEETWORKER. Say if the full battery is wanted after the release.
 - reds-ws189-5m-1 (419e47b2d [build], 12 gates + V0 sweep) then reds-ws189-5b-1 (7187fb26c, 12 gates, + a 5m vs 5b table): HANDED at 00:18Z to my existing idle helper (deform-ws189-2 MASTER side helper; no new spawn), one after the other -> claude/ci-results-reds-ws189-5m-1, claude/ci-results-reds-ws189-5b-1
 - lane T3: deform-settle-a (card b718b8661 vs master 8dec759d6) running since 23:50Z, alone; then PL2 (openorder-2, genfuel-4); then the join gates.
