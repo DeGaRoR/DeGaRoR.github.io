@@ -1,11 +1,12 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T03:21:38Z (UTC)
+- updated: 2026-12-23T03:31:32Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
+- reds-rt-neither (from * A0 REDS, a7ab1a200 -> var.sh checks out a97a80985 with the road and derived suspects both put back; built): ROUNDTRIP + FRAMECOST (page in node, 3 h runner copy), HERE since 03:31Z beside the landing run. The script copy goes to the scratchpad, not /tmp/var.sh, so parallel VARs can't overwrite it. out: claude/ci-results-reds-rt-neither
 - planes-cabin-1-a4 (from * Planes for A0 Assist, 5612afd65 = claude/ready/planes-cabin-1-1, built): a LANDING job (cut 5, Wed midday). RUNNING HERE. A worker restart rebooted this box at ~03:16Z and killed the first run at 50/113 jobs; only STOL, GEN, PILOT had printed. Part 2 (the other 73 but DERIVED, --jobs=2) since 03:18Z; part 3 = DERIVED alone at --jobs=3 right after (est. done ~09-10Z). DERIVED couldn't go to a helper: the org's container limit again. Master side = planes-ws518-m1. out: claude/ci-results-planes-cabin-1-a4
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 - planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): batch 2 DONE 22:38Z. b1's 13 so far: PASS 10 (COWL, COOL, JOIN, STOL, GEOPARITY, BENCH, UISMOKE, PARTS, GEN, SPECFIX); FAIL: ARCHETYPES (shards 2 and 3: Caravan-alike, Archaeopteryx-alike, LS4-alike circuits) and JOINPARITY (3: metal Cessna / twin floatplane node vs page mass); DERIVED NO VERDICT, shards 6, 8 and 17 CUT at 1800 s (the other 15 PASS), each re-run alone after batch 3; CARDS node part PASS. Batch 3 (the 64 other gates) runs HERE after planes-cabin-1-a4, then the 3 DERIVED re-runs. out: claude/ci-results-planes-ws518-b1
