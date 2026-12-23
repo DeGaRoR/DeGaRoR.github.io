@@ -382,3 +382,8 @@ BATTERY: PASS
 ##### G1 exit 0 (2026-12-22T07:52:21Z)
 
 ##### G2 (2026-12-22T07:52:30Z): cd /workspace/wt-openfus1-gates-b && cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILOT,PILOTCANFLY,NAV,STRIPSURF,SOFTGROUND,RADIALDIV,PILOTACT,TAXICLEAR,ALTIPORT
+
+##### S2-head-resume (2026-12-23T21:08:41Z): cd /workspace/wt-openfus1-gates-b && test "$(git rev-parse HEAD)" = "392d1499e72fe71db7f6f79a385573913ad3200e" && echo "HEAD 392d1499e72fe71db7f6f79a385573913ad3200e, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 392d1499e72fe71db7f6f79a385573913ad3200e, checked
+
+##### S2-head-resume exit 0 (2026-12-23T21:08:41Z)
