@@ -1,3 +1,3 @@
-RUNNING ws563-d
+RUNNING ws563-d: batch 1 of 1 since 2026-12-23T21:02:54Z
 G1 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^GATE )
