@@ -4,6 +4,6 @@ m2: master 30bc6dbc9c454b9a806e1f44de43fb22984d394e, HEAD checked
 each side: a fresh detached worktree; from flyDiy/: node tools/build.js (never committed); node tools/_wingflex_check.js --verbose > wingflex_verbose.txt; node tools/run_gates.js --no-build --jobs=2 --only=WINGFLEX,WINGSTRUCT,FLEX,GEN,COMMITHYGIENE > gates.log; then force-checked-out
 runner: WORKER-7 (cloud); a2 and m2 side by side
 utc start: 2026-12-23T10:51:32Z
-utc end: (running)
+utc end: a2 2026-12-23T11:10:17Z, m2 2026-12-23T11:10:07Z
 nproc: 4
 node: v22.24.0

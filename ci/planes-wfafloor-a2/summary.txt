@@ -1,7 +1,6 @@
-RUNNING
-planes-wfafloor-a2: a2 7b9d50ea99c93669a5ed50ca86fc33934775fbbf / m2 30bc6dbc9 - in progress
-  a2: HEAD checked 7b9d50ea99c93669a5ed50ca86fc33934775fbbf 2026-1 | build exit 0 10:51:44Z;wingflex exit 1 10:56:56Z;
-  m2: HEAD checked 30bc6dbc9c454b9a806e1f44de43fb22984d394e 2026-1 | build exit 0 10:51:44Z;wingflex exit 1 10:56:50Z;
+DONE planes-wfafloor-a2 (a2 = claude/planes-wfafloor-2 7b9d50ea99c93669a5ed50ca86fc33934775fbbf, m2 = master 30bc6dbc9c454b9a806e1f44de43fb22984d394e; each a fresh worktree, built locally, never committed)
+  a2: HEAD checked 7b9d50ea99c93669a5ed50ca86fc33934775fbbf 2026-1 | build exit 0 10:51:44Z;wingflex exit 1 10:56:56Z;gates exit 1 11:10:16Z;
+  m2: HEAD checked 30bc6dbc9c454b9a806e1f44de43fb22984d394e 2026-1 | build exit 0 10:51:44Z;wingflex exit 1 10:56:50Z;gates exit 1 11:10:06Z;
 
 (a) every card line ('  <name> <construction> semi ...'), a2 then m2, per name:
 a2   Cub                            braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
@@ -148,12 +147,24 @@ GATE WINGFLEX: FAIL (3)
 
 (d) run_gates --only=WINGFLEX,WINGSTRUCT,FLEX,GEN,COMMITHYGIENE --jobs=2 - verdict per gate from its own GATE line(s), per shard:
   GATE           | a2 verdict                           | m2 verdict
-  WINGFLEX       | (not yet)                            | (not yet)
-  WINGSTRUCT     | (not yet)                            | (not yet)
-  FLEX           | (not yet)                            | (not yet)
-  GEN            | (not yet)                            | (not yet)
-  COMMITHYGIENE  | (not yet)                            | (not yet)
+  WINGFLEX       | FAIL (1)                             | FAIL (3)
+  WINGSTRUCT     | PASS                                 | PASS
+  FLEX           | PASS/PASS/PASS                       | PASS/PASS/PASS
+  GEN            | PASS/PASS/PASS/PASS                  | PASS/PASS/PASS/PASS
+  COMMITHYGIENE  | PASS                                 | PASS
   a2 run_gates summary table:
+    GEN       PASS   238.0 s  [4 shards]
+    COMMITHYGIENE PASS     0.6 s
+    WINGSTRUCT PASS     6.4 s
+    FLEX      PASS   135.9 s  [3 shards]
+    WINGFLEX  FAIL   282.8 s
+    BATTERY: FAIL — never deliver red.
   m2 run_gates summary table:
+    GEN       PASS   237.4 s  [4 shards]
+    COMMITHYGIENE PASS     0.6 s
+    WINGSTRUCT PASS     8.4 s
+    FLEX      PASS   136.4 s  [3 shards]
+    WINGFLEX  FAIL   275.6 s
+    BATTERY: FAIL — never deliver red.
 
 files: a2/ and m2/ each hold build.txt, wingflex_verbose.txt (whole), gates.log (whole), run.log; the two sides ran side by side on one 4-CPU container
