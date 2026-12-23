@@ -4,3 +4,4 @@ PARTIAL pl-phys2-4 (FORK-PHYS): profiles only, no gates. ref d43fc3898e4daef3ad1
   step 3: node tools/_snapsame_check.js -> exit 1
   step 4: node tools/_snapsame_check.js --selftest -> exit 0
   step 5: node tools/perf/phys2_ident.js /tmp/coreA.js /tmp/hostA.js -> exit 0
+  step 6: node tools/perf/phys2_prof.js ab /tmp/coreA.js,/tmp/hostA.js tools/flight_core.js,src/viewer/sim_host.js 6 -- --build builds/cub_2026-09-20_corrected.json --secs 150 -> exit 0
