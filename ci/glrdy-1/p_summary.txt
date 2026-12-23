@@ -1,0 +1,18 @@
+PARTIAL - glrdy-1 side p, 6701f21c (claude/glider-ab-rdy): 11 not run / not finished (rows = gate or shard)
+
+GLIDE                                       | not run / not finished
+UNIFY                                       | not run / not finished
+TOW                                         | not run / not finished
+PILOT                                       | not run / not finished
+PILOTMATRIX                                 | not run / not finished
+WS109                                       | not run / not finished
+TAKEOFF                                     | not run / not finished
+WATERTANK                                   | not run / not finished
+ULTRALIGHT                                  | not run / not finished
+STOL                                        | not run / not finished
+APSMOOTH                                    | not run / not finished
+
+== every FAIL / REGRESSED row, word for word
+
+== GATE lines
+
