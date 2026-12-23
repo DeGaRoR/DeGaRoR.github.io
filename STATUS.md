@@ -1,16 +1,14 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T14:35:29Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.84 2.65 2.28
+- State: ALIVE. Updated: 2026-12-23T14:42:30Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.27 1.81 2.01
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-table (Deform, 14:16Z: 21 builds on b94549179b, the probe + destroy, the rule check; out claude/ci-results-deform-table; deform-launch stands as run, per Deform), then deform-camel (out claude/ci-results-deform-camel), then deform-stabtie.
-- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u now: pl-fly-23 (FLYTANK --stills, 03dd75496), then pl-fly-25 (FLYTANK --stills + 8 gates, 68a0c1c6a, 13:57Z; it replaces pl-fly-24, which is dropped if not started).
-- On helper session_01RorUqJLK2c1n6R521EN6BW (woken 11:47Z): reds-pmbis-1 (* A0 REDS, 11:46Z: a bisect of PILOTMATRIX's six Cub HOME regressions, 3e2602e8f -> 30bc6dbc9, ~15 steps x ~13 min; out claude/ci-results-reds-pmbis-1). p_pm.sh is checked: PILOTMATRIX alone, node only, pushes nothing.
-- On helper session_01RorUqGLRg22DZq2PMkgAmy (woken 12:18Z): pl-prelink-4 (e986283ee), pl-prelink-5 (55b941c15) (* Perf Lead, 12:15Z), then pl-prelink-7 (1a2af77a5, now pushed; it replaces pl-prelink-6; 12:25Z). PROGRAMS SKIPPED-BROWSER; GROUNDPRELINK and HWCOV checked node-only.
+- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (14:46Z): ws554e-g2 (7578d383c vs master 89699ed6c; PRECISE, GARAGEBUGS and GARAGEBUGS-PAGE are SKIPPED-BROWSER), then pl-prelink-7 (1a2af77a5), pl-prelink-5 (55b941c15, the base), pl-prelink-4 (e986283ee). PROGRAMS is SKIPPED-BROWSER.
+- Three helpers (FNgppx, GLRg22, JLK2c) were briefed for one job only and handed back ws554e-g2, pl-prelink-4/5/7 and reds-pmbis-1 untouched; I saw it at 14:44Z. Nothing was run for them before then. The jobs are re-routed: see the lines above and below.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
-- On helper session_01RorUqFNgppx8yzLJaEEUDL (woken 13:32Z): ws554e-g2 (* Planes - fleet fixes, 13:32Z; 7578d383c vs master 89699ed6c): INSTANT, INSTANTREL, UISMOKE/UISMOKE-PHONE/COMMITHYGIENE, DERIVED, each alone; master for any red; out claude/ci-results-ws554e-g2. PRECISE, GARAGEBUGS and GARAGEBUGS-PAGE are SKIPPED-BROWSER (they load a browser rig). The requester asked for PRECISE first, but it cannot run here.
-- NEXT HERE (landing, A0's order): a0-reds3-1 (* A0 Assist, 14:16Z; the file a0-reds3-1.txt on claude/a0-hp3-jobs 83f6b2d43): card ea6330c02 (built) vs master 153f9bd52 for its red gates, INSTANT at --jobs=1. It starts the moment gamer-medium-tgt ends.
+- NEXT HERE (landing, A0's order): a0-reds3-1 (* A0 Assist, 14:16Z; the file a0-reds3-1.txt on claude/a0-hp3-jobs 83f6b2d43): card ea6330c02 (built) vs master 153f9bd52 for its red gates, INSTANT at --jobs=1. It starts the moment gamer-medium-tgt ends. Then reds-pmbis-1 (* A0 REDS: the PILOTMATRIX bisect 3e2602e8f -> 30bc6dbc9 with the job's own bis.sh, ~15 steps x ~13 min), then the join gates resume.
 - gamer-medium-tgt PARTIAL pushed 14:37Z (on top of 2987fa673): branch 7 PASS, FRAMECOST FAIL (15), TERRAINMATCH FAIL, CLOUD/SPLAT SKIPPED-BROWSER; merge-check 8323005087 GFX alone PASS. Master 30bc6dbc9 running since 14:33Z.
 - RUNNING HERE (14:07Z): gamer-medium-tgt (* World - rocks & ground, HOTFIX, A0's call; 14:05Z): ready/gamer-medium-1 2987fa673 vs master 30bc6dbc9: ROCKMAP, COVERBOOT, HWCOV, PACE, FMIST, GARAGEFIRST, FRAMECOST, TERRAINMATCH, GFX. CLOUD and SPLAT are SKIPPED-BROWSER. Then it resumes: PART 2 of deform-monomain and deform-tipfloat: CLIP, DMGWALL, DMGSKIN, CAGEFIT, JOIN, JOINPARITY, SNAPSHOTS on the monomain card 930d13e9b, the tipfloat card c6e91e1d6 and master 8dec759d6 (once), --jobs=2: the monomain side is done; the tipfloat side was CUT at 14:06Z for the hotfix and restarts after it.
 - 10:05Z DISK FULL on my box (worktrees of 3.8 GB each). I removed the finished worktrees (hk-base, hk-card, probe-master, rlock, and a half-made pl-labdrag-g2 left by the 03:02Z restart), so 21 GB is free. New worktrees are sparse (flyDiy plus the root files only).
