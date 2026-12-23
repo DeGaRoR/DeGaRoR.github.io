@@ -1,7 +1,12 @@
 reds-rtbis-1 (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
 
 build: none (built files as committed)
+probe_4162234b1.log: (no GATE line)  (running)
 probe_8dec759d6.log: (no GATE line)  (running)
+     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
 run.log: (no GATE line)  (running)
 
 
