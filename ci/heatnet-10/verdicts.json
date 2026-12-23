@@ -1166,32 +1166,62 @@
  {
   "id": "PHONEBENCH",
   "line": 19,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PHONEBENCH: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PHONETRIP",
   "line": 19,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PHONETRIP: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PHONELAND",
   "line": 19,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PHONELAND: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "TESTFIELD",
   "line": 19,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE TESTFIELD: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "BOOT",
   "line": 19,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE BOOT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "MAPBAKE",
   "line": 19,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE MAPBAKE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HWCOV",
