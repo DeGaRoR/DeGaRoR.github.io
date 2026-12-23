@@ -1,0 +1,40 @@
+=== APSMOOTH ===
+APSMOOTH - the game's flight, the game's day; thresholds: roll <= 6 deg (tail-up to lift-off), air (expert) <= 10 deg, level h rms <= 5 m (from the capture; past the plan <= 10 m), hands <= 15 /min, touch <= 1.35 Vs
+  ok   cub expert         roll   1.0 deg (tail-up -> lift-off) | air 15 s   0.8 deg
+  ok   cub club           roll   1.0 deg (tail-up -> lift-off) | air 15 s   1.0 deg (KNOWN: the persona air weave)
+  ok   cub student        roll   0.9 deg (tail-up -> lift-off) | air 15 s   1.6 deg (KNOWN: the persona air weave)
+  FAIL cub level          HOME,w3: completed, h rms 1.31 m (peak 5), hands da/dr/de 19.94/14.2/9.97 /min, touch 1.05 Vs, go-arounds 0 | before the capture 2.88 s (worst 8.02 m; closing judged), past the plan 0.94 m (<= 10)
+  ok   jodel expert       roll   0.5 deg (tail-up -> lift-off) | air 15 s   0.7 deg
+  ok   jodel club         roll   0.6 deg (tail-up -> lift-off) | air 15 s   1.1 deg (KNOWN: the persona air weave)
+  ok   jodel student      roll   0.5 deg (tail-up -> lift-off) | air 15 s   1.9 deg (KNOWN: the persona air weave)
+  FAIL jodel level        HOME,HOME: completed, h rms 51.11 m (peak 121.94), hands da/dr/de 3.16/2.37/1.18 /min, touch 1.07 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.96 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+  ok   c172 expert        roll   3.5 deg (whole roll) | air 15 s   0.9 deg
+  ok   c172 club          roll   3.6 deg (whole roll) | air 15 s   1.3 deg (KNOWN: the persona air weave)
+  ok   c172 student       roll   3.6 deg (whole roll) | air 15 s   2.5 deg (KNOWN: the persona air weave)
+  FAIL c172 level         HOME,w3: completed, h rms 1.32 m (peak 4.99), hands da/dr/de 19.95/42.26/23.67 /min, touch 1.04 Vs, go-arounds 0 | before the capture 1.28 s (worst 7.19 m; closing judged), past the plan 4.5 m (<= 10)
+  ok   rufus expert       roll   0.6 deg (tail-up -> lift-off) | air 15 s   3.1 deg
+  ok   rufus club         roll   0.6 deg (tail-up -> lift-off) | air 15 s   3.7 deg (KNOWN: the persona air weave)
+  ok   rufus student      roll   0.6 deg (tail-up -> lift-off) | air 15 s   4.4 deg (KNOWN: the persona air weave)
+  FAIL rufus level        HOME,w3: completed, h rms 0.99 m (peak 9.32), hands da/dr/de 57.3/16.6/10.09 /min, touch 1.17 Vs, go-arounds 0 | before the capture 2.15 s (worst 8.76 m; closing judged), past the plan 0.65 m (<= 10), 0.53 s never captured (judged)
+  ok   mosquito expert    roll   0.5 deg (tail-up -> lift-off) | air 15 s   1.1 deg
+  ok   mosquito club      roll   0.5 deg (tail-up -> lift-off) | air 15 s   1.3 deg (KNOWN: the persona air weave)
+  ok   mosquito student   roll   0.5 deg (tail-up -> lift-off) | air 15 s   2.9 deg (KNOWN: the persona air weave)
+  FAIL mosquito level     HOME,w3: NOT completed, h rms 22.94 m (peak 111.56), hands da/dr/de 79.81/11.77/5.15 /min, touch -, go-arounds 2 | before the capture 65.9 s (worst 121.9 m; closing judged), past the plan 3.98 m (<= 10), 14.22 s never captured (judged)
+  INFO jodel HOME,w2      (w2 into the tailwind): completed, h rms 4.63 m, hands da/dr/de 4.24/4.24/2.65 /min, go-arounds 0, touch 1.04 Vs (never judged)
+  failures:
+    cub level: hands 19.94/min
+    jodel level: h rms 51.11
+    c172 level: hands 42.26/min
+    rufus level: hands 57.3/min
+    mosquito level: not completed
+    mosquito level: h rms 22.94
+    mosquito level: hands 79.81/min
+    mosquito level: 2 go-around
+GATE APSMOOTH: FAIL
+(exit code 1)
+
+──────── summary ────────
+APSMOOTH  FAIL  1948.1 s
+total           1948.1 s
+
+BATTERY: FAIL — never deliver red.

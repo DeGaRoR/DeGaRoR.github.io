@@ -6,7 +6,7 @@ edited row: 1176:  { id: 'APSMOOTH', file: '_apsmooth_check.js', tier: 'full', t
 1) node tools/run_gates.js --no-build --jobs=2 --verbose --only=WS109,NINESTRIPS,STOL,PILOTMATRIX,ALTIPORT > ../ci/ninefl-9/gates.log 2>&1
    exit code 1 ; UTC 2026-12-23T11:07:49Z -> 2026-12-23T13:11:17Z
 2) node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=APSMOOTH > ../ci/ninefl-9/gates_apsmooth.log 2>&1   (alone)
-   exit code (not finished) ; UTC 2026-12-23T13:11:17Z -> (not finished)
+   exit code 1 ; UTC 2026-12-23T13:11:17Z -> 2026-12-23T13:43:45Z
 UTC start (build): 2026-12-23T11:07:44Z
 nproc 4 ; node v22.24.0 ; memory 16087 MB ; ran beside: nothing (the earlier jobs were finished and their worktrees removed before this one started)
 git status --porcelain (worktree):
