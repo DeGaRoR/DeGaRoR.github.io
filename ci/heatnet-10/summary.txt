@@ -1,4 +1,4 @@
-COUNTS 257 PASS / 30 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 155 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 263 PASS / 30 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 149 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -747,12 +747,21 @@ POSEBACK         line48  PASS
     GATE POSEBACK: PASS
 APHONEST         line48  PASS
     GATE APHONEST: PASS
-WS087            line49  PENDING (line running)
-WS109            line49  PENDING (line running)
-GEAR             line49  PENDING (line running)
-BRAKEDRAW        line49  PENDING (line running)
-RETRACT          line49  PENDING (line running)
-HOUSE            line49  PENDING (line running)
+WS087            line49  PASS
+    GATE WS087: PASS
+WS109            line49  PASS
+    [shard 0/4] GATE WS109: PASS
+    [shard 1/4] GATE WS109: PASS
+    [shard 2/4] GATE WS109: PASS
+    [shard 3/4] GATE WS109: PASS
+GEAR             line49  PASS
+    GATE GEAR: PASS
+BRAKEDRAW        line49  PASS
+    GATE BRAKEDRAW: PASS
+RETRACT          line49  PASS
+    GATE RETRACT: PASS
+HOUSE            line49  PASS
+    GATE HOUSE: PASS
 LODS             line50  PENDING
 VILLAGE          line50  PENDING
 BAY              line50  PENDING
