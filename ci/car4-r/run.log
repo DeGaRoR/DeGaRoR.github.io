@@ -161,3 +161,13 @@ wall             302.4 s  (jobs 2)
 BATTERY: PASS
 
 ##### G1 exit 0 (2026-12-23T12:30:55Z)
+
+##### G2 (2026-12-23T12:31:04Z): cd /workspace/wt-car4-r && mkdir -p /workspace/worker6/car4-r-master && git -C /workspace/DeGaRoR.github.io fetch -q origin 30bc6dbc9c454b9a806e1f44de43fb22984d394e && (git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-car4-r-master 2>/dev/null; git -C /workspace/DeGaRoR.github.io worktree add -q --detach /workspace/wt-car4-r-master 30bc6dbc9c454b9a806e1f44de43fb22984d394e) && cd /workspace/wt-car4-r-master && test "$(git rev-parse HEAD)" = 30bc6dbc9c454b9a806e1f44de43fb22984d394e && echo 'master HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e, checked' && cd flyDiy && { echo 'master side: 30bc6dbc9c454b9a806e1f44de43fb22984d394e, HEAD checked'; node tools/build.js && node tools/run_gates.js --no-build --verbose --jobs=2 --only=DRIVE-TRIP,VEHICLE,UISMOKE,INPUT; } > /workspace/worker6/car4-r-master/run_gates.log 2>&1; echo "master side exit $?"; grep -E '^GATE ' /workspace/worker6/car4-r-master/run_gates.log | sed 's/^/M /'
+master HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e, checked
+master side exit 0
+M GATE INPUT: PASS
+M GATE VEHICLE: PASS
+M GATE DRIVE-TRIP: PASS
+M GATE UISMOKE: PASS
+
+##### G2 exit 0 (2026-12-23T12:34:37Z)
