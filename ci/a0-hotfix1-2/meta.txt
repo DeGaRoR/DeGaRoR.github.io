@@ -12,3 +12,5 @@ commands: every non-# line of a0-hotfix1-2.txt, in order, with bash from flyDiy/
   node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE,WINGFLEX,WINGSTRUCT
   node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLEX,GEN
 HEAD 9bd92afe0aad8a1d98a410a70bf6d53808785945, checked (2026-12-23T11:33:00Z)
+base WINGFLEX: worktree HEAD b89159814ec069cbdea3719fa46c3c4636849c33 checked; node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX
+job end UTC: 2026-12-23T11:59:05Z
