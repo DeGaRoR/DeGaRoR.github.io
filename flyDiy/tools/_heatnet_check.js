@@ -19,6 +19,10 @@
 //   NO FREE WAY OUT  a cowl with a face and no outlet passes nothing through the fins (the margin 0, its limit the outlet)
 //   DETERMINISM  (5.2-9) the same card twice gives the same numbers, bit for bit
 //   OFF          GEN_RULES.heatNet false: no network in the answer, the outlet sized as before (GATE COOL holds the rest)
+//   SIDES (H1d)  which side of the fins an opening feeds is where it sits (genHeatSide), never a pressure mean: a big
+//                outlet added at a tractor's firewall end raises the flow and turns no other opening round; Garage's
+//                cut-out pair adds flow; a pusher's turned cowl takes its air in at the firewall end and out round the
+//                spinner; an outlet added at or below the drain's pressure never lowers the flow (40 seeded networks)
 //   ADVISORY     (the user 23 Dec: "advisory only for now, with the new model") GEN_RULES.heatAdvice on, heatNet off: the
 //                network's verdict rides beside today's (C.advice, the climb row's row.advice) and NO CERTIFICATE MOVES -
 //                every cooling row's level, value and words, the plaque's summary, the margins, the drag and the cockpit's
@@ -182,6 +186,39 @@ console.log('THE FINS\' DROP PER ENGINE (H1c, 5.2-5/6: genHeatDpNeed, at the hot
   R.heatNet = true;
   const c = coolOf(defs[0][1]);
   ok(c.hot.net && c.hot.net.dpSrc === 'law' && Math.abs(c.hot.net.dpNeed - a65.dp) < 1e-9, 'the Cub\'s network runs on its A-65\'s own drop (' + (c.hot.net && Math.round(c.hot.net.dpNeed)) + ' Pa, ' + (c.hot.net && c.hot.net.dpSrc) + ')');
+}
+
+console.log('SIDES (H1d: where an opening sits decides which side of the fins it feeds)');
+{
+  const net = (cooling, uz, extra) => {
+    const spec = { cowl: { len: 0.7, halfW: 0.35, top: 0.3, bot: 0.3 }, cooling: Object.assign({}, cooling, extra ? { openings: extra } : {}) };
+    const N = C.genHeatOpenings(spec, { k: 0 }), rho = 1.13, kCore = 2 * rho * 1370 / (0.6 * 0.6);
+    const F = C.genHeatField({ V: 33, rho, T: 1400, R: 0.9, zd: N.L + K.gap, uz });
+    const open = N.list.map(B => ({ A: B.A, n: B.n, Cd: K.Cd, rho, p: C.genHeatOpenP(B, F(B.pos[2], B.r), uz, K, N.L), side: C.genHeatSide(B, uz, N.L) }));
+    const S = C.genHeatSolve({ open, kCore, rhoCore: rho });
+    const by = w => N.list.map((B, i) => B.what === w ? S.side[i] : null).filter(x => x != null);
+    return { S, by, open };
+  };
+  const T = { face: 0.05, ring: 0.02, band: 0.004, gills: 0.006, scoop: 0.01 };
+  const a = net(T, -1), b = net(T, -1, [{ what: 'extraOut', A: 0.25, n: 1, pos: [0, -0.3, 0], normal: [0, 0, -1] }]);
+  const keep = ['face', 'scoop', 'ring', 'band', 'gills'].every(w => a.by(w).join() === b.by(w).join());
+  ok(b.S.m > a.S.m && keep && b.by('extraOut')[0] === -1, 'a tractor + a 0.25 m2 outlet at its firewall end: the flow ' + a.S.m.toFixed(3) + ' -> ' + b.S.m.toFixed(3) +
+     ' kg/s, every other opening on the side it was (table 4\'s C172 search: the pressure mean turned them round)');
+  const c = net(T, -1, [{ what: 'cutout', A: 0.0096, n: 2, pos: [0.3986, 0.0323, 0.2010], normal: [0.967, -0.111, 0.230] }]);
+  ok(c.S.m > a.S.m && c.by('cutout')[0] === -1, 'Garage\'s cut-out pair (ws522-1\'s headless figures) drains the fins and adds flow: ' + a.S.m.toFixed(3) + ' -> ' + c.S.m.toFixed(3));
+  const p = net(T, 1);
+  ok(p.by('ring')[0] === 1 && p.by('gills')[0] === 1 && p.by('face')[0] === -1 && p.S.m > 0, 'a pusher\'s turned cowl: the ring and the gills feed the fins, the face round the spinner drains them (' + p.S.m.toFixed(3) + ' kg/s)');
+  let seed = 11, bad = 0;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  for (let t = 0; t < 40; t++) {
+    const open = [];
+    for (let i = 0; i < 2 + Math.floor(rnd() * 3); i++) open.push({ A: 0.005 + 0.05 * rnd(), n: 1, Cd: K.Cd, p: 200 + 900 * rnd(), rho: 1.1, side: 1 });
+    for (let i = 0; i < 1 + Math.floor(rnd() * 3); i++) open.push({ A: 0.005 + 0.05 * rnd(), n: 1, Cd: K.Cd, p: -400 + 500 * rnd(), rho: 1.1, side: -1 });
+    const k = 50 + 5000 * rnd(), s0 = C.genHeatSolve({ open, kCore: k, rhoCore: 1.1 });
+    const s1 = C.genHeatSolve({ open: open.concat([{ A: 0.002 + 0.1 * rnd(), n: 1, Cd: K.Cd, p: s0.pOut - 300 * rnd(), rho: 1.1, side: -1 }]), kCore: k, rhoCore: 1.1 });
+    if (!(s1.m >= s0.m - 1e-12)) bad++;
+  }
+  ok(bad === 0, 'forty seeded networks: an outlet added at or below the drain\'s pressure never lowers the flow (' + bad + ' did)');
 }
 
 console.log('ADVISORY (heatAdvice on, heatNet off: shown, never deciding)');
