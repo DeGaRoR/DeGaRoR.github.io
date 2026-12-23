@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 10:18Z
+# WORKER-2 status, 2026-12-23 10:28Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -789,6 +789,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws553-a5 (HELPER-D): one-line try stopped at 9/45 jobs (gates_branch_try1.log, no verdicts taken); cards-only diffstat 37 files +423/-29. Rerun since 10:01 in 5 lines per side, two lines at a time (4 cores, DERIVED shards take 6 GB heap each), branch then master
 - wxmenu-tgt-c (claude/wx-menu-2 d08f48b61, built) and wxmenu-tgt-m (master 30bc6dbc9, built) (* World · airfields, A0's order: 28 gates, --jobs=3, card first): QUEUED on HELPER-A right after a0-reds2-2's master side (running), ahead of Pilot's ws565-g1; each split into 4 lines of 7 (one 28-gate batch wouldn't fit a helper's 2 h cap, and a cut loses every verdict). WXMENU doesn't exist on master. NOT STARTED YET: STATUS will say when each starts. Out claude/ci-results-wxmenu-tgt-c / -m
 - ws553-a6 (A0 Assist for * Garage · phone UI: 20f826e23 built, panelrules, roster + --apply, PANELRULES GPSFACE PANEL DASH CARDS, digest; no master side) RUNNING here in the side worktree since 10:18 (job file read, tools scanned), a background task under the cap; out claude/ci-results-ws553-a6
+- ws553-a5 (HELPER-D): two lines at once ran out of memory (6 OOM kills of 5.5-6 GB node processes 10:05-10:23); branch OPENORDER killed twice = no verdict yet. B2 pushed (ab4aa41dc): CARDS, PLANELISTS, MEDIA, PLANEFICHE, PANEL, DASH PASS; GPSFACE FAIL; PANELRULES FAIL (1). B1 pushed 0af24c6e8. Now ONE line at a time; killed / GATE-less gates rerun alone with nothing else running; then B5 and master L1-L5. Master expected late afternoon
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
