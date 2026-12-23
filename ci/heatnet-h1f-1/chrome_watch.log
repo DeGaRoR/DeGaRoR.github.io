@@ -1,13 +1,1 @@
-2026-12-23T13:21:46Z CHROME pid 879 killed during B01: /bin/bash -c source /root/.claude/shell-snapshots/snapshot-bash-kdchohncavmu.sh 2>/dev/null || true && \builtin export BUN_OPTIONS="--smol${BUN_OPTIONS:+ $BUN_OPTIONS}" && \builtin shopt -u extglob fa
-cat > $D/meta.txt <<EOF
-job heatnet-h1f-1 (from * Engines · heat via WORKER-7'"'"'s GO) - runner WORKER-7c (cloud, spawned by WORKER-7), alone on its container
-ref claude/engines-heat-h1f-wip, tip 397e84bb596dc7c9c51543f513df11c1eb24c98d (checked = expected); fresh detached worktree, HEAD checked before every batch
-build: node tools/build.js (from flyDiy/) exit 0, build 1a391d645a42 (build.log); never committed
-run_gates_long.js: node -e "const f=require('"'"'fs'"'"');const a=f.readFileSync('"'"'tools/run_gates.js'"'"','"'"'utf8'"'"');const b=a.replace('"'"'job.gate.timeout || 1800_000'"'"','"'"'10800_000'"'
-UTC start: $(date -u +%FT%TZ); nproc $(nproc); node $(node --version); mem 15 GB
-gates: 504 rows (core 460 + full 44) parsed as text from tools/run_gates.js; 22 SKIPPED-BROWSER + 1 SKIPPED-TIMING withheld (summary.txt); 481 run in 44 batches (batches.txt), INSTANT / INSTANTREL / D
-per batch Bnn (from flyDiy/): node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=<batch line>
-a Chrome watchdog kills any chrome/chromium process during the runs and logs it (chrome_watch.log); CLOUD, ASSETS, SHEETWORKER were flagged by the scan but only mention a browser tool (existsSync / co
-EOF
-setsid nohup $S/drive5.sh > $S/drive5.outer 2>&1 < /dev/null &
-sleep 30; cat $D/progress.txt' && pwd -P >| /tmp/claude-0b43-cwd 
+2026-12-23T13:22:04Z note: the first watchdog (13:21:46Z) matched on command-line text and killed this runner's own tool shell (pid 879, not a browser; no gate touched); replaced by a process-name match

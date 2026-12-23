@@ -47,3 +47,74 @@ wall               2.6 s  (jobs 2)
 
 BATTERY: PASS
 ### B01 END 2026-12-23T13:21:49Z rc=0
+### B02 2026-12-23T13:21:51Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=PLOTQUERY,PATCHBOUNDS,PACECADENCE,EVENWAIT,STEADY20,SCENERYLIGHTS,AA,POSTFX,INPUT,ATMOS,HYPOT,BEAMSIMD
+[run_gates] 0/12 jobs done · running INPUT 30 s, BEAMSIMD 30 s
+[run_gates] 0/12 jobs done · running INPUT 60 s, BEAMSIMD 60 s
+=== PLOTQUERY ===
+PLOTQUERY: PASS 17279 exact public cover queries; polygon checks 1000 vs 460500
+GATE PLOTQUERY: PASS
+=== PATCHBOUNDS ===
+PASS warm grid vertex reads 27 vs 67500 full walk
+PASS background cap; unchanged forced, explicit-nMax and cheap-quadrant limits
+GATE PATCHBOUNDS: PASS
+=== PACECADENCE ===
+GATE PACECADENCE: PASS
+=== EVENWAIT ===
+PASS the graphics menu has the row in both its lists, off by default
+PASS picked on, then off: the clock is told once each; an untouched off never overrides ?evenwait=1 ([true,false])
+GATE EVENWAIT: PASS
+=== STEADY20 ===
+  ok   7 the graphics menu's 'steady 20' row (free, on by default) drives FLYDIY_PACE.steady
+  ok   7 the even 20 is the frame clock's alone: the render scale is never told (no picture size change), capOf / budgetMs keep the 30
+GATE STEADY20: PASS
+=== SCENERYLIGHTS ===
+GATE SCENERYLIGHTS: PASS
+=== AA ===
+34/34 checks
+GATE AA: PASS
+=== POSTFX ===
+35/35 checks
+GATE POSTFX: PASS
+catcher run: {"reads":1,"eyeReads":0,"eyeAdapts":40,"queries":11,"trips":1,"events":1,"eyeMs":51}
+=== INPUT ===
+  club/keys: bank held 38° (ArrowRight → right), pitch +8.9° → re-engaged: peak |pitch| 11°, peak bank 33°, bank at 20-25 s 0.0°, alt loss 7 m, ENROUTE OK
+224/224 checks
+GATE INPUT: PASS
+=== ATMOS ===
+  ok   and clearing the weather restores the exact zero
+ISA to 0.2% over 11 km; sea level exact; hot-and-high 420 m / 35 C = DA 1133 m, sigma 0.896, piston thrust 89%, electric 96%
+GATE ATMOS: PASS
+=== HYPOT ===
+PASS random: 4000000 triples, 4000000 pairs - 0 / 0 differ
+PASS specials: 2366 combinations - 0 differ
+GATE HYPOT: PASS
+[run_gates] 11/12 jobs done · running BEAMSIMD 90 s
+[run_gates] 11/12 jobs done · running BEAMSIMD 120 s
+[run_gates] 11/12 jobs done · running BEAMSIMD 150 s
+[run_gates] 11/12 jobs done · running BEAMSIMD 180 s
+[run_gates] 11/12 jobs done · running BEAMSIMD 210 s
+[run_gates] 11/12 jobs done · running BEAMSIMD 240 s
+[run_gates] 11/12 jobs done · running BEAMSIMD 270 s
+=== BEAMSIMD ===
+  ok   Cessna 172, crash (495 members): two at a time 94f94a148ae42a70, flat 94f94a148ae42a70, plain 94f94a148ae42a70
+  ok   Cessna 172: the crash broke parts (54)
+GATE BEAMSIMD: PASS
+
+──────── summary ────────
+PLOTQUERY PASS     4.5 s
+PATCHBOUNDS PASS     0.8 s
+PACECADENCE PASS     0.4 s
+EVENWAIT  PASS     0.1 s
+STEADY20  PASS     0.1 s
+SCENERYLIGHTS PASS     0.0 s
+AA        PASS     0.0 s
+POSTFX    PASS     0.2 s
+INPUT     PASS    67.2 s
+ATMOS     PASS     1.6 s
+HYPOT     PASS     1.0 s
+BEAMSIMD  PASS   274.2 s
+total            350.1 s
+wall             274.2 s  (jobs 2)
+
+BATTERY: PASS
+### B02 END 2026-12-23T13:26:26Z rc=0
