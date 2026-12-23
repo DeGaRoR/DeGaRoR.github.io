@@ -1,0 +1,8 @@
+HEAD ff3f8d14301059e6ff8cd24070f390276c144904
+build exit 0
+instant exit 1
+  wgSpan       previews 4/4 (deformed 0)  objects 961/961  DIFFER 0 + spec 849e8c0bd8be2a0f vs 40e9dd3a4c1d8dd6  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (12.5 s)
+  wall metal: 265 s (boot 244 s; slowest rows wgSpan 12 s)
+GATE INSTANT: FAIL (1 row(s) differ)
+.fuselage.cowlDeck: 0.6780604099799512  vs  0.6780604099799511
+END 0

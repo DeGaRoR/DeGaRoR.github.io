@@ -1,0 +1,11 @@
+  == metal  boot spec 2b78b8ecca05d515  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 961/961  DIFFER 0 + spec 849e8c0bd8be2a0f vs 40e9dd3a4c1d8dd6  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (12.5 s)
+     footwell, crew: short {"xHalf":0.549,"yLip":-2.37,"zTop":-0.015,"zFloor":-0.436}  long {"xHalf":0.549,"yLip":-2.37,"zTop":-0.015,"zFloor":-0.436}
+   writes, short:
+     -2.37/-0.015/-0.436  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+     -2.37/-0.015/-0.436  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+   writes, long:
+     -2.37/-0.015/-0.436  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  wall metal: 265 s (boot 244 s; slowest rows wgSpan 12 s)
+  1 row(s) differ
+GATE INSTANT: FAIL (1 row(s) differ)
