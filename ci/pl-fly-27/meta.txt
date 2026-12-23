@@ -1,0 +1,6 @@
+ref: pl-fly-27
+sha: 269fc2b3ad4860137c0d7666561b6b24f7f2545d
+cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --only=FLYPOSE,UISMOKE,COMMITHYGIENE --jobs=1
+start: 2026-12-23T18:17:24Z
+end: 2026-12-23T18:20:18Z
+node: v22.24.0

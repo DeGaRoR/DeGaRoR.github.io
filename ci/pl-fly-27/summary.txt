@@ -1,0 +1,20 @@
+No gate said SKIPPED-BROWSER (Chromium, headless, SwiftShader on this box).
+pl-fly-27 at 269fc2b3ad4860137c0d7666561b6b24f7f2545d (rev-parse 269fc2b3ad4860137c0d7666561b6b24f7f2545d); local build 96f92dac85bb, not committed; alone on the box; FLYHAND DROPPED: not a gate id in this tree (run_gates.js has no id 'FLYHAND'; with it the runner exits 2 and runs nothing). Ran: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --only=FLYPOSE,UISMOKE,COMMITHYGIENE --jobs=1
+ref sha: 269fc2b3ad4860137c0d7666561b6b24f7f2545d
+exit code: 0
+build id: 96f92dac85bb
+
+== GATE lines ==
+GATE UISMOKE: PASS
+GATE FLYPOSE: PASS
+GATE COMMITHYGIENE: PASS
+
+== FAIL rows (all gates) ==
+
+== gate time table ==
+──────── summary ────────
+UISMOKE   PASS   105.5 s
+FLYPOSE   PASS    63.0 s
+COMMITHYGIENE PASS     2.8 s
+total            171.3 s
+BATTERY: PASS
