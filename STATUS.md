@@ -1,14 +1,13 @@
-2026-12-23T19:20:23Z
-RUNNING: pl-aero-g1 FINISHING (pushed 4585ef30e): 12 gates rerun alone - 10 PASS, DMGGEAR FAIL, ROUNDTRIP FAIL (5), TREESHEETS NO VERDICT (cut at 1800 s on its retry); by-name comparison with master 28eb53644 logs (27 gates on both sides) is in its summary. CORRECTION: batch 02's DMGOCCUPANT, FRAMECOST, CABINFAR hold killed-child rows (exit null) - now NO VERDICT and rerun alone (~1 h), then the final push | DONE since: gliders-prop12 f6351a0c3 (the job's awk got literal backslashes; the TK reading added from the logs, labelled), gliders-size1 3e3ddcbf9, reds-rt3-1 d262073d8, reds-ws576-2 bce8f2438, gliders-prop11 211c8d133 | DROPPED at their owners' word: ws550-1, heat-impact-6 | ON HELPERS: reds-foldup-1 (A0 REDS for * Planes; since 18:37Z)
-QUEUE PLACES: 1 reds-foldup-1 (helper) / 2 pl-aero-g1 last 3 reruns-alone (here) / 3 heads-3 (after pl-aero-g1; A = 5f5348da0) / 4 cards-a4 rerun DERIVED,OPENORDER (after heads-3)
+2026-12-23T19:47:56Z
+RUNNING: heads-3 since 19:47Z (* Livery, A0's order): side A 5f5348da0 (line 1 ENGHEADS,ENGHEADS-PAGE; line 2 the 28 engine/save gates; line 3 ARCHETYPES), then side B 5a71de4a3 (lines 2-3) | DONE since: pl-aero-g1 4513db745 FINAL (456 gates: 395 PASS, 60 FAIL, 1 NO VERDICT = TREESHEETS cut at 1800 s on its retry; 15 gates rerun alone; by-name comparison with master 28eb53644: red on the branch only BEAMSIMD, CLOUDSOFT; master-only none), gliders-prop12 f6351a0c3, gliders-size1 3e3ddcbf9, reds-rt3-1 d262073d8, reds-ws576-2 bce8f2438 | DROPPED at their owners' word: ws550-1, heat-impact-6 | ON HELPERS: reds-foldup-1 (A0 REDS for * Planes; since 18:37Z)
+QUEUE PLACES: 1 reds-foldup-1 (helper) / 2 heads-3 (here) / 3 cards-a4 rerun DERIVED,OPENORDER (after heads-3)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 165; every result is on its claude/ci-results-<id> branch)
-- heat-impact-2 DONE (here; 8bfdaf0e7 built): HEATNET PASS; heat_impact exit 0, PASS->FAIL 45, FAIL->PASS 0, of 120 rows
+(last 36 of 166; every result is on its claude/ci-results-<id> branch)
 - derived106-1 DONE (helper 95d945130; verified by WORKER-5): branch 6c4aa071b 8 PASS (DERIVED NO VERDICT on shard 8 in the battery -> rerun alone PASS 18/18); master 8dec759d6 DERIVED FAIL only shard 17 'FAIL list:106 Spitfire (WIP)'; branch list:106 ok; PAINT no gate id
 - gliders-rest-base DONE (here; a0f4dff6c no build): archae rc=0 (pusher eppg 331 N, V 0.02 m/s at full thrust over 12 s), ls4 rc=0 (engine none)
 - gliders-rest-wip DONE (here; f2c1109c1 built a0daa5065748): archae rc=0 (same as base, 331 N, V 0.02 m/s); ls4 rc=0, mass 525 kg (base 482), at 10 s wing nodes WB touch/sink up to 0.058 m below ground, skid 108 at -0.012
@@ -44,3 +43,4 @@ BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a
 - reds-jp6-bis-1 DONE (helper; verified): END 0; stage 1 first bad 0b7b349fb, stage 2 first bad 04d475f47 (tools-only commit, same page build both sides - noted)
 - ninefl-js DONE (here; p e7f7f0e1b / m 8dec759d6, built): p capsized, m completed
 - hbphone-1 DONE (helper; verified e695b3f77): A PASS; B FAIL 3 (lifted, no stuck; chapters 04A/04B not build, not Lab deck; miss showed a chapter); C FAIL 3 (lifted; no chapter / picker next / Lab deck); no rig line on touch emulation
+pl-aero-g1 FINAL 4513db745
