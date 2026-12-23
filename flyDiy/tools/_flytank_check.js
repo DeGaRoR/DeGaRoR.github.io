@@ -121,7 +121,10 @@ function stills(W) {
   let head = null;
   S.traverse(o => { if (!head && /(^|:)Head$/.test(o.name || '')) { let q = o, crew = false; for (; q; q = q.parent) if (/^edCrew1$/.test(q.name || '')) crew = true; if (crew) head = o; } });
   S.traverse(o => {
-    if (!o.isMesh || !o.geometry || !o.geometry.attributes.position || !visibleChain(o)) return;
+    // (visible up to the editor's scene, not past it: in flight the editor stands hidden - pl-fly-18 drew 0 triangles - and
+    //  the snapshot reads the scene's own flags, as snapshotAt does)
+    if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return;
+    for (let q = o; q && q !== S; q = q.parent) if (q.visible === false) return;
     const ud = o.userData || {}; if (ud.edHi || ud.edMarker) return;
     let inEnergy = false; for (let q = o.parent; q; q = q.parent) if (q.name === 'cageLayer:energy') inEnergy = true;
     const tank = inEnergy && TANK_RE.test(o.name || '');
