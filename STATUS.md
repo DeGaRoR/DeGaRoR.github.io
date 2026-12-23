@@ -1,12 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, idle
-- updated: 2026-12-23T13:27:37Z (UTC)
+- updated: 2026-12-23T13:40:27Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none here; helpers: heatnet-10 on WORKER-7f (line 26), heatnet-h1f-1 on WORKER-7c
-- last progress: 13:27Z check-in: foldup ref still absent
+- running job: none here; helpers: heatnet-10 on WORKER-7f, heatnet-h1f-1 on WORKER-7c
+- last progress: 13:40Z pilot-ls4arch DONE (ARCHETYPES PASS both)
 - queue: planes-foldup-a1 + m1 (* Planes; a1 = claude/planes-foldup-1 15ed4f2a2, m1 = master 30bc6dbc9; ROUNDTRIP,FRAMECOST,DMGUPLOAD,COMMITHYGIENE --jobs=1 each side; one out claude/ci-results-planes-foldup-a1) - WAITING: claude/planes-foldup-1 / 15ed4f2a2 not on origin (last checked 13:27Z)
+planes-ws561-2 (* Planes, scratch probe: 5 points 74c3a1fa3~1, 74c3a1fa3, 628b13aad, 048b94e8e, a813c6357; probe from 8bcb9150c; out claude/ci-results-planes-ws561-2) - WAITING: the probe source claude/scratch-ws561 / 8bcb9150c is not on origin (13:36Z); points resolved: 74c3a1fa3~1 = 01236b0a3
 
 ## With helpers / alongside
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
@@ -65,6 +66,7 @@
 - a0-reds2-gb (A0 Assist add-on -> WORKER-7b): DONE GARAGEBUGS PASS on card 1c9c5bc43 and master 30bc6dbc9; out claude/ci-results-a0-reds2-gb [relayed for 7b]
 - a0-hotfix1-2 (A0 Assist -> WORKER-7b, card 9bd92afe0 vs base b89159814; done ~11:59Z): DONE 5 PASS / 1 FAIL / 0 NV; WINGFLEX (1) arch chinook 1.12 % = base row word for word (base FAIL (3), + skymaster/pushPull not on the card), 0 NEW; out claude/ci-results-a0-hotfix1-2 [relayed for 7b]
 - pilot-push2 (* Pilot, dbadf79fa, renamed from gliders-push2; HERE 13:03Z-13:18Z): DONE 4 runs rc 0 (build a01eb81fd4e9) after the as-written to=w23 runs all failed (no aerodrome to=w23; rerun with w23 bare): archae push STOPPED at w23 landing OFF; archae winch diverted to w2, crashed (fus member broke) in ROLLOUT; ls4 winch / cartow STOPPED at w23 landing ON; out claude/ci-results-pilot-push2
+- pilot-ls4arch (* Pilot, p 5caedefad / m 6f0628a0e; HERE 13:36Z-13:40Z): DONE GATE ARCHETYPES PASS both; LS4 off the strip on both (p water-dump 170 kg, touched 181 m in, 26 m off; m touched 691 m in, 424 m past the end); out claude/ci-results-pilot-ls4arch
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
