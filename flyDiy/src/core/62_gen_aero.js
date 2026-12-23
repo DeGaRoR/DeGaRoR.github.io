@@ -1068,7 +1068,7 @@ function genCoolingOne(S, o, k) {
     const r = { rho, oatC: Tc, Q: Q / 1000, dT: dT(Tc), need, pass, flow, bare, margin: need > 0 ? pass / need : Infinity, Vin, limit,
                 inNeed: null, inPass: null, outNeed: null, outPass: null,
                 net: { pRef: sol.pRef, pIn: sol.pIn, pOut: sol.pOut, m: sol.m, ops: sol.ops, V, rho, dpNeed: DP.dp, dpSrc: DP.src,
-                       open: base.map((B, i) => ({ what: NET.list[i].what, A: B.A, n: B.n, p: B.p, m: sol.m_i[i], nz: NET.list[i].normal[2] })) } };
+                       open: base.map((B, i) => ({ what: NET.list[i].what, A: B.A, n: B.n, p: B.p, m: sol.m_i[i], nz: NET.list[i].normal[2], side: sol.side[i] })) } };
     if (size) {
       // the inlets (or the outlets) as drawn x s that pass m x the need, in closed form: scaling one side keeps its mean
       // pressure (a weighted mean) and which openings are on it; its area then (Infinity: never, the rest binds)
