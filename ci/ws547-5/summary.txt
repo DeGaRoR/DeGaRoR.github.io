@@ -1,3 +1,3 @@
 RUNNING ws547-5 on 5417de930: A 0 GATE lines printed so far
-last progress: [run_gates] 89/510 jobs done · running ALTIPORT/2 621 s, GLIDE/1 98 s
+last progress: [run_gates] 100/510 jobs done · running LOAD 735 s, ROLLSND 1 s
 
