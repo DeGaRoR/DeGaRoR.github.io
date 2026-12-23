@@ -1087,3 +1087,172 @@ total           1831.2 s
 wall            1528.0 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
+==== share b5
+[run_gates] 0/6 jobs done · running PILOTMATRIX 30 s
+[run_gates] 0/6 jobs done · running PILOTMATRIX 60 s
+[run_gates] 0/6 jobs done · running PILOTMATRIX 90 s
+[run_gates] 0/6 jobs done · running PILOTMATRIX 120 s
+[run_gates] 0/6 jobs done · running PILOTMATRIX 150 s
+[run_gates] 0/6 jobs done · running PILOTMATRIX 180 s
+[run_gates] 0/6 jobs done · running PILOTMATRIX 210 s
+[run_gates] 0/6 jobs done · running PILOTMATRIX 240 s
+[run_gates] 0/6 jobs done · running PILOTMATRIX 270 s
+[run_gates] 0/6 jobs done · running PILOTMATRIX 300 s
+[run_gates] 0/6 jobs done · running PILOTMATRIX 330 s
+[run_gates] 0/6 jobs done · running PILOTMATRIX 360 s
+[run_gates] 0/6 jobs done · running PILOTMATRIX 390 s
+[run_gates] 0/6 jobs done · running PILOTMATRIX 420 s
+[run_gates] 0/6 jobs done · running PILOTMATRIX 450 s
+[run_gates] 0/6 jobs done · running PILOTMATRIX 480 s
+[run_gates] 0/6 jobs done · running PILOTMATRIX 511 s
+[run_gates] 0/6 jobs done · running PILOTMATRIX 541 s
+[run_gates] 1/6 jobs done · running RADIALDIV 29 s, TOW/0 29 s
+[run_gates] 1/6 jobs done · running RADIALDIV 59 s, TOW/0 59 s
+[run_gates] 1/6 jobs done · running RADIALDIV 89 s, TOW/0 89 s
+[run_gates] 1/6 jobs done · running RADIALDIV 119 s, TOW/0 119 s
+[run_gates] 1/6 jobs done · running RADIALDIV 149 s, TOW/0 149 s
+[run_gates] 1/6 jobs done · running RADIALDIV 179 s, TOW/0 179 s
+[run_gates] 1/6 jobs done · running RADIALDIV 209 s, TOW/0 209 s
+[run_gates] 1/6 jobs done · running RADIALDIV 239 s, TOW/0 239 s
+[run_gates] 1/6 jobs done · running RADIALDIV 269 s, TOW/0 269 s
+[run_gates] 2/6 jobs done · running RADIALDIV 299 s, TOW/1 16 s
+[run_gates] 2/6 jobs done · running RADIALDIV 329 s, TOW/1 46 s
+[run_gates] 2/6 jobs done · running RADIALDIV 359 s, TOW/1 76 s
+[run_gates] 2/6 jobs done · running RADIALDIV 389 s, TOW/1 106 s
+[run_gates] 2/6 jobs done · running RADIALDIV 419 s, TOW/1 136 s
+[run_gates] 2/6 jobs done · running RADIALDIV 449 s, TOW/1 166 s
+[run_gates] 2/6 jobs done · running RADIALDIV 479 s, TOW/1 196 s
+[run_gates] 2/6 jobs done · running RADIALDIV 509 s, TOW/1 226 s
+[run_gates] 3/6 jobs done · running RADIALDIV 539 s, TOW/2 2 s
+[run_gates] 3/6 jobs done · running RADIALDIV 569 s, TOW/2 32 s
+[run_gates] 3/6 jobs done · running RADIALDIV 599 s, TOW/2 62 s
+[run_gates] 3/6 jobs done · running RADIALDIV 629 s, TOW/2 92 s
+[run_gates] 3/6 jobs done · running RADIALDIV 659 s, TOW/2 122 s
+[run_gates] 3/6 jobs done · running RADIALDIV 689 s, TOW/2 152 s
+[run_gates] 3/6 jobs done · running RADIALDIV 719 s, TOW/2 182 s
+[run_gates] 3/6 jobs done · running RADIALDIV 749 s, TOW/2 212 s
+[run_gates] 3/6 jobs done · running RADIALDIV 779 s, TOW/2 242 s
+[run_gates] 3/6 jobs done · running RADIALDIV 809 s, TOW/2 272 s
+[run_gates] 3/6 jobs done · running RADIALDIV 839 s, TOW/2 302 s
+[run_gates] 3/6 jobs done · running RADIALDIV 869 s, TOW/2 332 s
+[run_gates] 4/6 jobs done · running RADIALDIV 899 s, TAKEOFF 19 s
+[run_gates] 4/6 jobs done · running RADIALDIV 929 s, TAKEOFF 49 s
+[run_gates] 4/6 jobs done · running RADIALDIV 959 s, TAKEOFF 79 s
+[run_gates] 4/6 jobs done · running RADIALDIV 989 s, TAKEOFF 109 s
+[run_gates] 4/6 jobs done · running RADIALDIV 1019 s, TAKEOFF 139 s
+[run_gates] 4/6 jobs done · running RADIALDIV 1049 s, TAKEOFF 169 s
+[run_gates] 4/6 jobs done · running RADIALDIV 1079 s, TAKEOFF 199 s
+[run_gates] 4/6 jobs done · running RADIALDIV 1109 s, TAKEOFF 229 s
+[run_gates] 4/6 jobs done · running RADIALDIV 1139 s, TAKEOFF 259 s
+[run_gates] 4/6 jobs done · running RADIALDIV 1169 s, TAKEOFF 289 s
+[run_gates] 4/6 jobs done · running RADIALDIV 1199 s, TAKEOFF 319 s
+[run_gates] 4/6 jobs done · running RADIALDIV 1229 s, TAKEOFF 349 s
+[run_gates] 5/6 jobs done · running TAKEOFF 379 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 18.9 s CPU, 18.4 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.2 Vr 24.5 Vlof 28.1 (1.16 Vs)  lifts 1 (first at 28.1)  touch-after 0  qMax 9.2 deg/s  run 339 m  to 15 m 504 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+GATE RADIALDIV: FAIL (3)
+(exit code 1)
+=== TOW ===
+--- shard 0/3 (282.5 s) ---
+ok   LAUNCH   the motorglider (engine off, 304 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 13.1 s, 24.7 m/s, 175 m down the runway; released at 364 m, 47 s (the top of the launch (the line 65 deg up)); 370 m at most; the line 4.88 kN at most (weak link 6.0 kN, k 2500 N/m, c 872 N s/m); the car on the runway (0 corner samples off it)
+ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.2-34.4 m/s, bank 0.7 deg at most, 353 m at the end
+ok   RELEASE  the key at 100 m: off at 100.1 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
+ok   WEAK     a 1.2 kN weak link: the weak link broke (3.6 kN) at 1.6 s, 1.0 m up - the glider let go, never dragged past its link
+ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 49 s: CLIMB -> GLIDE; 40 s after the release 301 m up at 24.9 m/s
+ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.3 (0.0), 0.8 deg (13.1 s at 24.7 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 2.9 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.7 (0.7), 3.4 deg (15.0 s at 26.5 m/s); archaeopteryx - CG release: at rest -7.9 deg; to 10 m/s: pitch -10.8 at its lowest (2.9 under its base), bank 4.4 deg; to the lift-off: -10.8 (2.9), 4.4 deg (8.8 s at 16.9 m/s) | the nose hook (before): at rest -7.9 deg; to 10 m/s: pitch -8.4 at its lowest (0.5 under its base), bank 6.9 deg; to the lift-off: -8.4 (0.5), 6.9 deg (8.8 s at 17.2 m/s)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+ok   PERF     the glider's frame 4.065 ms without the line, 6.085 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+[stderr]
+SHARD 0/3: 2 of 5 heavy jobs
+(exit code 1)
+--- shard 1/3 (254.9 s) ---
+ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.3: burn 357 m, downwind 191 m, base 102 m, final 66 m; landed on the runway, 878 m in (364 past the aim), 2.4 m off the centreline, sink 0.24 m/s, 1037 m left (completed)
+ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
+GATE TOW: PASS
+[stderr]
+SHARD 1/3: 2 of 5 heavy jobs
+--- shard 2/3 (343.2 s) ---
+ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 15.5: burn 344 m, downwind 122 m, base 78 m, final 63 m; landed on the runway, 909 m in (395 past the aim), 0.0 m off the centreline, sink 0.37 m/s, 1307 m left (completed)
+GATE TOW: PASS
+[stderr]
+SHARD 2/3: 1 of 5 heavy jobs
+=== PILOTMATRIX ===
+PILOT MATRIX: 18 cells, 2 at a time (quick) on core_1798023815652.js
+  ok cub:HOME:calm               completed 349 s · sink 0.79 · 1.1 Vs · aim 25 · swing 3.5
+  ok c172:HOME:calm              completed 361.2 s · sink 1.14 · 1.09 Vs · aim 35 · swing 2
+  X  stearman:HOME:calm          completed 319.2 s · sink 0.9 · 1.15 Vs · aim 33 · swing 1.5
+  ~  cub:HOME:x2                 completed 341.5 s · sink 0.81 · 1.14 Vs · aim 30 · swing 6.5
+  X  stearman:HOME:x2            completed 321.6 s · sink 0.91 · 1.15 Vs · aim 23 · swing 2.1
+  ok c172:HOME:x2                completed 359 s · sink 1.18 · 1.08 Vs · aim 27 · swing 3.1
+  ~  cub:HOME:calm:up4           completed 293 s · sink 1.49 · 1.14 Vs · aim 10 · swing 3.1
+  ok cub:HOME-A3:calm            completed 493.6 s · sink 0.78 · 1.1 Vs · aim 22 · swing 3.4
+  ~  cub:HOME:calm:dn4           completed 295.6 s · sink 1.04 · 1.14 Vs · aim 7 · swing 3.2
+  X  cub:HOME:x4                 completed 353.5 s · sink 0.99 · 1.15 Vs · aim 33 · swing 27.4
+  ok cub:HOME-A5:calm            completed 625.6 s · sink 1.36 · 1.06 Vs · aim 49 · swing 0.8
+  X  stearman:HOME:x4            completed 328.2 s · sink 1.37 · 1.14 Vs · aim 25 · swing 4.1
+  ok cub:HOME:calm:sand          completed 351.1 s · sink 0.79 · 1.1 Vs · aim 25 · swing 3.4
+  ok cub:HOME:calm:club          completed 351.3 s · sink 0.9 · 1.12 Vs · aim 20 · swing 2.3
+  ok c172:HOME:calm:rh           completed 361.6 s · sink 1.14 · 1.09 Vs · aim 36 · swing 2.3
+  ok cub:HOME:calm:student       completed 361.3 s · sink 0.78 · 1.14 Vs · aim 13 · swing 1
+  ok cub:HOME:calm:bush          completed 381.6 s · sink 1.24 · 1.06 Vs · aim 33 · swing 2.2
+  ~  cub:HOME:calm:hamfist       completed 350.6 s · sink 2.04 · 1.14 Vs · aim -5 · swing 8.2
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+  cub:HOME:calm                 completed          0        6 m    0.9/min    legs 10      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    3.5 deg          0   349
+  c172:HOME:calm                completed          0       13 m    0.6/min   legs 6.8      2.1 m   0.66 m/s   1.14 m/s       1.09       35 m      0.6 m      2 deg          0 361.2
+ Xstearman:HOME:calm            completed          0       10 m    0.6/min*takeoff 130      0.9 m   0.25 m/s    0.9 m/s       1.15       33 m      0.1 m    1.5 deg          0 319.2
+ ~cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.2 m   0.45 m/s   0.81 m/s       1.14       30 m      0.2 m   ~6.5 deg          0 341.5
+ Xstearman:HOME:x2              completed          0        4 m    1.1/min*takeoff 114      0.7 m   0.21 m/s   0.91 m/s       1.15       23 m      0.5 m    2.1 deg          0 321.6
+  c172:HOME:x2                  completed          0        4 m    0.9/min   legs 6.7      1.4 m   0.47 m/s   1.18 m/s       1.08       27 m      0.5 m    3.1 deg          1   359
+  cub:HOME-A3:calm              completed          0        3 m      0/min takeoff 14      0.9 m   0.32 m/s   0.78 m/s        1.1       22 m        0 m    3.4 deg          0 493.6
+ ~cub:HOME:calm:up4             completed          0       15 m    0.9/min   ~legs 14      0.7 m   0.31 m/s   1.49 m/s       1.14       10 m        0 m    3.1 deg          0   293
+ ~cub:HOME:calm:dn4             completed          0       13 m    0.9/min~final 12.8      0.6 m   0.31 m/s   1.04 m/s       1.14        7 m        0 m    3.2 deg          0 295.6
+ Xcub:HOME:x4                   completed          0        3 m    0.9/min  ~final 22      1.2 m   0.46 m/s   0.99 m/s       1.15       33 m      0.1 m  *27.4 deg          0 353.5   Δ sink 0.64->0.99, swing 15->27.4
+ Xstearman:HOME:x4              completed          0        3 m    0.6/min*takeoff 116      0.8 m   0.29 m/s   1.37 m/s       1.14       25 m      0.3 m    4.1 deg          0 328.2   Δ sink 1.03->1.37
+  cub:HOME-A5:calm              completed          0        2 m    0.8/min takeoff 14      0.6 m   0.61 m/s   1.36 m/s       1.06       49 m      0.2 m    0.8 deg          0 625.6   Δ sink 1.06->1.36
+  cub:HOME:calm:sand            completed          0        6 m    0.9/min final 10.1      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    3.4 deg          0 351.1
+  c172:HOME:calm:rh             completed          0       28 m    0.9/min   legs 6.8      2.2 m   0.68 m/s   1.14 m/s       1.09       36 m      0.1 m    2.3 deg          0 361.6
+  cub:HOME:calm:club            completed          0        5 m    2.4/min          —      0.7 m   0.36 m/s    0.9 m/s       1.12       20 m      0.3 m    2.3 deg          0 351.3
+  cub:HOME:calm:student         completed          0       10 m    4.7/min          —      0.9 m   0.43 m/s   0.78 m/s       1.14       13 m      0.3 m      1 deg          1 361.3   Δ sink 1.1->0.78
+  cub:HOME:calm:bush            completed          0        4 m    2.1/min          —      0.4 m   0.11 m/s   1.24 m/s       1.06       33 m      0.2 m    2.2 deg          0 381.6
+ ~cub:HOME:calm:hamfist         completed          0        5 m    7.7/min          —      1.2 m   0.52 m/s  ~2.04 m/s       1.14       -5 m      2.1 m   ~8.2 deg          0 350.6   Δ sink 0.82->2.04, swing 2.6->8.2
+
+18 cells: 10 good, 4 warn, 4 bad
+wall 542 s
+  REGRESSED cub:HOME:x2: verdict true -> warn
+  REGRESSED cub:HOME:x4: verdict warn -> false
+  REGRESSED cub:HOME:x4: swing 15 -> 27.4
+  REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+  REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+  REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+  ratchet: 6 regressed against pilot_baseline.json; 4 known bad, 4 warn
+GATE PILOTMATRIX: FAIL (6 regressed)
+(exit code 1)
+
+──────── summary ────────
+TAKEOFF   FAIL   401.5 s
+RADIALDIV FAIL  1239.3 s
+TOW       FAIL   343.2 s  [3 shards]
+PILOTMATRIX FAIL   541.9 s
+total           2525.9 s
+wall            1824.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

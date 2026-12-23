@@ -50,3 +50,16 @@ GATE UNIFY: FAIL
 GATE UNIFY: FAIL
 (END 0 of this share)
 wrapper: r47.sh exit 0 (124 = cut at the 6800 s cap) 2026-12-23T11:03:22Z
+==== share b5
+HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e
+GATES PILOTMATRIX,RADIALDIV,TAKEOFF,TOW
+run exit 1
+GATE PILOTMATRIX: FAIL (6 regressed)
+GATE RADIALDIV: FAIL (3)
+GATE TAKEOFF: FAIL
+GATE TOW: FAIL
+GATE TOW: PASS
+GATE TOW: PASS
+(END 0 of this share)
+wrapper: r47.sh exit 0 (124 = cut at the 6800 s cap) 2026-12-23T11:33:59Z
+END 0
