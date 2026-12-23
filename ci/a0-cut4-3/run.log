@@ -1194,3 +1194,33 @@ wall              74.9 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 
 ##### L06 exit 1 (2026-12-23T07:04:54Z)
+
+##### R-FARSLOTS (2026-12-23T07:04:58Z): cd /workspace/wt-a0-cut4-3/flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FARSLOTS
+=== FARSLOTS ===
+
+[stderr]
+<anonymous_script>:74
+        if (old !== geo) { Q.m.geometry = geo; if (FSHARE && old) old.setIndex(null);   // (three deletes a disposed geometry's index buffer: the shared one is not this row's)
+                                               ^
+
+ReferenceError: FSHARE is not defined
+    at buildQuadSlots (eval at <anonymous> (/workspace/wt-a0-cut4-3/flyDiy/tools/_farslots_check.js:60:14), <anonymous>:74:48)
+    at Object.<anonymous> (/workspace/wt-a0-cut4-3/flyDiy/tools/_farslots_check.js:79:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.24.0
+(exit code 1)
+
+──────── summary ────────
+FARSLOTS  FAIL     0.0 s
+total              0.0 s
+
+BATTERY: FAIL — never deliver red.
+
+##### R-FARSLOTS exit 1 (2026-12-23T07:04:58Z)
