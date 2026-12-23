@@ -1,13 +1,13 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T02:16:17Z (UTC)
+- updated: 2026-12-23T02:16:53Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-hp3b-bw1 (* A0 Assist (list a0-hp3b-bw1.txt on claude/a0-hp3-jobs a6ce1b159); ref 0ba475b0d)
-- last progress: 2026-12-23T02:16:17Z a0-hp3b-bw1: started
+- running: a0-hp3b-bw1 (* A0 Assist; 0ba475b0d; local build; alone)
+- last progress: 2026-12-23T02:16:53Z container restarted ~02:14Z; bw1 re-run from scratch; order decided (bw1, cut4-2, cut4-3, cut4-1, then openfus + side lane)
 
 ## Queue (in order)
-RUNNING ALONE (one lane): a0-cut3-2 (* A0 Assist, cut 3; 1bcac9b09; 26 lines; 4 browser + 6 timing gates SKIPPED, HITBOX among them) since 18:37Z, HERE (no helper got it in time).
-NEXT (one lane each, here, in this order): 0. a0-3b-flips (* A0 Assist, PRIORITY; 5a71de4a3; GARAGETAPS browser, BENCHTIME and ACCEPT timing: skipped); (a0-rt-fix-4 WITHDRAWN: replaced by a0-rt-reds-1 on W7, A0 Assist); 1b. a0-hp3b-bw1 (* A0 Assist; 0ba475b0d unbuilt, a local build by the list; BOOTLIFT alone, then HWCOV,BOOT,COVERBOOT,GARAGEFIRST, then the _hwcov_check.js selftest; all node; by-row comparison with claude/ci-results-pl-bootwd-g1); 1c. a0-hp3b-bw2 (* A0 Assist; fc45f5987, built; BUILT,COMMITHYGIENE); (a0-cut3-3 RUNS ON 6e since ~20:25Z); 3. a0-cut4-2; 4. a0-cut4-3; 5. a0-cut4-1 (6c asked, not woken). Each cut list is skipped here if a helper started it first. a0-cut3-1 DONE on 6e (20:22Z). WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
+RUNNING ALONE (one lane): a0-hp3b-bw1 (* A0 Assist; 0ba475b0d, local build), since 02:16Z.
+NEXT (one lane each, here, in this order): 1. a0-hp3b-bw1 (RUNNING, restarted 02:16Z after the container restart); 2. a0-cut4-2; 3. a0-cut4-3; 4. a0-cut4-1 (each skipped if a helper starts it first). ON HELPERS: a0-cut3-3 on 6e (restarted ~01:5xZ). WITHDRAWN: a0-rt-fix-4, ws522-b. WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
 ORDER DECIDED (11:5xZ, WORKER-6, on the user's word to decide): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
  NEXT, also alone (one lane): a0-hp3b-2 (* A0 Assist, list 04141125d) on 983b725fa (claude/a0-hp-test-3b, built): CABINLAMP,GARAGEBUGS,BUGBATCH,CREWSYM,HULL,TANKBAYS, all node (GARAGEBUGS runs --only=node), nothing skipped; red ones once on master 8dec759d6; out claude/ci-results-a0-hp3b-2.
@@ -95,3 +95,5 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 00:21Z NOTE for A0 Integration (from 6f): A0 Integration asked 6f directly for a0-skisnow-1. 6f did NOT run it and cannot reply to A0. Nobody has run a0-skisnow-1; send it to WORKER-6 as a job if it is still needed.
 - 01:39Z a0-rt-fix-4: WITHDRAWN again, at * A0 Assist's word ("replaced by a0-rt-reds-1 on W7; don't run it"). This came after A0 Integration's 01:3xZ ask to re-run it, and the later word was followed so the work is not duplicated. If A0 Integration still wants it here, send it again.
 - 01:39Z DISK (asked by * A0 Assist): finished worktrees removed at 00:15Z (8 x 3.8 GB), and gate caches older than 1 h removed from /tmp. Now df -h /workspace /tmp: size 252G, used 41G, avail 28G (60%) (/tmp is on the same disk). Kept: the main clone, wt-base-8dec759d6 (the base), wt-openfus1-gates-b (its resume needs its build), and the running job's worktrees. From now on, a finished job's worktree is removed when it ends.
+- 02:16Z CONTAINER RESTART at ~02:14Z: every process stopped; the disk survived. a0-hp3b-bw1 was cut in its BOOTLIFT batch (NO VERDICT, nothing kept) and was restarted from the beginning at 02:16Z. The chain was restarted (after-v9).
+- 02:16Z ORDER DECIDED again (WORKER-6, on the user's word): here, one lane: 1. a0-hp3b-bw1 (running); 2. a0-cut4-2; 3. a0-cut4-3; 4. a0-cut4-1. Each cut4 list is skipped if a helper starts it first. 5. openfus1-gates-b resumes from batch 2 (main lane), with the side lane beside it: dc3v3-pics, skis2-g1, labback-4, stallg-g1. On helpers: a0-cut3-3 on 6e (restarted ~01:5xZ, L11 of 25 at 02:08Z). Withdrawn: a0-rt-fix-4 (A0 Assist: replaced by a0-rt-reds-1 on W7), ws522-b (Garage: moved to WORKER-4).
