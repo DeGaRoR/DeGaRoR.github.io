@@ -22,12 +22,15 @@ for (const id of ids) {
   const sc = {}; for (const [k, v] of Object.entries(A)) if (v == null || typeof v !== 'object' || (Array.isArray(v) && v.length <= 4)) sc[k] = v;
   console.log('AERODROME ' + id + ' ' + JSON.stringify(sc).slice(0, 600));
   // the heading: the aerodrome's own field, else --hdg, else the runway digits of its name (02/20 -> 20 deg)
-  let hdg = A.hdg != null ? +A.hdg : A.heading != null ? +A.heading : A.rwyHdg != null ? +A.rwyHdg : null, dx, dz, src;
-  if (Array.isArray(A.dir) && A.dir.length >= 2) { const L = Math.hypot(A.dir[0], A.dir[A.dir.length - 1]) || 1; dx = A.dir[0] / L; dz = A.dir[A.dir.length - 1] / L; src = 'dir'; }
+  // (the world's hdg is in RADIANS from +x toward +z - the runway's axis is (cos, sin): w2's tdz lies on it from its centre;
+  //  gliders-strip1 read it as compass degrees and sampled a north-south line across the field: void)
+  let hdg = null, dx, dz, src;
+  if (A.hdg != null && isFinite(+A.hdg)) { dx = Math.cos(+A.hdg); dz = Math.sin(+A.hdg); src = 'field hdg (rad)'; }
+  if (src) {}
+  else if (Array.isArray(A.dir) && A.dir.length >= 2) { const L = Math.hypot(A.dir[0], A.dir[A.dir.length - 1]) || 1; dx = A.dir[0] / L; dz = A.dir[A.dir.length - 1] / L; src = 'dir'; }
   else {
     if (hdg == null && arg('hdg')) hdg = +arg('hdg'), src = '--hdg';
     else if (hdg == null) { const m = /(\d\d)[LRC]?\/(\d\d)/.exec(A.name || '') || /(\d\d)[LRC]?\/(\d\d)/.exec(id); if (m) { hdg = +m[1] * 10; src = 'name ' + m[0]; } }
-    else src = 'field';
     if (hdg == null) { console.log('  no heading for ' + id + ': give --hdg='); continue; }
     // the world's frame: x east, z south (north is -z): a heading's unit vector (sin h, -cos h)
     const h = hdg * Math.PI / 180; dx = Math.sin(h); dz = -Math.cos(h);
