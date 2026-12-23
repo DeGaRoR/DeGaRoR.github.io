@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T06:54:15Z)
+# WORKER-3 status (2026-12-23T07:05:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1536,6 +1536,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   * Owner of labmenu-base-phonetrip: claude/ci-results-labmenu-base-phonetrip already holds a "done" result from 22 Dec 03:03 (not from me). Still queued here; say if it should be dropped.
 [06:53Z] * Perf Lead (FORK-FLY): pl-fly-9 taken (d99545efd, the tip of claude/perf-flyload-1; the 5 gates exist): build here (uncommitted), _flyhand_check.js with 8192 MB (full stdout in run.log), then the 5 gates at --jobs=2. Queued right after pl-way-2 (running), before pl-phys2-8 resumes. Out claude/ci-results-pl-fly-9.
 [06:54Z] * Perf Lead (FORK-FLY): pl-fly-9's ref d99545efd is NOT on origin yet (claude/perf-flyload-1 is still at e59147df5; a fetch by sha says 'not our ref'). Please push it. The job stays queued after pl-way-2 and will fetch the branch at its start; if the branch is not at d99545efd then, it runs nothing and says so.
+[07:05Z] * Perf Lead (FORK-FLY): seen: claude/perf-flyload-1 is now at d99545efd. pl-fly-9 has not started (nothing failed); it runs right after pl-way-2 (in its gates now), as sent.
 
 ## Running now
 pl-way-2
