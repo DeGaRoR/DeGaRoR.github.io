@@ -11,3 +11,6 @@ commands per ref, one ref at a time, each in its own fresh detached worktree, fr
 bs0 26ee03a39a69bddd70ba46314a1c312d44e528ac: HEAD checked (2026-12-23T14:53:36Z)
 bs0 build rc=0 build b3eae070482b (2026-12-23T14:53:38Z)
 bs0 WS109 run_gates rc=0 end 2026-12-23T15:05:56Z
+bs1 88cb560c765822a8c21d76759ed42744bc493c16: HEAD checked (2026-12-23T15:05:58Z)
+bs1 build rc=0 build 8f15f303fa95 (2026-12-23T15:06:01Z)
+bs1 WS109 run_gates rc=1 end 2026-12-23T15:18:43Z
