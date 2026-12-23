@@ -1,0 +1,22 @@
+# bad: [30bc6dbc9c454b9a806e1f44de43fb22984d394e] hp-test-3b + lab + rufus + freight + pod + sweepguard + twinBush (built): index.html, dev.html, sw.js, version.json, lab/
+# good: [3e2602e8f6b652ffd5e86a188b7625186b12ec24] train L36d: merge origin/claude/ready/pilot-notch-2
+git bisect start '--first-parent' '30bc6dbc9c454b9a806e1f44de43fb22984d394e' '3e2602e8f6b652ffd5e86a188b7625186b12ec24'
+# bad: [0a80ba0a347821ded64395316a21671f3df70c0f] train L40U (built): index.html, dev.html, sw.js, version.json, flight_core.js after master b097c9684 (hotfixes 16-28)
+git bisect bad 0a80ba0a347821ded64395316a21671f3df70c0f
+# bad: [d43397f5ed9155147e215acf048f8d37f29b195d] train L40F: merge origin/claude/ready/afb-0220-b3-2
+git bisect bad d43397f5ed9155147e215acf048f8d37f29b195d
+# good: [e6e1a8d0525fecfbdfd27db102dedd6afb5c9729] PC-6 livery under the colour fix: the approved teal kept (#03738a, the old tint decoded once), the orange surfaces the decals' own
+git bisect good e6e1a8d0525fecfbdfd27db102dedd6afb5c9729
+# bad: [a6d3490df069757738764dd8392211ecb010a92b] train L40d: UISMOKE's place list gains Ardent Altiport (mt_strip), OBSERVATORY-SITE's new altiport
+git bisect bad a6d3490df069757738764dd8392211ecb010a92b
+# good: [5126023b2496082cbf5ebcdd3de80fff95a0c7a3] train L40c: merge origin/claude/ready/fiche-metal
+git bisect good 5126023b2496082cbf5ebcdd3de80fff95a0c7a3
+# good: [ebd11144e63d6b99166b77b2f5863990e6238842] train L40d: merge origin/claude/ready/compete-score
+git bisect good ebd11144e63d6b99166b77b2f5863990e6238842
+# bad: [01231318be6e2f827ca3b9a5b32df4b3bf19ce66] train L40d: merge origin/claude/ready/snow-mud-finish
+git bisect bad 01231318be6e2f827ca3b9a5b32df4b3bf19ce66
+# bad: [f1cb81f9e50613b172ed1f3b4072be8f40c36945] train L40d: merge origin/claude/ready/real-canon
+git bisect bad f1cb81f9e50613b172ed1f3b4072be8f40c36945
+# good: [85ec4c2276ac7341a407f30b46a7ddd117d235cc] train L40d: merge origin/claude/ready/pilot-gonogo
+git bisect good 85ec4c2276ac7341a407f30b46a7ddd117d235cc
+# first bad commit: [f1cb81f9e50613b172ed1f3b4072be8f40c36945] train L40d: merge origin/claude/ready/real-canon

@@ -5,3 +5,7 @@ GOOD candidate 3e2602e8f6b652ffd5e86a188b7625186b12ec24 probe exit 0
 == stage 1: first-parent 3e2602e8f6b652ffd5e86a188b7625186b12ec24..30bc6dbc9c454b9a806e1f44de43fb22984d394e
 Bisecting: 471 revisions left to test after this (roughly 9 steps)
 [0a80ba0a347821ded64395316a21671f3df70c0f] train L40U (built): index.html, dev.html, sw.js, version.json, flight_core.js after master b097c9684 (hotfixes 16-28)
+stage 1 first bad: f1cb81f9e50613b172ed1f3b4072be8f40c36945 2026-11-15 train L40d: merge origin/claude/ready/real-canon
+== stage 2: inside the merge, 85ec4c2276ac7341a407f30b46a7ddd117d235cc..f1cb81f9e50613b172ed1f3b4072be8f40c36945
+Bisecting: 40 revisions left to test after this (roughly 6 steps)
+[fca7b642b0c988b6916afb7313628555c52fb109] REAL-CANON: merge claude/elec-systems 0c3c1bd24 (ELEC-SYSTEMS, the harness by cable runs) - one PHYSICS_V 9 for both

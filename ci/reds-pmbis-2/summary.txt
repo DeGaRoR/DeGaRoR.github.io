@@ -1,0 +1,1 @@
+PARTIAL reds-pmbis-2: stage 1 first bad f1cb81f9e50613b172ed1f3b4072be8f40c36945 (2026-11-15 train L40d: merge origin/claude/ready/real-canon); its first parent 85ec4c227 (merge ready/pilot-gonogo) probes good. Stage 2, inside the merge, running since ~23:50Z.

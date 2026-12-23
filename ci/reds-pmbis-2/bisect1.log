@@ -23,3 +23,339 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 0 revisions left to test after this (roughly 1 step)
 [85ec4c2276ac7341a407f30b46a7ddd117d235cc] train L40d: merge origin/claude/ready/pilot-gonogo
 running 'bash' '/tmp/reds-bis/step.sh'
+f1cb81f9e50613b172ed1f3b4072be8f40c36945 is the first bad commit
+commit f1cb81f9e50613b172ed1f3b4072be8f40c36945
+Merge: 85ec4c227 0b54a49ae
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Sun Nov 15 19:01:37 2026 +0100
+
+    train L40d: merge origin/claude/ready/real-canon
+    
+    # Conflicts:
+    #       flyDiy/HANDOVER.md
+    #       flyDiy/src/core/90_node_exports.js
+
+ flyDiy/ELEC-SYSTEMS-READY.md                       |  228 +++
+ flyDiy/HANDOVER.md                                 |   42 +
+ flyDiy/MASS-BUDGET.md                              |   51 +
+ flyDiy/REAL-CANON-READY.md                         |   91 ++
+ flyDiy/STRUT-OPTIONS-READY.md                      |  171 ++
+ flyDiy/builds/candidates/camel_2026-10.json        | 1540 +-----------------
+ flyDiy/builds/candidates/dc3_2026-10.json          | 1626 +-------------------
+ flyDiy/builds/candidates/index.json                |    4 +-
+ flyDiy/builds/candidates/jodel_geo.json            |    1 +
+ flyDiy/builds/candidates/review/REVIEW.md          |    1 +
+ .../review/ruckus_struts_2026-11-10.json           |    1 +
+ flyDiy/builds/candidates/ruckus_2026-11-09.json    |    1 +
+ .../builds/candidates/ruckus_std_2026-11-09.json   |    1 +
+ flyDiy/builds/candidates/superpetrel_V4_1.json     |    2 +-
+ flyDiy/builds/candidates/superpetrel_V4_2.json     |    1 +
+ flyDiy/builds/candidates/tigermoth_2026-10.json    | 1553 +------------------
+ flyDiy/builds/chinook_2026-09-21_corrected.json    |    2 +-
+ flyDiy/builds/edits/jodel_geo.edits.json           |    1 +
+ flyDiy/builds/edits/ruckus_2026-11-09.edits.json   |    1 +
+ .../builds/edits/ruckus_std_2026-11-09.edits.json  |    1 +
+ .../edits/ruckus_struts_2026-11-10.edits.json      |    2 +
+ flyDiy/builds/edits/superpetrel_V4_2.edits.json    |    1 +
+ flyDiy/builds/lists/plane_lists.json               |    4 +-
+ flyDiy/futureDesigns/ELEC-SYSTEMS-2026-11.md       |  136 ++
+ .../ELEC-SYSTEMS/cub_noelec_2026-11-09.json        |    1 +
+ flyDiy/reports/evidence/ELEC-SYSTEMS/cubm.js       |    4 +
+ .../reports/evidence/ELEC-SYSTEMS/elec_a65_cub.png |  Bin 0 -> 271412 bytes
+ .../evidence/ELEC-SYSTEMS/elec_alt_nobatt.png      |  Bin 0 -> 255613 bytes
+ .../evidence/ELEC-SYSTEMS/elec_gen_only.png        |  Bin 0 -> 265297 bytes
+ .../evidence/ELEC-SYSTEMS/elec_rotax582.png        |  Bin 0 -> 272481 bytes
+ flyDiy/reports/evidence/ELEC-SYSTEMS/elecshot.js   |   37 +
+ .../evidence/ELEC-SYSTEMS/empty_cable_runs.txt     |   14 +
+ .../reports/evidence/ELEC-SYSTEMS/empty_master.txt |   14 +
+ flyDiy/reports/evidence/ELEC-SYSTEMS/emptyall.js   |    3 +
+ .../reports/evidence/ELEC-SYSTEMS/fingerprint.js   |   18 +
+ .../evidence/ELEC-SYSTEMS/fingerprints_branch.txt  |   14 +
+ .../evidence/ELEC-SYSTEMS/fingerprints_master.txt  |   14 +
+ flyDiy/reports/evidence/ELEC-SYSTEMS/wirebudget.js |   21 +
+ .../evidence/PETREL-LS-2026-11-10/clip_cmp.png     |  Bin 0 -> 155322 bytes
+ .../evidence/PETREL-LS-2026-11-10/fl_cmp.png       |  Bin 0 -> 354731 bytes
+ .../evidence/PETREL-LS-2026-11-10/h1_cmp.png       |  Bin 0 -> 222569 bytes
+ .../evidence/PETREL-LS-2026-11-10/h1_front.png     |  Bin 0 -> 92885 bytes
+ .../evidence/PETREL-LS-2026-11-10/i1_views.png     |  Bin 0 -> 157142 bytes
+ .../evidence/PETREL-LS-2026-11-10/inc_cmp.png      |  Bin 0 -> 206410 bytes
+ .../evidence/PETREL-LS-2026-11-10/j1_cmp.png       |  Bin 0 -> 219345 bytes
+ .../evidence/PETREL-LS-2026-11-10/k2_cmp.png       |  Bin 0 -> 156613 bytes
+ .../evidence/PETREL-LS-2026-11-10/k3_inlet.png     |  Bin 0 -> 174383 bytes
+ .../evidence/PETREL-LS-2026-11-10/m3_inlet.png     |  Bin 0 -> 87582 bytes
+ .../evidence/PETREL-LS-2026-11-10/n1_cmp.png       |  Bin 0 -> 110267 bytes
+ .../PETREL-LS-2026-11-10/petrel_3q_cmp.png         |  Bin 0 -> 307562 bytes
+ .../PETREL-LS-2026-11-10/petrel_3q_cmp_g.png       |  Bin 0 -> 308712 bytes
+ .../PETREL-LS-2026-11-10/petrel_v41_on_LS.png      |  Bin 0 -> 389625 bytes
+ .../PETREL-LS-2026-11-10/petrel_v42e_on_LS.png     |  Bin 0 -> 389605 bytes
+ .../PETREL-LS-2026-11-10/petrel_v42g_on_LS.png     |  Bin 0 -> 552156 bytes
+ .../PETREL-LS-2026-11-10/petrel_v42h_on_LS.png     |  Bin 0 -> 551399 bytes
+ .../PETREL-LS-2026-11-10/petrel_v42i_on_LS.png     |  Bin 0 -> 552497 bytes
+ .../PETREL-LS-2026-11-10/petrel_v42j_on_LS.png     |  Bin 0 -> 552867 bytes
+ .../PETREL-LS-2026-11-10/petrel_v42jb_on_LS.png    |  Bin 0 -> 555284 bytes
+ .../PETREL-LS-2026-11-10/petrel_v42k_on_LS.png     |  Bin 0 -> 552617 bytes
+ .../PETREL-LS-2026-11-10/petrel_v42l_on_LS.png     |  Bin 0 -> 551016 bytes
+ .../PETREL-LS-2026-11-10/petrel_v42m_on_LS.png     |  Bin 0 -> 550896 bytes
+ .../PETREL-LS-2026-11-10/petrel_v42n_on_LS.png     |  Bin 0 -> 551328 bytes
+ .../PETREL-LS-2026-11-10/petrel_v42o_on_LS.png     |  Bin 0 -> 551731 bytes
+ .../PETREL-LS-2026-11-10/petrel_v42p_on_LS.png     |  Bin 0 -> 551787 bytes
+ .../PETREL-LS-2026-11-10/petrel_v42q_on_LS.png     |  Bin 0 -> 551446 bytes
+ .../PETREL-LS-2026-11-10/petrel_v42r_on_LS.png     |  Bin 0 -> 548621 bytes
+ .../PETREL-LS-2026-11-10/petrel_v42s_on_LS.png     |  Bin 0 -> 548984 bytes
+ .../PETREL-LS-2026-11-10/petrel_v42t_on_LS.png     |  Bin 0 -> 549203 bytes
+ .../PETREL-LS-2026-11-10/petrel_v42u_on_LS.png     |  Bin 0 -> 548669 bytes
+ .../PETREL-LS-2026-11-10/petrel_v42v_on_LS.png     |  Bin 0 -> 548653 bytes
+ .../PETREL-LS-2026-11-10/petrel_v42w_on_LS.png     |  Bin 0 -> 553333 bytes
+ .../evidence/PETREL-LS-2026-11-10/r55pair.png      |  Bin 0 -> 166700 bytes
+ .../evidence/PETREL-LS-2026-11-10/ref_ls_3.png     |  Bin 0 -> 11016 bytes
+ .../evidence/PETREL-LS-2026-11-10/ref_ls_4.png     |  Bin 0 -> 6416 bytes
+ .../evidence/PETREL-LS-2026-11-10/ref_ls_5.png     |  Bin 0 -> 7094 bytes
+ .../rod_float_rule_V42_V41.png                     |  Bin 0 -> 336055 bytes
+ .../evidence/PETREL-LS-2026-11-10/sk2_side.png     |  Bin 0 -> 124230 bytes
+ .../evidence/PETREL-LS-2026-11-10/sock_cmp.png     |  Bin 0 -> 157059 bytes
+ .../PETREL-LS-2026-11-10/tipfloat_tail_found.png   |  Bin 0 -> 149226 bytes
+ .../evidence/PETREL-LS-2026-11-10/tv_t1.png        |  Bin 0 -> 212342 bytes
+ .../evidence/PETREL-LS-2026-11-10/und_cmp.png      |  Bin 0 -> 210097 bytes
+ .../PETREL-LS-2026-11-10/v42h_tail_pair.png        |  Bin 0 -> 196597 bytes
+ .../PETREL-LS-2026-11-10/v42i_tail_pair.png        |  Bin 0 -> 199313 bytes
+ .../PETREL-LS-2026-11-10/v42j_bubble_crops.png     |  Bin 0 -> 234747 bytes
+ .../PETREL-LS-2026-11-10/v42k_bulkhead_rake.png    |  Bin 0 -> 211910 bytes
+ .../evidence/PETREL-LS-2026-11-10/v42l_3q.png      |  Bin 0 -> 206680 bytes
+ .../PETREL-LS-2026-11-10/v42l_engine_close.png     |  Bin 0 -> 243380 bytes
+ .../evidence/PETREL-LS-2026-11-10/v42l_engov.png   |  Bin 0 -> 184352 bytes
+ .../v42m_cowl_before_after.png                     |  Bin 0 -> 291595 bytes
+ .../evidence/PETREL-LS-2026-11-10/v42m_engov.png   |  Bin 0 -> 185607 bytes
+ .../evidence/PETREL-LS-2026-11-10/v42n_oblique.png |  Bin 0 -> 83958 bytes
+ .../PETREL-LS-2026-11-10/v42n_side_close.png       |  Bin 0 -> 152480 bytes
+ .../evidence/PETREL-LS-2026-11-10/v42r_3d.png      |  Bin 0 -> 643065 bytes
+ .../evidence/PETREL-LS-2026-11-10/v42t_tail.png    |  Bin 0 -> 147006 bytes
+ .../evidence/PETREL-LS-2026-11-10/v42u_3d.png      |  Bin 0 -> 646173 bytes
+ .../evidence/PETREL-LS-2026-11-10/v42v_aft_ov.png  |  Bin 0 -> 156038 bytes
+ .../PETREL-LS-2026-11-10/v42w_aft_on_drawing.png   |  Bin 0 -> 156275 bytes
+ .../PETREL-LS-2026-11-10/v42w_transom_socket.png   |  Bin 0 -> 240826 bytes
+ .../RUCKUS-2026-11-09/Ruckus2_vs_Rufus.png         |  Bin 0 -> 475253 bytes
+ .../evidence/RUCKUS-2026-11-09/Ruckus_vs_Rufus.png |  Bin 0 -> 447738 bytes
+ .../RUCKUS-2026-11-09/geo2_nose_before_after.png   |  Bin 0 -> 95335 bytes
+ .../RUCKUS-2026-11-09/geo_before_after.png         |  Bin 0 -> 1864482 bytes
+ .../RUCKUS-2026-11-09/geo_side_before_after.png    |  Bin 0 -> 107297 bytes
+ .../evidence/RUCKUS-2026-11-09/photo_overlay_1.png |  Bin 0 -> 922563 bytes
+ .../evidence/RUCKUS-2026-11-09/photo_vs_ours.png   |  Bin 0 -> 399165 bytes
+ .../RUCKUS-2026-11-09/photo_vs_ours_persp.png      |  Bin 0 -> 482465 bytes
+ .../real_check_backcountry_round3.json             | 1346 ++++++++++++++++
+ .../real_check_backcountry_round3.md               |   45 +
+ .../RUCKUS-2026-11-09/real_check_std_round3.md     |   45 +
+ .../RUCKUS-2026-11-09/ref_photo_solo103.jpg        |  Bin 0 -> 58442 bytes
+ .../RUCKUS-2026-11-09/ref_wing_internals.jpg       |  Bin 0 -> 201091 bytes
+ .../RUCKUS-2026-11-09/round3_nose_deck.png         |  Bin 0 -> 151330 bytes
+ .../evidence/RUCKUS-2026-11-09/round3_overlay.png  |  Bin 0 -> 939841 bytes
+ .../RUCKUS-2026-11-09/round3_struts_3q.png         |  Bin 0 -> 112854 bytes
+ .../evidence/RUCKUS-2026-11-09/round3_width.png    |  Bin 0 -> 150812 bytes
+ .../evidence/RUCKUS-2026-11-09/ruckus_bc_q.png     |  Bin 0 -> 129633 bytes
+ .../RUCKUS-2026-11-09/ruckus_std_front3q.png       |  Bin 0 -> 106623 bytes
+ .../RUCKUS-2026-11-09/ruckus_std_open_frame.png    |  Bin 0 -> 54263 bytes
+ .../RUCKUS-2026-11-09/ruckus_std_overlay.png       |  Bin 0 -> 926502 bytes
+ .../evidence/RUCKUS-2026-11-09/ruckus_std_q.png    |  Bin 0 -> 124421 bytes
+ .../evidence/RUCKUS-2026-11-09/ruckus_std_side.png |  Bin 0 -> 80988 bytes
+ .../evidence/STRUT-OPTIONS/design_check_ruckus.txt |    6 +
+ .../evidence/STRUT-OPTIONS/digest_after.txt        |   37 +
+ .../evidence/STRUT-OPTIONS/digest_before.txt       |   36 +
+ .../real_check_quick_Vpair_tube_jurycabin.txt      |   25 +
+ .../real_check_quick_jurycabin_only.txt            |   25 +
+ .../STRUT-OPTIONS/real_check_quick_std.txt         |   25 +
+ .../real_check_quick_tube_jurycabin.txt            |   25 +
+ .../STRUT-OPTIONS/real_check_quick_tube_only.txt   |   25 +
+ .../evidence/STRUT-OPTIONS/ruckus_after_persp.png  |  Bin 0 -> 85356 bytes
+ .../evidence/STRUT-OPTIONS/ruckus_after_q.png      |  Bin 0 -> 73512 bytes
+ .../evidence/STRUT-OPTIONS/ruckus_after_side.png   |  Bin 0 -> 54503 bytes
+ .../evidence/STRUT-OPTIONS/ruckus_before_persp.png |  Bin 0 -> 82423 bytes
+ .../evidence/STRUT-OPTIONS/ruckus_before_q.png     |  Bin 0 -> 73099 bytes
+ .../evidence/STRUT-OPTIONS/ruckus_before_side.png  |  Bin 0 -> 52651 bytes
+ .../STRUT-OPTIONS/ruckus_jurywing_persp.png        |  Bin 0 -> 91886 bytes
+ flyDiy/src/core/30_solver.js                       |    6 +-
+ flyDiy/src/core/31_elec.js                         |    5 +-
+ flyDiy/src/core/32_hydro.js                        |   21 +-
+ flyDiy/src/core/60_gen_spec.js                     |  270 +++-
+ flyDiy/src/core/60c_gen_energy.js                  |   12 +-
+ flyDiy/src/core/61_gen_frame.js                    |  230 ++-
+ flyDiy/src/core/62_gen_aero.js                     |   98 +-
+ flyDiy/src/core/63_gen_wing.js                     |    8 +-
+ flyDiy/src/core/66_gen_cert.js                     |    6 +-
+ flyDiy/src/core/76_freight.js                      |   12 +-
+ flyDiy/src/core/76_procure.js                      |   26 +-
+ flyDiy/src/core/79b_tech.js                        |    8 +
+ flyDiy/src/core/90_node_exports.js                 |    3 +-
+ flyDiy/src/viewer/aeroskin.js                      |    5 +
+ flyDiy/src/viewer/app.js                           |   16 +
+ flyDiy/src/viewer/cockpit.js                       |   40 +-
+ flyDiy/src/viewer/editor.js                        |    8 +-
+ flyDiy/src/viewer/flight.css                       |    6 +
+ flyDiy/tools/_cage_access.js                       |   85 +-
+ flyDiy/tools/_cage_brace.js                        |    6 +
+ flyDiy/tools/_cage_cowl.js                         |    2 +-
+ flyDiy/tools/_cage_design.js                       |   38 +
+ flyDiy/tools/_cage_eng.js                          |   25 +-
+ flyDiy/tools/_cage_fin.js                          |    9 +-
+ flyDiy/tools/_cage_float.js                        |    2 +-
+ flyDiy/tools/_cage_gear.js                         |   17 +-
+ flyDiy/tools/_cage_gen.js                          |  115 +-
+ flyDiy/tools/_cage_join.js                         |   41 +-
+ flyDiy/tools/_cage_page5.js                        |   49 +-
+ flyDiy/tools/_cage_panel.js                        |  118 +-
+ flyDiy/tools/_cage_parts.js                        |   19 +-
+ flyDiy/tools/_cage_stab.js                         |    7 +-
+ flyDiy/tools/_cage_ui.js                           |   16 +-
+ flyDiy/tools/_cage_wing.js                         |   64 +-
+ flyDiy/tools/_canfly_check.js                      |    4 +-
+ flyDiy/tools/_cowl_gen.js                          |   24 +-
+ flyDiy/tools/_cowl_rows.js                         |    4 +-
+ flyDiy/tools/_dmg_certcost_check.js                |    8 +-
+ flyDiy/tools/_elec_check.js                        |  111 +-
+ flyDiy/tools/_energy_base.js                       |    3 +
+ flyDiy/tools/_energy_base.json                     |  436 +++---
+ flyDiy/tools/_lineup_check.js                      |   12 +-
+ flyDiy/tools/_panel_check.js                       |   14 +-
+ flyDiy/tools/_planelists_check.js                  |    9 +-
+ flyDiy/tools/_retract_check.js                     |    3 +-
+ flyDiy/tools/_strut_gen.js                         |   43 +-
+ flyDiy/tools/_strut_opt_digest.js                  |   36 +
+ flyDiy/tools/_strutopt_check.js                    |  137 ++
+ flyDiy/tools/_weight_check.js                      |    2 +-
+ flyDiy/tools/_wing_split.js                        |    4 +
+ flyDiy/tools/_wing_split.json                      |  190 +--
+ flyDiy/tools/fixtures/join_parity_page.json        |  259 +++-
+ flyDiy/tools/fixtures/stol_baseline.json.gz        |  Bin 70050 -> 72707 bytes
+ flyDiy/tools/quickshot.js                          |   24 +-
+ flyDiy/tools/real_refs.js                          |  174 ++-
+ flyDiy/tools/realband_baseline.json                |  915 ++++++-----
+ flyDiy/tools/run_gates.js                          |    1 +
+ 193 files changed, 5307 insertions(+), 5741 deletions(-)
+ create mode 100644 flyDiy/ELEC-SYSTEMS-READY.md
+ create mode 100644 flyDiy/MASS-BUDGET.md
+ create mode 100644 flyDiy/REAL-CANON-READY.md
+ create mode 100644 flyDiy/STRUT-OPTIONS-READY.md
+ create mode 100644 flyDiy/builds/candidates/jodel_geo.json
+ create mode 100644 flyDiy/builds/candidates/review/ruckus_struts_2026-11-10.json
+ create mode 100644 flyDiy/builds/candidates/ruckus_2026-11-09.json
+ create mode 100644 flyDiy/builds/candidates/ruckus_std_2026-11-09.json
+ create mode 100644 flyDiy/builds/candidates/superpetrel_V4_2.json
+ create mode 100644 flyDiy/builds/edits/jodel_geo.edits.json
+ create mode 100644 flyDiy/builds/edits/ruckus_2026-11-09.edits.json
+ create mode 100644 flyDiy/builds/edits/ruckus_std_2026-11-09.edits.json
+ create mode 100644 flyDiy/builds/edits/ruckus_struts_2026-11-10.edits.json
+ create mode 100644 flyDiy/builds/edits/superpetrel_V4_2.edits.json
+ create mode 100644 flyDiy/futureDesigns/ELEC-SYSTEMS-2026-11.md
+ create mode 100644 flyDiy/reports/evidence/ELEC-SYSTEMS/cub_noelec_2026-11-09.json
+ create mode 100644 flyDiy/reports/evidence/ELEC-SYSTEMS/cubm.js
+ create mode 100644 flyDiy/reports/evidence/ELEC-SYSTEMS/elec_a65_cub.png
+ create mode 100644 flyDiy/reports/evidence/ELEC-SYSTEMS/elec_alt_nobatt.png
+ create mode 100644 flyDiy/reports/evidence/ELEC-SYSTEMS/elec_gen_only.png
+ create mode 100644 flyDiy/reports/evidence/ELEC-SYSTEMS/elec_rotax582.png
+ create mode 100644 flyDiy/reports/evidence/ELEC-SYSTEMS/elecshot.js
+ create mode 100644 flyDiy/reports/evidence/ELEC-SYSTEMS/empty_cable_runs.txt
+ create mode 100644 flyDiy/reports/evidence/ELEC-SYSTEMS/empty_master.txt
+ create mode 100644 flyDiy/reports/evidence/ELEC-SYSTEMS/emptyall.js
+ create mode 100644 flyDiy/reports/evidence/ELEC-SYSTEMS/fingerprint.js
+ create mode 100644 flyDiy/reports/evidence/ELEC-SYSTEMS/fingerprints_branch.txt
+ create mode 100644 flyDiy/reports/evidence/ELEC-SYSTEMS/fingerprints_master.txt
+ create mode 100644 flyDiy/reports/evidence/ELEC-SYSTEMS/wirebudget.js
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/clip_cmp.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/fl_cmp.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/h1_cmp.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/h1_front.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/i1_views.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/inc_cmp.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/j1_cmp.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/k2_cmp.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/k3_inlet.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/m3_inlet.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/n1_cmp.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_3q_cmp.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_3q_cmp_g.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v41_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v42e_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v42g_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v42h_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v42i_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v42j_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v42jb_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v42k_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v42l_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v42m_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v42n_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v42o_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v42p_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v42q_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v42r_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v42s_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v42t_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v42u_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v42v_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/petrel_v42w_on_LS.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/r55pair.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/ref_ls_3.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/ref_ls_4.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/ref_ls_5.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/rod_float_rule_V42_V41.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/sk2_side.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/sock_cmp.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/tipfloat_tail_found.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/tv_t1.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/und_cmp.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/v42h_tail_pair.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/v42i_tail_pair.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/v42j_bubble_crops.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/v42k_bulkhead_rake.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/v42l_3q.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/v42l_engine_close.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/v42l_engov.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/v42m_cowl_before_after.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/v42m_engov.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/v42n_oblique.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/v42n_side_close.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/v42r_3d.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/v42t_tail.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/v42u_3d.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/v42v_aft_ov.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/v42w_aft_on_drawing.png
+ create mode 100644 flyDiy/reports/evidence/PETREL-LS-2026-11-10/v42w_transom_socket.png
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/Ruckus2_vs_Rufus.png
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/Ruckus_vs_Rufus.png
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/geo2_nose_before_after.png
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/geo_before_after.png
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/geo_side_before_after.png
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/photo_overlay_1.png
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/photo_vs_ours.png
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/photo_vs_ours_persp.png
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/real_check_backcountry_round3.json
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/real_check_backcountry_round3.md
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/real_check_std_round3.md
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/ref_photo_solo103.jpg
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/ref_wing_internals.jpg
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/round3_nose_deck.png
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/round3_overlay.png
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/round3_struts_3q.png
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/round3_width.png
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/ruckus_bc_q.png
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/ruckus_std_front3q.png
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/ruckus_std_open_frame.png
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/ruckus_std_overlay.png
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/ruckus_std_q.png
+ create mode 100644 flyDiy/reports/evidence/RUCKUS-2026-11-09/ruckus_std_side.png
+ create mode 100644 flyDiy/reports/evidence/STRUT-OPTIONS/design_check_ruckus.txt
+ create mode 100644 flyDiy/reports/evidence/STRUT-OPTIONS/digest_after.txt
+ create mode 100644 flyDiy/reports/evidence/STRUT-OPTIONS/digest_before.txt
+ create mode 100644 flyDiy/reports/evidence/STRUT-OPTIONS/real_check_quick_Vpair_tube_jurycabin.txt
+ create mode 100644 flyDiy/reports/evidence/STRUT-OPTIONS/real_check_quick_jurycabin_only.txt
+ create mode 100644 flyDiy/reports/evidence/STRUT-OPTIONS/real_check_quick_std.txt
+ create mode 100644 flyDiy/reports/evidence/STRUT-OPTIONS/real_check_quick_tube_jurycabin.txt
+ create mode 100644 flyDiy/reports/evidence/STRUT-OPTIONS/real_check_quick_tube_only.txt
+ create mode 100644 flyDiy/reports/evidence/STRUT-OPTIONS/ruckus_after_persp.png
+ create mode 100644 flyDiy/reports/evidence/STRUT-OPTIONS/ruckus_after_q.png
+ create mode 100644 flyDiy/reports/evidence/STRUT-OPTIONS/ruckus_after_side.png
+ create mode 100644 flyDiy/reports/evidence/STRUT-OPTIONS/ruckus_before_persp.png
+ create mode 100644 flyDiy/reports/evidence/STRUT-OPTIONS/ruckus_before_q.png
+ create mode 100644 flyDiy/reports/evidence/STRUT-OPTIONS/ruckus_before_side.png
+ create mode 100644 flyDiy/reports/evidence/STRUT-OPTIONS/ruckus_jurywing_persp.png
+ create mode 100644 flyDiy/tools/_strut_opt_digest.js
+ create mode 100644 flyDiy/tools/_strutopt_check.js
+bisect found first bad commit
