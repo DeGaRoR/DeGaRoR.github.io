@@ -1,0 +1,15 @@
+=== glrdy-2 (for * Pilot, sent 20:50Z): TWO SIDES IN PARALLEL on two helper machines. Side p = helper 1; side m = helper 6. Out: claude/ci-results-glrdy-2 (hyphen). Commit ONLY ci/glrdy-2/ files; built files are NEVER committed or pushed (not even copied under ci/). No gate or baseline edited.
+Side p: ref 36e2fce3685b3d5c190ed7fb3a06a1ab9aa1cbb9 (git fetch origin claude/glider-ab-rdy2; = master a6ee96595 + ready/stallguard-1 + glider-airbrake-1).
+Side m: ref a6ee965958bdf3d24f2915ca654c11f664f730fb (master).
+(WORKER-3 checked: all 14 gate ids exist on both refs; _glide_check.js knows TOFIRST on both.)
+In a detached worktree of your side's ref (check HEAD), export FLYDIY_STALE_OK=1, mkdir -p ci/glrdy-2, then in flyDiy/:
+  node tools/build.js   (uncommitted)
+  0) FIRST, alone, quick: ONLY=TOFIRST node tools/_glide_check.js > ../ci/glrdy-2/<side>_tofirst.log 2>&1 ; PUSH THAT FILE AT ONCE (Pilot needs it early).
+  1) node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=GLIDE,UNIFY,TOW,PILOT,PILOTMATRIX,WS109,TAKEOFF,WATERTANK,ULTRALIGHT,STOL,ARCHETYPES,ALTIPORT,TAILWHEEL > ../ci/glrdy-2/<side>_gates.log 2>&1 ; push.
+     A memory-killed gate (exit code null / SIGKILL / no GATE line) re-runs alone at --jobs=1 once (A0 default 3), into <side>_retry_<ID>.log.
+  2) APSMOOTH alone: cp tools/run_gates.js tools/run_gates_long.js (UNTRACKED, never committed); in the copy only, sed -i 's/1800_000/10800_000/g'; then
+     node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=APSMOOTH > ../ci/glrdy-2/<side>_apsmooth.log 2>&1 ; rm tools/run_gates_long.js ; push.
+Pushing to the shared branch: both helpers push to claude/ci-results-glrdy-2, each only its own <side>_* files. Commit on top of the fetched remote tip (git fetch origin claude/ci-results-glrdy-2; if it does not exist yet, parent = your side's ref). If a push is refused (non-fast-forward), fetch again and re-commit your files on the new tip; never force-push.
+Verdicts only from each gate's / shard's own GATE line: a throw, a kill or a missing GATE line = NO VERDICT; ETIMEDOUT = CUT.
+summary.txt (helper 1 writes it, after BOTH sides are pushed: watch the branch for m's files): the gate-by-shard table p | m (TOFIRST, the 13 gates with their shards, APSMOOTH), then the red rows BY NAME: "only on p" / "only on m" / "on both", numbers kept in the row text. End with GLRDY2 DONE. Helper 6 writes ci/glrdy-2/m_done.txt (its verdicts) when its side is done.
+Keep your turn open while it runs (poll in <=10-min steps); end with a one-line result.
