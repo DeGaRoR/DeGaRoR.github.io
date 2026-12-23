@@ -1,13 +1,13 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T13:43:28Z (UTC)
+- updated: 2026-12-23T14:01:38Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: rds-slope (* Pilot (A0 Assist's reds-2 red: the Jodel w4 student capsize; corrected ref a3c909198 = claude/a0-reds-2-slope tip, not 7d9b46760); ref a3c909198)
-- last progress: 2026-12-23T13:43:28Z rds-slope: batch 2 starts
+- running: rds-slope (* Pilot, for A0 reds-2; a3c909198; local build; alone)
+- last progress: 2026-12-23T14:01:38Z pilot-rv-b (* Pilot) queued right after rds-slope's batch 2, ahead of its TAXICLEAR (run_gates ignores --shard: all 4 WS109 shards run)
 
 ## Queue (in order)
 RUNNING ALONE (one lane): rds-slope (* Pilot; a3c909198 [build]), from 13:2xZ.
-NEXT (one lane each, here): a0-cut4-3 (RUNNING); then rds-slope (* Pilot, for A0 reds-2; a3c909198 [build]; WS109 then RADIALDIV,TAILWHEEL; TAXI is not a gate); then TAXICLEAR for rds-slope (Pilot: in place of TAXI; same ref, same out branch); then a0-cut4-1 ONLY IF its branch does not exist by then. ON HELPERS: a0-cut4-1 offered to 6e at 10:4xZ (6e finished a0-cut3-3). WITHDRAWN: a0-rt-fix-4, ws522-b. WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
+NEXT (one lane each, here): a0-cut4-3 (RUNNING); then rds-slope (* Pilot, for A0 reds-2; a3c909198 [build]; WS109 then RADIALDIV,TAILWHEEL; TAXI is not a gate); then pilot-rv-b (* Pilot, release red: WS109 on rv4 e836fb13e, then rv5 d9aadac93; each built); then TAXICLEAR for rds-slope (Pilot: in place of TAXI; same ref, same out branch); then a0-cut4-1 ONLY IF its branch does not exist by then. ON HELPERS: a0-cut4-1 offered to 6e at 10:4xZ (6e finished a0-cut3-3). WITHDRAWN: a0-rt-fix-4, ws522-b. WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
 (SUPERSEDED by the order above, 02:2xZ) ORDER DECIDED (11:5xZ): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
  NEXT, also alone (one lane): a0-hp3b-2 (* A0 Assist, list 04141125d) on 983b725fa (claude/a0-hp-test-3b, built): CABINLAMP,GARAGEBUGS,BUGBATCH,CREWSYM,HULL,TANKBAYS, all node (GARAGEBUGS runs --only=node), nothing skipped; red ones once on master 8dec759d6; out claude/ci-results-a0-hp3b-2.
