@@ -464,9 +464,11 @@ function editCheck() {
     { const SR = await stonesSide(true, '?stonereach=0');
       // (a stone's world matrix is its cell's centre + its offset in float32: another cell, another rounding past the 4th decimal - compared to a
       //  millimetre, every other field exactly, the lists in the stones' own x, z order)
-      const parse = L => L.map(t => { const p = t.split('|'), m = p[1].split(',').map(Number); return { k: p[0] + '|' + p[2] + '|' + p[3], m }; }).sort((u, v) => (u.m[12] - v.m[12]) || (u.m[14] - v.m[14]));
+      const parse = L => L.map(t => { const p = t.split('|'), mi = p.findIndex(x => { const n = x.split(','); return n.length === 16 && n.every(v => v !== '' && isFinite(+v)); });   // (a part's label may hold a '|' itself)
+        return { k: p.filter((x, i) => i !== mi).join('|'), m: mi < 0 ? [] : p[mi].split(',').map(Number) }; })
+        .sort((u, v) => (u.k < v.k ? -1 : u.k > v.k ? 1 : 0) || (Math.abs(u.m[12] - v.m[12]) > 1e-3 ? u.m[12] - v.m[12] : Math.abs(u.m[14] - v.m[14]) > 1e-3 ? u.m[14] - v.m[14] : u.m[13] - v.m[13]));
       const PA = parse(SR.stones), PB = parse(SB.stones); let worst = 0, odd = null;
-      if (PA.length === PB.length) PA.forEach((u, i) => { const v = PB[i]; if (u.k !== v.k && !odd) odd = u.k + ' vs ' + v.k; for (let e = 0; e < 16; e++) worst = Math.max(worst, Math.abs(u.m[e] - v.m[e])); });
+      if (PA.length === PB.length) PA.forEach((u, i) => { const v = PB[i]; if (u.k !== v.k && !odd) odd = u.k + ' vs ' + v.k; for (let e = 0; e < 16; e++) { const d = Math.abs(u.m[e] - v.m[e]); worst = d === d ? Math.max(worst, d) : Infinity; } });
       ok(PA.length === PB.length && !odd && worst < 1e-3, '3 WS-577: the size classes stand the same stones (geometry, matrix to a millimetre, material, caster) as the old cells', SB.stones.length + ' stones, ' + SB.cells.length + ' class cells against ' + SR.cells.length + '; the largest matrix difference ' + worst.toExponential(1) + (odd ? '; first other stone ' + odd : ''));
       const LIM = [0.15, 0.3, 0.75, Infinity], CELL = [100, 200, 400, 400], small = C => Math.max(0, ...C.filter(c => c.lo <= 0.15).map(c => c.cut));
       const off = SB.cells.filter(c => !(c.big <= LIM[c.cls] && c.reach <= CELL[c.cls] * Math.SQRT1_2 + 1 && Math.abs(c.cut - (c.reach + 730 * Math.max(0.07, c.big))) < 1e-6));
