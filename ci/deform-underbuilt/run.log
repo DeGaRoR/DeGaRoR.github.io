@@ -214,3 +214,21 @@ done tools/fixtures/test_copies/tigermoth_2026-10.json nb 685 cert 29159 ms unde
 ### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/superpetrel_V4_1.json builds/tools__fixtures__test_copies__superpetrel_V4_1.json   (04:33:53)
 done tools/fixtures/test_copies/superpetrel_V4_1.json nb 845 cert 46483 ms under 50 (t 28 c 38) tailJ 20 excl {"gear":151,"engine":3,"noPhysics":0}
 # exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/ruckus_struts_2026-11-10.json builds/tools__fixtures__test_copies__ruckus_struts_2026-11-10.json   (04:34:42)
+done tools/fixtures/test_copies/ruckus_struts_2026-11-10.json nb 407 cert 18722 ms under 41 (t 20 c 32) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/garage_lag_cub_wip.json builds/tools__fixtures__test_copies__garage_lag_cub_wip.json   (04:35:01)
+done tools/fixtures/test_copies/garage_lag_cub_wip.json nb 404 cert 17996 ms under 18 (t 1 c 17) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/ls4_2026-11.json builds/candidates__ls4_2026-11.json   (04:35:19)
+done builds/candidates/ls4_2026-11.json nb 492 cert 89981 ms under 120 (t 87 c 60) tailJ 24 excl {"gear":20,"engine":1,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/cessna172_stol_kit.json builds/tools__fixtures__test_copies__cessna172_stol_kit.json   (04:36:49)
+done tools/fixtures/test_copies/cessna172_stol_kit.json nb 452 cert 25272 ms under 47 (t 14 c 42) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/cessna172r_stol_kit.json builds/tools__fixtures__test_copies__cessna172r_stol_kit.json   (04:37:15)
+done tools/fixtures/test_copies/cessna172r_stol_kit.json nb 495 cert 31329 ms under 87 (t 27 c 83) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/lazair_user_2026-11-24.json builds/tools__fixtures__test_copies__lazair_user_2026-11-24.json   (04:37:46)
+done tools/fixtures/test_copies/lazair_user_2026-11-24.json nb 384 cert 35255 ms under 33 (t 13 c 30) tailJ 4 excl {"gear":25,"engine":2,"noPhysics":0}
+# exit 0
