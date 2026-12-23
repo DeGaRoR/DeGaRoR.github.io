@@ -1,0 +1,32 @@
+CARD rows: wgDx 0.5 hangAt 0.86 s1AxZ -0.06 s1Z 1.13 s2Z 0.45 pilotLen 0.52
+DEF mass 236.28 kg  xCG 0.981 yCG 0.413
+LOW node 99 TW       x -0.199 y -0.813 z 0.000
+LOW node 98 AXLEC    x 1.361 y -0.680 z 0.000
+LOW node 4 S1BL     x 0.620 y -0.020 z -0.360
+LOW node 5 S1BR     x 0.620 y -0.020 z 0.360
+LOW node 8 S2BL     x 1.400 y -0.020 z -0.360
+LOW node 9 S2BR     x 1.400 y -0.020 z 0.360
+LOW node 0 S0BL     x 0.000 y 0.000 z -0.331
+LOW node 1 S0BR     x 0.000 y 0.000 z 0.331
+LOW node 12 S3BL     x 1.922 y 0.035 z -0.295
+LOW node 13 S3BR     x 1.922 y 0.035 z 0.295
+LOW node 16 S4BL     x 2.443 y 0.090 z -0.230
+LOW node 17 S4BR     x 2.443 y 0.090 z 0.230
+GEN xLEmac 0.0945285714285714 cBar 0.9128050176345255
+LEVER wheel-CG 0.380 m  wheel-CG height 1.093 m  nose wheel-CG 1.180 m
+MASS S1BL     47.51 kg at x 0.620 y -0.020
+MASS S1BR     47.51 kg at x 0.620 y -0.020
+MASS CGE      31.80 kg at x 1.510 y 0.450
+MASS S1TL     4.11 kg at x 0.620 y 1.000
+MASS S1TR     4.11 kg at x 0.620 y 1.000
+MASS WF       4.03 kg at x 0.273 y 1.136
+MASS WF       4.03 kg at x 0.273 y 1.136
+MASS WR       4.03 kg at x 0.868 y 1.125
+MASS WR       4.03 kg at x 0.868 y 1.125
+MASS S2BL     3.82 kg at x 1.400 y -0.020
+MASS S2BR     3.82 kg at x 1.400 y -0.020
+MASS ENGL     3.73 kg at x 1.700 y 0.450
+MASS ENGR     3.73 kg at x 1.700 y 0.450
+MASS WF       3.35 kg at x 0.273 y 1.171
+SHAKEDOWN {"mass":236.27952227153648,"W":2317.902113483773,"engineName":"Pipistrel E-811 (certified)","hp":77.24285905860265,"engineMass":30,"engineFamily":"electric","engineCooling":"air","coolKW":6.336,"burnKgH":0,"drawKW":64,"powerLoad":3.0589173569077217,"onWheels":true,"restsOn":"TW","gearStrain":0.004513316602259019,"restChassisStrain":0.0007783809863297353,"springStrain":0.0016712377578079157,"susTravel":0.0017641710786136654,"susShift":0.015329626873276641,"gearFolded":false,"noseOver":-15.541779829071247,"powerOver":0,"groundThrCap":1,"Vs":14.321154081032242,"VCruise":31.9,"LD":8.508000573894918,"LDbest":14.02758996730738,"VbestLD":18.937722564532315,"alphaCruise":0.9274161927943998,"Sw":11.60188596,"wingLoad":20.365613236172205,"xLEmac":0.0945285714285714,"span":13,"braceDCdA":0,"cgX":0.9808893028920975,"npX":0.5770953283849358,"staticMargin":-0.4423660767702256,"cBar":0.9128050176345255,"cgEmptyX":1.1656297206494797,"dEpsDa":0.3175487068838504,"cnBeta":0.08652327846744527,"TORun":40,"thrCruise":0.2521928987590464,"stabTrim":0.14531656680671154,"climbGrad":0.4333311743868951,"climbRate":8.666623487737903,"flyableCircuit":true,"AR":14.566597239678435,"deckAngle":1.2000000000000006,"gearType":"tricycle","bracing":"cantilever box","covering":"skin","propClear":0.5100000000000002,"engMount":"pusher","nEngines":1,"mainDrop":0.66,"mainBoundBy":"legDrop","cowlHalfW":0.311328,"cowlTop":0.31959999999999994,"cowlBot":0.3384,"cowlEnclosed":true,"vesselFit":true,"energyKind":"fuel","ener
+ENVELOPE {"corners":[{"label":"solo · full fuel","occupants":1,"litres":0,"mass":236.27952227153648,"cgX":0.9808893028920975,"npX":0.5770953283849358,"cgPct":0.9710296441626406,"npPct":0.5286635673924149,"staticMargin":-0.4423660767702256},{"label":"solo · reserves","occupants":1,"litres":0,"mass":236.27952227153648,"cgX":0.9808893028920975,"npX":0.5770953283849358,"cgPct":0.9710296441626406,"npPct":0.5286635673924149,"staticMargin":-0.4423660767702256},{"label":"full cabin · full fuel","occupants":2,"litres":0,"mass":316.2795222715365,"cgX":1.0868995040199674,"npX":0.583078947717736,"cgPct":1.087166386489702,"npPct":0.5352187672622692,"staticMargin":-0.551947619227433},{"label":"full cabin · reserves","occupants":2,"litres":0,"mass":316.2795222715365,"cgX":1.0868995040199674,"npX":0.58307894771773
