@@ -269,7 +269,7 @@ function makeTowHands(sim, o) {
   return hands;
 }
 // (the runner: a hand of at most 200 N on the tip, ~700 N a radian of bank and its rate damped, to 6 m/s - a sprint)
-const WING_RUN = { V: 6, F: 200, k: 700, c: 250, reach: 0.6, tauB: 0.15, tauR: 0.3, slew: 600 };
+const WING_RUN = { V: 6, F: 200, k: 700, c: 250, reach: 0.6, tauB: 0.05, tauR: 0.1, slew: 600 };   // (the filters short, the slew the guard: at 0.15 / 0.3 s GATE WINCH's LS4 runner lagged, 1.6 deg at the let-go against 1.2 without one)
 // THE WING RUNNER ON ITS OWN (WS-090, 28 Nov - the register: "for sailplanes with a single/central wheel, keep the wings
 // level during initial launch until sufficient lift is generated, analogous to a person running alongside and holding the
 // wingtip"): makeWingRunner(sim) -> run(dt), called once a 1/60 s step while the launch rolls; it returns the hand's force

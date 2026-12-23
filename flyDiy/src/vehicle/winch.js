@@ -86,7 +86,10 @@ function makeWinchLine(sim, W, o) {
   const T = { on: true, kind: 'winch', released: null, L: 0, T: 0, Tmax: 0, angle: 0, slack: 0, hook, hookW: hw, hookPos, carP: A.slice(), hitch: null,
               L0: o.L0 || Math.hypot(A[0] - H0[0], A[1] - H0[1], A[2] - H0[2]) + 1, Lrest: 0, weak: o.weak || ((typeof GEN_RULES !== 'undefined' && GEN_RULES.towLine && GEN_RULES.towLine.weakDefault && GEN_RULES.towLine.weakDefault.winchW) || 1.6) * Wt,
               vTarget: o.vTarget || 24, relDeg: o.relDeg ?? 70, easeDeg: o.easeDeg ?? 50, cutDeg: o.cutDeg ?? 80, cutT: o.cutT || 2.2 * Wt,
-              Tlaunch: o.Tlaunch || 1.1 * Wt, Tclimb: o.Tclimb || 1.3 * Wt, k: 0, c: 0, W, tOn: 0, agl: 0, Vg: 0, cut: false, Tmean: 0 };
+              // (GLIDERS WS-524: the glider's own line force caps the CABLE's pull here - the driver's limits - and not the
+              //  engine: capped at the engine, the drum's own drag, 40 N per m/s, ate the Archaeopteryx's 800 N and left the
+              //  line 0.13 kN at 16 m/s - it rolled 400 m on its skid, gliders-fix5)
+              Tlaunch: Math.min(o.Tlaunch || 1.1 * Wt, W.Fmax < (W.Fdrum || 9000) ? W.Fmax : Infinity), Tclimb: Math.min(o.Tclimb || 1.3 * Wt, W.Fmax < (W.Fdrum || 9000) ? W.Fmax : Infinity), k: 0, c: 0, W, tOn: 0, agl: 0, Vg: 0, cut: false, Tmean: 0 };
   T.Lrest = T.L0;
   let acc = 0, accT = 0;
   const prevHook = sim.onSubstep;
@@ -131,9 +134,9 @@ function makeWinchLine(sim, W, o) {
       if (T.angle > T.cutDeg || Tm > T.cutT) { T.cut = true; T.release('the winch driver cut the cable (the guillotine: ' + (T.angle > T.cutDeg ? 'the line ' + T.angle.toFixed(0) + '° up and still on' : (Tm / 1000).toFixed(1) + ' kN') + ')'); }
     } else { W.thr = 0; W.brake = 1; W.phase = 'stopped'; }
     // THE ENGINE AND THE DRUM
-    // (GLIDERS WS-524: the throttle is a share of the DRUM's own pull, Fdrum; the glider's line force Fmax only caps the
-    //  cable - as a share of an 800 N cap the take-up's 8 % was 64 N, under the skid's friction: the Archaeopteryx never moved)
-    const Feng = Math.min(W.Fmax, W.thr * Math.min(W.Fdrum || W.Fmax, W.power / Math.max(W.vd, 2)));
+    // (GLIDERS WS-524: the throttle is a share of the DRUM's own pull, Fdrum - as a share of the Archaeopteryx's 800 N line
+    //  force the take-up's 8 % was 64 N, under the skid's friction, and it never moved; the line force is the driver's cap)
+    const Feng = W.thr * Math.min(W.Fdrum || W.Fmax, W.power / Math.max(W.vd, 2));   // (the line force: the driver's Tlaunch / Tclimb)
     const Fbrake = W.brake ? Math.min(6000, W.mEq * W.vd / dt) : 0;
     W.vd = Math.max(0, Math.min(W.vMax, W.vd + (Feng - Tm - W.drag * W.vd - Fbrake) / W.mEq * dt));
     W.wound += W.vd * dt;
@@ -165,7 +168,7 @@ function makeWinchHands(sim, o) {
   const cl = (x, m) => Math.max(-m, Math.min(m, x));
   let pitch0 = null; const rel = {};   // (GLIDERS WS-524: the release eased - tow.js TOW_REL / relWant)
   const RW = typeof relWant === 'function' ? { relWant, TOW_REL, TOW_AOA: typeof TOW_AOA !== 'undefined' ? TOW_AOA : null } : require('./tow.js');
-  let trim = 0;   // (the pitch hold's integral: the elevator held, per deg x s of error; zeroed on the ground run)
+  let trim = 0, onG0 = true;   // (the pitch hold's integral: the elevator held, per deg x s of error; zeroed on the ground run)
   // THE WING RUNNER (WS-090, 28 Nov): tow.js's - a person at the tip holding the wings level to 6 m/s, as on the car tow
   const runner = o.wingRunner === false ? null : typeof makeWingRunner === 'function' ? makeWingRunner(sim)
     : typeof require === 'function' ? require('./tow.js').makeWingRunner(sim) : null;
@@ -179,6 +182,11 @@ function makeWinchHands(sim, o) {
     if (line && line.on) { const dx = line.carP[0] - cg[0], dz = line.carP[2] - cg[2], l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l;
       headL = Math.atan2(fx * uz - fz * ux, fx * ux + fz * uz) * 57.3; }
     const onG = sim.wheelsOnGround() > 0, runF = runner ? runner(dt) : 0;
+    // (GLIDERS WS-524: off the ground the trim wound up on the run is let go - held at the elevator's stop for 30 s on the
+    //  Archaeopteryx's skid, it kept the nose high to 1.09 Vs, 90 % of the stall AoA, gliders-fix5; and SLOW, it bleeds off)
+    if (!onG && onG0) trim = Math.min(trim, 0.15);
+    onG0 = onG;
+    if (!onG && V < 1.1 * vMin) trim = Math.max(-0.5, trim - 0.05 * (1.1 * vMin - V) * (dt || 0));
     if (onG && V < 15) { sim.ctl.de = 0; trim = 0; }
     else {
       let want;
