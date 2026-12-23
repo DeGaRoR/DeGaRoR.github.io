@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-23T11:44:32Z
+# WORKER-1 status, 2026-12-23T11:45:10Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -38,6 +38,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - floatcg-race-1  ref=2abad8927bcd93cf771e43c5139290026084cabf build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - wxmenu-1  ref=778ead81fed40f285895f04dafa7c3e5e4d7c8bf build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-ws561-1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- planes-ws551-a4  ref=aaeee8296dfdb609b943e2d68b8c16f2a13f0842 build
 - planes-wf3b-2  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pl-wslook-g1  ref=7affbc94521190133f5b86f693ccbece188d64f4
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -776,6 +777,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 10:31Z A0 REDS: reds-gear-base DONE 304020669 (claude/ci-results-reds-gear-base, run.txt ends END 0): gear.sh as sent, REF 7187fb26c (3b base) built; DMGGEAR ran to its end in 1405.1 s (not cut): GATE DMGGEAR: FAIL, 6 rows: touchdown 1.0 m/s 0.78 (gear FLD-S2TR, tension); 1.5 m/s 1.06 (gear FLD-S2TR, tension); 1.5 m/s 0.69 (tail VF-S4TR, tension); FAR 23.473 limit sink 2.27 m/s airframe 0.91 (VF-S4TL), gear 0.75 (TW-S0BR); float nose-in at V_S0 74.6 km/h 4.14 m/s 20 deg: nothing breaks (0 set); float dig-in 150 km/h 10 m/s 60 deg: the floats' strut fittings fail in overload () - first group tw:gear (WB-WB, kink), then wing roots, gear, struts. All word for word in run.txt.
 - 11:09Z Planes: planes-ws551-m2 DONE (claude/ci-results-planes-ws551-m2), 8dec759d6 built: PASS 24 / FAIL 2. STORYPACK FAIL 13 EVERY aerodrome of the island is a place of some mission (w9..w24). PHONETAP FAIL (2) is NOT a verdict: both rows threw page_rig: not on a real GPU (SwiftShader) - it needs a GPU box. TUTORFLY PASS in 2349 s, STORESPOT 978 s. (The summary missed PHONETAP's two rows, which carry a [1.0s] prefix; fixed for a3, rows whole in L01.log.) planes-ws551-a3 started 11:08Z; its table compares with these.
 - 11:44Z Planes: planes-ws551-a3 DONE d46c726e1 (claude/ci-results-planes-ws551-a3), d25fad230 built here: PASS 23 / FAIL 3; table a3 vs m2 in summary.txt. Same on both: STORYPACK (the one row, word for word: FAIL 13 every aerodrome a place of some mission, w9..w24) and PHONETAP (both rows threw page_rig: not on a real GPU - this box, not a verdict; they differ only in the [s] time prefix). a3 only: MEDIA FAIL index.html names career_core.2356fa2b.js: not tracked by git - the chunk this worker built and does not commit; the ref has no (built) commit for that chunk yet, so MEDIA goes green once WS-551's (built) commit carries it. Every other gate PASS both sides (TUTORFLY ~2350 s each). Next: planes-ws561-1 still HELD (8bcb9150c not on origin).
+- 11:45Z Planes: JOB planes-ws551-a4 + m4 set up as one job on claude/ci-results-planes-ws551-a4: a4 aaeee8296 (6 commits on 30bc6dbc9), then m4 30bc6dbc9 in its own worktree, each built (sources only, never committed), the 25 gates (a3's list less PHONETAP) --jobs=2 --verbose; summary: the by-gate table a4 vs m4 and, for every red on either side, the FAIL lines that differ (a3's format; the [s] time prefix no longer hides rows). Next after the running reds-cause-m1 (A0 REDS, queued earlier; about 30-60 min); ws561-1 stays HELD (8bcb9150c still not on origin), so a4/m4 go first. About 1 h 30 for both sides.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
