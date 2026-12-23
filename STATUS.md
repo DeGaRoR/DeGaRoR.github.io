@@ -1,13 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, idle
-- updated: 2026-12-23T17:11:47Z (UTC)
+- updated: 2026-12-23T18:12:44Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none here; helpers: heatnet-10 on WORKER-7f, heatnet-h1f-1 on WORKER-7c
-- last progress: 17:11Z pilot-bs-a narrowed: capsize after b0569fd78, at or before b180fa2d6
-- queue: planes-foldup-a1 + m1 (* Planes; a1 = claude/planes-foldup-1 15ed4f2a2, m1 = master 30bc6dbc9; ROUNDTRIP,FRAMECOST,DMGUPLOAD,COMMITHYGIENE --jobs=1 each side; one out claude/ci-results-planes-foldup-a1) - WAITING: claude/planes-foldup-1 / 15ed4f2a2 not on origin (last checked 14:13Z)
-planes-ws561-2 (* Planes, scratch probe: 5 points 74c3a1fa3~1, 74c3a1fa3, 628b13aad, 048b94e8e, a813c6357; probe from 8bcb9150c; out claude/ci-results-planes-ws561-2) - WAITING: the probe source claude/scratch-ws561 / 8bcb9150c is not on origin (last checked 14:13Z); points resolved: 74c3a1fa3~1 = 01236b0a3
+- running job: none here; helpers: heatnet-10 on WORKER-7f (line 68; 35 pending), heatnet-h1f-1 on WORKER-7c (batch 10)
+- last progress: 18:12Z check-in: foldup + ws561 refs still absent
+- queue: planes-foldup-a1 + m1 (* Planes; a1 = claude/planes-foldup-1 15ed4f2a2, m1 = master 30bc6dbc9; ROUNDTRIP,FRAMECOST,DMGUPLOAD,COMMITHYGIENE --jobs=1 each side; one out claude/ci-results-planes-foldup-a1) - WAITING: claude/planes-foldup-1 / 15ed4f2a2 not on origin (last checked 18:12Z)
+planes-ws561-2 (* Planes, scratch probe: 5 points 74c3a1fa3~1, 74c3a1fa3, 628b13aad, 048b94e8e, a813c6357; probe from 8bcb9150c; out claude/ci-results-planes-ws561-2) - WAITING: the probe source claude/scratch-ws561 / 8bcb9150c is not on origin (last checked 18:12Z); points resolved: 74c3a1fa3~1 = 01236b0a3
 
 ## With helpers / alongside
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
