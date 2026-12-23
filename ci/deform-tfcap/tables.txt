@@ -1,0 +1,49 @@
+============================== LS4
+ ref deform-tailframe B (3891dbec35, tailRootFrame=1, no minL): empty0 220.04 -> 239.54 (+19.50); under [53, 55, 39, 28, 16, 15]; atCap 0; stillUnder 15; first break unsized 3.49 sized 7.02; lets go 3.54 / 7.02
+ E [E (deform-tfminl)] (../deform-tfminl/out/E_ls4)
+    beams 508; unconv round 0 (rr) none; unconv per round [0, 0, 1, 1, 0, 0]; under per round [87, 87, 36, 23, 22, 25]  <-- RISES at round 5; stillUnder 25
+    empty0 220.01 -> empty1 241.35 kg (+21.34); sized 113; kgByClass {'fittings': 2.23, 'tail': 0.43, 'wing': 18.6, 'fuselage': 0}
+    atCap 2 [['VX-S6TR', 'fittings', 1.86, 'elevUpDuR'], ['VX-S6TL', 'fittings', 1.86, 'elevUpDuR']]
+    worst of the last round [['VX-S6TR', 'fittings', 1.86, 'elevUpDuR'], ['VX-S6TL', 'fittings', 1.86, 'elevUpDuR'], ['VR-S6BL', 'fittings', 1.09, 'flownRud'], ['VR-S6BR', 'fittings', 1.09, 'flownRud'], ['HR-HR', 'tail', 1.06, 'elevUpD']]
+    unsized ult 7.95 | first break 3.30 | BROKE AT 3.44 g (lets go 3.44) | first broken WB-WB b174 wing bond tension
+    sized   ult 7.95 | first break 7.01 | BROKE AT 7.01 g (lets go 7.01) | first broken WB-S2BL b294 wing fitting tension
+    watched asks, max r unsized: VX-S6TL 9.04  VX-S6TR 9.04  HF-S6TL 2.93  HF-S6TR 2.93  VX-TPB 1.16  VX-TPT 1.57  HB-HB 0.75 ; members past 1: 90
+ G [E --capfit=20] (out/G_ls4)
+    beams 508; unconv round 0 (rr) none; unconv per round [0, 0, 1, 1, 1, 1]; under per round [87, 85, 31, 19, 15, 6]; stillUnder 6
+    empty0 220.01 (box depth alone vs E +0.00 kg) -> empty1 241.66 kg (+21.65); sized 112; kgByClass {'fittings': 2.49, 'tail': 0.52, 'wing': 18.55, 'fuselage': 0}
+    atCap 0 
+    worst of the last round [['VF-VX', 'tail', 1.1, 'elevUpDuL'], ['VX-VF', 'tail', 1.1, 'elevUpDuL'], ['WF-WF', 'wing', 1.06, 'bench'], ['WR-WB', 'wing', 1.05, 'flown'], ['VF-S6TL', 'fittings', 1.03, 'elevUpDuL']]
+    unsized ult 7.95 | first break 3.30 | BROKE AT 3.44 g (lets go 3.44) | first broken WB-WB b174 wing bond tension
+    sized   ult 7.95 | first break 6.78 | BROKE AT 7.04 g (lets go 7.04) | first broken WB-S2BR b204 wing fitting tension
+    watched asks, max r unsized: VX-S6TL 9.04  VX-S6TR 9.04  HF-S6TL 2.93  HF-S6TR 2.93  VX-TPB 1.16  VX-TPT 1.57  HB-HB 0.75 ; members past 1: 90
+ H [E tailBoxDepth=0.2] (out/H_ls4)
+    beams 508; unconv round 0 (rr) none; unconv per round [0, 0, 0, 0, 0, 1]; under per round [85, 84, 46, 27, 20, 11]; stillUnder 11
+    empty0 220.03 (box depth alone vs E +0.02 kg) -> empty1 241.57 kg (+21.54); sized 117; kgByClass {'fittings': 2.41, 'tail': 0.37, 'wing': 18.66, 'fuselage': 0}
+    atCap 2 [['VX-S6TR', 'fittings', 1.38, 'elevUpDuR'], ['VX-S6TL', 'fittings', 1.38, 'elevUpDuR']]
+    worst of the last round [['VX-S6TR', 'fittings', 1.38, 'elevUpDuR'], ['VX-S6TL', 'fittings', 1.38, 'elevUpDuR'], ['VF-VX', 'tail', 1.09, 'elevUpDuL'], ['VX-VF', 'tail', 1.09, 'elevUpDuL'], ['WR-WR', 'wing', 1.04, 'bench']]
+    unsized ult 7.95 | first break 3.23 | BROKE AT 3.32 g (lets go 3.32) | first broken WB-WB b303 wing None tension
+    sized   ult 7.95 | first break 7.02 | BROKE AT 7.03 g (lets go 7.03) | first broken WB-S2BL b294 wing fitting tension
+    watched asks, max r unsized: VX-S6TL 9.06  VX-S6TR 9.06  HF-S6TL 3.31  HF-S6TR 3.31  VX-TPB 2.20  VX-TPT 1.74  HB-HB 0.89 ; members past 1: 89
+ I [E tailBoxDepth=0.26] (out/I_ls4)
+    beams 510; unconv round 0 (rr) none; unconv per round [0, 0, 1, 1, 0, 0]; under per round [88, 64, 49, 32, 30, 12]; stillUnder 12
+    empty0 220.07 (box depth alone vs E +0.06 kg) -> empty1 247.49 kg (+27.42); sized 116; kgByClass {'fittings': 3.4, 'tail': 0.15, 'wing': 23.73, 'fuselage': 0}
+    atCap 0 
+    worst of the last round [['WB-WB', 'wing', 1.08, 'flown'], ['WB-WB', 'wing', 1.08, 'flown'], ['WF-WF', 'wing', 1.06, 'bench'], ['WB-WF', 'wing', 1.03, 'flown'], ['WB-WB', 'wing', 1.03, 'bench']]
+    unsized ult 7.95 | first break 3.37 | BROKE AT 3.40 g (lets go 3.40) | first broken WB-WB b303 wing None tension
+    sized   ult 7.95 | first break 7.43 | BROKE AT 7.43 g (lets go 7.43) | first broken WF-WB b237 wing bond kink
+    watched asks, max r unsized: VX-S6TL 5.91  VX-S6TR 5.91  HF-S6TL 3.27  HF-S6TR 3.27  VX-TPB 1.81  VX-TPT 1.55  HB-HB 0.77 ; members past 1: 90
+ J: NO VERDICT YET / FAILED (rr False sz False d False) [out/J_ls4]
+============================== Beaver
+ ref deform-tailframe B (3891dbec35, tailRootFrame=1, no minL): empty0 1116.26 -> 1127.01 (+10.75); under [158, 43, 29, 15, 10, 4]; atCap 4; stillUnder 4; first break unsized 6.02 sized 6.02; lets go 6.02 / 6.02
+ E [E (deform-tfminl)] (../deform-tfminl/out/E_beaver)
+    beams 485; unconv round 0 (rr) none; unconv per round [0, 0, 0, 0, 0, 0]; under per round [158, 43, 29, 15, 10, 4]; stillUnder 4
+    empty0 1116.26 -> empty1 1127.01 kg (+10.75); sized 162; kgByClass {'fittings': 3.9, 'tail': 6.84, 'wing': 0, 'fuselage': 0}
+    atCap 4 [['HB-HB', 'tail', 1.22, 'elevUpD'], ['VX-S7TL', 'fittings', 1.19, 'rudRA'], ['VX-S7TR', 'fittings', 1.19, 'rudRA'], ['HR-HR', 'tail', 1.16, 'elevDownD']]
+    worst of the last round [['HB-HB', 'tail', 1.22, 'elevUpD'], ['VX-S7TL', 'fittings', 1.19, 'rudRA'], ['VX-S7TR', 'fittings', 1.19, 'rudRA'], ['HR-HR', 'tail', 1.16, 'elevDownD']]
+    unsized ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension
+    sized   ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension
+    watched asks, max r unsized: VX-S7TL 5.64  VX-S7TR 5.64  VX-TPB 2.29  VX-TPT 2.15  HB-HB 5.79 ; members past 1: 158
+ H: NO VERDICT YET / FAILED (rr True sz False d False) [out/H_beaver]
+ I: NO VERDICT YET / FAILED (rr False sz False d False) [out/I_beaver]
+============================== C172R
+ ref deform-tailframe B (3891dbec35, tailRootFrame=1, no minL): empty0 717.37 -> 723.72 (+6.35); under [103, 37, 21, 12, 4, 0]; atCap 0; stillUnder 0; first break unsized 6.48 sized 6.90; lets go 6.49 / 7.24

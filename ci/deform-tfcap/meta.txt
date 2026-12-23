@@ -1,0 +1,1 @@
+job deform-tfcap. side 6c2cdc8f1a9bf97fe000f01309ba16db661d1a7f (/workspace/wt/tn, built ca19d5daef0f, uncommitted). tracked tools/_size_probe.js --tol=1.02 --rounds=5 --cap=8 [--capfit] --rule ... --mapdir; sz2t.js, rr.js. E refs for LS4/Beaver from ../deform-tfminl (same commit). P=3
