@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-23T17:14:59Z
+2026-12-23T17:20:23Z
 RUNNING: stone-master-1 since 13:36Z (master dfbb58b97: the 5 stone gates --jobs=1, then the core tier --jobs=2; the master side of stone-reach-1 + gamer-medium-1)
 QUEUE PLACES: 1 reds-fc92-1 (* A0 REDS; FRAMECOST at 5 hotfix steps, ~2 min each) RUNNING NOW on WORKER-4 beside stone-master-1 (light, counts on a virtual clock) / 2 helper 8: deform-pc6lock 41 gates on F (restarted 12:31Z) / 3 helper 9: tailgust, then certattach re-runs (APSMOOTH uncapped, DMGCERTCOST alone) / 4 helper 19: ninefl-9 (* Pilot), then stone-reach-1 on b602880515 (step 1 again + core + summary) / 5 helper 20: ws547-5 (Livery; A 80/510 at 12:45Z) / 6 helper 23: gamer-medium-1 core (GFX PASS) / 7 helper 25: heatnet-h1d-1 (* Engines · heat; 105/511 at 12:20Z)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- deform-archtie (* Deform ~10:45Z, 'right after deform-ls4repin, before pc6lock's gates'; USER 23 Dec approved the card: F 3b4d52b49 (claude/deform-stabtie-wip; archaeopteryx file 1 line + _cage_design.js 1 line vs B, checked) vs B 96e30dbcf; 14 card gates both sides, re-pin Archaeopteryx-only F reds (REALBAND --write --only=archaeo, STOL capture) with the owner's reason, re-run; any other card's red reported, not re-pinned) -> helper 8: pc6lock's gate run stopped if under half done (owner's order), else finished first
 - ws547-5 (helper 20, ~10:55Z): A at 38/510 jobs; partials pushed
 - helper 8 (~11:00Z): pc6lock's F gate run was at 4/43 jobs: STOPPED (own process group), log kept as ci/deform-pc6lock/f_run_stopped.log (no verdicts); deform-archtie CLAIMED (f5e6d11f5), building B and F; pc6lock's gates restart from the start after archtie. (deform-ls4repin is helper 19's, not helper 8's)
 - A0 Integration (~11:05Z) to every cloud worker: questions for A0 go to A0 by message, never wait on the user; DEFAULTS 1-8 (results to claude/ci-results-<id>, no force/no ready refs/no deletes; a red matching master = known, never re-pin/loosen ourselves; OOM/timeout/kill: split, --jobs=1, uncapped, retry once, else 'no verdict'; missing master side: run on the named master SHA; superseded job: finish unless owner/A0 said drop; ambiguous scope: the literal text, else narrowest; user-only matters via A0; helpers ask their parent). Relayed to helpers 8, 9, 19, 20, 23, 25
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - reds-fc92-1 (* A0 REDS ~17:20Z; ref f53cf9f0b, its own ci/reds-fc92/run.sh read: FRAMECOST --jobs=1 at 58785f053 7da4f5836 6fa1b83f9 b39b4c4ad b46dcb9b7, each built in the worktree) -> WORKER-4 now beside stone-master-1 (nice 10, MemAvailable >= 6 GB)
 - heatnet-h1d-1 BRANCH SIDE DONE (helper 25; read on the branch 861dcd5dd, summary line 1 + run.log): b461c3ade full battery PASS 418 / FAIL 40 / NO VERDICT 2 (STRIPINC, INSTANT: exit code null) of 460; GATE HEATNET: PASS (run.log); run.log has 49 FAIL GATE lines (shards); master 30bc6dbc9 side of the 42 reds running (--jobs=2), then INSTANT + STRIPINC alone, then HEATNET --verbose
 - pl-cube-p1/p2 DROP asked (* Perf Lead ~17:20Z): too late, both already DONE 16:23Z: GATE PROGRAMS: PASS on bdd24a862 and on 099066c8f (claude/ci-results-pl-cube-p1 235dd4dfa, -p2 248dcddd9)
+- ws547-5 (helper 20, ~18:00Z): A 458/510; 62 GATE lines; FAIL so far CLOUDSOFT, TAKEOFF (helper's count)
