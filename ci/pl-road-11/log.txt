@@ -1,0 +1,21 @@
+tools/flight_core.js (5260.9 KB), index.html (21357.5 KB), dev.html (154.1 KB), career_core.67203272.js (687.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 476de8ae70ac (496 named inputs), 2854 ms
+=== ROADLOD ===
+PASS 6e. an on tick reads no clock (timing false, 0 performance.now() over 32 ticks)
+PASS 6f. the throttle counts frames: every 15 ticks, 2 ticks ran of 32 (the eye 50 m on each)
+GATE ROADLOD: PASS
+=== COMMITHYGIENE ===
+note: 128 commit(s) since origin/master (merge-base 8dec759d6)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== PAVEMENT ===
+PASS strip near: 209 k triangles drawn as 10.3 to 208.9 k over 10 eyes, the ground covered once, no seam (12 random grids too), what is left out 0.21 px at most
+PASS strip reach: 121036 triangles left out over 14 grids, none that reaches inside 8 m, none new; a paved, a banded, a snow strip whole; 7.98 m for Plateau
+GATE PAVEMENT: PASS
+
+──────── summary ────────
+ROADLOD   PASS     0.4 s
+COMMITHYGIENE PASS     2.2 s
+PAVEMENT  PASS    23.3 s
+total             25.9 s
+
+BATTERY: PASS
