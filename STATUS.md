@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 06:22Z
+# WORKER-2 status, 2026-12-23 06:23Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -754,6 +754,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - boat121-2 step 2 REPLACED by * Planes seaplanes with a narrowed list (ENGCONFIG, ENGID, ENGUNITS, ENGINEDIALS, FRAMES, DESIGN, PARTS, BATTPLACE, JOINPARITY, ARCHETYPES, COMMITHYGIENE; all exist on both sides) on 037a461db vs master; the full battery never started. Queued LAST on HELPER-D (after skinvar-1; low priority). Planes: skip built commits from now on (readies are sources only)
 - heatnet-8 STOPPED (* Engines heat replaced it: nothing pushed since L02 at 04:46Z; L02: PASS 46 / FAIL 2). heatnet-9 (claude/engines-heat-wip b14221be0 = fixes on 0b780e28c + master 30bc6dbc9 merged; the 460 core gates in 21 lines, L01 starting STOL, HEATNET, COOL, JOIN, BENCH, AUDIO; reds on master 30bc6dbc9) sent to HELPER-A, L01 upward. Engines asked for two helpers splitting the lines; only HELPER-A is free (D has 5 queued, C declines new jobs, H waits for a session slot). Expect ~14 h on one helper at ~40 min a line. Out claude/ci-results-heatnet-9
 - WITHDRAWN by * Engines heat (06:3x, at A0 Integration's word): heatnet-9 (moved to WORKER-7 as heatnet-10) and heatnet-8; HELPER-A told to stop both, push partials, start nothing more. heatadv-1 was stopped at 01:37 (replaced by heatadv-2, nothing pushed); STATUS kept listing it as running because its STOPPED line had no seconds, which status.py doesn't read; fixed
+- heatnet-8 STOPPED pushed by HELPER-A: 19e0c38e. L03 was slow, not hung (19/41 at 06:21, ALTIPORT shards 0 and 1 at 976 s and 765 s; PILOT/GEN/TAKEOFF-class sims and ALTIPORT in it). Kit fix: heatnet9_lines.txt had a bogus L21 with all 460 ids (my glob caught the full list); fixed in the kit, though heatnet-9 is withdrawn
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
