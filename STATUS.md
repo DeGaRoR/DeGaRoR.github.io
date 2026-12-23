@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T01:51:46Z (UTC)
+- updated: 2026-12-23T01:52:08Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none
-- last progress: 2026-12-23T01:51:46Z a0-3b-flips finished
+- running: a0-hp3b-bw1 (alone, one lane)
+- last progress: 2026-12-23T01:52:08Z a0-hp3b-bw1 starts
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut3-2 (* A0 Assist, cut 3; 1bcac9b09; 26 lines; 4 browser + 6 timing gates SKIPPED, HITBOX among them) since 18:37Z, HERE (no helper got it in time).
