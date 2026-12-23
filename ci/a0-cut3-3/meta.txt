@@ -29,3 +29,15 @@ L22: 2026-12-23T06:30:39Z -> 2026-12-23T06:45:34Z exit 1: node tools/run_gates_l
 L23: 2026-12-23T06:45:36Z -> 2026-12-23T07:03:37Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
 L24: 2026-12-23T07:03:39Z -> 2026-12-23T07:47:53Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
 L25: NOT RUN - whole line skipped: DMGDETERMINISM (SKIPPED-BROWSER): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM
+B-head: 2026-12-23T07:49:13Z -> 2026-12-23T07:49:13Z exit 0: test "$(git rev-parse --short=9 HEAD)" = "8dec759d6" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+base HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (built as committed, no build)
+B-make: 2026-12-23T07:49:13Z -> 2026-12-23T07:49:13Z exit 0: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+B-jobs2: 2026-12-23T07:49:13Z -> 2026-12-23T08:32:41Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=OBSTACLE,PREMCOOK,SKISARDENT,TREECRASH
+B-DMGSETTLE: 2026-12-23T08:32:41Z -> 2026-12-23T08:34:10Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSETTLE
+B-DMGWALL: 2026-12-23T08:34:10Z -> 2026-12-23T08:42:54Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL
+B-ROUNDTRIP: 2026-12-23T08:42:54Z -> 2026-12-23T09:02:38Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
+B-PILOTMATRIX: 2026-12-23T09:02:38Z -> 2026-12-23T09:16:35Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
+B-INSTANT: 2026-12-23T09:16:35Z -> 2026-12-23T09:34:34Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
+B-OPENORDER: 2026-12-23T09:34:34Z -> 2026-12-23T10:17:13Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
+rows not word for word on the base: OPENORDER (1)
+end 2026-12-23T10:17:13Z

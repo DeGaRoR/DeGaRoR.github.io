@@ -1,4 +1,4 @@
-RUNNING a0-cut3-3: the 10 red gates on the base 8dec759d6 (0 reused) 2026-12-23T07:48:20Z
+DONE a0-cut3-3 on 1bcac9b09: PASS 102 / FAIL 10 / NO VERDICT 0 / SKIPPED 11 (browser 5, timing 6) of 123; red: OBSTACLE,DMGSETTLE,DMGWALL,PREMCOOK,SKISARDENT,TREECRASH,ROUNDTRIP,PILOTMATRIX,INSTANT,OPENORDER; rows NOT word for word on the base 8dec759d6: OPENORDER (1)
 counts: PASS 102 / FAIL 10 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 0 of 123
 
 == one row per gate (verdict from its own GATE line):
