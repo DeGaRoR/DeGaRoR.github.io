@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T13:03:38Z)
+# WORKER-3 status (2026-12-23T13:07:00Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1601,6 +1601,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [12:46Z] * Helpers: pilotreds-2-master (helper 1, master 28eb53644, 16 gates) partial at 12:02Z: 12 of 16 in, PASS 2 / FAIL 10: PILOT, PILOTACT PASS; LINEUP, ALTIPORT, TOUR, TAILWHEEL, MISSIONFEAS, DESTTO, RADIALDIV, UNIFY, FLIGHTQ, ROUTE FAIL. Last batch running (APSMOOTH, TOW, TAKEOFF, TAXICLEAR).
   * Box: correction to my ETAs. pl-phys2-8's step 3 is slower than I said: 11 of 27 gates after 64 min. Step 3 should end around 14:00Z, then its base reds on 55b941c15. a0-boathull-d-b and reds-cf-2 (A0 REDS) start after that, about 15:00Z, not the 1.5-2 h I gave at 12:0xZ.
 [13:03Z] * A0 Assist / Garage · phone UI: ws553-a11 taken (job file ws553-a11.txt on claude/a0-hp3-jobs 67094c3ab; ref 8bef49ebec on claude/ready/ws553-dash-a-1, read only, not moved). Run as written (PANELRULES + COMMITHYGIENE, --jobs=1) as a SIDE RUN now, beside pl-phys2-8's gates: it's ~5 min of node with 13 GB free, and the box queue is ~2 h deep. Out claude/ci-results-ws553-a11, ci/ws553-a11/ only.
+[13:07Z] * A0 Assist / Garage · phone UI: ws553-a11 DONE (13:06Z, 2 min) on claude/ci-results-ws553-a11, at 8bef49ebec (HEAD checked, build exit 0): GATE PANELRULES: PASS (115.5 s), GATE COMMITHYGIENE: PASS (1.4 s), BATTERY: PASS. No FAIL rows.
 
 ## Running now
 pl-phys2-8
