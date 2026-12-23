@@ -3317,6 +3317,9 @@ const GEN_PROP_PITCH = {
   standard: { name: 'Standard',        fm: 0.477, pd: 0.70 },
   cruise:   { name: 'Coarse (cruise)', fm: 0.420, pd: 0.85 },
   seaplane: { name: 'Seaplane (float prop)', fm: 0.630, pd: 0.524 },
+  // GLIDERS (WS-524, 23 Dec): THE MAKER'S CURVE - standard's synthesis as the placeholder, then 64_gen_build flies the
+  // engine row's quoted point (prop.maker; GEN_RULES.propMaker); on a row with none it stays standard's
+  maker:    { name: "The maker's curve", fm: 0.477, pd: 0.70 },
 };
 // G3445 THE CERTIFIED SEAPLANE PROPELLER, per float model: what the float's STC fits with it (Wipaire's Wipline 2350
 // page, the 172R / 172S row: McCauley 1A200/WFA8243, fixed pitch; McCauley's naming = 82 in diameter x 43 in pitch).

@@ -25,7 +25,9 @@ const NOLINE = process.argv.includes('--noline');
 if (arg('cage')) { lb.spec.cage = Object.assign({}, lb.spec.cage); for (const kv of arg('cage').split(',')) { const [k, v] = kv.split(':'); lb.spec.cage[k] = +v; } }
 // (--nolw: the launch wheel's row off - the skid alone, the maker's hard-surface take-off; A0 23 Dec: the run on concrete and on grass + wheel)
 if (process.argv.includes('--nolw')) { lb.spec.cage = Object.assign({}, lb.spec.cage, { s2LaunchWheel: 0 }); if (lb.spec.gear) { lb.spec.gear = Object.assign({}, lb.spec.gear); delete lb.spec.gear.launchWheel; } }
+console.log('SPEC engines ' + JSON.stringify(lb.spec.engines) + ' prop ' + JSON.stringify(lb.spec.prop || null) + ' cage engPreset ' + (lb.spec.cage && lb.spec.cage.engPreset) + ' engModel ' + (lb.spec.cage && lb.spec.cage.engModel) + ' cw_propD ' + (lb.spec.cage && lb.spec.cage.cw_propD));
 const def = C.buildGen(C.genMigrateSpec(lb.spec));
+console.log('DEF powerplant ' + (def.params && def.params.powerplant) + ' spec.prop ' + JSON.stringify(def.spec && def.spec.prop ? { pitch: def.spec.prop.pitch, pitchUsed: def.spec.prop.pitchUsed, D: def.spec.prop.D, powerW: def.spec.prop.powerW } : null));
 const sim = C.makeSim(def, W); sim.reset(0);
 const sheet = C.machineSheet(def);
 { const PRp = def.params && def.params.prop, Sp = def.spec && def.spec.prop, Tv = v => PRp ? Math.max(0, PRp.Tstatic - PRp.kV2 * v * v) : 0;
@@ -91,7 +93,7 @@ let lastPh = null, brk0 = 0;
 for (let fr = 0; fr < TMAX * 60; fr++) {
   const t = fr * dt;
   if (line) line.before();
-  if (mode === 'self') { if (fr === 0) ap.reEngage ? ap.reEngage({ phase: 'TAKEOFF' }) : 0; ap.update(dt); }
+  if (mode === 'self') ap.update(dt);   // (as pilot_trace: the pilot takes off on its own from the lineup - a reEngage to TAKEOFF put it in ROLLOUT with no touchdown, and its landing report threw)
   else {
     if (!R.handed) {
       const cg = sim.cgPos(), agl = cg[1] - W.terrainH(cg[0], cg[2]);
