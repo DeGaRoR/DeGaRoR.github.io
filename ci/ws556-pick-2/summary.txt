@@ -1,4 +1,4 @@
-RUNNING ws556-pick-2: batch 2 of 2 since 2026-12-23T13:05:29Z
+DONE ws556-pick-2 on cb955e444: 2 commands run (exit codes below)
 G1 exit 0: cd flyDiy && JOBDIR=ws556-pick-2 /workspace/worker6/scripts/ws556_probes2.sh A dc3; tail -30 ci/ws556-pick-2/A/dc3.log | grep -vE '^\s*"' | tail -5; test -s ci/ws556-pick-2/A/dc3.json && echo 'side A dc3 got past the boot' || { echo 'side A dc3 DIED: stopped here as asked'; exit 3; }
    == side A card dc3 (builds/candidates/dc3_2026-10.json) 2026-12-23T12:59:57Z
    == side A card dc3 exit 0 2026-12-23T13:05:25Z
