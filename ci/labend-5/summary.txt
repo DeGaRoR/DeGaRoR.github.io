@@ -1,4 +1,4 @@
-PARTIAL labend-5: PASS 3 / FAIL 3 / NO VERDICT 0
+DONE labend-5: PASS 5 / FAIL 3 / NO VERDICT 0
 
 HEAD c2725ff60e94b2fd788f7475a0780983c770c794, checked
 no build (as sent)
@@ -21,8 +21,10 @@ UNIFY: FAIL
   GATE UNIFY: FAIL
   GATE UNIFY: FAIL
   GATE UNIFY: FAIL
-BUILT: (not run yet)
-COMMITHYGIENE: (not run yet)
+BUILT: PASS
+  GATE BUILT: PASS
+COMMITHYGIENE: PASS
+  GATE COMMITHYGIENE: PASS
 
 == FAIL rows, word for word ==
 -- batch_01.log
