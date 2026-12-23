@@ -323051,3 +323051,19 @@ GATE REALBAND was red on three planes whose figures moved by landed, meant chang
   further inside Story) and extended (the Lab row, the greying, the warning card both ways, the 0 / 1 rungs, Settings'
   developer line); STORYPACK 18 re-pinned (the Mission editor's two ways in); PWA W8 (the Lab's install). TUTORLOCK 6 holds
   unchanged (the row moved into Story with its words).
+
+## WS-551: "NEW FROM REF" PARKED (23 Dec 2026, * Planes, claude/ready/planes-ws551-1)
+
+The user, 23 Dec ~04:10: "Get rid of new from ref under the plane menu, and Park that whole functionality, it did not
+work well".
+
+- The plane menu's "✚ new from ref" button (#gNewRef, body.html) is gone. It was the wizard's only player entry point
+  (the welcome menu's row went on 22 Nov; no phone, lite or tutorial route opens it).
+- PARKED, NOT DELETED: src/viewer/ref_wizard.js stays in the tree and in the build behind one switch,
+  `var REF_WIZARD_PARKED = true;` (open() refuses while it is; window.REF_WIZARD.parked). To bring it back: set it to
+  false, restore the button in body.html (garage.js still holds its handler), and run tools/ref_wizard_rig.js --unparked.
+- What stays: the garage's Reference section (ref_block.js: a reference's figures and blueprints over the plane) and the
+  blueprint view never call the wizard. The drafting table's page (drafting.html) and tools/drafting/ are the sessions'
+  tools, not the player's.
+- GATE REFBLOCK pins the park in three rows (no #gNewRef; the switch on and open() refusing; the only REF_WIZARD.open
+  caller is garage.js's handler on the absent button). Its guide-list rows read the parked file and still hold.
