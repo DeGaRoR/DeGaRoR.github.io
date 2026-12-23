@@ -175,7 +175,7 @@ STRIPINC PASS  [GATE STRIPINC: PASS]
 ## line 19: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
 PAVEXACT PASS  [GATE PAVEXACT: PASS]
 ## line 20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
-   (not run yet)
+HOUSEWORKER (running / not printed yet)
 ## line 21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
    (not run yet)
 ## line 22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP

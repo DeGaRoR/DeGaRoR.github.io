@@ -5502,3 +5502,6 @@ total            533.3 s
 
 BATTERY: PASS
 ## LINE EXIT CODE 0 at 2026-12-23T01:30:34Z
+=================== line-20.log
+$ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
+# UTC start 2026-12-23T01:30:36Z

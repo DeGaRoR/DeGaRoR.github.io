@@ -1,0 +1,2 @@
+$ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
+# UTC start 2026-12-23T01:30:36Z
