@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-23T04:35:17Z (UTC)
+- updated: 2026-12-23T05:34:55Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ws546-w2 (from * Pilot; faf6846cb build + APPRFLY,APPROACH,ZONES,PILOT,WS109 + APPRFLY selftest)
-- last progress: 04:35Z started
-- queue: 1. wxmenu-full-1 (from * World · airfields, A0 order; claude/wx-menu fccc4ed38, build + the battery)
-2. wxmenu-full-m1 (the same on master 8dec759d6)
+- running job: wxmenu-full-1 (from * World · airfields, A0 order; claude/wx-menu fccc4ed38 build + core tier, 438 rows node-only)
+- last progress: 05:34Z started; ws546-w2 FINISHED
+- queue: 1. wxmenu-full-m1 (the same on master 8dec759d6)
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -46,6 +45,7 @@
 - reds-pod3b-2 (from * A0 REDS; 3f5fe96cd = 3b 7187fb26c + POD re-pin, built files as committed): 3 PASS, 0 FAIL - POD, COMMITHYGIENE, BUILT. out: claude/ci-results-reds-pod3b-2 @ 0db292d288da
 - ws546-1 (from * Pilot; 115f506e9 built, 4 _p_ws546.js runs): every run exit 0, outcome completed, 0 go-arounds (rufus w1 6 deg, rufus w1 9 deg, cub HOME 3 deg, c172 HOME 4 deg); the txt and csv files whole (runs_summary.txt). out: claude/ci-results-ws546-1 @ ec17f5ff284a
 - wxmenu-1b (from * World · airfields; claude/wx-menu 778ead81f built 58edd8e90cc1): 9 PASS, 2 FAIL, 0 NO VERDICT. WXMENU FAIL (7 of 2830: 'SLIDERS: showcase/blue picked again reads as itself' x5, 'after / storm front 1->0 ... moved frontIn' x2). CLOUD FAIL (3 of 257: 'the clouds panel carries the low deck's cover and type', 'the day slot no longer draws the cover itself; the day panel opens the clouds flyout', 'the weather menu carries the upper deck (cover, type, base) and writes it as the day's cloudUpper') - CLOUD PASSES on master wxmenu-m1, so red on the card only. HONESTY, CLIMATE, WEATHERPLAN, DAY, CLOCK, FOG, UISMOKE, VIEW, MEDIA PASS. Full log, summary.txt, fails_detail.txt. out: claude/ci-results-wxmenu-1b @ d0e76f701374
+- ws546-w2 (from * Pilot; faf6846cb built f9c3bdcf9701): 9 PASS, 1 FAIL, 0 NO VERDICT. WS109 shard 0/4 FAIL ('FAIL 1 at least one Chinook persona flew the approach to 02/20  (0 of 2)': both Chinook take-offs rejected, 'out of runway: 41 m left ... V=0.1 of 18.1 needed'); shards 1-3 PASS. APPRFLY, APPROACH, ZONES, PILOT x3 PASS. APPRFLY --selftest: GATE APPRFLY SELFTEST: PASS, red on rows 2a and 3a only (as asked). out: claude/ci-results-ws546-w2 @ 588d15820473
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
