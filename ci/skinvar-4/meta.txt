@@ -1,0 +1,5 @@
+HEAD 9d05baaaf3dfbec246b4d61eb46f23f64a1661dc, checked (worktree used instead of checkout)
+build exit 0 (uncommitted, never pushed)
+server pid 3331
+census exit 0 2026-12-23T08:13:07Z
+server pid 3331 stopped
