@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T14:13:45Z (UTC)
+- updated: 2026-12-23T14:14:10Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: pilot-rv-b-rv4 (* Pilot (release red; rv4 = claude/a0-reds-2 minus 5e3b9f0ea; run ahead of the rest of rds-slope, as asked); ref e836fb13e)
-- last progress: 2026-12-23T14:13:45Z pilot-rv-b-rv4: started
+- last progress: 2026-12-23T14:14:10Z pilot-rv-b-rv4: ready, gates next
 
 ## Queue (in order)
 RUNNING ALONE (one lane): rds-slope (* Pilot; a3c909198 [build]), from 13:2xZ.
