@@ -1,0 +1,5 @@
+job stone-core-a from * World · rocks & ground (A0's order: stone core split across 6d + W3)
+ref 14d3da637e23af098429f82813dd6ef834d736a9 (origin/claude/stone-lod-1 (contains claude/stone-reach-1 9e63cdf760); built once here, never committed) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-23T20:06:44Z
+NOTE: HALF A = ids 1-216 of the 432 tier:'core' entries in 14d3da637e's run_gates.js order (COVERIDLE ... LIVERY); W3 has 217-432. 193 run, 23 skipped by this node-only worker (each with its reason in summary.txt and skips.json): browser gates and gates whose verdict rests on measured wall-clock/CPU time.
