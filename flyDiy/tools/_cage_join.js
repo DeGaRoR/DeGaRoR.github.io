@@ -841,6 +841,7 @@ function cageJoinSpec(P, M, T) {
     // today's law never reads them (with both off a card's spec is byte for byte what it was)
     if (co && typeof co === 'object' && spec.cooling && typeof GEN_RULES !== 'undefined' && (GEN_RULES.heatNet || GEN_RULES.heatAdvice)) {
       spec.cooling.ring = +co.ring || 0; spec.cooling.band = +co.band || 0;
+      if (+co.gillsPlate > 0) spec.cooling.gillsPlate = +co.gillsPlate;   // (H1e: the gill plates' whole area, the network's gills)
       if (Array.isArray(spec.cooling.units) && Array.isArray(co.units))
         spec.cooling.units.forEach((u, i) => { const c = co.units[i] || {}; u.ring = +c.ring || 0; u.band = +c.band || 0; });
     }

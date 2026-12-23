@@ -2747,7 +2747,10 @@ function coolOpenings(aps,fw){
     out.nacInlet=0.5*(area(a,bT,lerp(s0.nT,2,e))+area(a,bB,lerp(s0.nB,2,e)));
   }
   if(P.exitGap>0) out.exit=Math.max(0,+P.aftW||0)*P.exitGap;
-  if(P.gillOn>0){ const F=gillsFit(); if(F.ok) out.gills=2*Math.max(2,Math.round(P.gillN))*Math.max(0.002,P.gillLip)*F.H*0.8; }
+  if(P.gillOn>0){ const F=gillsFit(); if(F.ok){ out.gills=2*Math.max(2,Math.round(P.gillN))*Math.max(0.002,P.gillLip)*F.H*0.8;
+    // HEAT-NET H1e (the user, 23 Dec: "consider the whole plate area as an extraction surface"): both panels' plate, L x H -
+    // the network's gills (advisory); today's law keeps the slots above
+    out.gillsPlate=+(2*F.L*F.H).toFixed(5); } }
   // the head cylinders' INLETS (cylInlet; the user, 16 Nov: "they'll have to be accounted for in the heat balance"): two
   // round mouths facing the propeller - in `face` with the cowl's own, and on their own key
   out.cylInlet=0;
