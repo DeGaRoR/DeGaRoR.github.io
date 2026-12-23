@@ -1,0 +1,5 @@
+job: reds-rt-noderived (WORKER-2, from * A0 REDS; node only)
+start: 2026-12-23T05:52:14Z
+ref a7ab1a200df822da4cba2cb1513171e047babe46 in /workspace/wt, detached, clean; HEAD a7ab1a200df822da4cba2cb1513171e047babe46, checked (var.sh then checks out a97a80985 itself)
+cmd (repo root of /workspace/wt, capped at 110 min outside): cp ci/reds-rt/var.sh /tmp/claude-0/s/560542778747/scratchpad/w2/var.sh && OUT=ci/reds-rt-noderived VAR=noderived bash /tmp/claude-0/s/560542778747/scratchpad/w2/var.sh
+end: 2026-12-23T06:21:07Z; shell exit 0; last line of run.txt: END 0; HEAD after: a97a80985d2789ecd49b5af6e7c3c7a39b8c32f3; tree: M  flyDiy/tools/_cage_gear.js;M  flyDiy/tools/_cage_ui.js;?? ci/;

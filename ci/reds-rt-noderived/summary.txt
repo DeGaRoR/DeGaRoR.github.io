@@ -1,0 +1,38 @@
+DONE reds-rt-noderived: GATE ROUNDTRIP / GATE ROUNDTRIP: FAIL (1) / GATE FRAMECOST / GATE FRAMECOST: FAIL (15)
+reds-rt-noderived (WORKER-2, from * A0 REDS): OUT=ci/reds-rt-noderived VAR=noderived bash /tmp/claude-0/s/560542778747/scratchpad/w2/var.sh on a7ab1a200df822da4cba2cb1513171e047babe46 (var.sh checks out a97a80985 and restores _cage_gear.js + _cage_ui.js from 7dae9881e); done = END 0 as run.txt's last line; verdicts from the GATE lines only
+
+GATE lines (roundtrip.log, framecost.log):
+GATE ROUNDTRIP
+GATE ROUNDTRIP: FAIL (1)
+GATE FRAMECOST
+GATE FRAMECOST: FAIL (15)
+
+run.txt, word for word:
+HEAD a97a80985d2789ecd49b5af6e7c3c7a39b8c32f3 VAR noderived
+M  flyDiy/tools/_cage_gear.js
+M  flyDiy/tools/_cage_ui.js
+?? ci/
+build exit 0 build 3f7eb1d3ecae
+ROUNDTRIP exit 1
+FRAMECOST exit 1
+GATE ROUNDTRIP
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+GATE ROUNDTRIP: FAIL (1)
+GATE FRAMECOST
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2039740
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63431
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180116
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 71200
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (15)
+END 0
