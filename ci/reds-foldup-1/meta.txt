@@ -3,10 +3,10 @@ M=ea6330c02a253cc6b4015b524ab65e9cc6b92313
 REF=f53cf9f0b773cd572d94eaa777f85394d7ab4c38
 start check: git rev-parse HEAD in /workspace/wt-foldup before start = f53cf9f0b773cd572d94eaa777f85394d7ab4c38 (equal: yes)
 UTC start: Wed Dec 23 18:50:33 UTC 2026
-UTC end: not yet
+UTC end: Wed Dec 23 20:56:51 UTC 2026
 nproc: 4
                total        used        free      shared  buff/cache   available
-Mem:              15           8           3           0           3           6
+Mem:              15           0          11           0           3          14
 Swap:              0           0           0
 node: v22.24.0
 command: cp ci/reds-pvm/pvm.sh /tmp/pvm.sh && git fetch origin claude/reds-foldup-m1 claude/a0-reds-3 && P=7169e9bcaf7d72c86f38ea100914dd2ecda198ed M=ea6330c02a253cc6b4015b524ab65e9cc6b92313 GATES=ROUNDTRIP,FRAMECOST,DMGUPLOAD OUT=ci/reds-foldup-1 bash /tmp/pvm.sh

@@ -1,10 +1,34 @@
-RUNNING
+DONE  END 0
 == side p (p HEAD 7169e9bcaf7d72c86f38ea100914dd2ecda198ed)
-GATE ROUNDTRIP: (not finished yet)
-GATE FRAMECOST: (not finished yet)
-GATE DMGUPLOAD: (not finished yet)
-== side m ()
-GATE ROUNDTRIP: (not finished yet)
-GATE FRAMECOST: (not finished yet)
-GATE DMGUPLOAD: (not finished yet)
+GATE ROUNDTRIP: PASS
+GATE FRAMECOST: FAIL (15)
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD: PASS
+== side m (m HEAD ea6330c02a253cc6b4015b524ab65e9cc6b92313)
+GATE ROUNDTRIP: FAIL (1)
+GATE FRAMECOST: FAIL (15)
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD: PASS
 
+== p-only
+== m-only
+FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+== both
+FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180116
+FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 71200
+FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2039740
+FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63431
+FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+END 0
