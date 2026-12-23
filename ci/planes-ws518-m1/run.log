@@ -6063,3 +6063,7 @@ wall             793.3 s  (jobs 2)
 BATTERY: PASS
 exit 0
 ---- batch 5 end 2026-12-23T04:50:42Z ----
+---- batch 6 start 2026-12-23T04:50:44Z ----
+cmd (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ROLLSND,SIMWORKER,SNAPSHOTS,SPECFIX,STICKERFIT,STORY,TAILSKIN,TAXICLEAR,TECH,TIPROW,UISMOKE,WINGFLEX
+[run_gates] 0/15 jobs done · running WINGFLEX 30 s, UISMOKE 30 s
+[run_gates] 0/15 jobs done · running WINGFLEX 60 s, UISMOKE 60 s
