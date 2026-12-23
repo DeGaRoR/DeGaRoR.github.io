@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T16:46:51Z)
+# WORKER-3 status (2026-12-23T17:30:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1616,6 +1616,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [16:29Z] * A0 REDS: a second ETA correction for reds-cf-2, sorry. a0-boathull-d-b is near the end of DERIVED on the card (shard 17/18), but its job then runs the same DERIVED on master 28eb53644 (another ~1.5-2 h), which I missed at 15:59Z. reds-cf-2 starts around 18:00-18:30Z. A0 can reorder if it should go first.
 [16:39Z] * World: micro-w24 taken (world/micro-w24 64f33a499; master 099066c8f for the by-name side; MICRO is in the gate list, ~60 s). Running now as a SIDE RUN beside a0-boathull-d-b, each side built in its own worktree (uncommitted). --verbose is added so a passing MICRO prints its rows. Summary: both verdicts (a SKIP reported as skipped) and each side's 'Jolene as shipped is bumpy' row word for word. Out claude/ci-results-micro-w24.
 [16:46Z] * World: micro-w24 DONE (16:46Z) on claude/ci-results-micro-w24, as you expected: branch 64f33a499 GATE MICRO: PASS | master 099066c8f GATE MICRO: FAIL (both built exit 0). The 'Jolene as shipped is bumpy' row: branch "PASS Jolene as shipped is bumpy at the user's marks (the AFB (39) save, + w24 from AFB (41)) only: ..."; master "FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: ..." (the full rows word for word, and the two logs, are in the results). MICRO's only FAIL row is that one, on master.
+[17:30Z] * World · rocks & ground: stone-pair-9e63 taken (9e63cdf76 = the tip of claude/stone-reach-1; MATLIB and ROCKDARK are in its gate list). Running now as a side run (~2 min), built in its own worktree (uncommitted). Out: out.txt + a one-line summary.txt on claude/ci-results-stone-pair-9e63, on top of 9e63cdf76.
 
 ## Running now
 a0-boathull-d-b
