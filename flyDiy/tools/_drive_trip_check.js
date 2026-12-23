@@ -457,6 +457,43 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
     row('CAR-UI', !cornOff && held && resumed && keptPause && worldHeld, 'driving, the corner buttons (map, view, photo, minimap) ' + (cornOff ? 'HIDDEN by a driveMode rule' : 'stay') +
       '; the photo holds the moving car: ' + (held ? 'yes' : 'NO') + ', lets it go after: ' + (resumed ? 'yes' : 'NO') + ', a car the user paused stays paused: ' + (keptPause ? 'yes' : 'NO') + '; a paused drive holds the world (FLYDIY_HELD: its traffic, sea, trees): ' + (worldHeld ? 'yes' : 'NO'));
   }
+  // B.2 (WS-542; the user 23 Dec through A0: "no flight verdicts or wing lines on a car"): A CAR CARD ON THE STAND shows
+  // the car's own sheet - the plaque the car's weight (the build's ledger less the wings, bracing and tail, plus the
+  // chassis: car_sheet_core carLedger, the very rule the drive sheet runs on) and its drive, no wing / speeds / circuit
+  // verdict; the bench no test and no seal. The drive sheet stays as it was (re-derived here by the old loop, on a real
+  // bake of the roadster card) and the aeroplane's path is untouched (the car branch only on carBuild())
+  {
+    const CS = require(path.join(ROOT, 'src', 'vehicle', 'car_sheet_core.js'));
+    const BJ = require(path.join(ROOT, 'tools', '_bake_joined.js')), { C: CC } = BJ.loadPanel();
+    let same = false, leftOk = false, sumOk = false, msg = '';
+    try {
+      const bj = BJ.bakeCard('roadster'), sp = bj.spec, L = CC.buildGen(sp).parts.ledger, CL = CS.carLedger(L, sp);
+      const sheet = CS.sheetFromBake(bj, CC, { key: 'roadster' });
+      // the old loop (before B.2), verbatim in effect: the ledger less NOT_A_CAR, every row with mass
+      let m0 = 0; const it0 = [];
+      for (const k in L) { if (['wings', 'bracing', 'tail'].includes(k) || !(L[k].mass > 0)) continue; m0 += L[k].mass; it0.push([k, +L[k].mass.toFixed(1)]); }
+      const E = (sp.engines && sp.engines[0]) || {}, CU = E.custom && E.custom.powerW > 0 ? E.custom : null, PP = (CC.POWERPLANTS || {})[E.type] || {};
+      const pw0 = CU ? CU.powerW : (PP.engine && PP.engine.powerW) || 0;
+      same = JSON.stringify(sheet.estimates.ledger) === JSON.stringify(it0) && Math.abs(sheet.estimates.mass_kg - +(m0 + CS.carRows(sp).chassisKg).toFixed(1)) < 1e-9 &&
+             sheet.engine.powerW === pw0;
+      const all = Object.keys(L).reduce((s, k) => s + (L[k].mass > 0 ? L[k].mass : 0), 0);
+      leftOk = ['wings', 'bracing', 'tail'].every(k => CL.left.some(r => r[0] === k && r[1] > 0)) && !CL.items.some(r => ['wings', 'bracing', 'tail'].includes(r[0]));
+      sumOk = Math.abs(CL.total - (all - CL.left.reduce((s, r) => s + L[r[0]].mass, 0) + CL.chassisKg)) < 1e-6 && Math.abs(CL.total - sheet.estimates.mass_kg) < 0.051 &&
+              Math.abs(CL.empty + CL.payload - CL.total) < 1e-9;
+      msg = 'the roadster: ' + CL.total.toFixed(1) + ' kg on the road (empty ' + CL.empty.toFixed(0) + ', chassis ' + CL.chassisKg + '), left out ' +
+            CL.left.map(r => r[0] + ' ' + r[1]).join(' / ') + ' kg; the drive sheet as before (the old loop): ' + (same ? 'yes' : 'NO');
+    } catch (e) { msg = 'the roadster bake THREW: ' + e.message; }
+    const BEN = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'bench.js'), 'utf8');
+    const dcp = getFunction('drawCarPlaque') || '', dp = getFunction('drawPlaque') || '';
+    const plaque = /const car = curKey === 'gen' && inGarage && carBuild\(\);/.test(dp) && /if \(car\) \{ box\.classList\.remove\('stale'\); drawCarPlaque\(\); return; \}/.test(dp) &&
+      /C\.carLedger\(def && def\.parts && def\.parts\.ledger, genSpec\)/.test(dcp) && /C\.carEngine\(genSpec/.test(dcp) &&
+      !/R\('(area|loading|aspect|stall|cruise|climb|take-off run|best L\/D)'/.test(dcp) && !/flyableCircuit|shakeOf/.test(dcp);
+    const bench = /isCar: \(\) => carBuild\(\)/.test(APP) && /const usable = t => !!\(t\.run \|\| t\.start\) && !\(typeof api\.isCar === 'function' && api\.isCar\(\)\)/.test(BEN) &&
+      /if \(typeof api\.isCar === 'function' && api\.isCar\(\)\) \{\s*rows\.innerHTML = [^\n]*A CAR/.test(BEN);
+    const coreFree = !fs.readdirSync(path.join(ROOT, 'src', 'core')).some(n => /carLedger|carEngine/.test(fs.readFileSync(path.join(ROOT, 'src', 'core', n), 'utf8')));
+    row('CAR-CARD', same && leftOk && sumOk && plaque && bench && coreFree, msg + '; the plaque the car\'s own (its weight, its drive, no wing / speeds / circuit verdict): ' +
+      (plaque ? 'yes' : 'NO') + '; the bench runs no flight test on a car: ' + (bench ? 'yes' : 'NO') + '; no core file reads the car rule (every aeroplane as built): ' + (coreFree ? 'yes' : 'NO'));
+  }
   row('CAR-LIVERY', /liveryRoot: ctx\.liverySpec \? ctx\.mesh/.test(driveSrc) &&
     /aeroSetCraft\(THREE, carRoot\.matrixWorld/.test(APP),
     'the normal decal projector uses the moving car mesh in the garage axes');

@@ -1047,7 +1047,8 @@ function benchInit(api) {
   const benchOff = id => { const P = typeof window !== 'undefined' && window.PROFILE; const off = P && P.get ? P.get('benchOff') : null;
     if (id === 'flight' && P && P.is && P.is('fly', 'none')) return true;
     return !!(off && off.indexOf(id) >= 0); };
-  const usable = t => !!(t.run || t.start) &&
+  // (B.2, WS-542: no test is usable on a car on the stand - nothing queues, the phone's Test flight says 'off')
+  const usable = t => !!(t.run || t.start) && !(typeof api.isCar === 'function' && api.isCar()) &&
     (t.needs || []).every(k => typeof api[k] === 'function') &&
     (!t.when || t.when(api)) &&                       // S1 (G451.1): a row for this build only (the hydroplane test wants floats)
     !benchOff(t.id);                                  // G2100: a test the profile subtracts (the phone: the world's and the flight's)
@@ -2176,6 +2177,15 @@ function benchInit(api) {
   const openFull = {};
   function render() {
     const bits = [];
+    // B.2 (WS-542; the user 23 Dec through A0: "no flight verdicts or wing lines on a car"): A CAR ON THE STAND earns no
+    // flight certificate - no test row, no seal; one line, and its plaque is the car's own (app.js drawCarPlaque)
+    if (typeof api.isCar === 'function' && api.isCar()) {
+      rows.innerHTML = '<div class="bHead"><span>engineering bench</span><b class="dim">A CAR</b>' +
+        '<div class="bSeals"><em>a car: no flight test and no flight certificate - its sheet is on the plaque; roll out to drive it</em></div></div>';
+      if (rep) closeReport();
+      changed();
+      return;
+    }
     const nCert = certs().length, nGate = gating().length;
     // G3780 (CERT-REVIEW §8): ONE line about the certificate - airworthy (and when it was re-checked), the change a
     // major edit made (and that the checks are re-running), suspended after an update (the row and the fix),

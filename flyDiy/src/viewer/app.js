@@ -15449,9 +15449,12 @@
   function drawPlaque() {
     const box = $('plaque');
     if (!box) return;                              // core-only build
-    const on = plaqueLive && curKey === 'gen' && inGarage;
+    // (B.2: a CAR on the stand shows its own sheet at once - measured off the drawing, no flight test to earn it)
+    const car = curKey === 'gen' && inGarage && carBuild();
+    const on = (plaqueLive || car) && curKey === 'gen' && inGarage;
     box.classList.toggle('on', on);
     if (!on) { pqShown = false; box.classList.remove('stale'); return; }
+    if (car) { box.classList.remove('stale'); drawCarPlaque(); return; }
     let s = null;
     if (shakeDeferred()) {                         // G1302: the numbers come post-idle (G2920: off the page's thread)
       // G2920: the numbers up stay, dimmed and the verdict saying so, until this aeroplane's sheet lands - no blank
@@ -15788,6 +15791,44 @@
       s.propName + ' · ' + s.gearType +
       (s.gearFairing ? ' (' + s.gearFairing + ')' : '') + ' · ' + s.bracing +
       ' — measured on this build, not estimated.';
+  }
+
+  // B.2 (WS-542; the user 23 Dec through A0: "no flight verdicts or wing lines on a car"): THE CAR'S PLAQUE - the car's own
+  // ledger (car_sheet_core carLedger: the build's less the wings, bracing and tail, plus the chassis - the sheet the drive
+  // runs on), its engine through its drive; no wing, speeds, field or circuit verdict. The build underneath is untouched
+  function drawCarPlaque() {
+    const C = window.CAR_SHEET;
+    const v = $('pqVerdict');
+    $('pqName').textContent = (def && def.params && def.params.name) || (genSpec && genSpec.meta && genSpec.meta.name) || '';
+    if (!C || !C.carLedger) {
+      v.className = ''; v.textContent = 'A CAR — measuring it';
+      if (window.FLYDIY_LAZY && !drawCarPlaque.asked) { drawCarPlaque.asked = true;
+        window.FLYDIY_LAZY(['vehicle', 'car_sheet_core']).then(() => { drawCarPlaque.asked = false; drawPlaque(); }, () => { drawCarPlaque.asked = false; }); }
+      const PQ0 = window.PLAQUE.sheet(); PQ0.mount($('pqRows')); $('pqNote').textContent = '';
+      pqShown = true; return;
+    }
+    pqShown = true;
+    const n1 = (x, d) => (x == null || !isFinite(x)) ? '—' : x.toFixed(d);
+    const CL = C.carLedger(def && def.parts && def.parts.ledger, genSpec), EN = C.carEngine(genSpec, window.POWERPLANTS);
+    v.className = 'ok';
+    v.textContent = 'A CAR — it drives, it does not fly: roll out to drive it';
+    const PQ = window.PLAQUE.sheet(), H = PQ.H, R = PQ.R;
+    H('weights');
+    R('empty', n1(CL.empty, 0) + ' kg', '', 'the car as it stands, tanks dry and nobody in it: its parts, plus the chassis');
+    R('payload', n1(CL.payload, 0) + ' kg', '', 'the driver, the passengers, the fuel and the luggage the card carries');
+    R('all-up', n1(CL.total, 0) + ' kg', '', 'what the car weighs on the road, loaded as it stands - the mass the drive runs on');
+    R('chassis', n1(CL.chassisKg, 0) + ' kg', '', 'the ladder frame, the axles, the steering box and the differential: the Car part\u2019s chassis row (a car has no aeroplane row for them)');
+    H('drive');
+    R('engine', (EN.name || '—') + ' · ' + n1(EN.powerW / 1000, 0) + ' kW', '', 'the engine on the card, its power at the crank');
+    R('at the wheels', n1(EN.powerW * EN.driveline.eta / 1000, 0) + ' kW · ' + (EN.awd ? 'all four wheels' : 'the rear wheels'), '',
+      'through the gearbox and the axles (' + Math.round(EN.driveline.eta * 100) + ' %): the Car part\u2019s drive row');
+    if (CL.left.length) {
+      H('left out');
+      R('not carried', CL.left.map(r => ({ wings: 'wings', bracing: 'struts & bracing', tail: 'tail' }[r[0]] || r[0]) + ' ' + n1(r[1], 1)).join(', ') + ' kg', 'dim',
+        'what the garage\u2019s frame builds under the drawing but a car does not carry: left out of the car\u2019s weight');
+    }
+    PQ.mount($('pqRows'));
+    $('pqNote').textContent = 'A car: its weight is the car sheet\u2019s (the drive runs on it) — measured on this build, not estimated.';
   }
 
   let gInd = null, gLabels = [], gLabelsOld = [], gIndMeshMat = null;
@@ -23812,6 +23853,7 @@
     apply(spec) { genSpec = spec; LAST_BAL = null; if (typeof carPreload === 'function') carPreload(); $('selAc').value = 'gen'; if (rolledOut) { specPending = true; return; } setAircraft('gen'); enterGarage(); },
     resolved: () => (curKey === 'gen' ? def.spec : null),
     ledger: () => (curKey === 'gen' && def && def.parts ? def.parts.ledger : null),   // G2806: the bill by section
+    isCar: () => carBuild(),   // B.2 (WS-542): a car on the stand - the bench runs no flight test on it, the plaque is the car's
     shake: () => shakeOf(),
     // G439: the garage's field of view, degrees (the camera flyout's slider)
     garageFov: () => garageFov,
