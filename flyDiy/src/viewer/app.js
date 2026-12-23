@@ -25902,7 +25902,9 @@
         placeAtLineup(sim, alt, { x: x0, z: z0, hdg: alt.hdg + Math.PI }, world, def.refs);
         if (sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'off' });
         setManual(true, 'push');
-        START.push = { t: 0, fx: -ux, fz: -uz, hands: makeTowHands(sim, { ground: alt.elev }), lift: false, x0, z0 };
+        // (GLIDERS WS-524: the hands steer down the strip's centre line and take the attitude at 1.15 Vs - tow.js makeTowHands o.axis / o.vRot)
+        let pVs = 0; try { const sh = ap && ap.sheet; pVs = (sh && (sh.Vs || sh.Vs1 || sh.Vs0)) || 0; } catch (e) {}
+        START.push = { t: 0, fx: -ux, fz: -uz, hands: makeTowHands(sim, { ground: alt.elev, axis: { x: x0, z: z0, ux: -ux, uz: -uz }, vRot: pVs > 0 ? 1.15 * pVs : undefined }), lift: false, x0, z0 };
         console.info('flyDiy push: at the head of Skyline Altiport, pushed');
       }).catch(e => { START.pushBusy = false; START.mode = null; console.warn('flyDiy: the push could not start -', e && e.message); });
       return;

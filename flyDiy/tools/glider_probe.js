@@ -106,7 +106,7 @@ if (mode === 'self') {
   const alt = aero('tw_ski'); start = alt;
   const ux = Math.cos(alt.hdg), uz = Math.sin(alt.hdg); x0 = alt.x + ux * (alt.len / 2 - 120); z0 = alt.z + uz * (alt.len / 2 - 120);
   lineUp(alt, x0, z0, alt.hdg + Math.PI); engOff();
-  pushF = [-ux, -uz]; hands = TW.makeTowHands(sim, { ground: alt.elev }); ap.setRoute(alt, aTo);
+  pushF = [-ux, -uz]; hands = TW.makeTowHands(sim, { ground: alt.elev, axis: { x: x0, z: z0, ux: -ux, uz: -uz }, vRot: sheet.Vs > 0 ? 1.15 * sheet.Vs : undefined }); ap.setRoute(alt, aTo);   // (app.js pushTick's, GLIDERS 23 Dec)
 } else {
   start = aH;
   const G = Dr.vehRoadGraph(VI.vehIslandFromWorld(W, { siteOf: C.siteOf, fieldName: C.fieldName, town: null, from: [C.siteOf('HOME').stand.x, C.siteOf('HOME').stand.z] }).spec);
