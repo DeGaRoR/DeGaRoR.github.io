@@ -1,0 +1,32 @@
+HEAD b264640e83fe7dbbe88fa932ca1f4ed7ad29281f (want b264640e83fe7dbbe88fa932ca1f4ed7ad29281f)
+##### _flypose_check.js (11:07:51, timeout 900)
+  fly-pose on: bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42, skinned meshes live 7 / baked 11, captures 7df0ad3f30e7e06cce2c / 6ab53b121991fd451f78, crew matrices 480a3d1a85e107c812e4 / 480a3d1a85e107c812e4, people be208fc80695d60a0ba2 / be208fc80695d60a0ba2, posed 4 / 4
+  fly-pose off: bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42, skinned meshes live 7 / baked 11, captures a884d618c99046875dba / fe966752b37fd1a3f08c, crew matrices 762ca77d7693ff0168d9 / 74a132b865a0b23ed094, people be208fc80695d60a0ba2 / be208fc80695d60a0ba2, posed 0 / 0
+FAIL 1 two captures 1.3 s apart with the clip mid-play are byte-identical, and the crew layer's every world matrix too (7df0ad3f30e7e06cce2c / 6ab53b121991fd451f78; crew 480a3d1a85e107c812e4 / 480a3d1a85e107c812e4)
+PASS 2 the off switch: the same two captures DIFFER - the clip moves the capture, the row has teeth (a884d618c99046875dba / fe966752b37fd1a3f08c; crew 762ca77d7693ff0168d9 / 74a132b865a0b23ed094)
+PASS 3 THE LIVE PILOT IS UNCHANGED: the people record the flight poses it from is the same on and off, at both moments (be208fc80695d60a0ba2 / be208fc80695d60a0ba2 / be208fc80695d60a0ba2 / be208fc80695d60a0ba2); its 7 skinned meshes are live, never baked
+PASS 4 baked passengers are aboard (11 baked skinned meshes, bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42) and the capture put 4 crew on their dressed pose
+GATE FLYPOSE: FAIL (1)
+##### _flypose_check.js exit 1
+##### quickshot pax_after (11:09:08)
+cut side at x = 0.000 m (the pilot's eye 0.180,0.564,1.902)
+tris: sheet 63006, layers 462067 (19 skinned meshes - the occupants, 22 painted maps) (15.8 s build, 3 builds)
+cut side: 288934 whole tris (the cabin: crew, seats, controls, panel, the sheet's dash), 123003 kept of 236139 clipped, 5749 section edges
+cut whole meshes: {"edSeat":16,"edCtl":56,"edPanel":294,"edCrew":19}, the sheet's dash 2568 tris
+livery: 6 decal(s) (side, side, side, plan, plan, side letters); the registration T-RUEX in the stand-in face (no font rasteriser in node)
+frame cq: [-2.8434,-1.0116,-0.2983,1.3392]
+wrote ci_out/pax_after_cq.png 1400x1263 (17.8 s)
+##### quickshot pax_after exit 0
+##### quickshot pax_before (11:09:26)
+the idle clip at 0.8 s: 0 crew posed
+cut side at x = 0.000 m (the pilot's eye 0.180,0.564,1.902)
+tris: sheet 63006, layers 462067 (19 skinned meshes - the occupants, 22 painted maps) (15.9 s build, 3 builds)
+cut side: 288934 whole tris (the cabin: crew, seats, controls, panel, the sheet's dash), 122839 kept of 236139 clipped, 5785 section edges
+cut whole meshes: {"edSeat":16,"edCtl":56,"edPanel":294,"edCrew":19}, the sheet's dash 2568 tris
+livery: 6 decal(s) (side, side, side, plan, plan, side letters); the registration T-RUEX in the stand-in face (no font rasteriser in node)
+frame cq: [-2.8434,-1.0116,-0.2983,1.3392]
+wrote ci_out/pax_before_cq.png 1400x1263 (18.4 s)
+##### quickshot pax_before exit 0
+stills: pax_after_cq.png pax_before_cq.png 
+##### gates A (11:09:45)
+##### gates A exit 1
