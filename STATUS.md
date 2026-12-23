@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 03:03Z
+# WORKER-2 status, 2026-12-23 03:05Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -733,6 +733,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - wxmenu-m1 DONE on HELPER-A (* World airfields, master 8dec759d6): claude/ci-results-wxmenu-m1 6af6a12d4, PASS 10 / FAIL 0 / NO VERDICT 0: DAY, CLOCK, CLIMATE, WEATHERPLAN, FOG, CLOUD (1791 s, just under run_gates' 1800 s limit), UISMOKE, MEDIA, VIEW, HONESTY all PASS. So any red on these gates in wxmenu-1 is not pre-existing. HELPER-A idle
 - reds-pilotpage-2 (the user OK'd it): PILOTPAGE on master 8dec759d6 rerun under xvfb-run (a virtual display, so tour_real.js's windowed Chrome can start), sent to HELPER-A (idle; this box is busy with tracecert2-m); out claude/ci-results-reds-pilotpage-2
 - * Engines heat: heatnet-8 (the FULL battery = run_gates' core tier, 457 gates, on claude/engines-heat-wip 0b780e28c built; then each red on master 8dec759d6, 'both sides' / 'branch only') sent to HELPER-A after reds-pilotpage-2, split into 20 lines of 24 so a cap or a restart loses one line, not the battery; summary's first line stays 'RUNNING ...' until done. Expect MANY hours (the header of run_gates says the core tier took 2 h 15 min one-by-one on a 24-thread box; this is a 4-core cloud box). out claude/ci-results-heatnet-8. heatnet-7 was never mine
+- boat121-2 (* Planes seaplanes, low priority): step 3 DONE here: built commit 7d4ac75af 'boat121-2: rebuild for the bare engine's cowl offset (built)' on 037a461db (dev.html, index.html, sw.js, version.json; COMMITHYGIENE PASS) pushed to the new branch claude/boat121-2-built. Step 1 (OPENORDER's 4 shards, branch vs master) queued on HELPER-D after car4-e; out claude/ci-results-boat121-2. Step 2 (the node battery on BOTH sides = 2 x 457 core gates, many hours each) NOT queued yet: it waits for a free box after the release work, or a narrower gate list from you. - ws556-pick-1 (* Planes fleet fixes): sent to HELPER-C (idle); out claude/ci-results-ws556-pick-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
