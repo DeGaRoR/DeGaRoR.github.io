@@ -764,7 +764,7 @@ function layoutV2Pass(A, o, zoneK) {
   const ext = (o.extLights || []).map(k => ({ k, kind: o.swStyle === 'pushpull' ? 'pushpull' : 'toggle', light: true }));
   const intl = (o.intLights || []).map(k => ({ k, kind: 'knob', light: true }));
   // a control's box about its centre, with its tape (v1's boxes: placeExtras / placeGear)
-  const hwOf = s => (s.kind === 'key' ? 0.022 : 0.013);
+  const hwOf = s => (s.kind === 'key' ? 0.022 : s.kind === 'select' ? 0.018 : 0.013);
   const yLoOf = s => (s.kind === 'flap' ? 0.024 : 0.016), yHiOf = s => (s.kind === 'flap' ? 0.046 : 0.032);
   const flapBox = x => Math.abs(x - xP) <= V2.reach + 1e-9 && (!twoSeat || sP * x >= -0.02);
   // a group as one row at a pitch, +x first (the tapes read left to right for the pilot), as LOW as it fits near its
@@ -804,6 +804,9 @@ function layoutV2Pass(A, o, zoneK) {
   }
   placeGroup(ext, xP - sP * 0.02, ZONE.pilot);
   placeGroup(intl, twoSeat ? 0 : xP - sP * 0.12, null);
+  // ENGUNITS E3 (v1's row: layoutCore): above four engines the engine selector, a group of its own on the engine dials'
+  // side (their anchor below), low - the dials it switches stand over it. A v2 that drops it names it in swLost
+  if (o.engSel > 4) placeGroup([{ k: 'engSel', kind: 'select', n: o.engSel }], twoSeat ? (wide ? xCo : -sP * 0.15) : xP - sP * 0.25, twoSeat ? ZONE.copilot : null);
   // the breakers: rows of their own, low on the co-pilot side (a collar and its tape: CB_HALF under, CB_UP over)
   const cbWant = Array.isArray(o.breakers) ? o.breakers : [];
   const cbRows = [];
