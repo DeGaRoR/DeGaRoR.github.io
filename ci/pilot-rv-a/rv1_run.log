@@ -1,3 +1,5 @@
 HEAD checked 016a560cfce5dd508463482ff8145b7909109a71
 ##### build exit 0 2026-12-23T13:57:45Z
 ##### start 2026-12-23T13:57:45Z: node tools/_ws109_check.js --shard=1/4
+##### exit 1 2026-12-23T14:06:36Z
+EXIT CODE 0
