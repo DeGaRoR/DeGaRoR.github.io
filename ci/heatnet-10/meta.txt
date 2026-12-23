@@ -153,3 +153,5 @@ WITHHELD (17; each gate file and the local scripts it requires / spawns read, br
 2026-12-23T18:05:15Z line65 end rc=0
 2026-12-23T18:05:17Z line66 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONPROPS,MISSIONLIVE,STAGES,STORY,TUTORLOCK,CANDIDATES -> line66.log
 2026-12-23T18:08:00Z line66 end rc=0
+2026-12-23T18:08:02Z line67 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CERTGATES,NAMES,ROUTES,TECH,ECON,PRICE -> line67.log
+2026-12-23T18:09:26Z line67 end rc=0

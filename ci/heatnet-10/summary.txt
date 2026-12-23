@@ -1,4 +1,4 @@
-COUNTS 361 PASS / 34 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 47 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 367 PASS / 34 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 41 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -975,12 +975,18 @@ TUTORLOCK        line66  PASS
     GATE TUTORLOCK: PASS
 CANDIDATES       line66  PASS
     GATE CANDIDATES: PASS
-CERTGATES        line67  PENDING
-NAMES            line67  PENDING
-ROUTES           line67  PENDING
-TECH             line67  PENDING
-ECON             line67  PENDING
-PRICE            line67  PENDING
+CERTGATES        line67  PASS
+    GATE CERTGATES: PASS
+NAMES            line67  PASS
+    GATE NAMES: PASS
+ROUTES           line67  PASS
+    GATE ROUTES: PASS
+TECH             line67  PASS
+    GATE TECH: PASS
+ECON             line67  PASS
+    GATE ECON: PASS
+PRICE            line67  PASS
+    GATE PRICE: PASS
 WEARTAB          line68  PENDING
 WEARPRICE        line68  PENDING
 PROCURE          line68  PENDING
