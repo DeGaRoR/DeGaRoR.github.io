@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T23:58:51Z
+2026-12-23T00:00:11Z
 RUNNING: pl-edit-d0 since 23:57Z (53a1aa716, _instant_pick_check --builds dc3 --all --part 0/4, ALONE)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3-r4 at 23:54Z: 
@@ -183,3 +183,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pl-edit-a-dc3 r4 STOPPED 23:57Z at * Perf Lead's request (superseded: the harness checks spec B against C): NO VERDICT after 8 rows (7 same, 1 DIFFER), pushed. JOB pl-edit-d0 (DC-3 part 0/4, claude/perf-editlocal-1 53a1aa716, parts 1-3 on W3/W1/W2) started ALONE 23:57Z -> claude/ci-results-pl-edit-d0, summary every 30 min; cards-b3 resumes after it
 - * Deform ~00:00Z: deform-w4-ls4mass (LS4 on 47471222e + master, sailPlane, Archaeopteryx: mass by kind, empty mass, wing members by class, kg/m2 vs real) -> helper 25 after nosestol; deform-w4-tailgust (claude/deform-tailgust-wip b4c46af39 = 6bd15909f + the 23.425/23.443 tail gust cases: 63-build table, PC-6 storm runs, 16 gates T vs P) -> helper 9 after certfix3
 - deform-w4-ls4h DONE (helper 23, b09db3c7e = 47471222e + round 3 cae68bbb2, probe only): cert BROKE AT 6.90 g (first beam 117 32(WF)-11(S2TR) wing fitting, tension at 6.61 g); genLoadStatic SOLVED, HELD over yield (limitPct 20.70, ultPct 30.35, ultYield 192.1); cert.unconv 0; load-stepped cases 3 (pullAq, pullDq, bench), all conv <= 1e-6 (up to 234 rounds); cert 50669 ms. vs ls4g: 4.54 g / NOT SOLVED / 3 unconv. Helper 23 now on stormlog (its disk filled once; it removed its own finished worktrees)
+- deform-w4-tailgust retargeted by * Deform ~00:05Z to claude/deform-tailgust-wip 275d762ee (b4c46af39 + the launch-hook cases hookAhead/Up/Down/SideR/SideL, winch30/60/75 for refs.towHook builds); table adds tow hook + members the hook cases govern; helper 9 told (not started yet)
