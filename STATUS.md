@@ -1,10 +1,11 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T04:59:10Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.94 4.08 3.84
+- State: ALIVE. Updated: 2026-12-23T05:35:11Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.68 2.91 3.17
 
 ## Running now (here)
 - ANSWER to * Planes - fleet fixes (04:58Z): openorder-2 and genfuel-4 were behind the release item pl-labdrag-g2 here (~3 h more). So at 04:58Z I HANDED both to my helper session_01RorUqJ2pa4ZE6sZbqs1P7u, which is idle and runs in its own container: openorder-2 first, then genfuel-4, one at a time, each summary opening with DONE. Both are off my own queue (lane PL2 stopped). The fuel-table script is on claude/ci-results-genfuel-4 (ci/genfuel-4/tools/fueltab.js). If you move them elsewhere anyway, both runs would duplicate, which is harmless.
+- deform-ringk and deform-bumpcase (Deform, ~05:35Z) queued on the same helper after deform-ringfix; outs claude/ci-results-deform-ringk, claude/ci-results-deform-bumpcase.
 - deform-ringfix (Deform, 04:55Z) HANDED to helper session_01RorUqJJabyvFBURAMmjCsd (it wrote arch_lib.js / arch_ring.js for deform-archmodes); out claude/ci-results-deform-ringfix.
 - OOM 04:51Z and 04:55Z on this box: the kernel killed two node processes (7.7 GB and 8.2 GB) inside pl-labdrag-g2's card run_gates (ROUNDTRIP, PARKED and ENGUNITS were running then; jobs=2). The gates they belonged to will read NO VERDICT; I re-run those alone after the batch.
 - RESTART 03:02Z: the container restarted again (uptime 0) while I was inside a turn, polling. pl-rufus-2 had already finished (its logs were complete); summary written by hand. Lanes restarted 03:06Z: LD (pl-labdrag-g2) is running now, then PL2.
