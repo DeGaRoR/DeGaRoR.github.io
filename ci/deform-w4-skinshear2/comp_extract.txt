@@ -1,0 +1,100 @@
+builds/candidates/mosquito.json | mosquito
+   destroy verdict (B | F): BROKE AT 5.39 g | BROKE AT 5.51 g
+   first break (B | F): beam 272 53(WF)-37(WF) wing/kink | beam 272 53(WF)-37(WF) wing/kink
+   empty kg (B | F | F-B): 501.016 | 497.152 | -3.864
+   real empty kg (real_refs.js): -
+   wing webs+chordwise kg (B | F): 6.129 | 2.646
+   members with A differing: 305 [beam 0 0(S0BL)-1(S0BR) 113.9 -> 113.7 mm2; beam 1 2(S0TL)-3(S0TR) 113.9 -> 113.7 mm2; beam 2 0(S0BL)-2(S0TL) 113.9 -> 113.7 mm2; beam 3 1(S0BR)-3(S0TR) 113.9 -> 113.7
+   own-cap first wing member, g (B | F): 53(WF)-37(WF) C 4.49 g | 53(WF)-37(WF) C 4.50 g
+   4-s settled CG height m (B | F): 0.9173 | 0.9180
+   Vs m/s (B | F): 22.119 | 22.056
+builds/candidates/sailPlane.json | sailPlane
+   destroy verdict (B | F): BROKE AT 6.02 g | BROKE AT 6.01 g
+   first break (B | F): beam 156 5(S1BR)-40(WF) wing/tension | beam 156 5(S1BR)-40(WF) wing/tension
+   empty kg (B | F | F-B): 268.767 | 265.558 | -3.209
+   real empty kg (real_refs.js): -
+   wing webs+chordwise kg (B | F): 4.779 | 1.855
+   members with A differing: 0
+   own-cap first wing member, g (B | F): 37(WF)-39(WF) C 14.97 g | 37(WF)-39(WF) C 15.10 g
+   4-s settled CG height m (B | F): 0.8409 | 0.8363
+   Vs m/s (B | F): 15.909 | 15.843
+tools/fixtures/test_copies/composite_jodel_2026-10-07.json | JodelGlass | validated by name
+   destroy verdict (B | F): BROKE AT 6.10 g | BROKE AT 6.10 g
+   first break (B | F): beam 189 48(WB)-49(WB) wing/tension | beam 189 48(WB)-49(WB) wing/tension
+   empty kg (B | F | F-B): 361.917 | 352.032 | -9.885
+   real empty kg (real_refs.js): -
+   wing webs+chordwise kg (B | F): 14.677 | 6.338
+   members with A differing: 0
+   own-cap first wing member, g (B | F): 68(WB)-48(WB) T 11.57 g | 68(WB)-48(WB) T 11.83 g
+   4-s settled CG height m (B | F): 1.0243 | 1.0281
+   Vs m/s (B | F): 18.879 | 18.688
+builds/candidates/electric_trainer.json | Electric trainer
+   destroy verdict (B | F): BROKE AT 4.44 g | BROKE AT 4.54 g
+   first break (B | F): beam 319 68(WB)-48(WB) wing/tension | beam 319 68(WB)-48(WB) wing/tension
+   empty kg (B | F | F-B): 419.626 | 411.051 | -8.575
+   real empty kg (real_refs.js): 428
+   wing webs+chordwise kg (B | F): 12.756 | 5.360
+   members with A differing: 0
+   own-cap first wing member, g (B | F): 68(WB)-48(WB) T 4.40 g | 68(WB)-48(WB) T 4.48 g
+   4-s settled CG height m (B | F): 1.0909 | 1.0830
+   Vs m/s (B | F): 24.724 | 24.540
+builds/archaeopteryx_2026-11-10.json | Archaeopteryx | REAL-FIGURES tests it, Archaeopteryx
+   destroy verdict (B | F): BROKE AT 6.17 g | BROKE AT 6.17 g
+   first break (B | F): beam 243 62(WB)-65(WB) wing/tension | beam 243 62(WB)-65(WB) wing/tension
+   empty kg (B | F | F-B): 81.143 | 81.143 | +0.000
+   real empty kg (real_refs.js): 54
+   wing webs+chordwise kg (B | F): 2.100 | 2.100
+   members with A differing: 0
+   own-cap first wing member, g (B | F): 52(WF)-53(WF) C 7.29 g | 52(WF)-53(WF) C 7.29 g
+   4-s settled CG height m (B | F): 0.4767 | 0.4767
+   Vs m/s (B | F): 11.452 | 11.452
+tools/fixtures/test_copies/superpetrel_V0.json | superpetrel_V0.json
+   destroy verdict (B | F): BROKE AT 6.10 g | BROKE AT 6.10 g
+   first break (B | F): beam 166 41(WB)-42(WB) wing/tension | beam 166 41(WB)-42(WB) wing/tension
+   empty kg (B | F | F-B): 330.397 | 324.411 | -5.986
+   real empty kg (real_refs.js): -
+   wing webs+chordwise kg (B | F): 9.813 | 4.636
+   members with A differing: 0
+   own-cap first wing member, g (B | F): 50(WF)-30(WF) C 10.19 g | 50(WF)-30(WF) C 10.32 g
+   4-s settled CG height m (B | F): 0.5686 | 0.5642
+   Vs m/s (B | F): 19.967 | 19.857
+tools/fixtures/test_copies/mosquito.json | mosquito
+   destroy verdict (B | F): BROKE AT 5.39 g | BROKE AT 5.51 g
+   first break (B | F): beam 272 53(WF)-37(WF) wing/kink | beam 272 53(WF)-37(WF) wing/kink
+   empty kg (B | F | F-B): 501.016 | 497.152 | -3.864
+   real empty kg (real_refs.js): -
+   wing webs+chordwise kg (B | F): 6.129 | 2.646
+   members with A differing: 305 [beam 0 0(S0BL)-1(S0BR) 113.9 -> 113.7 mm2; beam 1 2(S0TL)-3(S0TR) 113.9 -> 113.7 mm2; beam 2 0(S0BL)-2(S0TL) 113.9 -> 113.7 mm2; beam 3 1(S0BR)-3(S0TR) 113.9 -> 113.7
+   own-cap first wing member, g (B | F): 53(WF)-37(WF) C 4.49 g | 53(WF)-37(WF) C 4.50 g
+   4-s settled CG height m (B | F): 0.9173 | 0.9180
+   Vs m/s (B | F): 22.116 | 22.053
+builds/player/garage_touring_prototype_2026-12-04.json | garage_touring_prototype_2026-12-04.json | the user's own card (builds/player)
+   destroy verdict (B | F): BROKE AT 5.44 g | BROKE AT 5.53 g
+   first break (B | F): beam 179 46(WB)-47(WB) wing/tension | beam 179 46(WB)-47(WB) wing/tension
+   empty kg (B | F | F-B): 551.289 | 539.470 | -11.819
+   real empty kg (real_refs.js): -
+   wing webs+chordwise kg (B | F): 18.046 | 8.158
+   members with A differing: 285 [beam 0 0(S0BL)-1(S0BR) 227.8 -> 227 mm2; beam 1 2(S0TL)-3(S0TR) 227.8 -> 227 mm2; beam 2 0(S0BL)-2(S0TL) 227.8 -> 227 mm2; beam 3 1(S0BR)-3(S0TR) 227.8 -> 227 mm2; be
+   own-cap first wing member, g (B | F): 46(WB)-47(WB) T 5.38 g | 46(WB)-47(WB) T 5.49 g
+   4-s settled CG height m (B | F): 0.9311 | 0.9301
+   Vs m/s (B | F): 23.235 | 23.034
+builds/player/pipistrel_starter_2026-12-04.json | pipistrel_starter_2026-12-04.json | the user's own card (builds/player)
+   destroy verdict (B | F): BROKE AT 5.80 g | BROKE AT 5.80 g
+   first break (B | F): beam 219 47(WB)-1(S0BR) wing/tension | beam 219 47(WB)-1(S0BR) wing/tension
+   empty kg (B | F | F-B): 284.327 | 276.522 | -7.804
+   real empty kg (real_refs.js): -
+   wing webs+chordwise kg (B | F): 11.716 | 4.865
+   members with A differing: 0
+   own-cap first wing member, g (B | F): 68(WB)-48(WB) T 9.55 g | 68(WB)-48(WB) T 9.77 g
+   4-s settled CG height m (B | F): 1.0808 | 1.0659
+   Vs m/s (B | F): 18.548 | 18.357
+builds/player/risen_2026-12-04.json | risen_2026-12-04.json | the user's own card (builds/player)
+   destroy verdict (B | F): BROKE AT 5.90 g | BROKE AT 5.95 g
+   first break (B | F): beam 312 57(WF)-37(WF) wing/kink | beam 312 57(WF)-37(WF) wing/kink
+   empty kg (B | F | F-B): 296.645 | 293.027 | -3.618
+   real empty kg (real_refs.js): -
+   wing webs+chordwise kg (B | F): 5.470 | 2.302
+   members with A differing: 0
+   own-cap first wing member, g (B | F): 57(WF)-37(WF) C 5.81 g | 57(WF)-37(WF) C 5.87 g
+   4-s settled CG height m (B | F): 0.8998 | 0.9000
+   Vs m/s (B | F): 22.970 | 22.877

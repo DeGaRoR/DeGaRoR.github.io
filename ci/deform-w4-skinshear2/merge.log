@@ -1,0 +1,6 @@
+Auto-merging flyDiy/src/core/60_gen_spec.js
+Auto-merging flyDiy/src/core/61_gen_frame.js
+Merge made by the 'ort' strategy.
+ flyDiy/src/core/60_gen_spec.js  | 4 +++-
+ flyDiy/src/core/61_gen_frame.js | 5 ++++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)

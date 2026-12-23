@@ -1,0 +1,65 @@
+{
+ "nComp": 10,
+ "comp": [
+  [
+   21,
+   "builds/candidates/mosquito.json",
+   "mosquito"
+  ],
+  [
+   27,
+   "builds/candidates/sailPlane.json",
+   "sailPlane"
+  ],
+  [
+   45,
+   "tools/fixtures/test_copies/composite_jodel_2026-10-07.json",
+   "JodelGlass"
+  ],
+  [
+   13,
+   "builds/candidates/electric_trainer.json",
+   "Electric trainer"
+  ],
+  [
+   31,
+   "builds/archaeopteryx_2026-11-10.json",
+   "Archaeopteryx"
+  ],
+  [
+   49,
+   "tools/fixtures/test_copies/superpetrel_V0.json",
+   "superpetrel_V0.json"
+  ],
+  [
+   64,
+   "tools/fixtures/test_copies/mosquito.json",
+   "mosquito"
+  ],
+  [
+   104,
+   "builds/player/garage_touring_prototype_2026-12-04.json",
+   "garage_touring_prototype_2026-12-04.json"
+  ],
+  [
+   108,
+   "builds/player/pipistrel_starter_2026-12-04.json",
+   "pipistrel_starter_2026-12-04.json"
+  ],
+  [
+   109,
+   "builds/player/risen_2026-12-04.json",
+   "risen_2026-12-04.json"
+  ]
+ ],
+ "nE": 9,
+ "bigE": [
+  -11.818957238410917,
+  "garage_touring_prototype_2026-12-04.json (builds/player/garage_touring_prototype_2026-12-04.json)"
+ ],
+ "nA": 3,
+ "nOwn": 9,
+ "nLD": 8,
+ "nRows": 74,
+ "done": 74
+}

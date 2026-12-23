@@ -1,0 +1,4 @@
+probeL | node skinshear_probe.js L keys_ls4.txt 0 1 ss_L.jsonl ss_env_L full (c49238834) | exit 0 | 2026-12-23T07:09:05Z | 2026-12-23T07:11:24Z
+probeLM | node skinshear_probe.js LM keys_ls4.txt 0 1 ss_LM.jsonl ss_env_LM full (LS4 + bee9695fa local merge) | exit 0 | 2026-12-23T07:11:24Z | 2026-12-23T07:13:14Z
+gatesF | run_gates --no-build --jobs=2 --only=<13 ids> > f_run.log | exit 1 | 2026-12-23T07:09:05Z | 2026-12-23T08:05:35Z
+probeF | node skinshear_probe.js F keys74.txt 0 1 ss_F.jsonl ss_env_F auto | exit 0 | 2026-12-23T07:09:05Z | 2026-12-23T08:29:41Z

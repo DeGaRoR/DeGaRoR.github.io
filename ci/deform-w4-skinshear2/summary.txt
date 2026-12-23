@@ -1,0 +1,72 @@
+DONE deform-w4-skinshear2: (1) 10 glass/carbon builds: empty mass moved on 9 (largest -11.82 kg garage_touring_prototype), member A differs on 3 (mosquito x2, garage_touring_prototype), the Archaeopteryx unchanged; limit 3.8 on all; the 64 non-composite rows identical; (2) LS4 c49238834 as before (269.0 kg, BROKE AT 6.97 g) and LS4 + bee9695fa (local merge) the same mass, verdict and first break, 24 chordwise wing members x1.0924; (3) control def_0/1/12/51 identical; (4) gates F: PASS 7 / FAIL 4 (STOL, REALBAND, REALREFS, ARCHETYPES 2 of 4 shards), red on F only: STOL; ULTRALIGHT and LIGHTWING PASS; (5) Archaeopteryx def identical: yes (by the def sha256); (6) A F/B: one uniform factor on NO build - 7 builds all 1, mosquito x2 0.9957-1 (305 of 481), garage_touring_prototype 0.9904-1 (285 of 470); the LS4 has no B row.
+
+refs: F = bee9695fa412df57a3ee1a5e59972e7c2b0195f6 (in origin/claude/deform-tailgust-wip, whose tip is now e1d7869fe), built here (exit 0, not committed).
+      B = 275d762eecc80eab1dd6364bbd20d4895b7d2f55: B reused from claude/ci-results-deform-w4-skinshear (same SHA 275d762ee, same commands): probe_B.jsonl.gz, probe_B.log, envelopes.tgz (ss_env_B), b_run.log. B was not run again.
+      LS4 = c49238834b2954501fa3c0f2e30f0a5e946c5123 (built).
+      "LS4 + bee9695fa: a local merge made by the runner, not a pushed ref": git merge --no-edit bee9695fa into c49238834 in a detached worktree, no conflict (merge.log: 2 files, 60_gen_spec.js and 61_gen_frame.js); local merge commit 8b5eda2fddb663e7e8a8bd312e3397ec597a2d03, tree 3c7dd76dca9f84b91b101e1c19981fdc1d24e5ff; built (exit 0). Never pushed.
+The table's certconv file: the old meta names cc_0/1/2.jsonl but does not say where they live. I used ci/deform-w4-certconv/results.jsonl from claude/ci-results-deform-w4-certconv (certconv's 3 shards' rows, 105 lines). It feeds only the table's "validated set" column.
+All numbers below are from this job's probe output (probe_F.jsonl.gz, ss_L/LM.jsonl, envelopes), B's reused rows and the gate logs.
+
+(1) THE COMPOSITES, B -> F (comp_extract.txt; table/ has every column for all 74, columns.txt the names)
+ - 13 Electric trainer (glass): empty 419.63 -> 411.05 (-8.58; real 428); webs+chordwise 12.76 -> 5.36 kg; A same; destroy 4.44 -> 4.54 g, first 68(WB)-48(WB) same
+ - 21 / 64 mosquito (carbon; candidate and fixture copy): empty 501.02 -> 497.15 (-3.86); webs+chordwise 6.13 -> 2.65; A differs on 305 of 481 (F/B 0.9957 .. 1); destroy 5.39 -> 5.51 g, first 53(WF)-37(WF) same
+ - 27 sailPlane (carbon): empty 268.77 -> 265.56 (-3.21); webs+chordwise 4.78 -> 1.86; A same; destroy 6.02 -> 6.01 g, first 5(S1BR)-40(WF) same
+ - 31 Archaeopteryx (dtube): empty 81.14 -> 81.14 (0); def sha256 and A sha the same; destroy 6.17 g both
+ - 45 JodelGlass (glass): empty 361.92 -> 352.03 (-9.89); webs+chordwise 14.68 -> 6.34; A same; destroy 6.10 g both, first 48(WB)-49(WB) same
+ - 49 superpetrel_V0 (carbon): empty 330.40 -> 324.41 (-5.99); A same; destroy 6.10 g both
+ - 104 garage_touring_prototype (glass, player): empty 551.29 -> 539.47 (-11.82); A differs on 285 of 470 (F/B 0.9904 .. 1); destroy 5.44 -> 5.53 g
+ - 108 pipistrel_starter (glass, player): empty 284.33 -> 276.52 (-7.80); A same; destroy 5.80 g both
+ - 109 risen (carbon, player): empty 296.65 -> 293.03 (-3.62); A same; destroy 5.90 -> 5.95 g
+ limit 3.8 on all ten, unchanged. Non-composite rows (64 of 74): def sha, empty, limit, destroy verdict and first break identical on every one.
+ Against the earlier run's F (c4a525f10, claude/ci-results-deform-w4-skinshear), F's composite defs are the same on 6 (13, 27, 45, 49, 108, 109) and differ on 4 (21, 31, 64, 104).
+
+(2) THE LS4 (keys_ls4: builds/candidates/ls4_2026-11.json, full mode)
+ - on c49238834: def sha the same as the earlier run's probe_L. empty 268.97 kg (real 238), payload 250, Sw 10.623 m2; wing row 97.49 kg, bracing 52.91 kg; limit 5.3; BROKE AT 6.97 g (breakAt 6.59 g), first beam 117 32(WF)-11(S2TR) tension at the fitting; own caps first 63(WB)-43(WB) 8.73 g; settled CG 0.511 m; Vs 22.03; TO roll 3017
+ - on LS4 + bee9695fa (the local merge): empty, payload, wing and bracing rows, limit, verdict, breakAt, first break, own caps, settled CG, Vs and TO roll all the same as on c49238834.
+   The def differs: 24 of 500 members' A grow by x1.0924, all of them chordwise wing members WF-WR (128-145 and 219-236, both wings, e.g. 34(WF)-38(WR) 226.3 -> 247.2 mm2), with the empty mass unchanged.
+(3) CONTROL: cmp ss_env_B/def_<i>.json ss_env_F/def_<i>.json for i in 0 1 12 51 (Cub, Jodel, C172r, PC-6): all 4 identical.
+(5) THE ARCHAEOPTERYX (index 31, builds/archaeopteryx_2026-11-10.json): identical: yes. The probe writes def files only for the four control builds, so I compared its def sha256 (nodes p/m/tag, beams' own fields) and its A list sha: both equal B vs F.
+(6) MEMBER SECTION A, F/B, per composite (aratio.py over the envelopes' A; part6.txt):
+   13 Electric trainer 1.000000 .. 1.000000, 0 of 508 differ;  21 mosquito 0.995737 .. 1.000000, 305 of 481;  27 sailPlane 1 .. 1, 0 of 380;  31 Archaeopteryx 1 .. 1, 0 of 713;
+   45 JodelGlass 1 .. 1, 0 of 502;  49 superpetrel_V0 1 .. 1, 0 of 821;  64 mosquito (fixture) 0.995737 .. 1.000000, 305 of 481;  104 garage_touring_prototype 0.990416 .. 1.000000, 285 of 470;
+   108 pipistrel_starter 1 .. 1, 0 of 495;  109 risen 1 .. 1, 0 of 345.
+   Against Deform's expectation (one uniform factor per build, following the gross weight): 7 builds have no member changed at all although their gross weight fell (mass F/B 0.979-0.992); on the 3 that change, the ratio is not one factor (min below 1, max 1.000000).
+   LS4 pair: keys_ls4 is NOT in B (B's probe ran keys74 only), so there is no B LS4 to compare. Merge vs c49238834: 1.000000 .. 1.092435, 24 of 500 members differ.
+
+(4) GATES (F from flyDiy/, built, --no-build --jobs=2, the 13 ids; B = the reused b_run.log), from each gate's own GATE line (gates_F_vs_B.txt):
+REALBAND     FAIL | FAIL
+REALREFS     FAIL | FAIL
+DRAFTING     PASS | PASS
+PLANEFICHE   PASS | PASS
+LOADS        PASS | PASS
+LOAD         PASS | PASS
+BENCH        PASS | PASS
+SAILPLANE    PASS | PASS
+ULTRALIGHT   PASS | PASS
+LIGHTWING    PASS | PASS
+DMGCOMPOSITE PASS | PASS
+ARCHETYPES   (4 shards) PASS; PASS; FAIL (3); FAIL (1) | PASS; PASS; FAIL (3); FAIL (1)
+STOL         FAIL | PASS
+F: PASS 9 / FAIL 4 / NO VERDICT 0.  B: PASS 10 / FAIL 3 / NO VERDICT 0.  Red on F only: STOL.  ULTRALIGHT and LIGHTWING: PASS (as Deform expected).
+STOL, as Deform expected, is red on F for these cards (from its FAIL row): motorglider, etrainer, ls4, da62 ("def fly draw" each). Deform's words: "the physics release's re-pin, not a fault".
+
+FAIL rows, word for word (whitespace collapsed):
+REALBAND
+  both:   FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+  both:   FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+  F only: FAIL etrainer moved, the core changed (3fce445188586285 -> 3cd609579b6117d0): empty 419.626 -> 411.051; min mass 489.626 -> 481.051; typ mass 499.626 -> 491.051
+  F only: FAIL dc3r moved, the core changed (3fce445188586285 -> 3cd609579b6117d0): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  F only: FAIL ls4 moved, the core changed (3fce445188586285 -> 3cd609579b6117d0): empty 231.706 -> 219.269; min mass 471.706 -> 459.269; min Vs 76.5164 -> 75.5274; min cgMAC 26.611 -> 25.7352; min sm 34.2046 -> 35.2244; typ mass 481.706 -> 469.269; typ Vs 77.3233 -> 76.3452; typ cgMAC 24.7638 -> 23.8576; typ sm 36.4072 -> 37.4667; mtow cgMAC 20.7637 -> 18.8046; mtow sm 41.9079 -> 44.5058
+  B only: FAIL dc3r moved, the core changed (3fce445188586285 -> 93fd4c47d5aff3bf): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+          (the dc3r row's numbers are the same on both; only the core hash in it differs)
+REALREFS
+  both:   FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
+ARCHETYPES
+  both:   FAIL Caravan-alike: the circuit completes — null
+  both:   FAIL Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  both:   FAIL Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  F only: FAIL LS4-alike: the circuit completes — in-the-water
+  B only: FAIL LS4-alike: the circuit completes — capsized
+STOL
+  F only: FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: motorglider def fly draw, etrainer def fly draw, ls4 def fly draw, da62 def fly draw
+REPORT rows: DMGCOMPOSITE trunk25, F: "REPORT  trunk25: 150 broken, 0.3 kJ of member work, steel set 1, CRASHED (a wing member broke), back 0.00 m" | B: "REPORT  trunk25: 140 broken, 0.9 kJ of member work, steel set 5, CRASHED (a wing member broke), back 0.00 m"

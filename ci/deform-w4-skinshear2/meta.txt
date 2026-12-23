@@ -1,0 +1,15 @@
+job: deform-w4-skinshear2 (runner: WORKER-4 HELPER 8)
+F worktree: git worktree add --detach .../sf bee9695fa412df57a3ee1a5e59972e7c2b0195f6; rev-parse HEAD = bee9695fa412df57a3ee1a5e59972e7c2b0195f6; build exit 0 (start 2026-12-23T07:08:37Z)
+LS4 worktree: .../sl c49238834b2954501fa3c0f2e30f0a5e946c5123; rev-parse = c49238834b2954501fa3c0f2e30f0a5e946c5123; build exit 0
+merge worktree: .../sm at c49238834; git merge --no-edit bee9695fa412df57a3ee1a5e59972e7c2b0195f6 -> exit 0, HEAD 8b5eda2fddb663e7e8a8bd312e3397ec597a2d03, tree 3c7dd76dca9f84b91b101e1c19981fdc1d24e5ff (merge.log); build exit 0
+B: not run; its outputs reused from claude/ci-results-deform-w4-skinshear (same SHA 275d762ee, same commands)
+commands (run.sh, detached; steps.txt has each exit and UTC start/end), from each worktree's flyDiy/:
+  F probe: node skinshear_probe.js F keys74.txt 0 1 ss_F.jsonl ss_env_F auto   (07:08Z -> 08:29:46Z, SHARD-END F 0/1)
+  LS4: node skinshear_probe.js L keys_ls4.txt 0 1 ss_L.jsonl ss_env_L full (sl) ; node skinshear_probe.js LM keys_ls4.txt 0 1 ss_LM.jsonl ss_env_LM full (sm)
+  F gates: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=REALBAND,REALREFS,DRAFTING,PLANEFICHE,LOADS,LOAD,BENCH,SAILPLANE,ULTRALIGHT,LIGHTWING,DMGCOMPOSITE,ARCHETYPES,STOL > f_run.log (exit 1)
+  table: python3 skinshear_table.py ss_B.jsonl ss_F.jsonl ss_env_B ss_env_F certconv_results.jsonl -- keys74.txt table   (exit 0)
+  control: cmp ss_env_B/def_<i>.json ss_env_F/def_<i>.json, i in 0 1 12 51
+  (6): python3 aratio.py ss_env_B ss_env_F 13 21 27 31 45 49 64 104 108 109 ; python3 aratio.py ss_env_L ss_env_LM 200
+  gate rows: python3 failcmp.py f_run.log b_run.log
+run beside: deform-tailtab (one process), then ls4gear round 2 probes, then ls4gear's F2 gates (2 jobs) from 08:12Z. At ~08:30Z the disk filled while this results tree was being created; I freed it by removing my own finished worktrees. No log here mentions ENOSPC; F's runs were all done before it.
+nproc 4, node v22.24.0
