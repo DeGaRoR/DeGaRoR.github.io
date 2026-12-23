@@ -1,0 +1,90 @@
+RUNNING ws547-1: lines 1 and 3 done (A 822c4ab48); line 2 (the core tier, then B 5a71de4a3 for its reds) follows as its own long job, on this same branch
+
+ws547-1 (Livery: the Performance page and the Cooling revamp): each ref checked out detached, HEAD written to meta.txt (HEADCHECK), node flyDiy/tools/build.js (not committed). Run from flyDiy/, a push after each line.
+HEADCHECK git rev-parse HEAD = 822c4ab48407b5d79f003dab97dbb4d30036b600 = the job's ref 822c4ab48407b5d79f003dab97dbb4d30036b600
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T02:22:54Z)
+=== build exit=0
+LINE 1 start 02:22:57: A 822c4ab48 (built above), from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=PHYSPAGES,PLANEFICHE,MEDIA,COMMITHYGIENE,SNAPSHOTS,SIMWORKER
+LINE 1 exit 1
+LINE 3 start 02:25:19: A, from flyDiy/: node tools/fiche_physics_bake.js --perf (stdout: bake_stdout.txt), then every changed media/fiches/**/physics.json and media/fiches/index.json into ci/ws547-1/bake/ with the same paths
+LINE 3 exit 0
+
+# line 1, A 822c4ab48: PHYSPAGES, PLANEFICHE, MEDIA, COMMITHYGIENE, SNAPSHOTS, SIMWORKER (each GATE line, every FAIL row word for word):
+  GATE MEDIA: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE SIMWORKER: PASS
+  GATE PLANEFICHE: PASS
+  GATE PHYSPAGES: FAIL (4)
+                FAIL PERF 44 level-flight rows differ from the sweep (drag, thrust, power, climb)
+                FAIL PERF 46 rows at 2000 m differ (true speed, drag, thrust there)
+                FAIL PERF 12 level-flight rows differ from the sweep (drag, thrust, power, climb)
+                FAIL PERF 4 rows at 2000 m differ (true speed, drag, thrust there)
+  GATE SNAPSHOTS: PASS
+
+# line 3, A: node tools/fiche_physics_bake.js --perf (stdout: bake_stdout.txt; the changed files under bake/ with their paths):
+  list_108                             powered  Vy 156 km/h 6.4 m/s, top 252 km/h 8.9 s
+  list_109                             powered  Vy 164 km/h 5.2 m/s, top 250 km/h 8.2 s
+  list_110                             powered  Vy 130 km/h 5.3 m/s, top 213 km/h 6.7 s
+  list_111                             powered  Vy 131 km/h 5.3 m/s, top 229 km/h 23.1 s
+  list_113                             powered  Vy 146 km/h 4.5 m/s, top 215 km/h 16.0 s
+  fiche_physics_bake --perf: 43 written, 0 failed
+  bake/media/fiches/cand_B-ITES.json
+  bake/media/fiches/cand_B-ITES.json/physics.json
+  bake/media/fiches/cand_Twin_busher_floats_4b.json
+  bake/media/fiches/cand_Twin_busher_floats_4b.json/physics.json
+  bake/media/fiches/cand_build_v8_pusher_2026-09-11.json
+  bake/media/fiches/cand_build_v8_pusher_2026-09-11.json/physics.json
+  bake/media/fiches/cand_camel_2026-10.json
+  bake/media/fiches/cand_camel_2026-10.json/physics.json
+  bake/media/fiches/cand_dc3_2026-10.json
+  bake/media/fiches/cand_dc3_2026-10.json/physics.json
+  bake/media/fiches/cand_flydiy-build_4_.json
+  bake/media/fiches/cand_flydiy-build_4_.json/physics.json
+  bake/media/fiches/cand_ls4_2026-11.json
+  bake/media/fiches/cand_ls4_2026-11.json/physics.json
+  bake/media/fiches/cand_mosquito.json
+  bake/media/fiches/cand_mosquito.json/physics.json
+  bake/media/fiches/cand_pawnee_1_.json
+  bake/media/fiches/cand_pawnee_1_.json/physics.json
+  bake/media/fiches/cand_pc6_drafting_2026-11-11.json
+  bake/media/fiches/cand_pc6_drafting_2026-11-11.json/physics.json
+  bake/media/fiches/cand_pc6_floats_2026-11-13.json
+  bake/media/fiches/cand_pc6_floats_2026-11-13.json/physics.json
+  bake/media/fiches/cand_stearman_2026-10.json
+  bake/media/fiches/cand_stearman_2026-10.json/physics.json
+  bake/media/fiches/cand_stol_cub_showcase.json
+  bake/media/fiches/cand_stol_cub_showcase.json/physics.json
+  bake/media/fiches/cand_tigermoth_2026-10.json
+  bake/media/fiches/cand_tigermoth_2026-10.json/physics.json
+  bake/media/fiches/cand_ugly_bi.json
+  bake/media/fiches/cand_ugly_bi.json/physics.json
+  bake/media/fiches/design_c172f/physics.json
+  bake/media/fiches/design_cub/physics.json
+  bake/media/fiches/design_jodel/physics.json
+  bake/media/fiches/design_twinf/physics.json
+  bake/media/fiches/list_102/physics.json
+  bake/media/fiches/list_103/physics.json
+  bake/media/fiches/list_104/physics.json
+  bake/media/fiches/list_105/physics.json
+  bake/media/fiches/list_106/physics.json
+  bake/media/fiches/list_107/physics.json
+  bake/media/fiches/list_108/physics.json
+  bake/media/fiches/list_109/physics.json
+  bake/media/fiches/list_110/physics.json
+  bake/media/fiches/list_111/physics.json
+  bake/media/fiches/list_113/physics.json
+  bake/media/fiches/list_25/physics.json
+  bake/media/fiches/list_38/physics.json
+  bake/media/fiches/list_40/physics.json
+  bake/media/fiches/list_41/physics.json
+  bake/media/fiches/list_47/physics.json
+  bake/media/fiches/list_50/physics.json
+  bake/media/fiches/list_53/physics.json
+  bake/media/fiches/list_54/physics.json
+  bake/media/fiches/list_61/physics.json
+  bake/media/fiches/list_7/physics.json
+  bake/media/fiches/list_8/physics.json
+  bake/media/fiches/list_85/physics.json
+  bake/media/fiches/stock_chinook/physics.json
+  (A's built files are NOT copied into ci/: this worker never commits built files it regenerates; node flyDiy/tools/build.js on 822c4ab48 makes them.)
+
