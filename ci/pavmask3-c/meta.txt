@@ -1,0 +1,6 @@
+SHA 1ba61d2250855e1da24e0c693cfe1ac7cc2ba2cb (claude/pav-mask-1), HEAD checked; node tools/build.js (build b550a359bbac, exit 0; not committed)
+cmd (in flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=MICRO,PAVEMENT,PROGRAMS,WORLDRENDER,ROADLOD,COMMITHYGIENE   (--jobs=1, not the job's 2, because it shared the box with brutus1-fix1; the gates and verdicts are the same)
+HEAD 1ba61d2250855e1da24e0c693cfe1ac7cc2ba2cb
+start 2026-12-23T23:50:08Z
+exit 0 end 2026-12-23T23:58:37Z
+nproc 4, node v22.24.0. pavmask2-c (replaced) had already finished before this job came; it stays on its branch.
