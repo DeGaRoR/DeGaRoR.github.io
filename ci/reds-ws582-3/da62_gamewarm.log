@@ -1,0 +1,17 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+           ARCH_WARM: 1st vs 2nd bake (tailed) SAME
+  DA62-alike: flies the DRAWN tail
+  ok     DA62-alike: clamp did not bite the declared span
+  ok     DA62-alike: clamp did not bite the declared chord
+  ok     DA62-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 52.7/50 · LD 8.4/12 · TORun 104.0/420
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+  ok     DA62-alike: no NaN in flight
+  FAIL   DA62-alike: the circuit completes — capsized
+  ok     DA62-alike: full stop inside 700 s
+           29 s  rotate-pull  the nose will not come up at 23.4 m/s on the stop - full back stick
+           48.4 s  committed-takeoff  airborne with 288 m of strip left, past the point of stopping — continuing
+           217.9 s  capsized  on its back in DOWNWIND at 23.9 m/s (bank -90 deg)
+           220.2 s  wont-climb  no climb left (-20.09 m/s) — accepting 212 m
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)

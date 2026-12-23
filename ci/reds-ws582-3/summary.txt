@@ -1,0 +1,51 @@
+reds-ws582-3 DONE - END 0 is run.txt's last line; 32 runs (8 cards x plain/warm/game/gamewarm), every log has both its rows (none cut by the 900 s cap)
+ref 671d9fd97cddca4f82103b6483408eb8aa159866, HEAD checked; no build (the commit's own built files)
+
+WORKER-5's reading of run.txt (the lines themselves are in run.txt, word for word):
+- warm vs plain: the same two rows on every card: True. gamewarm vs game: the same two rows on every card: True.
+- 'ARCH_WARM: 1st vs 2nd bake (tailed) SAME' on 16 of 16 warm runs.
+- plain (designBake, as the gate flies it): every card ok / ok.
+- da62       game: FAIL DA62-alike: the circuit completes — capsized | ok DA62-alike: full stop inside 700 s
+- twinBush   game: FAIL Twin bush hauler: the circuit completes — capsized | FAIL Twin bush hauler: full stop inside 700 s — FLARE at 700 s
+- skymaster  game: FAIL Skymaster-alike: the circuit completes — null | FAIL Skymaster-alike: full stop inside 700 s — FINAL at 700 s
+- pushPull   game: FAIL Push-pull starter: the circuit completes — null | FAIL Push-pull starter: full stop inside 700 s — BASE at 700 s
+- p38        game: ok P-38-alike: the circuit completes | ok P-38-alike: full stop inside 700 s
+- fourEngine game: ok Four-engine starter: the circuit completes | ok Four-engine starter: full stop inside 700 s
+- mw5        game: FAIL Whittaker-alike: the circuit completes — rejected-takeoff | ok Whittaker-alike: full stop inside 700 s
+- pittsAlike game: FAIL aerobatic biplane: the circuit completes — rejected-takeoff | ok aerobatic biplane: full stop inside 700 s
+
+run.txt:
+HEAD 671d9fd97cddca4f82103b6483408eb8aa159866
+da62 plain:  ok DA62-alike: the circuit completes |  ok DA62-alike: full stop inside 700 s 
+da62 warm:  ok DA62-alike: the circuit completes |  ok DA62-alike: full stop inside 700 s | ARCH_WARM: 1st vs 2nd bake (tailed) SAME
+da62 game:  FAIL DA62-alike: the circuit completes — capsized |  ok DA62-alike: full stop inside 700 s 
+da62 gamewarm:  FAIL DA62-alike: the circuit completes — capsized |  ok DA62-alike: full stop inside 700 s | ARCH_WARM: 1st vs 2nd bake (tailed) SAME
+twinBush plain:  ok Twin bush hauler: the circuit completes |  ok Twin bush hauler: full stop inside 700 s 
+twinBush warm:  ok Twin bush hauler: the circuit completes |  ok Twin bush hauler: full stop inside 700 s | ARCH_WARM: 1st vs 2nd bake (tailed) SAME
+twinBush game:  FAIL Twin bush hauler: the circuit completes — capsized |  FAIL Twin bush hauler: full stop inside 700 s — FLARE at 700 s 
+twinBush gamewarm:  FAIL Twin bush hauler: the circuit completes — capsized |  FAIL Twin bush hauler: full stop inside 700 s — FLARE at 700 s | ARCH_WARM: 1st vs 2nd bake (tailed) SAME
+skymaster plain:  ok Skymaster-alike: the circuit completes |  ok Skymaster-alike: full stop inside 700 s 
+skymaster warm:  ok Skymaster-alike: the circuit completes |  ok Skymaster-alike: full stop inside 700 s | ARCH_WARM: 1st vs 2nd bake (tailed) SAME
+skymaster game:  FAIL Skymaster-alike: the circuit completes — null |  FAIL Skymaster-alike: full stop inside 700 s — FINAL at 700 s 
+skymaster gamewarm:  FAIL Skymaster-alike: the circuit completes — null |  FAIL Skymaster-alike: full stop inside 700 s — FINAL at 700 s | ARCH_WARM: 1st vs 2nd bake (tailed) SAME
+pushPull plain:  ok Push-pull starter: the circuit completes |  ok Push-pull starter: full stop inside 700 s 
+pushPull warm:  ok Push-pull starter: the circuit completes |  ok Push-pull starter: full stop inside 700 s | ARCH_WARM: 1st vs 2nd bake (tailed) SAME
+pushPull game:  FAIL Push-pull starter: the circuit completes — null |  FAIL Push-pull starter: full stop inside 700 s — BASE at 700 s 
+pushPull gamewarm:  FAIL Push-pull starter: the circuit completes — null |  FAIL Push-pull starter: full stop inside 700 s — BASE at 700 s | ARCH_WARM: 1st vs 2nd bake (tailed) SAME
+p38 plain:  ok P-38-alike: the circuit completes |  ok P-38-alike: full stop inside 700 s 
+p38 warm:  ok P-38-alike: the circuit completes |  ok P-38-alike: full stop inside 700 s | ARCH_WARM: 1st vs 2nd bake (tailed) SAME
+p38 game:  ok P-38-alike: the circuit completes |  ok P-38-alike: full stop inside 700 s 
+p38 gamewarm:  ok P-38-alike: the circuit completes |  ok P-38-alike: full stop inside 700 s | ARCH_WARM: 1st vs 2nd bake (tailed) SAME
+fourEngine plain:  ok Four-engine starter: the circuit completes |  ok Four-engine starter: full stop inside 700 s 
+fourEngine warm:  ok Four-engine starter: the circuit completes |  ok Four-engine starter: full stop inside 700 s | ARCH_WARM: 1st vs 2nd bake (tailed) SAME
+fourEngine game:  ok Four-engine starter: the circuit completes |  ok Four-engine starter: full stop inside 700 s 
+fourEngine gamewarm:  ok Four-engine starter: the circuit completes |  ok Four-engine starter: full stop inside 700 s | ARCH_WARM: 1st vs 2nd bake (tailed) SAME
+mw5 plain:  ok Whittaker-alike: the circuit completes |  ok Whittaker-alike: full stop inside 700 s 
+mw5 warm:  ok Whittaker-alike: the circuit completes |  ok Whittaker-alike: full stop inside 700 s | ARCH_WARM: 1st vs 2nd bake (tailed) SAME
+mw5 game:  FAIL Whittaker-alike: the circuit completes — rejected-takeoff |  ok Whittaker-alike: full stop inside 700 s 
+mw5 gamewarm:  FAIL Whittaker-alike: the circuit completes — rejected-takeoff |  ok Whittaker-alike: full stop inside 700 s | ARCH_WARM: 1st vs 2nd bake (tailed) SAME
+pittsAlike plain:  ok aerobatic biplane: the circuit completes |  ok aerobatic biplane: full stop inside 700 s 
+pittsAlike warm:  ok aerobatic biplane: the circuit completes |  ok aerobatic biplane: full stop inside 700 s | ARCH_WARM: 1st vs 2nd bake (tailed) SAME
+pittsAlike game:  FAIL aerobatic biplane: the circuit completes — rejected-takeoff |  ok aerobatic biplane: full stop inside 700 s 
+pittsAlike gamewarm:  FAIL aerobatic biplane: the circuit completes — rejected-takeoff |  ok aerobatic biplane: full stop inside 700 s | ARCH_WARM: 1st vs 2nd bake (tailed) SAME
+END 0

@@ -1,0 +1,14 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Twin bush hauler: flies the rule tail — 
+  ok     Twin bush hauler: clamp did not bite the declared span
+  ok     Twin bush hauler: clamp did not bite the declared chord
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+           role targets (measured/declared): payload 206.4/350 · TORun 74.0/500 · VCruise 42.0/42
+  ok     Twin bush hauler: no NaN in flight
+  ok     Twin bush hauler: the circuit completes
+  ok     Twin bush hauler: full stop inside 700 s
+           6.9 s  rotate-pull  the nose will not come up at 25.2 m/s on the stop - full back stick
+           220.1 s  flap-limited  the elevator cannot hold flap 1.00 — landing on 0.75
+           220.4 s  flap-limited  the elevator cannot hold flap 0.94 — landing on 0.69
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS

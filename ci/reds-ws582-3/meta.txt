@@ -1,0 +1,7 @@
+HEAD 671d9fd97cddca4f82103b6483408eb8aa159866 (want 671d9fd97cddca4f82103b6483408eb8aa159866)
+start 2026-12-23T22:57:27Z
+nproc 4; node v22.23.5; no build (the commit's own built files); run from the repo root, nice 5
+cmd: OUT=ci/reds-ws582-3 bash ci/reds-ws576/run5.sh
+run5 exit 0
+end 2026-12-23T23:55:31Z
+ran beside brutus1-heads, brutus1-engn, ws553-a16 and gliders-size3 on this 4-CPU machine (one node process each)

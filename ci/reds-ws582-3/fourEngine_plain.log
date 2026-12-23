@@ -1,0 +1,15 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Four-engine starter: flies the rule tail — 
+  ok     Four-engine starter: clamp did not bite the declared span
+  ok     Four-engine starter: clamp did not bite the declared chord
+  ok     Four-engine starter: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 53.5/50 · LD 7.0/12 · TORun 85.0/420
+  ok     Four-engine starter: no NaN in flight
+  ok     Four-engine starter: the circuit completes
+  ok     Four-engine starter: full stop inside 700 s
+           6 s  rotate-pull  the nose will not come up at 30.6 m/s on the stop - full back stick
+           213.1 s  flap-limited  the elevator cannot hold flap 0.95 — landing on 0.70
+           213.4 s  flap-limited  the elevator cannot hold flap 0.89 — landing on 0.64
+           213.7 s  flap-limited  the elevator cannot hold flap 0.82 — landing on 0.57
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS

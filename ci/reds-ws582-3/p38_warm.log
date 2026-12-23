@@ -1,0 +1,13 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+           ARCH_WARM: 1st vs 2nd bake (tailed) SAME
+  P-38-alike: flies the rule tail
+  ok     P-38-alike: clamp did not bite the declared span
+  ok     P-38-alike: clamp did not bite the declared chord
+  ok     P-38-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): climbRate 9.3/8 · wingLoad 45.0/60 · staticMargin 0.0/0.08
+  ok     P-38-alike: no NaN in flight
+  ok     P-38-alike: the circuit completes
+  ok     P-38-alike: full stop inside 700 s
+           8.7 s  rotate-pull  the nose will not come up at 29.1 m/s on the stop - full back stick
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS

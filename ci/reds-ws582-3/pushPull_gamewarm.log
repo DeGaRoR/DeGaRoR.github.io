@@ -1,0 +1,15 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+           ARCH_WARM: 1st vs 2nd bake (tailed) SAME
+  Push-pull starter: flies the rule tail
+  ok     Push-pull starter: clamp did not bite the declared span
+  ok     Push-pull starter: clamp did not bite the declared chord
+  ok     Push-pull starter: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 55.0/50 · LD 6.5/12 · TORun 103.0/420
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+  ok     Push-pull starter: no NaN in flight
+  FAIL   Push-pull starter: the circuit completes — null
+  FAIL   Push-pull starter: full stop inside 700 s — BASE at 700 s
+           256.7 s  go-around  floating with 540 m left (attempt 1)
+           519 s  go-around  floating with 540 m left (attempt 2)
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (2)
