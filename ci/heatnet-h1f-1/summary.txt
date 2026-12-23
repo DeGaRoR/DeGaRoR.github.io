@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 137 PASS / 20 FAIL / 0 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 157 of 481 gates, 13 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 138 PASS / 20 FAIL / 0 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 158 of 481 gates, 13 of 44 batches
 
-COUNTS: PASS 137, FAIL 20, NO VERDICT 0, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 138, FAIL 20, NO VERDICT 0, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -350,6 +350,7 @@ DMGSETTLE              FAIL       B13   GATE DMGSETTLE: FAIL
       FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
       FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
 DMGDRIVE               PASS       B14   GATE DMGDRIVE: PASS
+DMGNOSEOVER            PASS       B14   GATE DMGNOSEOVER: PASS
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'

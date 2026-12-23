@@ -53,3 +53,22 @@ GATE DMGDRIVE: PASS
 [run_gates] 5/12 jobs done · running DMGTYRE 77 s
 [run_gates] 5/12 jobs done · running DMGTYRE 107 s
 [run_gates] 5/12 jobs done · running DMGTYRE 137 s
+[run_gates] 6/12 jobs done · running DMGNOSEOVER 28 s, DMGDAMP 28 s
+[run_gates] 6/12 jobs done · running DMGNOSEOVER 58 s, DMGDAMP 58 s
+=== DMGNOSEOVER ===
+  ok    metal home 12 m/s (the 172 on its nosewheel): no strike, no nose contact, not damaged
+  52/52 checks
+GATE DMGNOSEOVER: PASS
+[run_gates] 8/12 jobs done · running DMGHEAL 2 s
+[run_gates] 8/12 jobs done · running DMGHEAL 32 s
+[run_gates] 8/12 jobs done · running DMGHEAL 62 s
+[run_gates] 8/12 jobs done · running DMGHEAL 92 s
+[run_gates] 8/12 jobs done · running DMGHEAL 122 s
+[run_gates] 8/12 jobs done · running DMGHEAL 152 s
+[run_gates] 8/12 jobs done · running DMGHEAL 182 s
+[run_gates] 8/12 jobs done · running DMGHEAL 212 s
+[run_gates] 8/12 jobs done · running DMGHEAL 242 s
+[run_gates] 8/12 jobs done · running DMGHEAL 272 s
+[run_gates] 9/12 jobs done · running DMGSKINGPU 2 s
+[run_gates] 9/12 jobs done · running DMGSKINGPU 32 s
+[run_gates] 9/12 jobs done · running DMGSKINGPU 62 s
