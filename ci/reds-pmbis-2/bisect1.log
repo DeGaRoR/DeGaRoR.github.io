@@ -2,3 +2,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 235 revisions left to test after this (roughly 8 steps)
 [d43397f5ed9155147e215acf048f8d37f29b195d] train L40F: merge origin/claude/ready/afb-0220-b3-2
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 117 revisions left to test after this (roughly 7 steps)
+[e6e1a8d0525fecfbdfd27db102dedd6afb5c9729] PC-6 livery under the colour fix: the approved teal kept (#03738a, the old tint decoded once), the orange surfaces the decals' own
+running 'bash' '/tmp/reds-bis/step.sh'
