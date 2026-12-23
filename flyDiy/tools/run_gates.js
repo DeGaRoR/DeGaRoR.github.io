@@ -696,6 +696,10 @@ const GATES = [
   { id: 'COMPSTEPS', file: '_compsteps_check.js', tier: 'core', wall: 300 },
   // PERF-LEAD (23 Nov): ?boot=garagefirst - the page without it boots as before; the background run's own logic on fakes
   { id: 'GARAGEFIRST', file: '_garagefirst_check.js', tier: 'core' },
+  // FLY-TANK (PERF-FLYLOAD, 23 Dec): the flown aeroplane carries its nose tank however slow the machine - the field page
+  // shapes it at once under its screen, every snapshot waits for a pending shaping (a stale one is taken again); the
+  // full game too; the tank identical to the unsliced shaping's; the still pair counts where the tank could be seen
+  { id: 'FLYTANK', file: '_flytank_check.js', tier: 'core', wall: 3600 },
   { id: 'STAND', file: '_stand_check.js', tier: 'core' },   // A1-STAND G600-G604: the shed merged, the near registry, the exterior glass, the ring's keys
   // B10 G1035-G1039: the roll-out shot on the real three and every archetype - out past the door, the wheels at
   // distance / radius, no allocation a frame, the skip, the stand's first frame at the cut; ~40 s
