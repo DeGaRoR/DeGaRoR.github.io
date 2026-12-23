@@ -4,3 +4,9 @@ page_1 exit 0 wall 132 s
 page_2 exit 0 wall 132 s
 page_3 exit 0 wall 138 s
 CAPS END
+jp_branch exit 1
+fixture: page_1 twinFloats put over (scratch)
+jp_fix exit 1
+fixture restored (git checkout), status clean: 0 changes
+gates start 2026-12-23T07:49:13Z
+gates exit 1 2026-12-23T08:09:43Z
