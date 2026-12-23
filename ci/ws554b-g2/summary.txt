@@ -1,4 +1,4 @@
-PARTIAL (2026-12-23T14:03:56Z) - steps run one at a time, nothing beside them
+DONE
 JOB ws554b-g2 (from * Planes · fleet fixes), re-pointed from f12704c44 (stopped in step 1, not reported) to:
 ref b8f41f640a0db79b8844f858d9dbb2ee7027e88a (claude/planes-ws554b-2 head), HEAD checked; built in my tree only (build 4559ab7f37b7, not committed or pushed)
 nproc 4, node v22.24.0
@@ -38,5 +38,17 @@ GATE DIAG: FAIL (1 row(s) differ)
 GATE DIAG: FAIL (1 row(s) differ)
 
 === STEP 4: node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANTREL (from /tmp/claude-0/s/446937705090/scratchpad/g2/flyDiy)
-    2026-12-23T13:58:18Z -> running exit 
+    2026-12-23T13:58:18Z -> 2026-12-23T14:20:48Z exit 1
 --- its 'cowl table:', 'posed', 'wheels moved', DIFFER, 'pose/hold off' and GATE lines, word for word:
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z -0.767..3.397)
+  gearPos      the wheels moved 50.6 mm during the drag (before the release)
+  gearPos      previews 4/4 (deformed 0, posed 4)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (14.7 s)
+  gearRetFrac  previews 4/4 (deformed 0, posed 4)  objects 1181/1181  DIFFER 48 + spec f97d38500836abce vs 4b77c1f054050da2  (noise 3)  release: partial [panel(always) cowlAft(always) eng(fed) gear(gearRetFrac) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (15.0 s)
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 0.072..1.011)
+  gearPos      the wheels moved 156.9 mm during the drag (before the release)
+  gearPos      previews 4/4 (deformed 0, posed 4)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (17.8 s)
+  gearRetFrac  previews 4/4 (deformed 0, posed 4)  objects 1026/1026  same  (noise 5)  release: partial [panel(always) cowlAft(always) eng(fed) gear(gearRetFrac) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (15.6 s)
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 2.630..3.295)
+  1 row(s) differ
+GATE INSTANTREL: FAIL (1 row(s) differ)
+(exit code 1)
