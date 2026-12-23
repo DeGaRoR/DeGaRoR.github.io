@@ -135,20 +135,20 @@ var SHADOW_NEAR = (function () {
 			vec3 nc = vDirectionalShadowCoord[ 1 ].xyz / vDirectionalShadowCoord[ 1 ].w;
 			bool in0 = nc.x > 0.505 && nc.x < 0.995 && nc.y > 0.01 && nc.y < 0.99 && nc.z > 0.0 && nc.z < 1.0;
 			#ifdef CRAFT_NEAR_ONLY
-			float nlS = clamp( dot( geometryNormal, directLight.direction ), 0.02, 1.0 );
-			float gB = 1.0 + uNearQ.z * min( sqrt( 1.0 - nlS * nlS ) / nlS, 8.0 ), gN = 1.0 + uNearQ.w * ( 1.0 - nlS );
+			bool craftN = true;
 			#else
-			float gB = 1.0, gN = 1.0;
+			bool craftN = uCraftNear > 0.5;
 			#endif
+			float gB = 1.0, gN = 1.0;
+			if ( craftN ) {
+				float nlS = clamp( dot( geometryNormal, directLight.direction ), 0.02, 1.0 );
+				gB = 1.0 + uNearQ.z * min( sqrt( 1.0 - nlS * nlS ) / nlS, 8.0 ); gN = 1.0 + uNearQ.w * ( 1.0 - nlS );
+			}
 			vec4 nc1 = uNearM1 * vec4( cameraPosition + ( vec4( geometryPosition + geometryNormal * ( uNearP.w * gN ), 0.0 ) * viewMatrix ).xyz, 1.0 );
 			bool in1 = nc1.x > 0.005 && nc1.x < 0.495 && nc1.y > 0.01 && nc1.y < 0.99 && nc1.z > uNearQ.x && nc1.z < uNearQ.y;
 			bool inNear = in0 || in1;
 			float sNear = ( inNear && receiveShadow ) ? getShadow( directionalShadowMap[ 1 ], directionalLightShadows[ 1 ].shadowMapSize * vec2( 2.0, 1.0 ), directionalLightShadows[ 1 ].shadowIntensity, in1 ? uNearP.y * gB : directionalLightShadows[ 1 ].shadowBias, in1 ? uNearP.z : directionalLightShadows[ 1 ].shadowRadius, in1 ? nc1 : vDirectionalShadowCoord[ 1 ] ) : 1.0;
-			#ifdef CRAFT_NEAR_ONLY
-			directLight.color *= sNear;
-			#else
-			directLight.color *= inNear ? min( sNear, sFar ) : sFar;
-			#endif
+			directLight.color *= craftN ? sNear : ( inNear ? min( sNear, sFar ) : sFar );
 		} else {
 			${KEY}
 		}
@@ -211,9 +211,9 @@ var SHADOW_NEAR = (function () {
 		if ( uNearP.x < 0.5 ) ${RE}
 		#endif` + tail.slice(k + RE.length);
     }
-    SC.lights_pars_begin = (SC.lights_pars_begin || '') + '\n#if defined( USE_SHADOWMAP ) && ( NUM_DIR_LIGHT_SHADOWS > 1 )\nuniform vec4 uNearP;\nuniform vec4 uNearQ;\nuniform mat4 uNearM1;\n#endif\n';
+    SC.lights_pars_begin = (SC.lights_pars_begin || '') + '\n#if defined( USE_SHADOWMAP ) && ( NUM_DIR_LIGHT_SHADOWS > 1 )\nuniform vec4 uNearP;\nuniform vec4 uNearQ;\nuniform mat4 uNearM1;\nuniform float uCraftNear;\n#endif\n';
     for (const kk of ['basic', 'lambert', 'phong', 'standard', 'physical', 'toon']) {  // pre-ok: a list of material kinds, not a writer
-      const lib = THREE.ShaderLib[kk]; if (lib && lib.uniforms) { lib.uniforms.uNearP = nearUniforms.uNearP; lib.uniforms.uNearQ = nearUniforms.uNearQ; lib.uniforms.uNearM1 = nearUniforms.uNearM1; }
+      const lib = THREE.ShaderLib[kk]; if (lib && lib.uniforms) { lib.uniforms.uNearP = nearUniforms.uNearP; lib.uniforms.uNearQ = nearUniforms.uNearQ; lib.uniforms.uNearM1 = nearUniforms.uNearM1; lib.uniforms.uCraftNear = { value: 0 }; }
     }
     installed = true;
     return true;
@@ -228,6 +228,16 @@ var SHADOW_NEAR = (function () {
   // Measured live: the cascade's bias x10 changed 0 pixels, the bake's renderer uniforms held uNearM1 = identity.
   // The SHARED objects are bound now, every time (ATMO.inject calls this for every fogged program, the bake's included).
   function inject(sh) { if (sh && sh.uniforms) { sh.uniforms.uNearP = nearUniforms.uNearP; sh.uniforms.uNearQ = nearUniforms.uNearQ; sh.uniforms.uNearM1 = nearUniforms.uNearM1; } }
+  // bindMat(shader, material): THE CRAFT'S SWITCH IS A UNIFORM (loading quick win 2, 23 Dec; PERF-LEAD's HP load: the skin
+  // is 10-19 s a program there, and CRAFT_NEAR_ONLY as a #define doubled its programs - the same skin with and without it,
+  // and every craft material relinked when setCraft tagged it). The flag is the material's own (userData.craftNear, kept
+  // by every copy as the define was: aeroDupe, scuffMat, cutMat, parked dupe, flown_bake copyMat, cabin_far), read at each
+  // upload through this getter - so tagging a compiled material changes its next draw, not its program. ATMO's accessor
+  // calls this for EVERY material it compiles (atmo.js); ShaderLib's own { value: 0 } is the default of a program built
+  // without it. The GLSL takes the same branch on a uniform as it took on the define (the same expressions, selected).
+  function bindMat(sh, mat) { if (sh && sh.uniforms && mat) sh.uniforms.uCraftNear = { get value() { return mat.userData && mat.userData.craftNear ? 1 : 0; } }; }
+  // (a page where ATMO's accessor is not on the prototype binds nothing: there the craft keeps the old define - see setCraft)
+  const bound = () => { try { const d = Object.getOwnPropertyDescriptor(THREE.Material.prototype, 'onBeforeCompile'); return !!(d && d.get); } catch (e) { return false; } };
   // ---- THE LIGHT --------------------------------------------------------------------------
   // make(scene, sunTarget): the black light with its 2048^2 map over the near box; its shadow camera sees NEAR_LAYER only
   function make(scene) {
@@ -419,7 +429,8 @@ var SHADOW_NEAR = (function () {
       // default is off and the far map's half-metre texels would have been acne; the opaque casters only
       if (m.isMesh && m.castShadow && mats.length && !mats.some(x => x.transparent || x.opacity < 1)) m.receiveShadow = !!S.self;
       if (m.isMesh && mats.length && !mats.some(x => x.transparent || x.opacity < 1)) m.renderOrder = -1;   // an occluder before the ground (render_world.js ORDER_NOTE)
-      for (const mat of mats) { if (!mat.defines) mat.defines = {}; if (!mat.defines.CRAFT_NEAR_ONLY) { mat.defines.CRAFT_NEAR_ONLY = 1; mat.needsUpdate = true; } }
+      // (the craft's switch: a uniform bound at compile (bindMat) - no relink; the define only where nothing binds it)
+      for (const mat of mats) { if (!mat.userData) mat.userData = {}; mat.userData.craftNear = 1; if (!bound() && !(mat.defines && mat.defines.CRAFT_NEAR_ONLY)) { if (!mat.defines) mat.defines = {}; mat.defines.CRAFT_NEAR_ONLY = 1; mat.needsUpdate = true; } }
     });
   }
   // follow(L, cg, sun, agl, snap, camera): the box round the CG each frame, snapped to its own texels (render_world's
@@ -795,7 +806,7 @@ var SHADOW_NEAR = (function () {
       return um.apply(this, arguments);
     };
   }
-  const API = { S, pcf, C1, AIM, EYES, FARH, HOOK, PARKSH, POSED, posed, HOLD, CACHE, due, layout, NEAR_LAYER, FAR_LAYER, CRAFT_LAYER, install, inject, make, tag, tagCraft, follow, aim, aimPoint, drawnPoint, farLight, hook, eyes, apply, setNear, unprune, get installed() { return installed; } };
+  const API = { S, pcf, C1, AIM, EYES, FARH, HOOK, PARKSH, POSED, posed, HOLD, CACHE, due, layout, NEAR_LAYER, FAR_LAYER, CRAFT_LAYER, install, inject, bindMat, make, tag, tagCraft, follow, aim, aimPoint, drawnPoint, farLight, hook, eyes, apply, setNear, unprune, get installed() { return installed; } };
   if (typeof window !== 'undefined') { window.SHADOW_NEAR = API; API.install(); eyesInit(); }
   return API;
 })();

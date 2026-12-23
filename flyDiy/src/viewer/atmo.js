@@ -721,7 +721,10 @@ ${FM_VEIL ? '      vec3 Lin = (od * uMist[1].rgb * fwd + odP * fmCol(d)) / max(1
     // yards around them fine. A hook that still calls inject itself is harmless (inject is idempotent).
     const proto = THREE.Material.prototype;
     const WRAP = new WeakMap();
-    const injectOnly = function (sh) { inject(sh); };
+    // (and the craft's near-map switch, a uniform of the MATERIAL's: shadow_near.js bindMat - this is where three hands the
+    // hook its material)
+    const bindMat = (sh, m) => { if (typeof SHADOW_NEAR !== 'undefined' && SHADOW_NEAR.bindMat) SHADOW_NEAR.bindMat(sh, m); };
+    const injectOnly = function (sh) { inject(sh); bindMat(sh, this); };
     injectOnly.toString = () => 'atmo.inject';
     Object.defineProperty(proto, 'onBeforeCompile', {
       configurable: true,
@@ -729,7 +732,7 @@ ${FM_VEIL ? '      vec3 Lin = (od * uMist[1].rgb * fwd + odP * fmCol(d)) / max(1
         const f = this._atmoHook;
         if (!f) return injectOnly;
         let w = WRAP.get(f);
-        if (!w) { w = function (sh, r) { inject(sh); return f.call(this, sh, r); }; w.toString = () => 'atmo.inject+' + f.toString(); WRAP.set(f, w); }
+        if (!w) { w = function (sh, r) { inject(sh); bindMat(sh, this); return f.call(this, sh, r); }; w.toString = () => 'atmo.inject+' + f.toString(); WRAP.set(f, w); }
         return w;
       },
       set(f) { this._atmoHook = (f && f !== injectOnly) ? f : null; },   // a copy of the bare inject is no hook: wrapping it keys one source twice

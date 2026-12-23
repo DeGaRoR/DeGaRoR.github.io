@@ -53,7 +53,7 @@ const BUILDS = { cub: null, cessna: 'builds/cessna172r_2026-11-08.json' };
       if (!under && !(d < all.radius + 1 && sp.radius < 3 * all.radius)) return;   // not on the aeroplane
       let vis = true; for (let p = o; p; p = p.parent) if (!p.visible) { vis = false; break; }
       rows.push({ path: pathOf(o), under, vis, cast: !!o.castShadow, recv: !!o.receiveShadow, far: o.layers.isEnabled(SN.FAR_LAYER), craftL: o.layers.isEnabled(SN.CRAFT_LAYER), nearL: o.layers.isEnabled(SN.NEAR_LAYER),
-        l0: o.layers.isEnabled(0), d: +d.toFixed(2), r: +sp.radius.toFixed(2), nearOnly: !!(o.material && (Array.isArray(o.material) ? o.material : [o.material]).every(m => m.defines && m.defines.CRAFT_NEAR_ONLY)) });
+        l0: o.layers.isEnabled(0), d: +d.toFixed(2), r: +sp.radius.toFixed(2), nearOnly: !!(o.material && (Array.isArray(o.material) ? o.material : [o.material]).every(m => (m.userData && m.userData.craftNear) || (m.defines && m.defines.CRAFT_NEAR_ONLY))) });
     });
     return { sphere: [all.center.x, all.center.y, all.center.z, all.radius].map(v => +v.toFixed(2)), rows };
   };

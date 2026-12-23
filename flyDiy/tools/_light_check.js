@@ -656,9 +656,13 @@ if (process.argv.includes('--selftest')) {
 {
   const near = read('shadow_near.js'), world = read('render_world.js'), app = read('app.js'), atmo = read('atmo.js'), build = fs.readFileSync(path.join(__dirname, 'build.js'), 'utf8');
   check(/new THREE\.DirectionalLight\(0x000000, 1\)/.test(near) && /c\.layers\.set\(NEAR_LAYER\)/.test(near), 'near: a black light whose shadow camera sees the near layer only');
-  check(/#ifdef CRAFT_NEAR_ONLY\s+directLight\.color \*= sNear;/.test(near) && /directLight\.color \*= inNear \? min\( sNear, sFar \) : sFar;/.test(near), 'near: the craft reads the near map alone, the world min(near, far) inside the box');
+  check(/directLight\.color \*= craftN \? sNear : \( inNear \? min\( sNear, sFar \) : sFar \);/.test(near), 'near: the craft reads the near map alone, the world min(near, far) inside the box');
+  // (loading quick win 2: the switch is a uniform of the material's - declared beside uNearP, 0 in ShaderLib, bound by ATMO's
+  // accessor for every material it compiles; the define is left only for a page with no accessor)
+  check(/uniform float uCraftNear;/.test(near) && /lib\.uniforms\.uCraftNear = \{ value: 0 \}/.test(near) && /function bindMat\(sh, mat\)/.test(near) && /bool craftN = uCraftNear > 0\.5;/.test(near), 'near: the craft\'s switch is a uniform (declared, 0 by default, bound per material; the define only where nothing binds it)');
+  check(/const injectOnly = function \(sh\) \{ inject\(sh\); bindMat\(sh, this\); \};/.test(atmo) && /w = function \(sh, r\) \{ inject\(sh\); bindMat\(sh, this\); return f\.call\(this, sh, r\); \};/.test(atmo), 'near: ATMO\'s accessor binds the craft\'s switch for every material it compiles (both paths)');
   check(/if \( uNearP\.x > 0\.5 \)/.test(near) && /UNROLLED_LOOP_INDEX == 1/.test(near), 'near: the rule is gated on the live flag (the shed has no near light) and skips the black light\'s own iteration');
-  check(/mat\.defines\.CRAFT_NEAR_ONLY = 1; mat\.needsUpdate = true;/.test(near) && /m\.receiveShadow = !!S\.self;/.test(near), 'near: the craft\'s materials take the define and receive their own shadow (the opaque casters)');
+  check(/mat\.userData\.craftNear = 1;/.test(near) && /m\.receiveShadow = !!S\.self;/.test(near), 'near: the craft\'s materials take the switch and receive their own shadow (the opaque casters)');
   // (G650: the box's depth follows the sun to the ground shadow at any height - the craft is off the far map while the near map lives)
   check(/const far = !live;/.test(near) && /m\.layers\.disable\(FAR_LAYER\)/.test(near) && !/layers\.disable\(0\)/.test(near) && /2 \* S\.half \+ slant \+ S\.relief \/ sy/.test(near), 'near: the craft stays off the far map (FAR_LAYER, never layer 0 - the picks and the flare rays live there) while the near map is live; the near depth reaches its ground shadow');
   check(/sun\.shadow\.camera\.layers\.set\(SHADOW_NEAR\.FAR_LAYER\)/.test(world) && /if \(!o\.layers\.isEnabled\(FL\)\) o\.layers\.enable\(FL\);/.test(world), 'world: the far map camera sees FAR_LAYER and every caster is put there');
