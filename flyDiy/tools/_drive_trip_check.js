@@ -309,7 +309,8 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
 // the far-south harbour) is 'P the ferry dock', on HOME's network; the van drives there from HOME and parks INSIDE the lot,
 // at its middle, the body on its paving ----
 {
-  const parks = VI.viCarParks(REC), ids = parks.map(p => p.id), ferry = parks.find(p => p.lot.areas.includes('a22'));
+  // (O: the composed record's own areas - O.areas; the record itself has them folded)
+  const parks = VI.viCarParks(REC, { O }), ids = parks.map(p => p.id), ferry = parks.find(p => p.lot.areas.includes('a22'));
   const onNet = parks.filter(p => G.places[p.id]);
   const L0 = Dr.vehGraphLocate(G, G.places.HOME.x, G.places.HOME.z, 0), DA = Dr.vehDijkstra(G, L0.ahead, null), DB = Dr.vehDijkstra(G, L0.behind, null);
   const km = id => Math.min(DA.dist[G.places[id].node], DB.dist[G.places[id].node]) / 1000;
@@ -354,7 +355,7 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
   const DMsrc = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'drive_mode.js'), 'utf8'), APPs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8'), SCs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'start_chooser.js'), 'utf8');
   const wired = /const carDest = \(G1, p\) => p\.kind === 'stop' && p\.what !== 'runway' && \(!G1\.zones \|\| p\.zone\)/.test(DMsrc) && /G = vehRoadGraph\(I\.spec\); G\.zones = !!I\.zones/.test(DMsrc)
     && /createElement\('optgroup'\)/.test(APPs) && /group: p\.cat/.test(APPs) && /const groupOf = x => x\.group \|\| GROUP\[x\.mode\]/.test(SCs);
-  const noZone = VI.viZoneMode(REC) === false && VI.viCarParks(REC).every(p => /^P /.test(p.name));
+  const np = VI.viCarParks(REC, { O }), noZone = VI.viZoneMode(REC, O) === false && np.length >= 3 && np.every(p => /^P /.test(p.name));
   row('ZONES', named && Iz.zones === true && listed.length >= 5 && stands.length > 0 && wired && noZone,
     'a record with zones: ' + P.map(p => p.name + ' [' + p.cat + ']').join(', ') + ' (want ' + Object.keys(want).length + ', each named by its zone, no "P "' + (named ? '' : ' - WRONG') + '); the plane_park and the bare parking marks left out; ' +
     'its graph: zones ' + Iz.zones + ', ' + listed.length + ' zone places on the network, ' + stands.length + ' field stands kept for the tow (off the menus); the menus read it (drive_mode carDest, the To picker\'s optgroups, the start chooser\'s headers): ' + (wired ? 'yes' : 'NO') +

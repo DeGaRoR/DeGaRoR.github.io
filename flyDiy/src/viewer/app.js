@@ -392,7 +392,7 @@
         nav: (typeof navigator !== 'undefined') ? navigator : null })
     : null;
   if (typeof window !== 'undefined') window.FLYDIY_INPUT = INP;
-  let manual = false, inpEv = null;
+  let manual = false, inpEv = null, drvTakeArmed = false;   // (PLAYER DRIVING: the car's takeover, armed once the controls are let go)
   const glareDir = new THREE.Vector3(0, 1, 0);      // SKY S7: the light's direction handed to the flare
   // LOOK-GLINT (13 Nov, water.js GLINT): the share of the sun seen from the water that carries its glitter path. The path's centre is
   // where the mirrored eye's line to the sun meets the water - D = (eye height over the water) / tan(sun elevation) out along the sun's
@@ -24183,9 +24183,21 @@
     // toggle says so, a press gives it back
     // (after a hand-back the takeover is re-armed only once the controls have been let go - a key or a stick still held
     // as the aeroplane is handed back does not take it again: GATE UISMOKE's toe brake, released after setManual(false))
-    if (INP && INP.flown) {
+    const DMh = driveOn();
+    if (INP && INP.flown && !DMh) {
       if (!INP.flown()) apTakeArmed = true;
       else if (!manual && apTakeArmed && !inGarage && started && FL.ready) setManual(true, 'takeover');
+    }
+    // PLAYER DRIVING (the user 23 Dec: "add mapping to user controls for the car ... with the simple driving model"): driving, the
+    // flight controls are the car's - the throttle lever or the stick forward goes, the brakes or the stick back brake (held at a
+    // stop: reverse), the stick's roll and the pedals steer (drive_mode.js DM.hands, vehicle_drive.js vehHand); a hand on them takes
+    // the car from the driver as it takes the aeroplane from the autopilot (re-armed once let go), the autopilot key gives it back
+    if (DMh && INP && DMh.hands) {
+      const pv = INP.val('pitch');
+      DMh.hands(Math.max(INP.val('throttle'), -pv), Math.max(INP.val('brake'), pv), Math.max(-1, Math.min(1, INP.val('roll') + INP.val('yaw'))));
+      if (!INP.flown()) drvTakeArmed = true;
+      else if (!DMh.manual && drvTakeArmed && !DMh.paused) DMh.setManual(true, 'takeover');
+      if (inpEv && inpEv.fired.indexOf('apToggle') >= 0) { DMh.setManual(!DMh.manual, 'key'); drvTakeArmed = false; }
     }
     // THE DAY ADVANCES WITH PLAY (SKY S1, ruling aj): one clock, shed and world; a game pause pauses it
     // (G586: in the shed on the frame's own time; in flight it ticks after the solver, on the sim's)
@@ -24193,7 +24205,7 @@
     if (typeof DAY_CLOCK !== 'undefined' && inGarage && !idleNow) DAY_CLOCK.tick(fdt);
     if ((frame & 63) === 0) clockRowsSync(false);   // G2650: the route rows' clock line, to the minute (a string compare)
     if (inpEv && !inGarage && FL.ready && inpEv.fired.length) {
-      if (inpEv.fired.indexOf('apToggle') >= 0) setManual(!manual, 'key');
+      if (inpEv.fired.indexOf('apToggle') >= 0 && !driveOn()) setManual(!manual, 'key');   // (driving: the car's, above)
       if (inpEv.fired.indexOf('viewNext') >= 0) flCamNext();
       // G442.3: the dash's bindable steps go to the cockpit, as a click would
       if (CK && CK.dashAction) for (const id of inpEv.fired) CK.dashAction(id);
