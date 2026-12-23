@@ -2280,7 +2280,7 @@ const GEN_COOL = {
   //     the cylinder - and reads the O-360 at 6.3 in, the A-65 at ~2 in). FLAGGED ESTIMATE off the anchor ('law').
   //   LIQUID (the radiator in the cowl, no duct): dpLiquid, a radiator core's drop at its design flow (~2 in), FLAGGED
   net: { Cd: 0.65, etaR: 0.85, cpFlush: -0.10, cpShoulder: -0.40, cpBase: -0.20, cpGill: -0.15, dpNeed: 1250, gap: 0.10,
-         dpRef: 1370, cylRef: 29830, dpExp: 1.1, dpLiquid: 500 },
+         dpRef: 1370, cylRef: 29830, dpExp: 1.1, dpLiquid: 500, finZ: 0.5 },
 };
 
 const GEN_GAUGE = {

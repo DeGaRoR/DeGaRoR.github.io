@@ -790,8 +790,10 @@ function genCoolOpen(S, k) {
 // network, but warning to performance, and non PQ linking and complex solving. Sequential approach please, fast,
 // reliable."; the plan's 3.5b). o = { open: [{ A, n, Cd, p, rho }], kCore, rhoCore }:
 //   1. each opening's outside pressure p_i (the caller: genHeatOpenP on the propeller's field);
-//   2. the reference p_ref = the Cd A n-weighted mean of the p_i: above it an INLET, below it an OUTLET - the physics
-//      still decides which is which on a tractor and on a pusher, no flag;
+//   2. WHICH SIDE OF THE FINS (H1d, 23 Dec): an opening carrying `side` (+1 ahead of the fins, the pressure plenum; -1
+//      behind them, the drain) sits there - where it is on the cowl decides, so one big opening can no longer drag the
+//      split towards its own pressure (table 4: an outlet added to a C172 could turn the others round); an opening
+//      without one (the gate's bare networks) is still split at p_ref = the Cd A n-weighted mean of the p_i;
 //   3. the inlets in parallel: their Cd A summed and their pressure the Cd A-weighted mean; the outlets the same;
 //   4. ONE series flow through inlet, fins and outlet: m = sqrt(2 rho (p_in - p_out) / (1/(CdA_in)^2 + k + 1/(CdA_out)^2)),
 //      0 when p_in <= p_out or a side is missing (no free way out); each opening carries its Cd A share of it.
@@ -803,15 +805,31 @@ function genHeatSolve(o) {
   for (const B of open) { const w = B.Cd * B.A * (B.n || 1); W += w; Wp += w * B.p; ops++; }
   const pRef = W > 0 ? Wp / W : 0;
   let Wi = 0, Wip = 0, Wo = 0, Wop = 0;
-  for (const B of open) { const w = B.Cd * B.A * (B.n || 1); if (B.p > pRef) { Wi += w; Wip += w * B.p; } else if (B.p < pRef) { Wo += w; Wop += w * B.p; } ops++; }
+  const sd = open.map(B => B.side > 0 ? 1 : B.side < 0 ? -1 : B.p > pRef ? 1 : B.p < pRef ? -1 : 0);
+  open.forEach((B, i) => { const w = B.Cd * B.A * (B.n || 1); if (sd[i] > 0) { Wi += w; Wip += w * B.p; } else if (sd[i] < 0) { Wo += w; Wop += w * B.p; } ops++; });
   const pIn = Wi > 0 ? Wip / Wi : pRef, pOut = Wo > 0 ? Wop / Wo : pRef;
   const R = Wi > 0 && Wo > 0 ? 1 / (Wi * Wi) + k + 1 / (Wo * Wo) : Infinity;
   const m = pIn > pOut && isFinite(R) ? Math.sqrt(2 * rho * (pIn - pOut) / R) : 0;
   const mm = [];
-  for (const B of open) { const w = B.Cd * B.A * (B.n || 1); mm.push(B.p > pRef ? m * w / Wi : B.p < pRef ? -m * w / Wo : 0); ops++; }
+  open.forEach((B, i) => { const w = B.Cd * B.A * (B.n || 1); mm.push(sd[i] > 0 ? m * w / Wi : sd[i] < 0 ? -m * w / Wo : 0); ops++; });
   const q = x => x * x / (2 * rho);
-  return { m, mCore: m, pRef, pIn, pOut, CdAin: Wi, CdAout: Wo, m_i: mm,
+  return { m, mCore: m, pRef, pIn, pOut, CdAin: Wi, CdAout: Wo, m_i: mm, side: sd,
            dIn: Wi > 0 ? q(m / Wi) : 0, dEng: k * q(m), dOut: Wo > 0 ? q(m / Wo) : 0, ops };
+}
+
+// WHICH SIDE OF THE FINS AN OPENING FEEDS (H1d): +1 the pressure plenum ahead of them, -1 the drain behind - by where it sits
+// along the flight (the fins at mid-cowl, GEN_COOL.net.finZ x the cowl's length), and for a mouth at the fins' own station
+// (a scoop's default place) by which way it faces: into the flight -> ahead, else behind. A tractor's face and forward
+// scoops feed the fins and its firewall end drains them; a pusher's turned cowl the other way round - the same law
+// (uz from the mounting, geometry). An opening that names its own (o.dir 'in' / 'out', the cabin's heat) keeps it.
+function genHeatSide(B, uz, L) {
+  if (B.dir === 'in') return 1;
+  if (B.dir === 'out') return -1;
+  const K = GEN_COOL.net || {}, zf = (K.finZ != null ? K.finZ : 0.5) * L, tol = 0.05 * L;
+  const s = -uz * (B.pos[2] - zf);                                 // + upstream of the fins along the flight
+  if (s > tol) return 1;
+  if (s < -tol) return -1;
+  return (B.normal[2] * -uz) > 0.3 ? 1 : -1;                       // at the fins' station: a mouth into the flight feeds them
 }
 
 // THE PROPELLER'S PRESSURE FIELD (an actuator disc; pressures over the free stream's static, Pa): e = { V, rho, T, R, zd, uz }
@@ -1035,7 +1053,7 @@ function genCoolingOne(S, o, k) {
     const V = ground ? K.taxi.V : Veas / Math.sqrt(sig);
     const T = ground ? CORE_MATH.pow(K.FM * P, 2 / 3) * CORE_MATH.pow(2 * rho * Adisc, 1 / 3) : K.etaClimb * P / Math.max(1, V);
     const F = genHeatField({ V, rho, T, R: D / 2, zd: NET.L + KN.gap, uz });
-    const base = NET.list.map(B => ({ A: B.A, n: B.n, Cd: KN.Cd, rho, p: genHeatOpenP(B, F(B.pos[2], B.r), uz, KN, NET.L) }));
+    const base = NET.list.map(B => ({ A: B.A, n: B.n, Cd: KN.Cd, rho, p: genHeatOpenP(B, F(B.pos[2], B.r), uz, KN, NET.L), side: genHeatSide(B, uz, NET.L) }));
     const Vin = F(NET.L, 0.5 * NET.Rc).v, Vh = F(0.5 * NET.L, NET.Rc).v;
     const bare = K.kappaBare * rho * Vh * bareA;
     const sol = genHeatSolve({ open: base, kCore, rhoCore: rho }), flow = sol.m, pass = flow + bare;
@@ -1056,7 +1074,7 @@ function genCoolingOne(S, o, k) {
         const rhs = 2 * rho * (sol.pIn - sol.pOut) / (t * t) - kCore - other;
         if (!(rhs > 0)) return Infinity;
         const cda = 1 / Math.sqrt(rhs), now = side > 0 ? sol.CdAin : sol.CdAout;
-        const A0 = base.reduce((a, B) => a + ((side > 0 ? B.p > sol.pRef : B.p < sol.pRef) ? B.A * B.n : 0), 0);
+        const A0 = base.reduce((a, B, i) => a + (sol.side[i] === side ? B.A * B.n : 0), 0);
         return A0 * cda / now;
       };
       r.inNeed = sizeAt(1, 1); r.inPass = sizeAt(K.warn, 1); r.outNeed = sizeAt(1, -1); r.outPass = sizeAt(K.warn, -1);
