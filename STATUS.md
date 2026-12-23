@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-22 23:56Z
+# WORKER-2 status, 2026-12-23 00:13Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **heatnet-4**, started 23:33Z
+- **car1-a**, started 00:13Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -692,16 +692,17 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - red-missionfeas-m DONE 23:32 (* Pilot, A = master): claude/ci-results-red-missionfeas-m 5770080a6, MISSIONFEAS FAIL (2): 'FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)' (STOP>...>ROLLOUT>STOPPED) and 'FAIL 3d ...and stops on the stand (913.6 m)'; the B side (nine-strips-flare) PASSes. Pilot's 8 red jobs all done: ROUTE red on both (different rows), LINEUP B 1 / master 6 (B fixes 5), APSMOOTH B PASS / master NO VERDICT (cut twice), MISSIONFEAS B PASS / master FAIL (2). heatnet-4 STARTED 23:33, car1-a after it
 - heatadv-1 (* Engines heat, ~10 min: build, then HEATNET,COOL,JOIN,JOINPARITY,ARCHETYPES --jobs=1 --verbose at 4096 MB on 5a6b423c3) queued here after car1-a; summary.txt adds GATE HEATNET's ADVISORY lines, run.log = the whole verbose log. Order now: heatnet-4 (running), car1-a, heatadv-1
 - * Perf Lead: pl-edit-d3 (DC-3 part 3/4 on 53a1aa716): BUSY, not queued, as asked (heatnet-4 running here, then car1-a and heatadv-1, ~1.5 h)
+- heatnet-4 DONE 00:13 (* Engines heat, e207beebc built): claude/ci-results-heatnet-4 9ef38281e, PASS 4 / FAIL 2: HEATNET, COOL, COWL, JOIN PASS; JOINPARITY FAIL (3: metal Cessna node = page mass 1069.480/1061.801 kg; twin floatplane mass 474.593/474.525 kg; metal Cessna engine nodes x -0.604 vs join -0.6035); ARCHETYPES FAIL (Caravan-alike circuit null + no full stop in 700 s; Archaeopteryx-alike rejected-takeoff; LS4-alike capsized). car1-a next
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | car1-a |  |
-| 2 | heatadv-1 |  |
+| 1 | heatadv-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| heatnet-4 | 00:13 | end | FAIL  PASS 4 / FAIL 2 / NO VERDICT 0; heatnet-4 (* Engines heat (cooling revamp)): ref e207beebc2b975b1c39636c4497293b49f2f660a (claude/engines-heat-wip, built here), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 HEATNET        PASS; L01 COOL           PASS; L01 COWL           PASS; L01 JOIN           PASS; L01 JOINPARITY     3 FAIL; L01 ARCHETYPES     PASS / PASS / FAIL (3) / FAIL (1); FAIL rows with their detail (the lines after eac |
 | red-missionfeas-m | 23:32 | end | FAIL  PASS 0 / FAIL 1 / NO VERDICT 0; red-missionfeas-m (* Pilot, the A side (master) of the MISSIONFEAS red): ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master 8dec759d6, no build), no build; one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 MISSIONFEAS    FAIL (2); FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate: |
 | red-missionfeas-b | 23:22 | end | DONE  PASS 1 / FAIL 0 / NO VERDICT 0; red-missionfeas-b (* Pilot, the B side of the MISSIONFEAS red): ref 086f9be7ee7429315b6701fa5d1323e08193793d (claude/nine-strips-flare 086f9be7e, built here), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 MISSIONFEAS    PASS; FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate: |
 | red-apsmooth-m | 23:05 | end | FAIL  PASS 0 / FAIL 0 / NO VERDICT 1; red-apsmooth-m (* Pilot, the A side (master) of the APSMOOTH red): ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master 8dec759d6, no build), no build; one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 APSMOOTH       NO VERDICT (CUT)  / alone again --jobs=1: NO VERDICT (CUT); FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:; FAIL rows of the run alone (APSMOOTH):; FAIL rows with their det |
