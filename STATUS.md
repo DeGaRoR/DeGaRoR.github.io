@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T14:28:47Z (UTC)
+- updated: 2026-12-23T14:28:48Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: pilot-rv-b-rv4 (* Pilot (release red; rv4 = claude/a0-reds-2 minus 5e3b9f0ea; run ahead of the rest of rds-slope, as asked); ref e836fb13e)
-- last progress: 2026-12-23T14:28:47Z pilot-rv-b-rv4: DONE
+- running: none
+- last progress: 2026-12-23T14:28:48Z pilot-rv-b-rv4 finished
 
 ## Queue (in order)
 RUNNING ALONE (one lane): pilot-rv-b rv4 (* Pilot; e836fb13e [build]), from 14:1xZ; then rv5.
@@ -56,6 +56,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - a0-cut4-3 (* A0 Assist, cut 4; WORKER-6; 4320f7a86, HEAD checked; ALONE): DONE 13:23Z. PASS 101 / FAIL 10 / NO VERDICT 1 / SKIPPED 11 (browser 5, timing 6) of 123. NEW on cut 4: FARSLOTS NO VERDICT, twice (THROW: 'ReferenceError: FSHARE is not defined' in _farslots_check.js's eval of buildQuadSlots; FSHARE is new in cut 4, render_world.js:3801), base 8dec759d6 PASS (run fresh); see ci/a0-cut4-3/NOTE-FARSLOTS.txt. Red: OBSTACLE, DMGSETTLE, DMGWALL, PREMCOOK, SKISARDENT, TREECRASH, ROUNDTRIP, PILOTMATRIX, INSTANT, OPENORDER (the same 10 as cut3-3); ALL also FAIL on the base with the same rows, except PREMCOOK's 1 row: p99.9 3.5 mm against the base's 3.6 (the same check). OPENORDER's rows are now the same as the base word for word (cut 3's Lazair 4-against-2 difference is gone) -> claude/ci-results-a0-cut4-3
 - rds-slope: DONE rds-slope on a3c909198: PASS 2 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 of 4; red: WS109 -> claude/ci-results-rds-slope
 - rds-slope (* Pilot, A0 reds-2's Jodel w4 student capsize; a3c909198 (the corrected ref), local build; ALONE): first part DONE 14:1xZ. WS109 FAIL [4 shards PASS,FAIL,PASS,PASS]: 'FAIL 4 jodel:w4:student completed (no capsize) (capsized)'; '.. jodel:w4:expert: completed, 0 GA (303 s)', '.. jodel:w4:student: capsized, 0 GA (259 s)' (all '..' lines in summary.txt). RADIALDIV PASS, TAILWHEEL PASS. TAXI: no such gate; Pilot's correction: TAXICLEAR runs as rds-slope-taxiclear after pilot-rv-b (same out branch, ci/rds-slope-taxiclear/) -> claude/ci-results-rds-slope
+- pilot-rv-b-rv4: DONE pilot-rv-b-rv4 on e836fb13e: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: WS109 -> claude/ci-results-pilot-rv-b
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
