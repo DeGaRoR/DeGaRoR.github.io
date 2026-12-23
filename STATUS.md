@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T21:12:07Z (UTC)
+- updated: 2026-12-23T21:17:28Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: skis2-g1 (A0 Integration (fork A0-SKIS; claude/a0-skis-2, built); ref ecd0b6e00)
-- last progress: 2026-12-23T21:12:07Z skis2-g1: batch 1 starts
+- running: openfus1-gates-b (* Garage; batch 2 of 18, resumed) + side lane: skis2-g1
+- last progress: 2026-12-23T21:17:28Z a0-cut4-1 DONE (MEDIA new; 9 red as on the base); dc3v3-pics DONE (MEDIA: list_56/physics.json missing); landing queue empty
 
 ## Queue (in order)
-RUNNING ALONE (one lane): a0-cut4-1 (* A0 Assist; 4320f7a86; built), RESUMED from L08 at 15:54Z (paused 15:3xZ for pilot-bs-b).
+RUNNING: openfus1-gates-b (main lane, resumed from batch 2) + the side lane beside it (no landing job queued).
 NEXT (one lane each, here): a0-cut4-3 (RUNNING); then rds-slope (* Pilot, for A0 reds-2; a3c909198 [build]; WS109 then RADIALDIV,TAILWHEEL; TAXI is not a gate); then pilot-rv-b (* Pilot, release red: WS109 on rv4 e836fb13e, then rv5 d9aadac93; each built); then TAXICLEAR for rds-slope (RUNNING); then pilot-bs-b (* Pilot, release red: WS109 on bs3 2a4718ef7, then bs4 3058eca60; each built); then a0-cut4-1 ONLY IF its branch does not exist by then. ON HELPERS: a0-cut4-1 offered to 6e at 10:4xZ (6e finished a0-cut3-3). WITHDRAWN: a0-rt-fix-4, ws522-b. WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
 (SUPERSEDED by the order above, 02:2xZ) ORDER DECIDED (11:5xZ): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
@@ -67,6 +67,8 @@ THEN (automatic, when a0-hp3-1 ends):
 - pilot-bs-b (* Pilot, release red; WS109 per ref, each built locally; ALONE): DONE 15:5xZ. bsC 2c44e1094 (26ee03a39 + b180fa2d6 alone): FAIL, shard 1 'FAIL 4 jodel:w4:student completed (no capsize) (capsized)'. bsD b3382416f (26ee03a39 + c0efb2e30 alone): PASS on all 4 shards, '.. jodel:w4:student: completed, 0 GA (326 s)'. Before Pilot's amendment: bs3 2a4718ef7 FAIL (shards 1 and 2; student capsized + 3 more rows), bs4 3058eca60 FAIL (shard 1, student capsized). So b180fa2d6 alone gives the capsize; c0efb2e30 alone does not -> claude/ci-results-pilot-bs-b (ci/pilot-bs-b/summary.txt + bsC/, bsD/, bs3/, bs4/)
 - a0-cut4-1: DONE a0-cut4-1 on 4320f7a86: PASS 95 / FAIL 10 / NO VERDICT 0 / SKIPPED 18 (browser 6, timing 12) of 123; red: MEDIA,SLOPE,DESIGNCHECK,ENGCONFIG,CONTACT,MISSIONFEAS,UNIFY,TOUR,ROUTE,BOOTLIFT; rows NOT word for word on the base 8dec759d6: MEDIA (1), CONTACT (4) -> claude/ci-results-a0-cut4-1
 - dc3v3-pics: DONE dc3v3-pics on a7ba2a271: PASS 2 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 of 4; red: MEDIA -> claude/ci-results-dc3v3-pics
+- a0-cut4-1 (* A0 Assist, cut 4; WORKER-6; 4320f7a86, HEAD checked; ALONE; paused at L08 15:3xZ for pilot-bs-b, resumed from L08 15:54Z): DONE 21:08Z. PASS 95 / FAIL 10 / NO VERDICT 0 / SKIPPED 18 (browser 6, timing 12) of 123. Red: MEDIA, SLOPE, DESIGNCHECK, ENGCONFIG, CONTACT, MISSIONFEAS, UNIFY, TOUR, ROUTE, BOOTLIFT (the same 10 as cut3-1). NEW against the base: MEDIA (base PASS): 'index.html is 7.02 MiB gzipped against a declared 7 MiB budget' (cut 3: 7.03). The other 9 also FAIL on the base (all base logs reused). CONTACT differs from the base in 4 rows, all smaller (apron edge 797 against 848, apron side 2050 against 2164, 02/20's band 11449 against 25749; base's 'road side' row gone). All 3 of WORKER-6's cut-4 lists are done -> claude/ci-results-a0-cut4-1
+- dc3v3-pics (A0 Integration, the DC-3 v3 card branch with its pictures; a7ba2a271; side lane): DONE 21:1xZ. PASS 2 (PLANELISTS, PLANEFICHE) / FAIL 1 / SKIPPED 1 (BETA: browser) of 4. MEDIA FAIL: 'src/viewer/fiche_physics.js references media/fiches/list_56/physics.json, which is not on disk — bake and commit went out of step' -> claude/ci-results-dc3v3-pics
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
