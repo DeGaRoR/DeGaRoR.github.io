@@ -1,0 +1,12 @@
+RUNNING (A done; B running; C pending)
+
+A  ref 1807000c63e8cd8f3096341a7d1224816b192e32 (claude/planes-handbook-7, built here, build exit 0)
+  GATE HBPHONE: PASS
+  FAIL lines: none
+  per case (log "boot gone after" / JSON liftS = seconds from the check's start / chap / seen / over / tap):
+   on    boot gone after 21 s / liftS 22.4 / chap 22 / seen ["02E:build","03A:build"] / over 0 / tap ["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]
+   miss  boot gone after 18 s / liftS 46.8 / chap 0 / seen [] / over 0 / tap ["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]
+   slow  boot gone after 19 s / liftS 71.7 / chap 0 / seen [] / over 0 / tap ["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]
+   throw boot gone after 20 s / chap 0 / seen [] / over 0 / tap ["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]
+   off   boot gone after 19 s / chap 0 / seen [] / over 0 / tap ["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]
+  touch emulation: the rig's log lines say nothing about touch/mobile emulation (no such line in A.log; grep -i touch = 0).

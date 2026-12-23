@@ -1,0 +1,16 @@
+JOB hbphone-1 (GATE HBPHONE), helper of WORKER-5
+nproc: 4   node: v22.24.0
+fetch: git fetch -q origin master:refs/remotes/origin/master; git fetch -q origin claude/planes-handbook-7 1807000c63e8cd8f3096341a7d1224816b192e32 d9249785f80c396838395a9d64e01b9a6d2257cb
+A worktree /workspace/hb/A  want 1807000c63e8cd8f3096341a7d1224816b192e32  HEAD 1807000c63e8cd8f3096341a7d1224816b192e32
+B worktree /workspace/hb/B  want d9249785f80c396838395a9d64e01b9a6d2257cb  HEAD d9249785f80c396838395a9d64e01b9a6d2257cb
+C worktree /workspace/hb/C  want 8dec759d69ab53a0ca2d5745bd10ef3e4429c302  HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+build (A only, not committed): cd /workspace/hb/A && node flyDiy/tools/build.js > build_A.log 2>&1
+  exit=0 start=2026-12-23T01:47:46Z end=2026-12-23T01:47:49Z
+commands (cwd /workspace/hb/A/flyDiy):
+ A: node tools/_hbphone_check.js --json ci/hbphone-1/A.json > ci/hbphone-1/A.log 2>&1
+ B: node tools/_hbphone_check.js --root /workspace/hb/B --cases on,miss --json ci/hbphone-1/B.json > ci/hbphone-1/B.log 2>&1
+ C: node tools/_hbphone_check.js --root /workspace/hb/C --cases on --json ci/hbphone-1/C.json > ci/hbphone-1/C.log 2>&1
+runs (date -u):
+A start 2026-12-23T01:48:07Z
+A exit=0 end=2026-12-23T01:50:39Z
+B start 2026-12-23T01:51:03Z

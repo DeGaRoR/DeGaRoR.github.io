@@ -1,0 +1,175 @@
+{
+ "size": [
+  844,
+  390
+ ],
+ "root": "/workspace/hb/A",
+ "cases": [
+  {
+   "case": "on",
+   "ok": true,
+   "tappedPicker": true,
+   "liftS": 22.4,
+   "state": {
+    "boot": "gone",
+    "bootGone": true,
+    "hbGone": true,
+    "showGone": true,
+    "over": [],
+    "hb": {
+     "seen": [
+      "02E",
+      "03A"
+     ],
+     "chap": 22,
+     "stateAtChap": "loading"
+    },
+    "topics": [
+     "02E:build",
+     "03A:build"
+    ],
+    "inLab": true,
+    "deck": [
+     "build"
+    ],
+    "hbReq": 1,
+    "hbLoaded": true,
+    "finish": [
+     632.9921875,
+     36
+    ]
+   },
+   "tap": [
+    "edTabFinish<edViewTabs<edProps<edWrap<wsUI"
+   ],
+   "errors": []
+  },
+  {
+   "case": "miss",
+   "ok": true,
+   "liftS": 46.8,
+   "state": {
+    "boot": "gone",
+    "bootGone": true,
+    "hbGone": true,
+    "showGone": true,
+    "over": [],
+    "hb": {
+     "seen": [],
+     "chap": 0,
+     "stateAtChap": null
+    },
+    "topics": [],
+    "inLab": false,
+    "deck": null,
+    "hbReq": 0,
+    "hbLoaded": false,
+    "finish": [
+     632.9921875,
+     36
+    ]
+   },
+   "tap": [
+    "edTabFinish<edViewTabs<edProps<edWrap<wsUI"
+   ],
+   "errors": []
+  },
+  {
+   "case": "slow",
+   "ok": true,
+   "liftS": 71.7,
+   "heldThenLanded": true,
+   "landedAfterLift": true,
+   "state": {
+    "boot": "gone",
+    "bootGone": true,
+    "hbGone": true,
+    "showGone": true,
+    "over": [],
+    "hb": {
+     "seen": [],
+     "chap": 0,
+     "stateAtChap": null
+    },
+    "topics": [],
+    "inLab": true,
+    "deck": [
+     "build"
+    ],
+    "hbReq": 1,
+    "hbLoaded": true,
+    "finish": [
+     632.9921875,
+     36
+    ]
+   },
+   "tap": [
+    "edTabFinish<edViewTabs<edProps<edWrap<wsUI"
+   ],
+   "errors": []
+  },
+  {
+   "case": "throw",
+   "ok": true,
+   "liftS": 122.2,
+   "state": {
+    "boot": "gone",
+    "bootGone": true,
+    "hbGone": true,
+    "showGone": true,
+    "over": [],
+    "hb": {
+     "seen": [],
+     "chap": 0,
+     "stateAtChap": null
+    },
+    "topics": [],
+    "inLab": false,
+    "deck": null,
+    "hbReq": 0,
+    "hbLoaded": false,
+    "finish": [
+     632.9921875,
+     36
+    ]
+   },
+   "tap": [
+    "edTabFinish<edViewTabs<edProps<edWrap<wsUI"
+   ],
+   "errors": []
+  },
+  {
+   "case": "off",
+   "ok": true,
+   "showSeen": true,
+   "liftS": 147.3,
+   "state": {
+    "boot": "gone",
+    "bootGone": true,
+    "hbGone": true,
+    "showGone": true,
+    "over": [],
+    "hb": {
+     "seen": [],
+     "chap": 0,
+     "stateAtChap": null
+    },
+    "topics": [],
+    "inLab": false,
+    "deck": null,
+    "hbReq": 0,
+    "hbLoaded": false,
+    "finish": [
+     632.9921875,
+     36
+    ]
+   },
+   "tap": [
+    "edTabFinish<edViewTabs<edProps<edWrap<wsUI"
+   ],
+   "errors": []
+  }
+ ],
+ "fails": [],
+ "secs": 151.7
+}
