@@ -1,0 +1,1 @@
+mkdir -p ci/gliders-strip1 && timeout 300 node tools/glider_strip_profile.js w2,xw_rough,HOME,w23 --csv=ci/gliders-strip1/profile.csv > ci/gliders-strip1/strip.log 2>&1; echo "rc=$?"; cut -c1-400 ci/gliders-strip1/strip.log; for o in 5 -5; do timeout 300 node tools/glider_strip_profile.js w2 --off=$o 2>&1 | grep -E "BUMPS|axis" | cut -c1-400; done

@@ -1,0 +1,6 @@
+HEAD 144b544a90e14a026de89db977efd6eda524d699
+start 2026-12-23T05:07:22Z
+build: build exit 0, never committed; build 49ae83411e1e
+end 2026-12-23T05:07:50Z
+nproc 4; node v22.23.5
+job cmd as sent: cd flyDiy && node tools/build.js >/dev/null && <cmd.txt>; the build ran first in the same throwaway worktree, its output in build.log; nothing committed.
