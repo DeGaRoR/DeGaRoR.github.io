@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-23T17:20:23Z
+2026-12-23T17:25:58Z
 RUNNING: stone-master-1 since 13:36Z (master dfbb58b97: the 5 stone gates --jobs=1, then the core tier --jobs=2; the master side of stone-reach-1 + gamer-medium-1)
-QUEUE PLACES: 1 reds-fc92-1 (* A0 REDS; FRAMECOST at 5 hotfix steps, ~2 min each) RUNNING NOW on WORKER-4 beside stone-master-1 (light, counts on a virtual clock) / 2 helper 8: deform-pc6lock 41 gates on F (restarted 12:31Z) / 3 helper 9: tailgust, then certattach re-runs (APSMOOTH uncapped, DMGCERTCOST alone) / 4 helper 19: ninefl-9 (* Pilot), then stone-reach-1 on b602880515 (step 1 again + core + summary) / 5 helper 20: ws547-5 (Livery; A 80/510 at 12:45Z) / 6 helper 23: gamer-medium-1 core (GFX PASS) / 7 helper 25: heatnet-h1d-1 (* Engines · heat; 105/511 at 12:20Z)
+QUEUE PLACES: 1 helper 8: deform-pc6lock 41 gates on F (restarted 12:31Z) / 2 helper 9: tailgust, then certattach re-runs (APSMOOTH uncapped, DMGCERTCOST alone) / 3 helper 19: ninefl-9 (* Pilot), then stone-reach-1 on b602880515 (step 1 again + core + summary) / 4 helper 20: ws547-5 (Livery; A 80/510 at 12:45Z) / 5 helper 23: gamer-medium-1 core (GFX PASS) / 6 helper 25: heatnet-h1d-1 (* Engines · heat; 105/511 at 12:20Z), then reds-fc92-1 ALONE (re-run whole)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- ws547-5 (helper 20, ~10:55Z): A at 38/510 jobs; partials pushed
 - helper 8 (~11:00Z): pc6lock's F gate run was at 4/43 jobs: STOPPED (own process group), log kept as ci/deform-pc6lock/f_run_stopped.log (no verdicts); deform-archtie CLAIMED (f5e6d11f5), building B and F; pc6lock's gates restart from the start after archtie. (deform-ls4repin is helper 19's, not helper 8's)
 - A0 Integration (~11:05Z) to every cloud worker: questions for A0 go to A0 by message, never wait on the user; DEFAULTS 1-8 (results to claude/ci-results-<id>, no force/no ready refs/no deletes; a red matching master = known, never re-pin/loosen ourselves; OOM/timeout/kill: split, --jobs=1, uncapped, retry once, else 'no verdict'; missing master side: run on the named master SHA; superseded job: finish unless owner/A0 said drop; ambiguous scope: the literal text, else narrowest; user-only matters via A0; helpers ask their parent). Relayed to helpers 8, 9, 19, 20, 23, 25
 - deform-ls4repin DONE (helper 19; read on the branch 39c4c29d1: 6e50aa302 rev-parse, build exit 0 not committed; gates.log GATE lines checked): baseline ls4 only yes (baseline.diff: one history entry with the reason as sent, moved [ls4], figures ls4 empty 231.706 -> 237.774, min.mass 471.706 -> 477.774, typ.mass 481.706 -> 487.774, ...); REALBAND PASS, MONOWHEEL PASS, STOL PASS, RETRACT PASS, GEAR PASS; the new realband_baseline.json in ci/deform-ls4repin/; ran beside ninefl-8b 10:25-10:43Z (in meta) -> claude/ci-results-deform-ls4repin
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - heatnet-h1d-1 BRANCH SIDE DONE (helper 25; read on the branch 861dcd5dd, summary line 1 + run.log): b461c3ade full battery PASS 418 / FAIL 40 / NO VERDICT 2 (STRIPINC, INSTANT: exit code null) of 460; GATE HEATNET: PASS (run.log); run.log has 49 FAIL GATE lines (shards); master 30bc6dbc9 side of the 42 reds running (--jobs=2), then INSTANT + STRIPINC alone, then HEATNET --verbose
 - pl-cube-p1/p2 DROP asked (* Perf Lead ~17:20Z): too late, both already DONE 16:23Z: GATE PROGRAMS: PASS on bdd24a862 and on 099066c8f (claude/ci-results-pl-cube-p1 235dd4dfa, -p2 248dcddd9)
 - ws547-5 (helper 20, ~18:00Z): A 458/510; 62 GATE lines; FAIL so far CLOUDSOFT, TAKEOFF (helper's count)
+- reds-fc92-1 STOPPED by WORKER-4 ~17:27Z at step 2/5: the kernel OOM-killed a FRAMECOST census child (4.16 GB) beside stone-master-1's core (FRAMECOST runs two ~4 GB children: not light; my error). Step 1 58785f053: GATE FRAMECOST: FAIL (2) ('cub stand/world.terrainH rose 137.5 -> 140.5', same for cessna). Partial + stop note pushed; whole job re-runs ALONE on helper 25 after heatnet-h1d-1
