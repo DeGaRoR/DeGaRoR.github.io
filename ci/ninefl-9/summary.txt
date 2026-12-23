@@ -1,4 +1,4 @@
-RUNNING — partial (5 pending): DONE ninefl-9 on 9ca9ef5df: PASS 0 / FAIL 1 / NO VERDICT 0 of 6
+RUNNING — partial (4 pending): DONE ninefl-9 on 9ca9ef5df: PASS 0 / FAIL 2 / NO VERDICT 0 of 6
 
 == per gate (all shards), GATE lines word for word ==
 -- WS109: pending
@@ -10,8 +10,15 @@ RUNNING — partial (5 pending): DONE ninefl-9 on 9ca9ef5df: PASS 0 / FAIL 1 / N
    (exit code 1)
 -- PILOTMATRIX: pending
    (no section yet)
--- ALTIPORT: pending
-   (no section yet)
+-- ALTIPORT: FAIL
+   --- shard 0/4 (941.2 s) ---  GATE ALTIPORT: FAIL (2)
+   --- shard 0/4 (941.2 s) ---  (exit code 1)
+   --- shard 1/4 (965.4 s) ---  GATE ALTIPORT: FAIL (1)
+   --- shard 1/4 (965.4 s) ---  (exit code 1)
+   --- shard 2/4 (800.7 s) ---  GATE ALTIPORT: FAIL (4)
+   --- shard 2/4 (800.7 s) ---  (exit code 1)
+   --- shard 3/4 (181.2 s) ---  GATE ALTIPORT: FAIL (1)
+   --- shard 3/4 (181.2 s) ---  (exit code 1)
 -- APSMOOTH: pending (run alone at --jobs=1, timeout 10800 s; log gates_apsmooth.log)
    (no section yet)
 
@@ -19,3 +26,17 @@ RUNNING — partial (5 pending): DONE ninefl-9 on 9ca9ef5df: PASS 0 / FAIL 1 / N
 -- STOL
   FAIL gust: one touch (2), bank -3.1 deg at the touch (< 5), 1.75 m/s (<= 1.6) at 11.8 m/s; roll 28 m
 GATE STOL: FAIL
+-- ALTIPORT
+--- shard 0/4 (941.2 s) ---    FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+--- shard 0/4 (941.2 s) ---    FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.3 m MSL, 1387.7 m out (112.4 m over the strip's highest ground; the circuit 305 m))
+--- shard 0/4 (941.2 s) ---  GATE ALTIPORT: FAIL (2)
+--- shard 1/4 (965.4 s) ---    FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.2 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.1 m/s for 18.3) but committed - landing it)
+--- shard 1/4 (965.4 s) ---  GATE ALTIPORT: FAIL (1)
+--- shard 2/4 (800.7 s) ---  the metal Cessna: FAIL HOME > tw_ski         1079 s | dep: turned 294.2 deg (U-turn), roll 109.8 m in, lift-off 209.6 m | final 1666.3 m / 824.8 m, clear 27.8 m (ground) | td - | fuel 17.1 L | warnings lineup-timeout at 284.9 s; go-around at 668.6 s; go-around at 855.6 s | FAULTS off-strip (the landing roll left tw_ski's box); ground-loop (the nose 30.8 deg off the landing roll on tw_ski at 18.8 m/s); crash (the damage ended the flight: the airframe crushed (1.6 kJ of plastic work)); yield (1670 member(s) yielded (first: {"beam":208,"cls":"wing","t":1074.4444442760894})); break (4 member(s) broke); prop-strike (the propeller struck (ground, t 1072.4)); dent (the airframe dented) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT (800 s)
+--- shard 2/4 (800.7 s) ---    FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":877.8,"fuel":25})
+--- shard 2/4 (800.7 s) ---    FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1670,"breaks":4,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; ground-loop: the nose 30.8 deg off the landing roll on tw_ski at 18.8 m/s; crash: the damage ended the flight: the airframe crushed (1.6 kJ of plastic work); yield: 1670 member(s) yielded (first: {"beam":208,"cls":"wing","t":1074.4444442760894}); break: 4 member(s) broke; prop-strike: the propeller struck (ground, t 1072.4); dent: the airframe dented)
+--- shard 2/4 (800.7 s) ---    FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; ground-loop: the nose 30.8 deg off the landing roll on tw_ski at 18.8 m/s; crash: the damage ended the flight: the airframe crushed (1.6 kJ of plastic work); yield: 1670 member(s) yielded (first: {"beam":208,"cls":"wing","t":1074.4444442760894}); break: 4 member(s) broke; prop-strike: the propeller struck (ground, t 1072.4); dent: the airframe dented)
+--- shard 2/4 (800.7 s) ---    FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1666.3 m out)
+--- shard 2/4 (800.7 s) ---  GATE ALTIPORT: FAIL (4)
+--- shard 3/4 (181.2 s) ---    FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)b: the run fits the 333.7 m strip from its top end with 10 m to spare (the pilot lines up 36 m below the top: Pilot's)  (327.4 m)
+--- shard 3/4 (181.2 s) ---  GATE ALTIPORT: FAIL (1)

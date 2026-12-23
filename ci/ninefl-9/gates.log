@@ -305,3 +305,102 @@ GATE STOL: FAIL
 [run_gates] 8/20 jobs done · running ALTIPORT/2 530 s, ALTIPORT/3 132 s
 [run_gates] 8/20 jobs done · running ALTIPORT/2 560 s, ALTIPORT/3 162 s
 [run_gates] 9/20 jobs done · running ALTIPORT/2 590 s, NINESTRIPS/0 10 s
+[run_gates] 9/20 jobs done · running ALTIPORT/2 620 s, NINESTRIPS/0 41 s
+[run_gates] 9/20 jobs done · running ALTIPORT/2 650 s, NINESTRIPS/0 71 s
+[run_gates] 9/20 jobs done · running ALTIPORT/2 680 s, NINESTRIPS/0 101 s
+[run_gates] 9/20 jobs done · running ALTIPORT/2 710 s, NINESTRIPS/0 131 s
+[run_gates] 9/20 jobs done · running ALTIPORT/2 740 s, NINESTRIPS/0 161 s
+[run_gates] 9/20 jobs done · running ALTIPORT/2 770 s, NINESTRIPS/0 191 s
+[run_gates] 9/20 jobs done · running ALTIPORT/2 800 s, NINESTRIPS/0 221 s
+=== ALTIPORT ===
+--- shard 0/4 (941.2 s) ---
+the user's Cub: ok   HOME > tw_ski          727 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 151.8 m | final 1387.7 m / 736.3 m, clear 21.3 m (ground) | td sink 0.03 m/s, 15.7 m/s, run 0 m, off 0.2 m | fuel 26.7 L (423 s)
+  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.3 m MSL, 1387.7 m out (112.4 m over the strip's highest ground; the circuit 305 m))
+  6 the user's Cub HOME > w17: ok   HOME > w17            1100 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 151.8 m | final 320.9 m / 418 m, clear 39.7 m (ground) | td sink 0.66 m/s, 16.1 m/s, run 0 m, off 0.4 m | fuel 25.9 L (517 s)
+  ([shard 0/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 0/4: 2 of 6 heavy jobs
+(exit code 1)
+--- shard 1/4 (965.4 s) ---
+doctored: ok   HOME > tw_ski          716 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 151.8 m | final 1201.4 m / 625.2 m, clear 21.3 m (ground) | td sink -0.02 m/s, 15.7 m/s, run 0 m, off 0.3 m | fuel 26.7 L (417 s)
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.2 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.1 m/s for 18.3) but committed - landing it)
+  6 the user's Cub HOME > w11: ok   HOME > w11            1168 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 151.8 m | final 262 m / 375.1 m, clear 8.1 m (ground) | td sink 0.76 m/s, 14.3 m/s, run 51 m, off 0 m | fuel 25.7 L (548 s)
+  ([shard 1/4])
+GATE ALTIPORT: FAIL (1)
+[stderr]
+SHARD 1/4: 2 of 6 heavy jobs
+(exit code 1)
+--- shard 2/4 (800.7 s) ---
+the metal Cessna: FAIL HOME > tw_ski         1079 s | dep: turned 294.2 deg (U-turn), roll 109.8 m in, lift-off 209.6 m | final 1666.3 m / 824.8 m, clear 27.8 m (ground) | td - | fuel 17.1 L | warnings lineup-timeout at 284.9 s; go-around at 668.6 s; go-around at 855.6 s | FAULTS off-strip (the landing roll left tw_ski's box); ground-loop (the nose 30.8 deg off the landing roll on tw_ski at 18.8 m/s); crash (the damage ended the flight: the airframe crushed (1.6 kJ of plastic work)); yield (1670 member(s) yielded (first: {"beam":208,"cls":"wing","t":1074.4444442760894})); break (4 member(s) broke); prop-strike (the propeller struck (ground, t 1072.4)); dent (the airframe dented) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT (800 s)
+    verdicts lineup-timeout: could not line up in 60 s — stopping to replan | replan: not lined up with a run ahead (1975 m, 6.4 m off) — planning the departure again | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 26.5 m/s at this power — flying the approach faster | slip: high on energy on the short final (+15.0 m at idle) — slipping it down | go-around: unstabilised approach at 76 m: 29 m off the centreline (attempt 1) | go-around: unstabilised approach at 83 m: 35 m off the centreline (attempt 2) | committed-unstable: unstabilised (35 m off the centreline) but committed - landing it | capsized: on its back in ROLLOUT at 18.9 m/s (bank -90 deg) | out-of-energy: the engine seized at t=1076 s — engines stopped
+  FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":877.8,"fuel":25})
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1670,"breaks":4,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; ground-loop: the nose 30.8 deg off the landing roll on tw_ski at 18.8 m/s; crash: the damage ended the flight: the airframe crushed (1.6 kJ of plastic work); yield: 1670 member(s) yielded (first: {"beam":208,"cls":"wing","t":1074.4444442760894}); break: 4 member(s) broke; prop-strike: the propeller struck (ground, t 1072.4); dent: the airframe dented)
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; ground-loop: the nose 30.8 deg off the landing roll on tw_ski at 18.8 m/s; crash: the damage ended the flight: the airframe crushed (1.6 kJ of plastic work); yield: 1670 member(s) yielded (first: {"beam":208,"cls":"wing","t":1074.4444442760894}); break: 4 member(s) broke; prop-strike: the propeller struck (ground, t 1072.4); dent: the airframe dented)
+  FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1666.3 m out)
+  ([shard 2/4])
+GATE ALTIPORT: FAIL (4)
+[stderr]
+SHARD 2/4: 1 of 6 heavy jobs
+(exit code 1)
+--- shard 3/4 (181.2 s) ---
+5 the Cub + 1 passenger (resort.01) (+80 kg flown, the law at +80): brake release 36 m below the top end, 2.5 m up after 149.7 m; the law 209 m (flat 246 m): measured ratio 0.608 vs altiK 0.85
+  5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200): brake release 36 m below the top end, 2.5 m up after 327.4 m; the law 493 m (flat 580 m): measured ratio 0.564 vs altiK 0.85
+  FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)b: the run fits the 333.7 m strip from its top end with 10 m to spare (the pilot lines up 36 m below the top: Pilot's)  (327.4 m)
+  ([shard 3/4])
+GATE ALTIPORT: FAIL (1)
+[stderr]
+SHARD 3/4: 1 of 6 heavy jobs
+(exit code 1)
+[run_gates] 10/20 jobs done · running NINESTRIPS/0 251 s, NINESTRIPS/1 30 s
+[run_gates] 10/20 jobs done · running NINESTRIPS/0 281 s, NINESTRIPS/1 60 s
+[run_gates] 10/20 jobs done · running NINESTRIPS/0 311 s, NINESTRIPS/1 90 s
+[run_gates] 10/20 jobs done · running NINESTRIPS/0 341 s, NINESTRIPS/1 120 s
+[run_gates] 10/20 jobs done · running NINESTRIPS/0 371 s, NINESTRIPS/1 150 s
+[run_gates] 10/20 jobs done · running NINESTRIPS/0 401 s, NINESTRIPS/1 180 s
+[run_gates] 10/20 jobs done · running NINESTRIPS/0 431 s, NINESTRIPS/1 210 s
+[run_gates] 10/20 jobs done · running NINESTRIPS/0 461 s, NINESTRIPS/1 240 s
+[run_gates] 10/20 jobs done · running NINESTRIPS/0 491 s, NINESTRIPS/1 270 s
+[run_gates] 10/20 jobs done · running NINESTRIPS/0 521 s, NINESTRIPS/1 300 s
+[run_gates] 10/20 jobs done · running NINESTRIPS/0 551 s, NINESTRIPS/1 330 s
+[run_gates] 10/20 jobs done · running NINESTRIPS/0 581 s, NINESTRIPS/1 360 s
+[run_gates] 10/20 jobs done · running NINESTRIPS/0 611 s, NINESTRIPS/1 390 s
+[run_gates] 10/20 jobs done · running NINESTRIPS/0 641 s, NINESTRIPS/1 420 s
+[run_gates] 10/20 jobs done · running NINESTRIPS/0 671 s, NINESTRIPS/1 450 s
+[run_gates] 10/20 jobs done · running NINESTRIPS/0 701 s, NINESTRIPS/1 480 s
+[run_gates] 11/20 jobs done · running NINESTRIPS/0 731 s, NINESTRIPS/2 1 s
+[run_gates] 11/20 jobs done · running NINESTRIPS/0 761 s, NINESTRIPS/2 31 s
+[run_gates] 11/20 jobs done · running NINESTRIPS/0 791 s, NINESTRIPS/2 61 s
+[run_gates] 11/20 jobs done · running NINESTRIPS/0 821 s, NINESTRIPS/2 91 s
+[run_gates] 11/20 jobs done · running NINESTRIPS/0 851 s, NINESTRIPS/2 121 s
+[run_gates] 11/20 jobs done · running NINESTRIPS/0 881 s, NINESTRIPS/2 151 s
+[run_gates] 12/20 jobs done · running NINESTRIPS/2 181 s, NINESTRIPS/3 8 s
+[run_gates] 12/20 jobs done · running NINESTRIPS/2 211 s, NINESTRIPS/3 38 s
+[run_gates] 12/20 jobs done · running NINESTRIPS/2 241 s, NINESTRIPS/3 68 s
+[run_gates] 12/20 jobs done · running NINESTRIPS/2 271 s, NINESTRIPS/3 99 s
+[run_gates] 12/20 jobs done · running NINESTRIPS/2 301 s, NINESTRIPS/3 129 s
+[run_gates] 12/20 jobs done · running NINESTRIPS/2 331 s, NINESTRIPS/3 159 s
+[run_gates] 12/20 jobs done · running NINESTRIPS/2 361 s, NINESTRIPS/3 189 s
+[run_gates] 12/20 jobs done · running NINESTRIPS/2 391 s, NINESTRIPS/3 219 s
+[run_gates] 12/20 jobs done · running NINESTRIPS/2 421 s, NINESTRIPS/3 249 s
+[run_gates] 12/20 jobs done · running NINESTRIPS/2 451 s, NINESTRIPS/3 279 s
+[run_gates] 12/20 jobs done · running NINESTRIPS/2 481 s, NINESTRIPS/3 309 s
+[run_gates] 12/20 jobs done · running NINESTRIPS/2 511 s, NINESTRIPS/3 339 s
+[run_gates] 12/20 jobs done · running NINESTRIPS/2 541 s, NINESTRIPS/3 369 s
+[run_gates] 12/20 jobs done · running NINESTRIPS/2 572 s, NINESTRIPS/3 399 s
+[run_gates] 12/20 jobs done · running NINESTRIPS/2 602 s, NINESTRIPS/3 429 s
+[run_gates] 12/20 jobs done · running NINESTRIPS/2 632 s, NINESTRIPS/3 459 s
+[run_gates] 12/20 jobs done · running NINESTRIPS/2 662 s, NINESTRIPS/3 489 s
+[run_gates] 12/20 jobs done · running NINESTRIPS/2 692 s, NINESTRIPS/3 519 s
+[run_gates] 12/20 jobs done · running NINESTRIPS/2 722 s, NINESTRIPS/3 549 s
+[run_gates] 13/20 jobs done · running NINESTRIPS/2 752 s, NINESTRIPS/4 8 s
+[run_gates] 13/20 jobs done · running NINESTRIPS/2 782 s, NINESTRIPS/4 38 s
+[run_gates] 13/20 jobs done · running NINESTRIPS/2 812 s, NINESTRIPS/4 68 s
+[run_gates] 13/20 jobs done · running NINESTRIPS/2 842 s, NINESTRIPS/4 98 s
+[run_gates] 13/20 jobs done · running NINESTRIPS/2 872 s, NINESTRIPS/4 128 s
+[run_gates] 13/20 jobs done · running NINESTRIPS/2 902 s, NINESTRIPS/4 158 s
+[run_gates] 13/20 jobs done · running NINESTRIPS/2 932 s, NINESTRIPS/4 188 s
+[run_gates] 13/20 jobs done · running NINESTRIPS/2 962 s, NINESTRIPS/4 218 s
+[run_gates] 13/20 jobs done · running NINESTRIPS/2 992 s, NINESTRIPS/4 248 s
+[run_gates] 14/20 jobs done · running NINESTRIPS/4 278 s, NINESTRIPS/5 12 s
