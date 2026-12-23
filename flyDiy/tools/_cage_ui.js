@@ -1861,8 +1861,10 @@ let CG_ONLY = false;
 // did not land where the whole build lands - the gear's fold kind (the nacelle wells' skin on the other shader branch,
 // AEROSKIN_SURF), the floats ticked (the wing tanks laid out 1.5 % off), the gear lever (the wing wells cut from another
 // pose, the spec) - and a whole build is what those picks always were. Every other pick keeps the plan.
+// (23 Dec, WIP 13: and a pick whose plan reaches the engine or its cowl - the DC-3's engOn and eng_airbox released two
+// objects short of the whole build, 1097/1099 and 1179/1181, the plan's eng(fed) with access sliced: whole, as they were.)
 let PICK = false;
-const PICK_WHOLE = new Set(['gear', 'float']);
+const PICK_WHOLE = new Set(['gear', 'float', 'eng', 'cowl']);
 function buildCg() { CG_ONLY = true; try { build(); } finally { CG_ONLY = false; } }
 // EDIT-LOCAL (22 Dec 2026): A PICK MADE OUTSIDE THE ROWS - the instruments' list (a dial ticked, a tier, the units): a
 // release, as a row's pick is (mkRow pick), with the layers named run as well - they read state no P key holds (the
@@ -2740,7 +2742,7 @@ function* buildSteps() {
     // a pick that goes whole is the plain build it always was: the drag budget's timed previews forgotten as a plain build forgets
     // them (build(): RELEASE skipped it) - nothing else in this file reads RELEASE past here
     if (PICK) budgetForget();
-    RELEASE_INFO.whole++; RELEASE_INFO.last = { whole: crewMoved ? 'the crew moved in the drag' : wingMoved ? 'the wing moved under its engines' : sitTurned ? 'the sit turned under the crew' : pickGear ? 'a pick that reaches the gear' : pickAxle ? 'a pick on struts standing on the axles' : (why || 'no plan') };
+    RELEASE_INFO.whole++; RELEASE_INFO.last = { whole: crewMoved ? 'the crew moved in the drag' : wingMoved ? 'the wing moved under its engines' : sitTurned ? 'the sit turned under the crew' : pickGear ? 'a pick that reaches the gear, the floats or the engines' : pickAxle ? 'a pick on struts standing on the axles' : (why || 'no plan') };
     GE.why = RELEASE_INFO.last.whole;
   }
   LAST_SHEET = built;
