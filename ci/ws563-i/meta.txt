@@ -7,3 +7,4 @@ S1-fetch: 2026-12-23T22:28:53Z -> 2026-12-23T22:29:11Z exit 0: git fetch -q orig
 S2-head: 2026-12-23T22:29:11Z -> 2026-12-23T22:29:11Z exit 0: test "$(git rev-parse HEAD)" = "6281f90fd7a5ffe7aba82728ba66edae3b8fc1e2" && echo "HEAD 6281f90fd7a5ffe7aba82728ba66edae3b8fc1e2, checked" || { echo WRONG HEAD; exit 9; }
 HEAD 6281f90fd7a5ffe7aba82728ba66edae3b8fc1e2, checked
 S3-build: 2026-12-23T22:29:11Z -> 2026-12-23T22:29:14Z exit 0: node flyDiy/tools/build.js
+G1: 2026-12-23T22:29:22Z -> 2026-12-23T22:29:55Z exit 0: cd flyDiy && node --max-old-space-size=4096 tools/_ws563_alone_probe.js --bisect a:stearman >> /workspace/worker6/ws563-i-files/bisect.txt; echo "--bisect a:stearman exit $?"
