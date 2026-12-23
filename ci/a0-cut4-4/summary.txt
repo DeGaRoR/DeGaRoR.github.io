@@ -1,4 +1,4 @@
-RUNNING (not done)  so far: PASS 101 / FAIL 12 / NO VERDICT 0 / SKIPPED-BROWSER 3 / SKIPPED-TIMING 1
+RUNNING (not done)  so far: PASS 102 / FAIL 12 / NO VERDICT 0 / SKIPPED-BROWSER 3 / SKIPPED-TIMING 1
 JOB a0-cut4-4 on 4320f7a86ee187261baa56f78bc0d87eb6ba392f (HEAD checked), runner WORKER-7e. Withheld: PHONETAP, PRECISE, DMGGLASS, SOFTGPU, IMPSHARE (SKIPPED-BROWSER), BENCHTIME (SKIPPED-TIMING). Commands as run: each "## line" header below.
 
 ## line 1: git fetch -q --depth 1 origin master:refs/remotes/origin/master   # RUNNER: --depth 1 (this worktree is a depth-1 fetch of the SHA; a plain fetch of master would pull its whole history, 6+ GB)
@@ -175,7 +175,7 @@ STRIPINC PASS  [GATE STRIPINC: PASS]
 ## line 19: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
 PAVEXACT PASS  [GATE PAVEXACT: PASS]
 ## line 20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
-HOUSEWORKER (running / not printed yet)
+HOUSEWORKER PASS  [GATE HOUSEWORKER: PASS]
 ## line 21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
    (not run yet)
 ## line 22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
@@ -188,4 +188,4 @@ HOUSEWORKER (running / not printed yet)
    (not run yet)
 
 REDS FULL 6 DONE
-COUNTS: 101 PASS / 12 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER / 1 SKIPPED-TIMING
+COUNTS: 102 PASS / 12 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER / 1 SKIPPED-TIMING
