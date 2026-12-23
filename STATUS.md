@@ -1,10 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T18:36:56Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.30 2.26 2.14
+- State: ALIVE. Updated: 2026-12-23T18:48:20Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.13 2.11 2.10
 
 ## Running now (here)
-- On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-camel (out claude/ci-results-deform-camel), then deform-tailframe (Deform, 18:20Z: 7 planes x 4 variants on 3891dbec35; out claude/ci-results-deform-tailframe), then deform-stabtie.
+- On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-tailframe (Deform, 18:20Z: 7 planes x 4 variants on 3891dbec35; out claude/ci-results-deform-tailframe), then deform-stabtie.
 - On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (14:42Z): pl-ft2-1 (4f3fef74d) and pl-ft2-2 (53403ca50, the base) (* Perf Lead, release tree, 14:49Z; FIRST, after its current gate run), then ws554e-g2 (7578d383c vs master 89699ed6c; PRECISE, GARAGEBUGS and GARAGEBUGS-PAGE are SKIPPED-BROWSER), then pl-prelink-7 (1a2af77a5), pl-prelink-5 (55b941c15, the base), pl-prelink-4 (e986283ee). PROGRAMS is SKIPPED-BROWSER.
 - Three helpers (FNgppx, GLRg22, JLK2c) were briefed for one job only and handed back ws554e-g2, pl-prelink-4/5/7 and reds-pmbis-1 untouched; I saw it at 14:41Z. Nothing was run for them before then. The jobs are re-routed: see the lines above and below.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
@@ -84,6 +84,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- deform-camel (helper) -> claude/ci-results-deform-camel: DONE. First break (a) 6.17 g, (b) 6.17 g vs 6.55 today; +19.69 kg (both). Neither gets back to 6.55 g: the 6.17 g break comes from the certificate's stamps, not from the members' ceilings.
 - snow-detail-1 parts 1-2 (* World - rocks & ground, ready candidate) -> claude/ci-results-snow-detail-1: DONE 17:56Z, NO branch-only red. Merge-check 89a780345 and master 099066c8f: 11 PASS, DMGSCAR FAIL (2 of 111) with the same 2 rows on both, SPLAT SKIPPED-BROWSER. Part 3 (core) follows the bisect.
 - deform-table (helper) -> claude/ci-results-deform-table: DONE deform-table: rule PASS 15/21, FAIL dc3_2026-10 (5.71 -> 5.70, ult 5.70), camel_2026-10 (6.55 -> 6.17, ult 5.70), pc6_drafting_2026-11-11 (6.13 -> 6.12, ult 5.70), ls4_2026-11 (3.13 -> 6.78, ult 7.95), chinook_modified_2026-12-04 (6.24 -> 5.94, ult 5.70), chinook_stol_2026-12-04 (6.14 -> 6.12, ult 5.70); validated +126.66 kg (+1.03 %, 10 builds), user +70.47 kg (+1.18 %, 11 builds); not converging cessna172r_202
 - a0-reds3-1 (* A0 Assist, landing) -> claude/ci-results-a0-reds3-1: DONE 17:02Z. Card ea6330c02: 9 PASS / 3 FAIL / 0 NO VERDICT. ONE NEW red: COMMITHYGIENE (its own built commit "reds-3 (built, on hotfix 3): ..." is read as a source commit; master PASS). ROUNDTRIP 1 row, the same as master's (master 5). FRAMECOST the same 15 rows (lower values on 4). INSTANT PASS. UISMOKE-PHONEFLY PASS on the card, FAIL on master.
