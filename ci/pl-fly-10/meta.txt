@@ -9,3 +9,5 @@ cmd: node flyDiy/tools/build.js
 build exit: 0
 cmd: cd flyDiy && echo "##### _flyhand_check.js ($(date -u +%T), timeout 40 min)" && { timeout 2400 node --max-old-space-size=8192 tools/_flyhand_check.js; echo "##### _flyhand_check.js exit $?"; } && node tools/run_gates.js --no-build --jobs=2 --verbose --only=CREWSEATS,UISMOKE-PHONE,UISMOKE-PHONEFLY,PHONETRIP,FLOWNBAKE,COMMITHYGIENE
 out: claude/ci-results-pl-fly-10 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+exit: 0
+end: 2026-12-23T08:26:02Z
