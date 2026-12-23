@@ -1,4 +1,4 @@
-IN PROGRESS — JOB ws565-g1, ref ba9a8ec64e9a74d7e58cda0a7321cb8ff22ae3b1. p = 94de2e1c1 (claude/ws565-slip-1), m = 30bc6dbc9 (master). 8 PASS, 4 FAIL, 1 RUNNING, 2 PENDING.
+IN PROGRESS — JOB ws565-g1, ref ba9a8ec64e9a74d7e58cda0a7321cb8ff22ae3b1. p = 94de2e1c1 (claude/ws565-slip-1), m = 30bc6dbc9 (master). 12 PASS, 4 FAIL, 2 RUNNING.
 Verdict = each gate's / shard's own GATE line. THROW, kill or missing GATE line = NO VERDICT; ETIMEDOUT = CUT.
 
 side | gate/shard                                 | verdict | its own GATE line
@@ -14,9 +14,12 @@ m    | ARCHETYPES/3 of 4                          | FAIL | GATE ARCHETYPES: FAIL
 p    | PILOT/0 of 3                               | PASS | GATE PILOT: PASS
 p    | PILOT/1 of 3                               | PASS | GATE PILOT: PASS
 p    | PILOT/2 of 3                               | PASS | GATE PILOT: PASS
-p    | WS109                                      | RUNNING | (no section printed yet)
-m    | PILOT                                      | PENDING | (no section printed yet)
-m    | WS109                                      | PENDING | (no section printed yet)
+p    | WS109/0 of 4                               | PASS | GATE WS109: PASS
+p    | WS109/1 of 4                               | PASS | GATE WS109: PASS
+p    | WS109/2 of 4                               | PASS | GATE WS109: PASS
+p    | WS109/3 of 4                               | PASS | GATE WS109: PASS
+m    | PILOT                                      | RUNNING | (no section printed yet)
+m    | WS109                                      | RUNNING | (no section printed yet)
 p    | caravan alone (_arch_check --only=caravan) | PASS | GATE ARCHETYPES: PASS
 
 ==== FAIL rows, word for word (by side / gate / shard) ====
@@ -62,3 +65,13 @@ m GATE ARCHETYPES: FAIL (3)
 m GATE ARCHETYPES: FAIL (1)
 p HEAD 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3
 p build exit 0
+p gates(PILOT,WS109) exit 0
+p GATE PILOT: PASS
+p GATE PILOT: PASS
+p GATE PILOT: PASS
+p GATE WS109: PASS
+p GATE WS109: PASS
+p GATE WS109: PASS
+p GATE WS109: PASS
+m HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e
+m build exit 0
