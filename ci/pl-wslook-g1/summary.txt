@@ -1,5 +1,6 @@
-pl-wslook-g1 (Perf Lead): on 7affbc945 (claude/a0-fieldgrid-live), from flyDiy/, run_gates builds (no --no-build), the 13 gates --jobs=2 --verbose; in progress.
+DONE pl-wslook-g1: PASS 10 / FAIL 3 / NO VERDICT 0
 
+pl-wslook-g1 (Perf Lead): on 7affbc945 (claude/a0-fieldgrid-live; claude/perf-workshop-1 is d0a7c21d2 on the remote, not the same commit; the ref you named was run), clean worktree, HEADCHECK in meta.txt, origin/master fetched fresh first (MASTERFETCH). From flyDiy/: node tools/run_gates.js --jobs=2 --verbose --only=<your 13>, as sent: no --no-build, so run_gates built (the built files never committed). A gate with no GATE line or a killed page would run once more alone with the uncommitted 3 h copy run_gates_long.js, --no-build (L01_<GATE>_alone.log). The last commit's subject ends with DONE (every gate PASS) or FAIL (any gate FAIL or NO VERDICT).
 HEADCHECK git rev-parse HEAD = 7affbc94521190133f5b86f693ccbece188d64f4 = the job's ref 7affbc94521190133f5b86f693ccbece188d64f4
 MASTERFETCH origin/master = a813c6357477edd5c07838405346a5e4f654563b (2026-12-23T13:33:36Z)
 LINE 01/1 start 13:33:36, from flyDiy/ (cd flyDiy && ...), as sent: node tools/run_gates.js --jobs=2 --verbose --only=BUILD,WORKSHOP,TESTFIELD,PHONETRIP,BEAMSIMD,COMPSTEPS,GFX,UISMOKE,BOOT,GARAGEFIRST,ROUNDTRIP,FRAMECOST,COMMITHYGIENE (no --no-build: run_gates builds, the built files never committed)
@@ -46,4 +47,4 @@ LINE 01 ROUNDTRIP alone exit 1 | GATE ROUNDTRIP: FAIL (5)
         FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
   COMMITHYGIENE    PASS       line 01: GATE COMMITHYGIENE: PASS
 
-SO FAR: PASS 10 / FAIL 3 / NO VERDICT 0
+DONE pl-wslook-g1: PASS 10 / FAIL 3 / NO VERDICT 0
