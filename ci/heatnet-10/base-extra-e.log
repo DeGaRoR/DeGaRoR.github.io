@@ -19,3 +19,24 @@ start 2026-12-23T22:18:22Z HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e
 [run_gates] 0/6 jobs done · running DMGSCAR 510 s
 [run_gates] 0/6 jobs done · running DMGSCAR 540 s
 [run_gates] 0/6 jobs done · running DMGSCAR 570 s
+[run_gates] 0/6 jobs done · running DMGSCAR 600 s
+[run_gates] 0/6 jobs done · running DMGSCAR 631 s
+[run_gates] 0/6 jobs done · running DMGSCAR 661 s
+[run_gates] 1/6 jobs done · running ROUNDTRIP 21 s, CONTACT 21 s
+[run_gates] 1/6 jobs done · running ROUNDTRIP 51 s, CONTACT 51 s
+[run_gates] 1/6 jobs done · running ROUNDTRIP 81 s, CONTACT 81 s
+[run_gates] 1/6 jobs done · running ROUNDTRIP 112 s, CONTACT 112 s
+[run_gates] 1/6 jobs done · running ROUNDTRIP 142 s, CONTACT 142 s
+[run_gates] 1/6 jobs done · running ROUNDTRIP 172 s, CONTACT 172 s
+[run_gates] 1/6 jobs done · running ROUNDTRIP 202 s, CONTACT 202 s
+[run_gates] 1/6 jobs done · running ROUNDTRIP 232 s, CONTACT 232 s
+[run_gates] 1/6 jobs done · running ROUNDTRIP 262 s, CONTACT 262 s
+[run_gates] 1/6 jobs done · running ROUNDTRIP 292 s, CONTACT 292 s
+[run_gates] 3/6 jobs done · running ROUNDTRIP 322 s
+[run_gates] 3/6 jobs done · running ROUNDTRIP 352 s
+[run_gates] 3/6 jobs done · running ROUNDTRIP 382 s
+[run_gates] 3/6 jobs done · running ROUNDTRIP 412 s
+[run_gates] 3/6 jobs done · running ROUNDTRIP 442 s
+[run_gates] 3/6 jobs done · running ROUNDTRIP 472 s
+[run_gates] 3/6 jobs done · running ROUNDTRIP 502 s
+[run_gates] 3/6 jobs done · running ROUNDTRIP 532 s
