@@ -1,0 +1,13 @@
+ws546-1 (WORKER-8): 115f506e9 built (build 6eacfdde557b, build exit 0); four _p_ws546.js runs one after the other from flyDiy/. Each .txt is the run's whole stdout+stderr plus W8's 'exit N' line, and each .csv is whole. Not a gate run: summary.txt (the gate summary) has nothing to read.
+
+== rufus_w1_6deg: probe: w1 end 0 papiGs 6, aim 70, faf 2000 (len 383.3)  [exit 0]  csv 7195 lines
+"outcome":"completed" "goArounds":0 
+
+== rufus_w1_9deg: probe: w1 end 0 papiGs 9, aim 70, faf 1500 (len 383.3)  [exit 0]  csv 7193 lines
+"outcome":"completed" "goArounds":0 
+
+== cub_home_3deg: probe: HOME end 0+1 papiGs 3, aim 300, faf 3000 (len 2325)  [exit 0]  csv 7112 lines
+"outcome":"completed" "goArounds":0 
+
+== c172_home_4deg: probe: HOME end 0+1 papiGs 4, aim 300, faf 2500 (len 2325)  [exit 0]  csv 6799 lines
+"outcome":"completed" "goArounds":0 
