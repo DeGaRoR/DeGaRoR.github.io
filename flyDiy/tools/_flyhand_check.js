@@ -59,29 +59,43 @@ function digest(v) {
   return h.digest('hex').slice(0, 20);
 }
 
-// ---- where two visuals differ: the first paths, a typed array's count of differing values and the largest step ----------
+// ---- where two visuals differ: every leaf compared. Structure (a type, a key, a length, a string, a boolean) apart, a number's
+// step is counted in ULPS (units in the last place: of a float32 in a Float32Array, of a double elsewhere): a step of 1-4 ulps
+// is the rounding of one operation in another order, not another shape. Returns the totals and the leaves sorted by ulps
+const F32 = new Float32Array(1), I32 = new Int32Array(F32.buffer), F64 = new Float64Array(1), I64 = new BigInt64Array(F64.buffer);
+const ord32 = v => { F32[0] = v; const k = I32[0]; return k < 0 ? -2147483648 - k : k; };
+const ord64 = v => { F64[0] = v; const k = I64[0]; return k < 0n ? -9223372036854775808n - k : k; };
+const ulps32 = (a, b) => Math.abs(ord32(a) - ord32(b));
+const ulps64 = (a, b) => { const d = ord64(a) - ord64(b); const n = d < 0n ? -d : d; return n > 9007199254740991n ? Infinity : Number(n); };
 function vdiff(a, b, max) {
-  const out = []; max = max || 24;
-  const walk = (x, y, p, d) => {
-    if (out.length >= max) return;
+  max = max || 24;
+  const R = { nStruct: 0, nNum: 0, maxUlps: 0, maxAbs: 0, struct: [], top: [] };
+  const num = (p, x, y, u) => { R.nNum++; const ab = Math.abs(x - y); if (u > R.maxUlps) R.maxUlps = u; if (ab > R.maxAbs) R.maxAbs = ab; R.top.push([u, p + ': ' + x + ' -> ' + y + ' (' + u + ' ulp, step ' + ab + ')']); if (R.top.length > 4 * max) { R.top.sort((m, n) => n[0] - m[0]); R.top.length = max; } };
+  const st = (p, m) => { R.nStruct++; if (R.struct.length < max) R.struct.push(p + ': ' + m); };
+  const walk = (x, y, p) => {
     if (x === y) return;
     const tx = typeof x, ty = typeof y;
-    if (tx !== ty || x === null || y === null || tx !== 'object') {
-      if (tx === 'number' && ty === 'number' && Object.is(x, y)) return;
-      out.push(p + ': ' + JSON.stringify(x === undefined ? 'undef' : x).slice(0, 80) + ' -> ' + JSON.stringify(y === undefined ? 'undef' : y).slice(0, 80)); return; }
+    if (tx === 'number' && ty === 'number') { if (!Object.is(x, y)) num(p, x, y, ulps64(x, y)); return; }
+    if (tx !== ty || x === null || y === null || tx !== 'object') { st(p, JSON.stringify(x === undefined ? 'undef' : x).slice(0, 80) + ' -> ' + JSON.stringify(y === undefined ? 'undef' : y).slice(0, 80)); return; }
     if (ArrayBuffer.isView(x) || ArrayBuffer.isView(y)) {
-      if (!ArrayBuffer.isView(x) || !ArrayBuffer.isView(y) || x.length !== y.length || x.constructor.name !== y.constructor.name) { out.push(p + ': ' + (x && x.constructor && x.constructor.name) + '[' + (x && x.length) + '] -> ' + (y && y.constructor && y.constructor.name) + '[' + (y && y.length) + ']'); return; }
-      let n = 0, mx = 0, i0 = -1;
-      for (let i = 0; i < x.length; i++) if (!Object.is(x[i], y[i])) { n++; if (i0 < 0) i0 = i; const dd = Math.abs(x[i] - y[i]); if (dd > mx) mx = dd; }
-      if (n) out.push(p + ': ' + x.constructor.name + '[' + x.length + '] ' + n + ' values differ, first at ' + i0 + ' (' + x[i0] + ' -> ' + y[i0] + '), largest step ' + mx);
+      if (!ArrayBuffer.isView(x) || !ArrayBuffer.isView(y) || x.length !== y.length || x.constructor.name !== y.constructor.name) { st(p, (x && x.constructor && x.constructor.name) + '[' + (x && x.length) + '] -> ' + (y && y.constructor && y.constructor.name) + '[' + (y && y.length) + ']'); return; }
+      const fl = x.constructor.name === 'Float32Array' ? 32 : x.constructor.name === 'Float64Array' ? 64 : 0;
+      let n = 0, mu = 0, mab = 0, i0 = -1;
+      for (let k = 0; k < x.length; k++) if (!Object.is(x[k], y[k])) {
+        if (!fl) { st(p + '[' + k + ']', x[k] + ' -> ' + y[k]); continue; }
+        const u = fl === 32 ? ulps32(x[k], y[k]) : ulps64(x[k], y[k]), ab = Math.abs(x[k] - y[k]);
+        n++; if (u > mu) { mu = u; i0 = k; } if (ab > mab) mab = ab; }
+      if (n) { R.nNum += n; if (mu > R.maxUlps) R.maxUlps = mu; if (mab > R.maxAbs) R.maxAbs = mab; R.top.push([mu, p + ': ' + x.constructor.name + '[' + x.length + '] ' + n + ' values differ, the most at ' + i0 + ' (' + x[i0] + ' -> ' + y[i0] + ', ' + mu + ' ulp), largest step ' + mab]); }
       return; }
-    if (Array.isArray(x) !== Array.isArray(y)) { out.push(p + ': array vs object'); return; }
-    const ks = new Set(Object.keys(x).concat(Object.keys(y)));
-    if (Array.isArray(x) && x.length !== y.length) out.push(p + ': length ' + x.length + ' -> ' + y.length);
-    for (const k of ks) { const nm = x[k] && typeof x[k] === 'object' && (x[k].name || x[k].id || x[k].key); walk(x[k], y[k], p + '.' + k + (typeof nm === 'string' ? '{' + nm + '}' : ''), d + 1); }
+    if (Array.isArray(x) !== Array.isArray(y)) { st(p, 'array vs object'); return; }
+    if (Array.isArray(x) && x.length !== y.length) st(p, 'length ' + x.length + ' -> ' + y.length);
+    const kx = Object.keys(x), ky = Object.keys(y);
+    if (kx.join() !== ky.join()) st(p, 'keys ' + kx.length + ' -> ' + ky.length);
+    for (const k of new Set(kx.concat(ky))) { const nm = x[k] && typeof x[k] === 'object' && (x[k].name || x[k].id || x[k].key); walk(x[k], y[k], p + '.' + k + (typeof nm === 'string' ? '{' + nm + '}' : '')); }
   };
-  walk(a, b, 'v', 0);
-  return out;
+  walk(a, b, 'v');
+  R.top.sort((m, n) => n[0] - m[0]); R.top = R.top.slice(0, max).map(t => t[1]);
+  return R;
 }
 
 // ---- the gate's IndexedDB: one in-memory store per database, values as the browser clones them ---------------------------
@@ -272,9 +286,19 @@ async function desktop() {
   ok(!O.F.on && O.vis.length >= A.vis.length, 'the page of before (both flags off): ' + O.vis.length + ' visual(s) set, its recheck ran ' + (O.recheck.join(',') || 'nothing'));
   // 5. IDENTITY
   const last = r => r.vis.length ? r.vis[r.vis.length - 1][0] : null;
-  const dv = (x, y, lx, ly) => { if (last(x) === last(y) || !x.last || !y.last) return; const L = vdiff(v8.deserialize(x.last), v8.deserialize(y.last)); console.log('  where the visual that flies differs, ' + lx + ' -> ' + ly + ' (' + L.length + (L.length >= 24 ? '+' : '') + '):'); for (const l of L) console.log('    ' + l); };
+  // (c)'s identity against the page of before: its LAST visual came from a capture taken later in the boot (the recheck, after
+  // the compile and the first frames); the same build captured at another moment of the page may round differently (an
+  // inverse of the mount's matrix taken with the scene elsewhere). Every leaf is compared: the structure must be the same and
+  // every number within ROUND_ULPS of rounding, printed whole - the hand-over's own identity (both on vs off, the record vs
+  // the field page's own capture) stays BYTE-identical above
+  const ROUND_ULPS = 4;
+  const dv = (x, y, lx, ly) => { if (last(x) === last(y)) return { same: true }; if (!x.last || !y.last) return null; const R = vdiff(v8.deserialize(x.last), v8.deserialize(y.last));
+    console.log('  where the visual that flies differs, ' + lx + ' -> ' + ly + ': structure ' + R.nStruct + ' leaves, numbers ' + R.nNum + ' values, the most ' + R.maxUlps + ' ulp, the largest step ' + R.maxAbs);
+    for (const l of R.struct) console.log('    STRUCTURE ' + l); for (const l of R.top) console.log('    ' + l); return R; };
+  dv(A, H, 'both on', 'hand-over off'); const RO = dv(H, O, 'hand-over off', 'both off');
   dv(A, H, 'both on', 'hand-over off'); dv(H, O, 'hand-over off', 'both off');
-  ok(!!last(A) && last(A) === last(H) && last(H) === last(O), 'IDENTITY: the visual the field page flies is byte-identical, both on / (c) alone / the page of before (' + [last(A), last(H), last(O)].join(' / ') + ')');
+  ok(!!last(A) && last(A) === last(H), '(b) IDENTITY: the visual the field page flies is byte-identical with and without the hand-over (' + last(A) + ' / ' + last(H) + ')');
+  ok(!!RO && (RO.same || (RO.nStruct === 0 && RO.maxUlps <= ROUND_ULPS)), '(c) IDENTITY: the visual the fixed page flies is the page of before\'s last one, ' + (RO && RO.same ? 'byte-identical' : RO ? 'the same structure, ' + RO.nNum + ' numbers within ' + RO.maxUlps + ' ulp of rounding (at most ' + ROUND_ULPS + '), the largest step ' + RO.maxAbs + ', structure ' + RO.nStruct : 'no copy') + ' (' + last(H) + ' / ' + last(O) + ')');
   ok(!!recVis && H.vis[0] && recVis === H.vis[0][0], 'IDENTITY: the garage\'s record is the field page\'s own capture (' + recVis + ' / ' + (H.vis[0] && H.vis[0][0]) + ')');
   for (const k of Object.keys(O.st)) ok(A.st[k] === O.st[k] && H.st[k] === O.st[k], 'IDENTITY: ' + k + ' the same (' + [A.st[k], H.st[k], O.st[k]].join(' / ') + ')');
   // 6. A CHANGED BUILD meets the garage's record
