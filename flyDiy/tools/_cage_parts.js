@@ -695,7 +695,7 @@ const CAGE_PARTS = [
       // wgPos -> `design`
       ['rigging', ['wgDihedral', 'wgDihedralOut', 'wgIncidence',
                    'wgWashout']],
-      ['aerofoil', ['wgCamber', 'wgThick']],
+      ['aerofoil', ['wgCamber', 'wgThick', 'wgLaminar']],
       ['structure', ['wgCentre', 'wgCentreW', 'wgBeam', 'wgPanels', 'wgCons']],
       ['placement', ['wgDx', 'wgDy', 'wgParaH']],
       // G2820: the STOL wing's leading-edge and spanwise devices

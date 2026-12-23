@@ -16,7 +16,7 @@ const lb = LB.loadBuild(RAW);
 const def = C.buildGen(C.genMigrateSpec(lb.spec));
 const sim = C.makeSim(def, null); sim.reset(0);
 const g = def.params.gen || {}, D = g.drag || {}, W = sim.totalM * 9.81, rho = C.RHO;
-const Sw = g.S || g.wingArea || (def.params.wing && def.params.wing.S) || 0, b = g.span || g.b || (def.params.wing && def.params.wing.span) || 0;
+const Sw = g.Sw || g.S || g.wingArea || (def.params.wing && def.params.wing.S) || 0, b = g.span || g.b || (def.params.wing && def.params.wing.span) || 0;
 const AR = Sw > 0 && b > 0 ? b * b / Sw : 0;
 const f = (x, d = 2) => (x == null || !isFinite(x)) ? '-' : (+x).toFixed(d);
 const aMax = 0.85 * C.genStallAngle(def);

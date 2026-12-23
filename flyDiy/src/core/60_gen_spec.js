@@ -3867,7 +3867,7 @@ function genFilletLeft(S, w) {
   return 1 - (1 - GEN_FILLET.left) * Math.min(1, r / GEN_FILLET.full);
 }
 const GEN_CAGE_ROW_NEUTRAL = { stBrace: 0, bpWireSec: 0, wgFillet: 0, eng_bmepK: 1, eng_massK: 1, eng_gearRatio: 1, eng_rpmMax: 0, eng_cs: 0, s1Stiff: 1,
-                               finRudBelow: 0, bpCabPyAt: 0.4, bpCabPyLen: 0.55, wgTipSkid: 0, wgTipSkidH: 0.1, wgSparCap: 1,
+                               finRudBelow: 0, bpCabPyAt: 0.4, bpCabPyLen: 0.55, wgTipSkid: 0, wgTipSkidH: 0.1, wgSparCap: 1, wgLaminar: 0,
                                ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, s1Ul: 0, aeroAftOver: 0, instPod: 0, towHook: 0, towLine: 0, s2LaunchWheel: 0, canClear: 0,
                                brkHold: 0, wgStrutSec: 0, wgJury: 0, certCat: 0, wgBrake: 0, dashHood: 0, rodOn: 1, spinOn: 1, stAllMove: 0, stabUp: 14, stabDn: 4,
                                vtWheels: 0, vtD: 0.2, vtWide: 0, vtFork: 0.03, vtCastor: 0, vtBar: 0, vtBarAt: 0.5 };   // (CAR, 12 Nov: the boom's rod and the spinner's cone, ON by default - every build as it was - absent from every key at 1; GATE STOL found them moving the six validated builds' keys at the TOW-LAUNCH x CAR merge)
@@ -4545,6 +4545,13 @@ const GEN_RULES = {
   // eta < boxEta) 1 + boxK (x - 1) (207 / 116, WF-WR: x 1.3 at x 2.65). eta = the member's middle over the semispan.
   // Absent = every build bit for bit
   sparCap: { max: 4, spanwise: 0.7, flat: 0.25, boxEta: 0.1, boxK: 0.3 / 1.65 },
+  // GLIDERS (WS-558, A0 23 Dec): A LAMINAR SECTION - wings[].laminar (1) prices the section's profile drag as a sailplane's
+  // laminar aerofoil (Wortmann FX 61-163 / FX 67-K-150 / FX 67-K-170, HQ-17 class at Re 1-2 M: cd ~0.0050-0.0060 in the
+  // bucket, Althaus & Wortmann's Stuttgarter Profilkatalog I; Thomas, Fundamentals of Sailplane Design ch. 4) instead of
+  // the turbulent NACA 4-digit law (62_gen_aero genPolar: 0.0055 + 0.018 t): Cd0 = base + kt x t + the finish's own, and
+  // outside its low-drag bucket (the section lift lo..hi) the drag climbs back as k x (the lift past the edge)^2 (30_solver
+  // polar: at 0.3 past it the turbulent section's figure again). ABSENT (0) = every build bit for bit
+  laminar: { base: 0.0030, kt: 0.014, lo: 0.20, hi: 1.20, k: 0.030 },
   // WATER TANKS (the user, 15 Nov: "remove the ballast option and replace with the tanks ... We need to be able to put
   // tanks, and fill them with water ... they will have a release mechanism, and a particle animation when it releases
   // (water shower). There will be a release point, by default a simple downwards opening"): spec.water.vessels, the
@@ -5973,6 +5980,8 @@ function clampWing(w, S, k) {
     if (k === 0 && Number.isFinite(h) && h > 0) w.tipSkid = genClamp(h, GEN_TIP_SKID.h[0], GEN_TIP_SKID.h[1]); else delete w.tipSkid;
   }
   // GLIDERS (WS-524): THE ROOT SPAR CAPS (GEN_RULES.sparCap) - the first plane's only, x over the class rule; absent or 1 = none
+  // GLIDERS (WS-558): A LAMINAR SECTION (GEN_RULES.laminar) - 1 or absent
+  if ('laminar' in w) { if (+w.laminar === 1) w.laminar = 1; else delete w.laminar; }
   if ('sparCap' in w) { const x = +w.sparCap; if (k === 0 && Number.isFinite(x) && x > 1) w.sparCap = Math.round(genClamp(x, 1, GEN_RULES.sparCap.max) * 100) / 100; else delete w.sparCap; }
   // QOL 6 / WS-082: THE PROFILE END PLATE (63_gen_wing) - the first plane's only, its numbers held to their rows' ranges;
   // anything else (null, not an object) is deleted: absent = the flat plate, the bytes it was

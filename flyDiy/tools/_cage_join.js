@@ -296,6 +296,8 @@ function cageJoinSpec(P, M, T) {
       ...(+P.wgTipSkid ? { tipSkid: +P.wgTipSkidH > 0 ? +P.wgTipSkidH : 0.10 } : {}),
       // GLIDERS (WS-524): the root spar caps' section over the class rule (GEN_RULES.sparCap) - absent at 1
       ...(+P.wgSparCap > 1 ? { sparCap: +P.wgSparCap } : {}),
+      // GLIDERS (WS-558): a laminar section (GEN_RULES.laminar) - absent at 0
+      ...(+P.wgLaminar === 1 ? { laminar: 1 } : {}),
       // QOL 6 / WS-082: the profile end plate (the wing layer's tipPlateOf: absent = the flat plate)
       ...((typeof window !== 'undefined' && window.CAGE_TIP_PLATE_OF) ? window.CAGE_TIP_PLATE_OF(P) : {}),
       // AIRBRAKES (GEN_RULES.airbrake): the boxes' span and the plate's height - absent when off

@@ -327,6 +327,9 @@ const WING_ITEMS = [
   ['wgWashout', 'washout',       0, 4, 0.1, on],
   ['wgCamber', 'camber',         0, 6, 1, on],
   ['wgThick',  'thickness',      9, 18, 1, on],
+  // GLIDERS (WS-558, A0 23 Dec): A LAMINAR SECTION - a sailplane's (the FX / HQ class): its own profile drag and low-drag
+  // bucket (60_gen_spec GEN_RULES.laminar, 62_gen_aero genPolar, 30_solver polar); 0 = the NACA 4-digit law, ABSENT
+  ['wgLaminar', "laminar section (a sailplane's)", 0, 1, 1, { when: P => +P.wingOn, absent: 0 }],
   // G185: 'cutout' — the trailing edge cut back over the cockpit
   // G274 (the user's centre-section paragraph): ONE row for every wing
   // position (the ruling: merge), eight constructions — the four G185 ones
@@ -480,7 +483,7 @@ const WING_ITEMS = [
 // generated twin was a second row of the same key that moved nothing)
 const W2_DROP = new Set(['wingOn', 'wgPos', 'wgBrace', 'wgStruts', 'wgStrutZ', 'wgStrutX', 'pilSnap', 'wgStrutPil', 'wgStrutSec', 'wgJury', 'wgStrutAxle', 'wgFillet',   // T2.3: the strut count is the fuselage fan's
                          'wgDx', 'wgDy', 'wgParaH',
-                         'wgTipBow', 'wgTipDroop', 'wgTipFull', 'wgTipSkid', 'wgTipSkidH', 'wgSparCap',
+                         'wgTipBow', 'wgTipDroop', 'wgTipFull', 'wgTipSkid', 'wgTipSkidH', 'wgSparCap', 'wgLaminar',
                          'wgPlateProf', 'wgPlateK', 'wgPlateH', 'wgPlateTop', 'wgPlateBot', 'wgPlateFore', 'wgPlateAft',   // (QOL 6: the first plane's)
                          'wgBrake', 'wgBrakeAt', 'wgBrakeLen', 'wgBrakeH',   // (AIRBRAKES: the first plane's) TIP-SKID too; HULL-B26: the tip's own shape is the first plane's (cageJoinPlane2 writes none)
                          // G2820: the STOL devices are the first plane's in the

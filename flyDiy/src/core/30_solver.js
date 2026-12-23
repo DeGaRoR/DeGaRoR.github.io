@@ -3322,7 +3322,9 @@ function makeSim(def, world) {
     // flow then needs no sine at all, where it took three a strip a substep)
     const Ca = (P.Cl0 + dCl0 + a3 * al) * (1 - s);
     const Cl = s > 0 || Ca === 0 ? Ca + 1.1 * CORE_MATH.sin(2 * al) * s : Ca;
-    const CdAtt = P.Cd0 + dCd0 + sig * Cl * Cl / P.eAR;
+    let CdAtt = P.Cd0 + dCd0 + sig * Cl * Cl / P.eAR;
+    // GLIDERS (WS-558): a laminar section's low-drag bucket (62_gen_aero genPolar lamLo..lamHi; absent on every other polar)
+    if (P.lamHi) { const dB = Cl > P.lamHi ? Cl - P.lamHi : Cl < P.lamLo ? P.lamLo - Cl : 0; if (dB > 0) CdAtt += P.lamK * dB * dB; }
     let Cd = CdAtt * (1 - s);
     if (s > 0 || Cd === 0) { const sa = CORE_MATH.sin(al); Cd += (P.Cd0 + dCd0 + 1.9 * sa * sa) * s; }
     return [Cl, Cd];

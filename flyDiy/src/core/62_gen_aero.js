@@ -63,7 +63,7 @@ function genOswald(AR, strut, tipE, matCd0) {
 }
 
 // naca: 4-digit code; AR/taper/strut: planform; finish: material cd0 penalty.
-function genPolar(naca, AR, strut, matCd0, clmaxK, sweepDeg, tipE) {
+function genPolar(naca, AR, strut, matCd0, clmaxK, sweepDeg, tipE, laminar) {
   const { m, p, t } = nacaParts(naca);
   const { aL0, Cm0 } = genThinAirfoil(m, p);
   // Simple-sweep theory: only the velocity component NORMAL to the quarter
@@ -77,10 +77,13 @@ function genPolar(naca, AR, strut, matCd0, clmaxK, sweepDeg, tipE) {
   const a3d = 1 / (1 / a0 + 1 / eAR);
   const Cl0 = a3d * (-aL0);
   const ClMax = (1.38 + 5.0 * m + 1.2 * (t - 0.12)) * clmaxK * cosL;
+  // GLIDERS (WS-558): a laminar section (GEN_RULES.laminar) - its own profile law and its low-drag bucket (30_solver polar)
+  const LAM = laminar && typeof GEN_RULES !== 'undefined' && GEN_RULES.laminar ? GEN_RULES.laminar : null;
   return {
     a3d, Cl0, aStall: Math.max(0.16, (ClMax - Cl0) / a3d),
-    Cd0: 0.0055 + 0.018 * t + matCd0, eAR, Cm0,
+    Cd0: LAM ? LAM.base + LAM.kt * t + matCd0 : 0.0055 + 0.018 * t + matCd0, eAR, Cm0,
     _ClMax: ClMax,
+    ...(LAM ? { lamLo: LAM.lo, lamHi: LAM.hi, lamK: LAM.k } : {}),
   };
 }
 
@@ -1932,7 +1935,7 @@ function genParams(S, fr, strips) {
     const MW = genSurfMaterial(S, 'wing', k);
     return reP(genPolar(wk.naca, Gk.AR, (k === 0 && S.wing.strut) || interplane, MW.cd0, MW.clmaxK,
                     wk.sweepEff != null ? wk.sweepEff : wk.sweep,
-                    (GEN_TIPS[wk.tip] || GEN_TIPS.rounded).e), Gk.cBar, MW.cd0);
+                    (GEN_TIPS[wk.tip] || GEN_TIPS.rounded).e, wk.laminar === 1), Gk.cBar, MW.cd0);
   });
   // PRICE-CAL step 2: an old airframe's surfaces (GEN_AGING dragK on each polar's Cd0; absent spec.aging: x1)
   const AGk = genAgingOf(S).dragK, aged = P => (AGk === 1 || !P ? P : Object.assign({}, P, { Cd0: P.Cd0 * AGk }));
