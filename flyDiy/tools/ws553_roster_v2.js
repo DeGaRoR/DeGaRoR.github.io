@@ -6,6 +6,9 @@
 // or taken off the aeroplane. Any other card stays v1 and is named, with what would change.
 //
 //   node tools/ws553_roster_v2.js <out.json>            -> lays out every roster card both ways, writes the table
+//   node tools/ws553_roster_v2.js --digest <out.json>   -> each roster card's built aeroplane (buildGen, the whole record
+//                                                          but functions) hashed as loaded and with layoutV 2: any moved
+//                                                          digest is a bug (A0: a layout-only release)
 //   node tools/ws553_roster_v2.js --apply <out.json>    -> writes "layoutV": 2 into each eligible card's systems
 //                                                          (a text insert: the file's bytes otherwise untouched)
 // The first is a node run of the headless scene (~2-4 min: a cloud worker's job); the second only edits text.
@@ -13,8 +16,8 @@
 const fs = require('fs');
 const path = require('path');
 const T = __dirname, ROOT = path.join(T, '..');
-const APPLY = process.argv.includes('--apply');
-const outFile = process.argv.slice(2).filter(a => a !== '--apply')[0];
+const APPLY = process.argv.includes('--apply'), DIGEST = process.argv.includes('--digest');
+const outFile = process.argv.slice(2).filter(a => a !== '--apply' && a !== '--digest')[0];
 if (!outFile) { console.log('usage: node tools/ws553_roster_v2.js [--apply] <out.json>'); process.exit(2); }
 
 if (APPLY) {
@@ -71,6 +74,32 @@ function lost(file, v2) {
            v2: !!L.v2, fb: !!L.v2fallback, dials: (L.dials || []).length, switches: (L.switches || []).length, screens: (L.screens || []).length };
 }
 
+if (DIGEST) {
+  // the built aeroplane as data: every own key but functions, cycles cut, the layout key itself left out
+  const crypto = require('crypto');
+  const digestOf = def => { const seen = new WeakSet();
+    const j = JSON.stringify(def, (k, v) => { if (k === 'layoutV' || typeof v === 'function') return undefined;
+      if (v && typeof v === 'object') { if (seen.has(v)) return '[cycle]'; seen.add(v); } return v; });
+    return crypto.createHash('sha1').update(j).digest('hex').slice(0, 16); };
+  const rows = []; let moved = 0;
+  for (const id of OFF) {
+    const p = LIST.find(q => q.n === id); if (!p) continue;
+    const s0 = LB.loadBuild(path.join(ROOT, p.file)).spec;
+    const a = cl(s0); if (a.systems) delete a.systems.layoutV;
+    const b = cl(s0); b.systems = Object.assign({}, b.systems || {}, { layoutV: 2 });
+    const cerr = console.error; console.error = () => {};
+    let da, db, err = null;
+    try { da = digestOf(CC.buildGen(cl(a))); db = digestOf(CC.buildGen(b)); if (digestOf(CC.buildGen(cl(a))) !== da) err = 'the digest is not stable (built twice, two digests)'; } catch (e) { err = String(e && e.message || e); }
+    console.error = cerr;
+    const same = !err && da === db; if (!same) moved++;
+    rows.push({ n: id, name: p.name, file: p.file, v1: da, v2: db, same, err });
+    console.log((same ? 'SAME  ' : 'MOVED ') + '#' + id + ' ' + p.name + ' ' + da + ' / ' + db + (err ? ' ERR ' + err : ''));
+  }
+  fs.mkdirSync(path.dirname(path.resolve(outFile)), { recursive: true });
+  fs.writeFileSync(outFile, JSON.stringify({ what: 'ws553-roster-digest', rows }, null, 1));
+  console.log(moved ? 'DIGESTS MOVED: ' + moved + ' of ' + rows.length : 'digests: all ' + rows.length + ' the same');
+  process.exit(moved ? 1 : 0);
+}
 const cards = [];
 for (const id of OFF) {
   const p = LIST.find(q => q.n === id);
