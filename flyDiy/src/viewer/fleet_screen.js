@@ -471,12 +471,21 @@
     if (t.kind === 'bring') { if (t.r.price != null) buyIn(t); return; }
     if (t.kind === 'mine') {
       if (t.r.cur) return;
-      if (t.r.away) return askOn(t, '“' + t.name + '” is ' + t.r.place.text + '. Fly from there?', 'Fly from there', () => loadNow(() => g.fleetDo.load(t.r.slot)));
-      return loadNow(() => g.fleetDo.load(t.r.slot));
+      if (t.r.away) return askOn(t, '“' + t.name + '” is ' + t.r.place.text + '. Fly from there?' + (standUnsaved() ? ' That replaces ' + lossText() + '.' : ''), 'Fly from there', () => loadNow(() => g.fleetDo.load(t.r.slot)));
+      return guarded(t, 'Load', () => loadNow(() => g.fleetDo.load(t.r.slot)));
     }
-    if (t.kind === 'cand') return loadNow(() => (g.openCandidate ? g.openCandidate(t.c) : g.fleetDo.candidate(t.c)));
-    if (t.kind === 'list') { if (t.why) return; return loadNow(() => g.openListed(t.p)); }
-    if (t.kind === 'veh') return loadNow(() => (g.openVehicle ? g.openVehicle(t.v) : g.openListed(t.v)));
+    if (t.kind === 'cand') return guarded(t, 'Load', () => loadNow(() => (g.openCandidate ? g.openCandidate(t.c) : g.fleetDo.candidate(t.c))));
+    if (t.kind === 'list') { if (t.why) return; return guarded(t, 'Load', () => loadNow(() => g.openListed(t.p))); }
+    if (t.kind === 'veh') return guarded(t, 'Drive', () => loadNow(() => (g.openVehicle ? g.openVehicle(t.v) : g.openListed(t.v))));
+  }
+  // NO BUILD LOST SILENTLY (A0, 23 Dec: "losing a build silently is a bug"): every load onto the stand from this screen -
+  // Load, Drive, and a fiche drawn on the stand (WS-550) - asks ONE question on the tile when the stand holds unsaved work
+  // (garage.js GARAGE_SPEC.unsaved: no save yet, or changed since its last load / save): Cancel, or go on
+  function standUnsaved() { try { const g = GS(); return !!(g && g.unsaved && g.unsaved()); } catch (e) { return false; } }
+  function lossText() { const st = model && model.stand; return st ? 'the changes to “' + st + '” since its last save' : 'the unsaved build on the stand'; }
+  function guarded(t, verb, go, lead) {
+    if (!standUnsaved()) return go();
+    return askOn(t, (lead || verb + 'ing “' + t.name + '”') + ' replaces ' + lossText() + '. Save it first, or go on?', verb + ' now', go);
   }
   // ONE PRESS, BEHIND A SPINNER: painted first (two frames), then the load, then the screen closes; the load's own
   // failures say so through their own doors (garage.js), and the screen closes either way
@@ -498,12 +507,10 @@
     if (t.draw && W.FICHE_BOARD.drawOpen) {
       const g = GS();
       const go = () => loadNow(() => { if (!t.r.cur && g && g.fleetDo) g.fleetDo.load(t.r.slot); W.FICHE_BOARD.drawOpen(t.r.slot); });
-      // NO UNSAVED WORK LOST (A0, 23 Dec): the draw needs the plane on the stand (the fiche is the stand's own picture - it
-      // cannot be drawn off it), so over unsaved work it asks first, on the tile, as Load away does
-      let un = false; try { un = !t.r.cur && !!(g && g.unsaved && g.unsaved()); } catch (e) { un = false; }
-      if (!un) return go();
-      const st = model && model.stand;
-      return askOn(t, '“' + t.name + '”’s fiche is drawn on the stand: that replaces ' + (st ? 'the changes to “' + st + '” since its last save' : 'the unsaved build on the stand') + '. Save it first, or draw now?', 'Draw now', go);
+      // the draw needs the plane on the stand (the fiche is the stand's own picture - it cannot be drawn off it): the
+      // plane already there loads nothing; another one asks over unsaved work (guarded, the Load's own question)
+      if (t.r.cur) return go();
+      return guarded(t, 'Draw', go, 'Drawing “' + t.name + '”’s fiche puts it on the stand: that');
     }
   }
   function setTab(t) {

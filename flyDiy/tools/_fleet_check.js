@@ -201,11 +201,31 @@ async function flow(fleetSrc) {
   F.open({ tab: 'mine' }); await tick(); await tick();
   unsavedNow = true; const nl1 = calls.load.length;
   F._act('mine:Pipit', 'fiche'); await tick();
-  t(F._state().ask && /replaces the changes to “Cub” since its last save/.test(F._state().ask.text) && calls.load.length === nl1 && calls.drawOpen.length === 1, 'WS-550 over unsaved work on the stand it asks first; nothing loaded, nothing drawn');
+  t(F._state().ask && /replaces the changes to “Cub” since its last save/.test(F._state().ask.text) && /Draw now<\/button>/.test(tile('mine:Pipit')) && calls.load.length === nl1 && calls.drawOpen.length === 1, 'WS-550 over unsaved work on the stand it asks first; nothing loaded, nothing drawn');
   F._act('mine:Pipit', 'no');
   t(!F._state().ask && calls.load.length === nl1 && calls.drawOpen.length === 1, 'WS-550 Cancel: nothing loaded, nothing drawn');
   F._act('mine:Pipit', 'fiche'); F._act('mine:Pipit', 'yes'); await settle();
   t(calls.load.slice(nl1).join() === 'Pipit' && calls.drawOpen.length === 2, 'WS-550 Draw now: loaded and drawn');
+  // ...and THE LOAD ITSELF (A0, 23 Dec: "losing a build silently is a bug"): the same question, Cancel / Load now
+  F.open({ tab: 'mine' }); await tick(); await tick();
+  unsavedNow = true; const nl2 = calls.load.length;
+  F._act('mine:Pipit', 'load'); await tick();
+  t(F._state().ask && /^Loading “Pipit” replaces the changes to “Cub” since its last save/.test(F._state().ask.text) && /Load now<\/button>/.test(tile('mine:Pipit')) && calls.load.length === nl2, 'NO BUILD LOST: Load over unsaved work asks first, nothing loaded');
+  F._act('mine:Pipit', 'no');
+  t(!F._state().ask && calls.load.length === nl2, 'NO BUILD LOST: Cancel loads nothing');
+  F._act('mine:Pipit', 'load'); F._act('mine:Pipit', 'yes'); await settle();
+  t(calls.load.slice(nl2).join() === 'Pipit', 'NO BUILD LOST: Load now loads it, once');
+  F.open({ tab: 'all' }); await tick(); await tick();
+  const nli = calls.listed.length; F._act('list:6', 'load'); await tick();
+  t(F._state().ask && /^Loading “Twin busher floats 4b” replaces/.test(F._state().ask.text) && calls.listed.length === nli, 'NO BUILD LOST: a list row asks the same');
+  F._act('list:6', 'no');
+  F.open({ tab: 'mine' }); await tick(); await tick();
+  F._act('mine:Jodel', 'load'); await tick();
+  t(F._state().ask && /Fly from there\? That replaces the changes to “Cub”/.test(F._state().ask.text), 'NO BUILD LOST: the away question says it too, one question');
+  F._act('mine:Jodel', 'no');
+  unsavedNow = false; const nl3 = calls.load.length;
+  F._act('mine:Pipit', 'load'); await settle();
+  t(calls.load.slice(nl3).join() === 'Pipit' && !F._state().ask, 'NO BUILD LOST: nothing unsaved, no question - Load loads at once');
   extra = []; unsavedNow = false;
   // Escape
   F.open(); await tick();
@@ -222,7 +242,7 @@ async function flow(fleetSrc) {
   if (SELF) {
     const red = async (what, src, fn) => { const r = src ? await flow(src) : fn(); console.log('  selftest ' + what + ': ' + (r.length ? 'red (ok)' : 'GREEN')); if (!r.length) bad.push('selftest inert: ' + what); };
     await red('the render not held', S.fleet.replace('    hold(true);\n', '\n'));
-    await red('WS-550 a fiche drawn over unsaved work without asking', S.fleet.replace('if (!un) return go();', 'return go();'));
+    await red('a load over unsaved work without asking', S.fleet.replace('    if (!standUnsaved()) return go();\n', '    return go();\n'));
     await red('WS-550 a certified plane without a fiche greyed', S.fleet.replace("r.cert === 'certified' && !r.away ? r.slot : null", "false ? r.slot : null"));
     await red('Load away without asking', S.fleet.replace('if (t.r.away) return askOn(', 'if (false) return askOn('));
     await red('Sell without asking', S.fleet.replace("else if (a === 'sell') askOn(t,", "else if (a === 'sell') (() => result(t, GS().fleetDo.sell(t.r.slot)))(t,"));
