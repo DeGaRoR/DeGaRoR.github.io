@@ -1,0 +1,74 @@
+HEADCHECK git rev-parse HEAD = 5a71de4a3350e84e628c73f1f2b282632b937084 = the job's ref 5a71de4a3350e84e628c73f1f2b282632b937084
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T01:06:15Z)
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5258.6 KB), index.html (21331.5 KB), dev.html (153.6 KB), career_core.17fcaf6d.js (687.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build b35399d85536 (496 named inputs), 3497 ms
+=== build exit=0
+=== CMD 2026-12-23T01:06:19Z: O=$PWD/ci/planes-wf3b-1; mkdir -p $O; cd flyDiy; echo "LINE 1/5 start $(date -u +%T): point 1, 5a71de4a3 (claude/a0-hp-test-3b, built above): P"; node tools/_wingflex_check.js --verbose --only='skymaster|pushPull|chinook|c172' > $O/p1_5a71de4a3.log 2>&1; e=$?; grep -E "semi [0-9.]+ m \||^GATE|FAIL arch" $O/p1_5a71de4a3.log; echo "LINE 1 exit $e"
+LINE 1/5 start 01:06:19: point 1, 5a71de4a3 (claude/a0-hp-test-3b, built above): P
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  arch c172                      braced     semi 5.50 m | park-jig -0.17 % | 1 g-park 4.5 cm = 0.81 % (band <= 1) | linearity 1.78
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 4.13
+  arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.8 cm = 0.51 % (band <= 1) | linearity 4.39
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+  FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+GATE WINGFLEX: FAIL (3)
+LINE 1 exit 1
+=== CMD exit=0 2026-12-23T01:07:31Z
+=== CMD 2026-12-23T01:07:31Z: O=$PWD/ci/planes-wf3b-1; cd flyDiy; echo "LINE 2/5 start $(date -u +%T): point 2, the same tree with -r /tmp/claude-0/s/347597138356/scratchpad/q/wf3b_pre.js (global.FLYDIY_AEROSTEP = 1;, outside the repo)"; node -r /tmp/claude-0/s/347597138356/scratchpad/q/wf3b_pre.js tools/_wingflex_check.js --verbose --only='skymaster|pushPull|chinook|c172' > $O/p2_5a71de4a3_aerostep1.log 2>&1; e=$?; grep -E "semi [0-9.]+ m \||^GATE|FAIL arch" $O/p2_5a71de4a3_aerostep1.log; echo "LINE 2 exit $e"
+LINE 2/5 start 01:07:31: point 2, the same tree with -r /tmp/claude-0/s/347597138356/scratchpad/q/wf3b_pre.js (global.FLYDIY_AEROSTEP = 1;, outside the repo)
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  arch c172                      braced     semi 5.50 m | park-jig -0.17 % | 1 g-park 4.5 cm = 0.81 % (band <= 1) | linearity 1.78
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 4.13
+  arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.8 cm = 0.51 % (band <= 1) | linearity 4.39
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+  FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+GATE WINGFLEX: FAIL (3)
+LINE 2 exit 1
+=== CMD exit=0 2026-12-23T01:08:31Z
+=== CMD 2026-12-23T01:08:31Z: O=$PWD/ci/planes-wf3b-1; echo "LINE 3/5 start $(date -u +%T): point 3, 8dec759d6 (master) in its own worktree, built, P"; git worktree add -q --detach /workspace/wt-wf3b-master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 && cd /workspace/wt-wf3b-master/flyDiy && echo "HEAD $(git rev-parse HEAD)" && node tools/build.js > /dev/null 2>&1; echo "build exit $?"; node tools/_wingflex_check.js --verbose --only='skymaster|pushPull|chinook|c172' > $O/p3_8dec759d6.log 2>&1; e=$?; grep -E "semi [0-9.]+ m \||^GATE|FAIL arch" $O/p3_8dec759d6.log; cd /; git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-wf3b-master; echo "LINE 3 exit $e"
+LINE 3/5 start 01:08:31: point 3, 8dec759d6 (master) in its own worktree, built, P
+HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+build exit 0
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  arch c172                      braced     semi 5.50 m | park-jig -0.17 % | 1 g-park 4.5 cm = 0.81 % (band <= 1) | linearity 1.78
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.8 cm = 0.50 % (band <= 1) | linearity 2.83
+  arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 2.30
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+GATE WINGFLEX: FAIL (1)
+LINE 3 exit 1
+=== CMD exit=0 2026-12-23T01:10:08Z
+=== CMD 2026-12-23T01:10:08Z: O=$PWD/ci/planes-wf3b-1; echo "LINE 4/5 start $(date -u +%T): the first-parent bisect, without pre.js"; bash /tmp/claude-0/s/347597138356/scratchpad/q/wf3b_bisect.sh plain "" $O; echo "LINE 4 exit 0"
+LINE 4/5 start 01:10:08: the first-parent bisect, without pre.js
+BISECT plain in /workspace/wt-wf3b-plain 
+Bisecting: 10 revisions left to test after this (roughly 4 steps)
+[579fb232f62113cce0a2ee6207a11171e43aea23] hp-test-3: GATE POD bytes re-blessed on the cut tree
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b_bis.sh'
+BISECT STEP 579fb232f6 hp-test-3: GATE POD bytes re-blessed on the cut tree
+  arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.8 cm = 0.51 % (band <= 1) | linearity 4.39
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+  -> bad (FAIL arch pushPull: linear)
+error: Your local changes to the following files would be overwritten by checkout:
+	flyDiy/HANDOVER.md
+	flyDiy/index.html
+Please commit your changes or stash them before you switch branches.
+Aborting
+error: bisect run failed: 'git bisect bad' exited with error code -1
+bisect run exit 1
+FIRST BAD (plain): none found (see bisect_plain.log)
+LINE 4 exit 0
+=== CMD exit=0 2026-12-23T01:12:06Z
+=== CMD 2026-12-23T01:12:06Z: O=$PWD/ci/planes-wf3b-1; if grep -q "FAIL arch pushPull: linear" $O/p2_5a71de4a3_aerostep1.log; then echo "LINE 5/5: point 2 still has FAIL arch pushPull: linear, so no bisect with pre.js (as written)"; else echo "LINE 5/5 start $(date -u +%T): point 2 passes pushPull's linearity: the bisect again WITH -r pre.js"; bash /tmp/claude-0/s/347597138356/scratchpad/q/wf3b_bisect.sh aerostep /tmp/claude-0/s/347597138356/scratchpad/q/wf3b_pre.js $O; fi; echo "LINE 5 exit 0"
+LINE 5/5: point 2 still has FAIL arch pushPull: linear, so no bisect with pre.js (as written)
+LINE 5 exit 0
+=== CMD exit=0 2026-12-23T01:12:06Z

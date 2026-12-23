@@ -1,0 +1,12 @@
+running 'sh' '/tmp/claude-0/s/347597138356/scratchpad/q/wf3b_bis.sh'
+BISECT STEP 579fb232f6 hp-test-3: GATE POD bytes re-blessed on the cut tree
+  arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.8 cm = 0.51 % (band <= 1) | linearity 4.39
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+  -> bad (FAIL arch pushPull: linear)
+error: Your local changes to the following files would be overwritten by checkout:
+	flyDiy/HANDOVER.md
+	flyDiy/index.html
+Please commit your changes or stash them before you switch branches.
+Aborting
+Bisecting: 5 revisions left to test after this (roughly 3 steps)
+error: bisect run failed: 'git bisect bad' exited with error code -1

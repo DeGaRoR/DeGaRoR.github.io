@@ -1,0 +1,14 @@
+job planes-wf3b-1
+ref 5a71de4a3350e84e628c73f1f2b282632b937084 -> 5a71de4a3350e84e628c73f1f2b282632b937084
+start 2026-12-23T01:06:14Z
+nproc 4
+build 1
+cwd /workspace/wt-job-planes-wf3b-1
+cmd:
+O=$PWD/ci/planes-wf3b-1; mkdir -p $O; cd flyDiy; echo "LINE 1/5 start $(date -u +%T): point 1, 5a71de4a3 (claude/a0-hp-test-3b, built above): P"; node tools/_wingflex_check.js --verbose --only='skymaster|pushPull|chinook|c172' > $O/p1_5a71de4a3.log 2>&1; e=$?; grep -E "semi [0-9.]+ m \||^GATE|FAIL arch" $O/p1_5a71de4a3.log; echo "LINE 1 exit $e"
+O=$PWD/ci/planes-wf3b-1; cd flyDiy; echo "LINE 2/5 start $(date -u +%T): point 2, the same tree with -r /tmp/claude-0/s/347597138356/scratchpad/q/wf3b_pre.js (global.FLYDIY_AEROSTEP = 1;, outside the repo)"; node -r /tmp/claude-0/s/347597138356/scratchpad/q/wf3b_pre.js tools/_wingflex_check.js --verbose --only='skymaster|pushPull|chinook|c172' > $O/p2_5a71de4a3_aerostep1.log 2>&1; e=$?; grep -E "semi [0-9.]+ m \||^GATE|FAIL arch" $O/p2_5a71de4a3_aerostep1.log; echo "LINE 2 exit $e"
+O=$PWD/ci/planes-wf3b-1; echo "LINE 3/5 start $(date -u +%T): point 3, 8dec759d6 (master) in its own worktree, built, P"; git worktree add -q --detach /workspace/wt-wf3b-master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 && cd /workspace/wt-wf3b-master/flyDiy && echo "HEAD $(git rev-parse HEAD)" && node tools/build.js > /dev/null 2>&1; echo "build exit $?"; node tools/_wingflex_check.js --verbose --only='skymaster|pushPull|chinook|c172' > $O/p3_8dec759d6.log 2>&1; e=$?; grep -E "semi [0-9.]+ m \||^GATE|FAIL arch" $O/p3_8dec759d6.log; cd /; git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-wf3b-master; echo "LINE 3 exit $e"
+O=$PWD/ci/planes-wf3b-1; echo "LINE 4/5 start $(date -u +%T): the first-parent bisect, without pre.js"; bash /tmp/claude-0/s/347597138356/scratchpad/q/wf3b_bisect.sh plain "" $O; echo "LINE 4 exit 0"
+O=$PWD/ci/planes-wf3b-1; if grep -q "FAIL arch pushPull: linear" $O/p2_5a71de4a3_aerostep1.log; then echo "LINE 5/5: point 2 still has FAIL arch pushPull: linear, so no bisect with pre.js (as written)"; else echo "LINE 5/5 start $(date -u +%T): point 2 passes pushPull's linearity: the bisect again WITH -r pre.js"; bash /tmp/claude-0/s/347597138356/scratchpad/q/wf3b_bisect.sh aerostep /tmp/claude-0/s/347597138356/scratchpad/q/wf3b_pre.js $O; fi; echo "LINE 5 exit 0"
+HEADCHECK git rev-parse HEAD = 5a71de4a3350e84e628c73f1f2b282632b937084 = the job's ref 5a71de4a3350e84e628c73f1f2b282632b937084
+end 2026-12-23T01:12:06Z

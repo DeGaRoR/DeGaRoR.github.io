@@ -1,0 +1,5 @@
+# bad: [5a71de4a3350e84e628c73f1f2b282632b937084] REALBAND-DRY (WS-425): GATE REALBAND's pa18f and petrel42 rows re-taken for engrows-1's dry engine masses
+# good: [8dec759d69ab53a0ca2d5745bd10ef3e4429c302] Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off swing, * Pilot; tools only)
+git bisect start '--first-parent' '5a71de4a3350e84e628c73f1f2b282632b937084' '8dec759d69ab53a0ca2d5745bd10ef3e4429c302'
+# bad: [579fb232f62113cce0a2ee6207a11171e43aea23] hp-test-3: GATE POD bytes re-blessed on the cut tree
+git bisect bad 579fb232f62113cce0a2ee6207a11171e43aea23
