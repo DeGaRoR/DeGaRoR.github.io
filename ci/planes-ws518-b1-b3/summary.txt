@@ -1,4 +1,4 @@
-IN PROGRESS — JOB planes-ws518-b1 batch 3, ref 212015fd840ef0dfc7a92f7be92c7afc028c462a. 67 PENDING (rows = gates and shards; part B = the 3 DERIVED shards re-run alone).
+IN PROGRESS — JOB planes-ws518-b1 batch 3, ref 212015fd840ef0dfc7a92f7be92c7afc028c462a. 66 PENDING, 3 PASS (rows = gates and shards; part B = the 3 DERIVED shards re-run alone).
 Verdict = each gate's / shard's own GATE line. THROW, kill or missing GATE line = NO VERDICT; timeout = CUT.
 
 gate/shard                | verdict | its own GATE line
@@ -46,7 +46,9 @@ PERFBENCH                 | PENDING | (no section in run.log)
 PHONEFX                   | PENDING | (no section in run.log)
 PHONETRIP                 | PENDING | (no section in run.log)
 PILLAR                    | PENDING | (no section in run.log)
-PILOT                     | PENDING | (no section in run.log)
+PILOT/0 of 3              | PASS | GATE PILOT: PASS
+PILOT/1 of 3              | PASS | GATE PILOT: PASS
+PILOT/2 of 3              | PASS | GATE PILOT: PASS
 PILOTCANFLY               | PENDING | (no section in run.log)
 PLANEFICHE                | PENDING | (no section in run.log)
 PLANELISTS                | PENDING | (no section in run.log)
@@ -75,4 +77,4 @@ DERIVED/17 of 18 (part B) | PENDING | (not run yet)
 (none)
 
 ==== totals ====
-PENDING: 67  (67 rows)
+PENDING: 66, PASS: 3  (69 rows)
