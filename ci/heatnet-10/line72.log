@@ -1,0 +1,21 @@
+$ GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AERO,PAGERIG,FLEX,LOAD,WINGFLEX,LINKFLEX
+start 2026-12-23T18:24:50Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
+[run_gates] 0/8 jobs done · running WINGFLEX 30 s, LINKFLEX 30 s
+[run_gates] 0/8 jobs done · running WINGFLEX 60 s, LINKFLEX 60 s
+[run_gates] 0/8 jobs done · running WINGFLEX 90 s, LINKFLEX 90 s
+[run_gates] 0/8 jobs done · running WINGFLEX 120 s, LINKFLEX 120 s
+[run_gates] 0/8 jobs done · running WINGFLEX 150 s, LINKFLEX 150 s
+[run_gates] 0/8 jobs done · running WINGFLEX 180 s, LINKFLEX 180 s
+[run_gates] 0/8 jobs done · running WINGFLEX 210 s, LINKFLEX 210 s
+[run_gates] 0/8 jobs done · running WINGFLEX 240 s, LINKFLEX 240 s
+[run_gates] 0/8 jobs done · running WINGFLEX 270 s, LINKFLEX 270 s
+[run_gates] 1/8 jobs done · running WINGFLEX 300 s, FLEX/0 13 s
+[run_gates] 2/8 jobs done · running FLEX/0 43 s, FLEX/1 21 s
+[run_gates] 2/8 jobs done · running FLEX/0 73 s, FLEX/1 51 s
+[run_gates] 2/8 jobs done · running FLEX/0 103 s, FLEX/1 81 s
+[run_gates] 2/8 jobs done · running FLEX/0 133 s, FLEX/1 111 s
+[run_gates] 3/8 jobs done · running FLEX/0 163 s, FLEX/2 21 s
+[run_gates] 4/8 jobs done · running FLEX/2 51 s, LOAD 23 s
+[run_gates] 4/8 jobs done · running FLEX/2 81 s, LOAD 53 s
+[run_gates] 4/8 jobs done · running FLEX/2 111 s, LOAD 83 s
+[run_gates] 4/8 jobs done · running FLEX/2 141 s, LOAD 114 s

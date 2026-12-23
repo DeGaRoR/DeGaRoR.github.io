@@ -1035,12 +1035,12 @@ BIOME            line71  PASS
     GATE BIOME: PASS
 SETTLE           line71  PASS
     GATE SETTLE: PASS
-AERO             line72  PENDING
-PAGERIG          line72  PENDING
-FLEX             line72  PENDING
-LOAD             line72  PENDING
-WINGFLEX         line72  PENDING
-LINKFLEX         line72  PENDING
+AERO             line72  PENDING (line running)
+PAGERIG          line72  PENDING (line running)
+FLEX             line72  PENDING (line running)
+LOAD             line72  PENDING (line running)
+WINGFLEX         line72  PENDING (line running)
+LINKFLEX         line72  PENDING (line running)
 MOUNT            line73  PENDING
 ENGCONFIG        line73  PENDING
 ENGDRAWN         line73  PENDING
