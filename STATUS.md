@@ -1,10 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T13:23:56Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.38 1.46 2.08
+- State: ALIVE. Updated: 2026-12-23T13:24:05Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.40 1.46 2.08
 
 ## Running now (here)
-- On helper session_01RorUqJJabyvFBURAMmjCsd now: the probe-library change (Deform, on A0\'s ask: the game\'s control laws or frozen controls by default; own loop only on --ownloop, labelled OWN LOOP), then deform-launch (corrected 13:18Z: F 5dc4e9eb71, items 1-6) (Deform, 12:57Z; out claude/ci-results-deform-launch), then deform-camel (out claude/ci-results-deform-camel), then deform-stabtie.
+- On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-launch (corrected 13:18Z: F 5dc4e9eb71, items 1-6) (Deform, 12:57Z; out claude/ci-results-deform-launch), then deform-camel (out claude/ci-results-deform-camel), then deform-stabtie.
 - On helper session_01RorUqJ2pa4ZE6sZbqs1P7u now: pl-fly-23 (FLYTANK --stills, 03dd75496).
 - On helper session_01RorUqJLK2c1n6R521EN6BW (woken 11:47Z): reds-pmbis-1 (* A0 REDS, 11:46Z: a bisect of PILOTMATRIX's six Cub HOME regressions, 3e2602e8f -> 30bc6dbc9, ~15 steps x ~13 min; out claude/ci-results-reds-pmbis-1). p_pm.sh is checked: PILOTMATRIX alone, node only, pushes nothing.
 - On helper session_01RorUqGLRg22DZq2PMkgAmy (woken 12:18Z): pl-prelink-4 (e986283ee), pl-prelink-5 (55b941c15) (* Perf Lead, 12:15Z), then pl-prelink-7 (1a2af77a5, now pushed; it replaces pl-prelink-6; 12:25Z). PROGRAMS SKIPPED-BROWSER; GROUNDPRELINK and HWCOV checked node-only.
@@ -16,7 +16,7 @@
 - OOM 04:51Z and 04:55Z on this box: the kernel killed two node processes (7.7 GB and 8.2 GB) inside pl-labdrag-g2's card run_gates (ROUNDTRIP, PARKED and ENGUNITS were running then; jobs=2). The gates they belonged to will read NO VERDICT; I re-run those alone after the batch.
 - RESTART 03:02Z: the container restarted again (uptime 0) while I was inside a turn, polling. pl-rufus-2 had already finished (its logs were complete); summary written by hand. Lanes restarted 03:06Z: LD (pl-labdrag-g2) is running now, then PL2.
 - RECLAIM 01:24Z (MY MISTAKE): I ended my turn at ~01:14Z with lanes running, and the container was reclaimed ~10 min later (uptime 0, every process gone, files kept). Lost: deform-settle-a's master side at 4/14 (the card side was complete and is saved). Restarted 01:27Z: laneT3m (the master side only, a re-run in the same worktree), then laneLD (pl-labdrag-g2), then lanePL2. From now on I stay in the turn and poll while anything runs.
-- QUEUE ORDER NOW (10:46Z), here: pl-fly-18 (base part, then ROUNDTRIP alone), then the join gates PART 2 of deform-monomain / deform-tipfloat. Helpers: see the two "On helper" lines.
+- QUEUE ORDER NOW (10:46Z), here: pl-fly-18 (base part, then ROUNDTRIP alone), then the join gates PART 2 of deform-monomain / deform-tipfloat. Helpers: see the "On helper" lines.
 - pl-labdrag-g2 SCOPE, my call: the job says the node gates of the whole battery on 584b96ced and on master. The node part of the battery is 451 gates, and run_gates' own walls for 276 of them sum to 26 h serial. Two sides at jobs=2 cannot finish by 12:00. The diff is _cage_ui.js (the drag budget) + the new LABMOUSE gate, so I run the 38 node gates whose own file drives the editor drag/CAGE_UI (AUDIO,BOOMBOX,UISMOKE,CTXRESTORE,PHONEFX,PHONETRIP,PHONELAND,LABMOUSE,BATTPLACE,BACKGUARD,FRAMECOST,ROUNDTRIP,ROLLANIM,CARDDRAG,BUILD,SKINMAT,TAILSKIN,LIVERY,WEATHER,CABINLAMP,EDBUGS,INSTANT,INSTANTREL,DERIVED,NACLAG,WINGROWS,OPENORDER,CREWLOAD,FLOATKIT,SAVE,ENGUNITS,PARKED,STORAGE,STORY,TANKMOUNT,GPSFACE,HANDLE,FIT; about 3.6 h serial), on both sides. First the probes: labmouse, labmouse --selftest, instant lite/held/plain, each on both refs. SKIPPED-BROWSER in that set: PHONETAP, FLOATDUP, GARAGEBUGS, PRECISE, GARAGETAPS, SHEETWORKER. Say if the full battery is wanted after the release.
 - reds-ws189-5m-1 (419e47b2d [build], 12 gates + V0 sweep) then reds-ws189-5b-1 (7187fb26c, 12 gates, + a 5m vs 5b table): HANDED at 00:18Z to my existing idle helper (deform-ws189-2 MASTER side helper; no new spawn), one after the other -> claude/ci-results-reds-ws189-5m-1, claude/ci-results-reds-ws189-5b-1
 - lane T3: deform-settle-a (card b718b8661 vs master 8dec759d6) running since 23:50Z, alone; then PL2 (openorder-2, genfuel-4); then the join gates.
