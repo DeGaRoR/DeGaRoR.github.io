@@ -40,3 +40,40 @@ FAIL rows with their detail (the lines after each up to the next ok/FAIL row), p
       FAIL index.html names career_core.2356fa2b.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
   STORYPACK:
       FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
+
+TABLE by gate: a1 (claude/planes-ws551-1 cbd314a6f) vs m1 (master 8dec759d6); verdicts from each gate's own GATE line ("(alone)": the rerun alone after no GATE line in the batch)
+  gate           a1                                       m1
+  REFBLOCK       PASS                                     PASS
+  REF            PASS                                     PASS
+  REFLOCK        PASS                                     PASS
+  DRAFTING       PASS                                     PASS
+  STORY          PASS                                     PASS
+  STORYPACK      FAIL                                     FAIL
+  TUTORLOCK      PASS                                     PASS
+  TUTORFLY       PASS                                     PASS
+  TUTORWALK      PASS                                     PASS
+  STORAGE        PASS                                     PASS
+  STOREDRAW      PASS                                     PASS
+  STORESPOT      PASS                                     PASS
+  UISMOKE        PASS                                     PASS
+  CANDIDATES     PASS                                     PASS
+  FLEET          PASS                                     PASS
+  GARAGEFIRST    PASS                                     PASS
+  GARAGEBUGS     PASS                                     PASS
+  PHONETAP       FAIL (2)                                 FAIL (2)
+  PHONEBENCH     PASS                                     PASS
+  PHONELAND      PASS                                     PASS
+  PHONETRIP      PASS                                     PASS
+  CTXRESTORE     PASS                                     PASS
+  BOOT           PASS                                     PASS
+  MEDIA          FAIL                                     PASS   <- differs
+  COMMITHYGIENE  PASS                                     PASS
+  BUILT          PASS                                     PASS
+
+For each red on either side, the FAIL lines that differ (word for word, whitespace squeezed):
+  STORYPACK: a1 FAIL | m1 FAIL
+    (the same FAIL lines on both sides: 1)
+  PHONETAP: a1 FAIL (2) | m1 FAIL (2)
+    (the same FAIL lines on both sides: 0)
+  MEDIA: a1 FAIL | m1 PASS
+    a1 only: FAIL index.html names career_core.2356fa2b.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
