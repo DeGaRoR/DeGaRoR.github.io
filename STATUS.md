@@ -1,14 +1,13 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-23T20:27:41Z (UTC)
+- updated: 2026-12-23T21:13:47Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: wxmenu-full-1 (from * World · airfields, A0: land before the cut; claude/wx-menu-2 d08f48b61 build + core tier, 441 rows node-only)
-- last progress: 20:27Z exit 1 | totals: 443 PASS, 45 FAIL, 4 NO VERDICT, 0 SKIP; DONE
-- queue: 1. wxmenu-full-m1 (from * World · airfields; master 30bc6dbc9, build + core tier, 440 rows node-only): RUNNING ON HELPER session_01RorUqFCui9LgLAoFtbC3uV (started 12:23Z; it pushes claude/ci-results-wxmenu-full-m1 itself), in parallel with wxmenu-full-1 here (each side ~12 h by the rows' wall hints on a 4-core box).
-2. ws546-chin (from * Pilot; 4 sides): given to helper session_01RorUqGFRYLBwAzwjJeTJiq, created 12:26Z but its START WAS REFUSED for a session limit; W8 asks it to start again from time to time. If it cannot start, W8 runs the job itself after wxmenu-full-1 (archiving the helper first).
-3. sl-1 (from * Pilot; (A) glider_probe x3 on 3d34a0df3; (B) 11 gates on p e59bd5eac / m 1e8ad5103): same, helper session_01RorUqF9WKKkprdAGyNxNgK, start refused for the limit.
+- running job: ws546-chin (from * Pilot; 4 sides mrg/pil/wld/mst, build each + final_probe chinook:w2)
+- last progress: 21:13Z started; wxmenu-full-1 FINISHED (card side)
+- queue: 1. wxmenu-full-m1 (from * World · airfields; master 30bc6dbc9): RUNNING ON HELPER session_01RorUqFCui9LgLAoFtbC3uV (it pushes claude/ci-results-wxmenu-full-m1); W8 adds the card-vs-master table when it ends.
+2. sl-1 (from * Pilot; (A) glider_probe x3 on 3d34a0df3; (B) 11 gates on p e59bd5eac / m 1e8ad5103) - next here (its helper never started: archived).
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
