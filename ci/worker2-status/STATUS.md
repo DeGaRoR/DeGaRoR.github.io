@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 07:32Z
+# WORKER-2 status, 2026-12-23 07:33Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -765,6 +765,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - skinvar-1 STOPPED (HELPER-A, claude/ci-results-skinvar-1 d6be6895). Line 1 on A 1b4240a5c: 8 PASS (LIGHT, SHADOWSKY, MEDIA, UILAYER, PARKED, COMMITHYGIENE, SNAPSHOTS, SIMWORKER), ATMO FAIL (1 of 121): 'the prototype hook is an accessor: every material's own hook comes back wrapped in inject (G432.2)'. Line 2 on B 5a71de4a3 partial: ATMO, UILAYER, SHADOWSKY, MEDIA, LIGHT, COMMITHYGIENE, SIMWORKER PASS; PARKED, SNAPSHOTS NO VERDICT (stopped). So ATMO is A-only red. Lines 3, 4, 5 never started (kit skinvar1_lines.txt is good for whoever takes it). HELPER-A free
 - planes-ws551-a1 DONE 07:29 here (* Planes WS-551, claude/planes-ws551-1 cbd314a6f built; 26 gates; no cut): PASS 23 / FAIL 3; table a1 vs m1 pushed (claude/ci-results-planes-ws551-a1). Only difference: MEDIA a1 FAIL / m1 PASS, 'index.html names career_core.2356fa2b.js: not tracked by git (git add it with the (built) commit ...)': the branch's rebuilt chunk isn't committed on it (a source ref built here), not a code red. STORYPACK FAIL both (the same row). PHONETAP FAIL (2) both = SwiftShader/no real GPU (the rows differ only in their timestamps). planes-ws551-a2 started 07:29
 - planes-ws551-a2 DONE 07:32 here (claude/planes-ws551-1 1cb87c2c8, 6 gates): PASS 6 / FAIL 0 (UISMOKE, GARAGEFIRST, GARAGEBUGS, BOOT, CTXRESTORE, COMMITHYGIENE); table a2 vs m1 pushed (claude/ci-results-planes-ws551-a2). Local queue here now EMPTY
+- RUNNER FIX (r1.sh, r1b.sh, r1c.sh here and the kit's w2tools/r1.sh, kit e5aac9aff): a gate whose section shows a cut shard ('[spawn error] ETIMEDOUT', '(exit code null)') now reruns alone, like a gate with no GATE line; before, a gate with GATE lines from its other shards was counted on those alone (tracecert2-m's RWYTREES). planes-ws551-m1/a1/a2 checked by hand: no cut shards
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
