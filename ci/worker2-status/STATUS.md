@@ -1,10 +1,9 @@
-# WORKER-2 status, 2026-12-23 19:30Z
+# WORKER-2 status, 2026-12-23 19:43Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **zones-full-1/L05**, started 18:29Z
-- **reds-ws582-1/D**, started 19:06Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -854,6 +853,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-ws582-1 part B DONE 18:51 (65fdb1745): 15 A/Bs (da62, twinBush, pushPull x none/prop/z/fuel/all). da62: circuit FAILS under every knob (capsized / rejected-takeoff), full stop ok. twinBush: circuit FAILS under every knob (capsized; all = gave-up); full stop ok with prop or fuel, FLARE at 700 s with none or z, GOAROUND with all. pushPull: both FAIL under every knob (null, BASE at 700 s). Part C (skymaster mw5 pittsAlike) STARTED 18:51
 - reds-ws582-1 part C DONE 19:06 (e82880487): skymaster both FAIL under every knob (null, FINAL at 700 s); mw5 and pittsAlike circuit FAIL under every knob (rejected-takeoff), full stop ok. No knob changes any of the 3. Part D (p38 fourEngine + page births flown + END 0) STARTED 19:07
 - 19:30 check: zones-full-1 L05 ended 19:29 (alone reruns going). reds-ws582-1 part D: p38 none/z/fuel ok, prop and all FAIL (null, DOWNWIND at 700 s); fourEngine ok under none/prop/z/fuel; page flights next. HELPER-A 99aa64105 (L11 running). HELPER-D 2dc4522e1 after L14: PASS 43 / FAIL 3 / NV 0: INSTANT FAIL (4 rows differ), LAZY FAIL (1) ('default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it'), TREESHEETS FAIL (P0 'page_rig: a page call took over 150 s': box suspect)
+- reds-ws582-1 DONE 19:43 (03dce4d0b, run.txt ends 'END 0'; 40 ab_*.log, 4 page_fly_*.log, page_birth.json, 4 *_page.json, diffs_page.txt). Part D: p38 ok under none/z/fuel, FAIL under prop and all (null, DOWNWIND at 700 s); fourEngine ok under all 5. Page births flown: da62 circuit FAIL (capsized), twinBush both FAIL (capsized, FLARE at 700 s), c172 ok, p38 ok. Note for * A0 REDS (can't be messaged): page_birth --jobs 2 hangs on this box (twice); --jobs 1 does the 4 specs in ~10 min
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -862,6 +862,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| reds-ws582-1/D | 19:43 | end |  |
 | reds-ws582-1/C | 19:06 | end |  |
 | reds-ws582-1/B | 18:51 | end |  |
 | zones-full-1/L04 | 18:29 | end |  |
