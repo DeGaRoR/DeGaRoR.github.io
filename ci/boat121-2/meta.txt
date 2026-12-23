@@ -9,3 +9,8 @@ side M: build ===== EXIT 0 2026-12-23T03:40:33Z
 side M: 4 shard headers, 4 GATE OPENORDER lines
 side M: end 2026-12-23T04:13:00Z; tree: 
 end: 2026-12-23T04:13:03Z
+step 2: out dir rebuilt from the branch head 417a38fe86
+step 2 start: 2026-12-23T07:25:16Z
+step 2 side B: ref 037a461dbe0ea2fcbbb9133e0203b0654004cf61; HEAD 037a461dbe0ea2fcbbb9133e0203b0654004cf61, checked; 2026-12-23T07:25:17Z
+step 2 side B: build ===== EXIT 0 2026-12-23T07:25:20Z
+step 2 side B: end 2026-12-23T08:06:38Z
