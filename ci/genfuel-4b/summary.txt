@@ -1,0 +1,63 @@
+DONE genfuel-4b: TOW shard 0 x6 one at a time: PERF ok on the branch 3/3, on master 0/3 - timing noise on this cloud box (genfuel-4 had it the other way round); ALTIPORT FAIL on all 6. PC6 CG (branch, 492 L wingRoot): 35.97 % MAC full -> 36.24 % at 0 L (1837.6 -> 1444.1 kg); master (144 L nose) 28.44 % at 1460.2 kg.
+Built files: never committed or pushed by this worker. The branch d2924de53 is built here uncommitted (build 053df0989b42, as in genfuel-4); master 8dec759d6 runs on its committed build (f78a66a730ee).
+
+== Part 1: TOW shard 0, six runs, alternating, one at a time ==
+SHARD SELECTION: run_gates.js offers none (--only takes gate ids; with --jobs=1 a shardAlone gate runs all 3 shards in turn). run_gates spawns a shard as "node <file> --shard=i/N" with cwd flyDiy/tools and env = process.env (tools/run_gates.js ~1799). So each run was that child by hand: "cd flyDiy/tools && node _tow_check.js --shard=0/3", GATES_CORE unset as under --only. Each log carries the shard's own GATE TOW line. A run took 6-8 min. No other node process at any start.
+NOTE: CLOUD-BOX TIMINGS (a shared 4-vCPU container), not the test box. The load average before runs 2-6 (~0.9-1.0) is the previous run's tail (2 s gap); before run 1 it was 0.03.
+The gate's limit: with <= 1.5 x without + 0.3 ms.
+
+run 1 BRANCH  start 2026-12-23T09:33:08Z  nproc 4  loadavg 0.03 0.68 1.46  (limit 8.005 ms; GATE TOW: FAIL; exit 1 end 2026-12-23T09:39:20Z)
+ok   PERF     the glider's frame 5.137 ms without the line, 7.738 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.6 s, 17.1 m/s, 265 m down the slope; to Glider Field (divert Glider Field 603 m, burn 442 m, downwind 182 m, base 99 m, final 64 m); landed OFF it 348 m in, 1.9 m off the centreline, -128 m left (completed)
+
+run 2 MASTER  start 2026-12-23T09:39:23Z  nproc 4  loadavg 0.92 0.91 1.30  (limit 8.093 ms; GATE TOW: FAIL; exit 1 end 2026-12-23T09:46:12Z)
+FAIL PERF     the glider's frame 5.195 ms without the line, 10.079 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+
+run 3 BRANCH  start 2026-12-23T09:46:14Z  nproc 4  loadavg 1.00 0.99 1.18  (limit 10.902 ms; GATE TOW: FAIL; exit 1 end 2026-12-23T09:54:20Z)
+ok   PERF     the glider's frame 7.068 ms without the line, 10.877 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.6 s, 17.1 m/s, 265 m down the slope; to Glider Field (divert Glider Field 603 m, burn 442 m, downwind 182 m, base 99 m, final 64 m); landed OFF it 348 m in, 1.9 m off the centreline, -128 m left (completed)
+
+run 4 MASTER  start 2026-12-23T09:54:22Z  nproc 4  loadavg 0.92 0.98 1.09  (limit 8.947 ms; GATE TOW: FAIL; exit 1 end 2026-12-23T10:01:47Z)
+FAIL PERF     the glider's frame 5.765 ms without the line, 9.966 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+
+run 5 BRANCH  start 2026-12-23T10:01:49Z  nproc 4  loadavg 1.00 1.00 1.05  (limit 7.518 ms; GATE TOW: FAIL; exit 1 end 2026-12-23T10:08:48Z)
+ok   PERF     the glider's frame 4.812 ms without the line, 7.308 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.6 s, 17.1 m/s, 265 m down the slope; to Glider Field (divert Glider Field 603 m, burn 442 m, downwind 182 m, base 99 m, final 64 m); landed OFF it 348 m in, 1.9 m off the centreline, -128 m left (completed)
+
+run 6 MASTER  start 2026-12-23T10:08:50Z  nproc 4  loadavg 1.00 1.00 1.02  (limit 7.428 ms; GATE TOW: FAIL; exit 1 end 2026-12-23T10:15:18Z)
+FAIL PERF     the glider's frame 4.752 ms without the line, 7.519 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+
+PERF in short (without -> with, ms): 1 B 5.137->7.738 ok; 2 M 5.195->10.079 FAIL; 3 B 7.068->10.877 ok; 4 M 5.765->9.966 FAIL; 5 B 4.812->7.308 ok; 6 M 4.752->7.519 FAIL
+genfuel-4 (--jobs=2, all gates at once): branch 4.389->8.618 FAIL, master 5.402->6.618 ok. Here master is red 3/3 and the branch green 3/3: the row does not tell the two sides apart on this box. ALTIPORT is red on all six runs, and its numbers repeat exactly run to run on each side.
+
+== PC6 CG ==
+Method (tools/cgtab.js here; the fueltab method of genfuel-4): tools/_load_build.js loadBuild("tools/fixtures/test_copies/pc6_skis.json"), FLYDIY_JOIN_NOCACHE=1, buildGen -> resolved spec S. Each level goes through the game's own door genSpecAtFuel(S, litres) (src/core/64_gen_build.js:1040: every vessel scaled, design capacity and fuel.designL kept, so the airframe is the same at every level), then genShakedown(buildGen(cs)): mass, cgX, cBar, xLEmac. CG %% MAC = (cgX - xLEmac)/cBar = genShakedown's envelope.cgPct (64_gen_build.js:955-957, 988) = the garage readout (src/viewer/app.js:16164). The two agree to the digit. Fuel kg = makeSim(def).fuel.kg. Loading as drawn: 1 occupant of 8 seats. (GATE WEIGHT computes no CG: it bands empty weights only. The bench and the fiche use genShakedown.)
+
+BRANCH d2924de53, one wingRoot vessel of 492 L:
+  fuel %   litres   fuel kg    mass kg    cgX m    CG % MAC
+    100    492.0     393.6    1837.65    1.100     35.97
+     75    369.0     295.2    1739.25    1.101     36.03
+     50    246.0     196.8    1640.85    1.102     36.09
+     25    123.0      98.4    1542.45    1.104     36.16
+      0      0.0       0.0    1444.05    1.105     36.24
+  (0 % is 0 L at all.) Empty-weight CG (cgEmptyX) 1.098 m at every level.
+  The game's W&B corners at 100 %: solo · full fuel 1837.7 kg 35.97 %; solo · reserves 1503.1 kg 36.19 %; full cabin · full fuel 2397.7 kg 45.37 %; full cabin · reserves 2063.1 kg 47.05 %
+
+THE GAME'S MAC: length cBar = 1.910 m. Leading edge (xLEmac) x = 0.413 m in the card frame = 0.000 m aft of the wing's root leading edge.
+  For a monoplane the game puts the % MAC datum at wings[0].xLE, the ROOT leading edge (src/core/62_gen_aero.js:2348). It never moves it out to the MAC station. This wing is rectangular and unswept (chord 1.910 m, taper 1, sweep 0 deg, span 15.87 m), so cBar = chord and the true MAC LE = the root LE. The datum is exact for this card; on a tapered or swept wing it would not be.
+  Card frame = the frame the body bays' "along" uses: master's nose tank has along -0.274 and comes out at -0.282 from its CG sheets.
+THE TANK'S x: 1.082 m in the card frame = 0.669 m aft of the root LE = 35.0 % MAC, from the game's sheets: (m100*cg100 - m0*cg0)/(m100 - m0).
+  WHY "along" WAS NULL: along is a BODY bay's station. A wing bay has none. wingRoot is placed by span fraction (GEN_BAYS.wingRoot span [0.12, 0.55], src/core/60c_gen_energy.js:411; genBayResolve zFrac = mid-span), and its kilos are billed on the wing spar nodes there (wingPair(frac), 61_gen_frame.js; frac = v.along if set, else 0 for a root bay). The vessel keeps an along key set to null, and fueltab printed that as it was. The tank sits about on the spar line, 1 %% MAC ahead of the as-drawn CG, so fuel barely moves the CG (35.97 -> 36.24 %%).
+
+MASTER 8dec759d6. Its card says 1257 L "wing"; the game loads it as one nose vessel of 144 L, along -0.274:
+  fuel %   litres   fuel kg    mass kg    cgX m    CG % MAC
+    100    144.0     115.2    1460.24    0.956     28.44
+      0      0.0       0.0    1345.05    1.062     33.96
+  Same MAC (cBar 1.910, xLEmac 0.413). Empty-weight CG 1.050 m. Tank x -0.282 m (from the sheets). Corners at 100 %: solo · full fuel 1460.2 kg 28.44 %; solo · reserves 1362.3 kg 33.07 %; full cabin · full fuel 2020.2 kg 41.69 %; full cabin · reserves 1922.3 kg 45.64 %
+  NOTE: at 0 L the branch weighs 1444.05 kg against master's 1345.05 (+99.0 kg), and its empty-weight CG is 1.098 against 1.050. Not fuel (0 L on both). My reading, not checked line by line: tank shell, plumbing and gauge, all sized off the design fuel (492 L vs 144 L), which genSpecAtFuel keeps.
+
+Files: tow_<n>_<side>.log (the six runs, whole), cg_branch.json/.log, cg_master.json/.log, tools/cgtab.js, meta.txt.
+Incident, for the record: after the six runs, a shell slip of mine started one more "node _tow_check.js --shard=0/3", in the session's main checkout (not either worktree). I killed it about 2 min in, before any verdict. Its only trace was an ignored .joincache file, which I removed. No result above comes from it.

@@ -1,0 +1,130 @@
+{
+ "loadErrors": [],
+ "fuelSpec": {
+  "litres": 492,
+  "tank": "wing"
+ },
+ "vessels": [
+  {
+   "bay": "wingRoot",
+   "capacity": 492,
+   "along": null,
+   "keys": "bay capacity along lv rot form dims finish hue tint _pair _res"
+  }
+ ],
+ "wing0": {
+  "xLE": 0.413,
+  "chord": 1.91,
+  "taper": 1,
+  "sweep": 0,
+  "span": 15.87,
+  "sweepEff": 0
+ },
+ "seats": 8,
+ "occupantsDrawn": 1,
+ "cabin": {
+  "pilots": 1,
+  "pax": 0
+ },
+ "levels": [
+  {
+   "frac": 1,
+   "litres": 492,
+   "fuelKg": 393.6,
+   "mass": 1837.65,
+   "cgX": 1.1,
+   "cBar": 1.91,
+   "xLEmac": 0.413,
+   "xAC": null,
+   "cgPct": 35.973,
+   "envCgPct": 35.973,
+   "cgEmptyX": 1.098,
+   "corners": [
+    {
+     "label": "solo · full fuel",
+     "litres": 492,
+     "mass": 1837.65,
+     "cgPct": 35.973
+    },
+    {
+     "label": "solo · reserves",
+     "litres": 73.8,
+     "mass": 1503.09,
+     "cgPct": 36.189
+    },
+    {
+     "label": "full cabin · full fuel",
+     "litres": 492,
+     "mass": 2397.65,
+     "cgPct": 45.372
+    },
+    {
+     "label": "full cabin · reserves",
+     "litres": 73.8,
+     "mass": 2063.09,
+     "cgPct": 47.054
+    }
+   ]
+  },
+  {
+   "frac": 0.75,
+   "litres": 369,
+   "fuelKg": 295.2,
+   "mass": 1739.25,
+   "cgX": 1.101,
+   "cBar": 1.91,
+   "xLEmac": 0.413,
+   "xAC": null,
+   "cgPct": 36.028,
+   "envCgPct": 36.028,
+   "cgEmptyX": 1.098
+  },
+  {
+   "frac": 0.5,
+   "litres": 246,
+   "fuelKg": 196.8,
+   "mass": 1640.85,
+   "cgX": 1.102,
+   "cBar": 1.91,
+   "xLEmac": 0.413,
+   "xAC": null,
+   "cgPct": 36.089,
+   "envCgPct": 36.089,
+   "cgEmptyX": 1.098
+  },
+  {
+   "frac": 0.25,
+   "litres": 123,
+   "fuelKg": 98.4,
+   "mass": 1542.45,
+   "cgX": 1.104,
+   "cBar": 1.91,
+   "xLEmac": 0.413,
+   "xAC": null,
+   "cgPct": 36.159,
+   "envCgPct": 36.159,
+   "cgEmptyX": 1.098
+  },
+  {
+   "frac": 0,
+   "litres": 0,
+   "fuelKg": 0,
+   "mass": 1444.05,
+   "cgX": 1.105,
+   "cBar": 1.91,
+   "xLEmac": 0.413,
+   "xAC": null,
+   "cgPct": 36.238,
+   "envCgPct": 36.238,
+   "cgEmptyX": 1.098
+  }
+ ],
+ "tankX": 1.082,
+ "mac": {
+  "cBar": null,
+  "xAC": null,
+  "xLEmacGame": null,
+  "xLEmacTrue": null,
+  "trueLEaftOfRootLE": null
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "loadErrors": [],
+ "fuelSpec": {
+  "litres": 144,
+  "tank": "nose"
+ },
+ "vessels": [
+  {
+   "bay": "nose",
+   "capacity": 144,
+   "along": -0.274,
+   "keys": "bay capacity along lv rot form dims finish hue tint fit _pair _res"
+  }
+ ],
+ "wing0": {
+  "xLE": 0.413,
+  "chord": 1.91,
+  "taper": 1,
+  "sweep": 0,
+  "span": 15.87,
+  "sweepEff": 0
+ },
+ "seats": 8,
+ "occupantsDrawn": 1,
+ "cabin": {
+  "pilots": 1,
+  "pax": 0
+ },
+ "levels": [
+  {
+   "frac": 1,
+   "litres": 144,
+   "fuelKg": 115.2,
+   "mass": 1460.245,
+   "cgX": 0.956,
+   "cBar": 1.91,
+   "xLEmac": 0.413,
+   "xAC": null,
+   "cgPct": 28.443,
+   "envCgPct": 28.443,
+   "cgEmptyX": 1.05,
+   "corners": [
+    {
+     "label": "solo · full fuel",
+     "litres": 144,
+     "mass": 1460.245,
+     "cgPct": 28.443
+    },
+    {
+     "label": "solo · reserves",
+     "litres": 21.6,
+     "mass": 1362.325,
+     "cgPct": 33.072
+    },
+    {
+     "label": "full cabin · full fuel",
+     "litres": 144,
+     "mass": 2020.245,
+     "cgPct": 41.685
+    },
+    {
+     "label": "full cabin · reserves",
+     "litres": 21.6,
+     "mass": 1922.325,
+     "cgPct": 45.64
+    }
+   ]
+  },
+  {
+   "frac": 0,
+   "litres": 0,
+   "fuelKg": 0,
+   "mass": 1345.045,
+   "cgX": 1.062,
+   "cBar": 1.91,
+   "xLEmac": 0.413,
+   "xAC": null,
+   "cgPct": 33.959,
+   "envCgPct": 33.959,
+   "cgEmptyX": 1.05
+  }
+ ],
+ "tankX": -0.282,
+ "mac": {
+  "cBar": null,
+  "xAC": null,
+  "xLEmacGame": null,
+  "xLEmacTrue": null,
+  "trueLEaftOfRootLE": null
+ }
+}
