@@ -1044,32 +1044,62 @@
  {
   "id": "WEIGHT",
   "line": 17,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WEIGHT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DRAG",
   "line": 17,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DRAG: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "BIPLANE",
   "line": 17,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE BIPLANE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "MASS",
   "line": 17,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE MASS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "TREE",
   "line": 17,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE TREE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SKIN",
   "line": 17,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SKIN: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "UISMOKE",

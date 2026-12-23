@@ -1,4 +1,4 @@
-COUNTS 85 PASS / 11 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 347 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 91 PASS / 11 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 341 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -258,12 +258,18 @@ DEFAULT          line16  PASS
     GATE DEFAULT: PASS
 HONEST           line16  PASS
     GATE HONEST: PASS
-WEIGHT           line17  PENDING
-DRAG             line17  PENDING
-BIPLANE          line17  PENDING
-MASS             line17  PENDING
-TREE             line17  PENDING
-SKIN             line17  PENDING
+WEIGHT           line17  PASS
+    GATE WEIGHT: PASS
+DRAG             line17  PASS
+    GATE DRAG: PASS
+BIPLANE          line17  PASS
+    GATE BIPLANE: PASS
+MASS             line17  PASS
+    GATE MASS: PASS
+TREE             line17  PASS
+    GATE TREE: PASS
+SKIN             line17  PASS
+    GATE SKIN: PASS
 UISMOKE          line18  PENDING
 UISMOKE-PHONE    line18  PENDING
 UISMOKE-PHONEFLY line18  PENDING
