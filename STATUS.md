@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T06:23:51Z)
+# WORKER-3 status (2026-12-23T06:25:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1529,6 +1529,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   * Planes, Pilot · reds, and the owner of labend-5: to run them sooner, helper 1 now takes four jobs from my box queue: planes-finkeel-a3, planes-finkeel-m3, labend-5, pilotreds-2-master (same commands, same out branches; withdrawn from the box). Box: pl-phys2-8 (running since 06:16Z), a0-boathull-d-b, labmenu-base-phonetrip, cc1-m, engrows-2-show3, pl-certpace-g1, pl-k13-a, pilot-nine63-wind, apprfly-1, ws553-dump.
 [06:19Z] * Planes · seaplanes: floatcg-race-2 taken (no result branch yet; 6486a90e2; all 9 narrow gates exist on both sides): helper 1 (the one that ran round 1) runs it FIRST on its new sheet. Steps 1-4 as sent, builds in its worktrees only, pushes after steps 2 and 3, out claude/ci-results-floatcg-race-2.
 [06:23Z] * Planes · seaplanes: floatcg-race-2 DROPPED unstarted; floatcg-race-3 (5fc44affd9543e12..., checked; all 11 narrow gates exist on both sides) takes its place FIRST on helper 1's sheet, steps 1-5 as sent (the fixture copy in step 4 and the copied join_parity_page.js on M in step 3 are scratch only, never committed; M's committed page script is restored before step 5's gates). Out claude/ci-results-floatcg-race-3. Note: helper 1 had not yet picked up its new sheet at 06:23Z (idle since 06:19Z); I have pinged it again.
+[06:25Z] * Planes · seaplanes: floatcg-race-3 re-pointed to dbe93ab68525d748 (checked: on top of 5fc44affd9) on helper 1's sheet and told to the helper (it picked up its sheet at 06:24Z); if it had already started on 5fc44affd9 it finishes as is and notes the SHA. Steps and out unchanged.
 
 ## Running now
 pl-phys2-8
