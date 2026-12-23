@@ -117,12 +117,14 @@
   function tryOnce(url) {
     return new Promise((resolve, reject) => {
       const AC = typeof AbortController === 'function' ? new AbortController() : null;
-      let last = qNow(), done = false, reader = null, timer = 0;
+      let last = qNow(), done = false, heard = false, reader = null, timer = 0;
       QS.open++;
-      const settle = (ok, v) => { if (done) return; done = true; QS.open--; if (timer) clearTimeout(timer); (ok ? resolve : reject)(v); };
+      const settle = (ok, v) => { if (done) return; done = true; if (!heard) QS.open--; if (timer) clearTimeout(timer); (ok ? resolve : reject)(v); };
+      // the network's part over (every byte read): the clock stops - a .gz.bin's decode after it is no silence
+      const over = () => { if (heard) return; heard = true; QS.open--; if (timer) { clearTimeout(timer); timer = 0; } };
       const bytes = () => { last = QS.door = qNow(); };
       const check = () => {
-        timer = 0; if (done) return;
+        timer = 0; if (done || heard) return;
         const idle = qNow() - Math.max(last, QS.door);
         if (idle >= QUIET_MS && !hidden()) {
           QS.silent++;
@@ -145,13 +147,14 @@
           throw new Error('asset fetch: no DecompressionStream here for ' + url);
         const B = r.body;
         // no reader (a stub, a body-less answer): read whole, as before
-        if (!B || typeof B.getReader !== 'function') { QS.whole++; return r.arrayBuffer().then(b => (gz ? gunzip(new Uint8Array(b)) : b)); }
+        if (!B || typeof B.getReader !== 'function') { QS.whole++; return r.arrayBuffer().then(b => { over(); return gz ? gunzip(new Uint8Array(b)) : b; }); }
         QS.read++;
         reader = B.getReader();
         const parts = []; let n = 0;
         const pump = () => reader.read().then(c => {
           if (done) return null;
           if (c.done) {
+            over();
             let raw;
             if (parts.length === 1) raw = parts[0];
             else { raw = new Uint8Array(n); let o = 0; for (const q of parts) { raw.set(q, o); o += q.length; } }

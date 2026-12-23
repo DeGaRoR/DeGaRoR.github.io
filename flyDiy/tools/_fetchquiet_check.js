@@ -118,10 +118,10 @@ const BYTES = new Uint8Array(200000).map((_, i) => (i * 7919) & 255);
   // 6. a hidden page fails nothing
   { const P = page(); let n = 0; P.doc.hidden = true; P.set((u, opt) => (++n === 1 ? held(opt) : streamed(P, BYTES, {}, opt)));
     const p = P.ctx.ASSET_FETCH_FRESH(U);
-    const r0 = await P.drive(p, 60000);
+    const r0 = await P.drive(p, 60000), n0 = n;
     P.doc.hidden = false;
     const r = await P.drive(p);
-    ok(r0.pending && n === 1 && r.ok && same(r.v, BYTES) && n === 2 && r.t <= 60000 + 15500, '6 a hidden page fails nothing (60 s held: ' + (r0.pending ? 'still pending' : 'settled') + '); shown again, the held try fails and the next delivers at ' + r.t + ' ms'); }
+    ok(r0.pending && n0 === 1 && r.ok && same(r.v, BYTES) && n === 2 && r.t <= 60000 + 15500, '6 a hidden page fails nothing (60 s held: ' + (r0.pending ? 'still pending' : 'settled') + '); shown again, the held try fails and the next delivers at ' + r.t + ' ms'); }
   // 7. an HTTP error: at once, no retry
   { const P = page(); let n = 0; P.set(() => { n++; return Promise.resolve(new Response('', { status: 404 })); });
     const r = await P.drive(P.ctx.ASSET_FETCH(U));
@@ -165,7 +165,7 @@ const BYTES = new Uint8Array(200000).map((_, i) => (i * 7919) & 255);
     const P3 = page(); P3.set(through);
     const r3 = await P3.drive(P3.ctx.ASSET_FETCH('media/geo/chars/nothere.00000000.gz.bin'));
     ok(r1.ok && same(r1.v, want) && P1.Q().read === 1 && P1.Q().silent === 0 && P1.Q().retried === 0 && CS.size === 1,
-       '10 the service worker\'s first load (a miss: the network\'s answer, cached on the way) reads through the reader, bytes identical, no silence, no retry (cached ' + CS.size + ')');
+       '10 the service worker\'s first load (a miss: the network\'s answer, cached on the way) reads through the reader, bytes identical, no silence, no retry (' + (r1.ok ? r1.v.length + ' bytes' : 'rejected ' + (r1.e && r1.e.message)) + ', cached ' + CS.size + ')');
     ok(r2.ok && same(r2.v, want) && P2.Q().read === 1 && P2.Q().silent === 0 && P2.Q().retried === 0 && netN === n0,
        '10 A RELOAD OFFLINE: the cache\'s stored Response reads through the reader, bytes identical, no silence, no retry (' + (r2.ok ? r2.v.length + ' bytes' : 'rejected ' + (r2.e && r2.e.message)) + ', network asked ' + (netN - n0) + ' times)');
     ok(!r3.ok && r3.t === 0 && P3.Q().retried === 0 && /Failed to fetch/.test(String(r3.e && r3.e.message)), '10 offline with nothing cached: the network\'s error at once, no retry, as before (' + (r3.e && r3.e.message) + ')'); }
