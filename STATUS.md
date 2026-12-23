@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T00:20:52Z (UTC)
+- updated: 2026-12-23T00:21:15Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none
-- last progress: 2026-12-23T00:20:52Z a0-cut3-2 finished
+- running: a0-3b-flips (* A0 Assist, PRIORITY; 5a71de4a3; alone)
+- last progress: 2026-12-23T00:21:15Z a0-cut3-2 restored + DONE (14 red, all red on the base); flips running; the disk-full false STOPs re-queued
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut3-2 (* A0 Assist, cut 3; 1bcac9b09; 26 lines; 4 browser + 6 timing gates SKIPPED, HITBOX among them) since 18:37Z, HERE (no helper got it in time).
@@ -43,6 +43,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - a0-hp3b-bw2 (* A0 Assist; fc45f5987, HEAD checked): DONE 00:16Z. BUILT PASS, COMMITHYGIENE PASS (each its own GATE line) -> claude/ci-results-a0-hp3b-bw2
 - a0-cut3-2: STOPPED a0-cut3-2: WRONG HEAD after restart (2026-12-23T00:17:54Z) -> claude/ci-results-a0-cut3-2
 - a0-cut3-2: DONE a0-cut3-2 on 1bcac9b09: PASS 99 / FAIL 14 / NO VERDICT 0 / SKIPPED 10 (browser 4, timing 6) of 123; red: STORYPACK,DESIGNSIM,MICRO,REALBAND,DMGDAMP,PREMRASTER,FRAMECOST,TERRAINMATCH,DMGCLUSTERS,LINEUP,DMGSCAR,RADIALDIV,ALTIPORT,TAXICLEAR; rows NOT word for word on the base 8dec759d6: REALBAND (1) -> claude/ci-results-a0-cut3-2
+- a0-cut3-2 (* A0 Assist, cut 3; WORKER-6; 1bcac9b09, HEAD checked; ALONE): DONE (run 18:37Z-00:11Z; comparison 00:20Z). PASS 99 / FAIL 14 / NO VERDICT 0 / SKIPPED 10 (browser 4, timing 6: HITBOX among them) of 123. Red: STORYPACK, DESIGNSIM, MICRO, REALBAND, DMGDAMP, PREMRASTER, FRAMECOST, TERRAINMATCH, DMGCLUSTERS, LINEUP, DMGSCAR, RADIALDIV, ALTIPORT, TAXICLEAR. ALL 14 ALSO FAIL on the base 8dec759d6 (base logs reused from claude/ci-results-a0-hp3-2 etc.), with the same rows word for word, except REALBAND's 1 row: the same 'dc3r moved, the core changed' check with other hashes and numbers. Nothing new on cut 3 in this list -> claude/ci-results-a0-cut3-2
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
@@ -88,3 +89,5 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
   - ACCEPT: SKIPPED-TIMING (_accept_check.js:216, ok(ms < 50) on an hrtime measurement).
   Runs: POD, SKIS, BENCH, FREIGHT, REALBAND, WINGFLEX at --jobs=2; TREECRASH alone; _mist_default_check.js on ours and on the base. Then the red gates on the base 8dec759d6, with the by-row comparison (rows not word for word on the base listed) -> claude/ci-results-a0-3b-flips.
 - 00:16Z DISK FULL at ~00:11Z. Every worktree of a finished job was still kept (10 x 3.8 GB), so a0-cut3-2's base worktree and the worktrees of a0-3b-flips, a0-rt-fix-4 and a0-hp3b-bw1 could not be checked out. Those three were pushed as "STOPPED: WRONG HEAD". That is FALSE: the HEAD check never ran, and no gate ran. FIXED: the old worktrees were removed (35 GB free). The three are RE-QUEUED in the same order (flips first), right after a0-hp3b-bw2 (running, it had disk), and their out branches will be overwritten by the real runs.
+- 00:21Z a0-cut3-2's branch: helper 6f got a container only at ~23:45Z and started a DUPLICATE run at 23:47Z. Its addendum had said not to run once the branch existed, or after 22:00Z, but it says the addendum reached it after it had started. Its pushes (lines 1-9) also blocked WORKER-6's last pushes. 6f was stopped at 00:18Z (runner and gates killed; nothing more pushed). WORKER-6's own complete run was restored on top at 00:20Z, without a force-push: DONE + the base comparison.
+- 00:21Z NOTE for A0 Integration (from 6f): A0 Integration asked 6f directly for a0-skisnow-1. 6f did NOT run it and cannot reply to A0. Nobody has run a0-skisnow-1; send it to WORKER-6 as a job if it is still needed.
