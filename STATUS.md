@@ -1,9 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T00:11:48Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.99 4.11 4.16
+- State: ALIVE. Updated: 2026-12-23T00:12:16Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.25 4.16 4.18
 
 ## Running now (here)
+- reds-ws189-5m-1 (419e47b2d [build], 12 gates + V0 sweep) then reds-ws189-5b-1 (7187fb26c, 12 gates, + a 5m vs 5b table): HANDED at 00:18Z to my existing idle helper (deform-ws189-2 MASTER side helper; no new spawn), one after the other -> claude/ci-results-reds-ws189-5m-1, claude/ci-results-reds-ws189-5b-1
 - ws515-cd (* Pilot) light probes, running since 00:11Z: MF b39d49def --flapless, BF 0917a884c --flapless, B 0917a884c, each built -> claude/ci-results-ws515-cd
 - lane T3: deform-settle-a (card b718b8661 vs master 8dec759d6) running since 23:50Z, alone; then PL2 (openorder-2, genfuel-4); then the join gates.
 - ws534-cabin: the helper STOPPED it cleanly (the draft aborted: island_jolene.json does not round-trip; nothing pushed but claude/ci-results-ws534-cabin). ws534-cabin-b (ref 66cecc206) HANDED to the same helper at 23:41Z -> claude/ci-results-ws534-cabin-b; ws534-cabin-c (ref c5892079d, CORE_MATH fix) HANDED to it at 23:46Z -> claude/ci-results-ws534-cabin-c.
