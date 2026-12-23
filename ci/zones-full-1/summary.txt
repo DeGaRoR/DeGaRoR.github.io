@@ -1,5 +1,5 @@
-RUNNING zones-full-1: 5 of 22 lines in (DERIVED by shard and the master side of the reds after)
-zones-full-1 (* World under A0): world/zones c383342fa (WS-541 zones re-cooked, merged onto master 153f9bd52), built here (never committed); --all as 22 lines of run_gates --jobs=2 (lines.txt) + DERIVED by shard; 5 of 22 lines in
+RUNNING zones-full-1: 6 of 22 lines in (DERIVED by shard and the master side of the reds after)
+zones-full-1 (* World under A0): world/zones c383342fa (WS-541 zones re-cooked, merged onto master 153f9bd52), built here (never committed); --all as 22 lines of run_gates --jobs=2 (lines.txt) + DERIVED by shard; 6 of 22 lines in
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
 L01 NIGHTEXPOSURE  PASS
@@ -97,34 +97,34 @@ L05 PIERS          PASS
 L05 PARKED         NO VERDICT (no GATE line)  | alone again --jobs=1: PASS
 L05 HITBOX         PASS
 L05 MIRROWN        PASS
-L05 RWYTREES       PASS / PASS / PASS / PASS  | alone again --jobs=1: NO VERDICT (CUT)
+L05 RWYTREES       PASS / PASS / PASS / PASS
 L05 FLOATSCLASSIC  PASS
 L05 FLOATSCLASSIC-WATER PASS
 L05 DMGPOD         PASS
 L05 STORY          PASS
 L05 HYDRO          PASS
-L06 INTROSCENE     not run yet
-L06 PACECADENCE    not run yet
-L06 FARSLOTS       not run yet
-L06 PILOTACT       not run yet
-L06 TOW            not run yet
-L06 PROPS          not run yet
-L06 COVERBLOCKS    not run yet
-L06 LOOKS          not run yet
-L06 EDBUGS         not run yet
-L06 COWL           not run yet
-L06 TIPROW         not run yet
-L06 DESIGNCHECK    not run yet
-L06 CREWSEATS      not run yet
-L06 NEWPLANE       not run yet
-L06 PILOTMATRIX    not run yet
-L06 PREMRASTER     not run yet
-L06 PAVEMENT       not run yet
-L06 CERTGATES      not run yet
-L06 TECH           not run yet
-L06 PAGERIG        not run yet
-L06 WINGFLEX       not run yet
-L06 ENGCONFIG      not run yet
+L06 INTROSCENE     PASS
+L06 PACECADENCE    PASS
+L06 FARSLOTS       PASS
+L06 PILOTACT       PASS
+L06 TOW            FAIL / PASS / PASS
+L06 PROPS          PASS
+L06 COVERBLOCKS    PASS
+L06 LOOKS          PASS
+L06 EDBUGS         40 rows, 0 red / PASS
+L06 COWL           PASS
+L06 TIPROW         PASS
+L06 DESIGNCHECK    FAIL
+L06 CREWSEATS      PASS
+L06 NEWPLANE       PASS
+L06 PILOTMATRIX    FAIL (6 regressed)
+L06 PREMRASTER     PASS
+L06 PAVEMENT       PASS
+L06 CERTGATES      PASS
+L06 TECH           PASS
+L06 PAGERIG        PASS
+L06 WINGFLEX       FAIL (3)
+L06 ENGCONFIG      FAIL
 L07 NIGHTVISIBILITY not run yet
 L07 PLOTQUERY      not run yet
 L07 CLOUD          not run yet
@@ -743,3 +743,21 @@ L22 SOFTGPU        not run yet
   MICRO FAIL rows, word for word:
       FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
 == L05.log: ===== LINE 5/22 2026-12-23T18:29:15Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=SCENEDETAIL,ATMO,PHONELAND,DMGMEMBERS,DMGSKIN,PROGRAMS,REALBAND,CARDDRAG,WEATHER,WORKBENCH,BEACON,PIE -> ===== EXIT 1 2026-12-23T19:29:45Z (124 = cut at 6000 s)
+== L06.log: ===== LINE 6/22 2026-12-23T20:10:18Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=INTROSCENE,PACECADENCE,FARSLOTS,PILOTACT,TOW,PROPS,COVERBLOCKS,LOOKS,EDBUGS,COWL,TIPROW,DESIGNCHECK,C -> ===== EXIT 1 2026-12-23T20:47:06Z (124 = cut at 6000 s)
+  TOW FAIL rows, word for word:
+      FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+      FAIL PERF     the glider's frame 3.886 ms without the line, 6.473 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+  DESIGNCHECK FAIL rows, word for word:
+        FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  WINGFLEX FAIL rows, word for word:
+        FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+        FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+        FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+  ENGCONFIG FAIL rows, word for word:
+        FAIL  quad level: never wings-level on the downwind
+        FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+        FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+        FAIL  pushpull  pushPull, 2 x io360_mccauley, 994 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.097 at the worst corner)
+        FAIL  trimotor  tri, 3 x rotax912_warp, 806 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.230 as drawn, 0.148 at the worst corner)
+        FAIL  four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner)
+        FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
