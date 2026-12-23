@@ -6,3 +6,4 @@ c956af2e7 exit 1 | 2026-12-07 hotfix 72-75 (built)
 6aea17392 exit 1 | 2026-12-16 Merge master (hotfix 192) into perf-evenwait-1
 c7c3811ea exit 1 | 2026-12-14 AB-SWEEP: the rows go in the menu's way (GFX.set then FLYDIY_SETTLE; 8 quiet polls), the settings screen's se
 4997be724 exit 0 | 2026-12-13 hotfix 168 (built)
+542b256e4 exit 0 | 2026-12-13 HANDOVER: hotfix 172
