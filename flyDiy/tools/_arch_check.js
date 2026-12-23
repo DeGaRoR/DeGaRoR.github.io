@@ -22,6 +22,10 @@
 //               judgement: judging is P5/P6's, §5.1).
 //   4 FLY       the test pilot flies the circuit to a full stop, completed,
 //               inside the bound — the GATE GEN discipline on the birth spec.
+//   3b MARGIN   the static margin at the DRAWN loading (genShakedown's own,
+//               the loading the game's sheet judges) is not negative: FAIL
+//               below GEN_MARGIN_BANDS.unstable, a WARN line below .comfy;
+//               the envelope's worst corner is printed beside it (information).
 //
 // Archetypes with an inactive option are SKIPPED WITH THEIR REASON PRINTED,
 // so the gate log is also the backlog (§7).
@@ -140,6 +144,25 @@ function checkShakedown(name, sh, targets) {
     }).join(' · ');
     console.log('           role targets (measured/declared): ' + line);
   }
+  return ok;
+}
+
+// 3b MARGIN (WS-561, 23-24 Dec; A0: "the gates read pitch.sm with GEN_MARGIN_BANDS (WARN < 0.05, FAIL < 0) at the drawn
+// loading, printing the worst corner as info"). THE HOLE: the shakedown's circuit verdict is climb and take-off run only
+// (64_gen_build: "reported, never enforced") and never reads the margin, so an archetype could fly the card's whole birth
+// with its CG aft of the neutral point - the fleet scan of 23 Dec (planes-margins-1) found 26 cards negative at their worst
+// corner, every one of them circuit-cleared, the Archaeopteryx-alike at -15.6 % drawn (its rejected take-off, WS-561). The
+// bands are the certificate's (genMarginBand / pitch.sm's tier 'safe'), read from the core, never a constant of this gate's
+function checkMargin(name, sh) {
+  const B = (typeof GEN_MARGIN_BANDS !== 'undefined' && GEN_MARGIN_BANDS) || CORE.GEN_MARGIN_BANDS;
+  const sm = sh.staticMargin, E = sh.envelope;
+  const pc = v => (Number.isFinite(v) ? (100 * v).toFixed(1) + ' %' : '—');
+  const corner = E && Number.isFinite(E.staticMarginAft)
+    ? 'worst corner ' + pc(E.staticMarginAft) + (E.worst && E.worst.label ? ' (' + E.worst.label + ')' : '') : 'no envelope';
+  const ok = check(Number.isFinite(sm) && sm >= B.unstable,
+    name + ': the static margin at the drawn loading is not negative', 'SM ' + pc(sm) + ' MAC; ' + corner);
+  if (ok && sm < B.comfy) console.log('  WARN   ' + name + ': static margin ' + pc(sm) + ' MAC, under the comfortable ' + pc(B.comfy) + ' (' + corner + ')');
+  else if (ok) console.log('           static margin ' + pc(sm) + ' MAC (' + corner + ')');
   return ok;
 }
 
@@ -273,6 +296,7 @@ if (!process.argv.includes('--selftest')) {
     catch (e) { check(false, a.name + ': shakedown ran', e.message); continue; }
     const role = D.optionOf('role', a.sel.role);
     checkShakedown(a.name, sh, role && role.targets);
+    checkMargin(a.name, sh);
     // a GLIDER cruises at 30 m/s and flies the same circuit the tourers fly at
     // 45 (measured 2026-09-04: the motorglider was still in CRUISE at 420 s,
     // the Archaeopteryx-alike on APPROACH) — the bound scales with the role
@@ -357,6 +381,15 @@ if (process.argv.includes('--selftest')) {
   probe('a shakedown that refuses the circuit', () =>
     checkShakedown('doctored', { flyableCircuit: false, climbRate: 0.1,
                                  TORun: 1400 }, null));
+  probe('a negative static margin at the drawn loading', () =>
+    checkMargin('doctored', { staticMargin: -0.02, envelope: { staticMarginAft: -0.05, worst: { label: 'solo · reserves' } } }));
+  probe('a static margin that is not a number', () =>
+    checkMargin('doctored', { staticMargin: NaN }));
+  // and the boundary is the band's own: exactly at GEN_MARGIN_BANDS.unstable passes (a WARN line, not a FAIL)
+  { const before = fails.length, L = console.log; console.log = () => {};
+    let ok; try { ok = checkMargin('doctored', { staticMargin: CORE.GEN_MARGIN_BANDS.unstable }); } finally { console.log = L; }
+    fails.length = before; console.log('  selftest ' + (ok ? 'holds   ' : 'BITES   ') + 'a margin exactly at the band edge passes');
+    cases.push(!!ok); }
   probe('a flight that never completes', () =>
     checkFlight('doctored', { nan: false, phase: 'CLIMB', t: 420,
                               report: { outcome: 'gave-up' } }));
