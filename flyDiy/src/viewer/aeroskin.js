@@ -733,6 +733,7 @@ const AERO_HARD = {
     seatAlu: 'bareAlu',           // G345: the seats' tube frame, drawn alloy
     ball: 'plasticScr', tread: 'rubberGrip', plateAl: 'panelMetal',
     brk: 'plasticScr',            // the sailplane's blue airbrake handle (LS4-alike): a moulded grip like the PTT, its blue from the layer
+    tow: 'plasticScr',            // WS-496: the tow release's yellow knob, a moulded knob like the airbrake's, its yellow from the layer
   },
 };
 // the propeller's material is a CHOICE on the cowl bench (COWL_GEN.MATERIALS),

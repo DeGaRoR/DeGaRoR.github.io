@@ -1204,6 +1204,8 @@ const CAGE_PARTS = [
       // WILGA-GEAR: the trailing-link leg (the Wilga's) and its preview
       ['trailing link', ['s1_lvArm', 's1_lvAng', 's1_lvComp', 's1_lvTop', 's1_lvReach', 's1_lvStat', 's1_lvLegW', 's1_lvRootAng', 's1_lvBoot', 's1_lvJoint',
                          'gearLvPos']],
+      // ANGLED-LEG (WS-482): the angled leg's sections, bend and lean (agSusp has no row yet: _gear_page.js)
+      ['angled leg', ['s1_agIn', 's1_agOut', 's1_agBend', 's1_agTilt']],
       // RETRACT-1: the retractable gear (a tricycle's; the mains are what it is mostly about)
       ['retraction', ['gearRetract', 'gearRetT', 'gearRetAct', 'gearPos', 'gearRetFrac', 'gearWellCut', 'gearLegDoor', 'gearDoors', 'gearNacFit', 'gearNacPod', 'gearShort', 'gearKneeDoor']],
       // G1: the fold - the mains' preset or custom turns, the nose's
@@ -1261,6 +1263,8 @@ const CAGE_PARTS = [
                   's2_twStyle', 's2_twPostLen', 's2_twPostD', 's2_twGuard', 's2_twNode']],
       // WILGA-GEAR: the station's copy of the trailing-link rows (the leg row offers the kind on the mains only)
       ['trailing link', ['s2_lvArm', 's2_lvAng', 's2_lvComp', 's2_lvTop', 's2_lvReach', 's2_lvStat', 's2_lvLegW', 's2_lvRootAng', 's2_lvBoot', 's2_lvJoint']],
+      // ANGLED-LEG (WS-482): the station's copy of the angled leg's rows
+      ['angled leg', ['s2_agIn', 's2_agOut', 's2_agBend', 's2_agTilt']],
       // WS-236 (the user 6 Dec: "Third wheel diameter should be in third wheel section, and maybe other parameters relative
       // to third wheel, including the type and the wheel geometry options"): every row that drives only the tail / nose wheel
       // - its diameter, its own wheel (the s2_wh* twins: absent = they follow the mains' rows), its ski, its fold, its short leg
