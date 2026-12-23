@@ -10,6 +10,8 @@
 //   node tools/size_cards.js --check           every card's sizing applies on the game's own spec (tools/_load_build.js),
 //                                              its kg is the build's, the LS4 carries none (GATE SIZING)
 //   node tools/size_cards.js --list            the cards and what they carry
+//   node tools/size_cards.js --into=<dir>      the cuts --cut wrote (sizing_<card>.json) written into the cards, each
+//                                              refused unless its 'of' is the card's signature now (the fleet cut)
 //   node tools/size_cards.js --cut=<card> --out=<file.json> [--rule=k=v ...] [--rounds=5] [--cap=8] [--capfit=N]
 //                                              ONE card cut by the core's own pass (66_gen_cert genSize) on the game's
 //                                              spec, written as its spec.sizing (with 'of', the frame + rating it fits)
@@ -88,6 +90,22 @@ if (opt('from')) {
   }
   process.exit(0);
 }
+if (opt('into')) {
+  const dir = path.resolve(opt('into'));
+  let bad = 0;
+  for (const f of CARDS) {
+    const b = base(f), zf = path.join(dir, 'sizing_' + b + '.json');
+    if (!fs.existsSync(zf)) { bad++; console.log('MISSING', b, zf); continue; }
+    const Z = JSON.parse(fs.readFileSync(zf, 'utf8')), spec = gameSpec(f), d0 = build(spec, null);
+    const sig = C.genSizeSig(d0.beams, spec, d0.spec.category);
+    if (Z.v !== C.GEN_SIZE_V || Z.of !== sig) { bad++; console.log('REFUSED', b, 'cut on', Z.v + '/' + Z.of, 'the card is', C.GEN_SIZE_V + '/' + sig); continue; }
+    const { j, re } = readCard(f);
+    j.spec.sizing = Z;
+    fs.writeFileSync(path.join(ROOT, f), re(j));
+    console.log('sized', b.padEnd(40), Object.keys(Z.map).length + ' members, +' + Z.kg.total + ' kg', JSON.stringify(Z.kg), (Z.short | 0) + ' short, of ' + Z.of);
+  }
+  process.exit(bad ? 1 : 0);
+}
 if (args.includes('--check')) {
   let bad = 0;
   const fail = (f, why) => { bad++; console.log('FAIL', base(f).padEnd(40), why); };
@@ -133,5 +151,5 @@ if (opt('cut')) {
   console.log(JSON.stringify(rep, null, 1));
   process.exit(0);
 }
-console.log('usage: node tools/size_cards.js --from=<dir> | --check | --list | --cut=<card> --out=<f>');
+console.log('usage: node tools/size_cards.js --from=<dir> | --into=<dir> | --check | --list | --cut=<card> --out=<f>');
 process.exit(2);
