@@ -1,4 +1,4 @@
-RUNNING boat121-2: step 1 done, step 2 (the narrowed battery, B vs M) running
+DONE boat121-2: step 1 and step 2 done
 boat121-2 step 1 (WORKER-2, from * Planes · seaplanes): OPENORDER, B vs M; from flyDiy: node tools/build.js (never committed), then node tools/run_gates.js --no-build --verbose --jobs=2 --only=OPENORDER > ci/boat121-2/<B|M>_openorder.log
 B = 037a461dbe0ea2fcbbb9133e0203b0654004cf61 (claude/boat121-2 = master + 7 lines in flyDiy/tools/_cage_eng.js)
 M = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master)
@@ -48,3 +48,5 @@ differs B vs M:
 
 FAIL rows on B that M does not have, word for word:
   none
+
+DONE boat121-2
