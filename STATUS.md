@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-23T12:59:21Z (UTC)
+- updated: 2026-12-23T12:59:50Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
 - running: ws556-pick-2 (* Planes · fleet fixes (WS-556, the probe fixed); ref cb955e444)
-- last progress: 2026-12-23T12:59:21Z ws556-pick-2: started
+- last progress: 2026-12-23T12:59:50Z ws556-pick-2: ready, gates next
 
 ## Queue (in order)
 
