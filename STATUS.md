@@ -1,11 +1,11 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T12:23:58Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.16 1.87 2.51
+- State: ALIVE. Updated: 2026-12-23T12:32:04Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.65 1.93 2.23
 
 ## Running now (here)
-- On helper session_01RorUqJJabyvFBURAMmjCsd now: the probe-library change (Deform, on A0\'s ask: the game\'s control laws or frozen controls by default; own loop only on --ownloop, labelled OWN LOOP), then deform-sizing (Deform, 11:10Z), then deform-sizing2 (Deform, 12:15Z; out claude/ci-results-deform-sizing2), then deform-stabtie.
-- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u now: ws571-trace (* Planes - fleet fixes, 10:40Z; out claude/ci-results-ws571-trace), then pl-road-6 (d87d49ad1) and pl-road-4 (30bc6dbc9) (* Perf Lead / FORK-ROADCULL, 11:32Z; 8 node gates each). pl-road-1/2/3 were dropped, as the requester asked (replaced by a newer SHA). Their failed "drivep.sh: /usr/bin/time" run was not this worker's driver.
+- On helper session_01RorUqJJabyvFBURAMmjCsd now: the probe-library change (Deform, on A0\'s ask: the game\'s control laws or frozen controls by default; own loop only on --ownloop, labelled OWN LOOP), then deform-sizing2 (Deform, 12:15Z; out claude/ci-results-deform-sizing2), then deform-stabtie.
+- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u now: idle (its queue is done).
 - On helper session_01RorUqJLK2c1n6R521EN6BW (woken 11:47Z): reds-pmbis-1 (* A0 REDS, 11:46Z: a bisect of PILOTMATRIX's six Cub HOME regressions, 3e2602e8f -> 30bc6dbc9, ~15 steps x ~13 min; out claude/ci-results-reds-pmbis-1). p_pm.sh is checked: PILOTMATRIX alone, node only, pushes nothing.
 - On helper session_01RorUqGLRg22DZq2PMkgAmy (woken 12:18Z): pl-prelink-4 (e986283ee), pl-prelink-5 (55b941c15) (* Perf Lead, 12:15Z), then pl-prelink-7 (1a2af77a5, now pushed; it replaces pl-prelink-6; 12:25Z). PROGRAMS SKIPPED-BROWSER; GROUNDPRELINK and HWCOV checked node-only.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
@@ -84,6 +84,10 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- deform-sizing (helper) -> claude/ci-results-deform-sizing: identity yes; validated +108.71 kg total (+0.89 %), user +60.07 kg (+0.99 %). Over real+3 %: Cub +3.1 %, Jodel +7.5, Tiger Moth +3.8, Camel +37.0, Archaeopteryx +53.5; the last four were over before sizing. The probe-library change (the game's laws or frozen controls by default; OWN LOOP only on a flag) is named in its summary.
+- pl-road-6 (helper) -> claude/ci-results-pl-road-6: 6 PASS / 2 FAIL. ROADLOD FAIL (1), row 8a "roadCullView's span = the brute-force sweep's widest ray ..." (rows 8a-8i are new; the base lacks them). FRAMECOST (15) is master's known red.
+- pl-road-4 (helper, the base) -> claude/ci-results-pl-road-4: 7 PASS / 1 FAIL (FRAMECOST 15, known). ROADLOD PASS (the base has rows 1-7 only).
+- ws571-trace (helper) -> claude/ci-results-ws571-trace: the validated PC-6's empty CG (x 1.1485 m = 38.51 % MAC) is not the pilot or the baggage. The full reading and the ledger tables are on the branch.
 - pl-mac-3 (* Perf Lead / FORK-MACGPU, 11:41Z, run at once beside FLYTANK: light gates) -> claude/ci-results-pl-mac-3: DONE. GFX, EXPERIENCE and COMMITHYGIENE PASS; BETA SKIPPED-BROWSER. No red, so no base run.
 - pl-lights-4 (* Perf Lead, the base 55b941c15) -> claude/ci-results-pl-lights-4: 6 PASS / 1 FAIL (ROUNDTRIP, 5 rows) / PROGRAMS SKIPPED-BROWSER / LIGHTKEY and LIGHTONE ABSENT (no such gates on the base; the first try exited 2 on them).
 - pl-mac-1 (* Perf Lead / FORK-MACGPU, URGENT hotfix, 11:34Z, run at once) -> claude/ci-results-pl-mac-1: DONE 11:35Z. GFX PASS, EXPERIENCE PASS, BETA SKIPPED-BROWSER. No red, so no base run.
