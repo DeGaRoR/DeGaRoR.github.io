@@ -1,0 +1,210 @@
+[run_gates] 0/14 jobs done · running RADIALDIV 30 s, SOFTGROUND 30 s
+[run_gates] 0/14 jobs done · running RADIALDIV 60 s, SOFTGROUND 60 s
+[run_gates] 1/14 jobs done · running RADIALDIV 90 s, ALTIPORT/0 8 s
+[run_gates] 1/14 jobs done · running RADIALDIV 120 s, ALTIPORT/0 38 s
+[run_gates] 1/14 jobs done · running RADIALDIV 150 s, ALTIPORT/0 68 s
+[run_gates] 1/14 jobs done · running RADIALDIV 180 s, ALTIPORT/0 98 s
+[run_gates] 1/14 jobs done · running RADIALDIV 210 s, ALTIPORT/0 128 s
+[run_gates] 1/14 jobs done · running RADIALDIV 240 s, ALTIPORT/0 158 s
+[run_gates] 1/14 jobs done · running RADIALDIV 270 s, ALTIPORT/0 188 s
+[run_gates] 1/14 jobs done · running RADIALDIV 300 s, ALTIPORT/0 218 s
+[run_gates] 1/14 jobs done · running RADIALDIV 330 s, ALTIPORT/0 248 s
+[run_gates] 1/14 jobs done · running RADIALDIV 360 s, ALTIPORT/0 278 s
+[run_gates] 1/14 jobs done · running RADIALDIV 390 s, ALTIPORT/0 308 s
+[run_gates] 1/14 jobs done · running RADIALDIV 420 s, ALTIPORT/0 338 s
+[run_gates] 1/14 jobs done · running RADIALDIV 450 s, ALTIPORT/0 368 s
+[run_gates] 1/14 jobs done · running RADIALDIV 480 s, ALTIPORT/0 398 s
+[run_gates] 1/14 jobs done · running RADIALDIV 510 s, ALTIPORT/0 428 s
+[run_gates] 1/14 jobs done · running RADIALDIV 541 s, ALTIPORT/0 458 s
+[run_gates] 1/14 jobs done · running RADIALDIV 571 s, ALTIPORT/0 488 s
+[run_gates] 1/14 jobs done · running RADIALDIV 601 s, ALTIPORT/0 518 s
+[run_gates] 1/14 jobs done · running RADIALDIV 631 s, ALTIPORT/0 548 s
+[run_gates] 1/14 jobs done · running RADIALDIV 661 s, ALTIPORT/0 578 s
+[run_gates] 1/14 jobs done · running RADIALDIV 691 s, ALTIPORT/0 608 s
+[run_gates] 1/14 jobs done · running RADIALDIV 721 s, ALTIPORT/0 638 s
+[run_gates] 1/14 jobs done · running RADIALDIV 751 s, ALTIPORT/0 668 s
+[run_gates] 1/14 jobs done · running RADIALDIV 781 s, ALTIPORT/0 699 s
+[run_gates] 1/14 jobs done · running RADIALDIV 811 s, ALTIPORT/0 729 s
+[run_gates] 2/14 jobs done · running RADIALDIV 841 s, ALTIPORT/1 20 s
+[run_gates] 2/14 jobs done · running RADIALDIV 871 s, ALTIPORT/1 50 s
+[run_gates] 2/14 jobs done · running RADIALDIV 901 s, ALTIPORT/1 80 s
+[run_gates] 2/14 jobs done · running RADIALDIV 931 s, ALTIPORT/1 110 s
+[run_gates] 2/14 jobs done · running RADIALDIV 961 s, ALTIPORT/1 140 s
+[run_gates] 2/14 jobs done · running RADIALDIV 991 s, ALTIPORT/1 170 s
+[run_gates] 2/14 jobs done · running RADIALDIV 1021 s, ALTIPORT/1 200 s
+[run_gates] 2/14 jobs done · running RADIALDIV 1051 s, ALTIPORT/1 230 s
+[run_gates] 2/14 jobs done · running RADIALDIV 1081 s, ALTIPORT/1 260 s
+[run_gates] 2/14 jobs done · running RADIALDIV 1111 s, ALTIPORT/1 290 s
+[run_gates] 2/14 jobs done · running RADIALDIV 1141 s, ALTIPORT/1 320 s
+[run_gates] 3/14 jobs done · running ALTIPORT/1 350 s, ALTIPORT/2 20 s
+[run_gates] 3/14 jobs done · running ALTIPORT/1 381 s, ALTIPORT/2 50 s
+[run_gates] 3/14 jobs done · running ALTIPORT/1 411 s, ALTIPORT/2 80 s
+[run_gates] 3/14 jobs done · running ALTIPORT/1 441 s, ALTIPORT/2 110 s
+[run_gates] 3/14 jobs done · running ALTIPORT/1 471 s, ALTIPORT/2 141 s
+[run_gates] 3/14 jobs done · running ALTIPORT/1 501 s, ALTIPORT/2 171 s
+[run_gates] 3/14 jobs done · running ALTIPORT/1 531 s, ALTIPORT/2 201 s
+[run_gates] 3/14 jobs done · running ALTIPORT/1 561 s, ALTIPORT/2 231 s
+[run_gates] 3/14 jobs done · running ALTIPORT/1 591 s, ALTIPORT/2 261 s
+[run_gates] 3/14 jobs done · running ALTIPORT/1 621 s, ALTIPORT/2 291 s
+[run_gates] 3/14 jobs done · running ALTIPORT/1 651 s, ALTIPORT/2 321 s
+[run_gates] 3/14 jobs done · running ALTIPORT/1 681 s, ALTIPORT/2 351 s
+[run_gates] 3/14 jobs done · running ALTIPORT/1 711 s, ALTIPORT/2 381 s
+[run_gates] 3/14 jobs done · running ALTIPORT/1 741 s, ALTIPORT/2 411 s
+[run_gates] 3/14 jobs done · running ALTIPORT/1 771 s, ALTIPORT/2 441 s
+[run_gates] 4/14 jobs done · running ALTIPORT/2 471 s, ALTIPORT/3 17 s
+[run_gates] 4/14 jobs done · running ALTIPORT/2 501 s, ALTIPORT/3 47 s
+[run_gates] 4/14 jobs done · running ALTIPORT/2 531 s, ALTIPORT/3 77 s
+[run_gates] 4/14 jobs done · running ALTIPORT/2 561 s, ALTIPORT/3 107 s
+[run_gates] 5/14 jobs done · running ALTIPORT/2 591 s, TAXICLEAR/0 19 s
+[run_gates] 6/14 jobs done · running TAXICLEAR/0 49 s, TAXICLEAR/1 18 s
+[run_gates] 6/14 jobs done · running TAXICLEAR/0 79 s, TAXICLEAR/1 48 s
+[run_gates] 6/14 jobs done · running TAXICLEAR/0 109 s, TAXICLEAR/1 78 s
+[run_gates] 6/14 jobs done · running TAXICLEAR/0 139 s, TAXICLEAR/1 108 s
+[run_gates] 6/14 jobs done · running TAXICLEAR/0 169 s, TAXICLEAR/1 138 s
+[run_gates] 6/14 jobs done · running TAXICLEAR/0 199 s, TAXICLEAR/1 168 s
+[run_gates] 6/14 jobs done · running TAXICLEAR/0 230 s, TAXICLEAR/1 198 s
+[run_gates] 6/14 jobs done · running TAXICLEAR/0 260 s, TAXICLEAR/1 228 s
+[run_gates] 6/14 jobs done · running TAXICLEAR/0 290 s, TAXICLEAR/1 258 s
+[run_gates] 8/14 jobs done · running TAXICLEAR/2 28 s, TAXICLEAR/3 15 s
+[run_gates] 8/14 jobs done · running TAXICLEAR/2 58 s, TAXICLEAR/3 45 s
+[run_gates] 8/14 jobs done · running TAXICLEAR/2 88 s, TAXICLEAR/3 75 s
+[run_gates] 8/14 jobs done · running TAXICLEAR/2 118 s, TAXICLEAR/3 105 s
+[run_gates] 8/14 jobs done · running TAXICLEAR/2 148 s, TAXICLEAR/3 135 s
+[run_gates] 8/14 jobs done · running TAXICLEAR/2 178 s, TAXICLEAR/3 165 s
+[run_gates] 8/14 jobs done · running TAXICLEAR/2 208 s, TAXICLEAR/3 195 s
+[run_gates] 8/14 jobs done · running TAXICLEAR/2 238 s, TAXICLEAR/3 225 s
+[run_gates] 8/14 jobs done · running TAXICLEAR/2 268 s, TAXICLEAR/3 255 s
+[run_gates] 10/14 jobs done · running TAXICLEAR/3 285 s, PILOTCANFLY 8 s
+=== PILOTCANFLY ===
+  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  (31.2 s)
+GATE PILOTCANFLY: PASS
+=== NAV ===
+  ok     units: 100 m = 328.1 ft
+  ok     units: degrees wrap and difference
+GATE NAV: PASS
+=== STRIPSURF ===
+(13.6 s)
+GATE STRIPSURF: PASS
+=== SOFTGROUND ===
+(80 s)
+GATE SOFTGROUND: PASS
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+GATE RADIALDIV: FAIL (3)
+(exit code 1)
+[run_gates] 12/14 jobs done · running TAXICLEAR/3 315 s
+[run_gates] 12/14 jobs done · running TAXICLEAR/3 345 s
+[run_gates] 12/14 jobs done · running TAXICLEAR/3 375 s
+[run_gates] 12/14 jobs done · running TAXICLEAR/3 405 s
+[run_gates] 12/14 jobs done · running TAXICLEAR/3 435 s
+[run_gates] 12/14 jobs done · running TAXICLEAR/3 465 s
+[run_gates] 13/14 jobs done · running PILOTACT 26 s
+[run_gates] 13/14 jobs done · running PILOTACT 56 s
+[run_gates] 13/14 jobs done · running PILOTACT 86 s
+[run_gates] 13/14 jobs done · running PILOTACT 116 s
+=== PILOTACT ===
+  c172:HOME:calm:stand                                 taxi 0/16.8  takeoff 0/7.9  climb 0/0  legs 2.7/6.8  downwind 0.5/0.5  base 3.6/3.6  final 1.1/3.3  landing 2/2
+  ../builds/cessna172r_2026-11-08.json:HOME:calm:stand taxi 0/19.4  takeoff 1.4/2.8  climb 0/0  legs 4.3/7.1  downwind 0.5/0.5  base 1.3/3.8  final 1.1/5.5  landing 0/0
+GATE PILOTACT: PASS
+=== TAXICLEAR ===
+--- shard 0/4 (304.8 s) ---
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Cessna 172 (F-HCSN): not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  11a the Cessna 172 (F-HCSN) 360 turn-around plans, the tightest -1.25 m over its need (w11 end1 -150 m the Cessna 172 (F-HCSN))
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 49 s
+GATE TAXICLEAR: FAIL (9)
+[stderr]
+SHARD 0/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 1/4 (259.8 s) ---
+Jolene: 525 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 0 (), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 11 (aaaaaaaaaaa), w8 12 (aaaaaaarrrrr), w1 4 (saar), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaarrrrrr), w12 0 (), w13 12 (aaaaarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 3 (rrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (), w20 12 (aaaarrrrrrrr), w21 12 (aaaaaarrrrrr), w22 0 (), w23 12 (rrrrrrrrrrrr), w24 1 (r); 51211 rows in 5.0 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 1/4] in 236 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 2/4 (276.4 s) ---
+KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 61 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   360 turn-around plans, the tightest 2.14 m over its need (tw_ski end1 -25 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 99 s, the wing 5.56 m off (prop ob:tw_o19 at (314.7, -7809.3) in TAXI, t 70 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 2/4] in 109 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 2/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 3/4 (469.1 s) ---
+  11 the turn-around [shard 3/4] in 414 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: PASS
+=== ALTIPORT ===
+--- shard 0/4 (738.4 s) ---
+the user's Cub: ok   HOME > tw_ski          724 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 1388 m / 736.3 m, clear 21.7 m (ground) | td sink -0.51 m/s, 15.5 m/s, run 0 m, off 0 m | fuel 26.7 L (308 s)
+  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+  6 the user's Cub HOME > w17: ok   HOME > w17            1111 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 341.7 m / 405.4 m, clear 44 m (ground) | td sink -1.16 m/s, 14.7 m/s, run 0 m, off -0.8 m | fuel 25.9 L (429 s)
+  ([shard 0/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 0/4: 2 of 6 heavy jobs
+(exit code 1)
+--- shard 1/4 (783.7 s) ---
+doctored: ok   HOME > tw_ski          717 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 1201.4 m / 625.2 m, clear 21.6 m (ground) | td sink -0.44 m/s, 15.6 m/s, run 0 m, off 0 m | fuel 26.7 L (324 s)
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+  6 the user's Cub HOME > w11: FAIL HOME > w11            1141 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 335.8 m / 362.6 m, clear 10.3 m (ground) | td sink 0.75 m/s, 13.8 m/s, run 43 m, off -0.4 m | fuel 25.8 L | FAULTS yield (194 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.909909893821})); dent (the airframe dented); obstacle (a node inside an obstacle on 2 steps (max 1 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (460 s)
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 194 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.909909893821}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 1 nodes))
+  ([shard 1/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 1/4: 2 of 6 heavy jobs
+(exit code 1)
+--- shard 2/4 (603.2 s) ---
+the metal Cessna: FAIL HOME > tw_ski         1138 s | dep: turned 294.4 deg (U-turn), roll 109.8 m in, lift-off 169.2 m | final 1677.8 m / 824.4 m, clear 18.4 m (ground) | td - | fuel 16.4 L | warnings lineup-timeout at 284.9 s; go-around at 673.5 s; go-around at 889.4 s | FAULTS off-strip (the landing roll left tw_ski's box); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007})); break (18 member(s) broke); prop-strike (the propeller struck (ground, t 1133.5)); dent (the airframe dented); obstacle (a node inside an obstacle on 5 steps (max 7 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT (603 s)
+    verdicts lineup-timeout: could not line up in 60 s — stopping to replan | replan: not lined up with a run ahead (1975 m, 6.3 m off) — planning the departure again | rotate-pull: the nose will not come up at 27.5 m/s on the stop - full back stick | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 26.6 m/s at this power — flying the approach faster | slip: high on energy on the short final (+15.4 m at idle) — slipping it down | go-around: unstabilised approach at 58 m: 18 m off the centreline (attempt 1) | go-around: unstabilised approach at 12 m: high 6 m on the slope (attempt 2) | committed-unstable: unstabilised (high 6 m on the slope) but committed - landing it
+  FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":961,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
+  ([shard 2/4])
+GATE ALTIPORT: FAIL (4)
+[stderr]
+SHARD 2/4: 1 of 6 heavy jobs
+(exit code 1)
+--- shard 3/4 (118.0 s) ---
+  5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200): brake release 19 m below the top end, 2.5 m up after 309.9 m; the law 493 m (flat 580 m): measured ratio 0.534 vs altiK 0.85
+  ([shard 3/4])
+GATE ALTIPORT: PASS
+
+──────── summary ────────
+PILOTCANFLY PASS    37.9 s
+NAV       PASS     0.3 s
+STRIPSURF PASS    13.7 s
+SOFTGROUND PASS    82.2 s
+RADIALDIV FAIL  1150.7 s
+PILOTACT  PASS   136.0 s
+TAXICLEAR FAIL   469.1 s  [4 shards]
+ALTIPORT  FAIL   783.7 s  [4 shards]
+total           2673.6 s
+wall            2632.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
