@@ -1,0 +1,7834 @@
+{
+ "way": "node",
+ "build": "builds/candidates/dc3_2026-10.json",
+ "query": "fleet=0",
+ "at": "2026-12-23T04:06:01.560Z",
+ "sliders": 1073,
+ "rows": [
+  {
+   "k": "topRound",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    1,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 264.8,
+    "max": 264.8,
+    "shortMean": 34.3,
+    "shortMax": 43.8
+   },
+   "layers": "",
+   "release": {
+    "ms": 4526.7,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 37.5,
+    "max": 322.6
+   },
+   "relWall": 10575
+  },
+  {
+   "k": "botRound",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    1,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 285,
+    "max": 285,
+    "shortMean": 20.9,
+    "shortMax": 25
+   },
+   "layers": "wing 439, crew 421, gear 249, light 242, eng 179, access 148",
+   "release": {
+    "ms": 3940.3,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 27.7,
+    "max": 285.4
+   },
+   "relWall": 10555
+  },
+  {
+   "k": "roofY",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0.4,
+    1.6,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 286.2,
+    "max": 286.2,
+    "shortMean": 18.4,
+    "shortMax": 23.9
+   },
+   "layers": "crew 939, wing 360, light 286, gear 206, eng 153, access 116",
+   "release": {
+    "ms": 3352.8,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 20.6,
+    "max": 291.7
+   },
+   "relWall": 9872
+  },
+  {
+   "k": "keelY",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    -1.6,
+    -0.3,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 283.3,
+    "max": 283.3,
+    "shortMean": 25.6,
+    "shortMax": 35.1
+   },
+   "layers": "wing 418, crew 392, light 273, gear 181, eng 149, access 125",
+   "release": {
+    "ms": 3810.3,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 25.5,
+    "max": 286.9
+   },
+   "relWall": 10552
+  },
+  {
+   "k": "waistY",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    -0.4,
+    0.5,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 270.6,
+    "max": 270.6,
+    "shortMean": 25,
+    "shortMax": 25.7
+   },
+   "layers": "wing 423, crew 422, light 255, gear 214, eng 150, access 90",
+   "release": {
+    "ms": 4236.7,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 25.5,
+    "max": 270.9
+   },
+   "relWall": 10321
+  },
+  {
+   "k": "halfW",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0.2,
+    1,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 245.3,
+    "max": 245.3,
+    "shortMean": 23.6,
+    "shortMax": 38.9
+   },
+   "layers": "wing 446, crew 402, light 314, gear 225, eng 204, access 106",
+   "release": {
+    "ms": 3808,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 245.5,
+    "max": 5628.9
+   },
+   "relWall": 10395
+  },
+  {
+   "k": "roofHalfW",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0.15,
+    0.9,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 273.7,
+    "max": 273.7,
+    "shortMean": 24.8,
+    "shortMax": 29.9
+   },
+   "layers": "wing 430, crew 402, light 209, gear 190, eng 165, access 79",
+   "release": {
+    "ms": 3616.2,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 25.4,
+    "max": 274.1
+   },
+   "relWall": 9549
+  },
+  {
+   "k": "bandH",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0.01,
+    0.3,
+    0.002
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 273.3,
+    "max": 273.3,
+    "shortMean": 21.5,
+    "shortMax": 23.8
+   },
+   "layers": "wing 368, crew 342, light 264, gear 159, eng 130, access 74",
+   "release": {
+    "ms": 3509.8,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 24.5,
+    "max": 273.6
+   },
+   "relWall": 9621
+  },
+  {
+   "k": "crSill",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    3,
+    0.05
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 459.2,
+    "max": 601.5,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "ext 12, panel 3",
+   "release": {
+    "ms": 503.6,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 459.5,
+    "max": 1312.7
+   },
+   "relWall": 10041
+  },
+  {
+   "k": "crKeel",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    3,
+    0.05
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 364.1,
+    "max": 552.8,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "",
+   "release": {
+    "ms": 506.3,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 364.9,
+    "max": 1237
+   },
+   "relWall": 9545
+  },
+  {
+   "k": "crCeil",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    3,
+    0.05
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 424.3,
+    "max": 1076.9,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "ext 1",
+   "release": {
+    "ms": 514.3,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 431.5,
+    "max": 1078.1
+   },
+   "relWall": 9360
+  },
+  {
+   "k": "ceilInset",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0.2,
+    3,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 275.9,
+    "max": 275.9,
+    "shortMean": 22.2,
+    "shortMax": 23.2
+   },
+   "layers": "",
+   "release": {
+    "ms": 3323.9,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 23.2,
+    "max": 277
+   },
+   "relWall": 9860
+  },
+  {
+   "k": "ringPullIn",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    0.15,
+    0.002
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 311.4,
+    "max": 311.4,
+    "shortMean": 26.2,
+    "shortMax": 33.7
+   },
+   "layers": "crew 328, wing 230, light 219, gear 153, eng 143, access 84",
+   "release": {
+    "ms": 3079.6,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 27.9,
+    "max": 311.6
+   },
+   "relWall": 9561
+  },
+  {
+   "k": "hangAt",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.1,
+    0.95,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.1,
+    "shortMax": 4
+   },
+   "layers": "",
+   "release": {
+    "ms": 43.3,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.3,
+    "max": 7.8
+   },
+   "relWall": 5884
+  },
+  {
+   "k": "hangLen",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.1,
+    0.6,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.7,
+    "shortMax": 3.6
+   },
+   "layers": "",
+   "release": {
+    "ms": 34.8,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.4,
+    "max": 5.6
+   },
+   "relWall": 6374
+  },
+  {
+   "k": "hullBeta",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    40,
+    0.5
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.1,
+    "shortMax": 4
+   },
+   "layers": "",
+   "release": {
+    "ms": 38.7,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.5,
+    "max": 6.6
+   },
+   "relWall": 5985
+  },
+  {
+   "k": "hullBetaBow",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    60,
+    0.5
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 10.7,
+    "shortMax": 16
+   },
+   "layers": "",
+   "release": {
+    "ms": 38.9,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 16.1,
+    "max": 5100.7
+   },
+   "relWall": 6410
+  },
+  {
+   "k": "hullBetaA",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    40,
+    0.5
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.3,
+    "shortMax": 3.9
+   },
+   "layers": "",
+   "release": {
+    "ms": 37.1,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 6.1,
+    "max": 5076.7
+   },
+   "relWall": 6401
+  },
+  {
+   "k": "hullStepZ",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -1.5,
+    4.5,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.2,
+    "shortMax": 5.1
+   },
+   "layers": "",
+   "release": {
+    "ms": 41,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.6,
+    "max": 5.2
+   },
+   "relWall": 6524
+  },
+  {
+   "k": "hullHs",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    0.25,
+    0.002
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3,
+    "shortMax": 3.8
+   },
+   "layers": "",
+   "release": {
+    "ms": 39.7,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.3,
+    "max": 7.5
+   },
+   "relWall": 5886
+  },
+  {
+   "k": "hullFlute",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    0.45,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.7,
+    "shortMax": 3.3
+   },
+   "layers": "",
+   "release": {
+    "ms": 40.4,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 2.6,
+    "max": 3.4
+   },
+   "relWall": 6217
+  },
+  {
+   "k": "hullFluteAt",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.3,
+    0.8,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.2,
+    "shortMax": 3.8
+   },
+   "layers": "",
+   "release": {
+    "ms": 39.3,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.8,
+    "max": 5009.5
+   },
+   "relWall": 6443
+  },
+  {
+   "k": "hullFluteBow",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.35,
+    1,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.8,
+    "shortMax": 3.7
+   },
+   "layers": "",
+   "release": {
+    "ms": 38.5,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.1,
+    "max": 6.6
+   },
+   "relWall": 6296
+  },
+  {
+   "k": "hullFluteAft",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    1,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.8,
+    "shortMax": 3.7
+   },
+   "layers": "",
+   "release": {
+    "ms": 41,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.1,
+    "max": 6.6
+   },
+   "relWall": 5843
+  },
+  {
+   "k": "hullStrakeW",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.01,
+    0.1,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.6,
+    "shortMax": 3.4
+   },
+   "layers": "",
+   "release": {
+    "ms": 36.4,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 2.9,
+    "max": 3.5
+   },
+   "relWall": 6452
+  },
+  {
+   "k": "hullStrakeLen",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.2,
+    1,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.9,
+    "shortMax": 4
+   },
+   "layers": "",
+   "release": {
+    "ms": 51,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.1,
+    "max": 4.1
+   },
+   "relWall": 5910
+  },
+  {
+   "k": "hullRocker",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    0.5,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "preview": 1
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 108.4,
+    "max": 108.4,
+    "shortMean": 3.3,
+    "shortMax": 3.6
+   },
+   "layers": "ext 22, panel 16",
+   "release": {
+    "ms": 170.9,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 4.2,
+    "max": 110.6
+   },
+   "relWall": 6321
+  },
+  {
+   "k": "hullSkirt",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    0.3,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.9,
+    "shortMax": 4.4
+   },
+   "layers": "",
+   "release": {
+    "ms": 38.3,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.3,
+    "max": 6
+   },
+   "relWall": 6264
+  },
+  {
+   "k": "hullStep2Z",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.2,
+    5,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.2,
+    "shortMax": 3.9
+   },
+   "layers": "",
+   "release": {
+    "ms": 41.3,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 7.6,
+    "max": 5115.6
+   },
+   "relWall": 6437
+  },
+  {
+   "k": "hullHs2",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    0.3,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.6,
+    "shortMax": 7.5
+   },
+   "layers": "",
+   "release": {
+    "ms": 37.1,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.2,
+    "max": 10.9
+   },
+   "relWall": 6291
+  },
+  {
+   "k": "hullTipAt",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.3,
+    0.98,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.9,
+    "shortMax": 3.9
+   },
+   "layers": "",
+   "release": {
+    "ms": 44.5,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 2.8,
+    "max": 4.9
+   },
+   "relWall": 5836
+  },
+  {
+   "k": "hullTipLen",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    2.5,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.7,
+    "shortMax": 3.5
+   },
+   "layers": "",
+   "release": {
+    "ms": 36,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.2,
+    "max": 6.5
+   },
+   "relWall": 6391
+  },
+  {
+   "k": "hullTipKg",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    600,
+    1
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.3,
+    "shortMax": 3.8
+   },
+   "layers": "",
+   "release": {
+    "ms": 46.2,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 6.8,
+    "max": 5143.7
+   },
+   "relWall": 6540
+  },
+  {
+   "k": "hullTipY",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -1,
+    2.5,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.8,
+    "shortMax": 3.6
+   },
+   "layers": "",
+   "release": {
+    "ms": 44.7,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.1,
+    "max": 3.7
+   },
+   "relWall": 6380
+  },
+  {
+   "k": "hullAftDeg",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    2,
+    12,
+    0.5
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.8,
+    "shortMax": 3.8
+   },
+   "layers": "",
+   "release": {
+    "ms": 45.1,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.1,
+    "max": 4
+   },
+   "relWall": 5905
+  },
+  {
+   "k": "hullNoseBase",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    4,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3,
+    "shortMax": 4.5
+   },
+   "layers": "",
+   "release": {
+    "ms": 39.6,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.6,
+    "max": 4.6
+   },
+   "relWall": 6474
+  },
+  {
+   "k": "hullTubLen",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    3,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 4.2,
+    "shortMax": 9.3
+   },
+   "layers": "",
+   "release": {
+    "ms": 45.7,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 5.1,
+    "max": 9.5
+   },
+   "relWall": 6017
+  },
+  {
+   "k": "hullTubRise",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    25,
+    0.5
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "preview": 1
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 98.4,
+    "max": 98.4,
+    "shortMean": 8.3,
+    "shortMax": 12.6
+   },
+   "layers": "ext 14, panel 9",
+   "release": {
+    "ms": 203.2,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 12.9,
+    "max": 98.6
+   },
+   "relWall": 6326
+  },
+  {
+   "k": "hullTubEnd",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.05,
+    1,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.7,
+    "shortMax": 3.2
+   },
+   "layers": "",
+   "release": {
+    "ms": 34.8,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.1,
+    "max": 5.8
+   },
+   "relWall": 6341
+  },
+  {
+   "k": "hullTubH",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.1,
+    1,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3,
+    "shortMax": 3.9
+   },
+   "layers": "",
+   "release": {
+    "ms": 42.2,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 6.6,
+    "max": 5051.9
+   },
+   "relWall": 6281
+  },
+  {
+   "k": "hullSponX",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -1.5,
+    2.5,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.8,
+    "shortMax": 3.8
+   },
+   "layers": "",
+   "release": {
+    "ms": 35.9,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.2,
+    "max": 6.9
+   },
+   "relWall": 6254
+  },
+  {
+   "k": "hullSponW",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.1,
+    1.5,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.8,
+    "shortMax": 3.8
+   },
+   "layers": "",
+   "release": {
+    "ms": 43.6,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.5,
+    "max": 7.2
+   },
+   "relWall": 5713
+  },
+  {
+   "k": "hullSponKg",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    800,
+    1
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.7,
+    "shortMax": 3.4
+   },
+   "layers": "",
+   "release": {
+    "ms": 39.6,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.1,
+    "max": 5.9
+   },
+   "relWall": 6157
+  },
+  {
+   "k": "hullSponY",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -1,
+    2,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.7,
+    "shortMax": 5.4
+   },
+   "layers": "",
+   "release": {
+    "ms": 37.6,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 5.6,
+    "max": 4897.7
+   },
+   "relWall": 6312
+  },
+  {
+   "k": "hullSponC",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    4,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.8,
+    "shortMax": 3.9
+   },
+   "layers": "",
+   "release": {
+    "ms": 40.1,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.2,
+    "max": 4
+   },
+   "relWall": 6275
+  },
+  {
+   "k": "hullSponK",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.3,
+    2,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.8,
+    "shortMax": 3.9
+   },
+   "layers": "",
+   "release": {
+    "ms": 36.1,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 2.9,
+    "max": 7.6
+   },
+   "relWall": 5607
+  },
+  {
+   "k": "hullSponT",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.08,
+    0.4,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.5,
+    "shortMax": 3.3
+   },
+   "layers": "",
+   "release": {
+    "ms": 37.8,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.2,
+    "max": 5.5
+   },
+   "relWall": 6277
+  },
+  {
+   "k": "hullSponTaper",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.2,
+    1,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.8,
+    "shortMax": 3.8
+   },
+   "layers": "",
+   "release": {
+    "ms": 38.9,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 2.8,
+    "max": 3.9
+   },
+   "relWall": 5902
+  },
+  {
+   "k": "hullSponDih",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -15,
+    15,
+    0.5
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 6.3,
+    "shortMax": 9.2
+   },
+   "layers": "",
+   "release": {
+    "ms": 157.6,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 7.5,
+    "max": 10
+   },
+   "relWall": 6253
+  },
+  {
+   "k": "topAngCeil",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    25,
+    70,
+    1
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 258.8,
+    "max": 258.8,
+    "shortMean": 19.6,
+    "shortMax": 23.9
+   },
+   "layers": "",
+   "release": {
+    "ms": 3439.9,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 19.3,
+    "max": 259
+   },
+   "relWall": 9170
+  },
+  {
+   "k": "topAngRoof",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    55,
+    88,
+    1
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 239.5,
+    "max": 239.5,
+    "shortMean": 24.4,
+    "shortMax": 41.5
+   },
+   "layers": "wing 983, crew 288, light 223, gear 187, eng 136, access 72",
+   "release": {
+    "ms": 3567,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 241.2,
+    "max": 4915.4
+   },
+   "relWall": 9752
+  },
+  {
+   "k": "crPillar",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    3,
+    0.05
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 348.3,
+    "max": 453.3,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "",
+   "release": {
+    "ms": 578.6,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 351.5,
+    "max": 683
+   },
+   "relWall": 9339
+  },
+  {
+   "k": "crBand",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    3,
+    0.05
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 363.1,
+    "max": 694.3,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "panel 9",
+   "release": {
+    "ms": 462.8,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 373.2,
+    "max": 694.4
+   },
+   "relWall": 8465
+  },
+  {
+   "k": "crCap",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    3,
+    0.05
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 334.9,
+    "max": 810.8,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "ext 2",
+   "release": {
+    "ms": 504.5,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 335.7,
+    "max": 811
+   },
+   "relWall": 8726
+  },
+  {
+   "k": "crFrame",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    3,
+    0.05
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 359.1,
+    "max": 845.4,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "",
+   "release": {
+    "ms": 465.8,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 848.9,
+    "max": 5465.4
+   },
+   "relWall": 8947
+  },
+  {
+   "k": "topComp",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    1,
+    1.15,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 269,
+    "max": 269,
+    "shortMean": 19.4,
+    "shortMax": 22.2
+   },
+   "layers": "",
+   "release": {
+    "ms": 3382.2,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 23.9,
+    "max": 272.5
+   },
+   "relWall": 9192
+  },
+  {
+   "k": "noseDroop",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    -0.2,
+    0.6,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 264,
+    "max": 264,
+    "shortMean": 23.5,
+    "shortMax": 24.7
+   },
+   "layers": "gear 599, crew 393, wing 386, light 218, eng 136, access 70",
+   "release": {
+    "ms": 2935.4,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 24.5,
+    "max": 264.2
+   },
+   "relWall": 8890
+  },
+  {
+   "k": "noseLen",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0.2,
+    2.5,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 245.7,
+    "max": 245.7,
+    "shortMean": 18.1,
+    "shortMax": 18.9
+   },
+   "layers": "crew 289, wing 206, light 204, gear 133, eng 122, access 70",
+   "release": {
+    "ms": 2971.5,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 20.3,
+    "max": 246.9
+   },
+   "relWall": 8842
+  },
+  {
+   "k": "noseW",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0.5,
+    1.5,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 260.6,
+    "max": 260.6,
+    "shortMean": 20.2,
+    "shortMax": 20.7
+   },
+   "layers": "wing 343, crew 257, light 197, gear 172, eng 119, access 69",
+   "release": {
+    "ms": 2404.2,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 20.8,
+    "max": 260.8
+   },
+   "relWall": 8323
+  },
+  {
+   "k": "noseH",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0.05,
+    1.2,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 243.4,
+    "max": 243.4,
+    "shortMean": 19.3,
+    "shortMax": 19.9
+   },
+   "layers": "crew 286, light 204, wing 198, gear 127, eng 115, access 63",
+   "release": {
+    "ms": 2317.4,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 19.9,
+    "max": 243.6
+   },
+   "relWall": 8132
+  },
+  {
+   "k": "frNoseBotZ",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.6,
+    0.6,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 255.5,
+    "max": 255.5,
+    "shortMean": 22,
+    "shortMax": 24
+   },
+   "layers": "crew 281, wing 202, light 181, gear 126, eng 118, access 62",
+   "release": {
+    "ms": 2898.7,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 255.7,
+    "max": 4939.1
+   },
+   "relWall": 8782
+  },
+  {
+   "k": "noseCrown",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    1,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 251.2,
+    "max": 251.2,
+    "shortMean": 21,
+    "shortMax": 22.9
+   },
+   "layers": "wing 590, crew 343, light 202, gear 190, eng 130, access 61",
+   "release": {
+    "ms": 2924,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 21.6,
+    "max": 251.5
+   },
+   "relWall": 8863
+  },
+  {
+   "k": "noseTopRound",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    1,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 503.4,
+    "max": 503.4,
+    "shortMean": 20.8,
+    "shortMax": 22.2
+   },
+   "layers": "crew 350, wing 222, light 220, eng 139, gear 137, access 64",
+   "release": {
+    "ms": 2414,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 23.8,
+    "max": 506.5
+   },
+   "relWall": 8292
+  },
+  {
+   "k": "noseBotRound",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    1,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 276.2,
+    "max": 276.2,
+    "shortMean": 18,
+    "shortMax": 19
+   },
+   "layers": "crew 305, wing 218, light 199, gear 126, eng 123, access 62",
+   "release": {
+    "ms": 2443,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 20.8,
+    "max": 276.4
+   },
+   "relWall": 8482
+  },
+  {
+   "k": "noseKeelSq",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    1,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 283.6,
+    "max": 283.6,
+    "shortMean": 21.7,
+    "shortMax": 23.4
+   },
+   "layers": "crew 288, light 224, wing 216, eng 136, gear 130, access 69",
+   "release": {
+    "ms": 2515.5,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 22.5,
+    "max": 283.9
+   },
+   "relWall": 8521
+  },
+  {
+   "k": "crSillNose",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    -1,
+    3,
+    0.05
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 318.5,
+    "max": 716.4,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "ext 1",
+   "release": {
+    "ms": 516.6,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 319.3,
+    "max": 721.5
+   },
+   "relWall": 8939
+  },
+  {
+   "k": "wsBaseLift",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    0.8,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 279.6,
+    "max": 279.6,
+    "shortMean": 21,
+    "shortMax": 21.7
+   },
+   "layers": "",
+   "release": {
+    "ms": 2831.2,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 21.7,
+    "max": 280.8
+   },
+   "relWall": 8913
+  },
+  {
+   "k": "noseTip",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    0.98,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 267.6,
+    "max": 267.6,
+    "shortMean": 18.2,
+    "shortMax": 19.6
+   },
+   "layers": "crew 329, wing 221, light 206, gear 143, eng 139, access 70",
+   "release": {
+    "ms": 2386.4,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 20.6,
+    "max": 269.5
+   },
+   "relWall": 8388
+  },
+  {
+   "k": "noseTipV",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    -1,
+    0.98,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3,
+    "shortMax": 4.1
+   },
+   "layers": "",
+   "release": {
+    "ms": 40,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.5,
+    "max": 6.9
+   },
+   "relWall": 5860
+  },
+  {
+   "k": "crNoseCap",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    3,
+    0.05
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 293.1,
+    "max": 733.3,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "",
+   "release": {
+    "ms": 480.6,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 293.3,
+    "max": 962
+   },
+   "relWall": 8782
+  },
+  {
+   "k": "crFrontCap",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    3,
+    0.05
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 277.7,
+    "max": 352.4,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "",
+   "release": {
+    "ms": 530.4,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 277.8,
+    "max": 568.5
+   },
+   "relWall": 8551
+  },
+  {
+   "k": "cowlEase",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    1,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 268.6,
+    "max": 268.6,
+    "shortMean": 24.6,
+    "shortMax": 33.6
+   },
+   "layers": "",
+   "release": {
+    "ms": 2796.7,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 268.8,
+    "max": 5173.1
+   },
+   "relWall": 8340
+  },
+  {
+   "k": "cowlEaseBot",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    -1,
+    1,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.9,
+    "shortMax": 4.2
+   },
+   "layers": "",
+   "release": {
+    "ms": 37,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.2,
+    "max": 7.1
+   },
+   "relWall": 5665
+  },
+  {
+   "k": "cowlBulge",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0.85,
+    1.3,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 241.1,
+    "max": 241.1,
+    "shortMean": 17.8,
+    "shortMax": 18.3
+   },
+   "layers": "",
+   "release": {
+    "ms": 2567.3,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 18.2,
+    "max": 241.4
+   },
+   "relWall": 8135
+  },
+  {
+   "k": "noseDome",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    1,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 242.6,
+    "max": 242.6,
+    "shortMean": 19.8,
+    "shortMax": 20.8
+   },
+   "layers": "crew 276, wing 193, light 180, eng 121, gear 118, access 61",
+   "release": {
+    "ms": 2502.5,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 20.5,
+    "max": 242.9
+   },
+   "relWall": 8626
+  },
+  {
+   "k": "aeroWsLen",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.2,
+    2.5,
+    0.01
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 355.3,
+    "max": 457.4,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "",
+   "release": {
+    "ms": 492.7,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 355.4,
+    "max": 721.1
+   },
+   "relWall": 8960
+  },
+  {
+   "k": "aeroLen",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.1,
+    2.5,
+    0.01
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 321.2,
+    "max": 437.6,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "",
+   "release": {
+    "ms": 469,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 321.3,
+    "max": 664.9
+   },
+   "relWall": 8357
+  },
+  {
+   "k": "aeroTipW",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.05,
+    1.2,
+    0.01
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 267.4,
+    "max": 346.2,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "ext 3",
+   "release": {
+    "ms": 637.8,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 267.5,
+    "max": 551.7
+   },
+   "relWall": 8511
+  },
+  {
+   "k": "aeroTipH",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.05,
+    1.2,
+    0.01
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 302.9,
+    "max": 372.1,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "ext 3",
+   "release": {
+    "ms": 461,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 303.6,
+    "max": 613.7
+   },
+   "relWall": 8128
+  },
+  {
+   "k": "aeroDroop",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.3,
+    0.6,
+    0.005
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 281.2,
+    "max": 632.2,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "",
+   "release": {
+    "ms": 463.7,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 281.7,
+    "max": 634.2
+   },
+   "relWall": 8137
+  },
+  {
+   "k": "aeroRound",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    1,
+    0.01
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 274,
+    "max": 347.1,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "ext 5",
+   "release": {
+    "ms": 504.3,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 274.2,
+    "max": 556.7
+   },
+   "relWall": 8303
+  },
+  {
+   "k": "ringCowl1W",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    -0.25,
+    0.25,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 250,
+    "max": 250,
+    "shortMean": 18.7,
+    "shortMax": 20.9
+   },
+   "layers": "",
+   "release": {
+    "ms": 2180.9,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 21,
+    "max": 725.1
+   },
+   "relWall": 12798
+  },
+  {
+   "k": "ringCowl2W",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    -0.25,
+    0.25,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 487,
+    "max": 487,
+    "shortMean": 21.7,
+    "shortMax": 24.3
+   },
+   "layers": "crew 259, wing 194, light 185, gear 111, eng 109, access 61",
+   "release": {
+    "ms": 2643.3,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 489.1,
+    "max": 4890
+   },
+   "relWall": 8438
+  },
+  {
+   "k": "pfW",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.3,
+    3,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 268.2,
+    "max": 268.2,
+    "shortMean": 19.5,
+    "shortMax": 20.3
+   },
+   "layers": "crew 277, wing 202, light 186, eng 142, gear 122, access 63",
+   "release": {
+    "ms": 2479.4,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 22.4,
+    "max": 270.3
+   },
+   "relWall": 8179
+  },
+  {
+   "k": "pilotLen",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0.1,
+    2,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 253.1,
+    "max": 253.1,
+    "shortMean": 19.3,
+    "shortMax": 22.4
+   },
+   "layers": "wing 320, crew 274, light 202, gear 160, eng 121, access 58",
+   "release": {
+    "ms": 2923.7,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 19.4,
+    "max": 253.3
+   },
+   "relWall": 8573
+  },
+  {
+   "k": "floorUp",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    1.2,
+    0.005
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 1014.1,
+    "max": 1437.1,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "crew 533",
+   "release": {
+    "ms": 484.7,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "cut again"
+    }
+   },
+   "tickWall": {
+    "p50": 1014.3,
+    "max": 1648.2
+   },
+   "relWall": 8472
+  },
+  {
+   "k": "floorLift",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.1,
+    0.2,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "preview": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 779.9,
+    "max": 1145.4,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "crew 473",
+   "release": {
+    "ms": 1796.2,
+    "path": "whole",
+    "why": "the crew moved in the drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "the crew moved in the drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 781,
+    "max": 1145.6
+   },
+   "relWall": 7577
+  },
+  {
+   "k": "wsRun",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0.2,
+    2,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 265.4,
+    "max": 265.4,
+    "shortMean": 21,
+    "shortMax": 21.9
+   },
+   "layers": "crew 240, wing 182, light 173, gear 143, eng 117, access 43",
+   "release": {
+    "ms": 3075.6,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 21.9,
+    "max": 265.7
+   },
+   "relWall": 8871
+  },
+  {
+   "k": "wsTopOff",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    0.5,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 270.9,
+    "max": 270.9,
+    "shortMean": 21.1,
+    "shortMax": 22.3
+   },
+   "layers": "wing 350, crew 280, light 194, gear 175, eng 135, access 80",
+   "release": {
+    "ms": 3045.3,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 21.6,
+    "max": 272
+   },
+   "relWall": 8871
+  },
+  {
+   "k": "frWinBotZ",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.6,
+    0.6,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 263,
+    "max": 263,
+    "shortMean": 19.4,
+    "shortMax": 20
+   },
+   "layers": "wing 575, crew 274, light 224, gear 201, eng 116, access 77",
+   "release": {
+    "ms": 3203.6,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 22.6,
+    "max": 265.7
+   },
+   "relWall": 9342
+  },
+  {
+   "k": "frPostBotY",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -1.6,
+    1.8,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 265.2,
+    "max": 265.2,
+    "shortMean": 21.5,
+    "shortMax": 22.6
+   },
+   "layers": "wing 360, crew 311, light 235, gear 187, eng 146, access 86",
+   "release": {
+    "ms": 3163.8,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 22.7,
+    "max": 265.4
+   },
+   "relWall": 9350
+  },
+  {
+   "k": "frPostTopZ",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.6,
+    0.6,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 288.5,
+    "max": 288.5,
+    "shortMean": 24.9,
+    "shortMax": 26.4
+   },
+   "layers": "wing 379, crew 297, light 216, gear 186, eng 139, access 89",
+   "release": {
+    "ms": 3147.4,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 26.1,
+    "max": 288.8
+   },
+   "relWall": 8900
+  },
+  {
+   "k": "frPostWaistZ",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.6,
+    0.6,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 245.4,
+    "max": 245.4,
+    "shortMean": 19.8,
+    "shortMax": 21.1
+   },
+   "layers": "wing 372, crew 306, light 221, gear 189, eng 152, access 81",
+   "release": {
+    "ms": 3013.5,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 21.2,
+    "max": 757.9
+   },
+   "relWall": 13426
+  },
+  {
+   "k": "frPostBotZ",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.6,
+    0.6,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 236.2,
+    "max": 236.2,
+    "shortMean": 21.7,
+    "shortMax": 31.9
+   },
+   "layers": "wing 429, eng 318, crew 272, gear 183, light 180, access 77",
+   "release": {
+    "ms": 2578.9,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 237.8,
+    "max": 4863
+   },
+   "relWall": 8456
+  },
+  {
+   "k": "floorY",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    -1.2,
+    0,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 265.4,
+    "max": 265.4,
+    "shortMean": 22.9,
+    "shortMax": 23.7
+   },
+   "layers": "wing 329, crew 258, light 207, gear 170, eng 113, access 77",
+   "release": {
+    "ms": 2571.1,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 23.8,
+    "max": 265.6
+   },
+   "relWall": 8315
+  },
+  {
+   "k": "frCabTopZ",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.6,
+    0.6,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 231.2,
+    "max": 231.2,
+    "shortMean": 17.7,
+    "shortMax": 18.1
+   },
+   "layers": "wing 306, crew 265, light 189, gear 153, eng 115, access 74",
+   "release": {
+    "ms": 2488.3,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 18.2,
+    "max": 231.5
+   },
+   "relWall": 8148
+  },
+  {
+   "k": "frCabWaistZ",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.6,
+    0.6,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 225,
+    "max": 225,
+    "shortMean": 18.2,
+    "shortMax": 19.5
+   },
+   "layers": "wing 300, crew 241, light 182, gear 144, eng 109, access 73",
+   "release": {
+    "ms": 2750.7,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 19.6,
+    "max": 225.2
+   },
+   "relWall": 8733
+  },
+  {
+   "k": "frCabBotZ",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.6,
+    0.6,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 268.2,
+    "max": 268.2,
+    "shortMean": 22.9,
+    "shortMax": 27.1
+   },
+   "layers": "wing 318, crew 251, light 191, gear 152, eng 113, access 71",
+   "release": {
+    "ms": 3094.1,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 24.3,
+    "max": 268.5
+   },
+   "relWall": 8739
+  },
+  {
+   "k": "pillarW",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    0.3,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 450.6,
+    "max": 450.6,
+    "shortMean": 21.2,
+    "shortMax": 23.3
+   },
+   "layers": "wing 608, crew 275, light 225, gear 190, eng 155, access 86",
+   "release": {
+    "ms": 2534.1,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 22.4,
+    "max": 450.9
+   },
+   "relWall": 8700
+  },
+  {
+   "k": "cabPillarW",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.02,
+    0.3,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.2,
+    "shortMax": 5.1
+   },
+   "layers": "",
+   "release": {
+    "ms": 37.3,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.2,
+    "max": 7.2
+   },
+   "relWall": 5948
+  },
+  {
+   "k": "openFore",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    0.6,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.9,
+    "shortMax": 3.5
+   },
+   "layers": "",
+   "release": {
+    "ms": 39.6,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 2.9,
+    "max": 7.5
+   },
+   "relWall": 5901
+  },
+  {
+   "k": "openAft",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    0.6,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.8,
+    "shortMax": 4
+   },
+   "layers": "",
+   "release": {
+    "ms": 38.3,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 2.9,
+    "max": 4.1
+   },
+   "relWall": 5767
+  },
+  {
+   "k": "openRim",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    0.05,
+    0.001
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.8,
+    "shortMax": 3.8
+   },
+   "layers": "",
+   "release": {
+    "ms": 35.2,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.5,
+    "max": 5.1
+   },
+   "relWall": 5747
+  },
+  {
+   "k": "openScreenH",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.05,
+    0.5,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.8,
+    "shortMax": 3.5
+   },
+   "layers": "",
+   "release": {
+    "ms": 40.3,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.2,
+    "max": 820.1
+   },
+   "relWall": 11009
+  },
+  {
+   "k": "openScreenRake",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    70,
+    1
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.5,
+    "shortMax": 4.3
+   },
+   "layers": "",
+   "release": {
+    "ms": 37.9,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 4.4,
+    "max": 5042.3
+   },
+   "relWall": 5905
+  },
+  {
+   "k": "wsBaseBow",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    1.2,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 261.5,
+    "max": 261.5,
+    "shortMean": 19.6,
+    "shortMax": 20.9
+   },
+   "layers": "",
+   "release": {
+    "ms": 2870.7,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 20.2,
+    "max": 261.7
+   },
+   "relWall": 8679
+  },
+  {
+   "k": "wsCeilBow",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    0.6,
+    0.005
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 275.2,
+    "max": 275.2,
+    "shortMean": 19.9,
+    "shortMax": 21.1
+   },
+   "layers": "wing 307, crew 256, light 194, gear 132, eng 113, hinge 107",
+   "release": {
+    "ms": 2694.2,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 20.1,
+    "max": 275.5
+   },
+   "relWall": 8532
+  },
+  {
+   "k": "wsShoulder",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    1,
+    0.01
+   ],
+   "cls": "c whole",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "whole (deferred)": 1
+    },
+    "deform": 5,
+    "previews": 5,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 2243.9,
+    "max": 2243.9,
+    "shortMean": 24.6,
+    "shortMax": 25.7
+   },
+   "layers": "crew 627, wing 210, gear 157, eng 134, cowl 43, fin 7",
+   "release": {
+    "ms": 3288.2,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 25.8,
+    "max": 2510.1
+   },
+   "relWall": 9460
+  },
+  {
+   "k": "wsShoulderX",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.3,
+    0.95,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 311.3,
+    "max": 311.3,
+    "shortMean": 25.7,
+    "shortMax": 26
+   },
+   "layers": "crew 404, light 342, wing 208, gear 149, eng 127, access 92",
+   "release": {
+    "ms": 3073.6,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 26.2,
+    "max": 311.6
+   },
+   "relWall": 9282
+  },
+  {
+   "k": "wsShoulderTop",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    1,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 314,
+    "max": 314,
+    "shortMean": 25,
+    "shortMax": 27.1
+   },
+   "layers": "wing 459, crew 317, light 282, eng 182, gear 176, access 91",
+   "release": {
+    "ms": 3106.4,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 26.6,
+    "max": 314.2
+   },
+   "relWall": 9389
+  },
+  {
+   "k": "wsShoulderBase",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    1,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 633.1,
+    "max": 633.1,
+    "shortMean": 26.1,
+    "shortMax": 27.9
+   },
+   "layers": "crew 599, light 289, wing 227, gear 184, eng 155, access 89",
+   "release": {
+    "ms": 2797.1,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 26.9,
+    "max": 634.4
+   },
+   "relWall": 9159
+  },
+  {
+   "k": "bubH",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.2,
+    1.4,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.1,
+    "shortMax": 4.7
+   },
+   "layers": "",
+   "release": {
+    "ms": 41.2,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 4,
+    "max": 6.6
+   },
+   "relWall": 6069
+  },
+  {
+   "k": "bubAt",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.15,
+    0.85,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.9,
+    "shortMax": 3.6
+   },
+   "layers": "",
+   "release": {
+    "ms": 39.1,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.4,
+    "max": 6.4
+   },
+   "relWall": 5954
+  },
+  {
+   "k": "bubW",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.8,
+    1.5,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3,
+    "shortMax": 4.2
+   },
+   "layers": "",
+   "release": {
+    "ms": 37.9,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 4.2,
+    "max": 5.7
+   },
+   "relWall": 5929
+  },
+  {
+   "k": "bubH2",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    1.4,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.1,
+    "shortMax": 4.4
+   },
+   "layers": "",
+   "release": {
+    "ms": 41.3,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.7,
+    "max": 738.9
+   },
+   "relWall": 10970
+  },
+  {
+   "k": "bubAt2",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.15,
+    0.85,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.7,
+    "shortMax": 5.3
+   },
+   "layers": "",
+   "release": {
+    "ms": 42.5,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 6,
+    "max": 5216.3
+   },
+   "relWall": 5978
+  },
+  {
+   "k": "bubW2",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.8,
+    1.5,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.9,
+    "shortMax": 3.5
+   },
+   "layers": "",
+   "release": {
+    "ms": 38.7,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.6,
+    "max": 5.9
+   },
+   "relWall": 5858
+  },
+  {
+   "k": "bubH3",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    1.4,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.8,
+    "shortMax": 3.9
+   },
+   "layers": "",
+   "release": {
+    "ms": 37.8,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 2.6,
+    "max": 6.4
+   },
+   "relWall": 5752
+  },
+  {
+   "k": "bubAt3",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.15,
+    0.85,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.8,
+    "shortMax": 3.9
+   },
+   "layers": "",
+   "release": {
+    "ms": 38.8,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3,
+    "max": 4
+   },
+   "relWall": 5508
+  },
+  {
+   "k": "bubW3",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.8,
+    1.5,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.7,
+    "shortMax": 3.3
+   },
+   "layers": "",
+   "release": {
+    "ms": 36.1,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.1,
+    "max": 3.5
+   },
+   "relWall": 5858
+  },
+  {
+   "k": "apilW",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.2,
+    3,
+    0.01
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 296.8,
+    "max": 296.8,
+    "shortMean": 21.5,
+    "shortMax": 23.5
+   },
+   "layers": "",
+   "release": {
+    "ms": 2527.4,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 23.7,
+    "max": 297.1
+   },
+   "relWall": 8398
+  },
+  {
+   "k": "apilPerp",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    1,
+    0.05
+   ],
+   "cls": "a deform",
+   "ticks": {
+    "long": 1,
+    "short": 5,
+    "paths": {
+     "deform": 1
+    },
+    "deform": 6,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 242.5,
+    "max": 242.5,
+    "shortMean": 17.1,
+    "shortMax": 17.3
+   },
+   "layers": "wing 310, crew 259, light 181, gear 132, eng 128, access 76",
+   "release": {
+    "ms": 3043.8,
+    "path": "whole",
+    "why": "a deformed drag",
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 0,
+    "whole": 1,
+    "last": {
+     "why": null,
+     "whole": "a deformed drag",
+     "floor": null
+    }
+   },
+   "tickWall": {
+    "p50": 17.3,
+    "max": 243.5
+   },
+   "relWall": 8760
+  },
+  {
+   "k": "paxWinN",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    24,
+    1
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 446.7,
+    "max": 764.2,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "ext 10",
+   "release": {
+    "ms": 510.3,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 470.4,
+    "max": 764.3
+   },
+   "relWall": 8535
+  },
+  {
+   "k": "paxWinZ",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    -6,
+    3.5,
+    0.01
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 501,
+    "max": 657.5,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "",
+   "release": {
+    "ms": 611.6,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 501.2,
+    "max": 942.3
+   },
+   "relWall": 9302
+  },
+  {
+   "k": "paxWinPitch",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0.2,
+    1.5,
+    0.01
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 566.5,
+    "max": 856.1,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "panel 1, ext 1",
+   "release": {
+    "ms": 513.9,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 643.7,
+    "max": 858.6
+   },
+   "relWall": 8874
+  },
+  {
+   "k": "paxWinY",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    -1,
+    1.2,
+    0.01
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 448,
+    "max": 990.1,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "",
+   "release": {
+    "ms": 569.3,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 449.9,
+    "max": 1276.9
+   },
+   "relWall": 8792
+  },
+  {
+   "k": "paxWinW",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0.05,
+    1.5,
+    0.01
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 587.9,
+    "max": 665.9,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "",
+   "release": {
+    "ms": 575.9,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 1051,
+    "max": 5562.8
+   },
+   "relWall": 9168
+  },
+  {
+   "k": "paxWinH",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0.05,
+    1,
+    0.01
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 604.6,
+    "max": 1007.3,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "",
+   "release": {
+    "ms": 550.3,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 605.5,
+    "max": 1315.6
+   },
+   "relWall": 9602
+  },
+  {
+   "k": "paxWinTopK",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    2,
+    0.01
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 490.6,
+    "max": 789.5,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "",
+   "release": {
+    "ms": 599.7,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 490.8,
+    "max": 1106.2
+   },
+   "relWall": 9081
+  },
+  {
+   "k": "paxWinSkew",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    -0.6,
+    0.6,
+    0.005
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 567.2,
+    "max": 988,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "",
+   "release": {
+    "ms": 586.6,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 567.4,
+    "max": 1273.4
+   },
+   "relWall": 9737
+  },
+  {
+   "k": "paxWinR",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    0.45,
+    0.005
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 676.2,
+    "max": 1050.4,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "",
+   "release": {
+    "ms": 580,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 676.4,
+    "max": 1115.4
+   },
+   "relWall": 8961
+  },
+  {
+   "k": "paxWinR1",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.01,
+    0.45,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.2,
+    "shortMax": 4.6
+   },
+   "layers": "",
+   "release": {
+    "ms": 41,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.5,
+    "max": 6.4
+   },
+   "relWall": 6146
+  },
+  {
+   "k": "paxWinR2",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.01,
+    0.45,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3,
+    "shortMax": 3.8
+   },
+   "layers": "",
+   "release": {
+    "ms": 35.3,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.3,
+    "max": 7.5
+   },
+   "relWall": 6200
+  },
+  {
+   "k": "paxWinR3",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.01,
+    0.45,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.3,
+    "shortMax": 4.2
+   },
+   "layers": "",
+   "release": {
+    "ms": 40,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 4.1,
+    "max": 6.3
+   },
+   "relWall": 6062
+  },
+  {
+   "k": "paxWinR4",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.01,
+    0.45,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3,
+    "shortMax": 4.8
+   },
+   "layers": "",
+   "release": {
+    "ms": 41.3,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 2.9,
+    "max": 5
+   },
+   "relWall": 5952
+  },
+  {
+   "k": "paxWinDepth",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    0.03,
+    0.001
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 703.6,
+    "max": 878.8,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "panel 1",
+   "release": {
+    "ms": 568.7,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 703.8,
+    "max": 1317.6
+   },
+   "relWall": 9876
+  },
+  {
+   "k": "paxWinBulge",
+   "lab": "canopy",
+   "vis": true,
+   "range": [
+    0,
+    0.2,
+    0.005
+   ],
+   "cls": "b detail",
+   "ticks": {
+    "long": 6,
+    "short": 0,
+    "paths": {
+     "detail": 6
+    },
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": 998.7,
+    "max": 1177.3,
+    "shortMean": null,
+    "shortMax": null
+   },
+   "layers": "ext 1",
+   "release": {
+    "ms": 592.8,
+    "path": "release slice",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "crew(sheet) panel(always) cowl(fed) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(fed) float(fed) fin(fed) stab(fed) pod(fed) ext(always)",
+     "whole": null,
+     "floor": "kept"
+    }
+   },
+   "tickWall": {
+    "p50": 1177.6,
+    "max": 1951.4
+   },
+   "relWall": 14979
+  },
+  {
+   "k": "paxWinR5",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.01,
+    0.45,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 4.9,
+    "shortMax": 6.9
+   },
+   "layers": "",
+   "release": {
+    "ms": 41.8,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 377.6,
+    "max": 5612.6
+   },
+   "relWall": 6255
+  },
+  {
+   "k": "win2Z",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -6,
+    3.5,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.2,
+    "shortMax": 5.1
+   },
+   "layers": "",
+   "release": {
+    "ms": 38.5,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.5,
+    "max": 6.1
+   },
+   "relWall": 6073
+  },
+  {
+   "k": "win2Pitch",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.2,
+    1.5,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.9,
+    "shortMax": 3.5
+   },
+   "layers": "",
+   "release": {
+    "ms": 39.1,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.1,
+    "max": 6.8
+   },
+   "relWall": 6200
+  },
+  {
+   "k": "win2Y",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -1,
+    1.2,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.2,
+    "shortMax": 4.5
+   },
+   "layers": "",
+   "release": {
+    "ms": 41.6,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.8,
+    "max": 7.8
+   },
+   "relWall": 6117
+  },
+  {
+   "k": "win2W",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.05,
+    1.5,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.6,
+    "shortMax": 4.6
+   },
+   "layers": "",
+   "release": {
+    "ms": 40.6,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.6,
+    "max": 8.1
+   },
+   "relWall": 5960
+  },
+  {
+   "k": "win2H",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.05,
+    1,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.8,
+    "shortMax": 3.7
+   },
+   "layers": "",
+   "release": {
+    "ms": 39.6,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3,
+    "max": 3.9
+   },
+   "relWall": 6130
+  },
+  {
+   "k": "win2TopK",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    2,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.5,
+    "shortMax": 4.9
+   },
+   "layers": "",
+   "release": {
+    "ms": 38.1,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 4.3,
+    "max": 6.7
+   },
+   "relWall": 6261
+  },
+  {
+   "k": "win2Skew",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.6,
+    0.6,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.2,
+    "shortMax": 4.4
+   },
+   "layers": "",
+   "release": {
+    "ms": 45.8,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 4.1,
+    "max": 6.7
+   },
+   "relWall": 5948
+  },
+  {
+   "k": "win2R",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    0.45,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.9,
+    "shortMax": 3.6
+   },
+   "layers": "",
+   "release": {
+    "ms": 37.9,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.2,
+    "max": 7
+   },
+   "relWall": 6029
+  },
+  {
+   "k": "win2R1",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.01,
+    0.45,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.1,
+    "shortMax": 4.1
+   },
+   "layers": "",
+   "release": {
+    "ms": 39.1,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 4.1,
+    "max": 6.2
+   },
+   "relWall": 6050
+  },
+  {
+   "k": "win2R2",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.01,
+    0.45,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.1,
+    "shortMax": 4.4
+   },
+   "layers": "",
+   "release": {
+    "ms": 38.5,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 4.6,
+    "max": 760.2
+   },
+   "relWall": 11140
+  },
+  {
+   "k": "win2R3",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.01,
+    0.45,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 4,
+    "shortMax": 6.3
+   },
+   "layers": "",
+   "release": {
+    "ms": 43.6,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 9.4,
+    "max": 5225.3
+   },
+   "relWall": 5968
+  },
+  {
+   "k": "win2R4",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.01,
+    0.45,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.9,
+    "shortMax": 3.6
+   },
+   "layers": "",
+   "release": {
+    "ms": 38.9,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.4,
+    "max": 7.2
+   },
+   "relWall": 5989
+  },
+  {
+   "k": "win2Depth",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    0.03,
+    0.001
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.2,
+    "shortMax": 5.3
+   },
+   "layers": "",
+   "release": {
+    "ms": 37.2,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.5,
+    "max": 5.4
+   },
+   "relWall": 5952
+  },
+  {
+   "k": "win2Bulge",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    0.2,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.3,
+    "shortMax": 5.2
+   },
+   "layers": "",
+   "release": {
+    "ms": 37.7,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.4,
+    "max": 19.3
+   },
+   "relWall": 5787
+  },
+  {
+   "k": "win2R5",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.01,
+    0.45,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.9,
+    "shortMax": 3.6
+   },
+   "layers": "",
+   "release": {
+    "ms": 36.6,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.1,
+    "max": 13.2
+   },
+   "relWall": 5737
+  },
+  {
+   "k": "win3Z",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -6,
+    3.5,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.1,
+    "shortMax": 4.4
+   },
+   "layers": "",
+   "release": {
+    "ms": 38.8,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.3,
+    "max": 6.6
+   },
+   "relWall": 5909
+  },
+  {
+   "k": "win3Pitch",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.2,
+    1.5,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.1,
+    "shortMax": 4.2
+   },
+   "layers": "",
+   "release": {
+    "ms": 36.4,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.3,
+    "max": 6.4
+   },
+   "relWall": 5861
+  },
+  {
+   "k": "win3Y",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -1,
+    1.2,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3,
+    "shortMax": 3.6
+   },
+   "layers": "",
+   "release": {
+    "ms": 38.6,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.1,
+    "max": 7.3
+   },
+   "relWall": 5911
+  },
+  {
+   "k": "win3W",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.05,
+    1.5,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.2,
+    "shortMax": 4.5
+   },
+   "layers": "",
+   "release": {
+    "ms": 39.4,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.7,
+    "max": 6.2
+   },
+   "relWall": 6004
+  },
+  {
+   "k": "win3H",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0.05,
+    1,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3,
+    "shortMax": 4.1
+   },
+   "layers": "",
+   "release": {
+    "ms": 37.6,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 2.9,
+    "max": 6.7
+   },
+   "relWall": 5748
+  },
+  {
+   "k": "win3TopK",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    2,
+    0.01
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.7,
+    "shortMax": 3.3
+   },
+   "layers": "",
+   "release": {
+    "ms": 40.6,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.1,
+    "max": 730.5
+   },
+   "relWall": 11173
+  },
+  {
+   "k": "win3Skew",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.6,
+    0.6,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.8,
+    "shortMax": 5.7
+   },
+   "layers": "",
+   "release": {
+    "ms": 38.2,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 5.8,
+    "max": 4972.8
+   },
+   "relWall": 5923
+  },
+  {
+   "k": "win3R",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    0,
+    0.45,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.8,
+    "shortMax": 4.2
+   },
+   "layers": "",
+   "release": {
+    "ms": 39.6,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3,
+    "max": 4.3
+   },
+   "relWall": 5930
+  },
+  {
+   "k": "win3R1",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.01,
+    0.45,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 3.5,
+    "shortMax": 6.6
+   },
+   "layers": "",
+   "release": {
+    "ms": 37.9,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.1,
+    "max": 6.8
+   },
+   "relWall": 5884
+  },
+  {
+   "k": "win3R2",
+   "lab": "canopy",
+   "vis": false,
+   "range": [
+    -0.01,
+    0.45,
+    0.005
+   ],
+   "cls": "b preview",
+   "ticks": {
+    "long": 0,
+    "short": 6,
+    "paths": {},
+    "deform": 0,
+    "previews": 6,
+    "held": 0,
+    "lites": 0
+   },
+   "tickMs": {
+    "p50": null,
+    "max": null,
+    "shortMean": 2.9,
+    "shortMax": 3.5
+   },
+   "layers": "",
+   "release": {
+    "ms": 39.1,
+    "path": "release plan",
+    "why": null,
+    "builds": 1
+   },
+   "relCounters": {
+    "partial": 1,
+    "whole": 0,
+    "last": {
+     "why": "panel(always) cowlAft(always) ext(always)",
+     "whole": null,
+     "floor": "put back"
+    }
+   },
+   "tickWall": {
+    "p50": 3.3,
+    "max": 3.6
+   },
+   "relWall": 5979
+  }
+ ]
+}
