@@ -1,14 +1,15 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T11:18:59Z (UTC)
+- updated: 2026-12-23T11:38:31Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
+- glrdy-1 (from * Pilot, the glider ready, LANDING): GLIDE, UNIFY, TOW, PILOT, PILOTMATRIX, WS109, TAKEOFF, WATERTANK, ULTRALIGHT, STOL at --jobs=2, then APSMOOTH alone with a 3 h runner copy; all node. Side p 6701f21ce on the baron-1 helper after sgrdy-1's APSMOOTH re-runs; side m 30bc6dbc9 HERE after heat-impact-8's table (~12Z). WORKER-9 writes the by-name comparison. out: claude/ci-results-glrdy-1
 - reds-gear-fix attempt 2 (from * A0 REDS, 14200bc10 -> 419e47b2d, built): DMGGEAR, 3 h runner copy. Attempt 1 was CUT at the 3 h cap at 09:14Z, NO VERDICT. WORKER-9's fault: it was paused 52 min for the landing run. Attempt 2 RUNNING HERE since 10:44Z, never paused, beside heat-impact-8 (one lane). out: claude/ci-results-reds-gear-fix
 - heat-impact-8 (from * Engines · heat, 49f4f2857 = the h1d-wip tip with WS-563, changed from 21a4a9d66 before it started; built): HEATNET, COOL, COWL, JOIN, STOL, BENCH at --jobs=1, then heat_real.js and heat_impact.js (~1.5 h, node). RUNNING HERE since 10:44Z; gates and heat_real are pushed as they finish. out: claude/ci-results-heat-impact-8
-- sgrdy-1 (from * Pilot, a ready's gate table): GLIDE, UNIFY, TOW, PILOT, PILOTMATRIX, WS109, TAKEOFF, APSMOOTH (all node) on side p df891633a and side m 30bc6dbc9, each built, then a by-name FAIL-row comparison. A landing job: RUNNING on the baron-1 helper since ~07:50Z (this box is full with planes-cabin-1-a4 until ~10Z). out: claude/ci-results-sgrdy-1
+- sgrdy-1 (from * Pilot, a ready's gate table; on the baron-1 helper): both sides DONE, 13 PASS / 7 FAIL / 1 CUT each (APSMOOTH CUT on both); APSMOOTH re-runs in progress there. out: claude/ci-results-sgrdy-1
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 - planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): batch 2 DONE 22:38Z. b1's 13 so far: PASS 10 (COWL, COOL, JOIN, STOL, GEOPARITY, BENCH, UISMOKE, PARTS, GEN, SPECFIX); FAIL: ARCHETYPES (shards 2 and 3: Caravan-alike, Archaeopteryx-alike, LS4-alike circuits) and JOINPARITY (3: metal Cessna / twin floatplane node vs page mass); DERIVED NO VERDICT, shards 6, 8 and 17 CUT at 1800 s. Batch 3 (the other 64) and the DERIVED 6/8/17 re-runs (no timeout) MOVED at 08:00Z to the heads-1 helper (PAUSED there at ~09:35Z for the landing job's DERIVED shards, then resumed) (free after m1), so they don't wait for the landing run here; helper out: claude/ci-results-planes-ws518-b1-b3, merged into b1's summary by WORKER-9 at the end. out: claude/ci-results-planes-ws518-b1
 - cards-m3a (from A0 Integration, master 8dec759d6, built): 52 gates; CARDS SKIPPED-BROWSER. RUNNING on the baron-1 helper since ~19:3xZ (5 of 85 jobs at 19:35Z). out: claude/ci-results-cards-m3a
