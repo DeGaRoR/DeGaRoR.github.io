@@ -8,7 +8,7 @@
 // the pilot holds the same object it sent last; sim_view.js take() puts its copy back. The worker's own host made in node (the
 // test field, as the Lab flies it; GATE DMGINST's way), every step published to a real sim_view.js view as the page gets it
 // (structured-cloned), and on EVERY snapshot the view's ap.intent against the full copy (simHostPlain(ap.intent, 4), what was
-// sent before) serialised as the clone serialises it (v8.serialize): byte for byte.
+// sent before) as the page got it through the clone: the same keys in the same order, the same numbers (Object.is).
 //   1 the strings and keys of the two sides agree
 //   2 the Cub's circuit from the runway (lift-off, crosswind, downwind ...): every snapshot equal; the marker carried most of
 //     the air's snapshots; a new path sent whole again (more than one full send)
@@ -28,7 +28,22 @@ const SV = require(path.join(ROOT, 'src', 'viewer', 'sim_view.js'));
 let fails = 0;
 const row = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) fails++; };
 const ser = o => V8.serialize(o === undefined ? null : o);
-const eqB = (a, b) => a.length === b.length && a.equals(b);
+// THE SAME DATA: the same types, the same keys in the same order, arrays of the same length with the same holes, numbers by
+// Object.is (NaN = NaN, 0 != -0), the rest by ===. Not v8.serialize's bytes: a whole number held as a double serialises as a
+// double and comes back from the clone as a small integer - the same value, other bytes (pl-phys2-4: row 6, with no marker
+// at all, "differed" that way).
+function same(a, b) {
+  if (typeof a !== typeof b) return false;
+  if (typeof a === 'number') return Object.is(a, b);
+  if (a === null || b === null || typeof a !== 'object') return a === b;
+  if (Array.isArray(a) !== Array.isArray(b) || ArrayBuffer.isView(a) !== ArrayBuffer.isView(b)) return false;
+  if (Array.isArray(a)) { if (a.length !== b.length) return false; for (let i = 0; i < a.length; i++) { if ((i in a) !== (i in b) || !same(a[i], b[i])) return false; } return true; }
+  const ka = Object.keys(a), kb = Object.keys(b);
+  if (ka.length !== kb.length) return false;
+  for (let i = 0; i < ka.length; i++) if (ka[i] !== kb[i] || !same(a[ka[i]], b[kb[i]])) return false;
+  return true;
+}
+const clone = o => V8.deserialize(V8.serialize(o === undefined ? null : o));   // what the page gets of an object (postMessage's clone)
 
 row(SH.SIM_HOST_SAME === SV.SIM_VIEW_SAME && SH.SIM_HOST_SAME_KEYS.join() === SV.SIM_VIEW_SAME_KEYS.join(),
   `1 the marker and the keys agree (host '${SH.SIM_HOST_SAME}' [${SH.SIM_HOST_SAME_KEYS}], view '${SV.SIM_VIEW_SAME}' [${SV.SIM_VIEW_SAME_KEYS}])`);
@@ -66,13 +81,14 @@ function fly(o) {
     const msg = V8.deserialize(V8.serialize({ kind: 'snap', buf: null, meta: M }));   // the clone the page receives
     msg.buf = buf;
     view.take(msg);
-    const got = ser(view.ap.intent), want = ser(o.mutate && s >= o.mutate ? SH.simHostPlain(H.ap.intent, 4) : full);
+    const got = view.ap.intent, want = clone(o.mutate && s >= o.mutate ? SH.simHostPlain(H.ap.intent, 4) : full);
     R.bytesOld += ser(Object.assign({}, M, { ap: Object.assign({}, M.ap, { intent: full }) })).length;
     R.n++;
     R.phases.add(H.ap.phase);
-    if (!eqB(got, want)) { R.bad++; if (!R.first) R.first = { s, phase: H.ap.phase, got: got.length, want: want.length }; }
-    if (R.resetAt >= 0 && R.afterReset === null && s > R.resetAt) R.afterReset = { marks, equal: eqB(got, want) };
-    if (R.viewAt >= 0 && R.afterView === null && s >= R.viewAt) R.afterView = { marks, equal: eqB(got, want), hasPath };
+    const eq = same(got, want);
+    if (!eq) { R.bad++; if (!R.first) R.first = { s, phase: H.ap.phase }; }
+    if (R.resetAt >= 0 && R.afterReset === null && s > R.resetAt) R.afterReset = { marks, equal: eq };
+    if (R.viewAt >= 0 && R.afterView === null && s >= R.viewAt) R.afterView = { marks, equal: eq, hasPath };
   }
   delete globalThis.FLYDIY_PHYS2;
   return R;

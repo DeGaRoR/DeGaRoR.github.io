@@ -323590,8 +323590,8 @@ hot lines; `--metasize` the snapshot's biggest keys per phase; `ab` interleaved 
 - PHYS2-SNAP: sim_host.js sends intent.path and intent.taxi as SIM_HOST_SAME while the pilot holds the object it sent last (the rule
   SIM_HOST_AP_RARE flies ap.path / ap.legs by: a patternPath object is new for a new plan, never changed in place); sim_view.js take
   puts its copy back at the key's own place. apNew and 'resend' clear it with the rare fields. GATE SNAPSAME (core): every snapshot
-  of the Cub's and DC-3's circuits, a taxi, a reset and a new view, the real view's ap.intent = the full copy, v8.serialize byte for
-  byte; --selftest: a path changed in place is caught. If a pilot ever edits a path IN PLACE, give it a new object (or a version).
+  of the Cub's and DC-3's circuits, a taxi, a reset and a new view, the real view's ap.intent = the full copy as cloned (same keys in
+  the same order, numbers by Object.is; NOT v8.serialize bytes: a clone turns a whole double into a small integer); --selftest: a path changed in place is caught. If a pilot ever edits a path IN PLACE, give it a new object (or a version).
 - two solver sweeps that change no number (30_solver.js substep): a held AEROSTEP substep's forces in one sweep (0 + a, G m + a), and
   out.alt only on the substeps that write the readouts (subOut).
 - ?phys2=0 (FLYDIY_PHYS2 false, page and worker through the init): the old snapshot and the old sweeps, for the A/B on one page.
