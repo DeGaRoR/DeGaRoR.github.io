@@ -43,3 +43,12 @@ MICRO PASS
 
 totals: 7 PASS, 2 FAIL, 0 NO VERDICT, 0 SKIPPED of 9
 run_gates exit code 0 (all 12 lines run)
+
+== the base side: the red gates on master 8dec759d6 ==
+FRAMECOST: base = the full FRAMECOST log on exactly 8dec759d6 in claude/ci-results-a0-hp3-2, ci/a0-hp3-2/base.log (lines 592-1045). Base GATE FRAMECOST: FAIL (15) - the same 15 FAIL rows (same check, same 'from' figure); 11 word for word, 4 with other 'to' figures, all 4 LOWER here:
+    cub landing/bytes.uniforms    here 1949792 -> 2039740 | base 1949792 -> 2040196
+    cub landing/gl.calls          here 61478 -> 63431     | base 61478 -> 68405
+    cessna landing/bytes.uniforms here 2093728 -> 2180116 | base 2093728 -> 2180444
+    cessna landing/gl.calls       here 69641 -> 71200     | base 69641 -> 77141
+  rows red here and not on the base: none.
+BOOTLIFT: PASS here (master's row 'hard ... hard timeout' FAILs on 8dec759d6 - see claude/ci-results-a0-hp3b-bw3 / pl-bootwd-g1 side B): no base run needed for a green gate.
