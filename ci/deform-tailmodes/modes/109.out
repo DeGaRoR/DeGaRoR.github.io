@@ -1,0 +1,33 @@
+builds/boatlab/be103.json: nodes 142, beams 674, dof 426, zero modes 6, mirror axis z, mass 1006.5 kg; tail nodes stab 20 fin 13 boom 17
+  mode  1   5.18 Hz  tail   0.7 % (stab 0.0, fin 0.0, fittings 0.7, other tail 0.0; airframe 91.4, clusters 7.9)
+  mode  2   5.64 Hz  tail  11.2 % (stab 0.7, fin 0.0, fittings 10.4, other tail 0.0; airframe 26.5, clusters 62.3)
+  mode  3   6.63 Hz  tail   0.0 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.0, clusters 1.0)
+  mode  4   8.18 Hz  tail   0.1 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 89.6, clusters 10.3)
+  mode  5  10.33 Hz  tail   2.6 % (stab 0.1, fin 0.0, fittings 2.5, other tail 0.0; airframe 71.4, clusters 26.0)
+  mode  6  10.41 Hz  tail  20.4 % (stab 0.7, fin 0.1, fittings 19.7, other tail 0.0; airframe 48.7, clusters 30.8)
+  mode  7  11.14 Hz  tail  23.5 % (stab 1.2, fin 0.1, fittings 22.2, other tail 0.0; airframe 28.6, clusters 47.9)
+  mode  8  12.98 Hz  tail   4.8 % (stab 0.9, fin 0.0, fittings 3.9, other tail 0.0; airframe 91.2, clusters 3.9)
+  mode  9  13.29 Hz  tail  27.9 % (stab 14.9, fin 0.0, fittings 13.0, other tail 0.0; airframe 46.5, clusters 25.6)
+  mode 10  14.10 Hz  tail  45.6 % (stab 7.4, fin 0.0, fittings 38.2, other tail 0.0; airframe 36.6, clusters 17.8)
+  mode 11  14.85 Hz  tail   3.9 % (stab 1.1, fin 0.0, fittings 2.7, other tail 0.0; airframe 80.9, clusters 15.2)
+  mode 12  16.25 Hz  tail   3.2 % (stab 0.6, fin 0.0, fittings 2.5, other tail 0.0; airframe 81.1, clusters 15.7)
+  mode 13  16.39 Hz  tail   0.2 % (stab 0.0, fin 0.0, fittings 0.2, other tail 0.0; airframe 94.8, clusters 5.0)
+  mode 14  18.23 Hz  tail  44.8 % (stab 21.9, fin 0.1, fittings 22.9, other tail 0.0; airframe 39.7, clusters 15.5)
+  mode 15  20.13 Hz  tail   9.0 % (stab 1.1, fin 0.0, fittings 7.9, other tail 0.0; airframe 85.2, clusters 5.7)
+  mode 16  20.42 Hz  tail   0.6 % (stab 0.4, fin 0.0, fittings 0.2, other tail 0.0; airframe 98.5, clusters 0.9)
+  mode 17  21.94 Hz  tail   3.4 % (stab 0.4, fin 0.0, fittings 3.0, other tail 0.0; airframe 94.5, clusters 2.1)
+  mode 18  25.11 Hz  tail   2.1 % (stab 1.3, fin 0.0, fittings 0.8, other tail 0.0; airframe 94.6, clusters 3.3)
+  mode 19  25.31 Hz  tail   0.1 % (stab 0.0, fin 0.0, fittings 0.1, other tail 0.0; airframe 99.1, clusters 0.8)
+  mode 20  27.95 Hz  tail  32.0 % (stab 3.2, fin 0.0, fittings 28.8, other tail 0.0; airframe 51.7, clusters 16.2)
+  mode 21  28.35 Hz  tail   9.6 % (stab 6.5, fin 0.0, fittings 3.0, other tail 0.0; airframe 87.9, clusters 2.6)
+  mode 22  28.79 Hz  tail  78.2 % (stab 60.3, fin 0.1, fittings 17.9, other tail 0.0; airframe 17.2, clusters 4.6)  TAIL MODE: stab bend sym; top [[388,"HR-HF",0.0622],[342,"HR-HF",0.0622],[341,"HF-HR",0.0462],[387,"HF-HR",0.0462]]
+  mode 23  29.32 Hz  tail  86.2 % (stab 71.7, fin 0.0, fittings 14.5, other tail 0.0; airframe 9.4, clusters 4.4)  TAIL MODE: stab bend antisym; top [[342,"HR-HF",0.0725],[388,"HR-HF",0.0725],[344,"HB-HF",0.0491],[390,"HB-HF",0.0491]]
+  mode 24  32.74 Hz  tail   2.4 % (stab 1.0, fin 0.0, fittings 1.4, other tail 0.0; airframe 94.8, clusters 2.8)
+  mode 25  32.89 Hz  tail   2.4 % (stab 1.7, fin 0.0, fittings 0.6, other tail 0.0; airframe 91.2, clusters 6.5)
+  mode 26  33.86 Hz  tail  15.1 % (stab 6.2, fin 0.0, fittings 8.9, other tail 0.0; airframe 69.2, clusters 15.6)
+  mode 27  34.29 Hz  tail   7.9 % (stab 5.9, fin 0.0, fittings 1.9, other tail 0.0; airframe 70.9, clusters 21.2)
+  mode 28  36.98 Hz  tail   0.5 % (stab 0.2, fin 0.0, fittings 0.3, other tail 0.0; airframe 87.7, clusters 11.8)
+  mode 29  38.62 Hz  tail   0.3 % (stab 0.3, fin 0.0, fittings 0.0, other tail 0.0; airframe 97.1, clusters 2.6)
+  mode 30  39.03 Hz  tail   0.1 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 95.3, clusters 4.6)
+RESULT {"file":"builds/boatlab/be103.json","kx":"","nodes":142,"beams":674,"N":426,"zero":6,"lat":"z","mass":1006.5,"nModes40":30,"firstHz":5.18,"tail1":{"k":22,"hz":28.79,"tail":0.782,"shape":"stab bend sym","top":[[388,"HR-HF",0.0622],[342,"HR-HF",0.0622],[341,"HF-HR",0.0462],[387,"HF-HR",0.0462]]},"tail2":{"k":23,"hz":29.32,"tail":0.862,"shape":"stab bend antisym","top":[[342,"HR-HF",0.0725],[388,"HR-HF",0.0725],[344,"HB-HF",0.0491],[390,"HB-HF",0.0491]]},"tailMax":{"k":23,"hz":29.32,"tail":0.862,"top":[[342,"HR-HF",0.0725],[388,"HR-HF",0.0725],[344,"HB-HF",0.0491],[390,"HB-HF",0.0491]]},"fit":{"stab":{"n":28,"kg":1.0549},"fin":{"n":16,"kg":0.9131},"other":{"n":0,"kg":0}},"VD":90.9,"stabKinds":"stab","stabWash":0,"finWash":0,"tailWashed":false,"engines":"wing+wing","engX":[2.02,2.02],"tailX":5.44,"cgX":1.49,"propAheadOfTail":true,"stabSemichord":0.5646789764285556,"sec":1.8}
+exit 0

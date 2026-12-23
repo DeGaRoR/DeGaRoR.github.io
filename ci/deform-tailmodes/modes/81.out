@@ -1,0 +1,34 @@
+tools/fixtures/test_copies/mosquito_3.json: nodes 119, beams 521, dof 357, zero modes 6, mirror axis z, mass 459 kg; tail nodes stab 26 fin 13 boom 15
+  mode  1   4.61 Hz  tail   0.0 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.5, clusters 0.5)
+  mode  2   6.71 Hz  tail   5.6 % (stab 1.5, fin 0.0, fittings 4.1, other tail 0.0; airframe 49.0, clusters 45.4)
+  mode  3   8.47 Hz  tail   6.9 % (stab 1.1, fin 0.0, fittings 5.8, other tail 0.0; airframe 45.3, clusters 47.8)
+  mode  4   9.17 Hz  tail   2.9 % (stab 0.3, fin 0.0, fittings 2.6, other tail 0.0; airframe 66.6, clusters 30.4)
+  mode  5  10.86 Hz  tail   1.7 % (stab 1.3, fin 0.0, fittings 0.4, other tail 0.0; airframe 80.1, clusters 18.2)
+  mode  6  11.13 Hz  tail   8.7 % (stab 1.0, fin 0.0, fittings 7.7, other tail 0.0; airframe 51.0, clusters 40.2)
+  mode  7  12.10 Hz  tail   1.5 % (stab 0.2, fin 0.0, fittings 1.4, other tail 0.0; airframe 90.2, clusters 8.2)
+  mode  8  15.24 Hz  tail   0.0 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.8, clusters 0.2)
+  mode  9  16.56 Hz  tail   0.1 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.5, clusters 0.4)
+  mode 10  19.34 Hz  tail   0.1 % (stab 0.0, fin 0.0, fittings 0.1, other tail 0.0; airframe 99.0, clusters 0.9)
+  mode 11  21.23 Hz  tail   0.2 % (stab 0.1, fin 0.0, fittings 0.1, other tail 0.0; airframe 98.3, clusters 1.4)
+  mode 12  21.57 Hz  tail   0.2 % (stab 0.1, fin 0.0, fittings 0.1, other tail 0.0; airframe 98.8, clusters 1.1)
+  mode 13  22.22 Hz  tail   0.0 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.6, clusters 0.3)
+  mode 14  24.99 Hz  tail   3.5 % (stab 2.5, fin 0.0, fittings 1.1, other tail 0.0; airframe 94.9, clusters 1.5)
+  mode 15  25.09 Hz  tail   4.3 % (stab 3.8, fin 0.0, fittings 0.4, other tail 0.0; airframe 93.3, clusters 2.4)
+  mode 16  25.20 Hz  tail  50.4 % (stab 44.4, fin 0.0, fittings 6.0, other tail 0.0; airframe 28.2, clusters 21.3)  TAIL MODE: stab bend antisym; top [[415,"HB-HB",0.0227],[357,"HB-HB",0.0227],[430,"HB-HR",0.0205],[372,"HB-HR",0.0205]]
+  mode 17  25.59 Hz  tail  18.4 % (stab 14.3, fin 0.0, fittings 4.1, other tail 0.0; airframe 71.2, clusters 10.4)
+  mode 18  26.32 Hz  tail  29.5 % (stab 26.6, fin 0.0, fittings 2.9, other tail 0.0; airframe 65.9, clusters 4.5)
+  mode 19  28.70 Hz  tail   9.4 % (stab 5.0, fin 0.0, fittings 4.4, other tail 0.0; airframe 81.2, clusters 9.4)
+  mode 20  29.50 Hz  tail   0.1 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.7, clusters 0.2)
+  mode 21  30.94 Hz  tail  16.3 % (stab 10.1, fin 0.0, fittings 6.1, other tail 0.0; airframe 76.4, clusters 7.3)
+  mode 22  32.49 Hz  tail   9.6 % (stab 7.1, fin 0.0, fittings 2.5, other tail 0.0; airframe 85.5, clusters 5.0)
+  mode 23  33.18 Hz  tail  52.1 % (stab 37.7, fin 0.0, fittings 14.3, other tail 0.0; airframe 40.3, clusters 7.6)  TAIL MODE: stab bend sym; top [[438,"HF-HF",0.0555],[437,"HTR-S6BR",0.0437],[379,"HTL-S6BL",0.0437],[439,"HR-HR",0.0386]]
+  mode 24  33.37 Hz  tail   0.9 % (stab 0.7, fin 0.0, fittings 0.1, other tail 0.0; airframe 98.3, clusters 0.8)
+  mode 25  34.77 Hz  tail  70.7 % (stab 65.9, fin 0.0, fittings 4.8, other tail 0.0; airframe 16.4, clusters 12.9)  TAIL MODE: stab bend antisym; top [[407,"HF-HR",0.0332],[349,"HF-HR",0.0332],[408,"HR-HF",0.0309],[350,"HR-HF",0.0309]]
+  mode 26  35.68 Hz  tail  19.5 % (stab 18.3, fin 0.0, fittings 1.2, other tail 0.0; airframe 73.1, clusters 7.3)
+  mode 27  36.88 Hz  tail  85.2 % (stab 77.5, fin 0.0, fittings 7.7, other tail 0.0; airframe 9.2, clusters 5.6)  TAIL MODE: stab bend antisym; top [[415,"HB-HB",0.0834],[357,"HB-HB",0.0834],[356,"HR-HR",0.0332],[414,"HR-HR",0.0332]]
+  mode 28  37.90 Hz  tail   0.0 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.9, clusters 0.1)
+  mode 29  38.74 Hz  tail   2.2 % (stab 2.0, fin 0.0, fittings 0.2, other tail 0.0; airframe 97.3, clusters 0.5)
+  mode 30  39.14 Hz  tail  25.5 % (stab 21.8, fin 0.0, fittings 3.7, other tail 0.0; airframe 65.0, clusters 9.5)
+  mode 31  39.25 Hz  tail   0.6 % (stab 0.1, fin 0.0, fittings 0.5, other tail 0.0; airframe 98.6, clusters 0.8)
+RESULT {"file":"tools/fixtures/test_copies/mosquito_3.json","kx":"","nodes":119,"beams":521,"N":357,"zero":6,"lat":"z","mass":459,"nModes40":31,"firstHz":4.61,"tail1":{"k":16,"hz":25.2,"tail":0.504,"shape":"stab bend antisym","top":[[415,"HB-HB",0.0227],[357,"HB-HB",0.0227],[430,"HB-HR",0.0205],[372,"HB-HR",0.0205]]},"tail2":{"k":23,"hz":33.18,"tail":0.521,"shape":"stab bend sym","top":[[438,"HF-HF",0.0555],[437,"HTR-S6BR",0.0437],[379,"HTL-S6BL",0.0437],[439,"HR-HR",0.0386]]},"tailMax":{"k":27,"hz":36.88,"tail":0.852,"top":[[415,"HB-HB",0.0834],[357,"HB-HB",0.0834],[356,"HR-HR",0.0332],[414,"HR-HR",0.0332]]},"fit":{"stab":{"n":28,"kg":0.2687},"fin":{"n":16,"kg":0.1432},"other":{"n":0,"kg":0}},"VD":62.2,"stabKinds":"stab","stabWash":0.5999999999999999,"finWash":1,"tailWashed":true,"engines":"nose","engX":[-0.88,-0.88],"tailX":5.74,"cgX":0.77,"propAheadOfTail":true,"stabSemichord":0.5625880186144178,"sec":1.4}
+exit 0

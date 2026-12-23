@@ -1,0 +1,27 @@
+tools/fixtures/test_copies/spitfire_wip_2026-10.json: nodes 113, beams 490, dof 339, zero modes 6, mirror axis z, mass 1566.4 kg; tail nodes stab 26 fin 13 boom 19
+  mode  1   2.75 Hz  tail   0.0 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.4, clusters 0.5)
+  mode  2   3.51 Hz  tail   0.0 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.6, clusters 0.4)
+  mode  3   3.81 Hz  tail   0.0 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.9, clusters 0.1)
+  mode  4   4.44 Hz  tail   0.1 % (stab 0.1, fin 0.0, fittings 0.0, other tail 0.0; airframe 98.4, clusters 1.5)
+  mode  5   4.94 Hz  tail   3.9 % (stab 0.4, fin 0.0, fittings 3.5, other tail 0.0; airframe 33.9, clusters 62.1)
+  mode  6   5.71 Hz  tail   2.6 % (stab 0.4, fin 0.0, fittings 2.2, other tail 0.0; airframe 71.9, clusters 25.5)
+  mode  7   8.48 Hz  tail  10.3 % (stab 0.7, fin 0.0, fittings 9.6, other tail 0.0; airframe 37.1, clusters 52.6)
+  mode  8  10.52 Hz  tail   0.0 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.6, clusters 0.4)
+  mode  9  10.72 Hz  tail   0.0 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 100.0, clusters 0.0)
+  mode 10  12.37 Hz  tail   0.1 % (stab 0.0, fin 0.0, fittings 0.1, other tail 0.0; airframe 97.6, clusters 2.2)
+  mode 11  14.09 Hz  tail   1.1 % (stab 0.7, fin 0.0, fittings 0.3, other tail 0.0; airframe 89.3, clusters 9.7)
+  mode 12  19.32 Hz  tail  12.7 % (stab 2.5, fin 0.0, fittings 10.1, other tail 0.0; airframe 30.5, clusters 56.8)
+  mode 13  19.54 Hz  tail   6.0 % (stab 3.4, fin 0.0, fittings 2.6, other tail 0.0; airframe 82.8, clusters 11.2)
+  mode 14  22.01 Hz  tail  12.0 % (stab 2.1, fin 0.1, fittings 9.8, other tail 0.0; airframe 63.2, clusters 24.8)
+  mode 15  24.67 Hz  tail   4.2 % (stab 0.6, fin 0.0, fittings 3.6, other tail 0.0; airframe 89.6, clusters 6.3)
+  mode 16  27.69 Hz  tail   7.7 % (stab 5.0, fin 0.0, fittings 2.7, other tail 0.0; airframe 86.5, clusters 5.8)
+  mode 17  29.28 Hz  tail   0.7 % (stab 0.1, fin 0.0, fittings 0.6, other tail 0.0; airframe 99.2, clusters 0.2)
+  mode 18  30.19 Hz  tail  51.4 % (stab 8.3, fin 0.0, fittings 43.1, other tail 0.0; airframe 40.6, clusters 8.0)  TAIL MODE: stab rock antisym; top [[287,"HR-TPT",0.0995],[345,"HR-TPT",0.0995],[346,"HR-S6TR",0.0794],[288,"HR-S6TL",0.0794]]
+  mode 19  32.17 Hz  tail  25.0 % (stab 16.0, fin 0.0, fittings 9.0, other tail 0.0; airframe 67.8, clusters 7.2)
+  mode 20  32.85 Hz  tail  21.0 % (stab 14.6, fin 0.0, fittings 6.3, other tail 0.0; airframe 69.0, clusters 10.0)
+  mode 21  34.23 Hz  tail  19.5 % (stab 3.0, fin 0.0, fittings 16.4, other tail 0.0; airframe 75.8, clusters 4.7)
+  mode 22  35.49 Hz  tail   0.4 % (stab 0.1, fin 0.0, fittings 0.3, other tail 0.0; airframe 99.4, clusters 0.2)
+  mode 23  36.13 Hz  tail   1.6 % (stab 0.9, fin 0.0, fittings 0.7, other tail 0.0; airframe 95.8, clusters 2.7)
+  mode 24  36.77 Hz  tail   7.5 % (stab 1.0, fin 0.0, fittings 6.5, other tail 0.0; airframe 86.7, clusters 5.8)
+RESULT {"file":"tools/fixtures/test_copies/spitfire_wip_2026-10.json","kx":"","nodes":113,"beams":490,"N":339,"zero":6,"lat":"z","mass":1566.4,"nModes40":24,"firstHz":2.75,"tail1":{"k":18,"hz":30.19,"tail":0.514,"shape":"stab rock antisym","top":[[287,"HR-TPT",0.0995],[345,"HR-TPT",0.0995],[346,"HR-S6TR",0.0794],[288,"HR-S6TL",0.0794]]},"tail2":null,"tailMax":{"k":18,"hz":30.19,"tail":0.514,"top":[[287,"HR-TPT",0.0995],[345,"HR-TPT",0.0995],[346,"HR-S6TR",0.0794],[288,"HR-S6TL",0.0794]]},"fit":{"stab":{"n":28,"kg":0.9685},"fin":{"n":16,"kg":0.7556},"other":{"n":0,"kg":0}},"VD":96.1,"stabKinds":"stab","stabWash":0.5999999999999999,"finWash":1,"tailWashed":true,"engines":"nose","engX":[-3,-3],"tailX":5.66,"cgX":-1.12,"propAheadOfTail":true,"stabSemichord":0.7363521539698274,"sec":1.4}
+exit 0

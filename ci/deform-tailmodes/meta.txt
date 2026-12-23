@@ -1,0 +1,7 @@
+job: deform-tailmodes (+ part e) (WORKER-10's helper)
+side: origin/master 30bc6dbc9c454b9a806e1f44de43fb22984d394e, detached worktree; node tools/build.js -> build f511611a9496, identical to the committed built files (git status clean); nothing committed
+fleet: every builds/lists/plane_lists.json row with a file, /private/i skipped (none matched): 101 rows -> fleet_rows.txt; 1 file missing on this side (row 28 builds/cessna172r_floats_2026-11-08.json)
+runs from flyDiy/: runfleet.sh (tm_modes.js per row, 4 at a time -> modes/<row>.out, fleet.jsonl); table.py -> table.txt, stats.json; tm_arch.js -> arch_d.out, arch_d.json (d);
+  runring.sh + 4 more (tm_ring.js -> ring/*.out) (e); lazair_modes_<var>.out (the Lazair's modes with its stab fittings x2/x4/x10)
+modes_v1/ (not pushed): a first fleet pass during which tm_modes.js was edited (mixed versions) - discarded and re-run whole
+nproc 4; node v22.24.0

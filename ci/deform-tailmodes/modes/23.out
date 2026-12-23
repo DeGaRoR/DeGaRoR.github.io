@@ -1,0 +1,42 @@
+builds/candidates/flydiy-build (4).json: nodes 141, beams 650, dof 423, zero modes 6, mirror axis z, mass 434.7 kg; tail nodes stab 17 fin 26 boom 12
+  mode  1   3.05 Hz  tail   0.4 % (stab 0.0, fin 0.0, fittings 0.4, other tail 0.0; airframe 94.1, clusters 5.5)
+  mode  2   5.00 Hz  tail   0.3 % (stab 0.0, fin 0.0, fittings 0.3, other tail 0.0; airframe 85.0, clusters 14.7)
+  mode  3   5.59 Hz  tail   3.7 % (stab 0.1, fin 0.0, fittings 3.6, other tail 0.0; airframe 14.7, clusters 81.6)
+  mode  4   7.90 Hz  tail  53.4 % (stab 34.2, fin 0.0, fittings 19.2, other tail 0.0; airframe 5.6, clusters 41.0)  TAIL MODE: fin bend; top [[489,"HB-HB",0.0495],[444,"HB-HB",0.0495],[488,"HR-HR",0.0249],[443,"HR-HR",0.0249]]
+  mode  5   8.11 Hz  tail  72.3 % (stab 55.4, fin 0.0, fittings 16.8, other tail 0.0; airframe 4.3, clusters 23.4)  TAIL MODE: stab bend sym; top [[489,"HB-HB",0.0999],[444,"HB-HB",0.0999],[487,"HF-HF",0.0266],[442,"HF-HF",0.0266]]
+  mode  6   9.53 Hz  tail   0.7 % (stab 0.5, fin 0.0, fittings 0.2, other tail 0.0; airframe 54.3, clusters 45.0)
+  mode  7  11.30 Hz  tail   0.0 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 97.1, clusters 2.9)
+  mode  8  12.40 Hz  tail   0.1 % (stab 0.1, fin 0.0, fittings 0.0, other tail 0.0; airframe 93.3, clusters 6.6)
+  mode  9  12.52 Hz  tail   4.9 % (stab 0.7, fin 0.0, fittings 4.2, other tail 0.0; airframe 84.9, clusters 10.2)
+  mode 10  12.58 Hz  tail   4.4 % (stab 3.1, fin 0.0, fittings 1.3, other tail 0.0; airframe 77.6, clusters 18.0)
+  mode 11  13.37 Hz  tail   1.6 % (stab 1.3, fin 0.0, fittings 0.3, other tail 0.0; airframe 90.1, clusters 8.3)
+  mode 12  13.58 Hz  tail   0.3 % (stab 0.2, fin 0.0, fittings 0.0, other tail 0.0; airframe 91.2, clusters 8.6)
+  mode 13  14.64 Hz  tail   1.5 % (stab 1.4, fin 0.0, fittings 0.1, other tail 0.0; airframe 85.7, clusters 12.8)
+  mode 14  14.72 Hz  tail   0.0 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 98.6, clusters 1.3)
+  mode 15  15.33 Hz  tail   0.2 % (stab 0.0, fin 0.0, fittings 0.1, other tail 0.0; airframe 99.3, clusters 0.6)
+  mode 16  16.45 Hz  tail   0.5 % (stab 0.3, fin 0.0, fittings 0.2, other tail 0.0; airframe 94.1, clusters 5.5)
+  mode 17  17.95 Hz  tail  99.8 % (stab 98.5, fin 0.0, fittings 1.3, other tail 0.0; airframe 0.1, clusters 0.0)  TAIL MODE: stab bend sym; top [[503,"HR-HB",0.0853],[458,"HR-HB",0.0853],[501,"HF-HB",0.0827],[456,"HF-HB",0.0827]]
+  mode 18  19.48 Hz  tail   0.1 % (stab 0.1, fin 0.0, fittings 0.0, other tail 0.0; airframe 98.6, clusters 1.3)
+  mode 19  19.63 Hz  tail  33.3 % (stab 0.5, fin 0.0, fittings 32.7, other tail 0.0; airframe 29.3, clusters 37.4)
+  mode 20  20.17 Hz  tail   0.2 % (stab 0.2, fin 0.0, fittings 0.0, other tail 0.0; airframe 97.3, clusters 2.6)
+  mode 21  22.03 Hz  tail   1.4 % (stab 0.7, fin 0.0, fittings 0.6, other tail 0.0; airframe 94.4, clusters 4.2)
+  mode 22  23.05 Hz  tail   0.0 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.7, clusters 0.3)
+  mode 23  23.88 Hz  tail   6.7 % (stab 6.0, fin 0.0, fittings 0.7, other tail 0.0; airframe 91.7, clusters 1.6)
+  mode 24  24.45 Hz  tail  83.9 % (stab 79.3, fin 0.0, fittings 4.5, other tail 0.0; airframe 15.3, clusters 0.8)  TAIL MODE: stab bend sym; top [[442,"HF-HF",0.1103],[487,"HF-HF",0.1103],[488,"HR-HR",0.1047],[443,"HR-HR",0.1047]]
+  mode 25  24.71 Hz  tail  93.7 % (stab 92.6, fin 0.0, fittings 1.0, other tail 0.0; airframe 5.8, clusters 0.5)  TAIL MODE: stab bend antisym; top [[444,"HB-HB",0.0547],[489,"HB-HB",0.0547],[498,"HB-HB",0.0521],[453,"HB-HB",0.0521]]
+  mode 26  24.88 Hz  tail   4.9 % (stab 4.7, fin 0.0, fittings 0.2, other tail 0.0; airframe 94.6, clusters 0.5)
+  mode 27  25.59 Hz  tail   3.1 % (stab 2.9, fin 0.0, fittings 0.2, other tail 0.0; airframe 96.4, clusters 0.5)
+  mode 28  26.93 Hz  tail   9.8 % (stab 0.2, fin 0.0, fittings 9.6, other tail 0.0; airframe 85.7, clusters 4.6)
+  mode 29  27.66 Hz  tail   3.7 % (stab 3.5, fin 0.0, fittings 0.2, other tail 0.0; airframe 95.5, clusters 0.8)
+  mode 30  27.92 Hz  tail   1.1 % (stab 0.1, fin 0.0, fittings 1.0, other tail 0.0; airframe 97.2, clusters 1.7)
+  mode 31  27.95 Hz  tail   0.4 % (stab 0.1, fin 0.0, fittings 0.3, other tail 0.0; airframe 97.6, clusters 2.0)
+  mode 32  29.35 Hz  tail  12.4 % (stab 1.0, fin 0.0, fittings 11.4, other tail 0.0; airframe 40.0, clusters 47.5)
+  mode 33  29.88 Hz  tail  24.9 % (stab 0.3, fin 0.0, fittings 24.6, other tail 0.0; airframe 59.8, clusters 15.3)
+  mode 34  30.97 Hz  tail   1.7 % (stab 0.0, fin 0.0, fittings 1.7, other tail 0.0; airframe 96.1, clusters 2.2)
+  mode 35  31.34 Hz  tail   0.3 % (stab 0.1, fin 0.0, fittings 0.3, other tail 0.0; airframe 90.0, clusters 9.7)
+  mode 36  31.94 Hz  tail  99.9 % (stab 99.1, fin 0.0, fittings 0.8, other tail 0.0; airframe 0.1, clusters 0.0)  TAIL MODE: stab bend antisym; top [[490,"HF-HR",0.0486],[445,"HF-HR",0.0486],[491,"HR-HF",0.0475],[446,"HR-HF",0.0475]]
+  mode 37  32.28 Hz  tail   1.6 % (stab 0.1, fin 0.0, fittings 1.5, other tail 0.0; airframe 96.1, clusters 2.3)
+  mode 38  33.74 Hz  tail   0.2 % (stab 0.1, fin 0.0, fittings 0.1, other tail 0.0; airframe 96.5, clusters 3.3)
+  mode 39  36.58 Hz  tail   0.0 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.7, clusters 0.3)
+RESULT {"file":"builds/candidates/flydiy-build (4).json","kx":"","nodes":141,"beams":650,"N":423,"zero":6,"lat":"z","mass":434.7,"nModes40":39,"firstHz":3.05,"tail1":{"k":4,"hz":7.9,"tail":0.534,"shape":"fin bend","top":[[489,"HB-HB",0.0495],[444,"HB-HB",0.0495],[488,"HR-HR",0.0249],[443,"HR-HR",0.0249]]},"tail2":{"k":5,"hz":8.11,"tail":0.723,"shape":"stab bend sym","top":[[489,"HB-HB",0.0999],[444,"HB-HB",0.0999],[487,"HF-HF",0.0266],[442,"HF-HF",0.0266]]},"tailMax":{"k":36,"hz":31.94,"tail":0.999,"top":[[490,"HF-HR",0.0486],[445,"HF-HR",0.0486],[491,"HR-HF",0.0475],[446,"HR-HF",0.0475]]},"fit":{"stab":{"n":32,"kg":2.773},"fin":{"n":32,"kg":2.5148},"other":{"n":0,"kg":0}},"VD":74.9,"stabKinds":"stab","stabWash":0.6,"finWash":1,"tailWashed":true,"engines":"nose","engX":[-0.75,-0.75],"tailX":4.66,"cgX":0.89,"propAheadOfTail":true,"stabSemichord":0.2851514040179312,"sec":1.5}
+exit 0

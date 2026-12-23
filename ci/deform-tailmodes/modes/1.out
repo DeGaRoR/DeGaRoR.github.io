@@ -1,0 +1,41 @@
+builds/jodel_2026-09-20_corrected.json: nodes 115, beams 502, dof 345, zero modes 6, mirror axis z, mass 469.7 kg; tail nodes stab 20 fin 13 boom 15
+  mode  1   5.93 Hz  tail   0.2 % (stab 0.1, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.1, clusters 0.7)
+  mode  2   6.51 Hz  tail   2.7 % (stab 0.9, fin 0.0, fittings 1.8, other tail 0.0; airframe 94.1, clusters 3.2)
+  mode  3   9.31 Hz  tail   2.4 % (stab 1.8, fin 0.0, fittings 0.5, other tail 0.0; airframe 94.6, clusters 3.0)
+  mode  4   9.46 Hz  tail  60.1 % (stab 7.1, fin 0.0, fittings 53.0, other tail 0.0; airframe 27.1, clusters 12.8)  TAIL MODE: stab rock antisym; top [[366,"HF-S6TR",0.0763],[320,"HF-S6TL",0.0763],[323,"HR-TPT",0.0588],[369,"HR-TPT",0.0588]]
+  mode  5  11.00 Hz  tail  36.5 % (stab 21.8, fin 0.1, fittings 14.7, other tail 0.0; airframe 32.9, clusters 30.6)
+  mode  6  12.09 Hz  tail  29.9 % (stab 16.0, fin 0.2, fittings 13.8, other tail 0.0; airframe 33.1, clusters 37.0)
+  mode  7  13.05 Hz  tail   5.4 % (stab 4.5, fin 0.0, fittings 0.8, other tail 0.0; airframe 92.9, clusters 1.7)
+  mode  8  13.78 Hz  tail  37.9 % (stab 13.9, fin 0.1, fittings 23.9, other tail 0.0; airframe 24.9, clusters 37.2)
+  mode  9  14.69 Hz  tail  91.0 % (stab 86.0, fin 0.0, fittings 5.1, other tail 0.0; airframe 6.7, clusters 2.3)  TAIL MODE: stab bend sym; top [[391,"HB-HF",0.0707],[345,"HB-HF",0.0707],[389,"HR-HF",0.0646],[343,"HR-HF",0.0646]]
+  mode 10  16.38 Hz  tail  21.0 % (stab 17.1, fin 0.1, fittings 3.8, other tail 0.0; airframe 62.7, clusters 16.3)
+  mode 11  16.60 Hz  tail   0.4 % (stab 0.2, fin 0.0, fittings 0.2, other tail 0.0; airframe 99.4, clusters 0.2)
+  mode 12  17.29 Hz  tail   0.1 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.7, clusters 0.2)
+  mode 13  17.94 Hz  tail  44.6 % (stab 24.8, fin 0.0, fittings 19.8, other tail 0.0; airframe 35.5, clusters 19.9)
+  mode 14  19.58 Hz  tail   0.6 % (stab 0.4, fin 0.0, fittings 0.2, other tail 0.0; airframe 99.1, clusters 0.3)
+  mode 15  19.93 Hz  tail  36.8 % (stab 22.0, fin 0.0, fittings 14.9, other tail 0.0; airframe 56.1, clusters 7.0)
+  mode 16  20.29 Hz  tail  16.9 % (stab 8.7, fin 0.0, fittings 8.2, other tail 0.0; airframe 74.0, clusters 9.1)
+  mode 17  21.64 Hz  tail  10.6 % (stab 4.9, fin 0.0, fittings 5.7, other tail 0.0; airframe 82.3, clusters 7.1)
+  mode 18  21.96 Hz  tail  27.9 % (stab 15.8, fin 0.0, fittings 12.1, other tail 0.0; airframe 69.2, clusters 2.9)
+  mode 19  22.66 Hz  tail   0.1 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.8, clusters 0.1)
+  mode 20  22.86 Hz  tail   2.4 % (stab 0.9, fin 0.0, fittings 1.4, other tail 0.0; airframe 96.3, clusters 1.4)
+  mode 21  24.12 Hz  tail  32.6 % (stab 6.8, fin 1.0, fittings 24.9, other tail 0.0; airframe 18.1, clusters 49.3)
+  mode 22  24.43 Hz  tail   3.0 % (stab 1.2, fin 0.0, fittings 1.8, other tail 0.0; airframe 92.6, clusters 4.4)
+  mode 23  25.52 Hz  tail  14.4 % (stab 9.6, fin 0.0, fittings 4.7, other tail 0.0; airframe 84.5, clusters 1.1)
+  mode 24  26.64 Hz  tail  31.7 % (stab 16.9, fin 0.2, fittings 14.6, other tail 0.0; airframe 58.7, clusters 9.6)
+  mode 25  27.56 Hz  tail   1.6 % (stab 1.4, fin 0.0, fittings 0.2, other tail 0.0; airframe 96.7, clusters 1.7)
+  mode 26  27.79 Hz  tail   8.5 % (stab 4.9, fin 0.0, fittings 3.6, other tail 0.0; airframe 89.4, clusters 2.1)
+  mode 27  28.40 Hz  tail  81.8 % (stab 79.3, fin 0.0, fittings 2.5, other tail 0.0; airframe 16.0, clusters 2.2)  TAIL MODE: stab bend antisym; top [[346,"HR-HB",0.0481],[392,"HR-HB",0.0481],[350,"HB-HB",0.0455],[396,"HB-HB",0.0455]]
+  mode 28  30.11 Hz  tail  11.3 % (stab 8.3, fin 0.0, fittings 3.0, other tail 0.0; airframe 85.5, clusters 3.2)
+  mode 29  30.45 Hz  tail   0.2 % (stab 0.2, fin 0.0, fittings 0.1, other tail 0.0; airframe 99.1, clusters 0.6)
+  mode 30  31.67 Hz  tail  87.2 % (stab 80.7, fin 0.0, fittings 6.5, other tail 0.0; airframe 11.6, clusters 1.1)  TAIL MODE: stab bend sym; top [[392,"HR-HB",0.0453],[346,"HR-HB",0.0453],[396,"HB-HB",0.0413],[350,"HB-HB",0.0413]]
+  mode 31  32.02 Hz  tail   0.3 % (stab 0.1, fin 0.0, fittings 0.1, other tail 0.0; airframe 99.2, clusters 0.5)
+  mode 32  32.16 Hz  tail   0.2 % (stab 0.1, fin 0.0, fittings 0.1, other tail 0.0; airframe 99.4, clusters 0.4)
+  mode 33  33.00 Hz  tail   0.3 % (stab 0.1, fin 0.0, fittings 0.3, other tail 0.0; airframe 99.1, clusters 0.6)
+  mode 34  36.50 Hz  tail   3.5 % (stab 3.0, fin 0.0, fittings 0.5, other tail 0.0; airframe 94.7, clusters 1.8)
+  mode 35  37.47 Hz  tail   1.2 % (stab 0.6, fin 0.0, fittings 0.6, other tail 0.0; airframe 97.2, clusters 1.6)
+  mode 36  37.89 Hz  tail  86.9 % (stab 85.8, fin 0.0, fittings 1.1, other tail 0.0; airframe 12.4, clusters 0.7)  TAIL MODE: stab bend antisym; top [[352,"HR-HF",0.0696],[398,"HR-HF",0.0696],[354,"HB-HF",0.0612],[400,"HB-HF",0.0612]]
+  mode 37  38.75 Hz  tail  93.1 % (stab 89.5, fin 0.0, fittings 3.6, other tail 0.0; airframe 5.9, clusters 1.0)  TAIL MODE: stab bend sym; top [[398,"HR-HF",0.0715],[352,"HR-HF",0.0715],[400,"HB-HF",0.0619],[354,"HB-HF",0.0619]]
+  mode 38  39.43 Hz  tail  10.6 % (stab 8.4, fin 0.0, fittings 2.2, other tail 0.0; airframe 86.2, clusters 3.2)
+RESULT {"file":"builds/jodel_2026-09-20_corrected.json","kx":"","nodes":115,"beams":502,"N":345,"zero":6,"lat":"z","mass":469.7,"nModes40":38,"firstHz":5.93,"tail1":{"k":4,"hz":9.46,"tail":0.601,"shape":"stab rock antisym","top":[[366,"HF-S6TR",0.0763],[320,"HF-S6TL",0.0763],[323,"HR-TPT",0.0588],[369,"HR-TPT",0.0588]]},"tail2":{"k":9,"hz":14.69,"tail":0.91,"shape":"stab bend sym","top":[[391,"HB-HF",0.0707],[345,"HB-HF",0.0707],[389,"HR-HF",0.0646],[343,"HR-HF",0.0646]]},"tailMax":{"k":37,"hz":38.75,"tail":0.931,"top":[[398,"HR-HF",0.0715],[352,"HR-HF",0.0715],[400,"HB-HF",0.0619],[354,"HB-HF",0.0619]]},"fit":{"stab":{"n":28,"kg":1.8445},"fin":{"n":16,"kg":0.8691},"other":{"n":0,"kg":0}},"VD":67.5,"stabKinds":"stab","stabWash":0.6,"finWash":1,"tailWashed":true,"engines":"nose","engX":[-0.99,-0.99],"tailX":3.84,"cgX":0.41,"propAheadOfTail":true,"stabSemichord":0.41393805903453906,"sec":1.2}
+exit 0

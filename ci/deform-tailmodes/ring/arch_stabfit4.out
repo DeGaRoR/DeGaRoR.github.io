@@ -1,0 +1,7 @@
+builds/archaeopteryx_2026-11-10.json stabfit4: cert attached (42.3 s); Vs 11.45 m/s, trim V 14.89 m/s; watch 536 HTL-S6BL (tail/fitting) & 582 HTR-S6BR (tail/fitting); stab strips 9 (stab), wash 0.600, mid-span (t 0.500) chord 0.5519 m, semichord b 0.2759 m; stab fittings 28
+trim: V 14.71 nz 0.996 pitch -2.6 deg, ctl {"de":0.2466,"da":0,"dr":0,"thr":0}, breaks during capture []
+RING stabfit4 (controls frozen) changed 28 | antisym (Fa-Fb)/2 max per 0.5 s: 48 51 62 81 100 151 N | sym (Fa+Fb)/2: 414 230 201 187 173 159 N; yields 0 broken 0; nz 0.87..1.34
+  antisym: spectrum peak 10.84 Hz (64.05 N); envelope GROWS 0.394 1/s at 10.83 Hz (31.83 -> 25.08 N over 61 peaks)
+  sym:     spectrum peak 12.72 Hz (8.92 N); envelope DECAYS sigma 0.907 1/s, zeta 0.0113 at 12.82 Hz (30.38 -> 1.70 N over 71 peaks)
+  full power, last 2 s: V 13.95 m/s, out.wash 17.14 m/s, stab wash 0.600 -> washed speed over the stab 24.23 m/s (trim V + wash: 25.17); b 0.2759 m
+exit 0

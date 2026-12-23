@@ -1,0 +1,51 @@
+DONE deform-tailmodes: fleet tail mode min 0.46 Hz (LS4-alike, builds/candidates/ls4_2026-11.json; 5 builds under 2 Hz, near-mechanism stab rocks; min from 2 Hz up 2.16 Hz Rufus) median 17.70 Hz; validated 5.32-25.64 Hz; Archaeopteryx 7.3 -> x4 11.1 Hz -> x10 13.9 Hz (free-body modes, every stab fitting; in flight the ring is 9.1 -> 10.8 grows -> 12.1-12.7 decays); Lazair base decays (no tail mode <= 40 Hz, V-tail wash 0; frozen controls dive and break 4 WING members at 2.6 s in every variant), boundary: none between x1 and x10 (all decay); Archaeopteryx in flight between x4 and x10.
+
+Side: origin/master 30bc6dbc9c454b9a806e1f44de43fb22984d394e, built (= committed build f511611a9496). 101 plane_lists rows with a file (no /private/ path); 100 run, 1 missing here (row 28
+builds/cessna172r_floats_2026-11-08.json). Full table: table.txt (sorted by (a)'s Hz; V = validated, P = builds/player/*); per-build mode lists: modes/<row>.out; data fleet.jsonl.
+
+METHOD (tm_modes.js): buildGen(genMigrateSpec(LB.loadBuild(file).spec)); K as genCertSystem assembles it (no eps) with the clusters' lin blocks, flight stiffness (kTrue where
+  the card has it, else k), mass-normalised dense eigen (eigSym/assemble copied verbatim from arch_modes.js); the free body (6 zero modes on every card); modes to 40 Hz.
+  TAIL = cls 'tail' members (stab, fin and their fittings); (a) = the lowest mode with >= 50 % of its strain energy (members + clusters) in TAIL.
+  SHAPE: by kinetic energy, stab nodes (H*) vs fin nodes (V*/FIN*) vs the aft fuselage ('boom'); stab: rock (moves rigidly, rigid-fit residual < 25 %) or bend, sym/antisym
+  about the centreline; fin: rock, twist (lateral motion follows the chordwise station) or bend. Check: the Archaeopteryx gives mode 9 at 7.27 Hz, stab rock antisym, as arch_modes.
+  (b) FITTINGS = tail members with seam 'fitting' joining an H*/V*/FIN* node to an S*/TP*/BM* node; mass = A x L x rho (GEN_MATERIALS[mat].phys.rho).
+  (c) VD = genCertSpeeds(def).VD; stab wash = mean st.wash of the stab (or vtail) strips; prop ahead of the tail = a def.refs.engine thrust node > 0.1 m forward of the
+  tail's mean chordwise station (99 of 100 yes; Risen 'no'); 88 of 100 have wash > 0 on a tail strip (stab 0.6 / fin 1.0 on almost every card; 0 on the wing-engine twins).
+
+(a) FLEET: 97 of 100 have a tail mode <= 40 Hz. min 0.46 Hz (LS4), median 17.70 Hz. Shapes of (a): stab rock antisym 32, stab bend antisym 31, stab bend sym 28, fin bend 4,
+  fin rock 2. Under 2 Hz (stab rocks on soft fittings, near-mechanisms of the cage, 51-86 % in fittings): LS4 0.46, Electric trainer 0.48, Garage Touring Prototype (P) 0.81,
+  pusherLight 1.36, red twin test copy 1.42. From 2 Hz up: min 2.16 Hz (Rufus), median 18.77 Hz (92 builds).
+  No tail mode <= 40 Hz: Lazair (P) and its Nov 24 test copy (most tail-heavy mode 0.62 Hz, 48.4 % in its 8 stab fittings), Risen (P) (no cls 'tail' member at all: 0 fittings).
+VALIDATED (9/9): Stearman 5.32 stab rock antisym (62 %); Archaeopteryx 7.27 stab rock antisym (58 %); DC-3 8.54 stab rock antisym (54 %); Jodel 9.46 stab rock antisym (60 %);
+  PC-6 16.85 stab bend sym (71 %); Cub 18.78 stab bend antisym (83 %); Camel 22.78 stab bend antisym (78 %); Tiger Moth 22.83 stab bend antisym (86 %); C172 25.64 stab bend sym (52 %).
+USER'S builds/player/*: Garage Touring Prototype 0.81 stab rock antisym; Chinook STOL 2.56; Chinook 2.68 (both stab rock antisym); PA-28 7.62 stab rock antisym; Beaver 15.41
+  stab bend sym; Mini-Max 17.31 stab bend sym; Pipistrel Starter 19.30 stab bend sym; Christen Eagle 25.51 stab bend antisym; Spitfire WIP 32.98 stab bend antisym; Lazair -; Risen -.
+  Most cards carry 28 stab + 16 fin fittings (the cage's standard set); twin-boom / twin-busher cards 32 + 32 or 18 + 24; the Lazair 8 stab, 0 fin.
+
+(d) ARCHAEOPTERYX (tm_arch.js, arch_d.out): the base stab-rock mode 9, 7.27 Hz.
+  every stab fitting (28) k x2 / x4 / x10: the same mode (largest MAC on the base shape) at 8.98 Hz (MAC 0.73, stab rock antisym) / 11.10 Hz (MAC 0.43, now stab bend antisym)
+    / 13.86 Hz (MAC 0.42, tail share 24 %: no longer a tail mode); the lowest tail mode 8.98 / 11.10 / 11.46 Hz.
+  ringk's four (535/536/581/582) k x2 / x4 / x10: the free-body mode hardly moves, 7.39 / 7.48 / 7.53 Hz (MAC 0.87 / 0.71 / 0.39) and loses its tail share (42 / 30 / 15 %):
+    in the free body those four carry little of the rock (its top members are the HB/HF-to-S6/TP fittings). Yet in flight (below, and in ringk) the four alone move the ring
+    to 10.7 Hz (x4) and 11.8-14.7 Hz (x10): the in-flight ring is not the free-body mode 9 alone (the slipstream's load and the trim's preload); compare the ring numbers.
+  IN FLIGHT (tm_ring.js, ring/arch_*.out; motor-off trim then full throttle, controls frozen, 3 s, (F536 - F582)/2; on this core the capture settled at V 14.71 m/s, not the 17.8
+  asked, pitch -2.6 deg): base GROWS +0.79 1/s at 9.12 Hz (53 -> 625 N); ringk4 GROWS +0.25 1/s at 10.74 Hz (49 -> 110 N); ringk10 DECAYS zeta 0.020 at 11.84 Hz;
+  stabfit2 BREAKS 536 + 582 at 1.93 s (ring 63 -> 1137 N at 9.9 Hz); stabfit4 GROWS +0.39 1/s at 10.84 Hz (48 -> 151 N); stabfit10 DECAYS zeta 0.019 at 12.1-12.7 Hz.
+  -> the same picture as ringk: x4 grows slowly (marginal), x10 dead; boundary between x4 and x10 for both sets.
+
+(e) LAZAIR (builds/player/lazair_2026-12-04.json; ring/lazair_*.out; lazair_modes_*.out). Vs 15.39 m/s (machineSheet) -> trim at 1.3 Vs = 20.0 m/s motor off (got V 19.90,
+  nz 1.000, pitch -13.5 deg, de -0.034). V-tail (4 'vtail' strips, constant chord 0.739 m, st.wash 0: the slipstream of its wing-mounted pushers does not reach the tail).
+  Tail = 2 stab nodes (HTL/HTR) on 8 stab fittings (1.12 kg). No mode <= 40 Hz has >= 50 % in the tail; the most tail-heavy is mode 1, 0.62 Hz, 48.4 % in the fittings (x2 0.72 Hz
+  36 %, x4 0.80 Hz 23 %, x10 0.86 Hz 11 %). Watched pair: its top members 429 HTR-S6TR / 425 HTL-S6TL (mirror pair), (Fa - Fb)/2 and (Fa + Fb)/2.
+  CONTROLS FROZEN (the brief's step), base / x2 / x4 / x10: in every variant the frozen glide trim at full power dives - nz down to -1.97, V 20 -> 31.6 m/s - and FOUR WING
+    members break at 2.62-2.65 s (140/204 WF-WB, 141/205 WR-WB) with ~1013 yields; the tail pair stays small (antisym 1-5 N until the break, a slow ~2 Hz motion of the dive;
+    sym ring 11.3 Hz DECAYS, zeta 0.024-0.026, in every variant). Not a tail flutter: a dive under the high thrust line (the pushers sit 1.2 m up).
+  HELD (--hold: elevator on the trim pitch, ailerons on the wings level; NOT the brief's frozen controls) base / x2 / x4 / x10: 0 yields, 0 breaks, nz 0.71-1.21, V 26.8 m/s at
+    the end; antisym DECAYS (1.8-2.0 Hz, zeta 0.11-0.38), sym tail ring DECAYS at 12.4-12.9 Hz, zeta 0.040-0.043, in every variant.
+  -> Lazair: decays in all variants; no boundary between x1 and x10 (no wash reaches its tail to drive one).
+
+REDUCED FREQUENCY k = f b / V_washed (b = stab semichord at mid-span; V_washed = V + st.wash x sim.out.wash, mean of the last 2 s at full power):
+  Archaeopteryx: b 0.2759 m (stab strip nearest t 0.5, chord 0.5518), st.wash 0.6, out.wash 17.15 m/s, V 13.93 -> V_washed 24.22 m/s (trim V + wash 25.18).
+    base 9.12 Hz -> k 0.104 (grows); x4 10.74-10.84 Hz -> 0.122-0.124 (grows slowly); x10 11.84-12.68 Hz -> 0.135-0.145 (decays). Boundary k ~ 0.125-0.135.
+  Lazair: b 0.3695 m (vtail, constant chord), st.wash 0 -> V_washed = V: held 26.78 m/s (sym ring 12.8 Hz -> k 0.177, decays); frozen 31.64 m/s (11.3 Hz -> k 0.132, decays);
+    out.wash 14.27 / 12.42 m/s would apply only to a washed tail. Its ring decays at k 0.13-0.18 with no wash: it bounds nothing from above for a washed tail.

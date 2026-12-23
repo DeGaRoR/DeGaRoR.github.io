@@ -1,0 +1,8 @@
+NO mode <= 40 Hz with tail >= 50 %; the most tail-heavy mode: 0.62 Hz, tail 48.4 %, top [[429,"HTR-S6TR",0.124],[425,"HTL-S6TL",0.124],[424,"HTL-S6BL",0.1176],[428,"HTR-S6BR",0.1176]]
+builds/player/lazair_2026-12-04.json stabfit2: cert attached (46.8 s); Vs 15.39 m/s, trim V 20.01 m/s; watch 429 HTR-S6TR (tail/fitting) & 425 HTL-S6TL (tail/fitting); stab strips 4 (vtail), wash 0.000, mid-span (t undefined) chord 0.7390 m, semichord b 0.3695 m; stab fittings 8
+trim: V 19.90 nz 1.000 pitch -13.5 deg, ctl {"de":-0.0335,"da":-0.0001,"dr":0,"thr":0}, breaks during capture []
+RING stabfit2 (controls frozen) changed 8 | antisym (Fa-Fb)/2 max per 0.5 s: 4 2 1 2 5 39 N | sym (Fa+Fb)/2: 32 43 53 65 77 83 N; yields 1013 broken 4; nz -1.97..1.14; breaks [{"t":2.62,"b":140,"tags":"WF-WB wing"},{"t":2.62,"b":204,"tags":"WF-WB wing"},{"t":2.63,"b":141,"tags":"WR-WB wing"},{"t":2.63,"b":205,"tags":"WR-WB wing"}]
+  antisym: spectrum peak 2.20 Hz (0.13 N); envelope GROWS 0.935 1/s at 1.90 Hz (0.34 -> 0.97 N over 9 peaks)
+  sym:     spectrum peak 11.30 Hz (0.77 N); envelope DECAYS sigma 1.759 1/s, zeta 0.0246 at 11.37 Hz (2.76 -> 0.01 N over 54 peaks)
+  full power, last 2 s: V 31.64 m/s, out.wash 12.42 m/s, stab wash 0.000 -> washed speed over the stab 31.64 m/s (trim V + wash: 20.01); b 0.3695 m
+exit 0

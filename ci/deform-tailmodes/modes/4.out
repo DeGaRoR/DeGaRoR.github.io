@@ -1,0 +1,42 @@
+builds/candidates/tigermoth_2026-10.json: nodes 151, beams 685, dof 453, zero modes 6, mirror axis z, mass 767.5 kg; tail nodes stab 26 fin 13 boom 15
+  mode  1   4.94 Hz  tail  16.2 % (stab 1.2, fin 0.1, fittings 15.0, other tail 0.0; airframe 27.4, clusters 56.4)
+  mode  2   7.19 Hz  tail   5.8 % (stab 0.3, fin 0.4, fittings 5.1, other tail 0.0; airframe 60.6, clusters 33.6)
+  mode  3   7.85 Hz  tail   3.0 % (stab 1.6, fin 0.0, fittings 1.4, other tail 0.0; airframe 80.6, clusters 16.4)
+  mode  4   8.73 Hz  tail  18.5 % (stab 1.6, fin 0.0, fittings 16.8, other tail 0.0; airframe 30.3, clusters 51.2)
+  mode  5   9.59 Hz  tail  10.8 % (stab 0.8, fin 0.5, fittings 9.5, other tail 0.0; airframe 48.9, clusters 40.3)
+  mode  6   9.77 Hz  tail   3.2 % (stab 0.2, fin 0.2, fittings 2.8, other tail 0.0; airframe 85.3, clusters 11.5)
+  mode  7  11.57 Hz  tail   0.3 % (stab 0.0, fin 0.0, fittings 0.3, other tail 0.0; airframe 98.7, clusters 1.0)
+  mode  8  12.47 Hz  tail   3.5 % (stab 1.5, fin 0.0, fittings 1.9, other tail 0.0; airframe 84.0, clusters 12.5)
+  mode  9  13.90 Hz  tail   4.1 % (stab 0.6, fin 0.0, fittings 3.5, other tail 0.0; airframe 83.7, clusters 12.2)
+  mode 10  14.39 Hz  tail  24.5 % (stab 10.1, fin 0.3, fittings 14.1, other tail 0.0; airframe 40.2, clusters 35.2)
+  mode 11  14.76 Hz  tail   0.2 % (stab 0.1, fin 0.0, fittings 0.1, other tail 0.0; airframe 99.4, clusters 0.4)
+  mode 12  14.86 Hz  tail   0.8 % (stab 0.2, fin 0.0, fittings 0.6, other tail 0.0; airframe 95.7, clusters 3.6)
+  mode 13  17.14 Hz  tail   0.0 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.9, clusters 0.1)
+  mode 14  17.49 Hz  tail   3.7 % (stab 0.9, fin 0.1, fittings 2.8, other tail 0.0; airframe 92.5, clusters 3.8)
+  mode 15  18.12 Hz  tail  10.4 % (stab 2.3, fin 0.3, fittings 7.8, other tail 0.0; airframe 79.6, clusters 10.0)
+  mode 16  19.06 Hz  tail  13.4 % (stab 3.0, fin 0.3, fittings 10.1, other tail 0.0; airframe 70.5, clusters 16.1)
+  mode 17  19.70 Hz  tail   0.0 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.9, clusters 0.1)
+  mode 18  20.09 Hz  tail   0.0 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.9, clusters 0.1)
+  mode 19  21.07 Hz  tail   8.9 % (stab 5.6, fin 0.0, fittings 3.3, other tail 0.0; airframe 84.8, clusters 6.4)
+  mode 20  22.52 Hz  tail  36.4 % (stab 23.8, fin 0.2, fittings 12.4, other tail 0.0; airframe 51.4, clusters 12.2)
+  mode 21  22.68 Hz  tail  14.1 % (stab 12.5, fin 0.0, fittings 1.6, other tail 0.0; airframe 74.8, clusters 11.1)
+  mode 22  22.81 Hz  tail   1.2 % (stab 0.9, fin 0.0, fittings 0.3, other tail 0.0; airframe 98.5, clusters 0.2)
+  mode 23  22.83 Hz  tail  85.6 % (stab 77.1, fin 0.0, fittings 8.5, other tail 0.0; airframe 11.6, clusters 2.7)  TAIL MODE: stab bend antisym; top [[516,"HB-HF",0.0405],[574,"HB-HF",0.0405],[513,"HF-HR",0.0399],[571,"HF-HR",0.0399]]
+  mode 24  23.38 Hz  tail  48.9 % (stab 43.9, fin 0.0, fittings 5.0, other tail 0.0; airframe 49.8, clusters 1.3)
+  mode 25  24.37 Hz  tail   0.3 % (stab 0.1, fin 0.0, fittings 0.2, other tail 0.0; airframe 98.7, clusters 1.0)
+  mode 26  24.76 Hz  tail  97.1 % (stab 95.5, fin 0.0, fittings 1.7, other tail 0.0; airframe 2.0, clusters 0.9)  TAIL MODE: stab bend antisym; top [[521,"HB-HB",0.0898],[579,"HB-HB",0.0898],[517,"HR-HB",0.0434],[575,"HR-HB",0.0434]]
+  mode 27  24.93 Hz  tail  66.0 % (stab 55.4, fin 0.1, fittings 10.6, other tail 0.0; airframe 30.3, clusters 3.6)  TAIL MODE: stab bend sym; top [[602,"HF-HF",0.0614],[603,"HR-HR",0.0499],[575,"HR-HB",0.0301],[517,"HR-HB",0.0301]]
+  mode 28  26.20 Hz  tail   0.1 % (stab 0.0, fin 0.0, fittings 0.1, other tail 0.0; airframe 99.7, clusters 0.2)
+  mode 29  27.42 Hz  tail   6.7 % (stab 4.9, fin 0.0, fittings 1.8, other tail 0.0; airframe 92.8, clusters 0.5)
+  mode 30  28.01 Hz  tail   0.8 % (stab 0.5, fin 0.0, fittings 0.2, other tail 0.0; airframe 99.1, clusters 0.1)
+  mode 31  29.09 Hz  tail   0.1 % (stab 0.0, fin 0.0, fittings 0.1, other tail 0.0; airframe 99.4, clusters 0.5)
+  mode 32  30.39 Hz  tail  61.3 % (stab 59.9, fin 0.0, fittings 1.4, other tail 0.0; airframe 38.0, clusters 0.7)  TAIL MODE: stab bend sym; top [[604,"HB-HB",0.0605],[579,"HB-HB",0.0483],[521,"HB-HB",0.0483],[576,"HB-HR",0.0237]]
+  mode 33  30.64 Hz  tail  33.3 % (stab 32.4, fin 0.0, fittings 0.9, other tail 0.0; airframe 65.6, clusters 1.1)
+  mode 34  31.81 Hz  tail   0.5 % (stab 0.1, fin 0.0, fittings 0.4, other tail 0.0; airframe 99.2, clusters 0.3)
+  mode 35  33.34 Hz  tail  61.0 % (stab 16.9, fin 0.2, fittings 43.9, other tail 0.0; airframe 35.4, clusters 3.7)  TAIL MODE: stab bend antisym; top [[549,"HR-TPT",0.1341],[491,"HR-TPT",0.1341],[492,"HR-S6TL",0.0254],[550,"HR-S6TR",0.0254]]
+  mode 36  35.20 Hz  tail   0.1 % (stab 0.0, fin 0.0, fittings 0.1, other tail 0.0; airframe 99.7, clusters 0.2)
+  mode 37  36.15 Hz  tail   0.0 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.9, clusters 0.1)
+  mode 38  37.88 Hz  tail   0.1 % (stab 0.1, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.7, clusters 0.1)
+  mode 39  39.61 Hz  tail   0.0 % (stab 0.0, fin 0.0, fittings 0.0, other tail 0.0; airframe 99.8, clusters 0.2)
+RESULT {"file":"builds/candidates/tigermoth_2026-10.json","kx":"","nodes":151,"beams":685,"N":453,"zero":6,"lat":"z","mass":767.5,"nModes40":39,"firstHz":4.94,"tail1":{"k":23,"hz":22.83,"tail":0.856,"shape":"stab bend antisym","top":[[516,"HB-HF",0.0405],[574,"HB-HF",0.0405],[513,"HF-HR",0.0399],[571,"HF-HR",0.0399]]},"tail2":{"k":26,"hz":24.76,"tail":0.971,"shape":"stab bend antisym","top":[[521,"HB-HB",0.0898],[579,"HB-HB",0.0898],[517,"HR-HB",0.0434],[575,"HR-HB",0.0434]]},"tailMax":{"k":26,"hz":24.76,"tail":0.971,"top":[[521,"HB-HB",0.0898],[579,"HB-HB",0.0898],[517,"HR-HB",0.0434],[575,"HR-HB",0.0434]]},"fit":{"stab":{"n":28,"kg":1.9622},"fin":{"n":16,"kg":0.77},"other":{"n":0,"kg":0}},"VD":66.4,"stabKinds":"stab","stabWash":0.5999999999999999,"finWash":1,"tailWashed":true,"engines":"nose","engX":[-1.06,-1.06],"tailX":5.14,"cgX":0.78,"propAheadOfTail":true,"stabSemichord":0.5382160620422615,"sec":1.4}
+exit 0

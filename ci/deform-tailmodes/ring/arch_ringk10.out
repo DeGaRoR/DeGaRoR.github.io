@@ -1,0 +1,7 @@
+builds/archaeopteryx_2026-11-10.json ringk10: cert attached (48.4 s); Vs 11.45 m/s, trim V 14.89 m/s; watch 536 HTL-S6BL (tail/fitting) & 582 HTR-S6BR (tail/fitting); stab strips 9 (stab), wash 0.600, mid-span (t 0.500) chord 0.5519 m, semichord b 0.2759 m; stab fittings 28
+trim: V 14.71 nz 0.996 pitch -2.6 deg, ctl {"de":0.2466,"da":0,"dr":0,"thr":0}, breaks during capture []
+RING ringk10 (controls frozen) changed 4 | antisym (Fa-Fb)/2 max per 0.5 s: 93 27 9 5 3 44 N | sym (Fa+Fb)/2: 457 236 203 184 174 155 N; yields 0 broken 0; nz 0.84..1.35
+  antisym: spectrum peak 11.84 Hz (3.56 N); envelope DECAYS sigma 1.509 1/s, zeta 0.0202 at 11.88 Hz (25.56 -> 0.53 N over 67 peaks)
+  sym:     spectrum peak 14.98 Hz (8.05 N); envelope DECAYS sigma 1.761 1/s, zeta 0.0193 at 14.51 Hz (36.57 -> 0.35 N over 82 peaks)
+  full power, last 2 s: V 13.89 m/s, out.wash 17.17 m/s, stab wash 0.600 -> washed speed over the stab 24.20 m/s (trim V + wash: 25.19); b 0.2759 m
+exit 0

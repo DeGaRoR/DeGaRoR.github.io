@@ -1,0 +1,8 @@
+NO mode <= 40 Hz with tail >= 50 %; the most tail-heavy mode: 0.62 Hz, tail 48.4 %, top [[429,"HTR-S6TR",0.124],[425,"HTL-S6TL",0.124],[424,"HTL-S6BL",0.1176],[428,"HTR-S6BR",0.1176]]
+builds/player/lazair_2026-12-04.json base: cert attached (37.6 s); Vs 15.39 m/s, trim V 20.01 m/s; watch 429 HTR-S6TR (tail/fitting) & 425 HTL-S6TL (tail/fitting); stab strips 4 (vtail), wash 0.000, mid-span (t undefined) chord 0.7390 m, semichord b 0.3695 m; stab fittings 8
+trim: V 19.90 nz 1.000 pitch -13.5 deg, ctl {"de":-0.0335,"da":-0.0001,"dr":0,"thr":0}, breaks during capture []
+RING base (HOLD: pitch + wings held) changed 0 | antisym (Fa-Fb)/2 max per 0.5 s: 3 1 2 1 0 0 N | sym (Fa+Fb)/2: 40 42 30 23 24 24 N; yields 0 broken 0; nz 0.71..1.21
+  antisym: spectrum peak 2.06 Hz (0.01 N); envelope DECAYS sigma 1.345 1/s, zeta 0.1089 at 1.97 Hz (0.14 -> 0.01 N over 8 peaks)
+  sym:     spectrum peak 12.78 Hz (0.50 N); envelope DECAYS sigma 3.226 1/s, zeta 0.0413 at 12.44 Hz (3.40 -> 0.01 N over 59 peaks)
+  full power, last 2 s: V 26.78 m/s, out.wash 14.27 m/s, stab wash 0.000 -> washed speed over the stab 26.78 m/s (trim V + wash: 20.01); b 0.3695 m
+exit 0
