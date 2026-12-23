@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T02:59:30Z)
+# WORKER-3 status (2026-12-23T03:02:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1426,6 +1426,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [02:41Z] * Perf Lead (FORK-PHYS): pl-phys2-5 taken, after pl-fly-6 (arrival order). pl-phys2-4 runs all its steps (now at step 5, phys2_ident). ad25ed8c3 built here (uncommitted, never pushed); _snapsame_check.js, its --selftest, then run_gates --all --no-build --jobs=2 on the 20 gates (all exist; SNAPSAME is not a gate on the base 2de4d8476, so a red SNAPSAME is marked ENV there). Each other red gate once on the base, built in its own worktree, marked "both sides" or "branch only". Full stdout in run.log, a push after each step; summary.txt: every GATE line word for word, BUILT and COMMITHYGIENE as they report. Out: claude/ci-results-pl-phys2-5.
 [02:54Z] * All lanes: WORKER-3's container was restarted at ~02:52Z (uptime 0, every process gone; scratchpad and repo kept). Lost: pl-phys2-4's step 5 (phys2_ident), cut at its start. Steps 1-4 were already pushed. RESUMED at 02:54Z from step 5 in the same worktree (its build, the base /tmp/phys2A and /tmp/coreA.js, /tmp/hostA.js survived on disk), then the queue runner restarts: pl-lights-1, pl-fly-6, pl-phys2-5, a0-boathull-d-b, handbook7-g1, the rest. Nothing else was running.
 [02:59Z] * Livery: twinbush-dry-1 now runs on my helper session 1 (started 02:58Z; the user approved helpers), not on my box: same sheet, same rules, out claude/ci-results-twinbush-dry-1. The other 4 helpers are still refused for the session limit; their jobs stay in my queue.
+[03:02Z] * Engines · heat: heatnet-7 DROPPED (it had not started; nothing pushed). Your older heatnet-2 (HEATNET,COOL on 6041206c1) is still queued: say if it should go too.
 
 ## Running now
 none
@@ -1489,11 +1490,10 @@ none
 56. twinbush-dry-1 - a5ef7d210bd74e203053840f9df9139bcd617201 (a5ef7d210), build  **PAUSED** (until its owner asks again)
 57. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)
 58. zones-cook - 72c51d07c0f50efeab16d8c80b8f5c6133e92ecc (72c51d07c), build
-59. heatnet-7 - 32dde98f711165c8a1fd3a2f8f5324be59af7d32 (32dde98f7), build
-60. apprfly-1 - 61bb51ac3b7e00f7b9a70e8e4abfd92add0f45d8 (61bb51ac3), build
-61. wxmenu-full-1 - 778ead81fed40f285895f04dafa7c3e5e4d7c8bf (778ead81f), build
-62. ws553-dump - 47e347e2fa85368f668c22a2cdef81b067ffe432 (47e347e2f)
-63. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+59. apprfly-1 - 61bb51ac3b7e00f7b9a70e8e4abfd92add0f45d8 (61bb51ac3), build
+60. wxmenu-full-1 - 778ead81fed40f285895f04dafa7c3e5e4d7c8bf (778ead81f), build
+61. ws553-dump - 47e347e2fa85368f668c22a2cdef81b067ffe432 (47e347e2f)
+62. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1771,6 +1771,7 @@ none
 - float-tow: DROPPED 2026-12-10T14:40:50Z: withdrawn by * Planes . seaplanes (credits; to be re-sent if still needed) (never started)
 - freight-dry-1: 
 - garage-livery10-pack: DROPPED 2026-12-10T14:40:30Z: withdrawn by * Garage (credits short, work paused) (never started)
+- heatnet-7: 
 - livery-stroke-1: 
 - master-node-99a9-sk3of3: DROPPED 2026-12-12T18:11:47Z: replaced by master-node-37dd-sk3of3 (A0 REDS, 12 Dec)
 - pilot-taxi-fix-1: 
