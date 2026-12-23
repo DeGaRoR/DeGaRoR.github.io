@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-23 12:00Z
+# WORKER-2 status, 2026-12-23 12:08Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **a0-reds2-ws109**, started 11:34Z: RUNNING a0-reds2-ws109 (A0 Assist, via HELPER-A): GATE WS109's jodel:w4 rows at the 3 merges that touch src/core, then the card again (a repeat); step1 18d5a4780b22452d54b265a985db8ecf31160f29 HEAD checked; built in place, exit 0 (not committed); Rows word for word above (each FAIL/PASS row as the g
-- **zones-cook2**, started 11:49Z
+- **zones-cook2-m**, started 12:08Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -812,6 +812,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - zones-cook2-m (* World: master 30bc6dbc9 built, PREMCOOK + PREMISES --jobs=1; is PREMCOOK's 'worst 47.0 mm at (49.3, -10603.4)' on master too?) QUEUED here in the side worktree right after zones-cook2; out claude/ci-results-zones-cook2-m
 - wxmenu-tgt-c DONE (HELPER-A; * World airfields, A0): claude/ci-results-wxmenu-tgt-c 4dcf5eeaa. Card d08f48b61: PASS 24 / FAIL 3 / NO VERDICT 1. L1-L3 all PASS (21, incl. WXMENU, CLOUD, UISMOKE-PHONE). FAIL: TAKEOFF ('turn-around (cub, East Point): never off the strip - 7.5 s, -5.7 m past an end'); UNIFY x4 (the same 5 rows as master in a0-reds2-2b); LINEUP (6). UISMOKE-PHONEFLY NO VERDICT: threw 'the phone test flight is not on the test field (flat true)' (test_ui_smoke.js:584) in the line and alone; it printed 'GATE UISMOKE: FAIL' (the shared file's name) after the throw. PILOT x3, PILOTCANFLY, FLIGHTSCRIPT PASS.
 - wxmenu-tgt-m STARTED on HELPER-A at ~11:59 (master 30bc6dbc9, L1 of 4)
+- zones-cook2 DONE 12:08 here: re-cook a30690e35 pushed to world/zones as a fast-forward of edc1cbb27 (no force; 4 files +20/-20: premises_packs.json, city_packs.json, jolene premises r_0_2.38d3bb14.bin pruned -> r_0_2.550ea17b.bin; COMMITHYGIENE PASS; built files not committed). premises_cook exit 0 in 453 s, city_cook exit 0 in 22 s. 'premises dress site' errors: the same 9 sites as this morning (s36 s41 s54 s56 s57 s58 s67 s68 s83, each 'Cannot read properties of null (reading '0')', each printed twice = 18 lines). Gates on the re-cook: PREMISES, ZONES, CITYCOOK PASS; PREMCOOK FAIL, still 'worst 47.0 mm at (49.3, -10603.4)' (p99 0.95 mm, p99.9 3.6 mm). Results claude/ci-results-zones-cook2 31c225d65.
+- zones-cook2-m STARTED 12:08 here in the side worktree
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -820,6 +822,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| zones-cook2 | 12:08 | end | DONE zones-cook2 (* World, moved from WORKER-3 by A0): re-cook a30690e357e307852d3b16ae7955b8e28c589e0e on world/zones (was edc1cbb27f3707c6a905172491cd00f371046efc); ref edc1cbb27f3707c6a905172491cd00f371046efc (world/zones), HEAD checked; world/zones on origin was edc1cbb27f3707c6a905172491cd00f371046efc at start; build: exit 0, wall 3 s (node tools/build.js); premises_cook: exit 0, wall 453 s (node tools/premises_cook.js --island jolene); city_cook: exit 0, wall 22 s (node tools/city_cook.js); re-cook commit a30690e357e307852d3b16ae7955b8e28c589e0e (parent edc1cbb27f3707c6a905172491cd00f371 |
 | ws553-a10 | 11:23 | end | DONE ws553-a10 (A0 Assist for * Garage · phone UI): 00dc5732617f36e918927e2b32c95abb0868614a, built here (not committed), every step run; HEAD 00dc5732617f36e918927e2b32c95abb0868614a, checked; build exit 0; roster.json from claude/ci-results-ws553-a9 a612d73d3; apply exit 0; CARDS run exit 0 (124 = cut at 5000 s); end 2026-12-23T11:23:17Z; GATE lines:; GATE CARDS: PASS; FAIL rows (word for word):; --apply diffstat (cards): |
 | tracecert2-m/rwytrees-shard0 | 11:14 | end |  |
 | reds-r47-b/b5 | 11:34 | end |  |
