@@ -1,10 +1,10 @@
-IN PROGRESS — JOB planes-cabin-1-a4-d (LANDING), ref 5612afd65adce5abc8e7f7bb6348f7a50dc4d0b6 (claude/ready/planes-cabin-1-1). 1 FAIL, 2 PASS, 1 RUNNING.
+IN PROGRESS — JOB planes-cabin-1-a4-d (LANDING), ref 5612afd65adce5abc8e7f7bb6348f7a50dc4d0b6 (claude/ready/planes-cabin-1-1). 1 FAIL, 3 PASS.
 Verdict = each shard's own GATE DERIVED line; THROW, kill or missing = NO VERDICT. Shards run two at a time (17+16, then 15+14), nothing else beside them, no timeout.
 
 DERIVED/17 of 18 | FAIL | GATE DERIVED: FAIL
 DERIVED/16 of 18 | PASS | GATE DERIVED: PASS
 DERIVED/15 of 18 | PASS | GATE DERIVED: PASS
-DERIVED/14 of 18 | RUNNING | (running)
+DERIVED/14 of 18 | PASS | GATE DERIVED: PASS
 
 ==== FAIL rows, word for word ====
 -- DERIVED/17 of 18 --
