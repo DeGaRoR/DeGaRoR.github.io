@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T14:55:46Z (UTC)
+- updated: 2026-12-23T14:55:48Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: rds-slope-taxiclear (* Pilot (rds-slope correction: TAXICLEAR in place of TAXI, run after the other gates); ref a3c909198)
-- last progress: 2026-12-23T14:55:46Z rds-slope-taxiclear: DONE
+- running: none
+- last progress: 2026-12-23T14:55:48Z rds-slope-taxiclear finished
 
 ## Queue (in order)
 RUNNING ALONE (one lane): rds-slope-taxiclear (* Pilot; a3c909198 [build]; TAXICLEAR), from 14:4xZ.
@@ -59,6 +59,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - pilot-rv-b-rv4: DONE pilot-rv-b-rv4 on e836fb13e: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: WS109 -> claude/ci-results-pilot-rv-b
 - pilot-rv-b-rv5: DONE pilot-rv-b-rv5 on d9aadac93: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: WS109 -> claude/ci-results-pilot-rv-b
 - pilot-rv-b (* Pilot, release red; WS109 on rv4 e836fb13e and rv5 d9aadac93, each built locally; ALONE): DONE 14:4xZ. Both FAIL [4 shards PASS,FAIL,PASS,PASS]: shard 1 (the one --shard=1/4 names; run_gates ignores that flag, so all 4 shards ran) 'FAIL 4 jodel:w4:student completed (no capsize) (capsized)'; '.. jodel:w4:student: capsized, 0 GA' (rv4 331 s, rv5 239 s); expert completed on both. The same as rds-slope on a3c909198 -> claude/ci-results-pilot-rv-b (ci/pilot-rv-b/summary.txt + rv4/, rv5/)
+- rds-slope-taxiclear: DONE rds-slope-taxiclear on a3c909198: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: TAXICLEAR -> claude/ci-results-rds-slope
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
