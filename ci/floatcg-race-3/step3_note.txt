@@ -1,0 +1,4 @@
+STEP 3 READING, NOT AS EXPECTED: the ref's early.floats is x 1.29226 / y -0.44231 (settled 0) in all 3 captures, NOT node's 1.21968 / -0.45508 within 5 mm. M's early is the same 1.29226 / -0.44231 (settled absent) in all 3, as expected for M. So the round-3 Save-at-once value does not differ between the ref and M on this page.
+The settled spec (builds.twinFloats.spec.gear.floats) equals node in 6 of 6 captures (ref 3/3, M 3/3); in round 1 (floatcg-race-1) it was node's in 1 of 3 on each side, so that race is timing-dependent here.
+Both trees were built (uncommitted, never pushed); M ran the ref's tools/join_parity_page.js copied over its own (scratch). Every capture exited 0, SwiftShader soft render, ~2 min each.
+
