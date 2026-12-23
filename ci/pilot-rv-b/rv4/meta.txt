@@ -1,0 +1,5 @@
+job pilot-rv-b-rv4 from * Pilot (release red; rv4 = claude/a0-reds-2 minus 5e3b9f0ea; run ahead of the rest of rds-slope, as asked)
+ref e836fb13eca625454661814c75ba8be74645e2cf (e836fb13e rv4 ([build]: build.js once, local only, never pushed)) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-23T14:13:43Z
+NOTE: Command as sent, plus --no-build (built just before) and --verbose (so the '..' persona lines are printed). NOTE: run_gates.js reads only --only= and --jobs= from its own arguments (flyDiy/tools/run_gates.js:1740-1745 at this ref); it passes --shard=i/N to the gate files itself. So the --shard=1/4 given here is IGNORED by run_gates and WS109 runs all 4 of its shards; each shard's own GATE line is read. Shard 1/4 is among them. Every jodel:w4 line of every shard is copied word for word into ci/pilot-rv-b/summary.txt.
