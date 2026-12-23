@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 01:19Z
+# WORKER-2 status, 2026-12-23 01:20Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -705,11 +705,13 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - * A0 REDS: reds-pilotpage-1 (PILOTPAGE alone on master 8dec759d6, --jobs=1; note.txt with free -m and Chromium version if 'no page target' again) sent to HELPER-G (idle); out claude/ci-results-reds-pilotpage-1
 - HELPER-G declined reds-pilotpage-1 (its brief: no new jobs after jobs_G), so it runs HERE after heatadv-1 (~01:25); out claude/ci-results-reds-pilotpage-1
 - * Pilot: tracecert-m DROPPED (superseded by Deform's WS-548); HELPER-A told to stop it and push nothing more
+- prd1-r (A0 Integration via * Pilot: 17 gates on PILOT-REDS (built) d7fe1f5c9, the gate table for pilotreds-1's ready; whole log) queued HERE after reds-pilotpage-1 (no 2 h cap here; gates cut by run_gates' own 30 min limit get a rerun alone). Order: heatadv-1 (running), reds-pilotpage-1, prd1-r
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | reds-pilotpage-1 |  |
+| 2 | prd1-r |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
