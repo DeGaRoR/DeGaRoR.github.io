@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T22:08:51Z (UTC)
+- updated: 2026-12-23T22:17:54Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -23,13 +23,13 @@
 
 ## Queue (in order)
 - ws553-a15 (from * A0 Assist, ~3 min; 45753b862 built; PANELRULES --show and dash_layout_dump.js v1/v2 for the DC-3, all node probes): sent 22:0xZ to the roster-cards helper, right after ws553-a14. out: claude/ci-results-ws553-a15
-- wxre-c + wxre-m (from * World · airfields, WS-549: DMGPAGEW, HOUSEWORKER, GPSFACE, JOINPARITY at --jobs=1; card d08f48b61 = claude/wx-menu-2 vs master 30bc6dbc9, both built, so no build; all node): sent 21:5xZ to the roster-cards helper, after ws553-a14. c then m on that one box, as asked. out: claude/ci-results-wxre-c, claude/ci-results-wxre-m
-- ws553-a12 (from * A0 Assist; card df5e50ba9 = claude/a0-brutus-1, built; file ws553-a12.txt @5dfa7054f, all node, roster tool without --apply): sent 21:2xZ to the roster-cards helper. out: claude/ci-results-ws553-a12
-- ws553-a14 (from * A0 Assist; REPLACES ws553-a13, whose base moved; 45753b862 = claude/ws553-dash-a-r4b, built; file ws553-a14.txt @c00cc417f, same steps, rec tool unchanged): sent 21:4xZ to the roster-cards helper after ws553-a12; a13 is skipped if it hadn't started. out: claude/ci-results-ws553-a14
+- wxre-c + wxre-m (from * World · airfields, WS-549: DMGPAGEW, HOUSEWORKER, GPSFACE, JOINPARITY at --jobs=1; card d08f48b61 = claude/wx-menu-2 vs master 30bc6dbc9, both built, so no build; all node): running on the roster-cards helper since ~22:04Z. c then m on that one box, as asked. out: claude/ci-results-wxre-c, claude/ci-results-wxre-m
 - brutus1-g4 (from * A0 Assist; full-battery part 4, card df5e50ba9 built vs master 9bc7a13a5 by row): sent 21:20Z to baron-1, which didn't wake (disconnected), so cancelled there and sent 21:46Z to heads-1. 79 node gates run as the file says; 7 SKIPPED-BROWSER (TREESHEETS, CLOUDSOFT, PHONETAP: page_rig.js; DMGDETERMINISM, DMGGLASS, LAZY: playwright; FLOATDUP: google-chrome --headless). Card reds re-run on master. out: claude/ci-results-brutus1-g4
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- ws553-a14 (from * A0 Assist; 45753b862, built b80a77915bd9; roster-cards helper): DONE 22:03Z. rec.log 'WS553 STOL REC: WROTE cub, jodel, metal' (each 'the join carries systems.layoutV 2, and is the old record to the bit without it'; floats, twinFloats, rufus the record already). GATE STOL: PASS on the re-taken record (worktree only; only its copy is in ci/). ws553-a13 never ran (replaced). out: claude/ci-results-ws553-a14
+- ws553-a12 (from * A0 Assist; df5e50ba9, built; roster-cards helper): DONE 21:57Z. PANELRULES FAIL (2): 'dc3_2026-10: the alt inside the pilot's cluster', '... the vsi inside the pilot's cluster'; ENGN FAIL (1): 'FAIL 1 the linkage: 1 to 4 engines, 400 random steps each = the base to the bit, no drive more or less <- 1 engines, step 0'; GPSFACE, PANEL, DASH, PANELGEAR, COMMITHYGIENE PASS. Selftest 'GATE PANELRULES selftest: PASS (7 broken layouts caught)'. Roster '40 of 40 cards eligible for layoutV 2' (DC-3-alike #12, LS4-alike #97 v2fallback, Risen #111 v2fallback all eligible). Digest 'all 40 the same' (40/40: the roster holds 40 cards, not 36). out: claude/ci-results-ws553-a12
 - pavwander1-c (from * World · airfields, WS-579, 29dec00c97 = claude/pav-wander-1, built 0c9626c7b1b0; run by the roster-cards helper 20:53-20:58Z): DONE. 4 PASS, 1 FAIL. MICRO, PAVEMENT, WORLDRENDER, COMMITHYGIENE PASS; GATE PROGRAMS: FAIL (1): "FAIL 7 every material site declares its owner (userData.progOwner, MATLIB's owner argument, or a declaration just after)  (1 UNDECLARED: viewer/pavement.js:2771)". out: claude/ci-results-pavwander1-c
 - pavzero3-c + pavzero3-m (from * World · airfields, WS-579, the grass ready; card aa4f844de = claude/pav-zero-3 vs master 790154f72, each built): DONE 19:10Z. On both sides MICRO, PAVEMENT, PROGRAMS, WORLDRENDER, ROADLOD, COMMITHYGIENE and BUILT all PASS (BATTERY: PASS); no FAIL rows. out: claude/ci-results-pavzero3-c, claude/ci-results-pavzero3-m
 - pavzero2-a (from * World · airfields, WS-579, 22765d428 = claude/pav-zero-2, built): DONE 18:36Z. MICRO, PAVEMENT, PROGRAMS, ROADLOD all PASS (BATTERY: PASS). out: claude/ci-results-pavzero2-a
