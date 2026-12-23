@@ -1,4 +1,4 @@
-IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 30 PASS, 8 FAIL, 51 PENDING, 3 SKIPPED-BROWSER (rows = gates and shards).
+IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 43 PASS, 8 FAIL, 39 PENDING, 1 3, 3 SKIPPED-BROWSER (rows = gates and shards).
 Verdict = each gate's / shard's own GATE line. No GATE line = NO VERDICT; a timeout cut = CUT; an OOM kill gets one re-run alone.
 
 gate/shard        | verdict
@@ -34,22 +34,24 @@ ENGCONFIG         | FAIL
 ENGINEDIALS       | PASS
 ENGUNITS          | PASS
 FIN               | PASS
-FLEET             | PENDING
-FLEX              | PENDING
-FREIGHT           | PENDING
+FLEET             | PASS
+FLEX/0 of 3       | PASS
+FLEX/1 of 3       | PASS
+FLEX/2 of 3       | PASS
+FREIGHT           | PASS
 GEN/0 of 4        | PASS
 GEN/1 of 4        | PASS
 GEN/2 of 4        | PASS
 GEN/3 of 4        | PASS
-GEOPARITY         | PENDING
-GPSFACE           | PENDING
-HANDLE            | PENDING
-HULL              | PENDING
-JOIN              | PENDING
-JOINPARITY        | PENDING
-LEAVES            | PENDING
-LIVERYFRAME       | PENDING
-LIVERYSET         | PENDING
+GEOPARITY         | PASS
+GPSFACE           | PASS
+HANDLE            | PASS
+HULL              | PASS
+JOIN              | PASS
+JOINPARITY        | 3
+LEAVES            | PASS
+LIVERYFRAME       | PASS
+LIVERYSET         | PASS
 LIVERYSTICKERS    | PENDING
 LOAD              | PENDING
 MEDIA             | PENDING
@@ -128,10 +130,24 @@ PHONETAP          | SKIPPED-BROWSER (page_rig.js, a browser gate; not run)
 [ENGINEDIALS] GATE ENGINEDIALS: PASS
 [ENGUNITS] GATE ENGUNITS: PASS
 [FIN] GATE FIN: PASS
+[FLEET] GATE FLEET: PASS
+[FLEX/0 of 3] GATE FLEX: PASS
+[FLEX/1 of 3] GATE FLEX: PASS
+[FLEX/2 of 3] GATE FLEX: PASS
+[FREIGHT] GATE FREIGHT: PASS
 [GEN/0 of 4] GATE GEN: PASS
 [GEN/1 of 4] GATE GEN: PASS
 [GEN/2 of 4] GATE GEN: PASS
 [GEN/3 of 4] GATE GEN: PASS
+[GEOPARITY] GATE GEOPARITY: PASS
+[GPSFACE] GATE GPSFACE: PASS
+[HANDLE] GATE HANDLE: PASS
+[HULL] GATE HULL: PASS
+[JOIN] GATE JOIN: PASS
+[JOINPARITY] GATE JOINPARITY: 3 FAIL
+[LEAVES] GATE LEAVES: PASS
+[LIVERYFRAME] GATE LIVERYFRAME: PASS
+[LIVERYSET] GATE LIVERYSET: PASS
 [PILOT/0 of 3] GATE PILOT: PASS
 [PILOT/1 of 3] GATE PILOT: PASS
 [PILOT/2 of 3] GATE PILOT: PASS
@@ -358,6 +374,11 @@ DESIGNCHECK: 0/2 ok, 2 FAIL
   FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
 FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+-- JOINPARITY --
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 
 ==== totals ====
-PASS: 30, FAIL: 8, PENDING: 51, SKIPPED-BROWSER: 3  (92 rows)
+PASS: 43, FAIL: 8, PENDING: 39, 3: 1, SKIPPED-BROWSER: 3  (94 rows)
