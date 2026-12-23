@@ -3212,7 +3212,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     const take = v => { if (map[v] !== -1) return map[v]; const Q = of(v), dE = pa[v * 4 + 2], u = pa[v * 4];
       if (!Q || !(dE >= Q.from) || u < Q.a || (Q.b > 0 && u > Q.len - Q.b)) return (map[v] = -2);
       map[v] = pos.length / 3; pos.push(pp[v * 3], pp[v * 3 + 1] - UNDER.share * sinkAt(dE, Q.d0), pp[v * 3 + 2]); return map[v]; };
-    for (let t = 0; t < I.length; t += 3) {
+    const Lr = ROADLOD_BY_G.get(g), nI = Lr && Lr.fullN ? Lr.fullN : I.length;   // (ROAD-CULL-4: a primed road's index is [itself | the layout's room] - only the first half is the road)
+    for (let t = 0; t < nI; t += 3) {
       const a = take(I[t]), b = take(I[t + 1]), c = take(I[t + 2]); if (a >= 0 && b >= 0 && c >= 0) { idx.push(a, b, c); if (src) src.push(t / 3); }
       if (t && t % (UNDER.slice * 3) === 0) yield 'pavement:under';
     }
@@ -3274,10 +3275,32 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // mesh (ROAD-CULL): the mesh that draws g - its draws are guarded (roadCullHook): a camera the cut was not composed for draws the uncut layout
   function roadLod(THREE, g, mesh) {
     if (!g.userData.pavGrids || !g.index) return null;
-    const L = { THREE, g, fullAttr: g.index, full: null, far: null, ch: null, attr: null, on: false, x: 0, y: 0, z: 0, cam: null, cut: 0, W: Math.PI, yaw: 0, ex: 0, ez: 0, under: null, lay: null, layW: 0, layLive: 0, live: 0 };
+    const L = { THREE, g, fullAttr: g.index, full: null, far: null, ch: null, attr: null, on: false, x: 0, y: 0, z: 0, cam: null, cut: 0, W: Math.PI, yaw: 0, ex: 0, ez: 0, under: null, lay: null, layW: 0, layLive: 0, layBase: 0, layFresh: false, fullN: 0, live: 0 };
     ROADLOD.set.add(L); ROADLOD_BY_G.set(g, L); g.addEventListener('dispose', () => ROADLOD.set.delete(L));
+    if (roadLodPrimeOn()) roadLodPrime(L);
     if (mesh) roadCullHook(mesh, L.g, { L, tag: 'road', ctr: 'fb', active: () => !!L.attr && L.g.index === L.attr, live: () => L.live,
-      fall: () => L.lay ? [L.lay, 0, L.layW, L.layLive] : [L.fullAttr, 0, Infinity, L.fullAttr.count / 3] });   // (no lay: never while a cut stands - roadLaySync runs on every cut compose)
+      fall: () => L.lay ? [L.lay, L.layBase, L.layW, L.layLive] : [L.fullAttr, 0, L.fullN || Infinity, (L.fullN || L.fullAttr.count) / 3] });   // (no lay: never while a cut stands - roadLaySync runs on every cut compose)
+    return L;
+  }
+  // ROAD-CULL-4 (Assist 23 Dec: GATE ROUNDTRIP's "the first 40 frames after roll-out 1 upload under 16 MB" read 41 MB for the Cub on reds-3b,
+  // 14 before roadcull-3): the uncut layout (L.lay) and the under copy's cut index were NEW BufferAttributes made at the first cut compose -
+  // in flight - and three.js sends a new attribute WHOLE (bufferData) on its first draw (the 'rollanim' camera's fallback, 8k, draws the
+  // layout from the roll-out's first frame). PRIMED: when the cut will run (?roadcull=0 never primes: master's path, untouched), the mesh's
+  // own index becomes ONE buffer twice its size - [the full index | the uncut layout's room, zeros] - drawn on its first half (range 0..N,
+  // every triangle as before), so the LOAD's own draws send all of it, behind BOOT. The layout is then written into the second half as
+  // ranges (bufferSubData): the first compose sends its far part whole as one range, later ones only what changed (8l). The under copy the
+  // same (roadCullUnderLink): [its own index | its cut copy]. A layout bigger than the room (F + n > N: near roads over ~half the island)
+  // still takes a new buffer, sent whole - the one case left. ROADLOD.prime: true / false forces it (the gate's stubs), null = the gfx row's
+  function roadLodPrimeOn() {
+    if (ROADLOD.prime === true || ROADLOD.prime === false) return ROADLOD.prime;
+    if (!ROADLOD.cull.on) return false;
+    try { const G = typeof window !== 'undefined' && window.GFX && window.GFX.get ? window.GFX.get() : null, pm = G ? G.pavlod : null;
+      return pm === 'coarse' || (pm === 'auto' && isFinite(ROADLOD.auto)); } catch (e) { return false; }
+  }
+  function roadLodPrime(L) {
+    const g = L.g, src = g.index.array, N = src.length, B = new L.THREE.BufferAttribute(new Uint32Array(2 * N), 1);
+    B.array.set(src, 0); if (L.THREE.DynamicDrawUsage) B.setUsage(L.THREE.DynamicDrawUsage);
+    g.setIndex(B); g.setDrawRange(0, N); L.fullAttr = B; L.fullN = N; L.lay = B; L.layBase = N; L.layW = 0; L.layLive = 0; L.layFresh = true; ROADLOD.primed = (ROADLOD.primed || 0) + 1;
     return L;
   }
   // ---- ROAD-CULL's GUARD (airfields' review, 23 Dec): the culled index is SHARED by every render of the frame, and a far chunk out of
@@ -3373,7 +3396,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
         ch.push({ s: q.at + i0 * m * 6, e: q.at + i1 * m * 6, f0, f1: far.length, x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, r: Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2 });
       }
     }
-    L.full = I; L.far = Uint32Array.from(far); L.ch = ch; ROADLOD.built = (ROADLOD.built || 0) + 1;
+    L.full = L.fullN ? I.subarray(0, L.fullN) : I; L.far = Uint32Array.from(far); L.ch = ch; ROADLOD.built = (ROADLOD.built || 0) + 1;   // (ROAD-CULL-4 primed: the full index is the buffer's first half)
     return L;
   }
   // THE UNDER COPY (airfields' review point 2): the depth-only copy under the solid parts of a road (underMerged) is its own mesh with
@@ -3383,26 +3406,32 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // (no cut): the copy's own index again
   function roadCullUnder(L, on) {
     const U = L.under; if (!U) return;
-    if (!on || !(L.cut > 0)) { if (U.g.index !== U.full) U.g.setIndex(U.full); U.attr = null; C_ucut(0); U.live = U.full.count / 3; return; }
+    // (ROAD-CULL-4, primed: U.base > 0, ONE buffer [its own index | the cut copy]; no cut = the first half drawn, the copy kept as it is - its
+    // flags still say which runs it holds zeroed - so a cut again sends only what changed, never a new buffer)
+    if (!on || !(L.cut > 0)) { if (U.base) { U.cutOn = false; U.g.setDrawRange(0, U.fullN); } else { if (U.g.index !== U.full) U.g.setIndex(U.full); U.attr = null; } C_ucut(0); U.live = (U.fullN || U.full.count) / 3; return; }
     if (!U.mapped && L.ch) { const S = U.src, lb = t => { let a = 0, b = S.length; while (a < b) { const h = (a + b) >> 1; if (S[h] < t) a = h + 1; else b = h; } return a; };
-      for (const c of L.ch) { c.u0 = lb(c.s / 3) * 3; c.u1 = lb(c.e / 3) * 3; } U.mapped = true; }
-    const all = !U.attr, F = U.full.array;
+      for (const c of L.ch) { c.u0 = lb(c.s / 3) * 3; c.u1 = lb(c.e / 3) * 3; if (U.base) c.uo = false; } U.mapped = true; }
+    const all = !U.attr, B0 = U.base || 0, F = B0 ? U.full.array.subarray(0, U.fullN) : U.full.array;
     if (all) { U.attr = new L.THREE.BufferAttribute(F.slice(), 1); if (L.THREE.DynamicDrawUsage) U.attr.setUsage(L.THREE.DynamicDrawUsage); for (const c of L.ch) c.uo = false; }
-    const O = U.attr.array; if (U.attr.clearUpdateRanges) U.attr.clearUpdateRanges();
+    const O = B0 ? U.attr.array.subarray(B0) : U.attr.array; if (U.attr.clearUpdateRanges) U.attr.clearUpdateRanges();
     let a0 = -1, a1 = -1, sent = 0, cut = 0;
-    const run = () => { if (a1 > a0) { if (!all && U.attr.addUpdateRange) U.attr.addUpdateRange(a0, a1 - a0); sent += a1 - a0; } };
+    const run = () => { if (a1 > a0) { if (!all && U.attr.addUpdateRange) U.attr.addUpdateRange(B0 + a0, a1 - a0); sent += a1 - a0; } };
     for (const c of L.ch) { const o = !!c.o && c.u1 > c.u0; if (o) cut += c.u1 - c.u0; if (o === c.uo) continue; c.uo = o;
       if (o) O.fill(0, c.u0, c.u1); else O.set(F.subarray(c.u0, c.u1), c.u0);
       if (c.u0 === a1) a1 = c.u1; else { run(); a0 = c.u0; a1 = c.u1; } }
     run(); if (sent || all) U.attr.needsUpdate = true;
-    if (U.g.index !== U.attr) U.g.setIndex(U.attr); C_ucut(cut / 3); U.live = (F.length - cut) / 3;
+    if (B0) { U.cutOn = true; U.g.setDrawRange(B0, U.fullN); } else if (U.g.index !== U.attr) U.g.setIndex(U.attr);
+    C_ucut(cut / 3); U.live = (F.length - cut) / 3;
   }
   function C_ucut(n) { const C = ROADLOD.cull; if (C) C.ucut = n; }
   // underMerged's copy of a ROADLOD road: linked, and its draws guarded as the road's
   function roadCullUnderLink(g, m, G, src) {
     const L = ROADLOD_BY_G.get(g); if (!L || !m || !G || !src || g.index !== L.fullAttr) return null;
-    const U = { m, g: G, full: G.index, attr: null, src: Uint32Array.from(src), mapped: false, live: G.index.count / 3 }; L.under = U;
-    roadCullHook(m, G, { L, tag: 'under', ctr: 'fbU', active: () => !!U.attr && U.g.index === U.attr, live: () => U.live, fall: () => [U.full, 0, Infinity, U.full.count / 3] });
+    const U = { m, g: G, full: G.index, attr: null, src: Uint32Array.from(src), mapped: false, live: G.index.count / 3, base: 0, fullN: 0, cutOn: false }; L.under = U;
+    if (L.fullN) {   // ROAD-CULL-4: the road primed -> the copy too: [its own index | the cut copy, equal to it], drawn on the first half, so the load sends both
+      const s = G.index.array, N = s.length, B = new L.THREE.BufferAttribute(new Uint32Array(2 * N), 1); B.array.set(s, 0); B.array.set(s, N);
+      if (L.THREE.DynamicDrawUsage) B.setUsage(L.THREE.DynamicDrawUsage); G.setIndex(B); G.setDrawRange(0, N); U.full = U.attr = B; U.base = U.fullN = N; }
+    roadCullHook(m, G, { L, tag: 'under', ctr: 'fbU', active: () => U.base ? U.cutOn : !!U.attr && U.g.index === U.attr, live: () => U.live, fall: () => [U.full, 0, U.fullN || Infinity, (U.fullN || U.full.count) / 3] });
     return U;
   }
   // THE UNCUT LAYOUT (airfields' review, 23 Dec: the fallback is what master gave every camera, never the full-resolution index): master's
@@ -3413,17 +3442,21 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   function roadLaySync(L) {
     const F = L.far.length, C = ROADLOD.cull; let n = 0, live = 0;
     for (const c of L.ch) { if (c.n) { n += c.e - c.s; live += c.e - c.s; } else live += c.f1 - c.f0; }
-    const all = !L.lay || L.lay.array.length < F + n;
-    if (all) { L.lay = new L.THREE.BufferAttribute(new Uint32Array(F + Math.max(ROADLOD.room, Math.ceil(n * 1.5))), 1); if (L.THREE.DynamicDrawUsage) L.lay.setUsage(L.THREE.DynamicDrawUsage); L.lay.array.set(L.far); for (const c of L.ch) c.ly = false; }
-    const Y = L.lay.array; if (L.lay.clearUpdateRanges) L.lay.clearUpdateRanges();
-    let a0 = -1, a1 = -1, sent = 0, flip = all;
-    const run = () => { if (a1 > a0) { if (!all && L.lay.addUpdateRange) L.lay.addUpdateRange(a0, a1 - a0); sent += a1 - a0; } };
+    let base = L.lay && L.lay === L.fullAttr ? L.fullN : 0;   // ROAD-CULL-4: primed, the layout lives in the full index's second half
+    const all = !L.lay || L.lay.array.length - base < F + n;   // (primed and too small: a buffer of its own, sent whole - the one case left)
+    if (all) { L.lay = new L.THREE.BufferAttribute(new Uint32Array(F + Math.max(ROADLOD.room, Math.ceil(n * 1.5))), 1); if (L.THREE.DynamicDrawUsage) L.lay.setUsage(L.THREE.DynamicDrawUsage); L.lay.array.set(L.far); for (const c of L.ch) c.ly = false; base = 0; L.layFresh = false; }
+    const fresh = L.layFresh, Y = base ? L.lay.array.subarray(base) : L.lay.array; if (L.lay.clearUpdateRanges) L.lay.clearUpdateRanges();
+    if (fresh) { Y.set(L.far); for (const c of L.ch) c.ly = false; L.layFresh = false; }   // the primed room's first fill: its far part sent as ONE range below
+    let a0 = -1, a1 = -1, sent = 0, flip = all || fresh;
+    const run = () => { if (a1 > a0) { if (!all && !fresh && L.lay.addUpdateRange) L.lay.addUpdateRange(base + a0, a1 - a0); if (!fresh) sent += a1 - a0; } };
     for (const c of L.ch) { const v = !!c.n; if (v === c.ly) continue; c.ly = v; flip = true;
       if (v) Y.fill(0, c.f0, c.f1); else Y.set(L.far.subarray(c.f0, c.f1), c.f0);
       if (c.f0 === a1) a1 = c.f1; else { run(); a0 = c.f0; a1 = c.f1; } }
     run();
-    if (flip) { let w = F; for (const c of L.ch) if (c.n) { Y.set(L.full.subarray(c.s, c.e), w); w += c.e - c.s; } if (!all && L.lay.addUpdateRange && w > F) L.lay.addUpdateRange(F, w - F); sent += w - F; L.layW = w; }
+    if (fresh) { if (L.lay.addUpdateRange) L.lay.addUpdateRange(base, F); sent += F; }
+    if (flip) { let w = F; for (const c of L.ch) if (c.n) { Y.set(L.full.subarray(c.s, c.e), w); w += c.e - c.s; } if (!all && L.lay.addUpdateRange && w > F) L.lay.addUpdateRange(base + F, w - F); sent += w - F; L.layW = w; }
     if (all) sent = L.layW;
+    L.layBase = base;
     if (sent) L.lay.needsUpdate = true;
     L.layLive = live / 3; L.layLast = sent; C.laySent += sent;
   }
@@ -3437,7 +3470,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     // OFF ('full', or 'auto' while ROADLOD.auto is Infinity): the full index back where it was composed, and nothing else - no clock
     // read, no throttle (FRAMECOST, Assist 13 Dec: a performance.now() a frame moved the node census's virtual clock and slid a
     // warm render from 'frames' into 'worldCompile', settle 22 renders shorter, the stand +23 draws - master's counts with this)
-    if (!on) { for (const L of ROADLOD.set) { if (L.on) { L.g.setIndex(L.fullAttr); L.g.setDrawRange(0, Infinity); L.on = false; } L.cut = 0; roadCullUnder(L, false); } return; }
+    if (!on) { for (const L of ROADLOD.set) { if (L.on) { L.g.setIndex(L.fullAttr); L.g.setDrawRange(0, L.fullN || Infinity); L.on = false; } L.cut = 0; roadCullUnder(L, false); } return; }
     const D = dist > 0 ? dist : ROADLOD.near, moved = Math.abs(D - ROADLOD.dist) > 1;
     // ROAD-CULL (Perf Lead 22 Dec, WS-298): the far index held EVERY road of the island - on the 1060 at Plateau w15 (Retro, 1920x1080,
     // eye ~375 m) 1.85 M of the frame's 7.3 M triangles were roads, and 1.76 M of them (95 %) outside the view, mostly 4-16 km off: one

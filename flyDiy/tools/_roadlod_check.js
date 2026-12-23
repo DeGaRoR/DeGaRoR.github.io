@@ -279,5 +279,52 @@ R.cull.mode = MODE0;
     verdict(a === false && b === false && c === true, '8i2. the off switch: ?roadcull=0 -> ' + a + ', sessionStorage flydiy.roadcull=0 -> ' + b + ', neither -> ' + c); }
   C.mode = MODE1; R.every = EV1; }
 
+// ---- 9. ROAD-CULL-4: NO NEW INDEX BUFFER IN FLIGHT (Assist 23 Dec: GATE ROUNDTRIP read 41 MB of bufferData in the first 40 frames after
+// roll-out 1 on reds-3b, 14 before roadcull-3 - the uncut layout and the under copy's cut index were new attributes made at the first cut
+// compose, sent whole on their first draw). Primed (ROADLOD.prime = true here; in the game: the cut on and the gfx row's LOD on), the road's
+// own index is ONE buffer [itself | the layout's room] and the under copy's [itself | its cut copy], both drawn on their first half from the
+// setup on - the load sends them. Counted with a THREE whose BufferAttribute counts its constructions: the setup makes the two, the first
+// compose only the cut index (as master's layout did), and NO compose after it makes any; the layout and the copy stay the same objects,
+// written as ranges; the fallback draws the layout's half with no hole; 'full' puts the first halves back; ?roadcull=0 never primes.
+{ const C = R.cull, MODE2 = C.mode, EV2 = R.every, PR0 = R.prime, D2R = Math.PI / 180; C.mode = 'zero'; R.every = 0;
+  let made = 0; const T2 = Object.create(THREE, { BufferAttribute: { value: class extends THREE.BufferAttribute { constructor(...a) { super(...a); made++; } } } });   // (the module's exports are getters: a shadowing property)
+  const o2 = P.merge(THREE, [mk([[-3000, -200], [-1500, -60], [0, 60], [1500, 220], [3000, 300]], 5), mk([[0, -3000], [80, -1000], [-40, 1000], [0, 3000]], 7)].map(q => ({ geo: q, order: 0 })), null);
+  const g2 = o2[0].geo, own = g2.index.array.slice(), N2 = own.length, M2 = new THREE.Mesh(g2, new THREE.MeshBasicMaterial());
+  R.prime = true; const L2 = P.roadLod(T2, g2, M2);
+  const pick = [], src = []; for (let t = 0; t < N2 / 3; t++) if (t % 5 === 0) { src.push(t); pick.push(own[3 * t], own[3 * t + 1], own[3 * t + 2]); }
+  const UG = new THREE.BufferGeometry(); UG.setAttribute('position', g2.attributes.position); UG.setIndex(new THREE.BufferAttribute(Uint32Array.from(pick), 1));
+  const UM = new THREE.Mesh(UG, new THREE.MeshBasicMaterial()), U2 = P.roadCullUnderLink(g2, UM, UG, src), NU = pick.length;
+  const B = g2.index, UB = UG.index;
+  let same = B.array.length === 2 * N2 && g2.drawRange.start === 0 && g2.drawRange.count === N2 && L2.fullAttr === B && L2.lay === B && L2.layBase === N2;
+  for (let k = 0; k < N2 && same; k++) if (B.array[k] !== own[k]) same = false;
+  let uSame = !!U2 && UB.array.length === 2 * NU && UG.drawRange.start === 0 && UG.drawRange.count === NU && U2.full === UB && U2.attr === UB;
+  for (let k = 0; k < NU && uSame; k++) if (UB.array[k] !== pick[k] || UB.array[NU + k] !== pick[k]) uSame = false;
+  verdict(same && uSame && made === 2, '9a. primed at the setup: the road\'s index = one buffer [its ' + N2 / 3 + ' triangles | the layout\'s room], drawn 0..' + N2 + '; the under copy\'s = [itself | its cut copy] drawn 0..' + NU + '; ' + made + ' attributes made (want 2)');
+  const cam = new THREE.PerspectiveCamera(60, 16 / 9, 1, 50000);
+  const put = (x, y, z, b, d) => { cam.rotation.order = 'YXZ'; cam.position.set(x, y, z); cam.rotation.set(-d * D2R, b * D2R - Math.PI, 0); cam.updateMatrixWorld(true); };
+  const tick = () => P.roadLodTick(cam.position, true, R.near, cam);
+  put(0, 30, 0, 90, 0); const m0 = made; tick(); const m1 = made, A1 = L2.attr;
+  verdict(m1 - m0 === 1 && L2.lay === B && U2.attr === UB && C.cut > 0 && UG.drawRange.start === NU && L2.layW > 0 && (B.updateRanges || []).length > 0 && (B.updateRanges || []).every(r => r.start >= N2),
+    '9b. the first cut compose (' + Math.round(C.cut) + ' far triangles cut) makes ' + (m1 - m0) + ' attribute (the cut index, as master\'s layout did) and writes the layout INTO the room as ' + (B.updateRanges || []).length + ' range(s) past ' + N2 + ' (bufferSubData), the copy drawn on its cut half');
+  // the fallback: a whip draws the layout's half, every in-view chunk's far triangles referenced (no hole)
+  put(0, 30, 0, 270, 0); M2.onBeforeRender(null, null, cam, g2, M2.material, null);
+  const fbIdx = g2.index, fbS = g2.drawRange.start, fbN = g2.drawRange.count, mark = new Uint8Array(g2.attributes.position.count), I2 = g2.index.array;
+  for (let k = fbS; k + 2 < fbS + Math.min(fbN, I2.length - fbS); k += 3) { const a = I2[k], b = I2[k + 1], d = I2[k + 2]; if (a || b || d) mark[a] = mark[b] = mark[d] = 1; }
+  M2.onAfterRender(null, null, cam, g2, M2.material, null);
+  const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)), sp = new THREE.Sphere(new THREE.Vector3(), 0);
+  let inV = 0, holes = 0; for (const ch of L2.ch) { sp.center.set(ch.x, ch.y, ch.z); sp.radius = ch.r; if (!fr.intersectsSphere(sp)) continue; inV++; for (let k = ch.f0; k < ch.f1; k++) if (!mark[L2.far[k]]) { holes++; break; } }
+  UM.onBeforeRender(null, null, cam, UG, UM.material, null); const uf = [UG.index === UB, UG.drawRange.start, UG.drawRange.count]; UM.onAfterRender(null, null, cam, UG, UM.material, null);
+  verdict(fbIdx === B && fbS === N2 && fbN === L2.layW && inV > 0 && holes === 0 && g2.index === A1 && uf[0] && uf[1] === 0 && uf[2] === NU,
+    '9c. a whip with no compose: the road draws the layout\'s half (' + fbS + ', ' + fbN + '), ' + inV + ' chunks in view, ' + holes + ' holes; the copy draws its own half (0, ' + uf[2] + '); the cut index back after');
+  // later composes: turns, a nod, moves near and far - no attribute made, the same objects
+  const m2 = made; for (let i = 0; i < 24; i++) { put(40 * i, 30 + (i % 4) * 40, 25 * (i % 7), (i * 37) % 360, (i % 5) * 8); tick(); }
+  verdict(made === m2 && L2.lay === B && L2.attr === A1 && U2.attr === UB && UG.index === UB && g2.index === A1 && R.composed > 0,
+    '9d. 24 composes after it (turns, nods, moves up to ' + 40 * 23 + ' m): ' + (made - m2) + ' attributes made, the layout, the cut index and the copy the same objects');
+  P.roadLodTick(cam.position, false, R.near); const offOk = g2.index === B && g2.drawRange.start === 0 && g2.drawRange.count === N2 && UG.drawRange.start === 0 && UG.drawRange.count === NU && !U2.cutOn;
+  const m3 = made; put(0, 30, 0, 90, 0); tick(); verdict(offOk && made === m3 && UG.drawRange.start === NU, "9e. 'full': the road and the copy draw their own first halves; on again: no attribute made, the copy's cut half again");
+  R.prime = null; const c0 = C.on; C.on = false; const g3 = P.merge(THREE, [mk([[0, 0], [900, 40]], 3)].map(q => ({ geo: q, order: 0 })), null)[0].geo, i3 = g3.index, L3 = P.roadLod(THREE, g3, null); C.on = c0;
+  verdict(!!L3 && L3.fullN === 0 && g3.index === i3 && L3.lay === null, '9f. ?roadcull=0 (cull off at the setup) never primes: the mesh\'s own index untouched, no layout made (master\'s path)');
+  R.prime = PR0; C.mode = MODE2; R.every = EV2; }
+
 console.log('GATE ROADLOD: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
