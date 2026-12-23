@@ -1,0 +1,20 @@
+job: deform-w4-ls4mass (for * Deform), probe only, node only
+gliders-wip: SHA asked 47471222e04809d9544a4054d1c61c7c5ed283c9 (claude/gliders-wip's tip is now 0e8dcc854; the asked SHA was used)
+  git worktree add --detach /workspace/lm_gw 47471222e04809d9544a4054d1c61c7c5ed283c9; git rev-parse HEAD: 47471222e04809d9544a4054d1c61c7c5ed283c9
+  build (from flyDiy/): node tools/build.js exit 0 UTC 2026-12-23T00:03:24Z -> 2026-12-23T00:03:27Z (not committed)
+master: SHA 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, worktree /workspace/ns_master (made for deform-w4-nosestol in this session with
+  git worktree add --detach, git rev-parse HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, built there with node tools/build.js exit 0; not committed)
+runs (from flyDiy/ of each worktree):
+  master: node ls4mass_probe.js probe_master.json builds/candidates/ls4_2026-11.json builds/candidates/sailPlane.json builds/archaeopteryx_2026-11-10.json   exit 0 UTC 2026-12-23T00:05:11Z -> 2026-12-23T00:05:34Z
+  gliders-wip: node ls4mass_probe.js probe_gw.json builds/candidates/ls4_2026-11.json   exit 0 UTC 2026-12-23T00:05:34Z -> 2026-12-23T00:05:47Z
+  then python3 -I report.py probe_gw.json probe_master.json > tables.txt
+  plane_lists.json on both trees: n=97 "LS4-alike" builds/candidates/ls4_2026-11.json; n=38 sailPlane; n=85 Archaeopteryx-alike.
+  The core is compiled IN MEMORY by the probe with 4 instrumentation edits (61_gen_frame.js billing hooks; see the probe's header); files unchanged.
+git status --porcelain after: gliders-wip:
+   M flyDiy/dev.html
+   M flyDiy/index.html
+   M flyDiy/sw.js
+   M flyDiy/tools/flight_core.js
+   M flyDiy/version.json
+  master: (empty)
+nproc: 4   node -v: v22.24.0

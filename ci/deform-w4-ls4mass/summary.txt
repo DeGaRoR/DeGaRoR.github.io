@@ -1,0 +1,57 @@
+DONE deform-w4-ls4mass (probe only): LS4 empty 291.9 kg on 47471222e / 231.7 kg on master (real 238), wing 172.6 / 113.9 kg = 59.1 / 49.1 % of empty (16.24 / 10.72 kg/m2); sailPlane empty 268.8 kg, wing 3.83 kg/m2; Archaeopteryx empty 81.1 kg (real ~120), wing 2.68 kg/m2
+
+Probe only: no gate. Every number is this run's own output (probe_*.json, tables.txt; method in meta.txt and the probe's header).
+"wing" above = the ledger's `wings` row + its `bracing` row: on the LS4 (and the Archaeopteryx) the bracing row is the wing box's lower
+half (the spanwise WB-WB spar caps, the WB-WF / WB-WR webs, the WB root members to the fuselage) - billed under sec('bracing') in
+61_gen_frame.js (line 1556 / 1871) - so it is wing structure; on the sailPlane it is its four struts (fuselage S1 to WF / WR).
+The `wings` row alone: LS4 118.6 kg = 40.6 % of empty, 11.16 kg/m2 (47471222e) / 83.8 kg = 36.1 %, 7.88 kg/m2 (master);
+sailPlane 52.6 kg = 19.6 %, 3.41 kg/m2; Archaeopteryx 31.2 kg = 38.4 %, 2.43 kg/m2.
+
+THE GAME'S EMPTY MASS: genShakedown(def).empty (src/core/64_gen_build.js, "EMPTY AND ALL-UP"): the sum of def.parts.ledger rows whose
+`payload` flag is false; `payload` = the rows flagged true; empty + payload = the lattice mass. The flag is set where the mass is billed
+(61_gen_frame.js, the ledger, PAYLOAD_SECS = cabin, fuel, cargo, podLoad, water): the people, fuel, freight and water, nothing else.
+
+HOW EACH MASS WAS GIVEN A KIND: by the ledger row (the section open in 61_gen_frame.js when the mass was billed: sec('wings'),
+sec('bracing'), ...). Every row's kilos also equal its node kilos (GEN_MASS_TRACE, the ledger's own per-section node record): checked
+equal on every row of all four builds. Rows to Deform's kinds:
+  wings, bracing -> wing structure | fuselage -> fuselage structure | tail -> tail | gear -> gear | cabin -> pilot / crew (payload)
+  water -> water ballast (payload) | waterTank -> water ballast (the tanks, empty) | fuel (payload), vessel (the tanks), elec (battery,
+  wiring) -> fuel / battery | panel, avionics, outfit, furnish, paint -> instruments / other | cargo, podLoad -> other payload (payload)
+  engines -> engine + prop (not in Deform's list) | airbrake -> airbrakes (wing-mounted, kept out of the wing figure)
+INSIDE THE WING (the hooks on 61_gen_frame.js's billing): a MEMBER's mass (its two end nodes' tags: WF / WR / WB / WB2 are the wing's
+spar nodes; spanwise = the same tag both ends and |dz| the largest component -> spar caps; WF-WR, WB-WF, WB-WR... -> webs / chordwise;
+a wing node to a fuselage node (S<n>..) -> root fittings / carry-through), a COVER panel (skin), a POINT mass (pt(): its source line
+named - ribM = ribs). The hooked sum equals the row on every build.
+
+                       LS4 47471222e     LS4 master      sailPlane master   Archaeopteryx master
+empty (game)           291.92            231.71          268.77             81.14
+real (Deform)          238               238             -                  ~120 (the card has no figure of its own; futureDesigns/archaeopteryx/STUDY.md, a repo doc, gives the real glider 54 kg with parachute)
+payload                250.00 (pilot 80, water 170)   250.00   122.40 (pilot 80, fuel 32.4, cargo 10)   85.00 (pilot 80, water 5)
+wing area / span       10.62 m2 / 15 m   10.62 / 15      15.45 / 10         12.81 / 13
+BY KIND (empty kg):
+  wing structure       172.56            113.86          59.19              34.30
+    (wings row)        118.59            83.76           52.64              31.17
+    (bracing row)      53.96             30.11           6.56               3.13
+  fuselage structure   45.54             44.11           24.55              3.81
+  tail                 11.30             11.42           7.43               5.65
+  gear                 8.00              7.80            11.96              2.83
+  engine + prop        2.39              2.39            99.83              8.00
+  fuel / battery       9.02 (elec)       9.02            23.50 (vessel 5.04, elec 18.47)   15.29 (vessel: the pack)
+  water tanks          6.48              6.48            -                  0.94
+  airbrakes            3.36              3.36            -                  -
+  instruments / other  33.26             33.26           42.30              10.33
+WING STRUCTURE SPLIT (wings + bracing rows, kg):
+  spar caps (spanwise WF-WF, WR-WR, WB-WB)   62.73 (30.07 + 32.66)   32.18 (14.96 + 17.22)   3.25          2.53 (1.53 + 0.99)
+  webs / chordwise                           49.05 (31.72 + 17.33)   27.00 (17.01 + 9.99)    4.78          2.74 (2.10 + 0.64)
+  root fittings / carry-through members      12.37 (8.40 + 3.97)     8.41 (5.52 + 2.90)      8.22 (1.66 + 6.56 struts)   0
+  ribs (point masses, ribM)                  6.94                    6.94                    9.60          8.77
+  other point masses                         0                       0                       0             6.59 (5.09 wing row: root ring 1.2, mast 2.22, keels 1.67; 1.50 bracing row)
+  skin (cover)                               41.47 (18.61 m2 billed)  39.33 (18.61 m2)       33.35 (25.71 m2)   13.68 (24.35 m2)
+  (no separate bond / fitting bill exists in the wing: the bonds ride in the members' and the skin's rates)
+wing structure / empty   59.1 %          49.1 %          22.0 %             42.3 %
+wing structure / m2      16.24 kg/m2     10.72 kg/m2     3.83 kg/m2         2.68 kg/m2
+
+THE LS4, 47471222e vs master: empty +60.2 kg, of which the wing box +58.7 (wings row +34.8: spar caps +15.1, webs +14.7, root members
++2.9, skin +2.1; bracing row (the lower box) +23.9: its caps +15.4, webs +7.3, root members +1.1), fuselage +1.4, gear +0.2, tail -0.1. Deform's 238 kg real: master is 6.3 kg under
+it, 47471222e 53.9 kg over; Deform's 40-45 % wing share: master 49.1 % (36.1 % for the wings row alone), 47471222e 59.1 % (40.6 %).
+tables.txt has every row, every member line and the point-mass source lines.

@@ -1,0 +1,177 @@
+== LS4 on 47471222e (claude/gliders-wip): builds/candidates/ls4_2026-11.json (LS4-alike)
+   empty (genShakedown .empty = sum of the ledger's non-payload rows) 291.92 kg; payload 250.00 kg; all-up (sum of node masses) 541.92 kg
+   wing area 10.623 m2 (genShakedown Sw; the wing strips sum 10.587), span 15 m
+   ledger row       kg       payload  node kg (GEN_MASS_TRACE)  kind
+   fuselage        45.539   False       45.539                 fuselage structure
+   engines          2.391   False        2.391                 engine + prop (not in Deform's list)
+   wings          118.591   False      118.591                 wing structure
+   bracing         53.964   False       53.964                 wing structure (the bracing row: on the LS4 and the Archaeopteryx the wing box's lower WB caps and webs, on the sailPlane its struts)
+   tail            11.304   False       11.304                 tail
+   gear             8.005   False        8.005                 gear
+   airbrake         3.360   False        3.360                 airbrakes (wing-mounted; kept out of the wing figure)
+   cabin           80.000   True        80.000                 pilot / crew (payload)
+   vessel           0.000   False        0.000                 fuel / battery (the tanks)
+   fuel             0.000   True         0.000                 fuel / battery (fuel: payload)
+   waterTank        6.478   False        6.478                 water ballast (the tanks, empty)
+   water          170.000   True       170.000                 water ballast (payload)
+   panel            1.600   False        1.600                 instruments / other
+   elec             9.021   False        9.021                 fuel / battery (electrical: battery, wiring)
+   avionics         2.400   False        2.400                 instruments / other
+   outfit          22.264   False       22.264                 instruments / other (fittings)
+   furnish          7.000   False        7.000                 instruments / other (furnishing)
+   paint            0.000   False        0.000                 instruments / other (paint)
+   cargo            0.000   True         0.000                 instruments / other payload (cargo: payload)
+   by kind (empty kg / payload kg):
+     fuselage structure              45.54 /    0.00
+     engine + prop                    2.39 /    0.00
+     wing structure                 172.56 /    0.00
+     tail                            11.30 /    0.00
+     gear                             8.00 /    0.00
+     airbrakes                        3.36 /    0.00
+     pilot / crew                     0.00 /   80.00
+     fuel / battery                   9.02 /    0.00
+     water ballast                    6.48 /  170.00
+     instruments / other             33.26 /    0.00
+     instruments / other payload      0.00 /    0.00
+   WING ROW 118.591 kg = members 70.184 + skin (cover, 18.61 m2 billed) 41.465 + point masses 6.942  (hooked sum 118.591)
+     spar caps (spanwise WF/WR/WB members)                            30.067 kg  ( 25.4 % of the row)
+     webs / chordwise (WF-WR, WF-WB, ...)                             31.715 kg  ( 26.7 % of the row)
+     root fittings / carry-through (wing node to a fuselage node)      8.402 kg  (  7.1 % of the row)
+     other members                                                     0.000 kg  (  0.0 % of the row)
+     ribs (point masses, ribM)                                         6.942 kg  (  5.9 % of the row)
+     other point masses                                                0.000 kg  (  0.0 % of the row)
+     skin (cover)                                                     41.465 kg  ( 35.0 % of the row)
+     every member / point line: {"chordwise / web WB-WF": 1.63, "chordwise / web WF-WR": 30.085, "other member S1TL-WF": 0.579, "other member S1TR-WF": 0.579, "other member S2BL-WF": 0.282, "other member S2BL-WR": 0.404, "other member S2BR-WF": 0.282, "other member S2BR-WR": 0.404, "other member S2TL-WF": 1.055, "other member S2TL-WR": 0.884, "other member S2TR-WF": 1.055, "other member S2TR-WR": 0.884, "other member S3TL-WF": 0.624, "other member S3TL-WR": 0.373, "other member S3TR-WF": 0.624, "other member S3TR-WR": 0.373, "point WF @48670": 3.471, "point WR @48670": 3.471, "spanwise WB-WB (spar caps)": 3.572, "spanwise WF-WF (spar caps)": 13.247, "spanwise WR-WR (spar caps)": 13.249}
+   wing structure 118.59 kg = 40.6 % of empty, 11.16 kg/m2; with the bracing row (53.96 kg) 172.56 kg = 59.1 %, 16.24 kg/m2
+
+== LS4 on master 8dec759d6: builds/candidates/ls4_2026-11.json (LS4-alike)
+   empty (genShakedown .empty = sum of the ledger's non-payload rows) 231.71 kg; payload 250.00 kg; all-up (sum of node masses) 481.71 kg
+   wing area 10.623 m2 (genShakedown Sw; the wing strips sum 10.587), span 15 m
+   ledger row       kg       payload  node kg (GEN_MASS_TRACE)  kind
+   fuselage        44.112   False       44.112                 fuselage structure
+   engines          2.391   False        2.391                 engine + prop (not in Deform's list)
+   wings           83.755   False       83.755                 wing structure
+   bracing         30.108   False       30.108                 wing structure (the bracing row: on the LS4 and the Archaeopteryx the wing box's lower WB caps and webs, on the sailPlane its struts)
+   tail            11.416   False       11.416                 tail
+   gear             7.802   False        7.802                 gear
+   airbrake         3.360   False        3.360                 airbrakes (wing-mounted; kept out of the wing figure)
+   cabin           80.000   True        80.000                 pilot / crew (payload)
+   vessel           0.000   False        0.000                 fuel / battery (the tanks)
+   fuel             0.000   True         0.000                 fuel / battery (fuel: payload)
+   waterTank        6.478   False        6.478                 water ballast (the tanks, empty)
+   water          170.000   True       170.000                 water ballast (payload)
+   panel            1.600   False        1.600                 instruments / other
+   elec             9.021   False        9.021                 fuel / battery (electrical: battery, wiring)
+   avionics         2.400   False        2.400                 instruments / other
+   outfit          22.264   False       22.264                 instruments / other (fittings)
+   furnish          7.000   False        7.000                 instruments / other (furnishing)
+   paint            0.000   False        0.000                 instruments / other (paint)
+   cargo            0.000   True         0.000                 instruments / other payload (cargo: payload)
+   by kind (empty kg / payload kg):
+     fuselage structure              44.11 /    0.00
+     engine + prop                    2.39 /    0.00
+     wing structure                 113.86 /    0.00
+     tail                            11.42 /    0.00
+     gear                             7.80 /    0.00
+     airbrakes                        3.36 /    0.00
+     pilot / crew                     0.00 /   80.00
+     fuel / battery                   9.02 /    0.00
+     water ballast                    6.48 /  170.00
+     instruments / other             33.26 /    0.00
+     instruments / other payload      0.00 /    0.00
+   WING ROW 83.755 kg = members 37.480 + skin (cover, 18.61 m2 billed) 39.334 + point masses 6.942  (hooked sum 83.755)
+     spar caps (spanwise WF/WR/WB members)                            14.955 kg  ( 17.9 % of the row)
+     webs / chordwise (WF-WR, WF-WB, ...)                             17.006 kg  ( 20.3 % of the row)
+     root fittings / carry-through (wing node to a fuselage node)      5.518 kg  (  6.6 % of the row)
+     other members                                                     0.000 kg  (  0.0 % of the row)
+     ribs (point masses, ribM)                                         6.942 kg  (  8.3 % of the row)
+     other point masses                                                0.000 kg  (  0.0 % of the row)
+     skin (cover)                                                     39.334 kg  ( 47.0 % of the row)
+     every member / point line: {"chordwise / web WB-WF": 0.584, "chordwise / web WF-WR": 16.422, "other member S1TL-WF": 0.422, "other member S1TR-WF": 0.422, "other member S2BL-WF": 0.206, "other member S2BL-WR": 0.295, "other member S2BR-WF": 0.206, "other member S2BR-WR": 0.295, "other member S2TL-WF": 0.464, "other member S2TL-WR": 0.645, "other member S2TR-WF": 0.464, "other member S2TR-WR": 0.645, "other member S3TL-WF": 0.455, "other member S3TL-WR": 0.272, "other member S3TR-WF": 0.455, "other member S3TR-WR": 0.272, "point WF @48629": 3.471, "point WR @48629": 3.471, "spanwise WB-WB (spar caps)": 1.279, "spanwise WF-WF (spar caps)": 6.838, "spanwise WR-WR (spar caps)": 6.839}
+   wing structure 83.76 kg = 36.1 % of empty, 7.88 kg/m2; with the bracing row (30.11 kg) 113.86 kg = 49.1 %, 10.72 kg/m2
+
+== sailPlane on master: builds/candidates/sailPlane.json (sailPlane)
+   empty (genShakedown .empty = sum of the ledger's non-payload rows) 268.77 kg; payload 122.40 kg; all-up (sum of node masses) 391.17 kg
+   wing area 15.451 m2 (genShakedown Sw; the wing strips sum 15.550), span 10 m
+   ledger row       kg       payload  node kg (GEN_MASS_TRACE)  kind
+   fuselage        24.548   False       24.548                 fuselage structure
+   engines         99.828   False       99.828                 engine + prop (not in Deform's list)
+   wings           52.638   False       52.638                 wing structure
+   bracing          6.557   False        6.557                 wing structure (the bracing row: on the LS4 and the Archaeopteryx the wing box's lower WB caps and webs, on the sailPlane its struts)
+   tail             7.430   False        7.430                 tail
+   gear            11.959   False       11.959                 gear
+   cabin           80.000   True        80.000                 pilot / crew (payload)
+   vessel           5.039   False        5.039                 fuel / battery (the tanks)
+   fuel            32.400   True        32.400                 fuel / battery (fuel: payload)
+   panel            1.500   False        1.500                 instruments / other
+   elec            18.466   False       18.466                 fuel / battery (electrical: battery, wiring)
+   avionics         0.000   False        0.000                 instruments / other
+   outfit          30.011   False       30.011                 instruments / other (fittings)
+   furnish          6.000   False        6.000                 instruments / other (furnishing)
+   paint            4.790   False        4.790                 instruments / other (paint)
+   cargo           10.000   True        10.000                 instruments / other payload (cargo: payload)
+   by kind (empty kg / payload kg):
+     fuselage structure              24.55 /    0.00
+     engine + prop                   99.83 /    0.00
+     wing structure                  59.19 /    0.00
+     tail                             7.43 /    0.00
+     gear                            11.96 /    0.00
+     pilot / crew                     0.00 /   80.00
+     fuel / battery                  23.50 /   32.40
+     instruments / other             42.30 /    0.00
+     instruments / other payload      0.00 /   10.00
+   WING ROW 52.638 kg = members 9.688 + skin (cover, 25.71 m2 billed) 33.351 + point masses 9.600  (hooked sum 52.638)
+     spar caps (spanwise WF/WR/WB members)                             3.248 kg  (  6.2 % of the row)
+     webs / chordwise (WF-WR, WF-WB, ...)                              4.779 kg  (  9.1 % of the row)
+     root fittings / carry-through (wing node to a fuselage node)      1.660 kg  (  3.2 % of the row)
+     other members                                                     0.000 kg  (  0.0 % of the row)
+     ribs (point masses, ribM)                                         9.600 kg  ( 18.2 % of the row)
+     other point masses                                                0.000 kg  (  0.0 % of the row)
+     skin (cover)                                                     33.351 kg  ( 63.4 % of the row)
+     every member / point line: {"chordwise / web WF-WR": 4.779, "other member S0TL-WF": 0.106, "other member S0TR-WF": 0.106, "other member S1BL-WF": 0.169, "other member S1BR-WF": 0.169, "other member S1TL-WF": 0.156, "other member S1TL-WR": 0.097, "other member S1TR-WF": 0.156, "other member S1TR-WR": 0.097, "other member S2BL-WR": 0.154, "other member S2BR-WR": 0.154, "other member S2TL-WR": 0.147, "other member S2TR-WR": 0.147, "point WF @48629": 4.8, "point WR @48629": 4.8, "spanwise WF-WF (spar caps)": 1.624, "spanwise WR-WR (spar caps)": 1.624}
+   wing structure 52.64 kg = 19.6 % of empty, 3.41 kg/m2; with the bracing row (6.56 kg) 59.19 kg = 22.0 %, 3.83 kg/m2
+
+== Archaeopteryx on master: builds/archaeopteryx_2026-11-10.json (Archaeopteryx)
+   empty (genShakedown .empty = sum of the ledger's non-payload rows) 81.14 kg; payload 85.00 kg; all-up (sum of node masses) 166.14 kg
+   wing area 12.814 m2 (genShakedown Sw; the wing strips sum 12.749), span 13 m
+   ledger row       kg       payload  node kg (GEN_MASS_TRACE)  kind
+   fuselage         3.810   False        3.810                 fuselage structure
+   engines          8.001   False        8.001                 engine + prop (not in Deform's list)
+   wings           31.174   False       31.174                 wing structure
+   bracing          3.129   False        3.129                 wing structure (the bracing row: on the LS4 and the Archaeopteryx the wing box's lower WB caps and webs, on the sailPlane its struts)
+   tail             5.646   False        5.646                 tail
+   gear             2.832   False        2.832                 gear
+   cabin           80.000   True        80.000                 pilot / crew (payload)
+   vessel          15.288   False       15.288                 fuel / battery (the tanks)
+   fuel             0.000   True         0.000                 fuel / battery (fuel: payload)
+   waterTank        0.937   False        0.937                 water ballast (the tanks, empty)
+   water            5.000   True         5.000                 water ballast (payload)
+   panel            0.780   False        0.780                 instruments / other
+   elec             0.000   False        0.000                 fuel / battery (electrical: battery, wiring)
+   avionics         0.000   False        0.000                 instruments / other
+   outfit           6.546   False        6.546                 instruments / other (fittings)
+   furnish          3.000   False        3.000                 instruments / other (furnishing)
+   paint            0.000   False        0.000                 instruments / other (paint)
+   cargo            0.000   True         0.000                 instruments / other payload (cargo: payload)
+   by kind (empty kg / payload kg):
+     fuselage structure               3.81 /    0.00
+     engine + prop                    8.00 /    0.00
+     wing structure                  34.30 /    0.00
+     tail                             5.65 /    0.00
+     gear                             2.83 /    0.00
+     pilot / crew                     0.00 /   80.00
+     fuel / battery                  15.29 /    0.00
+     water ballast                    0.94 /    5.00
+     instruments / other             10.33 /    0.00
+     instruments / other payload      0.00 /    0.00
+   WING ROW 31.174 kg = members 3.633 + skin (cover, 24.35 m2 billed) 13.679 + point masses 13.863  (hooked sum 31.174)
+     spar caps (spanwise WF/WR/WB members)                             1.533 kg  (  4.9 % of the row)
+     webs / chordwise (WF-WR, WF-WB, ...)                              2.100 kg  (  6.7 % of the row)
+     root fittings / carry-through (wing node to a fuselage node)      0.000 kg  (  0.0 % of the row)
+     other members                                                     0.000 kg  (  0.0 % of the row)
+     ribs (point masses, ribM)                                         8.773 kg  ( 28.1 % of the row)
+     other point masses                                                5.090 kg  ( 16.3 % of the row)
+     skin (cover)                                                     13.679 kg  ( 43.9 % of the row)
+     every member / point line: {"chordwise / web WB-WB": 0.093, "chordwise / web WB-WF": 0.067, "chordwise / web WF-WR": 1.939, "point KEELL @49123": 0.835, "point KEELR @49123": 0.835, "point MST @49081": 2.22, "point S2BL @49007": 0.3, "point S2BR @49007": 0.3, "point S2TL @49007": 0.3, "point S2TR @49007": 0.3, "point WF @48629": 4.386, "point WR @48629": 4.386, "spanwise WB-WB (spar caps)": 0.065, "spanwise WF-WF (spar caps)": 0.734, "spanwise WR-WR (spar caps)": 0.734}
+   wing structure 31.17 kg = 38.4 % of empty, 2.43 kg/m2; with the bracing row (3.13 kg) 34.30 kg = 42.3 %, 2.68 kg/m2
+

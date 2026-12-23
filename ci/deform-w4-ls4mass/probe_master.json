@@ -1,0 +1,1649 @@
+{
+ "builds/candidates/ls4_2026-11.json": {
+  "file": "builds/candidates/ls4_2026-11.json",
+  "name": "LS4-alike",
+  "loadErrors": [],
+  "spec": {
+   "meta": {
+    "reg": "D-4LS4",
+    "name": "Garage Special"
+   },
+   "material": "glass",
+   "wingMat": [
+    "glass"
+   ],
+   "water": {
+    "vessels": [
+     {
+      "bay": "wingRoot",
+      "capacity": 140,
+      "fill": 1,
+      "outletD": 0.02
+     },
+     {
+      "bay": "wingPanel",
+      "capacity": 30,
+      "fill": 1,
+      "outletD": 0.02
+     }
+    ]
+   }
+  },
+  "empty": 231.7057415823616,
+  "payload": 250,
+  "mass": 481.7057415823619,
+  "Sw": 10.623332091453003,
+  "span": 15,
+  "nodeSum": 481.7057415823619,
+  "ledger": {
+   "fuselage": {
+    "mass": 44.11157103128063,
+    "payload": false,
+    "nodeKg": 44.111571031280626
+   },
+   "engines": {
+    "mass": 2.390935924361135,
+    "payload": false,
+    "nodeKg": 2.3909359243611346
+   },
+   "wings": {
+    "mass": 83.75518333889607,
+    "payload": false,
+    "nodeKg": 83.75518333889619
+   },
+   "bracing": {
+    "mass": 30.107718456680622,
+    "payload": false,
+    "nodeKg": 30.10771845668063
+   },
+   "tail": {
+    "mass": 11.415644621706978,
+    "payload": false,
+    "nodeKg": 11.415644621706972
+   },
+   "gear": {
+    "mass": 7.801697695779785,
+    "payload": false,
+    "nodeKg": 7.801697695779785
+   },
+   "airbrake": {
+    "mass": 3.3599999999999985,
+    "payload": false,
+    "nodeKg": 3.3599999999999994
+   },
+   "cabin": {
+    "mass": 80,
+    "payload": true,
+    "nodeKg": 80
+   },
+   "vessel": {
+    "mass": 0,
+    "payload": false,
+    "nodeKg": 0
+   },
+   "fuel": {
+    "mass": 0,
+    "payload": true,
+    "nodeKg": 0
+   },
+   "waterTank": {
+    "mass": 6.477886571034696,
+    "payload": false,
+    "nodeKg": 6.477886571034693
+   },
+   "water": {
+    "mass": 170,
+    "payload": true,
+    "nodeKg": 170
+   },
+   "panel": {
+    "mass": 1.6,
+    "payload": false,
+    "nodeKg": 1.5999999999999996
+   },
+   "elec": {
+    "mass": 9.021,
+    "payload": false,
+    "nodeKg": 9.021
+   },
+   "avionics": {
+    "mass": 2.4,
+    "payload": false,
+    "nodeKg": 2.3999999999999995
+   },
+   "outfit": {
+    "mass": 22.264103942621677,
+    "payload": false,
+    "nodeKg": 22.264103942621674
+   },
+   "furnish": {
+    "mass": 7,
+    "payload": false,
+    "nodeKg": 7
+   },
+   "paint": {
+    "mass": 0,
+    "payload": false,
+    "nodeKg": 0
+   },
+   "cargo": {
+    "mass": 0,
+    "payload": true,
+    "nodeKg": 0
+   }
+  },
+  "SwStrips": 10.586589768543943,
+  "bySec": {
+   "fuselage": {
+    "mem": 19.481691530735922,
+    "cover": 24.629879500544707,
+    "coverA": 9.841817277818802,
+    "pt": 0,
+    "n": 134,
+    "memCls": {
+     "fus": 19.481691530735922
+    },
+    "wing": {
+     "other member S0BL-S0BR": 0.22829754889140652,
+     "other member S0TL-S0TR": 0.22829754889140652,
+     "other member S0BL-S0TL": 0.2185677170966063,
+     "other member S0BR-S0TR": 0.2185677170966063,
+     "other member S0BL-S0TR": 0.3160563522327091,
+     "other member S0BR-S0TL": 0.3160563522327091,
+     "other member S1BL-S1BR": 0.2481495096645723,
+     "other member S1TL-S1TR": 0.2481495096645723,
+     "other member S1BL-S1TL": 0.3533284780008488,
+     "other member S1BR-S1TR": 0.3533284780008488,
+     "other member S1BL-S1TR": 0.431762889226441,
+     "other member S1BR-S1TL": 0.431762889226441,
+     "other member S2BL-S2BR": 0.10552819209428055,
+     "other member S2TL-S2TR": 0.10552819209428055,
+     "other member S2BL-S2TL": 0.18928209070093127,
+     "other member S2BR-S2TR": 0.18928209070093127,
+     "other member S2BL-S2TR": 0.2167115806476501,
+     "other member S2BR-S2TL": 0.2167115806476501,
+     "other member S3BL-S3BR": 0.07595509175687663,
+     "other member S3TL-S3TR": 0.07595509175687663,
+     "other member S3BL-S3TL": 0.1426375770689315,
+     "other member S3BR-S3TR": 0.1426375770689315,
+     "other member S3BL-S3TR": 0.1616002919424681,
+     "other member S3BR-S3TL": 0.1616002919424681,
+     "other member S4BL-S4BR": 0.025901288477656076,
+     "other member S4TL-S4TR": 0.025901288477656076,
+     "other member S4BL-S4TL": 0.04680886248251072,
+     "other member S4BR-S4TR": 0.04680886248251072,
+     "other member S4BL-S4TR": 0.05349716209023951,
+     "other member S4BR-S4TL": 0.05349716209023951,
+     "other member S5BL-S5BR": 0.011321573357675389,
+     "other member S5TL-S5TR": 0.011321573357675389,
+     "other member S5BL-S5TL": 0.018851036487062926,
+     "other member S5BR-S5TR": 0.018851036487062926,
+     "other member S5BL-S5TR": 0.021989533872499495,
+     "other member S5BR-S5TL": 0.021989533872499495,
+     "other member S6BL-S6BR": 0.00471738906807819,
+     "other member S6TL-S6TR": 0.00471738906807819,
+     "other member S6BL-S6TL": 0.005187040291428145,
+     "other member S6BR-S6TR": 0.005187040291428145,
+     "other member S6BL-S6TR": 0.007011358399377584,
+     "other member S6BR-S6TL": 0.007011358399377584,
+     "other member S0BL-S1BL": 0.300833092129522,
+     "other member S0BR-S1BR": 0.300833092129522,
+     "other member S0TL-S1TL": 0.32640764216755297,
+     "other member S0TR-S1TR": 0.32640764216755297,
+     "other member S0TL-S1BL": 0.3764429476134722,
+     "other member S0TR-S1BR": 0.3764429476134722,
+     "other member S0TL-S1TR": 0.403972615012958,
+     "other member S0TR-S1TL": 0.403972615012958,
+     "other member S0BL-S1BR": 0.3836045804408958,
+     "other member S0BR-S1BL": 0.3836045804408958,
+     "other member S1BL-S2BL": 0.32334729248101096,
+     "other member S1BR-S2BR": 0.32334729248101096,
+     "other member S1TL-S2TL": 0.3227908159270407,
+     "other member S1TR-S2TR": 0.3227908159270407,
+     "other member S1BL-S2TL": 0.46798958117585393,
+     "other member S1BR-S2TR": 0.46798958117585393,
+     "other member S1TL-S2TR": 0.38449775819045484,
+     "other member S1TR-S2TL": 0.38449775819045484,
+     "other member S1BL-S2BR": 0.38496504615541566,
+     "other member S1BR-S2BL": 0.38496504615541566,
+     "other member S2BL-S3BL": 0.23216739863498306,
+     "other member S2BR-S3BR": 0.23216739863498306,
+     "other member S2TL-S3TL": 0.23132587997469486,
+     "other member S2TR-S3TR": 0.23132587997469486,
+     "other member S2TL-S3BL": 0.2816339394523716,
+     "other member S2TR-S3BR": 0.2816339394523716,
+     "other member S2TL-S3TR": 0.24804650019608282,
+     "other member S2TR-S3TL": 0.24804650019608282,
+     "other member S2BL-S3BR": 0.24883147811800965,
+     "other member S2BR-S3BL": 0.24883147811800965,
+     "other member S3BL-S4BL": 0.23162051298511024,
+     "other member S3BR-S4BR": 0.23162051298511024,
+     "other member S3TL-S4TL": 0.2306622624542841,
+     "other member S3TR-S4TR": 0.2306622624542841,
+     "other member S3BL-S4TL": 0.26381980059415494,
+     "other member S3BR-S4TR": 0.26381980059415494,
+     "other member S3TL-S4TR": 0.23991516424088008,
+     "other member S3TR-S4TL": 0.23991516424088008,
+     "other member S3BL-S4BR": 0.2408366017607893,
+     "other member S3BR-S4BL": 0.2408366017607893,
+     "other member S4BL-S5BL": 0.0860249826256646,
+     "other member S4BR-S5BR": 0.0860249826256646,
+     "other member S4TL-S5TL": 0.08567276263243398,
+     "other member S4TR-S5TR": 0.08567276263243398,
+     "other member S4TL-S5BL": 0.09035860610164387,
+     "other member S4TR-S5BR": 0.09035860610164387,
+     "other member S4TL-S5TR": 0.08744977848780253,
+     "other member S4TR-S5TL": 0.08744977848780253,
+     "other member S4BL-S5BR": 0.08779486964645628,
+     "other member S4BR-S5BL": 0.08779486964645628,
+     "other member S5BL-S6BL": 0.04878798169802614,
+     "other member S5BR-S6BR": 0.04878798169802614,
+     "other member S5TL-S6TL": 0.04858812642801788,
+     "other member S5TR-S6TR": 0.04858812642801788,
+     "other member S5BL-S6TL": 0.049677369132632127,
+     "other member S5BR-S6TR": 0.049677369132632127,
+     "other member S5TL-S6TR": 0.04900550716792704,
+     "other member S5TR-S6TL": 0.04900550716792704,
+     "other member S5BL-S6BR": 0.04920366715162228,
+     "other member S5BR-S6BL": 0.04920366715162228,
+     "other member TPB-TPT": 0.0018848679437734122,
+     "other member S6BL-TPB": 0.016844448199635403,
+     "other member S6BR-TPB": 0.016844448199635403,
+     "other member S6TL-TPT": 0.016705153265686598,
+     "other member S6TR-TPT": 0.016705153265686598,
+     "other member S6TL-TPB": 0.016916605302738346,
+     "other member S6TR-TPB": 0.016916605302738346
+    }
+   },
+   "engines": {
+    "mem": 2.390935924361135,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 0,
+    "n": 9,
+    "memCls": {
+     "fus": 2.390935924361135
+    },
+    "wing": {
+     "other member ENGL-ENGR": 0.20136484595343498,
+     "other member ENGL-S0TL": 0.3212929178334758,
+     "other member ENGL-S0BL": 0.34290270376587917,
+     "other member ENGL-S0BR": 0.4305899176044951,
+     "other member ENGR-S0TR": 0.3212929178334758,
+     "other member ENGR-S0BR": 0.34290270376587917,
+     "other member ENGR-S0BL": 0.4305899176044951,
+     "point ENGL @48221": 0,
+     "point ENGR @48222": 0
+    }
+   },
+   "wings": {
+    "mem": 37.479618607532004,
+    "cover": 39.33356473136417,
+    "coverA": 18.606432750740982,
+    "pt": 6.941999999999999,
+    "n": 95,
+    "memCls": {
+     "wing": 37.479618607532004
+    },
+    "wing": {
+     "chordwise / web WF-WR": 16.422432324162724,
+     "other member S2TR-WF": 0.46378728677417197,
+     "other member S1TR-WF": 0.4222543271782657,
+     "other member S3TR-WF": 0.4553008208981345,
+     "other member S2BR-WF": 0.20600701329534535,
+     "other member S2TL-WF": 0.46378728677417197,
+     "other member S2TR-WR": 0.645108123858611,
+     "other member S3TR-WR": 0.2718869207738376,
+     "other member S2BR-WR": 0.29476651072041676,
+     "other member S2TL-WR": 0.645108123858611,
+     "spanwise WF-WF (spar caps)": 6.837856154906604,
+     "spanwise WR-WR (spar caps)": 6.838970919363596,
+     "point WF @48629": 3.470999999999999,
+     "point WR @48629": 3.470999999999999,
+     "other member S1TL-WF": 0.4222543271782657,
+     "other member S3TL-WF": 0.4553008208981345,
+     "other member S2BL-WF": 0.20600701329534535,
+     "other member S3TL-WR": 0.2718869207738376,
+     "other member S2BL-WR": 0.29476651072041676,
+     "spanwise WB-WB (spar caps)": 1.2785626351543058,
+     "chordwise / web WB-WF": 0.5835745669472046
+    }
+   },
+   "bracing": {
+    "mem": 30.107718456680622,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 0,
+    "n": 122,
+    "memCls": {
+     "wing": 30.107718456680622
+    },
+    "wing": {
+     "chordwise / web WB-WF (web)": 4.689626585442605,
+     "chordwise / web WB-WR (web)": 4.687921906701918,
+     "chordwise / web WB-WB (web)": 0.6136437500171039,
+     "spanwise WB-WB (spar caps)": 17.22017331387307,
+     "other member S2BR-WB": 0.4168500722959464,
+     "other member S1BR-WB": 1.0313263780270239,
+     "other member S2BL-WB": 0.4168500722959464,
+     "other member S1BL-WB": 1.0313263780270239
+    }
+   },
+   "tail": {
+    "mem": 4.887682774587601,
+    "cover": 5.045480358217211,
+    "coverA": 3.4405994654341763,
+    "pt": 1.4824814889021622,
+    "n": 182,
+    "memCls": {
+     "tail": 3.7912894627218425,
+     "wire": 1.0963933118657536
+    },
+    "wing": {
+     "other member HF-TPB": 0.09597269790587681,
+     "other member HF-TPT": 0.09241266984151972,
+     "other member HF-S6TL": 0.045754945611316315,
+     "other member HF-S6BL": 0.050612339090831494,
+     "other member HR-TPB": 0.09514677258557463,
+     "other member HR-TPT": 0.09155463471259165,
+     "other member HR-S6TL": 0.047876795126964265,
+     "other member HR-S6BL": 0.05253837960938749,
+     "other member HB-TPB": 0.09097570872216285,
+     "other member HB-TPT": 0.08738922369072549,
+     "other member HB-S6TL": 0.04461669910001586,
+     "other member HB-S6BL": 0.04937051508438811,
+     "other member HF-HR": 0.26554448784642737,
+     "other member HB-HF": 0.2417751722867597,
+     "other member HB-HR": 0.2417725144608669,
+     "other member HF-HF": 0.11240026178035058,
+     "other member HR-HR": 0.11239753809026806,
+     "other member HB-HB": 0.11239803611421913,
+     "point HF @50021": 0.2126848884566896,
+     "point HR @50021": 0.2126848884566896,
+     "other member HF-HTL": 0.005387678670601029,
+     "other member HR-HTL": 0.001642303813129269,
+     "other member HB-HTL": 0.0027407135326527714,
+     "point HTL @50031": 0.11790817418870336,
+     "other member HTL-TPT": 0.27194238668006177,
+     "other member HTL-TPB": 0.276254269252815,
+     "other member HTL-S6TL": 0.07173277708768143,
+     "other member HTL-S6BL": 0.07492452955515828,
+     "other member HF-S6TR": 0.045754945611316315,
+     "other member HF-S6BR": 0.050612339090831494,
+     "other member HR-S6TR": 0.047876795126964265,
+     "other member HR-S6BR": 0.05253837960938749,
+     "other member HB-S6TR": 0.04461669910001586,
+     "other member HB-S6BR": 0.04937051508438811,
+     "other member HF-HTR": 0.005387678670601029,
+     "other member HR-HTR": 0.001642303813129269,
+     "other member HB-HTR": 0.0027407135326527714,
+     "point HTR @50031": 0.11790817418870336,
+     "other member HTR-TPT": 0.27194238668006177,
+     "other member HTR-TPB": 0.276254269252815,
+     "other member HTR-S6TR": 0.07173277708768143,
+     "other member HTR-S6BR": 0.07492452955515828,
+     "other member TPT-VF": 0.02742912573549341,
+     "other member TPB-VF": 0.02753862583864264,
+     "other member S6TL-VF": 0.011870167431413803,
+     "other member S6TR-VF": 0.011870167431413803,
+     "other member TPT-VR": 0.0012430254246334105,
+     "other member TPB-VR": 0.002750288470966948,
+     "other member S6TL-VR": 0.01688957430346879,
+     "other member S6TR-VR": 0.01688957430346879,
+     "other member TPT-VX": 0.02715751548044584,
+     "other member TPB-VX": 0.027597219877003008,
+     "other member S6TL-VX": 0.008481537654560445,
+     "other member S6TR-VX": 0.008481537654560445,
+     "other member VF-VX": 0.2933215662451714,
+     "other member VR-VX": 0.2910599768157349,
+     "other member VF-VR": 0.21325385277044176,
+     "other member VF-VF": 0.0482577118234958,
+     "other member VR-VR": 0.04665413621384402,
+     "other member VX-VX": 0.09472932911387891,
+     "point VF @50138": 0.2730304565071925,
+     "point VR @50138": 0.2730304565071925,
+     "other member FIN-VF": 0.04312187178416574,
+     "other member FIN-VR": 0.03300643312828649,
+     "other member FIN-VX": 0.005551154619159908,
+     "point FIN @50141": 0.27523445059699125
+    }
+   },
+   "gear": {
+    "mem": 2.195728623986728,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 5.605969071793057,
+    "n": 18,
+    "memCls": {
+     "gear": 2.195728623986728
+    },
+    "wing": {
+     "other member AXLEC-S1BL": 0.17012272175173773,
+     "other member AXLEC-S1BR": 0.17012272175173773,
+     "other member AXLEC-S3BL": 0.22612039726265917,
+     "other member AXLEC-S3BR": 0.22612039726265917,
+     "other member AXLEC-S1TL": 0.24636984094975084,
+     "other member AXLEC-S1TR": 0.24636984094975084,
+     "point AXLEC @50411": 1.6346450346453518,
+     "point AXLEC @50414": 2,
+     "point TOWH @50443": 0.6,
+     "other member TPB-TW": 0.014777018488222805,
+     "other member S6BL-TW": 0.0869159389345058,
+     "other member S6BR-TW": 0.0869159389345058,
+     "other member TPT-TW": 0.020669036133310118,
+     "other member HTL-TW": 0.350612385783944,
+     "other member HTR-TW": 0.350612385783944,
+     "point TW @50644": 1.171324037147706,
+     "point SK @51124": 0.2
+    }
+   },
+   "airbrake": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 3.3599999999999985,
+    "n": 4,
+    "memCls": {},
+    "wing": {
+     "point WF @51143": 1.3439999999999996,
+     "point WR @51143": 2.015999999999999
+    }
+   },
+   "cabin": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 80,
+    "n": 4,
+    "memCls": {},
+    "wing": {
+     "point S1BL @51212": 27.87953137459364,
+     "point S1BR @51212": 27.87953137459364,
+     "point S2BL @51212": 12.120468625406364,
+     "point S2BR @51212": 12.120468625406364
+    }
+   },
+   "waterTank": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 6.477886571034696,
+    "n": 8,
+    "memCls": {},
+    "wing": {
+     "point WF @51425": 3.886731942620817,
+     "point WR @51425": 2.5911546284138787
+    }
+   },
+   "water": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 170,
+    "n": 8,
+    "memCls": {},
+    "wing": {
+     "point WF @51439": 102,
+     "point WR @51439": 68
+    }
+   },
+   "panel": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 1.6,
+    "n": 2,
+    "memCls": {},
+    "wing": {
+     "point S0TL @51468": 0.8,
+     "point S0TR @51468": 0.8
+    }
+   },
+   "elec": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 9.021,
+    "n": 4,
+    "memCls": {},
+    "wing": {
+     "point S0BL @51468": 3.5,
+     "point S0BR @51468": 3.5,
+     "point S0TL @51468": 1.0105,
+     "point S0TR @51468": 1.0105
+    }
+   },
+   "avionics": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 2.4,
+    "n": 2,
+    "memCls": {},
+    "wing": {
+     "point S0TL @51468": 1.2,
+     "point S0TR @51468": 1.2
+    }
+   },
+   "furnish": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 7,
+    "n": 4,
+    "memCls": {},
+    "wing": {
+     "point S1BL @51212": 2.439458995276943,
+     "point S1BR @51212": 2.439458995276943,
+     "point S2BL @51212": 1.0605410047230568,
+     "point S2BR @51212": 1.0605410047230568
+    }
+   },
+   "cargo": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 0,
+    "n": 4,
+    "memCls": {},
+    "wing": {
+     "point S1BL @51212": 0,
+     "point S1BR @51212": 0,
+     "point S2BL @51212": 0,
+     "point S2BR @51212": 0
+    }
+   }
+  },
+  "ptLines": {
+   "48187": "pt(CG, engDryM);",
+   "48188": "pt(EL, 0.5 * S.prop.mass);",
+   "48189": "pt(ER, 0.5 * S.prop.mass);",
+   "48221": "pt(EL, 0.5 * (engDryM + S.prop.mass));",
+   "48222": "pt(ER, 0.5 * (engDryM + S.prop.mass));",
+   "48629": "pt(cF[i + 1], 0.5 * ribM); pt(cR[i + 1], 0.5 * ribM);",
+   "49007": "for (const q of RC.rings[0]) pt(q, 1.2 / RC.rings[0].length);",
+   "49081": "for (const n of MAST) pt(n, kg / MAST.length);",
+   "49084": "if (HUBPIN && H0.hubKg > 0) { const s0 = SEC; sec('bracing'); for (const h of hub) pt(h, H0.hubKg / hub.length); sec(s0); }",
+   "49123": "for (const n of L.concat(R)) pt(n, kg / (L.length + R.length));",
+   "49198": "pt(CG, mEng);",
+   "49199": "for (const n of mountNodes) pt(n, mProp / mountNodes.length);",
+   "50021": "pt(f1, 0.5 * ribM); pt(r1, 0.5 * ribM);",
+   "50031": "pt(H, 1.15 * cTipH * 0.30);",
+   "50138": "pt(VF[i + 1], 0.5 * ribV); pt(VR[i + 1], 0.5 * ribV);",
+   "50141": "pt(FIN, 1.15 * cTipV * 0.30);              // the apex's bow (G235), as the tips'",
+   "50411": "} else { pt(GAL, mWheel + mFairMain + (MONO ? 2 : 1) * mBrk); if (!MONO) pt(GAR, mWheel + mFairMain + mBrk); }",
+   "50414": "if (S.gear.retract && GUL && GUL.retractKg > 0) { pt(GAL, GUL.retractKg); spend(GUL.retractPrice || 0); }",
+   "50443": "pt(TOWH, K.kg); spend(K.price || 0);",
+   "50486": "pt(TW, (SKR && SKR.third ? (SKR.third.kind === 'plain' ? 0 : R.wheelTwKg(S.gear.twR)) + SKR.third.kg : GUL && SKID && GUL.skidKg > 0 ? (mFairTw > 0 ? 0 : GUL.skidKg) : CYCLE && !SKID ? R.wheelCycleKg(",
+   "50644": "pt(TW, (SKR && SKR.third ? (SKR.third.kind === 'plain' ? 0.5 : twKgK) * R.wheelTwKg(S.gear.twR) + 0.4 * SKR.third.kg : twKgK * R.wheelTwKg(S.gear.twR)) + mFairTw);   // the tailwheel assembly, by size",
+   "51124": "pt(SKn, K.kg); spend(K.each);",
+   "51143": "pt(W.F[j], 0.4 * kgSide); pt(W.R[Math.min(j, W.R.length - 1)], 0.6 * kgSide);",
+   "51212": "if (!(floorUp > 0) || t == null) { pt(b, m); return; }",
+   "51369": "if (r.emptyKg > 0 && pair.length) { for (const [n2, w2] of pair) if (w2 > 0) pt(n2, w2 * r.emptyKg);",
+   "51390": "pt(n2, w2 * m);",
+   "51425": "if (r.vesselKg > 0) { for (const [n2, w2] of pair) if (w2 > 0) pt(n2, w2 * r.vesselKg); spend(r.price); }",
+   "51439": "pt(n2, w2 * kgW);",
+   "51468": "const halfOn = (a, b, kg) => { if (kg > 0) { pt(a, 0.5 * kg); pt(b, 0.5 * kg); } };"
+  }
+ },
+ "builds/candidates/sailPlane.json": {
+  "file": "builds/candidates/sailPlane.json",
+  "name": "sailPlane",
+  "loadErrors": [],
+  "spec": {
+   "meta": {
+    "name": "Garage Special",
+    "reg": "F-PGAR"
+   },
+   "material": "carbon",
+   "wingMat": [
+    null
+   ],
+   "water": null
+  },
+  "empty": 268.7668260661072,
+  "payload": 122.4,
+  "mass": 391.16682606610743,
+  "Sw": 15.450619298297468,
+  "span": 10,
+  "nodeSum": 391.16682606610743,
+  "ledger": {
+   "fuselage": {
+    "mass": 24.548343683502527,
+    "payload": false,
+    "nodeKg": 24.548343683502534
+   },
+   "engines": {
+    "mass": 99.82828384394303,
+    "payload": false,
+    "nodeKg": 99.82828384394303
+   },
+   "wings": {
+    "mass": 52.6384378208218,
+    "payload": false,
+    "nodeKg": 52.638437820821814
+   },
+   "bracing": {
+    "mass": 6.556540784547938,
+    "payload": false,
+    "nodeKg": 6.556540784547938
+   },
+   "tail": {
+    "mass": 7.429841662861258,
+    "payload": false,
+    "nodeKg": 7.429841662861263
+   },
+   "gear": {
+    "mass": 11.958607982601311,
+    "payload": false,
+    "nodeKg": 11.958607982601308
+   },
+   "cabin": {
+    "mass": 80,
+    "payload": true,
+    "nodeKg": 80
+   },
+   "vessel": {
+    "mass": 5.038994351405687,
+    "payload": false,
+    "nodeKg": 5.038994351405687
+   },
+   "fuel": {
+    "mass": 32.4,
+    "payload": true,
+    "nodeKg": 32.39999999999999
+   },
+   "panel": {
+    "mass": 1.5,
+    "payload": false,
+    "nodeKg": 1.5000000000000002
+   },
+   "elec": {
+    "mass": 18.466,
+    "payload": false,
+    "nodeKg": 18.465999999999998
+   },
+   "avionics": {
+    "mass": 0,
+    "payload": false,
+    "nodeKg": 0
+   },
+   "outfit": {
+    "mass": 30.011311386943753,
+    "payload": false,
+    "nodeKg": 30.011311386943753
+   },
+   "furnish": {
+    "mass": 6,
+    "payload": false,
+    "nodeKg": 6.0000000000000036
+   },
+   "paint": {
+    "mass": 4.790464549479951,
+    "payload": false,
+    "nodeKg": 4.79046454947996
+   },
+   "cargo": {
+    "mass": 10,
+    "payload": true,
+    "nodeKg": 10.000000000000007
+   }
+  },
+  "SwStrips": 15.550132606190289,
+  "bySec": {
+   "fuselage": {
+    "mem": 7.065805403530724,
+    "cover": 17.482538279971813,
+    "coverA": 10.023515871422267,
+    "pt": 0,
+    "n": 134,
+    "memCls": {
+     "fus": 7.065805403530724
+    },
+    "wing": {
+     "other member S0BL-S0BR": 0.10097497037223037,
+     "other member S0TL-S0TR": 0.10097497037223037,
+     "other member S0BL-S0TL": 0.10026097468866431,
+     "other member S0BR-S0TR": 0.10026097468866431,
+     "other member S0BL-S0TR": 0.14229619702294852,
+     "other member S0BR-S0TL": 0.14229619702294852,
+     "other member S1BL-S1BR": 0.10975540257851125,
+     "other member S1TL-S1TR": 0.10975540257851125,
+     "other member S1BL-S1TL": 0.15151874645129362,
+     "other member S1BR-S1TR": 0.15151874645129362,
+     "other member S1BL-S1TR": 0.1870940376424179,
+     "other member S1BR-S1TL": 0.1870940376424179,
+     "other member S2BL-S2BR": 0.04866880508087013,
+     "other member S2TL-S2TR": 0.04866880508087013,
+     "other member S2BL-S2TL": 0.08076030859082502,
+     "other member S2BR-S2TR": 0.08076030859082502,
+     "other member S2BL-S2TR": 0.09429146319622479,
+     "other member S2BR-S2TL": 0.09429146319622479,
+     "other member S3BL-S3BR": 0.024207694014435604,
+     "other member S3TL-S3TR": 0.024207694014435604,
+     "other member S3BL-S3TL": 0.042423169118620645,
+     "other member S3BR-S3TR": 0.042423169118620645,
+     "other member S3BL-S3TR": 0.04884401424497817,
+     "other member S3BR-S3TL": 0.04884401424497817,
+     "other member S4BL-S4BR": 0.013927986857215163,
+     "other member S4TL-S4TR": 0.013927986857215163,
+     "other member S4BL-S4TL": 0.0259491741096584,
+     "other member S4BR-S4TR": 0.0259491741096584,
+     "other member S4BL-S4TR": 0.029450780208139214,
+     "other member S4BR-S4TL": 0.029450780208139214,
+     "other member S5BL-S5BR": 0.00643075441673055,
+     "other member S5TL-S5TR": 0.00643075441673055,
+     "other member S5BL-S5TL": 0.01348242465452677,
+     "other member S5BR-S5TR": 0.01348242465452677,
+     "other member S5BL-S5TR": 0.014937549227811462,
+     "other member S5BR-S5TL": 0.014937549227811462,
+     "other member S6BL-S6BR": 0.0019127350363492713,
+     "other member S6TL-S6TR": 0.0019127350363492713,
+     "other member S6BL-S6TL": 0.005131454067759704,
+     "other member S6BR-S6TR": 0.005131454067759704,
+     "other member S6BL-S6TR": 0.005476346973010902,
+     "other member S6BR-S6TL": 0.005476346973010902,
+     "other member S0BL-S1BL": 0.11444598295751084,
+     "other member S0BR-S1BR": 0.11444598295751084,
+     "other member S0TL-S1TL": 0.12417193974506166,
+     "other member S0TR-S1TR": 0.12417193974506166,
+     "other member S0TL-S1BL": 0.1541097163004975,
+     "other member S0TR-S1BR": 0.1541097163004975,
+     "other member S0TL-S1TR": 0.1627919504877579,
+     "other member S0TR-S1TL": 0.1627919504877579,
+     "other member S0BL-S1BR": 0.1555005837245258,
+     "other member S0BR-S1BL": 0.1555005837245258,
+     "other member S1BL-S2BL": 0.12333602518964508,
+     "other member S1BR-S2BR": 0.12333602518964508,
+     "other member S1TL-S2TL": 0.12281084408918766,
+     "other member S1TR-S2TR": 0.12281084408918766,
+     "other member S1BL-S2TL": 0.19140207584958957,
+     "other member S1BR-S2TR": 0.19140207584958957,
+     "other member S1TL-S2TR": 0.15487180908849127,
+     "other member S1TR-S2TL": 0.15487180908849127,
+     "other member S1BL-S2BR": 0.1552885988539535,
+     "other member S1BR-S2BL": 0.1552885988539535,
+     "other member S2BL-S3BL": 0.062082261049301965,
+     "other member S2BR-S3BR": 0.062082261049301965,
+     "other member S2TL-S3TL": 0.061642300714787046,
+     "other member S2TR-S3TR": 0.061642300714787046,
+     "other member S2TL-S3BL": 0.09383780793133341,
+     "other member S2TR-S3BR": 0.09383780793133341,
+     "other member S2TL-S3TR": 0.07480999209746292,
+     "other member S2TR-S3TL": 0.07480999209746292,
+     "other member S2BL-S3BR": 0.07517292609180452,
+     "other member S2BR-S3BL": 0.07517292609180452,
+     "other member S3BL-S4BL": 0.036046922479521515,
+     "other member S3BR-S4BR": 0.036046922479521515,
+     "other member S3TL-S4TL": 0.03566572873070738,
+     "other member S3TR-S4TR": 0.03566572873070738,
+     "other member S3BL-S4TL": 0.05021714986341685,
+     "other member S3BR-S4TR": 0.05021714986341685,
+     "other member S3TL-S4TR": 0.040184669341928166,
+     "other member S3TR-S4TL": 0.040184669341928166,
+     "other member S3BL-S4BR": 0.04052337676542182,
+     "other member S3BR-S4BL": 0.04052337676542182,
+     "other member S4BL-S5BL": 0.02684226139511184,
+     "other member S4BR-S5BR": 0.02684226139511184,
+     "other member S4TL-S5TL": 0.026558425966623535,
+     "other member S4TR-S5TR": 0.026558425966623535,
+     "other member S4TL-S5BL": 0.0319998028730619,
+     "other member S4TR-S5BR": 0.0319998028730619,
+     "other member S4TL-S5TR": 0.02824360357938543,
+     "other member S4TR-S5TL": 0.02824360357938543,
+     "other member S4BL-S5BR": 0.028510667304157605,
+     "other member S4BR-S5BL": 0.028510667304157605,
+     "other member S5BL-S6BL": 0.017594814462596316,
+     "other member S5BR-S6BR": 0.017594814462596316,
+     "other member S5TL-S6TL": 0.01740863984778964,
+     "other member S5TR-S6TR": 0.01740863984778964,
+     "other member S5BL-S6TL": 0.019852768225036888,
+     "other member S5BR-S6TR": 0.019852768225036888,
+     "other member S5TL-S6TR": 0.017777365501778962,
+     "other member S5TR-S6TL": 0.017777365501778962,
+     "other member S5BL-S6BR": 0.017959718227382633,
+     "other member S5BR-S6BL": 0.017959718227382633,
+     "other member TPB-TPT": 0.0037925395423152137,
+     "other member S6BL-TPB": 0.006829830182427306,
+     "other member S6BR-TPB": 0.006829830182427306,
+     "other member S6TL-TPT": 0.006773350995168244,
+     "other member S6TR-TPT": 0.006773350995168244,
+     "other member S6TL-TPB": 0.007947533528554734,
+     "other member S6TR-TPB": 0.007947533528554734
+    }
+   },
+   "engines": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 95.39378720568897,
+    "n": 3,
+    "memCls": {},
+    "wing": {
+     "point CGE @48187": 90.4,
+     "point ENGL @48188": 2.4968936028444753,
+     "point ENGR @48189": 2.4968936028444753
+    }
+   },
+   "wings": {
+    "mem": 9.687737810478675,
+    "cover": 33.35069996988216,
+    "coverA": 25.705241919305504,
+    "pt": 9.600000040460975,
+    "n": 71,
+    "memCls": {
+     "wing": 9.687737810478675
+    },
+    "wing": {
+     "chordwise / web WF-WR": 4.779178486169145,
+     "other member S1TR-WF": 0.15573242982386482,
+     "other member S0TR-WF": 0.1064870769778703,
+     "other member S1BR-WF": 0.16908230956535444,
+     "other member S1TL-WF": 0.15573242982386482,
+     "other member S2TR-WR": 0.14748047214209647,
+     "other member S1TR-WR": 0.09743274999532284,
+     "other member S2BR-WR": 0.15403191856353643,
+     "other member S2TL-WR": 0.14748047214209647,
+     "spanwise WF-WF (spar caps)": 1.6238472494686724,
+     "spanwise WR-WR (spar caps)": 1.624218160704764,
+     "point WF @48629": 4.800000020230487,
+     "point WR @48629": 4.800000020230487,
+     "other member S0TL-WF": 0.1064870769778703,
+     "other member S1BL-WF": 0.16908230956535444,
+     "other member S1TL-WR": 0.09743274999532284,
+     "other member S2BL-WR": 0.15403191856353643
+    }
+   },
+   "bracing": {
+    "mem": 6.556540784547938,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 0,
+    "n": 12,
+    "memCls": {
+     "wing": 6.556540784547938
+    },
+    "wing": {
+     "other member S1BR-WF": 1.6266854632116825,
+     "other member S1BR-WR": 1.6515849290622864,
+     "other member S1BL-WF": 1.6266854632116825,
+     "other member S1BL-WR": 1.6515849290622864
+    }
+   },
+   "tail": {
+    "mem": 1.7931331401465518,
+    "cover": 3.9395165604718025,
+    "coverA": 4.191780121605152,
+    "pt": 1.69719196224291,
+    "n": 182,
+    "memCls": {
+     "tail": 1.1492927792365868,
+     "wire": 0.6438403609099652
+    },
+    "wing": {
+     "other member HF-TPB": 0.015651929988387166,
+     "other member HF-TPT": 0.01376225576469754,
+     "other member HF-S6TL": 0.0009393155709992787,
+     "other member HF-S6BL": 0.00468515925901069,
+     "other member HR-TPB": 0.008763344623984393,
+     "other member HR-TPT": 0.004605755135728938,
+     "other member HR-S6TL": 0.003851385290890668,
+     "other member HR-S6BL": 0.005991792069094262,
+     "other member HB-TPB": 0.01023756372553811,
+     "other member HB-TPT": 0.009238257884047023,
+     "other member HB-S6TL": 0.0019438041200787015,
+     "other member HB-S6BL": 0.003553663196286351,
+     "other member HF-HR": 0.1135112781117898,
+     "other member HB-HF": 0.09633690574871825,
+     "other member HB-HR": 0.09633412917271436,
+     "other member HF-HF": 0.04082139872409362,
+     "other member HR-HR": 0.04081841505258381,
+     "other member HB-HB": 0.040818960625337714,
+     "point HF @50021": 0.36025169326430273,
+     "point HR @50021": 0.36025169326430273,
+     "other member HF-HTL": 0.003400471447160428,
+     "other member HR-HTL": 0.0010365516515641999,
+     "other member HB-HTL": 0.001729820704320554,
+     "point HTL @50031": 0.19972561798931504,
+     "other member HTL-TPT": 0.159670180622002,
+     "other member HTL-TPB": 0.1622499998329806,
+     "other member HTL-S6TL": 0.01976006333652438,
+     "other member HTL-S6BL": 0.020286165399203145,
+     "other member HF-S6TR": 0.0009393155709992787,
+     "other member HF-S6BR": 0.00468515925901069,
+     "other member HR-S6TR": 0.003851385290890668,
+     "other member HR-S6BR": 0.005991792069094262,
+     "other member HB-S6TR": 0.0019438041200787015,
+     "other member HB-S6BR": 0.003553663196286351,
+     "other member HF-HTR": 0.003400471447160428,
+     "other member HR-HTR": 0.0010365516515641999,
+     "other member HB-HTR": 0.001729820704320554,
+     "point HTR @50031": 0.19972561798931504,
+     "other member HTR-TPT": 0.159670180622002,
+     "other member HTR-TPB": 0.1622499998329806,
+     "other member HTR-S6TR": 0.01976006333652438,
+     "other member HTR-S6BR": 0.020286165399203145,
+     "other member TPT-VF": 0.01591006780532624,
+     "other member TPB-VF": 0.016030423752642724,
+     "other member S6TL-VF": 0.010134458335957282,
+     "other member S6TR-VF": 0.010134458335957282,
+     "other member TPT-VR": 0.007016357214059068,
+     "other member TPB-VR": 0.007285155912847187,
+     "other member S6TL-VR": 0.0019608350846852577,
+     "other member S6TR-VR": 0.0019608350846852577,
+     "other member TPT-VX": 0.022997211881576208,
+     "other member TPB-VX": 0.023329137720948113,
+     "other member S6TL-VX": 0.0117120798231895,
+     "other member S6TR-VX": 0.0117120798231895,
+     "other member VF-VX": 0.10633107706365387,
+     "other member VR-VX": 0.10287414427736767,
+     "other member VF-VR": 0.06733972192294876,
+     "other member VF-VF": 0.021068390367721408,
+     "other member VR-VR": 0.019101893066243165,
+     "other member VX-VX": 0.039981464997272786,
+     "point VF @50138": 0.20868006274976775,
+     "point VR @50138": 0.20868006274976775,
+     "other member FIN-VF": 0.014907814477035701,
+     "other member FIN-VR": 0.010841864958744684,
+     "other member FIN-VX": 0.0014067286826485413,
+     "point FIN @50141": 0.15987721423613882
+    }
+   },
+   "gear": {
+    "mem": 3.7872839454536043,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 8.171324037147706,
+    "n": 18,
+    "memCls": {
+     "gear": 3.7872839454536043
+    },
+    "wing": {
+     "other member AXLEL-AXLER": 0.4411249819795658,
+     "other member AXLEL-S0BL": 0.1486825021908252,
+     "other member AXLEL-S1BL": 0.26298502451679373,
+     "other member AXLEL-S0BR": 0.32285766195041177,
+     "other member AXLER-S0BR": 0.1486825021908252,
+     "other member AXLER-S1BR": 0.26298502451679373,
+     "other member AXLER-S0BL": 0.32285766195041177,
+     "other member AXLEL-S0TL": 0.29013584490826516,
+     "other member AXLER-S0TR": 0.29013584490826516,
+     "point AXLEL @50411": 3.5,
+     "point AXLER @50411": 3.5,
+     "other member TPB-TW": 0.09147746888034936,
+     "other member S6BL-TW": 0.15530057633539895,
+     "other member S6BR-TW": 0.15530057633539895,
+     "other member TPT-TW": 0.1420844911727431,
+     "other member HTL-TW": 0.376336891808778,
+     "other member HTR-TW": 0.376336891808778,
+     "point TW @50644": 1.171324037147706
+    }
+   },
+   "cabin": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 80,
+    "n": 4,
+    "memCls": {},
+    "wing": {
+     "point S0BL @51212": 8.83104992969951,
+     "point S0BR @51212": 8.83104992969951,
+     "point S1BL @51212": 31.16895007030049,
+     "point S1BR @51212": 31.16895007030049
+    }
+   },
+   "vessel": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 5.038994351405687,
+    "n": 2,
+    "memCls": {},
+    "wing": {
+     "point VSNL @51369": 2.5194971757028437,
+     "point VSNR @51369": 2.5194971757028437
+    }
+   },
+   "fuel": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 4.859999999999999,
+    "n": 2,
+    "memCls": {},
+    "wing": {
+     "point VSNL @51390": 2.4299999999999997,
+     "point VSNR @51390": 2.4299999999999997
+    }
+   },
+   "panel": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 1.5,
+    "n": 2,
+    "memCls": {},
+    "wing": {
+     "point S0TL @51468": 0.75,
+     "point S0TR @51468": 0.75
+    }
+   },
+   "elec": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 18.466,
+    "n": 10,
+    "memCls": {},
+    "wing": {
+     "point S0BL @51468": 3.5,
+     "point S0BR @51468": 3.5,
+     "point ENGL @51468": 4.2,
+     "point ENGR @51468": 4.2,
+     "point S0TL @51468": 1.533,
+     "point S0TR @51468": 1.533
+    }
+   },
+   "furnish": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 6,
+    "n": 8,
+    "memCls": {},
+    "wing": {
+     "point S0BL @51212": 0.33116437236373164,
+     "point S0BR @51212": 0.33116437236373164,
+     "point S1BL @51212": 2.6688356276362684,
+     "point S1BR @51212": 2.6688356276362684,
+     "point S2BL @51212": 0,
+     "point S2BR @51212": 0
+    }
+   },
+   "cargo": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 10,
+    "n": 4,
+    "memCls": {},
+    "wing": {
+     "point S1BL @51212": 3.01769612954671,
+     "point S1BR @51212": 3.01769612954671,
+     "point S2BL @51212": 1.9823038704532898,
+     "point S2BR @51212": 1.9823038704532898
+    }
+   }
+  },
+  "ptLines": {
+   "48187": "pt(CG, engDryM);",
+   "48188": "pt(EL, 0.5 * S.prop.mass);",
+   "48189": "pt(ER, 0.5 * S.prop.mass);",
+   "48221": "pt(EL, 0.5 * (engDryM + S.prop.mass));",
+   "48222": "pt(ER, 0.5 * (engDryM + S.prop.mass));",
+   "48629": "pt(cF[i + 1], 0.5 * ribM); pt(cR[i + 1], 0.5 * ribM);",
+   "49007": "for (const q of RC.rings[0]) pt(q, 1.2 / RC.rings[0].length);",
+   "49081": "for (const n of MAST) pt(n, kg / MAST.length);",
+   "49084": "if (HUBPIN && H0.hubKg > 0) { const s0 = SEC; sec('bracing'); for (const h of hub) pt(h, H0.hubKg / hub.length); sec(s0); }",
+   "49123": "for (const n of L.concat(R)) pt(n, kg / (L.length + R.length));",
+   "49198": "pt(CG, mEng);",
+   "49199": "for (const n of mountNodes) pt(n, mProp / mountNodes.length);",
+   "50021": "pt(f1, 0.5 * ribM); pt(r1, 0.5 * ribM);",
+   "50031": "pt(H, 1.15 * cTipH * 0.30);",
+   "50138": "pt(VF[i + 1], 0.5 * ribV); pt(VR[i + 1], 0.5 * ribV);",
+   "50141": "pt(FIN, 1.15 * cTipV * 0.30);              // the apex's bow (G235), as the tips'",
+   "50411": "} else { pt(GAL, mWheel + mFairMain + (MONO ? 2 : 1) * mBrk); if (!MONO) pt(GAR, mWheel + mFairMain + mBrk); }",
+   "50414": "if (S.gear.retract && GUL && GUL.retractKg > 0) { pt(GAL, GUL.retractKg); spend(GUL.retractPrice || 0); }",
+   "50443": "pt(TOWH, K.kg); spend(K.price || 0);",
+   "50486": "pt(TW, (SKR && SKR.third ? (SKR.third.kind === 'plain' ? 0 : R.wheelTwKg(S.gear.twR)) + SKR.third.kg : GUL && SKID && GUL.skidKg > 0 ? (mFairTw > 0 ? 0 : GUL.skidKg) : CYCLE && !SKID ? R.wheelCycleKg(",
+   "50644": "pt(TW, (SKR && SKR.third ? (SKR.third.kind === 'plain' ? 0.5 : twKgK) * R.wheelTwKg(S.gear.twR) + 0.4 * SKR.third.kg : twKgK * R.wheelTwKg(S.gear.twR)) + mFairTw);   // the tailwheel assembly, by size",
+   "51124": "pt(SKn, K.kg); spend(K.each);",
+   "51143": "pt(W.F[j], 0.4 * kgSide); pt(W.R[Math.min(j, W.R.length - 1)], 0.6 * kgSide);",
+   "51212": "if (!(floorUp > 0) || t == null) { pt(b, m); return; }",
+   "51369": "if (r.emptyKg > 0 && pair.length) { for (const [n2, w2] of pair) if (w2 > 0) pt(n2, w2 * r.emptyKg);",
+   "51390": "pt(n2, w2 * m);",
+   "51425": "if (r.vesselKg > 0) { for (const [n2, w2] of pair) if (w2 > 0) pt(n2, w2 * r.vesselKg); spend(r.price); }",
+   "51439": "pt(n2, w2 * kgW);",
+   "51468": "const halfOn = (a, b, kg) => { if (kg > 0) { pt(a, 0.5 * kg); pt(b, 0.5 * kg); } };"
+  }
+ },
+ "builds/archaeopteryx_2026-11-10.json": {
+  "file": "builds/archaeopteryx_2026-11-10.json",
+  "name": "Archaeopteryx",
+  "loadErrors": [],
+  "spec": {
+   "meta": {
+    "reg": "HB-WXA",
+    "name": "Garage Special"
+   },
+   "material": "softShell",
+   "wingMat": [
+    "dtube"
+   ],
+   "water": {
+    "vessels": [
+     {
+      "bay": "nose",
+      "capacity": 5,
+      "fill": 1,
+      "along": -0.06,
+      "lv": 0.3,
+      "form": "cyl",
+      "dims": {
+       "L": 0.52,
+       "W": 0.115,
+       "H": 0.12
+      }
+     }
+    ]
+   }
+  },
+  "empty": 81.14320741882723,
+  "payload": 85.00000000000001,
+  "mass": 166.14320741882733,
+  "Sw": 12.81425691015622,
+  "span": 13,
+  "nodeSum": 166.14320741882733,
+  "ledger": {
+   "fuselage": {
+    "mass": 3.8098259161062034,
+    "payload": false,
+    "nodeKg": 3.8098259161062025
+   },
+   "engines": {
+    "mass": 8.00085050113135,
+    "payload": false,
+    "nodeKg": 8.00085050113135
+   },
+   "wings": {
+    "mass": 31.173919173667066,
+    "payload": false,
+    "nodeKg": 31.173919173667073
+   },
+   "bracing": {
+    "mass": 3.1289655663434175,
+    "payload": false,
+    "nodeKg": 3.1289655663434184
+   },
+   "tail": {
+    "mass": 5.645969986602402,
+    "payload": false,
+    "nodeKg": 5.645969986602397
+   },
+   "gear": {
+    "mass": 2.832465384878974,
+    "payload": false,
+    "nodeKg": 2.832465384878973
+   },
+   "cabin": {
+    "mass": 80.00000000000001,
+    "payload": true,
+    "nodeKg": 80.00000000000001
+   },
+   "vessel": {
+    "mass": 15.287627469582459,
+    "payload": false,
+    "nodeKg": 15.287627469582468
+   },
+   "fuel": {
+    "mass": 0,
+    "payload": true,
+    "nodeKg": 0
+   },
+   "waterTank": {
+    "mass": 0.9374330536366449,
+    "payload": false,
+    "nodeKg": 0.9374330536366449
+   },
+   "water": {
+    "mass": 5,
+    "payload": true,
+    "nodeKg": 5
+   },
+   "panel": {
+    "mass": 0.78,
+    "payload": false,
+    "nodeKg": 0.78
+   },
+   "elec": {
+    "mass": 0,
+    "payload": false,
+    "nodeKg": 0
+   },
+   "avionics": {
+    "mass": 0,
+    "payload": false,
+    "nodeKg": 0
+   },
+   "outfit": {
+    "mass": 6.546150366878726,
+    "payload": false,
+    "nodeKg": 6.546150366878726
+   },
+   "furnish": {
+    "mass": 3,
+    "payload": false,
+    "nodeKg": 2.999999999999993
+   },
+   "paint": {
+    "mass": 0,
+    "payload": false,
+    "nodeKg": 0
+   },
+   "cargo": {
+    "mass": 0,
+    "payload": true,
+    "nodeKg": 0
+   }
+  },
+  "SwStrips": 12.748524651648248,
+  "bySec": {
+   "fuselage": {
+    "mem": 2.537305022082599,
+    "cover": 1.2725208940236066,
+    "coverA": 9.170681076642392,
+    "pt": 0,
+    "n": 134,
+    "memCls": {
+     "fus": 2.537305022082599
+    },
+    "wing": {
+     "other member S0BL-S0BR": 0.032950296846129254,
+     "other member S0TL-S0TR": 0.032950296846129254,
+     "other member S0BL-S0TL": 0.03214989531651246,
+     "other member S0BR-S0TR": 0.03214989531651246,
+     "other member S0BL-S0TR": 0.04603626647666755,
+     "other member S0BR-S0TL": 0.04603626647666755,
+     "other member S1BL-S1BR": 0.03581554005014049,
+     "other member S1TL-S1TR": 0.03581554005014049,
+     "other member S1BL-S1TL": 0.06553827580187577,
+     "other member S1BR-S1TR": 0.06553827580187577,
+     "other member S1BL-S1TR": 0.0746861332789826,
+     "other member S1BR-S1TL": 0.0746861332789826,
+     "other member S2BL-S2BR": 0.011464952733531339,
+     "other member S2TL-S2TR": 0.011464952733531339,
+     "other member S2BL-S2TL": 0.021687454636966468,
+     "other member S2BR-S2TR": 0.021687454636966468,
+     "other member S2BL-S2TR": 0.024531425352241277,
+     "other member S2BR-S2TL": 0.024531425352241277,
+     "other member S3BL-S3BR": 0.0020652935086565784,
+     "other member S3TL-S3TR": 0.0020652935086565784,
+     "other member S3BL-S3TL": 0.0020656326940739107,
+     "other member S3BR-S3TR": 0.0020656326940739107,
+     "other member S3BL-S3TR": 0.002921005940378424,
+     "other member S3BR-S3TL": 0.002921005940378424,
+     "other member S4BL-S4BR": 0.002065293508656578,
+     "other member S4TL-S4TR": 0.002065293508656578,
+     "other member S4BL-S4TL": 0.0020656326940739107,
+     "other member S4BR-S4TR": 0.0020656326940739107,
+     "other member S4BL-S4TR": 0.002921005940378424,
+     "other member S4BR-S4TL": 0.002921005940378424,
+     "other member S5BL-S5BR": 0.002065293508656578,
+     "other member S5TL-S5TR": 0.002065293508656578,
+     "other member S5BL-S5TL": 0.0020656326940739107,
+     "other member S5BR-S5TR": 0.0020656326940739107,
+     "other member S5BL-S5TR": 0.002921005940378424,
+     "other member S5BR-S5TL": 0.002921005940378424,
+     "other member S6BL-S6BR": 0.0020652935086565775,
+     "other member S6TL-S6TR": 0.0020652935086565775,
+     "other member S6BL-S6TL": 0.002065632694073912,
+     "other member S6BR-S6TR": 0.002065632694073912,
+     "other member S6BL-S6TR": 0.002921005940378425,
+     "other member S6BR-S6TL": 0.002921005940378425,
+     "other member S0BL-S1BL": 0.0681430035175674,
+     "other member S0BR-S1BR": 0.0681430035175674,
+     "other member S0TL-S1TL": 0.07533625190931953,
+     "other member S0TR-S1TR": 0.07533625190931953,
+     "other member S0TL-S1BL": 0.07587304550574683,
+     "other member S0TR-S1BR": 0.07587304550574683,
+     "other member S0TL-S1TR": 0.08279905511599157,
+     "other member S0TR-S1TL": 0.08279905511599157,
+     "other member S0BL-S1BR": 0.07631252587060504,
+     "other member S0BR-S1BL": 0.07631252587060504,
+     "other member S1BL-S2BL": 0.03720057400159982,
+     "other member S1BR-S2BR": 0.03720057400159982,
+     "other member S1TL-S2TL": 0.037200126541771524,
+     "other member S1TR-S2TR": 0.037200126541771524,
+     "other member S1BL-S2TL": 0.07686220132015,
+     "other member S1BR-S2TR": 0.07686220132015,
+     "other member S1TL-S2TR": 0.05123036646819827,
+     "other member S1TR-S2TL": 0.05123036646819827,
+     "other member S1BL-S2BR": 0.051230691385053394,
+     "other member S1BR-S2BL": 0.051230691385053394,
+     "other member S2BL-S3BL": 0.026097065871767355,
+     "other member S2BR-S3BR": 0.026097065871767355,
+     "other member S2TL-S3TL": 0.01793621792011407,
+     "other member S2TR-S3TR": 0.01793621792011407,
+     "other member S2TL-S3BL": 0.018076053798304195,
+     "other member S2TR-S3BR": 0.018076053798304195,
+     "other member S2TL-S3TR": 0.019211061870522784,
+     "other member S2TR-S3TL": 0.019211061870522784,
+     "other member S2BL-S3BR": 0.026989142854685063,
+     "other member S2BR-S3BL": 0.026989142854685063,
+     "other member S3BL-S4BL": 0.008748418264620252,
+     "other member S3BR-S4BR": 0.008748418264620252,
+     "other member S3TL-S4TL": 0.008748418264620252,
+     "other member S3TR-S4TR": 0.008748418264620252,
+     "other member S3BL-S4TL": 0.008988974388636797,
+     "other member S3BR-S4TR": 0.008988974388636797,
+     "other member S3TL-S4TR": 0.008988896451157961,
+     "other member S3TR-S4TL": 0.008988896451157961,
+     "other member S3BL-S4BR": 0.008988896451157961,
+     "other member S3BR-S4BL": 0.008988896451157961,
+     "other member S4BL-S5BL": 0.008748418264620252,
+     "other member S4BR-S5BR": 0.008748418264620252,
+     "other member S4TL-S5TL": 0.008748418264620252,
+     "other member S4TR-S5TR": 0.008748418264620252,
+     "other member S4TL-S5BL": 0.008988974388636797,
+     "other member S4TR-S5BR": 0.008988974388636797,
+     "other member S4TL-S5TR": 0.008988896451157961,
+     "other member S4TR-S5TL": 0.008988896451157961,
+     "other member S4BL-S5BR": 0.008988896451157961,
+     "other member S4BR-S5BL": 0.008988896451157961,
+     "other member S5BL-S6BL": 0.008748418264620257,
+     "other member S5BR-S6BR": 0.008748418264620257,
+     "other member S5TL-S6TL": 0.008748418264620257,
+     "other member S5TR-S6TR": 0.008748418264620257,
+     "other member S5BL-S6TL": 0.0089889743886368,
+     "other member S5BR-S6TR": 0.0089889743886368,
+     "other member S5TL-S6TR": 0.008988896451157968,
+     "other member S5TR-S6TL": 0.008988896451157968,
+     "other member S5BL-S6BR": 0.008988896451157968,
+     "other member S5BR-S6BL": 0.008988896451157968,
+     "other member TPB-TPT": 0.0013483250028622485,
+     "other member S6BL-TPB": 0.006961763629176244,
+     "other member S6BR-TPB": 0.006961763629176244,
+     "other member S6TL-TPT": 0.006945908135915439,
+     "other member S6TR-TPT": 0.006945908135915439,
+     "other member S6TL-TPB": 0.0071145122973163884,
+     "other member S6TR-TPB": 0.0071145122973163884
+    }
+   },
+   "wings": {
+    "mem": 3.6325165110816164,
+    "cover": 13.678720730848367,
+    "coverA": 24.347088129296814,
+    "pt": 13.862681931737123,
+    "n": 101,
+    "memCls": {
+     "wing": 3.6325165110816164
+    },
+    "wing": {
+     "chordwise / web WF-WR": 1.9390731271000763,
+     "spanwise WF-WF (spar caps)": 0.733946850626616,
+     "spanwise WR-WR (spar caps)": 0.7339794380478646,
+     "point WF @48629": 4.386275641025641,
+     "point WR @48629": 4.386275641025641,
+     "spanwise WB-WB (spar caps)": 0.06498889315770662,
+     "chordwise / web WB-WB": 0.09325475551861395,
+     "chordwise / web WB-WF": 0.0672734466307398,
+     "point S2TL @49007": 0.3,
+     "point S2TR @49007": 0.3,
+     "point S2BR @49007": 0.3,
+     "point S2BL @49007": 0.3,
+     "point MST @49081": 2.2199306496858324,
+     "point KEELL @49123": 0.8351,
+     "point KEELR @49123": 0.8351
+    }
+   },
+   "bracing": {
+    "mem": 1.6289655663434177,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 1.5,
+    "n": 122,
+    "memCls": {
+     "wing": 1.6289655663434177
+    },
+    "wing": {
+     "chordwise / web WB-WF (web)": 0.29205535971874275,
+     "chordwise / web WB-WR (web)": 0.2917356921597633,
+     "chordwise / web WB-WB (web)": 0.053556703075151584,
+     "spanwise WB-WB (spar caps)": 0.9916178113897602,
+     "point WF @49084": 0.375,
+     "point WR @49084": 0.375,
+     "point WB @49084": 0.75
+    }
+   },
+   "engines": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 8.00085050113135,
+    "n": 3,
+    "memCls": {},
+    "wing": {
+     "point CGE @49198": 7.42,
+     "point ENGL @49199": 0.29042525056567475,
+     "point ENGR @49199": 0.29042525056567475
+    }
+   },
+   "tail": {
+    "mem": 1.1482814548448077,
+    "cover": 2.0173541695429593,
+    "coverA": 5.074858928851833,
+    "pt": 2.480334362214632,
+    "n": 204,
+    "memCls": {
+     "tail": 0.5064882685099027,
+     "wire": 0.641793186334904
+    },
+    "wing": {
+     "other member HF-TPB": 0.013842180536435227,
+     "other member HF-TPT": 0.01360948935318372,
+     "other member HF-S6TL": 0.0029970358081215036,
+     "other member HF-S6BL": 0.0034093633539129717,
+     "other member HR-TPB": 0.009849779156299006,
+     "other member HR-TPT": 0.009519999363393735,
+     "other member HR-S6TL": 0.0010457753396553508,
+     "other member HR-S6BL": 0.0019326616115795997,
+     "other member HB-TPB": 0.011663071729006547,
+     "other member HB-TPT": 0.011491124291070721,
+     "other member HB-S6TL": 0.0019130579921237388,
+     "other member HB-S6BL": 0.002319407960133299,
+     "other member HF-HR": 0.04331320947120924,
+     "other member HB-HF": 0.03521747526470447,
+     "other member HB-HR": 0.03521691462193563,
+     "other member HF-HF": 0.015071018378798652,
+     "other member HR-HR": 0.015070396939924902,
+     "other member HB-HB": 0.015067887399357594,
+     "point HF @50021": 0.6063027667814167,
+     "point HR @50021": 0.6063027667814167,
+     "other member HF-HTL": 0.000924634393605027,
+     "other member HR-HTL": 0.000842017755789104,
+     "other member HB-HTL": 0.0003459109863486893,
+     "point HTL @50031": 0.16049479727535385,
+     "other member HTL-TPT": 0.1597372209508984,
+     "other member HTL-TPB": 0.16115937221655363,
+     "other member HTL-S6TL": 0.007228071766527531,
+     "other member HTL-S6BL": 0.007408546166820762,
+     "other member HF-S6TR": 0.0029970358081215036,
+     "other member HF-S6BR": 0.0034093633539129717,
+     "other member HR-S6TR": 0.0010457753396553508,
+     "other member HR-S6BR": 0.0019326616115795997,
+     "other member HB-S6TR": 0.0019130579921237388,
+     "other member HB-S6BR": 0.002319407960133299,
+     "other member HF-HTR": 0.000924634393605027,
+     "other member HR-HTR": 0.000842017755789104,
+     "other member HB-HTR": 0.0003459109863486893,
+     "point HTR @50031": 0.16049479727535385,
+     "other member HTR-TPT": 0.1597372209508984,
+     "other member HTR-TPB": 0.16115937221655363,
+     "other member HTR-S6TR": 0.007228071766527531,
+     "other member HTR-S6BR": 0.007408546166820762,
+     "other member TPT-VF": 0.005689706917343001,
+     "other member TPB-VF": 0.005732437336314435,
+     "other member S6TL-VF": 0.001976190123071184,
+     "other member S6TR-VF": 0.001976190123071184,
+     "other member TPT-VR": 0.0040449741637983575,
+     "other member TPB-VR": 0.004104861629252217,
+     "other member S6TL-VR": 0.0006409582967657766,
+     "other member S6TR-VR": 0.0006409582967657766,
+     "other member TPT-VX": 0.009755350253946683,
+     "other member TPB-VX": 0.009854904901378874,
+     "other member S6TL-VX": 0.002499090942266142,
+     "other member S6TR-VX": 0.002499090942266142,
+     "other member VF-VX": 0.046030569023483944,
+     "other member VR-VX": 0.04600949806670903,
+     "other member VF-VR": 0.02718695211676695,
+     "other member VF-VF": 0.00961131985474605,
+     "other member VR-VR": 0.009599963367183793,
+     "other member VX-VX": 0.019209316308697762,
+     "point VF @50138": 0.35191790449606997,
+     "point VR @50138": 0.35191790449606997,
+     "other member FIN-VF": 0.0049635072683506445,
+     "other member FIN-VR": 0.0032544566666028747,
+     "other member FIN-VX": 0.0015424591365673405,
+     "point FIN @50141": 0.24290342510895097
+    }
+   },
+   "gear": {
+    "mem": 0.5522611062390604,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 2.2802042786399133,
+    "n": 19,
+    "memCls": {
+     "gear": 0.5522611062390604
+    },
+    "wing": {
+     "other member AXLEC-MST": 0.20951620150527153,
+     "point AXLEC @50411": 0.9302042786399127,
+     "point TOWH @50443": 0.6,
+     "other member S0BL-TW": 0.03896845659609739,
+     "other member S0BR-TW": 0.03896845659609739,
+     "other member S0TL-TW": 0.06539319209788556,
+     "other member S0TR-TW": 0.06539319209788556,
+     "other member S1BL-TW": 0.0670108036729115,
+     "other member S1BR-TW": 0.0670108036729115,
+     "point TW @50486": 0.55,
+     "point SK @51124": 0.2
+    }
+   },
+   "cabin": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 80.00000000000001,
+    "n": 4,
+    "memCls": {},
+    "wing": {
+     "point S1BL @51212": 38.85,
+     "point S1BR @51212": 38.85,
+     "point S2BL @51212": 1.149999999999999,
+     "point S2BR @51212": 1.149999999999999
+    }
+   },
+   "vessel": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 15.287627469582459,
+    "n": 8,
+    "memCls": {},
+    "wing": {
+     "point S0BL @51369": 1.7372303942707348,
+     "point S0BR @51369": 1.7372303942707348,
+     "point S1BL @51369": 5.906583340520494,
+     "point S1BR @51369": 5.906583340520494
+    }
+   },
+   "waterTank": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 0.9374330536366449,
+    "n": 2,
+    "memCls": {},
+    "wing": {
+     "point VSNL @51425": 0.46871652681832243,
+     "point VSNR @51425": 0.46871652681832243
+    }
+   },
+   "water": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 5,
+    "n": 2,
+    "memCls": {},
+    "wing": {
+     "point VSNL @51439": 2.5,
+     "point VSNR @51439": 2.5
+    }
+   },
+   "panel": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 0.78,
+    "n": 2,
+    "memCls": {},
+    "wing": {
+     "point S0TL @51468": 0.39,
+     "point S0TR @51468": 0.39
+    }
+   },
+   "furnish": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 3,
+    "n": 4,
+    "memCls": {},
+    "wing": {
+     "point S1BL @51212": 1.4568750000000001,
+     "point S1BR @51212": 1.4568750000000001,
+     "point S2BL @51212": 0.04312499999999996,
+     "point S2BR @51212": 0.04312499999999996
+    }
+   },
+   "cargo": {
+    "mem": 0,
+    "cover": 0,
+    "coverA": 0,
+    "pt": 0,
+    "n": 4,
+    "memCls": {},
+    "wing": {
+     "point S1BL @51212": 0,
+     "point S1BR @51212": 0,
+     "point S2BL @51212": 0,
+     "point S2BR @51212": 0
+    }
+   }
+  },
+  "ptLines": {
+   "48187": "pt(CG, engDryM);",
+   "48188": "pt(EL, 0.5 * S.prop.mass);",
+   "48189": "pt(ER, 0.5 * S.prop.mass);",
+   "48221": "pt(EL, 0.5 * (engDryM + S.prop.mass));",
+   "48222": "pt(ER, 0.5 * (engDryM + S.prop.mass));",
+   "48629": "pt(cF[i + 1], 0.5 * ribM); pt(cR[i + 1], 0.5 * ribM);",
+   "49007": "for (const q of RC.rings[0]) pt(q, 1.2 / RC.rings[0].length);",
+   "49081": "for (const n of MAST) pt(n, kg / MAST.length);",
+   "49084": "if (HUBPIN && H0.hubKg > 0) { const s0 = SEC; sec('bracing'); for (const h of hub) pt(h, H0.hubKg / hub.length); sec(s0); }",
+   "49123": "for (const n of L.concat(R)) pt(n, kg / (L.length + R.length));",
+   "49198": "pt(CG, mEng);",
+   "49199": "for (const n of mountNodes) pt(n, mProp / mountNodes.length);",
+   "50021": "pt(f1, 0.5 * ribM); pt(r1, 0.5 * ribM);",
+   "50031": "pt(H, 1.15 * cTipH * 0.30);",
+   "50138": "pt(VF[i + 1], 0.5 * ribV); pt(VR[i + 1], 0.5 * ribV);",
+   "50141": "pt(FIN, 1.15 * cTipV * 0.30);              // the apex's bow (G235), as the tips'",
+   "50411": "} else { pt(GAL, mWheel + mFairMain + (MONO ? 2 : 1) * mBrk); if (!MONO) pt(GAR, mWheel + mFairMain + mBrk); }",
+   "50414": "if (S.gear.retract && GUL && GUL.retractKg > 0) { pt(GAL, GUL.retractKg); spend(GUL.retractPrice || 0); }",
+   "50443": "pt(TOWH, K.kg); spend(K.price || 0);",
+   "50486": "pt(TW, (SKR && SKR.third ? (SKR.third.kind === 'plain' ? 0 : R.wheelTwKg(S.gear.twR)) + SKR.third.kg : GUL && SKID && GUL.skidKg > 0 ? (mFairTw > 0 ? 0 : GUL.skidKg) : CYCLE && !SKID ? R.wheelCycleKg(",
+   "50644": "pt(TW, (SKR && SKR.third ? (SKR.third.kind === 'plain' ? 0.5 : twKgK) * R.wheelTwKg(S.gear.twR) + 0.4 * SKR.third.kg : twKgK * R.wheelTwKg(S.gear.twR)) + mFairTw);   // the tailwheel assembly, by size",
+   "51124": "pt(SKn, K.kg); spend(K.each);",
+   "51143": "pt(W.F[j], 0.4 * kgSide); pt(W.R[Math.min(j, W.R.length - 1)], 0.6 * kgSide);",
+   "51212": "if (!(floorUp > 0) || t == null) { pt(b, m); return; }",
+   "51369": "if (r.emptyKg > 0 && pair.length) { for (const [n2, w2] of pair) if (w2 > 0) pt(n2, w2 * r.emptyKg);",
+   "51390": "pt(n2, w2 * m);",
+   "51425": "if (r.vesselKg > 0) { for (const [n2, w2] of pair) if (w2 > 0) pt(n2, w2 * r.vesselKg); spend(r.price); }",
+   "51439": "pt(n2, w2 * kgW);",
+   "51468": "const halfOn = (a, b, kg) => { if (kg > 0) { pt(a, 0.5 * kg); pt(b, 0.5 * kg); } };"
+  }
+ }
+}
