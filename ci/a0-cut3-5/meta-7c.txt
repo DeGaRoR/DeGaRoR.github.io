@@ -15,3 +15,9 @@ L15	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGN,MOUNT
 withheld gates: none (every named gate/check file is node-only; no browser launch, no wall-clock benchmark gate)
 restart after worker restart: 2026-12-23T00:52:37Z; L02c re-checks HEAD; L14r = L14 again as written; then L15
 BASE 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (as committed, no build) started 2026-12-23T03:24:43Z in its own worktree; B02 checks HEAD
+base worktree HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (B02). Base commands (from flyDiy/, no build, not run_gates - the reds are direct node lines):
+  B05: node tools/_mist_default_check.js; echo "exit $?"; node tools/_mist_scope_check.js; echo "exit $?"
+  B-DERIVED: for n in 106 27; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done
+base named, not rerun: DERIVED list:58 on 8dec759d6 = claude/ci-results-reds-full8d-6 (11ecdead5) ci/reds-full8d-6/line-17.log (WORKER-7e): GATE DERIVED: PASS
+searched for the base (none had list:106/list:27/mist on exactly 8dec759d6): claude/ci-results-a0-hp3-1..5 (579fb232f; -6/-7 do not exist), hp-base-1/-2 (28eb53644), openfus-touch-m, reds-full8d-6
+UTC end (7c): 2026-12-23T03:40:07Z

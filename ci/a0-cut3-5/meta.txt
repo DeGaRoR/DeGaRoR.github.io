@@ -1,0 +1,6 @@
+a0-cut3-5 - meta (both runners)
+SHA 1bcac9b094a611a7f434e84d58b5aa15277133da (claude/a0-cut3, BUILT, no build). HEAD 1bcac9b094a611a7f434e84d58b5aa15277133da, checked (7d L2; 7c L02b 18:29Z and L02c 00:52Z after the worker restart).
+WORKER-7d: L1-L9 2026-12-22T16:32:37Z - 17:13:07Z (stopped by a drop; see STATUS.md, run.log, L01-L09.log)
+WORKER-7c: L9b-L15 2026-12-22T18:29:42Z - 2026-12-23T03:21:51Z, base 03:24:43Z - 03:39:16Z (see meta-7c.txt, run-7c.log, progress-7c.txt)
+nproc 4, node v22.24.0, 15 GB. Withheld gates: none.
+Exact commands: lines.txt (7d) and meta-7c.txt (7c).
