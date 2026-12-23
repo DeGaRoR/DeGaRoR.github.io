@@ -1,0 +1,80 @@
+=== PANELGEAR ===
+2000 dashes: 1788 placed, 212 with no place; 0 differ; the search 58233 ms plain, 6341 ms now
+GATE PANELGEAR: PASS
+=== COMMITHYGIENE ===
+note: 337 commit(s) since origin/master (merge-base a6ee96595)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== ENGN ===
+FAIL 1 the linkage: 1 to 4 engines, 400 random steps each = the base to the bit, no drive more or less  <- 1 engines, step 0
+PASS 1 five engines: thrL / thrR are the throttle times their side's mean lever, a cut engine 0
+PASS 1 eight engines, no lever touched: both sides on the main throttle
+PASS 1 side levers: none up to four engines, none when a side has no engine, twenty engines have them
+PASS 1 engines are counted from the left: a pair's left one first, the others as they stand
+PASS 1 a nose engine added after others keeps the number the garage calls it by, and the order is the numbers turned round
+PASS 2 a twin, the engines menu never opened: the key of engine 2 moves the RIGHT engine's lever alone (the frame's first)
+PASS 2 ...and the base's did nothing there (the fault this row holds)
+PASS 2 no lever touched: no record made (the main throttle's, as before)
+PASS 2 a single engine: no record made
+PASS 2 seven engines: engine 1's key moves the left side, the right and the centre engine stay
+PASS 2 ...engine 2's key the right side
+PASS 2 one engine of a side moved by itself: it stays where it was put, the side's lever lets go
+PASS 2 the controls panel names the sides on an eight, and engine 1 again on a twin
+PASS 3 the sound: 1 to 4 engines, the parameter block = the base's to the bit, the eye moving
+PASS 3 eight engines, heard from the right: the four slots are the right wing's four, each with its own engine's numbers
+PASS 3 ...the eye crossing to 3 m off the left tip, they move over within two seconds
+PASS 3 ...then 40 m off the right: an engine only a tenth nearer takes no slot (engine 0 at 42 m keeps its own against engine 1 at 38 m)
+PASS 3 ...the eye on the centreline, trembling: two equal engines never trade places
+PASS 3 a new aeroplane: every slot its own engine again
+PASS 4 the cockpit is drawn in every case (crew and panel parts found)
+PASS 4 one to four engines: the levers, the panel and their every vertex = the base's (12 layouts)
+PASS 4 the tandem: two engines, two levers (one on the base)
+PASS 4 the levers stand as the engines do, from the left
+PASS 4 five engines: one lever a side, on the wall, the dash and the console
+PASS 4 five: the engine selector has 5 positions
+PASS 4 eight engines: one lever a side, on the wall, the dash and the console
+PASS 4 eight: the engine selector has 8 positions
+PASS 4 twenty engines: one lever a side, on the wall, the dash and the console
+PASS 4 twenty: the engine selector has 20 positions
+PASS 4 centre (six, none off the centreline): one lever, the main throttle's, on the wall, the dash and the console
+PASS 4 centre: the engine selector has 6 positions
+PASS 4 no selector up to four engines
+PASS 5 the dials read the selector's engine on an eight, held to the engines there are
+PASS 5 up to four engines: engine 1, as before
+GATE ENGN: FAIL (1)
+(exit code 1)
+=== PANEL ===
+GATE PANEL: PASS
+=== DASH ===
+  jodel tanks: box nose 45 L 1 pts / arch nose 45 L 0 pts
+83 checks
+GATE DASH: PASS
+=== GPSFACE ===
+  F cub + flat: GPS plate at 0.001, 0.079 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  443 checks, 0 failed
+GATE GPSFACE: PASS
+=== PANELRULES ===
+cub_2026-09-20_corrected: v1 12d/12s/0g lost []  v2 12d/12s/0g lost []
+  jodel_2026-09-20_corrected: v1 12d/12s/0g lost []  v2 12d/12s/0g lost [] two-seat
+  cessna172r_2026-11-08: v1 18d/13s/0g lost []  v2 18d/13s/0g lost [] two-seat
+  cessna_stol_2026-12-07: v1 10d/13s/2g lost []  v2 10d/13s/2g lost [] two-seat
+  cessna172r+navigator: v1 18d/13s/1g lost []  v2 18d/13s/1g lost [] two-seat
+  dc3_2026-10: v1 18d/13s/0g lost []  v2 18d/13s/0g lost [] two-seat wide
+  cessna172r+engine selector: v1 18d/14s/0g lost []  v2 18d/14s/0g lost [] two-seat
+  FAIL dc3_2026-10: the alt inside the pilot's cluster
+  FAIL dc3_2026-10: the vsi inside the pilot's cluster
+  ran in 124.9 s
+GATE PANELRULES: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+PANELGEAR PASS    64.7 s
+COMMITHYGIENE PASS     7.1 s
+ENGN      FAIL   181.2 s
+PANEL     PASS     1.0 s
+DASH      PASS    58.7 s
+GPSFACE   PASS   404.8 s
+PANELRULES FAIL   126.9 s
+total            844.4 s
+
+BATTERY: FAIL — never deliver red.

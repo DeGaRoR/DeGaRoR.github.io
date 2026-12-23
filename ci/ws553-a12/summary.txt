@@ -1,0 +1,34 @@
+DONE - gates: 5 PASS, 2 FAIL (ENGN, PANELRULES), 0 NO VERDICT; selftest PASS; roster 40 of 40 eligible; digests 40/40 the same
+
+GATE lines (each gate's own, gates.log):
+GATE PANELRULES: FAIL (2)
+GATE GPSFACE: PASS
+GATE PANEL: PASS
+GATE DASH: PASS
+GATE ENGN: FAIL (1)
+GATE PANELGEAR: PASS
+GATE COMMITHYGIENE: PASS
+
+selftest.log last line:
+GATE PANELRULES selftest: PASS (7 broken layouts caught)
+
+roster (ws553_roster_v2.js, no --apply): 40 of 40 cards eligible for layoutV 2
+  #12 DC-3-alike: eligible true, stored []
+  #97 LS4-alike: eligible true, stored []
+  #111 Risen: eligible true, stored [com,gear,nav,xpdr]
+  roster.log rows:
+MOVE #12 DC-3-alike | v1 lost [] v2 lost [] stored [] 15134 ms
+MOVE #97 LS4-alike | v1 lost [] v2 lost [] stored [] (v1 stands in: v2fallback) 24425 ms
+MOVE #111 Risen | v1 lost [com,nav,xpdr] v2 lost [com,nav,xpdr] stored [com,gear,nav,xpdr] (v1 stands in: v2fallback) 45964 ms
+
+digest: digests: all 40 the same  (the job expected n/36; the roster now holds 40 cards: 40/40 the same)
+  SAME  #12 DC-3-alike 9c112996c5571fb5 / 9c112996c5571fb5
+  SAME  #97 LS4-alike d2f698d95707dc5a / d2f698d95707dc5a
+  SAME  #111 Risen cfb93caec9c0710a / cfb93caec9c0710a
+
+FAIL rows (word for word):
+ENGN:
+FAIL 1 the linkage: 1 to 4 engines, 400 random steps each = the base to the bit, no drive more or less  <- 1 engines, step 0
+PANELRULES:
+  FAIL dc3_2026-10: the alt inside the pilot's cluster
+  FAIL dc3_2026-10: the vsi inside the pilot's cluster

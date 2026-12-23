@@ -1,0 +1,365 @@
+{
+ "what": "ws553-roster-digest",
+ "rows": [
+  {
+   "n": 1,
+   "name": "Piper Cub",
+   "file": "builds/cub_2026-09-20_corrected.json",
+   "v1": "73193f5f07026b04",
+   "v2": "73193f5f07026b04",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 2,
+   "name": "Jodel D112",
+   "file": "builds/jodel_2026-09-20_corrected.json",
+   "v1": "b6cfcff858bca4a6",
+   "v2": "b6cfcff858bca4a6",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 8,
+   "name": "Chinook",
+   "file": "builds/player/chinook_modified_2026-12-04.json",
+   "v1": "7f8c47f7502373ed",
+   "v2": "7f8c47f7502373ed",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 9,
+   "name": "Stearman-alike",
+   "file": "builds/candidates/stearman_2026-10.json",
+   "v1": "aa48738e083e48ab",
+   "v2": "aa48738e083e48ab",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 10,
+   "name": "Tiger Moth-alike",
+   "file": "builds/candidates/tigermoth_2026-10.json",
+   "v1": "2b288e2febcb8c9a",
+   "v2": "2b288e2febcb8c9a",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 12,
+   "name": "DC-3-alike",
+   "file": "builds/candidates/dc3_2026-10.json",
+   "v1": "9c112996c5571fb5",
+   "v2": "9c112996c5571fb5",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 25,
+   "name": "PA-18 on floats",
+   "file": "builds/pa18_floats_2026-10-23.json",
+   "v1": "b3739c18553a0acf",
+   "v2": "b3739c18553a0acf",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 41,
+   "name": "Super Petrel LS",
+   "file": "builds/candidates/superpetrel_V4_2.json",
+   "v1": "13b5862010cf38d6",
+   "v2": "13b5862010cf38d6",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 47,
+   "name": "Carbon Cub SS",
+   "file": "builds/candidates/carbon_cub_ss.json",
+   "v1": "2a075173c5edcf55",
+   "v2": "2a075173c5edcf55",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 50,
+   "name": "Cessna 172",
+   "file": "builds/cessna172r_2026-11-08.json",
+   "v1": "f1ea4c7c148eee57",
+   "v2": "f1ea4c7c148eee57",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 53,
+   "name": "Ruckus Solo 103",
+   "file": "builds/candidates/ruckus_std_2026-11-09.json",
+   "v1": "16bde813464a4eed",
+   "v2": "16bde813464a4eed",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 54,
+   "name": "Ruckus Back-Country",
+   "file": "builds/candidates/ruckus_2026-11-09.json",
+   "v1": "fc367c2986eeec89",
+   "v2": "fc367c2986eeec89",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 61,
+   "name": "Electric trainer",
+   "file": "builds/candidates/electric_trainer.json",
+   "v1": "53376922424fa3f3",
+   "v2": "53376922424fa3f3",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 85,
+   "name": "Archaeopteryx-alike",
+   "file": "builds/archaeopteryx_2026-11-10.json",
+   "v1": "c5668b54ee881266",
+   "v2": "c5668b54ee881266",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 97,
+   "name": "LS4-alike",
+   "file": "builds/candidates/ls4_2026-11.json",
+   "v1": "d2f698d95707dc5a",
+   "v2": "d2f698d95707dc5a",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 6,
+   "name": "Twin busher floats 4b",
+   "file": "builds/candidates/Twin_busher_floats_4b.json",
+   "v1": "e910b9ab81bf16b5",
+   "v2": "e910b9ab81bf16b5",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 13,
+   "name": "STOL Cub",
+   "file": "builds/candidates/stol_cub_showcase.json",
+   "v1": "310e8d1d4e3a541a",
+   "v2": "310e8d1d4e3a541a",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 17,
+   "name": "ugly bi",
+   "file": "builds/candidates/ugly_bi.json",
+   "v1": "11f6da0013057ca8",
+   "v2": "11f6da0013057ca8",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 18,
+   "name": "mosquito",
+   "file": "builds/candidates/mosquito.json",
+   "v1": "f5c928522873e738",
+   "v2": "f5c928522873e738",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 21,
+   "name": "pusherLight",
+   "file": "builds/candidates/build_v8_pusher_2026-09-11.json",
+   "v1": "6348cb22082f0bec",
+   "v2": "6348cb22082f0bec",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 22,
+   "name": "twinBoomFail",
+   "file": "builds/candidates/flydiy-build (4).json",
+   "v1": "00eb848fbebf25db",
+   "v2": "00eb848fbebf25db",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 23,
+   "name": "B-ITES",
+   "file": "builds/candidates/B-ITES.json",
+   "v1": "2e447417a98a7e1e",
+   "v2": "2e447417a98a7e1e",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 27,
+   "name": "Ultralight twin on floats",
+   "file": "builds/candidates/build_v7_ultralight_2026-09-05_floats.json",
+   "v1": "4488cf95c8b43677",
+   "v2": "4488cf95c8b43677",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 26,
+   "name": "Client Cub",
+   "file": "builds/cub_2026-09-20.json",
+   "v1": "820cee7f9b64789c",
+   "v2": "820cee7f9b64789c",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 57,
+   "name": "PC-6 Turbo Porter",
+   "file": "builds/candidates/pc6_drafting_2026-11-11.json",
+   "v1": "624a78fb3c28fc31",
+   "v2": "624a78fb3c28fc31",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 58,
+   "name": "PC-6 on Wiplines",
+   "file": "builds/candidates/pc6_floats_2026-11-13.json",
+   "v1": "1b98eba5f4896b59",
+   "v2": "1b98eba5f4896b59",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 102,
+   "name": "Beaver",
+   "file": "builds/player/beaver_2026-12-04.json",
+   "v1": "770fa58420b31f3d",
+   "v2": "770fa58420b31f3d",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 103,
+   "name": "Christen Eagle",
+   "file": "builds/player/christen_eagle_2026-12-04.json",
+   "v1": "dc6da42015e29042",
+   "v2": "dc6da42015e29042",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 104,
+   "name": "Lazair",
+   "file": "builds/player/lazair_2026-12-04.json",
+   "v1": "671930825051ad57",
+   "v2": "671930825051ad57",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 105,
+   "name": "Mini-Max",
+   "file": "builds/player/minimax_2026-12-04.json",
+   "v1": "06edd2b179318198",
+   "v2": "06edd2b179318198",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 106,
+   "name": "Spitfire (WIP)",
+   "file": "builds/player/spitfire_wip_2026-12-04.json",
+   "v1": "e745d4ae9dad08f4",
+   "v2": "e745d4ae9dad08f4",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 107,
+   "name": "Chinook STOL",
+   "file": "builds/player/chinook_stol_2026-12-04.json",
+   "v1": "277848657e070ba6",
+   "v2": "277848657e070ba6",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 108,
+   "name": "Garage Touring Prototype",
+   "file": "builds/player/garage_touring_prototype_2026-12-04.json",
+   "v1": "ee99b9e92b38ec31",
+   "v2": "ee99b9e92b38ec31",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 109,
+   "name": "PA-28 Cherokee",
+   "file": "builds/player/pa28_cherokee_2026-12-04.json",
+   "v1": "da1bc147dcce066d",
+   "v2": "da1bc147dcce066d",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 110,
+   "name": "Pipistrel Starter",
+   "file": "builds/player/pipistrel_starter_2026-12-04.json",
+   "v1": "c7bc63e49a8d8803",
+   "v2": "c7bc63e49a8d8803",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 111,
+   "name": "Risen",
+   "file": "builds/player/risen_2026-12-04.json",
+   "v1": "cfb93caec9c0710a",
+   "v2": "cfb93caec9c0710a",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 123,
+   "name": "Dart 20",
+   "file": "builds/player/blue_plane_2026-12-20.json",
+   "v1": "ec763f226b42cacf",
+   "v2": "ec763f226b42cacf",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 124,
+   "name": "Dart 40",
+   "file": "builds/player/blue_plane_4_2026-12-20.json",
+   "v1": "5b912db59006c29a",
+   "v2": "5b912db59006c29a",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 125,
+   "name": "The Bee",
+   "file": "builds/player/the_bee_2026-12-21.json",
+   "v1": "e2694f8efa7982d4",
+   "v2": "e2694f8efa7982d4",
+   "same": true,
+   "err": null
+  },
+  {
+   "n": 126,
+   "name": "Baron",
+   "file": "builds/player/baron_2026-12-20.json",
+   "v1": "553112b9dcad0152",
+   "v2": "553112b9dcad0152",
+   "same": true,
+   "err": null
+  }
+ ]
+}

@@ -1,0 +1,1000 @@
+{
+ "what": "ws553-roster-v2",
+ "cards": [
+  {
+   "n": 1,
+   "name": "Piper Cub",
+   "file": "builds/cub_2026-09-20_corrected.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 12,
+    "switches": 12,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 12,
+    "switches": 12,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 8388
+  },
+  {
+   "n": 2,
+   "name": "Jodel D112",
+   "file": "builds/jodel_2026-09-20_corrected.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 12,
+    "switches": 12,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 12,
+    "switches": 12,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 6059
+  },
+  {
+   "n": 8,
+   "name": "Chinook",
+   "file": "builds/player/chinook_modified_2026-12-04.json",
+   "stored": [
+    "alt",
+    "asi",
+    "tacho"
+   ],
+   "v1": {
+    "lost": [
+     "alt",
+     "tacho"
+    ],
+    "v2": false,
+    "fb": false,
+    "dials": 1,
+    "switches": 0,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [
+     "alt",
+     "tacho"
+    ],
+    "v2": true,
+    "fb": false,
+    "dials": 1,
+    "switches": 0,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 8539
+  },
+  {
+   "n": 9,
+   "name": "Stearman-alike",
+   "file": "builds/candidates/stearman_2026-10.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 12,
+    "switches": 12,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 12,
+    "switches": 12,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 9820
+  },
+  {
+   "n": 10,
+   "name": "Tiger Moth-alike",
+   "file": "builds/candidates/tigermoth_2026-10.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 6,
+    "switches": 8,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 6,
+    "switches": 8,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 11913
+  },
+  {
+   "n": 12,
+   "name": "DC-3-alike",
+   "file": "builds/candidates/dc3_2026-10.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 18,
+    "switches": 13,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 18,
+    "switches": 13,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 15134
+  },
+  {
+   "n": 25,
+   "name": "PA-18 on floats",
+   "file": "builds/pa18_floats_2026-10-23.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 12,
+    "switches": 12,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 12,
+    "switches": 12,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 19256
+  },
+  {
+   "n": 41,
+   "name": "Super Petrel LS",
+   "file": "builds/candidates/superpetrel_V4_2.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 18,
+    "switches": 12,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 18,
+    "switches": 12,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 22722
+  },
+  {
+   "n": 47,
+   "name": "Carbon Cub SS",
+   "file": "builds/candidates/carbon_cub_ss.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 11,
+    "switches": 4,
+    "screens": 1
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 11,
+    "switches": 4,
+    "screens": 1
+   },
+   "eligible": true,
+   "ms": 43742
+  },
+  {
+   "n": 50,
+   "name": "Cessna 172",
+   "file": "builds/cessna172r_2026-11-08.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 18,
+    "switches": 13,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 18,
+    "switches": 13,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 6266
+  },
+  {
+   "n": 53,
+   "name": "Ruckus Solo 103",
+   "file": "builds/candidates/ruckus_std_2026-11-09.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 6,
+    "switches": 9,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 6,
+    "switches": 9,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 6124
+  },
+  {
+   "n": 54,
+   "name": "Ruckus Back-Country",
+   "file": "builds/candidates/ruckus_2026-11-09.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 6,
+    "switches": 9,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 6,
+    "switches": 9,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 7273
+  },
+  {
+   "n": 61,
+   "name": "Electric trainer",
+   "file": "builds/candidates/electric_trainer.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 5,
+    "switches": 4,
+    "screens": 1
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 5,
+    "switches": 4,
+    "screens": 1
+   },
+   "eligible": true,
+   "ms": 12989
+  },
+  {
+   "n": 85,
+   "name": "Archaeopteryx-alike",
+   "file": "builds/archaeopteryx_2026-11-10.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 3,
+    "switches": 2,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 3,
+    "switches": 2,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 12531
+  },
+  {
+   "n": 97,
+   "name": "LS4-alike",
+   "file": "builds/candidates/ls4_2026-11.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 6,
+    "switches": 10,
+    "screens": 1
+   },
+   "v2": {
+    "lost": [],
+    "v2": false,
+    "fb": true,
+    "dials": 6,
+    "switches": 10,
+    "screens": 1
+   },
+   "eligible": true,
+   "ms": 24425
+  },
+  {
+   "n": 6,
+   "name": "Twin busher floats 4b",
+   "file": "builds/candidates/Twin_busher_floats_4b.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 6,
+    "switches": 11,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 6,
+    "switches": 11,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 17586
+  },
+  {
+   "n": 13,
+   "name": "STOL Cub",
+   "file": "builds/candidates/stol_cub_showcase.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 12,
+    "switches": 4,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 12,
+    "switches": 4,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 13673
+  },
+  {
+   "n": 17,
+   "name": "ugly bi",
+   "file": "builds/candidates/ugly_bi.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 12,
+    "switches": 12,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 12,
+    "switches": 12,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 14193
+  },
+  {
+   "n": 18,
+   "name": "mosquito",
+   "file": "builds/candidates/mosquito.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 12,
+    "switches": 12,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 12,
+    "switches": 12,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 13122
+  },
+  {
+   "n": 21,
+   "name": "pusherLight",
+   "file": "builds/candidates/build_v8_pusher_2026-09-11.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 12,
+    "switches": 13,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 12,
+    "switches": 13,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 11660
+  },
+  {
+   "n": 22,
+   "name": "twinBoomFail",
+   "file": "builds/candidates/flydiy-build (4).json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 5,
+    "switches": 10,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 5,
+    "switches": 10,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 11447
+  },
+  {
+   "n": 23,
+   "name": "B-ITES",
+   "file": "builds/candidates/B-ITES.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 12,
+    "switches": 13,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 12,
+    "switches": 13,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 13725
+  },
+  {
+   "n": 27,
+   "name": "Ultralight twin on floats",
+   "file": "builds/candidates/build_v7_ultralight_2026-09-05_floats.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 12,
+    "switches": 13,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": false,
+    "fb": true,
+    "dials": 12,
+    "switches": 13,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 18403
+  },
+  {
+   "n": 26,
+   "name": "Client Cub",
+   "file": "builds/cub_2026-09-20.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 12,
+    "switches": 12,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 12,
+    "switches": 12,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 13979
+  },
+  {
+   "n": 57,
+   "name": "PC-6 Turbo Porter",
+   "file": "builds/candidates/pc6_drafting_2026-11-11.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 17,
+    "switches": 13,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 17,
+    "switches": 13,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 15809
+  },
+  {
+   "n": 58,
+   "name": "PC-6 on Wiplines",
+   "file": "builds/candidates/pc6_floats_2026-11-13.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 17,
+    "switches": 13,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 17,
+    "switches": 13,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 27975
+  },
+  {
+   "n": 102,
+   "name": "Beaver",
+   "file": "builds/player/beaver_2026-12-04.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 17,
+    "switches": 13,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 17,
+    "switches": 13,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 14247
+  },
+  {
+   "n": 103,
+   "name": "Christen Eagle",
+   "file": "builds/player/christen_eagle_2026-12-04.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 13,
+    "switches": 4,
+    "screens": 1
+   },
+   "v2": {
+    "lost": [],
+    "v2": false,
+    "fb": true,
+    "dials": 13,
+    "switches": 4,
+    "screens": 1
+   },
+   "eligible": true,
+   "ms": 43143
+  },
+  {
+   "n": 104,
+   "name": "Lazair",
+   "file": "builds/player/lazair_2026-12-04.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 3,
+    "switches": 0,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 3,
+    "switches": 0,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 6478
+  },
+  {
+   "n": 105,
+   "name": "Mini-Max",
+   "file": "builds/player/minimax_2026-12-04.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 3,
+    "switches": 0,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 3,
+    "switches": 0,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 9682
+  },
+  {
+   "n": 106,
+   "name": "Spitfire (WIP)",
+   "file": "builds/player/spitfire_wip_2026-12-04.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 12,
+    "switches": 13,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 12,
+    "switches": 13,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 17791
+  },
+  {
+   "n": 107,
+   "name": "Chinook STOL",
+   "file": "builds/player/chinook_stol_2026-12-04.json",
+   "stored": [
+    "alt",
+    "asi",
+    "tacho"
+   ],
+   "v1": {
+    "lost": [
+     "alt",
+     "tacho"
+    ],
+    "v2": false,
+    "fb": false,
+    "dials": 1,
+    "switches": 0,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [
+     "alt",
+     "tacho"
+    ],
+    "v2": true,
+    "fb": false,
+    "dials": 1,
+    "switches": 0,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 22956
+  },
+  {
+   "n": 108,
+   "name": "Garage Touring Prototype",
+   "file": "builds/player/garage_touring_prototype_2026-12-04.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 17,
+    "switches": 13,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 17,
+    "switches": 13,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 13885
+  },
+  {
+   "n": 109,
+   "name": "PA-28 Cherokee",
+   "file": "builds/player/pa28_cherokee_2026-12-04.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 17,
+    "switches": 13,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 17,
+    "switches": 13,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 14733
+  },
+  {
+   "n": 110,
+   "name": "Pipistrel Starter",
+   "file": "builds/player/pipistrel_starter_2026-12-04.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 5,
+    "switches": 10,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 5,
+    "switches": 10,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 11995
+  },
+  {
+   "n": 111,
+   "name": "Risen",
+   "file": "builds/player/risen_2026-12-04.json",
+   "stored": [
+    "com",
+    "gear",
+    "nav",
+    "xpdr"
+   ],
+   "v1": {
+    "lost": [
+     "com",
+     "nav",
+     "xpdr"
+    ],
+    "v2": false,
+    "fb": false,
+    "dials": 7,
+    "switches": 13,
+    "screens": 1
+   },
+   "v2": {
+    "lost": [
+     "com",
+     "nav",
+     "xpdr"
+    ],
+    "v2": false,
+    "fb": true,
+    "dials": 7,
+    "switches": 13,
+    "screens": 1
+   },
+   "eligible": true,
+   "ms": 45964
+  },
+  {
+   "n": 123,
+   "name": "Dart 20",
+   "file": "builds/player/blue_plane_2026-12-20.json",
+   "stored": [
+    "gear"
+   ],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 11,
+    "switches": 12,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": false,
+    "fb": true,
+    "dials": 11,
+    "switches": 12,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 24052
+  },
+  {
+   "n": 124,
+   "name": "Dart 40",
+   "file": "builds/player/blue_plane_4_2026-12-20.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 11,
+    "switches": 12,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 11,
+    "switches": 12,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 13927
+  },
+  {
+   "n": 125,
+   "name": "The Bee",
+   "file": "builds/player/the_bee_2026-12-21.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 12,
+    "switches": 12,
+    "screens": 0
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 12,
+    "switches": 12,
+    "screens": 0
+   },
+   "eligible": true,
+   "ms": 12936
+  },
+  {
+   "n": 126,
+   "name": "Baron",
+   "file": "builds/player/baron_2026-12-20.json",
+   "stored": [],
+   "v1": {
+    "lost": [],
+    "v2": false,
+    "fb": false,
+    "dials": 12,
+    "switches": 13,
+    "screens": 2
+   },
+   "v2": {
+    "lost": [],
+    "v2": true,
+    "fb": false,
+    "dials": 12,
+    "switches": 13,
+    "screens": 2
+   },
+   "eligible": true,
+   "ms": 17832
+  }
+ ]
+}
