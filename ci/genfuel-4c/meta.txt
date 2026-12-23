@@ -1,0 +1,5 @@
+JOB genfuel-4c (WORKER-10 helper)
+branch d2924de53b1996324d2a44474aecd12fff85866d /workspace/wt/gf build 053df0989b42 uncommitted
+master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 /workspace/wt/mast committed build
+end 2026-12-23T10:29:14Z; nproc 4; node v22.24.0
+cmd (each side, from flyDiy/): node ci/genfuel-4c/tools/gc.js <side>.json

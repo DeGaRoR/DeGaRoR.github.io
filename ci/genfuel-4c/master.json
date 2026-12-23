@@ -1,0 +1,317 @@
+{
+ "glider": {
+  "archetypeFuel": null,
+  "bakeFuel": {
+   "litres": 0
+  },
+  "gameSpecFuel": {
+   "litres": 28,
+   "tank": "nose"
+  },
+  "migratedFuel": {
+   "litres": 28,
+   "tank": "nose"
+  },
+  "builtFuel": {
+   "litres": 28,
+   "tank": "nose"
+  },
+  "energyKind": "fuel",
+  "engine": "e811_velis",
+  "vessels": [
+   {
+    "bay": "nose",
+    "capL": 28,
+    "along": -0.17
+   }
+  ],
+  "simFuelKg": 20.16,
+  "battery": null,
+  "simTotalM": 304.389,
+  "shMass": 304.389,
+  "cgX": 0.75,
+  "cgPct": -9.24,
+  "emptyKg": null,
+  "cgEmptyX": 0.942
+ },
+ "pc6": [
+  {
+   "file": "builds/candidates/pc6_drafting_2026-11-11.json",
+   "loadErrors": [],
+   "fuelSpec": {
+    "litres": 492,
+    "tank": "wing"
+   },
+   "vessels": [
+    {
+     "bay": "wingRoot",
+     "capL": 492,
+     "along": null,
+     "kg": 393.6
+    }
+   ],
+   "fuelKg": 393.6,
+   "kgPerL": 0.8,
+   "mac": {
+    "cBar": 1.91,
+    "xLEmac": 0.413,
+    "wing0xLE": 0.413,
+    "chord": 1.91,
+    "taper": 1,
+    "sweep": 0
+   },
+   "asDrawn": {
+    "mass": 1691.988,
+    "cgX": 1.136,
+    "cgPct": 37.825,
+    "pilots": 1,
+    "pax": 0,
+    "occupied": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "emptyKeys": [
+    "cgEmptyX",
+    "empty"
+   ],
+   "empty": {
+    "cgEmptyX": 1.149,
+    "empty": 1178.388,
+    "cgEmptyPct": 38.506
+   },
+   "corners": [
+    {
+     "label": "solo · full fuel",
+     "occupants": 1,
+     "litres": 492,
+     "mass": 1691.988,
+     "cgX": 1.136,
+     "cgPct": 37.825
+    },
+    {
+     "label": "solo · reserves",
+     "occupants": 1,
+     "litres": 73.8,
+     "mass": 1357.428,
+     "cgX": 1.149,
+     "cgPct": 38.521
+    },
+    {
+     "label": "full cabin · full fuel",
+     "occupants": 8,
+     "litres": 492,
+     "mass": 2251.988,
+     "cgX": 1.318,
+     "cgPct": 47.371
+    },
+    {
+     "label": "full cabin · reserves",
+     "occupants": 8,
+     "litres": 73.8,
+     "mass": 1917.428,
+     "cgX": 1.359,
+     "cgPct": 49.53
+    }
+   ],
+   "seats": 8,
+   "seating": "side4",
+   "seatsX": [
+    0.2996849999999999,
+    0.2996849999999999,
+    1.416565,
+    1.416565,
+    2.173485,
+    2.173485,
+    2.800775,
+    2.800775
+   ],
+   "seatSteps": [
+    {
+     "n": 1,
+     "aboardMass": 1691.988
+    },
+    {
+     "n": 2,
+     "occKg": 80,
+     "occX": 0.3
+    },
+    {
+     "n": 3,
+     "occKg": 80,
+     "occX": 1.417
+    },
+    {
+     "n": 4,
+     "occKg": 80,
+     "occX": 1.417
+    },
+    {
+     "n": 5,
+     "occKg": 80,
+     "occX": 2.173
+    },
+    {
+     "n": 6,
+     "occKg": 80,
+     "occX": 2.173
+    },
+    {
+     "n": 7,
+     "occKg": 80,
+     "occX": 2.801
+    },
+    {
+     "n": 8,
+     "occKg": 80,
+     "occX": 2.801
+    }
+   ]
+  },
+  {
+   "file": "builds/candidates/pc6_floats_2026-11-13.json",
+   "loadErrors": [],
+   "fuelSpec": {
+    "litres": 492,
+    "tank": "wing"
+   },
+   "vessels": [
+    {
+     "bay": "wingRoot",
+     "capL": 492,
+     "along": null,
+     "kg": 393.6
+    }
+   ],
+   "fuelKg": 393.6,
+   "kgPerL": 0.8,
+   "mac": {
+    "cBar": 1.91,
+    "xLEmac": 0.413,
+    "wing0xLE": 0.413,
+    "chord": 1.91,
+    "taper": 1,
+    "sweep": 0
+   },
+   "asDrawn": {
+    "mass": 2100.972,
+    "cgX": 0.931,
+    "cgPct": 27.135,
+    "pilots": 1,
+    "pax": 0,
+    "occupied": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "emptyKeys": [
+    "cgEmptyX",
+    "empty"
+   ],
+   "empty": {
+    "cgEmptyX": 0.875,
+    "empty": 1587.372,
+    "cgEmptyPct": 24.172
+   },
+   "corners": [
+    {
+     "label": "solo · full fuel",
+     "occupants": 1,
+     "litres": 492,
+     "mass": 2100.972,
+     "cgX": 0.931,
+     "cgPct": 27.135
+    },
+    {
+     "label": "solo · reserves",
+     "occupants": 1,
+     "litres": 73.8,
+     "mass": 1766.412,
+     "cgX": 0.903,
+     "cgPct": 25.646
+    },
+    {
+     "label": "full cabin · full fuel",
+     "occupants": 8,
+     "litres": 492,
+     "mass": 2660.972,
+     "cgX": 1.129,
+     "cgPct": 37.464
+    },
+    {
+     "label": "full cabin · reserves",
+     "occupants": 8,
+     "litres": 73.8,
+     "mass": 2326.412,
+     "cgX": 1.135,
+     "cgPct": 37.819
+    }
+   ],
+   "seats": 8,
+   "seating": "side4",
+   "seatsX": [
+    0.2996849999999999,
+    0.2996849999999999,
+    1.416565,
+    1.416565,
+    2.173485,
+    2.173485,
+    2.800775,
+    2.800775
+   ],
+   "seatSteps": [
+    {
+     "n": 1,
+     "aboardMass": 2100.972
+    },
+    {
+     "n": 2,
+     "occKg": 80,
+     "occX": 0.3
+    },
+    {
+     "n": 3,
+     "occKg": 80,
+     "occX": 1.417
+    },
+    {
+     "n": 4,
+     "occKg": 80,
+     "occX": 1.417
+    },
+    {
+     "n": 5,
+     "occKg": 80,
+     "occX": 2.173
+    },
+    {
+     "n": 6,
+     "occKg": 80,
+     "occX": 2.173
+    },
+    {
+     "n": 7,
+     "occKg": 80,
+     "occX": 2.801
+    },
+    {
+     "n": 8,
+     "occKg": 80,
+     "occX": 2.801
+    }
+   ]
+  }
+ ]
+}

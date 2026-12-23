@@ -1,0 +1,69 @@
+DONE genfuel-4c: the ALTIPORT glider carries 0 L on the branch (277.0 kg, CG x 0.819) but 28 L in a nose tank (20.16 kg) on master (304.4 kg, CG x 0.750): master's load door (gameSpecFull) gives the E-811 glider fuel; the branch keeps the archetype's 0 L. The PC-6 drafting and floats cards are identical on both sides (full cabin + reserves: 49.53 % MAC drafting, 37.82 % floats).
+Built files: never committed or pushed. Branch d2924de53 built here uncommitted (053df0989b42); master 8dec759d6 on its committed build. Node only, no gates. Script: tools/gc.js here (from flyDiy/: node gc.js <out.json>), FLYDIY_JOIN_NOCACHE=1.
+PATHS: builds/pc6_drafting_2026-11-11.json and builds/pc6_floats_2026-11-13.json do not exist on either side. The cards are builds/candidates/pc6_drafting_2026-11-11.json and builds/candidates/pc6_floats_2026-11-13.json (plane_lists "cand:..."); I used those.
+Method: corners = genShakedown(buildGen(spec)).envelope.corners (64_gen_build.js:961-976: genSpecAtFuel to full / reserves = 15 % of full, cabin.pilots 1 + pax n-1, occupied cleared). CG % MAC = (cgX - xLEmac)/cBar. Empty = genShakedown's own "empty" and "cgEmptyX". Vessel kg = L x the sim's fuel kg/L.
+
+== BRANCH d2924de53 ==
+-- TOW ALTIPORT glider: joinedDef('motorglider'), _tow_check.js:41-49 recipe --
+spec fuel block, step by step: designBake {"litres": 0} -> gameSpecFull {"litres": 0, "tank": "nose"} -> genMigrateSpec {"litres": 0, "tank": "nose"} -> built {"litres": 0, "tank": "nose"}
+engine e811_velis; energy.kind fuel; vessels [] (none); sim fuel kg 0
+total mass 277.012 kg (sim.totalM = genShakedown mass); CG x 0.819 m (-1.713 % MAC); empty CG x 0.953 m
+-- PC6 VALIDATED --
+[builds/candidates/pc6_drafting_2026-11-11.json]
+  fuel spec {"litres": 492, "tank": "wing"}; vessels wingRoot 492 L 393.6 kg (along None); fuel kg 393.6 (0.8 kg/L)
+  empty mass 1178.388 kg; empty CG x 1.149 m = 38.506 % MAC
+  MAC: cBar 1.91 m, xLEmac 0.413 m (= wings[0].xLE 0.413, the root LE; chord 1.91, taper 1, sweep 0: rectangular, so exact)
+  corner solo · full fuel         1 aboard,  492.0 L:   1692.0 kg, CG x 1.136 m, 37.83 % MAC
+  corner solo · reserves          1 aboard,   73.8 L:   1357.4 kg, CG x 1.149 m, 38.52 % MAC
+  corner full cabin · full fuel   8 aboard,  492.0 L:   2252.0 kg, CG x 1.318 m, 47.37 % MAC
+  corner full cabin · reserves    8 aboard,   73.8 L:   1917.4 kg, CG x 1.359 m, 49.53 % MAC
+  "full cabin" = 8 aboard (seats 8, seating side4; cabin.pilots 1 + pax 7, occupied cleared, as corner() does). Seat stations (cabin.seatsX, m): 0.300, 0.300, 1.417, 1.417, 2.173, 2.173, 2.801, 2.801
+  seat by seat (full fuel; occupant n = step from n-1 to n aboard): #2 80 kg @ x 0.3; #3 80 kg @ x 1.417; #4 80 kg @ x 1.417; #5 80 kg @ x 2.173; #6 80 kg @ x 2.173; #7 80 kg @ x 2.801; #8 80 kg @ x 2.801
+  seat 1 (the pilot, always aboard): solo-full mass - empty - fuel = 120.0 kg. That is not the 80 kg of the other seats: the ledger's "empty" leaves out about 40 kg more than the pilot (not traced here). The pilot's station by seatsX is 0.300 m.
+  as drawn: 1691.988 kg, CG x 1.136, 37.825 % MAC (1 aboard, = the solo-full corner)
+[builds/candidates/pc6_floats_2026-11-13.json]
+  fuel spec {"litres": 492, "tank": "wing"}; vessels wingRoot 492 L 393.6 kg (along None); fuel kg 393.6 (0.8 kg/L)
+  empty mass 1587.372 kg; empty CG x 0.875 m = 24.172 % MAC
+  MAC: cBar 1.91 m, xLEmac 0.413 m (= wings[0].xLE 0.413, the root LE; chord 1.91, taper 1, sweep 0: rectangular, so exact)
+  corner solo · full fuel         1 aboard,  492.0 L:   2101.0 kg, CG x 0.931 m, 27.14 % MAC
+  corner solo · reserves          1 aboard,   73.8 L:   1766.4 kg, CG x 0.903 m, 25.65 % MAC
+  corner full cabin · full fuel   8 aboard,  492.0 L:   2661.0 kg, CG x 1.129 m, 37.46 % MAC
+  corner full cabin · reserves    8 aboard,   73.8 L:   2326.4 kg, CG x 1.135 m, 37.82 % MAC
+  "full cabin" = 8 aboard (seats 8, seating side4; cabin.pilots 1 + pax 7, occupied cleared, as corner() does). Seat stations (cabin.seatsX, m): 0.300, 0.300, 1.417, 1.417, 2.173, 2.173, 2.801, 2.801
+  seat by seat (full fuel; occupant n = step from n-1 to n aboard): #2 80 kg @ x 0.3; #3 80 kg @ x 1.417; #4 80 kg @ x 1.417; #5 80 kg @ x 2.173; #6 80 kg @ x 2.173; #7 80 kg @ x 2.801; #8 80 kg @ x 2.801
+  seat 1 (the pilot, always aboard): solo-full mass - empty - fuel = 120.0 kg. That is not the 80 kg of the other seats: the ledger's "empty" leaves out about 40 kg more than the pilot (not traced here). The pilot's station by seatsX is 0.300 m.
+  as drawn: 2100.972 kg, CG x 0.931, 27.135 % MAC (1 aboard, = the solo-full corner)
+
+== MASTER 8dec759d6 ==
+-- TOW ALTIPORT glider: joinedDef('motorglider'), _tow_check.js:41-49 recipe --
+spec fuel block, step by step: designBake {"litres": 0} -> gameSpecFull {"litres": 28, "tank": "nose"} -> genMigrateSpec {"litres": 28, "tank": "nose"} -> built {"litres": 28, "tank": "nose"}
+engine e811_velis; energy.kind fuel; vessels [{"bay": "nose", "capL": 28, "along": -0.17}]; sim fuel kg 20.16
+total mass 304.389 kg (sim.totalM = genShakedown mass); CG x 0.75 m (-9.24 % MAC); empty CG x 0.942 m
+-- PC6 VALIDATED --
+[builds/candidates/pc6_drafting_2026-11-11.json]
+  fuel spec {"litres": 492, "tank": "wing"}; vessels wingRoot 492 L 393.6 kg (along None); fuel kg 393.6 (0.8 kg/L)
+  empty mass 1178.388 kg; empty CG x 1.149 m = 38.506 % MAC
+  MAC: cBar 1.91 m, xLEmac 0.413 m (= wings[0].xLE 0.413, the root LE; chord 1.91, taper 1, sweep 0: rectangular, so exact)
+  corner solo · full fuel         1 aboard,  492.0 L:   1692.0 kg, CG x 1.136 m, 37.83 % MAC
+  corner solo · reserves          1 aboard,   73.8 L:   1357.4 kg, CG x 1.149 m, 38.52 % MAC
+  corner full cabin · full fuel   8 aboard,  492.0 L:   2252.0 kg, CG x 1.318 m, 47.37 % MAC
+  corner full cabin · reserves    8 aboard,   73.8 L:   1917.4 kg, CG x 1.359 m, 49.53 % MAC
+  "full cabin" = 8 aboard (seats 8, seating side4; cabin.pilots 1 + pax 7, occupied cleared, as corner() does). Seat stations (cabin.seatsX, m): 0.300, 0.300, 1.417, 1.417, 2.173, 2.173, 2.801, 2.801
+  seat by seat (full fuel; occupant n = step from n-1 to n aboard): #2 80 kg @ x 0.3; #3 80 kg @ x 1.417; #4 80 kg @ x 1.417; #5 80 kg @ x 2.173; #6 80 kg @ x 2.173; #7 80 kg @ x 2.801; #8 80 kg @ x 2.801
+  seat 1 (the pilot, always aboard): solo-full mass - empty - fuel = 120.0 kg. That is not the 80 kg of the other seats: the ledger's "empty" leaves out about 40 kg more than the pilot (not traced here). The pilot's station by seatsX is 0.300 m.
+  as drawn: 1691.988 kg, CG x 1.136, 37.825 % MAC (1 aboard, = the solo-full corner)
+[builds/candidates/pc6_floats_2026-11-13.json]
+  fuel spec {"litres": 492, "tank": "wing"}; vessels wingRoot 492 L 393.6 kg (along None); fuel kg 393.6 (0.8 kg/L)
+  empty mass 1587.372 kg; empty CG x 0.875 m = 24.172 % MAC
+  MAC: cBar 1.91 m, xLEmac 0.413 m (= wings[0].xLE 0.413, the root LE; chord 1.91, taper 1, sweep 0: rectangular, so exact)
+  corner solo · full fuel         1 aboard,  492.0 L:   2101.0 kg, CG x 0.931 m, 27.14 % MAC
+  corner solo · reserves          1 aboard,   73.8 L:   1766.4 kg, CG x 0.903 m, 25.65 % MAC
+  corner full cabin · full fuel   8 aboard,  492.0 L:   2661.0 kg, CG x 1.129 m, 37.46 % MAC
+  corner full cabin · reserves    8 aboard,   73.8 L:   2326.4 kg, CG x 1.135 m, 37.82 % MAC
+  "full cabin" = 8 aboard (seats 8, seating side4; cabin.pilots 1 + pax 7, occupied cleared, as corner() does). Seat stations (cabin.seatsX, m): 0.300, 0.300, 1.417, 1.417, 2.173, 2.173, 2.801, 2.801
+  seat by seat (full fuel; occupant n = step from n-1 to n aboard): #2 80 kg @ x 0.3; #3 80 kg @ x 1.417; #4 80 kg @ x 1.417; #5 80 kg @ x 2.173; #6 80 kg @ x 2.173; #7 80 kg @ x 2.801; #8 80 kg @ x 2.801
+  seat 1 (the pilot, always aboard): solo-full mass - empty - fuel = 120.0 kg. That is not the 80 kg of the other seats: the ledger's "empty" leaves out about 40 kg more than the pilot (not traced here). The pilot's station by seatsX is 0.300 m.
+  as drawn: 2100.972 kg, CG x 0.931, 27.135 % MAC (1 aboard, = the solo-full corner)
+
+WHAT DIFFERS (a field-by-field diff of branch.json and master.json): ONLY the glider. Its fuel goes 0 L (branch) / 28 L nose at along -0.17 (master), from gameSpecFull on. That moves sim fuel 0 / 20.16 kg, total mass 277.012 / 304.389 kg, CG x 0.819 / 0.750 m (-1.71 / -9.24 % MAC) and empty CG x 0.953 / 0.942. Every PC-6 number (both cards: vessels, fuel, empty, MAC, corners, seats) is the same to the last digit on both sides.
+Files: branch.json/.log, master.json/.log (each side's full output), tools/gc.js, meta.txt.
