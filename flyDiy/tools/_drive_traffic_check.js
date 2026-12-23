@@ -196,5 +196,28 @@ function graphLong() {
   }
   row('GUEST', ok, msg);
 }
+// HANDS (the user 23 Dec: "add mapping to user controls for the car, so it can be driven ... with the simple driving model"): the
+// player's hands through vehHand drive the van on the flat - forward goes, steering right turns it right, the brake stops it and,
+// held at the stop, backs it up; the throttle stops that and, held, goes forward again; nothing pressed holds it still. The drive
+// mode steps vehHand while the player has the car, app.js hands it the flight controls, a hand on them takes over, the key gives back
+{
+  const car = V.makeVehicle(def, flat); car.place(0, 0, 0); for (let i = 0; i < 30; i++) car.step(DT);
+  const h = { gear: 1, t: 0 };
+  const run = (sec, acc, brk, steer) => { for (let i = 0; i < Math.round(sec / DT); i++) { Dr.vehHand(h, acc, brk, steer, car.out.u, DT, car.ctl); car.step(DT); } return car.out.u; };
+  const stop = () => { let n = 0; while (Math.abs(car.out.u) >= 0.3 && n++ < 900) { Dr.vehHand(h, 0, 1, 0, car.out.u, DT, car.ctl); car.step(DT); } run(1, 0, 0, 0); return n * DT; };   // (brake to a stop, let go: the hold)
+  const uGo = run(6, 1, 0, 0); stop(); const h0 = car.out.hdg; run(4, 0.5, 0, 0.6); let dh = car.out.hdg - h0;   // (the turn from a stop, a gentle throttle: no roll-over at full lock) while (dh > Math.PI) dh -= 2 * Math.PI; while (dh < -Math.PI) dh += 2 * Math.PI;
+  run(4, 1, 0, 0); const tS = stop(), tStop = Math.abs(car.out.u) < 0.3 ? tS : null;
+  const uRev = run(4, 0, 1, 0), gRev = h.gear;
+  const uFwd = run(6, 1, 0, 0), gFwd = h.gear;
+  stop(); const xs = car.refPoint(); run(3, 0, 0, 0); const xe = car.refPoint(), creep = Math.hypot(xe[0] - xs[0], xe[2] - xs[2]);
+  const DMs = fs.readFileSync(path.join(ROOT, 'src/viewer/drive_mode.js'), 'utf8'), APPs = fs.readFileSync(path.join(ROOT, 'src/viewer/app.js'), 'utf8');
+  const wired = /if \(DM\.manual\) vehHand\(hand, handIn\.acc, handIn\.brk, handIn\.steer, car\.out\.u, 1 \/ 60, car\.ctl\); else D\.step\(1 \/ 60\)/.test(DMs) &&
+    /DMh\.hands\(Math\.max\(INP\.val\('throttle'\), -pv\), Math\.max\(INP\.val\('brake'\), pv\)/.test(APPs) && /DMh\.setManual\(true, 'takeover'\)/.test(APPs) && /DMh\.setManual\(!DMh\.manual, 'key'\)/.test(APPs) &&
+    /apToggle'\) >= 0 && !driveOn\(\)\) setManual/.test(APPs) && /if \(INP && INP\.flown && !DMh\)/.test(APPs);
+  row('HANDS', uGo > 8 && dh > 0.05 && tStop != null && uRev < -1 && gRev === -1 && uFwd > 3 && gFwd === 1 && creep < 0.05 && wired,
+    'the player drives the van: forward ' + f(uGo, 1) + ' m/s after 6 s (> 8), steering right turns it right ' + f(dh * 180 / Math.PI, 1) + ' deg, the brake stops it in ' + (tStop == null ? 'NEVER' : f(tStop, 1) + ' s') +
+    ', held there it backs up ' + f(uRev, 1) + ' m/s (gear ' + gRev + '), the throttle then goes forward ' + f(uFwd, 1) + ' m/s (gear ' + gFwd + '), nothing pressed creeps ' + f(creep, 3) + ' m in 3 s; ' +
+    'the drive mode steps the hands, app.js hands it the flight controls, a hand takes the car, the key gives it back, the parked aeroplane stays out: ' + (wired ? 'yes' : 'NO'));
+}
 console.log('GATE DRIVETRAFFIC: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);

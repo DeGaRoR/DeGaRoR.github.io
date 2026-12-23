@@ -1098,7 +1098,25 @@ function makeDriver(car, G, tune) {
   return D;
 }
 
+// PLAYER DRIVING (the user 23 Dec: "add mapping to user controls for the car, so it can be driven ... Only if easy, with the simple
+// driving model"): the player's hands - acc 0..1, brk 0..1, steer -1..1 (+ right) - as the car's pedals (ctl of vehicle.js), the gear
+// the arcade way: the brake held at a standstill (under VH_STILL for VH_HOLD) puts it in reverse, where the brake pedal drives it back
+// and the throttle brakes; the throttle held at a standstill in reverse puts it back in forward. Nothing pressed at a standstill holds
+// it on the brake (no creep on a slope). h = { gear, t } is the caller's, kept between calls; out is written in place.
+const VH_STILL = 0.5, VH_HOLD = 0.4, VH_PRESS = 0.2, VH_OFF = 0.05;
+function vehHand(h, acc, brk, steer, u, dt, out) {
+  acc = Math.max(0, Math.min(1, +acc || 0)); brk = Math.max(0, Math.min(1, +brk || 0));
+  const still = Math.abs(u) < VH_STILL;
+  const ask = h.gear > 0 ? brk > VH_PRESS && acc < VH_OFF : acc > VH_PRESS && brk < VH_OFF;   // asking for the other way, standing
+  if (still && ask) { h.t += dt; if (h.t >= VH_HOLD) { h.gear = -h.gear; h.t = 0; } } else h.t = 0;
+  const go = h.gear > 0 ? acc : brk, stop = h.gear > 0 ? brk : acc;
+  out.gear = h.gear; out.thr = go; out.steer = Math.max(-1, Math.min(1, +steer || 0));
+  out.brake = still && go < VH_OFF && stop < VH_OFF ? 1 : (ask && still ? 1 : stop);
+  return out;
+}
+
 if (typeof module !== 'undefined') module.exports = {
+  vehHand, VH_STILL, VH_HOLD,
   VD_DS, VD_WIN, vehPath, vehManoeuvrePaths, vehLocate, vehKapAt, vehSteer, vehProfile, vehSpeedTarget, vehPedals,
   vehUturnPlan, vehSiteToWorld, vehRoadGraph, vehTrafficCap, vehPassClear, vehDijkstra, vehGraphLocate, makeDriver, vehWalk, vehClearGrid, vehFaceToward,
 };
