@@ -3,7 +3,7 @@ ref: 7187fb26cceecf366ec325eaeb5ec5a49afb3424 (claude/a0-hp-test-3b, BUILT; no b
 runner: WORKER-7 (cloud) itself, alone on the container (the nine64-c TOUR rerun was stopped for it at 00:54:13Z)
 node-only check: BOOTLIFT, HWCOV, BOOT, COVERBOOT, GARAGEFIRST read with their requires: virtual clocks and tools/_page_node.js; no page_rig/plane_shot/soft_still/playwright/chrome; nothing withheld
 utc start: 2026-12-23T00:53:36Z
-utc end: (running)
+utc end: 2026-12-23T01:36:36Z
 nproc: 4
 node: v22.24.0
 tools/run_gates_long.js is made by line 3 (in the worktree only; never committed)

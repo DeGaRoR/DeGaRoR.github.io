@@ -1,4 +1,4 @@
-RUNNING a0-hp3b-bw3 (7187fb26c, BUILT, HEAD checked) - verdicts from each gate's own GATE line
+DONE a0-hp3b-bw3: PASS 6 / FAIL 1 / NO VERDICT 0 / SKIPPED 0 (of 7) + selftest PASS. The one red, BOOTLIFT FAIL (1) (row 'hard ... hard timeout'), is master's: word for word on pl-bootwd-g1's master side, all 27 rows the same. On 7187fb26c, HEAD checked, BUILT, no build.
 BOOTLIFT FAIL  ((exit code 1))
       FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
 HWCOV PASS
@@ -15,3 +15,6 @@ line 6 (node tools/_hwcov_check.js --selftest): ##### END LINE 6 exit 0 2026-12-
     GATE HWCOV SELFTEST: PASS
 
 BOOTLIFT vs claude/ci-results-pl-bootwd-g1 (side B = master 8dec759d6, B/BOOTLIFT.log): GATE BOOTLIFT: FAIL (1) on both; all 27 ok/FAIL rows word for word the same (the one FAIL: hard ... fails ["hard timeout"] - master's, as the list says).
+the other gates vs pl-bootwd-g1: HWCOV, BOOT, COVERBOOT, GARAGEFIRST, COMMITHYGIENE PASS here and PASS on both its sides (A card fb1463d5a, B master 8dec759d6); BUILT PASS here (not on that list).
+_hwcov_check.js --selftest: GATE HWCOV SELFTEST: PASS, exit 0 (pl-bootwd-g1: PASS [exit 0] on both sides).
+red not on master word for word: none.
