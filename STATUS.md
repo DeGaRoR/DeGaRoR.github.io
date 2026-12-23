@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-23T09:00:56Z
+# WORKER-1 status, 2026-12-23T09:26:10Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -71,7 +71,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-3  ref=6041206c1193169b6e93427e54c4aba128e6b85c build
 - gliders-r1  ref=e6b173d7724434ace77032afdf44031d51eb0009  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- zones-1  ref=b2b6b7b99edb7e2d52ce08f32119df6bde0d5eb0 build
+- zones-1  ref=b2b6b7b99edb7e2d52ce08f32119df6bde0d5eb0 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatcmp-1  ref=323a0f43650bca27f72e8273d7e76257b985b966 build
 - reds-tour-4d  ref=4d4cffe4a1f621f16685a9a577311d3fba471118 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -775,6 +775,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 06:11Z A0 REDS: JOB reds-gear-base set up (gear.sh read first): ref 14200bc10 HEAD checked, gear.sh copied out (scratchpad, not /tmp) and run as sent with OUT=ci/reds-gear-base REF=7187fb26c; summary carries run.txt whole (END 0 last). Queued right after Livery's newcards-5-a (running since 06:01Z, two long gate lines, ~2-4 h) and before Planes' ws551 pair. DMGGEAR alone may take up to its 3 h cap.
 - 07:35Z Planes: JOB planes-ws561-1 set up behind the WS-551 pair: five points (01236b0a3 = 74c3a1fa3~1, 74c3a1fa3, 628b13aad, 048b94e8e, 8dec759d6), each its own fresh worktree, probe written in (never committed), built, _scratch_archcg.js then _arch_check.js --only=archaeopteryx; summary: CARD / DEF / LOW / SHAKEDOWN side by side, the archaeopteryx lines and GATE line per point. HELD for now: 8bcb9150c is not on origin yet (no claude/scratch-ws561, no such object), and this worker reads a probe before running it. Push it and it is released when read.
 - 09:00Z Livery: newcards-5-a (a1d3db5e0) line 1 of 2 DONE in 2 h 56 min, pushed as partial (claude/ci-results-newcards-5-a): 44 GATE lines, red: ALTIPORT (3 shards: FAIL 2, 2, 4), APSMOOTH, DESIGNCHECK, DESIGNSIM, DMGGEAR, DMGSCAR (2 of 111), ENGCONFIG; the rest PASS. Line 2 (43 jobs) started 08:57Z, likely ~2-3 h. The final summary compares nothing (as queued); say if you want a master side for these reds.
+- 09:26Z World: zones-1 DROPPED here before it started (superseded; a new JOB on the final SHA will follow).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
