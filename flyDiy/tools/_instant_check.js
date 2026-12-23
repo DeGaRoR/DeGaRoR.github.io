@@ -152,6 +152,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       await P.until(() => false, SETTLE);
       await noseSettled();
       const previews = U.preview ? U.preview.n - pv0 : 0, deforms = U.preview ? U.preview.deform - df0 : 0;
+      if (process.env.INSTANT_DUMP) fs.writeFileSync(path.join(process.env.INSTANT_DUMP, 'A_' + bk + '_' + k + '.json'), JSON.stringify(W.CAGE_JOIN.export(), null, 1));   // (REDS probe, never to land)
       const hA = hash(), A = JSON.parse(run(FP));
       const fwA = FW.splice(0), crA = crewFw();
       // the long way: the sheet built, nothing kept (G1450-G1455's caches - the sheet's stages, the cavity bake, the
@@ -161,6 +162,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       long();
       if (SETTLE > 1500) await P.until(() => false, SETTLE);
       await noseSettled();
+      if (process.env.INSTANT_DUMP) fs.writeFileSync(path.join(process.env.INSTANT_DUMP, 'B_' + bk + '_' + k + '.json'), JSON.stringify(W.CAGE_JOIN.export(), null, 1));   // (REDS probe, never to land)
       const hB = hash(), B = JSON.parse(run(FP));
       const fwB = FW.slice(), crB = crewFw();
       long();
@@ -228,11 +230,13 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
           el.dispatchEvent(new Ev('change')); W.dispatchEvent(new PE('pointerup'));
           if (U.releaseFlush) U.releaseFlush();
           const sA = await settle(() => cgBuild0());
-          const hA = hash(), A = JSON.parse(run(FP));
+          if (process.env.INSTANT_DUMP) fs.writeFileSync(path.join(process.env.INSTANT_DUMP, 'A_' + bk + '_' + k + '.json'), JSON.stringify(W.CAGE_JOIN.export(), null, 1));   // (REDS probe, never to land)
+      const hA = hash(), A = JSON.parse(run(FP));
           const longU = () => { U.sheetKeep = false; W.RELEASE_FAST_OFF = true; try { U.build(); } finally { U.sheetKeep = true; W.RELEASE_FAST_OFF = false; } };
           longU();
           const sB = await settle(longU);
-          const hB = hash(), B = JSON.parse(run(FP));
+          if (process.env.INSTANT_DUMP) fs.writeFileSync(path.join(process.env.INSTANT_DUMP, 'B_' + bk + '_' + k + '.json'), JSON.stringify(W.CAGE_JOIN.export(), null, 1));   // (REDS probe, never to land)
+      const hB = hash(), B = JSON.parse(run(FP));
           let nd = 0; const first = [];
           for (let i = 0; i < Math.max(A.out.length, B.out.length); i++) if (A.out[i] !== B.out[i]) { nd++; if (first.length < 2) first.push(i); }
           const same = !nd && hA === hB && sA.quiet && sB.quiet;
