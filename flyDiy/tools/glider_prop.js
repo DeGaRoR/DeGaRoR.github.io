@@ -19,6 +19,8 @@ const f = (x, n = 3) => (x == null || !isFinite(x)) ? '-' : (+x).toFixed(n);
 const SH = require(T + '_scene_headless.js');
 const raw = JSON.parse(fs.readFileSync(path.join(T, '..', FILES[plane]), 'utf8')), rs = raw.spec || raw;
 if (arg('D') != null) rs.cage = Object.assign({}, rs.cage, { cw_propD: +arg('D') });
+// (--cage=key:value[,..]: other rows for the trial - the hub's height engY)
+if (arg('cage')) { rs.cage = Object.assign({}, rs.cage); for (const kv of arg('cage').split(',')) { const [k, v] = kv.split(':'); rs.cage[k] = +v; } }
 const BAND = +(arg('band') || 0.25);
 const S = SH.sceneBuild(rs, { garage: rs });
 const THREE = SH.context().THREE; S.scene.updateMatrixWorld(true);
@@ -32,7 +34,7 @@ S.scene.traverse(o => {
   meshes.push({ key: (lay || '?') + '/' + (o.name || (o.parent && o.parent.name) || '?'), path: names.join('<'), pts });
 });
 const isBlade = m => /(^|<)edProp(<|$)/.test(m.path) || /blade/i.test(m.path);   // (the blades: the unnamed meshes of edProp, gliders-prop1)
-const isDrive = m => /blade|spin|cone|hub|shaft|prop|motor|engine|edEng|mount/i.test(m.path);
+const isDrive = m => /(^|<)(edEng|edProp|edSpinner)(<|$)/.test(m.path);   // (the drive's own groups only: the rod's hub socket is structure - gliders-prop2 dropped it)
 if (process.argv.includes('--list')) for (const m of meshes) if (isDrive(m)) console.log('  drive mesh ' + m.key + '  <' + m.path.slice(0, 160));
 const blades = meshes.filter(isBlade);
 if (!blades.length) { console.log('NO BLADE MESH (run with --list for the drive meshes)'); process.exit(1); }
@@ -41,7 +43,7 @@ const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity
 for (const m of blades) for (let i = 0; i < m.pts.length; i += 3) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], m.pts[i + k]); hi[k] = Math.max(hi[k], m.pts[i + k]); }
 const hub = [0.5 * (lo[0] + hi[0]), 0.5 * (lo[1] + hi[1]), 0.5 * (lo[2] + hi[2])];
 let R = 0; for (const m of blades) for (let i = 0; i < m.pts.length; i += 3) R = Math.max(R, Math.hypot(m.pts[i] - hub[0], m.pts[i + 1] - hub[1]));
-console.log('DISC ' + plane + ' cw_propD ' + f(rs.cage && rs.cage.cw_propD, 2) + ': drawn radius ' + f(R) + ' m (D ' + f(2 * R) + '), hub x ' + f(hub[0]) + ' y ' + f(hub[1]) + ' z ' + f(hub[2]) + ', blades fore-aft ' + f(lo[2]) + '..' + f(hi[2]));
+console.log('DISC ' + plane + ' cw_propD ' + f(rs.cage && rs.cage.cw_propD, 2) + ' engY ' + f(rs.cage && rs.cage.engY, 3) + ': drawn radius ' + f(R) + ' m (D ' + f(2 * R) + '), hub x ' + f(hub[0]) + ' y ' + f(hub[1]) + ' z ' + f(hub[2]) + ', blades fore-aft ' + f(lo[2]) + '..' + f(hi[2]));
 // STRUCTURE
 const rows = [];
 for (const m of meshes) {
@@ -74,4 +76,6 @@ const dLow = [hub[1] - R, hub[2]];   // (the disc's lowest point, the disc near-
 const over = L => { const yl = wy + L.s * Math.abs(dLow[1] - wz); return (dLow[0] - yl) * Math.cos(Math.atan(L.s)); };
 console.log('GROUND (the main tyre\'s bottom y ' + f(wy) + ' z ' + f(wz) + '; the disc\'s lowest point y ' + f(dLow[0]) + ' z ' + f(dLow[1]) + '):');
 if (fore) console.log('  on the skid (the run):  ' + f(over(fore)) + ' m over the line to ' + fore.key + ' (y ' + f(fore.y) + ' z ' + f(fore.z) + ', ' + f(Math.atan(fore.s) * 57.3, 1) + ' deg)');
+// the nose-up pitch (pivot on the main tyre's bottom, from the level drawn pose) at which the disc's lowest point touches
+console.log('  the disc touches at ' + f(Math.atan2(dLow[0] - wy, Math.abs(dLow[1] - wz)) * 57.3, 1) + ' deg nose-up from the drawn pose (pivot on the main tyre; the disc ' + f(Math.abs(dLow[1] - wz), 2) + ' m aft of it, ' + f(dLow[0] - wy) + ' m over its bottom)');
 if (aft) console.log('  tail down (rotation):   ' + f(over(aft)) + ' m over the line to ' + aft.key + ' (y ' + f(aft.y) + ' z ' + f(aft.z) + ', ' + f(Math.atan(aft.s) * 57.3, 1) + ' deg)');
