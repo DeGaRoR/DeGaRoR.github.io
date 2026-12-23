@@ -1,0 +1,5 @@
+job: planes-archside-1
+ref: 48b207c45e0cd1c33335d4f24a7d265e2e135c58
+sha: 48b207c45e0cd1c33335d4f24a7d265e2e135c58
+probe: flyDiy/tools/_scratch_archside.js from 8d5568436 (untracked, never committed); side run beside brutus1-g2
+out: claude/ci-results-planes-archside-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
