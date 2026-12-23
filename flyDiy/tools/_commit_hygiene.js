@@ -20,7 +20,7 @@ const ROOT = opt('root', path.resolve(__dirname, '..', '..'));
 const git = (args, buf) => cp.execFileSync('git', args, { cwd: ROOT, encoding: buf ? 'buffer' : 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] });
 const tryGit = (args, buf) => { try { return git(args, buf); } catch (e) { return null; } };
 
-const BUILT = /^flyDiy\/(tools\/flight_core\.js|index\.html|dev\.html|sw\.js|version\.json|career_core\.[0-9a-f]+\.js|route_draw\.[0-9a-f]+\.js)$/;
+const BUILT = /^flyDiy\/(tools\/flight_core\.js|index\.html|dev\.html|sw\.js|version\.json|career_core\.[0-9a-f]+\.js|route_draw\.[0-9a-f]+\.js|lab\/index\.html|lab\/sw\.js)$/;   // (LAB-MENU 22 Dec: lab/ is built too)
 const SKIP_EOL = /\.(png|jpe?g|webp|gif|bin|gz|glb|ktx2|mp3|ogg|wav|woff2?|ico|pdf|zip)$|^flyDiy\/media\/|_packs?\.json$|(^|\/)map_pack\.js$|fleet_spots_pack\.js$/;
 
 // a git archive copy (no .git) has no commits to judge: say so and pass; the train and the hook run it in a real tree

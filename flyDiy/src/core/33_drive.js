@@ -58,6 +58,11 @@ const GEN_DRIVE = {
     r1830_hs23e50: { cyl: 14 }, r985_hs2b20: { cyl: 9 }, r1340_hs12d40: { cyl: 9 }, r755_hs2b: { cyl: 7 }, w670_hs2b: { cyl: 7 },
     m14p_v530: { cyl: 9 }, verner7u_wood: { cyl: 7 }, rotec3600_std: { cyl: 9 }, clerget9b_wood: { cyl: 9 },
     merlin66_rotol4: { cyl: 12 },
+    // ENGINE ROWS (WS-426, 22 Dec 2026): the top-10 rows (00_registry.js)
+    rotax912uls_3blade: { cyl: 4 }, c85_wood: { cyl: 4 }, c90_wood: { cyl: 4 }, o235_mccauley: { cyl: 4 }, o360_sensenich: { cyl: 4 },
+    cc363i_catto: { cyl: 4 }, aeio360_mt3: { cyl: 4 }, io390_hartzell: { cyl: 4 }, io540ab_hartzell3: { cyl: 6 }, io540d_hartzell3: { cyl: 6 },
+    io540k_hartzell3: { cyl: 6 }, aeio540_mt3: { cyl: 6 }, aeio580_mt4: { cyl: 6 }, io360c_mccauley: { cyl: 6 },
+    ai14ra_us122: { cyl: 9 }, asz62ir_aw4: { cyl: 9 }, scarab_wood: { cyl: 7 }, superscarab165_wood: { cyl: 7 },
   },
   famCyl: { four: 4, two: 2 },        // a custom engine's count when the row says nothing (a radial: 7)
   // OVERSPEED: the bands on the ratio engine rpm / max (SB 369 as recalled), the filter (s), the failure dose (a GAME

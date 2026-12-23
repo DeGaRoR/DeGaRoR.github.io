@@ -20,6 +20,8 @@
   const last = new Float64Array(MAX * 6).fill(-1);
   let ctx = null, A = null, def = null, ready = false, building = false, outExt = null, outInt = null;
   const pub = (W.AUDIO.voices = W.AUDIO.voices || {}); pub.engine = [];   // SND-PROP: engine i's node (its output 1 drives the prop)
+  // SND-LOG (audio.js AUDIO.log): the voice's life in the flight log - built (how many), silent and why, started, stopped
+  const slog = (what, d) => { if (A && A.log) A.log(what, d); };
 
   function teardown() {
     for (const v of voices) { try { v.node.disconnect(); } catch (e) {} }
@@ -29,7 +31,7 @@
     teardown();
     def = P.def;
     const ES = W.ENGINE_SOUND, spec = def && def.spec;
-    if (!ES || !spec || !ready) return;
+    if (!ES || !spec || !ready) { if (spec && ready) slog('engine', { voice: 'silent', why: 'no ENGINE_SOUND in this build' }); return; }
     const kN = ES.engineSoundCountGain(ES.engineSoundPistonCount(spec));   // N engines: each -10 log10(N) dB (SND-ENGINE-2)
     for (let i = 0; i < Math.min(MAX, P.nE); i++) {
       let cfg;
@@ -47,6 +49,7 @@
       voices.push({ node, params, cfg, i });
       pub.engine[i] = node;
     }
+    slog('engine', voices.length ? { voice: 'built', n: voices.length, engines: voices.map(v => v.cfg.name + ' (' + v.cfg.cyl + ' cyl)') } : { voice: 'none', why: P.nE ? 'no piston engine (electric or turbine: the propeller\'s wave only)' : 'no engine' });
   }
 
   W.AUDIO.addSource('engine', {
@@ -54,8 +57,9 @@
       ctx = c; A = api; ready = false;
       outExt = api.bus('aircraft.ext'); outInt = api.bus('aircraft.int');
       building = true;
-      api.module('engine_worklet').then(ok => { ready = !!ok; building = false; def = null; },
-        e => { building = false; console.warn('flyDiy audio: the engine voice did not load', e); });
+      api.module('engine_worklet').then(ok => { ready = !!ok; building = false; def = null;
+          if (!ok) slog('engine', { voice: 'silent', why: c.audioWorklet ? 'the worklet module did not load' : (W.isSecureContext === false ? 'no AudioWorklet: not a secure page (https or localhost needed)' : 'no AudioWorklet in this browser') }); },
+        e => { building = false; console.warn('flyDiy audio: the engine voice did not load', e); slog('engine', { voice: 'silent', why: 'the worklet failed: ' + String(e && e.message || e) }); });
     },
     update(P, dt) {
       if (!ready) return;
@@ -77,8 +81,8 @@
         // schedule only what moved (a steady frame schedules nothing)
         if (Math.abs(vals0 - last[o]) > 0.5) { v.params[0].setTargetAtTime(vals0, t, tau); last[o] = vals0; }
         if (Math.abs(vals1 - last[o + 1]) > 0.002) { v.params[1].setTargetAtTime(vals1, t, tau); last[o + 1] = vals1; }
-        if (vals2 !== last[o + 2]) { if (vals2 && last[o + 2] === 0) A.emit('engine', 'catch'); v.params[2].setValueAtTime(vals2, t); last[o + 2] = vals2; }   // G1672: the music ducks under a start
-        if (vals3 !== last[o + 3]) { if (vals3) A.emit('engine', 'start'); v.params[3].setValueAtTime(vals3, t); last[o + 3] = vals3; }
+        if (vals2 !== last[o + 2]) { if (last[o + 2] >= 0) slog('engine', { voice: vals2 ? 'running' : 'stopped', i, rpm: Math.round(vals0) }); if (vals2 && last[o + 2] === 0) A.emit('engine', 'catch'); v.params[2].setValueAtTime(vals2, t); last[o + 2] = vals2; }   // G1672: the music ducks under a start
+        if (vals3 !== last[o + 3]) { if (vals3) A.emit('engine', 'start'); if (vals3) slog('engine', { voice: 'cranking', i }); v.params[3].setValueAtTime(vals3, t); last[o + 3] = vals3; }
         if (vals4 !== last[o + 4]) { v.params[4].setValueAtTime(vals4, t); last[o + 4] = vals4; }
         if (Math.abs(vals5 - last[o + 5]) > 0.01) { v.params[5].setTargetAtTime(vals5, t, 1); last[o + 5] = vals5; }
       }

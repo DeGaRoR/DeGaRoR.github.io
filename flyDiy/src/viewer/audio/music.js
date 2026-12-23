@@ -321,6 +321,11 @@ var AUDIO_MUSIC = (function () {
     return VOICE_K * Math.pow(10, (LUFS_TARGET - l) / 20); };
   let CUR = { v: '', k: 0, n: 0, h: {} };   // G1702: the broadcast's cursor (RADIO_TALK.cursor: persisted, a new session continues)
   let ctx = null, A = null, decks = [], duck = null, offs = [], panner = null;
+  // SND-LOG (audio.js AUDIO.log): the music's facts into the flight log, and WHO made them - BY is 'auto' unless a
+  // player's hand is on the call (the keys [ ], the sound panel, the loading screen's button, the boombox)
+  let BY = 'auto';
+  const byDo = (who, fn) => { const p = BY; BY = who; try { return fn(); } finally { BY = p; } };
+  const slog = (what, d) => { const AU = G.AUDIO; if (AU && AU.log) AU.log(what, d); };
   const C = { elements: 0, starts: 0, xfades: 0, ducks: 0, talks: 0, talkCuts: 0, blobs: 0, revoked: 0 };   // counters (the gate reads them)
   PS[S_CUR] = C_NONE; PS[S_GAP] = -1; PS[S_ACT] = -1;
   for (let k = 0; k < 2; k++) DK[k * K_N + K_STOP] = -1;
@@ -414,6 +419,7 @@ var AUDIO_MUSIC = (function () {
     try { const r = decks[k].el.play(); if (r && r.catch) r.catch(() => {}); } catch (e) {}
     if (PS[S_CUR] === C_GARAGE) showNow(t);
     if (A) A.emit('music', t);
+    slog('music', { track: cat[t] ? cat[t].title + ' - ' + cat[t].artist : t, station, context: PS[S_CUR] >= 0 ? CTX_NAMES[PS[S_CUR]] : 'none', fade: fade || 0, by: BY });
   }
   function fadeOut(k, d) {
     const o = k * K_N;
@@ -513,6 +519,7 @@ var AUDIO_MUSIC = (function () {
     // (the recorded takes into radioIn - the duck, the music bus, the suspend - per segment; speechSynthesis for the rest)
     if (!segs.length || !speaker.speak(segs, { voice: voiceName, rate: RT.RATE, pitch: RT.PITCH, volume: voiceVolume(), dest: radioIn, gain: 1 }, endTalk)) return false;
     C.talks++;
+    slog('radio', { tuneIn: !!tune, voiceVol: Math.round(voiceVolume() * 1000) / 1000, music: A.get('music'), master: A.get('master'), segs: segs.length, by: BY });
     PS[S_TALK] = (speaker.seconds ? speaker.seconds(segs, RT.RATE) : RT.estSeconds(segs, RT.RATE)) + TALK_SLACK_S; PS[S_BED] = BED_K; PS[S_TUNE] = 0; PS[S_COUNT] = 0;
     return true;
   }
@@ -532,6 +539,7 @@ var AUDIO_MUSIC = (function () {
   function setStation(s, quiet) {
     if (s !== 'off' && STATION_KEYS.indexOf(s) < 0 && !(s === ST_MINE && hasMine())) return false;
     if (s === station) return true;
+    slog('station', { from: station, to: s, by: BY });
     if (station !== ST_MINE) prevStation = station;
     if (s !== 'off') lastOn = s;
     wantMine = false;
@@ -577,7 +585,7 @@ var AUDIO_MUSIC = (function () {
     const tg = e.target;
     if (tg && typeof tg.closest === 'function' && tg.closest('input, select, textarea, [contenteditable]')) return;
     if (keyBound(e.code)) return;
-    stepStation(e.code === 'BracketRight' ? 1 : -1);
+    byDo(e.code === 'BracketRight' ? 'key ]' : 'key [', () => stepStation(e.code === 'BracketRight' ? 1 : -1));
   }
 
   // the element events (made once per element, on connect): the clocks into typed slots, the end, a failure
@@ -694,9 +702,11 @@ var AUDIO_MUSIC = (function () {
   function skip() {
     const c = PS[S_CUR], a = PS[S_ACT];
     if (!ctx || c < 0) return false;
+    const who = BY === 'auto' ? 'panel' : BY;   // (the sound panel's button calls skip() itself)
+    slog('skip', { by: who });
     if (a >= 0) fadeOut(a, XFADE_S);
     PS[S_GAP] = -1;
-    startNext(c, a >= 0 ? XFADE_S : 0);
+    byDo(who, () => startNext(c, a >= 0 ? XFADE_S : 0));
     return true;
   }
 
@@ -905,7 +915,8 @@ var AUDIO_MUSIC = (function () {
     CTX_NAMES, FINAL, FINAL_K, FADE_IN_S, XFADE_S, GAP_MIN_S, GAP_MAX_S, DUCK_K, DUCK_HOLD_S, LUFS_TARGET, SOUND_CREDITS, FILE_RE, LICENCE_RE,
     validate, contextLists, creditRows, creditLine, finalStep, contextOf, makeBag, bagNext, trimOf,
     STATIONS, STATION_KEYS, ST_MIX, BED_K, BED_IN_S, BED_UP_S, VOICE_K, TALK_EVERY, TALK_UP_S, stationLists, stationOf, stationLine,
-    setStation, stepStation, get station() { return station; },
+    // (SND-LOG: a call from outside - the boombox - is a player's)
+    setStation: (st, q) => byDo(BY === 'auto' ? 'boombox' : BY, () => setStation(st, q)), stepStation: d => byDo(BY === 'auto' ? 'boombox' : BY, () => stepStation(d)), get station() { return station; },
     setSourcePos, get pan() { return SRC[4]; }, PAN_K, PAN_NEAR, PAN_FAR, ST_MINE, MINE_RE, setUserTracks, titleOf, get hasMine() { return hasMine(); }, get mineCount() { return cat.length - baseN; }, get mineName() { return mineName; }, labelOf,
     // the station a radio turned back on plays: the last one that was on (the folder's only while it is there)
     get lastStation() { return lastOn === ST_MINE && !hasMine() ? (prevStation !== 'off' ? prevStation : ST_START) : (STATION_KEYS.indexOf(lastOn) >= 0 || lastOn === ST_MINE ? lastOn : ST_START); }, get stationFell() { return fell.slice(); },
@@ -914,7 +925,7 @@ var AUDIO_MUSIC = (function () {
     get voice() { return voiceName; }, setVoice(n) { voiceName = String(n || ''); prefPut('radioVoice', voiceName); },
     get talking() { return PS[S_TALK] > 0; }, cancelTalk, get talker() { return speaker; }, get radioIn() { return radioIn; }, clipK, VOICE_LUFS,
     seed(n) { RNG[0] = (n >>> 0) || 1; }, setJoin(on) { JOIN_ON = on ? 1 : 0; }, get joinRange() { return [JOIN_MIN, JOIN_MAX]; }, setCatalogue, get catalogue() { return cat; },
-    skip, setPhoto, openCredits, mountCreditLink, nowPlaying,
+    skip: () => byDo(BY === 'auto' ? 'boombox' : BY, skip), setPhoto, openCredits, mountCreditLink, nowPlaying,
     get context() { return PS[S_CUR] >= 0 ? CTX_NAMES[PS[S_CUR]] : 'none'; }, get finalDip() { return PS[S_FIN] > 0; },
     // the gate's window on the slots (read-only views)
     _dk: DK, _ps: PS, _C: C, _decks: () => decks, _lvlAt: lvlAt, _talkSt: () => CUR, _lastSegs: () => lastSegs, source: { connect, update, disconnect },
@@ -936,8 +947,8 @@ var AUDIO_MUSIC = (function () {
     b.hidden = false;   // shown: the sound is built
     b.onclick = () => {
       const on = AU.get('musicLoading') ? 0 : 1;
-      if (on && station === 'off') setStation(ST_START, true);
-      AU.set('musicLoading', on); paint();
+      byDo('loading button', () => { if (on && station === 'off') setStation(ST_START, true); });
+      AU.set('musicLoading', on, 'loading button'); paint();
     };
     AU.onEvent('settings', paint); AU.onEvent('music', paint); AU.onEvent('station', paint);
     paint();
@@ -960,8 +971,8 @@ var AUDIO_MUSIC = (function () {
         for (const [v, t] of opts) { const o = D.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); }
         sel.value = cur; sel.onchange = () => fn(sel.value); r.appendChild(sel); return sel;
       };
-      pick('station', STATION_KEYS.concat(['off']).map(k => [k, stationLine(k)]).concat(hasMine() ? [[ST_MINE, stationLine(ST_MINE)]] : []), station, v => setStation(v));
-      toggle('Radio Jolene talk', () => talkOn, on => api.setTalk(on));
+      pick('station', STATION_KEYS.concat(['off']).map(k => [k, stationLine(k)]).concat(hasMine() ? [[ST_MINE, stationLine(ST_MINE)]] : []), station, v => byDo('panel', () => setStation(v)));
+      toggle('Radio Jolene talk', () => talkOn, on => { slog('set', { k: 'radioTalk', from: talkOn ? 1 : 0, to: on ? 1 : 0, via: 'panel' }); api.setTalk(on); });
       kit.range(body, 'talk every', TALK_MIN, TALK_MAX, 1, () => talkEvery, v => api.setTalkEvery(v), v => v + (v === 1 ? ' track' : ' tracks'));
       const vs = speaker ? speaker.voices() : [];
       const vo = [['', 'automatic (' + (G.RADIO_TALK ? G.RADIO_TALK.PREFERRED_VOICE : 'Microsoft George').replace(/ - .*/, '') + ' when present)']]

@@ -36,6 +36,8 @@ const boot = (size, query) => {
   return { P, tail: lines.split('\n').filter(l => /FAIL|PROBE|rror/.test(l)).slice(-3).join(' | ') || 'exit ' + r.status };
 };
 
+// the Workshop's hidden controls (profile.js PROFILE.WORKSHOP.dom, by selector): its block, read as text
+const PRSRC = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'profile.js'), 'utf8'), w0 = PRSRC.indexOf('P.WORKSHOP = {'), WSDOM = w0 >= 0 ? PRSRC.slice(PRSRC.indexOf('dom: [', w0), PRSRC.indexOf('\n  };', w0)) : '';
 for (const [nm, size, query] of [['phone', '915x412', null], ['desktop', '1600x900', 'profile=desktop']]) {
   if (ONLY && ONLY !== nm) continue;
   console.log('GARAGETAPS the ' + nm + ' (' + size + ')');
@@ -48,7 +50,11 @@ for (const [nm, size, query] of [['phone', '915x412', null], ['desktop', '1600x9
     if (v === 'hidden' || /^none/.test(v)) { console.log('  --   GARAGETAPS ' + nm + ': ' + k + ' (' + v + ')'); continue; }
     ok(v === 'ok', 'GARAGETAPS ' + nm + ': ' + k + ' acts', v);
   }
-  ok(['edTabFinish', 'edTabWear', 'edTabShape'].every(k => P.acts && P.acts[k] && P.acts[k] !== 'hidden'), 'GARAGETAPS ' + nm + ': the three tabs are there to tap', JSON.stringify(P.acts));
+  // (the phone profile is the Workshop: a tab its one table hides there - WS-458 PROFILE.WORKSHOP.dom, the user 22 Dec: 'Wear out' -
+  // must BE hidden on the phone; every other tab is there to tap)
+  const wsHid = k => nm === 'phone' && WSDOM.includes("['#" + k + "'");
+  const TABS = ['edTabFinish', 'edTabWear', 'edTabShape'];
+  ok(TABS.every(k => P.acts && (wsHid(k) ? P.acts[k] === 'hidden' : (P.acts[k] && P.acts[k] !== 'hidden'))), 'GARAGETAPS ' + nm + ': the tabs are there to tap (' + TABS.filter(k => !wsHid(k)).join(', ') + ')' + (TABS.some(wsHid) ? ', the Workshop\'s hidden (' + TABS.filter(wsHid).join(', ') + ')' : ''), JSON.stringify(P.acts));
   // (the phone's editor shows no parts tree and no rail beside its rows: those two are asked of the desktop)
   ok((P.bar || []).length >= 4 && P.rows >= 3 && (nm === 'phone' || ((P.rail || []).length >= 2 && P.treeNodes >= 2)),
     'GARAGETAPS ' + nm + ': the probe found the bar, the rail, the tree and the rows', 'bar ' + JSON.stringify(P.bar) + ', rail ' + JSON.stringify(P.rail) + ', tree ' + P.treeNodes + ', rows ' + P.rows);

@@ -118,7 +118,12 @@
     // wheels through the skis' cutouts). Unset (null) the skis follow the surface under the mains; the first press takes
     // them from where they are (the solver's out.ski, skiFrom), then UP <-> DOWN. Inert on every other build
     { id: 'ski', kind: 'step', ctl: 'ski', label: 'wheel-skis', group: 'flying',
-      hint: 'UP (on the wheels) · DOWN (on the skis) - wheel-skis only', keys: { key: 'Digit0' } },
+      hint: 'UP (on the wheels) · DOWN (on the skis) - wheel-skis only', keys: { key: 'Digit0' }, sw: { on: 'skiDown', off: 'skiUp' } },
+    // A0-SKIS (22 Dec, WS-247's third report: 'the keyboard/HOTAS bindings'): SET, NOT TOGGLE, for a HOTAS - a push button
+    // for DOWN and another for UP, and a maintained switch bound to the selector above fires DOWN on its ON end and UP on its
+    // OFF end (`sw`): a two-position toggle on the Warthog's base IS the selector, never out of step with it
+    { id: 'skiDown', kind: 'step', ctl: null, label: 'wheel-skis DOWN', group: 'ground', pg: 'gearBrakes', hint: 'sets them down (a push button) - wheel-skis only', keys: null },
+    { id: 'skiUp', kind: 'step', ctl: null, label: 'wheel-skis UP', group: 'ground', pg: 'gearBrakes', hint: 'sets them up, on the wheels (a push button) - wheel-skis only', keys: null },
     // WATER TANKS (the user 15 Nov: "they will have a release mechanism, and a particle animation when it releases"):
     // the dump valve, OPEN <-> CLOSED - the sim drains every water tank through its outlet while it is open (ctl.dump,
     // a key only a build with water carries: inert on any other, as the gear handle on a fixed gear)
@@ -510,6 +515,11 @@
     let boundCodes = {};           // code → true, for preventDefault
     const held = {};               // code → true while down
     const heldSince = {};          // code → t of the press
+    // A0-SKIS (22 Dec, WS-247's third report: 'the keyboard bindings'): A TAP SHORTER THAN A FRAME. A key pressed and let go
+    // between two updates was never seen held - the step never fired: on the 1060 at 15-20 fps (a frame 50-66 ms) or in a
+    // hitch, a quick tap of 0 (the skis), 9 (the gear), F / G (the flaps) did nothing. A press is latched here until the next
+    // update has read it: a STEP reads it as one press (the axes and the held buttons keep reading `held` alone)
+    const tapped = {};             // code → true from its keydown until the next update
     const repeatAt = {};           // action id → next repeat time
     let t = 0;                     // input time, advanced by update(dt)
     let touchedAt = -1e9;
@@ -569,7 +579,7 @@
           bindKey(listening, code);
           return true;
         }
-        if (!held[code]) { held[code] = true; heldSince[code] = t; touchedAt = t; }
+        if (!held[code]) { held[code] = true; heldSince[code] = t; touchedAt = t; tapped[code] = true; }
       } else {
         delete held[code]; delete heldSince[code];
       }
@@ -896,7 +906,7 @@
           let digital = false, analog = 0;
           for (const b of list) {
             let on = false;
-            if (b.type === 'key') on = !!held[b.code];
+            if (b.type === 'key') on = !!held[b.code] || (a.kind === 'step' && !!tapped[b.code]);   // (A0-SKIS: the tap's latch)
             else if (b.type === 'button') on = !!rawBtn(b.dev, b.index);
             else if (b.type === 'hat') { const r = rawAxis(b.dev, b.index); on = r !== null && Math.abs(r - b.at) < 0.1; }
             else if (b.type === 'axis') {
@@ -941,6 +951,7 @@
           }
         }
       }
+      for (const k in tapped) delete tapped[k];   // (A0-SKIS: each latched tap read once)
       while (fireQ.length) { const id = fireQ.shift(); if (ACTIONS.some(a => a.id === id)) { firedNow.push(id); touchedAt = t; } }
       // the steps this module consumes itself
       for (const id of firedNow) {
@@ -957,8 +968,14 @@
         else if (id === 'waterRudder') wr = wr === null ? 0 : wr === 0 ? 1 : null;   // AUTO -> UP -> DOWN -> AUTO
         else if (id === 'twLock') twLock = twLock ? 0 : 1;                              // G3800: IN <-> OUT
         else if (id === 'gear') gearH = gearH === 0 ? 1 : 0;                           // RETRACT-1: UP <-> DOWN
-        else if (id === 'ski') { let p = null; try { p = skiPosFn ? skiPosFn() : null; } catch (e) {}   // SKIS: UP <-> DOWN
-          skiH = skiH === 1 ? 0 : skiH === 0 ? 1 : (typeof p === 'number' && p > 0.5 ? 0 : 1); }
+        // SKIS: UP <-> DOWN FROM WHERE THEY ARE ASKED TO BE (A0-SKIS 22 Dec, WS-247's third report): the aeroplane's own selector
+        // (app.js skiFrom: ctl.ski when set, else the skis' place) - never this hand's last value alone: under the autopilot the
+        // pilot moves the skis itself (it taxis on its wheels, lowers them at the hold), and a press that flipped the stale hand
+        // asked for what the skis were already doing - 'I press and nothing happens'. No aeroplane to read: the hand's own flip
+        else if (id === 'ski') { let p = null; try { p = skiPosFn ? skiPosFn() : null; } catch (e) {}
+          const cur = typeof p === 'number' ? (p > 0.5 ? 1 : 0) : skiH; skiH = cur === 1 ? 0 : 1; }
+        else if (id === 'skiDown') skiH = 1;                                          // A0-SKIS: the HOTAS's set steps
+        else if (id === 'skiUp') skiH = 0;
         else if (id === 'dump') dumpH = dumpH ? 0 : 1;                                 // WATER TANKS: OPEN <-> CLOSED
         else if (id === 'brkOut') abH = Math.min(1, Math.round((abH + 0.2) * 100) / 100);   // AIRBRAKES: a fifth out
         else if (id === 'brkIn') abH = Math.max(0, Math.round((abH - 0.2) * 100) / 100);    // AIRBRAKES: a fifth in
