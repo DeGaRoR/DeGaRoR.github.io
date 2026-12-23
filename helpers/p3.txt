@@ -85,3 +85,5 @@ JOB reds-ls4ab-1: ref=7c0f510c04d519a6f3e7b7b07a10722601e8bed5  FIRST: git fetch
    cp ci/reds-ls4ab/ab.sh /tmp/ab.sh && OUT=ci/reds-ls4ab-1 bash /tmp/ab.sh
    (~10 min: _arch_check --only=ls4 on 30bc6dbc9 and bf0d329b7b, each built.) Out claude/ci-results-reds-ls4ab-1.
 In each summary.txt also give the GATE line(s) and every FAIL row word for word from the logs the script wrote (joinparity.log, pod.log; ls4_A.log, ls4_B.log).
+
+=== ROUND 7 WITHDRAWN (10:0xZ): reds-cf-1 and reds-ls4ab-1 went back to WORKER-3's box. Do NOTHING more; if you read this, end your turn.
