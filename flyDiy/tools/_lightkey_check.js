@@ -8,10 +8,11 @@
 // GL (tools/_fake_gl.js), two scenes with the two light layouts, the same materials made afresh in each:
 //   1. THE VENDOR CARRIES THE PATCH: the bundle holds the light-macro test and the renderer's switch; the patch applies
 //      once to the npm module and refuses a second time (when node_modules is there - FLYDIY_NODE_MODULES or ../node_modules).
-//   2. ON (the default): the light-free materials (a lights:false ShaderMaterial, MeshBasic with a map, a Sprite, Points,
-//      a Line, a fogged ShaderMaterial) link NOTHING in the second scene; the lit ones (MeshStandard, a lights:true
-//      ShaderMaterial) and the TRAPS (a lights:false ShaderMaterial that includes the light chunk, a MeshBasic whose
-//      onBeforeCompile includes it) link again, each keyed on the scene's counts.
+//   2. ON (the default): the light-free materials (a lights:false ShaderMaterial, a Sprite, a fogged ShaderMaterial) link
+//      NOTHING in the second scene; the lit ones (MeshStandard, a lights:true ShaderMaterial), the built-ins whose text
+//      really does read a count (MeshBasic, Points, Line: r186's worldpos_vertex names NUM_SPOT_LIGHT_COORDS and
+//      USE_SHADOWMAP - the patch keeps them keyed, rightly) and the TRAPS (a lights:false ShaderMaterial naming a light
+//      macro, an unlit material whose onBeforeCompile does) link again, each keyed on the scene's counts.
 //   3. OFF (renderer.lightFreeKeys = false, ?lightkey=0): every one links again - three as shipped (the gate sees the fault).
 //   4. NOTHING DRAWN CHANGES: every material's program text ON is byte for byte its text OFF, in both scenes - but for the
 //      light-free ones in the scene with a shadow map (the shed), whose ON text lacks the prefix's two shadow-map #define
@@ -31,8 +32,8 @@ const ok = (c, msg, extra) => { console.log((c ? '  ok   ' : '  FAIL ') + msg + 
 console.log('GATE LIGHTKEY');
 
 // ---- the two light layouts and the material zoo ------------------------------------------------------------------
-const FREE = ['shader', 'basicMap', 'sprite', 'points', 'line', 'shaderFog'];
-const KEYED = ['standard', 'shaderLit', 'trapInclude', 'trapHook'];
+const FREE = ['shader', 'sprite', 'shaderFog'];
+const KEYED = ['standard', 'shaderLit', 'basicMap', 'points', 'line', 'trapInclude', 'trapHook'];
 function zoo(THREE) {
   const tex = new THREE.Texture(); tex.image = { width: 4, height: 4 };
   const vs = 'varying vec2 vUv;\nvoid main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
@@ -74,8 +75,9 @@ function worldLights(THREE, sc) {
 function run(lightFree) {
   const B = boot(), { THREE, renderer, links } = B;
   if (!lightFree) renderer.lightFreeKeys = false;
-  const gl = renderer.getContext(), textOf = new Map(), lp = gl.linkProgram;
-  gl.linkProgram = p => { const r = lp(p); textOf.set(p, links[links.length - 1]); return r; };
+  // a program's text: three makes its programs (renderer.info.programs) in the order the recording GL links them, one link
+  // each (the fake GL is a Proxy: its functions cannot be wrapped from outside)
+  const textOf = new Map(), mapTexts = () => { const P = renderer.info.programs; if (P.length !== links.length) throw Error('programs ' + P.length + ' != links ' + links.length); P.forEach((p, i) => textOf.set(p, links[i])); };
   const Z = zoo(THREE), cam = new THREE.PerspectiveCamera(60, 1, 0.1, 1000); cam.position.set(0, 2, 8); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
   const box = new THREE.BoxGeometry(), out = { links: {}, text: {}, key: {} };
   const objOf = (name, m) => {
@@ -90,11 +92,11 @@ function run(lightFree) {
     for (const name of FREE.concat(KEYED)) { mats[name] = Z[name](); sc.add(objOf(name, mats[name])); }
     sc.updateMatrixWorld(true);
     const n0 = links.length;
-    renderer.compile(sc, cam);
+    renderer.compile(sc, cam); mapTexts();
     out.links[phase] = links.slice(n0);
     for (const name in mats) {
       const pp = renderer.properties.get(mats[name]), prog = pp && pp.currentProgram;
-      const L = prog && textOf.get(prog.program);
+      const L = prog && textOf.get(prog);
       out.text[phase + ':' + name] = L ? L.vs + '\n//----\n' + L.fs : null;
       out.key[phase + ':' + name] = prog ? prog.cacheKey : null;
     }
