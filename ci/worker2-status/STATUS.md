@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-23 16:57Z
+# WORKER-2 status, 2026-12-23 17:30Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **reds-ws582-1/A**, started 15:35Z
+- **reds-ws582-1/A**, started 17:30Z
 - **zones-full-1/L04**, started 16:55Z
 
 ## Waiting beside the queue (side worktrees)
@@ -847,6 +847,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - HELPER-D notes: (1) ws553-a5's 15 result commits 10:08-16:47 went out with EMPTY messages (no subject, no attribution: its drivers lacked the footer variable); files right; no history rewritten; d969943fd on top restores the subject and both attribution lines; footer now set inside every runner. (2) zones-full-1-d started ~16:57: c383342fa checked, built (exit 0, not committed), all L13-L22 gate ids known on the ref (no ENV); one line at a time, --jobs=2, timeout 6000; reports after L15, L18, L22
 - ws565-g1 DONE (HELPER-A): claude/ci-results-ws565-g1 0aed5a9f7. p 94de2e1c1 PASS 3 / FAIL 6 / NV 0; m 30bc6dbc9 PASS 3 / FAIL 6 / NV 0; same gate verdicts. New on p: none in substance (ALTIPORT metal Cessna tw_ski/tw_skia 'broke up' fails both, numbers differ). Fixed by p: ARCHETYPES Caravan-alike ('circuit completes - null', 'full stop inside 700 s - FINAL at 700 s'). Same on both: ARCHETYPES Archaeopteryx/LS4, TAKEOFF cub East Point, ALTIPORT 7, TAILWHEEL down&out, APSMOOTH 5, PILOTMATRIX 6 regressed. NINESTRIPS, APPROACH not gate ids (not run)
 - zones-full-1 split again: L09-L12 to HELPER-A at 16:57 as job zones-full-1-a, out claude/ci-results-zones-full-1-a. Now: WORKER-2 L01-L08 (L04 running) + DERIVED by shard + master side; HELPER-A L09-L12; HELPER-D L13-L22
+- reds-ws582-1 try 1 STOPPED 17:30, NO VERDICT: page_birth.js (--jobs 2) printed 1 spec at 15:42 (twinBush 380 s) then nothing for 1 h 47 min; killed my page_birth + its Chromium; partials pushed 8f922ecc8. Retry STARTED 17:30: part A = page birth capped 1800 s (once more at --jobs 1, cap 2400 s, if cut) + diffs; parts B, C, D = the 40 A/Bs (3+3+2 cards) and D the page births flown + END 0
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
