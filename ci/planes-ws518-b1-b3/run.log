@@ -3611,3 +3611,743 @@ cmd (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build
 [run_gates] 5/15 jobs done · running TAXICLEAR/1 210 s, TAXICLEAR/2 80 s
 [run_gates] 5/15 jobs done · running TAXICLEAR/1 240 s, TAXICLEAR/2 110 s
 [run_gates] 6/15 jobs done · running TAXICLEAR/2 140 s, TAXICLEAR/3 21 s
+[run_gates] 6/15 jobs done · running TAXICLEAR/2 170 s, TAXICLEAR/3 51 s
+[run_gates] 6/15 jobs done · running TAXICLEAR/2 200 s, TAXICLEAR/3 81 s
+[run_gates] 6/15 jobs done · running TAXICLEAR/2 231 s, TAXICLEAR/3 111 s
+[run_gates] 6/15 jobs done · running TAXICLEAR/2 261 s, TAXICLEAR/3 141 s
+[run_gates] 6/15 jobs done · running TAXICLEAR/2 291 s, TAXICLEAR/3 171 s
+[run_gates] 7/15 jobs done · running TAXICLEAR/3 201 s, TAILSKIN 20 s
+[run_gates] 7/15 jobs done · running TAXICLEAR/3 231 s, TAILSKIN 50 s
+[run_gates] 7/15 jobs done · running TAXICLEAR/3 261 s, TAILSKIN 80 s
+[run_gates] 7/15 jobs done · running TAXICLEAR/3 291 s, TAILSKIN 111 s
+[run_gates] 7/15 jobs done · running TAXICLEAR/3 321 s, TAILSKIN 141 s
+[run_gates] 8/15 jobs done · running TAXICLEAR/3 351 s, STICKERFIT 17 s
+[run_gates] 8/15 jobs done · running TAXICLEAR/3 381 s, STICKERFIT 47 s
+[run_gates] 8/15 jobs done · running TAXICLEAR/3 411 s, STICKERFIT 77 s
+[run_gates] 8/15 jobs done · running TAXICLEAR/3 441 s, STICKERFIT 107 s
+[run_gates] 8/15 jobs done · running TAXICLEAR/3 471 s, STICKERFIT 137 s
+[run_gates] 8/15 jobs done · running TAXICLEAR/3 501 s, STICKERFIT 167 s
+=== TAXICLEAR ===
+--- shard 0/4 (286.8 s) ---
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Cessna 172 (F-HCSN): not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  11a the Cessna 172 (F-HCSN) 360 turn-around plans, the tightest -1.25 m over its need (w11 end1 -150 m the Cessna 172 (F-HCSN))
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 45 s
+GATE TAXICLEAR: FAIL (9)
+[stderr]
+SHARD 0/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 1/4 (249.3 s) ---
+Jolene: 525 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 0 (), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 11 (aaaaaaaaaaa), w8 12 (aaaaaaarrrrr), w1 4 (saar), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaarrrrrr), w12 0 (), w13 12 (aaaaarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 3 (rrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (), w20 12 (aaaarrrrrrrr), w21 12 (aaaaaarrrrrr), w22 0 (), w23 12 (rrrrrrrrrrrr), w24 1 (r); 51211 rows in 2.7 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 1/4] in 234 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 2/4 (300.2 s) ---
+KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 61 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   360 turn-around plans, the tightest 2.14 m over its need (tw_ski end1 -25 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 99 s, the wing 5.56 m off (prop ob:tw_o19 at (314.7, -7809.3) in TAXI, t 70 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 2/4] in 123 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 2/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 3/4 (506.1 s) ---
+the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        360 turn-around plans, the tightest 3.34 m over its need (tw_ski end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: airborne at 71 s, the wing 5.10 m off (prop ob:tw_o19 at (314.0, -7808.6) in TAXI, t 40 s), 0 contacts | 
+  11 the turn-around [shard 3/4] in 447 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: PASS
+[stderr]
+SHARD 3/4: 4 of 16 heavy jobs
+=== PROFILE ===
+GATE PROFILE - the climb on speed, the planned vertical profile, the rough perception of obstacles
+1 THE CLIMB (HOME, calm; off the wheels to 15 m, then from 15 m to the end of CLIMB)
+  PASS  1 jodel: off the wheels to the screen height (15 m) never under 1.1 Vs - min 1.23 Vs (22.4 m/s)
+  PASS  1 jodel: the climb (from 15 m) never under 1.3 Vs in the flap flown - min 1.42 Vs (25.9 m/s, LIFTOFF 29.8 s), Vs 19, Vy 26.3
+  PASS  1 jodel: the attitude never over the type's cap - max 10.4 deg, cap 18.8
+  PASS  1 jodel: the settled climb attitude inside 2..16 deg - 9.7 deg at 28.9 m/s
+  PASS  1 cub: off the wheels to the screen height (15 m) never under 1.1 Vs - min 1.2 Vs (18.6 m/s)
+  PASS  1 cub: the climb (from 15 m) never under 1.3 Vs in the flap flown - min 1.42 Vs (21.9 m/s, CLIMB 24.2 s), Vs 16, Vy 22.5
+  PASS  1 cub: the attitude never over the type's cap - max 6.3 deg, cap 14.7
+  PASS  1 cub: the settled climb attitude inside 2..16 deg - 5.3 deg at 24.7 m/s
+  PASS  1 cessnaMetal: off the wheels to the screen height (15 m) never under 1.1 Vs - min 1.16 Vs (28.8 m/s)
+  PASS  1 cessnaMetal: the climb (from 15 m) never under 1.3 Vs in the flap flown - min 1.36 Vs (35.1 m/s, CLIMB 43.9 s), Vs 25.8, Vy 36.4
+  PASS  1 cessnaMetal: the attitude never over the type's cap - max 8.1 deg, cap 15.8
+  PASS  1 cessnaMetal: the settled climb attitude inside 2..16 deg - 7 deg at 40 m/s
+2 THE MOUNTAIN TRIP (Jolene, HOME -> Jumbo Mine, 17 km over the 631 m ridge)
+  PASS  2 cessnaMetal: a planned profile on the enroute leg - cruise 791 m, top of climb 8265 m, top of descent 14737 m of 18322 m, plan clears -21 m, climb-limited at 6074 m
+  PASS  2 cessnaMetal: altitude reversals in the cruise near zero - 1 in 403 s (0.15 / min); the reactive guard fired 1x
+  PASS  2 cessnaMetal: the terrain under the aeroplane >= the plan's clearance from the top of climb to the top of descent - 364 m (hClear 130)
+  PASS  2 cessnaMetal: ... and >= the arrival's 2 hSafe after it - 616 m (46)
+  PASS  2 cessnaMetal: landed at Jumbo Mine - completed
+  PASS  2 jodel: a planned profile on the enroute leg - cruise 682 m, top of climb 7077 m, top of descent 15949 m of 17344 m, plan clears 116 m
+  PASS  2 jodel: altitude reversals in the cruise near zero - 1 in 530 s (0.11 / min); the reactive guard fired 0x
+  PASS  2 jodel: the terrain under the aeroplane >= the plan's clearance from the top of climb to the top of descent - 161 m (hClear 130)
+  PASS  2 jodel: ... and >= the arrival's 2 hSafe after it - 196 m (40)
+3 AN APPROACH OVER TREES (Jolene 'today', East Point Clearing, the Cub's circuit to a stop)
+  PASS  3 the Cub flies East Point's circuit (airborne >= 30 m) to a stop and touches no tree - STOPPED at 256 s, highest 282.4 m over the ground, completed, 0 contacts, nearest node to a cylinder 68.3 m; 0 go-arounds; vx-climb@32.9
+  PASS  3 on final the lowest node >= 10 m over every tree top within 15 m of the track - 63.4 m (610 m before the threshold); the approach {"technique":"short","gs":0.099,"reqGs":0.046,"aimIn":10,"displaced":null}
+(458 s)
+GATE PROFILE: PASS
+=== ROLLSND ===
+THE SHOT'S PHASES (the club shed, the garage's own framing: the app's front shot), seconds:
+    the user's Cub (A-65)                start 2.10 + check 3.30 + roll 5.59 = 10.99  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Jodel D112 (A-65)                start 2.10 + check 3.30 + roll 5.39 = 10.79  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Cessna 172 (flat four 5.9 L)     start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 229 rpm, idle 686, the roll's 0.14 throttle 1056 rpm)
+    the twin-582 (two Rotax 582)         start 4.30 + check 3.30 + roll 5.55 = 13.15  (2 engines, crank 290 rpm, idle 1820, the roll's 0.14 throttle 2803 rpm)
+    a turboprop (the metal Cessna on a PT6A-114A) start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 250 rpm, idle 1900, the roll's 0.14 throttle 1900 rpm)
+  20 / 20 mutations caught; 75.4 s
+GATE ROLLSND: PASS
+=== TAILSKIN ===
+ok   Piper Cub (cub_2026-09-20_corrected.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Jodel D112 (jodel_2026-09-20_corrected.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Chinook (chinook_modified_2026-12-04.json): 4 tail skin(s) finSkin:aluFabric finRud:aluFabric stabSkin:aluFabric stabElev:aluFabric
+  ok   Stearman-alike (stearman_2026-10.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Tiger Moth-alike (tigermoth_2026-10.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Camel-alike (camel_2026-10.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   DC-3-alike (dc3_2026-10.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   PA-18 on floats (pa18_floats_2026-10-23.json): 5 tail skin(s) finSkin:steel finRud:steel finVentral:steel stabSkin:steel stabElev:steel
+  ok   Super Petrel LS (superpetrel_V4_2.json): 4 tail skin(s) finSkin:aluFabric finRud:aluFabric stabSkin:aluFabric stabElev:aluFabric
+  ok   Ruckus Solo 103 (ruckus_std_2026-11-09.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   Ruckus Back-Country (ruckus_2026-11-09.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   Carbon Cub SS (carbon_cub_ss.json): 4 tail skin(s) finSkin:fabricAlu finRud:fabricAlu stabSkin:fabricAlu stabElev:fabricAlu
+  ok   Cessna 172 (cessna172r_2026-11-08.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Electric trainer (electric_trainer.json): 5 tail skin(s) finSkin:glass finRud:glass finVentral:glass stabSkin:glass stabElev:glass
+  ok   Cessna 172 floats (career) (cessnaFloatsWOrks.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   Rufus (rufus_2026-10-18_certified.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Client Cub (cub_2026-09-20.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Twin busher floats 4b (Twin_busher_floats_4b.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   STOL Cub (stol_cub_showcase.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   ugly bi (ugly_bi.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   mosquito (mosquito.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   pusherLight (build_v8_pusher_2026-09-11.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   twinBoomFail (flydiy-build (4).json): 5 tail skin(s) finSkin:steel finRud:steel finVentral:steel stabSkin:steel stabElev:steel
+  ok   B-ITES (B-ITES.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Ultralight twin on floats (build_v7_ultralight_2026-09-05_floats.json): 5 tail skin(s) finSkin:steel finRud:steel finVentral:steel stabSkin:steel stabElev:steel
+  ok   Pawnee (pawnee (1).json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   sailPlane (sailPlane.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   Archaeopteryx-alike (archaeopteryx_2026-11-10.json): 4 tail skin(s) finSkin:dtube finRud:dtube stabSkin:dtube stabElev:dtube
+  ok   PC-6 Turbo Porter (pc6_drafting_2026-11-11.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   PC-6 on Wiplines (pc6_floats_2026-11-13.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   LS4-alike (ls4_2026-11.json): 4 tail skin(s) finSkin:glass finRud:glass stabSkin:glass stabElev:glass
+  ok   Beaver (beaver_2026-12-04.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Christen Eagle (christen_eagle_2026-12-04.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Lazair (lazair_2026-12-04.json): 2 tail skin(s) stabSkin:aluFabric stabElev:aluFabric
+  ok   Mini-Max (minimax_2026-12-04.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Spitfire (WIP) (spitfire_wip_2026-12-04.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Chinook STOL (chinook_stol_2026-12-04.json): 4 tail skin(s) finSkin:aluFabric finRud:aluFabric stabSkin:aluFabric stabElev:aluFabric
+  ok   Garage Touring Prototype (garage_touring_prototype_2026-12-04.json): 4 tail skin(s) finSkin:glass finRud:glass stabSkin:glass stabElev:glass
+  ok   PA-28 Cherokee (pa28_cherokee_2026-12-04.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Pipistrel Starter (pipistrel_starter_2026-12-04.json): 4 tail skin(s) finSkin:glass finRud:glass stabSkin:glass stabElev:glass
+  ok   Risen (risen_2026-12-04.json): 2 tail skin(s) stabSkin:carbon stabElev:carbon
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Dart 20 (blue_plane_2026-12-20.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   Dart 40 (blue_plane_4_2026-12-20.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   The Bee (the_bee_2026-12-21.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Baron (baron_2026-12-20.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  MEMBER: 46 cards, 189 tail skins; the alloy stab's member print 0.0011,0.03,0.12,0.3 (the wing's 0.0011,0.03,0.12,0.3)
+GATE TAILSKIN: PASS
+=== STICKERFIT ===
+ok   Piper Cub (cub_2026-09-20_corrected.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Jodel D112 (jodel_2026-09-20_corrected.json): 1360 fin faces (fin -0.05-1.39 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Chinook (chinook_modified_2026-12-04.json): 1248 fin faces (fin -0.05-1.42 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Stearman-alike (stearman_2026-10.json): 1344 fin faces (fin -0.11-1.38 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Tiger Moth-alike (tigermoth_2026-10.json): 1376 fin faces (fin 0.02-1.34 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Camel-alike (camel_2026-10.json): 1376 fin faces (fin -0.05-0.92 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   DC-3-alike (dc3_2026-10.json): 1760 fin faces (fin 0.35-3.60 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PA-18 on floats (pa18_floats_2026-10-23.json): 1744 fin faces (fin -0.36-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Super Petrel LS (superpetrel_V4_2.json): 1328 fin faces (fin 0.27-1.85 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ruckus Solo 103 (ruckus_std_2026-11-09.json): 1232 fin faces (fin -0.20-0.78 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ruckus Back-Country (ruckus_2026-11-09.json): 1232 fin faces (fin -0.20-0.78 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Carbon Cub SS (carbon_cub_ss.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Cessna 172 (cessna172r_2026-11-08.json): 1968 fin faces (fin 0.21-1.95 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Electric trainer (electric_trainer.json): 1536 fin faces (fin -0.23-1.11 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Cessna 172 floats (career) (cessnaFloatsWOrks.json): 2272 fin faces (fin -0.71-1.23 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Rufus (rufus_2026-10-18_certified.json): 1232 fin faces (fin -0.30-1.08 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Client Cub (cub_2026-09-20.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Twin busher floats 4b (Twin_busher_floats_4b.json): 2976 fin faces (fin 0.19-1.77 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   STOL Cub (stol_cub_showcase.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   ugly bi (ugly_bi.json): 1360 fin faces (fin -0.06-1.54 m up), 0 fin marking(s), nose; cells:rows x cols 1:nose 2:nose
+  ok   mosquito (mosquito.json): 1488 fin faces (fin -0.06-1.18 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   pusherLight (build_v8_pusher_2026-09-11.json): 1232 fin faces (fin -0.45-0.79 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   twinBoomFail (flydiy-build (4).json): 4256 fin faces (fin -0.12-1.17 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   B-ITES (B-ITES.json): 1872 fin faces (fin -0.06-1.36 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ultralight twin on floats (build_v7_ultralight_2026-09-05_floats.json): 1488 fin faces (fin -0.72-1.08 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Pawnee (pawnee (1).json): 1872 fin faces (fin -0.38-1.27 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   sailPlane (sailPlane.json): 1872 fin faces (fin -0.05-1.17 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Archaeopteryx-alike (archaeopteryx_2026-11-10.json): 1376 fin faces (fin 0.50-2.37 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PC-6 Turbo Porter (pc6_drafting_2026-11-11.json): 1888 fin faces (fin -0.36-2.35 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PC-6 on Wiplines (pc6_floats_2026-11-13.json): 2400 fin faces (fin -0.84-2.35 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   LS4-alike (ls4_2026-11.json): 1328 fin faces (fin 0.06-1.14 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Beaver (beaver_2026-12-04.json): 2016 fin faces (fin -0.12-2.42 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Christen Eagle (christen_eagle_2026-12-04.json): 1328 fin faces (fin -0.31-0.67 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Lazair (lazair_2026-12-04.json): 0 fin faces (no fin span), 1 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Mini-Max (minimax_2026-12-04.json): 1248 fin faces (fin 0.20-1.42 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Spitfire (WIP) (spitfire_wip_2026-12-04.json): 1328 fin faces (fin -0.29-1.47 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Chinook STOL (chinook_stol_2026-12-04.json): 1376 fin faces (fin -0.07-1.55 m up), 2 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Garage Touring Prototype (garage_touring_prototype_2026-12-04.json): 1360 fin faces (fin -0.06-1.52 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PA-28 Cherokee (pa28_cherokee_2026-12-04.json): 1248 fin faces (fin 0.34-1.67 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Pipistrel Starter (pipistrel_starter_2026-12-04.json): 1872 fin faces (fin -0.06-1.25 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Risen (risen_2026-12-04.json): 0 fin faces (no fin span), 0 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 2000 fin faces (fin 0.20-1.99 m up), 1 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Dart 20 (blue_plane_2026-12-20.json): 3168 fin faces (fin -0.35-1.16 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Dart 40 (blue_plane_4_2026-12-20.json): 3168 fin faces (fin -0.32-1.18 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   The Bee (the_bee_2026-12-21.json): 1328 fin faces (fin -0.06-1.75 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Baron (baron_2026-12-20.json): 1248 fin faces (fin 0.34-1.67 m up), 2 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  FIT: 46 cards, 46 with every cell on the fin; FULL: 46 at 120 mm for every count
+GATE STICKERFIT: PASS
+[run_gates] 10/15 jobs done · running SIMWORKER 25 s, QSCUT 10 s
+=== QSCUT ===
+GATE QSCUT - quickshot --cut side draws the Cub's pilot, seats, controls and dash whole
+  ok   quickshot exits 0 (0)
+  ok   the cut is reported: cut side: 117375 whole tris (the cabin: crew, seats, controls, panel, the sheet's dash), 107674 kept of 206702 clipped, 4544 section edges
+  ok   the pilot (edCrew) drawn whole: 1 meshes
+  ok   the seats (edSeat) drawn whole: 6 meshes
+  ok   the controls (edCtl) drawn whole: 61 meshes
+  ok   the panel (edPanel) drawn whole: 209 meshes
+  ok   the sheet's dash drawn whole: 1672 tris
+  ok   the rest clipped on the plane: 107674 kept of 206702
+  ok   the section line: 4544 edges
+  ok   the side picture written (7967 bytes)
+GATE QSCUT: PASS
+=== PROPCLEAR ===
+GATE PROPCLEAR: 38 cards, each disc >= 0.1 m over the ground braked at rest
+ok   cub            disc 0.478 m over the ground, pitch 7.2 deg; needs >= 0.1
+ok   pietenpol      disc 0.277 m over the ground, pitch 5.3 deg; needs >= 0.1
+ok   tigermoth      disc 0.737 m over the ground, pitch 8.8 deg; needs >= 0.1
+ok   stearman       disc 0.469 m over the ground, pitch 8.3 deg; needs >= 0.1
+ok   camel          disc 0.333 m over the ground, pitch 13.0 deg; needs >= 0.1
+ok   pittsAlike     disc -0.652 m over the ground, pitch -33.0 deg, struck (stoppage); PINNED at -0.67 (noses over under the brakes in this rig - WS-335)
+ok   sesqui         disc 0.211 m over the ground, pitch 4.7 deg; needs >= 0.1
+ok   jodel          disc 0.462 m over the ground, pitch 9.6 deg; needs >= 0.1
+ok   c172           disc 0.336 m over the ground, pitch -1.0 deg; needs >= 0.1
+ok   chinook        disc 0.388 m over the ground, pitch 2.0 deg; needs >= 0.1
+ok   caravan        disc -0.312 m over the ground, pitch -2.1 deg, struck (separation); PINNED at -0.32 (struck in the settle (separation) - WS-335)
+ok   rv             disc 0.154 m over the ground, pitch -1.9 deg; needs >= 0.1
+ok   spitfire       disc -0.865 m over the ground, pitch -25.6 deg, struck (stoppage); PINNED at -0.89 (WIP card: its gear lands with the Spitfire match (REF_MATCH s10) - WS-335)
+  --   roadster       a car (CAR-1, no propeller): not this row
+ok   savannah       disc 0.427 m over the ground, pitch 7.4 deg; needs >= 0.1
+ok   ul1            disc 0.337 m over the ground, pitch 8.7 deg; needs >= 0.1
+  --   floatplane     on floats (the water): not this row
+ok   pusherPod      disc 0.517 m over the ground, pitch 0.7 deg; needs >= 0.1
+ok   motorglider    disc 0.306 m over the ground, pitch 5.5 deg; needs >= 0.1
+ok   radial         disc 0.241 m over the ground, pitch 5.6 deg; needs >= 0.1
+ok   etrainer       disc 0.127 m over the ground, pitch -3.6 deg; needs >= 0.1
+ok   ttail          disc 0.122 m over the ground, pitch -3.6 deg; needs >= 0.1
+ok   vtail          disc 0.112 m over the ground, pitch -2.3 deg; needs >= 0.1
+ok   mw5            disc 0.567 m over the ground, pitch 18.4 deg; needs >= 0.1
+ok   archaeopteryx  disc 0.100 m over the ground, pitch -7.1 deg; needs >= 0.1
+ok   ls4            disc -0.289 m over the ground, pitch 4.2 deg; PINNED at -0.3 (folding prop not modelled, garage gap (A0) - WS-335)
+ok   da62           disc -0.121 / -0.120 m over the ground, pitch -2.6 deg, struck (bent / bent); PINNED at -0.13 (the wing engines' discs (WS-335))
+ok   twinBush       disc 0.937 / 0.934 m over the ground, pitch -1.9 deg; needs >= 0.1
+ok   skymaster      disc 0.439 / -0.028 m over the ground, pitch 8.3 deg; PINNED at -0.03 (the rear (pusher) disc, three-point - WS-335)
+ok   p38            disc 0.298 / 0.298 m over the ground, pitch 12.8 deg; needs >= 0.1
+ok   pushPull       disc 0.133 / 0.280 m over the ground, pitch -1.4 deg; needs >= 0.1
+ok   trimotor       disc 0.144 / 0.436 / 0.434 m over the ground, pitch -3.1 deg; needs >= 0.1
+ok   fourEngine     disc 0.324 / 0.323 / 0.412 / 0.408 m over the ground, pitch -3.0 deg; needs >= 0.1
+ok   beaver         disc 0.245 m over the ground, pitch 6.9 deg; needs >= 0.22 (its type's three-point clearance)
+ok   metal          disc 0.300 m over the ground, pitch 1.1 deg; needs >= 0.1
+  --   floats         on floats (the water): not this row
+  --   twinFloats     on floats (the water): not this row
+  --   petrel         on floats (the water): not this row
+GATE PROPCLEAR: PASS
+[run_gates] 14/15 jobs done · running SIMWORKER 55 s
+=== SIMWORKER ===
+0 THE ROUTE (the worker's divert on the page)
+  ok   the worker's divert is the page's route (the world's own aerodromes: Jumbo Mine Street -> Strip 13); the same ids twice leave a page setTo alone; an unknown id changes nothing
+  ok   the mirror copies it every snapshot (route still out of the field merge), the host sends the two ids every snapshot
+1 THE BLOB (simHostSource in a worker-like global)
+  ok   the Blob imports sim_host.js and the built core by URL next to the page, versioned (src/viewer/sim_host.js?v=B1, tools/flight_core.js?v=c0re)
+  ok   the Blob's host flies 120 steps of the analytic world to the page's bits
+1b THE STALL (the Blob's host on a fake clock: a 60 Hz page, a 60 s freeze, the page back)
+  at the freeze: step 359, 2.064 m/s (60 s of that is 124 m); held after 15 steps, 0.525 m on; the page back: 58 steps in its first second (at most 1 a turn), stalls 1, 59.767 s let go
+  ok   a 60 s page freeze: the host HOLDS 250 ms past the last beat (15 steps), the aeroplane 0.525 m from where the page last drew it (< 3; 124 m unheld)
+  ok   the page back: the flight goes on from where it held at real time (58 steps in the first second, at most 1 a turn) - the 59.767 s lost not owed, no teleport
+the page's world (the whole boot): 6521 ms
+2 LOCKSTEP (600 steps a build, Jolene + premises, HOME's stand)
+  the host: init 6190 ms, the trimmed boot 79.0 MiB
+  ok   stock: the host's aeroplane is the page's (97:cc32d81a, 97 nodes, 70 substeps)
+  ok   stock: every step's FNV(p, v) equal, 0..600 (final 5eae9614, page 3900 ms)
+  ok   stock: the view's p at the newest snapshot is the page's, bit for bit
+  ok   stock: cgPos / cgVel / totalM are the solver's (-147.297, 31.592, 586.648; 497.25 kg)
+  ok   stock: axes and bodyOrigin are the solver's
+  ok   stock: wheels (3) and the strain are the solver's
+  ok   stock: out is the solver's (V 4.273 m/s, thrust -1.576 N)
+  ok   stock: fuel, eng and the levers are the solver's (fuel 32.384 kg, engine running)
+  ok   stock: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   stock: the world-version counter moved with the day (0 -> 1), no command late, step index 600
+  ok   the view interpolates at T less its delay (1.50 steps) in its ring of 5: alpha 0.500 halfway between the two newest, 0.750 between the 4th and 3rd newest 2.25 steps back, clamped to the ring's oldest and the newest snapshot
+  ok   cessnaMetal: the host's aeroplane is the page's (117:5fa5f20c, 117 nodes, 135 substeps)
+  ok   cessnaMetal: every step's FNV(p, v) equal, 0..600 (final d46691bb, page 6765 ms)
+  ok   cessnaMetal: the view's p at the newest snapshot is the page's, bit for bit
+  ok   cessnaMetal: cgPos / cgVel / totalM are the solver's (-147.787, 31.738, 589.334; 1069.44 kg)
+  ok   cessnaMetal: axes and bodyOrigin are the solver's
+  ok   cessnaMetal: wheels (3) and the strain are the solver's
+  ok   cessnaMetal: out is the solver's (V 3.717 m/s, thrust 1845.073 N)
+  ok   cessnaMetal: fuel, eng and the levers are the solver's (fuel 152.601 kg, engine running)
+  ok   cessnaMetal: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   cessnaMetal: the world-version counter moved with the day (1 -> 2), no command late, step index 600
+  ok   cubPod: the host's aeroplane is the page's (101:d259ec85, 101 nodes, 76 substeps)
+  ok   cubPod: every step's FNV(p, v) equal, 0..600 (final 9664dba0, page 3369 ms)
+  ok   cubPod: the view's p at the newest snapshot is the page's, bit for bit
+  ok   cubPod: cgPos / cgVel / totalM are the solver's (-152.094, 31.750, 617.510; 492.00 kg)
+  ok   cubPod: axes and bodyOrigin are the solver's
+  ok   cubPod: wheels (2) and the strain are the solver's
+  ok   cubPod: the pod's 4 nodes are flown (r 0: not wheels) and its lowest is on the ground the mains stand on (-0.017 m)
+  ok   cubPod: out is the solver's (V 0.024 m/s, thrust 597.749 N)
+  ok   cubPod: fuel, eng and the levers are the solver's (fuel 32.383 kg, engine running)
+  ok   cubPod: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   cubPod: the world-version counter moved with the day (2 -> 3), no command late, step index 600
+2c THE LOAD (cessnaMetal, 60 kg of mail + a passenger: 16 nodes, +20.0 kg)
+  ok   cessnaMetal loaded, aboard: every step's FNV(p, v) equal, 0..600 (final 9487c06a)
+  ok   cessnaMetal loaded, aboard: the view's cgPos and totalM are the solver's (1089.44 kg, the load aboard)
+  ok   cessnaMetal loaded, delivered at step 300: every step's FNV(p, v) equal, 0..600 (final 37c077d1)
+  ok   cessnaMetal loaded, delivered at step 300: the view's cgPos and totalM are the solver's (1069.44 kg, nothing aboard)
+3 REAL TIME (3.5 s on the host's own clock, a 60 Hz render loop busy 8 ms a frame)
+  the page frozen 1.5 s: 14 steps while it was (held), 30 in the half second after; 1 stall, 1.268 s let go
+  ok   the worker thread holds through a 1.5 s page freeze (14 steps, <= 21) and goes on after it (30 steps in 0.5 s, 1.268 s let go)
+  transport: a 4.8 KB snapshot buffer there and back (transferred) p50 0.034 / p99 0.753 ms
+  a snapshot's one-way latency (published -> taken; the render loop is busy 8 ms of each frame) p50 4.491 / p90 8.731 / max 10.822 ms
+  the pose age at the render (now less when the host held the drawn state; interpolated at T - 1 step) p50 28.570 / p90 46.622 ms
+  the render thread's physics: take 0.048 / max 0.142 ms a snapshot, frame 0.054 / max 0.264 ms a frame
+  the host: 254 steps in 3.5 s + the freeze, step 4.670 ms (eased), dilation 0.995, dropped 0.000 s (0 turns), 254 snapshots, buffers allocated 0 (0 after the first second), 239 frames drawn
+  ok   the host's clock ran (254 steps, 254 snapshots)
+  ok   every action applied once and logged with its step (start@17, impulse@60, manual@90, hand@90, manual@138, setDay@168)
+  ok   the view: no stray step, the same aeroplane, not diverged
+  ok   the host's log replayed inline reproduces all 254 published snapshots to the bit
+4 THE BOOT
+  ok   the page's fetch path (the manifest, gzip through DecompressionStream) gives island_node's bytes, key for key (367 ms)
+  NB the page's own boot after its makeWorld: grid.ttype stamped in place (27_premises stampTtype) - never hand the host a boot a world was made on
+  ok   the trimmed boot: the height tree + cover / canopy / coast / lake / ttype, no albedo, tint, ori1, ndvi or far tree
+  decoded: trimmed 79.0 MiB of the whole boot's 180.9 MiB (ARCH §1.6 estimated 70-80 MB)
+5 THE BUILD
+  ok   tools/build.js MANIFEST.viewer.scripts carries sim_host.js and sim_view.js
+  ok   index.html publishes SIM_HOST (the starter, the Blob's source) and SIM_VIEW
+  ok   the host's thread raised nothing
+
+52 checks, 0 failed, 62.0 s
+GATE SIMWORKER: PASS
+=== STORY ===
+ok   the cabin: the strip the user NAMED "Cabin Strip"
+  ok   a role tag wins over a name
+  ok   no cabin and no remote fallback on the island: null (never HOME)
+  ok   no strip named Cabin yet: the remote fallback, East Point Clearing then Tamgas Hill (the user: "the middle of nowhere")
+  ok   home, the owner's strip and the water by their fallbacks
+  ok   T6's route ends on the OTHER water field (never the one 'water' picked; one water field only: null - never HOME's tarmac)
+  ok   v2: T7's end opens the island on the checkpoint; no route, no occasions
+  ok   v2: T2 the swap, T3 the build, T6 ONE job
+  ok   an unknown role: null
+  ok   a career without a story: no rails, jobs open, no mask
+  ok   storyStep refuses a career without a story
+  ok   storyStart: T0, the starter bound
+  ok   storyStart twice: refused
+  ok   T0: the job list held (Q1), the mask "finish"
+  ok   T0: a delivered job does not move the cabin beat  [this beat waits for the player to read it]
+  ok   T0 -> T1 on the read
+  ok   T1: the move
+  ok   T1: a landing elsewhere is refused  [not at the WWII field]
+  ok   T1: a wreck at HOME is refused  [the flight did not end stopped and whole]
+  ok   T1: another plane is refused  [not with the story’s plane]
+  ok   T1: the ultralight stopped at HOME moves the story
+  ok   T1 done: the hangar effect; T2 entered: the client plane effect  [[{"beat":"T1","k":"hangar","at":"home","shell":"club"},{"beat":"T2","k":"clientPlane","at":"home"}]]
+  ok   T2: the page binds the client's plane (its spec as it arrived)
+  ok   T2: the swap is not the build (a certificate is refused)  [this beat waits for the player to read it]
+  ok   T2: the swap done (the tutor's last OK)
+  ok   T3: the mask "checklist"
+  ok   T3: a build one row short (no vortex generators) is refused  [the checklist: wing > devices: 1]
+  ok   T3: the refusal names the missing row  [the checklist: wing > devices: 1]
+  ok   T3: another plane is refused  [not the client’s plane]
+  ok   the build on the delivered Cub (file 2): every row met  []
+  ok   the build on the Cub as it arrived (file 1): every row open
+  ok   T3: the exact build certified moves on (no budget: the rows are the work)
+  ok   T4: HOME is not the owner's strip  [not at the owner's strip]
+  ok   T4: delivered at the owner's strip
+  ok   T5 entered: the gift effect
+  ok   T5: read
+  ok   the gift: the client's Cub is the story's gift plane
+  ok   T6: the one job offered is Tools from the hill (field.02)  [field.02]
+  ok   T6: the one job is OFFERED first and can be accepted (its chain after set aside while the beat holds)  [field.02,field.01,job:field:0:0]
+  ok   T6: the one job moves the story
+  ok   T7: on wheels at the seaplane base is refused  [not on floats]
+  ok   T7: the job list still held
+  ok   T7: the Cub on floats at the seaplane base
+  ok   T7 done: the island opens on the checkpoint (no route, no occasions)  [[{"beat":"T7","k":"open"},{"beat":"T7","k":"checkpoint"}]]
+  ok   the rails end: open, the job list open, no mask
+  ok   every beat done, in order  [T0,T1,T2,T3,T4,T5,T6,T7]
+  ok   an open story refuses steps
+  ok   the start: the cabin's field shed is ours, free, and we are there
+  ok   STORY-1: HOME is yours from the start too - open, a place to go (HOME first, then the cabin)  [HOME,w1]
+  ok   saved and reloaded: the cabin kept, HOME open
+  ok   STORY-1: a story career saved with HOME locked (G2743) gets it back on load (playerNormalise)
+  ok   bring it home before T1: into HOME, the main hangar (STORY-1: yours from the start)  [{"kind":"in","hangar":"HOME","aero":"HOME"}]
+  ok   send-to HOME before T1: ok (STORY-1)
+  ok   send-to the cabin: ok
+  ok   a cabin with no plot on offer: the start keeps HOME open and says why  [no shed to hold at East Point Clearing]
+  ok   T1 done: HOME is ours too; both hangars open (HOME first)
+  ok   send-to HOME after T1: inside HOME  [{"kind":"in","hangar":"HOME","aero":"HOME"}]
+  ok   send-to a hangar we do not hold: refused
+  ok   send-to from INSIDE HOME back to the cabin: moved (not "already inside")  [{"kind":"in","hangar":"w1","aero":"w1"}]
+  ok   Tim has a line for every beat (T0-T7)
+  ok   T0: Tim says the structure waits, the click-depth to the top of the tree, and no bench in the shed
+  ok   T1: Tim calls you to the WWII airport, and the autopilot line
+  ok   the editor holds the finish view while the story locks it (Shape / Design refused)
+  ok   the story hands its mask to the editor lock (a story stage: lifted with the mask)
+  ok   the bench is hidden in the small story shed, at every beat (a property of the shed)
+  ok   the bench TOOL (#edBench, the left panel) is hidden in the small shed by a body class editor.css reads
+  ok   the paint-only lock is held to the story mask at boot AND on every tick (a late editor.js still gets it)
+  ok   the cabin is the cozy messy workshop: wood + metal machines, the plane in build (its wings out: the user 21 Nov), store, handling, comfort, curio (G3352)
+  ok   the cabin plot leaves out the big machines and the two wings, and the story cabin shed carries that list (G3353; 21 Nov)
+  ok   the cabin stands two machines and the fuselage in build, no wing; the five left out are reported, not silent (thicknesser, drillpress | loadedRack, loadedRack, loadedRack, loadedRack, stoveCorner, tyreStack, tyreStack, tyreStack, tyreStack, wipBody, wsEngine)
+  ok   the page builds the room with the shed's omit list (app.js -> hangar.js -> hangarFit)
+  ok   the cabin plot hangs a work lamp, and the story cabin shed carries it (G3354)
+  ok   the cabin's five fittings: none over the ultralight's wing - the wing-line three hang ahead of the leading edge, and the story cabin shed carries the cross (G3354)
+  ok   the page hands the work lamp to the room, and the room hangs it with no shadow map (the five fittings' budget)
+  ok   at T0 in the cabin the cage's flood goes on once (the switch, not the build file), at boot or when the garage arrives - once a story is there (a New career after boot: the 26 Oct page run) - and again once after each build load at T0 (the starter file writes its li_flood 0 back: the 27 Oct page run)
+  ok   the flood switch is bench STATE (G3449), so the T0 flip leaves the certificates standing
+  ok   the beat card is off the player page (a body class editor.css reads); ?storycard=1 shows it (a dev view)
+  ok   Tim's band carries the beat: his last line's OK moves an ack beat, the checklist rides under it, the story's messages are his, a closed band leaves a chip
+  ok   the CG / neutral-point marks are off while the story holds the paint-only stage (T0)
+  ok   in the garage the cabin flood is ON in the stand's own load (the boot seed, an aeroplane put on the stand): set between the rows and the build, never a flip + build after it; once per aeroplane, only where fitted and the master on; the boot seed ARMS (a build not in the fleet arms as "stand", only null disarms) (G3358)
+  ok   no bench note in the panel: in the small shed Tim says it, his last line (G3361)
+  ok   Tim band at the bottom; it steps aside in flight when the player takes manual control
+  ok   saved and reloaded: the story unchanged (careerNormalise keeps it)
+  ok   a damaged story normalises (unknown beat -> T0, unknown ids dropped, in order)
+  ok   the sandbox: no story, no rails, cannot start one
+  the island today: cabin = w1, home = HOME, client = w6, water = SEA, harbour = mk_sea
+  -- the page half (G2742-G2749 STORY-PAGE)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   no cabin on the island: the story starts at HOME, the reason on the beat card (never a guessed strip)  [No strip on the island is the cabin yet (name one "Cabin…" in the scenery editor): the story starts at Jolene AFB 13/31.]
+  ok   the page: the welcome's career id is its key (flydiy.career.<id>) and carries the story; ?career=1 the dev career, none; no id (or 'dev') = 'main'  [flydiy.career.cmgz0a1, flydiy.career.dev, flydiy.career.main, flydiy.career.main]
+  ok   a second career gets its own story: its own start at the cabin, its own starter slot, at T0 while the first is at T1  [T1 / T0]
+  ok   the welcome's Continue line counts the story's beats (8 of 8)
+  ok   the story career starts without careerNew's grant (G3359: STORY_GRANT 0, its ledger line gone)  [0]
+  ok   New career -> storyStart at the cabin: the smallest shed (a field shell) at "Cabin Strip", the garage there, the WWII hangar ours and open (STORY-1)  [{"HW":9,"HD":10,"EAVE":4}]
+  ok   the starter: the first file found (builds/ first) written as the slot "Rufus", standing in the cabin's shed  [builds/rufus_2026-10-18_certified.json -> {"hangar":"w9","aero":"w9","kind":"floor"}]
+  ok   builds/ is asked before the archived candidate  [builds/rufus_2026-10-18_certified.json > builds/cub_2026-09-20.json]
+  ok   T0: the client's Cub already waits outside at HOME (bound, its arrival spec kept, the client's row written before the lift), and nothing is said of it yet  [Client Cub {"kind":"outside","hangar":"HOME","aero":"HOME","slot":0}]
+  ok   while it waits (T0 / T1) the fleet's drawn set is HOME's apron: the Cub's prop baked in the cabin's garage, stood at HOME by the roll-out
+  ok   a career's fleet is its own planes: a sandbox design on the shelf is not lifted in; buying it in is a purchase (refused short of the cash) that makes the career's OWN copy (its tagged slot, the design it came from) - the sandbox never lists the copy, a second copy is numbered (G3612)  [Rufus | Sandbox Jodel @main | the wallet holds 0, this costs 8000 | 8000]
+  ok   a build saved under a new name in a career garage is the career's own slot (tagged); its own names and the sandbox's saves stay (G3612)
+  ok   an older career is reset to its own planes: a row for a slot it does not own leaves at the lift (G3612)  [["Client Cub","Old Shelf Build"]]
+  ok   every lift is handed the career's own slots (the save just made with them); the purchase writes the copy's own envelope; the rack lists its own, the designs bought in (G3612)
+  ok   window.FLYDIY_STORY: the tech mask's tutorial mode ('finish' at T0), the job list held
+  ok   the beat card: T0's title and brief, no step counter (G3356: dev-facing), the OK (an ack beat), no 'not yours yet' line (STORY-1, the user 29 Oct: both hangars yours from the start)
+  ok   the card writes no italics
+  ok   OK sends { k: 'ack' }: T1 on the card, its goal (the stop at HOME with Rufus), no OK  [T1]
+  ok   Q1: every generated row held on the map ("later in the story" - STORY-HOME-FIX F5: HOME is yours from the start, no move-in to wait for), the story's own goal at the head, no step counter (F4, G3356)  [20 held]
+  ok   the map draws the held rows greyed with their tag, and the story's goal above them, no "1 of 8" on its strip (STORY-HOME-FIX F4)
+  ok   T1 done: the WWII field's hangar ours since the start (STORY-1), nothing handed over - no ledger line (STORY-HOME-FIX F3)
+  ok   T2: the client's Cub is parked outside the WWII hangar (HOME's apron)  [Client Cub {"hangar":null,"aero":"HOME","kind":"outside","slot":0,"left":"HOME","outSince":0}]
+  ok   v2: the swap acknowledged, T3 (the build) on the rails  [T3]
+  ok   the Cub as it arrives: file 1 exactly (TUTORIAL v2), its own battered livery; bound with that spec, the client's  [a65_sensenich74]
+  ok   the handover changes only the name (the Cub's own look kept whole)  []
+  ok   every row of the build is open on it
+  ok   STORY-1: the arrival card does not hand over HOME's hangar - it has been yours since the start
+  ok   the card: T3's build (five rows open, the certificate; no budget)  [6 rows]
+  ok   the card ticks the build rows off the plane on the stand  [5 ticked]
+  ok   the bench's certificate moves T3 (the checklist met, the edit bill on budget): T4 on the card  [T4]
+  ok   (legacy) the occasions effect: three on the market, authored by hand, under the catalogue, flyable where they stand  [occ:fabric4 43100, occ:jodel 18500, occ:cub 14200]
+  ok   bought once, gone for good (one-time)  [occ:jodel]
+  ok   a career without the story: the used market exactly as before
+  ok   T6 (v2): the story's one job offered, every other one held
+  ok   open: nothing held, no card
+  -- the opening (G3380-G3389 STORY-INTRO)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   the opening is armed by a New career alone (careerNew -> storyNewCareer in playerLoad; never a skipped one: TUTORIAL-LOCK); a Continue loads its saved document and never arms it
+  ok   it plays as the boot's screen lifts; the loop draws the world from the shed on the cabin's point (no second world)
+  ok   its views linked UNDER THE LOADING SCREEN (a boot step a New career's curtain alone registers: compiled async, every link waited for, then drawn)
+  ok   G3388: the world wears the aeroplane's light signature (zero-intensity stand-ins) while the opening draws it and while its step compiles - the boot's own programs; off at the swap
+  ok   lazy: in build.js's MANIFEST.lazy (FLYDIY_LAZY('story_intro'))
+  ok   the pages carry no byte of it but its name in the lazy map (the sandbox never loads it)
+  ok   the Skip: the bottom edge (never centred), the garage's look (--ed-* tokens, IBM Plex Sans upright)
+  ok   the music: 'Sunset Plains' by Yoiyami (CC0), Ogg Vorbis under 600 KB, in CREDITS.md  [468 KB]
+  ok   the Cabin Strip in the island fixture (runway w1)
+  ok   three shots (the valley, the strip, the cabin), 25-40 s  [valley 11 s, strip 10.5 s, cabin 12.5 s = 34 s]
+  ok   the eye stays over the ground the whole way (a rough terrain)  [lowest 2.8 m at 33.3 s]
+  ok   it ends zoomed on the shed at EYE LEVEL (35 m off its door, 3 m over the ground, the horizon in; G3387) at black  [35.0 m, 3.0 m up, fov 38]
+  ok   G3386's high ending kept as the fallback (ctx.end 'high', ?introend=high)  [45.0 m, 18.0 m over the shed]
+  ok   the near shots see the shed: the sightline clears the ground (a 6 m rise between the last eye and the shed too)  [2.9 m at 33.3 s; with the rise 0.8 m at 32.7 s]
+  ok   out of black, a dip at each cut  []
+  ok   the world's streams keyed on the cabin, never on the eye
+  ok   a New career: the black curtain up under the loading screen (z 60 < the boot's 70), story_intro.js asked for
+  ok   while it plays: the world's exposure, the room's air off, the radio held, the beat card hidden; the arm spent (once)
+  ok   played to its end: the world drawn from the shed for the whole cinematic, the last frame at the shed  [34.5 s of world, 35.1 m from the shed]
+  ok   the design flow's "New aeroplane" door stays shut on a New career with the story (its starter on the stand; the Game coordinator, 20 Oct)  [Rufus]
+  ok   then the garage: its exposure, its air and its lens back, the radio free, the story at T0 on its card
+  ok   Skip (the button, Esc, a click): straight to the garage (a 0.45 s fade), the story at T0  [13 frames after the press]
+  ok   a Continue: no curtain, no opening
+  ok   on the phone: no opening (no world; no music)
+  ok   the garage-only boot: no opening
+  ok   ?intro=0: no opening
+  -- the tutorial flight (G3370-G3379 TUTO-FLIGHT)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   the ladder: 5-6 cards, each a text key for the narrative pack (title, text, an image slot)  [roll, climb, cruise, build, approach, landing]
+  ok   in the flight's order: take-off, climb (the map), cruise (the game's loop), building, the approach, the landing at HOME
+  ok   the basics of the game (the map, the jobs, the money, the hangar) and of building a plane (wing, power, the bench)
+  ok   keyed to the pilot's own phases (43_pilot PILOT_PHASES)  [24 phases]
+  ok   a flight to HOME: every card in turn, none skipped  [roll > climb > cruise > build > approach > landing]
+  ok   a flight started on the final (the skip): the approach card first, then the landing - not the take-off and the four after it  [approach > landing]
+  ok   the skip's final (storyFinalNow) opens the ladder with its jump
+  ok   the player takes the controls: the ladder stops and stays off for the rest of the flight (the hand-back does not bring it back)  [roll > climb > ]
+  ok   the fixture: T1, Rufus in the cabin's shed
+  ok   in the shed at T1: Tim's own T1 lines (no ladder on the ground)
+  ok   in flight on T1: the band shows the ladder's first card (Tim, 'the flight', no counter - G3356, OK), on the transparent ground (.lad)  [lad]
+  ok   Tim's band draws over every game layer (the HUD bar, the rails, the corner cards) and its button says Next, no line counter (G3356)
+  ok   the band follows the flight: the six cards, in order  [Take-off > The map and the route > The work > Building a plane > The approach > The WWII field]
+  ok   a card's OK hides it; the next card shows again
+  ok   'flydiy:manual' (the player takes control): the ladder stops and the band hides
+  ok   the autopilot given back: still off for the rest of this flight
+  ok   the next roll-out is a new flight: the ladder from its first card
+  ok   the source: a roll-out (playerFlightStart) resets it behind the story's guard; the 'flydiy:manual' event ends it
+  ok   no ladder off T1: a T0 or a T2 flight shows none
+  ok   no Skip off T1 (the pill hidden, the skip refused)
+  ok   T1 in the shed: "Skip the flight" shows at the bottom edge (Tim's band above it)
+  ok   the skip pill in the air: on in the climb, off once on the way in (approach, final, landing); back in the shed  [CLIMB:on INBOUND:off FINAL:off ROLLOUT:off]
+  ok   Skip: T1 complete as a stop at HOME (the hangar ours since the start: no ledger line - STORY-HOME-FIX F3)  [T2]
+  ok   Rufus straight into the HOME hangar, the garage there  [{"kind":"in","hangar":"HOME","aero":"HOME"} here HOME]
+  ok   T2's client Cub effect fired: the Cub parked outside at HOME as it arrives (its own livery, PLANE-LIST), bound  [Client Cub {"kind":"out","hangar":null,"aero":"HOME"}]
+  ok   no money, no logbook row, no contract moved: only what the stop records  [wallet 0, ledger +0]
+  ok   after the skip: the pill gone, the T2 card up (v2: the swap)
+  ok   in flight: the same, then the shed door (the roll-in at HOME); the flight walked away from without an end recorded  [{"ok":true,"why":"","beat":"T2","w":{"kind":"in","hangar":"HOME","aero":"HOME"},"here":"HOME","doors":1,"flEnded":true,"base":"HOME"}]
+  ok   the garage: Tim's band above Roll out, as with the Skip (MENU-NITS)
+  ok   the look: the ladder on a transparent ground; the Skip at the bottom edge (never centred), the garage's look, 48 px on the phone
+  -- Tim, the tutorial (G3580-G3589 STORY-TUTOR)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   the tutor: T0, T1 and T2 as steps, each Tim's words (draft English, a line or two)  [14 steps]
+  ok   every waiting step names a predicate the page defines and the one control it allows  [painted, registered, flying, inHangar, storeOpen, clientOnStand, hiredPilot, starterInside]
+  ok   T0: paint Rufus (checked), then its registration (checked, or kept), then the OK that reads the beat  [hello > paint:painted > reg:registered > cert]
+  ok   T1 in the shed: the news, then Roll out (the step waits for the flight; in flight the ladder, G3370)  [news > ap > roll:flying]
+  ok   T2 (v2: THE SWAP), the WWII arrival: the taxi or The shed (free), the hangar, the contract (the Cub parked outside), Storage, the swap, the ultralight into a visible slot, the OK that ends the swap  [down:inHangar > hangar > contract > store:storeOpen > swap:clientOnStand > park:starterInside > swapped]
+  ok   T3 (v2: THE BUILD): the list (the exact steps join from storyEditDiff when the reference files land)  [list > row1:build:T3:0 > row2:build:T3:1 > row3:build:T3:2 > row4:build:T3:3 > row5:build:T3:4 > certify]
+  ok   v2: no hire step (the route is gone with it)
+  ok   words wait for Next (a tick moves nothing)
+  ok   a waiting step: Next moves nothing, nor a pass it does not offer
+  ok   the action done: the next step
+  ok   the registration's pass ('Keep N47RF'): on to the OK
+  ok   a new beat: its first step
+  ok   an action already done (a reload in flight): the step passes at once; the beat's steps done
+  ok   Skip on the final: 3 km out (before the pilot's IAF: straight in) on the runway's extended centreline, on a 6 % slope over the field, flying the landing heading at the approach speed, sinking  [{"x":2940,"y":184,"z":-3.6004615894932184e-13}]
+  ok   the final never under 60 m over the ground beneath it (a hill before the field)  [210]
+  ok   the other end's final (way -1): 3 km out past the take-off end's mirror, flying against a.hdg  [{"x":-3840,"hdg":6.283185307179586}]
+  ok   the skip's way is the pilot's scored way: calm and a headwind along the take-off heading +1, 12 kt down it -1 (the other end); nothing to score: +1
+  ok   the skip poses the final on the way the pilot will land it (storyFinalWay -> storyFinalPose's way)
+  ok   Rufus's own registration: N47RF (a fictional US mark, not the generator's F-PGAR) - meta, cosmetic to the bench  [N47RF]
+  ok   meta is one of the bench's cosmetic blocks: the certificate's fingerprint does not move
+  ok   T0's first step: Tim's words with Next; the page locked (body.stTut)
+  ok   while a step stands, a press anywhere else is held at the window (the roll-out, the panel, a key); Tim's band and the loading screens are not
+  ok   a card's drag handle takes its press (the card moves) while a step stands; a click on it, or a control inside it, is still held
+  ok   the game menu - its pill and its panel (resume, Skip the tutorial, the main menu) - is never held: the way out stays a click away
+  ok   the paint step: no Next, the band on its accent edge, the finish panel the one control allowed  [#edWrap]
+  ok   the finish panel works (not its locked tabs), the roll-out does not; the panel is lit
+  ok   unpainted: the step stands
+  ok   painted: on to the registration (only its box allowed; "Keep N47RF" passes it)
+  ok   a registration typed: the last words, with OK
+  ok   the story waits at T0 until that OK
+  ok   the OK reads the beat: T1, Tim's news
+  ok   the tutor's place is kept for this career (a reload resumes it)
+  ok   T1: Roll out (or the Skip) the only way on
+  ok   rolled out: the steps done, the flight is the ladder's (no lock in the air)
+  ok   the fixture: T2, Rufus landed at HOME, the client's Cub parked outside
+  ok   landed: Tim says taxi or The shed - nothing locked (the taxi is the player's), The shed lit
+  ok   ...and he stays on screen with the hand on the controls
+  ok   in the WWII hangar: "there it is" (Rufus on its stand)
+  ok   the new contract: the Cub parked outside
+  ok   Storage: the name menu and its Storage button the only controls (#gStore sits in the hidden #edShelf)
+  ok   Storage open: the swap - the Cub's card and the floor allowed (not its fly / route / send)
+  ok   the Cub's card and the floor work (a drop onto the floor too), its Fly and the close do not
+  ok   the swap: the Cub on the floor, Rufus where the Cub stood (the apron)  [{"kind":"outside","hangar":"HOME","aero":"HOME","slot":0}]
+  ok   the Cub on the stand: now the ultralight into an inside slot (its card and the INSIDE column)
+  ok   the HOME hangar has an inside slot for it  [{"kind":"outside","hangar":"HOME","aero":"HOME","slot":0}]
+  ok   Rufus inside: Tim's last T2 words end the swap (v2), with an OK
+  ok   OK: the swap done, T3 (the build): Tim's words carry the client's checklist  []
+  ok   Next: the first row (the engine) - a waiting step, the row lit, the part tree open  [[data-k="engPreset"], #p_engPreset | #edTree, #edRows .rsecHead, #edTabShape, [data-k="engPreset"], #p_engPreset]
+  ok   the five rows on the plane: Tim's certify words, the client's list ticked
+  ok   OK: the steps done, Tim's chip in the corner (his last words behind it), nothing locked
+  ok   the guard: on the window, in the capture phase, every press, drag and key; never under the opening, nor on the phone
+  ok   the waiting band's accent edge; the story's starter rolls out under a plain 'Roll out' (G3583)
+  ok   no card in a career: the flight's ending is a line of text at the bottom left (no plate, no Log / What went wrong; the story's line is Tim's)
+  ok   Storage shows the stand's aeroplane on the floor (G3587: the Cub was shown on the stand while Rufus stood there)
+  ok   the opening renders fresh world clouds; garage passes do not march them and user veil settings are preserved
+  ok   Skip the flight: rolled out, then on the final at the WWII field, a fresh pilot planning its arrival from there (G3584); the garage alone keeps the hangar skip
+  ok   the skip pill is off once the flight is on its way in (approach / landing phases): no second cut to the final (WS-255 walk 4, 9 Dec)
+  ok   the skip's fresh pilot starts with the stick neutral before its first update (its default 'DE' mode has no setting: the sim diverged at 0 s, the 25 Oct page run)
+  ok   the skip's pilot flies a circuit at the WWII field (a cabin -> HOME route flew to the pattern entry first: 5 min round the circuit, the 25 Oct 20:15 page run)
+  ok   the skip flies the pilot's own plan from the pose, no flip onto the other end (the 27 Oct 11:00 run: the flipped pose flew the circuit too; PILOT's final-cap plans the FINAL, A0 27 Oct)
+  ok   the skip is posed on the fresh pilot's OWN final (ap.finalFrom: d before its aim along u, on its slope gs; re-placed with a fresh pilot in the same call, before any frame), the scored pose the fallback (A0 27 Oct: PILOT's node - the spawn pose sat 225 m off the centreline, 1146 m short, on 6 %)
+  ok   Rufus is a used machine: while the story runs, its landings award no flight certificate (the user 27 Oct), a bench-armed test flight still does
+  ok   a landing whose story effects lift the hangar's lock (T1 done) opens the roll-in there: the go-to again after storyOnFlightEnd (B'1, the 26 Oct page run: The shed opened the cabin's garage)
+all story rows hold
+GATE STORY: PASS
+=== TECH ===
+ok   every option of every covered table has a segment (140 options, 24 groups)
+  ok   every row of the table names an option that exists
+  ok   every segment is 1, 2 or 3
+  ok   three segments, by the user's names (§R), each with options
+  ok   the reason's words  [Machine shop: Sheets and bolts]
+  ok   the gear types are clampSpec's (each kept, an unknown rewritten into the list)
+  ok   the canopy styles are clampSpec's
+  ok   a powertrain family opens with its first engine; an unknown key is never greyed
+  ok   intCons: the join's fuselage materials, in its order  [["carbon","tubeFabric","wood","alloy","aluTube","glass","softShell"]]
+  ok   the surfaces' rows (fin / stab): "as the aeroplane", then the join's CONS4  [["carbon","steel","fabric","alloy","aluFabric","glass","fabricAlu"]]
+  ok   wgCons: the surfaces' stops and the foot-launch D-tube (the wing only)
+  ok   glazeMat and fairCons: the join's lists
+  ok   canopy: the fourth tile is the bubble (the join's rule)
+  ok   engMount: the wing nacelles (the fourth) are the twin
+  ok   intCons: the row's 7 options, one key each
+  ok   wgCons: the row's 9 options, one key each
+  ok   w2Cons: the row's 9 options, one key each
+  ok   finCons: the row's 8 options, one key each
+  ok   stCons: the row's 8 options, one key each
+  ok   glazeMat: the row's 4 options, one key each
+  ok   canopy: the row's 4 options, one key each
+  ok   fairCons: the row's 3 options, one key each
+  ok   engMount: the row's 9 options, one key each
+  ok   engPower: the row's 3 options, one key each
+  ok   engPreset: every catalogue engine reads its registry row's segment, the custom engine none (55 options)
+  ok   cw_material: every blade material through CAGE_JOIN_PROP_MATS, in step with the cowl page's list  [["prop:wood","prop:wood","prop:alu","prop:carbon","prop:carbon","prop:carbon","prop:maple","prop:walnut"]]
+  ok   the validated Cub reads segment 1  [1 by mat:tubeFabric, eng:a65_sensenich74, prop:wood, pitch:standard, fit:basic, elec.battery:lead, elec.alternator:gen20, elec.starter:yes, elec.vac:venturi, av.com:compact, av.xpdr:none, av.nav:none, av.gps:none, gear:taildragger, susp:bungee, glaze:acrylic, canopy:screen, fuel:avgas100LL]
+  ok   the validated Jodel reads segment 1  [1 by mat:wood, eng:a65_sensenich74, prop:wood, pitch:cruise, fit:basic, elec.battery:lead, elec.alternator:gen20, elec.starter:yes, elec.vac:venturi, av.com:compact, av.xpdr:none, av.nav:none, av.gps:none, gear:taildragger, susp:oleo, glaze:acrylic, canopy:screen, fuel:avgas100LL]
+  ok   the validated Cessna 172 reads segment 2  [2 by mat:alloy, elec.alternator:alt60, elec.vac:pump, av.xpdr:modeS, av.nav:vor, gear:tricycle]
+  ok   the validated Cessna STOL reads segment 3  [3 by av.gps:flatPair, kit:stol]
+  ok   the validated Cessna floats reads segment 2  [2 by mat:alloy, eng:o540_hartzell, elec.alternator:alt60, elec.vac:pump, av.xpdr:modeS, av.nav:vor]
+  ok   the validated twin floatplane reads segment 2  [2 by cfg:twin]
+  ok   TECH_DESIGNS = every build file re-derived (techKeysOfSpec; --emit prints it)
+  ok   the story's starter (builds/rufus_2026-10-18_certified.json) reads segment 1  [[]]
+  ok   the client's Cub as it arrives (T2) reads segment 1
+  ok   T2's checklist finishes inside segment 1 (a Jabiru, flaps, the basic panel: a battery for lights)
+  ok   the stage is the MAX of the options used: carbon 3, a twin 2, a GPS 3, a tricycle 2, a bubble 2, the STOL kit 3, an empty spec 1
+  ok   computed, never stored: reading a spec's stage leaves it byte for byte
+  ok   a career without a machine shop (the dev career, every career before this): no `tech`, nothing masked
+  ok   a new story career opens its machine shop at segment 1 ({ seg: 1, entries: [] })  [{"seg":1,"entries":[]}]
+  ok   the save round trip keeps it (careerNormalise)
+  ok   careerNormalise: the segment clamped to 1-3, the entries to the table's keys, once each
+  ok   careerTechAllows at segment 1: steel tube yes, aluminium no, a turbine no, an unknown key yes
+  ok   an entry (§4.2, a finer key) opens that option alone
+  ok   careerTechUnlock: on a clone, never down, refused without a machine shop
+  ok   an occasion may stand one segment above (§4.4), no more
+  ok   the sandbox: no machine shop, every option allowed
+  ok   the catalogue of the sandbox and of a career without one: every model, as before
+  ok   the used market of the sandbox and of a career without one: unfiltered, as before
+  ok   app.js: the machine shop reaches the editor only behind CAREER_DEV (techMaskSync; the story card and the editor's open)
+  ok   the story's hand-over: storyMaskNote calls TECH_MASK.tutorial, the editor exposes it
+  ok   design_flow.js: the tiles, the seed pill and the relight signature read the mask
+  ok   no machine shop (the sandbox): the editor touches nothing
+  ok   segment 1: EXACTLY the above-segment options greyed, row by row (12 rows, 68 options greyed)
+  ok   the reason IN the option ("aluminium · Machine shop: Sheets and bolts"), the open ones' words untouched  [aluminium · Machine shop: Sheets and bolts]
+  ok   the reason written UNDER each greyed row (nothing hover-only), no line under a row with nothing greyed  [Machine shop: Sheets and bolts / Composite and electronics]
+  ok   a row the mask does not read is untouched
+  ok   the rows themselves stay open (the player's own options are not above)
+  ok   idempotent: a second pass writes the same (the reason not doubled)
+  ok   segment 3: nothing greyed, every option's own words back
+  ok   the story's lock wins while it holds (T0): the mask yields, the tutorial mode kept
+  ok   the lock lifted: the mask applies again
+  ok   a part already above the segment (an occasion's aluminium): the row held, the reason under it  [Machine shop: Sheets and bolts: yours to fly as it is, not to modify]
+  ok   back to steel tube: the row free again
+  ok   an entry opens its option alone (aluminium yes, aluminium tube no)
+  ok   the design tiles at segment 1: construction (composite, aluminium, aluminium tube, glassfibre), electric and turbine, the twin (and the push-pull, the three, the four), the tricycle (and the monowheel), the boat hull (HULL-B1: segment 2), the bubble, the trailing-link oleo (WILGA-GEAR) - and nothing else
+  ok   a tile's reason is the segment it needs  [Machine shop: Sheets and bolts]
+  ok   segment 3: no tile greyed
+  ok   no machine shop: no tile greyed, no signature, every row as it was
+  ok   the makers at segment 1: the Cub and the Jodel (the metal Cessna and the twin floatplane wait for segment 2)  [["scout","pinson"] / ["scout","pinson","meridian","tern"]]
+  ok   a model's keys are exact against its spec (procureSpec over the build file), every option value (57 combinations)
+  ok   an option above the segment: the Cub's IFR panel waits for segment 2
+  ok   a maker refuses a model above the segment, with the reason  [Machine shop: Sheets and bolts: not in your machine shop yet]
+  ok   a model inside the segment is not refused by the machine shop  [ok]
+  ok   a career seed whose raw used market lists an above-segment aeroplane (to filter)
+  ok   the used market at segment 1: the listings at or below it, the others filtered (2 of 3)
+  ok   at segment 3: the whole market
+  ok   an above-segment listing cannot be bought (not on the career's market)  [used:0:0 is not for sale (sold, or the market has moved on)]
+  ok   the story's three occasions still listed at T7, segment 1 (occ:fabric4, occ:jodel, occ:cub)
+  ok   the fabric 4-seater (the metal Cessna until authored) is an occasion one segment above: listed by its flag
+  ok   the same aeroplane without the occasion flag is not listed at segment 1
+all tech rows hold
+GATE TECH: PASS
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+=== SNAPSHOTS ===
+ok     the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped e48e81015a72c8e4, the files e48e81015a72c8e4
+GATE SNAPSHOTS: PASS
+
+──────── summary ────────
+TAXICLEAR FAIL   506.1 s  [4 shards]
+PROFILE   PASS   457.9 s
+ROLLSND   PASS    75.7 s
+TAILSKIN  PASS   153.5 s
+STICKERFIT PASS   186.9 s
+QSCUT     PASS    11.8 s
+PROPCLEAR PASS   229.8 s
+SIMWORKER PASS    62.3 s
+STORY     PASS     3.8 s
+TECH      PASS     1.6 s
+PROCURE   PASS     2.9 s
+SNAPSHOTS PASS     0.0 s
+total           1692.3 s
+wall            1508.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+exit 1
+---- resume batch 5 end 2026-12-23T11:41:01Z ----

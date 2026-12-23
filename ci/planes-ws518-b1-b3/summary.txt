@@ -1,4 +1,4 @@
-IN PROGRESS — JOB planes-ws518-b1 batch 3, ref 212015fd840ef0dfc7a92f7be92c7afc028c462a. 48 PASS, 11 FAIL, 18 PENDING (rows = gates and shards; part B = the 3 DERIVED shards re-run alone).
+IN PROGRESS — JOB planes-ws518-b1 batch 3, ref 212015fd840ef0dfc7a92f7be92c7afc028c462a. 60 PASS, 14 FAIL, 6 PENDING (rows = gates and shards; part B = the 3 DERIVED shards re-run alone).
 Verdict = each gate's / shard's own GATE line. THROW, kill or missing GATE line = NO VERDICT; timeout = CUT.
 
 gate/shard                | verdict | its own GATE line
@@ -62,18 +62,21 @@ PLANEFICHE                | PASS | GATE PLANEFICHE: PASS
 PLANELISTS                | PASS | GATE PLANELISTS: PASS
 POD                       | PASS | GATE POD: PASS
 PRICE                     | PASS | GATE PRICE: PASS
-PROCURE                   | PENDING | (no section in run.log)
-PROFILE                   | PENDING | (no section in run.log)
-PROPCLEAR                 | PENDING | (no section in run.log)
-QSCUT                     | PENDING | (no section in run.log)
-ROLLSND                   | PENDING | (no section in run.log)
-SIMWORKER                 | PENDING | (no section in run.log)
-SNAPSHOTS                 | PENDING | (no section in run.log)
-STICKERFIT                | PENDING | (no section in run.log)
-STORY                     | PENDING | (no section in run.log)
-TAILSKIN                  | PENDING | (no section in run.log)
-TAXICLEAR                 | PENDING | (no section in run.log)
-TECH                      | PENDING | (no section in run.log)
+PROCURE                   | PASS | GATE PROCURE: PASS
+PROFILE                   | PASS | GATE PROFILE: PASS
+PROPCLEAR                 | PASS | GATE PROPCLEAR: PASS
+QSCUT                     | PASS | GATE QSCUT: PASS
+ROLLSND                   | PASS | GATE ROLLSND: PASS
+SIMWORKER                 | PASS | GATE SIMWORKER: PASS
+SNAPSHOTS                 | PASS | GATE SNAPSHOTS: PASS
+STICKERFIT                | PASS | GATE STICKERFIT: PASS
+STORY                     | PASS | GATE STORY: PASS
+TAILSKIN                  | PASS | GATE TAILSKIN: PASS
+TAXICLEAR/0 of 4          | FAIL | GATE TAXICLEAR: FAIL (9)
+TAXICLEAR/1 of 4          | FAIL | GATE TAXICLEAR: FAIL (1)
+TAXICLEAR/2 of 4          | FAIL | GATE TAXICLEAR: FAIL (1)
+TAXICLEAR/3 of 4          | PASS | GATE TAXICLEAR: PASS
+TECH                      | PASS | GATE TECH: PASS
 TIPROW                    | PENDING | (no section in run.log)
 WINGFLEX                  | PENDING | (no section in run.log)
 WINGSTRUCT                | PENDING | (no section in run.log)
@@ -319,6 +322,20 @@ FAIL 1 the game menu's row "Benchmark"
   FAIL 2 until.s: the step's own seconds (a wait needs no sim)
   FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
   FAIL 6 cold AND warm: a second launch with the cache kept
+-- TAXICLEAR/0 of 4 --
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+-- TAXICLEAR/1 of 4 --
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+-- TAXICLEAR/2 of 4 --
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
 
 ==== totals ====
-PASS: 48, FAIL: 11, PENDING: 18  (77 rows)
+PASS: 60, FAIL: 14, PENDING: 6  (80 rows)
