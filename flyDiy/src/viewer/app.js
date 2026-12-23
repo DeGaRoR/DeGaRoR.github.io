@@ -19194,7 +19194,10 @@
       const walk = (o, path) => {
         if (o.userData && o.userData.edHi) return;   // (the editor's highlight: snapshotAt skips it too)
         n++; h = 0x811c9dc5 | 0; str(o.name || ''); str(o.type || ''); num(o.visible ? 1 : 0);
-        const m = o.matrix && o.matrix.elements; if (m) for (let i = 0; i < 16; i++) num(m[i]);
+        // (THE BEACON'S MIRROR turns with the wall clock - _cage_light.js liRotor_*, driveRotor: beaconPhase(performance.now()) - and
+        // a snapshot bakes it at whatever angle the clock had: two captures of one build differ there and nowhere else, so its
+        // own turn is no input; tools/_draw_hash_probe.js and GATE DERIVED leave it out the same way)
+        const m = o.matrix && o.matrix.elements; if (m && !/^liRotor_/.test(o.name || '')) for (let i = 0; i < 16; i++) num(m[i]);
         const g = o.isMesh && o.geometry, p = g && g.attributes && g.attributes.position;
         if (p) {
           const a = p.isInterleavedBufferAttribute ? p.data.array : p.array; nv += p.count;
