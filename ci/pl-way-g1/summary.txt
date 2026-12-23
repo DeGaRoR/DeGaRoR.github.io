@@ -1,0 +1,122 @@
+pl-way-g1: side A = card 555fc1e03 (claude/perf-giveway-1, source, built locally: build 38830d696071); side B = master 8dec759d6 (rebuilt locally as asked: build f78a66a730ee); built files never committed. node v22.24.0, nproc 4. Every run alone on the box.
+pilot_trace.js has no --secs flag (an unknown flag is skipped and '120' would be read as the aeroplane), so each run is: timeout -k 10 150 node tools/pilot_trace.js <build> --from HOME --to HOME --world jolene
+
+== 1 IDENTITY (sha256, card | master) ==
+-- ls4: card exit 124 wall 150.030725418 s | master exit 124 wall 150.039588825 s
+   stdout  e3b0c44298fc1c14 | e3b0c44298fc1c14  IDENTICAL
+   stderr  e3b0c44298fc1c14 | e3b0c44298fc1c14  IDENTICAL
+   files written in the tree: card 0, master 0
+   last stdout line (JSON summary): card: 
+-- cub: card exit 0 wall 75.485865104 s | master exit 0 wall 77.056933922 s
+   stdout  4216798fb80b7d38 | b40f1d2ec0db7b63  DIFFER - first differing line: 19,20c19,20 <   completed at 397.3 s (75 s wall) < {"key":"builds/cub_2026-09-20_corrected.json","name":"piperCub","from":"HOME","to":"HOME","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome"
+   stderr  e3b0c44298fc1c14 | e3b0c44298fc1c14  IDENTICAL
+   files written in the tree: card 0, master 0
+   last stdout line (JSON summary): card: {"key":"builds/cub_2026-09-20_corrected.json","name":"piperCub","from":"HOME","to":"HOME","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather
+
+== 2 SPEED (node --prof, then --prof-process) ==
+-- ls4 side A (card): exit 124 wall 150.041738590 s; (134910 ticks, 633 unaccounted, 0 excluded)
+     LoadIC_Megamorphic     43043   31.9%   33.2%  Builtin: LoadIC_Megamorphic
+     giveWay                12652    9.4%    9.8%  JS: *giveWay /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5294:19
+     inRunBox                   3    0.0%    0.0%  JS: *inRunBox /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5288:20
+     regMargin            (not in the profile)
+     islandSurface             30    0.0%    0.0%  JS: *islandSurface /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5684:25
+     aeroPass               12238    9.1%    9.4%  JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21018:20
+     substep                 5518    4.1%    4.3%  JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+     fsin                     181    0.1%    0.1%  JS: *fsin /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:160:16
+     fcos                     152    0.1%    0.1%  JS: *fcos /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:167:16
+     _fdRem                    45    0.0%    0.0%  JS: *_fdRem /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:102:18
+-- ls4 side B (master): exit 124 wall 150.026365630 s; (135524 ticks, 776 unaccounted, 0 excluded)
+     LoadIC_Megamorphic     40779   30.1%   31.5%  Builtin: LoadIC_Megamorphic
+     giveWay                11886    8.8%    9.2%  JS: *giveWay /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-B/flyDiy/tools/flight_core.js:5290:19
+     inRunBox                   2    0.0%    0.0%  JS: *inRunBox /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-B/flyDiy/tools/flight_core.js:5285:20
+     regMargin            (not in the profile)
+     islandSurface             31    0.0%    0.0%  JS: *islandSurface /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-B/flyDiy/tools/flight_core.js:5680:25
+     aeroPass               10503    7.7%    8.1%  JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-B/flyDiy/tools/flight_core.js:21014:20
+     substep                 4984    3.7%    3.8%  JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-B/flyDiy/tools/flight_core.js:22294:19
+     fsin                    3384    2.5%    2.6%  JS: *fsin /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-B/flyDiy/tools/flight_core.js:160:16
+     fcos                    3982    2.9%    3.1%  JS: *fcos /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-B/flyDiy/tools/flight_core.js:167:16
+     _fdRem                  2587    1.9%    2.0%  JS: *_fdRem /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-B/flyDiy/tools/flight_core.js:102:18
+-- cub side A (card): exit 0 wall 67.963598400 s; (60675 ticks, 192 unaccounted, 0 excluded)
+     LoadIC_Megamorphic      2501    4.1%    4.5%  Builtin: LoadIC_Megamorphic
+     giveWay                   16    0.0%    0.0%  JS: *giveWay /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5294:19
+     inRunBox                 110    0.2%    0.2%  JS: *inRunBox /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5288:20
+     regMargin            (not in the profile)
+     islandSurface             15    0.0%    0.0%  JS: *islandSurface /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5684:25
+     aeroPass               11051   18.2%   19.9%  JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21018:20
+     substep                 2435    4.0%    4.4%  JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+     fsin                     101    0.2%    0.2%  JS: *fsin /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:160:16
+     fcos                      50    0.1%    0.1%  JS: *fcos /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:167:16
+     _fdRem                    19    0.0%    0.0%  JS: *_fdRem /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:102:18
+-- cub side B (master): exit 0 wall 70.250408189 s; (62712 ticks, 205 unaccounted, 0 excluded)
+     LoadIC_Megamorphic      2861    4.6%    4.9%  Builtin: LoadIC_Megamorphic
+     giveWay                   40    0.1%    0.1%  JS: *giveWay /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-B/flyDiy/tools/flight_core.js:5290:19
+     inRunBox                 129    0.2%    0.2%  JS: *inRunBox /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-B/flyDiy/tools/flight_core.js:5285:20
+     regMargin            (not in the profile)
+     islandSurface             41    0.1%    0.1%  JS: *islandSurface /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-B/flyDiy/tools/flight_core.js:5680:25
+     aeroPass               11667   18.6%   20.1%  JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-B/flyDiy/tools/flight_core.js:21014:20
+     substep                 2405    3.8%    4.1%  JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-B/flyDiy/tools/flight_core.js:22294:19
+     fsin                     275    0.4%    0.5%  JS: *fsin /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-B/flyDiy/tools/flight_core.js:160:16
+     fcos                     231    0.4%    0.4%  JS: *fcos /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-B/flyDiy/tools/flight_core.js:167:16
+     _fdRem                   135    0.2%    0.2%  JS: *_fdRem /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-B/flyDiy/tools/flight_core.js:102:18
+
+== 3 GATES (card | master) ==
+BUILD          | PASS                       | PASS                       | 
+COMMITHYGIENE  | PASS                       | PASS                       | 
+CONTACT        | FAIL                       | FAIL                       | 
+FRAMECOST      | FAIL (15)                  | FAIL (15)                  | 
+ROUNDTRIP      | FAIL (5)                   | FAIL (5)                   | 
+
+CONTACT A|   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+CONTACT A|   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+CONTACT A|   FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+CONTACT A|   FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+CONTACT A|   FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+CONTACT A|   FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+CONTACT A|   FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+CONTACT B|   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+CONTACT B|   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+CONTACT B|   FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+CONTACT B|   FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+CONTACT B|   FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+CONTACT B|   FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+CONTACT B|   FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+FRAMECOST A|   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+FRAMECOST A|   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+FRAMECOST A|   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+FRAMECOST A|   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+FRAMECOST A|   FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+FRAMECOST A|   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+FRAMECOST A|   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+FRAMECOST A|   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+FRAMECOST A|   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+FRAMECOST A|   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+FRAMECOST A|   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+FRAMECOST A|   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+FRAMECOST A|   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+FRAMECOST A|   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+FRAMECOST A|   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+FRAMECOST B|   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+FRAMECOST B|   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+FRAMECOST B|   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+FRAMECOST B|   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+FRAMECOST B|   FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+FRAMECOST B|   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+FRAMECOST B|   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+FRAMECOST B|   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+FRAMECOST B|   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+FRAMECOST B|   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+FRAMECOST B|   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+FRAMECOST B|   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+FRAMECOST B|   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+FRAMECOST B|   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+FRAMECOST B|   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+ROUNDTRIP A|   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+ROUNDTRIP A|   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+ROUNDTRIP A|   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+ROUNDTRIP A|   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+ROUNDTRIP A|   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+ROUNDTRIP B|   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+ROUNDTRIP B|   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+ROUNDTRIP B|   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+ROUNDTRIP B|   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+ROUNDTRIP B|   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))

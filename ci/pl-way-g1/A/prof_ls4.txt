@@ -1,0 +1,1062 @@
+(node:13677) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Statistical profiling result from isolate-0x32319000-13660-v8.log, (134910 ticks, 633 unaccounted, 0 excluded).
+
+ [Shared libraries]:
+   ticks  total  nonlib   name
+   4372    3.2%          /opt/node22/bin/node
+    999    0.7%          /usr/lib/x86_64-linux-gnu/libc.so.6
+     11    0.0%          [vdso]
+      2    0.0%          /usr/lib/x86_64-linux-gnu/libm.so.6
+
+ [JavaScript]:
+   ticks  total  nonlib   name
+  43043   31.9%   33.2%  Builtin: LoadIC_Megamorphic
+  14749   10.9%   11.4%  JS: *wasm-function[0]
+  12652    9.4%    9.8%  JS: *giveWay /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5294:19
+  12238    9.1%    9.4%  JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21018:20
+   5518    4.1%    4.3%  JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+   3786    2.8%    2.9%  JS: *applyInduction /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20542:26
+   3426    2.5%    2.6%  JS: *hyp3 /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:332:14
+   3384    2.5%    2.6%  JS: *integrate /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21840:21
+   2011    1.5%    1.6%  JS: *surfaceAt /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14343:14
+   1766    1.3%    1.4%  JS: *terrainH /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5148:20
+   1478    1.1%    1.1%  Builtin: LoadIC
+   1347    1.0%    1.0%  JS: *terrainH /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4463:27
+   1285    1.0%    1.0%  JS: *wearDelta /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14196:14
+   1208    0.9%    0.9%  JS: *apply /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10967:83
+   1132    0.8%    0.9%  JS: *beamPassFlat /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22268:24
+   1032    0.8%    0.8%  JS: *shapeMatch /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:17944:22
+    977    0.7%    0.8%  JS: *fpow /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:182:16
+    917    0.7%    0.7%  JS: *weighSources /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20531:24
+    850    0.6%    0.7%  JS: *terrainFast /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14254:16
+    700    0.5%    0.5%  Builtin: MathHypot
+    681    0.5%    0.5%  JS: *roadDist /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10614:18
+    627    0.5%    0.5%  JS: *inPoly /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10413:16
+    602    0.4%    0.5%  JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+    578    0.4%    0.4%  Builtin: LoadICTrampoline
+    549    0.4%    0.4%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11712:27
+    513    0.4%    0.4%  Builtin: FindOrderedHashMapEntry
+    425    0.3%    0.3%  JS: *carve /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:6445:17
+    407    0.3%    0.3%  Builtin: StoreIC_Megamorphic
+    407    0.3%    0.3%  Builtin: CallFunction_ReceiverIsNullOrUndefined
+    385    0.3%    0.3%  JS: *bodyAxes /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20738:20
+    364    0.3%    0.3%  JS: *tV2 /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4912:15
+    289    0.2%    0.2%  Builtin: KeyedLoadIC_Megamorphic
+    283    0.2%    0.2%  JS: *blob /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21434:18
+    268    0.2%    0.2%  JS: *extractRotation /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:17909:27
+    264    0.2%    0.2%  JS: *lakeAt /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:15487:20
+    245    0.2%    0.2%  JS: *apply /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10811:81
+    239    0.2%    0.2%  JS: *propMoments /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20932:23
+    226    0.2%    0.2%  Builtin: KeyedLoadIC
+    220    0.2%    0.2%  JS: *roadSegIdx /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10567:20
+    208    0.2%    0.2%  JS: *wind /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4032:18
+    201    0.1%    0.2%  Builtin: CallFunction_ReceiverIsNotNullOrUndefined
+    187    0.1%    0.1%  JS: *beamFlatten /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22255:23
+    181    0.1%    0.1%  JS: *fsin /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:160:16
+    176    0.1%    0.1%  JS: *domes /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4837:17
+    173    0.1%    0.1%  Builtin: Call_ReceiverIsNotNullOrUndefined
+    170    0.1%    0.1%  Builtin: RecordWriteSaveFP
+    167    0.1%    0.1%  JS: *bakeHydrology /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:6039:23
+    161    0.1%    0.1%  JS: ^ap.update /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:32004:15
+    153    0.1%    0.1%  JS: *avgP /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20735:16
+    152    0.1%    0.1%  JS: *fcos /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:167:16
+    152    0.1%    0.1%  JS: *_fdWords /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:37:20
+    151    0.1%    0.1%  Builtin: StringAdd_CheckNone
+    139    0.1%    0.1%  JS: *buildAIC /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20458:20
+    135    0.1%    0.1%  Builtin: StoreIC
+    133    0.1%    0.1%  JS: *twLine /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21660:18
+    129    0.1%    0.1%  JS: *bed /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:15626:19
+    119    0.1%    0.1%  Builtin: CompileLazy
+    105    0.1%    0.1%  Builtin: TypedArrayPrototypeSet
+    102    0.1%    0.1%  JS: *target /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10773:89
+     97    0.1%    0.1%  JS: *get hasAir /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:2295:22
+     92    0.1%    0.1%  JS: *vkSegment /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:17466:19
+     90    0.1%    0.1%  JS: *genShaftRpm /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:993:21
+     90    0.1%    0.1%  JS: *blendM /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4805:18
+     88    0.1%    0.1%  JS: *burn /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20282:16
+     88    0.1%    0.1%  Builtin: NumberToString
+     87    0.1%    0.1%  JS: *p /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:1628:7
+     84    0.1%    0.1%  Builtin: LoadICTrampoline_Megamorphic
+     83    0.1%    0.1%  JS: *roadFillet /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10487:20
+     83    0.1%    0.1%  JS: *genNetEig /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:53957:19
+     80    0.1%    0.1%  Builtin: CallFunction_ReceiverIsAny
+     77    0.1%    0.1%  JS: *polar /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20754:17
+     75    0.1%    0.1%  JS: *sdT /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:13679:17
+     68    0.1%    0.1%  JS: *build /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4432:17
+     67    0.0%    0.1%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11621:45
+     67    0.0%    0.1%  Builtin: BaselineOutOfLinePrologue
+     65    0.0%    0.1%  JS: *wearBoundRect /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14213:18
+     64    0.0%    0.0%  Builtin: Call_ReceiverIsNullOrUndefined
+     58    0.0%    0.0%  JS: *shoreDepth /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10725:20
+     58    0.0%    0.0%  JS: *_fdHi /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:33:17
+     58    0.0%    0.0%  Builtin: ArrayIncludesSmi
+     57    0.0%    0.0%  Builtin: StoreICTrampoline_Megamorphic
+     53    0.0%    0.0%  JS: *at /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10539:14
+     52    0.0%    0.0%  JS: *walk /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4499:17
+     51    0.0%    0.0%  JS: ^aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21018:20
+     49    0.0%    0.0%  JS: *roadInPoly /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10699:20
+     49    0.0%    0.0%  JS: *cutX /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:18779:16
+     49    0.0%    0.0%  Builtin: Add_Baseline
+     47    0.0%    0.0%  JS: *cpOf /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20432:16
+     47    0.0%    0.0%  JS: *atmosPropScale /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:1787:24
+     45    0.0%    0.0%  JS: *_fdRem /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:102:18
+     44    0.0%    0.0%  Builtin: Multiply_Baseline
+     43    0.0%    0.0%  JS: *hyp2 /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:350:14
+     42    0.0%    0.0%  JS: *read /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4425:16
+     39    0.0%    0.0%  JS: *bound /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10943:19
+     37    0.0%    0.0%  Builtin: ToBooleanForBaselineJump
+     36    0.0%    0.0%  Builtin: CreateShallowObjectLiteral
+     34    0.0%    0.0%  JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     34    0.0%    0.0%  JS: *driveRpm /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20030:20
+     34    0.0%    0.0%  Builtin: StoreFastElementIC_InBounds
+     34    0.0%    0.0%  Builtin: AddSmi_Baseline
+     32    0.0%    0.0%  JS: *twistHold /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:17836:21
+     32    0.0%    0.0%  Builtin: LessThan_Baseline
+     31    0.0%    0.0%  Builtin: StrictEqual_Baseline
+     30    0.0%    0.0%  JS: *readPanel /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20323:21
+     30    0.0%    0.0%  JS: *islandSurface /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5684:25
+     30    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11538:76
+     29    0.0%    0.0%  JS: *vkHorseshoe /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:17496:21
+     29    0.0%    0.0%  JS: *get atmos /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5997:14
+     28    0.0%    0.0%  JS: *planForestSteps /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11667:26
+     27    0.0%    0.0%  JS: *clCuts /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:18801:18
+     26    0.0%    0.0%  JS: *sdPoly /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10428:16
+     25    0.0%    0.0%  JS: *hMaxRect /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14280:13
+     24    0.0%    0.0%  JS: *gearStep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:19408:20
+     24    0.0%    0.0%  JS: *aicSig /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20506:18
+     24    0.0%    0.0%  Builtin: Subtract_Baseline
+     23    0.0%    0.0%  JS: *T1r /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:13424:15
+     21    0.0%    0.0%  JS: *waterAt /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5484:19
+     20    0.0%    0.0%  Builtin: KeyedStoreIC
+     20    0.0%    0.0%  Builtin: GreaterThan_Baseline
+     19    0.0%    0.0%  JS: *driveFrame /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20059:22
+     19    0.0%    0.0%  JS: *covers /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10806:48
+     19    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11690:43
+     19    0.0%    0.0%  Builtin: FastNewClosure
+     18    0.0%    0.0%  JS: *roadDistNear /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10651:22
+     18    0.0%    0.0%  Builtin: StrictEqual
+     18    0.0%    0.0%  Builtin: DefineNamedOwnIC
+     18    0.0%    0.0%  Builtin: Call_ReceiverIsNullOrUndefined_Baseline_Compact
+     18    0.0%    0.0%  Builtin: Call_ReceiverIsNotNullOrUndefined_Baseline_Compact
+     18    0.0%    0.0%  Builtin: CallWithSpread
+     17    0.0%    0.0%  JS: ^bakeHydrology /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:6039:23
+     17    0.0%    0.0%  Builtin: Increment_Baseline
+     17    0.0%    0.0%  Builtin: CreateShallowArrayLiteral
+     16    0.0%    0.0%  JS: ^substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+     16    0.0%    0.0%  JS: *T /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:1627:7
+     16    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11538:126
+     16    0.0%    0.0%  Builtin: MathMax
+     16    0.0%    0.0%  Builtin: ArrayIteratorPrototypeNext
+     15    0.0%    0.0%  JS: *cgVel /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22848:17
+     15    0.0%    0.0%  Builtin: LoadGlobalIC
+     15    0.0%    0.0%  Builtin: Divide_Baseline
+     14    0.0%    0.0%  JS: *armFrame /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:19150:20
+     14    0.0%    0.0%  JS: *S.groundSteer /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:29009:19
+     14    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:32250:23
+     14    0.0%    0.0%  Builtin: SetDataProperties
+     14    0.0%    0.0%  Builtin: MathMin
+     14    0.0%    0.0%  Builtin: KeyedLoadICBaseline
+     12    0.0%    0.0%  JS: *wetArmFrame /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:19767:23
+     12    0.0%    0.0%  JS: *shapeGoalReport /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:17997:27
+     12    0.0%    0.0%  JS: *overlapsAny /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11535:23
+     12    0.0%    0.0%  JS: *makeWorld /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4550:19
+     12    0.0%    0.0%  JS: *h0 /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4680:14
+     12    0.0%    0.0%  JS: *S.sense /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:28662:13
+     12    0.0%    0.0%  Builtin: FindOrderedHashSetEntry
+     12    0.0%    0.0%  Builtin: CEntry_Return1_ArgvOnStack_BuiltinExit
+     12    0.0%    0.0%  Builtin: ArraySome
+     11    0.0%    0.0%  JS: *shoulderAt /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14385:15
+     11    0.0%    0.0%  JS: *apply /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:32587:19
+     10    0.0%    0.0%  JS: *stats /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22803:17
+     10    0.0%    0.0%  JS: *dmgFrame /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:19447:20
+     10    0.0%    0.0%  Builtin: MultiplySmi_Baseline
+     10    0.0%    0.0%  Builtin: GrowFastSmiOrObjectElements
+      9    0.0%    0.0%  JS: *treeAeroBlocked /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5369:27
+      9    0.0%    0.0%  Builtin: CallIteratorWithFeedback
+      8    0.0%    0.0%  JS: *sigma /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:1641:17
+      8    0.0%    0.0%  JS: *envFrame /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21604:20
+      8    0.0%    0.0%  JS: *cond /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:31991:16
+      8    0.0%    0.0%  JS: *cgPos /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22843:17
+      8    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:15547:22
+      8    0.0%    0.0%  Builtin: LoadICBaseline
+      8    0.0%    0.0%  Builtin: LessThanOrEqual_Baseline
+      8    0.0%    0.0%  Builtin: JSBuiltinsConstructStub
+      8    0.0%    0.0%  Builtin: DivideSmi_Baseline
+      8    0.0%    0.0%  Builtin: CEntry_Return1_ArgvOnStack_NoBuiltinExit
+      7    0.0%    0.0%  JS: *wheelsOnGround /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22810:26
+      7    0.0%    0.0%  JS: *makeModifier0 /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10765:23
+      7    0.0%    0.0%  JS: *deg /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:29780:8
+      7    0.0%    0.0%  JS: *clearOf /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11695:19
+      7    0.0%    0.0%  Builtin: IterableToListWithSymbolLookup
+      7    0.0%    0.0%  Builtin: ArrayPrototypePush
+      7    0.0%    0.0%  Builtin: ArrayMap
+      6    0.0%    0.0%  JS: *roadWithin /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11688:22
+      6    0.0%    0.0%  JS: *polyRoad /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10531:18
+      6    0.0%    0.0%  JS: *norm3 /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20732:17
+      6    0.0%    0.0%  JS: *groundMaxRect /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4963:25
+      6    0.0%    0.0%  JS: *farBox /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11687:18
+      6    0.0%    0.0%  JS: *excludeAt /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14353:14
+      6    0.0%    0.0%  JS: *ellF /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20430:16
+      6    0.0%    0.0%  JS: *densityAlt /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:1646:22
+      6    0.0%    0.0%  JS: *boundOf /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20440:19
+      6    0.0%    0.0%  Builtin: Negate_Baseline
+      6    0.0%    0.0%  Builtin: GreaterThanOrEqual_Baseline
+      6    0.0%    0.0%  Builtin: AllocateInYoungGeneration
+      5    0.0%    0.0%  JS: ^readPanel /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20323:21
+      5    0.0%    0.0%  JS: *riverWater /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:6467:22
+      5    0.0%    0.0%  JS: *localH /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14311:13
+      5    0.0%    0.0%  JS: *axes /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22853:16
+      5    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11551:27
+      5    0.0%    0.0%  Builtin: StoreInArrayLiteralIC
+      5    0.0%    0.0%  Builtin: KeyedLoadIC_PolymorphicName
+      5    0.0%    0.0%  Builtin: GrowFastDoubleElements
+      5    0.0%    0.0%  Builtin: Call_ReceiverIsAny
+      5    0.0%    0.0%  Builtin: ArrayTimSort
+      4    0.0%    0.0%  JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      4    0.0%    0.0%  JS: ^composeSteps /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:13314:23
+      4    0.0%    0.0%  JS: *wheelContacts /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22838:25
+      4    0.0%    0.0%  JS: *vnoise /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:6514:18
+      4    0.0%    0.0%  JS: *treeAt /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:6556:18
+      4    0.0%    0.0%  JS: *sd /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:13745:71
+      4    0.0%    0.0%  JS: *polyBBox /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10401:18
+      4    0.0%    0.0%  JS: *meets /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14803:51
+      4    0.0%    0.0%  JS: *beamStrains /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22297:23
+      4    0.0%    0.0%  JS: *_fdKSin /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:145:19
+      4    0.0%    0.0%  Builtin: RecordWriteIgnoreFP
+      4    0.0%    0.0%  Builtin: FastNewFunctionContextFunction
+      4    0.0%    0.0%  Builtin: Equal_Baseline
+      3    0.0%    0.0%  JS: ^treeAeroBlocked /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5369:27
+      3    0.0%    0.0%  JS: ^clCuts /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:18801:18
+      3    0.0%    0.0%  JS: ^S.groundSteer /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:29009:19
+      3    0.0%    0.0%  JS: *terrainH /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14181:13
+      3    0.0%    0.0%  JS: *setStatus /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:31992:21
+      3    0.0%    0.0%  JS: *runwayLeft /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:33155:24
+      3    0.0%    0.0%  JS: *px /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:6051:14
+      3    0.0%    0.0%  JS: *predict /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4333:17
+      3    0.0%    0.0%  JS: *inRunBox /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5288:20
+      3    0.0%    0.0%  JS: *groundH /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:31038:19
+      3    0.0%    0.0%  JS: *get slopeMax /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5971:17
+      3    0.0%    0.0%  JS: *get count /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:17025:16
+      3    0.0%    0.0%  JS: *engage /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:32559:20
+      3    0.0%    0.0%  JS: *bakeHydrology.x0 /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4857:5
+      3    0.0%    0.0%  JS: *S.steerK /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:28925:14
+      3    0.0%    0.0%  JS: *S.holdPitch /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:28736:17
+      3    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14809:35
+      3    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14808:20
+      3    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:13447:24
+      3    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11689:28
+      3    0.0%    0.0%  Builtin: SetPrototypeAdd
+      3    0.0%    0.0%  Builtin: SetConstructor
+      3    0.0%    0.0%  Builtin: MathRound
+      3    0.0%    0.0%  Builtin: MathFloor
+      3    0.0%    0.0%  Builtin: MapPrototypeSet
+      3    0.0%    0.0%  Builtin: Load_FastObjectElements_0
+      3    0.0%    0.0%  Builtin: LoadGlobalICBaseline
+      3    0.0%    0.0%  Builtin: InterpreterEntryTrampoline
+      3    0.0%    0.0%  Builtin: CreateTypedArray
+      3    0.0%    0.0%  Builtin: CloneFastJSArrayFillingHoles
+      3    0.0%    0.0%  Builtin: CanUseSameAccessor_FastObjectElements_0
+      3    0.0%    0.0%  Builtin: BaselineLeaveFrame
+      2    0.0%    0.0%  JS: ~draw /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11680:16
+      2    0.0%    0.0%  JS: ^wearBoundRect /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14213:18
+      2    0.0%    0.0%  JS: ^waterH /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5525:18
+      2    0.0%    0.0%  JS: ^sowPlotsSteps /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11522:24
+      2    0.0%    0.0%  JS: ^sheetOf /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:30018:19
+      2    0.0%    0.0%  JS: ^propWater /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:19642:21
+      2    0.0%    0.0%  JS: ^probe /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22761:17
+      2    0.0%    0.0%  JS: ^planForestSteps /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11667:26
+      2    0.0%    0.0%  JS: ^obstFrame /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:19521:21
+      2    0.0%    0.0%  JS: ^groundSteer /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:32511:25
+      2    0.0%    0.0%  JS: ^groundMaxRect /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4963:25
+      2    0.0%    0.0%  JS: ^contest /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:15576:23
+      2    0.0%    0.0%  JS: ^beamSimd /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:17613:18
+      2    0.0%    0.0%  JS: ^apply /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:32587:19
+      2    0.0%    0.0%  JS: *stopDist /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:30148:20
+      2    0.0%    0.0%  JS: *stonesAt /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14242:13
+      2    0.0%    0.0%  JS: *sd /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:13754:120
+      2    0.0%    0.0%  JS: *reserveOf /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:30165:21
+      2    0.0%    0.0%  JS: *pz /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:6051:47
+      2    0.0%    0.0%  JS: *ph /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:6523:14
+      2    0.0%    0.0%  JS: *onOtherRoad /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11558:23
+      2    0.0%    0.0%  JS: *guardFrame /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20187:22
+      2    0.0%    0.0%  JS: *get /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:2351:44
+      2    0.0%    0.0%  JS: *fbm /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10391:13
+      2    0.0%    0.0%  JS: *cl /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4498:14
+      2    0.0%    0.0%  JS: *bound /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10796:19
+      2    0.0%    0.0%  JS: *S.slew /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:29161:12
+      2    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14298:16
+      2    0.0%    0.0%  Builtin: WasmAllocateInYoungGeneration
+      2    0.0%    0.0%  Builtin: SubtractSmi_Baseline
+      2    0.0%    0.0%  Builtin: Modulus_Baseline
+      2    0.0%    0.0%  Builtin: MathAbs
+      2    0.0%    0.0%  Builtin: LoadIC_NoFeedback
+      2    0.0%    0.0%  Builtin: DoubleToI
+      2    0.0%    0.0%  Builtin: ArrayIncludesSmiOrObject
+      1    0.0%    0.0%  JS: ~standPadOf /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:12245:20
+      1    0.0%    0.0%  JS: ~smooth /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:3205:18
+      1    0.0%    0.0%  JS: ~sideOf /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:27279:18
+      1    0.0%    0.0%  JS: ~shoreDepth /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10725:20
+      1    0.0%    0.0%  JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      1    0.0%    0.0%  JS: ~predict /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4333:17
+      1    0.0%    0.0%  JS: ~pin /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:13796:17
+      1    0.0%    0.0%  JS: ~gsAdd /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14044:17
+      1    0.0%    0.0%  JS: ~gridAdd /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11693:19
+      1    0.0%    0.0%  JS: ~genLattice /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:47135:20
+      1    0.0%    0.0%  JS: ~T1s /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:13542:15
+      1    0.0%    0.0%  JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:1:1
+      1    0.0%    0.0%  JS: ^wetArmFrame /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:19767:23
+      1    0.0%    0.0%  JS: ^wearDelta /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14196:14
+      1    0.0%    0.0%  JS: ^waterFrame /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20163:22
+      1    0.0%    0.0%  JS: ^vkSemi /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:17483:16
+      1    0.0%    0.0%  JS: ^trunkFrame /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:19539:22
+      1    0.0%    0.0%  JS: ^subarray node:buffer:1181:46
+      1    0.0%    0.0%  JS: ^step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+      1    0.0%    0.0%  JS: ^stampTtype /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14093:15
+      1    0.0%    0.0%  JS: ^shapeMatch /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:17944:22
+      1    0.0%    0.0%  JS: ^shapeGoalReport /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:17997:27
+      1    0.0%    0.0%  JS: ^setStatus /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:31992:21
+      1    0.0%    0.0%  JS: ^segHitsRect /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10439:21
+      1    0.0%    0.0%  JS: ^roadSegIdx /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10567:20
+      1    0.0%    0.0%  JS: ^roadDist /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10614:18
+      1    0.0%    0.0%  JS: ^roadCrossesPoly /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10666:25
+      1    0.0%    0.0%  JS: ^rect /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11020:9
+      1    0.0%    0.0%  JS: ^readFileSync node:fs:433:22
+      1    0.0%    0.0%  JS: ^read /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4425:16
+      1    0.0%    0.0%  JS: ^overlapsAny /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11535:23
+      1    0.0%    0.0%  JS: ^onOtherRoad /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11558:23
+      1    0.0%    0.0%  JS: ^normalizeRequirableId node:internal/bootstrap/realm:302:31
+      1    0.0%    0.0%  JS: ^makeSim /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:17664:17
+      1    0.0%    0.0%  JS: ^makeModifier0 /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10765:23
+      1    0.0%    0.0%  JS: ^hPush /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:6100:17
+      1    0.0%    0.0%  JS: ^hMaxRect /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14280:13
+      1    0.0%    0.0%  JS: ^genDcRoots /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:58078:20
+      1    0.0%    0.0%  JS: ^fqStep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:29995:18
+      1    0.0%    0.0%  JS: ^extractRotation /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:17909:27
+      1    0.0%    0.0%  JS: ^driveFrame /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20059:22
+      1    0.0%    0.0%  JS: ^domes /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4837:17
+      1    0.0%    0.0%  JS: ^dmgOver /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:19474:19
+      1    0.0%    0.0%  JS: ^dmgFrame /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:19447:20
+      1    0.0%    0.0%  JS: ^deTop /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:30124:12
+      1    0.0%    0.0%  JS: ^cutMembers /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:18649:22
+      1    0.0%    0.0%  JS: ^covers /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10806:48
+      1    0.0%    0.0%  JS: ^concat node:buffer:582:32
+      1    0.0%    0.0%  JS: ^cgPos /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22843:17
+      1    0.0%    0.0%  JS: ^burn /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20282:16
+      1    0.0%    0.0%  JS: ^buildAIC /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20458:20
+      1    0.0%    0.0%  JS: ^bodyAxes /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20738:20
+      1    0.0%    0.0%  JS: ^beamPassFlat /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22268:24
+      1    0.0%    0.0%  JS: ^beamFlatten /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22255:23
+      1    0.0%    0.0%  JS: ^avgP /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20735:16
+      1    0.0%    0.0%  JS: ^at /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10539:14
+      1    0.0%    0.0%  JS: ^_fdRem /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:102:18
+      1    0.0%    0.0%  JS: ^T1r /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:13424:15
+      1    0.0%    0.0%  JS: ^S.slew /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:29161:12
+      1    0.0%    0.0%  JS: ^S.porpoise /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:28727:16
+      1    0.0%    0.0%  JS: ^<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:32250:23
+      1    0.0%    0.0%  JS: ^<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:13609:32
+      1    0.0%    0.0%  JS: ^<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11686:28
+      1    0.0%    0.0%  JS: ^<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11551:27
+      1    0.0%    0.0%  JS: *weight /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10767:18
+      1    0.0%    0.0%  JS: *water /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:6452:17
+      1    0.0%    0.0%  JS: *vegAt /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14082:10
+      1    0.0%    0.0%  JS: *terrainHBuild /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5198:25
+      1    0.0%    0.0%  JS: *rho /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:1642:15
+      1    0.0%    0.0%  JS: *query /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11018:10
+      1    0.0%    0.0%  JS: *propWater /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:19642:21
+      1    0.0%    0.0%  JS: *processChunkSync node:zlib:408:26
+      1    0.0%    0.0%  JS: *moistN /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:6526:18
+      1    0.0%    0.0%  JS: *measureTailEps /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20554:26
+      1    0.0%    0.0%  JS: *hash2 /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4640:17
+      1    0.0%    0.0%  JS: *hPop /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:6104:16
+      1    0.0%    0.0%  JS: *hAtS /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:13532:31
+      1    0.0%    0.0%  JS: *gsOf /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:34337:22
+      1    0.0%    0.0%  JS: *gridAdd /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11693:19
+      1    0.0%    0.0%  JS: *get sea /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:6003:12
+      1    0.0%    0.0%  JS: *gear /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22993:18
+      1    0.0%    0.0%  JS: *g /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:28629:13
+      1    0.0%    0.0%  JS: *distW /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:6365:17
+      1    0.0%    0.0%  JS: *distPtSeg /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:10421:19
+      1    0.0%    0.0%  JS: *coastAt /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:15477:21
+      1    0.0%    0.0%  JS: *clamp /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:28634:17
+      1    0.0%    0.0%  JS: *cellOf /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:15618:22
+      1    0.0%    0.0%  JS: *addMany /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11008:12
+      1    0.0%    0.0%  JS: *actStep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:227:19
+      1    0.0%    0.0%  JS: *_fdWithLo /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:36:21
+      1    0.0%    0.0%  JS: *_fdKCos /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:152:19
+      1    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:33289:24
+      1    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:33287:46
+      1    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:15551:28
+      1    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14811:41
+      1    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14810:32
+      1    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14046:20
+      1    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:13535:81
+      1    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:13463:54
+      1    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:13457:25
+      1    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:12314:56
+      1    0.0%    0.0%  JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11686:28
+      1    0.0%    0.0%  Builtin: StringAddConvertRight
+      1    0.0%    0.0%  Builtin: StoreInArrayLiteralICBaseline
+      1    0.0%    0.0%  Builtin: StoreICTrampoline
+      1    0.0%    0.0%  Builtin: StoreICBaseline
+      1    0.0%    0.0%  Builtin: ModulusSmi_Baseline
+      1    0.0%    0.0%  Builtin: MathAtan2
+      1    0.0%    0.0%  Builtin: LoadGlobalIC_NoFeedback
+      1    0.0%    0.0%  Builtin: KeyedStoreIC_Megamorphic
+      1    0.0%    0.0%  Builtin: KeyedLoadICTrampoline_Megamorphic
+      1    0.0%    0.0%  Builtin: InterpreterEnterAtBytecode
+      1    0.0%    0.0%  Builtin: GetIteratorBaseline
+      1    0.0%    0.0%  Builtin: DefineNamedOwnICBaseline
+      1    0.0%    0.0%  Builtin: CreateEmptyArrayLiteral
+      1    0.0%    0.0%  Builtin: CreateDataProperty
+      1    0.0%    0.0%  Builtin: Construct {1}
+      1    0.0%    0.0%  Builtin: CloneFastJSArray
+      1    0.0%    0.0%  Builtin: CallVarargs
+      1    0.0%    0.0%  Builtin: CallApiCallbackOptimizedNoProfiling
+      1    0.0%    0.0%  Builtin: BitwiseXor_Baseline
+      1    0.0%    0.0%  Builtin: BitwiseOrSmi_Baseline
+      1    0.0%    0.0%  Builtin: BigIntUnaryMinus
+      1    0.0%    0.0%  Builtin: ArrayPrototypeValues
+      1    0.0%    0.0%  Builtin: ArrayPrototypeSlice
+      1    0.0%    0.0%  Builtin: ArrayEvery
+
+ [C++]:
+   ticks  total  nonlib   name
+    138    0.1%    0.1%  pthread_cond_signal@@GLIBC_2.3.2
+    125    0.1%    0.1%  fputc@@GLIBC_2.2.5
+     61    0.0%    0.0%  __write@@GLIBC_2.2.5
+     29    0.0%    0.0%  __libc_malloc@@GLIBC_2.2.5
+     26    0.0%    0.0%  __getpid@@GLIBC_2.2.5
+     17    0.0%    0.0%  __pthread_mutex_lock@GLIBC_2.2.5
+     11    0.0%    0.0%  __pthread_rwlock_wrlock@GLIBC_2.2.5
+      9    0.0%    0.0%  __read@@GLIBC_2.2.5
+      9    0.0%    0.0%  __munmap@@GLIBC_PRIVATE
+      8    0.0%    0.0%  __pthread_rwlock_unlock@GLIBC_2.2.5
+      7    0.0%    0.0%  _IO_fwrite@@GLIBC_2.2.5
+      6    0.0%    0.0%  isprint@@GLIBC_2.2.5
+      6    0.0%    0.0%  __libc_free@@GLIBC_2.2.5
+      5    0.0%    0.0%  syscall@@GLIBC_2.2.5
+      5    0.0%    0.0%  brk@@GLIBC_2.2.5
+      5    0.0%    0.0%  __open@@GLIBC_2.2.5
+      5    0.0%    0.0%  __mmap@@GLIBC_PRIVATE
+      5    0.0%    0.0%  __lll_lock_wake_private@@GLIBC_PRIVATE
+      4    0.0%    0.0%  __pthread_mutex_unlock@GLIBC_2.2.5
+      4    0.0%    0.0%  __clock_gettime@@GLIBC_PRIVATE
+      3    0.0%    0.0%  __libc_calloc@@GLIBC_2.2.5
+      2    0.0%    0.0%  pthread_cond_broadcast@@GLIBC_2.3.2
+      2    0.0%    0.0%  malloc_usable_size@@GLIBC_2.2.5
+      2    0.0%    0.0%  __pthread_mutex_init@GLIBC_2.2.5
+      2    0.0%    0.0%  __lll_lock_wait_private@@GLIBC_PRIVATE
+      1    0.0%    0.0%  pthread_cond_init@@GLIBC_2.3.2
+      1    0.0%    0.0%  pthread_cond_destroy@@GLIBC_2.3.2
+      1    0.0%    0.0%  __libc_alloca_cutoff@@GLIBC_PRIVATE
+      1    0.0%    0.0%  _IO_file_xsputn@@GLIBC_2.2.5
+      1    0.0%    0.0%  _IO_fflush@@GLIBC_2.2.5
+
+ [Summary]:
+   ticks  total  nonlib   name
+  128392   95.2%   99.1%  JavaScript
+    501    0.4%    0.4%  C++
+   2878    2.1%    2.2%  GC
+   5384    4.0%          Shared libraries
+    633    0.5%          Unaccounted
+
+ [C++ entry points]:
+   ticks    cpp   total   name
+    125   51.0%    0.1%  fputc@@GLIBC_2.2.5
+     51   20.8%    0.0%  __write@@GLIBC_2.2.5
+     14    5.7%    0.0%  pthread_cond_signal@@GLIBC_2.3.2
+      9    3.7%    0.0%  __read@@GLIBC_2.2.5
+      7    2.9%    0.0%  _IO_fwrite@@GLIBC_2.2.5
+      6    2.4%    0.0%  isprint@@GLIBC_2.2.5
+      5    2.0%    0.0%  syscall@@GLIBC_2.2.5
+      5    2.0%    0.0%  brk@@GLIBC_2.2.5
+      5    2.0%    0.0%  __open@@GLIBC_2.2.5
+      5    2.0%    0.0%  __libc_malloc@@GLIBC_2.2.5
+      3    1.2%    0.0%  __libc_calloc@@GLIBC_2.2.5
+      2    0.8%    0.0%  __munmap@@GLIBC_PRIVATE
+      2    0.8%    0.0%  __lll_lock_wake_private@@GLIBC_PRIVATE
+      2    0.8%    0.0%  __libc_free@@GLIBC_2.2.5
+      1    0.4%    0.0%  __lll_lock_wait_private@@GLIBC_PRIVATE
+      1    0.4%    0.0%  __clock_gettime@@GLIBC_PRIVATE
+      1    0.4%    0.0%  _IO_file_xsputn@@GLIBC_2.2.5
+      1    0.4%    0.0%  _IO_fflush@@GLIBC_2.2.5
+
+ [Bottom up (heavy) profile]:
+  Note: percentage shows a share of a particular caller in the total
+  amount of its parent calls.
+  Callers occupying less than 1.0% are not shown.
+
+   ticks parent  name
+  43043   31.9%  Builtin: LoadIC_Megamorphic
+  22045   51.2%    JS: *giveWay /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5294:19
+  14946   67.8%      JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+  14895   99.7%        JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+  10746   72.1%          JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+  10746  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+   3608   24.2%          JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+   3608  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    541    3.6%          JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    541  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+   7086   32.1%      JS: *islandSurface /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5684:25
+   7007   98.9%        JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+   7007  100.0%          JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+   5645   80.6%            JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+   1362   19.4%            JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+  14290   33.2%    JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+  14227   99.6%      JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+  10218   71.8%        JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+  10218  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+  10218  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+   3400   23.9%        JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+   3400  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+   3400  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+    609    4.3%        JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    609  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    609  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+   6557   15.2%    JS: *islandSurface /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5684:25
+   6491   99.0%      JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+   6491  100.0%        JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+   5213   80.3%          JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+   5213  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+   1278   19.7%          JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+   1278  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+
+  14749   10.9%  JS: *wasm-function[0]
+  14747  100.0%    JS: *beamPassFlat /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22268:24
+  14731   99.9%      JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+  14551   98.8%        JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+  10524   72.3%          JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+  10524  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+   3508   24.1%          JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+   3508  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    500    3.4%          JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    500  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    180    1.2%        JS: ^step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     92   51.1%          JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     92  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     88   48.9%          JS: ~genShakedown /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:57078:22
+     88  100.0%            JS: ~shakedown /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:183:131
+
+  12652    9.4%  JS: *giveWay /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5294:19
+   8694   68.7%    JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+   8659   99.6%      JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+   6218   71.8%        JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+   6218  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+   6218  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+   2084   24.1%        JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+   2084  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+   2084  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+    357    4.1%        JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    357  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    357  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+   3921   31.0%    JS: *islandSurface /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5684:25
+   3879   98.9%      JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+   3879  100.0%        JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+   3096   79.8%          JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+   3096  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    783   20.2%          JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    783  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+
+  12238    9.1%  JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21018:20
+  12186   99.6%    JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+  11899   97.6%      JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+   8448   71.0%        JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+   8448  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+   8448  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+   2874   24.2%        JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+   2874  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+   2874  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+    546    4.6%        JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    546  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    546  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+    287    2.4%      JS: ^step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+    146   50.9%        JS: ~genShakedown /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:57078:22
+    146  100.0%          JS: ~shakedown /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:183:131
+    146  100.0%            JS: ~machineSheet /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:36121:22
+    141   49.1%        JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    141  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    141  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+
+   5518    4.1%  JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+   5420   98.2%    JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+   3820   70.5%      JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+   3820  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+   3820  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+   1385   25.6%      JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+   1385  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+   1385  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+    210    3.9%      JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    210  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    210  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     77    1.4%    JS: ^step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     43   55.8%      JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     43  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     43  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     34   44.2%      JS: ~genShakedown /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:57078:22
+     34  100.0%        JS: ~shakedown /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:183:131
+     34  100.0%          JS: ~machineSheet /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:36121:22
+     34  100.0%            JS: ~sheetOf /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:30018:19
+
+   4372    3.2%  /opt/node22/bin/node
+   1022   23.4%    /opt/node22/bin/node
+    203   19.9%      JS: *weighSources /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20531:24
+    203  100.0%        JS: *applyInduction /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20542:26
+    202   99.5%          JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21018:20
+    202  100.0%            JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+    143   14.0%      JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+    143  100.0%        JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+    103   72.0%          JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    103  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     36   25.2%          JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     36  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      4    2.8%          JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      4  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    135   13.2%      JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21018:20
+    135  100.0%        JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+    134   99.3%          JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+    100   74.6%            JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     29   21.6%            JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      5    3.7%            JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     80    7.8%      JS: *applyInduction /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20542:26
+     80  100.0%        JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21018:20
+     80  100.0%          JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+     79   98.8%            JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+      1    1.3%            JS: ^step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     70    6.8%      JS: ^zmKey /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14802:19
+     44   62.9%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14933:66
+     44  100.0%          JS: ^zoneMemoSteps /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11495:24
+     44  100.0%            Builtin: GeneratorPrototypeNext
+     26   37.1%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14843:65
+     26  100.0%          JS: ^zoneMemoSteps /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11495:24
+     26  100.0%            Builtin: GeneratorPrototypeNext
+     50    4.9%      JS: *wearBoundRect /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14213:18
+     40   80.0%        JS: *groundMaxRect /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4963:25
+     40  100.0%          JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     37   92.5%            JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      3    7.5%            JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     10   20.0%        JS: ^groundMaxRect /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4963:25
+     10  100.0%          JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     10  100.0%            JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     50    4.9%      JS: *processChunkSync node:zlib:408:26
+     50  100.0%        JS: ^zlibBufferSync node:zlib:166:24
+     50  100.0%          JS: ~syncBufferWrapper node:zlib:791:38
+     50  100.0%            JS: ~islandBoot0 /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/island_node.js:98:21
+     29    2.8%      JS: ~zmKey /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14802:19
+     29  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14843:65
+     17   58.6%          JS: ^zoneMemoSteps /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11495:24
+     17  100.0%            Builtin: GeneratorPrototypeNext
+     12   41.4%          JS: ~zoneMemoSteps /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11495:24
+     12  100.0%            Builtin: GeneratorPrototypeNext
+     26    2.5%      JS: *giveWay /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5294:19
+     15   57.7%        JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+     15  100.0%          JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+      8   53.3%            JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      6   40.0%            JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      1    6.7%            JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     11   42.3%        JS: *islandSurface /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5684:25
+     11  100.0%          JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+     11  100.0%            JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     16    1.6%      Builtin: SetPrototypeAdd
+     14   87.5%        JS: *hMaxRect /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14280:13
+     11   78.6%          JS: *groundMaxRect /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4963:25
+     11  100.0%            JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+      3   21.4%          JS: ^groundMaxRect /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4963:25
+      3  100.0%            JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+      1    6.3%        JS: *addMany /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11008:12
+      1  100.0%          JS: ^composeSteps /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:13314:23
+      1  100.0%            Builtin: GeneratorPrototypeNext
+      1    6.3%        JS: *<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14292:38
+      1  100.0%          JS: ^rect /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:11020:9
+      1  100.0%            JS: ^hMaxRect /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14280:13
+     11    1.1%      JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     11  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     11  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     11    1.1%      JS: *build /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4432:17
+     11  100.0%        JS: *build /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4432:17
+     11  100.0%          JS: *build /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4432:17
+     11  100.0%            JS: *build /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4432:17
+    366    8.4%    JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+    365   99.7%      JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+    264   72.3%        JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    264  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    264  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     83   22.7%        JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     83  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     83  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     18    4.9%        JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     18  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     18  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+    218    5.0%    JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21018:20
+    215   98.6%      JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+    176   81.9%        JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     75   42.6%          JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     75  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     48   27.3%          JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     48  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     47   26.7%          JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     47  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      6    3.4%          JS: ~genShakedown /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:57078:22
+      6  100.0%            JS: ~shakedown /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:183:131
+     39   18.1%        JS: ^step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     23   59.0%          JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     23  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     16   41.0%          JS: ~genShakedown /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:57078:22
+     16  100.0%            JS: ~shakedown /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:183:131
+    171    3.9%    JS: ^processChunkSync node:zlib:408:26
+    126   73.7%      JS: ~zlibBufferSync node:zlib:166:24
+    126  100.0%        JS: ~syncBufferWrapper node:zlib:791:38
+    126  100.0%          JS: ~islandBoot0 /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/island_node.js:98:21
+    126  100.0%            JS: ~islandBoot /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/island_node.js:93:20
+     45   26.3%      JS: ^zlibBufferSync node:zlib:166:24
+     32   71.1%        JS: ~syncBufferWrapper node:zlib:791:38
+     32  100.0%          JS: ~islandBoot0 /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/island_node.js:98:21
+     32  100.0%            JS: ~islandBoot /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/island_node.js:93:20
+     13   28.9%        JS: ^syncBufferWrapper node:zlib:791:38
+      7   53.8%          JS: ~islandBoot0 /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/island_node.js:98:21
+      7  100.0%            JS: ~islandBoot /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/island_node.js:93:20
+      6   46.2%          JS: ^islandBoot0 /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/island_node.js:98:21
+      6  100.0%            JS: ~islandBoot /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/island_node.js:93:20
+     74    1.7%    JS: ~coreOf /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:54:16
+     74  100.0%      JS: ~loadPanel /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:55:19
+     74  100.0%        JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     74  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     74  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     69    1.6%    JS: *atmosPropScale /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:1787:24
+     69  100.0%      JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21018:20
+     69  100.0%        JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+     68   98.6%          JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     50   73.5%            JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     18   26.5%            JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      1    1.4%          JS: ^step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+      1  100.0%            JS: ~genShakedown /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:57078:22
+     53    1.2%    JS: ^wrapSafe node:internal/modules/cjs/loader:1671:18
+     48   90.6%      JS: ^<anonymous> node:internal/modules/cjs/loader:1731:37
+     48  100.0%        JS: ^<anonymous> node:internal/modules/cjs/loader:1878:37
+     47   97.9%          JS: ^<anonymous> node:internal/modules/cjs/loader:1490:33
+     47  100.0%            JS: ^<anonymous> node:internal/modules/cjs/loader:1193:24
+      1    2.1%          JS: ^<anonymous> node:internal/modules/cjs/loader:1193:24
+      1  100.0%            JS: ^wrapModuleLoad node:internal/modules/cjs/loader:237:24
+      5    9.4%      JS: ^<anonymous> node:internal/modules/cjs/loader:1193:24
+      5  100.0%        JS: ^wrapModuleLoad node:internal/modules/cjs/loader:237:24
+      5  100.0%          JS: ^<anonymous> node:internal/modules/cjs/loader:1519:36
+      5  100.0%            JS: ^require node:internal/modules/helpers:146:19
+
+   3786    2.8%  JS: *applyInduction /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20542:26
+   3767   99.5%    JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21018:20
+   3762   99.9%      JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+   3722   98.9%        JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+   2746   73.8%          JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+   2746  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    814   21.9%          JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    814  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    156    4.2%          JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    156  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     40    1.1%        JS: ^step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     23   57.5%          JS: ~genShakedown /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:57078:22
+     23  100.0%            JS: ~shakedown /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:183:131
+     17   42.5%          JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     17  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+
+   3426    2.5%  JS: *hyp3 /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:332:14
+   2961   86.4%    JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21018:20
+   2961  100.0%      JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+   2937   99.2%        JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+   2151   73.2%          JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+   2151  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    681   23.2%          JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    681  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    101    3.4%          JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    101  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    168    4.9%    JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+    166   98.8%      JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+    115   69.3%        JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    115  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    115  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     48   28.9%        JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     48  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     48  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      3    1.8%        JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      3  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      3  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      2    1.2%      JS: ^step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+      2  100.0%        JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      2  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      2  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+    165    4.8%    JS: *bodyAxes /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20738:20
+    159   96.4%      JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21018:20
+    159  100.0%        JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+    157   98.7%          JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+    117   74.5%            JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     38   24.2%            JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      2    1.3%            JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      2    1.3%          JS: ^step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+      2  100.0%            JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      3    1.8%      JS: *readPanel /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20323:21
+      3  100.0%        JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+      3  100.0%          JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      3  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      2    1.2%      JS: *axes /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22853:16
+      2  100.0%        JS: ^ap.update /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:32004:15
+      1   50.0%          JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      1  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      1   50.0%          JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      1  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    127    3.7%    JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     97   76.4%      JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     97  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     97  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     30   23.6%      JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     30  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     30  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+
+   3384    2.5%  JS: *integrate /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21840:21
+   3357   99.2%    JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+   3313   98.7%      JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+   2424   73.2%        JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+   2424  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+   2424  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+    734   22.2%        JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    734  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    734  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+    147    4.4%        JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    147  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    147  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     44    1.3%      JS: ^step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     23   52.3%        JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     23  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     23  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     21   47.7%        JS: ~genShakedown /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:57078:22
+     21  100.0%          JS: ~shakedown /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:183:131
+     21  100.0%            JS: ~machineSheet /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:36121:22
+
+   2011    1.5%  JS: *surfaceAt /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14343:14
+   1042   51.8%    JS: *giveWay /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5294:19
+    728   69.9%      JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+    725   99.6%        JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+    525   72.4%          JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    525  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    178   24.6%          JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    178  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     22    3.0%          JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     22  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    313   30.0%      JS: *islandSurface /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5684:25
+    308   98.4%        JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+    308  100.0%          JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+    236   76.6%            JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     72   23.4%            JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      4    1.3%        JS: *driveFrame /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20059:22
+      4  100.0%          JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+      4  100.0%            JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    639   31.8%    JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+    636   99.5%      JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+    479   75.3%        JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    479  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    479  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+    139   21.9%        JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    139  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    139  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     18    2.8%        JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     18  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     18  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+    306   15.2%    JS: *islandSurface /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5684:25
+    305   99.7%      JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+    305  100.0%        JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+    251   82.3%          JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    251  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     54   17.7%          JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     54  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     24    1.2%    JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     17   70.8%      JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     17  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     17  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      6   25.0%      JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      6  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      6  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    4.2%      JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      1  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      1  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+
+   1766    1.3%  JS: *terrainH /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5148:20
+   1230   69.6%    JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+   1220   99.2%      JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+    835   68.4%        JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    835  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    835  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+    346   28.4%        JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    346  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    346  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     39    3.2%        JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     39  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     39  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+    354   20.0%    JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21018:20
+    354  100.0%      JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+    351   99.2%        JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+    232   66.1%          JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    232  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    107   30.5%          JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    107  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     12    3.4%          JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     12  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     70    4.0%    JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     57   81.4%      JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     57  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     57  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     12   17.1%      JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     12  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     12  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    1.4%      JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      1  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      1  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     37    2.1%    JS: *makeWorld /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4550:19
+     37  100.0%      JS: ~islandWorld /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/island_node.js:129:21
+     37  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:121:29
+     37  100.0%          JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     37  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     25    1.4%    JS: *treeAt /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:6556:18
+     25  100.0%      JS: *makeWorld /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4550:19
+     25  100.0%        JS: ~islandWorld /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/island_node.js:129:21
+     25  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:121:29
+     25  100.0%            JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+
+   1478    1.1%  Builtin: LoadIC
+    448   30.3%    JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21018:20
+    448  100.0%      JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+    447   99.8%        JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+    314   70.2%          JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    314  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    111   24.8%          JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    111  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     22    4.9%          JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     22  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    411   27.8%    JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+    396   96.4%      JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+    275   69.4%        JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    275  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    275  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+    104   26.3%        JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+    104  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+    104  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     17    4.3%        JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     17  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     17  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     15    3.6%      JS: ^step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     12   80.0%        JS: ~genShakedown /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:57078:22
+     12  100.0%          JS: ~shakedown /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:183:131
+     12  100.0%            JS: ~machineSheet /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:36121:22
+      3   20.0%        JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      3  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      3  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     93    6.3%    JS: *terrainH /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5148:20
+     65   69.9%      JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+     65  100.0%        JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     45   69.2%          JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     45  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     18   27.7%          JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     18  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      2    3.1%          JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      2  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     20   21.5%      JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21018:20
+     20  100.0%        JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+     20  100.0%          JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     12   60.0%            JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      7   35.0%            JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      1    5.0%            JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      4    4.3%      JS: *makeWorld /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4550:19
+      4  100.0%        JS: ~islandWorld /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/island_node.js:129:21
+      4  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:121:29
+      4  100.0%            JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      2    2.2%      JS: *driveFrame /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:20059:22
+      2  100.0%        JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+      1   50.0%          JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      1  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      1   50.0%          JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      1  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      1    1.1%      JS: *treeAt /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:6556:18
+      1  100.0%        JS: *makeWorld /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4550:19
+      1  100.0%          JS: ~islandWorld /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/island_node.js:129:21
+      1  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:121:29
+      1    1.1%      JS: *groundH /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:31038:19
+      1  100.0%        JS: ^ap.update /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:32004:15
+      1  100.0%          JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      1  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     67    4.5%    JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     67  100.0%      JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     67  100.0%        JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     61    4.1%    JS: ^ap.update /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:32004:15
+     44   72.1%      JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     44  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     44  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     17   27.9%      JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     17  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     17  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     59    4.0%    JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     37   62.7%      JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     37  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     37  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     17   28.8%      JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     17  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     17  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      5    8.5%      JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      5  100.0%        JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      5  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     38    2.6%    JS: *islandSurface /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5684:25
+     37   97.4%      JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+     37  100.0%        JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     29   78.4%          JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     29  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      8   21.6%          JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      8  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      1    2.6%      JS: ^ap.update /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:32004:15
+      1  100.0%        JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      1  100.0%          JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      1  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     38    2.6%    JS: *giveWay /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5294:19
+     30   78.9%      JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+     30  100.0%        JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     20   66.7%          JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     20  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      8   26.7%          JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      8  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      2    6.7%          JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      2  100.0%            JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+      7   18.4%      JS: *islandSurface /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5684:25
+      7  100.0%        JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+      7  100.0%          JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+      4   57.1%            JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      3   42.9%            JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      1    2.6%      JS: ^aeroSurfRaw /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5305:23
+      1  100.0%        JS: ^aeroSurfAll /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5314:23
+      1  100.0%          JS: ^islandSurface /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5684:25
+      1  100.0%            JS: ^substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+     35    2.4%    JS: *get atmos /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5997:14
+     35  100.0%      JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21018:20
+     35  100.0%        JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+     32   91.4%          JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     22   68.8%            JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     10   31.3%            JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      3    8.6%          JS: ^step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+      3  100.0%            JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     21    1.4%    JS: *blob /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21434:18
+     21  100.0%      JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21018:20
+     21  100.0%        JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+     21  100.0%          JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     16   76.2%            JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      4   19.0%            JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      1    4.8%            JS: ~runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     19    1.3%    JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+     19  100.0%      JS: ~<anonymous> /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:1:1
+     19  100.0%        JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     19    1.3%    JS: *terrainFast /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:14254:16
+     19  100.0%      JS: *terrainH /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:5148:20
+     13   68.4%        JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+     13  100.0%          JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+     12   92.3%            JS: *runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      1    7.7%            JS: ^runTrace /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/pilot_trace.js:111:18
+      5   26.3%        JS: *aeroPass /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:21018:20
+      5  100.0%          JS: *substep /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22298:19
+      5  100.0%            JS: *step /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:22647:16
+      1    5.3%        JS: *treeAt /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:6556:18
+      1  100.0%          JS: *makeWorld /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/flight_core.js:4550:19
+      1  100.0%            JS: ~islandWorld /tmp/claude-0/s/644629377003/scratchpad/bis/wt-way-A/flyDiy/tools/island_node.js:129:21
+
