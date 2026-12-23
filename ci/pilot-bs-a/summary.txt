@@ -1,5 +1,6 @@
 RUNNING pilot-bs-a - WS109 on bs0/bs1/bs2, one ref at a time (built locally each, build not committed)
 (amendment from * Pilot via WORKER-7, received ~15:08Z: skip bs0 if not started - bs0 was already running since 14:53Z, so it was kept and finished; then bs1, bs2)
+(change from * Pilot ~15:25Z: bs2 STOPPED mid-run - no verdict; bsA and bsB run instead)
 
 == bs0 (26ee03a39a69bddd70ba46314a1c312d44e528ac): bs0_ws109.log
   '..' persona lines:
@@ -48,3 +49,10 @@ RUNNING pilot-bs-a - WS109 on bs0/bs1/bs2, one ref at a time (built locally each
     shard 1/4: GATE WS109: FAIL (1)
     shard 2/4: GATE WS109: PASS
     shard 3/4: GATE WS109: PASS
+
+== bs2 (eb951f33913b01523478558abfc49d6fc399e9bc): bs2_ws109_STOPPED.log   STOPPED (killed mid-run on the change from * Pilot): NO VERDICT
+  '..' persona lines:
+    (none)
+  jodel:w4 ok/FAIL lines:
+    (none)
+  GATE lines:

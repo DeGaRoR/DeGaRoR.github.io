@@ -14,3 +14,9 @@ bs0 WS109 run_gates rc=0 end 2026-12-23T15:05:56Z
 bs1 88cb560c765822a8c21d76759ed42744bc493c16: HEAD checked (2026-12-23T15:05:58Z)
 bs1 build rc=0 build 8f15f303fa95 (2026-12-23T15:06:01Z)
 bs1 WS109 run_gates rc=1 end 2026-12-23T15:18:43Z
+bs2 eb951f33913b01523478558abfc49d6fc399e9bc: HEAD checked (2026-12-23T15:18:46Z)
+bs2 build rc=0 build cbf7d7a6becd (2026-12-23T15:18:48Z)
+bs2 STOPPED 2026-12-23T15:26:35Z on the change from * Pilot (bs1 answered it) - killed mid-run, no verdict
+change from * Pilot via WORKER-7 (~15:25Z): stop bs2, run instead (same way, fresh worktree, HEAD check, build, WS109):
+  bsA = 8ac2733858c68aaa0e865b5fdb577640c5e24783 (26ee03a39 + pilotreds-1 up to b0569fd78)
+  bsB = 5acdf3ade1c1d60e1a8984c333bd6a797ed7b104 (+ up to b180fa2d6)
