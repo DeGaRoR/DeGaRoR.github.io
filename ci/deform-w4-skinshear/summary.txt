@@ -1,0 +1,2 @@
+PARTIAL deform-w4-skinshear: probes running (B and F, 25 of 74 builds each at this push); F gates running; B gates, (2) LS4 and the summary to come.
+Nothing here is a result yet: table/ is the rows done so far.

@@ -1,0 +1,2518 @@
+== THE GLASS / CARBON BUILDS (wing billing material glass, carbon or dtube) ==
+builds/candidates/mosquito.json | mosquito
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 5.39 g | BROKE AT 5.51 g
+   first break (B | F): beam 272 53(WF)-37(WF) wing/kink | beam 272 53(WF)-37(WF) wing/kink
+   cert ms (B | F): 48905 | 56862
+   destroy ms (B | F): 12314 | 13707
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 39 / 0
+   envelopes moved > 10 %: 46
+   destroy g move: +0.12 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): carbon (skinShear)
+   composite (glass / carbon / dtube): yes
+   empty kg (B | F | F-B): 501.016 | 497.152 | -3.864
+   real empty kg (real_refs.js): -
+   wing row kg (B | F): 63.316 | 59.703
+   wing caps kg (B | F): 4.804 | 4.790
+   wing webs+chordwise kg (B | F): 6.129 | 2.646
+   wing skin kg (B | F): 39.550 | 39.440
+   wing root kg (B | F): 2.393 | 2.386
+   wing ribs kg (B | F): 10.440 | 10.440
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 5.18 | 4.88
+   bracing row kg (B | F): 9.174 | 9.148
+   members with A differing: 305 [beam 0 0(S0BL)-1(S0BR) 113.9 -> 113.7 mm2; beam 1 2(S0TL)-3(S0TR) 113.9 -> 113.7 mm2; beam 2 0(S0BL)-2(S0TL) 113.9 -> 113.7 mm2; beam 3 1(S0BR)-3(S0TR) 113.9 -> 113.7 mm2; beam 4 0(S0BL)-3(S0TR) 113.9 -> 113.7 mm2; beam 5 1(S0BR)-2(S0TL) 113.9 -> 113.7 mm2]
+   members with billed kg differing: 458
+   def sha256 same: NO
+   own-cap first wing member, g (B | F): 53(WF)-37(WF) C 4.49 g | 53(WF)-37(WF) C 4.50 g
+   4-s settled CG height m (B | F): 0.9173 | 0.9180
+   Vs m/s (B | F): 22.119 | 22.056
+   Vref m/s = VAppr (B | F): 30.658 | 30.563
+   TO roll m = TORun (B | F): 68.0 | 67.0
+
+builds/candidates/sailPlane.json | sailPlane
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 6.02 g | BROKE AT 6.01 g
+   first break (B | F): beam 156 5(S1BR)-40(WF) wing/tension | beam 156 5(S1BR)-40(WF) wing/tension
+   cert ms (B | F): 41159 | 40794
+   destroy ms (B | F): 8549 | 7409
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 38 / 0
+   envelopes moved > 10 %: 4
+   destroy g move: -0.01 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): carbon (skinShear)
+   composite (glass / carbon / dtube): yes
+   empty kg (B | F | F-B): 268.767 | 265.558 | -3.209
+   real empty kg (real_refs.js): -
+   wing row kg (B | F): 52.638 | 49.560
+   wing caps kg (B | F): 3.248 | 3.235
+   wing webs+chordwise kg (B | F): 4.779 | 1.855
+   wing skin kg (B | F): 33.351 | 33.216
+   wing root kg (B | F): 1.660 | 1.654
+   wing ribs kg (B | F): 9.600 | 9.600
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 3.41 | 3.21
+   bracing row kg (B | F): 6.557 | 6.530
+   members with A differing: 0
+   members with billed kg differing: 348
+   def sha256 same: NO
+   own-cap first wing member, g (B | F): 37(WF)-39(WF) C 14.97 g | 37(WF)-39(WF) C 15.10 g
+   4-s settled CG height m (B | F): 0.8409 | 0.8363
+   Vs m/s (B | F): 15.909 | 15.843
+   Vref m/s = VAppr (B | F): - | -
+   TO roll m = TORun (B | F): 114.0 | 112.0
+
+tools/fixtures/test_copies/composite_jodel_2026-10-07.json | JodelGlass | validated by name
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 6.10 g | BROKE AT 6.10 g
+   first break (B | F): beam 189 48(WB)-49(WB) wing/tension | beam 189 48(WB)-49(WB) wing/tension
+   cert ms (B | F): 47178 | 41835
+   destroy ms (B | F): 12315 | 13334
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 44 / 0
+   envelopes moved > 10 %: 76
+   destroy g move: -0.01 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): glass (skinShear)
+   composite (glass / carbon / dtube): yes
+   empty kg (B | F | F-B): 361.917 | 352.032 | -9.885
+   real empty kg (real_refs.js): -
+   wing row kg (B | F): 88.405 | 79.512
+   wing caps kg (B | F): 9.162 | 9.084
+   wing webs+chordwise kg (B | F): 14.677 | 6.338
+   wing skin kg (B | F): 51.145 | 50.708
+   wing root kg (B | F): 4.549 | 4.510
+   wing ribs kg (B | F): 8.872 | 8.872
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 6.41 | 5.76
+   bracing row kg (B | F): 18.800 | 18.639
+   members with A differing: 0
+   members with billed kg differing: 470
+   def sha256 same: NO
+   own-cap first wing member, g (B | F): 68(WB)-48(WB) T 11.57 g | 68(WB)-48(WB) T 11.83 g
+   4-s settled CG height m (B | F): 1.0243 | 1.0281
+   Vs m/s (B | F): 18.879 | 18.688
+   Vref m/s = VAppr (B | F): 24.407 | 24.229
+   TO roll m = TORun (B | F): 218.0 | 207.0
+
+== THE OTHER BUILDS (standard columns; expected identical) ==
+builds/cub_2026-09-20_corrected.json | piperCub | LB.VALIDATED cub
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 6.01 g | BROKE AT 6.01 g
+   first break (B | F): beam 156 5(S1BR)-40(WF) wing/tension | beam 156 5(S1BR)-40(WF) wing/tension
+   cert ms (B | F): 14953 | 14298
+   destroy ms (B | F): 2935 | 3472
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 34 / 0
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): fabric (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 354.899 | 354.899 | +0.000
+   real empty kg (real_refs.js): 345
+   wing row kg (B | F): 72.255 | 72.255
+   wing caps kg (B | F): 12.494 | 12.494
+   wing webs+chordwise kg (B | F): 18.357 | 18.357
+   wing skin kg (B | F): 23.361 | 23.361
+   wing root kg (B | F): 7.843 | 7.843
+   wing ribs kg (B | F): 10.200 | 10.200
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 4.11 | 4.11
+   bracing row kg (B | F): 27.114 | 27.114
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 15.999 | 15.999
+   Vref m/s = VAppr (B | F): 20.846 | 20.846
+   TO roll m = TORun (B | F): 158.0 | 158.0
+
+builds/candidates/stearman_2026-10.json | Stearman (round body, open cockpits)
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 4.11 g | BROKE AT 4.11 g
+   first break (B | F): beam 477 93(WF)-60(WF) wire/tension | beam 477 93(WF)-60(WF) wire/tension
+   cert ms (B | F): 56322 | 55500
+   destroy ms (B | F): 8745 | 9196
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 56 / 0
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): fabric/fabric (-/-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 881.988 | 881.988 | +0.000
+   real empty kg (real_refs.js): 876
+   wing row kg (B | F): 162.564 | 162.564
+   wing caps kg (B | F): 24.887 | 24.887
+   wing webs+chordwise kg (B | F): 55.804 | 55.804
+   wing skin kg (B | F): 36.782 | 36.782
+   wing root kg (B | F): 29.132 | 29.132
+   wing ribs kg (B | F): 15.960 | 15.960
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 5.82 | 5.82
+   bracing row kg (B | F): 206.025 | 206.025
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 21.998 | 21.998
+   Vref m/s = VAppr (B | F): - | -
+   TO roll m = TORun (B | F): 269.0 | 269.0
+
+builds/candidates/dc3_2026-10.json | DC-3 (full size)
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 13.71 g | BROKE AT 13.71 g
+   first break (B | F): beam 191 44(WF)-54(WB) wing/kink | beam 191 44(WF)-54(WB) wing/kink
+   cert ms (B | F): 67619 | 58683
+   destroy ms (B | F): 53276 | 53160
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 111 / 1
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): alloy (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 7417.124 | 7417.124 | +0.000
+   real empty kg (real_refs.js): 7650
+   wing row kg (B | F): 1740.274 | 1740.274
+   wing caps kg (B | F): 101.990 | 101.990
+   wing webs+chordwise kg (B | F): 173.072 | 173.072
+   wing skin kg (B | F): 1351.370 | 1351.370
+   wing root kg (B | F): 47.104 | 47.104
+   wing ribs kg (B | F): 66.739 | 66.739
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 17.92 | 17.92
+   bracing row kg (B | F): 251.279 | 251.279
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 32.179 | 32.179
+   Vref m/s = VAppr (B | F): 41.884 | 41.884
+   TO roll m = TORun (B | F): 358.0 | 358.0
+
+builds/candidates/ruckus_std_2026-11-09.json | Ruckus (standard) | REAL-FIGURES (the user 12 Nov
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 6.21 g | BROKE AT 6.21 g
+   first break (B | F): beam 160 46(JS)-43(WR) wing/tension | beam 160 46(JS)-43(WR) wing/tension
+   cert ms (B | F): 42536 | 47284
+   destroy ms (B | F): 10855 | 10776
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 111 / 3
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): aluFabric (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 156.118 | 156.118 | +0.000
+   real empty kg (real_refs.js): 115
+   wing row kg (B | F): 22.108 | 22.108
+   wing caps kg (B | F): 5.067 | 5.067
+   wing webs+chordwise kg (B | F): 2.488 | 2.488
+   wing skin kg (B | F): 4.311 | 4.311
+   wing root kg (B | F): 3.168 | 3.168
+   wing ribs kg (B | F): 7.074 | 7.074
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 1.95 | 1.95
+   bracing row kg (B | F): 11.478 | 11.478
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 12.445 | 12.445
+   Vref m/s = VAppr (B | F): 16.899 | 16.899
+   TO roll m = TORun (B | F): 73.0 | 73.0
+
+builds/cessna172r_2026-11-08.json | Cessna 172 | LB.VALIDATED metal
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 6.50 g | BROKE AT 6.50 g
+   first break (B | F): beam 143 38(WR)-10(S2TL) wing/tension | beam 143 38(WR)-10(S2TL) wing/tension
+   cert ms (B | F): 48997 | 61328
+   destroy ms (B | F): 18949 | 18076
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 33 / 0
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): alloy (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 716.840 | 716.840 | +0.000
+   real empty kg (real_refs.js): 736
+   wing row kg (B | F): 136.418 | 136.418
+   wing caps kg (B | F): 12.737 | 12.737
+   wing webs+chordwise kg (B | F): 20.443 | 20.443
+   wing skin kg (B | F): 85.180 | 85.180
+   wing root kg (B | F): 7.411 | 7.411
+   wing ribs kg (B | F): 10.648 | 10.648
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 8.31 | 8.31
+   bracing row kg (B | F): 32.808 | 32.808
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 25.802 | 25.802
+   Vref m/s = VAppr (B | F): 31.745 | 31.745
+   TO roll m = TORun (B | F): 407.0 | 407.0
+
+builds/rufus_2026-10-18_certified.json | build
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 6.02 g | BROKE AT 6.02 g
+   first break (B | F): beam 156 5(S1BR)-40(WF) wing/tension | beam 156 5(S1BR)-40(WF) wing/tension
+   cert ms (B | F): 29404 | 25887
+   destroy ms (B | F): 5419 | 6609
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 126 / 3
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): fabric (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 274.069 | 274.069 | +0.000
+   real empty kg (real_refs.js): -
+   wing row kg (B | F): 65.166 | 65.166
+   wing caps kg (B | F): 9.335 | 9.335
+   wing webs+chordwise kg (B | F): 14.059 | 14.059
+   wing skin kg (B | F): 24.578 | 24.578
+   wing root kg (B | F): 5.314 | 5.314
+   wing ribs kg (B | F): 11.880 | 11.880
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 4.03 | 4.03
+   bracing row kg (B | F): 21.136 | 21.136
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 14.745 | 14.745
+   Vref m/s = VAppr (B | F): 17.793 | 17.793
+   TO roll m = TORun (B | F): 76.0 | 76.0
+
+builds/candidates/Twin_busher_floats_4b.json | Twin busher floats 4b
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 15.14 g | BROKE AT 15.14 g
+   first break (B | F): beam 133 5(S1BR)-33(WF) wing/tension | beam 133 5(S1BR)-33(WF) wing/tension
+   cert ms (B | F): 54273 | 57242
+   destroy ms (B | F): 50206 | 68769
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 48 / 0
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): alloy (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 578.469 | 578.469 | +0.000
+   real empty kg (real_refs.js): -
+   wing row kg (B | F): 105.622 | 105.622
+   wing caps kg (B | F): 11.143 | 11.143
+   wing webs+chordwise kg (B | F): 16.717 | 16.717
+   wing skin kg (B | F): 59.827 | 59.827
+   wing root kg (B | F): 11.276 | 11.276
+   wing ribs kg (B | F): 6.660 | 6.660
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 7.52 | 7.52
+   bracing row kg (B | F): 24.627 | 24.627
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 23.151 | 23.151
+   Vref m/s = VAppr (B | F): 31.651 | 31.651
+   TO roll m = TORun (B | F): 239.0 | 239.0
+
+builds/candidates/B-ITES.json | B-ITES
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 6.89 g | BROKE AT 6.89 g
+   first break (B | F): beam 281 62(WB)-46(WB) wing/tension | beam 281 62(WB)-46(WB) wing/tension
+   cert ms (B | F): 39997 | 51986
+   destroy ms (B | F): 18981 | 20439
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 36 / 0
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): alloy (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 457.547 | 457.547 | +0.000
+   real empty kg (real_refs.js): -
+   wing row kg (B | F): 79.270 | 79.270
+   wing caps kg (B | F): 10.338 | 10.338
+   wing webs+chordwise kg (B | F): 13.066 | 13.066
+   wing skin kg (B | F): 42.710 | 42.710
+   wing root kg (B | F): 5.272 | 5.272
+   wing ribs kg (B | F): 7.884 | 7.884
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 6.32 | 6.32
+   bracing row kg (B | F): 21.520 | 21.520
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 21.712 | 21.712
+   Vref m/s = VAppr (B | F): 31.739 | 31.739
+   TO roll m = TORun (B | F): 118.0 | 118.0
+
+builds/candidates/pa18_floats_chord160.json | build | REAL-FIGURES-3
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 8.05 g | BROKE AT 8.05 g
+   first break (B | F): beam 156 5(S1BR)-40(WF) wing/tension | beam 156 5(S1BR)-40(WF) wing/tension
+   cert ms (B | F): 24009 | 21405
+   destroy ms (B | F): 10019 | 10881
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 32 / 0
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): fabric (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 558.113 | 558.113 | +0.000
+   real empty kg (real_refs.js): 520
+   wing row kg (B | F): 77.846 | 77.846
+   wing caps kg (B | F): 15.122 | 15.122
+   wing webs+chordwise kg (B | F): 21.693 | 21.693
+   wing skin kg (B | F): 21.987 | 21.987
+   wing root kg (B | F): 9.445 | 9.445
+   wing ribs kg (B | F): 9.600 | 9.600
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 4.70 | 4.70
+   bracing row kg (B | F): 32.793 | 32.793
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 20.578 | 20.578
+   Vref m/s = VAppr (B | F): 26.206 | 26.206
+   TO roll m = TORun (B | F): 209.0 | 209.0
+
+tools/fixtures/test_copies/cool_heads_out_cub.json | NewCub | validated by name
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 6.02 g | BROKE AT 6.02 g
+   first break (B | F): beam 156 5(S1BR)-40(WF) wing/tension | beam 156 5(S1BR)-40(WF) wing/tension
+   cert ms (B | F): 19408 | 18903
+   destroy ms (B | F): 3422 | 5326
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 83 / 1
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): fabric (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 346.134 | 346.134 | +0.000
+   real empty kg (real_refs.js): -
+   wing row kg (B | F): 71.358 | 71.358
+   wing caps kg (B | F): 12.205 | 12.205
+   wing webs+chordwise kg (B | F): 17.931 | 17.931
+   wing skin kg (B | F): 23.361 | 23.361
+   wing root kg (B | F): 7.661 | 7.661
+   wing ribs kg (B | F): 10.200 | 10.200
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 4.06 | 4.06
+   bracing row kg (B | F): 26.485 | 26.485
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 15.633 | 15.633
+   Vref m/s = VAppr (B | F): 22.966 | 22.966
+   TO roll m = TORun (B | F): 164.0 | 164.0
+
+tools/fixtures/test_copies/pc6_skis.json | PC-6 on wheel-skis | PC-6
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 6.25 g | BROKE AT 6.25 g
+   first break (B | F): beam 196 5(S1BR)-47(WB) wing/tension | beam 196 5(S1BR)-47(WB) wing/tension
+   cert ms (B | F): 286451 | 286830
+   destroy ms (B | F): 20839 | 23844
+   BEFORE (B) cases with conv >= 1e-3: 29
+   AFTER (F) cert.unconv: 29 [pullA, pullD, negC, pullAq, pullDq, rollR, rollL, flapF, elevUpD, elevUpDuL, elevUpDuR, elevDownD, elevDownDuL, elevDownDuR, rudRA, rudLA, gustStabUp, gustStabDn, gustFinR, gustFinL, impactNose, impactNoseL, impactNoseR, gSideR, gSideL, gBrake, gTailObs, gTailSideR, gTailSideL]
+   solve rounds max / past 60 (F): 1194 / 29
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): alloy (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 1225.045 | 1225.045 | +0.000
+   real empty kg (real_refs.js): -
+   wing row kg (B | F): 293.205 | 293.205
+   wing caps kg (B | F): 23.363 | 23.363
+   wing webs+chordwise kg (B | F): 34.136 | 34.136
+   wing skin kg (B | F): 200.364 | 200.364
+   wing root kg (B | F): 13.568 | 13.568
+   wing ribs kg (B | F): 21.774 | 21.774
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 9.67 | 9.67
+   bracing row kg (B | F): 57.544 | 57.544
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 21.392 | 21.392
+   Vref m/s = VAppr (B | F): 28.510 | 28.510
+   TO roll m = TORun (B | F): 89.0 | 89.0
+
+tools/fixtures/test_copies/stol_cub_kit.json | piperCub STOL | validated by name
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 6.02 g | BROKE AT 6.02 g
+   first break (B | F): beam 156 5(S1BR)-40(WF) wing/tension | beam 156 5(S1BR)-40(WF) wing/tension
+   cert ms (B | F): 22591 | 22955
+   destroy ms (B | F): 4318 | 4877
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 29 / 0
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): fabric (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 372.703 | 372.703 | +0.000
+   real empty kg (real_refs.js): -
+   wing row kg (B | F): 72.856 | 72.856
+   wing caps kg (B | F): 12.688 | 12.688
+   wing webs+chordwise kg (B | F): 18.642 | 18.642
+   wing skin kg (B | F): 23.361 | 23.361
+   wing root kg (B | F): 7.965 | 7.965
+   wing ribs kg (B | F): 10.200 | 10.200
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 4.09 | 4.09
+   bracing row kg (B | F): 27.535 | 27.535
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 13.380 | 13.380
+   Vref m/s = VAppr (B | F): 20.366 | 20.366
+   TO roll m = TORun (B | F): 116.0 | 116.0
+
+tools/fixtures/test_copies/build_v7_twin_2026-09-04.json | flydiy-build
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 5.99 g | BROKE AT 5.99 g
+   first break (B | F): beam 133 5(S1BR)-33(WF) wing/tension | beam 133 5(S1BR)-33(WF) wing/tension
+   cert ms (B | F): 37076 | 40716
+   destroy ms (B | F): 5145 | 4805
+   BEFORE (B) cases with conv >= 1e-3: 2
+   AFTER (F) cert.unconv: 2 [elevUpDuL, elevUpDuR]
+   solve rounds max / past 60 (F): 232 / 7
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): fabric (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 309.448 | 309.448 | +0.000
+   real empty kg (real_refs.js): -
+   wing row kg (B | F): 60.167 | 60.167
+   wing caps kg (B | F): 9.398 | 9.398
+   wing webs+chordwise kg (B | F): 13.644 | 13.644
+   wing skin kg (B | F): 20.718 | 20.718
+   wing root kg (B | F): 5.968 | 5.968
+   wing ribs kg (B | F): 10.440 | 10.440
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 4.41 | 4.41
+   bracing row kg (B | F): 21.558 | 21.558
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 17.477 | 17.477
+   Vref m/s = VAppr (B | F): - | -
+   TO roll m = TORun (B | F): 118.0 | 118.0
+
+tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json | cessna172r wipline2350 stcprop | REAL-FIGURES' c172rf until the floats V2 lands - the user 12 Nov
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE UP | BROKE UP
+   first break (B | F): beam 140 38(WR)-6(S1TL) wing/tension | beam 140 38(WR)-6(S1TL) wing/tension
+   cert ms (B | F): 31412 | 33550
+   destroy ms (B | F): 57632 | 60682
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 98 / 2
+   envelopes moved > 10 %: 0
+   destroy g move: -
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): alloy (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 771.760 | 771.760 | +0.000
+   real empty kg (real_refs.js): 812
+   wing row kg (B | F): 140.410 | 140.410
+   wing caps kg (B | F): 13.009 | 13.009
+   wing webs+chordwise kg (B | F): 20.682 | 20.682
+   wing skin kg (B | F): 87.706 | 87.706
+   wing root kg (B | F): 8.311 | 8.311
+   wing ribs kg (B | F): 10.702 | 10.702
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 8.49 | 8.49
+   bracing row kg (B | F): 34.877 | 34.877
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 26.027 | 26.027
+   Vref m/s = VAppr (B | F): 32.889 | 32.889
+   TO roll m = TORun (B | F): 317.0 | 317.0
+
+builds/candidates/pc6_drafting_2026-11-11.json | PC-6/B2-H4 | REAL-FIGURES pending, PC-6
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 6.15 g | BROKE AT 6.15 g
+   first break (B | F): beam 163 5(S1BR)-39(WF) wing/tension | beam 163 5(S1BR)-39(WF) wing/tension
+   cert ms (B | F): 258239 | 265965
+   destroy ms (B | F): 13345 | 13667
+   BEFORE (B) cases with conv >= 1e-3: 29
+   AFTER (F) cert.unconv: 29 [pullA, pullD, negC, pullAq, pullDq, rollR, rollL, flapF, elevUpD, elevUpDuL, elevUpDuR, elevDownD, elevDownDuL, elevDownDuR, rudRA, rudLA, gustStabUp, gustStabDn, gustFinR, gustFinL, impactNose, impactNoseL, impactNoseR, gSideR, gSideL, gBrake, gTailObs, gTailSideR, gTailSideL]
+   solve rounds max / past 60 (F): 1260 / 29
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): alloy (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 1178.388 | 1178.388 | +0.000
+   real empty kg (real_refs.js): 1250
+   wing row kg (B | F): 308.551 | 308.551
+   wing caps kg (B | F): 24.683 | 24.683
+   wing webs+chordwise kg (B | F): 36.065 | 36.065
+   wing skin kg (B | F): 211.687 | 211.687
+   wing root kg (B | F): 14.342 | 14.342
+   wing ribs kg (B | F): 21.774 | 21.774
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 10.18 | 10.18
+   bracing row kg (B | F): 60.796 | 60.796
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 23.005 | 23.005
+   Vref m/s = VAppr (B | F): 30.820 | 30.820
+   TO roll m = TORun (B | F): 120.0 | 120.0
+
+tools/fixtures/test_copies/_bench_fixture_build.json | build
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 7.68 g | BROKE AT 7.68 g
+   first break (B | F): beam 141 37(WF)-39(WF) wing/kink | beam 141 37(WF)-39(WF) wing/kink
+   cert ms (B | F): 17042 | 17373
+   destroy ms (B | F): 5691 | 5788
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 44 / 0
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): fabric (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 390.697 | 390.697 | +0.000
+   real empty kg (real_refs.js): -
+   wing row kg (B | F): 73.240 | 73.240
+   wing caps kg (B | F): 13.549 | 13.549
+   wing webs+chordwise kg (B | F): 19.863 | 19.863
+   wing skin kg (B | F): 20.746 | 20.746
+   wing root kg (B | F): 9.482 | 9.482
+   wing ribs kg (B | F): 9.600 | 9.600
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 4.74 | 4.74
+   bracing row kg (B | F): 27.318 | 27.318
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 18.445 | 18.445
+   Vref m/s = VAppr (B | F): - | -
+   TO roll m = TORun (B | F): 192.0 | 192.0
+
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json | Push-pull (Skymaster layout)
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 6.02 g | BROKE AT 6.02 g
+   first break (B | F): beam 156 5(S1BR)-40(WF) wing/tension | beam 156 5(S1BR)-40(WF) wing/tension
+   cert ms (B | F): 35832 | 36187
+   destroy ms (B | F): 8001 | 8110
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 44 / 0
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): alloy (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 887.068 | 887.068 | +0.000
+   real empty kg (real_refs.js): -
+   wing row kg (B | F): 119.575 | 119.575
+   wing caps kg (B | F): 12.984 | 12.984
+   wing webs+chordwise kg (B | F): 18.342 | 18.342
+   wing skin kg (B | F): 71.923 | 71.923
+   wing root kg (B | F): 7.806 | 7.806
+   wing ribs kg (B | F): 8.520 | 8.520
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 7.79 | 7.79
+   bracing row kg (B | F): 25.819 | 25.819
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 26.039 | 26.039
+   Vref m/s = VAppr (B | F): 33.940 | 33.940
+   TO roll m = TORun (B | F): 146.0 | 146.0
+
+tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json | cessnaMetal + belly pod
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 6.06 g | BROKE AT 6.06 g
+   first break (B | F): beam 196 5(S1BR)-47(WB) wing/tension | beam 196 5(S1BR)-47(WB) wing/tension
+   cert ms (B | F): 27082 | 27563
+   destroy ms (B | F): 10287 | 10534
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 18 / 0
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): alloy (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 685.427 | 685.427 | +0.000
+   real empty kg (real_refs.js): -
+   wing row kg (B | F): 141.263 | 141.263
+   wing caps kg (B | F): 11.875 | 11.875
+   wing webs+chordwise kg (B | F): 20.801 | 20.801
+   wing skin kg (B | F): 89.034 | 89.034
+   wing root kg (B | F): 7.728 | 7.728
+   wing ribs kg (B | F): 11.826 | 11.826
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 7.68 | 7.68
+   bracing row kg (B | F): 31.226 | 31.226
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 22.311 | 22.311
+   Vref m/s = VAppr (B | F): 32.725 | 32.725
+   TO roll m = TORun (B | F): 152.0 | 152.0
+
+builds/jodel_2026-09-20_corrected.json | jodelD112 | LB.VALIDATED jodel
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 6.08 g | BROKE AT 6.08 g
+   first break (B | F): beam 191 47(WB)-39(WF) wing/tension | beam 191 47(WB)-39(WF) wing/tension
+   cert ms (B | F): 29192 | 30036
+   destroy ms (B | F): 10298 | 10339
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 60 / 0
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): fabric (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 343.732 | 343.732 | +0.000
+   real empty kg (real_refs.js): 320
+   wing row kg (B | F): 69.103 | 69.103
+   wing caps kg (B | F): 12.669 | 12.669
+   wing webs+chordwise kg (B | F): 20.295 | 20.295
+   wing skin kg (B | F): 20.977 | 20.977
+   wing root kg (B | F): 6.290 | 6.290
+   wing ribs kg (B | F): 8.872 | 8.872
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 5.01 | 5.01
+   bracing row kg (B | F): 25.995 | 25.995
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 18.951 | 18.951
+   Vref m/s = VAppr (B | F): 24.422 | 24.422
+   TO roll m = TORun (B | F): 211.0 | 211.0
+
+builds/candidates/tigermoth_2026-10.json | Tiger Moth (round body, open cockpits)
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 5.46 g | BROKE AT 5.46 g
+   first break (B | F): beam 475 93(WF)-60(WF) wire/tension | beam 475 93(WF)-60(WF) wire/tension
+   cert ms (B | F): 41705 | 42604
+   destroy ms (B | F): 17306 | 17126
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 28 / 0
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): fabric/fabric (-/-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 524.888 | 524.888 | +0.000
+   real empty kg (real_refs.js): 506
+   wing row kg (B | F): 122.753 | 122.753
+   wing caps kg (B | F): 17.735 | 17.735
+   wing webs+chordwise kg (B | F): 40.510 | 40.510
+   wing skin kg (B | F): 30.536 | 30.536
+   wing root kg (B | F): 20.408 | 20.408
+   wing ribs kg (B | F): 13.563 | 13.563
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 5.15 | 5.15
+   bracing row kg (B | F): 75.608 | 75.608
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 18.760 | 18.760
+   Vref m/s = VAppr (B | F): - | -
+   TO roll m = TORun (B | F): 194.0 | 194.0
+
+builds/pa18_floats_2026-10-23.json | build
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 6.06 g | BROKE AT 6.06 g
+   first break (B | F): beam 156 5(S1BR)-40(WF) wing/tension | beam 156 5(S1BR)-40(WF) wing/tension
+   cert ms (B | F): 15820 | 16247
+   destroy ms (B | F): 4929 | 4989
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 32 / 0
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): fabric (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 565.363 | 565.363 | +0.000
+   real empty kg (real_refs.js): 520
+   wing row kg (B | F): 80.509 | 80.509
+   wing caps kg (B | F): 15.159 | 15.159
+   wing webs+chordwise kg (B | F): 22.272 | 22.272
+   wing skin kg (B | F): 23.361 | 23.361
+   wing root kg (B | F): 9.516 | 9.516
+   wing ribs kg (B | F): 10.200 | 10.200
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 4.58 | 4.58
+   bracing row kg (B | F): 32.898 | 32.898
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 20.113 | 20.113
+   Vref m/s = VAppr (B | F): 26.510 | 26.510
+   TO roll m = TORun (B | F): 203.0 | 203.0
+
+builds/candidates/ruckus_2026-11-09.json | Ruckus | REAL-FIGURES (the user 12 Nov
+   limit g (B | F): 3.8 | 3.8
+   destroy verdict (B | F): BROKE AT 6.20 g | BROKE AT 6.20 g
+   first break (B | F): beam 160 46(JS)-43(WR) wing/tension | beam 160 46(JS)-43(WR) wing/tension
+   cert ms (B | F): 20100 | 20332
+   destroy ms (B | F): 4019 | 4051
+   BEFORE (B) cases with conv >= 1e-3: 0
+   AFTER (F) cert.unconv: 0
+   solve rounds max / past 60 (F): 103 / 2
+   envelopes moved > 10 %: 0
+   destroy g move: +0.00 g
+   limit g same: same
+   wing material (genSurfKey; skinShear on F): aluFabric (-)
+   composite (glass / carbon / dtube): no
+   empty kg (B | F | F-B): 201.862 | 201.862 | +0.000
+   real empty kg (real_refs.js): 115
+   wing row kg (B | F): 23.289 | 23.289
+   wing caps kg (B | F): 5.625 | 5.625
+   wing webs+chordwise kg (B | F): 2.762 | 2.762
+   wing skin kg (B | F): 4.311 | 4.311
+   wing root kg (B | F): 3.517 | 3.517
+   wing ribs kg (B | F): 7.074 | 7.074
+   wing other kg (B | F): 0.000 | 0.000
+   wing kg/m2 (B | F): 2.05 | 2.05
+   bracing row kg (B | F): 12.744 | 12.744
+   members with A differing: 0
+   members with billed kg differing: 0
+   def sha256 same: yes
+   own-cap first wing member, g (B | F): - | -
+   4-s settled CG height m (B | F): - | -
+   Vs m/s (B | F): 13.721 | 13.721
+   Vref m/s = VAppr (B | F): 19.494 | 19.494
+   TO roll m = TORun (B | F): 68.0 | 68.0
+
+builds/candidates/electric_trainer.json | - | -
+   limit g (B | F): NOT RUN (B False, F True)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/cub_2026-09-20.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/candidates/stol_cub_showcase.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/candidates/build_v8_pusher_2026-09-11.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/candidates/build_v7_ultralight_2026-09-05_floats.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/archaeopteryx_2026-11-10.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/carbon_cub_ss_pod.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/trailer_hull_classic_pylon.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/cub_quadwin_2026-10.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/build_v7_ultralight_2026-09-05.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/Twin_busher_floats_2.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/superpetrel_V0.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/candidates/pc6_floats_2026-11-13.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/dc3_2026-10.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/mosquito.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/player/chinook_modified_2026-12-04.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/candidates/camel_2026-10.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/candidates/superpetrel_V4_2.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/candidates/carbon_cub_ss.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+bugReports/cessnaFloatsWOrks.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/cessnaMetal (1).json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/candidates/ugly_bi.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/candidates/flydiy-build (4).json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/candidates/pawnee (1).json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/candidates/cub_chord160.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/candidates/jodel_geo.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/carbon_cub_ss_skis.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/Twin_busher_floats_3.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/flydiy-build (3).json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/c172r_wipline2350_landprop_2026-10-20.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/build_v9_stock_2026-09-15.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+tools/fixtures/test_copies/dc3_study_2026-10-23.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/player/beaver_2026-12-04.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/player/chinook_modified_2026-12-04.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/player/chinook_stol_2026-12-04.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/player/christen_eagle_2026-12-04.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/player/garage_touring_prototype_2026-12-04.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/player/lazair_2026-12-04.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/player/minimax_2026-12-04.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/player/pa28_cherokee_2026-12-04.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/player/pipistrel_starter_2026-12-04.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/player/risen_2026-12-04.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
+builds/player/spitfire_wip_2026-12-04.json | - | -
+   limit g (B | F): NOT RUN (B False, F False)
+   destroy verdict (B | F): 
+   first break (B | F): 
+   cert ms (B | F): 
+   destroy ms (B | F): 
+   BEFORE (B) cases with conv >= 1e-3: 
+   AFTER (F) cert.unconv: 
+   solve rounds max / past 60 (F): 
+   envelopes moved > 10 %: 
+   destroy g move: 
+   limit g same: 
+   wing material (genSurfKey; skinShear on F): 
+   composite (glass / carbon / dtube): 
+   empty kg (B | F | F-B): 
+   real empty kg (real_refs.js): 
+   wing row kg (B | F): 
+   wing caps kg (B | F): 
+   wing webs+chordwise kg (B | F): 
+   wing skin kg (B | F): 
+   wing root kg (B | F): 
+   wing ribs kg (B | F): 
+   wing other kg (B | F): 
+   wing kg/m2 (B | F): 
+   bracing row kg (B | F): 
+   members with A differing: 
+   members with billed kg differing: 
+   def sha256 same: 
+   own-cap first wing member, g (B | F): 
+   4-s settled CG height m (B | F): 
+   Vs m/s (B | F): 
+   Vref m/s = VAppr (B | F): 
+   TO roll m = TORun (B | F): 
+
