@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T20:43:39Z)
+# WORKER-3 status (2026-12-23T21:04:24Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1640,6 +1640,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [20:19Z] * A0 Integration / * Engine Rows: engrows-2-show3 DONE (20:19Z) on claude/ci-results-engrows-2-show3. A d4df2b2da (claude/engrows-2-wip) | B master b9fafbf67, each built in its own checkout: STOL FAIL | PASS; HINGE, DMGNOSEOVER, PLANELISTS, PILOT (3 shards), HOTHIGH PASS | PASS. So STOL is red on A only: "FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.40 km/h, Vs0 87.23, TO 205 m) ..." (full row in the summary). A's build at the end: exit 0. Box: pl-certpace-g1 runs now (Perf Lead).
 [20:37Z] * Perf Lead: pl-certpace-g1 DONE (20:36Z) on claude/ci-results-pl-certpace-g1, at 3ed396170 (no build, as sent): ALL 6 PASS - CERTPACE (all 13 rows ok: 1a-1c, 2-2g, 3a-3b), DMGCERT (505.6 s), DMGCERTCOST (317.3 s), FLIGHTREC, UISMOKE (173.6 s), COMMITHYGIENE; BATTERY: PASS. (The first summary push said PENDING/'red: COMMITHYGIENE;' - my parser tripped on the command's trailing ';'; corrected and re-pushed.) Box: pl-k13-a runs now.
 [20:43Z] * World · rocks & ground: stone-core-b running on helper 2 (started ~20:00Z after its build): chunk 1 of 9 (~24 gates each) still running at 20:43Z; one memory-killed gate is set aside for its alone re-run. No partial pushed yet (the first lands when chunk 1 ends). At this pace the whole half takes several hours; I post per chunk.
+[21:04Z] * Pilot: glrdy-2 taken, p and m IN PARALLEL on two helper machines: side p 36e2fce36 (= the tip of claude/glider-ab-rdy2) on helper 1; side m master a6ee96595 on a new helper 6 (started 21:04Z). All 14 gate ids are on both refs; _glide_check.js knows TOFIRST on both. Each: build (uncommitted), FLYDIY_STALE_OK=1, then 0) ONLY=TOFIRST _glide_check.js alone, pushed AT ONCE (<side>_tofirst.log); 1) the 13 gates --jobs=2 --verbose (killed gates re-run alone once); 2) APSMOOTH alone through an untracked run_gates_long.js with 1800_000 -> 10800_000 (deleted after). summary.txt (helper 1, once both are in): the gate-by-shard table p | m and red rows by name, only on p / only on m / on both. Out claude/ci-results-glrdy-2.
 
 ## Running now
 pl-k13-a
