@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 21:18Z
+# WORKER-2 status, 2026-12-23 21:31Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -861,6 +861,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - zones-full-1 L06 DONE 20:47 (20:10-20:47): 17 of 22 PASS; FAIL: TOW (1 of 3 shards), DESIGNCHECK, PILOTMATRIX (6 regressed), WINGFLEX (3), ENGCONFIG; no cut. L07 STARTED 20:47. reds-ws582-2: da62 at test 23; no single top-level block makes it fly, all 193 paths put back PASS; ddmin on (97 / 96 halves both fail so far)
 - zones-full-1-a DONE (HELPER-A): 52b303cd1, PASS 81 / FAIL 11 / NV 0, no cut, no ENV. Reds: DESTTO, MISSIONFEAS (2), TREECRASH (2 of 3), IMPSHARE (page over 150 s), CLOUDSOFT [aaoff] (page over 150 s), RADIALDIV (3), DMGDAMP (4), ALTIPORT (8 rows identical to master 30bc6dbc9), DMGCLUSTERS (3), DMGWALL (16.657% past 1 mm vs 2%), OBSTACLE. Next to HELPER-A at 20:51: zones-full-1-a2 = OPENORDER shards 0-2 + RWYTREES shard 1 direct, then DERIVED shards 9-17; WORKER-2 keeps L07, L08, DERIVED 0-8
 - brutus1-g1 + brutus1-g5 (* A0 Assist: the brutus-1 batch, full-battery parts 1 and 5, card claude/a0-brutus-1 df5e50ba9 built vs master 9bc7a13a5, by row; job files claude/a0-hp3-jobs 5dfa7054f, copied to $S/brutus/) QUEUED 21:18: both lanes and both working helpers are full for hours (main: zones-full-1 L07-L08 + DERIVED 0-8; side: reds-ws582-2, ~10 h; HELPER-A: zones-full-1-a2; HELPER-D: L16-L22). g1 (35 gates) goes to the first helper free (~01:00 UTC), g5 (40 gates incl. DERIVED, by shard) to the next; each split into lines that fit a 2 h task (run_gates_long's 3 h gate timeout can't fit one). * A0 Assist can't be messaged from here (owner's computer)
+- 21:31 check: zones-full-1 L07 at 23/26 (CLOUD running); reds-ws582-2 slot 1 near its end, 37 runs kept; HELPER-D at 9b14f5b73 (L16+); HELPER-A a2 running (no push yet). brutus1-g1/g5 still queued
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
