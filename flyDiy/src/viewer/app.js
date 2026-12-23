@@ -16938,6 +16938,7 @@
     // the cage build comes back up if the editor has ever booted (G65), and
     // the roll-out button re-reads the certificate
     showCage = !!window.CAGE_UI && curKey === 'gen';
+    sitOnFloor();       // WS-260b: the editor's aeroplane on the floor just placed (before applyStand's republish)
     // G2750 (the user: "Overlay persists in the garage. I don't think it should."): the frame/overlay is a FLIGHT view;
     // the shed starts covered (the roll-out shot and the bench's live test show the model with showCage off)
     skinMode = 0;
@@ -17833,10 +17834,23 @@
   // own lights are not drawn in the scene it stands in. Without the live rule (?lightlayout=0) the group is the compile tasks' one,
   // as before: visible, added for the task and taken out after it
   const LIGHT_LAYOUT = !/[?&]lightlayout=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
-  function craftLightsDrawnIn(S) {
-    if (!model || !model.grp) return false;
-    for (let o = model.grp; o; o = o.parent) { if (o.visible === false) return false; if (o === S) return true; }
+  function drawnIn(o, S) {
+    for (; o; o = o.parent) { if (o.visible === false) return false; if (o === S) return true; }
     return false;
+  }
+  function craftLightsDrawnIn(S) { return !!(model && model.grp) && drawnIn(model.grp, S); }
+  // ...AND THE EDITOR CAGE'S LAMPS TAKE STAND-IN PLACES (ROUNDTRIP, 22 Dec: roll-out 3 with no change linked craftShadowFold's
+  // depth program, 3 -> 4 point lights). The cage's cabin flood (G3358: on by default in the garage) is a point light of its
+  // own (_cage_light.js), shown in the shed beside the stand-ins: the garage counted 4 point lights, the roll-out shot (the
+  // cage down, the aeroplane's own 2) 3 - and three's shadow pass runs BEFORE a frame's setupLights, so the shot's first
+  // shadow pass keys its depth programs on the garage's last count. Each lamp shown takes one stand-in of its kind out:
+  // the shed counts the aeroplane's lights whether the cage's lamps or the aeroplane's own are drawn (and a dimmer's
+  // notch no longer changes the count)
+  function cageLampsIn(S) {
+    const f = typeof window !== 'undefined' && window.CAGE_PAGE && window.CAGE_PAGE.lampLights, L = f ? f() : null;
+    let p = 0, s = 0;
+    if (L) for (const l of L) if (drawnIn(l, S)) { if (l.isPointLight) p++; else if (l.isSpotLight) s++; }
+    return [p, s];
   }
   function lightStandIns(want, S) {
     const k = LIGHT_LAYOUT && S ? S : 'task';
@@ -17847,9 +17861,20 @@
       for (let i = 0; i < (np || 0); i++) g.add(new THREE.PointLight(0xffffff, 0, 2, 1.6));  // pre-ok: intensity 0: a compile stand-in
       for (let i = 0; i < (ns || 0); i++) { const L = new THREE.SpotLight(0xffffff, 0, 120, 0.42, 0.5, 1.2); g.add(L); g.add(L.target); }  // pre-ok: intensity 0: a compile stand-in
       g.userData.sig = want; g.name = 'craftLightStandIns';
-      if (k !== 'task') Object.defineProperty(g, 'visible', { configurable: true,
-        get() { const P = this.parent, sg = LSI.sig; return !(P && sg && sg !== '0,0' && craftLightsDrawnIn(P)); },
-        set(v) {} });
+      if (k !== 'task') {
+        Object.defineProperty(g, 'visible', { configurable: true,
+          get() { const P = this.parent, sg = LSI.sig; return !(P && sg && sg !== '0,0' && craftLightsDrawnIn(P)); },
+          set(v) {} });
+        // (the cage's lamps shown in this group's scene take the first stand-ins of their kind)
+        let ip = 0, is = 0;
+        for (const c of g.children) {
+          const pt = !!c.isPointLight, i = c.isPointLight ? ip++ : c.isSpotLight ? is++ : -1;
+          if (i < 0) continue;
+          Object.defineProperty(c, 'visible', { configurable: true,
+            get() { const P = g.parent; return !P || i >= cageLampsIn(P)[pt ? 0 : 1]; },
+            set(v) {} });
+        }
+      }
       LSI.by.set(k, g);
     }
     return g;
@@ -19038,6 +19063,20 @@
     const bb = new THREE.Box3().setFromObject(edSitP);
     if (isFinite(bb.min.x) && isFinite(bb.max.x))
       bb.getCenter(edTarget);
+  }
+  // WS-260b: THE EDITOR'S AEROPLANE FOLLOWS THE FLOOR. A spec commit (the nose tank's capacity written back, a weight) puts
+  // the flown model back on the stand and the floor under ITS wheels (enterGarage: groundY), and only an editor build
+  // placed the cage: it stood where the commit before had the floor until the next build (the Cub: 0.06-0.19 mm, GATE
+  // INSTANT's halfW, roofY, noseDroop, dashBack). A lift only: the pitch is the gear layer's, which no commit moves; the
+  // orbit's centre goes with it, and the craft frame is measured again from the mount (CAGE_UI.sitMoved)
+  function sitOnFloor() {
+    const G = window.CAGE_GEAR;
+    if (!showCage || !G) return;
+    const y = groundY - (+G.gy || 0), dy = y - edSit.position.y;
+    if (!dy || !Number.isFinite(dy)) return;
+    edSit.position.y = y; edTarget.y += dy;
+    edSit.updateMatrixWorld(true);
+    if (window.CAGE_UI && window.CAGE_UI.sitMoved) window.CAGE_UI.sitMoved();
   }
   // Every editor rebuild re-places the build AND invalidates its certificate:
   // the numbers on the plaque were measured off an aeroplane that no longer
@@ -24865,11 +24904,16 @@
   // B9 (G1021): the table's three - the snapshot (G680: its builds a task each), C4a's bake, the spec applied - so the
   // boot commits the aeroplane exactly as a roll-out does, and records the build it committed (the first roll-out skips them)
   const bootTrip = tripOpen('boot');
-  const bootTripStep = id => { const s = TRIP_BY[id]; bootStep(s.id, s.label, s.w, () => tripRun(s, bootTrip)); };
+  // (bid: the boot screen's own id when the trip step's clashes with a boot step's - 'restore' is also the certificate's)
+  const bootTripStep = (id, bid) => { const s = TRIP_BY[id]; bootStep(bid || s.id, s.label, s.w, () => tripRun(s, bootTrip)); };
   // B9 (G1020): THE WORLD, IN THE ONE LOADING - its build, the town and its parked aeroplanes, the forest ring, the world
   // at rest round the stand - BEFORE the build is committed: the parked aeroplanes' captures put the player's build back
   // through the editor, and the build's export moves after them; committed first, the first roll-out found it changed
   if (!GARAGE_ONLY && !GF_BOOT) for (const id of ['world', 'town', 'parking', 'trees', 'ring', 'settle']) bootTripStep(id);   // G2100
+  // ROUNDTRIP (22 Dec): the roll-out's 'restore' step (RESTORE, 13 Nov: the side hangars at their stages) joined TRIP_STEPS
+  // but never this list, so its key was first recorded by roll-out 1, which ran it ("ran restore"); recorded here, the first
+  // roll-out finds it unchanged (garage-first's GF_IDS always had it; the phone's trip turns it off by its own `when`)
+  if (!GARAGE_ONLY && !GF_BOOT) bootTripStep('restore', 'hangars');
   // THE PARKED AEROPLANES (G411): the world's aircraft objects were stood as
   // empty holders at the world step (the editor did not exist yet); each is
   // captured now through the editor - a round trip, the user's build put back

@@ -1622,6 +1622,10 @@ let lampMats = [], driveLevels = null;
 const LINKED = new Set(['0,0']);
 const LINKING = new Map();            // sig -> the prep under way (a second build of the same set waits on it)
 const CUR_ON = new Map();             // sig -> the newest build's lights of that set (what that set's prep dresses in)
+// ROUNDTRIP (22 Dec): the newest build's lamp lights, shown or not - the game's light stand-ins (app.js lightStandIns)
+// step aside for each one shown, so the shed's light COUNT is the aeroplane's with or without the cage's lamps lit
+let lampLights = [];
+PAGE.lampLights = () => lampLights;
 const LENS_K = 2.4, CUP_K = 0.55;
 function applyDrive() {
   const L = driveLevels;
@@ -1657,7 +1661,7 @@ PAGE.post = (ctx) => {
     group = null;
   }
   // the old rotors belong to a group that has just been thrown away
-  rotors.length = 0; lampMats = [];
+  rotors.length = 0; lampMats = []; lampLights = [];
   if (tickRAF) { cancelAnimationFrame(tickRAF); tickRAF = 0; }
   if (!+P.lightOn) return;
   bayFromP(P);            // the same resolution the wing layer did, one owner
@@ -2014,6 +2018,7 @@ PAGE.post = (ctx) => {
     l.castShadow = false;
     group.add(l); lit.push(['pedal', l]);
   }
+  lampLights = lit.map(x => x[1]);   // (ROUNDTRIP 22 Dec: the game's stand-ins give these their places - app.js cageLampsIn)
   // G2787: which of them are in the count. `LINKED` (module scope, it outlives a rebuild) holds the light sets the
   // shed has programs for, by their point / spot count; the dimmers-at-0 set is the boot's own
   {

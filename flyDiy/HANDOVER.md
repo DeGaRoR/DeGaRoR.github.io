@@ -323061,3 +323061,30 @@ GATE REALBAND was red on three planes whose figures moved by landed, meant chang
   further inside Story) and extended (the Lab row, the greying, the warning card both ways, the 0 / 1 rungs, Settings'
   developer line); STORYPACK 18 re-pinned (the Mission editor's two ways in); PWA W8 (the Lab's install). TUTORLOCK 6 holds
   unchanged (the row moved into Story with its words).
+
+## REDS-43: RED CHECKS, THE BATCH AFTER HOTFIX 204 (20 Dec 2026, A0 REDS; GATES INSTANT SIMWORKER-EDGES MICRO BOOTLIFT ROUNDTRIP TOUR ALTIPORT)
+
+In the game:
+- The editor's aeroplane follows the floor a commit moves (WS-260b, Garage's claude/ci/instant-sit-4): GATE INSTANT green.
+- The old hangar's step ('restore', 4981a7434, 13 Nov) runs inside the one loading (app.js bootTripStep 'world'), not in the first roll-out. GATE ROUNDTRIP's row for it is green. STILL RED there: roll-out 3 links 1 program (the shadow program of compileCraftShed, A0's) and the Cessna 172 uploads 22 MB in the first 40 frames after roll-out 1 (limit 16; the Cub is inside). Not traced.
+
+The checks:
+- SIMWORKER-EDGES: World's EDGES-HAND. The script steers clear of the parked cars (its 5 s with nothing held ran through them); stricter, rows HAND and AIR added.
+- MICRO: today's map lists are read from the save and its manifest.
+- BOOTLIFT 'hard': the timeout is 1.5 virtual s and the row counts the watchdog's looks past it. At 1 ms its last resort (five times it) was past at the first look, so any chain over 2 s was lifted. A watchdog made blind turns it red.
+- TOUR, ALTIPORT: the game's day is read from DAY_CLOCK, not 8 kt / 250 deg (1 kt / 131 deg since the user's 4 Dec default). The flights are unchanged; both gates stay red on the pilot's own rows.
+- tools/_mist_default_check.js (on no list): potato and retro have clouds since 4 Dec and take the cloud pass, laptop alone keeps the veil.
+
+
+## QUAD-L1: THE FOUR-ENGINE PLANE NO LONGER S-TURNS ON THE DOWNWIND (20 Dec 2026, REDS, reviewed by * Pilot)
+
+GATE ENGCONFIG 5 was red: the four-engine plane swung +-40 deg at the bank limit for the whole downwind, engine out or not.
+
+- CAUSE: the path-following law (43_pilot.js pathFollow, L1) looked 4 s ahead for every plane, a period of 17.8 s. Four engines out on the wing make a slow roll: 6.15 s to reverse the bank, too close to that period.
+- FIX: l1T, the look-ahead in seconds of ground speed: max(4.0, 3.5 bank reversals a period). A plane that reverses its bank in 5.06 s or less keeps 4.0 exactly: every file in builds/ and tools/fixtures/. Two flown planes change: the four-engine one, and the sesqui as the game joins it (5.37 s, 4.23).
+- THE SESQUI, w2 > w2, expert, calm and 8 kt / 250, with and without: 4 of 4 completed, the same within noise (bank reversals on final 6 -> 5 and 2 -> 0; the touchdown sink within 0.01 m/s). Flown WITHOUT its taxi.
+- NOT FIXED HERE: the joined sesqui under autopilot is STUCK AT HOME'S STAND, on master too (its log: "pivot: a turn of 36 deg the wheels (11.3 m) cannot steer"; full throttle, V 0 for 560 s). Open, * Pilot's.
+- ENGCONFIG stays red on its 4 saved-plane rows (the cards differ from the saved files): one --write after Planes' fuel fix.
+
+
+- DERIVED list:106 (22 Dec, * Planes · fleet fixes, for * Planes; WS-374, the fix of 8 Dec that never landed, hotfix 122 reverted 9 Dec): GATE DERIVED shard 17 was red on master 8dec759d6 on the Spitfire (WIP) alone - s1X -> 0 left three meshes (the wing's well edWellWing, the doors' dark backs) on AEROSKIN_SURF 0 in one mode and 1 in the other. _cage_ui.js matOf made a material from matSurf and keyed it without the surface branch, so the first asker won by build order. Re-landed as fresh commits (cherry-picks of e488ae7bd + f9ecda582 from claude/planes-wellmat): the branch joins the key (:F0/:F1), the wells' own meshes and the doors' backs ask for branch 0 by name; test_skinmat's mesh-role row reads the new call. No card touched.
