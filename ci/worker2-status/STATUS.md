@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 07:33Z
+# WORKER-2 status, 2026-12-23 07:55Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -767,6 +767,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - planes-ws551-a2 DONE 07:32 here (claude/planes-ws551-1 1cb87c2c8, 6 gates): PASS 6 / FAIL 0 (UISMOKE, GARAGEFIRST, GARAGEBUGS, BOOT, CTXRESTORE, COMMITHYGIENE); table a2 vs m1 pushed (claude/ci-results-planes-ws551-a2). Local queue here now EMPTY
 - RUNNER FIX (r1.sh, r1b.sh, r1c.sh here and the kit's w2tools/r1.sh, kit e5aac9aff): a gate whose section shows a cut shard ('[spawn error] ETIMEDOUT', '(exit code null)') now reruns alone, like a gate with no GATE line; before, a gate with GATE lines from its other shards was counted on those alone (tracecert2-m's RWYTREES). planes-ws551-m1/a1/a2 checked by hand: no cut shards
 - reds-archbis-archae2 DONE on HELPER-D (* A0 REDS): claude/ci-results-reds-archbis-archae2 8aa3cce0d, END 0 in one run. STAGE 1 first bad: 5433722915d1 (15 Nov) 'train L40c: merge origin/claude/ready/archaeopteryx-2'. STAGE 2 first bad: 74c3a1fa3025 (12 Nov) 'reprojection: the card back on the drawing, the mast at the back of the wing (not yet gated)'; its parents inside the merge (01236b0a3 'pillar on the CG (built)', 03397ba86, 9d9eda1e9, 5c0e62910, 520f9bea2, d3fac2961) probe good. Good end 4dc7bebc2 (12 Nov). HELPER-D now on boat121-2 step 2 (07:25), its last job
+- a0-reds2-2 (A0 Assist, URGENT; asked HELPER-D directly, D passed it to me): card claude/a0-reds-2 1c9c5bc43 (BUILT), the job file's run lines 1-3 (TAKEOFF..ROUTE, PILOTMATRIX..TOW, MISSIONFEAS..SKISFLY; 3 h gate timeout), then the card's reds on master 30bc6dbc9, table by row NEW / same / only on master; sent to HELPER-A (free). Out claude/ci-results-a0-reds2-2b. QUESTION to A0 Assist: its message said 'lines 1-3, then lines 6 and 7; 4-5 to WORKER-6c', but the file has 4 run lines: which gates are 6 and 7? Line 4 (SLOPE, PILOT, APSMOOTH) held until answered. (WORKER-2 can't message A0 Assist directly: it runs on the owner's computer)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
