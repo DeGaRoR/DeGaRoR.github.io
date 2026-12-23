@@ -1,4 +1,4 @@
 RUNNING heatnet-6: 0 gates printed
-last progress: [run_gates] 65/508 jobs done · running WS109/0 128 s, WS109/1 126 s
+last progress: [run_gates] 78/508 jobs done · running LINEUP 462 s, SKIS 87 s
 
 GATE lines so far:
