@@ -2543,6 +2543,15 @@ function makePilot(sim, def, world, opts) {
     // THE SENSING (39b_servos.js): the attitude and rate filters, the bumpless
     // target, the wrapped rates, the slow roll / climb / acceleration filters
     SV.sense(dt, e, eA, tgtH, thRaw, phRaw, beta, V, Vg, vcg[1], onG);
+    // STALL-GUARD (the Archaeopteryx, 23 Dec - Game's gliders-drive2: the self-launch's crosswind turn at 100 m, 1.37 Vs, the nose
+    // raised to hold the climb, the wing at 135 % of its stall AoA, the low wing dropped to -63 deg, a tail brace broke): the servos
+    // see the measured AoA against the clean wing's stall (64_gen_build: gen.aStall, a BODY angle, as out.alpha) - in the air,
+    // over 20 m, outside the flare and the go-around's first seconds (the flare and the rotation ask a high AoA on purpose)
+    { const aSt = def.params.gen && def.params.gen.aStall;
+      const guard = !onG && aSt > 0.03 && sim.out && isFinite(sim.out.alpha) && aglG > 20 && !['FLARE', 'ROLLOUT', 'ROLL', 'LIFTOFF', 'STOPPED', 'TAXI'].includes(ap.phase);
+      SV.aq = guard ? clamp(sim.out.alpha / aSt, -2, 3) : 0; SV.aSt = guard ? aSt : 0;
+      if (guard && SV.aq > 0.95 && !ap.stallSaidT) { ap.stallSaidT = ap.t; say('stall-guard', 'the wing at ' + Math.round(100 * SV.aq) + ' % of its stall angle at ' + V.toFixed(1) + ' m/s - nose down, bank off'); }
+      else if (ap.stallSaidT && ap.t - ap.stallSaidT > 30) ap.stallSaidT = 0; }
     const th = SV.th, ph = SV.ph, q = SV.q, p = SV.p, eR = SV.eR, accF = SV.accF, vsSlow = SV.vsSlow;
     const waterPull = (thTgt) => (A.deWater ?? 0.70) * clamp((thTgt - (th + q * WATER_LEAD)) / WATER_BAND, 0, 1);
 
