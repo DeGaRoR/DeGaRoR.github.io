@@ -1,0 +1,11 @@
+HEADCHECK git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 = the job's ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+MASTERFETCH origin/master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (2026-12-23T22:46:34Z)
+=== CMD 2026-12-23T22:46:34Z: O=$PWD/ci/planes-ws561-1; mkdir -p $O; echo "LINE 1/1 start $(date -u +%T): five points, each its own fresh worktree: the probe written in from 8bcb9150c (never committed), node tools/build.js, from flyDiy/ node tools/_scratch_archcg.js then node tools/_arch_check.js --only=archaeopteryx"; bash /tmp/claude-0/s/347597138356/scratchpad/q/ws561.sh $O; echo "LINE 1 exit 0"
+LINE 1/1 start 22:46:34: five points, each its own fresh worktree: the probe written in from 8bcb9150c (never committed), node tools/build.js, from flyDiy/ node tools/_scratch_archcg.js then node tools/_arch_check.js --only=archaeopteryx
+POINT 1 01236b0a3 (74c3a1fa3~1, before the reprojection): build exit 0, probe exit 0, _arch_check exit 0
+POINT 2 74c3a1fa3 (the reprojection, 12 Nov): build exit 0, probe exit 0, _arch_check exit 1
+POINT 3 628b13aad (hotfix 168): build exit 0, probe exit 0, _arch_check exit 1
+POINT 4 048b94e8e (hotfix 169, WS-134 the wing 0.20 m back): build exit 0, probe exit 0, _arch_check exit 1
+POINT 5 8dec759d6 (master): build exit 0, probe exit 0, _arch_check exit 1
+LINE 1 exit 0
+=== CMD exit=0 2026-12-23T22:57:57Z

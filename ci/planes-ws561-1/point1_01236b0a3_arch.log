@@ -1,0 +1,12 @@
+  Archaeopteryx-alike: flies the DRAWN tail
+  ok     Archaeopteryx-alike: clamp did not bite the declared span
+  ok     Archaeopteryx-alike: clamp did not bite the declared chord
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.1/22 · Vs 14.4/16 · wingLoad 20.6/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  ok     Archaeopteryx-alike: the circuit completes
+  ok     Archaeopteryx-alike: full stop inside 900 s
+           9.4 s  vx-climb  ground ahead above the aeroplane — climbing at Vx 20.0 m/s until clear
+           272.3 s  slip  high on energy on the short final (+2.4 m at idle) — slipping it down
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS

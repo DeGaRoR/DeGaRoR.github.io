@@ -1,0 +1,141 @@
+DONE planes-ws561-1: POINT 1 01236b0a3 (74c3a1fa3~1, before the reprojection): build exit 0, probe ex POINT 2 74c3a1fa3 (the reprojection, 12 Nov): build exit 0, probe exit 0, _arch_|POINT 3 628b13aad (hotfix 168): build exit 0, probe exit 0, _arch_check exit 1 POINT 4 048b94e8e (hotfix 169, WS-134 the wing 0.20 m back): build exit 0, probe POINT 5 8dec759d6 (master): build exit 0, probe exit 0, _arch_check exit 1
+
+planes-ws561-1 (Planes, WS-561: why the Archaeopteryx's circuit fails; scratch, never lands): each point its own fresh worktree, the probe written in from 8bcb9150c (claude/scratch-ws561; read before the run), node tools/build.js (never committed), from flyDiy/ node tools/_scratch_archcg.js, then node tools/_arch_check.js --only=archaeopteryx. Logs whole: point<n>_<sha>_probe.log / _arch.log.
+HEADCHECK git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 = the job's ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+MASTERFETCH origin/master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (2026-12-23T22:46:34Z)
+LINE 1/1 start 22:46:34: five points, each its own fresh worktree: the probe written in from 8bcb9150c (never committed), node tools/build.js, from flyDiy/ node tools/_scratch_archcg.js then node tools/_arch_check.js --only=archaeopteryx
+POINT 1 01236b0a3 (74c3a1fa3~1, before the reprojection): build exit 0, probe exit 0, _arch_check exit 0
+POINT 2 74c3a1fa3 (the reprojection, 12 Nov): build exit 0, probe exit 0, _arch_check exit 1
+POINT 3 628b13aad (hotfix 168): build exit 0, probe exit 0, _arch_check exit 1
+POINT 4 048b94e8e (hotfix 169, WS-134 the wing 0.20 m back): build exit 0, probe exit 0, _arch_check exit 1
+POINT 5 8dec759d6 (master): build exit 0, probe exit 0, _arch_check exit 1
+LINE 1 exit 0
+
+# the probe's CARD / DEF / LOW node / SHAKEDOWN lines, point by point (= where the same as point 1):
+  -- point 1 01236b0a3 (before the reprojection):
+    CARD rows: wgDx 0 hangAt undefined s1AxZ -0.06 s1Z 1.13 s2Z 0.45 pilotLen 0.42
+    DEF mass 239.68 kg  xCG 1.138 yCG 0.415
+    LOW node 99 TW       x -0.199 y -0.817 z 0.000
+    LOW node 98 AXLEC    x 1.565 y -0.680 z 0.000
+    LOW node 4 S1BL     x 0.620 y -0.020 z -0.360
+    LOW node 5 S1BR     x 0.620 y -0.020 z 0.360
+    LOW node 8 S2BL     x 1.400 y -0.020 z -0.360
+    LOW node 9 S2BR     x 1.400 y -0.020 z 0.360
+    LOW node 0 S0BL     x 0.000 y 0.000 z -0.331
+    LOW node 1 S0BR     x 0.000 y 0.000 z 0.331
+    LOW node 12 S3BL     x 2.047 y 0.035 z -0.295
+    LOW node 13 S3BR     x 2.047 y 0.035 z 0.295
+    LOW node 16 S4BL     x 2.693 y 0.090 z -0.230
+    LOW node 17 S4BR     x 2.693 y 0.090 z 0.230
+    SHAKEDOWN error Cannot read properties of undefined (reading 'gen')
+  -- point 2 74c3a1fa3 (the reprojection):
+    CARD rows: wgDx 0.5 hangAt 0.86 s1AxZ -0.06 s1Z 1.13 s2Z 0.45 pilotLen 0.52
+    DEF mass 236.28 kg  xCG 0.981 yCG 0.413
+    LOW node 99 TW       x -0.199 y -0.813 z 0.000
+    LOW node 98 AXLEC    x 1.361 y -0.680 z 0.000
+    =  LOW node 4 S1BL     x 0.620 y -0.020 z -0.360
+    =  LOW node 5 S1BR     x 0.620 y -0.020 z 0.360
+    =  LOW node 8 S2BL     x 1.400 y -0.020 z -0.360
+    =  LOW node 9 S2BR     x 1.400 y -0.020 z 0.360
+    =  LOW node 0 S0BL     x 0.000 y 0.000 z -0.331
+    =  LOW node 1 S0BR     x 0.000 y 0.000 z 0.331
+    LOW node 12 S3BL     x 1.922 y 0.035 z -0.295
+    LOW node 13 S3BR     x 1.922 y 0.035 z 0.295
+    LOW node 16 S4BL     x 2.443 y 0.090 z -0.230
+    LOW node 17 S4BR     x 2.443 y 0.090 z 0.230
+    =  SHAKEDOWN error Cannot read properties of undefined (reading 'gen')
+  -- point 3 628b13aad (hotfix 168):
+    CARD rows: wgDx 0.5 hangAt 0.86 s1AxZ -0.06 s1Z 1.13 s2Z 0.45 pilotLen 0.52
+    DEF mass 192.65 kg  xCG 0.795 yCG 0.285
+    LOW node 100 TW       x -0.175 y -0.807 z 0.000
+    LOW node 98 AXLEC    x 1.103 y -0.680 z 0.000
+    LOW node 99 TOWH     x 0.853 y -0.040 z 0.000
+    LOW node 4 S1BL     x 0.620 y -0.020 z -0.360
+    LOW node 5 S1BR     x 0.620 y -0.020 z 0.360
+    LOW node 8 S2BL     x 1.400 y -0.020 z -0.360
+    LOW node 9 S2BR     x 1.400 y -0.020 z 0.360
+    LOW node 0 S0BL     x 0.000 y 0.000 z -0.331
+    LOW node 1 S0BR     x 0.000 y 0.000 z 0.331
+    LOW node 101 VSNL     x -0.060 y 0.000 z -0.331
+    LOW node 102 VSNR     x -0.060 y 0.000 z 0.331
+    LOW node 12 S3BL     x 1.892 y 0.035 z -0.295
+    =  SHAKEDOWN error Cannot read properties of undefined (reading 'gen')
+  -- point 4 048b94e8e (hotfix 169 (WS-134)):
+    CARD rows: wgDx 0.3 hangAt 0.8 s1AxZ -0.06 s1Z 1.13 s2Z 0.45 pilotLen 0.52
+    DEF mass 193.21 kg  xCG 0.841 yCG 0.285
+    LOW node 100 TW       x -0.175 y -0.808 z 0.000
+    LOW node 98 AXLEC    x 1.164 y -0.680 z 0.000
+    LOW node 99 TOWH     x 0.914 y -0.040 z 0.000
+    LOW node 4 S1BL     x 0.620 y -0.020 z -0.360
+    LOW node 5 S1BR     x 0.620 y -0.020 z 0.360
+    LOW node 8 S2BL     x 1.400 y -0.020 z -0.360
+    LOW node 9 S2BR     x 1.400 y -0.020 z 0.360
+    LOW node 0 S0BL     x 0.000 y 0.000 z -0.331
+    LOW node 1 S0BR     x 0.000 y 0.000 z 0.331
+    LOW node 101 VSNL     x -0.060 y 0.000 z -0.331
+    LOW node 102 VSNR     x -0.060 y 0.000 z 0.331
+    LOW node 12 S3BL     x 1.942 y 0.035 z -0.295
+    =  SHAKEDOWN error Cannot read properties of undefined (reading 'gen')
+  -- point 5 8dec759d6 (master):
+    CARD rows: wgDx 0.3 hangAt 0.8 s1AxZ -0.06 s1Z 1.13 s2Z 0.45 pilotLen 0.52
+    DEF mass 193.21 kg  xCG 0.841 yCG 0.285
+    LOW node 100 TW       x -0.175 y -0.808 z 0.000
+    LOW node 98 AXLEC    x 1.164 y -0.680 z 0.000
+    LOW node 99 TOWH     x 0.914 y -0.040 z 0.000
+    LOW node 4 S1BL     x 0.620 y -0.020 z -0.360
+    LOW node 5 S1BR     x 0.620 y -0.020 z 0.360
+    LOW node 8 S2BL     x 1.400 y -0.020 z -0.360
+    LOW node 9 S2BR     x 1.400 y -0.020 z 0.360
+    LOW node 0 S0BL     x 0.000 y 0.000 z -0.331
+    LOW node 1 S0BR     x 0.000 y 0.000 z 0.331
+    LOW node 101 VSNL     x -0.060 y 0.000 z -0.331
+    LOW node 102 VSNR     x -0.060 y 0.000 z 0.331
+    LOW node 12 S3BL     x 1.942 y 0.035 z -0.295
+    =  SHAKEDOWN error Cannot read properties of undefined (reading 'gen')
+
+# _arch_check --only=archaeopteryx: its archaeopteryx lines and its GATE line, point by point:
+  -- point 1 01236b0a3 (before the reprojection):
+    Archaeopteryx-alike: flies the DRAWN tail
+    ok     Archaeopteryx-alike: clamp did not bite the declared span
+    ok     Archaeopteryx-alike: clamp did not bite the declared chord
+    ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+    ok     Archaeopteryx-alike: no NaN in flight
+    ok     Archaeopteryx-alike: the circuit completes
+    ok     Archaeopteryx-alike: full stop inside 900 s
+    GATE ARCHETYPES: PASS
+  -- point 2 74c3a1fa3 (the reprojection):
+    Archaeopteryx-alike: flies the DRAWN tail
+    ok     Archaeopteryx-alike: clamp did not bite the declared span
+    ok     Archaeopteryx-alike: clamp did not bite the declared chord
+    ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+    ok     Archaeopteryx-alike: no NaN in flight
+    FAIL   Archaeopteryx-alike: the circuit completes — capsized
+    FAIL   Archaeopteryx-alike: full stop inside 900 s — ENROUTE at 900 s
+    GATE ARCHETYPES: FAIL (2)
+  -- point 3 628b13aad (hotfix 168):
+    Archaeopteryx-alike: flies the DRAWN tail
+    ok     Archaeopteryx-alike: clamp did not bite the declared span
+    ok     Archaeopteryx-alike: clamp did not bite the declared chord
+    ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+    ok     Archaeopteryx-alike: no NaN in flight
+    FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+    ok     Archaeopteryx-alike: full stop inside 900 s
+    GATE ARCHETYPES: FAIL (1)
+  -- point 4 048b94e8e (hotfix 169 (WS-134)):
+    Archaeopteryx-alike: flies the DRAWN tail
+    ok     Archaeopteryx-alike: clamp did not bite the declared span
+    ok     Archaeopteryx-alike: clamp did not bite the declared chord
+    ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+    ok     Archaeopteryx-alike: no NaN in flight
+    FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+    ok     Archaeopteryx-alike: full stop inside 900 s
+    GATE ARCHETYPES: FAIL (1)
+  -- point 5 8dec759d6 (master):
+    Archaeopteryx-alike: flies the DRAWN tail
+    ok     Archaeopteryx-alike: clamp did not bite the declared span
+    ok     Archaeopteryx-alike: clamp did not bite the declared chord
+    ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+    ok     Archaeopteryx-alike: no NaN in flight
+    FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+    ok     Archaeopteryx-alike: full stop inside 900 s
+    GATE ARCHETYPES: FAIL (1)
