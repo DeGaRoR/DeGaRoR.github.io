@@ -7,3 +7,4 @@ S1-fetch: 2026-12-23T22:06:39Z -> 2026-12-23T22:06:53Z exit 0: git fetch -q orig
 S2-head: 2026-12-23T22:06:53Z -> 2026-12-23T22:06:53Z exit 0: test "$(git rev-parse HEAD)" = "17539a3d30a0533bf32236ae47e46afc4ffe00e5" && echo "HEAD 17539a3d30a0533bf32236ae47e46afc4ffe00e5, checked" || { echo WRONG HEAD; exit 9; }
 HEAD 17539a3d30a0533bf32236ae47e46afc4ffe00e5, checked
 S3-build: 2026-12-23T22:06:53Z -> 2026-12-23T22:06:56Z exit 0: node flyDiy/tools/build.js
+G1: 2026-12-23T22:07:05Z -> 2026-12-23T22:08:52Z exit 0: mkdir -p /workspace/worker6/ws563-h-files && cd flyDiy && PROBE_CLEAR=datum node --max-old-space-size=4096 tools/_ws563_alone_probe.js --seq > /workspace/worker6/ws563-h-files/seq_datum.txt; echo "PROBE_CLEAR=datum --seq exit $?"
