@@ -627,12 +627,12 @@ PILLAR           line40  PASS
     GATE PILLAR: PASS
 FITMANUAL        line40  PASS
     GATE FITMANUAL: PASS
-RAYINDEX         line41  PENDING
-DERIVED          line41  PENDING
-PANELGEAR        line41  PENDING
-SHEDSHADOW       line41  PENDING
-ROOMMERGE        line41  PENDING
-HANGARVIEW       line41  PENDING
+RAYINDEX         line41  PENDING (line running)
+DERIVED          line41  PENDING (line running)
+PANELGEAR        line41  PENDING (line running)
+SHEDSHADOW       line41  PENDING (line running)
+ROOMMERGE        line41  PENDING (line running)
+HANGARVIEW       line41  PENDING (line running)
 GARAGEVIEW       line42  PENDING
 HINGE            line42  PENDING
 CLIP             line42  PENDING

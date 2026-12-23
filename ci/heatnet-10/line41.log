@@ -1,0 +1,21 @@
+$ GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RAYINDEX,DERIVED,PANELGEAR,SHEDSHADOW,ROOMMERGE,HANGARVIEW
+start 2026-12-23T15:50:47Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
+[run_gates] 0/23 jobs done · running SHEDSHADOW 30 s, ROOMMERGE 30 s
+[run_gates] 0/23 jobs done · running SHEDSHADOW 60 s, ROOMMERGE 60 s
+[run_gates] 0/23 jobs done · running SHEDSHADOW 90 s, ROOMMERGE 90 s
+[run_gates] 0/23 jobs done · running SHEDSHADOW 120 s, ROOMMERGE 120 s
+[run_gates] 0/23 jobs done · running SHEDSHADOW 150 s, ROOMMERGE 150 s
+[run_gates] 0/23 jobs done · running SHEDSHADOW 180 s, ROOMMERGE 180 s
+[run_gates] 0/23 jobs done · running SHEDSHADOW 210 s, ROOMMERGE 210 s
+[run_gates] 2/23 jobs done · running DERIVED/0 26 s, DERIVED/1 23 s
+[run_gates] 2/23 jobs done · running DERIVED/0 56 s, DERIVED/1 53 s
+[run_gates] 2/23 jobs done · running DERIVED/0 86 s, DERIVED/1 83 s
+[run_gates] 2/23 jobs done · running DERIVED/0 116 s, DERIVED/1 113 s
+[run_gates] 2/23 jobs done · running DERIVED/0 146 s, DERIVED/1 144 s
+[run_gates] 2/23 jobs done · running DERIVED/0 176 s, DERIVED/1 174 s
+[run_gates] 2/23 jobs done · running DERIVED/0 206 s, DERIVED/1 204 s
+[run_gates] 2/23 jobs done · running DERIVED/0 236 s, DERIVED/1 234 s
+[run_gates] 2/23 jobs done · running DERIVED/0 266 s, DERIVED/1 264 s
+[run_gates] 2/23 jobs done · running DERIVED/0 296 s, DERIVED/1 294 s
+[run_gates] 2/23 jobs done · running DERIVED/0 326 s, DERIVED/1 324 s
+[run_gates] 2/23 jobs done · running DERIVED/0 356 s, DERIVED/1 354 s
