@@ -1,4 +1,4 @@
-heat-impact-7 on fa4bcd3c0: gates PASS 5 / FAIL 0 / NO VERDICT 0 of 5; table.md: pending (heat_impact.js running)
+heat-impact-7 on fa4bcd3c0: gates PASS 5 / FAIL 0 / NO VERDICT 0 of 5; table.md written: 185 lines, heat_impact exit 0
 
 GATE STOL: PASS
 GATE COWL: PASS

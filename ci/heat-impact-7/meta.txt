@@ -1,0 +1,17 @@
+job: heat-impact-7 (* Engines · heat)
+ref asked: fa4bcd3c082313436e24e8d9806c6724b73f646e (claude/engines-heat-impact-h1d-wip; its origin tip was 7d638e9e at start, the asked SHA was run)
+git rev-parse HEAD (git worktree add --detach): fa4bcd3c082313436e24e8d9806c6724b73f646e
+command as sent, from the worktree root (after mkdir -p ci/heat-impact-7), run detached (setsid nohup) as one script:
+  cd flyDiy && node tools/build.js > ../ci/heat-impact-7/build.log 2>&1 && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=HEATNET,COOL,COWL,JOIN,STOL > ../ci/heat-impact-7/gates.log 2>&1 ; node --max-old-space-size=6144 tools/heat_impact.js --out=../ci/heat-impact-7/table.md > ../ci/heat-impact-7/heat_impact.log 2>&1
+build: exit 0, UTC 2026-12-23T06:29:41Z -> 2026-12-23T06:29:43Z (not committed)
+gates: gates_exit=0, UTC 2026-12-23T06:29:43Z -> 2026-12-23T06:48:36Z (BATTERY: PASS)
+heat_impact.js: hi_exit=0, UTC 2026-12-23T06:48:36Z -> 2026-12-23T07:04:45Z; table.md 185 lines
+what ran beside: nothing (heatnet-6 had been stopped before this started; one job at a time in this container)
+nproc: 4   node -v: v22.24.0   memory: 16087 MB
+git status --porcelain after (worktree):
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+?? ci/
