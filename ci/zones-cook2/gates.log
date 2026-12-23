@@ -1,0 +1,151 @@
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== ZONES ===
+the island record: 88 zones (52 car_park, 33 plane_park, 3 hangar_spawn)
+  selftest red   an unknown type (1 zone a15: type is car_park | plane_park | pax | freight | fuel | hangar_spawn)
+  selftest red   a hangar spawn that lost its hangar (1 zone zh_HOME: a hangar spawn names its hangar (`zone.hangar`: a runway plot or a hangar )
+  selftest red   two car parks one name (1 zone zt_d: the name "Bayside general store" is a15's already (one car_park a name))
+  selftest red   a zone without a name (1 zone a15 (car_park) has no name: the menus would list it nameless)
+  selftest red   a field without its plane park (2 runway w20: its plane_park is named "Pacific Airfield Gravel", the menus say "Pacific Ai)
+  selftest red   a car place without its car park (2 car site mk_coffee: no car_park within 150 m)
+  selftest red   a legacy lot (1 lot zt_l is a parking lot without a zone (give it props.zone { type }))
+  selftest red   a cook hash that reads the zones (3 the cooks' record hash reads a zone (recordForCook(record) != the record without its zon)
+  selftest red   the editor without its tool (4 the AREAS tab offers no parkzone tool)
+  selftest red   a zone in no menu group (1 zone a15 (car_park) is in no menu group (props.zone.cat: airfield, town, harbour, utilit)
+  selftest red   a hangar spawn at a plot nobody holds (1 spawn zt_w3 is at w3, not one of the game's three hangars (HOME, w1, HOME.2))
+  selftest red   a strip without its taxi path (2 runway w24 (Deer's Bar) has no taxi path (taxiOut) from its stand)
+  selftest red   a strip without its stand (2 runway w17 (Barely A Strip) has no stand: no park a plane taxis from)
+the built game: 88 zones (record 88; the composed record's own areas 0, the overlay's 384)
+
+GATE ZONES: PASS
+=== PREMCOOK ===
+GATE PREMCOOK
+1. the manifest
+  ok   src/core/premises_packs.json names jolene (tools/premises_cook.js --island jolene)
+  ok   its fixture tools/fixtures/island_jolene.json is on disk
+  ok   both variants cooked (default, town)
+  ok   G841: every variant ships its tallies (default 568, town 1052 entries)
+  ok   1160 cell files named, all on disk
+     raster 973 cells 131.55 MB; places default 78 cells 299.3 KB, town 107 cells 1068.0 KB (total 136076 KB)
+2. the cook is fresh
+     re-cooked in memory in 350.1 s
+  ok   the page's placement code (lifted from render_premises.js) is the one cooked (58cfcffdd1ed0fca / 58cfcffdd1ed0fca)
+  ok   default: the record is the one cooked (c3929556a2a152ee / c3929556a2a152ee)
+  ok   default: the placements hash as cooked - 568 things, 0c758236f5f9b028 / 0c758236f5f9b028
+  ok   default: every place cell as cooked, byte for byte (78 cells, 0 differ)
+  ok   default: the tallies as cooked, byte for byte (568 entries, e52df381892e8e1c)
+  ok   town: the record is the one cooked (80e621cb2e8b576b / 80e621cb2e8b576b)
+  ok   town: the placements hash as cooked - 1052 things, 2cbbf5fe89cbd716 / 2cbbf5fe89cbd716
+  ok   town: every place cell as cooked, byte for byte (107 cells, 0 differ)
+  ok   town: the tallies as cooked, byte for byte (1052 entries, e2e1f7a43790739d)
+  ok   every raster cell as cooked: its signature and its bytes (973 cells, 0 differ)
+3. the raster, loaded
+     compose + load: 3334 ms with the cook, 3267 ms without (the difference: the cells' signatures and indexes)
+  ok   default: every cooked cell of the variant taken (776 taken, 117 refused; 776 cooked, 117 of the other variant's to refuse)
+  ok   under the cooked cells the ground is the lazy raster's: worst 0.0397 mm on 931200 points
+     inside a bumpy strip: worst 142.0 mm at (731.9, -404.1) (<= 120 mm: the bumpiness's named cost)
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+  ok   nothing baked under the cook, only decoded (49568 tiles decoded in 2404 ms, 0.049 ms a tile; 0 baked)
+     the lazy raster on the same points: 49568 tiles baked in 76530 ms (1.544 ms a tile)
+  ok   the stand's pad reads its level under the cook (30.600 m): 0.0e+0 m at 400 points
+  ok   the ceiling bounds the cooked ground: 44 rectangles, 52555 points, 0 above it
+4. a stale cook is detected
+  ok   a flatten under a cooked cell (t_pad)
+  ok   the edited cells are refused, the rest load (769 taken, 124 refused)
+  ok   the refused cells read the lazy bake of the edited record, exactly (2000 points on the edited pad, 0 differ)
+  ok   a fixture edit (the record's seed) changes the places' hash
+  ok   a generator edit (HOUSE_GEN.randomHouse, +1 cm) changes the places' hash
+  ok   a page edit (buildHouse's seed, premises_build.js genHouse) changes the places' hash
+  ok   ...and the unedited cook gives it back, twice (977f90f09e1bcf46)
+5. the flag
+  ok   off by default: no option, no environment - the analytic ground (the same bits as before)
+  ok   the page's island loader reads ?raster / flydiy.raster and fetches the raster cells only under the flag (ON unless 0 since 2026-09-27); the places' tallies whatever it says (G841)
+6. the cook's tallies (G841)
+  ok   default: the tallies read back (568 entries)
+  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (568 things, hash 0c758236f5f9b028 / 0c758236f5f9b028, 0 cells differ; 20.1 s)
+  ok   default: makeTallies.at(rank) is the running sum at every rank (568 ranks, 0 differ)
+GATE PREMCOOK: FAIL
+[stderr]
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+(exit code 1)
+=== CITYCOOK ===
+GATE CITYCOOK
+1. the manifest
+  ok   src/core/city_packs.json names jolene/metlakatla, v 2 (tools/city_cook.js --island jolene)
+  ok   the grid (512 m, world) and the LOD distances are the format's (far 1000 m, the dial)
+  ok   13 cell files and the lot kit named, all on disk
+  ok   every MEANS map is a shipped file (31 maps)
+2. determinism
+     cooked twice: 18.4 s (with the compose) + 0.3 s
+  ok   two cooks, the same 13 cells and lot kit byte for byte (hash 8241b668fa5e08bc / 8241b668fa5e08bc)
+3. the pack is fresh
+  ok   the hash as committed (8241b668fa5e08bc / 8241b668fa5e08bc)
+  ok   every cell as committed, byte for byte (13 cells, 0 differ)
+  ok   the lot kit as committed, byte for byte (27 pieces, 107452 B)
+  ok   the manifest entry as committed (inputs fixture 42fe4e53, record 80e621cb, places 2cbbf5fe, kitPack 2e8c3968, kitTable cb87d05b, cook da552056, means 6623a4a6, lotKit 078a44c2)
+4. coverage
+  ok   the town record has its plots (381 in the mk_ zones, less the town-OFF record)
+  ok   every plot of the record in exactly one cell (381 plots; 0 missing or twice, 0 not the record's)
+  ok   each plot in the cell of its anchor (0 elsewhere)
+  ok   every plot a row of the kit TABLE (381 of 381; 0 assigned by the cook - re-sow: node tools/town_kit.js --table)
+  ok   every town item (61, the uniques) and object (42, props) in exactly one cell
+  ok   nothing of the town-OFF record in the pack (568 default things; 0 leaked)
+5. the draw
+  ok   per cell: walls + roofs in order, ONE draw (13 far draws over 13 cells), the owners' ranges tiling each bucket; the shell within 14 tris a kit row / 10 a box; indices in range; at most 1770 far tris a cell
+6. the ids
+  ok   439 kit rows through townkit.js decodeInstances (WORLD, pack 2e8c3968b3e6): archetypes < 33, houses / outbuildings on their kind, finishes of the roof kind, the plots naming their rows; 3760 props, keys and owners in range; 36032 lot rows on the 27 pieces of the lot kit
+  ok   every cell's far vertices decode inside its box
+7. the lots
+  ok   13426 bays, each between two posts (0 not)
+  ok   414 owners' fences cover their plans' fenced edges, clipped to the land (41153 of 41146 m; 0 short, 0 over)
+  ok   every fence row on its plan's own edge, 5 cm (0 off)
+  ok   every lot row's corners on the composed ground, 2 cm (worst 0.88 cm, 0 off)
+  ok   no ground piece past 8 m (0), none a lawn: half a plot or more (0) - the terrain is the lot
+     36032 lot rows: post 14935, bay 13426, gate 379, gatepost 758, ground 4503, old 2031
+8. TOWN_OFF intact
+  ok   PREMISES_GEN.TOWN_OFF is the default variant's (drop ["mk_"], keep ["mk_sea","mk_mp_air","mk_mf_air"])
+  ok   the default places re-hash to their manifest hash from their own 78 files (0c758236f5f9b028)
+  ok   none of the kept seaplane base (mk_sea, mk_mp_air, mk_mf_air) is in the pack
+  ok   the cooks left premises_packs.json, townkit_pack.json and city_packs.json byte-identical
+  ok   the cook writes neither premises_packs.json nor townkit_pack.json (its writes: media/city, city_packs.json)
+9. negative controls
+  ok   a plot moved, a plot dropped, an archetype id past the pack, a second draw, a lot row on a missing piece and a bay taken out are each caught; the pack as shipped is not
+GATE CITYCOOK: PASS
+
+──────── summary ────────
+PREMISES  PASS    91.4 s
+ZONES     PASS    10.5 s
+PREMCOOK  FAIL   536.1 s
+CITYCOOK  PASS    19.7 s
+total            657.7 s
+
+BATTERY: FAIL — never deliver red.

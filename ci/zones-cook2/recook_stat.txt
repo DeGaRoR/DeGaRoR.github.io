@@ -1,0 +1,5 @@
+ .../media/world/jolene/premises/r_0_2.38d3bb14.bin | Bin 231593 -> 0 bytes
+ .../media/world/jolene/premises/r_0_2.550ea17b.bin | Bin 0 -> 219719 bytes
+ flyDiy/src/core/city_packs.json                    |   4 +--
+ flyDiy/src/core/premises_packs.json                |  36 ++++++++++-----------
+ 4 files changed, 20 insertions(+), 20 deletions(-)

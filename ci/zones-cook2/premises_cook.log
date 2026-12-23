@@ -1,0 +1,37 @@
+premises_cook: island jolene
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+  default  places: 568 things in 78 cells, 1948.6 KB raw -> 306.4 KB gz, cooked in 21684 ms, hash 0c758236f5f9b028
+           (not cooked: 57 lot patches, 25.2 MB of mesh arrays - C2c re-makes them from the plans)
+  default  compose 9049 ms, 224 modifiers; raster 50020 tiles (81191876 nodes) in 776 cells within reach of HOME:stand
+           baked 86023 ms, 650.75 MB raw, worst |cooked - baked| 0.0331 mm at 600 m
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+  town     places: 1052 things in 107 cells, 6877.8 KB raw -> 1093.6 KB gz, cooked in 127568 ms, hash 2cbbf5fe89cbd716
+           (not cooked: 471 lot patches, 226.3 MB of mesh arrays - C2c re-makes them from the plans)
+  town     compose 18842 ms, 293 modifiers; raster 53728 tiles (94540240 nodes) in 800 cells within reach of HOME:stand
+           baked 87425 ms, 757.62 MB raw, worst |cooked - baked| 0.0331 mm at 600 m
+  ---
+  places default: 78 cells, 1948.6 KB raw -> 306.4 KB
+  places town: 107 cells, 6877.8 KB raw -> 1093.6 KB
+  raster: 973 cells (default 776, town 800), raw 884.52 MB -> ship 137.94 MB
+  raster fetched by a default page: 776 cells, raw 650.75 MB -> ship 103.97 MB
+  raster fetched by a town page: 800 cells, raw 757.62 MB -> ship 116.91 MB
+  manifest: src/core/premises_packs.json
+  pruned 1: r_0_2.38d3bb14.bin
+
+next: node tools/_premcook_check.js && node tools/_media_check.js
