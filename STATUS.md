@@ -1,11 +1,11 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T13:00:30Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.61 3.88 3.90
+- State: ALIVE. Updated: 2026-12-23T13:04:38Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.44 2.57 3.35
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: the probe-library change (Deform, on A0\'s ask: the game\'s control laws or frozen controls by default; own loop only on --ownloop, labelled OWN LOOP), then deform-sizing2 (Deform, 12:15Z), then deform-launch (Deform, 12:57Z; out claude/ci-results-deform-launch), then deform-camel (out claude/ci-results-deform-camel), then deform-stabtie.
-- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u now: pl-fly-19 (FETCHQUIET), pl-fly-20 (FLYPOSE --stills, b547334b2), pl-fly-21 (FLYTANK --stills, 06d174584) (* Perf Lead / FORK-FLY), moved off my box at 12:35Z; then pl-fly-22 (FETCHQUIET, 065630971), and adding the missing pl-fly-20 / pl-fly-21 PNGs.
+- On helper session_01RorUqJ2pa4ZE6sZbqs1P7u now: pl-fly-19 (FETCHQUIET), pl-fly-20 (FLYPOSE --stills, b547334b2), pl-fly-21 (FLYTANK --stills, 06d174584) (* Perf Lead / FORK-FLY), moved off my box at 12:35Z; then pl-fly-22 (FETCHQUIET, 065630971), then pl-fly-23 (FLYTANK --stills, 03dd75496), and adding the missing pl-fly-20 / pl-fly-21 PNGs.
 - On helper session_01RorUqJLK2c1n6R521EN6BW (woken 11:47Z): reds-pmbis-1 (* A0 REDS, 11:46Z: a bisect of PILOTMATRIX's six Cub HOME regressions, 3e2602e8f -> 30bc6dbc9, ~15 steps x ~13 min; out claude/ci-results-reds-pmbis-1). p_pm.sh is checked: PILOTMATRIX alone, node only, pushes nothing.
 - On helper session_01RorUqGLRg22DZq2PMkgAmy (woken 12:18Z): pl-prelink-4 (e986283ee), pl-prelink-5 (55b941c15) (* Perf Lead, 12:15Z), then pl-prelink-7 (1a2af77a5, now pushed; it replaces pl-prelink-6; 12:25Z). PROGRAMS SKIPPED-BROWSER; GROUNDPRELINK and HWCOV checked node-only.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
