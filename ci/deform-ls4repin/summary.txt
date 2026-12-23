@@ -1,1 +1,22 @@
-CLAIMED by helper 19 at 2026-12-23T10:21:00Z; RUNNING
+RUNNING — partial: DONE deform-ls4repin: baseline ls4 only yes; REALBAND pending, MONOWHEEL pending, STOL pending, RETRACT pending, GEAR pending
+
+== baseline check ==
+only the "ls4" entry and one history line changed: yes
+(JSON compare of flyDiy/tools/realband_baseline.json, HEAD vs after --write: history +1 appended (old entries unchanged); planes.ls4: stamp.blob, stamp.core, facts.empty, cases.min.{mass,cgMAC,sm}, cases.typ.{mass,cgMAC,sm}, cases.mtow.{cgMAC,sm}; nothing else; the _note key unchanged)
+realband --write exit code: 0
+realband_write.log last line:   ls4 mtow.sm 41.9079 -> 38.8669
+other files in git diff --stat are the build's outputs (dev.html, index.html, lab/index.html, lab/sw.js, sw.js, tools/flight_core.js, version.json): see git_diff_stat.txt
+
+== GATE lines word for word ==
+-- REALBAND: pending
+   (no section in gates.log)
+-- MONOWHEEL: pending
+   (no section in gates.log)
+-- STOL: pending
+   (no section in gates.log)
+-- RETRACT: pending
+   (no section in gates.log)
+-- GEAR: pending
+   (no section in gates.log)
+
+== every FAIL row word for word ==

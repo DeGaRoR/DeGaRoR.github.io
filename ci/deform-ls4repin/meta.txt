@@ -1,0 +1,23 @@
+job: deform-ls4repin (* Deform)
+side: 6e50aa302d38c47cefdf4379f198b7f24035f8fb ; git rev-parse HEAD in the worktree: 6e50aa302d38c47cefdf4379f198b7f24035f8fb
+claude/cessna-final fetched first: 9e01ab57a6daa4b0142c9941028c870c11321c31
+build (from flyDiy/): node tools/build.js > build.log ; exit code 0 (never committed)
+1) node tools/_realband_check.js --write --only="ls4" --jobs=2 --reason="WS-558: the sailplane monowheel replaces the 250 kg ultralight wheel (s1Ul 0); retract now allowed on any monowheel (the LS4 alone: empty +6.07 kg, its gear members 0.3 -> full section)" > realband_write.log 2>&1
+   exit code 0 ; UTC 2026-12-23T10:25:23Z -> 2026-12-23T10:32:28Z
+3) node tools/run_gates.js --no-build --jobs=2 --verbose --only=REALBAND,MONOWHEEL,STOL,RETRACT,GEAR > gates.log 2>&1
+   exit code (running) ; UTC 2026-12-23T10:36:55Z -> (running)
+UTC start (fetch/build): 2026-12-23T10:25:13Z
+nproc 4 ; node v22.24.0 ; memory 16087 MB
+ran beside: ninefl-8b (APSMOOTH alone, --jobs=1, 1 process + its probe child, in another worktree at f66a40914), started 10:00:01Z; MemAvailable checked before each step: 12.8 GB (claim), 13.9 GB (build), 13.7 GB (step 1), 15.1 GB (step 3)
+git status --porcelain (worktree, after):
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/lab/index.html
+ M flyDiy/lab/sw.js
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/tools/realband_baseline.json
+ M flyDiy/version.json
+?? flyDiy/build.log
+?? flyDiy/gates.log
+?? flyDiy/realband_write.log

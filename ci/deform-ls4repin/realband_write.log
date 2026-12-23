@@ -1,0 +1,10 @@
+wrote 9 figures:
+  ls4 empty 231.706 -> 237.774
+  ls4 min.mass 471.706 -> 477.774
+  ls4 typ.mass 481.706 -> 487.774
+  ls4 min.cgMAC 26.611 -> 29.0637
+  ls4 typ.cgMAC 24.7638 -> 27.1892
+  ls4 mtow.cgMAC 20.7637 -> 23.5778
+  ls4 min.sm 34.2046 -> 31.7607
+  ls4 typ.sm 36.4072 -> 33.9853
+  ls4 mtow.sm 41.9079 -> 38.8669

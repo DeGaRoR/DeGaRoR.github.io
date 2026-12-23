@@ -1,0 +1,9 @@
+ flyDiy/dev.html                     | 14 ++++++-------
+ flyDiy/index.html                   | 27 +++++++++++++++---------
+ flyDiy/lab/index.html               | 27 +++++++++++++++---------
+ flyDiy/lab/sw.js                    |  2 +-
+ flyDiy/sw.js                        |  2 +-
+ flyDiy/tools/flight_core.js         | 15 +++++++++-----
+ flyDiy/tools/realband_baseline.json | 41 +++++++++++++++++++++++++++----------
+ flyDiy/version.json                 |  2 +-
+ 8 files changed, 84 insertions(+), 46 deletions(-)

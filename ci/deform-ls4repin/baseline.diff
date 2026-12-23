@@ -1,0 +1,89 @@
+diff --git a/flyDiy/tools/realband_baseline.json b/flyDiy/tools/realband_baseline.json
+index d23ed0b5c..c6efd001a 100644
+--- a/flyDiy/tools/realband_baseline.json
++++ b/flyDiy/tools/realband_baseline.json
+@@ -261,6 +261,25 @@
+     "petrel42 typ.sm 1.3106 -> 2.03316",
+     "petrel42 mtow.sm 12.2234 -> 13.0578"
+    ]
++  },
++  {
++   "date": "2026-12-23",
++   "reason": "WS-558: the sailplane monowheel replaces the 250 kg ultralight wheel (s1Ul 0); retract now allowed on any monowheel (the LS4 alone: empty +6.07 kg, its gear members 0.3 -> full section)",
++   "core": "1500e9041e7aee3e",
++   "moved": [
++    "ls4"
++   ],
++   "figures": [
++    "ls4 empty 231.706 -> 237.774",
++    "ls4 min.mass 471.706 -> 477.774",
++    "ls4 typ.mass 481.706 -> 487.774",
++    "ls4 min.cgMAC 26.611 -> 29.0637",
++    "ls4 typ.cgMAC 24.7638 -> 27.1892",
++    "ls4 mtow.cgMAC 20.7637 -> 23.5778",
++    "ls4 min.sm 34.2046 -> 31.7607",
++    "ls4 typ.sm 36.4072 -> 33.9853",
++    "ls4 mtow.sm 41.9079 -> 38.8669"
++   ]
+   }
+  ],
+  "planes": {
+@@ -1079,11 +1098,11 @@
+   "ls4": {
+    "stamp": {
+     "file": "builds/candidates/ls4_2026-11.json",
+-    "blob": "8bda7c769a6dfc21c50700d1daef0ad09560f333",
+-    "core": "3fce445188586285"
++    "blob": "7a39b2efecbab6d3d3548d059b972bee150eeb26",
++    "core": "1500e9041e7aee3e"
+    },
+    "facts": {
+-    "empty": 231.706,
++    "empty": 237.774,
+     "fuelKg": 0
+    },
+    "dims": {
+@@ -1100,26 +1119,26 @@
+    },
+    "cases": {
+     "min": {
+-     "mass": 471.706,
++     "mass": 477.774,
+      "Vs": 76.5164,
+      "V75": null,
+      "Vmax": null,
+      "roc": 0,
+      "LD": 34.719,
+      "TOgrass": 1957,
+-     "cgMAC": 26.611,
+-     "sm": 34.2046
++     "cgMAC": 29.0637,
++     "sm": 31.7607
+     },
+     "typ": {
+-     "mass": 481.706,
++     "mass": 487.774,
+      "Vs": 77.3233,
+      "V75": null,
+      "Vmax": null,
+      "roc": 0,
+      "LD": 34.719,
+      "TOgrass": 1999,
+-     "cgMAC": 24.7638,
+-     "sm": 36.4072
++     "cgMAC": 27.1892,
++     "sm": 33.9853
+     },
+     "mtow": {
+      "mass": 525,
+@@ -1129,8 +1148,8 @@
+      "roc": 0,
+      "LD": 34.719,
+      "TOgrass": 2179,
+-     "cgMAC": 20.7637,
+-     "sm": 41.9079
++     "cgMAC": 23.5778,
++     "sm": 38.8669
+     }
+    }
+   },
