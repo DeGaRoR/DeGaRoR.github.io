@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-23T17:12:32Z
+2026-12-23T17:14:44Z
 RUNNING: stone-master-1 since 13:36Z (master dfbb58b97: the 5 stone gates --jobs=1, then the core tier --jobs=2; the master side of stone-reach-1 + gamer-medium-1)
 QUEUE PLACES: 1 reds-fc92-1 (* A0 REDS; FRAMECOST at 5 hotfix steps, ~2 min each) RUNNING NOW on WORKER-4 beside stone-master-1 (light, counts on a virtual clock) / 2 helper 8: deform-pc6lock 41 gates on F (restarted 12:31Z) / 3 helper 9: tailgust, then certattach re-runs (APSMOOTH uncapped, DMGCERTCOST alone) / 4 helper 19: ninefl-9 (* Pilot), then stone-reach-1 on b602880515 (step 1 again + core + summary) / 5 helper 20: ws547-5 (Livery; A 80/510 at 12:45Z) / 6 helper 23: gamer-medium-1 core (GFX PASS) / 7 helper 25: heatnet-h1d-1 (* Engines · heat; 105/511 at 12:20Z)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,8 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- deform-ls4repin (* Deform ~10:10Z, FIRST, short; the LS4 ready waits): 6e50aa302 (claude/deform-ls4gear-wip, checked) + fetch claude/cessna-final (9e01ab57a); _realband_check.js --write --only=ls4 (reason as sent), the new baseline + its diff (ls4 entry + one history line only?), then REALBAND, MONOWHEEL, STOL, RETRACT, GEAR (ids checked) -> helper 19, ahead of ninefl-8b, claim on its results branch
-- heatnet-h1d-1 (helper 25, 10:30Z): 27/511 jobs after ~1.6 h (heavy gates first; no section printed yet); 2 OOM kills in the first 20 min reported: reruns alone at the end, kill lines into meta
 - ninefl-9 (* Pilot ~10:40Z: 9ca9ef5df claude/nine-strips-flare-m = f66a40914 + master 30bc6dbc9, checked; build; WS109, NINESTRIPS, STOL, PILOTMATRIX, ALTIPORT --jobs=2, then APSMOOTH alone --jobs=1 with its row's timeout 1800_000 -> 10800_000 in a copy run_gates_long.js) -> helper 19 after deform-ls4repin; supersedes my ninefl-8b (dropped unless already running). Timeout literal corrected to 1800_000 (APSMOOTH's own row, line 1176)
 - deform-archtie (* Deform ~10:45Z, 'right after deform-ls4repin, before pc6lock's gates'; USER 23 Dec approved the card: F 3b4d52b49 (claude/deform-stabtie-wip; archaeopteryx file 1 line + _cage_design.js 1 line vs B, checked) vs B 96e30dbcf; 14 card gates both sides, re-pin Archaeopteryx-only F reds (REALBAND --write --only=archaeo, STOL capture) with the owner's reason, re-run; any other card's red reported, not re-pinned) -> helper 8: pc6lock's gate run stopped if under half done (owner's order), else finished first
 - ws547-5 (helper 20, ~10:55Z): A at 38/510 jobs; partials pushed
@@ -57,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - ws547-5 (helper 20, ~16:50Z): A 314/510, 39 GATE lines so far, all PASS (helper's count)
 - heatnet-h1d-1 (helper 25, 17:15Z): 502/511; 114 PASS / 15 FAIL of 129 gates printed (helper's count); UISMOKE-PHONEFLY's section prints 'GATE UISMOKE: FAIL' (the phone test flight is not on the test field (flat true)): attributed to its section, flagged
 - reds-fc92-1 (* A0 REDS ~17:20Z; ref f53cf9f0b, its own ci/reds-fc92/run.sh read: FRAMECOST --jobs=1 at 58785f053 7da4f5836 6fa1b83f9 b39b4c4ad b46dcb9b7, each built in the worktree) -> WORKER-4 now beside stone-master-1 (nice 10, MemAvailable >= 6 GB)
+- heatnet-h1d-1 BRANCH SIDE DONE (helper 25; read on the branch 861dcd5dd, summary line 1 + run.log): b461c3ade full battery PASS 418 / FAIL 40 / NO VERDICT 2 (STRIPINC, INSTANT: exit code null) of 460; GATE HEATNET: PASS (run.log); run.log has 49 FAIL GATE lines (shards); master 30bc6dbc9 side of the 42 reds running (--jobs=2), then INSTANT + STRIPINC alone, then HEATNET --verbose
