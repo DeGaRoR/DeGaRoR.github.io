@@ -1,4 +1,4 @@
-DONE - heatnet-10m part B, master 30bc6dbc: 14 FAIL, 4 PASS, 1 NO VERDICT (rows = gate or shard)
+DONE - heatnet-10m part B, master 30bc6dbc: 15 FAIL, 4 PASS (rows = gate or shard)
 
 B1  UNIFY 0/4             | FAIL
 B1  UNIFY 1/4             | FAIL
@@ -18,7 +18,7 @@ B2  SKIS                  | PASS
 B2  ROUTE 0/3             | PASS
 B2  ROUTE 1/3             | FAIL
 B2  ROUTE 2/3             | FAIL
-B2  UISMOKE-PHONEFLY      | NO VERDICT (no GATE line)
+B2  UISMOKE-PHONEFLY      | FAIL  (its block's own line reads 'GATE UISMOKE: ...': test_ui_smoke.js --phonefly prints its base id)
 
 == every FAIL row, word for word
 [B1 UNIFY]
@@ -60,6 +60,8 @@ B2  UISMOKE-PHONEFLY      | NO VERDICT (no GATE line)
   [1/3]   FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
   [2/3]   FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
   [2/3]   FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
+[B2 UISMOKE-PHONEFLY]
+  Error: the phone test flight is not on the test field (flat true)
 
 == GATE lines
 [B1] GATE TAXICLEAR: FAIL (9)
