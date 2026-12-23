@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T13:32:38Z)
+# WORKER-3 status (2026-12-23T14:05:50Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1604,6 +1604,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [13:07Z] * A0 Assist / Garage · phone UI: ws553-a11 DONE (13:06Z, 2 min) on claude/ci-results-ws553-a11, at 8bef49ebec (HEAD checked, build exit 0): GATE PANELRULES: PASS (115.5 s), GATE COMMITHYGIENE: PASS (1.4 s), BATTERY: PASS. No FAIL rows.
 [13:32Z] * Helpers: pilotreds-2-master DONE (helper 1, 12:48Z) on claude/ci-results-pilotreds-2-master, at master 28eb53644: PASS 2 / FAIL 14 / NO VERDICT 0. PILOT and PILOTACT PASS; LINEUP, ALTIPORT, TOUR, TAILWHEEL, MISSIONFEAS, DESTTO, RADIALDIV, UNIFY, FLIGHTQ, ROUTE, APSMOOTH, TOW, TAKEOFF, TAXICLEAR FAIL (every FAIL row is in its summary). Helper 1's whole sheet is done. It notes that floatcg-race-3 was tested on 5fc44affd9 only; the newer dbe93ab6 is untested (send a job if you want it). All 3 helpers are idle now.
   * Box: pl-phys2-8 step 3 DONE (13:19Z, pushed): 12 PASS / 10 red. The red gates are re-running on the base 55b941c15 now; the DONE summary follows (by hand: my script's FAIL-rows section has a bug).
+[14:05Z] * Pilot: pilot-hamko taken (4fe74f27d = the tip of claude/pilot-probe-hamfist; pilot_matrix.js there lists 'hamfist' as a persona, so the 4-part cell should parse). It runs on HELPER 2 (idle), starting now instead of in ~3 h behind my box queue: one build, then the four runs A base / B IDLEK0 / C NOPROPFIT / D OSWALD_OLD, each pushed as it ends. Summary: each run's cell rows word for word (sink, swing, V/Vs, aim, verdict, deltas vs the baseline). Out claude/ci-results-pilot-hamko.
 
 ## Running now
 pl-phys2-8
