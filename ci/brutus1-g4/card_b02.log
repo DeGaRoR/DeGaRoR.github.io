@@ -37,3 +37,33 @@
 [run_gates] 0/1 jobs done · running SIMWORKER-PAGE 1111 s
 [run_gates] 0/1 jobs done · running SIMWORKER-PAGE 1141 s
 [run_gates] 0/1 jobs done · running SIMWORKER-PAGE 1171 s
+[run_gates] 0/1 jobs done · running SIMWORKER-PAGE 1201 s
+[run_gates] 0/1 jobs done · running SIMWORKER-PAGE 1231 s
+[run_gates] 0/1 jobs done · running SIMWORKER-PAGE 1261 s
+[run_gates] 0/1 jobs done · running SIMWORKER-PAGE 1291 s
+[run_gates] 0/1 jobs done · running SIMWORKER-PAGE 1321 s
+[run_gates] 0/1 jobs done · running SIMWORKER-PAGE 1351 s
+[run_gates] 0/1 jobs done · running SIMWORKER-PAGE 1381 s
+=== SIMWORKER-PAGE ===
+== cub: inline vs ?simw=1, 40 s of flight from the roll-out at 2x
+  steps compared 1200 of the 1200 simw published (inline reached 2400, simw showed 2400, posted 2402)
+  page reads compared on 1200 frames (simw 1200 rows, inline 1200)
+  main-thread solver steps in flight: inline 2400, simw 0 (strays 0)
+  simw: phase live, placement true, world version sent 1202 seen 1201, wvBad 0, snapshots 1201, commands 3601, init 417 ms (boot fetch 4131 ms, 79.0 MiB), held 1 frames for it
+  phases: inline ends TAXI, simw ends TAXI; wall: inline 310 s (roll-out 45 s, flight 54 s), simw 286 s (roll-out 49 s, flight 33 s); rss 5470 / 7592 MB
+  ok   cub: 1200 steps and 1200 frames bit-identical, 0 solver steps on the page
+== cessna: inline vs ?simw=1, 40 s of flight from the roll-out at 2x
+  steps compared 1200 of the 1200 simw published (inline reached 2400, simw showed 2400, posted 2402)
+  page reads compared on 1200 frames (simw 1200 rows, inline 1200)
+  main-thread solver steps in flight: inline 2400, simw 0 (strays 0)
+  simw: phase live, placement true, world version sent 1202 seen 1201, wvBad 0, snapshots 1201, commands 3601, init 457 ms (boot fetch 4669 ms, 79.0 MiB), held 1 frames for it
+  phases: inline ends TAXI, simw ends TAXI; wall: inline 425 s (roll-out 83 s, flight 99 s), simw 385 s (roll-out 77 s, flight 50 s); rss 5543 / 7596 MB
+  ok   cessna: 1200 steps and 1200 frames bit-identical, 0 solver steps on the page
+GATE SIMWORKER-PAGE: PASS
+
+──────── summary ────────
+SIMWORKER-PAGE PASS  1405.5 s
+total           1405.5 s
+wall            1405.5 s  (jobs 2)
+
+BATTERY: PASS

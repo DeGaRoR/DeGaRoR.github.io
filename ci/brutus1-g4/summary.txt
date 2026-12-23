@@ -1,4 +1,4 @@
-IN PROGRESS brutus1-g4: card so far 2/0/0 (P/F/NV by gate), NEW rows 0 so far (none)
+IN PROGRESS brutus1-g4: card so far 3/0/0 (P/F/NV by gate), NEW rows 0 so far (none)
 card = df5e50ba969b87d2500f7e4d505e6557bae449c3 (built), master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (built). P/F/NV counted by gate over the 79 run (NV includes CUT); 7 SKIPPED-BROWSER, never PASS. Verdict = each gate's / shard's own GATE line; no GATE line = NO VERDICT; ETIMEDOUT = CUT. Rows matched card vs master by text with numbers stripped; each row printed word for word.
 
 ==== card vs master BY ROW, per red gate ====
@@ -10,7 +10,7 @@ DMGDETERMINISM  | SKIPPED-BROWSER | not run: drives a browser (playwright chromi
 DMGNOSE         | PASS | GATE DMGNOSE: PASS
 CLOUDSOFT       | SKIPPED-BROWSER | not run: drives a browser (page_rig.js); this box runs node only
 COVERBOOT       | PASS | GATE COVERBOOT: PASS
-SIMWORKER-PAGE  | RUNNING | 
+SIMWORKER-PAGE  | PASS | GATE SIMWORKER-PAGE: PASS
 SKISFLY         | PENDING | 
 DMGCRASHUI      | PENDING | 
 SIMDIVERGE      | PENDING | 
@@ -100,3 +100,4 @@ LONGCOPY card exit=0
 B01 START 2026-12-23T21:46:34Z DMGNOSE,COVERBOOT
 B01 END exit=0 2026-12-23T21:58:03Z
 B02 START 2026-12-23T21:58:06Z SIMWORKER-PAGE
+B02 END exit=0 2026-12-23T22:21:32Z
