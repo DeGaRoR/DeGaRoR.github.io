@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T21:11:34Z (UTC)
+- updated: 2026-12-23T21:11:37Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: dc3v3-pics (A0 Integration (the DC-3 v3 card branch with its pictures); ref a7ba2a271)
-- last progress: 2026-12-23T21:11:34Z dc3v3-pics: DONE
+- running: none
+- last progress: 2026-12-23T21:11:37Z dc3v3-pics finished
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut4-1 (* A0 Assist; 4320f7a86; built), RESUMED from L08 at 15:54Z (paused 15:3xZ for pilot-bs-b).
@@ -66,6 +66,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - pilot-bs-b-bsD: DONE pilot-bs-b-bsD on b3382416f: PASS 1 / FAIL 0 / NO VERDICT 0 of 1 -> claude/ci-results-pilot-bs-b
 - pilot-bs-b (* Pilot, release red; WS109 per ref, each built locally; ALONE): DONE 15:5xZ. bsC 2c44e1094 (26ee03a39 + b180fa2d6 alone): FAIL, shard 1 'FAIL 4 jodel:w4:student completed (no capsize) (capsized)'. bsD b3382416f (26ee03a39 + c0efb2e30 alone): PASS on all 4 shards, '.. jodel:w4:student: completed, 0 GA (326 s)'. Before Pilot's amendment: bs3 2a4718ef7 FAIL (shards 1 and 2; student capsized + 3 more rows), bs4 3058eca60 FAIL (shard 1, student capsized). So b180fa2d6 alone gives the capsize; c0efb2e30 alone does not -> claude/ci-results-pilot-bs-b (ci/pilot-bs-b/summary.txt + bsC/, bsD/, bs3/, bs4/)
 - a0-cut4-1: DONE a0-cut4-1 on 4320f7a86: PASS 95 / FAIL 10 / NO VERDICT 0 / SKIPPED 18 (browser 6, timing 12) of 123; red: MEDIA,SLOPE,DESIGNCHECK,ENGCONFIG,CONTACT,MISSIONFEAS,UNIFY,TOUR,ROUTE,BOOTLIFT; rows NOT word for word on the base 8dec759d6: MEDIA (1), CONTACT (4) -> claude/ci-results-a0-cut4-1
+- dc3v3-pics: DONE dc3v3-pics on a7ba2a271: PASS 2 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 of 4; red: MEDIA -> claude/ci-results-dc3v3-pics
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
