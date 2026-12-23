@@ -7,3 +7,11 @@ PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.5 m/s, engi
 REST lowest node 132 at 0.103 m above the ground; wheels on ground 2; pitch -12.7 deg
   19.2 LIFT-OFF 12.5 m/s, 217 m from the start
   32.0 PHASE GLIDE agl 30 V 15.2 water 5.0 kg (dumping 1.67 kg/s)
+ 683.4 PHASE FLARE agl 3 V 14.4 water 0.5 kg
+ 685.1 PHASE ROLLOUT agl 1 V 14.2 water 0.5 kg
+ 689.5 PHASE STOPPED agl 1 V 0.3 water 0.5 kg
+END archae push: phase STOPPED, outcome completed; at w23 (296 m from its centre), surface 3, wet ?; breaks 0, yields 3613, crashed false, gPeak 3.2; glider Glider Field burn>downwind>base>final; landing OFF  sink 0.37; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along 295.8 m, across 1.1 m (half-width 2.5)
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 30 m up — gliding to Glider Field, 1786 m away - a glider's circuit, left-hand, landing heading 187 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 5 kg, 166 kg aboard"},{"t":93.5,"code":"glider-circuit","note":"burn at 551 m over the aim"},{"t":522.8,"code":"glider-circuit","note":"downwind at 125 m over the aim"},{"t":573.9,"code":"glider-circuit","note":"base at 78 m over the aim"},{"t":588.1,"code":"glider-circuit","note":"final at 65 m over the aim"},{"t":657.5,"code":"off-the-strip","note":"touched 451 m in, stopped 107 m past the end of 378 m (1 m off the centreline)"}]
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"left","W":232,"E":15.2,"Em":16.8,"stages":[{"t":93.5,"stage":"burn","h":551},{"t":522.8,"stage":"downwind","h":125},{"t":573.9,"stage":"base","h":78},{"t":588.1,"stage":"final","h":65}]}

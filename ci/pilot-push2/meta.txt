@@ -4,4 +4,4 @@ from flyDiy/: node tools/build.js > ../ci/pilot-push2/build.log (never committed
   as written (to=w23): all rc=1 at once (logs in as_written_to_eq/)
   rerun: node tools/glider_probe.js archae push w23 --T=1200 | archae winch w23 --T=900 | ls4 winch w23 --T=900 | ls4 cartow w23 --T=900
 summary.txt: per run the grep -E "^PLANE|RELEASED|PHASE ROLLOUT|PHASE FLARE|BREAK|  at |^END|^WHERE|GLIDER|VERDICTS|water|WATER|water-dump" (as gliders-ab4), cut -c1-400
-runner: WORKER-7 (cloud); utc start 2026-12-23T13:03:09Z; end ; nproc 4; node v22.24.0
+runner: WORKER-7 (cloud); utc start 2026-12-23T13:03:09Z; end 2026-12-23T13:18:04Z; nproc 4; node v22.24.0

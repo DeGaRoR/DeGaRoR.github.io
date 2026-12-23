@@ -1,10 +1,18 @@
-RUNNING pilot-push2 (progress)
+DONE pilot-push2: ref dbadf79fa1c82660ac36a0c7a22825d81fbce770 (HEAD checked), build a01eb81fd4e9 (local, not committed); archae_winch_w23 rc=0;ls4_winch_w23 rc=0;ls4_cartow_w23 rc=0;archae_push_w23 rc=0;
 renamed from gliders-push2 at Pilot's word: nothing was ever pushed to claude/ci-results-gliders-push2.
 NOTE: the four commands as written (… to=w23 …) all ended rc=1 in ~6 s: 'Error: no aerodrome to=w23 in the jolene world' - this glider_probe.js takes its third bare word as the aerodrome id (tools/glider_probe.js:10, toId0), though its usage line says [to=w23]. Those logs are kept whole in as_written_to_eq/. The four runs were then made with w23 as a bare word (the form of gliders-ab1..ab4), everything else as written.
 
-== archae_push_w23: node tools/glider_probe.js archae push w23 --T=1200 rc=1
+== archae_push_w23: node tools/glider_probe.js archae push w23 --T=1200 rc=0
 PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.5 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
   32.0 PHASE GLIDE agl 30 V 15.2 water 5.0 kg (dumping 1.67 kg/s)
+ 683.4 PHASE FLARE agl 3 V 14.4 water 0.5 kg
+ 685.1 PHASE ROLLOUT agl 1 V 14.2 water 0.5 kg
+ 689.5 PHASE STOPPED agl 1 V 0.3 water 0.5 kg
+END archae push: phase STOPPED, outcome completed; at w23 (296 m from its centre), surface 3, wet ?; breaks 0, yields 3613, crashed false, gPeak 3.2; glider Glider Field burn>downwind>base>final; landing OFF  sink 0.37; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along 295.8 m, across 1.1 m (half-width 2.5)
+WATER at the end 0.5 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS [{"t":0,"code":"out-of-energy","note":"gliding (no engine running) at t=0 s, 30 m up — gliding to Glider Field, 1786 m away - a glider's circuit, left-hand, landing heading 187 deg"},{"t":0,"code":"water-dump","note":"dumping the water ballast for the landing: 5 kg, 166 kg aboard"},{"t":93.5,"code":"glider-circuit","note":"burn at 551 m over the aim"},{"t":522.8,"code":"glider-circuit",
+GLIDER {"field":"Glider Field","way":"heading 187 deg","side":"left","W":232,"E":15.2,"Em":16.8,"stages":[{"t":93.5,"stage":"burn","h":551},{"t":522.8,"stage":"downwind","h":125},{"t":573.9,"stage":"base","h":78},{"t":588.1,"stage":"final","h":65}]}
 
 == archae_winch_w23: node tools/glider_probe.js archae winch w23 --T=900 rc=0
 PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.5 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
