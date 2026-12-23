@@ -194,3 +194,211 @@ GATE SKISFLY: PASS
 [run_gates] 11/13 jobs done · running DMGCRASHUI 1284 s
 [run_gates] 11/13 jobs done · running DMGCRASHUI 1314 s
 [run_gates] 11/13 jobs done · running DMGCRASHUI 1344 s
+[run_gates] 11/13 jobs done · running DMGCRASHUI 1374 s
+[run_gates] 11/13 jobs done · running DMGCRASHUI 1405 s
+[run_gates] 11/13 jobs done · running DMGCRASHUI 1435 s
+[run_gates] 11/13 jobs done · running DMGCRASHUI 1465 s
+[run_gates] 11/13 jobs done · running DMGCRASHUI 1495 s
+[run_gates] 11/13 jobs done · running DMGCRASHUI 1525 s
+[run_gates] 11/13 jobs done · running DMGCRASHUI 1555 s
+[run_gates] 11/13 jobs done · running DMGCRASHUI 1585 s
+=== DMGCRASHUI ===
+GATE DMGCRASHUI - a crash shows the wreck, not the crew, and awards nothing (dev.html, the user's Cub; worker and inline)
+  worker: the clean landing {"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"arrival":{"arrived":true,"damaged":null,"structural":{"damaged":false,"broken":0,"separated":[],"why":null}}}
+  worker: the hard landing {"sink":6,"structural":{"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"},"structuralAfter":{"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"},"arrival":{"arrived":false,"damaged":"the landing gear broke","structural":{"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"}},"over":true,"card":{"hidden":false,"cls":"cdCard cdHandle bad wreck","rows":"<div><span>outcome</span><b>crashed</b></div><div><span>certificate</span><b class=\"warn\">Not certified - the aeroplane was damaged: the landing gear broke</b></div><div><span>Pilot</span><b>Heavy injuries</b></div><div><span>flight time</span><b>11 s</b></div><div><span>distance</span><b>0.0 km</b></div><div><span>peak strain</span><b class=\"warn\">4952.66 %</b></div>"},"award":null,"brokeUp":false}
+  worker: the crash {"structural":{"damaged":true,"broken":106,"separated":[],"why":"the fuselage broke"},"arrival":{"arrived":false,"damaged":"the fuselage broke","structural":{"damaged":true,"broken":106,"separated":[],"why":"the fuselage broke"}},"brokeUp":true,"eyeCut":null,"crewOff":true,"crew":[false],"wreck":true,"over":true,"card":{"hidden":false,"cls":"cdCard cdHandle bad wreck"},"award":null,"crewEnd":[false]}
+  worker: Fly again {"crew":[true],"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"wreck":false}
+  ok    worker: the clean landing: { damaged: false }
+  ok    worker: the clean landing arrives (certified as before)
+  ok    worker: the hard landing (6 m/s: the landing gear broke, 13 broken) is no arrival
+  ok    worker: the card names it: "Not certified - the aeroplane was damaged: the landing gear broke"
+  ok    worker: the crash: {"damaged":true,"broken":106,"separated":[],"why":"the fuselage broke"}
+  ok    worker: the crash is no arrival
+  ok    worker: no award card over the crash
+  ok    worker: after Fly again: { damaged: false }
+  ok    worker: after the break-up no crew mesh is drawn (1 hidden)
+  ok    worker: after Fly again the crew is drawn as before (1 meshes)
+  inline: the clean landing {"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"arrival":{"arrived":true,"damaged":null,"structural":{"damaged":false,"broken":0,"separated":[],"why":null}}}
+  inline: the hard landing {"sink":6,"structural":{"damaged":true,"broken":15,"separated":[],"why":"the landing gear broke"},"structuralAfter":{"damaged":true,"broken":15,"separated":[],"why":"the landing gear broke"},"arrival":{"arrived":false,"damaged":"the landing gear broke","structural":{"damaged":true,"broken":15,"separated":[],"why":"the landing gear broke"}},"over":true,"card":{"hidden":false,"cls":"cdCard cdHandle bad wreck","rows":"<div><span>outcome</span><b>crashed</b></div><div><span>certificate</span><b class=\"warn\">Not certified - the aeroplane was damaged: the landing gear broke</b></div><div><span>Pilot</span><b>Heavy injuries</b></div><div><span>flight time</span><b>12 s</b></div><div><span>distance</span><b>0.0 km</b></div><div><span>peak strain</span><b class=\"warn\">4872.17 %</b></div>"},"award":null,"brokeUp":false}
+  inline: the crash {"structural":{"damaged":true,"broken":113,"separated":[],"why":"the fuselage broke"},"arrival":{"arrived":false,"damaged":"the fuselage broke","structural":{"damaged":true,"broken":113,"separated":[],"why":"the fuselage broke"}},"brokeUp":true,"eyeCut":null,"crewOff":true,"crew":[false],"wreck":true,"over":true,"card":{"hidden":false,"cls":"cdCard cdHandle bad wreck"},"award":null,"crewEnd":[false]}
+  inline: Fly again {"crew":[true],"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"wreck":false}
+  ok    inline: the clean landing: { damaged: false }
+  ok    inline: the clean landing arrives (certified as before)
+  ok    inline: the hard landing (6 m/s: the landing gear broke, 15 broken) is no arrival
+  ok    inline: the card names it: "Not certified - the aeroplane was damaged: the landing gear broke"
+  ok    inline: the crash: {"damaged":true,"broken":113,"separated":[],"why":"the fuselage broke"}
+  ok    inline: the crash is no arrival
+  ok    inline: no award card over the crash
+  ok    inline: after Fly again: { damaged: false }
+  ok    inline: after the break-up no crew mesh is drawn (1 hidden)
+  ok    inline: after Fly again the crew is drawn as before (1 meshes)
+  the crash, worker {"damaged":true,"broken":106,"separated":[],"why":"the fuselage broke"} / inline {"damaged":true,"broken":113,"separated":[],"why":"the fuselage broke"} (the broken count is reported: two runs of one crash are not one run)
+  ok    .structural.damaged equal inline and under the worker for the same crash (true; why "the fuselage broke" / "the fuselage broke")
+  the hard landing, worker {"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"} at 6 m/s / inline {"damaged":true,"broken":15,"separated":[],"why":"the landing gear broke"} at 6 m/s
+  worker (damage OFF): the clean landing {"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"arrival":{"arrived":true,"damaged":null,"structural":{"damaged":false,"broken":0,"separated":[],"why":null}}}
+  worker (damage OFF): the hard landing null
+  worker (damage OFF): the crash {"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"arrival":{"arrived":true,"damaged":null,"structural":{"damaged":false,"broken":0,"separated":[],"why":null}},"brokeUp":false,"eyeCut":null,"crewOff":false,"crew":[true],"wreck":false,"over":false,"card":{"hidden":true,"cls":"cdCard cdHandle bad"},"award":null,"crewEnd":[true]}
+  worker (damage OFF): Fly again {"crew":[true],"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"wreck":false}
+  ok    worker (damage OFF): the clean landing: { damaged: false }
+  ok    worker (damage OFF): the clean landing arrives (certified as before)
+  ok    worker (damage OFF): damage OFF: the crash reads { damaged: false }
+  ok    worker (damage OFF): damage OFF: the crew untouched
+GATE DMGCRASHUI: PASS
+=== HOUSEWORKER ===
+GATE HOUSEWORKER
+  local: 508 entries, 249 s, worker {"on":false,"why":"off (?housew=0)","ready":false,"failed":false,"results":0,"fetched":null,"initMs":0,"composeMs":0,"dispatched":0,"placed":0,"here":0,"prefetch":"off","tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  cold: 508 entries, 253 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"fetched":{"asked":811,"failed":0,"retried":0,"gone":0,"left":0},"initMs":14196,"composeMs":7448,"built":49,"hits":0,"misses":0,"genMs":6026,"cache":true,"mb":102,"moved":8058,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  warm: 508 entries, 252 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"fetched":{"asked":811,"failed":0,"retried":0,"gone":0,"left":0},"initMs":13903,"composeMs":7260,"built":0,"hits":49,"misses":0,"genMs":0,"cache":true,"mb":180.9,"moved":2979,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  partial: 508 entries, 307 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"fetched":{"asked":811,"failed":0,"retried":0,"gone":0,"left":0},"initMs":13357,"composeMs":7076,"built":16,"hits":33,"misses":0,"genMs":3215,"cache":true,"mb":155.3,"moved":4697,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  ok   local: no script, timer or frame of the page threw
+  ok   cold: no script, timer or frame of the page threw
+  ok   warm: no script, timer or frame of the page threw
+  ok   partial: no script, timer or frame of the page threw
+  local: the town step's generation on the page's thread {"HOUSE_GEN.build0":32,"HOUSE_KIT.bakeAO":126,"HOUSE_GEN.build1":43,"VILLAGE_GEN.finishPlot":40,"BIG_GEN.build":4,"SHED_GEN.build":8,"HANGAR_GEN.build":4,"TOWER_GEN.build":2,"NAVAID_GEN.build":2,"VILLAGE_GEN.lotGround":32,"VILLAGE_GEN.placeHouse":29,"VILLAGE_GEN.buildFence":98}
+  ok   local: the premises built (508 entries)
+  FAIL cold: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
+  ok   cold: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+  ok   every parked aeroplane registered its obstacle once the premises ticked (still pending: ["local ","cold ","warm ","partial "])
+  ok   cold: G844 the worker rasterised the bags, the page only its props (59 over the worker raster, 141 whole walks)
+  cold: garage:town 7747 ms wall here, 2 ms of it waiting on the worker (local: 14569 ms)
+  cold: garage:settle 42006 ms wall here, 3 ms of it waiting on the worker (local: 45028 ms)
+  cold: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   cold: the town step makes no house generation call on the page's thread (0)
+  ok   cold: the house worker ran (on)
+  ok   cold: every array the worker sent was transferred, not copied (8058 buffers, 102 MB; 0 copied)
+  ok   cold: the worker generated every entry (49 built, 0 from the cache)
+  FAIL warm: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
+  ok   warm: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+  warm: garage:town 8359 ms wall here, 6 ms of it waiting on the worker (local: 14569 ms)
+  warm: garage:settle 41774 ms wall here, 15 ms of it waiting on the worker (local: 45028 ms)
+  warm: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   warm: the town step makes no house generation call on the page's thread (0)
+  ok   warm: the house worker ran (on)
+  ok   warm: every array the worker sent was transferred, not copied (2979 buffers, 180.9 MB; 0 copied)
+  ok   warm: a second visit builds nothing (0 built, 49 from the cache)
+  FAIL partial: every entry bit-identical to the page's own build (470 / 508; differ: af_s_pump/pump, af_s_pump/wood, s1/i1, s30/i1, s31/i1, s_club/clubhouse, s_club/tools, s_strip/hut)
+  ok   partial: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+  partial: garage:town 11376 ms wall here, 5 ms of it waiting on the worker (local: 14569 ms)
+  partial: garage:settle 57890 ms wall here, 29 ms of it waiting on the worker (local: 45028 ms)
+  partial: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   partial: the town step makes no house generation call on the page's thread (0)
+  ok   partial: the house worker ran (on)
+  ok   partial: every array the worker sent was transferred, not copied (4697 buffers, 155.3 MB; 0 copied)
+  ok   partial: exactly the deleted entries generated (16 built of 16 deleted, 33 from the cache)
+GATE HOUSEWORKER: FAIL (3)
+(exit code 1)
+=== FLYPOSE ===
+the still pair (people from the left, the clip at 0.8 s vs the dressed pose): {"nIdle":4,"nRest":4,"diff":39594,"diffPax":24978,"diffPilot":14616,"px":"1000x507"}
+  fly-pose on: bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42, skinned meshes live 7 / baked 11, captures bd6d3b69b838597e9342 / bd6d3b69b838597e9342, crew matrices b84dad9be0f95f15f810 / b84dad9be0f95f15f810, people 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6, posed 4 / 4
+  fly-pose off: the two captures differ at ["v.groups.cffffffIHch01.0.pos[936] -1.2202332019805908/-1.2117822170257568","v.groups.cffffffIHch01.0.nrm[936] 0.19311650097370148/0.189824178814888","v.groups.cffffffIHch01.1.pos[0] -1.079105019569397/-1.0530827045440674","v.groups.cffffffIHch01.1.nrm[0] -0.792208194732666/-0.8213111758232117","v.groups.cffffffIHch42.0.pos[0] -1.055914282798767/-1.03117835521698","v.groups.cffffffIHch42.0.nrm[0] -0.7678351402282715/-0.7906624674797058","v.groups.cffffffIHch42.1.pos[5058] -1.1836313009262085/-1.181857705116272","v.groups.cffffffIHch42.1.nrm[5058] -0.11081025004386902/-0.11934694647789001"]
+  fly-pose off: bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42, skinned meshes live 7 / baked 11, captures d5f0d5a3ad6ac1ea50b5 / 5967126fe6fc3464d490, crew matrices edf5ee70bb0561e59286 / f60d70f8d394322d85fe, people 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6, posed 0 / 0
+PASS 1 two captures 1.3 s apart with the clip mid-play are byte-identical, and the crew layer's every world matrix too (bd6d3b69b838597e9342 / bd6d3b69b838597e9342; crew b84dad9be0f95f15f810 / b84dad9be0f95f15f810)
+PASS 2 the off switch: the same two captures DIFFER - the clip moves the capture, the row has teeth (d5f0d5a3ad6ac1ea50b5 / 5967126fe6fc3464d490; crew edf5ee70bb0561e59286 / f60d70f8d394322d85fe)
+PASS 3 THE LIVE PILOT IS UNCHANGED: the people record the flight poses it from is the same on and off, at both moments (8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6); its 7 skinned meshes are live, never baked
+PASS 4 baked passengers are aboard (11 baked skinned meshes, bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42) and the capture put 4 crew on their dressed pose
+GATE FLYPOSE: PASS
+[run_gates] 12/13 jobs done · running SIMDIVERGE 27 s
+[run_gates] 12/13 jobs done · running SIMDIVERGE 57 s
+[run_gates] 12/13 jobs done · running SIMDIVERGE 87 s
+[run_gates] 12/13 jobs done · running SIMDIVERGE 117 s
+[run_gates] 12/13 jobs done · running SIMDIVERGE 147 s
+[run_gates] 12/13 jobs done · running SIMDIVERGE 177 s
+[run_gates] 12/13 jobs done · running SIMDIVERGE 207 s
+[run_gates] 12/13 jobs done · running SIMDIVERGE 237 s
+[run_gates] 12/13 jobs done · running SIMDIVERGE 267 s
+[run_gates] 12/13 jobs done · running SIMDIVERGE 297 s
+[run_gates] 12/13 jobs done · running SIMDIVERGE 327 s
+[run_gates] 12/13 jobs done · running SIMDIVERGE 357 s
+[run_gates] 12/13 jobs done · running SIMDIVERGE 387 s
+[run_gates] 12/13 jobs done · running SIMDIVERGE 417 s
+[run_gates] 12/13 jobs done · running SIMDIVERGE 447 s
+[run_gates] 12/13 jobs done · running SIMDIVERGE 477 s
+[run_gates] 12/13 jobs done · running SIMDIVERGE 507 s
+[run_gates] 12/13 jobs done · running SIMDIVERGE 537 s
+[run_gates] 12/13 jobs done · running SIMDIVERGE 567 s
+[run_gates] 12/13 jobs done · running SIMDIVERGE 597 s
+=== SIMDIVERGE ===
+GATE SIMDIVERGE: PASS
+[stderr]
+[A] garage up
+  [A] rolled out
+  [A] forcing the divergence
+  [A] 12 s after
+  [B] garage up
+  [B] rolled out
+=== MOUNTMATCH ===
+ok   the Lazair on its spar: 8 legs drawn on the front spar, at most 11 mm fore or aft of it (20 allowed) and 66 mm above or below its middle (100 allowed)
+ok   the Lazair on its spar: the same fittings 54 mm ahead of the spar, or behind it, are refused
+ok   a wing pair on the spar: 8 legs drawn on the front spar, at most 11 mm fore or aft of it (20 allowed) and 83 mm above or below its middle (100 allowed)
+ok   a wing pair on the spar: the same fittings 54 mm ahead of the spar, or behind it, are refused
+ok   a wing pair pushing, on the rear spar: 8 legs drawn on the rear spar, at most 13 mm fore or aft of it (20 allowed) and 73 mm above or below its middle (100 allowed)
+ok   a wing pair pushing, on the rear spar: the same fittings 54 mm ahead of the spar, or behind it, are refused
+ok   two pylon legs on the wing: 4 legs drawn, the farthest end 70 mm from the structure that holds the engine (at most 200)
+ok   one pillar on the wing, tubes: 4 legs drawn, the farthest end 39 mm from the structure that holds the engine (at most 200)
+ok   two pylon legs on the fuselage: 4 legs drawn, the farthest end 101 mm from the structure that holds the engine (at most 200)
+ok   one pillar on the fuselage, tubes: 4 legs drawn, the farthest end 101 mm from the structure that holds the engine (at most 200)
+ok   a lifted wing pair: 8 legs drawn, the farthest end 141 mm from the structure that holds the engine (at most 200)
+ok   rear fuselage stubs, tubes: 8 legs drawn, the farthest end 177 mm from the structure that holds the engine (at most 200)
+
+GATE MOUNTMATCH: PASS
+=== STORESPOT ===
+(1049 s)
+GATE STORESPOT: PASS
+=== GENFUEL ===
+--- shard 0/2 (121.4 s) ---
+ok   A every official plane that names litres carries its own tanks (40 files)
+  ok   B the seed walk found 7 fuel loads the generator writes: 5, 20, 50, 65, 70, 90, 120 L
+  ok   B a generated design with 20 L (seed 63352): 20 L in nose, 14 kg of fuel, 403 -> 386 kg
+  ok   B a generated design with 65 L (seed 79190): 65 L in nose, 47 kg of fuel, 757 -> 798 kg
+  ok   B a generated design with 90 L (seed 55433): 90 L in nose, 65 kg of fuel, 561 -> 545 kg
+  ok   C the PC-6 on skis asked for 1257 L with no tank: 1000 L in wingRoot, 800 kg of fuel, 2373 kg
+GATE GENFUEL: PASS
+[stderr]
+SHARD 0/2: 5 of 9 heavy jobs
+--- shard 1/2 (119.5 s) ---
+ok   B the seed walk found 7 fuel loads the generator writes: 5, 20, 50, 65, 70, 90, 120 L
+  ok   B a generated design with 5 L (seed 7919): 5 L in nose, 4 kg of fuel, 537 -> 580 kg
+  ok   B a generated design with 50 L (seed 15838): 50 L in nose, 36 kg of fuel, 462 -> 486 kg
+  ok   B a generated design with 70 L (seed 31676): 70 L in nose, 50 kg of fuel, 733 -> 780 kg
+  ok   B a generated design with 120 L (seed 71271): 120 L in nose, 86 kg of fuel, 944 -> 1012 kg
+GATE GENFUEL: PASS
+[stderr]
+SHARD 1/2: 4 of 9 heavy jobs
+
+──────── summary ────────
+COOKWAIT  PASS     0.0 s
+GROUNDQUERY PASS     2.8 s
+PLAN      PASS   365.2 s
+WINCH     PASS   242.5 s
+SKISFLY   PASS   246.9 s
+DMGCRASHUI PASS  1588.0 s
+HOUSEWORKER FAIL  1060.8 s
+FLYPOSE   PASS    88.4 s
+SIMDIVERGE PASS   620.3 s
+MOUNTMATCH PASS   103.1 s
+STORESPOT PASS  1062.4 s
+GENFUEL   PASS   121.4 s  [2 shards]
+total           5501.8 s
+wall            4226.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
