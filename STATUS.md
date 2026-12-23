@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-23T12:24:28Z
+2026-12-23T12:24:57Z
 RUNNING: reds-r47-c since 09:03Z (master 30bc6dbc9: 19 red names incl. DERIVED x18, OPENORDER x4, INSTANT, ROUNDTRIP; --jobs=2)
 QUEUE PLACES: 1 helper 8: deform-archtie (* Deform; before pc6lock's gates per the owner), then deform-pc6lock's 41 gates ((1)-(3) done) / 2 helper 9: certattach gates, then tailgust / 3 helper 19: ninefl-9 (* Pilot; 9ca9ef5df, APSMOOTH alone long) / 4 helper 20: ws547-5 (Livery, not urgent) / 5 helper 23: deform-w4-compk's master DERIVED (18 shards) / 6 helper 25: heatnet-h1d-1 (* Engines · heat; FULL battery, 27/511 at 10:30Z)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -343,3 +343,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - heatnet-h1d-1 (helper 25, 12:20Z): 105/511 jobs after 3.4 h (6-7 jobs per 8 min now); no section printed yet
 - deform-archtie (1) PART (helper 8; read on the branch 129839b73: GATE lines of b_run.log and f_run.log checked): F-only red: REALBAND (archaeo only: 'FAIL archaeo moved, its build file changed (7164d86bb -> 6ac3c00b6): min cgMAC 50.1642 -> 50.7554; min sm 19.9934 -> 19.3981; typ cgMAC 48.5807 -> 49.1528; typ sm 21.7682 -> 21.1927') and TOW shard 0's TAKEUP row ('FAILED: archaeopteryx'; F's CG-release bank to the lift-off 6.6 deg vs B 4.4; TAKEUP 'ok' on B; TOW shard 0 is red on both sides for ALTIPORT/PERF timing, so TOW's GATE line is FAIL on both; TOW has no re-pin method in its header: reported, not re-pinned). Red on both: ARCHETYPES shards 2+3 (Caravan x2, Archaeopteryx-alike rejected-takeoff, LS4-alike capsized), DESIGNCHECK. Rest PASS on both. REALBAND re-pin running
 - deform-archtie ADD-ON (* Deform ~12:30Z): takeup_sweep.txt: TOW TAKEUP's Archaeopteryx CG-release case (launch key archaeopteryx T 25 after 1): up.bank, up.down, run.bank, lift t/V at stTieK 1, 1.5, 2, 3, 5, 10, and at 1 and 10 three nuisance perturbations (start +1 frame, wing runner/first input +1 frame, +0.05 kg tail tip); which wing goes down, tip on ground at start; margin or scatter? -> helper 8 after the REALBAND re-pin
+- deform-archtie takeup_sweep ADDITION (* Deform from Game ~12:35Z): per case also bank0, pitch0 (after the at-rest settle, before the line tightens), tip down + height -> relayed to helper 8
