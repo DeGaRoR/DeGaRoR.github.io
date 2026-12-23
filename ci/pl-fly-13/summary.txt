@@ -1,15 +1,19 @@
-HEAD 8b509cd7f7512f226354bb12db006467841ac652 (want 8b509cd7f7512f226354bb12db006467841ac652)
-##### _fetchquiet_check.js (09:13:42)
-PASS 1 a held request fails at 15 s and the next try delivers the bytes (bytes true, tries 2, at 15000 ms, silent 1, retried 1)
-PASS 2 held on every try: rejected after 3 tries with the failure message ("asset fetch: media/geo/test/thing.bin -> no bytes for 15 s (3 tries)", tries 3, at 45000 ms)
-PASS 3 a body that stops mid-way fails 15 s after its last chunk, the next try delivers (bytes true, tries 2, at 17000 ms)
-PASS 4 A SLOW-BUT-MOVING FETCH IS NOT FAILED: a byte every 10 s, 7 bytes over 80000 ms, delivered whole (tries 1, silent 0)
-PASS 5 a request queued silent while another streams is NOT failed; it fails 15 s after the door went quiet (B done at 70000 ms with 0 silent; A failed once and delivered at 80000 ms, tries 2)
-FAIL 6 a hidden page fails nothing (60 s held: still pending); shown again, the held try fails and the next delivers at 60250 ms
-PASS 7 an HTTP error is an error at once, no retry ("asset fetch: media/geo/test/thing.bin -> 404", tries 1, at 0 ms)
-FAIL 8 a .gz.bin read in 16 KB chunks is byte-identical to the file gunzipped, and to the off switch's path (ch20.704853cc.gz.bin, 1182560 -> rejected asset fetch: media/geo/chars/ch20.704853cc.gz.bin -> no bytes for 15 s (3 tries) bytes)
-PASS 9 an answer with no body reader is read whole, bytes identical (whole 1)
-FAIL 10 the service worker's first load (a miss: the network's answer, cached on the way) reads through the reader, bytes identical, no silence, no retry (cached 1)
-FAIL 10 A RELOAD OFFLINE: the cache's stored Response reads through the reader, bytes identical, no silence, no retry (rejected asset fetch: media/geo/chars/ch20.704853cc.gz.bin -> no bytes for 15 s (3 tries), network asked 1 times)
-PASS 10 offline with nothing cached: the network's error at once, no retry, as before (Failed to fetch)
-PASS 11 the off switch: the plain fetch of before - a held request still pends after 120 s (on false, tries 1)
+DONE pl-fly-13 (Perf Lead / FORK-FLY, WS-566): _fetchquiet_check.js: NO VERDICT (no GATE line); the 5 gates: branch / base below
+
+A = 8b509cd7f7512f226354bb12db006467841ac652 (claude/perf-fetchquiet-1), built here (uncommitted, never pushed; build 6b2d8d4f2697); B = the base 30bc6dbc9c454b9a806e1f44de43fb22984d394e (claude/a0-hp-test-3b), built in its own worktree (build f511611a9496, uncommitted).
+
+== node tools/_fetchquiet_check.js on A (full stdout in run.log), exit 143:
+  FAIL rows:
+    FAIL 6 a hidden page fails nothing (60 s held: still pending); shown again, the held try fails and the next delivers at 60250 ms
+    FAIL 8 a .gz.bin read in 16 KB chunks is byte-identical to the file gunzipped, and to the off switch's path (ch20.704853cc.gz.bin, 1182560 -> rejected asset fetch: media/geo/chars/ch20.704853cc.gz.bin -> no bytes for 15 s (3 tries) bytes)
+    FAIL 10 the service worker's first load (a miss: the network's answer, cached on the way) reads through the reader, bytes identical, no silence, no retry (cached 1)
+    FAIL 10 A RELOAD OFFLINE: the cache's stored Response reads through the reader, bytes identical, no silence, no retry (rejected asset fetch: media/geo/chars/ch20.704853cc.gz.bin -> no bytes for 15 s (3 tries), network asked 1 times)
+
+== the 5 gates, each gate's own GATE line, side by side (A branch | B base):
+  UISMOKE | A: GATE UISMOKE: PASS | B: GATE UISMOKE: PASS
+  UISMOKE-PHONE | A: GATE UISMOKE-PHONE: PASS | B: GATE UISMOKE-PHONE: PASS
+  CREWSEATS | A: GATE CREWSEATS: PASS | B: GATE CREWSEATS: PASS
+  BOOT | A: GATE BOOT: PASS | B: GATE BOOT: PASS
+  GARAGEFIRST | A: GATE GARAGEFIRST: PASS | B: GATE GARAGEFIRST: PASS
+
+== every FAIL row, word for word (A, then B):

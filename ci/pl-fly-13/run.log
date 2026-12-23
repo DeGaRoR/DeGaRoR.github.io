@@ -18,3 +18,7 @@ Terminated
 ##### _fetchquiet_check.js exit 143
 ##### gates A (09:57:39)
 ##### gates A exit 0
+base HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e (want 30bc6dbc9c454b9a806e1f44de43fb22984d394e)
+base build exit 0: build f511611a9496
+##### gates B (10:00:48)
+##### gates B exit 0
