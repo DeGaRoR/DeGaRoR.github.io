@@ -1,0 +1,285 @@
+######## LINE 4 — 2026-12-23T08:31:34Z — node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE,OPENORDER,JOINPARITY,TANKTAIL,ENERGY
+[run_gates] 0/9 jobs done · running OPENORDER/0 30 s, OPENORDER/1 30 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 60 s, OPENORDER/1 60 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 90 s, OPENORDER/1 90 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 120 s, OPENORDER/1 120 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 150 s, OPENORDER/1 150 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 180 s, OPENORDER/1 180 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 210 s, OPENORDER/1 210 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 240 s, OPENORDER/1 240 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 270 s, OPENORDER/1 270 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 300 s, OPENORDER/1 300 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 330 s, OPENORDER/1 330 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 360 s, OPENORDER/1 360 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 390 s, OPENORDER/1 390 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 420 s, OPENORDER/1 420 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 450 s, OPENORDER/1 450 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 480 s, OPENORDER/1 480 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 510 s, OPENORDER/1 510 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 541 s, OPENORDER/1 541 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 571 s, OPENORDER/1 571 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 601 s, OPENORDER/1 601 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 631 s, OPENORDER/1 631 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 661 s, OPENORDER/1 661 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 691 s, OPENORDER/1 691 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 721 s, OPENORDER/1 721 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 751 s, OPENORDER/1 751 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 781 s, OPENORDER/1 781 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 811 s, OPENORDER/1 811 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 841 s, OPENORDER/1 841 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 871 s, OPENORDER/1 871 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 901 s, OPENORDER/1 901 s
+[run_gates] 0/9 jobs done · running OPENORDER/0 931 s, OPENORDER/1 931 s
+[run_gates] 1/9 jobs done · running OPENORDER/0 961 s, OPENORDER/2 0 s
+[run_gates] 1/9 jobs done · running OPENORDER/0 991 s, OPENORDER/2 30 s
+[run_gates] 1/9 jobs done · running OPENORDER/0 1021 s, OPENORDER/2 61 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 91 s, OPENORDER/3 25 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 121 s, OPENORDER/3 56 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 151 s, OPENORDER/3 86 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 181 s, OPENORDER/3 116 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 211 s, OPENORDER/3 146 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 241 s, OPENORDER/3 176 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 271 s, OPENORDER/3 206 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 301 s, OPENORDER/3 236 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 331 s, OPENORDER/3 266 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 361 s, OPENORDER/3 296 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 391 s, OPENORDER/3 326 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 421 s, OPENORDER/3 356 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 451 s, OPENORDER/3 386 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 481 s, OPENORDER/3 416 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 511 s, OPENORDER/3 446 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 541 s, OPENORDER/3 476 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 571 s, OPENORDER/3 506 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 601 s, OPENORDER/3 536 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 631 s, OPENORDER/3 566 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 661 s, OPENORDER/3 596 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 691 s, OPENORDER/3 626 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 721 s, OPENORDER/3 656 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 751 s, OPENORDER/3 686 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 781 s, OPENORDER/3 716 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 811 s, OPENORDER/3 746 s
+[run_gates] 2/9 jobs done · running OPENORDER/2 841 s, OPENORDER/3 776 s
+[run_gates] 3/9 jobs done · running OPENORDER/2 871 s, JOINPARITY 17 s
+[run_gates] 4/9 jobs done · running JOINPARITY 47 s, TANKTAIL 9 s
+[run_gates] 5/9 jobs done · running JOINPARITY 77 s, ENERGY 17 s
+=== COMMITHYGIENE ===
+note: 77 commit(s) since origin/master (merge-base 30bc6dbc9)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+[run_gates] 8/9 jobs done · running JOINPARITY 107 s
+[run_gates] 8/9 jobs done · running JOINPARITY 137 s
+[run_gates] 8/9 jobs done · running JOINPARITY 167 s
+[run_gates] 8/9 jobs done · running JOINPARITY 197 s
+=== JOINPARITY ===
+== 1. node's load path against the page's own spec (tools/fixtures/join_parity_page.json) ==
+PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel)
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+PASS Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0  [chain computed]
+PASS Jodel            node = page: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 2.22e-16  [chain computed]
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+PASS Cessna floats    the float station (the page's CG handshake, declared): x 1.22720 / page 1.22720, y -1.09042 / page -1.09042 (within 5 mm)
+PASS Cessna floats    node = page: n 134/134 nb 543/543 mass 941.445/941.445 kg, worst 1.88e-16  [chain computed]
+PASS twin floatplane  the float station (the page's CG handshake, declared): x 1.21968 / page 1.21968, y -0.45508 / page -0.45508 (within 5 mm)
+PASS twin floatplane  node = page: n 123/123 nb 500/500 mass 474.573/474.573 kg, worst 0.00e+0  [chain computed]
+PASS Super Petrel     node = page: n 184/184 nb 845/845 mass 578.091/578.091 kg, worst 9.16e-16  [chain computed]
+== 2. the file as written is NOT the game's aeroplane (the pre-G1985 loaders) ==
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+PASS Cub: the nose tank's nodes as written 0.924 m over the firewall's foot, in the game 0.924; 476.14 kg as written (box), 477.30 in the game (deck, the tank 45 L)
+== 3. the chain is a pure function of its inputs ==
+PASS metal Cessna: two fresh computations and the cache agree to the byte
+PASS Cub: two fresh computations and the cache agree to the byte
+== 4. the game's spec saved and opened again (question 4) ==
+PASS Cub              save -> open: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0, engines[0].x -0.8920 carried
+PASS Jodel            save -> open: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 0.00e+0, engines[0].x -0.9855 carried
+PASS metal Cessna     save -> open: n 117/117 nb 495/495 mass 1069.480/1069.480 kg, worst 0.00e+0, engines[0].x -0.6035 carried
+PASS Cessna floats    save -> open: n 134/134 nb 543/543 mass 941.445/941.445 kg, worst 0.00e+0, engines[0].x -1.1619 carried
+PASS twin floatplane  save -> open: n 123/123 nb 500/500 mass 474.573/474.573 kg, worst 0.00e+0
+PASS Super Petrel     save -> open: n 184/184 nb 845/845 mass 578.091/578.091 kg, worst 0.00e+0
+== 5. every loader of a validated build goes through tools/_load_build.js ==
+PASS the legacy list only shrinks: 19 of at most 19, every one still raw (owner Deform)
+PASS the incoming list only shrinks: 5 of at most 5
+  OPEN pod_still.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN pod_trials.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_check.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_fly.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _radialdiv_check.js reads a validated build raw [owner RADIAL-DIVERGE, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+PASS no tool flies a validated build raw (111 declared doors)
+PASS pilot_trace.js loads saved builds through tools/_load_build.js
+PASS _treecrash_lib.js loads saved builds through tools/_load_build.js
+PASS _tour_lib.js loads saved builds through tools/_load_build.js
+== 6. a battery placed by hand rides the load chain (WS-252) ==
+PASS Super Petrel, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: the rows ride node's load chain (carried {"st":0.45,"y":0.5,"x":0.4})
+PASS Super Petrel, battery placed by hand: billed on the same ring on both paths, node 3 (aft fuselage) / page 3 (aft fuselage), moved from the unplaced build
+PASS Super Petrel, battery placed by hand: node = page: n 184/184 nb 845/845 mass 575.519/575.519 kg, worst 9.16e-16
+     (REPORT, not judged - the unplaced build's own gap is check 1's) metal Cessna, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: node vs page n 117/117 nb 495/495 mass 1072.980/1065.303 kg, worst 2.08e-1 - FIRST: node 0 (S0BL).m 4.989240149608551 vs 4.981733003089209, carried {"st":0.45,"y":0.5,"x":0.4}, billed on ring 3 (aft fuselage) / page 3 (aft fuselage)
+== 7. the page's CG handshake whatever the worker's timing (WS-552) ==
+PASS twin floatplane, the worker FAST (the load's answer at once): the page's float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; 2 answers, 1 builds, stood on [[1.03394,0.66529],[0.96295,0.65791]])
+PASS twin floatplane, the worker SLOW (an older aeroplane's answer after the load): the page's float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; 3 answers, 1 builds, stood on [[1.03394,0.66529],[0.96295,0.65791]])
+PASS twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; the handshake settled with 1 build(s), the build kept its CG)
+PASS twin floatplane, SLOW: the older aeroplane's answer was handed in (3 answers) and built nothing (1 build, the load's own CG rebuild only) - the row tests the race
+GATE JOINPARITY: 2 FAIL
+(exit code 1)
+=== OPENORDER ===
+--- shard 0/4 (1025.5 s) ---
+GATE OPENORDER [shard 0/4]: 36 rows
+  the page up, 271 s
+      1 Piper Cub after the page's own: 27 s, 0 errors, 12 layers drawn
+      2 Jodel D112 after Piper Cub: 31 s, 0 errors, 12 layers drawn
+      8 Chinook after Jodel D112: 29 s, 0 errors, 10 layers drawn
+      9 Stearman-alike after Chinook: 30 s, 0 errors, 13 layers drawn
+     10 Tiger Moth-alike after Stearman-alike: 39 s, 0 errors, 14 layers drawn
+     12 DC-3-alike after Tiger Moth-alike: 63 s, 0 errors, 12 layers drawn
+     25 PA-18 on floats after DC-3-alike: 52 s, 0 errors, 12 layers drawn
+     41 Super Petrel LS after PA-18 on floats: 76 s, 0 errors, 16 layers drawn
+     47 Carbon Cub SS after Super Petrel LS: 35 s, 0 errors, 11 layers drawn
+  PASS 47 Carbon Cub SS: the same after Super Petrel LS and after Carbon Cub SS
+  PASS 41 Super Petrel LS: the same after PA-18 on floats and after Carbon Cub SS
+  PASS 25 PA-18 on floats: the same after DC-3-alike and after Super Petrel LS
+  PASS 12 DC-3-alike: the same after Tiger Moth-alike and after PA-18 on floats
+  PASS 10 Tiger Moth-alike: the same after Stearman-alike and after DC-3-alike
+  PASS 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike
+  PASS 8 Chinook: the same after Jodel D112 and after Stearman-alike
+  PASS 2 Jodel D112: the same after Piper Cub and after Chinook
+  PASS 1 Piper Cub: the same after the page's own and after Jodel D112
+  1025 s
+GATE OPENORDER: PASS
+[stderr]
+SHARD 0/4: 1 of 4 heavy jobs
+--- shard 1/4 (960.4 s) ---
+GATE OPENORDER [shard 1/4]: 36 rows
+  the page up, 272 s
+     50 Cessna 172 after the page's own: 41 s, 0 errors, 12 layers drawn
+     53 Ruckus Solo 103 after Cessna 172: 27 s, 0 errors, 11 layers drawn
+     54 Ruckus Back-Country after Ruckus Solo 103: 22 s, 0 errors, 11 layers drawn
+     61 Electric trainer after Ruckus Back-Country: 34 s, 0 errors, 11 layers drawn
+     85 Archaeopteryx-alike after Electric trainer: 41 s, 0 errors, 12 layers drawn
+     97 LS4-alike after Archaeopteryx-alike: 38 s, 0 errors, 10 layers drawn
+      6 Twin busher floats 4b after LS4-alike: 83 s, 0 errors, 13 layers drawn
+     13 STOL Cub after Twin busher floats 4b: 32 s, 1 errors, 11 layers drawn
+     17 ugly bi after STOL Cub: 48 s, 0 errors, 14 layers drawn
+  PASS 17 ugly bi: the same after STOL Cub and after ugly bi
+  PASS 13 STOL Cub: the same after Twin busher floats 4b and after ugly bi
+  PASS 6 Twin busher floats 4b: the same after LS4-alike and after STOL Cub
+  PASS 97 LS4-alike: the same after Archaeopteryx-alike and after Twin busher floats 4b
+  PASS 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike
+  PASS 61 Electric trainer: the same after Ruckus Back-Country and after Archaeopteryx-alike
+  PASS 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer
+  PASS 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country
+  PASS 50 Cessna 172: the same after the page's own and after Ruckus Solo 103
+  960 s
+GATE OPENORDER: PASS
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+--- shard 2/4 (892.0 s) ---
+GATE OPENORDER [shard 2/4]: 36 rows
+  the page up, 276 s
+     18 mosquito after the page's own: 36 s, 0 errors, 12 layers drawn
+     21 pusherLight after mosquito: 26 s, 0 errors, 11 layers drawn
+     22 twinBoomFail after pusherLight: 25 s, 0 errors, 13 layers drawn
+     23 B-ITES after twinBoomFail: 25 s, 0 errors, 12 layers drawn
+     27 Ultralight twin on floats after B-ITES: 47 s, 0 errors, 12 layers drawn
+     26 Client Cub after Ultralight twin on floats: 28 s, 0 errors, 12 layers drawn
+     57 PC-6 Turbo Porter after Client Cub: 38 s, 0 errors, 12 layers drawn
+     58 PC-6 on Wiplines after PC-6 Turbo Porter: 82 s, 0 errors, 12 layers drawn
+    102 Beaver after PC-6 on Wiplines: 30 s, 0 errors, 11 layers drawn
+  PASS 102 Beaver: the same after PC-6 on Wiplines and after Beaver
+  PASS 58 PC-6 on Wiplines: the same after PC-6 Turbo Porter and after Beaver
+  PASS 57 PC-6 Turbo Porter: the same after Client Cub and after PC-6 on Wiplines
+  PASS 26 Client Cub: the same after Ultralight twin on floats and after PC-6 Turbo Porter
+  PASS 27 Ultralight twin on floats: the same after B-ITES and after Client Cub
+  PASS 23 B-ITES: the same after twinBoomFail and after Ultralight twin on floats
+  PASS 22 twinBoomFail: the same after pusherLight and after B-ITES
+  PASS 21 pusherLight: the same after mosquito and after twinBoomFail
+  PASS 18 mosquito: the same after the page's own and after pusherLight
+  892 s
+GATE OPENORDER: PASS
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+--- shard 3/4 (789.0 s) ---
+GATE OPENORDER [shard 3/4]: 36 rows
+  the page up, 275 s
+    103 Christen Eagle after the page's own: 34 s, 0 errors, 14 layers drawn
+    104 Lazair after Christen Eagle: 36 s, 0 errors, 9 layers drawn
+    105 Mini-Max after Lazair: 23 s, 0 errors, 11 layers drawn
+    106 Spitfire (WIP) after Mini-Max: 38 s, 0 errors, 13 layers drawn
+    107 Chinook STOL after Spitfire (WIP): 36 s, 0 errors, 10 layers drawn
+    108 Garage Touring Prototype after Chinook STOL: 27 s, 0 errors, 12 layers drawn
+    109 PA-28 Cherokee after Garage Touring Prototype: 35 s, 0 errors, 12 layers drawn
+    110 Pipistrel Starter after PA-28 Cherokee: 25 s, 0 errors, 12 layers drawn
+    111 Risen after Pipistrel Starter: 29 s, 0 errors, 11 layers drawn
+  PASS 111 Risen: the same after Pipistrel Starter and after Risen
+  PASS 110 Pipistrel Starter: the same after PA-28 Cherokee and after Risen
+  PASS 109 PA-28 Cherokee: the same after Garage Touring Prototype and after Pipistrel Starter
+  PASS 108 Garage Touring Prototype: the same after Chinook STOL and after PA-28 Cherokee
+  PASS 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype
+  PASS 106 Spitfire (WIP): the same after Mini-Max and after Chinook STOL
+  PASS 105 Mini-Max: the same after Lazair and after Spitfire (WIP)
+  PASS 104 Lazair: the same after Christen Eagle and after Mini-Max
+  PASS 103 Christen Eagle: the same after the page's own and after Lazair
+  789 s
+GATE OPENORDER: PASS
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+=== ENERGY ===
+4 bodies swept, 88 sections measured, 87777 litres of interior
+GATE ENERGY: PASS
+=== TANKTAIL ===
+ok   1a the page made its readouts worker from its own source, and the source runs
+  ok   1b a readouts job answers, no error
+  ok   1c its shakedown is the core's own (genShakedown on buildGen), byte for byte (cgX 0.7421588903070208, mass 459.91753442251854)
+  ok   1d its fill litres are the resolved spec's (50)
+  ok   1e its fill shakedown is the core's own, byte for byte
+  ok   1f the page keeps its worker after the readouts answer (workerDead false)
+  ok   2a one answer each way (worker 1, page 1)
+  ok   2b the worker's balance answer is the page's own, every field but the clock (cgX 0.7421588903070208, npX 1.1446550681385013)
+  ok   3 src/core/54_decimate.js meshDecimate(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/bench_worker.js benchWorkerBody(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js toksvig(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js dilate(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js mipSteps(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js wkMain(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packDrawer(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packStack(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packBc7(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/render_world.js ROCK_BIAS(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 tools/_cage_energy.js readoutCompute(): serialised into a worker, reads no renamed global the worker lacks (the file's aliases: MathL)
+  ok   3 tools/_cage_energy.js balanceCompute(): serialised into a worker, reads no renamed global the worker lacks (the file's aliases: MathL)
+  ok   3z the energy layer's two serialised functions were read (readoutCompute, balanceCompute: 2; 12 in all)
+  ok   4a the same spec asked twice while out: one post, the second waiting (posted 1)
+  ok   4b the answer lands: the waiting request is the spec just answered - not posted again (posted 1, deduped 1)
+  ok   4c the posts are told once (1)
+  ok   4d a newer spec while one is out: asked when the answer lands (posted 3)
+  ok   4e the newest aeroplane's answer lands last (answers #1 #2 #3)
+  ok   4f nothing left out or waiting
+  ok   5a floats on: the same-spec request is posted again, as before (posted 2, deduped 0)
+  ok   6a the first walk builds the soup (102 of 102 triangles, built 1)
+  ok   6b the same objects: the key holds, as before
+  ok   6c the layers made again with the same triangles (new objects, new arrays): the soup stands (built 1, kept 1)
+  ok   6d ...and the obstacle grid on it stands
+  ok   6e it stands under the new objects' key: the next ask is the key's own hit
+  ok   6f the kept soup IS a fresh walk's: n, sheet, key, every double and every tag, byte for byte
+  ok   6g one vertex moved by a micrometre: walked again (built 3)
+  ok   6h a mesh moved by a nanometre (its matrixWorld): walked again
+  ok   6i the layer frame moved by a nanometre: walked again
+  ok   6j the plane's scale changed: walked again
+  ok   6k the same floats read another way (interleaved -> plain, the stride gone): walked again
+  ok   6l TANK_SOUP_KEEP_OFF: every new set of objects walked, as before (the A/B)
+GATE TANKTAIL: PASS
+=== BUILT ===
+fresh build 478c0b0a582b (496 named inputs) in /tmp/flydiy-built-Oo4TJ6
+  the working tree's outputs = the fresh build (9 files)
+  HEAD b89159814e's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     2.2 s
+JOINPARITY FAIL   215.8 s
+OPENORDER PASS  1025.5 s  [4 shards]
+ENERGY    PASS    30.1 s
+TANKTAIL  PASS    22.7 s
+BUILT     PASS     3.9 s
+total           1300.2 s
+wall            2030.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+######## LINE 4 EXIT CODE 1 — 2026-12-23T09:05:24Z
