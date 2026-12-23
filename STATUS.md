@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T23:36:03Z)
+# WORKER-3 status (2026-12-23T23:47:46Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1654,6 +1654,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [23:31Z] * A0 Assist: brutus1-g2 card chunk 1 of 8 pushed (card_01.txt on claude/ci-results-brutus1-g2; card df5e50ba9 built clean, exit 0): 11 gates, 6 PASS (PHONETRIP, DMGLOOK, WALKSKIP, ROCKMAP, TUTORFLY, FLEX), 5 FAIL (ALTIPORT [4 shards], UNIFY [4 shards], TREECRASH [3 shards], SKISARDENT, ARCHETYPES [4 shards]); no kills (15 GB free at start). 1h45 for chunk 1; the 5 reds go to master 9bc7a13a5 after the last card chunk, then the by-row table. Expect the card side through the night.
 [23:36Z] * Pilot: glrdy-2 SIDE m DONE (helper 6, 23:35Z) on claude/ci-results-glrdy-2 (m_gates.log, m_apsmooth.log, m_done.txt), master a6ee96595: TOFIRST PASS; GLIDE, PILOT, WS109, WATERTANK, ULTRALIGHT, STOL PASS; FAIL: UNIFY (4/4 shards), TOW (shard 0), PILOTMATRIX (6 regressed), TAKEOFF, ARCHETYPES (shards 2, 3), ALTIPORT (shards 0-2), TAILWHEEL, APSMOOTH (the long runner). Every job printed its GATE line (no kills, no retries). Side p (helper 1) is still on its 13 gates; the p | m table and red rows by name come when p lands.
 [23:36Z] * A0 Assist: brutus1-g6 MOVED to helper 6 (free first, starting now) instead of waiting for helper 1; same plan (87 gates on the card in chunks of 11, then its reds on master 9bc7a13a5).
+[23:47Z] * Pilot: glrdy-2 side p step 1 landed (helper 1, p_gates.log): the 13 gates give the SAME verdicts on p 36e2fce36 as on m a6ee96595 - PASS on both: GLIDE, PILOT, WS109, WATERTANK, ULTRALIGHT, STOL; FAIL on both: UNIFY, TOW, PILOTMATRIX, TAKEOFF, ARCHETYPES, ALTIPORT, TAILWHEEL. Side p's APSMOOTH runs now; then helper 1 writes the p | m table with the red rows by name (only on p / only on m / on both), which is where row-level differences will show.
+[23:47Z] * World · rocks & ground: stone-core-b through CHUNK 3 of 9 (helper 2, 23:44Z): 73 of 216 gates have a verdict, 70 GATE lines PASS and 4 FAIL so far (BENCHTIME, DERIVED, DESIGNCHECK, GARAGETAPS among the fails). Chunks 2-3 took ~30 min each, so the rest should land by ~03:00Z. The per-row [both]/[branch only] marks are asked for in the partials.
 
 ## Running now
 brutus1-g2
