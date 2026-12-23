@@ -1,0 +1,5 @@
+### B14 2026-12-23T21:11:39Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=DMGDRIVE,DMGNOSEOVER,DMGSKINGPU,DMGPAGEW,DMGWRECK,DMGWALL,DMGLOOK,DMGHEAL,DMGDAMP,DMGHULL,DMGPLOUGH,DMGTYRE
+[run_gates] 0/12 jobs done · running DMGHULL 30 s
+[run_gates] 0/12 jobs done · running DMGHULL 60 s
+[run_gates] 0/12 jobs done · running DMGHULL 90 s
+[run_gates] 0/12 jobs done · running DMGHULL 120 s
