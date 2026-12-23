@@ -101,6 +101,8 @@ function fromSpec(sy) {
   // WS-553: the v2 layout rules - in the spec only at 2 (new builds, a card re-laid out); absent = the rules it was
   // laid out with, byte for byte
   if (s.layoutV === 2) SY.layoutV = 2; else delete SY.layoutV;
+  // ...and a new build's compass-free tier (written at its birth only: every older card keeps its compass)
+  if (s.noCompass === true) SY.noCompass = true; else delete SY.noCompass;
   seeded = true;
   if (panelBody) renderPanel();
 }
@@ -476,15 +478,15 @@ function renderPanel() {
     C.SIDES.map(k => [k, k]), R.side,
     v => { SY.side = v; renderPanel(); commit(); });
   // WS-553: RE-LAY OUT WITH THE NEW RULES - a card laid out before them keeps its dash until asked (the user's own
-  // saves are never moved by an update); the press writes layoutV 2, and a tier's list loses the magnetic compass
-  // ("sticks out too much" - a list of the player's own keeps it, untick it below)
+  // saves are never moved by an update); the press writes layoutV 2 and moves things only: what is fitted, and so the
+  // mass, stays (A0, 23 Dec - the compass too: untick it below)
   if (SY.layoutV !== 2) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'wide';
     b.textContent = 're-lay out the dash with the new rules';
     b.title = 'the screens first, then the switches in small groups along the bottom (the flaps by the pilot\'s hand), ' +
       'then the dials: the flight group before the pilot, the engine and the radios on the passenger\'s side; a wide ' +
-      'board in two clusters; the compass off a tier\'s list';
+      'board in two clusters. Nothing is added or taken off';
     b.onclick = () => { SY.layoutV = 2; renderPanel(); commit(); };
     B.appendChild(b);
   }
@@ -505,7 +507,7 @@ function renderPanel() {
   // ---- the dials -----------------------------------------------------------
   const dials = fold(B, 'dials · ' + RB.items.length + ' fitted', true);
   const fitted = new Set(RB.items);
-  const wanted = new Set(SY.items || (C.TIERS[R.tier].items || C.TIERS.basic.items).filter(k => !(SY.layoutV === 2 && k === 'compass')));   // (WS-553: v2's tiers carry no compass)
+  const wanted = new Set(SY.items || (C.TIERS[R.tier].items || C.TIERS.basic.items).filter(k => !(SY.noCompass === true && k === 'compass')));   // (WS-553: a new build's tier carries no compass)
   const dropped = {};
   for (const d of RB.dropped) dropped[d.key] = d.why;
   for (const k of Object.keys(C.INSTR)) {
