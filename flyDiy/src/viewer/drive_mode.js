@@ -245,20 +245,29 @@
       town: { id: TOWN.id, site: TOWN.site, name: (typeof GAME_NAMES !== 'undefined' && GAME_NAMES.town) || 'the town' }, from: st ? [st.x, st.z] : null,
       sites: CAR_SITES, landOnly: true });
     if (!I) throw new Error('no roads in this world (the premises carry the road graph)');
-    LG.world = world; LG.G = vehRoadGraph(I.spec);
+    LG.world = world; LG.G = vehRoadGraph(I.spec); LG.G.zones = !!I.zones;
     return LG.G;
   }
-  // [{ id, name, x, y, z, what }] - a car's places (no runway ends: those are the tow's and the trailer's)
+  // A CAR'S DESTINATION (WS-541, the user 23 Dec: "the parking areas will give the location their names"): once the record
+  // carries * World's zones, the car_park zones alone (vehicle_island.js viCarParks: each its own place, named by it); before,
+  // every stop but the runway ends (the tow's and the trailer's). Its group (the user: "Categorize the car possible locations
+  // because it becomes a lot"): the zone's category, else by what it is
+  const CAT_OF = { field: 'Airfields', town: 'Town & shops', site: 'Landmarks', car: 'Landmarks', park: 'Landmarks', runway: 'Runway ends' };
+  const CAT_ORDER = (typeof VI_ZONE_CATS !== 'undefined' ? VI_ZONE_CATS : ['Airfields', 'Town & shops', 'Harbour & water', 'Utilities', 'Landmarks']).concat(['Runway ends']);
+  DM.CAT_ORDER = CAT_ORDER;
+  const carDest = (G1, p) => p.kind === 'stop' && p.what !== 'runway' && (!G1.zones || p.zone);
+  const catOf = p => p.cat || CAT_OF[p.what] || 'Landmarks';
+  // [{ id, name, x, y, z, what, cat }]
   DM.placeList = function (world) {
     const G1 = listGraph(world);
-    return Object.values(G1.places).filter(p => p.kind === 'stop' && p.what !== 'runway').sort((a, b) => a.name.localeCompare(b.name))
-      .map(p => ({ id: p.id, name: p.name, x: p.x, y: world.terrainH(p.x, p.z), z: p.z, what: p.what }));
+    return Object.values(G1.places).filter(p => carDest(G1, p)).sort((a, b) => a.name.localeCompare(b.name))
+      .map(p => ({ id: p.id, name: p.name, x: p.x, y: world.terrainH(p.x, p.z), z: p.z, what: p.what, cat: catOf(p) }));
   };
   // the place ids a car standing at `id` can drive to (either way it faces: two passes, as the To picker's)
   DM.reachFrom = function (world, id) {
     const G1 = listGraph(world), P = G1.places[id]; if (!P) return new Set();
     const L = vehGraphLocate(G1, P.x, P.z, 0), A = vehDijkstra(G1, L.ahead, null), B = vehDijkstra(G1, L.behind, null), out = new Set();
-    for (const q of Object.values(G1.places)) if (q.kind === 'stop' && q.what !== 'runway' && q.id !== id && (A.dist[q.node] < Infinity || B.dist[q.node] < Infinity)) out.add(q.id);
+    for (const q of Object.values(G1.places)) if (carDest(G1, q) && q.id !== id && (A.dist[q.node] < Infinity || B.dist[q.node] < Infinity)) out.add(q.id);
     return out;
   };
 
@@ -275,7 +284,7 @@
       sites: CAR_SITES, landOnly: true });
     if (!I) throw new Error('no roads in this world (the premises carry the road graph)');
     rep = I.report;
-    G = vehRoadGraph(I.spec);
+    G = vehRoadGraph(I.spec); G.zones = !!I.zones;
     DM.graphMs = performance.now() - t0;
     start = placeNear(at[0], at[2], 1e9);
     if (!start) throw new Error('no place on the roads');
@@ -334,10 +343,10 @@
     try { const p = car.refPoint(), Lc = vehGraphLocate(G, p[0], p[2], car.heading()), D1 = vehDijkstra(G, Lc.ahead, null), D2 = vehDijkstra(G, Lc.behind, null); reach = n => D1.dist[n] < Infinity || D2.dist[n] < Infinity; } catch (e) {}
     // (a car's list: the fields' stands, the town, the car's own places - the runway ends only while a tow is on: those are
     //  the tow's and the trailer's; the user, 13 Nov: "the list of reachable destinations differs for a car")
-    const L = Object.values(G.places).filter(p => p.kind === 'stop' && (p.what !== 'runway' || (DM.tow && DM.tow.active))).sort((a, b) => a.name.localeCompare(b.name))
-      .map(p => (!reach || reach(p.node) ? { id: p.id, label: p.name, ok: true } : { id: p.id, label: p.name + ' - no drivable road there', ok: false }));
+    const L = Object.values(G.places).filter(p => carDest(G, p) || (p.kind === 'stop' && p.what === 'runway' && DM.tow && DM.tow.active)).sort((a, b) => a.name.localeCompare(b.name))
+      .map(p => (!reach || reach(p.node) ? { id: p.id, label: p.name, ok: true, group: catOf(p) } : { id: p.id, label: p.name + ' - no drivable road there', ok: false, group: catOf(p) }));
     if (!G.places[TOWN.id] && window.FLYDIY_TOWN && !window.FLYDIY_TOWN.all)
-      L.push({ id: TOWN.id, label: ((typeof GAME_NAMES !== 'undefined' && GAME_NAMES.town) || 'the town') + ' - not built at this graphics budget', ok: false });
+      L.push({ id: TOWN.id, label: ((typeof GAME_NAMES !== 'undefined' && GAME_NAMES.town) || 'the town') + ' - not built at this graphics budget', ok: false, group: 'Town & shops' });
     return L;
   };
 
@@ -457,7 +466,7 @@
     if (!G) {
       const I = vehIslandFromWorld(world_, { siteOf: typeof siteOf === 'function' ? siteOf : null, fieldName: typeof fieldName === 'function' ? fieldName : null, town: null, from: [cg[0], cg[2]] });
       if (!I) throw new Error('no roads in this world');
-      rep = I.report; G = vehRoadGraph(I.spec);
+      rep = I.report; G = vehRoadGraph(I.spec); G.zones = !!I.zones;
     }
     // the runway the glider stands on, and its end AHEAD of the nose: the car's destination
     const xA = sim.axes()[0], fx = -xA[0], fz = -xA[2], fl = Math.hypot(fx, fz) || 1, dx = fx / fl, dz = fz / fl;
@@ -504,7 +513,7 @@
     if (!G) {
       const I = vehIslandFromWorld(world_, { siteOf: typeof siteOf === 'function' ? siteOf : null, fieldName: typeof fieldName === 'function' ? fieldName : null, town: null, from: [cg0[0], cg0[2]] });
       if (!I) throw new Error('no roads in this world');
-      rep = I.report; G = vehRoadGraph(I.spec);
+      rep = I.report; G = vehRoadGraph(I.spec); G.zones = !!I.zones;
     }
     // the runway: HOME's (Jolene AFB 13/31 - the user's choice, 12 Nov: "no grass strip"), its end nearest the aeroplane;
     // an island without one, the nearest runway end; the far end the car's destination

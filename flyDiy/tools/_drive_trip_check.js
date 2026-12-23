@@ -327,6 +327,39 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
   row('CARPARKS', !!ferry && ferry.name === 'P the ferry dock' && onNet.length === parks.length && parks.length >= 3 && ok,
     'car parks on the map: ' + parks.map(p => p.name + ' (' + p.lot.areas.join('+') + (G.places[p.id] ? ', ' + f(km(p.id), 1) + ' km, ' + f(G.places[p.id].off, 0) + ' m off a road' : ', NOT on the network') + ')').join('; ') + '; ' + drive);
 }
+// ---- ZONES (WS-541's time; the user 23 Dec: "All reachable areas in the menus should have a parking spot, even if it's a small
+// invisible circle. That's how we will define the locations, and the parking areas will give the location their names" and
+// "Categorize the car possible locations because it becomes a lot"): on a record carrying * World's zones (a copy of this one
+// given five car_park zones - a22 as 'Ferry dock', four small invisible circles - one plane_park zone and a parking-marked area
+// with no zone), every car_park zone is a destination of its own, named by it, in its category; nothing else is listed (the
+// plane_park, the bare parking marks, the fields' stands, the town, the sites stay off the menus - the fields' stands stay in
+// the graph for the tow); the menus read them grouped (the drive mode's To picker in <optgroup>s, the start chooser's headers) ----
+{
+  const RAW = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'island_jolene.json'), 'utf8')), rz = RAW.rec || RAW, A = rz.layers.areas, home = (W.aerodromes || []).find(q => q.id === 'HOME');
+  const fuel = (rz.layers.sites || []).find(s => s.at && Math.hypot(s.at.x - home.x, s.at.z - home.z) > 2000 && Math.hypot(s.at.x - home.x, s.at.z - home.z) < 4000) || { at: { x: home.x + 2500, z: home.z } };
+  const a22 = A.find(q => q.id === 'a22'); a22.name = 'Ferry dock'; a22.props.zone = { type: 'car_park' };
+  const circ = (id, name, x, z, type, cat) => A.push({ id, name, round: { c: [x, z], r: 6 }, poly: [[x - 6, z], [x, z - 6], [x + 6, z], [x, z + 6]], props: { zone: Object.assign({ type }, cat ? { cat } : {}) } });
+  circ('zt1', 'Jolene AFB 13/31', home.x + 60, home.z + 40, 'car_park');
+  circ('zt2', 'Jolene Island fuel storage', fuel.at.x, fuel.at.z, 'car_park');
+  circ('zt3', 'Mini-mart', fuel.at.x + 30, fuel.at.z, 'car_park');
+  circ('zt4', 'Lighthouse', fuel.at.x - 30, fuel.at.z, 'car_park');
+  circ('zt5', 'Glider pad', home.x + 90, home.z, 'plane_park');
+  circ('zt6', 'Odd lot', fuel.at.x, fuel.at.z + 30, 'car_park', 'Landmarks');
+  const P = VI.viCarParks(rz, { aero: W.aerodromes }), by = Object.fromEntries(P.map(p => [p.name, p]));
+  const want = { 'Ferry dock': 'Harbour & water', 'Jolene AFB 13/31': 'Airfields', 'Jolene Island fuel storage': 'Utilities', 'Mini-mart': 'Town & shops', 'Lighthouse': 'Harbour & water', 'Odd lot': 'Landmarks' };
+  const named = Object.keys(want).every(n => by[n] && by[n].cat === want[n] && by[n].zone) && P.length === Object.keys(want).length && !P.some(p => /^P /.test(p.name));
+  // the graph from that record: the menus' filter
+  const Wz = IN.islandWorld('jolene', { premises: JSON.stringify(RAW) }), Iz = VI.vehIslandFromWorld(Wz, H), Gz = Dr.vehRoadGraph(Iz.spec);
+  const listed = Object.values(Gz.places).filter(p => p.kind === 'stop' && p.what !== 'runway' && p.zone), stands = Object.values(Gz.places).filter(p => p.what === 'field');
+  const DMsrc = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'drive_mode.js'), 'utf8'), APPs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8'), SCs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'start_chooser.js'), 'utf8');
+  const wired = /const carDest = \(G1, p\) => p\.kind === 'stop' && p\.what !== 'runway' && \(!G1\.zones \|\| p\.zone\)/.test(DMsrc) && /G = vehRoadGraph\(I\.spec\); G\.zones = !!I\.zones/.test(DMsrc)
+    && /createElement\('optgroup'\)/.test(APPs) && /group: p\.cat/.test(APPs) && /const groupOf = x => x\.group \|\| GROUP\[x\.mode\]/.test(SCs);
+  const noZone = VI.viZoneMode(REC) === false && VI.viCarParks(REC).every(p => /^P /.test(p.name));
+  row('ZONES', named && Iz.zones === true && listed.length >= 5 && stands.length > 0 && wired && noZone,
+    'a record with zones: ' + P.map(p => p.name + ' [' + p.cat + ']').join(', ') + ' (want ' + Object.keys(want).length + ', each named by its zone, no "P "' + (named ? '' : ' - WRONG') + '); the plane_park and the bare parking marks left out; ' +
+    'its graph: zones ' + Iz.zones + ', ' + listed.length + ' zone places on the network, ' + stands.length + ' field stands kept for the tow (off the menus); the menus read it (drive_mode carDest, the To picker\'s optgroups, the start chooser\'s headers): ' + (wired ? 'yes' : 'NO') +
+    '; this record (no zones): the parking-marks read as before: ' + (noZone ? 'yes' : 'NO'));
+}
 // ---- PAGE: the drive mode's wiring, by its source (the browser rig is tools/drive_shot.js) ----
 {
   const B = require(path.join(ROOT, 'tools', 'build.js'));
