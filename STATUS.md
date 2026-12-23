@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 09:08Z
+# WORKER-2 status, 2026-12-23 09:09Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -780,6 +780,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws565-2 DONE 09:00 here (side worktree): claude/ci-results-ws565-2 9e753f903. good 2e440349f: STOPPED at 321 s, completed (same as ws565-1). bad 367df2e20: FINAL at 760 s, go-arounds at 271.4 s and 517.6 s 'unstabilised approach at 16 m: 17 m off the centreline'. The probes' ROW lines (with the new xtrack, aboveSlope, bank, hdgErr, beta columns) are in good_probe.txt / bad_probe.txt
 - reds-r47-b share b1 (APSMOOTH on master 30bc6dbc9, 3 h gate timeout): GATE APSMOOTH: FAIL, in ~45 min, no cut; pushed 372eea006. Share b2 (ARCHETYPES, FLIGHTQ, SLOPE, BETA) started 09:02
 - ws565-g1 (* Pilot WS-565, the Caravan's slip arm: p = claude/ws565-slip-1 94de2e1c1 vs master 30bc6dbc9, 9 gates each in two lines + caravan arch on p; NINESTRIPS and APPROACH are not gate ids on either side) sent to HELPER-A after a0-reds2-2 (this box's main lane is on reds-r47-b, A0's). Out claude/ci-results-ws565-g1
+- boat121-2 DONE (HELPER-D; * Planes seaplanes): claude/ci-results-boat121-2 b857dcbac, first line 'DONE boat121-2: step 1 and step 2 done'. Step 2 (11 gates, 037a461db vs master 8dec759d6): the SAME on both: ENGCONFIG FAIL, JOINPARITY 3 FAIL, ARCHETYPES PASS / PASS / FAIL (3) / FAIL (1), the rest PASS. differs B vs M: none; no B-only FAIL rows. So the 7-line change adds no red and clears master's 8 OPENORDER reds (step 1). HELPER-D on ws553-a5 since 08:53
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
