@@ -1,4 +1,4 @@
-RUNNING size-a: batch 1 of 2 since 2026-12-23T20:53:11Z
+RUNNING size-a: batch 2 of 2 since 2026-12-23T21:20:11Z
 G1 exit 1: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=SIZEBAR,UISMOKE,INPUT,SAILPLANE,ARCHETYPES
    GATE INPUT: PASS
    GATE SAILPLANE: PASS
