@@ -1,0 +1,6 @@
+job: reds-thbis-1 (runner: WORKER-4 HELPER 8)
+worktree: git worktree add --detach 310e516df386c89ffa04ba6d515a48caf2a17dea; rev-parse 310e516df386c89ffa04ba6d515a48caf2a17dea; then git fetch origin (both ends present: git cat-file -t = commit)
+command (from the worktree root, as sent): cp -r ci/reds-bis /tmp/rb && STEP_CUT=2400 OUT=ci/reds-thbis-1 GOODS="7ad1ce0b8a" BAD=58785f0537 PROBE="bash /tmp/reds-bis/p_th.sh" bash /tmp/rb/bis.sh
+UTC launch 2026-12-23T19:43:56Z; run.log start 2026-12-23T19:43:56Z; END 2 at ~20:07Z
+alone on the machine; nproc 4, node v22.24.0
+no bisect was started (both STOP paths call back(); "git bisect log" says "We are not bisecting"); HEAD back at 310e516df

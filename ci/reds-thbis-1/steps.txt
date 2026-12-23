@@ -1,0 +1,2 @@
+58785f053 exit 1 | 2026-12-08 hotfix 86-91 (built)
+7ad1ce0b8 exit 1 | 2026-12-06 hotfix batch 44-53: merge claude/ready/perf-lead-31

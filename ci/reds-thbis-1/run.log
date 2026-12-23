@@ -1,0 +1,6 @@
+start 2026-12-23T19:43:56Z HEAD 310e516df386c89ffa04ba6d515a48caf2a17dea
+PROBE: bash /tmp/reds-bis/p_th.sh
+BAD end 58785f0537 probe exit 1
+GOOD candidate 7ad1ce0b8a probe exit 1
+STOP: no GOOD candidate probes good
+END 2

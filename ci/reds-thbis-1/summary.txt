@@ -1,0 +1,16 @@
+DONE reds-thbis-1: END 2; stage 1 first bad: not reached (run.log: "STOP: no GOOD candidate probes good"); stage 2 first bad: not reached
+
+The GOOD end 7ad1ce0b8 (6 Dec) prints the same row as the BAD end 58785f053, on both cards: "FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; ...)" and the same for cessna, "GATE FRAMECOST: FAIL (2)" at both ends (probe_7ad1ce0b8.log, probe_58785f053.log).
+So on this machine the rise is already there at the good end. It does not come from a commit in 7ad1ce0b8..58785f053; nothing could be bisected, and no stage ran. The other terrainH rows at the two ends differ only in boot/garage:frames (21569 -> 21568, 20769 -> 20768).
+
+run.log:
+start 2026-12-23T19:43:56Z HEAD 310e516df386c89ffa04ba6d515a48caf2a17dea
+PROBE: bash /tmp/reds-bis/p_th.sh
+BAD end 58785f0537 probe exit 1
+GOOD candidate 7ad1ce0b8a probe exit 1
+STOP: no GOOD candidate probes good
+END 2
+
+steps.txt:
+58785f053 exit 1 | 2026-12-08 hotfix 86-91 (built)
+7ad1ce0b8 exit 1 | 2026-12-06 hotfix batch 44-53: merge claude/ready/perf-lead-31
