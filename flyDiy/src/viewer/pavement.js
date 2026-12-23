@@ -2396,7 +2396,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (cachedNoise) T.map = T.map.replace('if (uMicro2.w > 0.5 && !grassy) {', 'if (uMicro2.w > 0.5 && !grassy) {\n        gMicroHeader = int(uMicroCache.x + 0.5);');
     if (cachedFields) T.map = PAVEMENT_FIELD_CACHE.map(T.map);
     if (MASK_ON) {   // PAV-MASK: the pixel's bin's mask, once, before the loop; a clear bit skips the pass before its read (LEAN only)
-      T.map = rep(T.map, '        vec3 RL = pvRutLaw(halfW);', `        vec3 RL = pvRutLaw(halfW);\n        int pvMask = 65535; { float vb = halfW + 6.0; if (abs(v) < vb) { int b = int(clamp(floor((v + vb) / (2.0 * vb) * 32.0), 0.0, 31.0)); vec4 mt = PVT(${PV.M} + b / 4); int j = b - (b / 4) * 4; pvMask = int((j == 0 ? mt.x : (j == 1 ? mt.y : (j == 2 ? mt.z : mt.w))) + 0.5); } }   // PAV-MASK`);
+      T.map = rep(T.map, '        vec3 RL = pvRutLaw(halfW);   // (WS-113: (1, 0, today\'s) unless the strip sets its rut band)\n', `        vec3 RL = pvRutLaw(halfW);   // (WS-113: (1, 0, today's) unless the strip sets its rut band)\n        int pvMask = 65535; { float vb = halfW + 6.0; if (abs(v) < vb) { int b = int(clamp(floor((v + vb) / (2.0 * vb) * 32.0), 0.0, 31.0)); vec4 mt = PVT(${PV.M} + b / 4); int j = b - (b / 4) * 4; pvMask = int((j == 0 ? mt.x : (j == 1 ? mt.y : (j == 2 ? mt.z : mt.w))) + 0.5); } }   // PAV-MASK\n`);
       T.map = rep(T.map, '          if (fk >= uRoad.x) continue;\n', '          if (fk >= uRoad.x) continue;\n          if (PV_LEAN && ((pvMask >> int(fk)) & 1) == 0) continue;   // PAV-MASK: this pass cannot reach the bin\n');
     }
     if (PASS_ON) {   // PAV-PASS: the pass's eight hashes from the row (pack, passHashes) - the same values in the same places, made once
