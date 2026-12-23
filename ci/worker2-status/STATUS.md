@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 02:00Z
+# WORKER-2 status, 2026-12-23 02:02Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -723,11 +723,13 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - heatadv-3 DONE 01:59 (* Engines heat, 0b780e28c built, side lane): claude/ci-results-heatadv-3 adcedaa7c, HEATNET PASS, COOL PASS, no FAIL rows. NEG rows all ok, e.g. 'NEG (b): the ring zeroed drops the flow (0.595 -> 0.023 kg/s)' (was 0.595 -> 0.595 in heatadv-2). summary.txt has ALL of HEATNET's section; run.log whole
 - * Planes: planes-ws551-m1 (master 8dec759d6) then planes-ws551-a1 (claude/planes-ws551-1 cbd314a6f), 26 gates each, built, one side at a time, queued HERE after tracecert2-m; all 26 ids exist on both. a1's summary.txt gets the table by gate a1 vs m1 and, for each red, the FAIL lines that differ. Browser gates on this box: Chrome is installed but there is no display, so a gate that opens a windowed Chrome breaks (see PILOTPAGE); its GATE line is reported as printed, with that note
 - HELPER-A: my messages reached it 37-45 min late (all at 01:58). a0-rt-fix-4 STARTED 01:59 on A (HEAD 6cf0a0fea checked; results in ci/a0-rt-fix-4/w2a/ on top of bf7178455); wxmenu-m1 next on A
+- * Planes: planes-ws551-a2 (6 gates on claude/planes-ws551-1 1cb87c2c8, built; table vs m1 in its summary) queued HERE after the m1/a1 pair. Order here: tracecert2-m (running), planes-ws551-m1, planes-ws551-a1, planes-ws551-a2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | planes-ws551-m1 |  |
+| 2 | planes-ws551-a2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
