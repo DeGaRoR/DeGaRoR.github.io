@@ -1,4 +1,6 @@
-pl-aero2-g1 (Perf Lead): on 253f10022 (claude/perf-aerostep-2), built by node tools/build.js (not committed), from flyDiy/ the 19 gates --no-build --jobs=2 --verbose; in progress.
+DONE pl-aero2-g1: PASS 15 / FAIL 4 / NO VERDICT 0
+
+pl-aero2-g1 (Perf Lead). The commit the gates ran on: 253f10022993d76c203d576a1d2ebfb386d61624 (claude/perf-aerostep-2), with the build made from it in a clean worktree (node tools/build.js) and NOT committed. As changed by you (workers never push a build): no built commit, nothing pushed to claude/perf-aerostep-2. The build id is in meta.txt; the 5 built files with their sha256 below (built_files.txt). HEADCHECK in meta.txt, origin/master fetched fresh first (MASTERFETCH). LINE 02 from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=<your 19> (L02.log); a gate with no GATE line or a killed page would run once more alone with the uncommitted 3 h copy (L02_<GATE>_alone.log). The last commit's subject ends with DONE (every gate PASS) or FAIL.
 
 build "build":"a6d501fdb4be" made from 253f10022 by node flyDiy/tools/build.js (NOT committed, NOT pushed to claude/perf-aerostep-2: see summary.txt)
   sha256 c9ee98720d2ff900a8fbccbf60ce5cb12e9f705542ac70ce89cc1e57a98c7078  flyDiy/index.html
@@ -14,6 +16,7 @@ build "build":"a6d501fdb4be" made from 253f10022 by node flyDiy/tools/build.js (
 
 HEADCHECK git rev-parse HEAD = 253f10022993d76c203d576a1d2ebfb386d61624 = the job's ref 253f10022993d76c203d576a1d2ebfb386d61624
 MASTERFETCH origin/master = 099066c8f57582858efb8130f9151e255a528e32 (2026-12-23T17:16:51Z)
+=== build exit=0
 LINE 01 exit 0 | built, not committed
 LINE 02/2 start 17:16:54, from flyDiy/ (cd flyDiy && ...), on the build made above (node tools/build.js, not committed): node tools/run_gates.js --no-build --jobs=2 --verbose --only=BUILD,COMMITHYGIENE,AUDIO,ATMOS,SUBSTEP,FLIGHTREC,RECDIVERGE,SIMDIVERGE,SIMWORKER,TAKEOFF,PILOT,PILOTCANFLY,STOL,STRESS,GLIDE,FLIGHTSCRIPT,TAILWHEEL,DMGDETERMINISM,PHONETRIP
 LINE 02 exit 1, 3395 s | 24 GATE lines, 4 FAIL
@@ -69,4 +72,4 @@ LINE 02 exit 1, 3395 s | 24 GATE lines, 4 FAIL
         FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
   PHONETRIP        PASS       line 02: GATE PHONETRIP: PASS
 
-SO FAR: PASS 15 / FAIL 4 / NO VERDICT 0
+DONE pl-aero2-g1: PASS 15 / FAIL 4 / NO VERDICT 0
