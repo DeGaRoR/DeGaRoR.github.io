@@ -1,180 +1,129 @@
-RUNNING a0-cut3-3: L23 of L25 started 2026-12-23T00:39:27Z
-counts: PASS 102 / FAIL 9 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 1 of 123
+RUNNING a0-cut3-3: L01 of L25 started 2026-12-23T01:17:21Z
+counts: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 112 of 123
 
 == one row per gate (verdict from its own GATE line):
-  NIGHTVISIBILITY  | PASS   [L04.log]
-  STEADY20         | PASS   [L04.log]
-  TOTEM            | PASS   [L04.log]
-  LIVERYREACH      | PASS   [L04.log]
-  CAGEFIT          | PASS   [L04.log]
-  SWAY             | PASS   [L04.log]
-  SHADOWSKY        | PASS   [L04.log]
-  WS156            | PASS   [L04.log]
-  GROUNDBOX        | PASS   [L04.log]
-  FLEET            | PASS   [L04.log]
-  PACECADENCE      | PASS   [L04.log]
-  SCENERY          | PASS   [L04.log]
-  ENGINE           | PASS   [L04.log]
-  PERFBENCH        | PASS   [L04.log]
-  MISSIONLIVE      | PASS   [L05.log]
-  PANEL            | PASS   [L05.log]
-  GENPAIRS         | PASS   [L05.log]
-  WIRES            | PASS   [L05.log]
-  PROPFIT          | PASS   [L05.log]
-  WORKBENCH        | PASS   [L05.log]
-  TECH             | PASS   [L05.log]
-  ANIMALS          | PASS   [L05.log]
-  FLAPS            | PASS   [L05.log]
-  PLOTQUERY        | PASS   [L05.log]
-  FLOATLETTERS     | PASS   [L05.log]
-  GEO              | PASS   [L05.log]
-  BUILD            | PASS   [L05.log]
+  NIGHTVISIBILITY  | (not run yet, line 4)
+  STEADY20         | (not run yet, line 4)
+  TOTEM            | (not run yet, line 4)
+  LIVERYREACH      | (not run yet, line 4)
+  CAGEFIT          | (not run yet, line 4)
+  SWAY             | (not run yet, line 4)
+  SHADOWSKY        | (not run yet, line 4)
+  WS156            | (not run yet, line 4)
+  GROUNDBOX        | (not run yet, line 4)
+  FLEET            | (not run yet, line 4)
+  PACECADENCE      | (not run yet, line 4)
+  SCENERY          | (not run yet, line 4)
+  ENGINE           | (not run yet, line 4)
+  PERFBENCH        | (not run yet, line 4)
+  MISSIONLIVE      | (not run yet, line 5)
+  PANEL            | (not run yet, line 5)
+  GENPAIRS         | (not run yet, line 5)
+  WIRES            | (not run yet, line 5)
+  PROPFIT          | (not run yet, line 5)
+  WORKBENCH        | (not run yet, line 5)
+  TECH             | (not run yet, line 5)
+  ANIMALS          | (not run yet, line 5)
+  FLAPS            | (not run yet, line 5)
+  PLOTQUERY        | (not run yet, line 5)
+  FLOATLETTERS     | (not run yet, line 5)
+  GEO              | (not run yet, line 5)
+  BUILD            | (not run yet, line 5)
   DEPOSITCOST      | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _depositcost_check.js:92 verdict(r.tN < 0.5 * r.tO) on timed work
-  FARSLOTS         | PASS   [L06.log]
-  LIVERYSTICKERS   | PASS   [L06.log]
-  DEFAULT          | PASS   [L06.log]
-  PWA              | PASS   [L06.log]
-  MISSIONS         | PASS   [L06.log]
+  FARSLOTS         | (not run yet, line 6)
+  LIVERYSTICKERS   | (not run yet, line 6)
+  DEFAULT          | (not run yet, line 6)
+  PWA              | (not run yet, line 6)
+  MISSIONS         | (not run yet, line 6)
   MUDCOAT          | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _mudcoat_check.js:107 yes(us < 1, 'the law a frame under 1 us')
-  FRAMES           | PASS   [L06.log]
-  SPITFIX          | PASS   [L06.log]
-  GFXLOOK          | PASS   [L06.log]
-  PRICE            | PASS   [L06.log]
-  NAMES            | PASS   [L06.log]
-  PLANEFICHE       | PASS   [L06.log]
-  SPAWNSEAT        | PASS   [L06.log]
-  WINDRASTER       | PASS   [L06.log]
-  AA               | PASS   [L07.log]
-  CLOUDGHOST       | PASS   [L07.log]
-  CABIN            | PASS   [L07.log]
-  QUADWIN          | PASS   [L07.log]
-  STRUTOPT         | PASS   [L07.log]
-  BC7              | PASS   [L07.log]
-  MISSIONPROPS     | PASS   [L07.log]
-  RPM              | PASS   [L07.log]
-  LAWN             | PASS   [L07.log]
-  INTERIORCUT      | PASS   [L07.log]
-  FLOATS           | PASS   [L07.log]
-  SIMWORKER-START  | PASS   [L07.log]
-  STRIPSURF        | PASS   [L07.log]
-  HOUSE            | PASS   [L07.log]
-  HULLOVER         | PASS   [L08.log]
-  WEIGHT           | PASS   [L08.log]
-  CITYHOST         | PASS   [L08.log]
-  ENGDRAWN         | PASS   [L08.log]
-  METKIT           | PASS   [L08.log]
-  NEWPLANE         | PASS   [L08.log]
-  HINGE            | PASS   [L08.log]
-  DMGPOD           | PASS   [L08.log]
-  BRAKEDRAW        | PASS   [L08.log]
-  MAPBAKE          | PASS   [L08.log]
-  DMGMEMBERS       | PASS   [L08.log]
-  DMGSKINGPU       | PASS   [L08.log]
+  FRAMES           | (not run yet, line 6)
+  SPITFIX          | (not run yet, line 6)
+  GFXLOOK          | (not run yet, line 6)
+  PRICE            | (not run yet, line 6)
+  NAMES            | (not run yet, line 6)
+  PLANEFICHE       | (not run yet, line 6)
+  SPAWNSEAT        | (not run yet, line 6)
+  WINDRASTER       | (not run yet, line 6)
+  AA               | (not run yet, line 7)
+  CLOUDGHOST       | (not run yet, line 7)
+  CABIN            | (not run yet, line 7)
+  QUADWIN          | (not run yet, line 7)
+  STRUTOPT         | (not run yet, line 7)
+  BC7              | (not run yet, line 7)
+  MISSIONPROPS     | (not run yet, line 7)
+  RPM              | (not run yet, line 7)
+  LAWN             | (not run yet, line 7)
+  INTERIORCUT      | (not run yet, line 7)
+  FLOATS           | (not run yet, line 7)
+  SIMWORKER-START  | (not run yet, line 7)
+  STRIPSURF        | (not run yet, line 7)
+  HOUSE            | (not run yet, line 7)
+  HULLOVER         | (not run yet, line 8)
+  WEIGHT           | (not run yet, line 8)
+  CITYHOST         | (not run yet, line 8)
+  ENGDRAWN         | (not run yet, line 8)
+  METKIT           | (not run yet, line 8)
+  NEWPLANE         | (not run yet, line 8)
+  HINGE            | (not run yet, line 8)
+  DMGPOD           | (not run yet, line 8)
+  BRAKEDRAW        | (not run yet, line 8)
+  MAPBAKE          | (not run yet, line 8)
+  DMGMEMBERS       | (not run yet, line 8)
+  DMGSKINGPU       | (not run yet, line 8)
   SCENERYED        | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _scenery_ed_check.js:336-337/621 timed budgets (tW > tG*4, LONG_BUDGET, tFast < 50 ms)
-  SPECFIX          | PASS   [L08.log]
+  SPECFIX          | (not run yet, line 8)
   BIPLANE          | SKIPPED-TIMING (node-only worker refuses wall-clock limits): a verdict row on measured time (classified with openfus1-gates-b)
-  COVERGROW        | PASS   [L09.log]
-  DMGSKIN          | PASS   [L09.log]
-  AUDIOENG         | PASS   [L09.log]
+  COVERGROW        | (not run yet, line 9)
+  DMGSKIN          | (not run yet, line 9)
+  AUDIOENG         | (not run yet, line 9)
   TESTFIELD        | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _testfield_check.js:89 check(msF < 100, 'the test field is made in < 100 ms')
-  ENGTORQUE        | PASS   [L09.log]
-  DMGPLOUGH        | PASS   [L09.log]
-  POD              | PASS   [L09.log]
-  DMGFLOATTO       | PASS   [L09.log]
-  CANDIDATES       | PASS   [L09.log]
-  KTX2             | PASS   [L09.log]
-  AUDIO            | PASS   [L09.log]
-  OBSTACLE         | FAIL (1 FAIL rows)   [L09.log]
-  PILOTACT         | PASS   [L09.log]
+  ENGTORQUE        | (not run yet, line 9)
+  DMGPLOUGH        | (not run yet, line 9)
+  POD              | (not run yet, line 9)
+  DMGFLOATTO       | (not run yet, line 9)
+  CANDIDATES       | (not run yet, line 9)
+  KTX2             | (not run yet, line 9)
+  AUDIO            | (not run yet, line 9)
+  OBSTACLE         | (not run yet, line 9)
+  PILOTACT         | (not run yet, line 9)
   TRAILER          | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _trailer_check.js:174 row('PERF', a < b * 1.5 + 0.5) on measured frame ms
-  WIPLINE          | PASS   [L10.log]
-  DMGCOMPOSITE     | PASS   [L10.log]
-  MUDFLY           | PASS   [L10.log]
+  WIPLINE          | (not run yet, line 10)
+  DMGCOMPOSITE     | (not run yet, line 10)
+  MUDFLY           | (not run yet, line 10)
   SPLAT            | SKIPPED-BROWSER (node-only worker): _splat_check.js:661 spawns headless Chrome
-  GARAGEVIEW       | PASS   [L11.log]
+  GARAGEVIEW       | (not run yet, line 11)
   CARDS            | SKIPPED-BROWSER (node-only worker): _cards_check.js:20/267 lays the cards out in headless Chrome
   SHEETWORKER      | SKIPPED-BROWSER (node-only worker): _sheetworker_check.js runs tools/master_bench.js (Chrome)
-  GARAGEBUGS       | PASS   [L11.log]
-  DMGSETTLE        | FAIL (3 FAIL rows)   [L11.log]
-  APHONEST         | PASS   [L11.log]
-  ROOMMERGE        | PASS   [L11.log]
-  WETFX-PAGE       | PASS   [L12.log]
-  TREEHIT          | PASS   [L12.log]
+  GARAGEBUGS       | (not run yet, line 11)
+  DMGSETTLE        | (not run yet, line 11)
+  APHONEST         | (not run yet, line 11)
+  ROOMMERGE        | (not run yet, line 11)
+  WETFX-PAGE       | (not run yet, line 12)
+  TREEHIT          | (not run yet, line 12)
   GARAGETAPS       | SKIPPED-BROWSER (node-only worker): the garage in Chrome via tools/plane_shot.js
-  CTXRESTORE       | PASS   [L12.log]
-  COMPSTEPS        | PASS   [L12.log]
-  DMGWALL          | FAIL (2 FAIL rows)   [L12.log]
-  FREIGHT          | PASS   [L13.log]
-  SOAR             | PASS   [L13.log]
-  SNOWFLY          | PASS   [L13.log]
-  PREMCOOK         | FAIL (1 FAIL rows)   [L13.log]
-  INSTANTREL       | PASS [3 shards]   [L14.log]
-  GEN              | PASS [4 shards]   [L14.log]
-  FLOATSCLASSIC-WATER | PASS   [L14.log]
-  DMGDRIVE         | PASS   [L14.log]
-  SKISARDENT       | FAIL (2 FAIL rows)   [L15.log]
-  WS109            | PASS [4 shards]   [L15.log]
-  TREECRASH        | FAIL [3 shards] (3 FAIL rows)   [L15.log]
-  GAUGECULL        | PASS   [L16.log]
-  PROFILE          | PASS   [L17.log]
-  SKIP-AMPHIB      | PASS   [L18.log]
-  SKISEL           | PASS   [L19.log]
-  ROUNDTRIP        | FAIL (5 FAIL rows)   [L20.log]
-  SIMWORKER-EDGES  | PASS   [L21.log]
-  PILOTMATRIX      | FAIL   [L22.log]
-  INSTANT          | FAIL   [L23.log]
+  CTXRESTORE       | (not run yet, line 12)
+  COMPSTEPS        | (not run yet, line 12)
+  DMGWALL          | (not run yet, line 12)
+  FREIGHT          | (not run yet, line 13)
+  SOAR             | (not run yet, line 13)
+  SNOWFLY          | (not run yet, line 13)
+  PREMCOOK         | (not run yet, line 13)
+  INSTANTREL       | (not run yet, line 14)
+  GEN              | (not run yet, line 14)
+  FLOATSCLASSIC-WATER | (not run yet, line 14)
+  DMGDRIVE         | (not run yet, line 14)
+  SKISARDENT       | (not run yet, line 15)
+  WS109            | (not run yet, line 15)
+  TREECRASH        | (not run yet, line 15)
+  GAUGECULL        | (not run yet, line 16)
+  PROFILE          | (not run yet, line 17)
+  SKIP-AMPHIB      | (not run yet, line 18)
+  SKISEL           | (not run yet, line 19)
+  ROUNDTRIP        | (not run yet, line 20)
+  SIMWORKER-EDGES  | (not run yet, line 21)
+  PILOTMATRIX      | (not run yet, line 22)
+  INSTANT          | (not run yet, line 23)
   OPENORDER        | (not run yet, line 24)
   DMGDETERMINISM   | SKIPPED-BROWSER (node-only worker): _dmg_determinism_check.js launches Chromium/Playwright
 
 == every FAIL / NO VERDICT row, word for word:
---- OBSTACLE: FAIL
-   GATE OBSTACLE: FAIL
-      FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
---- DMGSETTLE: FAIL
-   GATE DMGSETTLE: FAIL
-      FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
-      FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
-      FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
---- DMGWALL: FAIL
-   GATE DMGWALL: FAIL
-      FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
-      FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
---- PREMCOOK: FAIL
-   GATE PREMCOOK: FAIL
-      FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
---- SKISARDENT: FAIL
-   GATE SKISARDENT: FAIL (2)
-      FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
-      FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4579 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
---- TREECRASH: FAIL
-   shard 0: GATE TREECRASH: PASS
-   shard 1: GATE TREECRASH: FAIL
-      FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
-      FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
-   shard 2: GATE TREECRASH: FAIL
-      FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
---- ROUNDTRIP: FAIL
-   GATE ROUNDTRIP: FAIL (5)
-      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
-      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
-      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
-      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
-      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
---- PILOTMATRIX: FAIL
-   GATE PILOTMATRIX: FAIL (6 regressed)
-    (no FAIL-shaped row; the last lines:)
-        REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
-        REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
-        REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
-        ratchet: 6 regressed against pilot_baseline.json; 4 known bad, 3 warn
-      GATE PILOTMATRIX: FAIL (6 regressed)
-      (exit code 1)
---- INSTANT: FAIL
-   GATE INSTANT: FAIL (4 row(s) differ)
-    (no FAIL-shaped row; the last lines:)
-        dashBack     previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (13.7 s)
-        shoulderT    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (12.6 s)
-        wall metal: 529 s (boot 274 s; slowest rows dashBack 14 s, dashDepth 14 s, rimW 13 s)
-        4 row(s) differ
-      GATE INSTANT: FAIL (4 row(s) differ)
-      (exit code 1)
