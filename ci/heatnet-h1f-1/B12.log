@@ -1,0 +1,5 @@
+### B12 2026-12-23T18:39:54Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=DMGMEMBERS,DMGCERT,DMGGEAR,GEARFALL,WILGAGEAR,SKIS,SKISFLY,SKISARDENT,BATTPLACE,SKISEL,WORKSHOP,EXPERIENCE
+[run_gates] 0/12 jobs done · running DMGGEAR 30 s
+[run_gates] 0/12 jobs done · running DMGGEAR 60 s
+[run_gates] 0/12 jobs done · running DMGGEAR 90 s
+[run_gates] 0/12 jobs done · running DMGGEAR 120 s
