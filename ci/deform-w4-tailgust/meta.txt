@@ -1,0 +1,13 @@
+job: deform-w4-tailgust   out: claude/ci-results-deform-w4-tailgust (from origin/master, only ci/deform-w4-tailgust/)
+T 275d762eecc80eab1dd6364bbd20d4895b7d2f55  git rev-parse HEAD: 275d762eecc80eab1dd6364bbd20d4895b7d2f55  (git worktree add --detach)
+  built: node tools/build.js from flyDiy/, exit 0 (build_T.log), at ~12:26Z; not committed
+P 6bd15909f8ade33aeb0de51863436c5f439a59de  git rev-parse HEAD: 6bd15909f8ade33aeb0de51863436c5f439a59de  (the certfix3 worktree, built there, exit 0; not committed)
+(1) probe: UTC 2026-12-23T12:26:53Z -> 2026-12-23T13:53:27Z; exits 0 0 0 0
+  from <side wt>/flyDiy: node --max-old-space-size=4096 tailgust_probe.js <P|T> keys63.txt <0|1> 2 results_<side>.jsonl env_<side>   (run_probe.sh)
+  in-memory edits applied: P "E1 E2 E3:absent E4s:absent E4f:absent E5:absent"; T "E1 E2 E3 E4s E4f E5" (first line of each probe log)
+  table: python3 -I tailgust_table.py results_P.jsonl results_T.jsonl env_P env_T validated26.txt keys63.txt <certfix3 results_P.jsonl>
+  load: 4 probe processes on 4 cores; from 13:23Z the storm runs took the core a finished P shard left (still 4 processes)
+  before: one 29 s single-build trial of the probe on P at ~05:09Z (scratch, not used)
+(2) storms: run_storm.sh, from <T>/flyDiy: node finroot_probe.js storm builds/candidates/pc6_drafting_2026-11-11.json <r25|r35|g43|g60>
+  r25 2026-12-23T13:23:39Z->2026-12-23T13:34:22Z exit 0; r35 2026-12-23T13:34:22Z->2026-12-23T13:43:53Z exit 0; g43 2026-12-23T13:43:53Z->2026-12-23T13:53:52Z exit 0; g60 2026-12-23T13:53:52Z->2026-12-23T14:02:26Z exit 0
+nproc: 4   node -v: v22.24.0

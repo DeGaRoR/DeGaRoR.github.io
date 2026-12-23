@@ -1,0 +1,49 @@
+PARTIAL deform-w4-tailgust (T 275d762ee vs P 6bd15909f): (1) 63 builds, tail gust governs members on 33; fin-root caps up on 0, stab-root caps up on 0; destroy g moved > 10 % on 0; mass: caps only (no mass moves; no root-tie cap moves either); (2) PC-6/B2-H4 on T: r25 0.43, r35 0.80, g43 1.01 break, g60 1.01 break; (3) gates RUNNING; tow hook on 1 builds, hook cases govern members on 1
+
+T = 275d762eecc80eab1dd6364bbd20d4895b7d2f55 (claude/deform-tailgust-wip as assigned; the branch has since moved to bee9695fa, two skin-shear
+commits on top, NOT used). P = 6bd15909f8ade33aeb0de51863436c5f439a59de. T vs P differs only in src/core/66_gen_cert.js (+82/-1: the tail
+gust cases WS-539 and the launch hook cases WS-524).
+
+(1) THE PROBE (probe only; tailgust_probe.js, its header has every rule; table.txt per build, columns.txt, fleet_lines.txt one line a build)
+  Run on BOTH sides here (P not reused from certfix3: the caps, ties and drops are new columns), keys63.txt, 2 processes a side.
+  Cross-check: P here vs certfix3's P rows (same SHA) - limit, verdict, brokeAt, cert.unconv names, cert key: 63 of 63 the same.
+  - limit g: the same on 63 of 63. destroy g (genFicheDestroy brokeAt, first member): moved > 10 % on 0; the same verdict and first
+    member on every build.
+  - cert.unconv: P 4 builds (53 cases), T 4 builds (61 cases): PC-6/B2-H4 25 -> 29, PC-6 on wheel-skis 25 -> 29, flydiy-build 2 -> 2,
+    birdman 1 -> 1. The 4 new names on both PC-6s are the four tail gust cases (gustStabUp, gustStabDn, gustFinR, gustFinL).
+    66_gen_cert.js:1057 put(): a case that is not converged goes to unconv and returns - never enters the envelope. SO ON THE TWO PC-6s
+    THE TAIL GUST CASES CHANGE NOTHING (they govern 0 members there).
+  - cert time summed (genCertify wall time in this probe, 4 processes on 4 cores): P 5388 s / T 5694 s.
+  - THE TAIL GUST CASES: present on all 63 (stab and fin cases on every build). They govern members on 33 builds (gust cases only: 117
+    envelopes moved > 10 % on 19 builds, all members, see table). What they govern is small: the largest gust-governed envelope is
+    0.569 kN (Trimotor 18(S4TL)-22(S5TL) Fc gustFinR, 0.506 on P); next Archaeopteryx 0.223, ugly bi 0.223, superpetrel_V0 0.140,
+    Tiger Moth 0.132, B-ITES 0.131; on the Cub 4 fin members (82(VX)-81(VR) etc.) at 0.009 -> 0.010 kN. No member moves by >= 1 kN.
+    The forces the cases put on (per build in fleet_lines.txt / table.txt): Cub stab mu 5.75 K 0.458, lift increment +807 / -717 N;
+    fin mu 86.3 K 0.829, side gust 12.63 m/s, side-force increment -1015 / +993 N. PC-6/B2-H4: stab mu 9.6 K 0.57, +4611 / -4233 N;
+    fin mu 117.2 K 0.84, -5054 / +4945 N (unconverged, not stamped). Fin mu over the fleet 18.7 (Archaeopteryx) .. 342 (DC-3 study),
+    K 0.69 .. 0.87; stab mu 4.0 .. 25.3, K 0.38 .. 0.73.
+  - FIN-ROOT TIES (fleetroot's rule; 16-32 a build) and STAB-ROOT TIES (my rule: the stab's root row = the HF/HR/HB nodes at the
+    smallest |z| of the HF nodes; a tie = a member from that row to a node not tagged HF/HR/HB/HTL/HTR; 0-30 a build, 0 on 7 builds -
+    twin booms and the Twin busher floats): certificate caps (fu / fc0 of the damage-on sim made with the cert) up on 0 builds; no tie's
+    cap differs P vs T in either direction (checked to 1e-6 relative on every tie of every build).
+  - DROP RESERVE (fleetroot's ratio: per drop* case the fin root's largest share and the belly's, over OWN caps; and the same over the
+    cert caps): the same P and T on 280 of 280 drop rows. The fin root's share is above the belly's in 99 drop rows (own caps) / 95 (cert
+    caps) - unchanged by T.
+  - MASS: the damage-on sim's totalM with the certificate is the same P / T on 63 of 63 ("caps only"; and no root-tie cap moved).
+  - TOW HOOK: refs.towHook on 1 build of the 63 (Archaeopteryx, node 131; the hook cases pull on nodes 70, 71, 131; no towLineN so the
+    fall-backs: tow 6000 N, winch 1.6 x the weight = 2608 N). Its hook cases govern 62 members: hookSideR 30, hookSideL 28, hookDown 6,
+    hookAhead 2, hookUp 2 (winch30/60/75 none); the most: hookSideR. Its beam 46 2(S0TL)-4(S1BL) (the commit's nose-pod diagonal, if the
+    index is the same) is governed by drop on both (Ft 2.812 kN, Fc 0.885 kN, unchanged). Destroy g 6.17 on both. The LS4 card also carries
+    a hook but is not in keys63.
+
+(2) PC-6/B2-H4 STORMS on T (builds/candidates/pc6_drafting_2026-11-11.json), helper 23's finroot_probe.js unchanged (byte-compared with
+  ci/deform-w4-finroot/finroot_probe.js), node finroot_probe.js storm <file> <run>, one run after another (logs/storm_<run>.log):
+  run   T (peak fin-root tie share, live cert caps)                       master (helper 23)
+  r25   0.4262 (104(VX)-28(TPB), 1.243 s), no break                       0.43
+  r35   0.7987 (104(VX)-28(TPB), 1.047 s), no break                       0.80
+  g43   1.0126 (1.287 s) BREAK: first 105(VX)-28(TPB) tension 1.314 s, 16 ties broken     1.01 break
+  g60   1.0130 (1.240 s) BREAK: first 105(VX)-28(TPB) tension 1.270 s, 16 ties broken     1.01 break
+  The certificate inside each storm run took ~615 s on T (helper 23's master run: 34.7 s); limit 3.8 g. Same outcome as master: the
+  tail gust cases are unconverged on this build (above) so its fin-root caps are those of P.
+
+(3) GATES T vs P: running (T started 14:02:32Z, then P; alone).

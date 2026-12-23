@@ -1,0 +1,1586 @@
+TG_TABLE DONE (probe only): 63 builds; tail gust governs members on 33; fin-root caps up on 0, stab-root caps up on 0; destroy g moved > 10 % on 0; limit g changed on 0; mass: caps only; tow hook on 1 builds, hook cases govern members on 1 (most: hookSideR, 30 members fleet-wide); cert time summed P 5388 s / T 5694 s; cert.unconv P 4 builds / T 4 builds
+CROSS-CHECK P here vs certfix3's P rows (limit, verdict, brokeAt, cert.unconv names, cert key): 63 of 63 the same
+
+== THE VALIDATED SET ==
+builds/archaeopteryx_2026-11-10.json | Archaeopteryx | VALIDATED SET: REAL-FIGURES tests it, Archaeopteryx
+   P: limit 3.8 g | BROKE AT 6.17 g | first beam 243 62(WB)-65(WB) wing/tension | cert 181618 ms | destroy 39344 ms
+   T: limit 3.8 g | BROKE AT 6.17 g | first beam 243 62(WB)-65(WB) wing/tension | cert 242039 ms | destroy 46348 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 58 of 713 members (of them moved by >= 1 kN: 4)
+      beam 61 5(S1BR)-8(S2BL) Fc 0.790 -> 2.275 kN (+188 %) governing drop -> hookSideR
+      beam 60 4(S1BL)-9(S2BR) Fc 0.790 -> 2.275 kN (+188 %) governing drop -> hookSideR
+      beam 53 5(S1BR)-9(S2BR) Fc 1.150 -> 2.515 kN (+119 %) governing dropNoseUp -> hookSideR
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 1 [elevDownDuR kept]
+   cert key: P 49c40f25 / T 63eec815
+   TAIL GUST (T): stab mu 4.01 K 0.379 a 5.41/rad S 1.35 m2; lift increment up +361 N / down -356 N | fin mu 18.66 K 0.685 a 3.57/rad S 1.32 m2 l_t 3.59 m k_z 1.81 m, side gust 10.45 m/s; side-force increment R -1024 N / L +1024 N
+   tail gust governs 4 members (gustFinL 4): 84 18(S4TL)-22(S5TL) fus  Fc gustFinL 0.223 kN | 85 19(S4TR)-23(S5TR) fus  Fc gustFinL 0.223 kN | 588 114(VF)-26(S6TL) tail Ft gustFinL 0.213 kN | 589 114(VF)-27(S6TR) tail Ft gustFinL 0.213 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.147/0.688 -> 0.147/0.688 (cert caps 0.43 -> 0.43); dropNoseUp 0.144/0.687 -> 0.144/0.687 (cert caps 0.42 -> 0.42); dropOne 0.165/0.335 -> 0.165/0.335 (cert caps 0.98 -> 0.98); drop473 0.118/0.200 -> 0.118/0.200 (cert caps 1.18 -> 1.18)
+   mass (damage-on sim with its cert): P 166.143 kg / T 166.143 kg (same)
+   tow hook: refs.towHook [131] (nodes 3, weak link tow 6000 N / winch 2608 N, towLineN None); hook cases govern 62 members (hookSideR 30, hookSideL 28, hookDown 6, hookAhead 2, hookUp 2)
+
+builds/candidates/pa18_floats_chord160.json | build | VALIDATED SET: REAL-FIGURES-3
+   P: limit 3.8 g | BROKE AT 8.05 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 25247 ms | destroy 14340 ms
+   T: limit 3.8 g | BROKE AT 8.05 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 24951 ms | destroy 9344 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 486 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 5920dee6 / T 308479f6
+   TAIL GUST (T): stab mu 9.92 K 0.574 a 4.71/rad S 2.48 m2; lift increment up +1340 N / down -1206 N | fin mu 125.24 K 0.844 a 2.03/rad S 1.06 m2 l_t 4.04 m k_z 1.97 m, side gust 12.87 m/s; side-force increment R -1378 N / L +1334 N
+   tail gust governs 2 members (gustStabDn 2): 399 99(FLD)-103(FLD) gear  Fc gustStabDn 0.000 kN | 451 115(FLD)-117(FLD) gear  Fc gustStabDn 0.000 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.002/0.705 -> 0.002/0.705 (cert caps 0.01 -> 0.01); dropStep 0.081/1.688 -> 0.081/1.688 (cert caps 0.10 -> 0.10); dropOne 0.076/1.723 -> 0.076/1.723 (cert caps 0.08 -> 0.08); dropDriftR 0.147/1.890 -> 0.147/1.890 (cert caps 0.14 -> 0.14); dropDriftL 0.154/1.910 -> 0.154/1.910 (cert caps 0.16 -> 0.16); drop473 0.315/1.905 -> 0.315/1.905 (cert caps 0.19 -> 0.19)
+   mass (damage-on sim with its cert): P 746.033 kg / T 746.033 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json | c172_wipline2350 | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 11.90 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 62108 ms | destroy 82737 ms
+   T: limit 3.8 g | BROKE AT 11.90 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 56177 ms | destroy 76111 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 543 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 2def876f / T 6c87a25f
+   TAIL GUST (T): stab mu 13.84 K 0.636 a 4.82/rad S 2.65 m2; lift increment up +2251 N / down -2681 N | fin mu 77.86 K 0.824 a 1.90/rad S 1.55 m2 l_t 4.73 m k_z 2.08 m, side gust 12.56 m/s; side-force increment R -2188 N / L +2134 N
+   tail gust governs 2 members (gustStabUp 2): 441 107(FLD)-109(FLD) gear  Fc gustStabUp 0.001 kN | 491 121(FLD)-125(FLD) gear  Fc gustStabUp 0.001 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.019/0.070 -> 0.019/0.070 (cert caps 0.26 -> 0.26); dropStep 0.608/0.706 -> 0.608/0.706 (cert caps 0.86 -> 0.86); dropOne 1.362/0.615 -> 1.362/0.615 (cert caps 2.21 -> 2.21); dropDriftR 2.114/0.463 -> 2.114/0.463 (cert caps 4.56 -> 4.56); dropDriftL 2.280/0.451 -> 2.280/0.451 (cert caps 5.05 -> 5.05); drop473 2.076/0.415 -> 2.076/0.415 (cert caps 5.00 -> 5.00)
+   mass (damage-on sim with its cert): P 975.066 kg / T 975.066 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/carbon_cub_ss_skis.json | Carbon Cub SS on skis | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 5.98 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 55367 ms | destroy 13425 ms
+   T: limit 3.8 g | BROKE AT 5.98 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 45535 ms | destroy 13591 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 395 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 9086902b / T 5e93887b
+   TAIL GUST (T): stab mu 8.38 K 0.539 a 4.68/rad S 2.79 m2; lift increment up +1375 N / down -1216 N | fin mu 90.13 K 0.831 a 2.15/rad S 0.98 m2 l_t 4.16 m k_z 1.83 m, side gust 12.67 m/s; side-force increment R -1240 N / L +1197 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.020/0.232 -> 0.020/0.232 (cert caps 0.12 -> 0.12); dropLevel 0.007/0.261 -> 0.007/0.261 (cert caps 0.04 -> 0.04); dropOne 0.020/0.238 -> 0.020/0.238 (cert caps 0.12 -> 0.12); drop473 0.014/0.159 -> 0.014/0.159 (cert caps 0.17 -> 0.17)
+   mass (damage-on sim with its cert): P 609.282 kg / T 609.282 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/carbon_cub_ss_pod.json | Carbon Cub SS with the belly pod | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 5.99 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 57295 ms | destroy 12608 ms
+   T: limit 3.8 g | BROKE AT 5.99 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 58123 ms | destroy 13334 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 417 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P a1cfc1a9 / T 7a642ab9
+   TAIL GUST (T): stab mu 7.90 K 0.527 a 4.68/rad S 2.79 m2; lift increment up +1313 N / down -1159 N | fin mu 84.90 K 0.828 a 2.15/rad S 0.98 m2 l_t 4.15 m k_z 1.82 m, side gust 12.62 m/s; side-force increment R -1214 N / L +1168 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.019/0.219 -> 0.019/0.219 (cert caps 0.12 -> 0.12); dropLevel 0.009/0.219 -> 0.009/0.219 (cert caps 0.06 -> 0.06); dropOne 0.021/0.183 -> 0.021/0.183 (cert caps 0.16 -> 0.16); drop473 0.015/0.142 -> 0.015/0.142 (cert caps 0.18 -> 0.18)
+   mass (damage-on sim with its cert): P 574.378 kg / T 574.378 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/cessna172r_2026-11-08.json | Cessna 172 | VALIDATED SET: LB.VALIDATED metal
+   P: limit 3.8 g | BROKE AT 6.50 g | first beam 143 38(WR)-10(S2TL) wing/tension | cert 73621 ms | destroy 23775 ms
+   T: limit 3.8 g | BROKE AT 6.50 g | first beam 143 38(WR)-10(S2TL) wing/tension | cert 69639 ms | destroy 27935 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 1 of 495 members (of them moved by >= 1 kN: 0)
+      beam 464 106(VF)-111(VR) Ft 0.049 -> 0.060 kN (+21 %) governing flownRud -> gustFinR
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P a0c135ea / T 4248b5fa
+   TAIL GUST (T): stab mu 14.92 K 0.649 a 4.81/rad S 3.18 m2; lift increment up +2616 N / down -2188 N | fin mu 61.09 K 0.810 a 2.75/rad S 1.49 m2 l_t 4.60 m k_z 1.77 m, side gust 12.34 m/s; side-force increment R -2605 N / L +2572 N
+   tail gust governs 1 members (gustFinR 1): 464 106(VF)-111(VR) tail Ft gustFinR 0.060 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.062/0.042 -> 0.062/0.042 (cert caps 1.23 -> 1.23); dropNoseUp 0.064/0.051 -> 0.064/0.051 (cert caps 1.16 -> 1.16); dropOne 0.066/0.040 -> 0.066/0.040 (cert caps 0.85 -> 0.85); drop473 0.023/0.032 -> 0.023/0.032 (cert caps 0.58 -> 0.58)
+   mass (damage-on sim with its cert): P 1069.480 kg / T 1069.480 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json | cessna172 | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 6.22 g | first beam 196 1(S0BR)-47(WB) wing/tension | cert 74661 ms | destroy 31373 ms
+   T: limit 3.8 g | BROKE AT 6.22 g | first beam 196 1(S0BR)-47(WB) wing/tension | cert 63902 ms | destroy 26464 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 467 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 1 [pullA kept]
+   cert key: P f9674bd9 / T 823648a9
+   TAIL GUST (T): stab mu 13.47 K 0.631 a 4.80/rad S 3.11 m2; lift increment up +2416 N / down -2071 N | fin mu 68.46 K 0.817 a 1.99/rad S 1.46 m2 l_t 4.77 m k_z 1.90 m, side gust 12.45 m/s; side-force increment R -2049 N / L +1998 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.023/0.037 -> 0.023/0.037 (cert caps 0.62 -> 0.62); dropNoseUp 0.022/0.043 -> 0.022/0.043 (cert caps 0.52 -> 0.52); dropOne 0.029/0.055 -> 0.029/0.055 (cert caps 0.52 -> 0.52); drop473 0.017/0.029 -> 0.017/0.029 (cert caps 0.61 -> 0.61)
+   mass (damage-on sim with its cert): P 978.700 kg / T 978.700 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/c172r_wipline2350_landprop_2026-10-20.json | cessna172r wipline2350 landprop | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 9.33 g | first beam 140 38(WR)-6(S1TL) wing/tension | cert 64637 ms | destroy 63373 ms
+   T: limit 3.8 g | BROKE AT 9.33 g | first beam 140 38(WR)-6(S1TL) wing/tension | cert 62820 ms | destroy 42399 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 558 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 1 [pullDq kept]
+   cert key: P 11926eb1 / T b7f06401
+   TAIL GUST (T): stab mu 15.44 K 0.655 a 4.80/rad S 3.11 m2; lift increment up +2637 N / down -2270 N | fin mu 90.93 K 0.832 a 1.90/rad S 1.55 m2 l_t 4.70 m k_z 2.09 m, side gust 12.67 m/s; side-force increment R -2230 N / L +2180 N
+   tail gust governs 12 members (gustStabDn 12): 454 110(FLD)-113(FLD) gear  Fc gustStabDn 0.000 kN | 456 108(FLK)-113(FLD) gear  Fc gustStabDn 0.000 kN | 457 109(FLD)-113(FLD) gear  Fc gustStabDn 0.000 kN | 477 117(FLK)-122(FLD) gear  Fc gustStabDn 0.000 kN | 480 108(FLK)-109(FLD) gear  Fc gustStabDn 0.000 kN | 492 120(FLK)-121(FLD) gear  Fc gustStabDn 0.000 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.017/0.058 -> 0.017/0.058 (cert caps 0.30 -> 0.30); dropStep 4.287/0.205 -> 4.287/0.205 (cert caps 20.30 -> 20.30); dropOne 4.048/0.208 -> 4.048/0.208 (cert caps 17.70 -> 17.70); dropDriftR 2.853/0.186 -> 2.853/0.186 (cert caps 10.00 -> 10.00); dropDriftL 2.789/0.186 -> 2.789/0.186 (cert caps 9.93 -> 9.93); drop473 3.306/0.386 -> 3.306/0.386 (cert caps 8.56 -> 8.56)
+   mass (damage-on sim with its cert): P 1121.824 kg / T 1121.824 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json | cessna172r wipline2350 stcprop | VALIDATED SET: REAL-FIGURES' c172rf until the floats V2 lands - the user 12 Nov
+   P: limit 3.8 g | BROKE UP | first beam 140 38(WR)-6(S1TL) wing/tension | cert 41341 ms | destroy 90659 ms
+   T: limit 3.8 g | BROKE UP | first beam 140 38(WR)-6(S1TL) wing/tension | cert 64128 ms | destroy 132656 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 558 members (of them moved by >= 1 kN: 0)
+   destroy g move: - (BROKE UP / BROKE UP); limit g same
+   T load-stepped cases: 2 [elevDownDuL kept; elevDownDuR kept]
+   cert key: P beb36b4d / T a4effdd
+   TAIL GUST (T): stab mu 15.47 K 0.655 a 4.80/rad S 3.11 m2; lift increment up +2541 N / down -2188 N | fin mu 90.96 K 0.832 a 1.90/rad S 1.55 m2 l_t 4.71 m k_z 2.09 m, side gust 12.67 m/s; side-force increment R -2090 N / L +2052 N
+   tail gust governs 12 members (gustStabDn 12): 452 108(FLK)-111(FLK) gear  Fc gustStabDn 0.000 kN | 454 110(FLD)-113(FLD) gear  Fc gustStabDn 0.000 kN | 457 109(FLD)-113(FLD) gear  Fc gustStabDn 0.000 kN | 459 111(FLK)-114(FLK) gear  Fc gustStabDn 0.000 kN | 480 108(FLK)-109(FLD) gear  Fc gustStabDn 0.000 kN | 492 120(FLK)-121(FLD) gear  Fc gustStabDn 0.000 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.017/0.058 -> 0.017/0.058 (cert caps 0.28 -> 0.28); dropStep 4.276/0.205 -> 4.276/0.205 (cert caps 19.98 -> 19.98); dropOne 4.035/0.209 -> 4.035/0.209 (cert caps 17.66 -> 17.66); dropDriftR 2.852/0.186 -> 2.852/0.186 (cert caps 9.67 -> 9.67); dropDriftL 2.765/0.186 -> 2.765/0.186 (cert caps 9.63 -> 9.63); drop473 3.468/0.353 -> 3.468/0.353 (cert caps 9.42 -> 9.42)
+   mass (damage-on sim with its cert): P 1124.400 kg / T 1124.400 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+bugReports/cessnaFloatsWOrks.json | cessnaFloatsWOrks | VALIDATED SET: LB.VALIDATED floats
+   P: limit 3.8 g | SIM DIVERGED | first beam 163 5(S1BR)-39(WF) wing/tension | cert 56962 ms | destroy 92495 ms
+   T: limit 3.8 g | SIM DIVERGED | first beam 163 5(S1BR)-39(WF) wing/tension | cert 62739 ms | destroy 85536 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 543 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 8e5a2875 / T 429557a5
+   TAIL GUST (T): stab mu 13.51 K 0.632 a 4.82/rad S 2.65 m2; lift increment up +2211 N / down -2609 N | fin mu 73.25 K 0.821 a 1.90/rad S 1.55 m2 l_t 4.78 m k_z 2.07 m, side gust 12.51 m/s; side-force increment R -2162 N / L +2107 N
+   tail gust governs 2 members (gustStabUp 2): 448 110(FLD)-112(FLD) gear  Fc gustStabUp 0.000 kN | 498 124(FLD)-128(FLD) gear  Fc gustStabUp 0.000 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.026/0.068 -> 0.026/0.068 (cert caps 0.38 -> 0.38); dropStep 0.032/0.071 -> 0.032/0.071 (cert caps 0.45 -> 0.45); dropOne 0.032/0.072 -> 0.032/0.072 (cert caps 0.45 -> 0.45); dropDriftR 0.064/0.174 -> 0.064/0.174 (cert caps 0.37 -> 0.37); dropDriftL 0.067/0.174 -> 0.067/0.174 (cert caps 0.38 -> 0.38); drop473 0.029/0.059 -> 0.029/0.059 (cert caps 0.48 -> 0.48)
+   mass (damage-on sim with its cert): P 951.334 kg / T 951.334 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/cub_2026-09-20.json | Client Cub | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 40348 ms | destroy 9607 ms
+   T: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 35456 ms | destroy 9676 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 4 of 404 members (of them moved by >= 1 kN: 0)
+      beam 343 89(VR)-91(VX) Fc 0.007 -> 0.009 kN (+23 %) governing flownRud -> gustFinR
+      beam 342 90(VX)-89(VR) Fc 0.007 -> 0.009 kN (+23 %) governing flownRud -> gustFinR
+      beam 333 81(VR)-83(VX) Fc 0.009 -> 0.010 kN (+13 %) governing flownRud -> gustFinL
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P eafb063 / T 2a9854b3
+   TAIL GUST (T): stab mu 5.75 K 0.458 a 4.64/rad S 2.48 m2; lift increment up +807 N / down -717 N | fin mu 86.26 K 0.829 a 2.15/rad S 0.98 m2 l_t 4.12 m k_z 2.00 m, side gust 12.63 m/s; side-force increment R -1015 N / L +993 N
+   tail gust governs 4 members (gustFinL 2, gustFinR 2): 332 82(VX)-81(VR) tail  Fc gustFinL 0.010 kN | 333 81(VR)-83(VX) tail  Fc gustFinL 0.010 kN | 342 90(VX)-89(VR) tail  Fc gustFinR 0.009 kN | 343 89(VR)-91(VX) tail  Fc gustFinR 0.009 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.009/0.248 -> 0.009/0.248 (cert caps 0.05 -> 0.05); dropLevel 0.004/0.194 -> 0.004/0.194 (cert caps 0.02 -> 0.02); dropOne 0.009/0.233 -> 0.009/0.233 (cert caps 0.05 -> 0.05); drop473 0.007/0.149 -> 0.007/0.149 (cert caps 0.08 -> 0.08)
+   mass (damage-on sim with its cert): P 477.299 kg / T 477.299 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/jodel_2026-09-20_corrected.json | jodelD112 | VALIDATED SET: LB.VALIDATED jodel
+   P: limit 3.8 g | BROKE AT 6.08 g | first beam 191 47(WB)-39(WF) wing/tension | cert 45762 ms | destroy 15984 ms
+   T: limit 3.8 g | BROKE AT 6.08 g | first beam 191 47(WB)-39(WF) wing/tension | cert 78950 ms | destroy 29456 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 502 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 12d977dd / T 15daabcd
+   TAIL GUST (T): stab mu 7.90 K 0.527 a 4.26/rad S 2.21 m2; lift increment up +534 N / down -705 N | fin mu 80.12 K 0.825 a 2.20/rad S 1.03 m2 l_t 3.41 m k_z 1.66 m, side gust 12.58 m/s; side-force increment R -1203 N / L +1169 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.034/0.012 -> 0.034/0.012 (cert caps 2.79 -> 2.79); dropLevel 0.025/0.023 -> 0.025/0.023 (cert caps 1.09 -> 1.09); dropOne 0.037/0.021 -> 0.037/0.021 (cert caps 1.74 -> 1.74); drop473 0.028/0.013 -> 0.028/0.013 (cert caps 2.16 -> 2.16)
+   mass (damage-on sim with its cert): P 469.732 kg / T 469.732 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/jodel_geo.json | jodelD112 | VALIDATED SET: REAL-FIGURES: the D.112 wing
+   P: limit 3.8 g | BROKE AT 6.07 g | first beam 191 47(WB)-39(WF) wing/tension | cert 86918 ms | destroy 28458 ms
+   T: limit 3.8 g | BROKE AT 6.07 g | first beam 191 47(WB)-39(WF) wing/tension | cert 71747 ms | destroy 25348 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 502 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 1718ab9b / T eb12802b
+   TAIL GUST (T): stab mu 8.58 K 0.544 a 4.31/rad S 2.21 m2; lift increment up +600 N / down -790 N | fin mu 69.34 K 0.818 a 2.20/rad S 1.03 m2 l_t 3.65 m k_z 1.67 m, side gust 12.46 m/s; side-force increment R -1218 N / L +1186 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.034/0.027 -> 0.034/0.027 (cert caps 1.27 -> 1.27); dropLevel 0.022/0.048 -> 0.022/0.048 (cert caps 0.45 -> 0.45); dropOne 0.039/0.030 -> 0.039/0.030 (cert caps 1.28 -> 1.28); drop473 0.027/0.016 -> 0.027/0.016 (cert caps 1.72 -> 1.72)
+   mass (damage-on sim with its cert): P 463.500 kg / T 463.500 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/composite_jodel_2026-10-07.json | JodelGlass | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 6.10 g | first beam 189 48(WB)-49(WB) wing/tension | cert 50947 ms | destroy 18874 ms
+   T: limit 3.8 g | BROKE AT 6.10 g | first beam 189 48(WB)-49(WB) wing/tension | cert 48877 ms | destroy 17248 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 502 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 502081f8 / T 46670f28
+   TAIL GUST (T): stab mu 8.24 K 0.536 a 4.26/rad S 2.21 m2; lift increment up +542 N / down -712 N | fin mu 82.69 K 0.827 a 2.20/rad S 1.03 m2 l_t 3.41 m k_z 1.65 m, side gust 12.60 m/s; side-force increment R -1202 N / L +1168 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.068/0.016 -> 0.068/0.016 (cert caps 4.13 -> 4.13); dropLevel 0.062/0.018 -> 0.062/0.018 (cert caps 3.49 -> 3.49); dropOne 0.078/0.012 -> 0.078/0.012 (cert caps 6.59 -> 6.59); drop473 0.058/0.010 -> 0.058/0.010 (cert caps 5.64 -> 5.64)
+   mass (damage-on sim with its cert): P 490.077 kg / T 490.077 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/cool_heads_out_cub.json | NewCub | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 35375 ms | destroy 4418 ms
+   T: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 24039 ms | destroy 4848 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 380 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 1 [elevDownD kept]
+   cert key: P f434466a / T cd91813a
+   TAIL GUST (T): stab mu 5.44 K 0.446 a 4.64/rad S 1.77 m2; lift increment up +473 N / down -423 N | fin mu 80.86 K 0.826 a 2.15/rad S 0.98 m2 l_t 4.13 m k_z 1.99 m, side gust 12.59 m/s; side-force increment R -982 N / L +967 N
+   tail gust governs 2 members (gustStabDn 2): 352 73(FIN)-84(VX) tail  Fc gustStabDn 0.000 kN | 353 73(FIN)-85(VX) tail  Fc gustStabDn 0.000 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.009/0.260 -> 0.009/0.260 (cert caps 0.05 -> 0.05); dropLevel 0.004/0.218 -> 0.004/0.218 (cert caps 0.02 -> 0.02); dropOne 0.009/0.214 -> 0.009/0.214 (cert caps 0.05 -> 0.05); drop473 0.007/0.148 -> 0.007/0.148 (cert caps 0.09 -> 0.09)
+   mass (damage-on sim with its cert): P 451.254 kg / T 451.254 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/pc6_skis.json | PC-6 on wheel-skis | VALIDATED SET: PC-6
+   P: limit 3.8 g | BROKE AT 6.25 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 417324 ms | destroy 18907 ms
+   T: limit 3.8 g | BROKE AT 6.25 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 464019 ms | destroy 23575 ms
+   P cert.unconv: 25 [pullA conv 0.1000 res 0.977 it 360; pullD conv 0.1000 res 0.978 it 360; negC conv 0.1000 res 0.977 it 360; pullAq conv 0.1000 res 0.917 it 360; pullDq conv 0.1000 res 0.954 it 360; rollR conv 0.1000 res 0.952 it 360; rollL conv 0.1000 res 0.952 it 360; flapF conv 0.1000 res 0.945 it 360; elevUpD conv 0.1000 res 0.988 it 360; elevUpDuL conv 0.1000 res 0.987 it 360; elevUpDuR conv 0.1000 res 0.987 it 360; elevDownD conv 0.1000 res 0.992 it 360; elevDownDuL conv 0.1000 res 0.991 it 360; elevDownDuR conv 0.1000 res 0.991 it 360; rudRA conv 0.1000 res 0.966 it 360; rudLA conv 0.1000 res 0.959 it 360; impactNose conv 0.1000 res 0.984 it 360; impactNoseL conv 0.1000 res 0.984 it 360; impactNoseR conv 0.1000 res 0.984 it 360; gSideR conv 0.1000 res 0.00185 it 1194; gSideL conv 0.1000 res 0.00185 it 1194; gBrake conv 0.1000 res 0.933 it 360; gTailObs conv 0.1000 res 0.996 it 360; gTailSideR conv 0.1000 res 0.992 it 360; gTailSideL conv 0.1000 res 0.992 it 360]
+   T cert.unconv: 29 [pullA conv 0.1000 res 0.977 it 360; pullD conv 0.1000 res 0.978 it 360; negC conv 0.1000 res 0.977 it 360; pullAq conv 0.1000 res 0.917 it 360; pullDq conv 0.1000 res 0.954 it 360; rollR conv 0.1000 res 0.952 it 360; rollL conv 0.1000 res 0.952 it 360; flapF conv 0.1000 res 0.945 it 360; elevUpD conv 0.1000 res 0.988 it 360; elevUpDuL conv 0.1000 res 0.987 it 360; elevUpDuR conv 0.1000 res 0.987 it 360; elevDownD conv 0.1000 res 0.992 it 360; elevDownDuL conv 0.1000 res 0.991 it 360; elevDownDuR conv 0.1000 res 0.991 it 360; rudRA conv 0.1000 res 0.966 it 360; rudLA conv 0.1000 res 0.959 it 360; gustStabUp conv 0.1000 res 1.21 it 360; gustStabDn conv 0.1000 res 0.836 it 540; gustFinR conv 0.1000 res 1.13 it 360; gustFinL conv 0.1000 res 0.839 it 540; impactNose conv 0.1000 res 0.984 it 360; impactNoseL conv 0.1000 res 0.984 it 360; impactNoseR conv 0.1000 res 0.984 it 360; gSideR conv 0.1000 res 0.00185 it 1194; gSideL conv 0.1000 res 0.00185 it 1194; gBrake conv 0.1000 res 0.933 it 360; gTailObs conv 0.1000 res 0.996 it 360; gTailSideR conv 0.1000 res 0.992 it 360; gTailSideL conv 0.1000 res 0.992 it 360]
+   envelopes moved > 10 %: 0 of 526 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 29 [pullA kept; pullD kept; negC kept; pullAq kept; pullDq kept; rollR kept; rollL kept; flapF kept; elevUpD kept; elevUpDuL kept; elevUpDuR kept; elevDownD kept; elevDownDuL kept; elevDownDuR kept; rudRA kept; rudLA kept; gustStabUp kept; gustStabDn kept; gustFinR kept; gustFinL kept; impactNose kept; impactNoseL kept; impactNoseR kept; gSideR kept; gSideL kept; gBrake kept; gTailObs kept; gTailSideR kept; gTailSideL kept]
+   cert key: P 5501c71b / T dd7b6a8b
+   TAIL GUST (T): stab mu 8.32 K 0.538 a 4.95/rad S 5.95 m2; lift increment up +4154 N / down -3811 N | fin mu 106.49 K 0.838 a 3.12/rad S 2.50 m2 l_t 5.06 m k_z 3.29 m, side gust 12.78 m/s; side-force increment R -4780 N / L +4736 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.354/0.216 -> 0.354/0.216 (cert caps 1.00 -> 1.00); dropLevel 0.384/0.169 -> 0.384/0.169 (cert caps 1.54 -> 1.54); dropOne 0.223/0.086 -> 0.223/0.086 (cert caps 1.63 -> 1.63); drop473 0.188/0.096 -> 0.188/0.096 (cert caps 1.32 -> 1.32)
+   mass (damage-on sim with its cert): P 1460.245 kg / T 1460.245 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/pc6_floats_2026-11-13.json | PC-6 Turbo Porter on Wipline 6100 amphibians | VALIDATED SET: REAL-FIGURES pending, PC-6
+   P: limit 3.8 g | BROKE AT 6.29 g | first beam 163 5(S1BR)-39(WF) wing/tension | cert 78931 ms | destroy 36859 ms
+   T: limit 3.8 g | BROKE AT 6.29 g | first beam 163 5(S1BR)-39(WF) wing/tension | cert 87310 ms | destroy 45187 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 2 of 617 members (of them moved by >= 1 kN: 0)
+      beam 585 138(FLK)-139(FLD) Fc 0.000 -> 0.010 kN (from 0) governing flownRud -> gustStabUp
+      beam 527 121(FLK)-123(FLD) Fc 0.000 -> 0.010 kN (from 0) governing flownRud -> gustStabUp
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 2c4006ed / T 4c34b4dd
+   TAIL GUST (T): stab mu 11.97 K 0.610 a 4.95/rad S 5.95 m2; lift increment up +5371 N / down -4929 N | fin mu 92.53 K 0.832 a 2.65/rad S 3.20 m2 l_t 5.00 m k_z 2.98 m, side gust 12.68 m/s; side-force increment R -6131 N / L +6013 N
+   tail gust governs 2 members (gustStabUp 2): 527 121(FLK)-123(FLD) gear  Fc gustStabUp 0.010 kN | 585 138(FLK)-139(FLD) gear  Fc gustStabUp 0.010 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.259/0.407 -> 0.259/0.407 (cert caps 0.86 -> 0.86); dropStep 0.273/0.184 -> 0.273/0.184 (cert caps 1.57 -> 1.57); dropOne 0.166/0.135 -> 0.166/0.135 (cert caps 1.08 -> 1.08); dropDriftR 0.606/0.216 -> 0.606/0.216 (cert caps 1.72 -> 1.72); dropDriftL 0.609/0.217 -> 0.609/0.217 (cert caps 1.71 -> 1.71); drop473 0.248/0.140 -> 0.248/0.140 (cert caps 1.82 -> 1.82)
+   mass (damage-on sim with its cert): P 2100.972 kg / T 2100.972 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/pc6_drafting_2026-11-11.json | PC-6/B2-H4 | VALIDATED SET: REAL-FIGURES pending, PC-6
+   P: limit 3.8 g | BROKE AT 6.15 g | first beam 163 5(S1BR)-39(WF) wing/tension | cert 404335 ms | destroy 23356 ms
+   T: limit 3.8 g | BROKE AT 6.15 g | first beam 163 5(S1BR)-39(WF) wing/tension | cert 464096 ms | destroy 21908 ms
+   P cert.unconv: 25 [pullA conv 0.1000 res 0.976 it 360; pullD conv 0.1000 res 0.977 it 360; negC conv 0.1000 res 0.975 it 360; pullAq conv 0.1000 res 0.921 it 360; pullDq conv 0.1000 res 0.958 it 360; rollR conv 0.1000 res 0.964 it 360; rollL conv 0.1000 res 0.964 it 360; flapF conv 0.1000 res 1.02 it 360; elevUpD conv 0.1000 res 0.989 it 360; elevUpDuL conv 0.1000 res 0.988 it 360; elevUpDuR conv 0.1000 res 0.988 it 360; elevDownD conv 0.1000 res 0.985 it 360; elevDownDuL conv 0.1000 res 0.992 it 360; elevDownDuR conv 0.1000 res 0.992 it 360; rudRA conv 0.1000 res 0.964 it 360; rudLA conv 0.1000 res 0.956 it 360; impactNose conv 0.1000 res 0.985 it 360; impactNoseL conv 0.1000 res 0.985 it 360; impactNoseR conv 0.1000 res 0.985 it 360; gSideR conv 0.1000 res 0.00168 it 1260; gSideL conv 0.1000 res 0.00168 it 1260; gBrake conv 0.1000 res 0.936 it 360; gTailObs conv 0.1000 res 0.997 it 360; gTailSideR conv 0.1000 res 0.994 it 360; gTailSideL conv 0.1000 res 0.994 it 360]
+   T cert.unconv: 29 [pullA conv 0.1000 res 0.976 it 360; pullD conv 0.1000 res 0.977 it 360; negC conv 0.1000 res 0.975 it 360; pullAq conv 0.1000 res 0.921 it 360; pullDq conv 0.1000 res 0.958 it 360; rollR conv 0.1000 res 0.964 it 360; rollL conv 0.1000 res 0.964 it 360; flapF conv 0.1000 res 1.02 it 360; elevUpD conv 0.1000 res 0.989 it 360; elevUpDuL conv 0.1000 res 0.988 it 360; elevUpDuR conv 0.1000 res 0.988 it 360; elevDownD conv 0.1000 res 0.985 it 360; elevDownDuL conv 0.1000 res 0.992 it 360; elevDownDuR conv 0.1000 res 0.992 it 360; rudRA conv 0.1000 res 0.964 it 360; rudLA conv 0.1000 res 0.956 it 360; gustStabUp conv 0.1000 res 1.45 it 360; gustStabDn conv 0.1000 res 0.845 it 540; gustFinR conv 0.1000 res 1.35 it 360; gustFinL conv 0.1000 res 0.838 it 540; impactNose conv 0.1000 res 0.985 it 360; impactNoseL conv 0.1000 res 0.985 it 360; impactNoseR conv 0.1000 res 0.985 it 360; gSideR conv 0.1000 res 0.00168 it 1260; gSideL conv 0.1000 res 0.00168 it 1260; gBrake conv 0.1000 res 0.936 it 360; gTailObs conv 0.1000 res 0.997 it 360; gTailSideR conv 0.1000 res 0.994 it 360; gTailSideL conv 0.1000 res 0.994 it 360]
+   envelopes moved > 10 %: 0 of 517 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 29 [pullA kept; pullD kept; negC kept; pullAq kept; pullDq kept; rollR kept; rollL kept; flapF kept; elevUpD kept; elevUpDuL kept; elevUpDuR kept; elevDownD kept; elevDownDuL kept; elevDownDuR kept; rudRA kept; rudLA kept; gustStabUp kept; gustStabDn kept; gustFinR kept; gustFinL kept; impactNose kept; impactNoseL kept; impactNoseR kept; gSideR kept; gSideL kept; gBrake kept; gTailObs kept; gTailSideR kept; gTailSideL kept]
+   cert key: P fce601f0 / T 43e14240
+   TAIL GUST (T): stab mu 9.64 K 0.568 a 4.95/rad S 5.95 m2; lift increment up +4611 N / down -4233 N | fin mu 117.16 K 0.842 a 3.12/rad S 2.50 m2 l_t 4.88 m k_z 3.09 m, side gust 12.83 m/s; side-force increment R -5054 N / L +4945 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.144/0.233 -> 0.144/0.233 (cert caps 0.87 -> 0.87); dropLevel 0.170/0.122 -> 0.170/0.122 (cert caps 1.58 -> 1.58); dropOne 0.236/0.156 -> 0.236/0.156 (cert caps 1.83 -> 1.83); drop473 0.123/0.075 -> 0.123/0.075 (cert caps 1.46 -> 1.46)
+   mass (damage-on sim with its cert): P 1691.988 kg / T 1691.988 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/cub_2026-09-20_corrected.json | piperCub | VALIDATED SET: LB.VALIDATED cub
+   P: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 23112 ms | destroy 5813 ms
+   T: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 26093 ms | destroy 6589 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 4 of 404 members (of them moved by >= 1 kN: 0)
+      beam 343 89(VR)-91(VX) Fc 0.007 -> 0.009 kN (+23 %) governing flownRud -> gustFinR
+      beam 342 90(VX)-89(VR) Fc 0.007 -> 0.009 kN (+23 %) governing flownRud -> gustFinR
+      beam 333 81(VR)-83(VX) Fc 0.009 -> 0.010 kN (+13 %) governing flownRud -> gustFinL
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P eafb063 / T 2a9854b3
+   TAIL GUST (T): stab mu 5.75 K 0.458 a 4.64/rad S 2.48 m2; lift increment up +807 N / down -717 N | fin mu 86.26 K 0.829 a 2.15/rad S 0.98 m2 l_t 4.12 m k_z 2.00 m, side gust 12.63 m/s; side-force increment R -1015 N / L +993 N
+   tail gust governs 4 members (gustFinL 2, gustFinR 2): 332 82(VX)-81(VR) tail  Fc gustFinL 0.010 kN | 333 81(VR)-83(VX) tail  Fc gustFinL 0.010 kN | 342 90(VX)-89(VR) tail  Fc gustFinR 0.009 kN | 343 89(VR)-91(VX) tail  Fc gustFinR 0.009 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.009/0.248 -> 0.009/0.248 (cert caps 0.05 -> 0.05); dropLevel 0.004/0.194 -> 0.004/0.194 (cert caps 0.02 -> 0.02); dropOne 0.009/0.233 -> 0.009/0.233 (cert caps 0.05 -> 0.05); drop473 0.007/0.149 -> 0.007/0.149 (cert caps 0.08 -> 0.08)
+   mass (damage-on sim with its cert): P 477.299 kg / T 477.299 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/cub_chord160.json | piperCub | VALIDATED SET: REAL-FIGURES-3
+   P: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 42424 ms | destroy 9996 ms
+   T: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 37439 ms | destroy 9211 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 404 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 13858fac / T 16d109fc
+   TAIL GUST (T): stab mu 6.33 K 0.479 a 4.71/rad S 2.48 m2; lift increment up +889 N / down -798 N | fin mu 84.89 K 0.828 a 2.15/rad S 0.98 m2 l_t 4.12 m k_z 1.99 m, side gust 12.62 m/s; side-force increment R -1037 N / L +1009 N
+   tail gust governs 4 members (gustFinL 4): 332 82(VX)-81(VR) tail  Fc gustFinL 0.009 kN | 333 81(VR)-83(VX) tail  Fc gustFinL 0.009 kN | 342 90(VX)-89(VR) tail  Fc gustFinL 0.008 kN | 343 89(VR)-91(VX) tail  Fc gustFinL 0.008 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.009/0.242 -> 0.009/0.242 (cert caps 0.05 -> 0.05); dropLevel 0.004/0.183 -> 0.004/0.183 (cert caps 0.03 -> 0.03); dropOne 0.009/0.227 -> 0.009/0.227 (cert caps 0.05 -> 0.05); drop473 0.007/0.147 -> 0.007/0.147 (cert caps 0.07 -> 0.07)
+   mass (damage-on sim with its cert): P 475.905 kg / T 475.905 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/cub_quadwin_2026-10.json | piperCub - quad rear window (WINDOWS-FREE) | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 29477 ms | destroy 9801 ms
+   T: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 40947 ms | destroy 9710 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 4 of 404 members (of them moved by >= 1 kN: 0)
+      beam 343 89(VR)-91(VX) Fc 0.007 -> 0.009 kN (+24 %) governing flownRud -> gustFinR
+      beam 342 90(VX)-89(VR) Fc 0.007 -> 0.009 kN (+24 %) governing flownRud -> gustFinR
+      beam 333 81(VR)-83(VX) Fc 0.009 -> 0.010 kN (+13 %) governing flownRud -> gustFinL
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 3e12b1cc / T 5730649c
+   TAIL GUST (T): stab mu 5.77 K 0.459 a 4.64/rad S 2.48 m2; lift increment up +809 N / down -719 N | fin mu 86.57 K 0.829 a 2.15/rad S 0.98 m2 l_t 4.12 m k_z 2.00 m, side gust 12.64 m/s; side-force increment R -1016 N / L +994 N
+   tail gust governs 4 members (gustFinL 2, gustFinR 2): 332 82(VX)-81(VR) tail  Fc gustFinL 0.010 kN | 333 81(VR)-83(VX) tail  Fc gustFinL 0.010 kN | 342 90(VX)-89(VR) tail  Fc gustFinR 0.009 kN | 343 89(VR)-91(VX) tail  Fc gustFinR 0.009 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.009/0.248 -> 0.009/0.248 (cert caps 0.05 -> 0.05); dropLevel 0.004/0.193 -> 0.004/0.193 (cert caps 0.02 -> 0.02); dropOne 0.009/0.230 -> 0.009/0.230 (cert caps 0.05 -> 0.05); drop473 0.007/0.148 -> 0.007/0.148 (cert caps 0.07 -> 0.07)
+   mass (damage-on sim with its cert): P 478.998 kg / T 478.998 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/stol_cub_kit.json | piperCub STOL | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 24468 ms | destroy 4848 ms
+   T: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 31018 ms | destroy 7413 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 404 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 40b72a8b / T 3d5eec7b
+   TAIL GUST (T): stab mu 5.75 K 0.458 a 4.61/rad S 2.48 m2; lift increment up +795 N / down -703 N | fin mu 96.99 K 0.834 a 2.15/rad S 0.98 m2 l_t 4.11 m k_z 2.08 m, side gust 12.72 m/s; side-force increment R -1000 N / L +985 N
+   tail gust governs 2 members (gustFinL 2): 332 82(VX)-81(VR) tail  Fc gustFinL 0.010 kN | 333 81(VR)-83(VX) tail  Fc gustFinL 0.010 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.010/0.284 -> 0.010/0.284 (cert caps 0.05 -> 0.05); dropLevel 0.006/0.173 -> 0.006/0.173 (cert caps 0.04 -> 0.04); dropOne 0.009/0.217 -> 0.009/0.217 (cert caps 0.05 -> 0.05); drop473 0.008/0.135 -> 0.008/0.135 (cert caps 0.07 -> 0.07)
+   mass (damage-on sim with its cert): P 495.103 kg / T 495.103 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/ruckus_2026-11-09.json | Ruckus | VALIDATED SET: REAL-FIGURES (the user 12 Nov
+   P: limit 3.8 g | BROKE AT 6.20 g | first beam 160 46(JS)-43(WR) wing/tension | cert 50607 ms | destroy 8146 ms
+   T: limit 3.8 g | BROKE AT 6.20 g | first beam 160 46(JS)-43(WR) wing/tension | cert 46093 ms | destroy 10459 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 2 of 383 members (of them moved by >= 1 kN: 0)
+      beam 85 19(S4TR)-23(S5TR) Fc 0.104 -> 0.125 kN (+20 %) governing flownElev -> gustFinR
+      beam 84 18(S4TL)-22(S5TL) Fc 0.104 -> 0.125 kN (+20 %) governing flownElev -> gustFinR
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 2 [elevUpD kept; elevDownD kept]
+   cert key: P 24823c96 / T 55511f06
+   TAIL GUST (T): stab mu 7.28 K 0.509 a 4.66/rad S 2.41 m2; lift increment up +903 N / down -764 N | fin mu 84.70 K 0.828 a 2.78/rad S 0.69 m2 l_t 3.14 m k_z 1.50 m, side gust 12.62 m/s; side-force increment R -694 N / L +816 N
+   tail gust governs 2 members (gustFinR 2): 84 18(S4TL)-22(S5TL) fus  Fc gustFinR 0.125 kN | 85 19(S4TR)-23(S5TR) fus  Fc gustFinR 0.125 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.016/0.054 -> 0.016/0.054 (cert caps 0.29 -> 0.29); dropLevel 0.015/0.063 -> 0.015/0.063 (cert caps 0.24 -> 0.24); dropOne 0.014/0.069 -> 0.014/0.069 (cert caps 0.20 -> 0.20); drop473 0.007/0.037 -> 0.007/0.037 (cert caps 0.19 -> 0.19)
+   mass (damage-on sim with its cert): P 309.222 kg / T 309.222 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/ruckus_std_2026-11-09.json | Ruckus (standard) | VALIDATED SET: REAL-FIGURES (the user 12 Nov
+   P: limit 3.8 g | BROKE AT 6.21 g | first beam 160 46(JS)-43(WR) wing/tension | cert 58536 ms | destroy 15210 ms
+   T: limit 3.8 g | BROKE AT 6.21 g | first beam 160 46(JS)-43(WR) wing/tension | cert 67197 ms | destroy 13829 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 2 of 383 members (of them moved by >= 1 kN: 0)
+      beam 85 19(S4TR)-23(S5TR) Fc 0.061 -> 0.068 kN (+11 %) governing dropLevel -> gustFinR
+      beam 84 18(S4TL)-22(S5TL) Fc 0.061 -> 0.068 kN (+11 %) governing dropLevel -> gustFinR
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 2 [elevDownDuL kept; elevDownDuR kept]
+   cert key: P defa20a7 / T f7dfeb7
+   TAIL GUST (T): stab mu 5.88 K 0.463 a 4.66/rad S 1.64 m2; lift increment up +489 N / down -414 N | fin mu 75.19 K 0.822 a 2.78/rad S 0.69 m2 l_t 3.04 m k_z 1.52 m, side gust 12.53 m/s; side-force increment R -552 N / L +608 N
+   tail gust governs 2 members (gustFinR 2): 84 18(S4TL)-22(S5TL) fus  Fc gustFinR 0.068 kN | 85 19(S4TR)-23(S5TR) fus  Fc gustFinR 0.068 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.015/0.053 -> 0.015/0.053 (cert caps 0.28 -> 0.28); dropLevel 0.024/0.071 -> 0.024/0.071 (cert caps 0.34 -> 0.34); dropOne 0.012/0.066 -> 0.012/0.066 (cert caps 0.19 -> 0.19); drop473 0.009/0.036 -> 0.009/0.036 (cert caps 0.24 -> 0.24)
+   mass (damage-on sim with its cert): P 249.798 kg / T 249.798 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/stol_cub_showcase.json | STOL Cub | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 40831 ms | destroy 9866 ms
+   T: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 38430 ms | destroy 7944 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 404 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 1461a10c / T 6a27c81c
+   TAIL GUST (T): stab mu 5.83 K 0.461 a 4.61/rad S 3.24 m2; lift increment up +1227 N / down -1079 N | fin mu 102.07 K 0.837 a 2.15/rad S 0.98 m2 l_t 4.08 m k_z 2.10 m, side gust 12.75 m/s; side-force increment R -1105 N / L +1109 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.015/0.373 -> 0.015/0.373 (cert caps 0.08 -> 0.08); dropLevel 0.011/0.226 -> 0.011/0.226 (cert caps 0.08 -> 0.08); dropOne 0.012/0.278 -> 0.012/0.278 (cert caps 0.09 -> 0.09); drop473 0.009/0.169 -> 0.009/0.169 (cert caps 0.11 -> 0.11)
+   mass (damage-on sim with its cert): P 502.305 kg / T 502.305 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/carbon_cub_ss.json | STOL Cub | VALIDATED SET: REAL-FIGURES-3
+   P: limit 3.8 g | BROKE AT 5.99 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 59132 ms | destroy 13552 ms
+   T: limit 3.8 g | BROKE AT 5.99 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 53787 ms | destroy 12924 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 395 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P bf80dc8d / T bb7dc37d
+   TAIL GUST (T): stab mu 7.73 K 0.522 a 4.68/rad S 2.79 m2; lift increment up +1291 N / down -1140 N | fin mu 82.35 K 0.827 a 2.15/rad S 0.98 m2 l_t 4.18 m k_z 1.83 m, side gust 12.60 m/s; side-force increment R -1207 N / L +1157 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.017/0.186 -> 0.017/0.186 (cert caps 0.13 -> 0.13); dropLevel 0.005/0.204 -> 0.005/0.204 (cert caps 0.04 -> 0.04); dropOne 0.019/0.190 -> 0.019/0.190 (cert caps 0.16 -> 0.16); drop473 0.013/0.126 -> 0.013/0.126 (cert caps 0.19 -> 0.19)
+   mass (damage-on sim with its cert): P 562.083 kg / T 562.083 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+== ALL BUILDS (keys63 order) ==
+builds/cub_2026-09-20_corrected.json | piperCub | VALIDATED SET: LB.VALIDATED cub
+   P: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 23112 ms | destroy 5813 ms
+   T: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 26093 ms | destroy 6589 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 4 of 404 members (of them moved by >= 1 kN: 0)
+      beam 343 89(VR)-91(VX) Fc 0.007 -> 0.009 kN (+23 %) governing flownRud -> gustFinR
+      beam 342 90(VX)-89(VR) Fc 0.007 -> 0.009 kN (+23 %) governing flownRud -> gustFinR
+      beam 333 81(VR)-83(VX) Fc 0.009 -> 0.010 kN (+13 %) governing flownRud -> gustFinL
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P eafb063 / T 2a9854b3
+   TAIL GUST (T): stab mu 5.75 K 0.458 a 4.64/rad S 2.48 m2; lift increment up +807 N / down -717 N | fin mu 86.26 K 0.829 a 2.15/rad S 0.98 m2 l_t 4.12 m k_z 2.00 m, side gust 12.63 m/s; side-force increment R -1015 N / L +993 N
+   tail gust governs 4 members (gustFinL 2, gustFinR 2): 332 82(VX)-81(VR) tail  Fc gustFinL 0.010 kN | 333 81(VR)-83(VX) tail  Fc gustFinL 0.010 kN | 342 90(VX)-89(VR) tail  Fc gustFinR 0.009 kN | 343 89(VR)-91(VX) tail  Fc gustFinR 0.009 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.009/0.248 -> 0.009/0.248 (cert caps 0.05 -> 0.05); dropLevel 0.004/0.194 -> 0.004/0.194 (cert caps 0.02 -> 0.02); dropOne 0.009/0.233 -> 0.009/0.233 (cert caps 0.05 -> 0.05); drop473 0.007/0.149 -> 0.007/0.149 (cert caps 0.08 -> 0.08)
+   mass (damage-on sim with its cert): P 477.299 kg / T 477.299 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/stearman_2026-10.json | Stearman (round body, open cockpits)
+   P: limit 3.8 g | BROKE AT 4.11 g | first beam 477 93(WF)-60(WF) wire/tension | cert 61523 ms | destroy 11249 ms
+   T: limit 3.8 g | BROKE AT 4.11 g | first beam 477 93(WF)-60(WF) wire/tension | cert 58513 ms | destroy 12903 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 711 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 6ffe33d4 / T c4459c4
+   TAIL GUST (T): stab mu 6.85 K 0.496 a 3.61/rad S 3.60 m2; lift increment up +1249 N / down -1144 N | fin mu 172.29 K 0.854 a 2.05/rad S 1.06 m2 l_t 4.70 m k_z 2.14 m, side gust 13.01 m/s; side-force increment R -1418 N / L +1382 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.004/0.246 -> 0.004/0.246 (cert caps 0.02 -> 0.02); dropLevel 0.005/0.184 -> 0.005/0.184 (cert caps 0.03 -> 0.03); dropOne 0.016/0.197 -> 0.016/0.197 (cert caps 0.11 -> 0.11); drop473 0.004/0.155 -> 0.004/0.155 (cert caps 0.03 -> 0.03)
+   mass (damage-on sim with its cert): P 1207.268 kg / T 1207.268 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/dc3_2026-10.json | DC-3 (full size)
+   P: limit 3.8 g | BROKE AT 13.71 g | first beam 191 44(WF)-54(WB) wing/kink | cert 91986 ms | destroy 78711 ms
+   T: limit 3.8 g | BROKE AT 13.71 g | first beam 191 44(WF)-54(WB) wing/kink | cert 95613 ms | destroy 74562 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 621 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 1 [elevDownD kept]
+   cert key: P 544a264e / T 596262fe
+   TAIL GUST (T): stab mu 9.94 K 0.574 a 5.00/rad S 18.66 m2; lift increment up +9056 N / down -9712 N | fin mu 61.23 K 0.810 a 2.48/rad S 9.00 m2 l_t 10.46 m k_z 5.06 m, side gust 12.34 m/s; side-force increment R -16867 N / L +16867 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.087/0.091 -> 0.087/0.091 (cert caps 0.74 -> 0.74); dropLevel 0.122/0.059 -> 0.122/0.059 (cert caps 1.09 -> 1.09); dropOne 0.208/0.098 -> 0.208/0.098 (cert caps 1.07 -> 1.07); drop473 0.074/0.070 -> 0.074/0.070 (cert caps 0.72 -> 0.72)
+   mass (damage-on sim with its cert): P 9856.324 kg / T 9856.324 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/ruckus_std_2026-11-09.json | Ruckus (standard) | VALIDATED SET: REAL-FIGURES (the user 12 Nov
+   P: limit 3.8 g | BROKE AT 6.21 g | first beam 160 46(JS)-43(WR) wing/tension | cert 58536 ms | destroy 15210 ms
+   T: limit 3.8 g | BROKE AT 6.21 g | first beam 160 46(JS)-43(WR) wing/tension | cert 67197 ms | destroy 13829 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 2 of 383 members (of them moved by >= 1 kN: 0)
+      beam 85 19(S4TR)-23(S5TR) Fc 0.061 -> 0.068 kN (+11 %) governing dropLevel -> gustFinR
+      beam 84 18(S4TL)-22(S5TL) Fc 0.061 -> 0.068 kN (+11 %) governing dropLevel -> gustFinR
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 2 [elevDownDuL kept; elevDownDuR kept]
+   cert key: P defa20a7 / T f7dfeb7
+   TAIL GUST (T): stab mu 5.88 K 0.463 a 4.66/rad S 1.64 m2; lift increment up +489 N / down -414 N | fin mu 75.19 K 0.822 a 2.78/rad S 0.69 m2 l_t 3.04 m k_z 1.52 m, side gust 12.53 m/s; side-force increment R -552 N / L +608 N
+   tail gust governs 2 members (gustFinR 2): 84 18(S4TL)-22(S5TL) fus  Fc gustFinR 0.068 kN | 85 19(S4TR)-23(S5TR) fus  Fc gustFinR 0.068 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.015/0.053 -> 0.015/0.053 (cert caps 0.28 -> 0.28); dropLevel 0.024/0.071 -> 0.024/0.071 (cert caps 0.34 -> 0.34); dropOne 0.012/0.066 -> 0.012/0.066 (cert caps 0.19 -> 0.19); drop473 0.009/0.036 -> 0.009/0.036 (cert caps 0.24 -> 0.24)
+   mass (damage-on sim with its cert): P 249.798 kg / T 249.798 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/cessna172r_2026-11-08.json | Cessna 172 | VALIDATED SET: LB.VALIDATED metal
+   P: limit 3.8 g | BROKE AT 6.50 g | first beam 143 38(WR)-10(S2TL) wing/tension | cert 73621 ms | destroy 23775 ms
+   T: limit 3.8 g | BROKE AT 6.50 g | first beam 143 38(WR)-10(S2TL) wing/tension | cert 69639 ms | destroy 27935 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 1 of 495 members (of them moved by >= 1 kN: 0)
+      beam 464 106(VF)-111(VR) Ft 0.049 -> 0.060 kN (+21 %) governing flownRud -> gustFinR
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P a0c135ea / T 4248b5fa
+   TAIL GUST (T): stab mu 14.92 K 0.649 a 4.81/rad S 3.18 m2; lift increment up +2616 N / down -2188 N | fin mu 61.09 K 0.810 a 2.75/rad S 1.49 m2 l_t 4.60 m k_z 1.77 m, side gust 12.34 m/s; side-force increment R -2605 N / L +2572 N
+   tail gust governs 1 members (gustFinR 1): 464 106(VF)-111(VR) tail Ft gustFinR 0.060 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.062/0.042 -> 0.062/0.042 (cert caps 1.23 -> 1.23); dropNoseUp 0.064/0.051 -> 0.064/0.051 (cert caps 1.16 -> 1.16); dropOne 0.066/0.040 -> 0.066/0.040 (cert caps 0.85 -> 0.85); drop473 0.023/0.032 -> 0.023/0.032 (cert caps 0.58 -> 0.58)
+   mass (damage-on sim with its cert): P 1069.480 kg / T 1069.480 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/rufus_2026-10-18_certified.json | build
+   P: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 45179 ms | destroy 10472 ms
+   T: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 44277 ms | destroy 12285 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 395 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 1 [elevUpDuR kept]
+   cert key: P 99d4c79a / T a4e8d46a
+   TAIL GUST (T): stab mu 4.96 K 0.425 a 4.51/rad S 3.33 m2; lift increment up +954 N / down -796 N | fin mu 39.74 K 0.776 a 2.40/rad S 1.62 m2 l_t 3.50 m k_z 1.95 m, side gust 11.83 m/s; side-force increment R -1585 N / L +1601 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.004/0.227 -> 0.004/0.227 (cert caps 0.02 -> 0.02); dropLevel 0.004/0.145 -> 0.004/0.145 (cert caps 0.03 -> 0.03); dropOne 0.005/0.173 -> 0.005/0.173 (cert caps 0.04 -> 0.04); drop473 0.004/0.101 -> 0.004/0.101 (cert caps 0.05 -> 0.05)
+   mass (damage-on sim with its cert): P 365.589 kg / T 365.589 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/Twin_busher_floats_4b.json | Twin busher floats 4b
+   P: limit 3.8 g | BROKE AT 15.14 g | first beam 133 5(S1BR)-33(WF) wing/tension | cert 80795 ms | destroy 72615 ms
+   T: limit 3.8 g | BROKE AT 15.14 g | first beam 133 5(S1BR)-33(WF) wing/tension | cert 72700 ms | destroy 63307 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 649 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 59725c3a / T b1f8ba0a
+   TAIL GUST (T): stab mu 14.60 K 0.646 a 4.92/rad S 4.99 m2; lift increment up +4034 N / down -3899 N | fin mu 123.76 K 0.844 a 1.27/rad S 2.09 m2 l_t 4.06 m k_z 2.00 m, side gust 12.86 m/s; side-force increment R -2132 N / L +2132 N
+   tail gust governs 2 members (gustStabUp 2): 562 135(FLD)-139(FLD) gear  Fc gustStabUp 0.001 kN | 614 151(FLD)-153(FLD) gear  Fc gustStabUp 0.001 kN
+   fin-root ties: 32; cert caps up on 0
+   stab-root ties: 0; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.041/0.159 -> 0.041/0.159 (cert caps 0.18 -> 0.18); dropStep 0.409/0.268 -> 0.409/0.268 (cert caps 1.58 -> 1.58); dropOne 0.508/0.389 -> 0.508/0.389 (cert caps 1.31 -> 1.31); dropDriftR 0.330/0.246 -> 0.330/0.246 (cert caps 1.15 -> 1.15); dropDriftL 0.333/0.243 -> 0.333/0.243 (cert caps 1.16 -> 1.16); drop473 0.408/0.169 -> 0.408/0.169 (cert caps 2.00 -> 2.00)
+   mass (damage-on sim with its cert): P 820.549 kg / T 820.549 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/mosquito.json | mosquito
+   P: limit 3.8 g | BROKE AT 5.39 g | first beam 272 53(WF)-37(WF) wing/kink | cert 87853 ms | destroy 20314 ms
+   T: limit 3.8 g | BROKE AT 5.39 g | first beam 272 53(WF)-37(WF) wing/kink | cert 76430 ms | destroy 21934 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 481 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 1 [elevDownD kept]
+   cert key: P e24fbda9 / T 2e9af199
+   TAIL GUST (T): stab mu 14.52 K 0.645 a 4.75/rad S 2.48 m2; lift increment up +1977 N / down -2167 N | fin mu 81.19 K 0.826 a 2.16/rad S 0.94 m2 l_t 4.03 m k_z 1.54 m, side gust 12.59 m/s; side-force increment R -1208 N / L +1164 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.044/0.049 -> 0.044/0.049 (cert caps 0.90 -> 0.90); dropLevel 0.010/0.044 -> 0.010/0.044 (cert caps 0.23 -> 0.23); dropOne 0.051/0.078 -> 0.051/0.078 (cert caps 0.65 -> 0.65); drop473 0.036/0.051 -> 0.036/0.051 (cert caps 0.71 -> 0.71)
+   mass (damage-on sim with its cert): P 680.296 kg / T 680.296 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/B-ITES.json | B-ITES
+   P: limit 3.8 g | BROKE AT 6.89 g | first beam 281 62(WB)-46(WB) wing/tension | cert 49594 ms | destroy 22325 ms
+   T: limit 3.8 g | BROKE AT 6.89 g | first beam 281 62(WB)-46(WB) wing/tension | cert 51320 ms | destroy 15841 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 5 of 470 members (of them moved by >= 1 kN: 0)
+      beam 85 19(S4TR)-23(S5TR) Fc 0.115 -> 0.131 kN (+13 %) governing rudRA -> gustFinR
+      beam 84 18(S4TL)-22(S5TL) Fc 0.115 -> 0.131 kN (+13 %) governing rudRA -> gustFinR
+      beam 89 19(S4TR)-22(S5TL) Fc 0.058 -> 0.069 kN (+18 %) governing flownElev -> gustFinR
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 64038345 / T 5a9e56f5
+   TAIL GUST (T): stab mu 11.99 K 0.610 a 4.85/rad S 1.60 m2; lift increment up +806 N / down -900 N | fin mu 101.07 K 0.836 a 2.79/rad S 0.89 m2 l_t 3.54 m k_z 1.66 m, side gust 12.74 m/s; side-force increment R -1543 N / L +1490 N
+   tail gust governs 5 members (gustFinR 5): 84 18(S4TL)-22(S5TL) fus  Fc gustFinR 0.131 kN | 85 19(S4TR)-23(S5TR) fus  Fc gustFinR 0.131 kN | 88 18(S4TL)-23(S5TR) fus  Fc gustFinR 0.069 kN | 89 19(S4TR)-22(S5TL) fus  Fc gustFinR 0.069 kN | 441 89(FIN)-99(VR) tail  Fc gustFinR 0.016 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.020/0.023 -> 0.020/0.023 (cert caps 0.86 -> 0.86); dropNoseUp 0.024/0.029 -> 0.024/0.029 (cert caps 0.82 -> 0.82); dropOne 0.031/0.023 -> 0.031/0.023 (cert caps 1.34 -> 1.34); drop473 0.017/0.021 -> 0.017/0.021 (cert caps 0.79 -> 0.79)
+   mass (damage-on sim with its cert): P 573.387 kg / T 573.387 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/sailPlane.json | sailPlane
+   P: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 58004 ms | destroy 12700 ms
+   T: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 65663 ms | destroy 7969 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 380 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 1186b275 / T c26640e5
+   TAIL GUST (T): stab mu 5.71 K 0.456 a 4.63/rad S 1.46 m2; lift increment up +531 N / down -393 N | fin mu 75.00 K 0.822 a 2.93/rad S 0.74 m2 l_t 3.79 m k_z 1.62 m, side gust 12.53 m/s; side-force increment R -793 N / L +843 N
+   tail gust governs 2 members (gustFinR 2): 28 16(S4BL)-19(S4TR) fus Ft gustFinR 0.007 kN | 29 17(S4BR)-18(S4TL) fus Ft gustFinR 0.007 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.022/0.091 -> 0.022/0.091 (cert caps 0.24 -> 0.24); dropLevel 0.021/0.069 -> 0.021/0.069 (cert caps 0.30 -> 0.30); dropOne 0.024/0.081 -> 0.024/0.081 (cert caps 0.29 -> 0.29); drop473 0.017/0.059 -> 0.017/0.059 (cert caps 0.29 -> 0.29)
+   mass (damage-on sim with its cert): P 391.167 kg / T 391.167 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/pa18_floats_chord160.json | build | VALIDATED SET: REAL-FIGURES-3
+   P: limit 3.8 g | BROKE AT 8.05 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 25247 ms | destroy 14340 ms
+   T: limit 3.8 g | BROKE AT 8.05 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 24951 ms | destroy 9344 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 486 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 5920dee6 / T 308479f6
+   TAIL GUST (T): stab mu 9.92 K 0.574 a 4.71/rad S 2.48 m2; lift increment up +1340 N / down -1206 N | fin mu 125.24 K 0.844 a 2.03/rad S 1.06 m2 l_t 4.04 m k_z 1.97 m, side gust 12.87 m/s; side-force increment R -1378 N / L +1334 N
+   tail gust governs 2 members (gustStabDn 2): 399 99(FLD)-103(FLD) gear  Fc gustStabDn 0.000 kN | 451 115(FLD)-117(FLD) gear  Fc gustStabDn 0.000 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.002/0.705 -> 0.002/0.705 (cert caps 0.01 -> 0.01); dropStep 0.081/1.688 -> 0.081/1.688 (cert caps 0.10 -> 0.10); dropOne 0.076/1.723 -> 0.076/1.723 (cert caps 0.08 -> 0.08); dropDriftR 0.147/1.890 -> 0.147/1.890 (cert caps 0.14 -> 0.14); dropDriftL 0.154/1.910 -> 0.154/1.910 (cert caps 0.16 -> 0.16); drop473 0.315/1.905 -> 0.315/1.905 (cert caps 0.19 -> 0.19)
+   mass (damage-on sim with its cert): P 746.033 kg / T 746.033 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/cool_heads_out_cub.json | NewCub | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 35375 ms | destroy 4418 ms
+   T: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 24039 ms | destroy 4848 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 380 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 1 [elevDownD kept]
+   cert key: P f434466a / T cd91813a
+   TAIL GUST (T): stab mu 5.44 K 0.446 a 4.64/rad S 1.77 m2; lift increment up +473 N / down -423 N | fin mu 80.86 K 0.826 a 2.15/rad S 0.98 m2 l_t 4.13 m k_z 1.99 m, side gust 12.59 m/s; side-force increment R -982 N / L +967 N
+   tail gust governs 2 members (gustStabDn 2): 352 73(FIN)-84(VX) tail  Fc gustStabDn 0.000 kN | 353 73(FIN)-85(VX) tail  Fc gustStabDn 0.000 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.009/0.260 -> 0.009/0.260 (cert caps 0.05 -> 0.05); dropLevel 0.004/0.218 -> 0.004/0.218 (cert caps 0.02 -> 0.02); dropOne 0.009/0.214 -> 0.009/0.214 (cert caps 0.05 -> 0.05); drop473 0.007/0.148 -> 0.007/0.148 (cert caps 0.09 -> 0.09)
+   mass (damage-on sim with its cert): P 451.254 kg / T 451.254 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/pc6_skis.json | PC-6 on wheel-skis | VALIDATED SET: PC-6
+   P: limit 3.8 g | BROKE AT 6.25 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 417324 ms | destroy 18907 ms
+   T: limit 3.8 g | BROKE AT 6.25 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 464019 ms | destroy 23575 ms
+   P cert.unconv: 25 [pullA conv 0.1000 res 0.977 it 360; pullD conv 0.1000 res 0.978 it 360; negC conv 0.1000 res 0.977 it 360; pullAq conv 0.1000 res 0.917 it 360; pullDq conv 0.1000 res 0.954 it 360; rollR conv 0.1000 res 0.952 it 360; rollL conv 0.1000 res 0.952 it 360; flapF conv 0.1000 res 0.945 it 360; elevUpD conv 0.1000 res 0.988 it 360; elevUpDuL conv 0.1000 res 0.987 it 360; elevUpDuR conv 0.1000 res 0.987 it 360; elevDownD conv 0.1000 res 0.992 it 360; elevDownDuL conv 0.1000 res 0.991 it 360; elevDownDuR conv 0.1000 res 0.991 it 360; rudRA conv 0.1000 res 0.966 it 360; rudLA conv 0.1000 res 0.959 it 360; impactNose conv 0.1000 res 0.984 it 360; impactNoseL conv 0.1000 res 0.984 it 360; impactNoseR conv 0.1000 res 0.984 it 360; gSideR conv 0.1000 res 0.00185 it 1194; gSideL conv 0.1000 res 0.00185 it 1194; gBrake conv 0.1000 res 0.933 it 360; gTailObs conv 0.1000 res 0.996 it 360; gTailSideR conv 0.1000 res 0.992 it 360; gTailSideL conv 0.1000 res 0.992 it 360]
+   T cert.unconv: 29 [pullA conv 0.1000 res 0.977 it 360; pullD conv 0.1000 res 0.978 it 360; negC conv 0.1000 res 0.977 it 360; pullAq conv 0.1000 res 0.917 it 360; pullDq conv 0.1000 res 0.954 it 360; rollR conv 0.1000 res 0.952 it 360; rollL conv 0.1000 res 0.952 it 360; flapF conv 0.1000 res 0.945 it 360; elevUpD conv 0.1000 res 0.988 it 360; elevUpDuL conv 0.1000 res 0.987 it 360; elevUpDuR conv 0.1000 res 0.987 it 360; elevDownD conv 0.1000 res 0.992 it 360; elevDownDuL conv 0.1000 res 0.991 it 360; elevDownDuR conv 0.1000 res 0.991 it 360; rudRA conv 0.1000 res 0.966 it 360; rudLA conv 0.1000 res 0.959 it 360; gustStabUp conv 0.1000 res 1.21 it 360; gustStabDn conv 0.1000 res 0.836 it 540; gustFinR conv 0.1000 res 1.13 it 360; gustFinL conv 0.1000 res 0.839 it 540; impactNose conv 0.1000 res 0.984 it 360; impactNoseL conv 0.1000 res 0.984 it 360; impactNoseR conv 0.1000 res 0.984 it 360; gSideR conv 0.1000 res 0.00185 it 1194; gSideL conv 0.1000 res 0.00185 it 1194; gBrake conv 0.1000 res 0.933 it 360; gTailObs conv 0.1000 res 0.996 it 360; gTailSideR conv 0.1000 res 0.992 it 360; gTailSideL conv 0.1000 res 0.992 it 360]
+   envelopes moved > 10 %: 0 of 526 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 29 [pullA kept; pullD kept; negC kept; pullAq kept; pullDq kept; rollR kept; rollL kept; flapF kept; elevUpD kept; elevUpDuL kept; elevUpDuR kept; elevDownD kept; elevDownDuL kept; elevDownDuR kept; rudRA kept; rudLA kept; gustStabUp kept; gustStabDn kept; gustFinR kept; gustFinL kept; impactNose kept; impactNoseL kept; impactNoseR kept; gSideR kept; gSideL kept; gBrake kept; gTailObs kept; gTailSideR kept; gTailSideL kept]
+   cert key: P 5501c71b / T dd7b6a8b
+   TAIL GUST (T): stab mu 8.32 K 0.538 a 4.95/rad S 5.95 m2; lift increment up +4154 N / down -3811 N | fin mu 106.49 K 0.838 a 3.12/rad S 2.50 m2 l_t 5.06 m k_z 3.29 m, side gust 12.78 m/s; side-force increment R -4780 N / L +4736 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.354/0.216 -> 0.354/0.216 (cert caps 1.00 -> 1.00); dropLevel 0.384/0.169 -> 0.384/0.169 (cert caps 1.54 -> 1.54); dropOne 0.223/0.086 -> 0.223/0.086 (cert caps 1.63 -> 1.63); drop473 0.188/0.096 -> 0.188/0.096 (cert caps 1.32 -> 1.32)
+   mass (damage-on sim with its cert): P 1460.245 kg / T 1460.245 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/stol_cub_kit.json | piperCub STOL | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 24468 ms | destroy 4848 ms
+   T: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 31018 ms | destroy 7413 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 404 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 40b72a8b / T 3d5eec7b
+   TAIL GUST (T): stab mu 5.75 K 0.458 a 4.61/rad S 2.48 m2; lift increment up +795 N / down -703 N | fin mu 96.99 K 0.834 a 2.15/rad S 0.98 m2 l_t 4.11 m k_z 2.08 m, side gust 12.72 m/s; side-force increment R -1000 N / L +985 N
+   tail gust governs 2 members (gustFinL 2): 332 82(VX)-81(VR) tail  Fc gustFinL 0.010 kN | 333 81(VR)-83(VX) tail  Fc gustFinL 0.010 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.010/0.284 -> 0.010/0.284 (cert caps 0.05 -> 0.05); dropLevel 0.006/0.173 -> 0.006/0.173 (cert caps 0.04 -> 0.04); dropOne 0.009/0.217 -> 0.009/0.217 (cert caps 0.05 -> 0.05); drop473 0.008/0.135 -> 0.008/0.135 (cert caps 0.07 -> 0.07)
+   mass (damage-on sim with its cert): P 495.103 kg / T 495.103 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/build_v7_twin_2026-09-04.json | flydiy-build
+   P: limit 3.8 g | BROKE AT 5.99 g | first beam 133 5(S1BR)-33(WF) wing/tension | cert 49561 ms | destroy 5102 ms
+   T: limit 3.8 g | BROKE AT 5.99 g | first beam 133 5(S1BR)-33(WF) wing/tension | cert 59258 ms | destroy 5064 ms
+   P cert.unconv: 2 [elevUpDuL conv 0.0250 res 0.549 it 232; elevUpDuR conv 0.0125 res 0.391 it 231]
+   T cert.unconv: 2 [elevUpDuL conv 0.0250 res 0.549 it 232; elevUpDuR conv 0.0125 res 0.391 it 231]
+   envelopes moved > 10 %: 0 of 409 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 4 [elevUpDuL kept; elevUpDuR kept; elevDownDuL kept; elevDownDuR kept]
+   cert key: P f994f6de / T 525527ae
+   TAIL GUST (T): stab mu 7.18 K 0.506 a 4.64/rad S 2.29 m2; lift increment up +1038 N / down -896 N | fin mu 74.26 K 0.821 a 3.10/rad S 1.11 m2 l_t 3.42 m k_z 1.94 m, side gust 12.52 m/s; side-force increment R -1201 N / L +1201 N
+   tail gust governs 4 members (gustFinR 4): 34 20(S5BL)-23(S5TR) fus Ft gustFinR 0.065 kN | 35 21(S5BR)-22(S5TL) fus Ft gustFinR 0.065 kN | 340 79(VF)-80(VR) tail  Fc gustFinR 0.078 kN | 380 78(FIN)-88(VR) tail  Fc gustFinR 0.045 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.008/0.180 -> 0.008/0.180 (cert caps 0.05 -> 0.05); dropLevel 0.005/0.116 -> 0.005/0.116 (cert caps 0.05 -> 0.05); dropOne 0.009/0.130 -> 0.009/0.130 (cert caps 0.07 -> 0.07); drop473 0.007/0.112 -> 0.007/0.112 (cert caps 0.07 -> 0.07)
+   mass (damage-on sim with its cert): P 403.128 kg / T 403.128 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/composite_jodel_2026-10-07.json | JodelGlass | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 6.10 g | first beam 189 48(WB)-49(WB) wing/tension | cert 50947 ms | destroy 18874 ms
+   T: limit 3.8 g | BROKE AT 6.10 g | first beam 189 48(WB)-49(WB) wing/tension | cert 48877 ms | destroy 17248 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 502 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 502081f8 / T 46670f28
+   TAIL GUST (T): stab mu 8.24 K 0.536 a 4.26/rad S 2.21 m2; lift increment up +542 N / down -712 N | fin mu 82.69 K 0.827 a 2.20/rad S 1.03 m2 l_t 3.41 m k_z 1.65 m, side gust 12.60 m/s; side-force increment R -1202 N / L +1168 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.068/0.016 -> 0.068/0.016 (cert caps 4.13 -> 4.13); dropLevel 0.062/0.018 -> 0.062/0.018 (cert caps 3.49 -> 3.49); dropOne 0.078/0.012 -> 0.078/0.012 (cert caps 6.59 -> 6.59); drop473 0.058/0.010 -> 0.058/0.010 (cert caps 5.64 -> 5.64)
+   mass (damage-on sim with its cert): P 490.077 kg / T 490.077 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json | cessna172r wipline2350 stcprop | VALIDATED SET: REAL-FIGURES' c172rf until the floats V2 lands - the user 12 Nov
+   P: limit 3.8 g | BROKE UP | first beam 140 38(WR)-6(S1TL) wing/tension | cert 41341 ms | destroy 90659 ms
+   T: limit 3.8 g | BROKE UP | first beam 140 38(WR)-6(S1TL) wing/tension | cert 64128 ms | destroy 132656 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 558 members (of them moved by >= 1 kN: 0)
+   destroy g move: - (BROKE UP / BROKE UP); limit g same
+   T load-stepped cases: 2 [elevDownDuL kept; elevDownDuR kept]
+   cert key: P beb36b4d / T a4effdd
+   TAIL GUST (T): stab mu 15.47 K 0.655 a 4.80/rad S 3.11 m2; lift increment up +2541 N / down -2188 N | fin mu 90.96 K 0.832 a 1.90/rad S 1.55 m2 l_t 4.71 m k_z 2.09 m, side gust 12.67 m/s; side-force increment R -2090 N / L +2052 N
+   tail gust governs 12 members (gustStabDn 12): 452 108(FLK)-111(FLK) gear  Fc gustStabDn 0.000 kN | 454 110(FLD)-113(FLD) gear  Fc gustStabDn 0.000 kN | 457 109(FLD)-113(FLD) gear  Fc gustStabDn 0.000 kN | 459 111(FLK)-114(FLK) gear  Fc gustStabDn 0.000 kN | 480 108(FLK)-109(FLD) gear  Fc gustStabDn 0.000 kN | 492 120(FLK)-121(FLD) gear  Fc gustStabDn 0.000 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.017/0.058 -> 0.017/0.058 (cert caps 0.28 -> 0.28); dropStep 4.276/0.205 -> 4.276/0.205 (cert caps 19.98 -> 19.98); dropOne 4.035/0.209 -> 4.035/0.209 (cert caps 17.66 -> 17.66); dropDriftR 2.852/0.186 -> 2.852/0.186 (cert caps 9.67 -> 9.67); dropDriftL 2.765/0.186 -> 2.765/0.186 (cert caps 9.63 -> 9.63); drop473 3.468/0.353 -> 3.468/0.353 (cert caps 9.42 -> 9.42)
+   mass (damage-on sim with its cert): P 1124.400 kg / T 1124.400 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/pc6_drafting_2026-11-11.json | PC-6/B2-H4 | VALIDATED SET: REAL-FIGURES pending, PC-6
+   P: limit 3.8 g | BROKE AT 6.15 g | first beam 163 5(S1BR)-39(WF) wing/tension | cert 404335 ms | destroy 23356 ms
+   T: limit 3.8 g | BROKE AT 6.15 g | first beam 163 5(S1BR)-39(WF) wing/tension | cert 464096 ms | destroy 21908 ms
+   P cert.unconv: 25 [pullA conv 0.1000 res 0.976 it 360; pullD conv 0.1000 res 0.977 it 360; negC conv 0.1000 res 0.975 it 360; pullAq conv 0.1000 res 0.921 it 360; pullDq conv 0.1000 res 0.958 it 360; rollR conv 0.1000 res 0.964 it 360; rollL conv 0.1000 res 0.964 it 360; flapF conv 0.1000 res 1.02 it 360; elevUpD conv 0.1000 res 0.989 it 360; elevUpDuL conv 0.1000 res 0.988 it 360; elevUpDuR conv 0.1000 res 0.988 it 360; elevDownD conv 0.1000 res 0.985 it 360; elevDownDuL conv 0.1000 res 0.992 it 360; elevDownDuR conv 0.1000 res 0.992 it 360; rudRA conv 0.1000 res 0.964 it 360; rudLA conv 0.1000 res 0.956 it 360; impactNose conv 0.1000 res 0.985 it 360; impactNoseL conv 0.1000 res 0.985 it 360; impactNoseR conv 0.1000 res 0.985 it 360; gSideR conv 0.1000 res 0.00168 it 1260; gSideL conv 0.1000 res 0.00168 it 1260; gBrake conv 0.1000 res 0.936 it 360; gTailObs conv 0.1000 res 0.997 it 360; gTailSideR conv 0.1000 res 0.994 it 360; gTailSideL conv 0.1000 res 0.994 it 360]
+   T cert.unconv: 29 [pullA conv 0.1000 res 0.976 it 360; pullD conv 0.1000 res 0.977 it 360; negC conv 0.1000 res 0.975 it 360; pullAq conv 0.1000 res 0.921 it 360; pullDq conv 0.1000 res 0.958 it 360; rollR conv 0.1000 res 0.964 it 360; rollL conv 0.1000 res 0.964 it 360; flapF conv 0.1000 res 1.02 it 360; elevUpD conv 0.1000 res 0.989 it 360; elevUpDuL conv 0.1000 res 0.988 it 360; elevUpDuR conv 0.1000 res 0.988 it 360; elevDownD conv 0.1000 res 0.985 it 360; elevDownDuL conv 0.1000 res 0.992 it 360; elevDownDuR conv 0.1000 res 0.992 it 360; rudRA conv 0.1000 res 0.964 it 360; rudLA conv 0.1000 res 0.956 it 360; gustStabUp conv 0.1000 res 1.45 it 360; gustStabDn conv 0.1000 res 0.845 it 540; gustFinR conv 0.1000 res 1.35 it 360; gustFinL conv 0.1000 res 0.838 it 540; impactNose conv 0.1000 res 0.985 it 360; impactNoseL conv 0.1000 res 0.985 it 360; impactNoseR conv 0.1000 res 0.985 it 360; gSideR conv 0.1000 res 0.00168 it 1260; gSideL conv 0.1000 res 0.00168 it 1260; gBrake conv 0.1000 res 0.936 it 360; gTailObs conv 0.1000 res 0.997 it 360; gTailSideR conv 0.1000 res 0.994 it 360; gTailSideL conv 0.1000 res 0.994 it 360]
+   envelopes moved > 10 %: 0 of 517 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 29 [pullA kept; pullD kept; negC kept; pullAq kept; pullDq kept; rollR kept; rollL kept; flapF kept; elevUpD kept; elevUpDuL kept; elevUpDuR kept; elevDownD kept; elevDownDuL kept; elevDownDuR kept; rudRA kept; rudLA kept; gustStabUp kept; gustStabDn kept; gustFinR kept; gustFinL kept; impactNose kept; impactNoseL kept; impactNoseR kept; gSideR kept; gSideL kept; gBrake kept; gTailObs kept; gTailSideR kept; gTailSideL kept]
+   cert key: P fce601f0 / T 43e14240
+   TAIL GUST (T): stab mu 9.64 K 0.568 a 4.95/rad S 5.95 m2; lift increment up +4611 N / down -4233 N | fin mu 117.16 K 0.842 a 3.12/rad S 2.50 m2 l_t 4.88 m k_z 3.09 m, side gust 12.83 m/s; side-force increment R -5054 N / L +4945 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.144/0.233 -> 0.144/0.233 (cert caps 0.87 -> 0.87); dropLevel 0.170/0.122 -> 0.170/0.122 (cert caps 1.58 -> 1.58); dropOne 0.236/0.156 -> 0.236/0.156 (cert caps 1.83 -> 1.83); drop473 0.123/0.075 -> 0.123/0.075 (cert caps 1.46 -> 1.46)
+   mass (damage-on sim with its cert): P 1691.988 kg / T 1691.988 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/_bench_fixture_build.json | build
+   P: limit 3.8 g | BROKE AT 7.68 g | first beam 141 37(WF)-39(WF) wing/kink | cert 26085 ms | destroy 11976 ms
+   T: limit 3.8 g | BROKE AT 7.68 g | first beam 141 37(WF)-39(WF) wing/kink | cert 45889 ms | destroy 13423 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 3 of 404 members (of them moved by >= 1 kN: 0)
+      beam 378 79(FIN)-84(VF) Ft 0.074 -> 0.089 kN (+20 %) governing rudRA -> gustFinR
+      beam 360 84(VF)-88(VF) Ft 0.042 -> 0.049 kN (+17 %) governing rudRA -> gustFinR
+      beam 375 79(FIN)-89(VR) Fc 0.006 -> 0.011 kN (+94 %) governing rudRA -> gustFinR
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P f4890c17 / T c44ab07
+   TAIL GUST (T): stab mu 7.50 K 0.516 a 4.63/rad S 2.29 m2; lift increment up +1096 N / down -924 N | fin mu 70.75 K 0.819 a 2.85/rad S 1.25 m2 l_t 3.66 m k_z 1.95 m, side gust 12.48 m/s; side-force increment R -1619 N / L +1648 N
+   tail gust governs 3 members (gustFinR 3): 360 84(VF)-88(VF) tail Ft gustFinR 0.049 kN | 375 79(FIN)-89(VR) tail  Fc gustFinR 0.011 kN | 378 79(FIN)-84(VF) tail Ft gustFinR 0.089 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.054/0.124 -> 0.054/0.124 (cert caps 0.43 -> 0.43); dropLevel 0.025/0.056 -> 0.025/0.056 (cert caps 0.44 -> 0.44); dropOne 0.063/0.070 -> 0.063/0.070 (cert caps 0.90 -> 0.90); drop473 0.045/0.039 -> 0.045/0.039 (cert caps 1.16 -> 1.16)
+   mass (damage-on sim with its cert): P 513.097 kg / T 513.097 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json | Push-pull (Skymaster layout)
+   P: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 61198 ms | destroy 16413 ms
+   T: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 82621 ms | destroy 12925 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 552 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 37312375 / T 8d76d525
+   TAIL GUST (T): stab mu 16.14 K 0.662 a 4.89/rad S 2.62 m2; lift increment up +2123 N / down -2134 N | fin mu 104.75 K 0.838 a 1.65/rad S 2.37 m2 l_t 4.20 m k_z 1.99 m, side gust 12.77 m/s; side-force increment R -2900 N / L +2900 N
+   tail gust governs 0 members
+   fin-root ties: 32; cert caps up on 0
+   stab-root ties: 0; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.037/0.069 -> 0.037/0.069 (cert caps 0.33 -> 0.33); dropNoseUp 0.049/0.071 -> 0.049/0.071 (cert caps 0.53 -> 0.53); dropOne 0.041/0.068 -> 0.041/0.068 (cert caps 0.40 -> 0.40); drop473 0.024/0.061 -> 0.024/0.061 (cert caps 0.31 -> 0.31)
+   mass (damage-on sim with its cert): P 1039.468 kg / T 1039.468 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json | cessnaMetal + belly pod
+   P: limit 3.8 g | BROKE AT 6.06 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 71048 ms | destroy 24058 ms
+   T: limit 3.8 g | BROKE AT 6.06 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 64333 ms | destroy 21146 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 474 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 2979bf58 / T 3c547228
+   TAIL GUST (T): stab mu 10.39 K 0.583 a 4.66/rad S 2.65 m2; lift increment up +1456 N / down -1144 N | fin mu 70.68 K 0.819 a 1.99/rad S 1.46 m2 l_t 4.80 m k_z 2.02 m, side gust 12.48 m/s; side-force increment R -1981 N / L +1920 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.021/0.107 -> 0.021/0.107 (cert caps 0.20 -> 0.20); dropNoseUp 0.026/0.074 -> 0.026/0.074 (cert caps 0.35 -> 0.35); dropOne 0.027/0.092 -> 0.027/0.092 (cert caps 0.29 -> 0.29); drop473 0.016/0.068 -> 0.016/0.068 (cert caps 0.24 -> 0.24)
+   mass (damage-on sim with its cert): P 905.587 kg / T 905.587 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/jodel_2026-09-20_corrected.json | jodelD112 | VALIDATED SET: LB.VALIDATED jodel
+   P: limit 3.8 g | BROKE AT 6.08 g | first beam 191 47(WB)-39(WF) wing/tension | cert 45762 ms | destroy 15984 ms
+   T: limit 3.8 g | BROKE AT 6.08 g | first beam 191 47(WB)-39(WF) wing/tension | cert 78950 ms | destroy 29456 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 502 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 12d977dd / T 15daabcd
+   TAIL GUST (T): stab mu 7.90 K 0.527 a 4.26/rad S 2.21 m2; lift increment up +534 N / down -705 N | fin mu 80.12 K 0.825 a 2.20/rad S 1.03 m2 l_t 3.41 m k_z 1.66 m, side gust 12.58 m/s; side-force increment R -1203 N / L +1169 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.034/0.012 -> 0.034/0.012 (cert caps 2.79 -> 2.79); dropLevel 0.025/0.023 -> 0.025/0.023 (cert caps 1.09 -> 1.09); dropOne 0.037/0.021 -> 0.037/0.021 (cert caps 1.74 -> 1.74); drop473 0.028/0.013 -> 0.028/0.013 (cert caps 2.16 -> 2.16)
+   mass (damage-on sim with its cert): P 469.732 kg / T 469.732 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/tigermoth_2026-10.json | Tiger Moth (round body, open cockpits)
+   P: limit 3.8 g | BROKE AT 5.46 g | first beam 475 93(WF)-60(WF) wire/tension | cert 114963 ms | destroy 30920 ms
+   T: limit 3.8 g | BROKE AT 5.46 g | first beam 475 93(WF)-60(WF) wire/tension | cert 89351 ms | destroy 30949 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 685 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 21fbd5e6 / T ba31f1d6
+   TAIL GUST (T): stab mu 5.51 K 0.449 a 3.56/rad S 2.80 m2; lift increment up +728 N / down -757 N | fin mu 101.14 K 0.836 a 2.35/rad S 0.99 m2 l_t 4.39 m k_z 1.86 m, side gust 12.74 m/s; side-force increment R -1283 N / L +1251 N
+   tail gust governs 1 members (gustFinR 1): 641 137(VR)-140(VF) tail Ft gustFinR 0.132 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.051/0.011 -> 0.051/0.011 (cert caps 4.57 -> 4.57); dropLevel 0.046/0.009 -> 0.046/0.009 (cert caps 5.02 -> 5.02); dropOne 0.065/0.014 -> 0.065/0.014 (cert caps 4.57 -> 4.57); drop473 0.040/0.009 -> 0.040/0.009 (cert caps 4.35 -> 4.35)
+   mass (damage-on sim with its cert): P 767.528 kg / T 767.528 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/pa18_floats_2026-10-23.json | build
+   P: limit 3.8 g | BROKE AT 6.06 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 28718 ms | destroy 7714 ms
+   T: limit 3.8 g | BROKE AT 6.06 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 43297 ms | destroy 12082 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 2 of 486 members (of them moved by >= 1 kN: 0)
+      beam 343 89(VR)-91(VX) Fc 0.017 -> 0.026 kN (+53 %) governing flownRud -> gustFinR
+      beam 342 90(VX)-89(VR) Fc 0.017 -> 0.026 kN (+53 %) governing flownRud -> gustFinR
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 188020f8 / T 4e279a48
+   TAIL GUST (T): stab mu 9.08 K 0.556 a 4.64/rad S 2.48 m2; lift increment up +1238 N / down -1105 N | fin mu 120.99 K 0.843 a 2.03/rad S 1.06 m2 l_t 4.12 m k_z 1.97 m, side gust 12.85 m/s; side-force increment R -1358 N / L +1313 N
+   tail gust governs 2 members (gustFinR 2): 342 90(VX)-89(VR) tail  Fc gustFinR 0.026 kN | 343 89(VR)-91(VX) tail  Fc gustFinR 0.026 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.001/0.304 -> 0.001/0.304 (cert caps 0.01 -> 0.01); dropStep 0.013/1.390 -> 0.013/1.390 (cert caps 0.02 -> 0.02); dropOne 0.054/1.180 -> 0.054/1.180 (cert caps 0.09 -> 0.09); dropDriftR 0.014/0.727 -> 0.014/0.727 (cert caps 0.04 -> 0.04); dropDriftL 0.014/0.727 -> 0.014/0.727 (cert caps 0.04 -> 0.04); drop473 0.003/0.178 -> 0.003/0.178 (cert caps 0.03 -> 0.03)
+   mass (damage-on sim with its cert): P 753.283 kg / T 753.283 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/ruckus_2026-11-09.json | Ruckus | VALIDATED SET: REAL-FIGURES (the user 12 Nov
+   P: limit 3.8 g | BROKE AT 6.20 g | first beam 160 46(JS)-43(WR) wing/tension | cert 50607 ms | destroy 8146 ms
+   T: limit 3.8 g | BROKE AT 6.20 g | first beam 160 46(JS)-43(WR) wing/tension | cert 46093 ms | destroy 10459 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 2 of 383 members (of them moved by >= 1 kN: 0)
+      beam 85 19(S4TR)-23(S5TR) Fc 0.104 -> 0.125 kN (+20 %) governing flownElev -> gustFinR
+      beam 84 18(S4TL)-22(S5TL) Fc 0.104 -> 0.125 kN (+20 %) governing flownElev -> gustFinR
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 2 [elevUpD kept; elevDownD kept]
+   cert key: P 24823c96 / T 55511f06
+   TAIL GUST (T): stab mu 7.28 K 0.509 a 4.66/rad S 2.41 m2; lift increment up +903 N / down -764 N | fin mu 84.70 K 0.828 a 2.78/rad S 0.69 m2 l_t 3.14 m k_z 1.50 m, side gust 12.62 m/s; side-force increment R -694 N / L +816 N
+   tail gust governs 2 members (gustFinR 2): 84 18(S4TL)-22(S5TL) fus  Fc gustFinR 0.125 kN | 85 19(S4TR)-23(S5TR) fus  Fc gustFinR 0.125 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.016/0.054 -> 0.016/0.054 (cert caps 0.29 -> 0.29); dropLevel 0.015/0.063 -> 0.015/0.063 (cert caps 0.24 -> 0.24); dropOne 0.014/0.069 -> 0.014/0.069 (cert caps 0.20 -> 0.20); drop473 0.007/0.037 -> 0.007/0.037 (cert caps 0.19 -> 0.19)
+   mass (damage-on sim with its cert): P 309.222 kg / T 309.222 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/electric_trainer.json | Electric trainer
+   P: limit 3.8 g | BROKE AT 4.44 g | first beam 319 68(WB)-48(WB) wing/tension | cert 115032 ms | destroy 24398 ms
+   T: limit 3.8 g | BROKE AT 4.44 g | first beam 319 68(WB)-48(WB) wing/tension | cert 135566 ms | destroy 23084 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 508 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 4 [rollR kept; rollL kept; elevUpDuL kept; elevUpDuR kept]
+   cert key: P 9c4ba799 / T 1a39b529
+   TAIL GUST (T): stab mu 20.52 K 0.699 a 5.31/rad S 0.72 m2; lift increment up +711 N / down -763 N | fin mu 82.34 K 0.827 a 2.91/rad S 0.79 m2 l_t 4.01 m k_z 1.53 m, side gust 12.60 m/s; side-force increment R -1417 N / L +1399 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.131/0.065 -> 0.131/0.065 (cert caps 1.44 -> 1.44); dropNoseUp 0.237/0.053 -> 0.237/0.053 (cert caps 3.19 -> 3.19); dropOne 0.104/0.058 -> 0.104/0.058 (cert caps 1.28 -> 1.28); drop473 0.100/0.050 -> 0.100/0.050 (cert caps 1.43 -> 1.43)
+   mass (damage-on sim with its cert): P 579.626 kg / T 579.626 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/cub_2026-09-20.json | Client Cub | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 40348 ms | destroy 9607 ms
+   T: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 35456 ms | destroy 9676 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 4 of 404 members (of them moved by >= 1 kN: 0)
+      beam 343 89(VR)-91(VX) Fc 0.007 -> 0.009 kN (+23 %) governing flownRud -> gustFinR
+      beam 342 90(VX)-89(VR) Fc 0.007 -> 0.009 kN (+23 %) governing flownRud -> gustFinR
+      beam 333 81(VR)-83(VX) Fc 0.009 -> 0.010 kN (+13 %) governing flownRud -> gustFinL
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P eafb063 / T 2a9854b3
+   TAIL GUST (T): stab mu 5.75 K 0.458 a 4.64/rad S 2.48 m2; lift increment up +807 N / down -717 N | fin mu 86.26 K 0.829 a 2.15/rad S 0.98 m2 l_t 4.12 m k_z 2.00 m, side gust 12.63 m/s; side-force increment R -1015 N / L +993 N
+   tail gust governs 4 members (gustFinL 2, gustFinR 2): 332 82(VX)-81(VR) tail  Fc gustFinL 0.010 kN | 333 81(VR)-83(VX) tail  Fc gustFinL 0.010 kN | 342 90(VX)-89(VR) tail  Fc gustFinR 0.009 kN | 343 89(VR)-91(VX) tail  Fc gustFinR 0.009 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.009/0.248 -> 0.009/0.248 (cert caps 0.05 -> 0.05); dropLevel 0.004/0.194 -> 0.004/0.194 (cert caps 0.02 -> 0.02); dropOne 0.009/0.233 -> 0.009/0.233 (cert caps 0.05 -> 0.05); drop473 0.007/0.149 -> 0.007/0.149 (cert caps 0.08 -> 0.08)
+   mass (damage-on sim with its cert): P 477.299 kg / T 477.299 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/stol_cub_showcase.json | STOL Cub | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 40831 ms | destroy 9866 ms
+   T: limit 3.8 g | BROKE AT 6.02 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 38430 ms | destroy 7944 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 404 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 1461a10c / T 6a27c81c
+   TAIL GUST (T): stab mu 5.83 K 0.461 a 4.61/rad S 3.24 m2; lift increment up +1227 N / down -1079 N | fin mu 102.07 K 0.837 a 2.15/rad S 0.98 m2 l_t 4.08 m k_z 2.10 m, side gust 12.75 m/s; side-force increment R -1105 N / L +1109 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.015/0.373 -> 0.015/0.373 (cert caps 0.08 -> 0.08); dropLevel 0.011/0.226 -> 0.011/0.226 (cert caps 0.08 -> 0.08); dropOne 0.012/0.278 -> 0.012/0.278 (cert caps 0.09 -> 0.09); drop473 0.009/0.169 -> 0.009/0.169 (cert caps 0.11 -> 0.11)
+   mass (damage-on sim with its cert): P 502.305 kg / T 502.305 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/build_v8_pusher_2026-09-11.json | pusherLight
+   P: limit 3.8 g | BROKE AT 6.02 g | first beam 133 5(S1BR)-33(WF) wing/tension | cert 51836 ms | destroy 11535 ms
+   T: limit 3.8 g | BROKE AT 6.02 g | first beam 133 5(S1BR)-33(WF) wing/tension | cert 52172 ms | destroy 11104 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 400 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 7 [rollR kept; elevUpDuL kept; elevUpDuR kept; elevDownD kept; elevDownDuL kept; elevDownDuR kept; gustStabUp kept]
+   cert key: P 68f00044 / T 3f955474
+   TAIL GUST (T): stab mu 7.66 K 0.520 a 4.77/rad S 1.99 m2; lift increment up +1064 N / down -931 N | fin mu 65.38 K 0.814 a 3.11/rad S 0.89 m2 l_t 3.27 m k_z 1.61 m, side gust 12.41 m/s; side-force increment R -1197 N / L +1124 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.015/0.118 -> 0.015/0.118 (cert caps 0.12 -> 0.12); dropNoseUp 0.011/0.114 -> 0.011/0.114 (cert caps 0.13 -> 0.13); dropOne 0.009/0.112 -> 0.009/0.112 (cert caps 0.08 -> 0.08); drop473 0.007/0.075 -> 0.007/0.075 (cert caps 0.09 -> 0.09)
+   mass (damage-on sim with its cert): P 340.408 kg / T 340.408 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/build_v7_ultralight_2026-09-05_floats.json | flydiy-build
+   P: limit 3.8 g | BROKE AT 6.02 g | first beam 133 5(S1BR)-33(WF) wing/tension | cert 52749 ms | destroy 9979 ms
+   T: limit 3.8 g | BROKE AT 6.02 g | first beam 133 5(S1BR)-33(WF) wing/tension | cert 47048 ms | destroy 17151 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 500 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 2 [elevUpDuL kept; elevDownD kept]
+   cert key: P 72e0af6b / T 626ec9bb
+   TAIL GUST (T): stab mu 5.97 K 0.466 a 4.89/rad S 3.33 m2; lift increment up +1036 N / down -934 N | fin mu 69.04 K 0.817 a 2.31/rad S 1.71 m2 l_t 3.25 m k_z 2.16 m, side gust 12.46 m/s; side-force increment R -1585 N / L +1585 N
+   tail gust governs 6 members (gustFinR 2, gustStabDn 2, gustStabUp 2): 405 99(FLD)-101(FLD) gear  Fc gustStabUp 0.000 kN | 412 102(FLD)-104(FLD) gear  Fc gustFinR 0.001 kN | 415 92(FLD)-93(FLD) gear  Fc gustStabDn 0.000 kN | 455 113(FLD)-117(FLD) gear  Fc gustStabUp 0.000 kN | 462 116(FLD)-120(FLD) gear  Fc gustFinR 0.001 kN | 466 107(FLD)-108(FLD) gear  Fc gustStabDn 0.000 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.012/0.305 -> 0.012/0.305 (cert caps 0.07 -> 0.07); dropStep 0.017/0.286 -> 0.017/0.286 (cert caps 0.10 -> 0.10); dropOne 0.021/0.269 -> 0.021/0.269 (cert caps 0.13 -> 0.13); dropDriftR 0.024/0.288 -> 0.024/0.288 (cert caps 0.13 -> 0.13); dropDriftL 0.025/0.288 -> 0.025/0.288 (cert caps 0.13 -> 0.13); drop473 0.013/0.209 -> 0.013/0.209 (cert caps 0.10 -> 0.10)
+   mass (damage-on sim with its cert): P 474.573 kg / T 474.573 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/archaeopteryx_2026-11-10.json | Archaeopteryx | VALIDATED SET: REAL-FIGURES tests it, Archaeopteryx
+   P: limit 3.8 g | BROKE AT 6.17 g | first beam 243 62(WB)-65(WB) wing/tension | cert 181618 ms | destroy 39344 ms
+   T: limit 3.8 g | BROKE AT 6.17 g | first beam 243 62(WB)-65(WB) wing/tension | cert 242039 ms | destroy 46348 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 58 of 713 members (of them moved by >= 1 kN: 4)
+      beam 61 5(S1BR)-8(S2BL) Fc 0.790 -> 2.275 kN (+188 %) governing drop -> hookSideR
+      beam 60 4(S1BL)-9(S2BR) Fc 0.790 -> 2.275 kN (+188 %) governing drop -> hookSideR
+      beam 53 5(S1BR)-9(S2BR) Fc 1.150 -> 2.515 kN (+119 %) governing dropNoseUp -> hookSideR
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 1 [elevDownDuR kept]
+   cert key: P 49c40f25 / T 63eec815
+   TAIL GUST (T): stab mu 4.01 K 0.379 a 5.41/rad S 1.35 m2; lift increment up +361 N / down -356 N | fin mu 18.66 K 0.685 a 3.57/rad S 1.32 m2 l_t 3.59 m k_z 1.81 m, side gust 10.45 m/s; side-force increment R -1024 N / L +1024 N
+   tail gust governs 4 members (gustFinL 4): 84 18(S4TL)-22(S5TL) fus  Fc gustFinL 0.223 kN | 85 19(S4TR)-23(S5TR) fus  Fc gustFinL 0.223 kN | 588 114(VF)-26(S6TL) tail Ft gustFinL 0.213 kN | 589 114(VF)-27(S6TR) tail Ft gustFinL 0.213 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.147/0.688 -> 0.147/0.688 (cert caps 0.43 -> 0.43); dropNoseUp 0.144/0.687 -> 0.144/0.687 (cert caps 0.42 -> 0.42); dropOne 0.165/0.335 -> 0.165/0.335 (cert caps 0.98 -> 0.98); drop473 0.118/0.200 -> 0.118/0.200 (cert caps 1.18 -> 1.18)
+   mass (damage-on sim with its cert): P 166.143 kg / T 166.143 kg (same)
+   tow hook: refs.towHook [131] (nodes 3, weak link tow 6000 N / winch 2608 N, towLineN None); hook cases govern 62 members (hookSideR 30, hookSideL 28, hookDown 6, hookAhead 2, hookUp 2)
+
+tools/fixtures/test_copies/carbon_cub_ss_pod.json | Carbon Cub SS with the belly pod | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 5.99 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 57295 ms | destroy 12608 ms
+   T: limit 3.8 g | BROKE AT 5.99 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 58123 ms | destroy 13334 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 417 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P a1cfc1a9 / T 7a642ab9
+   TAIL GUST (T): stab mu 7.90 K 0.527 a 4.68/rad S 2.79 m2; lift increment up +1313 N / down -1159 N | fin mu 84.90 K 0.828 a 2.15/rad S 0.98 m2 l_t 4.15 m k_z 1.82 m, side gust 12.62 m/s; side-force increment R -1214 N / L +1168 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.019/0.219 -> 0.019/0.219 (cert caps 0.12 -> 0.12); dropLevel 0.009/0.219 -> 0.009/0.219 (cert caps 0.06 -> 0.06); dropOne 0.021/0.183 -> 0.021/0.183 (cert caps 0.16 -> 0.16); drop473 0.015/0.142 -> 0.015/0.142 (cert caps 0.18 -> 0.18)
+   mass (damage-on sim with its cert): P 574.378 kg / T 574.378 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/trailer_hull_classic_pylon.json | trailer_hull_classic_pylon.json
+   P: limit 3.8 g | BROKE UP | first beam 140 5(S1BR)-32(WF) wing/tension | cert 57139 ms | destroy 121977 ms
+   T: limit 3.8 g | BROKE UP | first beam 140 5(S1BR)-32(WF) wing/tension | cert 74879 ms | destroy 130956 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 4 of 565 members (of them moved by >= 1 kN: 0)
+      beam 447 109(HLD)-111(HLD) Fc 0.016 -> 0.026 kN (+62 %) governing gSideR -> gustFinL
+      beam 446 108(HLD)-112(HLD) Fc 0.016 -> 0.026 kN (+62 %) governing gSideR -> gustFinL
+      beam 535 123(TFD)-126(TFD) Fc 0.001 -> 0.002 kN (+97 %) governing flapF -> gustStabUp
+   destroy g move: - (BROKE UP / BROKE UP); limit g same
+   T load-stepped cases: 0
+   cert key: P 7c73c987 / T a65ec4d7
+   TAIL GUST (T): stab mu 12.97 K 0.625 a 4.82/rad S 2.65 m2; lift increment up +2220 N / down -2618 N | fin mu 76.21 K 0.823 a 2.28/rad S 1.60 m2 l_t 4.04 m k_z 1.94 m, side gust 12.54 m/s; side-force increment R -2020 N / L +2068 N
+   tail gust governs 4 members (gustFinL 2, gustStabUp 2): 446 108(HLD)-112(HLD) gear  Fc gustFinL 0.026 kN | 447 109(HLD)-111(HLD) gear  Fc gustFinL 0.026 kN | 505 115(TFD)-118(TFD) gear  Fc gustStabUp 0.002 kN | 535 123(TFD)-126(TFD) gear  Fc gustStabUp 0.002 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.310/0.136 -> 0.310/0.136 (cert caps 2.29 -> 2.29); dropStep 0.579/0.393 -> 0.579/0.393 (cert caps 1.47 -> 1.47); dropOne 0.786/0.288 -> 0.786/0.288 (cert caps 2.14 -> 2.14); dropDriftR 0.546/0.391 -> 0.546/0.391 (cert caps 1.40 -> 1.40); dropDriftL 0.526/0.390 -> 0.526/0.390 (cert caps 1.35 -> 1.35); drop473 0.477/0.407 -> 0.477/0.407 (cert caps 1.17 -> 1.17)
+   mass (damage-on sim with its cert): P 913.479 kg / T 913.479 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/cub_quadwin_2026-10.json | piperCub - quad rear window (WINDOWS-FREE) | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 29477 ms | destroy 9801 ms
+   T: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 40947 ms | destroy 9710 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 4 of 404 members (of them moved by >= 1 kN: 0)
+      beam 343 89(VR)-91(VX) Fc 0.007 -> 0.009 kN (+24 %) governing flownRud -> gustFinR
+      beam 342 90(VX)-89(VR) Fc 0.007 -> 0.009 kN (+24 %) governing flownRud -> gustFinR
+      beam 333 81(VR)-83(VX) Fc 0.009 -> 0.010 kN (+13 %) governing flownRud -> gustFinL
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 3e12b1cc / T 5730649c
+   TAIL GUST (T): stab mu 5.77 K 0.459 a 4.64/rad S 2.48 m2; lift increment up +809 N / down -719 N | fin mu 86.57 K 0.829 a 2.15/rad S 0.98 m2 l_t 4.12 m k_z 2.00 m, side gust 12.64 m/s; side-force increment R -1016 N / L +994 N
+   tail gust governs 4 members (gustFinL 2, gustFinR 2): 332 82(VX)-81(VR) tail  Fc gustFinL 0.010 kN | 333 81(VR)-83(VX) tail  Fc gustFinL 0.010 kN | 342 90(VX)-89(VR) tail  Fc gustFinR 0.009 kN | 343 89(VR)-91(VX) tail  Fc gustFinR 0.009 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.009/0.248 -> 0.009/0.248 (cert caps 0.05 -> 0.05); dropLevel 0.004/0.193 -> 0.004/0.193 (cert caps 0.02 -> 0.02); dropOne 0.009/0.230 -> 0.009/0.230 (cert caps 0.05 -> 0.05); drop473 0.007/0.148 -> 0.007/0.148 (cert caps 0.07 -> 0.07)
+   mass (damage-on sim with its cert): P 478.998 kg / T 478.998 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/build_v7_ultralight_2026-09-05.json | flydiy-build
+   P: limit 3.8 g | BROKE AT 5.98 g | first beam 133 5(S1BR)-33(WF) wing/tension | cert 56950 ms | destroy 13397 ms
+   T: limit 3.8 g | BROKE AT 5.98 g | first beam 133 5(S1BR)-33(WF) wing/tension | cert 54652 ms | destroy 11075 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 409 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 2 [elevUpD kept; elevUpDuL kept]
+   cert key: P bd9e8d75 / T e8ad32e5
+   TAIL GUST (T): stab mu 5.34 K 0.442 a 4.89/rad S 3.33 m2; lift increment up +929 N / down -838 N | fin mu 68.77 K 0.817 a 2.40/rad S 1.62 m2 l_t 3.29 m k_z 2.23 m, side gust 12.45 m/s; side-force increment R -1368 N / L +1368 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.007/0.326 -> 0.007/0.326 (cert caps 0.04 -> 0.04); dropLevel 0.011/0.185 -> 0.011/0.185 (cert caps 0.11 -> 0.11); dropOne 0.007/0.275 -> 0.007/0.275 (cert caps 0.04 -> 0.04); drop473 0.003/0.176 -> 0.003/0.176 (cert caps 0.03 -> 0.03)
+   mass (damage-on sim with its cert): P 424.255 kg / T 424.255 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/Twin_busher_floats_2.json | Twin busher floats
+   P: limit 3.8 g | BROKE AT 6.88 g | first beam 184 5(S1BR)-40(WB) wing/tension | cert 119963 ms | destroy 56115 ms
+   T: limit 3.8 g | BROKE AT 6.88 g | first beam 184 5(S1BR)-40(WB) wing/tension | cert 143568 ms | destroy 57399 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 6 of 731 members (of them moved by >= 1 kN: 0)
+      beam 698 167(FLD)-170(FLD) Fc 0.000 -> 0.002 kN (from 0) governing drop473 -> gustStabUp
+      beam 648 153(FLD)-156(FLD) Fc 0.000 -> 0.002 kN (from 0) governing drop473 -> gustStabUp
+      beam 684 161(FLD)-164(FLD) Fc 0.001 -> 0.002 kN (+91 %) governing pullDq -> gustStabDn
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 5930ccf7 / T e38219a7
+   TAIL GUST (T): stab mu 12.17 K 0.613 a 4.82/rad S 3.11 m2; lift increment up +1772 N / down -1584 N | fin mu 61.82 K 0.811 a 1.38/rad S 2.93 m2 l_t 4.13 m k_z 1.92 m, side gust 12.35 m/s; side-force increment R -2900 N / L +2900 N
+   tail gust governs 6 members (gustStabDn 4, gustStabUp 2): 634 147(FLD)-150(FLD) gear  Fc gustStabDn 0.002 kN | 648 153(FLD)-156(FLD) gear  Fc gustStabUp 0.002 kN | 663 151(FLK)-153(FLD) gear  Fc gustStabDn 0.002 kN | 684 161(FLD)-164(FLD) gear  Fc gustStabDn 0.002 kN | 698 167(FLD)-170(FLD) gear  Fc gustStabUp 0.002 kN | 713 166(FLK)-167(FLD) gear  Fc gustStabDn 0.002 kN
+   fin-root ties: 32; cert caps up on 0
+   stab-root ties: 0; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.209/0.129 -> 0.209/0.129 (cert caps 0.81 -> 0.81); dropStep 0.169/0.171 -> 0.169/0.171 (cert caps 0.54 -> 0.54); dropOne 0.232/0.144 -> 0.232/0.144 (cert caps 0.81 -> 0.81); dropDriftR 0.478/0.132 -> 0.478/0.132 (cert caps 1.82 -> 1.82); dropDriftL 0.479/0.131 -> 0.479/0.131 (cert caps 1.83 -> 1.83); drop473 0.130/0.126 -> 0.130/0.126 (cert caps 0.53 -> 0.53)
+   mass (damage-on sim with its cert): P 796.308 kg / T 796.308 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/superpetrel_V0.json | superpetrel_V0.json
+   P: limit 3.8 g | BROKE AT 6.10 g | first beam 166 41(WB)-42(WB) wing/tension | cert 417872 ms | destroy 58294 ms
+   T: limit 3.8 g | BROKE AT 6.10 g | first beam 166 41(WB)-42(WB) wing/tension | cert 403209 ms | destroy 53503 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 3 of 821 members (of them moved by >= 1 kN: 0)
+      beam 626 138(VF)-139(VR) Fc 0.126 -> 0.140 kN (+12 %) governing rudLA -> gustFinR
+      beam 806 178(TFD)-181(TFD) Fc 0.003 -> 0.004 kN (+14 %) governing gBrake -> gustStabUp
+      beam 776 170(TFD)-173(TFD) Fc 0.003 -> 0.004 kN (+14 %) governing gBrake -> gustStabUp
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 14 [pullA kept; pullD kept; pullDq kept; rollR kept; rollL kept; elevUpD kept; elevUpDuL kept; elevUpDuR kept; elevDownDuR kept; rudRA kept; rudLA kept; gustStabDn kept; gustFinR kept; gustFinL kept]
+   cert key: P 8ff1faf3 / T b7af7983
+   TAIL GUST (T): stab mu 8.53 K 0.543 a 4.47/rad S 2.07 m2; lift increment up +713 N / down -747 N | fin mu 79.44 K 0.825 a 3.41/rad S 1.15 m2 l_t 2.98 m k_z 1.57 m, side gust 12.57 m/s; side-force increment R -1802 N / L +1621 N
+   tail gust governs 4 members (gustFinR 1, gustStabDn 1, gustStabUp 2): 626 138(VF)-139(VR) tail  Fc gustFinR 0.140 kN | 636 146(VF)-147(VR) tail  Fc gustStabDn 0.017 kN | 776 170(TFD)-173(TFD) gear  Fc gustStabUp 0.004 kN | 806 178(TFD)-181(TFD) gear  Fc gustStabUp 0.004 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.211/0.033 -> 0.211/0.033 (cert caps 3.18 -> 3.18); dropStep 0.431/0.068 -> 0.431/0.068 (cert caps 3.16 -> 3.16); dropOne 0.374/0.099 -> 0.374/0.099 (cert caps 2.07 -> 2.07); dropDriftR 0.430/0.069 -> 0.430/0.069 (cert caps 3.12 -> 3.12); dropDriftL 0.432/0.069 -> 0.432/0.069 (cert caps 3.14 -> 3.14); drop473 0.314/0.051 -> 0.314/0.051 (cert caps 3.11 -> 3.11)
+   mass (damage-on sim with its cert): P 542.237 kg / T 542.237 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/pc6_floats_2026-11-13.json | PC-6 Turbo Porter on Wipline 6100 amphibians | VALIDATED SET: REAL-FIGURES pending, PC-6
+   P: limit 3.8 g | BROKE AT 6.29 g | first beam 163 5(S1BR)-39(WF) wing/tension | cert 78931 ms | destroy 36859 ms
+   T: limit 3.8 g | BROKE AT 6.29 g | first beam 163 5(S1BR)-39(WF) wing/tension | cert 87310 ms | destroy 45187 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 2 of 617 members (of them moved by >= 1 kN: 0)
+      beam 585 138(FLK)-139(FLD) Fc 0.000 -> 0.010 kN (from 0) governing flownRud -> gustStabUp
+      beam 527 121(FLK)-123(FLD) Fc 0.000 -> 0.010 kN (from 0) governing flownRud -> gustStabUp
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 2c4006ed / T 4c34b4dd
+   TAIL GUST (T): stab mu 11.97 K 0.610 a 4.95/rad S 5.95 m2; lift increment up +5371 N / down -4929 N | fin mu 92.53 K 0.832 a 2.65/rad S 3.20 m2 l_t 5.00 m k_z 2.98 m, side gust 12.68 m/s; side-force increment R -6131 N / L +6013 N
+   tail gust governs 2 members (gustStabUp 2): 527 121(FLK)-123(FLD) gear  Fc gustStabUp 0.010 kN | 585 138(FLK)-139(FLD) gear  Fc gustStabUp 0.010 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.259/0.407 -> 0.259/0.407 (cert caps 0.86 -> 0.86); dropStep 0.273/0.184 -> 0.273/0.184 (cert caps 1.57 -> 1.57); dropOne 0.166/0.135 -> 0.166/0.135 (cert caps 1.08 -> 1.08); dropDriftR 0.606/0.216 -> 0.606/0.216 (cert caps 1.72 -> 1.72); dropDriftL 0.609/0.217 -> 0.609/0.217 (cert caps 1.71 -> 1.71); drop473 0.248/0.140 -> 0.248/0.140 (cert caps 1.82 -> 1.82)
+   mass (damage-on sim with its cert): P 2100.972 kg / T 2100.972 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json | c172_wipline2350 | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 11.90 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 62108 ms | destroy 82737 ms
+   T: limit 3.8 g | BROKE AT 11.90 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 56177 ms | destroy 76111 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 543 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 2def876f / T 6c87a25f
+   TAIL GUST (T): stab mu 13.84 K 0.636 a 4.82/rad S 2.65 m2; lift increment up +2251 N / down -2681 N | fin mu 77.86 K 0.824 a 1.90/rad S 1.55 m2 l_t 4.73 m k_z 2.08 m, side gust 12.56 m/s; side-force increment R -2188 N / L +2134 N
+   tail gust governs 2 members (gustStabUp 2): 441 107(FLD)-109(FLD) gear  Fc gustStabUp 0.001 kN | 491 121(FLD)-125(FLD) gear  Fc gustStabUp 0.001 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.019/0.070 -> 0.019/0.070 (cert caps 0.26 -> 0.26); dropStep 0.608/0.706 -> 0.608/0.706 (cert caps 0.86 -> 0.86); dropOne 1.362/0.615 -> 1.362/0.615 (cert caps 2.21 -> 2.21); dropDriftR 2.114/0.463 -> 2.114/0.463 (cert caps 4.56 -> 4.56); dropDriftL 2.280/0.451 -> 2.280/0.451 (cert caps 5.05 -> 5.05); drop473 2.076/0.415 -> 2.076/0.415 (cert caps 5.00 -> 5.00)
+   mass (damage-on sim with its cert): P 975.066 kg / T 975.066 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json | Trimotor (three Rotax 912)
+   P: limit 3.8 g | BROKE AT 5.96 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 46247 ms | destroy 13506 ms
+   T: limit 3.8 g | BROKE AT 5.96 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 68647 ms | destroy 15020 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 6 of 408 members (of them moved by >= 1 kN: 0)
+      beam 85 19(S4TR)-23(S5TR) Fc 0.506 -> 0.569 kN (+12 %) governing flownElev -> gustFinR
+      beam 84 18(S4TL)-22(S5TL) Fc 0.506 -> 0.569 kN (+12 %) governing flownElev -> gustFinR
+      beam 368 84(VF)-89(VR) Ft 0.050 -> 0.079 kN (+57 %) governing rollL -> gustFinR
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 34be2375 / T d8a60be5
+   TAIL GUST (T): stab mu 12.86 K 0.623 a 4.89/rad S 2.16 m2; lift increment up +1211 N / down -1187 N | fin mu 92.86 K 0.832 a 2.87/rad S 1.20 m2 l_t 4.22 m k_z 1.97 m, side gust 12.69 m/s; side-force increment R -2017 N / L +1993 N
+   tail gust governs 6 members (gustFinR 6): 84 18(S4TL)-22(S5TL) fus  Fc gustFinR 0.569 kN | 85 19(S4TR)-23(S5TR) fus  Fc gustFinR 0.569 kN | 368 84(VF)-89(VR) tail Ft gustFinR 0.079 kN | 370 84(VF)-90(VX) tail Ft gustFinR 0.083 kN | 374 84(VF)-91(VX) tail Ft gustFinR 0.083 kN | 379 79(FIN)-89(VR) tail  Fc gustFinR 0.019 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.033/0.160 -> 0.033/0.160 (cert caps 0.21 -> 0.21); dropNoseUp 0.047/0.134 -> 0.047/0.134 (cert caps 0.35 -> 0.35); dropOne 0.036/0.165 -> 0.036/0.165 (cert caps 0.21 -> 0.21); drop473 0.030/0.136 -> 0.030/0.136 (cert caps 0.22 -> 0.22)
+   mass (damage-on sim with its cert): P 827.047 kg / T 827.047 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/dc3_2026-10.json | DC-3 (full size)
+   P: limit 3.8 g | BROKE AT 14.92 g | first beam 192 44(WF)-54(WB) wing/kink | cert 92441 ms | destroy 101461 ms
+   T: limit 3.8 g | BROKE AT 14.92 g | first beam 192 44(WF)-54(WB) wing/kink | cert 97605 ms | destroy 93950 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 627 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 6416d087 / T f8e6f197
+   TAIL GUST (T): stab mu 9.19 K 0.558 a 5.00/rad S 15.04 m2; lift increment up +6849 N / down -8017 N | fin mu 51.55 K 0.798 a 2.20/rad S 10.37 m2 l_t 10.29 m k_z 5.22 m, side gust 12.16 m/s; side-force increment R -17067 N / L +17067 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.129/0.010 -> 0.129/0.010 (cert caps 6.57 -> 6.57); dropLevel 0.130/0.005 -> 0.130/0.005 (cert caps 12.42 -> 12.42); dropOne 0.207/0.053 -> 0.207/0.053 (cert caps 1.95 -> 1.95); drop473 0.129/0.006 -> 0.129/0.006 (cert caps 11.24 -> 11.24)
+   mass (damage-on sim with its cert): P 9108.245 kg / T 9108.245 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/mosquito.json | mosquito
+   P: limit 3.8 g | BROKE AT 5.39 g | first beam 272 53(WF)-37(WF) wing/kink | cert 98716 ms | destroy 25652 ms
+   T: limit 3.8 g | BROKE AT 5.39 g | first beam 272 53(WF)-37(WF) wing/kink | cert 106972 ms | destroy 20773 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 481 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P ec0650b0 / T a70ced40
+   TAIL GUST (T): stab mu 14.52 K 0.645 a 4.75/rad S 2.48 m2; lift increment up +1978 N / down -2168 N | fin mu 81.19 K 0.826 a 2.16/rad S 0.94 m2 l_t 4.03 m k_z 1.54 m, side gust 12.59 m/s; side-force increment R -1209 N / L +1165 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.044/0.049 -> 0.044/0.049 (cert caps 0.90 -> 0.90); dropLevel 0.010/0.044 -> 0.010/0.044 (cert caps 0.23 -> 0.23); dropOne 0.051/0.078 -> 0.051/0.078 (cert caps 0.65 -> 0.65); drop473 0.036/0.051 -> 0.036/0.051 (cert caps 0.71 -> 0.71)
+   mass (damage-on sim with its cert): P 680.296 kg / T 680.296 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/player/chinook_modified_2026-12-04.json | chinook_modified_2026-12-04.json
+   P: limit 3.8 g | BROKE AT 6.24 g | first beam 137 39(JS)-36(WR) wing/tension | cert 92749 ms | destroy 8857 ms
+   T: limit 3.8 g | BROKE AT 6.24 g | first beam 137 39(JS)-36(WR) wing/tension | cert 97217 ms | destroy 11151 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 422 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 8 [elevUpD kept; elevUpDuL kept; elevUpDuR kept; elevDownD kept; elevDownDuL kept; elevDownDuR kept; gustStabUp kept; gustFinR kept]
+   cert key: P 7ed30c88 / T 1e868678
+   TAIL GUST (T): stab mu 8.31 K 0.537 a 5.03/rad S 2.86 m2; lift increment up +1431 N / down -1408 N | fin mu 59.96 K 0.809 a 2.89/rad S 1.39 m2 l_t 2.44 m k_z 1.50 m, side gust 12.32 m/s; side-force increment R -1718 N / L +1726 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.022/0.133 -> 0.022/0.133 (cert caps 0.17 -> 0.17); dropLevel 0.016/0.198 -> 0.016/0.198 (cert caps 0.11 -> 0.11); dropOne 0.019/0.275 -> 0.019/0.275 (cert caps 0.10 -> 0.10); drop473 0.006/0.047 -> 0.006/0.047 (cert caps 0.11 -> 0.11)
+   mass (damage-on sim with its cert): P 385.711 kg / T 385.711 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/camel_2026-10.json | Camel (round body, open cockpit)
+   P: limit 3.8 g | BROKE AT 6.59 g | first beam 473 93(WF)-60(WF) wire/tension | cert 97879 ms | destroy 57619 ms
+   T: limit 3.8 g | BROKE AT 6.59 g | first beam 473 93(WF)-60(WF) wire/tension | cert 90850 ms | destroy 32676 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 659 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P c6c2c2f0 / T e1097680
+   TAIL GUST (T): stab mu 5.85 K 0.462 a 3.53/rad S 2.20 m2; lift increment up +441 N / down -378 N | fin mu 222.89 K 0.860 a 1.27/rad S 0.70 m2 l_t 3.66 m k_z 1.60 m, side gust 13.10 m/s; side-force increment R -585 N / L +568 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.011/0.014 -> 0.011/0.014 (cert caps 0.80 -> 0.80); dropLevel 0.006/0.025 -> 0.006/0.025 (cert caps 0.24 -> 0.24); dropOne 0.012/0.012 -> 0.012/0.012 (cert caps 1.02 -> 1.02); drop473 0.009/0.006 -> 0.009/0.006 (cert caps 1.41 -> 1.41)
+   mass (damage-on sim with its cert): P 729.166 kg / T 729.166 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/superpetrel_V4_2.json | superpetrel_V4_2.json
+   P: limit 3.8 g | BROKE AT 4.89 g | first beam 377 79(WB)-9(S2BR) wing/tension | cert 189224 ms | destroy 46081 ms
+   T: limit 3.8 g | BROKE AT 4.89 g | first beam 377 79(WB)-9(S2BR) wing/tension | cert 217511 ms | destroy 47920 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 3 of 845 members (of them moved by >= 1 kN: 0)
+      beam 828 176(TFD)-180(TFD) Fc 0.003 -> 0.024 kN (+620 %) governing gNoseSideR -> gustFinL
+      beam 734 160(HLK)-165(HLD) Fc 0.003 -> 0.005 kN (+71 %) governing pullDq -> gustFinL
+      beam 733 160(HLK)-164(HLD) Fc 0.003 -> 0.005 kN (+71 %) governing pullDq -> gustFinL
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 2 [elevDownDuR kept; rudRA kept]
+   cert key: P 72d66642 / T 5862de12
+   TAIL GUST (T): stab mu 9.35 K 0.562 a 4.37/rad S 1.75 m2; lift increment up +791 N / down -758 N | fin mu 54.96 K 0.803 a 3.36/rad S 1.17 m2 l_t 3.22 m k_z 1.40 m, side gust 12.23 m/s; side-force increment R -1841 N / L +1781 N
+   tail gust governs 5 members (gustFinL 3, gustStabDn 2): 733 160(HLK)-164(HLD) gear  Fc gustFinL 0.005 kN | 734 160(HLK)-165(HLD) gear  Fc gustFinL 0.005 kN | 735 161(HLD)-165(HLD) gear  Fc gustStabDn 0.001 kN | 736 162(HLD)-164(HLD) gear  Fc gustStabDn 0.001 kN | 828 176(TFD)-180(TFD) gear  Fc gustFinL 0.024 kN
+   fin-root ties: 24; cert caps up on 0
+   stab-root ties: 30; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.086/0.035 -> 0.086/0.035 (cert caps 2.47 -> 2.47); dropStep 0.035/0.041 -> 0.035/0.041 (cert caps 0.85 -> 0.85); dropOne 0.038/0.036 -> 0.038/0.036 (cert caps 1.07 -> 1.07); dropDriftR 0.066/0.041 -> 0.066/0.041 (cert caps 1.60 -> 1.60); dropDriftL 0.067/0.046 -> 0.067/0.046 (cert caps 1.47 -> 1.47); drop473 0.022/0.033 -> 0.022/0.033 (cert caps 0.66 -> 0.66)
+   mass (damage-on sim with its cert): P 605.337 kg / T 605.337 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/carbon_cub_ss.json | STOL Cub | VALIDATED SET: REAL-FIGURES-3
+   P: limit 3.8 g | BROKE AT 5.99 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 59132 ms | destroy 13552 ms
+   T: limit 3.8 g | BROKE AT 5.99 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 53787 ms | destroy 12924 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 395 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P bf80dc8d / T bb7dc37d
+   TAIL GUST (T): stab mu 7.73 K 0.522 a 4.68/rad S 2.79 m2; lift increment up +1291 N / down -1140 N | fin mu 82.35 K 0.827 a 2.15/rad S 0.98 m2 l_t 4.18 m k_z 1.83 m, side gust 12.60 m/s; side-force increment R -1207 N / L +1157 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.017/0.186 -> 0.017/0.186 (cert caps 0.13 -> 0.13); dropLevel 0.005/0.204 -> 0.005/0.204 (cert caps 0.04 -> 0.04); dropOne 0.019/0.190 -> 0.019/0.190 (cert caps 0.16 -> 0.16); drop473 0.013/0.126 -> 0.013/0.126 (cert caps 0.19 -> 0.19)
+   mass (damage-on sim with its cert): P 562.083 kg / T 562.083 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+bugReports/cessnaFloatsWOrks.json | cessnaFloatsWOrks | VALIDATED SET: LB.VALIDATED floats
+   P: limit 3.8 g | SIM DIVERGED | first beam 163 5(S1BR)-39(WF) wing/tension | cert 56962 ms | destroy 92495 ms
+   T: limit 3.8 g | SIM DIVERGED | first beam 163 5(S1BR)-39(WF) wing/tension | cert 62739 ms | destroy 85536 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 543 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 8e5a2875 / T 429557a5
+   TAIL GUST (T): stab mu 13.51 K 0.632 a 4.82/rad S 2.65 m2; lift increment up +2211 N / down -2609 N | fin mu 73.25 K 0.821 a 1.90/rad S 1.55 m2 l_t 4.78 m k_z 2.07 m, side gust 12.51 m/s; side-force increment R -2162 N / L +2107 N
+   tail gust governs 2 members (gustStabUp 2): 448 110(FLD)-112(FLD) gear  Fc gustStabUp 0.000 kN | 498 124(FLD)-128(FLD) gear  Fc gustStabUp 0.000 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.026/0.068 -> 0.026/0.068 (cert caps 0.38 -> 0.38); dropStep 0.032/0.071 -> 0.032/0.071 (cert caps 0.45 -> 0.45); dropOne 0.032/0.072 -> 0.032/0.072 (cert caps 0.45 -> 0.45); dropDriftR 0.064/0.174 -> 0.064/0.174 (cert caps 0.37 -> 0.37); dropDriftL 0.067/0.174 -> 0.067/0.174 (cert caps 0.38 -> 0.38); drop473 0.029/0.059 -> 0.029/0.059 (cert caps 0.48 -> 0.48)
+   mass (damage-on sim with its cert): P 951.334 kg / T 951.334 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/cessnaMetal (1).json | cessnaMetal
+   P: limit 3.8 g | BROKE AT 6.06 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 79568 ms | destroy 29954 ms
+   T: limit 3.8 g | BROKE AT 6.06 g | first beam 196 5(S1BR)-47(WB) wing/tension | cert 68159 ms | destroy 29316 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 452 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 80c670e3 / T 515e81b3
+   TAIL GUST (T): stab mu 10.18 K 0.579 a 4.66/rad S 2.65 m2; lift increment up +1435 N / down -1127 N | fin mu 69.75 K 0.818 a 1.99/rad S 1.46 m2 l_t 4.81 m k_z 2.03 m, side gust 12.46 m/s; side-force increment R -1967 N / L +1906 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.022/0.102 -> 0.022/0.102 (cert caps 0.21 -> 0.21); dropNoseUp 0.025/0.075 -> 0.025/0.075 (cert caps 0.33 -> 0.33); dropOne 0.025/0.087 -> 0.025/0.087 (cert caps 0.29 -> 0.29); drop473 0.017/0.066 -> 0.017/0.066 (cert caps 0.26 -> 0.26)
+   mass (damage-on sim with its cert): P 887.664 kg / T 887.664 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/ugly_bi.json | ugly bi
+   P: limit 3.8 g | BROKE AT 6.17 g | first beam 375 88(WB)-89(WB) wing/tension | cert 100340 ms | destroy 38555 ms
+   T: limit 3.8 g | BROKE AT 6.17 g | first beam 375 88(WB)-89(WB) wing/tension | cert 100333 ms | destroy 45503 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 1 of 730 members (of them moved by >= 1 kN: 0)
+      beam 690 148(VF)-153(VR) Ft 0.047 -> 0.052 kN (+12 %) governing flownRud -> gustFinR
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 1df40b8c / T 632809fc
+   TAIL GUST (T): stab mu 6.16 K 0.473 a 3.46/rad S 3.00 m2; lift increment up +989 N / down -618 N | fin mu 70.24 K 0.818 a 2.33/rad S 1.56 m2 l_t 3.09 m k_z 1.64 m, side gust 12.47 m/s; side-force increment R -1927 N / L +1880 N
+   tail gust governs 2 members (gustFinR 2): 677 145(VR)-148(VF) tail Ft gustFinR 0.223 kN | 690 148(VF)-153(VR) tail Ft gustFinR 0.052 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.047/0.007 -> 0.047/0.007 (cert caps 7.25 -> 7.25); dropLevel 0.037/0.014 -> 0.037/0.014 (cert caps 2.61 -> 2.61); dropOne 0.065/0.015 -> 0.065/0.015 (cert caps 3.95 -> 3.95); drop473 0.042/0.008 -> 0.042/0.008 (cert caps 5.47 -> 5.47)
+   mass (damage-on sim with its cert): P 671.101 kg / T 671.101 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/flydiy-build (4).json | flydiy-build
+   P: limit 3.8 g | BROKE AT 5.70 g | first beam 218 47(WB)-5(S1BR) wing/tension | cert 91992 ms | destroy 18668 ms
+   T: limit 3.8 g | BROKE AT 5.70 g | first beam 218 47(WB)-5(S1BR) wing/tension | cert 91191 ms | destroy 14585 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 650 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P dca0b2ce / T f470421e
+   TAIL GUST (T): stab mu 11.69 K 0.605 a 4.85/rad S 1.24 m2; lift increment up +663 N / down -735 N | fin mu 93.73 K 0.833 a 1.61/rad S 1.50 m2 l_t 3.58 m k_z 1.74 m, side gust 12.69 m/s; side-force increment R -1571 N / L +1571 N
+   tail gust governs 0 members
+   fin-root ties: 32; cert caps up on 0
+   stab-root ties: 0; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.033/0.031 -> 0.033/0.031 (cert caps 1.07 -> 1.07); dropNoseUp 0.022/0.035 -> 0.022/0.035 (cert caps 0.63 -> 0.63); dropOne 0.025/0.036 -> 0.025/0.036 (cert caps 0.68 -> 0.68); drop473 0.020/0.022 -> 0.020/0.022 (cert caps 0.90 -> 0.90)
+   mass (damage-on sim with its cert): P 434.713 kg / T 434.713 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/pawnee (1).json | pawnee
+   P: limit 3.8 g | BROKE AT 6.11 g | first beam 140 38(WR)-0(S0BL) wing/tension | cert 45528 ms | destroy 12133 ms
+   T: limit 3.8 g | BROKE AT 6.11 g | first beam 140 38(WR)-0(S0BL) wing/tension | cert 41619 ms | destroy 9149 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 404 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P c2f6546 / T 6bf0b316
+   TAIL GUST (T): stab mu 6.37 K 0.480 a 4.60/rad S 2.29 m2; lift increment up +780 N / down -924 N | fin mu 83.56 K 0.828 a 2.76/rad S 1.27 m2 l_t 2.91 m k_z 1.87 m, side gust 12.61 m/s; side-force increment R -1430 N / L +1401 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.040/0.105 -> 0.040/0.105 (cert caps 0.38 -> 0.38); dropLevel 0.061/0.113 -> 0.061/0.113 (cert caps 0.54 -> 0.54); dropOne 0.048/0.097 -> 0.048/0.097 (cert caps 0.50 -> 0.50); drop473 0.030/0.066 -> 0.030/0.066 (cert caps 0.45 -> 0.45)
+   mass (damage-on sim with its cert): P 422.902 kg / T 422.902 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/cub_chord160.json | piperCub | VALIDATED SET: REAL-FIGURES-3
+   P: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 42424 ms | destroy 9996 ms
+   T: limit 3.8 g | BROKE AT 6.01 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 37439 ms | destroy 9211 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 404 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 13858fac / T 16d109fc
+   TAIL GUST (T): stab mu 6.33 K 0.479 a 4.71/rad S 2.48 m2; lift increment up +889 N / down -798 N | fin mu 84.89 K 0.828 a 2.15/rad S 0.98 m2 l_t 4.12 m k_z 1.99 m, side gust 12.62 m/s; side-force increment R -1037 N / L +1009 N
+   tail gust governs 4 members (gustFinL 4): 332 82(VX)-81(VR) tail  Fc gustFinL 0.009 kN | 333 81(VR)-83(VX) tail  Fc gustFinL 0.009 kN | 342 90(VX)-89(VR) tail  Fc gustFinL 0.008 kN | 343 89(VR)-91(VX) tail  Fc gustFinL 0.008 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.009/0.242 -> 0.009/0.242 (cert caps 0.05 -> 0.05); dropLevel 0.004/0.183 -> 0.004/0.183 (cert caps 0.03 -> 0.03); dropOne 0.009/0.227 -> 0.009/0.227 (cert caps 0.05 -> 0.05); drop473 0.007/0.147 -> 0.007/0.147 (cert caps 0.07 -> 0.07)
+   mass (damage-on sim with its cert): P 475.905 kg / T 475.905 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+builds/candidates/jodel_geo.json | jodelD112 | VALIDATED SET: REAL-FIGURES: the D.112 wing
+   P: limit 3.8 g | BROKE AT 6.07 g | first beam 191 47(WB)-39(WF) wing/tension | cert 86918 ms | destroy 28458 ms
+   T: limit 3.8 g | BROKE AT 6.07 g | first beam 191 47(WB)-39(WF) wing/tension | cert 71747 ms | destroy 25348 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 502 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 1718ab9b / T eb12802b
+   TAIL GUST (T): stab mu 8.58 K 0.544 a 4.31/rad S 2.21 m2; lift increment up +600 N / down -790 N | fin mu 69.34 K 0.818 a 2.20/rad S 1.03 m2 l_t 3.65 m k_z 1.67 m, side gust 12.46 m/s; side-force increment R -1218 N / L +1186 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.034/0.027 -> 0.034/0.027 (cert caps 1.27 -> 1.27); dropLevel 0.022/0.048 -> 0.022/0.048 (cert caps 0.45 -> 0.45); dropOne 0.039/0.030 -> 0.039/0.030 (cert caps 1.28 -> 1.28); drop473 0.027/0.016 -> 0.027/0.016 (cert caps 1.72 -> 1.72)
+   mass (damage-on sim with its cert): P 463.500 kg / T 463.500 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/carbon_cub_ss_skis.json | Carbon Cub SS on skis | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 5.98 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 55367 ms | destroy 13425 ms
+   T: limit 3.8 g | BROKE AT 5.98 g | first beam 156 5(S1BR)-40(WF) wing/tension | cert 45535 ms | destroy 13591 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 395 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 9086902b / T 5e93887b
+   TAIL GUST (T): stab mu 8.38 K 0.539 a 4.68/rad S 2.79 m2; lift increment up +1375 N / down -1216 N | fin mu 90.13 K 0.831 a 2.15/rad S 0.98 m2 l_t 4.16 m k_z 1.83 m, side gust 12.67 m/s; side-force increment R -1240 N / L +1197 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.020/0.232 -> 0.020/0.232 (cert caps 0.12 -> 0.12); dropLevel 0.007/0.261 -> 0.007/0.261 (cert caps 0.04 -> 0.04); dropOne 0.020/0.238 -> 0.020/0.238 (cert caps 0.12 -> 0.12); drop473 0.014/0.159 -> 0.014/0.159 (cert caps 0.17 -> 0.17)
+   mass (damage-on sim with its cert): P 609.282 kg / T 609.282 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json | cessna172 | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 6.22 g | first beam 196 1(S0BR)-47(WB) wing/tension | cert 74661 ms | destroy 31373 ms
+   T: limit 3.8 g | BROKE AT 6.22 g | first beam 196 1(S0BR)-47(WB) wing/tension | cert 63902 ms | destroy 26464 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 467 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 1 [pullA kept]
+   cert key: P f9674bd9 / T 823648a9
+   TAIL GUST (T): stab mu 13.47 K 0.631 a 4.80/rad S 3.11 m2; lift increment up +2416 N / down -2071 N | fin mu 68.46 K 0.817 a 1.99/rad S 1.46 m2 l_t 4.77 m k_z 1.90 m, side gust 12.45 m/s; side-force increment R -2049 N / L +1998 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.023/0.037 -> 0.023/0.037 (cert caps 0.62 -> 0.62); dropNoseUp 0.022/0.043 -> 0.022/0.043 (cert caps 0.52 -> 0.52); dropOne 0.029/0.055 -> 0.029/0.055 (cert caps 0.52 -> 0.52); drop473 0.017/0.029 -> 0.017/0.029 (cert caps 0.61 -> 0.61)
+   mass (damage-on sim with its cert): P 978.700 kg / T 978.700 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json | birdman
+   P: limit 3.8 g | BROKE AT 6.01 g | first beam 133 5(S1BR)-33(WF) wing/tension | cert 87215 ms | destroy 12215 ms
+   T: limit 3.8 g | BROKE AT 6.01 g | first beam 133 5(S1BR)-33(WF) wing/tension | cert 84374 ms | destroy 11274 ms
+   P cert.unconv: 1 [elevUpDuR conv 0.0117 res 1.31 it 226]
+   T cert.unconv: 1 [elevUpDuR conv 0.0117 res 1.31 it 226]
+   envelopes moved > 10 %: 0 of 391 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 6 [elevUpD kept; elevUpDuL kept; elevUpDuR first answer stands; elevDownD kept; elevDownDuL kept; elevDownDuR kept]
+   cert key: P 5680f014 / T f4b1c7e4
+   TAIL GUST (T): stab mu 5.90 K 0.464 a 4.80/rad S 2.86 m2; lift increment up +1102 N / down -989 N | fin mu 88.96 K 0.831 a 2.64/rad S 1.42 m2 l_t 2.42 m k_z 1.81 m, side gust 12.66 m/s; side-force increment R -1696 N / L +1629 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.010/0.188 -> 0.010/0.188 (cert caps 0.08 -> 0.08); dropLevel 0.007/0.126 -> 0.007/0.126 (cert caps 0.07 -> 0.07); dropOne 0.010/0.143 -> 0.010/0.143 (cert caps 0.10 -> 0.10); drop473 0.006/0.099 -> 0.006/0.099 (cert caps 0.09 -> 0.09)
+   mass (damage-on sim with its cert): P 386.377 kg / T 386.377 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json | twinBoomFail
+   P: limit 3.8 g | BROKE AT 16.26 g | first beam 181 45(WB)-39(WF) wing/tension | cert 92351 ms | destroy 63326 ms
+   T: limit 3.8 g | BROKE AT 16.26 g | first beam 181 45(WB)-39(WF) wing/tension | cert 86780 ms | destroy 58300 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 619 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P ee9ec8a2 / T 19d6e592
+   TAIL GUST (T): stab mu 13.45 K 0.631 a 4.90/rad S 1.36 m2; lift increment up +799 N / down -802 N | fin mu 65.86 K 0.814 a 1.49/rad S 1.62 m2 l_t 4.60 m k_z 1.90 m, side gust 12.41 m/s; side-force increment R -1594 N / L +1594 N
+   tail gust governs 0 members
+   fin-root ties: 32; cert caps up on 0
+   stab-root ties: 0; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.024/0.086 -> 0.024/0.086 (cert caps 0.27 -> 0.27); dropNoseUp 0.021/0.129 -> 0.021/0.129 (cert caps 0.16 -> 0.16); dropOne 0.020/0.109 -> 0.020/0.109 (cert caps 0.18 -> 0.18); drop473 0.017/0.080 -> 0.017/0.080 (cert caps 0.21 -> 0.21)
+   mass (damage-on sim with its cert): P 465.409 kg / T 465.409 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/Twin_busher_floats_3.json | Twin busher floats 3
+   P: limit 3.8 g | BROKE UP | first beam 184 5(S1BR)-40(WB) wing/tension | cert 135968 ms | destroy 168350 ms
+   T: limit 3.8 g | BROKE UP | first beam 184 5(S1BR)-40(WB) wing/tension | cert 119237 ms | destroy 182712 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 747 members (of them moved by >= 1 kN: 0)
+   destroy g move: - (BROKE UP / BROKE UP); limit g same
+   T load-stepped cases: 0
+   cert key: P 7cbc5fae / T 69b177e
+   TAIL GUST (T): stab mu 12.42 K 0.617 a 4.82/rad S 4.99 m2; lift increment up +3548 N / down -3010 N | fin mu 118.05 K 0.842 a 1.27/rad S 2.09 m2 l_t 4.05 m k_z 1.95 m, side gust 12.83 m/s; side-force increment R -2067 N / L +2067 N
+   tail gust governs 8 members (gustStabDn 8): 653 150(FLD)-154(FLD) gear  Fc gustStabDn 0.001 kN | 657 154(FLD)-157(FLD) gear  Fc gustStabDn 0.001 kN | 660 153(FLD)-157(FLD) gear  Fc gustStabDn 0.001 kN | 679 155(FLK)-157(FLD) gear  Fc gustStabDn 0.000 kN | 705 166(FLD)-168(FLD) gear  Fc gustStabDn 0.001 kN | 707 168(FLD)-171(FLD) gear  Fc gustStabDn 0.001 kN
+   fin-root ties: 24; cert caps up on 0
+   stab-root ties: 0; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.050/0.100 -> 0.050/0.100 (cert caps 0.34 -> 0.34); dropStep 0.487/0.305 -> 0.487/0.305 (cert caps 1.32 -> 1.32); dropOne 0.109/0.207 -> 0.109/0.207 (cert caps 0.40 -> 0.40); dropDriftR 0.656/0.233 -> 0.656/0.233 (cert caps 2.06 -> 2.06); dropDriftL 0.641/0.233 -> 0.641/0.233 (cert caps 2.01 -> 2.01); drop473 0.075/0.188 -> 0.075/0.188 (cert caps 0.31 -> 0.31)
+   mass (damage-on sim with its cert): P 812.793 kg / T 812.793 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/flydiy-build (3).json | flydiy-build
+   P: limit 3.8 g | BROKE AT 4.63 g | first beam 181 45(WB)-39(WF) wing/tension | cert 71116 ms | destroy 9841 ms
+   T: limit 3.8 g | BROKE AT 4.63 g | first beam 181 45(WB)-39(WF) wing/tension | cert 76480 ms | destroy 12458 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 614 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 604b03ce / T b41d685e
+   TAIL GUST (T): stab mu 13.48 K 0.632 a 4.95/rad S 1.36 m2; lift increment up +888 N / down -936 N | fin mu 78.36 K 0.824 a 1.61/rad S 1.50 m2 l_t 4.12 m k_z 1.84 m, side gust 12.56 m/s; side-force increment R -1597 N / L +1597 N
+   tail gust governs 0 members
+   fin-root ties: 32; cert caps up on 0
+   stab-root ties: 0; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.037/0.032 -> 0.037/0.032 (cert caps 1.16 -> 1.16); dropNoseUp 0.026/0.036 -> 0.026/0.036 (cert caps 0.70 -> 0.70); dropOne 0.029/0.037 -> 0.029/0.037 (cert caps 0.80 -> 0.80); drop473 0.022/0.023 -> 0.022/0.023 (cert caps 0.97 -> 0.97)
+   mass (damage-on sim with its cert): P 433.985 kg / T 433.985 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/c172r_wipline2350_landprop_2026-10-20.json | cessna172r wipline2350 landprop | VALIDATED SET: 
+   P: limit 3.8 g | BROKE AT 9.33 g | first beam 140 38(WR)-6(S1TL) wing/tension | cert 64637 ms | destroy 63373 ms
+   T: limit 3.8 g | BROKE AT 9.33 g | first beam 140 38(WR)-6(S1TL) wing/tension | cert 62820 ms | destroy 42399 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 558 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 1 [pullDq kept]
+   cert key: P 11926eb1 / T b7f06401
+   TAIL GUST (T): stab mu 15.44 K 0.655 a 4.80/rad S 3.11 m2; lift increment up +2637 N / down -2270 N | fin mu 90.93 K 0.832 a 1.90/rad S 1.55 m2 l_t 4.70 m k_z 2.09 m, side gust 12.67 m/s; side-force increment R -2230 N / L +2180 N
+   tail gust governs 12 members (gustStabDn 12): 454 110(FLD)-113(FLD) gear  Fc gustStabDn 0.000 kN | 456 108(FLK)-113(FLD) gear  Fc gustStabDn 0.000 kN | 457 109(FLD)-113(FLD) gear  Fc gustStabDn 0.000 kN | 477 117(FLK)-122(FLD) gear  Fc gustStabDn 0.000 kN | 480 108(FLK)-109(FLD) gear  Fc gustStabDn 0.000 kN | 492 120(FLK)-121(FLD) gear  Fc gustStabDn 0.000 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.017/0.058 -> 0.017/0.058 (cert caps 0.30 -> 0.30); dropStep 4.287/0.205 -> 4.287/0.205 (cert caps 20.30 -> 20.30); dropOne 4.048/0.208 -> 4.048/0.208 (cert caps 17.70 -> 17.70); dropDriftR 2.853/0.186 -> 2.853/0.186 (cert caps 10.00 -> 10.00); dropDriftL 2.789/0.186 -> 2.789/0.186 (cert caps 9.93 -> 9.93); drop473 3.306/0.386 -> 3.306/0.386 (cert caps 8.56 -> 8.56)
+   mass (damage-on sim with its cert): P 1121.824 kg / T 1121.824 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json | Four (wing nacelles, four Rotax 912)
+   P: limit 3.8 g | BROKE AT 6.03 g | first beam 137 5(S1BR)-34(WF) wing/tension | cert 56809 ms | destroy 13482 ms
+   T: limit 3.8 g | BROKE AT 6.03 g | first beam 137 5(S1BR)-34(WF) wing/tension | cert 65368 ms | destroy 14283 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 4 of 413 members (of them moved by >= 1 kN: 0)
+      beam 373 83(VF)-88(VR) Ft 0.060 -> 0.072 kN (+19 %) governing pullAq -> gustFinL
+      beam 379 83(VF)-90(VX) Ft 0.067 -> 0.077 kN (+15 %) governing rudRA -> gustFinL
+      beam 375 83(VF)-89(VX) Ft 0.067 -> 0.077 kN (+15 %) governing rudRA -> gustFinL
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 702a3be8 / T 8ad3fb38
+   TAIL GUST (T): stab mu 14.58 K 0.645 a 4.89/rad S 2.16 m2; lift increment up +1277 N / down -1236 N | fin mu 152.98 K 0.851 a 2.87/rad S 1.20 m2 l_t 4.15 m k_z 2.34 m, side gust 12.96 m/s; side-force increment R -2053 N / L +2053 N
+   tail gust governs 4 members (gustFinL 3, gustFinR 1): 373 83(VF)-88(VR) tail Ft gustFinL 0.072 kN | 375 83(VF)-89(VX) tail Ft gustFinL 0.077 kN | 379 83(VF)-90(VX) tail Ft gustFinL 0.077 kN | 384 78(FIN)-88(VR) tail  Fc gustFinR 0.017 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.030/0.290 -> 0.030/0.290 (cert caps 0.16 -> 0.16); dropNoseUp 0.045/0.204 -> 0.045/0.204 (cert caps 0.34 -> 0.34); dropOne 0.049/0.278 -> 0.049/0.278 (cert caps 0.24 -> 0.24); drop473 0.028/0.248 -> 0.028/0.248 (cert caps 0.18 -> 0.18)
+   mass (damage-on sim with its cert): P 938.987 kg / T 938.987 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/build_v9_stock_2026-09-15.json | stock (Garage Special) — v9, the tile wood / the spec tubeFabric: the outgoing vintage of the construction wire
+   P: limit 3.8 g | BROKE AT 7.68 g | first beam 141 37(WF)-39(WF) wing/kink | cert 35922 ms | destroy 8977 ms
+   T: limit 3.8 g | BROKE AT 7.68 g | first beam 141 37(WF)-39(WF) wing/kink | cert 46191 ms | destroy 17205 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 3 of 404 members (of them moved by >= 1 kN: 0)
+      beam 378 79(FIN)-84(VF) Ft 0.074 -> 0.089 kN (+20 %) governing rudRA -> gustFinR
+      beam 360 84(VF)-88(VF) Ft 0.042 -> 0.049 kN (+17 %) governing rudRA -> gustFinR
+      beam 375 79(FIN)-89(VR) Fc 0.006 -> 0.011 kN (+94 %) governing rudRA -> gustFinR
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P 99a471b8 / T b38a7a48
+   TAIL GUST (T): stab mu 7.50 K 0.516 a 4.63/rad S 2.29 m2; lift increment up +1096 N / down -924 N | fin mu 70.75 K 0.819 a 2.85/rad S 1.25 m2 l_t 3.66 m k_z 1.95 m, side gust 12.48 m/s; side-force increment R -1619 N / L +1648 N
+   tail gust governs 3 members (gustFinR 3): 360 84(VF)-88(VF) tail Ft gustFinR 0.049 kN | 375 79(FIN)-89(VR) tail  Fc gustFinR 0.011 kN | 378 79(FIN)-84(VF) tail Ft gustFinR 0.089 kN
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.054/0.124 -> 0.054/0.124 (cert caps 0.43 -> 0.43); dropLevel 0.025/0.056 -> 0.025/0.056 (cert caps 0.44 -> 0.44); dropOne 0.063/0.070 -> 0.063/0.070 (cert caps 0.90 -> 0.90); drop473 0.045/0.039 -> 0.045/0.039 (cert caps 1.16 -> 1.16)
+   mass (damage-on sim with its cert): P 513.097 kg / T 513.097 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+
+tools/fixtures/test_copies/dc3_study_2026-10-23.json | DC-3 study (0.62 scale)
+   P: limit 3.8 g | BROKE AT 11.26 g | first beam 139 35(WR)-41(WB) wing/kink | cert 94880 ms | destroy 69070 ms
+   T: limit 3.8 g | BROKE AT 11.26 g | first beam 139 35(WR)-41(WB) wing/kink | cert 110037 ms | destroy 69420 ms
+   P cert.unconv: 0
+   T cert.unconv: 0
+   envelopes moved > 10 %: 0 of 511 members (of them moved by >= 1 kN: 0)
+   destroy g move: +0.00 g; limit g same
+   T load-stepped cases: 0
+   cert key: P bb80d8c9 / T d1eade19
+   TAIL GUST (T): stab mu 25.33 K 0.728 a 5.20/rad S 4.69 m2; lift increment up +4040 N / down -4222 N | fin mu 342.40 K 0.867 a 2.04/rad S 2.51 m2 l_t 4.79 m k_z 3.08 m, side gust 13.21 m/s; side-force increment R -5139 N / L +5139 N
+   tail gust governs 0 members
+   fin-root ties: 16; cert caps up on 0
+   stab-root ties: 24; cert caps up on 0
+   drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): drop 0.093/0.070 -> 0.093/0.070 (cert caps 1.33 -> 1.33); dropLevel 0.100/0.060 -> 0.100/0.060 (cert caps 1.67 -> 1.67); dropOne 0.226/0.061 -> 0.226/0.061 (cert caps 1.86 -> 1.86); drop473 0.059/0.049 -> 0.059/0.049 (cert caps 1.16 -> 1.16)
+   mass (damage-on sim with its cert): P 4272.949 kg / T 4272.949 kg (same)
+   tow hook: refs.towHook null; hook cases govern 0 members
+

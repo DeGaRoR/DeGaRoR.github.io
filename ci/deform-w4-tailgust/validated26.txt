@@ -1,0 +1,26 @@
+builds/archaeopteryx_2026-11-10.json | Archaeopteryx | VALIDATED SET: REAL-FIGURES tests it, Archaeopteryx
+builds/candidates/pa18_floats_chord160.json | build | VALIDATED SET: REAL-FIGURES-3
+tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json | c172_wipline2350 | VALIDATED SET: 
+tools/fixtures/test_copies/carbon_cub_ss_skis.json | Carbon Cub SS on skis | VALIDATED SET: 
+tools/fixtures/test_copies/carbon_cub_ss_pod.json | Carbon Cub SS with the belly pod | VALIDATED SET: 
+builds/cessna172r_2026-11-08.json | Cessna 172 | VALIDATED SET: LB.VALIDATED metal
+tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json | cessna172 | VALIDATED SET: 
+tools/fixtures/test_copies/c172r_wipline2350_landprop_2026-10-20.json | cessna172r wipline2350 landprop | VALIDATED SET: 
+tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json | cessna172r wipline2350 stcprop | VALIDATED SET: REAL-FIGURES' c172rf until the floats V2 lands - the user 12 Nov
+bugReports/cessnaFloatsWOrks.json | cessnaFloatsWOrks | VALIDATED SET: LB.VALIDATED floats
+builds/cub_2026-09-20.json | Client Cub | VALIDATED SET: 
+builds/jodel_2026-09-20_corrected.json | jodelD112 | VALIDATED SET: LB.VALIDATED jodel
+builds/candidates/jodel_geo.json | jodelD112 | VALIDATED SET: REAL-FIGURES: the D.112 wing
+tools/fixtures/test_copies/composite_jodel_2026-10-07.json | JodelGlass | VALIDATED SET: 
+tools/fixtures/test_copies/cool_heads_out_cub.json | NewCub | VALIDATED SET: 
+tools/fixtures/test_copies/pc6_skis.json | PC-6 on wheel-skis | VALIDATED SET: PC-6
+builds/candidates/pc6_floats_2026-11-13.json | PC-6 Turbo Porter on Wipline 6100 amphibians | VALIDATED SET: REAL-FIGURES pending, PC-6
+builds/candidates/pc6_drafting_2026-11-11.json | PC-6/B2-H4 | VALIDATED SET: REAL-FIGURES pending, PC-6
+builds/cub_2026-09-20_corrected.json | piperCub | VALIDATED SET: LB.VALIDATED cub
+builds/candidates/cub_chord160.json | piperCub | VALIDATED SET: REAL-FIGURES-3
+tools/fixtures/test_copies/cub_quadwin_2026-10.json | piperCub - quad rear window (WINDOWS-FREE) | VALIDATED SET: 
+tools/fixtures/test_copies/stol_cub_kit.json | piperCub STOL | VALIDATED SET: 
+builds/candidates/ruckus_2026-11-09.json | Ruckus | VALIDATED SET: REAL-FIGURES (the user 12 Nov
+builds/candidates/ruckus_std_2026-11-09.json | Ruckus (standard) | VALIDATED SET: REAL-FIGURES (the user 12 Nov
+builds/candidates/stol_cub_showcase.json | STOL Cub | VALIDATED SET: 
+builds/candidates/carbon_cub_ss.json | STOL Cub | VALIDATED SET: REAL-FIGURES-3

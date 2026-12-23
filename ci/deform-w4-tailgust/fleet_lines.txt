@@ -1,0 +1,64 @@
+i | name | gust governs n (per case) | the largest gust-governed envelope (kN, P -> T) | members moved >10%% | fin/stab mu K | fin side inc N | stab lift inc N | T unconv gust cases
+0 | piperCub | 4 {"gustFinL": 2, "gustFinR": 2} | 82(VX)-81(VR) Fc gustFinL 0.009 -> 0.010 | 4 | fin mu 86.3 K 0.83 stab mu 5.8 K 0.46 | -1015/+993 | +807/-717 | -
+1 | jodelD112 | 0 {} | - | 0 | fin mu 80.1 K 0.83 stab mu 7.9 K 0.53 | -1203/+1169 | +534/-705 | -
+2 | chinook_modified_2026-12-04.json | 0 {} | - | 0 | fin mu 60.0 K 0.81 stab mu 8.3 K 0.54 | -1718/+1726 | +1431/-1408 | -
+3 | Stearman (round body, open cockpits) | 0 {} | - | 0 | fin mu 172.3 K 0.85 stab mu 6.8 K 0.50 | -1418/+1382 | +1249/-1144 | -
+4 | Tiger Moth (round body, open cockpits) | 1 {"gustFinR": 1} | 137(VR)-140(VF) Ft gustFinR 0.125 -> 0.132 | 0 | fin mu 101.1 K 0.84 stab mu 5.5 K 0.45 | -1283/+1251 | +728/-757 | -
+5 | Camel (round body, open cockpit) | 0 {} | - | 0 | fin mu 222.9 K 0.86 stab mu 5.9 K 0.46 | -585/+568 | +441/-378 | -
+6 | DC-3 (full size) | 0 {} | - | 0 | fin mu 61.2 K 0.81 stab mu 9.9 K 0.57 | -16867/+16867 | +9056/-9712 | -
+7 | build | 2 {"gustFinR": 2} | 90(VX)-89(VR) Fc gustFinR 0.017 -> 0.026 | 2 | fin mu 121.0 K 0.84 stab mu 9.1 K 0.56 | -1358/+1313 | +1238/-1105 | -
+8 | superpetrel_V4_2.json | 5 {"gustFinL": 3, "gustStabDn": 2} | 176(TFD)-180(TFD) Fc gustFinL 0.003 -> 0.024 | 3 | fin mu 55.0 K 0.80 stab mu 9.3 K 0.56 | -1841/+1781 | +791/-758 | -
+9 | Ruckus (standard) | 2 {"gustFinR": 2} | 18(S4TL)-22(S5TL) Fc gustFinR 0.061 -> 0.068 | 2 | fin mu 75.2 K 0.82 stab mu 5.9 K 0.46 | -552/+608 | +489/-414 | -
+10 | Ruckus | 2 {"gustFinR": 2} | 18(S4TL)-22(S5TL) Fc gustFinR 0.104 -> 0.125 | 2 | fin mu 84.7 K 0.83 stab mu 7.3 K 0.51 | -694/+816 | +903/-764 | -
+11 | STOL Cub | 0 {} | - | 0 | fin mu 82.4 K 0.83 stab mu 7.7 K 0.52 | -1207/+1157 | +1291/-1140 | -
+12 | Cessna 172 | 1 {"gustFinR": 1} | 106(VF)-111(VR) Ft gustFinR 0.049 -> 0.060 | 1 | fin mu 61.1 K 0.81 stab mu 14.9 K 0.65 | -2605/+2572 | +2616/-2188 | -
+13 | Electric trainer | 0 {} | - | 0 | fin mu 82.3 K 0.83 stab mu 20.5 K 0.70 | -1417/+1399 | +711/-763 | -
+14 | cessnaFloatsWOrks | 2 {"gustStabUp": 2} | 110(FLD)-112(FLD) Fc gustStabUp 0.000 -> 0.000 | 0 | fin mu 73.3 K 0.82 stab mu 13.5 K 0.63 | -2162/+2107 | +2211/-2609 | -
+15 | build | 0 {} | - | 0 | fin mu 39.7 K 0.78 stab mu 5.0 K 0.43 | -1585/+1601 | +954/-796 | -
+16 | Client Cub | 4 {"gustFinL": 2, "gustFinR": 2} | 82(VX)-81(VR) Fc gustFinL 0.009 -> 0.010 | 4 | fin mu 86.3 K 0.83 stab mu 5.8 K 0.46 | -1015/+993 | +807/-717 | -
+17 | cessnaMetal | 0 {} | - | 0 | fin mu 69.8 K 0.82 stab mu 10.2 K 0.58 | -1967/+1906 | +1435/-1127 | -
+18 | Twin busher floats 4b | 2 {"gustStabUp": 2} | 135(FLD)-139(FLD) Fc gustStabUp 0.001 -> 0.001 | 0 | fin mu 123.8 K 0.84 stab mu 14.6 K 0.65 | -2132/+2132 | +4034/-3899 | -
+19 | STOL Cub | 0 {} | - | 0 | fin mu 102.1 K 0.84 stab mu 5.8 K 0.46 | -1105/+1109 | +1227/-1079 | -
+20 | ugly bi | 2 {"gustFinR": 2} | 145(VR)-148(VF) Ft gustFinR 0.217 -> 0.223 | 1 | fin mu 70.2 K 0.82 stab mu 6.2 K 0.47 | -1927/+1880 | +989/-618 | -
+21 | mosquito | 0 {} | - | 0 | fin mu 81.2 K 0.83 stab mu 14.5 K 0.64 | -1208/+1164 | +1977/-2167 | -
+22 | pusherLight | 0 {} | - | 0 | fin mu 65.4 K 0.81 stab mu 7.7 K 0.52 | -1197/+1124 | +1064/-931 | -
+23 | flydiy-build | 0 {} | - | 0 | fin mu 93.7 K 0.83 stab mu 11.7 K 0.61 | -1571/+1571 | +663/-735 | -
+24 | B-ITES | 5 {"gustFinR": 5} | 18(S4TL)-22(S5TL) Fc gustFinR 0.115 -> 0.131 | 5 | fin mu 101.1 K 0.84 stab mu 12.0 K 0.61 | -1543/+1490 | +806/-900 | -
+25 | flydiy-build | 6 {"gustStabUp": 2, "gustFinR": 2, "gustStabDn": 2} | 102(FLD)-104(FLD) Fc gustFinR 0.001 -> 0.001 | 0 | fin mu 69.0 K 0.82 stab mu 6.0 K 0.47 | -1585/+1585 | +1036/-934 | -
+26 | pawnee | 0 {} | - | 0 | fin mu 83.6 K 0.83 stab mu 6.4 K 0.48 | -1430/+1401 | +780/-924 | -
+27 | sailPlane | 2 {"gustFinR": 2} | 16(S4BL)-19(S4TR) Ft gustFinR 0.007 -> 0.007 | 0 | fin mu 75.0 K 0.82 stab mu 5.7 K 0.46 | -793/+843 | +531/-393 | -
+29 | piperCub | 4 {"gustFinL": 4} | 82(VX)-81(VR) Fc gustFinL 0.009 -> 0.009 | 0 | fin mu 84.9 K 0.83 stab mu 6.3 K 0.48 | -1037/+1009 | +889/-798 | -
+30 | build | 2 {"gustStabDn": 2} | 99(FLD)-103(FLD) Fc gustStabDn 0.000 -> 0.000 | 0 | fin mu 125.2 K 0.84 stab mu 9.9 K 0.57 | -1378/+1334 | +1340/-1206 | -
+31 | Archaeopteryx | 4 {"gustFinL": 4} | 18(S4TL)-22(S5TL) Fc gustFinL 0.206 -> 0.223 | 58 | fin mu 18.7 K 0.69 stab mu 4.0 K 0.38 | -1024/+1024 | +361/-356 | -
+32 | jodelD112 | 0 {} | - | 0 | fin mu 69.3 K 0.82 stab mu 8.6 K 0.54 | -1218/+1186 | +600/-790 | -
+33 | NewCub | 2 {"gustStabDn": 2} | 73(FIN)-84(VX) Fc gustStabDn 0.000 -> 0.000 | 0 | fin mu 80.9 K 0.83 stab mu 5.4 K 0.45 | -982/+967 | +473/-423 | -
+34 | Carbon Cub SS with the belly pod | 0 {} | - | 0 | fin mu 84.9 K 0.83 stab mu 7.9 K 0.53 | -1214/+1168 | +1313/-1159 | -
+35 | Carbon Cub SS on skis | 0 {} | - | 0 | fin mu 90.1 K 0.83 stab mu 8.4 K 0.54 | -1240/+1197 | +1375/-1216 | -
+36 | PC-6 on wheel-skis | 0 {} | - | 0 | fin mu 106.5 K 0.84 stab mu 8.3 K 0.54 | -4780/+4736 | +4154/-3811 | gustStabUp,gustStabDn,gustFinR,gustFinL
+37 | trailer_hull_classic_pylon.json | 4 {"gustFinL": 2, "gustStabUp": 2} | 108(HLD)-112(HLD) Fc gustFinL 0.016 -> 0.026 | 4 | fin mu 76.2 K 0.82 stab mu 13.0 K 0.62 | -2020/+2068 | +2220/-2618 | -
+38 | cessna172 | 0 {} | - | 0 | fin mu 68.5 K 0.82 stab mu 13.5 K 0.63 | -2049/+1998 | +2416/-2071 | -
+39 | piperCub STOL | 2 {"gustFinL": 2} | 82(VX)-81(VR) Fc gustFinL 0.009 -> 0.010 | 0 | fin mu 97.0 K 0.83 stab mu 5.7 K 0.46 | -1000/+985 | +795/-703 | -
+40 | piperCub - quad rear window (WINDOWS-FREE) | 4 {"gustFinL": 2, "gustFinR": 2} | 82(VX)-81(VR) Fc gustFinL 0.009 -> 0.010 | 4 | fin mu 86.6 K 0.83 stab mu 5.8 K 0.46 | -1016/+994 | +809/-719 | -
+41 | birdman | 0 {} | - | 0 | fin mu 89.0 K 0.83 stab mu 5.9 K 0.46 | -1696/+1629 | +1102/-989 | -
+42 | flydiy-build | 4 {"gustFinR": 4} | 79(VF)-80(VR) Fc gustFinR 0.077 -> 0.078 | 0 | fin mu 74.3 K 0.82 stab mu 7.2 K 0.51 | -1201/+1201 | +1038/-896 | -
+43 | flydiy-build | 0 {} | - | 0 | fin mu 68.8 K 0.82 stab mu 5.3 K 0.44 | -1368/+1368 | +929/-838 | -
+44 | twinBoomFail | 0 {} | - | 0 | fin mu 65.9 K 0.81 stab mu 13.4 K 0.63 | -1594/+1594 | +799/-802 | -
+45 | JodelGlass | 0 {} | - | 0 | fin mu 82.7 K 0.83 stab mu 8.2 K 0.54 | -1202/+1168 | +542/-712 | -
+46 | Twin busher floats | 6 {"gustStabDn": 4, "gustStabUp": 2} | 153(FLD)-156(FLD) Fc gustStabUp 0.000 -> 0.002 | 6 | fin mu 61.8 K 0.81 stab mu 12.2 K 0.61 | -2900/+2900 | +1772/-1584 | -
+47 | Twin busher floats 3 | 8 {"gustStabDn": 8} | 153(FLD)-157(FLD) Fc gustStabDn 0.000 -> 0.001 | 0 | fin mu 118.0 K 0.84 stab mu 12.4 K 0.62 | -2067/+2067 | +3548/-3010 | -
+48 | cessna172r wipline2350 stcprop | 12 {"gustStabDn": 12} | 109(FLD)-113(FLD) Fc gustStabDn 0.000 -> 0.000 | 0 | fin mu 91.0 K 0.83 stab mu 15.5 K 0.66 | -2090/+2052 | +2541/-2188 | -
+49 | superpetrel_V0.json | 4 {"gustFinR": 1, "gustStabDn": 1, "gustStabUp": 2} | 138(VF)-139(VR) Fc gustFinR 0.126 -> 0.140 | 3 | fin mu 79.4 K 0.82 stab mu 8.5 K 0.54 | -1802/+1621 | +713/-747 | -
+50 | flydiy-build | 0 {} | - | 0 | fin mu 78.4 K 0.82 stab mu 13.5 K 0.63 | -1597/+1597 | +888/-936 | -
+51 | PC-6/B2-H4 | 0 {} | - | 0 | fin mu 117.2 K 0.84 stab mu 9.6 K 0.57 | -5054/+4945 | +4611/-4233 | gustStabUp,gustStabDn,gustFinR,gustFinL
+52 | PC-6 Turbo Porter on Wipline 6100 amphibians | 2 {"gustStabUp": 2} | 121(FLK)-123(FLD) Fc gustStabUp 0.000 -> 0.010 | 2 | fin mu 92.5 K 0.83 stab mu 12.0 K 0.61 | -6131/+6013 | +5371/-4929 | -
+53 | cessna172r wipline2350 landprop | 12 {"gustStabDn": 12} | 109(FLD)-113(FLD) Fc gustStabDn 0.000 -> 0.000 | 0 | fin mu 90.9 K 0.83 stab mu 15.4 K 0.66 | -2230/+2180 | +2637/-2270 | -
+54 | build | 3 {"gustFinR": 3} | 79(FIN)-84(VF) Ft gustFinR 0.074 -> 0.089 | 3 | fin mu 70.8 K 0.82 stab mu 7.5 K 0.52 | -1619/+1648 | +1096/-924 | -
+55 | c172_wipline2350 | 2 {"gustStabUp": 2} | 107(FLD)-109(FLD) Fc gustStabUp 0.000 -> 0.001 | 0 | fin mu 77.9 K 0.82 stab mu 13.8 K 0.64 | -2188/+2134 | +2251/-2681 | -
+56 | Four (wing nacelles, four Rotax 912) | 4 {"gustFinL": 3, "gustFinR": 1} | 83(VF)-89(VX) Ft gustFinL 0.067 -> 0.077 | 4 | fin mu 153.0 K 0.85 stab mu 14.6 K 0.65 | -2053/+2053 | +1277/-1236 | -
+57 | Push-pull (Skymaster layout) | 0 {} | - | 0 | fin mu 104.8 K 0.84 stab mu 16.1 K 0.66 | -2900/+2900 | +2123/-2134 | -
+58 | Trimotor (three Rotax 912) | 6 {"gustFinR": 6} | 18(S4TL)-22(S5TL) Fc gustFinR 0.506 -> 0.569 | 6 | fin mu 92.9 K 0.83 stab mu 12.9 K 0.62 | -2017/+1993 | +1211/-1187 | -
+59 | stock (Garage Special) — v9, the tile wood / the spec tubeFabric: the outgoing vintage of the construction wire | 3 {"gustFinR": 3} | 79(FIN)-84(VF) Ft gustFinR 0.074 -> 0.089 | 3 | fin mu 70.8 K 0.82 stab mu 7.5 K 0.52 | -1619/+1648 | +1096/-924 | -
+60 | cessnaMetal + belly pod | 0 {} | - | 0 | fin mu 70.7 K 0.82 stab mu 10.4 K 0.58 | -1981/+1920 | +1456/-1144 | -
+61 | DC-3 (full size) | 0 {} | - | 0 | fin mu 51.6 K 0.80 stab mu 9.2 K 0.56 | -17067/+17067 | +6849/-8017 | -
+62 | DC-3 study (0.62 scale) | 0 {} | - | 0 | fin mu 342.4 K 0.87 stab mu 25.3 K 0.73 | -5139/+5139 | +4040/-4222 | -
+64 | mosquito | 0 {} | - | 0 | fin mu 81.2 K 0.83 stab mu 14.5 K 0.64 | -1209/+1165 | +1978/-2168 | -

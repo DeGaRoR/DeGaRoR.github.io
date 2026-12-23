@@ -1,0 +1,26 @@
+ci/deform-w4-tailgust - the table's columns (tailgust_table.py, per build, P = 6bd15909f, T = 275d762ee). The certfix columns come first,
+with helper 23's names unchanged (certfix3's columns.txt: "master" there is P here, "R" is T); then certfix3's own; then this job's.
+Build set: keys63.txt, unchanged ("<certconv index> <key>").
+
+THE CERTFIX COLUMNS (helper 23's names)
+  key | name | VALIDATED SET: <why>
+  P: / T:   limit <g> g | <verdict> (genFicheDestroy: "BROKE AT <brokeAt> g") | first beam <i> <tags> <cls>/<how> | cert <ms> ms | destroy <ms> ms
+  P cert.unconv / T cert.unconv: <n> [<case> conv <c> res <r> it <n>; ...]
+  envelopes moved > 10 %: <n> of <nb> members (of them moved by >= 1 kN: <n>), then the 3 largest:
+      beam <i> <tags> Ft|Fc <P> -> <T> kN (<+/-%> | from 0) governing <case> -> <case>
+  destroy g move: <+/-g> g; limit g same | CHANGED <a> -> <b>
+CERTFIX3'S COLUMNS
+  T load-stepped cases: <n> [...]          put() cases with the steps = 5 mark (kept = the steps did better)
+  cert key: P <k> / T <k>                  genCertKey(def)
+TAILGUST'S OWN COLUMNS (after them)
+  TAIL GUST (T): stab mu K a S; lift increment up / down (N) | fin mu K a S l_t k_z, side gust (m/s); side-force increment R / L (N)
+      mu, K, a (slope /rad), l_t, k_z: as the core computes them (in-memory report, edit E4); the increments: the sum over the
+      surface's own nodes of the gusted probe's load minus the level one (edit E3): the stab's y sum, the fin's z sum
+  tail gust governs <n> members (<case> <n>, ...): up to 6 members <bi> <tags> <cls> Ft|Fc <case> <kN>
+  fin-root ties: <n>; cert caps up on <n> (largest x<r>: ...)       fleetroot's rule; cap = fu / fc0 of a damage-on sim made with the cert
+  stab-root ties: <n>; cert caps up on <n> (...)                    THE RULE ADDED HERE (tailgust_probe.js header)
+  drops fin-root/belly share, own caps P -> T (fin/belly ratio on cert caps P -> T): per drop* case of the certificate
+  mass (damage-on sim with its cert): P <kg> / T <kg> (same | +/-)
+  tow hook: refs.towHook <..> (nodes, weak link tow / winch N, towLineN); hook cases govern <n> members (<case> <n>, ...)
+fleet_lines.txt: one line a build - gust governs n, the largest gust-governed envelope P -> T, members moved > 10 %, mu/K, increments,
+  which gust cases are in T's cert.unconv.

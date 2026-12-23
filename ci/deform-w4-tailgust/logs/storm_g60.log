@@ -1,0 +1,14 @@
+storm g60 on builds/candidates/pc6_drafting_2026-11-11.json (PC-6/B2-H4): cert 489577 ms limit 3.8; settled 2 s calm, brake 1: yields 0 breaks 0; 16 root ties; sim.t at the wind's start 2.000
+  t 1.00 s: wind 25.00 m/s; tie peak so far 0.3988; fin cut pk 0.2411 (B 0.2411, T 0.0862); yields 0 breaks 0 broken 0; CG moved 0.032 m across the ground, -0.002 m up
+  t 2.00 s: wind 25.00 m/s; tie peak so far 1.0130; fin cut pk 0.6996 (B 0.6996, T 0.1760) BROKEN; yields 419 breaks 16 broken 16; CG moved 0.071 m across the ground, -0.023 m up
+  t 3.00 s: wind 25.00 m/s; tie peak so far 1.0130; fin cut pk 0.6996 (B 0.6996, T 0.1760) BROKEN; yields 419 breaks 16 broken 16; CG moved 0.079 m across the ground, -0.026 m up
+  t 4.00 s: wind 25.00 m/s; tie peak so far 1.0130; fin cut pk 0.6996 (B 0.6996, T 0.1760) BROKEN; yields 419 breaks 16 broken 16; CG moved 0.082 m across the ground, -0.026 m up
+  t 5.00 s: wind 25.00 m/s; tie peak so far 1.0130; fin cut pk 0.6996 (B 0.6996, T 0.1760) BROKEN; yields 419 breaks 16 broken 16; CG moved 0.084 m across the ground, -0.026 m up
+  t 6.00 s: wind 25.00 m/s; tie peak so far 1.0130; fin cut pk 0.6996 (B 0.6996, T 0.1760) BROKEN; yields 419 breaks 16 broken 16; CG moved 0.087 m across the ground, -0.026 m up
+  t 7.00 s: wind 25.00 m/s; tie peak so far 1.0130; fin cut pk 0.6996 (B 0.6996, T 0.1760) BROKEN; yields 419 breaks 16 broken 16; CG moved 0.090 m across the ground, -0.026 m up
+  t 8.00 s: wind 25.00 m/s; tie peak so far 1.0130; fin cut pk 0.6996 (B 0.6996, T 0.1760) BROKEN; yields 419 breaks 16 broken 16; CG moved 0.093 m across the ground, -0.026 m up
+  t 9.00 s: wind 25.00 m/s; tie peak so far 1.0130; fin cut pk 0.6996 (B 0.6996, T 0.1760) BROKEN; yields 419 breaks 16 broken 16; CG moved 0.096 m across the ground, -0.026 m up
+  t 10.00 s: wind 25.00 m/s; tie peak so far 1.0130; fin cut pk 0.6996 (B 0.6996, T 0.1760) BROKEN; yields 419 breaks 16 broken 16; CG moved 0.099 m across the ground, -0.026 m up
+  t 11.00 s: wind 25.00 m/s; tie peak so far 1.0130; fin cut pk 0.6996 (B 0.6996, T 0.1760) BROKEN; yields 419 breaks 16 broken 16; CG moved 0.102 m across the ground, -0.026 m up
+RESULT g60: wind max seen at the CG + 1 m 34.51 m/s; peak fin-root tie share (live cert caps) 1.0130 at beam 420 104(VX)-28(TPB) t 1.240 s; ties at or over cap: 104(VX)-28(TPB) at 1.238 s, 105(VX)-28(TPB) at 1.270 s; fin cut: Mu 5255 N.m, Mv 38163, T 22034; peak pk 0.6996 pkB 0.6996 pkT 0.1760 BROKEN; damage: yields 419, breaks 16, broken 16 [105(VX)-28(TPB) tail; 102(VF)-29(TPT) tail; 102(VF)-28(TPB) tail; 102(VF)-26(S6TL) tail; 102(VF)-27(S6TR) tail; 103(VR)-29(TPT) tail; 103(VR)-28(TPB) tail; 103(VR)-26(S6TL) tail], first break 105(VX)-28(TPB) tension at t 1.270 s, yielded members 8 [104(VX)-28(TPB); 102(VF)-108(VX); 104(VX)-106(VF); 102(VF)-109(VX); 108(VX)-112(VX); 106(VF)-112(VX); 108(VX)-111(VR); 112(VX)-115(VR)], groups off fin:attach, crashed true (a tail member broke)
+PROBE-END
