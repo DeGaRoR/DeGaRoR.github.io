@@ -43,3 +43,5 @@ summary.txt, in this order:
  3. Every FAIL row, word for word, from both sides, grouped by gate, each marked "A only", "B only" or "both".
  4. COOL's "THE LOAD DOOR" section in full from side B (and the same section from side A after it, labelled, since "side B" may mean either).
 End with WS563B DONE. End your turn with a one-line result.
+
+=== ROUND 2 WITHDRAWN (11:53Z): ws563-b moved to WORKER-7d/7e (A0 Integration, via Garage). Stop what you started for it, push nothing for it, do nothing more.
