@@ -1,4 +1,4 @@
-RUNNING pl-labdrag-g2 (* Perf Lead, release item). PART 1 DONE (the probes), PART 2 (gates) running since 04:37Z: card first, then master.
+RUNNING pl-labdrag-g2 (* Perf Lead, release item). PART 1 DONE (the probes). PART 2: the CARD batch is done (04:37-07:46Z); the card INSTANTREL, the card PARKED and ROUNDTRIP re-runs alone, and the master side are running. DERIVED's master shards run on a helper (claude/ci-results-pl-labdrag-g2-derived).
 CARD 584b96ced (claude/perf-labdrag-1, built here 03:05Z, uncommitted) vs MASTER 8dec759d6 (its committed build). Node only. Logs: logs/<step>.log; each step ran alone.
 
 PART 1, the probes (each run alone, one process at a time):
@@ -12,3 +12,11 @@ The 4 rows are the same on all six runs: halfW, roofY, noseDroop, dashBack, each
 (INSTANT and LABMOUSE take no args in run_gates, so their gate verdicts are these plain probes; they are not run again in part 2.)
 
 PART 2 (running): 35 node gates whose own file drives the editor drag / CAGE_UI, --jobs=2, then INSTANTREL alone (--jobs=1), on each side. Why this set and not the whole node battery: the diff is tools/_cage_ui.js (the drag budget: desk pacing, lab mouse) plus the new LABMOUSE row. The node battery's own walls sum to ~26 h serial for 276 of its 451 gates, which cannot finish twice by 12:00 on this 4-core box. SKIPPED-BROWSER (they drive the drag but launch a browser): PHONETAP, FLOATDUP, GARAGEBUGS, PRECISE, GARAGETAPS, SHEETWORKER.
+
+PART 2, CARD batch (logs/card_gates.log, --jobs=2, 04:37-07:46Z): 35 gates.
+ PASS (30): AUDIO, BOOMBOX, UISMOKE, CTXRESTORE, PHONEFX, PHONETRIP, PHONELAND, BATTPLACE, BACKGUARD, ROLLANIM, CARDDRAG, BUILD, SKINMAT, TAILSKIN, LIVERY, WEATHER, CABINLAMP, EDBUGS, NACLAG, WINGROWS, CREWLOAD, FLOATKIT, SAVE, ENGUNITS, STORAGE, STORY, TANKMOUNT, GPSFACE, HANDLE, FIT.
+ FAIL: DERIVED (17 of 18 shards PASS; the red shard has one row: "FAIL list:106 Spitfire (WIP)", the same row master showed in deform-bt1-five today).
+ FAIL: OPENORDER (shards FAIL 1/2/2/3, 8 rows: Stearman-alike, Chinook, Archaeopteryx-alike, Ruckus Back-Country, Ruckus Solo 103, pusherLight, Chinook STOL, Lazair, each "the same after X and after Y ... drawn 2 differ". The openorder-2 run found master's OPENORDER also red, 2/3/1/2, 8 rows.)
+ FAIL: FRAMECOST (15 rows, cub and cessna boot/garage draws, frustumTests, bytes and gl.calls "rose"). These are the rows A0 REDS is bisecting on master today (reds-fcbis-1), so a master red.
+ FAIL: ROUNDTRIP (3), but NOT A VERDICT TO READ: one of its 3 rows is "cessna: the page booted and made its five trips (exit null)". The kernel killed processes for memory twice during this batch (04:51Z, 04:55Z; 7.7 and 8.2 GB node processes). It is being re-run alone (--jobs=1).
+ NO VERDICT: PARKED, "(exit code null)": killed by the kernel for memory, no GATE line. Being re-run alone (--jobs=1).

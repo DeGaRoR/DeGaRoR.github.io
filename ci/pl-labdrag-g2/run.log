@@ -30,3 +30,17 @@ GATE INSTANT: FAIL (4 row(s) differ)
 ### master_instant exit 1 (04:36:58)
 GATE INSTANT: FAIL (4 row(s) differ)
 ### card_gates start 04:36:58: cd /workspace/wt/ld-card/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=AUDIO,BOOMBOX,UISMOKE,CTXRESTORE,PHONEFX,PHONETRIP,PHONELAND,BATTPLACE,BACKGUARD,FRAMECOST,ROUNDTRIP,ROLLANIM,CARDDRAG,BUILD,SKINMAT,TAILSKIN,LIVERY,WEATHER,CABINLAMP,EDBUGS,DERIVED,NACLAG,WINGROWS,OPENORDER,CREWLOAD,FLOATKIT,SAVE,ENGUNITS,PARKED,STORAGE,STORY,TANKMOUNT,GPSFACE,HANDLE,FIT
+### card_gates exit 1 (07:46:09)
+GATE OPENORDER: FAIL (1)
+GATE OPENORDER [shard 3/4]: 36 rows
+GATE OPENORDER: FAIL (2)
+GATE CREWLOAD - a failed character retries on a clock, not on every build
+GATE CREWLOAD: PASS
+GATE FLOATKIT: PASS
+GATE SAVE: PASS
+GATE ENGUNITS: PASS
+GATE STORAGE: PASS
+GATE STORY: PASS
+GATE TANKMOUNT: PASS
+GATE GPSFACE: PASS
+### card_instantrel start 07:46:09: cd /workspace/wt/ld-card/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANTREL
