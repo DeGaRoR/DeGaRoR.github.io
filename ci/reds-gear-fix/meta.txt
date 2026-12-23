@@ -1,9 +1,6 @@
 ref 14200bc10ce74f763b271b6dec9f18af4c44f389 (HEAD checked); the script checked out 419e47b2d42889d8f05b5e938ef08a4b47c17e16, built here (not committed), restored flyDiy/ and cleaned it
-cmd (worktree root): cp ci/reds-gear/gear.sh /tmp/claude-0/s/877877209957/scratchpad/rt_scripts/gear_fix.sh && OUT=ci/reds-gear-fix REF=419e47b2d bash /tmp/claude-0/s/877877209957/scratchpad/rt_scripts/gear_fix.sh   (the job's /tmp/gear.sh moved to the scratchpad)
+cmd (worktree root): cp ci/reds-gear/gear.sh /tmp/claude-0/s/877877209957/scratchpad/rt_scripts/gear_fix2.sh && OUT=ci/reds-gear-fix REF=419e47b2d bash /tmp/claude-0/s/877877209957/scratchpad/rt_scripts/gear_fix2.sh   (the job's /tmp/gear.sh moved to the scratchpad)
 HEAD 14200bc10ce74f763b271b6dec9f18af4c44f389
-start 2026-12-23T06:14:46Z
-DMGGEAR tree SIGSTOPped at 2026-12-23T06:32:01Z (CPU for the landing run's ALTIPORT shards)
-DMGGEAR tree SIGSTOPped at 2026-12-23T06:32:11Z (CPU for the landing run's ALTIPORT shards)
-DMGGEAR tree resumed (SIGCONT) at 2026-12-23T07:23:45Z
-exit 0 end 2026-12-23T09:14:55Z
-nproc 4, node v22.24.0; beside planes-cabin-1-a4 (2 runners, --jobs=2 each)
+start 2026-12-23T10:44:54Z
+exit 0 end 2026-12-23T11:46:17Z
+nproc 4, node v22.24.0

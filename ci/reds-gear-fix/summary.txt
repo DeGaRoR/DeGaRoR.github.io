@@ -1,3 +1,16 @@
-reds-gear-fix: NO VERDICT (attempt 1). DMGGEAR was CUT by the 3 h runner cap: '[spawn error] ETIMEDOUT after 10800000 ms', '(exit code null)', no GATE DMGGEAR line. END 0 is run.txt's last line (attempt1/run.txt).
-WORKER-9's fault: the DMGGEAR tree was paused (SIGSTOP) 06:32-07:24Z, 52 min, to free CPU for the landing run, and the cap counts wall time. It also shared 4 cores with planes-cabin-1-a4 throughout. So it got about 2 h 08 min of time, not 3 h.
-Attempt 2: the same command, queued HERE when planes-cabin-1-a4 is done (~10-11Z), never paused; results land in this folder (run.txt etc.) on this branch.
+reds-gear-fix: DONE, attempt 2. END 0 is run.txt's last line. GATE DMGGEAR: FAIL (DMGGEAR FAIL 3677.2 s, ran to its end; the 3 h cap was not reached).
+Attempt 1 (attempt1/) was CUT at the 3 h cap, NO VERDICT, because WORKER-9 paused it 52 min for the landing run. Attempt 2 ran unpaused 10:44-11:47Z beside heat-impact-8 (one lane) and the tail of planes-cabin-1-a4.
+
+run.txt:
+HEAD 419e47b2d42889d8f05b5e938ef08a4b47c17e16
+build exit 0
+DMGGEAR exit 1
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+  FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+GATE DMGGEAR: FAIL
+DMGGEAR   FAIL  3677.2 s
+END 0
