@@ -1,4 +1,4 @@
-IN PROGRESS — JOB planes-ws518-b1 batch 3, ref 212015fd840ef0dfc7a92f7be92c7afc028c462a. 26 PASS, 6 FAIL, 42 PENDING (rows = gates and shards; part B = the 3 DERIVED shards re-run alone).
+IN PROGRESS — JOB planes-ws518-b1 batch 3, ref 212015fd840ef0dfc7a92f7be92c7afc028c462a. 37 PASS, 7 FAIL, 30 PENDING (rows = gates and shards; part B = the 3 DERIVED shards re-run alone).
 Verdict = each gate's / shard's own GATE line. THROW, kill or missing GATE line = NO VERDICT; timeout = CUT.
 
 gate/shard                | verdict | its own GATE line
@@ -32,18 +32,18 @@ FLEX/1 of 3               | PASS | GATE FLEX: PASS
 FLEX/2 of 3               | PASS | GATE FLEX: PASS
 FREIGHT                   | PASS | GATE FREIGHT: PASS
 GPSFACE                   | PASS | GATE GPSFACE: PASS
-HANDLE                    | PENDING | (no section in run.log)
-HULL                      | PENDING | (no section in run.log)
-LEAVES                    | PENDING | (no section in run.log)
-LIVERYFRAME               | PENDING | (no section in run.log)
-LIVERYSET                 | PENDING | (no section in run.log)
-LIVERYSTICKERS            | PENDING | (no section in run.log)
-LOAD                      | PENDING | (no section in run.log)
-MEDIA                     | PENDING | (no section in run.log)
-MISSIONFEAS               | PENDING | (no section in run.log)
-MISSIONS                  | PENDING | (no section in run.log)
-MUDCOAT                   | PENDING | (no section in run.log)
-NACLAG                    | PENDING | (no section in run.log)
+HANDLE                    | PASS | GATE HANDLE: PASS
+HULL                      | PASS | GATE HULL: PASS
+LEAVES                    | PASS | GATE LEAVES: PASS
+LIVERYFRAME               | PASS | GATE LIVERYFRAME: PASS
+LIVERYSET                 | PASS | GATE LIVERYSET: PASS
+LIVERYSTICKERS            | PASS | GATE LIVERYSTICKERS: PASS
+LOAD                      | PASS | GATE LOAD: PASS
+MEDIA                     | PASS | GATE MEDIA: PASS
+MISSIONFEAS               | FAIL | GATE MISSIONFEAS: FAIL (2)
+MISSIONS                  | PASS | GATE MISSIONS: PASS
+MUDCOAT                   | PASS | GATE MUDCOAT: PASS
+NACLAG                    | PASS | GATE NACLAG: PASS
 NAMES                     | PENDING | (no section in run.log)
 NEWPLANE                  | PENDING | (no section in run.log)
 OPENORDER                 | PENDING | (no section in run.log)
@@ -293,6 +293,9 @@ DESIGNCHECK: 0/2 ok, 2 FAIL
   FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
 FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+-- MISSIONFEAS --
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (913.6 m)
 
 ==== totals ====
-PASS: 26, FAIL: 6, PENDING: 42  (74 rows)
+PASS: 37, FAIL: 7, PENDING: 30  (74 rows)
