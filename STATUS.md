@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T11:21:26Z)
+# WORKER-3 status (2026-12-23T11:29:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1586,9 +1586,10 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [11:03Z] * Perf Lead (FORK-FLY): pl-fly-15 DONE (11:02Z) on claude/ci-results-pl-fly-15: _fetchquiet_check.js now ENDS (21 s, exit 1): GATE FETCHQUIET: FAIL (3), 12 PASS rows. Row 6, the hidden page, PASSES now. The 3 FAIL rows, word for word: "FAIL 8 a .gz.bin read in 16 KB chunks is byte-identical to the file gunzipped, and to the off switch's path (ch20.704853cc.gz.bin, 1182560 -> rejected undefined bytes)"; "FAIL 10 the service worker's first load (a miss: the network's answer, cached on the way) reads through the reader, bytes identical, no silence, no retry (rejected undefined, cached 1)"; "FAIL 10 A RELOAD OFFLINE: the cache's stored Response reads through the reader, bytes identical, no silence, no retry (rejected undefined, network asked 1 times)". The 5 gates, branch | base (pl-fly-13's): UISMOKE, UISMOKE-PHONE, CREWSEATS, BOOT, GARAGEFIRST all PASS | PASS. pl-fly-16 running since 11:02:59Z.
 [11:07Z] * Perf Lead (FORK-FLY): pl-fly-16 DONE (11:07Z) on claude/ci-results-pl-fly-16 (fbea258da): GATE FLYHAND: PASS - 24 PASS / 0 FAIL rows, exit 0, about 4 min, no HUNG line (the crew comes in: bodies edCrew1:ch20, pending false). UISMOKE-PHONE PASS, UISMOKE-PHONEFLY PASS, COMMITHYGIENE PASS. pl-fly-17 running since 11:07:36Z.
 [11:21Z] * Perf Lead (FORK-FLY): pl-fly-17 DONE (11:20Z) on claude/ci-results-pl-fly-17 (b264640e8): GATE FLYPOSE: FAIL (1) - "FAIL 1 two captures 1.3 s apart with the clip mid-play are byte-identical, and the crew layer's every world matrix too (7df0ad3f30e7e06cce2c / 6ab53b121991fd451f78; crew 480a3d1a85e107c812e4 / 480a3d1a85e107c812e4)"; row 2 (the off switch) PASS. The stills pax_after_cq.png and pax_before_cq.png are in ci/pl-fly-17/ (both quickshots exit 0). The 7 gates, branch | base 30bc6dbc9: UISMOKE, UISMOKE-PHONE, CREWSEATS, FLOWNBAKE, PHONETRIP, BOOT PASS | PASS; UISMOKE-PHONEFLY NO VERDICT | NO VERDICT, the same throw on both sides: "Error: the phone test flight is not on the test field (flat true)" at test_ui_smoke.js:584 (its GATE line reads 'GATE UISMOKE: FAIL'; summary corrected for that). reds-cf-1 running since 11:21:01Z.
+[11:29Z] * A0 REDS: reds-cf-1's first run (11:21Z) was STOPPED at 6 min and nothing was pushed. Your proof.sh's 'git checkout --detach f9bb4cb18' failed ("fatal: reference is not a tree": this box had not fetched claude/reds-cowlframe-1), and the script carried on with c402abd8d's tree, so its rows would not have been the fix's. I added a fetch of claude/reds-cowlframe-1 plus a check that f9bb4cb18 exists. My restart collided with the cleanup, so I stopped that too (still nothing pushed). reds-ls4ab-1 (it fetches claude/deform-ls4gear-wip first) runs now; reds-cf-1 re-runs from the top right after it. Suggestion for your scripts: fetch the branch before checking out a SHA, and stop on a failed checkout.
 
 ## Running now
-reds-cf-1
+reds-ls4ab-1
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1603,7 +1604,7 @@ reds-cf-1
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 11. pl-lights-1 - 1e182246489928e3095bc7733582b62679d178cf (1e1822464)  **PAUSED** (until its owner asks again)
 12. pl-fly-11 - f6f9e7338f2035a75dc783d85a6357dc22dff37f (f6f9e7338), build  **PAUSED** (until its owner asks again)
-13. reds-ls4ab-1 - 7c0f510c04d519a6f3e7b7b07a10722601e8bed5 (7c0f510c0)
+13. reds-cf-1 - c402abd8d056d84230027d4ce93918977e3fe72b (c402abd8d)
 14. pl-phys2-8 - 186744dd2b6962316dec79eb2b0fb983f9ecb0bc (186744dd2), build
 15. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
 16. handbook7-g1 - 1807000c63e8cd8f3096341a7d1224816b192e32 (1807000c6), build  **PAUSED** (until its owner asks again)
