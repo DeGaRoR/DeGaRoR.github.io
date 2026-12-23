@@ -3440,6 +3440,7 @@ const ARCHETYPES = [
                     // it's at the same level as the wheel": s2_twLegDrop 0.09 -> 0, within 7 mm), a skid under each wingtip
                     // (wgTipSkid)
                     pilotLen: 0.52, s1Z: 1.13, s1X: 0, s1AxZ: -0.06, s1R: 0.2, s1Drop: 0.05, s1Root: 1, s1Sink: 0.45, s1Ul: 1,   /* (WEIGHT STUDY L6: the ultralight monowheel) */
+                    stTieK: 10,   /* WS-557 (23 Dec): the stab's tip ties x10 - its tail fluttered in the prop wash at x1 (W10 deform-ringk: x10 decays) */
                     whProfile: 3,
                     s2Leg: 3, s2Nose: 1, s2Z: 0.45, s2Steer: 4, s2Fair: 1, s2R: 0.10, s2Drop: 0.05, s2_twLegDrop: 0.055,
                     wgTipSkid: 1,
