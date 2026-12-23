@@ -2,6 +2,7 @@ DONE floatcg-race-3: ref PASS 8 / FAIL 3 / NO VERDICT 0; M PASS 9 / FAIL 2 / NO 
 
 REF 5fc44affd9543e128d9cc8f6952a289e5d1e47c7 (claude/floatcg-race-1, round 3)
 M   8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master)
+NOTE: the job's ref moved to dbe93ab68525d748e8c0b9d350d532b031cfbdd6 (tip of claude/floatcg-race-1, one more source commit on 5fc44affd9) after this run had started; WORKER-3's message saying so reached this session only after the run ended. Every result here is on 5fc44affd9543e128d9cc8f6952a289e5d1e47c7; dbe93ab6 was not tested.
 
 == jp_branch.log: check 7 ==
 PASS twin floatplane, the worker FAST (the load's answer at once): the page's float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; 2 answers, 1 builds, stood on [[1.03394,0.66529],[0.96295,0.65791]])
