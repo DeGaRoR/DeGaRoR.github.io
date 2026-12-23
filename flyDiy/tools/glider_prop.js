@@ -48,7 +48,7 @@ console.log('DISC ' + plane + ' cw_propD ' + f(rs.cage && rs.cage.cw_propD, 2) +
 // STRUCTURE
 const rows = [];
 for (const m of meshes) {
-  if (isDrive(m)) continue;
+  if (isBlade(m)) continue;   // (gliders-prop6: the drive's other meshes are measured too, tagged - the boom vanished from every row)
   let rad = Infinity, ax = Infinity, radAt = null, axAt = null;
   for (let i = 0; i < m.pts.length; i += 3) {
     const dz = m.pts[i + 2] - hub[2]; if (Math.abs(dz) > BAND) continue;
@@ -72,10 +72,12 @@ for (const m of meshes) {
       if (r < R) { const dz = z0 - hub[2], g = dz > 0 ? dz - (hi[2] - hub[2]) : -dz - (hub[2] - lo[2]); if (g < ax) { ax = g; axAt = [x, y, z0]; } }
     }
   }
-  if (isFinite(rad) || isFinite(ax)) rows.push({ key: m.key, rad, ax, radAt, axAt });
+  if (isFinite(rad) || isFinite(ax)) rows.push({ key: (isDrive(m) ? '(drive) ' : '') + m.key, rad, ax, radAt, axAt });
 }
 rows.sort((a, b) => Math.min(a.rad, a.ax) - Math.min(b.rad, b.ax));
 console.log('STRUCTURE within ' + BAND + ' m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades\' own depth):');
+if (!rows.length) { let n = 0, zl = Infinity, zh = -Infinity; for (const m of meshes) { if (isBlade(m)) continue; n++; for (let i = 2; i < m.pts.length; i += 3) { zl = Math.min(zl, m.pts[i]); zh = Math.max(zh, m.pts[i]); } } console.log('  (none: ' + n + ' meshes, z ' + f(zl) + '..' + f(zh) + ')'); }
+if (process.argv.includes('--near')) for (const m of meshes) { if (isBlade(m)) continue; let best = Infinity, at = null; for (let i = 0; i < m.pts.length; i += 3) { const d = Math.hypot(m.pts[i] - hub[0], m.pts[i + 1] - hub[1], m.pts[i + 2] - hub[2]); if (d < best) { best = d; at = [m.pts[i], m.pts[i + 1], m.pts[i + 2]]; } } if (best < 1.2) console.log('  NEAR ' + m.key.padEnd(40) + f(best) + ' m at ' + at.map(v => f(v)).join(' ') + '  ' + (m.ix ? m.ix.length / 3 : m.pts.length / 9) + ' tris  <' + m.path.slice(0, 90)); }
 for (const r of rows.slice(0, 10)) console.log('  ' + r.key.padEnd(44) + ' radial ' + f(r.rad) + (r.radAt ? ' at y ' + f(r.radAt[1]) + ' z ' + f(r.radAt[2]) : '') + (isFinite(r.ax) ? '   INSIDE THE DISC: gap ' + f(r.ax) + ' at x ' + f(r.axAt[0]) + ' y ' + f(r.axAt[1]) + ' z ' + f(r.axAt[2]) : ''));
 // GROUND
 const wheel = meshes.find(m => /edWheelR$/.test(m.key)) || meshes.find(m => /wheel/i.test(m.key) && !isDrive(m));
