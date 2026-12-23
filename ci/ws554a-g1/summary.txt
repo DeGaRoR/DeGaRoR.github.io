@@ -1,0 +1,14 @@
+RUNNING ws554a-g1 on c3d88c437: R1 done (GATE INSTANT: FAIL (4 row(s) differ)); next R2 (running since 2026-12-23T05:51:47Z), then master for the reds
+
+built tree = c3d88c437 + an uncommitted build; not committed or pushed: WORKER-4 does not push to lane branches. version.json: {"build":"9aebc77e78ec","date":"2026-12-23T05:38:18.271Z"}
+
+INSTANT rows (gates_instant.log), every DIFFER and posed row word for word:
+  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (7.7 s)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (7.4 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (7.7 s)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (8.1 s)
+  thrX         previews 4/4 (deformed 0, posed 4)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (5.9 s)
+  stickX       previews 4/4 (deformed 0, posed 4)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (5.4 s)
+  thrX         previews 4/4 (deformed 0, posed 4)  objects 961/961  same  (noise 3)  release: whole (the crew moved in the drag)  (9.2 s)
+  stickX       previews 4/4 (deformed 0, posed 4)  objects 961/961  same  (noise 3)  release: whole (the crew moved in the drag)  (9.6 s)
+GATE INSTANT: FAIL (4 row(s) differ)
