@@ -2,3 +2,5 @@ HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e start 2026-12-23T19:16:48Z; status
 line 1 start 2026-12-23T19:16:49Z: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGUNITS,JOINPARITY,PARTS,ENGCONFIG,DESIGNCHECK,MICRO
 line 1 end 2026-12-23T19:44:21Z
 line 2 start 2026-12-23T19:44:21Z: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX,OBSTACLE,CONTACT,TERRAINMATCH,REALREFS,PATCHWORKER
+line 2 end 2026-12-23T20:15:49Z
+line 3 start 2026-12-23T20:15:49Z: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STRIPWORKER,PAVEXACT,ROUNDTRIP,FRAMECOST,TAKEOFF,LINEUP
