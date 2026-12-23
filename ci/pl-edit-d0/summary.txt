@@ -1,8 +1,9 @@
 RUNNING pl-edit-d0 on 53a1aa716 (claude/perf-editlocal-1, --part 0/4): no GATE line yet
-rows so far: 24 (same as before: 24, DIFFER: 0, not judged: 0)
-wall time: 5407 s since the check started (2026-12-22T23:57:15Z)
+rows so far: 31 (same as before: 30, DIFFER: 1, not judged: 0)
+wall time: 7210 s since the check started (2026-12-22T23:57:15Z)
 
 == every DIFFER / not judged row (word for word) ==
+  engOn          check  now: release plan [crew(engOn) panel(always) cowl(engOn) cowlAft(always) eng(fed) ext(always); floor kept; sliced access light energy]   objects 1097/1099  DIFFER 266  (269 s)
 
 == the PART line(s) ==
   PART 0/4 of dc3: 61 of 241 rows
