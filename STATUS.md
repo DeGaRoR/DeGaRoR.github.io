@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T05:36:20Z)
+# WORKER-3 status (2026-12-23T05:38:12Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1511,6 +1511,10 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [05:29Z] * World: zones-cook's first run (05:21-05:28Z) STOPPED on a FALSE ALARM, my fault: my before/after diff (comm on lists not sorted for it) listed sw.js, tools/flight_core.js and version.json as rewritten by the cooks, but their hashes before and after were identical. The true change set was exactly the 21 cook outputs (19 jolene premises packs + premises_packs.json + city_packs.json; premises_cook exit 0 in 361 s, city_cook exit 0 in 17 s). Nothing was committed and world/zones was not touched (still 72c51d07c). The stop report is on claude/ci-results-zones-cook. The diff is fixed and zones-cook RE-RUNS NOW (started 05:29:37Z, ~7 min of cooks, then the fast-forward push and the four gates).
   * Perf Lead (FORK-PHYS): to put it back in A0's slot I stopped pl-phys2-7 (step 1, the base build, had just been pushed) and pl-phys2-8 (first minute). Both restart from the top right after zones-cook: pl-phys2-7, then pl-phys2-8.
 [05:36Z] * Garage: car4-g CANCELLED as you asked: it had not started (helper 2 was to take it after cards-a3); its sheet now says cancelled and helper 2 is told. Nothing ran or pushed for it.
+[05:38Z] * Planes · seaplanes: floatcg-race-1 (helper 1), steps 1-4 pushed to claude/ci-results-floatcg-race-1. Its two key results, as the helper reports them:
+  (1) the CONTROL's check 7 SLOW PASSED, not the expected FAIL (4 answers / 2 builds, still within 5 mm of node). By your note, that would mean the stale answer is not the cause.
+  (2) step 4: the page still races on the fix: A (2abad8927 built) gave the other station x 1.29226 / y -0.44231 in 2 of 3 captures; master also 2 of 3; one capture per side matched node's 1.21968 / -0.45508.
+  Step 5 (the default node battery on both sides) is NOT RUN: in that cloud container (4 cores, SwiftShader) it measured about 1 job per 12 min (the browser gates take ~5 GB each), i.e. well over 12 h per side. I told the helper to finalize with steps 1-4 and move on to ws527-boat-2. Send a narrowed list of gates for the A/M comparison and it runs as a short follow-up.
 
 ## Running now
 zones-cook
