@@ -3840,7 +3840,7 @@ let balSeq = 0, balSeen = 0, balErr = null, balBusy = false, balPending = false,
 // keeps the bytes of the spec it was posted with (`balKey`); an answer about other bytes is stale: it publishes no CG
 // and builds nothing, and the newest spec is posted (the pending job). The posts and listeners still read every answer,
 // as before. Other aeroplanes never read the CG, and pay nothing (no key)
-let balKey = null;
+let balKey = null, balDue = false;   // balDue: a CG rebuild is scheduled and has not run (CAGE_ENERGY.balanceQuiet)
 const balFloats = () => { const UI = window.CAGE_UI, P = UI && UI.P; return !!(P && +P.gearFloats > 0); };
 const balStale = () => {
   if (!balFloats()) return false;
@@ -3873,10 +3873,11 @@ function balanceApply(r, stale) {
     // rebuild for the CG then, G3700 - _cage_float.js CAGE_FLOAT_HELD)
     const held = typeof window.CAGE_FLOAT_HELD === 'function' && window.CAGE_FLOAT_HELD();
     if (moved && !held && P && +P.gearFloats > 0 && typeof UI.build === 'function') {
-      clearTimeout(balanceApply._t);
+      clearTimeout(balanceApply._t); balDue = true;
       // PHONE-EDIT-PERF: never under a held slider (the drag's own release follows), and as a release's build (buildCg)
       const go = () => {
         if (typeof UI.dragging === 'function' && UI.dragging()) { balanceApply._t = setTimeout(go, 250); return; }
+        balDue = false;
         try { UI.buildWhy = 'cg'; (UI.buildCg || UI.build)(); } catch (e) {}
       };
       balanceApply._t = setTimeout(go, 60);
@@ -4745,12 +4746,16 @@ window.CAGE_ENERGY = {
   chart: () => LAST_CHART, view: VIEW,
   // the slim balance job's state, for the probe page and the gates
   balance: () => ({ last: LAST_BAL, seq: balSeq, seen: balSeen, err: balErr, hooked: commitHooked,
-                    worker: !!readWorker, workerDead: readWorkerDead, busy: balBusy, pending: balPending }),
+                    worker: !!readWorker, workerDead: readWorkerDead, busy: balBusy, pending: balPending, due: balDue }),
+  // WS-552: THE CG HANDSHAKE IS QUIET - no job out, none pending, no CG rebuild scheduled. A capture of the page's spec
+  // (tools/join_parity_page.js) waits for it: a floatplane's step stands on the load's first CG until the answer and its
+  // rebuild land, and on a slow page those come after the spec has sat still for the capture's 4 s
+  balanceQuiet: () => !balBusy && !balPending && !balDue,
   balanceRequest,
   // WS-552, GATE JOINPARITY's worker-timing rows (node has no Worker): the job's own computation, the answer's door, and
   // a stand-in worker (any object with postMessage; null puts the page's own fallback back)
   balanceCompute, balanceAnswer,
-  balanceWorker: w => { readWorker = w || null; readWorkerDead = !w; balBusy = false; balPending = false; },
+  balanceWorker: w => { readWorker = w || null; readWorkerDead = !w; balBusy = false; balPending = false; balDue = false; },
   // the part tree's two doors: the column asks for the panel, a viewport
   // click asks for one vessel of the list
   panel: panelElement,

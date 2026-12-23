@@ -69,9 +69,13 @@ async function capture(key, slot) {
     for (let i = 0; i < 900; i++) {
       await sleep(2000);
       let s = null;
+      // WS-552: ...and the CG handshake quiet (CAGE_ENERGY.balanceQuiet: no balance job out or pending, no CG rebuild due) - a
+      // floatplane's step stands on the load's first CG until the worker's answer and its rebuild land, and on a slow page
+      // (a cloud container, 110 s a capture) those came after the spec had sat still for 4 s: the twin's floats 7 cm aft
+      // of node's in 2 captures of 3, on master and on the fix alike (ci-results-floatcg-race-1)
       // TANK-SPLIT (G2814): ...and no nose tank still being shaped (TANK-FIT's first shaping is sliced over frames on a
       // page; the spec does not move while it runs, so "unchanged for 4 s" alone caught the pre-fit box)
-      try { s = await ev('(window.BOOT && BOOT.state === "gone" && window.GARAGE_SPEC && !(window.CAGE_CREW_PENDING && CAGE_CREW_PENDING()) && !(window.TANK_NOSE_PENDING && TANK_NOSE_PENDING())) ? JSON.stringify(GARAGE_SPEC.get()) : null'); } catch (e) {}
+      try { s = await ev('(window.BOOT && BOOT.state === "gone" && window.GARAGE_SPEC && !(window.CAGE_CREW_PENDING && CAGE_CREW_PENDING()) && !(window.TANK_NOSE_PENDING && TANK_NOSE_PENDING()) && !(window.CAGE_ENERGY && CAGE_ENERGY.balanceQuiet && !CAGE_ENERGY.balanceQuiet())) ? JSON.stringify(GARAGE_SPEC.get()) : null'); } catch (e) {}
       if (!s) continue;
       if (s === last) { if (++same >= 2) break; } else { last = s; same = 0; }
     }

@@ -419,7 +419,9 @@ console.log('== 7. the page\'s CG handshake whatever the worker\'s timing (WS-55
       ': the page\'s float station x/y ' + f5(s) + ' vs node ' + (nf ? f5([nf.x, nf.y]) : 'none') + ' (within ' + (FLOAT_TOL * 1000) + ' mm; ' +
       r.answers + ' answers, ' + r.builds + ' builds, stood on ' + JSON.stringify(r.stood) + ')' + (r.error ? ' ERR ' + r.error : ''));
   }
-  ok(R.slow.answers >= 2, 'twin floatplane, SLOW: the older aeroplane\'s answer was handed in (' + R.slow.answers + ' answers) - the row tests the race');
+  // (...and builds nothing on it: the older answer is about another aeroplane - master stood the twin on its CG and
+  // built once more, 4 answers / 2 builds, landing on the same station only because the next answer corrected it)
+  ok(R.slow.answers >= 2 && R.slow.builds === 1, 'twin floatplane, SLOW: the older aeroplane\'s answer was handed in (' + R.slow.answers + ' answers) and built nothing (' + R.slow.builds + ' build, the load\'s own CG rebuild only) - the row tests the race');
 }
 
 if (SHOW && PAGE) for (const k of KEYS) {
