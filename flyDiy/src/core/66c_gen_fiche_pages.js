@@ -279,10 +279,14 @@ function genFicheCooling(def) {
 
 function genFichePages(def, opts) {
   const o = opts || {};
+  // WS-547: the performance FIRST - the load and destroy benches below fly their rigs on this def, and a member that
+  // yields there stays yielded on it (the C172 and the twin flew their sweep on a broken wing: GATE PHYSPAGES PERF,
+  // whose reference is a fresh build of the same spec, as the bake's is)
+  const perf = o.perf === false || typeof genPerfCharts !== 'function' ? null : genPerfCharts(def);
   return { v: GEN_FICHE_PAGES_V, model: genFicheModel(def, o),
            load: o.load === false ? null : genFicheLoad(def),
            destroy: o.destroy === false ? null : genFicheDestroy(def, o),
            drag: genFicheDrag(def), elec: genFicheElec(def), tanks: genFicheTanks(def), cooling: genFicheCooling(def),
-           // WS-547: the performance charts' data (66d genPerfCharts), the Performance page's
-           perf: o.perf === false || typeof genPerfCharts !== 'function' ? null : genPerfCharts(def) };
+           // WS-547: the performance charts' data (66d genPerfCharts), the Performance page's - worked out above, first
+           perf };
 }
