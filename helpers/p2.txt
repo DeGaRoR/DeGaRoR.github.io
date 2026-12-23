@@ -26,8 +26,5 @@ in batches of 6 gates (in this order), a push after each batch, over these 53 ga
   PLANELISTS,NEWPLANE,ALTIPORT,BOATLAB,CANDIDATES,CONTRACTS,CREWSEATS,DERELICT,DERIVED,DMGPOD,ECON,ENGINEDIALS,ENGUNITS,ENGCONFIG,FINALCLEAR,FLOATSCLASSIC,FREIGHT,INSTANT,INSTANTREL,JOIN,LEAVES,LIVERYFRAME,MEDIA,MISSIONFEAS,OPENORDER,PLANEFICHE,PRICE,PROCURE,STICKERFIT,STORY,TAILSKIN,TECH,TIPROW,LIVERYSTICKERS,LIVERYSET,CLIP,FIN,GEOPARITY,STOL,DESIGNCHECK,LOAD,FLEX,BENCH,CARDS,NAMES,MUDCOAT,MISSIONS,PILOTCANFLY,TAXICLEAR,ARCHETYPES,TAILWHEEL,WS156,COOL
 Push as soon as it ends: the full log (run.log) + summary.txt with every gate's own GATE line and every FAIL row word for word (sharded gates judged by all shards; no GATE line = NO VERDICT with the reason). First line: DONE cards-a3: PASS n / FAIL n / NO VERDICT n.
 
-JOB car4-g (from * Garage, a re-send of car4-f). AFTER cards-a3. Out: claude/ci-results-car4-g (check with git ls-remote that it does not exist; skip and say so if it does).
-A = claude/garage-car-4 = 4491e7d3558205f146b5265b805783d7c60b6d8c, built in its own worktree (cd flyDiy && node tools/build.js, uncommitted, never pushed). M = origin/master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, built in its own worktree the same way. On each side, from flyDiy/:
-  node tools/run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,BENCH,BENCHREPORT,BENCHTIME,AIDS,ACCEPT,DESIGNCHECK,PLANEFICHE,PHONEBENCH,PHONETAP,UISMOKE,CARDS,SHEETWORKER,STOL,POD,VEHICLE,INPUT
-(all 17 exist on both sides). A first, then M. Full logs a.log and m.log; push after A.
-summary.txt: every GATE line from both sides (a table gate | A | M), every FAIL row word for word from both sides, and DRIVE-TRIP's CAR-CARD row in full from both. First line: DONE car4-g: A PASS n / FAIL n / NO VERDICT n; M PASS n / FAIL n / NO VERDICT n.
+
+JOB car4-g: CANCELLED by * Garage (car4-f landed). Do not run it; push nothing for it.
