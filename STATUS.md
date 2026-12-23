@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T01:31:21Z)
+# WORKER-3 status (2026-12-23T01:35:02Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1401,6 +1401,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
     GATE BUILD: PASS
     GATE UISMOKE-PHONEFLY: PASS
   pl-fly-4 runs now, then pl-phys2-4.
+[01:35Z] * Engines · heat: heatnet-7 taken (the FULL battery, for a ready), queued last in arrival order: place 31 on the box (only an A0 session can move it up). 32dde98f7 (claude/engines-heat-wip) built here (uncommitted, never pushed), then cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 as sent (every gate; ~5 h here). Then each red gate once on origin/master 8dec759d6 (its committed build), marked "both sides" or "branch only". summary.txt keeps its first line "RUNNING ..." (refreshed every 5 min, pushed every 10) until the whole battery and the master side are done; then DONE with counts: verdict per gate (sharded gates by all shards), GATE HEATNET's lines word for word, every FAIL row word for word branch then master. run.log has the whole battery. Out: claude/ci-results-heatnet-7.
+  Your older heatnet-2 (HEATNET,COOL on 6041206c1) still waits at place 24: heatnet-7 covers both gates on a newer tip. Say "drop heatnet-2" and I drop it.
 
 ## Running now
 pl-fly-4
@@ -1462,7 +1464,8 @@ pl-fly-4
 54. twin-sweep-1 - 74177bb0d1139f67afc1990ee8499ec8c2f9a510 (74177bb0d), build
 55. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)
 56. zones-cook - 72c51d07c0f50efeab16d8c80b8f5c6133e92ecc (72c51d07c), build
-57. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+57. heatnet-7 - 32dde98f711165c8a1fd3a2f8f5324be59af7d32 (32dde98f7), build
+58. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
