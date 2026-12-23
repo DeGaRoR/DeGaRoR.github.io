@@ -768,7 +768,13 @@ function brakeModel(P) {
   const ctl = kind === 'sail' ? 2 : (P.brkCtl != null && isFinite(+P.brkCtl)) ? clamp(Math.round(+P.brkCtl), 0, 2)
             : kind === 'drum' ? 1 : 0;
   const line = kind === 'sail' ? 1 : Math.round(+P.brkLine || 0) === 1 ? 1 : 0;
-  const on = P.s1Brake == null || !!+P.s1Brake;          // (as the gear draws it: the cockpit never shows a brake the wheels lack)
+  // WS-494: ...and the mains must HAVE wheels: a pure hull (s1On 0, the hull's keel on the water) and plain floats (no
+  // amphibious wheels) brake nothing - the study's census found the 11 hulls' cockpits with a parking brake knob and toe
+  // brakes' master cylinders, and this reading said disc ON. (The physics has no wheel contact there to brake: nothing
+  // flies differently.) A car, a wheeled hull (s1On 1), amphibious floats (fltAmph) keep theirs
+  const floats = +P.gearFloats > 0, wheels = (P.gearOn == null || !!+P.gearOn) &&
+    (floats ? +P.fltAmph > 0 : (P.s1On == null || !!+P.s1On));
+  const on = (P.s1Brake == null || !!+P.s1Brake) && wheels;   // (as the gear draws it: the cockpit never shows a brake the wheels lack)
   return { kind, held: !!held, ctl, line, on };
 }
 // a CAST BLOCK in a frame: a rounded-rectangle section in X-Y (half sizes hx, hy, corner radius r) swept along Z (half
