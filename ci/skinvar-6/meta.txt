@@ -1,0 +1,10 @@
+origin/master 30bc6dbc9 (fetched at job start)
+job: skinvar-6
+ref: 9548e5ae2f8326dd34ee2221d04effa37510c237
+sha: 9548e5ae2f8326dd34ee2221d04effa37510c237
+start: 2026-12-23T10:54:15Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/skinvar6.sh
+B HEAD 55b941c153a8104c298f472ed7ebcbfd2de4dc59 (want 55b941c153a8104c298f472ed7ebcbfd2de4dc59)
+out: claude/ci-results-skinvar-6 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
