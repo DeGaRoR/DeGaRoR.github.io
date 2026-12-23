@@ -1,0 +1,2 @@
+PARTIAL pl-fly-25: FLYTANK only so far (GATE FLYTANK: PASS; exit 0); the 8 gates are running.
+PASS 8 the still pair is drawn on the field page's aeroplane holding its tank (1980 triangles), 35 views: the tank shows in 2 (out_az90_el8 1 px, out_az270_el8 1 px); PNGs in ci_out/flytank
