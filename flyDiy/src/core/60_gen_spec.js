@@ -264,6 +264,7 @@ const GEN_MATERIALS = {
     c:     { fus: 138,   wing: 450,   gear: 933 },
     refMass: 420,                       // tuned at the size this generator builds
     refGross: 600, coverGauged: true,   // a two-seat composite at that size; the laminate follows the load
+    skinShear: true,                    // WS-524: the wing's chordwise members are the skin's shear (61_gen_frame CHORD)
     cdWet: 0.0045,                      // moulded: the smoothest body on the list
     price: 165,                         // moulds, cloth, vacuum, and the hours
     cd0: 0.0004, clmaxK: 1.05,          // moulded: the best surface on the list
@@ -354,6 +355,7 @@ const GEN_MATERIALS = {
     c:     { fus: 222,   wing: 725,   gear: 2128 },
     refMass: 420,
     refGross: 600, coverGauged: true,
+    skinShear: true,                    // WS-524: the wing's chordwise members are the skin's shear (61_gen_frame CHORD)
     cdWet: 0.0045,                      // moulded, gelcoated: as smooth as the carbon
     price: 110,
     cd0: 0.0004, clmaxK: 1.05,
