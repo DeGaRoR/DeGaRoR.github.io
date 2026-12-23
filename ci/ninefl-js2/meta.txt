@@ -1,0 +1,7 @@
+HEAD c375af857b826c83884e6befb2d7add84bdf9f6c start 2026-12-23T02:01:32Z
+build: ## build exit 0
+probe end 2026-12-23T02:13:48Z
+gates rerun start 2026-12-23T02:28:50Z (2nd container restart cut the first gates run at ~02:27Z)
+nproc 4; node v22.23.5
+cmd (as sent, run from the worktree root): cd flyDiy && mkdir -p ../ci/ninefl-js2 && node --max-old-space-size=3500 tools/final_probe.js --cells jodel:w4:student,jodel:w4:expert --out ../ci/ninefl-js2 --json ../ci/ninefl-js2/probe.json > ../ci/ninefl-js2/stdout.txt 2>&1; node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=WS109,NINESTRIPS,STOL > ../ci/ninefl-js2/gates.txt 2>&1
+The gates step was cut by a container restart at ~02:27Z (kept as gates_cut_by_restart.txt) and is rerun alone; the probe's output above is whole.

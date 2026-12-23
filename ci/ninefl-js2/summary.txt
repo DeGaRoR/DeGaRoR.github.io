@@ -1,0 +1,9 @@
+RUNNING (partial) - ninefl-js2, ref c375af857b826c83884e6befb2d7add84bdf9f6c, built, never committed
+final_probe (whole; exit line from stdout.txt):
+jodel:w4:student done 355 s: capsized, 0 GA
+jodel:w4:expert done 377 s: completed, 0 GA
+jodel:w4:student          capsized   0  | 774m/34.6s/93m 12deg/0.18(0.28)/1.5s -3/-1/1 -6/-3.1 FLARE | 6 m, 0.38 m/s {"end":"parked-loop","short":145}
+jodel:w4:expert           completed  0  | 962m/42.7s/119m 24deg/0.31(0.26)/12s -2/-1/0 -3.2/-3 FLARE | 40 m, -0.34 m/s | roll 110 m, end 110, back 0 m, thr<=1 {"end":"top","short":2}
+## final_probe exit 0
+
+Gates WS109, NINESTRIPS, STOL: being rerun (the first run was cut by the 2nd container restart).
