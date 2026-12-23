@@ -1,0 +1,28 @@
+No gate said SKIPPED-BROWSER (Chromium, headless, SwiftShader on this box).
+pl-matonce-7 at 09d1082ebd18eb97f6fe4d42880a4365f874eb93 (rev-parse 09d1082ebd18eb97f6fe4d42880a4365f874eb93); local build ab9005bbe9c2, not committed; alone on the box; command run exactly as given; every gate id exists in this tree
+ref sha: 09d1082ebd18eb97f6fe4d42880a4365f874eb93
+exit code: 0
+build id: ab9005bbe9c2
+
+== GATE lines ==
+GATE UISMOKE: PASS
+GATE BOOT: PASS
+GATE MATONCE: PASS
+GATE GARAGEFIRST: PASS
+GATE LIGHT: PASS
+GATE COMMITHYGIENE: PASS
+GATE WATER: PASS
+
+== FAIL rows (all gates) ==
+
+== gate time table ==
+──────── summary ────────
+UISMOKE   PASS   118.3 s
+BOOT      PASS     0.0 s
+MATONCE   PASS     0.1 s
+GARAGEFIRST PASS     0.2 s
+LIGHT     PASS     7.8 s
+COMMITHYGIENE PASS     3.0 s
+WATER     PASS     6.6 s
+total            136.0 s
+BATTERY: PASS
