@@ -1,7 +1,8 @@
-PARTIAL - pl-aero-g1, ref bb1d86b64f6341f22e14b76aed957cee148b364b (claude/perf-aerostep-1, built), core tier (456 gates). Rerun batches done: 3 of 10.
+PARTIAL - pl-aero-g1, ref bb1d86b64f6341f22e14b76aed957cee148b364b (claude/perf-aerostep-1, built), core tier (456 gates). Rerun batches done: 4 of 10.
 The first run (2026-12-22T06:31:54Z, node tools/run_gates.js --no-build --jobs=2 --verbose) was KILLED by a container restart at 01:53:30Z at 463/507 jobs; run_gates prints a gate only in list order, so only its first 56 gates got their output. The other 400 core gates are rerun in registry order, 10 batches of 40: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=<40 ids> (batch 00 was killed once more by a 2nd restart at ~02:27Z at 5/58 jobs, no verdict, and restarted).
 Verdicts: from each gate's own 'GATE <ID>:' lines (one per shard). Incidents during batch 00 (02:29-05:06Z): the disk was full 03:48-03:57Z and the kernel OOM-killed one process at ~04:42Z (other jobs ran beside it); batch 00's log holds no ENOSPC, 'no space left', SIGKILL or heap-out-of-memory line, and every one of its 40 gates printed GATE lines.
 Batch 02 (06:36-09:41Z) ran while the kernel OOM-killed processes three times (~04:42Z was before it; 08:19-08:27Z and ~08:3xZ during it; one victim was a DERIVED child of another job running beside it). In batch 02's log every one of its 40 gates printed GATE lines; each count-less FAIL has its own FAIL check rows and '(exit code 1)'; the log holds no 'spawn error', 'exit code null', SIGKILL or heap-out-of-memory line. Batch 01's DMGGEAR has no verdict: '[spawn error] ETIMEDOUT after 1800000 ms' (run_gates' own per-gate limit); it is rerun alone at the end.
+Batch 03 (09:41-10:29Z) ran beside another job's DERIVED (~6 GB a plane) and the machine reached 13 of 15 GB at ~09:59Z. Seven of its gates printed 'GATE <ID>: FAIL' only because their child processes were killed: their rows read 'exit null', 'the child failed (null)' or 'signal SIGKILL', and STRIPINC printed no GATE line at all ('(exit code null)'). These are NO VERDICT, not FAIL, and are counted so in the totals: ROUNDTRIP HOUSEWORKER PAVEXACT STRIPWORKER STRIPINC PATCHWORKER COMPSTEPS. (ROUNDTRIP's fourth row, G3649 'FLYDIY_FL2.on undefined', is a real check row; the gate is still rerun whole.) Each is rerun alone at the end, with nothing heavy beside it; that other job's DERIVED has since moved to a helper machine.
 
 == FIRST RUN, 56 gates
 AA	PASS
@@ -187,10 +188,52 @@ LAWN	PASS
 FRAMECOST	FAIL (10)
 CABINFAR	FAIL (3)
 
+== RERUN batch 03 (2026-12-23T09:42:04Z .. end 2026-12-23T10:29:10Z); run_gates' last line: BATTERY: FAIL — never deliver red.
+GAUGECULL	PASS
+ROUNDTRIP	FAIL (4)
+HOUSEWORKER	FAIL (4)
+PAVEXACT	FAIL
+STRIPWORKER	FAIL
+ROADLOD	PASS
+SMALLFAR	PASS
+STRIPINC	NO VERDICT (no GATE line)
+PATCHWORKER	FAIL
+COMPSTEPS	FAIL
+GARAGEFIRST	PASS
+STAND	PASS
+ROLLANIM	32 archetypes, the club shed; the eye planned in the works and field sheds too; PASS
+ROLLSND	PASS
+PWA	PASS
+WINGSMITH	PASS
+UPDATE	PASS
+UILAYER	PASS
+CARDS	PASS
+PLANETHUMB	PASS
+PLANELISTS	PASS
+BOATLAB	PASS
+REALREFS	PASS
+REALBAND	FAIL
+CARDDRAG	PASS
+FADES	PASS
+CONTACT	FAIL
+TERRAINMATCH	FAIL
+SHADOWSKY	PASS
+LOOKS	PASS
+RWYKIT	PASS
+RWYLIGHTS	PASS
+LAKEBED	PASS
+MEDIA	PASS
+ASSETS	PASS
+MATLIB	PASS
+GEO	PASS
+SPLAT	PASS
+GROUNDLIB	PASS
+KTX2	PASS
+
 == TOTALS so far
-     36 FAIL
-      1 NO VERDICT
-    139 PASS
+     39 FAIL
+      8 NO VERDICT
+    169 PASS
 
 == FAIL rows, word for word
 -- first run
@@ -365,13 +408,50 @@ CABINFAR	FAIL (3)
   [CABINFAR] FAIL RUN cub_2026-09-20_corrected the two pages ran | on exit null  | off exit 0 
   [CABINFAR] FAIL RUN cessna172r_2026-11-08 the two pages ran | on exit 0  | off exit null 
   [CABINFAR] FAIL C15 one of the cards at least has door handles to find
+-- batch 03
+  [ROUNDTRIP]   FAIL cub: the page booted and made its five trips  (exit null: )
+  [ROUNDTRIP]   FAIL cessna: the page booted and made its five trips  (exit null: )
+  [ROUNDTRIP]   FAIL setup: the page booted touched and lifted on Fly  (exit null: )
+  [ROUNDTRIP]   FAIL G3649: the setup child runs the old layout (?flui=old), where the setup screen lives  (FLYDIY_FL2.on undefined)
+  [HOUSEWORKER]   FAIL local: the child failed (null)
+  [HOUSEWORKER]   FAIL cold: the child failed (null)
+  [HOUSEWORKER]   FAIL warm: the child failed (null)
+  [HOUSEWORKER]   FAIL partial: the child failed (null)
+  [PAVEXACT] FAIL the old child: exit null 
+  [PATCHWORKER]   FAIL the inline child: exit null 
+  [COMPSTEPS] FAIL the inline child: exit null 
+  [REALBAND]   FAIL dc3r moved, the core changed (3fce445188586285 -> c8231a2a5441c0a8): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63659
+  [REALBAND]   FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+  [REALBAND]   FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+  [CONTACT]   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+  [CONTACT]   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  [CONTACT]   FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+  [CONTACT]   FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+  [CONTACT]   FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+  [CONTACT]   FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  [CONTACT]   FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  [TERRAINMATCH]   FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  [TERRAINMATCH]   FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  [TERRAINMATCH]   FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  [TERRAINMATCH]   FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  [TERRAINMATCH]   FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  [TERRAINMATCH]   FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  [TERRAINMATCH]   FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  [TERRAINMATCH]   FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  [TERRAINMATCH]   FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  [TERRAINMATCH]   FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  [TERRAINMATCH]   FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+  [TERRAINMATCH]   FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3915488 (patch 473472, pavement 3433824, tier 8192))
+  [TERRAINMATCH]   FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
+  [TERRAINMATCH]   FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+  [TERRAINMATCH]   FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
 
 == batches
   batch 00: CLOUD,RADIALDIV,PILOTACT,TAXICLEAR,ALTIPORT,GLIDE,UNIFY,PLAN,LINEUP,SLOPE,SPAWNSEAT,SIMWORKER-START,ONEWAYLAND,TAILWHEEL,LEAVES,MONOWHEEL,HUB,NACELLE,LIGHTWING,RODROW,ULTRALIGHT,ENGINELESS,WATERTANK,FLIGHTQ,SAILPLANE,PROFILE,DESTTO,FINALCLEAR,ROUTE,VEHICLE,DRIVE-TRIP,TOW,TRAILER,STABILATOR,WINCH,DEFAULT,HONEST,WEIGHT,DRAG,BIPLANE - done
   batch 01: MASS,TREE,SKIN,UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,CTXRESTORE,GLLOSS,PHONEFX,PHONEBENCH,PHONETRIP,PHONELAND,PHONETAP,TESTFIELD,BOOT,MAPBAKE,HWCOV,WORLDRENDER,PROPS,LOADS,TOTEM,SCENERY,CARS,NAVAID,ASSETBUDGET,ANIMALS,ANIMOTION,CHARS,CABIN,SEATS,TREES,TREEHIT,TREECRASH,DMGMEMBERS,DMGCERT,DMGGEAR,GEARFALL,WILGAGEAR,SKIS,DMGCERTCOST - done
   batch 02: DMGWIND,DMGNOSE,DMGFALL,DMGCLUSTERS,DMGINST,DMGFPS,DMGINTEGRITY,DMGSKIN,DMGSETTLE,DMGDRIVE,DMGNOSEOVER,DMGSKINGPU,DMGPAGEW,DMGWRECK,DMGWALL,DMGLOOK,DMGHEAL,DMGDAMP,DMGTYRE,DMGFABRIC,DMGCOMPOSITE,DMGSCAR,DMGGLASS,DMGOCCUPANT,DMGDETERMINISM,DMGSCUFF,GFX,BACKGUARD,PROGRAMS,CUTFOLD,COVER,COVERGROW,COVERBLOCKS,WORLDRAIL,TREEPACKJS,GRASSSIDES,GREENGRASS,LAWN,FRAMECOST,CABINFAR - done
-  batch 03: GAUGECULL,ROUNDTRIP,HOUSEWORKER,PAVEXACT,STRIPWORKER,ROADLOD,SMALLFAR,STRIPINC,PATCHWORKER,COMPSTEPS,GARAGEFIRST,STAND,ROLLANIM,ROLLSND,PWA,WINGSMITH,UPDATE,UILAYER,CARDS,PLANETHUMB,PLANELISTS,BOATLAB,REALREFS,REALBAND,CARDDRAG,FADES,CONTACT,TERRAINMATCH,SHADOWSKY,LOOKS,RWYKIT,RWYLIGHTS,LAKEBED,MEDIA,ASSETS,MATLIB,GEO,SPLAT,GROUNDLIB,KTX2 - running
-  batch 04: BUILD,SKINMAT,TAILSKIN,LIVERYREACH,LIVERY,LIVERYFRAME,STICKERFIT,LIVERYSET,LIVERYTEXT,LIVERYSTICKERS,LIVERYSTROKE,LIVERY10,WEATHER,SURF,LIGHT,CABINLAMP,EDBUGS,GARAGEBUGS,GARAGEBUGS-PAGE,BETA,HISTORY,PRECISE,BUGPILL,GARAGETAPS,REFLOCK,FIT,HANDLE,PILLAR,FITMANUAL,RAYINDEX,INSTANT,DERIVED,PANELGEAR,SHEDSHADOW,ROOMMERGE,HANGARVIEW,GARAGEVIEW,HINGE,CLIP,WINGSPLIT - pending
+  batch 03: GAUGECULL,ROUNDTRIP,HOUSEWORKER,PAVEXACT,STRIPWORKER,ROADLOD,SMALLFAR,STRIPINC,PATCHWORKER,COMPSTEPS,GARAGEFIRST,STAND,ROLLANIM,ROLLSND,PWA,WINGSMITH,UPDATE,UILAYER,CARDS,PLANETHUMB,PLANELISTS,BOATLAB,REALREFS,REALBAND,CARDDRAG,FADES,CONTACT,TERRAINMATCH,SHADOWSKY,LOOKS,RWYKIT,RWYLIGHTS,LAKEBED,MEDIA,ASSETS,MATLIB,GEO,SPLAT,GROUNDLIB,KTX2 - done
+  batch 04: BUILD,SKINMAT,TAILSKIN,LIVERYREACH,LIVERY,LIVERYFRAME,STICKERFIT,LIVERYSET,LIVERYTEXT,LIVERYSTICKERS,LIVERYSTROKE,LIVERY10,WEATHER,SURF,LIGHT,CABINLAMP,EDBUGS,GARAGEBUGS,GARAGEBUGS-PAGE,BETA,HISTORY,PRECISE,BUGPILL,GARAGETAPS,REFLOCK,FIT,HANDLE,PILLAR,FITMANUAL,RAYINDEX,INSTANT,DERIVED,PANELGEAR,SHEDSHADOW,ROOMMERGE,HANGARVIEW,GARAGEVIEW,HINGE,CLIP,WINGSPLIT - running
   batch 05: CAGEFIT,FRAMES,KNIFE,INTERIORCUT,BUGBATCH,DRAFTING,QSPARITY,QSCUT,WORKBENCH,COMMITHYGIENE,QUADWIN,FIN,COWL,NACLAG,ENGMESH,JOIN,GEOPARITY,WINGROWS,TIPROW,DESIGNCHECK,PROPCLEAR,SPECFIX,JOINPARITY,CREWLOAD,CREWSEATS,CREWSYM,ENGINE,ENGID,ENGINEDIALS,STARTER,FLOATKIT,SAVE,BENCH,BENCHTIME,BENCHREPORT,CGBAND,AIDS,COOL,SIMWORKER,SHEETWORKER - pending
   batch 06: POSEBACK,APHONEST,WS087,WS109,GEAR,BRAKEDRAW,RETRACT,HOUSE,LODS,VILLAGE,BAY,BEACON,PARTS,ENGUNITS,SHOULDER,DESIGN,SPITFIX,NEWPLANE,FLEET,STARTCHOOSER,VIEW,STRUT,STRUTOPT,WIRES,PROPFIT,IDLEPROP,DRAGROWS,REF,BLUEPRINT,REFBLOCK,SITE,HONESTY,PREMISES,BLDLIGHT,PARKING,FENCES,ROCKS,WATERRAMP,PIERS,SCENERYED - pending
   batch 07: PATCHFAR,GROUNDBOX,PREMRASTER,PREMCOOK,COOKRETRY,TARR,BC7,TOWNKIT,KITHOST,CITYHOST,METKIT,CITYCOOK,PARKED,FLOWNBAKE,OBSTACLE,HITBOX,HYDRODYN,WATER,DRYHULL,DUST,SNOWMUDFX,SINKVIS,MUDCOAT,DEPOSITCOST,MIRROWN,HULLOVER,MUDDEPOSIT,GFXLOOK,WHEELSIZE,ROUGHWHEEL,MUDLADDER,WATERDAMP,WETFX,PAVEMENT,MICRO,AFB0220,RWYTREES,COVERBOOT,ROCKMAP,ROCKDARK - pending
