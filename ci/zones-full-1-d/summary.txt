@@ -1,0 +1,34 @@
+RUNNING zones-full-1-d  PASS 21 / FAIL 2 / NO VERDICT 0
+zones-full-1-d (WORKER-2, a share of zones-full-1, * World's full run of world/zones): ref c383342fa7533b54d4aec1e674dc864f0fbd0a6d, built once in flyDiy (node tools/build.js, not committed); each line: timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=<line>, one line at a time; a gate with no GATE line (or [spawn error] ETIMEDOUT / exit code null) alone: --jobs=1, timeout 1900
+verdicts from each gate's own GATE line(s) only; every gate id checked on the ref first (none missing, so no ENV); DERIVED is not in this share (WORKER-2 runs it by shard)
+lines run: 1 of 10; not run yet: L14 L15 L16 L17 L18 L19 L20 L21 L22
+
+L13 FLIGHTREC        PASS  GATE FLIGHTREC: PASS
+L13 STOL             PASS  GATE STOL: PASS
+L13 GLIDE            PASS  GATE GLIDE: PASS / GATE GLIDE: PASS / GATE GLIDE: PASS / GATE GLIDE: PASS
+L13 DRIVE-TRIP       PASS  GATE DRIVE-TRIP: PASS
+L13 TRAILER          PASS  GATE TRAILER: PASS
+L13 WINCH            PASS  GATE WINCH: PASS
+L13 SEATS            PASS  GATE SEATS: PASS
+L13 DMGCRASHUI       PASS  GATE DMGCRASHUI: PASS
+L13 PWA              PASS  GATE PWA: PASS
+L13 BOATLAB          PASS  GATE BOATLAB: PASS
+L13 SKINMAT          PASS  GATE SKINMAT: PASS
+L13 INSTANT          FAIL  GATE INSTANT: FAIL (4 row(s) differ)
+L13 CLIP             PASS  GATE CLIP: PASS
+L13 FLOATKIT         PASS  GATE FLOATKIT: PASS
+L13 REF              PASS  GATE REF: PASS
+L13 ROCKS            PASS  GATE ROCKS: PASS
+L13 COOKRETRY        PASS  GATE COOKRETRY: PASS
+L13 HYDRODYN         PASS  GATE HYDRODYN: PASS
+L13 MUDDEPOSIT       PASS  GATE MUDDEPOSIT: PASS
+L13 STOREDRAW        PASS  GATE STOREDRAW: PASS
+L13 FREIGHT          PASS  GATE FREIGHT: PASS
+L13 ENERGYBASE       PASS  GATE ENERGYBASE: PASS
+L13 LAZY             FAIL  GATE LAZY: FAIL (1)
+
+FAIL rows, word for word:
+  L13 LAZY:
+    FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+
+SKIPs: none

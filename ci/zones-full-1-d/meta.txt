@@ -1,0 +1,4 @@
+job: zones-full-1-d (WORKER-2); ref c383342fa7533b54d4aec1e674dc864f0fbd0a6d; /workspace/wt HEAD checked; build exit 0 (7 s); every gate id of L13-L22 known on the ref (made-up-id check)
+L13 main: start 2026-12-23T16:55:04Z
+L13 main: end 2026-12-23T17:56:56Z ===== EXIT 1 2026-12-23T17:56:56Z
+L13: to rerun alone: none

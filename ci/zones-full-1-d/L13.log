@@ -1,0 +1,1127 @@
+===== L13 2026-12-23T16:55:04Z: cd flyDiy && timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=FLIGHTREC,STOL,GLIDE,DRIVE-TRIP,TRAILER,WINCH,SEATS,DMGCRASHUI,PWA,BOATLAB,SKINMAT,INSTANT,CLIP,FLOATKIT,REF,ROCKS,COOKRETRY,HYDRODYN,MUDDEPOSIT,STOREDRAW,FREIGHT,ENERGYBASE,LAZY
+[run_gates] 0/26 jobs done · running INSTANT 30 s, WINCH 30 s
+[run_gates] 0/26 jobs done · running INSTANT 60 s, WINCH 60 s
+[run_gates] 0/26 jobs done · running INSTANT 90 s, WINCH 90 s
+[run_gates] 0/26 jobs done · running INSTANT 120 s, WINCH 120 s
+[run_gates] 0/26 jobs done · running INSTANT 150 s, WINCH 150 s
+[run_gates] 0/26 jobs done · running INSTANT 180 s, WINCH 180 s
+[run_gates] 0/26 jobs done · running INSTANT 210 s, WINCH 210 s
+[run_gates] 0/26 jobs done · running INSTANT 240 s, WINCH 240 s
+[run_gates] 1/26 jobs done · running INSTANT 270 s, STOL 7 s
+[run_gates] 1/26 jobs done · running INSTANT 300 s, STOL 37 s
+[run_gates] 1/26 jobs done · running INSTANT 330 s, STOL 67 s
+[run_gates] 1/26 jobs done · running INSTANT 360 s, STOL 97 s
+[run_gates] 1/26 jobs done · running INSTANT 390 s, STOL 127 s
+[run_gates] 1/26 jobs done · running INSTANT 420 s, STOL 157 s
+[run_gates] 1/26 jobs done · running INSTANT 450 s, STOL 187 s
+[run_gates] 1/26 jobs done · running INSTANT 480 s, STOL 217 s
+[run_gates] 1/26 jobs done · running INSTANT 510 s, STOL 247 s
+[run_gates] 1/26 jobs done · running INSTANT 540 s, STOL 277 s
+[run_gates] 1/26 jobs done · running INSTANT 570 s, STOL 307 s
+[run_gates] 1/26 jobs done · running INSTANT 601 s, STOL 337 s
+[run_gates] 1/26 jobs done · running INSTANT 631 s, STOL 367 s
+[run_gates] 2/26 jobs done · running INSTANT 661 s, LAZY 0 s
+[run_gates] 2/26 jobs done · running INSTANT 691 s, LAZY 30 s
+[run_gates] 2/26 jobs done · running INSTANT 721 s, LAZY 60 s
+[run_gates] 2/26 jobs done · running INSTANT 751 s, LAZY 90 s
+[run_gates] 2/26 jobs done · running INSTANT 781 s, LAZY 120 s
+[run_gates] 3/26 jobs done · running INSTANT 811 s, FREIGHT 17 s
+[run_gates] 3/26 jobs done · running INSTANT 841 s, FREIGHT 47 s
+[run_gates] 3/26 jobs done · running INSTANT 871 s, FREIGHT 77 s
+[run_gates] 4/26 jobs done · running INSTANT 901 s, GLIDE/0 8 s
+[run_gates] 4/26 jobs done · running INSTANT 931 s, GLIDE/0 38 s
+[run_gates] 4/26 jobs done · running INSTANT 961 s, GLIDE/0 68 s
+[run_gates] 4/26 jobs done · running INSTANT 991 s, GLIDE/0 98 s
+[run_gates] 4/26 jobs done · running INSTANT 1021 s, GLIDE/0 128 s
+[run_gates] 5/26 jobs done · running INSTANT 1051 s, GLIDE/1 20 s
+[run_gates] 5/26 jobs done · running INSTANT 1081 s, GLIDE/1 50 s
+[run_gates] 5/26 jobs done · running INSTANT 1111 s, GLIDE/1 80 s
+[run_gates] 5/26 jobs done · running INSTANT 1141 s, GLIDE/1 110 s
+[run_gates] 5/26 jobs done · running INSTANT 1171 s, GLIDE/1 140 s
+[run_gates] 5/26 jobs done · running INSTANT 1201 s, GLIDE/1 170 s
+[run_gates] 5/26 jobs done · running INSTANT 1231 s, GLIDE/1 200 s
+[run_gates] 5/26 jobs done · running INSTANT 1261 s, GLIDE/1 230 s
+[run_gates] 6/26 jobs done · running INSTANT 1291 s, GLIDE/2 19 s
+[run_gates] 6/26 jobs done · running INSTANT 1321 s, GLIDE/2 49 s
+[run_gates] 7/26 jobs done · running GLIDE/2 79 s, GLIDE/3 27 s
+[run_gates] 7/26 jobs done · running GLIDE/2 109 s, GLIDE/3 57 s
+[run_gates] 7/26 jobs done · running GLIDE/2 139 s, GLIDE/3 87 s
+[run_gates] 7/26 jobs done · running GLIDE/2 169 s, GLIDE/3 117 s
+[run_gates] 8/26 jobs done · running GLIDE/3 147 s, COOKRETRY 19 s
+[run_gates] 8/26 jobs done · running GLIDE/3 177 s, COOKRETRY 49 s
+[run_gates] 8/26 jobs done · running GLIDE/3 207 s, COOKRETRY 79 s
+[run_gates] 8/26 jobs done · running GLIDE/3 237 s, COOKRETRY 109 s
+[run_gates] 8/26 jobs done · running GLIDE/3 267 s, COOKRETRY 139 s
+[run_gates] 8/26 jobs done · running GLIDE/3 297 s, COOKRETRY 169 s
+[run_gates] 9/26 jobs done · running GLIDE/3 327 s, TRAILER 2 s
+[run_gates] 10/26 jobs done · running TRAILER 32 s, ROCKS 15 s
+[run_gates] 11/26 jobs done · running TRAILER 62 s, BOATLAB 27 s
+[run_gates] 11/26 jobs done · running TRAILER 92 s, BOATLAB 57 s
+[run_gates] 11/26 jobs done · running TRAILER 122 s, BOATLAB 87 s
+[run_gates] 11/26 jobs done · running TRAILER 152 s, BOATLAB 117 s
+[run_gates] 11/26 jobs done · running TRAILER 182 s, BOATLAB 147 s
+[run_gates] 12/26 jobs done · running TRAILER 212 s, MUDDEPOSIT 0 s
+[run_gates] 12/26 jobs done · running TRAILER 242 s, MUDDEPOSIT 30 s
+=== FLIGHTREC ===
+PASS gpu memory: texture upload allocates
+PASS gpu memory: re-upload replaces a level
+PASS gpu memory: mipmaps count each level once
+PASS gpu memory: framebuffer texture moves to the target column
+PASS gpu memory: texture deletion frees target storage
+PASS gpu memory: compressed upload uses its specified byte count
+PASS gpu memory: buffer upload counts the element range
+PASS gpu memory: buffer deletion frees storage
+PASS gpu memory: MSAA allocates per sample and updates the peak and unowned bytes
+PASS gpu memory: renderbuffer deletion preserves the peak
+PASS the module publishes window.FLIGHT_REC
+PASS 1 each slot has its section's time (script 0.40, solver 2.00, world 1.50 with prem 0.50 / cover 0.25 out, render 3.00 with shadow 1.50 out)
+PASS   the split sums to the work (10.150 = 10.150 ms)
+PASS   the wall interval 33.3 ms, steps owed 2 / taken 2
+PASS   draws 9 and triangles 2500 (renderer.info after each render, summed)
+PASS   the probe: agl 100, speed 41, phase CLIMB, camera chase, flags 66
+PASS   G3322 the flight's columns: hdg 271.5, pitch 11.25, bank -3.5, beta 1.5, ias 22.5, ail 0.25 elev -0.125 rud -0.375 thr 1 brake 0 brd 0.5 flap 0.25, pilot club, wind 4.5 m/s from 250; 52 columns
+PASS   a link in the frame: shader 5.00 ms (link 2 + the status wait 3), render still 3.00, events link 2, linkwait 3
+PASS 3 the GL wrappers return what the GL returns (link-ret, log-of-7, true, other-35), the link made once
+PASS   render() and the shadow map's render() pass their arguments and return their values (5 renders, 5 shadow passes)
+PASS   the GPU time of the frame: 8 of 12 frames timed so far (3 in 4 are the recorder's; read in batches every 4th frame), 5 ms each, never nested
+PASS   another module's timer mid-frame, unasked: theirs ok, ours yielded (frame flagged, no GPU time, rogue 1) and stays off (0 of ours in the next 30 frames)
+PASS   a timer that asks: it timed 8 of 32 frames (refused 24), the recorder 30 of 30 it asked for, nested 0, rogue still 1
+PASS 2 a 400 ms interval is KEPT: dt 400, flagged freeze, an event (1), counted (1)
+PASS   the meter counts it: max 400 ms, 6.9 fps over the window
+PASS   a 3 s gap with the page hidden: flagged away (80), not a freeze (still 1)
+PASS   ...and the meter leaves it out (max 16.7 ms)
+PASS   a frame abandoned mid-loop is closed by the next begin (its world 4 ms kept)
+PASS   a held frame (the loading screen's) is a row flagged noRender
+PASS 4 3000 frames through a 1024 ring: chunks 0,1,2,3,4,5,6,7,8,9,10 handed on as they fill, chunk 5 holds frames 1280-1535 (x 1280..1535)
+PASS   the log's JSON parses: the ring's last 1024 frames (x 1976..2999), the header's 52 columns
+PASS   G3322 the header: format v2, the flight's 15 columns with their units, the pilot's codes, 0 flights
+PASS 5 a clean session: the phases boot 60, stand 60, taxi 56, take-off 60, climb 40, cruise 33 fps; the reveal found
+PASS   every ROLLOUT target PASS on it: frame100 PASS, slow3s PASS, stand50 PASS, taxi50 PASS, task1s PASS
+PASS   a session with a 150 ms freeze, 4 s at 20 fps climbing, a 40 fps taxi, a 1.2 s task: frame100 FAIL, slow3s FAIL, stand50 PASS, taxi50 FAIL, task1s FAIL
+PASS   the worst frame: 150 ms at the stand, with the long task and the link in its interval and the frame before's split
+PASS   the longest stretch below 30 fps: 4.00 s in the climb
+PASS   the frame-length distribution: <20 67 % · 20-40 28 % · 40-60 5.6 % · 60-100 0 % · 100-250 1 fr · 250-1000 0 % · >1000 0 % | p50 16.7 p90 25 p99 50 p99.9 50 ms | >1.5x cap 5.6 %, >3x 0.070 % | >100 ms 1, >1 s 0 (1439 fr)
+PASS   under the hand (the autopilot's phase ignored): boot 239, stand 120, taxi 120, take-off 120, climb 120, cruise 120, descent 120
+PASS   two reveals (a screen lifted by its timeout, then for good): scored from the first (2 reveals, 299 frames scored)
+PASS   the report prints (97 lines)
+PASS 5b G3322 one 'flight' event at the flight's start (asked 1x): HOME > w3, club, damage true; the header's flight is it
+PASS   the take-off: from HOLD, the reference heading 90.24 (the nose), the roll's rudder -0.30..0.30 with 2 reversals, its heading most off 5.7 deg
+PASS   the tail up at 3.00 s, the LIFTOFF at 6.00 s, the veer after it 35.6 deg, then CLIMB
+PASS   the wind at the start: 4 m/s from 0, cross -4.00 (from the left), head -0.02
+PASS   the report prints the flight and the take-off (133 lines)
+PASS   the same log as v1: the take-off found off the track (reference 90.0, the track over the first 30 m (no heading column: a v1 log)), no tail, no controls, the report prints
+PASS 6 the recorder's own time: 2.45 us a frame over 100000 frames of the loop's hook sequence (2 steps, 3 renders, 6 laps; budget 200 us, asserted < 20 us in node); its end() self-timed 1.01 us
+PASS   its allocation: 0.87 bytes a frame over 20 000 frames (the whole hook sequence with its sampled self-timing, a clock that cannot box): the frame's path allocates nothing
+PASS 7 the build's MANIFEST loads flight_recorder.js (at 2) before render_world, gfx_settings and app
+PASS   app.js: begin after the frame clock says the frame is ours, end before PACE.end, end(false) on the boot's hold
+PASS   app.js: a held frame (holdRender) reports itself to PACE.end flagged held, and the pace counts nothing of it (REVEAL)
+PASS   flight_recorder: header() makes no GL call (the GPU named once in wrapGL, rec.gpuInfo) - GARAGE-LINK
+PASS   the ratchet: a task under a screen span leaves taskWorst for screenTaskWorst (60), but a 1 s task under a screen still counts in tasks1s (batch A: no task over 1 s in any load); the screen's rows gated on their own; a run without spans reads as before (GATE-SCREEN)
+PASS   rollout_perf: BOOT.state from the first frame; a frame overlapping a screen leaves over100, a task the worst task (the 1 s count keeps every task), for gates.screen; the JSON carries the spans (GATE-SCREEN)
+PASS   app.js: a world setting changed in the shed starts the world's link from the shed (worldPrelinkGfx: re-keyed only, per-task dress, no hold) - the roll-out's worldCompile finds it linked (REVEAL)
+PASS   app.js: in the shed the settings screen waits for the shed's own programs (programsReadyIn over the shed scene's materials, every key) - not the world's links REVEAL started behind it (the 24 s screen, 14 Dec)
+PASS   app.js: the pilot's script and each solver step pushed (slots 0 and 1 are script and solver)
+PASS   app.js: the six laps in the loop
+PASS   render_world.js: the premises step, the cover ring and the fill pushed; a build is an event
+PASS   gfx_settings.js: the meter and the log's rows mounted, a setting an event, the freezes in the readout
+PASS   the F8 panel and the flyout's `frame rate` read rendered frames (no count of hud() calls or rAF callbacks)
+PASS CENSUS one event per 10 s, not per frame (2 for 4 frames over 35 s, two within 2 s)
+PASS CENSUS the owner's draws, triangles, geometry and texture KB, each buffer counted once (runway ["screen","runway",2,2000,35,256]; want 2 draws, 2000 tris, 35 KB, 256 KB)
+PASS CENSUS instances multiply the triangles; the shadow pass apart, each render target its own pass (passes {"screen":[2,2000,0,0,0],"water mirror":[1,1000,512,256,0]}, town ["water mirror","town/house",1,1000,4,0], shadow ["town/house",1,1000], tot {"draws":3,"tris":3000,"shDraws":1,"shTris":1000,"geoMB":0,"texMB":0.3})
+PASS FR-POSE: the recorder's heading, pitch, bank ... are NaN from a sim's reset (wrapped once by the probe) until this flight's first solver step - never the last flight's pose through a load
+PASS CENSUS-FIELD: the census names a mesh by its own censusOwner first; the grass field's and the lawn's tufts are 'cover / grass field / tufts' and 'cover / lawn / tufts', never the forest's row
+PASS SIMW-LOG: a flight the worker does not take writes one simw event with the reason, not one a frame ([["simw",{"flown":"page","reason":"not the garage aeroplane (jodel)","wasLive":false,"n":1}]])
+PASS SIMW-LOG: a dropped flight says whether it was live, and the worker taking one is written too
+PASS CREW-LOG: a clean flight reads the pilot and the baked passenger drawn 100 %, the events at the start, every 10 s, the camera change and the end, and no crew mesh wears a callback of the log's (pilot drawn 100 % of flight frames, passengers 100 % (1 bodies) / start,every 10 s,camera,end)
+PASS CREW-LOG (the planted fault): the pilot's seat hidden reads 0 % and says it is hidden by flCrew1 (pilot drawn 0 % of flight frames, passengers 100 % (1 bodies) | flight at 0 s - 13 s (page time): 399 frames (0 in the cockpit view), camera chase; expected 1 pilot(s), 1 passenger(s), card pilOn 1, seats 11 |   pilot seat 1 (live ch01): drawn 0 % of its 399 frames, 0 % of the 399 with its seat on screen - NOW hidden (flCrew1), 12 m from the camera |   passenger (baked ch20): drawn 100 % of its 399 frames, 100 % of the 399 with its seat on screen, 13.2 m from the camera)
+PASS CREW-LOG: the main camera looking away while the mirror sees the crew counts nothing - only the main pass draws count (pilot drawn 0 % of flight frames, passengers 0 % (1 bodies))
+PASS CREW-LOG: wired - crew_log.js in the build after the recorder, its tick in the recorder's frame hook, its events as 'crew', both log readers print the crew
+PASS SND-LOG: a setting changed before the recorder is kept and handed on (old -> new, where, by what), the gesture logs the whole state at the start (the worklet missing: not a secure page), an unchanged setting logs nothing (set,start,set [["snd",{"what":"set","k":"music","from":0.6,"to":0.3,"where":"world","via":"panel","atMs":1234}],["snd",{"what":"start","state":{"state":"running","ctx":"running","rate":48000,"worklet":false,"noWorklet":"not a secure page (https or localhost needed)","secure":false,"where":"world","silent":false,")
+PASS SND-LOG: the 5 s sample reads the seven buses' gains and their levels (an analyser each, made once: 7; {"what":"level","ctx":"running","where":"world","gain":{"master":0.8,"aircraft":1,"aircraft.ext":1,"aircraft.int":0,"ambience":0.401,"music":0.3,"ui":0.7},"rms":{"master":-20,"aircraft":-20,"aircraft.ext":-20,"aircraft.int":-20,"ambience":-20,"music":-20,"ui":-20},"peak":{"master":-20,"aircraft":-20,"aircraft.ext":-20,"aircraft.int":-20,"ambience":-20,"music":-20,"ui":-20}})
+PASS SND-LOG: the engine source logs its voice silent and why (no AudioWorklet: not a secure page) ([["engine",{"voice":"silent","why":"no AudioWorklet: not a secure page (https or localhost needed)"}]])
+PASS SND-LOG: snd_read.js reads the sound back - the summary says no worklet and the engine silent, the settings old -> new (sound: running, NO WORKLET (not a secure page (https or localhost needed)), engine voice silent (no AudioWorklet: not a secure page (https or localhost needed)), 0 songs, 2 setting changes, 0 radio breaks | at the start: running (context running); NO WORKLET: not a secure page (https or localhost needed) - no engine, propeller or wind voices; master 80 %, engine 100 %, aircraft 100 %, environment 80 %, music 30 %, interface 70 %; music in flight off, while loading on, in the garage off, mute unfocused on, headset off; in the world | at the save:  running (context running); NO WORKLET: not a secure page (https or localhost needed) - no engine, propeller or wind voices; master 80 %, engine 100 %, aircraft 100 %, environment 80 %, music 30 %, interface 70 %; music in flight on, while loading on, in the garage off, mute unfocused on, headset off; in the world | 1.2 s  set music 60 % -> 30 % in the world (panel) | 0.1 s  sound started)
+PASS SND-LOG: wired - the recorder's header carries the sound at its start and now, its 5 s sampler reads the buses; music.js logs the songs, stations, skips and radio breaks with who made them (the keys [ ], the panel, the boombox); the panel's settings say so; both log readers print the sound
+GATE FLIGHTREC: PASS
+=== STOL ===
+1. OFF IS THE BITS (34 cards against fixtures/stol_baseline.json.gz)
+  ok   every card builds, flies 4 s and draws to the bit master 1a223f427 did
+  ok   the fixture holds the six validated builds as the game ships them (cub jodel metal floats twinFloats rufus)
+  ok   the wing layer's PAGE.defaults are the STOL rows' "off" (wgSlat 0, wgSlatSpan 1, wgVG 0, wgFence 0, wgCuff 0, wgCuffSpan 0.4, wgDroop 0, wgFowlerGrow 0)
+  ok   the hull-types rows' "off" here is the core's (genStolCageOff drops all 12)
+  ok   the neutral engine dials here are the core's (genStolCageOff drops all 40)
+  ok   cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+  ok   jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  ok   metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  ok   floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.40 km/h, Vs0 87.23, TO 205 m)
+  ok   twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+  ok   rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (pass Vref 68.36 km/h, Vs0 52.58, TO 73 m)
+  ok   a stol record of null is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   a stol record of {} is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   a stol record of every device 0 is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   the certificate fingerprint: stol null === absent (no certificate withdrawn)
+  ok   ...and a slat IS a different aeroplane
+  ok   the procurement fingerprint: the same rule
+  ok   the merge takes a device back off (the join states null, A3) and the aeroplane is the old one
+2. THE SPEC
+  ok   the tips are APPENDED (every saved wgTip index keeps its meaning): square clipped rounded elliptic hoerner winglet endplate drooped upturned
+  ok   GEN_SLATS: none, slot, auto (the cage index)
+  ok   genStolOf clamps every field and drops what it does not know: {"slat":"slot","slatSpan":1,"vg":1,"fences":2,"cuff":1,"cuffSpan":0.2,"droop":0.5,"grow":1}
+  ok   an unknown slat or a non-object is "off"
+  ok   genStolCage: a P without the rows says nothing (undefined)
+  ok   ...the default rows say null (STATED, A3)
+  ok   ...and a set of rows the record: {"slat":"auto","slatSpan":0.6,"vg":1,"fences":1,"droop":0.25,"grow":1}
+  ok   the droop row: index 0 / 1 / 2 -> droop 0 / 0.25 / 0.50 of a plain flap's travel (10.0 / 20.0 deg)
+  ok   the join: no rows -> no key; default rows -> null; a slat -> the record
+  ok   genStolLocked: nothing locked without a shop; the pack named when it is missing; ungated options never lock
+  ok   the Leading-edge tiles: greyed without the pack, live with it, live with no shop at all
+  ok   design row wgSlat: every tile has its drawing
+  ok   design row wgVG: every tile has its drawing
+  ok   design row wgFence: every tile has its drawing
+  ok   design row wgCuff: every tile has its drawing
+  ok   design row wgDroop: every tile has its drawing
+  ok   design row wgFowlerGrow: every tile has its drawing
+  ok   the wgSlat tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgVG tiles are the row's twin and write it alone, every value (0 1)
+  ok   the wgFence tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgCuff tiles are the row's twin and write it alone, every value (0 1)
+  ok   the wgDroop tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgFowlerGrow tiles are the row's twin and write it alone, every value (0 1)
+  ok   the Wing tips row offers Endplate and Drooped, in table order (and the lab upturned tip hidden with the switch off)
+3. THE PHYSICS (the Savannah-alike, as baked)
+       clean      CLmax 1.56 at 18.00 deg, Vs 69.6 km/h, D(2 deg) 398.7 N, D(12 deg) 981.7 N
+       slot       CLmax 2.04 at 25.75 deg, Vs 61.4 km/h, D(2 deg) 436.7 N, D(12 deg) 1017.7 N
+       auto slat  CLmax 2.15 at 27.50 deg, Vs 60.1 km/h, D(2 deg) 402.6 N, D(12 deg) 982.0 N
+       VGs        CLmax 1.72 at 20.50 deg, Vs 66.3 km/h, D(2 deg) 403.7 N, D(12 deg) 986.5 N
+       cuff       CLmax 1.58 at 18.00 deg, Vs 69.4 km/h, D(2 deg) 405.9 N, D(12 deg) 1000.9 N
+       fences x2  CLmax 1.59 at 19.25 deg, Vs 69.0 km/h, D(2 deg) 407.6 N, D(12 deg) 990.2 N
+       endplate   CLmax 1.56 at 17.50 deg, Vs 69.9 km/h, D(2 deg) 413.1 N, D(12 deg) 978.0 N
+       (square)   CLmax 1.56 at 18.00 deg, Vs 69.6 km/h, D(2 deg) 398.7 N, D(12 deg) 981.7 N
+  ok   the fixed slot: Vs x0.883 (in 0.80..0.92 - the 701 / Storch class)
+  ok   ...its stall attitude moves by its dAs (7.75 deg, 8.0 declared)
+  ok   the automatic slat out-lifts the fixed slot once it is out (Vs 0.864)
+  ok   the fixed slot pays its gap drag at cruise (D x1.096 at 2 deg)
+  ok   the automatic slat pays only its seam at cruise (D x1.0099)
+  ok   ...a seam that is a tenth of the fixed slot's gap drag (3.9 N of 38.1 N)
+  ok   VGs: Vs x0.953 (the kit sheets' 3-5 mph on a Cub: 0.92..0.98)
+  ok   ...for under 2 % of cruise drag (x1.0127)
+  ok   the cuff: no worse a stall (x0.997) and its nose camber lifts below it
+  ok   fences price their area (CdA 0.0161 m2)
+  ok   the endplate: span efficiency up (eAR 16.17 vs square 14.94), its plates priced (CdA 0.0305 m2)
+  ok   ...and at climb alpha the endplate wing is the cheaper one (D(12) 978.0 vs 981.7 N)
+  ok   slot: the analytic stall moves with the measured one (analytic/measured 1.006 vs 1.022 clean)
+  ok   auto: the analytic stall moves with the measured one (analytic/measured 1.006 vs 1.022 clean)
+  ok   VGs: the analytic stall moves with the measured one (analytic/measured 1.014 vs 1.022 clean)
+  ok   the automatic slat's strips carry its gain as `sa` (deploys), not as a fixed dAs
+  ok   droop and growth do nothing flaps-up (clean CLmax and drag the same bits)
+  ok   drooped ailerons: + 0.095 CLmax flaps-down, and their drag
+  ok   Fowler growth: the same CLmax to within 8 % (2.14 vs 2.17 - the stand-in dCl was fitted to it) on a steeper lift curve, the grown chord's (0.0807 vs 0.0772 /deg)
+  ok   growth swaps the Fowler's stand-in camber for the slotted row's and grows the flapped strips only
+  ok   everything at once is capped (the stall moves 12.25 deg, cap 12.6)
+3b. TODAY'S PHYSICS (G2822): the stall angle as flown, the design check, the ladder, the damage layer
+  ok   no STOL strip: the wing's stall angle is the section's own, the same bits
+  ok   the fixed slot's wing stalls 6.92 deg later, area-weighted (8.02 on the slatted strips)
+  ok   fixed slot: CLmax +30 % (published 25..45), the stall 7.8 deg later (6..11), Vs x0.883
+  ok   automatic slat: CLmax +38 % (published 25..50), the stall 9.5 deg later (6..12), Vs x0.864
+  ok   VGs: CLmax +10 % (published 6..18), the stall 2.5 deg later (1..4), Vs x0.953
+  ok   ctl.flare: the slatted wing's stall is further from the stop (1.04 x Vs pass, clean 1 pass)
+  ok   no drooped aileron, no ctl.droop row
+       drooped 10 deg: 0.83 x the undrooped roll, warn - full aileron at 92.35 km/h, full flap: 83 % of the undrooped roll moment, pb/2V 0.226 (the cruise roll damping)
+       drooped 20 deg: 0.71 x the undrooped roll, warn - full aileron at 92.35 km/h, full flap: 71 % of the undrooped roll moment, pb/2V 0.194 (the cruise roll damping)
+  ok   drooping ailerons keep 83 % / 71 % of their roll at 10 / 20 deg (>= 60 %, less the further they droop)
+  ok   Vref 79.9 km/h on the slot (clean 90.0), 1.30 x the measured Vs0
+  ok   the touchdown attitude 14.99 deg is solved under the slatted wing's own cap (21.71)
+  ok   damage ON; the body's axial CdA is the clean one net of its cooling term (0.4695 m2) and the fences + endplates' 0.0467 m2 ride the strips (0.0467)
+  ok   an endplate alone: its plate's drag on each tip strip, no stall-angle term
+  ok   the right wing let go (18 members, 2 break groups): every right STOL strip parts with it, every left one stays on the core
+  ok   the devices' drawing (4280 vertices) hangs on wing nodes, one side each (0 astray): it comes off with its wing
+  ok   Fowler growth: the flapped lift slope x1.049 on the reference area, the grown area's c'/c x1.053 (within 10 %)
+4. THE DRAWING
+  ok   the fixed slot stands proud of the leading edge (588 vertices)
+  ok   ...over its own span: inboard edge at 2.30 m, half the 4.60 m semispan
+  ok   the VG row: 70 vanes, each a two-faced blade
+  ok   ...standing on the upper skin
+  ok   two fences a side, drawn at the strips' stations (1.74, 2.85 m)
+  ok   the endplate stands at the tip, outboard of the skin
+  ok   ...a plate 0.88 m tall, above and below the chord
+  ok   the drooped tip bends down (0.183 m below the Hoerner tip at the very end)
+  ok   drooping ailerons ride the flap lever (drive2 flap, 14.0 deg at full flap, the flap's own sense each side)
+5. THE BENCH (the makers' figures; Vs km/h, rolls m; measured / published (gap))
+   ICP Savannah S (Rotax 912, 100 hp) at 600 kg, devices {"slat":"slot"} (lands flapless - the trim solver's verdict)
+     Vs1 clean  without   77.3 ( +49 %)   with   67.7 ( +30 %)   sheet 52
+     Vs0 flaps  without   65.5 ( +46 %)   with   59.3 ( +32 %)   sheet 45
+     TO roll    without  162.0 (+170 %)   with  163.0 (+172 %)   sheet 60
+     LDG roll~  without   94.8 ( +35 %)   with   72.6 (  +4 %)   sheet 70
+     src: ICP data (perf_study REAL.savannah): Vs 52 km/h clean / 45 flaps, TO run 60 m, landing 70 m at 600 kg; the family flies a slatted wing (the classic) or a VG wing (the VG / S) - measured here with the fixed slot
+  ok   savannah Vs1: the devices move it toward the sheet (gap 49 -> 30 %) and not 15 % past it
+  ok   savannah Vs0: the devices move it toward the sheet (gap 46 -> 32 %) and not 15 % past it
+  ok   savannah LDG: the devices move it toward the sheet (gap 35 -> 4 %) and not 15 % past it
+  ok   savannah: the take-off roll is not lengthened past the devices' drag (162 -> 163 m)
+   Piper PA-18-150 Super Cub at 794 kg, devices {"vg":1}
+     Vs1 clean  without   75.1 (  -1 %)   with   71.1 (  -6 %)   sheet 76
+     Vs0 flaps  without   66.5 (  -4 %)   with   63.3 (  -8 %)   sheet 69
+     TO roll    without  110.0 ( +80 %)   with  107.0 ( +75 %)   sheet 61
+     LDG roll~  without   89.6 ( -16 %)   with   63.6 ( -41 %)   sheet 107
+     src: POH PA-18-150: stall 47 mph flaps up / 43 mph flaps 50 deg at 1750 lb, ground roll 200 ft, landing roll 350 ft; the usual Micro VG kit
+  ok   supercub: the kit buys 4.1 km/h of clean stall (its claim: 3-8)
+  ok   supercub: the stock aeroplane is the POH's (Vs1 -1 %)
+  ok   supercub: the take-off roll is not lengthened past the devices' drag (110 -> 107 m)
+   Just Aircraft Highlander (Rotax 912 ULS) at 599 kg, devices {"vg":1,"droop":0.35}
+     Vs1 clean  without   64.9 (     -)   with   61.4 (     -)   sheet -
+     Vs0 flaps  without   56.7 ( +26 %)   with   53.2 ( +18 %)   sheet 45
+     TO roll    without  101.0 (+237 %)   with   97.0 (+223 %)   sheet 30
+     LDG roll~  without   50.9 ( +11 %)   with   44.8 (  -3 %)   sheet 46
+     src: Just Aircraft: stall 28 mph (flaps; no clean figure published), take-off 100 ft, landing 150 ft at 1320 lb; VGs and drooping ailerons stand in for its STOL kit
+  ok   highlander Vs0: the devices move it toward the sheet (gap 26 -> 18 %) and not 15 % past it
+  ok   highlander LDG: the devices move it toward the sheet (gap 11 -> 3 %) and not 15 % past it
+  ok   highlander: the take-off roll is not lengthened past the devices' drag (101 -> 97 m)
+6. THE USER'S CUB WITH A STOL KIT (tools/fixtures/test_copies/stol_cub_kit.json, flown)
+  ok   the editor's rows (wgSlat 1, wgVG 1, wgTip 7, wgDroop 1) join to the kit: {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+  ok   the game's snapshot: both ailerons ride the flap lever, 10.0 deg, each with its own side's flap sense
+     stock / kit             Vs1 km/h      Vs0 km/h      Vref km/h     TO (plaque) m   lift-off run m   landing roll m   lands
+     stock (master's lap)     57.6          51.8          67.3          158            105.5             93.0           flaps
+     STOL kit (flown here)    48.2  -16 %   42.4  -18 %   65.7   -2 %   116  -27 %     100.1   -5 %      77.0  -17 %    flaps   [completed, 387 s, 48 s wall]
+     the kit's design check: pitch.sm 0.024 (warn), ctl.elevator 0.077, ctl.flare 1.18 (warn), ctl.aileron 0.417, ctl.droop 0.99, ctl.rudder 11.6
+  ok   the kit's clean stall 16 % lower (the slot's -12..-17 % and the VGs' -6..-8 %, not simply added: 12..25 %)
+  ok   the elevator holds 55.6 km/h at the touchdown (the slatted stall 42.4; ctl.flare 1.18 warn): the ladder's Vs0 is the held 50.6, flaps down
+  ok   an approach no faster than the stock one: Vref 65.7 km/h (stock 67.3; R/STOL claims 15-25 mph slower - on this Cub the elevator decides)
+  ok   the kit's drooped ailerons keep their roll on the approach: 0.99 x, pass
+  ok   the pilot flies the kit's whole circuit: completed
+  ok   a shorter lift-off run (100.1 vs 105.5 m)
+  ok   the landing roll held to the stock one's neighbourhood (77 vs 93 m, <= +25 %: the touchdown is the elevator's, not the wing's)
+7. THE WEIGHTS AND PRICES (GEN_STOL.cost, the ledger's 'stol' row)
+  ok   no device, no row: the plain Savannah-alike's ledger has no 'stol'
+  ok   a fixed slot bills 3.68 kg and 1288 at its catalogue line (0.8 kg / 280 per metre)
+  ok   the automatic slat over the same span weighs and costs its tracks: 5.52 kg, 1932
+  ok   a VG row is grams and a kit price: 0.63 kg, 1100
+  ok   two fences a side: 1 kg, 360
+  ok   the droop's mixer and rods: 3 kg, 900
+  ok   the two tips bill their own: endplates 3 kg, drooped tips 1.2 kg
+  ok   the slat's mass on the front spar (x 0.71 m), the droop's on the rear (x 1.43 m)
+  ok   a full kit (full-span slot, VGs, droop, drooped tips): 12.2 kg, 5176 on a 60887 airframe
+8. THE SHOWCASE STOL CUB (builds/candidates/stol_cub_showcase.json)
+  ok   the editor's rows join to the showcase: rotax915_carbon, wheel radius 0.390 m, {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+  ok   the bigger tail: elevator chord 0.66 (stock 0.41), stab span 3.54 m (stock 2.84)
+  ok   the take-off run halved and more: plaque 56 m (stock 158)
+  ok   the clean stall 49.1 km/h (stock 57.6)
+  ok   the elevator holds the slatted stall in the flare on its own tank: the ladder's Vs0 42.5 km/h, the wing's 42.5, flaps down
+       on the stock's tank ({"litres":45,"tank":"nose"}) the elevator holds 43.3 km/h, the wing's 43.3
+  ok   a slower approach: Vref 56.3 km/h (stock 67.3)
+  ok   the kit is billed: 13.6 kg, 5596
+  ok   the design check: warn (ctl.flare 1.1, roll.spiral 15.56)
+9. THE STOL LAW AT THE TOUCH (the showcase: bush calm, expert in gusts, expert across 2 m/s)
+     bush   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":28,"sink":1.32,"V":11.2,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":25,"stopLeft":1047},"touches":1,"td":{"bank":-0.8,"sink":1.32,"V":11.2}}
+     gust   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":1.2,"Vref":14.8,"stol":true},"landing":{"run":29,"sink":1.25,"V":12.2,"offCentre":0.9,"pastAim":14,"k":1,"three":false,"onStrip":true,"tdIn":24,"stopLeft":1047},"touches":1,"td":{"bank":-1.1,"sink":1.25,"V":12.2}}
+     xwind  {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":28,"sink":1.32,"V":11.3,"offCentre":0.2,"pastAim":16,"k":1,"three":true,"onStrip":true,"tdIn":26,"stopLeft":1047},"touches":1,"td":{"bank":-1.1,"sink":1.32,"V":11.3}}
+  ok   bush: the STOL law flew it and landed first time (completed)
+  ok   bush (calm): three-point, one touch, 1.32 m/s at 11.2 m/s (three true, 1 touch(es)); roll 28 m
+  ok   gust: the STOL law flew it and landed first time (completed)
+  ok   gust: the day reads 1.2 m/s of gust - over stolGustMax 0.75, the gusty branch armed
+  ok   gust: one touch (1), bank -1.1 deg at the touch (< 5), 1.25 m/s (<= 1.6) at 12.2 m/s; roll 29 m
+  ok   xwind: the STOL law flew it and landed first time (completed)
+  ok   xwind 2 m/s: one touch (1), bank -1.1 deg at the touch (< 5), 1.32 m/s (<= 1.6) at 11.3 m/s; roll 28 m
+     [section 9: 92 s wall]
+SELFTEST (each break must be caught)
+  ok   selftest: an empty stol key on one strip moves the def hash
+  ok   selftest: an inserted tip is caught by the append rule
+  ok   selftest: a slot with no dAs fails the Vs band
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(134 checks)
+GATE STOL: PASS
+=== GLIDE ===
+--- shard 0/4 (137.5 s) ---
+ok   CIRCUIT  motorglider (motor off), 280 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.3: burn 262 m, downwind 198 m, base 124 m, final 91 m; landed on the runway 874 m in (361 past the aim), 1.6 m off the centreline, sink 0.23 m/s, 1039 m left (completed)
+ok   FAIL300  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 300 m: the engine stopped at t=12 s, 327 m up — an emergency: gliding to Cannery Runway, 1399 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 9.2: downwind 261 m, base 139 m, final 88 m; landed on the runway 84 m in (65 past the aim), 8.5 m off the centreline, sink 2.70 m/s, 82 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+[stderr]
+SHARD 0/4: 2 of 8 heavy jobs
+--- shard 1/4 (241.9 s) ---
+ok   CIRCUIT  archaeopteryx (motor off), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 15.5: burn 356 m, downwind 122 m, base 73 m, final 55 m; landed on the runway 919 m in (405 past the aim), 0.4 m off the centreline, sink 0.37 m/s, 1297 m left (completed)
+ok   FAIL1000 the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 1000 m: the engine stopped at t=12 s, 932 m up — an emergency: gliding to Cannery Runway, 1385 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 866 m, downwind 314 m, base 195 m, final 147 m; landed on the runway 106 m in (87 past the aim), 9.1 m off the centreline, sink 1.58 m/s, 57 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+[stderr]
+SHARD 1/4: 2 of 8 heavy jobs
+--- shard 2/4 (180.1 s) ---
+ok   TOFIRST  off Skyline Altiport (696 m), sent to Jolene 7.6 km away: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.2: direct 656 m, final 77 m; landed on the runway 1363 m in (849 past the aim), 9.3 m off the centreline, sink 0.26 m/s, 593 m left (completed)
+ok   FUELDRY  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the tanks run dry at 600 m: out of fuel at t=10 s, 609 m up — an emergency: gliding to Cannery Runway, 1477 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 540 m, downwind 301 m, base 151 m, final 96 m; landed on the runway 115 m in (97 past the aim), 6.2 m off the centreline, sink 1.54 m/s, 65 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+[stderr]
+SHARD 2/4: 2 of 8 heavy jobs
+--- shard 3/4 (341.6 s) ---
+ok   NEAREST  sent to New Community Runway (24.2 km, out of reach) from 280 m over Jolene: left-hand at Jolene AFB 02/20, heading 204 deg, the glide flown 13.3: downwind 199 m, base 113 m, final 81 m; landed on the runway 720 m in (348 past the aim), 1.7 m off the centreline, sink 0.57 m/s, 610 m left (completed)
+ok   ARRIVES  the LS4-alike (no engine), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 23.4: burn 338 m, downwind 154 m, base 92 m, final 75 m; landed on the runway 982 m in (468 past the aim), 8.7 m off the centreline, sink 0.36 m/s, 112 m left (completed); the arrival counts, the timed challenge done, the no-damage mission passes
+GATE GLIDE: PASS
+[stderr]
+SHARD 3/4: 2 of 8 heavy jobs
+[run_gates] 18/26 jobs done · running DRIVE-TRIP 19 s, CLIP 5 s
+[run_gates] 19/26 jobs done · running DRIVE-TRIP 49 s, FLOATKIT 8 s
+[run_gates] 21/26 jobs done · running DRIVE-TRIP 80 s, HYDRODYN 9 s
+=== DRIVE-TRIP ===
+ok   GRAPH   premises 356 nodes / 423 spans -> 32353 vertices / 32484 edges in 674 ms; HOME and Cedar Harbour on one network by the record's own junctions (r3 x mk_sa01: jd10, the vehicle's joins off: one network); still joined vehicle-side: 153 (drawn crossings / T's the record leaves); 287 spans rebuilt off their waypoints (the premises graph's straight-street bug); the largest network 146.69 km (149 roads), next 7.22 km, 6.11 km; 466 turning places (junctions, road ends); destinations w2, xw_rough, HOME, w3, mk_sea, mn_strip, w5, w6, w7, w4, w8, w1, cb_sea, w11, w12, w14, w16, w20, w21, w23, w24, mk_hall, car:harbour, car:village, car:tramway, car:cannery (Cedar Harbour 15 m off the hall)
+ok   TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 3.9 m off the rounded r59, Pacific Airfield)
+ok   PLAIN   HOME -> Cedar Harbour set off facing the route: setDest replan, ARRIVED in 16.2 min, 0 U-turns (a U-turn is for a new To behind - the TRIP row), 0.63 m from the stop
+ok   TRIP    HOME -> Cedar Harbour: ARRIVED in 16.9 min, 12.08 km, 69 km/h at most, 0.63 m from the stop; setDest replan / uturn / uturn; U-turns: nose-in at the junction, nose-in at the junction (tracked within 5 cm); 13 windows; cross-track 1.86 m max on the streets (the town's 90 deg corners; < 2.5), 1.48 m on the airfield's taxiways (the body on the pavement rules there), 0.233 m rms; the body's corners off the road 0.45 m at most (3 corner-samples past 0.3 m, the worst at -2818, -8533 DRIVE); the body into the ground 0 mm at most (the sheet's box on a junction's crease)
+ok   PERF    a 60 Hz frame: the physics 0.351 ms (4 substeps), the driver 0.007 ms (60903 frames); setDest 186 ms / 344 ms / 62 ms (a route + a U-turn planned)
+ok   RUNWAY  Jolene AFB 13/31 -> Jolene AFB 13/31 · runway 31: replan, ARRIVED 63 s, 0.04 m off, 0 U-turns, x-track 1.48 m; Jolene AFB 13/31 · runway 31 -> Jolene AFB 13/31 · runway 13: replan, ARRIVED 104 s, 0.04 m off, 0 U-turns, x-track 0.01 m; Jolene AFB 13/31 · runway 13 -> Jolene AFB 02/20 · runway 02: replan, ARRIVED 100 s, 0.18 m off, 0 U-turns, x-track 2.12 m; Jolene AFB 13/31 -> Fishing Village Strip · runway 26: replan, ARRIVED 548 s, 0.06 m off, 0 U-turns, x-track 3.69 m; Fishing Village Strip · runway 26 -> Jolene AFB 13/31: replan, ARRIVED 550 s, 0.62 m off, 0 U-turns, x-track 3.53 m; 91 km/h at most, body corners off hard ground on the airfield legs: 0 samples. Runway ends as places: 28 (Jolene AFB 02/20 · runway 20, Jolene AFB 02/20 · runway 02, Jolene AFB 13/31 · runway 13, Jolene AFB 13/31 · runway 31 ...); stands linked: w2 -> r_taxi_e 53.8 m, HOME -> r_taxi_ne 55 m, w3 -> r_strip_taxi 8 m, mn_strip -> mn_stand_lane 0 m, nv_strip -> nv_path_strip 5.5 m, tw_ski -> r57 37.8 m, w5 -> r25 15.3 m, w6 -> r35 15.2 m, w7 -> r38 40 m, w4 -> r66 20.6 m, w8 -> r67 36 m, w1 -> r46 56.8 m, w11 -> r63 19 m, w14 -> r53 18.6 m, w15 -> r55 52.1 m, w16 -> r66 46.7 m, w20 -> r59 29.2 m, w21 -> r58 93.9 m, w24 -> r64 15.6 m. Fishing Village's approach r40: open (an even ramp onto the strip); the steep stretches closed island-wide: 15 roads
+ok   TOWNOFF the town not built (laptop / potato budget, software rendering; 212 entries dropped): the car's places HOME, w2 - Cedar Harbour unreachable, the To picker lists it greyed ("not built at this graphics budget"); the town is on by default
+ok   CARPLACES the car's own places on HOME's network: Cedar Harbour harbour front 12.5 km (76 m off a road), the village 8.4 km (8 m off a road), Skyline Tramway valley station 13.1 km (30 m off a road), the cannery at Cannery Runway 14.2 km (47 m off a road) (4 of 4 reachable); the car's To list without the runway ends: yes; drive mode takes a given car (useCar): yes; THE GARAGE ROADSTER (car_roadster.json, its measured sheet) HOME -> the village: ARRIVED in 12.1 min, 0.24 m from the stop, 66 km/h at most, 0.00 m off the road at worst
+ok   CAR-PAUSE menu holds the moving car, resumes it, and preserves a prior pause
+ok   CAR-SWITCH return to the garage drops the drive rig, puts the aircraft and crew back in the shed, and uses the selected aircraft decals
+ok   CAR-LIVERY the normal decal projector uses the moving car mesh in the garage axes
+ok   PAGE    lazy: 5 of 5 files in MANIFEST.lazy, none in MANIFEST.core; app.js hooks 11 of 11 (loop, target, camera, hud, map, trip, picker, pause, restart, refill, ?drive=1)
+GATE DRIVE-TRIP: PASS
+=== TRAILER ===
+ok   FIT      the floatplane (510 kg) at rest on its trailer: 4 pads on 2 float keels (fore and aft of the step, 0.87 m out), the cradle 6 deg nose-up; the bunks carry 100 % of the weight, give 2.6 cm; the ball 894 N down (9.8 % of the train behind it); the nose 2.02 m behind the ball; the latch shut
+ok   FLOATS   the floatplane down 13/31 behind the Conquer (to 101 km/h, 1.6 VRot): the latch open 10.5 s on at 23.3 m/s (1.33 VRot), 138 m down the runway - the wing carries it (the cradle 10 % of the weight); off the bunks 13.4 s; 223 m up at 48 s; the car stopped 393 m down the runway (of 2245), on it (0 samples off), the ball 1.46 kN at most
+ok   HULL     the classic-V flying boat (903 kg, a pylon O-540): 2 keel pads (rollers), 4 chine pads (bunks); the latch open 12.2 s on at 26.7 m/s (1.11 VRot), 181 m down; off the bunks 16.0 s, 230 m up; the car stopped 500 m down the runway (0 samples off)
+ok   HOLD     the floatplane at idle, the car at 54 km/h (under its 1.05 VRot): the run abandoned 28 s on - no lift-off 20 s at 54 km/h: stopping with the plane on its bunks; the latch shut; the keel -0.1 cm over its bunks at most; at the end the car at -0.00 m/s, the bunks carrying 100 %
+ok   JOINED   the floatplane as the game loads it (the garage's chain), 3 s on its bunks: 0 members broken, the bunks carry 100 %, give 3.1 cm
+ok   AUTOPILOT the floatplane launched by the autopilot: the launch's hands to 17.9 s, 20 m up, then the pilot: CLIMB -> ENROUTE, 353 m up 90 s on; it plans its landing on water (Jolene AFB 13/31 is concrete (floats land on water only) - landing at Greywater Dock instead)
+ok   PERF     the floatplane's frame 13.274 ms on the runway, 9.927 ms on its trailer (the cradle: 4 pads a substep, their impulses); the trailer's pose and loads 9.1 us a frame; the car 0.1 ms (GATE DRIVE-TRIP); the run's 0.264 ms car + trailer
+ok   MODEL    the trailer's model (three.js r186 in node) - floats: 37112 triangles, 15 draw calls (10 materials + the wheels instanced x5), 5.30 x 2.58 m, built in 274 ms, no point inside a tyre; hull: 37632 triangles, 16 draw calls (11 materials + the wheels instanced x5), 5.30 x 2.20 m, built in 222 ms, no point inside a tyre; the car's ball mount 4 parts; THE SURFACES: UV0 + UV1 on every mesh yes, the AO atlas 512 x 512 (1562 charts, 30449 texels x 24 rays, baked in 2948 ms in node), mean 0.69, the faces looking up 0.71 vs down 0.64; the 4 bunks' tops on 4 different boards of the deckwood set; THE CAR DECK (the roadster's): ramps up: 44008 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 142 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); ramps down: 44072 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 61 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); THE WEATHERING: 16 / 16 materials patched (the planes' grunge sheet, the program 'trl-wx'), the macros age 0.45 mud 0.35 rain 0.40 (one shared write), the wood at 0.7 x its saturation
+ok   PAGE     drive_mode.js in node on the island: drive, tow, trailer, drawn, chooser; app.js 13 of 13 (the menu row, ?trailer=1, inline, the lazy fetch, the plate, the roll-out's choice, the autopilot's launch and handover; the start chooser: FLYDIY_START, the car tow, the push stepped, inline, the story apart); the chooser's car: 29 places, its four own, no runway end, the village reaches the town, a given car driven: yes, a loop the harbour front > the town hall > the harbour front: back in 2.3 min; trailer.js, trailer_model.js lazy
+GATE TRAILER: PASS
+=== WINCH ===
+ok   LAUNCH    the motorglider (motor off, 278 kg; the hook 2 nodes) on 1000 m of cable to the winch, Jolene AFB 13/31 from runway 13's end: lift-off 3.9 s, 24.3 m/s, 30 m; the climb at 24.0-25.1 m/s (the driver holds 24.7, Vs 15.4); released at 245 m, 41 s, 24.0 m/s, 89 m short of the winch (the top of the launch (the back-release: the line 70° up)); the line 3.14 kN at most (weak link 4.4 kN); the drum 28.7 m/s at most
+ok   RUNNER    the LS4 (one wheel, let down on a tip) on the cable: the hand at the tip 51 N at most (without the runner 0); the bank on the ground run 0.4 deg settled, 0.9 as the runner lets go at 6 m/s (without: 1.2), 2.2 at most (without: 2.4); lift-off 6.9 s, 33.5 m/s (without: 6.2 s)
+ok   GLIDE     released, 15 s gliding: 23.2-24.7 m/s, bank 0.5 deg at most, 219 m at the end; the drum braked to 0.00 m/s
+ok   RELEASE   the key at 100 m: off at 100.1 m (released by the pilot); the drum 0.00 m/s 6 s on
+ok   WEAK      a 1.5 kN weak link: the weak link broke (1.5 kN) at 1.5 s, 1.1 m up
+ok   CUT       a back-release that does not let go: the winch driver cut the cable (the guillotine: the line 80° up and still on) at 243 m, 43 m short of the winch
+ok   SHORT     600 m of cable: released at 125 m (the top of the launch (the back-release: the line 70° up)), below the 1000 m launch's 245 m
+ok   AUTOPILOT the launch by the autopilot: released at 245 m, the pilot from 43 s: CLIMB -> GLIDE; 40 s on 172 m up at 24.0 m/s
+ok   CIRCUIT   released at 245 m; left-hand at Jolene AFB 13/31: burn 215 m, downwind 178 m, base 110 m, final 77 m; landed on the runway, 1.5 m off the centreline, sink 0.40 m/s, 1016 m left (completed)
+ok   PERF      the glider's frame 5.317 ms without the line, 6.349 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
+ok   DRAWS     the permanent winch: 239 meshes (0 with an onBeforeRender) merged into 13 (0), 13 materials of 13, 63672 triangles of 63672; the world box moved 0.000 mm, the fairlead 0.0000 mm; aLoc + aBox carried; the LOD at 0 / 300 / 900 m (far: steel, deck, trim, rubber, body, shadows near only); shown: 50 m 13/-/-, 320 m -/5/-, 920 m -/-/0, 2000 m -/-/0; a second apply a no-op; per draw nothing (no onBeforeRender, uniformsNeedUpdate or uWxInv in _winch_weather.js)
+ok   MODULE    winch_mode.js in node: 1000 m of cable to a winch set up at Jolene AFB 13/31's far end; the winch in the scene (239 parts merged into 18 meshes, the club's weathering on 18 of them, the fairlead 999 m from the start), the cable drawn; the launch by the hands: the top of the launch (the back-release: the line 70° up) at 245 m; the plate: "on the winch cable, 1000 m - the winch takes up the slack as you fly (the autopilot flies the launch)" / "on the winch: 2.1 kN, the cable 7° up, reeling 71 km/h (the driver holds 89 km/h) - R to release" / "off the cable: the top of the launch (the back-release: the line 70° up)"; towStop cleared it; a PERMANENT winch 900 m ahead: the cable to it (901 m, 0 built), still standing after the launch
+ok   PLACED    the record's permanent winch (1, the user's: one, at the far end from the usual take-off): xw_winch at (-1164.88, -496.19) yaw -2.2864: station 40 m of 2325 (40 m from the far end), 25.5 m off the centreline, the fairlead 2172 m from the usual line-up (station 2215), facing it 1.000
+ok   PLACED    winchStart from the usual line-up takes xw_winch (2173 m of cable, 0 built); from the other end (the winch behind it) one is set up (1000 m, 1 built) and towStop takes it away (0 left); xw_winch stays
+ok   LONG      the permanent winch's whole cable (2172 m, its length from the usual line-up): lift-off 4.1 s, the climb at 23.9-24.9 m/s, the top of the launch (the back-release: the line 70° up) at 577 m, 86 s; the line 3.14 kN at most (weak link 4.4), the drum 27.6 m/s at most; the pilot CLIMB -> GLIDE
+ok   PLACED    it collides: 84580 triangles in 9 x 18 columns of 0.5 m; a point inside it pushed out yes, 2 m clear of its side clear; its nearest column 24.00 m off the centreline (the paved edge 22.5)
+ok   PLACED    13 materials on a winch, every one a MeshStandardMaterial made by MATLIB (0 with maps in node - the house library's scans are the page's Images, HOUSE_TEX_SETS)
+ok   PLACED    the censuses' box for gen:winch [-1.46, 0, -2.98, 1.19, 4.26, 4.25] holds the built winch [-1.45, -0.00, -2.97 .. 1.18, 4.25, 4.25]
+ok   PLACED    the page stands it: 5 of 5 hooks (render_premises GEN_PROPS / buildGenProp: built, weathered, hitAdd 'prop'; world_boot asks for its files)
+ok   PAGE      4 of 4 winch files lazy (not in MANIFEST.core); the page: 5 of 5 hooks
+GATE WINCH: PASS
+=== SEATS ===
+1 one order
+2 honest mass
+3 every preset builds, at every level
+  sling 19012/7 4256/3 908/2
+  carbon 23264/6 5212/2 956/2
+  airliner 28136/6 6544/4 1320/4
+  touring 31308/9 6512/4 1250/3
+  sculpted 31952/7 6732/3 1028/3
+  executive 28120/6 5808/3 936/2
+  ultralight 12816/6 2640/3 766/3
+  aerobatic 21218/6 5164/4 728/4
+  vintageCrew 29952/7 6812/3 1028/2
+  work 41796/7 7820/4 1228/3
+  cane 44330/6 11684/3 1272/2
+  reclined 21672/7 5744/3 988/3
+  folding 8544/6 2692/3 640/3
+  parachute 22680/8 5480/4 792/3
+  utility 21684/7 4704/4 1012/3
+5 the cabin seat
+6 the mass reaches the build
+GATE SEATS: PASS
+[run_gates] 24/26 jobs done · running HYDRODYN 39 s
+[run_gates] 24/26 jobs done · running HYDRODYN 69 s
+[run_gates] 24/26 jobs done · running HYDRODYN 99 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 2 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 32 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 62 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 92 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 122 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 152 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 182 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 212 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 242 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 272 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 302 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 332 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 362 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 392 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 422 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 452 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 482 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 512 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 542 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 572 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 602 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 633 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 663 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 693 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 723 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 753 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 783 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 813 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 843 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 873 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 903 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 933 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 963 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 993 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1023 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1053 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1083 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1113 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1143 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1173 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1203 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1233 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1263 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1293 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1323 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1353 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1383 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1413 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1443 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1473 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1503 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1533 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1563 s
+[run_gates] 25/26 jobs done · running DMGCRASHUI 1593 s
+=== DMGCRASHUI ===
+GATE DMGCRASHUI - a crash shows the wreck, not the crew, and awards nothing (dev.html, the user's Cub; worker and inline)
+  worker: the clean landing {"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"arrival":{"arrived":true,"damaged":null,"structural":{"damaged":false,"broken":0,"separated":[],"why":null}}}
+  worker: the hard landing {"sink":6,"structural":{"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"},"structuralAfter":{"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"},"arrival":{"arrived":false,"damaged":"the landing gear broke","structural":{"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"}},"over":true,"card":{"hidden":false,"cls":"cdCard cdHandle bad wreck","rows":"<div><span>outcome</span><b>crashed</b></div><div><span>certificate</span><b class=\"warn\">Not certified - the aeroplane was damaged: the landing gear broke</b></div><div><span>Pilot</span><b>Heavy injuries</b></div><div><span>flight time</span><b>11 s</b></div><div><span>distance</span><b>0.0 km</b></div><div><span>peak strain</span><b class=\"warn\">4929.02 %</b></div>"},"award":null,"brokeUp":false}
+  worker: the crash {"structural":{"damaged":true,"broken":113,"separated":[],"why":"the fuselage broke"},"arrival":{"arrived":false,"damaged":"the fuselage broke","structural":{"damaged":true,"broken":113,"separated":[],"why":"the fuselage broke"}},"brokeUp":true,"eyeCut":null,"crewOff":true,"crew":[false],"wreck":true,"over":true,"card":{"hidden":false,"cls":"cdCard cdHandle bad wreck"},"award":null,"crewEnd":[false]}
+  worker: Fly again {"crew":[true],"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"wreck":false}
+  ok    worker: the clean landing: { damaged: false }
+  ok    worker: the clean landing arrives (certified as before)
+  ok    worker: the hard landing (6 m/s: the landing gear broke, 13 broken) is no arrival
+  ok    worker: the card names it: "Not certified - the aeroplane was damaged: the landing gear broke"
+  ok    worker: the crash: {"damaged":true,"broken":113,"separated":[],"why":"the fuselage broke"}
+  ok    worker: the crash is no arrival
+  ok    worker: no award card over the crash
+  ok    worker: after Fly again: { damaged: false }
+  ok    worker: after the break-up no crew mesh is drawn (1 hidden)
+  ok    worker: after Fly again the crew is drawn as before (1 meshes)
+  inline: the clean landing {"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"arrival":{"arrived":true,"damaged":null,"structural":{"damaged":false,"broken":0,"separated":[],"why":null}}}
+  inline: the hard landing {"sink":6,"structural":{"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"},"structuralAfter":{"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"},"arrival":{"arrived":false,"damaged":"the landing gear broke","structural":{"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"}},"over":true,"card":{"hidden":false,"cls":"cdCard cdHandle bad wreck","rows":"<div><span>outcome</span><b>crashed</b></div><div><span>certificate</span><b class=\"warn\">Not certified - the aeroplane was damaged: the landing gear broke</b></div><div><span>Pilot</span><b>Heavy injuries</b></div><div><span>flight time</span><b>11 s</b></div><div><span>distance</span><b>0.0 km</b></div><div><span>peak strain</span><b class=\"warn\">4925.90 %</b></div>"},"award":null,"brokeUp":false}
+  inline: the crash {"structural":{"damaged":true,"broken":107,"separated":[],"why":"the fuselage broke"},"arrival":{"arrived":false,"damaged":"the fuselage broke","structural":{"damaged":true,"broken":107,"separated":[],"why":"the fuselage broke"}},"brokeUp":true,"eyeCut":null,"crewOff":true,"crew":[false],"wreck":true,"over":true,"card":{"hidden":false,"cls":"cdCard cdHandle bad wreck"},"award":null,"crewEnd":[false]}
+  inline: Fly again {"crew":[true],"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"wreck":false}
+  ok    inline: the clean landing: { damaged: false }
+  ok    inline: the clean landing arrives (certified as before)
+  ok    inline: the hard landing (6 m/s: the landing gear broke, 13 broken) is no arrival
+  ok    inline: the card names it: "Not certified - the aeroplane was damaged: the landing gear broke"
+  ok    inline: the crash: {"damaged":true,"broken":107,"separated":[],"why":"the fuselage broke"}
+  ok    inline: the crash is no arrival
+  ok    inline: no award card over the crash
+  ok    inline: after Fly again: { damaged: false }
+  ok    inline: after the break-up no crew mesh is drawn (1 hidden)
+  ok    inline: after Fly again the crew is drawn as before (1 meshes)
+  the crash, worker {"damaged":true,"broken":113,"separated":[],"why":"the fuselage broke"} / inline {"damaged":true,"broken":107,"separated":[],"why":"the fuselage broke"} (the broken count is reported: two runs of one crash are not one run)
+  ok    .structural.damaged equal inline and under the worker for the same crash (true; why "the fuselage broke" / "the fuselage broke")
+  the hard landing, worker {"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"} at 6 m/s / inline {"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"} at 6 m/s
+  worker (damage OFF): the clean landing {"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"arrival":{"arrived":true,"damaged":null,"structural":{"damaged":false,"broken":0,"separated":[],"why":null}}}
+  worker (damage OFF): the hard landing null
+  worker (damage OFF): the crash {"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"arrival":{"arrived":true,"damaged":null,"structural":{"damaged":false,"broken":0,"separated":[],"why":null}},"brokeUp":false,"eyeCut":null,"crewOff":false,"crew":[true],"wreck":false,"over":false,"card":{"hidden":true,"cls":"cdCard cdHandle bad"},"award":null,"crewEnd":[true]}
+  worker (damage OFF): Fly again {"crew":[true],"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"wreck":false}
+  ok    worker (damage OFF): the clean landing: { damaged: false }
+  ok    worker (damage OFF): the clean landing arrives (certified as before)
+  ok    worker (damage OFF): damage OFF: the crash reads { damaged: false }
+  ok    worker (damage OFF): damage OFF: the crew untouched
+GATE DMGCRASHUI: PASS
+=== PWA ===
+38 checks ok
+GATE PWA: PASS
+=== BOATLAB ===
+L1 the list
+  ok   the boat lab holds 9 rows (9 cards)
+  ok   aftBlade: row 114 "Boat lab: Aft blade pusher", named and noted uncertified
+  ok   seawind: row 115 "Boat lab: Fin tractor on tip floats", named and noted uncertified
+  ok   pylonTractor: row 116 "Boat lab: Pylon tractor", named and noted uncertified
+  ok   be103: row 117 "Boat lab: Twin on the hull", named and noted uncertified
+  ok   tandem: row 118 "Boat lab: Tandem pylon push-pull", named and noted uncertified
+  ok   rodBoat: row 119 "Boat lab: Rod boat", named and noted uncertified
+  ok   twoStep: row 120 "Boat lab: Two-step hull", named and noted uncertified
+  ok   fourBare: row 121 "Boat lab: Four bare engines", named and noted uncertified
+  ok   pushAft: row 122 "Boat lab: Twin-boom pusher", named and noted uncertified
+L2 never on the beta
+  ok   no boatlab row on official_planes.json
+  ok   the normal game's classes hold it: ['reproduction', 'story', 'original', 'wip', 'boatlab']
+  ok   planeLists found in garage.js
+  ok   /flyDiy/dev.html?beta=1 (dev): 0 boat lab rows of 36 (want 0)
+  ok   /flyDiy/index.html?beta=1: 0 boat lab rows of 36 (want 0)
+  ok   /flyDiy/index.html: 9 boat lab rows of 53 (want 9)
+  ok   /flyDiy/dev.html (dev): 9 boat lab rows of 115 (want 9)
+card aftBlade
+  ok   aftBlade: B1 loads, joins, 0 error lines
+  ok   aftBlade: B2 the joined spec is finite
+  ok   aftBlade: B2 built, 137 finite nodes, 775 kg
+  ok   aftBlade: B3 upright (up axis 1.00)
+  ok   aftBlade: B3 the water carries it (lift/weight 1.002)
+  ok   aftBlade: B3 deck 0.40 m over the water, roll 2.3 deg
+  ok   aftBlade: B3 the propellers stay dry
+card seawind
+  ok   seawind: B1 loads, joins, 0 error lines
+  ok   seawind: B2 the joined spec is finite
+  ok   seawind: B2 built, 144 finite nodes, 841 kg
+  ok   seawind: B3 upright (up axis 1.00)
+  ok   seawind: B3 the water carries it (lift/weight 1.004)
+  ok   seawind: B3 deck 0.49 m over the water, roll 2.8 deg
+  ok   seawind: B3 the propellers stay dry
+card pylonTractor
+  ok   pylonTractor: B1 loads, joins, 0 error lines
+  ok   pylonTractor: B2 the joined spec is finite
+  ok   pylonTractor: B2 built, 133 finite nodes, 903 kg
+  ok   pylonTractor: B3 upright (up axis 1.00)
+  ok   pylonTractor: B3 the water carries it (lift/weight 0.998)
+  ok   pylonTractor: B3 deck 0.31 m over the water, roll 2.5 deg
+  ok   pylonTractor: B3 the propellers stay dry
+card be103
+  ok   be103: B1 loads, joins, 0 error lines
+  ok   be103: B2 the joined spec is finite
+  ok   be103: B2 built, 142 finite nodes, 1007 kg
+  ok   be103: B3 upright (up axis 1.00)
+  ok   be103: B3 the water carries it (lift/weight 1.000)
+  ok   be103: B3 deck 0.58 m over the water, roll 0.0 deg
+  ok   be103: B3 the propellers stay dry
+card tandem
+  ok   tandem: B1 loads, joins, 0 error lines
+  ok   tandem: B2 the joined spec is finite
+  ok   tandem: B2 built, 136 finite nodes, 841 kg
+  ok   tandem: B3 upright (up axis 1.00)
+  ok   tandem: B3 the water carries it (lift/weight 0.998)
+  ok   tandem: B3 deck 0.32 m over the water, roll 0.3 deg
+  ok   tandem: B3 the propellers stay dry
+card rodBoat
+  ok   rodBoat: B1 loads, joins, 0 error lines
+  ok   rodBoat: B2 the joined spec is finite
+  ok   rodBoat: B2 built, 133 finite nodes, 746 kg
+  ok   rodBoat: B3 upright (up axis 1.00)
+  ok   rodBoat: B3 the water carries it (lift/weight 1.000)
+  ok   rodBoat: B3 deck 0.41 m over the water, roll 1.4 deg
+  ok   rodBoat: B3 the propellers stay dry
+card twoStep
+  ok   twoStep: B1 loads, joins, 0 error lines
+  ok   twoStep: B2 the joined spec is finite
+  ok   twoStep: B2 built, 133 finite nodes, 902 kg
+  ok   twoStep: B3 upright (up axis 1.00)
+  ok   twoStep: B3 the water carries it (lift/weight 0.997)
+  ok   twoStep: B3 deck 0.36 m over the water, roll 2.4 deg
+  ok   twoStep: B3 the propellers stay dry
+card fourBare
+  ok   fourBare: B1 loads, joins, 0 error lines
+  ok   fourBare: B2 the joined spec is finite
+  ok   fourBare: B2 built, 142 finite nodes, 994 kg
+  ok   fourBare: B3 upright (up axis 1.00)
+  ok   fourBare: B3 the water carries it (lift/weight 1.001)
+  ok   fourBare: B3 deck 0.28 m over the water, roll 1.1 deg
+  ok   fourBare: B3 the propellers stay dry
+card pushAft
+  ok   pushAft: B1 loads, joins, 0 error lines
+  ok   pushAft: B2 the joined spec is finite
+  ok   pushAft: B2 built, 161 finite nodes, 766 kg
+  ok   pushAft: B3 known not to float (up axis -1.00)
+  ok   pushAft: B3 and its card says so: "Prototype, uncertified. One pusher behind the cabin, the tail on twin booms. In the basic test it turns over on the water."
+BOATLAB: 78 ok, 0 failed
+GATE BOATLAB: PASS
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 113 names over 9 layers
+GATE SKINMAT: PASS
+=== INSTANT ===
+== cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (10.7 s)
+  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (9.0 s)
+  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (8.0 s)
+  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (9.8 s)
+  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (13.2 s)
+  paxLen       previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (11.4 s)
+  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (13.7 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19456,0.98089,0,0, ..@78: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19456,0.98089,0,0, ..@78: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1945 ..@92: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1945 ..@92: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19456,0.980 ..@85: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19456,0.980 ..@85: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  # 
+     footwell, crew: short {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3964:16) < buildModel (app.js:3976:5) < setAircraft (app.js:9922:13)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19087:30)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (14.3 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19429,0.98094,0,0, ..@79:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19429,0.98094,0,0, ..@79:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1942 ..@93:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1942 ..@93:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19429,0.980 ..@86:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19429,0.980 ..@86:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  # 
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3964:16) < buildModel (app.js:3976:5) < setAircraft (app.js:9922:13)
+     -2.157/-0.125/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19087:30)
+   writes, long:
+     -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (12.7 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  # 
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3964:16) < buildModel (app.js:3976:5) < setAircraft (app.js:9922:13)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19087:30)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  rimW         previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (11.9 s)
+  dashDepth    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (9.9 s)
+  frCabTopW    (no visible slider)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (13.7 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  # 
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}  long {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}
+   writes, short:
+     -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+     -2.161/0.002/-0.412  flownBlock (app.js:3964:16) < buildModel (app.js:3976:5) < setAircraft (app.js:9922:13)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19087:30)
+   writes, long:
+     -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  shoulderT    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (9.4 s)
+  wall cub: 554 s (boot 314 s; slowest rows roofY 14 s, halfW 14 s, dashBack 14 s)
+  == metal  boot spec fff949ef96fe7078  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (17.8 s)
+  wgChord      previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (15.9 s)
+  stSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (15.1 s)
+  s1X          previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (17.4 s)
+  seatH        previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: whole (the crew moved in the drag)  (17.8 s)
+  paxLen       previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (17.4 s)
+  halfW        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (16.8 s)
+  roofY        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (16.8 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (16.6 s)
+  rimW         previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (16.9 s)
+  dashDepth    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (17.5 s)
+  frCabTopW    (no visible slider)
+  dashBack     previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (18.0 s)
+  shoulderT    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (17.8 s)
+  wall metal: 769 s (boot 414 s; slowest rows dashBack 18 s, shoulderT 18 s, wgSpan 18 s)
+  4 row(s) differ
+GATE INSTANT: FAIL (4 row(s) differ)
+(exit code 1)
+=== CLIP ===
+GATE CLIP — fittings against the drawn skin, at rest and posed
+  stock: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 298015 queries — 4950 ms (build 2990, trees 101)
+  rod: 52 fitting objects, 47 skins (fuselage 4928 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 356558 queries — 3844 ms (build 2181, trees 66)
+  twin: 64 fitting objects, 68 skins (fuselage 4352 t, orient 0 flipped/0 turned), 6 poses [rest +full -full flex tail+ tail-], 566373 queries — 4746 ms (build 2182, trees 108)
+  stock+ifr: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 299394 queries — 3497 ms (build 2031, trees 67)
+  stock+panel: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 322927 queries — 3948 ms (build 2283, trees 70)
+  c172: 50 fitting objects, 63 skins (fuselage 6346 t, orient 0 flipped/0 turned), 4 poses [rest +full -full flex], 329073 queries — 4678 ms (build 2799, trees 83)
+  GAP  c172/rest: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/rest: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/+full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/-full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/flex: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 1.25, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/rest: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  ---- summary ----
+  stock: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  rod: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  twin: 0 NEW red, 2 known, 0 declared, worst 30.4 mm
+  stock+ifr: 0 NEW red, 4 known, 0 declared, worst 6.5 mm
+  stock+panel: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  c172: 0 NEW red, 0 known, 12 declared, worst 88.4 mm
+  ok   no NEW fitting inside a skin or another layer at rest, at full travel or under flex (0 new, 6 known in the baseline)
+  ok   WS-124: no part drawn on the wing stays at its jig place under the flex pose (0 left behind)
+  DECLARED GAP: 12 lines, not counted
+  wall 25663 ms over 6 builds
+  2/2 checks
+GATE CLIP: PASS
+=== FLOATKIT ===
+CLASS
+  ok     'climb' is master's fm 0.530 (G3443 reverted)
+  ok     'seaplane' is its own class, fm 0.630 (FM 0.50)
+  ok     'auto' never picks 'seaplane' (GEN_PROP_AUTO_ORDER: 'climb', 'standard', 'cruise')
+  ok     GEN_SEAPLANE_PROPS['Wipline 2350'] = McCauley 1A200/WFA8243 (82 x 43 in)
+KIT
+  ok     the float layer publishes its kit and its card (CAGE_FLOAT_KIT / _CARD)
+  ok     the first look records and fires nothing
+  ok     floats on, no catalogue model: the propeller unchanged (floats, D 1.905)
+  ok     the 2100 (no certified propeller listed): unchanged
+  ok     the 2350: the McCauley fitted (D 2.083, 2 blades, material 2, pitch seaplane)
+  ok     the old propeller kept in the cage (1.905 m, 2, alu, standard)
+  ok     a builder's change after the fit is not fought
+  ok     a model with no row: the old propeller back exactly (D 1.905, pitch standard)
+  ok     the floats off: the old propeller back (D 1.905, pitch standard)
+  ok     A LOAD NEVER REFITS: a saved 2350 floatplane opened keeps its propeller
+CARD
+  ok     the card names the propeller and the one it replaces
+  ok     the ventral fin, the water rudders, the weight (+138 kg) and the gross (1,157 kg)
+  ok     OK and undo, shown
+  ok     undo puts the floats off and rebuilds
+FLOWN
+  ok     joined as the game loads it: prop D 2.083, 2 blades, alu, seaplane
+  ok     the 82 x 43 pulls 3081 N standing (FM 0.50 on 118 kW: ~3,075)
+  ok     the land 172 flies its own propeller: 1.905 m, standard, 2198 N
+
+FLOATKIT: 21/21 ok
+GATE FLOATKIT: PASS
+=== REF ===
+pa18: 13 groups, 20777 verts, 33530 tris · span 10.713 m · length 6.925 m · height 2.699 m (measured, not checked) · minY -1.3516
+  c172: 27 groups, 120079 verts, 185624 tris · span 10.998 m · length 8.229 m · height 2.673 m (measured, not checked) · minY 0.0098
+  d112: 27 groups, 86654 verts, 115458 tris · span 8.211 m · length 6.495 m · height 2.072 m (measured, not checked) · minY -1.0380
+  pio200: 18 groups, 32863 verts, 39080 tris · span 7.509 m · length 6.037 m · height 2.699 m (measured, not checked) · minY -1.1006
+  c195: 34 groups, 168905 verts, 189180 tris · span 10.980 m · length 8.249 m · height 3.302 m (measured, not checked) · minY -1.6553
+  da40: 41 groups, 80130 verts, 96656 tris · span 11.899 m · length 8.087 m · height 2.175 m (measured, not checked) · minY -0.9888
+  g115: 39 groups, 76091 verts, 69024 tris · span 10.010 m · length 7.807 m · height 2.815 m (measured, not checked) · minY -1.3986
+  stemme: 37 groups, 23902 verts, 34177 tris · span 17.927 m · length 8.465 m · height 2.428 m (measured, not checked) · minY -1.1968
+  guepard: 26 groups, 29973 verts, 42784 tris · span 9.790 m · length 5.998 m · height 2.487 m (measured, not checked) · minY 0.0000
+  yak18t: 59 groups, 61151 verts, 79536 tris · span 11.135 m · length 8.389 m · height 3.407 m (measured, not checked) · minY -1.7205
+  eiii: 12 groups, 90403 verts, 98768 tris · span 9.445 m · length 7.172 m · height 2.676 m (measured, not checked) · minY -1.1974
+  pa28: 42 groups, 81561 verts, 89152 tris · span 10.546 m · length 7.154 m · height 2.726 m (measured, not checked) · minY -1.3983
+  13 presets, 12 with geometry, 7 spec doors held shut
+GATE REF: PASS
+=== ROCKS ===
+ok   the tree pack has its rocks (rocks, coast_land_rocks_02, coast_land_rocks_03, coast_land_rocks_04, coast_rocks_05, sand_rocks_small_01, coast_rocks_03)  (19 subjects)
+1 THE RECORD
+  ok   a record of placed rocks has no issue  ()
+  ok   a rock without sink or lean composes as before (sink 0, no tilt key)  ({"x":10,"z":5,"key":"coast_rocks_05|coast_rocks_05","size":1.2,"yaw":0.5,"sink":0,"h":12,"id":"o1","placed":true,"y":2.1})
+  ok   its sink reaches the composed record  (0.25)
+  ok   its lean reaches the composed record  ([0.2,-0.1])
+  ok   a tree record is untouched
+  ok   issues() refuses a wild lean and a negative sink  (tree o2: sink is 0 to 3 (x its size) / tree o3: tilt is [rx, rz] in radians, each within 0.6)
+  ok   the save round-trips every rock byte for byte (envelope -> unwrap)
+2 THE SCATTER
+  ok   PG.rockScatter exists
+  ok   twelve records, the same twice (seeded by the rock's id)
+  ok   every one within 10 m, the base's rock, 0.6-1.3 x its size  (farthest 9.61 m)
+  ok   a mixed scatter draws its pool's rocks  (7 kinds)
+  ok   the scattered record has no issue  ()
+3 THE DRAW
+  ok   PG.treeCellsOf exists (render_premises treeCells' grouping)
+  ok   25 boulders + a slab in one 64 m cell: ONE list a kind (one InstancedMesh a rung part each)  (1 cell(s), 2 kind(s))
+  ok   the leaning ones carry their lean into the instance list
+  ok   the page's cells ARE that grouping, the lean turned after the yaw
+4 THE HIT
+  ok   TREE_HITS.lyingTilt exists
+  ok   unleant: lying's chain to the bit
+  ok   leaning 0.3 rad: the same chain, its top lifted 0.89 m
+  ok   the chain holds the rock's middle, not the air over it nor the ground beside it  (footprint 6.01 m, top 1.78 m)
+  ok   without the rock the aeroplane taxies past its spot  (CG reaches x -60.0)
+  ok   with the rock it is stopped by it (or breaks on it): the solver meets a placed rock  (CG reaches x -43.1, 5 members broken, 25448 yielded)
+5 THE EDITOR
+  ok   the OBJECTS section has a rock tool, its keys (treeList('rock')) and its palette select
+  ok   the inspector: rock, size, turn, sink, lean, scatter n in r
+  ok   the page's hit chain for a placed rock takes its lean
+GATE ROCKS: PASS
+=== COOKRETRY ===
+GATE COOKRETRY
+1. the readers, 800 cells of the variant town
+  ok   the island loader is in index.html
+  ok   the page, nothing refused: every cell, no file asked again (asked 820, refused 0, again 0, never came 0, cells left out 0)
+  ok   the page, one cell refused once (503): every cell there (asked 820, refused 1, again 1, never came 0, cells left out 0)
+  ok   the page, one cell cut half way, then no answer: there on the third ask (asked 820, refused 1, again 2, never came 0, cells left out 0)
+  ok   the page, one cell refused for good: that one left out after 3 asks, the other 799 there (asked 820, refused 1, again 2, never came 1, cells left out 1)
+  ok   the page, one cell not there (404): asked once, left out (asked 820, refused 0, again 0, never came 0, cells left out 1)
+  ok   the page, an island file and both manifests refused once: the island and every cell there (asked 820, refused 3, again 3, never came 0, cells left out 0)
+  ok   the page, every cell refused: no cook, the island and the houses' tallies still there (asked 820, refused 800, again 1600, never came 800, cells left out 800)
+  ok   the flight worker, nothing refused: every cell, no file asked again (asked 811, refused 0, again 0, never came 0, cells left out 0)
+  ok   the flight worker, one cell refused once (503): every cell there (asked 811, refused 1, again 1, never came 0, cells left out 0)
+  ok   the flight worker, one cell cut half way, then no answer: there on the third ask (asked 811, refused 1, again 2, never came 0, cells left out 0)
+  ok   the flight worker, one cell refused for good: that one left out after 3 asks, the other 799 there (asked 811, refused 1, again 2, never came 1, cells left out 1)
+  ok   the flight worker, one cell not there (404): asked once, left out (asked 811, refused 0, again 0, never came 0, cells left out 1)
+  ok   the flight worker, an island file and both manifests refused once: the island and every cell there (asked 811, refused 3, again 3, never came 0, cells left out 0)
+  ok   the flight worker, every cell refused: no cook, the island still there (asked 811, refused 800, again 1600, never came 800, cells left out 800)
+  ok   the house worker, nothing refused: every cell
+  ok   the house worker, one cell refused: the other 799 there
+  ok   the house worker, every cell refused: no cook
+  ok   a refused file waits before it is asked again (1427 ms on average, 3216 waits)
+  ok   the flight log's header carries the counts (worldFetch)
+2. the ground
+  ok   the full cook: 800 cells taken of 800
+  ok   a cell under the middle of a strip (w2 at 2,-1) and one at the patch's edge (-16,-93, 215 tiles, two sides open)
+  ok   the middle of the strip w2 missing: 24000 points: 0 inside differ from the ground without a cook, 0 outside from the full cook, worst 0.0152 mm, step at the border 0.0150 mm, 0 surfaces, 0 holes
+  ok   the patch's edge missing: 24000 points: 0 inside differ from the ground without a cook, 0 outside from the full cook, worst 0.0147 mm, step at the border 0.0156 mm, 0 surfaces, 0 holes
+  ok   every cell missing: the ground without a cook, bit for bit (24000 points, 0 differ)
+3. the controls
+  ok   the missing cell's ground 1 cm off is seen (worst 10.01 mm, step 10.01 mm)
+  ok   the old rule (no catch of a cell's own) loses every cell to one refusal, and is seen (page 0, flight worker 0 cells)
+GATE COOKRETRY: PASS
+=== HYDRODYN ===
+float: L 4.6 m, beam 0.57 m, deadrise 22 deg, step 2.55 m aft of the bow / 0.075 m deep; 388 panels; mass 282 kg (W 2766 N), CG [-0.254, 1.054, 0.000], displacement to the deck 643 kg
+PASS hull closed: sum n*A = [-0.000000, 0.000000, 0.000000]
+
+1. ARCHIMEDES
+PASS level draft 0.12 m: clipper 580.4 N vs analytic sections 582.8 N (0.9958); fore-aft 0.00 N, side 0.00 N
+PASS level draft 0.2 m: clipper 1545.8 N vs analytic sections 1550.3 N (0.9971); fore-aft 0.00 N, side -0.00 N
+PASS level draft 0.3 m: clipper 3195.1 N vs analytic sections 3202.3 N (0.9978); fore-aft 0.00 N, side -0.00 N
+   drop from 5 cm: peak force 1.51 W (slam 1.36 W), settled draft at the step 0.296 m, trim 3.76 deg nose-up, |vy| peak 1-2 s 0.474 -> 6-7 s 0.077 m/s (zeta ~ 0.032)
+PASS settled: mean hydro force 2765.4 N over 8.5-10 s vs weight 2766.4 N (0.9996)
+PASS settled pose: Monte-Carlo submerged volume 0.2815 m3 = 2761.0 N vs the clipper's hydrostatic 2762.0 N at that instant (0.9996; vs weight 0.9981, 43859 wet of 200000)
+PASS freeboard: the deck stays dry (draft 0.296 m at the step, deck at 0.447)
+PASS the settle decays (the bob at 6-7 s is under half of 1-2 s)
+
+2. STABILITY (node share 3 kg; envelope: proven omega*dt 0.50 / c*dt 0.73, diverged 0.615 / 0.947)
+   sub 24 dt 6.94e-4: stiffest panel 0.0751 m2, k 737 N/m -> omega*dt 0.011
+        Vn 0.5 m/s: c_eff    168 N s/m, c*dt 0.039  uncapped stable (peak 43 N)  capped stable (peak 43 N)
+        Vn   1 m/s: c_eff    191 N s/m, c*dt 0.044  uncapped stable (peak 74 N)  capped stable (peak 74 N)
+        Vn   2 m/s: c_eff    299 N s/m, c*dt 0.069  uncapped stable (peak 219 N)  capped stable (peak 219 N)
+        Vn   3 m/s: c_eff    428 N s/m, c*dt 0.099  uncapped stable (peak 469 N)  capped stable (peak 469 N)
+        Vn   5 m/s: c_eff    698 N s/m, c*dt 0.162  uncapped stable (peak 1289 N)  capped stable (peak 1289 N)
+   sub 45 dt 3.70e-4: stiffest panel 0.0751 m2, k 737 N/m -> omega*dt 0.006
+        Vn 0.5 m/s: c_eff    168 N s/m, c*dt 0.021  uncapped stable (peak 43 N)  capped stable (peak 43 N)
+        Vn   1 m/s: c_eff    191 N s/m, c*dt 0.024  uncapped stable (peak 74 N)  capped stable (peak 74 N)
+        Vn   2 m/s: c_eff    299 N s/m, c*dt 0.037  uncapped stable (peak 217 N)  capped stable (peak 217 N)
+        Vn   3 m/s: c_eff    427 N s/m, c*dt 0.053  uncapped stable (peak 462 N)  capped stable (peak 462 N)
+        Vn   5 m/s: c_eff    694 N s/m, c*dt 0.086  uncapped stable (peak 1257 N)  capped stable (peak 1257 N)
+   sub 72 dt 2.31e-4: stiffest panel 0.0751 m2, k 737 N/m -> omega*dt 0.004
+        Vn 0.5 m/s: c_eff    168 N s/m, c*dt 0.013  uncapped stable (peak 43 N)  capped stable (peak 43 N)
+        Vn   1 m/s: c_eff    191 N s/m, c*dt 0.015  uncapped stable (peak 73 N)  capped stable (peak 73 N)
+        Vn   2 m/s: c_eff    299 N s/m, c*dt 0.023  uncapped stable (peak 216 N)  capped stable (peak 216 N)
+        Vn   3 m/s: c_eff    426 N s/m, c*dt 0.033  uncapped stable (peak 459 N)  capped stable (peak 459 N)
+        Vn   5 m/s: c_eff    693 N s/m, c*dt 0.053  uncapped stable (peak 1244 N)  capped stable (peak 1244 N)
+PASS buoyancy stiffness inside the envelope: omega*dt 0.011 at 24, 0.006 at 45 (bound 0.50)
+PASS the slam with the impulse cap never diverges (24/45/72 substeps, 0.5-5 m/s)
+PASS the slam's linearised c*dt up to 3 m/s at 45+ substeps 0.053 (bound 0.73)
+   uncapped divergences: none
+
+3. THE HUMP (tow, 0 -> 20 m/s at 0.6 m/s2)
+   (a) the seaplane: free trim, wing unloading to 20 m/s, tail at 6 deg
+      V    R/W   static planing   fric   suck |  Ls/W   Lp/W  load/W | trim  draft   rise  wetF  wetA  vent
+      0  0.000  -0.000   0.000  0.000  0.000 |  0.991  0.002   1.00 |  3.8  0.295  0.000  1.13  0.83  0.00
+      2  0.015   0.000   0.007  0.008  0.000 |  0.959  0.030   0.99 |  4.1  0.291  0.005  1.10  0.83  0.00
+      4  0.092   0.033   0.031  0.023  0.002 |  0.786  0.164   0.96 |  8.0  0.341 -0.036  0.98  0.83  0.49
+      6  0.173   0.014   0.112  0.036  0.002 |  0.358  0.525   0.91 | 13.3  0.362 -0.052  0.74  0.60  0.83
+      8  0.197   0.004   0.143  0.042  0.001 |  0.124  0.692   0.84 | 12.8  0.306  0.005  0.64  0.35  0.96
+     10  0.208  -0.001   0.178  0.028  0.000 |  0.022  0.721   0.75 | 14.1  0.221  0.089  0.40  0.04  0.99
+     12  0.152  -0.002   0.124  0.029  0.000 |  0.006  0.620   0.64 | 11.2  0.156  0.153  0.31  0.00  1.00
+     14  0.107  -0.002   0.072  0.035  0.000 |  0.003  0.502   0.51 |  8.1  0.127  0.179  0.30  0.00  1.00
+     16  0.072  -0.001   0.037  0.035  0.000 |  0.001  0.355   0.36 |  5.9  0.093  0.208  0.22  0.00  1.00
+     18  0.039  -0.000   0.016  0.023  0.000 |  0.000  0.189   0.19 |  4.7  0.061  0.236  0.12  0.00  1.00
+     20  0.009  -0.000   0.004  0.004  0.000 |  0.000  0.049   0.05 |  5.2  0.024  0.275  0.02  0.00  1.00
+   -> hump R/W 0.208 at 10 m/s (Cv 4.23, Fn_vol 3.94); after it R/W falls to 0.009 at 20 m/s; trim peaks 14.1 deg at 10 m/s; afterbody wet 0.83 m2 at rest -> 0.00 m2 at 20 m/s
+PASS a hump of R/W 0.208 (bound 0.10-0.40: tank floats at this loading read ~0.2-0.3)
+PASS the hump at Cv 4.23 (bound 2-4.5: tank floats ~2.5-3.5)
+PASS resistance falls 96 % past the hump (bound 50 %)
+PASS the trim peaks at or just past the hump (10 vs 10 m/s)
+PASS the afterbody unwets when planing (0 % of its rest area)
+PASS the tow stays finite
+   (b) the tank: trim held at 5 deg, wing unloading — H3 calibrates this against the NACA curves
+      V    R/W   static planing   fric   suck |  Ls/W   Lp/W  load/W | trim  draft   rise  wetF  wetA  vent
+      0  0.001  -0.000   0.000  0.000  0.000 |  0.995  0.002   1.00 |  5.0  0.298  0.000  1.07  0.83  0.00
+      2  0.015   0.000   0.006  0.008  0.000 |  0.957  0.029   0.99 |  5.0  0.292  0.006  1.06  0.83  0.00
+      4  0.101   0.041   0.035  0.022  0.002 |  0.811  0.145   0.96 |  5.0  0.336 -0.038  1.12  0.82  0.50
+      6  0.178   0.054   0.092  0.028  0.001 |  0.551  0.349   0.91 |  5.0  0.358 -0.059  1.15  0.09  0.85
+      8  0.187   0.028   0.116  0.041  0.001 |  0.317  0.512   0.84 |  5.0  0.318 -0.020  1.10  0.00  0.96
+     10  0.171   0.008   0.104  0.057  0.000 |  0.143  0.597   0.75 |  5.0  0.260  0.039  1.00  0.00  0.99
+     12  0.143   0.000   0.073  0.068  0.000 |  0.052  0.582   0.64 |  5.0  0.202  0.096  0.84  0.00  1.00
+     14  0.111  -0.001   0.047  0.064  0.000 |  0.013  0.491   0.51 |  5.0  0.146  0.153  0.58  0.00  1.00
+     16  0.076  -0.001   0.031  0.046  0.000 |  0.003  0.354   0.36 |  5.0  0.101  0.197  0.31  0.00  1.00
+     18  0.038  -0.000   0.017  0.022  0.000 |  0.000  0.189   0.19 |  5.0  0.060  0.238  0.11  0.00  1.00
+     20  0.009  -0.000   0.004  0.005  0.000 |  0.000  0.049   0.05 |  5.0  0.024  0.274  0.02  0.00  1.00
+   -> hump R/W 0.187 at 8 m/s (Cv 3.38, Fn_vol 3.15); after it R/W falls to 0.009 at 20 m/s; trim peaks 5.0 deg at 0 m/s; afterbody wet 0.83 m2 at rest -> 0.00 m2 at 20 m/s
+PASS held at 5 deg: hump R/W 0.187 at Cv 3.38, falling 95 % past it
+   (c) the lone float: free trim, the full load at every speed, no tail
+      V    R/W   static planing   fric   suck |  Ls/W   Lp/W  load/W | trim  draft   rise  wetF  wetA  vent
+      0  0.001  -0.000   0.000  0.000  0.000 |  0.997  0.002   1.00 |  3.8  0.295  0.000  1.12  0.83  0.00
+      2  0.015   0.000   0.007  0.008  0.000 |  0.967  0.031   1.00 |  4.1  0.292  0.004  1.11  0.83  0.00
+      4  0.094   0.033   0.032  0.023  0.003 |  0.819  0.170   1.00 |  8.1  0.348 -0.042  0.99  0.83  0.47
+      6  0.194   0.013   0.132  0.037  0.003 |  0.384  0.586   1.00 | 14.1  0.377 -0.066  0.74  0.64  0.82
+      8  0.242   0.002   0.182  0.046  0.001 |  0.150  0.824   1.00 | 13.8  0.336 -0.025  0.67  0.40  0.95
+     10  0.258   0.000   0.210  0.043  0.000 |  0.047  0.942   1.00 | 13.4  0.271  0.040  0.53  0.16  0.99
+     12  0.331  -0.003   0.304  0.025  0.000 |  0.007  0.994   1.00 | 16.9  0.190  0.118  0.28  0.00  1.00
+     14  0.297  -0.002   0.262  0.033  0.000 |  0.005  0.983   1.00 | 14.9  0.158  0.150  0.27  0.00  1.00
+     16  0.569  -0.001   0.484  0.046  0.000 |  0.020  0.979   1.00 | 17.8  0.042  0.194  0.33  0.03  1.00
+   -> hump R/W 0.331 at 12 m/s (Cv 5.07, Fn_vol 4.73); after it R/W falls to 0.297 at 14 m/s; trim peaks 18.3 deg at 15 m/s; afterbody wet 0.83 m2 at rest -> 0.03 m2 at 16 m/s
+PASS the lone float gets over its hump (afterbody 3 % wet at 16 m/s; R/W 0.331 at Cv 5.07)
+
+4. THE GRADIENT (touchdown: 16 m/s, sinking 1.0 m/s, the wing carrying 85 %, trim 4 deg, free to decelerate)
+   first wet at 0.217 s (sink 1.32 m/s at the touch); drag frame by frame: 0.000 0.013 0.050 0.097 0.123 0.130 0.144 0.154 ... first peak 0.160 W after 11 frames, half of it after 3 frames; largest one-frame rise 0.048 W
+   vertical: peak 1.18 W (slam 0.66 W) — the sink arrested in 0.23 s; the float skips out at +0.57 s; at 12.0 s: V 3.4 m/s, trim 5.9 deg, draft 0.315 m, R/W 0.062
+PASS no step in the drag: the largest one-frame rise is 4.8 % of the weight (bound 8 %)
+PASS the drag climbs over 11 frames to its first peak (bound 3), 3 to half (bound 2)
+PASS the touchdown peaks at 1.18 W vertical (bound 2.5)
+PASS the float decelerates under its own drag (3.4 m/s at 12.0 s)
+PASS the landing stays finite
+
+Savitsky buoyant term vs the transom fade (flat plate; ratio = model/Savitsky, Archimedes/Savitsky):
+   tau 4 lambda 2 Cv 2: CL_sav 0.0357 model 0.0591 (1.65)  bare Archimedes 0.0698 (1.95)
+   tau 4 lambda 2 Cv 3: CL_sav 0.0159 model 0.0187 (1.18)  bare Archimedes 0.0310 (1.95)
+   tau 4 lambda 3 Cv 3: CL_sav 0.0438 model 0.0514 (1.17)  bare Archimedes 0.0698 (1.59)
+   tau 6 lambda 2 Cv 3: CL_sav 0.0248 model 0.0280 (1.13)  bare Archimedes 0.0465 (1.87)
+   tau 4 lambda 2 Cv 5: CL_sav 0.0057 model 0.0033 (0.57)  bare Archimedes 0.0112 (1.95)
+   tau 2 lambda 3 Cv 4: CL_sav 0.0115 model 0.0107 (0.93)  bare Archimedes 0.0196 (1.71)
+
+THE COST (the 172 on Wipline 2350s, sim.step(1/60), best of 12 windows of 10 steps)
+   water 6.31 ms/step (hydro every 20 of 24 substeps)  dry 3.91 ms/step  ratio 1.61 x  L/W at rest 0.9973 (every substep: 0.9977)
+PASS the water costs 1.61 x the dry step (bound 2.5)
+PASS the sub-rated pass carries the weight as the full-rate one does (L/W 0.9973 vs 0.9977)
+
+6. THE LAKE'S SURFACE IS THE DATA'S (a stub island: a bowl with no outlet)
+   the bowl: floor 10.00 m, the record says 10.50 m, the depression fill says 40.00 m (the rim)
+PASS the fill still answers the rim (40.00 m) - the fixture reproduces the defect it guards
+PASS waterH is the RECORD'S level (10.500 m), not the fill's (40.00 m)
+PASS the surface stands on its own bed (0.50 m of water, not 30.0)
+PASS the waterline is where the bed crosses the level: water at 140 m from the centre (10.50), dry at 260 m (ground 32.0 m)
+PASS the renderer's five samples all survive its 3 m guard (10.50 10.50 10.50 10.50 10.50) - the drawn quad IS the physics' surface
+   Jolene: 283 lakes answer their own level, 0 do not; 1 ponds have no basin left in the quadtree (their bed is over their own level)
+   182671 water points: 181305 at their level (99.25 %), 1209 answered the sea (a lagoon at the coast), 156 a neighbouring record, 1 ABOVE their level
+PASS every lake on Jolene answers its own declared level
+PASS 1 of 182671 water points stand above their own record, by at most 0.42 m (bound: 10 points and 0.5 m - overlapping boxes; the fill's rim was 6.09 m at Skaters Lake and 23.15 m at worst)
+PASS 99.25 % of the island's lake water is exactly its record's level (bound 97 %; the rest is the coast, where the sea answers)
+
+== G1381 a wheeled aeroplane in the water ==
+PASS the stock taildragger ditched at 80 km/h is under 10 km/h in 0.97 s (bound 3 s), finite
+PASS ...and noses over: 90 deg nose-down at worst (bound 45 - the tyres plough below the CG)
+PASS dry, the wheeled-water pass is not even built and changes nothing (5 s on the strip: body never built, out keys [], 0 node coordinates differ from the pass removed)
+PASS a float build carries no wheeled-water body (the floats' pass alone: the floatplanes unchanged)
+
+== G1384.1-.4 the slam, the air a build holds, the flooding, the wings ==
+PASS the stock fabric build: 7 hull slices holding air (0.7146432993596438), 13 wing slabs
+PASS ...and it FLOODS as it sits: 5.6 % -> 7.5 % at 10 / 20 s
+PASS the bare frame (covering 'open') holds no hull air and floats lower: CG 0.80 m under the surface against 0.48 covered
+PASS an alloy hull floods slower than fabric: 0.4 % against 7.5 % at 20 s
+PASS a 5 m/s pancake slams (peak 556 kPa on the bottom) and holes 4 slice(s)
+
+== G1385 the tanks float ==
+PASS the user's Cub: its 45 L nose tank is two tanks (22.5 L + 22.5 L), each at its own kilos, ahead of the firewall (no hull slice holds it)
+PASS ARCHIMEDES, fully under: the nose tank adds 441.45 N = rho g 45 L 441.45 N (its fuel displaces as its air does)
+PASS the wing-tank Cub: both tanks in their wing slabs, carved from the slabs' air - fully under, the build lifts 34241.2 N with them against 34241.2 N without (the same air, now sealed)
+PASS the burn raises the net lift: the Cub set down with its tanks empty floats 1.1 cm higher than full (CG 0.624 m under against 0.635)
+PASS SEALED: after 20 s in the water the tanks are wet (100 %, 100 % under) and hold all their air, while the fabric wing has flooded 4.0 %
+PASS an aft-cabin tank (hull slice 2) in a 5 m/s pancake: its slice slammed to 551 kPa (the tank's breach 400) - holed 2 of 2, flooding 22 %, 22 %
+
+GATE HYDRODYN: PASS
+=== MUDDEPOSIT ===
+CUB: grid 137x90x37 (10578 airframe cells) 201 ms, 20 s run 363 ms; thrown 6575, hits 1601, coat 0.101
+C172: grid 141x104x42 (11904 airframe cells) 265 ms, 20 s run 321 ms; thrown 4710, hits 3933, coat 0.033
+GATE MUDDEPOSIT: PASS
+=== STOREDRAW ===
+ok   an inside aeroplane is wanted (its resident is baked), as many as the building holds (1)  [["b-in0","a-floor"]]
+  ok   the floor's aeroplane is wanted (a prop once another is loaded)
+  ok   an apron aeroplane is wanted, as before
+  ok   a long-term aeroplane is never wanted (nor one away at another field)
+  ok   without the residents in the context, the inside one is refused (the defect: its resident never filled)
+  ok   app.js hands the residents to FLEET_STAND (fleetCtx inside: fleetInside)
+GATE STOREDRAW: PASS
+=== FREIGHT ===
+2570 checks (cards measured)
+GATE FREIGHT: PASS
+=== ENERGYBASE ===
+14 aeroplanes held against the baseline, 1334 nodes, 208 fittings
+GATE ENERGYBASE: PASS
+=== LAZY ===
+ok   one career_core.<h8>.js beside the page (career_core.67203272.js)
+  ok   career_core.67203272.js: named by its own sha256 (67203272)
+  ok   MANIFEST.career: the fourteen career-only modules (G2741: + 79_story.js; G3260: + 78b_routes.js; G3230: + 79b_tech.js; MISSIONS-P1/P2: + 73b_missions.js, 73c_mission_run.js) (72_contract_data.js, 73_contracts.js, 73b_missions.js, 73c_mission_run.js, 74_career.js, 75_career_wire.js, 76_economy.js, 76_procure.js, 76_pilots.js, 76_freight.js, 77_freight_load.js, 78b_routes.js, 79_story.js, 79b_tech.js)
+  ok   career_core = the nine modules concatenated in MANIFEST.core's order (687.1 KB)
+  ok   index.html inlines none of the nine (a signature each: const CONTRACT_FIELDS = { | const CONTRACT_KINDS = ['con | const MISSION_PACK_WHAT = 'f | const MISSION_RUN_V = 1; | const CAREER_V = 2; | const CAREER_MAP_LOOK = { fi | const ECON_V = 1; | const PROCURE_V = 1; | const FREIGHT_V = 1; | const PILOTS_V = 1; | const FREIGHT_LOAD_V = 1; | const ROUTES_V = 1; | const STORY_V = 1; | const TECH_V = 1;)
+  ok   index.html inlines every other core module (73)
+  ok   the page's career loader names career_core.67203272.js
+  ok   dev.html tags exactly the nine data-career (14) and its promote skips them outside the rule
+  ok   dev.html's promote: data-career only under FLYDIY_CAREER_WANT()
+  ok   tools/flight_core.js = every MANIFEST.core module in order, the nine included (5268.6 KB)
+  ok   the page's core runs alone
+  ok   before the career: none of its 716 globals exists
+  ok   career_core.67203272.js runs right after it
+  ok   after it, every career global the page names resolves (559 names across app.js, world_boot.js, map_menu.js, freight_load.js and the core)
+  ok   a new career's map record (careerNew + careerMapRecord) = flight_core.js's
+  ok   the price book (KIT_PRICES, the shells) = flight_core.js's
+  ok   the stage maxes (76_stages over CONTRACT_TRACKS) = flight_core.js's
+  ok   the first contract board (contractJobs) = flight_core.js's
+  ok   the physics worker's core list (SIM_HOST_CORE, 16 names) names none of the career's: it imports tools/flight_core.js whole and calls nothing of it
+  ok   one route_draw.<h8>.js beside the page (route_draw.551be74d.js)
+  ok   route_draw.551be74d.js: named by its own sha256 (551be74d)
+  ok   route_draw.551be74d.js = src/viewer/route_draw.js verbatim under its header (32.4 KB)
+  ok   route_draw.551be74d.js runs alone and declares no global (it registers ROUTE_DRAW_UI)
+  ok   index.html inlines none of the drawing (G.ROUTE_DRAW_UI = ROUTE_DRAW; | function drawProfile() { | function hitLeg(bx, by) {)
+  ok   index.html inlines route_lazy.js (window.ROUTE_DRAW, the door app.js calls)
+  ok   index.html keeps 38c_route.js and 44_vprofile.js (the pilot's - core, the worker flies them too)
+  ok   the page's route loader names route_draw.551be74d.js
+  ok   dev.html tags route_draw.js data-routedraw, ahead of route_lazy.js
+  ok   dev.html's promote: data-routedraw only under FLYDIY_ROUTE_WANT()
+  ok   sw.js lists this build's career_core.67203272.js (CAREER_KEEP)
+  ok   install with a career page open: career_core.67203272.js precached (1 fetch)
+  ok   install with sandbox pages open: nothing fetched, nothing cached
+  ok   the career loader's word: cached
+  ok   a fetch of it is answered from the cache (no network)
+  ok   a fetch of it uncached: from the network, cached on the way through
+  ok   another build's career_core is not this worker's to answer
+  ok   activate sweeps a superseded career_core and keeps this build's (and media/)
+  ok   sw.js lists this build's route_draw.551be74d.js (ROUTE_KEEP)
+  ok   install: route_draw.551be74d.js not fetched (a page asks for it)
+  ok   the page's word (the drawing ran): route_draw.551be74d.js cached
+  ok   a fetch of it is answered from the cache (no network)
+  ok   a fetch of it uncached: from the network, cached on the way through
+  ok   another build's route_draw is not this worker's to answer
+  ok   activate sweeps a superseded route_draw and keeps this build's (and media/)
+  ok   scripts and pages are still never the worker's (app.js passes through)
+  ok   default: app.js ran (23 s, 2975 requests, 1008 from the worker)
+  ok   default: app.js saw no career code (typeof careerNew / procureBuyModel / freightLoadNew undefined)
+  ok   THE DEFAULT SANDBOX NEVER REQUESTS career_core (none of 2975)
+  ok   default: no page error
+  ok   THE DEFAULT SANDBOX NEVER REQUESTS route_draw (none of 2975; app.js saw no drawing)
+  FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+  ok   ?career=1: career_core.67203272.js requested (request #3 of 1027)
+  ok   ?career=1: answered and run BEFORE app.js (its setter saw careerNew, procureBuyModel, freightLoadNew) - fetched by 244 ms, app.js at 12468 ms
+  ok   ?career=1: requested ahead of the promoted payloads (#3 < #823)
+  ok   ?career=1: app.js's career door is up (FLYDIY_CAREER)
+  ok   ?career=1: no page error
+  ok   ?career=1: sw.js holds career_core.67203272.js after the visit
+  ok   OFFLINE: a second ?career=1 boot with career_core.67203272.js's network blocked boots the career from sw.js's cache
+  ok   ?map=1: career_core.67203272.js requested (request #3 of 1027)
+  ok   ?map=1: answered and run BEFORE app.js (its setter saw careerNew, procureBuyModel, freightLoadNew) - fetched by 208 ms, app.js at 11665 ms
+  ok   ?map=1: requested ahead of the promoted payloads (#3 < #823)
+  ok   ?map=1: app.js's procure door is up (FLYDIY_PROCURE)
+  ok   ?map=1: no page error
+  ok   ?freight=1: career_core.67203272.js requested (request #3 of 1006)
+  ok   ?freight=1: answered and run BEFORE app.js (its setter saw careerNew, procureBuyModel, freightLoadNew) - fetched by 169 ms, app.js at 11948 ms
+  ok   ?freight=1: requested ahead of the promoted payloads (#3 < #823)
+  ok   ?freight=1: app.js's freight door is up (FLYDIY_FREIGHT)
+  ok   ?freight=1: no page error
+  ok   armed: route_draw.551be74d.js requested at boot, ahead of the promoted payloads (#3 < #823 of 1072)
+  ok   armed: run BEFORE app.js (its setter saw ROUTE_DRAW_UI bound to the door)
+  ok   armed: the drawing has it armed and the first flight's pilot holds it ({"armed":true,"name":"lazy","drawn":"armed"})
+  ok   armed: no page error
+  ok   armed: sw.js holds route_draw.551be74d.js after the visit
+  ok   OFFLINE: a second armed boot with route_draw.551be74d.js's network blocked runs the drawing from sw.js's cache, before app.js
+  the request lists in 130 s
+GATE LAZY: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+FLIGHTREC PASS     2.5 s
+STOL      PASS   396.8 s
+GLIDE     PASS   341.6 s  [4 shards]
+DRIVE-TRIP PASS   103.8 s
+TRAILER   PASS   252.3 s
+WINCH     PASS   263.7 s
+SEATS     PASS     1.2 s
+DMGCRASHUI PASS  1612.5 s
+PWA       PASS     0.7 s
+BOATLAB   PASS   177.3 s
+SKINMAT   PASS     3.7 s
+INSTANT   FAIL  1324.4 s
+CLIP      PASS    26.9 s
+FLOATKIT  PASS    28.1 s
+REF       PASS     1.0 s
+ROCKS     PASS    18.3 s
+COOKRETRY PASS   197.1 s
+HYDRODYN  PASS   127.4 s
+MUDDEPOSIT PASS    46.8 s
+STOREDRAW PASS     0.5 s
+FREIGHT   PASS    99.6 s
+ENERGYBASE PASS     0.3 s
+LAZY      FAIL   133.0 s
+total           5159.5 s
+wall            3712.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-23T17:56:56Z
