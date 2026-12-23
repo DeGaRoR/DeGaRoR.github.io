@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T12:06:30Z (UTC)
+- updated: 2026-12-23T12:15:18Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: ws553-a9 (A0 Assist for * Garage) HERE, ALONE --jobs=1; helpers: heatnet-10 on 7f, gliders-ab2/ab3/ab4 on 7b
-- last progress: 12:06Z ws553-a9: 8/9 lines; LINE 9/9 2026-; openorder proc 07:12 6GB  · foldup ref:  · helpers: heatnet-10 7f 72d151cf8, gliders-ab2 7b ae5e6224f, ab3 3f0a68907, ab4 95f163c45
+- last progress: 12:15Z ws553-a9: 8/9 lines; LINE 9/9 2026-; openorder proc 08:02 6GB  · master on 7c: f4f64e1b7 · foldup ref:  · helpers: heatnet-10 7f 2d4875634, gliders-ab2 7b ae5e6224f, ab3 3f0a68907, ab4 95f163c45
 - queue: planes-foldup-a1 + m1 (* Planes; a1 = claude/planes-foldup-1 15ed4f2a2, m1 = master 30bc6dbc9; ROUNDTRIP,FRAMECOST,DMGUPLOAD,COMMITHYGIENE --jobs=1 each side; one out claude/ci-results-planes-foldup-a1) - WAITING: claude/planes-foldup-1 / 15ed4f2a2 not on origin at 11:43Z; checked at each poll
 
 ## With helpers / alongside
@@ -15,7 +15,7 @@
 - heatnet-10 (* Engines · heat, claude/engines-heat-wip b14221be0, build, full core battery in lines, line 1 STOL,HEATNET,COOL,JOIN,BENCH,AUDIO; reds on master 30bc6dbc9): STARTED ~07:5xZ on WORKER-7f (sent 06:29Z); out claude/ci-results-heatnet-10
 - gliders-ab3 (* Pilot, b15c056ba build, as ab2 + water in the grep): STARTED on WORKER-7b (sent 09:36Z); out claude/ci-results-gliders-ab3
 - gliders-ab4 (* Pilot, ecd422e6c build, as ab3): sent to WORKER-7b 11:02Z, after ab3; out claude/ci-results-gliders-ab4
-- ws553-a9 (A0 Assist for * Garage, 00dc573261, ALONE --jobs=1; CARDS dropped: part D spawns headless Chrome = SKIPPED-BROWSER): HERE since 11:10Z; out claude/ci-results-ws553-a9
+- ws553-a9 (A0 Assist for * Garage, 00dc573261, ALONE --jobs=1; CARDS dropped = SKIPPED-BROWSER): HERE since 11:10Z; lines 1-7 done; OPENORDER branch CUT at 1800 s -> retry uncapped HERE since 12:07Z; master side sent to WORKER-7c 12:08Z (claude/ci-results-ws553-a9-master); out claude/ci-results-ws553-a9
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
