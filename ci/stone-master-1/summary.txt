@@ -1,4 +1,4 @@
-RUNNING stone-master-1 on master dfbb58b97: stones_master.txt: PASS 4 / FAIL 1 / NO VERDICT 0 (of 5 gates so far)
+RUNNING stone-master-1 on master dfbb58b97: stones_master.txt: PASS 4 / FAIL 1 / NO VERDICT 0 (of 5 gates so far); core_master.txt: PASS 0 / FAIL 0 / NO VERDICT 0 (of 0 gates so far)
 
 == stones_master.txt: verdict per gate (from each gate's own GATE lines; a missing GATE line = NO VERDICT) ==
 STRIPINC               PASS
@@ -23,3 +23,9 @@ GATE ROCKDARK: PASS
    FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
    FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
    FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+
+== core_master.txt: verdict per gate (from each gate's own GATE lines; a missing GATE line = NO VERDICT) ==
+
+== core_master.txt: every GATE line, word for word ==
+
+== core_master.txt: FAIL / DIFFER rows, word for word, per gate ==
