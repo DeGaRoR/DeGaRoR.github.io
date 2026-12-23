@@ -3,3 +3,7 @@ ref a7ba2a271394e188b4ae023239ec5098ffba8245 (claude/a0-dc3-v3 (built locally, n
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-23T21:10:04Z
 NOTE: BETA is SKIPPED-BROWSER (it boots the real garage in Chrome via tools/plane_shot.js; node-only worker), taken out of the --only list; nothing else changed.
+S1-fetch: 2026-12-23T21:10:09Z -> 2026-12-23T21:10:49Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin a7ba2a271394e188b4ae023239ec5098ffba8245 && (git worktree remove --force /workspace/wt-dc3v3-pics 2>/dev/null; git worktree add -q --detach /workspace/wt-dc3v3-pics a7ba2a271394e188b4ae023239ec5098ffba8245)
+S2-head: 2026-12-23T21:10:49Z -> 2026-12-23T21:10:50Z exit 0: test "$(git rev-parse HEAD)" = "a7ba2a271394e188b4ae023239ec5098ffba8245" && echo "HEAD a7ba2a271394e188b4ae023239ec5098ffba8245, checked" || { echo WRONG HEAD; exit 9; }
+HEAD a7ba2a271394e188b4ae023239ec5098ffba8245, checked
+S3-build: 2026-12-23T21:10:50Z -> 2026-12-23T21:10:52Z exit 0: node flyDiy/tools/build.js
