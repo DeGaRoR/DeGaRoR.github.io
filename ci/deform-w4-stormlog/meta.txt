@@ -1,0 +1,17 @@
+job: deform-w4-stormlog (node probe, no gates; probe only)
+SHA asked: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master); worktree (git worktree add --detach) git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; built earlier in this container (node tools/build.js, exit 0, not committed)
+runs (detached, setsid nohup), from <master wt>/flyDiy/:
+  node <scratch>/stormlog_probe.js steady <scratch>/sl_steady.csv 300   UTC 2026-12-23T00:10:27Z -> 2026-12-23T00:19:55Z   EXIT=0
+  node <scratch>/stormlog_probe.js switchgame <scratch>/sl_switchgame.csv 300   UTC 2026-12-23T00:10:27Z -> 2026-12-23T00:20:05Z   EXIT=0
+  node <scratch>/stormlog_probe.js switch <scratch>/sl_switch.csv 15   UTC 2026-12-23T00:10:34Z -> 2026-12-23T00:13:21Z   EXIT=0
+  (all three at once on the box; memory: 13 GB of 15 available before)
+superseded runs (their logs are at the end of run.log; their csvs are not pushed): the first steady / switchgame / switch runs wrote the CG wind columns wrong:
+  - world.wind returns ONE shared array, so the fin centroid's call overwrote the CG's;
+  - fixed with .slice() and all three re-run;
+  - the steady and switchgame runs were stopped (by their own PIDs) at about 136 s of sim time.
+a 12 s trial of 'switch' before that (scratch, not pushed) found the divergence at the first 0.25 s step, which is why 'switchgame' (the game's own hitch) was added.
+the core: tools/flight_core.js required as is; nothing on disk changed; the only state changed in memory is the world's day (setDay / dayTick) and the sim
+logs/*.csv.gz: one row per 3 frames (20 Hz) plus a row on each hitch frame. Columns: t, ev, the wind vectors at the CG + 1 m and the fin's centroid, their horizontal speeds, offNose_deg, tie_pk (the largest root-tie share in any substep since the last row), cut_pkB, cut_Mb_Mu, yields, breaks, cg_moved_m, day_kts, storm_I
+git status --porcelain after (master worktree): (empty)
+nproc: 4
+node -v: v22.24.0

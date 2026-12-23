@@ -1,0 +1,41 @@
+DONE deform-w4-stormlog (probe only) on master 8dec759d6, jolene: gale steady max 11.17 m/s (p99.9 11.16 m/s), fin root peak 0.060; switching + hitches max 11.16 m/s (p99.9 11.14 m/s), peak 0.085; spikes > 23 m/s or > 10 m/s per 0.5 s: 0 (none; the largest step, 2.88 -> 10.18 m/s in one frame at the weather switch, is 7.3 m/s); above mean + 15.2 m/s: 0; breaks: none (with the game's own hitch; a literal 0.25 s solver step diverges: the whole aeroplane breaks at the first hitch, t 10.0 s, in calm air)
+
+ALL NUMBERS ARE FROM run.log AND THE 20 Hz LOGS (logs/*.csv.gz, read by stormlog_stats.py). The probe header (stormlog_probe.js) says how each thing was driven.
+
+THE WORLD: JOLENE, the game's island, loaded as tools/pilot_trace.js --world jolene loads it: tools/island_node.js islandWorld('jolene') with tools/fixtures/island_jolene.json as its premises. It loads in node in about 9 s, so the flat world was not needed. Its terrain, premises and climate are all in (world.wind = the climate's rich field: relief, shear, the front, the gust sines).
+THE HANGAR WAKES ARE NOT THERE: the game's wind has no building-wake term. A grep for wake / hangar / building in 09_climate.js, 20_world.js and 25_airfield.js finds none. The premises shape the ground the field reads, nothing more. So "a wake" is never a source below.
+THE AEROPLANE:
+- builds/candidates/pc6_drafting_2026-11-11.json (PC-6/B2-H4), with params.damage = true and its certificate attached (genCertify, world null, limit 3.8 g; 29-35 s).
+- 16 fin-root ties (fleetroot's rule). Shares are over the live caps, sim.damageCaps FY / FC.
+PLACED AT HOME as pilot_trace places it:
+- makeSim(def, world), reset(0), stance(), C.placeAtAerodrome(sim, HOME) (Jolene AFB 13/31, hdg 0.7156, elev 31.7 m);
+- ctl.brake = 1, ctl.thr = 0, a 2 s settle (120 x step(1/60)); log t = 0 is the end of the settle.
+- The wind came 40-52 deg off the nose from the right in every run (logged per row as offNose_deg).
+THE WEATHER, the game's own way:
+- The season plan: world.setDay({ date, utc, rate: 1, plan: { id: 'season' } }), then world.dayTick(dt, sim.t, x, z) every frame, as day_clock.tick does in the game. The solver never calls it.
+- 'equinox-gale' is the late block's day 12, i.e. 2026-08-28. Its front: storm I = 1 from 12:30 to 13:30 AKDT, windK 1.8, gustK 1.7. The runs start at utc 20.5 h = 12:30 AKDT.
+- The front's own wind at 12:30-12:35 is declared 13.5-13.6 kt from 193-197 deg, gust 0.36. At the stand it gives 10.6 m/s mean at the CG + 1 m.
+- Probe of the field (fixed point, 300 s): 9.9-11.1 m/s at the CG + 1 m, 12.3-13.8 m/s 10 m higher. The forecast's "gusts to 45 kt" (23 m/s) is not reached at HOME's stand in these 5 minutes.
+- NB finroot's 'gale' run put 16.7 m/s at the CG + 1 m: 18 kt (11:00) x windK, with no shear and a different hour. Its mean was about 1.6x the game's own field at the stand at the front.
+THE WEATHER SWITCH (switchgame run):
+- 'still-and-fair' (2026-08-23, 12:30 AKDT, 3.6 kt) for 60 s. At t = 60 s the day jumps to the gale's front: world.setDay({ date: '2026-08-28', utc: 20.5 h }).
+- That jump is DAY_CLOCK.set / jump's plain world.setDay with the time keys and the plan kept. The plan's wind key moves, and world.planWind -> setWind re-resolves the climate on that call.
+- The wind at the CG + 1 m stepped from 2.88 to 10.18 m/s in ONE frame (t 60.00 -> 60.05). The fin-root share rose 0.025 -> 0.085 (its run peak, at t 60.10).
+THE HITCH:
+- The solver does NOT clamp a frame: 30_solver step(dtFrame) uses dt = dtFrame / substeps (24 substeps of 10.4 ms in place of 0.69 ms).
+- The game's loop never hands it a 0.25 s frame: app.js PACE.frame caps the real dt at 0.25 s and flies n = floor(acc x 60) steps of 1/60 s, at most 4, dropping the rest. day_clock.tick gets the frame's real dt.
+- So the hitch was run two ways:
+  'switchgame': every 600th frame flies 4 x step(1/60), plus dayTick(0.25): the game's dropped frame. There were 30 hitches. The wind jumped at most 0.07 m/s at a hitch row; the largest share at a hitch row was 0.082.
+  'switch' (15 s): every 600th frame is ONE sim.step(0.25), the literal 0.25 s dt. At the first one (t 9.99-10.23 s, still in the calm 3 m/s day, before the switch) the sim diverges:
+   - all 16 root ties go far past their caps (share up to 2.5e37);
+   - 516 members break and 461 yield; first break 0(S0BL)-1(S0BR) kink at t 10.233;
+   - the CG becomes non-finite at t 10.233; sim.fault {why: nan, node 123}.
+  The wind plays no part in it.
+
+RESULTS (wind = horizontal speed of world.wind at the point, 20 Hz)
+ run                 length   U max CG+1m (p99.9)    U max fin centroid (p99.9)   spikes >23 m/s / >10 m/s per 0.5 s   > mean + 15.2   fin-root peak share            cut pkB   damage
+ steady (gale front) 300 s    11.17 (11.16), mean 10.57  10.97 (10.96)              0 / 0 (largest 0.5 s rise 0.35)       0 (largest excess over the trailing-60 s mean 0.64 m/s)   0.0602 (104(VX)-28(TPB), t 3.27)   0.060     none: 0 yields, 0 breaks; CG moved 0.64 m
+ switchgame          300 s    11.16 (11.14), mean 9.05   10.96 (10.95)              0 / 0 (largest 7.36 at the switch)    0 (largest excess 7.63 m/s, at t 61.7: the switch)  0.0853 (104(VX)-28(TPB), t 60.10: the switch)   0.055   none: 0 yields, 0 breaks; CG moved 0.53 m
+ switch (raw 0.25 s) 15 s     3.13 before the hitch      3.10                       -                                    -               diverged at t 10.0 (the hitch)  -   the whole aeroplane broken by the step, not the air
+ Sources: no spike passed either threshold in any run. The only fast rise is the weather switch's one-frame step of 7.3 m/s. Otherwise the wind's only variation is the climate's gust sines, about ±0.6 m/s at the stand. None of the front, a wake (there is none), or the game's hitch makes a spike.
+ Nothing reaches the regulation's 15.2 m/s gust over the mean; the largest excess is 0.64 m/s in the steady gale.
