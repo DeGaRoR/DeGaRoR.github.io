@@ -1,0 +1,10 @@
+=== PROGRAMS ===
+  ok   8a ...its queue share counts only its sure part, and the text prints it "<=" with the reason
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+
+──────── summary ────────
+PROGRAMS  PASS     6.1 s
+total              6.1 s
+
+BATTERY: PASS
