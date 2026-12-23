@@ -1,1 +1,7 @@
-PARTIAL skinvar-6: A done
+B (55b941c153a8104c298f472ed7ebcbfd2de4dc59):
+  boot 1: 371 links, 337 programs, 34 re-links; roll-out links by step {"world":6,"restore":9,"town":73,"ring":13,"settle":4,"upload":36,"worldCompile":15,"frames":5,"craft":10}
+  boot 1: 29 keyed apart, 2 released and made anew
+A (9548e5ae2f8326dd34ee2221d04effa37510c237):
+  boot 1: 326 links, 321 programs, 5 re-links; roll-out links by step {"world":6,"restore":8,"town":60,"ring":13,"settle":4,"upload":36,"worldCompile":15,"frames":5,"craft":9}
+  boot 1: 3 keyed apart, 2 released and made anew
+SKINVAR6 DONE
