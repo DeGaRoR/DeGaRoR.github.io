@@ -1,0 +1,6 @@
+branch: HEAD 6fdf9cf2198e9ad96f6f036934b7187ab14c886c, checked
+build exit 0 (in the tree only; never committed or pushed)
+branch gates exit 1, wall 280 s (124 = cut at 4000 s)
+red or no verdict on the branch: CANDIDATES
+master: HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked
+master gates (CANDIDATES) exit 0, wall 252 s (its committed build)
