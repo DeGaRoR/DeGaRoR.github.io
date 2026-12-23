@@ -50,6 +50,7 @@ console.log('PLANE ' + plane + ' ' + FILES[plane] + ' mass ' + f(sim.totalM, 0) 
 
 // the place and the direction (as the page: placeAtLineup on the start field)
 function lineUp(a, x, z, hdg) { sim.reset(0); C.placeAtLineup(sim, a, { x, z, hdg }, W, def.refs); for (let i = 0; i < 120; i++) sim.step(1 / 60); if (typeof watchRest === "function") watchRest(); }
+const FRZ = arg('freeze') ? arg('freeze').split('-').map(Number) : null, THR = arg('thr') ? arg('thr').split('@').map(Number) : null;
 const WATCH = arg('watch') ? (() => { const [bs, t0] = arg('watch').split('@'); return { b: bs.split(',').map(Number), t0: +t0 || 0, L0: {} }; })() : null;
 const watchRest = () => { if (WATCH) for (const bi of WATCH.b) { const bm = def.beams[bi], A = bm.a ?? bm[0], B = bm.b ?? bm[1]; WATCH.L0[bi] = Math.hypot(sim.p[A*3]-sim.p[B*3], sim.p[A*3+1]-sim.p[B*3+1], sim.p[A*3+2]-sim.p[B*3+2]); } };
 // (the machine sheet handed as pilot_trace and the page do: without it the glider's field choice took a 15:1 stand-in and
@@ -115,6 +116,10 @@ for (let fr = 0; fr < TMAX * 60; fr++) {
       if (mode === 'push' ? (R.lift && agl > 30) : (line && !line.on && R.rel && t - R.rel.t > 2)) { R.handed = { t, agl }; ap.reEngage({ phase: 'CLIMB' }); }
     }
     if (R.handed) ap.update(dt);
+    // (--freeze=<t0>-<t1>: the controls held at their values at t0 (hands fixed) - does a ringing die without the pilot's loop?
+    //  --thr=<x>@<t0>: the throttle capped from t0 - does it scale with the drive's power? Deform's three feeds, 23 Dec)
+    if (FRZ && t >= FRZ[0] && t < FRZ[1]) { if (!FRZ.c) FRZ.c = Object.assign({}, sim.ctl); for (const k in FRZ.c) if (typeof FRZ.c[k] === 'number') sim.ctl[k] = FRZ.c[k]; }
+    if (THR && t >= THR[1] && sim.ctl && typeof sim.ctl.thr === 'number') sim.ctl.thr = Math.min(sim.ctl.thr, THR[0]);
     else if (mode === 'push') { if (t < 4) { const J = 400 / sim.totalM * dt; for (let i = 0; i < sim.n; i++) sim.impulse(i, pushF[0] * J * sim.m[i], 0, pushF[1] * J * sim.m[i]); } hands(null, dt); }
     else hands(line, dt);
   }
