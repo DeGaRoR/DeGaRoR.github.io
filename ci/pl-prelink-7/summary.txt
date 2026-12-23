@@ -1,2 +1,127 @@
-PARTIAL pl-prelink-7: steps so far (GATE lines):
--- gates.log: GATE BOOT: PASS;GATE HWCOV: PASS;GATE GFX: PASS;GATE FRAMECOST: FAIL (15);GATE ROUNDTRIP: FAIL (5);GATE GARAGEFIRST: PASS;GATE GROUNDPRELINK: PASS;GATE GROUNDPRELINK: PASS;GATE GROUNDPRELINK: PASS;GATE LIGHT: PASS;GATE COMMITHYGIENE: PASS; exit 1
+DONE pl-prelink-7: 7 PASS, 2 FAIL, 0 NO VERDICT. ROUNDTRIP FAIL (5); FRAMECOST FAIL (15)
+ref 1a2af77a5ba590049b5f991bfcb43c7bd290be05 (claude/perf-prelink-1). Built here uncommitted (node tools/build.js); never committed or pushed. Then, from flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=GROUNDPRELINK,GARAGEFIRST,BOOT,ROUNDTRIP,FRAMECOST,LIGHT,GFX,HWCOV,COMMITHYGIENE
+PROGRAMS: SKIPPED-BROWSER (not run, as told: its chain loads master_bench.js). Node only: no Chrome or headless process appeared (a watcher killed any every 15 s; it never fired).
+ROUNDTRIP: not killed (no "exit null"): its verdict stands, no re-run. FRAMECOST FAIL (15) = master's known boot/garage rows (reds-fcbis-1), word for word.
+
+== each gate: verdict and FAIL rows, word for word ==
+GROUNDPRELINK  PASS (3 shards: PASS, PASS, PASS)
+GARAGEFIRST    PASS
+BOOT           PASS
+ROUNDTRIP      FAIL (5)
+     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+FRAMECOST      FAIL (15)
+     FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+     FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+     FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+     FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+     FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+     FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+     FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+     FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+     FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+     FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+     FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+     FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+     FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+     FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+     FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+LIGHT          PASS
+GFX            PASS
+HWCOV          PASS
+COMMITHYGIENE  PASS
+
+== GROUNDPRELINK, full blocks (3 shards, one after another) ==
+--- shard 0/3 (780.4 s) ---
+GATE GROUNDPRELINK [shard 0/3]
+-- far1-on (406 s)
+-- far1-off (374 s)
+  ok   far1: the page ran (prelink on)
+     garage first: world 2956 ms +3 | stages 0 ms +0 | restore 0 ms +0 | town 141 ms +85 | parking 100 ms +7 | trees 0 ms +0 | ring 124 ms +0 | settle 1137 ms +20 | images 7 ms +4 | upload 9 ms +0 | worldCompile 21 ms +87 | frames 82 ms +6 | craft 22 ms +97
+     drawn island-ring:farl:norock [b27461253e7af887] made in world at 2804 ms, 220579 chars
+     drawn island-outer:farl:norock [c2895f38dbab60cf] made in world at 2804 ms, 194084 chars
+     drawn premises-patch-materials-s2|island-twin:farl:nor [1fc498874bc03deb] made in world at 3045 ms, 188899 chars
+     drawn pavement:T759:detail-min:exit:lean [b2a17826f67c7d79] made in world at 2412 ms, 211649 chars
+     drawn island-fine:farl:norock [18bcbfac5068175f] made in world at 2804 ms, 220818 chars
+  ok   1a far1: gamer's rows with the ground pinned (ground far1, preset gamer, build gamer, tier full, pv 20)
+  ok   1a far1: the prelink is on by default under garage first by day (garage first, day)
+  ok   1a far1: the runways' stand-in and the ground's handed (runways true; 4 ground materials at ring lod, far terrain, ground programs, water, premises made; the warm lists' island-fine, island-outer, premises-patch)
+  ok   1b far1: the flight draws ground programs (5, 0 ground meshes never keyed)
+  ok   1b far1: every ground program the flight draws was handed to the driver in the 'world' step
+  ok   1d far1: the hand-over's keys and light set are worldCompile's (same true; ground 2.2.1.1 / 2.0.0 env fog / 2.2.1.1 / 2.0.0 env fog; runways 2.2.1.1 / 2.0.0 env fog / 2.2.1.1 / 2.0.0 env fog)
+  ok   far1: the page ran (?groundprelink=0)
+  ok   1a far1 ?groundprelink=0: gamer's rows with the ground pinned (ground far1, preset gamer, build gamer, tier full, pv 20)
+  ok   3 far1 ?groundprelink=0: nothing handed early (off (?groundprelink=0))
+  ok   3 far1 SELFTEST: the same row on today's order goes red (island-ring:farl:norock in town, island-outer:farl:norock in town, premises-patch-materials-s2|island-twin:farl:nor in town, pavement:T759:detail-min:exit:lean in town, island-fine:farl:norock in worldCompile)
+  ok   2 far1: the same ground programs drawn as today, keys and texts (5 / 5)
+  ok   1c far1: no wasted ground link (5 programs held by the ground's materials, 5 today)
+GATE GROUNDPRELINK: PASS
+[stderr]
+SHARD 0/3: 1 of 3 heavy jobs
+--- shard 1/3 (681.0 s) ---
+GATE GROUNDPRELINK [shard 1/3]
+-- v2c-on (331 s)
+-- v2c-off (350 s)
+  ok   v2c: the page ran (prelink on)
+     garage first: world 2956 ms +3 | stages 0 ms +0 | restore 0 ms +0 | town 141 ms +85 | parking 100 ms +7 | trees 0 ms +0 | ring 124 ms +0 | settle 1137 ms +20 | images 7 ms +4 | upload 9 ms +0 | worldCompile 21 ms +87 | frames 82 ms +6 | craft 22 ms +97
+     drawn island-ring:gs-v2s2:norock:v2s2 [3777f3f8ab6483f7] made in world at 2804 ms, 141164 chars
+     drawn island-outer:gs-v2s2:norock:v2s2 [c0b967c48627bafe] made in world at 2804 ms, 114638 chars
+     drawn premises-patch-materials-s2|island-twin:gs-v2s2: [7c3c074c52b69d20] made in world at 3045 ms, 109453 chars
+     drawn pavement:T759:detail-min:exit:lean [b2a17826f67c7d79] made in world at 2412 ms, 211649 chars
+     drawn island-fine:gs-v2s2:norock:v2s2 [caf4dad7cdfd6429] made in world at 2804 ms, 141403 chars
+  ok   1a v2c: gamer's rows with the ground pinned (ground v2c, preset custom, build gamer, tier full, pv 20)
+  ok   1a v2c: the prelink is on by default under garage first by day (garage first, day)
+  ok   1a v2c: the runways' stand-in and the ground's handed (runways true; 4 ground materials at ring lod, far terrain, ground programs, water, premises made; the warm lists' island-fine, island-outer, premises-patch)
+  ok   1b v2c: the flight draws ground programs (5, 0 ground meshes never keyed)
+  ok   1b v2c: every ground program the flight draws was handed to the driver in the 'world' step
+  ok   1d v2c: the hand-over's keys and light set are worldCompile's (same true; ground 2.2.1.1 / 2.0.0 env fog / 2.2.1.1 / 2.0.0 env fog; runways 2.2.1.1 / 2.0.0 env fog / 2.2.1.1 / 2.0.0 env fog)
+  ok   v2c: the page ran (?groundprelink=0)
+  ok   1a v2c ?groundprelink=0: gamer's rows with the ground pinned (ground v2c, preset custom, build gamer, tier full, pv 20)
+  ok   3 v2c ?groundprelink=0: nothing handed early (off (?groundprelink=0))
+  ok   3 v2c SELFTEST: the same row on today's order goes red (island-ring:gs-v2s2:norock:v2s2 in town, island-outer:gs-v2s2:norock:v2s2 in town, premises-patch-materials-s2|island-twin:gs-v2s2: in town, pavement:T759:detail-min:exit:lean in town, island-fine:gs-v2s2:norock:v2s2 in worldCompile)
+  ok   2 v2c: the same ground programs drawn as today, keys and texts (5 / 5)
+  ok   1c v2c: no wasted ground link (5 programs held by the ground's materials, 5 today)
+GATE GROUNDPRELINK: PASS
+[stderr]
+SHARD 1/3: 1 of 3 heavy jobs
+--- shard 2/3 (777.0 s) ---
+GATE GROUNDPRELINK [shard 2/3]
+-- sw-on (365 s)
+-- sw-off (352 s)
+-- night (60 s)
+  ok   5 the page ran, far1 then v2c in the garage (prelink on; ground far1, preset gamer, build gamer, tier full, pv 20, changed to v2c)
+  ok   5 the page ran, far1 then v2c in the garage (?groundprelink=0; ground far1, preset gamer, build gamer, tier full, pv 20, changed to v2c)
+     drawn after the change island-ring:gs-v2s2:norock:v2s2 [3777f3f8ab6483f7] made in after
+     drawn after the change island-outer:gs-v2s2:norock:v2s2 [c0b967c48627bafe] made in after
+     drawn after the change premises-patch-materials-s2|island-twin:gs-v2s2: [7c3c074c52b69d20] made in after
+     drawn after the change pavement:T759:detail-min:exit:lean [b2a17826f67c7d79] made in world
+     drawn after the change island-fine:gs-v2s2:norock:v2s2 [caf4dad7cdfd6429] made in after
+  ok   5 the ground changed in the garage: the same ground programs drawn as today's order with the same change, keys and texts (5 / 5)
+  ok   5 the ground changed in the garage: no program held that today's order does not hold (9 / 9)
+  ok   4 night: the page ran to the 'water' yield
+  ok   4 night: no hand-over (night (sun -11.5 deg: the lamp pool keys the frame); runways false, ground stand-ins 0)
+GATE GROUNDPRELINK: PASS
+[stderr]
+SHARD 2/3: 1 of 3 heavy jobs
+
+== the runner's summary ==
+BOOT      PASS     0.1 s
+HWCOV     PASS     0.2 s
+GFX       PASS     0.9 s
+FRAMECOST FAIL   394.6 s
+ROUNDTRIP FAIL  1556.5 s
+GARAGEFIRST PASS     0.2 s
+GROUNDPRELINK PASS   780.4 s  [3 shards]
+LIGHT     PASS     9.5 s
+COMMITHYGIENE PASS     3.2 s
+total           2745.6 s
+wall            2632.9 s  (jobs 2)
+BATTERY: FAIL — never deliver red.
+
+steps:
+build p7 1a2af77a5ba590049b5f991bfcb43c7bd290be05 2026-12-23T21:21:21Z
+### gates tree p7 1a2af77a5ba590049b5f991bfcb43c7bd290be05 start 2026-12-23T21:21:26Z loadavg 1.43 1.71 1.73 free 14G :: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=GROUNDPRELINK,GARAGEFIRST,BOOT,ROUNDTRIP,FRAMECOST,LIGHT,GFX,HWCOV,COMMITHYGIENE
+### gates end 2026-12-23T22:05:19Z exit 1
