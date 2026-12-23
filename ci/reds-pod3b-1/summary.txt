@@ -1,0 +1,17 @@
+reds-pod3b-1 (a probe, not a gate run: no GATE lines); its output word for word:
+(run.txt, then each state_*.txt)
+HEAD 7187fb26cceecf366ec325eaeb5ec5a49afb3424
+build asis exit 0
+bless asis exit 0
+mass: 168.7
+o540 put back to 176
+build o540_176 exit 0
+bless o540_176 exit 0
+cub      committed 7d2ac616:144517 c8320aa1:10201 | as is 7d2ac616:144517 c8320aa1:10201 | o540 176 7d2ac616:144517 c8320aa1:10201
+jodel    committed 80501d88:171286 7fc5c51e:10185 | as is 80501d88:171286 7fc5c51e:10185 | o540 176 80501d88:171286 7fc5c51e:10185
+c172     committed 754c169f:176538 2afa096:10242 | as is 754c169f:176538 2afa096:10242 | o540 176 754c169f:176538 2afa096:10242
+floats   committed c3cf46f1:181090 eacab22e:9943 | as is eb71960f:180770 7bf6359a:9942 | o540 176 c3cf46f1:181090 eacab22e:9943
+twinf    committed 5dbc2296:160698 3359bf8b:9926 | as is 5dbc2296:160698 3359bf8b:9926 | o540 176 5dbc2296:160698 3359bf8b:9926
+metal    committed 754c169f:176538 2afa096:10242 | as is 754c169f:176538 2afa096:10242 | o540 176 754c169f:176538 2afa096:10242
+note     committed undefined undefined | as is - | o540 176 -
+END 0
