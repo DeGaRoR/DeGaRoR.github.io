@@ -2057,6 +2057,18 @@ function flyWorld(f, F) {
   if (Array.isArray(f.circuit)) o.circuit = W(f.circuit);
   if (f.side === 1 || f.side === -1) o.side = f.side;
   if (f.terrainOk === true) o.terrainOk = true;
+  // WS-546: each END's approach as set in the record - aim (m past the threshold), faf (m out: the base point), ga (a heading in deg, or a
+  // point [x, z] in the premises frame, handed over in the world's); the slope is the end's kit.papiGs (one stored value)
+  if (Array.isArray(f.ends)) o.ends = [0, 1].map(k => {
+    const e = f.ends[k];
+    if (!e || typeof e !== 'object') return null;
+    const r = {};
+    if (isFinite(+e.aim) && e.aim !== null && e.aim !== '') r.aim = +e.aim;
+    if (isFinite(+e.faf) && e.faf !== null && e.faf !== '') r.faf = +e.faf;
+    if (Array.isArray(e.ga) && isFinite(+e.ga[0]) && isFinite(+e.ga[1])) { const w = F.toWorld(+e.ga[0], +e.ga[1]); r.ga = [+w[0].toFixed(2), +w[1].toFixed(2)]; }
+    else if (e.ga !== null && e.ga !== undefined && isFinite(+e.ga)) r.ga = +e.ga;
+    return Object.keys(r).length ? r : null;
+  });
   return o;
 }
 function runwayAerodrome(r, F, elev, flats, hAt, gradedRoads) {
