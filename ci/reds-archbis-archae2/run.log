@@ -1,0 +1,12 @@
+== run 1 (2026-12-23T06:31:45Z) by HELPER-D: GOODS=4dc7bebc2a23dd834ac0ae6831baf4ef40b46e0c 05f95aa76c92813c1acbd5a3e120e4bbaf1d20a3 9b9caf0a5bd1cd6fa0a3d89d8a6f7830daf5d84e 9ded1303f9166231d56aa981faf673279fb74271 BAD=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start 2026-12-23T06:31:45Z HEAD 4a1ac4c74807df0f513235d2e7033d0d99e9d92d
+PROBE: ARCH=archaeopteryx NAME=Archaeopteryx-alike bash /tmp/reds-bis/p_arch.sh
+BAD end 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 probe exit 1
+GOOD candidate 4dc7bebc2a23dd834ac0ae6831baf4ef40b46e0c probe exit 0
+== stage 1: first-parent 4dc7bebc2a23dd834ac0ae6831baf4ef40b46e0c..8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+Bisecting: 396 revisions left to test after this (roughly 9 steps)
+[0913813b1daccc38ee94d793819c104b503eacde] BAKE-RETRY (built): index.html, dev.html, sw.js, version.json
+stage 1 first bad: 5433722915d1f9aff5ae630589eec5ac9249ca26 2026-11-15 train L40c: merge origin/claude/ready/archaeopteryx-2
+== stage 2: inside the merge, 01ef8669008e279a861208561b8f2ff68fa1894b..5433722915d1f9aff5ae630589eec5ac9249ca26
+Bisecting: 57 revisions left to test after this (roughly 6 steps)
+[74c3a1fa3025c485ba76c2380ee5103e65efa51a] reprojection: the card back on the drawing, the mast at the back of the wing (not yet gated)

@@ -1,0 +1,24 @@
+# bad: [8dec759d69ab53a0ca2d5745bd10ef3e4429c302] Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off swing, * Pilot; tools only)
+# good: [4dc7bebc2a23dd834ac0ae6831baf4ef40b46e0c] The drafting table for every session; perf_study judges take-off and landing at +-10 % (a report)
+git bisect start '--first-parent' '8dec759d69ab53a0ca2d5745bd10ef3e4429c302' '4dc7bebc2a23dd834ac0ae6831baf4ef40b46e0c'
+# bad: [0913813b1daccc38ee94d793819c104b503eacde] BAKE-RETRY (built): index.html, dev.html, sw.js, version.json
+git bisect bad 0913813b1daccc38ee94d793819c104b503eacde
+# bad: [cf95faa2d488ad296b58c4a5b7364256209f724b] train L40K: merge origin/claude/ready/story-7
+git bisect bad cf95faa2d488ad296b58c4a5b7364256209f724b
+# bad: [73036f8ed6249dde5bd2f787aa7791727110c75f] MOUNTAIN-VEG (built): flight_core.js, index.html, dev.html, sw.js, version.json
+git bisect bad 73036f8ed6249dde5bd2f787aa7791727110c75f
+# bad: [f1cb81f9e50613b172ed1f3b4072be8f40c36945] train L40d: merge origin/claude/ready/real-canon
+git bisect bad f1cb81f9e50613b172ed1f3b4072be8f40c36945
+# good: [42a24a8912a489a624567c5d055b6eea5dd3fa01] train L40a: merge origin/claude/ready/world-colour-once
+git bisect good 42a24a8912a489a624567c5d055b6eea5dd3fa01
+# bad: [ae34dddff05e517da33c5e245ae01d0b0c5a1a37] train L40c: merge origin/claude/ready/floatletters-repin
+git bisect bad ae34dddff05e517da33c5e245ae01d0b0c5a1a37
+# good: [71af36d56195f8fcf8b70b483e783681eec8639d] train L40c: merge origin/claude/ready/stand-pad
+git bisect good 71af36d56195f8fcf8b70b483e783681eec8639d
+# good: [01ef8669008e279a861208561b8f2ff68fa1894b] train L40c: merge origin/claude/ready/chooser-alikes-onfleet3
+git bisect good 01ef8669008e279a861208561b8f2ff68fa1894b
+# bad: [3d49fda214e052b515a870369f1a5ab4906c8b63] train L40c: merge origin/claude/ready/pilot-unify-2
+git bisect bad 3d49fda214e052b515a870369f1a5ab4906c8b63
+# bad: [5433722915d1f9aff5ae630589eec5ac9249ca26] train L40c: merge origin/claude/ready/archaeopteryx-2
+git bisect bad 5433722915d1f9aff5ae630589eec5ac9249ca26
+# first bad commit: [5433722915d1f9aff5ae630589eec5ac9249ca26] train L40c: merge origin/claude/ready/archaeopteryx-2

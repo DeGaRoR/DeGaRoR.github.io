@@ -1,0 +1,10 @@
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 28 revisions left to test after this (roughly 5 steps)
+[520f9bea292ae5a751576398df4eb07583f0d5c6] gear: the single wheel, the wingtip skid, the nose skid (built)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 14 revisions left to test after this (roughly 4 steps)
+[d3fac2961d0e4eef331a6594030bef11d7b8bd1a] hub: the centre section swallows the rod (built)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 7 revisions left to test after this (roughly 3 steps)
+[5c0e62910fb04a773f72cb2b8de446be1b44860d] archaeopteryx card: on its monowheel, the faired nose skid, the wingtip skids and the hub
+running 'bash' '/tmp/reds-bis/step.sh'

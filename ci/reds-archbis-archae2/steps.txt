@@ -1,0 +1,15 @@
+8dec759d6 exit 1 | 2026-12-22 Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off swing, * Pilot; tools only)
+4dc7bebc2 exit 0 | 2026-11-12 The drafting table for every session; perf_study judges take-off and landing at +-10 % (a report)
+0913813b1 exit 1 | 2026-12-03 BAKE-RETRY (built): index.html, dev.html, sw.js, version.json
+cf95faa2d exit 1 | 2026-11-23 train L40K: merge origin/claude/ready/story-7
+73036f8ed exit 1 | 2026-11-17 MOUNTAIN-VEG (built): flight_core.js, index.html, dev.html, sw.js, version.json
+f1cb81f9e exit 1 | 2026-11-15 train L40d: merge origin/claude/ready/real-canon
+42a24a891 exit 0 | 2026-11-13 train L40a: merge origin/claude/ready/world-colour-once
+ae34dddff exit 1 | 2026-11-15 train L40c: merge origin/claude/ready/floatletters-repin
+71af36d56 exit 0 | 2026-11-15 train L40c: merge origin/claude/ready/stand-pad
+01ef86690 exit 0 | 2026-11-15 train L40c: merge origin/claude/ready/chooser-alikes-onfleet3
+3d49fda21 exit 1 | 2026-11-15 train L40c: merge origin/claude/ready/pilot-unify-2
+543372291 exit 1 | 2026-11-15 train L40c: merge origin/claude/ready/archaeopteryx-2
+74c3a1fa3 exit 1 | 2026-11-12 reprojection: the card back on the drawing, the mast at the back of the wing (not yet gated)
+520f9bea2 exit 0 | 2026-11-11 gear: the single wheel, the wingtip skid, the nose skid (built)
+d3fac2961 exit 0 | 2026-11-11 hub: the centre section swallows the rod (built)

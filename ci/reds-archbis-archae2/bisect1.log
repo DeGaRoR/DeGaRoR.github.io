@@ -1,0 +1,160 @@
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 198 revisions left to test after this (roughly 8 steps)
+[cf95faa2d488ad296b58c4a5b7364256209f724b] train L40K: merge origin/claude/ready/story-7
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 98 revisions left to test after this (roughly 7 steps)
+[73036f8ed6249dde5bd2f787aa7791727110c75f] MOUNTAIN-VEG (built): flight_core.js, index.html, dev.html, sw.js, version.json
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 49 revisions left to test after this (roughly 6 steps)
+[f1cb81f9e50613b172ed1f3b4072be8f40c36945] train L40d: merge origin/claude/ready/real-canon
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 24 revisions left to test after this (roughly 5 steps)
+[42a24a8912a489a624567c5d055b6eea5dd3fa01] train L40a: merge origin/claude/ready/world-colour-once
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 12 revisions left to test after this (roughly 4 steps)
+[ae34dddff05e517da33c5e245ae01d0b0c5a1a37] train L40c: merge origin/claude/ready/floatletters-repin
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 5 revisions left to test after this (roughly 3 steps)
+[71af36d56195f8fcf8b70b483e783681eec8639d] train L40c: merge origin/claude/ready/stand-pad
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 2 revisions left to test after this (roughly 2 steps)
+[01ef8669008e279a861208561b8f2ff68fa1894b] train L40c: merge origin/claude/ready/chooser-alikes-onfleet3
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 1 step)
+[3d49fda214e052b515a870369f1a5ab4906c8b63] train L40c: merge origin/claude/ready/pilot-unify-2
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[5433722915d1f9aff5ae630589eec5ac9249ca26] train L40c: merge origin/claude/ready/archaeopteryx-2
+running 'bash' '/tmp/reds-bis/step.sh'
+5433722915d1f9aff5ae630589eec5ac9249ca26 is the first bad commit
+commit 5433722915d1f9aff5ae630589eec5ac9249ca26
+Merge: 01ef866900 eeae3944d4
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Sun Nov 15 00:18:34 2026 +0100
+
+    train L40c: merge origin/claude/ready/archaeopteryx-2
+    
+    # Conflicts:
+    #       flyDiy/HANDOVER.md
+    #       flyDiy/dev.html
+    #       flyDiy/index.html
+    #       flyDiy/sw.js
+    #       flyDiy/tools/flight_core.js
+    #       flyDiy/version.json
+
+ flyDiy/HANDOVER.md                                 |   470 +
+ flyDiy/builds/archaeopteryx_2026-11-10.json        |     1 +
+ flyDiy/builds/ls4_2026-11-13.json                  |     1 +
+ flyDiy/career_core.b0e6c2d5.js                     |  8617 -----
+ flyDiy/career_core.eb8918f7.js                     |  8621 +++++
+ flyDiy/dev.html                                    |    93 +-
+ flyDiy/futureDesigns/archaeopteryx/CONFIG_STUDY.md |   220 +
+ flyDiy/futureDesigns/archaeopteryx/STUDY.md        |   263 +
+ flyDiy/futureDesigns/archaeopteryx/WEIGHT_STUDY.md |   277 +
+ flyDiy/futureDesigns/archaeopteryx/probe_drag.js   |    33 +
+ flyDiy/futureDesigns/archaeopteryx/probe_ladder.js |    57 +
+ .../archaeopteryx/weight_proto/REPLY_TO_A0_rod.md  |    64 +
+ .../archaeopteryx/weight_proto/bench_wing.js       |    34 +
+ .../weight_proto/dtube_prototype.patch             |    49 +
+ .../weight_proto/rodlight_prototype.patch          |   118 +
+ flyDiy/index.html                                  |  3384 +-
+ flyDiy/src/core/26_hangar_fit.js                   |     4 +-
+ flyDiy/src/core/29_obstacles.js                    |     2 +-
+ flyDiy/src/core/30_solver.js                       |    20 +-
+ flyDiy/src/core/32_hydro.js                        |     5 +-
+ flyDiy/src/core/39b_servos.js                      |     9 +-
+ flyDiy/src/core/60_gen_spec.js                     |   310 +-
+ flyDiy/src/core/60c_gen_energy.js                  |    10 +-
+ flyDiy/src/core/61_gen_frame.js                    |   419 +-
+ flyDiy/src/core/62_gen_aero.js                     |    30 +-
+ flyDiy/src/core/63_gen_wing.js                     |    41 +
+ flyDiy/src/core/64_gen_build.js                    |     2 +-
+ flyDiy/src/core/65_gen_loadtest.js                 |     6 +-
+ flyDiy/src/core/66_gen_cert.js                     |    39 +-
+ flyDiy/src/core/79b_tech.js                        |    16 +-
+ flyDiy/src/core/90_node_exports.js                 |     2 +-
+ flyDiy/src/viewer/aeroskin.js                      |     9 +
+ flyDiy/src/viewer/audio/space_config.js            |     3 +-
+ flyDiy/src/viewer/dmg_members.js                   |     2 +-
+ flyDiy/src/viewer/wing_struct.js                   |     6 +
+ flyDiy/sw.js                                       |     4 +-
+ flyDiy/tools/QUICKSHOT.md                          |     2 +
+ flyDiy/tools/REF_MATCH.md                          |    29 +
+ flyDiy/tools/_cage_brace.js                        |     8 +-
+ flyDiy/tools/_cage_cowl.js                         |    20 +-
+ flyDiy/tools/_cage_design.js                       |   318 +-
+ flyDiy/tools/_cage_energy.js                       |     3 +
+ flyDiy/tools/_cage_eng.js                          |    39 +-
+ flyDiy/tools/_cage_fin.js                          |    22 +-
+ flyDiy/tools/_cage_gear.js                         |   146 +-
+ flyDiy/tools/_cage_gen.js                          |    75 +-
+ flyDiy/tools/_cage_join.js                         |    82 +-
+ flyDiy/tools/_cage_page5.js                        |    47 +-
+ flyDiy/tools/_cage_panel.js                        |    33 +-
+ flyDiy/tools/_cage_parts.js                        |    23 +-
+ flyDiy/tools/_cage_stab.js                         |     2 +-
+ flyDiy/tools/_cage_ui.js                           |    67 +-
+ flyDiy/tools/_cage_wing.js                         |   344 +-
+ flyDiy/tools/_design_check.js                      |     4 +-
+ flyDiy/tools/_engineless_check.js                  |    80 +
+ flyDiy/tools/_gear_gen.js                          |    33 +
+ flyDiy/tools/_gear_page.js                         |    19 +-
+ flyDiy/tools/_hub_check.js                         |    85 +
+ flyDiy/tools/_join_check.js                        |    10 +-
+ flyDiy/tools/_knife_gen.js                         |    27 +-
+ flyDiy/tools/_lightwing_check.js                   |   111 +
+ flyDiy/tools/_monowheel_check.js                   |   224 +
+ flyDiy/tools/_nacelle_check.js                     |   208 +
+ flyDiy/tools/_rodrow_check.js                      |   103 +
+ flyDiy/tools/_tech_check.js                        |    12 +-
+ flyDiy/tools/_ultralight_check.js                  |   151 +
+ flyDiy/tools/fixtures/frames_corpus.json           | 32651 +++++++++++++------
+ flyDiy/tools/flight_core.js                        |  1004 +-
+ flyDiy/tools/quickshot.js                          |    55 +-
+ flyDiy/tools/ref_match/blueprint.py                |   338 +
+ flyDiy/tools/ref_match/bp_fit.py                   |    61 +
+ flyDiy/tools/ref_match/refs/archaeopteryx_bp.json  |   139 +
+ .../ref_match/refs/archaeopteryx_bp/front.png      |   Bin 0 -> 1058 bytes
+ .../tools/ref_match/refs/archaeopteryx_bp/plan.png |   Bin 0 -> 1790 bytes
+ .../tools/ref_match/refs/archaeopteryx_bp/side.png |   Bin 0 -> 872 bytes
+ .../ref_match/refs/archaeopteryx_bp/trace.json     |    18 +
+ flyDiy/tools/ref_match/refs/ls4/born_ls4.js        |    32 +
+ flyDiy/tools/ref_match/refs/ls4/ftest_ls4.js       |    17 +
+ flyDiy/tools/ref_match/refs/ls4/overlay_ls4.py     |    71 +
+ .../tools/ref_match/refs/ls4/prototype_cage.json   |    87 +
+ flyDiy/tools/run_gates.js                          |    18 +
+ flyDiy/tools/test_build.js                         |    11 +-
+ flyDiy/version.json                                |     2 +-
+ 83 files changed, 39552 insertions(+), 20520 deletions(-)
+ create mode 100644 flyDiy/builds/archaeopteryx_2026-11-10.json
+ create mode 100644 flyDiy/builds/ls4_2026-11-13.json
+ delete mode 100644 flyDiy/career_core.b0e6c2d5.js
+ create mode 100644 flyDiy/career_core.eb8918f7.js
+ create mode 100644 flyDiy/futureDesigns/archaeopteryx/CONFIG_STUDY.md
+ create mode 100644 flyDiy/futureDesigns/archaeopteryx/STUDY.md
+ create mode 100644 flyDiy/futureDesigns/archaeopteryx/WEIGHT_STUDY.md
+ create mode 100644 flyDiy/futureDesigns/archaeopteryx/probe_drag.js
+ create mode 100644 flyDiy/futureDesigns/archaeopteryx/probe_ladder.js
+ create mode 100644 flyDiy/futureDesigns/archaeopteryx/weight_proto/REPLY_TO_A0_rod.md
+ create mode 100644 flyDiy/futureDesigns/archaeopteryx/weight_proto/bench_wing.js
+ create mode 100644 flyDiy/futureDesigns/archaeopteryx/weight_proto/dtube_prototype.patch
+ create mode 100644 flyDiy/futureDesigns/archaeopteryx/weight_proto/rodlight_prototype.patch
+ create mode 100644 flyDiy/tools/_engineless_check.js
+ create mode 100644 flyDiy/tools/_hub_check.js
+ create mode 100644 flyDiy/tools/_lightwing_check.js
+ create mode 100644 flyDiy/tools/_monowheel_check.js
+ create mode 100644 flyDiy/tools/_nacelle_check.js
+ create mode 100644 flyDiy/tools/_rodrow_check.js
+ create mode 100644 flyDiy/tools/_ultralight_check.js
+ create mode 100644 flyDiy/tools/ref_match/blueprint.py
+ create mode 100644 flyDiy/tools/ref_match/bp_fit.py
+ create mode 100644 flyDiy/tools/ref_match/refs/archaeopteryx_bp.json
+ create mode 100644 flyDiy/tools/ref_match/refs/archaeopteryx_bp/front.png
+ create mode 100644 flyDiy/tools/ref_match/refs/archaeopteryx_bp/plan.png
+ create mode 100644 flyDiy/tools/ref_match/refs/archaeopteryx_bp/side.png
+ create mode 100644 flyDiy/tools/ref_match/refs/archaeopteryx_bp/trace.json
+ create mode 100644 flyDiy/tools/ref_match/refs/ls4/born_ls4.js
+ create mode 100644 flyDiy/tools/ref_match/refs/ls4/ftest_ls4.js
+ create mode 100644 flyDiy/tools/ref_match/refs/ls4/overlay_ls4.py
+ create mode 100644 flyDiy/tools/ref_match/refs/ls4/prototype_cage.json
+bisect found first bad commit
