@@ -1,9 +1,20 @@
-RUNNING planes-wfafloor-m1
+DONE planes-wfafloor-m1
 HEAD: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 ##### build exit 0 2026-12-23T08:41:07Z
 ##### wingflex exit 1 2026-12-23T08:46:16Z
+##### gates exit 1 2026-12-23T09:04:34Z
 
 GATE lines (gates.log):
+GATE GEN: PASS
+GATE GEN: PASS
+GATE GEN: PASS
+GATE GEN: PASS
+GATE COMMITHYGIENE: PASS
+GATE WINGSTRUCT: PASS
+GATE FLEX: PASS
+GATE FLEX: PASS
+GATE FLEX: PASS
+GATE WINGFLEX: FAIL (1)
 
 wingflex_verbose.txt: KNOWN / FAIL / RED / CLEARED / GATE lines:
 GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
@@ -33,3 +44,10 @@ GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
 GATE WINGFLEX: FAIL (1)
 
 run_gates table:
+──────── summary ────────
+GEN       PASS   401.3 s  [4 shards]
+COMMITHYGIENE PASS     1.2 s
+WINGSTRUCT PASS    15.0 s
+FLEX      PASS   191.4 s  [3 shards]
+WINGFLEX  FAIL   270.9 s
+BATTERY: FAIL — never deliver red.
