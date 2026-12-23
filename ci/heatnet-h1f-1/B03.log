@@ -5,3 +5,18 @@
 [run_gates] 0/12 jobs done · running RECDIVERGE 120 s
 [run_gates] 0/12 jobs done · running RECDIVERGE 150 s
 [run_gates] 0/12 jobs done · running RECDIVERGE 180 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 210 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 240 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 270 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 300 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 330 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 360 s
+[run_gates] 0/12 jobs done · running RECDIVERGE 390 s
+[run_gates] 1/12 jobs done · running MIXLEAD 16 s, AUDIO 16 s
+[run_gates] 2/12 jobs done · running AUDIO 46 s, CLOCKBAKE 11 s
+[run_gates] 2/12 jobs done · running AUDIO 76 s, CLOCKBAKE 41 s
+[run_gates] 2/12 jobs done · running AUDIO 106 s, CLOCKBAKE 71 s
+[run_gates] 2/12 jobs done · running AUDIO 136 s, CLOCKBAKE 101 s
+[run_gates] 2/12 jobs done · running AUDIO 166 s, CLOCKBAKE 131 s
+[run_gates] 2/12 jobs done · running AUDIO 196 s, CLOCKBAKE 161 s
+[run_gates] 2/12 jobs done · running AUDIO 227 s, CLOCKBAKE 191 s
