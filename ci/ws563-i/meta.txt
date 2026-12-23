@@ -3,3 +3,7 @@ ref 6281f90fd7a5ffe7aba82728ba66edae3b8fc1e2 (claude/garage-ws563-probe (not to 
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-23T22:27:38Z
 NOTE: No gates, branch side only. One step per card (so bisect.txt is pushed after each); a failing one does not stop the next; each exit code echoed into its G log. RESTARTED at once by WORKER-6d (its first start wrote a literal exit code into the echo; nothing had run past the build).
+S1-fetch: 2026-12-23T22:27:43Z -> 2026-12-23T22:28:02Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 6281f90fd7a5ffe7aba82728ba66edae3b8fc1e2 && (git worktree remove --force /workspace/wt-ws563-i 2>/dev/null; git worktree add -q --detach /workspace/wt-ws563-i 6281f90fd7a5ffe7aba82728ba66edae3b8fc1e2)
+S2-head: 2026-12-23T22:28:02Z -> 2026-12-23T22:28:02Z exit 0: test "$(git rev-parse HEAD)" = "6281f90fd7a5ffe7aba82728ba66edae3b8fc1e2" && echo "HEAD 6281f90fd7a5ffe7aba82728ba66edae3b8fc1e2, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 6281f90fd7a5ffe7aba82728ba66edae3b8fc1e2, checked
+S3-build: 2026-12-23T22:28:02Z -> 2026-12-23T22:28:05Z exit 0: node flyDiy/tools/build.js
