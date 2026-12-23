@@ -1,6 +1,6 @@
 // GLIDERS (WS-524) repro probe: the game's own glider files (the plane list's, through _load_build's game chain), each
 // launch the page offers, the pilot to the Glider Field (w23). Mirrors app.js towTick / pushTick / winch and GATE TOW / WINCH.
-// node tools/glider_probe.js <ls4|archae> <cartow|winch|push|self> [to=w23] [--T=900] [--trace]
+// node tools/glider_probe.js <ls4|archae> <cartow|winch|push|self> [to=w23] [--T=900] [--trace] [--watch=<beam,..>@<t0>]
 'use strict';
 const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..'), T = __dirname;
@@ -49,7 +49,9 @@ console.log('WING stall AoA ' + (A_ST != null ? (A_ST * 57.3).toFixed(1) : '-') 
 console.log('PLANE ' + plane + ' ' + FILES[plane] + ' mass ' + f(sim.totalM, 0) + ' kg, Vs ' + f(sheet.Vs) + ' m/s, engines ' + (sim.eng ? sim.eng.length : 0) + ', damage ' + (sim.damage ? 'on' : 'n/a') + '; to ' + toId + ' ' + aTo.name + ' (' + aTo.len + ' m ' + (aTo.surf || '') + ', elev ' + f(aTo.elev, 0) + ')');
 
 // the place and the direction (as the page: placeAtLineup on the start field)
-function lineUp(a, x, z, hdg) { sim.reset(0); C.placeAtLineup(sim, a, { x, z, hdg }, W, def.refs); for (let i = 0; i < 120; i++) sim.step(1 / 60); }
+function lineUp(a, x, z, hdg) { sim.reset(0); C.placeAtLineup(sim, a, { x, z, hdg }, W, def.refs); for (let i = 0; i < 120; i++) sim.step(1 / 60); if (typeof watchRest === "function") watchRest(); }
+const WATCH = arg('watch') ? (() => { const [bs, t0] = arg('watch').split('@'); return { b: bs.split(',').map(Number), t0: +t0 || 0, L0: {} }; })() : null;
+const watchRest = () => { if (WATCH) for (const bi of WATCH.b) { const bm = def.beams[bi], A = bm.a ?? bm[0], B = bm.b ?? bm[1]; WATCH.L0[bi] = Math.hypot(sim.p[A*3]-sim.p[B*3], sim.p[A*3+1]-sim.p[B*3+1], sim.p[A*3+2]-sim.p[B*3+2]); } };
 // (the machine sheet handed as pilot_trace and the page do: without it the glider's field choice took a 15:1 stand-in and
 //  found the Glider Field out of reach - * Pilot, 23 Dec)
 let shk = null;
@@ -117,6 +119,9 @@ for (let fr = 0; fr < TMAX * 60; fr++) {
     else hands(line, dt);
   }
   sim.step(dt);
+  // (--watch=<beam>[,<beam>..][@t0]: each member's axial load k (L - L at the lineup) and the controls, every frame from t0 -
+  //  a break's history for Deform: a steady load, a gust, or a ringing)
+  if (WATCH && t >= WATCH.t0 && !(sim.damage && sim.damage().breaks > 0 && t > (WATCH.tEnd ??= t + 0.3))) { const c = sim.ctl || {}; console.log('W ' + f(t, 2) + ' ' + WATCH.b.map(bi => { const bm = def.beams[bi], A = bm.a ?? bm[0], B = bm.b ?? bm[1]; const L = Math.hypot(sim.p[A*3]-sim.p[B*3], sim.p[A*3+1]-sim.p[B*3+1], sim.p[A*3+2]-sim.p[B*3+2]); return bi + ':' + f((bm.k || 0) * (L - WATCH.L0[bi]) / 1000, 3) + 'kN'; }).join(' ') + ' | da ' + f(c.da || 0, 2) + ' de ' + f(c.de || 0, 2) + ' dr ' + f(c.dr || 0, 2) + ' p ' + f(sim.omega ? sim.omega()[0] : 0, 2)); }
   if (line) line.after(dt);
   if (drv) drv.step(dt);
   if (D) { D.step(dt); car.step(dt); }
