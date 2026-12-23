@@ -1,7 +1,8 @@
-RUNNING ws553-a5  PASS 11 / FAIL 3 / NO VERDICT 1 (ENV 1)
+RUNNING ws553-a5  PASS 14 / FAIL 3 / NO VERDICT 0 (ENV 1)
 ws553-a5 (WORKER-2, from A0 Assist on A0's order, for * Garage · phone UI): job file ws553-a5.txt on claude/a0-hp3-jobs f5b2cbc8f. branch = 236ed5573 (claude/ws553-dash-a-r1, on master 30bc6dbc9), built here, then the file's lines in flyDiy/ (panelrules --show/--selftest, roster, digest, --apply, git diff --stat); master = 30bc6dbc9, its committed build (not built)
 first try: the whole list as one line on the branch side was STOPPED by me at 9/45 jobs, on WORKER-2's word (run_gates prints the GATE lines only at the end, so a cut at the cap would lose them all); its log is gates_branch_try1.log, no verdicts taken from it
 rerun on the SAME trees (branch: already built and --applied, not rebuilt or re-applied; master: its committed build), in five lines, each its own process, at most 2 at once (4 cores): node tools/run_gates.js --no-build --jobs=2 --verbose --only=<line>, cap 100 min each; a gate with no GATE line (or cut) ran once more alone --jobs=1, cap 100 min
+branch L3 (FLEET,BENCH,CANDIDATES,DERIVED) could not end in its cap (DERIVED needs ~3-4 h): I stopped it at 10/21 jobs (log gates_branch_L3_cut1.log, no verdicts); on WORKER-2's word FLEET,BENCH,CANDIDATES ran as one line, and DERIVED ran BY SHARD, the gate file run directly (node tools/_derived_check.js --shard=i/18, timeout 2400 s each, one at a time, in tasks of 4-5 shards capped 110 min, a shard with no GATE line once more alone); DERIVED = all 18 shard GATE lines; on master DERIVED runs the same way only if the branch shows any shard not PASS
 two lines at once ran out of memory (OOM kills of node processes in dmesg; OPENORDER was killed twice), so from 10:35 the lines ran one at a time, and every gate killed or without a GATE line in the first lines ran once more alone, nothing else running, --jobs=1, cap 100 min
   L1: OPENORDER
   L2: PANELRULES,PANEL,GPSFACE,DASH,CARDS,PLANELISTS,PLANEFICHE,MEDIA  (master: without PANELRULES, not a gate on master)
@@ -11,7 +12,7 @@ two lines at once ran out of memory (OOM kills of node processes in dmesg; OPENO
 verdicts from each gate's own GATE lines only; columns: gate, branch, master
 
 Every GATE line, branch vs master:
-  OPENORDER     OTHER       not run yet | branch L1: GATE OPENORDER [shard 0/4]: 36 rows / GATE OPENORDER [shard 1/4]: 36 rows / GATE OPENORDER [shard 2/4]: 36 rows / GATE OPENORDER [shard 3/4]: 36 rows  | alone again --jobs=1: GATE OPENORDER: 36 rows [killed in the line: exit code null]  || master L1: not run yet
+  OPENORDER     MOVED       MOVED       | branch moved to WORKER-7 (ws553-a8): skipped here, on A0 Assist's word via WORKER-2 (branch L1 had run first and was killed by out-of-memory: no verdict taken; logs kept)  || master moved to WORKER-7 (ws553-a8): skipped here, on A0 Assist's word via WORKER-2
   PANELRULES    FAIL        ENV         | branch L2: GATE PANELRULES: FAIL (1) in 90.1 s  || master not a gate on master: left out of the master line
   PANEL         PASS        not run yet | branch L2: GATE PANEL: PASS  || master L2: not run yet
   GPSFACE       FAIL        not run yet | branch L2: GATE GPSFACE: FAIL  || master L2: not run yet
@@ -20,10 +21,10 @@ Every GATE line, branch vs master:
   PLANELISTS    PASS        not run yet | branch L2: GATE PLANELISTS: PASS  || master L2: not run yet
   PLANEFICHE    PASS        not run yet | branch L2: GATE PLANEFICHE: PASS  || master L2: not run yet
   MEDIA         PASS        not run yet | branch L2: GATE MEDIA: PASS  || master L2: not run yet
-  FLEET         not run yet not run yet | branch L3: not run yet  || master L3: not run yet
-  BENCH         not run yet not run yet | branch L3: not run yet  || master L3: not run yet
-  CANDIDATES    not run yet not run yet | branch L3: not run yet  || master L3: not run yet
-  DERIVED       not run yet not run yet | branch L3: not run yet  || master L3: not run yet
+  FLEET         PASS        not run yet | branch L3: GATE FLEET: PASS  || master L3: not run yet
+  BENCH         PASS        not run yet | branch L3: GATE BENCH: PASS  || master L3: not run yet
+  CANDIDATES    PASS        not run yet | branch L3: GATE CANDIDATES: PASS  || master L3: not run yet
+  DERIVED       not run yet not run yet | branch by shard (the gate file run directly, timeout 2400 s each): 0/18 shard GATE lines; s0:- s1:- s2:- s3:- s4:- s5:- s6:- s7:- s8:- s9:- s10:- s11:- s12:- s13:- s14:- s15:- s16:- s17:-; not run yet: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]  || master by shard (the gate file run directly, timeout 2400 s each): 0/18 shard GATE lines; s0:- s1:- s2:- s3:- s4:- s5:- s6:- s7:- s8:- s9:- s10:- s11:- s12:- s13:- s14:- s15:- s16:- s17:-; not run yet: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
   JOIN          PASS        not run yet | branch L4: GATE JOIN: PASS  || master L4: not run yet
   JOINPARITY    FAIL        not run yet | branch L4: GATE JOINPARITY: 3 FAIL  || master L4: not run yet
   ENGINEDIALS   PASS        not run yet | branch L4: GATE ENGINEDIALS: PASS  || master L4: not run yet
@@ -38,7 +39,6 @@ Every GATE line, branch vs master:
   COMMITHYGIENE not run yet not run yet | branch L5: not run yet  || master L5: not run yet
 
 the gates that differ:
-  OPENORDER: branch OTHER / master not run yet
   PANEL: branch PASS / master not run yet
   GPSFACE: branch FAIL / master not run yet
   DASH: branch PASS / master not run yet
@@ -46,6 +46,9 @@ the gates that differ:
   PLANELISTS: branch PASS / master not run yet
   PLANEFICHE: branch PASS / master not run yet
   MEDIA: branch PASS / master not run yet
+  FLEET: branch PASS / master not run yet
+  BENCH: branch PASS / master not run yet
+  CANDIDATES: branch PASS / master not run yet
   JOIN: branch PASS / master not run yet
   JOINPARITY: branch FAIL / master not run yet
   ENGINEDIALS: branch PASS / master not run yet
