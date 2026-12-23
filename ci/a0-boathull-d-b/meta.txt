@@ -11,3 +11,5 @@ cmd: bash /tmp/claude-0/s/289104190658/scratchpad/boathull.sh
 card HEAD 9d9311c70, checked (14:34:52)
 out: claude/ci-results-a0-boathull-d-b (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 master HEAD 28eb53644, checked (16:39:33)
+exit: 0
+end: 2026-12-23T18:40:32Z
