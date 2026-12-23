@@ -1,0 +1,3 @@
+start 2026-12-23T13:36:16Z HEAD 889ab5534a8fdb31851b1b4fc0aae79e1c0d6f26 nproc 4 node v22.24.0 loadavg 0.75 0.24 0.09
+cmd (from flyDiy/): timeout 3000 node --max-old-space-size=8192 tools/_flytank_check.js --stills ci_out/flytank
+end 2026-12-23T13:51:05Z
