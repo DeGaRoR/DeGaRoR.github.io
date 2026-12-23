@@ -1286,32 +1286,62 @@
  {
   "id": "CARS",
   "line": 21,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CARS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "NAVAID",
   "line": 21,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE NAVAID: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ASSETBUDGET",
   "line": 21,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ASSETBUDGET: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ANIMALS",
   "line": 21,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ANIMALS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ANIMOTION",
   "line": 21,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ANIMOTION: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CHARS",
   "line": 21,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CHARS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CABIN",

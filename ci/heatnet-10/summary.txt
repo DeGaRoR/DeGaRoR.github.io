@@ -1,4 +1,4 @@
-COUNTS 108 PASS / 11 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 323 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 114 PASS / 11 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 317 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -306,12 +306,18 @@ TOTEM            line20  PASS
     GATE TOTEM: PASS
 SCENERY          line20  PASS
     GATE SCENERY: PASS
-CARS             line21  PENDING
-NAVAID           line21  PENDING
-ASSETBUDGET      line21  PENDING
-ANIMALS          line21  PENDING
-ANIMOTION        line21  PENDING
-CHARS            line21  PENDING
+CARS             line21  PASS
+    GATE CARS: PASS
+NAVAID           line21  PASS
+    GATE NAVAID: PASS
+ASSETBUDGET      line21  PASS
+    GATE ASSETBUDGET: PASS
+ANIMALS          line21  PASS
+    GATE ANIMALS: PASS
+ANIMOTION        line21  PASS
+    GATE ANIMOTION: PASS
+CHARS            line21  PASS
+    GATE CHARS: PASS
 CABIN            line22  PENDING
 SEATS            line22  PENDING
 TREES            line22  PENDING
