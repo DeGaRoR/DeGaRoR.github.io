@@ -5,6 +5,8 @@ part1 START 2026-12-23T12:21:43Z
 part1 rc=1 END 2026-12-23T13:39:24Z
 copy rc=0 (APSMOOTH line in copy: timeout: 10800_000)
 part2 START 2026-12-23T13:39:24Z
+part2 rc=1 END 2026-12-23T14:08:39Z
+ALL END
 nproc: 4
 node: v22.24.0
 commands (flyDiy/ of a new worktree):
