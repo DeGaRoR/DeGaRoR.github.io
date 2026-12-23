@@ -67,3 +67,58 @@ GATE SMALLFAR: PASS
   road                 45     2965201     2159100   14066aee7e6ffd3a   14066aee7e6ffd3a
   the world step by family, the page's thread, node ms (inline -> worker): patch 31259 -> 8563, strips 49003 -> 42347, roads 27420 -> 8436, paved 7626 -> 59, other 24131 -> 22648
 GATE PATCHWORKER: PASS
+[run_gates] 11/12 jobs done · running COMPSTEPS 230 s
+[run_gates] 11/12 jobs done · running COMPSTEPS 260 s
+[run_gates] 11/12 jobs done · running COMPSTEPS 290 s
+[run_gates] 11/12 jobs done · running COMPSTEPS 320 s
+[run_gates] 11/12 jobs done · running COMPSTEPS 350 s
+[run_gates] 11/12 jobs done · running COMPSTEPS 380 s
+[run_gates] 11/12 jobs done · running COMPSTEPS 410 s
+[run_gates] 11/12 jobs done · running COMPSTEPS 440 s
+[run_gates] 11/12 jobs done · running COMPSTEPS 470 s
+=== COMPSTEPS ===
+4. REPORT (node ms): inline, the one task 10081.1 ms | in steps: 572 steps, 10695 ms in all, the longest 366 ms (a site), 146 over 20 ms, 33 over 50 ms
+   by label (n, sum, longest): a site 153 / 2084 / 366 | the roads 1 / 266 / 266 | a station 6 / 973 / 205 | the shelves 1 / 175 / 175 | the swap 1 / 160 / 160 | a wood 209 / 4953 / 75 | plots 186 / 1952 / 57 | the renderer (make) 1 / 23 / 23 | the overlay 1 / 19 / 19 | the runways 1 / 18 / 18 | the built links 7 / 63 / 18 | the records 1 / 6 / 6 | the placement 1 / 0 / 0 | the links 1 / 0 / 0 | the wood 1 / 0 / 0 | the parks 1 / 0 / 0
+GATE COMPSTEPS: PASS
+=== GARAGEFIRST ===
+  ok   WS-451b its garage is the studio by default; the player's own choice (the pref, MENU > View) wins
+  ok   WS-451c its world is HELD at the arm - nothing built behind the garage - and Go begins and joins it (the roll-out's path, 1-38)
+GATE GARAGEFIRST: PASS
+=== STAND ===
+  ok   4 every cell lookup is by cellKey
+  ok   4 a block's InstancedMesh is made empty and handed its buffer
+GATE STAND: PASS
+=== ROLLANIM ===
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  941 checks
+GATE ROLLANIM: PASS
+=== ROLLSND ===
+    a turboprop (the metal Cessna on a PT6A-114A) start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 250 rpm, idle 1900, the roll's 0.14 throttle 1900 rpm)
+  20 / 20 mutations caught; 94.6 s
+GATE ROLLSND: PASS
+=== PWA ===
+38 checks ok
+GATE PWA: PASS
+=== WINGSMITH ===
+  caught the player's save key renamed
+  selftest: 6 of 6 caught
+GATE WINGSMITH: PASS
+
+──────── summary ────────
+STRIPWORKER FAIL   731.2 s
+ROADLOD   PASS     0.5 s
+SMALLFAR  PASS     0.1 s
+STRIPINC  FAIL   266.1 s
+PATCHWORKER PASS   532.0 s
+COMPSTEPS PASS   495.4 s
+GARAGEFIRST PASS     0.2 s
+STAND     PASS     0.1 s
+ROLLANIM  PASS    47.0 s
+ROLLSND   PASS    95.0 s
+PWA       PASS     0.5 s
+WINGSMITH PASS     0.4 s
+total           2168.5 s
+wall            1226.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+### B17 END 2026-12-23T23:43:10Z rc=1

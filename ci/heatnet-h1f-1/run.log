@@ -4182,3 +4182,127 @@ wall            3321.4 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ### B16 END 2026-12-23T23:22:41Z rc=1
+### B17 2026-12-23T23:22:43Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=STRIPWORKER,ROADLOD,SMALLFAR,STRIPINC,PATCHWORKER,COMPSTEPS,GARAGEFIRST,STAND,ROLLANIM,ROLLSND,PWA,WINGSMITH
+[run_gates] 0/12 jobs done · running STRIPWORKER 30 s, STRIPINC 30 s
+[run_gates] 0/12 jobs done · running STRIPWORKER 60 s, STRIPINC 60 s
+[run_gates] 0/12 jobs done · running STRIPWORKER 90 s, STRIPINC 90 s
+[run_gates] 0/12 jobs done · running STRIPWORKER 120 s, STRIPINC 120 s
+[run_gates] 0/12 jobs done · running STRIPWORKER 150 s, STRIPINC 150 s
+[run_gates] 0/12 jobs done · running STRIPWORKER 180 s, STRIPINC 180 s
+[run_gates] 0/12 jobs done · running STRIPWORKER 210 s, STRIPINC 210 s
+[run_gates] 0/12 jobs done · running STRIPWORKER 240 s, STRIPINC 240 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 270 s, PATCHWORKER 4 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 300 s, PATCHWORKER 34 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 330 s, PATCHWORKER 64 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 360 s, PATCHWORKER 94 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 390 s, PATCHWORKER 124 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 420 s, PATCHWORKER 154 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 450 s, PATCHWORKER 184 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 480 s, PATCHWORKER 214 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 510 s, PATCHWORKER 244 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 540 s, PATCHWORKER 274 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 571 s, PATCHWORKER 304 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 601 s, PATCHWORKER 334 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 631 s, PATCHWORKER 364 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 661 s, PATCHWORKER 394 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 691 s, PATCHWORKER 424 s
+[run_gates] 1/12 jobs done · running STRIPWORKER 721 s, PATCHWORKER 455 s
+=== STRIPWORKER ===
+GATE STRIPWORKER
+THE LOAD (?stripw=1) - the page booted in 318 s (build 1a391d645a42)
+1. asked 27 (asked), stood from the worker 27, built on the page 0, missed 0; the worker 39252 ms; strips of the island 27
+2. compared 27 strips, 5363400 vertices: 27 equal byte for byte
+2b. the stand-in: aPav,aPavId,aPavT,normal,position | receiveShadow true | morph 0; the scene draws 45 meshes on its material: 45 x aPav,aPavId,aPavT,normal,position | receiveShadow true | morph 0
+2c. island-ring [island-ring:farl:norock] text 3d19d1f6f2a2 (127864 chars): normal,position,uv | receiveShadow true | morph 0; drawn 1: 1 x normal,position,uv | receiveShadow true | morph 0; their own attributes: - (the stand-in: -)
+2c. island-fine [island-fine:farl:norock] text 404d69650331 (128103 chars): normal,position,uv | receiveShadow true | morph 0; drawn 83: 83 x normal,position,uv | receiveShadow true | morph 0; their own attributes: aCoarse,aCoarseN (the stand-in: aCoarse,aCoarseN)
+2c. island-outer [island-outer:farl:norock] text 546fd579cd07 (109288 chars): normal,position,uv | receiveShadow true | morph 0; drawn 16: 16 x normal,position,uv | receiveShadow true | morph 0; their own attributes: - (the stand-in: -)
+2c. premises-patch [premises-patch-materials-s2|island-twin:farl:norock] text eaa37c445e07 (106947 chars): normal,position,uv | receiveShadow true | morph 0; drawn 291: 291 x normal,position,uv | receiveShadow true | morph 0; their own attributes: aPav (the stand-in: -)
+2c. drawn ground-family meshes whose key no stand-in carries: none
+3. the ground held soft (scales {"20":1.3,"21":1,"22":0.9}): 27 strips asked again, 5 differ from the boot's rung
+CHILD load ended: exit code null, signal SIGKILL
+NEAR FIRST (?nearfirst=1, held) - the page booted in 263 s (build 1a391d645a42)
+5. asked 27 (asked), stood coarse at the load 27, refined at the load 0 (the strip the aeroplane stands on, if any); at the end of the loading 27 landed, 0 still coarse
+6. landed 27, lost 0, asked again 0; compared 27 strips, 5363400 vertices: 27 equal byte for byte
+7b. the far rule (pavlod auto, lazy; auto 5000 m, far 5000 m): 22 strips held coarse past 4500 m with their refined forms kept; the nearest, HOME at 179 m, refined
+7. the end state: 27 strip meshes, 0 merged, 5 on their refined vertices; 27 landings, 1235 ms in all, the longest 283.7 ms (w2) on this machine
+7c. the far strips set full (from auto): 27 of 27 on their refined vertices, 0 still coarse (1 world ticks, 22 swaps back, mode full, err -)
+CHILD near: PASS
+GATE STRIPWORKER: FAIL
+(exit code 1)
+[run_gates] 2/12 jobs done · running PATCHWORKER 485 s, COMPSTEPS 19 s
+[run_gates] 2/12 jobs done · running PATCHWORKER 515 s, COMPSTEPS 50 s
+[run_gates] 3/12 jobs done · running COMPSTEPS 80 s, ROLLSND 13 s
+[run_gates] 3/12 jobs done · running COMPSTEPS 110 s, ROLLSND 43 s
+[run_gates] 3/12 jobs done · running COMPSTEPS 140 s, ROLLSND 73 s
+[run_gates] 4/12 jobs done · running COMPSTEPS 170 s, ROLLANIM 8 s
+[run_gates] 4/12 jobs done · running COMPSTEPS 200 s, ROLLANIM 38 s
+=== ROADLOD ===
+PASS 6e. an on tick reads no clock (timing false, 0 performance.now() over 32 ticks)
+PASS 6f. the throttle counts frames: every 15 ticks, 2 ticks ran of 32 (the eye 50 m on each)
+GATE ROADLOD: PASS
+=== SMALLFAR ===
+  ok   6. the dial off, ?smallfar=0 and the editor draw everything
+  ok   7. the surroundings' tick calls it, every 7th frame
+GATE SMALLFAR: PASS
+=== STRIPINC ===
+
+(exit code null)
+=== PATCHWORKER ===
+  road                 45     2965201     2159100   14066aee7e6ffd3a   14066aee7e6ffd3a
+  the world step by family, the page's thread, node ms (inline -> worker): patch 31259 -> 8563, strips 49003 -> 42347, roads 27420 -> 8436, paved 7626 -> 59, other 24131 -> 22648
+GATE PATCHWORKER: PASS
+[run_gates] 11/12 jobs done · running COMPSTEPS 230 s
+[run_gates] 11/12 jobs done · running COMPSTEPS 260 s
+[run_gates] 11/12 jobs done · running COMPSTEPS 290 s
+[run_gates] 11/12 jobs done · running COMPSTEPS 320 s
+[run_gates] 11/12 jobs done · running COMPSTEPS 350 s
+[run_gates] 11/12 jobs done · running COMPSTEPS 380 s
+[run_gates] 11/12 jobs done · running COMPSTEPS 410 s
+[run_gates] 11/12 jobs done · running COMPSTEPS 440 s
+[run_gates] 11/12 jobs done · running COMPSTEPS 470 s
+=== COMPSTEPS ===
+4. REPORT (node ms): inline, the one task 10081.1 ms | in steps: 572 steps, 10695 ms in all, the longest 366 ms (a site), 146 over 20 ms, 33 over 50 ms
+   by label (n, sum, longest): a site 153 / 2084 / 366 | the roads 1 / 266 / 266 | a station 6 / 973 / 205 | the shelves 1 / 175 / 175 | the swap 1 / 160 / 160 | a wood 209 / 4953 / 75 | plots 186 / 1952 / 57 | the renderer (make) 1 / 23 / 23 | the overlay 1 / 19 / 19 | the runways 1 / 18 / 18 | the built links 7 / 63 / 18 | the records 1 / 6 / 6 | the placement 1 / 0 / 0 | the links 1 / 0 / 0 | the wood 1 / 0 / 0 | the parks 1 / 0 / 0
+GATE COMPSTEPS: PASS
+=== GARAGEFIRST ===
+  ok   WS-451b its garage is the studio by default; the player's own choice (the pref, MENU > View) wins
+  ok   WS-451c its world is HELD at the arm - nothing built behind the garage - and Go begins and joins it (the roll-out's path, 1-38)
+GATE GARAGEFIRST: PASS
+=== STAND ===
+  ok   4 every cell lookup is by cellKey
+  ok   4 a block's InstancedMesh is made empty and handed its buffer
+GATE STAND: PASS
+=== ROLLANIM ===
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  941 checks
+GATE ROLLANIM: PASS
+=== ROLLSND ===
+    a turboprop (the metal Cessna on a PT6A-114A) start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 250 rpm, idle 1900, the roll's 0.14 throttle 1900 rpm)
+  20 / 20 mutations caught; 94.6 s
+GATE ROLLSND: PASS
+=== PWA ===
+38 checks ok
+GATE PWA: PASS
+=== WINGSMITH ===
+  caught the player's save key renamed
+  selftest: 6 of 6 caught
+GATE WINGSMITH: PASS
+
+──────── summary ────────
+STRIPWORKER FAIL   731.2 s
+ROADLOD   PASS     0.5 s
+SMALLFAR  PASS     0.1 s
+STRIPINC  FAIL   266.1 s
+PATCHWORKER PASS   532.0 s
+COMPSTEPS PASS   495.4 s
+GARAGEFIRST PASS     0.2 s
+STAND     PASS     0.1 s
+ROLLANIM  PASS    47.0 s
+ROLLSND   PASS    95.0 s
+PWA       PASS     0.5 s
+WINGSMITH PASS     0.4 s
+total           2168.5 s
+wall            1226.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+### B17 END 2026-12-23T23:43:10Z rc=1

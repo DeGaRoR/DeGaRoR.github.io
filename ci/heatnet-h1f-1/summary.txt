@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 169 PASS / 27 FAIL / 1 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 197 of 481 gates, 16 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 176 PASS / 27 FAIL / 1 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 204 of 481 gates, 17 of 44 batches
 
-COUNTS: PASS 169, FAIL 27, NO VERDICT 1, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 176, FAIL 27, NO VERDICT 1, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -420,6 +420,13 @@ ROADLOD                PASS       B17   GATE ROADLOD: PASS
 SMALLFAR               PASS       B17   GATE SMALLFAR: PASS
 STRIPINC               NO VERDICT B17   NO VERDICT (no GATE line)
 PATCHWORKER            PASS       B17   GATE PATCHWORKER: PASS
+COMPSTEPS              PASS       B17   GATE COMPSTEPS: PASS
+GARAGEFIRST            PASS       B17   GATE GARAGEFIRST: PASS
+STAND                  PASS       B17   GATE STAND: PASS
+ROLLANIM               PASS       B17   GATE ROLLANIM: PASS
+ROLLSND                PASS       B17   GATE ROLLSND: PASS
+PWA                    PASS       B17   GATE PWA: PASS
+WINGSMITH              PASS       B17   GATE WINGSMITH: PASS
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'
