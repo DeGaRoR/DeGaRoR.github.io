@@ -107,3 +107,18 @@ GATE RADIALDIV: FAIL (3)
 [run_gates] 10/14 jobs done · running TAXICLEAR/0 112 s, TAXICLEAR/1 99 s
 [run_gates] 10/14 jobs done · running TAXICLEAR/0 142 s, TAXICLEAR/1 129 s
 [run_gates] 10/14 jobs done · running TAXICLEAR/0 172 s, TAXICLEAR/1 159 s
+[run_gates] 10/14 jobs done · running TAXICLEAR/0 202 s, TAXICLEAR/1 189 s
+[run_gates] 10/14 jobs done · running TAXICLEAR/0 232 s, TAXICLEAR/1 219 s
+[run_gates] 11/14 jobs done · running TAXICLEAR/0 262 s, TAXICLEAR/2 11 s
+[run_gates] 12/14 jobs done · running TAXICLEAR/2 41 s, TAXICLEAR/3 23 s
+[run_gates] 12/14 jobs done · running TAXICLEAR/2 71 s, TAXICLEAR/3 53 s
+[run_gates] 12/14 jobs done · running TAXICLEAR/2 101 s, TAXICLEAR/3 83 s
+[run_gates] 12/14 jobs done · running TAXICLEAR/2 131 s, TAXICLEAR/3 113 s
+[run_gates] 12/14 jobs done · running TAXICLEAR/2 161 s, TAXICLEAR/3 143 s
+[run_gates] 12/14 jobs done · running TAXICLEAR/2 191 s, TAXICLEAR/3 173 s
+[run_gates] 12/14 jobs done · running TAXICLEAR/2 221 s, TAXICLEAR/3 203 s
+[run_gates] 12/14 jobs done · running TAXICLEAR/2 251 s, TAXICLEAR/3 233 s
+[run_gates] 12/14 jobs done · running TAXICLEAR/2 281 s, TAXICLEAR/3 263 s
+[run_gates] 13/14 jobs done · running TAXICLEAR/3 293 s
+[run_gates] 13/14 jobs done · running TAXICLEAR/3 323 s
+[run_gates] 13/14 jobs done · running TAXICLEAR/3 353 s
