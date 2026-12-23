@@ -506,3 +506,10 @@ wall            1611.3 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 
 ##### G1 exit 1 (2026-12-23T21:20:06Z)
+
+##### G2 (2026-12-23T21:20:15Z): cd /workspace/wt-size-a && mkdir -p /workspace/worker6/size-a-deform && git -C /workspace/DeGaRoR.github.io fetch -q origin 140c27028e1f770115d20206b4b14a0b86ac9244 && (git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-size-a-deform 2>/dev/null; git -C /workspace/DeGaRoR.github.io worktree add -q --detach /workspace/wt-size-a-deform 140c27028e1f770115d20206b4b14a0b86ac9244) && cd /workspace/wt-size-a-deform && test "$(git rev-parse HEAD)" = 140c27028e1f770115d20206b4b14a0b86ac9244 && echo 'deform HEAD 140c27028e1f770115d20206b4b14a0b86ac9244, checked' && cd flyDiy && { echo 'deform side: 140c27028e1f770115d20206b4b14a0b86ac9244, HEAD checked'; node tools/build.js && node tools/run_gates.js --no-build --verbose --jobs=2 --only=SIZEBAR,UISMOKE,INPUT,SAILPLANE,ARCHETYPES; } > /workspace/worker6/size-a-deform/run_gates.log 2>&1; echo "deform side exit $?"; grep -E '^GATE |nknown' /workspace/worker6/size-a-deform/run_gates.log | sed 's/^/D /'
+deform HEAD 140c27028e1f770115d20206b4b14a0b86ac9244, checked
+deform side exit 2
+D run_gates: unknown gate id(s) in --only: SIZEBAR
+
+##### G2 exit 0 (2026-12-23T21:20:32Z)
