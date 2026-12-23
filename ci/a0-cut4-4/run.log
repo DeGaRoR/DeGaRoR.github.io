@@ -5626,3 +5626,6 @@ total           1585.1 s
 
 BATTERY: PASS
 ## LINE EXIT CODE 0 at 2026-12-23T02:15:02Z
+=================== line-22.log
+$ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
+# UTC start 2026-12-23T02:15:04Z
