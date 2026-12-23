@@ -541,7 +541,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // it reads; GEN_CRASH carries that material's ultimate and its elongation). Read by nothing else.
     {
       const bk = bucketB(bucketOf(cls, mnt), MM), g1 = bk && GG ? GG[bk] : 1;
-      const webK = (opt && opt.web && MM.coverGauged) ? (R.boxWebK == null ? 1 : R.boxWebK) : 1;
+      const webK = (opt && (opt.web || (opt.chord && MM.skinShear)) && MM.coverGauged) ? (R.boxWebK == null ? 1 : R.boxWebK) : 1;   // (WS-524: a composite skin's chordwise stand-ins too)
       const lin = row(MM.lin, cls, tSecM);
       // ...but never under its CLASS's section (lin / rho of the row, ungauged: exactly what the load test judges a
       // class by, 65_gen_loadtest yieldPct): a member billed lighter than its class - a box web billed as skin, the
@@ -621,7 +621,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       // follow the gauge; pass 2 bills at the solved factor.
       const bk = bucketB(bucketOf(cls, mnt), MM);
       const g1 = bk && GG ? GG[bk] : 1;
-      const webK = (opt && opt.web && MM.coverGauged) ? (R.boxWebK == null ? 1 : R.boxWebK) : 1;
+      const webK = (opt && (opt.web || (opt.chord && MM.skinShear)) && MM.coverGauged) ? (R.boxWebK == null ? 1 : R.boxWebK) : 1;   // (WS-524: a composite skin's chordwise stand-ins too)
       // BIPLANE-SIZING (2026-11-09): a member's own MASS factor (opt.massK: a braced spar's relief, a truss plane's box
       // stand-in) - the mass and the bill only; its stiffness, damping and section are the member's as before
       const mKm = (opt && opt.massK > 0) ? opt.massK : 1;
@@ -1289,6 +1289,12 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // compression tubes and drag wires, not spar caps). `standInK` on the row; absent = 1, every row but the ultralight's
   const MWk = genSurfMaterial(S, 'wing', k), SIK = MWk && MWk.standInK > 0 && MWk.standInK < 1 ? MWk.standInK : 1;
   const STAND = SIK < 1 ? { massK: SIK } : undefined;
+  // WS-524 (Deform 23 Dec, A0's go): A COMPOSITE WING'S SHEAR IS ITS SKIN. The wing plan's ribs and drag diagonals stand
+  // in for the shear the moulded skin carries - and the skin is billed (cover). On a row that says so (skinShear: glass,
+  // carbon) they bill as the box's webs do (GEN_RULES.boxWebK); their section stays the class's (bm.A's floor), so the
+  // strength is kept. Measured (W4 deform-w4-ls4mass): the LS4's wing 59 % of its empty (real ~40-45 %), the chordwise
+  // members 49 kg beside 41.5 kg of skin; its empty 292 kg against the real 238
+  const CHORD = { ...(STAND || {}), chord: true };
   const boxCloth = trussHere && !(GEN_SURF_MATERIALS && genSurfMaterial(S, 'wing', k).coverGauged);
   const boxK = R.trussBoxK == null ? 1 : R.trussBoxK;
   const TBOX = boxCloth && boxK !== 1 ? { massK: boxK } : undefined, TWEB = boxCloth && boxK !== 1 ? { web: true, massK: boxK } : null;
@@ -1533,9 +1539,9 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     const cF = [rootF, ...WF], cR = [rootR, ...WR];
     for (let i = 0; i < zs.length; i++) {
       B(cF[i], cF[i + 1], 'wing', 0, 0, 0, SPAR); B(cR[i], cR[i + 1], 'wing', 0, 0, 0, SPAR);   // the spars (BIPLANE-SIZING)
-      B(cF[i + 1], cR[i + 1], 'wing', 0, 0, 0, STAND);         // rib (UL-WING: a stand-in's share on the ultralight row)
+      B(cF[i + 1], cR[i + 1], 'wing', 0, 0, 0, CHORD);         // rib (UL-WING: a stand-in's share on the ultralight row)
       // rule 4 again: the wing plan bay is a quad and gets its diagonals
-      B(cF[i], cR[i + 1], 'wing', 0, 0, 0, STAND); B(cR[i], cF[i + 1], 'wing', 0, 0, 0, STAND);
+      B(cF[i], cR[i + 1], 'wing', 0, 0, 0, CHORD); B(cR[i], cF[i + 1], 'wing', 0, 0, 0, CHORD);
       const zi = i === 0 ? zRoot : zs[i - 1], zo = zs[i];
       cover(1.9 * (zo - zi) * 0.5 * (chordAt(zi) + chordAt(zo)),
             [cF[i], cF[i + 1], cR[i], cR[i + 1]]);
