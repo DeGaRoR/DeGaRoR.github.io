@@ -1,4 +1,4 @@
-ninefl-8 on f66a40914: gates PASS 2 / FAIL 3 / NO VERDICT 1 of 6; probe exit 0; APSMOOTH re-run alone (--jobs=1, 10800 s): RUNNING
+ninefl-8 on f66a40914: gates PASS 2 / FAIL 3 / NO VERDICT 1 of 6; probe exit 0; APSMOOTH re-run alone (--jobs=1, 10800 s): FAIL
 
 == probe ==
 probe exit code: 0
@@ -83,9 +83,16 @@ BATTERY: FAIL — never deliver red.
 note: run_gates' own summary lists APSMOOTH as FAIL; it has no GATE line (ETIMEDOUT after 1800000 ms, exit code null), so here it is NO VERDICT. It was a timeout, not a restart cut, so no --jobs=1 rerun was made (the Pilot's rerun rule covers restart cuts).
 
 == APSMOOTH re-run alone at --jobs=1, timeout 10800 s (the original run: NO VERDICT, ETIMEDOUT after 1800000 ms) ==
-verdict of the re-run: RUNNING
-GATE line word for word: (none)
+verdict of the re-run: FAIL
+GATE line word for word: GATE APSMOOTH: FAIL
+timeout/exit lines word for word:
+(exit code 1)
 FAIL rows word for word:
-(none)
-wall time: (n/a); UTC 2026-12-23T10:00:01Z -> (running); exit code (running)
+  FAIL cub level          HOME,w3: completed, h rms 1.31 m (peak 5), hands da/dr/de 20.55/14.2/9.97 /min, touch 1.05 Vs, go-arounds 0 | before the capture 2.88 s (worst 8.02 m; closing judged), past the plan 0.94 m (<= 10)
+  FAIL jodel level        HOME,HOME: completed, h rms 51.11 m (peak 121.95), hands da/dr/de 3.16/2.37/1.18 /min, touch 1.07 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.96 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+  FAIL c172 level         HOME,w3: completed, h rms 1.32 m (peak 4.99), hands da/dr/de 19.95/42.26/23.67 /min, touch 1.04 Vs, go-arounds 0 | before the capture 1.28 s (worst 7.19 m; closing judged), past the plan 4.5 m (<= 10)
+  FAIL rufus level        HOME,w3: NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0 m (<= 10)
+  FAIL mosquito level     HOME,w3: NOT completed, h rms 23.1 m (peak 111.52), hands da/dr/de 76.5/10.56/5.16 /min, touch -, go-arounds 2 | before the capture 67.9 s (worst 121.9 m; closing judged), past the plan 3.89 m (<= 10), 14.08 s never captured (judged)
+GATE APSMOOTH: FAIL
+wall time: 2605.0 s (run_gates summary); UTC 2026-12-23T10:00:01Z -> 2026-12-23T10:43:26Z; exit code 1
 log: gates_rerun_APSMOOTH.log (labelled re-run; the original run's verdict stays NO VERDICT)
