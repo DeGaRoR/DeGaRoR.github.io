@@ -82,3 +82,24 @@
   shoulderT    budget: held 0, lite 52, rests 31 (+0 in the rest), owed 
   shoulderT    previews 7/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (6.5 s)
   wall cub: 334 s (boot 177 s; slowest rows noseDroop 9 s, dashBack 9 s, halfW 8 s)
+  == metal  boot spec fff949ef96fe7078  chain ok, 17 layers
+  drag budget forced: lite
+  wgSpan       budget: held 0, lite 4, rests 2 (+0 in the rest), owed 
+  wgSpan       previews 6/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (12.8 s)
+  wgChord      budget: held 0, lite 8, rests 4 (+0 in the rest), owed brace fin stab access light energy hinge pod
+  wgChord      previews 6/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) brace(owed) fin(owed) stab(owed) pod(owed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (11.3 s)
+  stSpan       budget: held 0, lite 12, rests 6 (+0 in the rest), owed 
+  stSpan       previews 6/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (10.5 s)
+  s1X          budget: held 0, lite 16, rests 9 (+0 in the rest), owed float fin stab access light hinge pod
+  s1X          previews 7/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) float(owed) fin(owed) stab(owed) pod(owed) ext(always); floor cut again] sliced [access light hinge] in 4 task(s)  (11.8 s)
+  seatH        budget: held 0, lite 20, rests 12 (+0 in the rest), owed light energy
+  seatH        previews 7/4 (deformed 0)  objects 961/961  same  (noise 3)  release: whole (the crew moved in the drag)  (13.1 s)
+  paxLen       budget: held 0, lite 24, rests 14 (+0 in the rest), owed 
+  paxLen       previews 6/4 (deformed 6)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (12.7 s)
+  halfW        budget: held 0, lite 28, rests 16 (+0 in the rest), owed 
+  halfW        previews 6/4 (deformed 6)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (12.3 s)
+  roofY        budget: held 0, lite 32, rests 19 (+0 in the rest), owed 
+  roofY        previews 7/4 (deformed 7)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (12.8 s)
+  noseDroop    budget: held 0, lite 36, rests 22 (+0 in the rest), owed 
+  noseDroop    previews 7/4 (deformed 7)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (12.4 s)
+  rimW         budget: held 0, lite 40, rests 24 (+0 in the rest), owed 
