@@ -239,6 +239,25 @@ function warmThenFrame(useOld) {
     const included = dress && dress(() => craft.visible && edSit.visible && !refSit.visible && bpSit.visible);
     ok(exact && threw && restored && included, '4 probe compile uses cube visibility/layers and restores every field even on failure');
   }
+  // CUBE-LEAN (Perf Lead, SKIN-PROGRAMS, 23 Dec): the cube pass compiles NOT the probe's hidden subjects (the 3080 census:
+  // 22 + 2 skin programs, 3.4 MB of source, keyed with the room's lights alone, for a cube that never draws them) - the
+  // default; ?cubelean=0 the old way; the "craft in probe" test, which draws them there, keeps them. Run from the source.
+  {
+    const lq = (app.match(/\n  const LABQ = k => [^\n]+/) || [''])[0], on = /cubeLean: !LABQ\('cubelean=0'\)/.test(app);
+    const flag = q => vm.runInNewContext(lq + '\n!LABQ(\'cubelean=0\')', { location: { search: q } });
+    ok(!!lq && on && flag('') === true && flag('?cubelean=0') === false && flag('?gfx=gamer&cubelean=1') === true,
+       '4 CUBE-LEAN is the default (LAB.cubeLean = !LABQ(\'cubelean=0\')); ?cubelean=0 turns it off');
+    const csAt = app.indexOf('  function compileSliced(sc, target'), cs = csAt >= 0 ? app.slice(csAt, csAt + 4000) : '';
+    const sel = (cs.match(/\n    let lean = null;\n    if \(LAB\.cubeLean[^\n]+/) || [''])[0];
+    const skip = /if \(lean && lean\.has\(o\)\) \{ LAB\.cubeSkipped\+\+; return; \}/.test(cs) && cs.indexOf('if (lean && lean.has(o))') > cs.indexOf('D(() => sc.traverse(');
+    const node = n => { const o = { n, kids: [] }; o.traverse = f => { f(o); o.kids.forEach(k => k.traverse(f)); }; return o; };
+    const pick = (st) => { const c = Object.assign({ LAB: { cubeLean: true }, envRT: 'cube', target: 'cube', craftInProbe: false }, st);
+      c.craft = node('craft'); c.craft.kids.push(node('skin')); c.edSit = node('cage'); c.refSit = null; c.bpSit = node('bp');
+      return vm.runInNewContext(sel + '\nlean ? lean.size : 0', c); };
+    let r = null; try { r = [pick({}), pick({ craftInProbe: true }), pick({ target: 'frame' }), pick({ LAB: { cubeLean: false } })]; } catch (e) { r = String(e.message); }
+    ok(!!sel && skip && Array.isArray(r) && r[0] === 4 && r[1] === 0 && r[2] === 0 && r[3] === 0,
+       '4 CUBE-LEAN skips the subjects only for the cube target, not with "craft in probe", not for the frame, not with ?cubelean=0', JSON.stringify(r));
+  }
   // the global's name is its own: app.js already had a `const SHADER_WARM` (the warm-launch localStorage key), which
   // shadowed the module inside app.js's scope - the step threw and warmed nothing (the first census after the change)
   const clash = fs.readdirSync(path.join(ROOT, 'src', 'viewer')).filter(f => f.endsWith('.js') && f !== 'shader_warm.js')

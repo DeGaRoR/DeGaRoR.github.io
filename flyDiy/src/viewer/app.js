@@ -264,6 +264,13 @@
   //                  keyed their materials too: 22 skin programs of ~206 KB linked for the cube, 2 ever drawn
   //                  (PERF-TRACE, 22 Nov). With the flag a compile for the cube leaves the probe's hidden subjects out
   //                  (not while the "craft in probe" light test is on, which draws them there).
+  //                  CUBE-LEAN, THE DEFAULT (Perf Lead, SKIN-PROGRAMS, 23 Dec; ?cubelean=0 the old way): the 3080 census
+  //                  (3b, medium) still found them - 22 skin programs at garage/compile + 2 at the first frame, 3.4 MB of
+  //                  fragment source, keyed for the room's lights alone (1 point / 5 spot: the subjects' lamps are hidden
+  //                  with them) - every one from compileSliced under probeCompileDress, the cube pass. compileSliced walks
+  //                  sc.traverse, not traverseVisible, so the dress's hidden subjects were compiled for a cube that never
+  //                  draws them (and cubePlainSwap, a visible walk, never swapped them). Nothing drawn changes; the
+  //                  trip's program binaries lose ~3.4 MB of source against Chrome's 6 MB in-memory program cache.
   //   ?garagewarm=1  FREEZE A (PERF-LEAD's GPU trace, 8 Dec: the first garage frame, 2.27 s, was ONE D3DCompile of 2285 ms - a
   //                  pixel shader's draw-time variant, built by ANGLE at the program's first draw into the frame's target;
   //                  "ready" covers the link, not that). With the flag the boot's compile step ends, under its screen, with a
@@ -305,7 +312,7 @@
   const LAB = { gf: LABQ('boot=garagefirst') || GF_DEFAULT, gfS: { armed: false, running: false, done: false, fast: false, joining: false, warm: !LABQ('gfwarm=0'), bufWarm: !LABQ('gfbuf=0'), cloudEarly: !LABQ('gfcloud=late'), step: null, log: [], passed: {}, waits: {}, t0: 0, ms: 0, revealAt: 0,
       inputAt: -1e9, deadline: 0, restMs: GFN('gfrest', 12), busyMs: GFN('gfbusy', 3), delayMs: GFN('gfdelay', 1500), worstSlice: 0, slices: 0, why: null, err: null },
     coverK: GFN('coverbudget', 0), coverSet: null,   // (?coverbudget=K: see labCoverBudget)
-    noLogs: LABQ('shaderlogs=0'), wcSliced: LABQ('wcsliced=1'), firstUse: LABQ('firstuse=1'), lampsFixed: LABQ('lampsfixed=1'), cubeLean: LABQ('cubelean=1'), cubeSkipped: 0, lateLinks: LABQ('latelinks=1'), lateSkipped: 0,
+    noLogs: LABQ('shaderlogs=0'), wcSliced: LABQ('wcsliced=1'), firstUse: LABQ('firstuse=1'), lampsFixed: LABQ('lampsfixed=1'), cubeLean: !LABQ('cubelean=0'), cubeSkipped: 0, lateLinks: LABQ('latelinks=1'), lateSkipped: 0,
     groundFirst: LABQ('groundfirst=1'), ground: { at: {}, n: 0, keys: [], keysCompile: null, same: null, err: null }, paveFirst: LABQ('pavefirst=1'), pave: { handed: false, at: 0, readyAt: 0, sig: null, sigCompile: null, err: null },
     lateBg: LABQ('latelinks=bg'), bg: { armed: false, revealed: false, revealAt: 0, running: false, done: false, xrayRun: false, startedAt: 0, xrayMs: 0, ms: 0, xrayLinks: 0, scuffLinks: 0, twins: 0, noTwin: 0, err: null } };
   if (LAB.noLogs && renderer.debug) renderer.debug.checkShaderErrors = false;
@@ -25557,7 +25564,8 @@
     if (typeof renderer.compile !== 'function' || typeof renderer.compileAsync !== 'function' || typeof PROG_WARM === 'undefined' || !PROG_WARM.standIn)
       return D(() => fogless && PROG_WARM ? PROG_WARM.fogless(lit || sc, () => compilePass(sc, target, lit)) : compilePass(sc, target, lit));
     const reps = [], seen = new Set(), mats = new Set();
-    // (?cubelean=1: what the reflection cube never shows is not compiled for it - the probe's hidden subjects, whole)
+    // (CUBE-LEAN, default since 23 Dec, ?cubelean=0 the old way: what the reflection cube never shows is not compiled for
+    //  it - the probe's hidden subjects, whole; the "craft in probe" test draws them there, so it keeps them)
     let lean = null;
     if (LAB.cubeLean && envRT && target === envRT && !craftInProbe) { lean = new Set(); for (const r of [craft, edSit, refSit, bpSit]) if (r && r.traverse) r.traverse(x => lean.add(x)); }
     D(() => sc.traverse(o => {
