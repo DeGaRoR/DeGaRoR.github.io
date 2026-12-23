@@ -1,6 +1,7 @@
+[run_gates] 2/13 jobs done · running NAMES 30 s, SPAWNSEAT 6 s
+[run_gates] 6/13 jobs done · running FARSLOTS 7 s, FRAMES 2 s
 === WINDRASTER ===
 GATE WINDRASTER: PASS
-[run_gates] 6/13 jobs done · running NAMES 17 s, FARSLOTS 3 s
 === FARSLOTS ===
 ok   7 checks
 GATE FARSLOTS: PASS
@@ -97,9 +98,8 @@ BALLAST
   30 of 30 checks
 GATE SPITFIX: PASS
 === GFXLOOK ===
-(12 ms)
+(14 ms)
 GATE GFXLOOK: PASS
-[run_gates] 12/13 jobs done · running PLANEFICHE 3 s
 === PLANEFICHE ===
 selftest: 59 of 59 caught
 GATE PLANEFICHE: PASS
@@ -140,7 +140,7 @@ SELFTEST (each break must go red; the kept case must stay green)
   caught 7 the hangar refusal prints its id (7 playerGoTo (locked) prints the id "HOME.2": "HOME.2 is not yours yet")
   green  a real name in a COMMENT (never shown)
   selftest: 28 of 28 as they must be
-(43.2 s)
+(48.5 s)
 GATE NAMES: PASS
 === PRICE ===
 Continental A-65                         11000  real 9500-13000     x1.01  shop overhaul (Aviation Consumer)
@@ -196,19 +196,19 @@ GATE PRICE: PASS
 
 ──────── summary ────────
 WINDRASTER PASS     0.0 s
-FARSLOTS  PASS     7.3 s
-SPAWNSEAT PASS    13.3 s
-DEFAULT   PASS     4.1 s
-PWA       PASS     0.1 s
-LIVERYSTICKERS PASS     3.9 s
-FRAMES    PASS     7.1 s
-SPITFIX   PASS     8.3 s
+FARSLOTS  PASS     9.4 s
+SPAWNSEAT PASS    18.1 s
+DEFAULT   PASS     5.3 s
+PWA       PASS     0.2 s
+LIVERYSTICKERS PASS     4.9 s
+FRAMES    PASS     8.4 s
+SPITFIX   PASS     9.2 s
 GFXLOOK   PASS     0.0 s
-PLANEFICHE PASS     8.8 s
-MISSIONS  PASS    14.7 s
-NAMES     PASS    43.3 s
-PRICE     PASS    14.1 s
-total            125.0 s
-wall              65.4 s  (jobs 2)
+PLANEFICHE PASS    10.4 s
+MISSIONS  PASS     7.7 s
+NAMES     PASS    48.6 s
+PRICE     PASS    16.8 s
+total            139.0 s
+wall              71.1 s  (jobs 2)
 
 BATTERY: PASS
