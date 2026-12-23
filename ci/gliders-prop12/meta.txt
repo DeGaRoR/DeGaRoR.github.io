@@ -1,0 +1,6 @@
+HEAD 8b39c56ef38cca181e8e7872d4247269b1125824
+start 2026-12-23T18:58:25Z
+build: build exit 0, never committed; build 7b5e40ef0c4d
+end 2026-12-23T19:16:54Z
+nproc 4; node v22.23.5
+ref 8b39c56ef = 8b39c56ef38cca181e8e7872d4247269b1125824 (claude/gliders-size-trial; no --sizemap). Built in a throwaway worktree first (build.log), nothing committed; then from flyDiy: cmd.txt, run as sent. Ran beside pl-aero-g1's one-gate rerun, at nice 5.

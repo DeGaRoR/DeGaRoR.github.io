@@ -1,0 +1,83 @@
+== D 0.95 engY -0.29 self HOME rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 2.39 deg, nose 0.46 deg under its rest (-7.9); lift-off 6.37 s at 12.95 m/s
+   6.4 LIFT-OFF 13.0 m/s, 39 m from the start
+END archae self: phase STOPPED, outcome completed; at HOME (567 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing ON  sink 0.38; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED
+WHERE HOME along 566.5 m, across 0.0 m (half-width 22.5)
+  10.0   h 6 V 15.9 vs 2.2 pitch 5 bank -0 aoa 6.2 (40% of stall) V/Vs 1.38 q -3.8 nz 1.00 de -0.06 thr 1.00 t
+  15.0   h 19 V 16.5 vs 2.4 pitch 6 bank 0 aoa 6.6 (42% of stall) V/Vs 1.44 q 28.0 nz 0.82 de 0.05 thr 1.00 to
+  20.0   h 31 V 17.8 vs 2.6 pitch 5 bank -0 aoa 5.4 (35% of stall) V/Vs 1.56 q -8.1 nz 1.05 de -0.05 thr 1.00 
+  30.0   h 62 V 17.9 vs 3.1 pitch 6 bank 0 aoa 5.5 (35% of stall) V/Vs 1.56 q 0.6 nz 0.97 de -0.06 thr 1.00 to
+  40.0   h 93 V 17.7 vs 3.0 pitch 6 bank 1 aoa 5.7 (36% of stall) V/Vs 1.55 q -0.2 nz 0.97 de -0.04 thr 1.00 t
+  60.0   h 154 V 17.7 vs 3.0 pitch 6 bank -1 aoa 5.7 (36% of stall) V/Vs 1.55 q -0.5 nz 0.97 de -0.05 thr 1.00
+awk: 1: unexpected character '\'
+awk: 1: unexpected character '\'
+awk: 1: unexpected character '\'
+
+== D 0.95 engY -0.29 self w23 rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 3.83 deg, nose 0.86 deg under its rest (-4.0); lift-off 10.17 s at 12.81 m/s
+  10.2 LIFT-OFF 12.8 m/s, 64 m from the start
+END archae self: phase DOWNWIND, outcome null; at w23 (394 m from its centre), surface 3, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND
+WHERE w23 along -134.9 m, across -369.8 m (half-width 2.5)
+  10.0   h 1 V 12.6 vs 0.9 pitch 7 bank 1 aoa 11.6 (74% of stall) V/Vs 1.10 q 4.8 nz 0.95 de 0.21 thr 1.00 to 
+  15.0   h 7 V 15.0 vs 2.1 pitch 6 bank -0 aoa 7.4 (47% of stall) V/Vs 1.31 q 2.4 nz 0.97 de 0.01 thr 1.00 to 
+  20.0   h 18 V 16.1 vs 2.6 pitch 6 bank 0 aoa 5.9 (37% of stall) V/Vs 1.41 q -33.9 nz 1.16 de -0.21 thr 1.00 
+  30.0   h 47 V 16.0 vs 3.2 pitch 9 bank 0 aoa 7.0 (45% of stall) V/Vs 1.40 q -0.2 nz 0.94 de -0.03 thr 1.00 t
+  40.0   h 60 V 15.9 vs 2.8 pitch 9 bank 0 aoa 7.4 (47% of stall) V/Vs 1.39 q 0.2 nz 0.96 de -0.01 thr 1.00 to
+  60.0   h 106 V 17.8 vs 3.0 pitch 6 bank -1 aoa 5.6 (36% of stall) V/Vs 1.55 q 0.5 nz 0.97 de -0.05 thr 1.00 
+awk: 1: unexpected character '\'
+awk: 1: unexpected character '\'
+awk: 1: unexpected character '\'
+
+== D 0.80 engY -0.20 self HOME rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 2.22 deg, nose 0.39 deg under its rest (-7.9); lift-off 6.82 s at 12.40 m/s
+   6.8 LIFT-OFF 12.4 m/s, 40 m from the start
+  55.9 BREAK x2 (total 2) agl 118.7 V 16.9 gPeak 1.5 first {"beam":46,"cls":"fus","t":57.92008333397579,"seam":null,"grp":-1,"how":"kink"}
+END archae self: phase CLIMB, outcome null; at HOME (256 m from its centre), surface 5, wet ?; breaks 2, yields 5447, crashed true (a fus member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB
+WHERE HOME along -255.5 m, across -0.1 m (half-width 22.5)
+  10.0   h 3 V 15.8 vs 1.3 pitch 5 bank -0 aoa 9.1 (58% of stall) V/Vs 1.38 q 8.7 nz 1.08 de -0.10 thr 1.00 to
+  15.0   h 12 V 17.4 vs 1.8 pitch -0 bank 2 aoa 3.3 (21% of stall) V/Vs 1.52 q 1.1 nz 0.80 de 0.07 thr 1.00 to
+  20.0   h 24 V 17.7 vs 2.3 pitch 5 bank 2 aoa 8.3 (53% of stall) V/Vs 1.55 q -7.9 nz 1.09 de -0.21 thr 1.00 t
+  30.0   h 48 V 19.0 vs 2.2 pitch 4 bank -1 aoa 7.9 (50% of stall) V/Vs 1.66 q 8.0 nz 1.08 de -0.12 thr 1.00 t
+  40.0   h 76 V 17.6 vs 3.0 pitch 4 bank -0 aoa 4.5 (29% of stall) V/Vs 1.54 q -34.9 nz 1.09 de -0.07 thr 1.00
+awk: 1: unexpected character '\'
+awk: 1: unexpected character '\'
+awk: 1: unexpected character '\'
+
+== D 0.80 engY -0.20 self w23 rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 4.98 deg, nose 0.85 deg under its rest (-3.9); lift-off 12.22 s at 12.51 m/s
+  12.2 LIFT-OFF 12.5 m/s, 75 m from the start
+  31.3 BREAK x2 (total 2) agl 39.2 V 16.7 gPeak 1.5 first {"beam":47,"cls":"fus","t":33.358916666493776,"seam":null,"grp":-1,"how":"kink"}
+END archae self: phase CROSSWIND, outcome null; at w23 (191 m from its centre), surface 3, wet ?; breaks 2, yields 4409, crashed true (a fus member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND
+WHERE w23 along 187.1 m, across 35.8 m (half-width 2.5)
+  10.0   h 1 V 10.4 vs 0.7 pitch -2 bank -0 aoa 3.0 (19% of stall) V/Vs 0.91 q -2.8 nz 0.99 de 0.02 thr 1.00 t
+  15.0   h 3 V 13.8 vs 2.1 pitch 9 bank 0 aoa 9.3 (59% of stall) V/Vs 1.21 q 2.4 nz 0.96 de -0.01 thr 1.00 to 
+  20.0   h 11 V 15.5 vs 1.7 pitch 2 bank -1 aoa 4.0 (25% of stall) V/Vs 1.35 q -12.7 nz 0.88 de 0.01 thr 1.00 
+  30.0   h 34 V 17.1 vs 2.9 pitch 8 bank -20 aoa 7.2 (46% of stall) V/Vs 1.49 q 7.6 nz 1.05 de 0.04 thr 1.00 t
+awk: 1: unexpected character '\'
+awk: 1: unexpected character '\'
+awk: 1: unexpected character '\'
+
+== D 0.75 engY -0.18 self HOME rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 2.26 deg, nose 0.39 deg under its rest (-7.9); lift-off 7.07 s at 12.31 m/s
+   7.1 LIFT-OFF 12.3 m/s, 41 m from the start
+  19.4 BREAK x1 (total 1) agl 21.1 V 17.1 gPeak 1.5 first {"beam":46,"cls":"fus","t":21.430999999881728,"seam":null,"grp":-1,"how":"kink"}
+END archae self: phase CLIMB, outcome null; at HOME (908 m from its centre), surface 5, wet ?; breaks 1, yields 5129, crashed true (a fus member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB
+WHERE HOME along -908.3 m, across -0.0 m (half-width 22.5)
+  10.0   h 2 V 15.6 vs 0.7 pitch 3 bank -1 aoa 9.6 (62% of stall) V/Vs 1.36 q 6.8 nz 1.07 de -0.08 thr 1.00 to
+  15.0   h 11 V 17.0 vs 2.5 pitch 2 bank -2 aoa 4.3 (28% of stall) V/Vs 1.49 q -38.9 nz 1.18 de -0.21 thr 1.00
+awk: 1: unexpected character '\'
+awk: 1: unexpected character '\'
+awk: 1: unexpected character '\'
+
+== D 0.75 engY -0.18 self w23 rc=0
+TAKEUP (the gate's read, V < 10 m/s): worst bank 4.81 deg, nose 0.85 deg under its rest (-3.9); lift-off 13.25 s at 12.50 m/s
+  13.3 LIFT-OFF 12.5 m/s, 81 m from the start
+  19.7 BREAK x2 (total 2) agl 9.2 V 14.4 gPeak 1.5 first {"beam":46,"cls":"fus","t":21.720499999878996,"seam":null,"grp":-1,"how":"kink"}
+END archae self: phase LIFTOFF, outcome null; at w23 (8 m from its centre), surface 0, wet ?; breaks 2, yields 4132, crashed true (a fus member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF
+WHERE w23 along -7.5 m, across 0.1 m (half-width 2.5)
+  10.0   h 1 V 9.6 vs 0.6 pitch -3 bank -1 aoa 2.7 (17% of stall) V/Vs 0.84 q 2.1 nz 1.02 de 0.02 thr 1.00 to 
+  15.0   h 2 V 13.3 vs 1.8 pitch 9 bank 0 aoa 10.6 (68% of stall) V/Vs 1.16 q -11.9 nz 1.08 de -0.08 thr 1.00 
+awk: 1: unexpected character '\'
+awk: 1: unexpected character '\'
+awk: 1: unexpected character '\'
+
