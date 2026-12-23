@@ -1,1 +1,1 @@
-RUNNING deform-ringfix: parts 1 and 3 done; 2 and 4 running.
+RUNNING deform-ringfix: parts 1-3 done; part 4 running.
