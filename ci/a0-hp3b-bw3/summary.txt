@@ -1,13 +1,17 @@
 RUNNING a0-hp3b-bw3 (7187fb26c, BUILT, HEAD checked) - verdicts from each gate's own GATE line
 BOOTLIFT FAIL  ((exit code 1))
       FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
-HWCOV PENDING (not printed yet)
-BOOT PENDING (not printed yet)
-COVERBOOT PENDING (not printed yet)
-GARAGEFIRST PENDING (not printed yet)
-BUILT PENDING (not printed yet)
-COMMITHYGIENE PENDING (not printed yet)
+HWCOV PASS
+BOOT PASS
+COVERBOOT PASS
+GARAGEFIRST PASS
+BUILT PASS
+COMMITHYGIENE PASS
 
-totals: 0 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIPPED, 6 PENDING (run still going) of 7
+totals: 6 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIPPED of 7
+run_gates exit code 0 (all 6 lines run)
 
-line 6 (node tools/_hwcov_check.js --selftest): not finished
+line 6 (node tools/_hwcov_check.js --selftest): ##### END LINE 6 exit 0 2026-12-23T01:36:36Z
+    GATE HWCOV SELFTEST: PASS
+
+BOOTLIFT vs claude/ci-results-pl-bootwd-g1 (side B = master 8dec759d6, B/BOOTLIFT.log): GATE BOOTLIFT: FAIL (1) on both; all 27 ok/FAIL rows word for word the same (the one FAIL: hard ... fails ["hard timeout"] - master's, as the list says).
