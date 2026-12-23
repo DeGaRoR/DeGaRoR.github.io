@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T01:13:10Z (UTC)
+- updated: 2026-12-23T01:30:19Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-3b-flips (* A0 Assist, PRIORITY; 5a71de4a3; alone) - the 5 red gates on the base
-- last progress: 2026-12-23T01:13:10Z stallg-g1 (* Pilot) queued, side lane #5 (PILOT, TAKEOFF timing: skipped)
+- running: a0-3b-flips (* A0 Assist, PRIORITY; 5a71de4a3; alone) - the 5 red gates on the base (TREECRASH now)
+- last progress: 2026-12-23T01:30:19Z a0-rt-fix-4: the disk-full STOP was false (no gate ran); space freed at 00:15Z; it re-runs NEXT after a0-3b-flips (same ref 6cf0a0fea, same command, same out branch)
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut3-2 (* A0 Assist, cut 3; 1bcac9b09; 26 lines; 4 browser + 6 timing gates SKIPPED, HITBOX among them) since 18:37Z, HERE (no helper got it in time).
