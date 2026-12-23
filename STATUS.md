@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-23T18:14:56Z
+# WORKER-1 status, 2026-12-23T18:35:08Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -37,10 +37,10 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - car4-a  ref=fae18544316b2e00eec30cce455a82d247e4a124 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - floatcg-race-1  ref=2abad8927bcd93cf771e43c5139290026084cabf build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - wxmenu-1  ref=778ead81fed40f285895f04dafa7c3e5e4d7c8bf build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- planes-ws561-1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-wf3b-2  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- planes-ws561-1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - engrows-2-show  ref=62584b9364b5992bbf1602c6914c77b51bbcff5c build
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
@@ -781,6 +781,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 17:05Z nine64-a (older queued JOB) DONE (claude/ci-results-nine64-a): PASS 3 / FAIL 2 / NO VERDICT 1. NINESTRIPS FAIL (1 of 10 shards): stol w16 8/70 a: it stands on the strip or at its stand (183 of 176 m, -0.3 m across). ENGTORQUE FAIL (2): SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590; the other hand mirrors it (25 %) - 36.7590 vs 36.7590. APSIMTIME: NO VERDICT - no GATE line printed, twice (alone --jobs=1 too); a no verdict is not a pass. ONEWAYLAND, BUILT, COMMITHYGIENE PASS. Now running: cc1-b (older queued, 4 batches).
 - 17:19Z cc1-b (older queued JOB) DONE (claude/ci-results-cc1-b): PASS 10 / FAIL 3 / NO VERDICT 1. CARDCORPUS FAIL and CARDFUZZ FAIL: every check row ok, the red is their own selftests going GREEN (CARDCORPUS: the v5 -> v6 migrator removed: GREEN - the check is inert; CARDFUZZ: the door without the card contract: GREEN, and a throwing generator on the old door: GREEN - inert). BETA FAIL: every beta row's pictures are current (50, 106, 107 ... built 2026-12-07). JOINPARITY: NO VERDICT, no GATE line twice (alone too), as on newcards-5-a. CARDFUTURE, CARDNAME, BUILD, SAVE, COMMITHYGIENE, PLANELISTS, SPECFIX, GARAGEFIRST, UISMOKE, PLAYER PASS. Now running: pl-aero2-g1 (older queued).
 - 18:14Z pl-aero2-g1 (older queued JOB, claude/perf-aerostep-2 253f10022, built not committed) DONE (claude/ci-results-pl-aero2-g1): PASS 15 / FAIL 4. TAKEOFF FAIL: turn-around (cub, East Point) never off the strip -5.7 m past an end. TAILWHEEL FAIL (1): I down & out roll-out 0 deg (both also red on master a813c6357 in p2own-1). STOL FAIL: every card builds, flies 4 s and draws to the bit master 1a223f427 did (cub ... ) + 6 join rows (cub, jodel, metal, floats - DIFFERS, twinFloats, rufus). DMGDETERMINISM FAIL: census 2 STRAY builtin sites 43_pilot.js:3909 hAt sin; cub taxi / noseover / trunk0 / trunk25 Chromium vs node hashes differ (same broken counts). Other 15 PASS. Now running: dc3v3-a (older queued).
+- 18:35Z Planes: claude/scratch-ws561 8bcb9150c is on origin; _scratch_archcg.js read (23 lines, console only: no writes, no exec, no network). planes-ws561-1 RELEASED from held, queued next after dc3v3-a (running since 18:13Z, 83 jobs, about 3-4 h).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
