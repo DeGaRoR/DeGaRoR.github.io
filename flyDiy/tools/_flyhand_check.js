@@ -264,7 +264,7 @@ async function desktop() {
   const recVis = rec ? digest(rec.visual) : null;
   console.log('  the garage page in ' + wall + ' ms wall; visuals set ' + JSON.stringify(vis));
   trips(W, 'garage');
-  console.log('  the garage\'s seat wait ' + JSON.stringify(W.FLYDIY_CREW_WAIT || null));
+  console.log('  the garage\'s seat wait ' + JSON.stringify(W.FLYDIY_CREW_WAIT || null) + '; its captures kept ' + JSON.stringify(G.writes || null));
   W.PHONE_FLY_UX.ask();
   await P.until(() => R.reload > 0, 30000);
   let intent = null; try { intent = W.sessionStorage.getItem('flydiy.phone.fly'); } catch (e) {}
@@ -331,6 +331,8 @@ async function desktop() {
   const j = JSON.parse(WIP); j.spec.meta = Object.assign({}, j.spec.meta, { reg: 'F-BCUC' });
   ({ P, W, R, vis, wall } = await load({ wip: JSON.stringify(j), session: { 'flydiy.phone.fly': intent } }));
   const C = fh(W);
+  console.log('  the changed build: where its inputs first differ ' + JSON.stringify(C.diffAt || null).slice(0, 1200) + '; the garage\'s captures ' + JSON.stringify(C.recWrites || null));
+  ok(Array.isArray(C.diffAt) && C.diffAt.some(d => d.p === 'snap' && d.at > 0) && Array.isArray(C.recWrites) && C.recWrites.length >= 1, 'a miss says where its inputs differ and which garage capture it met (diffAt ' + (C.diffAt || []).map(d => d.p + '@' + d.at).join(',') + ', the garage\'s captures ' + (C.recWrites || []).length + ')');
   ok(C.on && C.read === 'found' && C.hit === 0 && C.why === 'inputs differ' && (C.parts || []).indexOf('snap') >= 0, 'a changed build rebuilds (hit ' + C.hit + ', ' + C.why + ', parts ' + (C.parts || []).join(',') + ')');
   // (its visual is its OWN capture: the snapshot ran on the page, not the record - a registration lives in the decal atlas, not
   // in CAGE_VISUAL's geometry, so the digest itself may well equal the record's: pl-fly-3, 9f456d95 both)
