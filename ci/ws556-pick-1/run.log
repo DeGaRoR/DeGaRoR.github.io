@@ -158,3 +158,20 @@ total            275.1 s
 BATTERY: FAIL — never deliver red.
 
 ##### G2 exit 1 (2026-12-23T12:55:25Z)
+
+##### G3 (2026-12-23T12:55:34Z): cd /workspace/wt-ws556-pick-1 && R=$(node /workspace/worker6/verdicts.js /workspace/worker6/logs-ws556-pick-1/G2.log | awk '$1=="VERDICT" && $3!="PASS"{print $2}' | paste -sd,); echo "side A non-PASS: ${R:-none}"; if [ -n "$R" ]; then cd /workspace/wt-ws556-pick-1-B/flyDiy && echo 'side B HEAD:' $(git rev-parse HEAD) '+ app.js, _cage_gear.js from 8dec759d6' && node tools/run_gates.js --no-build --verbose --only=$R --jobs=1; else echo 'no side B gate run'; fi
+side A non-PASS: BUILT
+side B HEAD: 8e52e7504bc4377db10663b962cb6b07d1c915ab + app.js, _cage_gear.js from 8dec759d6
+=== BUILT ===
+fresh build f78a66a730ee (496 named inputs) in /tmp/flydiy-built-L5CRI0
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 8e52e7504b's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS     3.2 s
+total              3.2 s
+
+BATTERY: PASS
+
+##### G3 exit 0 (2026-12-23T12:55:37Z)

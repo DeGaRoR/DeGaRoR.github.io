@@ -23,6 +23,9 @@ G2 exit 1: cd flyDiy && node tools/run_gates.js --no-build --verbose --only=GARA
    GATE COMMITHYGIENE: PASS
    GATE GEAR: PASS
    GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, version.json)
-G3 (not run yet)
+G3 exit 0: R=$(node /workspace/worker6/verdicts.js /workspace/worker6/logs-ws556-pick-1/G2.log | awk '$1=="VERDICT" && $3!="PASS"{print $2}' | paste -sd,); echo "side A non-PASS: ${R:-none}"; if [ -n "$R" ]; then cd /workspace/wt-ws556-pick-1-B/flyDiy && echo 'side B HEAD:' $(git rev-parse HEAD) '+ app.js, _cage_gear.js from 8dec759d6' && node tools/run_gates.js --no-build --verbose --only=$R --jobs=1; else echo 'no side B gate run'; fi
+   side A non-PASS: BUILT
+   side B HEAD: 8e52e7504bc4377db10663b962cb6b07d1c915ab + app.js, _cage_gear.js from 8dec759d6
+   GATE BUILT: PASS
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^GATE |^== side|^side |^no side B)
 files: A/ (4 files, from /workspace/wt-ws556-pick-1/flyDiy/ci/ws556-pick-1/A), B/ (4 files, from /workspace/wt-ws556-pick-1-B/flyDiy/ci/ws556-pick-1/B)
