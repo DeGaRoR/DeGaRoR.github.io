@@ -1,0 +1,29 @@
+job: ws553-a1 (Garage, phone UI, WS-553 dash Part A)
+ref: c7eeee3ed13904693d5d2b9f9da543ade202226c (claude/ws553-dash-editor; origin tip at fetch: the same)
+git rev-parse HEAD (detached worktree): c7eeee3ed13904693d5d2b9f9da543ade202226c
+UTC 2026-12-23T02:22:14Z -> 2026-12-23T02:32:33Z
+run NOW beside skinshear (free -g showed 14 GiB available, >= 4)
+commands, from the repo root (mkdir -p flyDiy/ci/ws553-a1 first), joined with ; so every step runs (I appended an "echo <step> exit $?" after each into a scratch file, copied below):
+  cd flyDiy && node tools/build.js > ci/ws553-a1/build.log 2>&1 ; mkdir -p ci/ws553-a1/out ;
+  node tools/_panelrules_check.js --show > ci/ws553-a1/panelrules.log 2>&1 ; node tools/_panelrules_check.js --selftest > ci/ws553-a1/panelrules_selftest.log 2>&1 ;
+  node tools/_panel_check.js > ci/ws553-a1/panel.log 2>&1 ; node tools/_gpsface_check.js > ci/ws553-a1/gpsface.log 2>&1 ; node tools/_dash_check.js > ci/ws553-a1/dash.log 2>&1 ;
+  C="builds/cub_2026-09-20_corrected.json builds/jodel_2026-09-20_corrected.json builds/cessna172r_2026-11-08.json builds/cessna_stol_2026-12-07.json builds/candidates/dc3_2026-10.json" ;
+  node tools/dash_layout_dump.js ci/ws553-a1/out $C > ci/ws553-a1/dump_v1.log 2>&1 ; node tools/dash_layout_dump.js ci/ws553-a1/out --v2 $C > ci/ws553-a1/dump_v2.log 2>&1
+exit codes:
+  build.js exit 0
+  _panelrules_check.js --show exit 1
+  _panelrules_check.js --selftest exit 0
+  _panel_check.js exit 0
+  _gpsface_check.js exit 0
+  _dash_check.js exit 0
+  dash_layout_dump.js (v1) exit 0
+  dash_layout_dump.js --v2 exit 0
+built files: not committed, not pushed. git status after in the worktree (built outputs and ci/ only):
+   M flyDiy/dev.html
+   M flyDiy/index.html
+   M flyDiy/sw.js
+   M flyDiy/tools/flight_core.js
+   M flyDiy/version.json
+  ?? flyDiy/ci/
+nproc: 4
+node -v: v22.24.0
