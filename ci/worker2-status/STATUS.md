@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 16:51Z
+# WORKER-2 status, 2026-12-23 16:52Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -843,6 +843,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws550-6 (* Planes fleet fixes: 6d627e3e3, garage.js only since 6fdf9cf21 (+12/-11); 9 gates --jobs=1, CANDIDATES' selftest lines in full) STARTED 16:10 here in a throwaway worktree. Out claude/ci-results-ws550-6
 - ws550-6 DONE 16:25 here: claude/ci-results-ws550-6 b598a1eb1. 6d627e3e3: all 9 PASS (CANDIDATES, PLANELISTS, FLEET, PLANEFICHE, NEWPLANE, UISMOKE, UISMOKE-PHONE, GARAGEBUGS-PAGE, COMMITHYGIENE), no red row, no cut; CANDIDATES' selftest 'the candidate opened without its reference' is red (ok) again (no longer inert); every selftest line red (ok)
 - ws553-a5 DONE (HELPER-D): claude/ci-results-ws553-a5 3c7e0b946, 'FAIL ws553-a5  PASS 39 / FAIL 8 / NO VERDICT 0 (ENV 1)'. Branch 236ed5573 vs master 30bc6dbc9: only GPSFACE differs (branch FAIL: 'F cub + portable: the screen in front of the pilot (on the pilot's line) - -0.217 / 0.000', 'F metal + portable: ... - -0.085 / 0.180'); PANELRULES FAIL (1) branch only (not a gate on master): 'cessna_stol_2026-12-07: the flight group on the pilot's side (mean x -0.046, pilot at 0.225)'; known on both: DERIVED shard 17 (list:106 Spitfire WIP), JOINPARITY 3 FAIL, MISSIONFEAS (2); 19 PASS on both; OPENORDER moved to WORKER-7 (ws553-a8)
+- zones-full-1 split: lines L13-L22 (10 lines, 243 gates) given to HELPER-D at 16:52 as job zones-full-1-d (same ref c383342fa, its own build, --jobs=2, one line at a time, cut gates rerun alone), out claude/ci-results-zones-full-1-d. WORKER-2 keeps L01-L12 in the main lane (L03 running), then DERIVED by shard, then the master side of all reds; the final zones-full-1 summary merges both
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
