@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T01:04:41Z (UTC)
+- updated: 2026-12-23T01:13:10Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-3b-flips (* A0 Assist, PRIORITY (the release depends on it); run by WORKER-6 itself (no helper free: 6e runs a0-cut3-3, 6d holds others' jobs, the rest blocked by the container limit); ref 5a71de4a3, 8 lines, one lane)
-- last progress: 2026-12-23T01:04:41Z base run starts
+- running: a0-3b-flips (* A0 Assist, PRIORITY; 5a71de4a3; alone) - the 5 red gates on the base
+- last progress: 2026-12-23T01:13:10Z stallg-g1 (* Pilot) queued, side lane #5 (PILOT, TAKEOFF timing: skipped)
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut3-2 (* A0 Assist, cut 3; 1bcac9b09; 26 lines; 4 browser + 6 timing gates SKIPPED, HITBOX among them) since 18:37Z, HERE (no helper got it in time).
@@ -17,6 +17,7 @@ THEN (automatic, when a0-hp3-1 ends):
  2. dc3v3-pics (A0): a7ba2a271 [build]; PLANELISTS,MEDIA,PLANEFICHE (BETA SKIPPED-BROWSER).
  3. skis2-g1 (A0-SKIS): ecd0b6e00; 12 gates (PILOT SKIPPED-TIMING).
  4. labback-4 (* Pilot): 487066681; 9 gates (TESTFIELD SKIPPED-TIMING), UNIFY whole output.
+ 5. stallg-g1 (* Pilot): 0db2cf568 [build]; 8 gates (PILOT, TAKEOFF SKIPPED-TIMING). Not a landing job: it waits for the side lane (beside openfus), after the one-lane landing lists.
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
