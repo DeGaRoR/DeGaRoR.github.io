@@ -260,6 +260,13 @@ const PLAQUE_WHY = {
   'gear': { what: 'the undercarriage as built.',
     fix: 'FOLDED means it collapsed under its own weight - the legs are too '
       + 'soft, or the aeroplane is too heavy for them.' },
+  // B.2 (WS-542): a CAR card's own rows (app.js drawCarPlaque) - the car sheet's weight and drive
+  'chassis': { what: 'the ladder frame, the axles, the steering box and the differential: the Car part\u2019s '
+      + 'chassis row (a car has no aeroplane row for them).' },
+  'engine': { what: 'the engine on the card, its power at the crank.' },
+  'at the wheels': { what: 'the engine\u2019s power after the gearbox and the axles: the Car part\u2019s drive row.' },
+  'not carried': { what: 'what the garage\u2019s frame builds under the drawing but a car does not carry: left out '
+      + 'of the car\u2019s weight.' },
 };
 
 // a bay row's label is the BAY's own name, so app.js hands its explanation
