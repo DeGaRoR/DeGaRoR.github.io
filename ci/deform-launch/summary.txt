@@ -38,12 +38,12 @@ Both built, uncommitted. F = 5dc4e9eb7 (CS-22 hook) + 46f896761 (merge of origin
        Archaeopteryx: 24 Ft / 18 Fc members move, all increases. Max |dFt| TOWH-S2BL 678, 0.208 -> 1.161 kN (hook585); max |dFc| S1BL-S2BR 60, 0.790 -> 1.734 kN (hookSideR).
          Also S1B-S2B 52/53 Fc 1.15 -> 1.96. S0-S1 not touched.
        LS4: 4 members (TOWH-S2B/T): max |dFt| TOWH-S2BL 474, 0.299 -> 6.654 kN (hook585).
+   Fleet cert time F 4466 s vs B 5402 s (x0.83). B's census is from the old run, under a different machine load, so it is only indicative.
    1 row has no file on either side: builds/cessna172r_floats_2026-11-08.json.
 4) SIZING ON F (--cap=8 --rounds=5; out/sz4_*, part45.txt). Final r from the probe's own map (a local copy _size_probe_map.js dumps it), read by memr.js (out/part4_bay.txt).
    Archaeopteryx: empty 81.14 -> 82.92 kg (+1.78, +2.2 %), 81 members sized.
      By class: fuselage +1.56, fittings +0.15, tail +0.08.
      Under-counts per round: 67 / 54 / 12 / 10 / 9 / 8. stillUnder 8, atCap none. destroy BROKE AT 6.08 -> 6.08 g.
-       (B's unsized destroy was 6.17; the 6.08 here is F's merge.)
      Nose bay final r (all governed by drop): 44/45 x2.91 -> 0.999; 46/47 x2.45 -> 0.964; 50/51 x1.16 -> 0.943; 48/49 x2.14 -> 0.838; 42/43 x1.43 -> 0.734.
    LS4: empty 219.27 -> 244.36 kg (+25.09, +11.4 %), 141 members sized.
      By class: wing +18.48, fittings +5.75, tail +0.64.
