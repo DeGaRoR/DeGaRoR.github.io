@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-23 14:56Z
+# WORKER-2 status, 2026-12-23 14:58Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **ws550-3/m2**, started 14:49Z
+- **zones-full-1/L01**, started 14:58Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -831,6 +832,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-cf-3 DONE 14:30 here (alone, no OOM, nothing cut): claude/ci-results-reds-cf-3 4d4d4287b, run.txt ends END 0, join_parity_page.json and every log in. jpp (--only metal) exit 0: the fixture 61 lines (+17/-44); JOINPARITY --selftest PASS (4 planted faults caught). GATE INSTANT: FAIL (4 row(s) differ): the CUB's halfW, roofY, noseDroop, dashBack, each 'objects 700/700 DIFFER 311 (noise 324)'; the metal Cessna's wgSpan now 'same' (961/961). INSTANTREL PASS. JOINPARITY 1 FAIL: 'twin floatplane node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598' (metal Cessna node = page PASS). POD PASS. zones-cook3 now running
 - zones-cook3 DONE 14:48 here: re-cook 2118d5d13 pushed to world/zones as a fast-forward of 3bd1970c8 (no force; 4 files +10/-10: premises_packs.json, city_packs.json, one jolene premises pack replaced and the old pruned; COMMITHYGIENE PASS; built files not committed). premises_cook exit 0 in 412 s, city_cook exit 0 in 19 s. The same 9 'premises dress site' errors (s36 s41 s54 s56 s57 s58 s67 s68 s83, each printed twice). PREMISES, ZONES, CITYCOOK PASS; PREMCOOK FAIL on the 47 mm row (the bumpy strip unparked on this older base, as World expected). Results claude/ci-results-zones-cook3 44fe156f8. ws550-3's master gates (m2) started
 - ws565-g1 p side in (HELPER-A, claude/ci-results-ws565-g1 abcb12546): p 94de2e1c1 PASS 3 / FAIL 6 / NO VERDICT 0, no cut. PASS STOL, PILOT x3, WS109 x4; FAIL TAKEOFF, ARCHETYPES (2 of 4 shards), ALTIPORT (3 of 4), TAILWHEEL (1), PILOTMATRIX (6 regressed), APSMOOTH. Caravan arch check: GATE ARCHETYPES PASS (circuit completes, full stop inside 700 s; 'vref-raised' at 207.6 s). m side (master 30bc6dbc9) started; the NEW-vs-same table after it
+- zones-full-1 (* World under A0: world/zones c383342fa = WS-541 zones re-cooked merged onto master 153f9bd52, for claude/ready/zones-1; --all = 504 gates; then the branch reds on master 153f9bd52) STARTED 14:58 here in the main lane. One --all batch can't fit a 2 h task and a cut loses every verdict, so: 22 balanced lines of ~23 gates (--jobs=2, each its own task, push after each), DERIVED by shard (gate file directly) after, then the reds on master. Many hours on this box; a helper share when one frees. Out claude/ci-results-zones-full-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
