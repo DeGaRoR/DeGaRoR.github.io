@@ -162,7 +162,7 @@ function run(P, caseId) {
       SB.nodeFrames(sc.NF, P.T, D, P.rest, sim.p, true);
       for (const R of sc.recs) { let pos = scratch.get(R.nv); if (!pos) scratch.set(R.nv, pos = new Float32Array(R.nv * 3));
         SB.poseCage(R, P.rest, sim.p, R.g.pos, pos, sc.NF, [0, -1, 0], null, X(R)); SB.tear(R, R.g.pos, R.w); }
-      if (sc.E) for (const E of sc.E) if (E.on) SB.wallFollow(E, sc.E);
+      if (sc.E) for (const E of sc.E) if (E.on) { SB.wallFollow(E, sc.E); if (SB.wallFold) SB.wallFold(E, sc.E, sc.NF, evd); }   // (DMGWALL: as app.js brkCage)
       measure(sc, D);
     }
   }

@@ -1546,6 +1546,52 @@
     R.removed += n; R.followed = (R.followed || 0) + n;
     return n;
   }
+  // DMGWALL (Deform 22 Dec): THE WALL GOES WHERE ITS COVERING FOLDS ACROSS A PARTING. A covering triangle HELD across a
+  // parting (G2040: its places reach both pieces) has its corners turned by two pieces; once those pieces have turned
+  // apart past WALL_FOLD the covering is folded through there, and a wall place under it (the lining, a bead, a sill)
+  // rides one piece's turn under a triangle whose plane two turns make: it shows through. The metal Cessna's severe
+  // nose-in: the core turns 180 deg off the tail piece in 0.33 s (a real tumble: det > 0, no near-mirror, smooth -
+  // W4 deform-w4-wall3) with the cabin roof's covering held across S2T-S3T; the joint beads, taper, ceiling loop and body
+  // lining under it 15 % of the place-frames past 1 mm (W4 deform-w4-wall / -wall2). The wall triangle goes (dead 4, as
+  // wallFollow's), the covering stays. E: a 'wall' entry of bindInherit; cov its covering entries; NF this frame's frames
+  // (nodeFrames' piece turns PQ); rebuild: an event this frame (the held bits and the pieces moved). Returns the triangles
+  // removed now
+  const WALL_FOLD = Math.PI / 18, WALL_FOLD_C = Math.cos(WALL_FOLD / 2);
+  // the pieces a covering triangle rides: its corners' own (vp) and every piece their kept weights reach (a held covering
+  // reaches across the parting by its weights even with its three corners on one piece - the stretch it is drawn with:
+  // W4 deform-w4-wallfold2, the leaks left at 10 deg all under such triangles, the place a few % of weight off its corner's
+  // on a node the other piece carried 180 deg away). A welded copy reads its place's weights (rep)
+  const _pcs = [];
+  function piecesOf(C, ct) {
+    _pcs.length = 0; const K = C.K, wi = C.wi, w2 = C.w2, pc = C.pc, rp = C.rep, i0 = C.idx0;
+    for (let q = 0; q < 3; q++) { const v = i0[ct * 3 + q], u = rp ? rp[v] : v, o = u * K;
+      if (_pcs.indexOf(C.vp[v]) < 0) _pcs.push(C.vp[v]);
+      if (pc && w2 && wi) for (let k = 0; k < K; k++) if (w2[o + k] !== 0) { const P = pc[wi[o + k]]; if (_pcs.indexOf(P) < 0) _pcs.push(P); } }
+    return _pcs;
+  }
+  function wallFold(E, cov, NF, rebuild) {
+    const R = E.R, on = E.on; if (!R.active || !R.dead || !on || !NF || !NF.PQ) return 0;
+    const i0 = R.idx0, dead = R.dead, tw = E.tw;
+    if (rebuild || !E.fold) {
+      const L = [];
+      const cand = (t, r, ct) => { const C = cov[r] && cov[r].R; if (!C || !C.held || !C.held[ct] || !C.vp || (C.dead && C.dead[ct])) return false;
+        if (piecesOf(C, ct).length < 2) return false; L.push(t, r, ct); return true; };
+      for (let t = 0; t < R.nt; t++) { if (dead[t]) continue;
+        if (tw && tw[t * 2] >= 0) { cand(t, tw[t * 2], tw[t * 2 + 1]); continue; }
+        for (let q = 0; q < 3; q++) { const v = i0[t * 3 + q], r = on[v * 2]; if (r >= 0 && cand(t, r, on[v * 2 + 1])) break; } }
+      E.fold = Int32Array.from(L);
+    }
+    const F = E.fold, PQ = NF.PQ, nq = PQ.length >> 2;
+    const apart = (a, b) => a !== b && a < nq && b < nq && Math.abs(PQ[a * 4] * PQ[b * 4] + PQ[a * 4 + 1] * PQ[b * 4 + 1] + PQ[a * 4 + 2] * PQ[b * 4 + 2] + PQ[a * 4 + 3] * PQ[b * 4 + 3]) < WALL_FOLD_C;
+    let n = 0;
+    for (let j = 0; j < F.length; j += 3) { const t = F[j]; if (dead[t]) continue;
+      const C = cov[F[j + 1]].R, ct = F[j + 2]; if (C.dead && C.dead[ct]) continue;
+      const P = piecesOf(C, ct); let go = false;
+      for (let x = 0; x < P.length && !go; x++) for (let y = x + 1; y < P.length; y++) if (apart(P[x], P[y])) { go = true; break; }
+      if (go) { dead[t] = 4; R.idx[t * 3] = R.idx[t * 3 + 1] = R.idx[t * 3 + 2] = i0[t * 3]; n++; } }
+    R.removed += n; R.followed = (R.followed || 0) + n; R.folded = (R.folded || 0) + n;
+    return n;
+  }
   // ---- G1864 (DMG-D4b): THE CONFETTI. The tear leaves islands - a few triangles of covering riding a loose node, metres
   // from the wreck - that read as paper scraps on the box. A piece of live skin (triangles joined by their places, rep)
   // that TOUCHES the tear or the break (shares a place with a removed triangle) and has fewer than `min` triangles goes
@@ -1599,7 +1645,7 @@
     }
     return out;
   }
-  const API = { TEAR, TEAR_ABS, DRAPE_K, WRINKLE_L, WRINKLE_A, NEAR_K, SET_HOT, SET_CRUSH, INH_K, INH, inhClass, inhSteps, lookTagOnly, bindInherit, wallSync, wallFollow, frameSegs, coverGrid, closestCover, triClosest, topo, brokenPairs, bindNearest, dupOf, make, event, bindMore, nodeFrames, polar, poseGen, poseCage, tear, islands, worstStretch, hotNodes, cutWall,
+  const API = { TEAR, TEAR_ABS, DRAPE_K, WRINKLE_L, WRINKLE_A, NEAR_K, SET_HOT, SET_CRUSH, INH_K, INH, inhClass, inhSteps, lookTagOnly, bindInherit, wallSync, wallFollow, wallFold, WALL_FOLD, frameSegs, coverGrid, closestCover, triClosest, topo, brokenPairs, bindNearest, dupOf, make, event, bindMore, nodeFrames, polar, poseGen, poseCage, tear, islands, worstStretch, hotNodes, cutWall,
                 GPU_W, GPU_K, placesOf, placeArrays, packPlaces, packNodes, rideMirror, slotNode, slotTurns, tearPlaces, onNodes, LOOSE_N, looseIslands, SHELL_TEAR, SHELL_ABS, HELD, REACH, OPT };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   if (typeof window !== 'undefined') window.SKIN_BREAK = API;

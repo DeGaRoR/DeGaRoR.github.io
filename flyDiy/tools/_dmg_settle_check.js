@@ -81,7 +81,7 @@ if (argv[0] === '--build') {
       SB.nodeFrames(NF, P.T, D, P.rest, sim.p, true);
       for (const R of recs) { let pos = scratch.get(R.nv); if (!pos) scratch.set(R.nv, pos = new Float32Array(R.nv * 3));
         SB.poseCage(R, P.rest, sim.p, R.g.pos, pos, NF, [0, -1, 0], null, X(R)); SB.tear(R, R.g.pos, R.w); }
-      for (const e of E) if (e.on) SB.wallFollow(e, E);
+      for (const e of E) if (e.on) { SB.wallFollow(e, E); if (SB.wallFold) SB.wallFold(e, E, NF, evd); }   // (DMGWALL: as app.js brkCage)
       // G2046: the islands on a loose piece, released as app.js wreckScraps releases them (one body a piece, at the event)
       if (!bug && evd) {
         const per = new Map();
