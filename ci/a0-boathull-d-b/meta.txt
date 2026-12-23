@@ -1,12 +1,12 @@
-origin/master 8dec759d6 (fetched at job start)
+origin/master 153f9bd52 (fetched at job start)
 job: a0-boathull-d-b
 ref: 9d9311c7004c4da7ccbfe8e25af47e8c75da203c
 sha: 9d9311c7004c4da7ccbfe8e25af47e8c75da203c
-start: 2026-12-23T00:21:22Z
+start: 2026-12-23T14:34:50Z
 nproc: 4
 node: v22.23.5
 cmd: node flyDiy/tools/build.js
 build exit: 0
 cmd: bash /tmp/claude-0/s/289104190658/scratchpad/boathull.sh
-card HEAD 9d9311c70, checked (00:21:26)
+card HEAD 9d9311c70, checked (14:34:52)
 out: claude/ci-results-a0-boathull-d-b (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
