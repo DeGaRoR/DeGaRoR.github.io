@@ -10190,13 +10190,27 @@
     // outside the render is not a miss, it is not a question
     if (Math.abs(pickNDC.x) > 1 || Math.abs(pickNDC.y) > 1) return null;
     pickRay.setFromCamera(pickNDC, camera);
+    // WS-556 (the user, 23 Dec: "wherever you click/select, you select the retractable wheels. Their mouse hit target is
+    // far too large, and even seem to ignore elements in front"): three.js tests a LINE against the ray with
+    // params.Line.threshold, 1 m by default - every wire in the stand (the gear wells' outline, a wire view's edges)
+    // answered a click up to a metre off it, nearest-first by the ray's point nearest the line, so before the skin in
+    // front. A line answers within a few pixels of where it is drawn, as a surface answers where it is drawn
+    { const fov = camera.isPerspectiveCamera ? camera.fov * Math.PI / 180 : 0;
+      const d = fov ? camera.position.distanceTo(edSitP.getWorldPosition(pickLocal)) : 0;
+      const px = fov ? 2 * d * Math.tan(fov / 2) / r.height : (camera.top - camera.bottom) / (camera.zoom || 1) / r.height;
+      pickRay.params.Line.threshold = pickRay.params.Points.threshold = Math.max(1e-4, 4 * px); }
     let hits;
     try { hits = pickRay.intersectObject(edSitP, true); }
     catch (e) { return null; }
     for (const h of hits) {
       const o = h.object;
       // the highlight overlay is not a thing you can click ON
-      if (!o.visible || (o.userData && o.userData.edHi)) continue;
+      if (!o.visible || (o.userData && (o.userData.edHi || o.userData.noPick))) continue;
+      // WS-556: three.js casts into a hidden group's children all the same (it tests no parent's visibility): what is
+      // not drawn is not clicked
+      let hidden = false;
+      for (let q = o.parent; q && q !== edSitP; q = q.parent) if (!q.visible) { hidden = true; break; }
+      if (hidden) continue;
       // THE CAGE MESH: one draw group per section, so the face that was hit
       // names the section directly. r128 stamps `materialIndex` on the face
       // for multi-material geometry; the group scan is the fallback for a
