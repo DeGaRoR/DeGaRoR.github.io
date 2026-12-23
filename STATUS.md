@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-23T21:20:39Z (UTC)
+- updated: 2026-12-23T21:20:41Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: size-a (* Garage (WS-585); ref 76d63970e)
-- last progress: 2026-12-23T21:20:39Z size-a: DONE
+- running: none
+- last progress: 2026-12-23T21:20:41Z size-a finished
 
 ## Queue (in order)
 
@@ -22,3 +22,4 @@
 - ws556-row-1: DONE ws556-row-1 on 4783b05d8: 2 commands run (exit codes below) -> claude/ci-results-ws556-row-1
 - ws563-c: DONE ws563-c on 3ff81d39c: 2 commands run (exit codes below) -> claude/ci-results-ws563-c
 - ws563-d: DONE ws563-d on c37df4fb4: 1 commands run (exit codes below) -> claude/ci-results-ws563-d
+- size-a: DONE size-a on 76d63970e: 2 commands run (exit codes below) -> claude/ci-results-size-a
