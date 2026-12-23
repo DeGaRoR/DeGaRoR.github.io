@@ -8125,6 +8125,17 @@
       .then(() => { CP.wallMs = Math.round(performance.now() - t0); CP.programs = prog0 != null && renderer.info.programs ? renderer.info.programs.length - prog0 : null; CP.done = true; }), 'world', 60000, 'crash');
     return CP.job;
   }
+  // WS-484 (22 Dec, the coast descent of WS-395's rig): a settings change in flight re-keys the craft's lit programs (shadows on/off),
+  // and the settings screen relinked only their ASLEEP programs. The scuff's awake twins and the crash's own programs (scuffPrelink /
+  // crashPrelink, linked at the roll-out; the crash's ONCE a model) kept the old settings' keys, so the first scuff after a shadows
+  // change linked one in flight: the glass pane (aeroskin:scuff, 'aircraft / glass / pane (physical) + scuff') 0.41 s. Under the
+  // settings screen now: the scuff's again, and the crash's afresh. A crash prelink still running (the seconds after the roll-out) was
+  // started under the OLD settings: it is waited for, then both run again (* Deform, 22 Dec). FLYDIY_CRASH_PRELINK = false stays off
+  function damageRekey() {
+    if (!model || !craft || model.gen) return null;
+    const running = model.crashPre && model.crashPre.job && !model.crashPre.done ? model.crashPre.job : null;
+    return Promise.resolve(running).catch(() => {}).then(() => scuffPrelink(craftInWorldNow)).then(() => { model.crashPre = null; return crashPrelink(craftInWorldNow); });
+  }
   // THE RECORDS: the break path's own (brkCageRec - the same record a break would make, off the break list until one
   // comes), only for groups something draws with a pair; ms: the time they may take (Infinity: all of them). The pose
   // offset they are made with is the model's own constant (poseModel's oB: model.off + model.oRest), not a frame's
@@ -18768,6 +18779,7 @@
     const steps = [
       { id: 'compile', label: 'the new settings', w: 10, fn: () => shaderProgress(compileSliced(sc, aa && aa.target ? aa.target() : null)
           .then(() => garage ? null : compileDepthVariants(scene, true)).then(() => garage ? null : rungPrelink())   // G730: the parked rungs re-key too
+          .then(() => garage ? null : damageRekey())   // WS-484: the damage's awake programs re-key too
           .catch(e => console.warn('settings compile:', e && e.message)), garage ? 'garage' : 'world', 60000, 'settings') },
       // G879: what joined the scene while it compiled (the settings freeze's two real links: the cover's grass1 and a plain
       // Standard, first keyed on the first frame), linked; then every program's first draw, a slice a task, under the
