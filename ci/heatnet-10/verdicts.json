@@ -2726,32 +2726,62 @@
  {
   "id": "KNIFE",
   "line": 43,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE KNIFE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "INTERIORCUT",
   "line": 43,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE INTERIORCUT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "BUGBATCH",
   "line": 43,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE BUGBATCH: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DRAFTING",
   "line": 43,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DRAFTING: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "QSPARITY",
   "line": 43,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE QSPARITY: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "QSCUT",
   "line": 43,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE QSCUT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WORKBENCH",
