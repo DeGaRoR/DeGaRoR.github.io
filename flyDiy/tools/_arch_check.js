@@ -324,6 +324,22 @@ if (!process.argv.includes('--selftest')) {
         if (KN === 'fuel' || KN === 'all') game.fuel = JSON.parse(JSON.stringify(spec.fuel));
         console.log('           ARCH_KNOB=' + KN + ': engines z ' + (game.engines || []).map(e => e && e.z != null ? (+e.z).toFixed(2) : '.').join('/') + ', prop ' + (game.prop ? 'D' + game.prop.D : 'absent') + ', fuel ' + JSON.stringify(game.fuel || null).slice(0, 60));
       }
+      if (process.env.ARCH_RESTORE_FILE && game) {   // (WS-582 split) designBake's value put back at each listed path (absent -> deleted)
+        const P = JSON.parse(require('fs').readFileSync(process.env.ARCH_RESTORE_FILE, 'utf8'));
+        const cl = v => v === undefined ? undefined : JSON.parse(JSON.stringify(v));
+        game = cl(game);
+        for (const p of P) {
+          const ks = p.split('.'); let d = spec, g = game;
+          for (let i = 0; i < ks.length - 1; i++) {
+            d = d == null ? undefined : d[ks[i]];
+            if (g[ks[i]] == null || typeof g[ks[i]] !== 'object') g[ks[i]] = Array.isArray(d) ? [] : {};
+            g = g[ks[i]];
+          }
+          const last = ks[ks.length - 1], dv = d == null ? undefined : d[last];
+          if (dv === undefined) delete g[last]; else g[last] = cl(dv);
+        }
+        console.log('           ARCH_RESTORE: ' + P.length + ' path(s) put back from designBake');
+      }
       if (process.env.ARCH_PAGE && game) {   // (WS-582 probe) the spec the PAGE's load door built (page_birth.js), flown instead
         const PB = JSON.parse(require('fs').readFileSync(process.env.ARCH_PAGE, 'utf8')).builds[a.key];
         if (PB) { game = PB.spec; console.log('           ARCH_PAGE: the page birth (GARAGE_SPEC.get after the load door), engines z ' + (game.engines || []).map(e => e && e.z != null ? (+e.z).toFixed(2) : '.').join('/') + ', prop ' + (game.prop ? 'D' + game.prop.D : 'absent') + ', fuel ' + JSON.stringify(game.fuel || null).slice(0, 60)); }
