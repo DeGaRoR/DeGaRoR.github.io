@@ -1,0 +1,3 @@
+job: wxm3-c (* World · airfields, WS-549)
+ref: HEAD checked 3f9e86ede9ff53829e5bc74671d73fb2458340e9
+utc start 2026-12-23T22:22:07Z; nproc 4; node v22.24.0; runner WORKER-7 (cloud)

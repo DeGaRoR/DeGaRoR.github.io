@@ -1,0 +1,22 @@
+RUNNING wxm3-c (started)
+card: 3f9e86ede9ff53829e5bc74671d73fb2458340e9 (WX-MENU, 2 commits on master 9bc7a13a5; sources only), HEAD checked, built here (node tools/build.js, not committed)
+command (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=<the list> (gates.log, whole). Both sides ran side by side on one 4-CPU container, beside another job (heatnet-h1f-1-b). All 11 are node-only; CLOUD and UISMOKE each hold a Date.now/performance.now line: noted, not withheld.
+
+per gate: this side | the other side (own GATE lines):
+  WXMENU           (pending)          | (not on master)
+  CLOUD            (pending)          | (pending)
+  HONESTY          (pending)          | (pending)
+  CLIMATE          (pending)          | (pending)
+  WEATHERPLAN      (pending)          | (pending)
+  DAY              PASS               | PASS
+  WEATHER          (pending)          | (pending)
+  UISMOKE          (pending)          | (pending)
+  NIGHTVISIBILITY  PASS               | PASS
+  COMMITHYGIENE    (pending)          | (pending)
+  BUILT            (pending)          | (pending)
+
+FAIL lines here (first 40):
+
+FAIL lines only on this side (by text, vs the other side):
+
+run_gates summary:
