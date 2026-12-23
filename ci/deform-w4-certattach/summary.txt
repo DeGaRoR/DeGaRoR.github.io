@@ -1,0 +1,32 @@
+PARTIAL deform-w4-certattach: card 3def14c76 vs master 8dec759d6 - gates RUNNING; tour bits identical yes; strict ok yes
+
+2) BITS (probe only), clean env (FLYDIY_CERT / _STRICT / _CACHE unset; env | grep FLYDIY printed nothing: env_bits.txt), card and master
+   side by side, each from its own flyDiy/:
+   node tools/tour_real_node.js --root <checkout> --build builds/cub_2026-09-20_corrected.json --order HOME,HOME --damage 1 --out <file.json>
+   HOME,HOME was accepted (not refused). Both exit 0. Both logs: "ok   HOME > HOME            637 s | dep: turned 253.5 deg (U-turn), roll
+   203.3 m in, lift-off 99.2 m | final 1039.5 m / 155.3 m, clear 52.4 m (forest) | td sink 1.02 m/s, 15.5 m/s, run 106 m, off 0 m | fuel 43.4 L"
+   IDENTICAL, wall-clock aside: jdiff.py (every leaf path, arrays by index) finds 1 differing leaf: $.wall (406.546 card / 405.67 master).
+   No other field differs (rows, legs, obstacles, fuel, game, world, damage: the same). leg damage on both: yields 0, breaks 0.
+
+3a) FLYDIY_CERT=1, card, the same tour_real_node run (tour_card_cert.log / .json):
+   - the log shows NO 'cert' line and no certStamp: tour_real_node calls attachCert(C, def) without opt.log, and the plain (non --game) path
+     makes its sim from def (def.cert), it does not call certStamp. Evidence that it attached: with FLYDIY_CERT_CACHE unset, _cert.js's
+     default disk cache (os.tmpdir() = /tmp -> /tmp/flydiy-cert) received 8c819a04_404.json at 04:51:37Z, 30 s into this run
+     (04:51:07Z -> 04:59:13Z); 8c819a04 is the Cub's genCertKey (the same key 3b's attachCert logs). (I copied that file here as
+     flydiy-cert_from_3a_8c819a04_404.json and removed /tmp/flydiy-cert at 05:05:51Z, so the gate runs see no cache from my probe.)
+   - the flight did NOT change: tour_card.json vs tour_card_cert.json, 1 differing leaf: $.wall (406.546 / 485.376); breaks 0 -> 0,
+     yields 0 -> 0 (legs[0].damage {"yields": 0, "breaks": 0, "dented": false, "crashed": false, "gPeak": 1.5}) both.
+
+3b) FLYDIY_CERT_STRICT=1, card, from the card's repo root: node strict_test.js (written here; loads the Cub card through tools/_load_build.js,
+   C.buildGen; C.makeWorld() for the world), twice with FLYDIY_CERT_CACHE=<scratch>/ca/certcache (a scratch directory, empty before run 1,
+   in place of /tmp/certcache: my runner rules keep my files in my scratchpad). strict_test.log, word for word:
+   run 1: (1) makeSim WITHOUT a cert threw: CERT-STRICT: a damage-on drawn build flown without its certificate - attachCert(C, def) first (tools/_cert.js, WS-548)
+          (2) attachCert: 16225 ms (wall, around the call); returned a certificate (limit 3.8, 404 members); def.cert present
+          (2) attachCert log: cert 8c819a04 computed 16225 ms
+          (2) makeSim WITH the cert: did not throw (as required)
+   run 2: (1) the same CERT-STRICT throw
+          (2) attachCert: 9 ms (wall, around the call) ...; attachCert log: cert 8c819a04 disk 8 ms
+          (2) makeSim WITH the cert: did not throw (as required)
+   STRICT OK: yes (throws without, does not throw with; the second attachCert read the disk: 16225 ms -> 9 ms).
+
+1) GATES: running (card, then master, alone, clean env; --verbose). The next push adds them.

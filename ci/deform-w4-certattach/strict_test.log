@@ -1,0 +1,18 @@
+== run 1: FLYDIY_CERT_STRICT=1 FLYDIY_CERT_CACHE=/tmp/claude-0/s/508612108181/scratchpad/ca/certcache node strict_test.js (from the card's repo root) ==
+env FLYDIY_*: {"FLYDIY_CERT_STRICT":"1","FLYDIY_CERT_CACHE":"/tmp/claude-0/s/508612108181/scratchpad/ca/certcache"}
+def: piperCub, 404 members, genDamageOn true, def.cert absent
+(1) makeSim WITHOUT a cert threw: CERT-STRICT: a damage-on drawn build flown without its certificate - attachCert(C, def) first (tools/_cert.js, WS-548)
+(1) verdict: threw CERT-STRICT (as required)
+(2) attachCert: 16225 ms (wall, around the call); returned a certificate (limit 3.8, 404 members); def.cert present
+(2) attachCert log: cert 8c819a04 computed 16225 ms
+(2) makeSim WITH the cert: did not throw (as required)
+exit 0
+== run 2: FLYDIY_CERT_STRICT=1 FLYDIY_CERT_CACHE=/tmp/claude-0/s/508612108181/scratchpad/ca/certcache node strict_test.js (from the card's repo root) ==
+env FLYDIY_*: {"FLYDIY_CERT_STRICT":"1","FLYDIY_CERT_CACHE":"/tmp/claude-0/s/508612108181/scratchpad/ca/certcache"}
+def: piperCub, 404 members, genDamageOn true, def.cert absent
+(1) makeSim WITHOUT a cert threw: CERT-STRICT: a damage-on drawn build flown without its certificate - attachCert(C, def) first (tools/_cert.js, WS-548)
+(1) verdict: threw CERT-STRICT (as required)
+(2) attachCert: 9 ms (wall, around the call); returned a certificate (limit 3.8, 404 members); def.cert present
+(2) attachCert log: cert 8c819a04 disk 8 ms
+(2) makeSim WITH the cert: did not throw (as required)
+exit 0

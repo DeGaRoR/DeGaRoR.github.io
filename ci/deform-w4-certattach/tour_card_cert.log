@@ -1,0 +1,8 @@
+tour_real_node: cub_2026-09-20_corrected.json (span 10.70 m), damage ON, 950 obstacles + 43 trunks; HOME > HOME
+  ok   HOME > HOME            637 s | dep: turned 253.5 deg (U-turn), roll 203.3 m in, lift-off 99.2 m | final 1039.5 m / 155.3 m, clear 52.4 m (forest) | td sink 1.02 m/s, 15.5 m/s, run 106 m, off 0 m | fuel 43.4 L
+TOUR DONE - 1 legs, 637 s sim, 485 s wall
+-> /tmp/claude-0/s/508612108181/scratchpad/ca/tour_card_cert.json
+
+real	8m6.610s
+user	8m10.846s
+sys	0m2.154s

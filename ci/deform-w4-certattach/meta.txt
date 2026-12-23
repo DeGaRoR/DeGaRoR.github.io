@@ -1,0 +1,9 @@
+job: deform-w4-certattach   out: claude/ci-results-deform-w4-certattach (from origin/master, only ci/deform-w4-certattach/)
+card   3def14c7662a2cf88b20f199f2f8915e2790c163 (claude/deform-certattach-r)  git rev-parse HEAD: 3def14c7662a2cf88b20f199f2f8915e2790c163
+master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302                               git rev-parse HEAD: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+both: git worktree add --detach; NOT rebuilt (the built files as committed on each side, as asked); nothing committed in either
+bits: card and master at once, UTC 2026-12-23T04:43:58Z -> 2026-12-23T04:51:07Z, exits 0 / 0
+3a:   FLYDIY_CERT=1 card, UTC 2026-12-23T04:51:07Z -> 2026-12-23T04:59:13Z, exit 0
+3b:   cd <card> && env -u FLYDIY_CERT FLYDIY_CERT_STRICT=1 FLYDIY_CERT_CACHE=<scratch>/ca/certcache node strict_test.js   (x2, ~04:45Z)
+env | grep FLYDIY before the bits: (nothing) - env_bits.txt
+nproc: 4   node -v: v22.24.0
