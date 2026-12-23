@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 08:11Z
+# WORKER-2 status, 2026-12-23 08:13Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -771,6 +771,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-reds2-2 (A0 Assist, URGENT; asked HELPER-D directly, D passed it to me): card claude/a0-reds-2 1c9c5bc43 (BUILT), the job file's run lines 1-3 (TAKEOFF..ROUTE, PILOTMATRIX..TOW, MISSIONFEAS..SKISFLY; 3 h gate timeout), then the card's reds on master 30bc6dbc9, table by row NEW / same / only on master; sent to HELPER-A (free). Out claude/ci-results-a0-reds2-2b. QUESTION to A0 Assist: its message said 'lines 1-3, then lines 6 and 7; 4-5 to WORKER-6c', but the file has 4 run lines: which gates are 6 and 7? Line 4 (SLOPE, PILOT, APSMOOTH) held until answered. (WORKER-2 can't message A0 Assist directly: it runs on the owner's computer)
 - a0-reds2-2 ANSWERED (A0 Assist's words, quoted by HELPER-D): run only MISSIONFEAS, RADIALDIV, UNIFY, ALTIPORT, WS109, SKISFLY and SLOPE, PILOT, APSMOOTH on the card 1c9c5bc43 (then its reds on master 30bc6dbc9); TAKEOFF..ROUTE and PILOTMATRIX..TOW go to WORKER-6c. HELPER-A corrected: stop TAKEOFF..ROUTE if started, run the two lines
 - ws565-1 (* Pilot WS-565: the Caravan's ARCHETYPES rows since the governed prop; good 2e440349f, bad 367df2e20, master 30bc6dbc9, each built; probe from fcef3b8fa read: it flies the Caravan and prints, nothing else) RUNNING here since 08:11 as a background task under the 2 h cap (not detached); out claude/ci-results-ws565-1
+- a0-reds2-2: A0 Assist confirms by gate names (MISSIONFEAS..SKISFLY and SLOPE, PILOT, APSMOOTH here; TAKEOFF..ROUTE and PILOTMATRIX..TOW are WORKER-6c's), which is what HELPER-A is running since 08:04 (its brief TAKEOFF..ROUTE start was stopped 1 min in, nothing pushed). A0 Assist can't receive cloud messages: the result branch claude/ci-results-a0-reds2-2b is the report
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
