@@ -17,5 +17,5 @@
 // GATE INSTANT's two aeroplanes carry one engine on the nose and its rows turn no sit: it could see neither.
 // Usage: node --max-old-space-size=8192 tools/_instant_rel_check.js      (about 25 min alone; exit 1 on any difference)
 'use strict';
-process.argv.push('--gate', 'INSTANTREL', '--builds', 'dc3,petrel,cub', '--only', 'wgSpan,wgChord,stSpan,s1X,s1Z,seatH');
+process.argv.push('--gate', 'INSTANTREL', '--builds', 'dc3,petrel,cub', '--only', 'wgSpan,wgChord,stSpan,s1X,s1Z,seatH,gearPos');   // WS-554 A: gearPos - the retract's preview row poses on every tick (the Cub has none: skipped)
 require('./_instant_check.js');

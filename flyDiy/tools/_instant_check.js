@@ -41,7 +41,7 @@ const SHD = require('./_shard.js');   // PERF-SLIDERS: the builds dealt over the
 const ROWS = (opt('only', null) ? opt('only').split(',') : ['wgSpan', 'wgChord', 'stSpan', 's1X', 'seatH', 'paxLen', 'halfW', 'roofY', 'noseDroop', 'rimW', 'dashDepth', 'frCabTopW', 'dashBack', 'shoulderT', 'thrX', 'stickX']);
 // WS-554 A: a POSE row (a cockpit control's place) - every drag tick must pose the control where it stands (no build at all),
 // and the release's aeroplane is the plain build's as for every row (thrX, stickX joined the rows)
-const POSE_ROW = /^(stick|thr|park|fsel|trim)[XYZ]$/;
+const POSE_ROW = /^((stick|thr|park|fsel|trim)[XYZ]|gearPos)$/;
 const log = s => console.log('  ' + s);
 // --settle: the page's ms after the release (the floats' CG handshake - the balance's answer, a rebuild when the CG
 // moved 2 cm - closes over a few seconds of the page's clock; a drag compared before it closes compares two moments)

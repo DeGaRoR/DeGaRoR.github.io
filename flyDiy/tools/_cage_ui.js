@@ -1886,14 +1886,30 @@ const PREVIEW = { n: 0, last: null, deform: 0, deformWhy: '', pose: 0 };
 // The census (tools/perf/slider_census.js, the DC-3 in the Lab on the HP) had these rows rebuilding the crew layer on
 // every tick: 350-680 ms, ~1 fps. The release is the WHOLE build, as after a crew that moved in the drag (POSE_DRAG,
 // releaseWhy's crew rule below): the aeroplane that stands after it is the plain build's
-const POSE_KEY = /^(stick|thr|park|fsel|trim)[XYZ]$/;
+const POSE_KEY = /^((stick|thr|park|fsel|trim)[XYZ]|gearPos)$/;
 let POSE_DRAG = false, POSE_CACHE = null;
 function poseTick(k) {
   const CH = window.CAGE_CHAIN, seq = CH && CH.seqNow ? CH.seqNow() : -1;
   if (!POSE_CACHE || POSE_CACHE.seq !== seq || POSE_CACHE.scene !== scene) {
     const objs = [];
-    scene.traverse(o => { if (o.userData && o.userData.poseKeys) objs.push(o); });
-    POSE_CACHE = { seq, scene, objs };
+    const gears = [];
+    scene.traverse(o => { if (o.userData && o.userData.poseKeys) objs.push(o); if (o.userData && o.userData.gearPose) gears.push(o); });
+    POSE_CACHE = { seq, scene, objs, gears };
+  }
+  // the gear position (a retractable build's preview row): the units, the brace, the actuator and the doors posed by the one
+  // kinematics the build and the flight pose them by (src/core/62c_gear_mech.js gearMechPose, _cage_gear.js GM3)
+  if (k === 'gearPos') {
+    const gs = POSE_CACHE.gears.filter(o => o.parent);
+    if (!gs.length) { PREVIEW.deformWhy = 'no posed gear'; return false; }
+    const g = Math.max(0, Math.min(1, P.gearPos == null ? 1 : +P.gearPos));
+    for (const grp of gs) {
+      const GP = grp.userData.gearPose, T = GP.CM.gearMechPose(GP.R, g);
+      grp.traverse(o => { const t = o.name && T[o.name]; if (!t) return;
+        o.matrix.set(t[0], t[1], t[2], t[3], t[4], t[5], t[6], t[7], t[8], t[9], t[10], t[11], 0, 0, 0, 1);
+        o.matrix.decompose(o.position, o.quaternion, o.scale); });
+      grp.updateMatrixWorld(true);
+    }
+    return true;
   }
   const hit = POSE_CACHE.objs.filter(o => o.parent && o.userData.poseKeys.includes(k));
   if (!hit.length) { PREVIEW.deformWhy = 'no posed control for ' + k; return false; }
