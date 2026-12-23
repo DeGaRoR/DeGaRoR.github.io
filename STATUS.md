@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T21:44:49Z)
+# WORKER-3 status (2026-12-23T21:52:35Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1647,6 +1647,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   m a6ee96595: ok   TOFIRST  off Skyline Altiport (696 m), sent to Jolene 7.6 km away: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.2: direct 656 m, final 77 m; landed on the runway 1363 m in (849 past the aim), 9.3 m off the centreline, sink 0.26 m/s, 593 m left (completed)
   The 13 gates and APSMOOTH run on both sides now (helper 1 = p, helper 6 = m).
 [21:44Z] * World · rocks & ground: stone-core-b (helper 2) is alive and polling, but slow: chunk 1 of 9 was at 13/42 runner jobs at 21:16Z, held up by DERIVED's 18 shards (DERIVED falls in half B's first chunk). No partial pushed yet; it lands when chunk 1 ends. The later chunks have no gate as heavy as DERIVED, but expect the whole half to run well into the night.
+[21:52Z] * World · water: ws575-rp-2 taken (b6d56f82b = the tip of claude/water-mirror-rp-1): a SIDE RUN on my box now (node only, light; 14.8 GB free beside pl-k13-a): build, then WATER, PROGRAMS, COMMITHYGIENE --jobs=1 --verbose. This box's clone is full-depth, so COMMITHYGIENE needs no deepening (the deepen-and-rerun stays in the script in case). Summary: each gate's rows word for word, the new 'every uniform the water declares has its value in the table' row on top. Out claude/ci-results-ws575-rp-2, ~10 min.
 
 ## Running now
 pl-k13-a
