@@ -168,7 +168,13 @@ const TOW_DRV = { near: 0.9, kVs: 1.6, kClimb: 1.15, std: { v: 28, pull: 1.65, m
                   // creeps at take.v (m/s) until the line holds take.T of the planned pull for take.hold s (or take.maxT s at
                   // most), then ALL OUT. The car drove off at its full pace into 2 m of slack: the line came taut at ~3.5 m/s,
                   // its damper alone 2.3 kN - the Archaeopteryx's 80 daN line (weak link 1.6 kN) broke before it rolled
-                  take: { v: 1.0, T: 0.15, hold: 0.5, maxT: 12 } };
+                  take: { v: 1.0, T: 0.15, hold: 0.5, maxT: 12 },
+                  // GLIDERS (WS-524, gliders-size2): A HEAVY GLIDER IS TOWED NEARER ITS OWN SPEED - the standard car held 28 m/s
+                  // whatever the glider: the LS4 full of water (own launch speed 34.0) sat on its tail at 1.28 Vs, the wing at
+                  // 60 % of its stall AoA, lift = weight to the percent - off the ground on one flight, a rejected take-off on the
+                  // next for +3 kg. The car now runs at the glider's own speed, at most carMax (m/s, 120 km/h: a tow car on a
+                  // strip); under std.v as before (the motorglider 25.9 stays at 28)
+                  carMax: 33.3 };
 // GLIDERS (WS-524, A0 for the user 22 Dec): THE GLIDER'S OWN LINE FORCE - a card's gear.towLineDaN (def.params.towLineN, N) is the
 // pull the driver holds (plan.pull, as a share of the glider's weight, mG kg) and its WEAK LINK (plan.weak: towLineWeakK x
 // it, GEN_RULES.towLine.weakK); without it the plan is as before (the 6 kN link, the class pull). A glider broken by our
@@ -176,7 +182,8 @@ const TOW_DRV = { near: 0.9, kVs: 1.6, kClimb: 1.15, std: { v: 28, pull: 1.65, m
 const towLineWeakK = () => (typeof GEN_RULES !== 'undefined' && GEN_RULES.towLine && GEN_RULES.towLine.weakK) || 2;
 function towPlan(def, Vs, mG) {
   const ap = def && def.params && def.params.ap, v = Math.max(TOW_DRV.kVs * (Vs || 0), TOW_DRV.kClimb * ((ap && ap.VClimb) || 0));
-  const plan = v > 0 && v < TOW_DRV.near * TOW_DRV.std.v ? Object.assign({ v }, TOW_DRV.light) : Object.assign({}, TOW_DRV.std);
+  const plan = v > 0 && v < TOW_DRV.near * TOW_DRV.std.v ? Object.assign({ v }, TOW_DRV.light)
+    : Object.assign({}, TOW_DRV.std, { v: Math.min(TOW_DRV.carMax, Math.max(TOW_DRV.std.v, v)) });
   const FL = def && def.params && +def.params.towLineN;
   if (FL > 0) { plan.lineN = FL; plan.weak = towLineWeakK() * FL; if (mG > 0) plan.pull = FL / (mG * 9.81); }
   return plan;
