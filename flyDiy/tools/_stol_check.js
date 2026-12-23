@@ -220,6 +220,15 @@ console.log('1. OFF IS THE BITS (' + Object.keys(CARDS).length + ' cards against
         ok(Object.keys(NEU).length > 0 && Object.keys(C.genStolCageOff(Object.assign({}, NEU))).length === 0,
            'the neutral engine dials here are the core\'s (genStolCageOff drops all ' + Object.keys(NEU).length + ')');
       for (const r of Object.keys(NEU)) if (J2.cage && J2.cage[r] === NEU[r]) delete J2.cage[r];
+      // HEAT-NET ADVISORY (the user 23 Dec: "advisory only for now"): the keys the join measures for the advisory air model
+      // alone (ring, band, gill plate) go as the STOL rows go - through the core's own genHeatAdviceOff, the same function
+      // the certificate store's key leaves them out with (so the key check below stays strict: it hashes the spec as joined)
+      if (k === Object.keys(BUILDS)[0] && typeof C.genHeatAdviceOff === 'function') {
+        const cj = J.cooling || {}, off = C.genHeatAdviceOff(cj);
+        ok(C.GEN_HEAT_ADVICE_KEYS.every(r => !(r in off)) && Object.keys(cj).filter(r => !(r in off)).every(r => C.GEN_HEAT_ADVICE_KEYS.indexOf(r) >= 0),
+           'the advisory air model\'s measured keys here are the core\'s (' + C.GEN_HEAT_ADVICE_KEYS.join(', ') + '), and nothing else is dropped from ' + k + '\'s cooling block');
+      }
+      if (J2.cooling && typeof C.genHeatAdviceOff === 'function') J2.cooling = C.genHeatAdviceOff(J2.cooling);
       const sameSpec = atDef && JSON.stringify(J2) === JSON.stringify(B.spec);
       // G2827: EVERY key the game hashes a build by is master's - the certificate (against the page's defaults), the
       // parked fleet's bakes (no defaults: parked.js fleetSig), the certificate store's (genCertKey), the procurement's

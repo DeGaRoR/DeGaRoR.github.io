@@ -969,6 +969,19 @@ function genCooling(S, o) {
 }
 // the advisory's few words: the hot climb's margin and what binds, the taxi's, the fins' drop and where it came from, and
 // the hint (what a drawing would change - an outlet at the right end, the inlets, or nothing a hole can do)
+// HEAT-NET ADVISORY, THE KEY STAYS (the user 23 Dec: "advisory only for now"): the keys the join measures for the new air
+// model alone - the ring, the gap's band, the gill plate (the whole cowl's and each unit's own). While GEN_RULES.heatNet
+// is off no certified number reads them (today's law never does), so the certificate store's key (genCertKeySpec) leaves
+// them out and a build keeps its stored certificate; the fixtures that compare a joined spec to master's drop them the
+// same way, through this one function (GATE STOL found the key moving on the six validated builds, heatnet-8)
+const GEN_HEAT_ADVICE_KEYS = ['ring', 'band', 'gillsPlate'];
+function genHeatAdviceOff(cooling) {
+  if (!cooling || typeof cooling !== 'object' || GEN_RULES.heatNet) return cooling;
+  const drop = o => { const v = Object.assign({}, o); for (const k of GEN_HEAT_ADVICE_KEYS) delete v[k]; return v; };
+  const c = drop(cooling);
+  if (Array.isArray(c.units)) c.units = c.units.map(u => u && typeof u === 'object' ? drop(u) : u);
+  return c;
+}
 function genHeatAdvice(A) {
   const K = GEN_COOL, H = A.hot, r2 = v => Math.round(v * 100) / 100, r3 = v => Math.round(v * 1000) / 1000;
   const m = H.margin, ok = m >= K.pass, fin = v => v != null && isFinite(v);
