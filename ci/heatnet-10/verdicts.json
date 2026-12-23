@@ -4505,32 +4505,62 @@
  {
   "id": "NODUMMY",
   "line": 69,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE NODUMMY: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HANGAR",
   "line": 69,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HANGAR: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DERELICT",
   "line": 69,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DERELICT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ENERGYBASE",
   "line": 69,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ENERGYBASE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ENERGY",
   "line": 69,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ENERGY: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "TANKMOUNT",
   "line": 69,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE TANKMOUNT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "TANKBAYS",
