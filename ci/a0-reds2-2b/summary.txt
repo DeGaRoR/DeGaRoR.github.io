@@ -1,33 +1,48 @@
-RUNNING a0-reds2-2: card lines 2 of 2 done (the job file lines 3 and 4; its lines 1-2 went to WORKER-6c), card PASS 5 / FAIL 4 / NO VERDICT 0; card reds on master: 0 of 4 run
+RUNNING a0-reds2-2: card lines 2 of 2 done (the job file lines 3 and 4; its lines 1-2 went to WORKER-6c), card PASS 5 / FAIL 4 / NO VERDICT 0; card reds on master: 4 of 4 run
 a0-reds2-2 (A0 Assist): CARD 1c9c5bc4399f985fefa7377e210c09844158b615 (claude/a0-reds-2) vs MASTER 30bc6dbc9c454b9a806e1f44de43fb22984d394e; both BUILT as committed (not built here); run_gates_long.js (3 h gate timeout); verdicts from each gate's own GATE line only
 
 == EVERY GATE LINE, card | master (master only for the card's reds)
-  MISSIONFEAS  card: GATE MISSIONFEAS: FAIL (2) [card_L03.log]  ||  master: not run yet
+  MISSIONFEAS  card: GATE MISSIONFEAS: FAIL (2) [card_L03.log]  ||  master: GATE MISSIONFEAS: FAIL (2) [master_R01.log]
   RADIALDIV    card: GATE RADIALDIV: PASS [card_L03.log]  ||  master: -
-  UNIFY        card: GATE UNIFY: FAIL / PASS / PASS / PASS [card_L03.log]  ||  master: not run yet
-  ALTIPORT     card: GATE ALTIPORT: FAIL (1) / FAIL (2) / FAIL (3) / PASS [card_L03.log]  ||  master: not run yet
-  WS109        card: GATE WS109: PASS / FAIL (1) / PASS / PASS [card_L03.log]  ||  master: not run yet
+  UNIFY        card: GATE UNIFY: FAIL / PASS / PASS / PASS [card_L03.log]  ||  master: GATE UNIFY: FAIL / FAIL / FAIL / FAIL [master_R01.log]
+  ALTIPORT     card: GATE ALTIPORT: FAIL (1) / FAIL (2) / FAIL (3) / PASS [card_L03.log]  ||  master: GATE ALTIPORT: FAIL (2) / FAIL (2) / FAIL (4) / PASS [master_R01.log]
+  WS109        card: GATE WS109: PASS / FAIL (1) / PASS / PASS [card_L03.log]  ||  master: GATE WS109: PASS / PASS / PASS / PASS [master_R01.log]
   SKISFLY      card: GATE SKISFLY: PASS [card_L03.log]  ||  master: -
   SLOPE        card: GATE SLOPE: PASS [card_L04.log]  ||  master: -
   PILOT        card: GATE PILOT: PASS / PASS / PASS [card_L04.log]  ||  master: -
   APSMOOTH     card: GATE APSMOOTH: PASS [card_L04.log]  ||  master: -
 
 == THE CARD vs MASTER TABLE, BY FAIL ROW (NEW = card only, same = both, only on master)
-  MISSIONFEAS: card GATE MISSIONFEAS: FAIL (2) | master not run yet
-      (master not run yet) FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
-      (master not run yet) FAIL 3d ...and stops on the stand  (914.1 m)
-  UNIFY: card GATE UNIFY: FAIL / PASS / PASS / PASS | master not run yet
-      (master not run yet) FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day with its own 8 kt / 250 deg breeze, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] FAULTS off-strip | judged {"Vtd":28.5,"tail":4.6,"need":292,"needShort":245,"room":175,"grade":0.067}
-  ALTIPORT: card GATE ALTIPORT: FAIL (1) / FAIL (2) / FAIL (3) / PASS | master not run yet
-      (master not run yet) FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 828.2 m MSL, 1538 m out (119.3 m over the strip's highest ground; the circuit 305 m))
-      (master not run yet) FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 755.1 m MSL (the strip 687..709 m); no flare-guard said | )
-      (master not run yet) FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 190 member(s) yielded (first: {"beam":47,"cls":"fus","t":1111.8806306149495}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 2 nodes))
-      (master not run yet) FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1067,"breaks":19,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1067 member(s) yielded (first: {"beam":125,"cls":"fus","t":994.7831943033311}); break: 19 member(s) broke; prop-strike: the propeller struck (ground, t 989.8); dent: the airframe dented; obstacle: a node inside an obstacle on 4 steps (max 10 nodes))
-      (master not run yet) FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1067 member(s) yielded (first: {"beam":125,"cls":"fus","t":994.7831943033311}); break: 19 member(s) broke; prop-strike: the propeller struck (ground, t 989.8); dent: the airframe dented; obstacle: a node inside an obstacle on 4 steps (max 10 nodes))
-      (master not run yet) FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1666.9 m out)
-  WS109: card GATE WS109: PASS / FAIL (1) / PASS / PASS | master not run yet
-      (master not run yet) FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
+  MISSIONFEAS: card GATE MISSIONFEAS: FAIL (2) | master GATE MISSIONFEAS: FAIL (2)
+      same          FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+      NEW           FAIL 3d ...and stops on the stand  (914.1 m)
+      only on master FAIL 3d ...and stops on the stand  (913.4 m)
+  UNIFY: card GATE UNIFY: FAIL / PASS / PASS / PASS | master GATE UNIFY: FAIL / FAIL / FAIL / FAIL
+      NEW           FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day with its own 8 kt / 250 deg breeze, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] FAULTS off-strip | judged {"Vtd":28.5,"tail":4.6,"need":292,"needShort":245,"room":175,"grade":0.067}
+      only on master FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+      only on master FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+      only on master FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+      only on master FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+      only on master FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+  ALTIPORT: card GATE ALTIPORT: FAIL (1) / FAIL (2) / FAIL (3) / PASS | master GATE ALTIPORT: FAIL (2) / FAIL (2) / FAIL (4) / PASS
+      NEW           FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 828.2 m MSL, 1538 m out (119.3 m over the strip's highest ground; the circuit 305 m))
+      NEW           FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 755.1 m MSL (the strip 687..709 m); no flare-guard said | )
+      NEW           FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 190 member(s) yielded (first: {"beam":47,"cls":"fus","t":1111.8806306149495}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 2 nodes))
+      NEW           FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1067,"breaks":19,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1067 member(s) yielded (first: {"beam":125,"cls":"fus","t":994.7831943033311}); break: 19 member(s) broke; prop-strike: the propeller struck (ground, t 989.8); dent: the airframe dented; obstacle: a node inside an obstacle on 4 steps (max 10 nodes))
+      NEW           FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1067 member(s) yielded (first: {"beam":125,"cls":"fus","t":994.7831943033311}); break: 19 member(s) broke; prop-strike: the propeller struck (ground, t 989.8); dent: the airframe dented; obstacle: a node inside an obstacle on 4 steps (max 10 nodes))
+      NEW           FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1666.9 m out)
+      only on master FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+      only on master FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+      only on master FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+      only on master FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 190 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.9479729568834}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 2 nodes))
+      only on master FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":877.8,"fuel":25})
+      only on master FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":823,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 823 member(s) yielded (first: {"beam":443,"cls":"fus","t":1137.0770831435598}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 4 steps (max 9 nodes))
+      only on master FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 823 member(s) yielded (first: {"beam":443,"cls":"fus","t":1137.0770831435598}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 4 steps (max 9 nodes))
+      only on master FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.7 m MSL, 1666.8 m out)
+  WS109: card GATE WS109: PASS / FAIL (1) / PASS / PASS | master GATE WS109: PASS / PASS / PASS / PASS
+      NEW           FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
 
 == LOGS
   card_L03.log
   card_L04.log
+  master_R01.log
