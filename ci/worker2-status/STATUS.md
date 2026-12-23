@@ -1,10 +1,11 @@
-# WORKER-2 status, 2026-12-23 01:53Z
+# WORKER-2 status, 2026-12-23 01:56Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **heatadv-1**, started 01:13Z
 - **tracecert2-m**, started 01:53Z
+- **heatadv-3**, started 01:56Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -717,6 +718,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-pilotpage-1 DONE 01:50 (* A0 REDS, PILOTPAGE alone on master 8dec759d6): claude/ci-results-reds-pilotpage-1 bc1fd9c5b. The gate's own line says GATE PILOTPAGE: FAIL (4), but every row broke at 24.4 s on 'no page target' again (note.txt: 15.5 GB free, Chrome for Testing 158.0.8127.88). CAUSE, checked here: tour_real.js starts Chrome WITH a window (headless only under its --headless flag, the mock's plumbing check), and cloud boxes have no X server: Chrome prints 'Missing X server or $DISPLAY ... The platform failed to initialize. Exiting.' So this is an ENV failure of the box, not a verdict on the game. Xvfb and xvfb-run are installed here: on A0 REDS's word I can rerun it as 'xvfb-run -a <the same command>' (that changes the command, so not done unasked)
 - car4-d (* Garage, asked by A0: 10 gates on claude/garage-car-4 24aed1a3f vs master (DRIVETRAFFIC unknown on master, skipped), then gsel_shot.js on the branch) sent to HELPER-D (idle); out claude/ci-results-car4-d. Note: the line-47 test bug is still in gsel_shot.js on that tip
 - heatadv-2 DONE 01:53 (* Engines heat, e34907ee8 built): claude/ci-results-heatadv-2 829fb962f, HEATNET FAIL (3), COOL PASS. FAIL rows: 'a way out at the firewall end twice as big (ring) passes more air: 0.595 -> 0.595 kg/s'; 'a face and no way out: 0.586 kg/s through the fins, the margin 1.078, the limit engine'; 'NEG (b): the ring zeroed drops the flow (0.595 -> 0.595 kg/s) - the row sees the outlet that is read'. summary.txt has ALL of HEATNET's section (NEG lines included); run.log whole. tracecert2-m next
+- heatadv-3 (* Engines heat, ~3 min: HEATNET,COOL --jobs=1 on 0b780e28c, built) STARTED in the side lane alongside tracecert2-m (light, single-job; report as heatadv-2: verdicts, FAIL rows, ALL of HEATNET's section); out claude/ci-results-heatadv-3
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
