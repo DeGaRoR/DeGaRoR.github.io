@@ -7,7 +7,7 @@ heatnet-10's own branch-only reds on PATCHWORKER ("FAIL the inline child: exit n
 
 master: 32 FAIL, 6 PASS of 38 gates
 
-gates with branch-only reds: SKIS, ROUNDTRIP, PAVEXACT, PATCHWORKER, REALREFS, PARTS, ENGUNITS, INSTANT
+gates with branch-only reds: SKIS, ROUNDTRIP, PAVEXACT, PATCHWORKER, REALREFS, PARTS, ENGUNITS
 
 gate              master 30bc6dbc9          branch (heatnet-10, b14221be0)
 ------------------------------------------------------------------------------------
@@ -306,15 +306,13 @@ INSTANT           FAIL [FAIL (4 row(s) differ)]  FAIL [FAIL (4 row(s) differ)]
     FAIL  four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner)
     FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
 
-[INSTANT] master FAIL | branch FAIL -> BRANCH-ONLY ROWS
-  same row, numbers differ (3) - branch, then master:
+[INSTANT] master FAIL | branch FAIL -> same rows by name, numbers/hashes differ (master's red)
+  same row, numbers or hashes differ (4) - branch, then master:
+    B: halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 8ba25fda4586368b vs 2cd0a1ae4a5baa20  (noise 324)  release: whole (a deformed drag)  (10.5 s)
+    M: halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (20.0 s)
     B: roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.0 s)
     M: roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (19.5 s)
     B: noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.4 s)
     M: noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (18.8 s)
     B: dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (11.1 s)
     M: dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (23.7 s)
-  BRANCH-ONLY (1):
-    halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 8ba25fda4586368b vs 2cd0a1ae4a5baa20  (noise 324)  release: whole (a deformed drag)  (10.5 s)
-  only on master (1):
-    halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (20.0 s)
