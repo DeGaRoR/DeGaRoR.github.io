@@ -27,8 +27,8 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
-const C = require('./flight_core.js');
-const IN = require('./island_node.js');
+const C = require('../tools/flight_core.js');
+const IN = require('../tools/island_node.js');
 const V = require(path.join(ROOT, 'src/vehicle/vehicle.js'));
 const Dr = require(path.join(ROOT, 'src/vehicle/vehicle_drive.js'));
 const VI = require(path.join(ROOT, 'src/vehicle/vehicle_island.js'));
