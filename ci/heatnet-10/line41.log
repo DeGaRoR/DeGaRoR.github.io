@@ -19,3 +19,33 @@ start 2026-12-23T15:50:47Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
 [run_gates] 2/23 jobs done · running DERIVED/0 296 s, DERIVED/1 294 s
 [run_gates] 2/23 jobs done · running DERIVED/0 326 s, DERIVED/1 324 s
 [run_gates] 2/23 jobs done · running DERIVED/0 356 s, DERIVED/1 354 s
+[run_gates] 2/23 jobs done · running DERIVED/0 386 s, DERIVED/1 384 s
+[run_gates] 2/23 jobs done · running DERIVED/0 416 s, DERIVED/1 414 s
+[run_gates] 2/23 jobs done · running DERIVED/0 446 s, DERIVED/1 444 s
+[run_gates] 2/23 jobs done · running DERIVED/0 476 s, DERIVED/1 474 s
+[run_gates] 2/23 jobs done · running DERIVED/0 506 s, DERIVED/1 504 s
+[run_gates] 2/23 jobs done · running DERIVED/0 536 s, DERIVED/1 534 s
+[run_gates] 2/23 jobs done · running DERIVED/0 566 s, DERIVED/1 564 s
+[run_gates] 2/23 jobs done · running DERIVED/0 596 s, DERIVED/1 594 s
+[run_gates] 2/23 jobs done · running DERIVED/0 626 s, DERIVED/1 624 s
+[run_gates] 2/23 jobs done · running DERIVED/0 656 s, DERIVED/1 654 s
+[run_gates] 2/23 jobs done · running DERIVED/0 686 s, DERIVED/1 684 s
+[run_gates] 2/23 jobs done · running DERIVED/0 716 s, DERIVED/1 714 s
+[run_gates] 2/23 jobs done · running DERIVED/0 746 s, DERIVED/1 744 s
+[run_gates] 2/23 jobs done · running DERIVED/0 776 s, DERIVED/1 774 s
+[run_gates] 2/23 jobs done · running DERIVED/0 806 s, DERIVED/1 804 s
+[run_gates] 2/23 jobs done · running DERIVED/0 836 s, DERIVED/1 834 s
+[run_gates] 2/23 jobs done · running DERIVED/0 866 s, DERIVED/1 864 s
+[run_gates] 2/23 jobs done · running DERIVED/0 896 s, DERIVED/1 894 s
+[run_gates] 19/23 jobs done · running DERIVED/1 924 s, PANELGEAR 22 s
+=== RAYINDEX ===
+sphere indexed double      1159 hits
+  knot non-indexed front     685 hits
+  box transformed back       327 hits
+  soup double                882 hits
+  group of two               95 hits
+  instanced                  1283 hits
+  3176 rays both ways, 3188 checks, 9 indexes, 2862 fast asks
+GATE RAYINDEX: PASS
+[run_gates] 22/23 jobs done · running DERIVED/1 954 s
+[run_gates] 22/23 jobs done · running DERIVED/1 984 s

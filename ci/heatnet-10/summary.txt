@@ -1,4 +1,4 @@
-COUNTS 211 PASS / 28 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 203 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 212 PASS / 28 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 202 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -627,7 +627,8 @@ PILLAR           line40  PASS
     GATE PILLAR: PASS
 FITMANUAL        line40  PASS
     GATE FITMANUAL: PASS
-RAYINDEX         line41  PENDING (line running)
+RAYINDEX         line41  PASS
+    GATE RAYINDEX: PASS
 DERIVED          line41  PENDING (line running)
 PANELGEAR        line41  PENDING (line running)
 SHEDSHADOW       line41  PENDING (line running)

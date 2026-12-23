@@ -2589,8 +2589,12 @@
  {
   "id": "RAYINDEX",
   "line": 41,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE RAYINDEX: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DERIVED",
