@@ -1,0 +1,53 @@
+PARTIAL planes-finkeel-a3: PASS 2 / FAIL 3 / NO VERDICT 0
+
+HEAD 72527483cc79592897c6c7490193d4ed6b298b81, checked
+build: cd flyDiy && node tools/build.js rc=0 (uncommitted, never pushed): tools/flight_core.js (5229.6 KB), index.html (21227.3 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build cac97f40be1d (496 named inputs), 2958 ms
+  built sha256 24aaad7683f9fbfd7f72f37ce92af80f7efdfe5b86034663fcabb1df3947fbda flyDiy/index.html
+  built sha256 fb1f277ceb3e5a1cf3672598e6018c5b9af740ca33b9ae043becf62c7f2f27be flyDiy/dev.html
+  built sha256 714d40e8978c5b744689d37218ca5e3a8c36ce2f6ccf0feeb1d4b38ebf9acd81 flyDiy/sw.js
+  built sha256 eec29045c85f31f248572f8e800fbacc7f293b03e952a639f4887a0947f79558 flyDiy/version.json
+  built sha256 8dc4032a201ffcd419fa42f62754eccc860b0c619aac087b1eef34fade12be74 flyDiy/tools/flight_core.js
+command per batch (from the repo root): node flyDiy/tools/run_gates.js --jobs=2 --verbose --only=<6 gates>
+
+== GATE lines (sharded gates by all shards) ==
+FINKEEL: PASS
+  GATE FINKEEL: PASS (14 ok, 0 failed)
+FIN: PASS
+  GATE FIN: PASS
+REALBAND: FAIL
+  GATE REALBAND: FAIL
+TAKEOFF: FAIL
+  GATE TAKEOFF: FAIL
+STOL: FAIL
+  GATE STOL: FAIL
+DESIGNCHECK: (not run yet)
+GEOPARITY: (not run yet)
+JOINPARITY: (not run yet)
+SPECFIX: (not run yet)
+TAILWHEEL: (not run yet)
+ARCHETYPES: (not run yet)
+GEN: (not run yet)
+JOIN: (not run yet)
+
+== FAIL rows, word for word ==
+-- batch_01.log
+  FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+  FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+  FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+  FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+FAILED CHECKS: cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m) | jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m) | metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m) | floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m) | twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m) | rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+  FAIL dc3r moved, the core changed (3fce445188586285 -> 193129693b98cc5a): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61442; min LD 16.8372 -> 17.2826; min cgMAC 65.1824 -> 50.1004; min sm 6.97288 -> 20.0661; typ LD 16.8372 -> 17.2826; typ cgMAC 63.7711 -> 48.5188; typ sm 8.5762 -> 21.8386; mtow LD 16.8372 -> 17.2826; mtow cgMAC 65.5202 -> 49.6903; mtow sm 7.50564 -> 21.3431
+  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+VALIDATED - no FAIL row
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+DESIGNCHECK: 31/32 ok, 1 FAIL
+STOL      FAIL   402.1 s
+TAKEOFF   FAIL   362.9 s
+FINKEEL   FAIL    46.4 s
+REALBAND  FAIL   242.9 s
+DESIGNCHECK FAIL   146.5 s
+BATTERY: FAIL — never deliver red.
