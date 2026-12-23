@@ -94,7 +94,11 @@ const simFast = API && API.autoDecide ? simAuto(() => [1000 / 60, 9]) : null;
 // everything is put back. Whether the picture is right is the stills' (Perf Lead, on the card).
 function planeRig(search) {
   class Layers { constructor() { this.mask = 1; } }
-  const rts = [];   // (v3: every target made, its CONTENT the draws that last reached it - the copy's source found by its texture)
+  const rts = [];
+  // v5: a vertex attribute (what the sphere is measured from) - octa(): the six points of a 1 m octahedron round the origin
+  const attr = (a, k) => ({ array: Float32Array.from(a), itemSize: k, count: a.length / k, getX(i) { return this.array[i * k]; }, getY(i) { return this.array[i * k + 1]; },
+    getZ(i) { return this.array[i * k + 2]; }, getW(i) { return this.array[i * k + 3]; } });
+  const octa = () => attr([1, 0, 0, -1, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 1, 0, 0, -1], 3);   // (v3: every target made, its CONTENT the draws that last reached it - the copy's source found by its texture)
   class Obj {
     constructor(name) { this.name = name || ''; this.layers = new Layers(); this.children = []; this.parent = null; this.visible = true; this.renderOrder = 0;
       this.frustumCulled = true; this.matrixWorld = { elements: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] }; }
@@ -172,7 +176,7 @@ function planeRig(search) {
   const dust = new Mesh({}, new THREE.ShaderMaterial({ isShaderMaterial: true }), 'dust'); dust.frustumCulled = false;
   world.add(ground); world.add(sun); world.add(craft); craft.add(wing); craft.add(lamp); craft.add(post); world.add(clouds); world.add(dust);
   // the wing 10 m ahead of the eye, a 1 m sphere: its box ~17 % x 22 % of an 800 x 600 frame
-  wing.geometry = { boundingSphere: { center: { x: 0, y: 0, z: 0 }, radius: 1 } }; wing.material = {}; wing.matrixWorld.elements[14] = -10;
+  wing.geometry = { boundingSphere: { center: { x: 0, y: 0, z: 0 }, radius: 1 }, attributes: { position: octa() } }; wing.material = {}; wing.matrixWorld.elements[14] = -10;
   wing.castShadow = ground.castShadow = true;   // (the shadow walk takes the casters only, as three's)
   garage.add(new Mesh({}, {}, 'shed'));
   wing.layers.mask = 1 | (1 << 5);   // shadow_near's CRAFT_LAYER rides along, as in the game
@@ -182,7 +186,7 @@ function planeRig(search) {
   wing.label = () => '@' + wing.matrixWorld.elements[12]; ground.label = () => '@' + (world.frame || 0);
   // flush(): the frame's end - the held draws linked (the guard's compiles), the slow links ready
   const flush = () => { renderer.heldQ.splice(0).forEach(o => renderer.compileAsync(o)); renderer.linkQ.splice(0).forEach(p => { p.ready = true; }); };
-  return { aa, err, renderer, log, blits, flush, world, garage, craft, wing, lamp, post, clouds, dust, ground, sun, camera, THREE,
+  return { aa, err, renderer, log, blits, flush, attr, octa, world, garage, craft, wing, lamp, post, clouds, dust, ground, sun, camera, THREE,
     done() { if (prevML === undefined) delete globalThis.MATLIB; else globalThis.MATLIB = prevML; } };
 }
 const PR = {};
@@ -269,6 +273,23 @@ try {
     k.done(); return ok ? 'ok' : c.join(',') + ' | ' + JSON.stringify({ skipped: st.skipped, copyFunc: st.copyFunc, box: st.box });
   };
   PR.k = [moving(true, true), moving(true, false), moving(false, true)];
+  // N. v5, the flown bake's fold: a SKINNED mesh, its vertices about its bone's pivot, its preset spheres in WORLD space
+  //    5.8 km away (flown_bake.js sets them from the bones' world matrices at bake time; three never reads them: frustum
+  //    culling off). v4 took that sphere and moved it by the model again: 'box 100 %', 'eye inside', 'corner behind the eye'.
+  //    The sphere measured through the bone: 1 m octahedron at the bone 10 m ahead -> ~1.15 m, the box cropped
+  { const k = planeRig(null), A = k.aa, T3 = k.THREE; A.setSize(800, 600); A.setTier('msaa4'); A.setPlaneOnly(true);
+    const model = new T3.Group('model'); k.craft.add(model); k.craft.remove(k.wing);
+    const I4 = () => ({ elements: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] });
+    const bone = { matrixWorld: I4() }; bone.matrixWorld.elements[14] = -10;
+    const geo = { boundingSphere: { center: { x: 5000, y: 0, z: 3000 }, radius: 6 }, attributes: { position: k.octa(), skinIndex: k.attr(new Array(24).fill(0), 4),
+      skinWeight: k.attr([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4) } };
+    const fold = new T3.Mesh(geo, {}, 'flownFold'); fold.isSkinnedMesh = true; fold.frustumCulled = false; fold.boundingSphere = { center: { x: 5000, y: 0, z: 3000 }, radius: 8 };
+    fold.skeleton = { bones: [bone], boneInverses: [I4()] }; fold.bindMatrix = I4(); fold.bindMatrixInverse = I4(); model.add(fold);
+    A.setPlaneCraft(k.craft, k.world, [k.clouds], [k.dust], model); A.render(k.world, k.camera);
+    const st = A.planeState();
+    PR.n = (Array.isArray(st.box) && st.cropWhy === '' && st.sphere > 1 && st.sphere < 1.3 && st.sphereTop[0] && st.sphereTop[0][0] === 'flownFold' && st.crop < 0.1)
+      ? 'ok' : JSON.stringify({ box: st.box, why: st.cropWhy, sphere: st.sphere, top: st.sphereTop });
+    k.done(); }
   // M. v4, the model group handed over (app.js's model.grp): the craft = { model { wing (frustumCulled off) }, spray sheet,
   //    lamp, ui post }. The box from the model's sphere; the spray (outside the model) drawn by the world pass, not the plane's
   { const k = planeRig(null), A = k.aa, T3 = k.THREE; A.setSize(800, 600); A.setTier('msaa4'); A.setPlaneOnly(true);
@@ -277,12 +298,12 @@ try {
     const fr = () => { k.log.length = 0; k.blits.length = 0; A.setPlaneCraft(k.craft, k.world, [k.clouds], [k.dust], model); A.render(k.world, k.camera); return A.planeState(); };
     const st = fr(), W0 = k.log[0] || {}, C0 = k.log[1] || {};
     const bx = st.box;
-    PR.m = (Array.isArray(bx) && st.cropWhy === '' && st.outside === 2 && st.sphere > 1 && st.sphere < 1.5 && st.strips === 4
+    PR.m = (Array.isArray(bx) && st.cropWhy === '' && st.outside === 2 && st.sphere > 1 && st.sphere < 1.5 && st.sphereTop.length === 1 && st.sphereTop[0][0] === 'wing' && st.strips === 4
       && (W0.drew || []).indexOf('spraySheet') >= 0 && (C0.drew || []).indexOf('spraySheet') < 0 && (C0.drew || []).indexOf('wing') >= 0
       && spray.layers.mask === 1 && k.wing.layers.mask === (1 | (1 << 5))) ? 'ok' : JSON.stringify({ st, w: W0.drew, c: C0.drew });
     // the model moved 3 m right: the box follows; a part added to the model re-measures the sphere (bigger)
     model.matrixWorld.elements[12] = 3; const st2 = fr(); model.matrixWorld.elements[12] = 0;
-    const tail = new T3.Mesh({ boundingSphere: { center: { x: 0, y: 0, z: 0 }, radius: 1 } }, {}, 'tail'); tail.geometry.id = 77; tail.matrixWorld.elements[14] = -12; model.add(tail);
+    const tail = new T3.Mesh({ boundingSphere: { center: { x: 0, y: 0, z: 0 }, radius: 1 }, attributes: { position: k.octa() } }, {}, 'tail'); tail.geometry.id = 77; tail.matrixWorld.elements[14] = -12; model.add(tail);
     const st3 = fr();
     PR.mMove = (Array.isArray(st2.box) && Array.isArray(bx) && st2.box[0] > bx[0] + 50 && st2.box[2] > bx[2] + 50 && st3.sphere > st.sphere + 0.5) ? 'ok'
       : JSON.stringify({ b: bx, b2: st2.box, s: st.sphere, s3: st3.sphere });
@@ -473,6 +494,7 @@ const checks = {
   // v4 (the 3080: every craft mesh of app.js is frustumCulled off, and v2/v3 never cropped): the box is the model's rest sphere
   'MSAA-PLANE v4 crop: a model whose meshes are all frustumCulled off still crops (the rest sphere, not the cull flag)': PR.iWhy === '' && PR.iN === 4 && PR.iBox === true,
   'MSAA-PLANE v4 crop: the model group handed over boxes the crop; a craft part outside it (spray, the UI post) is drawn with the world, not cut by the box': PR.m === 'ok',
+  'MSAA-PLANE v5 crop: a skinned part whose preset spheres stand in world space (the flown bake\'s fold) is measured through its bones, not its spheres': PR.n === 'ok',
   'MSAA-PLANE v4 crop: the model sphere follows the model (moved 3 m right: the box moves right) and a changed part set re-measures it': PR.mMove === 'ok',
   'MSAA-PLANE v2: dust after the plane with the crop - drawn in the box and again outside it, never by the world pass':
     PR.jW === 'ground' && PR.jC.split(',').sort().join(',') === 'cloudComposite,dust,msaaPlaneCopy,wing' && PR.jA === 'cloudComposite,dust' && PR.jBack === true,

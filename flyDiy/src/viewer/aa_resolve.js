@@ -679,49 +679,116 @@
     // frame: the centre through the model's world matrix and the camera, the sphere's square in VIEW space projected (it
     // holds the sphere's picture). The fallbacks stay: the eye inside the sphere (the cockpit) or a corner at or behind the
     // eye = no box; a box over 70 % of the screen = no box.
+    // v5 (Perf Lead, the 1060: v4's sphere far too big - "box 100 %", "the eye inside", "a corner behind the eye"): v4 TRUSTED
+    // THE GEOMETRIES' PRESET SPHERES, and the craft's skinned meshes carry spheres in other frames: the flown bake's folds
+    // (flown_bake.js) set geometry.boundingSphere and mesh.boundingSphere from their bones' WORLD matrices at bake time
+    // ("its sphere where the parts stand", never read by three: every craft mesh is frustumCulled off), so v4 moved a
+    // world-space sphere by the model's world matrix again - the aeroplane's distance from the world's origin added to it.
+    // Now the sphere is MEASURED from the vertices, through what draws them: a mesh's vertices by (model frame <- its world
+    // matrix), a skinned mesh's by its bones as three's shader does (bindMatrixInverse x sum w (bone x boneInverse) x
+    // bindMatrix, then its world matrix), an instanced mesh's local box corners per instance. Once per model and part set
+    // (the visible parts the camera sees: count + geometry ids); the box's centre, the farthest vertex from it, padded 5 %
+    // + 0.1 m. planeState().sphereTop: the three parts reaching farthest from the centre [name, m].
     const PLANE_SPHERES = new WeakMap();
     const colourOf = o => { const mats = Array.isArray(o.material) ? o.material : [o.material]; return mats.some(m => m && m.visible !== false && m.colorWrite !== false); };
-    function planeSig(model) {
+    const planePart = (o, CB) => (o.isMesh || o.isLine) && !o.isPoints && o.geometry && o.geometry.attributes && o.geometry.attributes.position && o.matrixWorld
+      && o.layers && (o.layers.mask & CB) && colourOf(o);
+    function planeSig(model, CB) {
       let n = 0, ids = 0;
-      model.traverse(o => { if ((o.isMesh || o.isLine) && o.geometry) { n++; ids += (o.geometry.id | 0) + 1; } });
+      const each = o => { if (planePart(o, CB)) { n++; ids += (o.geometry.id | 0) + 1 + (o.isSkinnedMesh ? 7 : 0); } };
+      if (model.traverseVisible) model.traverseVisible(each); else model.traverse(each);
       return n + ':' + ids;
     }
-    // the rest sphere in the model's frame: { c: [x, y, z], r } (null: nothing drawn)
-    function planeSphere(model) {
-      const sig = planeSig(model), had = PLANE_SPHERES.get(model);
-      if (had && had.sig === sig) return had;
-      const M = model.matrixWorld.elements;
-      // the model's rotation-scale inverted (adjugate), its largest and smallest axis scale
+    // column-major 4x4: a x b, and the inverse of an affine one
+    function m4mul(a, b, o) {
+      o = o || new Array(16);
+      for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+      return o;
+    }
+    function m4invAffine(M) {
       const a0 = M[0], a1 = M[1], a2 = M[2], b0 = M[4], b1 = M[5], b2 = M[6], c0 = M[8], c1 = M[9], c2 = M[10];
       const det = a0 * (b1 * c2 - b2 * c1) - b0 * (a1 * c2 - a2 * c1) + c0 * (a1 * b2 - a2 * b1);
-      const sMin = Math.sqrt(Math.min(a0 * a0 + a1 * a1 + a2 * a2, b0 * b0 + b1 * b1 + b2 * b2, c0 * c0 + c1 * c1 + c2 * c2));
-      const out = { sig, c: null, r: 0, parts: 0 };
-      if (!(Math.abs(det) > 1e-12) || !(sMin > 1e-9)) { PLANE_SPHERES.set(model, out); return out; }
-      const id = 1 / det;
-      const I = [(b1 * c2 - b2 * c1) * id, (c1 * a2 - c2 * a1) * id, (a1 * b2 - a2 * b1) * id,
-                 (c0 * b2 - b0 * c2) * id, (a0 * c2 - c0 * a2) * id, (b0 * a2 - a0 * b2) * id,
-                 (b0 * c1 - c0 * b1) * id, (c0 * a1 - a0 * c1) * id, (a0 * b1 - b0 * a1) * id];   // (row-major: model-frame = I x (world - t))
-      const sph = [];
-      model.traverse(o => {
-        if (!(o.isMesh || o.isLine) || !o.geometry || !o.matrixWorld || !colourOf(o)) return;
-        let sp = null;
-        if (o.isInstancedMesh) { if (!o.boundingSphere && o.computeBoundingSphere) o.computeBoundingSphere(); sp = o.boundingSphere; }
-        else { if (!o.geometry.boundingSphere && o.geometry.computeBoundingSphere) o.geometry.computeBoundingSphere(); sp = o.geometry.boundingSphere; }
-        if (!sp || !(sp.radius >= 0) || !isFinite(sp.radius)) return;
-        const e = o.matrixWorld.elements, c = sp.center;
-        const wx = e[0] * c.x + e[4] * c.y + e[8] * c.z + e[12] - M[12], wy = e[1] * c.x + e[5] * c.y + e[9] * c.z + e[13] - M[13], wz = e[2] * c.x + e[6] * c.y + e[10] * c.z + e[14] - M[14];
-        const s = Math.sqrt(Math.max(e[0] * e[0] + e[1] * e[1] + e[2] * e[2], e[4] * e[4] + e[5] * e[5] + e[6] * e[6], e[8] * e[8] + e[9] * e[9] + e[10] * e[10]));
-        const q = [I[0] * wx + I[1] * wy + I[2] * wz, I[3] * wx + I[4] * wy + I[5] * wz, I[6] * wx + I[7] * wy + I[8] * wz];
-        if (q.every(isFinite)) sph.push(q[0], q[1], q[2], sp.radius * s / sMin);
-      });
-      if (sph.length) {
-        // the union: the bounds' box centre, then the farthest reach from it (a sphere holding every part's)
-        let mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
-        for (let i = 0; i < sph.length; i += 4) for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], sph[i + k] - sph[i + 3]); mx[k] = Math.max(mx[k], sph[i + k] + sph[i + 3]); }
-        const c = [(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, (mn[2] + mx[2]) / 2];
-        let r = 0;
-        for (let i = 0; i < sph.length; i += 4) r = Math.max(r, Math.hypot(sph[i] - c[0], sph[i + 1] - c[1], sph[i + 2] - c[2]) + sph[i + 3]);
-        out.c = c; out.r = r * 1.1 + 0.1; out.parts = sph.length / 4;
+      if (!(Math.abs(det) > 1e-12)) return null;
+      const d = 1 / det;
+      const r00 = (b1 * c2 - b2 * c1) * d, r01 = (c1 * a2 - c2 * a1) * d, r02 = (a1 * b2 - a2 * b1) * d;
+      const r10 = (c0 * b2 - b0 * c2) * d, r11 = (a0 * c2 - c0 * a2) * d, r12 = (b0 * a2 - a0 * b2) * d;
+      const r20 = (b0 * c1 - c0 * b1) * d, r21 = (c0 * a1 - a0 * c1) * d, r22 = (a0 * b1 - b0 * a1) * d;
+      // rows r0x, r1x, r2x of the inverse rotation-scale (row-major); into column-major with the translation
+      const tx = M[12], ty = M[13], tz = M[14];
+      return [r00, r10, r20, 0, r01, r11, r21, 0, r02, r12, r22, 0,
+        -(r00 * tx + r01 * ty + r02 * tz), -(r10 * tx + r11 * ty + r12 * tz), -(r20 * tx + r21 * ty + r22 * tz), 1];
+    }
+    // the part's vertices into the model's frame, each handed to f(x, y, z); step: every n-th vertex (a huge part set)
+    function planeVerts(o, inv, step, f) {
+      const g = o.geometry, pa = g.attributes.position, n = pa.count;
+      const fast = !pa.normalized && (pa.isInterleavedBufferAttribute ? pa.data && pa.data.array : pa.array);
+      const arr = pa.isInterleavedBufferAttribute ? (pa.data && pa.data.array) : pa.array, st = pa.isInterleavedBufferAttribute ? pa.data.stride : (pa.itemSize || 3), of = pa.offset || 0;
+      const X = i => fast ? arr[i * st + of] : pa.getX(i), Y = i => fast ? arr[i * st + of + 1] : pa.getY(i), Z = i => fast ? arr[i * st + of + 2] : pa.getZ(i);
+      const W = m4mul(inv, o.matrixWorld.elements);
+      if (o.isInstancedMesh && o.instanceMatrix) {
+        // the local box's corners, through each instance
+        let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+        for (let i = 0; i < n; i += step) { const x = X(i), y = Y(i), z = Z(i); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z; }
+        if (!(x1 >= x0)) return;
+        const IM = o.instanceMatrix.array, cnt = Math.min(o.count != null ? o.count : 0, IM.length / 16), Mi = new Array(16), T = new Array(16);
+        for (let k = 0; k < cnt; k++) {
+          for (let j = 0; j < 16; j++) Mi[j] = IM[k * 16 + j];
+          m4mul(W, Mi, T);
+          for (let c = 0; c < 8; c++) { const x = c & 1 ? x1 : x0, y = c & 2 ? y1 : y0, z = c & 4 ? z1 : z0;
+            f(T[0] * x + T[4] * y + T[8] * z + T[12], T[1] * x + T[5] * y + T[9] * z + T[13], T[2] * x + T[6] * y + T[10] * z + T[14]); }
+        }
+        return;
+      }
+      const sk = o.isSkinnedMesh && o.skeleton && o.skeleton.bones && g.attributes.skinIndex && g.attributes.skinWeight ? o.skeleton : null;
+      if (!sk) {
+        for (let i = 0; i < n; i += step) { const x = X(i), y = Y(i), z = Z(i);
+          f(W[0] * x + W[4] * y + W[8] * z + W[12], W[1] * x + W[5] * y + W[9] * z + W[13], W[2] * x + W[6] * y + W[10] * z + W[14]); }
+        return;
+      }
+      // three's skinning (SkinnedMesh.applyBoneTransform), then the world matrix: per bone (model <- world) x matrixWorld x
+      // bindMatrixInverse x bone.matrixWorld x boneInverse x bindMatrix
+      const pre = m4mul(W, o.bindMatrixInverse.elements), BM = o.bindMatrix.elements, mats = [];
+      for (let k = 0; k < sk.bones.length; k++) {
+        const bn = sk.bones[k], bi = sk.boneInverses && sk.boneInverses[k];
+        mats.push(bn && bi ? m4mul(m4mul(pre, m4mul(bn.matrixWorld.elements, bi.elements)), BM) : null);
+      }
+      const SI = g.attributes.skinIndex, SW = g.attributes.skinWeight;
+      for (let i = 0; i < n; i += step) {
+        const x = X(i), y = Y(i), z = Z(i);
+        let qx = 0, qy = 0, qz = 0, ws = 0;
+        for (let j = 0; j < 4; j++) {
+          const w = j === 0 ? SW.getX(i) : j === 1 ? SW.getY(i) : j === 2 ? SW.getZ(i) : SW.getW(i);
+          if (!(w > 0)) continue;
+          const T = mats[j === 0 ? SI.getX(i) : j === 1 ? SI.getY(i) : j === 2 ? SI.getZ(i) : SI.getW(i)];
+          if (!T) continue;
+          qx += w * (T[0] * x + T[4] * y + T[8] * z + T[12]); qy += w * (T[1] * x + T[5] * y + T[9] * z + T[13]); qz += w * (T[2] * x + T[6] * y + T[10] * z + T[14]); ws += w;
+        }
+        if (ws > 0) f(qx / ws, qy / ws, qz / ws);
+      }
+    }
+    // the sphere in the model's frame: { c: [x, y, z], r, parts, top } (c null: nothing drawn)
+    function planeSphere(model) {
+      const CB = 1 << PLANE_LAYER, sig = planeSig(model, CB), had = PLANE_SPHERES.get(model);
+      if (had && had.sig === sig) return had;
+      const out = { sig, c: null, r: 0, parts: 0, top: [], verts: 0 };
+      const inv = m4invAffine(model.matrixWorld.elements);
+      if (!inv) { PLANE_SPHERES.set(model, out); return out; }
+      const parts = [];
+      const each = o => { if (planePart(o, CB)) parts.push(o); };
+      if (model.traverseVisible) model.traverseVisible(each); else model.traverse(each);
+      let total = 0; for (const o of parts) total += o.geometry.attributes.position.count;
+      const step = Math.max(1, Math.ceil(total / 1.5e6));   // (a part set past 1.5 M vertices: every n-th one - the pad holds the rest)
+      let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity, nv = 0;
+      for (const o of parts) planeVerts(o, inv, step, (x, y, z) => { if (!(isFinite(x) && isFinite(y) && isFinite(z))) return; nv++;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z; });
+      if (nv) {
+        const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2, reach = [];
+        let r2 = 0;
+        for (const o of parts) { let m2 = 0;
+          planeVerts(o, inv, step, (x, y, z) => { const d = (x - cx) * (x - cx) + (y - cy) * (y - cy) + (z - cz) * (z - cz); if (d > m2 && isFinite(d)) m2 = d; });
+          if (m2 > r2) r2 = m2; reach.push([o.name || o.type || '?', Math.round(Math.sqrt(m2) * 100) / 100]); }
+        reach.sort((p, q) => q[1] - p[1]);
+        out.c = [cx, cy, cz]; out.r = Math.sqrt(r2) * 1.05 + 0.1; out.parts = parts.length; out.top = reach.slice(0, 3); out.verts = nv;
       }
       PLANE_SPHERES.set(model, out);
       return out;
@@ -742,7 +809,7 @@
         const vx = V[0] * x + V[4] * y + V[8] * z + V[12], vy = V[1] * x + V[5] * y + V[9] * z + V[13], vz = V[2] * x + V[6] * y + V[10] * z + V[14];
         const sv = Math.sqrt(V[0] * V[0] + V[1] * V[1] + V[2] * V[2]) || 1;   // (a view matrix is rigid; a scaled one is honoured)
         const r = sp.r * sMax * sv;
-        P.stats.sphere = Math.round(sp.r * sMax * 100) / 100;
+        P.stats.sphere = Math.round(sp.r * sMax * 100) / 100; P.stats.sphereTop = sp.top;
         if (vx * vx + vy * vy + vz * vz <= r * r) why = 'the eye inside the plane\'s sphere';
         for (let i = 0; i < 8 && !why; i++) {
           const px = vx + (i & 1 ? r : -r), py = vy + (i & 2 ? r : -r), pz = vz + (i & 4 ? r : -r);
@@ -1029,7 +1096,7 @@
       planeOpts: () => Object.assign({}, S.po.opts),
       planeState: () => ({ on: S.po.on, layer: PLANE_LAYER, world: S.po.wrt ? (S.po.wrt.width + 'x' + S.po.wrt.height) : null, samples: S.rt ? S.rt.samples : 0,
         frames: S.po.stats.frames, objs: S.po.stats.objs, lights: S.po.stats.lights, after: S.po.stats.after, skipped: S.po.stats.skipped,
-        opts: Object.assign({}, S.po.opts), box: S.po.stats.box, crop: Math.round(S.po.stats.crop * 1000) / 1000, cropWhy: S.po.stats.cropWhy, strips: S.po.stats.strips, sphere: S.po.stats.sphere || 0, outside: S.po.stats.outside || 0,
+        opts: Object.assign({}, S.po.opts), box: S.po.stats.box, crop: Math.round(S.po.stats.crop * 1000) / 1000, cropWhy: S.po.stats.cropWhy, strips: S.po.stats.strips, sphere: S.po.stats.sphere || 0, sphereTop: S.po.stats.sphereTop || [], outside: S.po.stats.outside || 0,
         copyFunc: S.po.copyGrp ? S.po.copyGrp.children[0].material.depthFunc : null }),   // (v3: NeverDepth under the reversed buffer = GL's ALWAYS)
       // G1524: the budget's sample cap (null = none); a change rebuilds the target
       setMsaaCap: n => { n = n == null ? null : Math.max(0, n | 0); if (n === (S.msaaCap == null ? null : S.msaaCap)) return n; S.msaaCap = n; if (S.rt) buildRT(); return S.msaaCap; },
