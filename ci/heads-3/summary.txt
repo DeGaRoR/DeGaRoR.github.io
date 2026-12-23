@@ -1,38 +1,38 @@
-heads-3 RUNNING - lines done: A1 A2 A3
+heads-3 RUNNING - lines done: A1 A2 A3 B2
 built files of A in built/ (build line: tools/flight_core.js (5258.7 KB), index.html (21347.8 KB), dev.html (153.6 KB), career_core.cc222f96.js (687.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build eed40a953a02 (496 named inputs), 2417 ms)
 
 summary: gate | A 5f5348da0 | B 5a71de4a3 (from each gate's own GATE line, every shard's)
   ENGHEADS | PASS | (not on B, as sent)
   ENGHEADS-PAGE | PASS | (not on B, as sent)
-  ENGMESH | PASS | (not run yet)
-  ENGINE | PASS | (not run yet)
-  ENGID | PASS | (not run yet)
-  ENGINEDIALS | PASS | (not run yet)
-  ENGDRAWN | PASS | (not run yet)
-  ENGUNITS | PASS | (not run yet)
-  ENGTORQUE | PASS | (not run yet)
-  ENGCONFIG | FAIL | (not run yet)
-  ENGINELESS | PASS | (not run yet)
-  AUDIOENG | PASS | (not run yet)
-  COWL | PASS | (not run yet)
-  SKINMAT | PASS | (not run yet)
-  SKIN | PASS | (not run yet)
-  TAILSKIN | PASS | (not run yet)
-  CAGEFIT | PASS | (not run yet)
-  PROCURE | PASS | (not run yet)
-  SAVE | PASS | (not run yet)
-  PARTS | PASS | (not run yet)
-  DESIGN | PASS | (not run yet)
-  DESIGNCHECK | FAIL | (not run yet)
-  JOIN | PASS | (not run yet)
-  JOINPARITY | 3 FAIL | (not run yet)
-  SPECFIX | PASS | (not run yet)
-  FLEET | PASS | (not run yet)
-  REALBAND | PASS | (not run yet)
-  BUILT | PASS | (not run yet)
-  COMMITHYGIENE | PASS | (not run yet)
-  ASSETS | PASS | (not run yet)
-  ARCHETYPES | PASS;FAIL (2) FAIL (3);FAIL (1) | (not run yet)
+  ENGMESH | PASS | PASS
+  ENGINE | PASS | PASS
+  ENGID | PASS | PASS
+  ENGINEDIALS | PASS | PASS
+  ENGDRAWN | PASS | PASS
+  ENGUNITS | PASS | PASS
+  ENGTORQUE | PASS | PASS
+  ENGCONFIG | FAIL | FAIL
+  ENGINELESS | PASS | PASS
+  AUDIOENG | PASS | PASS
+  COWL | PASS | PASS
+  SKINMAT | PASS | PASS
+  SKIN | PASS | PASS
+  TAILSKIN | PASS | PASS
+  CAGEFIT | PASS | PASS
+  PROCURE | PASS | PASS
+  SAVE | PASS | PASS
+  PARTS | PASS | PASS
+  DESIGN | PASS | PASS
+  DESIGNCHECK | FAIL | FAIL
+  JOIN | PASS | PASS
+  JOINPARITY | 3 FAIL | 3 FAIL
+  SPECFIX | PASS | PASS
+  FLEET | PASS | PASS
+  REALBAND | PASS | PASS
+  BUILT | PASS | PASS
+  COMMITHYGIENE | PASS | PASS
+  ASSETS | PASS | PASS
+  ARCHETYPES | PASS;FAIL (2) FAIL (3);FAIL (1) | (running)
 
 FAIL rows, word for word (for each gate whose own GATE line on that side says FAIL). Note: ENGHEADS on A prints 12 rows starting 'FAIL selftest ...' - its self-test's deliberately broken copies; its GATE line is 'GATE ENGHEADS: PASS'; they are in A1.log.
 -- ENGCONFIG on A:
@@ -43,9 +43,23 @@ FAIL rows, word for word (for each gate whose own GATE line on that side says FA
   FAIL  trimotor  tri, 3 x rotax912_warp, 806 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.230 as drawn, 0.148 at the worst corner)
   FAIL  four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner)
   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+-- ENGCONFIG on B:
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 994 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.097 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 806 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.230 as drawn, 0.148 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
 -- DESIGNCHECK on A:
   FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+-- DESIGNCHECK on B:
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
 -- JOINPARITY on A:
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+-- JOINPARITY on B:
 FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
 FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
 FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)

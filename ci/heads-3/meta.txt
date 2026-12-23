@@ -2,4 +2,6 @@ job heads-3 (* Livery, A0's order 23 Dec), amended: A = 5f5348da01bb1fbe65cd2347
 A HEAD 5f5348da01bb1fbe65cd234717b027c5ddde1f79 (want 5f5348da01bb1fbe65cd234717b027c5ddde1f79) start 2026-12-23T19:47:41Z
 A build: ## build exit 0; build eed40a953a02
 A end 2026-12-23T20:54:44Z
+B HEAD 5a71de4a3350e84e628c73f1f2b282632b937084 (want 5a71de4a3350e84e628c73f1f2b282632b937084) start 2026-12-23T20:55:09Z
+B build: ## build exit 0; build b35399d85536
 nproc 4; node v22.23.5; each side built in its own worktree (node flyDiy/tools/build.js), never committed; lines run from flyDiy/ as sent (line 1 --jobs=1, lines 2-3 --jobs=2, --max-old-space-size=4096)
