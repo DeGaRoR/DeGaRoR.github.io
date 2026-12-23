@@ -1,0 +1,109 @@
+[run_gates] 0/59 jobs done · running TREESHEETS 30 s, CLOUDSOFT 30 s
+[run_gates] 0/59 jobs done · running TREESHEETS 60 s, CLOUDSOFT 60 s
+[run_gates] 0/59 jobs done · running TREESHEETS 90 s, CLOUDSOFT 90 s
+[run_gates] 0/59 jobs done · running TREESHEETS 120 s, CLOUDSOFT 120 s
+[run_gates] 0/59 jobs done · running TREESHEETS 150 s, CLOUDSOFT 150 s
+[run_gates] 0/59 jobs done · running TREESHEETS 180 s, CLOUDSOFT 180 s
+[run_gates] 0/59 jobs done · running TREESHEETS 210 s, CLOUDSOFT 210 s
+[run_gates] 0/59 jobs done · running TREESHEETS 240 s, CLOUDSOFT 240 s
+[run_gates] 0/59 jobs done · running TREESHEETS 270 s, CLOUDSOFT 270 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 300 s, INSTANT 18 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 330 s, INSTANT 48 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 360 s, INSTANT 78 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 390 s, INSTANT 108 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 420 s, INSTANT 138 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 450 s, INSTANT 168 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 480 s, INSTANT 198 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 510 s, INSTANT 228 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 541 s, INSTANT 258 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 571 s, INSTANT 288 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 601 s, INSTANT 318 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 631 s, INSTANT 348 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 661 s, INSTANT 378 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 691 s, INSTANT 408 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 721 s, INSTANT 438 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 751 s, INSTANT 468 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 781 s, INSTANT 498 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 811 s, INSTANT 528 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 841 s, INSTANT 558 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 871 s, INSTANT 588 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 901 s, INSTANT 618 s
+[run_gates] 1/59 jobs done · running CLOUDSOFT 931 s, INSTANT 648 s
+=== CLOUDSOFT ===
+ok   1 clouds.js: an unlinked depth texture (the scene's or the copy's) re-bound before the copy, a throwing copy caught (depthCopyErr), a good one counted (depthCopies), draw() skips the clouds on a null depth
+  ok   2 page_rig.js: start({ args }) reaches Chrome's command line
+  ---- potato: ?gfx=potato
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:37783/flyDiy/index.html?gfx=potato
+  .    boot gone after 80 s
+  .    PAGE_RIG ok
+  ok   [potato] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  FAIL [potato] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+  ok   [potato] 5 the scene target at zero samples with a depth texture (before null, after {"tier":"full","mark":0,"rt":{"samples":0,"depth":true,"w":300,"h":675}})
+  FAIL [potato] 6 the clouds live, the zero-sample copy ran 0 times in 12 frames, failed 0 (before {"active":true,"ready":true,"copies":0,"err":0,"rebind":0,"dc":1}, after {"active":true,"ready":true,"copies":0,"err":0,"rebind":0,"dc":1})
+  ok   [potato] 7 no page exception from the load through the frames (0)
+  .    [potato] 324 s
+  ---- aaoff: ?gfx=potato
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:36823/flyDiy/index.html?gfx=potato
+  .    boot gone after 70 s
+  .    PAGE_RIG ok
+  ok   [aaoff] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ring heights"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its rail"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: Deer's Bar"}
+  FAIL [aaoff] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+  FAIL [aaoff] the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const A = window.FLYDIY_AA, t = A && A.target && A.targ
+    at Timeout.<anonymous> (/workspace/wt-heatnet-master/flyDiy/tools/page_rig.js:244:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+  .    [aaoff] 619 s
+GATE CLOUDSOFT: FAIL
+(exit code 1)
+[run_gates] 2/59 jobs done · running INSTANT 678 s, NOCONES 17 s
+[run_gates] 2/59 jobs done · running INSTANT 708 s, NOCONES 47 s
+[run_gates] 3/59 jobs done · running NOCONES 77 s, ENGUNITS 15 s
+[run_gates] 3/59 jobs done · running NOCONES 107 s, ENGUNITS 45 s
+[run_gates] 3/59 jobs done · running NOCONES 137 s, ENGUNITS 76 s
+[run_gates] 3/59 jobs done · running NOCONES 167 s, ENGUNITS 106 s
+[run_gates] 3/59 jobs done · running NOCONES 197 s, ENGUNITS 136 s
+[run_gates] 3/59 jobs done · running NOCONES 227 s, ENGUNITS 166 s
+[run_gates] 3/59 jobs done · running NOCONES 257 s, ENGUNITS 196 s
+[run_gates] 3/59 jobs done · running NOCONES 287 s, ENGUNITS 226 s
+[run_gates] 3/59 jobs done · running NOCONES 317 s, ENGUNITS 256 s
+[run_gates] 3/59 jobs done · running NOCONES 347 s, ENGUNITS 286 s
+[run_gates] 3/59 jobs done · running NOCONES 377 s, ENGUNITS 316 s
+[run_gates] 3/59 jobs done · running NOCONES 407 s, ENGUNITS 346 s
+[run_gates] 3/59 jobs done · running NOCONES 437 s, ENGUNITS 376 s
+[run_gates] 3/59 jobs done · running NOCONES 467 s, ENGUNITS 406 s
+[run_gates] 3/59 jobs done · running NOCONES 497 s, ENGUNITS 436 s
+[run_gates] 3/59 jobs done · running NOCONES 528 s, ENGUNITS 466 s
+[run_gates] 3/59 jobs done · running NOCONES 558 s, ENGUNITS 496 s
+[run_gates] 4/59 jobs done · running NOCONES 588 s, ROUNDTRIP 16 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 46 s, RADIALDIV 13 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 76 s, RADIALDIV 43 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 106 s, RADIALDIV 73 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 136 s, RADIALDIV 103 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 166 s, RADIALDIV 133 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 196 s, RADIALDIV 163 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 226 s, RADIALDIV 194 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 256 s, RADIALDIV 224 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 286 s, RADIALDIV 254 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 316 s, RADIALDIV 284 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 346 s, RADIALDIV 314 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 376 s, RADIALDIV 344 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 406 s, RADIALDIV 374 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 436 s, RADIALDIV 404 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 466 s, RADIALDIV 434 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 496 s, RADIALDIV 464 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 526 s, RADIALDIV 494 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 556 s, RADIALDIV 524 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 586 s, RADIALDIV 554 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 616 s, RADIALDIV 584 s
+[run_gates] 5/59 jobs done · running ROUNDTRIP 646 s, RADIALDIV 614 s
