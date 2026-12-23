@@ -1,0 +1,20 @@
+RETRACT: F2 PASS | B FAIL (1)
+   B only:  FAIL the fit is quick enough for a slider (387.7 ms)
+GEAR: F2 PASS | B PASS
+MONOWHEEL: F2 FAIL (1) | B PASS
+   F2 only: FAIL A a monowheel drops the retraction and the trailing link (retract true, oleo)
+GEN: F2 PASS; PASS; PASS; PASS | B PASS; PASS; PASS; PASS
+STOL: F2 PASS | B PASS
+REALBAND: F2 FAIL | B PASS
+   F2 only: FAIL ls4 moved, its build file changed (8bda7c769 -> 7a39b2efe): empty 231.706 -> 237.774; min mass 471.706 -> 477.774; min cgMAC 26.611 -> 29.0637; min sm 34.2046 -> 31.7607; typ mass 481.706 -> 487.774; typ cgMAC 24.7638 -> 27.1892; typ sm 36.4072 -> 33.9853; mtow cgMAC 20.7637 -> 23.5778; mtow sm 41.9079 -> 38.8669
+GLIDE: F2 PASS; PASS; PASS; PASS | B PASS; PASS; PASS; PASS
+TOW: F2 FAIL; PASS; PASS | B FAIL; PASS; PASS
+   both:    FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed)
+   F2 only: FAIL PERF the glider's frame 3.530 ms without the line, 7.000 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+   B only:  FAIL PERF the glider's frame 3.788 ms without the line, 6.112 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+DMGCERT: F2 PASS | B PASS
+CERTGATES: F2 PASS | B PASS
+POD: F2 PASS | B PASS
+DESIGNCHECK: F2 FAIL | B FAIL
+   both:    FAIL 200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+WEIGHT: F2 PASS | B PASS

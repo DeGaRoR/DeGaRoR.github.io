@@ -6,3 +6,5 @@ F build: cd flyDiy && node tools/build.js -> exit 0, start 2026-12-23T06:40:14Z 
 (3): from each flyDiy/: xargs -d '\n' node --max-old-space-size=3500 defhash.js < files (2 processes a side), 2026-12-23T06:53:09Z - 2026-12-23T07:05:53Z, exits 0
 nproc 4, node v22.24.0
 round 2: F2 worktree rev-parse bf0d329b7bc1ed3d34e0e420d73c4945b4f45e5d; build exit 0 start 2026-12-23T07:52:42Z; round2/steps.txt
+F2 | cd /tmp/claude-0/s/234689479037/scratchpad/lf2/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=RETRACT,GEAR,MONOWHEEL,GEN,STOL,REALBAND,GLIDE,TOW,DMGCERT,CERTGATES,POD,DESIGNCHECK,WEIGHT | exit 1 | 2026-12-23T08:09:57Z | 2026-12-23T09:07:47Z
+B | cd /tmp/claude-0/s/234689479037/scratchpad/lb/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=RETRACT,GEAR,MONOWHEEL,GEN,STOL,REALBAND,GLIDE,TOW,DMGCERT,CERTGATES,POD,DESIGNCHECK,WEIGHT | exit 1 | 2026-12-23T08:29:46Z | 2026-12-23T09:26:09Z
