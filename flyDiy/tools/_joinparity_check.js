@@ -421,6 +421,15 @@ console.log('== 7. the page\'s CG handshake whatever the worker\'s timing (WS-55
   }
   // (...and builds nothing on it: the older answer is about another aeroplane - master stood the twin on its CG and
   // built once more, 4 answers / 2 builds, landing on the same station only because the next answer corrected it)
+  // (...and A SAVE OR A FLY IN THE WINDOW, on the real page: tools/join_parity_page.js saves at once after the load - garage.js
+  // saveAs's settleFloatCg, then the join's export - and that station is node's. Before WS-552 a save there wrote the
+  // load's first station, x 1.292, which the next load then held, G3700. A capture from before the row has no `early`:
+  // re-capture, as every row of check 1 asks)
+  { const P = PAGE && PAGE.builds.twinFloats, e = P && P.early, s = e && e.floats;
+    ok(!!s && !!nf && Math.abs(s[0] - nf.x) <= FLOAT_TOL && Math.abs(s[1] - nf.y) <= FLOAT_TOL,
+      'twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y ' +
+      f5(s) + ' vs node ' + (nf ? f5([nf.x, nf.y]) : 'none') + ' (within ' + (FLOAT_TOL * 1000) + ' mm; ' +
+      (e ? 'the handshake settled with ' + e.settled + ' build(s)' : 'no early capture: re-capture with node tools/join_parity_page.js') + ')'); }
   ok(R.slow.answers >= 2 && R.slow.builds === 1, 'twin floatplane, SLOW: the older aeroplane\'s answer was handed in (' + R.slow.answers + ' answers) and built nothing (' + R.slow.builds + ' build, the load\'s own CG rebuild only) - the row tests the race');
 }
 

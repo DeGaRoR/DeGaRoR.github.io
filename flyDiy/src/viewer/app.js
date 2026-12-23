@@ -17086,6 +17086,8 @@
     if (brokenRollRefused()) return;                 // WEAR-PRICE: a broken airframe is grounded until repaired
     if (CAREER_DEV && routesRollRefused()) return;   // G3260 (ROUTES): a plane on a route never rolls out
     if (CAREER_DEV) { careerSignNow(); careerCertWarn(); }   // CERT-GATES: the bench signs; an uncertified job is said
+    // WS-552: a floatplane rolled out in its CG handshake's window flies the settled float station (garage.js settleFloatCg)
+    if (sync && inGarage && window.GARAGE_SPEC && GARAGE_SPEC.settleFloats) GARAGE_SPEC.settleFloats();
     certKick();                        // G1831: the certificate's thread starts with the roll-out
     // G2715 (CREW-SEATS): the job's seats on the crew layer NOW (a rig's load first), so the snapshot below takes them
     if (FREIGHT_PAGE && inGarage) try { fsRigDue(); fsCrewSync(true); } catch (e) { console.warn('flyDiy (crew seats):', e && e.message); }

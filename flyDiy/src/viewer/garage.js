@@ -975,6 +975,33 @@ function garageInit(api) {
   // itself: the spec as MERGED is the one thing worth computing on.
   const onCommitFns = [];
   function onCommit(fn) { if (typeof fn === 'function') onCommitFns.push(fn); }
+  // WS-552 (A0, 23 Dec): A SAVE OR A FLY IN THE HANDSHAKE'S WINDOW TAKES THE SETTLED STATION. A loaded floatplane stands its
+  // step on the load's second-round CG (loadSpec below), and the energy layer's CG handshake moves it once the worker's
+  // answer lands (_cage_energy.js balanceApply, G396: the twin floatplane's step 7 cm forward, x 1.292 -> 1.220, node's
+  // 3c station). A Save or a roll-out before that answer wrote or flew the first station - and a saved station is HELD
+  // on the next load (G3700), so it stayed wrong until an edit. While the handshake is not quiet, its loop runs here at
+  // once: the CG of the spec as the join now reads it (buildGen's nodes, mass-weighted - app.js's and node's own sum)
+  // against the CG the step was stood on (CAGE_FLOAT.cgM); moved past the handshake's 2 cm, the editor builds again on
+  // it - the same rule and the same station, without the wait. A floatplane only, never a held station, and nothing
+  // while the handshake is quiet (a load pays nothing: only Save and the roll-out call it)
+  function settleFloatCg() {
+    const E = ed(), UI = window.CAGE_UI, P = UI && UI.P, CE = window.CAGE_ENERGY, F = window.CAGE_FLOAT;
+    if (!E || typeof E.build !== 'function' || !P || !(+P.gearFloats > 0) || typeof buildGen !== 'function') return 0;
+    if (!CE || typeof CE.balanceQuiet !== 'function' || CE.balanceQuiet()) return 0;
+    if (typeof window.CAGE_FLOAT_HELD === 'function' && window.CAGE_FLOAT_HELD()) return 0;
+    let builds = 0;
+    for (let it = 0; it < 8; it++) {
+      const J = join(); if (!J) break;
+      let cx = 0, cy = 0, mm = 0;
+      try { const d = buildGen(JSON.parse(JSON.stringify(merge(spec, J.export()))));   // (a copy: the merge is shallow, buildGen clamps)
+            for (const n of d.nodes) { cx += n.p[0] * n.m; cy += n.p[1] * n.m; mm += n.m; } } catch (e) { break; }
+      const was = F && F.cgM;
+      if (!(mm > 0) || !was || !(Math.hypot(was[0] - cx / mm, was[1] - cy / mm) > 0.02)) break;
+      window.FLYDIY_CG_MODEL = [cx / mm, cy / mm];
+      try { UI.buildWhy = 'cg'; E.build(); builds++; } catch (e) { break; }
+    }
+    return builds;
+  }
   function commit() {
     if (committing) return false;
     const J = join();
@@ -1413,6 +1440,7 @@ function garageInit(api) {
     // career's own slot (api.slotKey: tagged ' @<career id>'), the plaque keeping the name typed
     const typed = name;
     if (api.slotKey) name = api.slotKey(name);
+    settleFloatCg();                // WS-552: a floatplane saved in the CG handshake's window takes the settled station
     commit();                       // save what is ON THE STAND, not what flew
     if (!log.built) log.built = new Date().toISOString().slice(0, 10);
     // NAMING IT IS NAMING IT (G65). The shelf's name and the aeroplane's own
@@ -1697,6 +1725,8 @@ function garageInit(api) {
   try {
     window.GARAGE_SPEC = {
       get: () => JSON.parse(JSON.stringify(spec)),
+      // WS-552: the floats' CG handshake settled at once (the roll-out calls it; Save does): the builds it took
+      settleFloats: () => { try { return settleFloatCg(); } catch (e) { return 0; } },
       // THE DEFAULT AEROPLANE, for whoever compares a build against it (A9:
       // the bench's fingerprint counts only the cage rows a builder moved).
       // The same merge STOCK bakes a page preset over: the template's own

@@ -60,10 +60,17 @@ async function capture(key, slot) {
     // the loading screen gone, no crew character on the wire, and the spec unchanged for 3 s (the energy layer's
     // write-back rides a timer)
     const ready = '(window.BOOT && BOOT.state === "gone" && window.GARAGE_SPEC && !(window.CAGE_CREW_PENDING && CAGE_CREW_PENDING()))';
+    let early = null;
     if (DOOR !== 'boot') {
       for (let i = 0; i < 900 && !(await ev(ready).catch(() => false)); i++) await sleep(2000);
       await sleep(3000);
       await ev('(GARAGE_SPEC.set(' + JSON.stringify(JSON.parse(txt).spec) + '), 1)');
+      // WS-552: A SAVE AT ONCE AFTER THE LOAD - what Save writes inside the CG handshake's window (garage.js saveAs: the
+      // handshake settled at once, then the join's export). A floatplane's station here is GATE JOINPARITY's row; a page
+      // without settleFloats (before WS-552) reports the first station unsettled
+      early = await ev('(() => { const st = window.GARAGE_SPEC && GARAGE_SPEC.settleFloats ? GARAGE_SPEC.settleFloats() : null;' +
+        ' const g = window.CAGE_JOIN && CAGE_JOIN.export ? (CAGE_JOIN.export().gear || {}) : {}, f = g.floats;' +
+        ' return { settled: st, floats: f && typeof f.x === "number" ? [f.x, f.y] : null }; })()');
     }
     let last = null, same = 0;
     for (let i = 0; i < 900; i++) {
@@ -82,7 +89,7 @@ async function capture(key, slot) {
     if (!last) throw new Error('the page never settled');
     const info = await ev('(() => { const d = buildGen(GARAGE_SPEC.get()); let m = 0; for (const n of d.nodes) m += n.m; return { n: d.nodes.length, nb: d.beams.length, mass: m, build: typeof FLYDIY_BUILD !== "undefined" ? FLYDIY_BUILD : null }; })()');
     ws.close();
-    return { key, spec: JSON.parse(last), page: info, secs: Math.round((Date.now() - t0) / 1000) };
+    return { key, spec: JSON.parse(last), page: info, early, secs: Math.round((Date.now() - t0) / 1000) };
   } finally { try { ch.kill('SIGKILL'); } catch (e) {} try { fs.rmSync(udd, { recursive: true, force: true }); } catch (e) {} }
 }
 
@@ -99,6 +106,7 @@ async function capture(key, slot) {
       try {
         const r = await capture(k, slot);
         out.builds[k] = { file: LB.VALIDATED[k].build, page: r.page, spec: r.spec };
+        if (r.early) out.builds[k].early = r.early;   // (WS-552: a Save at once after the load)
         console.log(k.padEnd(11) + ' n ' + r.page.n + ' nb ' + r.page.nb + ' mass ' + r.page.mass.toFixed(3) + ' kg  (' + r.secs + ' s)');
       } catch (e) { console.log(k.padEnd(11) + ' FAILED ' + e.message); process.exitCode = 1; }
     }
