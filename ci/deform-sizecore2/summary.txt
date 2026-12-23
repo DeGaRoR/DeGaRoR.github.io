@@ -1,5 +1,5 @@
 DONE deform-sizecore2: GATE SIZECORE: PASS, exit 0
 GATE SIZECORE: PASS
-FAIL rows:
+FAIL rows: none
 
 ref f450c8a4060c3a912497cb6921f7e9ed13d792e4; build (repo root) node flyDiy/tools/build.js exit 0; then (repo root) node flyDiy/tools/_size_core_check.js > sizecore.log 2>&1. No battery, no size_cards --check (per the owner).
