@@ -17,14 +17,19 @@ const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(T, 'fix
 const aero = id => W.aerodromes.find(a => a.id === id);
 const aH = aero('HOME'), aTo = aero(toId);
 if (!aTo) throw new Error('no aerodrome ' + toId + ' in the jolene world');
-const lb = LB.loadBuild(FILES[plane]);
+// (--cage=key:value[,..] and --nolw are applied to the FILE's cage BEFORE the load chain's join - after it, the joined spec
+//  had already taken the card's rows: the 1.17 m trials flew 0.95 m, gliders-prop1)
+const RAW = JSON.parse(fs.readFileSync(path.join(ROOT, FILES[plane]), 'utf8')), RS = RAW.spec || RAW;
+if (arg('cage')) { RS.cage = Object.assign({}, RS.cage); for (const kv of arg('cage').split(',')) { const [k, v] = kv.split(':'); RS.cage[k] = +v; } }
+if (process.argv.includes('--nolw')) RS.cage = Object.assign({}, RS.cage, { s2LaunchWheel: 0 });
+const lb = LB.loadBuild(RAW);
 // (A4 isolation: --hook=N overrides the card's tow hook row, 0 none / 1 nose / 2 CG, the line force row cleared with it; --noline: the lineup and the hands, no line and no car)
 if (arg('hook') != null) { const hk = +arg('hook'); lb.spec.gear = Object.assign({}, lb.spec.gear); delete lb.spec.gear.towLineDaN; if (hk > 0) lb.spec.gear.towHook = ['nose', 'cg'][hk - 1]; else delete lb.spec.gear.towHook; if (lb.spec.cage) { lb.spec.cage = Object.assign({}, lb.spec.cage, { towHook: hk, towLine: 0 }); } console.log('OVERRIDE towHook ' + hk + ' (line force row cleared)'); }
 const NOLINE = process.argv.includes('--noline');
 // (--cage=key:value[,key:value]: a cage row overridden for the run - the propeller's diameter trials, A0 23 Dec)
-if (arg('cage')) { lb.spec.cage = Object.assign({}, lb.spec.cage); for (const kv of arg('cage').split(',')) { const [k, v] = kv.split(':'); lb.spec.cage[k] = +v; } }
+
 // (--nolw: the launch wheel's row off - the skid alone, the maker's hard-surface take-off; A0 23 Dec: the run on concrete and on grass + wheel)
-if (process.argv.includes('--nolw')) { lb.spec.cage = Object.assign({}, lb.spec.cage, { s2LaunchWheel: 0 }); if (lb.spec.gear) { lb.spec.gear = Object.assign({}, lb.spec.gear); delete lb.spec.gear.launchWheel; } }
+if (process.argv.includes('--nolw') && lb.spec.gear) { lb.spec.gear = Object.assign({}, lb.spec.gear); delete lb.spec.gear.launchWheel; }
 console.log('SPEC engines ' + JSON.stringify(lb.spec.engines) + ' prop ' + JSON.stringify(lb.spec.prop || null) + ' cage engPreset ' + (lb.spec.cage && lb.spec.cage.engPreset) + ' engModel ' + (lb.spec.cage && lb.spec.cage.engModel) + ' cw_propD ' + (lb.spec.cage && lb.spec.cage.cw_propD));
 const def = C.buildGen(C.genMigrateSpec(lb.spec));
 console.log('DEF powerplant ' + (def.params && def.params.powerplant) + ' spec.prop ' + JSON.stringify(def.spec && def.spec.prop ? { pitch: def.spec.prop.pitch, pitchUsed: def.spec.prop.pitchUsed, D: def.spec.prop.D, powerW: def.spec.prop.powerW } : null));

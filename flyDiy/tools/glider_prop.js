@@ -31,7 +31,7 @@ S.scene.traverse(o => {
   for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); pts[i * 3] = v.x; pts[i * 3 + 1] = v.y; pts[i * 3 + 2] = v.z; }
   meshes.push({ key: (lay || '?') + '/' + (o.name || (o.parent && o.parent.name) || '?'), path: names.join('<'), pts });
 });
-const isBlade = m => /blade/i.test(m.path);
+const isBlade = m => /(^|<)edProp(<|$)/.test(m.path) || /blade/i.test(m.path);   // (the blades: the unnamed meshes of edProp, gliders-prop1)
 const isDrive = m => /blade|spin|cone|hub|shaft|prop|motor|engine|edEng|mount/i.test(m.path);
 if (process.argv.includes('--list')) for (const m of meshes) if (isDrive(m)) console.log('  drive mesh ' + m.key + '  <' + m.path.slice(0, 160));
 const blades = meshes.filter(isBlade);
