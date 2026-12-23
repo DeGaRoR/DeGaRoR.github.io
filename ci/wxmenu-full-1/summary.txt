@@ -1,7 +1,9 @@
 wxmenu-full-1 (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
 
 build: 068c1501cb55 build exit 0
-retry_INSTANT.log: (no GATE line)  (running)
+retry_DMGGEAR.log: (no GATE line)  (running)
+retry_INSTANT.log: GATE INSTANT: FAIL (4 row(s) differ)  exit 1
+retry_STRIPINC.log: GATE STRIPINC: PASS  exit 0
 
 COVERIDLE PASS   [GATE COVERIDLE: PASS]
 NIGHTVISIBILITY PASS   [GATE NIGHTVISIBILITY: PASS]
