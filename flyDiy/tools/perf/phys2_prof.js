@@ -11,6 +11,7 @@
 //        [--nometa]                 no snapshot per frame (the solver and the pilot alone)
 //        [--world flat|none|jolene] the test field (default), the analytic world, Jolene with its premises
 //        [--lineup]                 start lined up (the skip), else on the runway's spawn
+//        [--host <sim_host.js>]     another worker host (the A of an A/B); --metahash / --metasize: the snapshot's bytes
 //   AB mode: node tools/perf/phys2_prof.js ab <coreA> <coreB> <rounds> -- <args...>   interleaved fresh processes,
 //        the median step / meta ms per phase group (ground, air) of each, and B vs A
 'use strict';
@@ -22,7 +23,8 @@ if (argv[0] === 'ab') {
   const [, A, B, R] = argv, rest = argv.slice(argv.indexOf('--') + 1);
   const res = { A: [], B: [] };
   for (let r = 0; r < +R; r++) for (const [k, core] of (r % 2 ? [['B', B], ['A', A]] : [['A', A], ['B', B]])) {
-    const out = cp.execFileSync(process.execPath, [__filename, ...rest, '--core', core, '--json'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+    const [cf, hf] = core.split(',');   // a side: <flight_core.js>[,<sim_host.js>]
+    const out = cp.execFileSync(process.execPath, [__filename, ...rest, '--core', cf, ...(hf ? ['--host', hf] : []), '--json'], { encoding: 'utf8', maxBuffer: 1 << 26 });
     const j = JSON.parse(out.trim().split('\n').pop()); res[k].push(j); process.stderr.write(k + ' ' + JSON.stringify(j.groups) + '\n');
   }
   const med = x => { x = x.filter(v => v != null).sort((p, q) => p - q); return x.length ? x[x.length >> 1] : NaN; };
@@ -30,6 +32,8 @@ if (argv[0] === 'ab') {
   for (const k of ['A', 'B']) { sum[k] = {}; for (const g of ['ground', 'air', 'all']) for (const f of ['step', 'meta', 'clone']) sum[k][g + '.' + f] = med(res[k].map(j => j.groups[g] && j.groups[g][f])); }
   console.log('A ' + A + '\nB ' + B);
   for (const key of Object.keys(sum.A)) console.log(key.padEnd(12), 'A ' + sum.A[key].toFixed(3), 'B ' + sum.B[key].toFixed(3), 'B vs A ' + (100 * (sum.B[key] / sum.A[key] - 1)).toFixed(1) + ' %');
+  const ms = new Set(res.A.concat(res.B).map(j => j.metaHash).filter(Boolean));
+  if (ms.size) console.log('meta hashes: ' + [...ms].join(' ') + (ms.size === 1 ? ' (the same snapshots)' : ' (DIFFERENT)'));
   const hs = new Set(res.A.concat(res.B).map(j => j.hash).filter(Boolean));
   if (hs.size) console.log('hashes: ' + [...hs].join(' ') + (hs.size === 1 ? ' (one flight)' : ' (DIFFERENT)'));
   process.exit(0);
@@ -41,7 +45,7 @@ if (arg('core', null)) process.env.FLYDIY_CORE = path.resolve(arg('core'));
 const LIB = require(path.join(T, '_treecrash_lib.js'));
 const C = LIB.core();
 const LB = require(path.join(T, '_load_build.js'));
-const SH = require(path.join(ROOT, 'src', 'viewer', 'sim_host.js'));
+const SH = require(arg('host', null) ? path.resolve(arg('host')) : path.join(ROOT, 'src', 'viewer', 'sim_host.js'));   // --host: another sim_host.js (the A of an A/B)
 const buildFile = arg('build', 'builds/cub_2026-09-20_corrected.json');
 const spec = LB.loadBuild(path.isAbsolute(buildFile) ? buildFile : path.join(ROOT, buildFile)).spec;
 const def = C.buildGen(C.genMigrateSpec(spec));
