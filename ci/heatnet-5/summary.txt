@@ -1,5 +1,5 @@
 RUNNING (attempt 2; attempt 1 was killed by a container restart, see meta.txt) — partial: 0 gates printed so far (of 508 jobs)
-last progress: [run_gates] 19/508 jobs done · running RETRACT 390 s, PARKED 308 s
+last progress: [run_gates] 26/508 jobs done · running DESTTO/1 1500 s, STRIPWORKER 95 s
 heatnet-5 on ef4dc56ab: PASS 0 / FAIL 0 / NO VERDICT 0 of 0 gates; red on the branch only: none
 
 == verdict per gate ==
