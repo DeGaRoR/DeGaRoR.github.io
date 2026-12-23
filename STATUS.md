@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T23:29:12Z (UTC)
+- updated: 2026-12-23T23:29:17Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: openfus1-gates-b (* Garage; ref 392d1499e)
-- last progress: 2026-12-23T23:29:12Z side lane: 80-skis2-g1.json finished
+- running: labback-4 (* Pilot (a copy of labback-3, which W4 had not started); ref 487066681)
+- last progress: 2026-12-23T23:29:17Z labback-4: started
 
 ## Queue (in order)
 RUNNING: openfus1-gates-b (main lane, resumed from batch 2) + the side lane beside it (no landing job queued).
