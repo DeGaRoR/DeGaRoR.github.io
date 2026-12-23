@@ -1535,7 +1535,9 @@ function makePilot(sim, def, world, opts) {
       // (a field other than the route's To is now where the flight ends: the To follows it - the landing is judged, the
       //  taxi-in planned and the arrival said at the field it lands on, not at one 24 km away)
       if (ap.route && ap.route.to && ap.route.to.id !== a.id) { say('glider-divert', 'landing at ' + (a.name || a.id) + ' instead of ' + (ap.route.to.name || ap.route.to.id)); ap.route.to = a; }
-      const S = sheetOf(), LD = S && S.LDbest > 0 ? S.LDbest : 12;
+      // (GLIDER-AIRBRAKE 2: a glider's own measured polar when the sheet has none - gliderLD, as the field's pick uses - not the 12
+      //  stand-in: the LS4 planned its circuit and its brakes on 12 where it flies 27)
+      const S = sheetOf(), LD = S && S.LDbest > 0 ? S.LDbest : glideKind === 'glider' && gliderLD > 0 ? gliderLD : 12;
       const deg = Math.round(((Math.atan2(LW.u[0], -LW.u[1]) * 180 / Math.PI) + 360) % 360);
       // PILOT-UNIFY (A0 13 Nov, GATE UNIFY EMERG): A SHORT STRIP WITH THE WIND BEHIND IS GLIDED ONTO ITS THRESHOLD. Cannery's
       // into-wind way is blocked (its approach), so the game's day lands it 2.6 m/s downwind on 310 m: the expert touched 113 m
@@ -3631,6 +3633,9 @@ function makePilot(sim, def, world, opts) {
     // the end), and the Jodel stopped at 30 % with 0.25 of brake. Null when the grade under the wheels is under 3 %
     const topAhead = () => {
       const to = ap.route && ap.route.to;
+      // (GLIDER-AIRBRAKE 2, gliders-ab1: a GLIDER has no power to push up a grade - the LS4 touched on w23's 10 % at 28 m/s, the push
+      //  read its swing as a ground loop and parked it in STOPPED at 26 m/s: it rolls out on its brakes like any landing)
+      if (glideKind === 'glider') return null;
       if (!to || !to.len || !world || typeof world.terrainH !== 'function' || sim.hydro || to.surface === 4 || gGrade < 0.03) return null;
       const ux = ap.dirX * F.ux, uz = ap.dirX * F.uz;
       const rem = (to.x + ux * to.len / 2 - cg[0]) * ux + (to.z + uz * to.len / 2 - cg[2]) * uz;
@@ -4127,6 +4132,14 @@ function makePilot(sim, def, world, opts) {
             //  motorglider, 100 m for the C172-alike, which left its burn at 898 m over Cannery and arrived 15 m short)
             if (h <= need(dMin + Math.PI * Rt) + 60) next('downwind');
           }
+          // GLIDER-AIRBRAKE 2 (gliders-ab1): A GLIDER ARRIVING FROM BEYOND THE FIELD FLIES A LOW CIRCUIT, NOT A TURN BACK. The LS4's
+          // car-tow arrival came 'direct' from past the far end, crossed the field at 60 m, entered the final flying the wrong way
+          // and turned back onto it at 26 deg with the brakes out - stalled at 26 m and spun in (gear1, without brakes: the same
+          // turn, touched 260 m past the far end). Flying against the landing way near the field, more than 40 m up, it is on its
+          // downwind: the circuit's downwind, base and final from there (a glider's; a powered forced landing as before)
+          const caF = Math.hypot(vcg[0], vcg[2]) > 1 ? (vcg[0] * F.ux + vcg[2] * F.uz) / Math.hypot(vcg[0], vcg[2]) : 1;
+          if ((G.stage === 'direct' || G.stage === 'final') && glideKind === 'glider' && caF < -0.3 && h > 40
+              && Math.abs(cN) < 2 * Rt + 150 && sN < G.sAim + 800 && sN > G.sAim - 600) next('downwind');
           if (G.stage === 'downwind') {
             trk = wp(F, sN - 500, cD);   // (the downwind line, 500 m ahead - the pursuit holds W out)
             // (two radii fit: the square corner's way, as before. They do not: the half circle |cN| wide at the bank that
@@ -4159,7 +4172,7 @@ function makePilot(sim, def, world, opts) {
             // (the centreline pursued 3 s ahead, 150 m at the least: 600 m ahead the C172-alike - 30 m/s, a 400 m final -
             //  was still 45 m off it at the touchdown)
             trk = wp(F, Math.max(sN, G.sAim - 300) + Math.max(150, 3 * V), 0);
-            ias = Vap;
+            ias = G.abk ? Vap * (1 + 0.06 * G.ab) : Vap;   // (GLIDER-AIRBRAKE 2: the brakes spoil the lift on their span - the speed a little up with the handle)
             const dAim = G.sAim - sN;
             // (the landing flap once the aim is made WITH it - the glide at 0.6 of the ratio: flown from 60 m whatever the
             //  height, it cut the C172-alike's glide 500 m out and it came down 127 m short; taken only in the last 25 m,
