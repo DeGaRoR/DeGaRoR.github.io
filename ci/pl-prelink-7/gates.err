@@ -1,0 +1,87 @@
+[run_gates] 0/11 jobs done · running ROUNDTRIP 30 s, GROUNDPRELINK/0 30 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 60 s, GROUNDPRELINK/0 60 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 90 s, GROUNDPRELINK/0 90 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 120 s, GROUNDPRELINK/0 120 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 150 s, GROUNDPRELINK/0 150 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 180 s, GROUNDPRELINK/0 180 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 210 s, GROUNDPRELINK/0 210 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 240 s, GROUNDPRELINK/0 240 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 270 s, GROUNDPRELINK/0 270 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 300 s, GROUNDPRELINK/0 300 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 330 s, GROUNDPRELINK/0 330 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 360 s, GROUNDPRELINK/0 360 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 390 s, GROUNDPRELINK/0 390 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 420 s, GROUNDPRELINK/0 420 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 450 s, GROUNDPRELINK/0 450 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 480 s, GROUNDPRELINK/0 480 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 510 s, GROUNDPRELINK/0 510 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 541 s, GROUNDPRELINK/0 541 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 571 s, GROUNDPRELINK/0 571 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 601 s, GROUNDPRELINK/0 601 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 631 s, GROUNDPRELINK/0 631 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 661 s, GROUNDPRELINK/0 661 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 691 s, GROUNDPRELINK/0 691 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 721 s, GROUNDPRELINK/0 721 s
+[run_gates] 0/11 jobs done · running ROUNDTRIP 751 s, GROUNDPRELINK/0 751 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 781 s, GROUNDPRELINK/1 0 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 811 s, GROUNDPRELINK/1 30 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 841 s, GROUNDPRELINK/1 60 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 871 s, GROUNDPRELINK/1 90 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 901 s, GROUNDPRELINK/1 120 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 931 s, GROUNDPRELINK/1 151 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 961 s, GROUNDPRELINK/1 181 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 991 s, GROUNDPRELINK/1 211 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 1021 s, GROUNDPRELINK/1 241 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 1051 s, GROUNDPRELINK/1 271 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 1081 s, GROUNDPRELINK/1 301 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 1111 s, GROUNDPRELINK/1 331 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 1141 s, GROUNDPRELINK/1 361 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 1171 s, GROUNDPRELINK/1 391 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 1201 s, GROUNDPRELINK/1 421 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 1231 s, GROUNDPRELINK/1 451 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 1261 s, GROUNDPRELINK/1 481 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 1291 s, GROUNDPRELINK/1 511 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 1321 s, GROUNDPRELINK/1 541 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 1351 s, GROUNDPRELINK/1 571 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 1381 s, GROUNDPRELINK/1 601 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 1411 s, GROUNDPRELINK/1 631 s
+[run_gates] 1/11 jobs done · running ROUNDTRIP 1441 s, GROUNDPRELINK/1 661 s
+[run_gates] 2/11 jobs done · running ROUNDTRIP 1471 s, GROUNDPRELINK/2 10 s
+[run_gates] 2/11 jobs done · running ROUNDTRIP 1501 s, GROUNDPRELINK/2 40 s
+[run_gates] 2/11 jobs done · running ROUNDTRIP 1531 s, GROUNDPRELINK/2 70 s
+[run_gates] 7/11 jobs done · running GROUNDPRELINK/2 100 s, LIGHT 3 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 130 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 160 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 190 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 220 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 250 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 280 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 310 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 340 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 370 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 400 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 430 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 460 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 490 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 520 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 550 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 580 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 611 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 641 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 671 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 701 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 731 s
+[run_gates] 9/11 jobs done · running GROUNDPRELINK/2 761 s
+[run_gates] 10/11 jobs done · running FRAMECOST 14 s
+[run_gates] 10/11 jobs done · running FRAMECOST 44 s
+[run_gates] 10/11 jobs done · running FRAMECOST 74 s
+[run_gates] 10/11 jobs done · running FRAMECOST 104 s
+[run_gates] 10/11 jobs done · running FRAMECOST 134 s
+[run_gates] 10/11 jobs done · running FRAMECOST 164 s
+[run_gates] 10/11 jobs done · running FRAMECOST 194 s
+[run_gates] 10/11 jobs done · running FRAMECOST 224 s
+[run_gates] 10/11 jobs done · running FRAMECOST 254 s
+[run_gates] 10/11 jobs done · running FRAMECOST 284 s
+[run_gates] 10/11 jobs done · running FRAMECOST 314 s
+[run_gates] 10/11 jobs done · running FRAMECOST 344 s
+[run_gates] 10/11 jobs done · running FRAMECOST 374 s

@@ -1,0 +1,3 @@
+build p7 1a2af77a5ba590049b5f991bfcb43c7bd290be05 2026-12-23T21:21:21Z
+### gates tree p7 1a2af77a5ba590049b5f991bfcb43c7bd290be05 start 2026-12-23T21:21:26Z loadavg 1.43 1.71 1.73 free 14G :: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=GROUNDPRELINK,GARAGEFIRST,BOOT,ROUNDTRIP,FRAMECOST,LIGHT,GFX,HWCOV,COMMITHYGIENE
+### gates end 2026-12-23T22:05:19Z exit 1
