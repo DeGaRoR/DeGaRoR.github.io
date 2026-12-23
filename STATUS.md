@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T15:21:23Z (UTC)
+- updated: 2026-12-23T15:21:27Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: pilot-bs-b-bs4 (* Pilot (release red; bs4 = + pilotreds-1 up to 4f1063914); ref 3058eca60)
-- last progress: 2026-12-23T15:21:23Z pilot-bs-b-bs4: batch 1 done
+- last progress: 2026-12-23T15:21:27Z pilot-bs-b-bs4: DONE
 
 ## Queue (in order)
 RUNNING ALONE (one lane): pilot-bs-b bs3 (* Pilot; 2a4718ef7 [build]), from 15:0xZ; then bs4.
