@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: idle - queue empty, waiting for jobs
-- updated: 2026-12-23T00:40:08Z (UTC)
+- state: busy
+- updated: 2026-12-23T00:55:22Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none
-- last progress: 00:40Z reds-ws189-4ab FINISHED
+- running job: ws546-1 (from * Pilot; 115f506e9 build + 4 _p_ws546.js runs)
+- last progress: 00:55Z started
 - queue: empty
 
 ## Finished jobs
