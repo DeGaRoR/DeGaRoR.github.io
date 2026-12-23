@@ -35,7 +35,7 @@
   const PAGES = [
     // the fiche's sections (the user, 12 Nov), by the board's registry ids (AIRCRAFT-LOOKS' FICHE_BOARD.pages, its slot
     // order main, cutaway, mass, drag, physics, electrics, integrity, reference, log; 'mass' is AIRCRAFT-LOOKS')
-    { id: 'drag', name: 'Drag' }, { id: 'physics', name: 'Physics' }, { id: 'electrics', name: 'Electrics' },
+    { id: 'drag', name: 'Drag' }, { id: 'physics', name: 'Physics' }, { id: 'performance', name: 'Performance' }, { id: 'electrics', name: 'Electrics' },
     { id: 'cooling', name: 'Cooling' }, { id: 'integrity', name: 'Integrity' }, { id: 'reference', name: 'Reference' },
   ];
   // the fiche pages' shared category colours (A0, 11 Nov), and their names (colour is never the only cue)
@@ -799,56 +799,75 @@
       ' · ' + (Cd.path === 'liquid' ? 'liquid-cooled' : Cd.path === 'electric' ? 'electric' : Cd.path === 'turbine' ? 'turbine' : 'air-cooled') +
       (Cd.kind === 'bare' ? ', no cowl: the cylinders in the wind' : Cd.pushes ? ', a pusher' : ''));
     out[0] += coolDefs();
-    const NOSE = coolNose(Cd, th, K, { x: 48, y: 166, w: 660, h: 376 }, out, 13), BX = NOSE.BX, xA = NOSE.xA, xB = NOSE.xB, top = NOSE.top, bot = NOSE.bot;
-    out.push(K.T(48, 156, 'THE NOSE, CUT OPEN · THE 38 °C CLIMB\'S AIR', { sz: 11, c: th.faint, w: 600, ls: 1.2 }));
-    // the key under the drawing
+    // (WS-547, the user 23 Dec: "The heat balance one needs a revamp": the margin against its pass and warn lines, phase by
+    // phase, is the page's chart - perf_charts.js PERF_CHARTS.cool, the chart the garage may host too; the nose beside it)
+    const PCh = PCH(), pal = Object.assign(kitPalette(th, o), { ok: okC, warn: warnC, bad: badC });
+    if (PCh) out.push(PCh.cool(Cd, { x: 48, y: 146, w: 600, h: 372 }, pal, { oilW: 130, labelW: 136, sz: 1.08 }));
+    // ---- RIGHT: THE NOSE, CUT OPEN ----
+    out.push(K.T(692, 159, 'THE NOSE, CUT OPEN · THE 38 °C CLIMB\'S AIR', { sz: 11, c: th.faint, w: 600, ls: 1.2 }));
+    const NOSE = coolNose(Cd, th, K, { x: 692, y: 172, w: 460, h: 290 }, out, 12), BX = NOSE.BX, xA = NOSE.xA, xB = NOSE.xB, top = NOSE.top, bot = NOSE.bot;
     const ky = BX.y + BX.h + 22;
-    out.push(`<rect x="48" y="${ky - 9}" width="34" height="10" fill="url(#ca)" fill-opacity=".8"/>` + K.T(90, ky, 'the air the climb passes: cool in, hot out', { sz: 12, c: th.dim }) +
-      K.L([370, ky - 4], [404, ky - 4], th.ink, 1.1, '4 3') + K.T(412, ky, 'the air it needs', { sz: 12, c: th.dim }) +
-      `<circle cx="540" cy="${ky - 4}" r="7" fill="url(#cg)"/>` + K.T(552, ky, 'the heat', { sz: 12, c: th.dim }));
-    // ---- RIGHT: on the plane, the openings, the cost, the remedy ----
-    const RX = 752; let ry = 140;
-    const pic = o.pics && o.pics.side, Mm = D.model;
-    if (pic && pic.frame) { const m = sideMap(pic, { x: RX, y: ry, w: 400, h: 120 }); out.push(picImg(pic, m, 0.95));
-      const c0 = m.N([xA, top]), c1 = m.N([xB, bot]); out.push(`<rect x="${Math.min(c0[0], c1[0]).toFixed(1)}" y="${Math.min(c0[1], c1[1]).toFixed(1)}" width="${Math.abs(c1[0] - c0[0]).toFixed(1)}" height="${Math.abs(c1[1] - c0[1]).toFixed(1)}" rx="4" fill="none" stroke="${COOL.hot}" stroke-width="1.8"/>`); ry += 140; }
-    out.push(K.T(RX, ry, 'THE OPENINGS', { sz: 11, c: th.faint, w: 600, ls: 1.2 })); ry += 22;
+    out.push(`<rect x="692" y="${ky - 9}" width="34" height="10" fill="url(#ca)" fill-opacity=".8"/>` + K.T(734, ky, 'the air the climb passes: cool in, hot out', { sz: 12, c: th.dim }) +
+      K.L([692, ky + 14], [726, ky + 14], th.ink, 1.1, '4 3') + K.T(734, ky + 18, 'the air it needs', { sz: 12, c: th.dim }) +
+      `<circle cx="878" cy="${ky + 14}" r="7" fill="url(#cg)"/>` + K.T(890, ky + 18, 'the heat', { sz: 12, c: th.dim }));
+    // ---- BOTTOM: the openings, what they cost, the remedy, the plane ----
+    const by = 566;
+    out.push(K.L([48, by - 24], [W - 48, by - 24], th.hair, 1));
+    out.push(K.T(48, by, 'THE OPENINGS', { sz: 11, c: th.faint, w: 600, ls: 1.2 }));
     const rows = (Cd.parts || []).map(p => [OPENING[p.what] || p.what, cm2(p.A), p.faces === 'fwd' ? 'facing the flight' : 'facing aft']);
     if (Cd.bareA > 0) rows.push(['cylinder heads in the wind', cm2(Cd.bareA), 'cooled by the stream']);
     if (Cd.kind !== 'bare' && !Cd.pushes && Cd.exitSized) rows.push(['exit', 'sized for it', 'not drawn']);
     if (!rows.length) rows.push(['none', '', '']);
-    for (const [a, b, c] of rows.slice(0, 5)) { out.push(K.T(RX, ry, a, { sz: 13.5 }) + K.T(RX + 250, ry, b, { sz: 13.5, w: 600, a: 'end' }) + K.T(RX + 262, ry, c, { sz: 12, c: th.dim })); ry += 21; }
-    ry += 14; out.push(K.T(RX, ry, 'WHAT IT COSTS', { sz: 11, c: th.faint, w: 600, ls: 1.2 })); ry += 24;
+    let ry = by + 24;
+    for (const [a, b, c] of rows.slice(0, 6)) { out.push(K.T(48, ry, a, { sz: 13.5 }) + K.T(268, ry, b, { sz: 13.5, w: 600, a: 'end' }) + K.T(280, ry, c, { sz: 12, c: th.dim })); ry += 21; }
+    const CX = 470; let cy = by;
+    out.push(K.T(CX, cy, 'WHAT IT COSTS', { sz: 11, c: th.faint, w: 600, ls: 1.2 })); cy += 24;
     const dg = D.drag && D.drag.groups && D.drag.groups.cooling;
-    out.push(K.T(RX, ry, coolCostLabel(Cd), { sz: 15, w: 600 }));
-    if (dg && dg.dV > 0) out.push(K.T(RX + 400, ry, '−' + r1(dg.dV * 3.6) + ' km/h at cruise', { sz: 13.5, w: 600, c: COOL.hot, a: 'end' }));
-    ry += 18; if (dg && dg.dV > 0) { out.push(K.T(RX, ry, 'with the heads and the exhaust, on the Drag page', { sz: 12, c: th.dim })); ry += 16; }
+    out.push(K.T(CX, cy, coolCostLabel(Cd), { sz: 15, w: 600 })); cy += 20;
+    if (dg && dg.dV > 0) { out.push(K.T(CX, cy, '−' + r1(dg.dV * 3.6) + ' km/h at cruise', { sz: 13.5, w: 600, c: COOL.hot }) +
+      K.T(CX, cy + 17, 'with the heads and the exhaust, on the Drag page', { sz: 12, c: th.dim })); cy += 34; }
     if (H.margin < L.warn && Cd.kind !== 'bare') {
-      ry += 18; out.push(K.T(RX, ry, 'TO PASS THE CLIMB (' + L.warn.toFixed(2) + ' ×)', { sz: 11, c: COOL.bad, w: 600, ls: 1.2 })); ry += 22;
+      cy += 20; out.push(K.T(CX, cy, 'TO PASS THE CLIMB (' + L.warn.toFixed(2) + ' ×)', { sz: 11, c: COOL.bad, w: 600, ls: 1.2 })); cy += 22;
       const fix = H.limit === 'outlet' && H.outPass !== 'inf' && H.outPass > 0 ? 'an outlet of ' + cm2(H.outPass) + ' (now ' + cm2(Cd.outA) + ')'
         : H.inPass !== 'inf' && H.inPass > 0 ? 'an inlet facing the flight of ' + cm2(H.inPass) + ' (now ' + cm2(Cd.inA) + ')' : 'more air through the engine';
-      out.push(K.T(RX, ry, fix, { sz: 14, w: 600 }));
+      out.push(K.T(CX, cy, fix, { sz: 14, w: 600 }));
     }
-    // ---- BOTTOM: the three cases ----
-    const CS = [['taxi', 'Taxi', 'the ground, ' + r0(H.oatC) + ' °C, 20 % power'], ['hot', 'Climb', r0(H.oatC) + ' °C day, full power'], ['cruise', 'Cruise', r0((Cd.cases.cruise || {}).oatC || 15) + ' °C, 75 % power']];
-    const by = 600, bw = 352, mx = Math.max(...CS.map(([k]) => Cd.cases[k] ? Math.max(Cd.cases[k].need, Cd.cases[k].pass) : 0)) || 1;
-    out.push(K.L([48, by - 22], [W - 48, by - 22], th.hair, 1));
-    CS.forEach(([k, nm, cond], i) => {
-      const c = Cd.cases[k]; if (!c) return;
-      const x = 48 + i * (bw + 24), col = mc(c.margin === 'inf' ? 99 : c.margin), bl = bw - 120;
-      out.push(K.T(x, by, nm, { sz: 16, w: 600 }) + K.T(x + 58, by, cond + (c.V > 0 ? ', ' + r0(c.V * 3.6) + ' km/h' : ''), { sz: 12, c: th.dim }));
-      out.push(K.T(x, by + 34, (c.margin === 'inf' || c.margin > 99) ? '—' : r1(c.margin) + ' ×', { sz: 30, w: 600, c: col }));
-      out.push(K.T(x + 104, by + 22, r1(c.Q) + ' kW of heat', { sz: 12.5 }) + K.T(x + 104, by + 38, c.margin < L.pass ? 'not enough air' : c.margin < L.warn ? 'just enough' : 'enough air', { sz: 12.5, c: col, w: 600 }));
-      // need against passed
-      const bx = x, b1 = by + 58, sx = bl / mx;
-      out.push(`<rect x="${bx}" y="${b1}" width="${(c.pass * sx).toFixed(1)}" height="11" rx="2" fill="url(#ca)" fill-opacity=".8"/>` + K.T(bx + bl + 8, b1 + 10, r1(c.pass) + ' kg/s passed', { sz: 12 }));
-      out.push(`<rect x="${bx}" y="${b1 + 17}" width="${(c.need * sx).toFixed(1)}" height="11" rx="2" fill="none" stroke="${th.ink}" stroke-dasharray="4 3"/>` + K.T(bx + bl + 8, b1 + 27, r1(c.need) + ' kg/s needed', { sz: 12, c: th.dim }));
-      // the oil needle against its red line
-      if (c.oilC != null) { const o0 = 0, o1 = 140, ox2 = bx, oyy = b1 + 52, ow = bl, ox_ = t => ox2 + ow * Math.max(0, Math.min(1, (t - o0) / (o1 - o0)));
-        out.push(`<rect x="${ox2}" y="${oyy - 5}" width="${ow}" height="6" rx="3" fill="${th.rule}"/><rect x="${ox_(L.oilRed).toFixed(1)}" y="${oyy - 5}" width="${(ox2 + ow - ox_(L.oilRed)).toFixed(1)}" height="6" fill="${COOL.bad}" fill-opacity=".6"/>` +
-          `<circle cx="${ox_(c.oilC).toFixed(1)}" cy="${oyy - 2}" r="5.5" fill="${c.oilC >= L.oilRed ? COOL.bad : th.ink}"/>` + K.T(bx + bl + 8, oyy + 2, 'oil ' + r0(c.oilC) + ' °C', { sz: 12, w: 600 }));
-        out.push(K.T(ox_(L.oilRed), oyy + 16, 'red line ' + L.oilRed + ' °C', { sz: 10.5, c: COOL.bad, a: 'middle' })); }
-      out.push(K.T(x, by + 150, c.margin === 'inf' ? '' : 'limited by ' + (c.limit === 'outlet' ? 'the outlet' : c.limit === 'engine' ? 'the engine\'s own passages' : Cd.kind === 'bare' ? 'the heads\' own area' : 'the inlet'), { sz: 12, c: th.dim }));
-    });
+    const pic = o.pics && o.pics.side;
+    if (pic && pic.frame) { const m = sideMap(pic, { x: 840, y: by - 10, w: 312, h: 130 }); out.push(picImg(pic, m, 0.95));
+      const c0 = m.N([xA, top]), c1 = m.N([xB, bot]); out.push(`<rect x="${Math.min(c0[0], c1[0]).toFixed(1)}" y="${Math.min(c0[1], c1[1]).toFixed(1)}" width="${Math.abs(c1[0] - c0[0]).toFixed(1)}" height="${Math.abs(c1[1] - c0[1]).toFixed(1)}" rx="4" fill="none" stroke="${COOL.hot}" stroke-width="1.8"/>`); }
+    return out;
+  }
+  // ===================================================================================================================
+  // PERFORMANCE (WS-547, the user 23 Dec: "add them to the fiche graphics, do a new page ... Try to issue the typical graphs
+  // used in aviation"): the power curve, the climb, the engine, the thrust and the table by height, drawn by perf_charts.js
+  // (PERF_CHARTS, the charts the garage may host too) off 66d genPerfCharts (D.perf); a glider gets its speed polar
+  // ===================================================================================================================
+  const PCH = () => (root && root.PERF_CHARTS) || (typeof require === 'function' ? require('./perf_charts.js') : null);
+  function pagePerformance(D, o, th, K) {
+    const Pf = D.perf, PCh = PCH();
+    if (!Pf || !PCh || !Pf.sl || !Pf.sl.length) return head(th, K, o, 'Performance', 'No performance worked out for this sheet yet',
+      'Put the aeroplane on the stand: its charts are worked out with its physics');
+    const Hd = PCh.headline(Pf), pal = kitPalette(th, o), out = head(th, K, o, 'Performance · what it climbs, how fast, on what power', Hd.title, Hd.sub);
+    if (Pf.kind === 'glider') {
+      out.push(PCh.polar(Pf, { x: 48, y: 150, w: 720, h: 560 }, pal, {}));
+      const M = Pf.marks, RX = 820; let y = 170;
+      const line = (a, b) => { out.push(K.T(RX, y, a, { sz: 13.5, c: th.dim }) + K.T(W - 48, y, b, { sz: 15, w: 600, a: 'end' })); y += 30; };
+      out.push(K.T(RX, y - 12, 'THE NUMBERS', { sz: 11, c: th.faint, w: 600, ls: 1.2 })); y += 14;
+      if (M.LD) line('best glide', r1(M.LD) + ' : 1');
+      if (M.Vbg) line('at', r0(M.Vbg * 3.6) + ' km/h');
+      if (M.sinkMin != null) line('minimum sink', r1(M.sinkMin) + ' m/s');
+      if (M.Vmp) line('at', r0(M.Vmp * 3.6) + ' km/h');
+      if (M.Vs) line('stall', r0(M.Vs * 3.6) + ' km/h');
+      line('weight', r0(Pf.kg) + ' kg');
+    } else {
+      out.push(PCh.power(Pf, { x: 48, y: 146, w: 584, h: 318 }, pal, {}));
+      out.push(PCh.climb(Pf, { x: 48, y: 482, w: 584, h: 270 }, pal, {}));
+      out.push(PCh.engine(Pf, { x: 676, y: 146, w: 476, h: 214 }, pal, {}));
+      out.push(PCh.thrust(Pf, { x: 676, y: 378, w: 476, h: 188 }, pal, {}));
+      out.push(PCh.table(Pf, { x: 676, y: 590, w: 476, h: 162 }, pal, {}));
+    }
+    const Kt = KIT(), cv = Kt ? Kt.wrap(PCh.caveat, 10.5, 880) : [PCh.caveat];
+    cv.slice(0, 2).forEach((l, i) => out.push(K.T(48, 770 + i * 14, l, { sz: 10.5, c: th.faint })));
     return out;
   }
   // THE PHONE (AIRCRAFT-LOOKS' spec, 13 Nov): ctx.layout.screen 'phone' - one column, w wide (320-480, design 360), as tall
@@ -949,6 +968,31 @@
         return s.join('');
       });
     }
+  }
+  function phonePerformance(D, o, th, K, C) {
+    const Pf = D.perf, PCh = PCH();
+    if (!Pf || !PCh || !Pf.sl || !Pf.sl.length) { phoneHead(C, o, 'Performance', 'No performance worked out for this sheet yet'); return; }
+    const Hd = PCh.headline(Pf), pal = kitPalette(th, o), q = { sz: 0.9, title: false };
+    phoneHead(C, o, 'Performance · what it climbs, how fast', Hd.title, Hd.sub);
+    const fig = (lab, f, h) => { C.label(lab); C.gap(2).figure(h, (x, y, w, hh) => PCh[f](Pf, { x, y, w, h: hh }, pal, Object.assign({ notes: false }, q)));
+      const nl = PCh.noteList[f]; if (nl) C.rows(nl(Pf, pal).map(([, , t]) => [t, '']), { sz: 12.5 }); };
+    if (Pf.kind === 'glider') {
+      fig('Speed polar: the sink at each speed', 'polar', Math.round(C.inner * 0.9));
+      const M = Pf.marks;
+      C.rows([['best glide', M.LD ? r1(M.LD) + ' : 1' : '—', M.Vbg ? 'at ' + r0(M.Vbg * 3.6) + ' km/h' : null],
+              ['minimum sink', M.sinkMin != null ? r1(M.sinkMin) + ' m/s' : '—', M.Vmp ? 'at ' + r0(M.Vmp * 3.6) + ' km/h' : null]]);
+    } else {
+      fig('Power required and available', 'power', Math.round(C.inner * 0.78));
+      fig('Rate of climb', 'climb', Math.round(C.inner * 0.66));
+      fig('The engine at full throttle' + (Pf.engine && Pf.engine.nEng > 1 ? ' (each)' : ''), 'engine', Math.round(C.inner * 0.6));
+      fig('Thrust and drag', 'thrust', Math.round(C.inner * 0.56));
+      C.label('By height, full throttle');
+      C.rows((Pf.table || []).map(r => [r0(r.h) + ' m', r.Vmax != null ? r0(r.Vmax * 3.6) + ' km/h' : '—',
+        (r.roc != null && r.roc > 0 ? 'climbs ' + r1(r.roc) + ' m/s at ' + r0(r.Vy * 3.6) + ' km/h' : 'no climb') + (r.rpm != null ? ' · ' + r0(r.rpm) + ' rpm, ' + r0(r.pct) + ' %' : '')]), { sz: 13.5 });
+      const Cl = Pf.ceil || {};
+      if (Cl.service != null) C.text('Service ceiling ' + r0(Cl.service) + ' m · absolute ' + (Cl.absolute != null ? r0(Cl.absolute) + ' m' : 'above 9000 m'), { sz: 12.5, c: 'dim' });
+    }
+    C.gap(6).text(PCh.caveat, { sz: 11, c: 'faint' });
   }
   function phoneReference(D, o, th, K, C) {
     const R = D && D.reference;
@@ -1071,7 +1115,7 @@
       return s.join(''); });
     C.rows(segs.map(([a, col, nm]) => [nm, r1(a) + ' A', null, col]).concat(E.altA ? [[words + ' makes', E.altA + ' A', null, Wc.charge]] : []), { sz: 13.5 });
   }
-  const PHONE = { drag: phoneDrag, reference: phoneReference, physics: phoneModel, integrity: phoneLoad, electrics: phoneXray, cooling: phoneCooling };
+  const PHONE = { drag: phoneDrag, reference: phoneReference, physics: phoneModel, integrity: phoneLoad, electrics: phoneXray, cooling: phoneCooling, performance: phonePerformance };
 
   let svgSeq = 0;
   function svg(page, data, opts) {
@@ -1079,7 +1123,7 @@
     const L = o.layout || {}, phone = L.screen === 'phone' || (!L.screen && o.screen === 'phone');
     CUR_DARK = (th.base || th) !== THEMES.sheet;
     // (the first prototypes' ids stay understood: load, xray, model)
-    const f = { integrity: pageLoad, load: pageLoad, drag: pageDrag, electrics: pageXray, xray: pageXray, physics: pageModel, model: pageModel, reference: pageReference, cooling: pageCooling }[page];
+    const f = { integrity: pageLoad, load: pageLoad, drag: pageDrag, electrics: pageXray, xray: pageXray, physics: pageModel, model: pageModel, reference: pageReference, cooling: pageCooling, performance: pagePerformance }[page];
     if (!f) throw new Error('no physics page ' + page);
     // the ids a page defines (patterns, filters, its clip) made the drawing's own: several pages share one document
     const uid = 'fp' + (++svgSeq) + '_';
