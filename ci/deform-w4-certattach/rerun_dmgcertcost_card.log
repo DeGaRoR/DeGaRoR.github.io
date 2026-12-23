@@ -1,0 +1,56 @@
+=== DMGCERTCOST ===
+GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store
+Cub:
+  ok   1. 1807 frames stepped (budget 1809; the uncut certificate 2779)
+  FAIL 1. 25.5 s in node (ceiling 18 s; the uncut 29.8 s; the target ~5 s: 20.5 s over) - static 3.4, settle 2.8, drop 0.7, dropLevel 0.5, dropOne 0.7, drop473 0.6, taxiRough 11.6, ground 0.8, flown 1.2, flownElev 1.4, flownRud 0.8, flownElevF 0.9
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Jodel:
+  ok   1. 1797 frames stepped (budget 1797; the uncut certificate 2769)
+  FAIL 1. 44.9 s in node (ceiling 32 s; the uncut 60.7 s; the target ~5 s: 39.9 s over) - static 3.7, settle 4.8, drop 2.0, dropLevel 1.5, dropOne 1.6, drop473 1.6, taxiRough 20.8, ground 0.7, flown 1.8, flownElev 1.9, flownRud 1.6, flownElevF 2.9
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+metal Cessna:
+  ok   1. 1787 frames stepped (budget 1831; the uncut certificate 2759)
+  FAIL 1. 54.7 s in node (ceiling 30 s; the uncut 65.5 s; the target ~5 s: 49.7 s over) - static 4.4, settle 6.1, drop 1.9, dropNoseUp 2.0, dropOne 1.8, drop473 1.9, taxiRough 26.7, ground 0.8, flown 1.7, flownElev 3.1, flownRud 1.0, flownElevF 3.2
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Cessna floats:
+  ok   1. 1762 frames stepped (budget 1797; the uncut certificate 3022)
+  FAIL 1. 83.2 s in node (ceiling 42 s; the uncut 138.6 s; the target ~5 s: 78.2 s over) - static 2.4, settle 15.6, drop 6.3, bow 4.5, dropStep 5.3, dropOne 4.7, dropDriftR 6.0, dropDriftL 4.0, drop473 3.6, wWeave 14.2, ground 1.1, flown 3.1, flownElev 5.1, flownRud 2.3, flownElevF 4.8
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+twin floatplane:
+  ok   1. 1782 frames stepped (budget 1791; the uncut certificate 3042)
+  ok   1. 47.7 s in node (ceiling 48 s; the uncut 92.7 s; the target ~5 s: 42.7 s over) - static 7.6, settle 8.8, drop 3.5, bow 2.0, dropStep 2.5, dropOne 1.8, dropDriftR 1.9, dropDriftL 1.8, drop473 3.1, wWeave 5.8, ground 0.9, flown 2.0, flownElev 1.9, flownRud 1.4, flownElevF 2.5
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Super Petrel:
+  ok   1. 1789 frames stepped (budget 1790; the uncut certificate 3049)
+  FAIL 1. 123.5 s in node (ceiling 70 s; the uncut 202.9 s; the target ~5 s: 118.5 s over) - static 21.2, settle 15.3, drop 7.0, bow 4.0, dropStep 8.3, dropOne 5.8, dropDriftR 6.5, dropDriftL 6.5, drop473 5.4, wWeave 17.6, ground 5.2, flown 5.0, flownElev 6.4, flownRud 2.8, flownElevF 6.4
+  ok   2. the envelope against the uncut (computed): equal to the bit
+3. the store (node, an in-memory IndexedDB):
+  ok   a miss reads null
+  ok   kept
+  ok   the second page load stamps from the store in 5.4 ms (< 50), the envelope to the bit
+  ok   a flipped value refused (checksum)
+  ok   another version refused
+  ok   another physics refused
+  ok   another member count refused
+  ok   a NaN refused
+  ok   another key refused
+  ok   the good record passes
+  ok   a corrupt record reads null and is deleted
+3. the store (headless Chromium, the bench worker):
+  ok   page 1: a miss, the worker computed it in 20.5 s and the page kept it
+  ok   the worker's certificate is node's (the same key; worst relative difference 2.2e-8, < 1e-6: the two V8s' last bits)
+  ok   page 2: read from the store and stamped in 7.5 ms (< 50), the same envelope
+  ok   a corrupted record is refused and deleted
+  ok   a stale record (another GEN_CERT_V) is refused and deleted
+GATE DMGCERTCOST: FAIL
+(exit code 1)
+
+──────── summary ────────
+DMGCERTCOST FAIL   705.0 s
+total            705.0 s
+
+BATTERY: FAIL — never deliver red.
+
+real	11m45.086s
+user	17m39.335s
+sys	0m6.895s

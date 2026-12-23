@@ -65,3 +65,33 @@ card 3def14c7662a2cf88b20f199f2f8915e2790c163 vs master 8dec759d69ab53a0ca2d5745
           (2) attachCert: 9 ms (wall, around the call) ...; attachCert log: cert 8c819a04 disk 8 ms
           (2) makeSim WITH the cert: did not throw (as required)
    STRICT OK: yes (throws without, does not throw with; the second attachCert read the disk: 16225 ms -> 9 ms).
+
+==== RE-RUNS (23 Dec 18:00Z-20:14Z, A0 default 3: a timeout / an unclear verdict split and retried once; THE FIRST RUN'S VERDICTS STAND) ====
+Each run is one gate alone, --jobs=1, with nothing else running on the box, no rebuild; env | grep FLYDIY was empty. The chain is chain.sh.
+(a) APSMOOTH UNCAPPED: tools/run_gates_long.js = a copy of run_gates.js with ONLY the APSMOOTH row changed. The row's literal is the same
+    on 3def14c76 and 8dec759d6: "{ id: 'APSMOOTH', file: '_apsmooth_check.js', tier: 'full', timeout: 1800_000, weight: 4, wall: 600 },"
+    and the copy has timeout: 10800_000 (rerun_long_diff_*.txt). The copy was deleted after each run.
+    node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=1 --only=APSMOOTH
+    card   (rerun_apsmooth_card.log,   18:00:13Z -> 18:59:22Z): "GATE APSMOOTH: FAIL"  (3549.0 s: past the old 1800 s cap)
+    master (rerun_apsmooth_master.log, 18:59:22Z -> 19:51:01Z): "GATE APSMOOTH: FAIL"  (3099.5 s)
+    The two logs are the same once the time lines are taken out (diff empty): the same 5 FAIL rows, the same numbers. The rows, word for word:
+      FAIL cub level          HOME,w3: completed, h rms 1.32 m (peak 4.99), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.82 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+      FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.55 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+      FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+      FAIL rufus level        HOME,w3: NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0 m (<= 10)
+      FAIL mosquito level     HOME,w3: completed, h rms 25.34 m (peak 111.51), hands da/dr/de 73.03/17.62/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.62 s (worst 12.38 m; closing judged), past the plan 2.73 m (<= 10), 12.68 s never captured (judged)
+    APSMOOTH: red on both by the same rows = known (it matches master).
+(b) DMGCERTCOST ALONE: node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=1 --only=DMGCERTCOST
+    card 19:51:01Z -> 20:02:46Z "GATE DMGCERTCOST: FAIL" (705.0 s); master 20:02:46Z -> 20:13:59Z "GATE DMGCERTCOST: FAIL" (673.0 s).
+    Row 1 for the 3 planes, word for word:
+     Cub      card:   FAIL 1. 25.5 s in node (ceiling 18 s; the uncut 29.8 s; the target ~5 s: 20.5 s over) - static 3.4, settle 2.8, drop 0.7, dropLevel 0.5, dropOne 0.7, drop473 0.6, taxiRough 11.6, ground 0.8, flown 1.2, flownElev 1.4, flownRud 0.8, flownElevF 0.9
+              master: FAIL 1. 25.2 s in node (ceiling 18 s; the uncut 29.3 s; the target ~5 s: 20.2 s over) - static 2.4, settle 2.2, drop 0.9, dropLevel 0.7, dropOne 0.8, drop473 0.8, taxiRough 11.2, ground 0.8, flown 1.4, flownElev 1.6, flownRud 0.8, flownElevF 1.6
+     Jodel    card:   FAIL 1. 44.9 s in node (ceiling 32 s; the uncut 60.7 s; the target ~5 s: 39.9 s over) - static 3.7, settle 4.8, drop 2.0, dropLevel 1.5, dropOne 1.6, drop473 1.6, taxiRough 20.8, ground 0.7, flown 1.8, flownElev 1.9, flownRud 1.6, flownElevF 2.9
+              master: FAIL 1. 36.5 s in node (ceiling 32 s; the uncut 50.5 s; the target ~5 s: 31.5 s over) - static 3.6, settle 4.9, drop 1.4, dropLevel 0.9, dropOne 1.4, drop473 1.7, taxiRough 13.1, ground 0.3, flown 1.6, flownElev 2.9, flownRud 1.7, flownElevF 3.0
+     twin floatplane card:   ok   1. 47.7 s in node (ceiling 48 s; the uncut 92.7 s; the target ~5 s: 42.7 s over) - static 7.6, settle 8.8, drop 3.5, bow 2.0, dropStep 2.5, dropOne 1.8, dropDriftR 1.9, dropDriftL 1.8, drop473 3.1, wWeave 5.8, ground 0.9, flown 2.0, flownElev 1.9, flownRud 1.4, flownElevF 2.5
+              master: FAIL 1. 52.9 s in node (ceiling 48 s; the uncut 84.6 s; the target ~5 s: 47.9 s over) - static 5.3, settle 8.1, drop 4.0, bow 2.1, dropStep 2.6, dropOne 2.9, dropDriftR 3.2, dropDriftL 3.2, drop473 3.1, wWeave 8.8, ground 0.9, flown 2.2, flownElev 2.3, flownRud 1.5, flownElevF 2.6
+    THE 3 CARD-ONLY ROWS DO NOT REPEAT ALONE: the Cub and the Jodel are red on both sides, and the twin floatplane is red on MASTER only.
+    The other 3 planes are red on both (metal Cessna 54.7 / 40.2 s, Cessna floats 83.2 / 83.5 s, Super Petrel 123.5 / 126.5 s).
+    THE UNCUT SLOWDOWN DOES NOT REPEAT: uncut card / master = 29.8/29.3, 60.7/50.5, 65.5/68.3, 138.6/151.0, 92.7/84.6, 202.9/179.6 s,
+    i.e. x0.92-1.20 (first run x1.27-1.55). Read: these rows swing by about +-20 % between back-to-back runs on the same box, and on both
+    trees they sit at or over their ceilings.

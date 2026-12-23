@@ -1,0 +1,4 @@
+1166c1166
+<   { id: 'APSMOOTH', file: '_apsmooth_check.js', tier: 'full', timeout: 1800_000, weight: 4, wall: 600 },
+---
+>   { id: 'APSMOOTH', file: '_apsmooth_check.js', tier: 'full', timeout: 10800_000, weight: 4, wall: 600 },
