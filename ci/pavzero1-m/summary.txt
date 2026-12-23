@@ -1,0 +1,17 @@
+RUNNING pavzero1-m (started)
+master side: 099066c8f57582858efb8130f9151e255a528e32 (hotfix 4, built: its own committed build, not rebuilt), HEAD checked
+command (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=MICRO,PAVEMENT,PROGRAMS,WORLDRENDER,BUILT (gates.log, whole); the c and m sides ran side by side on one 4-CPU container
+node-only check: all 5 node; PAVEMENT holds one wall-clock row ('100 000 coverAt calls in N ms', < 2000 ms): noted, not withheld
+
+per gate (its own GATE line, per shard):
+  MICRO: (no GATE line yet / NO VERDICT)
+  PAVEMENT: (no GATE line yet / NO VERDICT)
+  PROGRAMS: (no GATE line yet / NO VERDICT)
+  WORLDRENDER: PASS
+  BUILT: (no GATE line yet / NO VERDICT)
+
+FAIL lines:
+
+PAVEMENT's wall-clock row:
+
+run_gates summary table:
