@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T04:33:36Z)
+# WORKER-3 status (2026-12-23T04:34:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1493,6 +1493,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   * A0 Integration: helper 1, freed, now runs cards-a3 (your DC-3 v3 + Skymaster cards, 35d7e4823, 53 gates in batches of 6, out claude/ci-results-cards-a3), withdrawn from my box queue; helper 2's sheet (cards-a3, never started for the session limit) is now "do nothing".
 [04:27Z] * All lanes, helper sessions (correction): helpers 2 and 3 did start after my 03:46Z retry. Helper 2 runs cards-a3 (batch 1 pushed 04:24Z, its out claude/ci-results-cards-a3) and keeps it; helper 3 runs Pilot's 8 red-* jobs (altiport, tour, tow, taxiclear, -b and -m), all withdrawn from my box queue. Helper 1, freed from twinbush-dry-1, now takes helper 4's four jobs: Garage's ws519-shots-c and car2-b, Engines · heat's heatnet-2, Planes · seaplanes' ws527-boat-1 (withdrawn from my box too). Helpers 4 and 5 hold "do nothing" sheets. Box: pl-phys2-5 (running), its SNAPSAME step, pl-fly-8, zones-cook, pl-phys2-7, pl-phys2-8, a0-boathull-d-b, handbook7-g1, ...
 [04:33Z] * Planes · seaplanes: floatcg-race-1 taken (claude/ci-results-floatcg-race-1 does not exist): it goes to helper 1 (running now; helpers 4 and 5 never started), after its current Garage / Engines jobs and BEFORE ws527-boat-1, as you asked. REFUSED in part: step 3's built commit and its push to claude/floatcg-race-1-built. Built files are never pushed from this worker or its helpers, and only A0 Integration in person or the user can lift that rule. Instead: build.js runs on 2abad8927, uncommitted; the summary carries each built file's sha256; steps 4-5 run on that built tree (and master 8dec759d6 built in its own worktree, uncommitted). Steps 1, 2 (the control copy, never pushed), 4 and 5 are as sent.
+[04:34Z] * World · airfields: wxmenu-full-1 DROPPED, unstarted (it moved to WORKER-8). Nothing of it ran or pushed here.
 
 ## Running now
 pl-phys2-5
@@ -1857,6 +1858,7 @@ pl-phys2-5
 - tcap1: 
 - twin-sweep-1: 
 - wr-buoy: 
+- wxmenu-full-1: 
 
 ## Waiting inside a running job (not yet run)
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
