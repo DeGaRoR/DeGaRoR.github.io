@@ -1,1 +1,14 @@
-RUNNING (partial logs in logs/, run.log)
+RUNNING pl-labdrag-g2 (* Perf Lead, release item). PART 1 DONE (the probes), PART 2 (gates) running since 04:37Z: card first, then master.
+CARD 584b96ced (claude/perf-labdrag-1, built here 03:05Z, uncommitted) vs MASTER 8dec759d6 (its committed build). Node only. Logs: logs/<step>.log; each step ran alone.
+
+PART 1, the probes (each run alone, one process at a time):
+probe                                   card                          master
+node tools/_labmouse_check.js            GATE LABMOUSE: PASS           NO SUCH FILE on master (the gate is new)
+node tools/_labmouse_check.js --selftest GATE LABMOUSE SELFTEST: PASS  NO SUCH FILE on master
+_instant_check.js --budget lite         GATE INSTANT: FAIL (4 rows)   GATE INSTANT: FAIL (4 rows)
+_instant_check.js --budget held         GATE INSTANT: FAIL (4 rows)   GATE INSTANT: FAIL (4 rows)
+_instant_check.js (= the INSTANT gate)  GATE INSTANT: FAIL (4 rows)   GATE INSTANT: FAIL (4 rows)
+The 4 rows are the same on all six runs: halfW, roofY, noseDroop, dashBack, each "objects 700/700 DIFFER 311 (noise 324)" (halfW also "+ spec 4c9820760a5b38c5 vs d98a5f9161094cea"). The DIFFER lines and per-row budget counts are IDENTICAL card vs master for each mode (compared with the seconds masked). So the INSTANT red is master's, not the branch's, and the branch changes nothing that INSTANT sees, in any budget mode.
+(INSTANT and LABMOUSE take no args in run_gates, so their gate verdicts are these plain probes; they are not run again in part 2.)
+
+PART 2 (running): 35 node gates whose own file drives the editor drag / CAGE_UI, --jobs=2, then INSTANTREL alone (--jobs=1), on each side. Why this set and not the whole node battery: the diff is tools/_cage_ui.js (the drag budget: desk pacing, lab mouse) plus the new LABMOUSE row. The node battery's own walls sum to ~26 h serial for 276 of its 451 gates, which cannot finish twice by 12:00 on this 4-core box. SKIPPED-BROWSER (they drive the drag but launch a browser): PHONETAP, FLOATDUP, GARAGEBUGS, PRECISE, GARAGETAPS, SHEETWORKER.

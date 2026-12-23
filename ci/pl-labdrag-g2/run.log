@@ -27,3 +27,6 @@ GATE INSTANT: FAIL (4 row(s) differ)
 ### master_instant_held exit 1 (04:21:42)
 GATE INSTANT: FAIL (4 row(s) differ)
 ### master_instant start 04:21:42: cd /workspace/wt/labdrag-master/flyDiy && timeout 1700 node --max-old-space-size=4096 tools/_instant_check.js
+### master_instant exit 1 (04:36:58)
+GATE INSTANT: FAIL (4 row(s) differ)
+### card_gates start 04:36:58: cd /workspace/wt/ld-card/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=AUDIO,BOOMBOX,UISMOKE,CTXRESTORE,PHONEFX,PHONETRIP,PHONELAND,BATTPLACE,BACKGUARD,FRAMECOST,ROUNDTRIP,ROLLANIM,CARDDRAG,BUILD,SKINMAT,TAILSKIN,LIVERY,WEATHER,CABINLAMP,EDBUGS,DERIVED,NACLAG,WINGROWS,OPENORDER,CREWLOAD,FLOATKIT,SAVE,ENGUNITS,PARKED,STORAGE,STORY,TANKMOUNT,GPSFACE,HANDLE,FIT
