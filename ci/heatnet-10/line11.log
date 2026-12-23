@@ -1,0 +1,21 @@
+$ GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RADIALDIV,PILOTACT,TAXICLEAR,ALTIPORT,GLIDE,UNIFY
+start 2026-12-23T08:55:51Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
+[run_gates] 0/18 jobs done · running RADIALDIV 30 s, UNIFY/0 30 s
+[run_gates] 0/18 jobs done · running RADIALDIV 60 s, UNIFY/0 60 s
+[run_gates] 0/18 jobs done · running RADIALDIV 90 s, UNIFY/0 90 s
+[run_gates] 0/18 jobs done · running RADIALDIV 120 s, UNIFY/0 120 s
+[run_gates] 0/18 jobs done · running RADIALDIV 150 s, UNIFY/0 150 s
+[run_gates] 0/18 jobs done · running RADIALDIV 180 s, UNIFY/0 180 s
+[run_gates] 0/18 jobs done · running RADIALDIV 210 s, UNIFY/0 210 s
+[run_gates] 0/18 jobs done · running RADIALDIV 240 s, UNIFY/0 240 s
+[run_gates] 0/18 jobs done · running RADIALDIV 270 s, UNIFY/0 270 s
+[run_gates] 0/18 jobs done · running RADIALDIV 300 s, UNIFY/0 300 s
+[run_gates] 0/18 jobs done · running RADIALDIV 330 s, UNIFY/0 330 s
+[run_gates] 0/18 jobs done · running RADIALDIV 360 s, UNIFY/0 360 s
+[run_gates] 0/18 jobs done · running RADIALDIV 390 s, UNIFY/0 390 s
+[run_gates] 0/18 jobs done · running RADIALDIV 420 s, UNIFY/0 420 s
+[run_gates] 0/18 jobs done · running RADIALDIV 450 s, UNIFY/0 450 s
+[run_gates] 0/18 jobs done · running RADIALDIV 480 s, UNIFY/0 480 s
+[run_gates] 0/18 jobs done · running RADIALDIV 510 s, UNIFY/0 510 s
+[run_gates] 0/18 jobs done · running RADIALDIV 540 s, UNIFY/0 540 s
+[run_gates] 0/18 jobs done · running RADIALDIV 570 s, UNIFY/0 570 s

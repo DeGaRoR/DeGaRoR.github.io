@@ -126,12 +126,12 @@ SOFTGROUND       line10  PASS
 TAKEOFF          line10  FAIL
     GATE TAKEOFF: FAIL
     row:   FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
-RADIALDIV        line11  PENDING
-PILOTACT         line11  PENDING
-TAXICLEAR        line11  PENDING
-ALTIPORT         line11  PENDING
-GLIDE            line11  PENDING
-UNIFY            line11  PENDING
+RADIALDIV        line11  PENDING (line running)
+PILOTACT         line11  PENDING (line running)
+TAXICLEAR        line11  PENDING (line running)
+ALTIPORT         line11  PENDING (line running)
+GLIDE            line11  PENDING (line running)
+UNIFY            line11  PENDING (line running)
 PLAN             line12  PENDING
 LINEUP           line12  PENDING
 SLOPE            line12  PENDING
