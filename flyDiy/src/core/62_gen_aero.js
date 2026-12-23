@@ -915,10 +915,15 @@ function genHeatOpenings(S, op) {
   if (!named.has('nacInlet')) add('nacInlet', kf * n0(C.nacInlet), 1, AT.nacInlet);
   // (H1b: a measured ring holds the lowered bottom - the exit strip is inside it, never counted twice; a unit's own
   // ring and band are already its own size, the cowl's are scaled by its area factor)
-  const hasRing = C.ring != null || U.ring != null || named.has('ring');
+  // (H1f: a ring MEASURED AT 0 holds nothing - a nacelle cowl that runs on into its cone has no aft edge, coolRing writes
+  // ring = band = 0 by its own rule, and its way out is the lowered bottom, cw_exitGap, measured as the exit strip (Garage,
+  // WS-563 follow-up); on a cowl that has an aft edge a lowered bottom always makes the ring > 0, so reading the exit
+  // only when the ring is 0 never counts it twice)
+  const ringA = U.ring != null ? n0(U.ring) : C.ring != null ? n0(C.ring) : 0;
+  const hasRing = ringA > 0 || named.has('ring');
   if (!hasRing && !named.has('exit')) add('exit', kf * n0(C.exit), 1, AT.exit);
   if (hasRing && !named.has('ring')) add('ring', U.ring != null ? n0(U.ring) : kf * n0(C.ring), 1, AT.ring);
-  if (hasRing && !named.has('band')) add('band', U.band != null ? n0(U.band) : kf * n0(C.band), 1, AT.band);
+  if (!named.has('band')) add('band', U.band != null ? n0(U.band) : kf * n0(C.band), 1, AT.band);
   // (H1e: the gills' WHOLE PLATE when the cowl layer measured it - "consider the whole plate area as an extraction
   // surface" - else the slots as before)
   if (!named.has('gills')) add('gills', kf * n0(+C.gillsPlate > 0 ? C.gillsPlate : C.gills), 1, AT.gills);

@@ -131,6 +131,12 @@ console.log('MONOTONE (5.2-4, the Cub)');
   ok(gill.hot.flow > big.hot.flow && gill.cdA >= big.cdA, 'gills on top pass more again (' + r3(gill.hot.flow) + ' kg/s) and cost drag (cdA ' + r3(big.cdA) + ' -> ' + r3(gill.cdA) + ' m2)');
   const none = withC({ exit: 0, gills: 0, scoop: 0, nacInlet: 0, ring: OK === 'ring' ? 0 : undefined, band: OK === 'ring' ? 0 : undefined });
   ok(none.hot.flow === 0 && none.hot.limit === 'outlet', 'a face and no way out: ' + r3(none.hot.flow) + ' kg/s through the fins, the margin ' + r3(none.hot.margin) + ', the limit ' + none.hot.limit);
+  if (OK === 'ring') { // (H1f, Garage's WS-563 follow-up) A NACELLE COWL: the shell runs on into its cone, no aft edge, so the
+    // join writes ring = band = 0 and the way out is the lowered bottom (cw_exitGap, the exit strip). The old rule took a ring
+    // key that is present for a ring and never read the exit - this row would have read 0 kg/s through a drawn exit
+    const nac = withC({ ring: 0, band: 0, gills: 0, exit: 0.02 }), nac0 = withC({ ring: 0, band: 0, gills: 0, exit: 0 });
+    ok(nac.hot.flow > 0 && nac0.hot.flow === 0, 'a nacelle cowl (ring and band measured 0) drains by its lowered bottom: exit 0.02 m2 passes ' + r3(nac.hot.flow) + ' kg/s, no exit passes ' + r3(nac0.hot.flow));
+  }
   // NEGATIVE-VERIFIED (A0 23 Dec: the rows changed to the ring must still catch a fault). WHY THEY CHANGED: with the advisory
   // on, the join writes the ring, and the lowered bottom is part of it - the exit key is not read under a ring, so doubling
   // or zeroing exit tested nothing (heat-impact-5: 0.595 -> 0.595 kg/s). THE MUTANTS: (a) the old row's key under a ring
