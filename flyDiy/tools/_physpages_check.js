@@ -118,10 +118,13 @@ function child(k) {
     const PB = require(path.join(T, '_perf_probe.js')), Pf = D.perf;
     ok(Pf && Pf.sl && Pf.sl.length > 10, 'PERF no performance data');
     if (Pf && Pf.sl && Pf.sl.length) {
-      const sim = C.makeSim(def, null); sim.reset(0);
-      const gross = def.parts && def.parts.designGross > sim.totalM ? def.parts.designGross : sim.totalM;
+      // (a FRESH build of the same spec: the LOAD and DESTROY sections above ran their rigs on `def`, and a member that
+      // yielded there stays yielded on it - the page was worked out on the build before them)
+      const def2 = C.buildGen(JSON.parse(JSON.stringify(spec)));
+      const sim = C.makeSim(def2, null); sim.reset(0);
+      const gross = def2.parts && def2.parts.designGross > sim.totalM ? def2.parts.designGross : sim.totalM;
       PB.ballast(sim, gross - sim.totalM);
-      const W = sim.totalM * 9.81, M = Pf.marks, rows = PB.sweepAt(def, sim, W, M.Vs);
+      const W = sim.totalM * 9.81, M = Pf.marks, rows = PB.sweepAt(def2, sim, W, M.Vs);
       ok(near(Pf.kg, sim.totalM, 0.06), 'PERF weight ' + Pf.kg + ' vs ' + sim.totalM);
       ok(rows.length === Pf.sl.length, 'PERF rows ' + Pf.sl.length + ' vs the sweep ' + rows.length);
       const bad = Pf.sl.filter((r, i) => !rows[i] || !near(r[0], rows[i].V, 1e-3) || !near(r[4], rows[i].drag, 0.06) || !near(r[5], rows[i].T1, 0.06) ||
@@ -139,8 +142,8 @@ function child(k) {
         ok(t0 && near(t0.Vmax, M.Vmax, 1e-3) && near(t0.roc, M.roc, 1e-3) && (!tA || (near(tA.Vmax, M.VmaxAlt, 1e-3) && near(tA.roc, M.rocAlt, 1e-3))), 'PERF the table is not its marks');
         const rocAt = h => { const k = Math.sqrt(A.sigma(h)); return Math.max(...rows.map(r => (sim.thrustAt(r.V / k, 1, h) - r.drag) * r.V / k / W)); };
         if (Pf.ceil.service > 0) ok(Math.abs(rocAt(Pf.ceil.service) - 0.508) < 0.01, 'PERF service ceiling ' + Pf.ceil.service + ' m climbs ' + rocAt(Pf.ceil.service));
-        const E = Pf.engine, EN = C.genPerfEngine(def);
-        if (E && E.ops && E.ops.static) { const n = C.genEngineRpm(EN, C.genShaftRpm(EN, def.params.prop, 1, 0, 1, 1, true));
+        const E = Pf.engine, EN = C.genPerfEngine(def2);
+        if (E && E.ops && E.ops.static) { const n = C.genEngineRpm(EN, C.genShaftRpm(EN, def2.params.prop, 1, 0, 1, 1, true));
           ok(near(E.ops.static.rpm, n, 0.6), 'PERF standing rpm ' + E.ops.static.rpm + ' vs genShaftRpm ' + n); }
         notes.push('perf Vy ' + (M.Vy * 3.6).toFixed(0) + ' km/h ' + M.roc.toFixed(2) + ' m/s, top ' + (M.Vmax * 3.6).toFixed(0) + ' km/h, ceiling ' + Pf.ceil.service + ' m');
       }
