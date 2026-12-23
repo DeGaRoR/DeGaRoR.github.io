@@ -20,6 +20,9 @@
 //   - both on: one visual set, the boot's recheck runs nothing; (c) alone (the hand-over's flag off): the same
 //   - the page of before (both flags off, 'flydiy.flyhand' and 'flydiy.seatfresh' = '0'): its re-run printed
 //   - IDENTITY across the three arms: the LAST visual set (the one that flies), the spec, CG, mass, bench, plaque, trip keys
+// AND KEY-BEFORE-BODY (app.js FLY_HAND.early, A0 23 Dec): the record taken before the pilot's body lands - no seat wait, the
+// body landing after moves no key; its flag off = the hit after the wait; the visual byte-identical across the three;
+// another character on the garage's seat misses; a character fetch failing at once or late ends as the page of before.
 // Every page prints its trips (which keyed step ran, and why; a re-run on a moved key with the first place it moved).
 // Usage: node --max-old-space-size=8192 tools/_flyhand_check.js     (five boots of the page in node, ~6-15 min)
 'use strict';
@@ -169,6 +172,16 @@ async function load(o) {
     hooks: { beforeScript(name, P) {
       if (set) return; set = true;
       installIDB(P);
+      // (KEY-BEFORE-BODY rows: o.charFail - every character file's fetch (media/chars/) fails: 'fast' at once, 'slow' once this
+      // page's snapshot is taken or handed (FLYDIY_FLYHAND.hit / capturedOwn), the page's own clock polled)
+      if (o.charFail) for (const nm of ['ASSET_FETCH', 'ASSET_FETCH_FRESH']) { let fn;
+        Object.defineProperty(P.win, nm, { configurable: true, enumerable: true, get: () => fn, set: v => {
+          fn = typeof v !== 'function' ? v : function (url) {
+            if (!/\/chars\//.test(String(url))) return v.apply(this, arguments);
+            const PR = P.win.Promise, err = () => new P.win.Error('FLYHAND: the character fetch made to fail (' + o.charFail + ')');
+            if (o.charFail === 'fast') return PR.reject(err());
+            return new PR((res, rej) => { const tick = () => { const F = P.win.FLYDIY_FLYHAND; if (F && (F.hit > 0 || F.capturedOwn > 0)) rej(err()); else P.win.setTimeout(tick, 50); }; tick(); });
+          }; } }); }
       for (const [k, v] of Object.entries(o.session || {})) P.win.sessionStorage.setItem(k, v);
       // THE BEACON'S MIRROR AT REST FOR THE CAPTURE (harness only): it turns with the page's clock (_cage_light.js driveRotor) and
       // a snapshot bakes whatever angle it had - two captures of one build differ there and nowhere else (pl-fly-2's census:
@@ -273,9 +286,9 @@ async function desktop() {
   if (!intent) intent = JSON.stringify({ card: null, at: 0 });
   // the field page's arms: [label, session flags]
   const recheckRan = W => { const t = (W.FLYDIY_TRIPS || []).find(t => t.kind === 'recheck'); return t ? t.steps.filter(s => s.ran).map(s => s.id) : []; };
-  const arm = async (label, flags) => {
-    const o = await load({ session: Object.assign({ 'flydiy.phone.fly': intent }, flags) });
-    const F = fh(o.W), r = { F: JSON.parse(JSON.stringify(F)), st: state(o.W), vis: o.vis.slice(), recheck: recheckRan(o.W), last: o.box.last, wait: o.W.FLYDIY_CREW_WAIT || null, flight: !!(o.W.PROFILE && o.W.PROFILE.flight) };
+  const arm = async (label, flags, more) => {
+    const o = await load(Object.assign({ session: Object.assign({ 'flydiy.phone.fly': intent }, flags) }, more || {}));
+    const F = fh(o.W), r = { F: JSON.parse(JSON.stringify(F)), st: state(o.W), vis: o.vis.slice(), recheck: recheckRan(o.W), bodies: String(o.W.CAGE_CREW && o.W.CAGE_CREW.bodies || ''), last: o.box.last, wait: o.W.FLYDIY_CREW_WAIT || null, flight: !!(o.W.PROFILE && o.W.PROFILE.flight) };
     console.log('  the field page (' + label + ') in ' + o.wall + ' ms wall; visuals set ' + JSON.stringify(r.vis) + '; the boot\'s recheck ran ' + (r.recheck.join(',') || 'nothing') + '; seat wait ' + JSON.stringify(r.wait));
     if (F.censusDiff) console.log('  ' + label + ': the census differs - garage only ' + JSON.stringify(F.censusDiff.garage) + ' / field only ' + JSON.stringify(F.censusDiff.field) + ' (objects ' + F.censusDiff.n + ')');
     trips(o.W, label);
@@ -327,6 +340,35 @@ async function desktop() {
   } else ok(false, '(c) SELFTEST: the copies to mutate exist');
   ok(!!recVis && H.vis[0] && recVis === H.vis[0][0], 'IDENTITY: the garage\'s record is the field page\'s own capture (' + recVis + ' / ' + (H.vis[0] && H.vis[0][0]) + ')');
   for (const k of Object.keys(O.st)) ok(A.st[k] === O.st[k] && H.st[k] === O.st[k], 'IDENTITY: ' + k + ' the same (' + [A.st[k], H.st[k], O.st[k]].join(' / ') + ')');
+  // 5b. KEY-BEFORE-BODY (FLY_HAND.early; A0 23 Dec): the record taken before the pilot's body lands
+  const recBodies = rec && rec.parts ? String(rec.parts.snap).replace(/^.*\|bodies /, '') : null;
+  ok(A.F.early === true && !!A.wait && A.wait.early === true && A.wait.waited === 0, 'KBB: both on, the hit came BEFORE the body - no seat wait (early ' + A.F.early + ', ' + (A.F.earlyWhy || '') + ', compared in ' + A.F.earlyMs + ' ms, wait ' + JSON.stringify(A.wait) + ')');
+  ok(A.bodies === recBodies && A.recheck.length === 0 && A.vis.length === 1, 'KBB: the body landed after, wears the garage\'s character, and moved no key (bodies ' + A.bodies + ' / the record ' + recBodies + ', recheck ' + (A.recheck.join(',') || 'nothing') + ', ' + A.vis.length + ' visual)');
+  const K = await arm('key-first off', { 'flydiy.keyfirst': '0' });
+  ok(K.F.on && K.F.keyFirst === false && !K.F.early && K.F.hit === 1, 'KBB: its flag turns it off - the hit comes after the wait, as before (keyFirst ' + K.F.keyFirst + ', early ' + K.F.early + ', hit ' + K.F.hit + ')');
+  ok(last(A) === last(K) && last(K) === last(H), 'KBB IDENTITY: the visual that flies is byte-identical - before the body / after the wait / the page\'s own capture (' + [last(A), last(K), last(H)].join(' / ') + ')');
+  for (const k of Object.keys(H.st)) ok(A.st[k] === H.st[k] && K.st[k] === H.st[k], 'KBB IDENTITY: ' + k + ' the same (' + [A.st[k], K.st[k], H.st[k]].join(' / ') + ')');
+  // another character on the garage's seat (the record's bodies and asset rewritten): a miss, the page's own capture
+  { const st = DBS.get('flydiy.flyhand') && DBS.get('flydiy.flyhand').get('snap'), b0 = st && st.get('last');
+    let X = null;
+    if (b0) { const r = v8.deserialize(b0), ch = recBodies && recBodies.split(',')[0].split(':')[1];
+      if (ch) { const other = ch + 'x'; r.parts.snap = r.parts.snap.replace(new RegExp(':' + ch + '(,|$)'), ':' + other + '$1');
+        r.parts.crewAssets = String(r.parts.crewAssets).replace(new RegExp('(^|,)' + ch + '='), '$1' + other + '=');
+        st.set('last', v8.serialize(r)); X = await arm('another character', {}); } st.set('last', b0); }
+    ok(!!X && X.F.hit === 0 && !X.F.early && /snap or bodies/.test(X.F.earlyWhy || '') && X.F.capturedOwn >= 1 && last(X) === last(H), 'KBB: another character on the garage\'s seat is a MISS - the page captures its own, the same as the hand-over off (' + (X ? 'hit ' + X.F.hit + ', early ' + X.F.early + ', why ' + X.F.earlyWhy + ', own ' + X.F.capturedOwn + ', ' + last(X) + ' / ' + last(H) : 'no record to rewrite') + ')'); }
+  // a character fetch that FAILS at once: no early take (the seat is not on the wire), a miss after, as the page of before
+  const FF = await arm('fetch fails at once', {}, { charFail: 'fast' }), FO = await arm('fetch fails at once, hand-over off', { 'flydiy.flyhand': '0' }, { charFail: 'fast' });
+  // (a retry of the failed file may put the seat back on the wire before the snapshot step: then the early take happens and the
+  // second failure leaves the seat undressed - the recheck's own capture, as in the slow case. Either way the end is a miss)
+  ok(FF.F.capturedOwn >= 1 && /:-(,|$)/.test(FF.bodies) && (FF.F.hit === 0 || FF.recheck.indexOf('snapshot') >= 0), 'KBB: a fetch that fails at once ends as a MISS - the undressed seat captured on the page (hit ' + FF.F.hit + ', early ' + FF.F.early + ' ' + (FF.F.earlyWhy || '') + ', own ' + FF.F.capturedOwn + ', bodies ' + FF.bodies + ', recheck ' + (FF.recheck.join(',') || 'nothing') + ')');
+  const RF = dv(FO, FF, 'failure at once, hand-over off', 'failure at once, key first');
+  ok(!!RF && (RF.same || (RF.nStruct === 0 && RF.over === 0)), 'KBB: ...and flies what the page of before flies with that fetch failing, ' + (RF && RF.same ? 'byte-identical' : RF ? RF.nNum + ' numbers rounded differently, ' + RF.over + ' past the bound, the largest step ' + RF.maxAbs + ', structure ' + RF.nStruct : 'no copy') + ' (' + last(FO) + ' / ' + last(FF) + ')');
+  // a SLOW fetch that fails after the early take: the seat stays undressed, the key differs from the garage's, the boot's
+  // recheck captures the page's own - the page of before's undressed result (its capture taken later: the (c) bound)
+  const SF = await arm('fetch fails late', {}, { charFail: 'slow' }), SO = await arm('fetch fails late, hand-over off', { 'flydiy.flyhand': '0' }, { charFail: 'slow' });
+  ok(SF.F.early === true && SF.F.capturedOwn >= 1 && /-/.test(SF.bodies) && SF.recheck.indexOf('snapshot') >= 0, 'KBB: a fetch that fails AFTER the early take ends as a miss - the recheck takes the page\'s own (early ' + SF.F.early + ', own ' + SF.F.capturedOwn + ', bodies ' + SF.bodies + ', recheck ' + (SF.recheck.join(',') || 'nothing') + ')');
+  const RS = dv(SO, SF, 'late failure, hand-over off', 'late failure, key first');
+  ok(!!RS && (RS.same || (RS.nStruct === 0 && RS.over === 0)), 'KBB: ...and flies the page of before\'s undressed aeroplane, ' + (RS && RS.same ? 'byte-identical' : RS ? RS.nNum + ' numbers rounded differently, ' + RS.over + ' past the bound, the largest step ' + RS.maxAbs + ', structure ' + RS.nStruct : 'no copy') + ' (' + last(SO) + ' / ' + last(SF) + ')');
   // 6. A CHANGED BUILD meets the garage's record
   const j = JSON.parse(WIP); j.spec.meta = Object.assign({}, j.spec.meta, { reg: 'F-BCUC' });
   ({ P, W, R, vis, wall } = await load({ wip: JSON.stringify(j), session: { 'flydiy.phone.fly': intent } }));
