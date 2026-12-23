@@ -1,5 +1,5 @@
 === DMGSETTLE ===
-(73 s; X 1 cm over / 6 under, Y 2 cm over / 25 under, debris 2 cm)
+(114 s; X 1 cm over / 6 under, Y 2 cm over / 25 under, debris 2 cm)
 Cub:
   a trunk at 30 m/s, the centreline: 80 broken, 2 pieces at 15 s
     piece CORE (96 nodes, 469.5 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.9 cm (MNTBR) - covering -39.0 cm (firewall), anything drawn -58.4 cm (cdfe3e7:cowl), fastest node 0.275 m/s
@@ -196,15 +196,15 @@ GATE GARAGEVIEW: PASS
   C divert rows ["Diverting to Jolene AFB 02R/20L: Jolene AFB 02/20 is too short today: landing at 84 km/h needs 231 m to stop, only 180 m are left"]; route {"from":"w2","to":"xw_rough"}; trip "Jolene AFB 13/31 → Jolene AFB 02R/20L · diverted"
   C #apWhy {"hidden":false,"text":"Diverting to Jolene AFB 02R/20LJolene AFB 02/20 is too short today: landing at 84 km/h needs 231 m to stop, only 180 m are leftGoing around at Jolene AFB 02/20too high on the approachAutopilot onflying to Jolene AFB 02/20, as planned","inTop":true,"fl2":true,"fold":true,"dot":true}
   C map layer {"err":null,"ring":true,"cross":false,"line":true}
-  (213 s, 7516 MB)
+  (313 s, 7363 MB)
 GATE APHONEST: PASS
 
 ──────── summary ────────
-DMGSETTLE FAIL    73.5 s
-GARAGEBUGS PASS    47.8 s
-ROOMMERGE PASS   149.3 s
-GARAGEVIEW PASS     6.3 s
-APHONEST  PASS   212.8 s
-total            489.7 s
+DMGSETTLE FAIL   114.2 s
+GARAGEBUGS PASS     0.4 s
+ROOMMERGE PASS   241.0 s
+GARAGEVIEW PASS     8.4 s
+APHONEST  PASS   313.4 s
+total            677.4 s
 
 BATTERY: FAIL — never deliver red.
