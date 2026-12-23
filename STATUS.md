@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T00:20:48Z (UTC)
+- updated: 2026-12-23T00:20:52Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-cut3-2 (* A0 Assist, HOTFIX CANDIDATE a0-cut3 (cut 3 release); run by WORKER-6 itself (helpers blocked by the org container limit); ref 1bcac9b09, 26 lines, one lane)
-- last progress: 2026-12-23T00:20:48Z DONE
+- running: none
+- last progress: 2026-12-23T00:20:52Z a0-cut3-2 finished
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut3-2 (* A0 Assist, cut 3; 1bcac9b09; 26 lines; 4 browser + 6 timing gates SKIPPED, HITBOX among them) since 18:37Z, HERE (no helper got it in time).
@@ -42,6 +42,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - a0-cut3-2: DONE a0-cut3-2 on 1bcac9b09: PASS 99 / FAIL 14 / NO VERDICT 0 / SKIPPED 10 (browser 4, timing 6) of 123; red: STORYPACK,DESIGNSIM,MICRO,REALBAND,DMGDAMP,PREMRASTER,FRAMECOST,TERRAINMATCH,DMGCLUSTERS,LINEUP,DMGSCAR,RADIALDIV,ALTIPORT,TAXICLEAR; rows NOT word for word on the base 8dec759d6: none -> claude/ci-results-a0-cut3-2
 - a0-hp3b-bw2 (* A0 Assist; fc45f5987, HEAD checked): DONE 00:16Z. BUILT PASS, COMMITHYGIENE PASS (each its own GATE line) -> claude/ci-results-a0-hp3b-bw2
 - a0-cut3-2: STOPPED a0-cut3-2: WRONG HEAD after restart (2026-12-23T00:17:54Z) -> claude/ci-results-a0-cut3-2
+- a0-cut3-2: DONE a0-cut3-2 on 1bcac9b09: PASS 99 / FAIL 14 / NO VERDICT 0 / SKIPPED 10 (browser 4, timing 6) of 123; red: STORYPACK,DESIGNSIM,MICRO,REALBAND,DMGDAMP,PREMRASTER,FRAMECOST,TERRAINMATCH,DMGCLUSTERS,LINEUP,DMGSCAR,RADIALDIV,ALTIPORT,TAXICLEAR; rows NOT word for word on the base 8dec759d6: REALBAND (1) -> claude/ci-results-a0-cut3-2
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
