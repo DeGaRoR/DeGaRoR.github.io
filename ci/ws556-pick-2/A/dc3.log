@@ -1,0 +1,144 @@
+{
+ "build": "builds/candidates/dc3_2026-10.json",
+ "grid": [
+  48,
+  28
+ ],
+ "lineThreshold": 1,
+ "kinds": {
+  "Mesh": 760,
+  "LineSegments": 3
+ },
+ "cells": 126,
+ "lineFirst": 30,
+ "hiddenFirst": 0,
+ "byOwner": {
+  "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost": {
+   "n": 30,
+   "inFront": 15,
+   "empty": 15
+  }
+ },
+ "examples": [
+  {
+   "ndc": [
+    0.021,
+    -0.036
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 17.252,
+   "instead": "Mesh / at 20.136"
+  },
+  {
+   "ndc": [
+    0.063,
+    -0.036
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 17.258,
+   "instead": "Mesh / at 19.240"
+  },
+  {
+   "ndc": [
+    0.104,
+    -0.036
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 16.493,
+   "instead": "Mesh / at 18.447"
+  },
+  {
+   "ndc": [
+    -0.021,
+    -0.107
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 17.28,
+   "instead": "Mesh / at 21.632"
+  },
+  {
+   "ndc": [
+    0.021,
+    -0.107
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 16.183,
+   "instead": "Mesh wing/edWingFillet at 20.343"
+  },
+  {
+   "ndc": [
+    0.063,
+    -0.107
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 16.2,
+   "instead": "Mesh wing/edWingFillet at 19.370"
+  },
+  {
+   "ndc": [
+    0.104,
+    -0.107
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 16.196,
+   "instead": "Mesh wing/edWingFillet at 18.698"
+  },
+  {
+   "ndc": [
+    0.021,
+    -0.179
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 16.192,
+   "instead": "Mesh cowl/ at 17.177"
+  },
+  {
+   "ndc": [
+    0.063,
+    -0.179
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 16.208,
+   "instead": "Mesh cowl/ at 16.413"
+  },
+  {
+   "ndc": [
+    0.021,
+    -0.25
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 16.186,
+   "instead": "Mesh wing/ at 16.851"
+  },
+  {
+   "ndc": [
+    0.063,
+    -0.25
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 16.203,
+   "instead": "Mesh cowl/edWellNac at 17.548"
+  },
+  {
+   "ndc": [
+    0.229,
+    -0.25
+   ],
+   "first": "LineSegments | editor / gear wells / fold fit outline | gear/edWellGhost",
+   "at": 21.292,
+   "instead": "nothing (empty space)"
+  }
+ ],
+ "pickAt": {
+  "canvas": [
+   300,
+   150
+  ],
+  "answered": 111,
+  "gear": 6,
+  "gearWhereSurfaceIsNot": 0,
+  "gearOnEmpty": 0,
+  "partOnEmpty": 0,
+  "examples": []
+ }
+}
