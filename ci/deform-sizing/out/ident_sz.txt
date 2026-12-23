@@ -1,0 +1,164 @@
+5d35804b4d60166851e1 builds/cub_2026-09-20_corrected.json
+551e98a8201b10dc1044 builds/jodel_2026-09-20_corrected.json
+b0a42ed2e145ac2967b2 builds/player/chinook_modified_2026-12-04.json
+ae0058eff2f31d60d645 builds/candidates/stearman_2026-10.json
+a44f556160b7c94be5b1 builds/candidates/tigermoth_2026-10.json
+35879ab92f046554eaf6 builds/candidates/camel_2026-10.json
+2bfda4084367f469a298 builds/candidates/dc3_2026-10.json
+ERR builds/pa18_floats_2026-10-23.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+ERR builds/candidates/superpetrel_V4_2.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+ee48a35c8417cd23eb50 builds/candidates/ruckus_std_2026-11-09.json
+e262138c4320e6e37020 builds/candidates/ruckus_2026-11-09.json
+696d3a4fed8df2929dfd builds/candidates/carbon_cub_ss.json
+3260a2c35dcf286fa112 builds/cessna172r_2026-11-08.json
+dec2217a1ee6dc97341e builds/candidates/electric_trainer.json
+ERR bugReports/cessnaFloatsWOrks.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+2d16866b1ff813e2357c builds/rufus_2026-10-18_certified.json
+999f96711b44116010b0 builds/cub_2026-09-20.json
+0fb9089edece6529511d tools/fixtures/test_copies/cessnaMetal (1).json
+ERR builds/candidates/Twin_busher_floats_4b.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+33f21694ee2213188dad builds/candidates/stol_cub_showcase.json
+a71a95ae81c641d97957 builds/candidates/ugly_bi.json
+8feec1fa3db977aaa83b builds/candidates/mosquito.json
+f6a7b6657444a679d79f builds/candidates/build_v8_pusher_2026-09-11.json
+e331cc7f47dbd34ec348 builds/candidates/flydiy-build (4).json
+f6de3cd12a6d1ef35a0a builds/candidates/B-ITES.json
+ERR builds/candidates/build_v7_ultralight_2026-09-05_floats.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+3335ea9f7118b9b7c11d builds/candidates/pawnee (1).json
+3479ffcdf0941d515410 builds/candidates/sailPlane.json
+ERR builds/cessna172r_floats_2026-11-08.json ENOENT: no such file or directory, open '/workspace/wt/sz/flyDiy/builds/cessna172r_floats_2026-11-08.json'
+62bde9d24b85bda90e61 builds/candidates/cub_chord160.json
+ERR builds/candidates/pa18_floats_chord160.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+1af3984f7e6a66c7b65f builds/archaeopteryx_2026-11-10.json
+a134b9eb29b0e1c1647e builds/candidates/jodel_geo.json
+2bc478e4e4ee5b0da321 tools/fixtures/test_copies/cool_heads_out_cub.json
+b29c11c5ed373b90d38c tools/fixtures/test_copies/carbon_cub_ss_pod.json
+e5210936bbb05ba9f677 tools/fixtures/test_copies/carbon_cub_ss_skis.json
+1e3c400a2a8279d153bc tools/fixtures/test_copies/pc6_skis.json
+ERR tools/fixtures/test_copies/trailer_hull_classic_pylon.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+15f268dabb76298dd3e0 tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json
+80bede8aaf3139a7f0cd tools/fixtures/test_copies/stol_cub_kit.json
+68d2b905e9b4ca0c1957 tools/fixtures/test_copies/cub_quadwin_2026-10.json
+8edf68f7ba1593d567ae tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json
+159223aaa044c0fa92ba tools/fixtures/test_copies/build_v7_twin_2026-09-04.json
+14b10c51df6e7ee68d5f tools/fixtures/build_v7_ultralight_2026-09-05.json
+36b2119f1e5b249a40bd tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json
+e7eaa7a2fd24662074bf tools/fixtures/test_copies/composite_jodel_2026-10-07.json
+ERR tools/fixtures/test_copies/Twin_busher_floats_2.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+ERR tools/fixtures/test_copies/Twin_busher_floats_3.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+ERR tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+ERR tools/fixtures/test_copies/superpetrel_V0.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+a5103e66b0d3d8d65db3 tools/fixtures/test_copies/flydiy-build (3).json
+4eb4bd2279ec2b23956c builds/candidates/pc6_drafting_2026-11-11.json
+ERR builds/candidates/pc6_floats_2026-11-13.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+ERR tools/fixtures/test_copies/c172r_wipline2350_landprop_2026-10-20.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+baf07bfc2fcfba4a5e61 tools/fixtures/test_copies/_bench_fixture_build.json
+ERR tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+da0f4067d309b853b466 tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json
+e5a16de4464b744990d5 tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json
+7d14df91553846445f7f tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json
+bd6cad305741ad668f3a tools/fixtures/test_copies/build_v9_stock_2026-09-15.json
+f0c09a49ed1da2ce6a72 tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json
+8088d4aca2615f139cd6 tools/fixtures/test_copies/dc3_2026-10.json
+f167c5e626ee9fee9397 tools/fixtures/test_copies/dc3_study_2026-10-23.json
+e26acfdc8d693deb48db tools/fixtures/test_copies/dc3_study_fullsize_2026-10-23.json
+02dfc90cdb50b3bfbccc tools/fixtures/test_copies/mosquito.json
+a97f71a79594d08ddcd5 tools/fixtures/test_copies/mosquito_1.json
+26cf5c8127eefb60ee3a tools/fixtures/test_copies/mosquito_2.json
+5d40d575e83b87afcc3e tools/fixtures/test_copies/mosquito_3.json
+ecc01d65be1ea8c6e092 tools/fixtures/test_copies/rufus_2026-10-18.json
+469f2f6511c6abcaafa0 tools/fixtures/test_copies/rufus_2026-10-18_certified.json
+5c58d0d56fc2fc631738 tools/fixtures/test_copies/spitfire_wip_2026-10.json
+2bbec8231339d7099801 tools/fixtures/test_copies/tigermoth_2026-10.json
+ERR tools/fixtures/test_copies/superpetrel_V4_1.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+96b712521615264dfc2e tools/fixtures/test_copies/ruckus_struts_2026-11-10.json
+4ec0ab1b2d4b972b555c tools/fixtures/test_copies/garage_lag_cub_wip.json
+bdce90b66ec1c2984bb7 builds/candidates/ls4_2026-11.json
+0d72e25b0e9c314da2a5 tools/fixtures/test_copies/cessna172_stol_kit.json
+91f848049f83ded5673a tools/fixtures/test_copies/cessna172r_stol_kit.json
+463d724858a838b388bc tools/fixtures/test_copies/lazair_user_2026-11-24.json
+43b73a385f1f62fbcba7 tools/fixtures/test_copies/minimax_derived_2026-11-24.json
+57ebf5a09a569a59cfbf builds/player/beaver_2026-12-04.json
+4c99c6f64002f66c3e95 builds/player/christen_eagle_2026-12-04.json
+16124d88d9911430e26d builds/player/lazair_2026-12-04.json
+eab87040ae5cc8a0e4cc builds/player/minimax_2026-12-04.json
+1edfa2ac7d8fb2aeaed5 builds/player/spitfire_wip_2026-12-04.json
+0bdb45a7def4d5748116 builds/player/chinook_stol_2026-12-04.json
+067bb23b5e431efe6365 builds/player/garage_touring_prototype_2026-12-04.json
+7e75a2647fab2bf8d926 builds/player/pa28_cherokee_2026-12-04.json
+cc628455bfb5981f71b3 builds/player/pipistrel_starter_2026-12-04.json
+e16cc8346a75756e5426 builds/player/risen_2026-12-04.json
+81872cf853cad91921d6 builds/chinook_2026-09-21_corrected.json
+bc2d823b640e47ae993d builds/cessna_stol_2026-12-07.json
+ERR builds/boatlab/aftBlade.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+5a14b686b3330673a84f builds/boatlab/seawind.json
+ERR builds/boatlab/pylonTractor.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+89e7587104f3cfd38b73 builds/boatlab/be103.json
+ERR builds/boatlab/tandem.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+ed6433edc22b9e3ee19f builds/boatlab/rodBoat.json
+ERR builds/boatlab/twoStep.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+ERR builds/boatlab/fourBare.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle
+ERR builds/boatlab/pushAft.json Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property '_keel' -> object with constructor 'Object'
+    --- property 'P' closes the circle

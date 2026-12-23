@@ -1,0 +1,296 @@
+====================================================================================================
+builds/cub_2026-09-20_corrected.json  [validated]
+  empty 354.90 -> 355.69 kg  (+0.79 kg, +0.22 %)   sized members 16   wall 53 s
+  kgByClass fittings +0.00, tail +0.03, wing +0.00, fuselage +0.76  (each class alone; sum 0.79 vs total 0.79)
+  round 0: under 16, certMs 10987, unconv 0, mapped 16 hit 16
+  round 1: under 6, certMs 17676, unconv 0, mapped 16 hit 16
+  round 2: under 0, certMs 16980, unconv 0
+  cert time: round 0 10987 ms, all rounds 45643 ms (x4.15 of one certificate)
+  stillUnder 0; atCap 0
+  destroy BROKE AT 6.01 g -> BROKE AT 6.01 g
+  worst 5 of round 0: HB-HB tail r 1.55 by elevUpD; HF-HF tail r 1.44 by elevUpD; MNTTL-S0BL fittings r 1.38 by impactNoseR; MNTTR-S0BR fittings r 1.38 by impactNoseR; S1BL-S2BL fuselage r 1.25 by elevUpDuR
+  REALBAND empty 345 kg: empty0 +2.9 %, empty1 +3.1 %  <-- OVER REAL + 3 %
+====================================================================================================
+builds/jodel_2026-09-20_corrected.json  [validated]
+  empty 343.73 -> 343.89 kg  (+0.16 kg, +0.05 %)   sized members 14   wall 125 s
+  kgByClass fittings +0.00, tail +0.16, wing +0.00, fuselage +0.00  (each class alone; sum 0.16 vs total 0.16)
+  round 0: under 13, certMs 22537, unconv 0, mapped 13 hit 13
+  round 1: under 6, certMs 27294, unconv 0, mapped 14 hit 14
+  round 2: under 5, certMs 27371, unconv 0, mapped 14 hit 14
+  round 3: under 0, certMs 29185, unconv 0
+  cert time: round 0 22537 ms, all rounds 106387 ms (x4.72 of one certificate)
+  stillUnder 0; atCap 0
+  destroy BROKE AT 6.08 g -> BROKE AT 6.08 g
+  worst 5 of round 0: MNTTL-S0TR fittings r 1.51 by impactNoseL; MNTTR-S0TL fittings r 1.51 by impactNoseL; MNTBL-S0BR fittings r 1.49 by impactNoseL; MNTBR-S0BL fittings r 1.49 by impactNoseL; MNTBL-S0TL fittings r 1.46 by impactNoseL
+  REALBAND empty 320 kg: empty0 +7.4 %, empty1 +7.5 %  <-- OVER REAL + 3 %
+====================================================================================================
+builds/cessna172r_2026-11-08.json  [validated]
+  empty 716.84 -> 722.60 kg  (+5.76 kg, +0.80 %)   sized members 97   wall 190 s
+  kgByClass fittings +3.34, tail +2.41, wing +0.00, fuselage +0.00  (each class alone; sum 5.75 vs total 5.76)
+  round 0: under 95, certMs 19967, unconv 0, mapped 95 hit 95
+  round 1: under 35, certMs 44280, unconv 0, mapped 97 hit 97
+  round 2: under 27, certMs 43698, unconv 0, mapped 97 hit 97
+  round 3: under 21, certMs 45046, unconv 0
+  cert time: round 0 19967 ms, all rounds 152991 ms (x7.66 of one certificate)
+  stillUnder 21; atCap 13: HB-HB tail 2.34 elevUpD; HR-HR tail 1.77 elevDownD; HF-HF tail 1.62 elevUpD; HR-HF tail 1.29 elevDownDuR; HR-HF tail 1.29 elevDownDuR; HB-HF tail 1.20 elevUpD; HB-HF tail 1.20 elevUpD; VX-TPB fittings 1.14 flownRud ...
+  destroy BROKE AT 6.50 g -> BROKE AT 7.13 g
+  worst 5 of round 0: HB-HB tail r 6.46 by elevUpD; HR-HR tail r 5.84 by elevDownD; HF-HF tail r 5.57 by elevUpD; HTL-S6BL fittings r 5.34 by elevUpDuL; HTR-S6BR fittings r 5.34 by elevUpDuL
+  REALBAND empty 736 kg: empty0 -2.6 %, empty1 -1.8 %
+====================================================================================================
+builds/candidates/dc3_2026-10.json  [validated]
+  empty 7417.12 -> 7453.37 kg  (+36.25 kg, +0.49 %)   sized members 95   wall 210 s
+  kgByClass fittings +17.82, tail +5.98, wing +11.49, fuselage +0.94  (each class alone; sum 36.23 vs total 36.25)
+  round 0: under 95, certMs 26684, unconv 0, mapped 95 hit 95
+  round 1: under 51, certMs 36935, unconv 0, mapped 95 hit 95
+  round 2: under 34, certMs 37683, unconv 0, mapped 95 hit 95
+  round 3: under 24, certMs 35497, unconv 0
+  cert time: round 0 26684 ms, all rounds 136799 ms (x5.13 of one certificate)
+  stillUnder 24; atCap 9: VX-TPB fittings 2.48 flownRud; VX-TPB fittings 2.48 flownRud; VX-S9TL fittings 2.04 flownRud; VX-S9TR fittings 2.04 flownRud; VX-S9TR fittings 1.49 flownRud; VX-S9TL fittings 1.49 flownRud; HB-HB tail 1.34 elevUpD; HF-S9BL fittings 1.08 elevUpDuL ...
+  destroy BROKE AT 13.71 g -> BROKE AT 13.41 g
+  worst 5 of round 0: VX-TPB fittings r 4.63 by flownRud; VX-TPB fittings r 4.63 by flownRud; HB-HB tail r 4.10 by elevUpD; HF-HF tail r 3.82 by elevUpD; VX-S9TL fittings r 3.69 by flownRud
+  REALBAND empty 7650 kg: empty0 -3.0 %, empty1 -2.6 %
+====================================================================================================
+builds/candidates/stearman_2026-10.json  [validated]
+  empty 881.99 -> 888.61 kg  (+6.62 kg, +0.75 %)   sized members 79   wall 161 s
+  kgByClass fittings +2.37, tail +1.78, wing +0.00, fuselage +2.45  (each class alone; sum 6.60 vs total 6.62)
+  round 0: under 79, certMs 23784, unconv 0, mapped 79 hit 79
+  round 1: under 16, certMs 40111, unconv 0, mapped 79 hit 79
+  round 2: under 8, certMs 37573, unconv 0, mapped 79 hit 79
+  round 3: under 2, certMs 41610, unconv 0
+  cert time: round 0 23784 ms, all rounds 143078 ms (x6.02 of one certificate)
+  stillUnder 2; atCap 0
+  destroy BROKE AT 4.11 g -> BROKE AT 6.10 g
+  worst 5 of round 0: HB-HB tail r 2.17 by elevUpDuL; HR-HB tail r 2.02 by elevUpDuL; HR-HB tail r 2.02 by elevUpDuL; HF-HB tail r 1.95 by elevUpDuL; HF-HB tail r 1.95 by elevUpDuL
+  REALBAND empty 876 kg: empty0 +0.7 %, empty1 +1.4 %
+====================================================================================================
+builds/candidates/camel_2026-10.json  [validated]
+  empty 557.17 -> 576.81 kg  (+19.64 kg, +3.52 %)   sized members 69   wall 159 s
+  kgByClass fittings +17.16, tail +0.08, wing +2.34, fuselage +0.00  (each class alone; sum 19.58 vs total 19.64)
+  round 0: under 69, certMs 29315, unconv 0, mapped 69 hit 69
+  round 1: under 4, certMs 49352, unconv 0, mapped 69 hit 69
+  round 2: under 0, certMs 40923, unconv 0
+  cert time: round 0 29315 ms, all rounds 119590 ms (x4.08 of one certificate)
+  stillUnder 0; atCap 0
+  destroy BROKE AT 6.59 g -> BROKE AT 6.36 g
+  worst 5 of round 0: WF-WR fittings r 2.93 by taxiRough; WF-WR fittings r 2.93 by taxiRough; WR-WR fittings r 2.70 by taxiRough; WR-WR fittings r 2.70 by taxiRough; WR-WB wing r 2.45 by taxiRough
+  REALBAND empty 421 kg: empty0 +32.3 %, empty1 +37.0 %  <-- OVER REAL + 3 %
+====================================================================================================
+builds/candidates/tigermoth_2026-10.json  [validated]
+  empty 524.89 -> 525.21 kg  (+0.32 kg, +0.06 %)   sized members 9   wall 216 s
+  kgByClass fittings +0.28, tail +0.04, wing +0.00, fuselage +0.00  (each class alone; sum 0.32 vs total 0.32)
+  round 0: under 9, certMs 30886, unconv 0, mapped 9 hit 9
+  round 1: under 7, certMs 40117, unconv 0, mapped 9 hit 9
+  round 2: under 2, certMs 50324, unconv 0, mapped 9 hit 9
+  round 3: under 0, certMs 55398, unconv 0
+  cert time: round 0 30886 ms, all rounds 176725 ms (x5.72 of one certificate)
+  stillUnder 0; atCap 0
+  destroy BROKE AT 5.46 g -> BROKE AT 6.09 g
+  worst 5 of round 0: HB-HB tail r 1.31 by elevUpD; MNTTL-S0BL fittings r 1.15 by impactNoseR; MNTTR-S0BR fittings r 1.15 by impactNoseR; WF-WF fittings r 1.12 by bench; WF-WF fittings r 1.12 by bench
+  REALBAND empty 506 kg: empty0 +3.7 %, empty1 +3.8 %  <-- OVER REAL + 3 %
+====================================================================================================
+builds/archaeopteryx_2026-11-10.json  [validated]
+  empty 81.14 -> 82.89 kg  (+1.75 kg, +2.16 %)   sized members 76   wall 350 s
+  kgByClass fittings +0.11, tail +0.08, wing +0.00, fuselage +1.57  (each class alone; sum 1.76 vs total 1.75)
+  round 0: under 68, certMs 52823, unconv 0, mapped 68 hit 68
+  round 1: under 48, certMs 89025, unconv 0, mapped 76 hit 76
+  round 2: under 21, certMs 85453, unconv 0, mapped 76 hit 76
+  round 3: under 13, certMs 97801, unconv 0
+  cert time: round 0 52823 ms, all rounds 325102 ms (x6.15 of one certificate)
+  stillUnder 13; atCap 2: HTL-S6BL fittings 1.10 flown; HTR-S6BR fittings 1.10 flown
+  destroy BROKE AT 6.17 g -> BROKE AT 6.08 g
+  worst 5 of round 0: HTL-S6BL fittings r 3.09 by elevUpD; HTR-S6BR fittings r 3.09 by elevUpD; HTL-S6TL fittings r 2.88 by flown; HTR-S6TR fittings r 2.88 by flown; HF-S6BL fittings r 2.84 by elevUpDuL
+  REALBAND empty 54 kg: empty0 +50.3 %, empty1 +53.5 %  <-- OVER REAL + 3 %
+====================================================================================================
+builds/candidates/pc6_drafting_2026-11-11.json  [validated]
+  empty 1178.39 -> 1192.49 kg  (+14.10 kg, +1.20 %)   sized members 153   wall 353 s
+  kgByClass fittings +6.90, tail +6.66, wing +0.52, fuselage +0.00  (each class alone; sum 14.08 vs total 14.10)
+  round 0: under 145, certMs 65909, unconv 0, mapped 145 hit 145
+  round 1: under 59, certMs 92690, unconv 0, mapped 153 hit 153
+  round 2: under 37, certMs 82404, unconv 0, mapped 153 hit 153
+  round 3: under 29, certMs 79452, unconv 0
+  cert time: round 0 65909 ms, all rounds 320455 ms (x4.86 of one certificate)
+  stillUnder 29; atCap 15: HB-HB tail 2.13 elevUpD; VX-TPB fittings 1.88 rudRA; VX-TPB fittings 1.88 rudRA; HR-HR tail 1.61 elevDownD; HF-HF tail 1.59 elevUpD; HTL-S6BL fittings 1.39 elevUpDuL; HTR-S6BR fittings 1.39 elevUpDuL; HB-HF tail 1.38 elevUpDuL ...
+  destroy BROKE AT 6.14 g -> BROKE AT 6.16 g
+  worst 5 of round 0: HTL-S6BL fittings r 6.20 by elevUpDuL; HTR-S6BR fittings r 6.20 by elevUpDuL; HB-HB tail r 5.69 by elevUpD; HF-HF tail r 5.58 by elevUpD; HR-HF tail r 5.47 by elevDownD
+  REALBAND empty 1250 kg: empty0 -5.7 %, empty1 -4.6 %
+====================================================================================================
+builds/candidates/ls4_2026-11.json  [validated]
+  empty 219.27 -> 242.59 kg  (+23.32 kg, +10.64 %)   sized members 144   wall 390 s
+  kgByClass fittings +3.38, tail +0.56, wing +19.24, fuselage +0.00  (each class alone; sum 23.18 vs total 23.32)
+  round 0: under 115, certMs 78548, unconv 0, mapped 115 hit 115
+  round 1: under 87, certMs 107660, unconv 1, mapped 132 hit 132
+  round 2: under 75, certMs 84037, unconv 2, mapped 144 hit 144
+  round 3: under 55, certMs 87123, unconv 1
+  cert time: round 0 78548 ms, all rounds 357368 ms (x4.55 of one certificate)
+  stillUnder 55; atCap 21: VX-S6TR fittings 3.50 elevUpDuL; VX-S6TL fittings 3.50 elevUpDuL; VX-S6TL fittings 2.02 elevUpDuL; VX-S6TR fittings 2.02 elevUpDuL; VX-TPB fittings 1.88 elevUpDuL; VX-TPB fittings 1.88 elevUpDuL; HTL-S6TL fittings 1.88 elevUpDuL; HTR-S6TR fittings 1.88 elevUpDuL ...
+  destroy BROKE AT 3.37 g -> BROKE AT 7.07 g
+  worst 5 of round 0: VX-S6TR fittings r 6.04 by elevUpDuL; VX-S6TL fittings r 6.04 by elevUpDuL; HTL-S6TL fittings r 4.67 by elevUpDuR; HTR-S6TR fittings r 4.67 by elevUpDuR; VX-S6TL fittings r 4.22 by elevUpDuL
+  REALBAND empty 238 kg: empty0 -7.9 %, empty1 +1.9 %
+====================================================================================================
+builds/player/beaver_2026-12-04.json  [user]
+  empty 1115.42 -> 1126.70 kg  (+11.28 kg, +1.01 %)   sized members 168   wall 192 s
+  kgByClass fittings +4.00, tail +7.27, wing +0.00, fuselage +0.00  (each class alone; sum 11.27 vs total 11.28)
+  round 0: under 166, certMs 32065, unconv 0, mapped 166 hit 166
+  round 1: under 45, certMs 44135, unconv 0, mapped 168 hit 168
+  round 2: under 37, certMs 45664, unconv 0, mapped 168 hit 168
+  round 3: under 19, certMs 40406, unconv 0
+  cert time: round 0 32065 ms, all rounds 162270 ms (x5.06 of one certificate)
+  stillUnder 19; atCap 19: VX-TPB fittings 4.08 flownRud; VX-TPB fittings 4.08 flownRud; VX-TPT fittings 2.26 flownRud; VX-TPT fittings 2.26 flownRud; HR-HR tail 2.11 elevDownD; HB-HB tail 1.99 elevUpD; VX-S7TR fittings 1.67 flownRud; VX-S7TL fittings 1.67 flownRud ...
+  destroy BROKE AT 6.02 g -> BROKE AT 6.02 g
+  worst 5 of round 0: VX-TPB fittings r 8.40 by flownRud; VX-TPB fittings r 8.40 by flownRud; HR-HR tail r 6.40 by elevDownDuR; HB-HB tail r 6.27 by elevDownD; HB-HB tail r 6.27 by elevDownD
+====================================================================================================
+builds/player/chinook_modified_2026-12-04.json  [user]
+  empty 188.35 -> 191.54 kg  (+3.19 kg, +1.69 %)   sized members 42   wall 161 s
+  kgByClass fittings +0.98, tail +0.28, wing +0.16, fuselage +1.77  (each class alone; sum 3.19 vs total 3.19)
+  round 0: under 36, certMs 38026, unconv 0, mapped 36 hit 36
+  round 1: under 17, certMs 39567, unconv 1, mapped 37 hit 37
+  round 2: under 19, certMs 39461, unconv 0, mapped 42 hit 42
+  round 3: under 16, certMs 35562, unconv 0
+  cert time: round 0 38026 ms, all rounds 152616 ms (x4.01 of one certificate)
+  stillUnder 16; atCap 0
+  destroy BROKE AT 6.24 g -> BROKE AT 6.24 g
+  worst 5 of round 0: HTL-S6TL fittings r 2.08 by flown; HTR-S6TR fittings r 2.08 by flown; S1BL-S2TL fuselage r 1.98 by dropOne; S1BR-S2TR fuselage r 1.98 by dropOne; HF-HB tail r 1.66 by flown
+====================================================================================================
+builds/player/chinook_stol_2026-12-04.json  [user]
+  empty 220.88 -> 221.78 kg  (+0.90 kg, +0.41 %)   sized members 23   wall 113 s
+  kgByClass fittings +0.82, tail +0.08, wing +0.00, fuselage +0.00  (each class alone; sum 0.90 vs total 0.90)
+  round 0: under 20, certMs 20875, unconv 0, mapped 20 hit 20
+  round 1: under 22, certMs 31388, unconv 0, mapped 22 hit 22
+  round 2: under 15, certMs 27053, unconv 0, mapped 23 hit 23
+  round 3: under 17, certMs 25710, unconv 0
+  cert time: round 0 20875 ms, all rounds 105026 ms (x5.03 of one certificate)
+  stillUnder 17; atCap 0
+  destroy BROKE AT 6.14 g -> BROKE AT 6.12 g
+  worst 5 of round 0: HF-HB tail r 1.66 by elevDownD; HF-HB tail r 1.66 by elevDownD; HF-S6TL fittings r 1.42 by elevUpD; HF-S6TR fittings r 1.42 by elevUpD; HF-TPB fittings r 1.38 by elevUpD
+====================================================================================================
+builds/player/christen_eagle_2026-12-04.json  [user]
+  empty 575.49 -> 577.01 kg  (+1.52 kg, +0.26 %)   sized members 23   wall 154 s
+  kgByClass fittings +1.01, tail +0.51, wing +0.00, fuselage +0.00  (each class alone; sum 1.52 vs total 1.52)
+  round 0: under 23, certMs 23330, unconv 0, mapped 23 hit 23
+  round 1: under 13, certMs 40465, unconv 0, mapped 23 hit 23
+  round 2: under 10, certMs 32003, unconv 0, mapped 23 hit 23
+  round 3: under 4, certMs 34747, unconv 0
+  cert time: round 0 23330 ms, all rounds 130545 ms (x5.60 of one certificate)
+  stillUnder 4; atCap 0
+  destroy BROKE AT 6.23 g -> BROKE AT 9.48 g
+  worst 5 of round 0: HF-HF tail r 1.88 by elevUpD; HB-HF tail r 1.56 by elevUpDuL; HB-HF tail r 1.56 by elevUpDuL; WF-WF fittings r 1.52 by bench; WF-WF fittings r 1.52 by bench
+====================================================================================================
+builds/player/garage_touring_prototype_2026-12-04.json  [user]
+  empty 539.47 -> 546.97 kg  (+7.50 kg, +1.39 %)   sized members 102   wall 195 s
+  kgByClass fittings +6.48, tail +0.70, wing +0.17, fuselage +0.14  (each class alone; sum 7.49 vs total 7.50)
+  round 0: under 87, certMs 41784, unconv 0, mapped 87 hit 87
+  round 1: under 81, certMs 46581, unconv 0, mapped 102 hit 102
+  round 2: under 6, certMs 52153, unconv 3, mapped 102 hit 102
+  round 3: under 2, certMs 42455, unconv 3
+  cert time: round 0 41784 ms, all rounds 182973 ms (x4.38 of one certificate)
+  stillUnder 2; atCap 0
+  destroy BROKE AT 5.53 g -> BROKE AT 5.85 g
+  worst 5 of round 0: VR-S6TL fittings r 8.82 by elevUpD; VR-S6TR fittings r 8.82 by elevUpD; HTL-S6TL fittings r 7.83 by elevUpD; HTR-S6TR fittings r 7.83 by elevUpD; HTL-S6BL fittings r 7.09 by elevUpD
+====================================================================================================
+builds/player/lazair_2026-12-04.json  [user]
+  empty 181.43 -> 182.09 kg  (+0.66 kg, +0.36 %)   sized members 6   wall 185 s
+  kgByClass fittings +0.48, tail +0.00, wing +0.00, fuselage +0.18  (each class alone; sum 0.66 vs total 0.66)
+  round 0: under 6, certMs 33796, unconv 0, mapped 6 hit 6
+  round 1: under 6, certMs 37994, unconv 0, mapped 6 hit 6
+  round 2: under 4, certMs 43325, unconv 0, mapped 6 hit 6
+  round 3: under 8, certMs 39622, unconv 0
+  cert time: round 0 33796 ms, all rounds 154737 ms (x4.58 of one certificate)
+  stillUnder 8; atCap 0
+  destroy BROKE AT 9.79 g -> BROKE AT 9.05 g
+  worst 5 of round 0: HTL-S6BL fittings r 1.39 by flownRud; HTR-S6BR fittings r 1.39 by flownRud; HTL-S6TL fittings r 1.33 by flownRud; HTR-S6TR fittings r 1.33 by flownRud; S1BL-S2TL fuselage r 1.11 by dropOne
+====================================================================================================
+builds/player/minimax_2026-12-04.json  [user]
+  empty 188.52 -> 188.52 kg  (+0.00 kg, +0.00 %)   sized members 12   wall 72 s
+  kgByClass fittings +0.00, tail +0.00, wing +0.00, fuselage +0.00  (each class alone; sum 0.00 vs total 0.00)
+  round 0: under 12, certMs 22025, unconv 0, mapped 12 hit 12
+  round 1: under 0, certMs 24243, unconv 1
+  cert time: round 0 22025 ms, all rounds 46268 ms (x2.10 of one certificate)
+  stillUnder 0; atCap 0
+  destroy BROKE UP -> BROKE UP
+  worst 5 of round 0: MNTTL-S0TL fittings r 1.94 by impactNoseL; MNTTL-S0TR fittings r 1.94 by impactNoseL; MNTTR-S0TR fittings r 1.94 by impactNoseL; MNTTR-S0TL fittings r 1.94 by impactNoseL; MNTBL-S0BL fittings r 1.94 by impactNoseL
+====================================================================================================
+builds/player/pa28_cherokee_2026-12-04.json  [user]
+  empty 633.76 -> 637.08 kg  (+3.32 kg, +0.52 %)   sized members 66   wall 233 s
+  kgByClass fittings +0.47, tail +1.26, wing +1.58, fuselage +0.00  (each class alone; sum 3.31 vs total 3.32)
+  round 0: under 66, certMs 21945, unconv 0, mapped 66 hit 66
+  round 1: under 23, certMs 46709, unconv 0, mapped 66 hit 66
+  round 2: under 9, certMs 60981, unconv 0, mapped 66 hit 66
+  round 3: under 5, certMs 49687, unconv 0
+  cert time: round 0 21945 ms, all rounds 179322 ms (x8.17 of one certificate)
+  stillUnder 5; atCap 3: HB-HB tail 1.21 elevUpD; HB-HF tail 1.15 elevUpD; HB-HF tail 1.15 elevUpD
+  destroy BROKE AT 6.48 g -> BROKE UP
+  worst 5 of round 0: HB-HF tail r 3.28 by elevUpDuL; HB-HF tail r 3.28 by elevUpDuL; HF-HF tail r 3.22 by elevUpD; HR-HF tail r 3.04 by elevDownD; HR-HF tail r 3.04 by elevDownD
+====================================================================================================
+builds/player/pipistrel_starter_2026-12-04.json  [user]
+  empty 276.52 -> 276.68 kg  (+0.16 kg, +0.06 %)   sized members 22   wall 122 s
+  kgByClass fittings +0.09, tail +0.06, wing +0.00, fuselage +0.00  (each class alone; sum 0.15 vs total 0.16)
+  round 0: under 22, certMs 19512, unconv 0, mapped 22 hit 22
+  round 1: under 9, certMs 28566, unconv 0, mapped 22 hit 22
+  round 2: under 6, certMs 27724, unconv 0, mapped 22 hit 22
+  round 3: under 6, certMs 32362, unconv 0
+  cert time: round 0 19512 ms, all rounds 108164 ms (x5.54 of one certificate)
+  stillUnder 6; atCap 0
+  destroy BROKE AT 5.80 g -> BROKE AT 5.80 g
+  worst 5 of round 0: HF-HF tail r 1.66 by elevUpD; HTL-S6TL fittings r 1.54 by elevUpDuL; HTR-S6TR fittings r 1.54 by elevUpDuL; HTL-S6BL fittings r 1.39 by elevDownDuR; HTR-S6BR fittings r 1.39 by elevDownDuR
+====================================================================================================
+builds/player/risen_2026-12-04.json  [user]
+  empty 293.03 -> 293.25 kg  (+0.22 kg, +0.08 %)   sized members 16   wall 146 s
+  kgByClass fittings +0.00, tail +0.00, wing +0.21, fuselage +0.00  (each class alone; sum 0.21 vs total 0.22)
+  round 0: under 16, certMs 26397, unconv 0, mapped 16 hit 16
+  round 1: under 5, certMs 36245, unconv 0, mapped 16 hit 16
+  round 2: under 4, certMs 34996, unconv 0, mapped 16 hit 16
+  round 3: under 2, certMs 36369, unconv 0
+  cert time: round 0 26397 ms, all rounds 134007 ms (x5.08 of one certificate)
+  stillUnder 2; atCap 0
+  destroy BROKE AT 5.95 g -> BROKE AT 6.08 g
+  worst 5 of round 0: MNTBL-S0BR fittings r 1.48 by impactNoseL; MNTBR-S0BL fittings r 1.48 by impactNoseL; MNTTL-S0TR fittings r 1.47 by impactNoseL; MNTTR-S0TL fittings r 1.47 by impactNoseL; WF-WF wing r 1.16 by flownElev
+====================================================================================================
+builds/player/spitfire_wip_2026-12-04.json  [user]
+  empty 1825.30 -> 1856.62 kg  (+31.32 kg, +1.72 %)   sized members 159   wall 242 s
+  kgByClass fittings +2.99, tail +6.37, wing +20.78, fuselage +1.11  (each class alone; sum 31.25 vs total 31.32)
+  round 0: under 159, certMs 32325, unconv 0, mapped 159 hit 159
+  round 1: under 79, certMs 55270, unconv 0, mapped 159 hit 159
+  round 2: under 50, certMs 44622, unconv 0, mapped 159 hit 159
+  round 3: under 37, certMs 55241, unconv 0
+  cert time: round 0 32325 ms, all rounds 187458 ms (x5.80 of one certificate)
+  stillUnder 37; atCap 31: HB-HB tail 2.09 elevUpD; HF-HF tail 1.62 elevUpD; HR-HR tail 1.57 elevDownD; MNTTL-CGE fuselage 1.54 impactNoseL; MNTTR-CGE fuselage 1.54 impactNoseL; MNTBL-CGE fuselage 1.54 impactNoseL; MNTBR-CGE fuselage 1.54 impactNoseL; MNTTL-ENGL fuselage 1.54 impactNoseL ...
+  destroy BROKE AT 13.45 g -> BROKE AT 10.02 g
+  worst 5 of round 0: HB-HB tail r 6.35 by elevUpD; HF-HF tail r 6.01 by elevUpD; MNTTL-CGE fuselage r 5.44 by impactNoseL; MNTTR-CGE fuselage r 5.44 by impactNoseL; MNTBL-CGE fuselage r 5.44 by impactNoseL
+====================================================================================================
+TOTALS: validated +108.71 kg (+0.89 % of 12275.4); user +60.07 kg (+0.99 % of 6038.2)
+over real + 3 %: cub_2026-09-20_corrected (356 vs 345, +3.1 %), jodel_2026-09-20_corrected (344 vs 320, +7.5 %), camel_2026-10 (577 vs 421, +37.0 %), tigermoth_2026-10 (525 vs 506, +3.8 %), archaeopteryx_2026-11-10 (83 vs 54, +53.5 %)
+still under at the cap: 16 builds: cessna172r_2026-11-08.json, dc3_2026-10.json, stearman_2026-10.json, archaeopteryx_2026-11-10.json, pc6_drafting_2026-11-11.json, ls4_2026-11.json, beaver_2026-12-04.json, chinook_modified_2026-12-04.json, chinook_stol_2026-12-04.json, christen_eagle_2026-12-04.json, garage_touring_prototype_2026-12-04.json, lazair_2026-12-04.json, pa28_cherokee_2026-12-04.json, pipistrel_starter_2026-12-04.json, risen_2026-12-04.json, spitfire_wip_2026-12-04.json
+cert time factor (all rounds / round 0): mean x5.16, range x2.10..x8.17
+anomalies (errors, hit < mapped): none
+====================================================================================================
+LEDGER builds/cub_2026-09-20_corrected.json (ledger0 -> ledger1, kg; payload rows excluded as in empty)
+  fuselage                                      40.83 ->      41.52  (+0.69)
+  engines                                       99.40 ->      99.40
+  wings                                         72.25 ->      72.28  (+0.03)
+  bracing                                       27.11 ->      27.13  (+0.02)
+  tail                                          16.09 ->      16.12  (+0.03)
+  gear                                          27.11 ->      27.13  (+0.02)
+  vessel                                         5.04 ->       5.04
+  panel                                          4.50 ->       4.50
+  elec                                          18.43 ->      18.43
+  avionics                                       1.00 ->       1.00
+  outfit                                        31.07 ->      31.07
+  furnish                                        6.00 ->       6.00
+  paint                                          6.05 ->       6.05
+  SUM                                          354.88 ->     355.67
+====================================================================================================
+LEDGER builds/cessna172r_2026-11-08.json (ledger0 -> ledger1, kg; payload rows excluded as in empty)
+  fuselage                                     100.81 ->     100.95  (+0.14)
+  engines                                      175.08 ->     175.08
+  wings                                        136.42 ->     136.71  (+0.29)
+  bracing                                       32.81 ->      34.03  (+1.22)
+  tail                                          26.85 ->      30.55  (+3.70)
+  gear                                          47.50 ->      47.57  (+0.07)
+  vessel                                        10.18 ->      10.18
+  panel                                          8.00 ->       8.00
+  elec                                          19.93 ->      19.93
+  avionics                                       3.30 ->       3.30
+  outfit                                        50.95 ->      50.95
+  furnish                                       98.06 ->      98.39  (+0.33)
+  paint                                          6.96 ->       6.96
+  SUM                                          716.85 ->     722.60

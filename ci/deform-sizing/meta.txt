@@ -1,0 +1,1 @@
+job deform-sizing; side /workspace/wt/sz = origin/claude/deform-sizing-wip 68ffa3a9a6 built (build 4270130b0e20); identity ref /workspace/wt/tg = bfcb7deb43 built (8ae9c4485635); nproc 4, node v22.24.0; runsz.sh (P=2), ident.js, tab.py; probe_lib/ = ITEM 1 (smoke/ from /workspace/wt/tm master 30bc6dbc9c)

@@ -1,0 +1,31 @@
+DONE deform-sizing: identity yes; validated +108.71 kg total (+0.89 %), user +60.07 kg (+0.99 %); over real+3 %: Cub +3.1 % (sizing pushed it from +2.9 to +3.1; +0.79 kg), Jodel +7.5, Tiger Moth +3.8, Camel +37.0, Archaeopteryx +53.5 (these four were already over before sizing, which added 0.16 / 0.32 / 19.64 / 1.75 kg); still under at cap: 8 builds have members at the x4 cap (C172, DC-3, Archaeopteryx, PC-6, LS4, Beaver, PA-28, Spitfire), and 16 builds still have members past 1.02 after the 3 rounds; cert time x5.16 (a whole sizing pass vs one certificate, mean, x2.10-x8.17; a sized aeroplane's certificate takes x1.04-x2.78 as long as the unsized one).
+
+PROBE LIBRARY (ITEM 1): claude/ci-results-deform-sizing commit 193f9e2, ci/deform-sizing/probe_lib/ (gamelaw.js + arch_lib.js trimCapture, dv_hold.js, dv_cap.js, fl_fly.js, rf_ring.js, rf_ring2.js, tm_ring.js; README.txt).
+  By default they fly on the GAME's control laws (flight_core makeServos: the servo set makePilot flies, with the pilot tune and the card's def.params.ap gains), or on frozen controls.
+  My own loop runs only with --ownloop, and then every printed line is prefixed "OWN LOOP | ". Each probe prints a "controls:" line.
+  Held dives: the game has no power-off speed hold (FLC is a climb law), so the probe's slow speed loop chooses a pitch and the game's pitch hold flies it.
+  Smoke test, Jodel 0.5 V_D: default hold DECAYS (sigma -0.135), level DECAYS (-0.104); --ownloop GROWS (+1.431), as before, and is labelled.
+  Nothing in deform-sizing flies (it is static certificates), so this library change does not affect the numbers below.
+
+Side: origin/claude/deform-sizing-wip 68ffa3a9a6 (build 4270130b0e20), built, uncommitted. Identity reference: origin/claude/deform-tailgust-wip bfcb7deb43 (build 8ae9c4485635), built.
+0) IDENTITY: YES. The plane_lists.json planes[] rows name 101 unique files. Each was built as _size_probe builds it with no map (LB.loadBuild(file).spec -> C.buildGen,
+   genSizeMapSet(null)); the whole def was serialised (JSON; typed arrays as arrays; functions by their source) and SHA-256 hashed, on both sides.
+   - 79 defs: identical sha (plain JSON).
+   - 21 float / boat defs have circular references: rerun with a cycle-safe serialiser (an object met again on its own path is written as '[cycle]'); all 21 identical.
+   - 1 row has no file on either side: builds/cessna172r_floats_2026-11-08.json (ENOENT on both).
+   So 100 of 100 buildable defs are identical: the hook is null outside the probe. (out/ident_*.txt, out/ident2_*.txt; ident.js)
+1) node --max-old-space-size=4000 tools/_size_probe.js <file> --out=out/sz_<name>.jsonl. One process per build, 2 at a time (runsz.sh).
+   The 21 records are concatenated in sizing.jsonl: the 10 validated builds + the 11 builds/player/*.json. Every process exited 0, wall 53-390 s.
+   Timing note: the identity hashing ran alongside (2-4 processes on 4 cores); this is not a timing gate.
+2) TABLES: tables.txt, one block per build: empty0 -> empty1, kgByClass, sized members, rounds (under, certMs, unconv, mapped/hit), stillUnder, atCap rows,
+   destroy0 -> destroy1, the worst 5 of round 0, and REALBAND for the validated builds (tools/real_refs.js REFS[PLANES[file].ref].empty). Per-round cert times: out/certtime.txt.
+   Things worth a look:
+   - destroy got WORSE after sizing on: PA-28 6.48 g -> "BROKE UP"; Spitfire 13.45 -> 10.02 g; DC-3 13.71 -> 13.41; Camel 6.59 -> 6.36; Archaeopteryx 6.17 -> 6.08; Lazair 9.79 -> 9.05; Chinook STOL 6.14 -> 6.12.
+   - It got better on: LS4 3.37 -> 7.07 g; Stearman 4.11 -> 6.10; Christen Eagle 6.23 -> 9.48; Tiger Moth 5.46 -> 6.09; C172 6.50 -> 7.13; touring proto 5.53 -> 5.85; Risen 5.95 -> 6.08.
+   - Minimax: "BROKE UP" before and after.
+   - unconv > 0 in a round: Chinook modified (round 1: 1), touring proto (rounds 2-3: 3), LS4 (1/2/1), Minimax (1).
+   - The cap rows are mostly the tail: HB-HB / HR-HR / HF-HF elevator members (elevUpD / elevDownD) and the VX-TPB / VX-S9T fin fittings (flownRud / rudRA). The Spitfire also has engine mounts (MNT*-CGE, impactNoseL).
+   - The LS4 alone adds 23.3 kg (+10.6 %), 19.2 kg of it in the wing; after sizing it sits at real +1.9 %.
+3) LEDGERS of the Cub and the C172, in full (ledger0 -> ledger1): at the end of tables.txt.
+4) No build errored, and no round has hit below mapped.
+   One reading I took: "still under at cap" = builds with atCap rows (8). The probe's stillUnder (members past 1.02 after round 3, at the cap or not) is non-zero on 16 builds.
