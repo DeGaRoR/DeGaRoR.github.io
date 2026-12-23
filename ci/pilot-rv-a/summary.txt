@@ -1,4 +1,4 @@
-DONE pilot-rv-a
+DONE pilot-rv-a: GATE WS109: FAIL (1) on all three refs, the same one row each time - FAIL 4 jodel:w4:student completed (no capsize) (capsized); jodel:w4:expert completes on all three. So removing any ONE of 2d2ddfd82, 63e48f08d, 4f1063914 does not stop the student capsize on w4.
 each ref: a fresh detached worktree, HEAD checked, node tools/build.js (not committed), then from flyDiy/: node tools/_ws109_check.js --shard=1/4
   (= what 'run_gates.js --only=WS109' spawns as its shard 1/4 - run_gates.js takes no --shard flag itself; it runs every shard of a row as '<file> --shard=i/N', i from 0, so 1/4 is the second shard). Verdict = the shard's own GATE line. The three refs ran side by side.
 
