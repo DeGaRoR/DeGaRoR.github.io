@@ -4197,32 +4197,62 @@
  {
   "id": "STORAGE",
   "line": 64,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STORAGE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "STOREDRAW",
   "line": 64,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STOREDRAW: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ACCEPT",
   "line": 64,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ACCEPT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "POD",
   "line": 64,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE POD: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PODEDITOR",
   "line": 64,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PODEDITOR: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGPOD",
   "line": 64,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGPOD: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CONTRACTS",

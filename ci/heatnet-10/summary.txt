@@ -1,4 +1,4 @@
-COUNTS 343 PASS / 34 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 65 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 349 PASS / 34 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 59 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -939,12 +939,18 @@ GAMEPREM         line63  PASS
     GATE GAMEPREM: PASS
 WS156            line63  PASS
     GATE WS156: PASS
-STORAGE          line64  PENDING
-STOREDRAW        line64  PENDING
-ACCEPT           line64  PENDING
-POD              line64  PENDING
-PODEDITOR        line64  PENDING
-DMGPOD           line64  PENDING
+STORAGE          line64  PASS
+    GATE STORAGE: PASS
+STOREDRAW        line64  PASS
+    GATE STOREDRAW: PASS
+ACCEPT           line64  PASS
+    GATE ACCEPT: PASS
+POD              line64  PASS
+    GATE POD: PASS
+PODEDITOR        line64  PASS
+    GATE PODEDITOR: PASS
+DMGPOD           line64  PASS
+    GATE DMGPOD: PASS
 CONTRACTS        line65  PENDING
 MISSIONS         line65  PENDING
 PERFBENCH        line65  PENDING
