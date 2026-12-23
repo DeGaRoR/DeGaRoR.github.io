@@ -1,0 +1,5 @@
+job a0-hp3b-bw2 from * A0 Assist (list a0-hp3b-bw2.txt on claude/a0-hp3-jobs ec6207d86)
+ref fc45f5987f2eb0742f2d63e39c166b3a50db10d6 (claude/a0-hp-test-3b, the committed build of 3b+bootwd (BUILT: no build step))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-23T00:15:45Z
+NOTE: The list's lines are run in order, each from flyDiy/. BUILT and COMMITHYGIENE are node gates. Nothing skipped.

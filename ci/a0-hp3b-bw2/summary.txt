@@ -1,0 +1,5 @@
+RUNNING a0-hp3b-bw2
+BUILT (not run yet)
+COMMITHYGIENE (not run yet)
+
+totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 2 of 2
