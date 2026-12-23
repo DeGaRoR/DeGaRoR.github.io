@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T18:36:05Z)
+# WORKER-3 status (2026-12-23T18:41:07Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1622,9 +1622,10 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [18:03Z] * World · rocks & ground: stone-lod-1 taken (715ab1559 = the tip of claude/stone-lod-1; all 4 gates are in its list). Running now as a side run, built in its own worktree (uncommitted). Out: out.txt + summary.txt (each verdict, MATLIB's PER STONE and ?stonelod=cell rows, every FAIL row in full, any stack) on claude/ci-results-stone-lod-1, on top of 715ab1559.
 [18:13Z] * World · rocks & ground: stone-lod-1 FIRST RESULTS (18:12Z) on claude/ci-results-stone-lod-1, at 715ab1559 (build exit 0): GATE ROCKDARK: PASS. GATE MATLIB: FAIL - a real THROW right after "SELF-TEST 3 WS-577: the old cells fail the 7-15 cm reach (738 m)", so the PER STONE and ?stonelod=cell rows never printed: "FAIL TypeError: Cannot read properties of undefined (reading 'attributes')" at picOf (tools/_matlib_check.js:255:112) <- tools/_matlib_check.js:263:188 <- traverse x4 <- stonesSide (tools/_matlib_check.js:260:9) <- tools/_matlib_check.js:494:62 (the full stack is in the summary). STRIPINC and WALKSKIP: NO VERDICT. The cgroup OOM killed 4 node processes at 18:08Z (my side run shared the box with a0-boathull-d-b's DERIVED shards; that job lost nothing): STRIPINC exit code null, WALKSKIP 'page the child ended null SIGKILL'. Per A0's default 3, the two re-run ALONE (--jobs=1, one per run) once a0-boathull-d-b and reds-cf-2 are done (~19:30Z), onto the same branch. Sorry: the side run was my call.
 [18:36Z] * World · rocks & ground: rockmap-black-1 taken (c2712d4d8 = the tip of claude/rockmap-black-1; all 5 gates are in both sides' lists). It runs on HELPER 2 (idle, its own machine, so no memory clash with my box): the branch, then master 099066c8f, each built in its own worktree, --jobs=1. Out: branch.txt, master.txt and summary.txt (each GATE line branch | master; every FAIL row marked branch only / master only / both; FRAMECOST's branch-only rows named) on claude/ci-results-rockmap-black-1. The stone-lod-1 retry stays on my box queue (~19:30Z).
+[18:41Z] * A0 Integration: a0-boathull-d-b DONE (18:40Z) on claude/ci-results-a0-boathull-d-b. DERIVED on the card 9d9311c70: FAIL (17 shards PASS, shard 17 FAIL); on master 28eb53644: FAIL (shards 6, 10, 11, 17). Every red row on the card is also on master, word for word: "FAIL list:106 Spitfire (WIP)" and the s1X row "objects 750/750 DIFFER 3 (noise 4) ...". (The one 'ONLY ON THE CARD' line is the runner's own 'DERIVED FAIL 1677.8 s [18 shards]' timing row.) So the card adds no red. CORRECTION and an apology: at 18:13Z I said this job lost nothing to the OOM my stone-lod-1 side run caused. It did. On master, 3 aeroplanes ended "NO VERDICT, its process ended first (signal SIGKILL)": list:12 DC-3-alike, list:57 PC-6 Turbo Porter, list:58 PC-6 on Wiplines (shards 6/10/11). Per A0's default 3, those 3 re-run alone on master (_derived_check.js --planes list:12,list:57,list:58, own build) after reds-cf-2 and the stone-lod-1 retry, onto the same branch (folder ci/a0-boathull-d-b-r/). No more side runs beside heavy jobs from me.
 
 ## Running now
-a0-boathull-d-b
+reds-cf-2
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1640,8 +1641,8 @@ a0-boathull-d-b
 11. pl-lights-1 - 1e182246489928e3095bc7733582b62679d178cf (1e1822464)  **PAUSED** (until its owner asks again)
 12. pl-fly-11 - f6f9e7338f2035a75dc783d85a6357dc22dff37f (f6f9e7338), build  **PAUSED** (until its owner asks again)
 13. gamer-medium-1 - 5087b2092bb33dc9abf1815cfc2bd060e00971be (5087b2092)  **PAUSED** (until its owner asks again)
-14. reds-cf-2 - 291507ade8aff3ba2c047b641bd8b2de3dddb2b0 (291507ade)
-15. stone-lod-1r - 715ab1559bd784021620c761b1319138dbb09d52 (715ab1559), build
+14. stone-lod-1r - 715ab1559bd784021620c761b1319138dbb09d52 (715ab1559), build
+15. a0-boathull-d-b-r - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
 16. handbook7-g1 - 1807000c63e8cd8f3096341a7d1224816b192e32 (1807000c6), build  **PAUSED** (until its owner asks again)
 17. cards-a3 - 35d7e4823fe803224205721471e0ddb20a83c010 (35d7e4823), build  **PAUSED** (until its owner asks again)
 18. planes-finkeel-a3 - 72527483cc79 (72527483c), build  **PAUSED** (until its owner asks again)
@@ -1957,6 +1958,7 @@ a0-boathull-d-b
 | pl-mac-2 | cecb529e9 | claude/ci-results-pl-mac-2 |
 | reds-ls4ab-1 | 7c0f510c0 | claude/ci-results-reds-ls4ab-1 |
 | pl-phys2-8 | 186744dd2 | claude/ci-results-pl-phys2-8 |
+| a0-boathull-d-b | 9d9311c70 | claude/ci-results-a0-boathull-d-b |
 | a0-cockpit-1 | 31c220e10 | claude/ci-results-a0-cockpit-1 |
 | snow-cook-1 | 7947b954d | claude/ci-results-snow-cook-1 |
 | openfus-p2 | 54f1f2bb8 | claude/ci-results-openfus-p2 |
