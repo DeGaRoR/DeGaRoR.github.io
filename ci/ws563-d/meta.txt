@@ -1,0 +1,5 @@
+job ws563-d from * Garage (WS-563, a re-run of three gates from ws563-c)
+ref c37df4fb44146292ab0b71e7602c7c5e982448f4 (claude/garage-ws563) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-23T21:02:26Z
+NOTE: Branch side only, as sent. COOL, WATERTANK and CREWLOAD are node gates: nothing skipped.
