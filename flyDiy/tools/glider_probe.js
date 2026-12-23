@@ -1,6 +1,6 @@
 // GLIDERS (WS-524) repro probe: the game's own glider files (the plane list's, through _load_build's game chain), each
 // launch the page offers, the pilot to the Glider Field (w23). Mirrors app.js towTick / pushTick / winch and GATE TOW / WINCH.
-// node tools/glider_probe.js <ls4|archae> <cartow|winch|push|self> [to=w23] [--T=900] [--trace] [--watch=<beam,..>@<t0>]
+// node tools/glider_probe.js <ls4|archae> <cartow|winch|push|self> [to=w23] [--T=900] [--trace] [--sizemap=<file.json>] [--watch=<beam,..>@<t0>]
 'use strict';
 const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..'), T = __dirname;
@@ -37,6 +37,10 @@ const NOLINE = process.argv.includes('--noline');
 // (--nolw: the launch wheel's row off - the skid alone, the maker's hard-surface take-off; A0 23 Dec: the run on concrete and on grass + wheel)
 if (process.argv.includes('--nolw') && lb.spec.gear) { lb.spec.gear = Object.assign({}, lb.spec.gear); delete lb.spec.gear.launchWheel; }
 console.log('SPEC engines ' + JSON.stringify(lb.spec.engines) + ' prop ' + JSON.stringify(lb.spec.prop || null) + ' cage engPreset ' + (lb.spec.cage && lb.spec.cage.engPreset) + ' engModel ' + (lb.spec.cage && lb.spec.cage.engModel) + ' cw_propD ' + (lb.spec.cage && lb.spec.cage.cw_propD));
+// --sizemap=<file.json> (* Deform 23 Dec): a sized member map ({'a,b': r}) set by the core's genSizeMapSet BEFORE the def is
+// built - a trial flight of Deform's sizing pass (the core must carry genSizeMapSet: deform-sizing-wip and on)
+if (arg('sizemap')) { if (typeof C.genSizeMapSet !== 'function') { console.error('--sizemap: this core has no genSizeMapSet (build on deform-sizing-wip or later)'); process.exit(2); }
+  const SM = JSON.parse(fs.readFileSync(arg('sizemap'), 'utf8')); const r = C.genSizeMapSet(SM); console.log('SIZEMAP ' + arg('sizemap') + ': ' + Object.keys(SM.map || SM).length + ' entries set' + (r != null ? ' (' + JSON.stringify(r).slice(0, 120) + ')' : '')); }
 const def = C.buildGen(C.genMigrateSpec(lb.spec));
 console.log('DEF powerplant ' + (def.params && def.params.powerplant) + ' spec.prop ' + JSON.stringify(def.spec && def.spec.prop ? { pitch: def.spec.prop.pitch, pitchUsed: def.spec.prop.pitchUsed, D: def.spec.prop.D, powerW: def.spec.prop.powerW } : null));
 // (the build's certificate attached as the game does - app.js certKick / bench_worker 'cert': without it every member broke at its
