@@ -1,4 +1,4 @@
-COUNTS 212 PASS / 28 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 202 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 217 PASS / 28 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 197 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -629,11 +629,33 @@ FITMANUAL        line40  PASS
     GATE FITMANUAL: PASS
 RAYINDEX         line41  PASS
     GATE RAYINDEX: PASS
-DERIVED          line41  PENDING (line running)
-PANELGEAR        line41  PENDING (line running)
-SHEDSHADOW       line41  PENDING (line running)
-ROOMMERGE        line41  PENDING (line running)
-HANGARVIEW       line41  PENDING (line running)
+DERIVED          line41  PASS
+    [shard 0/18] GATE DERIVED: PASS
+    [shard 1/18] GATE DERIVED: PASS
+    [shard 2/18] GATE DERIVED: PASS
+    [shard 3/18] GATE DERIVED: PASS
+    [shard 4/18] GATE DERIVED: PASS
+    [shard 5/18] GATE DERIVED: PASS
+    [shard 6/18] GATE DERIVED: PASS
+    [shard 7/18] GATE DERIVED: PASS
+    [shard 8/18] GATE DERIVED: PASS
+    [shard 9/18] GATE DERIVED: PASS
+    [shard 10/18] GATE DERIVED: PASS
+    [shard 11/18] GATE DERIVED: PASS
+    [shard 12/18] GATE DERIVED: PASS
+    [shard 13/18] GATE DERIVED: PASS
+    [shard 14/18] GATE DERIVED: PASS
+    [shard 15/18] GATE DERIVED: PASS
+    [shard 16/18] GATE DERIVED: PASS
+    [shard 17/18] GATE DERIVED: PASS
+PANELGEAR        line41  PASS
+    GATE PANELGEAR: PASS
+SHEDSHADOW       line41  PASS
+    GATE SHEDSHADOW: PASS
+ROOMMERGE        line41  PASS
+    GATE ROOMMERGE: PASS
+HANGARVIEW       line41  PASS
+    GATE HANGARVIEW: PASS
 GARAGEVIEW       line42  PENDING
 HINGE            line42  PENDING
 CLIP             line42  PENDING
