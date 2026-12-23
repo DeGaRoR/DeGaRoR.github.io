@@ -1,0 +1,8 @@
+job: wxmenu-m1 (World airfields, master side of wxmenu-1, via WORKER-2; origin/master)
+ref: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 in /workspace/wt
+cmd (from flyDiy): node tools/build.js (build.log, never committed), then: node tools/run_gates.js --no-build --verbose --jobs=2 --only=HONESTY,CLIMATE,CLOUD,WEATHERPLAN,DAY,CLOCK,FOG,UISMOKE,VIEW,MEDIA (capped at 2 h)
+a gate with no GATE line or a killed child runs once more alone: node tools/run_gates.js --no-build --verbose --jobs=1 --only=<GATE> (L01_rerun_<GATE>.log)
+start: 2026-12-23T02:12:24Z
+nproc 4, loadavg 2.22 2.56 1.56 1/159 1245
+HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked
+end: 2026-12-23T02:46:32Z
