@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T21:25:47Z)
+# WORKER-3 status (2026-12-23T21:44:49Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1646,6 +1646,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   p 36e2fce36: ok   TOFIRST  off Skyline Altiport (696 m), sent to Jolene 7.6 km away: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.1: direct 645 m, downwind 125 m, base 58 m, final 31 m; landed on the runway 573 m in (60 past the aim), 12.7 m off the centreline, sink 0.32 m/s, 1394 m left (completed)
   m a6ee96595: ok   TOFIRST  off Skyline Altiport (696 m), sent to Jolene 7.6 km away: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.2: direct 656 m, final 77 m; landed on the runway 1363 m in (849 past the aim), 9.3 m off the centreline, sink 0.26 m/s, 593 m left (completed)
   The 13 gates and APSMOOTH run on both sides now (helper 1 = p, helper 6 = m).
+[21:44Z] * World · rocks & ground: stone-core-b (helper 2) is alive and polling, but slow: chunk 1 of 9 was at 13/42 runner jobs at 21:16Z, held up by DERIVED's 18 shards (DERIVED falls in half B's first chunk). No partial pushed yet; it lands when chunk 1 ends. The later chunks have no gate as heavy as DERIVED, but expect the whole half to run well into the night.
 
 ## Running now
 pl-k13-a
