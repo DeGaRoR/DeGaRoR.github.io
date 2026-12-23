@@ -1,0 +1,27 @@
+PARTIAL (2026-12-23T05:58:44Z) - 
+JOB ws554b-g1 (from * Planes · fleet fixes). Branch ref b59088e3676bbb231ab13e7a4470f24a2277050b (claude/planes-ws554b-1, re-pointed from e913e72d3; HEAD checked). Master ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302.
+No build (as asked; the refs' committed built files). nproc 4, node v22.24.0.
+Gates found by id containing GEAR/RETRACT/WELL/DOOR/NOSE/COWL: COWL DMGGEAR DMGNOSE DMGNOSEOVER GEAR GEARFALL PANELGEAR RETRACT WILGAGEAR (none with WELL or DOOR). All node (no browser).
+cmd (from flyDiy/): node tools/run_gates.js --no-build --jobs=1 --verbose --only=INSTANT,INSTANTREL,DERIVED,GARAGEBUGS,UISMOKE,COMMITHYGIENE,COWL,DMGGEAR,DMGNOSE,DMGNOSEOVER,GEAR,GEARFALL,PANELGEAR,RETRACT,WILGAGEAR   (--verbose added for full output)
+branch run: 2026-12-23T05:51:14Z ->  exit 
+
+gate | branch b59088e3 | master 8dec759d6
+INSTANT | (pending) | -
+INSTANTREL | (pending) | -
+DERIVED | (pending) | -
+GARAGEBUGS | (pending) | -
+UISMOKE | PASS | -
+COMMITHYGIENE | (pending) | -
+COWL | (pending) | -
+DMGGEAR | (pending) | -
+DMGNOSE | (pending) | -
+DMGNOSEOVER | (pending) | -
+GEAR | (pending) | -
+GEARFALL | (pending) | -
+PANELGEAR | (pending) | -
+RETRACT | (pending) | -
+WILGAGEAR | (pending) | -
+
+INSTANT row lines (branch, word for word):
+
+INSTANTREL row lines (branch, word for word):
