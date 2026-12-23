@@ -1,0 +1,12 @@
+== Archaeopteryx F (qMin 5000) empty 81.14 -> 82.92 (+1.78, 2.2%) sized 81 kgByClass {'fittings': 0.15, 'tail': 0.08, 'wing': 0, 'fuselage': 1.56}
+  rounds (k, under, certMs, unconv, mapped, hit) [(0, 67, 65378, 0, 67, 67), (1, 54, 125162, 0, 81, 81), (2, 12, 122730, 0, 81, 81), (3, 10, 142953, 0, 81, 81), (4, 9, 132675, 0, 81, 81), (5, 8, 137646, 0, None, None)]
+  stillUnder 8 atCap []
+  destroy BROKE AT 6.08 g -> BROKE AT 6.08 g
+== Archaeopteryx F, qMin 0 (local) empty 81.14 -> 82.92 (+1.78, 2.2%) sized 81 kgByClass {'fittings': 0.15, 'tail': 0.08, 'wing': 0, 'fuselage': 1.56}
+  rounds (k, under, certMs, unconv, mapped, hit) [(0, 67, 67786, 0, 67, 67), (1, 54, 123223, 0, 81, 81), (2, 12, 122417, 0, 81, 81), (3, 10, 127975, 0, 81, 81), (4, 9, 135854, 0, 81, 81), (5, 8, 126933, 0, None, None)]
+  stillUnder 8 atCap []
+  destroy BROKE AT 6.08 g -> BROKE AT 6.08 g
+== LS4 F empty 219.27 -> 244.36 (+25.09, 11.4%) sized 141 kgByClass {'fittings': 5.75, 'tail': 0.64, 'wing': 18.48, 'fuselage': 0}
+  rounds (k, under, certMs, unconv, mapped, hit) [(0, 112, 117957, 0, 112, 112), (1, 77, 129575, 1, 133, 133), (2, 58, 142981, 1, 141, 141), (3, 39, 134154, 0, 141, 141), (4, 25, 114460, 0, 141, 141), (5, 25, 130993, 1, None, None)]
+  stillUnder 25 atCap [['VX-S6TR', 'fittings', 1.79, 'elevUpDuR'], ['VX-S6TL', 'fittings', 1.79, 'elevUpDuR'], ['VX-TPB', 'fittings', 1.29, 'elevUpDuL'], ['VX-TPB', 'fittings', 1.29, 'elevUpDuL'], ['HF-S6TL', 'fittings', 1.08, 'elevUpDuL'], ['HF-S6TR', 'fittings', 1.08, 'elevUpDuL'], ['VX-TPT', 'fittings', 1.06, 'elevUpDuR'], ['VX-TPT', 'fittings', 1.06, 'elevUpDuR']]
+  destroy BROKE AT 3.37 g -> BROKE AT 7.06 g

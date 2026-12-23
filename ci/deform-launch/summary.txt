@@ -1,3 +1,66 @@
-INTERIM (re-run in progress on F = b94549179b, B = 68ffa3a9a6).
-old_25f9e55a83/ = THE OLD RUN, on the REVERTED commit 25f9e55a83 (it carried both the old hook cases and a duplicate CS-22 set: hookSideR and tow581* appear
-together there). Kept as it was; its DONE (a47ccd8) is WITHDRAWN.
+DONE deform-launch: runs yes; nose bay r B 2.31 / F 2.31 (members 44/45, compression under DROP on both; no hook case governs S0-S1 compression); movers (launch cases only) Archaeopteryx, LS4 - but EVERY one of the 100 fleet certificates changes F vs B, because F carries a master merge (46f896761 = a813c63574); Archaeopteryx +1.78 kg with the floor / +1.78 kg without (identical map: the floor costs nothing); LS4 +25.09 kg; cert time x0.95 (Archaeopteryx x0.96, LS4 x0.94).
+
+old_25f9e55a83/ = THE OLD RUN, on the REVERTED commit 25f9e55a83 (it carried both the old hook cases and a duplicate CS-22 set: hookSideR and tow581* together).
+Kept as it was. Its DONE (a47ccd8) is WITHDRAWN.
+
+Sides: F = origin/claude/deform-sizing-wip b94549179be01328293a1bda831f39caa3b15423 (build 50a81d4211ad, GEN_CERT_V 9); B = 68ffa3a9a6 (build 4270130b0e20, V 8).
+Both built, uncommitted. F = 5dc4e9eb7 (CS-22 hook) + 46f896761 (merge of origin/master a813c63574) + b94549179 (the nose rule).
+
+!! THE WEAK LINK: no card sets params.towLineN (no build in the repo has it; GEN_RULES.towLine does not exist), so both sides use the sim's fall-backs:
+   aerotow 6 kN, winch 1.6 x the weight. Archaeopteryx (Wmax 1629.9 N):
+     B (old cases): aerotow 1.3 x 6000 = 7.80 kN; winch 1.2 x 1.6 W = 3.13 kN.
+     F: Qnom aerotow = max(1.3 W 2.12, 500 daN, weak link 6.0) = 6.00 kN; winch = max(1.2 x 5.0, 1.6 W 2.61) = 6.00 kN.
+   So "the card's 1.6 kN weak link" / "the old hook cases at 2.08 kN" are not what the code applies. 1.6 is the winch factor on the weight; the aerotow link is 6 kN.
+   LS4 (Wmax 4603.5 N): B 7.80 / 8.84 kN; F 6.00 / 7.37 kN.
+
+1) RUNS: genCertify on F, no throw; unconv none on both gliders.
+   Archaeopteryx: 62 cases (B 60). Launch cases: hookAhead, hookUp, hookDown, hookSideR, hookSideL, winch0, winch25, winch50, winch75, hook585.
+     One hook: TOWH (node 131, refs.towHook), the line spread on TOWH + 2 MST nodes (within 0.3 m). Not a sailplane: spec.category is undefined.
+     B's names: hookAhead/Up/Down/SideR/SideL, winch30/60/75 (no hook585).
+   LS4: 54 cases (B 52). The same 10 names, one hook: TOWH (node 106). The ENGL nose is gone (b94549179's rule: a nose only without refs.towHook).
+   Cert time F vs B (all four certificates ran at once): Archaeopteryx 67.0 / 69.5 s (x0.96), LS4 92.8 / 99.2 s (x0.94).
+2) THE NOSE BAY (out/part2.txt; r = ask / physics ceiling, _size_probe's ratios):
+   Archaeopteryx S0-S1 (42-51): identical B -> F, except 44/45's Ft 0.589 -> 0.534 kN. On B its tension was governed by hookSideR (the old 7.8 kN line);
+     on F by dropNoseUp.
+     r: 44/45 2.312 (Fc 1.046 kN vs Euler ceiling 0.35, drop); 46/47 2.143 (Fc 0.885, drop); 48/49 2.140; 42/43 1.427; 50/51 1.164.
+     No launch case governs any S0-S1 compression on either side.
+   Archaeopteryx hook attachment (TOWH-S2*, TOWH-MST, MST-S2/S3, ...): every r <= 0.32 on both sides. F's hook585 now governs the tension of TOWH-S2B and MST-S2/S3
+     (e.g. TOWH-S2B 1.204 -> 1.161 kN; MST-S3B 0.83 -> 0.76).
+   LS4 S0-S1: identical, except 46/47 Ft 2.504 -> 2.152 (flown). r <= 0.267.
+     Hook members TOWH-S2B: Fc 0.642 -> 3.242 kN (hook585); r 0.20 -> 0.19.
+3) WHO MOVES (fleet.txt + out/launch_only.txt): 100 plane_lists files certified on F (the B census is the old run's: B is unchanged).
+   F vs B: ALL 100 MOVE. The master merge in F changes the certificate fleet-wide: e.g. the PA-18 floats' WF-WF 57.9 -> 8.9 kN, the touring proto's S6TL-TPB
+     6.4 -> 15.5 kN, Christen Eagle's WR-WR 12.8 -> 10.5. The launch cases are not the cause.
+   Isolating the launch cases:
+     Only 2 builds have launch cases on F (hook / winch case names present): the Archaeopteryx and the LS4. No other build has refs.towHook, and no sailplane lacks
+       one, so the block does not run for them.
+     F vs a local copy of F with the hook block OFF (flight_core_nohook.js, untracked; certdump2.js):
+       Archaeopteryx: 24 Ft / 18 Fc members move, all increases. Max |dFt| TOWH-S2BL 678, 0.208 -> 1.161 kN (hook585); max |dFc| S1BL-S2BR 60, 0.790 -> 1.734 kN (hookSideR).
+         Also S1B-S2B 52/53 Fc 1.15 -> 1.96. S0-S1 not touched.
+       LS4: 4 members (TOWH-S2B/T): max |dFt| TOWH-S2BL 474, 0.299 -> 6.654 kN (hook585).
+   1 row has no file on either side: builds/cessna172r_floats_2026-11-08.json.
+4) SIZING ON F (--cap=8 --rounds=5; out/sz4_*, part45.txt). Final r from the probe's own map (a local copy _size_probe_map.js dumps it), read by memr.js (out/part4_bay.txt).
+   Archaeopteryx: empty 81.14 -> 82.92 kg (+1.78, +2.2 %), 81 members sized.
+     By class: fuselage +1.56, fittings +0.15, tail +0.08.
+     Under-counts per round: 67 / 54 / 12 / 10 / 9 / 8. stillUnder 8, atCap none. destroy BROKE AT 6.08 -> 6.08 g.
+       (B's unsized destroy was 6.17; the 6.08 here is F's merge.)
+     Nose bay final r (all governed by drop): 44/45 x2.91 -> 0.999; 46/47 x2.45 -> 0.964; 50/51 x1.16 -> 0.943; 48/49 x2.14 -> 0.838; 42/43 x1.43 -> 0.734.
+   LS4: empty 219.27 -> 244.36 kg (+25.09, +11.4 %), 141 members sized.
+     By class: wing +18.48, fittings +5.75, tail +0.64.
+     Under-counts per round: 112 / 77 / 58 / 39 / 25 / 25. stillUnder 25. unconv 1 in rounds 1, 2 and 5.
+     atCap (x8) 8: VX-S6T L/R 1.79, VX-TPB x2 1.29, HF-S6T L/R 1.08, VX-TPT x2 1.06 (elevUpDu*).
+     destroy BROKE AT 3.37 -> 7.06 g. Nose bay all unsized (r <= 0.27), hook members r <= 0.20.
+5) THE 500 daN FLOOR (Archaeopteryx; local core copy with GEN_CERT.launch.qMin = 0, local_edits.diff; _size_probe_q0_map.js):
+   The sized map is BYTE-IDENTICAL to F's (qMin 5000): +1.78 kg, fuselage +1.56 / fittings +0.15 / tail +0.08, the same 81 members, the same rounds, the same
+   destroy, the same nose bay r.
+   Why: without the floor, aerotow Qnom = max(1.3 W 2.12, weak link 6.0) = 6.0 kN, the same as with it; the winch drops 6.0 -> 2.61 kN. No member the winch
+   governs is past its ceiling either way.
+6) WHY THE OLD HOOK CASES DID NOT SIZE THE BAY: on B no hook case's ask on 44-49 exceeded its ceiling.
+   - The only S0-S1 quantity an old hook case governed is 44/45's TENSION: 0.589 kN (hookSideR) vs a 7.29 / 8.65 kN ceiling, rt 0.13.
+   - Their compression (r 2.14-2.31) comes from DROP (Euler ceilings of 0.29-0.35 kN). That IS past the ceiling, so sizing does grow them (here x2.1-x2.9),
+     but through the drop case, not the line.
+   - Also the old line was 7.8 kN (1.3 x the 6 kN fall-back), not 2.08 kN.
+   - For the game's car-tow break (beam 46 at ~1 kN of line): the certificate's line pulls at TOWH (spread to the mast), which loads S1-S2 and the mast, not
+     S0-S1. If the game's car tow pulls at the nose, no case covers that load path.
+Local, never committed: tools/flight_core_q0.js, _size_probe_q0(_map).js, _size_probe_map.js, flight_core_nohook.js in /workspace/wt/lb (local_edits.diff holds the q0 lines).
+Files: launch.js, certdump.js / certdump2.js, cmp3.py, memr.js; out/ (l12_*, part2.txt, part45.txt, part4_bay.txt, launch_only.txt, maps, cd_lb, cd_nohook).

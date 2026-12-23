@@ -7,7 +7,7 @@ def load(d):
             l = l.strip()
             if l: r = json.loads(l); R[r['file']] = r
     return R
-F, B = load('out/cd_lf'), load('out/cd_sz')
+F, B = load('out/cd_lb'), load('old_25f9e55a83/out/cd_sz')   # B = 68ffa3a9a6, unchanged: its census from the old run is reused
 def arr(s):
     b = base64.b64decode(s); return list(struct.unpack('<%dd' % (len(b) // 8), b))
 movers, same, errs, missing = [], [], [], []

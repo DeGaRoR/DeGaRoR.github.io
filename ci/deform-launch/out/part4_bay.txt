@@ -1,0 +1,26 @@
+== archaeo
+  44 S0TL-S1TL opening map x2.91 r 0.999 (rt 0.054 rc 0.999 euler False ) Ft 0.73 Fc 1.65 drop drop
+  45 S0TR-S1TR opening map x2.91 r 0.999 (rt 0.046 rc 0.999 euler False ) Ft 0.73 Fc 1.65 drop drop
+  46 S0TL-S1BL None map x2.45 r 0.964 (rt 0.203 rc 0.964 euler False ) Ft 3.91 Fc 1.12 drop drop
+  47 S0TR-S1BR None map x2.45 r 0.964 (rt 0.203 rc 0.964 euler False ) Ft 3.91 Fc 1.12 drop drop
+  50 S0BL-S1BR None map x1.16 r 0.943 (rt 0.039 rc 0.943 euler False ) Ft 0.36 Fc 0.24 drop gNoseSideR
+  51 S0BR-S1BL None map x1.16 r 0.943 (rt 0.039 rc 0.943 euler False ) Ft 0.36 Fc 0.24 drop gNoseSideR
+  48 S0TL-S1TR opening map x2.14 r 0.838 (rt 0.049 rc 0.838 euler False ) Ft 0.54 Fc 0.62 drop drop
+  49 S0TR-S1TL opening map x2.14 r 0.838 (rt 0.049 rc 0.838 euler False ) Ft 0.54 Fc 0.62 drop drop
+  42 S0BL-S1BL None map x1.43 r 0.734 (rt 0.04 rc 0.734 euler False ) Ft 0.45 Fc 0.36 drop dropNoseUp
+  43 S0BR-S1BR None map x1.43 r 0.734 (rt 0.04 rc 0.734 euler False ) Ft 0.45 Fc 0.36 drop dropNoseUp
+== ls4
+  44 S0TL-S1TL opening map x1.00 r 0.269 (rt 0.162 rc 0.269 euler False ) Ft 3.44 Fc 9.3 dropLevel impactNoseL
+  45 S0TR-S1TR opening map x1.00 r 0.269 (rt 0.167 rc 0.269 euler False ) Ft 3.44 Fc 9.3 dropLevel impactNoseL
+  46 S0TL-S1BL None map x1.00 r 0.246 (rt 0.083 rc 0.246 euler False ) Ft 2.66 Fc 7.88 flown impactNoseL
+  47 S0TR-S1BR None map x1.00 r 0.23 (rt 0.078 rc 0.23 euler False ) Ft 2.66 Fc 7.88 flown impactNoseL
+  474 TOWH-S2BL None map x1.00 r 0.201 (rt 0.201 rc 0.098 euler False ) Ft 7.01 Fc 3.41 hook585 hook585
+  475 TOWH-S2BR None map x1.00 r 0.19 (rt 0.19 rc 0.092 euler False ) Ft 7.01 Fc 3.41 hook585 hook585
+  48 S0TL-S1TR opening map x1.00 r 0.149 (rt 0.149 rc 0.089 euler False ) Ft 3 Fc 3.06 dropLevel impactNoseL
+  477 TOWH-S2TR None map x1.00 r 0.145 (rt 0.145 rc 0.053 euler False ) Ft 5.24 Fc 1.91 hook585 hook585
+  42 S0BL-S1BL None map x1.00 r 0.144 (rt 0.053 rc 0.144 euler False ) Ft 1.68 Fc 4.55 dropOne impactNoseR
+  476 TOWH-S2TL None map x1.00 r 0.139 (rt 0.139 rc 0.051 euler False ) Ft 5.24 Fc 1.91 hook585 hook585
+  43 S0BR-S1BR None map x1.00 r 0.131 (rt 0.049 rc 0.131 euler False ) Ft 1.68 Fc 4.55 dropOne impactNoseR
+  49 S0TR-S1TL opening map x1.00 r 0.123 (rt 0.123 rc 0.089 euler False ) Ft 3 Fc 3.06 dropLevel impactNoseL
+  50 S0BL-S1BR None map x1.00 r 0.084 (rt 0.057 rc 0.084 euler False ) Ft 1.8 Fc 2.63 flown impactNoseR
+  51 S0BR-S1BL None map x1.00 r 0.075 (rt 0.051 rc 0.075 euler False ) Ft 1.8 Fc 2.63 flown impactNoseR

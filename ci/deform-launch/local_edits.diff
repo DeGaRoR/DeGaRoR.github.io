@@ -6,3 +6,9 @@
 < const T = __dirname, C = require(path.join(T, 'flight_core.js')), LB = require(path.join(T, '_load_build.js'));
 ---
 > const T = __dirname, C = require(path.join(T, 'flight_core_q0.js')), LB = require(path.join(T, '_load_build.js'));
+61347c61347
+<     if (roots.length) {
+---
+>     if (false && roots.length) {   // deform-launch LOCAL: the launch hook block OFF
+80a81
+>     { const MO = opt('mapout', ''); if (MO) fs.writeFileSync(MO, JSON.stringify(map)); }   // deform-launch LOCAL: dump the final map
