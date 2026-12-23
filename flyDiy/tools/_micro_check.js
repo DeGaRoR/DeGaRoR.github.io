@@ -54,15 +54,20 @@ const world = J => IN.islandWorld('jolene', { premises: JSON.stringify(J) });
   //  tw_ski 0.2 -> 0.55, w2 0.4 -> 0.6, w15 0.25 -> 0.6, and six strips new to the list: w9 0.45, w14 0.25, w20 0.05, w21 0.4, w22 0.4, w23
   //  0.25. HOME stays off it: the save has 0.05 there, the user, 10 Dec via A0: 'Leave the home runway flat' (scenery_ship_afb39.json). w22
   //  Long Lake is WATER (surface 4): its bumps are in the record and none is built - so the published list is the record's less the water strips)
+  // (RE-PINNED 23 Dec for map rev 40, AFB41 fb89ce466 - the user's Jolene AFB (41) save, fixtures/scenery_user_jolene_afb41.json, value for
+  //  value: one strip new to the list, w24 Deer's Bar 0.75 (the save's 'strip 29', grass, 247.5 x 5 m, micro chaos 0.75 seed 469; the name the
+  //  user gave it 14 Dec, scenery_ship_afb41.json fieldPatches.w24). Deliberately bumpy, the user's own number, like 02/20's lane and the AFB
+  //  (30) re-pin: the list grows by one, nothing else moves. A0's ruling via REDS, 23 Dec: the owner re-pins - GATE MICRO had been red since
+  //  rev 40 landed because the want lacked it. Not flown for vetting yet: like w11-w13 in the AFB (23) re-pin, the user's number stands)
   const VET = { w1: 0.6, w2: 0.6, w3: 0.2, w4: 0.2, w5: 0.4, w6: 0.8, w7: 0.4, w8: 0.6, mn_strip: 0.4, nv_strip: 0.4, tw_ski: 0.55, mt_strip: 0.2, xw_rough: 0.55,
                 w11: 0.45, w12: 0.49, w13: 0.39, w15: 0.6, w16: 0.67, w17: 0.64, w18: 0.7,
-                w9: 0.45, w14: 0.25, w20: 0.05, w21: 0.4, w22: 0.4, w23: 0.25 }, WET = ['w22'];   // (+ w15 Plateau Wild Strip: the user's AFB (24) export; RE-PINNED 1 Dec - the user's AFB (30) export, merged on (24): 'give them all various bumpiness, the larger and longer ones being the least bumpy, the shorter, narrower ones being less [read: more] bumpy' - the new unpaved strips graded by size, scenery_ship_afb19.json fieldPatchesWhyMerge30)
+                w9: 0.45, w14: 0.25, w20: 0.05, w21: 0.4, w22: 0.4, w23: 0.25, w24: 0.75 }, WET = ['w22'];   // (+ w15 Plateau Wild Strip: the user's AFB (24) export; RE-PINNED 1 Dec - the user's AFB (30) export, merged on (24): 'give them all various bumpiness, the larger and longer ones being the least bumpy, the shorter, narrower ones being less [read: more] bumpy' - the new unpaved strips graded by size, scenery_ship_afb19.json fieldPatchesWhyMerge30)
   const recs = FIX.layers.runways.filter(r => r.micro).map(r => r.id + ':' + r.micro.chaos).sort().join(', ');
   world(FIX); const pub = [...SM.live.values()].flat().map(s => s.id).sort().join(', ');
   // (the pairs sorted as the record's are - 'w11:0.4' sorts before 'w1:0.6' as text, as w11 before w1 never does by id)
   const want = Object.keys(VET).map(k => k + ':' + VET[k]).sort().join(', ');
   const wet = FIX.layers.runways.filter(r => r.micro && +r.surface === 4).map(r => r.id).sort().join(', ');
-  verdict(recs === want && wet === WET.join(', ') && pub === Object.keys(VET).filter(k => !WET.includes(k)).sort().join(', '), `Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: ${recs || 'none'} in the record (want ${want}), ${pub || 'none'} published, none on the water (${wet || 'none'}); the mine strip and the rest flat`);
+  verdict(recs === want && wet === WET.join(', ') && pub === Object.keys(VET).filter(k => !WET.includes(k)).sort().join(', '), `Jolene as shipped is bumpy at the user's marks (the AFB (39) save, + w24 from AFB (41)) only: ${recs || 'none'} in the record (want ${want}), ${pub || 'none'} published, none on the water (${wet || 'none'}); the mine strip and the rest flat`);
 }
 const FIX0 = JSON.parse(JSON.stringify(FIX)); for (const r of FIX0.layers.runways) delete r.micro;
 const withMicro = (id, micro) => { const J = JSON.parse(JSON.stringify(FIX0)); const r = J.layers.runways.find(q => q.id === id); r.micro = micro; return J; };
