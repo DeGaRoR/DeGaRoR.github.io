@@ -1,0 +1,8 @@
+RUNNING a0-hp3b-bw1
+BOOTLIFT (not run yet)
+HWCOV (not run yet)
+BOOT (not run yet)
+COVERBOOT (not run yet)
+GARAGEFIRST (not run yet)
+
+totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 5 of 5
