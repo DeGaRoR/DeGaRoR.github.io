@@ -728,3 +728,7 @@
 [run_gates] 55/87 jobs done · running JOINPARITY 479 s, AIDS 7 s
 [run_gates] 55/87 jobs done · running JOINPARITY 510 s, AIDS 37 s
 [run_gates] 55/87 jobs done · running JOINPARITY 540 s, AIDS 67 s
+[run_gates] 56/87 jobs done · running AIDS 97 s, MISSIONS 14 s
+[run_gates] 57/87 jobs done · running AIDS 127 s, LIVERYSET 18 s
+[run_gates] 57/87 jobs done · running AIDS 157 s, LIVERYSET 48 s
+[run_gates] 58/87 jobs done · running LIVERYSET 78 s, QSCUT 3 s
