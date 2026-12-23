@@ -1,6 +1,6 @@
-2026-12-23T15:27:33Z
-RUNNING: pl-aero-g1: rerun batch 08 of 10 since 15:05Z (376 of 456 read: 313 PASS, 54 FAIL, 9 NO VERDICT; pushed 5f74ba14c; RWYTREES added to the rerun-alone list; 2 chrome children OOM-killed 15:11Z/15:17Z during batch 08 - will be read as NO VERDICT where they hit) | DONE since: gliders-prop11 211c8d133 (6 flights, each breaks one tail fitting member), gliders-board2 f7a53b02f, gliders-prop10 f08644d61, gliders-prop9 4c788ba39, gliders-prop8 16e58055b, gliders-prop7 776eb4868, reds-ws576-1 2e89abf1d, gliders-prop6 3ae0d672e | DROPPED at their owners' word: ws550-1, heat-impact-6 | ON HELPERS: reds-ws576-2 (A0 REDS; since 14:28Z) | IDLE SLOT here for light jobs (memory-gated)
-QUEUE PLACES: 1 reds-ws576-2 (helper) / 2 pl-aero-g1 rest (here) / 3 heads-3 (after pl-aero-g1; A = 5f5348da0) / 4 cards-a4 rerun DERIVED,OPENORDER (after heads-3)
+2026-12-23T15:41:35Z
+RUNNING: pl-aero-g1: rerun batch 09 of 10 (the last) since 15:32Z (416 of 456 read: 348 PASS, 56 FAIL, 12 NO VERDICT; pushed 7ed1ce096); then 12 gates rerun alone | DONE since: reds-ws576-2 bce8f2438 (helper; END 0; ARCHETYPES on gameT: FAIL (3), FAIL (3), FAIL (4), PASS - 10 FAIL rows, no crash rows), gliders-prop11 211c8d133, gliders-board2 f7a53b02f, gliders-prop10 f08644d61, gliders-prop9 4c788ba39, gliders-prop8 16e58055b, gliders-prop7 776eb4868, reds-ws576-1 2e89abf1d | DROPPED at their owners' word: ws550-1, heat-impact-6 | ON HELPERS: none | IDLE SLOT here for light jobs (memory-gated)
+QUEUE PLACES: 1 pl-aero-g1 rest (here) / 2 heads-3 (after pl-aero-g1; A = 5f5348da0) / 3 cards-a4 rerun DERIVED,OPENORDER (after heads-3)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
