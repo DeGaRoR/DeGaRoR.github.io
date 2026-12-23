@@ -1,1 +1,1 @@
-core.txt (partial, 2026-12-23T20:22:01Z): verdicts so far, from each gate's own GATE line; FAILROW lines word for word
+core.txt (partial, 2026-12-23T21:22:03Z): verdicts so far, from each gate's own GATE line; FAILROW lines word for word
