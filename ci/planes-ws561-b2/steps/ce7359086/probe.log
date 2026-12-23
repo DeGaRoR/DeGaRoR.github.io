@@ -1,0 +1,30 @@
+CARD rows: wgDx 0.5 hangAt 0.86 s1AxZ -0.06 s1Z 1.13 s2Z 0.45 pilotLen 0.52
+DEF mass 236.28 kg  xCG 0.981 yCG 0.413
+LOW node 99 TW       x -0.199 y -0.813 z 0.000
+LOW node 98 AXLEC    x 1.361 y -0.680 z 0.000
+LOW node 4 S1BL     x 0.620 y -0.020 z -0.360
+LOW node 5 S1BR     x 0.620 y -0.020 z 0.360
+LOW node 8 S2BL     x 1.400 y -0.020 z -0.360
+LOW node 9 S2BR     x 1.400 y -0.020 z 0.360
+LOW node 0 S0BL     x 0.000 y 0.000 z -0.331
+LOW node 1 S0BR     x 0.000 y 0.000 z 0.331
+LOW node 12 S3BL     x 1.922 y 0.035 z -0.295
+LOW node 13 S3BR     x 1.922 y 0.035 z 0.295
+LOW node 16 S4BL     x 2.443 y 0.090 z -0.230
+LOW node 17 S4BR     x 2.443 y 0.090 z 0.230
+GEN xLEmac 0.0945285714285714 cBar 0.9128050176345255
+LEVER wheel-CG 0.380 m  wheel-CG height 1.093 m  nose wheel-CG 1.180 m
+MASS S1BL     47.51 kg at x 0.620 y -0.020
+MASS S1BR     47.51 kg at x 0.620 y -0.020
+MASS CGE      31.80 kg at x 1.510 y 0.450
+MASS S1TL     4.11 kg at x 0.620 y 1.000
+MASS S1TR     4.11 kg at x 0.620 y 1.000
+MASS WF       4.03 kg at x 0.273 y 1.136
+MASS WF       4.03 kg at x 0.273 y 1.136
+MASS WR       4.03 kg at x 0.868 y 1.125
+MASS WR       4.03 kg at x 0.868 y 1.125
+MASS S2BL     3.82 kg at x 1.400 y -0.020
+MASS S2BR     3.82 kg at x 1.400 y -0.020
+MASS ENGL     3.73 kg at x 1.700 y 0.450
+MASS ENGR     3.73 kg at x 1.700 y 0.450
+MASS WF       3.35 kg at x 0.273 y 1.171
