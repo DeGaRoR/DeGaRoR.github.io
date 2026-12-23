@@ -1,1 +1,33 @@
-/tmp/claude-0/s/107926742082/scratchpad/drivep.sh: line 7: /usr/bin/time: No such file or directory
+[run_gates] 0/8 jobs done · running PAVEXACT 30 s, UISMOKE 30 s
+[run_gates] 0/8 jobs done · running PAVEXACT 60 s, UISMOKE 60 s
+[run_gates] 0/8 jobs done · running PAVEXACT 90 s, UISMOKE 90 s
+[run_gates] 0/8 jobs done · running PAVEXACT 120 s, UISMOKE 120 s
+[run_gates] 0/8 jobs done · running PAVEXACT 150 s, UISMOKE 150 s
+[run_gates] 1/8 jobs done · running PAVEXACT 180 s, MIRROWN 4 s
+[run_gates] 4/8 jobs done · running PAVEXACT 210 s, PAVEMENT 11 s
+[run_gates] 6/8 jobs done · running PAVEXACT 240 s
+[run_gates] 6/8 jobs done · running PAVEXACT 270 s
+[run_gates] 6/8 jobs done · running PAVEXACT 300 s
+[run_gates] 6/8 jobs done · running PAVEXACT 330 s
+[run_gates] 6/8 jobs done · running PAVEXACT 360 s
+[run_gates] 6/8 jobs done · running PAVEXACT 390 s
+[run_gates] 6/8 jobs done · running PAVEXACT 420 s
+[run_gates] 6/8 jobs done · running PAVEXACT 450 s
+[run_gates] 6/8 jobs done · running PAVEXACT 480 s
+[run_gates] 6/8 jobs done · running PAVEXACT 510 s
+[run_gates] 6/8 jobs done · running PAVEXACT 540 s
+[run_gates] 6/8 jobs done · running PAVEXACT 570 s
+[run_gates] 6/8 jobs done · running PAVEXACT 600 s
+[run_gates] 7/8 jobs done · running FRAMECOST 21 s
+[run_gates] 7/8 jobs done · running FRAMECOST 51 s
+[run_gates] 7/8 jobs done · running FRAMECOST 81 s
+[run_gates] 7/8 jobs done · running FRAMECOST 111 s
+[run_gates] 7/8 jobs done · running FRAMECOST 141 s
+[run_gates] 7/8 jobs done · running FRAMECOST 171 s
+[run_gates] 7/8 jobs done · running FRAMECOST 201 s
+[run_gates] 7/8 jobs done · running FRAMECOST 231 s
+[run_gates] 7/8 jobs done · running FRAMECOST 261 s
+[run_gates] 7/8 jobs done · running FRAMECOST 291 s
+[run_gates] 7/8 jobs done · running FRAMECOST 321 s
+[run_gates] 7/8 jobs done · running FRAMECOST 351 s
+[run_gates] 7/8 jobs done · running FRAMECOST 381 s
