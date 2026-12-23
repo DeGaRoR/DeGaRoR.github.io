@@ -1,2 +1,22 @@
-PARTIAL deform-sizecore: (1) F build exit 0; (2) GATE SIZECORE: FAIL (1), exit 1; (3) F: PASS 4 / FAIL 1 (REALBAND), M running; (4) pending
-(2) its FAIL row: FAIL C buildGen applies it: {"kg":{"fittings":0,"tail":0.02,"wing":0,"fuselage":0.67,"total":0.69}}
+FAIL deform-sizecore: step (2) GATE SIZECORE: FAIL (1) and step (4) size_cards --check exit 1 (SIZING FAIL 20); steps (1) and (3) ran
+(1) F build (node flyDiy/tools/build.js, repo root): exit 0 (build_F.log). M build: exit 0 (build_M.log).
+(2) F, repo root: node flyDiy/tools/_size_core_check.js -> "GATE SIZECORE: FAIL (1)", exit 1. Its FAIL row: FAIL C buildGen applies it: {"kg":{"fittings":0,"tail":0.02,"wing":0,"fuselage":0.67,"total":0.69}}
+(3) F (flyDiy/, --jobs=2 --verbose, SAILPLANE,DMGCERT,DMGCERTCOST,REALBAND,COMMITHYGIENE): PASS 4 / FAIL 1 (REALBAND) / NO VERDICT 0. M: PASS 5 / FAIL 0 / NO VERDICT 0.
+    CAGEJOIN and TAILCAP: NOT FOUND. Neither is a run_gates id on F or M (grep "id: '<X>'" in tools/run_gates.js: 0 on both). WORKER-4's nearest names: tools/_cage_join.js (a tool, not a row); ids CAGEFIT, JOIN, JOINPARITY, TAILSKIN, TAILWHEEL. None was run in their place; the owner chooses.
+(4) F (flyDiy/): node tools/size_cards.js --check -> exit 1, last line "SIZING FAIL 20". It prints 1 PASS ("ls4_2026-11 unsized (USER 23 Dec: unsized until its tail fittings are redesigned ...)") and 20 FAIL, every one "no spec.sizing (tools/size_cards.js --from)". Its last lines:
+    FAIL lazair_2026-12-04                        no spec.sizing (tools/size_cards.js --from)
+    FAIL minimax_2026-12-04                       no spec.sizing (tools/size_cards.js --from)
+    FAIL pa28_cherokee_2026-12-04                 no spec.sizing (tools/size_cards.js --from)
+    FAIL pipistrel_starter_2026-12-04             no spec.sizing (tools/size_cards.js --from)
+    FAIL risen_2026-12-04                         no spec.sizing (tools/size_cards.js --from)
+    FAIL spitfire_wip_2026-12-04                  no spec.sizing (tools/size_cards.js --from)
+    PASS ls4_2026-11                              unsized (USER 23 Dec: unsized until its tail fittings are redesigned (VX-S6T, VX-TPB, HF-S6T, VX-TPT at x8 under elevUpDu))
+    SIZING FAIL 20
+
+F-vs-M RED TABLE (rows word for word; whitespace collapsed):
+ REALBAND, F only (M: GATE REALBAND: PASS):
+   FAIL etrainer moved, the core changed (3fce445188586285 -> 711af88abcfbd50f): empty 419.626 -> 411.051; min mass 489.626 -> 481.051; typ mass 499.626 -> 491.051
+   FAIL ls4 moved, the core changed (3fce445188586285 -> 711af88abcfbd50f): empty 231.706 -> 219.269; min mass 471.706 -> 459.269; min Vs 76.5164 -> 75.5274; min cgMAC 26.611 -> 25.7352; min sm 34.2046 -> 35.2244; typ mass 481.706 -> 469.269; typ Vs 77.3233 -> 76.3452; typ cgMAC 24.7638 -> 23.8576; typ sm 36.4072 -> 37.4667; mtow cgMAC 20.7637 -> 18.8046; mtow sm 41.9079 -> 44.5058
+ on both: none.   M only: none.
+
+F = 5b9fca106604b2cd4429d24f2dc6a8a626b59928 (rev-parse 5b9fca106604b2cd4429d24f2dc6a8a626b59928); M = 099066c8f57582858efb8130f9151e255a528e32 (rev-parse 099066c8f57582858efb8130f9151e255a528e32). Builds not committed. All steps alone on the machine; the gates ran F then M.

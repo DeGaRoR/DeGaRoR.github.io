@@ -1,2 +1,4 @@
 (2) F | node flyDiy/tools/_size_core_check.js (repo root) | exit 1 | 2026-12-23T20:03:18Z | 2026-12-23T20:03:45Z
 (3) F | node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=SAILPLANE,DMGCERT,DMGCERTCOST,REALBAND,COMMITHYGIENE (flyDiy/) | exit 1 | 2026-12-23T20:03:56Z | 2026-12-23T20:20:30Z
+(3) M | node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=SAILPLANE,DMGCERT,DMGCERTCOST,REALBAND,COMMITHYGIENE (flyDiy/) | exit 0 | 2026-12-23T20:20:30Z | 2026-12-23T20:36:40Z
+(4) F | node tools/size_cards.js --check (flyDiy/) | exit 1 | 2026-12-23T20:36:58Z | 2026-12-23T20:36:58Z
