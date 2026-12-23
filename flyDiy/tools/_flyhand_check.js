@@ -121,6 +121,15 @@ async function load(o) {
       if (set) return; set = true;
       installIDB(P);
       for (const [k, v] of Object.entries(o.session || {})) P.win.sessionStorage.setItem(k, v);
+      // THE BEACON'S MIRROR AT REST FOR THE CAPTURE (harness only): it turns with the page's clock (_cage_light.js driveRotor) and
+      // a snapshot bakes whatever angle it had - two captures of one build differ there and nowhere else (pl-fly-2's census:
+      // liRotor_beacon, 1 object of 697). snapshotAt's first act is CAGE_UI.sliceFlush: the rotors are put at rest right after
+      // it, on every page and arm alike, so the digests compare the build (GATE DERIVED and _draw_hash_probe.js do the same)
+      let ui;
+      Object.defineProperty(P.win, 'CAGE_UI', { configurable: true, enumerable: true, get: () => ui, set: v => { ui = v;
+        if (v && typeof v.sliceFlush === 'function' && !v.__fhRotor) { const f0 = v.sliceFlush; v.__fhRotor = true;
+          v.sliceFlush = function () { const r = f0.apply(this, arguments); const S = P.win.CAGE_UI_SCENE;
+            if (S && S.traverse) S.traverse(o => { if (/^liRotor/.test(o.name || '')) { o.rotation.set(0, 0, 0); o.updateMatrix(); } }); return r; }; } } });
       let cur;
       Object.defineProperty(P.win, 'CAGE_VISUAL', { configurable: true, enumerable: true, get: () => cur,
         set: v => { cur = v; if (v && v.cage) vis.push([digest(v), Math.round(P.clock.t)]); } });
