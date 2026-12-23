@@ -12,3 +12,4 @@ branch HEAD 15a723aa3f0ee803231fc16e8a29c91a5db495ad (want 15a723aa3f0ee803231fc
 base HEAD 7187fb26cceecf366ec325eaeb5ec5a49afb3424 (want 7187fb26cceecf366ec325eaeb5ec5a49afb3424), checked
 base build exit 0 (build b35399d85536)
 out: claude/ci-results-pl-fly-4 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+base exit 1
