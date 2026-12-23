@@ -1,1 +1,1 @@
-RUNNING reds-r47-c: 0 GATE lines so far; last: [run_gates] 22/39 jobs done · running DERIVED/8 1379 s, DERIVED/10 344 s
+RUNNING reds-r47-c: 0 GATE lines so far; last: [run_gates] 30/39 jobs done · running DERIVED/17 528 s, JOINPARITY 129 s
