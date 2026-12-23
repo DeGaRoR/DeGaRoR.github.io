@@ -1,0 +1,11 @@
+tail-root nodes (tail ends of the added members): HF#71 HR#76 HB#81 HF#86 HR#91 HB#96 VF#102 VR#103 VX#104 VX#105
+  HF#71  R0: 10 members, min angle 0.0 deg (HF-HF / HF-HF), k min/trace 2.16e-1  |  R1: 12 members, min angle 0.0 deg (HF-HF / HF-HF), k min/trace 2.20e-1
+  HR#76  R0: 10 members, min angle 0.0 deg (HR-HR / HR-HR), k min/trace 6.40e-2  |  R1: 12 members, min angle 0.0 deg (HR-HR / HR-HR), k min/trace 6.64e-2
+  HB#81  R0: 10 members, min angle 0.0 deg (HB-HB / HB-HB), k min/trace 1.73e-1  |  R1: 12 members, min angle 0.0 deg (HB-HB / HB-HB), k min/trace 1.74e-1
+  HF#86  R0: 10 members, min angle 0.0 deg (HF-HF / HF-HF), k min/trace 2.16e-1  |  R1: 12 members, min angle 0.0 deg (HF-HF / HF-HF), k min/trace 2.20e-1
+  HR#91  R0: 10 members, min angle 0.0 deg (HR-HR / HR-HR), k min/trace 6.40e-2  |  R1: 12 members, min angle 0.0 deg (HR-HR / HR-HR), k min/trace 6.64e-2
+  HB#96  R0: 10 members, min angle 0.0 deg (HB-HB / HB-HB), k min/trace 1.73e-1  |  R1: 12 members, min angle 0.0 deg (HB-HB / HB-HB), k min/trace 1.74e-1
+  VF#102  R0: 11 members, min angle 0.9 deg (VF-TPT / VF-VR), k min/trace 1.52e-2  |  R1: 13 members, min angle 0.9 deg (VF-TPT / VF-VR), k min/trace 1.58e-2
+  VR#103  R0: 11 members, min angle 2.1 deg (VR-TPT / VF-VR), k min/trace 7.62e-2  |  R1: 13 members, min angle 2.1 deg (VR-TPT / VF-VR), k min/trace 7.30e-2
+  VX#104  R0: 9 members, min angle 4.9 deg (VX-S6TR / VF-VX), k min/trace 2.88e-2  |  R1: 11 members, min angle 4.9 deg (VX-S6TR / VF-VX), k min/trace 3.04e-2
+  VX#105  R0: 9 members, min angle 4.9 deg (VX-S6TL / VX-VF), k min/trace 2.88e-2  |  R1: 11 members, min angle 4.9 deg (VX-S6TL / VX-VF), k min/trace 3.04e-2

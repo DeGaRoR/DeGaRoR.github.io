@@ -1,0 +1,32 @@
+
+== tailRootFrame 0: 124 nodes, 517 beams
+root nodes: 
+certificate 61.9 s; unconverged 0: {}
+cases: pullA pullD negC pullAq pullDq rollR rollL flapF elevUpD elevUpDuL elevUpDuR elevDownD elevDownDuL elevDownDuR rudRA rudLA gustStabUp gustStabDn gustFinR gustFinL crashFwd crashUp crashDown crashSideR crashSideL impactNose impactNoseL impactNoseR torque361 side363R side363L gyro371a gyro371b gyro371c gyro371d bench drop dropLevel dropOne drop473 taxiRough gSideR gSideL gBrake gTailObs gTailSideR gTailSideL flown flownElev flownRud flownElevF
+
+== tailRootFrame 1: 124 nodes, 537 beams
+root nodes: 
+certificate 55.9 s; unconverged 0: {}
+cases: pullA pullD negC pullAq pullDq rollR rollL flapF elevUpD elevUpDuL elevUpDuR elevDownD elevDownDuL elevDownDuR rudRA rudLA gustStabUp gustStabDn gustFinR gustFinL crashFwd crashUp crashDown crashSideR crashSideL impactNose impactNoseL impactNoseR torque361 side363R side363L gyro371a gyro371b gyro371c gyro371d bench drop dropLevel dropOne drop473 taxiRough gSideR gSideL gBrake gTailObs gTailSideR gTailSideL flown flownElev flownRud flownElevF
+
+members the rule adds: 20
+  S6TR-HF L 0.356 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting
+  S6BR-HF L 0.758 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting
+  S6TR-HR L 0.894 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting
+  S6BR-HR L 1.117 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting
+  S6TR-HB L 0.592 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting
+  S6BR-HB L 0.786 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting
+  S6TL-HF L 0.356 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting
+  S6BL-HF L 0.758 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting
+  S6TL-HR L 0.894 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting
+  S6BL-HR L 1.117 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting
+  S6TL-HB L 0.592 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting
+  S6BL-HB L 0.786 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting
+  S6BL-VF L 1.104 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting
+  S6BR-VF L 1.104 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting
+  S6BL-VR L 0.654 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting
+  S6BR-VR L 0.654 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting
+  S6BL-VX L 0.854 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting
+  S6BR-VX L 0.825 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting
+  S6BL-VX L 0.825 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting
+  S6BR-VX L 0.854 m, A 2.68e-5, k 2.90e+6, mat alloy, seam fitting

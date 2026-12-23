@@ -1,0 +1,1 @@
+Forces (kN, + tension; elastic estimate k (L - Lr) from the sim strain) of the watched members when g first reaches each level. fu/fc0 = the stamped strengths.

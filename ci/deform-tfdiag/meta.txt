@@ -1,0 +1,1 @@
+job deform-tfdiag. side 07415da7e2122e775bd4fc57b49685a18c8e5fd6 (origin/claude/deform-sizing-wip, /workspace/wt/td, built bc1336a23122, uncommitted). tools/_tailframe_diag.js (tracked) per plane; rootang.js, bo.js (this dir). node v22.24.0

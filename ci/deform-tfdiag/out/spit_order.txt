@@ -1,0 +1,81 @@
+A (tailRootFrame 0) break order up to the break-off 13.450 g (wing0R:root):
+   f 349   5.415 g  b277  WB-WB        wing     -        tension
+   f 351   5.463 g  b276  WB-WB        wing     -        tension
+   f 352   5.486 g  b140  WR-S1BL      wing     fitting  tension
+   f 352   5.486 g  b210  WR-S1BR      wing     fitting  tension
+   f 352   5.486 g  b278  WB-WB        wing     -        tension
+   f 352   5.486 g  b279  WB-WB        wing     -        tension
+   f 352   5.486 g  b280  WB-WF        wing     -        tension
+   f 352   5.486 g  b281  WB-WF        wing     -        tension
+   f 355   5.558 g  b139  WR-S1TR      wing     fitting  tension
+   f 355   5.558 g  b156  WF-WB        wing     -        tension
+   f 355   5.558 g  b209  WR-S1TL      wing     fitting  tension
+   f 355   5.558 g  b226  WF-WB        wing     -        tension
+   f 360   5.676 g  b160  WR-WB        wing     -        tension
+   f 360   5.676 g  b230  WR-WB        wing     -        tension
+   f 362   5.708 g  b181  WB-WF        wing     -        tension
+   f 362   5.708 g  b251  WB-WF        wing     -        tension
+   f 366   5.740 g  b137  WR-S1BR      wing     fitting  tension
+   f 366   5.740 g  b207  WR-S1BL      wing     fitting  tension
+   f 367   5.747 g  b201  WB-S0TR      wing     fitting  kink   
+   f 367   5.747 g  b271  WB-S0TL      wing     fitting  kink   
+   f1340  13.450 g  b133  WF-S0BR      wing     fitting  group  
+   f1340  13.450 g  b134  WF-S1BR      wing     fitting  tension
+   f1340  13.450 g  b135  WF-S0TR      wing     fitting  group  
+   f1340  13.450 g  b136  WF-S0BL      wing     fitting  tension
+   f1340  13.450 g  b138  WR-S0BR      wing     fitting  group  
+   f1340  13.450 g  b200  WB-S0TR      wing     fitting  group  
+   f1340  13.450 g  b203  WF-S0BL      wing     fitting  group  
+   f1340  13.450 g  b204  WF-S1BL      wing     fitting  tension
+   f1340  13.450 g  b205  WF-S0TL      wing     fitting  group  
+   f1340  13.450 g  b206  WF-S0BR      wing     fitting  tension
+   f1340  13.450 g  b208  WR-S0BL      wing     fitting  group  
+   f1340  13.450 g  b270  WB-S0TL      wing     fitting  group  
+   f1340  13.450 g  b272  WF-WF        wing     -        group  
+   f1340  13.450 g  b273  WR-WR        wing     -        group  
+   f1340  13.450 g  b274  WF-WR        wing     -        group  
+   f1340  13.450 g  b275  WF-WR        wing     -        group  
+   f1346  13.498 g  b162  WR-WB        wing     -        kink   
+   f1346  13.498 g  b232  WR-WB        wing     -        kink   
+B (tailRootFrame 1) break order up to the break-off 5.724 g (wing0R:root):
+   f 349   5.415 g  b277  WB-WB        wing     -        tension
+   f 352   5.486 g  b140  WR-S1BL      wing     fitting  tension
+   f 352   5.486 g  b210  WR-S1BR      wing     fitting  tension
+   f 352   5.486 g  b276  WB-WB        wing     -        tension
+   f 352   5.486 g  b278  WB-WB        wing     -        tension
+   f 352   5.486 g  b279  WB-WB        wing     -        tension
+   f 352   5.486 g  b280  WB-WF        wing     -        tension
+   f 352   5.486 g  b281  WB-WF        wing     -        tension
+   f 355   5.558 g  b139  WR-S1TR      wing     fitting  tension
+   f 355   5.558 g  b156  WF-WB        wing     -        tension
+   f 355   5.558 g  b209  WR-S1TL      wing     fitting  tension
+   f 355   5.558 g  b226  WF-WB        wing     -        tension
+   f 360   5.676 g  b157  WR-WB        wing     -        tension
+   f 360   5.676 g  b160  WR-WB        wing     -        tension
+   f 360   5.676 g  b227  WR-WB        wing     -        tension
+   f 360   5.676 g  b230  WR-WB        wing     -        tension
+   f 362   5.708 g  b137  WR-S1BR      wing     fitting  tension
+   f 362   5.708 g  b162  WR-WB        wing     -        kink   
+   f 362   5.708 g  b181  WB-WF        wing     -        tension
+   f 362   5.708 g  b207  WR-S1BL      wing     fitting  tension
+   f 362   5.708 g  b232  WR-WB        wing     -        kink   
+   f 362   5.708 g  b251  WB-WF        wing     -        tension
+   f 364   5.724 g  b133  WF-S0BR      wing     fitting  group  
+   f 364   5.724 g  b134  WF-S1BR      wing     fitting  group  
+   f 364   5.724 g  b135  WF-S0TR      wing     fitting  group  
+   f 364   5.724 g  b136  WF-S0BL      wing     fitting  group  
+   f 364   5.724 g  b138  WR-S0BR      wing     fitting  tension
+   f 364   5.724 g  b200  WB-S0TR      wing     fitting  group  
+   f 364   5.724 g  b201  WB-S0TR      wing     fitting  group  
+   f 364   5.724 g  b203  WF-S0BL      wing     fitting  group  
+   f 364   5.724 g  b204  WF-S1BL      wing     fitting  group  
+   f 364   5.724 g  b205  WF-S0TL      wing     fitting  group  
+   f 364   5.724 g  b206  WF-S0BR      wing     fitting  group  
+   f 364   5.724 g  b208  WR-S0BL      wing     fitting  tension
+   f 364   5.724 g  b270  WB-S0TL      wing     fitting  group  
+   f 364   5.724 g  b271  WB-S0TL      wing     fitting  group  
+   f 364   5.724 g  b272  WF-WF        wing     -        group  
+   f 364   5.724 g  b273  WR-WR        wing     -        group  
+   f 364   5.724 g  b274  WF-WR        wing     -        group  
+   f 364   5.724 g  b275  WF-WR        wing     -        group  
+FIRST DIFFERENCE at break #2: A WB-WB at 5.463 g (frame 351) | B WR-S1BL at 5.486 g (frame 352)

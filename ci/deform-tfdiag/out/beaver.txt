@@ -1,0 +1,32 @@
+
+== tailRootFrame 0: 111 nodes, 465 beams
+root nodes: 
+certificate 28.8 s; unconverged 0: {}
+cases: pullA pullD negC pullAq pullDq rollR rollL flapF elevUpD elevUpDuL elevUpDuR elevDownD elevDownDuL elevDownDuR rudRA rudLA gustStabUp gustStabDn gustFinR gustFinL crashFwd crashUp crashDown crashSideR crashSideL impactNose impactNoseL impactNoseR torque361 side363R side363L gyro371a gyro371b gyro371c gyro371d bench drop dropLevel dropOne drop473 taxiRough gSideR gSideL gBrake gTailObs gTailSideR gTailSideL flown flownElev flownRud flownElevF
+
+== tailRootFrame 1: 111 nodes, 485 beams
+root nodes: 
+certificate 21.4 s; unconverged 0: {}
+cases: pullA pullD negC pullAq pullDq rollR rollL flapF elevUpD elevUpDuL elevUpDuR elevDownD elevDownDuL elevDownDuR rudRA rudLA gustStabUp gustStabDn gustFinR gustFinL crashFwd crashUp crashDown crashSideR crashSideL impactNose impactNoseL impactNoseR torque361 side363R side363L gyro371a gyro371b gyro371c gyro371d bench drop dropLevel dropOne drop473 taxiRough gSideR gSideL gBrake gTailObs gTailSideR gTailSideL flown flownElev flownRud flownElevF
+
+members the rule adds: 20
+  S7TR-HF L 0.293 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting
+  S7BR-HF L 0.428 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting
+  S7TR-HR L 0.728 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting
+  S7BR-HR L 0.792 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting
+  S7TR-HB L 0.522 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting
+  S7BR-HB L 0.538 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting
+  S7TL-HF L 0.293 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting
+  S7BL-HF L 0.428 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting
+  S7TL-HR L 0.728 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting
+  S7BL-HR L 0.792 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting
+  S7TL-HB L 0.522 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting
+  S7BL-HB L 0.538 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting
+  S7BL-VF L 0.637 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting
+  S7BR-VF L 0.637 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting
+  S7BL-VR L 0.307 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting
+  S7BR-VR L 0.307 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting
+  S7BL-VX L 0.422 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting
+  S7BR-VX L 0.395 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting
+  S7BL-VX L 0.395 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting
+  S7BR-VX L 0.422 m, A 2.47e-5, k 2.27e+6, mat alloy, seam fitting

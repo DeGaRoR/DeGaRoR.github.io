@@ -1,0 +1,32 @@
+
+== tailRootFrame 0: 110 nodes, 492 beams
+root nodes: 
+certificate 81.6 s; unconverged 0: {}
+cases: pullA pullD negC pullAq pullDq rollR rollL flapF elevUpD elevUpDuL elevUpDuR elevDownD elevDownDuL elevDownDuR rudRA rudLA gustStabUp gustStabDn gustFinR gustFinL hookAhead hookUp hookDown hookSideR hookSideL winch0 winch25 winch50 winch75 hook585 crashFwd crashUp crashDown crashSideR crashSideL impactNose impactNoseL impactNoseR bench drop dropLevel dropOne drop473 taxiRough gSideR gSideL gBrake gTailObs gTailSideR gTailSideL flown flownElev flownRud flownElevF
+
+== tailRootFrame 1: 110 nodes, 512 beams
+root nodes: 
+certificate 73.9 s; unconverged 3: {"elevUpD":{"conv":0.002809277479234029,"res":0.576467123444404,"iters":309},"elevUpDuL":{"conv":0.025,"res":1.2993817896181343,"iters":294},"elevUpDuR":{"conv":0.025,"res":1.2993817898454532,"iters":294}}
+cases: pullA pullD negC pullAq pullDq rollR rollL flapF elevDownD elevDownDuL elevDownDuR rudRA rudLA gustStabUp gustStabDn gustFinR gustFinL hookAhead hookUp hookDown hookSideR hookSideL winch0 winch25 winch50 winch75 hook585 crashFwd crashUp crashDown crashSideR crashSideL impactNose impactNoseL impactNoseR bench drop dropLevel dropOne drop473 taxiRough gSideR gSideL gBrake gTailObs gTailSideR gTailSideL flown flownElev flownRud flownElevF
+
+members the rule adds: 20
+  S6TR-HF L 1.022 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
+  S6BR-HF L 1.129 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
+  S6TR-HR L 1.069 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
+  S6BR-HR L 1.172 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
+  S6TR-HB L 0.997 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
+  S6BR-HB L 1.102 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
+  S6TL-HF L 1.022 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
+  S6BL-HF L 1.129 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
+  S6TL-HR L 1.069 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
+  S6BL-HR L 1.172 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
+  S6TL-HB L 0.997 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
+  S6BL-HB L 1.102 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
+  S6BL-VF L 0.284 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
+  S6BR-VF L 0.284 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
+  S6BL-VR L 0.390 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
+  S6BR-VR L 0.390 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
+  S6BL-VX L 0.168 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
+  S6BR-VX L 0.122 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
+  S6BL-VX L 0.122 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
+  S6BR-VX L 0.168 m, A 2.35e-5, k 7.92e+5, mat glass, seam fitting
