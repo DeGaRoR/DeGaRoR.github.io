@@ -1,0 +1,41 @@
+card cub taildragger def true fly true draw true
+card pietenpol taildragger def true fly true draw true
+card tigermoth taildragger def true fly true draw true
+card stearman taildragger def true fly true draw true
+card camel taildragger def true fly true draw true
+card pittsAlike taildragger def true fly true draw true
+card sesqui taildragger def true fly true draw true
+card jodel taildragger def true fly true draw true
+card c172 tricycle def true fly false draw true
+card chinook taildragger def true fly true draw true
+card caravan tricycle def true fly false draw true
+card rv tricycle def true fly false draw true
+card spitfire taildragger def true fly true draw true
+card roadster tricycle def true fly false draw true
+card savannah taildragger def true fly true draw true
+card ul1 taildragger def true fly true draw true
+card floatplane floats def true fly true draw true
+card pusherPod tricycle def true fly false draw true
+card motorglider taildragger def true fly true draw true
+card radial taildragger def true fly true draw true
+card etrainer tricycle def true fly false draw true
+card ttail tricycle def true fly false draw true
+card vtail tricycle def true fly false draw true
+card mw5 tricycle def true fly false draw true
+card archaeopteryx tricycle def true fly false draw true
+card ls4 taildragger def true fly true draw true
+card da62 tricycle def true fly false draw true
+card twinBush tricycle def true fly false draw true
+card skymaster tricycle def true fly false draw true
+card p38 tricycle def true fly false draw true
+card pushPull tricycle def true fly false draw true
+card trimotor tricycle def true fly false draw true
+card fourEngine tricycle def true fly false draw true
+card beaver taildragger def true fly true draw true
+build cub taildragger def true fly true draw true check true
+build jodel taildragger def true fly true draw true check true
+build metal tricycle def true fly false draw true check true
+build floats floats def true fly true draw true check true
+build twinFloats floats def true fly true draw true check true
+build rufus taildragger def true fly true draw true check true
+PROBE-END

@@ -1,0 +1,25 @@
+job: deform-w4-nosestol (for * Deform), node only
+card:   SHA 3d8aa5d11c7a9be5cc2d837dafd090ed7e1622cc (fetched by its full SHA, from claude/ci-results-deform-w4-noseland's meta.txt), parent chain on master 8dec759d6 (merge-base = 8dec759d6);
+        card vs master: flyDiy/src/core/30_solver.js (NOSE-LEG damper) and flyDiy/tools/_dmg_scar_check.js only
+master: SHA 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+worktrees: git worktree add --detach /workspace/ns_card 3d8aa5d11c7a9be5cc2d837dafd090ed7e1622cc ; ... /workspace/ns_master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+  git rev-parse HEAD: card 3d8aa5d11c7a9be5cc2d837dafd090ed7e1622cc, master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+builds (from flyDiy/): node tools/build.js   card exit 0 (UTC 2026-12-22T23:49:10Z -> 2026-12-22T23:49:13Z), master exit 0 (UTC 2026-12-22T23:49:25Z -> 2026-12-22T23:49:27Z); not committed
+GATE STOL, each side, from flyDiy/, detached (card first, then master):
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=STOL > stol_<side>.log 2>&1
+  card exit 1 UTC 2026-12-22T23:49:27Z -> 2026-12-22T23:55:40Z ; master exit 0 UTC 2026-12-22T23:55:40Z -> 2026-12-23T00:01:42Z
+PROBE, each side, from flyDiy/ (after both builds; it ran while STOL ran on the card, then on master):
+  node nosestol_probe.js probe_<side>.json   card exit 0 UTC 2026-12-22T23:50:04Z -> 2026-12-22T23:52:29Z ; master exit 0 UTC 2026-12-22T23:52:29Z -> 2026-12-22T23:54:54Z
+  then python3 -I compare.py probe_card.json probe_master.json > compare.json (table.txt is compare.json as a table)
+  The probe repeats section 1's builds and fingerprints with the gate's own instruments (tools/_stol_fp.js), re-flies the 4 s with fpFly's
+  script to keep the node positions (each re-flight hashes to fpFly's own: "rep" true on all 40 on both sides), and reads the gear.
+  Attitude = the best-fit (mass-weighted Kabsch) rotation between the master and card node clouds about their CGs; axes: x along the
+  fuselage, y up, z sideways (pitch = about z, roll = about x, yaw = about y).
+git status --porcelain after: card (the build rewrote the built files):
+   M flyDiy/dev.html
+   M flyDiy/index.html
+   M flyDiy/sw.js
+   M flyDiy/tools/flight_core.js
+   M flyDiy/version.json
+  master: (empty)
+nproc: 4   node -v: v22.24.0

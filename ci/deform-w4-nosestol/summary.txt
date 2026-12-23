@@ -1,0 +1,42 @@
+DONE deform-w4-nosestol on card 3d8aa5d11 vs master: section 1 40 cards/builds; differ: 4 s only on 18 (all with a nose leg/contact: yes); def/drawing/check differ on 0; taildraggers/floats identical: yes; largest 4-s move 1.135 m / 9.81 deg (metal build); among the cards 0.428 m / 1.74 deg (rv)
+
+Verdicts (each side's own GATE line): card 3d8aa5d11  GATE STOL: FAIL  |  master 8dec759d6  GATE STOL: PASS
+Card FAIL rows, word for word (stol_card.log; both in section 1, nothing else red):
+  FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172 fly, caravan fly, rv fly, roadster fly, pusherPod fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly
+  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+
+Section 1 = 34 cards (fixtures/stol_baseline.json.gz, recorded on master 1a223f427) + 6 builds (cub jodel metal floats twinFloats rufus).
+The probe (nosestol_probe.js) on master: all 40 match the fixture (def, 4 s, drawing, and the builds' check). On the card: exactly the gate's
+18 differ, and only in the 4-s flight; def, drawing and check are = on all 40.
+
+WHICH MOVED, BY GEAR (table.txt has every row):
+  moved (4 s only), 18, all tricycles with the nose contact ahead of the mains, no hydro: the solver's NOSE-LEG rule holds on every one:
+    cards c172 caravan rv roadster pusherPod etrainer ttail vtail mw5 archaeopteryx da62 twinBush skymaster p38 pushPull trimotor fourEngine; build metal
+  identical (same 4-s hash), 22: every taildragger (cards cub pietenpol tigermoth stearman camel pittsAlike sesqui jodel chinook spitfire
+    savannah ul1 motorglider radial ls4 beaver; builds cub jodel rufus) and every float build (card floatplane; builds floats twinFloats;
+    hydro on, refs.tw not ahead of the mains).
+  Every tricycle moved; no taildragger or float build moved. Exceptions: none.
+  Notes: c172 (card) and metal (build) carry a gear.floats record in the spec but are wheeled tricycles (gear.type tricycle, no hydro):
+  they moved, as tricycles. No build in section 1 has gear.type mono or skid; archaeopteryx (tricycle) and ls4 (taildragger) are the gliders.
+
+SIZE OF THE 4-S CHANGE (card vs master; CG = mass-weighted node mean; attitude = best-fit rotation, its total angle):
+  metal (build)  CG 1.1351 m, node max 1.5367 m, attitude 9.812 deg (yaw -9.812, pitch +0.082, roll -0.022)
+  rv             CG 0.4284 m, node max 0.5017 m, attitude 1.735 deg (yaw -1.735)
+  fourEngine     CG 0.0663 m, node max 0.1523 m, attitude 1.257 deg (pitch +0.645, roll -1.072, yaw +0.122)
+  ttail          CG 0.1688 m, node max 0.2030 m, attitude 0.737 deg
+  trimotor       CG 0.1336 m, node max 0.1553 m, attitude 0.568 deg
+  c172           CG 0.0946 m, node max 0.1287 m, attitude 0.362 deg
+  etrainer       CG 0.0731 m, node max 0.0833 m, attitude 0.265 deg
+  caravan        CG 0.1170 m, node max 0.1341 m, attitude 0.258 deg
+  p38            CG 0.0393 m, node max 0.0531 m, attitude 0.158 deg
+  vtail          CG 0.0272 m, node max 0.0378 m, attitude 0.153 deg
+  pusherPod      CG 0.0342 m, node max 0.0429 m, attitude 0.150 deg
+  da62           CG 0.0103 m, node max 0.0147 m, attitude 0.088 deg
+  pushPull       CG 0.0085 m, node max 0.0092 m, attitude 0.037 deg
+  mw5            CG 0.0961 m, node max 0.1001 m, attitude 0.029 deg
+  roadster       CG 0.0028 m, node max 0.0046 m, attitude 0.011 deg
+  archaeopteryx  CG 0.0033 m, node max 0.0043 m, attitude 0.009 deg
+  twinBush       CG 0.0042 m, node max 0.0078 m, attitude 0.006 deg
+  skymaster      CG 0.0063 m, node max 0.0064 m, attitude 0.001 deg
+  (the 4-s script is fpFly's: thr 0.7 from rest, flap 1 at 1 s, aileron 0.3 / elevator -0.2 at 2 s, world null; most of the change is
+  heading on the ground roll - the metal Cessna ends 9.8 deg of yaw and 1.1 m apart.)

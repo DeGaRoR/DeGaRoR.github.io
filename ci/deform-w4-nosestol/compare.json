@@ -1,0 +1,1446 @@
+[
+{
+"grp": "cards",
+"k": "cub",
+"gear": {
+"type": "taildragger",
+"floats": false,
+"tw": 94,
+"mains": 2,
+"twAhead": false,
+"xTw": 5.488,
+"xMains": 0.375,
+"hydro": false,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "cards",
+"k": "pietenpol",
+"gear": {
+"type": "taildragger",
+"floats": false,
+"tw": 88,
+"mains": 2,
+"twAhead": false,
+"xTw": 5.69,
+"xMains": 0.524,
+"hydro": false,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "cards",
+"k": "tigermoth",
+"gear": {
+"type": "taildragger",
+"floats": false,
+"tw": 150,
+"mains": 2,
+"twAhead": false,
+"xTw": 5.575,
+"xMains": 0.391,
+"hydro": false,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "cards",
+"k": "stearman",
+"gear": {
+"type": "taildragger",
+"floats": false,
+"tw": 156,
+"mains": 2,
+"twAhead": false,
+"xTw": 5.917,
+"xMains": 0.376,
+"hydro": false,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "cards",
+"k": "camel",
+"gear": {
+"type": "taildragger",
+"floats": false,
+"tw": 144,
+"mains": 2,
+"twAhead": false,
+"xTw": 4.621,
+"xMains": 0.177,
+"hydro": false,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "cards",
+"k": "pittsAlike",
+"gear": {
+"type": "taildragger",
+"floats": false,
+"tw": 144,
+"mains": 2,
+"twAhead": false,
+"xTw": 4.982,
+"xMains": 0.601,
+"hydro": false,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "cards",
+"k": "sesqui",
+"gear": {
+"type": "taildragger",
+"floats": false,
+"tw": 162,
+"mains": 2,
+"twAhead": false,
+"xTw": 5.69,
+"xMains": 0.571,
+"hydro": false,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "cards",
+"k": "jodel",
+"gear": {
+"type": "taildragger",
+"floats": false,
+"tw": 112,
+"mains": 2,
+"twAhead": false,
+"xTw": 4.346,
+"xMains": 0.204,
+"hydro": false,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "cards",
+"k": "c172",
+"gear": {
+"type": "tricycle",
+"floats": true,
+"tw": 110,
+"mains": 2,
+"twAhead": true,
+"xTw": -0.337,
+"xMains": 1.272,
+"hydro": false,
+"noseLeg": true
+},
+"card": {
+"def": true,
+"fly": false,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": false,
+"repeat": [
+true,
+true
+],
+"massSame": true,
+"cg": 0.09462689569005425,
+"cgv": [
+0.0835,
+-0.0001,
+-0.0445
+],
+"nodeMax": 0.12866530849405394,
+"ang": 0.36217514865587397,
+"pitch": 0.016106316989735813,
+"roll": -0.003808239593849783,
+"yaw": -0.361797333316913
+},
+{
+"grp": "cards",
+"k": "chinook",
+"gear": {
+"type": "taildragger",
+"floats": false,
+"tw": 94,
+"mains": 2,
+"twAhead": false,
+"xTw": 4.83,
+"xMains": 1.058,
+"hydro": false,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "cards",
+"k": "caravan",
+"gear": {
+"type": "tricycle",
+"floats": false,
+"tw": 114,
+"mains": 2,
+"twAhead": true,
+"xTw": 0.082,
+"xMains": 1.651,
+"hydro": false,
+"noseLeg": true
+},
+"card": {
+"def": true,
+"fly": false,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": false,
+"repeat": [
+true,
+true
+],
+"massSame": true,
+"cg": 0.1169831204303104,
+"cgv": [
+0.0572,
+0.0,
+0.1021
+],
+"nodeMax": 0.13412674828918295,
+"ang": 0.2583830429073487,
+"pitch": 0.017031980533653537,
+"roll": 0.02716267169399068,
+"yaw": 0.2563902683533689
+},
+{
+"grp": "cards",
+"k": "rv",
+"gear": {
+"type": "tricycle",
+"floats": false,
+"tw": 104,
+"mains": 2,
+"twAhead": true,
+"xTw": 0.082,
+"xMains": 1.651,
+"hydro": false,
+"noseLeg": true
+},
+"card": {
+"def": true,
+"fly": false,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": false,
+"repeat": [
+true,
+true
+],
+"massSame": true,
+"cg": 0.4284390820344601,
+"cgv": [
+-0.1921,
+0.0002,
+-0.383
+],
+"nodeMax": 0.501704138637348,
+"ang": 1.7354577311818933,
+"pitch": 0.030028688530715806,
+"roll": -0.017313581952168033,
+"yaw": -1.7351161029767397
+},
+{
+"grp": "cards",
+"k": "spitfire",
+"gear": {
+"type": "taildragger",
+"floats": false,
+"tw": 110,
+"mains": 2,
+"twAhead": false,
+"xTw": 6.149,
+"xMains": 0.373,
+"hydro": false,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "cards",
+"k": "roadster",
+"gear": {
+"type": "tricycle",
+"floats": false,
+"tw": 114,
+"mains": 2,
+"twAhead": true,
+"xTw": -1.384,
+"xMains": 1.816,
+"hydro": false,
+"noseLeg": true
+},
+"card": {
+"def": true,
+"fly": false,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": false,
+"repeat": [
+true,
+true
+],
+"massSame": true,
+"cg": 0.0027508138758187066,
+"cgv": [
+0.0025,
+0.0,
+-0.0011
+],
+"nodeMax": 0.004595609794328724,
+"ang": 0.010746027364582316,
+"pitch": -0.008338464291427415,
+"roll": -0.000935450664931675,
+"yaw": -0.006713503839790495
+},
+{
+"grp": "cards",
+"k": "savannah",
+"gear": {
+"type": "taildragger",
+"floats": false,
+"tw": 88,
+"mains": 2,
+"twAhead": false,
+"xTw": 4.982,
+"xMains": 0.601,
+"hydro": false,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "cards",
+"k": "ul1",
+"gear": {
+"type": "taildragger",
+"floats": false,
+"tw": 88,
+"mains": 2,
+"twAhead": false,
+"xTw": 4.498,
+"xMains": 0.601,
+"hydro": false,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "cards",
+"k": "floatplane",
+"gear": {
+"type": "floats",
+"floats": true,
+"tw": -1,
+"mains": 2,
+"twAhead": false,
+"hydro": true,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "cards",
+"k": "pusherPod",
+"gear": {
+"type": "tricycle",
+"floats": false,
+"tw": 90,
+"mains": 2,
+"twAhead": true,
+"xTw": 0.082,
+"xMains": 1.651,
+"hydro": false,
+"noseLeg": true
+},
+"card": {
+"def": true,
+"fly": false,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": false,
+"repeat": [
+true,
+true
+],
+"massSame": true,
+"cg": 0.034216095369250306,
+"cgv": [
+0.0141,
+-0.0001,
+-0.0312
+],
+"nodeMax": 0.04286718099146434,
+"ang": 0.1497671702362126,
+"pitch": 0.008714421004084622,
+"roll": 0.0007868063873711382,
+"yaw": -0.14951129465688914
+},
+{
+"grp": "cards",
+"k": "motorglider",
+"gear": {
+"type": "taildragger",
+"floats": false,
+"tw": 108,
+"mains": 2,
+"twAhead": false,
+"xTw": 5.699,
+"xMains": 0.601,
+"hydro": false,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "cards",
+"k": "radial",
+"gear": {
+"type": "taildragger",
+"floats": false,
+"tw": 104,
+"mains": 2,
+"twAhead": false,
+"xTw": 5.786,
+"xMains": 0.634,
+"hydro": false,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "cards",
+"k": "etrainer",
+"gear": {
+"type": "tricycle",
+"floats": false,
+"tw": 104,
+"mains": 2,
+"twAhead": true,
+"xTw": 0.082,
+"xMains": 1.651,
+"hydro": false,
+"noseLeg": true
+},
+"card": {
+"def": true,
+"fly": false,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": false,
+"repeat": [
+true,
+true
+],
+"massSame": true,
+"cg": 0.07313764549768585,
+"cgv": [
+-0.0155,
+-0.0,
+-0.0715
+],
+"nodeMax": 0.08332283886490635,
+"ang": 0.26500730450644255,
+"pitch": 0.0009407010021308227,
+"roll": 0.002798566565426759,
+"yaw": -0.26499083454204114
+},
+{
+"grp": "cards",
+"k": "ttail",
+"gear": {
+"type": "tricycle",
+"floats": false,
+"tw": 104,
+"mains": 2,
+"twAhead": true,
+"xTw": 0.082,
+"xMains": 1.651,
+"hydro": false,
+"noseLeg": true
+},
+"card": {
+"def": true,
+"fly": false,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": false,
+"repeat": [
+true,
+true
+],
+"massSame": true,
+"cg": 0.16880646758655737,
+"cgv": [
+-0.0363,
+-0.0001,
+-0.1649
+],
+"nodeMax": 0.20301657396082765,
+"ang": 0.7373853624143463,
+"pitch": 0.010047116464802235,
+"roll": -0.009744191626546706,
+"yaw": -0.7372533766109245
+},
+{
+"grp": "cards",
+"k": "vtail",
+"gear": {
+"type": "tricycle",
+"floats": false,
+"tw": 73,
+"mains": 2,
+"twAhead": true,
+"xTw": 0.082,
+"xMains": 1.512,
+"hydro": false,
+"noseLeg": true
+},
+"card": {
+"def": true,
+"fly": false,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": false,
+"repeat": [
+true,
+true
+],
+"massSame": true,
+"cg": 0.02720027971488672,
+"cgv": [
+0.0069,
+0.0,
+-0.0263
+],
+"nodeMax": 0.03776605731402509,
+"ang": 0.1528481366412446,
+"pitch": 0.036353145576857954,
+"roll": 0.024405181686086085,
+"yaw": -0.14643470341991768
+},
+{
+"grp": "cards",
+"k": "mw5",
+"gear": {
+"type": "tricycle",
+"floats": false,
+"tw": 84,
+"mains": 2,
+"twAhead": true,
+"xTw": 0.082,
+"xMains": 1.651,
+"hydro": false,
+"noseLeg": true
+},
+"card": {
+"def": true,
+"fly": false,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": false,
+"repeat": [
+true,
+true
+],
+"massSame": true,
+"cg": 0.09608411972970243,
+"cgv": [
+-0.096,
+0.0,
+-0.005
+],
+"nodeMax": 0.10006201451915958,
+"ang": 0.028813103706913524,
+"pitch": -0.0037526810795472164,
+"roll": -0.022896586693321844,
+"yaw": -0.017083121236110423
+},
+{
+"grp": "cards",
+"k": "archaeopteryx",
+"gear": {
+"type": "tricycle",
+"floats": false,
+"tw": 132,
+"mains": 1,
+"twAhead": true,
+"xTw": 0.362,
+"xMains": 1.709,
+"hydro": false,
+"noseLeg": true
+},
+"card": {
+"def": true,
+"fly": false,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": false,
+"repeat": [
+true,
+true
+],
+"massSame": true,
+"cg": 0.0032858635267892186,
+"cgv": [
+0.0033,
+0.0001,
+-0.0001
+],
+"nodeMax": 0.004277760987584732,
+"ang": 0.008803663105719735,
+"pitch": 0.00012689354615839514,
+"roll": 0.00035904737704365686,
+"yaw": -0.008795422826377693
+},
+{
+"grp": "cards",
+"k": "ls4",
+"gear": {
+"type": "taildragger",
+"floats": false,
+"tw": 107,
+"mains": 1,
+"twAhead": false,
+"xTw": 5.89,
+"xMains": 1.504,
+"hydro": false,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "cards",
+"k": "da62",
+"gear": {
+"type": "tricycle",
+"floats": false,
+"tw": 107,
+"mains": 2,
+"twAhead": true,
+"xTw": 0.082,
+"xMains": 1.684,
+"hydro": false,
+"noseLeg": true
+},
+"card": {
+"def": true,
+"fly": false,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": false,
+"repeat": [
+true,
+true
+],
+"massSame": true,
+"cg": 0.010257891207176219,
+"cgv": [
+0.0055,
+0.0024,
+-0.0084
+],
+"nodeMax": 0.014714275438418203,
+"ang": 0.08834825578824074,
+"pitch": -0.08385274451322472,
+"roll": 0.00021736870655440576,
+"yaw": -0.027822531826431345
+},
+{
+"grp": "cards",
+"k": "twinBush",
+"gear": {
+"type": "tricycle",
+"floats": false,
+"tw": 97,
+"mains": 2,
+"twAhead": true,
+"xTw": 0.082,
+"xMains": 1.684,
+"hydro": false,
+"noseLeg": true
+},
+"card": {
+"def": true,
+"fly": false,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": false,
+"repeat": [
+true,
+true
+],
+"massSame": true,
+"cg": 0.00415095623416043,
+"cgv": [
+0.0037,
+0.0017,
+-0.0009
+],
+"nodeMax": 0.007754242826670145,
+"ang": 0.006447516675606987,
+"pitch": -0.0006055787182407174,
+"roll": 0.00036250197330893507,
+"yaw": -0.006408771995628072
+},
+{
+"grp": "cards",
+"k": "skymaster",
+"gear": {
+"type": "tricycle",
+"floats": false,
+"tw": 125,
+"mains": 2,
+"twAhead": true,
+"xTw": 0.082,
+"xMains": 0.934,
+"hydro": false,
+"noseLeg": true
+},
+"card": {
+"def": true,
+"fly": false,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": false,
+"repeat": [
+true,
+true
+],
+"massSame": true,
+"cg": 0.006311259953856342,
+"cgv": [
+-0.0063,
+0.0,
+0.0001
+],
+"nodeMax": 0.006362526335504571,
+"ang": 0.0006031172097279074,
+"pitch": -0.00011066827430791445,
+"roll": -0.00021194863252998084,
+"yaw": 0.0005536982259274181
+},
+{
+"grp": "cards",
+"k": "p38",
+"gear": {
+"type": "tricycle",
+"floats": false,
+"tw": 139,
+"mains": 2,
+"twAhead": true,
+"xTw": 0.082,
+"xMains": 1.684,
+"hydro": false,
+"noseLeg": true
+},
+"card": {
+"def": true,
+"fly": false,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": false,
+"repeat": [
+true,
+true
+],
+"massSame": true,
+"cg": 0.03933906544169581,
+"cgv": [
+0.0379,
+0.0022,
+0.0101
+],
+"nodeMax": 0.05313132383339928,
+"ang": 0.15798269449254043,
+"pitch": -0.039105441102403764,
+"roll": 0.0003759712934432433,
+"yaw": 0.15306572613410094
+},
+{
+"grp": "cards",
+"k": "pushPull",
+"gear": {
+"type": "tricycle",
+"floats": false,
+"tw": 125,
+"mains": 2,
+"twAhead": true,
+"xTw": 0.082,
+"xMains": 1.651,
+"hydro": false,
+"noseLeg": true
+},
+"card": {
+"def": true,
+"fly": false,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": false,
+"repeat": [
+true,
+true
+],
+"massSame": true,
+"cg": 0.008497291750828403,
+"cgv": [
+-0.0084,
+-0.0001,
+-0.0011
+],
+"nodeMax": 0.009229324708790017,
+"ang": 0.036915389276605474,
+"pitch": -0.036191677290426605,
+"roll": 0.0002710133020093149,
+"yaw": -0.007268855553695739
+},
+{
+"grp": "cards",
+"k": "trimotor",
+"gear": {
+"type": "tricycle",
+"floats": false,
+"tw": 94,
+"mains": 2,
+"twAhead": true,
+"xTw": 0.082,
+"xMains": 1.651,
+"hydro": false,
+"noseLeg": true
+},
+"card": {
+"def": true,
+"fly": false,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": false,
+"repeat": [
+true,
+true
+],
+"massSame": true,
+"cg": 0.1335864284840987,
+"cgv": [
+-0.0428,
+-0.0011,
+-0.1265
+],
+"nodeMax": 0.15529057304504512,
+"ang": 0.5681777348658181,
+"pitch": -0.1025942450526179,
+"roll": 0.1779847930730911,
+"yaw": -0.5298971227360872
+},
+{
+"grp": "cards",
+"k": "fourEngine",
+"gear": {
+"type": "tricycle",
+"floats": false,
+"tw": 93,
+"mains": 2,
+"twAhead": true,
+"xTw": 0.082,
+"xMains": 1.651,
+"hydro": false,
+"noseLeg": true
+},
+"card": {
+"def": true,
+"fly": false,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": false,
+"repeat": [
+true,
+true
+],
+"massSame": true,
+"cg": 0.0663071437045026,
+"cgv": [
+-0.004,
+0.0025,
+-0.0661
+],
+"nodeMax": 0.15226891813287163,
+"ang": 1.2574551091807544,
+"pitch": 0.6446818909667072,
+"roll": -1.0720320562377745,
+"yaw": 0.12193357259076948
+},
+{
+"grp": "cards",
+"k": "beaver",
+"gear": {
+"type": "taildragger",
+"floats": false,
+"tw": 88,
+"mains": 2,
+"twAhead": false,
+"xTw": 7.351,
+"xMains": 0.634,
+"hydro": false,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "builds",
+"k": "cub",
+"gear": {
+"type": "taildragger",
+"floats": false,
+"tw": 94,
+"mains": 2,
+"twAhead": false,
+"xTw": 5.488,
+"xMains": 0.375,
+"hydro": false,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true,
+"check": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true,
+"check": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "builds",
+"k": "jodel",
+"gear": {
+"type": "taildragger",
+"floats": false,
+"tw": 112,
+"mains": 2,
+"twAhead": false,
+"xTw": 4.346,
+"xMains": 0.204,
+"hydro": false,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true,
+"check": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true,
+"check": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "builds",
+"k": "metal",
+"gear": {
+"type": "tricycle",
+"floats": true,
+"tw": 116,
+"mains": 2,
+"twAhead": true,
+"xTw": -0.156,
+"xMains": 1.479,
+"hydro": false,
+"noseLeg": true
+},
+"card": {
+"def": true,
+"fly": false,
+"draw": true,
+"check": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true,
+"check": true
+},
+"sameFly": false,
+"repeat": [
+true,
+true
+],
+"massSame": true,
+"cg": 1.135096737141912,
+"cgv": [
+-0.6948,
+0.0003,
+-0.8976
+],
+"nodeMax": 1.5367015198607754,
+"ang": 9.812173015767348,
+"pitch": 0.08211613689571236,
+"roll": -0.022314615180347643,
+"yaw": -9.8118209211207
+},
+{
+"grp": "builds",
+"k": "floats",
+"gear": {
+"type": "floats",
+"floats": true,
+"tw": -1,
+"mains": 2,
+"twAhead": false,
+"hydro": true,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true,
+"check": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true,
+"check": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "builds",
+"k": "twinFloats",
+"gear": {
+"type": "floats",
+"floats": true,
+"tw": -1,
+"mains": 2,
+"twAhead": false,
+"hydro": true,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true,
+"check": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true,
+"check": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+},
+{
+"grp": "builds",
+"k": "rufus",
+"gear": {
+"type": "taildragger",
+"floats": false,
+"tw": 94,
+"mains": 2,
+"twAhead": false,
+"xTw": 4.845,
+"xMains": 0.501,
+"hydro": false,
+"noseLeg": false
+},
+"card": {
+"def": true,
+"fly": true,
+"draw": true,
+"check": true
+},
+"master": {
+"def": true,
+"fly": true,
+"draw": true,
+"check": true
+},
+"sameFly": true,
+"repeat": [
+true,
+true
+],
+"massSame": true
+}
+]
