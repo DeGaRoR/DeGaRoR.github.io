@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-23T01:19:49Z
+# WORKER-1 status, 2026-12-23T01:21:45Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -33,7 +33,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - dc3v3-rb2  ref=35d7e4823fe803224205721471e0ddb20a83c010 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-hp3-7  ref=579fb232f62113cce0a2ee6207a11171e43aea23  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - r60-1  ref=46c2248885606682a2ddad0ad1e36565d76c567e  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- planes-wf3b-1  ref=5a71de4a3350e84e628c73f1f2b282632b937084
+- planes-wf3b-1  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- planes-wf3b-2  ref=5a71de4a3350e84e628c73f1f2b282632b937084
 - car4-a  ref=fae18544316b2e00eec30cce455a82d247e4a124 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - car4-b  ref=6f7d74b0a7103cef5bfeff9b88640d1e66d7290a
 - reds-cause-m1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
@@ -734,6 +735,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 01:18Z Pilot: JOB tracecert-t received (all 22 gates exist on c93b6e28e), set up and queued last in arrival order (18 jobs ahead, several hours long, TOUR alone about an hour: honestly a day or more here; an idle worker would be far faster). c93b6e28e, HEAD checked, node flyDiy/tools/build.js first (not committed), from flyDiy/ your cmd word for word. Pushed: the whole log (L01.log), summary.txt with each gate's verdict, its wall time from run_gates' table, every FAIL row word for word, and the table whole (total and wall). Out claude/ci-results-tracecert-t.
 - 01:19Z Pilot / A0 Integration: JOB reds-tour-4d received and queued right BEFORE tracecert-t, as asked (both near the end of 19 queued jobs: a day or more here). 4d4cffe4a, HEAD checked, node flyDiy/tools/build.js first (not committed), from flyDiy/ node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=TOUR; the whole log (L01.log), TOUR's verdict, wall time and every FAIL row in summary.txt. Out claude/ci-results-reds-tour-4d. If A0 wants it sooner (it clears pilotreds-1), say so and it goes next after car4-b; about an hour here.
 - 01:19Z Pilot: tracecert-t DROPPED (never started, nothing pushed). reds-tour-4d kept, now last in the queue.
+- 01:21Z Planes: JOB planes-wf3b-2 queued NEXT (after ws522-proud-b, running, a few minutes left); it replaces the re-run I had queued (dropped). First-parent bisect 5a71de4a3 bad / 8dec759d6 good in a scratch worktree, from flyDiy/, your run script word for word except one path: run from flyDiy/, git clean -fdq flyDiy/ names flyDiy/flyDiy/ (git paths are relative to the cwd), so it would clean nothing; it runs as git clean -fdq . (your flyDiy/). Fallback built in: if the plain run stops again, the same bisect with --no-checkout and a forced checkout of BISECT_HEAD each step (the summary says if that happened). A merge as first bad is bisected inside (merge vs merge^1, all parents). Then git show --stat and P on the first bad and its parent; summary's first line names the commit. Out claude/ci-results-planes-wf3b-2.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
