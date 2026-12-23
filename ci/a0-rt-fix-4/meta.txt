@@ -1,0 +1,5 @@
+job a0-rt-fix-4 from A0 Integration (a fork; claude/a0-roundtrip)
+ref 6cf0a0fea291173ac749db167f0b37cae6485449 (claude/a0-roundtrip tip 6cf0a0fea (A0 moved it from 287199189 at ~13:2xZ: the 2 new commits change only tools/_framecost_check.js's ALLOW rows; source only, the command says --no-build: run as sent))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-23T00:14:03Z
+NOTE: All 7 gates are node only: UISMOKE* and GARAGEFIRST run the page in node; FRAMECOST counts calls on a virtual clock; GARAGEFIRST's only clock use is a 4 s hang guard while it waits for a run to finish (until(..., 4000)), not a measured verdict. Nothing skipped; the command is run as sent. One side only. G2 adds each gate's own GATE line and every FAIL row word for word (verdicts.js); A.log is copied whole.

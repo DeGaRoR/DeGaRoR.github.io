@@ -1,0 +1,6 @@
+RUNNING a0-rt-fix-4
+G1 (not run yet)
+G2 (not run yet)
+NOTE: All 7 gates are node only: UISMOKE* and GARAGEFIRST run the page in node; FRAMECOST counts calls on a virtual clock; GARAGEFIRST's only clock use is a 4 s hang guard while it waits for a run to finish (until(..., 4000)), not a measured verdict. Nothing skipped; the command is run as sent. One side only. G2 adds each gate's own GATE line and every FAIL row word for word (verdicts.js); A.log is copied whole.
+(no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(VERDICT|FAILROW|GATE) |^A exit )
+files: / (0 files, from /workspace/wt-a0-rt-fix-4/flyDiy/ci/a0-rt-fix-4)
