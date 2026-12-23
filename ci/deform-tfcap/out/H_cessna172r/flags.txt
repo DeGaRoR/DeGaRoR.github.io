@@ -1,0 +1,1 @@
+--rule=tailRootFrame=1 --rule=tailRootFrameMinL=0.2 --rule=tailBoxDepth=0.2
