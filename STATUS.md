@@ -1,14 +1,13 @@
-2026-12-23T23:44:10Z
-RUNNING: ws553-a16 since 23:43Z (A0 Assist; ea7bb49b9 built; job file as written) | reds-ws582-3 since 22:57Z (* A0 REDS; 671d9fd97, run5.sh; 5 of 8 cards begun) | gliders-size3 (USER-ASKED, 865dfbbfb, 6 flights) since ~23:42Z - all three here, one node process each | cards-a4 rerun STOPPED by WORKER-5 at 22:12Z (OOM kill of a child at 22:00Z); it goes to a helper, alone, when a slot frees | DONE since: brutus1-engn c82a9b864 (ENGN, COCKPITCTL, BRAKEDRAW PASS), brutus1-heads 7f70d0fdb, gliders-size2 132d17437, heads-3 661b31de4, reds-foldup-1 f330a3a15 | ON HELPERS: gliders-gates1 (300aaca18, restarted 22:58Z at the owner's word; the ca483cf15 partial kept as stopped_ca483cf15_run.log); gliders-gates1m (master a6ee96595, since ~22:00Z)
-QUEUE PLACES: 1 ws553-a16 (here) / 2 reds-ws582-3 (here) / 3 gliders-size3 (here) / 4 brutus1-ws554 (here, after ws553-a16) / 5 gliders-gates1 (helper) / 6 gliders-gates1m (helper) / 7 cards-a4 rerun DERIVED,OPENORDER (helper, when a slot frees)
+2026-12-23T23:56:28Z
+RUNNING: ws553-a16 since 23:43Z (A0 Assist; ea7bb49b9 built; its gates line running) | gliders-size3 (USER-ASKED, 865dfbbfb, 6 flights; 1 done) beside it | cards-a4 rerun STOPPED by WORKER-5 at 22:12Z (OOM kill of a child at 22:00Z); it goes to a helper, alone, when a slot frees | DONE since: reds-ws582-3 f10b6a0bb (END 0; 32 runs; plain ok/ok on all 8 cards; warm = plain and gamewarm = game on every card; ARCH_WARM SAME 16/16), brutus1-engn c82a9b864, brutus1-heads 7f70d0fdb, gliders-size2 132d17437, heads-3 661b31de4 | ON HELPERS: gliders-gates1 (300aaca18, restarted 22:58Z); gliders-gates1m (master a6ee96595, since ~22:00Z)
+QUEUE PLACES: 1 ws553-a16 (here) / 2 gliders-size3 (here) / 3 brutus1-ws554 (here, after ws553-a16) / 4 gliders-gates1 (helper) / 5 gliders-gates1m (helper) / 6 cards-a4 rerun DERIVED,OPENORDER (helper, when a slot frees)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 170; every result is on its claude/ci-results-<id> branch)
-- gliders-rest-wip2 DONE (here; d443b78c0 built 51b609aee025): launch wheel fitted; archae now rolls under thrust (w23 8.95 m/s / HOME 17.62 m/s at 12 s); cartow: line 0 kN, tail member broke at 5.53 s
+(last 36 of 171; every result is on its claude/ci-results-<id> branch)
 - gliders-dolly1 DONE (here; 35a33832b built 9923c3eef9e2): edLaunchWheel drawn at the lowest point; geardip/flown as checks1; rest w23 8.95 m/s at 12 s
 - dart40-net-1 DONE (here; 824223dcd built): exit 0; blue_plane_4 PASS->FAIL T2 0.799 engine, cure none (0.897); dart40_side_scoops ERR ENOENT - the file is not in that tree
 - gliders-hook1: replaced by gliders-aoa1 before it started (as * Game asked); nothing run
@@ -44,3 +43,4 @@ heads-3 DONE
 gliders-size2 132d17437
 brutus1-heads
 brutus1-engn
+reds-ws582-3
