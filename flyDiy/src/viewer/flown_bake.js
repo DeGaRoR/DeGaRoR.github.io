@@ -1083,6 +1083,9 @@
         }
       }
       const aP = new THREE.BufferAttribute(P, 3), aN = new THREE.BufferAttribute(N, 3);
+      // SKINRANGE (app.js, Perf Lead 23 Dec): a fold a rig writes every frame is a DYNAMIC buffer (?skinusage=0, ?skinrange=0: as before)
+      const SRK = W.FLYDIY_SKINRANGE && W.FLYDIY_SKINRANGE.on ? W.FLYDIY_SKINRANGE : null;
+      if (SRK && SRK.dyn && THREE.DynamicDrawUsage != null && list.some(wr)) { aP.setUsage(THREE.DynamicDrawUsage); aN.setUsage(THREE.DynamicDrawUsage); }
       geo.setAttribute('position', aP); geo.setAttribute('normal', aN);
       geo.setAttribute('uv1', new THREE.BufferAttribute(U, 2, true));
       if (F.moves) { geo.setAttribute('skinIndex', new THREE.BufferAttribute(SI, 4)); geo.setAttribute('skinWeight', new THREE.BufferAttribute(SW, 4, true)); }
@@ -1173,7 +1176,7 @@
       mesh.userData.flownMerge.dirty = () => { stale = true; };
       // EVERY FRAME, before three reads the buffers (the scene's matrix pass precedes each render's projection)
       const upd = mesh.updateMatrixWorld;
-      const ranges = [];
+      const ranges = [], rangesN = [];
       let stale = false;
       // G2352 (DMG-FOLDNODE): A WHOLE UPLOAD STAYS OWED UNTIL THREE MAKES IT. Three uploads an attribute only where it DRAWS
       // it, and then whole only if no update range is set (r186 WebGLAttributes updateBuffer); the whole upload asked for
@@ -1187,10 +1190,27 @@
       // (DMGUPLOAD 17 Nov: what the fold still OWES the GPU - a stale mark not yet paid (walked unshown) or a whole upload asked
       // and not yet made: its next shown walk / draw pays it. GATE DMGUPLOAD reads it - read-only)
       mesh.userData.flownMerge.pending = () => stale || oweP || oweN;
+      // SKINRANGE (app.js): a member a skin rig wrote sends up the runs it wrote (SR.since: null = unknown, the member
+      // whole as before), positions and normals as two lists, a gap under 1024 floats (4 KB) joined - one bufferSubData
+      // fewer is worth more than 4 KB; off, the loop below as it was
+      const push = (L, s, e, p, nn) => { const last = L[L.length - 1];
+        if (last && last.e + 1024 >= s) { if (e > last.e) last.e = e; } else L.push({ s, e, p, nn }); };
+      const pushRuns = (L, v, R, p) => {
+        if (!R) return push(L, v.o, v.o + v.n, p, !p);
+        for (let k = 0; k < R.length; k += 2) { const s = v.o + R[k] * 3, e = Math.min(v.o + R[k + 1] * 3, v.o + v.n); if (e > s) push(L, s, e, p, !p); }
+      };
       mesh.updateMatrixWorld = function (force) {
         ranges.length = 0;
         let nd = 0;
-        for (const v of views) {
+        const SR = W.FLYDIY_SKINRANGE && W.FLYDIY_SKINRANGE.on ? W.FLYDIY_SKINRANGE : null;
+        if (SR) for (const v of views) {
+          const vp0 = v.vp, vn0 = v.vn, dp = v.pa.version !== vp0, dn = v.na.version !== vn0;
+          if (dp) { v.vp = v.pa.version; pushRuns(ranges, v, SR.since(v.pa, vp0), true); }
+          if (dn) { v.vn = v.na.version; pushRuns(rangesN, v, SR.since(v.na, vn0), false); }
+          if (dp || dn) nd++;
+        }
+        if (SR) { for (const r of rangesN) ranges.push(r); rangesN.length = 0; }
+        else for (const v of views) {
           const dp = v.pa.version !== v.vp, dn = v.na.version !== v.vn;
           if (dp) v.vp = v.pa.version;
           if (dn) v.vn = v.na.version;

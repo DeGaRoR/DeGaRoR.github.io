@@ -496,6 +496,9 @@ const GATES = [
   { id: 'DMGCERTCOST', file: '_dmg_certcost_check.js', tier: 'core', weight: 2, wall: 300 },
   // WS-457 (the user 22 Dec: "the camera still 'sees' a hangar hitbox"): the Workshop's test flight holds nothing of the full world
   { id: 'WORKSHOP', file: '_workshop_check.js', tier: 'core', wall: 20 },
+  // SKINRANGE (Perf Lead 23 Dec): the skin's pose sends up only the vertices it wrote, on DYNAMIC_DRAW buffers (app.js
+  // skinRangeMake on three's BufferAttribute, three's upload replayed, the flown bake's fold headless); ?skinrange=0 the same bytes
+  { id: 'SKINRANGE', file: '_skinrange_check.js', tier: 'core', wall: 20 },
   // WS-455 (the user 22 Dec: "the phone experience is not a graphic setting, but the whole experience"): the light experience
   // offered on the welcome below the full game's minimum, switched either way from GRAPHICS, out of the full game's rungs
   { id: 'EXPERIENCE', file: '_experience_check.js', tier: 'core', wall: 20 },

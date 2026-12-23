@@ -310,6 +310,22 @@
     lateBg: LABQ('latelinks=bg'), bg: { armed: false, revealed: false, revealAt: 0, running: false, done: false, xrayRun: false, startedAt: 0, xrayMs: 0, ms: 0, xrayLinks: 0, scuffLinks: 0, twins: 0, noTwin: 0, err: null } };
   if (LAB.noLogs && renderer.debug) renderer.debug.checkShaderErrors = false;
   if (typeof window !== 'undefined') window.FLYDIY_LAB = LAB;
+  // SKINRANGE (Perf Lead, 23 Dec 2026): THE SKIN SENDS UP WHAT ITS POSE WROTE, ON A BUFFER MADE FOR IT. In flight the flex
+  // breaks poseModel's 0.3 mm rule every frame, and every row flagged its attribute whole (needsUpdate, no range, the
+  // default STATIC_DRAW buffer): three r186 sent each array up entire by bufferSubData at draw time (the 3.67 MB a frame
+  // of GATE FRAMECOST's Cub). Now (skinRangeMake, below; ?skinrange=0 = before, exactly):
+  //   - every attribute a pose row writes is DYNAMIC_DRAW from its creation (buildModel arms it, before its first upload;
+  //     ?skinusage=0 keeps the ranges and leaves the usage STATIC, to price the two apart);
+  //   - the cage's skin rigs (model.rigs: applySkinDeform's bound vertices and applyHinges' hinged ones) flag only the
+  //     runs of vertices they write - a fixed set per rig, computed once (gaps under 16 vertices joined, at most 4 runs);
+  //     every other row writes its whole array and flags it whole, as before;
+  //   - the same written runs reach the two copies of those arrays: the flown bake's fold (flown_bake.js mergeModel: the
+  //     member's range on the merged buffer) and the shadow fold (buildShadowFold's skeleton: the member's copy);
+  //   - any other writer (a break, a heal, the floats' normals) flags it as it always did: the next upload is whole.
+  // The positions written are the same numbers either way (only the flags change). window.FLYDIY_SKINRANGE.stats():
+  // the last pose's marked bytes against the whole-array bytes, the attributes marked and the ranges; GATE SKINRANGE.
+  const SKINRANGE = skinRangeMake(THREE, !LABQ('skinrange=0'), !LABQ('skinusage=0'));
+  if (typeof window !== 'undefined') window.FLYDIY_SKINRANGE = SKINRANGE;
   const groundCache = typeof GROUND_MATERIAL_CACHE !== 'undefined' && typeof location !== 'undefined' && /[?&]groundcache=[12](&|$)/.test(location.search || '')
     ? GROUND_MATERIAL_CACHE.install(THREE, renderer, { packed: /[?&]groundcache=2(&|$)/.test(location.search || '') }) : null;
   if (typeof window !== 'undefined') window.FLYDIY_GROUND_CACHE = groundCache;
@@ -3438,6 +3454,10 @@
       });
       const geo = new THREE.BufferGeometry();
       const posA = new THREE.BufferAttribute(P, 3);
+      // SKINRANGE: the members' copies by the runs their rigs wrote (SKINRANGE.since), on a DYNAMIC buffer; past 64 ranges
+      // not yet sent up (the fold not drawn) ONE whole upload is owed and no range is added until three makes it
+      let srOwe = false;
+      if (SKINRANGE.on) { if (SKINRANGE.dyn) posA.setUsage(THREE.DynamicDrawUsage); posA.onUploadCallback = () => { srOwe = false; }; }
       geo.setAttribute('position', posA);
       geo.setAttribute('skinIndex', new THREE.BufferAttribute(SI, 4));
       geo.setAttribute('skinWeight', new THREE.BufferAttribute(SW, 4, true));
@@ -3476,7 +3496,15 @@
           if (o.geometry !== M.g || M.pa.count !== M.n) { M.dead = true; o.castShadow = true; o.userData.foldCast = false; bm.fill(0, i * 16, i * 16 + 16); continue; }   // its geometry changed: out of the fold for good
           if (s === 1 && !M.gone) {
             bm4.multiplyMatrices(inv, o.matrixWorld); bm4.toArray(bm, i * 16);
-            if (M.pa.version !== M.ver) { M.ver = M.pa.version; P.set(M.pa.array.subarray(0, M.n * 3), M.vo * 3); posA.addUpdateRange(M.vo * 3, M.n * 3); posA.needsUpdate = true; }
+            if (M.pa.version !== M.ver) {
+              const SR = SKINRANGE.since(M.pa, M.ver);    // (SKINRANGE: off, or anyone else's write: null - the whole copy, as before)
+              M.ver = M.pa.version;
+              if (!SR) { P.set(M.pa.array.subarray(0, M.n * 3), M.vo * 3); if (!srOwe) posA.addUpdateRange(M.vo * 3, M.n * 3); }
+              else for (let k = 0; k < SR.length; k += 2) { const s = SR[k], e = Math.min(SR[k + 1], M.n);
+                if (e > s) { P.set(M.pa.array.subarray(s * 3, e * 3), (M.vo + s) * 3); if (!srOwe) posA.addUpdateRange((M.vo + s) * 3, (e - s) * 3); } }
+              if (SKINRANGE.on && posA.updateRanges.length > 64) { posA.clearUpdateRanges(); srOwe = true; }
+              posA.needsUpdate = true;
+            }
           } else bm.fill(0, i * 16, i * 16 + 16);
         }
         if (this.boneTexture) this.boneTexture.needsUpdate = true;
@@ -4835,6 +4863,7 @@
         cover: data.cover || null,
         nodeBody: new Float32Array(curDef.nodes.length * 3),
         surfaces: data.surfaces, link: makeLinkage(LINK_TAU) });
+      skinRangeArmModel(m);                               // SKINRANGE: before the first upload
       if (texs.paint) m.texImg = texs.paint.image;
       return m;
     }
@@ -5173,6 +5202,7 @@
                         gearMechRig,                                   // RETRACT GM3
                         surfaces: data.surfaces,
                         link: makeLinkage(LINK_TAU) });  // visual linkage lag (SKIN-PROC)
+    skinRangeArmModel(m);                                // SKINRANGE: before the first upload (the rigs' own, or the fold's views)
     // G266.1: THE TAIL GAP — the drawn stab (the snapshot's tailRef, in the
     // vertex frame) against the frame's stab nodes, both in the rest body
     // frame: what poseModel draws minus what the solver flies. Posted on
@@ -5296,6 +5326,106 @@
     return M;
   }
   const M9 = new Float64Array(9), M9b = new Float64Array(9);
+  // SKINRANGE (see where it is made, by the perf lab's switches): self-contained - GATE SKINRANGE runs this very text on
+  // three's own BufferAttribute. on false: mark() is `needsUpdate = true` and nothing else (arm and since do nothing).
+  //   arm(a)          before the attribute's first upload: DYNAMIC_DRAW (dyn), its own needsUpdate (anyone else's write
+  //                   drops the written runs and any range: the next upload is whole) and an upload callback (the version
+  //                   three last sent up)
+  //   mark(a, runs)   the pose wrote the vertices in runs ([s0, e0, s1, e1, ...], e exclusive; null: the whole array).
+  //                   W, the attribute's chain: every write between versions W.v0 and W.v lies in W's runs. If the chain
+  //                   reaches back to three's last upload, the update ranges are those runs; else none (a whole upload)
+  //   since(a, ver)   the runs every write since version `ver` lies in, or null (unknown: take it whole) - the folds' read
+  //   rigRuns(r, n)   a cage rig's written vertices (bind.bound and its hinges'), as runs, once per rig
+  //   tick()          a new frame (poseModel's own, never a catch-up pose); stats(reset) the live page's read
+  function skinRangeMake(THREE, on, dyn) {
+    const GAP = 16, CAP = 4, DYN = THREE ? THREE.DynamicDrawUsage : undefined;
+    // (the count: bytes - what the pose wrote, its runs (the whole array for a whole row), what the folds and three send up
+    // for it; full - the arrays whole, as before; rigs - attributes marked; ranges - runs; owed - marks on an attribute three
+    // draws itself that go up whole all the same (anyone else's write since its last upload))
+    const cur = { bytes: 0, full: 0, rigs: 0, ranges: 0, owed: 0 }, prev = { bytes: 0, full: 0, rigs: 0, ranges: 0, owed: 0 };
+    const acc = { frames: 0, bytes: 0, full: 0, max: 0 };
+    function arm(a) {
+      if (!on || !a || a._srArmed || !a.array || a.isInterleavedBufferAttribute || !Array.isArray(a.updateRanges)) return a;
+      a._srArmed = true; a._srUp = -1; a._srW = null;
+      if (dyn && DYN != null && typeof a.setUsage === 'function') a.setUsage(DYN);
+      const up0 = a.onUploadCallback;
+      a.onUploadCallback = function () { this._srUp = this.version; if (typeof up0 === 'function') return up0.apply(this, arguments); };
+      Object.defineProperty(a, 'needsUpdate', { configurable: true, enumerable: false,
+        set(v) { if (v === true) { this.version++; this._srW = null; this.updateRanges.length = 0; } } });
+      return a;
+    }
+    function runsOf(n, lists) {
+      const m = new Uint8Array(n); let any = false;
+      for (const L of lists) if (L) for (let j = 0; j < L.length; j++) { const i = L[j]; if (i >= 0 && i < n) { m[i] = 1; any = true; } }
+      if (!any) return new Int32Array(0);
+      const R = [];
+      for (let i = 0; i < n; i++) if (m[i]) {
+        const s = i; while (i < n && m[i]) i++;
+        if (R.length && s - R[R.length - 1] < GAP) R[R.length - 1] = i; else R.push(s, i);
+      }
+      while (R.length > CAP * 2) {   // (the narrowest gap joined, until CAP runs)
+        let k = 2, g = Infinity;
+        for (let q = 2; q < R.length; q += 2) { const d = R[q] - R[q - 1]; if (d < g) { g = d; k = q; } }
+        R.splice(k - 1, 2);
+      }
+      return Int32Array.from(R);
+    }
+    function rigRuns(r, n) {
+      if (r._srR && r._srN === n && r._srB === r.bind && r._srH === r.hb) return r._srR;
+      const L = [r.bind && r.bind.bound];
+      if (r.hb && r.hb.per) for (const g of r.hb.per) L.push(g.idx);
+      r._srN = n; r._srB = r.bind; r._srH = r.hb;
+      return (r._srR = runsOf(n, L));
+    }
+    function mark(a, runs) {
+      if (!a) return;
+      const B = (a.array && a.array.BYTES_PER_ELEMENT) || 4, isz = a.itemSize || 1, cnt = a.count, full = cnt * isz * B;
+      cur.rigs++; cur.full += full;
+      if (!on || !a._srArmed) { a.needsUpdate = true; cur.bytes += full; cur.ranges++; return; }
+      if (runs && !runs.length) return;                    // (wrote nothing: nothing changed, nothing to send)
+      const v = a.version, lo = runs ? runs[0] : 0, hi = runs ? Math.min(runs[runs.length - 1], cnt) : cnt;
+      let W = a._srW;
+      if (W && W.v === v) { if (W.runs !== runs) { W.runs = null; if (lo < W.u[0]) W.u[0] = lo; if (hi > W.u[1]) W.u[1] = hi; } }
+      else W = a._srW = { v0: v, v, runs, u: [lo, hi] };
+      a.version = v + 1; W.v = v + 1;
+      a.updateRanges.length = 0;
+      if (runs) for (let k = 0; k < runs.length; k += 2) { const e = Math.min(runs[k + 1], cnt); if (e > runs[k]) { cur.bytes += (e - runs[k]) * isz * B; cur.ranges++; } }
+      else { cur.bytes += full; cur.ranges++; }
+      if (W.v0 > a._srUp) { if (a._srUp >= 0) cur.owed++; return; }   // (a whole upload owed - or three never sent it up: a fold's view - no range)
+      const R = W.runs || W.u;
+      for (let k = 0; k < R.length; k += 2) {
+        const s = R[k], e = Math.min(R[k + 1], cnt);
+        if (e > s) a.addUpdateRange(s * isz, (e - s) * isz);
+      }
+    }
+    function since(a, ver) {
+      const W = on && a ? a._srW : null;
+      return W && W.v === a.version && W.v0 <= ver ? (W.runs || W.u) : null;
+    }
+    function tick() {
+      acc.frames++; acc.bytes += cur.bytes; acc.full += cur.full; if (cur.bytes > acc.max) acc.max = cur.bytes;
+      Object.assign(prev, cur); cur.bytes = 0; cur.full = 0; cur.rigs = 0; cur.ranges = 0; cur.owed = 0;
+    }
+    function stats(reset) {
+      const f = acc.frames || 1;
+      const o = { on, dyn: on && dyn, bytes: cur.bytes, full: cur.full, rigs: cur.rigs, ranges: cur.ranges, owed: cur.owed, prev: Object.assign({}, prev),
+        avg: { frames: acc.frames, bytes: Math.round(acc.bytes / f), full: Math.round(acc.full / f), max: acc.max } };
+      if (reset) { acc.frames = 0; acc.bytes = 0; acc.full = 0; acc.max = 0; }
+      return o;
+    }
+    return { on, dyn: on && dyn, arm, mark, since, rigRuns, runsOf, tick, stats, GAP, CAP };
+  }
+  // SKINRANGE: every attribute a pose row of this model writes, armed as the model is built (before its first upload):
+  // the generated skin's rigs and moving surfaces, the cage's skin rigs that write (bound or hinged), its struts, legs,
+  // surfaces (and their turned normals), floats, anchors, links and ski runs
+  function skinRangeArmModel(m) {
+    if (!SKINRANGE.on || !m) return;
+    const A = a => { if (a && a.array) SKINRANGE.arm(a); };
+    for (const r of m.rigs || []) if (m.gen || r.hb || (r.bind && r.bind.bound && r.bind.bound.length)) A(r.posAttr);
+    for (const mv of m.moving || []) { A(mv.posAttr); A(mv.nAttr); }
+    for (const L of [m.strutRigs, m.stretchRigs, m.floatRigs, m.anchorRigs, m.linkRigs, m.skiLinks]) if (L) for (const r of L) A(r.posAttr);
+    if (m.surfParts) for (const s of m.surfParts) { A(s.posAttr); A(s.nAttr); }
+  }
   // REVIEW 2026-10-04 B21: A DEFLECTED SURFACE'S NORMALS TURN WITH IT. The
   // hinge pass rotated the vertices and left the rest pose's normals, so a
   // flap at 35-40 deg or a rudder at 27 deg was shaded (and its clear coat
@@ -5321,7 +5451,7 @@
       const L = Math.hypot(a, b, c) || 1;
       o[i] = a / L; o[i + 1] = b / L; o[i + 2] = c / L;
     }
-    nAttr.needsUpdate = true;
+    SKINRANGE.mark(nAttr, null);   // (SKINRANGE: the whole array, as before; off: needsUpdate)
   }
   // G250.1: the cockpit controls' own axis temporaries. G240 span the stick
   // about `vY`/`vZ` — the BODY BASIS below, which nodeLocal and the castor
@@ -5445,6 +5575,7 @@
     return true;
   }
   function poseModel(catchUp) {
+    if (!catchUp) SKINRANGE.tick();                     // SKINRANGE: a new frame's count (its stats read the last pose)
     // a generated model keeps posing in Frame mode: mode 2 hides the covering
     // and shows the tube truss, which is still the same rigged mesh
     if (!model || (skinMode === 2 && !model.gen)) return;
@@ -5669,14 +5800,14 @@
         }
         poseSkinGen(mv.g, model.rest, model.nodeBody, base, pos, gain, mv.hinged, BK && BK.of(mv));
         if (BK) BK.after(mv, base, pos);
-        mv.posAttr.needsUpdate = true;
+        SKINRANGE.mark(mv.posAttr, null);   // (SKINRANGE: poseSkinGen writes every vertex - whole, on its DYNAMIC buffer)
       }
       for (const r of model.rigs) {
         if (r.hb) applyHinges(r.hb, model.surfaces, r.base, r.posAttr.array, link);
         poseSkinGen(r.g, model.rest, model.nodeBody, r.base, r.posAttr.array,
                     gain, r.hb && r.hb.hinged, BK && BK.of(r));
         if (BK) BK.after(r, r.base, r.posAttr.array);
-        r.posAttr.needsUpdate = true;
+        SKINRANGE.mark(r.posAttr, null);
       }
       return;
     }
@@ -5726,6 +5857,9 @@
     // every row posed as before (the box's still pairs: the GPU with the skip against the CPU without it)
     const brkW = !still && !model.gen && window.FLYDIY_SKINBREAK !== false && window.FLYDIY_BRK_RIGSKIP !== false && BRK.recs.length > 0 && (() => { const D = dmgNow(); return !!(D && D.br.length); })();
     const brkWhole = brkW ? (r => { const R = r.brkR; return !!(R && R.active && R.rideAll && R.nB && R.nAttr); }) : () => false;
+    // SKINRANGE: the skin rigs flag the runs they write (rigRuns) - whole while a break is on the page (its records write
+    // these arrays too; exact first, the wreck is an event)
+    const srAll = BRK.recs.length > 0;
     if (!still) {
     if (model.deltaSets) for (const D of model.deltaSets) sparDeltas(D.bind, sim, D);   // B20: per station table
     else sparDeltas(model.rigs[0].bind, sim, model.deltas);
@@ -5740,7 +5874,7 @@
                       dl.P, dl.N,
                       skinMode === 1 ? SKIN_GAINS[1] : SKIN_GAINS[0],
                       r.hb && r.hb.hinged);
-      r.posAttr.needsUpdate = true;   // normals kept from rest pose: flex < ~5 deg
+      SKINRANGE.mark(r.posAttr, srAll ? null : SKINRANGE.rigRuns(r, r.posAttr.count));   // normals kept from rest pose: flex < ~5 deg
     }
     }
     // G55: each wheel rides its AXLE NODE — its position is the node's
@@ -5839,7 +5973,7 @@
         const tz = R9[6] * qx + R9[7] * qy + R9[8] * qz - qz + L[2] - sr.rest0[2];
         const b = lk.base, o = lk.posAttr.array, W = lk.w;
         for (let i = 0; i < W.length; i++) { o[i*3] = b[i*3] + W[i] * tx; o[i*3+1] = b[i*3+1] + W[i] * ty; o[i*3+2] = b[i*3+2] + W[i] * tz; }
-        lk.posAttr.needsUpdate = true;
+        SKINRANGE.mark(lk.posAttr, null);
       }
     }
     // G58.3: the LEGS stretch toward their axle — each vertex moves by its
@@ -5899,7 +6033,7 @@
         p2[i*3+1] = b[i*3+1] + t * d[1] + (dp ? tp * dp[1] : 0);
         p2[i*3+2] = b[i*3+2] + t * d[2] + (dp ? tp * dp[2] : 0);
       }
-      s.posAttr.needsUpdate = true;
+      SKINRANGE.mark(s.posAttr, null);
     }
     if (model.stretchRigs && !still) for (const s of model.stretchRigs) {   // G731
       if (!s.posAttr || !s.posAttr.array) continue;
@@ -5914,7 +6048,7 @@
         p2[i * 3 + 1] = b[i * 3 + 1] + W[i] * ddy;
         p2[i * 3 + 2] = b[i * 3 + 2] + W[i] * ddz;
       }
-      s.posAttr.needsUpdate = true;
+      SKINRANGE.mark(s.posAttr, null);
     }
     // WILGA-GEAR: THE TRAILING-LINK LEGS - each part by the affine map that takes its three nodes' rest places onto their
     // live ones (the third axis their normal, so a rigid motion maps rigidly), its geometry stored about its pivot
@@ -5972,7 +6106,7 @@
         const d = anchorDelta(s.anchor);
         for (let i = 0; i < b.length; i += 3) { out[i] += d[0]; out[i + 1] += d[1]; out[i + 2] += d[2]; }
       }
-      s.posAttr.needsUpdate = true;
+      SKINRANGE.mark(s.posAttr, null);
     }
     // G267.2: THE TAIL ASSEMBLY — rigid on its anchor's mean travel
     // H2 (G389): the floats, rebuilt from their four nodes by barycentrics
@@ -6009,7 +6143,7 @@
           p2[i * 3 + 1] = l[0] * N4[0][1] + l[1] * N4[1][1] + l[2] * N4[2][1] + l[3] * N4[3][1];
           p2[i * 3 + 2] = l[0] * N4[0][2] + l[1] * N4[1][2] + l[2] * N4[2][2] + l[3] * N4[3][2];
         }
-        r.posAttr.needsUpdate = true;
+        SKINRANGE.mark(r.posAttr, null);
         if (r.geo && (st || r.ret > 0.01)) r.geo.computeVertexNormals();
         continue;
       }
@@ -6019,14 +6153,14 @@
         p2[i * 3 + 1] = a * N4[0][1] + b * N4[1][1] + c * N4[2][1] + d * N4[3][1];
         p2[i * 3 + 2] = a * N4[0][2] + b * N4[1][2] + c * N4[2][2] + d * N4[3][2];
       }
-      r.posAttr.needsUpdate = true;
+      SKINRANGE.mark(r.posAttr, null);
     }
     if (model.anchorRigs && !still) for (const r of model.anchorRigs) {   // G731
       if (!r.posAttr || !r.posAttr.array) continue;
       if (brkWhole(r)) continue;                                  // G1818
       const d = anchorDelta(r), p2 = r.posAttr.array, b = r.base;
       for (let i = 0; i < b.length; i += 3) { p2[i] = b[i] + d[0]; p2[i + 1] = b[i + 1] + d[1]; p2[i + 2] = b[i + 2] + d[2]; }
-      r.posAttr.needsUpdate = true;
+      SKINRANGE.mark(r.posAttr, null);
     }
     // G239: ...AND THE RODS AND CABLES FOLLOW THE HORNS THEY ARE BOLTED TO.
     // The same angle the surface turned by, applied to the member's far end,
@@ -6130,7 +6264,7 @@
       if (r.bind && r.bind.bound.length)
         applySkinDeform(r.bind, b, out, (r.dl || model.deltas).P, (r.dl || model.deltas).N,
                         skinMode === 1 ? SKIN_GAINS[1] : SKIN_GAINS[0], r.ones);
-      r.posAttr.needsUpdate = true;
+      SKINRANGE.mark(r.posAttr, null);
     }
     // G240: AND THE CONTROLS IN THE COCKPIT MOVE WITH THEM. The same linkage,
     // at the pilot's end of the run: a stick turns about two axes at once, a
