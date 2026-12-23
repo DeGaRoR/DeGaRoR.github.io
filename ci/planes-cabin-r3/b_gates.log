@@ -1,0 +1,81 @@
+[run_gates] 0/11 jobs done · running STOL 30 s, GEN/0 30 s
+[run_gates] 0/11 jobs done · running STOL 60 s, GEN/0 60 s
+[run_gates] 0/11 jobs done · running STOL 90 s, GEN/0 90 s
+[run_gates] 0/11 jobs done · running STOL 120 s, GEN/0 120 s
+[run_gates] 0/11 jobs done · running STOL 150 s, GEN/0 150 s
+[run_gates] 0/11 jobs done · running STOL 180 s, GEN/0 180 s
+[run_gates] 0/11 jobs done · running STOL 210 s, GEN/0 210 s
+[run_gates] 0/11 jobs done · running STOL 240 s, GEN/0 240 s
+[run_gates] 0/11 jobs done · running STOL 270 s, GEN/0 270 s
+[run_gates] 0/11 jobs done · running STOL 300 s, GEN/0 300 s
+[run_gates] 0/11 jobs done · running STOL 330 s, GEN/0 330 s
+[run_gates] 1/11 jobs done · running STOL 360 s, GEN/1 12 s
+[run_gates] 1/11 jobs done · running STOL 390 s, GEN/1 42 s
+[run_gates] 1/11 jobs done · running STOL 420 s, GEN/1 72 s
+[run_gates] 1/11 jobs done · running STOL 450 s, GEN/1 102 s
+[run_gates] 1/11 jobs done · running STOL 480 s, GEN/1 132 s
+[run_gates] 1/11 jobs done · running STOL 510 s, GEN/1 162 s
+[run_gates] 1/11 jobs done · running STOL 541 s, GEN/1 192 s
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(134 checks)
+GATE STOL: PASS
+[run_gates] 2/11 jobs done · running GEN/1 222 s, GEN/2 29 s
+[run_gates] 2/11 jobs done · running GEN/1 252 s, GEN/2 59 s
+[run_gates] 2/11 jobs done · running GEN/1 282 s, GEN/2 89 s
+[run_gates] 2/11 jobs done · running GEN/1 312 s, GEN/2 119 s
+[run_gates] 2/11 jobs done · running GEN/1 342 s, GEN/2 149 s
+[run_gates] 2/11 jobs done · running GEN/1 372 s, GEN/2 179 s
+[run_gates] 2/11 jobs done · running GEN/1 402 s, GEN/2 209 s
+[run_gates] 2/11 jobs done · running GEN/1 432 s, GEN/2 239 s
+[run_gates] 2/11 jobs done · running GEN/1 462 s, GEN/2 269 s
+[run_gates] 3/11 jobs done · running GEN/2 299 s, GEN/3 28 s
+[run_gates] 3/11 jobs done · running GEN/2 329 s, GEN/3 58 s
+[run_gates] 3/11 jobs done · running GEN/2 359 s, GEN/3 88 s
+[run_gates] 4/11 jobs done · running GEN/3 118 s, BOATLAB 15 s
+[run_gates] 4/11 jobs done · running GEN/3 148 s, BOATLAB 45 s
+[run_gates] 4/11 jobs done · running GEN/3 178 s, BOATLAB 75 s
+[run_gates] 4/11 jobs done · running GEN/3 208 s, BOATLAB 105 s
+[run_gates] 4/11 jobs done · running GEN/3 238 s, BOATLAB 135 s
+[run_gates] 4/11 jobs done · running GEN/3 268 s, BOATLAB 165 s
+[run_gates] 4/11 jobs done · running GEN/3 298 s, BOATLAB 195 s
+[run_gates] 4/11 jobs done · running GEN/3 328 s, BOATLAB 225 s
+[run_gates] 4/11 jobs done · running GEN/3 358 s, BOATLAB 255 s
+[run_gates] 4/11 jobs done · running GEN/3 388 s, BOATLAB 285 s
+=== GEN ===
+--- shard 0/4 (348.3 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 77/77 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 1/4 (464.7 s) ---
+WING (strut-braced, dihedral 3): flap 3.0..3.2 deg | chatter 0.1 deg/s
+QC: 76/76 checks
+GATE GEN: PASS
+--- shard 2/4 (374.2 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 3/4 (397.6 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+[run_gates] 5/11 jobs done · running BOATLAB 315 s, SPECFIX 21 s
+[run_gates] 5/11 jobs done · running BOATLAB 345 s, SPECFIX 51 s
+[run_gates] 5/11 jobs done · running BOATLAB 375 s, SPECFIX 81 s
+[run_gates] 5/11 jobs done · running BOATLAB 405 s, SPECFIX 111 s
+=== BOATLAB ===
+  ok   superpetrel_V4_2: B4 the drawn keel -0.0 cm from the keel the water floats (median of 36 stations, p10 -1.0, p90 +101.2; within 3 cm)
+BOATLAB: 88 ok, 0 failed
+GATE BOATLAB: PASS
+[run_gates] 6/11 jobs done · running SPECFIX 141 s, BUILD 1 s
+[run_gates] 7/11 jobs done · running SPECFIX 171 s, JOIN 28 s
+[run_gates] 7/11 jobs done · running SPECFIX 201 s, JOIN 58 s
+[run_gates] 7/11 jobs done · running SPECFIX 231 s, JOIN 88 s
+[run_gates] 7/11 jobs done · running SPECFIX 261 s, JOIN 118 s
+[run_gates] 9/11 jobs done · running JOIN 148 s
+[run_gates] 9/11 jobs done · running JOIN 178 s
+[run_gates] 9/11 jobs done · running JOIN 208 s
+[run_gates] 9/11 jobs done · running JOIN 239 s
+[run_gates] 9/11 jobs done · running JOIN 269 s
+[run_gates] 9/11 jobs done · running JOIN 299 s
+[run_gates] 9/11 jobs done · running JOIN 329 s

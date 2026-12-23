@@ -66,15 +66,19 @@ NOTES:
     dc3r mtow.cgMAC 58.8867 -> 60.1865
 
 == step 6: per gate (own GATE line): d280d4197 (card + re-take) | 7dd1884f5 (brutus-1)
-  STOL           (pending)    | (pending)   
+  STOL           FAIL         | PASS           <- differs
   REALBAND       (pending)    | (pending)   
   SPECFIX        (pending)    | (pending)   
   JOIN           (pending)    | (pending)   
-  GEN            (pending)    | (pending)   
-  BOATLAB        (pending)    | (pending)   
+  GEN            PASS/PASS/PASS/PASS | PASS/PASS/PASS/PASS
+  BOATLAB        PASS         | PASS        
   BUILD          (pending)    | (pending)   
   COMMITHYGIENE  (pending)    | (pending)   
 
 == FAIL lines that differ between the sides (card side only = '>', brutus side only = '<'):
+  > FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75,
+  > FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61
+  > FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63,
+  > FAILED CHECKS: cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, 
 
 == FAIL lines on both sides:
