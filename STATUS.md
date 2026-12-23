@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-23T22:10:44Z (UTC)
+- updated: 2026-12-23T22:10:47Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: ws563-h (* Garage (WS-563, two sequence runs with PROBE_CLEAR); ref 17539a3d3)
-- last progress: 2026-12-23T22:10:44Z ws563-h: DONE
+- running: none
+- last progress: 2026-12-23T22:10:47Z ws563-h finished
 
 ## Queue (in order)
 
@@ -26,3 +26,4 @@
 - ws563-e: DONE ws563-e on af9de7696: 1 commands run (exit codes below) -> claude/ci-results-ws563-e
 - ws563-f: DONE ws563-f on 41bc00fdc: 2 commands run (exit codes below) -> claude/ci-results-ws563-f
 - ws563-g: DONE ws563-g on 696ed426c: 2 commands run (exit codes below) -> claude/ci-results-ws563-g
+- ws563-h: DONE ws563-h on 17539a3d3: 2 commands run (exit codes below) -> claude/ci-results-ws563-h
