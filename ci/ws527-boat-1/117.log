@@ -1,25 +1,14 @@
-node:internal/modules/cjs/loader:1433
-  throw err;
-  ^
-
-Error: Cannot find module 'tools/pilot_trace.js'
-Require stack:
-- /tmp/claude-0/s/934516885058/scratchpad/BT/flyDiy/tools/_scratch_boat_run.js
-    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
-    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
-    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
-    at Function._load (node:internal/modules/cjs/loader:1216:25)
-    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
-    at Module.require (node:internal/modules/cjs/loader:1527:12)
-    at require (node:internal/modules/helpers:147:16)
-    at Object.<anonymous> (/tmp/claude-0/s/934516885058/scratchpad/BT/flyDiy/tools/_scratch_boat_run.js:15:12)
-    at Module._compile (node:internal/modules/cjs/loader:1781:14)
-    at Object..js (node:internal/modules/cjs/loader:1913:10) {
-  code: 'MODULE_NOT_FOUND',
-  requireStack: [
-    '/tmp/claude-0/s/934516885058/scratchpad/BT/flyDiy/tools/_scratch_boat_run.js'
-  ]
-}
-
-Node.js v22.24.0
-rc=1
+HEAD {"build":"be103.json","nocap":false,"mass":1024.4,"staticThrustN":4276,"groundCap":{"ratio":0,"cap":1,"hT":null,"hCg":null,"d":null},"substeps":142,"nodes":142,"refs":{"mains":2,"tw":-1}}
+PHASE {"t":0,"wall":13.5,"ph":"ROLL","V":0,"vy":-0.16,"pitch":-1.5,"up":1,"agl":-0.06,"thr":0,"de":0.003,"wet":[0,0,0],"bad":false}
+AT {"t":0,"wall":13.5,"ph":"ROLL","V":0,"vy":-0.16,"pitch":-1.5,"up":1,"agl":-0.06,"thr":0,"de":0.003,"wet":[0,0,0],"bad":false}
+AT {"t":5,"wall":18.9,"ph":"ROLL","V":3.4,"vy":0,"pitch":-5,"up":0.998,"agl":-0.41,"thr":0.85,"de":0.45,"wet":[4.1,4.97,4.97],"bad":false}
+AT {"t":10,"wall":24.2,"ph":"ROLL","V":3.41,"vy":0,"pitch":-5,"up":0.998,"agl":-0.41,"thr":0.85,"de":0.45,"wet":[4.09,4.97,4.97],"bad":false}
+AT {"t":15,"wall":29.4,"ph":"ROLL","V":3.41,"vy":0,"pitch":-5,"up":0.998,"agl":-0.41,"thr":0.85,"de":0.45,"wet":[4.09,4.98,4.97],"bad":false}
+AT {"t":20,"wall":34.8,"ph":"ROLL","V":3.41,"vy":0,"pitch":-5,"up":0.998,"agl":-0.41,"thr":0.85,"de":0.45,"wet":[4.09,4.97,4.97],"bad":false}
+AT {"t":25,"wall":40.4,"ph":"ROLL","V":3.41,"vy":0,"pitch":-5,"up":0.998,"agl":-0.41,"thr":0.85,"de":0.45,"wet":[4.09,4.97,4.97],"bad":false}
+AT {"t":30,"wall":45.8,"ph":"ROLL","V":3.41,"vy":0,"pitch":-5,"up":0.998,"agl":-0.41,"thr":0.85,"de":0.45,"wet":[4.09,4.97,4.97],"bad":false}
+AT {"t":35,"wall":51,"ph":"ROLL","V":3.41,"vy":0,"pitch":-5,"up":0.998,"agl":-0.41,"thr":0.85,"de":0.45,"wet":[4.09,4.97,4.97],"bad":false}
+PHASE {"t":40,"wall":56,"ph":"ABORT","V":3.42,"vy":0,"pitch":-5,"up":0.998,"agl":-0.41,"thr":1,"de":0.435,"wet":[4.09,4.97,4.97],"bad":false}
+END {"t":40,"wall":56,"ph":"ABORT","V":3.42,"vy":0,"pitch":-5,"up":0.998,"agl":-0.41,"thr":1,"de":0.435,"wet":[4.09,4.97,4.97],"bad":false}
+VERDICTS ["40 rejected-takeoff: stuck on the hump at V=3.4 (0.00 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats)"] end=ABORT
+rc=0

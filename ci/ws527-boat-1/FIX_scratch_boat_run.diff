@@ -1,0 +1,13 @@
+diff --git a/flyDiy/tools/_scratch_boat_run.js b/flyDiy/tools/_scratch_boat_run.js
+index 1437fdc3c..4b9632f13 100644
+--- a/flyDiy/tools/_scratch_boat_run.js
++++ b/flyDiy/tools/_scratch_boat_run.js
+@@ -6,7 +6,7 @@
+ 'use strict';
+ const path = require('path'), fs = require('fs');
+ const [ROOT, BUILD] = process.argv.slice(2), argv = process.argv.slice(4), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
+-process.chdir(ROOT); const T = path.join(ROOT, 'tools'), core = path.join(T, 'flight_core.js');
++process.chdir(ROOT); const T = path.resolve('tools'), core = path.join(T, 'flight_core.js');
+ if (argv.includes('--nocap')) {
+   const X = require('module')._extensions, js0 = X['.js'], A0 = 'let capT = V < (A.VTailUp ?? 0) ? GP.cap : 1;';
+   X['.js'] = (m, f) => { if (path.resolve(f) !== path.resolve(core)) return js0(m, f); const s = fs.readFileSync(f, 'utf8'), n = s.split(A0).length - 1;

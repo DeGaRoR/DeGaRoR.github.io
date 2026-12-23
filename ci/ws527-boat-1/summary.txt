@@ -1,23 +1,42 @@
 PARTIAL ws527-boat-1: 4 boatlab runs done, 3 running
 
+FIX (my copy, not committed): tools/_scratch_boat_run.js threw at once on every run: Error: Cannot find module tools/pilot_trace.js (ROOT "." made path.join(ROOT,"tools") the bare "tools", which require() treats as a package). Changed line 9 to const T = path.resolve("tools") after the chdir; diff in FIX_scratch_boat_run.diff; the first try logs are in first_try_throw/. The earlier partial push (3fd0917) held those throw logs.
+
 SHA f6ae0aa62ad31602f9f6a5c7843327f743840d06 (claude/scratch-ws527)
 
 == 117 ==
-rc=1
-  (no END line) last line: Node.js v22.24.0
+HEAD {"build":"be103.json","nocap":false,"mass":1024.4,"staticThrustN":4276,"groundCap":{"ratio":0,"cap":1,"hT":null,"hCg":null,"d":null},"substeps":142,"nodes":142,"refs":{"mains":2,"tw":-1}}
+END {"t":40,"wall":56,"ph":"ABORT","V":3.42,"vy":0,"pitch":-5,"up":0.998,"agl":-0.41,"thr":1,"de":0.435,"wet":[4.09,4.97,4.97],"bad":false}
+VERDICTS ["40 rejected-takeoff: stuck on the hump at V=3.4 (0.00 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats)"] end=ABORT
+rc=0
 
 == 117nocap ==
-rc=1
-  (no END line) last line: Node.js v22.24.0
+HEAD {"build":"be103.json","nocap":true,"mass":1024.4,"staticThrustN":4276,"groundCap":{"ratio":0,"cap":1,"hT":null,"hCg":null,"d":null},"substeps":142,"nodes":142,"refs":{"mains":2,"tw":-1}}
+END {"t":40,"wall":55.9,"ph":"ABORT","V":3.42,"vy":0,"pitch":-5,"up":0.998,"agl":-0.41,"thr":1,"de":0.435,"wet":[4.09,4.97,4.97],"bad":false}
+VERDICTS ["40 rejected-takeoff: stuck on the hump at V=3.4 (0.00 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats)"] end=ABORT
+rc=0
 
 == 122 ==
-rc=1
-  (no END line) last line: Node.js v22.24.0
+HEAD {"build":"pushAft.json","nocap":false,"mass":773,"staticThrustN":1466,"groundCap":{"ratio":0,"cap":1,"hT":null,"hCg":null,"d":null},"substeps":124,"nodes":161,"refs":{"mains":2,"tw":-1}}
+END {"t":41.9,"wall":71.8,"ph":"ABORT","V":0.03,"vy":-0.07,"pitch":25.2,"up":-0.91,"agl":-1.34,"thr":1,"de":0.438,"wet":[3.96,1.01,1.01],"bad":false}
+VERDICTS ["2 capsized: on its back in ROLL at 1.1 m/s (bank 171 deg)","42 rejected-takeoff: stuck on the hump at V=0.1 (0.01 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats)"] end=ABORT
+rc=0
 
 == 122nocap ==
+HEAD {"build":"pushAft.json","nocap":true,"mass":773,"staticThrustN":1466,"groundCap":{"ratio":0,"cap":1,"hT":null,"hCg":null,"d":null},"substeps":124,"nodes":161,"refs":{"mains":2,"tw":-1}}
+END {"t":41.9,"wall":74.8,"ph":"ABORT","V":0.03,"vy":-0.07,"pitch":25.2,"up":-0.91,"agl":-1.34,"thr":1,"de":0.438,"wet":[3.96,1.01,1.01],"bad":false}
+VERDICTS ["2 capsized: on its back in ROLL at 1.1 m/s (bank 171 deg)","42 rejected-takeoff: stuck on the hump at V=0.1 (0.01 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats)"] end=ABORT
+rc=0
+
+== 25 ==
 rc=1
   (no END line) last line: Node.js v22.24.0
 
-== 25: not run yet
-== 25nocap: not run yet
-== 6: not run yet
+== 25nocap ==
+rc=1
+  (no END line) last line: Node.js v22.24.0
+
+== 6 ==
+rc=1
+  (no END line) last line: Node.js v22.24.0
+
