@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-23T00:11:04Z
+2026-12-23T00:11:25Z
 RUNNING: pl-edit-d0 since 23:57Z (53a1aa716, _instant_pick_check --builds dc3 --all --part 0/4, ALONE)
 QUEUE PLACES: 1 pl-tank-1 (* Perf Lead, release blocker Wed 12:00 - A0: next after pl-edit-d0; claude/perf-tank-1 eb978df39 vs master, build + 11 gates) / 2 pl-rufus-1 (* Perf Lead, release - A0: after pl-tank-1; not yet received) / 3 cards-b3 (yields to the release jobs at A0's word; A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 4 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 5 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 6 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 7 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3-r4 at 23:54Z: 
@@ -189,3 +189,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - A0 Integration ~00:10Z PRIORITY: * Perf Lead's release jobs pl-tank-1 and pl-rufus-1 (Wed 12:00) run next after pl-edit-d0, AHEAD of cards-b3 and Planes' places 2-5. cards-b3.sh ended (its job never started; re-run fresh after the release jobs); the Planes driver (23942) held with SIGSTOP. release-seq.sh: d0 -> pl-tank-1 (claude/perf-tank-1 eb978df39 vs master, 11 gates, browser gates --jobs=1) -> pl-rufus-1 (not yet received) -> cards-b3 -> Planes
 - estimate: pl-edit-d0 part 0/4 has 61 rows at ~220-440 s each (first row 223 s) -> ends roughly 05:00-07:00Z; then pl-tank-1 (~1-1.5 h), then pl-rufus-1
 - deform-w4-skinshear (* Deform ~00:20Z: claude/deform-tailgust-wip c4a525f10 = 275d762ee + composite ribs/drag diagonals billed at boxWebK: glass/carbon builds' mass/A/caps/g/flight, LS4 on deform-pair4 c49238834, non-composite control byte-compare, 13 gates F vs B) -> helper 25 after nosecap
+- deform-w4-ls4mass DONE (helper 25, probe only): LS4 empty 291.9 kg on 47471222e / 231.7 kg on master (real 238); wing (ledger wings + bracing) 172.6 / 113.9 kg = 59.1 / 49.1 % of empty (16.24 / 10.72 kg/m2; wings row alone 40.6 / 36.1 %); sailPlane empty 268.8 kg, wing 3.83 kg/m2; Archaeopteryx empty 81.1 kg (real ~120), wing 2.68 kg/m2. Empty = genShakedown(def).empty. Helper 25 now on nosecap, then skinshear
