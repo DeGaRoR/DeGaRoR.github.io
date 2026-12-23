@@ -1,4 +1,4 @@
-ALL LINES RUN (the base comparison follows)
+DONE a0-cut3-4: PASS 106 / FAIL 11 / NO VERDICT 0 / SKIPPED-BROWSER 5 / SKIPPED-TIMING 1 (of 123). Every red but WINCH is red on the base 8dec759d6 with the same GATE line and the same FAIL rows word for word; WINCH is red only on a wall-clock PERF row (see the base side below).
 JOB a0-cut3-4 on 1bcac9b094a611a7f434e84d58b5aa15277133da (claude/a0-cut3, BUILT, no build), HEAD checked; [CLOUD] WORKER-7, 4 cores, v22.24.0; verdicts from each gate's own GATE line
 
 SCENERYLIGHTS PASS
@@ -158,4 +158,93 @@ DMGGLASS SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
 SOFTGPU SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
 IMPSHARE SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
 BENCHTIME SKIPPED-TIMING (withheld by the node-only runner)
+
+== the base side (README): the red gates on 8dec759d6 ==
+10 of the 11 red gates: their full logs on exactly 8dec759d6 already exist - claude/ci-results-a0-hp3-4, ci/a0-hp3-4/B09.log (FLIGHTQ, DMGTYRE), B11.log (JOINPARITY), B13.log (TAKEOFF), B14.log (WINGFLEX), B15.log (TAILWHEEL, DMGGEAR, DESTTO, APSMOOTH), B16.log (ARCHETYPES) - same list (a0-hp3-4 = this list on the hp3 cut); copied here as base_from_a0-hp3-4.log.
+WINCH (not red on a0-hp3-4): run here on 8dec759d6 as committed (no build, HEAD checked) with run_gates_long.js --jobs=1: base_WINCH.log - GATE WINCH: PASS.
+
+WINCH: ours FAIL, base PASS. Our only FAIL row (NOT on the base word for word):
+    FAIL PERF      the glider's frame 5.820 ms without the line, 9.291 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
+  the base's row: ok   PERF      the glider's frame 5.239 ms without the line, 7.370 ms with it (...)
+  NOTE: this row is ONLY a wall-clock limit (tools/_winch_check.js:154, with < without x 1.5 + 0.3 ms: 9.291 vs 9.03, over by 0.26 ms). Ours ran inside a --jobs=2 line beside another gate on a shared 4-CPU cloud container; the base ran alone at --jobs=1. Verdict kept (FAIL), but it says nothing about behaviour; a timing machine should judge it.
+
+== GATE lines per gate per side (cut3 (1bcac9b09) / base 8dec759d6 (a0-hp3-4 B*.log)) ==
+FLIGHTQ: cut3 (1bcac9b09) FAIL | base 8dec759d6 (a0-hp3-4 B*.log) FAIL
+    cut3 (1bcac9b09): GATE FLIGHTQ: FAIL (1)
+    base 8dec759d6 (a0-hp3-4 B*.log): GATE FLIGHTQ: FAIL (1)
+DMGTYRE: cut3 (1bcac9b09) FAIL | base 8dec759d6 (a0-hp3-4 B*.log) FAIL
+    cut3 (1bcac9b09): GATE DMGTYRE: FAIL (5)
+    base 8dec759d6 (a0-hp3-4 B*.log): GATE DMGTYRE: FAIL (5)
+JOINPARITY: cut3 (1bcac9b09) FAIL | base 8dec759d6 (a0-hp3-4 B*.log) FAIL
+    cut3 (1bcac9b09): GATE JOINPARITY: 3 FAIL
+    base 8dec759d6 (a0-hp3-4 B*.log): GATE JOINPARITY: 3 FAIL
+TAKEOFF: cut3 (1bcac9b09) FAIL | base 8dec759d6 (a0-hp3-4 B*.log) FAIL
+    cut3 (1bcac9b09): GATE TAKEOFF: FAIL
+    base 8dec759d6 (a0-hp3-4 B*.log): GATE TAKEOFF: FAIL
+WINGFLEX: cut3 (1bcac9b09) FAIL | base 8dec759d6 (a0-hp3-4 B*.log) FAIL
+    cut3 (1bcac9b09): GATE WINGFLEX: FAIL (1)
+    base 8dec759d6 (a0-hp3-4 B*.log): GATE WINGFLEX: FAIL (1)
+TAILWHEEL: cut3 (1bcac9b09) FAIL | base 8dec759d6 (a0-hp3-4 B*.log) FAIL
+    cut3 (1bcac9b09): GATE TAILWHEEL: FAIL (1)
+    base 8dec759d6 (a0-hp3-4 B*.log): GATE TAILWHEEL: FAIL (1)
+DMGGEAR: cut3 (1bcac9b09) FAIL | base 8dec759d6 (a0-hp3-4 B*.log) FAIL
+    cut3 (1bcac9b09): GATE DMGGEAR: FAIL
+    base 8dec759d6 (a0-hp3-4 B*.log): GATE DMGGEAR: FAIL
+DESTTO: cut3 (1bcac9b09) FAIL [PASS FAIL PASS] | base 8dec759d6 (a0-hp3-4 B*.log) FAIL [PASS FAIL PASS]
+    cut3 (1bcac9b09): GATE DESTTO: PASS ; GATE DESTTO: FAIL (3 lines)
+    base 8dec759d6 (a0-hp3-4 B*.log): GATE DESTTO: PASS ; GATE DESTTO: FAIL (3 lines)
+APSMOOTH: cut3 (1bcac9b09) FAIL | base 8dec759d6 (a0-hp3-4 B*.log) FAIL
+    cut3 (1bcac9b09): GATE APSMOOTH: FAIL
+    base 8dec759d6 (a0-hp3-4 B*.log): GATE APSMOOTH: FAIL
+ARCHETYPES: cut3 (1bcac9b09) FAIL [PASS PASS FAIL FAIL] | base 8dec759d6 (a0-hp3-4 B*.log) FAIL [PASS PASS FAIL FAIL]
+    cut3 (1bcac9b09): GATE ARCHETYPES: PASS ; GATE ARCHETYPES: FAIL (3) ; GATE ARCHETYPES: FAIL (1) (4 lines)
+    base 8dec759d6 (a0-hp3-4 B*.log): GATE ARCHETYPES: PASS ; GATE ARCHETYPES: FAIL (3) ; GATE ARCHETYPES: FAIL (1) (4 lines)
+
+totals: cut3 (1bcac9b09) 10 FAIL | base 8dec759d6 (a0-hp3-4 B*.log) 10 FAIL
+
+== FAIL rows only on one side (word for word) ==
+
+== FAIL rows on both sides, word for word ==
+FLIGHTQ: 1
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+DMGTYRE: 5
+  FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+  FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+  FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+  FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+  FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+JOINPARITY: 4
+  (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+  FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+  FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+TAKEOFF: 1
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+WINGFLEX: 1
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+TAILWHEEL: 1
+  FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+DMGGEAR: 6
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+  FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
+DESTTO: 1
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+APSMOOTH: 5
+  FAIL cub level          HOME,w3: completed, h rms 1.32 m (peak 4.99), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.82 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+  FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.55 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+  FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+  FAIL rufus level        HOME,w3: NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0 m (<= 10)
+  FAIL mosquito level     HOME,w3: completed, h rms 25.34 m (peak 111.51), hands da/dr/de 73.03/17.62/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.62 s (worst 12.38 m; closing judged), past the plan 2.73 m (<= 10), 12.68 s never captured (judged)
+ARCHETYPES: 4
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  FAIL   LS4-alike: the circuit completes — capsized
+
+== same FAIL rows on both sides, other figures ==
+(none)
 

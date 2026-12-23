@@ -3,7 +3,7 @@ runner: WORKER-7 (cloud), itself: the helper it was given to (WORKER-7b) did not
 ref: 1bcac9b094a611a7f434e84d58b5aa15277133da (claude/a0-cut3, BUILT: no build)
 HEAD 1bcac9b094a611a7f434e84d58b5aa15277133da, checked (list line 2; also by git log in the worktree)
 utc start: 2026-12-22T16:02:03Z
-utc end: (running)
+utc end: lines 2026-12-23T00:01:30Z; base WINCH 2026-12-23T00:07:25Z
 nproc: 4
 node: v22.24.0
 commands: every non-# line of a0-cut3-4.txt, from flyDiy/, in order, with bash (run.log heads each with "##### LINE n/N" and the command really run)
@@ -14,3 +14,4 @@ withheld (node-only runner, the user's standing rules):
   gates with one wall-clock row inside (WORLD, PAVEMENT, PREMISES, ACCEPT) run; a FAIL that is only such a row is noted in summary.txt, verdict kept
 run_gates_long.js is made by list line 3 and is never committed.
 note: the PRIORITY job a0-bisect-twin started at 23:47Z on this container beside the list's last real line (23, DMGUPLOAD); lines 24-25 are withheld (SOFTGPU, IMPSHARE)
+base: 10 red gates from claude/ci-results-a0-hp3-4 B*.log (on 8dec759d6, named in summary.txt); WINCH run here on 8dec759d6 as committed: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WINCH
