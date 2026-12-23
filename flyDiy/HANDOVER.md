@@ -322913,3 +322913,19 @@ row is red on the old source. Nothing drawn or planted changes; no setting chang
 - The user, 21 Dec, a laptop's first visit: "In a first visit, I'd want the cub latest version to be loaded, not the new plane menu." The garage already stood the plane list's Cub (row 1) on a fresh profile (BETA-TRIAGE, 3 Dec), but the first-launch chooser (new_plane.js, which holds the render loop) opened over it 400 ms after the boot.
 - Now garage.js sets window.GARAGE_FIRST_CUB_P at once on a fresh profile (true: the Cub is coming; false: no list, no row 1, a build saved meanwhile) and design_flow.js's first-launch door opens the chooser only on false. New Aeroplane stays one click away; the story starter, a career and NEWPLANE-LATE still keep it shut as before. ?newplane=1 asks for the Cub as ?firstcub=1 does. A plane list silent for 8 s (a stalled fetch) counts as no Cub: the chooser opens, and a late list stands no Cub under it (Assist).
 - GATE NEWPLANE 5 (new): both blocks lifted from the source and run on stubs. A first visit and a rig with ?newplane=1: the Cub, the chooser closed; no row 1 in the list, or a list that never answers: the chooser opens. On master 28eb53644 the first two are red (the Cub and the chooser both; the rig neither Cub nor closed chooser).
+
+## WS-551: "NEW FROM REF" PARKED (23 Dec 2026, * Planes, claude/ready/planes-ws551-1)
+
+The user, 23 Dec ~04:10: "Get rid of new from ref under the plane menu, and Park that whole functionality, it did not
+work well".
+
+- The plane menu's "✚ new from ref" button (#gNewRef, body.html) is gone. It was the wizard's only player entry point
+  (the welcome menu's row went on 22 Nov; no phone, lite or tutorial route opens it).
+- PARKED, NOT DELETED: src/viewer/ref_wizard.js stays in the tree and in the build behind one switch,
+  `var REF_WIZARD_PARKED = true;` (open() refuses while it is; window.REF_WIZARD.parked). To bring it back: set it to
+  false, restore the button in body.html (garage.js still holds its handler), and run tools/ref_wizard_rig.js --unparked.
+- What stays: the garage's Reference section (ref_block.js: a reference's figures and blueprints over the plane) and the
+  blueprint view never call the wizard. The drafting table's page (drafting.html) and tools/drafting/ are the sessions'
+  tools, not the player's.
+- GATE REFBLOCK pins the park in three rows (no #gNewRef; the switch on and open() refusing; the only REF_WIZARD.open
+  caller is garage.js's handler on the absent button). Its guide-list rows read the parked file and still hold.
