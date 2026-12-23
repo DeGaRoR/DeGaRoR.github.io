@@ -23768,7 +23768,8 @@
     const W = window, nav = W.navigator || {};
     const RIG = !!(nav.webdriver || /HeadlessChrome/.test(nav.userAgent || ''));
     const STALL_MS = 250;   // G1365: a frame this late is a stall, not a hitch (the physics worker's SIM_HOST_STALL_MS)
-    const FORCE = !!(W.location && /[?&]pace=1/.test(W.location.search || ''));
+    // (WS-564, 23 Dec: ?pace=1 EXACTLY - it matched ?pace=10..19 - and it no longer sets the boot's link pacer: that is ?links=N)
+    const FORCE = !!(W.location && /[?&]pace=1(?:&|$)/.test(W.location.search || ''));
     const P = {
       mode: 'auto', cap: 60, legacy: RIG && !FORCE,
       acc: 0, lastT: 0, due: 0, dt: 1 / 60, steps: 1, t0: 0,
@@ -25107,13 +25108,16 @@
   // BOOT-PROGRAMS (A0 9 Nov, HWCOV; the user yes 17:05): THE LINKS PACED. A cold first visit sent its ~600 programs to the
   // driver as fast as the slices could key them: 85 links in one second, 288 in 15 s, the ground's heavy programs (link
   // waits of 33, 17, 15, 14 s) queued among ~30 others (evidence 2026-11-09/hwcov/boot_programs: 353 D3D compiles, 90 s).
-  // ?pace=N: at most N programs linking (three's isReady: KHR_parallel_shader_compile's COMPLETION_STATUS, no wait) when a
+  // ?links=N: at most N programs linking (three's isReady: KHR_parallel_shader_compile's COMPLETION_STATUS, no wait) when a
   // slice keys more, and the ground's family (the island's splats, the premises' patches: groundFamily) keyed first.
   // 0 = as before (the default until the cold A/B). (var and declarations: the guard and early callers read these before
   // this line has run - no TDZ; an unset PACE_N paces nothing)
-  // ?pace=auto: half the machine's threads, 2 to 8 (the driver's compile workers scale with the cores; a phone gets 2-4)
-  var PACE_N = (() => { const m = typeof location !== 'undefined' && /[?&]pace=(\d+|auto)/.exec(location.search || ''); 
-    if (m && m[1] !== 'auto') return +m[1];   // PACE-ON (the user, 11 Nov ~16:00: "Ship it on, the drawbacks are not severe"): auto is the DEFAULT, ?pace=0 the opt-out
+  // ?links=auto: half the machine's threads, 2 to 8 (the driver's compile workers scale with the cores; a phone gets 2-4)
+  // PACE-KEY (WS-564, 23 Dec): the key was ?pace=N until then, and ?pace=1 - the frame clock's FORCE for the rigs (PACE
+  // below) - also linked ONE program at a time: a paced rig on a cold profile serialised ~600 D3D compiles and timed out.
+  // ?pace= no longer touches the links; GATE PACE's PACE-KEY rows read this line.
+  var PACE_N = (() => { const m = typeof location !== 'undefined' && /[?&]links=(\d+|auto)(?:&|$)/.exec(location.search || '');
+    if (m && m[1] !== 'auto') return +m[1];   // PACE-ON (the user, 11 Nov ~16:00: "Ship it on, the drawbacks are not severe"): auto is the DEFAULT, ?links=0 the opt-out
     const hc = (typeof navigator !== 'undefined' && navigator.hardwareConcurrency) || 4; return Math.max(2, Math.min(8, Math.floor(hc / 2))); })();
   // PACE-REVEAL: compileSliced's live paced jobs { left: reps not keyed yet, t: its last tick } and the reveal's cap when paced
   var PACED_JOBS = new Set(), PACE_CAP = 120000;

@@ -7,8 +7,8 @@ BASE_2      ; D:/Dev/perf-lab-built ; - ; new ; H5K ; -
 # (15:33, from the first six loads: pace 4 / 8 / 16 / 32 = 128 / 122 / 117 / 110 s, and from 16 up the step waits on the
 # pavement program alone, 56-63 s after it is handed over at the END of the world build. So: the fast pace with the
 # world build shortened, which hands the pavement over sooner; then the same with the two lean-compile switches.)
-BEST_1      ; D:/Dev/perf-lab-built ; pace=32&stripw=1&patchw=1&settle=near ; new ; H5K ; --rollout
-BEST_2      ; D:/Dev/perf-lab-built ; pace=32&stripw=1&patchw=1&settle=near&latelinks=1&cubelean=1 ; new ; H5K ; --rollout
+BEST_1      ; D:/Dev/perf-lab-built ; links=32&stripw=1&patchw=1&settle=near ; new ; H5K ; --rollout
+BEST_2      ; D:/Dev/perf-lab-built ; links=32&stripw=1&patchw=1&settle=near&latelinks=1&cubelean=1 ; new ; H5K ; --rollout
 # the load without the programs linked for views that may never open; the reflection cube's compile made lean
 LATELINKS_1 ; D:/Dev/perf-lab-built ; latelinks=1 ; new ; H5K ; -
 CUBELEAN_1  ; D:/Dev/perf-lab-built ; cubelean=1 ; new ; H5K ; -
@@ -40,7 +40,7 @@ PROGID0_1   ; D:/Dev/perf-lab-built ; progid=0 ; new ; H5K ; -
 BASE_4      ; D:/Dev/perf-lab-built ; - ; new ; H5K ; -
 NIGHT_1     ; D:/Dev/perf-lab-built ; day=night ; new ; H5K ; -
 NIGHTFIX_1  ; D:/Dev/perf-lab-built ; day=night&lampsfixed=1 ; new ; H5K ; -
-PACE32_1    ; D:/Dev/perf-lab-built ; pace=32 ; new ; H5K ; -
+PACE32_1    ; D:/Dev/perf-lab-built ; links=32 ; new ; H5K ; -
 OLDPAV_1    ; D:/Dev/perf-lab-built ; pavepolybound=0&pavereuse=0 ; new ; H5K ; -
 BASED_1     ; D:/Dev/perf-lab-built ; based=1 ; new ; H5K ; -
 ALPROCKS1_1 ; D:/Dev/perf-lab-built ; alprocks=1 ; new ; H5K ; -

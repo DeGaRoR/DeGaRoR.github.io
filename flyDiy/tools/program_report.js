@@ -78,10 +78,11 @@ function shares(rows) {
   return { busyMs: busy, peak };
 }
 
-// THE PACER'S N (app.js PACE_N: ?pace=N, else auto = half the machine's threads, 2 to 8; 0 = unpaced)
+// THE PACER'S N (app.js PACE_N: ?links=N, else auto = half the machine's threads, 2 to 8; 0 = unpaced)
+// (WS-564, 23 Dec: the key was ?pace=N until then - ?pace=1 is the frame clock's FORCE only; a log taken before reads auto)
 function paceN(log) {
-  const H = log.header || {}, m = /[?&]pace=(\d+|auto)/.exec(H.url || '');
-  if (m && m[1] !== 'auto') return { n: +m[1], how: '?pace=' + m[1] };
+  const H = log.header || {}, m = /[?&]links=(\d+|auto)(?:&|$)/.exec(H.url || '');
+  if (m && m[1] !== 'auto') return { n: +m[1], how: '?links=' + m[1] };
   const hc = H.cores || 4; return { n: Math.max(2, Math.min(8, Math.floor(hc / 2))), how: 'auto (' + hc + ' threads)' };
 }
 // IN FLIGHT over [t0, t1): per bin, the links submitted, the programs seen ready, and the time-mean number in flight

@@ -6,7 +6,7 @@ const out=path.resolve(process.argv[2]),fixture=process.argv[3];
 const selectedCase=process.argv.find(s=>s.startsWith('--case='))?.slice(7);
 if(!fixture)throw Error('Output and private fixture required');
 fs.mkdirSync(out,{recursive:true});
-const common='mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8';
+const common='mode=sandbox&parkstock=1&groundcache=0&perftrim=1&links=8';
 let cases=[
  ['reference-open','Reference, everything retained',''],
  ['animals-off','Animals','animals=0'],

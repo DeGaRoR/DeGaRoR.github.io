@@ -8,5 +8,5 @@
 # 'water', as their materials appear) - the four other heavy links ~35 s sooner.
 # TAG ; BUILT DIR ; QUERY ; PROFILE ; MODE ; EXTRA
 PAVEFIRST_1 ; D:/Dev/perf-lab-built ; pavefirst=1 ; new ; H5K ; -
-BESTE_1     ; D:/Dev/perf-lab-built ; pavefirst=1&groundfirst=1&latelinks=bg&pace=32&stripw=1&settle=near ; new ; H5K ; --rollout --init-file tools/perf/init_longtasks.js
+BESTE_1     ; D:/Dev/perf-lab-built ; pavefirst=1&groundfirst=1&latelinks=bg&links=32&stripw=1&settle=near ; new ; H5K ; --rollout --init-file tools/perf/init_longtasks.js
 HEAVYFIRST_1 ; D:/Dev/perf-lab-built ; pavefirst=1&groundfirst=1 ; new ; H5K ; -

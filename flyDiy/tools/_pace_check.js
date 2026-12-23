@@ -59,7 +59,7 @@ function make(opts) {
     FLYDIY_AA: { autoTarget: ms => targets.push(ms), autoState: () => ({ on: true, probing: false }) },
   };
   const performance = { now: () => clock.t };
-  const PACE = new Function('window', 'performance', block + '\nreturn PACE;')(window, performance);
+  const PACE = new Function('window', 'performance', (opts.block || block) + '\nreturn PACE;')(window, performance);
   const hide = t => { clock.t = t; document.hidden = true; vis.forEach(f => f()); document.hidden = false; };
   return { PACE, targets, clock, hide };
 }
@@ -168,6 +168,36 @@ for (const fps of [60, 'off']) {
   const { PACE: P3 } = make({ pref: { fps: 30 } });
   const f = P3.frame(undefined);
   verdict(f && f.steps === 1 && f.dt === 1 / 60, 'a call with no timestamp (the harness): one step of 1/60');
+}
+// 6b. PACE-KEY (WS-564, 23 Dec): ?pace=1 is the clock's FORCE only, the boot's link pacer (app.js PACE_N) has its own key,
+// ?links=N / ?links=auto. ?pace=1 had also linked ONE program at a time (a paced rig on a cold profile serialised ~600 D3D
+// compiles and timed out) and FORCE matched ?pace=10..19. PACE_N's line is lifted out of app.js as written and run on stub
+// locations (12 threads: auto = 6); FORCE through the PACE block above, in a rig. SELFTEST: the old regexes go red.
+{
+  const pa = src.indexOf('  var PACE_N = (() => {'), pb = pa > 0 ? src.indexOf('})();', pa) : -1;
+  const paceLine = pa > 0 && pb > pa ? src.slice(pa, pb + 5) : null;
+  const forceLine = (/    const FORCE = [^\n]*\n/.exec(block) || [null])[0];
+  verdict(!!paceLine && !!forceLine, 'PACE-KEY: the PACE_N line and the FORCE line found in app.js');
+  const OLD_PACE = '/[?&]pace=(\\d+|auto)/', OLD_FORCE = "    const FORCE = !!(W.location && /[?&]pace=1/.test(W.location.search || ''));\n";
+  const rows = (pLine, blk) => {
+    const N = search => new Function('location', 'navigator', pLine + '\nreturn PACE_N;')({ search }, { hardwareConcurrency: 12 });
+    const forced = search => !make({ rig: true, search, pref: { fps: 30 }, block: blk }).PACE.state().legacy;
+    return [
+      ['?pace=1 sets the clock (FORCE) and leaves the link pacer at auto (6)', forced('?pace=1') && N('?pace=1') === 6],
+      ['?mode=sandbox&pace=1&x=2 sets the clock, the pacer auto', forced('?mode=sandbox&pace=1&x=2') && N('?mode=sandbox&pace=1&x=2') === 6],
+      ['?links=1 gives 1, ?links=16 gives 16, ?links=0 gives 0 (the opt-out)', N('?links=1') === 1 && N('?a=b&links=16') === 16 && N('?links=0') === 0],
+      ['?links=auto and no key give auto (6); ?latelinks=1 is not the key', N('?links=auto') === 6 && N('') === 6 && N('?latelinks=1') === 6],
+      ['?pace=8 no longer sets the pacer (auto 6) and does not force the clock', N('?pace=8') === 6 && !forced('?pace=8')],
+      ['?pace=12 (and ?pace=10) does not set FORCE; ?pace=auto is not the clock', !forced('?pace=12') && !forced('?pace=10') && !forced('?pace=auto')],
+      ['?links=1 does not force the clock', !forced('?links=1')],
+    ];
+  };
+  if (paceLine && forceLine) {
+    for (const [label, ok] of rows(paceLine, block)) verdict(ok, '  ' + label);
+    const mutP = paceLine.replace(/\/\[\?&\]links=\(\\d\+\|auto\)\(\?:&\|\$\)\//, OLD_PACE), mutB = block.replace(forceLine, OLD_FORCE);
+    const red = rows(mutP, mutB).filter(r => !r[1]).length;
+    verdict(mutP !== paceLine && mutB !== block && red >= 3, '  SELFTEST: the old regexes (?pace=N the pacer, ?pace=1 unanchored) go red on ' + red + ' rows');
+  }
 }
 // 8. AUTO RECOVERS (G615)
 {

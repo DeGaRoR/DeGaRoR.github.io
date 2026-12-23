@@ -10,7 +10,7 @@ scenario.name='saved-cub-runway-bake-taxi-climb';scenario.what='Abbreviated nati
 scenario.steps=scenario.steps.slice(0,5);
 scenario.steps.splice(2,0,{name:'dry taxi chase',do:'camera',view:'chase',s:12},{name:'dry taxi cockpit',do:'camera',view:'cockpit',s:12});
 scenario.steps.push({name:'dry airborne chase',do:'camera',view:'chase',s:15},{name:'dry airborne cockpit',do:'camera',view:'cockpit',s:15});
-const query='mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8'+(id==='candidate'?'&pavfields=byte&pavstatic=1&pavways=1':'');
+const query='mode=sandbox&parkstock=1&groundcache=0&perftrim=1&links=8'+(id==='candidate'?'&pavfields=byte&pavstatic=1&pavways=1':'');
 fs.writeFileSync(path.join(out,'config.json'),JSON.stringify({id,query,scenario,scope:'Native rendered-frame comparison on the same build; original scuff, approved mist B, full scenery/runway geometry. Only accepted cliff/runtime-bake cuts. Saved-night cold load, noon selected afterwards. Fresh profile, driver cache not erased. Patch GPU/images after timing are not whole-world FPS.'},null,2));
 const init=`window.__GROUND_BENCH={nativeIds:new WeakMap()};\n`+fs.readFileSync(path.join(__dirname,'gl_passive_probe_init.js'),'utf8')+`\n(()=>{window.__RUNWAY_NATIVE={longTasks:[]};try{new PerformanceObserver(l=>{for(const e of l.getEntries())__RUNWAY_NATIVE.longTasks.push({t:e.startTime,ms:e.duration});}).observe({type:'longtask',buffered:true});}catch(_){}})()`;
 const stats=`({fields:PAVEMENT.microFieldStats(),ways:PAVEMENT.microWayStats(),descriptors:PAVEMENT.microStaticStats(),textures:FLYDIY_RENDERER.info.memory.textures,heap:performance.memory?{used:performance.memory.usedJSHeapSize,total:performance.memory.totalJSHeapSize}:null})`;

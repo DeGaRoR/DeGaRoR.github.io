@@ -7,7 +7,7 @@
 //   largest pending share, by owner; the first uses' ms; the long tasks over 50 ms during the loading (count, sum, worst).
 // Everything is tools/program_report.js's (the definitions are at the top of that file); this only picks and prints.
 //
-//   node tools/load_brief.js <flydiy-flightlog-*.json[.gz]> [--json] [--step worldCompile] [--label "pace=16"]
+//   node tools/load_brief.js <flydiy-flightlog-*.json[.gz]> [--json] [--step worldCompile] [--label "links=16"]
 //        [--steps compile,frames] [--miss 1]
 //   --steps a,b   A WARM ROW'S QUESTION (PERF-LEAD, 22 Nov): after the ten lines, three lines a named step (every screen's
 //                 step of that id): its seconds and kind; the programs it waited on whose link took over --miss seconds
@@ -88,7 +88,7 @@ module.exports = { brief, text };
 if (require.main === module) {
   const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] != null ? argv[i + 1] : d; };
   const file = argv.find((a, i) => !a.startsWith('--') && !(i > 0 && ['--step', '--label', '--steps', '--miss'].includes(argv[i - 1])));
-  if (!file) { console.error('usage: node tools/load_brief.js <flightlog.json[.gz]> [--json] [--step worldCompile] [--label "pace=16"]'); process.exit(2); }
+  if (!file) { console.error('usage: node tools/load_brief.js <flightlog.json[.gz]> [--json] [--step worldCompile] [--label "links=16"]'); process.exit(2); }
   const b = brief(AL.load(file), { step: opt('step', null), label: opt('label', null), steps: opt('steps', null) ? opt('steps').split(',').map(x => x.trim()).filter(Boolean) : [], miss: opt('miss', null) == null ? null : +opt('miss') });
   console.log(argv.includes('--json') ? JSON.stringify(b) : text(b));
 }

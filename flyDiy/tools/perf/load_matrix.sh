@@ -11,7 +11,7 @@
 #   TAG      one word, the row's name (its log is <out>/<TAG>.log)
 #   BUILT DIR  a BUILT flyDiy parent dir (served read-only), e.g. D:/Dev/perfcodex-built - or a LIVE page's address
 #            (https://degaror.github.io/flyDiy/): loaded over the network as a player loads it, no server stood
-#   QUERY    the page's query without '?', or '-' (e.g. mode=sandbox&pace=16)
+#   QUERY    the page's query without '?', or '-' (e.g. mode=sandbox&links=16)
 #   PROFILE  'new' = a fresh Chrome profile (a COLD load), or a name: the profile <out>/profile_<name> is kept, so the
 #            first row that names it is cold and the next ones are a returning player's (WARM)
 #   MODE     H5K = headed, window 5120,1440 (default) | HL = headless 1920,1080 (the old ledger's way) | HxW,H = headed W,H
