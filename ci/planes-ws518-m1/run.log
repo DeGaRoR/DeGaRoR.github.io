@@ -11,6 +11,7 @@ BATCH_DONE 3 2026-12-23T03:59:30Z
 BATCH_DONE 4 2026-12-23T04:37:26Z
 BATCH_DONE 5 2026-12-23T04:50:42Z
 BATCH_DONE 6 2026-12-23T05:09:58Z
+BATCH_DONE 7 2026-12-23T05:10:07Z
 
 cmd (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ACCEPT,AIDS,ALTIPORT,ARCHETYPES,AUDIOENG,BENCH,BOATLAB,BRAKEDRAW,CANDIDATES,CLIP,CONTRACTS,COOL,COWL,CREWSEATS,CTXRESTORE,DERIVED,DESIGNCHECK,DESIGNSIM,DMGMEMBERS,DMGPOD,ECON,ENGCONFIG,ENGINEDIALS,ENGUNITS,FIN,FLEET,FLEX,FREIGHT,GEN,GEOPARITY,GPSFACE,HANDLE,HULL,JOIN,JOINPARITY,LEAVES,LIVERYFRAME,LIVERYSET,LIVERYSTICKERS,LOAD,MEDIA,MISSIONFEAS,MISSIONS,MUDCOAT,NACLAG,NAMES,NEWPLANE,OPENORDER,PARTS,PERFBENCH,PHONEFX,PHONETRIP,PILLAR,PILOT,PILOTCANFLY,PLANEFICHE,PLANELISTS,POD,PRICE,PROCURE,PROFILE,PROPCLEAR,QSCUT,ROLLSND,SIMWORKER,SNAPSHOTS,SPECFIX,STICKERFIT,STOL,STORY,TAILSKIN,TAXICLEAR,TECH,TIPROW,UISMOKE,WINGFLEX,WINGSTRUCT
 [run_gates] 0/113 jobs done · running PHONETRIP 30 s, ENGUNITS 30 s
@@ -6903,3 +6904,32 @@ wall            1153.8 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 exit 1
 ---- batch 6 end 2026-12-23T05:09:58Z ----
+---- batch 7 start 2026-12-23T05:10:00Z ----
+cmd (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=WINGSTRUCT
+=== WINGSTRUCT ===
+cub plane 0R cub 8532t
+  cub plane 0L cub 8532t
+  jodel plane 0R dbox 5798t
+  jodel plane 0L dbox 5798t
+  metal plane 0R alloy 10488t
+  metal plane 0L alloy 10488t
+  floats plane 0R alloy 11064t
+  floats plane 0L alloy 11064t
+  twinFloats plane 0R cub 10146t
+  twinFloats plane 0L cub 10146t
+  petrel plane 0R carbon 1224t
+  petrel plane 0L carbon 1224t
+  petrel plane 1R carbon 1176t
+  petrel plane 1L carbon 1176t
+  selftest: 19 of 19 caught
+  229 checks
+GATE WINGSTRUCT: PASS
+
+──────── summary ────────
+WINGSTRUCT PASS     6.9 s
+total              6.9 s
+wall               6.9 s  (jobs 2)
+
+BATTERY: PASS
+exit 0
+---- batch 7 end 2026-12-23T05:10:07Z ----

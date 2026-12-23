@@ -1,4 +1,4 @@
-IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 76 PASS, 17 FAIL, 3 PENDING, 1 3, 3 SKIPPED-BROWSER (rows = gates and shards).
+IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 77 PASS, 17 FAIL, 2 PENDING, 1 3, 3 SKIPPED-BROWSER (rows = gates and shards).
 Verdict = each gate's / shard's own GATE line. No GATE line = NO VERDICT; a timeout cut = CUT; an OOM kill gets one re-run alone.
 
 gate/shard        | verdict
@@ -98,7 +98,7 @@ TECH              | PASS
 TIPROW            | PASS
 UISMOKE           | PASS
 WINGFLEX          | FAIL
-WINGSTRUCT        | PENDING
+WINGSTRUCT        | PASS
 CARDS             | PENDING (node part runs after the battery)
 BETA              | SKIPPED-BROWSER (a browser gate; not run)
 DMGCERTCOST       | SKIPPED-BROWSER (a browser gate; not run)
@@ -207,6 +207,7 @@ PHONETAP          | SKIPPED-BROWSER (page_rig.js, a browser gate; not run)
 [UISMOKE] GATE UISMOKE: PASS
 [WINGFLEX] GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
 [WINGFLEX] GATE WINGFLEX: FAIL (1)
+[WINGSTRUCT] GATE WINGSTRUCT: PASS
 
 ==== every FAIL row, word for word (by gate / shard) ====
 -- ALTIPORT/0 of 4 --
@@ -475,4 +476,4 @@ FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.
   FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
 
 ==== totals ====
-PASS: 76, FAIL: 17, PENDING: 3, 3: 1, SKIPPED-BROWSER: 3  (100 rows)
+PASS: 77, FAIL: 17, PENDING: 2, 3: 1, SKIPPED-BROWSER: 3  (100 rows)
