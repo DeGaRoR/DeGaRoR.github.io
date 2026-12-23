@@ -1,11 +1,10 @@
-# WORKER-2 status, 2026-12-23 01:58Z
+# WORKER-2 status, 2026-12-23 01:59Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **heatadv-1**, started 01:13Z
 - **tracecert2-m**, started 01:53Z
-- **heatadv-3**, started 01:56Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -721,6 +720,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - heatadv-3 (* Engines heat, ~3 min: HEATNET,COOL --jobs=1 on 0b780e28c, built) STARTED in the side lane alongside tracecert2-m (light, single-job; report as heatadv-2: verdicts, FAIL rows, ALL of HEATNET's section); out claude/ci-results-heatadv-3
 - * Garage: car3-b NEVER RAN. HELPER-E has been disconnected since 22 Dec 14:01 and never picked up the job (like F). Per Garage's message, the old tip ea07e76f9 was only wanted if it had already run, so it's dropped; car3-c on the new tip is the result. - * World airfields: wxmenu-m1 (10 gates on master 8dec759d6) queued on HELPER-A after a0-rt-fix-4; out claude/ci-results-wxmenu-m1
 - HELPER-A says it never received tracecert-m (01:15) and was idle at 01:58; my a0-rt-fix-4 (01:22) and wxmenu-m1 (01:58) messages may also have missed it, so both were resent at 02:00 in one message (a0-rt-fix-4 first)
+- heatadv-3 DONE 01:59 (* Engines heat, 0b780e28c built, side lane): claude/ci-results-heatadv-3 adcedaa7c, HEATNET PASS, COOL PASS, no FAIL rows. NEG rows all ok, e.g. 'NEG (b): the ring zeroed drops the flow (0.595 -> 0.023 kg/s)' (was 0.595 -> 0.595 in heatadv-2). summary.txt has ALL of HEATNET's section; run.log whole
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -729,6 +729,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| heatadv-3 | 01:59 | end | DONE  PASS 2 / FAIL 0 / NO VERDICT 0; heatadv-3 (* Engines heat (cooling revamp)): ref 0b780e28ce014de7df568e89b8cfe8864c8800e7 (claude/engines-heat-wip 0b780e28c, built here (side lane wtfix)), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 HEATNET        PASS; L01 COOL           PASS; FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:; ALL of HEATNET's lines (its === HEATNET === section of L01.lo |
 | heatadv-2 | 01:53 | end | FAIL  PASS 1 / FAIL 1 / NO VERDICT 0; heatadv-2 (* Engines heat (cooling revamp), replaces heatadv-1): ref e34907ee81c44a270f724c6289f2dabdae6b0e38 (claude/engines-heat-wip e34907ee8, built here), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 HEATNET        FAIL (3); L01 COOL           PASS; FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:; ALL of HEATNET's lines (its === HEATNET === section of  |
 | reds-pilotpage-1 | 01:50 | end | reds-pilotpage-1: GATE PILOTPAGE: FAIL (4); PILOTPAGE alone on master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, --jobs=1, no build; verdict from the gate's own GATE line; gates.log whole; FAIL / THROW rows, word for word:; FAIL cabin_expert (w1 circuit, expert, 0.3 min): no report read (    at /workspace/wt/flyDiy/tools/rollout_perf.js:418:19 /     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)); FAIL cub_expert (HOME,w3, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target /     at /workspace/wt/flyDiy/tools/tour_real.js:187:19 /     at proc |
 | car1-a | 01:13 | end | car1-a: branch DRIVE-TRIP: FAIL;VEHICLE: PASS;TOW: FAIL;TRAILER: PASS / master DRIVE-TRIP: PASS;VEHICLE: PASS;TOW: FAIL;TRAILER: PASS; car1-a (* Garage, WS-531): branch 2fe53f33d823f89a654784227d938a96cc545eeb (claude/garage-car-1) vs master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, both built here; verdicts from each check's own GATE line; full logs run.log (branch) and master.log; exits: build exit 0 == _drive_trip_check exit 1 == _vehicle_check exit 0 == _tow_check exit 1 == _trailer_check exit 0; GATE lines:; FAIL rows, word for word:; DRIVE-TRIP's TRIP / LANE / PLAIN / RUNWAY / CARPLACES  |
