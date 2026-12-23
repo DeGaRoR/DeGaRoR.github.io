@@ -4,4 +4,6 @@ git rev-parse HEAD (branch worktree, git worktree add --detach): 5a6b423c36fc811
 build (from flyDiy/): node tools/build.js -> exit=0; UTC 2026-12-23T01:17:20Z -> 2026-12-23T01:17:27Z; not committed
 run (from flyDiy/, detached): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 > run.log 2>&1 ; started UTC 2026-12-23T01:17:27Z; still running
 attempt 1: started UTC 2026-12-23T00:31:22Z, KILLED by a container restart at [run_gates] 9/508 jobs done, 0 GATE lines printed (seen UTC 2026-12-23T01:17:20Z); this is attempt 2 (fresh build and run)
+2026-12-23T05:15:52Z harness notice: the kernel OOM-killed at least one process in the poll window ending now; progress then: [run_gates] 59/508 jobs done · running PATCHWORKER 204 s, COMPSTEPS 65 s
+  dmesg: Memory cgroup out of memory: Killed process 6736 (node) total-vm:73261464kB, anon-rss:8574944kB (which gate: see its section when printed)
 nproc: 4   node -v: v22.24.0   memory: 16087 MB
