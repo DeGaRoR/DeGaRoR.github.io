@@ -1,0 +1,30 @@
+DONE deform-flutterlive: NOT LIVE through the game's autopilot. Jodel level: grows from 0.4 V_D under MY loop, but CLEAN to 0.8 V_D with the game's own aileron + pitch laws (and with the ailerons held at 0); descent (controls frozen at trim + a +-0.3 m/s antisymmetric tip kick): decays at 0.4-0.8 V_D (sigma -1.5..-1.9). Chinook level: clean at 0.4-0.6 (game laws: 0.5 creeps sigma +0.08, 350 -> 450 N in 8 s, no break; 0.7/0.8 NO VERDICT, break at release); descent frozen: decays 0.4-0.7, neutral at 0.8 (3.5 s), and 30 s frozen / elevator fixed at 0.8 V_D @3000 m: decays, no break (my elevator loop broke it at 22-27 s). Jodel 0.5 V_D held (my loop): c x1.5 grows (sigma +1.25 vs +1.43), c x2 NO VERDICT (the sim breaks at 0.02 s: doubled dashpots exceed the explicit step), certificate detached / damage off grows (+0.79, a ~52 kN limit cycle, no break). Mode: antisymmetric wing BENDING with FUSELAGE ROLL, hinged on the centre-section X 316/317 (41 % of the strain energy), 6.34 Hz at zero airspeed, zeta 0.011 (structural, beam dashpots); pusherLight's: antisym wing bending + front-fuselage (S0-S1 bay) twist, 9.00 Hz, zeta 0.017.
+
+!! THIS CORRECTS deform-divergence ("not the loop"): the growing antisymmetric oscillation of the Jodel and the pusherLight is DRIVEN BY MY AILERON LOOP's roll-rate term (da = -1.2 roll - 0.4 p, unfiltered, every 1/60 s, unlimited slew). The mode rolls the fuselage, so the sensed roll / roll rate carries it at 6-9 Hz and that feedback pumps it. Jodel 0.5 V_D held:
+   my loop GROWS +1.43 | ailerons 0 DECAYS -0.48 | roll-rate term removed DECAYS -0.44 | rudder 0 GROWS +1.35 | elevator fixed at trim GROWS +0.57 | the GAME's aileron law DECAYS -0.45.
+   pusherLight 0.6 / 0.7 V_D held: my loop GROWS +0.86 / +1.61 (8.8 Hz, 111/141) | ailerons 0 DECAYS -0.28 / -0.22 | game aileron law DECAYS -0.25 / -0.19 | both game laws DECAYS.
+   The Chinook's 2.7 Hz tail oscillation + fuselage break at 0.8 V_D is NOT aileron-driven (my loop / game ailerons / ailerons 0: all break at 22-27 s) but my ELEVATOR loop's: elevator fixed at trim (with the game's ailerons) or everything frozen: no break in 30 s, the tail ring decays 67 -> 1 N.
+   So the divergence job's breakup speeds are my controller's, not the airframe's. What remains in the airframes: the modes are lightly damped (zeta 0.011 / 0.017) and a high-gain roll-rate (or pitch) loop at the frame rate can drive them.
+
+Side: origin/master 30bc6dbc9c454b9a806e1f44de43fb22984d394e (built = committed), certificate attached (genCertAttach) + damage on unless stated.
+fl_fly.js <build> <frac V_D> <level|hold|frozen> --watch=a,b [--alt] [--cmul] [--nocert] [--noail] [--norud] [--elevfix --de=] [--rateoff] [--gameail] [--gameelev] [--T]:
+  placed at V = frac x V_D, 400 m over the asked altitude (0 = "sea level"). level: engine on, throttle PI holds V, the elevator holds level (vertical speed);
+  hold: dv_hold's held dive (engine off); frozen: every control frozen at --de from t 0, the tip kick at 0.5 s, 3 s after it. The watched pair's (Fa - Fb)/2:
+  Hz from its zero crossings, sigma from ln(max |x - mean| per 0.25 s) from 1 s (frozen: 0.6 s) to the first break. A break before 0.5 s = NO VERDICT (the
+  jump onto the load at release). --gameail / --gameelev: the GAME AUTOPILOT's aileron / pitch law in place of mine (flight_core ~29022-29130 + S.slew: attitude
+  filter attFilt, rate filter rateFilt, da = clamp(rollP (0 - ph) - rollD p, +-0.30), de = clamp(pitchP (thC - th) - pitchD q + Ith, +-1), the servo slew; card
+  gains from def.params.ap: Jodel rollP 1.308 rollD 0.418 pitchP/pitchD from ap, slew 1.189, attFilt 0.7, rateFilt 0.15; Chinook rollP 3.72 rollD 0.631 pitchP
+  0.697 pitchD 0.615 slew 1.375). With --gameelev the pitch COMMAND is still mine (speed hold / level), rate limited to ap.pitchCmdSlew.
+(b) The player autopilot path (pilot_trace.js) flies circuits / cross-countries and has no target-speed descent, so (b) is the FALLBACK: frozen at trim + kick
+  (trims = dv_hold's slow-loop elevator at that speed). As a live check pilot_trace flew the Jodel's normal circuit (Expert, HOME): completed, top speed 29.5 m/s
+  (0.44 V_D), no event (out/pilot_jodel.out/.csv; NB pilot_trace does not attach the certificate). The Jodel's ap.VCruise is 35.1 m/s = 0.52 V_D.
+(c) the modal: fl_modal.js (free body, zero airspeed, the flight k, zeta = v'Cv/2w from the beam dashpots; no aero): out/modal_*.out.
+  Jodel: 5.61 Hz sym wing bending (zeta 0.004) | 6.34 Hz ANTISYM: KE wing 30 % / fuselage 29 % / tail 25 % / other 12 % / centre 3 %, wing bending 100 % (torsion 0),
+    fuselage rigid roll 1.71 rad per unit rms, top strain 316 WB-WF 20.7 % + 317 20.7 % (opposite phase), zeta 0.0109 | 9.45 Hz antisym tail (0.009) | the same with
+    the certificate attached (k unchanged).
+  pusherLight: 4.87 Hz antisym tail rock (0.002) | 9.00 Hz ANTISYM: KE fuselage 41 / wing 23 / tail 21 / other 14 %, wing bending 99 %, top strain the S0-S1 front-bay
+    diagonals (46/47/50/51/48/49, 4.6-6.0 % each), 111/141 WF-S0 4.4 % each (opposite phase), zeta 0.0173.
+  In flight (frozen, kicked) the Jodel's ring climbs with speed: 5.96 (0.4) 6.77 (0.5) 7.56 (0.6) 9.92 (0.7) Hz - the aero stiffens it; under my aileron loop it
+  locks at 6.0-6.1 Hz (the structural mode with the fuselage rolling).
+
+TABLE: table.txt (every run: verdict, sigma, Hz, loops, c, cert, max |x| per 2 s, V / nz / de ranges, first breaks). Raw: out/*.out.

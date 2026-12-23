@@ -1,0 +1,1 @@
+job deform-flutterlive; side origin/master 30bc6dbc9c (/workspace/wt/tm, built = committed); nproc 4 node v22.24.0; runfl.sh (pass 1: level/frozen/hold c), runfl2.sh (game aileron law / noail), runfl3.sh (both game laws), single runs by hand (loop switches, Chinook 30 s), pilot_trace Jodel circuit
