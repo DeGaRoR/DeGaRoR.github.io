@@ -1,0 +1,9 @@
+JOB deform-underbuilt (WORKER-10 helper) - node probe only, no gates
+side: origin/claude/deform-tailgust-wip c4a525f10cb1fda85b824c989b511500a3365e66 (worktree /workspace/wt/card; node flyDiy/tools/build.js -> build 503d5aabf947, uncommitted, never pushed)
+UTC start: 2026-12-23T03:53:55Z
+UTC end: 2026-12-23T04:53:51Z
+nproc: 4
+node: v22.24.0
+builds: builds.tsv (every plane_lists row with a file, /private/i skipped: none; 101 rows, 1 file missing in the tree: builds/cessna172r_floats_2026-11-08.json)
+commands: per build, from flyDiy/: timeout 900 node --max-old-space-size=3000 under.js $PWD <file> builds/<key>.json  (one at a time; resumable: an existing JSON is skipped); then node report2.js <dir> builds.tsv src/core/30_solver.js > summary.txt
+files: under.js (the probe), report2.js (the assembler), builds/*.json (one per build: excluded counts, every under-built member, every tail joint), run.log
