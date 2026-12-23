@@ -1,5 +1,13 @@
 DONE a0-reds2-ws109 (A0 Assist, via HELPER-A): GATE WS109's jodel:w4 rows at the 3 merges that touch src/core, then the card again (a repeat)
 
+TABLE  sha | jodel:w4:student | jodel:w4:expert | GATE WS109 (4 shards)
+  1 18d5a4780 (reds-h: 43_pilot +13)                                  | completed 269 s | completed 262 s | PASS x4
+  2 9cf43f26d (pilotreds-1: 25_airfield, 38c_route, 39b_servos, 43_pilot) | capsized 259 s  | completed 322 s | PASS / FAIL (1) / PASS / PASS
+  3 31b133b4e (pilotreds-2: 43_pilot +8)                              | capsized 261 s  | completed 262 s | PASS / FAIL (1) / PASS / PASS
+  4 1c9c5bc43 (the card, a repeat)                                    | capsized 261 s  | completed 274 s | PASS / FAIL (1) / PASS / PASS
+  => first bad: 9cf43f26d (pilotreds-1); 18d5a4780 good. The card repeats the capsize (not a flake). (Step 1 completed, so no early stop.)
+
+
 step1 18d5a4780b22452d54b265a985db8ecf31160f29 HEAD checked; built in place, exit 0 (not committed)
 step2 9cf43f26d645332a6ae750bc7922abcc76abec67 HEAD checked; built in place, exit 0 (not committed)
 step3 31b133b4e68436d4b8a99a2e496a9929bb3d7518 HEAD checked; built in place, exit 0 (not committed)
