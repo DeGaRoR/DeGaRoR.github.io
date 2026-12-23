@@ -1,4 +1,4 @@
-PARTIAL (77/77 gates finished) - planes-ws518-a3, 8d13e3a5 (claude/planes-ws518-slice). Rows (gate or shard): 3 SKIPPED-BROWSER, 90 PASS, 22 FAIL, 2 CUT
+DONE - planes-ws518-a3, 8d13e3a5 (claude/planes-ws518-slice). Rows (gate or shard): 3 SKIPPED-BROWSER, 90 PASS, 22 FAIL, 2 CUT
 
 BETA            | SKIPPED-BROWSER
 DMGCERTCOST     | SKIPPED-BROWSER
