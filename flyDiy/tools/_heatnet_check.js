@@ -19,6 +19,8 @@
 //   NO FREE WAY OUT  a cowl with a face and no outlet passes nothing through the fins (the margin 0, its limit the outlet)
 //   DETERMINISM  (5.2-9) the same card twice gives the same numbers, bit for bit
 //   OFF          GEN_RULES.heatNet false: no network in the answer, the outlet sized as before (GATE COOL holds the rest)
+//   GILLS (H1e)  the user 23 Dec: "Be generous with the gills": a gill plate drains on either mounting, its pressure is
+//                the same whichever way it faces, and its whole plate area (spec.cooling.gillsPlate) is what extracts
 //   SIDES (H1d)  which side of the fins an opening feeds is where it sits (genHeatSide), never a pressure mean: a big
 //                outlet added at a tractor's firewall end raises the flow and turns no other opening round; Garage's
 //                cut-out pair adds flow; a pusher's turned cowl takes its air in at the firewall end and out round the
@@ -207,7 +209,16 @@ console.log('SIDES (H1d: where an opening sits decides which side of the fins it
   const c = net(T, -1, [{ what: 'cutout', A: 0.0096, n: 2, pos: [0.3986, 0.0323, 0.2010], normal: [0.967, -0.111, 0.230] }]);
   ok(c.S.m > a.S.m && c.by('cutout')[0] === -1, 'Garage\'s cut-out pair (ws522-1\'s headless figures) drains the fins and adds flow: ' + a.S.m.toFixed(3) + ' -> ' + c.S.m.toFixed(3));
   const p = net(T, 1);
-  ok(p.by('ring')[0] === 1 && p.by('gills')[0] === 1 && p.by('face')[0] === -1 && p.S.m > 0, 'a pusher\'s turned cowl: the ring and the gills feed the fins, the face round the spinner drains them (' + p.S.m.toFixed(3) + ' kg/s)');
+  ok(p.by('ring')[0] === 1 && p.by('band')[0] === 1 && p.by('face')[0] === -1 && p.S.m > 0, 'a pusher\'s turned cowl: the ring and the band feed the fins, the face round the spinner drains them (' + p.S.m.toFixed(3) + ' kg/s)');
+  // GILLS (H1e, the user 23 Dec: "Be generous with the gills. Do not require that they face any direction for extracting,
+  // and consider the whole plate area as an extraction surface")
+  ok(p.by('gills')[0] === -1 && a.by('gills')[0] === -1, 'GILLS: a gill plate drains the fins on a tractor AND on a pusher (always the outlet side)');
+  const G = (normal, uz) => C.genHeatOpenP({ pos: [0.3, 0, 0.07], normal, gill: true }, { p: -50, q: 600 }, uz, K, 0.7);
+  const faces = [[0, 0, 1], [0, 0, -1], [1, 0, 0], [0.5, 0, -0.87], [0, -1, 0]];
+  ok(faces.every(n => G(n, -1) === G(faces[0], -1) && G(n, 1) === G(faces[0], -1)), 'GILLS: a gill plate\'s pressure is the same whichever way it faces, on either mounting (' + G(faces[0], -1).toFixed(0) + ' Pa)');
+  const plate = net(Object.assign({}, T, { gillsPlate: 0.06 }), -1), slots = net(T, -1);
+  ok(plate.S.m > slots.S.m && C.genHeatOpenings({ cowl: { len: 0.7 }, cooling: { gills: 0.006, gillsPlate: 0.06 } }, { k: 0 }).list.find(B => B.what === 'gills').A === 0.06,
+     'GILLS: the plate\'s whole area (0.06 m2) is what the network reads, not the slots (0.006): the flow ' + slots.S.m.toFixed(3) + ' -> ' + plate.S.m.toFixed(3));
   let seed = 11, bad = 0;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   for (let t = 0; t < 40; t++) {

@@ -877,7 +877,7 @@ function genHeatOpenings(S, op) {
     exit:     { pos: [0, -Rc, 0], normal: [0, 0, -1] },
     ring:     { pos: [0, -Rc, 0], normal: [0, 0, -1] },
     band:     { pos: [Rc, 0, 0], normal: nrm([1, 0, -1]) },
-    gills:    { pos: [Rc, 0, 0.1 * L], normal: nrm([0.5, 0, -0.87]) },
+    gills:    { pos: [Rc, 0, 0.1 * L], normal: nrm([0.5, 0, -0.87]), dir: 'out' },
     cutout:   { pos: [Rc, 0, 0.5 * L], normal: [1, 0, 0] },
     cabinHeat:{ pos: [0, 0.5 * Rc, 0], normal: [0, 0, -1], dir: 'out' },
   };
@@ -886,8 +886,10 @@ function genHeatOpenings(S, op) {
     if (!(A > 0)) return;
     const pos = o && Array.isArray(o.pos) ? o.pos.map(Number) : base.pos, normal = nrm(o && Array.isArray(o.normal) ? o.normal.map(Number) : base.normal);
     const r = o && Array.isArray(o.pos) ? Math.hypot(pos[0], pos[1]) : (base.r != null ? base.r : Math.hypot(pos[0], pos[1]));
+    // (H1e, the user 23 Dec: "Be generous with the gills. Do not require that they face any direction for extracting":
+    // a gill plate always drains the fins, whatever way it is drawn or listed)
     list.push({ what, A, n: n > 0 ? n : 1, pos, normal, r, gill: what === 'gills',
-                dir: (o && o.dir) || base.dir || null, item: o && o.item != null ? o.item : null });
+                dir: what === 'gills' ? 'out' : (o && o.dir) || base.dir || null, item: o && o.item != null ? o.item : null });
   };
   // THE LIST AND THE FIXED KEYS, KIND BY KIND (WS-520 6b + WS-522): an entry of spec.cooling.openings (unit 0's sizes, scaled
   // by the unit's area factor) or of units[k].openings (that unit's own sizes) stands for its KIND - a kind the list
@@ -914,7 +916,9 @@ function genHeatOpenings(S, op) {
   if (!hasRing && !named.has('exit')) add('exit', kf * n0(C.exit), 1, AT.exit);
   if (hasRing && !named.has('ring')) add('ring', U.ring != null ? n0(U.ring) : kf * n0(C.ring), 1, AT.ring);
   if (hasRing && !named.has('band')) add('band', U.band != null ? n0(U.band) : kf * n0(C.band), 1, AT.band);
-  if (!named.has('gills')) add('gills', kf * n0(C.gills), 1, AT.gills);
+  // (H1e: the gills' WHOLE PLATE when the cowl layer measured it - "consider the whole plate area as an extraction
+  // surface" - else the slots as before)
+  if (!named.has('gills')) add('gills', kf * n0(+C.gillsPlate > 0 ? C.gillsPlate : C.gills), 1, AT.gills);
   return { list, L, Rc };
 }
 
@@ -936,8 +940,9 @@ function genHeatDpNeed(EN, eng, path, EF) {
   return { dp: KN.dpRef * CORE_MATH.pow(eng.powerW / cyl / KN.cylRef, KN.dpExp), src: 'law', cyl };
 }
 function genHeatOpenP(B, at, uz, K, L) {
-  const c = -B.normal[2] * uz;
   const flush = (B.pos[2] > 0.7 * L ? K.cpShoulder : K.cpFlush) + (B.gill ? K.cpGill : 0);
+  if (B.gill) return at.p + at.q * flush;                         // (H1e: a gill plate extracts whatever its facing - its skin's suction + the gills')
+  const c = -B.normal[2] * uz;
   const cp = c >= 0 ? flush + (K.etaR - flush) * c * c : flush + (K.cpBase - flush) * (-c);
   return at.p + at.q * cp;
 }
@@ -970,8 +975,8 @@ function genHeatAdvice(A) {
   let hint = '';
   if (!ok) {
     if (H.limit === 'engine') hint = 'the fins bind (' + Math.round(H.net.dpNeed) + ' Pa across them, ' + H.net.dpSrc + '): more openings will not do it - a faster cooling climb or a gentler engine';
-    else if (H.limit === 'outlet') hint = !(H.flow > 0) ? 'no way out for the air: draw an outlet ' + (A.pushes ? 'round the spinner (a pusher\'s face)' : 'at the firewall end (a lowered bottom, gills)')
-      : 'the way out is too small: ' + (fin(H.outPass) ? 'about ' + r3(H.outPass) + ' m2 of outlet ' : 'a bigger outlet ') + (A.pushes ? 'round the spinner' : 'at the firewall end');
+    else if (H.limit === 'outlet') hint = (!(H.flow > 0) ? 'no way out for the air: ' : 'the way out is too small' + (fin(H.outPass) ? ' (about ' + r3(H.outPass) + ' m2 needed)' : '') + ': ') +
+      'add gills - their whole plate extracts, whichever way they face - or ' + (A.pushes ? 'open the face round the spinner (a pusher\'s way out)' : 'lower the cowl\'s bottom at the firewall end');
     else hint = 'the inlets are too small' + (fin(H.inPass) ? ': about ' + r3(H.inPass) + ' m2 facing the air' : '');
   }
   return { margin: r2(m), limit: H.limit, level: m < K.pass ? 'fail' : m < K.warn ? 'warn' : 'pass', taxi: A.taxi ? r2(A.taxi.margin) : null,
