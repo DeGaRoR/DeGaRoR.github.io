@@ -1,0 +1,59 @@
+tools/flight_core.js (5258.6 KB), index.html (21341.6 KB), dev.html (153.6 KB), career_core.17fcaf6d.js (687.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f9dae4fc4b9b (496 named inputs), 2830 ms
+GATE LIGHTKEY
+  ok   1 vendor/three.min.js carries the light-free key (the macro test and renderer.lightFreeKeys)
+  note no node_modules/three here (FLYDIY_NODE_MODULES): the patch-on-npm row is skipped; the bundle rows run
+  ok   2 ON: light-free shader links nothing in the second light layout (the shed's program, its key)
+  ok   2 ON: light-free sprite links nothing in the second light layout (the shed's program, its key)
+  ok   2 ON: light-free shaderFog links nothing in the second light layout (the shed's program, its key)
+  ok   2 ON: standard (its text reads the counts) is keyed and linked again for the second layout
+  ok   2 ON: shaderLit (its text reads the counts) is keyed and linked again for the second layout
+  ok   2 ON: basicMap (its text reads the counts) is keyed and linked again for the second layout
+  ok   2 ON: points (its text reads the counts) is keyed and linked again for the second layout
+  ok   2 ON: line (its text reads the counts) is keyed and linked again for the second layout
+  ok   2 ON: trapInclude (its text reads the counts) is keyed and linked again for the second layout
+  ok   2 ON: trapHook (its text reads the counts) is keyed and linked again for the second layout
+  ok   2 ON: the second layout links only the 7 that read the counts  (7 links)
+  ok   3 OFF (three as shipped): every material links again for the second layout - the fault the gate guards  (10 links)
+  ok   4 NOTHING DRAWN CHANGES: every material's program text ON = OFF, both layouts (20 material-scenes)
+  ok   5 no src/viewer file reads a light count off a shader (the patch's one assumption: the counts reach a text only by its macros)  (186 files)
+  ok   6 app.js: ?lightkey=0 sets renderer.lightFreeKeys = false (three as shipped)
+  ok   SELFTEST red on a broken twin: the OFF run judged as ON
+  ok   SELFTEST red on a broken twin: the ON run judged as OFF
+  ok   SELFTEST red on a broken twin: one material's text altered
+  ok   SELFTEST red on a broken twin: a source that reads shader.numPointLights
+  ok   SELFTEST red on a broken twin: an app.js without the switch
+GATE LIGHTKEY: PASS
+GATE LIGHTONE
+  -- part U: the app's block on the real three
+  ok   U1 control: without the pads the two scenes key a lit material apart  (0,1,3,6,0,0,0,0,1,0,0,0|sh1 / 0,1,2,1,0,1,0,0,0,0,0,0|sh0)
+  ok   U1 ONE KEY: synced, the shed and the world key a lit material the same (one program)  (0,2,3,6,0,1,0,0,1,0,0,0|sh1 / 0,2,3,6,0,1,0,0,1,0,0,0|sh1)
+  ok   U1 the layout is reachable (nothing differs that a pad cannot match)  (null)
+  ok   U2 the pads draw nothing: black, intensity 0, a pad's shadow never updated and no map made (9 pads)
+  ok   U2 after a rendered frame of each scene the pads' shadows still have no map
+  ok   U2 every real light as it was (colour, intensity, shadow, visibility)
+  ok   U2 no mesh added
+  ok   U2 the pads within LONE.max a scene  (shed 2, world 7)
+  ok   U1 the aircraft rolled out (its lights in the world, the shed's stand-ins up): still one key  (0,2,3,6,0,1,0,0,1,0,0,0|sh1 / 0,2,3,6,0,1,0,0,1,0,0,0|sh1)
+  ok   U3 the lamps' maps (the higher presets' shed): no pads in either scene, the reason said  (differ: sS 5/0)
+  ok   U3 more than LONE.max pads (the derelict hall's fill): none  (pads over 8 (2/13))
+  ok   U4 the world guessed before its rig is the built one (shadows off)  ({"dS":0,"d":1,"pS":0,"p":2,"sS":0,"sM":0,"sSM":0,"s":1,"h":1,"r":0,"lp":0})
+  ok   U4 the world guessed before its rig is the built one (shadows on)  ({"dS":2,"d":0,"pS":0,"p":2,"sS":0,"sM":0,"sSM":0,"s":1,"h":1,"r":0,"lp":0})
+  ok   U5 ?lightone=0 adds nothing (lever 2 alone)
+  ok   SELFTEST red on a broken twin: a pad with light
+  ok   SELFTEST red on a broken twin: a pad whose shadow updates (autoUpdate left on)
+  ok   SELFTEST red on a broken twin: two keys whose light fields differ
+  -- part P: the page at the laptop preset (a child process)
+  ok   P the page child ran and reported
+  note programs after the boot 344 (132 light twins), after the roll-out 361 (149 light twins)
+  ok   P shed: the one layout is on, nothing differs that a pad cannot match  (null)
+  ok   P shed: three's light fields of the shed's scene = the world's (one program per material)  (0,3,3,1,0,1,0,0,0,0,0,0|sh0 / 0,3,3,1,0,1,0,0,0,0,0,0|sh0)
+  ok   P shed: pads stand (the laptop shed and world differ on their own)  (shed 0, world 3)
+  ok   P flight: the one layout is on, nothing differs that a pad cannot match  (null)
+  ok   P flight: three's light fields of the shed's scene = the world's (one program per material)  (0,3,2,1,0,1,0,0,0,0,0,0|sh0 / 0,3,2,1,0,1,0,0,0,0,0,0|sh0)
+  ok   P flight: pads stand (the laptop shed and world differ on their own)  (shed 0, world 2)
+  ok   SELFTEST red on a broken twin: a page record whose two scenes key apart
+GATE LIGHTONE: PASS
+LIGHTONE CENSUS q="" preset laptop: after the boot 344 programs (132 light twins), after the roll-out 361 (149 light twins); shed 0,3,2,1,0,1,0,0,0,0,0,0|sh0 world 0,3,2,1,0,1,0,0,0,0,0,0|sh0; why null
+{"query":"","preset":"laptop","shed":{"where":"shed","programs":344,"twins":132,"lightOne":true,"state":{"target":{"dS":0,"d":3,"pS":0,"p":3,"sS":0,"sM":0,"sSM":0,"s":1,"h":1,"r":0,"lp":0},"why":null,"walks":2,"walkMs":0,"max":8},"shed":"0,3,3,1,0,1,0,0,0,0,0,0|sh0","world":"0,3,3,1,0,1,0,0,0,0,0,0|sh0","pads":{"shed":0,"world":3}},"flight":{"where":"flight","programs":361,"twins":149,"lightOne":true,"state":{"target":{"dS":0,"d":3,"pS":0,"p":2,"sS":0,"sM":0,"sSM":0,"s":1,"h":1,"r":0,"lp":0},"why":null,"walks":4,"walkMs":0,"max":8},"shed":"0,3,2,1,0,1,0,0,0,0,0,0|sh0","world":"0,3,2,1,0,1,0,0,0,0,0,0|sh0","pads":{"shed":0,"world":2}},"errors":40}
+LIGHTONE CENSUS q="lightone=0" preset laptop: after the boot 266 programs (54 light twins), after the roll-out 266 (54 light twins); shed 0,3,2,1,0,1,0,0,0,0,0,0|sh0 world 0,1,2,1,0,1,0,0,0,0,0,0|sh0; why "not yet"
+{"query":"lightone=0","preset":"laptop","shed":{"where":"shed","programs":266,"twins":54,"lightOne":false,"state":{"target":null,"why":"not yet","walks":0,"walkMs":0,"max":8},"shed":"0,3,3,1,0,1,0,0,0,0,0,0|sh0","world":"0,1,2,1,0,1,0,0,0,0,0,0|sh0","pads":{"shed":0,"world":0}},"flight":{"where":"flight","programs":266,"twins":54,"lightOne":false,"state":{"target":null,"why":"not yet","walks":0,"walkMs":0,"max":8},"shed":"0,3,2,1,0,1,0,0,0,0,0,0|sh0","world":"0,1,2,1,0,1,0,0,0,0,0,0|sh0","pads":{"shed":0,"world":0}},"errors":40}

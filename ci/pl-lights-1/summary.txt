@@ -1,0 +1,7 @@
+PROGRAMS NO VERDICT (no GATE line in log: still running)
+LIGHT NO VERDICT (no GATE line in log: still running)
+GFX NO VERDICT (no GATE line in log: still running)
+ROUNDTRIP NO VERDICT (no GATE line in log: still running)
+FRAMECOST NO VERDICT (no GATE line in log: still running)
+LIGHTKEY NO VERDICT (no GATE line in log: still running)
+LIGHTONE NO VERDICT (no GATE line in log: still running)
