@@ -1,1 +1,98 @@
-IN PROGRESS (not done): [run_gates] 4/32 jobs done · running DMGNOSE 69 s
+DONE  PASS 22 / FAIL 8 / NO VERDICT 0   (30 gates; job cards-mb4, SHA 86206e6c419b9f6a9993734826ebf700824ba5d8)
+Battery footer: BATTERY: FAIL — never deliver red.
+
+== Per gate (verdict from its own GATE line(s), word for word) ==
+DMGMEMBERS  |  GATE DMGMEMBERS: PASS
+DMGCERT  |  GATE DMGCERT: PASS
+DMGGEAR  |  GATE DMGGEAR: FAIL
+DMGCERTCOST  |  GATE DMGCERTCOST: PASS
+DMGWIND  |  GATE DMGWIND: PASS
+DMGNOSE  |  GATE DMGNOSE: PASS
+DMGFALL  |  GATE DMGFALL: PASS
+DMGCLUSTERS  |  GATE DMGCLUSTERS: FAIL
+DMGINST  |  GATE DMGINST: PASS
+DMGINTEGRITY  |  GATE DMGINTEGRITY: PASS
+DMGSKIN  |  GATE DMGSKIN: PASS
+DMGUPLOAD [shard 0/3]  |  GATE DMGUPLOAD: PASS
+DMGUPLOAD [shard 1/3]  |  GATE DMGUPLOAD: PASS
+DMGUPLOAD [shard 2/3]  |  GATE DMGUPLOAD: PASS
+DMGSETTLE  |  GATE DMGSETTLE: FAIL
+DMGDRIVE  |  GATE DMGDRIVE: PASS
+DMGNOSEOVER  |  GATE DMGNOSEOVER: PASS
+DMGWRECK  |  GATE DMGWRECK: PASS
+DMGWALL  |  GATE DMGWALL: FAIL
+DMGHEAL  |  GATE DMGHEAL: PASS
+DMGDAMP  |  GATE DMGDAMP: FAIL (4)
+DMGHULL  |  GATE DMGHULL: PASS
+DMGPLOUGH  |  GATE DMGPLOUGH: PASS
+DMGTYRE  |  GATE DMGTYRE: FAIL (5)
+DMGFLOATTO  |  GATE DMGFLOATTO: PASS
+DMGFABRIC  |  GATE DMGFABRIC: PASS
+DMGCOMPOSITE  |  GATE DMGCOMPOSITE: PASS
+DMGSCAR  |  GATE DMGSCAR: FAIL (2 of 111)
+DMGGLASS  |  GATE DMGGLASS: PASS
+DMGOCCUPANT  |  GATE DMGOCCUPANT: PASS
+DMGDETERMINISM  |  GATE DMGDETERMINISM: FAIL
+DMGSCUFF  |  GATE DMGSCUFF: PASS
+
+== FAIL rows of each red gate, word for word ==
+
+--- DMGGEAR ---
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+  FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+
+--- DMGCLUSTERS ---
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+
+--- DMGSETTLE ---
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
+
+--- DMGWALL ---
+  FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
+  FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
+
+--- DMGDAMP ---
+FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+
+--- DMGTYRE ---
+FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+
+--- DMGSCAR ---
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+
+--- DMGDETERMINISM ---
+  FAIL  the census: 621 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos (node tools/_core_math_sites.js --apply)
+  FAIL  cub/taxi/on: Chromium 159.0.8154.112 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+  FAIL  cub/noseover/on: Chromium 159.0.8154.112 1ff1343600d445e7 (24 broken, 10813.0 J) - node bcea26cb3899473d (24)
+  FAIL  cub/trunk0/on: Chromium 159.0.8154.112 c495d975aa91bf67 (104 broken, 26586.2 J) - node e98a055d9b5078ac (103)
+  FAIL  cub/trunk25/on: Chromium 159.0.8154.112 cea36f7795141833 (54 broken, 13699.4 J) - node d465c0968e95d505 (54)
+  FAIL  cub/trunk0/off: Chromium 159.0.8154.112 f734fe71d2a1bde8 (0 broken, 0.0 J) - node ab0a43ffebdf2175 (0)
+  FAIL  cub/flight/off: Chromium 159.0.8154.112 55d468227ba5dbd2 (0 broken, 0.0 J) - node 5f553beb754fecab (0)
+  FAIL  jodel/taxi/on: Chromium 159.0.8154.112 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+  FAIL  jodel/noseover/on: Chromium 159.0.8154.112 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+  FAIL  jodel/trunk0/on: Chromium 159.0.8154.112 96ce733b5ccc3de2 (131 broken, 12262.4 J) - node 698de62e2f5cdd9f (131)
+  FAIL  jodel/trunk25/on: Chromium 159.0.8154.112 0c46178ba6d4d6c9 (59 broken, 4533.2 J) - node 1b4accb78be3acdf (59)
+  FAIL  jodel/trunk0/off: Chromium 159.0.8154.112 75d57c0119f4d226 (0 broken, 0.0 J) - node 8886fabe0c7c5d04 (0)
+  FAIL  jodel/flight/off: Chromium 159.0.8154.112 52626914665975ff (0 broken, 0.0 J) - node b159f7f3474e6ea2 (0)
+  FAIL  metal/taxi/on: Chromium 159.0.8154.112 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+  FAIL  metal/noseover/on: Chromium 159.0.8154.112 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+  FAIL  metal/trunk0/on: Chromium 159.0.8154.112 42ed3467f5aacf0c (116 broken, 39283.9 J) - node 2789b85a9583bb38 (116)
+  FAIL  metal/trunk25/on: Chromium 159.0.8154.112 cccc1c2897a0360f (36 broken, 19037.2 J) - node 8d43ef740da205ed (36)
+  FAIL  metal/trunk0/off: Chromium 159.0.8154.112 6675fd43943aa1e7 (0 broken, 0.0 J) - node 6f0af92a5db5ebd1 (0)
+  FAIL  metal/flight/off: Chromium 159.0.8154.112 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
+  FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 38948 differ
