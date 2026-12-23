@@ -1,4 +1,4 @@
-DONE pl-tank-1 - card eb978df39: PASS 10 / FAIL 0 / NO VERDICT 1; master 8dec759d6: PASS 9 / FAIL 0 / NO VERDICT 1 (of 11; not on master: TANKTAIL); red on the card only: none [RE-RUN of INSTANT alone, --jobs=1, labelled: card: GATE INSTANT: FAIL (4 row(s) differ); master: GATE INSTANT: FAIL (4 row(s) differ)]
+DONE pl-tank-1 - card eb978df39: PASS 10 / FAIL 0 / NO VERDICT 1; master 8dec759d6: PASS 9 / FAIL 0 / NO VERDICT 1 (of 11; not on master: TANKTAIL); red on the card only: none [RE-RUN of INSTANT alone, --jobs=1, labelled: card: GATE INSTANT: FAIL (4 row(s) differ); master: GATE INSTANT: FAIL (4 row(s) differ); the same 4 rows on both sides]
 
 Verdicts only from each gate's own GATE line; a timeout, crash, kill or missing GATE line is NO VERDICT. Logs: card_node.log, card_browser.log, master_node.log, master_browser.log. Commands and times: meta.txt.
 
@@ -21,7 +21,15 @@ GARAGEBUGS      | PASS       | PASS
 
 == RE-RUN: GATE INSTANT alone (--jobs=1), after the main run's NO VERDICT (kernel OOM kill at --jobs=2 beside INSTANTREL); the main run's verdict above is unchanged ==
 card: GATE INSTANT: FAIL (4 row(s) differ); master: GATE INSTANT: FAIL (4 row(s) differ)
--- card FAIL rows (word for word):
-   (none)
--- master FAIL rows (word for word):
-   (none)
+-- the failing rows (INSTANT marks a red row DIFFER, not FAIL; run times dropped), word for word:
+-- card (4):
+   halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)
+   roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)
+   noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)
+   dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)
+-- master (4):
+   halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)
+   roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)
+   noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)
+   dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)
+-- by name: the same 4 rows on both sides, word for word; card only 0, master only 0: INSTANT is red on BOTH SIDES, not from the card.
