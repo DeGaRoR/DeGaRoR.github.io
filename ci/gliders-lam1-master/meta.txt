@@ -1,0 +1,15 @@
+SHA: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD check (git rev-parse HEAD in job worktree): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+UTC start: Wed Dec 23 10:40:26 UTC 2026
+UTC end: (still running at Wed Dec 23 11:30:26 UTC 2026)
+nproc: 4
+free -g:
+               total        used        free      shared  buff/cache   available
+Mem:              15           8           2           0           5           7
+Swap:              0           0           0
+node -v: v22.24.0
+build: none (nobuild; commit carries its own build)
+commands:
+  git fetch origin 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+  git worktree add --detach /workspace/wt-job 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+  cd /workspace/wt-job/flyDiy && nohup node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=DESIGNCHECK,DERIVED,CARDDRAG,DRAGROWS,WINGFLEX > ../gates.log 2>&1 &
