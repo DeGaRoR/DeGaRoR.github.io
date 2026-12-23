@@ -1,2 +1,13 @@
 p HEAD 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3
 p build exit 0
+p gates(ARCHETYPES) exit 1
+p GATE ARCHETYPES: PASS
+p GATE ARCHETYPES: PASS
+p GATE ARCHETYPES: FAIL (1)
+p GATE ARCHETYPES: FAIL (1)
+p caravan exit 0
+p caravan   ok     Caravan-alike: the shakedown clears it for a circuit
+p caravan   ok     Caravan-alike: the circuit completes
+p caravan   ok     Caravan-alike: full stop inside 700 s
+m HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e
+m build exit 0
