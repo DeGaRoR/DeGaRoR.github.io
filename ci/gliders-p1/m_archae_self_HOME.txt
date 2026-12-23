@@ -1,0 +1,71 @@
+SPEC engines [{"type":"a65_sensenich74","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1379111894549565,"y":0.39822142939184174,"z":0,"custom":{"mass":7.07609514901394,"powerW":11803.96754050795,"rpm":2600,"gear":1,"torque":43.35368728080283,"aspiration":"electric","family":"electric","cooling":"air","cgAft":0.13,"name":"custom Outrunner electric 12 kW"},"sense":1}] prop {"pitch":"maker","D":0.95,"blades":2,"material":"carbon","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 41 engModel undefined cw_propD 0.95
+DEF powerplant a65_sensenich74 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":11803.96754050795}
+PROP maker D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel fitted
+WING stall AoA 15.7 deg (incidence 1.5 deg), Vs 11.4 m/s
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.4 m/s, engines 1, damage on; to HOME Jolene AFB 13/31 (2325 m , elev 32)
+REST lowest node 132 at 0.101 m above the ground; wheels on ground 2; pitch -7.9 deg
+   0.0 PHASE ROLL agl 0 V 0.0
+   0.0   h 0 V 0.0 vs 0.0 pitch -8 bank 1 aoa -139.3 (-889% of stall) V/Vs 0.00 q 0.0 nz 0.99 de 0.02 thr 0.00 to 1149 m
+   2.0   h 0 V 2.5 vs -0.0 pitch -7 bank 8 aoa 2.0 (13% of stall) V/Vs 0.22 q 0.9 nz 0.99 de 0.02 thr 1.00 to 1147 m
+   4.0   h 0 V 5.9 vs -0.0 pitch -7 bank 0 aoa 1.9 (12% of stall) V/Vs 0.51 q -0.8 nz 0.99 de 0.02 thr 1.00 to 1139 m
+   6.0   h 0 V 9.2 vs -0.0 pitch -7 bank 2 aoa 2.3 (14% of stall) V/Vs 0.80 q 0.2 nz 1.00 de 0.02 thr 1.00 to 1123 m
+   8.0   h 1 V 12.3 vs 0.2 pitch 0 bank 1 aoa 8.1 (52% of stall) V/Vs 1.07 q 17.5 nz 1.03 de 0.19 thr 1.00 to 1102 m
+   8.5 LIFT-OFF 12.9 m/s, 53 m from the start
+   8.5 PHASE LIFTOFF agl 1 V 12.9
+  10.0   h 2 V 13.9 vs 1.2 pitch 6 bank -0 aoa 9.7 (62% of stall) V/Vs 1.21 q 0.9 nz 1.01 de 0.07 thr 1.00 to 1076 m
+  12.0   h 5 V 14.4 vs 1.3 pitch 4 bank 0 aoa 7.9 (50% of stall) V/Vs 1.25 q -0.3 nz 0.94 de 0.02 thr 1.00 to 1047 m
+  14.0   h 7 V 15.3 vs 1.1 pitch 2 bank -0 aoa 7.4 (47% of stall) V/Vs 1.34 q 0.8 nz 1.00 de 0.02 thr 1.00 to 1018 m
+  16.0   h 10 V 15.9 vs 1.4 pitch 2 bank 0 aoa 6.4 (41% of stall) V/Vs 1.39 q -0.9 nz 0.99 de -0.02 thr 1.00 to 987 m
+  16.4 PHASE CLIMB agl 11 V 16.0
+  18.0   h 13 V 16.2 vs 1.7 pitch 3 bank 0 aoa 6.2 (39% of stall) V/Vs 1.41 q 0.7 nz 0.99 de -0.02 thr 1.00 to 955 m
+  20.0   h 17 V 16.3 vs 1.7 pitch 3 bank -0 aoa 6.1 (39% of stall) V/Vs 1.42 q -0.3 nz 0.98 de -0.02 thr 1.00 to 922 m
+  22.0   h 20 V 16.3 vs 1.8 pitch 3 bank -0 aoa 5.9 (38% of stall) V/Vs 1.42 q -0.1 nz 0.99 de -0.03 thr 1.00 to 890 m
+  24.0   h 24 V 16.5 vs 1.4 pitch 3 bank 0 aoa 6.7 (43% of stall) V/Vs 1.44 q -0.1 nz 0.96 de 0.01 thr 1.00 to 858 m
+  26.0   h 27 V 17.1 vs 1.5 pitch 2 bank -0 aoa 6.5 (41% of stall) V/Vs 1.49 q -0.2 nz 0.99 de 0.00 thr 1.00 to 824 m
+  28.0   h 30 V 17.4 vs 1.6 pitch 2 bank 0 aoa 5.9 (38% of stall) V/Vs 1.52 q -0.8 nz 0.99 de -0.02 thr 1.00 to 790 m
+  30.0   h 34 V 17.7 vs 1.8 pitch 2 bank -0 aoa 5.7 (37% of stall) V/Vs 1.55 q -1.5 nz 0.99 de -0.02 thr 1.00 to 755 m
+  32.0   h 38 V 17.8 vs 1.9 pitch 3 bank 0 aoa 5.5 (35% of stall) V/Vs 1.56 q -1.3 nz 0.99 de -0.02 thr 1.00 to 719 m
+  34.0   h 42 V 17.8 vs 2.0 pitch 3 bank -0 aoa 5.6 (36% of stall) V/Vs 1.56 q -0.3 nz 0.99 de -0.03 thr 1.00 to 684 m
+  36.0   h 46 V 17.8 vs 2.0 pitch 3 bank 0 aoa 5.6 (36% of stall) V/Vs 1.56 q -1.0 nz 0.99 de -0.04 thr 1.00 to 648 m
+  38.0   h 50 V 17.8 vs 2.0 pitch 3 bank -0 aoa 5.6 (36% of stall) V/Vs 1.56 q -1.1 nz 0.98 de -0.04 thr 1.00 to 613 m
+  40.0   h 54 V 17.8 vs 2.0 pitch 3 bank -0 aoa 5.6 (36% of stall) V/Vs 1.55 q 0.3 nz 0.98 de -0.03 thr 1.00 to 578 m
+  42.0   h 58 V 17.8 vs 2.0 pitch 3 bank 0 aoa 5.7 (36% of stall) V/Vs 1.55 q 1.3 nz 0.98 de -0.03 thr 1.00 to 542 m
+  44.0   h 62 V 17.8 vs 2.0 pitch 3 bank -0 aoa 5.8 (37% of stall) V/Vs 1.55 q 0.3 nz 0.98 de -0.03 thr 1.00 to 507 m
+  46.0   h 67 V 17.7 vs 2.0 pitch 3 bank 0 aoa 5.8 (37% of stall) V/Vs 1.55 q -0.3 nz 0.98 de -0.03 thr 1.00 to 472 m
+  48.0   h 71 V 17.7 vs 2.0 pitch 3 bank -0 aoa 5.7 (36% of stall) V/Vs 1.55 q -0.8 nz 0.98 de -0.03 thr 1.00 to 436 m
+  50.0   h 75 V 17.7 vs 2.0 pitch 3 bank -0 aoa 5.7 (36% of stall) V/Vs 1.55 q -0.8 nz 0.98 de -0.03 thr 1.00 to 401 m
+  52.0   h 79 V 17.7 vs 2.0 pitch 3 bank 0 aoa 5.8 (37% of stall) V/Vs 1.55 q 0.6 nz 0.98 de -0.03 thr 1.00 to 366 m
+  54.0   h 83 V 17.7 vs 2.0 pitch 3 bank -0 aoa 5.9 (37% of stall) V/Vs 1.55 q 1.1 nz 0.98 de -0.03 thr 1.00 to 331 m
+  56.0   h 87 V 17.7 vs 2.0 pitch 3 bank 0 aoa 5.8 (37% of stall) V/Vs 1.55 q -0.1 nz 0.98 de -0.03 thr 1.00 to 295 m
+  58.0   h 91 V 17.7 vs 2.0 pitch 3 bank -0 aoa 5.7 (36% of stall) V/Vs 1.55 q -1.0 nz 0.98 de -0.03 thr 1.00 to 260 m
+  60.0   h 95 V 17.7 vs 2.0 pitch 3 bank -0 aoa 5.7 (36% of stall) V/Vs 1.55 q -0.5 nz 0.98 de -0.03 thr 1.00 to 225 m
+  62.0   h 99 V 17.7 vs 1.9 pitch 3 bank 0 aoa 5.8 (37% of stall) V/Vs 1.55 q 0.8 nz 0.98 de -0.03 thr 1.00 to 190 m
+  64.0   h 103 V 17.7 vs 1.9 pitch 3 bank -0 aoa 5.9 (38% of stall) V/Vs 1.55 q 1.0 nz 0.98 de -0.03 thr 1.00 to 154 m
+  66.0   h 107 V 17.7 vs 1.9 pitch 3 bank 0 aoa 5.8 (37% of stall) V/Vs 1.55 q -0.3 nz 0.98 de -0.03 thr 1.00 to 119 m
+  68.0   h 111 V 17.7 vs 2.0 pitch 3 bank -0 aoa 5.7 (36% of stall) V/Vs 1.55 q -1.0 nz 0.98 de -0.03 thr 1.00 to 84 m
+  70.0   h 115 V 17.7 vs 1.9 pitch 3 bank -0 aoa 5.7 (36% of stall) V/Vs 1.55 q -0.4 nz 0.98 de -0.03 thr 1.00 to 49 m
+  72.0   h 119 V 17.7 vs 1.9 pitch 3 bank 0 aoa 5.8 (37% of stall) V/Vs 1.55 q 0.9 nz 0.98 de -0.03 thr 1.00 to 14 m
+  74.0   h 123 V 17.7 vs 1.9 pitch 3 bank -0 aoa 5.9 (38% of stall) V/Vs 1.55 q 0.8 nz 0.98 de -0.03 thr 1.00 to 22 m
+  76.0   h 127 V 17.7 vs 1.9 pitch 3 bank 0 aoa 5.8 (37% of stall) V/Vs 1.55 q -0.5 nz 0.98 de -0.03 thr 1.00 to 57 m
+  78.0   h 131 V 17.7 vs 1.9 pitch 3 bank -0 aoa 5.7 (36% of stall) V/Vs 1.55 q -0.9 nz 0.98 de -0.03 thr 1.00 to 92 m
+  80.0   h 136 V 17.7 vs 1.9 pitch 3 bank -0 aoa 5.7 (37% of stall) V/Vs 1.55 q -0.3 nz 0.98 de -0.03 thr 1.00 to 127 m
+  82.0   h 140 V 17.7 vs 1.9 pitch 3 bank 0 aoa 5.8 (37% of stall) V/Vs 1.55 q 1.0 nz 0.98 de -0.03 thr 1.00 to 163 m
+  84.0   h 144 V 17.7 vs 1.9 pitch 3 bank -0 aoa 5.9 (38% of stall) V/Vs 1.55 q 0.7 nz 0.98 de -0.03 thr 1.00 to 198 m
+  86.0   h 148 V 17.8 vs 1.9 pitch 3 bank 0 aoa 5.8 (37% of stall) V/Vs 1.55 q -0.6 nz 0.98 de -0.03 thr 1.00 to 233 m
+  88.0   h 152 V 17.8 vs 1.9 pitch 3 bank -0 aoa 5.7 (36% of stall) V/Vs 1.55 q -0.9 nz 0.98 de -0.03 thr 1.00 to 269 m
+  90.0   h 156 V 17.8 vs 1.9 pitch 3 bank -0 aoa 5.7 (37% of stall) V/Vs 1.55 q -0.1 nz 0.98 de -0.03 thr 1.00 to 304 m
+  92.0   h 160 V 17.8 vs 1.9 pitch 3 bank 0 aoa 5.8 (37% of stall) V/Vs 1.55 q 1.1 nz 0.98 de -0.03 thr 1.00 to 339 m
+  94.0   h 164 V 17.8 vs 1.9 pitch 3 bank -0 aoa 5.9 (38% of stall) V/Vs 1.55 q 0.5 nz 0.98 de -0.03 thr 1.00 to 375 m
+  96.0   h 168 V 17.8 vs 1.9 pitch 3 bank 0 aoa 5.8 (37% of stall) V/Vs 1.55 q -0.7 nz 0.98 de -0.03 thr 1.00 to 410 m
+  98.0   h 172 V 17.8 vs 1.9 pitch 3 bank -0 aoa 5.7 (36% of stall) V/Vs 1.55 q -0.8 nz 0.98 de -0.03 thr 1.00 to 445 m
+ 100.0   h 176 V 17.8 vs 1.9 pitch 3 bank -0 aoa 5.7 (37% of stall) V/Vs 1.55 q 0.0 nz 0.98 de -0.03 thr 1.00 to 480 m
+ 102.0   h 180 V 17.8 vs 1.9 pitch 3 bank 0 aoa 5.9 (37% of stall) V/Vs 1.55 q 1.1 nz 0.98 de -0.03 thr 1.00 to 516 m
+ 104.0   h 184 V 17.8 vs 1.9 pitch 3 bank -0 aoa 5.9 (37% of stall) V/Vs 1.55 q 0.4 nz 0.98 de -0.03 thr 1.00 to 551 m
+ 106.0   h 188 V 17.8 vs 1.9 pitch 3 bank 0 aoa 5.8 (37% of stall) V/Vs 1.55 q -0.8 nz 0.98 de -0.03 thr 1.00 to 587 m
+ 107.6 PHASE CROSSWIND agl 191 V 17.8
+ 108.0   h 192 V 17.7 vs 2.4 pitch 5 bank -6 aoa 6.7 (43% of stall) V/Vs 1.55 q 2.9 nz 1.13 de -0.05 thr 1.00 to 622 m
+ 108.8 BREAK x1 (total 1) agl 194.3 V 17.4 gPeak 1.5 first {"beam":536,"cls":"tail","t":110.77191666906361,"seam":"fitting","grp":5,"how":"kink"}
+       first break beam 536 cap tension 1.26 kN, compression 1.32 kN
+       its ends [93,"HTL",[4.79,1.24,-1.33],24,"S6BL",[5.11,0.94,-0.1]] cls tail L 1.305
+ 108.8 CRASHED: a tail member broke at 110.78333333573066
+END archae self: phase CROSSWIND, outcome null; at HOME (635 m from its centre), surface 5, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND

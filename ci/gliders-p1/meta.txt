@@ -17,3 +17,6 @@ each run's whole stdout+stderr -> ci/gliders-p1/<side>_<name>.txt
 side p: HEAD dbaec3276969bc0212ff1965dd960478319d5bfe, checked (2026-12-23T01:49:09Z)
 side p: build exit 0, 3 s, version.json: 64f1ea7cae74 (2026-12-23T01:49:12Z)
 side p end UTC 2026-12-23T02:07:42Z
+side m: HEAD 007ca32a159545fcda6f2c0c1f5702a570981e3c, checked (2026-12-23T02:07:45Z)
+side m: build exit 0, 2 s, version.json: 17fbb9c51f9e (2026-12-23T02:07:47Z)
+side m end UTC 2026-12-23T02:25:50Z
