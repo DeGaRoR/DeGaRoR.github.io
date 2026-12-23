@@ -73,3 +73,16 @@ gust cases WS-539 and the launch hook cases WS-524).
   REALREFS: the same row on both: "FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final".
   DMGCERT PASS on both; T's certificates list gustStabUp, gustStabDn, gustFinR, gustFinL among their cases; REPORT rows of DMGCERT (40)
     and DMGNOSE (14) equal once ms are masked. Other gates: no red rows.
+
+=== DMGGEAR RE-RUN, uncapped (helper 8, 2026-12-23T19:36:42Z) ===
+Both sides were NO VERDICT before (cut at 1800 s). T = 275d762eecc80eab1dd6364bbd20d4895b7d2f55 (rev-parse 275d762eecc80eab1dd6364bbd20d4895b7d2f55, build exit 0); P = 6bd15909f8ade33aeb0de51863436c5f439a59de (rev-parse 6bd15909f8ade33aeb0de51863436c5f439a59de, build exit 0). Builds not committed.
+In each worktree, tools/run_gates.js was copied to tools/run_gates_long.js, and the only edit was adding "timeout: 10800_000" to the DMGGEAR row (checked with grep and diff: one line, line 471). run_gates reads the child timeout as job.gate.timeout || 1800_000; the row's "wall: 1800" is only its expected time.
+From flyDiy/: node --max-old-space-size=6144 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGGEAR, T then P, alone on the machine (nproc 4, node v22.24.0).
+ T: 18:51:02Z -> 19:13:52Z, exit 1: GATE DMGGEAR: FAIL   (rerun_dmggear_T.log)
+ P: 19:13:52Z -> 19:36:28Z, exit 1: GATE DMGGEAR: FAIL   (rerun_dmggear_P.log)
+ FAIL rows: the same 5 on both sides, word for word (none on one side only):
+  FAIL a touchdown at a firm one, 1.5 m/s: 0.74 (gear FLD-S2TR, tension)
+  FAIL a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+  FAIL a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+  FAIL the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group wing0R:root (WF-WB, tension); then wing1L:root, tw:gear, wing0L:root, wing1R:root, fin:attach, gearR:gear, gearL:gear, stab:attach, wing1R:strut, wing1L:strut, wing1R:interplane, wing1L:interplane, eng:mount; broke up: the fuselage parted (S0TL off the core)
