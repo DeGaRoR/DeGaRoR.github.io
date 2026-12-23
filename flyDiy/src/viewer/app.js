@@ -19590,7 +19590,16 @@
             let i = 0; while (i < a.length && i < b.length && a.charCodeAt(i) === b.charCodeAt(i)) i++;
             return { p, at: i, len: [a.length, b.length], garage: a.slice(Math.max(0, i - 80), i + 160), field: b.slice(Math.max(0, i - 80), i + 160) }; });
           if (S.parts.indexOf('census') >= 0 && rec.list && lastList) { const had = new Set(rec.list), now = new Set(lastList);
-            S.censusDiff = { garage: rec.list.filter(e => !now.has(e)).slice(0, 12), field: lastList.filter(e => !had.has(e)).slice(0, 12), n: [rec.list.length, lastList.length] }; }
+            // (an entry is path:visible:count:hash - its path is the object; ONE SIDE ONLY first, by path, counted as a multiset,
+            // up to 40 a side; then the same paths with another value, up to 12 a side)
+            const pathOf = e => e.split(':').slice(0, -3).join(':');
+            const bag = L => { const m = new Map(); for (const e of L) { const p = pathOf(e); m.set(p, (m.get(p) || 0) + 1); } return m; };
+            const only = (L, other) => { const m = new Map(other), out = []; for (const e of L) { const p = pathOf(e), c = m.get(p) || 0; if (c > 0) m.set(p, c - 1); else out.push(e); } return out; };
+            const gB = bag(rec.list), fB = bag(lastList), gOnly = only(rec.list, fB), fOnly = only(lastList, gB);
+            const gOnlyS = new Set(gOnly), fOnlyS = new Set(fOnly);
+            S.censusDiff = { n: [rec.list.length, lastList.length],
+              garageOnly: gOnly.slice(0, 40), fieldOnly: fOnly.slice(0, 40), onlyN: [gOnly.length, fOnly.length],
+              garage: rec.list.filter(e => !now.has(e) && !gOnlyS.has(e)).slice(0, 12), field: lastList.filter(e => !had.has(e) && !fOnlyS.has(e)).slice(0, 12) }; }
           return null; }
         const v = rec.visual; rec = null; S.hit++; S.why = 'hit'; S.parts = [];
         return v;
