@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T03:21:02Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.93 1.71 1.19
+- State: ALIVE. Updated: 2026-12-23T04:38:32Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.32 2.48 2.02
 
 ## Running now (here)
 - RESTART 03:02Z: the container restarted again (uptime 0) while I was inside a turn, polling. pl-rufus-2 had already finished (its logs were complete); summary written by hand. Lanes restarted 03:06Z: LD (pl-labdrag-g2) is running now, then PL2.
@@ -9,7 +9,7 @@
 - ws515-g2 (* Pilot, 01:30Z: g1 without NINESTRIPS, which exists only on the nine-strips branch) forwarded to the same helper in g1's place; out claude/ci-results-ws515-g2.
 - deform-archmodes (Deform, 03:20Z) queued on helper session_01RorUqJJabyvFBURAMmjCsd after its reds-ws189-5b-1 re-run; out claude/ci-results-deform-archmodes.
 - deform-underbuilt (Deform) queued on helper session_01RorUqJ2pa4ZE6sZbqs1P7u, after ws515-g1; out claude/ci-results-deform-underbuilt.
-- QUEUE ORDER NOW (03:06Z): lane LD pl-labdrag-g2 (now resumable steps, logs in /workspace/wt/ld_out; at the card INSTANT --budget held probe at 03:20Z) (* Perf Lead, RELEASE item Wed 12:00, so ahead of non-release work) -> lane PL2 openorder-2, genfuel-4 -> the join gates (monomain/tipfloat) . ws515-g1 (* Pilot) HANDED at 01:25Z to helper session_01RorUqJ2pa4ZE6sZbqs1P7u (its own container), out claude/ci-results-ws515-g1.
+- QUEUE ORDER NOW (03:06Z): lane LD pl-labdrag-g2 (resumable steps. Part 1, the probes, done 04:37Z and pushed: LABMOUSE PASS + selftest PASS on the card; INSTANT FAIL with the same 4 rows on card and master in all 3 modes, so a master red. Part 2, the gates, running since 04:37Z) (* Perf Lead, RELEASE item Wed 12:00, so ahead of non-release work) -> lane PL2 openorder-2, genfuel-4 -> the join gates (monomain/tipfloat) . ws515-g1 (* Pilot) HANDED at 01:25Z to helper session_01RorUqJ2pa4ZE6sZbqs1P7u (its own container), out claude/ci-results-ws515-g1.
 - pl-labdrag-g2 SCOPE, my call: the job says the node gates of the whole battery on 584b96ced and on master. The node part of the battery is 451 gates, and run_gates' own walls for 276 of them sum to 26 h serial. Two sides at jobs=2 cannot finish by 12:00. The diff is _cage_ui.js (the drag budget) + the new LABMOUSE gate, so I run the 38 node gates whose own file drives the editor drag/CAGE_UI (AUDIO,BOOMBOX,UISMOKE,CTXRESTORE,PHONEFX,PHONETRIP,PHONELAND,LABMOUSE,BATTPLACE,BACKGUARD,FRAMECOST,ROUNDTRIP,ROLLANIM,CARDDRAG,BUILD,SKINMAT,TAILSKIN,LIVERY,WEATHER,CABINLAMP,EDBUGS,INSTANT,INSTANTREL,DERIVED,NACLAG,WINGROWS,OPENORDER,CREWLOAD,FLOATKIT,SAVE,ENGUNITS,PARKED,STORAGE,STORY,TANKMOUNT,GPSFACE,HANDLE,FIT; about 3.6 h serial), on both sides. First the probes: labmouse, labmouse --selftest, instant lite/held/plain, each on both refs. SKIPPED-BROWSER in that set: PHONETAP, FLOATDUP, GARAGEBUGS, PRECISE, GARAGETAPS, SHEETWORKER. Say if the full battery is wanted after the release.
 - reds-ws189-5m-1 (419e47b2d [build], 12 gates + V0 sweep) then reds-ws189-5b-1 (7187fb26c, 12 gates, + a 5m vs 5b table): HANDED at 00:18Z to my existing idle helper (deform-ws189-2 MASTER side helper; no new spawn), one after the other -> claude/ci-results-reds-ws189-5m-1, claude/ci-results-reds-ws189-5b-1
 - lane T3: deform-settle-a (card b718b8661 vs master 8dec759d6) running since 23:50Z, alone; then PL2 (openorder-2, genfuel-4); then the join gates.
