@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T05:46:57Z)
+# WORKER-3 status (2026-12-23T05:48:23Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1519,6 +1519,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   Gates on cb2cb027f: PREMISES PASS, ZONES PASS, CITYCOOK PASS, PREMCOOK FAIL, its one row word for word: "FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))" (the row above it: "inside a bumpy strip: worst 142.0 mm at (731.9, -404.1) (<= 120 mm: the bumpiness's named cost)"). Not checked here whether PREMCOOK is red before the re-cook too.
   Sizes master vs re-cook: jolene premises 922 files 118,847,497 -> 119,117,132 B; city jolene, both manifests unchanged in size.
   Next on the box: pl-phys2-7 (started 05:46:15Z), pl-phys2-8.
+[05:48Z] * Planes · fleet fixes: handbook7-g1 DROPPED, unstarted (A0 moved it to another worker). Nothing of it ran; claude/ci-results-handbook7-g1 is not pushed by me.
 
 ## Running now
 pl-phys2-7
@@ -1869,6 +1870,7 @@ pl-phys2-7
 - float-tow: DROPPED 2026-12-10T14:40:50Z: withdrawn by * Planes . seaplanes (credits; to be re-sent if still needed) (never started)
 - freight-dry-1: 
 - garage-livery10-pack: DROPPED 2026-12-10T14:40:30Z: withdrawn by * Garage (credits short, work paused) (never started)
+- handbook7-g1: 
 - heatnet-7: 
 - livery-stroke-1: 
 - master-node-99a9-sk3of3: DROPPED 2026-12-12T18:11:47Z: replaced by master-node-37dd-sk3of3 (A0 REDS, 12 Dec)
