@@ -1,6 +1,6 @@
 reds-pod3b-2 (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
 
-build: pending 
+build: none (built files as committed)
 
 COMMITHYGIENE PASS   [GATE COMMITHYGIENE: PASS]
 POD PASS   [GATE POD: PASS]

@@ -4,3 +4,4 @@ start 2026-12-23T01:16:01Z; nproc 4; node v22.24.0
 ran on WORKER-8 itself (helpers cannot start: session limit)
 cmd (repo root): mkdir -p ci/reds-pod3b-2 && cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=POD,COMMITHYGIENE,BUILT > ../ci/reds-pod3b-2/gates.log 2>&1; echo "exit $?" >> ../ci/reds-pod3b-2/gates.log; git checkout -q -- .
 no build: built files as committed; ran beside ws546-1
+end 2026-12-23T01:20:32Z
