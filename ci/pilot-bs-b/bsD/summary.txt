@@ -1,4 +1,4 @@
-RUNNING pilot-bs-b-bsD: batch 1 of 1 since 2026-12-23T15:40:36Z
+DONE pilot-bs-b-bsD on b3382416f: PASS 1 / FAIL 0 / NO VERDICT 0 of 1
 WS109 PASS [4 shards: PASS,PASS,PASS,PASS]
 
 totals: PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 of 1
