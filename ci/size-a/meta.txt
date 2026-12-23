@@ -3,3 +3,7 @@ ref 76d63970ea48b3181bee01223d54370cb22cb9a4 (claude/garage-size-1) [build]
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-23T20:52:43Z
 NOTE: Gate line as sent minus CARDS: SKIPPED-BROWSER (it launches Chrome when it finds one; this worker is node-only). Other side = claude/deform-sizing-wip 140c27028e1f770115d20206b4b14a0b86ac9244 in its own checkout /workspace/wt-size-a-deform with its own build (never committed); SIZEBAR is new on the branch side and may show as unknown there (expected by the sender).
+S1-fetch: 2026-12-23T20:52:48Z -> 2026-12-23T20:53:03Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 76d63970ea48b3181bee01223d54370cb22cb9a4 && (git worktree remove --force /workspace/wt-size-a 2>/dev/null; git worktree add -q --detach /workspace/wt-size-a 76d63970ea48b3181bee01223d54370cb22cb9a4)
+S2-head: 2026-12-23T20:53:03Z -> 2026-12-23T20:53:03Z exit 0: test "$(git rev-parse HEAD)" = "76d63970ea48b3181bee01223d54370cb22cb9a4" && echo "HEAD 76d63970ea48b3181bee01223d54370cb22cb9a4, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 76d63970ea48b3181bee01223d54370cb22cb9a4, checked
+S3-build: 2026-12-23T20:53:03Z -> 2026-12-23T20:53:06Z exit 0: node flyDiy/tools/build.js
