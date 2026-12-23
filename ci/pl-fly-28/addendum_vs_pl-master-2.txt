@@ -1,0 +1,12 @@
+pl-fly-28 vs control pl-master-2, row by row (FAIL rows compared with every number masked to #); both alone on this box, --jobs=1
+
+GATE           | card pl-fly-28             | control pl-master-2
+FLYPOSE        | PASS                       | (not in control: new on the card)
+UISMOKE        | PASS                       | PASS
+COMMITHYGIENE  | PASS                       | PASS
+
+== FAIL rows on the card only ==
+== FAIL rows on the control only ==
+== FAIL rows on both: 0 ==
+
+card-only FAIL rows: 0
