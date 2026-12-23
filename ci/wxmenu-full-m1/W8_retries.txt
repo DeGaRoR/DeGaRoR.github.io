@@ -1,0 +1,12 @@
+W8 RETRIES on master 30bc6dbc9 (WORKER-8, A0's default 3: an OOM-killed gate retried once, alone), in a fresh worktree built again (retry_build.log), 2026-12-23T22:12:01Z .. 2026-12-23T22:43:44Z:
+  ===== retry INSTANT alone (--jobs=1) 2026-12-23T22:12:01Z
+        GATE INSTANT: FAIL (4 row(s) differ)  exit 1 2026-12-23T22:35:01Z
+  ===== retry STRIPINC alone (--jobs=1) 2026-12-23T22:35:01Z
+        GATE STRIPINC: PASS  exit 0 2026-12-23T22:43:44Z
+  INSTANT's 4 differing rows (halfW, roofY, noseDroop, dashBack; DIFFER 311, noise 324) are the card's 4 rows word for word, bar the seconds: KNOWN on master.
+
+W8 READING of this battery (the same reader as the card side, each gate's own GATE line, per shard): 443 PASS / 45 FAIL / 3 NO VERDICT before retries -
+  UISMOKE-PHONEFLY: its own line reads 'GATE UISMOKE: FAIL' after 'Error: the phone test flight is not on the test field (flat true)' - a FAIL, as on the card (REDS' reds-phonefly-1 fixes it).
+  JOINPARITY: 'GATE JOINPARITY: 3 FAIL' - a FAIL (summary.txt below calls it NO VERDICT: the helper's reader missed that form).
+  STRIPINC, INSTANT: OOM-killed in the battery -> retries above: STRIPINC PASS, INSTANT FAIL (KNOWN rows).
+The card-vs-master table: cmp_master.txt on claude/ci-results-wxmenu-full-1.
