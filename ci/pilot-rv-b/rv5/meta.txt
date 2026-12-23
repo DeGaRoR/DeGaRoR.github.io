@@ -3,3 +3,7 @@ ref d9aadac93148ffe4808e308db234209d3553ad35 (d9aadac93 rv5 ([build]: build.js o
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-23T14:28:57Z
 NOTE: Command as sent, plus --no-build (built just before) and --verbose (so the '..' persona lines are printed). NOTE: run_gates.js reads only --only= and --jobs= from its own arguments (flyDiy/tools/run_gates.js:1740-1745 at this ref); it passes --shard=i/N to the gate files itself. So the --shard=1/4 given here is IGNORED by run_gates and WS109 runs all 4 of its shards; each shard's own GATE line is read. Shard 1/4 is among them. Every jodel:w4 line of every shard is copied word for word into ci/pilot-rv-b/summary.txt.
+S1-fetch: 2026-12-23T14:29:02Z -> 2026-12-23T14:29:16Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin d9aadac93148ffe4808e308db234209d3553ad35 && (git worktree remove --force /workspace/wt-pilot-rv-b-rv5 2>/dev/null; git worktree add -q --detach /workspace/wt-pilot-rv-b-rv5 d9aadac93148ffe4808e308db234209d3553ad35)
+S2-head: 2026-12-23T14:29:16Z -> 2026-12-23T14:29:16Z exit 0: test "$(git rev-parse HEAD)" = "d9aadac93148ffe4808e308db234209d3553ad35" && echo "HEAD d9aadac93148ffe4808e308db234209d3553ad35, checked" || { echo WRONG HEAD; exit 9; }
+HEAD d9aadac93148ffe4808e308db234209d3553ad35, checked
+S3-build: 2026-12-23T14:29:16Z -> 2026-12-23T14:29:19Z exit 0: node flyDiy/tools/build.js
