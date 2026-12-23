@@ -3713,24 +3713,29 @@ function makeSim(def, world) {
       // front of the engine, so a high pusher's line of action passes
       // nearer the CG. Zero on every def that says nothing — to the bit.
       const TL = P_.engTilt, TAX = P_.thrAxis;   // (WS-027: thrAxis, a rod's shaft on the body axes - absent: the lines below)
+      // SCRATCH (gliders-watch6, never landed): the thrust lines on a low-passed body axis (PAR.thrLPa per pass) - * Deform's test
+      const LPa = typeof PAR !== 'undefined' && PAR.thrLPa > 0 ? PAR.thrLPa : 0;
+      if (LPa) { if (!aeroPass.LX) { aeroPass.LX = xAft.slice(); aeroPass.LY = yUp.slice(); }
+        for (let q = 0; q < 3; q++) { aeroPass.LX[q] += LPa * (xAft[q] - aeroPass.LX[q]); aeroPass.LY[q] += LPa * (yUp[q] - aeroPass.LY[q]); } }
+      const xAft_ = LPa ? aeroPass.LX : xAft, yUp_ = LPa ? aeroPass.LY : yUp;
       for (let j = 0; j < def.refs.engine.length; j++) {
         const e = def.refs.engine[j], k = EO[j] < nE ? EO[j] : 0;
         const per = Ti[k] / Math.max(1, cnt[k]);
         const tl = TL ? (TL[k] || 0) : 0;
         if (TAX && TAX[k]) {
           const A = TAX[k][0], B = TAX[k][1];
-          f[e*3]   -= per * (A * xAft[0] + B * yUp[0]);
-          f[e*3+1] -= per * (A * xAft[1] + B * yUp[1]);
-          f[e*3+2] -= per * (A * xAft[2] + B * yUp[2]);
+          f[e*3]   -= per * (A * xAft_[0] + B * yUp_[0]);
+          f[e*3+1] -= per * (A * xAft_[1] + B * yUp_[1]);
+          f[e*3+2] -= per * (A * xAft_[2] + B * yUp_[2]);
         } else if (tl) {
           const cs = CORE_MATH.cos(tl), sn = CORE_MATH.sin(tl);
-          f[e*3]   -= per * (cs * xAft[0] + sn * yUp[0]);
-          f[e*3+1] -= per * (cs * xAft[1] + sn * yUp[1]);
-          f[e*3+2] -= per * (cs * xAft[2] + sn * yUp[2]);
+          f[e*3]   -= per * (cs * xAft_[0] + sn * yUp_[0]);
+          f[e*3+1] -= per * (cs * xAft_[1] + sn * yUp_[1]);
+          f[e*3+2] -= per * (cs * xAft_[2] + sn * yUp_[2]);
         } else {
-          f[e*3]   -= per * xAft[0];
-          f[e*3+1] -= per * xAft[1];
-          f[e*3+2] -= per * xAft[2];
+          f[e*3]   -= per * xAft_[0];
+          f[e*3+1] -= per * xAft_[1];
+          f[e*3+2] -= per * xAft_[2];
         }
       }
       if (FX_ON) propMoments(nE, Ti, Vfwd, rho, sig, wcx, wcy, wcz, PS.power);
