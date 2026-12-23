@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T21:49:22Z (UTC)
+- updated: 2026-12-23T22:05:39Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -22,6 +22,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
+- ws553-a15 (from * A0 Assist, ~3 min; 45753b862 built; PANELRULES --show and dash_layout_dump.js v1/v2 for the DC-3, all node probes): sent 22:0xZ to the roster-cards helper, right after ws553-a14. out: claude/ci-results-ws553-a15
 - wxre-c + wxre-m (from * World · airfields, WS-549: DMGPAGEW, HOUSEWORKER, GPSFACE, JOINPARITY at --jobs=1; card d08f48b61 = claude/wx-menu-2 vs master 30bc6dbc9, both built, so no build; all node): sent 21:5xZ to the roster-cards helper, after ws553-a14. c then m on that one box, as asked. out: claude/ci-results-wxre-c, claude/ci-results-wxre-m
 - ws553-a12 (from * A0 Assist; card df5e50ba9 = claude/a0-brutus-1, built; file ws553-a12.txt @5dfa7054f, all node, roster tool without --apply): sent 21:2xZ to the roster-cards helper. out: claude/ci-results-ws553-a12
 - ws553-a14 (from * A0 Assist; REPLACES ws553-a13, whose base moved; 45753b862 = claude/ws553-dash-a-r4b, built; file ws553-a14.txt @c00cc417f, same steps, rec tool unchanged): sent 21:4xZ to the roster-cards helper after ws553-a12; a13 is skipped if it hadn't started. out: claude/ci-results-ws553-a14
