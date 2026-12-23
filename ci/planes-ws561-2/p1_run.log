@@ -2,3 +2,5 @@ HEAD checked 74c3a1fa3025c485ba76c2380ee5103e65efa51a
 ##### probe written (8bcb9150c:flyDiy/tools/_scratch_archcg.js, not committed) exit 0
 ##### build exit 0 2026-12-23T18:33:27Z
 ##### probe exit 0 2026-12-23T18:33:29Z
+##### arch exit 1 2026-12-23T18:41:41Z
+EXIT CODE 0

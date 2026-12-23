@@ -1,4 +1,4 @@
-RUNNING
+DONE planes-ws561-2
 five points, each a fresh detached worktree (HEAD checked), the probe written in from 8bcb9150c (claude/scratch-ws561; never committed), node tools/build.js (not committed), then from flyDiy/: node tools/_scratch_archcg.js and node tools/_arch_check.js --only=archaeopteryx; run side by side. Logs whole: <p>_probe.log, <p>_arch.log, <p>_build.log, <p>_run.log.
 
 == the probe, per point (CARD / DEF / LOW node / GEN / SHAKEDOWN / ENVELOPE lines, or its error):
@@ -89,33 +89,73 @@ GEN xLEmac 0.1763 cBar 0.9128050176345255
 SHAKEDOWN error Cannot read properties of undefined (reading 'gen')
 
 == _arch_check --only=archaeopteryx, per point (the archaeopteryx lines and the GATE line):
--- p0 = 74c3a1fa3~1 (before the reprojection) = 01236b0a3: 
+-- p0 = 74c3a1fa3~1 (before the reprojection) = 01236b0a3: arch exit 0 20
   Archaeopteryx-alike: flies the DRAWN tail
   ok     Archaeopteryx-alike: clamp did not bite the declared span
   ok     Archaeopteryx-alike: clamp did not bite the declared chord
   ok     Archaeopteryx-alike: the shakedown clears it for a circuit
            role targets (measured/declared): LD 9.1/22 · Vs 14.4/16 · wingLoad 20.6/34
--- p1 = 74c3a1fa3 (the reprojection, 12 Nov): 
+  ok     Archaeopteryx-alike: no NaN in flight
+  ok     Archaeopteryx-alike: the circuit completes
+  ok     Archaeopteryx-alike: full stop inside 900 s
+           9.4 s  vx-climb  ground ahead above the aeroplane — climbing at Vx 20.0 m/s until clear
+           272.3 s  slip  high on energy on the short final (+2.4 m at idle) — slipping it down
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+-- p1 = 74c3a1fa3 (the reprojection, 12 Nov): arch exit 1 20
   Archaeopteryx-alike: flies the DRAWN tail
   ok     Archaeopteryx-alike: clamp did not bite the declared span
   ok     Archaeopteryx-alike: clamp did not bite the declared chord
   ok     Archaeopteryx-alike: the shakedown clears it for a circuit
            role targets (measured/declared): LD 8.6/22 · Vs 14.3/16 · wingLoad 20.3/34
--- p2 = 628b13aad (hotfix 168): 
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — capsized
+  FAIL   Archaeopteryx-alike: full stop inside 900 s — ENROUTE at 900 s
+           9.8 s  vx-climb  ground ahead above the aeroplane — climbing at Vx 19.9 m/s until clear
+           199.5 s  capsized  on its back in DOWNWIND at 19.1 m/s (bank -94 deg)
+           228.1 s  wont-climb  no climb left (-0.00 m/s) — accepting 1 m
+           228.1 s  terrain-react  the ground ahead stands within 40 m of the plan on DOWNWIND - climbing to 52 m
+           635.8 s  leg-timeout  DOWNWIND took 583 s — moving to BASE
+           820.2 s  leg-timeout  BASE took 184 s — moving to FINAL
+           820.3 s  go-around  terrain under the approach (attempt 1)
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (2)
+-- p2 = 628b13aad (hotfix 168): arch exit 1 20
   Archaeopteryx-alike: flies the DRAWN tail
   ok     Archaeopteryx-alike: clamp did not bite the declared span
   ok     Archaeopteryx-alike: clamp did not bite the declared chord
   ok     Archaeopteryx-alike: the shakedown clears it for a circuit
            role targets (measured/declared): LD 9.1/22 · Vs 12.9/16 · wingLoad 16.6/34
--- p3 = 048b94e8e (hotfix 169, WS-134: the wing 0.20 m back): 
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ok     Archaeopteryx-alike: full stop inside 900 s
+           17.7 s  rotate-pull  the nose will not come up at 14.1 m/s on the stop - full back stick
+           22.3 s  rejected-takeoff  not accelerating (-1.20 m/s^2 at V=10.3) — thrust is going nowhere
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)
+-- p3 = 048b94e8e (hotfix 169, WS-134: the wing 0.20 m back): arch exit 1 20
   Archaeopteryx-alike: flies the DRAWN tail
   ok     Archaeopteryx-alike: clamp did not bite the declared span
   ok     Archaeopteryx-alike: clamp did not bite the declared chord
   ok     Archaeopteryx-alike: the shakedown clears it for a circuit
            role targets (measured/declared): LD 9.2/22 · Vs 12.9/16 · wingLoad 16.6/34
--- p4 = a813c6357 (master): 
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ok     Archaeopteryx-alike: full stop inside 900 s
+           17.7 s  rotate-pull  the nose will not come up at 14.4 m/s on the stop - full back stick
+           22.1 s  rejected-takeoff  not accelerating (-0.91 m/s^2 at V=10.4) — thrust is going nowhere
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)
+-- p4 = a813c6357 (master): arch exit 1 20
   Archaeopteryx-alike: flies the DRAWN tail
   ok     Archaeopteryx-alike: clamp did not bite the declared span
   ok     Archaeopteryx-alike: clamp did not bite the declared chord
   ok     Archaeopteryx-alike: the shakedown clears it for a circuit
            role targets (measured/declared): LD 9.2/22 · Vs 12.9/16 · wingLoad 16.6/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ok     Archaeopteryx-alike: full stop inside 900 s
+           17.7 s  rotate-pull  the nose will not come up at 14.4 m/s on the stop - full back stick
+           22.1 s  rejected-takeoff  not accelerating (-0.91 m/s^2 at V=10.4) — thrust is going nowhere
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)
