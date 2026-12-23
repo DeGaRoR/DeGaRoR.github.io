@@ -1,4 +1,4 @@
-IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 53 PASS, 13 FAIL, 27 PENDING, 1 3, 3 SKIPPED-BROWSER (rows = gates and shards).
+IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 65 PASS, 13 FAIL, 15 PENDING, 1 3, 3 SKIPPED-BROWSER (rows = gates and shards).
 Verdict = each gate's / shard's own GATE line. No GATE line = NO VERDICT; a timeout cut = CUT; an OOM kill gets one re-run alone.
 
 gate/shard        | verdict
@@ -67,21 +67,21 @@ OPENORDER/2 of 4  | FAIL
 OPENORDER/3 of 4  | FAIL
 PARTS             | PASS
 PERFBENCH         | PASS
-PHONEFX           | PENDING
-PHONETRIP         | PENDING
-PILLAR            | PENDING
+PHONEFX           | PASS
+PHONETRIP         | PASS
+PILLAR            | PASS
 PILOT/0 of 3      | PASS
 PILOT/1 of 3      | PASS
 PILOT/2 of 3      | PASS
-PILOTCANFLY       | PENDING
-PLANEFICHE        | PENDING
-PLANELISTS        | PENDING
-POD               | PENDING
-PRICE             | PENDING
-PROCURE           | PENDING
-PROFILE           | PENDING
-PROPCLEAR         | PENDING
-QSCUT             | PENDING
+PILOTCANFLY       | PASS
+PLANEFICHE        | PASS
+PLANELISTS        | PASS
+POD               | PASS
+PRICE             | PASS
+PROCURE           | PASS
+PROFILE           | PASS
+PROPCLEAR         | PASS
+QSCUT             | PASS
 ROLLSND           | PENDING
 SIMWORKER         | PENDING
 SNAPSHOTS         | PENDING
@@ -171,9 +171,22 @@ PHONETAP          | SKIPPED-BROWSER (page_rig.js, a browser gate; not run)
 [OPENORDER/3 of 4] GATE OPENORDER: FAIL (2)
 [PARTS] GATE PARTS: PASS
 [PERFBENCH] GATE PERFBENCH: PASS
+[PHONEFX] GATE PHONEFX: PASS
+[PHONETRIP] GATE PHONETRIP: PASS
+[PILLAR] GATE PILLAR: PASS
 [PILOT/0 of 3] GATE PILOT: PASS
 [PILOT/1 of 3] GATE PILOT: PASS
 [PILOT/2 of 3] GATE PILOT: PASS
+[PILOTCANFLY] GATE PILOTCANFLY: PASS
+[PLANEFICHE] GATE PLANEFICHE: PASS
+[PLANELISTS] GATE PLANELISTS: PASS
+[POD] GATE POD: PASS
+[PRICE] GATE PRICE: PASS
+[PROCURE] GATE PROCURE: PASS
+[PROFILE] GATE PROFILE: PASS
+[PROPCLEAR] GATE PROPCLEAR: 38 cards, each disc >= 0.1 m over the ground braked at rest
+[PROPCLEAR] GATE PROPCLEAR: PASS
+[QSCUT] GATE QSCUT: PASS
 [STOL] GATE STOL: PASS
 
 ==== every FAIL row, word for word (by gate / shard) ====
@@ -427,4 +440,4 @@ FAIL 1 the game menu's row "Benchmark"
   FAIL 6 cold AND warm: a second launch with the cache kept
 
 ==== totals ====
-PASS: 53, FAIL: 13, PENDING: 27, 3: 1, SKIPPED-BROWSER: 3  (97 rows)
+PASS: 65, FAIL: 13, PENDING: 15, 3: 1, SKIPPED-BROWSER: 3  (97 rows)
