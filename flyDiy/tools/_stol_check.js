@@ -47,6 +47,10 @@
 //   Only the moved rows written (def, fly, draw; floats also its check: Vref 113.99 -> 114.04 km/h, TO 211 -> 210 m);
 //   the bench / parked / certificate-store / procurement keys did not move, so no certificate is withdrawn. Every
 //   other card and build untouched.
+// RE-TAKEN 23 Dec (WS-553, the dash's v2 layout, A0's "layout-only release"): the builds cub, jodel and metal - their
+//   stored spec only, systems.layoutV 2 (the roster's cards moved to the v2 dash layout: where the instruments stand on
+//   the plate; buildGen the same with and without it, ws553_roster_v2.js --digest 36/36). tools/ws553_stol_rec.js writes
+//   the join's spec only when it is the old record to the bit with the key taken out; def / fly / draw / check unchanged.
 // The spec rows the capture writes differently (cage frLeanCap, boomRound(At), finVentralLand, cw_keel/deck rows at 0
 // dropped; tail.ctl / stabUp / stabDn null) are the absent keys GEN_CAGE_ROW_NEUTRAL already strips: neutral.
 //
