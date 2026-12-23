@@ -1,4 +1,4 @@
-RUNNING planes-cabin-r3 (steps 1-5 done, claude/planes-cabin-1-3w = d280d4197 pushed; step 6 gates running)
+DONE planes-cabin-r3: pushed claude/planes-cabin-1-3w = d280d419710f093a1ba4de5b683d328813fbb783 (on 8b03a3c53; only stol_baseline.json.gz + realband_baseline.json). Gates on d280d4197: PASS 5 / FAIL 2 of 8; on brutus-1 7dd1884f5: PASS 6 / FAIL 1 of 8. STOL FAIL on the card only = 3 build-join rows (cub, jodel, metal) that are IDENTICAL on brutus-1's tip b1bf1f6a8 (the card's real parent; ws553-dash-a-3 rewrote those builds), not CABIN-1's. REALBAND FAIL on both: camelm (same figures both sides, known); and on the card ONE NEW row 'dc3r moved ... mtow sm 7.39453 -> 6.25998': the job's --only for dc3r lists mtow.cgMAC but not mtow.sm, so that figure was not re-taken (not widened here; re-send with dc3r:...,mtow.sm if wanted). SPECFIX, JOIN, GEN (4 shards), BOATLAB, BUILD, COMMITHYGIENE PASS on both.
 
 NOTES:
 - 8b03a3c53's FIRST PARENT is b1bf1f6a8 (brutus-1's tip now = 7dd1884f5 + ws553-dash-a-3 343e87c28, which also touches ~20 build JSONs), not 7dd1884f5 as the job says. Done as written: old core = 7dd1884f5's committed tools/flight_core.js, the comparison side = 7dd1884f5 (built here). The re-take itself ran on the card's own tree 8b03a3c53, so it is right for that tree; a comparison on b1bf1f6a8 was not run (ask if wanted).
@@ -68,16 +68,19 @@ NOTES:
 
 == step 6: per gate (own GATE line): d280d4197 (card + re-take) | 7dd1884f5 (brutus-1)
   STOL           FAIL         | PASS           <- differs
-  REALBAND       (pending)    | (pending)   
-  SPECFIX        (pending)    | (pending)   
-  JOIN           (pending)    | (pending)   
+  REALBAND       FAIL         | FAIL        
+  SPECFIX        PASS         | PASS        
+  JOIN           PASS         | PASS        
   GEN            PASS/PASS/PASS/PASS | PASS/PASS/PASS/PASS
   BOATLAB        PASS         | PASS        
-  BUILD          (pending)    | (pending)   
-  COMMITHYGIENE  (pending)    | (pending)   
+  BUILD          PASS         | PASS        
+  COMMITHYGIENE  PASS         | PASS        
 
 == FAIL lines that differ between the sides (card side only = '>', brutus side only = '<'):
+  < FAIL camelm moved, the core changed (3fce445188586285 -> 6327c9c4605ba161): empty 557.178 -> 553.848; fuelKg 72 -> 61.2; min mass 645.178 -> 639.148; typ mass 673.178 -> 664.448; mtow mass 675.178 -> 669.148
+  > FAIL camelm moved, the core changed (3fce445188586285 -> 4b34c3499dfc9112): empty 557.178 -> 553.848; fuelKg 72 -> 61.2; min mass 645.178 -> 639.148; typ mass 673.178 -> 664.448; mtow mass 675.178 -> 669.148
   > FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75,
+  > FAIL dc3r moved, its build file changed (9cf5c5071 -> 14fa34d9f): mtow sm 7.39453 -> 6.25998
   > FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61
   > FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63,
   > FAILED CHECKS: cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, 
