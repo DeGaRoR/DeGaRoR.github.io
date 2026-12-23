@@ -272,3 +272,36 @@ GATE COVER: PASS
 [run_gates] 11/12 jobs done · running COVERGROW 128 s
 [run_gates] 11/12 jobs done · running COVERGROW 158 s
 [run_gates] 11/12 jobs done · running COVERGROW 188 s
+[run_gates] 11/12 jobs done · running COVERGROW 218 s
+[run_gates] 11/12 jobs done · running COVERGROW 248 s
+[run_gates] 11/12 jobs done · running COVERGROW 278 s
+[run_gates] 11/12 jobs done · running COVERGROW 308 s
+[run_gates] 11/12 jobs done · running COVERGROW 338 s
+[run_gates] 11/12 jobs done · running COVERGROW 368 s
+[run_gates] 11/12 jobs done · running COVERGROW 398 s
+[run_gates] 11/12 jobs done · running COVERGROW 428 s
+[run_gates] 11/12 jobs done · running COVERGROW 458 s
+[run_gates] 11/12 jobs done · running COVERGROW 488 s
+=== COVERGROW ===
+  ok   ...and there too a rebuilt block starts no grow again (grass)  (0 shrank)
+  ok   the control: with the old fault put back the grass appears whole, and not in one frame only  (58901 popped, 14 frames with over 50)
+GATE COVERGROW: PASS
+
+──────── summary ────────
+DMGFLOATTO PASS    92.0 s
+DMGFABRIC PASS    88.0 s
+DMGCOMPOSITE PASS   102.1 s
+DMGSCAR   FAIL   852.0 s
+DMGOCCUPANT PASS   408.3 s
+DMGSCUFF  PASS    66.8 s
+GFX       PASS     0.7 s
+BACKGUARD PASS     0.0 s
+PROGRAMS  PASS     4.1 s
+CUTFOLD   PASS     0.1 s
+COVER     PASS    58.4 s
+COVERGROW PASS   507.5 s
+total           2180.0 s
+wall            2120.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+### B15 END 2026-12-23T22:27:17Z rc=1
