@@ -1,17 +1,16 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T04:10:23Z (UTC)
+- updated: 2026-12-23T04:18:21Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nine64-c TOUR rerun (* Pilot) HERE (whole, --jobs=4; stopped at 00:54Z for a0-hp3b-bw3, restarted 03:3xZ); helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, gliders-p2 sent to 7b
-- last progress: 04:10Z nine64-c TOUR rerun: 3/4 jobs done · running TOUR/1 2342 s
+- running job: nine64-c TOUR rerun (* Pilot) HERE (whole, --jobs=4; stopped at 00:54Z for a0-hp3b-bw3, restarted 03:3xZ); helpers: a0-cut3-5 on 7c, gliders-p2 sent to 7b
+- last progress: 04:18Z nine64-c TOUR rerun: 3/4 jobs done · running TOUR/1 2823 s
 - queue: empty
 
 ## With helpers / alongside
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
 - a0-cut3-5 (A0 Assist, LANDING, cut 3, 1bcac9b09 built): L1-L9 run by WORKER-7d 16:32Z-17:13Z (then stopped by my DROP, sent before I saw it awake: my mistake); WORKER-7c had stopped at 16:37Z on the missing _linkframe_check.js; RESUME (rest of L9, L10-L15, base, DONE) sent to WORKER-7c 17:49Z; out claude/ci-results-a0-cut3-5
-- a0-cut4-4 (A0 Assist, LANDING, cut 4, 4320f7a86 built; same list as a0-cut3-4): STARTED ~20:28Z on WORKER-7e (moved there 17:33Z; container refused until then) (cloud session_01RorUqGsUUAt4ahv7C4wt9Y, free after reds-full8d-6; WORKER-7b never woke, dropped there); out claude/ci-results-a0-cut4-4
 - ws522-a (* Garage): CANCELLED 19:56Z by the requester (moved to WORKER-4 as ws522-ab); WORKER-7b told to drop it (it never got a container, so it never started)
 - NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
 - gliders-p2 (* Pilot, sides p 93c618a69 (was 3bf7e4c27; change sent 03:3xZ) / m 3c6b94661, built each, three glider_probe runs per side): sent to WORKER-7b 03:01Z; out claude/ci-results-gliders-p2
@@ -47,6 +46,7 @@
 - ninefl-5 (* Pilot, e7f7f0e1b built; WORKER-7f, done by 01:18Z): DONE probe exit 0 (c172:HOME:student completed 209 s, jodel:w4:expert completed 313 s, 0 GA); gates 1 PASS (PILOT) / 5 FAIL (WS109, NINESTRIPS, STOL, ALTIPORT, TAKEOFF) / 0 NO VERDICT; out claude/ci-results-ninefl-5
 - gliders-p1 (* Pilot, sides p dbaec3276 / m 007ca32a1; WORKER-7b, done by 02:26Z): DONE 12 runs, all exit 0 (6 per side, each txt whole); per side: archae self w23/HOME crashed in CROSSWIND, archae cartow crashed in ROLL, ls4 winch/cartow and archae winch completed; out claude/ci-results-gliders-p1
 - a0-rt-reds-1 (A0 Assist, LANDING, a97a80985 built locally; HERE 01:37Z-03:30Z, resumed at line 11 after the worker restart): DONE 7 PASS / 2 FAIL (ROUNDTRIP 1 row, FRAMECOST 15 rows: both master's, base compared; BOOTLIFT PASS, red on master); out claude/ci-results-a0-rt-reds-1
+- a0-cut4-4 (A0 Assist, LANDING, cut 4 4320f7a86; WORKER-7e 20:28Z-04:2xZ): DONE 105 PASS / 12 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 1 SKIPPED-TIMING; base compared for every red: only REALREFS red here and PASS on the base (row: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final - a git lookup of another branch); WINCH etc. as on a0-cut3-4; out claude/ci-results-a0-cut4-4
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
