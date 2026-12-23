@@ -17547,6 +17547,8 @@
   // that frozen payload (TANK-LOOP's skip keeps holding for a build whose crew did not change)
   const snapKey = k => {
     if (k == null) return k;
+    // FLY-TANK (b): the snapshot in hand froze a nose tank still being shaped, the shaping has landed since: no key, take it again
+    { const ST = window.FLYDIY_SNAP_TANK; if (ST && typeof ST.isStale === 'function' && ST.isStale()) return null; }
     const job = window.FLYDIY_CREW_JOB ? '|crew ' + JSON.stringify(window.FLYDIY_CREW_JOB) : '';
     const bodies = window.CAGE_CREW && typeof window.CAGE_CREW.bodies === 'string' ? '|bodies ' + window.CAGE_CREW.bodies : '';
     return k + job + bodies;
@@ -18369,18 +18371,51 @@
       setTimeout(tick, 50);
     });
   }
+  // FLY-TANK (23 Dec 2026, the HP's census: the Cub's tank - edVessel_0_* and edFuel_0 - missing from the field page's flown
+  // aeroplane for the whole flight). The energy layer shapes a nose tank 'auto' afresh on every page, SLICED one ~4 ms piece a
+  // frame, and draws nothing of it until the last piece (TANK_NOSE_PENDING); a snapshot taken meanwhile froze an aeroplane
+  // without its tank, and nothing took it again: the shape the energy layer then drew was the one the spec already held, so no
+  // commit and no key moved.
+  //  (a) The field page (PHONE_FLY) shapes it to the end at once while its loading screen is up (nothing there is interactive;
+  //      the garage keeps its slicing): _cage_energy.js noseSliced reads this.
+  //  (b) Every snapshot waits for a pending shaping, TANK_WAIT_CAP_MS at most (the line saying so), like the crew's seat
+  //      above; one taken while it was still pending is STALE (SNAP_TANK.stale), and the snapshot's key (snapKey) reads null
+  //      once the shaping has landed - the next trip (the recheck, Go, the roll-out) takes the snapshot again.
+  //  Off switch (the A/B, GATE FLYTANK's arm of before): ?flytank=0 or sessionStorage 'flydiy.flytank' = '0'.
+  //  window.FLYDIY_TANK_WAIT_MS: a rig's knob for the cap (GATE FLYTANK's stale arm), never set by the game.
+  const FLYTANK_ON = (() => { try { if (/[?&]flytank=0(&|$)/.test(location.search || '')) return false; } catch (e) {}
+    try { return window.sessionStorage.getItem('flydiy.flytank') !== '0'; } catch (e) { return true; } })();
+  const TANK_WAIT_CAP_MS = +window.FLYDIY_TANK_WAIT_MS > 0 ? +window.FLYDIY_TANK_WAIT_MS : 8000;
+  const tankPending = () => { if (!FLYTANK_ON) return false; try { return typeof window.TANK_NOSE_PENDING === 'function' && !!window.TANK_NOSE_PENDING(); } catch (e) { return false; } };
+  const SNAP_TANK = window.FLYDIY_SNAP_TANK = { on: FLYTANK_ON, cap: TANK_WAIT_CAP_MS, stale: false, waits: [], taken: 0, staleTaken: 0, syncNow: 0 };
+  if (typeof window !== 'undefined') window.TANK_SYNC_NOW = () => {
+    if (!FLYTANK_ON || !PHONE_FLY || typeof BOOT === 'undefined' || !BOOT) return false;
+    const up = BOOT.state === 'loading' || BOOT.state === 'landing' || BOOT.state === 'waiting';
+    if (up) SNAP_TANK.syncNow++;
+    return up;
+  };
+  // the snapshot in hand was frozen while a tank was still being shaped, and that shaping has landed since: take it again
+  const snapTankStale = SNAP_TANK.isStale = () => SNAP_TANK.stale && !tankPending();   // (snapKey reads it)
   const TRIP_STEPS = [
     // ---- THE AIRCRAFT: from the shed, the build committed (G680's sync, cut in its three) and its programs
     // G2715 (CREW-SEATS): ...and on the crew the job seats (CAGE_CREW_JOB): a load's passengers are the snapshot's people
-    { id: 'snapshot', part: 'craft', label: 'committing your build', w: 8, key: () => snapKey(buildKey()),
+    { id: 'snapshot', part: 'craft', label: 'committing your build', w: 8, key: () => snapKey(buildKey()),   // (FLY-TANK (b): snapKey reads null for a stale one = take it again)
       // PILOT-SNAP 2 (A0 21 Dec, for the user): a body still on the wire is waited for, 3 s at most, the line saying so
       fn: () => {
         const go = () => runGen(syncSnapshotSteps(tripSync), 'snapshot', 'committing your build');
+        // FLY-TANK (b): ...and a tank still being shaped, 8 s at most (then it goes as it is, marked stale: a later trip takes it again)
+        const tank = () => {
+          const w = crewSeatWait(tankPending, f => BOOT.phase('snapshot', 'fitting the fuel tank\u2026', f), TANK_WAIT_CAP_MS);
+          // (a shaping that landed while we waited may have written the tank into the vessel: the export is read again, so the
+          //  snapshot, the bake and the spec of this trip are the aeroplane as it now stands - the layer's own toSpec)
+          return w ? w.then(r => { SNAP_TANK.waits.push(r); if (SNAP_TANK.waits.length > 8) SNAP_TANK.waits.shift();
+            if (!r.timedOut) tripSync = tripExport(); return go(); }) : go();
+        };
         // only a SEAT STILL UNDRESSED (the crew's stamp: 'edCrew1:-') with a character on the wire: CAGE_CREW_PENDING alone stays
         // true through the roll-out for other bodies (the page proof, 21 Dec: 3.4 s waited with the pilot already dressed)
         const w = crewSeatWait(() => typeof window.CAGE_CREW_PENDING === 'function' && !!window.CAGE_CREW_PENDING() && crewUndressed(),
           f => BOOT.phase('snapshot', 'seating the pilot\u2026', f), CREW_SEAT_CAP_MS);
-        return w ? w.then(r => { window.FLYDIY_CREW_WAIT = r; return go(); }) : go();
+        return w ? w.then(r => { window.FLYDIY_CREW_WAIT = r; return tank(); }) : tank();
       } },
     // C4a (G870) / C4b (G875): THE FLOWN BAKE (flown_bake.js) - the snapshot's exterior and cabin baked into their atlases,
     // or read from the IndexedDB cache. G1027: the landed interface, FLOWN_BAKE.step({ payload, spec, phase, rebuild }) ->
@@ -19328,7 +19363,7 @@
     // run made 7 builds, 4 whole-spec updates and 4 commits with no hand on anything (SwiftShader); on the phone each turn
     // was a 4.5 s commit and a 1.3 s build, one after another for minutes. A build whose export key (and the crew's job,
     // the snapshot's) is the one this page last applied is standing already: the roll-out skips it the same way (above)
-    if (!x.failed && x.key != null && tripKeys.spec === x.key && tripKeys.snapshot === snapKey(x.key) && !window.FLYDIY_SYNC_ALWAYS)
+    if (!x.failed && x.key != null && tripKeys.spec === x.key && tripKeys.snapshot === snapKey(x.key) && !snapTankStale() && !window.FLYDIY_SYNC_ALWAYS)   // (FLY-TANK: not a tankless one)
       return (window.CAGE_JOIN.errors && window.CAGE_JOIN.errors()) || [];
     yield* syncSnapshotSteps(x);
     return syncApply(x);
@@ -19344,6 +19379,8 @@
       // (see GARAGE_SPEC.preview for the 8.6 deg this cost)
       if (window.CAGE_JOIN.snapshot) {
         const flown = x.flown = window.GARAGE_SPEC.preview ? window.GARAGE_SPEC.preview(x.spec) : x.spec;
+        // FLY-TANK (b): a snapshot frozen while a tank is still being shaped is stale (the shaping draws nothing until it ends)
+        SNAP_TANK.stale = tankPending(); SNAP_TANK.taken++; if (SNAP_TANK.stale) SNAP_TANK.staleTaken++;
         window.CAGE_VISUAL = window.CAGE_JOIN.snapshotSteps ? yield* window.CAGE_JOIN.snapshotSteps(flown) : window.CAGE_JOIN.snapshot(flown);
         // C4a (G870): the baked buckets' rest positions, before any pose writes them (flown_bake.js)
         if (window.FLOWN_BAKE) window.FLOWN_BAKE.note(window.CAGE_VISUAL);
