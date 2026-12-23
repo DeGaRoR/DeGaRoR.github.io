@@ -1,8 +1,9 @@
-# WORKER-2 status, 2026-12-23 08:36Z
+# WORKER-2 status, 2026-12-23 08:41Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **reds-r47-b/b1**, started 08:41Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -772,6 +773,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws565-1 (* Pilot WS-565: the Caravan's ARCHETYPES rows since the governed prop; good 2e440349f, bad 367df2e20, master 30bc6dbc9, each built; probe from fcef3b8fa read: it flies the Caravan and prints, nothing else) RUNNING here since 08:11 as a background task under the 2 h cap (not detached); out claude/ci-results-ws565-1
 - a0-reds2-2: A0 Assist confirms by gate names (MISSIONFEAS..SKISFLY and SLOPE, PILOT, APSMOOTH here; TAKEOFF..ROUTE and PILOTMATRIX..TOW are WORKER-6c's), which is what HELPER-A is running since 08:04 (its brief TAKEOFF..ROUTE start was stopped 1 min in, nothing pushed). A0 Assist can't receive cloud messages: the result branch claude/ci-results-a0-reds2-2b is the report
 - ws565-1 DONE 08:36 here (* Pilot WS-565; foreground background task, not detached): claude/ci-results-ws565-1 fda1b7f48. good 2e440349f: ARCHETYPES PASS; probe completed at 321 s (PROP Tstatic 8529, kV2 0.645, no cs; thrust 8529 N static -> 4901 N at 75). bad 367df2e20 and master 30bc6dbc9: identical PROP (Tstatic 8710, kV2 0.426, cs T0 10460 etaB 0.84; thrust 10460 N flat to 20 m/s -> 5299 N at 75); ARCHETYPES FAIL (2) 'Caravan-alike: the circuit completes — null' and 'full stop inside 700 s — FINAL at 700 s'; probe ends in FINAL at 760 s after 2 go-arounds 'unstabilised approach at 16 m: 17 m off the centreline'
+- reds-r47-b (* A0 REDS, A0's order: 16 of the 47 red names on master 30bc6dbc9 by its r47.sh from ccc0aac58, read first) RUNNING here since 08:41, in 5 shares, each its own background task under the 2 h cap (not detached): b1 APSMOOTH (alone: it was cut at 1800 s twice before), b2 ARCHETYPES FLIGHTQ SLOPE BETA, b3 TOUR ALTIPORT DESTTO, b4 UNIFY ROUTE LINEUP MISSIONFEAS, b5 PILOTMATRIX RADIALDIV TAKEOFF TOW. Pushed after each share; run.txt gets 'END 0' after the 5th. Expect 5-8 h. Out claude/ci-results-reds-r47-b
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
