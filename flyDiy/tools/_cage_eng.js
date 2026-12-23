@@ -392,7 +392,23 @@ window.CAGE_ENG_FACTS = (P) => {
     // an engine whose centre of mass moved is a different engine — a longer
     // core, a deeper accessory case — while the fins and covers cannot move it
     && Math.abs((R.cgZ || 0) - (R0.cgZ || 0)) < 0.005;
-  if (isPreset && !ENG_FANTASY.has(psName)) return null;
+  // ENGINE ROWS (21 Dec): a catalogue engine whose gearbox ratio or maximum rpm was moved flies ITS REGISTRY ROW with that
+  // figure replaced - not the model's resolve (a 16 % jump on the R-1830, ENGINE-GAP's lesson) - named "modified <name>".
+  // Neither key moved: null, the registry row flies, to the bit
+  if (isPreset && !ENG_FANTASY.has(psName)) {
+    const c = catRowOf(P), ovG = catGearSet(P), ovM = catRpmSet(P);
+    if (!c || (!ovG && !ovM) || elec || turb) return null;
+    const row = c.row;
+    facts.powerW = row.powerW; facts.mass = row.mass; facts.rpm = row.rpm;
+    facts.gear = ovG || row.gear || 1;
+    facts.torque = facts.powerW / (2 * Math.PI * Math.max(1, facts.rpm) / 60);
+    facts.aspiration = row.aspiration || facts.aspiration;
+    if (row.critAlt > 0) facts.critAlt = row.critAlt; else delete facts.critAlt;
+    if (row.cs) facts.cs = true; else delete facts.cs;
+    if (ovM) facts.rpmMax = ovM; else if (c.drive && c.drive.rpmMax > 0) facts.rpmMax = c.drive.rpmMax; else delete facts.rpmMax;
+    facts.name = `modified ${row.name}`;
+    return facts;
+  }
   // deviated (or fantasy): name the thing by what it now is
   const kW = R.powerW / 1000;
   const sameKind = R0 && R.arch === R0.arch && !ENG_FANTASY.has(psName)
@@ -456,6 +472,37 @@ const engFromName = P => {
   const key = CAGE_JOIN_ENGINES[name];
   return key && POWERPLANTS[key] && POWERPLANTS[key].engine ? name : null;
 };
+// ENGINE ROWS (the user, 21 Dec: "gearbox should be under engine and variable pitch under the propeller items"): A
+// CATALOGUE ENGINE'S GEARBOX RATIO AND MAXIMUM RPM are shown at the engine's own (its registry row's gear, its drive
+// table's maximum) and may be moved there: moved, the engine flies its registry row with that one figure replaced,
+// named "modified <name>" (CAGE_ENG_FACTS). The saved keys keep their old meaning - eng_gearRatio 1 and eng_rpmMax 0 are
+// every build's defaults, so on a catalogue engine they mean "the engine's own" (a geared engine cannot be set to
+// exactly 1.000: a direct drive is another engine). catRowOf: the registry row of the catalogue engine picked, or null
+// (the custom engine, a fantasy preset, no row)
+const catRowOf = P => {
+  if (!P || isCustomEng(P)) return null;
+  const name = PRESET_NAMES[Math.max(0, Math.min(PRESET_NAMES.length - 1, Math.round(+P.engPreset || 0)))];
+  if (!name || !EP.PRESETS[name] || ENG_FANTASY.has(name)) return null;
+  if (typeof CAGE_JOIN_ENGINES === 'undefined' || typeof POWERPLANTS === 'undefined') return null;
+  const key = CAGE_JOIN_ENGINES[name], pp = key ? POWERPLANTS[key] : null;
+  if (!pp || !pp.engine) return null;
+  const drive = typeof GEN_DRIVE !== 'undefined' && GEN_DRIVE.eng ? GEN_DRIVE.eng[key] || null : null;
+  return { name, key, row: pp.engine, drive };
+};
+const catGearSet = P => { const g = +P.eng_gearRatio; return isFinite(g) && g >= 1 && Math.abs(g - 1) > 1e-9 ? g : 0; };
+const catRpmSet = P => (+P.eng_rpmMax > 0 ? +P.eng_rpmMax : 0);
+// is the engine's own propeller governed (what a propeller row with no choice of its own follows): the custom engine's
+// cs dial (or the catalogue row it started from), a catalogue engine's registry row, a turbine always
+const engCsOf = P => {
+  if (archOf(P) === 'turbine') return true;
+  if (archOf(P) === 'electric') return false;
+  const c = catRowOf(P);
+  if (c) return !!c.row.cs;
+  if (+P.eng_cs > 0) return true;
+  const from = engFromName(P);
+  return !!(from && POWERPLANTS[CAGE_JOIN_ENGINES[from]].engine.cs);
+};
+if (typeof window !== 'undefined') window.CAGE_ENG_CS = engCsOf;
 // the type a preset belongs to, from its own table row (null for custom)
 const presetArch = name => {
   const pre = EP.PRESETS[name];
@@ -687,6 +734,24 @@ const engRow = r => {
   return ['eng_' + k, label, m3, a, b];
 };
 const BENCH_SUBS = [];
+// ONE ID A ROW (A0, 21 Dec: two elements with one id let getElementById, a save or a gate read the hidden copy - the
+// electric motor's "reduction ratio" stood under the piston's gearbox ratio as p_eng_gearRatio). A key drawn in more
+// than one engine family's group (rpm, liquid, gearbox, cables, plumbing, tune, build) carries its group's family
+// (opts.fam): the page gives the element id to the copy of the family flown (_cage_ui.js rowIds), and a copy in a group
+// of every family (the mount's plumbing) stands down where a family's own copy shows - one row on screen, one id.
+const FAM_OF = new Map();
+const famOfShow = show => {
+  if (!FAM_OF.has(show)) FAM_OF.set(show, show === EP.isElec ? (P => archOf(P) === 'electric')
+    : show === EP.isTurbine ? (P => archOf(P) === 'turbine')
+    : show === EP.isPiston ? (P => archOf(P) !== 'electric' && archOf(P) !== 'turbine') : null);
+  return FAM_OF.get(show);
+};
+const DUP_SHOWS = {};
+for (const [gn, rows, show] of EP.GROUPS) {
+  if (gn === 'polycount') continue;
+  for (const r of rows) if (!SKIP.has(r[0]) && r[0] !== 'arch') (DUP_SHOWS[r[0]] = DUP_SHOWS[r[0]] || []).push(show);
+}
+for (const k of Object.keys(DUP_SHOWS)) if (DUP_SHOWS[k].length < 2) delete DUP_SHOWS[k];
 for (const g of EP.GROUPS) {
   const [name, rows, show] = g;
   if (name === 'polycount') continue;      // engDetail + screws live in
@@ -718,13 +783,31 @@ for (const g of EP.GROUPS) {
   // the `inherited` rules it captures before it moves the rows out. A group
   // rule would take the installation rows down with the geometry, which is
   // exactly the bug this widening exists to fix.
+  // (ENGINE ROWS, 21 Dec: the engine's governor row is off the page - the propeller's propCs; its saved key still flies)
+  if (name === 'architecture') { const q = items.findIndex(it => it[0] === 'eng_cs'); if (q >= 0) items.splice(q, 1); }
   for (const it of items) {
     const k = it[0].slice(4);                    // the 'eng_' prefix back off
+    // ENGINE ROWS (the user, 21 Dec: "gearbox should be under engine and variable pitch under the propeller items"):
+    // the gearbox ratio and the maximum rpm on EVERY piston engine, a catalogue one's at its own (catRowOf); the
+    // governor's row moved to the propeller (propCs) - its saved key still flies a custom engine's (engCsOf, the facts)
+    if (k === 'gearRatio' && name === 'architecture') { it.push({ shown: (P, v) => { const c = catRowOf(P); return c && !(v != null && Math.abs(+v - 1) > 1e-9) ? (c.row.gear || 1) : null; } }); continue; }
+    if (k === 'rpmMax' && name === 'architecture') { it.push({ shown: (P, v) => { const c = catRowOf(P); return c && !(+v > 0) ? ((c.drive && c.drive.rpmMax) || 0) : null; } }); continue; }
     const own = ROW_WHEN[k] || null;
     if (k in LATENT) { const o = { absent: LATENT[k] }; if (own) o.when = own; it.push(o); if (INSTALL_KEYS.has(k)) continue; }
     else if (INSTALL_KEYS.has(k)) { if (own) it.push({ when: own }); continue; }
     it.push(own ? { when: P => own(P) && isCustomEng(P) }
                 : { when: isCustomEng });
+  }
+  for (const it of items) {                       // (ONE ID A ROW, above)
+    const S = DUP_SHOWS[it[0].slice(4)];
+    if (!S) continue;
+    const mine = famOfShow(show), others = S.filter(s => s !== show).map(famOfShow).filter(Boolean);
+    const fam = mine || (P => !others.some(f => f(P)));
+    let o = null;
+    for (const x of it.slice(5)) if (x && typeof x === 'object' && !Array.isArray(x)) o = x;
+    if (!o) { o = {}; it.push(o); }
+    o.fam = fam;
+    if (!mine) { const w = o.when; o.when = w ? (P => w(P) && fam(P)) : fam; }
   }
   BENCH_SUBS.push([name === 'engine' ? 'engine geometry' : name,
                    items, { when }]);
@@ -862,6 +945,13 @@ const ENG_ITEMS = [
   ['propeller', grpItems('g_prop').concat([
     // ENGINE-DIALS B: THE PITCH, a row of its own (see PROP_PITCHES)
     ['propPitch', 'pitch', 0, PROP_PITCHES.length - 1, 1, PROP_PITCH_LABELS],
+    // ENGINE ROWS (the user, 21 Dec: "variable pitch under the propeller items"): A CONSTANT-SPEED PROPELLER, the
+    // propeller's choice (spec prop.governed; Propeller n's its own with the propeller's rows, _cage_parts.js propLook).
+    // No choice made: the row shows what the engine says (engCsOf) and the propeller follows it, as every saved card.
+    // A piston's choice: a turbine's is always governed, an electric's never
+    ['propCs', 'constant-speed propeller (a governor holds the rpm)', 0, 1, 1,
+     { when: P => +P.engOn && +P.propOn && archOf(P) !== 'electric' && archOf(P) !== 'turbine',
+       shown: (P, v) => v == null ? (engCsOf(P) ? 1 : 0) : null }],
   ]), { when: P => +P.engOn && +P.propOn }],
 ];
 const host = (PAGE.groupsOverride || []).find(g => g[0] === '2 · engine');

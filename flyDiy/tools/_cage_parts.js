@@ -981,8 +981,9 @@ const CAGE_PARTS = [
       // the blower rows (2026-09-05): what holds the rating, and to where
       ['architecture', ['eng_twoStroke', 'eng_liquid', 'eng_geared',
                         'eng_blower', 'eng_boost', 'eng_critAlt', 'eng_bmepK', 'eng_massK',
-                        // ENGINE-DIALS A: the gearbox's ratio, the drive's maximum rpm, a governed propeller
-                        'eng_gearRatio', 'eng_rpmMax', 'eng_cs']],
+                        // ENGINE-DIALS A: the gearbox's ratio, the drive's maximum rpm (ENGINE ROWS, 21 Dec: on every
+                        // piston engine; the governed propeller moved to the propeller, propCs)
+                        'eng_gearRatio', 'eng_rpmMax']],
       ['electric', ['eng_eStyle', 'eng_canD', 'eng_canL', 'eng_volts',
                     'eng_eFins', 'eng_escOn']],
       // the turboprop's own keys (2026-09-05, TURBOPROP §3), so no row is
@@ -1101,7 +1102,8 @@ const CAGE_PARTS = [
       // under expert"): the trunk keeps the blade count, the diameter and
       // the material; the blade's shape and the design point are expert
       // ENGINE-DIALS B: the pitch (a view of spec.prop.pitch, _cage_eng.js PROP_PITCHES) - physics, on the trunk
-      ['pitch', ['propPitch']],
+      // ENGINE ROWS (the user, 21 Dec: "variable pitch under the propeller items"): the governor beside the pitch
+      ['pitch', ['propPitch', 'propCs']],
       ['blades', ['cw_bladeN', 'cw_propD', 'cw_material', 'cw_rootChord',
                   'cw_tipChord', 'cw_chordBulge', 'cw_sweep',
                   'cw_thickRoot', 'cw_thickTip', 'cw_camb', 'cw_tipRound',
@@ -1751,11 +1753,14 @@ const propPhys = Q => ({ D: +Q.cw_propD, blades: Math.round(+Q.cw_bladeN), mater
 // The station of a wing engine is spaced from the disc (`env`: the wing's semispan, the disc's radius, the body's half-width,
 // metres; _cage_eng.js CAGE_UNIT_ENV)
 function listRead(P) {
-  const free = unitsFree(P);
-  return engNodes(P).map((e, i) => {
+  const free = unitsFree(P), N = engNodes(P);
+  return N.map((e, i) => {
     const q = { kind: e.kind, pair: e.pair, push: e.push, place: {}, look: null };
     if (!e.pair) for (const row of UNIT_PLACE) { const v = free ? P[unitKey(i, row)] : row === 'engAim' ? null : P[row]; if (v != null) q.place[row] = v; }
     if (!e.pair && !free && e.at != null) q.place.engNacAt = e.at;
+    // (the boat lab's row 121, 21 Dec: a preset's lifted wing pair stands on ONE blade each side - presetUnits' 'pylon' -
+    // whatever engPylonForm says, a row only the over-wing pylon reads; its list says so, or it turns V legs)
+    if (!e.pair && !free && e.kind === 'pylonWing' && e.at != null && N[i + 1] && N[i + 1].pair) q.place.engPylonForm = 1;
     if (unitOwns(P, i)) { q.look = {}; for (const row of unitLook()) { const v = P[unitKey(i, row)]; if (v !== undefined) q.look[row] = v; }
       if (propOwns(P, i)) { q.prop = {}; for (const row of propLook()) { const v = P[unitKey(i, row)]; if (v !== undefined) q.prop[row] = v; } } }
     return q;

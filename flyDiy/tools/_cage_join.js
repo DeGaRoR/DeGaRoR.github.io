@@ -541,7 +541,10 @@ function cageJoinSpec(P, M, T) {
       Math.round(P.cw_bladeN) >= 2
         ? { blades: Math.round(P.cw_bladeN) } : {},
       CAGE_JOIN_PROP_MATS[Math.round(P.cw_material)]
-        ? { material: CAGE_JOIN_PROP_MATS[Math.round(P.cw_material)] } : {}),
+        ? { material: CAGE_JOIN_PROP_MATS[Math.round(P.cw_material)] } : {},
+      // ENGINE ROWS (the user, 21 Dec: "variable pitch under the propeller items"): the propeller's governor, its own
+      // choice once the row was moved (propCs 0 / 1); no choice, no key - the engine's cs, as every saved card
+      P.propCs != null && P.propCs !== '' ? { governed: +P.propCs > 0 } : {}),
   };
   // ---- MEASURED: the built cage through its contracts. SECTIONED keys
   // only (G48): `cab`/`fuse`/`seating`/`pilots` are DERIVED aliases that
@@ -1141,7 +1144,8 @@ function cageJoinSpec(P, M, T) {
       const mats = q => CAGE_JOIN_PROP_MATS[Math.round(q.cw_material)], PK = window.CAGE_PROP_PITCH && window.CAGE_PROP_PITCH.KEYS;
       const phys = q => Object.assign({}, +q.cw_propD > 0 ? { D: +q.cw_propD } : {}, Math.round(q.cw_bladeN) >= 2 ? { blades: Math.round(q.cw_bladeN) } : {},
                                       mats(q) ? { material: mats(q) } : {},
-                                      PK && PK[Math.round(+q.propPitch)] ? { pitch: PK[Math.round(+q.propPitch)] } : {});
+                                      PK && PK[Math.round(+q.propPitch)] ? { pitch: PK[Math.round(+q.propPitch)] } : {},
+                                      q.propCs != null && q.propCs !== '' ? { governed: +q.propCs > 0 } : {});   // (ENGINE ROWS, 21 Dec)
       const base = phys(P), n = Math.min(spec.engines.length, PTJ.engineCount(P));
       for (let k = 1; k < n; k++) {
         let own = 0; for (let w = PTJ.wears(P, k); w > 0; w = PTJ.wears(P, PTJ.copyOf(P, w))) if (PTJ.propOwns(P, w)) { own = w; break; }

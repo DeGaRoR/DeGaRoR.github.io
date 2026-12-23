@@ -2827,7 +2827,9 @@ function makeSim(def, world) {
   // the torque: t = ((rpmK nR)^2 - (nR V / V1)^2) sigma / (powerK nS^2), less the idle's share. 1 below the redline
   // speed, and on every def without V1 (a governed propeller, an old def): the thrust they always had, to the bit.
   // `rpmK` a lower limit than the rated speed (a book's "at 2300 rpm" on a 2500 rpm motor: sim.thrustAt's fourth).
-  const PR_V1 = (PR && PR.V1 > 0 && !(EN && EN.cs)) ? PR.V1 : 0;
+  // (GOVERNED, 21 Dec: the propeller's own choice over the engine's cs - genPropGov; a def without it reads as before)
+  const govK = pr => typeof genPropGov === 'function' ? genPropGov(EN, pr) : !!(EN && EN.cs);
+  const PR_V1 = (PR && PR.V1 > 0 && !govK(PR)) ? PR.V1 : 0;
   // A GOVERNED PROPELLER FLIES THE ACTUATOR DISC (PHYSICS-AUDIT step 6, 2026-11-22; 60_gen_spec genPropGovern): the
   // thrust at full throttle is the disc's at the blade's efficiency, capped standing (params.prop.cs { T0, etaB }) - in
   // this air: the power by the engine's own lapse, the cap by the static scaling (kT). No cs record: the quadratic.
@@ -2856,7 +2858,7 @@ function makeSim(def, world) {
   // every line below is the one propeller's, to the bit
   const PRX = (Array.isArray(P_.props) && P_.props.some(q => q)) ? Array.from({ length: Math.max(1, P_.nEngines || 1) }, (_, k) => {
     const pr = P_.props[k] || PR, A = Math.PI * (pr.D / 2) ** 2;
-    return { PR: pr, A, V1: (pr.V1 > 0 && !(EN && EN.cs)) ? pr.V1 : 0,
+    return { PR: pr, A, V1: (pr.V1 > 0 && !govK(pr)) ? pr.V1 : 0,
              CS: (pr.cs && pr.cs.T0 > 0 && EN && EN.powerW > 0 && typeof genPropDiscT === 'function') ? pr.cs : null,
              kr: typeof genPropIdleK === 'function' ? genPropIdleK(EN, pr, 'run') : 0,
              kd: typeof genPropIdleK === 'function' ? genPropIdleK(EN, pr, 'dead') : 0,
