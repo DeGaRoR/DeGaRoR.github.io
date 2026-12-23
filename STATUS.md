@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-23 16:10Z
+# WORKER-2 status, 2026-12-23 16:25Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **zones-full-1/L02**, started 15:31Z
 - **reds-ws582-1/A**, started 15:35Z
+- **zones-full-1/L03**, started 16:10Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -841,6 +841,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws550-5 DONE 16:04 here: claude/ci-results-ws550-5. 6fdf9cf21: PLANELISTS, FLEET, PLANEFICHE, COMMITHYGIENE PASS; CANDIDATES FAIL, branch only (master PASS), now on its own self-test: 'selftest the candidate opened without its reference: GREEN - the check is inert' (the re-pin made that row inert); the ws550-4 row is gone
 - ws553-a5 (HELPER-D): branch DERIVED by shard done, no kills: shards 0-16 PASS, shard 17 FAIL ('FAIL list:106 Spitfire (WIP)', '2 aeroplanes here: 1 the same in both modes, 1 differ (list:106)'), pushed 14741c485. FLEET, BENCH, CANDIDATES PASS. Branch L5 done. Master L2-L5 running since 16:05; master DERIVED = shard 17 only (the branch's only red shard)
 - ws550-6 (* Planes fleet fixes: 6d627e3e3, garage.js only since 6fdf9cf21 (+12/-11); 9 gates --jobs=1, CANDIDATES' selftest lines in full) STARTED 16:10 here in a throwaway worktree. Out claude/ci-results-ws550-6
+- ws550-6 DONE 16:25 here: claude/ci-results-ws550-6 b598a1eb1. 6d627e3e3: all 9 PASS (CANDIDATES, PLANELISTS, FLEET, PLANEFICHE, NEWPLANE, UISMOKE, UISMOKE-PHONE, GARAGEBUGS-PAGE, COMMITHYGIENE), no red row, no cut; CANDIDATES' selftest 'the candidate opened without its reference' is red (ok) again (no longer inert); every selftest line red (ok)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -849,7 +850,9 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| ws550-6 | 16:25 | end | DONE ws550-6 (* Planes fleet fixes): claude/planes-ws550-3 6d627e3e3 (built in the tree only, never committed) vs master 8dec759d6 (its committed build, only for gates red on the branch), --jobs=1; branch: HEAD 6d627e3e30daa7f8efc7b9f7476a546c41a94e42, checked; build exit 0 (in the tree only; never committed or pushed); branch gates exit 0, wall 886 s (124 = cut at 4000 s); red or no verdict on the branch: none; gate             / branch                   / master; CANDIDATES       / PASS                     / -; PLANELISTS       / PASS                     / -; FLEET            / PASS          |
 | ws550-5 | 16:04 | end | DONE ws550-5 (* Planes fleet fixes): claude/planes-ws550-3 6fdf9cf21 (built in the tree only, never committed) vs master 8dec759d6 (its committed build, only for gates red on the branch), --jobs=1; branch: HEAD 6fdf9cf2198e9ad96f6f036934b7187ab14c886c, checked; build exit 0 (in the tree only; never committed or pushed); branch gates exit 1, wall 280 s (124 = cut at 4000 s); red or no verdict on the branch: CANDIDATES; master: HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked; master gates (CANDIDATES) exit 0, wall 252 s (its committed build); gate             / branch                   /  |
+| zones-full-1/L02 | 16:10 | end |  |
 | ws550-4 | 15:24 | end | DONE ws550-4 (* Planes fleet fixes): claude/planes-ws550-3 e5ca41683 (built in the tree only, never committed) vs master 8dec759d6 (its committed build, only for gates red on the branch), --jobs=1; branch: HEAD e5ca41683acf8ac5d50c880e0e43010cda66533a, checked; build exit 0 (in the tree only; never committed or pushed); fleet --selftest exit 0; branch gates exit 1, wall 998 s (124 = cut at 4000 s); red or no verdict on the branch: PLANELISTS,CANDIDATES; master: HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked; master gates (PLANELISTS,CANDIDATES) exit 0, wall 292 s (its committed build); |
 | zones-full-1/L01 | 15:30 | end |  |
 | ws550-3/m2 | 14:58 | end |  |
