@@ -1,5 +1,5 @@
-RUNNING zones-full-1: 2 of 22 lines in (DERIVED by shard and the master side of the reds after)
-zones-full-1 (* World under A0): world/zones c383342fa (WS-541 zones re-cooked, merged onto master 153f9bd52), built here (never committed); --all as 22 lines of run_gates --jobs=2 (lines.txt) + DERIVED by shard; 2 of 22 lines in
+RUNNING zones-full-1: 3 of 22 lines in (DERIVED by shard and the master side of the reds after)
+zones-full-1 (* World under A0): world/zones c383342fa (WS-541 zones re-cooked, merged onto master 153f9bd52), built here (never committed); --all as 22 lines of run_gates --jobs=2 (lines.txt) + DERIVED by shard; 3 of 22 lines in
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
 L01 NIGHTEXPOSURE  PASS
@@ -40,27 +40,27 @@ L02 ZONES          PASS
 L02 SINKVIS        PASS
 L02 STORYPACK      PASS
 L02 DASH           PASS
-L03 FLIGHTEVIDENCE not run yet
-L03 SOILWET        not run yet
-L03 TOUR           not run yet
-L03 WEIGHT         not run yet
-L03 GLLOSS         not run yet
-L03 SKIS           not run yet
-L03 DMGGLASS       not run yet
-L03 GFX            not run yet
-L03 PATCHWORKER    not run yet
-L03 ROLLSND        not run yet
-L03 PLANELISTS     not run yet
-L03 LIVERYSTROKE   not run yet
-L03 DRAFTING       not run yet
-L03 BENCH          not run yet
-L03 RETRACT        not run yet
-L03 LODS           not run yet
-L03 BLDLIGHT       not run yet
-L03 MUDCOAT        not run yet
-L03 WHEELSIZE      not run yet
-L03 MISSIONPROPS   not run yet
-L03 ELEC           not run yet
+L03 FLIGHTEVIDENCE PASS
+L03 SOILWET        PASS
+L03 TOUR           FAIL (2) / FAIL (4) / FAIL (1) / PASS
+L03 WEIGHT         PASS
+L03 GLLOSS         PASS
+L03 SKIS           PASS
+L03 DMGGLASS       PASS
+L03 GFX            PASS
+L03 PATCHWORKER    PASS
+L03 ROLLSND        PASS
+L03 PLANELISTS     PASS
+L03 LIVERYSTROKE   PASS
+L03 DRAFTING       PASS
+L03 BENCH          PASS
+L03 RETRACT        PASS
+L03 LODS           842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5 / PASS
+L03 BLDLIGHT       PASS
+L03 MUDCOAT        PASS
+L03 WHEELSIZE      PASS
+L03 MISSIONPROPS   PASS
+L03 ELEC           PASS
 L04 WINDRASTER     not run yet
 L04 FOG            not run yet
 L04 UISMOKE-PHONEFLY not run yet
@@ -716,3 +716,12 @@ L22 SOFTGPU        not run yet
         FAIL  single discs, cable on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
         FAIL  double discs on 26" tundra (R 0.33): the brake's record (double, its port 0.50 R off the axle, inboard)
         FAIL  sailplane drum on 26" tundra (R 0.33): the brake's record (sail, its port 0.50 R off the axle, inboard)
+== L03.log: ===== LINE 3/22 2026-12-23T16:10:36Z: node tools/run_gates.js --no-build --verbose --jobs=2 --only=FLIGHTEVIDENCE,SOILWET,TOUR,WEIGHT,GLLOSS,SKIS,DMGGLASS,GFX,PATCHWORKER,ROLLSND,PLANELISTS,LIVERYSTRO -> ===== EXIT 1 2026-12-23T16:55:13Z (124 = cut at 6000 s)
+  TOUR FAIL rows, word for word:
+        FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+        FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (513.7 m (the hold 110 m in))
+        FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+        FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: an impact of 9 g; yield: 51 member(s) yielded (first: {"beam":131,"cls":"fus","t":915.3049381909682}); break: 1 member(s) broke; prop-strike: the propeller struck (ground, t 915.3); dent: the airframe dented)
+        FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
+        FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+        FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
