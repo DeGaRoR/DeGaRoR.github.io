@@ -1,4 +1,4 @@
-PARTIAL (2026-12-23T23:14:07Z) - steps run one at a time, nothing beside them
+PARTIAL (2026-12-23T23:17:17Z) - steps run one at a time, nothing beside them
 JOB ws554-g3 (from * Planes · fleet fixes). ref 7578d383cc31d6bf46588c5da882e9559e907cdb (claude/planes-ws554ae-1), HEAD checked; built in my tree only (build 0d078a850573, never committed)
 nproc 4, node v22.24.0
 NOTE step 3: GARAGEBUGS-PAGE is SKIPPED-BROWSER - its --only=page part opens the real garage through plane_shot's page (Chromium/SwiftShader); this helper runs node gates only. GARAGEBUGS (node) ran.
@@ -14,7 +14,22 @@ GATE DIAG: FAIL (1 row(s) differ)
   wall dc3: 291 s (boot 257 s; slowest rows gearRetFrac 21 s)
 
 === STEP 2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=PRECISE (from g3/flyDiy)
-    2026-12-23T23:13:20Z -> running exit 
+    2026-12-23T23:13:20Z -> 2026-12-23T23:16:07Z exit 0
+--- GATE line(s):
+GATE PRECISE: PASS
+--- red rows (word for word):
+  (none)
+
+=== STEP 3: node tools/run_gates.js --no-build --jobs=1 --verbose --only=GARAGEBUGS (from g3/flyDiy)
+    2026-12-23T23:16:07Z -> 2026-12-23T23:17:10Z exit 0
+--- GATE line(s):
+GATE GARAGEBUGS: PASS
+--- red rows (word for word):
+  (none)
+
+=== STEP 4: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=INSTANTREL (from g3/flyDiy)
+    2026-12-23T23:17:10Z -> running exit 
 --- GATE line(s):
 --- red rows (word for word):
   (none)
+--- every 'gearRetFrac', 'gearPos', 'wheels moved' line:
