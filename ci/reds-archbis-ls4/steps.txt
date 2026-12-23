@@ -1,0 +1,5 @@
+8dec759d6 exit 1 | 2026-12-22 Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off swing, * Pilot; tools only)
+4162234b1 exit 1 | 2026-12-14 hotfix 176 - perf-lead-craftshadow-1 (9882a6fff, Perf Lead, G3110): GATE FRAMECOST counts the aeroplane's sha
+c956af2e7 exit 1 | 2026-12-07 hotfix 72-75 (built)
+6c43b5db8 exit 1 | 2026-11-30 train L40T (built): index.html, dev.html, sw.js, version.json, flight_core.js built from 4d43aea94
+9349a62c1 exit 125 | 2026-11-18 train L40H (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 8a5f6451e

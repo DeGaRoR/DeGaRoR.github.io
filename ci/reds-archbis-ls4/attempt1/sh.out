@@ -1,0 +1,12 @@
+start 2026-12-23T07:15:02Z HEAD 4a1ac4c74807df0f513235d2e7033d0d99e9d92d
+PROBE: ARCH=ls4 NAME=LS4-alike bash /tmp/reds-bis/p_arch.sh
+BAD end 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 probe exit 1
+GOOD candidate 4162234b1cae1a1ed91526ac5019a6035a3f330e probe exit 1
+fatal: git checkout: --detach does not take a path argument 'c956af2e7803'
+GOOD candidate c956af2e7803 probe exit 128
+fatal: git checkout: --detach does not take a path argument '6c43b5db8a6f'
+GOOD candidate 6c43b5db8a6f probe exit 128
+fatal: git checkout: --detach does not take a path argument '9349a62c1cbe'
+GOOD candidate 9349a62c1cbe probe exit 128
+STOP: no GOOD candidate probes good
+END 2
