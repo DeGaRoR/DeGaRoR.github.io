@@ -1,0 +1,10 @@
+job reds-gear-base
+ref 14200bc10ce74f763b271b6dec9f18af4c44f389 -> 14200bc10ce74f763b271b6dec9f18af4c44f389
+start 2026-12-23T10:05:19Z
+nproc 4
+build 0
+cwd /workspace/wt-job-reds-gear-base
+cmd:
+echo "LINE 1/1 start $(date -u +%T): A0 REDS gear.sh as sent, REF=7187fb26c (3b base): it checks out REF itself, builds (never committed), DMGGEAR --jobs=1 with the 3 h cap, puts the tree back; copied out first into the scratchpad (not /tmp)"; cp ci/reds-gear/gear.sh /tmp/claude-0/s/347597138356/scratchpad/q/gear_base.sh && OUT=ci/reds-gear-base REF=7187fb26cceecf366ec325eaeb5ec5a49afb3424 bash /tmp/claude-0/s/347597138356/scratchpad/q/gear_base.sh; e=$?; tail -4 ci/reds-gear-base/run.txt | cut -c1-160; echo "LINE 1 exit $e"
+HEADCHECK git rev-parse HEAD = 14200bc10ce74f763b271b6dec9f18af4c44f389 = the job's ref 14200bc10ce74f763b271b6dec9f18af4c44f389
+end 2026-12-23T10:28:48Z

@@ -1,0 +1,10 @@
+HEADCHECK git rev-parse HEAD = 14200bc10ce74f763b271b6dec9f18af4c44f389 = the job's ref 14200bc10ce74f763b271b6dec9f18af4c44f389
+MASTERFETCH origin/master = 30bc6dbc9c454b9a806e1f44de43fb22984d394e (2026-12-23T10:05:19Z)
+=== CMD 2026-12-23T10:05:19Z: echo "LINE 1/1 start $(date -u +%T): A0 REDS gear.sh as sent, REF=7187fb26c (3b base): it checks out REF itself, builds (never committed), DMGGEAR --jobs=1 with the 3 h cap, puts the tree back; copied out first into the scratchpad (not /tmp)"; cp ci/reds-gear/gear.sh /tmp/claude-0/s/347597138356/scratchpad/q/gear_base.sh && OUT=ci/reds-gear-base REF=7187fb26cceecf366ec325eaeb5ec5a49afb3424 bash /tmp/claude-0/s/347597138356/scratchpad/q/gear_base.sh; e=$?; tail -4 ci/reds-gear-base/run.txt | cut -c1-160; echo "LINE 1 exit $e"
+LINE 1/1 start 10:05:19: A0 REDS gear.sh as sent, REF=7187fb26c (3b base): it checks out REF itself, builds (never committed), DMGGEAR --jobs=1 with the 3 h cap, puts the tree back; copied out first into the scratchpad (not /tmp)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, 
+GATE DMGGEAR: FAIL
+DMGGEAR   FAIL  1405.1 s
+END 0
+LINE 1 exit 0
+=== CMD exit=0 2026-12-23T10:28:48Z

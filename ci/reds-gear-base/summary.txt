@@ -1,0 +1,21 @@
+DONE reds-gear-base: build exit 0 DMGGEAR exit 1|GATE DMGGEAR: FAIL END 0
+
+reds-gear-base (A0 REDS, on A0's order): ref 14200bc10 (HEAD checked), ci/reds-gear/gear.sh copied out and run as sent with OUT=ci/reds-gear-base REF=7187fb26c; it checks out 7187fb26c (3b base), builds (never committed), runs DMGGEAR to its end with --jobs=1 (3 h cap), and puts the tree back. Its own run.txt is whole in the folder; the logs whole: gates.log, build.log.
+HEADCHECK git rev-parse HEAD = 14200bc10ce74f763b271b6dec9f18af4c44f389 = the job's ref 14200bc10ce74f763b271b6dec9f18af4c44f389
+MASTERFETCH origin/master = 30bc6dbc9c454b9a806e1f44de43fb22984d394e (2026-12-23T10:05:19Z)
+LINE 1/1 start 10:05:19: A0 REDS gear.sh as sent, REF=7187fb26c (3b base): it checks out REF itself, builds (never committed), DMGGEAR --jobs=1 with the 3 h cap, puts the tree back; copied out first into the scratchpad (not /tmp)
+LINE 1 exit 0
+
+# run.txt, whole:
+  HEAD 7187fb26cceecf366ec325eaeb5ec5a49afb3424
+  build exit 0
+  DMGGEAR exit 1
+    FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+    FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+    FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+    FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+    FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+    FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+  GATE DMGGEAR: FAIL
+  DMGGEAR   FAIL  1405.1 s
+  END 0
