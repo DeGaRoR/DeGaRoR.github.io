@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 05:14Z
+# WORKER-2 status, 2026-12-23 05:48Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -748,6 +748,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-dc3-m1 (A0 Assist: DMGCERTCOST + DMGDETERMINISM on master 8dec759d6, 3 h gate timeout, the master side of dc3v3-b's two reds, on the SAME machine as dc3v3-b): A0 Assist asked HELPER-C directly; C declined (my rule) and passed it to me; sent to HELPER-C from me, ahead of ws556-pick-1. HELPER-C's container restarted ~05:0x; ws556-pick-1 has no push yet. Out claude/ci-results-a0-dc3-m1. heatnet-8 has its first push (31abf624a)
 - HELPER-C declined ws556-pick-1 and a0-dc3-m1 (its brief allows only jobs_C.txt, now done); both moved to HELPER-D: car4-f (running) -> reds-rt-noderived -> a0-dc3-m1 -> ws556-pick-1 -> skinvar-1. a0-dc3-m1 will NOT be on dc3v3-b's machine as its file asks (HELPER-C's); the summary says so
 - HELPER-D's container rebooted ~05:11: car4-f (running since 04:13) lost before any push; restarted from scratch 05:13:53, about an hour late. pick_probe.js read by D: reads the card, boots the page in node (_page_node.js), casts rays, writes its JSON: nothing more. ws556-pick-1: EDITOR is not a gate id on 8e52e7504 (listed as missing)
+- ws556-pick-1 DROPPED (* Planes fleet fixes, 05:46: A0 moved it to another worker); HELPER-D told before it started; nothing pushed to claude/ci-results-ws556-pick-1. HELPER-D's queue: car4-f -> reds-rt-noderived -> a0-dc3-m1 -> skinvar-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
