@@ -5,3 +5,5 @@ LINE 01/1 start 13:33:36, from flyDiy/ (cd flyDiy && ...), as sent: node tools/r
 LINE 01 exit 1, 1228 s | 13 GATE lines, 4 FAIL
 LINE 01: COMPSTEPS no GATE line or a page killed: once more ALONE with the 3 h copy, --jobs=1 (--no-build: built by the run above)
 LINE 01 COMPSTEPS alone exit 0 | GATE COMPSTEPS: PASS
+LINE 01: ROUNDTRIP no GATE line or a page killed: once more ALONE with the 3 h copy, --jobs=1 (--no-build: built by the run above)
+LINE 01 ROUNDTRIP alone exit 1 | GATE ROUNDTRIP: FAIL (5)

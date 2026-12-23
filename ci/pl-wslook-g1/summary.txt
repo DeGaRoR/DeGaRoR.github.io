@@ -6,6 +6,8 @@ LINE 01/1 start 13:33:36, from flyDiy/ (cd flyDiy && ...), as sent: node tools/r
 LINE 01 exit 1, 1228 s | 13 GATE lines, 4 FAIL
 LINE 01: COMPSTEPS no GATE line or a page killed: once more ALONE with the 3 h copy, --jobs=1 (--no-build: built by the run above)
 LINE 01 COMPSTEPS alone exit 0 | GATE COMPSTEPS: PASS
+LINE 01: ROUNDTRIP no GATE line or a page killed: once more ALONE with the 3 h copy, --jobs=1 (--no-build: built by the run above)
+LINE 01 ROUNDTRIP alone exit 1 | GATE ROUNDTRIP: FAIL (5)
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILD            PASS       line 01: GATE BUILD: PASS
@@ -20,9 +22,12 @@ LINE 01 COMPSTEPS alone exit 0 | GATE COMPSTEPS: PASS
   UISMOKE          PASS       line 01: GATE UISMOKE: PASS
   BOOT             PASS       line 01: GATE BOOT: PASS
   GARAGEFIRST      PASS       line 01: GATE GARAGEFIRST: PASS
-  ROUNDTRIP        FAIL       line 01: GATE ROUNDTRIP: FAIL (2) (a page was killed: exit null/SIGKILL in its log)
-        FAIL cub: the page booted and made its five trips  (exit null: )
-        FAIL cessna: the page booted and made its five trips  (exit null: )
+  ROUNDTRIP        FAIL       line 01: GATE ROUNDTRIP: FAIL (2) (a page was killed: exit null/SIGKILL in its log) | ALONE again --jobs=1: GATE ROUNDTRIP: FAIL (5) (ROUNDTRIP FAIL  1151.0 s)
+        FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+        FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+        FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+        FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+        FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
   FRAMECOST        FAIL       line 01: GATE FRAMECOST: FAIL (15)
         FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
         FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
