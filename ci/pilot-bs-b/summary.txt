@@ -26,7 +26,11 @@ pilot-bs-b (* Pilot, release red): WS109 per ref, each built locally (never push
   ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
 
 == bsD: DONE pilot-bs-b-bsD on b3382416f: PASS 1 / FAIL 0 / NO VERDICT 0 of 1
-  GATE lines:
+  GATE lines (from G1.log):
+   shard 0: GATE WS109: PASS
+   shard 1: GATE WS109: PASS
+   shard 2: GATE WS109: PASS
+   shard 3: GATE WS109: PASS
   '..' persona lines (all, word for word):
   .. chinook:w2:expert:w2: completed, 0 GA (139 s)
   .. chinook:w2:student:w2: rejected-takeoff, 0 GA (50 s)
