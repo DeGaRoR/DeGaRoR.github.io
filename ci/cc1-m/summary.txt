@@ -9,9 +9,9 @@ JOINPARITY FAIL (GATE JOINPARITY: 3 FAIL)
     FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 GARAGEFIRST PASS
 UISMOKE PASS
-PLAYER PENDING (not run yet)
-BETA PENDING (not run yet)
-SAILPLANE PENDING (not run yet)
-SKIS PENDING (not run yet)
+PLAYER NO VERDICT (no GATE line in log: still running)
+BETA NO VERDICT (no GATE line in log: still running)
+SAILPLANE PASS
+SKIS PASS
 SKISFLY PENDING (not run yet)
 STOL PENDING (not run yet)

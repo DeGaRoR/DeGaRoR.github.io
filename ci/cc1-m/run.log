@@ -102,3 +102,22 @@ wall             266.4 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 batch exit: 1 19:49:27
+##### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=PLAYER,BETA,SAILPLANE,SKIS
+[run_gates] 0/4 jobs done · running BETA 30 s, SAILPLANE 30 s
+=== SAILPLANE ===
+  ok   C 170 L in the wings (wingRoot 140, wingPanel 30), dumped in 3.4 min
+  ok   C 30 s at 300 m with the valve open: finite true, the water 170.0 -> 145.0 kg
+GATE SAILPLANE: PASS
+[run_gates] 1/4 jobs done · running BETA 60 s, SKIS 20 s
+[run_gates] 1/4 jobs done · running BETA 90 s, SKIS 50 s
+[run_gates] 1/4 jobs done · running BETA 120 s, SKIS 80 s
+[run_gates] 1/4 jobs done · running BETA 150 s, SKIS 110 s
+=== SKIS ===
+  ok   the plume's data (SNOW-MUD owns the plume): def.refs.skis [[92,0.56,2.06,true,"plain"],[93,0.56,2.06,true,"plain"],[94,0.21,0.62,false,"plain"]] in out.skiSink's order; no key without skis
+  ok   the sole slides on GROUND_SKI_MU (the snow rows are GROUND_SOFT's own); no ski row on the mud (no ski belongs there: its selector stays up)
+GATE SKIS: PASS
+[run_gates] 3/4 jobs done · running BETA 180 s
+[run_gates] 3/4 jobs done · running BETA 210 s
+[run_gates] 3/4 jobs done · running BETA 240 s
+[run_gates] 3/4 jobs done · running BETA 270 s
+[run_gates] 3/4 jobs done · running BETA 300 s
