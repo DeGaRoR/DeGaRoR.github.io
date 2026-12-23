@@ -1,0 +1,3 @@
+RUNNING
+progress at Wed Dec 23 11:16:58 UTC 2026: [run_gates] 7/18 jobs done · running DERIVED/6 836 s, DERIVED/8 347 s
+No GATE verdict lines printed yet (run_gates prints them at the end).
