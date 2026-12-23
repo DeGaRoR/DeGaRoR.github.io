@@ -8,3 +8,6 @@ GATE LABMOUSE: PASS
 ### card_labmouse_selftest exit 0 (03:05:40)
 GATE LABMOUSE SELFTEST: PASS
 ### card_instant_lite start 03:05:40: cd /workspace/wt/ld-card/flyDiy && timeout 1700 node --max-old-space-size=4096 tools/_instant_check.js --budget lite
+### card_instant_lite exit 1 (03:19:54)
+GATE INSTANT: FAIL (4 row(s) differ)
+### card_instant_held start 03:19:54: cd /workspace/wt/ld-card/flyDiy && timeout 1700 node --max-old-space-size=4096 tools/_instant_check.js --budget held
