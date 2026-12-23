@@ -36,3 +36,32 @@ HEAD checked
 [run_gates] 1/13 jobs done · running DESTTO/1 841 s, DESTTO/2 302 s
 [run_gates] 1/13 jobs done · running DESTTO/1 871 s, DESTTO/2 332 s
 [run_gates] 1/13 jobs done · running DESTTO/1 901 s, DESTTO/2 362 s
+[run_gates] 2/13 jobs done · running DESTTO/1 931 s, TAKEOFF 2 s
+[run_gates] 2/13 jobs done · running DESTTO/1 961 s, TAKEOFF 32 s
+[run_gates] 2/13 jobs done · running DESTTO/1 991 s, TAKEOFF 62 s
+[run_gates] 2/13 jobs done · running DESTTO/1 1021 s, TAKEOFF 92 s
+[run_gates] 2/13 jobs done · running DESTTO/1 1051 s, TAKEOFF 122 s
+[run_gates] 3/13 jobs done · running TAKEOFF 152 s, LINEUP 3 s
+[run_gates] 3/13 jobs done · running TAKEOFF 182 s, LINEUP 33 s
+[run_gates] 3/13 jobs done · running TAKEOFF 212 s, LINEUP 63 s
+[run_gates] 3/13 jobs done · running TAKEOFF 242 s, LINEUP 93 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 14.6 s CPU, 14.2 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.2 Vr 24.5 Vlof 28.1 (1.16 Vs)  lifts 1 (first at 28.1)  touch-after 0  qMax 9.2 deg/s  run 339 m  to 15 m 504 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.1 m, past an end -6.1 m, off the surface 0.0 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+GATE TAKEOFF: PASS
+[run_gates] 4/13 jobs done · running LINEUP 123 s, ROUTE/0 14 s
+[run_gates] 4/13 jobs done · running LINEUP 153 s, ROUTE/0 44 s
+[run_gates] 4/13 jobs done · running LINEUP 183 s, ROUTE/0 74 s
+[run_gates] 4/13 jobs done · running LINEUP 213 s, ROUTE/0 104 s
+[run_gates] 4/13 jobs done · running LINEUP 243 s, ROUTE/0 134 s
+[run_gates] 5/13 jobs done · running ROUTE/0 164 s, ROUTE/1 26 s
+[run_gates] 5/13 jobs done · running ROUTE/0 195 s, ROUTE/1 56 s
