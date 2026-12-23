@@ -5841,7 +5841,14 @@ function makePilot(sim, def, world, opts) {
           // slope and slipped only 600 s later (the arm waited for the capture or for leaving the path). slipHigh (15 m) is far above
           // G3914's few metres (the Caravan-alike's +3 to +6 slipped 2.5 km out and went round): those still wait as before
           const slipHi = P3_ && above > (A.slipHigh ?? 15);
-          if ((slipHi || ((ap.shortFld || (PRA && PRF.slip) || (P3_ && fLDG <= 0 && aglG < 80)) && (slopeCaptured || (P3_ && above > 4 && !onPathF)))) && hSl > hOff && slipRoom && c.thr < 0.10 && eE > (A.slipArm ?? 2) && (!P3_ || Math.abs(SV.ph) < 0.17 || slipK > 0)) {   // (G3914: the wings level first)
+          // WS-565 (REDS' bisect to 367df2e20, the governed propeller): THE SLIP IS ARMED WITH THE THROTTLE ON ITS FLOOR, not under a
+          // fixed 0.10. The Caravan-alike's floor is 0.03 and its TECS flew this final at 0.10 - on 2e440349f at 0.100-0.101 (the slip
+          // disarmed every other second and stayed shallow, 16 deg side-on), on the governed disc's thrust at 0.087-0.098 (armed the
+          // whole way: the rudder at its 0.80, 23-27 deg side-on, and the exit at 28 m swung the track 16-17 m off: round twice). A
+          // throttle three times its floor still has the energy to give; the slip is for the aeroplane already at idle. The floor +
+          // 0.02, never over the old 0.10 (a floor of 0.08 or more arms as before)
+          const slipThrArm = Math.min(0.10, (p3Closed ? 0 : (A.thrFloor ?? 0.12)) + 0.02);
+          if ((slipHi || ((ap.shortFld || (PRA && PRF.slip) || (P3_ && fLDG <= 0 && aglG < 80)) && (slopeCaptured || (P3_ && above > 4 && !onPathF)))) && hSl > hOff && slipRoom && c.thr < slipThrArm && eE > (A.slipArm ?? 2) && (!P3_ || Math.abs(SV.ph) < 0.17 || slipK > 0)) {   // (G3914: the wings level first)
             if (slipK === 0) slipSg = SV.crossWind(F) >= 0 ? 1 : -1;
             slipK = Math.min(1, slipK + dt / 3);
             if (!slipSaid) { slipSaid = true; say('slip', slipHi && !ap.shortFld ? 'high on the final (' + Math.round(above) + ' m over the slope at idle) — slipping it down' : 'high on energy on the short final (+' + eE.toFixed(1) + ' m at idle) — slipping it down'); }
