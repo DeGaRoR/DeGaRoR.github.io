@@ -59,6 +59,9 @@ const GEN_CERT = {
   ult: GEN_LOAD_ULT,         // 23.303: 1.5 x limit
   neg: 0.4,                  // 23.337(b): the negative limit at least 0.4 x the positive
   roll: 2 / 3,               // 23.349: the rolling condition at 2/3 of the positive limit
+  // WS-524 THE LAUNCHING LOADS (EASA CS-22 Amendment 3, read from its text): Qnom = max(qW x the maximum weight, qMin)
+  // (22.581(b)(2): 1.3 x, 500 daN), the winch's 1.2 Qnom (22.583(b)(1)), the hook's attachment at 125 % (22.585(a))
+  launch: { qW: 1.3, qMin: 5000, winchK: 1.2, hookK: 1.25 },
   m: 1.05,                   // the margin the card prints: a joint breaks at 1.5 F_l m (DEFORM §4.3: m ~ 1.0-1.1)
   yTol: 1.01,                // the first set at 1.01 x the envelope (the rig's substep peaks round its static answer)
   etu: 0.01,                 // a certified ductile member's plastic travel to its break: a built-up member (a spar cap, a
@@ -129,7 +132,7 @@ const GEN_CERT_RING = /^flown(Elev|Rud)/;
 // tube's fitting break (~25 kN) is one AN5 bolt in single shear (25.6 kN, the AN bolt table as recalled). Kept apart
 // from GEN_CERT: the envelope (and its cache key, DMGCERTCOST's reference) does not depend on it.
 const GEN_CERT_FLOOR = { body: 0.5 };
-const GEN_CERT_V = 8;        // the certificate's own version (a cached answer is only valid for the rules that made it);
+const GEN_CERT_V = 9;        // the certificate's own version (a cached answer is only valid for the rules that made it);
                              // 2: G1835-G1836 (DMG-D2b) - the gear's cases, the ground and water loads, the flaps;
                              // 3: G1891 (DMG-CERTCOST) - the settle shared, a wheel landing's window 1.2 s (the same envelope);
                              // 4: G1826 (DMG-DRIVE) - the engine's torque, side and gyroscopic loads on its mount (23.361 / .363 / .371)
@@ -140,6 +143,8 @@ const GEN_CERT_V = 8;        // the certificate's own version (a cached answer i
                              // 8: WS-524 (Deform 22 Dec) - the static solve converges (round 0 capped, a line search, rounds on while
                              //    the residual falls); a case that still does not is named (unconv), never stamped; the load steps (round 3);
 //    an oleo tailwheel's piston locked in the static frame (round 4, the PC-6's 29 cases)
+//    9: WS-524 (Deform 23 Dec) - the launch hook read from CS-22's text (GEN_CERT.launch): Qnom = max(1.3 W, 500 daN, the
+//    weak link), the winch from 0 deg, the hook's attachment at 125 % + W sideways, a sailplane's nose
 
 // is the damage layer on for this def? (30_solver's own DMG_ON: params.damage, else the page's ?damage, else the
 // default) - the page asks before it spends a thread on a certificate
@@ -1194,36 +1199,65 @@ function* genCertifySteps(def, opt) {
       for (const sg of [1, -1]) gust(sg > 0 ? 'gustFinR' : 'gustFinL', Vg, { side: sg * K * Ude });
     }
   }
-  // WS-524 (Deform 23 Dec, * Game + A0): THE LAUNCH HOOK (CS-22.581 aerotow, 22.585 winch - the factors and the
-  // angles AS RECALLED, A0 to open them). No case pulled the tow hook, so nothing sized the truss behind it: the
-  // Archaeopteryx's car tow broke a nose-pod diagonal (beam 46, a 0.35 kN compression cap) at 222 m. The line at the weak
-  // link (params.towLineN x GEN_RULES.towLine.weakK; without a line the sim's fall-backs) x the factor (aerotow 1.3, winch 1.2), on the nodes the sim pulls
-  // (src/vehicle/tow.js towHookNodes: refs.towHook[0] and every non-gear node within 0.3 m of it, equal shares), in the
-  // aerotow's directions (ahead, 20 deg up, 40 deg down, 30 deg either side) and the winch's (30, 60 and 75 deg below the
-  // horizon), on the aeroplane in level flight at V_A, the rest the rigid body's acceleration
+  // WS-524 (Deform 23 Dec, * Game + A0): THE LAUNCH HOOK - EASA CS-22 Amendment 3 (ED Decision 2021/013/R), READ FROM
+  // ITS TEXT 23 Dec (the first version, 09e35beac, was as recalled). No case pulled the tow hook, so nothing sized the
+  // truss behind it: the Archaeopteryx's car tow broke a nose-pod diagonal (beam 46, a 0.35 kN compression cap) at 222 m
+  // under ~1 kN of line (* Game gliders-line1). The rule:
+  //   22.581 AEROTOWING: level flight at V_T with the cable at the hook (1) horizontally forwards, (2) forwards and 20 deg
+  //     up, (3) forwards and 40 deg down, (4) forwards and 30 deg sideways; the surge to Qnom balanced by linear and
+  //     rotational inertia; Qnom not less than 1.3 x the maximum weight and not less than 500 daN (22.581(b)(2));
+  //   22.583 WINCH-LAUNCHING: level flight at V_W, the cable forwards and downwards 0-75 deg, 1.2 Qnom (the 'lesser of'
+  //     22.583(b) allows is not taken: on the safe side), its surge balanced the same way;
+  //   22.585 THE HOOK'S ATTACHMENT: 125 % of the highest cable load, and the maximum weight at 90 deg to the plane of
+  //     symmetry - on the members meeting the line's nodes.
+  // Qnom here is the larger of CS-22's and the weak link the game's line can pull (the card's line force x
+  // GEN_RULES.towLine.weakK, else the sim's fall-backs): the structure holds what breaks the link. Limit loads (22.585
+  // calls them so). The hooks: refs.towHook (the gear page's release) and, on a sailplane, its nose (the game's car tow
+  // pulls there: tow.js towNoseNodes) - each with the nodes the line spreads on (GEN_CERT.hookSpread). Level flight at
+  // V_A, 1 g (the solver's own air), under each.
   {
-    const rf = def.refs || {}, h0 = Array.isArray(rf.towHook) ? rf.towHook[0] : rf.towHook, LN = def.params && +def.params.towLineN;
-    if (h0 != null && h0 >= 0) {
+    const rf = def.refs || {}, n = def.nodes.length, LN = def.params && +def.params.towLineN, S = def.spec || {};
+    const roots = [];
+    for (const i of (Array.isArray(rf.towHook) ? rf.towHook : rf.towHook != null ? [rf.towHook] : [])) if (i >= 0 && i < n && roots.indexOf(i) < 0) roots.push(i);
+    if (S.category === 'sailplane') {
+      const { c } = genCertMass(def); let nose = -1, best = Infinity;
+      for (let i = 0; i < n; i++) { const p = def.nodes[i].p; if (Math.abs(p[2]) < 0.25 && p[1] - c[1] < 0.3 && p[0] < best) { best = p[0]; nose = i; } }
+      if (nose >= 0 && roots.indexOf(nose) < 0) roots.push(nose);
+    }
+    if (roots.length) {
       const gearN = new Set([].concat(rf.mains || [], rf.tw != null ? [rf.tw] : [], rf.tw2 != null ? [rf.tw2] : []));
-      const P0 = def.nodes[h0].p, hk = [];
-      def.nodes.forEach((nd, i) => { if (!gearN.has(i) && Math.hypot(nd.p[0] - P0[0], nd.p[1] - P0[1], nd.p[2] - P0[2]) <= GEN_CERT.hookSpread) hk.push(i); });
-      if (!hk.includes(h0)) hk.push(h0);
-      // the weak link the launch can pull: the card's line (towLineN x weakK) for both; without one the sim's own
-      // fall-backs (* Game: tow.js makeTowLine 6 kN, winch.js 1.6 x the weight), GEN_RULES.towLine.weakDefault when it exists
       const TL = (typeof GEN_RULES !== 'undefined' && GEN_RULES.towLine) || {}, WD = TL.weakDefault || { tow: 6000, winchW: 1.6 };
-      const Wt = genCertMass(def).M * 9.81;
+      const W0 = def.parts && def.parts.gauge && def.parts.gauge.W0, Wt = 9.81 * Math.max(genCertMass(def).M, W0 > 0 ? W0 : 0);
       const weakT = LN > 0 ? LN * (TL.weakK || 2) : WD.tow, weakW = LN > 0 ? LN * (TL.weakK || 2) : WD.winchW * Wt;
+      const LC = GEN_CERT.launch, Qcs = Math.max(LC.qW * Wt, LC.qMin);
+      const Qt = Math.max(Qcs, weakT), Qw = Math.max(LC.winchK * Qcs, weakW);
       const tH = genCertAeroLoads(def, PS, { V: VS.VA, nz: 1, trim: true });
-      const D2R = Math.PI / 180;
-      for (const [nm, fac, up, side] of [['hookAhead', 1.3, 0, 0], ['hookUp', 1.3, 20, 0], ['hookDown', 1.3, -40, 0],
-                                          ['hookSideR', 1.3, 0, 30], ['hookSideL', 1.3, 0, -30],
-                                          ['winch30', 1.2, -30, 0], ['winch60', 1.2, -60, 0], ['winch75', 1.2, -75, 0]]) {
-        // the line's direction from the hook (x aft, y up, z left): ahead is -x
-        const cu = Math.cos(up * D2R), u = [-cu * Math.cos(side * D2R), Math.sin(up * D2R), cu * Math.sin(side * D2R)];
-        const F = Float64Array.from(tH.raw), f = fac * (nm.startsWith('winch') ? weakW : weakT) / hk.length;
-        for (const i of hk) for (let j = 0; j < 3; j++) F[i * 3 + j] += f * u[j];
-        put(nm, genCertForces(flight, genCertRelieve(def, F)));
-      }
+      const D2R = Math.PI / 180, att = new Uint8Array(nb), hT = new Float64Array(nb), hC = new Float64Array(nb);
+      roots.forEach((h0, h) => {
+        const P0 = def.nodes[h0].p, hk = [];
+        def.nodes.forEach((nd, i) => { if (!gearN.has(i) && Math.hypot(nd.p[0] - P0[0], nd.p[1] - P0[1], nd.p[2] - P0[2]) <= GEN_CERT.hookSpread) hk.push(i); });
+        if (!hk.includes(h0)) hk.push(h0);
+        const on = new Uint8Array(n); for (const i of hk) on[i] = 1;
+        const mine = new Uint8Array(nb); def.beams.forEach((b, bi) => { if (on[b.a] || on[b.b]) { mine[bi] = 1; att[bi] = 1; } });
+        const sfx = roots.length > 1 ? '_' + h : '';
+        const take = (fb, k) => { if (fb) for (let bi = 0; bi < nb; bi++) if (mine[bi]) { if (fb[bi] > 0) hT[bi] = Math.max(hT[bi], k * fb[bi]); else hC[bi] = Math.max(hC[bi], -k * fb[bi]); } };
+        for (const [nm, Q, up, side] of [['hookAhead', Qt, 0, 0], ['hookUp', Qt, 20, 0], ['hookDown', Qt, -40, 0],
+                                          ['hookSideR', Qt, 0, 30], ['hookSideL', Qt, 0, -30],
+                                          ['winch0', Qw, 0, 0], ['winch25', Qw, -25, 0], ['winch50', Qw, -50, 0], ['winch75', Qw, -75, 0]]) {
+          // the line's direction from the hook (x aft, y up, z left): ahead is -x
+          const cu = Math.cos(up * D2R), u = [-cu * Math.cos(side * D2R), Math.sin(up * D2R), cu * Math.sin(side * D2R)];
+          const F = Float64Array.from(tH.raw), f = Q / hk.length;
+          for (const i of hk) for (let j = 0; j < 3; j++) F[i * 3 + j] += f * u[j];
+          const fb = genCertForces(flight, genCertRelieve(def, F));
+          put(nm + sfx, fb); take(fb, LC.hookK);
+        }
+        // 22.585(b): the maximum weight at 90 deg to the plane of symmetry, on the attachment
+        for (const sd of [1, -1]) {
+          const F = new Float64Array(n * 3); for (const i of hk) F[i * 3 + 2] = sd * Wt / hk.length;
+          take(genCertForces(flight, genCertRelieve(def, F)), 1);
+        }
+      });
+      cases.hook585 = { t: hT, c: hC };
     }
   }
   // THE EMERGENCY LANDING (23.561(b)): an item of mass that could injure an occupant is restrained under ultimate
