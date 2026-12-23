@@ -1,4 +1,4 @@
-RUNNING a0-hp3b-bw1
+RUNNING a0-hp3b-bw1: batch 1 of 6 since 2026-12-23T02:17:45Z
 BOOTLIFT (not run yet)
 HWCOV (not run yet)
 BOOT (not run yet)
