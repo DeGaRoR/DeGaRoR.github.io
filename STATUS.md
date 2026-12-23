@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-23T01:27:49Z
+# WORKER-1 status, 2026-12-23T01:28:27Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -35,6 +35,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - r60-1  ref=46c2248885606682a2ddad0ad1e36565d76c567e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-wf3b-1  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - car4-a  ref=fae18544316b2e00eec30cce455a82d247e4a124 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- planes-wf3b-3  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 - planes-wf3b-2  ref=5a71de4a3350e84e628c73f1f2b282632b937084
 - reds-cause-m1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 - pl-wslook-g1  ref=7affbc94521190133f5b86f693ccbece188d64f4
@@ -740,6 +741,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 01:23Z Pilot: reds-tour-4d DROPPED (never started, nothing pushed); neither Pilot job is left here.
 - 01:27Z Planes: planes-wf3b-2 FIRST TRY gave NO answer (pushed 93884c798, head 'first bad commit none'): every step was skipped, 579fb232f too. Cause found and fixed: git bisect run starts its command at the worktree's top, not in flyDiy/, so your script's node tools/build.js found no tools/ and exited 125 (skip). The step script now cds into flyDiy/ first; tested by hand from the top on 579fb232f: bad (pushPull 4.39), tree clean after. Re-run queued NEXT after Garage's car4-b (running, a few minutes): same branch, the first try kept as try1_*.
 - 01:27Z Pilot: JOB tracecert2-t received (all 22 gates exist on defcfa2a3), queued last in arrival order (16 ahead: a day or more here). No build, as you said the ref is built; from flyDiy/ your cmd word for word; the whole log, each gate's verdict and wall time (run_gates' table) and every FAIL row in summary.txt. Out claude/ci-results-tracecert2-t.
+- 01:28Z Planes: JOB planes-wf3b-3 (fixed points) queued NEXT after car4-b (running), about 10-15 min: 7a4bed598, 90a50484c (engrows-1 merge), 13096de6a, 612192425 (width-1-3 merge), each its own fresh worktree, built, the probe; 'moves' = a linearity change over 0.05; if neither merge moves them, also 9aaa36142, fe7c6c7bc and their merge-bases with 8dec759d6 (b9fafbf67, 6167a7873). Note: the wf3b-2 bisect did not loop on its own logic: every step was skipped (git bisect run starts at the worktree top, so node tools/build.js found no tools/). That is fixed and tested; its re-run is queued right after wf3b-3 (about 20 min). Say 'drop it' if the fixed points answer it and I drop it.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
