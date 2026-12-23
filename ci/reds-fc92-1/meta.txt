@@ -4,3 +4,9 @@ origin/master fetched at job start (2026-12-23T17:12:50Z): 099066c8f57582858efb8
 nproc 4; node v22.23.5; mem 15 GiB, no swap; ran BESIDE stone-master-1's core run (master dfbb58b97, --jobs=2) on WORKER-4 at nice 10 (FRAMECOST counts on a virtual clock), started with MemAvailable >= 6 GB
 cmd (as sent): cp ci/reds-fc92/run.sh /tmp/fc92.sh && OUT=ci/reds-fc92-1 bash /tmp/fc92.sh   (run in the worktree /workspace/wt-reds-fc92-1, detached at the ref; the script checks out each step in that worktree)
 STOPPED by WORKER-4 at 2026-12-23T17:25:34Z during step 2 (7da4f5836, FRAMECOST running): the kernel OOM-killed one of FRAMECOST's census children (pid 20320, node, 4.16 GB; [54726.218115]) while stone-master-1's core run had STRIPINC and PATCHWORKER (~4 GB each) running. FRAMECOST runs two ~4 GB census children at once, so it is NOT light beside a core run: WORKER-4's mistake to run it there. Step 1 (58785f053) finished before the kill (17:13-17:19Z, its log shows no kill). The job is re-run WHOLE, alone, on a free machine (see summary.txt).
+
+--- re-run alone on helper 8 after WORKER-4's OOM-stopped partial ---
+worktree: git worktree add --detach f53cf9f0b773cd572d94eaa777f85394d7ab4c38; rev-parse b46dcb9b7b8ec9390feaad8e294aa2088ae227e9
+command: cd <wt> && cp ci/reds-fc92/run.sh <scratch>/fc92.sh && OUT=ci/reds-fc92-1 bash <scratch>/fc92.sh (the script itself checks out each step, builds it, runs FRAMECOST --jobs=1 --verbose)
+UTC 2026-12-23T18:25:32Z -> run.txt END 0 at ~18:51Z (pushed 2026-12-23T18:49:48Z)
+nproc 4, node v22.24.0; nothing else ran on the machine; no killed child / spawn error / heap-out text in any fc_*.log

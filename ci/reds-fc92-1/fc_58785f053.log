@@ -5,8 +5,8 @@ GATE FRAMECOST
   ok   S3 source: a shed is built again only when its place, dims, shell or dress change (nothing per frame)
   ok   S3 source: nothing of it runs in the frame loop
   ok   S3 source: no resident is drawn by the world's sheds (shut doors: premResidentsDrawn is FLEET-PROPS' to call)
-  ok   cub: the page booted, rolled out and rendered its views  (garage 262.5 s, roll-out 60.6 s, total 369.6 s wall; 532 programs; page errors 232)
-       memory after the roll-out (MiB, reported): {"heapUsed":857.5,"arrayBuffers":2691.3,"external":2758.4,"rss":4090.6}; at the end {"heapUsed":867.6,"arrayBuffers":2713.6,"external":2780.7,"rss":4130.6}
+  ok   cub: the page booted, rolled out and rendered its views  (garage 150.4 s, roll-out 38.1 s, total 219.8 s wall; 532 programs; page errors 232)
+       memory after the roll-out (MiB, reported): {"heapUsed":859,"arrayBuffers":2691.3,"external":2758.4,"rss":4090.1}; at the end {"heapUsed":868.2,"arrayBuffers":2713.6,"external":2780.7,"rss":4300.2}
        reads (reported): garage 1464 fetches 215.3 MiB, 262 images 55.4 MiB, canvas drawImage 517 / getImageData 458 (489.2 MiB); roll-out 0 fetches 0.0 MiB, 1 images 0.4 MiB, canvas drawImage 1 / getImageData 0 (0.0 MiB)
        KTX2 (reported): ground packs 3 KTX2 (92 planes transcoded, 0 lent, 21.9 MiB) / 0 raw; fallbacks 0; target format 36492, 888 worker messages
        crew (reported, AS6): 1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)
@@ -18,8 +18,8 @@ GATE FRAMECOST
   ok   cub: the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)  ({"n":4,"big":4,"heldAfterRollout":0,"classWeights":false,"rederived":4,"heldAfterRestore":4,"heldAfterReupload":0})
   ok   cub: no script, timer or frame of the page threw
   ok   cub: no draw samples a texture attached to the framebuffer it draws into (a feedback loop: GL_INVALID_OPERATION, nothing drawn - G1532)  (0 feedback draws, first [])
-  ok   cessna: the page booted, rolled out and rendered its views  (garage 293.6 s, roll-out 90.3 s, total 412.3 s wall; 559 programs; page errors 232)
-       memory after the roll-out (MiB, reported): {"heapUsed":923.1,"arrayBuffers":2697.6,"external":2764.7,"rss":4145.6}; at the end {"heapUsed":933.6,"arrayBuffers":2720,"external":2787.1,"rss":4367.2}
+  ok   cessna: the page booted, rolled out and rendered its views  (garage 172.8 s, roll-out 61.5 s, total 255.1 s wall; 559 programs; page errors 232)
+       memory after the roll-out (MiB, reported): {"heapUsed":923.9,"arrayBuffers":2697.6,"external":2764.7,"rss":4166.2}; at the end {"heapUsed":933.8,"arrayBuffers":2720,"external":2787.1,"rss":4390.1}
        reads (reported): garage 1469 fetches 219.9 MiB, 259 images 55.3 MiB, canvas drawImage 528 / getImageData 462 (505.2 MiB); roll-out 0 fetches 0.0 MiB, 1 images 0.4 MiB, canvas drawImage 1 / getImageData 0 (0.0 MiB)
        KTX2 (reported): ground packs 3 KTX2 (92 planes transcoded, 0 lent, 21.9 MiB) / 0 raw; fallbacks 0; target format 36492, 896 worker messages
        crew (reported, AS6): 2 character(s) (ch20, ch22), 3 materials (3 on the budget set), 6 textures (6 KTX2, 0 images, 0 pending): 8.0 MiB on the GPU (ch20 2.7, ch22 5.3)
@@ -289,13 +289,13 @@ GATE FRAMECOST
   ok   the baseline exists (tools/perf/framecost_baseline.json; --update writes it)
   ratchet down: 38 counters fell below the baseline - run `node tools/_framecost_check.js --update` to keep the gain
   ALLOWED: 42 rises admitted by the ALLOW list
-  wall 412.7 s
+  wall 255.4 s
   HINT: stand/taxi draws.shadow/main, uniforms up after an app.js / viewer edit? run `node tools/parked_cook.js --check` first - a STALE cook captures the parked aeroplanes live (re-cook with parked_cook.js; the train re-cooks on its final build)
 GATE FRAMECOST: FAIL (2)
 (exit code 1)
 
 ──────── summary ────────
-FRAMECOST FAIL   412.7 s
-total            412.7 s
+FRAMECOST FAIL   255.4 s
+total            255.4 s
 
 BATTERY: FAIL — never deliver red.

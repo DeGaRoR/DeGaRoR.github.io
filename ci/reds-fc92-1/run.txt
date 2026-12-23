@@ -5,3 +5,43 @@ GATE FRAMECOST
 GATE FRAMECOST: FAIL (2)
 == 7da4f5836 hotfix 92: merge claude/ready/editor-wins-29
 build exit 0
+FRAMECOST exit 1
+GATE FRAMECOST
+GATE FRAMECOST: FAIL (13)
+-- new at 7da4f5836:
+FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14520
+FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 70351
+FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16467
+FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 683532
+FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+FAIL cub boot/garage:landing/draws.total rose 12304 -> 12540
+FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 13962
+ratchet down: 42 counters fell below the baseline - run `node tools/_framecost_check.js --update` to keep the gain
+-- gone at 7da4f5836:
+ratchet down: 38 counters fell below the baseline - run `node tools/_framecost_check.js --update` to keep the gain
+== 6fa1b83f9 hotfix 93: merge claude/ready/reds-8
+build exit 0
+FRAMECOST exit 1
+GATE FRAMECOST
+GATE FRAMECOST: FAIL (13)
+-- new at 6fa1b83f9:
+-- gone at 6fa1b83f9:
+== b39b4c4ad hotfix 94: merge claude/ready/ws171-snagfloor-1
+build exit 0
+FRAMECOST exit 1
+GATE FRAMECOST
+GATE FRAMECOST: FAIL (13)
+-- new at b39b4c4ad:
+-- gone at b39b4c4ad:
+== b46dcb9b7 hotfix 95: merge claude/ready/contracts-stol-2
+build exit 0
+FRAMECOST exit 1
+GATE FRAMECOST
+GATE FRAMECOST: FAIL (13)
+-- new at b46dcb9b7:
+-- gone at b46dcb9b7:
+END 0
