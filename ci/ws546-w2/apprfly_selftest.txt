@@ -1,0 +1,1 @@
+  .. 2 rufus_2026-10-18_certified.json w1: completed, 0 GA, past aim 4 m, sink 0.92, gsWhy type
