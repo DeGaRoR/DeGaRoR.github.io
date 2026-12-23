@@ -1,0 +1,14 @@
+job: twinbush-fast-1 (Livery, 3b release blocker)
+ref A = a5ef7d210bd74e203053840f9df9139bcd617201 (claude/twinbush-dry-wip; origin tip at fetch: the same)
+HEAD (git rev-parse, detached worktree): a5ef7d210bd74e203053840f9df9139bcd617201
+build: node flyDiy/tools/build.js (from the root) exit 0, UTC 2026-12-23T03:52:38Z -> 2026-12-23T03:52:40Z; not committed
+lines (from flyDiy/), UTC, free memory (MiB available) at each start, exit:
+  1. node tools/_arch_check.js --only=twinBush > arch_twinbush.log 2>&1
+  2. node tools/run_gates.js --no-build --jobs=2 --verbose --only=STOL,NACLAG,GAMEPREM,PLANELISTS,WEIGHT > gates5.log 2>&1
+  3. node tools/run_gates.js --no-build --jobs=2 --verbose --only=ARCHETYPES > archetypes.log 2>&1
+  line 1: start 2026-12-23T03:52:40Z free 15021 MiB; end 2026-12-23T03:53:18Z; exit 0
+  line 2: start 2026-12-23T03:53:18Z free 12829 MiB; end running; exit -
+
+beside it: reds-cowl-1 (one headless Chromium, ~2 min, during line 1-2); ws547-2 later during line 3 (see the next push)
+nproc: 4
+node -v: v22.24.0

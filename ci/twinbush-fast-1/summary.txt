@@ -1,0 +1,13 @@
+RUNNING twinbush-fast-1 on a5ef7d210: next line 2 (running)
+
+line 1 (arch_twinbush.log), every verdict line word for word:
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  ok     Twin bush hauler: clamp did not bite the declared span
+  ok     Twin bush hauler: clamp did not bite the declared chord
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+  ok     Twin bush hauler: no NaN in flight
+  ok     Twin bush hauler: the circuit completes
+  ok     Twin bush hauler: full stop inside 700 s
+GATE ARCHETYPES: PASS
+
+gates5.log: GATE lines and FAIL rows word for word:
