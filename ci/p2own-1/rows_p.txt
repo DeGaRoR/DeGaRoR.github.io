@@ -1,0 +1,6 @@
+FAIL mosquito: FLIGHT airborne inside 
+FAIL mosquito_1: FLIGHT airborne inside 
+FAIL turn-around (cub, East Point): never off the strip — , -5.7 m past an end
+REGRESSED cub:HOME:x2: verdict true -> warn
+REGRESSED cub:HOME:x4: swing 15 -> 27.4
+REGRESSED cub:HOME:x4: verdict warn -> false

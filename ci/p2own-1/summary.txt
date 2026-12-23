@@ -1,0 +1,52 @@
+DONE p2own-1: p build exit 0 p gates exit 1|m build exit 0 m gates exit 1 END 0
+
+p2own-1 (A0 REDS for Pilot, A0's re-cut): ref 0aa9cd6f4 (HEAD checked), ci/reds-pvm/pvm.sh copied out and run as sent: P 3fe784f1b (claude/pilotreds-2own, Pilot's own commits) vs M a813c6357, each built (never committed), TAILWHEEL, PILOTMATRIX, RADIALDIV, WS109, PILOT, TAKEOFF at --jobs=2; rows split p-only / m-only / both. Its own run.txt is whole in the folder; the logs whole: gates_p.log, gates_m.log, build_p.log, build_m.log, rows_p.txt, rows_m.txt.
+HEADCHECK git rev-parse HEAD = 0aa9cd6f4fa683d5f63cfc1ed94fa51b5c89a1c0 = the job's ref 0aa9cd6f4fa683d5f63cfc1ed94fa51b5c89a1c0
+MASTERFETCH origin/master = 153f9bd52628759ed74b64d65c74163074b49a4d (2026-12-23T14:21:23Z)
+LINE 1/1 start 14:21:23: A0 REDS pvm.sh as sent (copied out to the scratchpad, not /tmp): P=3fe784f1b (claude/pilotreds-2own) vs M=a813c6357, each built (never committed), TAILWHEEL,PILOTMATRIX,RADIALDIV,WS109,PILOT,TAKEOFF --jobs=2; it checks out each side itself and puts the tree back
+LINE 1 exit 0
+
+# run.txt, whole:
+  p HEAD 3fe784f1be09e03433b5e806fb866e1357953a92
+  p build exit 0
+  p gates exit 1
+  p GATE PILOT: PASS
+  p GATE PILOT: PASS
+  p GATE PILOT: PASS
+  p GATE TAKEOFF: FAIL
+  p GATE RADIALDIV: FAIL (2)
+  p GATE TAILWHEEL: PASS
+  p GATE WS109: PASS
+  p GATE WS109: PASS
+  p GATE WS109: PASS
+  p GATE WS109: PASS
+  p GATE PILOTMATRIX: FAIL (3 regressed)
+  m HEAD a813c6357477edd5c07838405346a5e4f654563b
+  m build exit 0
+  m gates exit 1
+  m GATE PILOT: PASS
+  m GATE PILOT: PASS
+  m GATE PILOT: PASS
+  m GATE TAKEOFF: FAIL
+  m GATE RADIALDIV: FAIL (3)
+  m GATE TAILWHEEL: FAIL (1)
+  m GATE WS109: PASS
+  m GATE WS109: PASS
+  m GATE WS109: PASS
+  m GATE WS109: PASS
+  m GATE PILOTMATRIX: FAIL (6 regressed)
+  == p-only
+  == m-only
+  FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+  FAIL cub: HANDS OFF , the heading moved under 15 deg - -175.6
+  REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+  REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+  REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+  == both
+  FAIL mosquito: FLIGHT airborne inside 
+  FAIL mosquito_1: FLIGHT airborne inside 
+  FAIL turn-around (cub, East Point): never off the strip — , -5.7 m past an end
+  REGRESSED cub:HOME:x2: verdict true -> warn
+  REGRESSED cub:HOME:x4: swing 15 -> 27.4
+  REGRESSED cub:HOME:x4: verdict warn -> false
+  END 0

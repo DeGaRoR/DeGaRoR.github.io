@@ -1,0 +1,14 @@
+HEADCHECK git rev-parse HEAD = 0aa9cd6f4fa683d5f63cfc1ed94fa51b5c89a1c0 = the job's ref 0aa9cd6f4fa683d5f63cfc1ed94fa51b5c89a1c0
+MASTERFETCH origin/master = 153f9bd52628759ed74b64d65c74163074b49a4d (2026-12-23T14:21:23Z)
+=== CMD 2026-12-23T14:21:23Z: echo "LINE 1/1 start $(date -u +%T): A0 REDS pvm.sh as sent (copied out to the scratchpad, not /tmp): P=3fe784f1b (claude/pilotreds-2own) vs M=a813c6357, each built (never committed), TAILWHEEL,PILOTMATRIX,RADIALDIV,WS109,PILOT,TAKEOFF --jobs=2; it checks out each side itself and puts the tree back"; cp ci/reds-pvm/pvm.sh /tmp/claude-0/s/347597138356/scratchpad/q/pvm_p2own.sh && P=3fe784f1be09e03433b5e806fb866e1357953a92 M=a813c6357477edd5c07838405346a5e4f654563b GATES=TAILWHEEL,PILOTMATRIX,RADIALDIV,WS109,PILOT,TAKEOFF OUT=ci/p2own-1 bash /tmp/claude-0/s/347597138356/scratchpad/q/pvm_p2own.sh; e=$?; grep -E "exit|^== |END" ci/p2own-1/run.txt | cut -c1-120; echo "LINE 1 exit $e"
+LINE 1/1 start 14:21:23: A0 REDS pvm.sh as sent (copied out to the scratchpad, not /tmp): P=3fe784f1b (claude/pilotreds-2own) vs M=a813c6357, each built (never committed), TAILWHEEL,PILOTMATRIX,RADIALDIV,WS109,PILOT,TAKEOFF --jobs=2; it checks out each side itself and puts the tree back
+p build exit 0
+p gates exit 1
+m build exit 0
+m gates exit 1
+== p-only
+== m-only
+== both
+END 0
+LINE 1 exit 0
+=== CMD exit=0 2026-12-23T16:02:36Z

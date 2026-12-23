@@ -1,0 +1,43 @@
+p HEAD 3fe784f1be09e03433b5e806fb866e1357953a92
+p build exit 0
+p gates exit 1
+p GATE PILOT: PASS
+p GATE PILOT: PASS
+p GATE PILOT: PASS
+p GATE TAKEOFF: FAIL
+p GATE RADIALDIV: FAIL (2)
+p GATE TAILWHEEL: PASS
+p GATE WS109: PASS
+p GATE WS109: PASS
+p GATE WS109: PASS
+p GATE WS109: PASS
+p GATE PILOTMATRIX: FAIL (3 regressed)
+m HEAD a813c6357477edd5c07838405346a5e4f654563b
+m build exit 0
+m gates exit 1
+m GATE PILOT: PASS
+m GATE PILOT: PASS
+m GATE PILOT: PASS
+m GATE TAKEOFF: FAIL
+m GATE RADIALDIV: FAIL (3)
+m GATE TAILWHEEL: FAIL (1)
+m GATE WS109: PASS
+m GATE WS109: PASS
+m GATE WS109: PASS
+m GATE WS109: PASS
+m GATE PILOTMATRIX: FAIL (6 regressed)
+== p-only
+== m-only
+FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+FAIL cub: HANDS OFF , the heading moved under 15 deg - -175.6
+REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+== both
+FAIL mosquito: FLIGHT airborne inside 
+FAIL mosquito_1: FLIGHT airborne inside 
+FAIL turn-around (cub, East Point): never off the strip — , -5.7 m past an end
+REGRESSED cub:HOME:x2: verdict true -> warn
+REGRESSED cub:HOME:x4: swing 15 -> 27.4
+REGRESSED cub:HOME:x4: verdict warn -> false
+END 0
