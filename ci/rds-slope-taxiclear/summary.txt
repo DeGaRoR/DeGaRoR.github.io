@@ -1,4 +1,4 @@
-RUNNING rds-slope-taxiclear: batch 1 of 1 since 2026-12-23T14:41:51Z
+DONE rds-slope-taxiclear on a3c909198: PASS 0 / FAIL 1 / NO VERDICT 0 of 1; red: TAXICLEAR
 TAXICLEAR FAIL [4 shards: PASS,FAIL,FAIL,PASS] | FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut)) (+1 more FAIL rows in G1.log)
 
 totals: PASS 0 / FAIL 1 / NO VERDICT 0 / SKIPPED 0 of 1
