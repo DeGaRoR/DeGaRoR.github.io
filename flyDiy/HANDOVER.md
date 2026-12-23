@@ -322932,7 +322932,7 @@ work well".
 - THE SAME READY, the user's next words (23 Dec): "Get rid of storage for now (that functionality is dead) and export
   all" / "And add fiche at the bottom. Put new at first and have icons where appropriate, like for new".
   - The plane menu reads: new, load, save, save as | import, export | fiche, a glyph before each word (.gIco).
-  - FICHE opens the fiche of the plane on the stand (FICHE_BOARD.show, full screen with WS-550). It's greyed, its reason in
+  - FICHE opens the fiche of the plane on the stand (FICHE_BOARD.drawOpen, WS-550; greyed until that lands). Greyed, its reason in
     the title, while the plane has none (unsaved, or never certified), read each time the menu opens.
   - STORAGE PARKED: storage_ui.js `const STORAGE_PARKED = true;` at its top (no button binds, STORAGE_UI.open() refuses).
     The core's moves and the hangar placement the game uses are untouched. EXPORT ALL PARKED: its button gone,
