@@ -15798,15 +15798,14 @@
     R('empty', n1(CL.empty, 0) + ' kg', '', 'the car as it stands, tanks dry and nobody in it: its parts, plus the chassis');
     R('payload', n1(CL.payload, 0) + ' kg', '', 'the driver, the passengers, the fuel and the luggage the card carries');
     R('all-up', n1(CL.total, 0) + ' kg', '', 'what the car weighs on the road, loaded as it stands - the mass the drive runs on');
-    R('chassis', n1(CL.chassisKg, 0) + ' kg', '', 'the ladder frame, the axles, the steering box and the differential: the Car part\u2019s chassis row (a car has no aeroplane row for them)');
+    R('chassis', n1(CL.chassisKg, 0) + ' kg');
     H('drive');
-    R('engine', (EN.name || '—') + ' · ' + n1(EN.powerW / 1000, 0) + ' kW', '', 'the engine on the card, its power at the crank');
+    R('engine', (EN.name || '—') + ' · ' + n1(EN.powerW / 1000, 0) + ' kW');
     R('at the wheels', n1(EN.powerW * EN.driveline.eta / 1000, 0) + ' kW · ' + (EN.awd ? 'all four wheels' : 'the rear wheels'), '',
       'through the gearbox and the axles (' + Math.round(EN.driveline.eta * 100) + ' %): the Car part\u2019s drive row');
     if (CL.left.length) {
       H('left out');
-      R('not carried', CL.left.map(r => ({ wings: 'wings', bracing: 'struts & bracing', tail: 'tail' }[r[0]] || r[0]) + ' ' + n1(r[1], 1)).join(', ') + ' kg', 'dim',
-        'what the garage\u2019s frame builds under the drawing but a car does not carry: left out of the car\u2019s weight');
+      R('not carried', CL.left.map(r => ({ wings: 'wings', bracing: 'struts & bracing', tail: 'tail' }[r[0]] || r[0]) + ' ' + n1(r[1], 1)).join(', ') + ' kg', 'dim');
     }
     PQ.mount($('pqRows'));
     $('pqNote').textContent = 'A car: its weight is the car sheet\u2019s (the drive runs on it) — measured on this build, not estimated.';
