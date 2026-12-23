@@ -920,6 +920,11 @@ function garageInit(api) {
   // a build actually called `working` had every later unnamed session silently
   // adopt it as its slot.
   let wipRefused = false;
+  // WS-550 (A0, 23 Dec: opening a fiche that loads the plane onto the stand must not lose unsaved work): the build as it
+  // stood after its last load or save - spec, liveries, reference. GARAGE_SPEC.unsaved() is true for a build with no slot,
+  // or one changed since (the WIP keeps it only until another plane is loaded over it)
+  let cleanAt = null;
+  const cleanKey = () => { try { return JSON.stringify([spec, livs || null, refB || null]); } catch (e) { return null; } };
   const writeWip = () => {
     const env = envelope(slotName, spec, plaque, log);
     if (env == null) return;                       // G2630: not finite - the last good autosave stands (jsonFinite said why)
@@ -1185,6 +1190,7 @@ function garageInit(api) {
     } catch (e) {}
     if (typeof window.BENCH_RESTORE === 'function') window.BENCH_RESTORE(pq || null);
     renderLog();
+    cleanAt = cleanKey();   // (WS-550: the build as loaded)
   }
   // ---- THE LOGBOOK, READ AT LAST (G130) ---------------------------------
   // `log.tests` and `log.flights` have been written since G65 and displayed
@@ -1435,6 +1441,7 @@ function garageInit(api) {
     if (!lsSet(SLOT + name, env))
       return void alert('Could not save — browser storage is full or disabled.');
     slotName = name;
+    cleanAt = cleanKey();   // (WS-550: the build as saved)
     slotsChanged({ saved: name, repainted });
     // the working build now belongs to a slot, and has to say so: that
     // association is what makes a reload come back as unsaved changes TO THIS
@@ -1697,6 +1704,8 @@ function garageInit(api) {
   try {
     window.GARAGE_SPEC = {
       get: () => JSON.parse(JSON.stringify(spec)),
+      // WS-550: is there work on the stand a load would lose? (no slot yet, or changed since its last load / save)
+      unsaved: () => !slotName || (cleanAt != null && cleanKey() !== cleanAt),
       // THE DEFAULT AEROPLANE, for whoever compares a build against it (A9:
       // the bench's fingerprint counts only the cage rows a builder moved).
       // The same merge STOCK bakes a page preset over: the template's own

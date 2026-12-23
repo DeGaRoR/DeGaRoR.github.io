@@ -497,7 +497,13 @@
     // closes, the full-screen board says "drawing" and shows the fiche once drawn (fiche_board.js drawOpen)
     if (t.draw && W.FICHE_BOARD.drawOpen) {
       const g = GS();
-      loadNow(() => { if (!t.r.cur && g && g.fleetDo) g.fleetDo.load(t.r.slot); W.FICHE_BOARD.drawOpen(t.r.slot); });
+      const go = () => loadNow(() => { if (!t.r.cur && g && g.fleetDo) g.fleetDo.load(t.r.slot); W.FICHE_BOARD.drawOpen(t.r.slot); });
+      // NO UNSAVED WORK LOST (A0, 23 Dec): the draw needs the plane on the stand (the fiche is the stand's own picture - it
+      // cannot be drawn off it), so over unsaved work it asks first, on the tile, as Load away does
+      let un = false; try { un = !t.r.cur && !!(g && g.unsaved && g.unsaved()); } catch (e) { un = false; }
+      if (!un) return go();
+      const st = model && model.stand;
+      return askOn(t, '“' + t.name + '”’s fiche is drawn on the stand: that replaces ' + (st ? 'the changes to “' + st + '” since its last save' : 'the unsaved build on the stand') + '. Save it first, or draw now?', 'Draw now', go);
     }
   }
   function setTab(t) {
