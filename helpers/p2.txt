@@ -45,3 +45,14 @@ summary.txt, in this order:
 End with WS563B DONE. End your turn with a one-line result.
 
 === ROUND 2 WITHDRAWN (11:53Z): ws563-b moved to WORKER-7d/7e (A0 Integration, via Garage). Stop what you started for it, push nothing for it, do nothing more.
+
+=== ROUND 3 (14:0xZ): pilot-hamko, for * Pilot (a release red). Out: claude/ci-results-pilot-hamko (hyphen). Commit ONLY ci/pilot-hamko/ files; built files are NEVER committed or pushed.
+Ref: git fetch origin claude/pilot-probe-hamfist; a worktree --detach 4fe74f27d9bc3944815eac81fbca4b2c8c9cf2be (check HEAD). From its root: mkdir -p ci/pilot-hamko; cd flyDiy; node tools/build.js once (prefix FLYDIY_STALE_OK=1 only if it asks).
+Then, in flyDiy/, four runs, one after another. Push after EACH run (its .json and .log plus summary.txt so far):
+  CELLS=cub:HOME:calm:hamfist,cub:HOME:calm,cub:HOME:x2,cub:HOME:x4
+  A base:    node tools/pilot_matrix.js --cells $CELLS --jobs 2 --baseline tools/pilot_baseline.json --out ../ci/pilot-hamko/A.json > ../ci/pilot-hamko/A.log 2>&1
+  B idle0:   FLYDIY_PROBE_IDLEK0=1 <the same command> with B.json / B.log
+  C nofit:   FLYDIY_PROBE_NOPROPFIT=1 <the same> with C.json / C.log
+  D oswald:  FLYDIY_PROBE_OSWALD_OLD=1 <the same> with D.json / D.log
+(pilot_matrix.js at this ref lists 'hamfist' among its personas, so the 4-part cell should parse. If it is refused anyway, write that in the summary word for word and run the four via --set quick instead, which includes the hamfist cell.)
+summary.txt: for each run (A, B, C, D, with its env knob and exit code), every cell's row as printed (sink, swing, V/Vs, aim, verdict and the deltas vs the baseline), word for word. End with PILOTHAMKO DONE. Keep your turn open while the runs go (poll in ≤10-min steps); end with a one-line result.
