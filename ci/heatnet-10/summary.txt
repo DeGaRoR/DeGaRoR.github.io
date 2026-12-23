@@ -318,12 +318,12 @@ ANIMOTION        line21  PASS
     GATE ANIMOTION: PASS
 CHARS            line21  PASS
     GATE CHARS: PASS
-CABIN            line22  PENDING
-SEATS            line22  PENDING
-TREES            line22  PENDING
-TREEHIT          line22  PENDING
-TREECRASH        line22  PENDING
-DMGMEMBERS       line22  PENDING
+CABIN            line22  PENDING (line running)
+SEATS            line22  PENDING (line running)
+TREES            line22  PENDING (line running)
+TREEHIT          line22  PENDING (line running)
+TREECRASH        line22  PENDING (line running)
+DMGMEMBERS       line22  PENDING (line running)
 DMGCERT          line23  PENDING
 DMGGEAR          line23  PENDING
 GEARFALL         line23  PENDING
