@@ -13,3 +13,14 @@ L01 COMMITHYGIENE  PASS
 
 FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:
   none
+
+TABLE by gate: a2 (claude/planes-ws551-1 1cb87c2c8) vs m1 (master 8dec759d6); verdicts from each gate's own GATE line ("(alone)": the rerun alone after no GATE line in the batch)
+  gate           a2                                       m1
+  UISMOKE        PASS                                     PASS
+  GARAGEFIRST    PASS                                     PASS
+  GARAGEBUGS     PASS                                     PASS
+  BOOT           PASS                                     PASS
+  CTXRESTORE     PASS                                     PASS
+  COMMITHYGIENE  PASS                                     PASS
+
+For each red on either side, the FAIL lines that differ (word for word, whitespace squeezed):
