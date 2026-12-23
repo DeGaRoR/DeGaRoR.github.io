@@ -1,0 +1,9 @@
+# JOB ws553-a8 (for * Garage · phone UI, queued by A0 Assist on A0's word). ALONE, --jobs=1 (OPENORDER was OOM-killed twice at --jobs=2). out=claude/ci-results-ws553-a8.
+# BRANCH side: ref=claude/ws553-dash-a-r1 c47b81eb46, in flyDiy/ of a detached worktree:
+test "$(git rev-parse --short=10 HEAD)" = "c47b81eb46" || { echo WRONG HEAD; exit 9; }
+mkdir -p ci/ws553-a8 && node tools/build.js > ci/ws553-a8/build.log 2>&1
+git fetch -q origin claude/ci-results-ws553-a6 && git show FETCH_HEAD:ci/ws553-a6/roster.json > ci/ws553-a8/roster.json
+node tools/ws553_roster_v2.js --apply ci/ws553-a8/roster.json > ci/ws553-a8/apply.log 2>&1 ; git diff --stat -- builds > ci/ws553-a8/apply_diffstat_cards.txt
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=OPENORDER > ci/ws553-a8/openorder_branch.log 2>&1
+# MASTER side: origin/master 30bc6dbc9 (its committed build, NOT rebuilt), the same run_gates line > ci/ws553-a8/openorder_master.log; write the SHA in ci/ws553-a8/master_sha.txt.
+# The cards are applied on the branch side because the ready carries them (36 one-line "layoutV": 2 inserts). Commit the ci/ws553-a8 folder ONLY. If memory still kills it at --jobs=1, say so in the log; retry at most once.

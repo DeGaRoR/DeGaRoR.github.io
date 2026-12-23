@@ -1,0 +1,6 @@
+# JOB ws553-a7 (for * Garage · phone UI, queued by A0 Assist on A0's word; ~5 min). ref=claude/ws553-dash-a-r1 c47b81eb46 (on master 30bc6dbc9). out=claude/ci-results-ws553-a7. In flyDiy/ of a detached worktree at that SHA; logs in ci/ws553-a7/; run every step.
+test "$(git rev-parse --short=10 HEAD)" = "c47b81eb46" || { echo WRONG HEAD; exit 9; }
+mkdir -p ci/ws553-a7 && node tools/build.js > ci/ws553-a7/build.log 2>&1
+node tools/_panelrules_check.js --show > ci/ws553-a7/panelrules_show.log 2>&1 ; node tools/_panelrules_check.js --selftest > ci/ws553-a7/panelrules_selftest.log 2>&1
+node tools/run_gates.js --no-build --jobs=1 --only=COMMITHYGIENE > ci/ws553-a7/commithygiene.log 2>&1
+# commit the ci/ws553-a7 folder ONLY (no built files); push to claude/ci-results-ws553-a7.
