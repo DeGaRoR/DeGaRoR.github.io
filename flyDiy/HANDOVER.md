@@ -323067,3 +323067,16 @@ work well".
   tools, not the player's.
 - GATE REFBLOCK pins the park in three rows (no #gNewRef; the switch on and open() refusing; the only REF_WIZARD.open
   caller is garage.js's handler on the absent button). Its guide-list rows read the parked file and still hold.
+- THE SAME READY, the user's next words (23 Dec): "Get rid of storage for now (that functionality is dead) and export
+  all" / "And add fiche at the bottom. Put new at first and have icons where appropriate, like for new".
+  - The plane menu reads: new, load, save, save as | import, export | fiche, a glyph before each word (.gIco).
+  - FICHE opens the fiche of the plane on the stand (FICHE_BOARD.show, full screen with WS-550). It's greyed, its reason in
+    the title, while the plane has none (unsaved, or never certified), read each time the menu opens.
+  - STORAGE PARKED: storage_ui.js `const STORAGE_PARKED = true;` at its top (no button binds, STORAGE_UI.open() refuses).
+    The core's moves and the hangar placement the game uses are untouched. EXPORT ALL PARKED: its button gone,
+    exportAllFile kept.
+  - THE TUTORIAL: 79_story.js `STORY_STORAGE_PARKED` picks T2's steps. While parked, the swap goes through the Load screen
+    (wait loadOpen, allow loadClient: the client's tile and its Load) and the "put it INSIDE" step is out; the storage
+    steps stay word for word behind the switch. GATE STORY drives the parked T2 and runs on to the end; GATE UISMOKE checks
+    the parked panel; GATE CANDIDATES pins the missing export all. To un-park storage: both switches to false, the button
+    back in body.html.
