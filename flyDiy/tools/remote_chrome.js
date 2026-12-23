@@ -59,7 +59,7 @@ async function lock(owner, log) {
     if (st && Date.now() - st.mtimeMs > STALE_MS) { (log || console.log)('remote: the lock ' + f + ' is older than 30 min: taken over (' + String(fs.readFileSync(f, 'utf8')).replace(/\s+/g, ' ').slice(0, 120) + ')'); try { fs.unlinkSync(f); } catch (e) {} st = null; }
     if (!st) {
       const body = 'owner=' + (owner || 'remote_chrome') + '\npid=' + process.pid + '\nstart=' + new Date().toISOString() + '\n';
-      try { fs.writeFileSync(f, body, { flag: 'wx' }); held = { f, body }; process.on('exit', unlock); return f; } catch (e) { /* lost the race: wait again */ }
+      try { fs.writeFileSync(f, body, { flag: 'wx' }); held = { f, body, owner: owner || 'remote_chrome' }; process.on('exit', unlock); return f; } catch (e) { /* lost the race: wait again */ }
     } else if (!said) { said = true; (log || console.log)('remote: waiting for the lock ' + f + ' (' + String(fs.readFileSync(f, 'utf8')).replace(/\s+/g, ' ').slice(0, 120) + ')'); }
     if (Date.now() - t0 > waitS * 1000) throw new Error('remote: the lock ' + f + ' stayed held for ' + waitS + ' s');
     await sleep(10000);
@@ -77,15 +77,26 @@ function unlock() {   // only our own file
 const tabsFile = () => path.join(lockDir(), 'remote_gpu_' + CFG.name + '.tabs');
 function tabsRead() { try { const a = JSON.parse(fs.readFileSync(tabsFile(), 'utf8')); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 function tabsWrite(a) { try { if (a.length) fs.writeFileSync(tabsFile(), JSON.stringify(a)); else fs.unlinkSync(tabsFile()); } catch (e) {} }
-function tabAdd(id) { const a = tabsRead().filter(t => t && t.id !== id); a.push({ id, pid: process.pid, at: new Date().toISOString() }); tabsWrite(a); }
+const myOwner = () => (held && held.owner) || process.env.FLYDIY_REMOTE_OWNER || '';   // GUARD (23 Dec): who this run's tabs belong to
+function tabAdd(id) { const a = tabsRead().filter(t => t && t.id !== id); a.push({ id, pid: process.pid, owner: myOwner(), at: new Date().toISOString() }); tabsWrite(a); }
+// GUARD (Housekeeping, 23 Dec; A0: at 03:54 a sweepOwn() run WITHOUT the 1060's lock closed World's live tab):
+// holdsLock() = this process wrote the machine's lock file and it still holds our body (taken over = not ours any more).
+function holdsLock() { if (!held) return false; try { return fs.readFileSync(held.f, 'utf8') === held.body; } catch (e) { return false; } }
+function pidAlive(pid) { if (!pid) return false; try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } }
 function tabDrop(id) { tabsWrite(tabsRead().filter(t => t && t.id !== id)); }
 // after lock(): the recorded tabs of a dead run, closed by id (a live run cannot hold them: the lock is ours)
+// GUARD: sweepOwn THROWS unless this process holds the machine's lock (lock() first). It closes only a tab recorded by the SAME owner
+// (the lock's owner text) whose pid is dead; a record of another owner, one with no owner (older records), or of a live pid is
+// never closed - only its stale record is dropped once its tab is gone.
 async function sweepOwn(log) {
+  if (!holdsLock()) throw new Error('remote: sweepOwn() needs this run to hold ' + lockFile() + ' (call lock() first); nothing was closed');
+  const me = myOwner();
   const rec = tabsRead(); if (!rec.length) return 0;
   let live = []; try { live = (await pages()).map(t => t.id); } catch (e) { return 0; }
   let n = 0;
   for (const t of rec) {
     if (!t || !t.id || t.pid === process.pid) continue;
+    if (live.includes(t.id) && (!t.owner || t.owner !== me || pidAlive(t.pid))) { (log || console.log)('remote: tab ' + t.id + ' left open (owner ' + (t.owner || 'unrecorded') + (pidAlive(t.pid) ? ', pid ' + t.pid + ' alive' : '') + '; ours: ' + (me || 'none') + ')'); continue; }
     if (live.includes(t.id)) { const r = await closeTarget(t.id); n++; (log || console.log)('remote: a dead run\'s tab ' + t.id + ' (pid ' + t.pid + ', ' + t.at + '): ' + r); }
     else tabDrop(t.id);
   }
@@ -147,4 +158,4 @@ function importVerdict({ mark, still, before, got, want, keys, share }) {
 }
 
 module.exports = { enabled, importVerdict, REMOTE, LAN_HOST, PORT, lock, unlock, lockFile, openTarget, closeTarget, pages, pageBase, freshOrigin, asRig,
-                   sweepOwn, tabsFile, _tabs: { read: tabsRead, add: tabAdd, drop: tabDrop } };
+                   sweepOwn, holdsLock, tabsFile, _tabs: { read: tabsRead, add: tabAdd, drop: tabDrop } };
