@@ -1,4 +1,4 @@
-PARTIAL deform-w4-tailgust (T 275d762ee vs P 6bd15909f): (1) 63 builds, tail gust governs members on 33; fin-root caps up on 0, stab-root caps up on 0; destroy g moved > 10 % on 0; mass: caps only (no mass moves; no root-tie cap moves either); (2) PC-6/B2-H4 on T: r25 0.43, r35 0.80, g43 1.01 break, g60 1.01 break; (3) gates RUNNING; tow hook on 1 builds, hook cases govern members on 1
+PARTIAL deform-w4-tailgust (T 275d762ee vs P 6bd15909f): (1) 63 builds, tail gust governs members on 33; fin-root caps up on 0, stab-root caps up on 0; destroy g moved > 10 % on 0; mass: caps only (no mass moves; no root-tie cap moves either); (2) PC-6/B2-H4 on T: r25 0.43, r35 0.80, g43 1.01 break, g60 1.01 break; (3) T: PASS 12 / FAIL 3 / NO VERDICT 1; P RUNNING; tow hook on 1 builds, hook cases govern members on 1
 
 T = 275d762eecc80eab1dd6364bbd20d4895b7d2f55 (claude/deform-tailgust-wip as assigned; the branch has since moved to bee9695fa, two skin-shear
 commits on top, NOT used). P = 6bd15909f8ade33aeb0de51863436c5f439a59de. T vs P differs only in src/core/66_gen_cert.js (+82/-1: the tail
@@ -46,4 +46,8 @@ gust cases WS-539 and the launch hook cases WS-524).
   The certificate inside each storm run took ~615 s on T (helper 23's master run: 34.7 s); limit 3.8 g. Same outcome as master: the
   tail gust cases are unconverged on this build (above) so its fin-root caps are those of P.
 
-(3) GATES T vs P: running (T started 14:02:32Z, then P; alone).
+(3) GATES: T done (t_run.log, 14:02:32Z -> ~16:09Z, alone, env | grep FLYDIY empty), P running. T from its GATE lines:
+  PASS: LIGHTWING ULTRALIGHT SAILPLANE LOADS DMGCERT DMGNOSE DMGWRECK DRAFTING BENCH PLANEFICHE CERTGATES LOAD
+  FAIL: DMGCERTCOST, REALREFS, REALBAND
+  NO VERDICT: DMGGEAR ("[spawn error] ETIMEDOUT after 1800000 ms", no GATE line)
+  The comparison with P (rows that differ, the real-band figures that move) comes with P's run.
