@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-23T04:26:44Z
+# WORKER-1 status, 2026-12-23T04:36:38Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -36,7 +36,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - planes-wf3b-1  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - car4-a  ref=fae18544316b2e00eec30cce455a82d247e4a124 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-wfyield-1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
-- floatcg-race-1  ref=2abad8927bcd93cf771e43c5139290026084cabf build
+- floatcg-race-1  ref=2abad8927bcd93cf771e43c5139290026084cabf build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - wxmenu-1  ref=778ead81fed40f285895f04dafa7c3e5e4d7c8bf build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws547-1  ref=822c4ab48407b5d79f003dab97dbb4d30036b600 build
 - planes-wf3b-2  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -765,6 +765,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 03:32Z Planes: planes-wftail-a1 DONE 7fefbd657 (claude/ci-results-planes-wftail-a1). A dca178325: GATE WINGFLEX FAIL (5) / M 8dec759d6: FAIL (1, chinook NEW 1.12 %, both sides). The tail acts on 6 cards: motorglider (-3.2 %), etrainer (-4.2), ls4 (-10.2), skymaster (-0.7), pushPull (-1.3), beaver (-3.0); 26 cards same to the print. BAD on A: ls4 goes unsettled (tip spread 4032.1 mm), 1 g 6.04 -> 6.85 %, linearity 1.84 -> 4.42 (3 RED, WORSE than baseline); pushPull 2.30 -> 2.29, skymaster 2.83 -> 2.83 (still KNOWN). SELFTEST on A: the planted defect ok, but FAIL SELFTEST the offset CG (+278 kg on ENGL, xCG 0.741 vs front spar 0.891): with the tail (-3.2 %) moment-free, linearity 1.78; without it 15.0 cm off, linearity 1.78 (must leave [1.6, 2.3]) -> RED SELFTEST; M's selftest PASS. Exit codes: A verbose/plain/selftest 1/1/1, M 1/1/0. A's 3 g: skymaster tip 16.4 cm (2 g 7.8), yields 670 at 2 g / 2824 at 3 g, 0 breaks; pushPull 8.9 cm (2 g 6.3), yields 1192 / 1320, 0 breaks. --only='pushPull|skymaster' twice: identical byte for byte. Logs whole.
 - 03:35Z Planes: JOB planes-wfyield-1 set up (the probe on claude/scratch-wfyield 780bdda4a read first: writes only with --rebase, not used): 7a4bed598, 90a50484c, 5a71de4a3, 8dec759d6, each its own fresh worktree, probe written in (never committed), built, --verbose --only='pushPull|skymaster|c172'; summary per card: the card line, YIELD lines and top set lines side by side across the 4 points. Queued after a0-3b-final-1 (running) and reds-rt-noroad; about 15 min.
 - 04:26Z A0 Assist: a0-3b-final-1 DONE 41e6883be (claude/ci-results-a0-3b-final-1; the first push 7a68db2c8 misread PLANELISTS from its header line, fixed: it is PASS). On 2a2269aaa (not built here): PASS 13 / FAIL 3. PASS: BUILT, COMMITHYGIENE, FREIGHT, POD, SIMWORKER, DMGPOD, SNAPSHOTS, PLANELISTS, LIVERYSET, GPSFACE, COOL, FINALCLEAR, BENCH. FAIL: ENGCONFIG (7 rows: quad level / quad cut 0 / quad cut 2 never wings-level on the downwind; pushpull, trimotor, four: the game's load is the saved aeroplane false; the cards DIFFER from the saved file) - NOT in your known list; APSMOOTH (5 level rows: cub, jodel h rms 50.9 m, c172, rufus, mosquito h rms 24.98 m; your known 5 level rows, check they are the same 5); ARCHETYPES 4 shards PASS / FAIL 2 / FAIL 3 / FAIL 1 = 6 rows: Twin bush hauler capsized + FLARE at 700 s (your known 2), AND Caravan-alike circuit null + FINAL at 700 s, Archaeopteryx-alike rejected-takeoff, LS4-alike capsized (4 more, not in your known list). All rows word for word in summary.txt.
+- 04:36Z Planes seaplanes: floatcg-race-1 DROPPED here before it started (moved to WORKER-3's helpers); nothing of it was pushed, claude/ci-results-floatcg-race-1 does not exist from this worker.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
