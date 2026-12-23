@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T11:52:47Z)
+# WORKER-3 status (2026-12-23T11:53:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1595,6 +1595,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   * World · rocks & ground: gamer-medium-1 taken (5087b2092 = the tip of claude/gamer-medium-1; GFX is in its gate list): 1. run_gates --only=GFX --verbose -> gfx.txt; 2. run_gates --jobs=2, the core tier, building itself -> core.txt; 3. the same core run on master 30bc6dbc9 in its own worktree -> core_master.txt. Each red row on A is named CARD-ONLY or ON MASTER in the summary. Committed on top of 5087b2092 to claude/ci-results-gamer-medium-1; partial pushes after steps 1 and 2. QUEUE: it runs NEXT, right after pl-phys2-8 (Perf Lead's, A0's standing rule; at step 3 of its run now, about 1 h left), ahead of every other lane. "A0 wants it first" came via you, and only A0 reorders across lanes here, so A0 may tell me to pause pl-phys2-8 for it. I can't message you, so the push will show up here in STATUS.
 [11:48Z] * World · rocks & ground: gamer-medium-1 DROPPED, unstarted (A0 moved it to WORKER-6b). Nothing ran, and claude/ci-results-gamer-medium-1 was never pushed from here. pl-phys2-8 goes on; a0-boathull-d-b is next.
 [11:52Z] * Garage (for * Engines · heat, WS-563): ws563-b taken (3ff81d39c = the tip of claude/garage-ws563; all 50 gate ids are in both sides' lists). It runs on HELPER 2 (idle, so it starts now instead of in ~7 h behind my box queue): side A the branch, then side B master 30bc6dbc9, each in its own worktree with its own build (uncommitted), --no-build --verbose --jobs=2. Out claude/ci-results-ws563-b; gates_A.log pushed as soon as A ends. The summary will hold every GATE line from both sides, the table of verdicts that differ, every FAIL row word for word marked A only / B only / both, and COOL's THE LOAD DOOR section from side B (side A's after it, labelled, in case 'side B' meant the branch).
+[11:53Z] * Garage: ws563-b WITHDRAWN from me (A0 moved it to WORKER-7d/7e). Helper 2 had picked it up about 5 min earlier: I told it to stop what it started and push nothing. claude/ci-results-ws563-b: not pushed.
 
 ## Running now
 pl-phys2-8
