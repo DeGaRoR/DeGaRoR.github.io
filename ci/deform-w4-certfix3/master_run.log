@@ -1,0 +1,418 @@
+[run_gates] 0/20 jobs done · running DMGDRIVE 30 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 60 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 90 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 120 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 150 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 180 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 210 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 240 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 270 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 300 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 330 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 360 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 390 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 420 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 450 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 480 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 510 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 541 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 571 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 601 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 631 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 661 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 691 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 721 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 751 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 781 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 811 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 841 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 871 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 901 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 931 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 961 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 991 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1021 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1051 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1081 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1111 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1141 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1171 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1201 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1231 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1261 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1291 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1321 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1351 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1381 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1411 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1441 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1471 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1501 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1531 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1562 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1592 s
+[run_gates] 0/20 jobs done · running DMGDRIVE 1622 s
+[run_gates] 1/20 jobs done · running GEN/0 5 s, GEN/1 5 s
+[run_gates] 1/20 jobs done · running GEN/0 35 s, GEN/1 35 s
+[run_gates] 1/20 jobs done · running GEN/0 65 s, GEN/1 65 s
+[run_gates] 1/20 jobs done · running GEN/0 95 s, GEN/1 95 s
+[run_gates] 1/20 jobs done · running GEN/0 125 s, GEN/1 125 s
+[run_gates] 1/20 jobs done · running GEN/0 155 s, GEN/1 155 s
+[run_gates] 1/20 jobs done · running GEN/0 185 s, GEN/1 185 s
+[run_gates] 1/20 jobs done · running GEN/0 215 s, GEN/1 215 s
+[run_gates] 1/20 jobs done · running GEN/0 245 s, GEN/1 245 s
+[run_gates] 1/20 jobs done · running GEN/0 275 s, GEN/1 275 s
+[run_gates] 1/20 jobs done · running GEN/0 305 s, GEN/1 305 s
+[run_gates] 1/20 jobs done · running GEN/0 335 s, GEN/1 335 s
+[run_gates] 1/20 jobs done · running GEN/0 365 s, GEN/1 365 s
+[run_gates] 1/20 jobs done · running GEN/0 395 s, GEN/1 395 s
+[run_gates] 1/20 jobs done · running GEN/0 426 s, GEN/1 426 s
+[run_gates] 1/20 jobs done · running GEN/0 456 s, GEN/1 456 s
+[run_gates] 1/20 jobs done · running GEN/0 486 s, GEN/1 486 s
+[run_gates] 1/20 jobs done · running GEN/0 516 s, GEN/1 516 s
+[run_gates] 1/20 jobs done · running GEN/0 546 s, GEN/1 546 s
+[run_gates] 1/20 jobs done · running GEN/0 576 s, GEN/1 576 s
+[run_gates] 1/20 jobs done · running GEN/0 606 s, GEN/1 606 s
+[run_gates] 1/20 jobs done · running GEN/0 636 s, GEN/1 636 s
+[run_gates] 1/20 jobs done · running GEN/0 666 s, GEN/1 666 s
+[run_gates] 1/20 jobs done · running GEN/0 696 s, GEN/1 696 s
+[run_gates] 1/20 jobs done · running GEN/0 726 s, GEN/1 726 s
+[run_gates] 1/20 jobs done · running GEN/0 756 s, GEN/1 756 s
+[run_gates] 1/20 jobs done · running GEN/0 786 s, GEN/1 786 s
+[run_gates] 1/20 jobs done · running GEN/0 816 s, GEN/1 816 s
+[run_gates] 1/20 jobs done · running GEN/0 846 s, GEN/1 846 s
+[run_gates] 1/20 jobs done · running GEN/0 876 s, GEN/1 876 s
+[run_gates] 2/20 jobs done · running GEN/1 906 s, GEN/2 29 s
+[run_gates] 2/20 jobs done · running GEN/1 936 s, GEN/2 59 s
+[run_gates] 3/20 jobs done · running GEN/2 89 s, GEN/3 5 s
+[run_gates] 3/20 jobs done · running GEN/2 119 s, GEN/3 35 s
+[run_gates] 3/20 jobs done · running GEN/2 149 s, GEN/3 65 s
+[run_gates] 3/20 jobs done · running GEN/2 179 s, GEN/3 95 s
+[run_gates] 3/20 jobs done · running GEN/2 209 s, GEN/3 125 s
+[run_gates] 3/20 jobs done · running GEN/2 239 s, GEN/3 155 s
+[run_gates] 3/20 jobs done · running GEN/2 269 s, GEN/3 185 s
+[run_gates] 3/20 jobs done · running GEN/2 299 s, GEN/3 215 s
+[run_gates] 3/20 jobs done · running GEN/2 329 s, GEN/3 245 s
+[run_gates] 3/20 jobs done · running GEN/2 359 s, GEN/3 275 s
+[run_gates] 3/20 jobs done · running GEN/2 389 s, GEN/3 305 s
+[run_gates] 3/20 jobs done · running GEN/2 419 s, GEN/3 335 s
+[run_gates] 3/20 jobs done · running GEN/2 449 s, GEN/3 365 s
+[run_gates] 3/20 jobs done · running GEN/2 479 s, GEN/3 395 s
+[run_gates] 3/20 jobs done · running GEN/2 510 s, GEN/3 425 s
+[run_gates] 3/20 jobs done · running GEN/2 540 s, GEN/3 455 s
+[run_gates] 3/20 jobs done · running GEN/2 570 s, GEN/3 485 s
+[run_gates] 3/20 jobs done · running GEN/2 600 s, GEN/3 515 s
+[run_gates] 3/20 jobs done · running GEN/2 630 s, GEN/3 545 s
+[run_gates] 3/20 jobs done · running GEN/2 660 s, GEN/3 575 s
+[run_gates] 3/20 jobs done · running GEN/2 690 s, GEN/3 605 s
+[run_gates] 3/20 jobs done · running GEN/2 720 s, GEN/3 635 s
+[run_gates] 3/20 jobs done · running GEN/2 750 s, GEN/3 665 s
+[run_gates] 3/20 jobs done · running GEN/2 780 s, GEN/3 695 s
+[run_gates] 3/20 jobs done · running GEN/2 810 s, GEN/3 725 s
+[run_gates] 3/20 jobs done · running GEN/2 840 s, GEN/3 755 s
+[run_gates] 4/20 jobs done · running GEN/3 785 s, ENGCONFIG 4 s
+[run_gates] 4/20 jobs done · running GEN/3 815 s, ENGCONFIG 34 s
+[run_gates] 4/20 jobs done · running GEN/3 845 s, ENGCONFIG 64 s
+[run_gates] 4/20 jobs done · running GEN/3 875 s, ENGCONFIG 94 s
+[run_gates] 4/20 jobs done · running GEN/3 905 s, ENGCONFIG 124 s
+[run_gates] 4/20 jobs done · running GEN/3 935 s, ENGCONFIG 154 s
+[run_gates] 5/20 jobs done · running ENGCONFIG 184 s, ROLLSND 12 s
+[run_gates] 5/20 jobs done · running ENGCONFIG 214 s, ROLLSND 42 s
+[run_gates] 5/20 jobs done · running ENGCONFIG 244 s, ROLLSND 72 s
+[run_gates] 5/20 jobs done · running ENGCONFIG 274 s, ROLLSND 102 s
+[run_gates] 5/20 jobs done · running ENGCONFIG 305 s, ROLLSND 132 s
+[run_gates] 5/20 jobs done · running ENGCONFIG 335 s, ROLLSND 162 s
+[run_gates] 5/20 jobs done · running ENGCONFIG 365 s, ROLLSND 192 s
+[run_gates] 5/20 jobs done · running ENGCONFIG 395 s, ROLLSND 222 s
+[run_gates] 6/20 jobs done · running ENGCONFIG 425 s, POD 25 s
+[run_gates] 6/20 jobs done · running ENGCONFIG 455 s, POD 55 s
+[run_gates] 6/20 jobs done · running ENGCONFIG 485 s, POD 85 s
+[run_gates] 6/20 jobs done · running ENGCONFIG 515 s, POD 115 s
+[run_gates] 6/20 jobs done · running ENGCONFIG 545 s, POD 145 s
+[run_gates] 6/20 jobs done · running ENGCONFIG 575 s, POD 175 s
+[run_gates] 6/20 jobs done · running ENGCONFIG 605 s, POD 205 s
+[run_gates] 7/20 jobs done · running POD 235 s, CERTGATES 15 s
+[run_gates] 8/20 jobs done · running POD 265 s, IDLEPROP 1 s
+[run_gates] 9/20 jobs done · running POD 295 s, DRAFTING 23 s
+=== ATMOS ===
+  ok   and clearing the weather restores the exact zero
+ISA to 0.2% over 11 km; sea level exact; hot-and-high 420 m / 35 C = DA 1133 m, sigma 0.896, piston thrust 89%, electric 96%
+GATE ATMOS: PASS
+=== GEN ===
+--- shard 0/4 (876.8 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 77/77 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 1/4 (961.4 s) ---
+WING (strut-braced, dihedral 3): flap 3.0..3.2 deg | chatter 0.1 deg/s
+QC: 76/76 checks
+GATE GEN: PASS
+--- shard 2/4 (865.6 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 3/4 (953.3 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+[run_gates] 14/20 jobs done · running FLOATKIT 23 s, RPM 21 s
+[run_gates] 17/20 jobs done · running FLOATKIT 53 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 26 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 56 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 86 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 116 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 146 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 176 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 206 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 236 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 266 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 296 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 326 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 356 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 386 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 416 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 446 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 476 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 506 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 536 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 566 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 596 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 626 s
+[run_gates] 18/20 jobs done · running DMGCERTCOST 656 s
+=== DMGCERTCOST ===
+GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store
+Cub:
+  ok   1. 1807 frames stepped (budget 1809; the uncut certificate 2779)
+  FAIL 1. 18.1 s in node (ceiling 18 s; the uncut 26.3 s; the target ~5 s: 13.1 s over) - static 2.4, settle 1.9, drop 0.6, dropLevel 0.4, dropOne 0.4, drop473 0.4, taxiRough 6.6, ground 0.6, flown 1.2, flownElev 1.5, flownRud 0.8, flownElevF 1.3
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Jodel:
+  ok   1. 1797 frames stepped (budget 1797; the uncut certificate 2769)
+  FAIL 1. 42.1 s in node (ceiling 32 s; the uncut 43.2 s; the target ~5 s: 37.1 s over) - static 3.2, settle 5.1, drop 1.2, dropLevel 1.0, dropOne 1.3, drop473 1.2, taxiRough 19.9, ground 0.4, flown 1.9, flownElev 3.3, flownRud 1.8, flownElevF 1.8
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+metal Cessna:
+  ok   1. 1787 frames stepped (budget 1831; the uncut certificate 2759)
+  FAIL 1. 37.5 s in node (ceiling 30 s; the uncut 53.5 s; the target ~5 s: 32.5 s over) - static 2.2, settle 3.8, drop 1.4, dropNoseUp 1.2, dropOne 1.4, drop473 2.0, taxiRough 18.5, ground 0.8, flown 1.3, flownElev 1.9, flownRud 1.0, flownElevF 1.9
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Cessna floats:
+  ok   1. 1762 frames stepped (budget 1797; the uncut certificate 3022)
+  FAIL 1. 73.3 s in node (ceiling 42 s; the uncut 111.6 s; the target ~5 s: 68.3 s over) - static 3.5, settle 11.8, drop 6.6, bow 2.8, dropStep 3.3, dropOne 3.2, dropDriftR 4.0, dropDriftL 4.8, drop473 5.5, wWeave 13.6, ground 0.9, flown 2.4, flownElev 4.0, flownRud 2.8, flownElevF 4.1
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+twin floatplane:
+  ok   1. 1782 frames stepped (budget 1791; the uncut certificate 3042)
+  ok   1. 45.2 s in node (ceiling 48 s; the uncut 81.7 s; the target ~5 s: 40.2 s over) - static 6.2, settle 7.4, drop 2.5, bow 1.4, dropStep 2.1, dropOne 1.8, dropDriftR 2.1, dropDriftL 3.0, drop473 2.4, wWeave 7.4, ground 0.5, flown 1.7, flownElev 2.6, flownRud 1.4, flownElevF 2.6
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Super Petrel:
+  ok   1. 1789 frames stepped (budget 1790; the uncut certificate 3049)
+  FAIL 1. 126.9 s in node (ceiling 70 s; the uncut 220.9 s; the target ~5 s: 121.9 s over) - static 17.5, settle 15.9, drop 9.2, bow 4.9, dropStep 5.9, dropOne 6.8, dropDriftR 7.2, dropDriftL 7.5, drop473 6.3, wWeave 17.8, ground 6.6, flown 6.5, flownElev 5.6, flownRud 2.6, flownElevF 6.4
+  ok   2. the envelope against the uncut (computed): equal to the bit
+3. the store (node, an in-memory IndexedDB):
+  ok   a miss reads null
+  ok   kept
+  ok   the second page load stamps from the store in 8.7 ms (< 50), the envelope to the bit
+  ok   a flipped value refused (checksum)
+  ok   another version refused
+  ok   another physics refused
+  ok   another member count refused
+  ok   a NaN refused
+  ok   another key refused
+  ok   the good record passes
+  ok   a corrupt record reads null and is deleted
+3. the store (headless Chromium, the bench worker):
+  ok   page 1: a miss, the worker computed it in 20.4 s and the page kept it
+  ok   the worker's certificate is node's (the same key; worst relative difference 2.2e-8, < 1e-6: the two V8s' last bits)
+  ok   page 2: read from the store and stamped in 7.4 ms (< 50), the same envelope
+  ok   a corrupted record is refused and deleted
+  ok   a stale record (another GEN_CERT_V) is refused and deleted
+GATE DMGCERTCOST: FAIL
+(exit code 1)
+=== DMGDRIVE ===
+  --    the teardown's internal damage (seeded, 15 %): AOPA, 2007 (the DEFORM doc §10.2's line: only 10-20 % of the engines torn down after a strike show internal damage) 10-20 % - a ratio for the bill, never a gate
+  162/162 checks
+GATE DMGDRIVE: PASS
+=== ROLLSND ===
+    a turboprop (the metal Cessna on a PT6A-114A) start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 250 rpm, idle 1900, the roll's 0.14 throttle 1900 rpm)
+  20 / 20 mutations caught; 226.1 s
+GATE ROLLSND: PASS
+=== REALREFS ===
+selftest red on a take-off roll with no surface: REFS.cub.rows.TO: surface undefined
+  selftest red on a stall with no flaps: REFS.cub.rows.Vs1: flaps undefined (degrees, up or unknown)
+  selftest red on a climb with no weight: REFS.cub.rows.roc: kg undefined (a mass, [lo, hi], gross or unknown)
+  selftest red on a zero tolerance: REFS.cub.rows.roc: tol 0
+  selftest red on a land roll on water: REFS.cub.rows.TO: surface water on a land figure
+  selftest red on a new reference with no trail: REFS.newtype: no trail (variant, sources, each row's from) - a new reference must carry it
+  selftest red on a sourced reference whose rows name no source: REFS.newtype.rows.empty: no from (the source id)
+  selftest red on a source of unknown quality: REFS.newtype.sources.poh: quality forum (one of poh, maker, typeSheet, review, encyclopedia, ruling, thin)
+  selftest red on a plane on a missing reference: PLANES.x: ref nope is no REFS row
+  note: 14 references still without their trail (url, date read, quality per source): cub d112 c172r c172f pa18f petrel chinook dc3 ruckus camel tigermoth stearman skymaster carboncub
+  FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
+GATE REALREFS: FAIL
+(exit code 1)
+[run_gates] 19/20 jobs done · running REALBAND 11 s
+[run_gates] 19/20 jobs done · running REALBAND 41 s
+[run_gates] 19/20 jobs done · running REALBAND 71 s
+[run_gates] 19/20 jobs done · running REALBAND 101 s
+[run_gates] 19/20 jobs done · running REALBAND 131 s
+[run_gates] 19/20 jobs done · running REALBAND 161 s
+[run_gates] 19/20 jobs done · running REALBAND 191 s
+[run_gates] 19/20 jobs done · running REALBAND 221 s
+[run_gates] 19/20 jobs done · running REALBAND 251 s
+[run_gates] 19/20 jobs done · running REALBAND 281 s
+[run_gates] 19/20 jobs done · running REALBAND 311 s
+[run_gates] 19/20 jobs done · running REALBAND 341 s
+=== REALBAND ===
+selftest red on a stall speed 2 % up: archaeo moved, build and core unchanged: min Vs 40.3172 -> 41.123544
+  selftest red on the empty mass 5 kg up: archaeo moved, build and core unchanged: empty 81.1432 -> 86.1432
+  selftest red on the margin a point up: archaeo moved, build and core unchanged: min sm 19.9934 -> 20.9934
+  selftest red on the span 2 % up: archaeo moved, build and core unchanged: span 13.5 -> 13.77
+  selftest red on a plane taken out of the live set: archaeo: in the baseline but no longer live (--write to drop it)
+  selftest red on a live plane with no baseline: archaeo: no baseline row (a new live plane: --write to take it in)
+  note: the report's evidence is not fresh for etrainer (never flown), pc6 (never flown), pc6f (never flown), cub (unstamped), jodelg (never flown), pa18f (unstamped), ruckus (never flown), ruckusbc (never flown), dc3r (never flown), chinookm (never flown), tigermothm (never flown), camelm (never flown), stearman (unstamped), ls4 (never flown), archaeo (never flown), petrel42 (never flown), carboncubss (unstamped), c172v2 (unstamped) - re-fly them (real_check --all)
+  FAIL dc3r moved, the core changed (3fce445188586285 -> 95a7e78978130e6d): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+  18 planes in 364 s
+GATE REALBAND: FAIL
+(exit code 1)
+=== DRAFTING ===
+  ok   the key measurements carry the nose wheel and the tail wheel rows
+  ok   a sheet turns by a fractional angle (3 deg: 41.9 px at 10 m, round trip 1.8e-15)
+GATE DRAFTING: PASS
+=== ENGINE ===
+  ok     the engine hangs on a CGE node when the row knows its CG
+  ok     and exactly the installed engine mass is on it (67.800 kg = 60 dry + 7.800 install; the blades stay on the flange, the locating members weigh nothing)
+GATE ENGINE: PASS
+=== ENGINEDIALS ===
+  ok     every official / candidate / validated build (31) carries a stiffness on the row and the constants
+  ok     the row's writer moves the row and writes spec.prop.pitch (GARAGE_SPEC.update, the design tiles' and the kit's call)
+GATE ENGINEDIALS: PASS
+=== FLOATKIT ===
+
+FLOATKIT: 21/21 ok
+GATE FLOATKIT: PASS
+=== PROPFIT ===
+  (no unpowered build from the stock spec: row 7b not read)
+  ok     8. the built spec rebuilds the same propeller
+GATE PROPFIT: PASS
+=== IDLEPROP ===
+  ok     5. dead < closed < clean, and the dead-engine glide within a quarter of the clean one
+  ok     6. thirty seconds flown with the throttle closed stay finite (the thrust down to -121 N, the wash finite)
+GATE IDLEPROP: PASS
+=== POD ===
+  (the flights: 788 s wall on 4 processes; reports/evidence/POD/flights.json)
+  414 checks, 0 failed (300 s)
+GATE POD: PASS
+=== CERTGATES ===
+  ok   page: the flying plane is judged on the roll-out's fingerprint
+  ok   page: the fleet card draws the certificate line
+GATE CERTGATES: PASS
+=== RPM ===
+GATE RPM: PASS
+=== ENGCONFIG ===
+1 IDENTITY - the saved builds and the single mounts, digested against master (1bcd01d3e + the landing notch)
+  1 IDENTITY: retired 8 Dec (the build digests; tools/retired/README.md; --pin still prints the table)
+2 CLAMP - the exact lists keep their engines; every other list clamps as before
+  ok    [nose, pusher] keeps both, one engine type, the rear hand mirrored (o200_eprops/1 o200_eprops/-1)
+  ok    [nose, wing, wing] keeps three, the pair mirrored off its port entry
+  ok    [wing x4] keeps four, the outer pair outboard (z 1.5 1.5 3 3)
+  ok    every other list: one engine, or the classic pair (a lone wing entry doubled)
+  ok    genEngLayoutOf: a layout only for the exact lists (the classic pair is not one)
+3 LATTICE / 4 SHAKEDOWN - each layout built, balanced, on paper
+  ok    skymaster: 124 nodes, 531 beams - finite true, no zero member true, mirrored true
+  ok    skymaster: nEngines 2, engineOf [0,0,1,1] - every engine on its own mount nodes
+  ok    skymaster: the extra engines weigh what they weigh (+207 kg for 1 x 138 kg dry)
+  ok    skymaster: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    skymaster: static margin 0.234, flyable circuit true (mass 790 kg, Vs 22.9 m/s)
+  ok    skymaster: the rear disc clears the booms by 0.210 m and turns 3.95 m ahead of the stab
+  ok    skymaster: the props counter-rotate (the rear engine turned round) - torque and P-factor cancel in pairs
+  ok    tri: 101 nodes, 423 beams - finite true, no zero member true, mirrored true
+  ok    tri: nEngines 3, engineOf [0,0,1,2] - every engine on its own mount nodes
+  ok    tri: the extra engines weigh what they weigh (+241 kg for 2 x 80 kg dry)
+  ok    tri: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    tri: static margin 0.206, flyable circuit true (mass 701 kg, Vs 21.6 m/s)
+  ok    quad: 100 nodes, 432 beams - finite true, no zero member true, mirrored true
+  ok    quad: nEngines 4, engineOf [0,1,2,3] - every engine on its own mount nodes
+  ok    quad: the extra engines weigh what they weigh (+368 kg for 3 x 80 kg dry)
+  ok    quad: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    quad: static margin 0.153, flyable circuit true (mass 828 kg, Vs 23.5 m/s)
+5 FLIGHT - a straight downwind, wings level; every engine, then one cut (10 s)
+  ok    skymaster level, every engine: beta 0.06 deg, roll 0.51 deg, r 0.15 deg/s, -0.7 m in 10 s at 39.5 m/s
+  ok    tri       level, every engine: beta 0.13 deg, roll 0.32 deg, r 0.08 deg/s, -0.7 m in 10 s at 37.2 m/s
+  FAIL  quad level: never wings-level on the downwind
+  ok    CONTROL twin      cut  0: beta 8.25 deg, r 9.75 deg/s, roll 9.4, hdg 5.65 deg, alt -5.0 m, rudder 0.248, thrust [-132 845] N - an asymmetric cut is seen
+  ok    skymaster cut  0: beta 0.08 deg, r 0.17 deg/s, roll 0.6, hdg 0.11 deg, alt -7.4 m, rudder 0.004, thrust [-251 1350] N - centreline: small yaw
+  ok    skymaster cut  1: beta 0.05 deg, r 0.15 deg/s, roll 0.5, hdg 0.07 deg, alt -6.7 m, rudder 0.003, thrust [1360 -249] N - centreline: small yaw
+  ok    REFERENCE single    cut  0: beta 8.62 deg, r 14.80 deg/s, roll 23.5, hdg -47.73 deg, alt -29.3 m, rudder 0.118, thrust [-100] N - a single's own power cut (its torque, P-factor and swirl go)
+  ok    tri       cut  0: beta 1.00 deg, r 1.07 deg/s, roll 0.4, hdg -0.30 deg, alt -4.3 m, rudder 0.048, thrust [-221 600 600] N - the nose engine: no thrust couple, a yaw under the single's power cut (8.62 deg)
+  ok    tri       cut  1: beta 4.39 deg, r 5.65 deg/s, roll 5.6, hdg -0.88 deg, alt -2.8 m, rudder 0.145, thrust [595 -219 595] N - a wing engine: a yaw, under the twin's
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+6 CERTIFY - the certificate and the bench to the ultimate (damage on)
+  ok    skymaster certificate: 531 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (67002 ms)
+  ok    tri       certificate: 423 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (43573 ms)
+  ok    quad      certificate: 432 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (45011 ms)
+7 EDITOR - the join and the design tiles
+  ok    join: engMount 0-3 -> the lists they always were (nose | pusher | wingTop | wing,wing)
+  ok    join: engMount 4 / 5 / 6 -> push-pull / three / four (nose,pusher | nose,wing,wing | wing,wing,wing,wing)
+  ok    join: each push-pull entry carries its own drawn station (nose flange -1.1, pusher 2.9 / 0.50)
+  ok    join -> resolved: pushPull, the pusher at its drawn station, the rear hand the nose's mirror
+  ok    join: the four's pairs each tops-inward (1,-1,1,-1)
+  ok    tile Push-pull: engMount 4, twin booms at 1.24 (the disc's radius + 0.30), the nose cowl on
+  ok    tile Three: engMount 5, the nose keeps its cowl, the nacelles a tail
+  ok    tile Four: engMount 6, the outer pair outboard of the inner
+  ok    tile Single: a layout goes back to the nose
+  ok    the Engines row's Three / Four / Push-pull tiles are live
+  ok    the Engines row reads the layout back
+  ok    designBake (the birth intent) carries the push-pull (nose,pusher)
+8 PHYSICS - the propeller's moments, the wakes, the break groups
+  ok    TORQUE skymaster: reaction 473.9 / -473.9 N.m, net 0.0e+0; angular momentum 186.3 / 186.3 (hands 1,-1), net 0.0e+0 - they cancel in pairs
+  ok    TORQUE tri: every engine's reaction 201.3 N.m the same hand - the sum 604.0 N.m, 3 x a single's
+  ok    TORQUE quad: every engine's reaction 201.3 N.m the same hand - the sum 805.4 N.m, 4 x a single's
+  ok    WAKES tri: the tail in the nose's wake (15 strips), the wing in the nose's or its nacelle's
+  ok    WAKES skymaster: the stab in the centreline's series wake (12 strips), the boom fins out of it (4), no wing strip blown by the pusher
+  ok    WAKES quad: no tail wash (between the nacelles), each of the four discs blows its own wing strips
+  ok    WAKES tri in the solver: every disc 24.2 / 24.2 / 24.2 m/s; the nose off -0.1 / 24.7 / 24.7 (the mean disc would say 19.8 on the tail); a wing off 25.6 / -0.1 / 25.6
+  ok    WAKES skymaster in the solver: the series wake 49.0 m/s over one disc's 33.8; the nose off: the pusher's own 36.4
+  ok    DAMAGE skymaster: a mount break group per engine (eng, engAft), 0 engine issues, 8 other (the twin boom's own: 8)
+  ok    DAMAGE tri: a mount break group per engine (eng, engL, engR), 0 engine issues, 0 other (the twin boom's own: 0)
+  ok    DAMAGE quad: a mount break group per engine (engL, engL2, engR, engR2), 0 engine issues, 0 other (the twin boom's own: 0)
+9 FIXTURES - the example builds (tools/fixtures/build_v10_engcfg_*): loaded as the game loads them, design-checked, flown, certified
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  ok    pushpull  cut  1: beta 0.07 deg, r 0.11 deg/s, roll 0.4, hdg -0.07 deg, alt -6.5 m, rudder 0.003, thrust [1346 -254] N - flies the circuit, one engine cut
+  ok    pushpull  certificate: 552 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    trimotor  cut  0: beta 0.66 deg, r 0.79 deg/s, roll 0.4, hdg -0.09 deg, alt -5.9 m, rudder 0.034, thrust [-270 576 576] N - flies the circuit, one engine cut
+  ok    trimotor  certificate: 408 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    four      cut  2: beta 6.14 deg, r 7.16 deg/s, roll 9.5, hdg 1.61 deg, alt -3.1 m, rudder 0.225, thrust [473 473 -307 473] N - flies the circuit, one engine cut
+  ok    four      certificate: 413 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+GATE ENGCONFIG: FAIL
+(exit code 1)
+
+──────── summary ────────
+ATMOS     PASS     2.6 s
+GEN       PASS   961.4 s  [4 shards]
+DMGCERTCOST FAIL   675.5 s
+DMGDRIVE  PASS  1646.4 s
+ROLLSND   PASS   227.8 s
+REALREFS  FAIL     0.1 s
+REALBAND  FAIL   364.1 s
+DRAFTING  PASS    27.3 s
+ENGINE    PASS     1.0 s
+ENGINEDIALS PASS     0.4 s
+FLOATKIT  PASS    57.3 s
+PROPFIT   PASS     1.7 s
+IDLEPROP  PASS     8.4 s
+POD       PASS   300.8 s
+CERTGATES PASS    44.0 s
+RPM       PASS    21.4 s
+ENGCONFIG FAIL   619.8 s
+total           4960.0 s
+wall            5187.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+real	86m27.701s
+user	212m33.199s
+sys	1m38.293s

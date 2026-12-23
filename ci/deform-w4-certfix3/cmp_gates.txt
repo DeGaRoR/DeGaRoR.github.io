@@ -1,0 +1,138 @@
+== run_gates summary lines ==
+P:      ATMOS     PASS     2.9 s
+master: ATMOS     PASS     2.6 s
+P:      GEN       PASS   973.0 s  [4 shards]
+master: GEN       PASS   961.4 s  [4 shards]
+P:      DMGCERTCOST FAIL   816.2 s
+master: DMGCERTCOST FAIL   675.5 s
+P:      DMGDRIVE  PASS  1736.5 s
+master: DMGDRIVE  PASS  1646.4 s
+P:      ROLLSND   PASS   263.2 s
+master: ROLLSND   PASS   227.8 s
+P:      REALREFS  FAIL     0.1 s
+master: REALREFS  FAIL     0.1 s
+P:      REALBAND  FAIL   371.1 s
+master: REALBAND  FAIL   364.1 s
+P:      DRAFTING  PASS    25.2 s
+master: DRAFTING  PASS    27.3 s
+P:      ENGINE    PASS     1.4 s
+master: ENGINE    PASS     1.0 s
+P:      ENGINEDIALS PASS     0.8 s
+master: ENGINEDIALS PASS     0.4 s
+P:      FLOATKIT  PASS    69.5 s
+master: FLOATKIT  PASS    57.3 s
+P:      PROPFIT   PASS     2.3 s
+master: PROPFIT   PASS     1.7 s
+P:      IDLEPROP  PASS     9.0 s
+master: IDLEPROP  PASS     8.4 s
+P:      POD       FAIL   339.2 s
+master: POD       PASS   300.8 s
+P:      CERTGATES PASS    45.1 s
+master: CERTGATES PASS    44.0 s
+P:      RPM       PASS    27.6 s
+master: RPM       PASS    21.4 s
+P:      ENGCONFIG FAIL   613.8 s
+master: ENGCONFIG FAIL   619.8 s
+
+== each gate's own GATE lines ==
+[ATMOS]
+  P: GATE ATMOS: PASS
+  master: GATE ATMOS: PASS
+[GEN]
+  P: GATE GEN: PASS
+  P: GATE GEN: PASS
+  P: GATE GEN: PASS
+  P: GATE GEN: PASS
+  master: GATE GEN: PASS
+  master: GATE GEN: PASS
+  master: GATE GEN: PASS
+  master: GATE GEN: PASS
+[DMGCERTCOST]
+  P: GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store
+  P: GATE DMGCERTCOST: FAIL
+  master: GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store
+  master: GATE DMGCERTCOST: FAIL
+[DMGDRIVE]
+  P: GATE DMGDRIVE: PASS
+  master: GATE DMGDRIVE: PASS
+[ROLLSND]
+  P: GATE ROLLSND: PASS
+  master: GATE ROLLSND: PASS
+[REALREFS]
+  P: GATE REALREFS: FAIL
+  master: GATE REALREFS: FAIL
+[REALBAND]
+  P: GATE REALBAND: FAIL
+  master: GATE REALBAND: FAIL
+[DRAFTING]
+  P: GATE DRAFTING: PASS
+  master: GATE DRAFTING: PASS
+[ENGINE]
+  P: GATE ENGINE: PASS
+  master: GATE ENGINE: PASS
+[ENGINEDIALS]
+  P: GATE ENGINEDIALS: PASS
+  master: GATE ENGINEDIALS: PASS
+[FLOATKIT]
+  P: GATE FLOATKIT: PASS
+  master: GATE FLOATKIT: PASS
+[PROPFIT]
+  P: GATE PROPFIT: PASS
+  master: GATE PROPFIT: PASS
+[IDLEPROP]
+  P: GATE IDLEPROP: PASS
+  master: GATE IDLEPROP: PASS
+[POD]
+  P: GATE POD: FAIL
+  master: GATE POD: PASS
+[CERTGATES]
+  P: GATE CERTGATES: PASS
+  master: GATE CERTGATES: PASS
+[RPM]
+  P: GATE RPM: PASS
+  master: GATE RPM: PASS
+[ENGCONFIG]
+  P: GATE ENGCONFIG: FAIL
+  master: GATE ENGCONFIG: FAIL
+
+== red rows that differ ==
+[ATMOS] none (0 red rows identical on both sides)
+[GEN] none (0 red rows identical on both sides)
+[DMGCERTCOST] 0 red rows identical on both sides
+  red on both, numbers differ - P:      FAIL 1. 23.5 s in node (ceiling 18 s; the uncut 30.7 s; the target ~5 s: 18.5 s over) - static 2.6, settle 2.5, drop 0.9, dropLevel 0.4, dropOne 0.6, drop473 0.6, taxiRough 10.6, ground 0.8, flown 1.1, flownElev 1.4, flownRud 0.8, flownElevF 1.3
+  red on both, numbers differ - P:      FAIL 1. 47.0 s in node (ceiling 32 s; the uncut 70.9 s; the target ~5 s: 42.0 s over) - static 4.5, settle 5.2, drop 1.8, dropLevel 1.4, dropOne 1.7, drop473 1.6, taxiRough 21.2, ground 0.5, flown 1.9, flownElev 2.5, flownRud 1.3, flownElevF 3.3
+  red on both, numbers differ - P:      FAIL 1. 56.0 s in node (ceiling 30 s; the uncut 72.0 s; the target ~5 s: 51.0 s over) - static 3.8, settle 6.4, drop 2.3, dropNoseUp 1.7, dropOne 1.6, drop473 1.6, taxiRough 26.5, ground 1.2, flown 2.4, flownElev 3.5, flownRud 1.8, flownElevF 3.1
+  red on both, numbers differ - P:      FAIL 1. 79.9 s in node (ceiling 42 s; the uncut 158.0 s; the target ~5 s: 74.9 s over) - static 3.4, settle 13.4, drop 5.7, bow 3.2, dropStep 5.2, dropOne 4.4, dropDriftR 6.1, dropDriftL 6.3, drop473 3.8, wWeave 13.1, ground 1.2, flown 3.4, flownElev 4.0, flownRud 3.0, flownElevF 3.5
+  red on both, numbers differ - P:      FAIL 1. 66.6 s in node (ceiling 48 s; the uncut 104.8 s; the target ~5 s: 61.6 s over) - static 12.9, settle 11.7, drop 3.7, bow 2.4, dropStep 2.7, dropOne 3.7, dropDriftR 3.7, dropDriftL 3.7, drop473 3.5, wWeave 9.9, ground 0.7, flown 2.3, flownElev 2.4, flownRud 1.1, flownElevF 2.1
+  red on both, numbers differ - P:      FAIL 1. 158.4 s in node (ceiling 70 s; the uncut 239.6 s; the target ~5 s: 153.4 s over) - static 22.4, settle 21.6, drop 8.3, bow 6.5, dropStep 9.3, dropOne 10.0, dropDriftR 9.9, dropDriftL 10.4, drop473 7.8, wWeave 22.0, ground 4.3, flown 8.0, flownElev 7.7, flownRud 2.8, flownElevF 6.8
+  red on both, numbers differ - master: FAIL 1. 18.1 s in node (ceiling 18 s; the uncut 26.3 s; the target ~5 s: 13.1 s over) - static 2.4, settle 1.9, drop 0.6, dropLevel 0.4, dropOne 0.4, drop473 0.4, taxiRough 6.6, ground 0.6, flown 1.2, flownElev 1.5, flownRud 0.8, flownElevF 1.3
+  red on both, numbers differ - master: FAIL 1. 42.1 s in node (ceiling 32 s; the uncut 43.2 s; the target ~5 s: 37.1 s over) - static 3.2, settle 5.1, drop 1.2, dropLevel 1.0, dropOne 1.3, drop473 1.2, taxiRough 19.9, ground 0.4, flown 1.9, flownElev 3.3, flownRud 1.8, flownElevF 1.8
+  red on both, numbers differ - master: FAIL 1. 37.5 s in node (ceiling 30 s; the uncut 53.5 s; the target ~5 s: 32.5 s over) - static 2.2, settle 3.8, drop 1.4, dropNoseUp 1.2, dropOne 1.4, drop473 2.0, taxiRough 18.5, ground 0.8, flown 1.3, flownElev 1.9, flownRud 1.0, flownElevF 1.9
+  red on both, numbers differ - master: FAIL 1. 73.3 s in node (ceiling 42 s; the uncut 111.6 s; the target ~5 s: 68.3 s over) - static 3.5, settle 11.8, drop 6.6, bow 2.8, dropStep 3.3, dropOne 3.2, dropDriftR 4.0, dropDriftL 4.8, drop473 5.5, wWeave 13.6, ground 0.9, flown 2.4, flownElev 4.0, flownRud 2.8, flownElevF 4.1
+  red on both, numbers differ - master: FAIL 1. 126.9 s in node (ceiling 70 s; the uncut 220.9 s; the target ~5 s: 121.9 s over) - static 17.5, settle 15.9, drop 9.2, bow 4.9, dropStep 5.9, dropOne 6.8, dropDriftR 7.2, dropDriftL 7.5, drop473 6.3, wWeave 17.8, ground 6.6, flown 6.5, flownElev 5.6, flownRud 2.6, flownElevF 6.4
+[DMGDRIVE] none (0 red rows identical on both sides)
+[ROLLSND] none (0 red rows identical on both sides)
+[REALREFS] none (1 red rows identical on both sides)
+[REALBAND] 2 red rows identical on both sides
+  P only:      FAIL dc3r moved, the core changed (3fce445188586285 -> 210664551b471a2a): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  master only: FAIL dc3r moved, the core changed (3fce445188586285 -> 95a7e78978130e6d): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+[DRAFTING] none (0 red rows identical on both sides)
+[ENGINE] none (0 red rows identical on both sides)
+[ENGINEDIALS] none (0 red rows identical on both sides)
+[FLOATKIT] none (0 red rows identical on both sides)
+[PROPFIT] none (0 red rows identical on both sides)
+[IDLEPROP] none (0 red rows identical on both sides)
+[POD] 0 red rows identical on both sides
+  P only:      FAIL floats: pod off, the whole def is the base's bytes (c3cf46f1:181090)
+  P only:      FAIL twinf: pod off, the whole def is the base's bytes (5dbc2296:160698)
+  P only:      FAIL cub: no pod - the certificate (eed4661:379067) and 300 flown steps (5949104c) are the base core's, to the bit
+  P only:      FAIL jodel: no pod - the certificate (aa3d40eb:472477) and 300 flown steps (183a4463) are the base core's, to the bit
+  P only:      FAIL c172: no pod - the certificate (e1da62f2:477656) and 300 flown steps (75044baa) are the base core's, to the bit
+  P only:      FAIL floats: no pod - the certificate (dc5d7857:501835) and 300 flown steps (42e43c3) are the base core's, to the bit
+  P only:      FAIL twinf: no pod - the certificate (a1582730:473223) and 300 flown steps (75894bbb) are the base core's, to the bit
+  P only:      FAIL metal: no pod - the certificate (e1da62f2:477656) and 300 flown steps (75044baa) are the base core's, to the bit
+[CERTGATES] none (0 red rows identical on both sides)
+[RPM] none (0 red rows identical on both sides)
+[ENGCONFIG] none (8 red rows identical on both sides)
+
+== REPORT rows that differ once every "<number> ms" is masked (a timing alone is not listed); full text of both ==

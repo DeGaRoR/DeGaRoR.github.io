@@ -14,3 +14,10 @@ tables: python3 -I certfix3_table.py results_R.jsonl results_M.jsonl env_R env_M
         python3 -I cmp7.py results_R.jsonl results_P.jsonl env_R env_P keys63.txt > cmp7_RP.txt
 envelope files (env_*, per member Ft/Fc/byT/byC) kept in scratch, not pushed (as helper 23)
 nproc: 4   node -v: v22.24.0
+gates (part 2), run by job7b.sh after the probes, alone (from flyDiy/ of each worktree):
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=RPM,GEN,POD,DMGCERTCOST,ENGCONFIG,ENGINE,ENGINEDIALS,PROPFIT,IDLEPROP,ROLLSND,ATMOS,FLOATKIT,DMGDRIVE,CERTGATES,REALBAND,REALREFS,DRAFTING
+  P:      UTC 2026-12-23T01:43:04Z -> 2026-12-23T03:12:12Z, exit 1 (wall 5347.8 s per run_gates)
+  master: UTC 2026-12-23T03:12:12Z -> 2026-12-23T04:38:40Z, exit 1 (wall 5187.6 s per run_gates)
+  a first P run (from 00:00:37Z, beside the probes) was killed by the container restart at ~00:50Z: run1_killed/, not used
+  comparison: python3 -I cmp_gates.py p_run.log master_run.log > cmp_gates.txt
+git status after (never committed): R, P - the build's outputs (dev.html, index.html, sw.js, tools/flight_core.js, version.json); master - 
