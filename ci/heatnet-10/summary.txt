@@ -1,4 +1,4 @@
-COUNTS 59 PASS / 1 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 383 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 59 PASS / 2 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 382 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -126,7 +126,11 @@ SOFTGROUND       line10  PASS
 TAKEOFF          line10  FAIL
     GATE TAKEOFF: FAIL
     row:   FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
-RADIALDIV        line11  PENDING (line running)
+RADIALDIV        line11  FAIL
+    GATE RADIALDIV: FAIL (3)
+    row: FAIL mosquito: FLIGHT airborne inside 300 s
+    row:   FAIL mosquito_1: FLIGHT airborne inside 300 s
+    row:   FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
 PILOTACT         line11  PENDING (line running)
 TAXICLEAR        line11  PENDING (line running)
 ALTIPORT         line11  PENDING (line running)
