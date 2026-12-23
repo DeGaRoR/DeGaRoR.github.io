@@ -1,0 +1,54 @@
+SPEC engines [{"type":"e811_velis","mount":"nose","place":{"dx":0,"dy":0},"sense":1,"none":true}] prop {"D":1.91,"blades":2,"material":"wood","pitch":"standard","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 34 engModel undefined cw_propD 1.91
+SIZEMAP tools/_trial_maps/map_ls4.json: 141 entries set
+SIZEMAP matched 117 of 141 - not found: 26,77 27,86 26,74 27,83 26,80 27,89 29,80 29,89 24,80 25,89 28,77 28,86 29,74 29,83 28,80 28,89 28,74 28,83 29,77 29,86
+DEF powerplant e811_velis spec.prop {"pitch":"standard","pitchUsed":"standard","D":1.91,"powerW":0}
+CERT attached, limit 5.30 g, ult 7.95 g, 34892 ms
+PROP standard D 1.91 P 0.0 kW: Tstatic 0 N, kV2 0.0000; T at 10 / 15 / 20.8 m/s 0 / 0 / 0 N; launch wheel none
+WING stall AoA 14.8 deg (incidence 1.5 deg), Vs 22.7 m/s
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 548 kg, Vs 22.7 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+TOW plan v 28.0 m/s, pull 1.65 x W, weak 6.0 kN, hook nodes 1
+REST lowest node 107 at 0.069 m above the ground; wheels on ground 2; pitch 3.9 deg
+   0.0   h 1 V 0.1 vs 0.1 pitch 4 bank 0 aoa -89.2 (-604% of stall) V/Vs 0.00 line on 0.00 kN q 0.0 nz 1.04 de 0.00 thr 0.00 to 7516 m
+   5.0   h 1 V 1.1 vs -0.0 pitch 4 bank 0 aoa 8.6 (58% of stall) V/Vs 0.05 line on 0.18 kN q 0.1 nz 0.99 de 0.00 thr 0.00 to 7516 m
+  10.0   h 1 V 1.0 vs -0.0 pitch 4 bank 0 aoa 8.5 (58% of stall) V/Vs 0.05 line on 0.08 kN q 0.0 nz 0.99 de 0.00 thr 0.00 to 7520 m
+  15.0   h 1 V 6.9 vs -0.0 pitch 4 bank 0 aoa 8.6 (58% of stall) V/Vs 0.30 line on 1.11 kN q 0.0 nz 0.97 de 0.00 thr 0.00 to 7530 m
+  20.0   h 1 V 16.5 vs -0.1 pitch 4 bank 0 aoa 8.7 (59% of stall) V/Vs 0.73 line on 1.11 kN q 0.1 nz 0.97 de 0.15 thr 0.00 to 7571 m
+  25.0   h 1 V 23.6 vs -0.1 pitch 4 bank 0 aoa 8.8 (59% of stall) V/Vs 1.04 line on 0.72 kN q 0.0 nz 0.98 de 0.38 thr 0.00 to 7643 m
+  30.0   h 1 V 28.1 vs -0.1 pitch 5 bank -0 aoa 8.8 (60% of stall) V/Vs 1.24 line on 0.35 kN q 0.0 nz 0.99 de 0.58 thr 0.00 to 7736 m
+  35.0   h 1 V 28.1 vs -0.2 pitch 5 bank -1 aoa 8.8 (60% of stall) V/Vs 1.24 line on 0.40 kN q -2.1 nz 0.98 de 0.60 thr 0.00 to 7839 m
+  40.0   h 1 V 28.0 vs -0.1 pitch 4 bank -1 aoa 8.7 (59% of stall) V/Vs 1.24 line on 0.38 kN q 0.5 nz 1.02 de 0.58 thr 0.00 to 7942 m
+  45.0   h 1 V 28.0 vs -0.1 pitch 5 bank -1 aoa 8.8 (60% of stall) V/Vs 1.24 line on 0.37 kN q 0.7 nz 0.98 de 0.59 thr 0.00 to 8045 m
+  50.0   h 1 V 28.0 vs -0.2 pitch 4 bank -1 aoa 8.8 (60% of stall) V/Vs 1.24 line on 0.42 kN q -2.1 nz 0.97 de 0.62 thr 0.00 to 8150 m
+  55.0   h 1 V 28.0 vs -0.1 pitch 4 bank -2 aoa 8.7 (59% of stall) V/Vs 1.24 line on 0.44 kN q -0.0 nz 1.01 de 0.59 thr 0.00 to 8256 m
+  60.0   h 1 V 28.0 vs -0.1 pitch 5 bank -2 aoa 8.9 (60% of stall) V/Vs 1.24 line on 0.43 kN q 1.1 nz 0.97 de 0.58 thr 0.00 to 8363 m
+  65.0   h 1 V 28.0 vs -0.2 pitch 4 bank -2 aoa 8.8 (60% of stall) V/Vs 1.24 line on 0.45 kN q -1.0 nz 0.96 de 0.62 thr 0.00 to 8471 m
+  70.0   h 1 V 28.0 vs -0.1 pitch 4 bank -2 aoa 8.7 (59% of stall) V/Vs 1.24 line on 0.47 kN q 0.0 nz 1.00 de 0.59 thr 0.00 to 8580 m
+  75.0   h 1 V 27.9 vs -0.2 pitch 5 bank -2 aoa 9.0 (61% of stall) V/Vs 1.23 line on 0.09 kN q 1.5 nz 0.96 de 0.57 thr 0.00 to 8689 m
+  80.0   h 1 V 24.7 vs -0.1 pitch 4 bank -1 aoa 8.7 (59% of stall) V/Vs 1.09 line on 0.00 kN q 0.6 nz 1.00 de 0.60 thr 0.00 to 8793 m
+  85.0   h 1 V 22.1 vs -0.1 pitch 4 bank -1 aoa 8.7 (59% of stall) V/Vs 0.98 line on 0.00 kN q 0.1 nz 1.00 de 0.60 thr 0.00 to 8886 m
+  90.0   h 1 V 20.1 vs -0.1 pitch 4 bank -1 aoa 8.7 (59% of stall) V/Vs 0.89 line on 0.00 kN q 0.3 nz 1.00 de 0.60 thr 0.00 to 8970 m
+  94.6 RELEASED 1 m (the car stopped), line max 1.45 kN
+  95.0   h 1 V 18.5 vs -0.1 pitch 4 bank -1 aoa 8.6 (58% of stall) V/Vs 0.82 line off q 0.1 nz 1.00 de 0.61 thr 0.00 to 9048 m
+  96.6 PHASE CLIMB agl 1 V 18.1 water 170.0 kg
+  96.9 PHASE ABORT agl 1 V 18.0 water 170.0 kg
+ 100.0   h 1 V 17.0 vs -0.1 pitch 4 bank -1 aoa 8.6 (58% of stall) V/Vs 0.75 line off q -0.0 nz 1.00 de 0.35 thr 0.00 ABORT to 9120 m
+ 105.0   h 1 V 15.0 vs -0.1 pitch 4 bank -1 aoa 8.6 (58% of stall) V/Vs 0.66 line off q -0.0 nz 1.00 de 0.35 thr 0.00 ABORT to 9184 m
+ 110.0   h 1 V 12.9 vs -0.1 pitch 4 bank -1 aoa 8.6 (58% of stall) V/Vs 0.57 line off q -0.0 nz 1.00 de 0.35 thr 0.00 ABORT to 9241 m
+ 115.0   h 1 V 10.8 vs -0.1 pitch 4 bank -1 aoa 8.5 (58% of stall) V/Vs 0.47 line off q 0.0 nz 1.00 de 0.35 thr 0.00 ABORT to 9289 m
+ 120.0   h 1 V 10.7 vs -0.4 pitch 2 bank -1 aoa 8.3 (56% of stall) V/Vs 0.47 line off q 0.7 nz 1.02 de 0.35 thr 0.00 ABORT to 9333 m
+ 125.0   h 1 V 7.4 vs 0.1 pitch 5 bank -1 aoa 8.6 (58% of stall) V/Vs 0.33 line off q 1.0 nz 0.99 de 0.35 thr 0.00 ABORT to 9371 m
+ 130.0   h 1 V 3.4 vs -0.2 pitch 4 bank -1 aoa 11.2 (76% of stall) V/Vs 0.15 line off q -2.5 nz 0.94 de 0.35 thr 0.00 ABORT to 9392 m
+ 135.0   h 1 V 3.0 vs -0.3 pitch -1 bank -2 aoa 8.6 (58% of stall) V/Vs 0.13 line off q -0.5 nz 1.00 de 0.35 thr 0.00 ABORT to 9404 m
+ 140.0   h 1 V 4.3 vs -0.4 pitch -1 bank 2 aoa 8.4 (57% of stall) V/Vs 0.19 line off q 1.5 nz 0.99 de 0.35 thr 0.00 ABORT to 9419 m
+ 145.0   h 1 V 1.5 vs -0.0 pitch 4 bank -5 aoa 8.6 (58% of stall) V/Vs 0.07 line off q -0.0 nz 0.99 de 0.35 thr 0.00 ABORT to 9430 m
+ 147.3 PHASE STOPPED agl 1 V 0.4 water 170.0 kg
+AOA PEAK on the line: 61% of the stall AoA at t 34.1 s, agl 1 m, V 28.1 m/s (1.24 Vs), pitch 5 deg, line 0.44 kN
+END ls4 cartow: phase STOPPED, outcome rejected-takeoff; at w2 (1257 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.3; glider -; landing -; phases CLIMB>ROLL>ABORT>STOPPED
+WHERE w2 along 1086.3 m, across -632.2 m (half-width 7.5)
+LINEPEAK ground 1.41 kN (0.26 W) at t 12.9 s, V 2.6 m/s, h 0.5 m; the line 7.1 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 2 members
+  Y 480 AXLEC-S1TL gear atCap 3433 inYield 0 peak 1.64x cap (3.473 kN)
+  Y 481 AXLEC-S1TR gear atCap 3429 inYield 0 peak 1.64x cap (3.464 kN)
+WATER at the end 170.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS [{"t":0,"code":"vx-climb","note":"ground ahead above the aeroplane — climbing at Vx 31.5 m/s until clear"},{"t":0.3,"code":"balked","note":"settled back at V=18.0 — attempt 2"},{"t":0.3,"code":"rejected-takeoff","note":"out of runway: 231 m left, Vr in no distance (not accelerating), V=18.0 of 22.6 needed"}]
+GLIDER null
