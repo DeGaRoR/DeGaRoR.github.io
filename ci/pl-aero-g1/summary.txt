@@ -1,9 +1,74 @@
-job pl-aero-g1 @ bb1d86b64f6341f22e14b76aed957cee148b364b — PARTIAL: 0 batch(es) ended (auto-pushed as each ends)
-Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+PARTIAL - the first run was KILLED at 2026-12-23T01:53:30Z (the container restarted) at 463/507 jobs done; run_gates prints a gate only in list order, so only the first 56 gates got their output; the rest are rerun in 10 batches of 40 (see below).
+ref bb1d86b64f6341f22e14b76aed957cee148b364b (built), worktree as before; first run started 2026-12-22T06:31:54Z, cmd: node tools/run_gates.js --no-build --jobs=2 --verbose (the core tier: 456 gates).
 
-######## NOTES (read first: they override a section below when a run was killed) ########
-pl-aero-g1 PARTIAL (the log so far is copied to out/run_so_far.log and pushed every 30 min). ref bb1d86b64 = bb1d86b64f6341f22e14b76aed957cee148b364b (claude/perf-aerostep-1, built), clean checkout run as built (no build, nothing committed); origin/master fetched fresh at the start. HEAD bb1d86b64f6341f22e14b76aed957cee148b364b MATCH. cmd as sent: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose (no --only: run_gates.js then runs the CORE tier, 456 of its 500 gates; the 44 'full' gates are not run, as with any run without --only or --all). After it, any gate with NO VERDICT (no GATE line in one of its shards, e.g. cut at 1800 s) runs once more with an uncommitted 3 h copy (run_gates_long.js) --jobs=2 --only=<those>. Base for the comparison: a0-cand7-3 (claude/ci-results-a0-cand7-3) holds only 6 gates (FMIST, ATMO, SHADOWSKY, GFXLOOK, PROGRAMS, FRAMECOST, run on master 28eb53644, the parent of this branch's 4 commits), so rows are compared by check name against every verbose log of 28eb53644 this runner has (a0-cand7-3, width-c7-2 line B, pl-master-tf); gates with no base row are listed. A full base would need the same battery on 28eb53644 (~12-18 h here); not started unasked.
+FIRST RUN, the 56 gates with their GATE line (each from its own GATE line(s), every shard):
+AA	PASS
+ATMO	PASS
+ATMOS	PASS
+AUDIO	FAIL (11)
+BEAMSIMD	FAIL
+BOOMBOX	PASS
+CLIMATE	PASS
+CLOCK	PASS
+CLOCKBAKE	PASS
+CLOUDGHOST	PASS
+CLOUDSOFT	FAIL
+COOKWAIT	PASS
+COVERIDLE	PASS
+DAY	PASS
+EVENWAIT	PASS
+FARSLOTS	PASS
+FLAPS	PASS
+FLIGHTEVIDENCE	PASS
+FLIGHTREC	PASS
+FLIGHTSCRIPT	PASS
+FMIST	PASS
+FOG	PASS
+GE	PASS
+GEN	PASS (4 shards)
+GROUNDQUERY	PASS
+HULLWARM	PASS
+HYPOT	PASS
+INPUT	PASS
+INTROSCENE	PASS
+INTROSTATE	PASS
+MIXLEAD	PASS
+NAV	PASS
+NIGHTEXPOSURE	PASS
+NIGHTVISIBILITY	PASS
+PACE	PASS
+PACECADENCE	PASS
+PACKINPUTS	PASS
+PATCHBOUNDS	PASS
+PILOT	PASS (3 shards)
+PILOTCANFLY	PASS
+PLOTQUERY	PASS
+POSTFX	PASS
+RAIN	PASS
+SCENEDETAIL	PASS
+SCENERYLIGHTS	PASS
+SOFTGROUND	FAIL (17)
+SOILWET	PASS
+STEADY20	PASS
+STOL	FAIL
+STRESS	PASS
+STRIPSURF	PASS
+SUBSTEP	PASS
+SWAY	PASS
+TAKEOFF	FAIL
+WEATHERPLAN	PASS
+WINDRASTER	PASS
 
-==== main ====
-(still running)
+FAIL rows of those, word for word:
 
+RERUN (started 2026-12-23T01:56:35Z): the other 400 core gates, in registry order, 10 batches of 40, each: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=<40 ids>; pushed as each batch ends. The two evidence files earlier gates had changed in the worktree (reports/evidence/ACCEPT|TESTFIELD/flights.json) were restored first.
+  batch 00: CLOUD,RADIALDIV,PILOTACT,TAXICLEAR,ALTIPORT,GLIDE,UNIFY,PLAN,LINEUP,SLOPE,SPAWNSEAT,SIMWORKER-START,ONEWAYLAND,TAILWHEEL... (40 ids) - pending
+  batch 01: MASS,TREE,SKIN,UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,CTXRESTORE,GLLOSS,PHONEFX,PHONEBENCH,PHONETRIP,PHONELAND,PHONETAP,... (40 ids) - pending
+  batch 02: DMGWIND,DMGNOSE,DMGFALL,DMGCLUSTERS,DMGINST,DMGFPS,DMGINTEGRITY,DMGSKIN,DMGSETTLE,DMGDRIVE,DMGNOSEOVER,DMGSKINGPU,DMGPAG... (40 ids) - pending
+  batch 03: GAUGECULL,ROUNDTRIP,HOUSEWORKER,PAVEXACT,STRIPWORKER,ROADLOD,SMALLFAR,STRIPINC,PATCHWORKER,COMPSTEPS,GARAGEFIRST,STAND,R... (40 ids) - pending
+  batch 04: BUILD,SKINMAT,TAILSKIN,LIVERYREACH,LIVERY,LIVERYFRAME,STICKERFIT,LIVERYSET,LIVERYTEXT,LIVERYSTICKERS,LIVERYSTROKE,LIVERY... (40 ids) - pending
+  batch 05: CAGEFIT,FRAMES,KNIFE,INTERIORCUT,BUGBATCH,DRAFTING,QSPARITY,QSCUT,WORKBENCH,COMMITHYGIENE,QUADWIN,FIN,COWL,NACLAG,ENGMES... (40 ids) - pending
+  batch 06: POSEBACK,APHONEST,WS087,WS109,GEAR,BRAKEDRAW,RETRACT,HOUSE,LODS,VILLAGE,BAY,BEACON,PARTS,ENGUNITS,SHOULDER,DESIGN,SPITFI... (40 ids) - pending
+  batch 07: PATCHFAR,GROUNDBOX,PREMRASTER,PREMCOOK,COOKRETRY,TARR,BC7,TOWNKIT,KITHOST,CITYHOST,METKIT,CITYCOOK,PARKED,FLOWNBAKE,OBST... (40 ids) - pending
+  batch 08: IMPHOLD,NOCONES,TREESHEETS,IMPSHARE,LIFE,FLOATS,WIPLINE,HULL,FLOATSCLASSIC,PETRELTRIM,FLOATLETTERS,PLANEFICHE,WINGSTRUCT... (40 ids) - pending
+  batch 09: WEARTAB,WEARPRICE,PROCURE,SNAPSHOTS,FREIGHT,PILOTS,NODUMMY,HANGAR,DERELICT,ENERGYBASE,ENERGY,TANKMOUNT,TANKBAYS,RPM,ENGT... (40 ids) - pending
