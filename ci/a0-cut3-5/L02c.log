@@ -1,0 +1,3 @@
+### L02c 2026-12-23T00:52:37Z START: test "$(git rev-parse HEAD)" = "1bcac9b094a611a7f434e84d58b5aa15277133da" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+HEAD checked
+### L02c 2026-12-23T00:52:37Z END rc=0

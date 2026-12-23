@@ -13,3 +13,4 @@ L13	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SMALLFAR,L
 L14	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DERIVED
 L15	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGN,MOUNTMATCH
 withheld gates: none (every named gate/check file is node-only; no browser launch, no wall-clock benchmark gate)
+restart after worker restart: 2026-12-23T00:52:37Z; L02c re-checks HEAD; L14r = L14 again as written; then L15
