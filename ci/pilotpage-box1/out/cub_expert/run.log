@@ -1,0 +1,69 @@
+[    0.0 s] tour_real: root D:\Dev\DeGaRoR.github.io\.claude\worktrees\zealous-maxwell-88d736 · build builds/cub_2026-09-20_corrected.json · damage 1 · rate 2 · HOME > w3 · out D:\Dev\_tmp\pilot\ppage1\out\cub_expert
+[    0.7 s]   version.json {"build":"4d970a251712","date":"2026-12-21T15:26:22.764Z"}
+[    0.7 s]   chrome pid 40964 · devtools 9732 · profile C:\Users\denis\AppData\Local\Temp\tour_real_udd_20261223T032228
+[    1.2 s]   -> http://localhost:8771/flyDiy/index.html?damage=1
+[   79.5 s]   garage: ready (gone) after 78.3 s
+[   83.2 s]   env {"gpu":"ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)","gfx":{"preset":"gamer","build":"gamer","pv":20,"fps":30,"fpsOwn":false,"steady":"on","ground":"far1","scale":1,"cover":"full","scenery":"full","drawDist":"vis","terrain":1,"aa":"auto","density":160,"bands":"mid80","shadows":"full","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"half","water":"simple","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear","own":false,"hw":null,"hwPending":null,"evenwait":"off","fmist":"on","rain":"auto","lawn":"auto","pavlod":"auto","pavdetail":"auto","bumps":"auto","treecap":"auto","covTufts":1,"covBushes":1,"covSticks":1,"covRocks":1,"covFlowers":1,"fieldSparse":0.1,"fieldClumps":3,"fieldWide":0.35,"rockLook":"new","rockTex":"cliff","planeMat":"auto","cabinOut":"simple","farTrees":"auto","debrisLook":"classic","covReach":1,"town":"all","ctlstrip":"on","lakeReach":"near"},"build":"4d970a251712","route":{"from":"HOME","dest":"w3","to":"w3","base":"HOME","spawn":null,"want":"w3"},"ua":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36","webdriver":false}
+[   83.2 s]   persona: "expert"
+[  272.4 s]   roll-out screen: gone after 189.1 s
+[  286.6 s]   start {"route":{"from":"HOME","dest":"w3","to":"w3","base":"HOME","spawn":null,"want":"w3"},"where":{"kind":"stand","aero":{"id":"HOME","name":"Jolene AFB 13/31","kind":"strip","x":-301,"z":221,"hdg":0.7156,"len":2325,"wid":45,"surface":5,"look":"worn","elev":31.683077650974106,"tdz":[135.78247155506193,600.700717726806],"spawn":[-152.07,617.56],"spawnElev":30.6,"flyIn":false,"premises":true,"band":40,"pav":{"rubberK":0,"laneW":6.1},"landHdg":null,"altiport":false,"treeBox":true,"treeClear":{"side":0,"beyond":60,"taper":0,"bushes":false},"takeoffHdg":null,"slope":0,"disp":[0,0],"papi":["vasi","vasi"],"circuit":null},"id":"HOME","d":178.38097946022538,"along":372.12198727762427,"cross":200.88097946022538},"span":10.7,"dmgPage":true,"substeps":75,"mass":477,"cg":[-152,31.7,616.7],"phase":"TAXI","apRoute":{"from":{"id":"HOME","name":"Jolene AFB 13/31","kind":"strip","x":-301,"z":221,"hdg":0.7156,"len":2325,"wid":45,"surface":5,"look":"worn","elev":31.683077650974106,"tdz":[135.78247155506193,600.700717726806],"spawn":[-152.07,617.56],"spawnElev":30.6,"flyIn":false,"premises":true,"band":40,"pav":{"rubberK":0,"laneW":6.1},"landHdg":null,"altiport":false,"treeBox":true,"treeClear":{"side":0,"beyond":60,"taper":0,"bushes":false},"takeoffHdg":null,"slope":0,"disp":[0,0],"papi":["vasi","vasi"],"circuit":null},"to":{"id":"w3","name":"Fishing Village Strip","kind":"strip","x":-811.27,"z":-2396.97,"hdg":2.88,"len":542.9,"wid":18,"surface":6,"look":"gravel","elev":21.477735864684547,"tdz":[-939.9625938942202,-2362.5154371413983],"spawn":[-681.07,-2381.14],"spawnElev":19.33,"flyIn":false,"premises":true,"band":4,"pav":null,"landHdg":2.88,"altiport":false,"treeBox":true,"treeClear":{"side":6,"beyond":150,"taper":0,"bushes":false},"takeoffHdg":null,"slope":0,"disp":[0,0],"papi":[true,false],"circuit":null,"micro":{"chaos":0.2}}},"manual":false,"simw":true,"t":2.033333333332957,"timeOrigin":1797996149666.7,"weather":null,"day":{"cloudCover":0.25,"cloudSeed":1,"cloudType":"cu","date":"2026-06-22","dewC":8,"diurnalC":8,"groundAlbedo":0.15,"inversion":{"dT":3,"thick":200},"lapse":"mixed","mixH":1900,"oatC":22,"ozone":300,"qnhPa":101800,"rate":1,"turbidity":2.8,"utc":3798.2417666664255,"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10}},"persona":{"choice":"expert","custom":{},"profile":"expert"},"build":"4d970a251712","core":"ea7daad89960","apKeys":{"VTailUp":12.9,"rollP":1.574,"pitchP":1.081,"VRot":16.2},"woodSolid":false,"obstacles":491,"treeHits":160698}
+[  286.7 s]   install: installed
+[  286.8 s]   rate: 2
+[  286.8 s]   LEG 1 HOME > w3 (the roll-out: the route pref {"from":"HOME","dest":"w3","to":"w3","base":"HOME","spawn":null,"want":"w3"})
+[  287.2 s]     t 3 (leg 0 s) TAXI agl 0 Vg 2.0 to w3 rate 2 dil 0.97 rows 3
+[  288.7 s]   rate SLOW: 1.48x at t 4.9 (TAXI) dil 0.78 dropped 1.2499999999999998
+[  290.4 s]     still L1 depart t 5.52 TAXI agl 0
+[  291.2 s]   rate back: 1.62x at t 8.8 (TAXI) dil 0.89 dropped 1.7333333333333323
+[  291.4 s]   rate SLOW: 1.59x at t 9.1 (TAXI) dil 0.88 dropped 1.783333333333332
+[  291.8 s]   rate back: 1.60x at t 9.8 (TAXI) dil 0.85 dropped 1.9666666666666655
+[  292.0 s]   rate SLOW: 1.58x at t 10.1 (TAXI) dil 0.87 dropped 1.983333333333332
+[  292.2 s]   rate back: 1.71x at t 10.5 (TAXI) dil 0.88 dropped 1.9999999999999987
+[  298.7 s]   rate SLOW: 1.57x at t 21.5 (TAXI) dil 0.85 dropped 3.6499999999999932
+[  302.9 s]   rate back: 1.79x at t 27.4 (TAXI) dil 0.88 dropped 5.1666666666666545
+[  307.3 s]     t 35 (leg 33 s) TAXI agl 0 Vg 4.4 to w3 rate 2 dil 0.81 rows 132
+[  308.1 s]   rate SLOW: 1.58x at t 36.2 (TAXI) dil 0.72 dropped 6.649999999999983
+[  327.4 s]     t 63 (leg 60 s) TAXI agl 0 Vg 8.3 to w3 rate 2 dil 0.64 rows 242
+[  347.6 s]     t 88 (leg 86 s) TAXI agl 0 Vg 8.6 to w3 rate 2 dil 0.79 rows 345
+[  349.1 s]   rate back: 1.61x at t 91.0 (TAXI) dil 0.87 dropped 30.333333333333456
+[  362.9 s]   rate SLOW: 1.56x at t 115.1 (TAXI) dil 0.82 dropped 33.43333333333339
+[  363.8 s]   rate back: 1.61x at t 116.7 (TAXI) dil 0.91 dropped 33.53333333333339
+[  364.4 s]   rate SLOW: 1.58x at t 117.5 (TAXI) dil 0.81 dropped 33.83333333333337
+[  367.7 s]     t 122 (leg 120 s) TAXI agl 0 Vg 8.0 to w3 rate 2 dil 0.70 rows 479
+[  387.7 s]     t 150 (leg 148 s) TAXI agl 0 Vg 3.3 to w3 rate 2 dil 0.69 rows 592
+[  390.0 s]   rate back: 1.61x at t 154.2 (TAXI) dil 0.83 dropped 45.9666666666661
+[  393.6 s]     still L1 uturn t 158.08 TAXI agl 0
+[  394.1 s]   rate SLOW: 1.60x at t 160.8 (TAXI) dil 0.80 dropped 47.24999999999936
+[  394.2 s]   rate back: 1.62x at t 161.1 (TAXI) dil 0.82 dropped 47.349999999999355
+[  394.4 s]   rate SLOW: 1.60x at t 161.3 (TAXI) dil 0.79 dropped 47.41666666666602
+[  394.6 s]   rate back: 1.62x at t 161.6 (TAXI) dil 0.82 dropped 47.41666666666602
+[  394.8 s]   rate SLOW: 1.56x at t 161.7 (TAXI) dil 0.81 dropped 47.499999999999346
+[  401.8 s]   rate back: 1.60x at t 171.6 (TAXI) dil 0.86 dropped 51.4333333333325
+[  404.3 s]   rate SLOW: 1.59x at t 175.4 (TAXI) dil 0.85 dropped 52.23333333333246
+[  404.4 s]   rate back: 1.60x at t 175.7 (TAXI) dil 0.87 dropped 52.23333333333246
+[  404.8 s]   rate SLOW: 1.56x at t 176.4 (TAXI) dil 0.90 dropped 52.23333333333246
+[  407.8 s]     t 181 (leg 178 s) HOLD agl 0 Vg 0.5 to w3 rate 2 dil 0.79 rows 714
+[  410.2 s]     still L1 roll t 182.67 ROLL agl 0
+[  412.1 s]   rate back: 1.66x at t 187.2 (ROLL) dil 0.88 dropped 54.56666666666567
+[  417.2 s]     still L1 liftoff t 194.47 LIFTOFF agl 0.1
+[  427.8 s]     t 218 (leg 216 s) CLIMB agl 40 Vg 25.7 to w3 rate 2 dil 1.00 rows 863
+[  447.8 s]     t 258 (leg 256 s) CLIMB agl 152 Vg 25.9 to w3 rate 2 dil 1.00 rows 1023
+[  468.0 s]     t 298 (leg 296 s) CLIMB agl 263 Vg 26.1 to w3 rate 2 dil 1.00 rows 1184
+[  488.3 s]     t 339 (leg 336 s) ENROUTE agl 289 Vg 24.4 to w3 rate 2 dil 1.00 rows 1345
+[  508.2 s]     t 379 (leg 376 s) DOWNWIND agl 287 Vg 24.2 to w3 rate 2 dil 1.00 rows 1504
+[  528.3 s]     t 419 (leg 417 s) DOWNWIND agl 226 Vg 24.1 to w3 rate 2 dil 1.00 rows 1664
+[  548.3 s]     t 459 (leg 457 s) BASE agl 145 Vg 22.4 to w3 rate 2 dil 1.00 rows 1825
+[  561.4 s]     still L1 final1k t 482.22 FINAL agl 107.6
+[  565.4 s]   rate SLOW: 1.59x at t 491.8 (FINAL) dil 1.00 dropped 55.516666666665614
+[  565.6 s]   rate back: 2.02x at t 493.3 (FINAL) dil 1.00 dropped 55.516666666665614
+[  568.4 s]     t 499 (leg 497 s) FINAL agl 88 Vg 19.4 to w3 rate 2 dil 0.99 rows 1980
+[  579.4 s]     still L1 final300 t 518.18 FINAL agl 53.1
+[  589.6 s]     still L1 touchdown t 537.87 ROLLOUT agl 0
+[  589.7 s]   rate SLOW: 1.41x at t 539.8 (ROLLOUT) dil 0.90 dropped 56.73333333333221
+[  589.8 s]     t 540 (leg 537 s) ROLLOUT agl 0 Vg 13.8 to w3 rate 2 dil 0.90 rows 2144
+[  609.9 s]     t 567 (leg 564 s) ROLLOUT agl 0 Vg 6.7 to w3 rate 2 dil 0.77 rows 2252
+[  615.3 s]     still L1 stop t 571.47 STOPPED agl 0
+[  615.4 s]   LEG 1 stopped at w3 · 569 s sim, 328 s wall ({"mean":1.75,"min":0.99,"simOverWall":1.73}) · verdicts ["pivot: a turn of 104 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot","vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear","slope: rolling up a 3.1 % grade - power on to the top, 270 m","slope-top: at the top of the strip"]
+[  615.4 s] TOUR DONE · 5.5 min of flight
+[  615.7 s]   flight log: {"name":"flydiy-flightlog-20261223T032236-6l1p.json","bytes":5833700}
+[  616.7 s]   flight log saved: flydiy-flightlog-20261223T032236-6l1p.json
+[  616.7 s]   wrote samples.json (2280 rows), legs.json (1 legs, 8 stills), cast 104 frames

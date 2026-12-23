@@ -1,0 +1,8 @@
+PILOTPAGE: 1 legs (cub_expert) · out D:\Dev\_tmp\pilot\ppage1\out
+cpu_token: PILOT took a token (pkg 40.0 C, run pid 2921800)
+  page cub_expert flown (10.3 min)
+  node twins on the pages' days (cub_expert)
+    cub_expert node exit 0
+FAIL cub_expert (HOME,w3, expert, 10.6 min): the twin flew the page's day - the page {"cloudCover":0.25,"cloudSeed":1,"cloudType":"cu","date":"2026-06-22","dewC":8,"diurnalC":8,"groundAlbedo":0.15,"inversion":{"dT":3,"thick":200},"lapse":"mixed","mixH":1900,"oatC":22,"ozone":300,"qnhPa":101800,"rate":1,"turbidity":2.8,"utc":3798.2417666664255,"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10}}, the twin {"cloudCover":0.25,"cloudSeed":1,"cloudType":"cu","date":"2026-06-22","dewC":8,"diurnalC":8,"groundAlbedo":0.15,"inversion":{"dT":3,"thick":200},"lapse":"mixed","mixH":1900,"oatC":22,"ozone":300,"qnhPa":101800,"rate":1,"turbidity":2.8,"utc":4493.158433331104,"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10}}; the page flew 753 m off node's track (bar 50) · touch 16.2 m/s, sink 1.07, 77 m in · said pivot,vx-climb,slope,slope-top · vs node: touchdown 1.6 m, track p95 560.5 m, worst stretch 753 m
+GATE PILOTPAGE: FAIL (1)
+exit 1

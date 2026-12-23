@@ -1,0 +1,966 @@
+{
+ "legs": [
+  {
+   "leg": 1,
+   "from": "HOME",
+   "fromNode": "HOME",
+   "to": "w3",
+   "landedPage": "w3",
+   "landedNode": "w3",
+   "page": {
+    "t": 569.1,
+    "faults": [],
+    "dep": {
+     "turned": 120.8,
+     "uturn": false,
+     "latMax": 200.6,
+     "uturnAt": {
+      "x": -150.77,
+      "z": 613.89,
+      "s": 371.1,
+      "c": 198,
+      "t": 4.8
+     },
+     "footprint": {
+      "s": [
+       613.6,
+       1134.7
+      ],
+      "c": [
+       -12.3,
+       36.8
+      ]
+     },
+     "roll": {
+      "x": 494,
+      "z": 912.4,
+      "s": 1053.6,
+      "c": 0.2,
+      "fromEnd": 108.9,
+      "t": 180.6
+     },
+     "lift": {
+      "x": 402.3,
+      "z": 832.8,
+      "dist": 121.4,
+      "t": 192.3
+     }
+    },
+    "arr": {
+     "final": {
+      "d": 1333.4,
+      "agl": 141.4,
+      "t": 459.3
+     },
+     "minFinalAgl": 19.4,
+     "td": {
+      "x": -624.9,
+      "z": -2446.9,
+      "s": -192.9,
+      "c": 0,
+      "pastThr": 78.5,
+      "Vg": 16.6,
+      "t": 535.6
+     },
+     "stop": {
+      "x": -968.2,
+      "z": -2354.9,
+      "s": 162.5,
+      "c": 0,
+      "phase": "STOPPED"
+     },
+     "run": 355.5
+    },
+    "stopped": true,
+    "done": true,
+    "pilot": {
+     "outcome": "completed",
+     "landing": {
+      "run": 88,
+      "sink": 1.07,
+      "V": 16.2,
+      "offCentre": 0,
+      "pastAim": 12,
+      "k": 1,
+      "three": false,
+      "onStrip": true,
+      "tdIn": 77,
+      "stopLeft": 378
+     },
+     "verdicts": [
+      "pivot: a turn of 104 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot",
+      "vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear",
+      "slope: rolling up a 3.1 % grade - power on to the top, 270 m",
+      "slope-top: at the top of the strip"
+     ]
+    },
+    "rigFaults": [],
+    "effRate": {
+     "mean": 1.75,
+     "min": 0.99,
+     "simOverWall": 1.73
+    }
+   },
+   "node": {
+    "t": 694.8,
+    "faults": [],
+    "dep": {
+     "turned": 253,
+     "uturn": true,
+     "latMax": 202.3,
+     "uturnAt": {
+      "x": -1106,
+      "z": -473.99,
+      "s": -1063.5,
+      "c": 3.6,
+      "t": 233
+     },
+     "footprint": {
+      "s": [
+       -1071.4,
+       240.9
+      ],
+      "c": [
+       -0.7,
+       37.4
+      ]
+     },
+     "roll": {
+      "x": -1030.8,
+      "z": -403,
+      "s": -960.2,
+      "c": 7.9,
+      "fromEnd": 202.3,
+      "t": 281.8
+     },
+     "lift": {
+      "x": -946.6,
+      "z": -340.7,
+      "dist": 104.8,
+      "t": 293
+     }
+    },
+    "arr": {
+     "final": {
+      "d": 1336.3,
+      "agl": 141.4,
+      "t": 585.3
+     },
+     "minFinalAgl": 19.7,
+     "td": {
+      "x": -626.4,
+      "z": -2446.5,
+      "s": -191.4,
+      "c": 0,
+      "pastThr": 80,
+      "Vg": 16.3,
+      "t": 662
+     },
+     "stop": {
+      "x": -971.6,
+      "z": -2354,
+      "s": 166,
+      "c": 0,
+      "phase": "ROLLOUT"
+     },
+     "run": 357.4
+    },
+    "stopped": false,
+    "done": true,
+    "pilot": {
+     "outcome": "completed",
+     "landing": {
+      "run": 89,
+      "sink": 1.12,
+      "V": 16.2,
+      "offCentre": 0,
+      "pastAim": 11,
+      "k": 1,
+      "three": false,
+      "onStrip": true,
+      "tdIn": 76,
+      "stopLeft": 378
+     },
+     "verdicts": [
+      "pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot",
+      "slope: rolling up a 3.1 % grade - power on to the top, 275 m",
+      "slope-top: at the top of the strip"
+     ]
+    },
+    "libFaults": []
+   },
+   "dev": {
+    "p50": 5.5,
+    "p95": 560.5,
+    "max": 753.2,
+    "backMax": 491.7,
+    "runs": [
+     {
+      "t": [
+       14,
+       76.1
+      ],
+      "max": 155.6,
+      "phases": [
+       "TAXI"
+      ],
+      "at": {
+       "x": -9.2,
+       "z": 680.8,
+       "agl": 1.1,
+       "where": "on HOME"
+      },
+      "nodeHere": {
+       "phase": "CLIMB",
+       "t": 351.5,
+       "agl": 154
+      }
+     },
+     {
+      "t": [
+       110.4,
+       194.1
+      ],
+      "max": 199.2,
+      "phases": [
+       "TAXI",
+       "STOP",
+       "HOLD",
+       "ROLL",
+       "LIFTOFF"
+      ],
+      "at": {
+       "x": 551.7,
+       "z": 967.7,
+       "agl": 1.1,
+       "where": "on HOME"
+      },
+      "nodeHere": {
+       "phase": "ENROUTE",
+       "t": 370.8,
+       "agl": 211.5
+      }
+     },
+     {
+      "t": [
+       273.8,
+       346.4
+      ],
+      "max": 753.2,
+      "phases": [
+       "CLIMB",
+       "ENROUTE"
+      ],
+      "at": {
+       "x": -1830.8,
+       "z": -1162.6,
+       "agl": 299.5,
+       "where": "900.2 m from HOME"
+      },
+      "nodeHere": {
+       "phase": "ENROUTE",
+       "t": 470.5,
+       "agl": 284.4
+      }
+     }
+    ]
+   },
+   "delta": {
+    "t": -125.7,
+    "roll": 2013.8,
+    "lift": 1787.9,
+    "td": 1.6,
+    "stop": 3.5,
+    "tdPast": -1.5
+   }
+  }
+ ],
+ "terrain": {
+  "n": 2280,
+  "max": 0,
+  "at": {
+   "x": -559.4,
+   "z": -2464.3,
+   "page": 16.2,
+   "node": 16.2,
+   "phase": "FLARE",
+   "leg": 1,
+   "where": "on w3"
+  },
+  "over1": 0
+ },
+ "obstacles": {
+  "node": 950,
+  "page": 607,
+  "pageOnly": 417,
+  "pageOnlyNearTrack": 2,
+  "pageOnlyTags": {
+   "traffic": 173,
+   "prop": 21,
+   "house": 29,
+   "outbuilding": 11,
+   "car": 146,
+   "boat": 3,
+   "item": 7,
+   "mast": 27
+  },
+  "pageOnlyNearList": [
+   {
+    "x": 661.7,
+    "z": -2752.5,
+    "tag": "mast",
+    "r": null,
+    "where": "207.1 m from SEA"
+   },
+   {
+    "x": -1012,
+    "z": -1519.3,
+    "tag": "mast",
+    "r": null,
+    "where": "628.9 m from w3"
+   }
+  ]
+ },
+ "page": {
+  "end": null,
+  "rateLog": [
+   {
+    "wall": 1797996437213,
+    "t": 4.9,
+    "leg": 1,
+    "eff": 1.48,
+    "slow": true,
+    "dil": 0.7769840995720778,
+    "dropped": 1.2499999999999998,
+    "stepMs": 7.811938001984019,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996439628,
+    "t": 8.8,
+    "leg": 1,
+    "eff": 1.62,
+    "slow": false,
+    "dil": 0.8894523029781868,
+    "dropped": 1.7333333333333323,
+    "stepMs": 8.210389550544491,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996439873,
+    "t": 9.1,
+    "leg": 1,
+    "eff": 1.59,
+    "slow": true,
+    "dil": 0.8798478137873584,
+    "dropped": 1.783333333333332,
+    "stepMs": 8.599175632883675,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996440257,
+    "t": 9.8,
+    "leg": 1,
+    "eff": 1.6,
+    "slow": false,
+    "dil": 0.8490021846921153,
+    "dropped": 1.9666666666666655,
+    "stepMs": 7.452698175491625,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996440470,
+    "t": 10.1,
+    "leg": 1,
+    "eff": 1.58,
+    "slow": true,
+    "dil": 0.8677263929679216,
+    "dropped": 1.983333333333332,
+    "stepMs": 7.1370482928814925,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996440659,
+    "t": 10.5,
+    "leg": 1,
+    "eff": 1.71,
+    "slow": false,
+    "dil": 0.8841855618076816,
+    "dropped": 1.9999999999999987,
+    "stepMs": 7.442417838953253,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996447128,
+    "t": 21.5,
+    "leg": 1,
+    "eff": 1.57,
+    "slow": true,
+    "dil": 0.8455658453280339,
+    "dropped": 3.6499999999999932,
+    "stepMs": 9.843330337830324,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996451350,
+    "t": 27.4,
+    "leg": 1,
+    "eff": 1.79,
+    "slow": false,
+    "dil": 0.8819327258175695,
+    "dropped": 5.1666666666666545,
+    "stepMs": 5.824458460846924,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996456524,
+    "t": 36.2,
+    "leg": 1,
+    "eff": 1.58,
+    "slow": true,
+    "dil": 0.7167163393819356,
+    "dropped": 6.649999999999983,
+    "stepMs": 10.356295343428824,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996497536,
+    "t": 91,
+    "leg": 1,
+    "eff": 1.61,
+    "slow": false,
+    "dil": 0.8700711519086568,
+    "dropped": 30.333333333333456,
+    "stepMs": 6.485441614870349,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996511418,
+    "t": 115.1,
+    "leg": 1,
+    "eff": 1.56,
+    "slow": true,
+    "dil": 0.82096907273307,
+    "dropped": 33.43333333333339,
+    "stepMs": 7.263742179498686,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996512301,
+    "t": 116.7,
+    "leg": 1,
+    "eff": 1.61,
+    "slow": false,
+    "dil": 0.9061928560788285,
+    "dropped": 33.53333333333339,
+    "stepMs": 10.158209032883631,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996512831,
+    "t": 117.5,
+    "leg": 1,
+    "eff": 1.58,
+    "slow": true,
+    "dil": 0.8143929030261103,
+    "dropped": 33.83333333333337,
+    "stepMs": 9.666590545210436,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996538459,
+    "t": 154.2,
+    "leg": 1,
+    "eff": 1.61,
+    "slow": false,
+    "dil": 0.8338543477865908,
+    "dropped": 45.9666666666661,
+    "stepMs": 8.355034036502264,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996542527,
+    "t": 160.8,
+    "leg": 1,
+    "eff": 1.6,
+    "slow": true,
+    "dil": 0.8012016403793064,
+    "dropped": 47.24999999999936,
+    "stepMs": 8.022648220452412,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996542686,
+    "t": 161.1,
+    "leg": 1,
+    "eff": 1.62,
+    "slow": false,
+    "dil": 0.8163674676735218,
+    "dropped": 47.349999999999355,
+    "stepMs": 9.740611276186861,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996542878,
+    "t": 161.3,
+    "leg": 1,
+    "eff": 1.6,
+    "slow": true,
+    "dil": 0.7943914750415687,
+    "dropped": 47.41666666666602,
+    "stepMs": 9.56635759492231,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996543044,
+    "t": 161.6,
+    "leg": 1,
+    "eff": 1.62,
+    "slow": false,
+    "dil": 0.8184168280611789,
+    "dropped": 47.41666666666602,
+    "stepMs": 8.469084682587404,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996543244,
+    "t": 161.7,
+    "leg": 1,
+    "eff": 1.56,
+    "slow": true,
+    "dil": 0.8135268515587644,
+    "dropped": 47.499999999999346,
+    "stepMs": 11.280425424831723,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996550250,
+    "t": 171.6,
+    "leg": 1,
+    "eff": 1.6,
+    "slow": false,
+    "dil": 0.8594149318640065,
+    "dropped": 51.4333333333325,
+    "stepMs": 7.507526415176172,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996552741,
+    "t": 175.4,
+    "leg": 1,
+    "eff": 1.59,
+    "slow": true,
+    "dil": 0.8507528968067648,
+    "dropped": 52.23333333333246,
+    "stepMs": 7.066831823376851,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996552901,
+    "t": 175.7,
+    "leg": 1,
+    "eff": 1.6,
+    "slow": false,
+    "dil": 0.8673533515518582,
+    "dropped": 52.23333333333246,
+    "stepMs": 7.069108363807339,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996553274,
+    "t": 176.4,
+    "leg": 1,
+    "eff": 1.56,
+    "slow": true,
+    "dil": 0.9011551313160348,
+    "dropped": 52.23333333333246,
+    "stepMs": 7.717344607920826,
+    "ph": "TAXI"
+   },
+   {
+    "wall": 1797996560546,
+    "t": 187.2,
+    "leg": 1,
+    "eff": 1.66,
+    "slow": false,
+    "dil": 0.884172986221314,
+    "dropped": 54.56666666666567,
+    "stepMs": 7.295491779519972,
+    "ph": "ROLL"
+   },
+   {
+    "wall": 1797996713860,
+    "t": 491.8,
+    "leg": 1,
+    "eff": 1.59,
+    "slow": true,
+    "dil": 0.9956311627456569,
+    "dropped": 55.516666666665614,
+    "stepMs": 4.779641684241959,
+    "ph": "FINAL"
+   },
+   {
+    "wall": 1797996714026,
+    "t": 493.3,
+    "leg": 1,
+    "eff": 2.02,
+    "slow": false,
+    "dil": 1.0000724347417842,
+    "dropped": 55.516666666665614,
+    "stepMs": 6.480772049733941,
+    "ph": "FINAL"
+   },
+   {
+    "wall": 1797996738198,
+    "t": 539.8,
+    "leg": 1,
+    "eff": 1.41,
+    "slow": true,
+    "dil": 0.89786639466789,
+    "dropped": 56.73333333333221,
+    "stepMs": 8.037167021933147,
+    "ph": "ROLLOUT"
+   }
+  ],
+  "start": {
+   "route": {
+    "from": "HOME",
+    "dest": "w3",
+    "to": "w3",
+    "base": "HOME",
+    "spawn": null,
+    "want": "w3"
+   },
+   "where": {
+    "kind": "stand",
+    "aero": {
+     "id": "HOME",
+     "name": "Jolene AFB 13/31",
+     "kind": "strip",
+     "x": -301,
+     "z": 221,
+     "hdg": 0.7156,
+     "len": 2325,
+     "wid": 45,
+     "surface": 5,
+     "look": "worn",
+     "elev": 31.683077650974106,
+     "tdz": [
+      135.78247155506193,
+      600.700717726806
+     ],
+     "spawn": [
+      -152.07,
+      617.56
+     ],
+     "spawnElev": 30.6,
+     "flyIn": false,
+     "premises": true,
+     "band": 40,
+     "pav": {
+      "rubberK": 0,
+      "laneW": 6.1
+     },
+     "landHdg": null,
+     "altiport": false,
+     "treeBox": true,
+     "treeClear": {
+      "side": 0,
+      "beyond": 60,
+      "taper": 0,
+      "bushes": false
+     },
+     "takeoffHdg": null,
+     "slope": 0,
+     "disp": [
+      0,
+      0
+     ],
+     "papi": [
+      "vasi",
+      "vasi"
+     ],
+     "circuit": null
+    },
+    "id": "HOME",
+    "d": 178.38097946022538,
+    "along": 372.12198727762427,
+    "cross": 200.88097946022538
+   },
+   "span": 10.7,
+   "dmgPage": true,
+   "substeps": 75,
+   "mass": 477,
+   "cg": [
+    -152,
+    31.7,
+    616.7
+   ],
+   "phase": "TAXI",
+   "apRoute": {
+    "from": {
+     "id": "HOME",
+     "name": "Jolene AFB 13/31",
+     "kind": "strip",
+     "x": -301,
+     "z": 221,
+     "hdg": 0.7156,
+     "len": 2325,
+     "wid": 45,
+     "surface": 5,
+     "look": "worn",
+     "elev": 31.683077650974106,
+     "tdz": [
+      135.78247155506193,
+      600.700717726806
+     ],
+     "spawn": [
+      -152.07,
+      617.56
+     ],
+     "spawnElev": 30.6,
+     "flyIn": false,
+     "premises": true,
+     "band": 40,
+     "pav": {
+      "rubberK": 0,
+      "laneW": 6.1
+     },
+     "landHdg": null,
+     "altiport": false,
+     "treeBox": true,
+     "treeClear": {
+      "side": 0,
+      "beyond": 60,
+      "taper": 0,
+      "bushes": false
+     },
+     "takeoffHdg": null,
+     "slope": 0,
+     "disp": [
+      0,
+      0
+     ],
+     "papi": [
+      "vasi",
+      "vasi"
+     ],
+     "circuit": null
+    },
+    "to": {
+     "id": "w3",
+     "name": "Fishing Village Strip",
+     "kind": "strip",
+     "x": -811.27,
+     "z": -2396.97,
+     "hdg": 2.88,
+     "len": 542.9,
+     "wid": 18,
+     "surface": 6,
+     "look": "gravel",
+     "elev": 21.477735864684547,
+     "tdz": [
+      -939.9625938942202,
+      -2362.5154371413983
+     ],
+     "spawn": [
+      -681.07,
+      -2381.14
+     ],
+     "spawnElev": 19.33,
+     "flyIn": false,
+     "premises": true,
+     "band": 4,
+     "pav": null,
+     "landHdg": 2.88,
+     "altiport": false,
+     "treeBox": true,
+     "treeClear": {
+      "side": 6,
+      "beyond": 150,
+      "taper": 0,
+      "bushes": false
+     },
+     "takeoffHdg": null,
+     "slope": 0,
+     "disp": [
+      0,
+      0
+     ],
+     "papi": [
+      true,
+      false
+     ],
+     "circuit": null,
+     "micro": {
+      "chaos": 0.2
+     }
+    }
+   },
+   "manual": false,
+   "simw": true,
+   "t": 2.033333333332957,
+   "timeOrigin": 1797996149666.7,
+   "weather": null,
+   "day": {
+    "cloudCover": 0.25,
+    "cloudSeed": 1,
+    "cloudType": "cu",
+    "date": "2026-06-22",
+    "dewC": 8,
+    "diurnalC": 8,
+    "groundAlbedo": 0.15,
+    "inversion": {
+     "dT": 3,
+     "thick": 200
+    },
+    "lapse": "mixed",
+    "mixH": 1900,
+    "oatC": 22,
+    "ozone": 300,
+    "qnhPa": 101800,
+    "rate": 1,
+    "turbidity": 2.8,
+    "utc": 3798.2417666664255,
+    "wind": {
+     "kts": 1,
+     "dirDeg": 131,
+     "gust": 0,
+     "refH": 10
+    }
+   },
+   "persona": {
+    "choice": "expert",
+    "custom": {},
+    "profile": "expert"
+   },
+   "build": "4d970a251712",
+   "core": "ea7daad89960",
+   "apKeys": {
+    "VTailUp": 12.9,
+    "rollP": 1.574,
+    "pitchP": 1.081,
+    "VRot": 16.2
+   },
+   "woodSolid": false,
+   "obstacles": 491,
+   "treeHits": 160698
+  },
+  "env": {
+   "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "gfx": {
+    "preset": "gamer",
+    "build": "gamer",
+    "pv": 20,
+    "fps": 30,
+    "fpsOwn": false,
+    "steady": "on",
+    "ground": "far1",
+    "scale": 1,
+    "cover": "full",
+    "scenery": "full",
+    "drawDist": "vis",
+    "terrain": 1,
+    "aa": "auto",
+    "density": 160,
+    "bands": "mid80",
+    "shadows": "full",
+    "canopy": "on",
+    "rails": "on",
+    "poles": "on",
+    "glare": "on",
+    "sway": "on",
+    "mist": "banks",
+    "clouds": "half",
+    "water": "simple",
+    "mirror": "auto",
+    "lighting": "sunset",
+    "tone": "cineon",
+    "exposure": 1,
+    "colour": "managed",
+    "bloom": "soft",
+    "look": "off",
+    "lens": "off",
+    "rays": "on",
+    "eye": "off",
+    "compositing": "linear",
+    "own": false,
+    "hw": null,
+    "hwPending": null,
+    "evenwait": "off",
+    "fmist": "on",
+    "rain": "auto",
+    "lawn": "auto",
+    "pavlod": "auto",
+    "pavdetail": "auto",
+    "bumps": "auto",
+    "treecap": "auto",
+    "covTufts": 1,
+    "covBushes": 1,
+    "covSticks": 1,
+    "covRocks": 1,
+    "covFlowers": 1,
+    "fieldSparse": 0.1,
+    "fieldClumps": 3,
+    "fieldWide": 0.35,
+    "rockLook": "new",
+    "rockTex": "cliff",
+    "planeMat": "auto",
+    "cabinOut": "simple",
+    "farTrees": "auto",
+    "debrisLook": "classic",
+    "covReach": 1,
+    "town": "all",
+    "ctlstrip": "on",
+    "lakeReach": "near"
+   },
+   "build": "4d970a251712",
+   "route": {
+    "from": "HOME",
+    "dest": "w3",
+    "to": "w3",
+    "base": "HOME",
+    "spawn": null,
+    "want": "w3"
+   },
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+   "webdriver": false
+  }
+ },
+ "node": {
+  "done": true,
+  "world": {
+   "weather": null,
+   "day": {
+    "cloudCover": 0.25,
+    "cloudSeed": 1,
+    "cloudType": "cu",
+    "date": "2026-06-22",
+    "dewC": 8,
+    "diurnalC": 8,
+    "groundAlbedo": 0.15,
+    "inversion": {
+     "dT": 3,
+     "thick": 200
+    },
+    "lapse": "mixed",
+    "mixH": 1900,
+    "oatC": 22,
+    "ozone": 300,
+    "qnhPa": 101800,
+    "rate": 1,
+    "turbidity": 2.8,
+    "utc": 4493.158433331104,
+    "wind": {
+     "kts": 1,
+     "dirDeg": 131,
+     "gust": 0,
+     "refH": 10
+    }
+   },
+   "woodSolid": true,
+   "obstacles": 950,
+   "trunks": 43
+  }
+ }
+}

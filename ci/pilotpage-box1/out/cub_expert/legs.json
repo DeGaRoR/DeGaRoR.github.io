@@ -1,0 +1,6353 @@
+{
+ "kind": "page",
+ "root": "D:\\Dev\\DeGaRoR.github.io\\.claude\\worktrees\\zealous-maxwell-88d736",
+ "build": "builds/cub_2026-09-20_corrected.json",
+ "order": [
+  "HOME",
+  "w3"
+ ],
+ "damage": "1",
+ "rate": 2,
+ "url": "http://localhost:8771/flyDiy/index.html?damage=1",
+ "env": {
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "gfx": {
+   "preset": "gamer",
+   "build": "gamer",
+   "pv": 20,
+   "fps": 30,
+   "fpsOwn": false,
+   "steady": "on",
+   "ground": "far1",
+   "scale": 1,
+   "cover": "full",
+   "scenery": "full",
+   "drawDist": "vis",
+   "terrain": 1,
+   "aa": "auto",
+   "density": 160,
+   "bands": "mid80",
+   "shadows": "full",
+   "canopy": "on",
+   "rails": "on",
+   "poles": "on",
+   "glare": "on",
+   "sway": "on",
+   "mist": "banks",
+   "clouds": "half",
+   "water": "simple",
+   "mirror": "auto",
+   "lighting": "sunset",
+   "tone": "cineon",
+   "exposure": 1,
+   "colour": "managed",
+   "bloom": "soft",
+   "look": "off",
+   "lens": "off",
+   "rays": "on",
+   "eye": "off",
+   "compositing": "linear",
+   "own": false,
+   "hw": null,
+   "hwPending": null,
+   "evenwait": "off",
+   "fmist": "on",
+   "rain": "auto",
+   "lawn": "auto",
+   "pavlod": "auto",
+   "pavdetail": "auto",
+   "bumps": "auto",
+   "treecap": "auto",
+   "covTufts": 1,
+   "covBushes": 1,
+   "covSticks": 1,
+   "covRocks": 1,
+   "covFlowers": 1,
+   "fieldSparse": 0.1,
+   "fieldClumps": 3,
+   "fieldWide": 0.35,
+   "rockLook": "new",
+   "rockTex": "cliff",
+   "planeMat": "auto",
+   "cabinOut": "simple",
+   "farTrees": "auto",
+   "debrisLook": "classic",
+   "covReach": 1,
+   "town": "all",
+   "ctlstrip": "on",
+   "lakeReach": "near"
+  },
+  "build": "4d970a251712",
+  "route": {
+   "from": "HOME",
+   "dest": "w3",
+   "to": "w3",
+   "base": "HOME",
+   "spawn": null,
+   "want": "w3"
+  },
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "webdriver": false
+ },
+ "start": {
+  "route": {
+   "from": "HOME",
+   "dest": "w3",
+   "to": "w3",
+   "base": "HOME",
+   "spawn": null,
+   "want": "w3"
+  },
+  "where": {
+   "kind": "stand",
+   "aero": {
+    "id": "HOME",
+    "name": "Jolene AFB 13/31",
+    "kind": "strip",
+    "x": -301,
+    "z": 221,
+    "hdg": 0.7156,
+    "len": 2325,
+    "wid": 45,
+    "surface": 5,
+    "look": "worn",
+    "elev": 31.683077650974106,
+    "tdz": [
+     135.78247155506193,
+     600.700717726806
+    ],
+    "spawn": [
+     -152.07,
+     617.56
+    ],
+    "spawnElev": 30.6,
+    "flyIn": false,
+    "premises": true,
+    "band": 40,
+    "pav": {
+     "rubberK": 0,
+     "laneW": 6.1
+    },
+    "landHdg": null,
+    "altiport": false,
+    "treeBox": true,
+    "treeClear": {
+     "side": 0,
+     "beyond": 60,
+     "taper": 0,
+     "bushes": false
+    },
+    "takeoffHdg": null,
+    "slope": 0,
+    "disp": [
+     0,
+     0
+    ],
+    "papi": [
+     "vasi",
+     "vasi"
+    ],
+    "circuit": null
+   },
+   "id": "HOME",
+   "d": 178.38097946022538,
+   "along": 372.12198727762427,
+   "cross": 200.88097946022538
+  },
+  "span": 10.7,
+  "dmgPage": true,
+  "substeps": 75,
+  "mass": 477,
+  "cg": [
+   -152,
+   31.7,
+   616.7
+  ],
+  "phase": "TAXI",
+  "apRoute": {
+   "from": {
+    "id": "HOME",
+    "name": "Jolene AFB 13/31",
+    "kind": "strip",
+    "x": -301,
+    "z": 221,
+    "hdg": 0.7156,
+    "len": 2325,
+    "wid": 45,
+    "surface": 5,
+    "look": "worn",
+    "elev": 31.683077650974106,
+    "tdz": [
+     135.78247155506193,
+     600.700717726806
+    ],
+    "spawn": [
+     -152.07,
+     617.56
+    ],
+    "spawnElev": 30.6,
+    "flyIn": false,
+    "premises": true,
+    "band": 40,
+    "pav": {
+     "rubberK": 0,
+     "laneW": 6.1
+    },
+    "landHdg": null,
+    "altiport": false,
+    "treeBox": true,
+    "treeClear": {
+     "side": 0,
+     "beyond": 60,
+     "taper": 0,
+     "bushes": false
+    },
+    "takeoffHdg": null,
+    "slope": 0,
+    "disp": [
+     0,
+     0
+    ],
+    "papi": [
+     "vasi",
+     "vasi"
+    ],
+    "circuit": null
+   },
+   "to": {
+    "id": "w3",
+    "name": "Fishing Village Strip",
+    "kind": "strip",
+    "x": -811.27,
+    "z": -2396.97,
+    "hdg": 2.88,
+    "len": 542.9,
+    "wid": 18,
+    "surface": 6,
+    "look": "gravel",
+    "elev": 21.477735864684547,
+    "tdz": [
+     -939.9625938942202,
+     -2362.5154371413983
+    ],
+    "spawn": [
+     -681.07,
+     -2381.14
+    ],
+    "spawnElev": 19.33,
+    "flyIn": false,
+    "premises": true,
+    "band": 4,
+    "pav": null,
+    "landHdg": 2.88,
+    "altiport": false,
+    "treeBox": true,
+    "treeClear": {
+     "side": 6,
+     "beyond": 150,
+     "taper": 0,
+     "bushes": false
+    },
+    "takeoffHdg": null,
+    "slope": 0,
+    "disp": [
+     0,
+     0
+    ],
+    "papi": [
+     true,
+     false
+    ],
+    "circuit": null,
+    "micro": {
+     "chaos": 0.2
+    }
+   }
+  },
+  "manual": false,
+  "simw": true,
+  "t": 2.033333333332957,
+  "timeOrigin": 1797996149666.7,
+  "weather": null,
+  "day": {
+   "cloudCover": 0.25,
+   "cloudSeed": 1,
+   "cloudType": "cu",
+   "date": "2026-06-22",
+   "dewC": 8,
+   "diurnalC": 8,
+   "groundAlbedo": 0.15,
+   "inversion": {
+    "dT": 3,
+    "thick": 200
+   },
+   "lapse": "mixed",
+   "mixH": 1900,
+   "oatC": 22,
+   "ozone": 300,
+   "qnhPa": 101800,
+   "rate": 1,
+   "turbidity": 2.8,
+   "utc": 3798.2417666664255,
+   "wind": {
+    "kts": 1,
+    "dirDeg": 131,
+    "gust": 0,
+    "refH": 10
+   }
+  },
+  "persona": {
+   "choice": "expert",
+   "custom": {},
+   "profile": "expert"
+  },
+  "build": "4d970a251712",
+  "core": "ea7daad89960",
+  "apKeys": {
+   "VTailUp": 12.9,
+   "rollP": 1.574,
+   "pitchP": 1.081,
+   "VRot": 16.2
+  },
+  "woodSolid": false,
+  "obstacles": 491,
+  "treeHits": 160698
+ },
+ "aerodromes": [
+  {
+   "id": "w2",
+   "x": 598.7,
+   "z": -129.73,
+   "hdg": 1.9908,
+   "len": 1757.8,
+   "wid": 15,
+   "elev": 28.248625761498644,
+   "water": false,
+   "name": "Jolene AFB 02/20"
+  },
+  {
+   "id": "xw_rough",
+   "x": 634.39,
+   "z": -167.35,
+   "hdg": 1.9908,
+   "len": 1000,
+   "wid": 18,
+   "elev": 29.029859008789032,
+   "water": false,
+   "name": "Jolene AFB 02R/20L"
+  },
+  {
+   "id": "HOME",
+   "x": -301,
+   "z": 221,
+   "hdg": 0.7156,
+   "len": 2325,
+   "wid": 45,
+   "elev": 31.683077650974106,
+   "water": false,
+   "name": "Jolene AFB 13/31"
+  },
+  {
+   "id": "w3",
+   "x": -811.27,
+   "z": -2396.97,
+   "hdg": 2.88,
+   "len": 542.9,
+   "wid": 18,
+   "elev": 21.477735864684547,
+   "water": false,
+   "name": "Fishing Village Strip"
+  },
+  {
+   "id": "SEA",
+   "x": 360.5,
+   "z": -3660.99,
+   "hdg": -2.3736853071795867,
+   "len": 1500,
+   "wid": 200,
+   "elev": 0,
+   "water": true,
+   "name": "Greywater Dock"
+  },
+  {
+   "id": "mk_sea",
+   "x": -3980,
+   "z": -9420,
+   "hdg": -0.8203,
+   "len": 1500,
+   "wid": 200,
+   "elev": 0,
+   "water": true,
+   "name": "Cedar Harbour Seaplane Base"
+  },
+  {
+   "id": "mn_strip",
+   "x": 7249.68,
+   "z": -15429.37,
+   "hdg": -1.6581,
+   "len": 250,
+   "wid": 18,
+   "elev": 346.7980078261866,
+   "water": false,
+   "name": "Copperhead Mine Street"
+  },
+  {
+   "id": "nv_strip",
+   "x": 10030,
+   "z": -11660,
+   "hdg": 1.8326,
+   "len": 150,
+   "wid": 6,
+   "elev": 21.136829365271517,
+   "water": false,
+   "name": "East Point Clearing"
+  },
+  {
+   "id": "tw_ski",
+   "x": 266.28,
+   "z": -7728.77,
+   "hdg": -1.0312,
+   "len": 333.7,
+   "wid": 6,
+   "elev": 700.8593496793014,
+   "water": false,
+   "name": "Skyline Altiport"
+  },
+  {
+   "id": "w5",
+   "x": 3055.16,
+   "z": -2837.38,
+   "hdg": -2.827433388230814,
+   "len": 310,
+   "wid": 17,
+   "elev": 15.844017709283422,
+   "water": false,
+   "name": "Cannery Runway"
+  },
+  {
+   "id": "w6",
+   "x": -4180.1,
+   "z": -22110.19,
+   "hdg": -3.1248,
+   "len": 294.4,
+   "wid": 14,
+   "elev": 133.26395804726153,
+   "water": false,
+   "name": "Old Community Runway"
+  },
+  {
+   "id": "w7",
+   "x": -3553.58,
+   "z": -23721.21,
+   "hdg": 2.9321531433504737,
+   "len": 1020,
+   "wid": 5,
+   "elev": 42.603990225199894,
+   "water": false,
+   "name": "New Community Runway"
+  },
+  {
+   "id": "w4",
+   "x": -1403.58,
+   "z": -17698.62,
+   "hdg": -2.2895,
+   "len": 216.4,
+   "wid": 8,
+   "elev": 536.9125636011164,
+   "water": false,
+   "name": "Mountainside Strip"
+  },
+  {
+   "id": "w8",
+   "x": 4359.07,
+   "z": -16248.06,
+   "hdg": 0.7975000000000001,
+   "len": 390.3,
+   "wid": 15,
+   "elev": 207.37884139812718,
+   "water": false,
+   "name": "Hiking Strip"
+  },
+  {
+   "id": "w1",
+   "x": 2645.52,
+   "z": -16039.66,
+   "hdg": 1.1525,
+   "len": 383.3,
+   "wid": 18,
+   "elev": 178.66683755927158,
+   "water": false,
+   "name": "Cabin Strip"
+  },
+  {
+   "id": "cb_sea",
+   "x": 1459.26,
+   "z": -18066.47,
+   "hdg": 1.2438,
+   "len": 1383.5,
+   "wid": 150,
+   "elev": 103.14808130264282,
+   "water": true,
+   "name": "Cabin Lake"
+  },
+  {
+   "id": "mt_strip",
+   "x": 9317.2,
+   "z": -5961.9,
+   "hdg": -3.1415853071795867,
+   "len": 210,
+   "wid": 12,
+   "elev": 1033.6490232184651,
+   "water": false,
+   "name": "Ardent Altiport"
+  },
+  {
+   "id": "w9",
+   "x": 4043.76,
+   "z": -20553.36,
+   "hdg": -2.715,
+   "len": 1565.8,
+   "wid": 25,
+   "elev": 25.540071352756343,
+   "water": false,
+   "name": "Cove Land"
+  },
+  {
+   "id": "w10",
+   "x": 6584.63,
+   "z": -18675.03,
+   "hdg": -2.4286,
+   "len": 2150,
+   "wid": 24,
+   "elev": 0,
+   "water": true,
+   "name": "Cove Sea"
+  },
+  {
+   "id": "w11",
+   "x": 194.31,
+   "z": -15935.03,
+   "hdg": 1.4374,
+   "len": 235.2,
+   "wid": 7,
+   "elev": 152.814174607432,
+   "water": false,
+   "name": "Cabin Lake Meadow"
+  },
+  {
+   "id": "w12",
+   "x": -3867.77,
+   "z": -15814.6,
+   "hdg": -1.5651,
+   "len": 323.8,
+   "wid": 15,
+   "elev": 600.6618654882931,
+   "water": false,
+   "name": "The Ridge"
+  },
+  {
+   "id": "w13",
+   "x": 3275.82,
+   "z": -6174.99,
+   "hdg": -0.8095000000000001,
+   "len": 344.2,
+   "wid": 24,
+   "elev": 671.8374377916093,
+   "water": false,
+   "name": "Bear Hilltop"
+  },
+  {
+   "id": "w14",
+   "x": -4923.2,
+   "z": -13413.3,
+   "hdg": -0.2543,
+   "len": 1628.9,
+   "wid": 24,
+   "elev": 28.664541149139737,
+   "water": false,
+   "name": "Forest Air Club"
+  },
+  {
+   "id": "w15",
+   "x": 781.68,
+   "z": -9000.33,
+   "hdg": -0.1843,
+   "len": 746.1,
+   "wid": 42.5,
+   "elev": 267.6837262614173,
+   "water": false,
+   "name": "Plateau Wild Strip"
+  },
+  {
+   "id": "w16",
+   "x": -617.27,
+   "z": -17238.31,
+   "hdg": 1.1252,
+   "len": 176.4,
+   "wid": 5,
+   "elev": 794.8845842623866,
+   "water": false,
+   "name": "Top of the World Strip"
+  },
+  {
+   "id": "w17",
+   "x": 10830.28,
+   "z": -5725.18,
+   "hdg": -2.5374,
+   "len": 216.6,
+   "wid": 5,
+   "elev": 202.16803886413572,
+   "water": false,
+   "name": "Barely A Strip"
+  },
+  {
+   "id": "w18",
+   "x": 8102.69,
+   "z": 149.09,
+   "hdg": -0.9421,
+   "len": 150.8,
+   "wid": 5,
+   "elev": 2.5943404769897427,
+   "water": false,
+   "name": "Sand Bar"
+  },
+  {
+   "id": "w19",
+   "x": 6325.03,
+   "z": -6162.63,
+   "hdg": -0.9987,
+   "len": 1036.2,
+   "wid": 24,
+   "elev": 59.227445125579834,
+   "water": true,
+   "name": "High Lake"
+  },
+  {
+   "id": "w20",
+   "x": -8390.14,
+   "z": -19056.26,
+   "hdg": -2.1027,
+   "len": 1334.7,
+   "wid": 30,
+   "elev": 41.40265430101986,
+   "water": false,
+   "name": "Pacific Airfield"
+  },
+  {
+   "id": "w21",
+   "x": -8406.78,
+   "z": -19013.79,
+   "hdg": -2.1035,
+   "len": 1001.7,
+   "wid": 40,
+   "elev": 38.59419325762475,
+   "water": false,
+   "name": "Pacific Airfield Gravel"
+  },
+  {
+   "id": "w22",
+   "x": 3778.84,
+   "z": -7838.16,
+   "hdg": -0.1876,
+   "len": 2126.7,
+   "wid": 60,
+   "elev": 93.74,
+   "water": true,
+   "name": "Long Lake"
+  },
+  {
+   "id": "w23",
+   "x": -1601.92,
+   "z": -8018.77,
+   "hdg": 1.6855,
+   "len": 377.8,
+   "wid": 5,
+   "elev": 39.82915554987258,
+   "water": false,
+   "name": "Glider Field"
+  },
+  {
+   "id": "w24",
+   "x": -4719.07,
+   "z": -15534.89,
+   "hdg": -0.016699999999999996,
+   "len": 247.5,
+   "wid": 5,
+   "elev": 414.0231020081572,
+   "water": false,
+   "name": "Deer's Bar"
+  }
+ ],
+ "end": null,
+ "legs": [
+  {
+   "leg": 1,
+   "from": "HOME",
+   "to": "w3",
+   "tStart": 2.26666666666642,
+   "wallStart": 1797996435310,
+   "cmd": null,
+   "moments": {
+    "depart": {
+     "leg": 1,
+     "moment": "depart",
+     "t": 5.52,
+     "ph": "TAXI",
+     "x": -151,
+     "z": 614.1,
+     "agl": 0,
+     "files": [
+      "L1_depart_chase.jpg",
+      "L1_depart_top.jpg"
+     ],
+     "topDist": 220,
+     "wall": 1797996437747
+    },
+    "uturn": {
+     "leg": 1,
+     "moment": "uturn",
+     "t": 158.08,
+     "ph": "TAXI",
+     "x": 558.6,
+     "z": 954.8,
+     "agl": 0,
+     "files": [
+      "L1_uturn_chase.jpg",
+      "L1_uturn_top.jpg"
+     ],
+     "topDist": 200,
+     "wall": 1797996540980
+    },
+    "roll": {
+     "leg": 1,
+     "moment": "roll",
+     "t": 182.67,
+     "ph": "ROLL",
+     "x": 494,
+     "z": 912.4,
+     "agl": 0,
+     "files": [
+      "L1_roll_chase.jpg",
+      "L1_roll_top.jpg"
+     ],
+     "topDist": 220,
+     "wall": 1797996557604
+    },
+    "liftoff": {
+     "leg": 1,
+     "moment": "liftoff",
+     "t": 194.47,
+     "ph": "LIFTOFF",
+     "x": 404,
+     "z": 834.3,
+     "agl": 0.1,
+     "files": [
+      "L1_liftoff_chase.jpg",
+      "L1_liftoff_top.jpg"
+     ],
+     "topDist": 300,
+     "wall": 1797996564640
+    },
+    "final1k": {
+     "leg": 1,
+     "moment": "final1k",
+     "t": 482.22,
+     "ph": "FINAL",
+     "x": 413.2,
+     "z": -2722.6,
+     "agl": 107.6,
+     "files": [
+      "L1_final1k_chase.jpg",
+      "L1_final1k_top.jpg"
+     ],
+     "topDist": 700,
+     "wall": 1797996708743
+    },
+    "final300": {
+     "leg": 1,
+     "moment": "final300",
+     "t": 518.18,
+     "ph": "FINAL",
+     "x": -259.3,
+     "z": -2544.8,
+     "agl": 53.1,
+     "files": [
+      "L1_final300_chase.jpg",
+      "L1_final300_top.jpg"
+     ],
+     "topDist": 350,
+     "wall": 1797996726752
+    },
+    "touchdown": {
+     "leg": 1,
+     "moment": "touchdown",
+     "t": 537.87,
+     "ph": "ROLLOUT",
+     "x": -624.9,
+     "z": -2446.9,
+     "agl": 0,
+     "files": [
+      "L1_touchdown_chase.jpg",
+      "L1_touchdown_top.jpg"
+     ],
+     "topDist": 250,
+     "wall": 1797996736984
+    },
+    "stop": {
+     "leg": 1,
+     "moment": "stop",
+     "t": 571.47,
+     "ph": "STOPPED",
+     "x": -968.2,
+     "z": -2354.9,
+     "agl": 0,
+     "files": [
+      "L1_stop_chase.jpg",
+      "L1_stop_top.jpg"
+     ],
+     "topDist": 250,
+     "wall": 1797996762634
+    }
+   },
+   "rate": [
+    [
+     4.9,
+     1.48,
+     "slow",
+     0.7769840995720778
+    ],
+    [
+     8.8,
+     1.62,
+     "ok",
+     0.8894523029781868
+    ],
+    [
+     9.1,
+     1.59,
+     "slow",
+     0.8798478137873584
+    ],
+    [
+     9.8,
+     1.6,
+     "ok",
+     0.8490021846921153
+    ],
+    [
+     10.1,
+     1.58,
+     "slow",
+     0.8677263929679216
+    ],
+    [
+     10.5,
+     1.71,
+     "ok",
+     0.8841855618076816
+    ],
+    [
+     21.5,
+     1.57,
+     "slow",
+     0.8455658453280339
+    ],
+    [
+     27.4,
+     1.79,
+     "ok",
+     0.8819327258175695
+    ],
+    [
+     36.2,
+     1.58,
+     "slow",
+     0.7167163393819356
+    ],
+    [
+     91,
+     1.61,
+     "ok",
+     0.8700711519086568
+    ],
+    [
+     115.1,
+     1.56,
+     "slow",
+     0.82096907273307
+    ],
+    [
+     116.7,
+     1.61,
+     "ok",
+     0.9061928560788285
+    ],
+    [
+     117.5,
+     1.58,
+     "slow",
+     0.8143929030261103
+    ],
+    [
+     154.2,
+     1.61,
+     "ok",
+     0.8338543477865908
+    ],
+    [
+     160.8,
+     1.6,
+     "slow",
+     0.8012016403793064
+    ],
+    [
+     161.1,
+     1.62,
+     "ok",
+     0.8163674676735218
+    ],
+    [
+     161.3,
+     1.6,
+     "slow",
+     0.7943914750415687
+    ],
+    [
+     161.6,
+     1.62,
+     "ok",
+     0.8184168280611789
+    ],
+    [
+     161.7,
+     1.56,
+     "slow",
+     0.8135268515587644
+    ],
+    [
+     171.6,
+     1.6,
+     "ok",
+     0.8594149318640065
+    ],
+    [
+     175.4,
+     1.59,
+     "slow",
+     0.8507528968067648
+    ],
+    [
+     175.7,
+     1.6,
+     "ok",
+     0.8673533515518582
+    ],
+    [
+     176.4,
+     1.56,
+     "slow",
+     0.9011551313160348
+    ],
+    [
+     187.2,
+     1.66,
+     "ok",
+     0.884172986221314
+    ],
+    [
+     491.8,
+     1.59,
+     "slow",
+     0.9956311627456569
+    ],
+    [
+     493.3,
+     2.02,
+     "ok",
+     1.0000724347417842
+    ],
+    [
+     539.8,
+     1.41,
+     "slow",
+     0.89786639466789
+    ]
+   ],
+   "retries": 0,
+   "stop": {
+    "x": -968.1997181145903,
+    "z": -2354.933587401024,
+    "ph": "STOPPED"
+   },
+   "report": {
+    "phase": "STOPPED",
+    "route": {
+     "from": {
+      "id": "HOME",
+      "name": "Jolene AFB 13/31",
+      "kind": "strip",
+      "x": -301,
+      "z": 221,
+      "hdg": 0.7156,
+      "len": 2325,
+      "wid": 45,
+      "surface": 5,
+      "look": "worn",
+      "elev": 31.683077650974106,
+      "tdz": [
+       135.78247155506193,
+       600.700717726806
+      ],
+      "spawn": [
+       -152.07,
+       617.56
+      ],
+      "spawnElev": 30.6,
+      "flyIn": false,
+      "premises": true,
+      "band": 40,
+      "pav": {
+       "rubberK": 0,
+       "laneW": 6.1
+      },
+      "landHdg": null,
+      "altiport": false,
+      "treeBox": true,
+      "treeClear": {
+       "side": 0,
+       "beyond": 60,
+       "taper": 0,
+       "bushes": false
+      },
+      "takeoffHdg": null,
+      "slope": 0,
+      "disp": [
+       0,
+       0
+      ],
+      "papi": [
+       "vasi",
+       "vasi"
+      ],
+      "circuit": null
+     },
+     "to": {
+      "id": "w3",
+      "name": "Fishing Village Strip",
+      "kind": "strip",
+      "x": -811.27,
+      "z": -2396.97,
+      "hdg": 2.88,
+      "len": 542.9,
+      "wid": 18,
+      "surface": 6,
+      "look": "gravel",
+      "elev": 21.477735864684547,
+      "tdz": [
+       -939.9625938942202,
+       -2362.5154371413983
+      ],
+      "spawn": [
+       -681.07,
+       -2381.14
+      ],
+      "spawnElev": 19.33,
+      "flyIn": false,
+      "premises": true,
+      "band": 4,
+      "pav": null,
+      "landHdg": 2.88,
+      "altiport": false,
+      "treeBox": true,
+      "treeClear": {
+       "side": 6,
+       "beyond": 150,
+       "taper": 0,
+       "bushes": false
+      },
+      "takeoffHdg": null,
+      "slope": 0,
+      "disp": [
+       0,
+       0
+      ],
+      "papi": [
+       true,
+       false
+      ],
+      "circuit": null,
+      "micro": {
+       "chaos": 0.2
+      }
+     }
+    },
+    "report": {
+     "verdicts": [
+      {
+       "t": 2.4,
+       "code": "pivot",
+       "note": "a turn of 104 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot"
+      },
+      {
+       "t": 205,
+       "code": "vx-climb",
+       "note": "ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear"
+      },
+      {
+       "t": 545.6,
+       "code": "slope",
+       "note": "rolling up a 3.1 % grade - power on to the top, 270 m"
+      },
+      {
+       "t": 570.5,
+       "code": "slope-top",
+       "note": "at the top of the strip"
+      }
+     ],
+     "outcome": "completed",
+     "landing": {
+      "run": 88,
+      "sink": 1.07,
+      "V": 16.2,
+      "offCentre": 0,
+      "pastAim": 12,
+      "k": 1,
+      "three": false,
+      "onStrip": true,
+      "tdIn": 77,
+      "stopLeft": 378
+     },
+     "phases": [
+      {
+       "t": 0,
+       "phase": "DEPART"
+      },
+      {
+       "t": 0,
+       "phase": "TAXI"
+      },
+      {
+       "t": 180.2,
+       "phase": "STOP"
+      },
+      {
+       "t": 180.6,
+       "phase": "HOLD"
+      },
+      {
+       "t": 182.6,
+       "phase": "ROLL"
+      },
+      {
+       "t": 194.4,
+       "phase": "LIFTOFF"
+      },
+      {
+       "t": 204.9,
+       "phase": "CLIMB"
+      },
+      {
+       "t": 307.9,
+       "phase": "ENROUTE"
+      },
+      {
+       "t": 366,
+       "phase": "DOWNWIND"
+      },
+      {
+       "t": 436.9,
+       "phase": "BASE"
+      },
+      {
+       "t": 461.3,
+       "phase": "FINAL"
+      },
+      {
+       "t": 533.9,
+       "phase": "FLARE"
+      },
+      {
+       "t": 537.7,
+       "phase": "ROLLOUT"
+      },
+      {
+       "t": 570.5,
+       "phase": "STOPPED"
+      }
+     ],
+     "style": "normal",
+     "quality": {
+      "v": 1,
+      "level": "fail",
+      "rows": [
+       {
+        "id": "fq.pitch",
+        "label": "Pitch held on the settled leg",
+        "value": 1.5,
+        "unit": "deg",
+        "level": "pass",
+        "limit": "the nose within 5 deg of its own trend (fails past 8)",
+        "why": "a pitch oscillation: porpoising the pilot cannot damp - pitch stability or damping (the tail, the CG)"
+       },
+       {
+        "id": "fq.bank",
+        "label": "Wings held on the settled leg",
+        "value": 20.3,
+        "unit": "deg",
+        "level": "fail",
+        "limit": "the wings within 10 deg of their own trend (fails past 15)",
+        "why": "wing rock or a dutch roll - the fin, the dihedral, the aileron"
+       },
+       {
+        "id": "fq.vs",
+        "label": "Height held on the settled leg",
+        "value": 0.15,
+        "unit": "m/s",
+        "level": "pass",
+        "limit": "vertical speed scatter under 0.6 m/s RMS (fails past 1)",
+        "why": "a phugoid, or a height the aeroplane cannot be held at"
+       },
+       {
+        "id": "fq.att",
+        "label": "Attitude in the circuit",
+        "value": "24 / 7 / -13",
+        "unit": "deg bank / up / down",
+        "level": "pass",
+        "limit": "bank under 35 deg, pitch between -15 and +25 (fails past 45, -20 / +30)",
+        "why": "an attitude no circuit asks for: control lost, or a divergence"
+       },
+       {
+        "id": "fq.speed",
+        "label": "Speed above the stall",
+        "value": 1.23,
+        "unit": "x Vs",
+        "level": "pass",
+        "limit": "never under 1.05 x the stall speed at the flap set (fails under 1)",
+        "why": "flown at or under its stall: too little power, too much drag, or a wing that stalls early"
+       },
+       {
+        "id": "fq.stops",
+        "label": "Controls off their stops",
+        "value": "0 % / 0 s",
+        "unit": "",
+        "level": "pass",
+        "limit": "elevator, aileron and rudder on a stop under 3 % of the flight, 2 s at a time (fails past 10 %, 5 s)",
+        "why": "flown at the end of its control authority: too little elevator, aileron or rudder"
+       }
+      ],
+      "airS": 325,
+      "legS": 99
+     },
+     "dep": {
+      "technique": "normal",
+      "Vx": 19.6,
+      "runNeed": 158,
+      "len": 2325,
+      "surface": 5
+     },
+     "appr": {
+      "technique": "normal",
+      "Vref": 18.7,
+      "Vbase": 18.7,
+      "gust": 0,
+      "aimIn": 65,
+      "flap": 0.7,
+      "len": 542.9,
+      "surface": 6,
+      "runNeed": 111,
+      "gs": 0.099,
+      "reqGs": 0.009,
+      "gsWhy": "type",
+      "obst": {
+       "d": 1400,
+       "h": 12
+      }
+     },
+     "circuit": {
+      "hand": "left",
+      "hC": 305,
+      "join": "straight",
+      "declared": null
+     },
+     "trimDe": -0.042,
+     "stab": {
+      "gateH": 91,
+      "finals": 1,
+      "ga": 0,
+      "committed": null,
+      "worst": {
+       "vLo": 0.09,
+       "vHi": 0.01,
+       "dev": 0.05,
+       "sink": 0.67,
+       "xt": 0.05
+      }
+     },
+     "slopeRoll": {
+      "end": "top",
+      "short": 2
+     }
+    },
+    "tdInfo": {
+     "sink": 1.0655456801275833,
+     "z": 0.012373468929922637,
+     "x": -510.9769576549488,
+     "V": 16.150258757658452,
+     "drift": 0.024889329703441376,
+     "three": false,
+     "th": 0.03463682108712026
+    },
+    "t": 573.4499999998071
+   },
+   "faults": [],
+   "liftT": 194.46666666522188,
+   "tStop": 571.4666666868006,
+   "wallStop": 1797996763782,
+   "effRate": {
+    "mean": 1.75,
+    "min": 0.99,
+    "simOverWall": 1.73
+   },
+   "obstacles": [
+    [
+     1623,
+     -16763.7,
+     "traffic",
+     null
+    ],
+    [
+     -1251,
+     -19549.4,
+     "traffic",
+     null
+    ],
+    [
+     -97.4,
+     -19539.6,
+     "traffic",
+     null
+    ],
+    [
+     725.5,
+     -18636.1,
+     "traffic",
+     null
+    ],
+    [
+     987.7,
+     -17585.7,
+     "traffic",
+     null
+    ],
+    [
+     1697.5,
+     -17022.7,
+     "traffic",
+     null
+    ],
+    [
+     -3612.7,
+     -22467.7,
+     "traffic",
+     null
+    ],
+    [
+     -4786.3,
+     -22772.7,
+     "traffic",
+     null
+    ],
+    [
+     -5986,
+     -22995.7,
+     "traffic",
+     null
+    ],
+    [
+     -7025,
+     -23530.6,
+     "traffic",
+     null
+    ],
+    [
+     7216.4,
+     -14340.7,
+     "traffic",
+     null
+    ],
+    [
+     6386.7,
+     -14782.5,
+     "traffic",
+     null
+    ],
+    [
+     5132,
+     -14951.9,
+     "traffic",
+     null
+    ],
+    [
+     4536.7,
+     -16047,
+     "traffic",
+     null
+    ],
+    [
+     3590.1,
+     -16860.8,
+     "traffic",
+     null
+    ],
+    [
+     3631,
+     -17981.8,
+     "traffic",
+     null
+    ],
+    [
+     2636,
+     -17415.4,
+     "traffic",
+     null
+    ],
+    [
+     -710.3,
+     -17608.5,
+     "traffic",
+     null
+    ],
+    [
+     -996.3,
+     -18895.1,
+     "traffic",
+     null
+    ],
+    [
+     -4008.5,
+     -15273.3,
+     "traffic",
+     null
+    ],
+    [
+     -5043,
+     -15667.2,
+     "traffic",
+     null
+    ],
+    [
+     -6077.2,
+     -16196,
+     "traffic",
+     null
+    ],
+    [
+     411.4,
+     -16802.3,
+     "traffic",
+     null
+    ],
+    [
+     4976.4,
+     -7057.5,
+     "traffic",
+     null
+    ],
+    [
+     4754.7,
+     -5945.7,
+     "traffic",
+     null
+    ],
+    [
+     3815.8,
+     -5275.6,
+     "traffic",
+     null
+    ],
+    [
+     1976.1,
+     -10452.4,
+     "traffic",
+     null
+    ],
+    [
+     1401.6,
+     -9675.9,
+     "traffic",
+     null
+    ],
+    [
+     1766,
+     -9294.7,
+     "traffic",
+     null
+    ],
+    [
+     -5360.5,
+     -13314.5,
+     "traffic",
+     null
+    ],
+    [
+     -4522.9,
+     -13542.1,
+     "traffic",
+     null
+    ],
+    [
+     -4945.6,
+     -13666.1,
+     "traffic",
+     null
+    ],
+    [
+     -3671.4,
+     -13748.5,
+     "traffic",
+     null
+    ],
+    [
+     -5017.4,
+     -13369,
+     "traffic",
+     null
+    ],
+    [
+     -6307.8,
+     -13135.7,
+     "traffic",
+     null
+    ],
+    [
+     4251.9,
+     -20430.4,
+     "traffic",
+     null
+    ],
+    [
+     4246.5,
+     -20045.2,
+     "traffic",
+     null
+    ],
+    [
+     2176.4,
+     -16410.9,
+     "traffic",
+     null
+    ],
+    [
+     2410.2,
+     -16606,
+     "traffic",
+     null
+    ],
+    [
+     -254.1,
+     -18032.5,
+     "traffic",
+     null
+    ],
+    [
+     -1170.4,
+     -18166.2,
+     "traffic",
+     null
+    ],
+    [
+     -2718.2,
+     -7841.3,
+     "traffic",
+     null
+    ],
+    [
+     -4069.2,
+     -7354.3,
+     "traffic",
+     null
+    ],
+    [
+     -4185.5,
+     -7311.8,
+     "traffic",
+     null
+    ],
+    [
+     -271.3,
+     503.1,
+     "traffic",
+     null
+    ],
+    [
+     -2485.1,
+     -23991.4,
+     "traffic",
+     null
+    ],
+    [
+     -4274.2,
+     -23449.8,
+     "traffic",
+     null
+    ],
+    [
+     -2341.7,
+     -19187.5,
+     "traffic",
+     null
+    ],
+    [
+     -3413,
+     -19492.2,
+     "traffic",
+     null
+    ],
+    [
+     -2750,
+     -20479.1,
+     "traffic",
+     null
+    ],
+    [
+     -2759.5,
+     -21655.4,
+     "traffic",
+     null
+    ],
+    [
+     -4930.4,
+     -22113.1,
+     "traffic",
+     null
+    ],
+    [
+     -3638.5,
+     -22105.9,
+     "traffic",
+     null
+    ],
+    [
+     -3183.8,
+     -22525.5,
+     "traffic",
+     null
+    ],
+    [
+     -4119.9,
+     -23001.1,
+     "traffic",
+     null
+    ],
+    [
+     -4527.7,
+     -23196.4,
+     "traffic",
+     null
+    ],
+    [
+     -311.8,
+     -10616.5,
+     "traffic",
+     null
+    ],
+    [
+     3018.1,
+     -4595.6,
+     "traffic",
+     null
+    ],
+    [
+     2296.7,
+     -3963.6,
+     "traffic",
+     null
+    ],
+    [
+     2605.1,
+     -3093.1,
+     "traffic",
+     null
+    ],
+    [
+     1340.2,
+     -3670.3,
+     "traffic",
+     null
+    ],
+    [
+     650.8,
+     -4464.8,
+     "traffic",
+     null
+    ],
+    [
+     -12.8,
+     -5498.6,
+     "traffic",
+     null
+    ],
+    [
+     -773.7,
+     -5486.4,
+     "traffic",
+     null
+    ],
+    [
+     -1450.1,
+     -4704.2,
+     "traffic",
+     null
+    ],
+    [
+     -2419.7,
+     -3993.2,
+     "traffic",
+     null
+    ],
+    [
+     -2395.2,
+     -2784.7,
+     "traffic",
+     null
+    ],
+    [
+     -2663.7,
+     -2125.9,
+     "traffic",
+     null
+    ],
+    [
+     -2148.7,
+     -1857.5,
+     "traffic",
+     null
+    ],
+    [
+     -826,
+     -1408.7,
+     "traffic",
+     null
+    ],
+    [
+     -726.2,
+     -1394.3,
+     "traffic",
+     null
+    ],
+    [
+     -868.5,
+     -1210,
+     "traffic",
+     null
+    ],
+    [
+     -1119.4,
+     -744.9,
+     "traffic",
+     null
+    ],
+    [
+     -1095.9,
+     -1574.3,
+     "traffic",
+     null
+    ],
+    [
+     -130.6,
+     -1528.9,
+     "traffic",
+     null
+    ],
+    [
+     -579.7,
+     -1039.7,
+     "traffic",
+     null
+    ],
+    [
+     1109.7,
+     -2673.3,
+     "traffic",
+     null
+    ],
+    [
+     1296.1,
+     -2706.7,
+     "traffic",
+     null
+    ],
+    [
+     1045.7,
+     -2643.9,
+     "traffic",
+     null
+    ],
+    [
+     642.7,
+     -2641.1,
+     "traffic",
+     null
+    ],
+    [
+     539.3,
+     -2345.8,
+     "traffic",
+     null
+    ],
+    [
+     -180.7,
+     -2365.4,
+     "traffic",
+     null
+    ],
+    [
+     -1163.6,
+     -2918.1,
+     "traffic",
+     null
+    ],
+    [
+     435.5,
+     -2259.5,
+     "traffic",
+     null
+    ],
+    [
+     722.7,
+     -1022.2,
+     "traffic",
+     null
+    ],
+    [
+     -2805.3,
+     -7901.7,
+     "traffic",
+     null
+    ],
+    [
+     -2478.8,
+     -6848.3,
+     "traffic",
+     null
+    ],
+    [
+     -2004.8,
+     -6074.4,
+     "traffic",
+     null
+    ],
+    [
+     -2237.9,
+     -4992.4,
+     "traffic",
+     null
+    ],
+    [
+     -1864.4,
+     -1731.3,
+     "traffic",
+     null
+    ],
+    [
+     -1103.4,
+     -229.2,
+     "traffic",
+     null
+    ],
+    [
+     -1857.8,
+     -1727.4,
+     "traffic",
+     null
+    ],
+    [
+     -298.6,
+     482.9,
+     "traffic",
+     null
+    ],
+    [
+     -1999.1,
+     -2128.3,
+     "traffic",
+     null
+    ],
+    [
+     -7951.1,
+     -23625.5,
+     "traffic",
+     null
+    ],
+    [
+     -8908.5,
+     -23686.1,
+     "traffic",
+     null
+    ],
+    [
+     -9227.4,
+     -23052.5,
+     "traffic",
+     null
+    ],
+    [
+     -8843.9,
+     -22138.5,
+     "traffic",
+     null
+    ],
+    [
+     -8757.6,
+     -21182.7,
+     "traffic",
+     null
+    ],
+    [
+     -8756.8,
+     -20196.4,
+     "traffic",
+     null
+    ],
+    [
+     -8371.2,
+     -19290.8,
+     "traffic",
+     null
+    ],
+    [
+     -7952.8,
+     -18386.5,
+     "traffic",
+     null
+    ],
+    [
+     -7608.5,
+     -17597.7,
+     "traffic",
+     null
+    ],
+    [
+     -7131,
+     -16842.6,
+     "traffic",
+     null
+    ],
+    [
+     -6355.8,
+     -16236.5,
+     "traffic",
+     null
+    ],
+    [
+     -5895,
+     -15411.2,
+     "traffic",
+     null
+    ],
+    [
+     -5284.3,
+     -14694,
+     "traffic",
+     null
+    ],
+    [
+     -4334.7,
+     -14459.5,
+     "traffic",
+     null
+    ],
+    [
+     -3379.4,
+     -14464.8,
+     "traffic",
+     null
+    ],
+    [
+     -3573.7,
+     -13557.5,
+     "traffic",
+     null
+    ],
+    [
+     -3161.7,
+     -12692,
+     "traffic",
+     null
+    ],
+    [
+     -2355.1,
+     -12111.3,
+     "traffic",
+     null
+    ],
+    [
+     -1420.9,
+     -12284.5,
+     "traffic",
+     null
+    ],
+    [
+     -1174.3,
+     -11429.8,
+     "traffic",
+     null
+    ],
+    [
+     -742.6,
+     -10650.4,
+     "traffic",
+     null
+    ],
+    [
+     -1072.5,
+     -9760,
+     "traffic",
+     null
+    ],
+    [
+     -954.5,
+     -8797.7,
+     "traffic",
+     null
+    ],
+    [
+     -1585.9,
+     -8295.3,
+     "traffic",
+     null
+    ],
+    [
+     -2548.4,
+     -8560.6,
+     "traffic",
+     null
+    ],
+    [
+     -1548.9,
+     -8113.4,
+     "traffic",
+     null
+    ],
+    [
+     -3011.2,
+     -8841.4,
+     "traffic",
+     null
+    ],
+    [
+     -3019.2,
+     -7927.5,
+     "traffic",
+     null
+    ],
+    [
+     -4308.6,
+     -8174.8,
+     "traffic",
+     null
+    ],
+    [
+     -3017.2,
+     -8021.1,
+     "traffic",
+     null
+    ],
+    [
+     -3467,
+     -8480.4,
+     "traffic",
+     null
+    ],
+    [
+     -4027.7,
+     -8323.7,
+     "traffic",
+     null
+    ],
+    [
+     -3398.9,
+     -8434.7,
+     "traffic",
+     null
+    ],
+    [
+     -4185.2,
+     -8260,
+     "traffic",
+     null
+    ],
+    [
+     -3257,
+     -8558.3,
+     "traffic",
+     null
+    ],
+    [
+     -3298.8,
+     -8244.2,
+     "traffic",
+     null
+    ],
+    [
+     -3750.1,
+     -8403.1,
+     "traffic",
+     null
+    ],
+    [
+     -3775.4,
+     -8491.3,
+     "traffic",
+     null
+    ],
+    [
+     -3726.8,
+     -8318.7,
+     "traffic",
+     null
+    ],
+    [
+     -3776.9,
+     -8614.2,
+     "traffic",
+     null
+    ],
+    [
+     -4109.2,
+     -8332.9,
+     "traffic",
+     null
+    ],
+    [
+     -3584.9,
+     -8932.5,
+     "traffic",
+     null
+    ],
+    [
+     -4174.2,
+     -8307.5,
+     "traffic",
+     null
+    ],
+    [
+     -4038.5,
+     -8466.5,
+     "traffic",
+     null
+    ],
+    [
+     -3956.7,
+     -8437.4,
+     "traffic",
+     null
+    ],
+    [
+     -4038,
+     -8560.3,
+     "traffic",
+     null
+    ],
+    [
+     -3970.5,
+     -8587,
+     "traffic",
+     null
+    ],
+    [
+     -3733.9,
+     -8676.9,
+     "traffic",
+     null
+    ],
+    [
+     -3540,
+     -8637.3,
+     "traffic",
+     null
+    ],
+    [
+     -3320.5,
+     -8448.5,
+     "traffic",
+     null
+    ],
+    [
+     -3464.2,
+     -8637.6,
+     "traffic",
+     null
+    ],
+    [
+     -3509.5,
+     -8734.9,
+     "traffic",
+     null
+    ],
+    [
+     -3245.7,
+     -8499,
+     "traffic",
+     null
+    ],
+    [
+     -3505.5,
+     -8782.8,
+     "traffic",
+     null
+    ],
+    [
+     -3214.1,
+     -8565.4,
+     "traffic",
+     null
+    ],
+    [
+     -3479.2,
+     -8815.9,
+     "traffic",
+     null
+    ],
+    [
+     -3448,
+     -8855.2,
+     "traffic",
+     null
+    ],
+    [
+     -3095,
+     -8540.8,
+     "traffic",
+     null
+    ],
+    [
+     -3263,
+     -8739.5,
+     "traffic",
+     null
+    ],
+    [
+     -3220.1,
+     -8768.2,
+     "traffic",
+     null
+    ],
+    [
+     -3167.9,
+     -8760.2,
+     "traffic",
+     null
+    ],
+    [
+     -3184.8,
+     -8821.5,
+     "traffic",
+     null
+    ],
+    [
+     -2846,
+     -8558.5,
+     "traffic",
+     null
+    ],
+    [
+     -3111.3,
+     -8846.8,
+     "traffic",
+     null
+    ],
+    [
+     -3132,
+     -8922.4,
+     "traffic",
+     null
+    ],
+    [
+     -2689.9,
+     -8562.3,
+     "traffic",
+     null
+    ],
+    [
+     -4073.6,
+     -8555,
+     "traffic",
+     null
+    ],
+    [
+     -4084.5,
+     -8479.9,
+     "traffic",
+     null
+    ],
+    [
+     -3545.2,
+     -8816.5,
+     "traffic",
+     null
+    ],
+    [
+     -3465,
+     -8830,
+     "traffic",
+     null
+    ],
+    [
+     -3441.5,
+     -8787.5,
+     "traffic",
+     null
+    ],
+    [
+     -3329.5,
+     -8843,
+     "traffic",
+     null
+    ],
+    [
+     -3394.4,
+     -8680.2,
+     "traffic",
+     null
+    ],
+    [
+     -3198.5,
+     -8832.5,
+     "traffic",
+     null
+    ],
+    [
+     -3088.1,
+     -8630.4,
+     "traffic",
+     null
+    ],
+    [
+     -3044.9,
+     -8605.3,
+     "traffic",
+     null
+    ],
+    [
+     -2917,
+     -8625.7,
+     "traffic",
+     null
+    ],
+    [
+     -2946.4,
+     -8520.1,
+     "traffic",
+     null
+    ],
+    [
+     -2666,
+     -8631.5,
+     "traffic",
+     null
+    ],
+    [
+     -163.8,
+     615,
+     "prop",
+     null
+    ],
+    [
+     -165.8,
+     615,
+     "prop",
+     null
+    ],
+    [
+     -169.4,
+     614.2,
+     "prop",
+     null
+    ],
+    [
+     -170,
+     612.3,
+     "prop",
+     null
+    ],
+    [
+     -171.8,
+     611.9,
+     "prop",
+     null
+    ],
+    [
+     -173,
+     613.3,
+     "prop",
+     null
+    ],
+    [
+     -174.2,
+     612.5,
+     "prop",
+     null
+    ],
+    [
+     -177.6,
+     607.3,
+     "item",
+     null
+    ],
+    [
+     -183.7,
+     596,
+     "item",
+     null
+    ],
+    [
+     -188.9,
+     602.1,
+     "item",
+     null
+    ],
+    [
+     -193,
+     609.4,
+     "prop",
+     null
+    ],
+    [
+     -161.2,
+     661.2,
+     "prop",
+     null
+    ],
+    [
+     -203.7,
+     615.8,
+     "item",
+     null
+    ],
+    [
+     -190,
+     664.6,
+     "prop",
+     null
+    ],
+    [
+     -192.2,
+     663.8,
+     "prop",
+     null
+    ],
+    [
+     -189,
+     666.6,
+     "prop",
+     null
+    ],
+    [
+     -191.6,
+     666,
+     "prop",
+     null
+    ],
+    [
+     -194.4,
+     664.4,
+     "prop",
+     null
+    ],
+    [
+     -87.5,
+     602.9,
+     "prop",
+     null
+    ],
+    [
+     -202.6,
+     660.4,
+     "prop",
+     null
+    ],
+    [
+     -82.2,
+     607.6,
+     "prop",
+     null
+    ],
+    [
+     -78.9,
+     609.7,
+     "prop",
+     null
+    ],
+    [
+     -73.4,
+     614,
+     "prop",
+     null
+    ],
+    [
+     -96.9,
+     706.9,
+     "prop",
+     null
+    ],
+    [
+     -93.2,
+     706.1,
+     "prop",
+     null
+    ],
+    [
+     -96.2,
+     711.9,
+     "prop",
+     null
+    ],
+    [
+     -91,
+     708.9,
+     "prop",
+     null
+    ],
+    [
+     -183.6,
+     732.8,
+     "prop",
+     null
+    ],
+    [
+     -184.2,
+     733.4,
+     "prop",
+     null
+    ],
+    [
+     -185.4,
+     734.6,
+     "prop",
+     null
+    ],
+    [
+     -184.6,
+     735.6,
+     "prop",
+     null
+    ],
+    [
+     -188.6,
+     740.2,
+     "prop",
+     null
+    ],
+    [
+     -88.9,
+     472.4,
+     "billboard",
+     null
+    ],
+    [
+     -55.1,
+     755.5,
+     "item",
+     null
+    ],
+    [
+     -52.5,
+     757.9,
+     "item",
+     null
+    ],
+    [
+     -23,
+     746.1,
+     "item",
+     null
+    ],
+    [
+     176,
+     699.5,
+     "billboard",
+     null
+    ],
+    [
+     282.1,
+     515.4,
+     "prop",
+     null
+    ],
+    [
+     286.5,
+     503.1,
+     "prop",
+     null
+    ],
+    [
+     292.5,
+     497,
+     "prop",
+     null
+    ],
+    [
+     376.6,
+     238,
+     "prop",
+     null
+    ],
+    [
+     379.2,
+     233.6,
+     "prop",
+     null
+    ],
+    [
+     438.5,
+     100.4,
+     "prop",
+     null
+    ],
+    [
+     442.1,
+     91.8,
+     "prop",
+     null
+    ],
+    [
+     443.9,
+     87.6,
+     "prop",
+     null
+    ],
+    [
+     525.5,
+     -95.6,
+     "prop",
+     null
+    ],
+    [
+     527.4,
+     -100.1,
+     "prop",
+     null
+    ],
+    [
+     563.9,
+     -137.5,
+     "prop",
+     null
+    ],
+    [
+     581,
+     -153.9,
+     "prop",
+     null
+    ],
+    [
+     615.8,
+     -290.6,
+     "prop",
+     null
+    ],
+    [
+     648.5,
+     -300.1,
+     "prop",
+     null
+    ],
+    [
+     655.8,
+     -383.1,
+     "prop",
+     null
+    ],
+    [
+     657.8,
+     -387.3,
+     "prop",
+     null
+    ],
+    [
+     659.9,
+     -391.6,
+     "prop",
+     null
+    ],
+    [
+     660.6,
+     -396.5,
+     "prop",
+     null
+    ],
+    [
+     697.8,
+     -417.8,
+     "prop",
+     null
+    ],
+    [
+     706.5,
+     -426.3,
+     "prop",
+     null
+    ],
+    [
+     705.4,
+     -428.2,
+     "prop",
+     null
+    ],
+    [
+     707.1,
+     -427.8,
+     "prop",
+     null
+    ],
+    [
+     706.1,
+     -429.5,
+     "prop",
+     null
+    ],
+    [
+     707.2,
+     -429.1,
+     "prop",
+     null
+    ],
+    [
+     706.2,
+     -430.8,
+     "prop",
+     null
+    ],
+    [
+     707.7,
+     -430.3,
+     "prop",
+     null
+    ],
+    [
+     709,
+     -435.2,
+     "prop",
+     null
+    ],
+    [
+     705.3,
+     -444.5,
+     "prop",
+     null
+    ],
+    [
+     714.5,
+     -517.7,
+     "prop",
+     null
+    ],
+    [
+     719.7,
+     -525.3,
+     "prop",
+     null
+    ],
+    [
+     -1164.9,
+     -496.2,
+     "prop",
+     null
+    ],
+    [
+     809.3,
+     -728.1,
+     "prop",
+     null
+    ],
+    [
+     811.6,
+     -732.6,
+     "prop",
+     null
+    ],
+    [
+     850.8,
+     -751.1,
+     "prop",
+     null
+    ],
+    [
+     851.7,
+     -751.5,
+     "prop",
+     null
+    ],
+    [
+     865.4,
+     -778.7,
+     "prop",
+     null
+    ],
+    [
+     865.5,
+     -778.7,
+     "prop",
+     null
+    ],
+    [
+     865.5,
+     -778.7,
+     "prop",
+     null
+    ],
+    [
+     -1010.1,
+     -1663.3,
+     "item",
+     null
+    ],
+    [
+     -698.4,
+     -2345.4,
+     "item",
+     null
+    ],
+    [
+     -645.7,
+     -2357.5,
+     "item",
+     null
+    ],
+    [
+     -662.7,
+     -2359.1,
+     "item",
+     null
+    ],
+    [
+     564.9,
+     -154.6,
+     "prop",
+     null
+    ],
+    [
+     412,
+     197.7,
+     "prop",
+     null
+    ],
+    [
+     940,
+     -2593,
+     "house",
+     null
+    ],
+    [
+     942.4,
+     -2577.2,
+     "outbuilding",
+     null
+    ],
+    [
+     932,
+     -2592.6,
+     "car",
+     null
+    ],
+    [
+     959.6,
+     -2606.4,
+     "house",
+     null
+    ],
+    [
+     961,
+     -2588,
+     "outbuilding",
+     null
+    ],
+    [
+     925.7,
+     -2615.8,
+     "house",
+     null
+    ],
+    [
+     989.3,
+     -2620.3,
+     "house",
+     null
+    ],
+    [
+     980.7,
+     -2620.2,
+     "car",
+     null
+    ],
+    [
+     948.8,
+     -2628.4,
+     "house",
+     null
+    ],
+    [
+     977.8,
+     -2643.7,
+     "house",
+     null
+    ],
+    [
+     960.2,
+     -2650.4,
+     "outbuilding",
+     null
+    ],
+    [
+     973.1,
+     -2637.1,
+     "car",
+     null
+    ],
+    [
+     1060.9,
+     -2635.6,
+     "house",
+     null
+    ],
+    [
+     1061.4,
+     -2629.2,
+     "car",
+     null
+    ],
+    [
+     1008.8,
+     -2686.1,
+     "house",
+     null
+    ],
+    [
+     1001.1,
+     -2670.4,
+     "outbuilding",
+     null
+    ],
+    [
+     1006.1,
+     -2673.3,
+     "car",
+     null
+    ],
+    [
+     1115.8,
+     -2660.3,
+     "house",
+     null
+    ],
+    [
+     1107.7,
+     -2645.9,
+     "outbuilding",
+     null
+    ],
+    [
+     1114.5,
+     -2650.4,
+     "boat",
+     null
+    ],
+    [
+     1059.5,
+     -2676.3,
+     "house",
+     null
+    ],
+    [
+     1047.4,
+     -2681,
+     "outbuilding",
+     null
+    ],
+    [
+     1053,
+     -2671.4,
+     "car",
+     null
+    ],
+    [
+     1138.8,
+     -2655.5,
+     "house",
+     null
+    ],
+    [
+     1171.8,
+     -2650.9,
+     "house",
+     null
+    ],
+    [
+     1030.2,
+     -2698.4,
+     "house",
+     null
+    ],
+    [
+     1033.2,
+     -2692.6,
+     "car",
+     null
+    ],
+    [
+     975.6,
+     -2734.2,
+     "house",
+     null
+    ],
+    [
+     959.6,
+     -2730.5,
+     "outbuilding",
+     null
+    ],
+    [
+     974,
+     -2741.4,
+     "car",
+     null
+    ],
+    [
+     1230.6,
+     -2649.2,
+     "house",
+     null
+    ],
+    [
+     1230.4,
+     -2640.8,
+     "car",
+     null
+    ],
+    [
+     959.1,
+     -2751.6,
+     "house",
+     null
+    ],
+    [
+     956.4,
+     -2758,
+     "car",
+     null
+    ],
+    [
+     944.3,
+     -2765.9,
+     "house",
+     null
+    ],
+    [
+     940.5,
+     -2749.9,
+     "outbuilding",
+     null
+    ],
+    [
+     941,
+     -2772.1,
+     "car",
+     null
+    ],
+    [
+     939.4,
+     -2759.2,
+     "boat",
+     null
+    ],
+    [
+     1258.6,
+     -2647.5,
+     "house",
+     null
+    ],
+    [
+     1253.6,
+     -2647.6,
+     "car",
+     null
+    ],
+    [
+     1119.3,
+     -2699.8,
+     "house",
+     null
+    ],
+    [
+     1126.2,
+     -2699.7,
+     "car",
+     null
+    ],
+    [
+     995.6,
+     -2749.9,
+     "house",
+     null
+    ],
+    [
+     999.3,
+     -2741.4,
+     "car",
+     null
+    ],
+    [
+     1201.9,
+     -2689.4,
+     "house",
+     null
+    ],
+    [
+     1192.5,
+     -2693.2,
+     "car",
+     null
+    ],
+    [
+     977.5,
+     -2770,
+     "house",
+     null
+    ],
+    [
+     1237.9,
+     -2695.4,
+     "house",
+     null
+    ],
+    [
+     1230.3,
+     -2677,
+     "outbuilding",
+     null
+    ],
+    [
+     1231.3,
+     -2697.8,
+     "car",
+     null
+    ],
+    [
+     1171.2,
+     -2710.2,
+     "house",
+     null
+    ],
+    [
+     1165.3,
+     -2718.5,
+     "car",
+     null
+    ],
+    [
+     782.9,
+     -2849.1,
+     "item",
+     null
+    ],
+    [
+     810,
+     -2842.9,
+     "car",
+     null
+    ],
+    [
+     813.6,
+     -2841.9,
+     "item",
+     null
+    ],
+    [
+     819,
+     -2855.8,
+     "car",
+     null
+    ],
+    [
+     1199.1,
+     -2715.4,
+     "house",
+     null
+    ],
+    [
+     1198.1,
+     -2724.4,
+     "car",
+     null
+    ],
+    [
+     884.3,
+     -2837.3,
+     "house",
+     null
+    ],
+    [
+     872.7,
+     -2818.7,
+     "outbuilding",
+     null
+    ],
+    [
+     874.5,
+     -2824.5,
+     "car",
+     null
+    ],
+    [
+     1295.8,
+     -2696.9,
+     "house",
+     null
+    ],
+    [
+     1300.6,
+     -2687.7,
+     "car",
+     null
+    ],
+    [
+     1261.6,
+     -2751.6,
+     "house",
+     null
+    ],
+    [
+     1272,
+     -2716.3,
+     "outbuilding",
+     null
+    ],
+    [
+     1259.2,
+     -2744.5,
+     "car",
+     null
+    ],
+    [
+     1266.6,
+     -2759.2,
+     "boat",
+     null
+    ],
+    [
+     1297.9,
+     -2744.5,
+     "house",
+     null
+    ],
+    [
+     1302.8,
+     -2737,
+     "car",
+     null
+    ],
+    [
+     -2739.2,
+     -2748.5,
+     "item",
+     null
+    ],
+    [
+     576.8,
+     126.1,
+     "aircraft",
+     null
+    ],
+    [
+     -18.4,
+     709.2,
+     "aircraft",
+     null
+    ],
+    [
+     -27.5,
+     701.4,
+     "aircraft",
+     null
+    ],
+    [
+     -75.2,
+     728.8,
+     "aircraft",
+     null
+    ],
+    [
+     -71.9,
+     714.4,
+     "aircraft",
+     null
+    ],
+    [
+     -85.7,
+     719.6,
+     "aircraft",
+     null
+    ],
+    [
+     2895.1,
+     -2757.9,
+     "item",
+     null
+    ],
+    [
+     2960.9,
+     -2730.8,
+     "item",
+     null
+    ],
+    [
+     2963,
+     -2821.2,
+     "item",
+     null
+    ],
+    [
+     2983.3,
+     -2837.3,
+     "car",
+     null
+    ],
+    [
+     3009.7,
+     -2802.5,
+     "item",
+     null
+    ],
+    [
+     3034.8,
+     -2818,
+     "car",
+     null
+    ],
+    [
+     3000.6,
+     -2830.9,
+     "car",
+     null
+    ],
+    [
+     3092.3,
+     -2738.4,
+     "item",
+     null
+    ],
+    [
+     3128.6,
+     -2775.5,
+     "item",
+     null
+    ],
+    [
+     3143.4,
+     -2788.6,
+     "car",
+     null
+    ],
+    [
+     3121.6,
+     -2793.7,
+     "car",
+     null
+    ],
+    [
+     -2602.6,
+     -4048.2,
+     "item",
+     null
+    ],
+    [
+     -2627.3,
+     -4088.7,
+     "item",
+     null
+    ],
+    [
+     -297.2,
+     643.2,
+     "mast",
+     null
+    ],
+    [
+     -731.8,
+     -2232,
+     "mast",
+     null
+    ],
+    [
+     -3364.1,
+     -8667.9,
+     "mast",
+     null
+    ],
+    [
+     -4089.6,
+     -8185.6,
+     "mast",
+     null
+    ],
+    [
+     -2806.2,
+     -8196.5,
+     "mast",
+     null
+    ],
+    [
+     -2027.5,
+     -8314.3,
+     "mast",
+     null
+    ],
+    [
+     189.7,
+     -7996.1,
+     "mast",
+     null
+    ],
+    [
+     -1387.5,
+     -7975.3,
+     "mast",
+     null
+    ],
+    [
+     661.7,
+     -2752.5,
+     "mast",
+     null
+    ],
+    [
+     -1012,
+     -1519.3,
+     "mast",
+     null
+    ],
+    [
+     -4725.8,
+     -23291,
+     "mast",
+     null
+    ],
+    [
+     2845.6,
+     -15990.8,
+     "mast",
+     null
+    ],
+    [
+     2344.6,
+     -17164.4,
+     "mast",
+     null
+    ],
+    [
+     9001.5,
+     -5831,
+     "mast",
+     null
+    ],
+    [
+     -848.8,
+     -8712.2,
+     "mast",
+     null
+    ],
+    [
+     4666.2,
+     -20032.8,
+     "mast",
+     null
+    ],
+    [
+     -4896.8,
+     -13606.6,
+     "mast",
+     null
+    ],
+    [
+     481.8,
+     -9124.8,
+     "mast",
+     null
+    ],
+    [
+     6311.9,
+     -5553.7,
+     "mast",
+     null
+    ],
+    [
+     2693.8,
+     -5496.1,
+     "mast",
+     null
+    ],
+    [
+     -8302.3,
+     -19267,
+     "mast",
+     null
+    ],
+    [
+     4902.4,
+     -7568.9,
+     "mast",
+     null
+    ],
+    [
+     3.9,
+     -16086.4,
+     "mast",
+     null
+    ],
+    [
+     908.1,
+     -2440,
+     "mast",
+     null
+    ],
+    [
+     -3549.2,
+     -8313.5,
+     "mast",
+     null
+    ],
+    [
+     -2635,
+     -8481.3,
+     "mast",
+     null
+    ],
+    [
+     -3045.9,
+     -7543.8,
+     "mast",
+     null
+    ],
+    [
+     -2613.1,
+     -8680.2,
+     "car",
+     null
+    ],
+    [
+     -2899.8,
+     -8561.3,
+     "car",
+     null
+    ],
+    [
+     -2971.9,
+     -8485.1,
+     "car",
+     null
+    ],
+    [
+     -3006.8,
+     -8448.2,
+     "car",
+     null
+    ],
+    [
+     -2977.1,
+     -8558.4,
+     "car",
+     null
+    ],
+    [
+     -3140.2,
+     -8507.2,
+     "car",
+     null
+    ],
+    [
+     -2958.9,
+     -8757.1,
+     "car",
+     null
+    ],
+    [
+     -3025.2,
+     -8700.5,
+     "car",
+     null
+    ],
+    [
+     -3170.4,
+     -8548.6,
+     "car",
+     null
+    ],
+    [
+     -3211.1,
+     -8492.8,
+     "car",
+     null
+    ],
+    [
+     -3123.7,
+     -8905.3,
+     "car",
+     null
+    ],
+    [
+     -3187.7,
+     -8847.9,
+     "car",
+     null
+    ],
+    [
+     -3433.3,
+     -8642.8,
+     "car",
+     null
+    ],
+    [
+     -3217.8,
+     -8966.6,
+     "car",
+     null
+    ],
+    [
+     -3269.8,
+     -8910.9,
+     "car",
+     null
+    ],
+    [
+     -3302.4,
+     -8876,
+     "car",
+     null
+    ],
+    [
+     -3341.7,
+     -8834,
+     "car",
+     null
+    ],
+    [
+     -3444.2,
+     -8711.9,
+     "car",
+     null
+    ],
+    [
+     -3310.6,
+     -8920,
+     "car",
+     null
+    ],
+    [
+     -3427.8,
+     -8794.4,
+     "car",
+     null
+    ],
+    [
+     -3446.3,
+     -8774.4,
+     "car",
+     null
+    ],
+    [
+     -3322.9,
+     -8974.8,
+     "car",
+     null
+    ],
+    [
+     -3345.2,
+     -8950.9,
+     "car",
+     null
+    ],
+    [
+     -3501,
+     -8795.4,
+     "car",
+     null
+    ],
+    [
+     -3427.6,
+     -8932.3,
+     "car",
+     null
+    ],
+    [
+     -3460,
+     -8898.4,
+     "car",
+     null
+    ],
+    [
+     -3544.9,
+     -8809.2,
+     "car",
+     null
+    ],
+    [
+     -4143.3,
+     -8412.9,
+     "car",
+     null
+    ],
+    [
+     -4056.3,
+     -8564.2,
+     "car",
+     null
+    ],
+    [
+     -4099.4,
+     -8532.5,
+     "car",
+     null
+    ],
+    [
+     -4126.9,
+     -8492.1,
+     "car",
+     null
+    ],
+    [
+     -3210,
+     -8935.3,
+     "car",
+     null
+    ],
+    [
+     -3170,
+     -8898,
+     "car",
+     null
+    ],
+    [
+     -2822.3,
+     -8532.9,
+     "car",
+     null
+    ],
+    [
+     -3240.7,
+     -8879.8,
+     "car",
+     null
+    ],
+    [
+     -3012.3,
+     -8674.6,
+     "car",
+     null
+    ],
+    [
+     -2981.6,
+     -8647.2,
+     "car",
+     null
+    ],
+    [
+     -2963.1,
+     -8618.4,
+     "car",
+     null
+    ],
+    [
+     -2937.1,
+     -8595.3,
+     "car",
+     null
+    ],
+    [
+     -3395.6,
+     -8982.6,
+     "car",
+     null
+    ],
+    [
+     -3177.3,
+     -8776.5,
+     "car",
+     null
+    ],
+    [
+     -3050.3,
+     -8656.5,
+     "car",
+     null
+    ],
+    [
+     -2903.5,
+     -8517.6,
+     "car",
+     null
+    ],
+    [
+     -3429,
+     -8983.8,
+     "car",
+     null
+    ],
+    [
+     -3390.2,
+     -8945.1,
+     "car",
+     null
+    ],
+    [
+     -3333.1,
+     -8876.3,
+     "car",
+     null
+    ],
+    [
+     -3176.5,
+     -8733.7,
+     "car",
+     null
+    ],
+    [
+     -3089.8,
+     -8635.3,
+     "car",
+     null
+    ],
+    [
+     -2970.4,
+     -8529.3,
+     "car",
+     null
+    ],
+    [
+     -3494.4,
+     -8954.6,
+     "car",
+     null
+    ],
+    [
+     -3463.5,
+     -8925.1,
+     "car",
+     null
+    ],
+    [
+     -3442.7,
+     -8905.4,
+     "car",
+     null
+    ],
+    [
+     -3195.2,
+     -8684.2,
+     "car",
+     null
+    ],
+    [
+     -3126.3,
+     -8618.9,
+     "car",
+     null
+    ],
+    [
+     -3555.7,
+     -8895.9,
+     "car",
+     null
+    ],
+    [
+     -3535.2,
+     -8877.2,
+     "car",
+     null
+    ],
+    [
+     -3489.1,
+     -8833.9,
+     "car",
+     null
+    ],
+    [
+     -3464.6,
+     -8811.2,
+     "car",
+     null
+    ],
+    [
+     -3235.9,
+     -8593.1,
+     "car",
+     null
+    ],
+    [
+     -3167.8,
+     -8529.9,
+     "car",
+     null
+    ],
+    [
+     -3560.2,
+     -8842.6,
+     "car",
+     null
+    ],
+    [
+     -3299.9,
+     -8556.8,
+     "car",
+     null
+    ],
+    [
+     -3215,
+     -8477.6,
+     "car",
+     null
+    ],
+    [
+     -3508.4,
+     -8730.2,
+     "car",
+     null
+    ],
+    [
+     -3474.3,
+     -8698.5,
+     "car",
+     null
+    ],
+    [
+     -3646.8,
+     -8817.2,
+     "car",
+     null
+    ],
+    [
+     -3585.9,
+     -8760.2,
+     "car",
+     null
+    ],
+    [
+     -3573.1,
+     -8734.9,
+     "car",
+     null
+    ],
+    [
+     -3663.7,
+     -8779.4,
+     "car",
+     null
+    ],
+    [
+     -3474.1,
+     -8574.1,
+     "car",
+     null
+    ],
+    [
+     -3378,
+     -8343.8,
+     "car",
+     null
+    ],
+    [
+     -3691.6,
+     -8621.2,
+     "car",
+     null
+    ],
+    [
+     -3931.8,
+     -8558.4,
+     "car",
+     null
+    ],
+    [
+     -4006.7,
+     -8539.3,
+     "car",
+     null
+    ],
+    [
+     -4008.9,
+     -8435.3,
+     "car",
+     null
+    ],
+    [
+     -4197.1,
+     -8279.8,
+     "car",
+     null
+    ],
+    [
+     -4173,
+     -8257.2,
+     "car",
+     null
+    ],
+    [
+     -4105.1,
+     -8342.7,
+     "car",
+     null
+    ],
+    [
+     -4137.6,
+     -8330.7,
+     "car",
+     null
+    ],
+    [
+     -4017.8,
+     -8475.9,
+     "car",
+     null
+    ],
+    [
+     -3935.7,
+     -8512.4,
+     "car",
+     null
+    ],
+    [
+     -3746.2,
+     -8635.5,
+     "car",
+     null
+    ],
+    [
+     -3709.7,
+     -8694.7,
+     "car",
+     null
+    ],
+    [
+     -3680.7,
+     -8737.3,
+     "car",
+     null
+    ],
+    [
+     -3652.1,
+     -8781.4,
+     "car",
+     null
+    ],
+    [
+     -3622.3,
+     -8805.6,
+     "car",
+     null
+    ],
+    [
+     -3506.7,
+     -8958.6,
+     "car",
+     null
+    ],
+    [
+     -3457.5,
+     -8430.8,
+     "car",
+     null
+    ],
+    [
+     -3989.5,
+     -8275.6,
+     "car",
+     null
+    ],
+    [
+     -3508.5,
+     -8515.3,
+     "car",
+     null
+    ],
+    [
+     -3549.3,
+     -8473,
+     "car",
+     null
+    ],
+    [
+     -3684.1,
+     -8424.2,
+     "car",
+     null
+    ],
+    [
+     -3852.7,
+     -8359.6,
+     "car",
+     null
+    ],
+    [
+     -3875.1,
+     -8333.8,
+     "car",
+     null
+    ],
+    [
+     -3337.5,
+     -8402.5,
+     "car",
+     null
+    ],
+    [
+     -3301.5,
+     -8359.9,
+     "car",
+     null
+    ],
+    [
+     -3209.8,
+     -8602.8,
+     "car",
+     null
+    ],
+    [
+     -3339.4,
+     -8454.7,
+     "car",
+     null
+    ],
+    [
+     -4015.5,
+     -8313.4,
+     "car",
+     null
+    ],
+    [
+     -3474.6,
+     -8498.4,
+     "car",
+     null
+    ],
+    [
+     -3150.5,
+     -8036.7,
+     "car",
+     null
+    ],
+    [
+     -3073.7,
+     -8018.7,
+     "car",
+     null
+    ],
+    [
+     -4203,
+     -8380.4,
+     "car",
+     null
+    ],
+    [
+     -4247.9,
+     -8317.7,
+     "car",
+     null
+    ],
+    [
+     -4328.1,
+     -8136.7,
+     "car",
+     null
+    ],
+    [
+     -3102.1,
+     -7946.1,
+     "car",
+     null
+    ],
+    [
+     -3011.8,
+     -7920.1,
+     "car",
+     null
+    ],
+    [
+     -3010.3,
+     -7955.6,
+     "car",
+     null
+    ],
+    [
+     -3043.3,
+     -8890.8,
+     "car",
+     null
+    ],
+    [
+     -3026.1,
+     -8871.4,
+     "car",
+     null
+    ],
+    [
+     -2652.6,
+     -8592.7,
+     "car",
+     null
+    ],
+    [
+     -2598.3,
+     -8579.2,
+     "car",
+     null
+    ],
+    [
+     1005.1,
+     -2638,
+     "car",
+     null
+    ],
+    [
+     1084.6,
+     -2673.5,
+     "car",
+     null
+    ],
+    [
+     1158.9,
+     -2695.4,
+     "car",
+     null
+    ],
+    [
+     1217.5,
+     -2706.7,
+     "car",
+     null
+    ],
+    [
+     1254.4,
+     -2706,
+     "car",
+     null
+    ],
+    [
+     1337.5,
+     -2710.9,
+     "car",
+     null
+    ],
+    [
+     1274.5,
+     -2658,
+     "car",
+     null
+    ],
+    [
+     -4406,
+     -23208.9,
+     "car",
+     null
+    ],
+    [
+     -4548.7,
+     -23185.6,
+     "car",
+     null
+    ],
+    [
+     -174.7,
+     -5780.2,
+     "item",
+     null
+    ],
+    [
+     -193.6,
+     -5804.9,
+     "prop",
+     null
+    ],
+    [
+     -185.8,
+     -5803.9,
+     "prop",
+     null
+    ],
+    [
+     2752.9,
+     -5565.3,
+     "item",
+     null
+    ],
+    [
+     189,
+     -7679.7,
+     "billboard",
+     null
+    ],
+    [
+     3143.2,
+     -6266.8,
+     "prop",
+     null
+    ],
+    [
+     3373.5,
+     -6297.2,
+     "prop",
+     null
+    ],
+    [
+     3402.1,
+     -6273.6,
+     "prop",
+     null
+    ],
+    [
+     262.4,
+     -7759.8,
+     "item",
+     null
+    ],
+    [
+     3405.2,
+     -6275.5,
+     "prop",
+     null
+    ],
+    [
+     3404.1,
+     -6271.1,
+     "prop",
+     null
+    ],
+    [
+     3400.5,
+     -6273.2,
+     "prop",
+     null
+    ],
+    [
+     3400.3,
+     -6271,
+     "prop",
+     null
+    ],
+    [
+     3399.1,
+     -6270.7,
+     "prop",
+     null
+    ],
+    [
+     3398.8,
+     -6269.6,
+     "prop",
+     null
+    ],
+    [
+     3400.5,
+     -6267.5,
+     "prop",
+     null
+    ],
+    [
+     322.2,
+     -7755.3,
+     "billboard",
+     null
+    ],
+    [
+     3412.5,
+     -6282.3,
+     "item",
+     null
+    ],
+    [
+     279.6,
+     -7814.3,
+     "item",
+     null
+    ],
+    [
+     303,
+     -7814,
+     "prop",
+     null
+    ],
+    [
+     295,
+     -7816,
+     "prop",
+     null
+    ],
+    [
+     284.7,
+     -7817.8,
+     "prop",
+     null
+    ],
+    [
+     284.4,
+     -7819.3,
+     "prop",
+     null
+    ],
+    [
+     280.3,
+     -7819.9,
+     "prop",
+     null
+    ],
+    [
+     283.2,
+     -7819.9,
+     "prop",
+     null
+    ],
+    [
+     278.1,
+     -7820.8,
+     "prop",
+     null
+    ],
+    [
+     286,
+     -7820,
+     "prop",
+     null
+    ],
+    [
+     282.1,
+     -7820.6,
+     "prop",
+     null
+    ],
+    [
+     300,
+     -7820,
+     "prop",
+     null
+    ],
+    [
+     286.4,
+     -7822.7,
+     "prop",
+     null
+    ],
+    [
+     281,
+     -7823.5,
+     "prop",
+     null
+    ],
+    [
+     285.2,
+     -7823.4,
+     "prop",
+     null
+    ],
+    [
+     284.1,
+     -7824,
+     "prop",
+     null
+    ],
+    [
+     287.7,
+     -7824.2,
+     "prop",
+     null
+    ],
+    [
+     282.1,
+     -7827.8,
+     "prop",
+     null
+    ],
+    [
+     288.4,
+     -7830.1,
+     "item",
+     null
+    ],
+    [
+     289.7,
+     -7838.5,
+     "item",
+     null
+    ],
+    [
+     292.7,
+     -7843.3,
+     "item",
+     null
+    ],
+    [
+     288,
+     -7846,
+     "prop",
+     null
+    ],
+    [
+     291,
+     -7848,
+     "prop",
+     null
+    ],
+    [
+     298.3,
+     -7850.5,
+     "item",
+     null
+    ],
+    [
+     316,
+     -7862.1,
+     "item",
+     null
+    ],
+    [
+     277,
+     -7868,
+     "item",
+     null
+    ],
+    [
+     321.6,
+     -7881.2,
+     "item",
+     null
+    ],
+    [
+     -1520,
+     -7924,
+     "item",
+     null
+    ],
+    [
+     -1565.1,
+     -7912.6,
+     "prop",
+     null
+    ],
+    [
+     -1516.3,
+     -7939.7,
+     "prop",
+     null
+    ],
+    [
+     -1528.4,
+     -7939.1,
+     "prop",
+     null
+    ],
+    [
+     -1531.5,
+     -7940.5,
+     "prop",
+     null
+    ],
+    [
+     -1536.8,
+     -7938.9,
+     "prop",
+     null
+    ],
+    [
+     -1511,
+     -7950,
+     "prop",
+     null
+    ],
+    [
+     -1541,
+     -7940,
+     "prop",
+     null
+    ],
+    [
+     -1543.5,
+     -7939.9,
+     "prop",
+     null
+    ],
+    [
+     -1518.5,
+     -7952.1,
+     "prop",
+     null
+    ],
+    [
+     -1569.2,
+     -7932,
+     "aircraft",
+     null
+    ],
+    [
+     -1545,
+     -7943,
+     "prop",
+     null
+    ],
+    [
+     -1524.1,
+     -7952.3,
+     "prop",
+     null
+    ],
+    [
+     -1557,
+     -7939.9,
+     "item",
+     null
+    ],
+    [
+     -1566.5,
+     -7944.1,
+     "prop",
+     null
+    ],
+    [
+     -1557.1,
+     -7950.4,
+     "item",
+     null
+    ],
+    [
+     -1521.3,
+     -7966.3,
+     "item",
+     null
+    ],
+    [
+     -1526.9,
+     -7952.3,
+     "car",
+     null
+    ],
+    [
+     -1539.9,
+     -7959.3,
+     "item",
+     null
+    ],
+    [
+     -1566,
+     -7948,
+     "prop",
+     null
+    ],
+    [
+     -1565.7,
+     -7948.5,
+     "prop",
+     null
+    ],
+    [
+     -1174.3,
+     -8269.7,
+     "item",
+     null
+    ],
+    [
+     -1176.1,
+     -8285.7,
+     "car",
+     null
+    ],
+    [
+     -1149.8,
+     -8283.5,
+     "item",
+     null
+    ],
+    [
+     -1157.7,
+     -8298.8,
+     "car",
+     null
+    ],
+    [
+     -1160.1,
+     -8297.3,
+     "car",
+     null
+    ],
+    [
+     -1162.4,
+     -8295.8,
+     "car",
+     null
+    ],
+    [
+     -1164.8,
+     -8294.4,
+     "car",
+     null
+    ],
+    [
+     -1144.9,
+     -8299.6,
+     "prop",
+     null
+    ],
+    [
+     -1146.6,
+     -8303.4,
+     "prop",
+     null
+    ],
+    [
+     -1145.7,
+     -8307.3,
+     "prop",
+     null
+    ],
+    [
+     -1149.6,
+     -8306.5,
+     "prop",
+     null
+    ],
+    [
+     -1147.6,
+     -8309.8,
+     "prop",
+     null
+    ],
+    [
+     -1211.9,
+     -8300.9,
+     "prop",
+     null
+    ],
+    [
+     -1208.2,
+     -8303.2,
+     "prop",
+     null
+    ],
+    [
+     -1210.5,
+     -8305.1,
+     "prop",
+     null
+    ],
+    [
+     -1207.9,
+     -8306.3,
+     "prop",
+     null
+    ],
+    [
+     -1214.5,
+     -8306.4,
+     "prop",
+     null
+    ],
+    [
+     -1207.6,
+     -8309.5,
+     "prop",
+     null
+    ],
+    [
+     -1250.7,
+     -8294.3,
+     "prop",
+     null
+    ],
+    [
+     -1245.6,
+     -8296.6,
+     "prop",
+     null
+    ],
+    [
+     -1221.8,
+     -8307.2,
+     "prop",
+     null
+    ],
+    [
+     -1216.7,
+     -8309.2,
+     "prop",
+     null
+    ],
+    [
+     -1214.6,
+     -8311.1,
+     "prop",
+     null
+    ],
+    [
+     -1216.1,
+     -8310.8,
+     "prop",
+     null
+    ],
+    [
+     -1219.7,
+     -8309.6,
+     "prop",
+     null
+    ],
+    [
+     -1216.8,
+     -8311,
+     "prop",
+     null
+    ],
+    [
+     -1215.4,
+     -8312.1,
+     "prop",
+     null
+    ],
+    [
+     -1245.5,
+     -8302.8,
+     "prop",
+     null
+    ],
+    [
+     -1213.3,
+     -8314.9,
+     "prop",
+     null
+    ],
+    [
+     -1209.4,
+     -8316.9,
+     "prop",
+     null
+    ],
+    [
+     -1223.5,
+     -8313.4,
+     "prop",
+     null
+    ],
+    [
+     -1227.9,
+     -8311.9,
+     "prop",
+     null
+    ],
+    [
+     -1220,
+     -8315.6,
+     "prop",
+     null
+    ],
+    [
+     -1230.2,
+     -8312.1,
+     "prop",
+     null
+    ],
+    [
+     -1217.4,
+     -8317.2,
+     "prop",
+     null
+    ],
+    [
+     -1216.1,
+     -8318,
+     "prop",
+     null
+    ],
+    [
+     -1229.6,
+     -8314.5,
+     "prop",
+     null
+    ],
+    [
+     -1218.5,
+     -8318.8,
+     "prop",
+     null
+    ],
+    [
+     -1221.3,
+     -8318.2,
+     "prop",
+     null
+    ],
+    [
+     -1219.6,
+     -8319.1,
+     "prop",
+     null
+    ],
+    [
+     -1225.9,
+     -8318,
+     "prop",
+     null
+    ],
+    [
+     -1228.3,
+     -8317.6,
+     "prop",
+     null
+    ],
+    [
+     -1286.6,
+     -8297,
+     "prop",
+     null
+    ],
+    [
+     -1226.6,
+     -8319.1,
+     "prop",
+     null
+    ],
+    [
+     -1222.8,
+     -8322.2,
+     "prop",
+     null
+    ],
+    [
+     -1230.8,
+     -8320.6,
+     "prop",
+     null
+    ],
+    [
+     -1225.1,
+     -8322.8,
+     "prop",
+     null
+    ],
+    [
+     -1244.4,
+     -8317.5,
+     "prop",
+     null
+    ],
+    [
+     -1259.4,
+     -8314.9,
+     "prop",
+     null
+    ],
+    [
+     -1261.3,
+     -8319.2,
+     "prop",
+     null
+    ],
+    [
+     -1247.5,
+     -8327.3,
+     "prop",
+     null
+    ],
+    [
+     -1247.8,
+     -8328.8,
+     "prop",
+     null
+    ],
+    [
+     -1246.9,
+     -8333.5,
+     "prop",
+     null
+    ],
+    [
+     -1256.6,
+     -8332.6,
+     "item",
+     null
+    ],
+    [
+     -1255.5,
+     -8314.5,
+     "car",
+     null
+    ],
+    [
+     -1250.1,
+     -8316.1,
+     "car",
+     null
+    ],
+    [
+     -1397.9,
+     -8301.5,
+     "prop",
+     null
+    ],
+    [
+     -1249,
+     -8385.3,
+     "item",
+     null
+    ],
+    [
+     -1504.2,
+     -8298.3,
+     "prop",
+     null
+    ],
+    [
+     -1426.5,
+     -8346,
+     "item",
+     null
+    ],
+    [
+     -1390.8,
+     -8371.9,
+     "item",
+     null
+    ],
+    [
+     -1445.7,
+     -8363.3,
+     "item",
+     null
+    ],
+    [
+     -1403,
+     -8385,
+     "item",
+     null
+    ],
+    [
+     -1262.5,
+     -8442.4,
+     "item",
+     null
+    ],
+    [
+     -2686,
+     -7746,
+     "prop",
+     null
+    ],
+    [
+     -2702,
+     -7733,
+     "prop",
+     null
+    ],
+    [
+     -2654.5,
+     -7778.5,
+     "item",
+     null
+    ],
+    [
+     -2659.5,
+     -7796.4,
+     "car",
+     null
+    ],
+    [
+     -2676,
+     -7768,
+     "prop",
+     null
+    ],
+    [
+     -1630.1,
+     -8323.5,
+     "prop",
+     null
+    ],
+    [
+     -2664.5,
+     -7799.6,
+     "prop",
+     null
+    ],
+    [
+     -2690,
+     -7762,
+     "prop",
+     null
+    ],
+    [
+     -2807.4,
+     -7794.1,
+     "prop",
+     null
+    ],
+    [
+     -2689.8,
+     -7870.9,
+     "prop",
+     null
+    ],
+    [
+     -2789.9,
+     -7850.2,
+     "prop",
+     null
+    ],
+    [
+     -1725.7,
+     -8348.6,
+     "prop",
+     null
+    ],
+    [
+     -2819.4,
+     -7864.1,
+     "prop",
+     null
+    ],
+    [
+     -1447.8,
+     -8438.5,
+     "item",
+     null
+    ],
+    [
+     -2833.5,
+     -7964.3,
+     "prop",
+     null
+    ],
+    [
+     -2862.7,
+     -8023.5,
+     "prop",
+     null
+    ],
+    [
+     -2934.7,
+     -8019.5,
+     "prop",
+     null
+    ]
+   ]
+  }
+ ],
+ "stills": [
+  {
+   "leg": 1,
+   "moment": "depart",
+   "t": 5.52,
+   "ph": "TAXI",
+   "x": -151,
+   "z": 614.1,
+   "agl": 0,
+   "files": [
+    "L1_depart_chase.jpg",
+    "L1_depart_top.jpg"
+   ],
+   "topDist": 220,
+   "wall": 1797996437747
+  },
+  {
+   "leg": 1,
+   "moment": "uturn",
+   "t": 158.08,
+   "ph": "TAXI",
+   "x": 558.6,
+   "z": 954.8,
+   "agl": 0,
+   "files": [
+    "L1_uturn_chase.jpg",
+    "L1_uturn_top.jpg"
+   ],
+   "topDist": 200,
+   "wall": 1797996540980
+  },
+  {
+   "leg": 1,
+   "moment": "roll",
+   "t": 182.67,
+   "ph": "ROLL",
+   "x": 494,
+   "z": 912.4,
+   "agl": 0,
+   "files": [
+    "L1_roll_chase.jpg",
+    "L1_roll_top.jpg"
+   ],
+   "topDist": 220,
+   "wall": 1797996557604
+  },
+  {
+   "leg": 1,
+   "moment": "liftoff",
+   "t": 194.47,
+   "ph": "LIFTOFF",
+   "x": 404,
+   "z": 834.3,
+   "agl": 0.1,
+   "files": [
+    "L1_liftoff_chase.jpg",
+    "L1_liftoff_top.jpg"
+   ],
+   "topDist": 300,
+   "wall": 1797996564640
+  },
+  {
+   "leg": 1,
+   "moment": "final1k",
+   "t": 482.22,
+   "ph": "FINAL",
+   "x": 413.2,
+   "z": -2722.6,
+   "agl": 107.6,
+   "files": [
+    "L1_final1k_chase.jpg",
+    "L1_final1k_top.jpg"
+   ],
+   "topDist": 700,
+   "wall": 1797996708743
+  },
+  {
+   "leg": 1,
+   "moment": "final300",
+   "t": 518.18,
+   "ph": "FINAL",
+   "x": -259.3,
+   "z": -2544.8,
+   "agl": 53.1,
+   "files": [
+    "L1_final300_chase.jpg",
+    "L1_final300_top.jpg"
+   ],
+   "topDist": 350,
+   "wall": 1797996726752
+  },
+  {
+   "leg": 1,
+   "moment": "touchdown",
+   "t": 537.87,
+   "ph": "ROLLOUT",
+   "x": -624.9,
+   "z": -2446.9,
+   "agl": 0,
+   "files": [
+    "L1_touchdown_chase.jpg",
+    "L1_touchdown_top.jpg"
+   ],
+   "topDist": 250,
+   "wall": 1797996736984
+  },
+  {
+   "leg": 1,
+   "moment": "stop",
+   "t": 571.47,
+   "ph": "STOPPED",
+   "x": -968.2,
+   "z": -2354.9,
+   "agl": 0,
+   "files": [
+    "L1_stop_chase.jpg",
+    "L1_stop_top.jpg"
+   ],
+   "topDist": 250,
+   "wall": 1797996762634
+  }
+ ],
+ "rateLog": [
+  {
+   "wall": 1797996437213,
+   "t": 4.9,
+   "leg": 1,
+   "eff": 1.48,
+   "slow": true,
+   "dil": 0.7769840995720778,
+   "dropped": 1.2499999999999998,
+   "stepMs": 7.811938001984019,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996439628,
+   "t": 8.8,
+   "leg": 1,
+   "eff": 1.62,
+   "slow": false,
+   "dil": 0.8894523029781868,
+   "dropped": 1.7333333333333323,
+   "stepMs": 8.210389550544491,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996439873,
+   "t": 9.1,
+   "leg": 1,
+   "eff": 1.59,
+   "slow": true,
+   "dil": 0.8798478137873584,
+   "dropped": 1.783333333333332,
+   "stepMs": 8.599175632883675,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996440257,
+   "t": 9.8,
+   "leg": 1,
+   "eff": 1.6,
+   "slow": false,
+   "dil": 0.8490021846921153,
+   "dropped": 1.9666666666666655,
+   "stepMs": 7.452698175491625,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996440470,
+   "t": 10.1,
+   "leg": 1,
+   "eff": 1.58,
+   "slow": true,
+   "dil": 0.8677263929679216,
+   "dropped": 1.983333333333332,
+   "stepMs": 7.1370482928814925,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996440659,
+   "t": 10.5,
+   "leg": 1,
+   "eff": 1.71,
+   "slow": false,
+   "dil": 0.8841855618076816,
+   "dropped": 1.9999999999999987,
+   "stepMs": 7.442417838953253,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996447128,
+   "t": 21.5,
+   "leg": 1,
+   "eff": 1.57,
+   "slow": true,
+   "dil": 0.8455658453280339,
+   "dropped": 3.6499999999999932,
+   "stepMs": 9.843330337830324,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996451350,
+   "t": 27.4,
+   "leg": 1,
+   "eff": 1.79,
+   "slow": false,
+   "dil": 0.8819327258175695,
+   "dropped": 5.1666666666666545,
+   "stepMs": 5.824458460846924,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996456524,
+   "t": 36.2,
+   "leg": 1,
+   "eff": 1.58,
+   "slow": true,
+   "dil": 0.7167163393819356,
+   "dropped": 6.649999999999983,
+   "stepMs": 10.356295343428824,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996497536,
+   "t": 91,
+   "leg": 1,
+   "eff": 1.61,
+   "slow": false,
+   "dil": 0.8700711519086568,
+   "dropped": 30.333333333333456,
+   "stepMs": 6.485441614870349,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996511418,
+   "t": 115.1,
+   "leg": 1,
+   "eff": 1.56,
+   "slow": true,
+   "dil": 0.82096907273307,
+   "dropped": 33.43333333333339,
+   "stepMs": 7.263742179498686,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996512301,
+   "t": 116.7,
+   "leg": 1,
+   "eff": 1.61,
+   "slow": false,
+   "dil": 0.9061928560788285,
+   "dropped": 33.53333333333339,
+   "stepMs": 10.158209032883631,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996512831,
+   "t": 117.5,
+   "leg": 1,
+   "eff": 1.58,
+   "slow": true,
+   "dil": 0.8143929030261103,
+   "dropped": 33.83333333333337,
+   "stepMs": 9.666590545210436,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996538459,
+   "t": 154.2,
+   "leg": 1,
+   "eff": 1.61,
+   "slow": false,
+   "dil": 0.8338543477865908,
+   "dropped": 45.9666666666661,
+   "stepMs": 8.355034036502264,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996542527,
+   "t": 160.8,
+   "leg": 1,
+   "eff": 1.6,
+   "slow": true,
+   "dil": 0.8012016403793064,
+   "dropped": 47.24999999999936,
+   "stepMs": 8.022648220452412,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996542686,
+   "t": 161.1,
+   "leg": 1,
+   "eff": 1.62,
+   "slow": false,
+   "dil": 0.8163674676735218,
+   "dropped": 47.349999999999355,
+   "stepMs": 9.740611276186861,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996542878,
+   "t": 161.3,
+   "leg": 1,
+   "eff": 1.6,
+   "slow": true,
+   "dil": 0.7943914750415687,
+   "dropped": 47.41666666666602,
+   "stepMs": 9.56635759492231,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996543044,
+   "t": 161.6,
+   "leg": 1,
+   "eff": 1.62,
+   "slow": false,
+   "dil": 0.8184168280611789,
+   "dropped": 47.41666666666602,
+   "stepMs": 8.469084682587404,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996543244,
+   "t": 161.7,
+   "leg": 1,
+   "eff": 1.56,
+   "slow": true,
+   "dil": 0.8135268515587644,
+   "dropped": 47.499999999999346,
+   "stepMs": 11.280425424831723,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996550250,
+   "t": 171.6,
+   "leg": 1,
+   "eff": 1.6,
+   "slow": false,
+   "dil": 0.8594149318640065,
+   "dropped": 51.4333333333325,
+   "stepMs": 7.507526415176172,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996552741,
+   "t": 175.4,
+   "leg": 1,
+   "eff": 1.59,
+   "slow": true,
+   "dil": 0.8507528968067648,
+   "dropped": 52.23333333333246,
+   "stepMs": 7.066831823376851,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996552901,
+   "t": 175.7,
+   "leg": 1,
+   "eff": 1.6,
+   "slow": false,
+   "dil": 0.8673533515518582,
+   "dropped": 52.23333333333246,
+   "stepMs": 7.069108363807339,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996553274,
+   "t": 176.4,
+   "leg": 1,
+   "eff": 1.56,
+   "slow": true,
+   "dil": 0.9011551313160348,
+   "dropped": 52.23333333333246,
+   "stepMs": 7.717344607920826,
+   "ph": "TAXI"
+  },
+  {
+   "wall": 1797996560546,
+   "t": 187.2,
+   "leg": 1,
+   "eff": 1.66,
+   "slow": false,
+   "dil": 0.884172986221314,
+   "dropped": 54.56666666666567,
+   "stepMs": 7.295491779519972,
+   "ph": "ROLL"
+  },
+  {
+   "wall": 1797996713860,
+   "t": 491.8,
+   "leg": 1,
+   "eff": 1.59,
+   "slow": true,
+   "dil": 0.9956311627456569,
+   "dropped": 55.516666666665614,
+   "stepMs": 4.779641684241959,
+   "ph": "FINAL"
+  },
+  {
+   "wall": 1797996714026,
+   "t": 493.3,
+   "leg": 1,
+   "eff": 2.02,
+   "slow": false,
+   "dil": 1.0000724347417842,
+   "dropped": 55.516666666665614,
+   "stepMs": 6.480772049733941,
+   "ph": "FINAL"
+  },
+  {
+   "wall": 1797996738198,
+   "t": 539.8,
+   "leg": 1,
+   "eff": 1.41,
+   "slow": true,
+   "dil": 0.89786639466789,
+   "dropped": 56.73333333333221,
+   "stepMs": 8.037167021933147,
+   "ph": "ROLLOUT"
+  }
+ ],
+ "exceptions": [],
+ "fin": {
+  "damage": null,
+  "fuel": {
+   "kind": "fuel",
+   "kg0": 32.4,
+   "kg": 31.323013026348008,
+   "litres0": 45,
+   "litres": 43.50418475881668,
+   "frac": 0.9667596613070373,
+   "kWh": 0,
+   "soc": 1,
+   "burnKgH": 1.2962890482896843,
+   "drawKW": 0,
+   "starved": false,
+   "starvedAt": null,
+   "enduranceS": 86988.96849564197,
+   "vessels": [
+    {
+     "bay": "nose",
+     "litres0": 45,
+     "litres": 43.50418475881668
+    }
+   ]
+  },
+  "rec": {
+   "frames": 6276,
+   "err": null
+  },
+  "simw": {
+   "on": true,
+   "phase": "live",
+   "reason": null,
+   "mode": "realtime",
+   "flights": 1,
+   "inline": 0,
+   "stepsPosted": 0,
+   "lastStep": 34499,
+   "snaps": 23293,
+   "cmds": 36427,
+   "batches": 6308,
+   "strays": 0,
+   "wvSent": 6708,
+   "wvSeen": 6707,
+   "wvBad": 0,
+   "wvLagFrames": 0,
+   "wvMaxLag": 3,
+   "placeOk": true,
+   "placeDiff": null,
+   "initMs": 303.2000000178814,
+   "bootFetchMs": 3474.699999988079,
+   "bootBytes": 82827017,
+   "readyWaitFrames": 2,
+   "errors": [],
+   "lastError": null,
+   "physMs": 0.09999999403953552,
+   "host": null,
+   "premEdits": 0,
+   "prewarmed": true,
+   "worldMs": 7232.4000000059605,
+   "legs": 0,
+   "diverged": false,
+   "pre": [
+    "vendor/three.min.js",
+    "tools/_house_kit.js",
+    "tools/_house_gen.js",
+    "tools/_big_gen.js",
+    "tools/_shed_gen.js",
+    "tools/_hangar_gen.js",
+    "tools/_tower_gen.js",
+    "tools/_tram_gen.js",
+    "tools/_totem_gen.js",
+    "tools/_sport_gen.js",
+    "tools/_marine_gen.js",
+    "tools/_navaid_gen.js",
+    "tools/_meteo_gen.js"
+   ],
+   "cookedCells": 800,
+   "fetched": {
+    "asked": 811,
+    "failed": 0,
+    "retried": 0,
+    "gone": 0,
+    "left": 0
+   },
+   "crashed": false,
+   "dmg": null,
+   "dead": null,
+   "flight": {
+    "live": true,
+    "inline": null,
+    "posted": 0,
+    "frames": 6308,
+    "epoch": 1
+   },
+   "view": {
+    "seq": 23292,
+    "step": 34499,
+    "t": 574.9833333529843,
+    "stepMs": 10.46186924242282,
+    "dilation": 0.9002516880495002,
+    "worldV": 6707,
+    "late": 0,
+    "droppedS": 72.09999999999826,
+    "allocs": 57,
+    "rate": 1,
+    "epoch": 1,
+    "running": true,
+    "manual": false,
+    "started": true,
+    "diverged": false,
+    "takes": 23293,
+    "strays": 0,
+    "mismatch": false
+   },
+   "ring": {
+    "delayS": 0.06666666666666667,
+    "fixed": false,
+    "frames": 6309,
+    "starved": 955,
+    "early": 216,
+    "held": 5,
+    "lagMaxS": 0.07573828125,
+    "monoHeld": 4
+   }
+  }
+ },
+ "cast": {
+  "nth": 60,
+  "frames": [
+   [
+    1,
+    1797996438310,
+    1797996438.29644,
+    1
+   ],
+   [
+    2,
+    1797996441607,
+    1797996441.597712,
+    0
+   ],
+   [
+    3,
+    1797996444927,
+    1797996444.915703,
+    0
+   ],
+   [
+    4,
+    1797996448396,
+    1797996448.383674,
+    0
+   ],
+   [
+    5,
+    1797996451861,
+    1797996451.852218,
+    0
+   ],
+   [
+    6,
+    1797996454653,
+    1797996454.63665,
+    0
+   ],
+   [
+    7,
+    1797996458381,
+    1797996458.371396,
+    0
+   ],
+   [
+    8,
+    1797996461946,
+    1797996461.939418,
+    0
+   ],
+   [
+    9,
+    1797996465762,
+    1797996465.740884,
+    0
+   ],
+   [
+    10,
+    1797996468939,
+    1797996468.925404,
+    0
+   ],
+   [
+    11,
+    1797996472104,
+    1797996472.093289,
+    0
+   ],
+   [
+    12,
+    1797996475220,
+    1797996475.211158,
+    0
+   ],
+   [
+    13,
+    1797996478402,
+    1797996478.395701,
+    0
+   ],
+   [
+    14,
+    1797996482050,
+    1797996482.030435,
+    0
+   ],
+   [
+    15,
+    1797996484959,
+    1797996484.94822,
+    0
+   ],
+   [
+    16,
+    1797996487855,
+    1797996487.849316,
+    0
+   ],
+   [
+    17,
+    1797996490881,
+    1797996490.867123,
+    0
+   ],
+   [
+    18,
+    1797996493932,
+    1797996493.918358,
+    0
+   ],
+   [
+    19,
+    1797996497393,
+    1797996497.386307,
+    0
+   ],
+   [
+    20,
+    1797996500288,
+    1797996500.287407,
+    0
+   ],
+   [
+    21,
+    1797996502735,
+    1797996502.721684,
+    0
+   ],
+   [
+    22,
+    1797996505208,
+    1797996505.206,
+    0
+   ],
+   [
+    23,
+    1797996507565,
+    1797996507.556848,
+    0
+   ],
+   [
+    24,
+    1797996510156,
+    1797996510.141779,
+    0
+   ],
+   [
+    25,
+    1797996512904,
+    1797996512.89286,
+    0
+   ],
+   [
+    26,
+    1797996516144,
+    1797996516.127394,
+    0
+   ],
+   [
+    27,
+    1797996519179,
+    1797996519.17856,
+    0
+   ],
+   [
+    28,
+    1797996522205,
+    1797996522.196391,
+    0
+   ],
+   [
+    29,
+    1797996525360,
+    1797996525.347574,
+    0
+   ],
+   [
+    30,
+    1797996528724,
+    1797996528.715566,
+    0
+   ],
+   [
+    31,
+    1797996531596,
+    1797996531.583336,
+    0
+   ],
+   [
+    32,
+    1797996534755,
+    1797996534.751185,
+    0
+   ],
+   [
+    33,
+    1797996537516,
+    1797996537.502255,
+    0
+   ],
+   [
+    34,
+    1797996540096,
+    1797996540.08659,
+    0
+   ],
+   [
+    35,
+    1797996543061,
+    1797996543.054348,
+    0
+   ],
+   [
+    36,
+    1797996546765,
+    1797996546.755781,
+    0
+   ],
+   [
+    37,
+    1797996549806,
+    1797996549.806929,
+    0
+   ],
+   [
+    38,
+    1797996552556,
+    1797996552.557971,
+    0
+   ],
+   [
+    39,
+    1797996555702,
+    1797996555.692524,
+    0
+   ],
+   [
+    40,
+    1797996558029,
+    1797996558.010102,
+    1
+   ],
+   [
+    41,
+    1797996560991,
+    1797996560.977895,
+    0
+   ],
+   [
+    42,
+    1797996564008,
+    1797996563.995747,
+    0
+   ],
+   [
+    43,
+    1797996566838,
+    1797996566.830119,
+    0
+   ],
+   [
+    44,
+    1797996570307,
+    1797996570.29869,
+    0
+   ],
+   [
+    45,
+    1797996573543,
+    1797996573.533241,
+    0
+   ],
+   [
+    46,
+    1797996576879,
+    1797996576.867847,
+    0
+   ],
+   [
+    47,
+    1797996580635,
+    1797996580.619323,
+    0
+   ],
+   [
+    48,
+    1797996584031,
+    1797996584.003975,
+    0
+   ],
+   [
+    49,
+    1797996587230,
+    1797996587.221846,
+    0
+   ],
+   [
+    50,
+    1797996590231,
+    1797996590.223039,
+    0
+   ],
+   [
+    51,
+    1797996593267,
+    1797996593.25747,
+    0
+   ],
+   [
+    52,
+    1797996596329,
+    1797996596.308703,
+    0
+   ],
+   [
+    53,
+    1797996598980,
+    1797996598.959653,
+    0
+   ],
+   [
+    54,
+    1797996601024,
+    1797996601.010457,
+    0
+   ],
+   [
+    55,
+    1797996603056,
+    1797996603.044535,
+    0
+   ],
+   [
+    56,
+    1797996605305,
+    1797996605.295411,
+    0
+   ],
+   [
+    57,
+    1797996607482,
+    1797996607.462936,
+    0
+   ],
+   [
+    58,
+    1797996609953,
+    1797996609.947202,
+    0
+   ],
+   [
+    59,
+    1797996612557,
+    1797996612.548166,
+    0
+   ],
+   [
+    60,
+    1797996614946,
+    1797996614.93243,
+    0
+   ],
+   [
+    61,
+    1797996617401,
+    1797996617.383372,
+    0
+   ],
+   [
+    62,
+    1797996620036,
+    1797996620.017733,
+    0
+   ],
+   [
+    63,
+    1797996623153,
+    1797996623.135595,
+    0
+   ],
+   [
+    64,
+    1797996626405,
+    1797996626.386803,
+    0
+   ],
+   [
+    65,
+    1797996629491,
+    1797996629.471323,
+    0
+   ],
+   [
+    66,
+    1797996632508,
+    1797996632.489738,
+    0
+   ],
+   [
+    67,
+    1797996635870,
+    1797996635.857685,
+    0
+   ],
+   [
+    68,
+    1797996639992,
+    1797996639.975944,
+    0
+   ],
+   [
+    69,
+    1797996642871,
+    1797996642.860395,
+    0
+   ],
+   [
+    70,
+    1797996645950,
+    1797996645.928183,
+    0
+   ],
+   [
+    71,
+    1797996648979,
+    1797996648.962691,
+    0
+   ],
+   [
+    72,
+    1797996652119,
+    1797996652.097283,
+    0
+   ],
+   [
+    73,
+    1797996655227,
+    1797996655.215107,
+    0
+   ],
+   [
+    74,
+    1797996658401,
+    1797996658.382945,
+    0
+   ],
+   [
+    75,
+    1797996661322,
+    1797996661.300795,
+    0
+   ],
+   [
+    76,
+    1797996663685,
+    1797996663.668323,
+    0
+   ],
+   [
+    77,
+    1797996666790,
+    1797996666.769568,
+    0
+   ],
+   [
+    78,
+    1797996669862,
+    1797996669.85405,
+    0
+   ],
+   [
+    79,
+    1797996672844,
+    1797996672.821924,
+    0
+   ],
+   [
+    80,
+    1797996675892,
+    1797996675.873014,
+    0
+   ],
+   [
+    81,
+    1797996678896,
+    1797996678.874157,
+    0
+   ],
+   [
+    82,
+    1797996681895,
+    1797996681.875353,
+    0
+   ],
+   [
+    83,
+    1797996684918,
+    1797996684.909787,
+    0
+   ],
+   [
+    84,
+    1797996688015,
+    1797996687.994293,
+    0
+   ],
+   [
+    85,
+    1797996691055,
+    1797996691.029408,
+    0
+   ],
+   [
+    86,
+    1797996694323,
+    1797996694.313932,
+    0
+   ],
+   [
+    87,
+    1797996697891,
+    1797996697.882002,
+    0
+   ],
+   [
+    88,
+    1797996702542,
+    1797996702.517128,
+    0
+   ],
+   [
+    89,
+    1797996705822,
+    1797996705.801705,
+    0
+   ],
+   [
+    90,
+    1797996709187,
+    1797996709.169672,
+    1
+   ],
+   [
+    91,
+    1797996712803,
+    1797996712.787705,
+    0
+   ],
+   [
+    92,
+    1797996717537,
+    1797996717.522852,
+    0
+   ],
+   [
+    93,
+    1797996721674,
+    1797996721.657737,
+    0
+   ],
+   [
+    94,
+    1797996726054,
+    1797996726.042774,
+    0
+   ],
+   [
+    95,
+    1797996730498,
+    1797996730.47779,
+    0
+   ],
+   [
+    96,
+    1797996733958,
+    1797996733.945758,
+    0
+   ],
+   [
+    97,
+    1797996737326,
+    1797996737.31371,
+    1
+   ],
+   [
+    98,
+    1797996740877,
+    1797996740.865067,
+    0
+   ],
+   [
+    99,
+    1797996744572,
+    1797996744.566527,
+    0
+   ],
+   [
+    100,
+    1797996747601,
+    1797996747.584304,
+    0
+   ],
+   [
+    101,
+    1797996751680,
+    1797996751.669767,
+    0
+   ],
+   [
+    102,
+    1797996755598,
+    1797996755.587979,
+    0
+   ],
+   [
+    103,
+    1797996758786,
+    1797996758.772497,
+    0
+   ],
+   [
+    104,
+    1797996762583,
+    1797996762.57396,
+    0
+   ]
+  ],
+  "blanks": [
+   [
+    1797996437747,
+    1797996438842
+   ],
+   [
+    1797996540980,
+    1797996542111
+   ],
+   [
+    1797996557604,
+    1797996558651
+   ],
+   [
+    1797996564640,
+    1797996565681
+   ],
+   [
+    1797996708743,
+    1797996709855
+   ],
+   [
+    1797996726752,
+    1797996727866
+   ],
+   [
+    1797996736984,
+    1797996738028
+   ],
+   [
+    1797996762634,
+    1797996763782
+   ]
+  ]
+ },
+ "wall": {
+  "start": 1797996148472,
+  "flight": 1797996435310,
+  "end": 1797996765219
+ }
+}
