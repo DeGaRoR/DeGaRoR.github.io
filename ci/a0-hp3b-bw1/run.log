@@ -200,3 +200,39 @@ GATE HWCOV SELFTEST: PASS
 hwcov_selftest exit 0
 
 ##### G5 exit 0 (2026-12-23T02:47:52Z)
+
+##### G6 (2026-12-23T02:48:00Z): cd /workspace/wt-a0-hp3b-bw1 && D=/workspace/worker6/cmp-bw1 && rm -rf $D && mkdir -p $D && git fetch -q origin claude/ci-results-pl-bootwd-g1 && git archive FETCH_HEAD ci/pl-bootwd-g1 | tar -x -C $D && cat /workspace/worker6/logs-a0-hp3b-bw1/G3.log /workspace/worker6/logs-a0-hp3b-bw1/G4.log > $D/ours.log && cat $D/ci/pl-bootwd-g1/A/{BOOTLIFT,HWCOV,BOOT,COVERBOOT,GARAGEFIRST}.log > $D/A.log && cat $D/ci/pl-bootwd-g1/B/{BOOTLIFT,HWCOV,BOOT,COVERBOOT,GARAGEFIRST}.log > $D/B.log && node /workspace/worker6/cmp.js $D/cmp.txt BOOTLIFT,HWCOV,BOOT,COVERBOOT,GARAGEFIRST ours=$D/ours.log pl-bootwd-A-card=$D/A.log pl-bootwd-B-master=$D/B.log && cat $D/cmp.txt; echo '--- hwcov selftest: ours vs pl-bootwd-g1'; tail -3 /workspace/worker6/logs-a0-hp3b-bw1/G5.log; tail -2 $D/ci/pl-bootwd-g1/A/hwcov_selftest.log; tail -2 $D/ci/pl-bootwd-g1/B/hwcov_selftest.log
+== by check name: ours (worker6/cmp-bw1/ours.log) | pl-bootwd-A-card (worker6/cmp-bw1/A.log) | pl-bootwd-B-master (worker6/cmp-bw1/B.log)
+--- BOOTLIFT: ours FAIL | pl-bootwd-A-card FAIL | pl-bootwd-B-master FAIL
+   red on: ours / pl-bootwd-A-card / pl-bootwd-B-master  | row
+   YES / YES / YES  | FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+--- HWCOV: ours PASS | pl-bootwd-A-card PASS | pl-bootwd-B-master PASS
+   (no FAIL row on any side)
+--- BOOT: ours PASS | pl-bootwd-A-card PASS | pl-bootwd-B-master PASS
+   (no FAIL row on any side)
+--- COVERBOOT: ours PASS | pl-bootwd-A-card PASS | pl-bootwd-B-master PASS
+   (no FAIL row on any side)
+--- GARAGEFIRST: ours PASS | pl-bootwd-A-card PASS | pl-bootwd-B-master PASS
+   (no FAIL row on any side)
+== by check name: ours (worker6/cmp-bw1/ours.log) | pl-bootwd-A-card (worker6/cmp-bw1/A.log) | pl-bootwd-B-master (worker6/cmp-bw1/B.log)
+--- BOOTLIFT: ours FAIL | pl-bootwd-A-card FAIL | pl-bootwd-B-master FAIL
+   red on: ours / pl-bootwd-A-card / pl-bootwd-B-master  | row
+   YES / YES / YES  | FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+--- HWCOV: ours PASS | pl-bootwd-A-card PASS | pl-bootwd-B-master PASS
+   (no FAIL row on any side)
+--- BOOT: ours PASS | pl-bootwd-A-card PASS | pl-bootwd-B-master PASS
+   (no FAIL row on any side)
+--- COVERBOOT: ours PASS | pl-bootwd-A-card PASS | pl-bootwd-B-master PASS
+   (no FAIL row on any side)
+--- GARAGEFIRST: ours PASS | pl-bootwd-A-card PASS | pl-bootwd-B-master PASS
+   (no FAIL row on any side)
+--- hwcov selftest: ours vs pl-bootwd-g1
+caught a recorder without reveal() (2 checks failed)
+GATE HWCOV SELFTEST: PASS
+hwcov_selftest exit 0
+GATE HWCOV SELFTEST: PASS
+(exit 0, 18:29:13)
+GATE HWCOV SELFTEST: PASS
+(exit 0, 18:29:13)
+
+##### G6 exit 0 (2026-12-23T02:48:01Z)

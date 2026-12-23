@@ -1,0 +1,32 @@
+== by check name: ours (worker6/cmp-bw1/ours.log) | pl-bootwd-A-card (worker6/cmp-bw1/A.log) | pl-bootwd-B-master (worker6/cmp-bw1/B.log)
+--- BOOTLIFT: ours FAIL | pl-bootwd-A-card FAIL | pl-bootwd-B-master FAIL
+   red on: ours / pl-bootwd-A-card / pl-bootwd-B-master  | row
+   YES / YES / YES  | FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+--- HWCOV: ours PASS | pl-bootwd-A-card PASS | pl-bootwd-B-master PASS
+   (no FAIL row on any side)
+--- BOOT: ours PASS | pl-bootwd-A-card PASS | pl-bootwd-B-master PASS
+   (no FAIL row on any side)
+--- COVERBOOT: ours PASS | pl-bootwd-A-card PASS | pl-bootwd-B-master PASS
+   (no FAIL row on any side)
+--- GARAGEFIRST: ours PASS | pl-bootwd-A-card PASS | pl-bootwd-B-master PASS
+   (no FAIL row on any side)
+== by check name: ours (worker6/cmp-bw1/ours.log) | pl-bootwd-A-card (worker6/cmp-bw1/A.log) | pl-bootwd-B-master (worker6/cmp-bw1/B.log)
+--- BOOTLIFT: ours FAIL | pl-bootwd-A-card FAIL | pl-bootwd-B-master FAIL
+   red on: ours / pl-bootwd-A-card / pl-bootwd-B-master  | row
+   YES / YES / YES  | FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+--- HWCOV: ours PASS | pl-bootwd-A-card PASS | pl-bootwd-B-master PASS
+   (no FAIL row on any side)
+--- BOOT: ours PASS | pl-bootwd-A-card PASS | pl-bootwd-B-master PASS
+   (no FAIL row on any side)
+--- COVERBOOT: ours PASS | pl-bootwd-A-card PASS | pl-bootwd-B-master PASS
+   (no FAIL row on any side)
+--- GARAGEFIRST: ours PASS | pl-bootwd-A-card PASS | pl-bootwd-B-master PASS
+   (no FAIL row on any side)
+--- hwcov selftest: ours vs pl-bootwd-g1
+caught a recorder without reveal() (2 checks failed)
+GATE HWCOV SELFTEST: PASS
+hwcov_selftest exit 0
+GATE HWCOV SELFTEST: PASS
+(exit 0, 18:29:13)
+GATE HWCOV SELFTEST: PASS
+(exit 0, 18:29:13)
