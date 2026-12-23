@@ -522,3 +522,255 @@ GATE STOL: PASS
 [run_gates] 37/83 jobs done · running DERIVED/8 852 s, DERIVED/9 317 s
 [run_gates] 37/83 jobs done · running DERIVED/8 882 s, DERIVED/9 347 s
 [run_gates] 37/83 jobs done · running DERIVED/8 912 s, DERIVED/9 377 s
+[run_gates] 37/83 jobs done · running DERIVED/8 942 s, DERIVED/9 407 s
+[run_gates] 37/83 jobs done · running DERIVED/8 972 s, DERIVED/9 437 s
+[run_gates] 38/83 jobs done · running DERIVED/8 1002 s, DERIVED/10 10 s
+[run_gates] 38/83 jobs done · running DERIVED/8 1032 s, DERIVED/10 40 s
+[run_gates] 38/83 jobs done · running DERIVED/8 1062 s, DERIVED/10 70 s
+[run_gates] 38/83 jobs done · running DERIVED/8 1092 s, DERIVED/10 100 s
+[run_gates] 38/83 jobs done · running DERIVED/8 1122 s, DERIVED/10 130 s
+[run_gates] 38/83 jobs done · running DERIVED/8 1152 s, DERIVED/10 160 s
+[run_gates] 38/83 jobs done · running DERIVED/8 1182 s, DERIVED/10 190 s
+[run_gates] 38/83 jobs done · running DERIVED/8 1212 s, DERIVED/10 220 s
+[run_gates] 38/83 jobs done · running DERIVED/8 1242 s, DERIVED/10 250 s
+[run_gates] 38/83 jobs done · running DERIVED/8 1272 s, DERIVED/10 280 s
+[run_gates] 38/83 jobs done · running DERIVED/8 1302 s, DERIVED/10 310 s
+[run_gates] 38/83 jobs done · running DERIVED/8 1332 s, DERIVED/10 340 s
+[run_gates] 38/83 jobs done · running DERIVED/8 1362 s, DERIVED/10 370 s
+[run_gates] 38/83 jobs done · running DERIVED/8 1393 s, DERIVED/10 400 s
+[run_gates] 39/83 jobs done · running DERIVED/10 430 s, DERIVED/11 11 s
+[run_gates] 39/83 jobs done · running DERIVED/10 460 s, DERIVED/11 41 s
+[run_gates] 40/83 jobs done · running DERIVED/11 71 s, DERIVED/12 12 s
+[run_gates] 40/83 jobs done · running DERIVED/11 101 s, DERIVED/12 42 s
+[run_gates] 40/83 jobs done · running DERIVED/11 131 s, DERIVED/12 72 s
+[run_gates] 40/83 jobs done · running DERIVED/11 161 s, DERIVED/12 102 s
+[run_gates] 40/83 jobs done · running DERIVED/11 191 s, DERIVED/12 132 s
+[run_gates] 40/83 jobs done · running DERIVED/11 221 s, DERIVED/12 162 s
+[run_gates] 40/83 jobs done · running DERIVED/11 251 s, DERIVED/12 192 s
+[run_gates] 40/83 jobs done · running DERIVED/11 281 s, DERIVED/12 222 s
+[run_gates] 40/83 jobs done · running DERIVED/11 311 s, DERIVED/12 252 s
+[run_gates] 40/83 jobs done · running DERIVED/11 341 s, DERIVED/12 282 s
+[run_gates] 40/83 jobs done · running DERIVED/11 371 s, DERIVED/12 312 s
+[run_gates] 40/83 jobs done · running DERIVED/11 401 s, DERIVED/12 342 s
+[run_gates] 40/83 jobs done · running DERIVED/11 431 s, DERIVED/12 372 s
+[run_gates] 40/83 jobs done · running DERIVED/11 461 s, DERIVED/12 402 s
+[run_gates] 40/83 jobs done · running DERIVED/11 491 s, DERIVED/12 432 s
+[run_gates] 40/83 jobs done · running DERIVED/11 521 s, DERIVED/12 462 s
+[run_gates] 40/83 jobs done · running DERIVED/11 551 s, DERIVED/12 492 s
+[run_gates] 41/83 jobs done · running DERIVED/12 522 s, DERIVED/13 11 s
+[run_gates] 41/83 jobs done · running DERIVED/12 552 s, DERIVED/13 41 s
+[run_gates] 41/83 jobs done · running DERIVED/12 582 s, DERIVED/13 71 s
+[run_gates] 41/83 jobs done · running DERIVED/12 612 s, DERIVED/13 101 s
+[run_gates] 41/83 jobs done · running DERIVED/12 642 s, DERIVED/13 131 s
+[run_gates] 42/83 jobs done · running DERIVED/13 161 s, DERIVED/14 22 s
+[run_gates] 42/83 jobs done · running DERIVED/13 191 s, DERIVED/14 52 s
+[run_gates] 42/83 jobs done · running DERIVED/13 221 s, DERIVED/14 82 s
+[run_gates] 42/83 jobs done · running DERIVED/13 251 s, DERIVED/14 112 s
+[run_gates] 42/83 jobs done · running DERIVED/13 281 s, DERIVED/14 142 s
+[run_gates] 42/83 jobs done · running DERIVED/13 311 s, DERIVED/14 172 s
+[run_gates] 42/83 jobs done · running DERIVED/13 341 s, DERIVED/14 202 s
+[run_gates] 42/83 jobs done · running DERIVED/13 371 s, DERIVED/14 233 s
+[run_gates] 42/83 jobs done · running DERIVED/13 401 s, DERIVED/14 263 s
+[run_gates] 42/83 jobs done · running DERIVED/13 431 s, DERIVED/14 293 s
+[run_gates] 43/83 jobs done · running DERIVED/14 323 s, DERIVED/15 0 s
+[run_gates] 43/83 jobs done · running DERIVED/14 353 s, DERIVED/15 30 s
+[run_gates] 43/83 jobs done · running DERIVED/14 383 s, DERIVED/15 60 s
+[run_gates] 43/83 jobs done · running DERIVED/14 413 s, DERIVED/15 90 s
+[run_gates] 43/83 jobs done · running DERIVED/14 443 s, DERIVED/15 121 s
+[run_gates] 43/83 jobs done · running DERIVED/14 473 s, DERIVED/15 151 s
+[run_gates] 43/83 jobs done · running DERIVED/14 503 s, DERIVED/15 181 s
+[run_gates] 43/83 jobs done · running DERIVED/14 533 s, DERIVED/15 211 s
+[run_gates] 43/83 jobs done · running DERIVED/14 563 s, DERIVED/15 241 s
+[run_gates] 43/83 jobs done · running DERIVED/14 593 s, DERIVED/15 271 s
+[run_gates] 43/83 jobs done · running DERIVED/14 623 s, DERIVED/15 301 s
+[run_gates] 43/83 jobs done · running DERIVED/14 653 s, DERIVED/15 331 s
+[run_gates] 43/83 jobs done · running DERIVED/14 683 s, DERIVED/15 361 s
+[run_gates] 43/83 jobs done · running DERIVED/14 713 s, DERIVED/15 391 s
+[run_gates] 44/83 jobs done · running DERIVED/15 421 s, DERIVED/16 20 s
+[run_gates] 44/83 jobs done · running DERIVED/15 451 s, DERIVED/16 50 s
+[run_gates] 45/83 jobs done · running DERIVED/16 80 s, DERIVED/17 19 s
+[run_gates] 45/83 jobs done · running DERIVED/16 110 s, DERIVED/17 49 s
+[run_gates] 45/83 jobs done · running DERIVED/16 140 s, DERIVED/17 79 s
+[run_gates] 45/83 jobs done · running DERIVED/16 170 s, DERIVED/17 109 s
+[run_gates] 45/83 jobs done · running DERIVED/16 200 s, DERIVED/17 139 s
+[run_gates] 45/83 jobs done · running DERIVED/16 230 s, DERIVED/17 169 s
+[run_gates] 45/83 jobs done · running DERIVED/16 260 s, DERIVED/17 199 s
+[run_gates] 45/83 jobs done · running DERIVED/16 291 s, DERIVED/17 229 s
+[run_gates] 45/83 jobs done · running DERIVED/16 321 s, DERIVED/17 259 s
+[run_gates] 45/83 jobs done · running DERIVED/16 351 s, DERIVED/17 289 s
+[run_gates] 45/83 jobs done · running DERIVED/16 381 s, DERIVED/17 319 s
+[run_gates] 45/83 jobs done · running DERIVED/16 411 s, DERIVED/17 349 s
+[run_gates] 45/83 jobs done · running DERIVED/16 441 s, DERIVED/17 379 s
+[run_gates] 47/83 jobs done · running DERIVED/17 409 s, TAXICLEAR/0 18 s
+[run_gates] 47/83 jobs done · running DERIVED/17 439 s, TAXICLEAR/0 48 s
+[run_gates] 47/83 jobs done · running DERIVED/17 469 s, TAXICLEAR/0 78 s
+[run_gates] 47/83 jobs done · running DERIVED/17 499 s, TAXICLEAR/0 108 s
+[run_gates] 47/83 jobs done · running DERIVED/17 529 s, TAXICLEAR/0 138 s
+[run_gates] 47/83 jobs done · running DERIVED/17 559 s, TAXICLEAR/0 168 s
+[run_gates] 47/83 jobs done · running DERIVED/17 589 s, TAXICLEAR/0 199 s
+[run_gates] 47/83 jobs done · running DERIVED/17 619 s, TAXICLEAR/0 229 s
+[run_gates] 47/83 jobs done · running DERIVED/17 649 s, TAXICLEAR/0 259 s
+[run_gates] 47/83 jobs done · running DERIVED/17 679 s, TAXICLEAR/0 289 s
+[run_gates] 48/83 jobs done · running DERIVED/17 709 s, TAXICLEAR/1 29 s
+[run_gates] 48/83 jobs done · running DERIVED/17 739 s, TAXICLEAR/1 59 s
+[run_gates] 48/83 jobs done · running DERIVED/17 769 s, TAXICLEAR/1 89 s
+[run_gates] 49/83 jobs done · running TAXICLEAR/1 119 s, TAXICLEAR/2 28 s
+[run_gates] 49/83 jobs done · running TAXICLEAR/1 149 s, TAXICLEAR/2 58 s
+[run_gates] 49/83 jobs done · running TAXICLEAR/1 180 s, TAXICLEAR/2 89 s
+[run_gates] 49/83 jobs done · running TAXICLEAR/1 210 s, TAXICLEAR/2 119 s
+[run_gates] 49/83 jobs done · running TAXICLEAR/1 240 s, TAXICLEAR/2 149 s
+[run_gates] 50/83 jobs done · running TAXICLEAR/2 179 s, TAXICLEAR/3 25 s
+[run_gates] 50/83 jobs done · running TAXICLEAR/2 209 s, TAXICLEAR/3 55 s
+[run_gates] 50/83 jobs done · running TAXICLEAR/2 239 s, TAXICLEAR/3 85 s
+[run_gates] 50/83 jobs done · running TAXICLEAR/2 269 s, TAXICLEAR/3 115 s
+[run_gates] 51/83 jobs done · running TAXICLEAR/3 145 s, TAILSKIN 7 s
+[run_gates] 51/83 jobs done · running TAXICLEAR/3 175 s, TAILSKIN 37 s
+[run_gates] 51/83 jobs done · running TAXICLEAR/3 205 s, TAILSKIN 67 s
+[run_gates] 51/83 jobs done · running TAXICLEAR/3 235 s, TAILSKIN 97 s
+[run_gates] 51/83 jobs done · running TAXICLEAR/3 265 s, TAILSKIN 127 s
+[run_gates] 52/83 jobs done · running TAXICLEAR/3 295 s, STICKERFIT 10 s
+[run_gates] 52/83 jobs done · running TAXICLEAR/3 325 s, STICKERFIT 40 s
+[run_gates] 52/83 jobs done · running TAXICLEAR/3 355 s, STICKERFIT 70 s
+[run_gates] 52/83 jobs done · running TAXICLEAR/3 385 s, STICKERFIT 100 s
+[run_gates] 52/83 jobs done · running TAXICLEAR/3 415 s, STICKERFIT 130 s
+[run_gates] 52/83 jobs done · running TAXICLEAR/3 445 s, STICKERFIT 160 s
+[run_gates] 53/83 jobs done · running TAXICLEAR/3 475 s, BENCH 27 s
+[run_gates] 55/83 jobs done · running BOATLAB 14 s, LIVERYSTICKERS 2 s
+[run_gates] 58/83 jobs done · running BOATLAB 44 s, MISSIONS 3 s
+[run_gates] 59/83 jobs done · running BOATLAB 74 s, LIVERYSET 26 s
+[run_gates] 61/83 jobs done · running BOATLAB 104 s, GEOPARITY 6 s
+[run_gates] 62/83 jobs done · running BOATLAB 134 s, MUDCOAT 0 s
+[run_gates] 65/83 jobs done · running NAMES 22 s, PILOTCANFLY 20 s
+=== PILOTCANFLY ===
+THE SAME JUDGE (the expert vs makePilot departFrom, 4 builds x 18 strips)
+  72 pairs
+THE GEAR
+THE ROW (CONTRACT_FIELDS vs the aerodrome record)
+  396 answers
+THE TECHNIQUE (every PILOT_PROFILES person + the roster as signed on)
+THE WIND
+THE BOUNDARY
+THE WORDS + PURE
+THE TABLE (what each would refuse, strips under 700 m; - = flies it)
+  pilot / build                   w3  mn_strip  nv_strip    tw_ski        w5        w6        w4        w8        w1  mt_strip       w11       w12       w13       w16       w17       w18       w23       w24
+  expert / cub                     -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  expert / jodel                   -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  expert / c172                    -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  expert / c172w                   -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  student / cub                    -         -technique 220         -         -         -technique 220         -         -technique 220         -         -         -technique 220technique 220technique 220         -         -
+  student / jodel                  -technique 273  land 154         -         -         -technique 273         -         -technique 273technique 273         -         -technique 273technique 273  land 154         -technique 273
+  student / c172                   -technique 378  land 242technique 378technique 378technique 378  land 242         -         -  land 242  land 242technique 378technique 378  land 242  land 242  land 242         -technique 378
+  student / c172w                  -technique 347  land 216technique 347technique 347technique 347technique 347         -         -  land 216technique 347technique 347technique 347  land 216technique 347  land 216         -technique 347
+  roster:brian / cub               -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  roster:brian / jodel             -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  roster:brian / c172              -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  roster:brian / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  roster:bryce / cub               -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  roster:bryce / jodel             -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  roster:bryce / c172              -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  roster:bryce / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  roster:remy / cub                -         -technique 220         -         -         -technique 220         -         -technique 220         -         -         -technique 220technique 220technique 220         -         -
+  roster:remy / jodel              -technique 273  land 154         -         -         -technique 273         -         -technique 273technique 273         -         -technique 273technique 273  land 154         -technique 273
+  roster:remy / c172               -technique 378  land 242technique 378technique 378technique 378  land 242         -         -  land 242  land 242technique 378technique 378  land 242  land 242  land 242         -technique 378
+  roster:remy / c172w              -technique 347  land 216technique 347technique 347technique 347technique 347         -         -  land 216technique 347technique 347technique 347  land 216technique 347  land 216         -technique 347
+  roster:megan / cub               -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  roster:megan / jodel             -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  roster:megan / c172              -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  (14.8 s)
+GATE PILOTCANFLY: PASS
+=== TAXICLEAR ===
+--- shard 0/4 (289.3 s) ---
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Cessna 172 (F-HCSN): not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  11a the Cessna 172 (F-HCSN) 360 turn-around plans, the tightest -1.25 m over its need (w11 end1 -150 m the Cessna 172 (F-HCSN))
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 48 s
+GATE TAXICLEAR: FAIL (9)
+[stderr]
+SHARD 0/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 1/4 (245.1 s) ---
+Jolene: 525 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 0 (), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 11 (aaaaaaaaaaa), w8 12 (aaaaaaarrrrr), w1 4 (saar), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaarrrrrr), w12 0 (), w13 12 (aaaaarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 3 (rrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (), w20 12 (aaaarrrrrrrr), w21 12 (aaaaaarrrrrr), w22 0 (), w23 12 (rrrrrrrrrrrr), w24 1 (r); 51211 rows in 3.0 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 1/4] in 228 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 2/4 (292.0 s) ---
+KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 61 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   360 turn-around plans, the tightest 2.14 m over its need (tw_ski end1 -25 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 99 s, the wing 5.56 m off (prop ob:tw_o19 at (314.7, -7809.3) in TAXI, t 70 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 2/4] in 120 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 2/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 3/4 (503.1 s) ---
+the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        360 turn-around plans, the tightest 3.34 m over its need (tw_ski end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: airborne at 71 s, the wing 5.10 m off (prop ob:tw_o19 at (314.0, -7808.6) in TAXI, t 40 s), 0 contacts | 
+  11 the turn-around [shard 3/4] in 451 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: PASS
+[stderr]
+SHARD 3/4: 4 of 16 heavy jobs
+=== ALTIPORT ===
+--- shard 0/4 (708.8 s) ---
+the user's Cub: ok   HOME > tw_ski          724 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 1388 m / 736.3 m, clear 21.7 m (ground) | td sink -0.51 m/s, 15.5 m/s, run 0 m, off 0 m | fuel 26.7 L (303 s)
+  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+  6 the user's Cub HOME > w17: ok   HOME > w17            1111 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 341.7 m / 405.4 m, clear 44 m (ground) | td sink -1.16 m/s, 14.7 m/s, run 0 m, off -0.8 m | fuel 25.9 L (406 s)
+  ([shard 0/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 0/4: 2 of 6 heavy jobs
+(exit code 1)
+--- shard 1/4 (735.0 s) ---
+doctored: ok   HOME > tw_ski          717 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 1201.4 m / 625.2 m, clear 21.6 m (ground) | td sink -0.44 m/s, 15.6 m/s, run 0 m, off 0 m | fuel 26.7 L (297 s)
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+  6 the user's Cub HOME > w11: FAIL HOME > w11            1141 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 335.8 m / 362.6 m, clear 10.3 m (ground) | td sink 0.75 m/s, 13.8 m/s, run 43 m, off -0.4 m | fuel 25.8 L | FAULTS yield (194 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.909909893821})); dent (the airframe dented); obstacle (a node inside an obstacle on 2 steps (max 1 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (438 s)
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 194 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.909909893821}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 1 nodes))
+  ([shard 1/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 1/4: 2 of 6 heavy jobs
+(exit code 1)
+--- shard 2/4 (589.2 s) ---
+the metal Cessna: FAIL HOME > tw_ski         1138 s | dep: turned 294.4 deg (U-turn), roll 109.8 m in, lift-off 169.2 m | final 1677.8 m / 824.4 m, clear 18.4 m (ground) | td - | fuel 16.4 L | warnings lineup-timeout at 284.9 s; go-around at 673.5 s; go-around at 889.4 s | FAULTS off-strip (the landing roll left tw_ski's box); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007})); break (18 member(s) broke); prop-strike (the propeller struck (ground, t 1133.5)); dent (the airframe dented); obstacle (a node inside an obstacle on 5 steps (max 7 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT (589 s)
+    verdicts lineup-timeout: could not line up in 60 s — stopping to replan | replan: not lined up with a run ahead (1975 m, 6.3 m off) — planning the departure again | rotate-pull: the nose will not come up at 27.5 m/s on the stop - full back stick | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 26.6 m/s at this power — flying the approach faster | slip: high on energy on the short final (+15.4 m at idle) — slipping it down | go-around: unstabilised approach at 58 m: 18 m off the centreline (attempt 1) | go-around: unstabilised approach at 12 m: high 6 m on the slope (attempt 2) | committed-unstable: unstabilised (high 6 m on the slope) but committed - landing it
+  FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":961,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
+  ([shard 2/4])
+GATE ALTIPORT: FAIL (4)
+[stderr]
+SHARD 2/4: 1 of 6 heavy jobs
+(exit code 1)
+--- shard 3/4 (116.7 s) ---
+5 the Cub + 1 passenger (resort.01) (+80 kg flown, the law at +80): brake release 19 m below the top end, 2.5 m up after 159.7 m; the law 209 m (flat 246 m): measured ratio 0.648 vs altiK 0.85
+  5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200): brake release 19 m below the top end, 2.5 m up after 309.9 m; the law 493 m (flat 580 m): measured ratio 0.534 vs altiK 0.85
+  ([shard 3/4])
+GATE ALTIPORT: PASS
+[stderr]
+SHARD 3/4: 1 of 6 heavy jobs

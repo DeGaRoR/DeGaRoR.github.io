@@ -1,4 +1,60 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-23T18:13:55Z: W=$PWD; O=$W/ci/dc3v3-a; mkdir -p $O; C='node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=ALTIPORT,BOATLAB,CANDIDATES,CONTRACTS,CREWSEATS,DERELICT,DERIVED,DMGPOD,ECON,ENGINEDIALS,ENGUNITS,FINALCLEAR,FLOATSCLASSIC,FREIGHT,INSTANT,INSTANTREL,JOIN,LEAVES,LIVERYFRAME,MEDIA,MISSIONFEAS,OPENORDER,PLANEFICHE,PLANELISTS,PRICE,PROCURE,STICKERFIT,STORY,TAILSKIN,TECH,TIPROW,LIVERYSTICKERS,LIVERYSET,CLIP,FIN,GEOPARITY,STOL,DESIGNCHECK,LOAD,FLEX,BENCH,CARDS,NAMES,MUDCOAT,MISSIONS,PILOTCANFLY,TAXICLEAR,ARCHETYPES,TAILWHEEL,WS156'; echo "LINE 01/1 start $(date -u +%T), from the repo root (built above, not committed), your cmd with --verbose added for the FAIL rows: $C"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/d3_watch.sh dc3v3-a ) & PW=$!; bash -c "$C" > $O/L01.log 2>&1; e=$?; kill $PW 2>/dev/null; echo "LINE 01 exit $e, $(( $(date +%s) - st )) s | $(grep -cE '^GATE [A-Z0-9_-]+: (PASS|FAIL)' $O/L01.log) GATE lines, $(grep -cE '^GATE [A-Z0-9_-]+: FAIL' $O/L01.log) FAIL"; node -e "const f=require('fs');const a=f.readFileSync('flyDiy/tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('flyDiy/tools/run_gates_long.js',b)"; for G in ALTIPORT BOATLAB CANDIDATES CONTRACTS CREWSEATS DERELICT DERIVED DMGPOD ECON ENGINEDIALS ENGUNITS FINALCLEAR FLOATSCLASSIC FREIGHT INSTANT INSTANTREL JOIN LEAVES LIVERYFRAME MEDIA MISSIONFEAS OPENORDER PLANEFICHE PLANELISTS PRICE PROCURE STICKERFIT STORY TAILSKIN TECH TIPROW LIVERYSTICKERS LIVERYSET CLIP FIN GEOPARITY STOL DESIGNCHECK LOAD FLEX BENCH CARDS NAMES MUDCOAT MISSIONS PILOTCANFLY TAXICLEAR ARCHETYPES TAILWHEEL WS156; do sec=$(awk -v g="$G" '$0=="=== "g" ==="{p=1;next} p&&/^=== [A-Z0-9_-]+ ===/{p=0} p' $O/L01.log); if ! grep -qE "^GATE $G: (PASS|FAIL)" $O/L01.log || echo "$sec" | grep -qE "exit null|SIGKILL|Killed|out of memory"; then echo "LINE 01: $G no GATE line or a page killed: once more ALONE with the 3 h copy, --jobs=1"; node --max-old-space-size=2048 flyDiy/tools/run_gates_long.js --no-build --jobs=1 --verbose --only=$G > $O/L01_${G}_alone.log 2>&1; echo "LINE 01 $G alone exit $? | $(grep -E "^GATE $G: " $O/L01_${G}_alone.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/q/d3_push.sh dc3v3-a >/dev/null 2>&1; fi; done; exit $e
+dc3v3-a (A0, DC-3 v3 card): the 50 gates, --jobs=2; in progress.
 
-# parsed table (ID STATUS | first failing line)
+HEADCHECK git rev-parse HEAD = 28083550c83b2090c63c4bc93b17d7dc7618595b = the job's ref 28083550c83b2090c63c4bc93b17d7dc7618595b
+MASTERFETCH origin/master = 099066c8f57582858efb8130f9151e255a528e32 (2026-12-23T18:13:53Z)
+=== build exit=0
+LINE 01/1 start 18:13:55, from the repo root (built above, not committed), your cmd with --verbose added for the FAIL rows: node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=ALTIPORT,BOATLAB,CANDIDATES,CONTRACTS,CREWSEATS,DERELICT,DERIVED,DMGPOD,ECON,ENGINEDIALS,ENGUNITS,FINALCLEAR,FLOATSCLASSIC,FREIGHT,INSTANT,INSTANTREL,JOIN,LEAVES,LIVERYFRAME,MEDIA,MISSIONFEAS,OPENORDER,PLANEFICHE,PLANELISTS,PRICE,PROCURE,STICKERFIT,STORY,TAILSKIN,TECH,TIPROW,LIVERYSTICKERS,LIVERYSET,CLIP,FIN,GEOPARITY,STOL,DESIGNCHECK,LOAD,FLEX,BENCH,CARDS,NAMES,MUDCOAT,MISSIONS,PILOTCANFLY,TAXICLEAR,ARCHETYPES,TAILWHEEL,WS156
+
+# one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
+  ALTIPORT         RUNNING    (line 01)
+  BOATLAB          RUNNING    (line 01)
+  CANDIDATES       RUNNING    (line 01)
+  CONTRACTS        RUNNING    (line 01)
+  CREWSEATS        RUNNING    (line 01)
+  DERELICT         RUNNING    (line 01)
+  DERIVED          RUNNING    (line 01)
+  DMGPOD           RUNNING    (line 01)
+  ECON             RUNNING    (line 01)
+  ENGINEDIALS      RUNNING    (line 01)
+  ENGUNITS         RUNNING    (line 01)
+  FINALCLEAR       RUNNING    (line 01)
+  FLOATSCLASSIC    RUNNING    (line 01)
+  FREIGHT          RUNNING    (line 01)
+  INSTANT          RUNNING    (line 01)
+  INSTANTREL       RUNNING    (line 01)
+  JOIN             RUNNING    (line 01)
+  LEAVES           RUNNING    (line 01)
+  LIVERYFRAME      RUNNING    (line 01)
+  MEDIA            RUNNING    (line 01)
+  MISSIONFEAS      RUNNING    (line 01)
+  OPENORDER        RUNNING    (line 01)
+  PLANEFICHE       RUNNING    (line 01)
+  PLANELISTS       RUNNING    (line 01)
+  PRICE            RUNNING    (line 01)
+  PROCURE          RUNNING    (line 01)
+  STICKERFIT       RUNNING    (line 01)
+  STORY            RUNNING    (line 01)
+  TAILSKIN         RUNNING    (line 01)
+  TECH             RUNNING    (line 01)
+  TIPROW           RUNNING    (line 01)
+  LIVERYSTICKERS   RUNNING    (line 01)
+  LIVERYSET        RUNNING    (line 01)
+  CLIP             RUNNING    (line 01)
+  FIN              RUNNING    (line 01)
+  GEOPARITY        RUNNING    (line 01)
+  STOL             RUNNING    (line 01)
+  DESIGNCHECK      RUNNING    (line 01)
+  LOAD             RUNNING    (line 01)
+  FLEX             RUNNING    (line 01)
+  BENCH            RUNNING    (line 01)
+  CARDS            RUNNING    (line 01)
+  NAMES            RUNNING    (line 01)
+  MUDCOAT          RUNNING    (line 01)
+  MISSIONS         RUNNING    (line 01)
+  PILOTCANFLY      RUNNING    (line 01)
+  TAXICLEAR        RUNNING    (line 01)
+  ARCHETYPES       RUNNING    (line 01)
+  TAILWHEEL        RUNNING    (line 01)
+  WS156            RUNNING    (line 01)
+
+SO FAR: PASS 0 / FAIL 0 / NO VERDICT 0
