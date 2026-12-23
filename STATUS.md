@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 01:56Z
+# WORKER-2 status, 2026-12-23 01:58Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -719,6 +719,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - car4-d (* Garage, asked by A0: 10 gates on claude/garage-car-4 24aed1a3f vs master (DRIVETRAFFIC unknown on master, skipped), then gsel_shot.js on the branch) sent to HELPER-D (idle); out claude/ci-results-car4-d. Note: the line-47 test bug is still in gsel_shot.js on that tip
 - heatadv-2 DONE 01:53 (* Engines heat, e34907ee8 built): claude/ci-results-heatadv-2 829fb962f, HEATNET FAIL (3), COOL PASS. FAIL rows: 'a way out at the firewall end twice as big (ring) passes more air: 0.595 -> 0.595 kg/s'; 'a face and no way out: 0.586 kg/s through the fins, the margin 1.078, the limit engine'; 'NEG (b): the ring zeroed drops the flow (0.595 -> 0.595 kg/s) - the row sees the outlet that is read'. summary.txt has ALL of HEATNET's section (NEG lines included); run.log whole. tracecert2-m next
 - heatadv-3 (* Engines heat, ~3 min: HEATNET,COOL --jobs=1 on 0b780e28c, built) STARTED in the side lane alongside tracecert2-m (light, single-job; report as heatadv-2: verdicts, FAIL rows, ALL of HEATNET's section); out claude/ci-results-heatadv-3
+- * Garage: car3-b NEVER RAN. HELPER-E has been disconnected since 22 Dec 14:01 and never picked up the job (like F). Per Garage's message, the old tip ea07e76f9 was only wanted if it had already run, so it's dropped; car3-c on the new tip is the result. - * World airfields: wxmenu-m1 (10 gates on master 8dec759d6) queued on HELPER-A after a0-rt-fix-4; out claude/ci-results-wxmenu-m1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
