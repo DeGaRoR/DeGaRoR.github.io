@@ -55,7 +55,7 @@ else {
   W = C.makeWorld(0, { island: C.ISLAND_GEN.makeIsland(boot), premises: fs.existsSync(fx) ? fs.readFileSync(fx, 'utf8') : null });
 }
 const sim = C.makeSim(def, W);
-const H = SH.makeSimHost(C, { keepSim: { def, sim }, day: true, world: {}, withV: true,
+const H = SH.makeSimHost(C, { keepSim: { def, sim }, world: {}, withV: true,   // (no `day`: the day ticks, nothing set)
   place: { from: 'HOME', stand: false, seat: true, lineup: has('lineup') } }, W);
 H.queueCmd({ cmd: 'start' });
 const secs = +arg('secs', 150), warm = +arg('warm', 5), META = !has('nometa');
