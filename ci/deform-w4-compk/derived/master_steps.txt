@@ -10,3 +10,9 @@ master 8 | cd /tmp/claude-0/s/252488231960/scratchpad/wtdm/flyDiy/tools && timeo
 master 9 | cd /tmp/claude-0/s/252488231960/scratchpad/wtdm/flyDiy/tools && timeout 2400 node _derived_check.js --shard=9/18 | exit 0 | 2026-12-23T11:21:37Z | 2026-12-23T11:27:18Z | MemAvailable 14 GB
 master 10 | cd /tmp/claude-0/s/252488231960/scratchpad/wtdm/flyDiy/tools && timeout 2400 node _derived_check.js --shard=10/18 | exit 0 | 2026-12-23T11:27:18Z | 2026-12-23T11:33:02Z | MemAvailable 14 GB
 master 11 | cd /tmp/claude-0/s/252488231960/scratchpad/wtdm/flyDiy/tools && timeout 2400 node _derived_check.js --shard=11/18 | exit 0 | 2026-12-23T11:33:02Z | 2026-12-23T11:39:34Z | MemAvailable 14 GB
+master 12 | cd /tmp/claude-0/s/252488231960/scratchpad/wtdm/flyDiy/tools && timeout 2400 node _derived_check.js --shard=12/18 | exit 0 | 2026-12-23T11:39:34Z | 2026-12-23T11:46:59Z | MemAvailable 14 GB
+master 13 | cd /tmp/claude-0/s/252488231960/scratchpad/wtdm/flyDiy/tools && timeout 2400 node _derived_check.js --shard=13/18 | exit 0 | 2026-12-23T11:46:59Z | 2026-12-23T11:52:19Z | MemAvailable 14 GB
+master 14 | cd /tmp/claude-0/s/252488231960/scratchpad/wtdm/flyDiy/tools && timeout 2400 node _derived_check.js --shard=14/18 | exit 0 | 2026-12-23T11:52:19Z | 2026-12-23T12:01:27Z | MemAvailable 14 GB
+master 15 | cd /tmp/claude-0/s/252488231960/scratchpad/wtdm/flyDiy/tools && timeout 2400 node _derived_check.js --shard=15/18 | exit 0 | 2026-12-23T12:01:27Z | 2026-12-23T12:07:42Z | MemAvailable 14 GB
+master 16 | cd /tmp/claude-0/s/252488231960/scratchpad/wtdm/flyDiy/tools && timeout 2400 node _derived_check.js --shard=16/18 | exit 0 | 2026-12-23T12:07:42Z | 2026-12-23T12:13:17Z | MemAvailable 14 GB
+master 17 | cd /tmp/claude-0/s/252488231960/scratchpad/wtdm/flyDiy/tools && timeout 2400 node _derived_check.js --shard=17/18 | exit 1 | 2026-12-23T12:13:17Z | 2026-12-23T12:23:38Z | MemAvailable 14 GB

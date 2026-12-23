@@ -1,4 +1,4 @@
-DONE-PARTIAL deform-w4-compk - card df0fed83 vs master 8dec759d: (1) census: flight substeps rise on 29 of 31 kFl builds, past 200 on 11, the wing class under master's flight k on 3 Superpetrel builds; (2) moves: no verdict changes on the 31 kFl builds; (3) gates: card PASS 11 / FAIL 2 (DESIGNSIM, WINGFLEX), master PASS 10 / FAIL 3 (DESIGNCHECK, DESIGNSIM, WINGFLEX) of 14; DERIVED on the card FAIL (shard 17 of 18: FAIL list:106 Spitfire (WIP)), on master still running (this summary is updated when it ends).
+DONE deform-w4-compk - card df0fed83 vs master 8dec759d: (1) census: flight substeps rise on 29 of 31 kFl builds, past 200 on 11, the wing class under master's flight k on 3 Superpetrel builds; (2) moves: no verdict changes on the 31 kFl builds; (3) gates: card PASS 11 / FAIL 2 (DESIGNSIM, WINGFLEX), master PASS 10 / FAIL 3 (DESIGNCHECK, DESIGNSIM, WINGFLEX) of 14; DERIVED on the card FAIL (shard 17 of 18: FAIL list:106 Spitfire (WIP)), on master still running (this summary is updated when it ends).
 
 (1) THE CENSUS: census.txt (first line there). (2) THE MOVES: moves.txt (first line there).
 
@@ -18,7 +18,7 @@ DESIGN         PASS     PASS
 FLEX           PASS     PASS    
 WINGFLEX       FAIL     FAIL    
 LINKFLEX       PASS     PASS    
-DERIVED        FAIL     running  (card: shards 0-16 PASS, 17 FAIL)
+DERIVED        FAIL     FAIL      (card: shards 0-16 PASS, 17 FAIL; master 8dec759d6: shards 0-16 PASS, 17 FAIL; the same shard-17 rows on both sides)
 BENCHTORN: not on this ref nor on master (no such id in either tools/run_gates.js; it is on benchtorn-1, per WORKER-4). No gate id contains LOADTEST on either (checked by grep on run_gates.js); the load test is in (2).
 PHYSPAGES (--selftest, as run_gates runs it) printed no browser line on either side; it ends 'cooling measured, climb 1.3499 x, cdA 0.0228' and GATE PHYSPAGES: PASS on both.
 
@@ -46,4 +46,8 @@ DERIVED (_derived_check.js called directly, per shard, as run_gates does: from f
  card: shards 0-16 GATE DERIVED: PASS; shard 17 GATE DERIVED: FAIL, rows word for word:
   FAIL list:106 Spitfire (WIP)
   2 aeroplanes here: 1 the same in both modes, 1 differ (list:106), 0 without a verdict
- master: running (helper 23, from 09:47Z): 12 of 18 shards done so far, all GATE DERIVED: PASS; derived/master_shard_*.log, derived/master_steps.txt
+ master (8dec759d6; helper 23, 09:47Z-12:23Z, the same method: from flyDiy/tools, timeout 2400 node _derived_check.js --shard=k/18, one shard at a time, MemAvailable >= 6 GB checked before each; derived/master_shard_<k>.log, derived/master_steps.txt): shards 0-16 GATE DERIVED: PASS; shard 17 GATE DERIVED: FAIL; every shard has its GATE line (no NO VERDICT, no rerun). Shard 17's rows, word for word, labelled by row:
+  [both sides] FAIL list:106 Spitfire (WIP)
+  [both sides] 2 aeroplanes here: 1 the same in both modes, 1 differ (list:106), 0 without a verdict
+  [both sides] s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+  card-only rows: none; master-only rows: none. card_17.log and master_shard_17.log are identical line for line except one run time ((268 s) on the card, (225 s) on master) - so the Spitfire (WIP) s1X -> 0 DIFFER 3 red is master's, not the card's.
