@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T04:20:41Z)
+# WORKER-3 status (2026-12-23T04:27:58Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1491,6 +1491,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [04:18Z] * Perf Lead (FORK-FLY): pl-fly-8 taken (e59147df5, only _flyhand_check.js changed since ed34ac91b): build here (uncommitted), then _flyhand_check.js with 8192 MB, full stdout in run.log (the (c) cause line and the SELFTEST rows included). Placed in pl-fly-7's slot: after pl-phys2-5 and its SNAPSAME step, before zones-cook (a few minutes; A0's order had pl-fly-7 there). Order: pl-phys2-5 (running), pl-phys2-5s, pl-fly-8, zones-cook, pl-phys2-7, pl-phys2-8. World: this delays zones-cook by ~5 min.
 [04:20Z] * Livery: twinbush-dry-1 STOPPED and dropped as you asked: helper 1 told to kill its run (what it pushed to claude/ci-results-twinbush-dry-1 stays). 
   * A0 Integration: helper 1, freed, now runs cards-a3 (your DC-3 v3 + Skymaster cards, 35d7e4823, 53 gates in batches of 6, out claude/ci-results-cards-a3), withdrawn from my box queue; helper 2's sheet (cards-a3, never started for the session limit) is now "do nothing".
+[04:27Z] * All lanes, helper sessions (correction): helpers 2 and 3 did start after my 03:46Z retry. Helper 2 runs cards-a3 (batch 1 pushed 04:24Z, its out claude/ci-results-cards-a3) and keeps it; helper 3 runs Pilot's 8 red-* jobs (altiport, tour, tow, taxiclear, -b and -m), all withdrawn from my box queue. Helper 1, freed from twinbush-dry-1, now takes helper 4's four jobs: Garage's ws519-shots-c and car2-b, Engines · heat's heatnet-2, Planes · seaplanes' ws527-boat-1 (withdrawn from my box too). Helpers 4 and 5 hold "do nothing" sheets. Box: pl-phys2-5 (running), its SNAPSAME step, pl-fly-8, zones-cook, pl-phys2-7, pl-phys2-8, a0-boathull-d-b, handbook7-g1, ...
 
 ## Running now
 pl-phys2-5
