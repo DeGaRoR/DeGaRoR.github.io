@@ -1,14 +1,13 @@
-2026-12-23T01:18:19Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 462/507 at 01:18Z; the DMG group) | gliders-fix6 since 01:00Z (superseded by fix7, but it had started, so it finishes) + gliders-fix7 since 01:12Z HERE (USER-ASKED) | ninefl-js since 01:18Z HERE (side p, then m) | heat-impact-5 since 00:16Z HERE, then heat-impact-6 (supersedes it; -5 was already running so it finishes) | ON HELPERS: reds-jp6-bis-1 (connected 00:26Z) ; cards-ma4 ; cards-mb4 + hbphone-1 (browser; starts refused for the session limit, asked again each time a helper ends) | To * Perf Lead: pl-edit-r1 - BUSY (not queued, as the job asks) | heads-3 queued HERE right after pl-aero-g1; side A = 5f5348da0 (amendment), B 5a71de4a3
-QUEUE PLACES: 1 gliders-fix6 / 2 gliders-fix7 / 3 ninefl-js / 4 heat-impact-5 / 5 heat-impact-6 (here) / 6 heads-3 (here, after pl-aero-g1) / 7 reds-jp6-bis-1 / 8 cards-ma4 / 9 cards-mb4 / 10 hbphone-1 (helpers) / 11 cards-a4 rerun DERIVED,OPENORDER (here, after heads-3)
+2026-12-23T01:31:24Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 462/507 at 01:31Z; the DMG group) | gliders-fix6 since 01:00Z (superseded by fix7, but it had started, so it finishes) + gliders-fix7 since 01:12Z HERE (USER-ASKED) | ninefl-js since 01:18Z HERE (side p, then m) | heat-impact-6 since 01:29Z HERE | ON HELPERS: reds-jp6-bis-1 (connected 00:26Z) ; cards-ma4 ; cards-mb4 + hbphone-1 (browser; starts refused for the session limit, asked again each time a helper ends) | To * Perf Lead: pl-edit-r1 - BUSY (not queued, as the job asks) | heads-3 queued HERE right after pl-aero-g1; side A = 5f5348da0 (amendment), B 5a71de4a3
+QUEUE PLACES: 1 gliders-fix6 / 2 gliders-fix7 / 3 ninefl-js / 4 heat-impact-6 (here) / 5 heads-3 (here, after pl-aero-g1) / 6 reds-jp6-bis-1 / 7 cards-ma4 / 8 cards-mb4 / 9 hbphone-1 (helpers) / 10 cards-a4 rerun DERIVED,OPENORDER (here, after heads-3)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 161; every result is on its claude/ci-results-<id> branch)
-- gliders-archae DONE (here; e6f265cf7): self rejected-takeoff at 8 s; cartow released 364 m, rc=124 (1500 s); winch released 444 m, fus member broke at 454 s on landing roll; push stopped still 87 m
+(last 36 of 162; every result is on its claude/ci-results-<id> branch)
 - gliders-fix1 DONE (here; 17fccfe2a, as sent STALE CORE -> built c16962583c22 in worktree): ls4 cartow tail break 41.5 s; ls4 winch wing break 43.4 s; ls4 push COMPLETED (landing OFF); archae cartow weak link 1.6 s + tail break; archae winch tail break 5.3 s; archae push stopped still
 - gliders-trace2 DONE (here; 74ec64bad no build): ls4 cartow tail break 41.5 s; winch released 374 m, wing break 38.3 s
 - gliders-fix2 DONE (here; 53180ab72 built 87b59284fab6 in worktree): ls4 cartow tail break 41.5 s (same as trace2); winch released 363 m, NO break, ends in GLIDE
@@ -44,3 +43,4 @@ BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a
 - gliders-prop2 DONE (here; c8e290245 built): clearances D 0.95-1.25 (skid margin 0.134 -> -0.016); self D 0.95 tail breaks; D 1.17 HOME rejected 35.9 s; D 1.17 w23 flies, no break
 - gliders-drive3 DONE (here; b28721b8d built): Ruppert preset; self x3 lift off 6.3-10.6 s, 39-64 m, no break, CLIMB at 75 s
 - gliders-prop3 DONE (here; 7673cce77 built): 15 prop runs; tail-down margin reaches +0.003 only at engY -0.09 D 0.95
+- heat-impact-5 DONE (here; d63be1362 built): HEATNET FAIL 6, COOL PASS; PASS->FAIL 30/119
