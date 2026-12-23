@@ -364,32 +364,62 @@
  {
   "id": "CLOCK",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CLOCK: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CLOCKBAKE",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CLOCKBAKE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CLIMATE",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CLIMATE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WEATHERPLAN",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WEATHERPLAN: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SOILWET",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SOILWET: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "FOG",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FOG: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ATMO",

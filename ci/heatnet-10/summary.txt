@@ -1,4 +1,4 @@
-COUNTS 36 PASS / 0 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 407 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 42 PASS / 0 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 401 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -72,12 +72,18 @@ MIXLEAD          line6  PASS
     GATE MIXLEAD: PASS
 DAY              line6  PASS
     GATE DAY: PASS
-CLOCK            line7  PENDING
-CLOCKBAKE        line7  PENDING
-CLIMATE          line7  PENDING
-WEATHERPLAN      line7  PENDING
-SOILWET          line7  PENDING
-FOG              line7  PENDING
+CLOCK            line7  PASS
+    GATE CLOCK: PASS
+CLOCKBAKE        line7  PASS
+    GATE CLOCKBAKE: PASS
+CLIMATE          line7  PASS
+    GATE CLIMATE: PASS
+WEATHERPLAN      line7  PASS
+    GATE WEATHERPLAN: PASS
+SOILWET          line7  PASS
+    GATE SOILWET: PASS
+FOG              line7  PASS
+    GATE FOG: PASS
 ATMO             line8  PENDING
 FMIST            line8  PENDING
 CLOUD            line8  PENDING
