@@ -1,0 +1,10 @@
+reds-cowl-2: two attempts on helper 23 beside ws554a-g1 R2 (DERIVED shards, ~5.8 GB node each, two at a time); neither reached END. The job was then MOVED to helper 20 (its results are this folder's top, not here).
+ref: eba7fb0ce3a21a87ad153b73061364bd070f3ece; each attempt in a fresh detached worktree (rev-parse eba7fb0ce3a21a87ad153b73061364bd070f3ece checked); run.sh checked out master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 itself
+command: CHROME=/opt/pw-browsers/chromium OUT=ci/reds-cowl-2 bash ci/reds-cowl/run.sh
+attempt 1: UTC 2026-12-23T06:25:49Z -> 2026-12-23T06:40:49Z, cut by my own 900 s timeout; node exit 0 (node.json written, node.err empty); page.log empty; no "page exit" line, no END
+attempt 2: UTC 2026-12-23T06:42:00Z -> stopped by me 2026-12-23T06:50:19Z (its run.sh, jpp_cowl.js and its own Chromium, profile /tmp/jpp_*, killed by pid); node exit 0 (node.json written, node.err empty); page.log empty; no END
+the kernel's OOM lines (dmesg), word for word:
+  [18537.126925] Memory cgroup out of memory: Killed process 15948 (chrome) total-vm:1534581320kB, anon-rss:5460688kB, file-rss:2224kB, shmem-rss:47244kB, UID:0 pgtables:25616kB oom_score_adj:300
+  [19517.625215] Memory cgroup out of memory: Killed process 16492 (chrome) total-vm:1534589652kB, anon-rss:4613792kB, file-rss:2032kB, shmem-rss:63664kB, UID:0 pgtables:24220kB oom_score_adj:300
+  (15948 at ~06:27Z: attempt 1's renderer; 16492 at ~06:44Z: attempt 2's renderer, a child of its jpp_cowl.js)
+nproc: 4
