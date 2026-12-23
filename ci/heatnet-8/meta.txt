@@ -1,0 +1,6 @@
+job: heatnet-8 (* Engines · heat, via WORKER-2): the full core battery (457 tier:core gates, heatnet8_lines.txt from the kit at 1decc06ff, 20 lines of 24) on B, then each red on M
+B = 0b780e28ce014de7df568e89b8cfe8864c8800e7 (claude/engines-heat-wip) in /workspace/wt; M = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master) in /workspace/wtfix
+per line, from flyDiy: node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=<the line's ids> > B_Lnn.log, each capped at 110 min (one background task per line); gates left with no GATE line rerun in lines of 6 (B_Snn.log), then alone --jobs=1 (B_A_<gate>.log); B reds on M in lines of 6, --jobs=2 (M_Rnn.log)
+built B at 2026-12-23T03:57:46Z: syntax OK, build c764ee9d50e1
+B_L01.log: HEAD 0b780e28ce014de7df568e89b8cfe8864c8800e7, checked; nproc 4, loadavg 0.47 0.92 1.04 1/158 3114; start 2026-12-23T03:57:46Z
+B_L01.log: end 2026-12-23T04:03:40Z
