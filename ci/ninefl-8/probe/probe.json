@@ -1,0 +1,187 @@
+[
+ {
+  "cell": "jodel:w4:student",
+  "outcome": "completed",
+  "t": 903,
+  "goArounds": 0,
+  "apps": [
+   {
+    "t0": 814.7,
+    "how": "FLARE",
+    "turn": {
+     "s": 1,
+     "bank": 6,
+     "thr": 0.16,
+     "thrMax": 0.16,
+     "thrBefore": 0.18,
+     "dh": -4.4,
+     "aboveIn": -2,
+     "aboveOut": -3
+    },
+    "rollout": {
+     "m": 771,
+     "s": 33.4,
+     "agl": 92,
+     "above": -3
+    },
+    "final": {
+     "vsMin": -5.4,
+     "cmdMin": -3.1,
+     "aboveMax": 2,
+     "aboveGate": -3
+    }
+   }
+  ],
+  "landing": {
+   "pastAim": 37,
+   "sink": 1.07,
+   "V": 16.5
+  },
+  "flare": {
+   "entryAgl": 7.16,
+   "entryVs": -4.2,
+   "t0": 863.1,
+   "dur": 6.1
+  },
+  "roll": {
+   "far": 32,
+   "end": 32,
+   "back": 0,
+   "thrMax": 1
+  },
+  "slopeRoll": {
+   "end": "parked-loop",
+   "short": 84
+  },
+  "damage": null,
+  "says": [
+   "38.2s vx-climb: ground ahead above the aeroplane — climbing at Vx 25.3 m/s until clear",
+   "651.9s terrain-react: the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 861 m (planned 859)",
+   "869.2s slope: rolling up a 31.1 % grade - power on to the top, 114 m",
+   "872.7s slope-parked: the nose swung off the roll - stopped on the brakes 84 m short of the top"
+  ]
+ },
+ {
+  "cell": "jodel:w4:expert",
+  "outcome": "completed",
+  "t": 864,
+  "goArounds": 0,
+  "apps": [
+   {
+    "t0": 756.9,
+    "how": "FLARE",
+    "turn": {
+     "s": 12,
+     "bank": 24,
+     "thr": 0.31,
+     "thrMax": 1,
+     "thrBefore": 0.26,
+     "dh": -16.6,
+     "aboveIn": -6,
+     "aboveOut": -2
+    },
+    "rollout": {
+     "m": 962,
+     "s": 42.7,
+     "agl": 119,
+     "above": -2
+    },
+    "final": {
+     "vsMin": -3.2,
+     "cmdMin": -3,
+     "aboveMax": 0,
+     "aboveGate": -1
+    }
+   }
+  ],
+  "landing": {
+   "pastAim": 40,
+   "sink": -0.34,
+   "V": 16.6
+  },
+  "flare": {
+   "entryAgl": 5.94,
+   "entryVs": -2.91,
+   "t0": 808.3666666666667,
+   "dur": 5.8
+  },
+  "roll": {
+   "far": 110,
+   "end": 110,
+   "back": 0,
+   "thrMax": 1
+  },
+  "slopeRoll": {
+   "end": "top",
+   "short": 2
+  },
+  "damage": null,
+  "says": [
+   "33s vx-climb: ground ahead above the aeroplane — climbing at Vx 25.3 m/s until clear",
+   "814.2s slope: rolling up a 31.1 % grade - power on to the top, 111 m",
+   "833.7s slope-top: at the top of the strip"
+  ]
+ },
+ {
+  "cell": "jodel:w4:club",
+  "outcome": "completed",
+  "t": 859,
+  "goArounds": 0,
+  "apps": [
+   {
+    "t0": 770,
+    "how": "FLARE",
+    "turn": {
+     "s": 11.7,
+     "bank": 23,
+     "thr": 0.3,
+     "thrMax": 0.52,
+     "thrBefore": 0.26,
+     "dh": -16.7,
+     "aboveIn": -6,
+     "aboveOut": -2
+    },
+    "rollout": {
+     "m": 931,
+     "s": 40.7,
+     "agl": 114,
+     "above": -2
+    },
+    "final": {
+     "vsMin": -3.7,
+     "cmdMin": -3,
+     "aboveMax": 0,
+     "aboveGate": -2
+    }
+   }
+  ],
+  "landing": {
+   "pastAim": 39,
+   "sink": 0.42,
+   "V": 16.5
+  },
+  "flare": {
+   "entryAgl": 6.09,
+   "entryVs": -3.07,
+   "t0": 820.3833333333333,
+   "dur": 5.8
+  },
+  "roll": {
+   "far": 33,
+   "end": 33,
+   "back": 0,
+   "thrMax": 1
+  },
+  "slopeRoll": {
+   "end": "parked-loop",
+   "short": 83
+  },
+  "damage": null,
+  "says": [
+   "38.4s vx-climb: ground ahead above the aeroplane — climbing at Vx 25.3 m/s until clear",
+   "669.7s terrain-react: the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 849 m",
+   "826.2s slope: rolling up a 31.1 % grade - power on to the top, 112 m",
+   "829.3s slope-parked: the nose swung off the roll - stopped on the brakes 83 m short of the top"
+  ]
+ }
+]

@@ -2,7 +2,7 @@ job: ninefl-8 (* Pilot)
 ref: f66a40914d494f2e74c38c0117033a572e6b901c ; git rev-parse HEAD in the worktree: f66a40914d494f2e74c38c0117033a572e6b901c ; master 8dec759d6 is an ancestor: yes
 build: cd flyDiy && node tools/build.js > ../ci/ninefl-8/build.log 2>&1 ; exit code 0 (build not committed)
 (1) node --max-old-space-size=3500 tools/final_probe.js --cells jodel:w4:student,jodel:w4:expert,jodel:w4:club --out ../ci/ninefl-8/probe --json ../ci/ninefl-8/probe/probe.json > ../ci/ninefl-8/probe.log 2>&1
-    exit code: (running) ; UTC 2026-12-23T06:26:06Z -> (running)
+    exit code: 0 ; UTC 2026-12-23T06:26:06Z -> 2026-12-23T06:49:06Z
 (2) node tools/run_gates.js --no-build --jobs=2 --verbose --only=WS109,NINESTRIPS,STOL,PILOTMATRIX,APSMOOTH,ALTIPORT > ../ci/ninefl-8/gates.log 2>&1
     exit code: (running / not started) ; UTC end (running)
 UTC start (build): 2026-12-23T06:26:02Z

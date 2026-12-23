@@ -1,9 +1,9 @@
-RUNNING — partial: ninefl-8 on f66a40914: gates PASS 0 / FAIL 0 / NO VERDICT 0 of 6; probe exit (running) (6 pending)
+RUNNING — partial: ninefl-8 on f66a40914: gates PASS 0 / FAIL 0 / NO VERDICT 0 of 6; probe exit 0 (6 pending)
 
 == probe ==
-probe exit code: (running)
-probe last line: (empty)
-probe files: 
+probe exit code: 0
+probe last line: jodel:w4:club             completed  0  | 931m/40.7s/114m 23deg/0.3(0.26)/11.7s -2/-2/0 -3.7/-3 FLARE | 39 m, 0.42 m/s | roll 33 m, end 33, back 0 m, thr<=1 {"end":"parked-loop","short":83}
+probe files: probe/jodel_w4_club.csv, probe/jodel_w4_expert.csv, probe/jodel_w4_student.csv, probe/probe.json
 
 == per gate: verdict and GATE line(s) word for word ==
 -- WS109: pending
