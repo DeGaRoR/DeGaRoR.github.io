@@ -160,3 +160,21 @@ done tools/fixtures/test_copies/c172r_wipline2350_landprop_2026-10-20.json nb 55
 ### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/_bench_fixture_build.json builds/tools__fixtures__test_copies___bench_fixture_build.json   (04:25:16)
 done tools/fixtures/test_copies/_bench_fixture_build.json nb 404 cert 17028 ms under 16 (t 0 c 16) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
 # exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json builds/tools__fixtures__test_copies__build_v10_c172_wipline2350_2026-09-20.json   (04:25:36)
+done tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json nb 543 cert 24723 ms under 236 (t 152 c 211) tailJ 24 excl {"gear":106,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json builds/tools__fixtures__test_copies__build_v10_engcfg_four_2026-10-22.json   (04:26:00)
+done tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json nb 413 cert 23464 ms under 47 (t 12 c 44) tailJ 24 excl {"gear":15,"engine":4,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json builds/tools__fixtures__test_copies__build_v10_engcfg_pushpull_2026-10-22.json   (04:26:24)
+done tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json nb 552 cert 24529 ms under 69 (t 23 c 61) tailJ 0 excl {"gear":15,"engine":6,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json builds/tools__fixtures__test_copies__build_v10_engcfg_trimotor_2026-10-22.json   (04:26:49)
+done tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json nb 408 cert 22192 ms under 56 (t 12 c 53) tailJ 24 excl {"gear":15,"engine":5,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/build_v9_stock_2026-09-15.json builds/tools__fixtures__test_copies__build_v9_stock_2026-09-15.json   (04:27:11)
+done tools/fixtures/test_copies/build_v9_stock_2026-09-15.json nb 404 cert 17947 ms under 16 (t 0 c 16) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json builds/tools__fixtures__test_copies__cessnaMetal_pod_2026-10-22.json   (04:27:29)
+done tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json nb 474 cert 23994 ms under 45 (t 12 c 42) tailJ 24 excl {"gear":37,"engine":3,"noPhysics":0}
+# exit 0
