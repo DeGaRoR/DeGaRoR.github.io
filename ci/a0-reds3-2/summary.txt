@@ -183,3 +183,49 @@ TOW FAIL  [0/3 FAIL, 1/3 PASS, 2/3 PASS]  ((exit code 1))
 
 totals: 1 PASS, 11 FAIL, 0 NO VERDICT, 0 SKIPPED of 12
 run_gates exit code 0 (all 5 lines run)
+
+== card ea6330c02 vs master 153f9bd52 by FAIL row (master: its own worktree, as committed, BUILT, HEAD checked, run_gates_long; master.log / master2.log). WS109 PASS on the card (4/4 shards): not run on master. ==
+TAKEOFF: card GATE TAKEOFF: FAIL | master GATE TAKEOFF: FAIL 
+    same (word for word):
+      FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+    NEW (card only):
+    only on master (green on the card):
+RADIALDIV: card GATE RADIALDIV: FAIL (3) | master GATE RADIALDIV: FAIL (3) 
+    same (word for word):
+      FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+      FAIL mosquito: FLIGHT airborne inside 300 s
+      FAIL mosquito_1: FLIGHT airborne inside 300 s
+    NEW (card only):
+    only on master (green on the card):
+LINEUP: card GATE LINEUP: FAIL (6) | master GATE LINEUP: FAIL (6) 
+    same (word for word):
+      FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+      FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+      FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+      FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+      FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+      FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+    NEW (card only):
+    only on master (green on the card):
+ROUTE: card GATE ROUTE: PASS GATE ROUTE: FAIL GATE ROUTE: FAIL | master GATE ROUTE: PASS GATE ROUTE: FAIL GATE ROUTE: FAIL 
+    same (word for word):
+      FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+      FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+      FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
+    NEW (card only):
+    only on master (green on the card):
+TAXICLEAR: card GATE TAXICLEAR: FAIL (9) GATE TAXICLEAR: FAIL (1) GATE TAXICLEAR: FAIL (1) GATE TAXICLEAR: PASS | master GATE TAXICLEAR: FAIL (9) GATE TAXICLEAR: FAIL (1) GATE TAXICLEAR: FAIL (1) GATE
+    same (word for word):
+      FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+      FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driv
+      FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), dri
+      FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driv
+      FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driv
+      FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driv
+      FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driv
+      FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driv
+      FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m 
+      FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven
+      FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 
+    NEW (card only):
+    only on master (green on the card):
