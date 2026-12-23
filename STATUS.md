@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-23 01:06Z
+# WORKER-2 status, 2026-12-23 01:13Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **car1-a**, started 00:13Z
+- **heatadv-1**, started 01:13Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -700,15 +700,16 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 23 Dec: HELPER-F archived (the user's yes). F was disconnected since 22 Dec 12:31 and never picked up a0-rt-fix-4, so that job hadn't started; it is now HELPER-H's (told to skip its old pl-edit-m1 prompt, already done here); results will go in ci/a0-rt-fix-4/w2h/ on top of WORKER-6c's stopped run
 - ws533-rs (* Garage) on HELPER-D, 7f81fcf2d, exit 0, 00:56-01:00: claude/ci-results-ws533-rs 1c4ed67fd. Per D: ramp 10 every row ok except FAIL CARPLACES; ramp 15 PLAIN, TRIP, CARPLACES ok, LANE FAIL (lane stop 1.15 m vs 1.60 m at ramp 10). out.txt word for word
 - a0-skisnow-2 DONE on HELPER-A (A0, release-critical): claude/ci-results-a0-skisnow-2 25bc2c2f2, PASS 8 / FAIL 0 / NO VERDICT 0, nproc 4, nothing else running. SKIS PASS on CARD 7187fb26c and MASTER 8dec759d6; SNOWMUDFX PASS x3 each, interleaved. Plain run_gates prints no cost numbers, so A added a labelled SUPPLEMENT (the gate file's own --show, 3x per side, ci/a0-skisnow-2/show/, all PASS; gate file byte-identical both sides). Powder take-off median/p99 us (bound p99 < 1000): CARD 125/674, 93/594, 108/661; MASTER 150/722, 119/628, 92/553. Mud: CARD 50/528, 55/593, 75/655; MASTER 84/491, 78/514, 71/458. No FAIL rows
+- car1-a DONE 01:13 (* Garage, WS-531): claude/ci-results-car1-a c083322fa. Branch 2fe53f33d: DRIVE-TRIP FAIL, VEHICLE PASS, TOW FAIL, TRAILER PASS. Master 8dec759d6: DRIVE-TRIP PASS, VEHICLE PASS, TOW FAIL, TRAILER PASS. Branch's own red row: TRIP (the body's corners off the road 1.52 m at most, 29 corner-samples past 0.3 m, worst at -3275, -8902; master 0.45 m, 3 samples). TOW's ALTIPORT (landed OFF Glider Field) and PERF (glider frame 9.974 ms with the line, master 8.594) red on both. LANE ok on the branch (0.00 m median, 91 % within 0.3 m); master prints no LANE row. PLAIN, RUNWAY, CARPLACES ok both. heatadv-1 STARTED 01:13
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | heatadv-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| car1-a | 01:13 | end | car1-a: branch DRIVE-TRIP: FAIL;VEHICLE: PASS;TOW: FAIL;TRAILER: PASS / master DRIVE-TRIP: PASS;VEHICLE: PASS;TOW: FAIL;TRAILER: PASS; car1-a (* Garage, WS-531): branch 2fe53f33d823f89a654784227d938a96cc545eeb (claude/garage-car-1) vs master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, both built here; verdicts from each check's own GATE line; full logs run.log (branch) and master.log; exits: build exit 0 == _drive_trip_check exit 1 == _vehicle_check exit 0 == _tow_check exit 1 == _trailer_check exit 0; GATE lines:; FAIL rows, word for word:; DRIVE-TRIP's TRIP / LANE / PLAIN / RUNWAY / CARPLACES  |
 | heatnet-4 | 00:13 | end | FAIL  PASS 4 / FAIL 2 / NO VERDICT 0; heatnet-4 (* Engines heat (cooling revamp)): ref e207beebc2b975b1c39636c4497293b49f2f660a (claude/engines-heat-wip, built here), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 HEATNET        PASS; L01 COOL           PASS; L01 COWL           PASS; L01 JOIN           PASS; L01 JOINPARITY     3 FAIL; L01 ARCHETYPES     PASS / PASS / FAIL (3) / FAIL (1); FAIL rows with their detail (the lines after eac |
 | red-missionfeas-m | 23:32 | end | FAIL  PASS 0 / FAIL 1 / NO VERDICT 0; red-missionfeas-m (* Pilot, the A side (master) of the MISSIONFEAS red): ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master 8dec759d6, no build), no build; one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 MISSIONFEAS    FAIL (2); FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate: |
 | red-missionfeas-b | 23:22 | end | DONE  PASS 1 / FAIL 0 / NO VERDICT 0; red-missionfeas-b (* Pilot, the B side of the MISSIONFEAS red): ref 086f9be7ee7429315b6701fa5d1323e08193793d (claude/nine-strips-flare 086f9be7e, built here), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 MISSIONFEAS    PASS; FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate: |
