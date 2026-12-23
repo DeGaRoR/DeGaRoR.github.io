@@ -124,7 +124,11 @@ function child(k) {
       const sim = C.makeSim(def2, null); sim.reset(0);
       const gross = def2.parts && def2.parts.designGross > sim.totalM ? def2.parts.designGross : sim.totalM;
       PB.ballast(sim, gross - sim.totalM);
-      const W = sim.totalM * 9.81, M = Pf.marks, rows = PB.sweepAt(def2, sim, W, M.Vs);
+      // (the sweep on the def's OWN stall speed, as the page flies it: marks.Vs is that speed ROUNDED to the millimetre, and a
+      // grid stepped off the rounded one drifts up to 4 x its error by 4 Vs - past the rows' 1 mm/s; ws547-2/3 C172 and twin)
+      const g2 = def2.params.gen || {}, VsDef = g2.VsMeas || g2.Vs || 15;
+      const W = sim.totalM * 9.81, M = Pf.marks, rows = PB.sweepAt(def2, sim, W, VsDef);
+      ok(near(M.Vs, VsDef, 1e-3), 'PERF the marked stall speed ' + M.Vs + ' vs the def\'s ' + VsDef);
       ok(near(Pf.kg, sim.totalM, 0.06), 'PERF weight ' + Pf.kg + ' vs ' + sim.totalM);
       ok(rows.length === Pf.sl.length, 'PERF rows ' + Pf.sl.length + ' vs the sweep ' + rows.length);
       const bad = Pf.sl.filter((r, i) => !rows[i] || !near(r[0], rows[i].V, 1e-3) || !near(r[4], rows[i].drag, 0.06) || !near(r[5], rows[i].T1, 0.06) ||
