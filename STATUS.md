@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-23T12:05:26Z
+# WORKER-1 status, 2026-12-23T12:10:47Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -38,6 +38,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - floatcg-race-1  ref=2abad8927bcd93cf771e43c5139290026084cabf build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - wxmenu-1  ref=778ead81fed40f285895f04dafa7c3e5e4d7c8bf build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-ws561-1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- reds-ls4arch-1  ref=6f0628a0e51c0e7a9804bcbde6f8e8fa274288fe
 - planes-wf3b-2  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pl-wslook-g1  ref=7affbc94521190133f5b86f693ccbece188d64f4
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -778,6 +779,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 11:44Z Planes: planes-ws551-a3 DONE d46c726e1 (claude/ci-results-planes-ws551-a3), d25fad230 built here: PASS 23 / FAIL 3; table a3 vs m2 in summary.txt. Same on both: STORYPACK (the one row, word for word: FAIL 13 every aerodrome a place of some mission, w9..w24) and PHONETAP (both rows threw page_rig: not on a real GPU - this box, not a verdict; they differ only in the [s] time prefix). a3 only: MEDIA FAIL index.html names career_core.2356fa2b.js: not tracked by git - the chunk this worker built and does not commit; the ref has no (built) commit for that chunk yet, so MEDIA goes green once WS-551's (built) commit carries it. Every other gate PASS both sides (TUTORFLY ~2350 s each). Next: planes-ws561-1 still HELD (8bcb9150c not on origin).
 - 11:45Z Planes: JOB planes-ws551-a4 + m4 set up as one job on claude/ci-results-planes-ws551-a4: a4 aaeee8296 (6 commits on 30bc6dbc9), then m4 30bc6dbc9 in its own worktree, each built (sources only, never committed), the 25 gates (a3's list less PHONETAP) --jobs=2 --verbose; summary: the by-gate table a4 vs m4 and, for every red on either side, the FAIL lines that differ (a3's format; the [s] time prefix no longer hides rows). Next after the running reds-cause-m1 (A0 REDS, queued earlier; about 30-60 min); ws561-1 stays HELD (8bcb9150c still not on origin), so a4/m4 go first. About 1 h 30 for both sides.
 - 12:05Z Pilot (A0 REDS): reds-cause-m1 DONE (claude/ci-results-reds-cause-m1), on 8dec759d6 as queued (master has since moved to 30bc6dbc9): all 3 FAIL. PILOTMATRIX (6 regressed: cub:HOME:x2 verdict true -> warn; cub:HOME:x4 warn -> false, swing 15 -> 25.1; cub:HOME:calm:hamfist true -> warn, sink 0.82 -> 2.04, swing 2.6 -> 8.2; stearman cells marked X). TAILWHEEL (1): I down & out lands 18.14 m/s, roll-out 0 deg. FLIGHTQ (1): the Birdman lands (rejected-takeoff) but fails its pitch, wings and speed - null. Blocks whole in summary.txt. Now running: Planes' planes-ws551-a4 + m4 (started 12:04Z).
+- 12:10Z A0 REDS: JOB reds-ls4arch-1 set up: 6f0628a0e (HEAD checked; tools-only on 30bc6dbc9, no build), your command as sent, from flyDiy/; summary: run.txt whole (END 0 last), winch_new vs winch_master row by row (identical or every differing line), the ls4 lines, every FAIL row of gates.log; all logs committed. Next after Planes' planes-ws551-a4 + m4 (running since 12:04Z, about 1 h 30).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
