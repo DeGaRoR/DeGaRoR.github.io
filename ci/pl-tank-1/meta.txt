@@ -8,3 +8,5 @@ TANKTAIL is not on master (no tools/_tanktail_check.js, no run_gates id: master 
 TANKTAIL has no --selftest (its header: 'node tools/_tanktail_check.js -> GATE TANKTAIL: PASS|FAIL')
 card build exit 0, 2026-12-23T02:17:29Z - 2026-12-23T02:17:33Z (not committed)
 card node gates exit 1, 2026-12-23T02:17:33Z - 2026-12-23T02:35:55Z
+card browser gates exit 0, 2026-12-23T02:35:58Z - 2026-12-23T02:39:45Z
+card git status --porcelain after (never committed): 4 entries
