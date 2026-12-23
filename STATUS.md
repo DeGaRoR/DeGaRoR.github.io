@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 19:07Z
+# WORKER-2 status, 2026-12-23 19:30Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -853,6 +853,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - zones-full-1-a (HELPER-A) after L10: 99aa64105, PASS 41 / FAIL 4 / NV 0, no cuts. L09: DESTTO FAIL ('store:cub outside: took off (30 m up), no crash - t 300 s, ...'), MISSIONFEAS FAIL (2) (TAXI-HOME + stops on the stand 913.4 m: same pair as master in a0-reds2-2b). L10: TREECRASH PASS/FAIL/FAIL (cub/trunk25, metal/trunk0 MOVED; load test 'at 5.7 g BROKE UP, 4 BROKEN'), IMPSHARE FAIL (only row 'the page run threw: Error: page_rig: a page call took over 150 s': box suspect). L11 running
 - reds-ws582-1 part B DONE 18:51 (65fdb1745): 15 A/Bs (da62, twinBush, pushPull x none/prop/z/fuel/all). da62: circuit FAILS under every knob (capsized / rejected-takeoff), full stop ok. twinBush: circuit FAILS under every knob (capsized; all = gave-up); full stop ok with prop or fuel, FLARE at 700 s with none or z, GOAROUND with all. pushPull: both FAIL under every knob (null, BASE at 700 s). Part C (skymaster mw5 pittsAlike) STARTED 18:51
 - reds-ws582-1 part C DONE 19:06 (e82880487): skymaster both FAIL under every knob (null, FINAL at 700 s); mw5 and pittsAlike circuit FAIL under every knob (rejected-takeoff), full stop ok. No knob changes any of the 3. Part D (p38 fourEngine + page births flown + END 0) STARTED 19:07
+- 19:30 check: zones-full-1 L05 ended 19:29 (alone reruns going). reds-ws582-1 part D: p38 none/z/fuel ok, prop and all FAIL (null, DOWNWIND at 700 s); fourEngine ok under none/prop/z/fuel; page flights next. HELPER-A 99aa64105 (L11 running). HELPER-D 2dc4522e1 after L14: PASS 43 / FAIL 3 / NV 0: INSTANT FAIL (4 rows differ), LAZY FAIL (1) ('default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it'), TREESHEETS FAIL (P0 'page_rig: a page call took over 150 s': box suspect)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
