@@ -21,3 +21,11 @@ branch --why a:da62 exit 0
 branch --why a:chinook exit 0
 
 ##### G1 exit 0 (2026-12-23T22:00:01Z)
+
+##### G2 (2026-12-23T22:00:09Z): cd /workspace/wt-ws563-g && git -C /workspace/DeGaRoR.github.io fetch -q origin 30bc6dbc9c454b9a806e1f44de43fb22984d394e && (git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-ws563-g-master 2>/dev/null; git -C /workspace/DeGaRoR.github.io worktree add -q --detach /workspace/wt-ws563-g-master 30bc6dbc9c454b9a806e1f44de43fb22984d394e) && cd /workspace/wt-ws563-g-master && test "$(git rev-parse HEAD)" = 30bc6dbc9c454b9a806e1f44de43fb22984d394e && echo 'master HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e, checked' && git -C /workspace/DeGaRoR.github.io show 696ed426c45c174e6029bb3ffd97c82f25cd550d:flyDiy/tools/_ws563_alone_probe.js > /tmp/claude-0/s/332331117311/scratchpad/ws563_probe_g.js && cd flyDiy && node tools/build.js > /workspace/worker6/ws563-g-files/master_build.log 2>&1; echo "master build exit $?"; : > /workspace/worker6/ws563-g-files/why_master.txt; for id in f:floats a:stearman; do node /tmp/claude-0/s/332331117311/scratchpad/ws563_probe_g.js --why $id >> /workspace/worker6/ws563-g-files/why_master.txt; echo "master --why $id exit $?"; done
+master HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e, checked
+master build exit 0
+master --why f:floats exit 0
+master --why a:stearman exit 0
+
+##### G2 exit 0 (2026-12-23T22:02:03Z)
