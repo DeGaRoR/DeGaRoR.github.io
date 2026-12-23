@@ -283,7 +283,11 @@ const COWL_ROWS = [
     { k: 'scoopTaperH', label: 'taper: aft-end height (× the mouth)', lo: 0.2, hi: 1.5, step: 0.01, when: 'P.scoopOn>0' },
     { k: 'scoopTaperW', label: 'taper: aft-end width (× the mouth)', lo: 0.2, hi: 1.5, step: 0.01, when: 'P.scoopOn>0' },
     { k: 'scoopSq', label: 'angularity (round → box)', lo: 0, hi: 1, step: 0.01, when: 'P.scoopOn>0' },
-    { k: 'scoopDrop', label: 'distance from the axis', lo: 0.2, hi: 1.2, step: 0.02, when: 'P.scoopOn>0' },
+    // WS-519: a scoop that rides the bottom line takes its height from the line, not the axis - there the distance
+    // from the axis moves nothing, and the row in its place sets the depth into the fuselage (absent: a third of the
+    // scoop's half-height inside the skin, as every following scoop was drawn)
+    { k: 'scoopDrop', label: 'distance from the axis', lo: 0.2, hi: 1.2, step: 0.02, when: 'P.scoopOn>0 && !(P.scoopFollow>0)' },
+    { k: 'scoopDepth', label: 'depth into the fuselage (× its half-height)', lo: 0, hi: 2, step: 0.01, when: 'P.scoopOn>0 && P.scoopFollow>0' },
     { k: 'scoopRake', label: 'mouth rake', lo: 0, hi: 1.2, step: 0.02, when: 'P.scoopOn>0' },
     { k: 'scoopAp', label: 'mouth opening', lo: 0.2, hi: 0.95, step: 0.02, when: 'P.scoopOn>0' },
     { k: 'scoopLipH', label: 'lip height', lo: 0.002, hi: 0.05, step: 0.001, when: 'P.scoopOn>0' },
