@@ -8,3 +8,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 29 revisions left to test after this (roughly 5 steps)
 [4997be724f102c677e0f8655a7fa4907543a1422] hotfix 168 (built)
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 14 revisions left to test after this (roughly 4 steps)
+[542b256e43fab834f68e6e473b696d882c3a9549] HANDOVER: hotfix 172
+running 'bash' '/tmp/reds-bis/step.sh'
