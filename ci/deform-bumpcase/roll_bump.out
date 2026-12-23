@@ -10,3 +10,34 @@ beam 477 caps: tension 32.15 kN, compression 32.15 kN; cls fus TOWH-S2TR
   t 7 V 25.7 pitch 2.1 roll -1.1 cg h 0.60 nz 0.87 dist 188 surf 5 F477 0.13 kN
   t 8 V 25.1 pitch 4.8 roll -1.7 cg h 0.69 nz 0.82 dist 214 surf 5 F477 0.22 kN
   t 9 V 24.4 pitch 4.6 roll -0.9 cg h 0.57 nz 0.98 dist 238 surf 5 F477 0.02 kN
+  t 10 V 23.9 pitch 3.9 roll 1.8 cg h 0.56 nz 1.11 dist 262 surf 5 F477 -0.19 kN
+  t 11 V 23.5 pitch 3.1 roll 3.1 cg h 0.56 nz 1.04 dist 286 surf 5 F477 0.04 kN
+  t 12 V 23.2 pitch 3.4 roll 2.6 cg h 0.60 nz 1.07 dist 309 surf 5 F477 0.14 kN
+  t 13 V 22.8 pitch 3.8 roll 1.2 cg h 0.57 nz 0.94 dist 332 surf 5 F477 0.07 kN
+  t 14 V 21.7 pitch 0.9 roll -0.0 cg h 0.55 nz 1.20 dist 355 surf 5 F477 -0.09 kN
+  t 15 V 14.8 pitch -3.7 roll 0.5 cg h 0.55 nz 0.96 dist 373 surf 5 F477 -0.10 kN
+  t 16 V 11.7 pitch 4.9 roll 0.3 cg h 0.54 nz 1.01 dist 386 surf 5 F477 0.02 kN
+  t 17 V 10.9 pitch 3.9 roll 0.3 cg h 0.52 nz 1.15 dist 397 surf 5 F477 0.02 kN
+  t 18 V 10.6 pitch 3.4 roll 0.4 cg h 0.52 nz 0.98 dist 408 surf 5 F477 -0.01 kN
+  t 19 V 10.3 pitch 4.7 roll 0.1 cg h 0.54 nz 1.02 dist 418 surf 5 F477 -0.01 kN
+  t 20 V 9.9 pitch 4.9 roll -0.0 cg h 0.55 nz 0.83 dist 429 surf 5 F477 0.01 kN
+  t 21 V 9.7 pitch 4.1 roll 0.1 cg h 0.53 nz 1.08 dist 438 surf 5 F477 0.01 kN
+  t 22 V 9.7 pitch 4.3 roll 0.0 cg h 0.54 nz 0.87 dist 448 surf 5 F477 0.01 kN
+  t 23 V 9.5 pitch 4.3 roll 0.0 cg h 0.54 nz 0.98 dist 458 surf 5 F477 0.00 kN
+  t 24 V 9.3 pitch 4.3 roll -0.0 cg h 0.53 nz 1.00 dist 467 surf 5 F477 0.00 kN
+  t 25 V 9.1 pitch 4.3 roll 0.0 cg h 0.53 nz 0.99 dist 476 surf 5 F477 0.00 kN
+  t 26 V 8.9 pitch 4.5 roll 0.0 cg h 0.53 nz 1.01 dist 485 surf 5 F477 0.00 kN
+  t 27 V 8.7 pitch 4.8 roll 0.0 cg h 0.53 nz 0.99 dist 494 surf 5 F477 0.00 kN
+  t 28 V 8.5 pitch 4.1 roll 0.0 cg h 0.53 nz 0.99 dist 503 surf 5 F477 0.00 kN
+  t 29 V 8.3 pitch 4.2 roll 0.0 cg h 0.52 nz 1.03 dist 511 surf 5 F477 0.00 kN
+  t 30 V 8.0 pitch 5.0 roll 0.0 cg h 0.53 nz 0.98 dist 519 surf 5 F477 0.00 kN
+  t 31 V 7.4 pitch 5.5 roll -0.0 cg h 0.52 nz 1.00 dist 527 surf 0 F477 0.00 kN
+  t 32 V 6.8 pitch 4.9 roll -0.0 cg h 0.53 nz 0.99 dist 534 surf 0 F477 0.00 kN
+  t 33 V 6.3 pitch 4.4 roll -0.1 cg h 0.53 nz 0.99 dist 541 surf 0 F477 0.00 kN
+  t 34 V 5.7 pitch 3.7 roll -0.1 cg h 0.53 nz 1.00 dist 547 surf 3 F477 0.00 kN
+  t 35 V 4.9 pitch 3.9 roll -0.1 cg h 0.52 nz 1.01 dist 552 surf 3 F477 0.00 kN
+  t 36 V 4.0 pitch 3.8 roll -0.1 cg h 0.52 nz 1.00 dist 557 surf 3 F477 0.00 kN
+  t 37 V 3.1 pitch 3.8 roll -0.1 cg h 0.52 nz 1.00 dist 560 surf 3 F477 0.00 kN
+  t 38 V 2.2 pitch 3.9 roll -0.2 cg h 0.52 nz 1.01 dist 563 surf 3 F477 0.00 kN
+END bump | t 38.2 s | breaks 0 | yields 0 | first null | 477 broken false | 477 peak tension 0.29 kN at 8.82 s, compression 0.28 kN | bad false
+exit 0

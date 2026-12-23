@@ -1,0 +1,50 @@
+ls4_2026-11.json beams 492 converged? {"aw":null,"bw":null}
+ gear 468 AXLEC-S1BL fitting Ft 2.57 -> 2.57 Fc 1.48 -> 1.48 by dropOne / elevUpD
+ gear 469 AXLEC-S1BR fitting Ft 2.57 -> 2.57 Fc 1.48 -> 1.48 by dropOne / elevUpD
+ gear 470 AXLEC-S3BL fitting Ft 0.98 -> 0.98 Fc 2.37 -> 2.37 by flown / dropOne
+ gear 471 AXLEC-S3BR fitting Ft 0.98 -> 0.98 Fc 2.37 -> 2.37 by flown / dropOne
+ gear 472 AXLEC-S1TL fitting Ft 0.27 -> 0.27 Fc 5.90 -> 5.90 by impactNoseR / dropOne
+ gear 473 AXLEC-S1TR fitting Ft 0.27 -> 0.27 Fc 5.90 -> 5.90 by impactNoseR / dropOne
+ gear 478 TW-TPB fitting Ft 2.50 -> 2.50 Fc 2.18 -> 2.18 by flown / flownRud
+ gear 479 TW-S6BL fitting Ft 2.38 -> 2.38 Fc 2.38 -> 2.38 by flownRud / flownRud
+ gear 480 TW-S6BR fitting Ft 2.38 -> 2.38 Fc 2.38 -> 2.38 by flownRud / flownRud
+ gear 481 TW-TPT fitting Ft 1.08 -> 1.08 Fc 0.68 -> 0.68 by elevUpDuR / flownRud
+ gear 482 TW-HTL fitting Ft 1.28 -> 1.28 Fc 1.58 -> 1.58 by flownRud / elevUpD
+ gear 483 TW-HTR fitting Ft 1.28 -> 1.28 Fc 1.58 -> 1.58 by flownRud / elevUpD
+ gear 484 SK-WF fitting Ft 2.93 -> 2.93 Fc 1.59 -> 1.59 by flown / flown
+ gear 485 SK-WR fitting Ft 1.50 -> 1.50 Fc 3.16 -> 3.16 by flown / flown
+ gear 486 SK-WF fitting Ft 0.13 -> 0.13 Fc 1.21 -> 1.21 by flownRud / taxiRough
+ gear 487 SK-WR fitting Ft 0.27 -> 0.27 Fc 1.07 -> 1.07 by flown / taxiRough
+ gear 488 SK-WF fitting Ft 2.93 -> 2.93 Fc 1.59 -> 1.59 by flown / flown
+ gear 489 SK-WR fitting Ft 1.50 -> 1.50 Fc 3.16 -> 3.16 by flown / flown
+ gear 490 SK-WF fitting Ft 0.13 -> 0.13 Fc 1.21 -> 1.21 by flownRud / taxiRough
+ gear 491 SK-WR fitting Ft 0.27 -> 0.27 Fc 1.07 -> 1.07 by flown / taxiRough
+ near 3.97/2.13: 2 S0BL-S0TL fus - Ft 4.02 Fc 1.15 by impactNoseR / flown
+ near 3.97/2.13: 3 S0BR-S0TR fus - Ft 4.02 Fc 1.15 by impactNoseR / flown
+ near 3.97/2.13: 28 S4BL-S4TR fus bond Ft 1.18 Fc 2.07 by elevUpDuL / elevUpDuR
+ near 3.97/2.13: 29 S4BR-S4TL fus bond Ft 1.18 Fc 2.07 by elevUpDuL / elevUpDuR
+ near 3.97/2.13: 54 S1TL-S2TL fus - Ft 4.09 Fc 2.59 by flown / flown
+ near 3.97/2.13: 55 S1TR-S2TR fus - Ft 4.09 Fc 2.59 by flown / flown
+ near 3.97/2.13: 64 S2TL-S3TL fus bond Ft 3.69 Fc 2.15 by elevUpDuR / flownElev
+ near 3.97/2.13: 65 S2TR-S3TR fus bond Ft 3.69 Fc 2.15 by elevUpDuR / flownElev
+ near 3.97/2.13: 154 WF-WB wing bond Ft 4.11 Fc 4.24 by flown / flown
+ near 3.97/2.13: 245 WF-WB wing bond Ft 4.11 Fc 4.24 by flown / flown
+ near 3.97/2.13: 326 HF-HR tail bond Ft 2.19 Fc 2.19 by flownRud / flownRud
+ near 3.97/2.13: 329 HF-HF tail - Ft 6.53 Fc 2.11 by elevUpD / flownRud
+ near 3.97/2.13: 330 HR-HR tail - Ft 3.38 Fc 2.10 by elevUpDuR / flownRud
+ near 3.97/2.13: 333 HR-HF tail - Ft 4.07 Fc 7.68 by flownElev / elevUpDuR
+ near 3.97/2.13: 340 HB-HB tail - Ft 1.48 Fc 2.12 by elevUpD / elevUpDuL
+ near 3.97/2.13: 372 HF-HR tail bond Ft 2.19 Fc 2.19 by flownRud / flownRud
+ near 3.97/2.13: 375 HF-HF tail - Ft 6.53 Fc 2.11 by elevUpD / flownRud
+ near 3.97/2.13: 376 HR-HR tail - Ft 3.38 Fc 2.10 by elevUpDuR / flownRud
+ near 3.97/2.13: 379 HR-HF tail - Ft 4.07 Fc 7.68 by flownElev / elevUpDuR
+ near 3.97/2.13: 386 HB-HB tail - Ft 1.48 Fc 2.12 by elevUpD / elevUpDuL
+ near 3.97/2.13: 405 VF-S6TL tail fitting Ft 1.71 Fc 2.25 by flownRud / elevUpDuL
+ near 3.97/2.13: 406 VF-S6TR tail fitting Ft 1.71 Fc 2.25 by flownRud / elevUpDuL
+ near 3.97/2.13: 411 VX-TPT tail fitting Ft 5.25 Fc 2.05 by elevUpDuL / flownRud
+ near 3.97/2.13: 415 VX-TPT tail fitting Ft 5.25 Fc 2.05 by elevUpDuL / flownRud
+ near 3.97/2.13: 441 VX-VF tail - Ft 4.11 Fc 1.18 by elevUpDuL / elevUpDuL
+ near 3.97/2.13: 445 VX-VF tail - Ft 4.11 Fc 1.18 by elevUpDuL / elevUpDuL
+ near 3.97/2.13: 478 TW-TPB gear fitting Ft 2.50 Fc 2.18 by flown / flownRud
+ result keys: v,key,nb,nN,limit,ult,neg,m,sink,dropNz,flownNz,flownReached,Ft,Fc,byT,byC,names,cases,speeds,aero,nw,ms
+exit 0

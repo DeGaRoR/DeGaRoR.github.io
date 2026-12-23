@@ -1,0 +1,9 @@
+pc6_drafting_2026-11-11.json bumpRoll ms 2533.378513999982 total s 224.7 -> 239.4
+ governed by bumpRoll: 72 members; top (beam, tags, cls, Ft kN before->after, Fc before->after):
+   [26,"S4BL-S4TL","fus",0.03,0.06,0.1,0.1]
+   [27,"S4BR-S4TR","fus",0.03,0.06,0.1,0.1]
+   [139,"WR-S1BR","wing",3,5.81,10.68,10.68]
+   [205,"WR-S1BL","wing",3,5.81,10.68,10.68]
+   [86,"S4TL-S5BL","fus",0.89,0.89,0.23,0.44]
+   [87,"S4TR-S5BR","fus",0.89,0.89,0.23,0.44]
+exit 0 wall 475 s

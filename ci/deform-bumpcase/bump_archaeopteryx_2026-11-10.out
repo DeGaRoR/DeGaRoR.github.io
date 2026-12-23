@@ -1,0 +1,9 @@
+archaeopteryx_2026-11-10.json bumpRoll ms 4148.544821000003 total s 44.3 -> 47.4
+ governed by bumpRoll: 6 members; top (beam, tags, cls, Ft kN before->after, Fc before->after):
+   [1,"S0TL-S0TR","fus",0.17,0.17,0.03,0.04]
+   [37,"S6TL-S6TR","fus",0.99,1.07,0.93,0.99]
+   [514,"HB-HB","tail",0.39,0.4,0.42,0.42]
+   [560,"HB-HB","tail",0.39,0.4,0.42,0.42]
+   [6,"S1BL-S1BR","fus",0.67,0.67,0.73,0.73]
+   [454,"KEELL-KEELR","fus",1.82,1.82,1.72,1.72]
+exit 0 wall 101 s
