@@ -1,0 +1,6 @@
+job ws546-w2 (from * Pilot (WS-546 pilot + World's world/approach c12a78450, merged))
+ref faf6846cba51ecd38ac165aee6db5671fb47dd96  worktree /workspace/wt-ws546-w2 (built there only, never committed)
+start 2026-12-23T04:35:17Z; nproc 4; node v22.24.0
+ran on WORKER-8 itself (helpers cannot start: session limit)
+cmd (repo root): mkdir -p ci/ws546-w2 && cd flyDiy && node tools/build.js > ../ci/ws546-w2/build.log 2>&1; echo "build exit $?" >> ../ci/ws546-w2/build.log; node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=APPRFLY,APPROACH,ZONES,PILOT,WS109 > ../ci/ws546-w2/gates.log 2>&1; echo "exit $?" >> ../ci/ws546-w2/gates.log; node tools/_apprfly_check.js --selftest > ../ci/ws546-w2/apprfly_selftest.txt 2>&1; echo "exit $?" >> ../ci/ws546-w2/apprfly_selftest.txt; git checkout -q -- .
+W8 added: mkdir, node tools/build.js first ([build]), --max-old-space-size=4096 on the runner, an 'exit N' line after gates.log. Pilot: the APPRFLY selftest must go RED on rows 2a and 3a (that is its pass).
