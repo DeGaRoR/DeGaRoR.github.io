@@ -4439,3 +4439,1547 @@ GATE BUGBATCH: PASS
   ok   the key measurements carry the nose wheel and the tail wheel rows
   ok   a sheet turns by a fractional angle (3 deg: 41.9 px at 10 m, round trip 1.8e-15)
 GATE DRAFTING: PASS
+[run_gates] 486/491 jobs done · running NACLAG 22 s
+[run_gates] 486/491 jobs done · running NACLAG 52 s
+[run_gates] 486/491 jobs done · running NACLAG 82 s
+[run_gates] 487/491 jobs done · running POSEBACK 24 s
+[run_gates] 487/491 jobs done · running POSEBACK 54 s
+[run_gates] 488/491 jobs done · running DMGPOD 17 s
+[run_gates] 488/491 jobs done · running DMGPOD 47 s
+[run_gates] 489/491 jobs done · running WATERDAMP 25 s
+[run_gates] 489/491 jobs done · running WATERDAMP 55 s
+[run_gates] 489/491 jobs done · running WATERDAMP 85 s
+[run_gates] 489/491 jobs done · running WATERDAMP 115 s
+[run_gates] 489/491 jobs done · running WATERDAMP 145 s
+[run_gates] 490/491 jobs done · running QSPARITY 12 s
+=== QSPARITY ===
+  info quickshot at the garage's subdivision (level 2, what the player sees): 119 / 175 (table 133); 50 row(s) move by more than half their tolerance: line.side.top.nose.cowl fore.offset -0.013, line.side.top.nose.cowl aft.offset -0.017, line.side.top.nose.windscreen base.offset -0.036, line.side.top.nose.windscreen base.worst -0.167, line.side.top.nose.windscreen base.straight -0.045, line.side.top.nose.windscreen base.kink -15.698, line.side.top.nose.windscreen base.slope -8.121, line.top.side.fore.cabin.kink -3.479 ...
+  info quickshot through the load door (the join's clamps, level 0): 133 / 175 (table 133); 0 row(s) move by more than half their tolerance
+GATE QSPARITY: PASS
+=== QSCUT ===
+  ok   the section line: 4542 edges
+  ok   the side picture written (7967 bytes)
+GATE QSCUT: PASS
+=== WORKBENCH ===
+20 workbench row(s), 6 skill(s)
+GATE WORKBENCH: PASS
+=== COMMITHYGIENE ===
+note: 0 commit(s) since origin/master (merge-base 30bc6dbc9)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== QUADWIN ===
+  ok     5 SAVE the quad's corners save and load back exact  [8 rows]
+30 checks
+GATE QUADWIN: PASS
+=== FIN ===
+§9: rod root on the saddle plate (6 verts, lift 10.5 mm), loft root on the skin (14 verts)
+§10: folds counted in 10 sheets (jodel fin 224, jodel stab 192, cub fin 224, cub stab 192, cessna fin 288, cessna stab 192, cessna floats fin 288, cessna floats stab 192, twin fin 192, twin stab 192 faces)
+GATE FIN: PASS
+=== COWL ===
+  ok   a firewall too small for the engine is REPORTED, not drawn silently  radial cowl: the firewall is too small — 0.64 m across where this engine needs 1.75 m
+  ok   ...and the taper still stops at the row's own limit  1.15
+GATE COWL: PASS
+=== NACLAG ===
+
+all checks pass (88 s)
+GATE NACLAG: PASS
+=== ENGMESH ===
+LOD far                   5442    5608    9938    104     13   0.14   0.93
+
+GATE ENGMESH: PASS
+=== JOIN ===
+  ok     TAIL-ENV: no core loaded, no claim
+  ok     TAIL-MSG: every tail line on an official plane names a value its built aeroplane uses (1 lines)
+GATE JOIN: PASS
+=== GEOPARITY ===
+
+GEOPARITY: 32/32 ok
+GATE GEOPARITY: PASS
+=== WINGROWS ===
+
+WINGROWS: 30/30 ok
+GATE WINGROWS: PASS
+=== TIPROW ===
+  PASS the career: a maker's Cub signed at 1.75 and saved at 1.7 keeps its certificate, unbilled, re-signed (re-signed: the tip row as the wing flies it (WS-274))
+  PASS the career: the same Cub saved with its tip really cut to 1.60 is modified
+GATE TIPROW: PASS
+=== DESIGNCHECK ===
+VALIDATED - no FAIL row
+  ok     cub: WARN pitch.sm=0.033(warn) pitch.Vh=0.362 pitch.short=0.66 ctl.elevator=0.166 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.09 roll.clb=-0.038 roll.spiral=15.16(warn) yaw.dutch=0.214 roll.mode=0.08 ctl.aileron=0.265 ctl.rudder=13.6
+           warn pitch.sm: as drawn 0.177, at the worst loading corner (full cabin · reserves) 0.033 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.03 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 15.16 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+  ok     jodel: WARN pitch.sm=0.021(warn) pitch.Vh=0.338 pitch.short=0.7 ctl.elevator=0.269 ctl.flare=1 yaw.Vv=0.032 yaw.cnb=0.115 roll.clb=-0.189 roll.spiral=- yaw.dutch=0.067(warn) roll.mode=0.11 ctl.aileron=0.28 ctl.rudder=16.48
+           warn pitch.sm: as drawn 0.045, at the worst loading corner (solo · reserves) 0.021 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.05 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.dutch: frequency 2.53 rad/s (period 2.48 s), damping 0.067 -> more fin area further aft (yaw damping grows with fin area x arm squared); less dihedral also calms it, at the spiral's expense
+  ok     cessna: PASS pitch.sm=0.281 pitch.Vh=0.593 pitch.short=0.5 ctl.elevator=0.388 ctl.flare=1 yaw.Vv=0.038 yaw.cnb=0.155 roll.clb=-0.075 roll.spiral=- yaw.dutch=0.195 roll.mode=0.1 ctl.aileron=0.196 ctl.rudder=19.22
+  ok     floats: PASS pitch.sm=0.195 pitch.Vh=0.455 pitch.short=0.44 ctl.elevator=0.164 ctl.flare=1 yaw.Vv=0.039 yaw.cnb=0.142 roll.clb=-0.061 roll.spiral=36.85 yaw.dutch=0.182 roll.mode=0.1 ctl.aileron=0.242 ctl.rudder=22.31
+  ok     twinFloats: WARN pitch.sm=0.023(warn) pitch.Vh=0.324 pitch.short=0.78 ctl.elevator=0.148 ctl.flare=1 yaw.Vv=0.019(warn) yaw.cnb=0.054 roll.clb=-0.028 roll.spiral=14.75(warn) yaw.dutch=0.177 roll.mode=0.09 ctl.aileron=0.179 ctl.rudder=13.34
+           warn pitch.sm: as drawn 0.039, at the worst loading corner (solo · reserves) 0.023 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.04 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.Vv: fin area 1.71 m2 on a 2.36 m arm against the wing's 17.7 m2 x 11.8 m span -> the fin is too small or too close: grow it by 0.06 m2, or move it aft by 0.09 m
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 14.75 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+THE USER'S MOSQUITO (the repro builds, joined) - printed
+           mosquito_2: WARN pitch.sm=0.128 pitch.Vh=0.405 pitch.short=0.58 ctl.elevator=0.182 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.071 roll.clb=-0.036 roll.spiral=18.52(warn) yaw.dutch=0.197 roll.mode=0.06 ctl.aileron=0.25 ctl.rudder=15.88
+           mosquito_3: PASS pitch.sm=0.26 pitch.Vh=0.593 pitch.short=0.57 ctl.elevator=0.293 ctl.flare=1 yaw.Vv=0.04 yaw.cnb=0.13 roll.clb=-0.167 roll.spiral=- yaw.dutch=0.174 roll.mode=0.06 ctl.aileron=0.153 ctl.rudder=15.33
+THE USER'S RUFUS (nose-heavy: the elevator runs out before the stall) - ctl.flare catches it
+  ok     rufus: ctl.flare warn (1.08 x Vs; flown 1.16) -> it is nose-heavy for its elevator: the CG 0.14 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+DOCTORED - each defect fails on its own row, with a fix
+  ok     the fin shrunk to 30 %: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 0.58 m2 (moving it aft would take 8 m: the area is what is missing)
+  ok     the fin a sliver (12 %): yaw.Vv fail (0.003) -> the fin is too small or too close: grow it by 0.76 m2 (moving it aft would take 28 m: the area is what is missing)
+  ok     the fin dragged forward to 1.2 m behind the wing: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 1.93 m2 (moving it aft would take 3 m: the area is what is missing)
+  ok     the stab shrunk to 40 %: pitch.Vh fail (0.145) -> grow the stabiliser by 1.07 m2 (moving it aft would take 5 m: the area is what is missing)
+  ok     the tail pulled 1.2 m forward: pitch.sm fail (-0.021) -> move the CG forward by 0.12 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+  ok     no aileron: ctl.aileron fail (0) -> longer or wider ailerons (their span outboard counts most)
+  ok     the wing 0.4 m aft of the CG: ctl.flare fail (1.35) -> it is nose-heavy for its elevator: the CG 0.34 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+  ok     the engine 0.8 m forward: ctl.elevator pass (0.086), ctl.flare warn (1.18 x Vs) -> it is nose-heavy for its elevator: the CG 0.2 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+SWEEPS - the physics points the right way
+  ok     fin area x0.6..1.5 -> yaw stiffness rises: 0.0755 0.0839 0.0902 0.0960 0.1001
+  ok     fin area x0.6..1.5 -> dutch-roll damping (zeta x wn) rises: 0.3935 0.4274 0.4509 0.4702 0.4802
+  ok     fin area x0.6..1.5 -> the spiral root rises (less stable): 0.0438 0.0449 0.0457 0.0465 0.0473
+  ok     dihedral 0..6 deg -> dihedral effect grows (Clb falls): -0.0205 -0.0473 -0.0743 -0.1018 -0.1295
+  ok     dihedral 0..6 deg -> the spiral root falls (more stable): 0.0536 0.0418 0.0299 0.0180 0.0058
+  ok     tail moved -0.6..+0.6 m -> static margin rises: 0.149 0.164 0.177 0.186 0.189
+DATA AND DETERMINISM
+  ok     13 rows, every one with id/group/label/level/limit/why and a fix when not a pass
+  ok     the same build twice: the same check to the bit
+  ok     the bench renders every row (benchDesignHtml)
+THE BOOM - a stressed skin is a shell, a truss a truss
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 618 rad/s)
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 38.2 mm
+  ok     the Cub's tube-and-fabric fuselage stays a truss (no shell)
+THE MARGINS ARE THE GARAGE CG COLOURS
+  ok     cub: pitch.sm warn = the garage CG colour orange (worst corner 0.031, drawn 0.175 green)
+  ok     jodel: pitch.sm warn = the garage CG colour orange (worst corner 0.021, drawn 0.045 orange)
+  ok     cessna: pitch.sm pass = the garage CG colour green (worst corner 0.281, drawn 0.317 green)
+  ok     the Cub row follows GEN_MARGIN_BANDS: the orange edge raised over its margin -> pass becomes warn
+  ok     the pitch.sm row carries no margin number of its own (only GEN_MARGIN_BANDS)
+
+DESIGNCHECK: 31/32 ok, 1 FAIL
+GATE DESIGNCHECK: FAIL
+(exit code 1)
+=== PROPCLEAR ===
+  --   twinFloats     on floats (the water): not this row
+  --   petrel         on floats (the water): not this row
+GATE PROPCLEAR: PASS
+=== SPECFIX ===
+  (tail guard: 48.1 s)
+
+GATE SPECFIX: PASS
+=== JOINPARITY ===
+== 1. node's load path against the page's own spec (tools/fixtures/join_parity_page.json) ==
+PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel)
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+PASS Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0
+PASS Jodel            node = page: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 2.22e-16
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+PASS Cessna floats    the float station (the page's CG handshake, declared): x 1.22720 / page 1.22720, y -1.09042 / page -1.09042 (within 5 mm)
+PASS Cessna floats    node = page: n 134/134 nb 543/543 mass 941.445/941.445 kg, worst 1.88e-16
+PASS twin floatplane  the float station (the page's CG handshake, declared): x 1.21968 / page 1.21939, y -0.45508 / page -0.45884 (within 5 mm)
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+PASS Super Petrel     node = page: n 184/184 nb 845/845 mass 578.091/578.091 kg, worst 9.16e-16
+== 2. the file as written is NOT the game's aeroplane (the pre-G1985 loaders) ==
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+PASS Cub: the nose tank's nodes as written 0.924 m over the firewall's foot, in the game 0.924; 476.14 kg as written (box), 477.30 in the game (deck, the tank 45 L)
+== 3. the chain is a pure function of its inputs ==
+PASS metal Cessna: two fresh computations and the cache agree to the byte
+PASS Cub: two fresh computations and the cache agree to the byte
+== 4. the game's spec saved and opened again (question 4) ==
+PASS Cub              save -> open: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0, engines[0].x -0.8920 carried
+PASS Jodel            save -> open: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 0.00e+0, engines[0].x -0.9855 carried
+PASS metal Cessna     save -> open: n 117/117 nb 495/495 mass 1069.480/1069.480 kg, worst 0.00e+0, engines[0].x -0.6035 carried
+PASS Cessna floats    save -> open: n 134/134 nb 543/543 mass 941.445/941.445 kg, worst 0.00e+0, engines[0].x -1.1619 carried
+PASS twin floatplane  save -> open: n 123/123 nb 500/500 mass 474.573/474.573 kg, worst 0.00e+0
+PASS Super Petrel     save -> open: n 184/184 nb 845/845 mass 578.091/578.091 kg, worst 0.00e+0
+== 5. every loader of a validated build goes through tools/_load_build.js ==
+PASS the legacy list only shrinks: 19 of at most 19, every one still raw (owner Deform)
+PASS the incoming list only shrinks: 5 of at most 5
+  OPEN pod_still.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN pod_trials.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_check.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_fly.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _radialdiv_check.js reads a validated build raw [owner RADIAL-DIVERGE, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+PASS no tool flies a validated build raw (111 declared doors)
+PASS pilot_trace.js loads saved builds through tools/_load_build.js
+PASS _treecrash_lib.js loads saved builds through tools/_load_build.js
+PASS _tour_lib.js loads saved builds through tools/_load_build.js
+== 6. a battery placed by hand rides the load chain (WS-252) ==
+PASS Super Petrel, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: the rows ride node's load chain (carried {"st":0.45,"y":0.5,"x":0.4})
+PASS Super Petrel, battery placed by hand: billed on the same ring on both paths, node 3 (aft fuselage) / page 3 (aft fuselage), moved from the unplaced build
+PASS Super Petrel, battery placed by hand: node = page: n 184/184 nb 845/845 mass 575.519/575.519 kg, worst 9.16e-16
+     (REPORT, not judged - the unplaced build's own gap is check 1's) metal Cessna, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: node vs page n 117/117 nb 495/495 mass 1072.980/1065.303 kg, worst 2.08e-1 - FIRST: node 0 (S0BL).m 4.989240149608551 vs 4.981733003089209, carried {"st":0.45,"y":0.5,"x":0.4}, billed on ring 3 (aft fuselage) / page 3 (aft fuselage)
+GATE JOINPARITY: 3 FAIL
+(exit code 1)
+=== CREWLOAD ===
+  ok   B: and the character is ready
+  ok   SELF-TEST the mutant without the guard rebuilds on every build (the old loop) and turns A red  (mutant builds 7 in 9 s)
+GATE CREWLOAD: PASS
+=== CREWSEATS ===
+  ok   8d a non-default build restored (the C172), no edit, roll out: app.js's snapKey moves when the pilot's body lands (the copy snapshots again, with its pilot) and holds after  ({"wire":"build#1|bodies edCrew1:-,edCrew2:ch22","landed":"build#1|bodies edCrew1:ch20,edCrew2:ch22","again":"build#1|bodies edCrew1:ch20,edCrew2:ch22"})
+  (80 s)
+GATE CREWSEATS: PASS
+=== CREWSYM ===
+  selftest caught  the Cessna right knee moved 3 cm in, turned
+  selftest caught  the world-axis pole offsets back in the source
+GATE CREWSYM: PASS
+=== ENGINE ===
+  ok     the engine hangs on a CGE node when the row knows its CG
+  ok     and exactly the installed engine mass is on it (67.800 kg = 60 dry + 7.800 install; the blades stay on the flange, the locating members weigh nothing)
+GATE ENGINE: PASS
+=== ENGID ===
+  ok     P&W PT6A-34: no installation row moves the facts or the name
+  ok     pipistrel E-811: no installation row moves the facts or the name
+GATE ENGID: PASS
+=== ENGINEDIALS ===
+  ok     every official / candidate / validated build (31) carries a stiffness on the row and the constants
+  ok     the row's writer moves the row and writes spec.prop.pitch (GARAGE_SPEC.update, the design tiles' and the kit's call)
+GATE ENGINEDIALS: PASS
+=== STARTER ===
+3 starters, 4 architectures, 3 doors
+GATE STARTER: PASS
+=== FLOATKIT ===
+
+FLOATKIT: 21/21 ok
+GATE FLOATKIT: PASS
+=== SAVE ===
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1179 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+=== BENCH ===
+
+166/166 checks
+GATE BENCH: PASS
+=== BENCHREPORT ===
+ok   selftest S6 goes red on its break
+ok   selftest S4 goes red on its break
+GATE BENCHREPORT: PASS
+=== CGBAND ===
+  ok     the tooltip is styled per band (editor.css)
+24 checks, 0 failed
+GATE CGBAND: PASS
+=== AIDS ===
+  ok     one ring only (the old mount): aid.mount fail, 0.8 % of the bearers' stiffness fore-aft
+  ok     flown: the engine 0 mm under full thrust (was 168), 0 mm left 2-4 s after a 1 m/s kick (was 52)
+GATE AIDS: PASS
+=== COOL ===
+  ok     list:7 Rufus (bare): a normal reading
+  ok     the cockpit's needle reads it
+GATE COOL: PASS
+=== SIMWORKER ===
+
+52 checks, 0 failed, 80.3 s
+GATE SIMWORKER: PASS
+=== POSEBACK ===
+  ok   the inline pair: drawn at 0.8, then asked 0.3 on the same pair -> 0.8 (held 1); a new pair at 0.3 -> 1.3
+  (67.1 s, 35 runs on 3 threads)
+GATE POSEBACK: PASS
+=== APHONEST ===
+  C map layer {"err":null,"ring":true,"cross":false,"line":true}
+  (292 s, 7535 MB)
+GATE APHONEST: PASS
+=== WS087 ===
+  ok   3 the restarted flight proceeds: the aeroplane leaves its stand (5 m)  (5 m, TAXI)
+  ok     no page error
+GATE WS087: PASS
+=== WS109 ===
+--- shard 0/4 (335.1 s) ---
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: PASS
+--- shard 1/4 (876.0 s) ---
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: PASS
+--- shard 2/4 (742.9 s) ---
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+--- shard 3/4 (410.9 s) ---
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+=== GEAR ===
+3 leg families, 18 declared bags, 38504 triangles measured
+  tundra 31": lugs 1.55 % R proud, 4064 tris (standard 4400, smooth tundra 2464)
+GATE GEAR: PASS
+=== BRAKEDRAW ===
+  ok    mutant "the line's port low on the wheel": 19 failures
+SELFTEST: 7/7 mutants red
+GATE BRAKEDRAW: PASS
+=== RETRACT ===
+  ok   the skin over a cell (skinTopAt) is the section's own top line (400 angles: within 2 mm)  (480 cells, worst 0.68 mm)
+  ok   a well held under its wheel names how far (the gearWellCut row's note)  (well clamped: wheel 20 cm proud)
+GATE RETRACT: PASS
+=== HOUSE ===
+signs: 12 on posts, 239 stands / spots; the nearest s74/i1 18.0 m from w20 apron:46:15
+GATE HOUSE: PASS
+=== LODS ===
+    far town | HLOD.gain = 0.2
+    city pack | farGain = 0.2
+GATE LODS: PASS
+=== VILLAGE ===
+seed 61: 13 plots, 13 houses, 6 piers, 43 fence runs
+13237 checks
+GATE VILLAGE: PASS
+=== BAY ===
+  ok    wide bay, 4 cells: the reflector is inside the aerofoil (worst -7.6 mm, negative is clear)
+  ok    wide bay, 4 cells: and it stops short of the aft wall
+GATE BAY: PASS
+=== BEACON ===
+  ok    an observer directly above the beacon sees no sweep, only the dome
+  ok    rpm 0 holds the phase still (no flash)
+GATE BEACON: PASS
+=== PARTS ===
+  ceilingLoop by zone: tail 224, boom 112, pax 16, taper 8
+  floorLoop by zone: tail 240, boom 136, pax 160, cabin 272, nose 272, taper 8, aftCabin 16, aftDeck 8
+GATE PARTS: PASS
+=== ENGUNITS ===
+PASS 5 no card's spec carries a cage engUnits
+
+GATE ENGUNITS: PASS
+=== SHOULDER ===
+PASS up 0.55, W 0.07 (flat flank) closed true  slot top  z 2.367..2.506
+PASS up 0.55, W 0.10 (flat flank) closed true  slot top  z 2.367..2.506
+GATE SHOULDER: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 313 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== SPITFIX ===
+  ok     the range brackets the flown CG 0.953 (0.953 .. 0.998)
+  30 of 30 checks
+GATE SPITFIX: PASS
+=== NEWPLANE ===
+  ok     random 20810#4: composed and built (eab pusher electric low floats, empty 258 kg)
+  71 ok, 0 failed, 67.7 s
+GATE NEWPLANE: PASS
+=== FLEET ===
+  selftest a confirm() back: red (ok)
+  selftest the old popup back: red (ok)
+GATE FLEET: PASS
+=== STARTCHOOSER ===
+  selftest a refusal closes the sheet: red (ok)
+  selftest the verb rolls out by itself: red (ok)
+GATE STARTCHOOSER: PASS
+=== VIEW ===
+
+14 controls neutralised, 7 exempt, over 19 the editor shows
+GATE VIEW: PASS
+=== STRUT ===
+24 seeds x 18 fitting rules · body 5.40 m with a chine
+GATE STRUT: PASS
+=== STRUTOPT ===
+  ok   genStolCageOff drops the strut rows at 0
+  ok   ...and keeps them when set
+GATE STRUTOPT: PASS
+=== WIRES ===
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the Tiger Moth, Stearman and Camel cards state streamline wire (their bpWireSec row: tigermoth stearman camel)
+GATE WIRES: PASS
+=== PROPFIT ===
+  (no unpowered build from the stock spec: row 7b not read)
+  ok     8. the built spec rebuilds the same propeller
+GATE PROPFIT: PASS
+=== IDLEPROP ===
+  ok     5. dead < closed < clean, and the dead-engine glide within a quarter of the clean one
+  ok     6. thirty seconds flown with the throttle closed stay finite (the thrust down to -121 N, the wash finite)
+GATE IDLEPROP: PASS
+=== DRAGROWS ===
+  ok     4. an inline engine's body is whole (the Tiger Moth-alike)
+  ok     4. a measured cowl's body is whole (the Camel-alike: cooling by momentum)
+GATE DRAGROWS: PASS
+=== REF ===
+  pa28: 42 groups, 81561 verts, 89152 tris · span 10.546 m · length 7.154 m · height 2.726 m (measured, not checked) · minY -1.3983
+  13 presets, 12 with geometry, 7 spec doors held shut
+GATE REF: PASS
+=== BLUEPRINT ===
+  library: chinook2s 5.33 m long · 11.36 m span · 6.9 deg · NOT FOR RELEASE
+  library: 1 entry marked release: false (chinook2s) - delete the row, its image and its CREDITS line before a release
+GATE BLUEPRINT: PASS
+=== REFBLOCK ===
+  ok   the column is cut by the panel's own visibility pass (editor.js applyVis reads the guide's set)
+  60 table pixels round-tripped, worst 3.1e-15 m
+GATE REFBLOCK: PASS
+=== SITE ===
+262 checks
+GATE SITE: PASS
+=== HONESTY ===
+GARAGE: the overflow bar counts only rows it would show (pools: materials, decals; retired: dims box)
+90 checks, 0 failed
+GATE HONESTY: PASS
+=== PREMISES ===
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== BLDLIGHT ===
+  2: HOME 0 % snow
+130 checks
+GATE BLDLIGHT: PASS
+=== PARKING ===
+  ok   6 else the first free cooked spot, the parking areas first (hdg = -ry)
+  ok   6 else the line-up; the page says which (FLYDIY_START_WHY)
+GATE PARKING: PASS
+=== FENCES ===
+  ok   no issue
+  ok   the site's inspector has the fences row, each item its lot's fence
+GATE FENCES: PASS
+=== ROCKS ===
+  ok   the inspector: rock, size, turn, sink, lean, scatter n in r
+  ok   the page's hit chain for a placed rock takes its lean
+GATE ROCKS: PASS
+=== WATERRAMP ===
+  ok   the amphibian taxis out of the water, up the slope, and stops braked on the platform, every wheel on the deck  (parked at u -8.9 at 21.3 s)
+  ok   upright all the way, nothing broken  (roll 1.6 deg)
+GATE WATERRAMP: PASS
+=== PIERS ===
+  ok   a float wears the library's sets (deck, beam, pile, steel, body)
+  ok   a wharf keeps its flat look
+GATE PIERS: PASS
+=== SCENERYED ===
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (6.4 s)
+  318 checks
+GATE SCENERYED: PASS
+=== PATCHFAR ===
+20 checks
+GATE PATCHFAR: PASS
+=== GROUNDBOX ===
+11 checks (a large box: 7128 moved, 7472 normals of 66049)
+GATE GROUNDBOX: PASS
+=== PREMRASTER ===
+  surfaceAt 180 -> 61 ms, excludeAt 800 -> 35 ms (90 k points, 4 m round the stand)
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE PREMRASTER: PASS
+=== PREMCOOK ===
+  ok   default: makeTallies.at(rank) is the running sum at every rank (568 ranks, 0 differ)
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE PREMCOOK: PASS
+=== COOKRETRY ===
+  ok   the missing cell's ground 1 cm off is seen (worst 10.01 mm, step 10.01 mm)
+  ok   the old rule (no catch of a cell's own) loses every cell to one refusal, and is seen (page 0, flight worker 0 cells)
+GATE COOKRETRY: PASS
+=== TARR ===
+86/86 checks
+GATE TARR: PASS
+=== BC7 ===
+  ok   7 packed three times over (2, 4 and 3 maps in another order): the whole stack each time, 4 layers compressed for 4 maps
+  ok   6 the worker's own source packs 5 mips of 3 layers, in their order, the normals raw
+GATE BC7: PASS
+=== TOWNKIT ===
+  Metlakatla 381 of 381 plots, the village 46 of 46, outbuildings 69 of 69; nudged 1, mirrored 250
+  36.3 s
+GATE TOWNKIT: PASS
+=== KITHOST ===
+  G the full table: batch 2 meshes / 531 instances; instanced 312 meshes; 312 geometries, 1196350 vertices, 35.7 MB of vertex + index data, 489 looks, built in 627 ms
+  64/64 checks, 32.3 s
+GATE KITHOST: PASS
+=== CITYHOST ===
+  E allocation, bytes a tick over 20 000 ticks: the fixture far 0.11 / near 0.08, the pack metlakatla v2 far 0.08 / near 0.08; kit ring far 0.08, ring idle 0.08
+  101 checks (17.9 s)
+GATE CITYHOST: PASS
+=== METKIT ===
+  G the host: 439 instances, 307 geometries, 36.8 MB, 433 looks, built in 793 ms; the obstacles: 429972 lod-1 triangles rasterised in 404 ms, 47029 cells of 1 m (52.5 s)
+  45 checks, 52.5 s
+GATE METKIT: PASS
+=== CITYCOOK ===
+9. negative controls
+  ok   a plot moved, a plot dropped, an archetype id past the pack, a second draw, a lot row on a missing piece and a bay taken out are each caught; the pack as shipped is not
+GATE CITYCOOK: PASS
+=== PARKED ===
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 387284 tris under the Cub, 376718 under the metal Cessna; geometry df33e09f7eab87f9 / a04d7ca30bb71d5b, atlas 3141abafa3193ce5 / 3fcafdae5a6f5f23
+  281 checks
+GATE PARKED: PASS
+=== FLOWNBAKE ===
+FLOWNBAKE: 84 checks
+GATE FLOWNBAKE: PASS
+=== OBSTACLE ===
+1. the shape
+  ok   a 4.5 x 1.8 x 1.5 box at 0.5 m is 4 x 10 occupied cells, top 1.5 (40, 1.5)
+  ok   a point near the roof goes UP 0.25
+  ok   a point deep in a grounded box goes UP, never into the ground (1.05)
+  ok   a point by the side wall goes SIDEWAYS, outward, in the world frame (0.76,0.00,-0.24)
+  ok   a point by the nose goes out through the nose
+  ok   outside, above and below are free
+  ok   under a deck on posts the air is free
+  ok   just under its underside a point goes DOWN (-0.10)
+  ok   WS-193: a point near the roof that came from above goes UP 0.25
+  ok   WS-193: ...and so does one riding the roof (the solver's +Infinity) 0.25
+  ok   WS-193: the same height come in through the side wall goes SIDEWAYS, outward, never up (0.76,0.00,-0.24)
+  ok   WS-193: deep in a grounded box, come from above, goes UP, never into the ground (1.05)
+  ok   WS-193: deep in a grounded box, come in through the side, goes SIDEWAYS, never into the ground (1.24,0.00,-0.38)
+  ok   WS-193: just under a deck's underside, come from below, goes DOWN (-0.10)
+  ok   WS-193: ...come in through its edge, goes SIDEWAYS, out over the edge (1.30,0.00,0.00)
+2. the registry
+  ok   two added, maxTop the taller
+  ok   near() answers by bin
+  ok   move re-bins and turns
+  ok   remove drops the bins and re-reads maxTop
+  ok   a thing astride a bin edge is in both bins
+3. the discrepancy against the baked meshes
+  ok   101 baked props rasterised from their own geometry
+  ok   every vertex of every mesh lies inside its shape (worst miss 0.0000 m)
+  ok   no shape reaches more than a cell (0.5 m) outside its mesh's box (worst 0.000 m) - the 1 m rule holds by construction
+  ok   no prop off the rule
+3b. a vehicle: no contact further than 0.1 m from the car (CAR-SHAPE)
+  ok   59 vehicle models, cell 0.07 m
+  ok   no contact further than 0.1 m from any of them (0.2 from the four with a sloping arm or ladder): worst machine_crane 0.171, machine_loader 0.136, truck_fire 0.122, machine_excavator 0.117 m; median 0.072; 4 models over
+  ok   no hole: every 2 cm of every model lies in its shape
+  ok   the planner's plan distance is the nearest cell's, on 2360 points (0 differ)
+  the cost: the raster 3.2 ms a model at the median, 42 at most; 27 KB at the median, 149 at most
+  ok   the page gives a placed car and a traffic car 0.07 m, a boat and a house their own cell
+  ok   a car parked along a street: its box at the same cell, at most 6.0 cm past the car
+4. the solver stops at a wall
+  ok   both runs finite and rolling (8.8 m/s at the most)
+  ok   with no wall the aeroplane rolls through the place (86.2 m)
+  ok   against the wall the solver reports nodes in contact (2 at the most)
+  ok   the nose never passes the far face of the wall (70.2 m of 78)
+  ok   the CG stays this side of the wall (62.5 m of 70)
+  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+5. the world
+  ok   the analytic world registers its 132 settlement buildings (132)
+  ok   a settlement building answers near() at its own place
+6. WS-193: a seaplane at a float pier
+  ok   a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out SIDEWAYS through the flank, never up (worst vertical 0.00 m, worst cosine to the flank's normal 1.00)
+  ok   a node riding the float's deck stays on it (UP 0.17 m)
+  ok   the trestle walk's pile (its column 0.1 m from the fixture's point, battered 4.0 deg: out along its own face) pushes a node 5 cm inside it SIDEWAYS, never up, with and without the way in (-0.083,-0.007,-0.055)
+  ok   bow: 1.5 m/s into the float - the hull meets it (3 nodes in contact at the most), the simulation finite
+  ok   bow: it stays upright (the worst roll 1.1 deg, < 20)
+  ok   bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint -0.08 m about its top, < 0)
+  ok   bow: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint never over it, < 0.25; master 0.79 beam on)
+  ok   bow: it bumps, it does not ride up (the CG rises 0.02 m at the most, < 0.15; back off the float 1.74 m/s, reported)
+  ok   beam: 1.5 m/s into the float - the hull meets it (3 nodes in contact at the most), the simulation finite
+  ok   beam: it stays upright (the worst roll 5.5 deg, < 20)
+  ok   beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)
+  ok   beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint 0.13 m, < 0.25; master 0.79 beam on)
+  ok   beam: it bumps, it does not ride up (the CG rises 0.01 m at the most, < 0.15; back off the float 0.40 m/s, reported)
+51 checks, 1 failed
+GATE OBSTACLE: FAIL
+(exit code 1)
+=== HITBOX ===
+  ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+85/85 checks
+GATE HITBOX: PASS
+=== HYDRODYN ===
+PASS an aft-cabin tank (hull slice 2) in a 5 m/s pancake: its slice slammed to 551 kPa (the tank's breach 400) - holed 2 of 2, flooding 22 %, 22 %
+
+GATE HYDRODYN: PASS
+=== WATER ===
+PASS the ring over a bay takes the lake's rule by the bay's weight - after the 'off' return (the reflections off still pay nothing)
+
+GATE WATER: PASS
+=== DRYHULL ===
+PASS app.js feeds the flown hull every frame and clears it when there is none
+
+GATE DRYHULL: PASS
+=== DUST ===
+  ok   p99 under 1 ms a frame (node, this machine)
+62 checks, 7.3 s
+GATE DUST: PASS
+=== SNOWMUDFX ===
+(1 s)
+GATE SNOWMUDFX: PASS
+=== SINKVIS ===
+(2 s)
+GATE SINKVIS: PASS
+=== MUDCOAT ===
+(6 s)
+GATE MUDCOAT: PASS
+=== DEPOSITCOST ===
+PASS a cell of 0.17 m, 67 x 50 x 17: 20 updates, 0 numbers differ, 0 bytes
+PASS the control, the runs a cell short: 4791 numbers differ - the comparison does see it
+GATE DEPOSITCOST: PASS
+=== MIRROWN ===
+PASS and in parts again
+PASS a capture's frames by the eye's step: 0.01 m: 5, 0.1 m: 5, 0.5 m: 5, 0.9 m: 3, 1.2 m: 2 (5 at the most)
+GATE MIRROWN: PASS
+=== HULLOVER ===
+PASS a floatplane at the shore, the CG over land and the nose over water: drawn
+PASS the page hands the drawn water over (?hullover=0: as before)
+GATE HULLOVER: PASS
+=== MUDDEPOSIT ===
+CUB: grid 137x90x37 (10578 airframe cells) 264 ms, 20 s run 453 ms; thrown 6575, hits 1601, coat 0.101
+C172: grid 141x104x42 (11904 airframe cells) 277 ms, 20 s run 349 ms; thrown 4710, hits 3933, coat 0.033
+GATE MUDDEPOSIT: PASS
+=== GFXLOOK ===
+(14 ms)
+GATE GFXLOOK: PASS
+=== WHEELSIZE ===
+  0.36 m tundra               70 m 9.0 s        70 m 9.1 s        74 m 10.0 s         x1.01 / x1.12         0.6 cm
+  (38 s)
+GATE WHEELSIZE: PASS
+=== ROUGHWHEEL ===
+    0.36 m tundra             41 s, jolt 8.6 m/s^2, gear 6.88 %; the cams read the ground 77.0 times a frame, the solver 10436 us a frame
+  (84 s)
+GATE ROUGHWHEEL: PASS
+=== MUDLADDER ===
+  ok   the scenery ship's manifest carries the ladder as a field patch on w7 and w8, with its why (moved from w6 with the user's AFB (30))
+  (42 s, 57 checks)
+GATE MUDLADDER: PASS
+=== WATERDAMP ===
+(wall 163 s)
+
+GATE WATERDAMP: PASS
+=== WETFX ===
+  ok   sim_link.js hands the worker's records as sim.wetFx and restores the inline one at detach (source)
+
+GATE WETFX: PASS
+=== PAVEMENT ===
+PASS strip near: 209 k triangles drawn as 10.3 to 208.9 k over 10 eyes, the ground covered once, no seam (12 random grids too), what is left out 0.21 px at most
+PASS strip reach: 121036 triangles left out over 14 grids, none that reaches inside 8 m, none new; a paved, a banded, a snow strip whole; 7.98 m for Plateau
+GATE PAVEMENT: PASS
+=== MICRO ===
+FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+PASS Jolene with every strip's micro taken out publishes none (0)
+PASS chaos 0 is off whatever the other knobs say: 0 of 3000 points moved, 0 published
+PASS deterministic: two fields of one record agree bit for bit (0 differ)
+PASS 0 outside the strip's box (0 of the outside points not 0)
+PASS on the last half metre inside an edge only the crown (0 at the edge itself): 0 points carry bumps
+PASS never over its ceiling 1.182 m (0 over, 10874 inside)
+PASS ISO 8608 roughness: chaos 0.4 sd 1.41 cm (class C 0.5-2), 0.8 sd 5.62 cm (class E 2.5-7)
+PASS potholes: 30 on 400 m (expected ~31), 24 in the wheel lanes, 0 reaching the edge taper or the ends
+PASS the bumpy strip is published (1)
+PASS terrainH on w7 = the shipped ground + STRIP_MICRO.at + the stones' bodies to 13.3 mm (the raster's lattice; 303 points, bumps to 25.6 cm)
+PASS off the strip's box nothing moved (0 points)
+PASS the analytic path: the premises' terrainAt carries the field exactly (3.6e-15 m)
+PASS the ground's ceiling holds over the bumps: 0 of 400 rectangles have a point above groundMaxRect
+PASS the stones grow with chaos: the widest 27 cm at 0.2 (cap 28), 54 cm at 0.8
+PASS the clear band and the end pads: 5529 stones reach within 3 m of the centreline or into a pad (70 m on a 600 m strip, 41 m on 250 m), the tallest 6.0 cm proud (cap 6.0 cm); outside, up to 19.8 cm
+PASS the stones on w7 at chaos 0.8: 579, 14-54 cm across, whole inside the strip, none in a rut (0 not)
+PASS the wheels feel them: terrainH = the ground + the stone's body to 0.6 mm at 45 points on stones (bodies to 6.0 cm)
+PASS the drawn ground (terrainH - stoneH) carries none of them: 0.6 mm (0 where stoneH is not the field's)
+PASS the ground's ceiling holds over the stones (0 under)
+PASS no puddle with puddles 0 (0) or a dry soil (0)
+PASS puddles 1, wet 0.9: water in 1095 of 30000 points, never deeper than its hole (0)
+PASS none on a 5 % strip (0)
+  taxi chaos 0: 380 m, vertical accel rms 0.00 m/s2 (peak 0.0), airborne 0.00 s, roll 0.2 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 0.4: 380 m, vertical accel rms 0.92 m/s2 (peak 6.0), airborne 0.00 s, roll 2.0 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 0.8: 380 m, vertical accel rms 2.12 m/s2 (peak 7.2), airborne 0.00 s, roll 4.7 deg, under-ground frames 0, breaks 0, yields 0
+  taxi chaos 1: 380 m, vertical accel rms 2.73 m/s2 (peak 16.2), airborne 0.00 s, roll 5.8 deg, under-ground frames 0, breaks 0, yields 0
+PASS the Cub taxies 300 m+ over every chaos upright, undamaged, never under the ground
+  taxi through a row of stones: 380 m, vertical accel peak 17.4 m/s2 (the flat's 0.0), roll 0.2 deg, under 0, breaks 0, yields 0
+PASS the Cub through a row of 40 cm stones: upright, undamaged, never under, the jolt felt (17.4 against 0.0 m/s2 flat)
+PASS the bumps are felt and grow with chaos: rms 0.00 < 0.92 < 2.12 < 2.73 m/s2
+  the ribbon over w7 at chaos 0.8 (1020 x 9 m): rows as before 17719 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm; refined to 0.3 m 176865 vertices, p50 0.3 p99 1.9 max 3.3 mm
+PASS the drawn ribbon is the wheels' ground: p99 1.9 mm (< 10), max 3.3 mm (< 40: a rut's wall between two rows), 176865 vertices (< 300 k: the rut walls' 5 cm rows, DIRT-STRIP 9 Nov)
+  rung x2 (0.60 m x 10 cm): 50431 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm
+  rung x4 (0.75 m x 20 cm): 31349 vertices, drawn - wheels p50 0.9 p99 6.3 max 9.6 mm
+PASS the bump ladder: the drawn-vs-felt gap per rung within the drift study's growth - x2 p99 6.3 (< 30) max 9.6 (< 85) mm, x4 p99 6.3 (< 90) max 9.6 (< 245) mm; vertices x1 176865 > x2 50431 > x4 31349 > the plain form 17719 (every rung refined)
+PASS 144 hazards over 4 chaos x 4 strips x 6 seeds: inside 0.3 m of the centreline to 0.5 m of the edge on ONE side, clear of the ends, the other half untouched
+PASS how many: none at chaos 0.1, at most 1 at 0.3, 3 at 0.9 where they fit (000000000000000000000000 / 111111111111111111111111 / 222222222222222222222222 / 333333333333333333333333)
+PASS a hazard's hole holds water when the soil is wet (17 of the holes tried, no potholes on)
+PASS the shader's holes, hazards and relief are the field's, line for line (37 GLSL lines, 28 JS lines), on the field's v (the ribbon's flipped)
+PASS the ribbon's (u, v) is the field's (u, -v) at 60 vertices of w7 (0 off by more than 1 cm)
+PASS the detail rung: full is the shader's text byte for byte, low cuts pvTread, pvBand, pvRuts2, pvHoles, min those and pvWays, nothing else moves (the table's text 25830 / 21465 / 19681 characters), three program keys - on low / min the wheels feel what is not drawn
+PASS exit and lean: on by default, each taken out by its own ?pav...=0 with nothing else of the text moved (1 / 1 texts without the switches), 5 program keys of 5, the uniform under ?pavcuts=live alone, whole quads leave or none
+PASS the strip inspector carries the bumps: the bumpiness and every knob row (crown, ruts, rut, lumps, swell, holes, holeDepth, hazards, hazardSize, puddles, rocks, seed) through PG.microSet
+PASS w5 Cannery Runway: lumps 25 cm and swell 50 cm set through the editor's setter move the ground under the wheels (41.9 cm at most over 60 points of its lanes)
+PASS the editor's save -> load keeps them: lumps 25, swell 50, the same ground bit for bit
+PASS bumpiness 0 takes the field away (no micro key, w5 published no more)
+GATE MICRO: FAIL
+(exit code 1)
+=== AFB0220 ===
+  ok   flown off w2 onto the rough lane, the C172 lands fine (lateral -0.61 m, 279 m from the centre (phase FLARE); none crashed, 0 members broken)
+40 checks, 0 failed
+GATE AFB0220: PASS
+=== RWYTREES ===
+--- shard 0/5 (181.4 s) ---
+  w23       today - | 81.2 | -3.3   map - | 35.8 | -3.3   mapx - | 35.8 | -3.3
+  w24       today - | 54.6 | -93.7   map - | 52.5 | -108.0   mapx - | 52.5 | -108.0
+GATE RWYTREES: PASS
+--- shard 1/5 (0.2 s) ---
+GATE RWYTREES: PASS
+--- shard 2/5 (0.2 s) ---
+GATE RWYTREES: PASS
+--- shard 3/5 (0.2 s) ---
+GATE RWYTREES: PASS
+--- shard 4/5 (0.2 s) ---
+GATE RWYTREES: PASS
+=== COVERBOOT ===
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 25096 inst, 203 live cells; rocks' ring 1153 inst, 580 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== ROCKMAP ===
+ok   9e ...without the sun map's rule something is planted on its frames  [148 of 200]
+ok   9f ...with a share four times too big it costs more than 9c allows  [mean 1.15, most 2.47 ms]
+GATE ROCKMAP: PASS
+=== ROCKDARK ===
+  ok   SELF-TEST shades that do not share are seen  (the most 40.0 %, size to x1.35)
+  ok   SELF-TEST a shade of another shape than its stone is seen  (the most 12.0 %, size to x4.91)
+GATE ROCKDARK: PASS
+=== IMPHOLD ===
+ok   8 the per-series floor: a thin snag / dead_* sheet (0.46 %, as the user read layers 33 / 57) is shown; a live series at 0.46 %, a 0 % snag, a black snag (mean < 8) and a dead_* under 0.1 % stay held  [{"snag":"shown shown","lampi":"shown shown","dead":"shown shown","live":"retry held","none":"retry held","snagEmpty":"retry held","snagBlack":"retry held","deadEmpty":"retry held"}]
+ok   7 wired in render_world.js and build.js (10 source rows)  [10 of 10]
+GATE IMPHOLD: PASS
+=== LIFE ===
+PASS the world pack loads it before the renderer
+PASS the world ticks the premises while the life is on
+GATE LIFE: PASS
+=== FLOATS ===
+PASS an idle taxi 20 s after the touch: 2.9 m/s (bound 5)
+
+GATE FLOATS: PASS
+=== WIPLINE ===
+PASS level in roll (0.12 deg)
+
+GATE WIPLINE: PASS
+=== HULL ===
+PASS the run holds its line: heading swing 0.8 deg (bound 30), roll 10.9 deg (bound 15)
+
+GATE HULL: PASS
+=== FLOATSCLASSIC ===
+  ok    the ledger bills the pair: Wipline 2100 55,000 (gear row 56,960 cr), the same rows as an EDO 15,600 (17,640 cr)
+25/25 checks
+GATE FLOATSCLASSIC: PASS
+=== PETRELTRIM ===
+PASS (g) FINITE SEA: 300 steps from rest all finite
+PASS (f) PROP: the garage's propeller check clear, the lowest tip 3.8 cm over the body under the disc (>= 2 cm)
+GATE PETRELTRIM: PASS
+=== FLOATLETTERS ===
+12 checks
+GATE FLOATLETTERS: PASS
+=== PLANEFICHE ===
+selftest: 59 of 59 caught
+GATE PLANEFICHE: PASS
+=== WINGSTRUCT ===
+  selftest: 19 of 19 caught
+  229 checks
+GATE WINGSTRUCT: PASS
+=== PLAYER ===
+54 checks
+GATE PLAYER: PASS
+=== GAMEPREM ===
+696 checks
+GATE GAMEPREM: PASS
+=== WS156 ===
+WS156: 24 of 24 checks hold
+GATE WS156: PASS
+=== STORAGE ===
+100 checks
+GATE STORAGE: PASS
+=== STOREDRAW ===
+  ok   without the residents in the context, the inside one is refused (the defect: its resident never filled)
+  ok   app.js hands the residents to FLEET_STAND (fleetCtx inside: fleetInside)
+GATE STOREDRAW: PASS
+=== ACCEPT ===
+  (the flights: 356 s wall on 4 processes; reports/evidence/ACCEPT/flights.json)
+  238 checks, 0 failed
+GATE ACCEPT: PASS
+=== POD ===
+  (the flights: 788 s wall on 4 processes; reports/evidence/POD/flights.json)
+  414 checks, 0 failed (172 s)
+GATE POD: PASS
+=== PODEDITOR ===
+cub:  belly pod fitted volume hold volume 120 L shape 0.61 nose fairing 22 % tail fairing 30 % position fore / aft auto 1.07 m door left side right side mounting bolted strapped dimensions length 2.00 m width 0.56 m depth 0.28 m what it does hold 120 L · floor 0.50 m² (73 kg rated) weight · price +9.9 kg empty · 2,901 cr cost take-off +5 m · climb −0.14 m/s · cruise −1.0 km/h drag 0.024 m² · cruise −1.0 km/h · range −3 km CG empty +27 mm (24.8 % MAC) CG full +167 mm with 73 kg · margin 0.06 level, tail up 0.46 m three-p
+  40 checks, 0 failed (23 s)
+GATE PODEDITOR: PASS
+=== DMGPOD ===
+  metal Cessna, a CARGO-ONLY pod (fittings for 9 g forward alone), gear up, 1.5 m/s: torn off, freight lost - slid 34.5 m, worn 0.01 mm, members set 16 / broken 16 of 22, groups [pod:mount], peak loads 1.9 / 2.1 / 2.7 / 2.5 kN; structural: DAMAGED - belly pod torn off at its fittings - slid 35 m, worn 0.0 mm; its freight LOST with it
+  58 checks, 0 failed (52 s)
+GATE DMGPOD: PASS
+=== CONTRACTS ===
+2677 checks
+GATE CONTRACTS: PASS
+=== MISSIONS ===
+MISSIONS: 962 checks, 3 pack(s)
+GATE MISSIONS: PASS
+=== PERFBENCH ===
+  FAIL 6 cold AND warm: a second launch with the cache kept
+  selftest cold: red (ok)
+GATE PERFBENCH: PASS
+=== PROJECTS ===
+  ok   4 the install marks the steps' missions; careerNeedsOk reads them
+  ok   5 the page ticks the pack projects at a flight end (the career day), their lines on the arrival card
+GATE PROJECTS: PASS
+=== STORYPACK ===
+133 checks, 0 failed
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE STORYPACK: PASS
+=== TUTORWALK ===
+  ok   4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without metal,wood | has park,bench,store,handling,office,comfort,curio,wip)
+14 checks, 0 failed
+GATE TUTORWALK: PASS
+=== MISSIONPROPS ===
+MISSIONPROPS: 84 checks · air-race pylon 2028/406 · air-race pylon, hit 1656/360 · air-race pylon, blue 2028/406 · balloon column 2610/866 · balloon column, hit 2242/762 · ring 1464/384 · ring, tethered 1648/472 · ring, hit 1464/384 · marker flag 1894/610 · photo target 10/10 · tie-down spot 1178/386 · site, planned 138/90 · site, building 490/254 · weather station (built) 1320/582
+GATE MISSIONPROPS: PASS
+=== MISSIONLIVE ===
+62 checks, 0 failed
+GATE MISSIONLIVE: PASS
+=== STAGES ===
+GATE STAGES
+  37 stage values composed and censused (19425 rows) in 205 s
+GATE STAGES: PASS
+=== STORY ===
+  ok   a landing whose story effects lift the hangar's lock (T1 done) opens the roll-in there: the go-to again after storyOnFlightEnd (B'1, the 26 Oct page run: The shed opened the cabin's garage)
+all story rows hold
+GATE STORY: PASS
+=== TUTORLOCK ===
+  ok   8 the page: a row step waits on the live plane, lights its part and row, and the machine shop takes the client's parts
+  selftest a wallet off by one: red (ok)
+GATE TUTORLOCK: PASS
+=== CANDIDATES ===
+  selftest a pool tile without its picture: red (ok)
+  selftest no export all button: red (ok)
+GATE CANDIDATES: PASS
+=== CERTGATES ===
+  ok   page: the flying plane is judged on the roll-out's fingerprint
+  ok   page: the fleet card draws the certificate line
+GATE CERTGATES: PASS
+=== NAMES ===
+  selftest: 28 of 28 as they must be
+(59.3 s)
+GATE NAMES: PASS
+=== ROUTES ===
+  ok   the arrival card carries the end's line (a well-deserved rest), no route  [The island is open: every contractor’s work is on the map. A well-deserved rest. The Cub went back to its owner’s family; new planes come from the market, or from your own bench.]
+all route rows hold
+GATE ROUTES: PASS
+=== TECH ===
+  ok   the same aeroplane without the occasion flag is not listed at segment 1
+all tech rows hold
+GATE TECH: PASS
+=== ECON ===
+154 checks
+GATE ECON: PASS
+=== PRICE ===
+  plans: jodel                             36716  real 25000-45000    x0.91  materials + engine + panel (ESTIMATE)
+  used market: 288 listings, mean condition 0.393
+GATE PRICE: PASS
+=== WEARTAB ===
+physics: 11 saved builds - def x1 at 0 / 0, write-then-clear byte for byte, an age withdraws nothing
+GATE WEARTAB: PASS
+=== WEARPRICE ===
+GATE WEARPRICE: PASS
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+=== SNAPSHOTS ===
+ok     the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped e48e81015a72c8e4, the files e48e81015a72c8e4
+GATE SNAPSHOTS: PASS
+=== FREIGHT ===
+2570 checks (cards measured)
+GATE FREIGHT: PASS
+=== PILOTS ===
+  the sandbox: the career doors inert without ?career=1 (careerCrewProfile undefined; the row, the logbook, the flight's end, the crew body under CAREER_DEV); the persona select PILOT-PERSONA's own
+5471 checks
+GATE PILOTS: PASS
+=== NODUMMY ===
+  ok   a re-saved file reloads the same (the alias does not apply twice)
+  ok   a new file carries no fpLegacy
+GATE NODUMMY: PASS
+=== HANGAR ===
+1492 checks
+GATE HANGAR: PASS
+=== DERELICT ===
+DERELICT: sheets 1068/1682 (bent 61, hung 10), panes 1527 (milky 159, shards 1010), weeds 411, puddles 392 m2, truss stamped on 4 frames
+DERELICT: 116/116 checks
+GATE DERELICT: PASS
+=== ENERGYBASE ===
+14 aeroplanes held against the baseline, 1334 nodes, 208 fittings
+GATE ENERGYBASE: PASS
+=== ENERGY ===
+4 bodies swept, 88 sections measured, 87777 litres of interior
+GATE ENERGY: PASS
+=== TANKMOUNT ===
+  beaver x0.66       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  beaver x0.45       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+GATE TANKMOUNT: PASS
+=== TANKBAYS ===
+  ok   2f the pusher disc is measured off its drawn blades  (at 2.77 m, 1.71 m across)
+  ok   2f a tank in the disc is red and says so; one a hand past its tip, or behind its plane, is not  (["in the propeller’s disc (it sweeps 856 mm round its hub; a tank stays a hand clear of it)",null,null])
+GATE TANKBAYS: PASS
+=== RPM ===
+GATE RPM: PASS
+=== ENGTORQUE ===
+PASS TWIN: the counter-rotating swing under a fifth of the same-hand swing - same -24.25 counter -0.00 deg
+17/17 checks
+GATE ENGTORQUE: PASS
+=== HEADING ===
+HEADING: 0 failure(s), 26 s
+GATE HEADING: PASS
+=== PANEL ===
+GATE PANEL: PASS
+=== DASH ===
+  jodel tanks: box nose 45 L 1 pts / arch nose 45 L 0 pts
+83 checks
+GATE DASH: PASS
+=== ELEC ===
+GATE ELEC: PASS
+=== GPSFACE ===
+  F cub + flat: GPS plate at 0.001, 0.079 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  443 checks, 0 failed
+GATE GPSFACE: PASS
+=== WORLD ===
+perf: 1e6 terrainH calls in 1241 ms (1.24 us/call), checksum 30151143.638
+world: seed 0 | 24686 trees | 12 aerodromes | 42 checks, 0 failed
+GATE WORLD: PASS
+=== HYDRO ===
+A0 sweep riverCells: 4824 >= 2924 >= 1953
+hydro: 528 reaches | 175.8 km | 365 lakes (28168 cells) | bake 703 ms | 14 checks, 0 failed
+GATE HYDRO: PASS
+=== BIOME ===
+surface %: GRASS=14.5 FF=20.2 WATER=53.7 ROCK=9.5 SCREE=0.9 SAND=1.1
+species mix: 2463,4718,8380,7359,1766 (10%,19%,34%,30%,7%)
+clustering: 4296 close pairs, 44% same-species
+riparian: 2602/1003 near vs 1054/2012 grass band — ratio 4.95
+surface perf: 5.8 us/call, checksum 295245
+biome: 24686 trees | 11 checks, 1 failed
+  FAIL: surface perf<5us
+GATE BIOME: FAIL
+(exit code 1)
+=== SETTLE ===
+max road cross-height @4m: 3.13 m
+settle: 9 settlements | 10 road pieces (47.7 km) | 132 buildings | bake 642 ms | 14 checks, 0 failed
+GATE SETTLE: PASS
+=== AERO ===
+aerodromes: 12 total | 4 town fields | 3 backcountry
+aero: 11 checks, 0 failed
+GATE AERO: PASS
+=== FLEX ===
+--- shard 0/3 (198.7 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 1/3 (135.8 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 2/3 (194.2 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+=== LOAD ===
+  ok    deflection scales with load (linear, +/-15%)
+  ok    every case was measured
+GATE LOAD: PASS
+=== WINGFLEX ===
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  Cub                            braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  Jodel                          cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.38 % (band <= 2) | linearity 1.81
+  metal Cessna                   braced     semi 5.50 m | park-jig -0.12 % | 1 g-park 5.1 cm = 0.93 % (band <= 1) | linearity 1.86
+  Cessna floats                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 3.1 cm = 0.57 % (band <= 1) | linearity 1.84
+  twin floatplane                braced     semi 5.90 m | park-jig -0.08 % | 1 g-park 1.6 cm = 0.27 % (band <= 1) | linearity 1.68
+  Super Petrel                   braced     semi 4.58 m | park-jig -0.31 % | 1 g-park 8.3 cm = 1.80 % (band <= 1) | linearity 1.82
+  arch cub                       braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  arch pietenpol                 braced     semi 4.40 m | park-jig -0.08 % | 1 g-park 1.3 cm = 0.30 % (band <= 1) | linearity 1.70
+  arch tigermoth                 braced     semi 4.47 m | park-jig -0.01 % | 1 g-park 1.1 cm = 0.25 % (band <= 1) | linearity 2.32
+  arch stearman                  braced     semi 4.90 m | park-jig -0.03 % | 1 g-park 0.9 cm = 0.19 % (band <= 1) | linearity 1.83
+  arch camel                     braced     semi 4.26 m | park-jig 0.00 % | 1 g-park 1.1 cm = 0.26 % (band <= 1) | linearity 2.24
+  arch pittsAlike                braced     semi 3.25 m | park-jig -0.04 % | 1 g-park 1.1 cm = 0.35 % (band <= 1) | linearity 2.04
+  arch sesqui                    braced     semi 5.00 m | park-jig -0.06 % | 1 g-park 2.5 cm = 0.49 % (band <= 1) | linearity 1.87
+  arch jodel                     cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.37 % (band <= 2) | linearity 1.80
+  arch c172                      braced     semi 5.50 m | park-jig -0.17 % | 1 g-park 4.5 cm = 0.81 % (band <= 1) | linearity 1.78
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  arch caravan                   braced     semi 7.00 m | park-jig -0.04 % | 1 g-park 4.0 cm = 0.57 % (band <= 1) | linearity 1.87
+  arch rv                        cantilever semi 4.90 m | park-jig -0.15 % | 1 g-park 6.0 cm = 1.23 % (band <= 2) | linearity 1.86
+  arch savannah                  braced     semi 4.60 m | park-jig -0.09 % | 1 g-park 1.6 cm = 0.34 % (band <= 1) | linearity 1.72
+  arch ul1                       braced     semi 4.70 m | park-jig -0.08 % | 1 g-park 1.4 cm = 0.30 % (band <= 1) | linearity 1.72
+  arch floatplane                braced     semi 5.90 m | park-jig -0.19 % | 1 g-park 2.8 cm = 0.47 % (band <= 1) | linearity 1.60
+  arch pusherPod                 braced     semi 4.60 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.34 % (band <= 1) | linearity 1.80
+  arch motorglider               cantilever semi 6.50 m | park-jig -0.45 % | 1 g-park 18.3 cm = 2.81 % (band <= 2) | linearity 1.82
+  arch radial                    cantilever semi 5.50 m | park-jig -0.19 % | 1 g-park 7.2 cm = 1.31 % (band <= 2) | linearity 1.84
+  arch etrainer                  cantilever semi 4.50 m | park-jig -0.16 % | 1 g-park 6.0 cm = 1.33 % (band <= 2) | linearity 1.86
+  arch ttail                     cantilever semi 5.50 m | park-jig -0.18 % | 1 g-park 7.2 cm = 1.30 % (band <= 2) | linearity 1.85
+  arch vtail                     cantilever semi 5.50 m | park-jig -0.19 % | 1 g-park 7.1 cm = 1.28 % (band <= 2) | linearity 1.84
+  arch mw5                       braced     semi 4.70 m | park-jig -0.13 % | 1 g-park 2.1 cm = 0.46 % (band <= 1) | linearity 1.73
+  arch archaeopteryx             cantilever semi 6.50 m | park-jig -31.45 % | 1 g-park 292.6 cm = 45.01 % (band <= 2) | linearity 2.18
+  arch ls4                       sailplane  semi 7.50 m | park-jig -0.88 % | 1 g-park 45.3 cm = 6.04 % (band <= 6) | linearity 1.84
+  arch da62                      cantilever semi 7.00 m | park-jig -0.65 % | 1 g-park 15.0 cm = 2.14 % (band <= 2) | linearity 1.70
+  arch twinBush                  braced     semi 8.00 m | park-jig -0.32 % | 1 g-park 5.7 cm = 0.71 % (band <= 1) | linearity 1.55
+  arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 4.13
+  arch p38                       cantilever semi 5.50 m | park-jig -0.43 % | 1 g-park 7.5 cm = 1.36 % (band <= 2) | linearity 1.68
+  arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.8 cm = 0.51 % (band <= 1) | linearity 4.39
+  arch trimotor                  braced     semi 5.50 m | park-jig -0.36 % | 1 g-park 7.3 cm = 1.33 % (band <= 1) | linearity 1.73
+  arch fourEngine                braced     semi 5.50 m | park-jig -0.59 % | 1 g-park 7.3 cm = 1.33 % (band <= 1) | linearity 1.56
+  arch beaver                    braced     semi 7.30 m | park-jig -0.07 % | 1 g-park 4.5 cm = 0.61 % (band <= 1) | linearity 1.85
+  stock                          braced     semi 5.00 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.33 % (band <= 1) | linearity 1.78
+  KNOWN Super Petrel: 1 g - park 1.80 % of the semispan within the braced band (<= 1 %)  [baseline 1.790]
+  KNOWN arch tigermoth: linear: (2 g - park) / (1 g - park) 2.32 in [1.6, 2.3]  [baseline 2.321]
+  KNOWN arch pittsAlike: finite and settled (the tip's spread over the last second 3.2 mm)  [baseline 0.004]
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  KNOWN arch motorglider: 1 g - park 2.81 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.813]
+  KNOWN arch archaeopteryx: finite and settled (the tip's spread over the last second 400.8 mm)  [baseline 1.208]
+  KNOWN arch archaeopteryx: 1 g - park 45.01 % of the semispan within the cantilever band (<= 2 %)  [baseline 43.770]
+  KNOWN arch archaeopteryx: parked -31.45 % off the jig within half the band (1.00 %)  [baseline 31.568]
+  KNOWN arch ls4: finite and settled (the tip's spread over the last second 63.3 mm)  [baseline 0.063]
+  KNOWN arch ls4: 1 g - park 6.04 % of the semispan within the sailplane band (<= 6 %)  [baseline 6.038]
+  KNOWN arch da62: finite and settled (the tip's spread over the last second 14.0 mm)  [baseline 0.014]
+  KNOWN arch da62: 1 g - park 2.14 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.134]
+  KNOWN arch twinBush: linear: (2 g - park) / (1 g - park) 1.55 in [1.6, 2.3]  [baseline 1.542]
+  FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+  FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+  KNOWN arch trimotor: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.338]
+  KNOWN arch fourEngine: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.356]
+  KNOWN arch fourEngine: parked -0.59 % off the jig within half the band (0.50 %)  [baseline 0.622]
+  KNOWN arch fourEngine: linear: (2 g - park) / (1 g - park) 1.56 in [1.6, 2.3]  [baseline 1.542]
+  CLEARED since the baseline (2): arch ls4|lin; arch fourEngine|settled - run --rebase to drop them
+  39 wings measured, 19 findings: 16 known, 3 red
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  3 members switched off
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+  ok   SELFTEST: the planted defect is red on its band, its linearity and the lint
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+  RED arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+GATE WINGFLEX: FAIL (3)
+(exit code 1)
+=== LINKFLEX ===
+  PASS NEGATIVE CONTROL: without the binding the aileron rods part from the bent wing by > 1 cm  [ailR 6.4 cm flapR 0.2 cm ailL 6.3 cm flapL 0.2 cm]
+  PASS no page error
+GATE LINKFLEX: PASS
+=== MOUNT ===
+  stock nose             power nose-over 0.00 x, cap 1.00  roll: tail agl max 0.23 m, throttle max 1.00, airborne (CLIMB at 60 s)
+
+GATE MOUNT: PASS
+=== ENGCONFIG ===
+1 IDENTITY - the saved builds and the single mounts, digested against master (1bcd01d3e + the landing notch)
+  1 IDENTITY: retired 8 Dec (the build digests; tools/retired/README.md; --pin still prints the table)
+2 CLAMP - the exact lists keep their engines; every other list clamps as before
+  ok    [nose, pusher] keeps both, one engine type, the rear hand mirrored (o200_eprops/1 o200_eprops/-1)
+  ok    [nose, wing, wing] keeps three, the pair mirrored off its port entry
+  ok    [wing x4] keeps four, the outer pair outboard (z 1.5 1.5 3 3)
+  ok    every other list: one engine, or the classic pair (a lone wing entry doubled)
+  ok    genEngLayoutOf: a layout only for the exact lists (the classic pair is not one)
+3 LATTICE / 4 SHAKEDOWN - each layout built, balanced, on paper
+  ok    skymaster: 124 nodes, 531 beams - finite true, no zero member true, mirrored true
+  ok    skymaster: nEngines 2, engineOf [0,0,1,1] - every engine on its own mount nodes
+  ok    skymaster: the extra engines weigh what they weigh (+185 kg for 1 x 121.6 kg dry)
+  ok    skymaster: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    skymaster: static margin 0.214, flyable circuit true (mass 747 kg, Vs 22.3 m/s)
+  ok    skymaster: the rear disc clears the booms by 0.210 m and turns 3.93 m ahead of the stab
+  ok    skymaster: the props counter-rotate (the rear engine turned round) - torque and P-factor cancel in pairs
+  ok    tri: 101 nodes, 423 beams - finite true, no zero member true, mirrored true
+  ok    tri: nEngines 3, engineOf [0,0,1,2] - every engine on its own mount nodes
+  ok    tri: the extra engines weigh what they weigh (+241 kg for 2 x 80 kg dry)
+  ok    tri: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    tri: static margin 0.206, flyable circuit true (mass 701 kg, Vs 21.6 m/s)
+  ok    quad: 100 nodes, 432 beams - finite true, no zero member true, mirrored true
+  ok    quad: nEngines 4, engineOf [0,1,2,3] - every engine on its own mount nodes
+  ok    quad: the extra engines weigh what they weigh (+368 kg for 3 x 80 kg dry)
+  ok    quad: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    quad: static margin 0.153, flyable circuit true (mass 828 kg, Vs 23.5 m/s)
+5 FLIGHT - a straight downwind, wings level; every engine, then one cut (10 s)
+  ok    skymaster level, every engine: beta 0.06 deg, roll 0.51 deg, r 0.15 deg/s, -0.7 m in 10 s at 38.4 m/s
+  ok    tri       level, every engine: beta 0.13 deg, roll 0.32 deg, r 0.08 deg/s, -0.7 m in 10 s at 37.2 m/s
+  FAIL  quad level: never wings-level on the downwind
+  ok    CONTROL twin      cut  0: beta 8.25 deg, r 9.75 deg/s, roll 9.4, hdg 5.65 deg, alt -5.0 m, rudder 0.248, thrust [-132 845] N - an asymmetric cut is seen
+  ok    skymaster cut  0: beta 0.08 deg, r 0.17 deg/s, roll 0.6, hdg 0.11 deg, alt -6.9 m, rudder 0.004, thrust [-238 1261] N - centreline: small yaw
+  ok    skymaster cut  1: beta 0.06 deg, r 0.15 deg/s, roll 0.5, hdg 0.06 deg, alt -6.2 m, rudder 0.004, thrust [1270 -236] N - centreline: small yaw
+  ok    REFERENCE single    cut  0: beta 8.62 deg, r 14.80 deg/s, roll 23.5, hdg -47.73 deg, alt -29.3 m, rudder 0.118, thrust [-100] N - a single's own power cut (its torque, P-factor and swirl go)
+  ok    tri       cut  0: beta 1.00 deg, r 1.07 deg/s, roll 0.4, hdg -0.30 deg, alt -4.3 m, rudder 0.048, thrust [-221 600 600] N - the nose engine: no thrust couple, a yaw under the single's power cut (8.62 deg)
+  ok    tri       cut  1: beta 4.39 deg, r 5.65 deg/s, roll 5.6, hdg -0.88 deg, alt -2.8 m, rudder 0.145, thrust [595 -219 595] N - a wing engine: a yaw, under the twin's
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+6 CERTIFY - the certificate and the bench to the ultimate (damage on)
+  ok    skymaster certificate: 531 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (32343 ms)
+  ok    tri       certificate: 423 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (26392 ms)
+  ok    quad      certificate: 432 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (25110 ms)
+7 EDITOR - the join and the design tiles
+  ok    join: engMount 0-3 -> the lists they always were (nose | pusher | wingTop | wing,wing)
+  ok    join: engMount 4 / 5 / 6 -> push-pull / three / four (nose,pusher | nose,wing,wing | wing,wing,wing,wing)
+  ok    join: each push-pull entry carries its own drawn station (nose flange -1.1, pusher 2.9 / 0.50)
+  ok    join -> resolved: pushPull, the pusher at its drawn station, the rear hand the nose's mirror
+  ok    join: the four's pairs each tops-inward (1,-1,1,-1)
+  ok    tile Push-pull: engMount 4, twin booms at 1.24 (the disc's radius + 0.30), the nose cowl on
+  ok    tile Three: engMount 5, the nose keeps its cowl, the nacelles a tail
+  ok    tile Four: engMount 6, the outer pair outboard of the inner
+  ok    tile Single: a layout goes back to the nose
+  ok    the Engines row's Three / Four / Push-pull tiles are live
+  ok    the Engines row reads the layout back
+  ok    designBake (the birth intent) carries the push-pull (nose,pusher)
+8 PHYSICS - the propeller's moments, the wakes, the break groups
+  ok    TORQUE skymaster: reaction 473.9 / -473.9 N.m, net 0.0e+0; angular momentum 186.3 / 186.3 (hands 1,-1), net 0.0e+0 - they cancel in pairs
+  ok    TORQUE tri: every engine's reaction 201.3 N.m the same hand - the sum 604.0 N.m, 3 x a single's
+  ok    TORQUE quad: every engine's reaction 201.3 N.m the same hand - the sum 805.4 N.m, 4 x a single's
+  ok    WAKES tri: the tail in the nose's wake (15 strips), the wing in the nose's or its nacelle's
+  ok    WAKES skymaster: the stab in the centreline's series wake (12 strips), the boom fins out of it (4), no wing strip blown by the pusher
+  ok    WAKES quad: no tail wash (between the nacelles), each of the four discs blows its own wing strips
+  ok    WAKES tri in the solver: every disc 24.2 / 24.2 / 24.2 m/s; the nose off -0.1 / 24.7 / 24.7 (the mean disc would say 19.8 on the tail); a wing off 25.6 / -0.1 / 25.6
+  ok    WAKES skymaster in the solver: the series wake 48.6 m/s over one disc's 33.5; the nose off: the pusher's own 36.3
+  ok    DAMAGE skymaster: a mount break group per engine (eng, engAft), 0 engine issues, 8 other (the twin boom's own: 8)
+  ok    DAMAGE tri: a mount break group per engine (eng, engL, engR), 0 engine issues, 0 other (the twin boom's own: 0)
+  ok    DAMAGE quad: a mount break group per engine (engL, engL2, engR, engR2), 0 engine issues, 0 other (the twin boom's own: 0)
+9 FIXTURES - the example builds (tools/fixtures/build_v10_engcfg_*): loaded as the game loads them, design-checked, flown, certified
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 994 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.097 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 806 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.230 as drawn, 0.148 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  ok    pushpull  cut  1: beta 0.07 deg, r 0.11 deg/s, roll 0.4, hdg -0.06 deg, alt -6.2 m, rudder 0.003, thrust [1302 -242] N - flies the circuit, one engine cut
+  ok    pushpull  certificate: 552 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    trimotor  cut  0: beta 0.67 deg, r 0.78 deg/s, roll 0.4, hdg -0.11 deg, alt -5.5 m, rudder 0.034, thrust [-262 560 560] N - flies the circuit, one engine cut
+  ok    trimotor  certificate: 408 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    four      cut  2: beta 6.12 deg, r 7.13 deg/s, roll 9.2, hdg 1.53 deg, alt -3.0 m, rudder 0.225, thrust [455 455 -297 455] N - flies the circuit, one engine cut
+  ok    four      certificate: 413 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 994 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.097 at the worst corner); trimotor  tri, 3 x rotax912_warp, 806 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.230 as drawn, 0.148 at the worst corner); four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+GATE ENGCONFIG: FAIL
+(exit code 1)
+=== ENGDRAWN ===
+PASS removed: it flies where it is drawn (the join measured x 1.784, y 2.567)
+
+GATE ENGDRAWN: PASS
+=== AUDIOENG ===
+  ok     §P9 SOURCE / srcalloc: red — AUDIO.update with the engine + prop sources, the twin 582 then the PT6 (rpm and thrust moving): 0 GCs over 2 x
+(196 s)
+GATE AUDIOENG: PASS
+=== OBSTFRAME ===
+houses 132 (unmatched 0), samples 3168, agreement 100.0 % (the opposite yaw would read 96.8 %)
+GATE OBSTFRAME: PASS
+=== SCENES ===
+  ok   only ?scene=dock | apron wakes it (no scene: no path taken)
+33 checks, 0 failed
+GATE SCENES: PASS
+=== STRIPGROUND ===
+ok  seed 3  A5    strip hdg   23 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Vass Strip
+31 strips on seeds 0, 1, 2, 3
+GATE STRIPGROUND: PASS
+=== GENPAIRS ===
+ok  vtail+floats       nodes   85 beams  314
+ok  biplane+pusher     nodes  165 beams  762
+GATE GENPAIRS: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (9 files)
+  HEAD 30bc6dbc9c's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+COVERIDLE PASS     0.0 s
+NIGHTVISIBILITY PASS     0.1 s
+NIGHTEXPOSURE PASS     0.1 s
+INTROSCENE PASS     0.1 s
+INTROSTATE PASS     0.0 s
+PACKINPUTS PASS     0.0 s
+HULLWARM  PASS     0.0 s
+COOKWAIT  PASS     0.0 s
+FLIGHTEVIDENCE PASS     0.2 s
+WINDRASTER PASS     0.1 s
+SCENEDETAIL PASS     0.6 s
+GROUNDQUERY PASS     2.9 s
+PLOTQUERY PASS     3.6 s
+PATCHBOUNDS PASS     0.8 s
+PACECADENCE PASS     0.4 s
+EVENWAIT  PASS     0.1 s
+STEADY20  PASS     0.1 s
+SCENERYLIGHTS PASS     0.0 s
+AA        PASS     0.0 s
+POSTFX    PASS     0.2 s
+INPUT     PASS    79.8 s
+ATMOS     PASS     1.5 s
+HYPOT     PASS     0.9 s
+BEAMSIMD  PASS   225.6 s
+SUBSTEP   PASS    35.4 s
+PACE      PASS     0.2 s
+FLIGHTREC PASS     1.8 s
+AUDIO     PASS   286.7 s
+BOOMBOX   PASS     0.8 s
+MIXLEAD   PASS    31.4 s
+DAY       PASS     2.1 s
+CLOCK     PASS    15.1 s
+CLOCKBAKE PASS   279.5 s
+CLIMATE   PASS    32.0 s
+WEATHERPLAN PASS     9.9 s
+SOILWET   PASS     0.6 s
+FOG       PASS     0.0 s
+ATMO      PASS     1.7 s
+FMIST     PASS     3.4 s
+CLOUD     PASS  1523.7 s
+CLOUDGHOST PASS     0.2 s
+FARSLOTS  PASS    10.8 s
+RAIN      PASS     0.4 s
+SWAY      PASS     0.2 s
+GE        PASS   262.9 s
+FLAPS     PASS     3.3 s
+STOL      PASS   359.8 s
+STRESS    PASS    11.9 s
+FLIGHTSCRIPT PASS   712.1 s
+GEN       PASS   274.9 s  [4 shards]
+PILOT     PASS   240.5 s  [3 shards]
+PILOTCANFLY PASS    29.3 s
+NAV       PASS     0.2 s
+STRIPSURF PASS    18.5 s
+SOFTGROUND PASS   125.3 s
+TAKEOFF   FAIL   401.4 s
+RADIALDIV FAIL  1589.8 s
+PILOTACT  PASS   101.6 s
+TAXICLEAR FAIL   698.9 s  [4 shards]
+ALTIPORT  FAIL   851.4 s  [4 shards]
+GLIDE     PASS   352.1 s  [4 shards]
+UNIFY     FAIL   939.9 s  [4 shards]
+PLAN      PASS   429.1 s
+LINEUP    FAIL   485.1 s
+SLOPE     PASS   175.0 s
+SPAWNSEAT PASS    19.1 s
+SIMWORKER-START PASS    19.3 s
+ONEWAYLAND PASS    95.6 s
+TAILWHEEL FAIL   430.8 s
+LEAVES    PASS    12.7 s
+MONOWHEEL PASS   286.3 s
+HUB       PASS    21.7 s
+NACELLE   PASS    89.3 s
+LIGHTWING PASS   280.8 s
+RODROW    PASS   415.7 s
+ULTRALIGHT PASS   805.6 s
+ENGINELESS PASS    27.2 s
+WATERTANK PASS    40.1 s
+FLIGHTQ   FAIL    54.6 s
+SAILPLANE PASS    37.3 s
+PROFILE   PASS   378.4 s
+DESTTO    FAIL  1701.6 s  [3 shards]
+FINALCLEAR PASS   126.2 s
+ROUTE     FAIL   400.3 s  [3 shards]
+VEHICLE   PASS    12.6 s
+DRIVE-TRIP PASS   131.9 s
+TOW       FAIL   454.9 s  [3 shards]
+TRAILER   PASS   255.3 s
+STABILATOR PASS     9.6 s
+WINCH     FAIL   281.0 s
+DEFAULT   PASS     6.3 s
+HONEST    PASS    23.5 s
+WEIGHT    PASS    35.6 s
+DRAG      PASS    22.8 s
+BIPLANE   PASS    62.3 s
+MASS      PASS     7.6 s
+TREE      PASS     6.3 s
+SKIN      PASS     4.3 s
+UISMOKE   PASS   198.0 s
+UISMOKE-PHONE PASS    20.4 s
+UISMOKE-PHONEFLY FAIL    68.3 s
+CTXRESTORE PASS    58.0 s
+GLLOSS    PASS     0.1 s
+PHONEFX   PASS   140.1 s
+PHONEBENCH PASS     2.1 s
+PHONETRIP PASS   499.3 s
+PHONELAND PASS     0.0 s
+TESTFIELD PASS   185.3 s
+BOOT      PASS     0.1 s
+MAPBAKE   PASS    48.5 s
+HWCOV     PASS     0.2 s
+WORLDRENDER PASS    10.1 s
+PROPS     PASS     0.7 s
+LOADS     PASS     0.3 s
+TOTEM     PASS     0.1 s
+SCENERY   PASS     0.4 s
+CARS      PASS     0.2 s
+NAVAID    PASS     0.5 s
+ASSETBUDGET PASS     1.5 s
+ANIMALS   PASS     2.7 s
+ANIMOTION PASS    20.0 s
+CHARS     PASS     0.5 s
+CABIN     PASS     0.9 s
+SEATS     PASS     1.3 s
+TREES     PASS    13.9 s
+TREEHIT   PASS    57.1 s
+TREECRASH FAIL   600.8 s  [3 shards]
+DMGMEMBERS PASS    47.3 s
+DMGCERT   PASS   474.3 s
+DMGGEAR   FAIL  1569.3 s
+GEARFALL  PASS    72.8 s
+WILGAGEAR PASS   198.9 s
+SKIS      PASS   158.0 s
+WORKSHOP  PASS     0.2 s
+EXPERIENCE PASS     0.3 s
+CERTPACE  PASS     0.0 s
+DMGWIND   PASS   751.0 s
+DMGNOSE   PASS   447.6 s
+DMGFALL   PASS   171.2 s
+DMGCLUSTERS FAIL   524.6 s
+DMGINST   PASS   159.5 s
+DMGFPS    PASS   128.2 s
+DMGINTEGRITY PASS    87.6 s
+DMGSKIN   PASS    91.2 s
+DMGSETTLE FAIL    97.5 s
+DMGDRIVE  PASS   764.1 s
+DMGNOSEOVER PASS    67.5 s
+DMGSKINGPU PASS    83.2 s
+DMGPAGEW  PASS   312.7 s
+DMGWRECK  PASS   135.2 s
+DMGWALL   FAIL   570.0 s
+DMGLOOK   PASS    40.0 s
+DMGHEAL   PASS   318.3 s
+DMGDAMP   FAIL   102.4 s
+DMGTYRE   FAIL   162.9 s
+DMGFABRIC PASS    82.6 s
+DMGCOMPOSITE PASS    98.4 s
+DMGSCAR   FAIL   901.6 s
+DMGOCCUPANT PASS   337.4 s
+DMGSCUFF  PASS    79.1 s
+GFX       PASS     0.8 s
+BACKGUARD PASS     0.0 s
+PROGRAMS  PASS     5.9 s
+CUTFOLD   PASS     0.1 s
+COVER     PASS    77.3 s
+COVERGROW PASS   675.1 s
+COVERBLOCKS PASS   884.0 s
+WORLDRAIL PASS     0.1 s
+TREEPACKJS PASS     0.1 s
+GRASSSIDES PASS    17.3 s
+GREENGRASS PASS    44.7 s
+LAWN      PASS    56.0 s
+FRAMECOST FAIL   338.0 s
+CABINFAR  PASS  1121.6 s
+GAUGECULL PASS   638.2 s
+ROUNDTRIP FAIL  1541.9 s
+HOUSEWORKER PASS  1189.8 s
+PAVEXACT  FAIL   256.2 s
+STRIPWORKER PASS   970.0 s
+ROADLOD   PASS     0.7 s
+SMALLFAR  PASS     0.1 s
+STRIPINC  FAIL   179.0 s
+PATCHWORKER FAIL   300.1 s
+COMPSTEPS PASS   655.0 s
+GARAGEFIRST PASS     0.2 s
+STAND     PASS     0.1 s
+ROLLANIM  FAIL    69.3 s
+ROLLSND   PASS   106.1 s
+PWA       PASS     0.2 s
+WINGSMITH PASS     0.4 s
+UPDATE    PASS     0.2 s
+UILAYER   PASS     2.1 s
+PLANETHUMB PASS     0.1 s
+PLANELISTS PASS    13.3 s
+BOATLAB   PASS   229.1 s
+REALREFS  FAIL     0.1 s
+REALBAND  PASS   174.8 s
+CARDDRAG  PASS     0.3 s
+FADES     PASS     0.7 s
+CONTACT   FAIL   468.5 s
+TERRAINMATCH FAIL   683.1 s
+SHADOWSKY PASS     0.2 s
+LOOKS     PASS     9.3 s
+RWYKIT    PASS    20.3 s
+RWYLIGHTS PASS    10.7 s
+LAKEBED   PASS    11.5 s
+MEDIA     PASS     1.7 s
+ASSETS    PASS    25.7 s
+MATLIB    PASS    51.8 s
+GEO       PASS     1.1 s
+GROUNDLIB PASS     2.4 s
+KTX2      PASS    75.6 s
+BUILD     PASS     2.1 s
+SKINMAT   PASS     5.2 s
+TAILSKIN  PASS   204.5 s
+LIVERYREACH PASS     0.1 s
+LIVERY    PASS    35.0 s
+LIVERYFRAME PASS    19.9 s
+STICKERFIT PASS   233.9 s
+LIVERYSET PASS    64.6 s
+LIVERYTEXT PASS     0.2 s
+LIVERYSTICKERS PASS     6.4 s
+LIVERYSTROKE PASS     3.1 s
+LIVERY10  PASS     6.2 s
+WEATHER   PASS     9.7 s
+SURF      PASS     1.0 s
+LIGHT     PASS     9.3 s
+CABINLAMP PASS   113.6 s
+EDBUGS    PASS     3.5 s
+HISTORY   PASS     0.3 s
+BUGPILL   PASS     0.2 s
+REFLOCK   PASS     0.1 s
+FIT       PASS    11.6 s
+HANDLE    PASS   147.2 s
+PILLAR    PASS   183.3 s
+FITMANUAL PASS    27.4 s
+RAYINDEX  PASS     1.2 s
+INSTANT   FAIL   712.5 s
+DERIVED   FAIL   996.1 s  [18 shards]
+PANELGEAR PASS    50.7 s
+SHEDSHADOW PASS   238.8 s
+ROOMMERGE PASS   247.2 s
+HANGARVIEW PASS     0.1 s
+GARAGEVIEW PASS     8.9 s
+HINGE     PASS    55.2 s
+CLIP      PASS    39.7 s
+WINGSPLIT PASS     1.6 s
+CAGEFIT   PASS     0.1 s
+FRAMES    PASS    11.7 s
+KNIFE     PASS    18.6 s
+INTERIORCUT PASS    34.4 s
+BUGBATCH  PASS    63.6 s
+DRAFTING  PASS    13.2 s
+QSPARITY  PASS    19.4 s
+QSCUT     PASS    14.1 s
+WORKBENCH PASS     0.1 s
+COMMITHYGIENE PASS     1.0 s
+QUADWIN   PASS     1.9 s
+FIN       PASS    23.9 s
+COWL      PASS     0.5 s
+NACLAG    PASS    87.8 s
+ENGMESH   PASS    47.0 s
+JOIN      PASS    15.4 s
+GEOPARITY PASS    54.1 s
+WINGROWS  PASS    30.6 s
+TIPROW    PASS     5.4 s
+DESIGNCHECK FAIL   175.3 s
+PROPCLEAR PASS   527.2 s
+SPECFIX   PASS   163.4 s
+JOINPARITY FAIL   177.4 s
+CREWLOAD  PASS    32.2 s
+CREWSEATS PASS    80.4 s
+CREWSYM   PASS    37.8 s
+ENGINE    PASS     1.2 s
+ENGID     PASS     0.2 s
+ENGINEDIALS PASS     0.5 s
+STARTER   PASS     1.5 s
+FLOATKIT  PASS    38.0 s
+SAVE      PASS     1.7 s
+BENCH     PASS    42.1 s
+BENCHREPORT PASS     0.2 s
+CGBAND    PASS     2.5 s
+AIDS      PASS    78.0 s
+COOL      PASS   108.2 s
+SIMWORKER PASS    80.6 s
+POSEBACK  PASS    67.5 s
+APHONEST  PASS   292.7 s
+WS087     PASS   313.1 s
+WS109     PASS   876.0 s  [4 shards]
+GEAR      PASS     1.1 s
+BRAKEDRAW PASS    46.5 s
+RETRACT   PASS   824.3 s
+HOUSE     PASS    44.2 s
+LODS      PASS    58.6 s
+VILLAGE   PASS    97.2 s
+BAY       PASS     0.1 s
+BEACON    PASS     0.1 s
+PARTS     PASS    10.1 s
+ENGUNITS  PASS   786.9 s
+SHOULDER  PASS     9.9 s
+DESIGN    PASS    21.1 s
+SPITFIX   PASS    12.7 s
+NEWPLANE  PASS    67.9 s
+FLEET     PASS     0.3 s
+STARTCHOOSER PASS     1.9 s
+VIEW      PASS     0.1 s
+STRUT     PASS     4.0 s
+STRUTOPT  PASS     9.3 s
+WIRES     PASS     1.8 s
+PROPFIT   PASS     1.2 s
+IDLEPROP  PASS     3.6 s
+DRAGROWS  PASS     2.1 s
+REF       PASS     0.7 s
+BLUEPRINT PASS     0.1 s
+REFBLOCK  PASS     0.3 s
+SITE      PASS    13.0 s
+HONESTY   PASS    88.9 s
+PREMISES  PASS   105.7 s
+BLDLIGHT  PASS     9.0 s
+PARKING   PASS     8.7 s
+FENCES    PASS     7.2 s
+ROCKS     PASS    20.8 s
+WATERRAMP PASS    64.9 s
+PIERS     PASS     7.3 s
+SCENERYED PASS    71.4 s
+PATCHFAR  PASS     0.1 s
+GROUNDBOX PASS     0.4 s
+PREMRASTER PASS   333.0 s  [1 row PARKED]
+PREMCOOK  PASS   761.1 s  [1 row PARKED]
+COOKRETRY PASS   228.4 s
+TARR      PASS     1.6 s
+BC7       PASS     0.2 s
+TOWNKIT   PASS    36.7 s
+KITHOST   PASS    32.4 s
+CITYHOST  PASS    28.1 s
+METKIT    PASS    52.6 s
+CITYCOOK  PASS    24.1 s
+PARKED    PASS   743.7 s
+FLOWNBAKE PASS     0.2 s
+OBSTACLE  FAIL   105.4 s
+HITBOX    PASS   535.8 s
+HYDRODYN  PASS   141.9 s
+WATER     PASS     9.0 s
+DRYHULL   PASS    17.5 s
+DUST      PASS     7.4 s
+SNOWMUDFX PASS     0.9 s
+SINKVIS   PASS     2.4 s
+MUDCOAT   PASS     6.5 s
+DEPOSITCOST PASS     6.1 s
+MIRROWN   PASS    15.2 s
+HULLOVER  PASS     1.3 s
+MUDDEPOSIT PASS    54.9 s
+GFXLOOK   PASS     0.1 s
+WHEELSIZE PASS    38.1 s
+ROUGHWHEEL PASS    84.3 s
+MUDLADDER PASS    42.2 s
+WATERDAMP PASS   163.0 s
+WETFX     PASS    29.8 s
+PAVEMENT  PASS    33.5 s
+MICRO     FAIL   197.0 s
+AFB0220   PASS   349.3 s
+RWYTREES  PASS   181.4 s  [5 shards]
+COVERBOOT PASS   313.5 s
+ROCKMAP   PASS   438.1 s
+ROCKDARK  PASS     4.2 s
+IMPHOLD   PASS     0.0 s
+LIFE      PASS     0.3 s
+FLOATS    PASS    25.9 s
+WIPLINE   PASS    12.1 s
+HULL      PASS    57.4 s
+FLOATSCLASSIC PASS    36.6 s
+PETRELTRIM PASS    92.0 s
+FLOATLETTERS PASS     0.1 s
+PLANEFICHE PASS    18.9 s
+WINGSTRUCT PASS    13.2 s
+PLAYER    PASS     0.5 s
+GAMEPREM  PASS    18.9 s
+WS156     PASS     0.2 s
+STORAGE   PASS     2.1 s
+STOREDRAW PASS     0.4 s
+ACCEPT    PASS   393.7 s
+POD       PASS   172.2 s
+PODEDITOR PASS    23.7 s
+DMGPOD    PASS    52.0 s
+CONTRACTS PASS    39.8 s
+MISSIONS  PASS    11.2 s
+PERFBENCH PASS     0.6 s
+PROJECTS  PASS     0.8 s
+STORYPACK PASS    21.1 s  [1 row PARKED]
+TUTORWALK PASS    43.4 s
+MISSIONPROPS PASS     0.6 s
+MISSIONLIVE PASS     0.8 s
+STAGES    PASS   205.0 s
+STORY     PASS     5.2 s
+TUTORLOCK PASS     1.0 s
+CANDIDATES PASS   109.6 s
+CERTGATES PASS    26.4 s
+NAMES     PASS    59.3 s
+ROUTES    PASS     0.7 s
+TECH      PASS     1.8 s
+ECON      PASS    33.9 s
+PRICE     PASS    20.4 s
+WEARTAB   PASS     5.0 s
+WEARPRICE PASS     1.1 s
+PROCURE   PASS   163.0 s
+SNAPSHOTS PASS     0.0 s
+FREIGHT   PASS   121.4 s
+PILOTS    PASS     0.5 s
+NODUMMY   PASS     0.5 s
+HANGAR    PASS     1.6 s
+DERELICT  PASS     6.7 s
+ENERGYBASE PASS     0.3 s
+ENERGY    PASS    64.1 s
+TANKMOUNT PASS   518.1 s
+TANKBAYS  PASS    55.1 s
+RPM       PASS    18.1 s
+ENGTORQUE PASS    65.6 s
+HEADING   PASS    26.1 s
+PANEL     PASS     2.0 s
+DASH      PASS    87.4 s
+ELEC      PASS     2.8 s
+GPSFACE   PASS   370.3 s
+WORLD     PASS    30.5 s
+HYDRO     PASS     7.5 s
+BIOME     FAIL     8.5 s
+SETTLE    PASS     7.6 s
+AERO      PASS     7.6 s
+FLEX      PASS   198.7 s  [3 shards]
+LOAD      PASS   681.8 s
+WINGFLEX  FAIL   458.3 s
+LINKFLEX  PASS   361.6 s
+MOUNT     PASS    38.3 s
+ENGCONFIG FAIL   304.3 s
+ENGDRAWN  PASS    55.7 s
+AUDIOENG  PASS   197.5 s
+OBSTFRAME PASS     2.4 s
+SCENES    PASS     0.5 s
+STRIPGROUND PASS     6.4 s
+GENPAIRS  PASS     1.5 s
+BUILT     PASS     5.7 s
+total           58841.0 s
+wall            33035.3 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+exit 1
