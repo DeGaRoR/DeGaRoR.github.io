@@ -5057,3 +5057,7 @@ wall            6221.7 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ## LINE EXIT CODE 1 at 2026-12-23T00:28:30Z
+=================== line-16.log
+$ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES
+# UTC start 2026-12-23T00:28:32Z
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 30 s, ARCHETYPES/1 30 s

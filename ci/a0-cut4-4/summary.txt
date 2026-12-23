@@ -161,7 +161,7 @@ APSMOOTH FAIL  [GATE APSMOOTH: FAIL]
       FAIL rufus level        HOME,w3: NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0 m (<= 10)
       FAIL mosquito level     HOME,w3: completed, h rms 25.34 m (peak 111.51), hands da/dr/de 73.03/17.62/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.62 s (worst 12.38 m; closing judged), past the plan 2.73 m (<= 10), 12.68 s never captured (judged)
 ## line 16: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES
-   (not run yet)
+ARCHETYPES (running / not printed yet)
 ## line 17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
    (not run yet)
 ## line 18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
