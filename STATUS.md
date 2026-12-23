@@ -1,12 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T23:13:46Z (UTC)
+- updated: 2026-12-23T23:40:53Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: wxprobe-c / wxre3-c / wxre3-m (World) HERE one after the other; heatnet-h1f-1-b paused (B29 to rerun after); 7c runs h1f-1 first half
-- last progress: 23:13Z wxm3-c/m DONE
-- queue: 
+- running job: wxre3-c (World) HERE, then wxre3-m
+- last progress: 23:40Z wxprobe-c DONE 3/3 PASS
+- queue: planes-archsm-a1 (* Planes, ARCHETYPES margin row: P 48b207c45 selftest + _scratch_archfix --fly + ARCHETYPES, B 5d54c002d ARCHETYPES; before 08:00) - after wxre3
+heatnet-h1f-1-b (batches 29-44, B29 rerun whole) - after archsm or beside it (memory permitting)
 
 ## With helpers / alongside
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
