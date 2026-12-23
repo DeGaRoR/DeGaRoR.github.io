@@ -1478,46 +1478,46 @@ BENCHTIME        line0  SKIPPED-TIMING (withheld by the runner: its verdict is w
     [same]   FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
     [same]   FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
 
-### DMGTYRE: ours FAIL | master PENDING [base log: base.log]
+### DMGTYRE: ours FAIL | master FAIL [base log: base-extra-e.log (see summary head)]
   ours GATE: GATE DMGTYRE: FAIL (5)
-  base GATE: 
+  base GATE: GATE DMGTYRE: FAIL (5)
   OUR ROWS (5):
     FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
     FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
     FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
     FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
-  MASTER ROWS (0):
-  OUR ROWS NOT WORD FOR WORD ON MASTER (5):
+  MASTER ROWS (5):
     FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
     FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
     FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
     FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
-  PER ROW: 0 same word for word / 5 NEW (card only) / 0 only on master
-    [NEW]    FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
-    [NEW]    FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
-    [NEW]    FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
-    [NEW]    FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
-    [NEW]    FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+  OUR ROWS NOT WORD FOR WORD ON MASTER (0):
+  PER ROW: 5 same word for word / 0 NEW (card only) / 0 only on master
+    [same]   FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+    [same]   FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+    [same]   FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+    [same]   FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+    [same]   FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
 
-### DMGSCAR: ours FAIL | master PENDING [base log: base.log]
+### DMGSCAR: ours FAIL | master FAIL [base log: base-extra-e.log (see summary head)]
   ours GATE: GATE DMGSCAR: FAIL (2 of 111)
-  base GATE: 
+  base GATE: GATE DMGSCAR: FAIL (2 of 111)
   OUR ROWS (2):
       FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
       FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
-  MASTER ROWS (0):
-  OUR ROWS NOT WORD FOR WORD ON MASTER (2):
+  MASTER ROWS (2):
       FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
       FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
-  PER ROW: 0 same word for word / 2 NEW (card only) / 0 only on master
-    [NEW]      FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
-    [NEW]      FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  OUR ROWS NOT WORD FOR WORD ON MASTER (0):
+  PER ROW: 2 same word for word / 0 NEW (card only) / 0 only on master
+    [same]     FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    [same]     FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
 
-### FRAMECOST: ours FAIL | master PENDING [base log: base.log]
+### FRAMECOST: ours FAIL | master FAIL [base log: base-extra-e.log (see summary head)]
   ours GATE: GATE FRAMECOST: FAIL (15)
-  base GATE: 
+  base GATE: GATE FRAMECOST: FAIL (15)
   OUR ROWS (15):
       FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
       FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
@@ -1534,8 +1534,7 @@ BENCHTIME        line0  SKIPPED-TIMING (withheld by the runner: its verdict is w
       FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
       FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
       FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-  MASTER ROWS (0):
-  OUR ROWS NOT WORD FOR WORD ON MASTER (15):
+  MASTER ROWS (15):
       FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
       FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
       FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
@@ -1551,60 +1550,61 @@ BENCHTIME        line0  SKIPPED-TIMING (withheld by the runner: its verdict is w
       FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
       FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
       FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-  PER ROW: 0 same word for word / 15 NEW (card only) / 0 only on master
-    [NEW]      FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
-    [NEW]      FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
-    [NEW]      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
-    [NEW]      FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
-    [NEW]      FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
-    [NEW]      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
-    [NEW]      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
-    [NEW]      FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
-    [NEW]      FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
-    [NEW]      FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
-    [NEW]      FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
-    [NEW]      FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
-    [NEW]      FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
-    [NEW]      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
-    [NEW]      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  OUR ROWS NOT WORD FOR WORD ON MASTER (0):
+  PER ROW: 15 same word for word / 0 NEW (card only) / 0 only on master
+    [same]     FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    [same]     FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    [same]     FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    [same]     FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+    [same]     FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+    [same]     FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+    [same]     FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+    [same]     FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    [same]     FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    [same]     FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    [same]     FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+    [same]     FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+    [same]     FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+    [same]     FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+    [same]     FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
-### ROUNDTRIP: ours FAIL | master PENDING [base log: base.log]
+### ROUNDTRIP: ours FAIL | master FAIL [base log: base-extra-e.log (see summary head)]
   ours GATE: GATE ROUNDTRIP: FAIL (5)
-  base GATE: 
+  base GATE: GATE ROUNDTRIP: FAIL (5)
   OUR ROWS (5):
       FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
       FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
       FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
       FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
       FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
-  MASTER ROWS (0):
-  OUR ROWS NOT WORD FOR WORD ON MASTER (5):
+  MASTER ROWS (5):
       FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
       FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
       FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
       FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
       FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
-  PER ROW: 0 same word for word / 5 NEW (card only) / 0 only on master
-    [NEW]      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
-    [NEW]      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
-    [NEW]      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
-    [NEW]      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
-    [NEW]      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+  OUR ROWS NOT WORD FOR WORD ON MASTER (0):
+  PER ROW: 5 same word for word / 0 NEW (card only) / 0 only on master
+    [same]     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    [same]     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    [same]     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    [same]     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    [same]     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 
-### REALREFS: ours FAIL | master PENDING [base log: base.log]
+### REALREFS: ours FAIL | master FAIL [base log: base-extra-e.log (see summary head)]
   ours GATE: GATE REALREFS: FAIL
-  base GATE: 
+  base GATE: GATE REALREFS: FAIL
   OUR ROWS (1):
       FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
-  MASTER ROWS (0):
-  OUR ROWS NOT WORD FOR WORD ON MASTER (1):
+  MASTER ROWS (1):
       FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
-  PER ROW: 0 same word for word / 1 NEW (card only) / 0 only on master
-    [NEW]      FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
+  OUR ROWS NOT WORD FOR WORD ON MASTER (0):
+  PER ROW: 1 same word for word / 0 NEW (card only) / 0 only on master
+    [same]     FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
 
-### CONTACT: ours FAIL | master PENDING [base log: base.log]
+### CONTACT: ours FAIL | master FAIL [base log: base-extra-e.log (see summary head)]
   ours GATE: GATE CONTACT: FAIL
-  base GATE: 
+  base GATE: GATE CONTACT: FAIL
   OUR ROWS (7):
       FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
       FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
@@ -1613,8 +1613,7 @@ BENCHTIME        line0  SKIPPED-TIMING (withheld by the runner: its verdict is w
       FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
       FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
       FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
-  MASTER ROWS (0):
-  OUR ROWS NOT WORD FOR WORD ON MASTER (7):
+  MASTER ROWS (7):
       FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
       FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
       FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
@@ -1622,14 +1621,15 @@ BENCHTIME        line0  SKIPPED-TIMING (withheld by the runner: its verdict is w
       FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
       FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
       FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
-  PER ROW: 0 same word for word / 7 NEW (card only) / 0 only on master
-    [NEW]      FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
-    [NEW]      FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
-    [NEW]      FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
-    [NEW]      FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
-    [NEW]      FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
-    [NEW]      FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
-    [NEW]      FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  OUR ROWS NOT WORD FOR WORD ON MASTER (0):
+  PER ROW: 7 same word for word / 0 NEW (card only) / 0 only on master
+    [same]     FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+    [same]     FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+    [same]     FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+    [same]     FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+    [same]     FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+    [same]     FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+    [same]     FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
 
 ### TERRAINMATCH: ours FAIL | master PENDING [base log: base.log]
   ours GATE: GATE TERRAINMATCH: FAIL
