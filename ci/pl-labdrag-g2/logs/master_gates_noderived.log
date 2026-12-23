@@ -545,3 +545,15 @@ GATE BACKGUARD: PASS
 [run_gates] 32/35 jobs done · running TANKMOUNT 208 s
 [run_gates] 32/35 jobs done · running TANKMOUNT 238 s
 [run_gates] 32/35 jobs done · running TANKMOUNT 269 s
+[run_gates] 32/35 jobs done · running TANKMOUNT 299 s
+[run_gates] 33/35 jobs done · running FRAMECOST 3 s
+[run_gates] 33/35 jobs done · running FRAMECOST 33 s
+[run_gates] 33/35 jobs done · running FRAMECOST 63 s
+[run_gates] 33/35 jobs done · running FRAMECOST 93 s
+[run_gates] 33/35 jobs done · running FRAMECOST 123 s
+[run_gates] 33/35 jobs done · running FRAMECOST 153 s
+[run_gates] 33/35 jobs done · running FRAMECOST 183 s
+[run_gates] 33/35 jobs done · running FRAMECOST 213 s
+[run_gates] 33/35 jobs done · running FRAMECOST 243 s
+[run_gates] 33/35 jobs done · running FRAMECOST 273 s
+[run_gates] 33/35 jobs done · running FRAMECOST 303 s
