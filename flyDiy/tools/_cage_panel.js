@@ -1489,6 +1489,41 @@ function knobAt(parent, x, y, z, key, v) {
   g.rotation.z = clockRad(-135 + 270 * (v || 0));   // the editor's pose
   return g;
 }
+// ENGUNITS E3: THE ENGINE SELECTOR - a ridged knob with a pointer over one position an engine, -135 to +135 degrees, engine 1
+// first. Its numbers are silk-screened on the plate as strokes (no canvas, no tape, nothing that changes in flight: the
+// simplified cabin refreshes only the parts of kind 'gauge', and this knob is one); past ten engines every second one
+const SEL_SPAN = 270;
+const engSelCount = P => { const PT = window.CAGE_PARTS; return P && +P.engOn && PT && PT.engineCount ? PT.engineCount(P) : 0; };
+const engSelOf = P => { const CH = window.CAGE_CHAIN; return P && CH && CH.derived ? CH.derived(P, 'panel:engineCount', engSelCount) : engSelCount(P); };
+const SEG7 = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'];
+function digitsInto(bag, str, cx, cy, h) {
+  const K = KIT(), w = h * 0.55, t = h * 0.085, adv = w + h * 0.3, X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1];
+  [...str].forEach((ch, i) => {
+    const x = cx - (i - (str.length - 1) / 2) * adv;                 // (cage +x is the pilot's left: the text runs toward -x)
+    const L = x + w / 2, R = x - w / 2;
+    const S = { a: [x, cy + h / 2, 1], g: [x, cy, 1], d: [x, cy - h / 2, 1], f: [L, cy + h / 4, 0], b: [R, cy + h / 4, 0], e: [L, cy - h / 4, 0], c: [R, cy - h / 4, 0] };
+    for (const s of SEG7[+ch]) { const q = S[s]; K.boxIn(bag, [q[0], q[1], -0.0003], q[2] ? [w / 2 + t, t, 0.0003] : [t, h / 4 + t, 0.0003], X, Y, Z); }
+  });
+}
+function selectorAt(parent, n, pitch) {
+  const K = KIT(), ink = K.Bag(), step = SEL_SPAN / (n - 1), rT = 0.0115, rN = Math.max(0.0145, Math.min(0.0165, (pitch || 0.04) - 0.0115));
+  for (let i = 0; i < n; i++) {
+    const a = clockRad(-SEL_SPAN / 2 + step * i), rd = [-Math.sin(a), Math.cos(a), 0], tg = [Math.cos(a), Math.sin(a), 0];
+    K.boxIn(ink, [rd[0] * rT, rd[1] * rT, -0.0003], [0.0008, 0.0003, 0.0003], rd, tg, [0, 0, 1]);
+    if (n <= 10 || i % 2 === 0) digitsInto(ink, String(i + 1), rd[0] * rN, rd[1] * rN, n <= 10 ? 0.0028 : 0.0022);
+  }
+  ink.mesh(parent, matFor('needle'));
+  const g = gaugeAt(parent, 'edGauge_engSel', [0, 0, -0.0005], [0, 0, 1], 'engSel', 'engSel', { k: step * Math.PI / 180, sgn: 1 });
+  const body = K.Bag(), p = K.Bag();
+  K.sweep(body, [[0, 0, 0], [0, 0, -0.0105], [0, 0, -0.012]],
+    t => ridgedSect(0.0085 - 0.0015 * Math.min(1, t / 0.875) - (t > 0.9 ? 0.0012 : 0), 14, 0.045, 42), true, [0, 1, 0]);
+  body.mesh(g, matFor('knob'));
+  K.boxIn(p, [0, 0.0040, -0.0122], [0.0007, 0.0030, 0.0004], [1, 0, 0], [0, 1, 0], [0, 0, 1]);
+  K.boxIn(p, [0, 0.0076, -0.0062], [0.0007, 0.0004, 0.0055], [1, 0, 0], [0, 1, 0], [0, 0, 1]);
+  p.mesh(g, matFor('needle'));
+  g.rotation.z = clockRad(-SEL_SPAN / 2);                            // the editor's pose: engine 1
+  return g;
+}
 // the button's cap: the light layer's cup material (an emissive the flight
 // drives per switch through its lamp records), keyed by the switch
 // (G311, the user: "the lit buttons should only be lit in the on position,
@@ -2150,6 +2185,9 @@ function build(parent, A, P, pilotX) {
     // G2802 / G2803: the breaker row and the GPS unit, placed in what the dials and switches left free
     breakers: (R.breakers || []).map(b => b.key),
     screens: gpsScreens(R),
+    // ENGUNITS E3: the engine selector, above four engines only (the key absent on every other build). Off the unit list, as a
+    // derived read: the crew's levers' rule (_cage_crew.js leverPlan)
+    ...(engSelOf(P) > 4 ? { engSel: engSelOf(P) } : {}),
     // GEAR-LEVER: the selector and its lamps, a retracting gear's only (the key absent on every other build)
     ...(gearLeverOf(P) ? { gearLever: gearLeverOf(P) } : {}),
   });
@@ -2502,6 +2540,7 @@ function build(parent, A, P, pilotX) {
       const m = sb.mesh(sg, 'edGauge_ao'); if (m) m.renderOrder = 2;
     }
     if (s.kind === 'key') keyAt(sg, 0, 0, 0, 'both');
+    else if (s.kind === 'select') selectorAt(sg, s.n, s.pitch);   // E3
     else if (s.kind === 'flap') flapAt(sg, 0, 0, 0);
     else if (s.kind === 'rocker') rockerAt(sg, 0, 0, 0, s.k, +P[{ alt: 'swAlt', avionics: 'swAvionics' }[s.k] || 'swMaster'] > 0.5);
     else if (s.kind === 'toggle') toggleAt(sg, 0, 0, 0, s.k, +P['li_' + s.k] > 0.5);

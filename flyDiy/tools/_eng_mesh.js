@@ -279,7 +279,8 @@ const EM = (() => {
     // electric's DC pair and coolant hoses — keys off THIS, not off the
     // plate itself (G32: fwOn-gating them left the cage's firewall bare).
     // Only the plate and its metre strip stay fwOn's own.
-    const fwPlane = !!(P.fwOn || P.mount);
+    // (ENGUNITS E1m: `mountPts`, the airframe's own four points - a spar's fittings - is a mount with no plate behind it)
+    const fwPlane = !!(P.fwOn || (P.mount && !P.mountPts));
     // A RADIAL BREATHES THROUGH ITS REAR SPIDER (G25.2 — the R-1830
     // preset always said so; the cylinder no-clip net proved the generic
     // radial's under-slung carb + horn sat INSIDE the 6-o'clock cylinder,
@@ -865,7 +866,7 @@ const EM = (() => {
           part('fwPad' + k);
           prism([fwPts[k][0], fwPts[k][1], 0], Z, X, Y,
                 roundRect(0.36 * cR, 0.36 * cR, 0.09 * cR),
-                zFw - 0.012 * cR, zFw + 0.05 * cR, ENGM_MAT.flange,
+                fwPts[k][2] - 0.012 * cR, fwPts[k][2] + 0.05 * cR, ENGM_MAT.flange,
                 true, true, 0.015 * cR);
           part('fwCone' + k, 'tube');
           lathe(fwPts[k], mul(d, -1), frameOf(d), [
@@ -875,7 +876,7 @@ const EM = (() => {
             part('fwPadBolt' + k, 'solid', 8);
             for (const [px, py] of [[-1, -1], [1, -1], [-1, 1], [1, 1]])
               bolt([fwPts[k][0] + px * 0.12 * cR, fwPts[k][1] + py * 0.12 * cR,
-                    zFw + 0.05 * cR], Z, 0.026 * cR, ENGM_MAT.flange);
+                    fwPts[k][2] + 0.05 * cR], Z, 0.026 * cR, ENGM_MAT.flange);
           }
         }
       }
@@ -886,7 +887,7 @@ const EM = (() => {
     // area" — the old 42%-of-half ceiling bound long before the spread
     // slider did; defaults are inside both ceilings, so small engines are
     // unchanged and only a wide ask actually widens).
-    const fwPtsOf = (lugC, zFw) => lugC.map(p => [
+    const fwPtsOf = (lugC, zFw) => Array.isArray(P.mountPts) && P.mountPts.length === 4 ? P.mountPts.map(p => p.slice()) : lugC.map(p => [
       Math.sign(p[0]) * Math.min(Math.abs(p[0]) * P.fwSpread, 0.42 * P.fwW),
       Math.sign(p[1]) * Math.min(Math.abs(p[1]) * P.fwSpread, 0.42 * P.fwH),
       zFw]);

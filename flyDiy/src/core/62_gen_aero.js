@@ -211,18 +211,19 @@ function genStrips(S, fr) {
   // strip sits in), the pusher of a push-pull blows on nothing ahead of it;
   // the tail flies in the centreline wake whenever there is one (a nose or
   // a pusher), between the nacelles' wakes not at all.
-  const LAYS = S.engLayout === 'pushPull' || S.engLayout === 'tri' || S.engLayout === 'quad';
+  // (ENGUNITS E2: a free list by the same laws, every disc it has; a pylon's over the body blows on the tail as it does alone)
+  const LAYS = S.engLayout === 'pushPull' || S.engLayout === 'tri' || S.engLayout === 'quad' || S.engLayout === 'free';
   let wingWashL = wingWash, cWashL = null;
   if (LAYS) {
     const nose = S.engAt.some(e => e.mount === 'nose');
-    const nacZ = S.engAt.filter(e => e.mount === 'wing' && e.side < 0 && !e.pushes).map(e => e.z);
+    const nacZ = S.engAt.filter(e => e.mount === 'wing' && e.side < 0 && !e.pushes && e.pylonAt !== 'body').map(e => e.z);
     wingWashL = z => {
       let w = nose ? washAt(z) : 0;
       for (const zn of nacZ) { const u = (Math.abs(z) - zn) / Reff; w = Math.max(w, 1 - u * u); }
       return Math.max(0, w);
     };
     cWashL = nose ? 1 : 0;
-    tailWash = S.engAt.some(e => e.mount === 'nose' || e.mount === 'pusher') ? 1 : 0;
+    tailWash = S.engAt.some(e => e.mount === 'nose' || e.mount === 'pusher' || (S.engLayout === 'free' && e.mount === 'wingTop')) ? 1 : 0;
   }
   // c/4 between the spars: weight the front spar by how far the quarter chord
   // sits from the rear one
@@ -504,7 +505,7 @@ function genStrips(S, fr) {
 // so every other def's strips are the objects they were.
 function genStripsLayout(S, fr, strips) {
   const LAY = S.engLayout;
-  if (!(LAY === 'pushPull' || LAY === 'tri' || LAY === 'quad')) return strips;
+  if (!(LAY === 'pushPull' || LAY === 'tri' || LAY === 'quad' || LAY === 'free')) return strips;
   const R = GEN_RULES, PP = S.pplant || POWERPLANTS[S.engine];
   const Reff = ((S.prop && S.prop.D ? S.prop.D : PP.prop.D) / 2) * R.washSpread;
   const N = fr.nodes, zOf = st => {
@@ -514,8 +515,11 @@ function genStripsLayout(S, fr, strips) {
   };
   const iNose = S.engAt.findIndex(e => e.mount === 'nose');
   const nac = [];
-  S.engAt.forEach((e, i) => { if (e.mount === 'wing' && !e.pushes) nac.push({ i, z: e.z, side: e.side }); });
-  const tailE = LAY === 'pushPull' ? -2 : iNose;
+  S.engAt.forEach((e, i) => { if (e.mount === 'wing' && !e.pushes && e.pylonAt !== 'body') nac.push({ i, z: e.z, side: e.side }); });
+  // (E2: the tail of a free list: the nose and the aft disc in series when it has both, else the one centreline disc it has)
+  const iAft = S.engAt.findIndex(e => e.mount === 'pusher'), iTop = S.engAt.findIndex(e => e.mount === 'wingTop');
+  const series = LAY === 'pushPull' || (LAY === 'free' && iNose >= 0 && iAft >= 0);
+  const tailE = series ? -2 : LAY === 'free' && iNose < 0 ? (iAft >= 0 ? iAft : iTop) : iNose;
   for (const st of strips) {
     if (st.kind === 'wing') {
       const z = zOf(st), az = Math.abs(z), sd = z < 0 ? -1 : 1;
@@ -527,7 +531,7 @@ function genStripsLayout(S, fr, strips) {
       }
       st.washE = best;
     } else {
-      if (st.kind === 'fin' && LAY === 'pushPull' && Math.abs(zOf(st)) > Reff) st.wash = 0;
+      if (st.kind === 'fin' && series && Math.abs(zOf(st)) > Reff) st.wash = 0;
       st.washE = st.wash > 0 ? tailE : -1;
     }
   }
@@ -743,15 +747,18 @@ function genCoolOpen(S, k) {
   const mouth = genRadMouth(W0r, H0r);
   const radA = rm === 1 ? 2 * mouth : rm === 2 ? mouth + genRadMouth(oilK * W0r, oilK * H0r) : 0;
   const parts = [];
-  const C = S.cooling && typeof S.cooling === 'object' ? S.cooling : null;
+  const C0 = S.cooling && typeof S.cooling === 'object' ? S.cooling : null;
   const n = v => Math.max(0, +v || 0);
+  // ENGUNITS E1: an engine with ITS OWN cowl brings its own openings (units[k].own), one whose own choice is no cowl is
+  // bare (units[k].bare); neither (every build before) is the aeroplane's one cowl, as below
+  const U = (C0 && Array.isArray(C0.units) && C0.units[ki]) || {}, C = C0 && U.own ? Object.assign({}, C0, U.own) : C0;
   // the heads in the wind: measured against the drawn skin when the join could (headsOut / headsAll), else the
   // generator's own reach against its cowl loft (genHeadsFrontal)
-  if (!cowlOn) return { kind: 'bare', k: ki, pushes, nEng, nBody, inA: 0, outA: 0, radA: radA / nEng, exitSized: true, parts,
+  if (U.bare || (!cowlOn && !U.own)) return { kind: 'bare', k: ki, pushes, nEng, nBody, inA: 0, outA: 0, radA: radA / nEng, exitSized: true, parts,
                         bareA: C && C.headsAll != null ? n(C.headsAll) : genHeadsFrontal(S) };
   if (!C) return { kind: 'legacy', k: ki, pushes, nEng, nBody, inA: 0, outA: 0, bareA: 0, radA: radA / nEng, exitSized: true, parts };
   // this engine's unit: its cowl's area factor (a clone scaled to another kind of face) and its scoop turned on its own
-  const U = (Array.isArray(C.units) && C.units[ki]) || {}, kf = +U.k > 0 ? +U.k : 1, turned = !!+U.turned;
+  const kf = +U.k > 0 ? +U.k : 1, turned = !!+U.turned;
   let inA = 0, outA = 0;
   const put = (A, faces, what) => { if (!(A > 0)) return; parts.push({ what, A, faces }); if (faces === 'fwd') inA += A; else outA += A; };
   put(kf * n(C.face), pushes ? 'aft' : 'fwd', 'the cowl\'s front openings');
@@ -2235,13 +2242,16 @@ function genParams(S, fr, strips) {
     })() } : {}),
     // G194: per engine, the hand and the side (the viewer spins each prop by
     // its own lever and sense; the solver reads only the count)
-    engines: (S.engAt || []).map(e => ({ sense: e.sense || 1, side: e.side || 0 })),
+    engines: (S.engAt || []).map(e => Object.assign({ sense: e.sense || 1, side: e.side || 0 }, e.no ? { no: e.no } : {})),
     // THE PROP IS THE AEROPLANE'S, not the powerplant's. The solver prefers this
     // over POWERPLANTS[powerplant].prop when it is present, and a fiche never
     // sets it — so the fleet reads the registry exactly as before.
     // G2080: + I, the disc's polar moment (the gyroscopic couple), from the blades' own mass
     prop: { D: S.prop.D, Tstatic: S.prop.Tstatic, kV2: S.prop.kV2,
             I: S.prop.mass > 0 ? GEN_PROP_IK * S.prop.mass * (S.prop.D / 2) * (S.prop.D / 2) : 0 },
+    // PROPELLER n: an engine's own propeller (60_gen_spec S.engProps), per engine, null where it shares; absent otherwise
+    ...(S.engProps ? { props: S.engProps.map(q => q ? { D: q.D, Tstatic: q.Tstatic, kV2: q.kV2,
+                                                          I: q.mass > 0 ? GEN_PROP_IK * q.mass * (q.D / 2) * (q.D / 2) : 0 } : null) } : {}),
     // THE PANEL ARC (session 1): what the burn drains and the fuel gauge
     // reads in. A liquid aeroplane's litres come out of the drained `mFuel`
     // through its fuel's density; a pack has a capacity and a state of
