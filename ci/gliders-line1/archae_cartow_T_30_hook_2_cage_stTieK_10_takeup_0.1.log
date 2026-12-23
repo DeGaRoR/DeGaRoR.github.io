@@ -1,0 +1,215 @@
+OVERRIDE towHook 2 (line force row cleared)
+SPEC engines [{"type":"ruppert_e105","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1847111894549562,"y":0.39822142939184174,"z":0,"sense":1}] prop {"pitch":"maker","D":0.95,"blades":2,"material":"carbon","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 77 engModel undefined cw_propD 0.95
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":10500}
+CERT attached, limit 3.80 g, ult 5.70 g, 48150 ms
+PROP maker D 0.95 P 10.5 kW: Tstatic 432 N, kV2 0.1435; T at 10 / 15 / 20.8 m/s 418 / 400 / 370 N (maker: law 497, momentum 432); launch wheel fitted
+WING stall AoA 15.7 deg (incidence 1.5 deg), Vs 11.5 m/s
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.5 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+TOW plan v 18.4 m/s, pull 1.00 x W, weak 6.0 kN, hook nodes 3
+REST lowest node 132 at 0.101 m above the ground; wheels on ground 2; pitch -7.9 deg
+TK 0.00 V 0.03 bank 0.4 pitch -7.8 roll 0.0 deg/s line 0.000 kN tipL 1.304 tipR 1.388 m
+TK 0.10 V 0.07 bank 0.4 pitch -7.6 roll 0.2 deg/s line 0.000 kN tipL 1.267 tipR 1.349 m
+TK 0.20 V 0.04 bank 0.3 pitch -7.9 roll -0.6 deg/s line 0.000 kN tipL 1.253 tipR 1.325 m
+TK 0.30 V 0.03 bank 0.3 pitch -8.3 roll -0.9 deg/s line 0.000 kN tipL 1.315 tipR 1.370 m
+TK 0.40 V 0.04 bank 0.2 pitch -8.3 roll -1.0 deg/s line 0.000 kN tipL 1.318 tipR 1.355 m
+TK 0.50 V 0.03 bank 0.1 pitch -7.9 roll -0.9 deg/s line 0.000 kN tipL 1.282 tipR 1.301 m
+TK 0.60 V 0.05 bank -0.0 pitch -7.7 roll -1.0 deg/s line 0.000 kN tipL 1.319 tipR 1.325 m
+TK 0.70 V 0.04 bank -0.1 pitch -7.8 roll -0.7 deg/s line 0.000 kN tipL 1.344 tipR 1.341 m
+TK 0.80 V 0.07 bank -0.1 pitch -8.1 roll -0.2 deg/s line 0.000 kN tipL 1.310 tipR 1.302 m
+TK 0.90 V 0.05 bank -0.1 pitch -8.2 roll 0.2 deg/s line 0.000 kN tipL 1.317 tipR 1.304 m
+TK 1.00 V 0.04 bank -0.1 pitch -8.1 roll 0.1 deg/s line 0.000 kN tipL 1.349 tipR 1.332 m
+TK 1.10 V 0.05 bank -0.1 pitch -7.7 roll 0.1 deg/s line 0.000 kN tipL 1.328 tipR 1.304 m
+TK 1.20 V 0.04 bank -0.2 pitch -7.7 roll -0.6 deg/s line 0.000 kN tipL 1.312 tipR 1.281 m
+TK 1.30 V 0.05 bank -0.3 pitch -8.0 roll -1.2 deg/s line 0.000 kN tipL 1.351 tipR 1.314 m
+TK 1.40 V 0.04 bank -0.3 pitch -8.2 roll -0.5 deg/s line 0.000 kN tipL 1.358 tipR 1.314 m
+TK 1.50 V 0.02 bank -0.3 pitch -8.0 roll 0.6 deg/s line 0.000 kN tipL 1.329 tipR 1.274 m
+TK 1.60 V 0.05 bank -0.2 pitch -7.7 roll 0.4 deg/s line 0.000 kN tipL 1.349 tipR 1.279 m
+TK 1.70 V 0.03 bank -0.3 pitch -7.7 roll -0.7 deg/s line 0.000 kN tipL 1.376 tipR 1.288 m
+TK 1.80 V 0.06 bank -0.4 pitch -7.8 roll -1.4 deg/s line 0.000 kN tipL 1.366 tipR 1.258 m
+TK 1.90 V 0.02 bank -0.6 pitch -8.0 roll -1.4 deg/s line 0.000 kN tipL 1.375 tipR 1.248 m
+TK 2.00 V 0.03 bank -0.6 pitch -8.0 roll -0.5 deg/s line 0.000 kN tipL 1.407 tipR 1.262 m
+TK 2.10 V 0.03 bank -0.6 pitch -7.8 roll 0.4 deg/s line 0.000 kN tipL 1.403 tipR 1.239 m
+TK 2.20 V 0.01 bank -0.6 pitch -7.6 roll -0.5 deg/s line 0.000 kN tipL 1.390 tipR 1.215 m
+TK 2.30 V 0.03 bank -0.8 pitch -7.8 roll -1.8 deg/s line 0.000 kN tipL 1.414 tipR 1.237 m
+TK 2.40 V 0.02 bank -0.9 pitch -8.0 roll -1.1 deg/s line 0.000 kN tipL 1.421 tipR 1.251 m
+TK 2.50 V 0.05 bank -0.8 pitch -8.0 roll 1.1 deg/s line 0.000 kN tipL 1.393 tipR 1.232 m
+TK 2.60 V 0.05 bank -0.7 pitch -7.8 roll 1.7 deg/s line 0.000 kN tipL 1.387 tipR 1.238 m
+TK 2.70 V 0.02 bank -0.6 pitch -7.8 roll 1.0 deg/s line 0.000 kN tipL 1.395 tipR 1.260 m
+TK 2.80 V 0.03 bank -0.6 pitch -7.9 roll 0.0 deg/s line 0.000 kN tipL 1.378 tipR 1.256 m
+TK 2.90 V 0.01 bank -0.6 pitch -8.0 roll -0.5 deg/s line 0.000 kN tipL 1.366 tipR 1.260 m
+TK 3.00 V 0.02 bank -0.6 pitch -8.1 roll -0.0 deg/s line 0.000 kN tipL 1.375 tipR 1.286 m
+TK 3.10 V 0.03 bank -0.5 pitch -7.9 roll 1.2 deg/s line 0.000 kN tipL 1.361 tipR 1.288 m
+TK 3.20 V 0.03 bank -0.3 pitch -7.8 roll 1.8 deg/s line 0.000 kN tipL 1.338 tipR 1.275 m
+TK 3.30 V 0.02 bank -0.2 pitch -7.8 roll 0.9 deg/s line 0.000 kN tipL 1.345 tipR 1.288 m
+TK 3.40 V 0.02 bank -0.2 pitch -8.0 roll -0.1 deg/s line 0.000 kN tipL 1.356 tipR 1.299 m
+TK 3.50 V 0.03 bank -0.3 pitch -8.1 roll -0.7 deg/s line 0.000 kN tipL 1.346 tipR 1.287 m
+TK 3.60 V 0.03 bank -0.4 pitch -8.0 roll -0.9 deg/s line 0.000 kN tipL 1.347 tipR 1.286 m
+TK 3.70 V 0.02 bank -0.4 pitch -7.8 roll -0.4 deg/s line 0.000 kN tipL 1.358 tipR 1.297 m
+TK 3.80 V 0.02 bank -0.4 pitch -7.8 roll 0.4 deg/s line 0.000 kN tipL 1.349 tipR 1.287 m
+TK 3.90 V 0.01 bank -0.3 pitch -7.9 roll 0.7 deg/s line 0.000 kN tipL 1.343 tipR 1.278 m
+TK 4.00 V 0.07 bank -0.3 pitch -8.0 roll 0.3 deg/s line 0.608 kN tipL 1.359 tipR 1.286 m
+TK 4.10 V 0.42 bank -0.3 pitch -7.6 roll -0.6 deg/s line 0.670 kN tipL 1.362 tipR 1.276 m
+TK 4.20 V 0.74 bank -0.5 pitch -7.0 roll -1.2 deg/s line 0.520 kN tipL 1.354 tipR 1.258 m
+TK 4.30 V 1.00 bank -0.6 pitch -7.1 roll -1.5 deg/s line 0.395 kN tipL 1.364 tipR 1.261 m
+TK 4.40 V 1.19 bank -0.7 pitch -7.8 roll -0.4 deg/s line 0.254 kN tipL 1.381 tipR 1.271 m
+TK 4.50 V 1.30 bank -0.5 pitch -8.2 roll 1.6 deg/s line 0.126 kN tipL 1.383 tipR 1.258 m
+TK 4.60 V 1.32 bank -0.4 pitch -8.0 roll 1.1 deg/s line 0.011 kN tipL 1.383 tipR 1.241 m
+TK 4.70 V 1.30 bank -0.5 pitch -7.6 roll -0.9 deg/s line 0.000 kN tipL 1.396 tipR 1.240 m
+TK 4.80 V 1.29 bank -0.7 pitch -7.6 roll -2.4 deg/s line 0.000 kN tipL 1.403 tipR 1.242 m
+TK 4.90 V 1.27 bank -0.9 pitch -8.0 roll -1.7 deg/s line 0.000 kN tipL 1.400 tipR 1.245 m
+TK 5.00 V 1.26 bank -0.8 pitch -8.2 roll 0.7 deg/s line 0.000 kN tipL 1.397 tipR 1.254 m
+TK 5.10 V 1.24 bank -0.6 pitch -8.0 roll 2.2 deg/s line 0.000 kN tipL 1.387 tipR 1.254 m
+TK 5.20 V 1.23 bank -0.4 pitch -7.7 roll 1.6 deg/s line 0.000 kN tipL 1.376 tipR 1.250 m
+TK 5.30 V 1.21 bank -0.5 pitch -7.8 roll -0.1 deg/s line 0.000 kN tipL 1.376 tipR 1.255 m
+TK 5.40 V 1.19 bank -0.6 pitch -8.1 roll -1.2 deg/s line 0.000 kN tipL 1.382 tipR 1.268 m
+TK 5.50 V 1.18 bank -0.6 pitch -8.2 roll -0.6 deg/s line 0.000 kN tipL 1.377 tipR 1.275 m
+TK 5.60 V 1.16 bank -0.6 pitch -8.0 roll 0.6 deg/s line 0.000 kN tipL 1.364 tipR 1.276 m
+TK 5.70 V 1.15 bank -0.4 pitch -7.7 roll 1.4 deg/s line 0.000 kN tipL 1.355 tipR 1.279 m
+TK 5.80 V 1.13 bank -0.3 pitch -7.8 roll 1.1 deg/s line 0.000 kN tipL 1.352 tipR 1.283 m
+TK 5.90 V 1.12 bank -0.3 pitch -8.1 roll 0.5 deg/s line 0.000 kN tipL 1.352 tipR 1.285 m
+TK 6.00 V 1.10 bank -0.3 pitch -8.2 roll -0.3 deg/s line 0.000 kN tipL 1.355 tipR 1.287 m
+TK 6.10 V 1.09 bank -0.4 pitch -8.0 roll -0.6 deg/s line 0.000 kN tipL 1.356 tipR 1.288 m
+TK 6.20 V 1.07 bank -0.4 pitch -7.8 roll -0.4 deg/s line 0.000 kN tipL 1.353 tipR 1.285 m
+TK 6.30 V 1.06 bank -0.4 pitch -7.8 roll -0.0 deg/s line 0.000 kN tipL 1.351 tipR 1.286 m
+TK 6.40 V 1.04 bank -0.4 pitch -8.0 roll 0.4 deg/s line 0.000 kN tipL 1.353 tipR 1.289 m
+TK 6.50 V 1.03 bank -0.3 pitch -8.1 roll 0.6 deg/s line 0.000 kN tipL 1.354 tipR 1.287 m
+TK 6.60 V 1.01 bank -0.3 pitch -7.9 roll 0.3 deg/s line 0.000 kN tipL 1.355 tipR 1.280 m
+TK 6.70 V 0.99 bank -0.3 pitch -7.8 roll -0.5 deg/s line 0.000 kN tipL 1.359 tipR 1.275 m
+TK 6.80 V 0.98 bank -0.4 pitch -7.8 roll -1.0 deg/s line 0.000 kN tipL 1.366 tipR 1.274 m
+TK 6.90 V 0.96 bank -0.5 pitch -8.0 roll -0.8 deg/s line 0.000 kN tipL 1.370 tipR 1.272 m
+TK 7.00 V 0.95 bank -0.5 pitch -8.0 roll -0.0 deg/s line 0.000 kN tipL 1.373 tipR 1.269 m
+TK 7.10 V 0.93 bank -0.5 pitch -7.9 roll 0.4 deg/s line 0.000 kN tipL 1.374 tipR 1.264 m
+TK 7.20 V 0.92 bank -0.5 pitch -7.8 roll 0.1 deg/s line 0.000 kN tipL 1.375 tipR 1.259 m
+TK 7.30 V 0.90 bank -0.5 pitch -7.8 roll -0.5 deg/s line 0.000 kN tipL 1.379 tipR 1.258 m
+TK 7.40 V 0.89 bank -0.6 pitch -8.0 roll -0.8 deg/s line 0.000 kN tipL 1.384 tipR 1.260 m
+TK 7.50 V 0.87 bank -0.6 pitch -8.0 roll -0.3 deg/s line 0.000 kN tipL 1.384 tipR 1.261 m
+TK 7.60 V 0.86 bank -0.6 pitch -7.9 roll 0.3 deg/s line 0.000 kN tipL 1.380 tipR 1.260 m
+TK 7.70 V 0.86 bank -0.5 pitch -7.8 roll 0.5 deg/s line 0.111 kN tipL 1.376 tipR 1.260 m
+TK 7.80 V 0.93 bank -0.5 pitch -7.8 roll 0.2 deg/s line 0.135 kN tipL 1.374 tipR 1.261 m
+TK 7.90 V 0.98 bank -0.5 pitch -7.8 roll -0.2 deg/s line 0.118 kN tipL 1.373 tipR 1.264 m
+TK 8.00 V 1.03 bank -0.6 pitch -7.9 roll -0.2 deg/s line 0.088 kN tipL 1.372 tipR 1.268 m
+TK 8.10 V 1.06 bank -0.5 pitch -7.9 roll 0.1 deg/s line 0.060 kN tipL 1.370 tipR 1.271 m
+TK 8.20 V 1.08 bank -0.5 pitch -7.9 roll 0.5 deg/s line 0.040 kN tipL 1.367 tipR 1.271 m
+TK 8.30 V 1.08 bank -0.4 pitch -7.9 roll 0.4 deg/s line 0.028 kN tipL 1.365 tipR 1.271 m
+TK 8.40 V 1.08 bank -0.4 pitch -7.9 roll 0.1 deg/s line 0.018 kN tipL 1.366 tipR 1.272 m
+TK 8.50 V 1.07 bank -0.4 pitch -7.9 roll -0.2 deg/s line 0.010 kN tipL 1.367 tipR 1.273 m
+TK 8.60 V 1.06 bank -0.5 pitch -7.9 roll -0.2 deg/s line 0.006 kN tipL 1.367 tipR 1.273 m
+TK 8.70 V 1.05 bank -0.5 pitch -7.9 roll -0.1 deg/s line 0.007 kN tipL 1.366 tipR 1.273 m
+TK 8.80 V 1.04 bank -0.5 pitch -7.9 roll 0.1 deg/s line 0.011 kN tipL 1.366 tipR 1.273 m
+TK 8.90 V 1.03 bank -0.5 pitch -7.9 roll 0.2 deg/s line 0.017 kN tipL 1.366 tipR 1.272 m
+TK 9.00 V 1.03 bank -0.4 pitch -7.9 roll 0.1 deg/s line 0.019 kN tipL 1.367 tipR 1.272 m
+TK 9.10 V 1.02 bank -0.4 pitch -7.9 roll -0.1 deg/s line 0.021 kN tipL 1.368 tipR 1.271 m
+TK 9.20 V 1.02 bank -0.5 pitch -7.9 roll -0.2 deg/s line 0.023 kN tipL 1.369 tipR 1.270 m
+TK 9.30 V 1.02 bank -0.5 pitch -7.9 roll -0.2 deg/s line 0.025 kN tipL 1.370 tipR 1.269 m
+TK 9.40 V 1.02 bank -0.5 pitch -7.9 roll -0.1 deg/s line 0.028 kN tipL 1.371 tipR 1.268 m
+TK 9.50 V 1.02 bank -0.5 pitch -7.9 roll 0.0 deg/s line 0.028 kN tipL 1.372 tipR 1.268 m
+TK 9.60 V 1.02 bank -0.5 pitch -7.9 roll 0.1 deg/s line 0.026 kN tipL 1.372 tipR 1.267 m
+TK 9.70 V 1.02 bank -0.5 pitch -7.9 roll 0.0 deg/s line 0.026 kN tipL 1.372 tipR 1.266 m
+TK 9.80 V 1.02 bank -0.5 pitch -7.9 roll -0.1 deg/s line 0.026 kN tipL 1.373 tipR 1.266 m
+TK 9.90 V 1.02 bank -0.5 pitch -7.9 roll -0.2 deg/s line 0.026 kN tipL 1.374 tipR 1.266 m
+TK 10.00 V 1.02 bank -0.5 pitch -7.9 roll -0.1 deg/s line 0.025 kN tipL 1.374 tipR 1.266 m
+TK 10.10 V 1.02 bank -0.5 pitch -7.9 roll 0.1 deg/s line 0.024 kN tipL 1.373 tipR 1.267 m
+TK 10.20 V 1.02 bank -0.5 pitch -7.9 roll 0.1 deg/s line 0.024 kN tipL 1.372 tipR 1.267 m
+TK 10.30 V 1.02 bank -0.5 pitch -7.9 roll 0.1 deg/s line 0.024 kN tipL 1.371 tipR 1.267 m
+TK 10.40 V 1.02 bank -0.5 pitch -7.9 roll 0.0 deg/s line 0.025 kN tipL 1.371 tipR 1.268 m
+TK 10.50 V 1.02 bank -0.5 pitch -7.9 roll -0.1 deg/s line 0.024 kN tipL 1.371 tipR 1.269 m
+TK 10.60 V 1.02 bank -0.5 pitch -7.9 roll -0.0 deg/s line 0.024 kN tipL 1.370 tipR 1.269 m
+TK 10.70 V 1.02 bank -0.5 pitch -7.9 roll 0.1 deg/s line 0.024 kN tipL 1.370 tipR 1.270 m
+TK 10.80 V 1.02 bank -0.5 pitch -7.9 roll 0.1 deg/s line 0.025 kN tipL 1.369 tipR 1.270 m
+TK 10.90 V 1.02 bank -0.5 pitch -7.9 roll 0.1 deg/s line 0.025 kN tipL 1.368 tipR 1.270 m
+TK 11.00 V 1.02 bank -0.5 pitch -7.9 roll 0.0 deg/s line 0.025 kN tipL 1.368 tipR 1.271 m
+TK 11.10 V 1.02 bank -0.5 pitch -7.9 roll -0.0 deg/s line 0.024 kN tipL 1.369 tipR 1.271 m
+TK 11.20 V 1.02 bank -0.5 pitch -7.9 roll -0.0 deg/s line 0.024 kN tipL 1.369 tipR 1.271 m
+TK 11.30 V 1.01 bank -0.5 pitch -7.9 roll -0.0 deg/s line 0.025 kN tipL 1.369 tipR 1.270 m
+TK 11.40 V 1.01 bank -0.5 pitch -7.9 roll 0.0 deg/s line 0.025 kN tipL 1.369 tipR 1.270 m
+TK 11.50 V 1.01 bank -0.5 pitch -7.9 roll 0.0 deg/s line 0.025 kN tipL 1.369 tipR 1.270 m
+TK 11.60 V 1.01 bank -0.5 pitch -7.9 roll 0.0 deg/s line 0.025 kN tipL 1.369 tipR 1.269 m
+TK 11.70 V 1.01 bank -0.5 pitch -7.9 roll -0.0 deg/s line 0.025 kN tipL 1.370 tipR 1.269 m
+TK 11.80 V 1.01 bank -0.5 pitch -7.9 roll -0.1 deg/s line 0.025 kN tipL 1.370 tipR 1.269 m
+TK 11.90 V 1.01 bank -0.5 pitch -7.9 roll -0.1 deg/s line 0.025 kN tipL 1.371 tipR 1.268 m
+TK 12.00 V 1.01 bank -0.5 pitch -7.9 roll -0.0 deg/s line 0.050 kN tipL 1.371 tipR 1.268 m
+TK 12.10 V 1.08 bank -0.5 pitch -7.8 roll -0.0 deg/s line 0.210 kN tipL 1.371 tipR 1.267 m
+TK 12.20 V 1.24 bank -0.5 pitch -7.7 roll -0.1 deg/s line 0.331 kN tipL 1.369 tipR 1.266 m
+TK 12.30 V 1.46 bank -0.5 pitch -7.5 roll -0.2 deg/s line 0.426 kN tipL 1.367 tipR 1.265 m
+TK 12.40 V 1.73 bank -0.5 pitch -7.4 roll -0.2 deg/s line 0.491 kN tipL 1.365 tipR 1.266 m
+TK 12.50 V 2.02 bank -0.5 pitch -7.5 roll 0.0 deg/s line 0.521 kN tipL 1.365 tipR 1.267 m
+TK 12.60 V 2.33 bank -0.5 pitch -7.5 roll 0.3 deg/s line 0.520 kN tipL 1.365 tipR 1.267 m
+TK 12.70 V 2.63 bank -0.5 pitch -7.5 roll 0.3 deg/s line 0.505 kN tipL 1.366 tipR 1.265 m
+TK 12.80 V 2.92 bank -0.5 pitch -7.4 roll -0.0 deg/s line 0.484 kN tipL 1.367 tipR 1.264 m
+TK 12.90 V 3.19 bank -0.5 pitch -7.5 roll -0.2 deg/s line 0.462 kN tipL 1.369 tipR 1.264 m
+TK 13.00 V 3.45 bank -0.5 pitch -7.5 roll -0.1 deg/s line 0.438 kN tipL 1.371 tipR 1.266 m
+TK 13.10 V 3.70 bank -0.5 pitch -7.6 roll 0.1 deg/s line 0.414 kN tipL 1.370 tipR 1.266 m
+TK 13.20 V 3.93 bank -0.5 pitch -7.6 roll 0.2 deg/s line 0.397 kN tipL 1.369 tipR 1.267 m
+TK 13.30 V 4.15 bank -0.5 pitch -7.5 roll 0.1 deg/s line 0.389 kN tipL 1.368 tipR 1.269 m
+TK 13.40 V 4.38 bank -0.5 pitch -7.5 roll 0.1 deg/s line 0.388 kN tipL 1.367 tipR 1.271 m
+TK 13.50 V 4.60 bank -0.5 pitch -7.6 roll 0.1 deg/s line 0.388 kN tipL 1.366 tipR 1.275 m
+TK 13.60 V 4.82 bank -0.4 pitch -7.6 roll 0.2 deg/s line 0.388 kN tipL 1.363 tipR 1.278 m
+TK 13.70 V 5.04 bank -0.4 pitch -7.6 roll 0.3 deg/s line 0.391 kN tipL 1.360 tipR 1.280 m
+TK 13.80 V 5.27 bank -0.4 pitch -7.5 roll 0.2 deg/s line 0.397 kN tipL 1.358 tipR 1.283 m
+TK 13.90 V 5.49 bank -0.4 pitch -7.5 roll 0.2 deg/s line 0.402 kN tipL 1.356 tipR 1.286 m
+TK 14.00 V 5.72 bank -0.3 pitch -7.6 roll 0.2 deg/s line 0.406 kN tipL 1.354 tipR 1.289 m
+TK 14.10 V 5.96 bank -0.3 pitch -7.6 roll 0.2 deg/s line 0.408 kN tipL 1.352 tipR 1.292 m
+TK 14.20 V 6.19 bank -0.3 pitch -7.5 roll 0.2 deg/s line 0.409 kN tipL 1.351 tipR 1.292 m
+TK 14.30 V 6.42 bank -0.3 pitch -7.5 roll -0.1 deg/s line 0.411 kN tipL 1.350 tipR 1.292 m
+TK 14.40 V 6.65 bank -0.3 pitch -7.5 roll 0.1 deg/s line 0.413 kN tipL 1.352 tipR 1.294 m
+TK 14.50 V 6.89 bank -0.3 pitch -7.5 roll -0.1 deg/s line 0.413 kN tipL 1.353 tipR 1.295 m
+TK 14.60 V 7.12 bank -0.3 pitch -7.5 roll 0.1 deg/s line 0.412 kN tipL 1.353 tipR 1.295 m
+TK 14.70 V 7.35 bank -0.3 pitch -7.5 roll 0.1 deg/s line 0.412 kN tipL 1.353 tipR 1.296 m
+TK 14.80 V 7.59 bank -0.3 pitch -7.5 roll 0.1 deg/s line 0.413 kN tipL 1.353 tipR 1.298 m
+TK 14.90 V 7.82 bank -0.3 pitch -7.5 roll 0.0 deg/s line 0.413 kN tipL 1.353 tipR 1.300 m
+TK 15.00 V 8.05 bank -0.3 pitch -7.5 roll 0.2 deg/s line 0.413 kN tipL 1.352 tipR 1.302 m
+TK 15.10 V 8.28 bank -0.2 pitch -7.5 roll 0.1 deg/s line 0.414 kN tipL 1.352 tipR 1.304 m
+TK 15.20 V 8.51 bank -0.2 pitch -7.5 roll 0.1 deg/s line 0.414 kN tipL 1.352 tipR 1.306 m
+TK 15.30 V 8.74 bank -0.2 pitch -7.5 roll 0.1 deg/s line 0.415 kN tipL 1.351 tipR 1.308 m
+TK 15.40 V 8.97 bank -0.2 pitch -7.5 roll 0.2 deg/s line 0.416 kN tipL 1.351 tipR 1.310 m
+TK 15.50 V 9.20 bank -0.2 pitch -7.5 roll 0.1 deg/s line 0.408 kN tipL 1.351 tipR 1.312 m
+TK 15.60 V 9.42 bank -0.2 pitch -7.5 roll 0.2 deg/s line 0.381 kN tipL 1.351 tipR 1.314 m
+TK 15.70 V 9.61 bank -0.2 pitch -7.5 roll 0.1 deg/s line 0.341 kN tipL 1.350 tipR 1.317 m
+TK 15.80 V 9.78 bank -0.2 pitch -7.5 roll 0.1 deg/s line 0.294 kN tipL 1.350 tipR 1.319 m
+TK 15.90 V 9.92 bank -0.1 pitch -7.6 roll 0.1 deg/s line 0.243 kN tipL 1.350 tipR 1.320 m
+TK 16.00 V 10.03 bank -0.1 pitch -7.6 roll 0.1 deg/s line 0.194 kN tipL 1.350 tipR 1.322 m
+TK 16.10 V 10.10 bank -0.1 pitch -7.7 roll 0.0 deg/s line 0.148 kN tipL 1.349 tipR 1.323 m
+TK 16.20 V 10.15 bank -0.1 pitch -7.7 roll 0.1 deg/s line 0.108 kN tipL 1.349 tipR 1.324 m
+TK 16.30 V 10.18 bank -0.1 pitch -7.7 roll 0.1 deg/s line 0.073 kN tipL 1.348 tipR 1.325 m
+TK 16.40 V 10.19 bank -0.1 pitch -7.7 roll 0.0 deg/s line 0.042 kN tipL 1.348 tipR 1.326 m
+TK 16.50 V 10.21 bank -0.1 pitch -7.7 roll 0.1 deg/s line 0.125 kN tipL 1.347 tipR 1.326 m
+TK 16.60 V 10.29 bank -0.1 pitch -7.7 roll 0.1 deg/s line 0.219 kN tipL 1.346 tipR 1.327 m
+TK 16.70 V 10.43 bank -0.1 pitch -7.5 roll -0.1 deg/s line 0.329 kN tipL 1.345 tipR 1.328 m
+TK 16.80 V 10.64 bank -0.1 pitch -7.4 roll 0.1 deg/s line 0.416 kN tipL 1.346 tipR 1.330 m
+TK 16.90 V 10.88 bank -0.1 pitch -7.4 roll 0.1 deg/s line 0.475 kN tipL 1.346 tipR 1.333 m
+TK 17.00 V 11.15 bank -0.1 pitch -7.3 roll -0.1 deg/s line 0.508 kN tipL 1.347 tipR 1.334 m
+TK 17.10 V 11.44 bank -0.1 pitch -7.3 roll 0.1 deg/s line 0.519 kN tipL 1.349 tipR 1.336 m
+TK 17.20 V 11.73 bank -0.1 pitch -7.3 roll 0.1 deg/s line 0.515 kN tipL 1.349 tipR 1.338 m
+TK 17.30 V 12.00 bank -0.1 pitch -7.3 roll -0.2 deg/s line 0.502 kN tipL 1.351 tipR 1.339 m
+TK 17.40 V 12.27 bank -0.1 pitch -7.3 roll 0.2 deg/s line 0.485 kN tipL 1.353 tipR 1.341 m
+TK 17.50 V 12.53 bank -0.0 pitch -7.3 roll 0.1 deg/s line 0.466 kN tipL 1.352 tipR 1.345 m
+TK 17.60 V 12.78 bank -0.1 pitch -7.3 roll -0.5 deg/s line 0.450 kN tipL 1.356 tipR 1.343 m
+TK 17.70 V 13.02 bank -0.0 pitch -7.3 roll 0.7 deg/s line 0.438 kN tipL 1.357 tipR 1.345 m
+TK 17.80 V 13.25 bank -0.1 pitch -7.3 roll -0.3 deg/s line 0.431 kN tipL 1.354 tipR 1.351 m
+TK 17.90 V 13.47 bank -0.1 pitch -7.3 roll -0.9 deg/s line 0.427 kN tipL 1.366 tipR 1.342 m
+TK 18.00 V 13.70 bank 0.1 pitch -7.3 roll 2.4 deg/s line 0.429 kN tipL 1.358 tipR 1.353 m
+TK 18.10 V 13.92 bank -0.2 pitch -7.3 roll -2.7 deg/s line 0.432 kN tipL 1.353 tipR 1.361 m
+TK 18.20 V 14.15 bank -0.2 pitch -7.2 roll 0.0 deg/s line 0.434 kN tipL 1.389 tipR 1.328 m
+TK 18.30 V 14.38 bank 0.5 pitch -7.2 roll 6.6 deg/s line 0.442 kN tipL 1.333 tipR 1.388 m
+TK 18.40 V 14.60 bank -0.9 pitch -7.2 roll -14.2 deg/s line 0.460 kN tipL 1.370 tipR 1.354 m
+TK 18.50 V 14.83 bank 0.6 pitch -7.2 roll 15.4 deg/s line 0.467 kN tipL 1.413 tipR 1.302 m
+TK 18.60 V 15.05 bank 0.6 pitch -7.1 roll 0.4 deg/s line 0.475 kN tipL 1.269 tipR 1.412 m
+TK 18.70 V 15.25 bank -2.4 pitch -6.5 roll -30.8 deg/s line 0.469 kN tipL 1.443 tipR 1.241 m
+TK 18.80 V 15.47 bank 0.4 pitch -5.7 roll 28.7 deg/s line 0.497 kN tipL 1.391 tipR 1.285 m
+TK 18.90 V 15.68 bank 2.1 pitch -4.6 roll 16.1 deg/s line 0.529 kN tipL 1.289 tipR 1.405 m
+TK 19.00 V 15.89 bank -2.9 pitch -3.1 roll -49.4 deg/s line 0.496 kN tipL 1.375 tipR 1.281 m
+TK 19.10 V 16.11 bank -1.3 pitch -1.6 roll 15.9 deg/s line 0.518 kN tipL 1.426 tipR 1.238 m
+TK 19.20 V 16.31 bank 2.2 pitch 0.1 roll 35.4 deg/s line 0.549 kN tipL 1.324 tipR 1.352 m
+TK 19.30 V 16.49 bank -1.2 pitch 1.9 roll -34.6 deg/s line 0.514 kN tipL 1.363 tipR 1.285 m
+TK 19.40 V 16.68 bank -3.5 pitch 3.4 roll -22.7 deg/s line 0.643 kN tipL 1.511 tipR 1.249 m
+TAKEUP (the gate's read, V < 10 m/s): worst bank 0.94 deg, nose 0.47 deg under its rest (-7.8); lift-off 19.45 s at 16.78 m/s
+  19.4 LIFT-OFF 16.8 m/s, 75 m from the start
+AOA PEAK on the line: 74% of the stall AoA at t 19.4 s, agl 1 m, V 16.7 m/s (1.46 Vs), pitch 4 deg, line 0.67 kN
+END archae cartow: phase ROLL, outcome null; at HOME (846 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases 
+WHERE HOME along -846.4 m, across -0.3 m (half-width 22.5)
+LINEPEAK ground 0.69 kN (0.42 W) at t 4.1 s, V 0.4 m/s, h 0.5 m; the line -0.2 deg under the forward axis, 1.4 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.69 kN (0.42 W) at t 22.0 s, V 19.3 m/s, h 10.0 m; the line 20.9 deg under the forward axis, -0.1 deg to the right, -1.6 deg above the horizon
+LINEPEAK climb  1.47 kN (0.90 W) at t 30.0 s, V 24.1 m/s, h 88.9 m; the line 41.8 deg under the forward axis, 0.0 deg to the right, -13.0 deg above the horizon
+WATER at the end 5.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS []
+GLIDER null

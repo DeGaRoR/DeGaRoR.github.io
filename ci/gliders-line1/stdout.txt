@@ -1,0 +1,42 @@
+== ls4 winch --T=60 rc=0
+WINCH vT 35.5 m/s, weak 8.2 kN, hook nodes 1
+   5.2 LIFT-OFF 29.4 m/s, 58 m from the start
+  30.8 RELEASED 377 m (the top of the launch (the back-release: the line 70° up)), line max 5.80 kN
+LINEPEAK ground 5.63 kN (1.09 W) at t 2.7 s, V 10.1 m/s, h 0.5 m; the line 7.6 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    2.45 kN (0.48 W) at t 5.4 s, V 30.2 m/s, h 1.2 m; the line 11.2 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK climb  5.80 kN (1.13 W) at t 21.8 s, V 36.2 m/s, h 279.3 m; the line 64.9 deg under the forward axis, 0.0 deg to the right, -32.5 deg above the horizon
+== ls4 cartow --T=100 rc=0
+TOW plan v 28.0 m/s, pull 1.65 x W, weak 6.0 kN, hook nodes 1
+  29.2 LIFT-OFF 27.7 m/s, 289 m from the start
+  73.4 RELEASED 364 m (the top of the launch (the line 65 deg up)), line max 3.91 kN
+LINEPEAK ground 1.37 kN (0.27 W) at t 12.9 s, V 2.6 m/s, h 0.5 m; the line 7.1 deg under the forward axis, 0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.71 kN (0.14 W) at t 30.1 s, V 28.1 m/s, h 2.3 m; the line 11.9 deg under the forward axis, 0.0 deg to the right, -0.5 deg above the horizon
+LINEPEAK climb  3.91 kN (0.76 W) at t 51.5 s, V 33.2 m/s, h 196.0 m; the line 58.6 deg under the forward axis, 0.0 deg to the right, -29.4 deg above the horizon
+== archae winch --T=80 rc=0
+WINCH vT 18.4 m/s, weak 1.6 kN, hook nodes 7
+   5.1 LIFT-OFF 17.5 m/s, 35 m from the start
+  54.7 RELEASED 237 m (the top of the launch (the back-release: the line 70° up)), line max 1.03 kN
+LINEPEAK ground 0.84 kN (0.52 W) at t 1.0 s, V 0.1 m/s, h 0.5 m; the line 0.1 deg under the forward axis, 0.9 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.81 kN (0.50 W) at t 5.4 s, V 18.3 m/s, h 1.1 m; the line 13.2 deg under the forward axis, -0.1 deg to the right, -0.2 deg above the horizon
+LINEPEAK climb  1.03 kN (0.63 W) at t 14.0 s, V 17.7 m/s, h 52.8 m; the line 32.2 deg under the forward axis, 0.0 deg to the right, -3.9 deg above the horizon
+== archae cartow --T=60 rc=0
+TOW plan v 18.4 m/s, pull 0.49 x W (the card's 80 daN), weak 1.6 kN, hook nodes 7
+  11.5 LIFT-OFF 17.1 m/s, 63 m from the start
+  50.5 BREAK x2 (total 2) agl 227.4 V 20.7 gPeak 1.5 first {"beam":46,"cls":"fus","t":52.47366666712832,"seam":null,"grp":-1,"how":"kink"}
+LINEPEAK ground 0.73 kN (0.45 W) at t 4.0 s, V 0.1 m/s, h 0.5 m; the line -0.0 deg under the forward axis, 1.5 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.59 kN (0.36 W) at t 11.5 s, V 17.1 m/s, h 0.6 m; the line 11.1 deg under the forward axis, -0.0 deg to the right, -0.3 deg above the horizon
+LINEPEAK climb  1.01 kN (0.62 W) at t 49.5 s, V 20.5 m/s, h 223.3 m; the line 48.0 deg under the forward axis, 0.0 deg to the right, -34.1 deg above the horizon
+== archae cartow --T=30 --hook=2 --cage=stTieK:10 --takeup=0.1 rc=0
+TOW plan v 18.4 m/s, pull 1.00 x W, weak 6.0 kN, hook nodes 3
+TAKEUP (the gate's read, V < 10 m/s): worst bank 0.94 deg, nose 0.47 deg under its rest (-7.8); lift-off 19.45 s at 16.78 m/s
+  19.4 LIFT-OFF 16.8 m/s, 75 m from the start
+LINEPEAK ground 0.69 kN (0.42 W) at t 4.1 s, V 0.4 m/s, h 0.5 m; the line -0.2 deg under the forward axis, 1.4 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.69 kN (0.42 W) at t 22.0 s, V 19.3 m/s, h 10.0 m; the line 20.9 deg under the forward axis, -0.1 deg to the right, -1.6 deg above the horizon
+LINEPEAK climb  1.47 kN (0.90 W) at t 30.0 s, V 24.1 m/s, h 88.9 m; the line 41.8 deg under the forward axis, 0.0 deg to the right, -13.0 deg above the horizon
+== archae cartow --T=30 --hook=2 --cage=stTieK:1 --takeup=0.1 rc=0
+TOW plan v 18.4 m/s, pull 1.00 x W, weak 6.0 kN, hook nodes 3
+TAKEUP (the gate's read, V < 10 m/s): worst bank 0.84 deg, nose 0.48 deg under its rest (-7.8); lift-off 18.87 s at 16.75 m/s
+  18.9 LIFT-OFF 16.8 m/s, 69 m from the start
+LINEPEAK ground 0.69 kN (0.42 W) at t 4.0 s, V 0.2 m/s, h 0.5 m; the line -0.6 deg under the forward axis, 1.1 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.69 kN (0.42 W) at t 21.4 s, V 19.3 m/s, h 9.8 m; the line 20.8 deg under the forward axis, -0.0 deg to the right, -1.5 deg above the horizon
+LINEPEAK climb  1.51 kN (0.93 W) at t 30.0 s, V 24.4 m/s, h 96.0 m; the line 42.8 deg under the forward axis, -0.0 deg to the right, -14.0 deg above the horizon
