@@ -10,3 +10,4 @@ L03: 2026-12-23T00:17:04Z -> 2026-12-23T00:17:04Z exit 0: node -e "const f=requi
 L04: 2026-12-23T00:17:08Z -> 2026-12-23T00:31:47Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POD,SKIS,BENCH,FREIGHT,REALBAND,WINGFLEX
 L05: 2026-12-23T00:31:51Z -> 2026-12-23T01:04:18Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREECRASH
 L06: NOT RUN - whole line skipped: BENCHTIME (SKIPPED-TIMING): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BENCHTIME
+L07: 2026-12-23T01:04:26Z -> 2026-12-23T01:04:27Z exit 0: node tools/_mist_default_check.js; echo "mist exit $?"
