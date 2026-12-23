@@ -1,0 +1,11 @@
+RUNNING gliders-p2
+(p was never run on 3bf7e4c27: the change to 93c618a69 came before this job started, so there are no p0_ files)
+# side | name | exit | wall s | last line
+p | build | 0 | 2 | tools/flight_core.js (5242.4 KB), index.html (21246.8 KB), dev.html (153.2 KB), career_core.12b12171.js (686.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 2af027b74638 (496 named inputs), 2282 ms
+p | ls4_winch | 0 | 307 | END ls4 winch: phase ROLLOUT, outcome null; at w2 (132 m from its centre), surface 5, wet ?; breaks 6, yields 85, crashed true (a gear member broke), gPeak 1.3; glider Jolene AFB 02/20 burn>downwind>base>final; landing -
+p | ls4_cartow | 0 | 351 | END ls4 cartow: phase ROLLOUT, outcome null; at w2 (134 m from its centre), surface 5, wet ?; breaks 6, yields 221, crashed true (a gear member broke), gPeak 1.3; glider Jolene AFB 02/20 burn>downwind>base>final; landing
+p | archae_winch | 0 | 384 | END archae winch: phase STOPPED, outcome completed; at w2 (25 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider Jolene AFB 02/20 burn>downwind>base>final; landing ON  sink 0.40; p
+
+# p vs m, last line:
+
+the three runs of a side ran side by side (3 processes on 4 CPUs): wall s is not a timing measure

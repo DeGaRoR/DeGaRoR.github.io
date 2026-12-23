@@ -1,0 +1,12 @@
+job: gliders-p2 (* Pilot; side p changed to 93c618a69 before the start)
+side p: 93c618a69a721316066bb327b2c3eca8b8c52c57; side m: 3c6b94661ec2cf7a449db8daa4b8f74b8c3fa8c4 (the short 3c6b94661, resolved by the GitHub API); each a detached worktree, HEAD checked, built with node tools/build.js (never committed; the worktree force-checked-out after)
+runs, from flyDiy/, each to ci/gliders-p2/<side>_<name>.txt whole (stdout+stderr):
+  ls4_winch:    node tools/glider_probe.js ls4 winch w23 --T=600 --trace --dt=2
+  ls4_cartow:   node tools/glider_probe.js ls4 cartow w23 --T=600 --trace --dt=2
+  archae_winch: node tools/glider_probe.js archae winch w23 --T=600 --trace --dt=2
+runner: WORKER-7 (cloud) itself (first sent to WORKER-7b, which got no container; 7b told to drop it)
+node-only: glider_probe.js requires flight_core, island_node, _load_build and src/vehicle/* - no browser
+utc start: 2026-12-23T04:31:44Z
+utc end: (running)
+nproc: 4
+node: v22.24.0
