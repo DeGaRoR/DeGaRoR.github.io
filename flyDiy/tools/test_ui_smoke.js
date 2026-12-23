@@ -581,13 +581,17 @@ function phoneFlyChecks() {
   frames(10);
   if (G.inGarage()) throw new Error('the phone test flight is still in the garage after its start');
   const wd = P && P.world && P.world();
-  if (!wd || wd.flat !== true || wd.aerodromes.length !== 1) throw new Error('the phone test flight is not on the test field (flat ' + (wd && wd.flat) + ')');
+  // (LAB WATER 59a9e51c6, WS-476, the user 22 Dec: the flat field carries the Lab's water lane SEA beside HOME; GATE
+  // TESTFIELD pins the same registry, HOME then SEA (kind water), and nothing else)
+  const ids = wd && (wd.aerodromes || []).map(a => a && a.id).join(',');
+  const sea = wd && (wd.aerodromes || [])[1];
+  if (!wd || wd.flat !== true || ids !== 'HOME,SEA' || !sea || sea.kind !== 'water') throw new Error('the phone test flight is not on the test field (flat ' + (wd && wd.flat) + ', aerodromes ' + ids + ')');
   if (!W.TEST_FLIGHT || !W.TEST_FLIGHT.armed()) throw new Error('the phone test flight is not armed (the bench certificate would not follow the arrival)');
   P.setManual(true, 'rig');
   if (P.manual()) throw new Error('the hand took the phone test flight (no hand flying in v1)');
   const de = W.document && W.document.documentElement;   // (the sandbox's document may carry none: then profile.js set none)
   if (de && de.classList && !de.classList.contains('phfly')) throw new Error('html.phfly is not set on the flight page');
-  console.log('the phone test flight: out on the test field (flat, HOME alone), armed, the hand refused, html.phfly');
+  console.log('the phone test flight: out on the test field (flat, HOME + the water lane SEA alone), armed, the hand refused, html.phfly');
   // the way back: the shed button -> PROFILE.flyEnd -> the garage page (the URL without ?testflight=1)
   let went = null;
   W.location = { search: '?profile=phone&testflight=1', pathname: '/flyDiy/', hash: '', replace: u => { went = u; }, reload: () => { went = 'reload'; } };
