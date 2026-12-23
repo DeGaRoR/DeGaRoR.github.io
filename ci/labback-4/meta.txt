@@ -3,3 +3,6 @@ ref 487066681a0e6658e2b56551a017c6382b3c68fc (LAB-BACKTRACK 1 (built files commi
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-23T23:29:14Z
 NOTE: TESTFIELD is SKIPPED-TIMING (_testfield_check.js:93: check(msF < 100, 'the test field is made in < 100 ms') - a wall-clock limit), taken out of the --only list; nothing else changed. The other gates read the clock only to print wall seconds. UNIFY's whole output is appended to summary.txt so its flight rows can be seen shard by shard (Pilot: say so if a shard prints only TABLE).
+S1-fetch: 2026-12-23T23:29:19Z -> 2026-12-23T23:30:38Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 487066681a0e6658e2b56551a017c6382b3c68fc && (git worktree remove --force /workspace/wt-labback-4 2>/dev/null; git worktree add -q --detach /workspace/wt-labback-4 487066681a0e6658e2b56551a017c6382b3c68fc)
+S2-head: 2026-12-23T23:30:38Z -> 2026-12-23T23:30:38Z exit 0: test "$(git rev-parse HEAD)" = "487066681a0e6658e2b56551a017c6382b3c68fc" && echo "HEAD 487066681a0e6658e2b56551a017c6382b3c68fc, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 487066681a0e6658e2b56551a017c6382b3c68fc, checked
