@@ -1,0 +1,22 @@
+job: a0-skisnow-2 (A0 Integration, release-critical, via WORKER-2)
+CARD = 7187fb26cceecf366ec325eaeb5ec5a49afb3424 (claude/a0-hp-test-3b) in /workspace/wt
+MASTER = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 in /workspace/wtfix
+runs (from flyDiy, plain run_gates: builds itself in the worktree, never committed; each capped at 2 h): SKIS --jobs=1 CARD, MASTER; SNOWMUDFX --jobs=1 CARD, MASTER, CARD, MASTER, CARD, MASTER
+start: 2026-12-23T00:55:26Z
+run 1 CARD SKIS: HEAD 7187fb26cceecf366ec325eaeb5ec5a49afb3424, checked
+run 1 CARD SKIS: nproc 4, loadavg 0.44 0.14 0.05 1/154 784, other gate processes 0, 2026-12-23T00:55:43Z
+run 2 MASTER SKIS: HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked
+run 2 MASTER SKIS: nproc 4, loadavg 1.64 1.81 0.85 1/156 1028, other gate processes 0, 2026-12-23T01:00:20Z
+run 3 CARD SNOWMUDFX: HEAD 7187fb26cceecf366ec325eaeb5ec5a49afb3424, checked
+run 3 CARD SNOWMUDFX: nproc 4, loadavg 1.54 2.31 1.36 1/154 1184, other gate processes 0, 2026-12-23T01:04:45Z
+run 4 MASTER SNOWMUDFX: HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked
+run 4 MASTER SNOWMUDFX: nproc 4, loadavg 1.50 2.28 1.35 1/154 1219, other gate processes 0, 2026-12-23T01:04:49Z
+run 5 CARD SNOWMUDFX: HEAD 7187fb26cceecf366ec325eaeb5ec5a49afb3424, checked
+run 5 CARD SNOWMUDFX: nproc 4, loadavg 1.46 2.26 1.35 1/156 1256, other gate processes 0, 2026-12-23T01:04:54Z
+run 6 MASTER SNOWMUDFX: HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked
+run 6 MASTER SNOWMUDFX: nproc 4, loadavg 1.42 2.24 1.35 1/156 1291, other gate processes 0, 2026-12-23T01:04:58Z
+run 7 CARD SNOWMUDFX: HEAD 7187fb26cceecf366ec325eaeb5ec5a49afb3424, checked
+run 7 CARD SNOWMUDFX: nproc 4, loadavg 1.42 2.24 1.35 1/156 1326, other gate processes 0, 2026-12-23T01:05:02Z
+run 8 MASTER SNOWMUDFX: HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked
+run 8 MASTER SNOWMUDFX: nproc 4, loadavg 1.39 2.22 1.35 1/156 1361, other gate processes 0, 2026-12-23T01:05:06Z
+end: 2026-12-23T01:05:11Z

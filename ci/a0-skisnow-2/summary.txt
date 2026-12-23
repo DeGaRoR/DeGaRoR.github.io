@@ -1,0 +1,27 @@
+DONE  PASS 8 / FAIL 0 / NO VERDICT 0
+a0-skisnow-2 (A0 Integration): CARD 7187fb26cceecf366ec325eaeb5ec5a49afb3424 (claude/a0-hp-test-3b) vs MASTER 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; SKIS x1 per side, SNOWMUDFX x3 interleaved; verdicts from each gate's own GATE line only
+
+run 1  CARD  SKIS  7187fb26cceecf366ec325eaeb5ec5a49afb3424  nproc 4  load 0.44 0.14 0.05 1/154 784
+    verdict: PASS
+
+run 2  MASTER  SKIS  8dec759d69ab53a0ca2d5745bd10ef3e4429c302  nproc 4  load 1.64 1.81 0.85 1/156 1028
+    verdict: PASS
+
+run 3  CARD  SNOWMUDFX  7187fb26cceecf366ec325eaeb5ec5a49afb3424  nproc 4  load 1.54 2.31 1.36 1/154 1184
+    verdict: PASS
+
+run 4  MASTER  SNOWMUDFX  8dec759d69ab53a0ca2d5745bd10ef3e4429c302  nproc 4  load 1.50 2.28 1.35 1/154 1219
+    verdict: PASS
+
+run 5  CARD  SNOWMUDFX  7187fb26cceecf366ec325eaeb5ec5a49afb3424  nproc 4  load 1.46 2.26 1.35 1/156 1256
+    verdict: PASS
+
+run 6  MASTER  SNOWMUDFX  8dec759d69ab53a0ca2d5745bd10ef3e4429c302  nproc 4  load 1.42 2.24 1.35 1/156 1291
+    verdict: PASS
+
+run 7  CARD  SNOWMUDFX  7187fb26cceecf366ec325eaeb5ec5a49afb3424  nproc 4  load 1.42 2.24 1.35 1/156 1326
+    verdict: PASS
+
+run 8  MASTER  SNOWMUDFX  8dec759d69ab53a0ca2d5745bd10ef3e4429c302  nproc 4  load 1.39 2.22 1.35 1/156 1361
+    verdict: PASS
+

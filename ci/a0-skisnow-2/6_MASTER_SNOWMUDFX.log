@@ -1,0 +1,13 @@
+===== RUN 6 MASTER 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 2026-12-23T01:04:58Z: nproc 4, loadavg 1.42 2.24 1.35 1/156 1291: node tools/run_gates.js --only=SNOWMUDFX --jobs=1
+tools/flight_core.js (5228.3 KB), index.html (21224.4 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f78a66a730ee (496 named inputs), 3358 ms
+=== SNOWMUDFX ===
+(1 s)
+GATE SNOWMUDFX: PASS
+
+──────── summary ────────
+SNOWMUDFX PASS     1.1 s
+total              1.1 s
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-23T01:05:02Z
