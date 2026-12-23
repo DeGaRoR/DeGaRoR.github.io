@@ -1,6 +1,6 @@
-DONE deform-tailframe: LS4 first break A 6.78 B 7.02 C 7.02 D 7.02 (ult 7.95); atCap A 8 B 0 C 0 D 0; kg A/B/C/D per plane: ls4 +25.1/+19.5/+25.7/+19.5; beaver +14.7/+10.8/+17.1/?; dc3 ?/?/?/?; cessna172r ?/?/?/?; pc6 ?/?/?/?; spitfire ?/?/?/?; cub ?/?/?/?
-(atCap counts are the LS4's; fleet atCap totals A/B/C/D: 16/4/4/0)
-A reproduces deform-table: ls4_2026-11 yes, beaver_2026-12-04 yes
+DONE deform-tailframe: LS4 first break A 6.78 B 7.02 C 7.02 D 7.02 (ult 7.95); atCap A 8 B 0 C 0 D 0; kg A/B/C/D per plane: ls4 +25.1/+19.5/+25.7/+19.5; beaver +14.7/+10.8/+17.1/+10.8; dc3 +47.7/+48.9/?/?; cessna172r ?/?/?/?; pc6 ?/?/?/?; spitfire ?/?/?/?; cub ?/?/?/?
+(atCap counts are the LS4's; fleet atCap totals A/B/C/D: 20/8/4/2)
+A reproduces deform-table: ls4_2026-11 yes, beaver_2026-12-04 yes, dc3_2026-10 yes
 
 ============================== ls4_2026-11
  A (as today): empty0 219.27 -> empty1 244.36 kg (+25.09, +11.44 %); sized 141; kgByClass {'fittings': 5.75, 'tail': 0.64, 'wing': 18.48, 'fuselage': 0}
@@ -57,18 +57,35 @@ A reproduces deform-table: ls4_2026-11 yes, beaver_2026-12-04 yes
     atCap 4 [['VX-TPB', 'fittings', 1.26, 'flownRud'], ['VX-TPB', 'fittings', 1.26, 'flownRud'], ['HR-HR', 'tail', 1.13, 'elevDownD'], ['HB-HB', 'tail', 1.11, 'elevUpD']]
     unsized ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension map x1
     sized   ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension map x1
- D (tailRootFrame=1 + capfit=20): NO VERDICT
+ D (tailRootFrame=1 + capfit=20): empty0 1116.26 -> empty1 1127.10 kg (+10.84, +0.97 %); sized 162; kgByClass {'fittings': 3.99, 'tail': 6.84, 'wing': 0, 'fuselage': 0}
+    under per round [158, 43, 31, 13, 8, 2]; unconv per round [0, 0, 0, 0, 0, 0]; cert time last/round0 x1.96 (round0 27 s; probe 322 s)
+    stillUnder 2; worst of last round [['HB-HB', 'tail', 1.22, 'elevUpD'], ['HR-HR', 'tail', 1.16, 'elevDownD']]
+    atCap 2 [['HB-HB', 'tail', 1.22, 'elevUpD'], ['HR-HR', 'tail', 1.16, 'elevDownD']]
+    unsized ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension map x1
+    sized   ult 5.70 | first break 6.02 | BROKE AT 6.02 g (lets go 6.02) | first broken S1BR-WF b173 wing fitting tension map x1
  UNSIZED A vs B (rr.js): beams 465 -> 485; members past 1: 166 -> 158; unconv A none | B none
    destroy unsized: A BROKE AT 6.02 g first break 6.02 (S1BR-WF) | B BROKE AT 6.02 g first break 6.02 (S1BR-WF)
    HB-HB     max r A 6.272 | B 5.790   [A: r 6.272 (Ft 10.52 elevUpDuL, Fc 29.48 elevDownD) / r 6.272 (Ft 10.52 elevUpDuL, Fc 29.48 elevDownD)] [B: r 5.790 (Ft 20.34 elevDownD, Fc 27.22 elevUpD) / r 2.587 (Ft 16.56 elevUpDuL, Fc 9.70 elevDownDuR)]
    VX-TPB    max r A 8.403 | B 2.287   [A: r 8.403 (Ft 39.50 flownRud, Fc 39.50 flownRud) / r 8.403 (Ft 39.50 flownRud, Fc 39.50 flownRud)] [B: r 2.287 (Ft 11.26 rudRA, Fc 10.75 rudRA) / r 2.287 (Ft 11.26 rudRA, Fc 10.75 rudRA)]
    VX-TPT    max r A 4.092 | B 2.155   [A: r 4.092 (Ft 19.23 flownRud, Fc 19.23 flownRud) / r 4.092 (Ft 19.23 flownRud, Fc 19.23 flownRud)] [B: r 2.155 (Ft 10.13 flownRud, Fc 10.13 flownRud) / r 2.155 (Ft 10.13 flownRud, Fc 10.13 flownRud)]
 ============================== dc3_2026-10
- A (as today): NO VERDICT
- B (tailRootFrame=1): NO VERDICT
+ A (as today): empty0 7417.12 -> empty1 7464.80 kg (+47.68, +0.64 %); sized 101; kgByClass {'fittings': 27.74, 'tail': 6.28, 'wing': 12.7, 'fuselage': 0.94}
+    under per round [95, 55, 40, 27, 10, 4]; unconv per round [0, 0, 0, 0, 0, 0]; cert time last/round0 x1.37 (round0 37 s; probe 384 s)
+    stillUnder 4; worst of last round [['VX-TPB', 'fittings', 1.58, 'flownRud'], ['VX-TPB', 'fittings', 1.58, 'flownRud'], ['VX-S9TL', 'fittings', 1.19, 'flownRud'], ['VX-S9TR', 'fittings', 1.19, 'flownRud']]
+    atCap 4 [['VX-TPB', 'fittings', 1.58, 'flownRud'], ['VX-TPB', 'fittings', 1.58, 'flownRud'], ['VX-S9TL', 'fittings', 1.19, 'flownRud'], ['VX-S9TR', 'fittings', 1.19, 'flownRud']]
+    unsized ult 5.70 | first break 5.71 | BROKE AT 13.71 g (lets go 13.71) | first broken WF-WB b191 wing None kink map x1
+    sized   ult 5.70 | first break 5.70 | BROKE AT 14.83 g (lets go 14.83) | first broken WF-WB b191 wing None kink map x1
+    vs deform-table (b94549179b): REPRODUCED (empty0/1, under per round, first breaks)
+ B (tailRootFrame=1): empty0 7422.64 -> empty1 7471.53 kg (+48.89, +0.66 %); sized 98; kgByClass {'fittings': 28.79, 'tail': 6.42, 'wing': 12.65, 'fuselage': 1}
+    under per round [96, 53, 44, 35, 8, 4]; unconv per round [0, 0, 0, 0, 0, 0]; cert time last/round0 x1.49 (round0 30 s; probe 345 s)
+    stillUnder 4; worst of last round [['VX-S9BR', 'fittings', 1.08, 'flownRud'], ['VX-S9BL', 'fittings', 1.08, 'flownRud'], ['VX-S9TL', 'fittings', 1.08, 'flownRud'], ['VX-S9TR', 'fittings', 1.08, 'flownRud']]
+    atCap 4 [['VX-S9BR', 'fittings', 1.08, 'flownRud'], ['VX-S9BL', 'fittings', 1.08, 'flownRud'], ['VX-S9TL', 'fittings', 1.08, 'flownRud'], ['VX-S9TR', 'fittings', 1.08, 'flownRud']]
+    unsized ult 5.70 | first break 5.72 | BROKE AT 12.87 g (lets go 12.87) | first broken WF-WB b191 wing None kink map x1
+    sized   ult 5.70 | first break 5.70 | BROKE AT 14.75 g (lets go 14.75) | first broken WF-WB b191 wing None kink map x1
  C (capfit=20): NO VERDICT
  D (tailRootFrame=1 + capfit=20): NO VERDICT
  UNSIZED A vs B (rr.js): beams 621 -> 641; members past 1: 97 -> 100; unconv A none | B none
+   destroy unsized: A BROKE AT 13.71 g first break 5.71 (WF-WB) | B BROKE AT 12.87 g first break 5.72 (WF-WB)
    HB-HB     max r A 4.105 | B 3.831   [A: r 4.105 (Ft 132.93 elevDownD, Fc 183.45 elevUpD) / r 2.051 (Ft 69.35 elevDownD, Fc 91.64 elevUpDuR)] [B: r 3.831 (Ft 126.19 elevDownD, Fc 171.35 elevUpD) / r 1.917 (Ft 65.57 elevDownD, Fc 85.76 elevUpDuL)]
    VX-TPB    max r A 4.634 | B 1.866   [A: r 4.634 (Ft 207.11 flownRud, Fc 207.11 flownRud) / r 4.634 (Ft 207.11 flownRud, Fc 207.11 flownRud)] [B: r 1.866 (Ft 83.47 flownRud, Fc 83.47 flownRud) / r 1.866 (Ft 83.47 flownRud, Fc 83.47 flownRud)]
    VX-TPT    max r A 1.264 | B 2.035   [A: r 1.264 (Ft 56.49 flownRud, Fc 56.49 flownRud) / r 1.264 (Ft 56.49 flownRud, Fc 56.49 flownRud)] [B: r 2.035 (Ft 90.99 flownRud, Fc 90.99 flownRud) / r 2.035 (Ft 90.99 flownRud, Fc 90.99 flownRud)]
