@@ -1,0 +1,27 @@
+IN PROGRESS — JOB ws565-g1, ref ba9a8ec64e9a74d7e58cda0a7321cb8ff22ae3b1. p = 94de2e1c1 (claude/ws565-slip-1), m = 30bc6dbc9 (master). 1 RUNNING, 6 PENDING.
+Verdict = each gate's / shard's own GATE line. THROW, kill or missing GATE line = NO VERDICT; ETIMEDOUT = CUT.
+
+side | gate/shard                                 | verdict | its own GATE line
+----------------------------------------------------------------------------------------------------
+p    | ARCHETYPES                                 | RUNNING | (no section printed yet)
+m    | ARCHETYPES                                 | PENDING | (no section printed yet)
+p    | PILOT                                      | PENDING | (no section printed yet)
+p    | WS109                                      | PENDING | (no section printed yet)
+m    | PILOT                                      | PENDING | (no section printed yet)
+m    | WS109                                      | PENDING | (no section printed yet)
+p    | caravan alone (_arch_check --only=caravan) | PENDING | (not started)
+
+==== FAIL rows, word for word (by side / gate / shard) ====
+(none)
+
+==== p vs m by name (numbers stripped to #; per gate/shard) ====
+-- only on p (0) --
+(none)
+-- only on m (0) --
+(none)
+-- both (0) --
+(none)
+
+==== run.txt ====
+p HEAD 94de2e1c1ca2f98a916e80bb881d6e9527fed7e3
+p build exit 0
