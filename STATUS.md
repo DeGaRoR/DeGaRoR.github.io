@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T11:58:42Z (UTC)
+- updated: 2026-12-23T12:06:30Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: ws553-a9 (A0 Assist for * Garage) HERE, ALONE --jobs=1; helpers: heatnet-10 on 7f, gliders-ab2/ab3/ab4 on 7b
-- last progress: 11:58Z ws553-a9: 7/9 lines; LINE 8/9 2026-; openorder proc 29:24 6GB  · foldup ref:  · helpers: heatnet-10 7f 5d94b83d8, gliders-ab2 7b ae5e6224f, ab3 3f0a68907, ab4 95f163c45
+- last progress: 12:06Z ws553-a9: 8/9 lines; LINE 9/9 2026-; openorder proc 07:12 6GB  · foldup ref:  · helpers: heatnet-10 7f 72d151cf8, gliders-ab2 7b ae5e6224f, ab3 3f0a68907, ab4 95f163c45
 - queue: planes-foldup-a1 + m1 (* Planes; a1 = claude/planes-foldup-1 15ed4f2a2, m1 = master 30bc6dbc9; ROUNDTRIP,FRAMECOST,DMGUPLOAD,COMMITHYGIENE --jobs=1 each side; one out claude/ci-results-planes-foldup-a1) - WAITING: claude/planes-foldup-1 / 15ed4f2a2 not on origin at 11:43Z; checked at each poll
 
 ## With helpers / alongside
