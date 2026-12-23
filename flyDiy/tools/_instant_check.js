@@ -107,6 +107,8 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     { let fv = W.CAGE_FLOAT; Object.defineProperty(W, 'CAGE_FLOAT', { configurable: true, get() { return fv; },
       set(x) { fv = x; if (x) cgUsed = { CAGE_DATUM: CGT.CAGE_DATUM.read, FLYDIY_CG_MODEL: CGT.FLYDIY_CG_MODEL.read }; } }); }
     const CGFREE = argv.includes('--cgfree');
+    // --nopose (WS-554 diag): the drag ticks never pose or hold (CAGE_UI.poseOn = false) - a row dragged as master drags it
+    if (argv.includes('--nopose')) { W.CAGE_UI.poseOn = false; log('pose/hold off (--nopose): every tick builds as on master'); }
     const U = W.CAGE_UI, Ev = W.Event, PE = W.PointerEvent || W.Event;
     // PERF-SLIDERS (23 Nov): --budget held|lite - THE DRAG BUDGET's two ways of a tick over the budget (_cage_ui.js BUDGET:
     // a held tick builds nothing, a lite one the row's own layers; the layers owed and the release's build), forced on
@@ -186,7 +188,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       await P.until(() => false, SETTLE);
       await noseSettled();
       const previews = U.preview ? U.preview.n - pv0 : 0, deforms = U.preview ? U.preview.deform - df0 : 0, poses = U.preview ? (U.preview.pose || 0) - ps0 : 0;
-      if (POSE_ROW.test(k) && poses < 4) { bad++; log(k.padEnd(12) + ' WS-554: a pose row built on a drag tick - posed ' + poses + '/4 (' + ((U.preview && U.preview.deformWhy) || '') + ')'); }
+      if (POSE_ROW.test(k) && poses < 4 && !argv.includes('--nopose')) { bad++; log(k.padEnd(12) + ' WS-554: a pose row built on a drag tick - posed ' + poses + '/4 (' + ((U.preview && U.preview.deformWhy) || '') + ')'); }
       const hA = hash(), A = JSON.parse(run(FP));
       const fwA = FW.splice(0), crA = crewFw();
       // the long way: the sheet built, nothing kept (G1450-G1455's caches - the sheet's stages, the cavity bake, the

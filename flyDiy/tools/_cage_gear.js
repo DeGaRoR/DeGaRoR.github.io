@@ -3331,16 +3331,27 @@ let cowlRef = null;                                  // the layers' frame, set b
 // (the table there IS the same: it stays); a cowl or body move changes them (it slices again). The table is read-only
 // (meshAirframe's closures over its own arrays), so the kept one answers to the bit
 let COWL_TAB = null;
+// (the matrix in the layers' frame: when the layers' scene holds the shell - the cowl layer adds its group there - it is the
+// product of the LOCAL matrices from that frame down to the mesh, as three builds a matrixWorld from an identity root: exact,
+// and the same bits whatever the stand above does, so the key holds across a stand move (GATE INSTANT's "cowl table" row
+// found inverse(frame) x matrixWorld drifting in the last bits after a turn of the stand). A shell outside that frame is
+// read through the inverse, as COWL-FRAME reads it.)
 function cowlMeshes(sh) {
   const out = [], inv = new THREE.Matrix4();
+  const under = o => { for (let p = o; p; p = p.parent) if (p === cowlRef) return true; return false; };
   for (const s of sh) {
     if (!s || !s.traverse) continue;
     let root = s; while (root.parent) root = root.parent;
     root.updateMatrixWorld(true);
-    if (cowlRef && cowlRef.matrixWorld) inv.copy(cowlRef.matrixWorld).invert(); else inv.identity();
+    const local = !!cowlRef && under(s);
+    if (!local) { if (cowlRef && cowlRef.matrixWorld) inv.copy(cowlRef.matrixWorld).invert(); else inv.identity(); }
     s.traverse(o => {
       if (!o.isMesh || !o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return;
-      out.push({ o, M: new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld) });
+      let M;
+      if (local) { const chain = []; for (let p = o; p && p !== cowlRef; p = p.parent) chain.push(p);
+        M = new THREE.Matrix4(); for (let i = chain.length - 1; i >= 0; i--) M.multiply(chain[i].matrix); }
+      else M = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld);
+      out.push({ o, M });
     });
   }
   return out;
