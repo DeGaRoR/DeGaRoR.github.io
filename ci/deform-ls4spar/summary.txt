@@ -1,0 +1,27 @@
+DONE deform-ls4spar: A destroy g @1/1.5/2/2.65 = 3.47/5.08/6.81/7.00, B = 3.47/5.20/6.90/6.97; B smallest factor for 7.95 g = NONE up to the row max 4.0 (B @2.3/3/3.5/4 = 6.97/6.97/6.97/6.96 g, mass 508.6/530.7/546.9/563.4 kg): from ~2.0 the spar is no longer the weak link - the wing-root FITTING 117 WF-S2TR (cls wing, seam fitting, tension) breaks first at 6.6 g (yield/broke 6.97-7.00) whatever the spar factor.
+
+Sides: A = origin/claude/gliders-wip 2114951e90568ec693cb00ec6c3e1e3bd59f551b (built 49ae83411e1e); B = local merge (--no-commit, clean) of e1d7869fe5793e566d6ca0b5dcb5475e0c62d073 into it (built f5fcf5c8605a; NOT pushed). LS4 card builds/candidates/ls4_2026-11.json (identical on both: cage wgSparCap 2.65, wings[0].sparCap 2.65).
+Probe sp_probe.js (from flyDiy/ of the side): gameSpec + the factor set in memory + genMigrateSpec + buildGen; then C.genFicheDestroy(def) (the verdict reported) and, to read the members, the same rig restated
+(damage on, genCertAttach, makeLoadTest destroy, ult 3 x GEN_LOAD_ULT, ramp 12 s) - its verdict equals genFicheDestroy's in every run (column "rig" = "fiche").
+!! THE FACTOR MUST GO TO spec.wings[0].sparCap: the runtime (61_gen_frame) reads only wings[0].sparCap, which _cage_join writes from the cage row wgSparCap. A first pass that
+   edited only spec.cage.wgSparCap changed nothing (every factor = the card's 2.65: A 7.00 g / 542.5 kg, B 6.97 g / 519.6 kg) - kept in out_v1/ as the record.
+"destroy g" = the rig's BROKE AT g (state.brokeAt; genFicheDestroy's verdict string). breakAt = the first member break.
+
+side x    | verdict (destroy g) | yieldAt breakAt | first break                                | mass kg | root spar 298 WF-WF / 299 WR-WR (innermost, |z|<=0.316): fu kN ; force at 5.3 g
+A    1    | BROKE AT 3.47 g     | 3.37 3.30       | 303 WB-WB wing (tension)                   | 481.7   | 68.0 / 69.1 ; not reached (broke at 3.47)
+A    1.5  | BROKE AT 5.08 g     | 5.08 5.08       | 303 WB-WB wing (tension)                   | 499.6   | 101.0 / 105.3 ; broke before 5.3 g (reads 0)
+A    2    | BROKE AT 6.81 g     | 6.81 6.60       | 117 WF-S2TR wing fitting (tension)         | 518.0   | 102.6 / 114.2 (fc0 140.6 / 142.8) ; -105.0 / -104.0 kN (75 / 73 % of fc0)
+A    2.65 | BROKE AT 7.00 g     | 6.99 6.61       | 117 WF-S2TR wing fitting (tension)         | 542.5   | 126.5 / 122.9 (fc0 190.1 / 193.0) ; -110.1 / -109.1 kN (58 / 57 %)
+B    1    | BROKE AT 3.47 g     | 3.42 3.37       | 303 WB-WB wing (tension)                   | 469.2   | 67.2 / 68.2 ; not reached
+B    1.5  | BROKE AT 5.20 g     | 5.18 5.18       | 303 WB-WB wing (tension)                   | 484.1   | 102.2 / 103.8 ; broke before 5.3 g
+B    2    | BROKE AT 6.90 g     | 6.90 6.59       | 117 WF-S2TR wing fitting (tension)         | 499.3   | 102.1 / 111.2 (fc0 138.2 / 140.3) ; -100.9 / -99.9 kN (73 / 71 %)
+B    2.3  | BROKE AT 6.97 g     | 6.97 6.59       | 117 WF-S2TR wing fitting                   | 508.6   | (see out/B_2.3.out)
+B    2.65 | BROKE AT 6.97 g     | 6.97 6.59       | 117 WF-S2TR wing fitting (tension)         | 519.6   | 114.1 / 125.5 (fc0 186.4 / 189.2) ; -105.1 / -104.1 kN (56 / 55 %)
+B    3    | BROKE AT 6.97 g     | 6.97 6.59       | 117 WF-S2TR wing fitting                   | 530.7   |
+B    3.5  | BROKE AT 6.97 g     | 6.97 6.60       | 117 WF-S2TR wing fitting                   | 546.9   |
+B    4    | BROKE AT 6.96 g     | 6.96 6.60       | 117 WF-S2TR wing fitting                   | 563.4   |  (4 = GEN_RULES.sparCap.max, the row's top)
+(B 2.3-4 run with --nofiche: the rig only, which matched genFicheDestroy in all 8 runs where both ran.)
+READING: the root spar pair is in COMPRESSION at 5.3 g (the bags press the wing down = flight load; the upper caps carry it) and at x >= 2 sits at 55-75 % of its
+  compressive cap; the spar factor alone cannot take the LS4 to 7.95 g - the fitting 117 WF-S2TR (wing front spar to the fuselage S2 top right) is next and stays at
+  ~6.6 g first break / 6.97 broke. B is 12-23 kg lighter than A at the same factor and breaks within 0.1 g of it. To reach 7.95 the fitting needs its own row (or the
+  fitting rule must scale with sparCap) - a garage gap.

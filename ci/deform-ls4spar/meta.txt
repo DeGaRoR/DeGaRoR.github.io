@@ -1,0 +1,1 @@
+job deform-ls4spar; runs nproc 4 node v22.24.0; runsp.sh (8 runs, 4 at a time) + 4 B runs by hand (2.3/3/3.5/4, --nofiche)

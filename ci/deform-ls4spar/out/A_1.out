@@ -1,0 +1,9 @@
+wgSparCap 1 (card had cage 2.65, wings[0].sparCap 2.65; def wings[0].sparCap now undefined): mass 481.7 kg; cert attached 31.0 s (limit 5.3, ult 7.95)
+  rig: verdict "BROKE AT 3.47 g"; yieldAt 3.37 breakAt 3.30 brokeAt 3.47 g, broke key wing0L:root seam fitting
+  first break: beam 303 WB-WB cls wing seam - (tension)
+  wing-root spar members (cls wing, WF-WF / WR-WR, innermost, |z| <= 0.316 m):
+    298 WF-WF A 2.392e-4 m2: fu 68.01 kN, fy0 68.01 fc0 68.01 kN; cert Ft 62.69 Fc 98.14 kN; force at - g: not reached
+    299 WR-WR A 2.392e-4 m2: fu 69.05 kN, fy0 69.05 fc0 69.05 kN; cert Ft 67.54 Fc 103.72 kN; force at - g: not reached
+  C.genFicheDestroy: verdict "BROKE AT 3.47 g", breakAt 3.30, brokeAt 3.47, first {"beam":303,"how":"tension","seam":null,"cls":"wing"}
+RESULT {"x":1,"mass":481.66935312725167,"g":3.467499999999995,"verdict":"BROKE AT 3.47 g","fb":{"beam":303,"tags":"WB-WB","cls":"wing","seam":null},"root":[298,299],"fiche":{"verdict":"BROKE AT 3.47 g","brokeAt":3.467499999999995,"breakAt":3.3012499999999956,"firstBreak":{"beam":303,"how":"tension","seam":null,"cls":"wing"}},"s":40.625}
+exit 0
