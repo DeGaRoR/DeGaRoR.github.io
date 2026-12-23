@@ -1,0 +1,48 @@
+$ GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,PLANEFICHE,WINGSTRUCT,PLAYER,GAMEPREM,WS156
+start 2026-12-23T17:58:01Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
+=== FLOATLETTERS ===
+12 checks
+GATE FLOATLETTERS: PASS
+=== PLANEFICHE ===
+selftest: 59 of 59 caught
+GATE PLANEFICHE: PASS
+=== WINGSTRUCT ===
+cub plane 0R cub 8532t
+  cub plane 0L cub 8532t
+  jodel plane 0R dbox 5798t
+  jodel plane 0L dbox 5798t
+  metal plane 0R alloy 10488t
+  metal plane 0L alloy 10488t
+  floats plane 0R alloy 11064t
+  floats plane 0L alloy 11064t
+  twinFloats plane 0R cub 10146t
+  twinFloats plane 0L cub 10146t
+  petrel plane 0R carbon 1224t
+  petrel plane 0L carbon 1224t
+  petrel plane 1R carbon 1176t
+  petrel plane 1L carbon 1176t
+  selftest: 19 of 19 caught
+  229 checks
+GATE WINGSTRUCT: PASS
+=== PLAYER ===
+54 checks
+GATE PLAYER: PASS
+=== GAMEPREM ===
+696 checks
+GATE GAMEPREM: PASS
+=== WS156 ===
+WS156: 24 of 24 checks hold
+GATE WS156: PASS
+
+──────── summary ────────
+FLOATLETTERS PASS     0.0 s
+PLANEFICHE PASS    10.1 s
+WINGSTRUCT PASS     8.1 s
+PLAYER    PASS     0.4 s
+GAMEPREM  PASS    16.0 s
+WS156     PASS     0.2 s
+total             34.8 s
+wall              18.4 s  (jobs 2)
+
+BATTERY: PASS
+rc=0 end 2026-12-23T17:58:24Z

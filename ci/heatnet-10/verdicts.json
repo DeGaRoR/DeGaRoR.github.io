@@ -4137,32 +4137,62 @@
  {
   "id": "FLOATLETTERS",
   "line": 63,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FLOATLETTERS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PLANEFICHE",
   "line": 63,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PLANEFICHE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WINGSTRUCT",
   "line": 63,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WINGSTRUCT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PLAYER",
   "line": 63,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PLAYER: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "GAMEPREM",
   "line": 63,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE GAMEPREM: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WS156",
   "line": 63,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WS156: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "STORAGE",
