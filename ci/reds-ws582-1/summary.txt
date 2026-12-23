@@ -1,4 +1,4 @@
-RUNNING (part C of A/B/C/D in) reds-ws582-1 (* A0 REDS, WS-582): their run3.sh's commands run in 4 parts (A page birth + diffs; B-D the A/Bs; D the page births flown) (each its own task under the 2 h cap; each _arch_check run capped at 900 s), master 30bc6dbc9's built files, no build
+DONE reds-ws582-1 (* A0 REDS, WS-582): their run3.sh's commands run in 4 parts (A page birth + diffs; B-D the A/Bs; D the page births flown) (each its own task under the 2 h cap; each _arch_check run capped at 900 s), master 30bc6dbc9's built files, no build
 
 HEAD f69139300670daf7e671a12da529de6a34897001
 page_birth exit 124 (--jobs 2, capped at 1800 s by WORKER-2; 124 = cut)
@@ -44,3 +44,19 @@ pittsAlike prop: FAIL   aerobatic biplane: the circuit completes — rejected-ta
 pittsAlike z: FAIL   aerobatic biplane: the circuit completes — rejected-takeoff ok     aerobatic biplane: full stop inside 700 s 
 pittsAlike fuel: FAIL   aerobatic biplane: the circuit completes — rejected-takeoff ok     aerobatic biplane: full stop inside 700 s 
 pittsAlike all: FAIL   aerobatic biplane: the circuit completes — rejected-takeoff ok     aerobatic biplane: full stop inside 700 s 
+p38 none: ok     P-38-alike: the circuit completes ok     P-38-alike: full stop inside 700 s 
+p38 prop: FAIL   P-38-alike: the circuit completes — null FAIL   P-38-alike: full stop inside 700 s — DOWNWIND at 700 s 
+p38 z: ok     P-38-alike: the circuit completes ok     P-38-alike: full stop inside 700 s 
+p38 fuel: ok     P-38-alike: the circuit completes ok     P-38-alike: full stop inside 700 s 
+p38 all: FAIL   P-38-alike: the circuit completes — null FAIL   P-38-alike: full stop inside 700 s — DOWNWIND at 700 s 
+fourEngine none: ok     Four-engine starter: the circuit completes ok     Four-engine starter: full stop inside 700 s 
+fourEngine prop: ok     Four-engine starter: the circuit completes ok     Four-engine starter: full stop inside 700 s 
+fourEngine z: ok     Four-engine starter: the circuit completes ok     Four-engine starter: full stop inside 700 s 
+fourEngine fuel: ok     Four-engine starter: the circuit completes ok     Four-engine starter: full stop inside 700 s 
+fourEngine all: ok     Four-engine starter: the circuit completes ok     Four-engine starter: full stop inside 700 s 
+== the page births flown
+da62 page: FAIL   DA62-alike: the circuit completes — capsized ok     DA62-alike: full stop inside 700 s 
+twinBush page: FAIL   Twin bush hauler: the circuit completes — capsized FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s 
+c172 page: ok     C172-alike: the circuit completes ok     C172-alike: full stop inside 700 s 
+p38 page: ok     P-38-alike: the circuit completes ok     P-38-alike: full stop inside 700 s 
+END 0

@@ -1,0 +1,15 @@
+p38 none: ok     P-38-alike: the circuit completes ok     P-38-alike: full stop inside 700 s 
+p38 prop: FAIL   P-38-alike: the circuit completes — null FAIL   P-38-alike: full stop inside 700 s — DOWNWIND at 700 s 
+p38 z: ok     P-38-alike: the circuit completes ok     P-38-alike: full stop inside 700 s 
+p38 fuel: ok     P-38-alike: the circuit completes ok     P-38-alike: full stop inside 700 s 
+p38 all: FAIL   P-38-alike: the circuit completes — null FAIL   P-38-alike: full stop inside 700 s — DOWNWIND at 700 s 
+fourEngine none: ok     Four-engine starter: the circuit completes ok     Four-engine starter: full stop inside 700 s 
+fourEngine prop: ok     Four-engine starter: the circuit completes ok     Four-engine starter: full stop inside 700 s 
+fourEngine z: ok     Four-engine starter: the circuit completes ok     Four-engine starter: full stop inside 700 s 
+fourEngine fuel: ok     Four-engine starter: the circuit completes ok     Four-engine starter: full stop inside 700 s 
+fourEngine all: ok     Four-engine starter: the circuit completes ok     Four-engine starter: full stop inside 700 s 
+== the page births flown
+da62 page: FAIL   DA62-alike: the circuit completes — capsized ok     DA62-alike: full stop inside 700 s 
+twinBush page: FAIL   Twin bush hauler: the circuit completes — capsized FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s 
+c172 page: ok     C172-alike: the circuit completes ok     C172-alike: full stop inside 700 s 
+p38 page: ok     P-38-alike: the circuit completes ok     P-38-alike: full stop inside 700 s 

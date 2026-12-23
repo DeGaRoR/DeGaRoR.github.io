@@ -1,0 +1,13 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  C172-alike: flies the DRAWN tail
+  ok     C172-alike: clamp did not bite the declared span
+  ok     C172-alike: clamp did not bite the declared chord
+  ok     C172-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 53.6/50 · LD 8.8/12 · TORun 309.0/420
+           ARCH_PAGE: the page birth (GARAGE_SPEC.get after the load door), engines z ., prop D1.905, fuel {"litres":212,"tank":"wing"}
+           the game birth (gameSpecFull of a fresh designBake), flown from the strip
+  ok     C172-alike: no NaN in flight
+  ok     C172-alike: the circuit completes
+  ok     C172-alike: full stop inside 700 s
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS

@@ -1,0 +1,16 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Four-engine starter: flies the DRAWN tail
+  ok     Four-engine starter: clamp did not bite the declared span
+  ok     Four-engine starter: clamp did not bite the declared chord
+  ok     Four-engine starter: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 53.5/50 · LD 7.0/12 · TORun 85.0/420
+           ARCH_KNOB=fuel: engines z 1.65/1.65/3.41/3.41, prop D1.91, fuel {"litres":90}
+           the game birth (gameSpecFull of the tailed spec), flown from the strip
+  ok     Four-engine starter: no NaN in flight
+  ok     Four-engine starter: the circuit completes
+  ok     Four-engine starter: full stop inside 700 s
+           6.6 s  rotate-pull  the nose will not come up at 32.1 m/s on the stop - full back stick
+           196.6 s  slope-power  the elevator cannot hold the nose on the slope - power on to regain it
+           197.6 s  vref-raised  the elevator cannot hold 32.0 m/s at this power — flying the approach faster
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
