@@ -712,7 +712,7 @@ function genCoolVy(def) {
   const D = PR.D || 1.8, Ad = Math.PI * D * D / 4;
   const T = V => PR.cs && PR.cs.T0 > 0 && typeof genPropDiscT === 'function'
     ? Math.min(PR.cs.T0 * rho / RHO, genPropDiscT(P, Ad, V, PR.cs.etaB, rho))
-    : Math.max(0, ((PR.Tstatic || 0) - (PR.kV2 || 0) * V * V) * rho / RHO);
+    : Math.min(Math.max(0, ((PR.Tstatic || 0) - (PR.kV2 || 0) * V * V) * rho / RHO), PR.Pcap > 0 ? PR.Pcap * (P / Math.max(1, eng.powerW || 0)) / Math.max(1, V) : Infinity);   // (the solver's Pcap, GLIDERS WS-524)
   const k = 1 / (Math.PI * 0.8 * g.AR), Vmd = Math.sqrt(2 * g.W / (rho * g.Sw)) * Math.sqrt(2 * k * g.LD);
   let best = -Infinity, Vy = null;
   for (let V = Math.max(5, 0.6 * Vmd); V <= 4 * Vmd; V += 0.25) {

@@ -4530,7 +4530,9 @@ const GEN_RULES = {
   // (prop.maker { V m/s, T N }) instead of the synthesis - the curve T = Tstatic - kV2 V^2 through it, Tstatic the
   // generator's law (Tstatic x V0 = propV0K x P) through the point, BOUNDED by momentum theory on the DRAWN disc at a figure
   // of merit fmMax (A0: never a static the disc cannot make). Absent: the synthesis, as before
-  propMaker: { fmMax: 0.75 },
+  // etaMax: the curve's thrust power never past etaMax x the shaft's (A0 23 Dec: a small folding propeller's ~80 %; the
+  // quadratic through the point with the bounded static peaked at 87 %)
+  propMaker: { fmMax: 0.75, etaMax: 0.80 },
   towLine: { minDaN: 20, maxDaN: 1000, weakK: 2, weakDefault: { tow: 6000, winchW: 1.6 } },
   // GLIDERS (WS-524, Deform 22 Dec): THE ROOT SPAR CAPS - wings[0].sparCap (x) multiplies the SECTION (the damage layer's A:
   // the strength) and the mass (the laminate added is billed) of the first plane's wing members; k stays the class's (the

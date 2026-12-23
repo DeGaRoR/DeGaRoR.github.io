@@ -1164,7 +1164,10 @@ function buildGen(specIn) {
       pr.Tstatic = T0; pr.kV2 = (T0 - MK.T) / (MK.V * MK.V);
       pr.V0 = pr.kV2 > 0 ? Math.sqrt(T0 / pr.kV2) : 0; pr.VPeak = pr.V0 / Math.sqrt(3); pr.V1 = 0; pr.pitchUsed = 'maker';
       pr.maker = { V: MK.V, T: MK.T, Tlaw: Tl, Tmom: Tm };
-      params.prop.Tstatic = T0; params.prop.kV2 = pr.kV2; delete params.prop.V1; delete params.prop.cs;
+      // (A0: a small folding propeller tops out near 80 % - the curve's thrust power capped at etaMax x the shaft's, the
+      //  solver's PR.Pcap; the quoted point stays under it)
+      pr.Pcap = Math.max(MK.T * MK.V, ((GEN_RULES.propMaker && GEN_RULES.propMaker.etaMax) || 0.8) * P);
+      params.prop.Tstatic = T0; params.prop.kV2 = pr.kV2; params.prop.Pcap = pr.Pcap; delete params.prop.V1; delete params.prop.cs;
     }
   }
   if (params.flaps) {
