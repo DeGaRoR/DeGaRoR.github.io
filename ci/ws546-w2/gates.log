@@ -270,3 +270,117 @@ GATE APPRFLY: PASS
 [run_gates] 5/10 jobs done · running WS109/1 821 s, WS109/2 550 s
 [run_gates] 5/10 jobs done · running WS109/1 851 s, WS109/2 580 s
 [run_gates] 5/10 jobs done · running WS109/1 881 s, WS109/2 610 s
+[run_gates] 5/10 jobs done · running WS109/1 911 s, WS109/2 640 s
+[run_gates] 6/10 jobs done · running WS109/2 670 s, WS109/3 19 s
+[run_gates] 9/10 jobs done · running WS109/3 49 s
+[run_gates] 9/10 jobs done · running WS109/3 79 s
+[run_gates] 9/10 jobs done · running WS109/3 109 s
+[run_gates] 9/10 jobs done · running WS109/3 139 s
+[run_gates] 9/10 jobs done · running WS109/3 169 s
+[run_gates] 9/10 jobs done · running WS109/3 199 s
+[run_gates] 9/10 jobs done · running WS109/3 229 s
+[run_gates] 9/10 jobs done · running WS109/3 259 s
+[run_gates] 9/10 jobs done · running WS109/3 289 s
+[run_gates] 9/10 jobs done · running WS109/3 319 s
+[run_gates] 9/10 jobs done · running WS109/3 349 s
+[run_gates] 9/10 jobs done · running WS109/3 379 s
+[run_gates] 9/10 jobs done · running WS109/3 409 s
+[run_gates] 9/10 jobs done · running WS109/3 439 s
+=== WS109 ===
+--- shard 0/4 (358.2 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. chinook:w2:expert:w2: rejected-takeoff, 0 GA (113 s)
+  .. chinook:w2:student:w2: rejected-takeoff, 0 GA (103 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (142 s)
+  note chinook:w2:expert:w2: the take-off was rejected (0s rejected-takeoff: out of runway: 41 m left, Vr in no distance (not accelerating), V=0.1 of 18.1 needed) - its landing not judged
+  note chinook:w2:student:w2: the take-off was rejected (0s rejected-takeoff: out of runway: 41 m left, Vr in no distance (not accelerating), V=0.1 of 18.1 needed) - its landing not judged
+  FAIL 1 at least one Chinook persona flew the approach to 02/20  (0 of 2)
+  ok   2 pa18f:SEA:student:SEA every final rolled out 30 s or more from the aim  (42.3 s)
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: FAIL (1)
+[stderr]
+SHARD 0/4: 2 of 8 heavy jobs
+(exit code 1)
+--- shard 1/4 (922.1 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. c172:HOME:student: completed, 0 GA (213 s)
+  .. jodel:w4:expert: completed, 0 GA (366 s)
+  .. jodel:w4:student: completed, 0 GA (343 s)
+  ok   2 c172:HOME:student every final rolled out 30 s or more from the aim  (41.3 s)
+  ok   3 c172:HOME:student landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Mountainside  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Mountainside or parks on the brakes  ({"end":"parked-loop","short":87}, completed)
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: PASS
+[stderr]
+SHARD 1/4: 2 of 8 heavy jobs
+--- shard 2/4 (681.0 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. jodel:HOME:expert: completed, 0 GA (198 s)
+  .. jodel:tw_ski:expert: completed, 0 GA (244 s)
+  .. jodel:tw_ski:student: completed, 0 GA (239 s)
+  ok   2 jodel:HOME:expert every final rolled out 30 s or more from the aim  (53 s)
+  ok   3 jodel:HOME:expert landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Skyline  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Skyline or parks on the brakes  ({"end":"parked-loop","short":79}, completed)
+  ok   4 jodel:tw_ski:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:expert completed (no capsize)  (completed)
+  ok   4 jodel:tw_ski:student never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+[stderr]
+SHARD 2/4: 2 of 8 heavy jobs
+--- shard 3/4 (441.2 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. cub:HOME:expert: completed, 0 GA (89 s)
+  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (352 s)
+  ok   2 cub:HOME:expert every final rolled out 30 s or more from the aim  (65.1 s)
+  ok   3 cub:HOME:expert landed first time  (completed, 0 GA)
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+[stderr]
+SHARD 3/4: 2 of 8 heavy jobs
+=== ZONES ===
+the island record: 88 zones (52 car_park, 33 plane_park, 3 hangar_spawn)
+  selftest red   an unknown type (1 zone a15: type is car_park | plane_park | pax | freight | fuel | hangar_spawn)
+  selftest red   a hangar spawn that lost its hangar (1 zone zh_HOME: a hangar spawn names its hangar (`zone.hangar`: a runway plot or a hangar )
+  selftest red   two car parks one name (1 zone zt_d: the name "Bayside general store" is a15's already (one car_park a name))
+  selftest red   a zone without a name (1 zone a15 (car_park) has no name: the menus would list it nameless)
+  selftest red   a field without its plane park (2 runway w20: its plane_park is named "Pacific Airfield Gravel", the menus say "Pacific Ai)
+  selftest red   a car place without its car park (2 car site mk_coffee: no car_park within 150 m)
+  selftest red   a legacy lot (1 lot zt_l is a parking lot without a zone (give it props.zone { type }))
+  selftest red   a cook hash that reads the zones (3 the cooks' record hash reads a zone (recordForCook(record) != the record without its zon)
+  selftest red   the editor without its tool (4 the AREAS tab offers no parkzone tool)
+  selftest red   a zone in no menu group (1 zone a15 (car_park) is in no menu group (props.zone.cat: airfield, town, harbour, utilit)
+  selftest red   a hangar spawn at a plot nobody holds (1 spawn zt_w3 is at w3, not one of the game's three hangars (HOME, w1, HOME.2))
+  selftest red   a strip without its taxi path (2 runway w24 (Deer's Bar) has no taxi path (taxiOut) from its stand)
+  selftest red   a strip without its stand (2 runway w17 (Barely A Strip) has no stand: no park a plane taxis from)
+
+GATE ZONES: PASS
+=== APPROACH ===
+APPROACH: 33 runways, both ends each with a block; 33 handed to the pilot in the world
+  selftest red   the cooks hash fly.ends
+  selftest red   the editor loses its rows
+  selftest red   the renderer draws no line
+  selftest red   the live game is not handed the planner
+  selftest red   the live layer ignores the plan
+GATE APPROACH: PASS
+
+──────── summary ────────
+PILOT     PASS   327.9 s  [3 shards]
+APPRFLY   PASS   950.5 s
+WS109     FAIL   922.1 s  [4 shards]
+ZONES     PASS     2.6 s
+APPROACH  PASS     1.3 s
+total           2204.4 s
+wall            2313.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+exit 1
