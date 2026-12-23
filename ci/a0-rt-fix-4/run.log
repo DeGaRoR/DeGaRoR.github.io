@@ -1,0 +1,31 @@
+
+##### S1-fetch (2026-12-23T00:14:08Z): cd /workspace/DeGaRoR.github.io && git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 6cf0a0fea291173ac749db167f0b37cae6485449 && (git worktree remove --force /workspace/wt-a0-rt-fix-4 2>/dev/null; git worktree add -q --detach /workspace/wt-a0-rt-fix-4 6cf0a0fea291173ac749db167f0b37cae6485449)
+8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/after/Wipline8750_profile_paint_after.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/after/Wipline8750_profile_sections_after.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/after/Wipline8750_top_paint_after.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/after/Wipline8750_top_sections_after.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/before/Wipline2350_aft_paint_before.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/before/Wipline2350_aft_sections_before.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/before/Wipline2350_iso_paint_before.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/before/Wipline2350_iso_sections_before.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/before/Wipline2350_profile_paint_before.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/before/Wipline2350_profile_sections_before.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/before/Wipline2350_top_paint_before.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/before/Wipline2350_top_sections_before.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/before/Wipline8750_aft_paint_before.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/before/Wipline8750_aft_sections_before.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/before/Wipline8750_iso_paint_before.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/before/Wipline8750_iso_sections_before.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/before/Wipline8750_profile_paint_before.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/before/Wipline8750_profile_sections_before.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/before/Wipline8750_top_paint_before.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/before/Wipline8750_top_sections_before.png
+error: unable to write file flyDiy/reports/evidence/FLOAT-SHAPE/c172_crosswind_before.log
+fatal: cannot create directory at 'flyDiy/reports/evidence/FLOAT-SHAPE/game': No space left on device
+
+##### S1-fetch exit 128 (2026-12-23T00:14:49Z)
+
+##### S2-head (2026-12-23T00:14:49Z): cd /workspace/wt-a0-rt-fix-4 && test "$(git rev-parse HEAD)" = "6cf0a0fea291173ac749db167f0b37cae6485449" && echo "HEAD 6cf0a0fea291173ac749db167f0b37cae6485449, checked" || { echo WRONG HEAD; exit 9; }
+
+##### S2-head exit signal null (2026-12-23T00:14:49Z)
