@@ -4,3 +4,4 @@ start 2026-12-22T23:58:51Z; nproc 4; node v22.24.0
 ran on WORKER-8 itself (helpers cannot start: session limit)
 cmd (repo root): mkdir -p ci/acc3b-1 && cd flyDiy && node tools/build.js > ../ci/acc3b-1/build.log 2>&1; echo "build exit $?" >> ../ci/acc3b-1/build.log; node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=ACCEPT > ../ci/acc3b-1/gates.log 2>&1; echo "exit $?" >> ../ci/acc3b-1/gates.log; git checkout -q -- .
 box: beside reds-ws189-4ab's A side (non-landing). The job's own command is 'cd flyDiy && node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=ACCEPT' after 'node tools/build.js'; logs go to ci/acc3b-1/build.log and gates.log (whole)
+end 2026-12-23T00:09:55Z
