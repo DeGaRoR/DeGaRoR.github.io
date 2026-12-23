@@ -322913,3 +322913,18 @@ row is red on the old source. Nothing drawn or planted changes; no setting chang
 - The user, 21 Dec, a laptop's first visit: "In a first visit, I'd want the cub latest version to be loaded, not the new plane menu." The garage already stood the plane list's Cub (row 1) on a fresh profile (BETA-TRIAGE, 3 Dec), but the first-launch chooser (new_plane.js, which holds the render loop) opened over it 400 ms after the boot.
 - Now garage.js sets window.GARAGE_FIRST_CUB_P at once on a fresh profile (true: the Cub is coming; false: no list, no row 1, a build saved meanwhile) and design_flow.js's first-launch door opens the chooser only on false. New Aeroplane stays one click away; the story starter, a career and NEWPLANE-LATE still keep it shut as before. ?newplane=1 asks for the Cub as ?firstcub=1 does. A plane list silent for 8 s (a stalled fetch) counts as no Cub: the chooser opens, and a late list stands no Cub under it (Assist).
 - GATE NEWPLANE 5 (new): both blocks lifted from the source and run on stubs. A first visit and a rig with ?newplane=1: the Cub, the chooser closed; no row 1 in the list, or a list that never answers: the chooser opens. On master 28eb53644 the first two are red (the Cub and the chooser both; the rig neither Cub nor closed chooser).
+
+## WS-556: THE GARAGE CLICK ANSWERS WHAT IS DRAWN WHERE YOU CLICK (23 Dec 2026, * Planes · fleet fixes; on master 8dec759d6)
+
+- The user, 23 Dec, on the retractable wheels: "wherever you click/select, you select the retractable wheels. Their mouse hit target is far too large, and even seem to ignore elements in front".
+- CAUSE: the wheel wells' dashed outline (edWellGhost, gear layer: LineSegments drawn with the depth test off, the fold fit outline) was in the click's ray. three's Line test takes params.Line.threshold, 1 m by default, so it answered a click up to a metre off it, and its hit distance (the ray's point nearest the line) came before the skin: a click on empty space, on the wing or on the cowl selected the gear.
+- FIX (app.js pickAt, _cage_gear.js): the click answers what is drawn where you click - the first visible Mesh along the ray, the highlight excepted; outline overlays (lines, points) no longer answer a click.
+- PROBE (tools/perf/pick_probe.js, the garage's view in node, 48 x 28 cells, the page's own pickAt), the fix vs master:
+  card | the gear answers on EMPTY space | the gear answers THROUGH a surface in front | cells answered
+  DC-3 | 0 vs 15 | 0 vs 10 | 111 vs 126
+  Super Petrel | 0 vs 32 | 0 vs 16 | 33 vs 65
+  LS4 | 0 vs 13 | 0 vs 4 | 18 vs 31
+  Cub (no wells) | 0 vs 0 | 0 vs 0 | 38 vs 38
+  Every cell master answered beyond the fix's count was empty space claimed by the outline; the fix answers no part on empty space anywhere.
+- GATE ROW (GATE INSTANT's file, so GATE INSTANTREL's DC-3 and Super Petrel carry it): "pick:" right after the boot - the page's pickAt over a 32 x 18 grid; the gear answering on empty space or through a surface in front is red. A card with no drawn gear part says "not judged". It rides the page that gate already boots (a few hundred rays, no build), so it costs no new boot.
+- GATES on the fix (worker, 8e52e7504): UISMOKE, GARAGEBUGS, GEAR, COMMITHYGIENE PASS; BUILT red only on the worker's uncommitted build (readies are sources only).

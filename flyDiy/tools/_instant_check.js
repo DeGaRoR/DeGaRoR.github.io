@@ -81,6 +81,44 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     const noseSettled = () => P.until(() => !(W.TANK_NOSE_PENDING && W.TANK_NOSE_PENDING()), 60000);
     const hash = () => { try { return crypto.createHash('sha1').update(JSON.stringify(W.CAGE_JOIN.export())).digest('hex').slice(0, 16); } catch (e) { return 'ERR ' + e.message; } };
     log('== ' + bk + '  boot spec ' + hash() + '  chain ' + (W.CAGE_CHAIN ? (W.CAGE_CHAIN.ok ? 'ok' : 'NOT OK: ' + W.CAGE_CHAIN.why) + ', ' + W.CAGE_CHAIN.layers.length + ' layers' : 'absent'));
+    // WS-556 (the user, 23 Dec: "wherever you click/select, you select the retractable wheels ... even seem to ignore
+    // elements in front"): THE GARAGE CLICK ANSWERS WHAT IS DRAWN WHERE YOU CLICK. The page's own pick (app.js pickAt) over a
+    // 32 x 18 grid of the garage's view: a click that answers the gear where the ray meets no drawn surface, or where the first
+    // drawn surface is not the gear's, is red. On master the wells' dashed outline (edWellGhost, three's 1 m line threshold,
+    // drawn through the skin) answered 15 + 10 of tools/perf/pick_probe.js's 48 x 28 cells on the DC-3. A card without a
+    // drawn gear part is not judged. (The same page this gate boots: a few hundred rays, no build.)
+    try {
+      const FPR = W.FLIGHT_PROBE, T3 = W.THREE;
+      const cam = FPR && (typeof FPR.camera === 'function' ? FPR.camera() : FPR.camera), G = FPR && FPR.garage && FPR.garage();
+      let stand = null; if (G && G.scene) G.scene.traverse(o => { if (!stand && /^cageLayer:/.test(o.name || '')) stand = o.parent; });
+      const cv = [...D.querySelectorAll('canvas')].map(c => [c, c.getBoundingClientRect()]).find(x => x[1].width > 0);
+      const chainOf = o => { let p = o, name = '', layer = ''; while (p && p !== stand) { const n = p.name || ''; if (/^cageLayer:/.test(n)) layer = n.slice(10); else if (!name && n) name = n; p = p.parent; } return { name, layer }; };
+      const GEARN = /^ed(Leg|Wheel|Strut|Door|Well|Lv|Brace|Act)/, gearObj = o => { const c = chainOf(o); return /gear/i.test(c.layer) || GEARN.test(c.name); };
+      const shown = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+      let gearDrawn = false; if (stand) stand.traverse(o => { if (!gearDrawn && o.isMesh && shown(o) && GEARN.test(o.name || '')) gearDrawn = true; });
+      if (!FPR || !FPR.pickAt || !cam || !stand || !cv || !T3) log('pick: not judged (no garage pick on this page)');
+      else if (!gearDrawn) log('pick: not judged (no drawn gear part)');
+      else {
+        cam.updateMatrixWorld(true); stand.updateMatrixWorld(true);
+        const rc = new T3.Raycaster(), ndc = new T3.Vector2(), r = cv[1], GX = 32, GY = 18;
+        let ans = 0, gear = 0, onEmpty = 0, through = 0; const ex = [];
+        for (let j = 0; j < GY; j++) for (let i = 0; i < GX; i++) {
+          ndc.set(-1 + (2 * i + 1) / GX, 1 - (2 * j + 1) / GY);
+          const a = FPR.pickAt(r.left + (ndc.x + 1) / 2 * r.width, r.top + (1 - ndc.y) / 2 * r.height);
+          if (!a || !(a.layer || a.section)) continue;
+          ans++;
+          if (!(a.layer && /gear/i.test(a.layer) || GEARN.test(a.name || ''))) continue;
+          gear++;
+          rc.setFromCamera(ndc, cam);
+          const m = rc.intersectObject(stand, true).filter(h => h.object.isMesh && shown(h.object) && !(h.object.userData && h.object.userData.edHi));
+          if (!m.length) onEmpty++; else if (!gearObj(m[0].object)) through++; else continue;
+          if (ex.length < 3) ex.push('[' + ndc.x.toFixed(2) + ',' + ndc.y.toFixed(2) + '] ' + a.layer + '/' + a.name + ' over ' + (m.length ? chainOf(m[0].object).layer + '/' + chainOf(m[0].object).name : 'nothing'));
+        }
+        const okP = !onEmpty && !through;
+        log('pick: ' + (okP ? 'ok' : 'RED') + ' - ' + GX + 'x' + GY + ' cells, ' + ans + ' answered, the gear ' + gear + ': on empty space ' + onEmpty + ', through a surface in front ' + through + (ex.length ? '  e.g. ' + ex.join('; ') : ''));
+        if (!okP) bad++;
+      }
+    } catch (e) { log('pick: not judged (' + e.message + ')'); }
     // FLOAT-CG (GPS-STALL, 3 Nov): a floatplane's station after the load - GATE JOINPARITY's float row (gear.floats x/y),
     // the CG the step stood on (CAGE_FLOAT.cgM) and the one last published (FLYDIY_CG_MODEL)
     try { const g = (W.CAGE_JOIN.export() || {}).gear, f = g && g.type === 'floats' && g.floats, r5 = v => v == null ? '-' : (+v).toFixed(5);
