@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T13:24:56Z (UTC)
+- updated: 2026-12-23T13:25:59Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: rds-slope (* Pilot (A0 Assist's reds-2 red: the Jodel w4 student capsize; corrected ref a3c909198 = claude/a0-reds-2-slope tip, not 7d9b46760); ref a3c909198)
-- last progress: 2026-12-23T13:24:56Z rds-slope: batch 1 starts
+- running: rds-slope (* Pilot, for A0 reds-2; a3c909198; local build; alone)
+- last progress: 2026-12-23T13:25:59Z a0-cut4-3 DONE: FARSLOTS NO VERDICT (throws on cut 4, base PASS); the other 10 reds same as the base
 
 ## Queue (in order)
-RUNNING ALONE (one lane): a0-cut4-3 (* A0 Assist; 4320f7a86; built), from 07:02Z.
+RUNNING ALONE (one lane): rds-slope (* Pilot; a3c909198 [build]), from 13:2xZ.
 NEXT (one lane each, here): a0-cut4-3 (RUNNING); then rds-slope (* Pilot, for A0 reds-2; a3c909198 [build]; WS109 then RADIALDIV,TAILWHEEL; TAXI is not a gate); then a0-cut4-1 ONLY IF its branch does not exist by then. ON HELPERS: a0-cut4-1 offered to 6e at 10:4xZ (6e finished a0-cut3-3). WITHDRAWN: a0-rt-fix-4, ws522-b. WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
 (SUPERSEDED by the order above, 02:2xZ) ORDER DECIDED (11:5xZ): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
@@ -53,6 +53,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - a0-cut4-2 (* A0 Assist, cut 4; WORKER-6; 4320f7a86, HEAD checked; ALONE): DONE 07:02Z. PASS 99 / FAIL 14 / NO VERDICT 0 / SKIPPED 10 (browser 4, timing 6: HITBOX among them; its extra lone run DECLINED, timing) of 123. Red: STORYPACK, DESIGNSIM, MICRO, REALBAND, DMGDAMP, PREMRASTER, FRAMECOST, TERRAINMATCH, DMGCLUSTERS, LINEUP, DMGSCAR, RADIALDIV, ALTIPORT, TAXICLEAR (the same 14 as cut3-2). ALL 14 ALSO FAIL on the base 8dec759d6. Rows not word for word, each the same check with other numbers: REALBAND 1 (dc3r core hash); PREMRASTER 1 (p99 2.35/p99.9 9.4 mm against the base's 3.07/23.3: smaller); TERRAINMATCH 4 (HOME stand/taxi: the pavement 3.13-3.37 M against the base's 3.43-3.68 M: smaller). Nothing new -> claude/ci-results-a0-cut4-2
 - a0-cut3-3 (* A0 Assist, cut 3; helper 6e; 1bcac9b09, HEAD checked; restarted from L01 at 01:17Z after 6e's worker restart): DONE 10:17Z. PASS 102 / FAIL 10 / NO VERDICT 0 / SKIPPED 11 (browser 5, timing 6) of 123. Red: OBSTACLE, DMGSETTLE, DMGWALL, PREMCOOK, SKISARDENT, TREECRASH, ROUNDTRIP, PILOTMATRIX, INSTANT, OPENORDER; ALL 10 ALSO FAIL on the base 8dec759d6 with the same rows, except OPENORDER 1 row: '104 Lazair ... drawn 4 differ' against the base's 'drawn 2 differ' (slightly worse). PILOTMATRIX and INSTANT: the row parser reads none of their rows (0/0); their gate lines are FAIL on both sides -> claude/ci-results-a0-cut3-3 (7663517c3)
 - a0-cut4-3: DONE a0-cut4-3 on 4320f7a86: PASS 101 / FAIL 10 / NO VERDICT 1 / SKIPPED 11 (browser 5, timing 6) of 123; red: FARSLOTS,OBSTACLE,DMGSETTLE,DMGWALL,PREMCOOK,SKISARDENT,TREECRASH,ROUNDTRIP,PILOTMATRIX,INSTANT,OPENORDER; rows NOT word for word on the base 8dec759d6: PREMCOOK (1) -> claude/ci-results-a0-cut4-3
+- a0-cut4-3 (* A0 Assist, cut 4; WORKER-6; 4320f7a86, HEAD checked; ALONE): DONE 13:23Z. PASS 101 / FAIL 10 / NO VERDICT 1 / SKIPPED 11 (browser 5, timing 6) of 123. NEW on cut 4: FARSLOTS NO VERDICT, twice (THROW: 'ReferenceError: FSHARE is not defined' in _farslots_check.js's eval of buildQuadSlots; FSHARE is new in cut 4, render_world.js:3801), base 8dec759d6 PASS (run fresh); see ci/a0-cut4-3/NOTE-FARSLOTS.txt. Red: OBSTACLE, DMGSETTLE, DMGWALL, PREMCOOK, SKISARDENT, TREECRASH, ROUNDTRIP, PILOTMATRIX, INSTANT, OPENORDER (the same 10 as cut3-3); ALL also FAIL on the base with the same rows, except PREMCOOK's 1 row: p99.9 3.5 mm against the base's 3.6 (the same check). OPENORDER's rows are now the same as the base word for word (cut 3's Lazair 4-against-2 difference is gone) -> claude/ci-results-a0-cut4-3
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
