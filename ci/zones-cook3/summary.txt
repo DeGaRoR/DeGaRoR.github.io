@@ -1,0 +1,44 @@
+DONE zones-cook3 (* World, under A0): re-cook 2118d5d1320675056960747f545d99be5155a20c on world/zones (was 3bd1970c8e9285e26e6511eb2109f5340b2d79cf)
+ref 3bd1970c8e9285e26e6511eb2109f5340b2d79cf (world/zones), HEAD checked; world/zones on origin was 3bd1970c8e9285e26e6511eb2109f5340b2d79cf at start
+build: exit 0, wall 4 s (node tools/build.js)
+premises_cook: exit 0, wall 412 s (node tools/premises_cook.js --island jolene)
+city_cook: exit 0, wall 19 s (node tools/city_cook.js)
+re-cook commit 2118d5d1320675056960747f545d99be5155a20c (parent 3bd1970c8e9285e26e6511eb2109f5340b2d79cf)
+pushed world/zones 3bd1970c8e9285e26e6511eb2109f5340b2d79cf -> 2118d5d1320675056960747f545d99be5155a20c (fast-forward, no force)
+gates: exit 1, wall 649 s (124 = cut at 3600 s), on the re-cook tree (built, uncommitted built files)
+end 2026-12-23T14:48:47Z
+
+premises dress site errors:
+  premises dress site:s36/i1 Cannot read properties of null (reading '0')
+  premises dress site:s41/i1 Cannot read properties of null (reading '0')
+  premises dress site:s54/i1 Cannot read properties of null (reading '0')
+  premises dress site:s56/i1 Cannot read properties of null (reading '0')
+  premises dress site:s57/i1 Cannot read properties of null (reading '0')
+  premises dress site:s58/i1 Cannot read properties of null (reading '0')
+  premises dress site:s67/i1 Cannot read properties of null (reading '0')
+  premises dress site:s68/i1 Cannot read properties of null (reading '0')
+  premises dress site:s83/i1 Cannot read properties of null (reading '0')
+  premises dress site:s36/i1 Cannot read properties of null (reading '0')
+  premises dress site:s41/i1 Cannot read properties of null (reading '0')
+  premises dress site:s54/i1 Cannot read properties of null (reading '0')
+  premises dress site:s56/i1 Cannot read properties of null (reading '0')
+  premises dress site:s57/i1 Cannot read properties of null (reading '0')
+  premises dress site:s58/i1 Cannot read properties of null (reading '0')
+  premises dress site:s67/i1 Cannot read properties of null (reading '0')
+  premises dress site:s68/i1 Cannot read properties of null (reading '0')
+  premises dress site:s83/i1 Cannot read properties of null (reading '0')
+  (18 lines)
+
+GATE lines:
+GATE PREMISES: PASS
+GATE ZONES: PASS
+GATE PREMCOOK: FAIL
+GATE CITYCOOK: PASS
+
+FAIL rows (word for word):
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+
+re-cook commit's stat:
+ flyDiy/src/core/city_packs.json                       |   4 ++--
+ flyDiy/src/core/premises_packs.json                   |  16 ++++++++--------
+ 4 files changed, 10 insertions(+), 10 deletions(-)

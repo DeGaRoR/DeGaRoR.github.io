@@ -1,0 +1,8 @@
+ref 3bd1970c8e9285e26e6511eb2109f5340b2d79cf (world/zones), HEAD checked; world/zones on origin was 3bd1970c8e9285e26e6511eb2109f5340b2d79cf at start
+build: exit 0, wall 4 s (node tools/build.js)
+premises_cook: exit 0, wall 412 s (node tools/premises_cook.js --island jolene)
+city_cook: exit 0, wall 19 s (node tools/city_cook.js)
+re-cook commit 2118d5d1320675056960747f545d99be5155a20c (parent 3bd1970c8e9285e26e6511eb2109f5340b2d79cf)
+pushed world/zones 3bd1970c8e9285e26e6511eb2109f5340b2d79cf -> 2118d5d1320675056960747f545d99be5155a20c (fast-forward, no force)
+gates: exit 1, wall 649 s (124 = cut at 3600 s), on the re-cook tree (built, uncommitted built files)
+end 2026-12-23T14:48:47Z
