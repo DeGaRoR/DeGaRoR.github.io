@@ -20,3 +20,6 @@ PASS 1 the marker and the keys agree (host 'sim:same' [path,taxi], view 'sim:sam
 PASS selftest: a path changed in place is caught (1308 snapshots differ)
 GATE SNAPSAME SELFTEST: PASS
 ##### step 4 exit 0 (02:36:03)
+##### step 5: cd flyDiy && node tools/perf/phys2_ident.js /tmp/coreA.js /tmp/hostA.js (02:36:05)
+IDENT TRACE cub    2512 chars
+IDENT HOST  cub    A HASH 7f7bdb5c phase DOWNWIND cg -1534.255900,302.681495,555.151475 | B HASH 7f7bdb5c phase DOWNWIND cg -1534.255900,302.681495,555.151475
