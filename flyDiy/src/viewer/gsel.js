@@ -8,7 +8,9 @@
 // groups as headers, a disabled option greyed with its title under it, the chosen one marked - and picking writes .value and
 // fires 'change' as the browser would. Keyboard: Enter / Space / Alt+Down open it; Up / Down / Home / End / PageUp / PageDown
 // move, a letter jumps, Enter picks, Escape or Tab shuts. Read fresh at each open: a refill (FLYDIY_DEST_REFILL) needs nothing.
-// GSEL.attach(sel) once per select; GSEL.attachAll(root) every .fsel under root; GSEL.close().
+// EVERY single-choice <select> of the page (A0 23 Dec, the user's 'robust everywhere': the flyouts' .fsel, the roll-out's pilot
+// pickers, the editor's rows, the engine models, the reference planes, the dev panel) - one with data-native keeps the browser's.
+// GSEL.attach(sel) once per select; GSEL.attachAll(root) every select under root; GSEL.close().
 // ---------------------------------------------------------------------------
 (function () {
   'use strict';
@@ -23,10 +25,12 @@
     try { c.el.remove(); } catch (e) {}
     document.removeEventListener('pointerdown', outside, true);
     window.removeEventListener('resize', onResize);
+    document.removeEventListener('scroll', onScroll, true);
     if (focus) try { c.sel.focus({ preventScroll: true }); } catch (e) {}
   }
   function outside(e) { if (cur && !cur.el.contains(e.target) && e.target !== cur.sel) close(false); }
   function onResize() { close(false); }
+  function onScroll(e) { if (cur && !(e.target && e.target.nodeType === 1 && cur.el.contains(e.target))) close(false); }   // (a panel scrolled under it: the list would float off its box)
 
   function pick(i) {
     if (!cur) return;
@@ -84,10 +88,11 @@
     el.addEventListener('pointermove', e => { const n = e.target.closest('.gsO'); if (n && !n.classList.contains('dis') && +n.dataset.i !== cur.hi) mark(+n.dataset.i, false); });
     document.addEventListener('pointerdown', outside, true);
     window.addEventListener('resize', onResize);
+    document.addEventListener('scroll', onScroll, true);
   }
 
   function attach(sel) {
-    if (!sel || sel.__gsel || sel.multiple || (sel.size || 0) > 1) return;
+    if (!sel || sel.__gsel || sel.multiple || (sel.size || 0) > 1 || (sel.dataset && sel.dataset.native != null)) return;
     sel.__gsel = true;
     // a mouse or pen press: ours instead of the browser's list (a touch keeps the system's sheet)
     sel.addEventListener('mousedown', e => {
@@ -121,14 +126,14 @@
     });
     sel.addEventListener('blur', () => { if (cur && cur.sel === sel) setTimeout(() => { if (cur && cur.sel === sel && document.activeElement !== sel) close(false); }, 0); });
   }
-  function attachAll(root) { (root || document).querySelectorAll('select.fsel').forEach(attach); }
+  function attachAll(root) { (root || document).querySelectorAll('select').forEach(attach); }
 
   window.GSEL = { attach, attachAll, close, isOpen: () => !!cur };
-  // every .fsel the page has now and every one built later (the flyouts build theirs on open)
+  // every select the page has now and every one built later (the flyouts and the editor build theirs as they open)
   const boot = () => {
     attachAll(document);
     try {
-      new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) { if (n.nodeType !== 1) continue; if (n.matches && n.matches('select.fsel')) attach(n); else if (n.querySelectorAll) attachAll(n); } })
+      new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) { if (n.nodeType !== 1) continue; if (n.tagName === 'SELECT') attach(n); else if (n.querySelectorAll) attachAll(n); } })
         .observe(document.body, { childList: true, subtree: true });
     } catch (e) {}
   };
