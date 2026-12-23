@@ -1,0 +1,10 @@
+SHA 32071e345c6ab6e3edd9b22c8ff2e3706e8b9fba
+HEAD check: 32071e345c6ab6e3edd9b22c8ff2e3706e8b9fba
+UTC start: 2026-12-23T13:01:15Z
+UTC end: (running)
+nproc: 4
+               total        used        free      shared  buff/cache   available
+Mem:              15           1           4           0          10          14
+Swap:              0           0           0
+node: v22.24.0
+command: cd <worktree> && nohup env OUT=ci/reds-ws576-1 bash ci/reds-ws576/run.sh > ../ws576_outer.log 2>&1 &

@@ -1,0 +1,16 @@
+RUNNING
+== design verdicts
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: PASS
+== game verdicts
+NO VERDICT (no GATE line yet)
+== design FAIL rows
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+== game FAIL rows
+== run.txt
+HEAD 32071e345c6ab6e3edd9b22c8ff2e3706e8b9fba
+design exit 1
