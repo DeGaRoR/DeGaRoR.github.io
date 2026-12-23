@@ -1,0 +1,47 @@
+top-level keys: card ['builds', 'cards', 'master', 'note'] / master ['builds', 'cards', 'master', 'note']
+  top-level master DIFFERS | card: "3d8aa5d11" | master: "8dec759d6"
+  top-level note DIFFERS | card: "G2821 GATE STOL section 1: every card (the JOINED bake, tools/_bake_joined.js) and the four validated builds as master 3d8aa5d11 built, flew and drew them, WITHOUT the STOL wing (tools/_stol_samebits.js --capture; tools/_stol_fp.js: def = sha1 of nodes/beams/strips/params, fly = 4 s of free flight, | master: "G2821 GATE STOL section 1: every card (the JOINED bake, tools/_bake_joined.js) and the four validated builds as master 8dec759d6 built, flew and drew them, WITHOUT the STOL wing (tools/_stol_samebits.js --capture; tools/_stol_fp.js: def = sha1 of nodes/beams/strips/params, fly = 4 s of free flight,
+card  archaeopteryx  DIFFERS   /fly
+card  beaver         identical 
+card  c172           DIFFERS   /fly
+card  camel          identical 
+card  caravan        DIFFERS   /fly
+card  chinook        identical 
+card  cub            identical 
+card  da62           DIFFERS   /fly
+card  etrainer       DIFFERS   /fly
+card  floatplane     identical 
+card  fourEngine     DIFFERS   /fly
+card  jodel          identical 
+card  ls4            identical 
+card  motorglider    identical 
+card  mw5            DIFFERS   /fly
+card  p38            DIFFERS   /fly
+card  pietenpol      identical 
+card  pittsAlike     identical 
+card  pushPull       DIFFERS   /fly
+card  pusherPod      DIFFERS   /fly
+card  radial         identical 
+card  roadster       DIFFERS   /fly
+card  rv             DIFFERS   /fly
+card  savannah       identical 
+card  sesqui         identical 
+card  skymaster      DIFFERS   /fly
+card  spitfire       identical 
+card  stearman       identical 
+card  tigermoth      identical 
+card  trimotor       DIFFERS   /fly
+card  ttail          DIFFERS   /fly
+card  twinBush       DIFFERS   /fly
+card  ul1            identical 
+card  vtail          DIFFERS   /fly
+build cub            identical 
+build floats         identical 
+build jodel          identical 
+build metal          DIFFERS   /fly, /lap/hash, /lap/liftRun
+build rufus          identical 
+build twinFloats     identical 
+records 40 identical 22 differing 18
+fields other than /fly differing: ['/lap/hash', '/lap/liftRun']
+nosestol moved 18 ; the same set as differing here: True
+  in differing, not moved: [] ; moved, not differing: []

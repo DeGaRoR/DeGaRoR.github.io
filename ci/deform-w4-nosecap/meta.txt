@@ -1,0 +1,35 @@
+job: deform-w4-nosecap (for * Deform), node only
+card: claude/deform-noseleg-wip 3d8aa5d11c7a9be5cc2d837dafd090ed7e1622cc
+  built tree: git worktree add --detach /workspace/nc_card <sha>; rev-parse 3d8aa5d11c7a9be5cc2d837dafd090ed7e1622cc; from flyDiy/: node tools/build.js exit 0 UTC 2026-12-23T00:08:59Z -> 2026-12-23T00:09:02Z (not committed)
+  scratch copy: git worktree add --detach /workspace/nc_scratch <same sha>; rev-parse 3d8aa5d11c7a9be5cc2d837dafd090ed7e1622cc
+THE CAPTURE (as sent), from the scratch copy's flyDiy/:
+  node tools/_stol_samebits.js --root=/workspace/nc_card/flyDiy --capture > capture.log 2>&1   exit 0 UTC 2026-12-23T00:09:02Z -> 2026-12-23T00:23:34Z
+  -> the scratch copy's tools/fixtures/stol_baseline.json.gz = stol_baseline_card.json.gz (laps included: no --no-lap, as the header's command)
+master's fixture: git show 8dec759d69ab53a0ca2d5745bd10ef3e4429c302:flyDiy/tools/fixtures/stol_baseline.json.gz > stol_baseline_master.json.gz
+compare: python3 -I compare_fixtures.py stol_baseline_card.json.gz stol_baseline_master.json.gz <nosestol's compare.json> > compare.txt
+EXTRA 1, a CONTROL (not asked; added because compare.txt showed 35 records differing): the same capture with master as the root:
+  scratch copy git worktree add --detach /workspace/nc_mscratch 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (rev-parse 8dec759d69ab53a0ca2d5745bd10ef3e4429c302); root /workspace/ns_master/flyDiy
+  (master 8dec759d6, rev-parse 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, built with node tools/build.js exit 0 earlier in this session, not committed), from nc_mscratch/flyDiy/:
+  node tools/_stol_samebits.js --root=/workspace/ns_master/flyDiy --capture > capture_master_control.log 2>&1   exit 0 UTC 2026-12-23T00:24:25Z -> 2026-12-23T00:37:11Z
+  -> stol_baseline_master_recapture.json.gz; compare_control.txt (card capture vs master capture), compare_drift.txt (master capture vs master's committed fixture)
+EXTRA 2 (not asked): minimal_repin.py writes stol_baseline_minimal_repin.json.gz = master's committed fixture with ONLY the 18 moved records'
+  `fly` replaced by the card's fpFly from the stored spec (deform-w4-nosestol's probe_card.json, claude/ci-results-deform-w4-nosestol). Checked in the
+  card scratch copy (built: node tools/build.js exit 0), the file copied over its tools/fixtures/stol_baseline.json.gz:
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=STOL > stol_minimal_repin.log 2>&1   exit 0 UTC 2026-12-23T00:37:51Z -> 2026-12-23T00:44:34Z
+git status --porcelain after: card tree:
+   M flyDiy/dev.html
+   M flyDiy/index.html
+   M flyDiy/sw.js
+   M flyDiy/tools/flight_core.js
+   M flyDiy/version.json
+  card scratch copy (the capture's fixture, then the minimal re-pin over it, and the build):
+   M flyDiy/dev.html
+   M flyDiy/index.html
+   M flyDiy/sw.js
+   M flyDiy/tools/fixtures/stol_baseline.json.gz
+   M flyDiy/tools/flight_core.js
+   M flyDiy/version.json
+  master root (ns_master): (empty); master scratch copy:
+   M flyDiy/tools/fixtures/stol_baseline.json.gz
+  Nothing committed in any of them.
+nproc: 4   node -v: v22.24.0

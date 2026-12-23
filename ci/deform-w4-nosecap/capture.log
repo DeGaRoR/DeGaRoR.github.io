@@ -1,0 +1,7 @@
+cub        def ebd6cf7a3036bb4e fly e1acfadba1a65a95 draw f2c003f9d86628a7 check 6e1a2a4da24292ad (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m) lap a04a2213652614af (completed, 362.88 s, 10 phases, lift-off 105.49 m, landing 93.00 m)  [69 s]
+jodel      def 404708ef5a499d82 fly 847a53bed74048e7 draw 4a1369f452f3d2ce check e5ae54c33a1258a9 (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m) lap b9e80543407ca2ab (completed, 389.00 s, 10 phases, lift-off 178.24 m, landing 145.00 m)  [124 s]
+metal      def a47b7f25ae809033 fly bf29b3106c270415 draw 2c9cba40a0131d22 check 5d19a0ca722b0378 (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m) lap 1b0bba5281d9e02a (completed, 371.75 s, 10 phases, lift-off 296.33 m, landing 215.00 m)  [145 s]
+floats     def f9b0ade527b1eff2 fly 5141aff487a354a8 draw 71bb05f79ba74fda check 87b77ea6a4a017cf (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m) lap c589b66743d7f420 (completed, 380.42 s, 10 phases, lift-off 354.53 m, landing 350.00 m)  [173 s]
+twinFloats def 9b6c981895179aef fly cd73903733a6bf9e draw 1880365b3ef37ace check 2337a7e874026014 (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m) lap f732aa2d2be8d01b (completed, 354.30 s, 10 phases, lift-off 75.50 m, landing 115.00 m)  [130 s]
+rufus      def 7d2cd19220514df1 fly 66ae7256b5481968 draw ab36ace81d9ad718 check aad9214858361149 (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m) lap 49e8948aa2f0fd12 (completed, 327.92 s, 10 phases, lift-off 61.40 m, landing 62.00 m)  [73 s]
+captured 34 cards + 6 builds from /workspace/nc_card/flyDiy (3d8aa5d11) -> tools/fixtures/stol_baseline.json.gz

@@ -1,0 +1,27 @@
+DONE deform-w4-nosecap on 3d8aa5d11: 40 records; identical 5, differing 35 (= nosestol's 18: no); fields other than the 4-s hash differing: def, draw, the stored spec (26 cards), lap (4 builds) - all of it drift of master's committed fixture (captured on 1a223f427): against a capture of master 8dec759d6 made the same way, identical 22, differing 18 (= nosestol's 18: yes), other fields: metal's lap hash and lap liftRun only
+
+1. AS ASKED: the card capture (stol_baseline_card.json.gz) vs master's committed fixture (stol_baseline_master.json.gz), compare.txt.
+   identical 5: cards floatplane, spitfire, ul1; builds rufus, twinFloats. differing 35, of which 17 are NOT among nosestol's 18:
+   builds cub, floats, jodel (lap only: /lap/hash; floats also /lap/ldgRun, /lap/t), cards beaver camel chinook cub jodel ls4 motorglider
+   pietenpol pittsAlike radial savannah sesqui stearman tigermoth. Fields other than /fly that differ somewhere: /def, /draw, /lap/*, and
+   /spec/... (cage rows only master's fixture has - boomRound, boomRoundAt, cw_deckFall, cw_deckLevel, cw_keelLevel, finVentralLand,
+   frLeanCap ...; fin / rudder / tail dimensions on radial, rv, motorglider, twinBush, beaver; chinook's cabin; archaeopteryx's hang
+   points and positions; the full list per record is in compare.txt). Of nosestol's 18, only mw5, pushPull, pusherPod, roadster, skymaster
+   differ in /fly alone; the other 13 carry spec drift too (and archaeopteryx, caravan, da62, rv, twinBush def / draw drift).
+   Top level: `master` 3d8aa5d11 vs 1a223f427 and the `note` (it names the root) differ, as any capture's do.
+
+2. WHY (EXTRA, a control): the same capture with master 8dec759d6 as the root (stol_baseline_master_recapture.json.gz):
+   card capture vs master capture (compare_control.txt): identical 22, differing 18 = exactly nosestol's 18 (17 cards: c172 caravan rv
+   roadster pusherPod etrainer ttail vtail mw5 archaeopteryx da62 twinBush skymaster p38 pushPull trimotor fourEngine; build metal).
+   The 17 cards differ in /fly ONLY. metal differs in /fly, /lap/hash and /lap/liftRun (its whole circuit: lift-off run), nothing else.
+   Every taildragger and float record is identical.
+   master capture vs master's committed fixture (compare_drift.txt): identical 11, differing 29 - the committed fixture is older than
+   today's join and bake (re-joined specs differ on 26 cards; def / fly / draw on 11 of them; the cub, jodel and floats laps). GATE STOL
+   still passes on master because section 1 rebuilds every record from its STORED spec. So a full --capture on the card rewrites 35
+   records, not 18.
+
+3. A RE-PIN OF ONLY THE 18 (EXTRA): stol_baseline_minimal_repin.json.gz = master's committed fixture with only the 18 records' `fly`
+   replaced by the card's fpFly computed from the stored spec (minimal_repin.py; values from deform-w4-nosestol's probe; the metal
+   build's new fly bf29b3106c270415 is also the card capture's). Every other byte of every record is master's (the builds' laps too:
+   section 1 does not read them). On the card scratch copy, built, with this file as tools/fixtures/stol_baseline.json.gz:
+   GATE STOL: PASS (stol_minimal_repin.log).
