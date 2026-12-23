@@ -1,5 +1,13 @@
 RUNNING size-a: batch 1 of 2 since 2026-12-23T20:53:11Z
-G1 (not run yet)
+G1 exit 1: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=SIZEBAR,UISMOKE,INPUT,SAILPLANE,ARCHETYPES
+   GATE INPUT: PASS
+   GATE SAILPLANE: PASS
+   GATE SIZEBAR: PASS
+   GATE UISMOKE: PASS
+   GATE ARCHETYPES: PASS
+   GATE ARCHETYPES: PASS
+   GATE ARCHETYPES: FAIL (3)
+   GATE ARCHETYPES: FAIL (1)
 G2 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^GATE |^D |^deform (HEAD|side exit))
 files: deform/ (0 files, from /workspace/worker6/size-a-deform)
