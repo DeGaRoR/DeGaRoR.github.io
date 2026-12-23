@@ -1,1 +1,19 @@
 cmd (from flyDiy/): GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STRIPWORKER,PAVEXACT,ROUNDTRIP,FRAMECOST,TAKEOFF,LINEUP
+[run_gates] 0/6 jobs done · running ROUNDTRIP 30 s, STRIPWORKER 30 s
+[run_gates] 0/6 jobs done · running ROUNDTRIP 60 s, STRIPWORKER 60 s
+[run_gates] 0/6 jobs done · running ROUNDTRIP 90 s, STRIPWORKER 90 s
+[run_gates] 0/6 jobs done · running ROUNDTRIP 120 s, STRIPWORKER 120 s
+[run_gates] 0/6 jobs done · running ROUNDTRIP 150 s, STRIPWORKER 150 s
+[run_gates] 0/6 jobs done · running ROUNDTRIP 180 s, STRIPWORKER 180 s
+[run_gates] 0/6 jobs done · running ROUNDTRIP 210 s, STRIPWORKER 210 s
+[run_gates] 0/6 jobs done · running ROUNDTRIP 240 s, STRIPWORKER 240 s
+[run_gates] 0/6 jobs done · running ROUNDTRIP 270 s, STRIPWORKER 270 s
+[run_gates] 0/6 jobs done · running ROUNDTRIP 300 s, STRIPWORKER 300 s
+[run_gates] 0/6 jobs done · running ROUNDTRIP 330 s, STRIPWORKER 330 s
+[run_gates] 0/6 jobs done · running ROUNDTRIP 360 s, STRIPWORKER 360 s
+[run_gates] 0/6 jobs done · running ROUNDTRIP 390 s, STRIPWORKER 390 s
+[run_gates] 0/6 jobs done · running ROUNDTRIP 420 s, STRIPWORKER 420 s
+[run_gates] 0/6 jobs done · running ROUNDTRIP 450 s, STRIPWORKER 450 s
+[run_gates] 0/6 jobs done · running ROUNDTRIP 480 s, STRIPWORKER 480 s
+[run_gates] 0/6 jobs done · running ROUNDTRIP 511 s, STRIPWORKER 511 s
+[run_gates] 0/6 jobs done · running ROUNDTRIP 541 s, STRIPWORKER 541 s

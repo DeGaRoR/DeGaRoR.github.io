@@ -1,0 +1,30 @@
+IN PROGRESS — JOB heatnet-10m part C (LANDING), ref 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master, built). 3 PASS, 4 FAIL, 7 PENDING.
+Verdict = each gate's / shard's own GATE line. THROW, kill or missing = NO VERDICT; ETIMEDOUT = CUT. Gate timeout 10800 s (runner copy).
+
+line | gate/shard       | verdict | its own GATE line
+----------------------------------------------------------------------------------------------------
+C1   | DESTTO/0 of 3    | PASS | GATE DESTTO: PASS
+C1   | DESTTO/1 of 3    | FAIL | GATE DESTTO: FAIL
+C1   | DESTTO/2 of 3    | PASS | GATE DESTTO: PASS
+C1   | TREECRASH/0 of 3 | PASS | GATE TREECRASH: PASS
+C1   | TREECRASH/1 of 3 | FAIL | GATE TREECRASH: FAIL
+C1   | TREECRASH/2 of 3 | FAIL | GATE TREECRASH: FAIL
+C1   | TAILWHEEL        | FAIL | GATE TAILWHEEL: FAIL (1)
+C2   | DMGGEAR          | PENDING | (waiting)
+C2   | DMGCLUSTERS      | PENDING | (waiting)
+C2   | DMGSETTLE        | PENDING | (waiting)
+C3   | DMGWALL          | PENDING | (waiting)
+C3   | DMGDAMP          | PENDING | (waiting)
+C3   | DMGTYRE          | PENDING | (waiting)
+C3   | DMGSCAR          | PENDING | (waiting)
+
+==== FAIL rows, word for word ====
+-- C1 DESTTO/1 of 3 --
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+-- C1 TREECRASH/1 of 3 --
+  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+  FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+-- C1 TREECRASH/2 of 3 --
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+-- C1 TAILWHEEL --
+  FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)

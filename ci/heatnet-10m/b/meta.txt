@@ -2,6 +2,8 @@ heatnet-10m part B: 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master, built as c
 HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e status-clean-lines 0 START 2026-12-23T19:19:29Z
 copy rc=0
 line B1 START 2026-12-23T19:19:29Z
+line B1 rc=1 END 2026-12-23T20:17:34Z
+line B2 START 2026-12-23T20:17:34Z
 nproc: 4
 node: v22.24.0
 commands (flyDiy/ of a new worktree):
