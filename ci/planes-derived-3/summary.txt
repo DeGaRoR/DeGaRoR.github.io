@@ -1,0 +1,75 @@
+DONE planes-derived-3 on 9d6fcd80b: PASS 8 / FAIL 4 / NO VERDICT 0 (of 12)
+
+run_gates exit code: 1
+
+DERIVED: PASS  (18 shard GATE lines; FAIL if any shard FAILs)
+SKINMAT: FAIL
+GARAGEBUGS: PASS
+UISMOKE: PASS
+JOINPARITY: FAIL
+DESIGNCHECK: FAIL
+ARCHETYPES: FAIL  (4 shard GATE lines; FAIL if any shard FAILs)
+WEIGHT: PASS
+CARDS: PASS
+GEN: PASS  (4 shard GATE lines; FAIL if any shard FAILs)
+BUILT: PASS
+COMMITHYGIENE: PASS
+
+FAIL rows (word for word, from run.log):
+[SKINMAT]
+  FAIL rest: the flown model never bakes its rest place before its first flight pose (poseModel head, craftInWorld under the screen)
+[JOINPARITY]
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+[DESIGNCHECK]
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+[ARCHETYPES]
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  FAIL   LS4-alike: the circuit completes — capsized
+
+BY-NAME comparison with planes-reds-m (master 6167a7873), FAIL rows with run times dropped:
+[DERIVED] branch PASS / master FAIL
+  on both: 0
+  only on the branch: 0
+  only on master: 1
+    FAIL list:106 Spitfire (WIP)
+[SKINMAT] branch FAIL / master FAIL
+  on both: 1
+    FAIL rest: the flown model never bakes its rest place before its first flight pose (poseModel head, craftInWorld under the screen)
+  only on the branch: 0
+  only on master: 0
+[GARAGEBUGS] branch PASS / master PASS
+  on both: 0
+  only on the branch: 0
+  only on master: 0
+[UISMOKE] no master side in planes-reds-m
+[JOINPARITY] no master side in planes-reds-m
+[DESIGNCHECK] no master side in planes-reds-m
+[ARCHETYPES] no master side in planes-reds-m
+[WEIGHT] no master side in planes-reds-m
+[CARDS] no master side in planes-reds-m
+[GEN] no master side in planes-reds-m
+[BUILT] no master side in planes-reds-m
+[COMMITHYGIENE] no master side in planes-reds-m
+
+run_gates' own closing table (copied from run.log):
+──────── summary ────────
+GEN       PASS   299.2 s  [4 shards]
+WEIGHT    PASS    25.7 s
+UISMOKE   PASS   107.5 s
+CARDS     PASS     2.3 s
+SKINMAT   FAIL     3.1 s
+GARAGEBUGS PASS    53.4 s
+DERIVED   PASS  1209.9 s  [18 shards]
+COMMITHYGIENE PASS     3.1 s
+DESIGNCHECK FAIL   116.6 s
+JOINPARITY FAIL   155.1 s
+ARCHETYPES FAIL   769.2 s  [4 shards]
+BUILT     PASS     2.5 s
+total           2747.6 s
+wall            7818.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

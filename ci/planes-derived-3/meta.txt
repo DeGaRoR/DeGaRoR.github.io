@@ -1,0 +1,15 @@
+job: planes-derived-3 (WORKER-4 planes batch-2, job 3 of 4), branch claude/planes-derived-3
+SHA asked: 9d6fcd80bc73d3bf2b62fa0f57836e5248da151d
+git rev-parse HEAD in the worktree: 9d6fcd80bc73d3bf2b62fa0f57836e5248da151d
+worktree: git worktree add --detach /workspace/wt-planes-derived-3 9d6fcd80bc73d3bf2b62fa0f57836e5248da151d
+command (from flyDiy/): node tools/run_gates.js --only=DERIVED,SKINMAT,GARAGEBUGS,UISMOKE,JOINPARITY,DESIGNCHECK,ARCHETYPES,WEIGHT,CARDS,GEN,BUILT,COMMITHYGIENE --jobs=2 --verbose > run.log 2>&1
+NODE_OPTIONS: not set
+no --no-build: run_gates rebuilt itself; nothing committed
+UTC start 2026-12-23T05:53:25Z, UTC end 2026-12-23T08:03:46Z, exit code 1
+git status --porcelain after:
+?? flyDiy/run.log
+nproc: 4
+node -v: v22.24.0
+note: during the run the session's network proxy refused one connection to redirector.gvt1.com:443 (HTTP 403, not on the allow list; Chromium's own update/component check, most likely from UISMOKE's browser); UISMOKE still printed its own GATE UISMOKE: PASS
+summary parser: a gate's verdict is its own "GATE <ID>: [n ]PASS|FAIL" line(s); FAIL if any shard FAILs; agrees with run_gates' own closing table
+master side for the comparison: planes-reds-m run.log (6167a7873, claude/ci-results-planes-reds-m d1a5a786d); rows compared whole, whitespace collapsed, only a trailing "(n s)" run time dropped
