@@ -1,0 +1,6 @@
+SHA 22765d428d637c3c3552ac81e0aa79e79bcc97b7 (HEAD checked); node tools/build.js (build a7847d326ac7, exit 0; not committed)
+cmd (in flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=MICRO,PAVEMENT,PROGRAMS,ROADLOD   (the job's command with the build done first, as asked, and --no-build)
+HEAD 22765d428d637c3c3552ac81e0aa79e79bcc97b7
+start 2026-12-23T18:32:12Z
+exit 0 end 2026-12-23T18:36:05Z
+nproc 4, node v22.24.0; alone on the box
