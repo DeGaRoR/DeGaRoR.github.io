@@ -19265,6 +19265,12 @@
       keep: (k0, x, vis) => {
         if (!k0 || role !== 'write' || !vis || !vis.cage) return;
         if (snapKey(x.key) !== k0.snap) { S.why = 'the crew moved under the snapshot'; return; }
+        // FLY-TANK (c): NOR A CAPTURE OF A TANK STILL BEING SHAPED - the energy layer draws nothing of an 'auto' nose tank until its
+        // shaping ends (TANK_NOSE_PENDING), and the HP's boot record (692 objects) lacked the Cub's tank the Fly record held (697):
+        // the field page compared against a record it could never match. Refused while a shaping is pending, or when the snapshot
+        // was frozen during one (FLYDIY_SNAP_TANK.stale, app.js FLY-TANK (b)); the capture after it keeps the record
+        { const ST2 = W.FLYDIY_SNAP_TANK, pend = typeof W.TANK_NOSE_PENDING === 'function' && !!W.TANK_NOSE_PENDING();
+          if (pend || (ST2 && ST2.stale)) { S.why = 'a tank still being shaped under the snapshot'; S.tankRefused = (S.tankRefused || 0) + 1; return; } }
         // THE COPY IS TAKEN NOW, in the snapshot's task: the spec applied next builds the flown model on these very arrays
         // (mkGeo wraps them) and its poses write into them. IndexedDB's put clones synchronously; before the database is
         // open (a first snapshot racing the open) the copy is a structuredClone of its own, put when the database opens
