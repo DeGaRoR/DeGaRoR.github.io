@@ -1,0 +1,72 @@
+##### premises_cook (05:29:54)
+premises_cook: island jolene
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+  default  places: 568 things in 78 cells, 1948.6 KB raw -> 306.4 KB gz, cooked in 18288 ms, hash 0c758236f5f9b028
+           (not cooked: 57 lot patches, 25.2 MB of mesh arrays - C2c re-makes them from the plans)
+  default  compose 7978 ms, 223 modifiers; raster 50020 tiles (81192676 nodes) in 776 cells within reach of HOME:stand
+           baked 65355 ms, 650.75 MB raw, worst |cooked - baked| 0.0331 mm at 600 m
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+  town     places: 1052 things in 107 cells, 6877.8 KB raw -> 1093.6 KB gz, cooked in 103992 ms, hash 2cbbf5fe89cbd716
+           (not cooked: 471 lot patches, 226.3 MB of mesh arrays - C2c re-makes them from the plans)
+  town     compose 15467 ms, 292 modifiers; raster 53728 tiles (94541040 nodes) in 800 cells within reach of HOME:stand
+           baked 69171 ms, 757.63 MB raw, worst |cooked - baked| 0.0331 mm at 600 m
+  ---
+  places default: 78 cells, 1948.6 KB raw -> 306.4 KB
+  places town: 107 cells, 6877.8 KB raw -> 1093.6 KB
+  raster: 973 cells (default 776, town 800), raw 884.53 MB -> ship 137.95 MB
+  raster fetched by a default page: 776 cells, raw 650.75 MB -> ship 103.98 MB
+  raster fetched by a town page: 800 cells, raw 757.63 MB -> ship 116.92 MB
+  manifest: src/core/premises_packs.json
+  pruned 19: r_12_m24.e432a50c.bin, r_17_m64.f6d58df9.bin, r_31_0.cb08afb8.bin, r_41_m23.8f3fcc68.bin, r_42_m23.4962a09c.bin, r_4_m36.9dda3635.bin, r_m12_m93.cc51d4e9.bin, r_m12_m94.8c34d64c.bin ...
+
+next: node tools/_premcook_check.js && node tools/_media_check.js
+##### premises_cook exit 0, wall 366 s
+##### city_cook (05:36:00)
+city_cook: island jolene
+  metlakatla: 13 cells of 512 m, 381 plots (381 kit (0 assigned here), 0 unique), 439 kit rows (outbuildings: 58 the table's, 0 placed, 0 table rows not planned), 61 uniques, 42 objects, 3760 props (106 keys)
+    far: 6424 tris / 12240 verts, at most 1770 tris a cell, 1 draw a cell; 1490.3 KB raw -> 702.6 KB gz; hash 8241b668fa5e08bc
+    lots: 36032 rows (post 14935, bay 13426, gate 379, gatepost 758, ground 4503, old 2031); fences 41146 of 41146 m; the lot kit 27 pieces, 107.5 KB raw -> 34.9 KB gz
+  cooked in 17.0 s
+  manifest: src/core/city_packs.json
+
+next: node tools/run_gates.js --only=CITYCOOK,MEDIA --no-build
+##### city_cook exit 0, wall 17 s
+##### gates (05:36:22)
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== ZONES ===
+the island record: 88 zones (52 car_park, 33 plane_park, 3 hangar_spawn)
+  selftest red   an unknown type (1 zone a15: type is car_park | plane_park | pax | freight | fuel | hangar_spawn)
+  selftest red   a hangar spawn that lost its hangar (1 zone zh_HOME: a hangar spawn names its hangar (`zone.hangar`: a runway plot or a hangar )
+  selftest red   two car parks one name (1 zone zt_d: the name "Bayside general store" is a15's already (one car_park a name))
+  selftest red   a zone without a name (1 zone a15 (car_park) has no name: the menus would list it nameless)
+  selftest red   a field without its plane park (2 runway w20: its plane_park is named "Pacific Airfield Gravel", the menus say "Pacific Ai)
+  selftest red   a car place without its car park (2 car site mk_coffee: no car_park within 150 m)
+  selftest red   a legacy lot (1 lot zt_l is a parking lot without a zone (give it props.zone { type }))
+  selftest red   a cook hash that reads the zones (3 the cooks' record hash reads a zone (recordForCook(record) != the record without its zon)
+  selftest red   the editor without its tool (4 the AREAS tab offers no parkzone tool)
+  selftest red   a zone in no menu group (1 zone a15 (car_park) is in no menu group (props.zone.cat: airfield, town, harbour, utilit)
+  selftest red   a hangar spawn at a plot nobody holds (1 spawn zt_w3 is at w3, not one of the game's three hangars (HOME, w1, HOME.2))
+  selftest red   a strip without its taxi path (2 runway w24 (Deer's Bar) has no taxi path (taxiOut) from its stand)
+  selftest red   a strip without its stand (2 runway w17 (Barely A Strip) has no stand: no park a plane taxis from)
+
+GATE ZONES: PASS
