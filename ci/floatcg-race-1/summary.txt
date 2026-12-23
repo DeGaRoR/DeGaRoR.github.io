@@ -1,4 +1,4 @@
-PARTIAL floatcg-race-1: steps 1-3 done, step 4 running
+PARTIAL floatcg-race-1: steps 1-4 done, step 5 (battery A then M) running
 
 A (claude/floatcg-race-1) 2abad8927bcd93cf771e43c5139290026084cabf
 M (master)                8dec759d69ab53a0ca2d5745bd10ef3e4429c302
@@ -18,7 +18,7 @@ PASS twin floatplane, SLOW: the older aeroplane's answer was handed in (4 answer
 last line: GATE JOINPARITY: 3 FAIL
 
 CONTROL VERDICT: check 7 SLOW PASSED in the control (expected FAIL). With balanceApply(r, false) the SLOW row still lands on node within 5 mm; the control takes 4 answers / 2 builds against the branch's 3 answers / 1 build, so the stale answer was applied and then corrected by a rebuild, and the row did not catch it.
-Both logs: GATE JOINPARITY: 3 FAIL, the same three check-1 rows in each (metal Cessna x2, twin floatplane node = page), not check 7.
+Both logs: GATE JOINPARITY: 3 FAIL, the same three FAIL rows in each, word for word (log lines 6, 10, 13: metal Cessna node = page, twin floatplane node = page, metal Cessna engine nodes); none is in check 7.
 
 == built files (NOT committed, NOT pushed; rule 2; sha256) ==
 A b469307b80d1f36bf0a5b9cec6cf8244fb5836bdec16defc61fb0cfa93f9a066  flyDiy/index.html
@@ -36,3 +36,12 @@ M 494452358858eedeb337c175a626838e4190a3603c6a35fad834901000f72b4e  flyDiy/tools
 M 965f04ea66f79c3ba2fb4234ab888e1f4e52c78bb033346560d52d97694655c6  flyDiy/career_core.965f04ea.js
 M 551be74d2c89e28d436964af38f02214f9637d43a877f9adde0e8582ac5b5654  flyDiy/route_draw.551be74d.js
 (M rebuilt from source equals its committed built files: git status clean after build)
+
+== step 4: twinFloats spec.gear.floats (page) vs node (REDS) ==
+page_1   x 1.292256258253933 / y -0.4423070803898289   node x 1.21968 / y -0.45508
+page_2   x 1.292256258253933 / y -0.4423070803898289   node x 1.21968 / y -0.45508
+page_3   x 1.2196775896127239 / y -0.45508131381185446   node x 1.21968 / y -0.45508
+page_m1  x 1.2196775896127239 / y -0.45508131381185446   node x 1.21968 / y -0.45508
+page_m2  x 1.292256258253933 / y -0.4423070803898289   node x 1.21968 / y -0.45508
+page_m3  x 1.292256258253933 / y -0.4423070803898289   node x 1.21968 / y -0.45508
+STEP 4 READING: the page still races on the fix. A (built, uncommitted) gave node's station in 1 of 3 captures (page_3) and the other value x 1.29226 / y -0.44231 in 2 of 3 (page_1, page_2); master gave node's in 1 of 3 (page_m1) and the other in 2 of 3 (page_m2, page_m3). Every capture exit 0 (logs page_*.log). The real page does not tell A from master here.
