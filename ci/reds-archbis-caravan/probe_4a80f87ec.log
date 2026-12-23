@@ -1,0 +1,14 @@
+  Caravan-alike: flies the DRAWN tail
+  ok     Caravan-alike: clamp did not bite the declared span
+  ok     Caravan-alike: clamp did not bite the declared chord
+  ok     Caravan-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 62.0/50 · LD 11.0/12 · TORun 118.0/420
+  ok     Caravan-alike: no NaN in flight
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+           213.2 s  vref-raised  the elevator cannot hold 33.5 m/s at this power — flying the approach faster
+           227.7 s  slip  high on energy on the short final (+5.9 m at idle) — slipping it down
+           271.4 s  go-around  unstabilised approach at 16 m: 17 m off the centreline (attempt 1)
+           517.6 s  go-around  unstabilised approach at 16 m: 17 m off the centreline (attempt 2)
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (2)

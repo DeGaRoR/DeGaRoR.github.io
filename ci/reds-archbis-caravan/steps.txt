@@ -7,3 +7,15 @@ c956af2e7 exit 1 | 2026-12-07 hotfix 72-75 (built)
 fd6637a6e exit 1 | 2026-12-01 train L40T (built): the old career core (e12674ff) removed with its rebuild
 6a4e326d7 exit 1 | 2026-11-24 train L40M: late merge origin/claude/ready/garage-view-2
 085a1ffb6 exit 0 | 2026-11-23 train L40K: merge origin/claude/ready/winch
+e558c8b1f exit 1 | 2026-11-23 train L40L: the LS4 archetype's parked footprint row (GATE TAXICLEAR 1, red on master since L40K)
+8d56cac43 exit 0 | 2026-11-23 PARTS-COWL: the cowl's nose-bowl group claims the 172 refit's line rows cw_keelLevel / cw_deckLevel / cw_deck
+39f285db2 exit 1 | 2026-11-23 PHYSICS-AUDIT 1d (built): flight_core.js, index.html, dev.html, sw.js, version.json, career_core rebuilt on t
+0717ef4c1 exit 0 | 2026-11-23 train L40K: the user's fixes, the story revamp, the LS4 + Archaeopteryx, the van tow, the winch, the Petrel's
+cc0bf3f4c exit 1 | 2026-11-23 PHYSICS-AUDIT 1d: merge physics-cards-1c (the built plan and the seven cards) onto L40K's master 56047b34e
+56047b34e exit 0 | 2026-11-23 train L40K (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 0717ef4c1
+9ec3f674d exit 1 | 2026-11-22 PHYSICS-AUDIT cards: the Electric trainer and the Ruckus Solo take the climb pitch class (their propellers me
+f2f08e1ad exit 0 | 2026-11-22 PHYSICS-AUDIT step 2: REALBAND re-written with its reason (the wires: nine live planes' figures)
+4c1444526 exit 0 | 2026-11-22 PHYSICS-AUDIT steps 3-4: REALBAND re-written with its reason (the propeller: thirteen live planes' figures)
+2e440349f exit 0 | 2026-11-22 PHYSICS-AUDIT step 5 (built): flight_core.js, index.html, dev.html, sw.js, version.json
+4a80f87ec exit 1 | 2026-11-22 PHYSICS-AUDIT step 6 (built): the governed propeller on the disc
+367df2e20 exit 1 | 2026-11-22 PHYSICS-AUDIT step 6: a governed propeller flies the actuator disc (the constant-speed law)

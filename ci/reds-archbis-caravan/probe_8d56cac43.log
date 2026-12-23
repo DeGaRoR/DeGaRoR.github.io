@@ -1,0 +1,17 @@
+  Caravan-alike: flies the DRAWN tail
+  ok     Caravan-alike: clamp did not bite the declared span
+  ok     Caravan-alike: clamp did not bite the declared chord
+  ok     Caravan-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 62.0/50 · LD 10.6/12 · TORun 147.0/420
+  ok     Caravan-alike: no NaN in flight
+  ok     Caravan-alike: the circuit completes
+  ok     Caravan-alike: full stop inside 700 s
+           195 s  slip  high on the final (25 m over the slope at idle) — slipping it down
+           195 s  flap-drag  high on the final (25 m over the slope) - the take-off flap out as drag
+           229.8 s  go-around  unstabilised approach at 83 m: sinking 3.8 m/s (attempt 1)
+           356.8 s  flap-drag  high on the final (25 m over the slope) - the take-off flap out as drag
+           391.6 s  go-around  unstabilised approach at 83 m: sinking 3.9 m/s (attempt 2)
+           518.7 s  flap-drag  high on the final (25 m over the slope) - the take-off flap out as drag
+           553.5 s  committed-unstable  unstabilised (sinking 3.9 m/s) but committed - landing it
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS

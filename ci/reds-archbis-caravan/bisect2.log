@@ -1,0 +1,57 @@
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 9 revisions left to test after this (roughly 3 steps)
+[f2f08e1ad1b852483f7bba82e1f28fbb310d7485] PHYSICS-AUDIT step 2: REALBAND re-written with its reason (the wires: nine live planes' figures)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 4 revisions left to test after this (roughly 2 steps)
+[4c1444526167f539770eb4d55e2a9d0d94b51b42] PHYSICS-AUDIT steps 3-4: REALBAND re-written with its reason (the propeller: thirteen live planes' figures)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 2 revisions left to test after this (roughly 1 step)
+[2e440349fb4109e327b2df0a0027198ad2686525] PHYSICS-AUDIT step 5 (built): flight_core.js, index.html, dev.html, sw.js, version.json
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 1 step)
+[4a80f87ec37a79e7d78e9cdfce51b4ef9ceb0cbb] PHYSICS-AUDIT step 6 (built): the governed propeller on the disc
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[367df2e20387bb16b2703ed3e4b03905c07b408b] PHYSICS-AUDIT step 6: a governed propeller flies the actuator disc (the constant-speed law)
+running 'bash' '/tmp/reds-bis/step.sh'
+367df2e20387bb16b2703ed3e4b03905c07b408b is the first bad commit
+commit 367df2e20387bb16b2703ed3e4b03905c07b408b
+Author: Claude <noreply@anthropic.com>
+Date:   Sun Nov 22 00:49:54 2026 +0000
+
+    PHYSICS-AUDIT step 6: a governed propeller flies the actuator disc (the constant-speed law)
+    
+    A constant-speed propeller has no pitch to be cut for: its governor turns the blades to absorb the power at every
+    speed. The quadratic T = Tstatic - kV2 V2 cannot follow that curve (laid through the static and the top-speed thrust it
+    over-reads the climb by 7-23 %), so a `cs` engine's propeller now flies the disc itself:
+      T = min(static cap, genPropDiscT(P, A, V, etaBlade))      (60_gen_spec genPropGovern, 30_solver csThrust)
+    - the static cap is fm 0.65 x the blade-count factor of the ideal (full-power constant-speed statics, FM 0.49-0.59);
+    - in the air: the power by the engine's own lapse, the cap by the static scaling; no redline speed (the governor holds
+      the rpm, as genShaftRpm already did);
+    - Tstatic / kV2 are still written, as the quadratic through the disc at 0.4 x and 1 x the design top speed, for the
+      readers that estimate with them.
+    The R-1830 row (the DC-3's) is sold with the Hamilton Standard 23E50 Hydromatic, a constant-speed propeller: the row
+    now says `cs`, so the DC-3 flies the governed law (and pays the governed hub, GEN_PRICES.csHub).
+    
+    Gates: PROPFIT check 7 rewritten for the disc law (13 checks: the cap, min(cap, disc) at every speed to the bit, the
+    efficiency under the blade's, thin air, flown, the tachometer). RPM census re-stated with its reason: "cs on every
+    turbine row and no other" becomes "every turbine row, the NAMED governed piston rows, and no other" - as strict.
+    real_check: a TO row read at a stated power scales a governed propeller's power and cap too.
+    
+    Measured (physics_audit, MTOW, sea level): DC-3 climb 6.90 -> 7.47 m/s, top speed 331 -> 328 km/h; PC-6 climb
+    6.06 -> 6.56, top speed 273 -> 285 (its drag area is the open item of the report, not its propeller).
+    PROPFIT IDLEPROP WIRES DRAGROWS RPM ATMOS ENGINELESS DRAG pass. PHYSICS_V stays 10 (one bump for the branch).
+    
+    Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01RorUqGkAw5Pb8YjSExYAeo
+
+ flyDiy/src/core/00_registry.js     |  5 +++-
+ flyDiy/src/core/30_solver.js       | 11 ++++++++-
+ flyDiy/src/core/60_gen_spec.js     | 35 ++++++++++++++++++++++++--
+ flyDiy/src/core/64_gen_build.js    | 10 +++++---
+ flyDiy/src/core/90_node_exports.js |  2 +-
+ flyDiy/tools/_propfit_check.js     | 50 ++++++++++++++++++++++++++++++++++----
+ flyDiy/tools/_rpm_check.js         | 11 +++++++--
+ flyDiy/tools/real_check.js         |  3 +++
+ 8 files changed, 112 insertions(+), 15 deletions(-)
+bisect found first bad commit

@@ -1,0 +1,16 @@
+# bad: [cc0bf3f4cb9417559bf51c4964121a0dd8b2d50c] PHYSICS-AUDIT 1d: merge physics-cards-1c (the built plan and the seven cards) onto L40K's master 56047b34e
+# good: [56047b34edd3c7fec344506fdb942d3e6833b6c5] train L40K (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 0717ef4c1
+git bisect start 'cc0bf3f4cb9417559bf51c4964121a0dd8b2d50c' '56047b34edd3c7fec344506fdb942d3e6833b6c5'
+# bad: [9ec3f674d254385387e738a81e87cb4941faba9b] PHYSICS-AUDIT cards: the Electric trainer and the Ruckus Solo take the climb pitch class (their propellers meet the redline below the top speed)
+git bisect bad 9ec3f674d254385387e738a81e87cb4941faba9b
+# good: [f2f08e1ad1b852483f7bba82e1f28fbb310d7485] PHYSICS-AUDIT step 2: REALBAND re-written with its reason (the wires: nine live planes' figures)
+git bisect good f2f08e1ad1b852483f7bba82e1f28fbb310d7485
+# good: [4c1444526167f539770eb4d55e2a9d0d94b51b42] PHYSICS-AUDIT steps 3-4: REALBAND re-written with its reason (the propeller: thirteen live planes' figures)
+git bisect good 4c1444526167f539770eb4d55e2a9d0d94b51b42
+# good: [2e440349fb4109e327b2df0a0027198ad2686525] PHYSICS-AUDIT step 5 (built): flight_core.js, index.html, dev.html, sw.js, version.json
+git bisect good 2e440349fb4109e327b2df0a0027198ad2686525
+# bad: [4a80f87ec37a79e7d78e9cdfce51b4ef9ceb0cbb] PHYSICS-AUDIT step 6 (built): the governed propeller on the disc
+git bisect bad 4a80f87ec37a79e7d78e9cdfce51b4ef9ceb0cbb
+# bad: [367df2e20387bb16b2703ed3e4b03905c07b408b] PHYSICS-AUDIT step 6: a governed propeller flies the actuator disc (the constant-speed law)
+git bisect bad 367df2e20387bb16b2703ed3e4b03905c07b408b
+# first bad commit: [367df2e20387bb16b2703ed3e4b03905c07b408b] PHYSICS-AUDIT step 6: a governed propeller flies the actuator disc (the constant-speed law)
