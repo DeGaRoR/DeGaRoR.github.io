@@ -1,0 +1,94 @@
+DONE  PASS 2 / FAIL 0 / NO VERDICT 0
+heatadv-3 (* Engines heat (cooling revamp)): ref 0b780e28ce014de7df568e89b8cfe8864c8800e7 (claude/engines-heat-wip 0b780e28c, built here (side lane wtfix)), built here first (not committed); one line from flyDiy/ (lines.txt)
+verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
+
+L01 HEATNET        PASS
+L01 COOL           PASS
+
+== L01.log: ===== LINE 1/1 2026-12-23T01:56:09Z: node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=1 --only=HEATNET,COOL -> ===== EXIT 0 2026-12-23T01:59:03Z
+
+FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:
+  none
+
+ALL of HEATNET's lines (its === HEATNET === section of L01.log), word for word:
+=== HEATNET ===
+SERIES (5.2-1: the closed-form orifice answer)
+  ok     inlet, fins, outlet: 0.331662 kg/s against the closed form 0.331662 (in 0.331662, out -0.331662)
+  ok     two inlets in parallel (one a mirrored pair) = one of 0.03 m2 at 566.7 Pa: 0.312742 against 0.312742 kg/s, nothing lost
+OPS (the work of one evaluation)
+  ok     forty seeded networks of 1 to 7 openings: 3 n + 1 passes each, whatever the pressures and the fins (0 otherwise)
+MIRROR (5.2-3: the flight from the other end, nothing else changed)
+  ok     the flight from the propeller's end (a tractor): the face takes the air in, the lowered bottom and the gills let it out (face 0.433, exit -0.324, gills -0.108 kg/s)
+  ok     the flight from the firewall's end (a pusher's turned cowl): the lowered bottom takes the air in, the face lets it out (face -0.382, exit 0.286, gills 0.095 kg/s)
+  ok     the pusher's face sits in the disc's suction: -277 Pa under the free stream's static
+OFF (GEN_RULES.heatNet false)
+  ok     the Cub: no network in the answer, kind measured, the outlet sized for it true
+DETERMINISM (5.2-9), the cards' work
+  ok     12 cases of 4 cards on the network, at most 10 passes over the openings each
+  ok     the C172 twice: the same answer, bit for bit (2770 characters)
+MONOTONE (5.2-4, the Cub)
+  ok     a way out at the firewall end twice as big (ring) passes more air: 0.595 -> 0.606 kg/s
+  ok     gills on top pass more again (0.606 kg/s) and cost drag (cdA 0.031 -> 0.032 m2)
+  ok     a face and no way out: 0 kg/s through the fins, the margin 0, the limit outlet
+  ok     NEG (a): the exit key under a ring moves nothing (0.595 kg/s) - why the row reads the ring
+  ok     NEG (b): the ring zeroed drops the flow (0.595 -> 0.023 kg/s) - the row sees the outlet that is read
+  ok     NEG (c): closing the exit alone leaves 0.586 kg/s through the ring - why "no way out" closes the ring and the band
+RING AND BAND (H1b, WS-520 1/1b: the cowl outside its firewall, the gap's band)
+  ok     a cowl inside a firewall twice its size: no ring, no band (aft section 0.47485 m2)
+  ok     a firewall shrunk to a point: the whole aft section is ring, 0.47466 of 0.47485 m2
+  ok     the smaller the firewall, the bigger the ring: 0.00516 < 0.08956 < 0.17042 m2
+  ok     a firewall wider but flatter: only the real gaps above and below count, 0.08159 m2, never negative
+  ok     a 2 cm gap: the band is the aft perimeter x the gap, 0.0521 m2 (2.60503 m x 0.02), the ring untouched
+  ok     capped: the ring and the band never pass the cowl's own aft section (0.475 <= 0.47485)
+  ok     the lowered bottom opens the ring at the keel by 0.018 m2 (today's strip 0.01275)
+  ok     a nacelle closed by its tail cone has no aft edge: no ring, no band
+  ok     with a ring measured the exit strip is inside it, never counted twice (face, ring, band)
+  ok     a unit's own ring is its own size (0.011), the rest scaled by its area factor (face 0.025)
+  ok     a cut-out pair adds to the face, the scoop, the ring and the band (cutout x2, face, scoop, ring, band)
+  ok     a listed scoop replaces the scoop keys, never both
+  ok     a unit's own list is its own size, the fixed keys scaled by its area factor
+  ok     a tractor leaves by its ring and its band (-0.355, -0.089 kg/s)
+  ok     a pusher's turned cowl takes its air in by the ring (0.310 kg/s)
+THE FINS' DROP PER ENGINE (H1c, 5.2-5/6: genHeatDpNeed, at the hot climb's need)
+  ok     the O-320-E2D (150 hp, 4 cylinders) asks 5.13 in H2O, under Lycoming's 5.5 in for the 160 hp O-320 it is anchored on
+  ok     the IO-360 (180 hp) asks 6.25 in H2O, within 10 % of Lycoming's 6.5 in for the 180 hp O-360 (the check on the exponent)
+  ok     the A-65 (16 hp a cylinder) asks 2.04 in H2O; more heat per cylinder, more drop (509 < 1278 < 1557 Pa)
+  ok     the Rotax 912 (liquid) is its radiator's figure, 500 Pa, flagged
+  ok     an engine row's own maker figure wins over the law
+  ok     the Cub's network runs on its A-65's own drop (509 Pa, law)
+ADVISORY (heatAdvice on, heatNet off: shown, never deciding)
+  ok     Cub: no certificate moves - cooling rows (cool.climb pass 2.09, cool.taxi pass 4.14), plaque, margins, drag 0.011 and the needle are the advisory-off answer
+  ok     Cub: the advice is the network's own verdict, on the climb row - 1.09 warn (engine)
+  ok     Cub: the cockpit's needle solves no advice (bench only)
+  ok     Cub: NEG: an advice 0.01 off is told apart by value
+  ok     Cub: NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+  ok     C172: no certificate moves - cooling rows (cool.climb pass 1.95, cool.taxi pass 3.14), plaque, margins, drag 0.018 and the needle are the advisory-off answer
+  ok     C172: the advice is the network's own verdict, on the climb row - 0.51 fail (outlet): the way out is too small: a bigger outlet at the firewall end
+  ok     C172: the cockpit's needle solves no advice (bench only)
+  ok     C172: NEG: an advice 0.01 off is told apart by value
+  ok     C172: NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+  ok     Jodel: no certificate moves - cooling rows (cool.climb pass 2.86, cool.taxi pass 5.01), plaque, margins, drag 0.01 and the needle are the advisory-off answer
+  ok     Jodel: the advice is the network's own verdict, on the climb row - 1.24 pass (engine)
+  ok     Jodel: the cockpit's needle solves no advice (bench only)
+  ok     Jodel: NEG: an advice 0.01 off is told apart by value
+  ok     Jodel: NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+  ok     Super Petrel (pusher): no certificate moves - cooling rows (cool.climb pass 1.51, cool.taxi pass 1.73), plaque, margins, drag 0.011 and the needle are the advisory-off answer
+  ok     Super Petrel (pusher): the advice is the network's own verdict, on the climb row - 0 fail (outlet): no way out for the air: draw an outlet round the spinner (a pusher's face)
+  ok     Super Petrel (pusher): the cockpit's needle solves no advice (bench only)
+  ok     Super Petrel (pusher): NEG: an advice 0.01 off is told apart by value
+  ok     Super Petrel (pusher): NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+REPORT (off -> on; the constants are H1c's, nothing ratcheted)
+  Cub: hot-climb margin 2.085 (inlet) -> 1.094 (engine), taxi 4.144 -> 2.954, cdA 0.011 -> 0.026 m2; face in, scoop in, ring out
+  C172: hot-climb margin 1.952 (inlet) -> 0.511 (outlet), taxi 3.141 -> 1.263, cdA 0.018 -> 0.017 m2; face in, scoop in, ring out
+  Jodel: hot-climb margin 2.862 (engine) -> 1.245 (engine), taxi 5.007 -> 3.242, cdA 0.01 -> 0.025 m2; face in, scoop in, ring out
+  Super Petrel (pusher): hot-climb margin 1.512 (inlet) -> 0 (outlet), taxi 1.73 -> 0, cdA 0.011 -> 0.011 m2; nacInlet -
+GATE HEATNET: PASS
+
+──────── summary ────────
+COOL      PASS   172.4 s
+HEATNET   PASS     1.4 s
+total            173.8 s
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-23T01:59:03Z
