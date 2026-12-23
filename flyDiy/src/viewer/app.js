@@ -11276,7 +11276,8 @@
   // build cannot offer (flEyeWhy says why, exactly as the pill does)
   function flCamNext() {
     if (inGarage || !FL.ready) return;
-    const ks = driveOn() ? ['chase', 'orbit']   // TOW-LAUNCH: driving, the chase and the free orbit (the cockpit is the aeroplane's)
+    const DMn = driveOn();
+    const ks = DMn ? (DMn.eyeLoc && DMn.eyeLoc() ? ['chase', 'cockpit', 'orbit'] : ['chase', 'orbit'])   // TOW-LAUNCH: driving, the chase, the driver's eye (B.1) and the free orbit
       : FL_CAM.map(c => c.k).filter(k => (k !== 'cockpit' || !flEyeWhy()) && (!FL2 || k === 'chase' || k === 'cockpit'));
     flCamMode(ks[(ks.indexOf(cam.mode) + 1) % ks.length]);
     if (flShown.has('camera')) flyOpenSet(flyOpen);
@@ -22413,10 +22414,11 @@
   const DIM_AXES = ['dimInstrAx', 'dimFloodAx', 'dimPedalAx'];   // HOTAS-2: the dimmers' axes (input.js)
   const HEADCAM_KEYS = new Set(['KeyZ', 'KeyW', 'KeyS', 'KeyQ', 'KeyD', 'KeyR', 'KeyF']);
   // in flight in the cockpit view, or in the shed's interior preset
-  const headCamOn = () => FL.ready && ((!inGarage && cam.mode === 'cockpit' && !!flEyeLoc) ||
+  const headCamOn = () => FL.ready && ((!inGarage && cam.mode === 'cockpit' && (!!flEyeLoc || !!driveOn())) ||   // (B.1: or the driver's)
                                        (inGarage && !!edEye && edSit.visible));
   const HEAD_I = new THREE.Matrix4();
   let HEADCAM_ACTIVE = false;
+  const dmEyeP = new THREE.Vector3(), dmEyeF = new THREE.Vector3();   // B.1: the driver's eye, in the car's frame
   headCam.enter = () => {                 // back to the pilot's own eye, looking ahead
     headCam.off.set(0, 0, 0); headCam.yaw = 0; headCam.pitch = 0;
     headCam.keys.clear(); headCam.last = performance.now();
@@ -22867,6 +22869,15 @@
       FLOWN_BAKE.hybrid(t, tEye);
     } else if (model && model.fold && model.fold.view) model.fold.view(cam.mode === 'cockpit');
     HEADCAM_ACTIVE = false;
+    if (cam.mode === 'cockpit' && DMc) {   // B.1: driving, the driver's eye (drive_mode.js DM.eyeLoc) - the same head, in the car's frame
+      const L = DMc.eyeLoc && DMc.eyeLoc();
+      if (L) {
+        HEADCAM_ACTIVE = true;
+        flyEye = headCam.update(dmEyeP.fromArray(L.p), dmEyeF.fromArray(L.f), L.M);
+        target.copy(flyEye); setNear(EYE_NEAR);
+        return;
+      }
+    }
     if (cam.mode === 'cockpit') {
       const e = flyEyeAt();
       if (e) {

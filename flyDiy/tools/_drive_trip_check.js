@@ -394,6 +394,26 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
     /rig = carCtx = sheet = def = car = D = null/.test(driveSrc) &&
     /aeroApplySpecDecals\(THREE, genSpec\)/.test(getFunction('setAircraft')),
     'return to the garage drops the drive rig, puts the aircraft and crew back in the shed, and uses the selected aircraft decals');
+  // B.1 (the user 23 Dec, the car's shared UI): THE DRIVER'S EYE - the view key cycles chase / cockpit / orbit while driving, the
+  // cockpit is the head camera at DM.eyeLoc (the sheet's driver_eye, else estimated off the drawing): every stock car's eye inside
+  // its body box, on the driver's side, above the CG; the Conquer's the measured one
+  {
+    const m = driveSrc.match(/  DM\.EYE_K = [^\n]+\n  DM\.eyeOf = sh => \{[\s\S]*?\n  \};\n/);
+    const bad = []; let n = 0, measured = false;
+    if (m) {
+      const DM = {}; new Function('DM', m[0])(DM);
+      for (const f of fs.readdirSync(path.join(ROOT, 'src', 'cars')).filter(f => /^car_.*\.json$/.test(f))) {
+        const sh = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'cars', f), 'utf8')); if (!sh.wheels || !sh.box) continue;
+        const e = DM.eyeOf(sh), p = e.p, B = sh.box, cg = (sh.estimates || {}).cg || [0, 0, 0]; n++;
+        if (f === 'car_conquer.json') measured = !e.est;
+        if (!(p[0] > B.lo[0] && p[0] < B.hi[0] && p[1] > cg[1] + 0.3 && p[1] < B.hi[1] && p[2] < 0 && p[2] > B.lo[2])) bad.push(f + ' ' + p.map(v => v.toFixed(2)).join(','));
+      }
+    }
+    const cyc = /DMn\.eyeLoc && DMn\.eyeLoc\(\) \? \['chase', 'cockpit', 'orbit'\]/.test(getFunction('flCamNext'));
+    const placed = /cam\.mode === 'cockpit' && DMc\)[\s\S]{0,200}DMc\.eyeLoc\(\)[\s\S]{0,200}headCam\.update\(/.test(APP);
+    row('CAR-VIEW', !!m && n >= 4 && !bad.length && measured && cyc && placed, 'the driver\'s eye: ' + n + ' stock cars, ' + (bad.length ? 'OUT of the body: ' + bad.join(' | ') : 'each inside its body, the driver\'s side, over the CG') +
+      '; the Conquer\'s measured: ' + (measured ? 'yes' : 'NO') + '; the view key cycles chase/cockpit/orbit driving: ' + (cyc ? 'yes' : 'NO') + '; the head camera placed there: ' + (placed ? 'yes' : 'NO'));
+  }
   row('CAR-LIVERY', /liveryRoot: ctx\.liverySpec \? ctx\.mesh/.test(driveSrc) &&
     /aeroSetCraft\(THREE, carRoot\.matrixWorld/.test(APP),
     'the normal decal projector uses the moving car mesh in the garage axes');
