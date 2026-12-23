@@ -3,3 +3,7 @@ ref 2c44e10949663dc3dc07df7aa8af880161a6ec4f (2c44e1094 bsC ([build]: build.js o
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-23T15:26:53Z
 NOTE: The command as sent (WS109, all 4 shards; each shard's own GATE line is read). The per-ref '..' lines, jodel:w4 ok/FAIL lines and GATE lines are copied word for word into ci/pilot-bs-b/summary.txt.
+S1-fetch: 2026-12-23T15:26:58Z -> 2026-12-23T15:27:27Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 2c44e10949663dc3dc07df7aa8af880161a6ec4f && (git worktree remove --force /workspace/wt-pilot-bs-b-bsC 2>/dev/null; git worktree add -q --detach /workspace/wt-pilot-bs-b-bsC 2c44e10949663dc3dc07df7aa8af880161a6ec4f)
+S2-head: 2026-12-23T15:27:27Z -> 2026-12-23T15:27:27Z exit 0: test "$(git rev-parse HEAD)" = "2c44e10949663dc3dc07df7aa8af880161a6ec4f" && echo "HEAD 2c44e10949663dc3dc07df7aa8af880161a6ec4f, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 2c44e10949663dc3dc07df7aa8af880161a6ec4f, checked
+S3-build: 2026-12-23T15:27:27Z -> 2026-12-23T15:27:30Z exit 0: node flyDiy/tools/build.js
