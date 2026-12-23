@@ -1,0 +1,42 @@
+FAIL  PASS 23 / FAIL 3 / NO VERDICT 0
+planes-ws551-a1 (* Planes, WS-551 (the garage's plane menu)): ref cbd314a6ff2178aa798d528f94f3746d89b2c649 (claude/planes-ws551-1 cbd314a6f, built here), built here first (not committed); one line from flyDiy/ (lines.txt)
+verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
+
+L01 REFBLOCK       PASS
+L01 REF            PASS
+L01 REFLOCK        PASS
+L01 DRAFTING       PASS
+L01 STORY          PASS
+L01 STORYPACK      FAIL
+L01 TUTORLOCK      PASS
+L01 TUTORFLY       PASS
+L01 TUTORWALK      PASS
+L01 STORAGE        PASS
+L01 STOREDRAW      PASS
+L01 STORESPOT      PASS
+L01 UISMOKE        PASS
+L01 CANDIDATES     PASS
+L01 FLEET          PASS
+L01 GARAGEFIRST    PASS
+L01 GARAGEBUGS     PASS
+L01 PHONETAP       FAIL (2)
+L01 PHONEBENCH     PASS
+L01 PHONELAND      PASS
+L01 PHONETRIP      PASS
+L01 CTXRESTORE     PASS
+L01 BOOT           PASS
+L01 MEDIA          FAIL
+L01 COMMITHYGIENE  PASS
+L01 BUILT          PASS
+
+== L01.log: ===== LINE 1/1 2026-12-23T06:49:54Z: node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=REFBLOCK,REF,REFLOCK,DRAFTING,STORY,STORYPACK,TUTORLOCK,TUTORFLY,TUTORWALK,S -> ===== EXIT 1 2026-12-23T07:29:28Z
+  STORYPACK FAIL rows, word for word:
+        FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
+  MEDIA FAIL rows, word for word:
+        FAIL index.html names career_core.2356fa2b.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+
+FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:
+  MEDIA:
+      FAIL index.html names career_core.2356fa2b.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+  STORYPACK:
+      FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
