@@ -494,32 +494,55 @@
  {
   "id": "GE",
   "line": 9,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE GE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "FLAPS",
   "line": 9,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FLAPS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "STRESS",
   "line": 9,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STRESS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "FLIGHTSCRIPT",
   "line": 9,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FLIGHTSCRIPT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "GEN",
   "line": 9,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "[shard 0/4] GATE GEN: PASS",
+   "[shard 1/4] GATE GEN: PASS",
+   "[shard 2/4] GATE GEN: PASS",
+   "[shard 3/4] GATE GEN: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PILOT",

@@ -1,4 +1,4 @@
-COUNTS 49 PASS / 0 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 394 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 54 PASS / 0 FAIL / 0 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 389 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -98,11 +98,19 @@ RAIN             line8  PASS
     GATE RAIN: PASS
 SWAY             line9  PASS
     GATE SWAY: PASS
-GE               line9  PENDING (line running)
-FLAPS            line9  PENDING (line running)
-STRESS           line9  PENDING (line running)
-FLIGHTSCRIPT     line9  PENDING (line running)
-GEN              line9  PENDING (line running)
+GE               line9  PASS
+    GATE GE: PASS
+FLAPS            line9  PASS
+    GATE FLAPS: PASS
+STRESS           line9  PASS
+    GATE STRESS: PASS
+FLIGHTSCRIPT     line9  PASS
+    GATE FLIGHTSCRIPT: PASS
+GEN              line9  PASS
+    [shard 0/4] GATE GEN: PASS
+    [shard 1/4] GATE GEN: PASS
+    [shard 2/4] GATE GEN: PASS
+    [shard 3/4] GATE GEN: PASS
 PILOT            line10  PENDING
 PILOTCANFLY      line10  PENDING
 NAV              line10  PENDING
