@@ -1,0 +1,12 @@
+# JOB ws553-a9 (for * Garage · phone UI, queued by A0 Assist on A0's word). REPLACES ws553-a7 and ws553-a8 (drop them if not started). ALONE, --jobs=1 (OPENORDER inside). ref=claude/ws553-dash-a-r1 00dc573261 (on master 30bc6dbc9). out=claude/ci-results-ws553-a9. ~45-60 min.
+# BRANCH side, in flyDiy/ of a detached worktree at that SHA, logs in ci/ws553-a9/, every step run:
+test "$(git rev-parse --short=10 HEAD)" = "00dc573261" || { echo WRONG HEAD; exit 9; }
+mkdir -p ci/ws553-a9 && node tools/build.js > ci/ws553-a9/build.log 2>&1
+node tools/_panelrules_check.js --show > ci/ws553-a9/panelrules_show.log 2>&1 ; node tools/_panelrules_check.js --selftest > ci/ws553-a9/panelrules_selftest.log 2>&1
+node tools/ws553_roster_v2.js ci/ws553-a9/roster.json > ci/ws553-a9/roster.log 2>&1
+node tools/ws553_roster_v2.js --apply ci/ws553-a9/roster.json > ci/ws553-a9/apply.log 2>&1 ; git diff --stat -- builds > ci/ws553-a9/apply_diffstat_cards.txt
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=PANELRULES,GPSFACE,PANEL,DASH,CARDS,COMMITHYGIENE > ci/ws553-a9/gates_branch.log 2>&1
+node tools/ws553_roster_v2.js --digest ci/ws553-a9/digest.json > ci/ws553-a9/digest.log 2>&1
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=OPENORDER > ci/ws553-a9/openorder_branch.log 2>&1
+# MASTER side: origin/master 30bc6dbc9 (its committed build, not rebuilt): node tools/run_gates.js --no-build --jobs=1 --verbose --only=OPENORDER > ci/ws553-a9/openorder_master.log; write the SHA in ci/ws553-a9/master_sha.txt.
+# Commit the ci/ws553-a9 folder ONLY (no built files, not the applied cards). If OPENORDER is OOM-killed even alone, say so in the log after one retry.
