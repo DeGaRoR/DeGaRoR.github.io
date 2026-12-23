@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T15:27:32Z (UTC)
+- updated: 2026-12-23T15:27:36Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: pilot-bs-b-bsC (* Pilot (release red; bsC = 26ee03a39 + b180fa2d6 cherry-picked ALONE; Pilot's amendment, in place of bs3/bs4); ref 2c44e1094)
-- last progress: 2026-12-23T15:27:32Z pilot-bs-b-bsC: ready, gates next
+- last progress: 2026-12-23T15:27:36Z pilot-bs-b-bsC: batch 1 starts
 
 ## Queue (in order)
 RUNNING ALONE (one lane): pilot-bs-b bsC then bsD (* Pilot, release red), from 15:3xZ; then a0-cut4-1 resumes from L08.
