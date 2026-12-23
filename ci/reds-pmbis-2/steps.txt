@@ -7,3 +7,4 @@ a6d3490df exit 1 | 2026-11-15 train L40d: UISMOKE's place list gains Ardent Alti
 5126023b2 exit 0 | 2026-11-15 train L40c: merge origin/claude/ready/fiche-metal
 ebd11144e exit 0 | 2026-11-15 train L40d: merge origin/claude/ready/compete-score
 01231318b exit 1 | 2026-11-15 train L40d: merge origin/claude/ready/snow-mud-finish
+f1cb81f9e exit 1 | 2026-11-15 train L40d: merge origin/claude/ready/real-canon

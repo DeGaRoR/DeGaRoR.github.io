@@ -20,3 +20,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 3 revisions left to test after this (roughly 2 steps)
 [f1cb81f9e50613b172ed1f3b4072be8f40c36945] train L40d: merge origin/claude/ready/real-canon
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 1 step)
+[85ec4c2276ac7341a407f30b46a7ddd117d235cc] train L40d: merge origin/claude/ready/pilot-gonogo
+running 'bash' '/tmp/reds-bis/step.sh'
