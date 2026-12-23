@@ -4,3 +4,4 @@ start 2026-12-23T06:13:56Z; nproc 4; node v22.24.0
 ran on WORKER-8 itself (helpers cannot start: session limit)
 cmd (repo root): OUT=ci/reds-rtbis-1 GOODS="4162234b1cae1a1ed91526ac5019a6035a3f330e c956af2e7803 6c43b5db8a6f 9349a62c1cbe" BAD=8dec759d69ab53a0ca2d5745bd10ef3e4429c302 PROBE="bash /tmp/reds-bis/p_rt.sh" bash ci/reds-bis/bis.sh
 own worktree /workspace/wt-reds-rtbis-1, nothing else commits in it. Builds stay in the worktree (not committed). The whole ci/reds-rtbis-1 folder is committed.
+end 2026-12-23T11:28:39Z
