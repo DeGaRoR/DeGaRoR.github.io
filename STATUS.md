@@ -1,5 +1,5 @@
-2026-12-23T19:47:56Z
-RUNNING: heads-3 since 19:47Z (* Livery, A0's order): side A 5f5348da0 (line 1 ENGHEADS,ENGHEADS-PAGE; line 2 the 28 engine/save gates; line 3 ARCHETYPES), then side B 5a71de4a3 (lines 2-3) | DONE since: pl-aero-g1 4513db745 FINAL (456 gates: 395 PASS, 60 FAIL, 1 NO VERDICT = TREESHEETS cut at 1800 s on its retry; 15 gates rerun alone; by-name comparison with master 28eb53644: red on the branch only BEAMSIMD, CLOUDSOFT; master-only none), gliders-prop12 f6351a0c3, gliders-size1 3e3ddcbf9, reds-rt3-1 d262073d8, reds-ws576-2 bce8f2438 | DROPPED at their owners' word: ws550-1, heat-impact-6 | ON HELPERS: reds-foldup-1 (A0 REDS for * Planes; since 18:37Z)
+2026-12-23T20:29:02Z
+RUNNING: heads-3 since 19:47Z (* Livery, A0's order): side A 5f5348da0 - line 1 ENGHEADS PASS, ENGHEADS-PAGE PASS; line 2 25 PASS, ENGCONFIG FAIL, DESIGNCHECK FAIL, JOINPARITY FAIL (pushed 9eba58ac9); line 3 ARCHETYPES running; then side B 5a71de4a3 (lines 2-3) | DONE since: pl-aero-g1 4513db745 FINAL (456 gates: 395 PASS, 60 FAIL, 1 NO VERDICT = TREESHEETS; red on the branch only vs master 28eb53644: BEAMSIMD, CLOUDSOFT), gliders-prop12 f6351a0c3, gliders-size1 3e3ddcbf9, reds-rt3-1 d262073d8 | DROPPED at their owners' word: ws550-1, heat-impact-6 | ON HELPERS: reds-foldup-1 (A0 REDS for * Planes; since 18:37Z; on its M side)
 QUEUE PLACES: 1 reds-foldup-1 (helper) / 2 heads-3 (here) / 3 cards-a4 rerun DERIVED,OPENORDER (after heads-3)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
