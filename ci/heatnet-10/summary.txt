@@ -1,4 +1,4 @@
-COUNTS 102 PASS / 11 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 329 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 108 PASS / 11 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 323 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -294,12 +294,18 @@ BOOT             line19  PASS
     GATE BOOT: PASS
 MAPBAKE          line19  PASS
     GATE MAPBAKE: PASS
-HWCOV            line20  PENDING
-WORLDRENDER      line20  PENDING
-PROPS            line20  PENDING
-LOADS            line20  PENDING
-TOTEM            line20  PENDING
-SCENERY          line20  PENDING
+HWCOV            line20  PASS
+    GATE HWCOV: PASS
+WORLDRENDER      line20  PASS
+    GATE WORLDRENDER: PASS
+PROPS            line20  PASS
+    GATE PROPS: PASS
+LOADS            line20  PASS
+    GATE LOADS: PASS
+TOTEM            line20  PASS
+    GATE TOTEM: PASS
+SCENERY          line20  PASS
+    GATE SCENERY: PASS
 CARS             line21  PENDING
 NAVAID           line21  PENDING
 ASSETBUDGET      line21  PENDING

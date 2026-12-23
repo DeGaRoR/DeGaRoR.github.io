@@ -1226,32 +1226,62 @@
  {
   "id": "HWCOV",
   "line": 20,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HWCOV: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WORLDRENDER",
   "line": 20,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WORLDRENDER: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PROPS",
   "line": 20,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PROPS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "LOADS",
   "line": 20,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE LOADS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "TOTEM",
   "line": 20,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE TOTEM: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SCENERY",
   "line": 20,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SCENERY: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CARS",
