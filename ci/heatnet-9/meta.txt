@@ -1,0 +1,6 @@
+job: heatnet-9 (* Engines · heat, via WORKER-2): the full core battery (460 tier:core gates on B, heatnet9_lines.txt from the kit at 8656eb772: L01..L20 = the 460 once; its L21 repeats all 460 and is skipped; L01 starts STOL,HEATNET,COOL,JOIN,BENCH,AUDIO) on B, then each red on M
+B = b14221be009fb1a9b6960da115b8bd01794184bf (claude/engines-heat-wip) in /workspace/wt; M = 30bc6dbc9c454b9a806e1f44de43fb22984d394e (origin/master) in /workspace/wtfix
+per line, from flyDiy: node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=<the line's ids> > B_Lnn.log, each capped at 100 min (one background task per line) and stopped as a hang after 40 min with no new '[run_gates] N/M jobs done' count (treated as cut); gates left with no GATE line rerun in lines of 6 (B_Snn.log), then alone --jobs=1 (B_A_<gate>.log); B reds on M in lines of 6, --jobs=2 (M_Rnn.log)
+built B at 2026-12-23T06:23:19Z: syntax OK, build 44ec296c4544
+B_L01.log: HEAD b14221be009fb1a9b6960da115b8bd01794184bf, checked; nproc 4, loadavg 0.55 1.50 1.84 1/156 6174; start 2026-12-23T06:23:19Z
+STOPPED 2026-12-23T06:24:37Z: heatnet-9 withdrawn (moved to WORKER-7 as heatnet-10) during B_L01, ~1 min in, at '[run_gates] 0/24 jobs done · running STOL 30 s, COOL 30 s'
