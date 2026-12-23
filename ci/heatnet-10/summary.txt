@@ -1,4 +1,4 @@
-COUNTS 181 PASS / 28 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 233 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 187 PASS / 28 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 227 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -567,12 +567,18 @@ LAKEBED          line35  PASS
     GATE LAKEBED: PASS
 MEDIA            line35  PASS
     GATE MEDIA: PASS
-ASSETS           line36  PENDING
-MATLIB           line36  PENDING
-GEO              line36  PENDING
-SPLAT            line36  PENDING
-GROUNDLIB        line36  PENDING
-KTX2             line36  PENDING
+ASSETS           line36  PASS
+    GATE ASSETS: PASS
+MATLIB           line36  PASS
+    GATE MATLIB: PASS
+GEO              line36  PASS
+    GATE GEO: PASS
+SPLAT            line36  PASS
+    GATE SPLAT: PASS
+GROUNDLIB        line36  PASS
+    GATE GROUNDLIB: PASS
+KTX2             line36  PASS
+    GATE KTX2: PASS
 BUILD            line37  PENDING
 SKINMAT          line37  PENDING
 TAILSKIN         line37  PENDING
