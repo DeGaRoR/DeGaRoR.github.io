@@ -2,4 +2,4 @@ RUNNING settle-a
 G1 (not run yet)
 G2 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^RUN )
-files: ./ (0 files, from /workspace/worker6/settle-a-files)
+files: ./ (3 files, from /workspace/worker6/settle-a-files)
