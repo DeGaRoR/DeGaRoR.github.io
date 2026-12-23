@@ -1,13 +1,15 @@
-PARTIAL cards-a3: through batch 7 of 9
+PARTIAL cards-a3: through batch 8 of 9
 
 GATE lines:
   GATE DERIVED: 1 aeroplanes, the derived reads' own rows
 GATE ALTIPORT: FAIL (2)
 GATE ALTIPORT: FAIL (4)
 GATE ALTIPORT: PASS
+GATE BENCH: PASS
 GATE BOATLAB: PASS
 GATE CANDIDATES - the pool: 25 planes offered, 25 read as builds; review/: 0 planes (not offered)
 GATE CANDIDATES: PASS
+GATE CARDS: PASS
 GATE CLIP — fittings against the drawn skin, at rest and posed
 GATE CLIP: PASS
 GATE CONTRACTS: PASS
@@ -56,6 +58,10 @@ GATE LIVERYSTICKERS: PASS
 GATE LOAD: PASS
 GATE MEDIA: PASS
 GATE MISSIONFEAS: FAIL (2)
+GATE MISSIONS: PASS
+GATE MUDCOAT: PASS
+GATE NAMES - 19 real names held out of 305 files (the source, the record, the built page), 11 text tables + the cards + the map, 33 fields read off an old save, 33 runways named, 84 texts read for ids, 351 radio takes
+GATE NAMES: PASS
 GATE NEWPLANE: PASS
 GATE OPENORDER [shard 0/4]: 36 rows
 GATE OPENORDER [shard 1/4]: 36 rows
@@ -64,6 +70,7 @@ GATE OPENORDER [shard 3/4]: 36 rows
 GATE OPENORDER: FAIL (1)
 GATE OPENORDER: FAIL (2)
 GATE OPENORDER: FAIL (3)
+GATE PILOTCANFLY: PASS
 GATE PLANEFICHE: PASS
 GATE PLANELISTS - 115 rows: reproduction 15, story 4, original 17, wip 9, next 3, legacy 53, boatlab 9, archive 5
 GATE PLANELISTS: PASS
