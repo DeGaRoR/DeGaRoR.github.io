@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-23T02:36:19Z
+2026-12-23T02:39:54Z
 RUNNING: pl-tank-1 since 02:17Z (card eb978df39 then master: build + 11 gates)
 QUEUE PLACES: 1 pl-tank-3 (* Perf Lead, release; chained in pl-tank-1's slot; 211eaf5ad vs master, build + 9 commands + 14 gates) / 2 pl-rufus-1 (* Perf Lead, release; not yet received) / 3 pl-edit-d0 RUN 2 (* Perf Lead; 53a1aa716 DC-3 part 0/4, ALONE; run 1 cut at 33/61 rows by the container reclaim ~02:12Z, NO VERDICT, kept in cut1/) / 4 cards-b3 (A0 Integration, yields to the release jobs; 35d7e4823, build + 30 DMG gates) / 5 (on helpers: Planes batch-2 on 25; skinshear, reds-jp7-metal-1, ninefl-5m on 23; certfix3, certattach, tailgust on 9; compk on 8; heatnet-5 on 19; heatnet-6 on 20; wxmenu-full-m1 on 28, waiting for a session slot)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -219,3 +219,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pl-tank-1: KERNEL OOM KILL ~02:30Z (a 9 GB node; card side, GATE INSTANT at --jobs=2 beside INSTANTREL - the runner note's known case). INSTANT will read NO VERDICT on the card (likely master too). Fix: pl-tank-instant.sh re-runs INSTANT ALONE (--jobs=1) on each side without a GATE line, labelled in summary.txt (the main run's verdict unchanged); hooked at the start of pl-tank-3.sh (pl-tank-1's slot). pl-tank-3 now runs INSTANT alone (--jobs=1) before its --jobs=2 batch
 - ws553-a1 DONE (helper 23, beside skinshear; c7eeee3ed, build exit 0): GATE PANELRULES: FAIL (5) - all cessna_stol_2026-12-07 (flight group on the pilot's side mean x -0.302, pilot at 0.225; the controls taxi/beacon/land/nav in the plate's lower half); PANELRULES selftest PASS (7 broken layouts caught); PANEL PASS; GPSFACE PASS; DASH PASS; dump v1/v2: dc3 18 dials, 13 switches, 0 screens, 14 breakers, overflow [] extra [] -> claude/ci-results-ws553-a1 (29 files)
 - ws553-a2 (* Garage · phone UI ~02:40Z: the same job after two fixes, 888c1323b = c7eeee3ed + 1 file; dump v2 only) -> helper 23 now beside skinshear
+- ws553-a3 (* Garage · phone UI ~02:45Z: SUPERSEDES ws553-a2 - skip a2 if not started, push it if done; ba2d906cc = 888c1323b + 5 files; + ws553_roster_v2.js) -> helper 23 now beside skinshear
