@@ -1,0 +1,5 @@
+pl-way-g1 addendum:
+- IDENTITY cub: card and master stdout are IDENTICAL once the wall-clock seconds are masked (the only differing bytes: '(75 s wall)' vs '(77 s wall)' and "wall":75 vs "wall":77). Same flight: completed at 397.3 s on both.
+- IDENTITY ls4: NO VERDICT. Both sides were cut by timeout -k 10 150 (exit 124) before printing anything (stdout empty on both, so the equal sha256 is of empty files). The ls4 HOME->HOME trace needs more than 150 s wall here.
+- GATES: CONTACT, FRAMECOST (15), ROUNDTRIP (5) red on card AND master; BUILD, COMMITHYGIENE pass on both => no card-only red.
+- Verdict word stays FAIL (red gates, known).
