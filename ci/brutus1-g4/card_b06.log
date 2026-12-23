@@ -4,3 +4,583 @@
 [run_gates] 0/12 jobs done · running ACCEPT 120 s, HOTHIGH 120 s
 [run_gates] 1/12 jobs done · running ACCEPT 150 s, TANKBAYS 3 s
 [run_gates] 1/12 jobs done · running ACCEPT 180 s, TANKBAYS 33 s
+[run_gates] 1/12 jobs done · running ACCEPT 210 s, TANKBAYS 63 s
+[run_gates] 2/12 jobs done · running ACCEPT 240 s, NACELLE 8 s
+[run_gates] 2/12 jobs done · running ACCEPT 270 s, NACELLE 38 s
+[run_gates] 2/12 jobs done · running ACCEPT 300 s, NACELLE 68 s
+=== NACELLE ===
+A. THE SPEC
+  ok   A the row writes fuselage.hang (true); none without it
+  ok   A the mast's station and chord ride along (0.7, 0.4) and the drawn mast is measured (hangX 1.4203 - 1.8963)
+  ok   A gone under a low wing and when off; clamped on a parasol (0.95, 0.1), a backwards hangX dropped
+B. THE FRAME
+  ok   B high wing: the mast (16 nodes, 0.925 m, 0.214 m chord) - its head tied to the hub's 8 root nodes and in the rod's cluster, its foot on the keel corners
+  ok   B high wing: no other tie from the wing to the cabin's rings (0), no cabane (0), nothing degenerate
+  ok   B high wing: the mast weighs 2.22 kg (2.4 kg/m); the aeroplane 166.1 kg (171.7 on the cabin)
+  ok   B high wing: the mast where the drawn one stands (1.67 - 1.884 m), the wheel under its chord (1.837), its 8 members all on the mast
+  ok   B parasol: the mast (20 nodes, 1.246 m, 0.214 m chord) - its head tied to the hub's 8 root nodes and in the rod's cluster, its foot on the keel corners
+  ok   B parasol: no other tie from the wing to the cabin's rings (0), no cabane (0), nothing degenerate
+  ok   B parasol: the mast weighs 2.99 kg (2.4 kg/m); the aeroplane 167.3 kg (171.9 on the cabin)
+  ok   B parasol: the mast where the drawn one stands (1.67 - 1.884 m), the wheel under its chord (1.837), its 8 members all on the mast
+B2. THE KEEL BEAM
+  ok   B2 the keel beam from the nose's ring to the mast's front (0 - 1.67 m, 2 stations, 2.00 kg), every station on its ring's bottom corners, its end on the mast's foot
+  ok   B2 none without the hanging nacelle
+  ok   B2 the twin keel: two tubes (2 stations a side, 0 - 1.67 m, 1.67 kg), each station on its ring's corners on its side and laddered across, both ends on the mast
+  ok   B2 the twin keel's tubes straight (stations within 0 m of the line; 0.126 m of rake nose to mast, the rings' own sill)
+  ok   B2 the twin and the single beam are the row's two answers
+C. THE AEROPLANE STANDS
+  ok   C high wing: parked 8 s it settles (fastest node 0.156 m/s); the hub held, 2 g more: the nose's keel moves 20.5 mm
+  ok   C parasol: parked 8 s it settles (fastest node 0.231 m/s); the hub held, 2 g more: the nose's keel moves 19.9 mm
+D. THE DRAWING
+  ok   D the pusher on the mast's back face (8.3 mm), the wheel at its middle and the row's offset, under its chord (-60.0 mm, the chord 214); a cabin 0.2 m shorter leaves the mast where it stands (0.0 mm)
+  ok   D the sunk wheel's square cut leaves the rod over it whole (0 rod faces below the rod)
+  ok   D the keel beam drawn straight and level (2 stations) from the cabin's first floor station (3.23 m; its floor 0.081 m under the beam) to the mast's foot (1.56 m, 0.04 into it)
+  ok   D the twin keel drawn: two tubes 0.49 m apart at the window's sill (-0.149 m), straight from the nose (3.376 m) to the mast's front (1.56 m)
+  ok   D high wing: the mast drawn from the wheel's fork (-0.227 m, 0.2 over the keel) up into the wing (0.532), no roof to cut (0)
+  ok   D parasol: the mast drawn (-0.227 to 0.882 m), no cabane strut (null)
+  ok   D without the row: no mast, no cut, the parasol's cabane drawn (8 members)
+GATE NACELLE: PASS
+[run_gates] 4/12 jobs done · running ACCEPT 330 s, METKIT 8 s
+[run_gates] 4/12 jobs done · running ACCEPT 360 s, METKIT 38 s
+[run_gates] 10/12 jobs done · running GAMEPREM 15 s
+[run_gates] 11/12 jobs done · running DMGSKIN 27 s
+[run_gates] 11/12 jobs done · running DMGSKIN 57 s
+[run_gates] 11/12 jobs done · running DMGSKIN 87 s
+=== DMGSKIN ===
+(109 s, 5 builds, damage on; TEAR 0.15)
+Cub:
+  the skin measured: 9 groups (genWing's and every member's tube), 11596 vertices, 21452 triangles; the wing fabric
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 89 broken, 30 frames with a new break, the skin checked on 219 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 52 payloads over 300 snapshots, 250914 bytes (4825 a payload), 15.247 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":2.517,"mesh":"skin","cage":false,"tri":5106}); the worst stretch of an edge of 2 cm or more 1.6497
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 2024 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 1056 of 1056 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 440840 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 81.1 ms generated (whole), 15.7 ms cage (nearest nodes; 11596 vertices); 136 events, 3.28 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 10297, cage 6632; torn (stretched past TEAR): generated 9067, cage 5576; vertices on detached pieces up to 45; the drape's deepest sag 1.3 cm; the nodes' frames 0.574 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (729 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2700 group poses)
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a wing member broke), 12 broken, 5 frames with a new break, the skin checked on 219 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 63 payloads over 300 snapshots, 31641 bytes (502 a payload), 1.788 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":2.1,"mesh":"skin","cage":false,"tri":3381}); the worst stretch of an edge of 2 cm or more 1.5590; HELD by cover ties on 214 frames, up to 1472 held triangles, their worst edge stretch 1.752
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 400 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 276 of 276 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 120018 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 15.3 ms generated (whole), 5.2 ms cage (nearest nodes; 11596 vertices); 38 events, 1.54 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 1170, cage 1115; torn (stretched past TEAR): generated 894, cage 839; vertices on detached pieces up to 1072; the drape's deepest sag 17.9 cm; the nodes' frames 0.165 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (729 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2700 group poses)
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (a fus member broke), 15 broken, 2 frames with a new break, the skin checked on 236 frames; pieces up to 1
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 35 payloads over 240 snapshots, 23137 bytes (661 a payload), 1.875 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":0.517,"mesh":"members","cage":false,"tri":12902}); the worst stretch of an edge of 2 cm or more 1.5184
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 192 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 96 of 96 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 45056 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 10.0 ms generated (whole), 3.4 ms cage (nearest nodes; 11596 vertices); 15 events, 1.31 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 482, cage 559; torn (stretched past TEAR): generated 386, cage 463; vertices on detached pieces up to 0; the drape's deepest sag 0.0 cm; the nodes' frames 0.147 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (36 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2160 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.589 us a snapshot
+Jodel:
+  the skin measured: 8 groups (genWing's and every member's tube), 12328 vertices, 22494 triangles; the wing fabric
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 32 broken, 4 frames with a new break, the skin checked on 222 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 16 payloads over 300 snapshots, 25096 bytes (1569 a payload), 3.218 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":1.333,"mesh":"members","cage":false,"tri":3820}); the worst stretch of an edge of 2 cm or more 1.6444
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 822 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 427 of 427 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 188678 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 110.1 ms generated (whole), 45.0 ms cage (nearest nodes; 12328 vertices); 19 events, 12.30 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 670, cage 794; torn (stretched past TEAR): generated 243, cage 367; vertices on detached pieces up to 1026; the drape's deepest sag 0.0 cm; the nodes' frames 0.295 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (624 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a tail member broke), 17 broken, 2 frames with a new break, the skin checked on 219 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 18 payloads over 300 snapshots, 5623 bytes (312 a payload), 0.513 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":1.45,"mesh":"skin","cage":true,"tri":2658}); the worst stretch of an edge of 2 cm or more 1.5416
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 544 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 276 of 276 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 434 of 119940 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 7.8 ms generated (whole), 6.2 ms cage (nearest nodes; 12328 vertices); 13 events, 8.94 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 296, cage 518; torn (stretched past TEAR): generated 20, cage 242; vertices on detached pieces up to 1026; the drape's deepest sag 8.0 cm; the nodes' frames 0.195 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (648 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (an impact of 9 g), 30 broken, 2 frames with a new break, the skin checked on 235 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 39 payloads over 240 snapshots, 13680 bytes (351 a payload), 1.437 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.01 mm from it ({"t":2.567,"mesh":"members","cage":false,"tri":3622}); the worst stretch of an edge of 2 cm or more 1.4989
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 768 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 384 of 384 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 178944 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 13.2 ms generated (whole), 5.0 ms cage (nearest nodes; 12328 vertices); 10 events, 1.43 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 789, cage 804; torn (stretched past TEAR): generated 405, cage 420; vertices on detached pieces up to 1026; the drape's deepest sag 0.0 cm; the nodes' frames 0.157 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (40 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (1920 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.562 us a snapshot
+metal Cessna:
+  the skin measured: 8 groups (genWing's and every member's tube), 11986 vertices, 21892 triangles; the wing not fabric
+  a trunk at 30 m/s, the centreline: CRASHED (broke up: the fuselage parted (TPB off the core)), 105 broken, 18 frames with a new break, the skin checked on 223 frames; pieces up to 5
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 36 payloads over 300 snapshots, 149396 bytes (4150 a payload), 29.801 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":3.15,"mesh":"skin","cage":false,"tri":3910}); the worst stretch of an edge of 2 cm or more 1.6495; HELD by cover ties on 223 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 2368 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 1266 of 1266 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 892 of 545464 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 57.9 ms generated (whole), 26.5 ms cage (nearest nodes; 11986 vertices); 89 events, 3.43 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 10252, cage 6274; torn (stretched past TEAR): generated 8986, cage 5008; vertices on detached pieces up to 4941; the drape's deepest sag 0.0 cm; the nodes' frames 0.267 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (616 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 6 frames with a new break, the skin checked on 220 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 65 payloads over 300 snapshots, 84826 bytes (1305 a payload), 5.023 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":3.767,"mesh":"members","cage":false,"tri":15286}); the worst stretch of an edge of 2 cm or more 1.6436; HELD by cover ties on 215 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 968 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 639 of 639 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 259072 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 14.4 ms generated (whole), 5.9 ms cage (nearest nodes; 11986 vertices); 27 events, 1.95 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 6854, cage 6639; torn (stretched past TEAR): generated 6206, cage 6000; vertices on detached pieces up to 4842; the drape's deepest sag 0.0 cm; the nodes' frames 0.219 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (640 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 46 broken, 6 frames with a new break, the skin checked on 235 frames; pieces up to 3
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 51 payloads over 240 snapshots, 76402 bytes (1498 a payload), 10.492 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.01 mm from it ({"t":2.467,"mesh":"members","cage":false,"tri":12873}); the worst stretch of an edge of 2 cm or more 1.5970; HELD by cover ties on 89 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 722 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 373 of 373 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 6346 of 158996 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 13.9 ms generated (whole), 5.7 ms cage (nearest nodes; 11986 vertices); 18 events, 1.23 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 5862, cage 5513; torn (stretched past TEAR): generated 5489, cage 5140; vertices on detached pieces up to 4842; the drape's deepest sag 0.0 cm; the nodes' frames 0.170 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (40 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (1920 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.337 us a snapshot
+Cessna floats:
+  the skin measured: 9 groups (genWing's and every member's tube), 13236 vertices, 24228 triangles; the wing not fabric
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 94 broken, 11 frames with a new break, the skin checked on 232 frames; pieces up to 7
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 19 payloads over 240 snapshots, 28054 bytes (1477 a payload), 3.839 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":0.483,"mesh":"members","cage":false,"tri":5726}); the worst stretch of an edge of 2 cm or more 1.6102; HELD by cover ties on 232 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 1738 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.52 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 937 of 937 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 419412 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 70.4 ms generated (whole), 14.7 ms cage (nearest nodes; 13236 vertices); 35 events, 4.75 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 9379, cage 9579; torn (stretched past TEAR): generated 8424, cage 8642; vertices on detached pieces up to 4374; the drape's deepest sag 0.0 cm; the nodes' frames 0.299 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (72 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2160 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.684 us a snapshot
+twin floatplane:
+  the skin measured: 9 groups (genWing's and every member's tube), 12264 vertices, 22404 triangles; the wing fabric
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 3 frames with a new break, the skin checked on 235 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 20 payloads over 240 snapshots, 17580 bytes (879 a payload), 2.927 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":0.15,"mesh":"members","cage":false,"tri":15508}); the worst stretch of an edge of 2 cm or more 1.6212
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 416 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 208 of 208 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 97248 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 77.8 ms generated (whole), 18.4 ms cage (nearest nodes; 12264 vertices); 25 events, 3.30 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 1370, cage 1879; torn (stretched past TEAR): generated 1162, cage 1671; vertices on detached pieces up to 4572; the drape's deepest sag 11.0 cm; the nodes' frames 0.262 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (45 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2160 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.508 us a snapshot
+  ok    app.js: the skin's break path (38 calls) runs only through brkGen / brkCage, each returning at once unless the damage state holds a broken member
+  160/160 checks
+GATE DMGSKIN: PASS
+=== PATCHFAR ===
+20 checks
+GATE PATCHFAR: PASS
+=== METKIT ===
+composed with the town (19.8 s)
+  A 381 kit plots of 381 sown; the village 46 plots, 195 site items unique (19.9 s)
+  B/C 381 lots generated in 20.5 s (53.9 ms a lot, the dressing included); kept 3236 of the plans' 414757 triangles
+  B REPORT: the sample's unique houses carry 19 wall lamps / porch lights (0.4 a house); a kit lot none (the kit house's windows glow by its lights byte)
+  D the harbour's water 0; 12 water plots: 10 jetties (the other stairs land on the beach), 10 piers | REPORT the unique path's tide (world.waterH(0, 0)): -Infinity - kept for every place but Metlakatla
+  F 58 outbuildings in the table for Metlakatla: {"outhouse":12,"storage shed":42,"garage":4} (52.3 s)
+  G the host: 439 instances, 307 geometries, 36.8 MB, 433 looks, built in 801 ms; the obstacles: 429972 lod-1 triangles rasterised in 479 ms, 47029 cells of 1 m (53.8 s)
+  45 checks, 53.9 s
+GATE METKIT: PASS
+=== WATER ===
+1. PARITY - the shipped GLSL against world.waterH
+PASS the world exports sea / setSea
+PASS setSea made 32 trains (the uniform array holds 32)
+PASS a sea point found on the analytic world
+PASS 3000 samples, t up to 1e5 s: max |waterH - gerstnerJS| = 1.09e-11 m (at t 78517)
+PASS the Gerstner GLSL stays inside the transpiler's subset
+PASS the GLSL is the reduced-phase form (cos(k d - phase), phase = mod(om t - ph, 2 pi))
+PASS one wGerstnerH in water.js, spliced into both stages from the one string
+PASS 30_solver.js publishes its clock (get t)
+PASS app.js hands the solver's clock to WATER.setTime after the step (sim.t, or the drawn pose's time: G1100)
+PASS no trains: 0
+PASS the felt band: 8 trains felt (the swell band, L >= 0.75 L), 24 drawn as slope only
+PASS waterH is the felt band, not the sum of all 32 (the two differ)
+PASS the two-train sea is felt whole
+PASS the golden: setWind([3,0,4]) draws 32 trains, A 0.0900 L 10.000, FNV 63eccad3 (pinned 63eccad3)
+
+2. THE RULES
+PASS one onBeforeCompile assignment in water.js (1)
+PASS ATMO.inject(sh) is the hook's first statement
+PASS nothing interpolated into the hook's GLSL (the cache key is the hook's source)
+PASS the uniform arrays hold 32 trains
+PASS seaFrom at 30 m/s: 32 trains <= 32
+PASS render_world.js lifts the patch on the GPU (the CPU loop is the no-shader path only)
+PASS the far plane is at the level on every tier (the stock tier steps under the wavy patch only while it is up)
+PASS the buoys and the patch read the shader's clock (the solver's)
+PASS the sea, the patch and the lakes take the one material with their body attribute
+PASS the coast and lake fields reach the water
+PASS the wind reaches the water (setWindVis)
+PASS build.js lists water.js before render_world.js
+PASS dev.html carries water.js
+PASS five samplers of its own: uWSdf, uWCalm, uWDetail, uWInter, uWMirror
+PASS the interaction slot (setInteraction) exists and the shader reads it
+
+3. THE LAWS
+PASS preset sea: abs 0.46/0.36/1.28 opa 2.17 sct 0.010/0.014/0.004 wave 1 detail 1 depth 14 m
+PASS preset lake: abs 0.55/0.72/2.70 opa 1.56 sct 0.001/0.001/0.000 wave 0 detail 0.55 depth 4 m
+PASS preset river: abs 0.40/0.34/1.11 opa 1.71 sct 0.009/0.011/0.004 wave 0 detail 0.35 depth 1.5 m
+PASS preset premises: abs 0.46/0.36/1.28 opa 2.17 sct 0.010/0.014/0.004 wave 0 detail 0.7 depth 6 m
+PASS clear water is blue (0.0010/0.0063/0.0303)
+PASS a muskeg lake is near-black (0.0011/0.0011/0.0005)
+PASS a bloom is green (0.0022/0.0080/0.0033)
+PASS a silted river is milky (0.0696/0.1409/0.0944)
+PASS the sea upwells under 2 %, green over blue - no lagoon (0.0105/0.0138/0.0042)
+PASS every body is three constituents (cdom, chl, sed)
+PASS the mirror replaces the IBL only where the capture has something, its colour un-premultiplied (alphaToCoverage resolves to a partial alpha)
+PASS the capture is multisampled (its depth texture a resolve: the clouds' composite samples it while drawing into it)
+PASS the capture hides the water, reuses the shadow maps, restores the target and the background
+PASS the capture draws the sky dome at the mirrored eye first (and hands it back to its parent)
+PASS app.js hands the world's sky dome to the capture
+PASS the sky pass makes the dome VISIBLE for its own draw (opts.hide had already silenced it) and puts it back
+PASS Bruneton's mean Fresnel is applied AFTER the mirror's mix (the probe and the capture dim alike)
+PASS the mirror API, 'off' by default (the GRAPHICS row hands its own: G2830)
+PASS the mirror's clock is real seconds (never a count of calls)
+PASS the mirror is projected from the undisplaced position (never the faceted one)
+PASS the slope walks the POINT on the water (the mirrored eye's reflected ray back to the plane), never the capture's uv
+PASS the mirror's plane rides uWMirror4.w (the walk needs it) and the walk is capped at 15 % of the view distance
+PASS a 'periodic' mirror fades out with altitude (full to 500 m, gone by 900 m) - never a cliff; an ON (live) one has no ceiling, an AUTO one fades like master (G2830)
+PASS the re-capture distance scales with the eye's height (3 m at the dock, 5 % of the altitude above it)
+PASS the walk over 2000 eyes: flat water gives back the point (0 misses), it stays on the plane (0), it never exceeds the cap (0)
+PASS the eye re-captures at 3 m / 3 deg, a jump (15 m / 12 deg) at once
+PASS GRAPHICS has the reflections row and hands it to the water
+PASS the mirror is AUTO on current, gamer and ultra (the user's ladder, 4 Dec, 4f176f1f8), off on laptop, potato and retro ({"laptop":"off","potato":"off","retro":"off","current":"auto","gamer":"auto","ultra":"auto"})
+PASS the reflections row: sky only / auto / on (three ways, the menu's ON is 'live')
+PASS an unknown reflections value is 'off', never 'periodic' (periodic/off/live/auto)
+PASS AUTO is the ring: no switch over land (the plane kept, the inland dissolve), faded out from fadeFrom to maxAgl; ?wrefl=legacy = master's old AUTO; ON (live): the sticky sliding plane, no ceiling
+PASS app.js hands the water under the eye (null over land) every frame and never switches the mirror off at a shore
+PASS the plane: sea 0, over land 10 s later 0 (kept), a lake 22 m below slides 1.78 -> 24.1 -> 38.2 (never a jump), a pond 507 m below leaves it 38.2, an eye under the kept lake level takes the sea's 0, a cut snaps 5.5
+PASS a water body off the capture's plane keeps the probe (one plane, one body; the slide makes the hand-over a dissolve)
+PASS THE WATER SEEN: seen 1111, hidden 11000, out of view 0000, back 0011 (the answers land two polls late; the capture runs on 1); the queries are freed on leaving live
+PASS a live capture is skipped while the newest answered frame drew no water pixel (the last capture stays bound)
+PASS a context with no occlusion queries answers seen (the capture runs)
+PASS WS-395: the water's draws ask a query only while a capture reads them (a poll in the last second) and never past 512 pending - no pile-up for the first capture after a long stretch without one (asked in the gap 0 (pending 4), pending at most 512, after 3 polls 0, back 0011)
+PASS G2839 SHIPPED: without ?wrefl the ring, the hull's reflection and the shadow are the water (?wrefl=legacy / b / c / bc for the rigs); the hull's uniforms under #ifdef W_HULL
+PASS the hull's sampler and block live under #ifdef W_HULL, defined on the material with the hull (the default; not under ?wrefl=legacy / c) - nothing interpolated
+PASS the ring: full to 1000 m from land and 300 m up, gone by 1300 / 400 m (the fades outside the user's numbers); AUTO's, the default (?wrefl=legacy: none)
+PASS the ring keeps the sky and the clouds in its capture (MIR.ringSky, G2839 (b): one sky within the ring; false = the probe through alpha 0), weighted by height x distance to land
+PASS mirror every N: 30 frames parked capture 30 / 15 / 10 times at N = 1 / 2 / 3 (20 kept), 10 rolling at N = 3; a jump or a turn captures at once; the count comes BEFORE the split capture's parts, which wait (Perf Lead's parked finding, 23 Dec); N = 1 by default (the user tried N3 in flight, 23 Dec: "quite noticeable"; ?mirrorevery=3 = that try)
+PASS the lake's mirror is gone by 105 m from its shore, by 150 m with 'lake reflections: far'; the sea's 150 m stays, and ?mirlakein= is left alone
+PASS lakes keep today's full mirror: a plane over the sea's level is a lake - today's height fade and capture (grass and cover in it), the inland dissolve only
+PASS the aircraft's own reflection only while the mirror is not OFF (OFF = the sky; the shadow stays everywhere)
+PASS the ring's distances to land and water come from the coast and lake fields on the CPU (no terrain queries, no streaming)
+PASS one sky: under the mirror's weight the probe's lobe scales by MIR.skyK (1: today's lobe by default) and its level rises to the capture's (1 / the scene's environmentIntensity under the ring; 1 elsewhere)
+PASS the switch: the sea's mirror off (lakes kept), the hull capture under b, the sea receiving the shadow under c
+PASS perspBounds: no offset = the symmetric frustum, a whole-frame offset the same, the lower-right quarter [0, 0.513] x [0, -0.289]
+PASS the worker's snapshot carries each float's water level and the page takes it (the spray's y)
+PASS the spray never throws from a missing level (the drawn water under the keel)
+PASS the wake's foam (the field's) is drawn on every tier; the whitecaps and the shore's lap stay the full tier's
+PASS sigma^2 grows with the footprint
+PASS sigma^2 grows with the wind
+PASS sigma^2 inside Cox-Munk's total, roughness inside [0.05, 1]
+PASS at 7 m/s: the horizon's sigma^2 0.0388 (roughness 0.44), the dock's 0.00000 (roughness 0.06)
+
+4. THE TILE
+PASS deterministic (64x64, two bakes byte-equal), no NaN
+PASS the bake in steps is the one-task bake byte for byte (64 yields: every row)
+PASS periodic across the seam: mean step 5.56 at the wrap vs 6.32 inside
+PASS zero-mean slope (0.000, -0.000)
+
+5. THE FIELD
+PASS the field's API (stamp / fieldStep / fieldOn), 384^2 texels over 192 m
+PASS the kernel's response is never negative (min 0.0066 on the axis, 0.0260 on the diagonal)
+PASS the kernel sums to zero (-1.8e-9)
+PASS the response is |k| over the band: 0.50 |k| at lambda 31 texels, 1.00 at 12.6, 0.98 at 6.3
+PASS the fine level's highest mode: omega dt = 0.148 at the 1/30 s clamp (< 0.5)
+PASS two levels over 192 m (384 / 96: 0.50 / 2.0 m texels), viscosity 0.04
+PASS the derive pass sums both levels' slopes
+PASS damping per SECOND: a wave's e-fold 8 s, the foam's 2 s (never per frame)
+PASS a stamp displaces h and h_prev together (never a velocity)
+PASS the absorbing rim (0.04 of the box)
+PASS the derive pass writes the slot's encode (slope over [-2, 2]) and the shader decodes the same
+PASS the state is cleared to 0 on first use (not the scene's sky colour)
+PASS the slot is half float (a byte slot cannot hold a zero slope: 127.5 rounds to a tilt over the whole box)
+PASS fieldStep reads the caller's target before its clears and restores it after its passes
+PASS app.js stamps press / ring / foam from the hydro's own numbers
+PASS the wake ribbons are retired (the field carries the wake)
+PASS app.js steps the field at the CG (with its velocity) every frame while a floatplane is over water, on the frame's own dt (G586)
+PASS without hydro the field runs only when the dev panel forces it, something ASKS for it, or the wet body is in contact (each ask expires)
+PASS the ask EXPIRES (half a second) and is read off window.WATER (a bare WATER throws where the layer is absent - GATE UISMOKE caught exactly that)
+
+6. THE SPRAY
+PASS spray.js loads headless: make + the two kinds
+PASS the puff is a heavy drop (gravity 1, grow 1, 0.005-0.012 m), streaked, ringing the water where it lands; a faint mist beside
+PASS droplet: life 0.5-0.9 s, size 0.003-0.009 m, grow 1, drag 0.12, gravity 1
+PASS puff: life 0.7-1.3 s, size 0.005-0.012 m, grow 1, drag 0.15, gravity 1
+PASS mist: life 1-1.6 s, size 0.25-0.45 m, grow 1.3, drag 2.2, gravity 0.1
+PASS the sprite shader splices the log-depth chunks (both stages)
+PASS the sprite shader ends in three's tone-mapping and colour-space chunks
+PASS the sprite is stretched along its velocity
+PASS the sprite is lit by the sun and the sky, alpha-blended (never additive)
+PASS app.js draws the spray through spray.js (both kinds emitted, lit each frame)
+PASS build.js lists spray.js beside water.js
+PASS the bow wave: a press ahead of the stem while under way
+PASS spray.js makes the chine sheets (log-depth + tone-mapping chunks)
+PASS the spray, violent: drops 0.003-0.009 / 0.005-0.012 m held at ~1 px and streaked; the sheets gust, shake, tear in travelling holes and shed chunks
+PASS the chine sheets: three layers, a thin film (clear face-on, dense at grazing), soft at the waterline, torn into speckle, the sun through them
+PASS app.js builds two sheets per float off the wet chine stations and commits them each frame
+PASS the droplets peel off the sheet's far edge with its velocity (G2838b: a wider spread)
+PASS the join lists floatStrut among the truss kinds (its members exported for app.js's two-end follow)
+
+7. THE BAYS
+PASS the analytic world has no shelter (calmField null, calmAt 1): its sea is as it was
+PASS Jolene composes in node (the shelter is read on the shipped island)
+PASS the shelter: 310 x 392 cells of 100 m, built once on first use in 77 ms
+PASS the open sea untouched: 96.2 % of the sea's cells at calm 1 exactly
+PASS the south fjord, its head (-500, -5800): calm 0.000 (sheltered: under 0.05)
+PASS the south fjord, mid (300, -3600): calm 0.000 (sheltered: under 0.05)
+PASS Port Chester, its head (-1350, -8550): calm 0.000 (sheltered: under 0.05)
+PASS the south fjord, its mouth (2500, 1300): calm 1.000 (open: 1 exactly)
+PASS the open west sea (-10500, -9000): calm 1.000 (open: 1 exactly)
+PASS the far sea (20000, -10000): calm 1.000 (open: 1 exactly)
+PASS the fjord's mouth is a dissolve: the steepest step along the fjord 0.195 per ~98 m (<= 0.25)
+PASS the wind's ripple kept in a bay: waveK 0.25 at the fjord's head (the dial 0.25), 1 on the open sea
+PASS waterH(x, z, t) on 2914 sea points: 2791 open (the unscaled sum to the bit), 123 waveK x the sum (20 of them deep in a bay: the ripple)
+PASS the bay at the SEA base (300, -3600): 0.026 m of ripple at a 5 m/s sea, 0 in calm air (glassy only when the wind is)
+PASS one source: WATER.calmAt / waveK (the ring, the shader's bytes and ripple) against the world's at 3000 points each, worst 0.0e+0 / 0.0e+0
+PASS no field set: the water reads calm 1 everywhere (the analytic world, the flat field)
+PASS the shader: on the sea's body the shelter blends the swell's slopes and the ripple row toward the lake's and thins the whitecaps; a lake / river / premises row untouched
+PASS the near patch is lifted by the same factor the floats feel (waterH x waveK, the field's ripple dial) - the hull sits in the wave it is drawn in
+PASS render_world hands the world's own field to the water (no second shelter)
+PASS the ring over a bay takes the lake's rule by the bay's weight - after the 'off' return (the reflections off still pay nothing)
+
+GATE WATER: PASS
+=== GAMEPREM ===
+ROOM (how many of each fit, empty):
+  cub      club/bare 6 · club/full 2 · works/bare 21 · works/full 14 · field/bare 0 · field/full 0
+  jodel    club/bare 9 · club/full 3 · works/bare 24 · works/full 24 · field/bare 2 · field/full 0
+  c172     club/bare 4 · club/full 2 · works/bare 18 · works/full 13 · field/bare 0 · field/full 0
+  caravan  club/bare 4 · club/full 1 · works/bare 12 · works/full 8 · field/bare 0 · field/full 0
+  twinBush club/bare 2 · club/full 1 · works/bare 12 · works/full 8 · field/bare 0 · field/full 0
+  - page: import tells the player document
+696 checks
+GATE GAMEPREM: FAIL (1 of 696)
+(exit code 1)
+=== ACCEPT ===
+THE LEGS (5 min, 75 % throttle, HOME + 300 m; TAS calm-air)        TAS km/h  VCruise (clamp)    flow           endurance flown / shakedown   range
+    cub                                                                   124.1   112.7 (129.4)      10.887 kg/h 15.12 L/h 178.6 min / 199 min   338.4 km (shakedown 375)
+    jodel                                                                 133.5   126.4 (150.8)      10.887 kg/h 15.12 L/h 198.4 min / 222 min   408.1 km (shakedown 467)
+    c172                                                                  199.1   192.2 (209.2)      26.569 kg/h 36.9 L/h  344.7 min / 385 min   1094.2 km (shakedown 1233)
+    metal                                                                 199.1   192.2 (209.2)      26.569 kg/h 36.9 L/h  344.7 min / 385 min   1094.2 km (shakedown 1233)
+  (the flights: 314 s wall on 4 processes; reports/evidence/ACCEPT/flights.json)
+  238 checks, 0 failed
+GATE ACCEPT: PASS
+=== PILOTS ===
+the pack: 4 pilots, bodies, the companion, 16 knobs, 12 trait phrases - the roster exactly
+  the bodies: brian=ch01 bryce=ch42 remy=remy megan=ch22 (chars_table keys, shipped manifests); ch20 / ch02 not recruits; no download
+  the clamp (the core (PILOT-PERSONA landed)): 4 pilots x 12 growth points, every knob in range, a fixpoint, the same values today and after train 40; a wild person clamped
+  night-shy on the day's almanac (G2665): June's 21:00 / 04:00 flown, 22:30 to 02:54 refused, past midnight wrapped; a night job's leg refused before the wait
+  refusals: the 4 recruits x 12 legs (brian: wind > 18 kt, a leg ending at 19.5 h); 6 hooks each on its leg alone, at its boundary; refuses-nothing, fearless, the order
+  the career: the companion with careerNew, every unhired pilot on offer (G3618), the wage at the end of each day, hire / fire / the boat, the place follows the aeroplane, growth capped and monotone
+  the text: every key resolves (72 draft keys); the Block 5 import
+  the sandbox: the career doors inert without ?career=1 (careerCrewProfile undefined; the row, the logbook, the flight's end, the crew body under CAREER_DEV); the persona select PILOT-PERSONA's own
+5471 checks
+GATE PILOTS: PASS
+=== ENERGYBASE ===
+14 aeroplanes held against the baseline, 1334 nodes, 208 fittings
+GATE ENERGYBASE: PASS
+=== TANKBAYS ===
+1. THE CORE: four mounted bays, billed where they are
+  ok   1a the mounted bays are appended after the old ones, whose order is untouched  (nose cabin underFloor aftCabin wingRoot wingPanel wing2Root wing2Panel wing2LE strut podAft boom aeroAft aeroNose)
+  ok   1a each is a body bay to the frame, with its mount, its rule and its name
+  ok   1b every bay, the new ones too, has a volume (the outside ones: their rule's room)  (podAft 60 L, boom 40 L, aeroAft 499 L, aeroNose 366 L)
+  ok   1b behind the pod: outside the skin (its room is the rule's), from the pod's aft end  (1.40..2.00 m)
+  ok   1c a tank behind the pod weighs where it sits: 0.3 m aft moves the CG by its kilos (fuel and shell) x 0.3 / M  (CG moved 14.1 mm, 17.5 kg x 0.3 / 372 kg = 14.1 mm; 14.4 kg of fuel on the nodes)
+  ok   1c the burn drains it in place: its fuel on the nodes at its station, and an empty tank moves the CG away from it  (4 fuel nodes, their centre -0.495 m from the CG; empty: CG 20.0 mm)
+2. THE EDITOR: behind the pod, on the rod, in the fairing - placed, judged, drawn, said
+  ok   2a behind the pod is offered on a pod and rod whose aft face is free, the face measured  (face at 2.175 m)
+  ok   2a the 20 L jug finds its place and fits  (clear)
+  ok   2a ...on the centreline, upright (taller than it is deep)  (W 0.319 H 0.375 L 0.206 m)
+  ok   2a ...against the pod's aft face (the cradle reaches it), behind it  (gap 13 mm, station 2.294 m)
+  ok   2a the station written into the vessel IS the drawn one (the ledger bills what is drawn)
+  ok   2a ...and committed to the spec the aeroplane flies  (2.294 / 0.5)
+  ok   2a its cradle is drawn (the tray and the two pads to the face), none of it red
+  ok   3a the clean jug: no scanned map (no grunge), translucent  (maps [], opacity 0.72)
+  ok   3a its owner is declared (GATE PROGRAMS: feature / system / variant)  (aircraft / fuel tanks and batteries / clean plastic jug)
+  ok   3a ...and the fuel inside's own program variant (a plain transparent standard material): no new shader
+  ok   3b the flown aeroplane's door (CAGE_ENERGY.material off the payload's record) rebuilds the same clean jug
+  ok   3b the moulded plastic is kept as it was (its scanned set where the page has it, opaque)  (maps [])
+  ok   2a the flown aeroplane carries the 20 L where the spec put it  (14.40 kg of fuel)
+  ok   2b pushed into the pod it is red, with what it meets  (84 mm into a crew member; not against the pod’s aft face: the cradle reaches 150 mm forward and finds nothing to bolt to (slide it forward))
+  ok   2b slid away from the face it is red: the cradle has nothing to bolt to  (not against the pod’s aft face: the cradle reaches 150 mm forward and finds nothing to bolt to (slide it forward))
+  ok   2c on the rod: offered as a tank slung under the tube  (2.28..3.83 m)
+  ok   2c ...a cylinder under the rod, its top a clamp's band below it  (22 mm under the rod)
+  ok   2c ...on two clamps round the tube and their hangers
+  ok   2d with the aero aft drawn, behind the pod is not offered, in words  (the aero aft fairing covers the pod’s aft face: put the tank inside the aft fairing)
+  ok   2d ...the aft fairing is  ({"key":"aeroAft","mode":"inside","x0":2.222927451604767,"x1":2.825580109426366,"roomL":113.29274660254512,"face":null})
+  ok   2d a 15 L tank inside the fairing finds its place under the rod  (at 2.39 m, lv 0.25)
+  ok   2e with the pusher on the aft face, behind the pod is not offered, in words  (the pod’s aft face carries the pusher engine: there is no room for a tank behind it)
+  ok   2e a tank left there keeps its bay: drawn nowhere, red with the reason  (the pod’s aft face carries the pusher engine: there is no room for a tank behind it - the tank is kept and weighed at its station but not drawn: move it to another bay)
+  ok   2e ...and the spec keeps it (weighed at its station, the builder's fuel never dropped silently)
+  ok   2e a rod tank behind a pusher: placed where it clears, or red with its reason  (clear at 3.12 m)
+  ok   2d with the taper panels closing the frame behind the pod, its face is not offered, in words  (the taper’s panels close the frame behind the pod: there is no open face to strap a tank to (the taper panels off opens it))
+  ok   2f the pusher disc is measured off its drawn blades  (at 2.77 m, 1.71 m across)
+  ok   2f a tank in the disc is red and says so; one a hand past its tip, or behind its plane, is not  (["in the propeller’s disc (it sweeps 856 mm round its hub; a tank stays a hand clear of it)",null,null])
+GATE TANKBAYS: PASS
+=== HYDRO ===
+bank slope max 1.371 (bound 2.0)
+wet fraction 53.8%
+A0 sweep riverCells: 4824 >= 2924 >= 1953
+hydro: 528 reaches | 175.8 km | 365 lakes (28168 cells) | bake 507 ms | 14 checks, 0 failed
+GATE HYDRO: PASS
+=== HOTHIGH ===
+--- 1. the solver reports its own air ---
+  ok   Tyl Strip exists, 103 m up
+  ok   sigma 0.9216 matches the model at 104 m (0.9216)
+  ok   the hot day is thinner than the datum
+  ok   rho is the datum times sigma
+  ok   easK is sqrt(sigma)
+  ok   density altitude 843 m is above the strip's 103 m
+  ok   the piston makes 91.1% of its rated power
+  ok   a 103 m strip on a standard day is sigma 0.9900 — small, and real
+  ok   and the engine notices
+--- 2. the take-off run, flown ---
+  GEN: 296 m standard -> 352 m hot (DA 845 m, sigma 0.921), ratio 1.190
+  ok   GEN take-off run grows: 1.190 in [1.03, 1.6]
+  ok   GEN unstick EAS is unchanged: 0.994 in [0.94, 1.06]
+  ok   GEN unstick TAS is higher: 1.030 in [1.01, 1.12]
+  ok   GEN TAS 95 > EAS 91 km/h in thin air
+--- 3. electric against piston, in the same thin air ---
+  turbine  ISA 154 m / 4.44 m/s  ->  DA 1614 m: 198 m / 4.10 m/s on 100% power  (x1.286)
+  ok   the turbine custom row reached the solver
+  ok   on the piston's own propeller (1.73 m against 1.73 m)
+  ok   flat-rated: still 100% power at DA 1614 m (sigma 0.854)
+  ok   the turbine loses less field length than the piston (x1.286 against x1.480)
+  ok   at sea level the difference is the kerosene, the installation and the gauge's response: +2.76 kg for 50 L (the fuel +4.00, the install -1.58)
+  ok   and the heavier fuel costs a few metres of sea-level run, no more (152 -> 154 m)
+  ok   above the flat band the turbine lapses with its core: 78% at 5 000 m (sigma 0.601)
+  piston   ISA 152 m / 4.45 m/s  ->  DA 1614 m: 225 m / 3.53 m/s on 83% power  (x1.480), service ceiling 6718 m
+  electric ISA 135 m / 3.99 m/s  ->  DA 1614 m: 172 m / 3.68 m/s on 100% power  (x1.274), service ceiling 6214 m
+  ok   both builds really got the engine they asked for (rotax912_warp / emrax228_3blade)
+  ok   and the solver read the declared aspiration off each
+  ok   the piston is down to 83% power up there
+  ok   the motor is not
+  ok   electric loses less field length (x1.274 against x1.480)
+  ok   and the piston really does lose some
+  ok   piston ISA take-off run is a number
+  ok   piston service ceiling is inside the model
+  ok   piston absolute ceiling is at or above the service ceiling
+  ok   electric ISA take-off run is a number
+  ok   electric service ceiling is inside the model
+  ok   electric absolute ceiling is at or above the service ceiling
+--- 4. a whole circuit, off a hot strip, in sheared wind ---
+t=   0.0 -> ROLL V=2.6 alt=104.5 x=-1895 z=0.9
+t=  18.6 -> LIFTOFF V=25.2 alt=104.6 x=-2156 z=-0.3
+t=  29.8 -> CLIMB V=26.5 alt=128.0 x=-2476 z=1.5
+t=  89.0 -> CROSSWIND V=26.9 alt=287.5 x=-4245 z=-0.5
+t= 124.8 -> DOWNWIND V=26.3 alt=370.7 x=-4755 z=-764.4
+t= 124.8 -> BASE V=26.3 alt=370.7 x=-4756 z=-764.9
+t= 179.3 -> FINAL V=24.0 alt=259.7 x=-4654 z=-194.1
+t= 324.9 -> FLARE V=21.0 alt=109.7 x=-2241 z=0.1
+t= 329.9 -> ROLLOUT V=20.4 alt=104.6 x=-2154 z=-0.1
+t= 342.9 -> STOPPED V=2.9 alt=104.5 x=-2056 z=-0.2
+TOUCHDOWN: sink=1.17 m/s x=-493 z=-0.1 V=74 km/h
+STOP: x=-2056 z=8789.6 rolloutPitchMin=7.9 strain ch=0.7% gr=10%
+WING (hot afternoon, ~100 m gravel strip, wind sheared off a 10 m reference): flap 2.9..3.2 deg | chatter 0.6 deg/s
+air: sigma 0.922 · DA 843 m · power 91%
+wind over the strip: 2.78 m/s at 2 m agl, 3.49 at 10, 4.94 at 120
+GATE HH-GEN: PASS
+flown and computed at 35 C / 1008.00 hPa; 0 checks failed, 0 circuit(s) failed
+GATE HOTHIGH: PASS
+
+──────── summary ────────
+NACELLE   PASS    89.0 s
+DMGSKIN   PASS   109.1 s
+PATCHFAR  PASS     0.1 s
+METKIT    PASS    54.0 s
+WATER     PASS     8.9 s
+GAMEPREM  FAIL    17.6 s
+ACCEPT    PASS   373.8 s
+PILOTS    PASS     0.6 s
+ENERGYBASE PASS     0.4 s
+TANKBAYS  PASS    85.2 s
+HYDRO     PASS     4.8 s
+HOTHIGH   PASS   147.4 s
+total            890.9 s
+wall             502.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

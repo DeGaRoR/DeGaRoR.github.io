@@ -1,4 +1,4 @@
-IN PROGRESS brutus1-g4: card so far 36/3/0 (P/F/NV by gate), NEW rows 0 so far (none)
+IN PROGRESS brutus1-g4: card so far 47/4/0 (P/F/NV by gate), NEW rows 0 so far (none)
 card = df5e50ba969b87d2500f7e4d505e6557bae449c3 (built), master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (built). P/F/NV counted by gate over the 79 run (NV includes CUT); 7 SKIPPED-BROWSER, never PASS. Verdict = each gate's / shard's own GATE line; no GATE line = NO VERDICT; ETIMEDOUT = CUT. Rows matched card vs master by text with numbers stripped; each row printed word for word.
 
 ==== card vs master BY ROW, per red gate ====
@@ -33,6 +33,15 @@ card = df5e50ba969b87d2500f7e4d505e6557bae449c3 (built), master = 9bc7a13a5ca5b3
     card:   FAIL selecting the root does not show every row the editor renders — 1752 vs 1760
   -- same (card and master): 0 --
   -- only on master: 0 --
+
+### GAMEPREM
+  card:   GAMEPREM FAIL
+  master: (not run yet)
+  (master not run yet)
+  -- NEW (card only): 0 --
+  -- same (card and master): 0 --
+  -- only on master: 0 --
+  (no FAIL row printed on the card: verdict from the GATE line / no GATE line)
 
 ==== card: every gate / shard ====
 TREESHEETS      | SKIPPED-BROWSER | not run: drives a browser (page_rig.js); this box runs node only
@@ -82,18 +91,18 @@ CARDFUZZ        | PASS | GATE CARDFUZZ: PASS
 PARTS           | FAIL | GATE PARTS: FAIL
 NEWPLANE-BUILDS | PASS | GATE NEWPLANE-BUILDS: PASS
 BLDLIGHT        | PASS | GATE BLDLIGHT: PASS
-PATCHFAR        | RUNNING | 
-METKIT          | RUNNING | 
-WATER           | RUNNING | 
-GAMEPREM        | RUNNING | 
-ACCEPT          | RUNNING | 
-PILOTS          | RUNNING | 
-ENERGYBASE      | RUNNING | 
-HYDRO           | RUNNING | 
-HOTHIGH         | RUNNING | 
-DMGSKIN         | RUNNING | 
-TANKBAYS        | RUNNING | 
-NACELLE         | RUNNING | 
+PATCHFAR        | PASS | GATE PATCHFAR: PASS
+METKIT          | PASS | GATE METKIT: PASS
+WATER           | PASS | GATE WATER: PASS
+GAMEPREM        | FAIL | GATE GAMEPREM: FAIL (1 of 696)
+ACCEPT          | PASS | GATE ACCEPT: PASS
+PILOTS          | PASS | GATE PILOTS: PASS
+ENERGYBASE      | PASS | GATE ENERGYBASE: PASS
+HYDRO           | PASS | GATE HYDRO: PASS
+HOTHIGH         | PASS | GATE HOTHIGH: PASS
+DMGSKIN         | PASS | GATE DMGSKIN: PASS
+TANKBAYS        | PASS | GATE TANKBAYS: PASS
+NACELLE         | PASS | GATE NACELLE: PASS
 PREMCOOK        | PENDING | 
 ROLLSND         | PENDING | 
 INPUT           | PENDING | 
@@ -139,3 +148,4 @@ B04 END exit=0 2026-12-23T23:41:54Z
 B05 START 2026-12-23T23:41:56Z GARAGEFIRST,MEDIA,BUILD,LIGHT,FIT,CAGEFIT,FIN,ENGID,CARDFUZZ,PARTS,NEWPLANE-BUILDS,BLDLIGHT
 B05 END exit=1 2026-12-23T23:44:26Z
 B06 START 2026-12-23T23:44:29Z PATCHFAR,METKIT,WATER,GAMEPREM,ACCEPT,PILOTS,ENERGYBASE,HYDRO,HOTHIGH,DMGSKIN,TANKBAYS,NACELLE
+B06 END exit=1 2026-12-23T23:52:51Z
