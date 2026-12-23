@@ -1,0 +1,7 @@
+ls4_2026-11                empty0 A 219.27 B 220.04 (frame alone +0.77 kg); empty1 A 244.36 B 239.54 C 245.00 D 239.54
+beaver_2026-12-04          empty0 A 1115.42 B 1116.26 (frame alone +0.84 kg); empty1 A 1130.11 B 1127.01 C 1132.57 D 1127.10
+dc3_2026-10                empty0 A 7417.12 B 7422.64 (frame alone +5.52 kg); empty1 A 7464.80 B 7471.53 C 7471.93 D 7472.63
+cessna172r_2026-11-08      empty0 A 716.84 B 717.37 (frame alone +0.53 kg); empty1 A 723.69 B 723.72 C 723.69 D 723.72
+pc6_drafting_2026-11-11    empty0 A 1178.39 B 1179.82 (frame alone +1.43 kg); empty1 A 1196.11 B 1197.49 C 1196.71 D 1197.49
+spitfire_wip_2026-12-04    empty0 A 1825.30 B 1826.61 (frame alone +1.31 kg); empty1 A 1857.88 B 1858.46 C 1857.88 D 1858.46
+cub_2026-09-20_corrected   empty0 A 354.90 B 355.99 (frame alone +1.09 kg); empty1 A 355.69 B 356.75 C 355.69 D 356.75
