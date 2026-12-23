@@ -1,4 +1,4 @@
-RUNNING rds-slope: batch 2 of 2 since 2026-12-23T13:43:25Z
+DONE rds-slope on a3c909198: PASS 2 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 of 4; red: WS109
 WS109 FAIL [4 shards: PASS,FAIL,PASS,PASS] | FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
 RADIALDIV PASS
 TAILWHEEL PASS
