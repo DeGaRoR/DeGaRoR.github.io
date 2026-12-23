@@ -1,0 +1,67 @@
+== 790154f72 reds-3c (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js
+build exit 0
+FRAMECOST exit 1
+GATE FRAMECOST
+GATE FRAMECOST: FAIL (15)
+-- the 11 rows + stand terrainH at 790154f72 (plane, counter, baseline, now, mark):
+== 2752c1fd1e5a PROBE A (FRAMECOST, not to land): hotfix 92's R5 tail split by section under AER
+build exit 0
+FRAMECOST exit 1
+GATE FRAMECOST
+GATE FRAMECOST: FAIL (15)
+-- the 11 rows + stand terrainH at 2752c1fd1e5a (plane, counter, baseline, now, mark):
+-- new at 2752c1fd1e5a:
+FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4794
+FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5433
+FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15031
+FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 70920
+FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16939
+FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 954
+FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4141
+FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4612
+FAIL cub boot/garage:landing/draws.total rose 12304 -> 13072
+FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63193
+FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14476
+-- gone at 2752c1fd1e5a:
+FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 71196
+FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63427
+FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+== b0ac3e87f264 PROBE B (FRAMECOST, not to land): WS-260's CAGE_UI.republish under the cage off
+build exit 0
+FRAMECOST exit 1
+GATE FRAMECOST
+GATE FRAMECOST: FAIL (15)
+-- the 11 rows + stand terrainH at b0ac3e87f264 (plane, counter, baseline, now, mark):
+-- new at b0ac3e87f264:
+FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 71196
+FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63427
+FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+-- gone at b0ac3e87f264:
+FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4794
+FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5433
+FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15031
+FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 70920
+FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16939
+FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 954
+FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4141
+FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4612
+FAIL cub boot/garage:landing/draws.total rose 12304 -> 13072
+FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63193
+FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14476
+END 0

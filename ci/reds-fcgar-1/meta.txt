@@ -1,0 +1,10 @@
+job reds-fcgar-1
+ref 72d0acb320ca1ddb98f9f3c164b2cd0b0bfe086c -> 72d0acb320ca1ddb98f9f3c164b2cd0b0bfe086c
+start 2026-12-23T23:26:05Z
+nproc 4
+build 0
+cwd /workspace/wt-job-reds-fcgar-1
+cmd:
+echo "LINE 1/1 start $(date -u +%T): A0 REDS' command as sent (run.sh copied out to the scratchpad, not /tmp), from ref 72d0acb32's root: FRAMECOST --jobs=1 at 790154f72, 2752c1fd1 (claude/garage-fc-probe-a), b0ac3e87f (claude/garage-fc-probe-b), each built (never committed); it checks out each step and puts the tree back"; F=/tmp/claude-0/s/347597138356/scratchpad/q/fcg_run.sh; git fetch -q origin claude/garage-fc-probe-a claude/garage-fc-probe-b && cp ci/reds-fc92/run.sh $F && STEPS="790154f72 2752c1fd1e5a b0ac3e87f264" OUT=ci/reds-fcgar-1 bash $F; e=$?; git checkout -q --detach 72d0acb320ca1ddb98f9f3c164b2cd0b0bfe086c; grep -E "^==|exit|^GATE|END" ci/reds-fcgar-1/run.txt | cut -c1-120; echo "LINE 1 exit $e"
+HEADCHECK git rev-parse HEAD = 72d0acb320ca1ddb98f9f3c164b2cd0b0bfe086c = the job's ref 72d0acb320ca1ddb98f9f3c164b2cd0b0bfe086c
+end 2026-12-23T23:40:30Z

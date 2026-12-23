@@ -1,0 +1,16 @@
+FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4794
+FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5433
+FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180116
+FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15031
+FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 70920
+FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16939
+FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 954
+FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4141
+FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4612
+FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2039740
+FAIL cub boot/garage:landing/draws.total rose 12304 -> 13072
+FAIL cub boot/garage:landing/gl.calls rose 61478 -> 63193
+FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14476
+ratchet down: 181 counters fell below the baseline - run `node tools/_framecost_check.js --update` to keep the gain
