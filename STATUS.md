@@ -1,14 +1,13 @@
-2026-12-23T22:12:03Z
-RUNNING: brutus1-heads since 22:13Z (A0 Assist; card 97d4274d0 built, 13 gates; then each card red once on master 9bc7a13a5) | gliders-size2 (USER-ASKED, 0d776427f; 8 of 14 flights) beside it | cards-a4 rerun STOPPED by WORKER-5 at 22:12Z: the kernel OOM-killed one of its children (6 GB) at 22:00Z and its OPENORDER shards hold ~6 GB each; it goes to a helper, alone, when a slot frees | DONE since: heads-3 661b31de4, reds-foldup-1 f330a3a15, pl-aero-g1 4513db745 FINAL, gliders-prop12 f6351a0c3, gliders-size1 3e3ddcbf9 | DROPPED at their owners' word: ws550-1, heat-impact-6 | ON HELPERS: gliders-gates1 (whole battery, card side ca483cf15; since 21:05Z); gliders-gates1m (master a6ee96595; nudged ~21:55Z)
-QUEUE PLACES: 1 brutus1-heads (here) / 2 brutus1-engn (here, after brutus1-heads) / 3 gliders-size2 (here) / 4 gliders-gates1 (helper) / 5 gliders-gates1m (helper) / 6 cards-a4 rerun DERIVED,OPENORDER (helper, when a slot frees)
+2026-12-23T22:47:04Z
+RUNNING: brutus1-heads since 22:13Z (A0 Assist; card 97d4274d0 built, 13 gates; then each card red once on master 9bc7a13a5) | cards-a4 rerun STOPPED by WORKER-5 at 22:12Z (the kernel OOM-killed one of its children at 22:00Z; OPENORDER shards hold ~6 GB each); it goes to a helper, alone, when a slot frees | DONE since: gliders-size2 132d17437 (14 flights, logs whole), heads-3 661b31de4, reds-foldup-1 f330a3a15, pl-aero-g1 4513db745 FINAL, gliders-prop12 f6351a0c3, gliders-size1 3e3ddcbf9 | DROPPED at their owners' word: ws550-1, heat-impact-6 | ON HELPERS: gliders-gates1 (whole battery, card side ca483cf15; since 21:05Z); gliders-gates1m (master a6ee96595; nudged ~21:55Z)
+QUEUE PLACES: 1 brutus1-heads (here) / 2 brutus1-engn (here, after brutus1-heads) / 3 gliders-gates1 (helper) / 4 gliders-gates1m (helper) / 5 cards-a4 rerun DERIVED,OPENORDER (helper, when a slot frees)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 167; every result is on its claude/ci-results-<id> branch)
-- gliders-rest-base DONE (here; a0f4dff6c no build): archae rc=0 (pusher eppg 331 N, V 0.02 m/s at full thrust over 12 s), ls4 rc=0 (engine none)
+(last 36 of 168; every result is on its claude/ci-results-<id> branch)
 - gliders-rest-wip DONE (here; f2c1109c1 built a0daa5065748): archae rc=0 (same as base, 331 N, V 0.02 m/s); ls4 rc=0, mass 525 kg (base 482), at 10 s wing nodes WB touch/sink up to 0.058 m below ground, skid 108 at -0.012
 - gliders-checks1 DONE (here; 77bb2ee55 no build): geardip archae/ls4 rc=0; archae self HOME: rejected-takeoff at 14.7 s (0.08 m/s^2 at V=8.3, 'thrust is going nowhere'), stopped 17.1 s
 - gliders-rest-wip2 DONE (here; d443b78c0 built 51b609aee025): launch wheel fitted; archae now rolls under thrust (w23 8.95 m/s / HOME 17.62 m/s at 12 s); cartow: line 0 kN, tail member broke at 5.53 s
@@ -44,3 +43,4 @@ BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a
 - hbphone-1 DONE (helper; verified e695b3f77): A PASS; B FAIL 3 (lifted, no stuck; chapters 04A/04B not build, not Lab deck; miss showed a chapter); C FAIL 3 (lifted; no chapter / picker next / Lab deck); no rig line on touch emulation
 pl-aero-g1 FINAL 4513db745
 heads-3 DONE
+gliders-size2 132d17437
