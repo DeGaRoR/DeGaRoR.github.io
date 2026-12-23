@@ -1,0 +1,6 @@
+ref: pl-master-2
+sha: 790154f72e85d7fe1420a704dd7f0cf6c40cad35
+cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --only=UISMOKE,BOOT,WATER,LIGHT,GARAGEFIRST,COMMITHYGIENE --jobs=1
+start: 2026-12-23T19:05:19Z
+end: 2026-12-23T19:07:46Z
+node: v22.24.0
