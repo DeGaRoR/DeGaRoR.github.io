@@ -86,12 +86,6 @@ const GEN_CERT = {
   tailAsymMax: 0.8,          // G1836: 23.427(b)'s other side, 100 - 10 (n - 1) %, at most 80 %
   landK: 1.5,                // G1836: the airframe behind the gear at the gear's ultimate in the landing / ground / water cases
   rough: { A: 0.04, lam: 3, V: 8, secs: 12 },
-  // WS-557/A0's yes (PHYSICS release): THE ROLL-OUT OVER A BUMP. The LS4's monowheel fitting broke rolling out on the derelict
-  // 02/20 at 26-29 m/s, certified only for taxiRough's 8 m/s. Game's gliders-strip2 (the jolene world along 02/20's axis): the
-  // swell is milder than the rough taxi's (rms 2.3 cm, lambda ~17 m: ~3 m/s2 at 28 m/s) - what a landing meets there is the
-  // DISCRETE rise, 10 cm in 1 m on the centre line (slope 0.15). So a one-minus-cosine bump across the runway, h high and
-  // len long (max slope pi h / len = 0.157), met with the throttle closed at k x the touchdown speed (the drops' Vso)
-  bump: { h: 0.10, len: 2.0, k: 1.0, after: 2.0 },
   // G1891 (DMG-CERTCOST): A LANDING'S WINDOW, frames after the release (60 a second). On WHEELS the peaks that set the
   // envelope come in the first impact and its first rebound: the last frame that moved any member's envelope on the
   // three wheel builds was 14 / 13 / 42 of D2a's 120 (the Cub / the Jodel / the metal Cessna; tools/
@@ -119,7 +113,7 @@ const GEN_CERT = {
             C1: 0.012, nwMin: 0, lift: 2 / 3, oneFloat: 0.75 },      // 23.527 / 23.529 / 23.535
 };
 // the landing, ground and water cases (genCertify's names): the airframe takes them at GEN_CERT.landK
-const GEN_CERT_LAND = /^(drop|bow|taxiRough|bumpRoll|g[A-Z]|w[A-Z])/;
+const GEN_CERT_LAND = /^(drop|bow|taxiRough|g[A-Z]|w[A-Z])/;
 // the controls flown (genCertFlownCtl): a member's larger peak certifies it both ways
 const GEN_CERT_RING = /^flown(Elev|Rud)/;
 // G1895 (DMG-TUNE): THE FLOOR OUTSIDE THE WING. GEN_CERT.kappa (0.1) is the floor D2a's census sized ON THE WING: from 0.2
@@ -940,34 +934,6 @@ function genCertGroundLoads(def, nTD) {
 // operation" - the regulation names no field, so the field is GEN_CERT.rough, a stated assumption): a taxi at
 // GEN_CERT.rough.V over two crossed trains of bumps, the throttle on the speed, the rudder on the heading, the real
 // sim under the probe. A world of its own (the ground, no water, no trees: makeWorld is seconds; this is nothing)
-// WS-557: the roll-out over GEN_CERT.bump at V (throttle closed, the heading held on the rudder as genCertTaxi): settled on
-// flat ground, rolled 0.6 s, the bump laid across the path ahead of the wheels, every member's peak to `after` s past it
-function genCertBump(def, V) {
-  const Bp = GEN_CERT.bump; let x0 = 0, z0 = 0, fx = 1, fz = 0, s0 = 1e9;
-  const W = { terrainH: (x, z) => { const s = (x - x0) * fx + (z - z0) * fz - s0; return s > 0 && s < Bp.len ? 0.5 * Bp.h * (1 - CORE_MATH.cos(2 * Math.PI * s / Bp.len)) : 0; },
-              waterH: () => -1e9, trees: [], treesNear: (x, z, q) => { q.length = 0; return q; } };
-  const d2 = Object.assign({}, def, { cert: null, params: Object.assign({}, def.params, { damage: true, damageProbe: true }) });
-  const sim = makeSim(d2, W); sim.reset(0);
-  for (let f = 0; f < 120; f++) genCertStep(sim);
-  const xa = sim.axes()[0], hl = Math.hypot(xa[0], xa[2]) || 1; fx = -xa[0] / hl; fz = -xa[2] / hl; const h0 = Math.atan2(fz, fx);
-  // the bump's start: 0.6 s of roll ahead of the foremost node on the ground (whatever touches first meets it first)
-  let lead = -1e9; const c = sim.cgPos(); x0 = c[0]; z0 = c[2];
-  for (let i = 0; i < sim.n; i++) { const s = (sim.p[i * 3] - x0) * fx + (sim.p[i * 3 + 2] - z0) * fz; if (s > lead) lead = s; }
-  for (let i = 0; i < sim.n; i++) { sim.v[i * 3] = V * fx; sim.v[i * 3 + 2] = V * fz; }
-  s0 = lead + 0.6 * V;
-  const P = sim.damagePeak(); P.t.fill(0); P.c.fill(0);
-  const N = Math.round((0.6 + Bp.len / V + Bp.after) * 60);
-  for (let f = 0; f < N; f++) {
-    sim.ctl.thr = 0;
-    const xA = sim.axes()[0]; let dh = Math.atan2(-xA[2], -xA[0]) - h0; while (dh > Math.PI) dh -= 2 * Math.PI; while (dh < -Math.PI) dh += 2 * Math.PI;
-    sim.ctl.dr = Math.max(-1, Math.min(1, 3 * dh));
-    genCertStep(sim); genCertTap(sim, f);
-  }
-  const nb = def.beams.length, t = new Float64Array(nb), cc = new Float64Array(nb);
-  for (let bi = 0; bi < nb; bi++) { const b = sim.beams[bi];
-    t[bi] = Number.isFinite(b.fyP) ? P.t[bi] * b.fyP : 0; cc[bi] = Number.isFinite(b.fcP) ? P.c[bi] * b.fcP : 0; }
-  return { t, c: cc };
-}
 function genCertTaxi(def) {
   const R = GEN_CERT.rough, k1 = 2 * Math.PI / R.lam, k2 = 2 * Math.PI / (0.43 * R.lam);
   const W = { terrainH: (x, z) => R.A * CORE_MATH.sin(k1 * x + 0.7) * CORE_MATH.cos(0.8 * k1 * z) + 0.5 * R.A * CORE_MATH.sin(k2 * (0.6 * x + 0.8 * z)),
@@ -1330,7 +1296,6 @@ function* genCertifySteps(def, opt) {
     GD.push(['drop473', { fwd: Vso }]);
     for (const [nm, o] of GD) { tap(nm); const r = genCertDrop(def, nm === 'drop473' ? genCertSink(def) : sink, opt.world, o, settled, dropN); cases[nm] = { t: r.t, c: r.c }; lap(nm); yield nm; }
     if (!FLt) { tap('taxiRough'); cases.taxiRough = genCertTaxi(def); lap('taxiRough'); yield 'taxiRough'; }
-    if (!FLt && GEN_CERT.bump) { tap('bumpRoll'); cases.bumpRoll = genCertBump(def, Vso * GEN_CERT.bump.k); lap('bumpRoll'); yield 'bumpRoll'; }
     else { tap('wWeave'); const ww = genCertWaterWeave(def, opt.world); if (ww) cases.wWeave = ww; lap('wWeave'); yield 'wWeave'; }
     ground = genCertGroundLoads(def, drop ? drop.nz : 0);
     for (const [nm, F] of ground) put(nm, genCertForces(flight, genCertRelieve(def, F)));
