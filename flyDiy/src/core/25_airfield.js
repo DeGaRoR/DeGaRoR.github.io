@@ -1429,20 +1429,3 @@ function fleetSpots(aero, site, opts) {
   for (const sp of ring) { if (ok.length >= max) break; delete sp._d; if (test(sp)) ok.push(sp); }
   return { spots: ok, why, foot: env, ref: { x: r3(ref.x), z: r3(ref.z) } };
 }
-
-// GLIDERS (WS-524, the user 23 Dec via A0, option A): CAN THE PUSH GET THIS GLIDER FLYING? The push down Skyline Altiport
-// (app.js pushStep: 400 N for 4 s, then the slope alone) is offered only to a glider the slope can bring to 1.1 Vs. The
-// speed it can reach: the push's own v = 400 N x 4 s / m, then the free roll's energy down the run left
-// (g (grade - Crr) over the strip's length less the 120 m the push starts from its head), times PUSH_REACH.k. A coarse
-// estimate that decides by wide margins (gliders-push1, Skyline 334 m): the LS4 at 525 kg, 15.4 here against 16.6 m/s flown
-// (the edge's drop adds), needs 24.8 full of water / ~20 dry; the Archaeopteryx at 166 kg, 17.9 here against 14.2 flown at
-// its best (its drag on the nose skid), needs 12.6 and lifted off at 12.5. o: { m (kg), Vs (m/s, at that mass),
-// len (m), slope (the grade, a fraction; the record's, else 0.10), crr }. Returns { ok, v (reachable), need (1.1 Vs), why }
-const PUSH_REACH = { F: 400, t: 4, head: 120, crr: 0.046, k: 1, need: 1.1, slope: 0.10 };
-function pushReach(o) {
-  const P = PUSH_REACH, m = +o.m || 0, Vs = +o.Vs || 0;
-  if (!(m > 0) || !(Vs > 0) || !(+o.len > 0)) return { ok: true, v: null, need: null, why: undefined };   // (nothing known: offered as before)
-  const run = Math.max(0, +o.len - P.head), gr = Math.abs(+o.slope || 0) || P.slope, vp = P.F * P.t / m;
-  const v = P.k * Math.sqrt(vp * vp + 2 * 9.81 * Math.max(0, gr - (o.crr ?? P.crr)) * run), need = P.need * Vs;
-  return { ok: v >= need, v, need, why: v >= need ? undefined : 'too fast for the slope: it flies from ' + need.toFixed(0) + ' m/s, the slope gives about ' + v.toFixed(0) + ' - a winch or a tow' };
-}

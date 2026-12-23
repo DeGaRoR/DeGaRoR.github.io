@@ -117,7 +117,6 @@ if (mode === 'self') {
   const alt = aero('tw_ski'); start = alt;
   const ux = Math.cos(alt.hdg), uz = Math.sin(alt.hdg); x0 = alt.x + ux * (alt.len / 2 - 120); z0 = alt.z + uz * (alt.len / 2 - 120);
   lineUp(alt, x0, z0, alt.hdg + Math.PI); engOff();
-  if (C.pushReach) { const pr = C.pushReach({ m: sim.totalM, Vs: sheet.Vs, len: alt.len, slope: alt.slope }); console.log('PUSHREACH ' + (pr.ok ? 'offered' : 'GREYED') + ': reachable ~' + f(pr.v, 1) + ' m/s, it flies from ' + f(pr.need, 1) + (pr.why ? ' - ' + pr.why : '') + ' (25_airfield.js pushReach, the page\'s row)'); }
   pushF = [-ux, -uz]; hands = TW.makeTowHands(sim, { ground: alt.elev, axis: { x: x0, z: z0, ux: -ux, uz: -uz }, vRot: sheet.Vs > 0 ? 1.15 * sheet.Vs : undefined }); ap.setRoute(alt, aTo);   // (app.js pushTick's, GLIDERS 23 Dec)
 } else {
   start = aH;

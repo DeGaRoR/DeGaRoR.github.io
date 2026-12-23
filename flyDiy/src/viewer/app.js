@@ -25820,14 +25820,11 @@
       }
       const alt = startAero('tw_ski'), home = startAero('HOME'), al = a => (a && typeof stripAllows === 'function' ? stripAllows(gear, a) : { ok: !!a, why: 'no such field' });
       const pa = al(alt), ta = al(home);
-      // (GLIDERS WS-524, the user 23 Dec, option A: the push only for a glider the slope can get flying - 25_airfield.js pushReach;
-      //  the LS4, full of water, stalls at 22.5 m/s where the slope gives ~17: its row greyed, the reason on it)
-      let pr = { ok: true }; try { const sh = ap && ap.sheet, vs = (sh && (sh.Vs || sh.Vs1 || sh.Vs0)) || 0; if (alt && typeof pushReach === 'function' && sim) pr = pushReach({ m: sim.totalM, Vs: vs, len: alt.len, slope: alt.slope }); } catch (e) { pr = { ok: true }; }
       // (THE USER'S LAUNCH RULE, 13 Nov: from the altiport a glider starts by a simple PUSH only; the car tow and the winch
       //  only on a flat, long runway - Jolene AFB, HOME, alone. The car tow first: the user's glider start)
       return pre.concat([
         { id: 'cartow:HOME', mode: 'cartow', label: 'The car tow', sub: 'on a line behind the car down Jolene AFB 13/31, released at height', ok: !!home && ta.ok, why: !home ? 'no Jolene AFB' : ta.ok ? undefined : ta.why },
-        { id: 'push:tw_ski', mode: 'push', label: 'A push off Skyline Altiport', sub: 'down its 10 % slope, lifted off over the edge', ok: !!alt && pa.ok && pr.ok, why: !alt ? 'no altiport on this island' : !pa.ok ? pa.why : pr.ok ? undefined : pr.why },
+        { id: 'push:tw_ski', mode: 'push', label: 'A push off Skyline Altiport', sub: 'down its 10 % slope, lifted off over the edge', ok: !!alt && pa.ok, why: !alt ? 'no altiport on this island' : pa.ok ? undefined : pa.why },
         { id: 'winch:HOME', mode: 'winch', label: 'A winch launch', sub: 'on the cable to the club winch at the far end of Jolene AFB 13/31, released at the top', ok: !!home && ta.ok, why: !home ? 'no Jolene AFB' : ta.ok ? undefined : ta.why },
       ]);
     },
