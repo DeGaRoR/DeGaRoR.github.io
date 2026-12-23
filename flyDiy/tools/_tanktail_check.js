@@ -16,6 +16,9 @@
 //     garage's own commit) is not posted again when the answer lands - one post, one answer, the listeners told once; 4d-4f a spec
 //     that changed while the job was out is still asked (the newest aeroplane, as before)
 //   5 A FLOATPLANE KEEPS ITS SECOND ANSWER (its CG handshake reads each answer, G396): the same-spec request is posted
+//   6 A LAYER MADE AGAIN WITH THE SAME TRIANGLES KEEPS ITS SOUP (surfAll, three.js's own objects): new objects over the
+//     same bytes keep the soup and its obstacle grid, and the kept soup IS a fresh walk's, byte for byte; a vertex, a
+//     matrix, the layer frame, the scale or the attribute's layout changed - walked again; TANK_SOUP_KEEP_OFF walks always
 //   node tools/_tanktail_check.js        -> "GATE TANKTAIL: PASS|FAIL"
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -190,6 +193,85 @@ guard('5', () => {
   A.worker().flush();
   const b = A.E.balance();
   ok(b.posted === 2 && b.deduped === 0, '5a floats on: the same-spec request is posted again, as before (posted ' + b.posted + ', deduped ' + b.deduped + ')');
+});
+
+// ---- 6 a layer made again with the same triangles keeps its soup, and only then
+guard('6', () => {
+  const THREE = require(path.join(ROOT, 'vendor', 'three.min.js'));
+  const A = page(SPEC, {});
+  A.ctx.THREE = THREE;
+  const { surfAll, obstIndex } = A.E.soup;
+  // a sheet (two quads of skin and a dash face), the engine (an indexed box, turned) and the cowl (a plain cylinder and
+  // an interleaved strip), in a layer frame that is turned and moved
+  const sheet = { V: [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1]], F: [{ v: [0, 1, 2, 3], m: 'skin' }, { v: [0, 1, 5, 4], m: 'dash' }] };
+  const ctx = { mesh: sheet, P: { planeScale: 1 } };
+  const inv = new THREE.Matrix4().makeRotationY(0.3).setPosition(0.2, -0.1, 0.4);
+  const scene = new THREE.Scene();
+  const strip = () => {
+    const ib = new THREE.InterleavedBuffer(new Float32Array([0, 0, 0, 9, 1, 0, 0, 9, 0, 1, 0, 9, 1, 1, 0.5, 9, 0, 1, 0.25, 9, 1, 0, 0.125, 9]), 4);
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.InterleavedBufferAttribute(ib, 3, 0)); return g;
+  };
+  const geos0 = { box: new THREE.BoxGeometry(0.4, 0.3, 0.5, 2, 2, 2), cyl: new THREE.CylinderGeometry(0.2, 0.25, 0.6, 12).toNonIndexed(), strip: strip() };
+  let layers = [];
+  const make = (geos, o) => {
+    o = o || {};
+    for (const L of layers) scene.remove(L);
+    const eng = new THREE.Group(); eng.name = 'cageLayer:eng';
+    const box = new THREE.Mesh(geos.box); box.position.set(0.5 + (o.dx || 0), 0.4, -0.6); box.rotation.set(0.1, 0.2, 0.05); eng.add(box);
+    const cowl = new THREE.Group(); cowl.name = 'cageLayer:cowl';
+    const sub = new THREE.Group(); sub.position.set(0, 0.1, -0.9); cowl.add(sub);
+    sub.add(new THREE.Mesh(geos.cyl)); const st = new THREE.Mesh(geos.strip); st.position.set(-0.3, 0, 0); sub.add(st);
+    layers = [eng, cowl]; scene.add(eng); scene.add(cowl); scene.updateMatrixWorld(true);
+  };
+  // the same numbers in new objects: every array copied (geometry.clone), so nothing is shared but the bytes
+  const fresh = () => ({ box: geos0.box.clone(), cyl: geos0.cyl.clone(), strip: strip() });
+  const stat = () => A.E.index().soup || {};
+  make(geos0);
+  const S0 = surfAll(ctx, scene, inv), O0 = obstIndex(S0);
+  const nExp = 4 + geos0.box.index.count / 3 + geos0.cyl.attributes.position.count / 3 + 2;
+  ok(stat().built === 1 && S0.n === nExp, '6a the first walk builds the soup (' + S0.n + ' of ' + nExp + ' triangles, built ' + stat().built + ')');
+  ok(surfAll(ctx, scene, inv) === S0 && stat().built === 1 && stat().kept === 0, '6b the same objects: the key holds, as before');
+  make(fresh());
+  const S1 = surfAll(ctx, scene, inv);
+  ok(S1 === S0 && stat().built === 1 && stat().kept === 1, '6c the layers made again with the same triangles (new objects, new arrays): the soup stands (built ' + stat().built + ', kept ' + stat().kept + ')');
+  ok(obstIndex(S1) === O0, '6d ...and the obstacle grid on it stands');
+  const sigNew = S1.sig;
+  ok(surfAll(ctx, scene, inv) === S0 && stat().kept === 1, '6e it stands under the new objects\' key: the next ask is the key\'s own hit');
+  // the proof: a walk from nothing over the very same scene writes the same soup, byte for byte, under the same key
+  A.E.soup.take();
+  const F = surfAll(ctx, scene, inv);
+  const bytes = a => Buffer.from(a.buffer, a.byteOffset, a.byteLength);
+  ok(F !== S1 && F.n === S1.n && F.nSheet === S1.nSheet && F.sig === sigNew && bytes(F.buf).equals(bytes(S1.buf)) && bytes(F.tag).equals(bytes(S1.tag)),
+     '6f the kept soup IS a fresh walk\'s: n, sheet, key, every double and every tag, byte for byte');
+  A.E.soup.put(S1);
+  // anything else is walked again (each a walk more than the one before: B counts from here)
+  let B = stat().built;
+  const walked = () => { const b = stat().built, w = b === B + 1; B = b; return w; };
+  const moved = fresh(); moved.box.attributes.position.array[7] += 1e-6;
+  make(moved);
+  const S2 = surfAll(ctx, scene, inv);
+  ok(S2 !== S0 && !bytes(S2.buf).equals(bytes(S0.buf)) && walked(), '6g one vertex moved by a micrometre: walked again (built ' + stat().built + ')');
+  make(fresh(), { dx: 1e-9 });
+  const S3 = surfAll(ctx, scene, inv);
+  ok(S3 !== S2 && walked(), '6h a mesh moved by a nanometre (its matrixWorld): walked again');
+  make(fresh(), { dx: 1e-9 });                       // (new objects: the frame below is read by the soup's own confirm -
+                                                     //  under the same objects the key's rounded frame holds, as before)
+  const S4 = surfAll(ctx, scene, inv.clone().setPosition(0.2, -0.1, 0.4 + 1e-9));
+  ok(S4 !== S3 && walked(), '6i the layer frame moved by a nanometre: walked again');
+  make(fresh(), { dx: 1e-9 });
+  const S5 = surfAll({ mesh: sheet, P: { planeScale: 1.0000001 } }, scene, S4.inv);
+  ok(S5 !== S4 && walked(), '6j the plane\'s scale changed: walked again');
+  layers[1].children[0].children[1].geometry = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(strip().attributes.position.data.array), 3));
+  scene.updateMatrixWorld(true);
+  const S6 = surfAll({ mesh: sheet, P: { planeScale: 1.0000001 } }, scene, S4.inv);
+  ok(S6 !== S5 && walked(), '6k the same floats read another way (interleaved -> plain, the stride gone): walked again');
+  A.ctx.TANK_SOUP_KEEP_OFF = true;
+  make(fresh(), { dx: 1e-9 });
+  const k0 = stat().kept, b0 = stat().built;
+  surfAll({ mesh: sheet, P: { planeScale: 1.0000001 } }, scene, S4.inv);
+  make(fresh(), { dx: 1e-9 });
+  surfAll({ mesh: sheet, P: { planeScale: 1.0000001 } }, scene, S4.inv);
+  ok(stat().kept === k0 && stat().built === b0 + 2, '6l TANK_SOUP_KEEP_OFF: every new set of objects walked, as before (the A/B)');
 });
 
 console.log('GATE TANKTAIL: ' + (fails ? 'FAIL' : 'PASS'));

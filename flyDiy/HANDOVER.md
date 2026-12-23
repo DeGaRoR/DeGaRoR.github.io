@@ -322937,3 +322937,17 @@ row is red on the old source. Nothing drawn or planted changes; no setting chang
 - app.js refreshIndicators: the standing posts are kept (placed again) when the answer's numbers, the def, the sim and its lattice, the aids switched on and the propeller offset are all what they were made from. window.FLYDIY_IND_STAT counts builds and keeps.
 - GATE TANKTAIL 4a-4f: one post and one answer for the same spec asked twice; a newer spec is still asked and lands last. 5a: floats keep their second answer.
 - UISMOKE-PHONE: a new answer builds the posts, the same answer keeps them (CG_READ unchanged), a moved one (cgX +5 cm) builds them again.
+
+## TANK-TAIL 4: a layer made again with the same triangles keeps its soup (23 Dec 2026, PERF-LEAD / FORK-TANK)
+
+- The HP's Cub (hp-test-3b, Lab, the garage's first 13 s): the worst task, 480-565 ms at +1.3 s, is the sliced nose shaping's end. It runs relayout -> placeAll -> noseAuto -> noseAutoGen -> surfAll + obstIndex, all synchronous, before the generator's first yield and its NOSE_AUTO check; obstIndex is most of it.
+  - The soup's key names the layer's mesh OBJECTS (o.id). A layer built again over the same numbers (the engine or the cowl after the first paint) missed it, and the obstacle grid, keyed by the soup object, was dealt again.
+- _cage_energy.js surfAll: on a key miss the soup confirms what it was made of, byte for byte (never a hash):
+  - each mesh's position and index arrays compared as raw bits, plus their layout (count, itemSize, normalized, interleaved stride, offset);
+  - its matrixWorld and the layer frame, element by element with Object.is;
+  - the sheet object, its scale, and the layer each mesh tags.
+  - If all of it matches, the soup stands under the new key a fresh build would carry, so the grid stands too. Anything else is built as before.
+  - window.TANK_SOUP_KEEP_OFF (or RELEASE_FAST_OFF) builds every time. CAGE_ENERGY.index().soup counts built / kept.
+- The NOSE_AUTO key is unchanged (it reads S.sig, set exactly as a fresh build sets it).
+- GATE TANKTAIL 6a-6l (three.js's own objects in a vm): new objects over the same bytes keep the soup and its grid, and the kept soup IS a fresh walk's, byte for byte. A vertex (1 um), a matrix (1 nm), the frame (1 nm), the scale, or the attribute's layout changed means walked again; the switch walks always.
+  - Red both ways: the confirm forced false fails the keep rows (4 FAIL), forced true fails the walk rows (6 FAIL).
