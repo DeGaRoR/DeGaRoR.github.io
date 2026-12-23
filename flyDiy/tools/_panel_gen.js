@@ -297,7 +297,16 @@ const PACK_MODES = [[false, true], [true, 'strip'], [true, true]];
 function layout(A, o) {
   // WS-553: a fit that says layoutV 2 (new builds, a card re-laid out) takes the v2 rules; every other card lays out
   // through the code below, byte for byte as it did
-  if (o && o.layoutV === 2) return layoutV2(A, o);
+  if (o && o.layoutV === 2) {
+    // ...and NEVER LESS ON THE DASH THAN v1 (the roster's tight boards: the LS4's pod, the Risen, the Christen Eagle -
+    // the controls placed first took the room of dials v1 had fitted): when v2 leaves something off, v1 is laid out too
+    // and the one that leaves less off stands (a screen 1000, a control 100, a dial 10, a breaker 1), marked v2fallback
+    const L2 = layoutV2(A, o);
+    if (!L2.lossCost) return L2;
+    const o1 = Object.assign({}, o); delete o1.layoutV;
+    const L1 = layout(A, o1);
+    return lossCostOf(L1) < L2.lossCost ? Object.assign(L1, { v2fallback: true, lossCost: lossCostOf(L1) }) : L2;
+  }
   if (o && Array.isArray(o.screens) && o.screens.length) {
     let best = null;
     for (const [fr, mode] of PACK_MODES) {
@@ -677,6 +686,13 @@ function placeExtras(A, o, L) {
 // The zones are a strong preference (a score), not a wall: when the zoned pass leaves something off the dash, an
 // unzoned pass is tried and the one that loses less wins (a screen 1000, a control 100, a dial 10, a breaker 1).
 const V2 = { wide: 1.10, cluster: 0.55, reach: 0.35, twoSeat: 0.10, zoneK: 5, pitch: [0.030, 0.026], low: 4 };
+// what a layout leaves off, weighed in the user's order (GPS, controls, dials): a screen 1000, a control or the gear 100, a
+// dial 10, a breaker 1 (v1 places every switch, so its swLost is empty)
+function lossCostOf(L) {
+  const ex = L.extraOverflow || [];
+  return 1000 * ex.filter(k => k === 'gps' || k === 'gps2').length + 100 * ((L.swLost || []).length + (ex.includes('gear') ? 1 : 0)) +
+    10 * (L.overflow || []).length + ex.filter(k => /^breaker:/.test(k)).length;
+}
 function layoutV2(A, o) {
   const a = layoutV2Pass(A, o, V2.zoneK);
   if (!a.lossCost) return a;
@@ -885,14 +901,16 @@ function layoutV2Pass(A, o, zoneK) {
   // the T as one block on the pilot's line (only the fitted ones, no blanking holes - the glass panel's rule, G2808)
   const tKeys = ['asi', 'alt', 'turn', 'dg', 'vsi'].filter(has).concat(aiKey ? [aiKey] : []);
   const tPos = k => (k === aiKey ? T_KEYS.ai : T_KEYS[k]);
-  let tDone = false;
-  if (tKeys.length >= 2) {
-    const rows = tKeys.some(k => tPos(k)[1] === 1) ? 2 : 1, R0 = D_BIG / 2;
+  let tDone = false, tAnchor = null;
+  const tTop = tKeys.filter(k => tPos(k)[1] === 0);
+  for (const blk of [tKeys, tTop.length >= 2 && tTop.length < tKeys.length ? tTop : null]) {
+    if (!blk || tDone || tAnchor || blk.length < 2) continue;
+    const rows = blk.some(k => tPos(k)[1] === 1) ? 2 : 1, R0 = D_BIG / 2;
     let best = null;
     for (let ax = -xLim; ax <= xLim + 1e-9; ax += 0.005)
       for (let ay = yTop - R0; ay - R0 - (rows - 1) * rowH >= yLow - 1e-9; ay -= 0.005) {
         let ok = true;
-        for (const k of tKeys) {
+        for (const k of blk) {
           const [c, rr] = tPos(k), cx = ax + (1 - c) * colW, cy = ay - rr * rowH;
           if (!dialClear(cx, cy, R0) || !dialOn(cx, cy, R0)) { ok = false; break; }
         }
@@ -902,8 +920,8 @@ function layoutV2Pass(A, o, zoneK) {
         break;
       }
     if (best) {
-      for (const k of tKeys) { const [c, rr] = tPos(k); putDial(k, best.ax + (1 - c) * colW, best.ay - rr * rowH, R0, 't'); }
-      tDone = true;
+      for (const k of blk) { const [c, rr] = tPos(k); putDial(k, best.ax + (1 - c) * colW, best.ay - rr * rowH, R0, 't'); }
+      if (blk === tKeys) tDone = true; else tAnchor = [best.ax, best.ay];   // (the top row stands: the rest aim at their slots)
     }
   }
   tBroken = tKeys.length >= 2 && !tDone;
@@ -919,10 +937,9 @@ function layoutV2Pass(A, o, zoneK) {
     radio: navScreen ? navScreen.cx : twoSeat ? (wide ? xCo : -sP * 0.30) : xP - sP * 0.40,
   };
   const ZG = { t: ZONE.pilot, eng: ZONE.copilot, radio: ZONE.copilot };
-  const order = (tDone ? [] : [aiKey, 'asi', 'alt', 'turn', 'dg', 'vsi']).concat(['gmeter', 'clock'])
+  const order = (tDone ? [] : [aiKey, 'asi', 'alt', 'turn', 'dg', 'vsi'].filter(k => !dials.some(d => d.k === k))).concat(['gmeter', 'clock'])
     .concat(['tacho', 'fuel', 'oilP', 'oilT', 'volts', 'hobbs'])
     .filter((k, i, a) => k && has(k) && a.indexOf(k) === i).concat(radioKeys);
-  let tAnchor = null;
   for (const k of order) {
     const r = rOf(k), g = GROUP[k] || k, head = dials.find(d => d.group === g);
     const slot = !tDone && tAnchor && tKeys.includes(k) ? [tAnchor[0] + (1 - tPos(k)[0]) * colW, tAnchor[1] - tPos(k)[1] * rowH] : null;
