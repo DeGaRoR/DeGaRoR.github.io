@@ -1,23 +1,30 @@
-PARTIAL stone-lod-1 at 715ab1559: GATE MATLIB: FAIL; GATE ROCKDARK: PASS; STRIPINC NO VERDICT (killed: exit code null); WALKSKIP NO VERDICT (its page child was killed: "page the child ended null SIGKILL", so its GATE WALKSKIP: FAIL is not the gate's own judgement). Both were memory kills (the kernel log shows 4 node processes killed by the cgroup OOM at 18:08Z, while this side run shared the box with another job's DERIVED shards). They are re-run ALONE, --jobs=1, as a follow-up on this branch.
+DONE stone-lod-1 at 715ab1559: GATE MATLIB: FAIL (a throw, see below); GATE ROCKDARK: PASS; retried alone: GATE STRIPINC: PASS; GATE WALKSKIP: PASS
 
-ref 715ab1559bd784021620c761b1319138dbb09d52 (claude/stone-lod-1), built in its own detached worktree (uncommitted, never pushed). run_gates --no-build --only=MATLIB,ROCKDARK,STRIPINC,WALKSKIP --verbose --jobs=1; full output in out.txt.
+== the retry (A0's default 3 after the OOM kill): each gate alone, run_gates --no-build --verbose --jobs=1, 19:01Z, on the box with no other job beside it (built by the queue in its own worktree, uncommitted). Every FAIL row and throw, word for word:
+--- STRIPINC: GATE STRIPINC: PASS
+--- WALKSKIP: GATE WALKSKIP: PASS
 
-== MATLIB's WS-577 PER STONE and ?stonelod=cell rows, word for word:
-  NOT PRINTED: MATLIB threw before reaching them, right after "SELF-TEST 3 WS-577: the old cells fail the 7-15 cm reach (738 m)" (a real throw, not a memory kill: MATLIB ran 14.7 s):
-
-== every FAIL row in full, per gate:
---- MATLIB
-    FAIL TypeError: Cannot read properties of undefined (reading 'attributes')
---- WALKSKIP
-    FAIL  page the child ended null SIGKILL
-
-== throws (stack traces), if any:
-  26:    at picOf (/workspace/wt-stonelod1/flyDiy/tools/_matlib_check.js:255:112)
-  27:    at /workspace/wt-stonelod1/flyDiy/tools/_matlib_check.js:263:188
-  28:    at wa.traverse (evalmachine.<anonymous>:3:74167)
-  29:    at ni.traverse (evalmachine.<anonymous>:3:74231)
-  30:    at Ma.traverse (evalmachine.<anonymous>:3:74231)
-  31:    at ya.traverse (evalmachine.<anonymous>:3:74231)
-  32:    at stonesSide (/workspace/wt-stonelod1/flyDiy/tools/_matlib_check.js:260:9)
-  33:    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-  34:    at async /workspace/wt-stonelod1/flyDiy/tools/_matlib_check.js:494:62
+== the first (side) run, as it was:
+  PARTIAL stone-lod-1 at 715ab1559: GATE MATLIB: FAIL; GATE ROCKDARK: PASS; STRIPINC NO VERDICT (killed: exit code null); WALKSKIP NO VERDICT (its page child was killed: "page the child ended null SIGKILL", so its GATE WALKSKIP: FAIL is not the gate's own judgement). Both were memory kills (the kernel log shows 4 node processes killed by the cgroup OOM at 18:08Z, while this side run shared the box with another job's DERIVED shards). They are re-run ALONE, --jobs=1, as a follow-up on this branch.
+  
+  ref 715ab1559bd784021620c761b1319138dbb09d52 (claude/stone-lod-1), built in its own detached worktree (uncommitted, never pushed). run_gates --no-build --only=MATLIB,ROCKDARK,STRIPINC,WALKSKIP --verbose --jobs=1; full output in out.txt.
+  
+  == MATLIB's WS-577 PER STONE and ?stonelod=cell rows, word for word:
+    NOT PRINTED: MATLIB threw before reaching them, right after "SELF-TEST 3 WS-577: the old cells fail the 7-15 cm reach (738 m)" (a real throw, not a memory kill: MATLIB ran 14.7 s):
+  
+  == every FAIL row in full, per gate:
+  --- MATLIB
+      FAIL TypeError: Cannot read properties of undefined (reading 'attributes')
+  --- WALKSKIP
+      FAIL  page the child ended null SIGKILL
+  
+  == throws (stack traces), if any:
+    26:    at picOf (/workspace/wt-stonelod1/flyDiy/tools/_matlib_check.js:255:112)
+    27:    at /workspace/wt-stonelod1/flyDiy/tools/_matlib_check.js:263:188
+    28:    at wa.traverse (evalmachine.<anonymous>:3:74167)
+    29:    at ni.traverse (evalmachine.<anonymous>:3:74231)
+    30:    at Ma.traverse (evalmachine.<anonymous>:3:74231)
+    31:    at ya.traverse (evalmachine.<anonymous>:3:74231)
+    32:    at stonesSide (/workspace/wt-stonelod1/flyDiy/tools/_matlib_check.js:260:9)
+    33:    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    34:    at async /workspace/wt-stonelod1/flyDiy/tools/_matlib_check.js:494:62
