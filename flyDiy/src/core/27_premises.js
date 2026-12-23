@@ -2856,10 +2856,20 @@ function zoneHangars(rec) {
   }
   return out;
 }
-// zonesOf(record, type?): [{ id, name, type, cat, shape, poly, centre, r, rect, marks, spots, hangar, legacy }] in the record's order
-function zonesOf(rec0, type) {
-  const rec = normalise(rec0), out = [];
-  for (const a of rec.layers.areas || []) {
+// zonesOf(record, type?, O?): [{ id, name, type, cat, shape, poly, centre, r, rect, marks, spots, hangar, legacy }] in the record's order
+// THE GAME'S RECORD IS THE COMPOSED ONE (* Garage, 23 Dec, DRIVE-TRIP): compose folds the areas into the v1 layers (expandAreas) and
+// leaves layers.areas empty - world.premises.rec has no zones; the overlay keeps the record's own areas as O.areas (the same key the
+// car reads, vehicle_island viAreas). So: the record's areas when it has any, else O.areas. ONCE PER LOAD: the overlay's answer is
+// kept with its areas (a WeakMap on the array), so a reader may call it every frame for nothing; the editor's raw record is not cached
+const ZONES_OF_O = typeof WeakMap === 'function' ? new WeakMap() : null;
+function zonesOf(rec0, type, O) {
+  const own = rec0 && rec0.layers && Array.isArray(rec0.layers.areas) && rec0.layers.areas.length ? null : (O && Array.isArray(O.areas) ? O.areas : null);
+  if (own && ZONES_OF_O) { let all = ZONES_OF_O.get(own); if (!all) { all = zonesFrom(own); ZONES_OF_O.set(own, all); } return type ? all.filter(z => z.type === type) : all.slice(); }
+  return own ? zonesFrom(own, type) : zonesFrom(normalise(rec0).layers.areas || [], type);
+}
+function zonesFrom(areas, type) {
+  const out = [];
+  for (const a of areas) {
     const z = a && zoneOfArea(a); if (!z || (type && z.type !== type)) continue;
     const shape = roundOk(a.round) ? 'round' : rectOk(a.rect) ? 'rect' : 'poly';
     const centre = shape === 'round' ? [+a.round.c[0], +a.round.c[1]] : shape === 'rect' ? [+a.rect.c[0], +a.rect.c[1]] : polyCentroid(a.poly);
@@ -3896,7 +3906,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
   for (const r of rec.layers.zones) if (r.poly && r.poly.length >= 3) { /* an airfield zone is its runway's ground: no plots, no trees */ if (r.kind === 'airfield') excl.push({ poly: r.poly, bbox: polyBBox(r.poly), what: ['trees', 'plots'], derived: true }); }
   yield 'premises: the overlay';
   const O = {
-    n: mods.length, nAuthored: nAuth, rec, stage: SV.staged ? { n: SV.n, tracks: SV.tracks } : null, frame: F, extent: ext, index, roads: roadObjs.filter(r => !r.runway), runways, aerodromes, shelves, ttypes,
+    n: mods.length, nAuthored: nAuth, rec, areas: areasRaw, stage: SV.staged ? { n: SV.n, tracks: SV.tracks } : null, frame: F, extent: ext, index, roads: roadObjs.filter(r => !r.runway), runways, aerodromes, shelves, ttypes,
     // G1385: the cover polygons' vegetation - vegAt(x, z) -> undefined (no polygon here) | null (none) | a mix name;
     // vegMixes the polygons' own biomes by '@id'; vegSig a string that changes when any of it does (the renderer's replant)
     // (and the strips' own clearances - G1385's third item: the fill and the ring replant on either)

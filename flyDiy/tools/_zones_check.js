@@ -21,6 +21,9 @@
 //     name gone, a zone-only area dropped) composes the same v1 layers (expandAreas) and hashes the same for the cooks
 //     (recordForCook) as the record itself; a zone renamed, or an invisible one moved, changes neither;
 //   4 THE EDITOR HAS ITS TOOL: premises_ui.js offers 'parkzone' in the AREAS tab, two clicks, and inspects props.zone.
+//   5 THE BUILT GAME SEES THEM (A0 23 Dec, * Garage's find): the island composed as the page composes it (island_node.js
+//     islandWorld, the built core) hands out a record with its areas folded (expandAreas); zonesOf(world.premises.rec, type,
+//     overlay) must give every zone of the record, type by type (O.areas, the key the car reads too), and the same answer again.
 // `--selftest`: doctored records, each must go red (an unknown type, a lost hangar, a duplicate name, a field without its
 // zone, a car place without one, a legacy lot, a zone that composes, a cook hash that reads a zone).
 'use strict';
@@ -152,6 +155,23 @@ if (SELF) {
   doc('a hangar spawn at a plot nobody holds', r => { r.layers.areas.push({ id: 'zt_w3', name: 'w3 shed', round: { c: [0, 0], r: 10 }, props: { zone: { type: 'hangar_spawn', cat: 'airfield', hangar: 'w3' } } }); });
   doc('a strip without its taxi path', r => { const w = r.layers.runways.find(q => q.id === 'w24'); w.taxiOut = null; });
   doc('a strip without its stand', r => { const w = r.layers.runways.find(q => q.id === 'w17'); w.stand = null; });
+}
+// 5 the built game (the core as built: tools/flight_core.js via island_node.js)
+{
+  let W = null, why = '';
+  try { W = require('./island_node.js').islandWorld('jolene', { premises: fs.readFileSync(path.join(__dirname, 'fixtures', 'island_jolene.json'), 'utf8') }); } catch (e) { why = e.message.split('\n')[0]; }
+  if (!W || !W.premises || !W.premises.overlay) { console.log('  FAIL 5 the island does not compose in node: ' + (why || 'no premises')); fail = true; }
+  else {
+    const P = W.premises, C5 = require('./flight_core.js'), PGB = C5.PREMISES_GEN || PG;
+    if (typeof PGB.zonesOf !== 'function') { console.log('  FAIL 5 the built core has no zonesOf: tools/flight_core.js is older than src/core (build it)'); fail = true; }
+    const zOf = (t) => (typeof PGB.zonesOf === 'function' ? PGB : PG).zonesOf(P.rec, t, P.overlay);
+    const all = zOf(), by = Z => { const o = {}; for (const z of Z) o[z.type] = (o[z.type] || 0) + 1; return JSON.stringify(o); };
+    const want = PG.zonesOf(REC);
+    console.log('the built game: ' + all.length + ' zones (record ' + want.length + '; the composed record\'s own areas ' + ((P.rec.layers && P.rec.layers.areas) || []).length + ', the overlay\'s ' + ((P.overlay.areas) || []).length + ')');
+    if (!all.length || all.length !== want.length || by(all) !== by(want)) { console.log('  FAIL 5 the built game\'s zones are not the record\'s: ' + by(all) + ' vs ' + by(want)); fail = true; }
+    if (zOf('car_park').length !== want.filter(z => z.type === 'car_park').length) { console.log('  FAIL 5 the built game\'s car parks are not the record\'s'); fail = true; }
+    if (JSON.stringify(zOf()) !== JSON.stringify(all)) { console.log('  FAIL 5 a second call gives another answer'); fail = true; }
+  }
 }
 console.log('\nGATE ZONES: ' + (fail ? 'FAIL' : 'PASS'));
 process.exitCode = fail ? 1 : 0;
