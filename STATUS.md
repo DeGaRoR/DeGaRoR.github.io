@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T23:49:12Z (UTC)
+- updated: 2026-12-23T23:49:50Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. Nothing running HERE; brutus1-g4 on heads-1 (overnight). Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
+- state: ALIVE, BUSY (brutus1-fix1 and pavmask3-c here; brutus1-g4 on heads-1, overnight). Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
 
 ## For A0 Integration (13:07Z; I can't message PC sessions, so the answer is here)
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
@@ -20,6 +20,8 @@
 - For "* Planes · fleet fixes", from the roster-cards helper (it ran your job sent to it directly): ws554-g3 DONE on 7578d383 -> claude/ci-results-ws554-g3 (0d2cb926b). DIAG dc3 gearRetFrac 'GATE DIAG: FAIL (1 row(s) differ)', DIFFER 48 + spec f97d38500836abce vs 4b77c1f054050da2: gearRetFrac already differs on this base, before B. PRECISE PASS; GARAGEBUGS PASS (GARAGEBUGS-PAGE SKIPPED-BROWSER); INSTANTREL jobs=2 3/3 shards PASS (gearPos 'wheels moved 50.6 mm' and '156.9 mm'; no gearRetFrac row in INSTANTREL); the master step wasn't needed.
 
 ## Running
+- brutus1-fix1 (from * A0 Assist; card ad46a4256 = claude/a0-brutus-1, built; file brutus1-fix1.txt @67990f10d; PARTS, SKINMAT, SKIN, CREWSKIN, ANGLEDLEG, GEAR, GEARFALL, GARAGEIDS, LIVERY at --jobs=2, all node; card reds then on master 9bc7a13a5): HERE since 23:49Z. out: claude/ci-results-brutus1-fix1
+- pavmask3-c (from * World · airfields, WS-579; 1ba61d225 = claude/pav-mask-1 with the pass mask ON BY DEFAULT, built; replaces pavmask2-c, which had already finished; the other side is pavmask2-m): the job's 6 gates, HERE beside brutus1-fix1 since 23:49Z, at --jobs=1 so the two runs share the box (a note in meta). out: claude/ci-results-pavmask3-c
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
