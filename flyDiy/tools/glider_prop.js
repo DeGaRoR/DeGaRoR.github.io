@@ -31,7 +31,8 @@ S.scene.traverse(o => {
   let lay = '', names = []; for (let q = o; q; q = q.parent) { if (q.name) names.push(q.name); if (!lay && /^cageLayer:/.test(q.name || '')) lay = q.name.slice(10); }
   const p = o.geometry.attributes.position, v = new THREE.Vector3(), pts = new Float32Array(p.count * 3);
   for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); pts[i * 3] = v.x; pts[i * 3 + 1] = v.y; pts[i * 3 + 2] = v.z; }
-  meshes.push({ key: (lay || '?') + '/' + (o.name || (o.parent && o.parent.name) || '?'), path: names.join('<'), pts });
+  const ix = o.geometry.index ? Array.from(o.geometry.index.array) : null;
+  meshes.push({ key: (lay || '?') + '/' + (o.name || (o.parent && o.parent.name) || '?'), path: names.join('<'), pts, ix });
 });
 const isBlade = m => /(^|<)edProp(<|$)/.test(m.path) || /blade/i.test(m.path);   // (the blades: the unnamed meshes of edProp, gliders-prop1)
 const isDrive = m => /(^|<)(edEng|edProp|edSpinner)(<|$)/.test(m.path);   // (the drive's own groups only: the rod's hub socket is structure - gliders-prop2 dropped it)
@@ -54,6 +55,22 @@ for (const m of meshes) {
     const r = Math.hypot(m.pts[i] - hub[0], m.pts[i + 1] - hub[1]);
     if (r - R < rad) { rad = r - R; radAt = [m.pts[i], m.pts[i + 1], m.pts[i + 2]]; }
     if (r < R) { const g = dz > 0 ? dz - (hi[2] - hub[2]) : -dz - (hub[2] - lo[2]); if (g < ax) { ax = g; axAt = [m.pts[i], m.pts[i + 1], m.pts[i + 2]]; } }
+  }
+  // (gliders-prop5: THE FACES TOO, not only the vertices - a long tube (the boom) has its vertices only at its ends, so a
+  //  vertex scan saw nothing over the disc while the raised disc cut 8 cm into it. Each triangle across the slab is cut by
+  //  planes every 2 cm of z; the cut segment's nearest point to the axis gives the radial margin)
+  const nT = m.ix ? m.ix.length / 3 : m.pts.length / 9, P = m.pts, vi = (t, c) => m.ix ? m.ix[t * 3 + c] : t * 3 + c;
+  for (let t = 0; t < nT; t++) {
+    const a = vi(t, 0) * 3, b = vi(t, 1) * 3, c = vi(t, 2) * 3, zs = [P[a + 2], P[b + 2], P[c + 2]];
+    const zl = Math.max(Math.min(...zs), hub[2] - BAND), zh = Math.min(Math.max(...zs), hub[2] + BAND); if (zl > zh) continue;
+    for (let z0 = Math.ceil(zl / 0.02) * 0.02; z0 <= zh + 1e-9; z0 += 0.02) {
+      const cut = []; for (const [u, w] of [[a, b], [b, c], [c, a]]) { const zu = P[u + 2], zw = P[w + 2]; if ((zu - z0) * (zw - z0) > 0 || zu === zw) continue; const k = (z0 - zu) / (zw - zu); cut.push([P[u] + k * (P[w] - P[u]), P[u + 1] + k * (P[w + 1] - P[u + 1])]); }
+      if (cut.length < 2) continue;
+      const [p, q] = cut, dx = q[0] - p[0], dy = q[1] - p[1], L2 = dx * dx + dy * dy, k = L2 > 0 ? Math.max(0, Math.min(1, ((hub[0] - p[0]) * dx + (hub[1] - p[1]) * dy) / L2)) : 0;
+      const x = p[0] + k * dx, y = p[1] + k * dy, r = Math.hypot(x - hub[0], y - hub[1]);
+      if (r - R < rad) { rad = r - R; radAt = [x, y, z0]; }
+      if (r < R) { const dz = z0 - hub[2], g = dz > 0 ? dz - (hi[2] - hub[2]) : -dz - (hub[2] - lo[2]); if (g < ax) { ax = g; axAt = [x, y, z0]; } }
+    }
   }
   if (isFinite(rad) || isFinite(ax)) rows.push({ key: m.key, rad, ax, radAt, axAt });
 }
