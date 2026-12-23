@@ -1,2 +1,1 @@
-IN PROGRESS (Tue Dec 22 22:57:22 UTC 2026)
-[run_gates] 13/84 jobs done · running OPENORDER/2 385 s, OPENORDER/3 353 s
+IN PROGRESS (Wed Dec 23 01:07:52 UTC 2026): run 1 killed by a worker restart at 47/84 jobs; run 2 started Wed Dec 23 01:07:00 UTC 2026
