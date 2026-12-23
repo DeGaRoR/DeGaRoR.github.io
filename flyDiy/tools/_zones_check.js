@@ -106,6 +106,7 @@ function check(rec, opts) {
   if (TOWN_SITE) places.push(['town ' + TOWN_SITE, N.layers.sites.find(s => s.id === TOWN_SITE)]);
   for (const id of CAR_SITES) places.push(['car site ' + id, N.layers.sites.find(s => s.id === id)]);
   for (const c of VI.viCarSites(N)) places.push([c.id, { at: { x: c.x, z: c.z } }]);
+  places.push(['the trapper cabin s42 (the user: reaching the cabin by car)', N.layers.sites.find(q => q.id === 's42')]);
   for (const C of VI.VI_CAR_PLACES) if (!VI.viCarSites(N).some(q => q.id === C.id)) out.push('2 the car place ' + C.id + ' names ' + (C.site || C.zone) + ', not in the record');
   for (const [what, s] of places) {
     if (!s || !s.at) { out.push('2 ' + what + ': not in the record'); continue; }

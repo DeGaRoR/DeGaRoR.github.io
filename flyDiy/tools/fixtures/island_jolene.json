@@ -51015,6 +51015,23 @@
       "cat": "town"
      }
     }
+   },
+   {
+    "id": "zc_s42",
+    "name": "Trapper cabin",
+    "round": {
+     "c": [
+      2205,
+      -16700
+     ],
+     "r": 6
+    },
+    "props": {
+     "zone": {
+      "type": "car_park",
+      "cat": "landmark"
+     }
+    }
    }
   ]
  },
