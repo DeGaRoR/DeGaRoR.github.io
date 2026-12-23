@@ -15,3 +15,8 @@ FAIL 5 a reset at 6000 (next: {"marks":0,"equal":true}) and a new view at 5700 (
 FAIL 6 FLYDIY_PHYS2 false: 6000 snapshots, 1308 differ (first at 4692 CROSSWIND); 1307 with a path: marker on 0, 1307 sent whole; bytes 126.53 MB against 126.53 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
 GATE SNAPSAME: FAIL (5)
 ##### step 3 exit 1 (02:35:48)
+##### step 4: cd flyDiy && node tools/_snapsame_check.js --selftest (02:35:50)
+PASS 1 the marker and the keys agree (host 'sim:same' [path,taxi], view 'sim:same' [path,taxi])
+PASS selftest: a path changed in place is caught (1308 snapshots differ)
+GATE SNAPSAME SELFTEST: PASS
+##### step 4 exit 0 (02:36:03)
