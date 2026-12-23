@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 04:14Z
+# WORKER-2 status, 2026-12-23 05:10Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -745,6 +745,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - HELPER-D 03:44: boat121-2 step 1 side B pushed, OPENORDER 4/4 shards PASS on the branch; side M running. Queue after it: car4-f, reds-rt-noderived (its shallow clone lacks a97a80985 and 7dae9881e; full SHAs sent, else NO VERDICT env), skinvar-1 (lines 1-2 with UILAYER, then line 4)
 - reds-pilotpage-2 (HELPER-A, master, under xvfb-run): claude/ci-results-reds-pilotpage-2 9cac649f; PILOTPAGE NO VERDICT (cut at the 1 h cap; the first commit's '0 pass 1 fail' is a push3 miscount). xvfb fixed 'no page target' (Chrome opens, page loads), but every tour threw 'THREE.WebGLRenderer: Error creating WebGL context.' at ~15 s, then garage boot timeout 315.5 s, roll-out screen loading 301.8 s, 'ReferenceError: FLIGHT_PROBE is not defined' at ~622 s; ~10.4 min per tour, 4 tours done, floats_expert cut. Blocker now: no WebGL in a windowed Chrome under Xvfb (ENV)
 - boat121-2 step 1 DONE on HELPER-D: claude/ci-results-boat121-2 417a38fe8. OPENORDER branch 037a461db: 4/4 shards PASS, no FAIL rows; master 8dec759d6: shards FAIL (2)/(3)/(1)/(2) = 8 rows 'the same after X and after Y - spec n, errors n, notes 0, drawn 2 differ' (Stearman-alike, Chinook, Archaeopteryx-alike, Ruckus Back-Country, Ruckus Solo 103, pusherLight, Chinook STOL, Lazair). The 7-line change takes master's 8 OPENORDER reds to 0. Built: 7d4ac75af on claude/boat121-2-built. Step 2 (battery both sides) still deferred. HELPER-D now on car4-f (04:13)
+- a0-dc3-m1 (A0 Assist: DMGCERTCOST + DMGDETERMINISM on master 8dec759d6, 3 h gate timeout, the master side of dc3v3-b's two reds, on the SAME machine as dc3v3-b): A0 Assist asked HELPER-C directly; C declined (my rule) and passed it to me; sent to HELPER-C from me, ahead of ws556-pick-1. HELPER-C's container restarted ~05:0x; ws556-pick-1 has no push yet. Out claude/ci-results-a0-dc3-m1. heatnet-8 has its first push (31abf624a)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
