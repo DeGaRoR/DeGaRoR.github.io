@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T21:11:39Z (UTC)
+- updated: 2026-12-23T21:11:44Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: openfus1-gates-b (* Garage; ref 392d1499e)
-- last progress: 2026-12-23T21:11:39Z side lane: 75-dc3v3-pics.json finished
+- running: skis2-g1 (A0 Integration (fork A0-SKIS; claude/a0-skis-2, built); ref ecd0b6e00)
+- last progress: 2026-12-23T21:11:44Z skis2-g1: started
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut4-1 (* A0 Assist; 4320f7a86; built), RESUMED from L08 at 15:54Z (paused 15:3xZ for pilot-bs-b).
