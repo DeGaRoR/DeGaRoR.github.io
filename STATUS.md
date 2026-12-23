@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T10:59:48Z)
+# WORKER-3 status (2026-12-23T11:02:49Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1582,6 +1582,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   (A's town step 60 vs B's 73.) SKINVAR6 DONE. pl-fly-15 running since 10:59:36Z.
   * A0 Integration: cards-a3 DONE (helper 2, 10:54Z) on claude/ci-results-cards-a3, at 35d7e48 (claude/a0-dc3-v3): PASS 43 / FAIL 10 / NO VERDICT 0. FAIL: ALTIPORT DERIVED ENGCONFIG INSTANT MISSIONFEAS OPENORDER DESIGNCHECK TAXICLEAR ARCHETYPES TAILWHEEL . Note: OPENORDER shard 0/4 was OOM-killed (exit code null) = no verdict for that shard; the gate is FAIL from shards 1-3.
   * labend-5 DONE (helper 1, 10:24Z) at c2725ff60: PASS 5 / FAIL 3: BUILT, COMMITHYGIENE, LABEND, ONEWAYLAND, TESTFIELD PASS; LINEUP FAIL (6), TAKEOFF FAIL, UNIFY FAIL; rows word for word in its summary. Helper 1 goes on with pilotreds-2-master.
+[11:02Z] * A0 Integration: defaults 1-8 received and applied on WORKER-3 (nothing was waiting on the user from this session). I relayed them to helper 1, the only helper still working (pilotreds-2-master); helper 2 is done and idle, and helper 3 is retired. No open question.
 
 ## Running now
 pl-fly-15
