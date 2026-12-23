@@ -1,45 +1,17 @@
-PARTIAL pl-way-2: (1) done, gates running
-
-== (1) pilot_trace --world jolene, the last-line JSON without its wall-clock field "wall" (A = 555fc1e03, B = the base 7187fb26c):
-  cub: IDENT   A: completed at 396.8 s | B: completed at 396.8 s
-  ls4: IDENT   A: rejected-takeoff at 40.3 s | B: rejected-takeoff at 40.3 s
-  dc3: DIFF (2 lines differ)   A: completed at 332.9 s | B: completed at 332.9 s
-      126c126
-      <   "drift": -0.89,
-      ---
-      >   "drift": -0.9,
-      225c225
-      <   "n": 6191,
-      ---
-      >   "n": 6190,
-  cfloats: DIFF (20 lines differ)   A: rejected-takeoff at 40 s | B: rejected-takeoff at 40 s
-      2,4c2,4
-      <  "VAppr": 31.7,
-      <  "Vs": 24.9,
-      <  "VsLanding": 24.9,
-      ---
-      >  "VAppr": 31.5,
-      >  "Vs": 24.8,
-      >  "VsLanding": 24.8,
-      29c29
-      <   "Vx": 29.9,
-      ---
-      >   "Vx": 29.8,
-      31c31
-      <   "runNeed": 211,
-      ---
-      >   "runNeed": 205,
-      43c43
-      <  "mass": 951,
-      ---
-      >  "mass": 941,
-      58,61c58,61
-      <   "LDGrun": 298.21,
-      <   "LDbest": 9.46,
-      <   "TORun": 211,
-      <   "Vbg": 32.57,
-      ---
-      >   "LDGrun": 295.27,
-      >   "LDbest": 9.44,
-      >   "TORun": 205,
-      >   "Vbg": 32.4,
+##### pilot_trace a cub: node tools/pilot_trace.js cub --world jolene --quiet (06:49:40)
+##### exit 0
+##### pilot_trace a ls4: node tools/pilot_trace.js ls4 --world jolene --quiet (06:50:45)
+##### exit 0
+##### pilot_trace a dc3: node tools/pilot_trace.js builds/candidates/dc3_2026-10.json --world jolene --quiet (06:51:19)
+##### exit 0
+##### pilot_trace a cfloats: node tools/pilot_trace.js bugReports/cessnaFloatsWOrks.json --world jolene --quiet (06:53:17)
+##### exit 0
+##### pilot_trace b cub: node tools/pilot_trace.js cub --world jolene --quiet (06:54:23)
+##### exit 0
+##### pilot_trace b ls4: node tools/pilot_trace.js ls4 --world jolene --quiet (06:55:13)
+##### exit 0
+##### pilot_trace b dc3: node tools/pilot_trace.js builds/candidates/dc3_2026-10.json --world jolene --quiet (06:55:50)
+##### exit 0
+##### pilot_trace b cfloats: node tools/pilot_trace.js bugReports/cessnaFloatsWOrks.json --world jolene --quiet (06:57:30)
+##### exit 0
+##### gates A (06:58:39)

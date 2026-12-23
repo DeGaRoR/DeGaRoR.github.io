@@ -14,3 +14,4 @@
 ##### exit 0
 ##### pilot_trace b cfloats: node tools/pilot_trace.js bugReports/cessnaFloatsWOrks.json --world jolene --quiet (06:57:30)
 ##### exit 0
+##### gates A (06:58:39)
