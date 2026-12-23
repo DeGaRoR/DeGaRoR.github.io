@@ -1,0 +1,9 @@
+rc=0
+== ls4 wgSparCap 1: wing.sparCap null, ledger empty 231.7 kg, with payload 481.7 kg
+  WING MEMBERS (plane 0): spanwise caps 108 (A L rho 81.42 kg), other 84 (16.53 kg); materials glass
+  LEDGER water 170.0(pay), wings 83.8, cabin 80.0(pay), fuselage 44.1, bracing 30.1, outfit 22.3, tail 10.9, elec 9.0, gear 7.8, furnish 7.0, waterTank 6.5, airbrake 3.4, avionics 2.4, engines 2.4, panel 1.6, fillet 0.5, vessel 0.0, fuel 0.0(pay), paint 0.0, cargo 0.0(pay)
+== ls4 wgSparCap 2: wing.sparCap 2, ledger empty 268.0 kg, with payload 518.0 kg
+  WING MEMBERS (plane 0): spanwise caps 108 (A L rho 124.98 kg), other 84 (18.66 kg); materials glass
+  LEDGER water 170.0(pay), wings 104.6, cabin 80.0(pay), fuselage 45.0, bracing 44.3, outfit 22.3, tail 11.1, elec 9.0, gear 7.9, furnish 7.0, waterTank 6.5, airbrake 3.4, avionics 2.4, engines 2.4, panel 1.6, fillet 0.5, vessel 0.0, fuel 0.0(pay), paint 0.0, cargo 0.0(pay)
+== DIFF wgSparCap 1 -> 2: empty 231.7 -> 268.0 kg (36.3); caps A L rho 81.42 -> 124.98, other 16.53 -> 18.66
+  LEDGER DIFF fuselage +0.9, wings +20.8, bracing +14.2, tail +0.3, gear +0.1

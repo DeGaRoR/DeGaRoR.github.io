@@ -1,0 +1,1 @@
+mkdir -p ci/gliders-wing1 && export FLYDIY_JOIN_NOCACHE=1 && timeout 600 node tools/glider_wing_members.js ls4 --caps=1,2 --list=60 > ci/gliders-wing1/ls4.log 2>&1; echo "rc=$?"; grep -E "^==|WING MEMBERS|LEDGER" ci/gliders-wing1/ls4.log | cut -c1-600

@@ -1,0 +1,133 @@
+
+== ls4 wgSparCap 1: wing.sparCap null, ledger empty 231.7 kg, with payload 481.7 kg
+  WING MEMBERS (plane 0): spanwise caps 108 (A L rho 81.42 kg), other 84 (16.53 kg); materials glass
+  LEDGER water 170.0(pay), wings 83.8, cabin 80.0(pay), fuselage 44.1, bracing 30.1, outfit 22.3, tail 10.9, elec 9.0, gear 7.8, furnish 7.0, waterTank 6.5, airbrake 3.4, avionics 2.4, engines 2.4, panel 1.6, fillet 0.5, vessel 0.0, fuel 0.0(pay), paint 0.0, cargo 0.0(pay)
+  CAPS root -> tip (first 60): i a-b z L A(mm2) mat kg
+   298 WF-WF z 0.00 L 0.631 A 239.2 glass 0.287
+   299 WR-WR z 0.00 L 0.631 A 239.2 glass 0.287
+   300 WF-WR z 0.00 L 0.775 A 239.2 glass 0.352
+   301 WF-WR z 0.00 L 0.775 A 239.2 glass 0.352
+   302 WB-WB z 0.00 L 0.631 A 239.2 glass 0.287
+   303 WB-WB z 0.00 L 0.631 A 239.2 glass 0.287
+   304 WB-WB z 0.00 L 0.775 A 239.2 glass 0.352
+   305 WB-WB z 0.00 L 0.775 A 239.2 glass 0.352
+   306 WB-WF z 0.00 L 0.642 A 239.2 glass 0.292
+   307 WB-WF z 0.00 L 0.642 A 239.2 glass 0.292
+   121 WF-S2TL z 0.05 L 0.649 A 239.2 glass 0.295
+   212 WF-S2TR z -0.05 L 0.649 A 239.2 glass 0.295
+   126 WF-WF z 1.51 L 2.398 A 239.2 glass 1.090
+   127 WR-WR z 1.51 L 2.399 A 239.2 glass 1.090
+   129 WF-WR z 1.51 L 2.445 A 239.2 glass 1.111
+   130 WR-WF z 1.51 L 2.436 A 239.2 glass 1.107
+   171 WB-WB z 1.51 L 2.399 A 239.2 glass 1.090
+   172 WB-WB z 1.51 L 2.399 A 239.2 glass 1.090
+   173 WB-WB z 1.51 L 2.446 A 226.3 glass 1.052
+   174 WB-WB z 1.51 L 2.436 A 226.3 glass 1.048
+   175 WF-WB z 1.51 L 2.395 A 226.3 glass 1.030
+   176 WB-WF z 1.51 L 2.407 A 226.3 glass 1.035
+   177 WR-WB z 1.51 L 2.395 A 226.3 glass 1.030
+   178 WB-WR z 1.51 L 2.408 A 226.3 glass 1.035
+   217 WF-WF z -1.51 L 2.398 A 239.2 glass 1.090
+   218 WR-WR z -1.51 L 2.399 A 239.2 glass 1.090
+   220 WF-WR z -1.51 L 2.445 A 239.2 glass 1.111
+   221 WR-WF z -1.51 L 2.436 A 239.2 glass 1.107
+   262 WB-WB z -1.51 L 2.399 A 239.2 glass 1.090
+   263 WB-WB z -1.51 L 2.399 A 239.2 glass 1.090
+   264 WB-WB z -1.51 L 2.446 A 226.3 glass 1.052
+   265 WB-WB z -1.51 L 2.436 A 226.3 glass 1.048
+   266 WF-WB z -1.51 L 2.395 A 226.3 glass 1.030
+   267 WB-WF z -1.51 L 2.407 A 226.3 glass 1.035
+   268 WR-WB z -1.51 L 2.395 A 226.3 glass 1.030
+   269 WB-WR z -1.51 L 2.408 A 226.3 glass 1.035
+   131 WF-WF z 3.67 L 1.919 A 239.2 glass 0.872
+   132 WR-WR z 3.67 L 1.919 A 239.2 glass 0.872
+   134 WF-WR z 3.67 L 1.976 A 239.2 glass 0.898
+   135 WR-WF z 3.67 L 1.966 A 239.2 glass 0.893
+   179 WB-WB z 3.67 L 1.919 A 239.2 glass 0.872
+   180 WB-WB z 3.67 L 1.919 A 239.2 glass 0.872
+   181 WB-WB z 3.67 L 1.976 A 226.3 glass 0.850
+   182 WB-WB z 3.67 L 1.967 A 226.3 glass 0.846
+   183 WF-WB z 3.67 L 1.916 A 226.3 glass 0.824
+   184 WB-WF z 3.67 L 1.927 A 226.3 glass 0.829
+   185 WR-WB z 3.67 L 1.916 A 226.3 glass 0.824
+   186 WB-WR z 3.67 L 1.927 A 226.3 glass 0.829
+   222 WF-WF z -3.67 L 1.919 A 239.2 glass 0.872
+   223 WR-WR z -3.67 L 1.919 A 239.2 glass 0.872
+   225 WF-WR z -3.67 L 1.976 A 239.2 glass 0.898
+   226 WR-WF z -3.67 L 1.966 A 239.2 glass 0.893
+   270 WB-WB z -3.67 L 1.919 A 239.2 glass 0.872
+   271 WB-WB z -3.67 L 1.919 A 239.2 glass 0.872
+   272 WB-WB z -3.67 L 1.976 A 226.3 glass 0.850
+   273 WB-WB z -3.67 L 1.967 A 226.3 glass 0.846
+   274 WF-WB z -3.67 L 1.916 A 226.3 glass 0.824
+   275 WB-WF z -3.67 L 1.927 A 226.3 glass 0.829
+   276 WR-WB z -3.67 L 1.916 A 226.3 glass 0.824
+   277 WB-WR z -3.67 L 1.927 A 226.3 glass 0.829
+
+== ls4 wgSparCap 2: wing.sparCap 2, ledger empty 268.0 kg, with payload 518.0 kg
+  WING MEMBERS (plane 0): spanwise caps 108 (A L rho 124.98 kg), other 84 (18.66 kg); materials glass
+  LEDGER water 170.0(pay), wings 104.6, cabin 80.0(pay), fuselage 45.0, bracing 44.3, outfit 22.3, tail 11.1, elec 9.0, gear 7.9, furnish 7.0, waterTank 6.5, airbrake 3.4, avionics 2.4, engines 2.4, panel 1.6, fillet 0.5, vessel 0.0, fuel 0.0(pay), paint 0.0, cargo 0.0(pay)
+  CAPS root -> tip (first 60): i a-b z L A(mm2) mat kg
+   298 WF-WF z 0.00 L 0.631 A 494.5 glass 0.593
+   299 WR-WR z 0.00 L 0.631 A 494.5 glass 0.593
+   300 WF-WR z 0.00 L 0.775 A 494.5 glass 0.728
+   301 WF-WR z 0.00 L 0.775 A 494.5 glass 0.728
+   302 WB-WB z 0.00 L 0.631 A 494.5 glass 0.593
+   303 WB-WB z 0.00 L 0.631 A 494.5 glass 0.593
+   304 WB-WB z 0.00 L 0.775 A 494.5 glass 0.728
+   305 WB-WB z 0.00 L 0.775 A 494.5 glass 0.728
+   306 WB-WF z 0.00 L 0.642 A 494.5 glass 0.603
+   307 WB-WF z 0.00 L 0.642 A 494.5 glass 0.603
+   121 WF-S2TL z 0.05 L 0.649 A 494.5 glass 0.609
+   212 WF-S2TR z -0.05 L 0.649 A 494.5 glass 0.609
+   126 WF-WF z 1.51 L 2.398 A 494.5 glass 2.253
+   127 WR-WR z 1.51 L 2.399 A 494.5 glass 2.254
+   129 WF-WR z 1.51 L 2.445 A 494.5 glass 2.297
+   130 WR-WF z 1.51 L 2.436 A 494.5 glass 2.288
+   171 WB-WB z 1.51 L 2.399 A 494.5 glass 2.254
+   172 WB-WB z 1.51 L 2.399 A 494.5 glass 2.254
+   173 WB-WB z 1.51 L 2.446 A 452.6 glass 2.103
+   174 WB-WB z 1.51 L 2.436 A 452.6 glass 2.095
+   175 WF-WB z 1.51 L 2.395 A 452.6 glass 2.060
+   176 WB-WF z 1.51 L 2.407 A 452.6 glass 2.070
+   177 WR-WB z 1.51 L 2.395 A 452.6 glass 2.060
+   178 WB-WR z 1.51 L 2.408 A 452.6 glass 2.071
+   217 WF-WF z -1.51 L 2.398 A 494.5 glass 2.253
+   218 WR-WR z -1.51 L 2.399 A 494.5 glass 2.254
+   220 WF-WR z -1.51 L 2.445 A 494.5 glass 2.297
+   221 WR-WF z -1.51 L 2.436 A 494.5 glass 2.288
+   262 WB-WB z -1.51 L 2.399 A 494.5 glass 2.254
+   263 WB-WB z -1.51 L 2.399 A 494.5 glass 2.254
+   264 WB-WB z -1.51 L 2.446 A 452.6 glass 2.103
+   265 WB-WB z -1.51 L 2.436 A 452.6 glass 2.095
+   266 WF-WB z -1.51 L 2.395 A 452.6 glass 2.060
+   267 WB-WF z -1.51 L 2.407 A 452.6 glass 2.070
+   268 WR-WB z -1.51 L 2.395 A 452.6 glass 2.060
+   269 WB-WR z -1.51 L 2.408 A 452.6 glass 2.071
+   131 WF-WF z 3.67 L 1.919 A 362.0 glass 1.320
+   132 WR-WR z 3.67 L 1.919 A 362.0 glass 1.320
+   134 WF-WR z 3.67 L 1.976 A 362.0 glass 1.359
+   135 WR-WF z 3.67 L 1.966 A 362.0 glass 1.352
+   179 WB-WB z 3.67 L 1.919 A 362.0 glass 1.320
+   180 WB-WB z 3.67 L 1.919 A 362.0 glass 1.320
+   181 WB-WB z 3.67 L 1.976 A 331.3 glass 1.244
+   182 WB-WB z 3.67 L 1.967 A 331.3 glass 1.238
+   183 WF-WB z 3.67 L 1.916 A 331.3 glass 1.206
+   184 WB-WF z 3.67 L 1.927 A 331.3 glass 1.213
+   185 WR-WB z 3.67 L 1.916 A 331.3 glass 1.206
+   186 WB-WR z 3.67 L 1.927 A 331.3 glass 1.213
+   222 WF-WF z -3.67 L 1.919 A 362.0 glass 1.320
+   223 WR-WR z -3.67 L 1.919 A 362.0 glass 1.320
+   225 WF-WR z -3.67 L 1.976 A 362.0 glass 1.359
+   226 WR-WF z -3.67 L 1.966 A 362.0 glass 1.352
+   270 WB-WB z -3.67 L 1.919 A 362.0 glass 1.320
+   271 WB-WB z -3.67 L 1.919 A 362.0 glass 1.320
+   272 WB-WB z -3.67 L 1.976 A 331.3 glass 1.244
+   273 WB-WB z -3.67 L 1.967 A 331.3 glass 1.238
+   274 WF-WB z -3.67 L 1.916 A 331.3 glass 1.206
+   275 WB-WF z -3.67 L 1.927 A 331.3 glass 1.213
+   276 WR-WB z -3.67 L 1.916 A 331.3 glass 1.206
+   277 WB-WR z -3.67 L 1.927 A 331.3 glass 1.213
+
+== DIFF wgSparCap 1 -> 2: empty 231.7 -> 268.0 kg (36.3); caps A L rho 81.42 -> 124.98, other 16.53 -> 18.66
+  LEDGER DIFF fuselage +0.9, wings +20.8, bracing +14.2, tail +0.3, gear +0.1
