@@ -1,0 +1,8 @@
+job: ws547-2 (Livery)
+ref: 602a6e58d497cbf9d452b79f73ee0b70c3d7c39a (claude/ws547-wip; origin tip at fetch: the same)
+HEAD (git rev-parse, detached worktree): 602a6e58d497cbf9d452b79f73ee0b70c3d7c39a
+build: node flyDiy/tools/build.js exit 0, UTC 2026-12-23T03:56:39Z -> 2026-12-23T03:56:41Z; not committed, not pushed
+run (from flyDiy/): node tools/run_gates.js --no-build --jobs=2 --verbose --only=PHYSPAGES,MEDIA,PLANEFICHE,ASSETS > run.log 2>&1   UTC 2026-12-23T03:56:46Z -> 2026-12-23T03:58:54Z; EXIT=1
+beside: twinbush-fast-1 line 2 (run_gates --jobs=2), 14 GiB free at the start
+nproc: 4
+node -v: v22.24.0
