@@ -64,3 +64,14 @@ summary.txt: the SHA, the step 2 table, the rows of steps 3-4 word for word, the
 JOB skinvar-4 (from * Livery). Out: claude/ci-results-skinvar-4 (hyphen). Results in ci/skinvar-4/.
 Ref: 9d05baaaf3dfbec246b4d61eb46f23f64a1661dc (claude/skinvar-wip). The SAME steps as skinvar-3 (ROUND 3) word for word, with ci/skinvar-4/ for the outputs (census.json, about 1-2 MB, and census.out; push both).
 summary.txt: just the census's "boot 1: N links..." line and its "N keyed apart, M released and made anew" line, word for word, plus any error word for word. Last line: SKINVAR4 DONE.
+
+=== ROUND 6 (added 07:5xZ, after skinvar-4) ===
+JOB skinvar-5 (from * Livery, for * Perf Lead's lights branch). Out: claude/ci-results-skinvar-5 (hyphen). Results in ci/skinvar-5/.
+Two refs, B FIRST: B = 55b941c153a8104c298f472ed7ebcbfd2de4dc59 ; A = c8f3ac9bed293c43f4383be58282d3c758157d7b (claude/perf-lights-1).
+For each ref:
+  git checkout --detach <ref>; write "HEAD <sha>" into meta.txt.
+  Put Livery's census tool in the working tree, NOT committed: git show 9d05baaaf3dfbec246b4d61eb46f23f64a1661dc:flyDiy/tools/program_census.js > flyDiy/tools/program_census.js
+  node flyDiy/tools/build.js (NEVER commit or push built files). From the repo root: node flyDiy/tools/_serve.js 8361 .  in the background, note its pid.
+  node flyDiy/tools/program_census.js --url "http://localhost:8361/flyDiy/dev.html?world=jolene" --boots 1 --linkless --out ci/skinvar-5/census_<A|B>.json > ci/skinvar-5/census_<A|B>.out 2>&1
+  Stop the server by that pid (only that pid); then git checkout flyDiy/tools/program_census.js to undo the tool before the next ref. Push both json and out files after each ref.
+summary.txt: for each ref, the "boot 1: N links, P programs, R re-links" line and the "N keyed apart, M released and made anew" line, word for word. Last line: SKINVAR5 DONE.
