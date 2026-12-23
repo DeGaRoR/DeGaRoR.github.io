@@ -879,8 +879,8 @@ const WATER = (() => {
       uWSdf: { value: null }, uWGrid: { value: v4(0, 0, 1, 1) }, uWSdfOn: { value: 0 },
       uWCalm: { value: null }, uWCalmG: { value: v4(0, 0, 1, 1) }, uWCalmOn: { value: 0 }, uWRipple: { value: 1 },   // BAY-MIRROR
       uWDetail: { value: null }, uWInter: { value: null }, uWInterBox: { value: v4() },
-      uWMirror: { value: null }, uWMirrorVP: { value: new THREE.Matrix4() }, uWMirror4: { value: v4() },
-      uWMirrorD: { value: null }, uWMirrorW: { value: new THREE.Matrix4() }, uWMirPk: { value: v4(1, 1, 0, 0) }, uWMirZ: { value: v4() }, uWMirRp: { value: v4() }, uWMirCr: { value: v4() }, uWMirCd: { value: v4() },   // MIRROR REPROJECTION (WS-575) uWRes: { value: new THREE.Vector2(1920, 1080) },
+      uWMirror: { value: null }, uWMirrorVP: { value: new THREE.Matrix4() }, uWMirror4: { value: v4() }, uWRes: { value: new THREE.Vector2(1920, 1080) },
+      uWMirrorD: { value: null }, uWMirrorW: { value: new THREE.Matrix4() }, uWMirPk: { value: v4(1, 1, 0, 0) }, uWMirZ: { value: v4() }, uWMirRp: { value: v4() }, uWMirCr: { value: v4() }, uWMirCd: { value: v4() },   // MIRROR REPROJECTION (WS-575)
       uWHull: { value: null }, uWHullVP: { value: new THREE.Matrix4() }, uWHull4: { value: v4() },   // G2831 (prototype b)
       uWDisc: { value: new THREE.Vector4(0, 1, 0, 0) },   // NIGHT-SUN (frame()): xyz the key moon's direction, w the weight of "the disc out of the probe's reflection" (the deep night's ramp; 0 by day)
       uWGlint: { value: new THREE.Vector4(1, 1, 0, 0) },   // LOOK-GLINT (frame()): x the key light's visibility from the glint (NIGHT-SUN: at every hour), y gain, z the hidden sun's cap (r3), w the day's weight

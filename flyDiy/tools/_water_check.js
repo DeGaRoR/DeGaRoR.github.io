@@ -141,6 +141,14 @@ console.log('\n2. THE RULES');
     verdict(rpS.length === 1 && /uWMirrorD/.test(rpS[0]) && W.mirror.rp === false && /if \(MIR\.rp\) mat\.defines = Object\.assign\(mat\.defines \|\| \{\}, \{ W_MIRRP: '' \}\);/.test(wsrc)
       && /U\.uWMirRp\.value\.x = 0;\n    if \(live && mirrorEveryKeep\(/.test(wsrc) && /if \(MIR\.rp && U\.uWMirrorD\.value\) \{ mirrorFollow\(pos, 0\); mirrorCraftMove\(\); U\.uWMirRp\.value\.x = 1;/.test(wsrc),
       'the mirror reprojection (?mirrorrp=1): one sampler (the capture depth) under #ifdef W_MIRRP, defined only with the switch, off by default; only the frames that reuse a capture read through its depth'); }
+  // EVERY UNIFORM THE WATER DECLARES HAS ITS VALUE (WS-575, 23 Dec: an edit of makeU's table left uWRes inside a line's comment - the mirror threw
+  // at every capture, no gate saw it): each uW* uniform of the shaders is a key of makeU's table (comments stripped) or a U.<name> = { ... } of its own
+  { const wsrc = src('src/viewer/water.js'), i = wsrc.indexOf('function makeU(THREE)'), j = wsrc.indexOf('\n    };', i);
+    const keys = new Set(((i > 0 && j > i ? wsrc.slice(i, j) : '').split('\n').map(l => l.replace(/\/\/.*$/, '')).join('\n').match(/\b(uW\w+)\s*:/g) || []).map(k => k.replace(/\s*:$/, '')));
+    for (const m of wsrc.matchAll(/\bU\.(uW\w+)\s*=\s*\{/g)) keys.add(m[1]);
+    const decl = new Set(); for (const m of wsrc.matchAll(/uniform\s+\w+\s+([^;]+);/g)) for (const n of m[1].split(',')) { const t = n.trim().replace(/\[.*\]$/, ''); if (/^uW\w+$/.test(t)) decl.add(t); }
+    const miss = [...decl].filter(d => !keys.has(d));
+    verdict(keys.size > 40 && decl.size > 40 && miss.length === 0, 'every uniform the water declares (' + decl.size + ') has its value in the table' + (miss.length ? ' - MISSING: ' + miss.join(', ') : '')); }
   verdict(typeof W.setInteraction === 'function' && /uWInterBox/.test(W.GLSL.frag), 'the interaction slot (setInteraction) exists and the shader reads it');
 }
 
