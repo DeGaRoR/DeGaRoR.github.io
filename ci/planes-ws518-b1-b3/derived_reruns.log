@@ -1,0 +1,2 @@
+######## DERIVED shard 6/18  START 2026-12-23T11:46:11Z  cmd: node --max-old-space-size=6144 tools/_derived_check.js --shard=6/18 ########
+  GATE DERIVED [shard 6/18]: 46 aeroplanes, a process each

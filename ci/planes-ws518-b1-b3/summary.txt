@@ -1,4 +1,4 @@
-IN PROGRESS — JOB planes-ws518-b1 batch 3, ref 212015fd840ef0dfc7a92f7be92c7afc028c462a. 62 PASS, 15 FAIL, 3 PENDING (rows = gates and shards; part B = the 3 DERIVED shards re-run alone).
+IN PROGRESS — JOB planes-ws518-b1 batch 3, ref 212015fd840ef0dfc7a92f7be92c7afc028c462a. 62 PASS, 15 FAIL, 1 RUNNING, 2 PENDING (rows = gates and shards; part B = the 3 DERIVED shards re-run alone).
 Verdict = each gate's / shard's own GATE line. THROW, kill or missing GATE line = NO VERDICT; timeout = CUT.
 
 gate/shard                | verdict | its own GATE line
@@ -80,7 +80,7 @@ TECH                      | PASS | GATE TECH: PASS
 TIPROW                    | PASS | GATE TIPROW: PASS
 WINGFLEX                  | FAIL | GATE WINGFLEX: FAIL (1)
 WINGSTRUCT                | PASS | GATE WINGSTRUCT: PASS
-DERIVED/6 of 18 (part B)  | PENDING | (not run yet)
+DERIVED/6 of 18 (part B)  | RUNNING | (running)
 DERIVED/8 of 18 (part B)  | PENDING | (not run yet)
 DERIVED/17 of 18 (part B) | PENDING | (not run yet)
 
@@ -340,4 +340,4 @@ FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.
   FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
 
 ==== totals ====
-PASS: 62, FAIL: 15, PENDING: 3  (80 rows)
+PASS: 62, FAIL: 15, RUNNING: 1, PENDING: 2  (80 rows)
