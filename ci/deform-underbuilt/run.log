@@ -70,3 +70,21 @@ done builds/candidates/build_v8_pusher_2026-09-11.json nb 400 cert 22648 ms unde
 ### node --max-old-space-size=3000 under.js $PWD builds/candidates/flydiy-build (4).json builds/candidates__flydiy-build__(4).json   (04:05:41)
 done builds/candidates/flydiy-build (4).json nb 650 cert 25184 ms under 19 (t 5 c 19) tailJ 0 excl {"gear":15,"engine":3,"noPhysics":0}
 # exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/B-ITES.json builds/candidates__B-ITES.json   (04:06:08)
+done builds/candidates/B-ITES.json nb 470 cert 24534 ms under 23 (t 10 c 20) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/build_v7_ultralight_2026-09-05_floats.json builds/candidates__build_v7_ultralight_2026-09-05_floats.json   (04:06:33)
+done builds/candidates/build_v7_ultralight_2026-09-05_floats.json nb 500 cert 23441 ms under 51 (t 25 c 38) tailJ 24 excl {"gear":106,"engine":2,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/pawnee (1).json builds/candidates__pawnee__(1).json   (04:06:57)
+done builds/candidates/pawnee (1).json nb 404 cert 17507 ms under 21 (t 3 c 18) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/sailPlane.json builds/candidates__sailPlane.json   (04:07:14)
+done builds/candidates/sailPlane.json nb 380 cert 22177 ms under 21 (t 5 c 17) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/cub_chord160.json builds/candidates__cub_chord160.json   (04:07:37)
+done builds/candidates/cub_chord160.json nb 404 cert 16393 ms under 20 (t 1 c 19) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/pa18_floats_chord160.json builds/candidates__pa18_floats_chord160.json   (04:07:53)
+done builds/candidates/pa18_floats_chord160.json nb 486 cert 16494 ms under 170 (t 76 c 146) tailJ 24 excl {"gear":106,"engine":3,"noPhysics":0}
+# exit 0
