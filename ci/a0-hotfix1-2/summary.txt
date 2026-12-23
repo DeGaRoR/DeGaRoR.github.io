@@ -1,4 +1,9 @@
 # a0-hotfix1-2 summary (in progress) - 9bd92afe0aad8a1d98a410a70bf6d53808785945, built, no build
 
+COMMITHYGIENE PASS
+WINGSTRUCT PASS
+WINGFLEX FAIL
+      FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+BUILT PASS
 
-TOTALS: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED-BROWSER, 0 CUT
+TOTALS: 3 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIPPED-BROWSER, 0 CUT
