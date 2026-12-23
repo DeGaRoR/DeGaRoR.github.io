@@ -14,3 +14,51 @@ G2 exit 0: mkdir -p /workspace/worker6/size-a-deform && git -C /workspace/DeGaRo
    D run_gates: unknown gate id(s) in --only: SIZEBAR
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^GATE |^D |^deform (HEAD|side exit))
 files: deform/ (1 files, from /workspace/worker6/size-a-deform)
+
+== deform side, rerun WITHOUT SIZEBAR: on 140c27028 run_gates refused the whole line ('run_gates: unknown gate id(s) in --only: SIZEBAR', exit 2, no gate ran; deform/run_gates.log), so WORKER-6d ran the other four there, same build, same checkout, HEAD checked: node tools/run_gates.js --no-build --verbose --jobs=2 --only=UISMOKE,INPUT,SAILPLANE,ARCHETYPES (deform/run_gates_noSIZEBAR.log, exit 1).
+
+== every GATE line, both sides:
+  branch 76d63970e: GATE INPUT: PASS
+  branch 76d63970e: GATE SAILPLANE: PASS
+  branch 76d63970e: GATE SIZEBAR: PASS
+  branch 76d63970e: GATE UISMOKE: PASS
+  branch 76d63970e: GATE ARCHETYPES: PASS
+  branch 76d63970e: GATE ARCHETYPES: PASS
+  branch 76d63970e: GATE ARCHETYPES: FAIL (3)
+  branch 76d63970e: GATE ARCHETYPES: FAIL (1)
+  deform 140c27028: SIZEBAR unknown there (no such gate), as expected
+  deform 140c27028: GATE INPUT: PASS
+  deform 140c27028: GATE SAILPLANE: PASS
+  deform 140c27028: GATE UISMOKE: PASS
+  deform 140c27028: GATE ARCHETYPES: PASS
+  deform 140c27028: GATE ARCHETYPES: PASS
+  deform 140c27028: GATE ARCHETYPES: FAIL (3)
+  deform 140c27028: GATE ARCHETYPES: FAIL (1)
+
+== every FAIL row word for word:
+  ARCHETYPES FAIL   Caravan-alike: the circuit completes — null
+  ARCHETYPES FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  ARCHETYPES FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ARCHETYPES FAIL   LS4-alike: the circuit completes — capsized
+  ARCHETYPES FAIL   Caravan-alike: the circuit completes — null
+  ARCHETYPES FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  ARCHETYPES FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ARCHETYPES FAIL   LS4-alike: the circuit completes — capsized
+  (the first block of FAILROWs is from the branch G1.log, the second from deform; see the verdict lines below)
+  VERDICT INPUT PASS  (G1.log)
+  VERDICT SAILPLANE PASS  (G1.log)
+  VERDICT SIZEBAR PASS  (G1.log)
+  VERDICT UISMOKE PASS  (G1.log)
+  VERDICT ARCHETYPES FAIL [4 shards]  (G1.log)
+  VERDICT INPUT PASS  (run_gates_noSIZEBAR.log)
+  VERDICT SAILPLANE PASS  (run_gates_noSIZEBAR.log)
+  VERDICT UISMOKE PASS  (run_gates_noSIZEBAR.log)
+  VERDICT ARCHETYPES FAIL [4 shards]  (run_gates_noSIZEBAR.log)
+
+== SIZEBAR's three rows in full (branch):
+ok   LIST   the rating row (certCat, 0..5) reads GEN_CATEGORY: normal (CS-23 / FAR 23) +3.8 g | microlight +3.0 g | sailplane (CS-22) +5.3 g | aerobatic (CS-23 / FAR 23) +6.0 g | utility (CS-23 / FAR 23) +4.4 g | transport (CS-25 / FAR 25) +2.5 to +3.8 g; the old four at their indices: yes
+ok   WORDS  10 states; computing "structure: computing for +3.8 g - round 2/5", built "structure: built for +3.8 g - +6.2 kg", the held verb "Roll out - structure 3/5…"
+ok   WIRED  the bar over the verbs (#edSize in #edActs, before Roll out): yes; fed by flydiy:size + a 1 s tick in the garage: yes; the bench's verb back after a hold: yes; styled: yes; SIZE_STATE hands pending, running, progress, waiting, last, nz, failed
+GATE SIZEBAR: PASS
+
+== skipped: CARDS (SKIPPED-BROWSER: it lays the cards out in headless Chrome; this worker is node-only).
