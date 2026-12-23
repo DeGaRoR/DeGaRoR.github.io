@@ -64,6 +64,15 @@ COMMITHYGIENE: REF PASS | M PASS
 == gates whose verdict (or GATE line) differs ==
   JOINPARITY: REF ['GATE JOINPARITY: 2 FAIL'] | M ['GATE JOINPARITY: 3 FAIL']
 
+== JOINPARITY FAIL rows, REF, word for word ==
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+
+== JOINPARITY FAIL rows, M, word for word ==
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+
 == FAIL rows on REF that M lacks, word for word ==
   (none)
 
