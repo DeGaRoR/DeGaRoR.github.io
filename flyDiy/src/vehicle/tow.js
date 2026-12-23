@@ -232,10 +232,17 @@ function makeTowHands(sim, o) {
     let headL = 0;
     if (tow && tow.on) { const dx = tow.carP[0] - cg[0], dz = tow.carP[2] - cg[2], l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l;   // the line's direction
       headL = Math.atan2(fx * uz - fz * ux, fx * ux + fz * uz) * 57.3; }   // + the nose left of the line
+    // GLIDERS (WS-524, gliders-board1: the push down Skyline Altiport ran 9 and 16 m off its 6 m strip - with no line the rudder
+    //  held nothing): a launch with NO line and an o.axis { x, z, ux, uz } (the strip's centre line, the way it runs) steers for
+    //  a point o.axis.ahead (40 m) down that line, as the tow steers for the car; no axis = as before
+    else if (!tow && o.axis) { const Ax = o.axis, al = (cg[0] - Ax.x) * Ax.ux + (cg[2] - Ax.z) * Ax.uz + (Ax.ahead || 40), tx = Ax.x + Ax.ux * al - cg[0], tz = Ax.z + Ax.uz * al - cg[2], l = Math.hypot(tx, tz) || 1;
+      headL = Math.atan2(fx * (tz / l) - fz * (tx / l), fx * (tx / l) + fz * (tz / l)) * 57.3; }
     const onG = sim.wheelsOnGround() > 0;
     // the pitch: on the ground the elevator neutral to 15 m/s (the tail lifts with the speed), then the flying attitude;
     // in the air up by the height made - the auto-tow's steep climb under the line's pull
-    if (onG && V < 15) { sim.ctl.de = 0; gI = 0; }
+    // (o.vRot, GLIDERS WS-524: the speed the attitude is taken at - 15 m/s by default; the push gives its glider's own, 1.15 Vs:
+    //  the Archaeopteryx, Vs 11.5, rolled down the slope at 14 m/s on its nose skid with the elevator neutral and broke its nose bay)
+    if (onG && V < (o.vRot ?? 15)) { sim.ctl.de = 0; gI = 0; }
     else {
       const off = !tow || !tow.on;
       let want = onG ? 6 : off ? (tow ? relWant(rel, pitch, o.glidePitch ?? 0, dt) : (o.glidePitch ?? 0)) : Math.min(maxP, 6 + Math.max(0, agl) * 0.45);   // (released - or no line at all, a push start down a slope: the glide's attitude)
