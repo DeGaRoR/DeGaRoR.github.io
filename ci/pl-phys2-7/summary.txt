@@ -1,7 +1,59 @@
-DONE pl-phys2-7 (FORK-PHYS): profiles only, no gates. ref 32c5bce61b7f03fde710f2f69717b94118d816a5 (claude/perf-phys3-1), built here (step 1: node tools/build.js, uncommitted, never pushed; build build 78d42eb0a0c9). Step 1 (the base A 09ea2b5b2 (the PHYS2 tip) in /tmp/phys3A, built there, core + host copied to /tmp) ran after run2 built the branch (step 2); separate worktrees, so the order does not matter. Alone on the box; the full stdout + stderr of each step is in run.log.
+DONE pl-phys2-7 (FORK-PHYS): identity, BEAMSIMD + SNAPSAME, and two DC-3 A/B profiles. ref 32c5bce61b7f03fde710f2f69717b94118d816a5 (claude/perf-phys3-1), built here (step 1: node tools/build.js, uncommitted, never pushed; build build 78d42eb0a0c9). Step 1 (the base A 09ea2b5b2 (the PHYS2 tip) in /tmp/phys3A, built there, core + host copied to /tmp) ran after run2 built the branch (step 2); separate worktrees, so the order does not matter. Alone on the box; the full stdout + stderr of each step is in run.log.
   step 1: git worktree add -f --detach /tmp/phys3A 09ea2b5b2e55dd87cdc39280e0b65b0f39501396 && cd /tmp/phys3A/flyDiy && node tools/build.js && cp tools/flight_core.js /tmp/core3A.js && cp src/viewer/sim_host.js /tmp/host3A.js && echo BASE-READY -> exit 0
   step 2: node tools/build.js (done by run2 before step 1; its output in build.log) -> exit 0
   step 3: node tools/perf/phys2_ident.js /tmp/core3A.js /tmp/host3A.js -> exit 0
   step 4: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BEAMSIMD,SNAPSAME -> exit 1
   step 5: node tools/perf/phys2_prof.js ab /tmp/core3A.js,/tmp/host3A.js tools/flight_core.js,src/viewer/sim_host.js 4 -- --build builds/candidates/dc3_2026-10.json --stand --secs 120 --nometa -> exit 0
   step 6: node tools/perf/phys2_prof.js ab /tmp/core3A.js,/tmp/host3A.js tools/flight_core.js,src/viewer/sim_host.js 4 -- --build builds/candidates/dc3_2026-10.json --secs 150 --nometa -> exit 0
+
+Run 05:46-06:16Z, alone on the box (a first start at 05:28Z was stopped after step 1 to put zones-cook back in A0's slot; this run is whole from the top).
+
+== step 3 identity:
+  PHYS2 IDENT: ALL 8 SAME
+
+== step 4 gates (word for word):
+  GATE BEAMSIMD: PASS
+  GATE SNAPSAME: FAIL (2)
+  SNAPSAME's FAIL rows (the old gate's known count on 32c5bce61, per Perf Lead; both '0 differ'):
+    FAIL 2 the Cub's circuit: 9000 snapshots, 0 differ; 4307 with a path: marker on 4306, 1 sent whole; bytes 40.54 MB against 373.86 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+    FAIL 3 the DC-3's circuit: 7200 snapshots, 0 differ; 4464 with a path: marker on 4463, 1 sent whole; bytes 35.95 MB against 568.31 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+
+== step 5 A/B (A = the PHYS2 tip 09ea2b5b2, B = 32c5bce61; 4 rounds each, alternating; median step ms):
+  ground.step  A 3.405 B 3.811 B vs A 11.9 %
+  ground.meta  A 0.000 B 0.000 B vs A NaN %
+  ground.clone A 0.001 B 0.001 B vs A -2.8 %
+  air.step     A NaN B NaN B vs A NaN %
+  air.meta     A NaN B NaN B vs A NaN %
+  air.clone    A NaN B NaN B vs A NaN %
+  all.step     A 3.405 B 3.811 B vs A 11.9 %
+  all.meta     A 0.000 B 0.000 B vs A NaN %
+  all.clone    A 0.001 B 0.001 B vs A -2.8 %
+  per round (ground.step ms):
+    A 3.898250000551343
+    B 3.2676830012351274
+    B 3.8107139989733696
+    A 3.4001310002058744
+    A 3.405460000038147
+    B 3.8284690007567406
+    B 3.804473999887705
+    A 3.341839998960495
+
+== step 6 A/B (A = the PHYS2 tip 09ea2b5b2, B = 32c5bce61; 4 rounds each, alternating; median step ms):
+  ground.step  A 3.466 B 3.318 B vs A -4.3 %
+  ground.meta  A 0.000 B 0.000 B vs A NaN %
+  ground.clone A 0.001 B 0.001 B vs A 5.7 %
+  air.step     A 2.257 B 2.230 B vs A -1.2 %
+  air.meta     A 0.000 B 0.000 B vs A NaN %
+  air.clone    A 0.001 B 0.001 B vs A -3.2 %
+  all.step     A 2.334 B 2.281 B vs A -2.3 %
+  all.meta     A 0.000 B 0.000 B vs A NaN %
+  all.clone    A 0.001 B 0.001 B vs A -3.1 %
+  per round (ground.step ms):
+    A 3.4659590013325214
+    B 3.2044120002537966
+    B 3.270796000957489
+    A 3.8677160013467073
+    A 3.3999690003693104
+    B 3.3177610002458096
+    B 3.390088999643922
+    A 3.251298999413848
