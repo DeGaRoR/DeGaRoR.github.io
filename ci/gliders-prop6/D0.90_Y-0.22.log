@@ -1,0 +1,6 @@
+DISC archae cw_propD 0.90 engY -0.220: drawn radius 0.450 m (D 0.900), hub x 0.000 y 0.037 z 0.424, blades fore-aft 0.389..0.458
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.413 z 0.424):
+  on the skid (the run):  0.230 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 12.6 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.216 m over its bottom)
+  tail down (rotation):   -0.111 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)

@@ -1,0 +1,95 @@
+DONE - gliders-prop6 (* Game, USER-ASKED, WS-524), 7c8ea83af4f72d105af13ec400d05c79feeeef11. 13 cases, logs whole (D<D>_Y<engY>.log).
+Read from the lines: in every case the STRUCTURE header is followed straight by GROUND (no structure row printed within 0.25 m). 'tail down (rotation)' is negative in 11 cases, +0.002 m at D 0.80 engY -0.15; at D 0.80 engY -0.12 the printed lines end at the nose-up touch (20.7 deg) - see its log for the rest.
+
+stdout (word for word):
+== D 0.95 engY -0.29
+DISC archae cw_propD 0.95 engY -0.290: drawn radius 0.475 m (D 0.950), hub x 0.000 y -0.033 z 0.424, blades fore-aft 0.389..0.458
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.508 z 0.424):
+  on the skid (the run):  0.135 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 7.1 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.121 m over its bottom)
+  tail down (rotation):   -0.201 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== D 0.95 engY -0.25
+DISC archae cw_propD 0.95 engY -0.250: drawn radius 0.475 m (D 0.950), hub x 0.000 y 0.007 z 0.424, blades fore-aft 0.389..0.458
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.468 z 0.424):
+  on the skid (the run):  0.175 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 9.4 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.161 m over its bottom)
+  tail down (rotation):   -0.163 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== D 0.95 engY -0.22
+DISC archae cw_propD 0.95 engY -0.220: drawn radius 0.475 m (D 0.950), hub x 0.000 y 0.037 z 0.424, blades fore-aft 0.389..0.458
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.438 z 0.424):
+  on the skid (the run):  0.205 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 11.1 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.191 m over its bottom)
+  tail down (rotation):   -0.135 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== D 0.90 engY -0.25
+DISC archae cw_propD 0.90 engY -0.250: drawn radius 0.450 m (D 0.900), hub x 0.000 y 0.007 z 0.424, blades fore-aft 0.389..0.458
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.443 z 0.424):
+  on the skid (the run):  0.200 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 10.9 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.186 m over its bottom)
+  tail down (rotation):   -0.139 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== D 0.90 engY -0.22
+DISC archae cw_propD 0.90 engY -0.220: drawn radius 0.450 m (D 0.900), hub x 0.000 y 0.037 z 0.424, blades fore-aft 0.389..0.458
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.413 z 0.424):
+  on the skid (the run):  0.230 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 12.6 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.216 m over its bottom)
+  tail down (rotation):   -0.111 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== D 0.90 engY -0.19
+DISC archae cw_propD 0.90 engY -0.190: drawn radius 0.450 m (D 0.900), hub x 0.000 y 0.067 z 0.424, blades fore-aft 0.389..0.458
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.383 z 0.424):
+  on the skid (the run):  0.260 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 14.2 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.246 m over its bottom)
+  tail down (rotation):   -0.083 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== D 0.85 engY -0.22
+DISC archae cw_propD 0.85 engY -0.220: drawn radius 0.425 m (D 0.850), hub x 0.000 y 0.037 z 0.424, blades fore-aft 0.389..0.458
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.388 z 0.424):
+  on the skid (the run):  0.255 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 14.0 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.241 m over its bottom)
+  tail down (rotation):   -0.087 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== D 0.85 engY -0.20
+DISC archae cw_propD 0.85 engY -0.200: drawn radius 0.425 m (D 0.850), hub x 0.000 y 0.057 z 0.424, blades fore-aft 0.389..0.458
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.368 z 0.424):
+  on the skid (the run):  0.275 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 15.1 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.261 m over its bottom)
+  tail down (rotation):   -0.069 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== D 0.85 engY -0.18
+DISC archae cw_propD 0.85 engY -0.180: drawn radius 0.425 m (D 0.850), hub x 0.000 y 0.077 z 0.424, blades fore-aft 0.389..0.458
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.348 z 0.424):
+  on the skid (the run):  0.295 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 16.2 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.281 m over its bottom)
+  tail down (rotation):   -0.050 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== D 0.85 engY -0.16
+DISC archae cw_propD 0.85 engY -0.160: drawn radius 0.425 m (D 0.850), hub x 0.000 y 0.097 z 0.424, blades fore-aft 0.389..0.458
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.328 z 0.424):
+  on the skid (the run):  0.315 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 17.3 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.301 m over its bottom)
+  tail down (rotation):   -0.031 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== D 0.80 engY -0.18
+DISC archae cw_propD 0.80 engY -0.180: drawn radius 0.400 m (D 0.800), hub x 0.000 y 0.077 z 0.424, blades fore-aft 0.389..0.458
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.323 z 0.424):
+  on the skid (the run):  0.320 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 17.5 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.306 m over its bottom)
+  tail down (rotation):   -0.026 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== D 0.80 engY -0.15
+DISC archae cw_propD 0.80 engY -0.150: drawn radius 0.400 m (D 0.800), hub x 0.000 y 0.107 z 0.424, blades fore-aft 0.389..0.458
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.293 z 0.424):
+  on the skid (the run):  0.350 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 19.1 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.336 m over its bottom)
+  tail down (rotation):   0.002 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
+== D 0.80 engY -0.12
+DISC archae cw_propD 0.80 engY -0.120: drawn radius 0.400 m (D 0.800), hub x 0.000 y 0.137 z 0.424, blades fore-aft 0.389..0.458
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.263 z 0.424):
+  on the skid (the run):  0.380 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 20.7 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.366 m over its bottom)
+  tail down (rotation):   0.031 m over the line to fin/edSurf_rud (y 0.500 z -1.887, 19.0 deg)
