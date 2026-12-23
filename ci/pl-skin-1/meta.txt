@@ -1,0 +1,6 @@
+ref: pl-skin-1
+sha: f2383e368db509733840ec7f1b9e5d655adabacd
+cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --only=SKINRANGE,DMGUPLOAD,FLOWNBAKE,ROUNDTRIP,FRAMECOST,UISMOKE,COMMITHYGIENE --jobs=1
+start: 2026-12-23T21:14:27Z
+end: 2026-12-23T22:06:56Z
+node: v22.24.0
