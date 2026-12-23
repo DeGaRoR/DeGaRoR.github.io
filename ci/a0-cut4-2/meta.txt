@@ -22,3 +22,4 @@ L15: 2026-12-23T04:48:05Z -> 2026-12-23T05:41:29Z exit 1: node tools/run_gates_l
 L16: 2026-12-23T05:41:33Z -> 2026-12-23T05:53:14Z exit 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RETRACT
 L17: 2026-12-23T05:53:18Z -> 2026-12-23T06:03:00Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT
 L18: NOT RUN - whole line skipped: HITBOX (SKIPPED-TIMING): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX
+L19: 2026-12-23T06:03:08Z -> 2026-12-23T06:07:19Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RECDIVERGE
