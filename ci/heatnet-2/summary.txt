@@ -1,0 +1,9 @@
+DONE heatnet-2: PASS 2 / FAIL 0 / NO VERDICT 0
+
+GATE COOL: PASS
+GATE HEATNET: PASS
+FAIL rows:
+  (none)
+BATTERY: PASS
+rc=0
+note: branch tip moved to 0b780e28c; tested 6041206c1 (the job sha)

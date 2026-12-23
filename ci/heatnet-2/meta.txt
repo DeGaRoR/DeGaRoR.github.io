@@ -1,0 +1,8 @@
+HEAD 6041206c1193169b6e93427e54c4aba128e6b85c, checked (expected 6041206c1193169b6e93427e54c4aba128e6b85c)
+note: claude/engines-heat-wip tip at fetch was 0b780e28ce014de7df568e89b8cfe8864c8800e7; the job sha 6041206 was tested as the sheet says
+build: node tools/build.js, uncommitted, not pushed
+  built sha256 0387e95eea7f2a9af6b58652c63b592b5fd5951082d2df482c9cadbb7fd58d4c flyDiy/index.html
+  built sha256 2d506b0b0482457bf37ca4200913db87bfee14123c93a629870c005ab84cd8e8 flyDiy/dev.html
+  built sha256 a28b1d32fed5d69c614031c50ca7752fb8486c97de6617798a08d488b25cfc6d flyDiy/sw.js
+  built sha256 0f1b78105aa980863403fa42f3ac8243ff11c5462849e9d0574e36accdd6ddbc flyDiy/version.json
+  built sha256 e0a3420a83623fecd3ddefeb287382249d9994be7aa8a04bf5415483812104b3 flyDiy/tools/flight_core.js
