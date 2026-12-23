@@ -11,3 +11,5 @@
 ##### LINE 6/9 2026-12-23T11:18:50Z: node tools/run_gates.js --no-build --jobs=1 --verbose --only=PANELRULES,GPSFACE,PANEL,DASH,COMMITHYGIENE > ci/ws553-a9/gates_branch.log 2>&1
 ##### END LINE 6 exit 1 2026-12-23T11:25:14Z
 ##### LINE 7/9 2026-12-23T11:25:14Z: node tools/ws553_roster_v2.js --digest ci/ws553-a9/digest.json > ci/ws553-a9/digest.log 2>&1
+##### END LINE 7 exit 0 2026-12-23T11:29:14Z
+##### LINE 8/9 2026-12-23T11:29:14Z: node tools/run_gates.js --no-build --jobs=1 --verbose --only=OPENORDER > ci/ws553-a9/openorder_branch.log 2>&1
