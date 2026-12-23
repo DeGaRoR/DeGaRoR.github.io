@@ -173,7 +173,7 @@ WS087 PASS  [GATE WS087: PASS]
 ## line 18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
 STRIPINC PASS  [GATE STRIPINC: PASS]
 ## line 19: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
-   (not run yet)
+PAVEXACT (running / not printed yet)
 ## line 20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
    (not run yet)
 ## line 21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI

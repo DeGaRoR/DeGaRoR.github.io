@@ -5478,3 +5478,6 @@ total            411.1 s
 
 BATTERY: PASS
 ## LINE EXIT CODE 0 at 2026-12-23T01:21:38Z
+=================== line-19.log
+$ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
+# UTC start 2026-12-23T01:21:41Z
