@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 10:37Z
+# WORKER-2 status, 2026-12-23 10:40Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -791,6 +791,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws553-a6 (A0 Assist for * Garage · phone UI: 20f826e23 built, panelrules, roster + --apply, PANELRULES GPSFACE PANEL DASH CARDS, digest; no master side) RUNNING here in the side worktree since 10:18 (job file read, tools scanned), a background task under the cap; out claude/ci-results-ws553-a6
 - ws553-a5 (HELPER-D): two lines at once ran out of memory (6 OOM kills of 5.5-6 GB node processes 10:05-10:23); branch OPENORDER killed twice = no verdict yet. B2 pushed (ab4aa41dc): CARDS, PLANELISTS, MEDIA, PLANEFICHE, PANEL, DASH PASS; GPSFACE FAIL; PANELRULES FAIL (1). B1 pushed 0af24c6e8. Now ONE line at a time; killed / GATE-less gates rerun alone with nothing else running; then B5 and master L1-L5. Master expected late afternoon
 - reds-r47-b share b3 (master 30bc6dbc9): TOUR FAIL (1)/(2)/(4)/PASS, ALTIPORT FAIL (2)/(2)/(4)/PASS, DESTTO FAIL/PASS/PASS; 69 min, 11 shards all with GATE lines, no cut, no OOM; pushed 5699c4632. Share b4 (UNIFY, ROUTE, LINEUP, MISSIONFEAS) started 10:37
+- tracecert2-m: RWYTREES rerun ALONE (--jobs=1, no build, on 3def14c76 as the job) at the user's word; queued in the side lane behind ws553-a6 (task holds the lane lock), then runs; result appended to claude/ci-results-tracecert2-m
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
