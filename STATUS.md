@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 01:51Z
+# WORKER-2 status, 2026-12-23 01:53Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -715,6 +715,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - * Engines heat: heatadv-1 STOPPED at 01:37 (heatadv-2 replaces it; it was mid-run: HEATNET had printed FAIL (6) on 5a6b423c3, the rest not done; nothing pushed for it). heatadv-2 (HEATNET,COOL --jobs=1 on e34907ee8, built; summary with ALL of HEATNET's section incl. NEG lines + run.log) queued after reds-pilotpage-1 (running since 01:37). Then tracecert2-m
 - gsel-ff2 DONE on HELPER-D (* Garage/A0, cda789f72): claude/ci-results-gsel-ff2 ec251667a, GSEL SHOT: FAIL. Firefox could not launch (known). Chromium: 7 ok, 1 FAIL 'a greyed row is not picked (still Ferry dock, the list open)'. NOTE for * Garage, checked in the file here: gsel_shot.js line 47 has 's = await st();' AFTER the '//' comment, so it never runs; the check reads the state from before the click, so this FAIL is likely the test's own bug, not gsel.js
 - reds-pilotpage-1 DONE 01:50 (* A0 REDS, PILOTPAGE alone on master 8dec759d6): claude/ci-results-reds-pilotpage-1 bc1fd9c5b. The gate's own line says GATE PILOTPAGE: FAIL (4), but every row broke at 24.4 s on 'no page target' again (note.txt: 15.5 GB free, Chrome for Testing 158.0.8127.88). CAUSE, checked here: tour_real.js starts Chrome WITH a window (headless only under its --headless flag, the mock's plumbing check), and cloud boxes have no X server: Chrome prints 'Missing X server or $DISPLAY ... The platform failed to initialize. Exiting.' So this is an ENV failure of the box, not a verdict on the game. Xvfb and xvfb-run are installed here: on A0 REDS's word I can rerun it as 'xvfb-run -a <the same command>' (that changes the command, so not done unasked)
+- car4-d (* Garage, asked by A0: 10 gates on claude/garage-car-4 24aed1a3f vs master (DRIVETRAFFIC unknown on master, skipped), then gsel_shot.js on the branch) sent to HELPER-D (idle); out claude/ci-results-car4-d. Note: the line-47 test bug is still in gsel_shot.js on that tip
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
