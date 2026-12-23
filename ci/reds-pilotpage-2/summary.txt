@@ -1,0 +1,8 @@
+FAIL  NO VERDICT (cut at the 1 h cap)
+reds-pilotpage-2 (* A0 REDS): ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master); PILOTPAGE under xvfb-run, --jobs=1 --verbose (the command in meta.txt); verdict from the gate's own GATE line only
+
+GATE line: NO VERDICT (cut at the 1 h cap)
+
+every FAIL / THROW row, word for word (gates.log):
+
+the run's tail (gates.log):
