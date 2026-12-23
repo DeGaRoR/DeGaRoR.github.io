@@ -1,7 +1,13 @@
 wxmenu-full-1 (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
 
 build: 068c1501cb55 build exit 0
-retry_DMGGEAR.log: (no GATE line)  (running)
+retry_DMGGEAR.log: GATE DMGGEAR: FAIL  exit 1
+     FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+     FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+     FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+     FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+     FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+     FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
 retry_INSTANT.log: GATE INSTANT: FAIL (4 row(s) differ)  exit 1
 retry_STRIPINC.log: GATE STRIPINC: PASS  exit 0
 
@@ -673,3 +679,20 @@ BENCHTIME SKIPPED-TIMING   [_benchtime_check.js: wall-clock limits, process.hrti
 NOTES (W8):
 - UISMOKE-PHONEFLY: its own GATE line in this run reads 'GATE UISMOKE: FAIL' (on this ref the --phonefly row prints the name UISMOKE), after 'Error: the phone test flight is not on the test field (flat true)' at test_ui_smoke.js:584 - a FAIL verdict from the gate's own line, not a no-verdict. (REDS' reds-phonefly-1, 9ec1d4cba, fixes that row on master: UISMOKE-PHONEFLY PASS there.)
 - The battery's NO VERDICTs: DMGGEAR '[spawn error] ETIMEDOUT after 1800000 ms' (it ran alone, weight 3); INSTANT and STRIPINC '(exit code null)' - killed: the kernel's OOM killer fired three times during the run (15 GB, no swap, --jobs=3). Retried ONCE each alone (A0's default 3): INSTANT, STRIPINC via run_gates --only=<id> --jobs=1; DMGGEAR uncapped (GATES_CORE=1 node _dmg_gear_check.js, cwd tools, as run_gates spawns it). Retry verdicts below, from each retry log's own GATE line.
+
+RETRIES (each alone, once):
+INSTANT GATE INSTANT: FAIL (4 row(s) differ)   [retry_INSTANT.log, exit 1]
+      halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (10.3 s)
+      roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.3 s)
+      noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (12.0 s)
+      dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(
+      4 row(s) differ
+      GATE INSTANT: FAIL (4 row(s) differ)
+STRIPINC GATE STRIPINC: PASS   [retry_STRIPINC.log, exit 0]
+DMGGEAR GATE DMGGEAR: FAIL   [retry_DMGGEAR.log, exit 1]
+      FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+      FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+      FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+      FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
