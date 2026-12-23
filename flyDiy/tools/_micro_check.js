@@ -506,6 +506,47 @@ const W8 = world(withMicro('w7', MICRO8));
   if (/:ceil/.test(D.k) || !/:ceil/.test(O.k)) bad.push('the key');
   verdict(!bad.length, 'pav-ceil: never in the default text; ?pavceil=1 sends every grass pixel out at the exit (both paths), its own key, nothing else moved' + (bad.length ? ' - ' + bad.join('; ') : ''));
 }
+// ---- 9g. PAV-WANDER (WS-579, 23 Dec: the 1060 w15, the passes' loop ~4.6 ms of the frame by ?pavnoloop) ---------------------------------
+// ?pavwander=1 (OFF by default): a soft strip's wander and weight baked per strip on the GPU by the strip shader's own noise. Pinned: off, no trace
+// in either text or key; on, the table text declares the atlas, reads the strip's block texel once (outside the loop), takes c and the weight from
+// the block when it is baked and otherwise runs the shipped noises (the old c expression and weight kept as the fallback), its own key, the old
+// path unchanged; the bake's program carries the strip's pvHash/pvNoise text and its four noise expressions verbatim; a soft strip gets 16 x rpp
+// rows from u0 = -24 m (rpp 1 for a 600 m strip, 2 for 1400 m), a road gets none
+{
+  const file = require.resolve('../src/viewer/pavement.js'), was = require.cache[file], hadLoc = 'location' in global, loc = global.location, THREE = require('../vendor/three.min.js');
+  const inc = ['begin_vertex', 'map_fragment', 'roughnessmap_fragment', 'normal_fragment_maps', 'lights_fragment_end', 'dithering_fragment'].map(x => '#include <' + x + '>').join('\n');
+  const got = {}, bad = [];
+  for (const q of ['', '?pavwander=1']) {
+    delete require.cache[file]; global.location = { search: q }; const P = require(file);
+    const tx = hk => { const sh = { uniforms: {}, _pavU: {}, vertexShader: inc, fragmentShader: inc }; hk(sh); return sh.fragmentShader; };
+    got[q] = { k: P.tableMat(THREE).customProgramCacheKey(), t: tx(P.hookT), s: tx(P.hook), P };
+  }
+  delete require.cache[file]; if (was) require.cache[file] = was; if (hadLoc) global.location = loc; else delete global.location;
+  const D = got[''], O = got['?pavwander=1'];
+  const NZ = ['pvNoise(vec2(u / 61.0 + fk * 7.3, sd + fk))', 'pvNoise(vec2(u / 17.0 + fk * 3.1, sd + fk + 0.5))', 'pvNoise(vec2(u / 4.0 + fk * 1.7, sd + fk + 0.25))', 'pvNoise(vec2(u / 45.0 + fk * 5.0, sd + fk + 2.0))'];
+  if (/pvWander|uPavWn|PAV-WANDER/.test(D.t) || /:wander/.test(D.k) || D.P.WANDER()) bad.push('off: a trace of it');
+  if (!O.P.WANDER()) bad.push('on: the switch');
+  if (!/uniform highp sampler2D uPavWn;/.test(O.t) || !/vec2 pvWander\(float fk, float u, vec4 K\)/.test(O.t)) bad.push('on: the atlas or its read not declared');
+  const a = O.t.indexOf('for (int ka = 0; ka < 4; ka++)'), w = O.t.indexOf('vec4 pvWnK = PVT(');
+  if (w < 0 || a < 0 || w > a || O.t.split('vec4 pvWnK = PVT(').length !== 2) bad.push('on: the block texel not read once before the loop');
+  if (!/if \(pvWnK\.w > 0\.5\) \{ vec2 wn = pvWander\(fk, u, pvWnK\); c = cb \+ wn\.x; onW = wn\.y; \}\n\s+else c = cb\n\s+\+ 0\.9 \* \(pvNoise/.test(O.t)) bad.push('on: the baked c and the live fallback');
+  if (!/float on = onW >= 0\.0 \? onW : 0\.55 \+ 0\.45 \* pvNoise\(vec2\(u \/ 45\.0/.test(O.t)) bad.push('on: the weight');
+  if (NZ.some(n => O.t.indexOf(n) < 0)) bad.push('on: the fallback lost a noise');
+  if (!/:wander/.test(O.k) || D.k === O.k) bad.push('the key');
+  if (D.s !== O.s) bad.push('the old per-strip path changed');
+  let F = ''; try { F = O.P.wanderFrag(); } catch (e) { bad.push('the bake program: ' + e.message); }
+  const hz = s => { const i = s.indexOf('float pvHash(vec2 p)'), j = s.indexOf('float pvFbm(vec2 p)'); return i < 0 || j < i ? null : s.slice(i, j); };
+  if (F && (hz(O.t) === null || F.indexOf(hz(O.t)) < 0)) bad.push('the bake\'s noise text is not the strip shader\'s');
+  if (F && NZ.some(n => F.indexOf(n) < 0)) bad.push('the bake lost a noise expression');
+  if (F && !/sd = seed \* 37\.0;/.test(F)) bad.push('the bake\'s seed is not the shader\'s');
+  const U = (cls, n) => ({ uClass: { value: { w: cls } }, uRoad: { value: { x: n } } }), d = new Float32Array(4 * 400);
+  const P6 = { pk: [3, 0.42, 9, 300], row: 0 }, P14 = { pk: [3, 0.42, 9, 700], row: 0 }, PR = { pk: [3, 0.42, 4, 300], row: 0 };
+  O.P.wanderPack(P6, d, 0, U(0, 16)); const t6 = [...d.slice(O.P.PV.WN * 4, O.P.PV.WN * 4 + 4)];
+  O.P.wanderPack(P14, d, 0, U(0, 16)); const t14 = [...d.slice(O.P.PV.WN * 4, O.P.PV.WN * 4 + 4)];
+  O.P.wanderPack(PR, d, 0, U(1, 16)); const tr = [...d.slice(O.P.PV.WN * 4, O.P.PV.WN * 4 + 4)];
+  if (!P6.wan || t6[1] !== 1 || t6[2] !== -24 || t6[3] !== 0 || !P14.wan || t14[1] !== 2 || t14[0] !== t6[0] + 16 || PR.wan || tr.some(x => x !== 0)) bad.push('the blocks: 600 m ' + t6 + ', 1400 m ' + t14 + ', road ' + tr);
+  verdict(!bad.length, 'pav-wander: off by default with no trace; ?pavwander=1 reads the strip\'s baked block (once, before the loop) with the shipped noises as the fallback, its own key, the old path unchanged, the bake running the strip\'s own noise text, blocks of 16 x rpp rows for soft strips only' + (bad.length ? ' - ' + bad.join('; ') : ''));
+}
 // ---- 6. THE EDITOR'S BUMP ROWS (WS-133, the user 30 Nov 13:10: "I can't set the bumpiness through the editor, I should be able") --
 // the inspector writes the strip's micro through PG.microSet; an edited knob moves the ground under a wheel (world.terrainH, what the
 // solver's wheels stand on) and survives the editor's save -> load with the same ground; bumpiness 0 takes the field away

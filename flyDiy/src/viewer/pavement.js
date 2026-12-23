@@ -78,6 +78,13 @@ const PAVEMENT = (() => {
   // loop. Its cost against the shipped program is the most a cheaper loop (the passes' wander baked per strip, ?pavwander) could save. At load
   const NOLOOP_ON = typeof location !== 'undefined' && /[?&]pavnoloop=1(?:&|$)/.test(location.search || '');
   const PASS_ON = !(typeof location !== 'undefined' && (/[?&]pavpass=0(?:&|$)/.test(location.search || '') || /[?&]pave=old(?:&|$)/.test(location.search || '')));
+  // PAV-WANDER (WS-579, 23 Dec; ?pavwander=1, OFF until the pixel diff and the 1060 A/B). A soft strip's passes' wander (the 61/17/4 m
+  // noises) and weight (the 45 m one) depend on u alone, so they are BAKED per strip, by a small render pass that runs the shader's own
+  // pvNoise on this GPU (CPU sin is not GPU sin: a CPU table would move the tracks), into one RGBA16F atlas (16 passes x 0.25 m, rows
+  // of 4096 overlapping by a texel), read back linearly: one fetch a pass instead of four noises (16 hashes). The error: linear between
+  // 0.25 m samples <= 0.2 mm, half-float rounding <= 0.25 mm. Until a strip's bake lands its row says so and the shader runs the live
+  // noises, the shipped text. The ?pavnoloop measurement put the whole loop at ~4.6 ms of w15's frame on the 1060 Retro. At load
+  const WANDER_ON = PASS_ON && typeof location !== 'undefined' && /[?&]pavwander=1(?:&|$)/.test(location.search || '');
   // PAVE-MIN (A0 for the user, 15 Dec: "min looks almost as good as full"): the graphics row 'road and runway detail'. A rung CUTS whole
   // functions of the loose surfaces' relief out of the shader text - each body becomes its own "nothing here" return - so the one pavement
   // program links faster (offline D3DCompile on the 3080's text: full ~48 s, low 25.8, min 16.6). An #ifdef or a uniform would leave them
@@ -2335,6 +2342,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   if (STATIC_ON) PV_VEC.push('uMicroStatic');
   const PV = { K: PV_VEC.length, N: PV_VEC.length + 1, G: PV_VEC.length + 2 };
   PV.T = PV.G + 8; PV.KA = PV.T + 8; PV.KB = PV.KA + NKEEP; PV.S = PV.KB + NKEEP; PV.SK = PV.S + NSEG; PV.MR = PV.SK + NSEG; PV.MK = PV.MR + NMARK; PV.W = PV.MK + NMARK; PV.P = PV.W; if (PASS_ON) PV.W += 32;   // (PAV-PASS: 16 passes x 2 texels)
+  PV.WN = PV.W; if (WANDER_ON) PV.W += 1;   // (PAV-WANDER: the strip's block in the atlas - row0, rows a pass, u0, baked)
   // ?pave=old: every pavement its own material and mesh, as shipped before G925 (the A/B); default: the table
   const MODE = { table: true, ab: false };
   try { const q = typeof location !== 'undefined' && /[?&]pave=([^&]*)/.exec(location.search); if (q) { MODE.ab = true; MODE.table = !/^old$/i.test(decodeURIComponent(q[1])); } } catch (e) {}
@@ -2403,6 +2411,14 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
         + '          if (!PV_LEAN || h.z < 0.3) { h.w = pvHash(vec2(fk + 0.13, sd + 4.0)); h2.x = pvHash(vec2(fk + 0.83, sd + 5.0)); h2.y = pvHash(vec2(fk + 0.29, sd + 6.0)); }   // (LEAN: a turning pass\'s alone)\n',
         `          vec4 h = PVT(${PV.P} + 2 * int(fk)), h2 = PVT(${PV.P} + 2 * int(fk) + 1);   // PAV-PASS: the row's\n`);
       T.map = rep(T.map, '          if (PV_LEAN) h2.w = pvHash(vec2(fk + 0.47, sd + 8.0));\n', '');
+    }
+    if (WANDER_ON) {   // PAV-WANDER: the wander and weight from the strip's baked block; the live noises until it lands (the shipped text)
+      T.common = rep(T.common, 'uniform highp sampler2D uPavT;', 'uniform highp sampler2D uPavT;\nuniform highp sampler2D uPavWn;\n' +
+        'vec2 pvWander(float fk, float u, vec4 K) { float s = clamp((u - K.z) * 4.0, 0.0, K.y * 4095.0), sg = min(floor(s / 4095.0), K.y - 1.0);\n' +
+        '  return textureLod(uPavWn, vec2(s - sg * 4095.0 + 0.5, K.x + fk * K.y + sg + 0.5) / vec2(textureSize(uPavWn, 0)), 0.0).xy; }');
+      T.map = rep(T.map, '        vec3 RL = pvRutLaw(halfW);', `        vec3 RL = pvRutLaw(halfW);\n        vec4 pvWnK = PVT(${PV.WN});   // PAV-WANDER: the strip's baked block`);
+      T.map = rep(T.map, '          float c = cb\n', '          float onW = -1.0, c;\n          if (pvWnK.w > 0.5) { vec2 wn = pvWander(fk, u, pvWnK); c = cb + wn.x; onW = wn.y; }\n          else c = cb\n');
+      T.map = rep(T.map, 'float on = 0.55 + 0.45 * pvNoise(vec2(u / 45.0 + fk * 5.0, sd + fk + 2.0));', 'float on = onW >= 0.0 ? onW : 0.55 + 0.45 * pvNoise(vec2(u / 45.0 + fk * 5.0, sd + fk + 2.0));');
     }
     for (const k of ['rough', 'normal', 'lights', 'debug']) T[k] = GLSL[k];
     T.miss = miss;
@@ -2706,8 +2722,73 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (!P || P.row < 0) return;
     const i = MATS.indexOf(P); if (i >= 0) MATS.splice(i, 1);
     TAB.parts.delete(P);
+    if (WANDER_ON) wanderFree(P);
     if (TAB.data) { TAB.data.fill(0, P.row * PV.W * 4, (P.row + 1) * PV.W * 4); TAB.tex.needsUpdate = true; }
     TAB.free.push(P.row); P.row = -1;
+  }
+  // PAV-WANDER: the atlas. A soft strip (passes, not a road) gets 16 x rpp rows from u0 = -24 m to past its far end + 24 m; a
+  // freed block is reused by a strip that fits it. wanderTick(renderer), once a frame from the host before the world's render, bakes
+  // up to 8 pending strips (a scissored quad each), then flags their rows; the atlas grows by doubling (every strip re-baked).
+  const WAN = { W: 4096, H: 0, rt: null, U: { value: null }, top: 0, free: [], pending: new Set(), mat: null, sc: null, cam: null, THREE: null, baked: 0, err: '' };
+  const WAN_M = 24, WAN_STEP = 0.25;
+  function wanderFree(P) { if (!P || !P.wan) return; WAN.free.push({ row0: P.wan.row0, n: P.wan.n }); WAN.pending.delete(P); P.wan = null; }
+  function wanderPack(P, d, o, U) {
+    const k = o + PV.WN * 4, soft = U.uClass.value.w <= 0.5 && U.uRoad.value.x > 0.5;
+    if (!soft) { wanderFree(P); d[k] = d[k + 1] = d[k + 2] = d[k + 3] = 0; return; }
+    const halfL = P.pk[3], key = P.pk[1] + ':' + halfL;
+    if (P.wan && P.wan.key !== key) wanderFree(P);
+    if (!P.wan) {
+      const N = Math.ceil((2 * halfL + 2 * WAN_M) / WAN_STEP) + 1, rpp = Math.max(1, Math.ceil((N - 1) / (WAN.W - 1)));
+      let n = 16 * rpp, row0; const i = WAN.free.findIndex(b => b.n >= n);
+      if (i >= 0) { row0 = WAN.free[i].row0; n = WAN.free[i].n; WAN.free.splice(i, 1); } else { row0 = WAN.top; WAN.top += n; }
+      P.wan = { key, row0, rpp, n, done: false }; WAN.pending.add(P);
+    }
+    d[k] = P.wan.row0; d[k + 1] = P.wan.rpp; d[k + 2] = -WAN_M; d[k + 3] = P.wan.done ? 1 : 0;
+  }
+  function wanderFrag() {   // the bake's program: the strip shader's own pvHash/pvNoise text and its four noise expressions, verbatim (GATE MICRO 9g)
+    const c = GLSL.common, a = c.indexOf('float pvHash(vec2 p)'), b = c.indexOf('float pvFbm(vec2 p)');
+    if (a < 0 || b < a) throw new Error('the noise text moved');
+    return 'uniform float uSeed, uRow0, uRpp, uU0;\n' + c.slice(a, b) + '\nvoid main() {\n' +
+            '  vec2 fc = floor(gl_FragCoord.xy); float r = fc.y - uRow0, fk = floor(r / uRpp), sg = r - fk * uRpp, u = uU0 + (sg * 4095.0 + fc.x) * 0.25;\n' +
+            '  float seed = floor(uSeed * 37.0 + 0.5) / 37.0, sd = seed * 37.0;\n' +
+            '  float cN = 0.9 * (pvNoise(vec2(u / 61.0 + fk * 7.3, sd + fk)) - 0.5) + 0.35 * (pvNoise(vec2(u / 17.0 + fk * 3.1, sd + fk + 0.5)) - 0.5)\n' +
+            '           + 0.06 * (pvNoise(vec2(u / 4.0 + fk * 1.7, sd + fk + 0.25)) - 0.5);\n' +
+            '  gl_FragColor = vec4(cN, 0.55 + 0.45 * pvNoise(vec2(u / 45.0 + fk * 5.0, sd + fk + 2.0)), 0.0, 1.0);\n}';
+  }
+  function wanderTick(renderer) {
+    if (!WANDER_ON || !WAN.pending.size || !WAN.THREE || !TAB.data || WAN.err) return;
+    const THREE = WAN.THREE;
+    try {
+      if (!WAN.rt || WAN.top > WAN.H) {
+        let H = Math.max(256, WAN.H); while (H < WAN.top) H *= 2;
+        if (H > renderer.capabilities.maxTextureSize) throw new Error('the atlas would pass the GPU\'s ' + renderer.capabilities.maxTextureSize + ' rows');
+        if (WAN.rt) WAN.rt.dispose();
+        WAN.rt = new THREE.WebGLRenderTarget(WAN.W, H, { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false, stencilBuffer: false, generateMipmaps: false });
+        WAN.rt.texture.name = 'pavement:wander'; WAN.H = H; WAN.U.value = WAN.rt.texture;
+        for (const P of TAB.parts) if (P.wan && P.wan.done) { P.wan.done = false; WAN.pending.add(P); if (P.row >= 0) TAB.data[P.row * PV.W * 4 + PV.WN * 4 + 3] = 0; }
+      }
+      if (!WAN.mat) {
+        WAN.mat = new THREE.ShaderMaterial({ uniforms: { uSeed: { value: 0 }, uRow0: { value: 0 }, uRpp: { value: 1 }, uU0: { value: -WAN_M } }, depthTest: false, depthWrite: false,
+          vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: wanderFrag() });
+        WAN.sc = new THREE.Scene(); const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), WAN.mat); q.frustumCulled = false; WAN.sc.add(q);
+        WAN.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      }
+      const prev = renderer.getRenderTarget(), ac = renderer.autoClear, vp = new THREE.Vector4(), sc = new THREE.Vector4(), st = renderer.getScissorTest();
+      renderer.getViewport(vp); renderer.getScissor(sc);
+      renderer.setRenderTarget(WAN.rt); renderer.autoClear = false; renderer.setScissorTest(true);
+      let k = 0;
+      for (const P of WAN.pending) {
+        if (k++ >= 8) break;
+        WAN.pending.delete(P);
+        if (!P.wan || !(P.row >= 0)) continue;
+        const U = WAN.mat.uniforms; U.uSeed.value = P.pk[1]; U.uRow0.value = P.wan.row0; U.uRpp.value = P.wan.rpp;
+        renderer.setViewport(0, P.wan.row0, WAN.W, 16 * P.wan.rpp); renderer.setScissor(0, P.wan.row0, WAN.W, 16 * P.wan.rpp);
+        renderer.render(WAN.sc, WAN.cam);
+        P.wan.done = true; TAB.data[P.row * PV.W * 4 + PV.WN * 4 + 3] = 1; WAN.baked++;
+      }
+      renderer.setScissorTest(st); renderer.setViewport(vp); renderer.setScissor(sc); renderer.setRenderTarget(prev); renderer.autoClear = ac;
+      TAB.tex.needsUpdate = true;
+    } catch (e) { WAN.err = String(e && e.message || e); WAN.pending.clear(); console.error('pavement: PAV-WANDER off - ' + WAN.err); }
   }
   function pack(P) {
     if (!TAB.data || !(P.row >= 0)) return;
@@ -2719,6 +2800,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     { let hw = 0; for (let i = 0; i < U.uSegN.value; i++) hw = Math.max(hw, Math.fround(U.uSegK.value[i].x) * 0.5); d[n + 3] = hw; }   // the widest segment's half-width (the segments' early out)
     for (let i = 0; i < 8; i++) { put(PV.G + i, U.uGrade.value[i]); put(PV.T + i, U.uTint.value[i]); }
     if (PASS_ON) d.set(passHashes(P.pk[1]), o + PV.P * 4);   // PAV-PASS: the 16 passes' hashes
+    if (WANDER_ON) wanderPack(P, d, o, U);
     for (let i = 0; i < NKEEP; i++) { put(PV.KA + i, U.uKeepA.value[i]); put(PV.KB + i, U.uKeepB.value[i]); }
     for (let i = 0; i < NSEG; i++) { put(PV.S + i, U.uSeg.value[i]); put(PV.SK + i, U.uSegK.value[i]); }
     for (let i = 0; i < NMARK; i++) { put(PV.MR + i, U.uMarkR.value[i]); put(PV.MK + i, U.uMarkK.value[i]); }
@@ -2734,8 +2816,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.name = 'pavement';
     m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uPavHexC: HEXC, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
+    if (WANDER_ON) { m.uniforms.uPavWn = WAN.U; WAN.THREE = THREE; }   // PAV-WANDER: the atlas (empty until the first bake)
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (NOLOOP_ON ? ':noloop' : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
+    m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + (PASS_ON ? ':pass' : '') + (WANDER_ON ? ':wander' : '') + (ZERO_ON ? ':zero' : '') + (CEIL_ON ? ':ceil' : '') + (NOLOOP_ON ? ':noloop' : '') + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey() + cutsKey();
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);
@@ -3452,7 +3535,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    UNDER, underStrip, underMerged, passHashes, PASS: () => PASS_ON, ZERO: () => ZERO_ON, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
+    UNDER, underStrip, underMerged, passHashes, PASS: () => PASS_ON, ZERO: () => ZERO_ON, WANDER: () => WANDER_ON, WAN, wanderTick, wanderFrag, wanderPack, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
