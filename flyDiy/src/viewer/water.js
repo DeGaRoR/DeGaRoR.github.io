@@ -1266,6 +1266,11 @@ const WATER = (() => {
     // side by side, held against fresh: N is the most that allows, inside the capture's guard band; the first one, a cut, a fast turn
     // = whole at once, as before. Between the two, the read follows the eye (followK: what a pond shows stands beyond it). ?mirsplit=0 = before
     split: true, parts: 5, splitK: 0.18, followK: 0.6, part: null, rtB: null, calls0: 0, halves: 0, shown: null,
+    // MIRROR EVERY N (WS-575, the user 23 Dec: 'did we try updating the mirror of the water less frequently than every frame?'): ?mirrorevery=N - a whole capture
+    // every Nth frame where it would be taken every frame; the frames between show the last one, its read moved with the eye by everyK (mirrorFollow: 1 = the
+    // aeroplane, which moves with the eye, stays exact; 0 = what stands still stays exact; ?mirfollow=k). A jump, a turn past the guard band or a new plane
+    // captures at once; never while a split capture is under way (one capture a frame at most). everyKept: the frames that showed the last one
+    everyN: 1, everyC: 0, everyK: 1, everyKept: 0,
     cull: true, matOnce: true, perLake: true, smallPx: 1.5, thinR: 0.5, culled: [0, 0, 0, 0], cullMs: 0,
     overBox: false,   // (MIR-OVER: true = anywhere in a lake's bounding box counts as over the water, as before 16 Dec; ?mirover=0, or live for a paired window)
     starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
@@ -1282,6 +1287,8 @@ const WATER = (() => {
     MIR.cull = !/[?&]mircull=0(?:&|$)/.test(S); MIR.perLake = !/[?&]mirperlake=0(?:&|$)/.test(S);   // PER LAKE (mirrorCull)
     MIR.split = !/[?&]mirsplit=0(?:&|$)/.test(S);   // MIRROR PARTS
     MIR.matOnce = !/[?&]mirmat=0(?:&|$)/.test(S);   // MATRIX ONCE (WS-575, mirrorRender)
+    { const en = /[?&]mirrorevery=([0-9]+)(?:&|$)/.exec(S); if (en && +en[1] >= 1) MIR.everyN = Math.min(8, +en[1]);   // MIRROR EVERY N
+      const ek = /[?&]mirfollow=([0-9.]+)(?:&|$)/.exec(S); if (ek) MIR.everyK = Math.max(0, Math.min(1, +ek[1])); }
     { const li = /[?&]mirlakein=([0-9.]+)(?:&|$)/.exec(S); if (li && +li[1] > 0) { MIR.lakeIn = Math.min(MIR.ringIn, +li[1]); MIR.lakeInQ = true; } }
     MIR.lean = /[?&]mirlean=1(?:&|$)/.test(S); MIR.dots = /[?&]mirdots=1(?:&|$)/.test(S); MIR.own = MIR.dots || /[?&]mirown=1(?:&|$)/.test(S); }
   let DOTS_PROG = null;   // (the grid's test is in the water's program only on a page that wants it: resolved at the first water material, after app.js's
@@ -1575,6 +1582,11 @@ const WATER = (() => {
     const part = MIR.part; MIR.part = null;
     if (part && halves && part.n === calls0 - 1) { mirrorSecond(renderer, scene, opts, part); if (part.rest.length) { part.n = calls0; MIR.part = part; mirrorFollow(pos); U.uWMirror4.value.x = wK; } else mirrorShow(part, pos, wK, size0(renderer)); return true; }
     if (MIR.shown && MIR.last && live) mirrorFollow(pos);
+    if (!part && live && MIR.everyN > 1 && MIR.last && MIR.shown && MIR.rt) {   // MIRROR EVERY N (WS-575)
+      const L = MIR.last, moved = Math.hypot(pos.x - L.x, pos.y - L.y, pos.z - L.z);
+      if ((++MIR.everyC % MIR.everyN) !== 0 && moved <= MIR.jumpM && turnOf(L) <= 0.8 * (L.margin || 0) && Math.abs(waterY - L.wy) <= 0.05) { mirrorFollow(pos, MIR.everyK); U.uWMirror4.value.x = wK; MIR.everyKept++; return false; }
+      MIR.everyC = 0;
+    }
     if (!part && live && MIR.pace && MIR.last && MIR.rt) {
       const L = MIR.last, moved = Math.hypot(pos.x - L.x, pos.y - L.y, pos.z - L.z), turned = 2 * Math.acos(Math.min(1, Math.abs(q.x * L.qx + q.y * L.qy + q.z * L.qz + q.w * L.qw)));
       if (++MIR.paceN < MIR.paceMax && moved <= eyeAgl * MIR.paceK && turned <= 0.8 * (L.margin || 0) && Math.abs(waterY - L.wy) <= 0.05) { U.uWMirror4.value.x = wK; MIR.kept++; return false; }
@@ -1767,7 +1779,7 @@ const WATER = (() => {
     mirrorFollow(pos); }
   // mirrorFollow(pos): the read of a capture taken from another place: what stands far behind the water keeps its direction from the eye, the water's
   // edge its place - followK between the two. (nothing at the eye it was taken from)
-  function mirrorFollow(pos) { const L = MIR.last, k = MIR.split ? MIR.followK : 0, M = MIR.vp; if (!M || !U) return; const e = U.uWMirrorVP.value.copy(M).elements;
+  function mirrorFollow(pos, kk) { const L = MIR.last, k = kk !== undefined ? kk : MIR.split ? MIR.followK : 0, M = MIR.vp; if (!M || !U) return; const e = U.uWMirrorVP.value.copy(M).elements;
     const x = -k * (pos.x - L.x), y = k * (pos.y - L.y), z = -k * (pos.z - L.z); if (x || y || z) for (let r = 0; r < 4; r++) e[12 + r] += e[r] * x + e[4 + r] * y + e[8 + r] * z; }
   // mirrorHalf(scene, N): what the cull left, in N parts of like weight (a draw, or 100 000 triangles); the see-through things and the points and lines wait
   // for the last, when all that is solid stands. The first stays in this draw; returns the others, a Set each
