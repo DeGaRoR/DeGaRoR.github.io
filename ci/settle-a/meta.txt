@@ -1,9 +1,5 @@
 job settle-a from * Garage, for A0 (what a settling headless bake costs)
 ref 55e68663466f1572db51a351e1b8320f0154d1e0 (claude/garage-settle-probe; built here once, never committed) [build]
 worker WORKER-6, nproc 4, node v22.24.0
-start 2026-12-23T23:00:17Z
-NOTE: ONE checkout, RUN A (plain) then RUN B (BAKE_SETTLE=1), back to back, nothing else of this job between. LOAD WARNING: this worker's stone-core-a (run_gates --jobs=2, a long node battery for * World) ran on the same 4-CPU machine during BOTH runs, so wall times carry that neighbour's varying load; A and B are not a clean timing pair.
-S1-fetch: 2026-12-23T23:00:22Z -> 2026-12-23T23:00:36Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 55e68663466f1572db51a351e1b8320f0154d1e0 && (git worktree remove --force /workspace/wt-settle-a 2>/dev/null; git worktree add -q --detach /workspace/wt-settle-a 55e68663466f1572db51a351e1b8320f0154d1e0)
-S2-head: 2026-12-23T23:00:36Z -> 2026-12-23T23:00:36Z exit 0: test "$(git rev-parse HEAD)" = "55e68663466f1572db51a351e1b8320f0154d1e0" && echo "HEAD 55e68663466f1572db51a351e1b8320f0154d1e0, checked" || { echo WRONG HEAD; exit 9; }
-HEAD 55e68663466f1572db51a351e1b8320f0154d1e0, checked
-S3-build: 2026-12-23T23:00:36Z -> 2026-12-23T23:00:38Z exit 0: node flyDiy/tools/build.js
+start 2026-12-23T23:01:35Z
+NOTE: ONE checkout, RUN A (plain) then RUN B (BAKE_SETTLE=1), back to back, nothing else of this job between. LOAD WARNING: this worker's stone-core-a (run_gates --jobs=2, a long node battery for * World) ran on the same 4-CPU machine during BOTH runs, so wall times carry that neighbour's varying load; A and B are not a clean timing pair. (Restarted at once by WORKER-6d at 23:01Z: its first start had the date/exit-code echoes filled in when the job file was written.)

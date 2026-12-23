@@ -1,5 +1,6 @@
-RUNNING settle-a: batch 1 of 2 since 2026-12-23T23:00:43Z
-G1 (not run yet)
+RUNNING settle-a
+G1 (running)
+   RUN A (plain) start 2026-12-23T23:00:17Z 1798066817
 G2 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^RUN )
 files: ./ (6 files, from /workspace/worker6/settle-a-files)
