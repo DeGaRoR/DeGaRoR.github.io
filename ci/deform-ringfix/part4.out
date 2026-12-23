@@ -1,0 +1,23 @@
+PART 4 (ident.js, run in each tree; B = bee9695fa412 build 7211ec83d65f, F = 918988539269 build 844f7e91f59d)
+
+4a) the hung pods' frame nodes on F (def.refs attNose / attAft / attLo / attHi, node:tag):
+  builds/archaeopteryx_2026-11-10.json: attNose ['50:WF', '30:WF', '60:WB', '40:WB']; attAft ['51:WR', '31:WR', '61:WB', '41:WB']; attLo ['50:WF', '51:WR', '60:WB', '61:WB']; attHi ['30:WF', '31:WR', '40:WB', '41:WB']
+     on B: attNose None; attAft None; attLo None; attHi None
+  builds/player/lazair_2026-12-04.json: attNose ['48:WF', '30:WF']; attAft ['49:WR', '31:WR']; attLo ['48:WF', '49:WR']; attHi ['30:WF', '31:WR']
+     on B: attNose None; attAft None; attLo None; attHi None
+
+4b) at rest, sim.reset(0) before any step: sim.out pitch / roll / hdg, B vs F (tolerance 1e-9):
+  builds/archaeopteryx_2026-11-10.json: F {"pitch": 0, "roll": 0, "hdg": 0} | B {"pitch": 0, "roll": 0, "hdg": 0} -> IDENTICAL (max diff 0)
+     sim.axes() at reset: identical (max diff 0); on the line-up, no step: identical (max diff 3.03e-14)
+     (for reference, after ONE frame on the line-up: F {"pitch": -0.12715546296050795, "roll": -9.687160066540842e-06, "hdg": 0.7156029951839169} | B {"pitch": -0.12717207513860498, "roll": -8.673288083477116e-07, "hdg": 0.7156088039206336}, diff 1.66e-05)
+  builds/player/lazair_2026-12-04.json: F {"pitch": 0, "roll": 0, "hdg": 0} | B {"pitch": 0, "roll": 0, "hdg": 0} -> IDENTICAL (max diff 0)
+     sim.axes() at reset: identical (max diff 1.11e-16); on the line-up, no step: identical (max diff 3.7e-14)
+     (for reference, after ONE frame on the line-up: F {"pitch": -0.24616973334947592, "roll": 8.776045287913179e-10, "hdg": 0.715599994450331} | B {"pitch": -0.24616236880021142, "roll": -4.196325595550687e-08, "hdg": 0.7156000014194304}, diff 7.36e-06)
+
+4c) the non-hung cards (builds/lists/plane_lists.json; none matches /private/i): def.refs JSON (sha256) and a 600-frame still-air run (placeAtLineup at Jolene HOME, W.setWind(null), 600 x 1/60 s) - sim.p as bytes (sha256), B vs F:
+  Cub (n 1) (builds/cub_2026-09-20_corrected.json): refs IDENTICAL (attNose on F: False), sim.p BYTE-IDENTICAL, sim.v identical; F p sha 1dd962b3be004ec9..., B p sha 1dd962b3be004ec9...
+  C172 (n 50) (builds/cessna172r_2026-11-08.json): refs IDENTICAL (attNose on F: False), sim.p BYTE-IDENTICAL, sim.v identical; F p sha c123ae66a588acf9..., B p sha c123ae66a588acf9...
+  Chinook (n 8) (builds/player/chinook_modified_2026-12-04.json): refs IDENTICAL (attNose on F: False), sim.p BYTE-IDENTICAL, sim.v identical; F p sha 73923523b63f8e08..., B p sha 73923523b63f8e08...
+  Chinook reference (n 112) (builds/chinook_2026-09-21_corrected.json): refs IDENTICAL (attNose on F: False), sim.p BYTE-IDENTICAL, sim.v identical; F p sha 11fc4b3e96fd299f..., B p sha 11fc4b3e96fd299f...
+
+rest identical: yes; non-hung identical: yes

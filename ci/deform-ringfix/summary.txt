@@ -1,1 +1,46 @@
-RUNNING deform-ringfix: parts 1-3 done; part 4 running.
+DONE deform-ringfix: F grows +1.33 1/s (B +1.38 1/s); ap F breaks 2 (B 2); rest identical yes; non-hung identical yes.
+
+F = origin/claude/deform-hungatt-wip 918988539269e6bda3a22d098df365ada3e0563d (WS-557), built in a worktree (build 844f7e91f59d, uncommitted);
+B = its parent bee9695fa412df57a3ee1a5e59972e7c2b0195f6, built the same way (build 7211ec83d65f). Both run the same harness (arch_lib.js, arch_ring.js,
+arch_modes.js, copied unchanged from deform-archmodes). The card is loaded with LB.gameSpec as before. On F it carries the new frame
+(attNose/attAft/attLo/attHi on the wing-root spar nodes: see 4a), so the fix IS active on the card tested here.
+
+PLAINLY: F STILL GROWS. Giving the hung pod its frame from the wing root box (so the stab wash's direction no longer turns with the tail post) changes the growth
+by about 4 %. On both B and F, only setting the stab's wash to 0 makes it decay. So the feed is the wash's MAGNITUDE on the stab: a real slipstream flutter of the
+stab-rocking mode, not the direction the wash is laid along.
+
+1) arch_ring.js on (ring_on_F.out / ring_on_B.out)
+                                         F                                           B
+   full-throttle step, frozen, 3 s       9.07 Hz, GROWS +1.334 1/s, 9 -> ~1000 N, 293 yields       9.07 Hz, GROWS +1.384 1/s, 8 -> ~1000 N, 259 yields
+   ramp 0 -> 1 over 3 s, 6 s             8.89 Hz, GROWS +2.05 1/s                                 8.69 Hz, GROWS +1.94 1/s
+   half-throttle step                    9.20 Hz, GROWS +0.97 1/s                                 9.20 Hz, GROWS +1.00 1/s
+   A/B, 2 s full-throttle step (|antisym| max in the last 0.5 s):
+     the game (stab 0.6, fin 1)          GROWS +2.09 1/s, 1014 N, 108 yields                     GROWS +2.15 1/s, 1016 N, 74 yields
+     all four prop moments off           GROWS +2.17                                              GROWS +2.25
+     torque / gyro / P-factor / swirl off, each alone, and ONLY torque: all GROW +2.08..2.18 on F (B +2.14..2.27)
+     stab wash 0                         DECAYS sigma 0.900 (zeta 0.0148), 2.1 N, 0 yields       DECAYS sigma 0.847 (zeta 0.0140), 2.1 N, 0 yields
+     fin wash 0                          GROWS +2.09                                              GROWS +2.15
+     stab and fin wash 0                 DECAYS 0.895                                             DECAYS 0.845
+   Part 1 on both trees gives the same 15 modes (arch_modes_F.out / arch_modes_B.out; mode 9 7.27 Hz, mode 7 6.94 Hz): the frame change does not touch the stiffness.
+
+2) arch_ring.js ap: the autopilot flying with the motor on, 20 s (ring_ap_F.out / ring_ap_B.out)
+   F: breaks 2: 536 at 2.63 s, 581 at 19.02 s. Ring max before the first break 973 N (|(F536-F582)/2|), line 9.04 Hz; 536 alone up to 1292 N.
+      Aileron peak: 2.34 Hz before the first break (0.24 Hz over the whole run, 2.34 Hz above 2 Hz; 9.02 Hz is now only a small line).
+   B: breaks 2: 536 at 5.35 s, 581 at 12.50 s. Ring max 992 N, line 9.22 Hz. Aileron peak 9.26 Hz before the first break (8.96 Hz over the run).
+   So F takes the 9 Hz out of the aileron command (the pilot no longer chases the ring on its own axes), but the ring and the breaks remain;
+   on F the first break comes earlier.
+
+3) arch_ring.js off on F (ring_off_F.out): still decays.
+   Mode 9 kick 7.55 Hz, zeta 0.0166, log decrement 0.104; mode 7 kick 7.53 Hz, zeta 0.0178; stab-tip pulse zeta 0.018 (B / deform-archmodes: 0.0166 / 0.0178 / 0.018).
+   Trim on F: V 17.86 m/s, nz 1.000, pitch -6.50 deg (B -6.64), the same -3.62 deg glide.
+
+4) F only, plus the B comparisons (part4.out; ident.js; raw readings in ident_F.json / ident_B.json)
+   4a  Archaeopteryx: attNose 50 WF, 30 WF, 60 WB, 40 WB; attAft 51 WR, 31 WR, 61 WB, 41 WB; attLo 50 WF, 51 WR, 60 WB, 61 WB; attHi 30 WF, 31 WR, 40 WB, 41 WB.
+       Lazair (builds/player/lazair_2026-12-04.json): attNose 48 WF, 30 WF; attAft 49 WR, 31 WR; attLo 48 WF, 49 WR; attHi 30 WF, 31 WR. (None of these exist on B.)
+   4b  At rest (sim.reset(0), before any step): sim.out pitch/roll/hdg identical B vs F on both cards (all 0 at reset, so that reading is trivially equal).
+       sim.axes() at reset is also identical (max diff 1e-16), and after placeAtLineup with no step identical to 4e-14. For reference: after ONE frame they
+       differ by 1.7e-5 (Archaeopteryx) / 7e-6 (Lazair) rad, which is the new frame at work.
+   4c  Non-hung cards from builds/lists/plane_lists.json (none matches /private/i): Cub n 1 (builds/cub_2026-09-20_corrected.json), C172 n 50
+       (builds/cessna172r_2026-11-08.json), Chinook n 8 (builds/player/chinook_modified_2026-12-04.json), plus the Chinook reference n 112
+       (builds/chinook_2026-09-21_corrected.json). def.refs JSON identical (sha256) on all four, no attNose on F. A 600-frame still-air run (placeAtLineup
+       at Jolene HOME, W.setWind(null)): sim.p BYTE-IDENTICAL B vs F on all four (sim.v too).
