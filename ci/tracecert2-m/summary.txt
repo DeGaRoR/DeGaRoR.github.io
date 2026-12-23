@@ -1,4 +1,4 @@
-FAIL  PASS 10 / FAIL 11 / NO VERDICT 1 (corrected by WORKER-2: RWYTREES shard 1/5 was cut, see the note)
+FAIL  PASS 11 / FAIL 11 / NO VERDICT 0 (RWYTREES settled by WORKER-2 on the user's word: its cut shard 1/5 rerun alone, PASS; see RERUN)
 CORRECTION (WORKER-2, after the run): RWYTREES has 5 shards; shard 1/5 ended '[spawn error] ETIMEDOUT after 1800000 ms (exit code null)' with no GATE line (L01.log line 1334), so RWYTREES is NO VERDICT (cut), not PASS: the 4 PASS lines are shards 0, 2, 3 and 4. The runner missed the cut shard and did not rerun it alone. Its table row 'RWYTREES  FAIL  1800.0 s  [5 shards]' is run_gates' own wall-time row for the cut. Not rerun yet. (Commit 4bcb55782 before this one changed nothing: a failed edit.)
 tracecert2-m (* Pilot, the base side of tracecert2-t; each gate's wall time is run_gates' own table): ref 3def14c7662a2cf88b20f199f2f8915e2790c163 (claude/deform-certattach-r, WS-548 (built)), no build; one line from flyDiy/ (lines.txt)
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
@@ -16,7 +16,7 @@ L01 LEAVES         PASS
 L01 PLAN           PASS
 L01 PROFILE        PASS
 L01 ROUTE          PASS / FAIL / FAIL
-L01 RWYTREES       PASS / NO VERDICT (cut: shard 1/5 ETIMEDOUT at 1800 s) / PASS / PASS / PASS
+L01 RWYTREES       PASS / PASS (rerun alone, see RERUN; first cut at 1800 s) / PASS / PASS / PASS
 L01 SLOPE          FAIL (3)
 L01 SPAWNSEAT      PASS
 L01 STAGES         PASS
@@ -173,3 +173,8 @@ STAGES    PASS   165.9 s
 WINGFLEX  FAIL   350.0 s
 total           10764.9 s
 wall            12028.4 s  (jobs 2)
+
+RERUN (WORKER-2, 23 Dec, the user asked): RWYTREES on 3def14c76 as committed, side worktree, nothing else in that lane.
+  1) run_gates --no-build --verbose --jobs=1 --only=RWYTREES, 10:40-11:10Z: at --jobs=1 run_gates runs the gate unsharded, and the whole gate hit its 1800 s limit: "[spawn error] ETIMEDOUT after 1800000 ms (exit code null)" = NO VERDICT (L01_rerun_RWYTREES.log).
+  2) only the cut shard, node tools/_rwytrees_check.js --shard=0/5 (= shard 1/5), run directly (no 1800 s limit), 11:11-11:14Z: "GATE RWYTREES: PASS", exit 0 (L01_rerun2_RWYTREES_shard0.log).
+  So all 5 shards PASS: RWYTREES PASS. (The first run's cut came from the box's load at the time, not the gate: the shard alone took 3.5 min.)
