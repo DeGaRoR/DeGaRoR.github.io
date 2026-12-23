@@ -887,6 +887,9 @@ function layoutV2Pass(A, o, zoneK) {
     const Lg = { yTop, yBot, xLim, dials: [], screens: screens.slice(), extraOverflow: [],
                  switches: switches.concat(...cbRows.map(r => r.row.map(b => ({ x: b.x, y: b.y, kind: 'cb' })))) };
     placeGear(A, o, Lg);
+    // WS-495 (v1's placeExtras): a full plate's selector hangs under its lower edge rather than being lost; its flange's
+    // band on the plate is taken, so the dials laid out next clear it
+    if (!Lg.gear) { Lg.extraOverflow.push('gear'); placeGearUnder(A, o, Lg); }
     if (Lg.gear) { gear = Lg.gear; takeRect(gear.box.x0, gear.box.x1, gear.box.y0, gear.box.y1); }
     else extraOverflow.push('gear');
   }
