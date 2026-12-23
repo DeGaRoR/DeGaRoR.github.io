@@ -1,18 +1,17 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T01:46:30Z (UTC)
+- updated: 2026-12-23T01:54:33Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: a0-rt-reds-1 (A0 Assist, LANDING) HERE; next: nine64-c TOUR rerun (stopped at 00:54Z for a0-hp3b-bw3), then gliders-p1 if 7b has no container; helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, ninefl-5 on 7f, gliders-p1 sent to 7b
-- last progress: 01:46Z a0-rt-reds-1: 5/12 lines; 
+- running job: a0-rt-reds-1 (A0 Assist, LANDING) HERE; next: nine64-c TOUR rerun (stopped at 00:54Z for a0-hp3b-bw3), then gliders-p1 if 7b has no container; helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, gliders-p1 sent to 7b
+- last progress: 01:54Z a0-rt-reds-1: 5/12 lines; 
 - queue: empty
 
 ## With helpers / alongside
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
 - a0-cut3-5 (A0 Assist, LANDING, cut 3, 1bcac9b09 built): L1-L9 run by WORKER-7d 16:32Z-17:13Z (then stopped by my DROP, sent before I saw it awake: my mistake); WORKER-7c had stopped at 16:37Z on the missing _linkframe_check.js; RESUME (rest of L9, L10-L15, base, DONE) sent to WORKER-7c 17:49Z; out claude/ci-results-a0-cut3-5
 - a0-cut4-4 (A0 Assist, LANDING, cut 4, 4320f7a86 built; same list as a0-cut3-4): STARTED ~20:28Z on WORKER-7e (moved there 17:33Z; container refused until then) (cloud session_01RorUqGsUUAt4ahv7C4wt9Y, free after reds-full8d-6; WORKER-7b never woke, dropped there); out claude/ci-results-a0-cut4-4
-- ninefl-5 (* Pilot, e7f7f0e1b built: final_probe c172:HOME:student, jodel:w4:expert + WS109,NINESTRIPS,STOL,ALTIPORT,PILOT,TAKEOFF): on WORKER-7f (cloud session_01RorUqFjAsdcDqrL3Qw17i4, free after a0-hp3b-1), sent 17:33Z; out claude/ci-results-ninefl-5
 - ws522-a (* Garage): CANCELLED 19:56Z by the requester (moved to WORKER-4 as ws522-ab); WORKER-7b told to drop it (it never got a container, so it never started)
 - NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
 - gliders-p1 (* Pilot, sides p dbaec3276 / m 007ca32a1, built each, six glider_probe runs per side): sent to WORKER-7b 01:11Z; HERE after a0-hp3b-bw3 and the nine64-c TOUR rerun (FIFO) if 7b has no container; out claude/ci-results-gliders-p1
@@ -46,6 +45,7 @@
 - a0-cut4-8 (A0 Assist, LANDING, 65ce3a232; WORKER-7b 21:47Z-22:51Z): DONE 6 PASS / 1 FAIL (FRAMECOST 15 rows, identical on 8dec759d6); out claude/ci-results-a0-cut4-8
 - a0-cut4-5 (A0 Assist, LANDING, 4320f7a86; WORKER-7d): DONE 48 PASS / 2 FAIL / 3 NO VERDICT (no GATE line by the list's design: _mist_default_check exit 1, _linkframe_check MODULE_NOT_FOUND); red DERIVED Spitfire (WIP) only, same on the base 8dec759d6; out claude/ci-results-a0-cut4-5
 - a0-hp3b-bw3 (A0 Assist, PRIORITY, 7187fb26c; HERE 00:54Z-01:37Z): DONE 6 PASS / 1 FAIL (BOOTLIFT 'hard timeout', master's word for word) + HWCOV selftest PASS; out claude/ci-results-a0-hp3b-bw3
+- ninefl-5 (* Pilot, e7f7f0e1b built; WORKER-7f, done by 01:18Z): DONE probe exit 0 (c172:HOME:student completed 209 s, jodel:w4:expert completed 313 s, 0 GA); gates 1 PASS (PILOT) / 5 FAIL (WS109, NINESTRIPS, STOL, ALTIPORT, TAKEOFF) / 0 NO VERDICT; out claude/ci-results-ninefl-5
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
