@@ -14,3 +14,4 @@ e4d80c536 exit 0 | 2026-12-14 hotfix 174 - mapreds-r39-fix-2 (7c0810bd6, World m
 bc0363121 exit 1 | 2026-12-13 Merge commit 'ec985f9ae' into claude/planes-fold-shadow
 56b5c9f0e exit 1 | 2026-12-13 Merge commit '628b13aad' into claude/planes-fold-shadow
 92d8f2d6c exit 1 | 2026-12-13 PLANE-FOLD A (built): index.html, dev.html, sw.js, version.json
+b65d472a9 exit 1 | 2026-12-13 PLANE-FOLD A (track 4.3): the aeroplane's casters folded into one shadow-only SkinnedMesh per depth state

@@ -11,3 +11,6 @@ stage 1 first bad: 08039aea8a0199774aaae6a5c581b74c142d2a8e 2026-12-14 hotfix 17
 == stage 2: inside the merge, e4d80c53611d6b1c2132247a52e042c8904ced8d..08039aea8a0199774aaae6a5c581b74c142d2a8e
 Bisecting: 7 revisions left to test after this (roughly 3 steps)
 [bc0363121fd0831c6c7f9c69a16cec23166df4c9] Merge commit 'ec985f9ae' into claude/planes-fold-shadow
+stage 2 first bad: b65d472a9e6cd95a2bf5169f85e50f835e88e2b2 2026-12-13 PLANE-FOLD A (track 4.3): the aeroplane's casters folded into one shadow-only SkinnedMesh per depth state
+done 2026-12-23T11:28:20Z
+END 0
