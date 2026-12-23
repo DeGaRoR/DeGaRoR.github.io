@@ -16,7 +16,11 @@ const low = N.map((n, i) => ({ i, tag: n.tag, x: n.p[0], y: n.p[1], z: n.p[2] })
 for (const n of low) console.log('LOW node', n.i, String(n.tag).padEnd(8), 'x', n.x.toFixed(3), 'y', n.y.toFixed(3), 'z', n.z.toFixed(3));
 const g = def.params && def.params.gen;
 if (g) console.log('GEN xLEmac', g.xLEmac, 'cBar', g.cBar);
-try { const sh = C.genShakedown(spec);
+const ax = N.find(n => n.tag === 'AXLEC'), tw = N.find(n => n.tag === 'TW');
+if (ax) console.log('LEVER wheel-CG', (ax.p[0] - xCG).toFixed(3), 'm  wheel-CG height', (yCG - ax.p[1]).toFixed(3), 'm', tw ? ' nose wheel-CG ' + (xCG - tw.p[0]).toFixed(3) + ' m' : '');
+const top = N.filter(n => n.m > 3).sort((p, q) => q.m - p.m).slice(0, 14);
+for (const n of top) console.log('MASS', String(n.tag).padEnd(8), n.m.toFixed(2), 'kg at x', n.p[0].toFixed(3), 'y', n.p[1].toFixed(3));
+try { const sh = C.genShakedown(C.buildGen(JSON.parse(JSON.stringify(spec))));
   const flat = {}; for (const k of Object.keys(sh || {})) if (typeof sh[k] === 'number' || typeof sh[k] === 'string' || typeof sh[k] === 'boolean') flat[k] = sh[k];
   console.log('SHAKEDOWN', JSON.stringify(flat).slice(0, 1500));
   if (sh && sh.envelope) console.log('ENVELOPE', JSON.stringify(sh.envelope).slice(0, 800));
