@@ -1,14 +1,13 @@
-2026-12-23T00:27:30Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 460/507 at 00:27Z; the DMG group now) | gliders-fix5 since 23:57Z + gliders-prop1 since 00:26Z HERE (USER-ASKED) | gliders-drive1 pushed; its JOIN rerun alone (no 900 s cap) since 00:23Z HERE | heat-impact-5 since 00:16Z HERE, then heat-impact-6 (supersedes it; -5 was already running so it finishes) | ON HELPERS: reds-jp6-bis-1 (connected 00:26Z) ; cards-ma4 ; cards-mb4 (start refused; asked again each time a helper ends) | To * Perf Lead: pl-edit-r1 - BUSY (not queued, as the job asks) | heads-3 (* Livery, A0's order) queued HERE right after pl-aero-g1
-QUEUE PLACES: 1 gliders-fix5 / 2 gliders-prop1 / 3 gliders-drive1 JOIN rerun / 4 heat-impact-5 / 5 heat-impact-6 (here) / 6 heads-3 (here, after pl-aero-g1) / 7 reds-jp6-bis-1 / 8 cards-ma4 / 9 cards-mb4 (helpers) / 10 cards-a4 rerun DERIVED,OPENORDER (here, after heads-3)
+2026-12-23T00:29:04Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 460/507 at 00:29Z; the DMG group now) | gliders-fix5 since 23:57Z + gliders-prop1 since 00:26Z + gliders-drive2 since 00:28Z HERE (USER-ASKED) | heat-impact-5 since 00:16Z HERE, then heat-impact-6 (supersedes it; -5 was already running so it finishes) | ON HELPERS: reds-jp6-bis-1 (connected 00:26Z) ; cards-ma4 ; cards-mb4 (start refused; asked again each time a helper ends) | To * Perf Lead: pl-edit-r1 - BUSY (not queued, as the job asks) | heads-3 (* Livery, A0's order) queued HERE right after pl-aero-g1
+QUEUE PLACES: 1 gliders-fix5 / 2 gliders-prop1 / 3 gliders-drive2 / 4 heat-impact-5 / 5 heat-impact-6 (here) / 6 heads-3 (here, after pl-aero-g1) / 7 reds-jp6-bis-1 / 8 cards-ma4 / 9 cards-mb4 (helpers) / 10 cards-a4 rerun DERIVED,OPENORDER (here, after heads-3)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 154; every result is on its claude/ci-results-<id> branch)
-- thrplate-4 DONE (here; 0685954b4 built 0757f4c44ae9): COMMITHYGIENE/CREWSKIN/BUILT PASS (selftest edFloor 8.3 mm found); master+files row 1 FAIL (10 out), selftest ok - as expected
+(last 36 of 155; every result is on its claude/ci-results-<id> branch)
 - ws526-sea-1: replaced by ws526-sea-2 before start; nothing run
 - pilotreds-7-b DONE (helper 2110474ac + my compare commit): e6c51762e 4 PASS (TAKEOFF, ONEWAYLAND, DESTTO, APSMOOTH) / 13 FAIL / 0 NV; vs 2m-b: TAKEOFF, DESTTO, APSMOOTH turned green; fail rows both 31, only 7-b 7, only 2m-b 30
 - ws526-to-1 DONE (here; 4ba02bc41 + 20ff3f286 rerun commit): master: 61, 110, 22, 29, 31 take off from HOME; 6 & 122 'stuck on the hump' at Greywater Dock; 97 LS4 NO VERDICT (cut 900 s and 1800 s, no output). 66f09c7e2: 110, 22 take off; 61 NO VERDICT (cut twice)
@@ -44,3 +43,4 @@ BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a
 - cutout-net-1 DONE (here; 3c9903b1b built): HEATNET/COWL/COOL PASS, 0 FAIL rows; plain.md + table.md (row 1)
 - heat-impact-4 DONE (here; 9e55308ee built): heat_impact exit 0, PASS->FAIL 45 of 120, second section with the cures
 - reds-jp5-3 DONE (here; 8dec759d6): page exit 0; float x 1.292256 repeats; jp5-2 vs jp5-3 differ only in 'at'
+- gliders-drive1 DONE (here; 0e8dcc854 built): self x4 throw at t 0 (landRep tdInfo null); ENGID PASS; ENGINEDIALS FAIL 3; JOIN PASS on rerun alone; ENGPAGE no such id
