@@ -2076,6 +2076,23 @@ function flyEndsWorld(r, F) {
   }
   return out;
 }
+// THE RECORD'S APPROACH LINE (WS-546), in the premises frame - what the editor draws and the gate reads: from the base point (or
+// faf m out on the extended centreline, 1500 unset) straight to the aim (aim m past runway end k along the landing direction, the
+// runway's END, not the displaced threshold), the height h above the aim's ground rising at the slope (kit.papiGs[k], else gsDef).
+// null where end k has no block. { k, gs, gsSet, aim: [x, z], start: [x, z], len, pts: [[x, z, h], ...] every step m, the aim last }
+function approachPath(r0, k, gsDef, step) {
+  const r = Object.assign({}, RUNWAY_DEF, r0), E = r.fly && Array.isArray(r.fly.ends) ? r.fly.ends[k] : null;
+  if (!E || typeof E !== 'object') return null;
+  const En = runwayEnds(r), u = k === 0 ? En.d : [-En.d[0], -En.d[1]], t = k === 0 ? En.end0 : En.end1;
+  const aimM = isFinite(+E.aim) && E.aim !== null ? +E.aim : 0, aim = [t[0] + u[0] * aimM, t[1] + u[1] * aimM];
+  const faf = isFinite(+E.faf) && E.faf !== null ? +E.faf : 1500;
+  const start = Array.isArray(E.base) && isFinite(+E.base[0]) && isFinite(+E.base[1]) ? [+E.base[0], +E.base[1]] : [t[0] - u[0] * faf, t[1] - u[1] * faf];
+  const G = r.kit && Array.isArray(r.kit.papiGs) && r.kit.papiGs[k] != null && isFinite(+r.kit.papiGs[k]) ? +r.kit.papiGs[k] : null;
+  const gs = G != null ? G : (gsDef || 3), tg = Math.tan(gs * Math.PI / 180);
+  const len = Math.hypot(aim[0] - start[0], aim[1] - start[1]), n = Math.max(1, Math.ceil(len / (step || 25))), pts = [];
+  for (let i = 0; i <= n; i++) { const f = i / n, x = start[0] + (aim[0] - start[0]) * f, z = start[1] + (aim[1] - start[1]) * f; pts.push([+x.toFixed(2), +z.toFixed(2), +((1 - f) * len * tg).toFixed(2)]); }
+  return { k, gs, gsSet: G != null, aim, start, len: +len.toFixed(1), pts };
+}
 function flyWorld(f, F, r) {
   if (!f || typeof f !== 'object') return null;
   const W = L => Array.isArray(L) ? L.filter(q => Array.isArray(q) && isFinite(+q[0]) && isFinite(+q[1])).map(q => { const w = F.toWorld(+q[0], +q[1]); return q.length > 2 && isFinite(+q[2]) ? [+w[0].toFixed(2), +w[1].toFixed(2), +q[2]] : [+w[0].toFixed(2), +w[1].toFixed(2)]; }) : null;
@@ -4968,7 +4985,7 @@ function issues(rec0) {
       const KW = { lights: ['auto', 'on', 'off'], edge: ['auto', 'lights', 'cones', 'tyres', 'poles', 'boards', 'none'], sock: ['auto', 1, 2, 'off'], approach: ['auto', 'on', 'off'], beacon: ['auto', 'on', 'off'], signs: ['auto', 'on', 'off'] };
       if (typeof r.kit !== 'object' || Array.isArray(r.kit)) out.push('runway ' + r.id + ': kit is an object of switches');
       else for (const k of Object.keys(r.kit)) {
-        if (k === 'papiGs') { const g = r.kit.papiGs; if (!Array.isArray(g) || g.length !== 2 || !g.every(v => v === null || (+v >= 2 && +v <= 8))) out.push('runway ' + r.id + ': kit.papiGs is [deg | null, deg | null], 2 to 8 deg'); }
+        if (k === 'papiGs') { const g = r.kit.papiGs; if (!Array.isArray(g) || g.length !== 2 || !g.every(v => v === null || (+v >= 2 && +v <= 12))) out.push('runway ' + r.id + ': kit.papiGs is [deg | null, deg | null], 2 to 12 deg'); }   // (WS-546: 12, the user's "fly the steep slope" - a STOL or altiport end; was 8)
         else if (!KW[k]) out.push('runway ' + r.id + ': kit.' + k + ' is not a switch of the runway kit');
         else if (!KW[k].includes(r.kit[k])) out.push('runway ' + r.id + ': kit.' + k + ' is one of ' + KW[k].join(', '));
       }
@@ -5299,7 +5316,7 @@ const API = { siteFencesOf, STRIP_WARN_LEN, TILT_MAX, tiltOf, rockScatter, treeC
   polyBBox, polyCentroid, polyArea, polyCCW, inPoly, sdPoly, distPtSeg, polySimple, ensureCCW, smf01, polysOverlap,
   polyRoad, roadDist, roadDistNear, roadCrossesPoly, segIdx, roadClearOf, BED_DEF, bedOf, graphMake, graphOfPattern, junctionIds, newJunctionId, roadInPoly, shoreDepth, sowPlots, planForest, pickFor, PICK_TAGS, RUNWAY_DEF, STRIP_MIN_WID, ALTIPORT, hangarSquare, wayFrom, waysVia, runwayProfile, profileIssues, profileCheck, runwayShoulder, runwayEnds, runwayBox, runwayAerodrome, siteFrame, placeSite, siteShelves, slotAt, polyDrop, bankFalloff, shelfCovers, cellTol, deltaAt, LINK_SOLVERS, solveLinks, roadFeel, roadLayW, roadGradeW, ROAD_SIDE_FLAT, lookFeelsAs,
   makeModifier, SpatialIndex, DEF, migrate, normalise, envelope, unwrap, newId, findById, dropPlaces, restorePlaces, TOWN_OFF, MICRO_ROWS, microSeed, microSet, microKnobs,
-  FLY_END_KEYS, FLY_FAF, flyEndsWorld, flyWorld,
+  FLY_END_KEYS, FLY_FAF, flyEndsWorld, flyWorld, approachPath,
   PARK_ZONE_TYPES, PARK_ZONE_CATS, zoneCatOf, PARK_ZONE_MARK, PARK_ZONE_R, zoneOfArea, zoneHangars, zonesOf, recordForCook, zoneIssues,
   AREA_PROPS, AREA_LAYERS, AREA_SLOT, AREA_SUFFIX, AREA_TERRAFORM, AREA_EXCLUDE, MARK_KINDS, MARK_DEF, rectPoly, rectOk, areaFoldable, foldAreas, areaEntries, expandAreas, areaOfEntry, areaMarks, areaLabel,
   STAGE_KITS, STAGE_FENCE, STAGE_RUNWAY_VARY, stageFrameKey, stageBand, stageValue, stageStands, stageVaryOf, stageKitObjects, stageKitPoly, stageView, stageRestore, stageIssues,

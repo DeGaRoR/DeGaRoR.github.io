@@ -515,7 +515,7 @@ function mount(host, ctx) {
 
   // ---- the tool state machine ----------------------------------------------------
   const T = { state: 'armed', pts: [] };
-  function cancelTool() { T.state = 'armed'; T.pts = []; T.pick = null; T.resume = null; T.line = false; T.plotPick = null; R.ghost(null); if (R.snapHint) R.snapHint(null); if (drawBtns) drawBtns.style.display = 'none'; ctx.redraw && ctx.redraw(); }
+  function cancelTool() { T.state = 'armed'; T.pts = []; T.pick = null; T.endPick = null; T.resume = null; T.line = false; T.plotPick = null; R.ghost(null); if (R.snapHint) R.snapHint(null); if (drawBtns) drawBtns.style.display = 'none'; ctx.redraw && ctx.redraw(); }
   const isLine = () => !!LINE_TOOLS[tool] || !!T.line;
   // RESUME (G398.2, MSFS's way): the selected polygon or road re-opens as the drawing - its corners are
   // the points, a click (or Ctrl+click) adds one after the last, Backspace drops the last, Enter / the
@@ -1186,6 +1186,13 @@ function mount(host, ctx) {
   function clickAt(g) {
     const F = R.overlay.frame, L = F.toLocal(g[0], g[2]);
     if (T.state === 'drawing' && T.resume) { addPoint(+L[0].toFixed(2), +L[1].toFixed(2), snapTol(g)); return; }
+    // (WS-546) a runway end's base point or go-around point, picked from the inspector
+    if (T.endPick) {
+      const P = T.endPick; T.endPick = null;
+      if (PG.findById(rec, P.id)) edit(P.id, 'runways', x => { x.fly = Object.assign({}, x.fly || {}); const E = Array.isArray(x.fly.ends) ? x.fly.ends.slice() : [null, null]; while (E.length < 2) E.push(null);
+        const o = Object.assign({}, E[P.k] || {}); o[P.what] = [+L[0].toFixed(2), +L[1].toFixed(2)]; if (P.what === 'base') delete o.faf; E[P.k] = o; x.fly.ends = E; }, P.what + ' of ' + P.id + ' end ' + P.k);
+      strip.status(P.what === 'base' ? 'base point set' : 'go-around point set'); return;
+    }
     if (T.plotPick) { if (PG.findById(rec, T.plotPick)) (T.pickWhat === 'fence' ? togglePlotFence : T.pickWhat === 'car' ? togglePlotCar : togglePlotGround)(T.plotPick, L); else T.plotPick = null; return; }
     if (tool === 'select') {
       // (G2890) a click on the selected shape's edge adds a corner there; elsewhere it selects what is under it
@@ -1479,6 +1486,7 @@ function mount(host, ctx) {
 
   const inspector = { refresh() {
     insp.innerHTML = '';
+    drawApproach(null);   // (WS-546) a runway's approach lines stand only while it is inspected
     const f = selected && PG.findById(rec, selected);
     if (!f) return outlineRows();
     const e = f.entry, id = e.id, layer = f.layer;
@@ -1755,6 +1763,7 @@ function mount(host, ctx) {
         () => { const v = (e.papi || [true, true])[k]; return v === 'vasi' ? 'vasi' : v === 'apapi' ? 'apapi' : v === 'auto' ? 'auto' : v ? 'papi' : 'none'; },
         v => ed(x => { const p = (x.papi || [true, true]).slice(); p[k] = v === 'vasi' || v === 'apapi' || v === 'auto' ? v : v === 'papi'; x.papi = p; }, 'lights of ' + id));
       if (!WATER) kitRows(insp, e, id, ed);
+      approachRows(insp, e, id, ed);   // (WS-546: every runway end, paved and water too)
       const A = (R.aerodromes ? R.aerodromes() : []).find(a => a.id === id);
       if (A) {
         rows.note(insp, 'elev ' + A.elev.toFixed(1) + ' m · heading ' + ((A.hdg * 180 / Math.PI + 360) % 360).toFixed(0) + '° in the world · tdz ' + A.tdz.map(v => v.toFixed(0)).join(', '));
@@ -2453,6 +2462,57 @@ function mount(host, ctx) {
   }
   // THE RUNWAY KIT'S ROWS (WS-138; 25_airfield runwayKitOf): every switch of a strip's kit, 'auto' its class's (the resolved
   // value shown beside it). A strip that never said keeps today's (lit, its own lights' places); a new strip says 'auto'.
+  // THE APPROACH, PER LANDING END (WS-546; the user, 23 Dec: "setting the approaches straight from the editor, as parameters of each
+  // runway ... taken into account by the autopilot, rather than guessing"; the touchdown and base points set by hand; one slope per
+  // end, the kit's papiGs). fly.ends[k], k the end flown over: aim, base [x, z] or faf, ga [x, z] or a heading. Unset: the autopilot's own
+  function approachRows(insp, e, id, ed) {
+    const L = +e.len || PG.RUNWAY_DEF.len, hdgDeg = ((+e.hdg || 0) * 180 / Math.PI + 360) % 360;
+    // the lines drawn while this runway is in the inspector (cleared by drawApproach(null) on any other selection)
+    const AP = [0, 1].map(k => PG.approachPath(e, k)), drawn = drawApproach(AP);
+    const endOf = k => (e.fly && Array.isArray(e.fly.ends) && e.fly.ends[k]) || null;
+    const edE = (k, mut, label, key) => ed(x => {
+      x.fly = Object.assign({}, x.fly || {}); const E = Array.isArray(x.fly.ends) ? x.fly.ends.slice() : [null, null]; while (E.length < 2) E.push(null);
+      const o = Object.assign({}, E[k] || {}); mut(o); E[k] = Object.keys(o).length ? o : null;
+      if (E[0] == null && E[1] == null) delete x.fly.ends; else x.fly.ends = E; if (!Object.keys(x.fly).length) delete x.fly;
+    }, label + ' of ' + id + ' end ' + k, key);
+    const thr = k => { const En = PG.runwayEnds(Object.assign({}, PG.RUNWAY_DEF, e)); return k === 0 ? En.end0 : En.end1; };
+    for (const k of [0, 1]) {
+      const E = endOf(k), used = e.approach == null || e.approach === k;
+      rows.section(insp, 'APPROACH OVER END ' + k + (E ? ' · set by hand' : ' · the autopilot\'s own') + (used ? '' : ' · not landed this way (approach: end ' + e.approach + ')'));
+      rows.check(insp, 'set this approach by hand', () => !!E, v => edE(k, o => { if (v) { o.aim = Math.round(Math.min(L / 2, Math.max(30, L * 0.1))); o.faf = 1500; } else for (const q of Object.keys(o)) delete o[q]; }, 'approach'));
+      if (!E) continue;
+      const G = e.kit && Array.isArray(e.kit.papiGs) && e.kit.papiGs[k] != null ? +e.kit.papiGs[k] : null;
+      rows.note(insp, 'slope: ' + (G != null ? G.toFixed(1) + ' deg, flown as set (the kit\'s "slope at end ' + k + '"; the PAPI shows it)' : 'the autopilot\'s own - set "slope at end ' + k + '" in the kit to fix it'), G != null ? 'ok' : 'warn');
+      rows.slider(insp, 'touchdown aim (m past the threshold)', 0, Math.round(L / 2), 1, () => +E.aim || 0, v => edE(k, o => { o.aim = Math.round(+v); }, 'aim', 'aim' + k), v => Math.round(v) + ' m');
+      rows.pills(insp, 'final starts', [['faf', 'straight in', 'on the extended centreline, at a distance'], ['base', 'a base point', 'a point you click: final starts there']],
+        () => (Array.isArray(E.base) ? 'base' : 'faf'), v => { if (v === 'faf') edE(k, o => { delete o.base; if (!(+o.faf > 0)) o.faf = 1500; }, 'final'); else { T.endPick = { id, k, what: 'base' }; strip.status('click the base point of end ' + k + ' - Esc ends'); } });
+      if (Array.isArray(E.base)) {
+        const t = thr(k); rows.note(insp, 'base point ' + Math.round(Math.hypot(E.base[0] - t[0], E.base[1] - t[1])) + ' m from the threshold' + (G != null ? ', ' + Math.round(Math.hypot(E.base[0] - t[0], E.base[1] - t[1]) * Math.tan(G * Math.PI / 180)) + ' m over it on the slope' : ''));
+        rows.button(insp, 'pick the base point again', () => { T.endPick = { id, k, what: 'base' }; strip.status('click the base point of end ' + k + ' - Esc ends'); });
+      } else rows.slider(insp, 'final starts (m out)', PG.FLY_FAF[0], PG.FLY_FAF[1], 50, () => +E.faf || 1500, v => edE(k, o => { o.faf = Math.round(+v); }, 'final', 'faf' + k), v => Math.round(v) + ' m' + (G != null ? ' (' + Math.round(v * Math.tan(G * Math.PI / 180)) + ' m up)' : ''));
+      const land = (hdgDeg + (k === 0 ? 0 : 180)) % 360;
+      rows.pills(insp, 'go-around', [['', 'the autopilot\'s', 'its own missed approach, then the circuit'], ['hdg', 'a heading', 'fly a heading, then the circuit'], ['pt', 'a point', 'fly to a point you click, then the circuit']],
+        () => (Array.isArray(E.ga) ? 'pt' : typeof E.ga === 'number' ? 'hdg' : ''), v => { if (v === '') edE(k, o => { delete o.ga; }, 'go-around'); else if (v === 'hdg') edE(k, o => { o.ga = Math.round(land); }, 'go-around'); else { T.endPick = { id, k, what: 'ga' }; strip.status('click the go-around point of end ' + k + ' - Esc ends'); } });
+      if (typeof E.ga === 'number') rows.slider(insp, 'go-around heading (deg, the runway\'s frame)', 0, 359, 1, () => E.ga, v => edE(k, o => { o.ga = Math.round(+v); }, 'go-around', 'ga' + k), v => Math.round(v) + ' deg' + (Math.round(v) === Math.round(land) ? ' (straight ahead)' : ''));
+      const D = drawn && drawn.find(q => q.k === k); if (D) approachProfile(insp, D, AP[k]);
+      if (Array.isArray(E.ga)) rows.button(insp, 'pick the go-around point again', () => { T.endPick = { id, k, what: 'ga' }; strip.status('click the go-around point of end ' + k + ' - Esc ends'); });
+    }
+  }
+  // (WS-546) the record's approach lines in the 3D view; R.approach is the renderer's (an older renderer: nothing drawn)
+  const APPR_MARGIN = 15;
+  function drawApproach(paths) { return R.approach ? R.approach(paths, APPR_MARGIN) : null; }
+  // the profile under one approach: the line (green) over the ground under it (grey), red where under the margin; distance to the aim along x
+  function approachProfile(host, D, P) {
+    const wrap = $('div', { class: 'r', style: 'display:block' });
+    wrap.appendChild($('span', { class: 'k', text: 'profile: the line over the ground, ' + Math.round(P.len) + ' m to the aim' + (D.low ? ' · ' + D.low + ' points under ' + APPR_MARGIN + ' m' : ' · clear by ' + APPR_MARGIN + ' m') }));
+    const cv = $('canvas', { width: '300', height: '90', style: 'display:block;width:100%;max-width:300px;aspect-ratio:300/90;background:#0e1218;border:1px solid #242a33;border-radius:4px' });
+    wrap.appendChild(cv); host.appendChild(wrap);
+    const c = cv.getContext && cv.getContext('2d'); if (!c) return;
+    const pr = D.prof, n = pr.length, hi = Math.max(10, ...pr.map(q => Math.max(q[0], q[1]))), lo = Math.min(0, ...pr.map(q => q[1]));
+    const X = i => 4 + (292 * i) / Math.max(1, n - 1), Y = v => 84 - (78 * (v - lo)) / Math.max(1, hi - lo);
+    c.fillStyle = '#39414d'; c.beginPath(); c.moveTo(X(0), 86); pr.forEach((q, i) => c.lineTo(X(i), Y(q[1]))); c.lineTo(X(n - 1), 86); c.fill();
+    for (let i = 1; i < n; i++) { c.strokeStyle = pr[i][0] - pr[i][1] < APPR_MARGIN ? '#ff5a5a' : '#6fd08c'; c.lineWidth = 2; c.beginPath(); c.moveTo(X(i - 1), Y(pr[i - 1][0])); c.lineTo(X(i), Y(pr[i][0])); c.stroke(); }
+  }
   function kitRows(insp, e, id, ed) {
     const KO = () => { try { const A = Object.assign({}, PG.RUNWAY_DEF, e, { surface: e.surface, look: e.look, len: e.len, papi: e.papi, kit: e.kit }); return typeof runwayKitOf === 'function' ? runwayKitOf(A) : null; } catch (err) { return null; } };
     const get = k => () => { const v = e.kit && e.kit[k]; return v === undefined || v === null ? (k === 'lights' ? 'today' : 'auto') : String(v); };
@@ -2467,7 +2527,7 @@ function mount(host, ctx) {
     for (const k of [0, 1]) {
       const gs = () => (e.kit && Array.isArray(e.kit.papiGs) && e.kit.papiGs[k] != null) ? +e.kit.papiGs[k] : null;
       rows.check(insp, 'slope at end ' + k + ' set by hand', () => gs() != null, v => ed(x => { x.kit = Object.assign({}, x.kit || {}); const g = Array.isArray(x.kit.papiGs) ? x.kit.papiGs.slice() : [null, null]; g[k] = v ? 3.0 : null; x.kit.papiGs = g; if (g[0] == null && g[1] == null) delete x.kit.papiGs; if (!Object.keys(x.kit).length) delete x.kit; }, 'slope of ' + id));
-      if (gs() != null) rows.slider(insp, 'slope at end ' + k + ' (deg)', 2.5, 6, 0.1, () => gs(), v => ed(x => { const g = x.kit.papiGs.slice(); g[k] = +(+v).toFixed(1); x.kit = Object.assign({}, x.kit, { papiGs: g }); }, 'slope of ' + id, 'papiGs' + k), v => (+v).toFixed(1) + ' deg');
+      if (gs() != null) rows.slider(insp, 'slope at end ' + k + ' (deg)', 2, 12, 0.1, () => gs(), v => ed(x => { const g = x.kit.papiGs.slice(); g[k] = +(+v).toFixed(1); x.kit = Object.assign({}, x.kit, { papiGs: g }); }, 'slope of ' + id, 'papiGs' + k), v => (+v).toFixed(1) + ' deg');
     }
     const K = KO();
     if (K) rows.note(insp, 'the kit as stood: ' + K.cls + ' class · ' + (K.lights ? 'lit' : 'unlit, ' + K.edge) + ' · ' + K.sock + ' windsock' + (K.sock === 1 ? '' : 's') + ' · aids ' + K.papi.map(v => v === true ? 'PAPI' : v || 'none').join(' / ') + (K.approach ? ' · approach bars' : '') + (K.signs ? ' · hold signs' : '') + (K.beacon ? ' · beacon' : ''));
