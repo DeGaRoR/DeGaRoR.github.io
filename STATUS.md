@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T14:13:33Z (UTC)
+- updated: 2026-12-23T14:13:35Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: rds-slope (* Pilot (A0 Assist's reds-2 red: the Jodel w4 student capsize; corrected ref a3c909198 = claude/a0-reds-2-slope tip, not 7d9b46760); ref a3c909198)
-- last progress: 2026-12-23T14:13:33Z rds-slope: DONE
+- running: none
+- last progress: 2026-12-23T14:13:35Z rds-slope finished
 
 ## Queue (in order)
 RUNNING ALONE (one lane): rds-slope (* Pilot; a3c909198 [build]), from 13:2xZ.
@@ -54,6 +54,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - a0-cut3-3 (* A0 Assist, cut 3; helper 6e; 1bcac9b09, HEAD checked; restarted from L01 at 01:17Z after 6e's worker restart): DONE 10:17Z. PASS 102 / FAIL 10 / NO VERDICT 0 / SKIPPED 11 (browser 5, timing 6) of 123. Red: OBSTACLE, DMGSETTLE, DMGWALL, PREMCOOK, SKISARDENT, TREECRASH, ROUNDTRIP, PILOTMATRIX, INSTANT, OPENORDER; ALL 10 ALSO FAIL on the base 8dec759d6 with the same rows, except OPENORDER 1 row: '104 Lazair ... drawn 4 differ' against the base's 'drawn 2 differ' (slightly worse). PILOTMATRIX and INSTANT: the row parser reads none of their rows (0/0); their gate lines are FAIL on both sides -> claude/ci-results-a0-cut3-3 (7663517c3)
 - a0-cut4-3: DONE a0-cut4-3 on 4320f7a86: PASS 101 / FAIL 10 / NO VERDICT 1 / SKIPPED 11 (browser 5, timing 6) of 123; red: FARSLOTS,OBSTACLE,DMGSETTLE,DMGWALL,PREMCOOK,SKISARDENT,TREECRASH,ROUNDTRIP,PILOTMATRIX,INSTANT,OPENORDER; rows NOT word for word on the base 8dec759d6: PREMCOOK (1) -> claude/ci-results-a0-cut4-3
 - a0-cut4-3 (* A0 Assist, cut 4; WORKER-6; 4320f7a86, HEAD checked; ALONE): DONE 13:23Z. PASS 101 / FAIL 10 / NO VERDICT 1 / SKIPPED 11 (browser 5, timing 6) of 123. NEW on cut 4: FARSLOTS NO VERDICT, twice (THROW: 'ReferenceError: FSHARE is not defined' in _farslots_check.js's eval of buildQuadSlots; FSHARE is new in cut 4, render_world.js:3801), base 8dec759d6 PASS (run fresh); see ci/a0-cut4-3/NOTE-FARSLOTS.txt. Red: OBSTACLE, DMGSETTLE, DMGWALL, PREMCOOK, SKISARDENT, TREECRASH, ROUNDTRIP, PILOTMATRIX, INSTANT, OPENORDER (the same 10 as cut3-3); ALL also FAIL on the base with the same rows, except PREMCOOK's 1 row: p99.9 3.5 mm against the base's 3.6 (the same check). OPENORDER's rows are now the same as the base word for word (cut 3's Lazair 4-against-2 difference is gone) -> claude/ci-results-a0-cut4-3
+- rds-slope: DONE rds-slope on a3c909198: PASS 2 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 of 4; red: WS109 -> claude/ci-results-rds-slope
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
