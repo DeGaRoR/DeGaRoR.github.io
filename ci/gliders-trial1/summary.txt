@@ -1,0 +1,57 @@
+DONE - gliders-trial1 (* Game, USER-ASKED, WS-524), trial merge 3532532aaaec624903d0433a7efb5f5f633688fb, built (build 98d970fee7bc, exit 0), never committed. 8 logs whole.
+From the END lines: archae self w23 - tail beam 536 breaks at 20.3 s (17 m); archae self HOME - tail beam 535 breaks at 78.4 s (191 m); archae cartow - fuselage beam 46 breaks at 51.1 s (231 m); archae winch - completed; ls4 cartow - completed (landing OFF); ls4 winch - gear beam 476 breaks in the roll-out at 350.1 s (6 breaks).
+
+stdout (word for word):
+still rc=0
+  8.0 bank -0.5 pitch -8.1 | fastest 69:WB 0.08 m/s | gear gaps AXLEC 0.000 TW -0.000 SK 1.146 SK 1.255 SK 1.146 SK 1.255 | hand 7 N (0..7) | wheels 2 yields 0 breaks 0
+FIRST node over 0.5 m/s: 35:WF at t 0.10 (0.95 m/s)
+ring rc=0 536 -0.95 .. 0.975
+archae self w23 rc=0
+CERT attached, limit 3.80 g, ult 5.70 g, 46805 ms
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.4 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+  10.2 LIFT-OFF 12.8 m/s, 65 m from the start
+  20.3 BREAK x1 (total 1) agl 17.2 V 16.2 gPeak 1.5 first {"beam":536,"cls":"tail","t":22.263583333207205,"seam":"fitting","grp":5,"how":"kink"}
+       first break beam 536 cap tension 1.26 kN, compression 1.32 kN
+       its ends [93,"HTL",[4.79,1.24,-1.33],24,"S6BL",[5.11,0.94,-0.1]] cls tail L 1.305
+END archae self: phase CLIMB, outcome null; at w23 (37 m from its centre), surface 0, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB
+archae self HOME rc=0
+CERT attached, limit 3.80 g, ult 5.70 g, 45652 ms
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.4 m/s, engines 1, damage on; to HOME Jolene AFB 13/31 (2325 m , elev 32)
+   6.3 LIFT-OFF 12.9 m/s, 39 m from the start
+  78.4 BREAK x1 (total 1) agl 191.3 V 17.6 gPeak 1.5 first {"beam":535,"cls":"tail","t":80.44058333472339,"seam":"fitting","grp":5,"how":"kink"}
+       first break beam 535 cap tension 1.26 kN, compression 1.32 kN
+       its ends [93,"HTL",[4.79,1.24,-1.33],26,"S6TL",[5.11,1.14,-0.1]] cls tail L 1.273
+END archae self: phase CROSSWIND, outcome null; at HOME (134 m from its centre), surface 5, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND
+archae cartow w23 rc=0
+CERT attached, limit 3.80 g, ult 5.70 g, 48336 ms
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.4 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+  11.3 LIFT-OFF 16.8 m/s, 60 m from the start
+  51.1 BREAK x2 (total 2) agl 231.1 V 20.9 gPeak 1.5 first {"beam":46,"cls":"fus","t":53.11683333381634,"seam":null,"grp":-1,"how":"kink"}
+       first break beam 46 cap tension 6.27 kN, compression 0.35 kN
+       its ends [2,"S0TL",[0,0.52,-0.27],4,"S1BL",[1.1,-0.02,-0.29]] cls fus L 1.225
+AOA PEAK on the line: 57% of the stall AoA at t 11.3 s, agl 1 m, V 16.9 m/s (1.47 Vs), pitch 1 deg, line 0.48 kN
+END archae cartow: phase ROLL, outcome null; at HOME (295 m from its centre), surface 5, wet ?; breaks 2, yields 73422, crashed true (a fus member broke), gPeak 1.5; glider -; landing -; phases 
+archae winch w23 rc=0
+CERT attached, limit 3.80 g, ult 5.70 g, 45342 ms
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.4 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+   5.0 LIFT-OFF 17.6 m/s, 35 m from the start
+  54.6 RELEASED 235 m (the top of the launch (the back-release: the line 70° up)), line max 1.01 kN
+AOA PEAK on the line: 64% of the stall AoA at t 5.1 s, agl 1 m, V 17.7 m/s (1.55 Vs), pitch 4 deg, line 0.80 kN
+END archae winch: phase STOPPED, outcome completed; at w2 (47 m from its centre), surface 5, wet ?; breaks 0, yields 19, crashed false, gPeak 2.4; glider Jolene AFB 02/20 downwind>base>final; landing ON  sink 0.38; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+ls4 cartow w23 rc=0
+CERT attached, limit 5.30 g, ult 7.95 g, 49801 ms
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 520 kg, Vs 22.0 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+  29.3 LIFT-OFF 27.8 m/s, 293 m from the start
+  75.1 RELEASED 364 m (the top of the launch (the line 65 deg up)), line max 3.81 kN
+AOA PEAK on the line: 70% of the stall AoA at t 29.4 s, agl 1 m, V 27.8 m/s (1.26 Vs), pitch 8 deg, line 0.57 kN
+END ls4 cartow: phase STOPPED, outcome completed; at HOME (742 m from its centre), surface 3, wet ?; breaks 0, yields 366, crashed false, gPeak 1.6; glider Jolene AFB 02/20 burn>downwind>base>final; landing OFF  sink 0.36; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+ls4 winch w23 rc=0
+CERT attached, limit 5.30 g, ult 7.95 g, 55985 ms
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 520 kg, Vs 22.0 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+   5.2 LIFT-OFF 29.5 m/s, 59 m from the start
+  30.9 RELEASED 371 m (the top of the launch (the back-release: the line 70° up)), line max 5.67 kN
+ 350.1 BREAK x6 (total 6) agl 0.6 V 28.8 gPeak 4.8 first {"beam":476,"cls":"gear","t":352.0650000049611,"seam":"fitting","grp":5,"how":"tension"}
+       first break beam 476 cap tension 4.07 kN, compression 1.87 kN
+       its ends [105,"AXLEC",[1.5,0.03,0],4,"S1BL",[0.76,-0.02,-0.32]] cls gear L 0.806
+AOA PEAK on the line: 73% of the stall AoA at t 9.9 s, agl 29 m, V 33.7 m/s (1.53 Vs), pitch 31 deg, line 4.07 kN
+END ls4 winch: phase ROLLOUT, outcome null; at w23 (191 m from its centre), surface 3, wet ?; breaks 6, yields 0, crashed true (a gear member broke), gPeak 4.8; glider Glider Field downwind>base>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT

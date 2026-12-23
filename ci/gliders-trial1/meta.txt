@@ -1,0 +1,7 @@
+HEAD 3532532aaaec624903d0433a7efb5f5f633688fb
+start 2026-12-23T04:55:33Z
+build: build exit 0, never committed; build 98d970fee7bc
+end 2026-12-23T05:32:13Z
+nproc 4; node v22.23.5
+ref 3532532aa = 3532532aaaec624903d0433a7efb5f5f633688fb = claude/gliders-hungatt-trial's head when fetched (merge of claude/deform-hungatt-wip 9189885392 into claude/gliders-wip).
+job cmd as sent: cd flyDiy && node tools/build.js >/dev/null && <cmd.txt>; the build ran first in the same throwaway worktree, its output in build.log; nothing committed.
