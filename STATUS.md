@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-23 13:29Z
+# WORKER-2 status, 2026-12-23 13:39Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **ws550-3/b2**, started 13:25Z
+- **reds-cf-3**, started 13:39Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -826,6 +826,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws550-3 branch L1+L2 (13:06-13:20): FLEET selftest 0; PASS CARDDRAG, MEDIA, COMMITHYGIENE, NEWPLANE, FLEET, NAMES, PHYSPAGES, GAMEPREM, PAGERIG; FAIL PLANELISTS ('fleet: a list tile opens through the garage (openListed), behind the spinner'), PLANEFICHE ('WS-550 its certificate not holding on the stand: nothing drawn, the board says why ("Drawing the fiche of Pipit …")'), BETA (pictures not current), CANDIDATES ('fleet: the Fleet's pool tiles open the candidate'). reds-instcf-1 now running alone; L3 + stills after it
 - reds-instcf-1 DONE 13:25 here (alone, no OOM): claude/ci-results-reds-instcf-1 f6babca29, run.txt ends END 0, both JSON dumps in. GATE INSTANT: FAIL (1 row(s) differ): wgSpan objects 961/961, DIFFER 0, spec 849e8c0bd8be2a0f vs 40e9dd3a4c1d8dd6. The diff of the two CAGE_JOIN exports: ONE field, '.fuselage.cowlDeck: 0.6780604099799512 vs 0.6780604099799511' (the last digit of a float). ws550-3 L3 + stills started
 - reds-cf-3 (* A0 REDS: the JOINPARITY ready's final tree e256df149: build, metal row re-captured with join_parity_page.js and kept, JOINPARITY --selftest, JOINPARITY POD INSTANT INSTANTREL --jobs=1; alone on the box) QUEUED here: starts in the side worktree when ws550-3's stage b2 (branch L3 + stills, running) ends; ws550-3's master gates (m2) after it. Script read. Out claude/ci-results-reds-cf-3
+- ws550-3 branch done (13:39): L3 UISMOKE, UISMOKE-PHONE, GARAGEBUGS, GARAGEBUGS-PAGE PASS; so branch 13 PASS / 4 FAIL (PLANEFICHE, PLANELISTS, CANDIDATES, BETA), no cut. Stills: phone fiche drawn (17.2 s, board 390x844, tabs Main/Cutaway, no errors), desktop 38.8 s; the p2 probe found no tab index 2 (only 2 tabs). Master before stills: desktop drawn 43.8 s; phone printed no js line. PARTIAL pushed 45e64c849 (claude/ci-results-ws550-3); the 4 reds on master after reds-cf-3 (running alone since 13:39)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -834,6 +835,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| ws550-3/b2 | 13:38 | end |  |
 | reds-instcf-1 | 13:25 | end | HEAD ff3f8d14301059e6ff8cd24070f390276c144904; build exit 0; instant exit 1; GATE INSTANT: FAIL (1 row(s) differ); .fuselage.cowlDeck: 0.6780604099799512  vs  0.6780604099799511; END 0 |
 | ws550-3/m1 | 13:10 | end |  |
 | ws550-3/b1 | 13:20 | end |  |
