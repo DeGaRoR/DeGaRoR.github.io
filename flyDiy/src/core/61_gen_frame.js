@@ -2931,6 +2931,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     if (!stabOnFin) for (const nd of [HF[sd][0], HR[sd][0], HB[sd][0]]) {
       B(nd, TPB, 'tail'); B(nd, TPT, 'tail');
       for (const r of ring) B(nd, r, 'tail');
+      if (R.tailRootFrame) for (const r of (sd === 'L' ? [last.TR, last.BR] : [last.TL, last.BL])) B(nd, r, 'tail');   // WS-536: the frame's far side
     }
     for (let i = 0; i <= nH; i++) {                           // the section triangle
       B(HF[sd][i], HR[sd][i], 'tail'); B(HF[sd][i], HB[sd][i], 'tail'); B(HR[sd][i], HB[sd][i], 'tail');
@@ -3035,6 +3036,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     if (t.drawn && k >= 0 && F[k] && F[k] !== last) { B(nd, F[k].TL, 'tail'); B(nd, F[k].TR, 'tail'); }   // (latent, as above)
     B(nd, TPT, 'tail'); B(nd, TPB, 'tail');                   // the root, the keel row to TPB
     B(nd, last.TL, 'tail'); B(nd, last.TR, 'tail');
+    if (R.tailRootFrame) { B(nd, last.BL, 'tail'); B(nd, last.BR, 'tail'); }   // WS-536: the frame's bottom pair
   }
   for (let i = 0; i <= nV; i++) {                             // the section diamond
     B(VF[i], VX[i], 'tail'); B(VX[i], VR[i], 'tail'); B(VR[i], VX2[i], 'tail'); B(VX2[i], VF[i], 'tail');

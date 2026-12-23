@@ -22,6 +22,11 @@ const T = __dirname, C = require(path.join(T, 'flight_core.js')), LB = require(p
 const args = process.argv.slice(2), opt = (k, d) => { const a = args.find(x => x.startsWith('--' + k + '=')); return a ? a.split('=').slice(1).join('=') : d; };
 const files = args.filter(a => !a.startsWith('--'));
 const ROUNDS = +opt('rounds', 3), CAP = +opt('cap', 4), OUT = opt('out', ''), TOL = +opt('tol', 1.02), MAPDIR = opt('mapdir', '');
+// --capfit: a FITTING's own cap (a machined fitting weighs grams: WS-536), the members' --cap otherwise; --rule=k=v sets a
+// GEN_RULES row for the run (the measuring switches, e.g. --rule=tailRootFrame=1)
+const CAPF = +opt('capfit', CAP);
+for (const a of args.filter(x => x.startsWith('--rule='))) { const [k, v] = a.slice(7).split('='); C.GEN_RULES[k] = +v; }
+const capOf = cls0 => cls0 === 'fitting' ? CAPF : CAP;
 if (!files.length) { console.log('usage: node tools/_size_probe.js <build.json> ... [--rounds=3] [--cap=4] [--out=file.jsonl]'); process.exit(2); }
 const now = () => Date.now();
 const keyOf = b => (b.a < b.b ? b.a + ',' + b.b : b.b + ',' + b.a);
@@ -46,7 +51,7 @@ function ratios(def, cert) {
       if (rc > 1 && crush > 0 && fcP < 0.999 * crush) rc = Math.sqrt(rc);   // Euler-governed: A^2
     }
     const r = Math.max(rt, rc);
-    if (r > 1) out.push({ i, key: keyOf(b), r, rt, rc, cls: classOf(b), tags: (def.nodes[b.a].tag || b.a) + '-' + (def.nodes[b.b].tag || b.b),
+    if (r > 1) out.push({ i, key: keyOf(b), r, rt, rc, cls: classOf(b), seam: b.seam, tags: (def.nodes[b.a].tag || b.a) + '-' + (def.nodes[b.b].tag || b.b),
                           by: rt >= rc ? (cert.names[cert.byT[i]] || '?') : (cert.names[cert.byC[i]] || '?') });
   });
   return out;
@@ -66,8 +71,8 @@ for (const f of files) {
       rec.rounds.push({ k, certMs: ms, under: over.length, worst: over.sort((a, b) => b.r - a.r).slice(0, 5).map(x => [x.tags, x.cls, +x.r.toFixed(2), x.by]),
                         unconv: cert.unconv ? Object.keys(cert.unconv).length : 0 });
       if (k === 0) { rec.destroy0 = destroyOf(Object.assign(def, { cert })); }
-      if (!over.length || k === ROUNDS) { rec.stillUnder = over.length; rec.atCap = over.filter(x => (map[x.key] || 1) >= CAP - 1e-9).map(x => [x.tags, x.cls, +x.r.toFixed(2), x.by]); break; }
-      for (const x of over) map[x.key] = Math.min(CAP, (map[x.key] || 1) * x.r);
+      if (!over.length || k === ROUNDS) { rec.stillUnder = over.length; rec.atCap = over.filter(x => (map[x.key] || 1) >= capOf(x.seam) - 1e-9).map(x => [x.tags, x.cls, +x.r.toFixed(2), x.by]); break; }
+      for (const x of over) map[x.key] = Math.min(capOf(x.seam), (map[x.key] || 1) * x.r);
       def = build(spec, map);
       const hit = def.beams.filter(b => map[keyOf(b)] > 1).length;
       rec.rounds[rec.rounds.length - 1].mapped = Object.keys(map).length; rec.rounds[rec.rounds.length - 1].hit = hit;

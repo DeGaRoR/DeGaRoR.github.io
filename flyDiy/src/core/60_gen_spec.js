@@ -4344,6 +4344,13 @@ const GEN_RULES = {
   // thickness the first cut's fin swayed its whole height under its side
   // load. A modelling depth, said as one.
   tailBoxDepth: 0.13,
+  // WS-536 THE TAIL'S FRAME (the user 23 Dec ~20:05: "many tails were badly designed ... fix at the source"; the sizing
+  // table's at-cap rows are all tail fittings): a real fin's spars run into the fuselage and bolt to a FRAME, its root
+  // couple reacted across the fuselage's own width and height; the lattice's fin root (a diamond +-tailBoxDepth/2 of the
+  // chord wide) tied to the post's two centreline nodes and the last ring's TOP pair carried it across the fin's own
+  // thickness. 1: each fin root node also ties to the last ring's BOTTOM pair, each stab root node to the other side's
+  // pair too (both sides of the frame, top and bottom). 0 = every tail as before, to the bit (MEASURING, Deform 23 Dec)
+  tailRootFrame: 0,
   sparRear:    0.65,   // rear spar. A two-spar wing is 15/65 because that is
                        // where the spars go — NOT, as it was, wherever the
                        // cabin frames happen to be. That coupling is exactly
