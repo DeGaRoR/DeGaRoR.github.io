@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-23T16:25:38Z
+2026-12-23T17:04:57Z
 RUNNING: stone-master-1 since 13:36Z (master dfbb58b97: the 5 stone gates --jobs=1, then the core tier --jobs=2; the master side of stone-reach-1 + gamer-medium-1)
 QUEUE PLACES: 1 helper 8: deform-pc6lock 41 gates on F (restarted 12:31Z) / 2 helper 9: tailgust, then certattach re-runs (APSMOOTH uncapped, DMGCERTCOST alone) / 3 helper 19: ninefl-9 (* Pilot), then stone-reach-1 on b602880515 (step 1 again + core + summary) / 4 helper 20: ws547-5 (Livery; A 80/510 at 12:45Z) / 5 helper 23: gamer-medium-1 core (GFX PASS) / 6 helper 25: heatnet-h1d-1 (* Engines · heat; 105/511 at 12:20Z)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- deform-pc6lock (1)-(3) PART (helper 8; read on the branch 852159311: F bfcb7deb4 and B e1d7869fe rev-parses, both built not committed): PC-6 unconv B 29 -> F 0; cert time 180.9 -> 47.5 s; limit/ult 3.8/5.7 both; Fdestroy B BROKE AT 6.15 g (first #163 S1BR-WF) -> F 6.14 g (first #197 S1BR-WB); 173 of 517 members' fu/fc0 move (most: main gear AXLEL/R-S1BL/R fc0 4.914 -> 19.732 kN); 394 members now governed by a case unconverged on B; the lock found TW-TOB #513 (k 0.000877) and cylinder TOA-TOB #512 (877131.73 N/m). Fleet: files 101; identical 98; moved 2 (pc6_drafting_2026-11-11.json and fixtures/test_copies/pc6_skis.json, both twOleo sprung, 29 -> 0); errors 1 (cessna172r_floats_2026-11-08.json ENOENT on both at a /tmp path: asked helper 8 to settle it); Chinook STOL identical. Gates (41 ids) on F from 10:02Z
 - deform-ls4repin (* Deform ~10:10Z, FIRST, short; the LS4 ready waits): 6e50aa302 (claude/deform-ls4gear-wip, checked) + fetch claude/cessna-final (9e01ab57a); _realband_check.js --write --only=ls4 (reason as sent), the new baseline + its diff (ls4 entry + one history line only?), then REALBAND, MONOWHEEL, STOL, RETRACT, GEAR (ids checked) -> helper 19, ahead of ninefl-8b, claim on its results branch
 - heatnet-h1d-1 (helper 25, 10:30Z): 27/511 jobs after ~1.6 h (heavy gates first; no section printed yet); 2 OOM kills in the first 20 min reported: reruns alone at the end, kill lines into meta
 - ninefl-9 (* Pilot ~10:40Z: 9ca9ef5df claude/nine-strips-flare-m = f66a40914 + master 30bc6dbc9, checked; build; WS109, NINESTRIPS, STOL, PILOTMATRIX, ALTIPORT --jobs=2, then APSMOOTH alone --jobs=1 with its row's timeout 1800_000 -> 10800_000 in a copy run_gates_long.js) -> helper 19 after deform-ls4repin; supersedes my ninefl-8b (dropped unless already running). Timeout literal corrected to 1800_000 (APSMOOTH's own row, line 1176)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pl-cube-p2 DONE pl-cube-p2 on 099066c8f: run.log: PASS 1 / FAIL 0 / NO VERDICT 0 (of 1 gates) -> claude/ci-results-pl-cube-p2
 - pl-cube-p1 + p2 verified on their branches (235dd4dfa, 248dcddd9; rev-parses checked; builds exit 0, not committed): GATE PROGRAMS: PASS on both bdd24a862 and 099066c8f; no SKIPPED-BROWSER (PROGRAMS runs node on a fake WebGL2), so no browser re-run
 - ws547-5 (helper 20, ~16:50Z): A 314/510, 39 GATE lines so far, all PASS (helper's count)
+- heatnet-h1d-1 (helper 25, 17:15Z): 502/511; 114 PASS / 15 FAIL of 129 gates printed (helper's count); UISMOKE-PHONEFLY's section prints 'GATE UISMOKE: FAIL' (the phone test flight is not on the test field (flat true)): attributed to its section, flagged
