@@ -1,4 +1,4 @@
-COUNTS 325 PASS / 34 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 83 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 331 PASS / 34 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 77 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -899,12 +899,22 @@ PAVEMENT         line60  PASS
 MICRO            line60  FAIL
     GATE MICRO: FAIL
     row: FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
-AFB0220          line61  PENDING (line running)
-RWYTREES         line61  PENDING (line running)
-COVERBOOT        line61  PENDING (line running)
-ROCKMAP          line61  PENDING (line running)
-ROCKDARK         line61  PENDING (line running)
-IMPHOLD          line61  PENDING (line running)
+AFB0220          line61  PASS
+    GATE AFB0220: PASS
+RWYTREES         line61  PASS
+    [shard 0/5] GATE RWYTREES: PASS
+    [shard 1/5] GATE RWYTREES: PASS
+    [shard 2/5] GATE RWYTREES: PASS
+    [shard 3/5] GATE RWYTREES: PASS
+    [shard 4/5] GATE RWYTREES: PASS
+COVERBOOT        line61  PASS
+    GATE COVERBOOT: PASS
+ROCKMAP          line61  PASS
+    GATE ROCKMAP: PASS
+ROCKDARK         line61  PASS
+    GATE ROCKDARK: PASS
+IMPHOLD          line61  PASS
+    GATE IMPHOLD: PASS
 LIFE             line62  PENDING
 FLOATS           line62  PENDING
 WIPLINE          line62  PENDING
