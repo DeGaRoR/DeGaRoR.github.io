@@ -388,8 +388,18 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // pack's own damping (a single leaf has next to none): c x n, the damping ratio up by sqrt(n). Set over the tail's
   // branches below (not a tricycle's nose leg, not the PC-6's telescopic oleo), on the spring members only (vis 'leg')
   let LEAF = 1;
+  // GLIDERS (WS-524): THE ROOT SPAR CAPS (GEN_RULES.sparCap) - the first plane's wing members' section and mass: the
+  // SPANWISE share x out to eta R.flat, then 1 + (x - 1)(1 - eta')^2 to the tip; the ROOT BOX share (its chordwise bonds
+  // and webs, eta < R.boxEta) 1 + R.boxK (x - 1); 1 (no key) = none
+  const W0 = (Array.isArray(S.wings) && S.wings[0]) || S.wing || null;
+  const SPARCAP = W0 && +W0.sparCap > 1 ? +W0.sparCap : 1, SEMI = W0 && W0.span > 0 ? W0.span / 2 : (S.wing && S.wing.span > 0 ? S.wing.span / 2 : 1);
   const B = (a, b, cls, ext, vis, mnt, opt) => {
     const L = Math.hypot(P[b][0]-P[a][0], P[b][1]-P[a][1], P[b][2]-P[a][2]);
+    const SCK = SPARCAP > 1 && cls === 'wing' && !(nodes[a].plane > 0) ? (() => {
+      const RS = R.sparCap, eta = Math.min(1, Math.abs(0.5 * (P[a][2] + P[b][2])) / SEMI);
+      if (Math.abs(P[b][2] - P[a][2]) >= RS.spanwise * L) return 1 + (SPARCAP - 1) * (eta <= RS.flat ? 1 : (1 - (eta - RS.flat) / (1 - RS.flat)) ** 2);
+      return eta < RS.boxEta ? 1 + RS.boxK * (SPARCAP - 1) : 1;   // (the root box: its chordwise bonds and webs)
+    })() : 1;
     // A MEMBER BETWEEN TWO POINTS THAT ARE ONE POINT IS REFUSED (REVIEW
     // 2026-10-04 B10): its strain is (L - 0) / 0 = Infinity on every
     // shakedown and the load rig's force on it is NaN, which the rig then
@@ -584,6 +594,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       if (opt && opt.A > 0) bm.A = opt.A;
       // G3501: a heavy wing engine's bearer (GEN_RULES.mountHeavyKg): its section times opt.aMul
       if (opt && opt.aMul > 1) bm.A *= opt.aMul;
+      if (SCK !== 1) bm.A *= SCK;   // (GLIDERS: the root spar caps)
       if (opt && opt.iso) dmgIso.push(beams.length);
       if (opt && opt.lump) dmgLump.push(beams.length);
     }
@@ -637,7 +648,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       // BIPLANE-SIZING (2026-11-09): a member's own MASS factor (opt.massK: a braced spar's relief, a truss plane's box
       // stand-in) - the mass and the bill only; its stiffness, damping and section are the member's as before
       const mKm = (opt && opt.massK > 0) ? opt.massK : 1;
-      const h0 = 0.5 * L * row(MM.lin, cls, tSecM) * aftG * webK * mKm * (rodMem ? RODMK : 1) * (HUBPIN && SEC === 'bracing' && !isG ? HUBF : 1) * ulG, h = h0 * g1;   // (the rod row's rho t)
+      const h0 = 0.5 * L * row(MM.lin, cls, tSecM) * aftG * webK * mKm * (rodMem ? RODMK : 1) * (HUBPIN && SEC === 'bracing' && !isG ? HUBF : 1) * ulG, h = h0 * g1 * SCK;   // (SCK: the root spar caps' laminate, billed on top of the gauge - never in its record, which would gauge it back out)   // (the rod row's rho t)
       if (bk && !GG) { const G = gBag(bk); G.m += 2 * h0;
         G.x += h0 * (P[a][0] + P[b][0]); G.y += h0 * (P[a][1] + P[b][1]); G.z += h0 * (P[a][2] + P[b][2]);
         if (!gaugeRef[bk]) gaugeRef[bk] = MM.refGross || 550; }
@@ -3345,7 +3356,10 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   } else { pt(GAL, mWheel + mFairMain + (MONO ? 2 : 1) * mBrk); if (!MONO) pt(GAR, mWheel + mFairMain + mBrk); }
   // (THE ULTRALIGHT MONOWHEEL'S RETRACTION, GEN_RULES.ulGear: the lever, the push rod, the over-centre link, the gas strut
   //  and the doors' hinges - on its axle)
-  if (S.gear.retract && GUL && GUL.retractKg > 0) { pt(GAL, GUL.retractKg); spend(GUL.retractPrice || 0); }
+  // (WS-558: ANY monowheel's retraction is the sailplane's kit - the pilot's lever, an over-centre link, a gas strut - the
+  //  ultralight's or a full-weight one's; the key ul only builds the gear light, GEN_RULES.ulGear.linK / buildKg)
+  const MONO_RK = S.gear.retract && S.gear.mono && GEN_RULES.ulGear && GEN_RULES.ulGear.retractKg > 0 ? GEN_RULES.ulGear : null;
+  if (MONO_RK) { pt(GAL, MONO_RK.retractKg); spend(MONO_RK.retractPrice || 0); }
   // THE TOW HOOK (GEN_RULES.towHook; gear.towHook 'nose' | 'cg'): the release's node on the centreline - at the nose
   // ring's keel (aerotow), or on the belly `ahead` of the mains (winch, auto-tow) - tied to the HARD structure round it
   // (weightless members, a soft shell's hard row: the keel tubes and, on a hanging nacelle, the mast's foot; the line
@@ -3420,7 +3434,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     pt(TW, (SKR && SKR.third ? (SKR.third.kind === 'plain' ? 0 : R.wheelTwKg(S.gear.twR)) + SKR.third.kg : GUL && SKID && GUL.skidKg > 0 ? (mFairTw > 0 ? 0 : GUL.skidKg) : CYCLE && !SKID ? R.wheelCycleKg(S.gear.twR) : R.wheelTwKg(S.gear.twR)) + mFairTw);   // (L6: the ultralight monowheel's nose skid, its own)        // the nosewheel with its fork, by size (a bicycle wheel's own) (SKIS: + its nose ski)
     // RETRACT-1: THE RETRACTION KIT, billed where it hangs - two thirds on the mains' axles (their actuators, locks
     // and trunnions), a third on the nose leg's (the pack sits by the firewall, the nose leg's anchors); priced once
-    if (S.gear.retract && !GUL) {                   // (the ultralight monowheel's own kit: below)
+    if (S.gear.retract && !S.gear.mono) {           // (a monowheel's own kit: MONO_RK above)
       const kit = R.retractKg(gross);
       pt(GAL, kit / 3); pt(GAR, kit / 3); pt(TW, kit / 3);
       spend(GEN_PRICES.retract);
@@ -3599,7 +3613,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   }
   // TAIL-RETRACT (2026-11-09): A TAILDRAGGER'S RETRACTION KIT, on the mains' axles (their actuators, locks and
   // trunnions; the tailwheel stays fixed); priced once, as the tricycle's
-  if (!trike && S.gear.retract && !GUL && GAL != null && GAR != null) {   // (the ultralight monowheel's kit is its own: GEN_RULES.ulGear)
+  if (!trike && S.gear.retract && !S.gear.mono && GAL != null && GAR != null) {   // (a monowheel's kit is its own: MONO_RK)
     const kit = R.retractKg(gross);
     pt(GAL, kit / 2); pt(GAR, kit / 2);
     spend(GEN_PRICES.retract);

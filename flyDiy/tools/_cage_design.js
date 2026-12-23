@@ -3292,8 +3292,9 @@ const ARCHETYPES = [
            boomStyle: 1, section: 3,
            wgPos: 0, wgBrace: 1, wgTip: 5, wgFlapType: 1,
            // (L7 OF THE WEIGHT PATH, 12 Nov: the real drive - the e-PPG 12 kW direct drive, 7 kg, the real one's ~10.5 kW;
-           // it was the Velis's 57.6 kW, 30 kg E-811)
-           engFamily: 'electric', engModel: 'e-PPG 12 kW', engMount: 'pusher',
+           // it was the Velis's 57.6 kW, 30 kg E-811. GLIDERS WS-524, 23 Dec: THE REAL ONE - 00_registry ruppert_e105, 10.5 kW,
+           // its manual's 370 N at 75 km/h flown by the pitch row's 'maker' (spec.prop.pitch below))
+           engFamily: 'electric', engModel: 'Ruppert 10.5 kW', engMount: 'pusher',
            gearLayout: 'mono', suspension: 'spring', s1Fair: 0,
            finArch: 'tall', empennage: 'conv', scheme: 'trim', base: 0xefe6cf, trim: 0xc96f2a },
     over: { cage: { rodY: 0.8129, rodD: 0.27, boomLen: 4.326,
@@ -3325,7 +3326,16 @@ const ARCHETYPES = [
                     intDash: 0, instPod: 1,
                     // (A0 for the user, 13 Nov: the tow hook, the Archaeopteryx first - a CG release ahead of the wheel: the
                     //  auto-tow behind the car and the winch)
-                    towHook: 2,
+                    // GLIDERS (WS-524, the user 22 Dec: 'the hook point of the archeopteryx does not match its real one at all'):
+                    // the real one is a NOSE release - the maker, ruppert-composite.ch/en/ 'Launching': an aviation-certified
+                    // nose release coupling (the Flughandbuch v2.2's station is not public). The car tow and the winch pull
+                    // there now (tow.js / winch.js: the build's own release first)
+                    towHook: 1,
+                    // (GLIDERS WS-524: its line force, the maker's - 80 daN, the ideal pull of its car tow and winch; the weak link
+                    //  GEN_RULES.towLine.weakK x it)
+                    towLine: 80,
+                    // (GLIDERS WS-524: the maker's quick-release auxiliary wheel under the nose skid - its take-off on grass)
+                    s2LaunchWheel: 1,
                     // THE DRIVE (the user, 10-11 Nov: the engine "right in the back of the pilot at the bottom", on the aft
                     // bulkhead - "the pillar is where the aft bulkhead is where the engine is"): the pusher on the
                     // bulkhead, no cowl; a shaft aft (cw_noseOff) to the small prop just past the aft pod's tip, its
@@ -3518,7 +3528,7 @@ const ARCHETYPES = [
             // no fuel - the card's avgas nose tank under an electric motor was a stage-1 leftover; the shaft 0.50 ->
             // 0.58 m (the shorter case brought the blades into the aft pod). And the motor BOLTED ON THE MAST in the frame
             // (61_gen_frame: a hanging nacelle's pusher ties to the mast's back face, no 4130 bearers billed: -3.6 kg)
-            spec: { fuel: { litres: 0 },
+            spec: { fuel: { litres: 0 }, prop: { pitch: 'maker' },   // (GLIDERS WS-524: the maker's curve, the drive's manual)
                     // THE PACKS WHERE THE REAL ONES ARE (15 Nov, the user: "at the level of the thighs of the pilot"; then
                     // the photos: TWO packs standing on the cabin's side walls, left and right of the pilot's legs, below the
                     // sill, forward of the seat). It had no station (L7: 'under the floor', settled by the bay at 1.18 m, 0.13 m
@@ -3574,7 +3584,7 @@ const ARCHETYPES = [
                     finMidY: -0.2, finUY: 0, finLEZ: -0.1, finShoulderZ: 0.15, finSharpBase: 3, finSharpLE: 3,
                     finHeight: 0.98, finChord: 1.12, finChordTip: 0.8, finSweep: 4, wgSpan: 15, wgChord: 0.9,
                     wgChordTip: 0.36, wgTipX: 0.09, wgCrankChord: 0.72, wgCrankX: 0.05, wgWashout: 2.1, wgThick: 15,
-                    wgTipSkid: 1, wgTipSkidH: 0.06, wgCrankAt: 0.6, wgDx: -1.04, wgCons: 6, engOn: 0, cowlOn: 0,
+                    wgTipSkid: 1, wgTipSkidH: 0.06, wgSparCap: 2, wgLaminar: 1, wgFillet: 0.08, tailDrawn: 1,   /* GLIDERS WS-558 (A0 23 Dec): the FX-class laminar section and the moulded wing-root fairing (the existing fillet row, a full one) - the LS4 flew ~22:1 where the type does ~40 */   /* GLIDERS WS-524 (Deform 22 Dec): the root spar caps to CS-22 +5.3 g x 1.5 (the row is x the class rule, set by the destroy bench), the T-tail on its fin (the drawn tail) */ wgCrankAt: 0.6, wgDx: -1.04, wgCons: 6, engOn: 0, cowlOn: 0,
                     s1Z: 0.6, s1X: 0, s1R: 0.155, s1Drop: 0.05, s1Fair: 0, s2Drop: 0.05, s2Fair: 0, whProfile: 3,
                     s2_twSpringLen: 0.12, s2_twSpringDrop: 0.02, s2_twLegDrop: 0, gearRetract: 1, gearRetT: 3,
                     gearRetAct: 2, gearFold: 0, gearFoldNose: 0, gearRetFrac: 1, gearWellCut: 0, gearDoors: 2,
@@ -3600,7 +3610,7 @@ const ARCHETYPES = [
                     // pod (the clash check), nothing through the skin. The portable GPS finds no room for its cradle under
                     // the glass: named, not drawn (still billed)
                     dashBack: 0.70, dashCrown: 0.30, dashDepth: 0.12,
-                    noseDome: 0.3, s1Sink: 0.5, finZ: -0.25, s1Ul: 1, hgHorn: 0, hgFamily: 2, towHook: 2, certCat: 2, brkHold: 4,
+                    noseDome: 0.3, s1Sink: 0.5, finZ: -0.25, s1Ul: 0, hgHorn: 0,   /* (WS-558: a 525 kg sailplane's wheel - not the 250 kg ultralight one: its retraction is any monowheel's now) */ hgFamily: 2, towHook: 2, certCat: 2, brkHold: 4,
                     wgBrake: 1, wgBrakeAt: 0.3, wgBrakeLen: 0.16, wgBrakeH: 0.2,
                     },
             // THE KIT (the user 15 Nov: "let's try to bridge the weight gap ... More avionics, heavier batteries? Paint,

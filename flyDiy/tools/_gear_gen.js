@@ -3545,6 +3545,18 @@ function legTailwheel(bags, AF, P, st) {
     sweep(bags.steel, resample([[x0, yS + 0.010, shoe[2] + 0.105], [x0, yS + 0.030, shoe[2] + 0.140]], 3),
           () => secBlade(Math.max(0.03, P.twSpringW * 0.9) * 2, 0.008), true, [1, 0, 0]);   // the toe, upturned
     for (const sz of [-0.05, 0.05]) bolt(bags.alloy, [x0, yS + 0.018, shoe[2] + sz], [0, 1, 0], 0.006, 0.016);
+    // GLIDERS (WS-524): THE LAUNCH WHEEL (s2LaunchWheel, a nose skid's only) - the quick-release dolly the Archaeopteryx's
+    // maker gives for the take-off on grass: two small wheels ASTRIDE the shoe on one axle, clamped over the blade, their
+    // tyres on the sole's own contact line (the stance and the join's virtual axle unchanged; 30_solver LW rolls the unit)
+    const LWB = bags.launchBags;
+    if (LWB && +P.s2LaunchWheel && st.id === 2) {
+      const rL = 0.075, wHalf = Math.max(0.03, P.twSpringW * 0.9) * 0.5, xo = wHalf + 0.012 + rL * 0.32;
+      const yA = yS + rL;
+      for (const sx of [-1, 1]) wheel(LWB, [x0 + sx * xo, yA, shoe[2]], [sx, 0, 0], rL, { brake: false, P: Object.assign(Object.create(P), { whProfile: 0, whCap: 0 }) });
+      tube(LWB.steel, [x0 - xo, yA, shoe[2]], [x0 + xo, yA, shoe[2]], 0.007, 10);   // the axle
+      boxIn(LWB.steel, [x0, 0.5 * (yA + yS + 0.016), shoe[2]], [wHalf + 0.006, 0.5 * (yA - yS - 0.016) + 0.010, 0.022], [1, 0, 0], [0, 1, 0], [0, 0, 1]);   // the clamp's cheeks
+      bolt(LWB.alloy, [x0, yA + 0.012, shoe[2]], [0, 1, 0], 0.005, 0.012);   // its quick-release pin
+    }
     // MONOWHEEL (the user, 11 Nov: "a skid with a fairing is in the end a protrusion of the fuselage with a protective
     // skid behind it"): a FAIRED skid wears no spat - the cage layer hangs the body's own protrusion over the spring down
     // to the shoe (_cage_gear skidProtrusion, the engine pylon's blended blade); here the spring and the shoe as ever

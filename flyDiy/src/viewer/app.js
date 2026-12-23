@@ -3991,6 +3991,7 @@
     const skiRigs = [];                       // SKIS: each ski rigid on its axle node, pitched about it (sim.out.skiPitch)
     const skiLinks = [];                      // SKIS: the rigging runs, each a line from its airframe fitting to its ski's lug
     let castorRig = null;
+    let launchWheelObj = null;   // GLIDERS (WS-524): the launch wheel's dolly
     const pc6Rigs = [];                       // PC6-OLEO: the PC-6 tailwheel's collar, V arms (castorTc / Tu / Tl)
     let gearSwingRig = null;                  // RETRACT-1: the swing groups (null: a fixed build, nothing moves)
     let gearMechRig = null;                   // RETRACT GM3: the one kinematics (null: an older snapshot - the swing alone)
@@ -4672,6 +4673,7 @@
           pc6Rigs.push({ obj: pg, kind: pt.kind, pivot: pt.pivot, top: pt.top, axis: pt.axis, pinAxis: pt.pinAxis, tab: pt.tab,
                          idx: nodeOf.tw, rest0: nodeRest(nodeOf.tw) });
         }
+        else if (pt.kind === 'launchWheel') { grp.add(pg); launchWheelObj = pg; }   // (GLIDERS: rigid, shown till the solver leaves it)
         else if (pt.kind === 'castorT' && nodeOf.tw != null) {
           if (pg.position && pg.position.set)
             pg.position.set(pt.pivot[0], pt.pivot[1], pt.pivot[2]);
@@ -5168,6 +5170,7 @@
                         ctlMoves: ctlMoves.length ? ctlMoves : null,   // G240
                         picks: picks.length ? picks : null,            // G318
                         castorRig,
+                        launchWheelObj,                                // GLIDERS (WS-524)
                         pc6Rigs: pc6Rigs.length ? pc6Rigs : null,     // PC6-OLEO
                         gearSwingRig,                                  // RETRACT-1
                         gearMechRig,                                   // RETRACT GM3
@@ -6165,6 +6168,8 @@
     // YAWS about its own raked axis with the rudder linkage — ground
     // manoeuvring, everything but the spring (user's spec). If it steers
     // the wrong way, the sign on `link.dr` below is the one-char fix.
+    // GLIDERS (WS-524): THE LAUNCH WHEEL left on the strip - the dolly shows until the solver has dropped it
+    if (model.launchWheelObj) model.launchWheelObj.visible = !(sim && sim.out && sim.out.launchWheelOff != null);
     if (model.castorRig) {
       const c = model.castorRig;
       if (c.obj.position && c.obj.position.set && c.obj.quaternion) {
@@ -25815,11 +25820,14 @@
       }
       const alt = startAero('tw_ski'), home = startAero('HOME'), al = a => (a && typeof stripAllows === 'function' ? stripAllows(gear, a) : { ok: !!a, why: 'no such field' });
       const pa = al(alt), ta = al(home);
+      // (GLIDERS WS-524, the user 23 Dec, option A: the push only for a glider the slope can get flying - 25_airfield.js pushReach;
+      //  the LS4, full of water, stalls at 22.5 m/s where the slope gives ~17: its row greyed, the reason on it)
+      let pr = { ok: true }; try { const sh = ap && ap.sheet, vs = (sh && (sh.Vs || sh.Vs1 || sh.Vs0)) || 0; if (alt && typeof pushReach === 'function' && sim) pr = pushReach({ m: sim.totalM, Vs: vs, len: alt.len, slope: alt.slope }); } catch (e) { pr = { ok: true }; }
       // (THE USER'S LAUNCH RULE, 13 Nov: from the altiport a glider starts by a simple PUSH only; the car tow and the winch
       //  only on a flat, long runway - Jolene AFB, HOME, alone. The car tow first: the user's glider start)
       return pre.concat([
         { id: 'cartow:HOME', mode: 'cartow', label: 'The car tow', sub: 'on a line behind the car down Jolene AFB 13/31, released at height', ok: !!home && ta.ok, why: !home ? 'no Jolene AFB' : ta.ok ? undefined : ta.why },
-        { id: 'push:tw_ski', mode: 'push', label: 'A push off Skyline Altiport', sub: 'down its 10 % slope, lifted off over the edge', ok: !!alt && pa.ok, why: !alt ? 'no altiport on this island' : pa.ok ? undefined : pa.why },
+        { id: 'push:tw_ski', mode: 'push', label: 'A push off Skyline Altiport', sub: 'down its 10 % slope, lifted off over the edge', ok: !!alt && pa.ok && pr.ok, why: !alt ? 'no altiport on this island' : !pa.ok ? pa.why : pr.ok ? undefined : pr.why },
         { id: 'winch:HOME', mode: 'winch', label: 'A winch launch', sub: 'on the cable to the club winch at the far end of Jolene AFB 13/31, released at the top', ok: !!home && ta.ok, why: !home ? 'no Jolene AFB' : ta.ok ? undefined : ta.why },
       ]);
     },
@@ -25897,7 +25905,9 @@
         placeAtLineup(sim, alt, { x: x0, z: z0, hdg: alt.hdg + Math.PI }, world, def.refs);
         if (sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'off' });
         setManual(true, 'push');
-        START.push = { t: 0, fx: -ux, fz: -uz, hands: makeTowHands(sim, { ground: alt.elev }), lift: false, x0, z0 };
+        // (GLIDERS WS-524: the hands steer down the strip's centre line and take the attitude at 1.15 Vs - tow.js makeTowHands o.axis / o.vRot)
+        let pVs = 0; try { const sh = ap && ap.sheet; pVs = (sh && (sh.Vs || sh.Vs1 || sh.Vs0)) || 0; } catch (e) {}
+        START.push = { t: 0, fx: -ux, fz: -uz, hands: makeTowHands(sim, { ground: alt.elev, axis: { x: x0, z: z0, ux: -ux, uz: -uz }, vRot: pVs > 0 ? 1.15 * pVs : undefined }), lift: false, x0, z0 };
         console.info('flyDiy push: at the head of Skyline Altiport, pushed');
       }).catch(e => { START.pushBusy = false; START.mode = null; console.warn('flyDiy: the push could not start -', e && e.message); });
       return;
