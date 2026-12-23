@@ -1,8 +1,9 @@
-# WORKER-2 status, 2026-12-23 12:55Z
+# WORKER-2 status, 2026-12-23 13:06Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **ws550-3/b1**, started 13:06Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -820,6 +821,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-reds2-ws109 DONE 12:42 here: claude/ci-results-a0-reds2-ws109 6a010d925. WS109 jodel:w4:student: 18d5a4780 (reds-h) completed 269 s, PASS x4; 9cf43f26d (pilotreds-1) CAPSIZED 259 s, FAIL (1); 31b133b4e (pilotreds-2) capsized 261 s; card 1c9c5bc43 repeat capsized 261 s (not a flake). First bad of the three merges: 9cf43f26d (pilotreds-1: 25_airfield, 38c_route, 39b_servos, 43_pilot). Expert completed everywhere. One run per sha
 - wxmenu-tgt-m DONE (HELPER-A): claude/ci-results-wxmenu-tgt-m 478065d2a. Master 30bc6dbc9: PASS 23 / FAIL 3 / NO VERDICT 1 (WXMENU missing on master). The weather-menu card d08f48b61 brings NO NEW reds: TAKEOFF, UNIFY x4 (same 5 rows; the card's TAIL C172 text adds 'FAULTS off-strip'), LINEUP (6, same figures) fail on both; UISMOKE-PHONEFLY NO VERDICT on both (the same throw); the other 23 PASS on both; WXMENU PASS on the card.
 - ws565-g1 STARTED on HELPER-A (p 94de2e1c1, line 1 of 2)
+- ws550-3 (* Planes fleet fixes, moved off W9's helper; WS-550 'on the phone, all my fiches are greyed out'): branch 8973bf8e4 built in the tree only (BUILT expected to fail as 'working tree'), 17 gates in 3 lines (--jobs=1) + fleet --selftest, phone/desktop fiche stills; master 8dec759d6 for branch reds + before stills. STARTED 13:06 here: branch in the main lane, master stills in the side lane. Out claude/ci-results-ws550-3
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
