@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-23 15:25Z
+# WORKER-2 status, 2026-12-23 15:35Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **zones-full-1/L01**, started 14:58Z
+- **zones-full-1/L02**, started 15:31Z
+- **reds-ws582-1/A**, started 15:35Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -835,6 +836,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws550-3 DONE 14:59 here: claude/ci-results-ws550-3 (DONE). Branch 13 PASS / 4 FAIL; on master 8dec759d6 PLANEFICHE, PLANELISTS, CANDIDATES PASS (so BRANCH ONLY: 'WS-550 its certificate not holding on the stand: nothing drawn, the board says why ("Drawing the fiche of Pipit …")'; 'fleet: a list tile opens through the garage (openListed), behind the spinner'; 'fleet: the Fleet's pool tiles open the candidate'); BETA FAIL on both, the same row (known). Stills and js lines in
 - ws550-4 (* Planes fleet fixes: the 3 branch-only reds fixed on claude/planes-ws550-3 e5ca41683; 11 gates --jobs=1 + fleet --selftest; master 8dec759d6 only for a red) STARTED 15:03 here in the side worktree. Out claude/ci-results-ws550-4
 - ws550-4 DONE 15:24 here: claude/ci-results-ws550-4. e5ca41683: PLANEFICHE now PASS (the WS-550 certificate row gone); 9 of 11 PASS; PLANELISTS ('fleet: a list tile opens through the garage (openListed), behind the spinner') and CANDIDATES ('fleet: the Fleet's pool tiles open the candidate') still FAIL on the branch and PASS on master 8dec759d6 = still BRANCH ONLY. fleet --selftest 0
+- reds-ws582-1 (* A0 REDS, WS-582: 4 specs through the page's load door, 40 single-knob _arch_check A/Bs, 4 page births flown; no build) STARTED 15:35 here in the side worktree. ~44 arch runs of ~3-5 min won't fit one 2 h task, so run3.sh's own commands in 3 parts (A: page birth + diffs + da62 twinBush pushPull; B: skymaster mw5 pittsAlike; C: p38 fourEngine + page births flown + END 0), push after each. zones-full-1 L02 meanwhile in the main lane. Out claude/ci-results-reds-ws582-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -844,6 +846,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | job | ended | how | summary |
 |---|---|---|---|
 | ws550-4 | 15:24 | end | DONE ws550-4 (* Planes fleet fixes): claude/planes-ws550-3 e5ca41683 (built in the tree only, never committed) vs master 8dec759d6 (its committed build, only for gates red on the branch), --jobs=1; branch: HEAD e5ca41683acf8ac5d50c880e0e43010cda66533a, checked; build exit 0 (in the tree only; never committed or pushed); fleet --selftest exit 0; branch gates exit 1, wall 998 s (124 = cut at 4000 s); red or no verdict on the branch: PLANELISTS,CANDIDATES; master: HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked; master gates (PLANELISTS,CANDIDATES) exit 0, wall 292 s (its committed build); |
+| zones-full-1/L01 | 15:30 | end |  |
 | ws550-3/m2 | 14:58 | end |  |
 | zones-cook3 | 14:48 | end | DONE zones-cook3 (* World, under A0): re-cook 2118d5d1320675056960747f545d99be5155a20c on world/zones (was 3bd1970c8e9285e26e6511eb2109f5340b2d79cf); ref 3bd1970c8e9285e26e6511eb2109f5340b2d79cf (world/zones), HEAD checked; world/zones on origin was 3bd1970c8e9285e26e6511eb2109f5340b2d79cf at start; build: exit 0, wall 4 s (node tools/build.js); premises_cook: exit 0, wall 412 s (node tools/premises_cook.js --island jolene); city_cook: exit 0, wall 19 s (node tools/city_cook.js); re-cook commit 2118d5d1320675056960747f545d99be5155a20c (parent 3bd1970c8e9285e26e6511eb2109f5340b2d79cf); pushed w |
 | reds-cf-3 | 14:30 | end | HEAD e256df149bfe10571c6c04bfc9f32726d7335a7d; build exit 0; jpp exit 0; selftest exit 0; FAIL no tool flies a validated build raw: __selftest_raw_loader.js; PASS selftest: the planted faults were caught (4 FAIL lines); gates exit 1; GATE INSTANT: FAIL (4 row(s) differ); GATE INSTANTREL: PASS; PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel); PASS Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0; PASS Jodel            node = page: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 2.22e-16; PASS metal Cess |
