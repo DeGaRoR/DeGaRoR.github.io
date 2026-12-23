@@ -9,4 +9,6 @@ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GARAGEFIRST,FRAMECOST,LIGHT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INSTANT,MICRO   # REDS-43 rows, without 0f91c70eb's lines (A0)
 # one row per gate; UISMOKE's three verdicts separately. A gate this worker refuses (timing/browser): mark SKIPPED with the line, as usual.
