@@ -1,0 +1,90 @@
+DONE ws565-1 (* Pilot, WS-565: the Caravan's ARCHETYPES rows since the governed prop). Sides built here one after another in a reset+cleaned worktree; probe = each side's own _arch_check.js head up to 'const fails = [];' + _p_ws565_tail.js from fcef3b8fa
+
+===== good: good HEAD 2e440349fb4109e327b2df0a0027198ad2686525, checked / good build exit 0
+-- probe (END / VERDICT / PHASE / THRUSTAT / PROP lines):
+PROP {"Tstatic":8529.066173894334,"kV2":0.6449102195516265,"D":2.7}
+THRUSTAT [[0,8529],[20,8271],[30,7949],[35,7739],[40,7497],[50,6917],[60,6207],[75,4901]]
+PHASE 0.0 ROLL agl 0 V 0.0
+PHASE 6.8 LIFTOFF agl 0 V 30.4
+PHASE 11.0 CLIMB agl 23 V 40.9
+PHASE 22.5 CROSSWIND agl 183 V 51.1
+PHASE 66.3 DOWNWIND agl 308 V 42.6
+PHASE 154.6 BASE agl 267 V 43.4
+PHASE 198.1 FINAL agl 137 V 38.5
+PHASE 278.9 FLARE agl 5 V 34.8
+PHASE 287.1 ROLLOUT agl 0 V 35.0
+PHASE 321.0 STOPPED agl -0 V 0.4
+END phase STOPPED t 321 outcome completed goArounds undefined wall 137 s
+VERDICT 215 vref-raised the elevator cannot hold 33.5 m/s at this power — flying the approach faster
+VERDICT 229.5 slip high on energy on the short final (+5.8 m at idle) — slipping it down
+exit 0
+-- arch run (PASS / FAIL lines):
+GATE ARCHETYPES: PASS
+exit 0
+
+===== bad: bad HEAD 367df2e20387bb16b2703ed3e4b03905c07b408b, checked / bad build exit 0
+-- probe (END / VERDICT / PHASE / THRUSTAT / PROP lines):
+PROP {"Tstatic":8710.183291706158,"kV2":0.42614211697420185,"cs":{"T0":10460.175496285503,"etaB":0.84},"D":2.7}
+THRUSTAT [[0,10460],[20,10460],[30,9405],[35,8794],[40,8220],[50,7194],[60,6329],[75,5299]]
+PHASE 0.0 ROLL agl 0 V 0.0
+PHASE 4.7 LIFTOFF agl 0 V 25.9
+PHASE 9.2 CLIMB agl 23 V 40.8
+PHASE 20.3 CROSSWIND agl 183 V 52.5
+PHASE 64.3 DOWNWIND agl 308 V 43.1
+PHASE 152.8 BASE agl 267 V 43.4
+PHASE 196.3 FINAL agl 137 V 38.5
+PHASE 271.4 GOAROUND agl 16 V 34.7
+PHASE 286.7 CROSSWIND agl 183 V 41.4
+PHASE 328.3 DOWNWIND agl 306 V 40.6
+PHASE 401.9 BASE agl 267 V 43.4
+PHASE 445.3 FINAL agl 137 V 38.5
+PHASE 517.6 GOAROUND agl 16 V 36.2
+PHASE 532.8 CROSSWIND agl 183 V 41.4
+PHASE 574.3 DOWNWIND agl 306 V 40.7
+PHASE 647.8 BASE agl 267 V 43.4
+PHASE 691.3 FINAL agl 137 V 38.5
+END phase FINAL t 760 outcome null goArounds undefined wall 360 s
+VERDICT 213.2 vref-raised the elevator cannot hold 33.5 m/s at this power — flying the approach faster
+VERDICT 227.7 slip high on energy on the short final (+5.9 m at idle) — slipping it down
+VERDICT 271.4 go-around unstabilised approach at 16 m: 17 m off the centreline (attempt 1)
+VERDICT 517.6 go-around unstabilised approach at 16 m: 17 m off the centreline (attempt 2)
+exit 0
+-- arch run (PASS / FAIL lines):
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+GATE ARCHETYPES: FAIL (2)
+exit 1
+
+===== mst: mst HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e, checked / mst build exit 0
+-- probe (END / VERDICT / PHASE / THRUSTAT / PROP lines):
+PROP {"Tstatic":8710.183291706158,"kV2":0.42614211697420185,"cs":{"T0":10460.175496285503,"etaB":0.84},"D":2.7}
+THRUSTAT [[0,10460],[20,10460],[30,9405],[35,8794],[40,8220],[50,7194],[60,6329],[75,5299]]
+PHASE 0.0 ROLL agl 0 V 0.0
+PHASE 4.7 LIFTOFF agl 0 V 25.9
+PHASE 9.1 CLIMB agl 23 V 40.2
+PHASE 20.3 CROSSWIND agl 183 V 52.4
+PHASE 64.3 DOWNWIND agl 308 V 43.0
+PHASE 152.5 BASE agl 267 V 43.4
+PHASE 196.0 FINAL agl 137 V 38.5
+PHASE 270.5 GOAROUND agl 15 V 35.1
+PHASE 285.8 CROSSWIND agl 183 V 41.4
+PHASE 327.3 DOWNWIND agl 306 V 40.7
+PHASE 401.1 BASE agl 267 V 43.4
+PHASE 444.6 FINAL agl 137 V 38.5
+PHASE 516.0 GOAROUND agl 16 V 36.6
+PHASE 531.2 CROSSWIND agl 183 V 41.4
+PHASE 572.7 DOWNWIND agl 306 V 40.8
+PHASE 646.1 BASE agl 267 V 43.4
+PHASE 689.6 FINAL agl 137 V 38.5
+END phase FINAL t 760 outcome null goArounds undefined wall 157 s
+VERDICT 207.6 vref-raised the elevator cannot hold 33.5 m/s at this power — flying the approach faster
+VERDICT 227.3 slip high on energy on the short final (+7.1 m at idle) — slipping it down
+VERDICT 270.6 go-around unstabilised approach at 15 m: 17 m off the centreline (attempt 1)
+VERDICT 516 go-around unstabilised approach at 16 m: 17 m off the centreline (attempt 2)
+VERDICT 759.5 committed-unstable unstabilised (16 m off the centreline) but committed - landing it
+exit 0
+-- arch run (PASS / FAIL lines):
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+GATE ARCHETYPES: FAIL (2)
+exit 1
