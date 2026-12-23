@@ -1,0 +1,80 @@
+DONE planes-openorder-1 on 9adc3de2f: PASS 6 / FAIL 3 / NO VERDICT 0 (of 9)
+
+run_gates exit code: 1
+
+OPENORDER: PASS  (4 shard GATE lines; FAIL if any shard FAILs)
+BOATLAB: PASS
+FLOATKIT: PASS
+ENGCONFIG: FAIL
+JOINPARITY: FAIL
+DESIGNCHECK: FAIL
+GEN: PASS  (4 shard GATE lines; FAIL if any shard FAILs)
+BUILT: PASS
+COMMITHYGIENE: PASS
+
+FAIL rows (word for word, from run.log):
+[ENGCONFIG]
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+[JOINPARITY]
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+[DESIGNCHECK]
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+
+BY-NAME comparison with planes-reds-m (master 6167a7873), FAIL rows with run times dropped:
+[OPENORDER] branch PASS / master FAIL
+  on both: 0
+  only on the branch: 0
+  only on master: 8
+    FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+    FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+    FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+    FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+[BOATLAB] no master side in planes-reds-m
+[FLOATKIT] branch PASS / master PASS
+  on both: 0
+  only on the branch: 0
+  only on master: 0
+[ENGCONFIG] branch FAIL / master FAIL
+  on both: 7
+    FAIL  quad level: never wings-level on the downwind
+    FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+    FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+    FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+    FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+    FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+    FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  only on the branch: 0
+  only on master: 0
+[JOINPARITY] no master side in planes-reds-m
+[DESIGNCHECK] no master side in planes-reds-m
+[GEN] no master side in planes-reds-m
+[BUILT] no master side in planes-reds-m
+[COMMITHYGIENE] no master side in planes-reds-m
+
+run_gates' own closing table (copied from run.log):
+──────── summary ────────
+GEN       PASS   337.0 s  [4 shards]
+BOATLAB   PASS   133.5 s
+COMMITHYGIENE PASS     2.2 s
+DESIGNCHECK FAIL   121.1 s
+JOINPARITY FAIL   152.3 s
+OPENORDER PASS   803.0 s  [4 shards]
+FLOATKIT  PASS    23.4 s
+ENGCONFIG FAIL   216.4 s
+BUILT     PASS     3.4 s
+total           1792.3 s
+wall            2397.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

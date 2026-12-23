@@ -1,0 +1,14 @@
+job: planes-openorder-1 (WORKER-4 planes batch-2, job 4 of 4), branch claude/planes-openorder-1
+SHA asked: 9adc3de2fe0fe96ae2f1dd7528fe2ba15ad28ef0
+git rev-parse HEAD in the worktree: 9adc3de2fe0fe96ae2f1dd7528fe2ba15ad28ef0
+worktree: git worktree add --detach /workspace/wt-planes-openorder-1 9adc3de2fe0fe96ae2f1dd7528fe2ba15ad28ef0
+command (from flyDiy/): node tools/run_gates.js --only=OPENORDER,BOATLAB,FLOATKIT,ENGCONFIG,JOINPARITY,DESIGNCHECK,GEN,BUILT,COMMITHYGIENE --jobs=2 --verbose > run.log 2>&1
+NODE_OPTIONS: not set
+no --no-build: run_gates rebuilt itself; nothing committed
+UTC start 2026-12-23T08:03:59Z, UTC end 2026-12-23T08:43:58Z, exit code 1
+git status --porcelain after:
+?? flyDiy/run.log
+nproc: 4
+node -v: v22.24.0
+summary parser: a gate's verdict is its own "GATE <ID>: [n ]PASS|FAIL" line(s); FAIL if any shard FAILs; agrees with run_gates' own closing table
+master side for the comparison: planes-reds-m run.log (6167a7873, claude/ci-results-planes-reds-m d1a5a786d); rows compared whole, whitespace collapsed, only a trailing "(n s)" run time dropped
