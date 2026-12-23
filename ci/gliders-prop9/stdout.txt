@@ -1,0 +1,112 @@
+== D 0.95 engY -0.29
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+  (drive) eng/edSpinner                        radial -0.475 at y -0.033 z 0.395   INSIDE THE DISC: gap -0.034 at x -0.035 y -0.033 z 0.423
+  sheet/boomTube                               radial 0.236 at y 0.678 z 0.180
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.508 z 0.424):
+  on the skid (the run):  0.135 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  on the skid (the run):  0.135 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 7.1 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.121 m ov
+== D 0.95 engY -0.25
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+  (drive) eng/edSpinner                        radial -0.475 at y 0.007 z 0.395   INSIDE THE DISC: gap -0.034 at x -0.035 y 0.007 z 0.423
+  sheet/boomTube                               radial 0.196 at y 0.678 z 0.180
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.468 z 0.424):
+  on the skid (the run):  0.175 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  on the skid (the run):  0.175 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 9.4 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.161 m ov
+== D 0.90 engY -0.25
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+  (drive) eng/edSpinner                        radial -0.450 at y 0.007 z 0.395   INSIDE THE DISC: gap -0.034 at x -0.035 y 0.007 z 0.423
+  sheet/boomTube                               radial 0.221 at y 0.678 z 0.180
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.443 z 0.424):
+  on the skid (the run):  0.200 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  on the skid (the run):  0.200 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 10.9 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.186 m o
+== D 0.90 engY -0.22
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+  (drive) eng/edSpinner                        radial -0.450 at y 0.037 z 0.395   INSIDE THE DISC: gap -0.034 at x -0.035 y 0.037 z 0.423
+  sheet/boomTube                               radial 0.191 at y 0.678 z 0.180
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.413 z 0.424):
+  on the skid (the run):  0.230 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  on the skid (the run):  0.230 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 12.6 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.216 m o
+== D 0.90 engY -0.19
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+  (drive) eng/edSpinner                        radial -0.450 at y 0.067 z 0.395   INSIDE THE DISC: gap -0.034 at x -0.035 y 0.067 z 0.423
+  sheet/boomTube                               radial 0.161 at y 0.678 z 0.180
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.383 z 0.424):
+  on the skid (the run):  0.260 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  on the skid (the run):  0.260 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 14.2 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.246 m o
+== D 0.85 engY -0.22
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+  (drive) eng/edSpinner                        radial -0.425 at y 0.037 z 0.395   INSIDE THE DISC: gap -0.035 at x -0.035 y 0.037 z 0.423
+  sheet/boomTube                               radial 0.216 at y 0.678 z 0.180
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.388 z 0.424):
+  on the skid (the run):  0.255 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  on the skid (the run):  0.255 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 14.0 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.241 m o
+== D 0.85 engY -0.20
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+  (drive) eng/edSpinner                        radial -0.425 at y 0.057 z 0.395   INSIDE THE DISC: gap -0.035 at x -0.035 y 0.057 z 0.423
+  sheet/boomTube                               radial 0.196 at y 0.678 z 0.180
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.368 z 0.424):
+  on the skid (the run):  0.275 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  on the skid (the run):  0.275 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 15.1 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.261 m o
+== D 0.85 engY -0.18
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+  (drive) eng/edSpinner                        radial -0.425 at y 0.077 z 0.395   INSIDE THE DISC: gap -0.035 at x -0.035 y 0.077 z 0.423
+  sheet/boomTube                               radial 0.176 at y 0.678 z 0.180
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.348 z 0.424):
+  on the skid (the run):  0.295 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  on the skid (the run):  0.295 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 16.2 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.281 m o
+== D 0.85 engY -0.16
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+  (drive) eng/edSpinner                        radial -0.425 at y 0.097 z 0.395   INSIDE THE DISC: gap -0.035 at x -0.035 y 0.097 z 0.423
+  sheet/boomTube                               radial 0.156 at y 0.678 z 0.180
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.328 z 0.424):
+  on the skid (the run):  0.315 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  on the skid (the run):  0.315 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 17.3 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.301 m o
+== D 0.80 engY -0.20
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+  (drive) eng/edSpinner                        radial -0.400 at y 0.057 z 0.395   INSIDE THE DISC: gap -0.035 at x -0.035 y 0.057 z 0.423
+  sheet/boomTube                               radial 0.221 at y 0.678 z 0.180
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.343 z 0.424):
+  on the skid (the run):  0.300 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  on the skid (the run):  0.300 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 16.4 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.286 m o
+== D 0.80 engY -0.18
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+  (drive) eng/edSpinner                        radial -0.400 at y 0.077 z 0.395   INSIDE THE DISC: gap -0.035 at x -0.035 y 0.077 z 0.423
+  sheet/boomTube                               radial 0.201 at y 0.678 z 0.180
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.323 z 0.424):
+  on the skid (the run):  0.320 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  on the skid (the run):  0.320 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 17.5 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.306 m o
+== D 0.80 engY -0.15
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+  (drive) eng/edSpinner                        radial -0.400 at y 0.107 z 0.395   INSIDE THE DISC: gap -0.035 at x -0.035 y 0.107 z 0.423
+  sheet/boomTube                               radial 0.171 at y 0.678 z 0.180
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.293 z 0.424):
+  on the skid (the run):  0.350 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  on the skid (the run):  0.350 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 19.1 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.336 m o
+== D 0.75 engY -0.18
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+  (drive) eng/edSpinner                        radial -0.375 at y 0.077 z 0.395   INSIDE THE DISC: gap -0.035 at x -0.035 y 0.077 z 0.423
+  sheet/boomTube                               radial 0.226 at y 0.678 z 0.180
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.298 z 0.423):
+  on the skid (the run):  0.345 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  on the skid (the run):  0.345 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 18.9 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.331 m o
+== D 0.75 engY -0.15
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+  (drive) eng/edSpinner                        radial -0.375 at y 0.107 z 0.395   INSIDE THE DISC: gap -0.035 at x -0.035 y 0.107 z 0.423
+  sheet/boomTube                               radial 0.196 at y 0.678 z 0.180
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.268 z 0.423):
+  on the skid (the run):  0.375 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  on the skid (the run):  0.375 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 20.4 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.361 m o

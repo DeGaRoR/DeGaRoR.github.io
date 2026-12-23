@@ -1,0 +1,8 @@
+DISC archae cw_propD 0.75 engY -0.180: drawn radius 0.375 m (D 0.750), hub x 0.000 y 0.077 z 0.423, blades fore-aft 0.388..0.458
+STRUCTURE within 0.25 m of the disc (radial margin r - R; fore-aft gap of what lies inside the disc, from the blades' own depth):
+  (drive) eng/edSpinner                        radial -0.375 at y 0.077 z 0.395   INSIDE THE DISC: gap -0.035 at x -0.035 y 0.077 z 0.423
+  sheet/boomTube                               radial 0.226 at y 0.678 z 0.180
+GROUND (the main tyre's bottom y -0.629 z 1.393; the disc's lowest point y -0.298 z 0.423):
+  on the skid (the run):  0.345 m over the line to gear/edLegT (y -0.649 z 2.758, -0.8 deg)
+  the disc touches at 18.9 deg nose-up from the drawn pose (pivot on the main tyre; the disc 0.97 m aft of it, 0.331 m over its bottom)
+  tail down (rotation):   0.008 m over the line to sheet/drawnPane (y 0.678 z -2.530, 18.4 deg)
