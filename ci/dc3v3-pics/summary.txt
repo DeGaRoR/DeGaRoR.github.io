@@ -1,4 +1,4 @@
-RUNNING dc3v3-pics
+RUNNING dc3v3-pics: batch 1 of 1 since 2026-12-23T21:10:56Z
 PLANELISTS (not run yet)
 MEDIA (not run yet)
 PLANEFICHE (not run yet)
