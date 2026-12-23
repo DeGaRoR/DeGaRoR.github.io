@@ -65,17 +65,17 @@ SPAWNSEAT PASS
 SIMWORKER-START PASS
 ONEWAYLAND PASS
 TAILWHEEL FAIL | FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
-LEAVES (not run yet)
-MONOWHEEL (not run yet)
-HUB (not run yet)
-NACELLE (not run yet)
-LIGHTWING (not run yet)
-RODROW (not run yet)
-ULTRALIGHT (not run yet)
-ENGINELESS (not run yet)
-WATERTANK (not run yet)
-FLIGHTQ (not run yet)
-SAILPLANE (not run yet)
+LEAVES PASS
+MONOWHEEL PASS
+HUB PASS
+NACELLE PASS
+LIGHTWING PASS
+RODROW PASS
+ULTRALIGHT PASS
+ENGINELESS PASS
+WATERTANK PASS
+FLIGHTQ FAIL | FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+SAILPLANE PASS
 PROFILE (not run yet)
 DESTTO (not run yet)
 FINALCLEAR (not run yet)
@@ -456,7 +456,7 @@ DRIVE-TRIP SKIPPED SKIPPED-TIMING (_drive_trip_check.js:198 row('PERF', car_ms <
 AFB0220 SKIPPED SKIPPED-TIMING (_afb0220_check.js:310 yes(tCompose < 60000) (measured compose time))
 HYDRODYN SKIPPED SKIPPED-TIMING (_hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step)
 
-totals: PASS 57 / FAIL 7 / NO VERDICT 0 / SKIPPED 38 / not run yet 354 of 456
+totals: PASS 67 / FAIL 8 / NO VERDICT 0 / SKIPPED 38 / not run yet 343 of 456
 
 == every FAIL / NO VERDICT row, word for word:
 --- RADIALDIV: FAIL
@@ -519,3 +519,6 @@ totals: PASS 57 / FAIL 7 / NO VERDICT 0 / SKIPPED 38 / not run yet 354 of 456
 --- TAILWHEEL: FAIL
    GATE TAILWHEEL: FAIL (1)
       FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+--- FLIGHTQ: FAIL
+   GATE FLIGHTQ: FAIL (1)
+      FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
