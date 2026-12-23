@@ -20,6 +20,8 @@ GARAGEBUGS       | PASS                     | -
 GARAGEBUGS-PAGE  | PASS                     | -
 COMMITHYGIENE    | PASS                     | -
 
+So: PLANEFICHE is fixed; PLANELISTS and CANDIDATES are still red on the branch and PASS on master: still BRANCH ONLY, the same rows as in ws550-3.
+
 RED ROWS, word for word:
   PLANELISTS (branch):
     FAIL fleet: a list tile opens through the garage (openListed), behind the spinner
@@ -27,3 +29,7 @@ RED ROWS, word for word:
     FAIL fleet: the Fleet's pool tiles open the candidate
 
 PLANEFICHE's WS-550 lines in full (branch):
+  (none: PLANEFICHE's whole section on the branch is these two lines; it prints rows only when they fail)
+  selftest: 59 of 59 caught
+  GATE PLANEFICHE: PASS
+  (In ws550-3 it printed: FAIL WS-550 its certificate not holding on the stand: nothing drawn, the board says why ("Drawing the fiche of Pipit …"); that row is gone.)
