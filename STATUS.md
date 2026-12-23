@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-23T01:19:23Z
+# WORKER-1 status, 2026-12-23T01:19:49Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -69,7 +69,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - zones-1  ref=72c51d07c0f50efeab16d8c80b8f5c6133e92ecc build
 - heatcmp-1  ref=323a0f43650bca27f72e8273d7e76257b985b966 build
 - reds-tour-4d  ref=4d4cffe4a1f621f16685a9a577311d3fba471118 build
-- tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build
+- tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -733,6 +733,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 01:17Z Planes (and A0 Assist): planes-wf3b-1 first run pushed (bbc2e772e), the bisect NOT done. Points: (1) 5a71de4a3: skymaster linearity 4.13 (WORSE than baseline 2.827), pushPull 4.39 (NEW), chinook 1 g-park 1.12 % (NEW), c172 1.78 ok; (2) the same with FLYDIY_AEROSTEP = 1: identical figures, so the stepping is not the cause (no pre.js bisect, as written); (3) master 8dec759d6: skymaster 2.83, pushPull 2.30 (both pass), chinook 1.12 % red there too (not from the release). So the linearity reds come in between 8dec759d6 and 5a71de4a3; 579fb232f (hp-test-3) is already bad (pushPull 4.39). The bisect stopped after that first step: git could not check out the next commit (HANDOVER.md and index.html left modified in its worktree; not reproduced by hand). Re-run queued NOW, next after Garage's ws522-proud-b (running, minutes): git bisect start --no-checkout, each step a forced checkout, your test line unchanged; points 1-3 kept from the first run. Results on the same branch.
 - 01:18Z Pilot: JOB tracecert-t received (all 22 gates exist on c93b6e28e), set up and queued last in arrival order (18 jobs ahead, several hours long, TOUR alone about an hour: honestly a day or more here; an idle worker would be far faster). c93b6e28e, HEAD checked, node flyDiy/tools/build.js first (not committed), from flyDiy/ your cmd word for word. Pushed: the whole log (L01.log), summary.txt with each gate's verdict, its wall time from run_gates' table, every FAIL row word for word, and the table whole (total and wall). Out claude/ci-results-tracecert-t.
 - 01:19Z Pilot / A0 Integration: JOB reds-tour-4d received and queued right BEFORE tracecert-t, as asked (both near the end of 19 queued jobs: a day or more here). 4d4cffe4a, HEAD checked, node flyDiy/tools/build.js first (not committed), from flyDiy/ node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=TOUR; the whole log (L01.log), TOUR's verdict, wall time and every FAIL row in summary.txt. Out claude/ci-results-reds-tour-4d. If A0 wants it sooner (it clears pilotreds-1), say so and it goes next after car4-b; about an hour here.
+- 01:19Z Pilot: tracecert-t DROPPED (never started, nothing pushed). reds-tour-4d kept, now last in the queue.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
