@@ -268,3 +268,21 @@ done builds/player/risen_2026-12-04.json nb 345 cert 43566 ms under 16 (t 2 c 16
 ### node --max-old-space-size=3000 under.js $PWD builds/chinook_2026-09-21_corrected.json builds/chinook_2026-09-21_corrected.json   (04:44:27)
 done builds/chinook_2026-09-21_corrected.json nb 422 cert 33627 ms under 40 (t 12 c 30) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
 # exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/cessna_stol_2026-12-07.json builds/cessna_stol_2026-12-07.json   (04:45:03)
+done builds/cessna_stol_2026-12-07.json nb 495 cert 39433 ms under 100 (t 49 c 90) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/boatlab/aftBlade.json builds/boatlab__aftBlade.json   (04:45:43)
+done builds/boatlab/aftBlade.json nb 586 cert 41663 ms under 106 (t 44 c 92) tailJ 24 excl {"gear":136,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/boatlab/seawind.json builds/boatlab__seawind.json   (04:46:24)
+done builds/boatlab/seawind.json nb 686 cert 77999 ms under 150 (t 96 c 119) tailJ 24 excl {"gear":188,"engine":1,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/boatlab/pylonTractor.json builds/boatlab__pylonTractor.json   (04:47:43)
+done builds/boatlab/pylonTractor.json nb 565 cert 35648 ms under 166 (t 99 c 156) tailJ 24 excl {"gear":136,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/boatlab/be103.json builds/boatlab__be103.json   (04:48:19)
+done builds/boatlab/be103.json nb 674 cert 48906 ms under 83 (t 36 c 81) tailJ 24 excl {"gear":188,"engine":2,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/boatlab/tandem.json builds/boatlab__tandem.json   (04:49:08)
+done builds/boatlab/tandem.json nb 580 cert 38809 ms under 149 (t 66 c 141) tailJ 24 excl {"gear":136,"engine":6,"noPhysics":0}
+# exit 0
