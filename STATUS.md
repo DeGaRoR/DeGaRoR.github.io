@@ -1,6 +1,6 @@
-2026-12-23T00:57:01Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 461/507 at 00:57Z; the DMG group) | gliders-prop2 since 00:35Z + gliders-drive3 since 00:49Z HERE (USER-ASKED) | heat-impact-5 since 00:16Z HERE, then heat-impact-6 (supersedes it; -5 was already running so it finishes) | ON HELPERS: reds-jp6-bis-1 (connected 00:26Z) ; cards-ma4 ; cards-mb4 (start refused; asked again each time a helper ends) | To * Perf Lead: pl-edit-r1 - BUSY (not queued, as the job asks) | heads-3 queued HERE right after pl-aero-g1; side A = 5f5348da0 (amendment), B 5a71de4a3
-QUEUE PLACES: 1 gliders-prop2 / 2 gliders-drive3 / 3 heat-impact-5 / 4 heat-impact-6 (here) / 5 heads-3 (here, after pl-aero-g1) / 6 reds-jp6-bis-1 / 7 cards-ma4 / 8 cards-mb4 (helpers) / 9 cards-a4 rerun DERIVED,OPENORDER (here, after heads-3)
+2026-12-23T01:00:17Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 461/507 at 01:00Z; the DMG group) | gliders-prop2 since 00:35Z + gliders-drive3 since 00:49Z + gliders-fix6 since 01:00Z HERE (USER-ASKED) | heat-impact-5 since 00:16Z HERE, then heat-impact-6 (supersedes it; -5 was already running so it finishes) | ON HELPERS: reds-jp6-bis-1 (connected 00:26Z) ; cards-ma4 ; cards-mb4 (start refused; asked again each time a helper ends) | To * Perf Lead: pl-edit-r1 - BUSY (not queued, as the job asks) | heads-3 queued HERE right after pl-aero-g1; side A = 5f5348da0 (amendment), B 5a71de4a3
+QUEUE PLACES: 1 gliders-prop2 / 2 gliders-drive3 / 3 gliders-fix6 / 4 heat-impact-5 / 5 heat-impact-6 (here) / 6 heads-3 (here, after pl-aero-g1) / 7 reds-jp6-bis-1 / 8 cards-ma4 / 9 cards-mb4 (helpers) / 10 cards-a4 rerun DERIVED,OPENORDER (here, after heads-3)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
