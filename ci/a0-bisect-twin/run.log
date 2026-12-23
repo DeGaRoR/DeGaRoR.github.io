@@ -171,3 +171,22 @@ GATE ARCHETYPES: FAIL (2)
   ok     Twin bush hauler: clamp did not bite the declared chord
   ok     Twin bush hauler: the shakedown clears it for a circuit
            role targets (measured/declared): payload 206.4/350 · TORun 74.0/500 · VCruise 42.1/42
+  ok     Twin bush hauler: no NaN in flight
+  FAIL   Twin bush hauler: the circuit completes — capsized
+  FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s
+           6.9 s  rotate-pull  the nose will not come up at 25.2 m/s on the stop - full back stick
+           297 s  go-around  bounced 1.0 m off the touch at 16.6 m/s (attempt 1)
+           298.5 s  capsized  on its back in GOAROUND at 15.4 m/s (bank -168 deg)
+           302.3 s  out-of-energy  the engine seized at t=302 s, 0 m up — an emergency: gliding straight ahead for a forced landing
+           302.5 s  wings-level  the rudder eased off: the aileron on its stop against 85 deg of bank (-7 deg of sideslip)
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (2)
+##### END LINE 11 exit 1 2026-12-23T00:05:52Z
+##### LINE 12/14 2026-12-23T00:05:52Z: git checkout -q -f fc45f5987 && echo "== fc45f5987 $(git log -1 --format=%s | cut -c1-80)" && node tools/build.js > /dev/null && node tools/_arch_check.js --only=twinBush
+== fc45f5987 hp-test-3b (built): index.html, dev.html, sw.js, version.json, tools/flight_core
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Twin bush hauler: flies the DRAWN tail
+  ok     Twin bush hauler: clamp did not bite the declared span
+  ok     Twin bush hauler: clamp did not bite the declared chord
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+           role targets (measured/declared): payload 206.4/350 · TORun 74.0/500 · VCruise 42.1/42
