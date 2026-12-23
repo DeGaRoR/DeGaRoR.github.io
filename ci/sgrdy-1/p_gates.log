@@ -632,3 +632,45 @@ GATE PILOTMATRIX: FAIL (6 regressed)
 [run_gates] 20/21 jobs done · running APSMOOTH 1014 s
 [run_gates] 20/21 jobs done · running APSMOOTH 1044 s
 [run_gates] 20/21 jobs done · running APSMOOTH 1074 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1104 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1134 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1164 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1194 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1224 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1254 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1284 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1314 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1344 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1374 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1404 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1434 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1464 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1494 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1524 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1554 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1584 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1614 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1644 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1674 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1704 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1734 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1764 s
+[run_gates] 20/21 jobs done · running APSMOOTH 1794 s
+=== APSMOOTH ===
+
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+──────── summary ────────
+PILOT     PASS   289.7 s  [3 shards]
+TAKEOFF   FAIL   429.5 s
+GLIDE     PASS   386.3 s  [4 shards]
+UNIFY     FAIL  1073.7 s  [4 shards]
+TOW       FAIL   447.9 s  [3 shards]
+WS109     PASS  1223.3 s  [4 shards]
+PILOTMATRIX FAIL   771.9 s
+APSMOOTH  FAIL  1800.0 s
+total           6422.3 s
+wall            7032.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

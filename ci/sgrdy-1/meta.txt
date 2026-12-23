@@ -3,6 +3,9 @@ side p: df891633ae788556d46c8c08bdf5b73135cac6e8 (stall guard + glider fixes on 
 side m: 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master; = origin/master at fetch)
 p HEAD df891633ae788556d46c8c08bdf5b73135cac6e8 START 2026-12-23T07:26:59Z
 p build rc=0 build 1009e5e28bff
+p gates rc=1 END 2026-12-23T09:24:14Z
+m HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e START 2026-12-23T09:24:14Z
+m build rc=0 build f511611a9496
 nproc: 4
 node: v22.24.0
 commands, each side, in flyDiy/ of its own new worktree:
