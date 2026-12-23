@@ -1,4 +1,4 @@
-RUNNING twinbush-fast-1 on a5ef7d210: next line 2 (running)
+RUNNING twinbush-fast-1 on a5ef7d210: next line 3 (ARCHETYPES, running)
 
 line 1 (arch_twinbush.log), every verdict line word for word:
   ok     the stock 'chinook' is its file, verbatim (cage and build)
@@ -11,3 +11,12 @@ line 1 (arch_twinbush.log), every verdict line word for word:
 GATE ARCHETYPES: PASS
 
 gates5.log: GATE lines and FAIL rows word for word:
+GATE STOL: PASS
+GATE WEIGHT: PASS
+GATE PLANELISTS - 115 rows: reproduction 15, story 4, original 17, wip 9, next 3, legacy 53, boatlab 9, archive 5
+GATE PLANELISTS: PASS
+GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
+GATE NACLAG: PASS
+GATE GAMEPREM: PASS
+
+archetypes.log: GATE lines and FAIL rows word for word:
