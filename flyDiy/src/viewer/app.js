@@ -9606,15 +9606,22 @@
   // MSAA-PLANE (prototype, OFF by default - aa_resolve.js): what may stand IN FRONT of the aeroplane and must therefore be
   // drawn after it, in its own (multisampled) pass rather than with the zero-sample world under it: the clouds' composite
   // (WS-405: clouds over the aeroplane), the rain's streaks, the wheels' dust, the wet strip's and the dump's spray. Only
-  // what exists; one array, refilled each frame the switch is on. (The craft's own spray, sheets and cage ride its group.)
-  const MSAA_AFTER = [];
+  // what exists; one array each, refilled each frame the switch is on. (The craft's own spray, sheets and cage ride its group.)
+  // v2: two lists - the clouds' composite (always after the plane) and the effects (dust, rain, spray, dump: with the world at
+  // zero samples while aa's opts.dustInWorld, after the plane otherwise - FLYDIY_AA.setPlaneOpts)
+  const MSAA_AFTER = [], MSAA_FX = [];
   function msaaPlaneAfter() {
     MSAA_AFTER.length = 0;
-    const add = o => { if (o && o.parent) MSAA_AFTER.push(o); };
-    add(typeof CLOUDS !== 'undefined' && CLOUDS.compositeMesh ? CLOUDS.compositeMesh() : null);
+    const cq = typeof CLOUDS !== 'undefined' && CLOUDS.compositeMesh ? CLOUDS.compositeMesh() : null;
+    if (cq && cq.parent) MSAA_AFTER.push(cq);
+    return MSAA_AFTER;
+  }
+  function msaaPlaneFx() {
+    MSAA_FX.length = 0;
+    const add = o => { if (o && o.parent) MSAA_FX.push(o); };
     add(rainFx && rainFx.mesh); add(dustFx && dustFx.draw && dustFx.draw.mesh);
     add(wetPool && wetPool.mesh); add(dumpFx && dumpFx.pool && dumpFx.pool.mesh);
-    return MSAA_AFTER;
+    return MSAA_FX;
   }
   const RAIN_ST = { t: 0, last: null, vel: [0, 0, 0], vp: null, cabInv: null, light: null, why: 'dry' };
   // RAIN ON THE GLASS (step 2 prototype, 17 Nov): the glass's wetness rises in rain (~6 s) and dries out of it (~60 s), handed to the glass
@@ -24742,7 +24749,7 @@
     // MSAA-PLANE (prototype, OFF by default: ?msaaplane=1 or FLYDIY_AA.setPlaneOnly(true) live): a FLIGHT frame hands the craft
     // over for this one render - the smoothing on it alone, the world at zero samples (aa_resolve.js); the garage (its intro
     // included) never does, and draws as today. Switch off: nothing here runs
-    if (aa && aa.planeOnly && aa.planeOnly() && !inGarage) aa.setPlaneCraft(craft, scene, msaaPlaneAfter());
+    if (aa && aa.planeOnly && aa.planeOnly() && !inGarage) aa.setPlaneCraft(craft, scene, msaaPlaneAfter(), msaaPlaneFx());
     if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
     else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the

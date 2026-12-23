@@ -200,6 +200,15 @@
   //      re-keys); the shadow maps are not drawn again (shadowMap.render a no-op for the pass); the scene's matrices, its
   //      background and its onBeforeRender hooks are not run twice.
   //   3. The resolve, the blit and the post passes as today.
+  // v2 (Perf Lead 23 Dec eve: low flight 32.4 -> 25.0 ms on the 1060, but ROLLING 47.9-51.0 -> 45.2-45.9 against a 37.7 bound):
+  //   - opts.dustInWorld (default on): dust, rain and spray are drawn WITH THE WORLD at zero samples; only the clouds' composite
+  //     is drawn after the plane. The cost: where dust stands IN FRONT of the plane, the plane is drawn over it (dust writes
+  //     no depth) - the stills must judge it (A0: clouds, dust and rain before the plane look identical or it doesn't ship).
+  //   - opts.crop (default on): the plane's pass is held to the plane's box on the screen by the target's scissor - the copy,
+  //     the plane, the clouds' composite AND the resolve (a blit is scissored). Outside the box the effects drawn after the
+  //     plane are drawn again over the world's target at zero samples, and that target goes into the resolved buffers in four
+  //     strips (colour; depth when a pass reads it). So the four-sample work - copy, composite, resolve - is the box's only.
+  //   Both live: FLYDIY_AA.setPlaneOpts({ dustInWorld, crop }).
   const PLANE_LAYER = 27;   // free: 2/3/5 shadow_near, 3/4 hangar's captures, 29 the warm draw, 30 UI_LAYER, 31 the sun's empty
   const PLANE_PARAM = 'msaaplane';
   const PLANE_COPY_VS = `
@@ -394,9 +403,12 @@
       // MSAA-PLANE (prototype): on = the switch (?msaaplane=1, setPlaneOnly); craft / scene / after = what app.js hands over
       // this frame (craft null: the garage, today's path); wrt = the world's zero-sample target; the rest is reused scratch
       po: { on: (() => { try { return typeof location !== 'undefined' && new RegExp('[?&]' + PLANE_PARAM + '=1(&|$)').test(location.search || ''); } catch (e) { return false; } })(),
-            craft: null, scene: null, after: null, wrt: null, copyGrp: null, copyU: null,
-            objs: [], masks: [], lit: [], litM: [], lightsW: [], lightsC: [], lightScene: null, lightKids: -1, lightAge: 0,
-            stats: { frames: 0, objs: 0, lights: 0, after: 0, skipped: '' } },
+            craft: null, scene: null, after: null, fx: null, wrt: null, copyGrp: null, copyU: null, afterScene: null,
+            // v2 (Perf Lead 23 Dec eve, the 1060's rolling read): dustInWorld - dust, rain and spray drawn with the world at zero
+            // samples (only the clouds' composite after the plane); crop - the plane's pass scissored to its box on screen
+            opts: { dustInWorld: true, crop: true },
+            objs: [], masks: [], lit: [], litM: [], lightsW: [], lightsC: [], lightScene: null, lightKids: -1, lightAge: 0, roots: [], pars: [],
+            stats: { frames: 0, objs: 0, lights: 0, after: 0, skipped: '', box: null, crop: 0, cropWhy: '', strips: 0 } },
     };
 
     try {
@@ -639,18 +651,102 @@
       }
       return P.lightsW;
     }
+    // v2 THE CROP (Perf Lead, 23 Dec eve): the plane's box on the screen, in the target's pixels [x0, y0, x1, y1] (origin bottom
+    // left, as the scissor and the blit count), or null with the reason in stats.cropWhy. The union of the world spheres of the
+    // craft's DRAWN renderables (visible, on the plane's layer this frame, writing colour), each padded 5 % + 0.25 m (a flexed
+    // wing, a skin posed off its bind sphere), its AABB's eight corners projected, 8 px of pad. No box (the whole pass as v1):
+    // a renderable with no bound of its own (frustumCulled off and drawing - spray points, the floats' panels: their spheres
+    // are not kept), a corner behind the eye (the cockpit view, the eye inside the box), or a box over 70 % of the screen.
+    const PLANE_SPRITE_SPHERE = { center: { x: 0, y: 0, z: 0 }, radius: 0.7072 };
+    function planeBox(craft, camera, W, H) {
+      const P = S.po, CB = 1 << PLANE_LAYER;
+      let why = '', any = false, mnx = Infinity, mny = Infinity, mnz = Infinity, mxx = -Infinity, mxy = -Infinity, mxz = -Infinity;
+      const each = o => {
+        if (why || !(o.isMesh || o.isPoints || o.isLine || o.isSprite) || !o.layers || !(o.layers.mask & CB)) return;
+        const mats = Array.isArray(o.material) ? o.material : [o.material];
+        if (!mats.some(m => m && m.visible !== false && m.colorWrite !== false)) return;   // (the shadow proxy draws no colour)
+        if (o.frustumCulled === false && !o.isSprite) { why = 'unbounded: ' + (o.name || 'a part with frustumCulled off'); return; }
+        let sp = o.isSprite ? PLANE_SPRITE_SPHERE : (o.boundingSphere || (o.geometry && o.geometry.boundingSphere));
+        if (!sp && o.geometry && o.geometry.computeBoundingSphere) { o.geometry.computeBoundingSphere(); sp = o.geometry.boundingSphere; }
+        if (!sp || !o.matrixWorld || !(sp.radius >= 0)) { why = 'no bound: ' + (o.name || '?'); return; }
+        const e = o.matrixWorld.elements, c = sp.center;
+        const cx = e[0] * c.x + e[4] * c.y + e[8] * c.z + e[12], cy = e[1] * c.x + e[5] * c.y + e[9] * c.z + e[13], cz = e[2] * c.x + e[6] * c.y + e[10] * c.z + e[14];
+        const s = Math.sqrt(Math.max(e[0] * e[0] + e[1] * e[1] + e[2] * e[2], e[4] * e[4] + e[5] * e[5] + e[6] * e[6], e[8] * e[8] + e[9] * e[9] + e[10] * e[10]));
+        const r = sp.radius * s * 1.05 + 0.25;
+        if (cx - r < mnx) mnx = cx - r; if (cy - r < mny) mny = cy - r; if (cz - r < mnz) mnz = cz - r;
+        if (cx + r > mxx) mxx = cx + r; if (cy + r > mxy) mxy = cy + r; if (cz + r > mxz) mxz = cz + r;
+        any = true;
+      };
+      if (craft.traverseVisible) craft.traverseVisible(each); else why = 'no traverseVisible';
+      if (!why && !any) why = 'nothing drawn';
+      const V = camera.matrixWorldInverse && camera.matrixWorldInverse.elements, Pm = camera.projectionMatrix && camera.projectionMatrix.elements;
+      if (!why && (!V || !Pm)) why = 'no camera matrices';
+      let nx0 = Infinity, ny0 = Infinity, nx1 = -Infinity, ny1 = -Infinity;
+      for (let i = 0; i < 8 && !why; i++) {
+        const x = i & 1 ? mxx : mnx, y = i & 2 ? mxy : mny, z = i & 4 ? mxz : mnz;
+        const vx = V[0] * x + V[4] * y + V[8] * z + V[12], vy = V[1] * x + V[5] * y + V[9] * z + V[13], vz = V[2] * x + V[6] * y + V[10] * z + V[14];
+        const qx = Pm[0] * vx + Pm[4] * vy + Pm[8] * vz + Pm[12], qy = Pm[1] * vx + Pm[5] * vy + Pm[9] * vz + Pm[13], qw = Pm[3] * vx + Pm[7] * vy + Pm[11] * vz + Pm[15];
+        if (!(qw > 1e-6)) { why = 'a corner behind the eye'; break; }
+        const nx = qx / qw, ny = qy / qw;
+        if (nx < nx0) nx0 = nx; if (nx > nx1) nx1 = nx; if (ny < ny0) ny0 = ny; if (ny > ny1) ny1 = ny;
+      }
+      let box = null;
+      if (!why) {
+        const PAD = 8, cl = (v, m) => Math.max(0, Math.min(m, v));
+        box = [cl(Math.floor((nx0 * 0.5 + 0.5) * W) - PAD, W), cl(Math.floor((ny0 * 0.5 + 0.5) * H) - PAD, H),
+               cl(Math.ceil((nx1 * 0.5 + 0.5) * W) + PAD, W), cl(Math.ceil((ny1 * 0.5 + 0.5) * H) + PAD, H)];
+        if (box[2] - box[0] < 1) box[2] = Math.min(W, box[0] + 1), box[0] = box[2] - 1;   // (the plane off the screen: a 1 px box, the world everywhere else)
+        if (box[3] - box[1] < 1) box[3] = Math.min(H, box[1] + 1), box[1] = box[3] - 1;
+        const frac = (box[2] - box[0]) * (box[3] - box[1]) / (W * H);
+        if (frac > 0.7) { why = 'box ' + Math.round(frac * 100) + ' % of the screen'; box = null; }
+      }
+      P.stats.cropWhy = why;
+      return box;
+    }
+    // the effects drawn after the plane must be unlit three ShaderMaterials to be drawn again in a scene of their own (no lights
+    // there: a lit one would re-key) - the clouds' composite, rain, dust and spray all are
+    function planeUnlit(roots) {
+      let ok = true;
+      for (let i = 0; i < roots.length && ok; i++) roots[i].traverse(o => { if (!ok || !(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return;
+        for (const m of (Array.isArray(o.material) ? o.material : [o.material])) if (m && !(m.isShaderMaterial && m.lights !== true)) ok = false; });
+      return ok;
+    }
+    // the world's picture OUTSIDE the box into the target's RESOLVED buffers (colour, and the depth when a pass reads it): four
+    // strips, zero samples to zero samples (shed_shadow.js copyDepth's way). null when the framebuffers are not there yet
+    function planeFbs() {
+      const pr = renderer.properties, gl = renderer.getContext && renderer.getContext();
+      if (!pr || !pr.get || !gl || !renderer.state || !renderer.state.bindFramebuffer) return null;
+      const fs = pr.get(S.po.wrt).__webglFramebuffer, fd = pr.get(S.rt).__webglFramebuffer;
+      return fs && fd && !Array.isArray(fs) && !Array.isArray(fd) ? { gl, fs, fd } : null;
+    }
+    function planeOutside(F, box) {
+      const { gl, fs, fd } = F, st = renderer.state, W = S.rt.width, H = S.rt.height;
+      const mask = gl.COLOR_BUFFER_BIT | (S.rt.depthTexture && S.rt.resolveDepthBuffer ? gl.DEPTH_BUFFER_BIT : 0);
+      st.setScissorTest(false);
+      st.bindFramebuffer(gl.READ_FRAMEBUFFER, fs); st.bindFramebuffer(gl.DRAW_FRAMEBUFFER, fd);
+      let k = 0;
+      const strip = (a, b, c, d) => { if (c > a && d > b) { gl.blitFramebuffer(a, b, c, d, a, b, c, d, mask, gl.NEAREST); k++; } };
+      strip(0, 0, W, box[1]); strip(0, box[3], W, H); strip(0, box[1], box[0], box[3]); strip(box[2], box[1], W, box[3]);
+      st.bindFramebuffer(gl.READ_FRAMEBUFFER, null); st.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
+      return k;
+    }
     function planeRender(scene, camera, GM) {
-      const P = S.po, craft = P.craft, after = P.after || [];
-      P.craft = null; P.after = null;   // (handed over for ONE frame: a frame app.js did not hand over draws as today)
+      const P = S.po, craft = P.craft, after = P.after || [], fx = P.fx || [];
+      P.craft = null; P.after = null; P.fx = null;   // (handed over for ONE frame: a frame app.js did not hand over draws as today)
       if (!P.wrt || P.wrt.width !== S.rt.width || P.wrt.height !== S.rt.height) buildWRT();
       const grp = planeCopy();
       if (!P.wrt || !grp || !camera.layers) { P.stats.skipped = !P.wrt ? 'no world target' : !grp ? 'no copy quad (MATLIB)' : 'no camera layers'; return false; }
       const CB = 1 << PLANE_LAYER, camMask = camera.layers.mask, wMask = camMask & ~CB;
-      const objs = P.objs, masks = P.masks, lit = P.lit, litM = P.litM, lightsC = P.lightsC; lightsC.length = 0;
-      let n = 0, nl = 0, nAfter = 0;
+      const objs = P.objs, masks = P.masks, lit = P.lit, litM = P.litM, lightsC = P.lightsC, roots = P.roots, pars = P.pars;
+      lightsC.length = 0; roots.length = 0;
+      let n = 0, nl = 0, nAfter = 0, np = 0, box = null;
       const SM = renderer.shadowMap, smR = SM && typeof SM.render === 'function' ? SM.render : null;
       const ac = renderer.autoClear, bg = scene.background, mwa = scene.matrixWorldAutoUpdate, obr = scene.onBeforeRender, oar = scene.onAfterRender;
       let added = false;
+      // what is drawn AFTER the plane, in its pass: the clouds' composite always; dust, rain and spray only with dustInWorld off
+      // (on: they stay on their layers and the world pass draws them at zero samples, under the plane)
+      for (let i = 0; i < after.length; i++) roots.push(after[i]);
+      if (!P.opts.dustInWorld) for (let i = 0; i < fx.length; i++) roots.push(fx[i]);
       // the plane's renderables onto PLANE_LAYER alone (0 if the camera did not see them: drawn by neither pass), its groups
       // keep their own layers and gain it (their renderOrder still sorts their children); its lights stay as they are
       const walk = o => {
@@ -661,14 +757,27 @@
       };
       try {
         craft.traverse(walk);
-        for (let i = 0; i < after.length; i++) { const o = after[i]; if (o && o.parent && o !== craft && o.traverse) { const n0 = n; o.traverse(walk); if (n > n0) nAfter++; } }
+        let k = 0;
+        for (let i = 0; i < roots.length; i++) { const o = roots[i]; if (o && o.parent && o !== craft && o.traverse) { const n0 = n; o.traverse(walk); if (n > n0) { nAfter++; roots[k++] = o; } } }
+        roots.length = k;
         // 1. THE WORLD, zero samples; the shadow pass in it sees the plane (three tests the MAIN camera's layers there)
         renderer.setRenderTarget(P.wrt);
         camera.layers.mask = wMask;
         if (smR) SM.render = function () { const m = camera.layers.mask; camera.layers.mask = m | CB; try { return smR.apply(this, arguments); } finally { camera.layers.mask = m; } };
         renderer.render(scene, camera);
         if (smR) SM.render = smR;
+        // the crop: the plane's box, when the outside can be put back from the world's target (the framebuffers there, the
+        // after-effects drawable in a scene of their own, no multisampled-render-to-texture - its implicit resolve is whole)
+        P.stats.box = null; P.stats.crop = 0; P.stats.strips = 0;
+        const F = P.opts.crop ? planeFbs() : null;
+        if (P.opts.crop) {
+          const msrtt = !!(renderer.extensions && renderer.extensions.has && renderer.extensions.has('WEBGL_multisampled_render_to_texture'));
+          if (!F) P.stats.cropWhy = 'no framebuffers yet'; else if (msrtt) P.stats.cropWhy = 'multisampled render to texture';
+          else if (!planeUnlit(roots)) P.stats.cropWhy = 'a lit effect after the plane';
+          else box = planeBox(craft, camera, S.rt.width, S.rt.height);
+        } else P.stats.cropWhy = 'off';
         // 2. THE PLANE, multisampled: the copy quad first, then the plane and what stands before it - one render, one resolve
+        //    (cropped: the copy, the draws AND the resolve are held to the box by the target's scissor - a blit is scissored too)
         if (GM) GM('msaa plane pass');
         const lights = planeLights(scene);
         // the lights the world pass saw carry the layer for this pass: the same light set, so no program re-keys
@@ -678,6 +787,7 @@
         for (let i = 0; i < lightsC.length; i++) lightOn(lightsC[i]);
         P.copyU.tCol.value = P.wrt.texture; P.copyU.tDep.value = P.wrt.depthTexture;
         scene.add(grp); added = true;
+        if (box) { S.rt.scissor.set(box[0], box[1], box[2] - box[0], box[3] - box[1]); S.rt.scissorTest = true; }
         renderer.setRenderTarget(S.rt);
         camera.layers.mask = CB;
         renderer.autoClear = false;
@@ -685,8 +795,26 @@
         scene.background = null; scene.matrixWorldAutoUpdate = false; scene.onBeforeRender = planeNoop; scene.onAfterRender = planeNoop;
         grp.updateMatrixWorld(true);
         renderer.render(scene, camera);
+        if (box) {
+          S.rt.scissorTest = false; renderer.state.setScissorTest(false);
+          // 3. OUTSIDE THE BOX: what was drawn after the plane, drawn again over the world at zero samples (its own scene: the
+          //    roots lent and given back, water.js's way for the same quad), then the world's target into the resolved
+          //    buffers there. Inside the box the resolve's picture stands; the two meet on equal pixels (a world pixel's four
+          //    samples are one copied value)
+          if (roots.length) {
+            const AS = P.afterScene || (P.afterScene = new THREE.Scene());
+            AS.name = 'msaaPlaneAfter'; AS.matrixWorldAutoUpdate = false; AS.fog = scene.fog;
+            for (let i = 0; i < roots.length; i++) { pars[np++] = roots[i].parent; AS.add(roots[i]); }
+            renderer.setRenderTarget(P.wrt);
+            renderer.render(AS, camera);
+          }
+          P.stats.strips = planeOutside(F, box);
+          P.stats.box = box.slice(); P.stats.crop = (box[2] - box[0]) * (box[3] - box[1]) / (S.rt.width * S.rt.height);
+        }
         P.stats.frames++; P.stats.objs = n; P.stats.lights = nl; P.stats.after = nAfter; P.stats.skipped = '';
       } finally {
+        for (let i = np - 1; i >= 0; i--) { if (pars[i]) pars[i].add(roots[i]); pars[i] = null; }   // (the lent roots home first)
+        if (S.rt.scissorTest) S.rt.scissorTest = false;
         camera.layers.mask = camMask;
         if (smR) SM.render = smR;
         renderer.autoClear = ac;
@@ -694,7 +822,7 @@
         scene.background = bg; scene.matrixWorldAutoUpdate = mwa; scene.onBeforeRender = obr; scene.onAfterRender = oar;
         for (let i = nl - 1; i >= 0; i--) { lit[i].layers.mask = litM[i]; lit[i] = null; }
         for (let i = n - 1; i >= 0; i--) { objs[i].layers.mask = masks[i]; objs[i] = null; }   // (backwards: a thing walked twice gets its first mask)
-        if (renderer.getRenderTarget && renderer.getRenderTarget() !== S.rt) renderer.setRenderTarget(S.rt);
+        renderer.setRenderTarget(S.rt);   // (rebinds: the strips' blit left the framebuffer bindings at null)
       }
       return true;
     }
@@ -806,9 +934,14 @@
       // dust, rain, spray). planeState(): what the last plane frame did (GATE AA reads the switch; Perf Lead the counts)
       planeOnly: () => !!S.po.on,
       setPlaneOnly: on => { on = !!on; if (on === S.po.on) return on; S.po.on = on; if (on) buildWRT(); else disposeWRT(); return S.po.on; },
-      setPlaneCraft: (craft, scene, after) => { S.po.craft = craft || null; S.po.scene = scene || null; S.po.after = after || null; },
+      // (v2: fx = dust, rain and spray - with the world at zero samples while opts.dustInWorld, after the plane otherwise)
+      setPlaneCraft: (craft, scene, after, fx) => { S.po.craft = craft || null; S.po.scene = scene || null; S.po.after = after || null; S.po.fx = fx || null; },
+      // v2: setPlaneOpts({ dustInWorld, crop }) live, for the A/B on the page (both true by default); planeOpts() reads them
+      setPlaneOpts: o => { if (o && typeof o === 'object') for (const k of ['dustInWorld', 'crop']) if (k in o) S.po.opts[k] = !!o[k]; return Object.assign({}, S.po.opts); },
+      planeOpts: () => Object.assign({}, S.po.opts),
       planeState: () => ({ on: S.po.on, layer: PLANE_LAYER, world: S.po.wrt ? (S.po.wrt.width + 'x' + S.po.wrt.height) : null, samples: S.rt ? S.rt.samples : 0,
-        frames: S.po.stats.frames, objs: S.po.stats.objs, lights: S.po.stats.lights, after: S.po.stats.after, skipped: S.po.stats.skipped }),
+        frames: S.po.stats.frames, objs: S.po.stats.objs, lights: S.po.stats.lights, after: S.po.stats.after, skipped: S.po.stats.skipped,
+        opts: Object.assign({}, S.po.opts), box: S.po.stats.box, crop: Math.round(S.po.stats.crop * 1000) / 1000, cropWhy: S.po.stats.cropWhy, strips: S.po.stats.strips }),
       // G1524: the budget's sample cap (null = none); a change rebuilds the target
       setMsaaCap: n => { n = n == null ? null : Math.max(0, n | 0); if (n === (S.msaaCap == null ? null : S.msaaCap)) return n; S.msaaCap = n; if (S.rt) buildRT(); return S.msaaCap; },
       // G584: the blit's program, for the roll-out's compile step (shader_warm.js) - drawn onto the canvas
