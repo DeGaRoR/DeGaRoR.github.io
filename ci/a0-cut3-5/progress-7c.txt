@@ -13,6 +13,7 @@ L12 END 2026-12-22T22:43:35Z rc=0
 L13 START 2026-12-22T22:43:37Z
 L13 END 2026-12-22T22:47:01Z rc=0
 L14 START 2026-12-22T22:47:04Z
-L14 KILLED 2026-12-23T00:52:37Z: the session's worker restarted at about 00:52Z (16/18 shards done, no section printed); rerun as L14r
+L14 KILLED 2026-12-23T00:52:37Z: the session's worker restarted (time of the kill: the last log tick; recorded at 00:52Z) (16/18 shards done, no section printed); rerun as L14r
 L02c START 2026-12-23T00:52:37Z
 L02c END 2026-12-23T00:52:37Z rc=0
+L14r START 2026-12-23T00:52:40Z
