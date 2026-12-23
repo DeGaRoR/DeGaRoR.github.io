@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, idle
-- updated: 2026-12-23T21:22:03Z (UTC)
+- state: ALIVE, waiting
+- updated: 2026-12-23T21:22:32Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none here; helper heatnet-h1f-1 on WORKER-7c
-- last progress: 21:22Z planes-cabin-r4 DONE (1-3x = c5afbff00)
+- running job: heatnet-h1f-1 split: waiting for 7c's batch list (7c 14-28, here 29-44)
+- last progress: 21:22Z planes-cabin-r4 DONE
 - queue: 
 
 ## With helpers / alongside
@@ -14,6 +14,7 @@
 - NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
 - WORKER-7f session_01RorUqFjAsdcDqrL3Qw17i4: free (heatnet-10 DONE 19:15Z)
 - heatnet-h1f-1 (* Engines · heat -> WORKER-7c directly, claude/engines-heat-h1f-wip 397e84bb5, full node battery + master reds): STARTED on WORKER-7c (GO 13:18Z) (browser/timing withheld); out claude/ci-results-heatnet-h1f-1
+- heatnet-h1f-1 SPLIT 21:23Z: 7c batches 14-28, WORKER-7 batches 29-44 (out claude/ci-results-heatnet-h1f-1-b), waiting for 7c's batch list; 7c's ETA alone was ~19 h (37 min a batch). Narrowing is the owner's call (* Engines · heat)
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
