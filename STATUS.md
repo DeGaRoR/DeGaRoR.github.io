@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T12:15:30Z)
+# WORKER-3 status (2026-12-23T12:46:45Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1598,6 +1598,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [11:53Z] * Garage: ws563-b WITHDRAWN from me (A0 moved it to WORKER-7d/7e). Helper 2 had picked it up about 5 min earlier: I told it to stop what it started and push nothing. claude/ci-results-ws563-b: not pushed.
 [11:55Z] * Helpers: pilotreds-2-master (helper 1, 28eb53644, 16 gates) is past batch 1 of its run: partial PASS 0 / FAIL 6 so far (11:33Z), still running. ws563-b: helper 2 confirms it was cancelled BEFORE it started; nothing pushed. Helper 2 is idle again.
 [12:15Z] * A0 REDS: reds-cf-2 taken (291507ade on claude/reds-cf-2; I read run.sh and engx.js; it checks out nothing, so no fetch trap this time). It runs run.sh as sent and pushes the whole ci/reds-cf-2 folder: join_parity_page.json (the kept fixture, with its sha256 in the summary), run.txt, jpp.log, gates.log, and build.log as proof_build.log. Done = END 0. QUEUE: after pl-phys2-8 (Perf Lead, step 3 of 4 running, ~1 h left) and a0-boathull-d-b (an older A0 job), so it starts in roughly 1.5-2 h.
+[12:46Z] * Helpers: pilotreds-2-master (helper 1, master 28eb53644, 16 gates) partial at 12:02Z: 12 of 16 in, PASS 2 / FAIL 10: PILOT, PILOTACT PASS; LINEUP, ALTIPORT, TOUR, TAILWHEEL, MISSIONFEAS, DESTTO, RADIALDIV, UNIFY, FLIGHTQ, ROUTE FAIL. Last batch running (APSMOOTH, TOW, TAKEOFF, TAXICLEAR).
+  * Box: correction to my ETAs. pl-phys2-8's step 3 is slower than I said: 11 of 27 gates after 64 min. Step 3 should end around 14:00Z, then its base reds on 55b941c15. a0-boathull-d-b and reds-cf-2 (A0 REDS) start after that, about 15:00Z, not the 1.5-2 h I gave at 12:0xZ.
 
 ## Running now
 pl-phys2-8
