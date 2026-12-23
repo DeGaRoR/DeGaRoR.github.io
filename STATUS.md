@@ -1,14 +1,14 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T17:15:44Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.22 2.04 2.09
+- State: ALIVE. Updated: 2026-12-23T17:35:44Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.16 2.25 1.98
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-table (Deform, 14:16Z: 21 builds on b94549179b, the probe + destroy, the rule check; out claude/ci-results-deform-table; deform-launch stands as run, per Deform), then deform-camel (out claude/ci-results-deform-camel), then deform-stabtie.
 - On helper session_01RorUqJ2pa4ZE6sZbqs1P7u (14:42Z): pl-ft2-1 (4f3fef74d) and pl-ft2-2 (53403ca50, the base) (* Perf Lead, release tree, 14:49Z; FIRST, after its current gate run), then ws554e-g2 (7578d383c vs master 89699ed6c; PRECISE, GARAGEBUGS and GARAGEBUGS-PAGE are SKIPPED-BROWSER), then pl-prelink-7 (1a2af77a5), pl-prelink-5 (55b941c15, the base), pl-prelink-4 (e986283ee). PROGRAMS is SKIPPED-BROWSER.
 - Three helpers (FNgppx, GLRg22, JLK2c) were briefed for one job only and handed back ws554e-g2, pl-prelink-4/5/7 and reds-pmbis-1 untouched; I saw it at 14:41Z. Nothing was run for them before then. The jobs are re-routed: see the lines above and below.
 - pl-prelink-6 (FORK-PRELINK, 12:16Z) NOT RUN: its ref 1a2af77a5 is not on origin ("not our ref"); the branch tip is pl-prelink-4's ref. A note is on claude/ci-results-pl-prelink-6.
-- RUNNING HERE (17:15Z, ready candidate): snow-detail-1 (* World - rocks & ground, 17:13Z): merge-check 89a780345 (snow-detail-1 d56b4a8d2 on hotfix 4 099066c8f, test only) vs master 099066c8f: GROUNDLIB, KTX2, MEDIA, LOOKS, LIGHT, BLDLIGHT, DMGSCAR, PAVEMENT, PREMISES, WATERRAMP, GREENGRASS, GFX. SPLAT is SKIPPED-BROWSER.
+- RUNNING HERE (17:15Z, ready candidate; branch done 17:35Z: 11 PASS, DMGSCAR FAIL (2 of 111), PARTIAL pushed; master since 17:35Z): snow-detail-1 (* World - rocks & ground, 17:13Z): merge-check 89a780345 (snow-detail-1 d56b4a8d2 on hotfix 4 099066c8f, test only) vs master 099066c8f: GROUNDLIB, KTX2, MEDIA, LOOKS, LIGHT, BLDLIGHT, DMGSCAR, PAVEMENT, PREMISES, WATERRAMP, GREENGRASS, GFX. SPLAT is SKIPPED-BROWSER.
 - reds-pmbis-1 (* A0 REDS) STARTED 17:01Z and STOPPED 17:14Z for that ready candidate. Try 1's BAD end 30bc6dbc9 probed bad with the 6 REGRESSED cub:HOME rows, as expected. It restarts from scratch right after snow-detail-1's parts 1-2 (~1 h).
 - After the bisect: snow-detail-1's part 3, the core tier on 89a780345 (459 gates; node only, in chunks with partial pushes; browser and timing gates SKIPPED), then the rest of the queue.
 - 10:05Z DISK FULL on my box (worktrees of 3.8 GB each). I removed the finished worktrees (hk-base, hk-card, probe-master, rlock, and a half-made pl-labdrag-g2 left by the 03:02Z restart), so 21 GB is free. New worktrees are sparse (flyDiy plus the root files only).
