@@ -27,7 +27,7 @@ if (argv[0] === 'ab') {
   }
   const med = x => { x = x.filter(v => v != null).sort((p, q) => p - q); return x.length ? x[x.length >> 1] : NaN; };
   const sum = {};
-  for (const k of ['A', 'B']) { sum[k] = {}; for (const g of ['ground', 'air', 'all']) for (const f of ['step', 'meta']) sum[k][g + '.' + f] = med(res[k].map(j => j.groups[g] && j.groups[g][f])); }
+  for (const k of ['A', 'B']) { sum[k] = {}; for (const g of ['ground', 'air', 'all']) for (const f of ['step', 'meta', 'clone']) sum[k][g + '.' + f] = med(res[k].map(j => j.groups[g] && j.groups[g][f])); }
   console.log('A ' + A + '\nB ' + B);
   for (const key of Object.keys(sum.A)) console.log(key.padEnd(12), 'A ' + sum.A[key].toFixed(3), 'B ' + sum.B[key].toFixed(3), 'B vs A ' + (100 * (sum.B[key] / sum.A[key] - 1)).toFixed(1) + ' %');
   const hs = new Set(res.A.concat(res.B).map(j => j.hash).filter(Boolean));
@@ -66,7 +66,7 @@ let h = 0x811c9dc5 >>> 0;
 const eat = a => { const u = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); for (let i = 0; i < u.length; i++) h = Math.imul(h ^ u[i], 16777619) >>> 0; };
 const ro = new Float64Array(6);
 const GROUND = ['DEPART', 'TAXI', 'LINEUP', 'HOLD', 'STOP', 'ROLL', 'LIFTOFF', 'ROLLOUT', 'STOPPED', 'ABORT', 'PUTDOWN'];
-const rows = {}, order = [], grp = { ground: { step: [], meta: [] }, air: { step: [], meta: [] }, all: { step: [], meta: [] } };
+const rows = {}, order = [], grp = { ground: { step: [], meta: [], clone: [] }, air: { step: [], meta: [], clone: [] }, all: { step: [], meta: [], clone: [] } };
 let prof = null;
 const N = (warm + secs) * 60;
 function run() {
@@ -74,26 +74,27 @@ function run() {
     if (s === warm * 60 && prof) prof.start();
     const a = nowMs(); H.step();
     const b = nowMs();
-    if (META) { x.seq++; H.write(buf, x); H.meta(); }
+    let c1 = b;
+    if (META) { x.seq++; H.write(buf, x); const M = H.meta(); c1 = nowMs(); structuredClone({ kind: 'snap', meta: M }); }   // (the clone: what postMessage pays in the worker)
     const c = nowMs();
     if (has('hash')) { eat(sim.p); eat(sim.v); const o = sim.out; ro[0] = o.V; ro[1] = o.alpha; ro[2] = o.alt; ro[3] = o.oatC; ro[4] = o.densityAlt; ro[5] = sim.ctl.thr; eat(ro); }
     if (s < warm * 60) continue;
     const ph = H.ap.phase || '?';
-    let r = rows[ph]; if (!r) { r = rows[ph] = { step: [], meta: [] }; order.push(ph); }
-    r.step.push(b - a); r.meta.push(c - b);
+    let r = rows[ph]; if (!r) { r = rows[ph] = { step: [], meta: [], clone: [] }; order.push(ph); }
+    r.step.push(b - a); r.meta.push(c1 - b); r.clone.push(c - c1);
     const g = GROUND.indexOf(ph) >= 0 ? grp.ground : grp.air;
-    g.step.push(b - a); g.meta.push(c - b); grp.all.step.push(b - a); grp.all.meta.push(c - b);
+    g.step.push(b - a); g.meta.push(c1 - b); g.clone.push(c - c1); grp.all.step.push(b - a); grp.all.meta.push(c1 - b); grp.all.clone.push(c - c1);
   }
 }
 const q = (a, f) => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(f * s.length))]; };
 function report(profile) {
   const out = { build: buildFile, world: worldId, n: def.nodes.length, beams: def.beams.length, substeps: def.params.substeps, aeroStep: def.params.aeroStep, phases: {}, groups: {} };
   console.log(`${buildFile} · world ${worldId} · ${def.nodes.length} nodes, ${def.beams.length} beams, substeps ${def.params.substeps} · ${secs} s timed after ${warm} s`);
-  console.log('phase          frames | step med/p90 ms | meta med/p90 ms');
-  for (const ph of order) { const r = rows[ph]; out.phases[ph] = { n: r.step.length, step: q(r.step, 0.5), meta: q(r.meta, 0.5) };
-    console.log(`${ph.padEnd(14)} ${String(r.step.length).padStart(6)} | ${q(r.step, .5).toFixed(3)} ${q(r.step, .9).toFixed(3)} | ${q(r.meta, .5).toFixed(3)} ${q(r.meta, .9).toFixed(3)}`); }
-  for (const g of Object.keys(grp)) { out.groups[g] = { n: grp[g].step.length, step: q(grp[g].step, 0.5), meta: q(grp[g].meta, 0.5) };
-    if (grp[g].step.length) console.log(`GROUP ${g.padEnd(7)} ${String(grp[g].step.length).padStart(6)} frames | step med ${q(grp[g].step, .5).toFixed(3)} ms | meta med ${q(grp[g].meta, .5).toFixed(3)} ms`); }
+  console.log('phase          frames | step med/p90 ms | meta (write+meta) med/p90 ms | clone med/p90 ms');
+  for (const ph of order) { const r = rows[ph]; out.phases[ph] = { n: r.step.length, step: q(r.step, 0.5), meta: q(r.meta, 0.5), clone: q(r.clone, 0.5) };
+    console.log(`${ph.padEnd(14)} ${String(r.step.length).padStart(6)} | ${q(r.step, .5).toFixed(3)} ${q(r.step, .9).toFixed(3)} | ${q(r.meta, .5).toFixed(3)} ${q(r.meta, .9).toFixed(3)} | ${q(r.clone, .5).toFixed(3)} ${q(r.clone, .9).toFixed(3)}`); }
+  for (const g of Object.keys(grp)) { out.groups[g] = { n: grp[g].step.length, step: q(grp[g].step, 0.5), meta: q(grp[g].meta, 0.5), clone: q(grp[g].clone, 0.5) };
+    if (grp[g].step.length) console.log(`GROUP ${g.padEnd(7)} ${String(grp[g].step.length).padStart(6)} frames | step med ${q(grp[g].step, .5).toFixed(3)} ms | meta med ${q(grp[g].meta, .5).toFixed(3)} ms | clone med ${q(grp[g].clone, .5).toFixed(3)} ms`); }
   if (has('hash')) { out.hash = h.toString(16).padStart(8, '0'); console.log('HASH ' + out.hash + ' phase ' + H.ap.phase + ' cg ' + sim.cgPos().map(v => v.toFixed(6)).join(',')); }
   if (profile) {
     const TOPN = +arg('prof', 45) || 45;
@@ -111,6 +112,19 @@ function report(profile) {
     for (const [k, c] of [...self].sort((a, b) => b[1] - a[1]).slice(0, TOPN)) console.log('  self ' + (100 * c / tot).toFixed(2).padStart(6) + ' % ' + k);
     console.log(`PROFILE total % (inclusive, top ${TOPN})`);
     for (const [k, c] of [...total].sort((a, b) => b[1] - a[1]).slice(0, TOPN)) console.log('  incl ' + (100 * c / tot).toFixed(2).padStart(6) + ' % ' + k);
+    // the hottest LINES of the hottest functions (positionTicks), with the source line, so a site can be found in src/core
+    const lines = new Map(), srcOf = new Map();
+    for (const n of profile.nodes) if (n.positionTicks) { const k = key(n); let L = lines.get(k); if (!L) lines.set(k, L = new Map());
+      for (const pt of n.positionTicks) L.set(pt.line, (L.get(pt.line) || 0) + pt.ticks); if (!srcOf.has(k)) srcOf.set(k, n.callFrame.url); }
+    const text = url => { try { const f = url.startsWith('file://') ? require('url').fileURLToPath(url) : url; return fs.readFileSync(f, 'utf8').split('\n'); } catch (e) { return null; } };
+    const TX = new Map();
+    const LN = +arg('lines', 12) || 12, LF = +arg('linefns', 10) || 10;
+    console.log(`PROFILE hot lines (top ${LN} lines of the top ${LF} functions by self; % of all samples)`);
+    for (const [k] of [...self].sort((a, b) => b[1] - a[1]).slice(0, LF)) {
+      const L = lines.get(k); if (!L) continue; const url = srcOf.get(k); if (!TX.has(url)) TX.set(url, text(url)); const src = TX.get(url);
+      console.log('  ' + k);
+      for (const [ln, t] of [...L].sort((a, b) => b[1] - a[1]).slice(0, LN)) console.log('    ' + (100 * t / tot).toFixed(2).padStart(6) + ' % L' + ln + '  ' + (src && src[ln - 1] ? src[ln - 1].trim().slice(0, 150) : ''));
+    }
   }
   if (has('json')) console.log(JSON.stringify(out));
 }
