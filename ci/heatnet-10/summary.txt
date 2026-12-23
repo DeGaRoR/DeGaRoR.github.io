@@ -482,12 +482,12 @@ ROUNDTRIP        line30  FAIL
     row:   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
     row:   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
     row:   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
-HOUSEWORKER      line31  PENDING
-PAVEXACT         line31  PENDING
-STRIPWORKER      line31  PENDING
-ROADLOD          line31  PENDING
-SMALLFAR         line31  PENDING
-STRIPINC         line31  PENDING
+HOUSEWORKER      line31  PENDING (line running)
+PAVEXACT         line31  PENDING (line running)
+STRIPWORKER      line31  PENDING (line running)
+ROADLOD          line31  PENDING (line running)
+SMALLFAR         line31  PENDING (line running)
+STRIPINC         line31  PENDING (line running)
 PATCHWORKER      line32  PENDING
 COMPSTEPS        line32  PENDING
 GARAGEFIRST      line32  PENDING

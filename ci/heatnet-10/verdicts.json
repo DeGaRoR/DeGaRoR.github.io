@@ -1959,32 +1959,38 @@
  {
   "id": "HOUSEWORKER",
   "line": 31,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "PAVEXACT",
   "line": 31,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "STRIPWORKER",
   "line": 31,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "ROADLOD",
   "line": 31,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "SMALLFAR",
   "line": 31,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "STRIPINC",
   "line": 31,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "PATCHWORKER",

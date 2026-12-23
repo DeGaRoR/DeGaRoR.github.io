@@ -1,0 +1,21 @@
+$ GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HOUSEWORKER,PAVEXACT,STRIPWORKER,ROADLOD,SMALLFAR,STRIPINC
+start 2026-12-23T14:52:05Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
+[run_gates] 0/6 jobs done · running HOUSEWORKER 30 s, STRIPWORKER 30 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 60 s, STRIPWORKER 60 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 90 s, STRIPWORKER 90 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 120 s, STRIPWORKER 120 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 150 s, STRIPWORKER 150 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 180 s, STRIPWORKER 180 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 210 s, STRIPWORKER 210 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 240 s, STRIPWORKER 240 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 270 s, STRIPWORKER 270 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 300 s, STRIPWORKER 300 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 330 s, STRIPWORKER 330 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 360 s, STRIPWORKER 360 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 390 s, STRIPWORKER 390 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 420 s, STRIPWORKER 420 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 450 s, STRIPWORKER 450 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 480 s, STRIPWORKER 480 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 510 s, STRIPWORKER 510 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 540 s, STRIPWORKER 540 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 571 s, STRIPWORKER 571 s
