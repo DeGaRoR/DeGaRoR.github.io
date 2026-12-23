@@ -1,14 +1,13 @@
-2026-12-23T00:03:55Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 459/507 at 00:03Z; the DMG group now) | gliders-fix5 since 23:57Z + gliders-drive1 since 00:03Z HERE (USER-ASKED; drive1: ENGPAGE has no gate id, skipped) | reds-jp5-3 since 23:59Z HERE | heat-impact-4 since 23:07Z HERE | ON HELPERS: cards-ma4 ; cards-mb4 (start refused; asked again each time a helper ends) | To * Perf Lead: pl-edit-r1 - BUSY (not queued, as the job asks) | heads-3 (* Livery, A0's order) queued HERE right after pl-aero-g1
-QUEUE PLACES: 1 gliders-fix5 / 2 reds-jp5-3 / 3 gliders-drive1 / 4 heat-impact-4 (here) / 5 heads-3 (here, after pl-aero-g1) / 6 cards-ma4 / 7 cards-mb4 (helpers) / 8 cards-a4 rerun DERIVED,OPENORDER (here, after heads-3)
+2026-12-23T00:09:04Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 459/507 at 00:09Z; the DMG group now) | gliders-fix5 since 23:57Z + gliders-drive1 since 00:03Z HERE (USER-ASKED; drive1: ENGPAGE has no gate id, skipped) | reds-jp5-3 since 23:59Z HERE | ON HELPERS: cards-ma4 ; cards-mb4 (start refused; asked again each time a helper ends) | To * Perf Lead: pl-edit-r1 - BUSY (not queued, as the job asks) | heads-3 (* Livery, A0's order) queued HERE right after pl-aero-g1
+QUEUE PLACES: 1 gliders-fix5 / 2 reds-jp5-3 / 3 gliders-drive1 (here) / 4 heads-3 (here, after pl-aero-g1) / 5 cards-ma4 / 6 cards-mb4 (helpers) / 7 cards-a4 rerun DERIVED,OPENORDER (here, after heads-3)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 152; every result is on its claude/ci-results-<id> branch)
-- thrplate-2 DONE (here; 0581d7de0 built 0757f4c44ae9): COMMITHYGIENE PASS, CREWSKIN FAIL (selftest 'edCtl moved 8 mm outboard is found out (nothing found)'), BUILT PASS; master+files: row 1 FAIL (10 out), selftest ok - branch NOT as expected
+(last 36 of 153; every result is on its claude/ci-results-<id> branch)
 - thrplate-3 DONE (here; bd1b477c2 built 0757f4c44ae9): COMMITHYGIENE PASS, CREWSKIN FAIL (selftest on edFloor 0.3 mm: moved 8 mm -> 3.6 mm out, row FAIL), BUILT PASS; master+files: row 1 FAIL (10 out), selftest ok - branch NOT as expected
 - thrplate-4 DONE (here; 0685954b4 built 0757f4c44ae9): COMMITHYGIENE/CREWSKIN/BUILT PASS (selftest edFloor 8.3 mm found); master+files row 1 FAIL (10 out), selftest ok - as expected
 - ws526-sea-1: replaced by ws526-sea-2 before start; nothing run
@@ -44,3 +43,4 @@ BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a
 - ws526-sea-2 DONE (here; run 2 at 3600 s): 6/41/25 airborne (lift-off 23.0/26.0/22.4 s), 25 lands (FLARE/ROLLOUT), 117 rejected-takeoff stuck on the hump at 3.4 m/s, 122 NO VERDICT (cut 3600 s)
 - gliders-fix4 DONE (here; e65e6a2dc built): still --hands NO break; archae cartow lift-off 11.6 s then fus beam 46 breaks at 222 m; archae winch line ~0.1 kN, no motion; ls4 cartow rejected; ls4 winch completed
 - cutout-net-1 DONE (here; 3c9903b1b built): HEATNET/COWL/COOL PASS, 0 FAIL rows; plain.md + table.md (row 1)
+- heat-impact-4 DONE (here; 9e55308ee built): heat_impact exit 0, PASS->FAIL 45 of 120, second section with the cures
