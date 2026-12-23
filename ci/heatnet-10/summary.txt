@@ -1078,7 +1078,7 @@ GENPAIRS         line74  PASS
     GATE GENPAIRS: PASS
 BUILT            line74  PASS
     GATE BUILT: PASS
-INSTANT          line75  PENDING
+INSTANT          line75  PENDING (line running)
 PARKED           line76  PENDING
 CLOUDSOFT        line0  SKIPPED-BROWSER (withheld by the runner: page_rig.js start (headless Chrome, SwiftShader))
 PHONETAP         line0  SKIPPED-BROWSER (withheld by the runner: page_rig.js start)

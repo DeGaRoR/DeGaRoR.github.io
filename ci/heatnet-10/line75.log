@@ -1,0 +1,2 @@
+$ GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
+start 2026-12-23T18:46:09Z HEAD b14221be009fb1a9b6960da115b8bd01794184bf
