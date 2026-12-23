@@ -1,0 +1,12 @@
+card           roadster isCar 1 wingOn 0 w2On 0 finOn 0 propOn 0
+join errors    0
+spec wings     [{"span":9.8,"chord":1.55,"ail":false}]
+spec tail      ["ctl","stabUp","stabDn","finMaterial","stabMaterial"]
+spec keys      bracing cabin cage controls cooling energy engines finish fuel fuselage gear meta paint prop systems tail wings
+ledger         engines 109.8, cabin 80, wings 69.6, gear 65.3, cargo 40, fuselage 36.1, fuel 36, bracing 26.8, outfit 23.2, tail 22.9, elec 17.8, vessel 5.2, paint 5, furnish 4.1, panel 2.2, avionics 0
+ledger total   544
+def.spec wing  {"span":9.8}
+def keys       beams clusters nodes params parts refs spec strips
+genCertSystem  THREW Cannot read properties of undefined (reading 'pos')
+makeSim        built; keys p v m r f beams n ctl out totalM t setNodeMass setFreight freight fuel
+exit 0

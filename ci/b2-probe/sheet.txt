@@ -1,0 +1,4 @@
+SHEET    roadster: wheelbase 3.2 m, track 1.5 / 1.5 m, wheels r 0.4 m; body 4.32 x 1.36 x 1.48 m (L x W x H)
+MASS     544.8 kg = fuselage 36.1 + engines 109.8 + gear 65.3 + cabin 80 + vessel 5.2 + fuel 36 + panel 2.2 + elec 17.8 + outfit 23.2 + furnish 4.1 + paint 5 + cargo 40 + chassis 120; CG x 1.7752 (rear axle 0.55, front 3.75), y 0.5571
+ENGINE   custom V 8-cyl 3.6 L (custom): 86 kW, 73 kW at the rear wheels
+exit 0

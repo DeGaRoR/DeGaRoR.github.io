@@ -1,0 +1,21 @@
+DONE b2-probe (* Garage, A0's CAR lane) on 422b3c87f55ea7930adf7fc316be8ff01cf4fd1d (claude/garage-car-b2-probe), built here (not committed); both outputs word for word
+
+===== roadster.txt: node tools/_b2_probe.js --key roadster
+card           roadster isCar 1 wingOn 0 w2On 0 finOn 0 propOn 0
+join errors    0
+spec wings     [{"span":9.8,"chord":1.55,"ail":false}]
+spec tail      ["ctl","stabUp","stabDn","finMaterial","stabMaterial"]
+spec keys      bracing cabin cage controls cooling energy engines finish fuel fuselage gear meta paint prop systems tail wings
+ledger         engines 109.8, cabin 80, wings 69.6, gear 65.3, cargo 40, fuselage 36.1, fuel 36, bracing 26.8, outfit 23.2, tail 22.9, elec 17.8, vessel 5.2, paint 5, furnish 4.1, panel 2.2, avionics 0
+ledger total   544
+def.spec wing  {"span":9.8}
+def keys       beams clusters nodes params parts refs spec strips
+genCertSystem  THREW Cannot read properties of undefined (reading 'pos')
+makeSim        built; keys p v m r f beams n ctl out totalM t setNodeMass setFreight freight fuel
+exit 0
+
+===== sheet.txt: node tools/car_sheet.js --key roadster --no-drive
+SHEET    roadster: wheelbase 3.2 m, track 1.5 / 1.5 m, wheels r 0.4 m; body 4.32 x 1.36 x 1.48 m (L x W x H)
+MASS     544.8 kg = fuselage 36.1 + engines 109.8 + gear 65.3 + cabin 80 + vessel 5.2 + fuel 36 + panel 2.2 + elec 17.8 + outfit 23.2 + furnish 4.1 + paint 5 + cargo 40 + chassis 120; CG x 1.7752 (rear axle 0.55, front 3.75), y 0.5571
+ENGINE   custom V 8-cyl 3.6 L (custom): 86 kW, 73 kW at the rear wheels
+exit 0
