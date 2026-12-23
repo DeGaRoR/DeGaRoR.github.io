@@ -63,10 +63,15 @@ const sidesOf = n => Array.from({ length: n }, (_, i) => ({ side: i % 2 ? 1 : -1
   const load = src => { const i = src.indexOf('function engNumbers'), j = src.indexOf('function makeLinkage'), a = i >= 0 ? i : j, b = src.indexOf("if (typeof module", j);
     return new Function(src.slice(a, b) + '\nreturn { makeLinkage, engSideLevers: typeof engSideLevers === "function" ? engSideLevers : null, engNumbers: typeof engNumbers === "function" ? engNumbers : null, engOrder: typeof engOrder === "function" ? engOrder : null };')(); };
   const N = load(now('src/core/50_model_codec.js')), B = load(base('src/core/50_model_codec.js'));
-  let bad = null;
+  let bad = null; const OPTKEYS = new Set(['wrDown', 'twFree', 'dump', 'gearEmg']);
   for (let n = 1; n <= 4; n++) { const a = N.makeLinkage(0.12, sidesOf(n)), b = B.makeLinkage(0.12);
     for (let k = 0; k < 400 && !bad; k++) { const c = { thr: rnd(), de: rnd(), da: rnd(), dr: rnd(), flap: rnd(), brake: rnd(), trim: rnd(), fuel: 3, airbrake: rnd(), eng: k % 5 ? Array.from({ length: n }, () => lev(rnd() > 0.2 ? 1 : 0, rnd())) : null };
-      const f = k % 50 ? 'step' : 'snap', x = a[f](c, 1 / 60), y = b[f](c, 1 / 60); if (JSON.stringify(x) !== JSON.stringify(y)) bad = n + ' engines, step ' + k; } }
+      const f = k % 50 ? 'step' : 'snap', x = a[f](c, 1 / 60), y = b[f](c, 1 / 60);
+      // WS-496 (cockpit options, A0 23 Dec): the option handles (water rudders, tailwheel lock, dump valve, gear emergency) are NEW
+      // keys of the linkage, read off their own ctl fields; an aeroplane without those fields reads 0. So: the base's keys to the
+      // bit, and each new key 0 here (c has none of those fields) - no drive more or less, nothing loosened
+      const xb = {}; for (const kk of Object.keys(y)) xb[kk] = x[kk]; const extra = Object.keys(x).filter(kk => !(kk in y));
+      if (JSON.stringify(xb) !== JSON.stringify(y) || extra.some(kk => x[kk] !== 0 && !(x[kk] && typeof x[kk] === 'object' && Object.values(x[kk]).every(v => v === 0))) || extra.some(kk => !OPTKEYS.has(kk))) bad = n + ' engines, step ' + k + (extra.length ? ' (new keys ' + extra.join() + ')' : ''); } }
   check(!bad, '1 the linkage: 1 to 4 engines, 400 random steps each = the base to the bit, no drive more or less', bad);
   const E = [{ side: 0 }, { side: -1 }, { side: 1 }, { side: -1 }, { side: 1 }], s = N.makeLinkage(0.12, E).snap({ thr: 0.8, eng: [lev(1, 1), lev(1, 0.5), lev(1, 1), lev(1, 0.25), lev(0, 1)] });
   check(Math.abs(s.thrR - 0.8 * 0.375) < 1e-9 && Math.abs(s.thrL - 0.4) < 1e-9 && s.thr === 0.8, '1 five engines: thrL / thrR are the throttle times their side\'s mean lever, a cut engine 0', JSON.stringify(s));
