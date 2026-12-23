@@ -1,21 +1,50 @@
-RUNNING planes-ws518-s3: S side DONE, B side running (started 23:50:19:); the S / B compare comes when B ends
+DONE planes-ws518-s3: S PASS 6 / not PASS 1; B PASS 6 / not PASS 1
 
-# S e4b558cb4, the GATE lines:
-GATE STOL: PASS
-GATE BUGBATCH: PASS
-GATE COMMITHYGIENE: PASS
-GATE COWL: PASS
-GATE JOIN: PASS
-GATE JOINPARITY: 1 FAIL
-GATE COOL: PASS
-
-# S, every FAIL row:
-FAIL no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js
-
+planes-ws518-s3 (Planes, follow-up of s2, its format): S 67d01f36b (claude/planes-ws518-4: WS-518 e4b558cb4 merged onto a0-brutus-1 5f7a51cb3, which gained CABIN-1 and the floats merge) vs B 5f7a51cb3 (as named; claude/a0-brutus-1 now reads a536267dc), each in a fresh worktree, node tools/build.js (never committed), then run_gates --only=COWL,COOL,JOIN,JOINPARITY,BUGBATCH,STOL,COMMITHYGIENE --jobs=2 --verbose. Logs whole: S_L01.log, B_L01.log, S_build.log, B_build.log, run.log.
 HEADCHECK git rev-parse HEAD = 67d01f36b5d5335d3de212a8b7eea4c646b744fc = the job's ref 67d01f36b5d5335d3de212a8b7eea4c646b744fc
+MASTERFETCH origin/master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (2026-12-23T23:40:51Z)
 === CMD 2026-12-23T23:40:51Z: O=$PWD/ci/planes-ws518-s3; mkdir -p $O; echo "RUNNING planes-ws518-s3 (started $(date -u +%T)): S 67d01f36b then B 5f7a51cb3, each built, never committed" > $O/summary.txt; cd flyDiy; echo "LINE 1/2 start $(date -u +%T): S 67d01f36b (claude/planes-ws518-4: WS-518 merged onto a0-brutus-1 5f7a51cb3) in its own fresh worktree, from flyDiy/: node tools/build.js (never committed), then node tools/run_gates.js --only=COWL,COOL,JOIN,JOINPARITY,BUGBATCH,STOL,COMMITHYGIENE --jobs=2 --verbose (--verbose added so each gate's block is whole in the log)"; node tools/build.js > $O/S_build.log 2>&1; echo "S build exit $?"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates.js --only=COWL,COOL,JOIN,JOINPARITY,BUGBATCH,STOL,COMMITHYGIENE --jobs=2 --verbose > $O/S_L01.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/S_L01.log | cut -c1-80; echo "LINE 1 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"
 LINE 1/2 start 23:40:51: S 67d01f36b (claude/planes-ws518-4: WS-518 merged onto a0-brutus-1 5f7a51cb3) in its own fresh worktree, from flyDiy/: node tools/build.js (never committed), then node tools/run_gates.js --only=COWL,COOL,JOIN,JOINPARITY,BUGBATCH,STOL,COMMITHYGIENE --jobs=2 --verbose (--verbose added so each gate's block is whole in the log)
 S build exit 0
 LINE 1 exit 1 | memory kills 0
 === CMD 2026-12-23T23:50:19Z: O=$PWD/ci/planes-ws518-s3; echo "LINE 2/2 start $(date -u +%T): B 5f7a51cb3 (as the job names it; claude/a0-brutus-1 now reads a536267dc) in its own fresh worktree, built (never committed), the same command (B_L01.log)"; git worktree add -q --detach /workspace/wt-ws518s3-b 5f7a51cb39d17959d4c0aaecebe8565dee05bc3b && cd /workspace/wt-ws518s3-b/flyDiy && { echo "B HEAD $(git rev-parse HEAD)"; node tools/build.js > $O/B_build.log 2>&1; echo "B build exit $?"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates.js --only=COWL,COOL,JOIN,JOINPARITY,BUGBATCH,STOL,COMMITHYGIENE --jobs=2 --verbose > $O/B_L01.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/B_L01.log | cut -c1-80; }; cd /; git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-ws518s3-b; echo "LINE 2 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"
 LINE 2/2 start 23:50:19: B 5f7a51cb3 (as the job names it; claude/a0-brutus-1 now reads a536267dc) in its own fresh worktree, built (never committed), the same command (B_L01.log)
+B HEAD 5f7a51cb39d17959d4c0aaecebe8565dee05bc3b
+B build exit 0
+LINE 2 exit 1 | memory kills 0
+
+
+# S-ONLY REDS FIRST (red or no verdict on S, PASS on B):
+  none
+
+# S-only FAIL rows, in any gate (rows red on S that B does not have, timings ignored):
+  none
+
+# per gate, S 67d01f36b vs B 5f7a51cb3:
+  gate            S                                          B                                         
+  COWL            PASS                                       PASS                                      
+  COOL            PASS                                       PASS                                      
+  JOIN            PASS                                       PASS                                      
+  JOINPARITY      1 FAIL                                     1 FAIL                                    
+  BUGBATCH        PASS                                       PASS                                      
+  STOL            PASS                                       PASS                                      
+  COMMITHYGIENE   PASS                                       PASS                                      
+
+# every line that differs between S and B, by gate (its own block; a line counts as the same when only its times in s / ms differ; S only = on S not on B):
+  COWL: 6 lines S only, 2 lines B only
+    S only: ok   the original tool is available to compare against  /workspace/wt-job-planes-ws518-s3/flyDiy/tools/_cowl_orig.html
+    S only: ok   every parameter of the original survived the port  104 original, 251 now
+    S only: ok   WS-518: no chin-scoop row moves or resizes the side pair (20 rows each moved)
+    S only: ok   WS-518: no side-pair row moves or resizes the chin scoop (17 rows each moved)
+    S only: ok   WS-518: every side-pair row moves the pair itself  dead:
+    S only: ok   WS-518: the pair off draws nothing and adds no opening  0:0.0000000
+    B only: ok   the original tool is available to compare against  /workspace/wt-ws518s3-b/flyDiy/tools/_cowl_orig.html
+    B only: ok   every parameter of the original survived the port  104 original, 230 now
+  COOL: no line differs (111 lines S, 111 B)
+  JOIN: no line differs (298 lines S, 298 B)
+  JOINPARITY: no line differs (49 lines S, 49 B)
+  BUGBATCH: no line differs (77 lines S, 77 B)
+  STOL: no line differs (184 lines S, 184 B)
+  COMMITHYGIENE: 1 lines S only, 1 lines B only
+    S only: note: 341 commit(s) since origin/master (merge-base 9bc7a13a5)
+    B only: note: 333 commit(s) since origin/master (merge-base 9bc7a13a5)

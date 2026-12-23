@@ -14,3 +14,14 @@ LINE 1 exit 1 | memory kills 0
 === CMD exit=0 2026-12-23T23:50:19Z
 === CMD 2026-12-23T23:50:19Z: O=$PWD/ci/planes-ws518-s3; echo "LINE 2/2 start $(date -u +%T): B 5f7a51cb3 (as the job names it; claude/a0-brutus-1 now reads a536267dc) in its own fresh worktree, built (never committed), the same command (B_L01.log)"; git worktree add -q --detach /workspace/wt-ws518s3-b 5f7a51cb39d17959d4c0aaecebe8565dee05bc3b && cd /workspace/wt-ws518s3-b/flyDiy && { echo "B HEAD $(git rev-parse HEAD)"; node tools/build.js > $O/B_build.log 2>&1; echo "B build exit $?"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates.js --only=COWL,COOL,JOIN,JOINPARITY,BUGBATCH,STOL,COMMITHYGIENE --jobs=2 --verbose > $O/B_L01.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/B_L01.log | cut -c1-80; }; cd /; git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-ws518s3-b; echo "LINE 2 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"
 LINE 2/2 start 23:50:19: B 5f7a51cb3 (as the job names it; claude/a0-brutus-1 now reads a536267dc) in its own fresh worktree, built (never committed), the same command (B_L01.log)
+B HEAD 5f7a51cb39d17959d4c0aaecebe8565dee05bc3b
+B build exit 0
+GATE STOL: PASS
+GATE BUGBATCH: PASS
+GATE COMMITHYGIENE: PASS
+GATE COWL: PASS
+GATE JOIN: PASS
+GATE JOINPARITY: 1 FAIL
+GATE COOL: PASS
+LINE 2 exit 1 | memory kills 0
+=== CMD exit=0 2026-12-23T23:59:54Z
