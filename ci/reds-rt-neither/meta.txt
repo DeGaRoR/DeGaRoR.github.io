@@ -1,0 +1,6 @@
+ref a7ab1a200df822da4cba2cb1513171e047babe46 (worktree, HEAD checked); the script moved it to a97a80985d2789ecd49b5af6e7c3c7a39b8c32f3 + the 4 files from 7dae9881e (uncommitted); built here, never committed; the script restored flyDiy/ and cleaned it.
+cmd (worktree root): cp ci/reds-rt/var.sh /tmp/claude-0/s/877877209957/scratchpad/rt_scripts/var_neither.sh && OUT=ci/reds-rt-neither VAR=neither bash /tmp/claude-0/s/877877209957/scratchpad/rt_scripts/var_neither.sh   (the job's /tmp/var.sh moved to the scratchpad)
+HEAD a7ab1a200df822da4cba2cb1513171e047babe46
+start 2026-12-23T03:33:12Z
+exit 0 end 2026-12-23T04:23:14Z
+nproc 4, node v22.24.0; the box also ran planes-cabin-1-a4 part 2 (--jobs=2)
