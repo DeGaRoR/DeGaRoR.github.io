@@ -1,0 +1,10 @@
+=== EDBUGS ===
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
+
+──────── summary ────────
+EDBUGS    PASS     2.5 s
+total              2.5 s
+
+BATTERY: PASS
+(exit 0, 01:52:03)

@@ -1,0 +1,5 @@
+job: pl-labdrag-g1
+A: b4de4bfacd07cba12e66abfd519f39ce9538f7b9
+B: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+node: v22.24.0
+end: 2026-12-23T01:58:21Z
