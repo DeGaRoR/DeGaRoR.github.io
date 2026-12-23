@@ -49,11 +49,13 @@ const GEN_KVISC = 0.845;
 // the surface's own finish - a smooth composite skin 0.0035, a riveted or fabric one 0.007). Taken where it is the
 // LARGER of the two, phased in between arLo and arHi so no slider meets a step: at or below arLo (6) every wing is
 // Raymer's, to the bit; a fabric or metal wing's two laws cross at 7.9, so it is Raymer's to there.
-function genOswald(AR, strut, tipE, matCd0) {
+function genOswald(AR, strut, tipE, matCd0, laminar) {
   let e = 1.78 * (1 - 0.045 * CORE_MATH.pow(AR, 0.68)) - 0.64;
   const SP = GEN_DRAG.span;
   if (SP && AR > SP.arLo) {
-    const kv = matCd0 != null && matCd0 <= SP.smoothCd0 ? SP.kvSmooth : SP.kv;
+    // (GLIDERS WS-558: a laminar section carries its own profile growth with lift - its bucket, 30_solver polar - so kv is not
+    //  counted twice: its span efficiency is the planform's alone, eInv)
+    const kv = laminar ? 0 : matCd0 != null && matCd0 <= SP.smoothCd0 ? SP.kvSmooth : SP.kv;
     const e2 = 1 / (1 / SP.eInv + Math.PI * AR * kv);
     if (e2 > e) e += Math.min(1, (AR - SP.arLo) / (SP.arHi - SP.arLo)) * (e2 - e);
   }
@@ -73,7 +75,7 @@ function genPolar(naca, AR, strut, matCd0, clmaxK, sweepDeg, tipE, laminar) {
   // free way to move the CG.
   const cosL = CORE_MATH.cos((sweepDeg || 0) * Math.PI / 180);
   const a0 = 2 * Math.PI * GEN_KVISC * (1 + 0.77 * t) * cosL;
-  const eAR = Math.PI * genOswald(AR, strut, tipE, matCd0) * AR;
+  const eAR = Math.PI * genOswald(AR, strut, tipE, matCd0, laminar) * AR;
   const a3d = 1 / (1 / a0 + 1 / eAR);
   const Cl0 = a3d * (-aL0);
   const ClMax = (1.38 + 5.0 * m + 1.2 * (t - 0.12)) * clmaxK * cosL;
