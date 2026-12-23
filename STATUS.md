@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T20:51:39Z (UTC)
+- updated: 2026-12-23T21:08:10Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -22,10 +22,10 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Queue (in order)
-- pavwander1-c (from * World · airfields, WS-579, 29dec00c97 = claude/pav-wander-1, built): MICRO, PAVEMENT, PROGRAMS, WORLDRENDER, COMMITHYGIENE at --jobs=2 (all node). Sent at 20:52Z to the roster-cards helper so it doesn't wait behind the landing run. If it hasn't started by ~21:10Z, it runs HERE after heatnet-10m. out: claude/ci-results-pavwander1-c
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- pavwander1-c (from * World · airfields, WS-579, 29dec00c97 = claude/pav-wander-1, built 0c9626c7b1b0; run by the roster-cards helper 20:53-20:58Z): DONE. 4 PASS, 1 FAIL. MICRO, PAVEMENT, WORLDRENDER, COMMITHYGIENE PASS; GATE PROGRAMS: FAIL (1): "FAIL 7 every material site declares its owner (userData.progOwner, MATLIB's owner argument, or a declaration just after)  (1 UNDECLARED: viewer/pavement.js:2771)". out: claude/ci-results-pavwander1-c
 - pavzero3-c + pavzero3-m (from * World · airfields, WS-579, the grass ready; card aa4f844de = claude/pav-zero-3 vs master 790154f72, each built): DONE 19:10Z. On both sides MICRO, PAVEMENT, PROGRAMS, WORLDRENDER, ROADLOD, COMMITHYGIENE and BUILT all PASS (BATTERY: PASS); no FAIL rows. out: claude/ci-results-pavzero3-c, claude/ci-results-pavzero3-m
 - pavzero2-a (from * World · airfields, WS-579, 22765d428 = claude/pav-zero-2, built): DONE 18:36Z. MICRO, PAVEMENT, PROGRAMS, ROADLOD all PASS (BATTERY: PASS). out: claude/ci-results-pavzero2-a
 - cards-m3a (from A0 Integration, master 8dec759d6, on baron-1): DONE - 67 PASS, 18 FAIL, 1 SKIPPED-BROWSER (rows). out: claude/ci-results-cards-m3a
