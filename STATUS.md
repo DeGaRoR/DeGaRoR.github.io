@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: busy
-- updated: 2026-12-23T01:20:42Z (UTC)
+- state: idle - queue empty, waiting for jobs
+- updated: 2026-12-23T01:49:42Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ws546-1 (from * Pilot; 115f506e9 build + 4 runs)
-- last progress: 01:20Z reds-pod3b-2 FINISHED (3 PASS); ws546-1 run 2/4
+- running job: none
+- last progress: 01:49Z ws546-1 FINISHED
 - queue: empty
 
 ## Finished jobs
@@ -43,6 +43,7 @@
 - reds-ws189-4ab (from * A0 REDS; B = 7edf76140 built 802c6935bd9c, A = 579fb232f as committed; 11 gates each side): B 3 PASS 11 FAIL, A 3 PASS 11 FAIL. OBSTACLE: B PASS, A FAIL (the wall row cured on B). Only B-only red: DMGLOOK 'cub trunk-0 ... worst plan 4.36 ms' (A 0.86 ms) = a WALL-CLOCK 2 ms limit, measured while reds-ws189-k300 ran beside it; the rest of that row is identical (W8_NOTE_DMGLOOK.txt). Every other red is the same on A and B. out: claude/ci-results-reds-ws189-4ab @ f4b32195d1ea
 - reds-pod3b-1 (from * A0 REDS; 3f41ebb31 podfloats.sh on REF 7187fb26c; builds + blesses exit 0): END 0. floats: committed c3cf46f1:181090 eacab22e:9943 | as is eb71960f:180770 7bf6359a:9942 | o540 at 176 kg c3cf46f1:181090 eacab22e:9943 (= committed). cub, jodel, c172, twinf, metal the same in all three. out: claude/ci-results-reds-pod3b-1 @ 4f5e85b78638
 - reds-pod3b-2 (from * A0 REDS; 3f5fe96cd = 3b 7187fb26c + POD re-pin, built files as committed): 3 PASS, 0 FAIL - POD, COMMITHYGIENE, BUILT. out: claude/ci-results-reds-pod3b-2 @ 0db292d288da
+- ws546-1 (from * Pilot; 115f506e9 built, 4 _p_ws546.js runs): every run exit 0, outcome completed, 0 go-arounds (rufus w1 6 deg, rufus w1 9 deg, cub HOME 3 deg, c172 HOME 4 deg); the txt and csv files whole (runs_summary.txt). out: claude/ci-results-ws546-1 @ ec17f5ff284a
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
