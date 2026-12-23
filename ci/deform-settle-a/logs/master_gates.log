@@ -1,0 +1,566 @@
+[run_gates] 0/14 jobs done · running DMGWALL 30 s
+[run_gates] 0/14 jobs done · running DMGWALL 60 s
+[run_gates] 0/14 jobs done · running DMGWALL 90 s
+[run_gates] 0/14 jobs done · running DMGWALL 120 s
+[run_gates] 0/14 jobs done · running DMGWALL 150 s
+[run_gates] 0/14 jobs done · running DMGWALL 180 s
+[run_gates] 0/14 jobs done · running DMGWALL 210 s
+[run_gates] 0/14 jobs done · running DMGWALL 240 s
+[run_gates] 0/14 jobs done · running DMGWALL 270 s
+[run_gates] 0/14 jobs done · running DMGWALL 300 s
+[run_gates] 0/14 jobs done · running DMGWALL 330 s
+[run_gates] 0/14 jobs done · running DMGWALL 360 s
+[run_gates] 0/14 jobs done · running DMGWALL 390 s
+[run_gates] 0/14 jobs done · running DMGWALL 420 s
+[run_gates] 0/14 jobs done · running DMGWALL 450 s
+[run_gates] 0/14 jobs done · running DMGWALL 480 s
+[run_gates] 0/14 jobs done · running DMGWALL 510 s
+[run_gates] 0/14 jobs done · running DMGWALL 541 s
+[run_gates] 1/14 jobs done · running DMGLOOK 1 s
+[run_gates] 1/14 jobs done · running DMGLOOK 31 s
+[run_gates] 2/14 jobs done · running DMGFABRIC 16 s
+[run_gates] 2/14 jobs done · running DMGFABRIC 46 s
+[run_gates] 2/14 jobs done · running DMGFABRIC 77 s
+[run_gates] 3/14 jobs done · running DMGCOMPOSITE 23 s
+[run_gates] 3/14 jobs done · running DMGCOMPOSITE 53 s
+[run_gates] 3/14 jobs done · running DMGCOMPOSITE 83 s
+[run_gates] 3/14 jobs done · running DMGCOMPOSITE 113 s
+[run_gates] 4/14 jobs done · running CABINFAR 16 s
+[run_gates] 4/14 jobs done · running CABINFAR 46 s
+[run_gates] 4/14 jobs done · running CABINFAR 76 s
+[run_gates] 4/14 jobs done · running CABINFAR 106 s
+[run_gates] 4/14 jobs done · running CABINFAR 136 s
+[run_gates] 4/14 jobs done · running CABINFAR 166 s
+[run_gates] 4/14 jobs done · running CABINFAR 196 s
+[run_gates] 4/14 jobs done · running CABINFAR 226 s
+[run_gates] 4/14 jobs done · running CABINFAR 256 s
+[run_gates] 4/14 jobs done · running CABINFAR 286 s
+[run_gates] 4/14 jobs done · running CABINFAR 316 s
+[run_gates] 4/14 jobs done · running CABINFAR 346 s
+[run_gates] 4/14 jobs done · running CABINFAR 376 s
+[run_gates] 4/14 jobs done · running CABINFAR 406 s
+[run_gates] 4/14 jobs done · running CABINFAR 436 s
+[run_gates] 4/14 jobs done · running CABINFAR 466 s
+[run_gates] 4/14 jobs done · running CABINFAR 496 s
+[run_gates] 4/14 jobs done · running CABINFAR 526 s
+[run_gates] 4/14 jobs done · running CABINFAR 556 s
+[run_gates] 4/14 jobs done · running CABINFAR 586 s
+[run_gates] 4/14 jobs done · running CABINFAR 617 s
+[run_gates] 4/14 jobs done · running CABINFAR 647 s
+[run_gates] 4/14 jobs done · running CABINFAR 677 s
+[run_gates] 4/14 jobs done · running CABINFAR 707 s
+[run_gates] 4/14 jobs done · running CABINFAR 737 s
+[run_gates] 4/14 jobs done · running CABINFAR 767 s
+[run_gates] 4/14 jobs done · running CABINFAR 797 s
+[run_gates] 4/14 jobs done · running CABINFAR 827 s
+[run_gates] 4/14 jobs done · running CABINFAR 857 s
+[run_gates] 4/14 jobs done · running CABINFAR 887 s
+[run_gates] 4/14 jobs done · running CABINFAR 917 s
+[run_gates] 4/14 jobs done · running CABINFAR 947 s
+[run_gates] 4/14 jobs done · running CABINFAR 977 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 7 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 37 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 67 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 97 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 127 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 157 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 187 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 217 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 248 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 278 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 308 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 338 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 368 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 398 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 428 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 458 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 488 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 518 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 548 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 578 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 608 s
+[run_gates] 5/14 jobs done · running TREECRASH/0 638 s
+[run_gates] 6/14 jobs done · running TREECRASH/1 20 s
+[run_gates] 6/14 jobs done · running TREECRASH/1 50 s
+[run_gates] 6/14 jobs done · running TREECRASH/1 80 s
+[run_gates] 6/14 jobs done · running TREECRASH/1 110 s
+[run_gates] 6/14 jobs done · running TREECRASH/1 140 s
+[run_gates] 6/14 jobs done · running TREECRASH/1 170 s
+[run_gates] 6/14 jobs done · running TREECRASH/1 200 s
+[run_gates] 6/14 jobs done · running TREECRASH/1 230 s
+[run_gates] 6/14 jobs done · running TREECRASH/1 260 s
+[run_gates] 6/14 jobs done · running TREECRASH/1 290 s
+[run_gates] 6/14 jobs done · running TREECRASH/1 320 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 12 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 42 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 72 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 102 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 132 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 162 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 193 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 223 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 253 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 283 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 313 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 343 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 373 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 403 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 433 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 463 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 493 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 523 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 553 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 583 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 613 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 643 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 673 s
+[run_gates] 7/14 jobs done · running TREECRASH/2 703 s
+=== TREECRASH ===
+--- shard 0/3 (648.3 s) ---
+        (the ensembles: 158 s)
+  24/24 checks
+GATE TREECRASH: PASS
+--- shard 1/3 (337.5 s) ---
+(201 s, 6 of 18 build parts of 2 builds [shard 1/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
+Jodel (a 59 s, c 200 s, b 51 s):
+1. the table
+  ok    502 members, every one with a section and a GEN_CRASH material (wood, tubeFabric)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.64 (wing, tension)); at 5.7 g HELD, 0 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 0.95 (wing, tension)
+  ok    a flown pull from 49 m/s to the limit (the wing's load 3.96 W; the CG then reading 2.25 g): nothing yields; the worst member 0.63 (gear, tension)
+  ok    a drop at 2.18 m/s (7.15 ft/s, FAR 23.473): 1.84 g, nothing yields; the worst member 0.64 (gear, compression)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 2.19 g, nothing yields; the worst member 0.84 (gear, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.23 g at the most): nothing yields; the worst member 0.17 (gear, tension)
+3. a taxi into a trunk, a wingtip brush
+  ok    taxied at 3 m/s into a trunk: a dent (the nose crushed 16 cm, its spinner; 0 members set, 0 of the nose broken, 0 J), no crash; the spinner took it - the blades never met the trunk, the engine idling; back 0.15 m from where it stopped
+  ok    a wingtip into a trunk at walking pace (1.4 m/s): touched (3966 contacts), 0 members set, no crash
+4. a flight into a trunk at 30 m/s
+  ok    the centreline: CRASHED (a fus member broke at 1.30 s), 137 members broken (74 of the wing), 12.2 kJ of plastic work, 33.00 g; finite; the kinetic energy at most 100.0 % of the impact's
+  ok    the wing 2.5 m out: CRASHED (a wing member broke at 1.35 s), 59 members broken (50 of the wing), 4.5 kJ of plastic work, 4.73 g; finite; the kinetic energy at most 100.0 % of the impact's
+5. reset heals
+  ok    after a crash, reset() and the same taxi: the fresh sim's bits (8c00a2d72071 / 8c00a2d72071)
+twin floatplane (a 46 s, c 201 s, b 39 s):
+1. the table
+  ok    500 members, every one with a section and a GEN_CRASH material (tubeFabric, wood)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.56 (wing, compression)); at 5.7 g HELD, 0 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 0.83 (wing, compression)
+  ok    a flown pull from 43 m/s to the limit (the wing's load 3.84 W; the CG then reading 2.85 g): nothing yields; the worst member 0.70 (tail, compression)
+  ok    a drop at 2.13 m/s (7.00 ft/s, FAR 23.473): 1.67 g, nothing yields; the worst member 0.26 (gear, compression)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.86 g, nothing yields; the worst member 0.37 (wing, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.44 g at the most): nothing yields; the worst member 0.25 (tail, compression)
+   (a floatplane: the trunk runs are the land builds')
+6. the water - twin floatplane
+  ok    a float nose-in (90 km/h, 5 m/s, 20 deg): the worst member 1.26 (gear, tension); 0 set, 1 broken, 4.96 g, CRASHED (a gear member broke); the damage follows the beams' own loads
+  ok    SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the worst member 21.55 (gear, tension); 100 set {"fus":35,"wing":49,"tail":14,"gear":2}, 104 broken, 25.28 g, CRASHED (broke up: the fuselage parted (TPB off the core)) - must yield, break and crash; the damage follows the beams' own loads
+7. the 30 m/s crash as an ensemble of 16 (the start nudged by up to 0.001 m; a regression = the distribution moves, Mann-Whitney p < 0.01)
+  ok    Cub, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 54 [51-56], pieces 4 [3-4], work 13.6 [13.5-13.9], mountOff 0/16, cowlOff 0/16 (kJ for the work)
+  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
+  ok    metal Cessna, 30 m/s trunk, the centreline: every member crashed, a wing member broken, finite, the energy bounded - broken 145 [117-164], pieces 10 [8-12], work 71.9 [42.2-90.6], mountOff 15/16, cowlOff 15/16 (kJ for the work)
+  FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
+        (the ensembles: 136 s)
+  21/23 checks
+GATE TREECRASH: FAIL
+[stderr]
+SHARD 1/3: 8 of 24 heavy jobs
+(exit code 1)
+--- shard 2/3 (719.5 s) ---
+(551 s, 6 of 18 build parts of 2 builds [shard 2/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
+metal Cessna (a 53 s, c 228 s, b 62 s):
+1. the table
+  ok    495 members, every one with a section and a GEN_CRASH material (alloy, tubeFabric)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 1.00 (wing, tension)); at 5.7 g HELD — over yield, 32 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.48 (wing, tension)
+  ok    a flown pull from 69 m/s to the limit (the wing's load 4.15 W; the CG then reading 1.59 g): nothing yields; the worst member 0.94 (tail, compression)
+  ok    a drop at 2.56 m/s (8.41 ft/s, FAR 23.473): 2.13 g, nothing yields; the worst member 0.71 (gear, compression)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 2.33 g, nothing yields; the worst member 0.85 (gear, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.21 g at the most): nothing yields; the worst member 0.25 (gear, compression)
+3. a taxi into a trunk, a wingtip brush
+  ok    taxied at 3 m/s into a trunk: a dent (the nose crushed 30 cm, its prop; 0 members set, 0 of the nose broken, 0 J), no crash; the prop struck, the engine stopped; back 0.01 m from where it stopped
+  ok    a wingtip into a trunk at walking pace (1.4 m/s): touched (38463 contacts), 0 members set, no crash
+4. a flight into a trunk at 30 m/s
+  ok    the centreline: CRASHED (a gear member broke at 1.23 s), 117 members broken (38 of the wing), 39.2 kJ of plastic work, 29.06 g; finite; the kinetic energy at most 100.0 % of the impact's
+  ok    the wing 2.5 m out: CRASHED (a gear member broke at 1.23 s), 35 members broken (20 of the wing), 19.4 kJ of plastic work, 7.18 g; finite; the kinetic energy at most 100.0 % of the impact's
+5. reset heals
+  ok    after a crash, reset() and the same taxi: the fresh sim's bits (3360c48b5918 / 3360c48b5918)
+Super Petrel (a 138 s, c 551 s, b 150 s):
+1. the table
+  ok    845 members, every one with a section and a GEN_CRASH material (carbon, tubeFabric)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+  ok    a flown pull from 53 m/s to the limit (the wing's load 3.84 W; the CG then reading 3.02 g): nothing yields; the worst member 0.86 (wing, compression)
+  ok    a drop at 2.27 m/s (7.46 ft/s, FAR 23.473): 1.56 g, nothing yields; the worst member 0.18 (fus, tension)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.67 g, nothing yields; the worst member 0.34 (wing, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.20 g at the most): nothing yields; the worst member 0.41 (tail, compression)
+3. a taxi into a trunk, a wingtip brush
+  ok    taxied at 3 m/s into a trunk: a dent (the nose crushed 0 cm, its null; 2 members set, 0 of the nose broken, 17 J), no crash; the spinner took it - the blades never met the trunk, the engine idling; back 0.63 m from where it stopped
+  ok    a wingtip into a trunk at walking pace (1.4 m/s): touched (130829 contacts), 0 members set, no crash
+4. a flight into a trunk at 30 m/s
+  ok    the centreline: CRASHED (a gear member broke at 1.28 s), 388 members broken (111 of the wing), 40.5 kJ of plastic work, 16.47 g; finite; the kinetic energy at most 100.0 % of the impact's
+  ok    the wing 2.5 m out: CRASHED (a wing member broke at 1.33 s), 233 members broken (162 of the wing), 3.4 kJ of plastic work, 7.53 g; finite; the kinetic energy at most 100.0 % of the impact's
+5. reset heals
+  ok    after a crash, reset() and the same taxi: the fresh sim's bits (6c6e8ec17527 / 6c6e8ec17527)
+7. the 30 m/s crash as an ensemble of 16 (the start nudged by up to 0.001 m; a regression = the distribution moves, Mann-Whitney p < 0.01)
+  ok    Jodel, 30 m/s trunk, the centreline: every member crashed, a wing member broken, finite, the energy bounded - broken 151 [142-159], pieces 8 [7-9], work 16.4 [10.9-19.6], mountOff 16/16, cowlOff 16/16 (kJ for the work)
+  ok    jodel/trunk0 against the reference: broken p 0.317, pieces p 0.465, work p 0.611, mountOff p 1.000, cowlOff p 1.000
+  ok    metal Cessna, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 64 [36-105], pieces 5 [4-8], work 20.1 [7.8-36.0], mountOff 0/16, cowlOff 0/16 (kJ for the work)
+  ok    metal/trunk25 against the reference: broken p 0.428, pieces p 0.224, work p 0.638, mountOff p 1.000, cowlOff p 1.000
+        (the ensembles: 168 s)
+  25/26 checks
+GATE TREECRASH: FAIL
+[stderr]
+SHARD 2/3: 8 of 24 heavy jobs
+(exit code 1)
+[run_gates] 8/14 jobs done · running DMGSETTLE 13 s
+[run_gates] 8/14 jobs done · running DMGSETTLE 44 s
+[run_gates] 8/14 jobs done · running DMGSETTLE 74 s
+[run_gates] 9/14 jobs done · running DMGSKIN 6 s
+[run_gates] 9/14 jobs done · running DMGSKIN 36 s
+[run_gates] 9/14 jobs done · running DMGSKIN 66 s
+=== DMGSKIN ===
+  ok    app.js: the skin's break path (38 calls) runs only through brkGen / brkCage, each returning at once unless the damage state holds a broken member
+  160/160 checks
+GATE DMGSKIN: PASS
+=== DMGSETTLE ===
+(98 s; X 1 cm over / 6 under, Y 2 cm over / 25 under, debris 2 cm)
+Cub:
+  a trunk at 30 m/s, the centreline: 80 broken, 2 pieces at 15 s
+    piece CORE (96 nodes, 469.5 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.9 cm (MNTBR) - covering -39.0 cm (firewall), anything drawn -58.4 cm (cdfe3e7:cowl), fastest node 0.275 m/s
+    piece #92 (1 nodes, 7.8 kg; AXLEL): lowest node 0.0 cm (AXLEL) - covering - cm (null), anything drawn - cm (null), fastest node 0 m/s
+  ok    cub trunk-0: the crash flown finite
+  ok    cub trunk-0: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    cub trunk-0: every detached piece's lowest node on the ground ( cm; within +1 / -6)
+  ok    cub trunk-0: every detached piece's covering ON the ground, not over it ( cm; within +2 / -25)
+  ok    cub trunk-0: no island rides a loose piece (0): each went as a body
+  ok    cub trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  a trunk at 30 m/s, the wing 2.5 m out: 12 broken, 2 pieces at 15 s
+    piece CORE (93 nodes, 456.7 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -3.8 cm (WF) - covering -12.9 cm (c7d8792), anything drawn -12.9 cm (c7d8792:wing), fastest node 0.003 m/s
+    piece #48 (4 nodes, 20.6 kg; WF,WR): lowest node -0.1 cm (WF) - covering -26.5 cm (c8b95a2), anything drawn -26.5 cm (c8b95a2:wing), fastest node 0 m/s
+  ok    cub trunk-2.5: the crash flown finite
+  ok    cub trunk-2.5: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    cub trunk-2.5: every detached piece's lowest node on the ground (-0.1 cm; within +1 / -6)
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  ok    cub trunk-2.5: no island rides a loose piece (0): each went as a body
+  ok    cub trunk-2.5: every scrap at rest, held, its drawing on the ground ( cm)
+  stand-in wheel+leg (31 points): 20/20 at rest, 20 held, its lowest drawn point -1.0..0.0 cm, the last asleep at 4.73 s
+  ok    cub wheel+leg: every drop at rest, held, on the ground
+  stand-in eng+prop (12 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 4.44 s
+  ok    cub eng+prop: every drop at rest, held, on the ground
+  stand-in cowl (26 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.2 s
+  ok    cub cowl: every drop at rest, held, on the ground
+  stand-in spinner (25 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.99 s
+  ok    cub spinner: every drop at rest, held, on the ground
+  stand-in pane (18 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.6 s
+  ok    cub pane: every drop at rest, held, on the ground
+Jodel:
+  a trunk at 30 m/s, the centreline: 32 broken, 2 pieces at 15 s
+    piece CORE (102 nodes, 464.1 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.4 cm (TW) - covering 32.0 cm (body), anything drawn 12.2 cm (woodFrame), fastest node 0.164 m/s
+    piece #97 (13 nodes, 5.6 kg; FIN,VF,VR,VX): lowest node -0.0 cm (VX) - covering -3.7 cm (c9aa4b0), anything drawn -4.1 cm (c9aa2ab:hinge), fastest node 0 m/s
+  ok    jodel trunk-0: the crash flown finite
+  ok    jodel trunk-0: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    jodel trunk-0: every detached piece's lowest node on the ground (-0.0 cm; within +1 / -6)
+  ok    jodel trunk-0: every detached piece's covering ON the ground, not over it (-3.7 cm; within +2 / -25)
+  ok    jodel trunk-0: no island rides a loose piece (0): each went as a body
+  ok    jodel trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  a trunk at 30 m/s, the wing 2.5 m out: 17 broken, 2 pieces at 15 s
+    piece CORE (102 nodes, 464.1 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.3 cm (TW) - covering 32.1 cm (body), anything drawn 30.7 cm (cb9c2cc:access), fastest node 0.445 m/s
+    piece #97 (13 nodes, 5.6 kg; FIN,VF,VR,VX): lowest node -0.0 cm (VX) - covering -3.7 cm (c9aa4b0), anything drawn -4.2 cm (c9aa2ab:hinge), fastest node 0 m/s
+  ok    jodel trunk-2.5: the crash flown finite
+  ok    jodel trunk-2.5: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    jodel trunk-2.5: every detached piece's lowest node on the ground (-0.0 cm; within +1 / -6)
+  ok    jodel trunk-2.5: every detached piece's covering ON the ground, not over it (-3.7 cm; within +2 / -25)
+  ok    jodel trunk-2.5: no island rides a loose piece (0): each went as a body
+  ok    jodel trunk-2.5: every scrap at rest, held, its drawing on the ground ( cm)
+  stand-in wheel+leg (29 points): 20/20 at rest, 20 held, its lowest drawn point -0.8..0.0 cm, the last asleep at 6.39 s
+  ok    jodel wheel+leg: every drop at rest, held, on the ground
+  stand-in eng+prop (12 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.94 s
+  ok    jodel eng+prop: every drop at rest, held, on the ground
+  stand-in cowl (26 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.2 s
+  ok    jodel cowl: every drop at rest, held, on the ground
+  stand-in spinner (25 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.99 s
+  ok    jodel spinner: every drop at rest, held, on the ground
+  stand-in pane (18 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.6 s
+  ok    jodel pane: every drop at rest, held, on the ground
+metal Cessna:
+  a trunk at 30 m/s, the centreline: 105 broken, 5 pieces at 15 s
+    piece CORE (54 nodes, 979.9 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.8 cm (ENGL) - covering -49.1 cm (pillarCabin), anything drawn -49.1 cm (pillarCabin), fastest node 0.297 m/s
+    piece #12 (44 nodes, 56.4 kg; S3BL,S3BR,S3TL,S3TR,S4BL,S4BR): lowest node -0.2 cm (TPB) - covering -45.0 cm (taper), anything drawn -54.0 cm (cc8ccd2:access), fastest node 0.001 m/s
+    piece #97 (17 nodes, 8.9 kg; FIN,VF,VR,VX): lowest node -0.1 cm (VX) - covering -4.0 cm (c8b95a2), anything drawn -4.0 cm (c8b95a2:fin), fastest node 0 m/s
+    piece #115 (1 nodes, 13.6 kg; AXLER): lowest node 0.0 cm (AXLER) - covering - cm (null), anything drawn - cm (null), fastest node 0 m/s
+    piece #116 (1 nodes, 10.6 kg; TW): lowest node 0.0 cm (TW) - covering - cm (null), anything drawn - cm (null), fastest node 0 m/s
+  ok    metal trunk-0: the crash flown finite
+  ok    metal trunk-0: every detached piece still at 15 s (fastest 0.001 m/s)
+  ok    metal trunk-0: every detached piece's lowest node on the ground (-0.2, -0.1 cm; within +1 / -6)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+  ok    metal trunk-0: no island rides a loose piece (0): each went as a body
+  ok    metal trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  a trunk at 30 m/s, the wing 2.5 m out: 33 broken, 2 pieces at 15 s
+    piece CORE (56 nodes, 1004.1 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -1.8 cm (MNTTL) - covering -12.6 cm (c8b95a2), anything drawn -12.6 cm (c8b95a2:wing), fastest node 0.106 m/s
+    piece #12 (61 nodes, 65.4 kg; S3BL,S3BR,S3TL,S3TR,S4BL,S4BR): lowest node -0.4 cm (TPB) - covering -8.2 cm (c8b95a2), anything drawn -8.2 cm (c8b95a2:stab), fastest node 0.08 m/s
+  ok    metal trunk-2.5: the crash flown finite
+  FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+  ok    metal trunk-2.5: every detached piece's lowest node on the ground (-0.4 cm; within +1 / -6)
+  ok    metal trunk-2.5: every detached piece's covering ON the ground, not over it (-8.2 cm; within +2 / -25)
+  ok    metal trunk-2.5: no island rides a loose piece (0): each went as a body
+  ok    metal trunk-2.5: every scrap at rest, held, its drawing on the ground ( cm)
+  stand-in wheel+leg (29 points): 20/20 at rest, 20 held, its lowest drawn point -0.9..0.0 cm, the last asleep at 6.68 s
+  ok    metal wheel+leg: every drop at rest, held, on the ground
+  stand-in eng+prop (12 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.94 s
+  ok    metal eng+prop: every drop at rest, held, on the ground
+  stand-in cowl (26 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.2 s
+  ok    metal cowl: every drop at rest, held, on the ground
+  stand-in spinner (25 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.99 s
+  ok    metal spinner: every drop at rest, held, on the ground
+  stand-in pane (18 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.6 s
+  ok    metal pane: every drop at rest, held, on the ground
+51 checks, 3 failed
+GATE DMGSETTLE: FAIL
+(exit code 1)
+[run_gates] 10/14 jobs done · running DMGSKINGPU 5 s
+[run_gates] 10/14 jobs done · running DMGSKINGPU 35 s
+[run_gates] 10/14 jobs done · running DMGSKINGPU 65 s
+=== DMGSKINGPU ===
+  ok    TF-BOUND: three's last ARRAY_BUFFER a drawer's own: no feedback draw writes a buffer bound elsewhere, and three's binding is given back - [{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true}]
+  58/58 checks
+GATE DMGSKINGPU: PASS
+[run_gates] 11/14 jobs done · running DMGWRECK 9 s
+[run_gates] 11/14 jobs done · running DMGWRECK 39 s
+[run_gates] 11/14 jobs done · running DMGWRECK 69 s
+[run_gates] 11/14 jobs done · running DMGWRECK 99 s
+=== DMGWRECK ===
+  ok    app.js: the wreck path (debris, the strike's drawing, the cockpit rule) only through wreckFrame, returning at once unless the damage state holds damage or an engine has seized
+  153/153 checks
+GATE DMGWRECK: PASS
+=== DMGWALL ===
+cub
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 101.5 [84.5-114.6], pieces 5.5 [5-6]; past 1 mm median 0.000 %, p90 0.274 %, worst 0.323 %; member 0: base 42.22 %, worst leak 0 m
+  ok    cub trunk-0: every member broke something (8/8)
+  ok    cub trunk-0: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.274 %)
+  ok    cub trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    cub trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    cub trunk-0: no compact part triangle past 1 % in any member
+  ok    cub trunk-0: every drawn position finite in every member
+  ok    cub trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    cub trunk-0: places past 8 slots, the median 0.589 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 42.5 [40.7-44], pieces 4 [3-4]; past 1 mm median 0.052 %, p90 0.054 %, worst 0.054 %; member 0: base 19.78 %, worst leak 0.0025 m
+  ok    cub trunk-2.5: every member broke something (8/8)
+  ok    cub trunk-2.5: the wall out past 1 mm, the ensemble's median 0.052 % <= 2 % (p90 0.054 %)
+  ok    cub trunk-2.5: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    cub trunk-2.5: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    cub trunk-2.5: no compact part triangle past 1 % in any member
+  ok    cub trunk-2.5: every drawn position finite in every member
+  ok    cub trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    cub trunk-2.5: places past 8 slots, the median 0.589 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 24 broken, 4 pieces; leak base 0.01 % (worst 0.0029 m) -> 0.001 % (worst 0.0022 m, past 5 cm 0); rigid past 1 % base 407242 -> 0; torn w/o damage base 49 -> 27, w/o strain 365 -> 297; bind 350 ms, over 8 300/50905
+  ok    cub noseover: the wall out past 1 mm 0.001 % <= 2 % (the base 0.01 %)
+  ok    cub noseover: past 1 cm 0 of 1674998 (<= 0.1 %)
+  ok    cub noseover: past 5 cm 0 of 1674998
+  ok    cub noseover: no compact part triangle past 1 % (5266586 triangle-frames)
+  ok    cub noseover: every drawn position finite
+  NOTE  cub noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: fabric (worst per class {"rigid":"1.37 (0.099 m / 0.072 m, group c9aa2ab, never torn)","fabric":"1.598 (0.025 m / 0.016 m, group c39c46a)","wall":"1.024 (0.014 m / 0.014 m, group scloth liner)","tube":"1.148 (0.749 m / 0.652 m, group stube struct, never torn)","keep":"1.07 (0.013 m / 0.012 m, group sdashFace panel)"})
+  ok    cub noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    cub noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.199, 2963889 triangle-frames)
+  ok    cub noseover: places past 8 slots 300 <= 2 %
+  nosein: 51 broken, 6 pieces; leak base 19.78 % (worst 13.7151 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 1447632 -> 0; torn w/o damage base 8 -> 20, w/o strain 3807 -> 1729; bind 263 ms, over 8 300/50905
+  ok    cub nosein: the wall out past 1 mm 0.000 % <= 2 % (the base 19.78 %)
+  ok    cub nosein: past 1 cm 0 of 6425 (<= 0.1 %)
+  ok    cub nosein: past 5 cm 0 of 6425
+  ok    cub nosein: no compact part triangle past 1 % (4209746 triangle-frames)
+  ok    cub nosein: every drawn position finite
+  NOTE  cub nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"4.133 (0.049 m / 0.012 m, group cb9c2cc, never torn)","held":"1.472 (0.05 m / 0.034 m, group sceilingLoop rail)","fabric":"1.888 (0.02 m / 0.011 m, group swaistband rail)","tube":"1.111 (0.025 m / 0.023 m, group stube struct, never torn)","wall":"1.01 (0.011 m / 0.011 m, group scloth liner)","keep":"1.335 (0.039 m / 0.029 m, group sdash pad)"})
+  ok    cub nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    cub nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 2252876 triangle-frames)
+  ok    cub nosein: places past 8 slots 300 <= 2 %
+
+jodel
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 141.5 [136.2-148.5], pieces 8 [7.7-8.3]; past 1 mm median 0.000 %, p90 0.000 %, worst 0.000 %; member 0: base 10.47 %, worst leak 0 m
+  ok    jodel trunk-0: every member broke something (8/8)
+  ok    jodel trunk-0: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.000 %)
+  ok    jodel trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    jodel trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    jodel trunk-0: no compact part triangle past 1 % in any member
+  ok    jodel trunk-0: every drawn position finite in every member
+  ok    jodel trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    jodel trunk-0: places past 8 slots, the median 0.000 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 79 [63.9-90.19999999999999], pieces 4 [4-5.3]; past 1 mm median 0.000 %, p90 0.000 %, worst 0.000 %; member 0: base 0.00 %, worst leak 0 m
+  ok    jodel trunk-2.5: every member broke something (8/8)
+  ok    jodel trunk-2.5: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.000 %)
+  ok    jodel trunk-2.5: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    jodel trunk-2.5: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    jodel trunk-2.5: no compact part triangle past 1 % in any member
+  ok    jodel trunk-2.5: every drawn position finite in every member
+  ok    jodel trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    jodel trunk-2.5: places past 8 slots, the median 0.000 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 17 broken, 4 pieces; leak base 0.00 % (worst 0.0012 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 40026 -> 0; torn w/o damage base 0 -> 0, w/o strain 0 -> 0; bind 342 ms, over 8 0/47017
+  ok    jodel noseover: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    jodel noseover: past 1 cm 0 of 426216 (<= 0.1 %)
+  ok    jodel noseover: past 5 cm 0 of 426216
+  ok    jodel noseover: no compact part triangle past 1 % (5233186 triangle-frames)
+  ok    jodel noseover: every drawn position finite
+  ok    jodel noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: none (worst per class {"rigid":"1.042 (0.017 m / 0.016 m, group c3b3d3eY, never torn)","sheet":"1.019 (0.055 m / 0.054 m, group spillarPassenger pillar, never torn)","wall":"1.013 (0.085 m / 0.084 m, group sfireSeal bead)","tube":"1.074 (0.04 m / 0.037 m, group swoodFrame struct, never torn)","keep":"1.006 (0.02 m / 0.02 m, group sdashFace panel)"})
+  ok    jodel noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    jodel noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.197, 1878580 triangle-frames)
+  ok    jodel noseover: places past 8 slots 0 <= 2 %
+  nosein: 148 broken, 9 pieces; leak base 0.73 % (worst 17.9858 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 876123 -> 0; torn w/o damage base 15 -> 0, w/o strain 2058 -> 412; bind 406 ms, over 8 0/47017
+  ok    jodel nosein: the wall out past 1 mm 0.000 % <= 2 % (the base 0.73 %)
+  ok    jodel nosein: past 1 cm 0 of 6413 (<= 0.1 %)
+  ok    jodel nosein: past 5 cm 0 of 6413
+  ok    jodel nosein: no compact part triangle past 1 % (4155254 triangle-frames)
+  ok    jodel nosein: every drawn position finite
+  NOTE  jodel nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: sheet (worst per class {"rigid":"1.581 (0.018 m / 0.012 m, group cdfe3e7, never torn)","held":"1.256 (0.077 m / 0.061 m, group c8b95a2, never torn)","sheet":"1.705 (0.035 m / 0.021 m, group c8b95a2, never torn)","wall":"1.105 (0.013 m / 0.012 m, group splywood liner)","tube":"1.318 (0.016 m / 0.012 m, group swoodFrame struct, never torn)","keep":"1.087 (0.012 m / 0.011 m, group sdashFace panel)"})
+  ok    jodel nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    jodel nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 1330991 triangle-frames)
+  ok    jodel nosein: places past 8 slots 0 <= 2 %
+
+metal
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 145.5 [115.2-170.1], pieces 10 [9-13]; past 1 mm median 0.091 %, p90 1.865 %, worst 4.804 %; member 0: base 1.43 %, worst leak 0 m
+  ok    metal trunk-0: every member broke something (8/8)
+  ok    metal trunk-0: the wall out past 1 mm, the ensemble's median 0.091 % <= 2 % (p90 1.865 %)
+  ok    metal trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.011 %)
+  ok    metal trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    metal trunk-0: no compact part triangle past 1 % in any member
+  ok    metal trunk-0: every drawn position finite in every member
+  ok    metal trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 0.000)
+  ok    metal trunk-0: places past 8 slots, the median 1.294 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 63.5 [35-97.99999999999999], pieces 5.5 [4-7.3]; past 1 mm median 0.631 %, p90 4.656 %, worst 4.888 %; member 0: base 0.29 %, worst leak 0 m
+  ok    metal trunk-2.5: every member broke something (8/8)
+  ok    metal trunk-2.5: the wall out past 1 mm, the ensemble's median 0.631 % <= 2 % (p90 4.656 %)
+  ok    metal trunk-2.5: past 1 cm, the median 0.006 % <= 0.1 % (p90 0.157 %)
+  ok    metal trunk-2.5: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    metal trunk-2.5: no compact part triangle past 1 % in any member
+  ok    metal trunk-2.5: every drawn position finite in every member
+  ok    metal trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 0.000)
+  ok    metal trunk-2.5: places past 8 slots, the median 1.294 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 15 broken, 4 pieces; leak base 0.00 % (worst 0.0028 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 114742 -> 0; torn w/o damage base 0 -> 0, w/o strain 8 -> 0; bind 563 ms, over 8 853/65902
+  ok    metal noseover: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    metal noseover: past 1 cm 0 of 2009502 (<= 0.1 %)
+  ok    metal noseover: past 5 cm 0 of 2009502
+  ok    metal noseover: no compact part triangle past 1 % (5278500 triangle-frames)
+  ok    metal noseover: every drawn position finite
+  ok    metal noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: none (worst per class {"rigid":"1.026 (0.011 m / 0.01 m, group c9aa2ab, never torn)","sheet":"1.039 (0.017 m / 0.016 m, group c39c46a, never torn)","wall":"1.006 (0.017 m / 0.017 m, group stoele liner)","keep":"1.013 (0.014 m / 0.014 m, group sdash pad)"})
+  ok    metal noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    metal noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    metal noseover: places past 8 slots 853 <= 2 %
+  nosein: 129 broken, 7 pieces; leak base 0.66 % (worst 0.7339 m) -> 15.257 % (worst 0.0443 m, past 5 cm 0); rigid past 1 % base 1330770 -> 0; torn w/o damage base 10 -> 0, w/o strain 5925 -> 1862; bind 487 ms, over 8 853/65902
+  FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+  FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+  ok    metal nosein: past 5 cm 0 of 839366
+  ok    metal nosein: no compact part triangle past 1 % (4088250 triangle-frames)
+  ok    metal nosein: every drawn position finite
+  NOTE  metal nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"14.091 (0.144 m / 0.01 m, group c9aa2ab, never torn)","sheet":"3.162 (0.033 m / 0.01 m, group saluminium struct, never torn)","held":"1.27 (0.022 m / 0.018 m, group c3f8fc0, never torn)","wall":"1.211 (0.014 m / 0.011 m, group sjoint bead)","keep":"1.755 (0.021 m / 0.012 m, group sdash pad)"})
+  ok    metal nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    metal nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    metal nosein: places past 8 slots 853 <= 2 %
+
+floats
+  nosein-water: 94 broken, 4 pieces; leak base 2.76 % (worst 0.2393 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 754138 -> 0; torn w/o damage base 20 -> 0, w/o strain 7442 -> 2213; bind 767 ms, over 8 952/63854
+  ok    floats nosein-water: the wall out past 1 mm 0.000 % <= 2 % (the base 2.76 %)
+  ok    floats nosein-water: past 1 cm 0 of 946135 (<= 0.1 %)
+  ok    floats nosein-water: past 5 cm 0 of 946135
+  ok    floats nosein-water: no compact part triangle past 1 % (2562672 triangle-frames)
+  ok    floats nosein-water: every drawn position finite
+  NOTE  floats nosein-water: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"8.578 (0.088 m / 0.01 m, group cb9c2cc, never torn)","sheet":"2.853 (0.03 m / 0.01 m, group saluminium struct, never torn)","held":"1.891 (0.02 m / 0.01 m, group saluminium struct, never torn)","wall":"1.456 (0.044 m / 0.03 m, group stoele liner)","keep":"1.319 (0.054 m / 0.041 m, group sdash pad)"})
+  ok    floats nosein-water: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    floats nosein-water: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    floats nosein-water: places past 8 slots 952 <= 2 %
+
+twinFloats
+  nosein-water: 91 broken, 7 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 4880015 -> 0; torn w/o damage base 0 -> 0, w/o strain 1862 -> 1076; bind 147 ms, over 8 0/38050
+  ok    twinFloats nosein-water: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    twinFloats nosein-water: past 1 cm 0 of 0 (<= 0.1 %)
+  ok    twinFloats nosein-water: past 5 cm 0 of 0
+  ok    twinFloats nosein-water: no compact part triangle past 1 % (7731360 triangle-frames)
+  ok    twinFloats nosein-water: every drawn position finite
+  NOTE  twinFloats nosein-water: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"13.4 (0.157 m / 0.012 m, group c9aa2ab, never torn)","held":"1.645 (0.047 m / 0.028 m, group c8b95a2)","fabric":"1.526 (0.028 m / 0.018 m, group c8b95a2)","tube":"1.346 (0.014 m / 0.01 m, group stube struct, never torn)"})
+  ok    twinFloats nosein-water: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    twinFloats nosein-water: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 582694 triangle-frames)
+  ok    twinFloats nosein-water: places past 8 slots 0 <= 2 %
+
+112 checks, 2 failed, 569 s
+GATE DMGWALL: FAIL
+(exit code 1)
+=== DMGLOOK ===
+PASS cub trunk-0 (9 s, broken 66, 219 event frames, slots 10 max 10) a. off = master: 0 record-events differ
+PASS cub trunk-0 (9 s, broken 66, 219 event frames, slots 10 max 10) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS cub trunk-0 (9 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.76 ms over 26 events (measure 3.3 ms once); stations {"whole":3,"unparted":6,"station":57}
+PASS cub trunk-0 (9 s, broken 66, 219 event frames, slots 10 max 10) d. the pose: 1 slots @82, 10 slots @191, 10 slots @300 - modes {"crack1":4,"stub3":2,"stub1":15}
+PASS cub trunk-2.5 (6 s, broken 10, 219 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS cub trunk-2.5 (6 s, broken 10, 219 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+FAIL cub trunk-2.5 (6 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 6.59 ms over 7 events (measure 2.6 ms once); stations {"whole":2,"unparted":2,"station":6}
+PASS cub trunk-2.5 (6 s, broken 10, 219 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS cub noseover (7 s, broken 18, 299 event frames, slots 1 max 1) a. off = master: 0 record-events differ
+PASS cub noseover (7 s, broken 18, 299 event frames, slots 1 max 1) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS cub noseover (7 s, broken 18, 299 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.09 ms over 7 events (measure 3.2 ms once); stations {"whole":9,"unparted":0,"station":9}
+PASS cub noseover (7 s, broken 18, 299 event frames, slots 1 max 1) d. the pose: 1 slots @78, 1 slots @219, 1 slots @360 - modes {"stub1":3}
+PASS cub taxi (4 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+PASS jodel trunk-0 (9 s, broken 26, 222 event frames, slots 1 max 1) a. off = master: 0 record-events differ
+PASS jodel trunk-0 (9 s, broken 26, 222 event frames, slots 1 max 1) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS jodel trunk-0 (9 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.78 ms over 4 events (measure 1.4 ms once); stations {"whole":16,"unparted":6,"station":4}
+PASS jodel trunk-0 (9 s, broken 26, 222 event frames, slots 1 max 1) d. the pose: 1 slots @81, 1 slots @191, 1 slots @300 - modes {"stub3":3}
+PASS jodel trunk-2.5 (7 s, broken 17, 219 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS jodel trunk-2.5 (7 s, broken 17, 219 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS jodel trunk-2.5 (7 s, broken 17, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.20 ms over 2 events (measure 0.9 ms once); stations {"whole":16,"unparted":0,"station":1}
+PASS jodel trunk-2.5 (7 s, broken 17, 219 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS jodel noseover (9 s, broken 5, 301 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS jodel noseover (9 s, broken 5, 301 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS jodel noseover (9 s, broken 5, 301 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.08 ms over 1 events (measure 0.4 ms once); stations {"whole":4,"unparted":0,"station":1}
+PASS jodel noseover (9 s, broken 5, 301 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS jodel taxi (6 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+PASS metal trunk-0 (13 s, broken 91, 223 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS metal trunk-0 (13 s, broken 91, 223 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS metal trunk-0 (13 s, broken 91, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.76 ms over 19 events (measure 0.4 ms once); stations {"whole":34,"unparted":18,"station":39}
+PASS metal trunk-0 (13 s, broken 91, 223 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS metal trunk-2.5 (9 s, broken 27, 220 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS metal trunk-2.5 (9 s, broken 27, 220 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS metal trunk-2.5 (9 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.24 ms over 9 events (measure 0.6 ms once); stations {"whole":10,"unparted":4,"station":13}
+PASS metal trunk-2.5 (9 s, broken 27, 220 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS metal noseover (10 s, broken 11, 305 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS metal noseover (10 s, broken 11, 305 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS metal noseover (10 s, broken 11, 305 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.24 ms over 2 events (measure 0.1 ms once); stations {"whole":9,"unparted":0,"station":2}
+PASS metal noseover (10 s, broken 11, 305 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS metal taxi (6 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+(45 s)
+GATE DMGLOOK: FAIL
+(exit code 1)
+=== DMGFABRIC ===
+  ok    a tear is a payload of its own (3)
+  48/48 checks
+GATE DMGFABRIC: PASS
+=== DMGCOMPOSITE ===
+  REPORT  trunk25: 149 broken, 0.7 kJ of member work, steel set 4, CRASHED (a wing member broke), back 0.00 m
+13/13 checks, 127 s
+GATE DMGCOMPOSITE: PASS
+[run_gates] 12/14 jobs done · running DMGSCUFF 13 s
+[run_gates] 12/14 jobs done · running DMGSCUFF 43 s
+=== DMGSCUFF ===
+  ok    the solver records the slide only behind DMG_ON (3 call sites)
+(116/116 checks, 67 s)
+GATE DMGSCUFF: PASS
+=== CABINFAR ===
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+ok   C15 one of the cards at least has door handles to find
+GATE CABINFAR: PASS
+=== MEDIA ===
+  4872 references from 112 manifests, 4872 files in media/ · index.html 20.74 MiB, 6.99 MiB gzipped (budget 7), +3.7 KB over d04930a7 (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 21752012 B (21242.2 KB, 7160.5 KB gzipped) · the career core career_core.965f04ea.js 686.5 KB (218.0 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed
+GATE MEDIA: PASS
+
+──────── summary ────────
+TREECRASH FAIL   719.5 s  [3 shards]
+DMGSKIN   PASS    90.8 s
+DMGSETTLE FAIL    97.8 s
+DMGSKINGPU PASS    86.5 s
+DMGWRECK  PASS   115.6 s
+DMGWALL   FAIL   569.1 s
+DMGLOOK   FAIL    45.0 s
+DMGFABRIC PASS    83.7 s
+DMGCOMPOSITE PASS   126.9 s
+DMGSCUFF  PASS    67.0 s
+CABINFAR  PASS   999.6 s
+MEDIA     PASS     3.7 s
+total           3005.2 s
+wall            3991.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

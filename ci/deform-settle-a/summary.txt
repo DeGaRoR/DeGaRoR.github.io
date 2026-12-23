@@ -1,1 +1,36 @@
-RUNNING (partial log)
+DONE deform-settle-a (Deform): CARD claude/deform-settle-wip b718b8661 (built here, uncommitted) vs MASTER 8dec759d6. 12 gates on each side (--jobs=2) + tools/_dmg_settle_check.js --out settle_<side>.json. WORKER-10, node only.
+Card side 23:50Z-00:53Z. Master side run 1 started 00:53Z and was LOST at 4/14 when this container was reclaimed at 01:24Z (my mistake: I ended my turn while it ran). Master side re-run in the same worktree 01:27Z-02:36Z (logs/master_gates_run1_LOST.log is the stub of run 1).
+SKIPPED-BROWSER on both sides: DMGGLASS, DMGDETERMINISM.
+
+GATE           card   master
+TREECRASH/0    PASS   PASS
+TREECRASH/1    FAIL   FAIL
+TREECRASH/2    FAIL   FAIL
+DMGSKIN        PASS   PASS
+DMGSETTLE      FAIL   FAIL
+DMGSKINGPU     PASS   PASS
+DMGWRECK       PASS   PASS
+DMGWALL        FAIL   FAIL
+DMGLOOK        FAIL   FAIL   (wall-clock rows, see below)
+DMGFABRIC      PASS   PASS
+DMGCOMPOSITE   PASS   PASS
+DMGSCUFF       PASS   PASS
+CABINFAR       PASS   PASS
+MEDIA          PASS   PASS
+totals: card 9 PASS (counting TREECRASH's 3 shards) / 5 FAIL / 0 NO VERDICT; master the same. Verdict for verdict, the two sides are identical.
+
+FAIL ROWS ON ONE SIDE ONLY (word for word; matched with times masked):
+ card only:
+  DMGWALL:   FAIL  metal nosein: past 1 cm 3362 of 803946 (<= 0.1 %)
+  DMGWALL:   FAIL  metal nosein: the wall out past 1 mm 16.956 % <= 2 % (the base 5.60 %)
+     (the same two rows fail on master with other numbers: past 1 cm 5662 of 839366; the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %). So the metal nose-in fails DMGWALL on both sides; only the figures differ.)
+  DMGLOOK: FAIL cub trunk-0 (10 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 3.44 ms over 26 events (measure 2.4 ms once); stations {"whole":3,"unparted":6,"station":57}
+  DMGLOOK: FAIL metal trunk-2.5 (10 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 7.28 ms over 9 events (measure 0.1 ms once); stations {"whole":10,"unparted":4,"station":13}
+ master only:
+  DMGLOOK: FAIL cub trunk-2.5 (6 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 6.59 ms over 7 events (measure 2.6 ms once); stations {"whole":2,"unparted":2,"station":6}
+  DMGSETTLE:   FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+ FLAGGED: the three DMGLOOK rows are WALL-CLOCK rows. Every counted item reads bad 0, and the line's only number over its 2 ms is the worst plan's milliseconds on this shared 4-core box. They are not read as reds either way.
+FAIL rows on BOTH sides: DMGSETTLE cub trunk-2.5 covering -26.5 cm; DMGSETTLE metal trunk-2.5 "every detached piece still at 15 s (fastest 0.080 m/s)"; TREECRASH cub/trunk25 and metal/trunk0 against the reference; TREECRASH "the load test (the certificate): nothing yields to its 3.8 g limit ... at 5.7 g BROKE UP, 6 members".
+=> the card's only change in reds: it CLEARS master's DMGSETTLE "metal trunk-0 covering ON the ground (-45.0, -4.0 cm)". It adds no non-timing red.
+
+_dmg_settle_check.js (logs/settle_card.json, logs/settle_master.json): card 51 checks, 2 failed (cub trunk-2.5 covering -26.5 cm; metal trunk-2.5 still moving at 0.080 m/s); master 51 checks, 3 failed (the same two + metal trunk-0 covering -45.0, -4.0 cm).
