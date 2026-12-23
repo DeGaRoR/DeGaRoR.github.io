@@ -15,7 +15,7 @@
 //   1. ORDER: the v2 layout loses no screen and no control the v1 layout of the same card placed (a screen 1000, a
 //      control 100, a dial 10: the user's priority), and no control at all on these cards
 //   2. SIDES (a side-by-side cabin): the flight group's middle is on the pilot's side of the panel (on a glass panel the
-//      PFD is the flight group: the dials are its standbys, wherever they fit), the engine group's on the passenger's; a glass pair's PFD nearer the pilot's line than its MFD; a navigator on the passenger's side
+//      PFD is the flight group: the dials are its standbys, wherever they fit), the engine group's on the passenger's; a glass pair's PFD nearer the pilot's line than its MFD; a navigator in front of the pilot (the 25 Oct ruling, GATE GPSFACE)
 //   3. CONTROLS LOW: the switches sit lower than the dials, on average, and every switch in the plate's lower half
 //      unless the plate is a single short band (under 0.16 m)
 //   4. FLAPS IN REACH: the flap switch within V2.reach of the pilot's line, never past the middle of a two-seat panel
@@ -119,7 +119,7 @@ function judge(name, v1, v2, G) {
     if (pfd && mfd) bad(Math.abs(pfd.cx - info.xP) <= Math.abs(mfd.cx - info.xP) + 1e-9, 'the PFD nearer the pilot\'s line than the MFD');
     const asked = (o.screens || []).find(S => S.k === 'gps');
     if (pfd && asked && (asked.kind === 'panel' || asked.kind === 'portable') && !pfd.coaming && !pfd.side)
-      bad(sP * pfd.cx < 0.05, 'the navigator on the passenger\'s side of the middle (x ' + pfd.cx.toFixed(3) + ')');
+      bad(Math.abs(pfd.cx - info.xP) <= 0.0026, 'the navigator in front of the pilot, on the pilot\'s line (x ' + pfd.cx.toFixed(3) + ', pilot at ' + info.xP.toFixed(3) + ')');
   } else if (tD.length) bad(Math.abs(mean(tD.map(d => d.cx)) - info.xP) < 0.12, 'the flight group in front of the pilot');
   // 3. CONTROLS LOW
   const sws = L.switches || [];

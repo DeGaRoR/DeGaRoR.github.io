@@ -629,8 +629,8 @@ function placeExtras(A, o, L) {
 // like the DC3, arrange in clusters rather than spanning the whole width. A pilot cluster and a co pilot cluster."
 // Plan: D:/Dev/flydiy-notes/plans/DASH-EDITOR-2026-12-23.md, Part A. Only a fit with `layoutV: 2` comes here.
 //   1. THE SCREENS: a PFD on the pilot's line as high as it fits; the pair's MFD beside it toward the middle (on a
-//      wide board: the co-pilot cluster's line); a NAVIGATOR (portable / panel GPS) on the co-pilot side next to the
-//      middle (it is navigation); a single 10 in display put before the passenger on his line.
+//      wide board: the co-pilot cluster's line); a NAVIGATOR (portable / panel GPS) on the pilot's line too (the 25 Oct
+//      ruling, GATE GPSFACE; A0 23 Dec); a single 10 in display put before the passenger on his line.
 //   2. THE CONTROLS, in small groups, each placed on its own as LOW as it fits near its anchor (they need not share a
 //      height): POWER (key, master, alt, avionics) the pilot's outboard side; OUTSIDE LIGHTS under the pilot; the
 //      INSIDE DIMMERS in the middle; the FLAP switch in the pilot's right hand's reach (V2.reach of his line, never
@@ -724,12 +724,13 @@ function layoutV2Pass(A, o, zoneK) {
   // ---- 1. THE SCREENS ----------------------------------------------------------------------------------------------
   const lostScreens = [];
   for (const S of (Array.isArray(o.screens) ? o.screens : [])) {
-    const w = +S.w, h = +S.h, nav = S.kind === 'portable' || S.kind === 'panel';
+    const w = +S.w, h = +S.h;
     const pfd = screens.find(q => q.k === 'gps');
     let xt = xP, zn = wide ? ZONE.pilot : null;
     if (S.k === 'gps2') { xt = wide ? xCo : pfd ? pfd.cx - sP * (pfd.w / 2 + GAP + w / 2) : 0; zn = wide ? ZONE.copilot : null; }
     else if (S.line === 'copilot') { xt = twoSeat ? xCo : -xP; zn = wide ? ZONE.copilot : null; }
-    else if (nav) { xt = twoSeat ? (wide ? xCo : -sP * (w / 2 + 0.02)) : xP - sP * 0.22; zn = ZONE.copilot; }
+    // (a NAVIGATOR - portable / panel - stands in front of the pilot like any GPS: the 25 Oct ruling "GPS placement is in
+    //  front of the pilot" (GATE GPSFACE's F rows) prevails over the plan's defaulted Q2, A0 23 Dec; the user is asked)
     let best = null;
     for (let cx = -xLim + w / 2; cx <= xLim - w / 2 + 1e-9; cx += 0.005)
       for (let cy = yTop - h / 2; cy - h / 2 >= yBot - 1e-9; cy -= 0.005) {
@@ -888,11 +889,10 @@ function layoutV2Pass(A, o, zoneK) {
   const GROUP = { asi: 't', alt: 't', turn: 't', dg: 't', vsi: 't', ai: 't', aiE: 't', gmeter: 't', clock: 't',
                   tacho: 'eng', fuel: 'eng', oilP: 'eng', oilT: 'eng', volts: 'eng', hobbs: 'eng',
                   com: 'radio', xpdr: 'radio', nav: 'radio' };
-  const navScreen = screens.find(q => q.k === 'gps' && (Array.isArray(o.screens) ? o.screens : []).some(S => S.k === 'gps' && (S.kind === 'portable' || S.kind === 'panel')));
   const ANCHOR = {
     t: xP,
     eng: twoSeat ? (wide ? xCo : -sP * 0.15) : xP - sP * 0.25,
-    radio: navScreen ? navScreen.cx : twoSeat ? (wide ? xCo : -sP * 0.30) : xP - sP * 0.40,
+    radio: twoSeat ? (wide ? xCo : -sP * 0.30) : xP - sP * 0.40,
   };
   const ZG = { t: ZONE.pilot, eng: ZONE.copilot, radio: ZONE.copilot };
   const order = (tDone ? [] : [aiKey, 'asi', 'alt', 'turn', 'dg', 'vsi'].filter(k => !dials.some(d => d.k === k))).concat(['gmeter', 'clock'])
