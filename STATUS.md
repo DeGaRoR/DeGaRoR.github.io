@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T22:22:47Z (UTC)
+- updated: 2026-12-23T23:13:46Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: wxm3-c + m (World, landing) HERE + heatnet-h1f-1-b B29 HERE; 7c runs h1f-1 B15..
-- last progress: 22:22Z wxm3 started
+- running job: wxprobe-c / wxre3-c / wxre3-m (World) HERE one after the other; heatnet-h1f-1-b paused (B29 to rerun after); 7c runs h1f-1 first half
+- last progress: 23:13Z wxm3-c/m DONE
 - queue: 
 
 ## With helpers / alongside
@@ -15,7 +15,7 @@
 - WORKER-7f session_01RorUqFjAsdcDqrL3Qw17i4: free (heatnet-10 DONE 19:15Z)
 - heatnet-h1f-1 (* Engines · heat -> WORKER-7c directly, claude/engines-heat-h1f-wip 397e84bb5, full node battery + master reds): STARTED on WORKER-7c (GO 13:18Z) (browser/timing withheld); out claude/ci-results-heatnet-h1f-1
 - heatnet-h1f-1 SPLIT 21:23Z: 7c batches 14-28 (asked to stop after 28), WORKER-7 batches 29-44 HERE since 21:32Z (out claude/ci-results-heatnet-h1f-1-b); 7c alone ETA was ~19 h. Narrowing = the owner's call (* Engines · heat)
-- wxm3-c + m (* World · airfields, WS-549 weather menu, card 3f9e86ede built / master 9bc7a13a5; 11 gates --jobs=1): HERE since 22:22Z, beside heatnet-h1f-1-b B29; outs claude/ci-results-wxm3-c / -m
+- wxprobe-c, wxre3-c, wxre3-m (* World · airfields, WS-549, DMGPAGEW/HOUSEWORKER/GPSFACE, one after the other, alone): HERE since 23:13Z
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
@@ -81,6 +81,7 @@
 - planes-cabin-r3 (* Planes, URGENT; HERE 20:17Z-21:08Z): DONE pushed claude/planes-cabin-1-3w = d280d4197 (the two baselines only); card 6/8 PASS, STOL red = b1bf1f6a8's (ws553) 3 build rows, REALBAND red: camelm (known) + NEW dc3r mtow.sm (not in --only); out claude/ci-results-planes-cabin-r3
 - planes-cabin-r2 (* Planes): STOPPED at step 4 on the owner's CHANGE (batch moved), 1-2w never pushed; logs claude/ci-results-planes-cabin-r2
 - planes-cabin-r4 (* Planes, URGENT; HERE 21:13Z-21:21Z): DONE pushed claude/planes-cabin-1-3x = c5afbff00 (realband_baseline.json only; dc3r mtow.sm 7.39453 -> 6.25998); REALBAND FAIL camelm only; COMMITHYGIENE PASS; out claude/ci-results-planes-cabin-r4
+- wxm3-c + m (* World · airfields, WS-549; HERE 22:22Z-23:12Z): DONE card 11/11 PASS (WXMENU new); master 10/10 PASS (CLOUD by a rerun alone after 2 rows lost to an OOM kill beside heatnet-h1f-1-b, which was stopped); outs claude/ci-results-wxm3-c / -m
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
