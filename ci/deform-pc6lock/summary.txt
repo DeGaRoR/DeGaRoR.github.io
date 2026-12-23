@@ -1,4 +1,19 @@
-PART deform-pc6lock (1)-(3), the gates (4) to follow: PC-6 unconv 29 -> 0; moved builds builds/candidates/pc6_drafting_2026-11-11.json, tools/fixtures/test_copies/pc6_skis.json (both with a sprung twOleo; 29 -> 0 each); others identical yes (98 of 98 readable others); gates F-only red: pending
+DONE deform-pc6lock: PC-6 unconv 29 -> 0; moved builds builds/candidates/pc6_drafting_2026-11-11.json, tools/fixtures/test_copies/pc6_skis.json (both sprung twOleo); others identical yes (98 of 98 read; 1 missing on both refs: builds/cessna172r_floats_2026-11-08.json, named by plane_lists row 52); gates F-only red none (DMGCERTCOST red in the battery on one time row, 43.5 s vs its 42 s ceiling; alone on F: GATE DMGCERTCOST: PASS, 27.0 s)
+
+(4) GATES. F (bfcb7deb4), from flyDiy/: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=<the 41 ids in gates/ids.txt> > gates/f_run.log. Run 2026-12-23T12:29:33Z -> 16:52:22Z, exit 1, with nothing else on the machine.
+ (The first attempt, from 10:02Z, was stopped at 4/43 jobs on WORKER-4's order for deform-archtie: f_run_stopped.log, no verdicts.)
+ Verdicts from each gate's own GATE line: PASS 28; FAIL 12 (STOL, DMGCERTCOST, DMGCLUSTERS, DMGSETTLE, DMGPAGEW, DMGWALL, DMGDAMP, DMGTYRE, DMGSCAR, DMGDETERMINISM, REALBAND, POD); NO VERDICT 1: DMGGEAR.
+ DMGGEAR printed "[spawn error] ETIMEDOUT after 1800000 ms (exit code null)", with no GATE line. I reran it alone, by calling node tools/_dmg_gear_check.js directly (so no wall): "GATE DMGGEAR: FAIL" on F (33 min; gates/dmggear_qf.log). The same call on B printed "GATE DMGGEAR: FAIL" with the same 5 FAIL rows, word for word (gates/dmggear_qb.log), so it is not red on F only.
+ GPU gates: DMGFPS, DMGSKINGPU, DMGLOOK, DMGCRASHUI PASS; no row says "not on a real GPU" or SwiftShader. DMGPAGEW is red on both with the same row (below).
+ B (e1d7869fe): the 12 gates red on F, the same command with --only=<those 12> > gates/b_reds.log, exit 1 (16:52Z -> ~18:10Z; DMGGEAR's two direct runs went alongside).
+ B: all 12 FAIL except DMGCERTCOST (PASS).
+ RED ON F ONLY:
+  DMGCERTCOST: "FAIL 1. 43.5 s in node (ceiling 42 s; the uncut 72.2 s; the target ~5 s: 38.5 s over) - static 2.1, settle 6.7, ..." (a time ceiling). Rerun ALONE on F (node tools/_dmg_certcost_check.js, nothing else running): GATE DMGCERTCOST: PASS, that row "27.0 s in node (ceiling 42 s; the uncut 46.4 s ...)" (gates/dmgcertcost_qf_alone.log). So a timing red under the battery's load, not a change of the fix; the verdict in the battery stays FAIL as printed.
+ THE SAME ON BOTH, apart from a hash or line number that the fix moves:
+  REALBAND: F's rows for etrainer, dc3r and ls4 equal B's word for word except the core hash ("the core changed (3fce445188586285 -> 2a95f862cf94c248)" on F, "-> 3cd609579b6117d0" on B; the fix edits the core). Every figure is the same. archaeo and c172v2 are the same rows on both.
+  DMGDETERMINISM: the census row equals B's except the line numbers of the same 4 stray sites, "66_gen_cert.js:1222" on F against "66_gen_cert.js:1204" on B (the fix adds 18 lines above). All other rows are the same.
+ RED ON BOTH, the same rows word for word: STOL, DMGCLUSTERS, DMGSETTLE, DMGPAGEW, DMGWALL, DMGDAMP, DMGTYRE, DMGSCAR, POD, DMGGEAR (alone). Every row is in gates/gates_F_vs_B.txt.
+
 
 F = bfcb7deb43ace6870bea734264df1e0583f49e90 (origin/claude/deform-tailgust-wip tip; = e1d7869fe + genCertKLock, src/core/66_gen_cert.js only: git diff --stat 1 file, 21+ 3-), worktree rev-parse = bfcb7deb43ace6870bea734264df1e0583f49e90, built (exit 0, not committed).
 B = e1d7869fe5793e566d6ca0b5dcb5475e0c62d073, worktree rev-parse = e1d7869fe5793e566d6ca0b5dcb5475e0c62d073, built (exit 0, not committed).
@@ -26,7 +41,7 @@ PROBE ONLY (probe/pc6lock_probe.js). All numbers are read from pc6_B.json / pc6_
   piston tw-ob = #513 TW-TOB, def k 0.0008771 N/m (kTrue not set); cylinder oa-ob = #512 TOA-TOB, k 877131.73 N/m.
   genCertKLock gives the piston the cylinder's k in both kOf (flight, b.k) and kT (bench, kTrue else k): 877131.73 N/m (read from the def's members and the lock's code, F's 66_gen_cert.js).
 (3) THE FLEET: every plane_lists file (101 rows with a file, none private), B vs F: genCertify per build, sha256 of the envelope (Ft, Fc), of the stamped fu / fc0 and of the unconv names (fleet.txt; fleet/fleet_B/F.jsonl, one process per build).
-  98 identical, 2 moved, 1 error on both (builds/cessna172r_floats_2026-11-08.json does not exist).
+  98 identical, 2 moved, 1 error on both: builds/cessna172r_floats_2026-11-08.json is not on either ref (git ls-files empty on B and F); it is named by builds/lists/plane_lists.json row 52 (wip, "Cessna 172 on floats (draft)"); see fleet.txt.
   moved: builds/candidates/pc6_drafting_2026-11-11.json (twOleo sprung; unconv 29 -> 0) and tools/fixtures/test_copies/pc6_skis.json (twOleo sprung; unconv 29 -> 0).
   Only those two builds carry a def.parts.twOleo at all (no build has a rigid one). Every build that moved has a sprung twOleo, and every build with a sprung twOleo moved.
   The Chinook STOL (builds/player/chinook_stol_2026-12-04.json) has no def.parts.twOleo and its certificate is identical (as are chinook_modified and chinook_2026-09-21_corrected).

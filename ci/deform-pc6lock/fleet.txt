@@ -4,3 +4,7 @@ MOVED builds/candidates/pc6_drafting_2026-11-11.json | twOleo sprung | unconv B 
 identical builds with a SPRUNG twOleo: []
 identical builds with a rigid twOleo: []
 ERR ('builds/cessna172r_floats_2026-11-08.json', "ENOENT: no such file or directory, open '/tmp/claude-0/s/234689479037/", "ENOENT: no such file or directory, open '/tmp/claude-0/s/234689479037/")
+
+THE ERROR ROW, checked: builds/cessna172r_floats_2026-11-08.json is NOT ON EITHER REF. `git ls-files flyDiy/builds/cessna172r_floats_2026-11-08.json` prints nothing on B (e1d7869fe) or F (bfcb7deb4). `git log --all -- <that path>` in this clone prints nothing. The only cessna172r build tracked on both is builds/cessna172r_2026-11-08.json.
+It is named by builds/lists/plane_lists.json row n 52 ("list":"wip","name":"Cessna 172 on floats (draft)","reg":"F-HCSF","rides":"claude/cessna-final"). HANDOVER.md has it as an open item already ("plane_lists row 52 ... points at builds/cessna172r_floats_2026-11-08.json, which does not exist").
+The probe's path was right: the ENOENT is at <side>/flyDiy/builds/cessna172r_floats_2026-11-08.json, the same root that loaded the other 100.

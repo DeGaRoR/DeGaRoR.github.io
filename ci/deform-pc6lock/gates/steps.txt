@@ -1,0 +1,12 @@
+qf pc6 full | exit 0 | 2026-12-23T09:22:38Z | 2026-12-23T09:23:48Z
+qb pc6 full | exit 0 | 2026-12-23T09:22:38Z | 2026-12-23T09:26:01Z
+qf part A | exit 0 | 2026-12-23T09:27:27Z | 2026-12-23T09:58:56Z
+qf part B | exit 0 | 2026-12-23T09:27:27Z | 2026-12-23T10:00:43Z
+qb part B | exit 0 | 2026-12-23T09:27:27Z | 2026-12-23T10:01:08Z
+qb part A | exit 0 | 2026-12-23T09:27:27Z | 2026-12-23T10:04:58Z
+gatesF | run_gates --no-build --jobs=2 --only=<41 ids> | STOPPED (WORKER-4 order, deform-archtie first) at 4/43 | 2026-12-23T10:02Z | 2026-12-23T11:00:55Z
+gatesF | run_gates --no-build --jobs=2 --only=<41 ids> | exit 1 | 2026-12-23T12:29:33Z | 2026-12-23T16:52:22Z
+DMGGEAR qf alone | node tools/_dmg_gear_check.js (called directly, no wall) | exit 1 | 2026-12-23T16:52:49Z | 2026-12-23T17:26:05Z
+DMGGEAR qb alone | node tools/_dmg_gear_check.js (called directly, no wall) | exit 1 | 2026-12-23T17:33:03Z | 2026-12-23T18:03:16Z
+gatesB reds | run_gates --no-build --jobs=2 --only=STOL,DMGCERTCOST,DMGCLUSTERS,DMGSETTLE,DMGPAGEW,DMGWALL,DMGDAMP,DMGTYRE,DMGSCAR,DMGDETERMINISM,REALBAND,POD | exit 1 | 2026-12-23T16:52:49Z | 2026-12-23T18:18:14Z
+DMGCERTCOST qf alone | node tools/_dmg_certcost_check.js (called directly, nothing else running) | exit 0 | 2026-12-23T18:18:55Z | 2026-12-23T18:23:03Z

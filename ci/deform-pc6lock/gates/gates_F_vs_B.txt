@@ -1,0 +1,71 @@
+STOL: F FAIL | B FAIL
+   both:    FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: motorglider def fly draw, etrainer def fly draw, ls4 def fly draw, da62 def fly draw
+DMGCERTCOST: F FAIL | B PASS
+   F only: FAIL 1. 43.5 s in node (ceiling 42 s; the uncut 72.2 s; the target ~5 s: 38.5 s over) - static 2.1, settle 6.7, drop 3.5, bow 1.8, dropStep 2.6, dropOne 2.7, dropDriftR 2.6, dropDriftL 2.8, drop473 2.1, wWeave 7.5, ground 0.6, flown 1.9, flownElev 2.6, flownRud 1.4, flownElevF 2.6
+DMGCLUSTERS: F FAIL | B FAIL
+   both:    FAIL the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+   both:    FAIL the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+   both:    FAIL SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.897 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+DMGSETTLE: F FAIL | B FAIL
+   both:    FAIL cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+   both:    FAIL metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+   both:    FAIL metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+DMGPAGEW: F FAIL | B FAIL
+   both:    FAIL THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE: why.tear 19 of 120 frames, 0 of 127 samples still open (a loose part's goes with it: app.js brkCage)
+DMGWALL: F FAIL | B FAIL
+   both:    FAIL metal nosein: the wall out past 1 mm 16.800 % <= 2 % (the base 0.56 %)
+   both:    FAIL metal nosein: past 1 cm 4012 of 866720 (<= 0.1 %)
+DMGDAMP: F FAIL (4) | B FAIL (4)
+   both:    FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+   both:    FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+   both:    FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+   both:    FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+DMGTYRE: F FAIL (5) | B FAIL (5)
+   both:    FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+   both:    FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+   both:    FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+   both:    FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+   both:    FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+DMGSCAR: F FAIL (2 of 111) | B FAIL (2 of 111)
+   both:    FAIL 1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+   both:    FAIL 1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+DMGDETERMINISM: F FAIL | B FAIL
+   F (same row on B, other numbers): FAIL the census: 621 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 6 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos, 66_gen_cert.js:1222 gust cos, 66_gen_cert.js:1222 gust cos, 66_gen_cert.js:1222 gust sin, 66_gen_cert.js:1222 gust sin (node tools/_core_math_sites.js --apply)
+   both:    FAIL cub/taxi/on: Chromium 159.0.8154.112 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+   both:    FAIL cub/noseover/on: Chromium 159.0.8154.112 0e20b3f8a3316180 (24 broken, 10811.6 J) - node a4bc1b75d1809c86 (24)
+   both:    FAIL cub/trunk0/on: Chromium 159.0.8154.112 f6704d191ee212a8 (105 broken, 26845.7 J) - node 816a3d517d38a06a (104)
+   both:    FAIL cub/trunk25/on: Chromium 159.0.8154.112 846e3ddb17f64cd7 (53 broken, 13684.9 J) - node e8cd2e46414adc93 (53)
+   both:    FAIL cub/trunk0/off: Chromium 159.0.8154.112 2ac9efa5937c59ff (0 broken, 0.0 J) - node e00dd797df7e752e (0)
+   both:    FAIL cub/flight/off: Chromium 159.0.8154.112 e61cf1c42e6c975c (0 broken, 0.0 J) - node f223d3aeaf5aa2de (0)
+   both:    FAIL jodel/taxi/on: Chromium 159.0.8154.112 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+   both:    FAIL jodel/noseover/on: Chromium 159.0.8154.112 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+   both:    FAIL jodel/trunk0/on: Chromium 159.0.8154.112 61052d185abb0239 (124 broken, 13667.1 J) - node ad6a5b5011ed7207 (124)
+   both:    FAIL jodel/trunk25/on: Chromium 159.0.8154.112 1737f37a093282bf (57 broken, 4429.7 J) - node 52a431ccbc83ce8a (57)
+   both:    FAIL jodel/trunk0/off: Chromium 159.0.8154.112 497b3ae25db834b9 (0 broken, 0.0 J) - node 27e2b5ae60d69d62 (0)
+   both:    FAIL jodel/flight/off: Chromium 159.0.8154.112 b892269e4d2e53e7 (0 broken, 0.0 J) - node f1c77bb852ce4072 (0)
+   both:    FAIL metal/taxi/on: Chromium 159.0.8154.112 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+   both:    FAIL metal/noseover/on: Chromium 159.0.8154.112 7cfec162adfcd577 (15 broken, 3525.6 J) - node d9de26ad75e8108a (15)
+   both:    FAIL metal/trunk0/on: Chromium 159.0.8154.112 8736d5d1125ea6bb (115 broken, 38921.5 J) - node b0a5a4fddcf875bf (115)
+   both:    FAIL metal/trunk25/on: Chromium 159.0.8154.112 105b81f1e3a0059f (35 broken, 19522.5 J) - node 3339567505b6c2c0 (35)
+   both:    FAIL metal/trunk0/off: Chromium 159.0.8154.112 3ca814e627121175 (0 broken, 0.0 J) - node 4835ec96dc73f596 (0)
+   both:    FAIL metal/flight/off: Chromium 159.0.8154.112 c9e894d89500a7af (0 broken, 0.0 J) - node d99126a6fc13fd01 (0)
+   both:    FAIL THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 38948 differ
+   B (numbers): FAIL the census: 621 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 6 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos, 66_gen_cert.js:1204 gust cos, 66_gen_cert.js:1204 gust cos, 66_gen_cert.js:1204 gust sin, 66_gen_cert.js:1204 gust sin (node tools/_core_math_sites.js --apply)
+REALBAND: F FAIL | B FAIL
+   F only: FAIL etrainer moved, the core changed (3fce445188586285 -> 2a95f862cf94c248): empty 419.626 -> 411.051; min mass 489.626 -> 481.051; typ mass 499.626 -> 491.051
+   F only: FAIL dc3r moved, the core changed (3fce445188586285 -> 2a95f862cf94c248): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+   F only: FAIL ls4 moved, the core changed (3fce445188586285 -> 2a95f862cf94c248): empty 231.706 -> 219.269; min mass 471.706 -> 459.269; min Vs 76.5164 -> 75.5274; min cgMAC 26.611 -> 25.7352; min sm 34.2046 -> 35.2244; typ mass 481.706 -> 469.269; typ Vs 77.3233 -> 76.3452; typ cgMAC 24.7638 -> 23.8576; typ sm 36.4072 -> 37.4667; mtow cgMAC 20.7637 -> 18.8046; mtow sm 41.9079 -> 44.5058
+   both:    FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+   both:    FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+   B only:  FAIL etrainer moved, the core changed (3fce445188586285 -> 3cd609579b6117d0): empty 419.626 -> 411.051; min mass 489.626 -> 481.051; typ mass 499.626 -> 491.051
+   B only:  FAIL dc3r moved, the core changed (3fce445188586285 -> 3cd609579b6117d0): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+   B only:  FAIL ls4 moved, the core changed (3fce445188586285 -> 3cd609579b6117d0): empty 231.706 -> 219.269; min mass 471.706 -> 459.269; min Vs 76.5164 -> 75.5274; min cgMAC 26.611 -> 25.7352; min sm 34.2046 -> 35.2244; typ mass 481.706 -> 469.269; typ Vs 77.3233 -> 76.3452; typ cgMAC 24.7638 -> 23.8576; typ sm 36.4072 -> 37.4667; mtow cgMAC 20.7637 -> 18.8046; mtow sm 41.9079 -> 44.5058
+POD: F FAIL | B FAIL
+   both:    FAIL floats: pod off, the whole def is the base's bytes (c3cf46f1:181090)
+   both:    FAIL twinf: pod off, the whole def is the base's bytes (5dbc2296:160698)
+   both:    FAIL cub: no pod - the certificate (308c08a5:412091) and 300 flown steps (5949104c) are the base core's, to the bit
+   both:    FAIL jodel: no pod - the certificate (b5fea627:513569) and 300 flown steps (183a4463) are the base core's, to the bit
+   both:    FAIL c172: no pod - the certificate (467846f8:518084) and 300 flown steps (75044baa) are the base core's, to the bit
+   both:    FAIL floats: no pod - the certificate (c9db0491:545477) and 300 flown steps (42e43c3) are the base core's, to the bit
+   both:    FAIL twinf: no pod - the certificate (4bd6a73b:515829) and 300 flown steps (75894bbb) are the base core's, to the bit
+   both:    FAIL metal: no pod - the certificate (467846f8:518084) and 300 flown steps (75044baa) are the base core's, to the bit
