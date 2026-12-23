@@ -13,7 +13,7 @@
 //      RELEASED (a fitting, a cluster's cut, a group: whole with the part that came off) nor of a KINKED member on one
 //      piece (unparted) - unless the pool draws it; today's (ref) count of the same printed beside it;
 //   c. THE POOL'S PLAN: at most SLOTS slots, each a member the snapshot draws (R.mem), hide exactly the slotted members;
-//      the plan's cost at an event under 2 ms (the worst; measure() once a binding reported);
+//      the plan's cost at an event is PRINTED against 2 ms, never judged (the user, 20 Dec 2026, "ok with your suggestions", via A0: a row that only measures time prints it and fails nothing - it turned with the machine);
 //   d. THE POSE (dmg_members.js pose, the vertex shader's mirror) on every slot at three moments of the wreck (the first
 //      plan with slots, the middle, the end): every vertex finite; a WHOLE member's piece 0 starts on its end a and
 //      piece 1 ends on its end b (the centreline within 1 mm of the live nodes), a bent whole member's centreline keeps
@@ -175,7 +175,7 @@ const one = k => new Promise(res => {
       if (!c.broken) { yes(!c.planned, tag + ' e. nothing broken: no plan'); continue; }
       yes(c.offDiff === 0, tag + ' a. off = master: ' + c.offDiff + ' record-events differ' + (c.offFirst ? ' (first ' + JSON.stringify(c.offFirst) + ')' : ''));
       yes(c.relCut === 0 && c.kinkCut === 0, tag + ' b. the parting rule: own triangles cut on released members ' + c.relCut + ' (today ' + c.relCutRef + '), on unparted kinks ' + c.kinkCut + ' (today ' + c.kinkCutRef + ')');
-      yes(c.slotBad === 0 && c.hideBad === 0 && c.planMs < PLAN_MS, tag + ' c. the plan: slots in bounds and drawn (bad ' + c.slotBad + '), hide = slots (bad ' + c.hideBad + '), worst plan ' + c.planMs.toFixed(2) + ' ms over ' + c.planN + ' events (measure ' + c.measureMs.toFixed(1) + ' ms once); stations ' + JSON.stringify(c.parts));
+      yes(c.slotBad === 0 && c.hideBad === 0 && c.planN > 0 && isFinite(c.planMs), tag + ' c. the plan: slots in bounds and drawn (bad ' + c.slotBad + '), hide = slots (bad ' + c.hideBad + '), worst plan ' + c.planMs.toFixed(2) + ' ms' + (c.planMs < PLAN_MS ? '' : ' [over ' + PLAN_MS + ' ms, printed only]') + ' over ' + c.planN + ' events (measure ' + c.measureMs.toFixed(1) + ' ms once); stations ' + JSON.stringify(c.parts));
       yes(c.poseBad === 0 && c.nonFinite === 0, tag + ' d. the pose: ' + c.pose.map(p => p.slots + ' slots @' + p.step + (p.bad ? ' bad ' + p.bad : '')).join(', ') + ' - modes ' + JSON.stringify(c.modes) + (c.poseWorst ? ' worst ' + JSON.stringify(c.poseWorst) : ''));
     }
   }

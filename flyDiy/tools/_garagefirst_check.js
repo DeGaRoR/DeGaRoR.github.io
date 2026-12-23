@@ -119,6 +119,15 @@ const until = (f, ms) => new Promise((res, rej) => { const t0 = Date.now(); cons
     ok(sb.order.join() === ids.join(), '5d no step ran twice and none was skipped by the join');
     ok(sb.__gf.hold() === false, '5e the picture\'s hold is released when the join ends');
   }
+  // ---- WS-451 (the user on an Intel HD 620 laptop, 22 Dec: "Garage was great, and on phone settings, it should always be this
+  // version"): THE PHONE PRESET'S GARAGE ON A PC - the studio by default and the world held until Go, the rest the desktop's ----
+  { const m = /\n  const LITE_GARAGE = \(\(\) => \{ try \{\n([\s\S]*?)\} catch \(e\) \{ return false; \} \}\)\(\);\n/.exec(src);
+    const lite = (preset, q, prof) => { try { return new Function('location', 'window', m[1])({ search: q || '' }, { PROFILE: prof ? { name: prof } : undefined, GFX: { get: () => ({ preset }) } }); } catch (e) { return 'threw ' + e.message; } };
+    const r = m ? [lite('laptop'), lite('potato'), lite('retro'), lite('gamer'), lite('laptop', '?litegarage=0'), lite('laptop', '', 'phone')] : null;
+    ok(!!r && r.join() === 'true,false,false,false,false,false', 'WS-451a the Phone preset (gfx laptop) on the desktop profile is the lite garage; 1 laptop, 2 retro, gamer, ?litegarage=0 and the phone\'s own profile are not', JSON.stringify(r));
+    ok(/let studioOn = STUDIO_PHONE \|\| prefGet\('flydiy\.garageStudio', LITE_GARAGE \? '1' : '0'\) === '1'/.test(src), 'WS-451b its garage is the studio by default; the player\'s own choice (the pref, MENU > View) wins');
+    ok(/function gfHeld\(\) \{\n    if \(typeof LITE_GARAGE !== 'undefined' && LITE_GARAGE\) return 'held for Go/.test(src) && /const hw = gfHeld\(\);\n    if \(hw\) \{ G\.held = true;/.test(src),
+      'WS-451c its world is HELD at the arm - nothing built behind the garage - and Go begins and joins it (the roll-out\'s path, 1-38)'); }
   console.log('GATE GARAGEFIRST: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));
   process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('  FAIL the gate threw: ' + (e && e.stack || e)); console.log('GATE GARAGEFIRST: FAIL'); process.exit(1); });

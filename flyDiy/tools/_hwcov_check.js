@@ -92,6 +92,26 @@ async function watchdog(src) {
     let liftAt = null; for (let t = 0; t <= 700000; t += 2000) { await C.run(t); if (B.state === 'gone' && liftAt == null) liftAt = t; }
     R.D = { liftAt, fail: (B.log.find(e => e.k === 'fail') || {}).reason || null };
   }
+  { // E (WS-525): 15 steps of 6 s, then a step whose four program links HOLD the main thread 52/48/45/34 s (synchronous
+    // D3DCompile, the box's 3080 22 Dec): the watchdog's tick wakes ~50 s late each time - a busy page, never lifted
+    const { B, C } = bootIn(src);
+    const held = [52000, 48000, 45000, 34000];
+    const link = { id: 'link', label: 'link', w: 1, fn: () => new Promise(res => { let i = 0;
+      const next = () => { if (i >= held.length) { C.setTimeout(res, 1000); return; } C.t += held[i++]; C.setTimeout(next, 1000); };
+      C.setTimeout(next, 1000); }) };
+    B.run(timedSteps(C, 15, 6000).concat([link]), { set: 'garage', require: [] });
+    let liftAt = null; for (let t = 0; t <= 300000; t += 500) { await C.run(t); if (B.state === 'gone' && liftAt == null) liftAt = t; }
+    const atEnd = B.state; for (let i = 0; i < 3; i++) B.frame();
+    R.E = { liftAt, atEnd, state: B.state, held: B.log.filter(e => e.k === 'held').length, fail: (B.log.find(e => e.k === 'fail') || {}).reason || null };
+  }
+  { // F (WS-525, the mutant A0 asked for): a link that never finishes (a program pending for ever) and no step moving - the
+    // watchdog waits through it, but five times the hard timeout still lifts it (a true hang is never held up for ever)
+    const { B, C } = bootIn(src);
+    B.pendingPrograms = () => true;
+    B.run([{ id: 'dead', label: 'dead', w: 1, fn: () => new Promise(() => {}) }], { set: 'garage', require: [] });
+    let liftAt = null; for (let t = 0; t <= 700000; t += 2000) { await C.run(t); if (B.state === 'gone' && liftAt == null) liftAt = t; }
+    R.F = { liftAt, fail: (B.log.find(e => e.k === 'fail') || {}).reason || null };
+  }
   return R;
 }
 
@@ -232,6 +252,9 @@ async function verdicts(boot, gfx, rec, app, ana) {
   check(W.B.fail === 'hard timeout' && W.B.liftAt >= 120000 && W.B.liftAt <= 126000, '1B a step that stopped moving (keys still landing) is lifted on the hard timeout (120 s)');
   check(/nothing landed/.test(W.C.fail || '') && W.C.liftAt >= 30000 && W.C.liftAt <= 34000, "1C nothing at all for 30 s: 'nothing landed for 30 s', as before");
   check(W.D.fail === 'hard timeout' && W.D.liftAt >= 600000 && W.D.liftAt <= 606000, '1D a step whose count rises for ever is progress - lifted only at 5x the hard timeout (600 s)');
+  out.push('1 THE WATCHDOG (WS-525): E ' + JSON.stringify(W.E) + ' | F ' + JSON.stringify(W.F));
+  check(W.E.fail === null && W.E.liftAt === null && W.E.held === 4 && W.E.atEnd === 'landing' && W.E.state === 'gone', '1E four program links holding the page 52/48/45/34 s past the hard timeout are a busy page, not a hang: never lifted, four late ticks logged as held, the chain lands');
+  check(W.F.fail === 'hard timeout' && W.F.liftAt >= 600000 && W.F.liftAt <= 606000, '1F a program pending for ever with nothing else moving is still lifted at 5x the hard timeout (600 s)');
   const S = await stepdown(gfx);
   out.push('2 THE STEP-DOWN: ' + JSON.stringify({ table: S.table, off: S.off, explicit: S.explicit }));
   const T = S.table;
@@ -269,6 +292,8 @@ if (SELFTEST) (async () => {
   // each check against a broken twin: the old watchdog, a step-down that never steps / ignores the menu's pick, a recorder without reveal()
   const twins = [
     ['the train-36 watchdog (no progress test)', Object.assign({}, files, { boot: files.boot.replace('&& !compiling && !moving)', '&& !compiling)') })],
+    ['a watchdog that reads a held page as silence (WS-525)', Object.assign({}, files, { boot: files.boot.replace("rec('held', { ms: Math.round(late) }); progress(); }", '}') })],
+    ['a watchdog whose pending programs hold it for ever (no 5x cap)', Object.assign({}, files, { boot: files.boot.replace('|| t - B.opt.t0 >= 5 * hard)', ')') })],
     ['a step-down that ignores S.own', Object.assign({}, files, { gfx: files.gfx.replace("if (S.own) return 'your pick in the menu';", '') })],
     ['a step-down floor at 3 fps', Object.assign({}, files, { gfx: files.gfx.replace('FLOOR_FPS: 15', 'FLOOR_FPS: 3') })],
     ['a step-down on localhost', Object.assign({}, files, { gfx: files.gfx.replace("return 'localhost (a rig or a dev server)';", "return '';") })],
