@@ -181,6 +181,38 @@
   const AA_DEF = 'full';
   const AA_PREF = 'flydiy.aa2';
 
+  // ---- MSAA-PLANE: THE SMOOTHING ON THE AEROPLANE ONLY (a PROTOTYPE, Perf Lead 23 Dec; OFF by default) ------------------
+  // The user: "Couldn't we do MSAA only on the plane? The edgy lines hurt only on these straight surfaces." Measured on the
+  // GTX 1060 (Retro, 1080p): the four samples cost 8.5-11.6 ms of the frame, the aeroplane alone 1.2-2 ms of that (the study:
+  // _tmp/perf-lead/s17/msaa_plane). Behind ?msaaplane=1 or FLYDIY_AA.setPlaneOnly(true), in flight only (app.js hands the
+  // craft and the world scene over each frame with setPlaneCraft; the garage never does), and only when the target has
+  // samples (a tier or a cap at 0 keeps today's path). With the switch off render() is today's, line for line.
+  //   1. THE WORLD into a ZERO-sample target of the same size, format and colour-space flags (every program keeps its key):
+  //      the camera without the plane's layer. The plane's renderables (and the effects that may stand in FRONT of it - the
+  //      clouds' composite, dust, rain, spray: app.js lists them) are put on PLANE_LAYER alone for the frame, their masks put
+  //      back after. The shadow pass still sees the plane: three's shadow walk tests the MAIN camera's layers, so for the
+  //      shadow pass inside this render the camera carries PLANE_LAYER too (shadowMap.render wrapped for the call).
+  //   2. THE PLANE into the multisampled target, ONE render (one resolve, as today): a full-screen quad copies the world's
+  //      colour AND depth first (gl_FragDepth from the zero-sample target's depth texture - WebGL2 cannot blit INTO a
+  //      multisampled buffer; the depth is copied as stored, reversed or not, with the test at ALWAYS), then the camera sees
+  //      PLANE_LAYER alone: the craft, then the listed effects, sorted as three sorts them today (the clouds' quad stays last:
+  //      renderOrder 1e6). The lights the world pass saw carry the layer for this pass (the same light set: no program
+  //      re-keys); the shadow maps are not drawn again (shadowMap.render a no-op for the pass); the scene's matrices, its
+  //      background and its onBeforeRender hooks are not run twice.
+  //   3. The resolve, the blit and the post passes as today.
+  const PLANE_LAYER = 27;   // free: 2/3/5 shadow_near, 3/4 hangar's captures, 29 the warm draw, 30 UI_LAYER, 31 the sun's empty
+  const PLANE_PARAM = 'msaaplane';
+  const PLANE_COPY_VS = `
+    void main() { gl_Position = vec4(position.xy, 0.5, 1.0); }`;
+  const PLANE_COPY_FS = `
+    uniform highp sampler2D tCol;
+    uniform highp sampler2D tDep;
+    void main() {
+      ivec2 p = ivec2(gl_FragCoord.xy);
+      gl_FragColor = texelFetch(tCol, p, 0);
+      gl_FragDepth = texelFetch(tDep, p, 0).r;
+    }`;
+
   // ---- the resolve shader ------------------------------------------------
   // THERE IS NO COLOUR MATH HERE, and that is the point. The target is already
   // tone-mapped and already sRGB-encoded (see the header), so this pass filters
@@ -359,6 +391,12 @@
       overlay: null, post: null, pre: null, tap: null, needRT: false,
       linear: false,       // G448.3: the linear split (radiance in the target, ONE tone map in the blit)
       eyeU: { value: null }, eyeWhite: null,   // EYE-GPU: the eye's factor (the post chain writes .value; white = 1 when off)
+      // MSAA-PLANE (prototype): on = the switch (?msaaplane=1, setPlaneOnly); craft / scene / after = what app.js hands over
+      // this frame (craft null: the garage, today's path); wrt = the world's zero-sample target; the rest is reused scratch
+      po: { on: (() => { try { return typeof location !== 'undefined' && new RegExp('[?&]' + PLANE_PARAM + '=1(&|$)').test(location.search || ''); } catch (e) { return false; } })(),
+            craft: null, scene: null, after: null, wrt: null, copyGrp: null, copyU: null,
+            objs: [], masks: [], lit: [], litM: [], lightsW: [], lightsC: [], lightScene: null, lightKids: -1, lightAge: 0,
+            stats: { frames: 0, objs: 0, lights: 0, after: 0, skipped: '' } },
     };
 
     try {
@@ -379,6 +417,46 @@
 
     function disposeRT() {
       if (S.rt) { S.rt.dispose(); S.rt = null; }
+      disposeWRT();
+    }
+    // MSAA-PLANE: the world's zero-sample target - only while the switch is on and the target has samples, the target's
+    // size, type, format, depth (the reversed buffer's float, else 24 + 8) and colour-space flags (no program re-keys)
+    function disposeWRT() {
+      const t = S.po.wrt; if (!t) return;
+      if (t.depthTexture) t.depthTexture.dispose();
+      t.dispose(); S.po.wrt = null;
+    }
+    function buildWRT() {
+      disposeWRT();
+      if (!S.po.on || !S.rt || !(S.rt.samples > 0) || !THREE.DepthTexture || !THREE.Group) return null;
+      const W = S.rt.width, H = S.rt.height;
+      const t = new THREE.WebGLRenderTarget(W, H, {
+        minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false, type: THREE.HalfFloatType,
+        format: THREE.RGBAFormat, depthBuffer: true, stencilBuffer: true,
+        depthTexture: new THREE.DepthTexture(W, H, S.rz ? THREE.FloatType : THREE.UnsignedInt248Type),
+      });
+      t.depthTexture.format = THREE.DepthStencilFormat; t.depthTexture.minFilter = t.depthTexture.magFilter = THREE.NearestFilter;
+      t.samples = 0;
+      t.isXRRenderTarget = S.rt.isXRRenderTarget; t.texture.colorSpace = S.rt.texture.colorSpace;
+      S.po.wrt = t;
+      return t;
+    }
+    // the copy quad (made once): the world's colour and depth into the multisampled target, first in the plane's pass
+    // (its group's renderOrder sorts it before anything else: three's groupOrder, app.js solidSort's first key too)
+    function planeCopy() {
+      const P = S.po;
+      if (P.copyGrp) return P.copyGrp;
+      if (typeof MATLIB === 'undefined' || !MATLIB.make || !S.quad) return null;
+      P.copyU = { tCol: { value: null }, tDep: { value: null } };
+      const mat = MATLIB.make(THREE, 'shader', { uniforms: P.copyU, vertexShader: PLANE_COPY_VS, fragmentShader: PLANE_COPY_FS,
+        depthTest: true, depthWrite: true, depthFunc: THREE.AlwaysDepth, blending: THREE.NoBlending, transparent: false, toneMapped: false },
+        'post / AA resolve / msaa plane copy');
+      const m = new THREE.Mesh(S.quad.geometry, mat); m.frustumCulled = false; m.name = 'msaaPlaneCopy';
+      const g = new THREE.Group(); g.name = 'msaaPlaneCopy'; g.renderOrder = -1e9; g.add(m);
+      g.layers.mask = m.layers.mask = 1 << PLANE_LAYER;
+      g.matrixAutoUpdate = m.matrixAutoUpdate = false;
+      P.copyGrp = g;
+      return g;
     }
 
     const drawScale = () => Math.max(S.scale, S.floor);   // the scale the frame is drawn at (the floor over the render scale)
@@ -453,6 +531,7 @@
       u.tSrc.value = S.rt.texture; u.uTexel.value.set(1 / SW, 1 / SH); u.uR.value = R; u.uDither.value = S.dither;
       S.mat = blitMat(R > 1.001 ? AA_FS_TENT : R < 0.999 ? AA_FS_UP : AA_FS_BLIT);
       S.quad.material = S.mat;
+      if (S.po.on) buildWRT();   // MSAA-PLANE: the world's target follows the multisampled one (switch off: never made)
     }
 
     // G1998c (HWCOV, AA-RESOLVE-CHURN): ONE BLIT MATERIAL PER FRAGMENT VARIANT, KEPT, ALL SHARING ONE UNIFORMS OBJECT.
@@ -548,6 +627,78 @@
       buildRT();
     }
 
+    // MSAA-PLANE: the scene pass split in two (see the block at the top of the file). Called with S.rt bound; returns false
+    // (having drawn nothing) when it cannot run - render() then draws the scene as today. Every mask, hook and flag it
+    // touches is put back in the finally, a throw included.
+    const planeNoop = function () {};
+    function planeLights(scene) {   // the scene's lights, walked again every 30 frames or when its top level changes
+      const P = S.po;
+      if (P.lightScene !== scene || P.lightKids !== scene.children.length || ++P.lightAge >= 30) {
+        P.lightScene = scene; P.lightKids = scene.children.length; P.lightAge = 0; P.lightsW.length = 0;
+        scene.traverse(o => { if (o.isLight) P.lightsW.push(o); });
+      }
+      return P.lightsW;
+    }
+    function planeRender(scene, camera, GM) {
+      const P = S.po, craft = P.craft, after = P.after || [];
+      P.craft = null; P.after = null;   // (handed over for ONE frame: a frame app.js did not hand over draws as today)
+      if (!P.wrt || P.wrt.width !== S.rt.width || P.wrt.height !== S.rt.height) buildWRT();
+      const grp = planeCopy();
+      if (!P.wrt || !grp || !camera.layers) { P.stats.skipped = !P.wrt ? 'no world target' : !grp ? 'no copy quad (MATLIB)' : 'no camera layers'; return false; }
+      const CB = 1 << PLANE_LAYER, camMask = camera.layers.mask, wMask = camMask & ~CB;
+      const objs = P.objs, masks = P.masks, lit = P.lit, litM = P.litM, lightsC = P.lightsC; lightsC.length = 0;
+      let n = 0, nl = 0, nAfter = 0;
+      const SM = renderer.shadowMap, smR = SM && typeof SM.render === 'function' ? SM.render : null;
+      const ac = renderer.autoClear, bg = scene.background, mwa = scene.matrixWorldAutoUpdate, obr = scene.onBeforeRender, oar = scene.onAfterRender;
+      let added = false;
+      // the plane's renderables onto PLANE_LAYER alone (0 if the camera did not see them: drawn by neither pass), its groups
+      // keep their own layers and gain it (their renderOrder still sorts their children); its lights stay as they are
+      const walk = o => {
+        const L = o.layers; if (!L) return;
+        if (o.isLight) { lightsC.push(o); return; }   // (the craft's own lamps: this frame's, whatever the cached walk saw)
+        if (o.isMesh || o.isPoints || o.isLine || o.isSprite) { objs[n] = o; masks[n++] = L.mask; L.mask = (L.mask & wMask) ? CB : 0; }
+        else if ((o.isGroup || o.isLOD) && (L.mask & wMask)) { objs[n] = o; masks[n++] = L.mask; L.mask |= CB; }
+      };
+      try {
+        craft.traverse(walk);
+        for (let i = 0; i < after.length; i++) { const o = after[i]; if (o && o.parent && o !== craft && o.traverse) { const n0 = n; o.traverse(walk); if (n > n0) nAfter++; } }
+        // 1. THE WORLD, zero samples; the shadow pass in it sees the plane (three tests the MAIN camera's layers there)
+        renderer.setRenderTarget(P.wrt);
+        camera.layers.mask = wMask;
+        if (smR) SM.render = function () { const m = camera.layers.mask; camera.layers.mask = m | CB; try { return smR.apply(this, arguments); } finally { camera.layers.mask = m; } };
+        renderer.render(scene, camera);
+        if (smR) SM.render = smR;
+        // 2. THE PLANE, multisampled: the copy quad first, then the plane and what stands before it - one render, one resolve
+        if (GM) GM('msaa plane pass');
+        const lights = planeLights(scene);
+        // the lights the world pass saw carry the layer for this pass: the same light set, so no program re-keys
+        // (a lamp of the craft is in both lists: carrying the layer already means it was taken this frame)
+        const lightOn = L => { if (L.layers && (L.layers.mask & wMask) && !(L.layers.mask & CB)) { lit[nl] = L; litM[nl++] = L.layers.mask; L.layers.mask |= CB; } };
+        for (let i = 0; i < lights.length; i++) lightOn(lights[i]);
+        for (let i = 0; i < lightsC.length; i++) lightOn(lightsC[i]);
+        P.copyU.tCol.value = P.wrt.texture; P.copyU.tDep.value = P.wrt.depthTexture;
+        scene.add(grp); added = true;
+        renderer.setRenderTarget(S.rt);
+        camera.layers.mask = CB;
+        renderer.autoClear = false;
+        if (smR) SM.render = planeNoop;
+        scene.background = null; scene.matrixWorldAutoUpdate = false; scene.onBeforeRender = planeNoop; scene.onAfterRender = planeNoop;
+        grp.updateMatrixWorld(true);
+        renderer.render(scene, camera);
+        P.stats.frames++; P.stats.objs = n; P.stats.lights = nl; P.stats.after = nAfter; P.stats.skipped = '';
+      } finally {
+        camera.layers.mask = camMask;
+        if (smR) SM.render = smR;
+        renderer.autoClear = ac;
+        if (added) scene.remove(grp);
+        scene.background = bg; scene.matrixWorldAutoUpdate = mwa; scene.onBeforeRender = obr; scene.onAfterRender = oar;
+        for (let i = nl - 1; i >= 0; i--) { lit[i].layers.mask = litM[i]; lit[i] = null; }
+        for (let i = n - 1; i >= 0; i--) { objs[i].layers.mask = masks[i]; objs[i] = null; }   // (backwards: a thing walked twice gets its first mask)
+        if (renderer.getRenderTarget && renderer.getRenderTarget() !== S.rt) renderer.setRenderTarget(S.rt);
+      }
+      return true;
+    }
+
     // THE ONE CALL app.js MAKES. It stands exactly where `renderer.render` did,
     // and when the tier is `off` it IS `renderer.render` — so the old path is
     // never emulated, only stepped around.
@@ -578,7 +729,11 @@
       let aq = null;
       if (autoLive && AUTO.ext && AUTO.q.length < 6 && (typeof FLIGHT_REC === 'undefined' || !FLIGHT_REC.gpuMay || FLIGHT_REC.gpuMay())) {   // (PERF-1 P1: the recorder's arbitration)
         const gl = renderer.getContext(); aq = gl.createQuery(); gl.beginQuery(AUTO.ext.TIME_ELAPSED_EXT, aq); }
-      renderer.render(scene, camera);
+      // MSAA-PLANE (prototype, off by default): the samples on the plane alone - the switch on, a flight frame (app.js handed
+      // this scene and its craft over), the target multisampled; anything else draws the scene as below, as it always did
+      const PO = S.po, plane = !!(PO && PO.on && PO.craft && PO.craft.parent && scene === PO.scene && S.rt.samples > 0);
+      if (PO && !plane) { PO.craft = null; PO.after = null; }
+      if (!plane || !planeRender(scene, camera, GM)) renderer.render(scene, camera);
       if (aq) { renderer.getContext().endQuery(AUTO.ext.TIME_ELAPSED_EXT); AUTO.q.push(aq); }
       if (GM && S.overlay) GM('clouds overlay');
       if (S.overlay) S.overlay(renderer, camera, S.rt);     // the clouds' march (reads the target's depth)
@@ -645,6 +800,15 @@
       // first frame will ask for - null at tier 'off', where the canvas is the target
       target: () => S.rt || null,
       hold: fn => { S.hold = fn || null; }, held: () => S.held || 0,   // G1340: the draw guard's whole-frame hold
+      // MSAA-PLANE (prototype, OFF by default: ?msaaplane=1 or setPlaneOnly(true) live). planeOnly(): the switch.
+      // setPlaneCraft(craft, scene, after): app.js's handover for the NEXT render only - the craft's group (null: not a
+      // flight frame), the world scene it stands in, and the effects drawn with it after the world (the clouds' composite,
+      // dust, rain, spray). planeState(): what the last plane frame did (GATE AA reads the switch; Perf Lead the counts)
+      planeOnly: () => !!S.po.on,
+      setPlaneOnly: on => { on = !!on; if (on === S.po.on) return on; S.po.on = on; if (on) buildWRT(); else disposeWRT(); return S.po.on; },
+      setPlaneCraft: (craft, scene, after) => { S.po.craft = craft || null; S.po.scene = scene || null; S.po.after = after || null; },
+      planeState: () => ({ on: S.po.on, layer: PLANE_LAYER, world: S.po.wrt ? (S.po.wrt.width + 'x' + S.po.wrt.height) : null, samples: S.rt ? S.rt.samples : 0,
+        frames: S.po.stats.frames, objs: S.po.stats.objs, lights: S.po.stats.lights, after: S.po.stats.after, skipped: S.po.stats.skipped }),
       // G1524: the budget's sample cap (null = none); a change rebuilds the target
       setMsaaCap: n => { n = n == null ? null : Math.max(0, n | 0); if (n === (S.msaaCap == null ? null : S.msaaCap)) return n; S.msaaCap = n; if (S.rt) buildRT(); return S.msaaCap; },
       // G584: the blit's program, for the roll-out's compile step (shader_warm.js) - drawn onto the canvas
@@ -658,11 +822,12 @@
         tier: S.tier, able: S.able, ss: S.ss, scale: S.scale, floor: S.floor, drawScale: drawScale(), auto: AUTO.on, dither: S.dither,
         samples: S.rt ? S.rt.samples : 0, maxSamples: S.maxSamples, depth: S.rz ? 'reversed float' : 'log 24',
         buf: S.rt ? (S.rt.width + 'x' + S.rt.height) : (S.w + 'x' + S.h),
+        planeOnly: S.po.on,   // MSAA-PLANE (prototype): the switch
       }),
     };
   }
 
-  const API = { make: aaMake, TIERS: AA_TIERS, DEF: AA_DEF, PREF: AA_PREF, autoDecide: aaAutoDecide };
+  const API = { make: aaMake, TIERS: AA_TIERS, DEF: AA_DEF, PREF: AA_PREF, autoDecide: aaAutoDecide, PLANE_LAYER, PLANE_PARAM };
   if (typeof window !== 'undefined') window.AA_RESOLVE = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })();

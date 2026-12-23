@@ -86,6 +86,111 @@ const simGpu = API && API.autoDecide ? simAuto(k => { const ms = 8 + 32 * k * k;
 // a fast machine: 10 ms at full scale - it must never leave 100 %
 const simFast = API && API.autoDecide ? simAuto(() => [1000 / 60, 9]) : null;
 
+// ---- MSAA-PLANE (prototype, Perf Lead 23 Dec): the smoothing on the aeroplane alone, OFF by default -------------------
+// A stub renderer that CAN carry the target (WebGL2, reversed depth, 8 samples) and a stub three that walks a scene the way
+// three's render does for what this pass leans on: an object is drawn when it is visible and its layers meet the camera's,
+// a light is counted the same way, and the shadow pass (inside render, shadowMap.render) tests the MAIN camera's layers.
+// What a node gate can say: which renders run, into which target, with which camera layers, what each one draws, and that
+// everything is put back. Whether the picture is right is the stills' (Perf Lead, on the card).
+function planeRig(search) {
+  class Layers { constructor() { this.mask = 1; } }
+  class Obj {
+    constructor(name) { this.name = name || ''; this.layers = new Layers(); this.children = []; this.parent = null; this.visible = true; this.renderOrder = 0; }
+    add(o) { if (o.parent) o.parent.remove(o); o.parent = this; this.children.push(o); return this; }
+    remove(o) { const i = this.children.indexOf(o); if (i >= 0) { this.children.splice(i, 1); o.parent = null; } return this; }
+    traverse(f) { f(this); for (const c of this.children.slice()) c.traverse(f); }
+    updateMatrixWorld() {}
+  }
+  class Mesh extends Obj { constructor(g, m, name) { super(name); this.isMesh = true; this.geometry = g; this.material = m; } }
+  class Group extends Obj { constructor(name) { super(name); this.isGroup = true; } }
+  class Scene extends Obj { constructor(name) { super(name); this.isScene = true; this.background = null; this.matrixWorldAutoUpdate = true; this.onBeforeRender = function () {}; this.onAfterRender = function () {}; } }
+  class Light extends Obj { constructor(name) { super(name); this.isLight = true; } }
+  class RT { constructor(w, h, o) { this.width = w; this.height = h; this.texture = {}; this.depthTexture = (o && o.depthTexture) || null; this.samples = 0; this.opts = o; } dispose() { this.disposed = true; } }
+  const THREE = { WebGLRenderTarget: RT, HalfFloatType: 'half', FloatType: 'float', UnsignedInt248Type: 'u248', RGBAFormat: 'rgba', LinearFilter: 'lin', NearestFilter: 'near',
+    DepthStencilFormat: 'ds', SRGBColorSpace: 'srgb', LinearSRGBColorSpace: 'linear-srgb', AlwaysDepth: 'always', NoBlending: 'none',
+    DepthTexture: class { constructor(w, h, t) { this.type = t; } dispose() {} },
+    ShaderMaterial: class { constructor(p) { Object.assign(this, p); } dispose() {} },
+    Scene, Group, Mesh, OrthographicCamera: class extends Obj {}, PlaneGeometry: class {}, DataTexture: class {},
+    Vector2: class { constructor(x, y) { this.x = x; this.y = y; } set(x, y) { this.x = x; this.y = y; return this; } } };
+  const log = [];
+  let target = null;
+  const drawn = (scene, cam) => { const d = [], lights = []; const walk = o => { if (o.visible === false) return;
+      if (o.layers.mask & cam.layers.mask) { if (o.isMesh) d.push(o.name); if (o.isLight) lights.push(o.name); } o.children.forEach(walk); };
+    walk(scene); return { d, lights }; };
+  const renderer = { capabilities: { isWebGL2: true, reversedDepthBuffer: true }, getContext: () => ({ MAX_SAMPLES: 1, getParameter: () => 8 }), autoClear: true,
+    setRenderTarget(t) { target = t; }, getRenderTarget() { return target; },
+    shadowMap: { enabled: true, render(l, scene, cam) { renderer.shadowSaw = drawn(scene, cam).d.filter(n => n !== 'cloudComposite'); } },
+    render(scene, cam) {
+      renderer.shadowSaw = null;
+      const w = drawn(scene, cam);
+      if (this.shadowMap.enabled) this.shadowMap.render([], scene, cam);
+      log.push({ scene: scene.name || (scene.isScene ? 'scene' : '?'), target, camMask: cam.layers.mask, drew: w.d, lights: w.lights, shadow: renderer.shadowSaw,
+        autoClear: this.autoClear, bg: scene.background, mwa: scene.matrixWorldAutoUpdate });
+    } };
+  renderer.shadowMap.render0 = renderer.shadowMap.render;
+  const prevLoc = globalThis.location, prevML = globalThis.MATLIB;
+  globalThis.MATLIB = { make: (T3, shape, p, owner) => Object.assign(new T3.ShaderMaterial(p), { owner }) };
+  if (search != null) globalThis.location = { search };
+  let aa = null, err = null;
+  try { aa = API.make(THREE, renderer); } catch (e) { err = e.message; }
+  if (search != null) { if (prevLoc === undefined) delete globalThis.location; else globalThis.location = prevLoc; }
+  // the world: the ground, the sun, the craft (a wing that casts, its lamp, a UI post on the UI layer), the clouds' quad
+  const world = new Scene('world'), garage = new Scene('garage');
+  world.background = { colour: 1 };
+  const ground = new Mesh({}, {}, 'ground'), sun = new Light('sun'), craft = new Group('craft'), wing = new Mesh({}, {}, 'wing'), lamp = new Light('lamp');
+  const post = new Mesh({}, {}, 'uiPost'); post.layers.mask = 1 << 30;
+  const clouds = new Mesh({}, {}, 'cloudComposite'); clouds.renderOrder = 1e6;
+  world.add(ground); world.add(sun); world.add(craft); craft.add(wing); craft.add(lamp); craft.add(post); world.add(clouds);
+  garage.add(new Mesh({}, {}, 'shed'));
+  wing.layers.mask = 1 | (1 << 5);   // shadow_near's CRAFT_LAYER rides along, as in the game
+  const camera = { layers: { mask: 1 | (1 << 3) | (1 << 5) } };
+  return { aa, err, renderer, log, world, garage, craft, wing, lamp, post, clouds, ground, sun, camera, THREE,
+    done() { if (prevML === undefined) delete globalThis.MATLIB; else globalThis.MATLIB = prevML; } };
+}
+const PR = {};
+try {
+  const r = planeRig(null), aa = r.aa;
+  PR.made = !!aa && !r.err;
+  aa.setSize(800, 600); aa.setTier('msaa4');
+  PR.defOff = aa.planeOnly() === false && aa.report().planeOnly === false;
+  const masks0 = [r.wing, r.post, r.clouds, r.ground, r.sun, r.lamp, r.craft].map(o => o.layers.mask);
+  const flight = () => { if (aa.planeOnly()) aa.setPlaneCraft(r.craft, r.world, [r.clouds]); return aa.render(r.world, r.camera); };
+  // A. switch off, a flight frame: the scene once into the target, then the blit - today's frame
+  r.log.length = 0; flight(); PR.off = r.log.map(e => e.scene); PR.offTarget = r.log[0] && r.log[0].target === aa.target();
+  PR.offDrew = r.log[0] ? r.log[0].drew.join(',') : '';
+  // B. switch on, a flight frame
+  PR.setOn = aa.setPlaneOnly(true) === true && aa.planeOnly() === true;
+  r.log.length = 0; flight(); PR.on = r.log.map(e => e.scene);
+  const W = r.log[0] || {}, C = r.log[1] || {};
+  PR.wTarget = W.target && W.target !== aa.target() && W.target.samples === 0 && W.target.width === aa.target().width && W.target.height === aa.target().height
+    && W.target.isXRRenderTarget === aa.target().isXRRenderTarget && W.target.texture.colorSpace === aa.target().texture.colorSpace
+    && !!W.target.depthTexture && W.target.depthTexture.type === 'float';
+  PR.wDrew = (W.drew || []).join(','); PR.wShadow = (W.shadow || []).join(','); PR.wLights = (W.lights || []).join(',');
+  PR.wCam = W.camMask === r.camera.layers.mask;   // (the camera's own layers: the plane's layer is not one of them)
+  PR.cTarget = C.target === aa.target() && aa.target().samples === 4;
+  PR.cCam = C.camMask === (1 << API.PLANE_LAYER);
+  PR.cDrew = (C.drew || []).join(','); PR.cLights = (C.lights || []).join(','); PR.cShadow = C.shadow;
+  PR.cFlags = C.autoClear === false && C.bg === null && C.mwa === false;
+  PR.restored = [r.wing, r.post, r.clouds, r.ground, r.sun, r.lamp, r.craft].every((o, i) => o.layers.mask === masks0[i])
+    && r.camera.layers.mask === (1 | (1 << 3) | (1 << 5)) && r.renderer.shadowMap.render === r.renderer.shadowMap.render0
+    && r.renderer.autoClear === true && r.world.background && r.world.matrixWorldAutoUpdate === true
+    && !r.world.children.some(o => o.name === 'msaaPlaneCopy') && r.renderer.getRenderTarget() === null;
+  PR.state = aa.planeState();
+  // C. switch on, the garage (app.js hands nothing over): today's frame
+  r.log.length = 0; aa.render(r.garage, r.camera); PR.garage = r.log.map(e => e.scene);
+  // D. switch on, the world drawn with no handover this frame (the shed's intro, a story frame): today's frame - the
+  //    handover is for one render only
+  aa.setPlaneCraft(r.craft, r.world, [r.clouds]); aa.render(r.world, r.camera);
+  r.log.length = 0; aa.render(r.world, r.camera); PR.noHand = r.log.map(e => e.scene);
+  // E. switch on, the samples capped to 0 (a tier or a budget at zero): today's frame
+  aa.setMsaaCap(0); r.log.length = 0; flight(); PR.cap0 = r.log.map(e => e.scene); aa.setMsaaCap(null);
+  // F. off again: the world's target let go, today's frame
+  aa.setPlaneOnly(false); r.log.length = 0; flight(); PR.offAgain = r.log.map(e => e.scene); PR.freed = aa.planeState().world === null;
+  r.done();
+  const u = planeRig('?msaaplane=1'); PR.url = !!u.aa && u.aa.planeOnly() === true; u.done();
+  const v = planeRig('?msaaplane=0'); PR.url0 = !!v.aa && v.aa.planeOnly() === false; v.done();
+} catch (e) { PR.threw = e.stack || e.message; }
+
 const T = API && API.TIERS;
 const tierList = T ? Object.keys(T) : [];
 
@@ -201,6 +306,43 @@ const checks = {
     /getDrawingBufferSize/.test(app),
   'the flight camera flyout offers the tier (one fact, two readers)':
     /flRow\(body, 'smoothing'\)/.test(app),
+
+  // --- MSAA-PLANE (prototype, Perf Lead 23 Dec): the smoothing on the aeroplane alone, OFF by default ------------------
+  'MSAA-PLANE: the rig ran (a stub renderer that carries the target)': !PR.threw && PR.made === true,
+  'MSAA-PLANE: the switch is OFF by default (no ?msaaplane=1, no live call)': PR.defOff === true,
+  'MSAA-PLANE: ?msaaplane=1 turns it on at make(), ?msaaplane=0 does not':
+    PR.url === true && PR.url0 === true && API.PLANE_PARAM === 'msaaplane',
+  'MSAA-PLANE off: a flight frame draws the scene ONCE into the target, then the blit - today\'s frame':
+    JSON.stringify(PR.off) === '["world","scene"]' && PR.offTarget === true && PR.offDrew === 'ground,wing,cloudComposite',
+  'MSAA-PLANE on, flight: the world into its zero-sample target, then the plane\'s pass into the target, then the blit':
+    PR.setOn === true && JSON.stringify(PR.on) === '["world","world","scene"]',
+  'MSAA-PLANE on: the world\'s target is the target\'s twin at zero samples (size, colour-space flags, float depth)': PR.wTarget === true,
+  'MSAA-PLANE on: the world pass draws neither the plane nor what stands before it (the clouds\' quad), the camera\'s own layers':
+    PR.wDrew === 'ground' && PR.wCam === true,
+  'MSAA-PLANE on: the world pass\'s shadow walk still sees the plane, and both lights are lit':
+    PR.wShadow === 'ground,wing' && PR.wLights === 'sun,lamp',
+  'MSAA-PLANE on: the plane\'s pass draws into the multisampled target with the plane\'s layer alone':
+    PR.cTarget === true && PR.cCam === true,
+  'MSAA-PLANE on: the plane\'s pass draws the plane, the clouds\' quad and the copy quad - not the ground, not a post the camera did not see':
+    PR.cDrew === 'wing,cloudComposite,msaaPlaneCopy',
+  'MSAA-PLANE on: the plane\'s pass sees the SAME lights as the world (no program re-keys) and draws no shadow map':
+    PR.cLights === 'sun,lamp' && PR.cShadow === null,
+  'MSAA-PLANE on: the plane\'s pass clears nothing, draws no background, walks no matrices': PR.cFlags === true,
+  'MSAA-PLANE on: every mask, the shadow pass, autoClear, the background and the scene\'s children are put back': PR.restored === true,
+  'MSAA-PLANE on: planeState counts the frame (1 plane frame, the wing + the clouds\' quad walked, 2 lights)':
+    !!PR.state && PR.state.frames === 1 && PR.state.after === 1 && PR.state.lights === 2 && PR.state.layer === API.PLANE_LAYER && PR.state.world === '800x600',
+  'MSAA-PLANE on: the garage draws as today (nothing handed over)': JSON.stringify(PR.garage) === '["garage","scene"]',
+  'MSAA-PLANE on: the handover is for ONE render (the next world frame without one draws as today)': JSON.stringify(PR.noHand) === '["world","scene"]',
+  'MSAA-PLANE on: a target at zero samples (a tier or a cap) draws as today': JSON.stringify(PR.cap0) === '["world","scene"]',
+  'MSAA-PLANE off again: today\'s frame, the world\'s target let go': JSON.stringify(PR.offAgain) === '["world","scene"]' && PR.freed === true,
+  'MSAA-PLANE: the layer is its own (not shadow_near\'s 2/3/5, the hangar\'s 3/4, the warm draw\'s 29, UI_LAYER\'s 30, 31)':
+    [2, 3, 4, 5, 29, 30, 31].indexOf(API.PLANE_LAYER) < 0 && API.PLANE_LAYER >= 0 && API.PLANE_LAYER < 32
+    && !new RegExp('LAYER\\s*=\\s*' + API.PLANE_LAYER + '\\b').test(app),
+  'MSAA-PLANE: app.js hands the craft over only with the switch on and out of the garage, before the one render line':
+    /if \(aa && aa\.planeOnly && aa\.planeOnly\(\) && !inGarage\) aa\.setPlaneCraft\(craft, scene, msaaPlaneAfter\(\)\);\s*\n\s*if \(aa\) framePresented = aa\.render\(/.test(app),
+  'MSAA-PLANE: the copy writes the depth as stored (gl_FragDepth, the test at ALWAYS, no blending) and the copy material is MATLIB\'s':
+    /gl_FragDepth = texelFetch\(tDep, p, 0\)\.r;/.test(src) && /depthFunc: THREE\.AlwaysDepth, blending: THREE\.NoBlending/.test(src)
+    && /MATLIB\.make\(THREE, 'shader'/.test(src),
 
   // --- the finding that is not anti-aliasing -------------------------------
   'the blending trap is written down where it will be looked for, with numbers':
