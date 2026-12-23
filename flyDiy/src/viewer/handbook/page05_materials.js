@@ -57,6 +57,6 @@ const PAGE05B = { num: '05', short: 'Materials', title: 'Build the wing for the 
               fold: [[[0, 0], [1.6, 0], [2.3, 5], [3.0, 7.5], [3.45, 10], [3.62, 72], [3.75, 64], [3.9, 70], [4.2, 68]], 'linear'],
               pitch: [[[0, 0], [3.7, 0], [5.6, -16]], 'ease-in'] } },
     WING5('light', 'sturdy', 'Fit a sturdy wing') ] };
-  (G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])).push(Object.assign(PAGE05A, { id: '05A' }), Object.assign(PAGE05B, { id: '05B' }));
+  (G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])).push(Object.assign(PAGE05A, { id: '05A', topic: 'build' }), Object.assign(PAGE05B, { id: '05B', topic: 'build' }));
   if (typeof module !== 'undefined') module.exports = { PAGE05A, PAGE05B };
 })();

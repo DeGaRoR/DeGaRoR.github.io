@@ -47,6 +47,6 @@ const PAGE04A = { num: '04', short: 'Cooling', title: 'Climbs need big inlets', 
 const PAGE04B = { num: '04', short: 'Cooling', title: 'Hot air needs to get out', ...PICS_4B, legend: [EXIT_DEF, OIL_DEF],
   steps: [CLIMB(true, 'Big exit', [63, 97], 'uw'), SWAP('cut', 'big', 'small', 'Shrink the exit'),
           CLIMB(false, 'Small exit', [91, 131], 'uw'), SWAP('cut', 'small', 'big', 'Open the exit')] };
-  (G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])).push(Object.assign(PAGE04A, { id: '04A' }), Object.assign(PAGE04B, { id: '04B' }));
+  (G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])).push(Object.assign(PAGE04A, { id: '04A', topic: 'build' }), Object.assign(PAGE04B, { id: '04B', topic: 'build' }));
   if (typeof module !== 'undefined') module.exports = { PAGE04A, PAGE04B };
 })();

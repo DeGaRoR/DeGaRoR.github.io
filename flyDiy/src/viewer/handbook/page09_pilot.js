@@ -152,6 +152,6 @@ const PAGE12A = { num: '12', short: 'Floats', theme: 'pilot', title: 'Ease the n
               up: [[[0, 7], [0.6, 7], [2, 6], [3.4, 5], [11.6, 5], [12.0, 3], [12.4, 3]], 'ease-in-out'],
               stick: [[0, 0], [0.4, 0], [1, 22], [11.6, 22], [12.0, 4]] } },
     HOLD12(false, 'Ease the stick forward') ] };
-  (G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])).push(Object.assign(PAGE09A, { id: '09A' }), Object.assign(PAGE09B, { id: '09B' }), Object.assign(PAGE10A, { id: '10A' }), Object.assign(PAGE11A, { id: '11A' }), Object.assign(PAGE11B, { id: '11B' }), Object.assign(PAGE12A, { id: '12A' }));
+  (G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])).push(Object.assign(PAGE09A, { id: '09A', topic: 'fly' }), Object.assign(PAGE09B, { id: '09B', topic: 'fly' }), Object.assign(PAGE10A, { id: '10A', topic: 'fly' }), Object.assign(PAGE11A, { id: '11A', topic: 'fly' }), Object.assign(PAGE11B, { id: '11B', topic: 'fly' }), Object.assign(PAGE12A, { id: '12A', topic: 'fly' }));
   if (typeof module !== 'undefined') module.exports = { PAGE09A, PAGE09B, PAGE10A, PAGE11A, PAGE11B, PAGE12A };
 })();

@@ -183,6 +183,6 @@ const PAGE07E = { num: '07', short: 'Body', title: 'Each frame follows, until yo
       keys: { zt: SWAP7(1, K7E, 2, K7E), slider: [[0, -1], [1.0, -1], [2.6, 1]], ly: { 1: [[0, 1], [1.4, 1], [2.6, 0]], 2: [[0, 0], [1.4, 0], [2.6, 1]] } } },
     { kind: 'fix', name: 'Ticked again: it follows', dur: 6, scene: 'body', plane: 'body', hand: { icon: 'slider', ends: ['tick', 'own'] },
       keys: { zt: SWAP7(2, K7E, 0, K7E), slider: [[0, 1], [1.0, 1], [2.6, -1]], ly: { 2: [[0, 1], [1.4, 1], [2.6, 0]], 0: [[0, 0], [1.4, 0], [2.6, 1]] } } } ] };
-  (G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])).push(Object.assign(PAGE07A, { id: '07A' }), Object.assign(PAGE07B, { id: '07B' }), Object.assign(PAGE07C, { id: '07C' }), Object.assign(PAGE07D, { id: '07D' }), Object.assign(PAGE07E, { id: '07E' }));
+  (G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])).push(Object.assign(PAGE07A, { id: '07A', topic: 'build' }), Object.assign(PAGE07B, { id: '07B', topic: 'build' }), Object.assign(PAGE07C, { id: '07C', topic: 'build' }), Object.assign(PAGE07D, { id: '07D', topic: 'build' }), Object.assign(PAGE07E, { id: '07E', topic: 'build' }));
   if (typeof module !== 'undefined') module.exports = { PAGE07A, PAGE07B, PAGE07C, PAGE07D, PAGE07E };
 })();

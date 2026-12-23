@@ -95,6 +95,6 @@ const PAGE08C = { num: '08', short: 'Fin', title: 'Expert rows move one point at
     { kind: 'fix', name: 'Move the horn cut', dur: 10, scene: 'tail', plane: 'tail', hand: { icon: 'slider', ends: ['low', 'high'] },
       keys: { zt: { '0.horn': [[0, 1], [1.0, 1], [1.35, 0], [9.05, 0], [9.4, 1]], '3.horn': [[0, 0], [2.45, 0], [2.8, 1], [4.25, 1], [4.6, 0]], '4.horn': [[0, 0], [5.65, 0], [6.0, 1], [7.65, 1], [8.0, 0]] }, slider: [[0, 0], [1.2, 0], [2.4, -1], [4.6, -1], [5.6, 1], [8, 1], [9, 0]],
               ly: { 0: [[0, 1], [1.4, 1], [2.4, 0], [8, 0], [9, 1]], 3: [[0, 0], [1.4, 0], [2.4, 1], [4.6, 1], [5.6, 0]], 4: [[0, 0], [4.6, 0], [5.6, 1], [8, 1], [9, 0]] } } } ] };
-  (G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])).push(Object.assign(PAGE08A, { id: '08A' }), Object.assign(PAGE08B, { id: '08B' }), Object.assign(PAGE08C, { id: '08C' }));
+  (G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])).push(Object.assign(PAGE08A, { id: '08A', topic: 'build' }), Object.assign(PAGE08B, { id: '08B', topic: 'build' }), Object.assign(PAGE08C, { id: '08C', topic: 'build' }));
   if (typeof module !== 'undefined') module.exports = { PAGE08A, PAGE08B, PAGE08C };
 })();

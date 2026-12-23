@@ -30,11 +30,18 @@
   'use strict';
   const W = typeof window !== 'undefined' ? window : null;
   const doc = typeof document !== 'undefined' ? document : null;
-  const B = W && W.BOOT, K = W && W.HANDBOOK, PAGES = (W && Array.isArray(W.HANDBOOK_PAGES)) ? W.HANDBOOK_PAGES : [];
+  const B = W && W.BOOT, K = W && W.HANDBOOK, ALL = (W && Array.isArray(W.HANDBOOK_PAGES)) ? W.HANDBOOK_PAGES : [];
+  // HANDBOOK-7 (the user, 23 Dec: "The tuto for the labs should only concern building, not piloting"): every chapter says
+  // its topic (page*.js: topic 'build' | 'fly'); in the Lab - the garage-only boots, FLYDIY_MODE 'garage' (the welcome's
+  // "Garage only", the phone always) or the profile's garage boot - the deck is the 'build' chapters alone. Read at each
+  // screen (deck()): the mode is chosen after this file may have run
+  const lab = () => { try { return W.FLYDIY_MODE === 'garage' || !!(W.PROFILE && W.PROFILE.is && W.PROFILE.is('boot', 'garage')); } catch (e) { return false; } };
+  const deckOf = inLab => (inLab ? ALL.filter(p => p.topic === 'build') : ALL);
+  let PAGES = deckOf(lab());
   const $ = id => (doc && doc.getElementById) ? doc.getElementById(id) : null;
   const host = $('bootHb'), boot = $('boot');
   let off = false; try { off = /[?&]handbook=0\b/.test(W.location.search); } catch (e) {}
-  if (!B || !B.hasUI || !K || !host || !boot || !PAGES.length || off) return;
+  if (!B || !B.hasUI || !K || !host || !boot || !ALL.length || off) return;
 
   const BASE = 'media/handbook/', SKEY = 'flydiy.hb.seen', OKEY = 'flydiy.hb.off', MIN_MS = 8000;
   const now = () => ((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now());
@@ -137,7 +144,9 @@
   host.querySelector('.hbNext').addEventListener('click', () => step(1));
 
   // the chapter made ready under the last screen, if there is one
-  const deal = () => { back.hidden = !hid; if (hid) close(); else open(next && !next.dead ? next.i : pick(), false); };
+  // the deck for this screen (HANDBOOK-7): the Lab's or the whole; a change of deck drops the indices of the old one
+  function deck() { const d = deckOf(lab()); if (d.length && (d.length !== PAGES.length || d.some((p, i) => p !== PAGES[i]))) { if (!host.hidden) close(); PAGES = d; cur = -1; next = null; want = null; } }
+  const deal = () => { deck(); back.hidden = !hid; if (hid || !PAGES.length) close(); else open(next && !next.dead ? next.i : pick(), false); };
   let screen = null;   // the set on screen: null = none up
   B.onShow = set => { screen = set || 'boot'; if (set === 'settings') { close(); back.hidden = true; } else deal(); };
   B.onHide = () => { screen = null; back.hidden = true; close(); };
@@ -151,7 +160,7 @@
   }
   host.querySelector('.hbHide').addEventListener('click', () => setOff(true));
   back.addEventListener('click', () => setOff(false));
-  B.hb = { setOff, off: () => hid, open, close, prepare, pages: PAGES, current: () => (host.hidden || cur < 0 ? null : PAGES[cur].id) };
+  B.hb = { setOff, off: () => hid, open, close, prepare, get pages() { return PAGES; }, all: ALL, inLab: lab, current: () => (host.hidden || cur < 0 ? null : PAGES[cur].id) };
   // A SCREEN ALREADY UP (HANDBOOK-5: the file arrives when it arrives): the page's first screen, or any later one - join
   // it (the settings screen shows no lesson); none up: nothing, the next BOOT.show deals
   if (B.state !== 'gone' && !boot.hidden && !boot.classList.contains('gone')) {

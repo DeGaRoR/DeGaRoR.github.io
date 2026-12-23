@@ -67,6 +67,6 @@ const GEAR6B = (from, to, name) => ({ kind: 'fix', dur: 6, scene: 'garage', wide
           fade: [[[0, from === 'back' ? 0 : 1], [1.0, from === 'back' ? 0 : 1], [3.4, to === 'back' ? 0 : 1]], 'ease-in-out'] } });
 const PAGE06B = { num: '06', short: 'Wheels', title: 'Nose wheels need the mains behind', ...PICS_6B, legend: [MAINS_DEF, CG6_DEF],
   steps: [LOADED(true), GEAR6B('back', 'fwd', 'Move the wheels forward'), LOADED(false), GEAR6B('fwd', 'back', 'Move the wheels back')] };
-  (G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])).push(Object.assign(PAGE06A, { id: '06A' }), Object.assign(PAGE06B, { id: '06B' }));
+  (G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])).push(Object.assign(PAGE06A, { id: '06A', topic: 'build' }), Object.assign(PAGE06B, { id: '06B', topic: 'build' }));
   if (typeof module !== 'undefined') module.exports = { PAGE06A, PAGE06B };
 })();

@@ -65,6 +65,6 @@ const PAGE01B = { num: '01', short: 'Balance', title: 'Weight not too far ahead'
               stick: [[0, 0], [1, 0], [1.5, 24], [2.9, 24], [3.25, 6], [3.7, 26], [4.6, 26], [4.95, 6], [5.4, 26], [6.3, 26], [6.65, 6], [7.1, 26], [8, 26], [8.35, 6], [8.6, 26], [8.9, 26], [9.2, 0]],
               pitch: [[0, 0], [1.72, 0], [2.82, -10], [3.4, -10.3], [4.0, -7.4], [4.8, -10.5], [5.7, -7.3], [6.5, -10.5], [7.4, -7.2], [8.2, -9], ...TO_CRASH.pitch], tip: TO_CRASH.tip } },
     MOVE(0.9, 0, HEAVY, AS_BUILT, AMBER, GREEN, 'Move the wing forward') ] };
-  (G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])).push(Object.assign(PAGE01A, { id: '01A' }), Object.assign(PAGE01B, { id: '01B' }));
+  (G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])).push(Object.assign(PAGE01A, { id: '01A', topic: 'build' }), Object.assign(PAGE01B, { id: '01B', topic: 'build' }));
   if (typeof module !== 'undefined') module.exports = { PAGE01A, PAGE01B };
 })();

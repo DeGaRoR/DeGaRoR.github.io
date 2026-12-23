@@ -68,6 +68,10 @@ for (const p of pages) {
   check(/^\d\d[A-Z]$/.test(id), `chapter id ${id} is not NN + letter`);
   check(!ids.has(id), `chapter id ${id} twice`); ids.add(id);
   check(p.num === id.slice(0, 2), `${id}: num ${p.num} is not its id's number`);
+  // HANDBOOK-7 (the user, 23 Dec: "The tuto for the labs should only concern building, not piloting"): every chapter
+  // says its topic, and a piloting chapter (theme 'pilot', its blue "Piloting" badge) is always 'fly'
+  check(p.topic === 'build' || p.topic === 'fly', `${id}: topic ${p.topic} is neither 'build' nor 'fly' (boot_hb.js deals the Lab the 'build' chapters alone)`);
+  check((p.theme === 'pilot') === (p.topic === 'fly'), `${id}: theme ${p.theme} and topic ${p.topic} disagree (a piloting chapter is 'fly', a 'fly' chapter wears the piloting badge)`);
   check(typeof p.short === 'string' && p.short.length > 0, `${id}: no short topic for the header`);
   check(typeof p.title === 'string' && p.title.length > 0 && p.title.length <= 48, `${id}: the title is missing or over 48 characters`);
   check(!/\d/.test(p.title || ''), `${id}: the title has a number in it ("${p.title}") - the pages teach principles`);
@@ -93,7 +97,7 @@ for (const p of pages) for (const pl of Object.values(p.planes || {})) for (cons
 const boot = read('src/viewer/boot.js'), body = read('src/viewer/body.html'), hook = read('src/viewer/handbook/boot_hb.js');
 check(/B\.onShow\(B\.set, opt\)/.test(boot) && /B\.onHide\(\)/.test(boot), 'boot.js lost its onShow / onHide hooks (boot_hb.js opens and closes the chapters on them)');
 check(/<div id="bootHb" hidden><\/div>/.test(body), 'body.html lost the #bootHb host');
-check(/flydiy\.hb\.off/.test(hook) && /class=\\?"hbHide\\?"/.test(hook) && /id = 'bootHbShow'/.test(hook) && /if \(hid\) close\(\); else open\(/.test(hook), 'boot_hb.js: the lessons can no longer be hidden and brought back, or a hidden one still shows');
+check(/flydiy\.hb\.off/.test(hook) && /class=\\?"hbHide\\?"/.test(hook) && /id = 'bootHbShow'/.test(hook) && /if \(hid( \|\| !PAGES\.length)?\) close\(\); else open\(/.test(hook), 'boot_hb.js: the lessons can no longer be hidden and brought back, or a hidden one still shows');
 check(/handbook=0/.test(hook), 'boot_hb.js no longer stands down on ?handbook=0');
 check(/'settings'/.test(hook), 'boot_hb.js no longer closes on the settings set');
 check(!/<\/script/i.test(fs.readdirSync(HB).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(path.join(HB, f), 'utf8')).join('')), 'a handbook file holds "</script" (it is inlined in a <script>)');
@@ -113,6 +117,9 @@ for (const f of present) { const n = fs.statSync(path.join(MEDIA, f)).size; chec
 for (const p of pages) { const kb = [...new Set(Object.values(p.images || {}))].reduce((a, f) => a + (present.includes(f) ? fs.statSync(path.join(MEDIA, f)).size : 0), 0) / 1024; check(kb <= 150, `${p.id}: its pictures weigh ${kb.toFixed(0)} KB (150 at most: it is fetched while the game loads)`); }
 
 console.log(`  ${pages.length} chapters (${[...ids].join(' ')}), ${named.size} pictures`);
+// HANDBOOK-7: the Lab's deck is the 'build' chapters, read at each screen (GATE HBPHONE reads it on the phone's own boot)
+check(/const deckOf = inLab => \(inLab \? ALL\.filter\(p => p\.topic === 'build'\) : ALL\)/.test(hook) && /W\.FLYDIY_MODE === 'garage'/.test(hook) && /const deal = \(\) => \{ deck\(\);/.test(hook), 'boot_hb.js no longer deals the Lab (FLYDIY_MODE garage) the build chapters alone, at each screen');
+console.log('  ' + pages.filter(p => p.topic === 'build').length + ' build chapters (the Lab), ' + pages.filter(p => p.topic === 'fly').length + ' fly');
 // HANDBOOK-5: the hook joins a screen already up, and the file in a browser
 check(/A SCREEN ALREADY UP \(HANDBOOK-5/.test(hook) && /B\.state !== 'gone'/.test(hook) && /let back = \$\('bootHbShow'\)/.test(hook), 'boot_hb.js no longer joins a screen already up (its file arrives when it arrives) or makes a second \'show lessons\'');
 if (!process.argv.includes('--no-browser') && !fails) {

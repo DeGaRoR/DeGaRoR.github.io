@@ -148,6 +148,6 @@ const PAGE02E = { num: '02', short: 'Wings', title: 'Dihedral levels the wings',
               stick: [[0, 0]] } },
     TILT(0, 6, 'Tilt the wings up') ] };
   SH.p02 = { PICS, PAGE02A };   // page 05 races this take-off again
-  (G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])).push(Object.assign(PAGE02A, { id: '02A' }), Object.assign(PAGE02B, { id: '02B' }), Object.assign(PAGE02C, { id: '02C' }), Object.assign(PAGE02D, { id: '02D' }), Object.assign(PAGE02E, { id: '02E' }));
+  (G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])).push(Object.assign(PAGE02A, { id: '02A', topic: 'build' }), Object.assign(PAGE02B, { id: '02B', topic: 'build' }), Object.assign(PAGE02C, { id: '02C', topic: 'build' }), Object.assign(PAGE02D, { id: '02D', topic: 'build' }), Object.assign(PAGE02E, { id: '02E', topic: 'build' }));
   if (typeof module !== 'undefined') module.exports = { PAGE02A, PAGE02B, PAGE02C, PAGE02D, PAGE02E };
 })();

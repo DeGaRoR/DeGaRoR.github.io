@@ -115,6 +115,6 @@ const PAGE03C = { num: '03', short: 'Tail', title: 'Crosswinds need a big fin', 
               move: [[[0, [0, 0]], [4.2, [0, 0]], [4.8, [-0.08, 0]], [5.3, [-0.32, 0.02]], [5.7, [-0.66, 0.05]], [6.1, [-0.95, 0.08]], [6.6, [-1.12, 0.1]], [7.0, [-1.16, 0.1]]], 'linear'],
               stick: [[0, 0]] } },
     FIN(0.5, 1, 'Grow the fin') ] };
-  (G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])).push(Object.assign(PAGE03A, { id: '03A' }), Object.assign(PAGE03B, { id: '03B' }), Object.assign(PAGE03C, { id: '03C' }));
+  (G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = [])).push(Object.assign(PAGE03A, { id: '03A', topic: 'build' }), Object.assign(PAGE03B, { id: '03B', topic: 'build' }), Object.assign(PAGE03C, { id: '03C', topic: 'build' }));
   if (typeof module !== 'undefined') module.exports = { PAGE03A, PAGE03B, PAGE03C };
 })();
