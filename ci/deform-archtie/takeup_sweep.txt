@@ -1,0 +1,39 @@
+TOW TAKEUP sweep, the Archaeopteryx's CG-release case (helper 23). F = 3b4d52b49885615a814407173995b37ffc70ae12, rev-parse 3b4d52b49885615a814407173995b37ffc70ae12, built (node tools/build.js, exit 0, build 8807f454bd80, not committed)
+
+REPRODUCED: stTieK 1 gives up.bank 4.39 deg (B's 4.4, TAKEUP ok) and stTieK 10 gives 6.62 deg (F's 6.6, TAKEUP FAILED).
+
+DEFORM'S QUESTION: B's 4.4 deg is a REAL margin, and the tie at 10 really eats it. It is not a ground roll that scatters 3-8 deg.
+ - The nuisances are small. At stTieK 1, (ii) and (iii) give 4.23 to 4.46 deg (spread 0.23). At stTieK 10 they give 6.62 to 6.90 deg (spread 0.28), and every case FAILS. The 2.2 deg step from 1 to 10 is about 8x that spread.
+ - BUT perturbation (i), the start delayed 1 frame, is not a nuisance as made. It changes the run itself: no lift-off in 25 s and bank 1.1 deg, at both 1 and 10. It is left out of the spread. A probe artefact is likely: car and glider stepped 1 frame with no line before/after and no hands, so the tow driver's start differs. That is not proven.
+ - The bank is NOT monotonic in stTieK. It is flat from 1 to 5 (4.39, 4.39, 4.19, 3.77, 4.40) and jumps between 5 and 10 (6.62). So B sits 0.6 deg under the 5 deg limit, any tieK up to 5 stays green, and 10 crosses it.
+ - bank0 explains none of the change. bank0 is -1.00 deg at 1 and -0.97 deg at 10 (0.03 deg; left wing down at rest), and pitch0 is -8.01 / -8.07 deg.
+ - No wingtip is on the ground at the start. The outermost nodes (6.50 m out) are 1.24 m (L) and 1.45 m (R) up. The lowest node of each outer half-wing is 1.09 m (L) and 1.20 m (R) up, at 3.27 m out, so the "on the ground" flag (node centre <= 1 cm) is no on both sides. The settle is not a tip setting down.
+ - The LEFT wing goes down during the run in every case.
+
+HOW: tools/_tow_check.js copied (the loader, the world and launch() verbatim), with measuring and perturbation hooks added in the copy (probe/atp_gen.py makes probe/takeup_sweep.js from the tree's file). It runs from the scratch dir with TOW_TOOLS=<F>/flyDiy/tools. Nothing in the tree was edited; git status shows only the build's outputs.
+ Case: launch({ key: 'archaeopteryx', T: 25, after: 1 }), TAKEUP's CG release, judged as the gate does (up.down > 5 or up.bank > 5 = FAILED).
+ stTieK: set on the card's cage row in memory (DS.ARCHETYPES archaeopteryx .over.cage.stTieK = k, then the joined build made again). The spec's tail.tieK comes from it (60_gen_spec clamps it to 1..10 and deletes it at 1).
+ bank0 / pitch0: read before the first frame of the run, after the 120-frame settle and all setup (car placed, line made); bank + = the right wing down (tow.js sign). The gate's own pitch0 (read after frame 0) is shown beside it.
+ (i) start delayed 1 frame: after all setup, one extra sim.step(1/60) + car.step(1/60) with no line before/after and no hands, then the run as the gate's.
+ (ii) the wing runner's start / first input shifted 1 frame: the hands (which drive the wing runner and the controls) are not called on frame 0; the line acts from frame 0 as before.
+ (iii) +0.05 kg on the tail-tip node: the node farthest aft of the CG along the body x axis at placement; sim.m[node] += 0.05 before the settle (sim.totalM not updated, 0.05 kg). The node's index was meant to print but did not (launch copies its options); the perturbation itself was applied (the outermost nodes shift: R 6.39 / L 6.61 m out, against 6.50).
+
+a) THE SWEEP (probe/sweep_a.log, whole lines there). One line per stTieK: bank0 | pitch0 | tip down at rest | up.bank | up.down | run.bank | lift t / V | TAKEUP
+  stTieK 1    | bank0 -1.00 | pitch0 -8.01 (gate pitch0 -7.93) | tip down at rest: left  | up.bank 4.39 | up.down 2.89 | run.bank 4.39 | lift 8.77 s / 16.87 m/s | TAKEUP ok
+  stTieK 1.5  | bank0 -0.99 | pitch0 -8.01 (gate pitch0 -7.92) | tip down at rest: left  | up.bank 4.39 | up.down 2.96 | run.bank 4.39 | lift 8.77 s / 16.86 m/s | TAKEUP ok
+  stTieK 2    | bank0 -0.99 | pitch0 -8.01 (gate pitch0 -7.92) | tip down at rest: left  | up.bank 4.19 | up.down 3.01 | run.bank 4.19 | lift 8.75 s / 16.84 m/s | TAKEUP ok
+  stTieK 3    | bank0 -0.98 | pitch0 -8.01 (gate pitch0 -7.93) | tip down at rest: left  | up.bank 3.77 | up.down 3.03 | run.bank 3.90 | lift 8.73 s / 16.81 m/s | TAKEUP ok
+  stTieK 5    | bank0 -0.98 | pitch0 -8.03 (gate pitch0 -7.94) | tip down at rest: left  | up.bank 4.40 | up.down 3.00 | run.bank 4.40 | lift 8.73 s / 16.82 m/s | TAKEUP ok
+  stTieK 10   | bank0 -0.97 | pitch0 -8.07 (gate pitch0 -7.98) | tip down at rest: left  | up.bank 6.62 | up.down 2.83 | run.bank 6.62 | lift 7.48 s / 16.81 m/s | TAKEUP FAILED
+
+b) THE PERTURBATIONS (probe/sweep_b.log; b-iii rerun in probe/sweep_tailrerun.log gives the same 4.46 / 6.71):
+  b) base                        | stTieK 1    | bank0 -1.00 | pitch0 -8.01 (gate pitch0 -7.93) | up.bank 4.39 | up.down 2.89 | run.bank 4.39 | run: left wing down (signed +2.97 / -4.39) | lift 8.77 s / 16.87 m/s | TAKEUP ok
+  b-i) start delayed 1 frame     | stTieK 1    | bank0 -1.02 | pitch0 -7.93 (gate pitch0 -7.84) | up.bank 1.14 | up.down 0.53 | run.bank 1.14 | run: left wing down (signed +0.00 / -1.14) | lift none in 25 s | TAKEUP ok
+  b-ii) hands/runner +1 frame    | stTieK 1    | bank0 -1.00 | pitch0 -8.01 (gate pitch0 -7.93) | up.bank 4.23 | up.down 3.02 | run.bank 4.23 | run: left wing down (signed +3.16 / -4.23) | lift 8.80 s / 16.93 m/s | TAKEUP ok
+  b-iii) +0.05 kg tail tip       | stTieK 1    | bank0 -0.94 | pitch0 -8.02 (gate pitch0 -7.93) | up.bank 4.46 | up.down 2.90 | run.bank 4.46 | run: left wing down (signed +4.13 / -4.46) | lift 7.52 s / 16.87 m/s | TAKEUP ok
+  b) base                        | stTieK 10   | bank0 -0.97 | pitch0 -8.07 (gate pitch0 -7.98) | up.bank 6.62 | up.down 2.83 | run.bank 6.62 | run: left wing down (signed +3.89 / -6.62) | lift 7.48 s / 16.81 m/s | TAKEUP FAILED
+  b-i) start delayed 1 frame     | stTieK 10   | bank0 -0.99 | pitch0 -7.98 (gate pitch0 -7.89) | up.bank 1.11 | up.down 0.47 | run.bank 1.11 | run: left wing down (signed +0.00 / -1.11) | lift none in 25 s | TAKEUP ok
+  b-ii) hands/runner +1 frame    | stTieK 10   | bank0 -0.97 | pitch0 -8.07 (gate pitch0 -7.98) | up.bank 6.90 | up.down 2.55 | run.bank 6.90 | run: left wing down (signed +3.69 / -6.90) | lift 7.52 s / 16.85 m/s | TAKEUP FAILED
+  b-iii) +0.05 kg tail tip       | stTieK 10   | bank0 -0.91 | pitch0 -8.07 (gate pitch0 -7.98) | up.bank 6.71 | up.down 2.85 | run.bank 6.71 | run: left wing down (signed +3.90 / -6.71) | lift 7.48 s / 16.81 m/s | TAKEUP FAILED
+
+UTC: sweep a 2026-12-23T12:33:06Z -> 2026-12-23T12:35:21Z; b 2026-12-23T12:35:39Z -> 2026-12-23T12:37:19Z; nproc 4; node v22.24.0; nothing beside.
