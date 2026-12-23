@@ -30,3 +30,6 @@ wrote ci_out/pax_before_cq.png 1400x1263 (18.4 s)
 stills: pax_after_cq.png pax_before_cq.png 
 ##### gates A (11:09:45)
 ##### gates A exit 1
+base HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e (want 30bc6dbc9c454b9a806e1f44de43fb22984d394e)
+base build exit 0: build f511611a9496
+##### gates B (11:15:19)
