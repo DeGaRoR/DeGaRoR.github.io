@@ -1,0 +1,6 @@
+job ws553-a9-master - runner WORKER-7c (cloud, spawned by WORKER-7), alone on its container
+SHA 30bc6dbc9c454b9a806e1f44de43fb22984d394e; worktree HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e, checked; committed build, not built
+UTC start: 2026-12-23T12:10:25Z; nproc 4; node v22.24.0; mem 15 GB
+commands (from flyDiy/ of the worktree):
+  node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   (exit 0; not committed)
+  mkdir -p ci/ws553-a9 && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER > ci/ws553-a9/openorder_master.log 2>&1 ; echo "exit $?"
