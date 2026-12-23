@@ -322887,3 +322887,31 @@ The user, 10 Dec: "Let's go to 10 ... Chop off a couple of test or stickers slot
 - PICTURES: thumbs + heroes + fiches + physics for list_123 (its new name) and list_124, on this tree built (A0's GPU
   slot 22 Dec 14:53): Dart 40 HELD - over yield, breaks at 6.36 g; Dart 20 5.94 g. The built files are newcards-4's
   byte for byte (b673845fad95: the plane list and the cards are not build inputs).
+
+## WS-518: SIDE SCOOPS ON THE COWL; THE DART 40 TAKES THE PAIR AND CERTIFIES ON ITS COOLING (22-23 Dec 2026, * Planes)
+- The user, 22 Dec: "Add 2 side inlets to the dart 40 as proof of the new dev and show me", "we need to be able to move
+  them on the side", "control up, down and lateral individually ... separate for the bottom scoop and the lateral
+  ones", "Replace the dart with your middle version, and I'll move the scoops later", "Pair forward is OK"; ~23:15:
+  "Dart 40, you can enlarge the spinner inlet so you get it to certify".
+- THE ROWS (tools/_cowl_rows.js, a new group "Side scoops", g_scoop2): a mirrored pair of the chin scoop turned to the
+  flanks - on, facing (as the chin scoop / the propeller / the firewall), fore / aft (the mouth's station, reaching
+  past the firewall to 1.2), up / down (the mouth's height on the flank, -1 bottom line to +1 top line), in / out (sunk,
+  or proud on a skirt), and its own length, half-width, half-height, held section, tapers, angularity, mouth opening,
+  hug / rake, lip and duct. EVERY ROW ABSENT AT ITS DEFAULT: no saved build gains a key; each shape row shows the chin's
+  value until moved. tools/_cowl_gen.js: buildScoop1 (the chin) is the old buildScoop byte for byte and reads none of
+  the pair's keys; the pair reads only its own key, else the chin's.
+- THE COOLING: coolOpenings counts the pair's open mouths (x 2) - facing as the chin into scoop / scoopAlt, facing the
+  other way into scoopOpp / scoopOppAlt (62_gen_aero genCoolOpen: on a pusher whose chin faces the air, an outlet);
+  _cage_join writes scoopOpp / scoopOppAlt / scoopN into spec.cooling only when present.
+- THE DART 40 (row 124, builds/player/blue_plane_4_2026-12-20.json, the user's asks only): the pair on, facing into the
+  air (the firewall end, this pusher's flight), the approved middle version to the vertex (headless mesh signature and
+  openings MATCH the same card with the pair rows absent); up / down left ABSENT (written as a height the solved angle
+  is 1.6e-9 rad, not 0, and the skin projection's branch at 0 moves a few vertices: to fix for the slider later). The
+  spinner inlet (the pusher's outlet) cw_apW / cw_apH 0.17 -> 0.215 (0.058 -> 0.112 m2); spec.cooling re-measured from
+  the card's rows. cool.climb 0.70 FAIL -> 1.23 PASS, cool.taxi 0.74 WARN -> 1.30 PASS (the outlet still the limit).
+  PLAQUE WITHDRAWN: the card changed, the garage re-certifies on the user's stand. The demo card stays out.
+- GATE COWL: 4 rows - no chin row moves the pair (19 rows), no pair row moves the chin (17), every pair row moves the
+  pair, the pair off draws and counts nothing.
+- GATES (cloud, 23 Dec): planes-ws518-a3 on 8d13e3a57 vs planes-ws518-m1 on master 8dec759d6, both whole after worker
+  restarts: the same 78 verdicts and the same 216 FAIL lines by name - no slice-only red. Stacked on Livery's
+  newcards-5 (row 124 is its card).
