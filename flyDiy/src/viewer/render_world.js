@@ -1178,11 +1178,21 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     if (parts.ring) { const A = rows.map(r => { const s = shadeOf(r); return { r, x: s.x, z: s.z, R: Math.max(s.hx, s.hz) }; }).sort((a, b) => a.x - b.x); let big = 0; for (const a of A) big = Math.max(big, a.R);
       for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length && A[j].x - A[i].x < A[i].R + big; j++) if (Math.hypot(A[j].x - A[i].x, A[j].z - A[i].z) < A[i].R + A[j].R) for (const q of [A[i].r, A[j].r]) shadeN.set(q, (shadeN.get(q) || 1) + 1); }
     const ROCK_CELL = 400, cellsOf = new Map();
-    for (const r of rows) { const k = Math.floor(r[0] / ROCK_CELL) + ',' + Math.floor(r[1] / ROCK_CELL); let a = cellsOf.get(k); if (!a) cellsOf.set(k, a = []); a.push(r); }
+    // WS-577 (STONE REACH, the user 23 Dec: 'stones are shown on 2 km without any culling or hiding... Grass disappears within 100 m'):
+    // a cell went at its BIGGEST stone's 1.5 px plus the cell's own reach (half a 400 m cell's diagonal, to ~280 m), so a 7 cm stone
+    // (1.5 px at ~50 m) stood to 330 m at least, and to 1-2 km in any cell holding one 0.75 m stone or a bumpy strip's field stone.
+    // Now each stone goes to a SIZE CLASS with cells of its own size - [largest extent m, cell m] - so a cell's reach stays under its
+    // own cut: A to 15 cm in 100 m cells, B to 30 cm in 200 m, C to 75 cm (the casters) and D (a strip's field stones, r[5], and
+    // anything bigger) in 400 m. The same stones, matrices, batches, rings and casters - only grouped by size. ?stonereach=0 = the cells as before
+    const STONE_REACH = !(typeof location !== 'undefined' && /[?&]stonereach=0/.test(location.search || ''));
+    const SIZE_CLS = STONE_REACH ? [[0.15, 100], [0.3, 200], [0.75, 400], [Infinity, 400]] : [[Infinity, ROCK_CELL]];
+    const extOf = r => STONE_REACH ? Math.max(r[3], r[5] || 0) : r[3];   // a field stone is as wide as its body (r[5], 2R): its extent on screen
+    for (const r of rows) { let ci = r[5] ? SIZE_CLS.length - 1 : SIZE_CLS.findIndex(c => extOf(r) <= c[0]); if (ci < 0) ci = SIZE_CLS.length - 1; const C = SIZE_CLS[ci][1];
+      const k = ci + ':' + Math.floor(r[0] / C) + ',' + Math.floor(r[1] / C); let a = cellsOf.get(k); if (!a) { cellsOf.set(k, a = []); a.cls = ci; } a.push(r); }
     for (const cellRows of cellsOf.values()) {
       const yOf = r => { const P = parts[r[4]], h0 = Math.max(0.05, P.bb[4] - P.bb[1]), sc = r[3] / h0; return groundH(r[0], r[1]) - P.bb[1] * sc - r[3] * (parts.bury || 0.15); };   // a third in the ground (the user, 9 Nov)
-      let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity, y0 = Infinity, y1 = -Infinity, big = 0;
-      const ys = cellRows.map(r => { const y = yOf(r); x0 = Math.min(x0, r[0]); x1 = Math.max(x1, r[0]); z0 = Math.min(z0, r[1]); z1 = Math.max(z1, r[1]); y0 = Math.min(y0, y); y1 = Math.max(y1, y); big = Math.max(big, r[3]); return y; });
+      let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity, y0 = Infinity, y1 = -Infinity, big = 0, lo = Infinity;
+      const ys = cellRows.map(r => { const y = yOf(r); x0 = Math.min(x0, r[0]); x1 = Math.max(x1, r[0]); z0 = Math.min(z0, r[1]); z1 = Math.max(z1, r[1]); y0 = Math.min(y0, y); y1 = Math.max(y1, y); big = Math.max(big, extOf(r)); lo = Math.min(lo, extOf(r)); return y; });
       const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2, reach = Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2;
       const grp = new THREE.Group();
       // the rings (THE RING ON THE GROUND, rockPartsOf): one mesh a cell, each a 3 x 3 grid draped on terrainH, 2 cm over it, turned and sized to its stone (shadeOf),
@@ -1246,9 +1256,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         }
       });
       let obj = grp;
-      if (THREE.LOD) { obj = new THREE.LOD(); obj.addLevel(grp, 0); obj.addLevel(new THREE.Group(), reach + 730 * Math.max(0.3, big)); }
+      // gone where the cell's largest stone is under ~1.5 px at 1080p, past the cell's own reach (WS-577: a size class's cell floors at its 7 cm, not at 0.3 m)
+      const cut = reach + 730 * Math.max(STONE_REACH ? 0.07 : 0.3, big);
+      if (THREE.LOD) { obj = new THREE.LOD(); obj.addLevel(grp, 0); obj.addLevel(new THREE.Group(), cut); }
       obj.name = 'rocks:' + o.id; obj.position.set(cx, cy, cz);
       obj.userData.rockBatches = grp.userData.rockBatches;   // the repaint disposes them (a batch owns its buffers)
+      obj.userData.stones = { cls: cellRows.cls, n: cellRows.length, lo, big, reach, cut };   // (WS-577: the size class, its stones and where they go)
       // WS-154 (PERF-LEAD 3 Dec, perf-lead-31; the walk probe: the new sites' rock fields rocks:w9-w15 composed their matrices
       // every frame, +200 of the census's updateMatrix rise): a field never moves once built (a repaint builds a new one) - its
       // matrices composed here once, its local compose off. Nothing of the rocks changes: their place, look and models are as built

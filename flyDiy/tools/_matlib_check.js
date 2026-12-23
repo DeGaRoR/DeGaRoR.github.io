@@ -268,7 +268,7 @@ async function stonesSide(batch, query, perturb) {
   const states = new Set([].concat(...draws.map(d => { const u = Object.assign({}, d.u); for (const k of Object.keys(u)) if (/batching|modelMatrix|modelViewMatrix|normalMatrix|@tex$|^rockMap\d$/.test(k) || (k + '@tex') in d.u) delete u[k]; return (d.mat.userData.rockMaps || [d.mat.map]).map(t => JSON.stringify([u, matVal(d.mat, t)])); })));
   let perCell = 0; for (const o of stood) perCell = Math.max(perCell, (o.userData.rockBatches || []).length);
   let frag = ''; for (const m of mats) if (m.userData.rockMaps) { const sh = { uniforms: {}, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader }; (m._atmoHook || m.onBeforeCompile).call(m, sh); frag = sh.fragmentShader; }
-  return { perCell, frag, stones: stones.sort(), meshes, mats: mats.size, draws: draws.length, states, parts, ctx };
+  return { perCell, frag, stones: stones.sort(), meshes, mats: mats.size, draws: draws.length, states, parts, ctx, cells: stood.map(o => o.userData.stones).filter(Boolean) };
 }
 
 // ---- 4. the program keys -----------------------------------------------------------------------------------------
@@ -456,6 +456,14 @@ function editCheck() {
     ok(SP.mats === 7 && SP.stones.length === SB.stones.length && SP.stones.every((s, i) => s === SB.stones[i]), '3 ?rockmaps=1 stands the same stones a batch a picture', SP.mats + ' materials');
     ok(S4.mats === 2 && S4.stones.length === SB.stones.length && S4.stones.every((s, i) => s === SB.stones[i]), '3 ?rockmaps=4 stands them in two groups of pictures', S4.mats + ' materials');
     ok(SW.stones.some((s, i) => s !== SB.stones[i]), 'SELF-TEST 3 one part pointed at its neighbour\'s picture turns the stones\' check red');
+    // WS-577 (STONE REACH, the user 23 Dec: 'stones are shown on 2 km'): the stones grouped by size class, each class in cells of its own size, go at their
+    // own 1.5 px - the same stones as the old 400 m cells (?stonereach=0), and no 7-15 cm stone drawn past ~180 m (the old cells: to its cell's biggest stone's)
+    { const SR = await stonesSide(true, '?stonereach=0');
+      ok(SR.stones.length === SB.stones.length && SR.stones.every((s, i) => s === SB.stones[i]), '3 WS-577: the size classes stand the same stones (geometry, matrix, material, caster) as the old cells', SB.stones.length + ' stones, ' + SB.cells.length + ' class cells against ' + SR.cells.length);
+      const LIM = [0.15, 0.3, 0.75, Infinity], CELL = [100, 200, 400, 400], small = C => Math.max(0, ...C.filter(c => c.lo <= 0.15).map(c => c.cut));
+      const off = SB.cells.filter(c => !(c.big <= LIM[c.cls] && c.reach <= CELL[c.cls] * Math.SQRT1_2 + 1 && Math.abs(c.cut - (c.reach + 730 * Math.max(0.07, c.big))) < 1e-6));
+      ok(SB.cells.length > SR.cells.length && !off.length && small(SB.cells) <= 0.15 * 730 + 100 * Math.SQRT1_2 + 1, '3 WS-577: each size class goes at its own distance (a 7-15 cm stone by ~180 m)', 'the farthest cut of a cell holding a 7-15 cm stone ' + small(SB.cells).toFixed(0) + ' m (the old cells ' + small(SR.cells).toFixed(0) + ' m); by class: ' + [0, 1, 2, 3].map(k => { const C = SB.cells.filter(c => c.cls === k); return C.length ? k + ': ' + C.length + ' cells to ' + Math.max(...C.map(c => c.cut)).toFixed(0) + ' m' : null; }).filter(Boolean).join(', ') + (off.length ? '; OFF: ' + JSON.stringify(off[0]) : ''));
+      ok(small(SR.cells) > 0.15 * 730 + 100 * Math.SQRT1_2 + 1, 'SELF-TEST 3 WS-577: the old cells fail the 7-15 cm reach', small(SR.cells).toFixed(0) + ' m'); }
     { const b = SB.frag, n = (b.match(/textureGrad\(/g) || []).length; ok(n === 7 && !/texture2D\(\s*(map|rockMap)/.test(b) && b.indexOf('dFdx(vMapUv)') < b.indexOf('if (vRockM'), '3 the shader reads one picture behind a branch, its gradients taken before', n + ' reads'); }
     const CL = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'cliffs.js'), 'utf8');
     ok(/MATLIB\.shared\(THREE, 'std', \{ map: q\.mat\.map \|\| null, roughness: 1, metalness: 0 \}(?:, null, '[^']*')?\)/.test(CL), '3 the cliffs ask the stones\' record (one material per map)');
