@@ -1,6 +1,6 @@
-2026-12-23T17:14:35Z
-RUNNING: pl-aero-g1: all 10 batches read (456 gates: 384 PASS, 60 FAIL, 12 NO VERDICT; pushed f6ea95ee5); the 12 no-verdict gates rerun ALONE, one per run, --jobs=2: 5 of 12 done (COMPSTEPS PASS, DMGGEAR FAIL - finished in 1611 s, HOUSEWORKER PASS, IMPSHARE PASS, NOCONES PASS); then the by-name comparison and the final push | DONE since: reds-ws576-2 bce8f2438, gliders-prop11 211c8d133, gliders-board2 f7a53b02f, gliders-prop10 f08644d61, gliders-prop9 4c788ba39, gliders-prop8 16e58055b, gliders-prop7 776eb4868, reds-ws576-1 2e89abf1d | DROPPED at their owners' word: ws550-1, heat-impact-6 | ON HELPERS: reds-rt3-1 (A0 REDS; since 17:14Z)
-QUEUE PLACES: 1 reds-rt3-1 (helper) / 2 pl-aero-g1 reruns-alone (here) / 3 heads-3 (after pl-aero-g1; A = 5f5348da0) / 4 cards-a4 rerun DERIVED,OPENORDER (after heads-3)
+2026-12-23T18:09:14Z
+RUNNING: gliders-size1 since ~18:10Z (USER-ASKED, 8b39c56ef, 6 flights ~60 min), then gliders-prop12 (same ref, 6 flights ~35 min) | pl-aero-g1: the 12 no-verdict gates rerun ALONE: 8 of 12 done (COMPSTEPS PASS, DMGGEAR FAIL, HOUSEWORKER PASS, IMPSHARE PASS, NOCONES PASS, PATCHWORKER PASS, PAVEXACT PASS, ROUNDTRIP FAIL (5)); RWYTREES running; then STRIPINC, STRIPWORKER, TREESHEETS, the by-name comparison and the final push | DONE since: reds-ws576-2 bce8f2438, gliders-prop11 211c8d133 (* Game: noted - that ref lacked the stab tie; prop12 re-flies on the trial), gliders-board2 f7a53b02f, gliders-prop10 f08644d61 | DROPPED at their owners' word: ws550-1, heat-impact-6 | ON HELPERS: reds-rt3-1 (A0 REDS; since 17:14Z)
+QUEUE PLACES: 1 reds-rt3-1 (helper) / 2 gliders-size1 (here) / 3 gliders-prop12 (here, after size1) / 4 pl-aero-g1 reruns-alone (here) / 5 heads-3 (after pl-aero-g1; A = 5f5348da0) / 6 cards-a4 rerun DERIVED,OPENORDER (after heads-3)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
