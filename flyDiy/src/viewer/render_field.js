@@ -225,6 +225,9 @@ const FIELD_VIEW = (() => {
       const P = [], N = [], C = [], U = [], c = Math.cos(a.hdg), sn = Math.sin(a.hdg), col = h => new THREE.Color().set(h);
       const SH = { top: 1.0, px: 0.82, nx: 0.62, pz: 0.9, nz: 0.7 };
       const labels = []; for (let m = -a.len / 2 + 100; m < a.len / 2 - 1; m += 100) labels.push(Math.round((a.len / 2 - m) / 100), Math.round((m + a.len / 2) / 100));
+      // WS-476: the Lab's water lane (20_world.js LABW, its SEA record) carries the same boards: its numbers in the same atlas
+      const sea = (world.aerodromes || []).find(w => w && w.kind === 'water' && Number.isFinite(w.len) && Number.isFinite(w.hdg)) || null;
+      if (sea) for (let m = -sea.len / 2 + 100; m < sea.len / 2 - 1; m += 100) labels.push(Math.round((sea.len / 2 - m) / 100), Math.round((m + sea.len / 2) / 100));
       const uniq = [...new Set(labels)], CW = 160, CH = 96, atlas = canvas(CW * (uniq.length + 1), CH), ag = atlas.getContext('2d');
       ag.fillStyle = '#ffffff'; ag.fillRect(0, 0, CW, CH);                                   // cell 0: plain white (the solids' colour is their vertex colour)
       const AR = rng(41);
@@ -248,12 +251,13 @@ const FIELD_VIEW = (() => {
       });
       const AW = atlas.width, WT = [[2 / AW, 0.02], [(CW - 2) / AW, 0.02], [(CW - 2) / AW, 0.98], [2 / AW, 0.98]];   // cell 0, whole: the weathered white
       const cell = n => { const k = uniq.indexOf(n) + 1, u0 = (k * CW + 4) / AW, u1 = ((k + 1) * CW - 4) / AW; return [[u1, 0.04], [u0, 0.04], [u0, 0.96], [u1, 0.96]]; };   // (the user 22 Dec: 'the normals of your boxes are inside out' - the faces were wound inward, so the far inner face showed, its number mirrored; wound outward now, the corners as first drawn)
-      const boxAt = (u, v, du, dv, y0, y1, k, fm, fp) => {   // a solid along (u) and across (v) the strip, y0..y1, colour k; fm / fp = the number on the face toward -u / +u
-        const W = (uu, vv) => [a.x + uu * c - vv * sn, a.z + uu * sn + vv * c];
+      const FA = { x: a.x, z: a.z, c, sn };
+      const boxAt = (u, v, du, dv, y0, y1, k, fm, fp, F) => {   // a solid along (u) and across (v) the strip (or the frame F), y0..y1, colour k; fm / fp = the number on the face toward -u / +u
+        const f = F || FA, W = (uu, vv) => [f.x + uu * f.c - vv * f.sn, f.z + uu * f.sn + vv * f.c];
         const q = [[u - du, v - dv], [u + du, v - dv], [u + du, v + dv], [u - du, v + dv]].map(([uu, vv]) => W(uu, vv));
         const quad = (p0, p1, p2, p3, sh, uv, kk) => { const kc = kk || k, t = uv || WT, pts = [p0, p1, p2, p3]; for (const j of [0, 2, 1, 0, 3, 2]) { const p = pts[j]; P.push(p[0], p[1], p[2]); N.push(0, 1, 0); C.push(kc.r * sh, kc.g * sh, kc.b * sh); U.push(t[j][0], t[j][1]); } };
         const lo = q.map(([x, z]) => [x, y0, z]), hi = q.map(([x, z]) => [x, y1, z]), WHITE = { r: 1, g: 1, b: 1 };
-        quad(hi[0], hi[3], hi[2], hi[1], SH.top);
+        quad(hi[0], hi[1], hi[2], hi[3], SH.top);   // (WS-476, seen from the Lab's top view: the top was wound downward - every box open from above, the circuit's view)
         quad(lo[0], lo[1], hi[1], hi[0], SH.nz); quad(lo[2], lo[3], hi[3], hi[2], SH.pz);
         quad(lo[1], lo[2], hi[2], hi[1], fp != null ? 1 : SH.px, fp != null ? cell(fp) : null, fp != null ? WHITE : null);    // the face toward +u (read rolling -u)
         quad(lo[3], lo[0], hi[0], hi[3], fm != null ? 1 : SH.nx, fm != null ? cell(fm) : null, fm != null ? WHITE : null);    // the face toward -u (read rolling +u)
@@ -265,6 +269,24 @@ const FIELD_VIEW = (() => {
         const v = side * (a.wid / 2 + 9);
         boxAt(m, v, 0.08, 0.08, 0, 1.0, DK);                                                              // the post
         boxAt(m, v, 0.1, 1.0, 1.0, 2.2, DK, Math.round((a.len / 2 - m) / 100), Math.round((m + a.len / 2) / 100));   // the board: what is left either way
+      }
+      // WS-476 THE WATER LANE'S MARKERS, in the strip's style and in the same mesh (no draw added): buoys every 50 m along both edges of the lane
+      // (muted orange and off-white in turn; nothing is drawn under the surface: the sheet writes no depth), a numbered board every 100 m on a post standing in the water 3 m
+      // outside each edge (the distance left either way), a row of yellow buoys across each end (the start and the end of the lane), and a
+      // plank dock beside the spawn at the near end (the start spot: the roll-out puts a float build 35 m in from that end)
+      if (sea) {
+        const F = { x: sea.x, z: sea.z, c: Math.cos(sea.hdg), sn: Math.sin(sea.hdg) }, YL = col('#c9a43a'), WD = col('#7a6248');
+        let j = 0;
+        for (let m = -sea.len / 2; m <= sea.len / 2 + 0.01; m += 50, j++) for (const side of [-1, 1]) boxAt(m, side * sea.wid / 2, 0.3, 0.3, 0.03, 0.45, j % 2 ? WH : OR, null, null, F);
+        for (let m = -sea.len / 2 + 100; m < sea.len / 2 - 1; m += 100) for (const side of [-1, 1]) {
+          const v = side * (sea.wid / 2 + 3);
+          boxAt(m, v, 0.08, 0.08, 0.03, 1.0, DK, null, null, F);
+          boxAt(m, v, 0.1, 1.0, 1.0, 2.2, DK, Math.round((sea.len / 2 - m) / 100), Math.round((m + sea.len / 2) / 100), F);
+        }
+        for (const m of [-sea.len / 2, sea.len / 2]) for (let v = -sea.wid / 2 + 20; v < sea.wid / 2 - 1; v += 20) boxAt(m, v, 0.45, 0.45, 0.03, 0.7, YL, null, null, F);
+        const sp = sea.spawn || [sea.x, sea.z], spU = (sp[0] - sea.x) * F.c + (sp[1] - sea.z) * F.sn, eU = -sea.len / 2 - 20;   // the spawn along the lane; the near bank
+        boxAt((eU + spU - 6) / 2, 16, (spU - 6 - eU) / 2, 1.5, 0.25, 0.55, WD, null, null, F);                                  // the dock's deck, from the bank to beside the spawn
+        for (let u = eU + 4; u <= spU - 6; u += 6) for (const dv of [-1.4, 1.4]) boxAt(u, 16 + dv, 0.12, 0.12, 0.03, 0.75, WD, null, null, F);   // its piles
       }
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
@@ -324,6 +346,31 @@ const FIELD_VIEW = (() => {
         const m = sheet(THREE, a.x + u * c, a.z + u * sn, D / 2, hw, a.hdg + (T === 0 ? 0 : Math.PI), 0.02, hm); m.name = 'field:hold' + T; m.renderOrder = -65; root.add(m);
       }
     } catch (e) {}
+    // WS-476 THE WATER (the user 22 Dec: "a simple blue surface and markers"): the Lab's water lane's body (20_world.js LABW: the lane's box with
+    // its 20 m ends and 6 m sides, where waterH answers 0) as ONE flat sheet at the surface - a muted blue, a faint ripple drawn once and
+    // repeated every 30 m, a darker band along its edge (the outer quad, drawn first in the same draw) - the field's own program (uGrid 2 =
+    // texel x vertex colour): no program added, one draw. No reflection, no wave: the water the floats feel is flat on this field (no sea state)
+    try {
+      const sea = (world.aerodromes || []).find(w => w && w.kind === 'water' && Number.isFinite(w.len) && Number.isFinite(w.hdg));
+      if (sea) {
+        const N = 256, cv = canvas(N, N), g = cv.getContext('2d'), R = rng(61);
+        g.fillStyle = '#4a7590'; g.fillRect(0, 0, N, N);
+        for (let k = 0; k < 900; k++) { const x = R() * N, y = R() * N, l = 4 + R() * 18, lt = R() < 0.55;
+          g.fillStyle = lt ? 'rgba(214,232,240,' + (0.05 + R() * 0.07).toFixed(3) + ')' : 'rgba(22,44,62,' + (0.05 + R() * 0.07).toFixed(3) + ')';
+          for (const dx of [-N, 0, N]) for (const dy of [-N, 0, N]) g.fillRect(x + dx, y + dy, l, 1 + R()); }
+        const tex = texOf(THREE, cv, 1, 1, aniso), wm = mat(tex, 2);
+        const c = Math.cos(sea.hdg), sn = Math.sin(sea.hdg), hl = sea.len / 2 + 20, hw = sea.wid / 2 + 6, REP = 30, P = [], C = [], U = [], N3 = [], I = [];
+        const quad = (l, w, k) => { const b = P.length / 3;
+          for (const [u, v] of [[-l, -w], [l, -w], [l, w], [-l, w]]) { const x = sea.x + u * c - v * sn, z = sea.z + u * sn + v * c; P.push(x, 0.03, z); N3.push(0, 1, 0); C.push(k, k, k * 1.02); U.push(x / REP, z / REP); }
+          I.push(b, b + 2, b + 1, b, b + 3, b + 2); };
+        quad(hl + 1.5, hw + 1.5, 0.62); quad(hl - 3, hw - 3, 1.0);                     // the dark edge band first, the water over it
+        const wg = new THREE.BufferGeometry();
+        wg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); wg.setAttribute('normal', new THREE.Float32BufferAttribute(N3, 3));
+        wg.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); wg.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); wg.setIndex(I);
+        const wmesh = new THREE.Mesh(wg, wm); wmesh.matrixAutoUpdate = false; wmesh.castShadow = wmesh.receiveShadow = false;
+        wmesh.name = 'field:water'; wmesh.renderOrder = -78; root.add(wmesh);
+      }
+    } catch (e) { console.warn('field: the water lane', e && e.message); }
     // ---- the sky, the sun and the aeroplane's reflections (baked once, off this sky over this ground)
     const sky = skyMesh(THREE, 900); root.add(sky);
     const SUN = new THREE.Vector3(...LOOK.sunDir).normalize();
