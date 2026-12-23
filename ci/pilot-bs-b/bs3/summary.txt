@@ -1,4 +1,4 @@
-RUNNING pilot-bs-b-bs3
+RUNNING pilot-bs-b-bs3: batch 1 of 1 since 2026-12-23T14:56:38Z
 WS109 (not run yet)
 
 totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 1 of 1
