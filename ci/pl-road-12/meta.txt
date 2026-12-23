@@ -1,0 +1,6 @@
+ref: pl-road-12
+sha: 68b7ed352a86184f76ae84bcbdeb4dca6debe2ea
+cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --only=ROADLOD,PAVEMENT,COMMITHYGIENE --jobs=1
+start: 2026-12-23T17:33:19Z
+end: 2026-12-23T17:33:47Z
+node: v22.24.0
