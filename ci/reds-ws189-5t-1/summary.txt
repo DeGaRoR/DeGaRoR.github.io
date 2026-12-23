@@ -1,4 +1,5 @@
 DONE reds-ws189-5t-1: END 0 is done.txt's last line. The committed law on the cut (claude/reds-ws189-5t: d0 10 cm in the code, no switch), V0, WS189P=0. Probe results from the probe copy _obst_probe.js (d: drift speed DRIFT variable; w: the wall row's hold throttle WALLTHR variable, the gate holds 0.35), not GATE OBSTACLE's own verdict on the tree.
+Against reds-ws189-pd10 (2c5f3a96a, V9 d0 0.10 P3): sweep.txt identical line for line in both parts once the variant labels (V.. K.. C.. P..) are stripped (each drift's exit and wall speed, each throttle's wall row, speeds and worst speed back). trace.txt can't be compared: on this ref every line is the preload's empty record {"n":0,"fyMax":0,"at":null}. The committed code carries no FLYDIY_WS189T depth-trace hooks, so there is no depth / fyMax to set against pd10's.
 
 == d (sweep.txt last line: END 0)
 V0_K1_C1_P0_D1.0: GATE OBSTACLE: PASS - 0 FAIL rows
