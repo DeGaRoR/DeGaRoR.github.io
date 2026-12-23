@@ -1,0 +1,16 @@
+HEADCHECK git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 = the job's ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T02:58:21Z)
+=== CMD 2026-12-23T02:58:21Z: O=$PWD/ci/planes-wftail-a1; mkdir -p $O; echo "LINE 1/1 start $(date -u +%T): SIDE A dca178325 and SIDE M 8dec759d6, each its own fresh worktree, node tools/build.js (never committed), from flyDiy/: _wingflex_check.js --verbose / plain / --selftest; A also --verbose --only='pushPull|skymaster' twice"; bash /tmp/claude-0/s/347597138356/scratchpad/q/wftail.sh $O; echo "LINE 1 exit 0"
+LINE 1/1 start 02:58:21: SIDE A dca178325 and SIDE M 8dec759d6, each its own fresh worktree, node tools/build.js (never committed), from flyDiy/: _wingflex_check.js --verbose / plain / --selftest; A also --verbose --only='pushPull|skymaster' twice
+SIDE A dca178325: build exit 0
+  SIDE A (1) --verbose exit 1
+  SIDE A (2) plain exit 1
+  SIDE A (3) --selftest exit 1
+  SIDE A (4a) --verbose --only exit 1
+  SIDE A (4b) the same again exit 1
+SIDE M 8dec759d6: build exit 0
+  SIDE M (1) --verbose exit 1
+  SIDE M (2) plain exit 1
+  SIDE M (3) --selftest exit 0
+LINE 1 exit 0
+=== CMD exit=0 2026-12-23T03:30:44Z

@@ -1,0 +1,10 @@
+job planes-wftail-a1
+ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 -> 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start 2026-12-23T02:58:20Z
+nproc 4
+build 0
+cwd /workspace/wt-job-planes-wftail-a1
+cmd:
+O=$PWD/ci/planes-wftail-a1; mkdir -p $O; echo "LINE 1/1 start $(date -u +%T): SIDE A dca178325 and SIDE M 8dec759d6, each its own fresh worktree, node tools/build.js (never committed), from flyDiy/: _wingflex_check.js --verbose / plain / --selftest; A also --verbose --only='pushPull|skymaster' twice"; bash /tmp/claude-0/s/347597138356/scratchpad/q/wftail.sh $O; echo "LINE 1 exit 0"
+HEADCHECK git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 = the job's ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+end 2026-12-23T03:30:44Z
