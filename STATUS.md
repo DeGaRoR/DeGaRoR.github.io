@@ -1,10 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T01:12:16Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.37 5.01 5.21
+- State: ALIVE. Updated: 2026-12-23T01:13:00Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.69 4.76 5.12
 
 ## Running now (here)
-- QUEUE ORDER NOW (01:45Z): lane T3 deform-settle-a (master side, 4/14) -> lane LD pl-labdrag-g2 (* Perf Lead, RELEASE item Wed 12:00, so ahead of non-release work) -> lane PL2 openorder-2, genfuel-4 -> the join gates (monomain/tipfloat) -> deform-tailfit (Deform) -> ws515-g1 (* Pilot).
+- QUEUE ORDER NOW (01:45Z): lane T3 deform-settle-a (master side, 4/14) -> lane LD pl-labdrag-g2 (* Perf Lead, RELEASE item Wed 12:00, so ahead of non-release work) -> lane PL2 openorder-2, genfuel-4 -> the join gates (monomain/tipfloat) -> ws515-g1 (* Pilot). deform-tailfit (Deform) is HANDED to helper session_01RorUqJ2pa4ZE6sZbqs1P7u at 01:50Z (its own cloud container), out claude/ci-results-deform-tailfit.
 - pl-labdrag-g2 SCOPE, my call: the job says the node gates of the whole battery on 584b96ced and on master. The node part of the battery is 451 gates, and run_gates' own walls for 276 of them sum to 26 h serial. Two sides at jobs=2 cannot finish by 12:00. The diff is _cage_ui.js (the drag budget) + the new LABMOUSE gate, so I run the 38 node gates whose own file drives the editor drag/CAGE_UI (AUDIO,BOOMBOX,UISMOKE,CTXRESTORE,PHONEFX,PHONETRIP,PHONELAND,LABMOUSE,BATTPLACE,BACKGUARD,FRAMECOST,ROUNDTRIP,ROLLANIM,CARDDRAG,BUILD,SKINMAT,TAILSKIN,LIVERY,WEATHER,CABINLAMP,EDBUGS,INSTANT,INSTANTREL,DERIVED,NACLAG,WINGROWS,OPENORDER,CREWLOAD,FLOATKIT,SAVE,ENGUNITS,PARKED,STORAGE,STORY,TANKMOUNT,GPSFACE,HANDLE,FIT; about 3.6 h serial), on both sides. First the probes: labmouse, labmouse --selftest, instant lite/held/plain, each on both refs. SKIPPED-BROWSER in that set: PHONETAP, FLOATDUP, GARAGEBUGS, PRECISE, GARAGETAPS, SHEETWORKER. Say if the full battery is wanted after the release.
 - reds-ws189-5m-1 (419e47b2d [build], 12 gates + V0 sweep) then reds-ws189-5b-1 (7187fb26c, 12 gates, + a 5m vs 5b table): HANDED at 00:18Z to my existing idle helper (deform-ws189-2 MASTER side helper; no new spawn), one after the other -> claude/ci-results-reds-ws189-5m-1, claude/ci-results-reds-ws189-5b-1
 - lane T3: deform-settle-a (card b718b8661 vs master 8dec759d6) running since 23:50Z, alone; then PL2 (openorder-2, genfuel-4); then the join gates.
@@ -72,6 +72,8 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- ws534-cabin-b (helper, 66cecc206): STOPPED at the draft: cabin_lot.js threw "ReferenceError: CORE_MATH is not defined" at 27_premises.js:2837 (rectPoly). 0 gates; nothing cooked; claude/garage-car-5-cooked NOT pushed. -> claude/ci-results-ws534-cabin-b
+- ws534-cabin-c (helper, c5892079d): STOPPED at the draft, on the script's own check: "ABORT: the lot is not clear". The planned lot (centre 2190.39, -16691.21, 18x12 m) lies inside a34, an unnamed gravel flatten pad that also holds s42 (the trapper cabin) and s43 (the pilot hut, 5.9 m away). GARAGE MUST DECIDE WHERE THE LOT GOES. 0 gates; claude/garage-car-5-cooked NOT pushed. -> claude/ci-results-ws534-cabin-c
 - deform-hookcase (Deform), probes 00:40-01:20Z -> claude/ci-results-deform-hookcase: cert v7 -> v8, limit 3.8 g both, unconv none; 11 members now set by hook cases (beam 46 c 0.61k -> 0.78k, winch75). The car tow is IDENTICAL on both sides: beam 46 kinks at 49.4 s, because that sim path attaches no certificate (fc0 349 N from the material). genFicheDestroy 6.07 g (card) vs 6.08 g (base). Hook-area peak shares NOT MEASURED (see summary). (A direct reply to Deform was refused by the session service: cloud -> PC messages are not allowed for this session; the branch is the reply.)
 - ws515-cd (* Pilot): MF b39d49def flapless GAVE UP (2 go-arounds, no landing); BF 0917a884c flapless completed, landed (V 19.3, VoverVs 1.28, run 75 m); B 0917a884c completed, landed (sink 0.46, run 32 m) -> claude/ci-results-ws515-cd
 - ws515-ab (* Pilot): M c87407f6f completed, 0 go-arounds, landed (sink 0.46, run 32 m); B e511b7e56 CAPSIZED, 1 go-around, no landing; B2 ffd5b071f byte-identical to B (txt and csv) -> claude/ci-results-ws515-ab
