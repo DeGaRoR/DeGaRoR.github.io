@@ -41,3 +41,47 @@ counts: PASS 2 / FAIL 5 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this w
       FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
    shard 2: GATE TREECRASH: FAIL
       FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+
+== the red gates on the base 8dec759d6 (built as committed, HEAD checked):
+--- POD: branch FAIL | base PASS | branch rows 2, base rows 0, NOT word for word on the base 2, only on the base 0
+  our rows:
+    FAIL floats: pod off, the whole def is the base's bytes (c3cf46f1:181090)
+    FAIL floats: pod off, the shakedown sheet is the base's bytes (eacab22e:9943)
+  the base rows:
+  NOT word for word on the base:
+    FAIL floats: pod off, the whole def is the base's bytes (c3cf46f1:181090)
+    FAIL floats: pod off, the shakedown sheet is the base's bytes (eacab22e:9943)
+--- BENCH: branch FAIL | base PASS | branch rows 1, base rows 0, NOT word for word on the base 1, only on the base 0
+  our rows:
+    FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 10; now 10, 11)
+  the base rows:
+  NOT word for word on the base:
+    FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 10; now 10, 11)
+--- FREIGHT: branch FAIL | base PASS | branch rows 0, base rows 0, NOT word for word on the base 0, only on the base 0
+  our rows:
+  the base rows:
+  NOT word for word on the base:
+    (none)
+--- WINGFLEX: branch FAIL | base FAIL | branch rows 3, base rows 1, NOT word for word on the base 2, only on the base 0
+  our rows:
+    FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+    FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+    FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+  the base rows:
+    FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  NOT word for word on the base:
+    FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+    FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+--- TREECRASH: branch FAIL | base FAIL | branch rows 3, base rows 3, NOT word for word on the base 3, only on the base 3
+  our rows:
+    FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+    FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+    FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+  the base rows:
+    FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
+    FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
+    FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+  NOT word for word on the base:
+    FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+    FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+    FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
