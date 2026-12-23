@@ -2349,32 +2349,62 @@
  {
   "id": "BUILD",
   "line": 37,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE BUILD: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SKINMAT",
   "line": 37,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SKINMAT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "TAILSKIN",
   "line": 37,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE TAILSKIN: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "LIVERYREACH",
   "line": 37,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE LIVERYREACH: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "LIVERY",
   "line": 37,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE LIVERY: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "STICKERFIT",
   "line": 37,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STICKERFIT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "LIVERYSET",
