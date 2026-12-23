@@ -1,0 +1,588 @@
+===== L14 2026-12-23T17:57:35Z: cd flyDiy && timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=BOOMBOX,SOFTGROUND,LIGHTWING,DEFAULT,GARAGERES,TREES,DMGLOOK,STRIPWORKER,WINGSMITH,LIVERYREACH,LIVERYSTICKERS,SHEDSHADOW,WINGSPLIT,CREWSYM,SAVE,BLUEPRINT,WATERRAMP,WATER,COVERBOOT,TREESHEETS,PODEDITOR,MISSIONS,ENERGY
+[run_gates] 0/23 jobs done · running TREESHEETS 30 s, GARAGERES 30 s
+[run_gates] 0/23 jobs done · running TREESHEETS 60 s, GARAGERES 60 s
+[run_gates] 0/23 jobs done · running TREESHEETS 90 s, GARAGERES 90 s
+[run_gates] 0/23 jobs done · running TREESHEETS 120 s, GARAGERES 120 s
+[run_gates] 0/23 jobs done · running TREESHEETS 150 s, GARAGERES 150 s
+[run_gates] 0/23 jobs done · running TREESHEETS 180 s, GARAGERES 180 s
+[run_gates] 1/23 jobs done · running TREESHEETS 210 s, STRIPWORKER 27 s
+[run_gates] 1/23 jobs done · running TREESHEETS 240 s, STRIPWORKER 57 s
+[run_gates] 1/23 jobs done · running TREESHEETS 270 s, STRIPWORKER 87 s
+[run_gates] 1/23 jobs done · running TREESHEETS 300 s, STRIPWORKER 117 s
+[run_gates] 1/23 jobs done · running TREESHEETS 330 s, STRIPWORKER 148 s
+[run_gates] 1/23 jobs done · running TREESHEETS 360 s, STRIPWORKER 178 s
+[run_gates] 1/23 jobs done · running TREESHEETS 390 s, STRIPWORKER 208 s
+[run_gates] 1/23 jobs done · running TREESHEETS 420 s, STRIPWORKER 238 s
+[run_gates] 1/23 jobs done · running TREESHEETS 450 s, STRIPWORKER 268 s
+[run_gates] 1/23 jobs done · running TREESHEETS 480 s, STRIPWORKER 298 s
+[run_gates] 1/23 jobs done · running TREESHEETS 510 s, STRIPWORKER 328 s
+[run_gates] 1/23 jobs done · running TREESHEETS 540 s, STRIPWORKER 358 s
+[run_gates] 1/23 jobs done · running TREESHEETS 571 s, STRIPWORKER 388 s
+[run_gates] 2/23 jobs done · running STRIPWORKER 418 s, LIGHTWING 2 s
+[run_gates] 2/23 jobs done · running STRIPWORKER 448 s, LIGHTWING 32 s
+[run_gates] 2/23 jobs done · running STRIPWORKER 478 s, LIGHTWING 62 s
+[run_gates] 2/23 jobs done · running STRIPWORKER 508 s, LIGHTWING 92 s
+[run_gates] 2/23 jobs done · running STRIPWORKER 538 s, LIGHTWING 122 s
+[run_gates] 2/23 jobs done · running STRIPWORKER 568 s, LIGHTWING 152 s
+[run_gates] 2/23 jobs done · running STRIPWORKER 598 s, LIGHTWING 182 s
+[run_gates] 2/23 jobs done · running STRIPWORKER 628 s, LIGHTWING 212 s
+[run_gates] 2/23 jobs done · running STRIPWORKER 658 s, LIGHTWING 242 s
+[run_gates] 3/23 jobs done · running STRIPWORKER 688 s, CREWSYM 6 s
+[run_gates] 4/23 jobs done · running STRIPWORKER 718 s, SOFTGROUND 10 s
+[run_gates] 4/23 jobs done · running STRIPWORKER 748 s, SOFTGROUND 40 s
+[run_gates] 4/23 jobs done · running STRIPWORKER 778 s, SOFTGROUND 70 s
+[run_gates] 5/23 jobs done · running SOFTGROUND 100 s, SHEDSHADOW 21 s
+[run_gates] 6/23 jobs done · running SHEDSHADOW 51 s, WATERRAMP 27 s
+[run_gates] 6/23 jobs done · running SHEDSHADOW 81 s, WATERRAMP 57 s
+[run_gates] 9/23 jobs done · running SHEDSHADOW 111 s, PODEDITOR 15 s
+=== BOOMBOX ===
+ok   BB_QUICK
+  ok   BB_HIT
+  ok   BB_PANEL
+  ok   BB_MINE
+  ok   BB_PAN
+  ok   SELF-TEST the sources are byte-identical after 44 mutations
+  ok   SELF-TEST 44 / 44 mutations caught
+GATE BOOMBOX: PASS
+=== SOFTGROUND ===
+(102 s)
+GATE SOFTGROUND: PASS
+=== LIGHTWING ===
+A. THE ROW AND THE TILE
+  ok   A the Wing structure tile's 9th option (wgCons 8) writes 'dtube'; the row is built for 250 kg, carbon's phys, no floor
+B. LIGHT
+  ok   B the Archaeopteryx's wing 44.99 kg moulded -> 31.17 kg D-tube, its empty 97.13 -> 81.14 kg; its gauge 0.94 under its cap 1.14
+C. CERTIFIED WHERE IT BELONGS
+  ok   C the Archaeopteryx (W0 166 kg) on its D-tube wing holds the ultimate: BROKE AT 6.21 g (moulded: BROKE AT 6.12 g)
+D. IT BREAKS ON HEAVIER AEROPLANES
+  ok   D cub (W0 494 kg) on the D-tube wing (30.25 kg): BROKE AT 4.92 g, at wing0R:root - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D c172 (W0 779 kg) on the D-tube wing (30.92 kg): BROKE AT 2.73 g, at wing0L:root - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D caravan (W0 1595 kg) on the D-tube wing (44.82 kg): BROKE AT 1.05 g, at wing0L:strut - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D the heavier the sooner: archaeopteryx 6.21 g, cub 4.92 g, c172 2.73 g, caravan 1.05 g
+E. SOFTER
+  ok   E on the C172 its wing springs average 3500 kN/m against the moulded carbon's 6448 (x0.54)
+F. THE EXPLOIT (negative control)
+  ok   F without its build weight the D-tube wing on the C172 (48.98 kg) holds 11.27 g unbroken, past the 3.8 g limit (it ended SIM DIVERGED): the build weight is what shuts the exploit
+GATE LIGHTWING: PASS
+=== DEFAULT ===
+GATE DEFAULT: PASS
+=== GARAGERES ===
+PASS the desktop page on the laptop preset (desktop, laptop)
+PASS the laptop preset (0 Phone) carries the user's 50 % (USER 10 Dec; the GFX scale 0.5)
+PASS the garage keeps its resolution at boot, on the preset's own 50 % (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5 on laptop, buffer 300x150)
+PASS the garage keeps its resolution at boot, the player's 50 % picked (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5 on laptop, buffer 300x150)
+PASS the garage keeps its resolution after the player picked 0.67 in it (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.67 on custom, buffer 300x150)
+PASS the garage keeps its resolution after the player picked 0.85 in it (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.85 on custom, buffer 300x150)
+PASS Fly rolls out (the flight)
+PASS the flight draws at the picked scale (the player's 0.85) (draw scale 0.85, the GFX scale 0.85 on custom, buffer 255x128)
+PASS the flight draws at the picked scale after the player picked 0.5 in flight (draw scale 0.5, the GFX scale 0.5 on laptop, buffer 150x75)
+PASS the way back (#bHangar2) reaches the garage
+PASS the garage keeps its resolution after the way back (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5 on laptop, buffer 300x150)
+GATE GARAGERES: PASS
+=== TREES ===
+48 collections · 103 subjects · 205 rungs · 317 parts · 246 materials
+  maps 39.22 MB
+  551,223 vertices · 552,017 triangles · 11.03 MB
+  reach: Metlakatla cut, 3 of 48 collections unreached (birch_autumn, grass_scan, maple); the town on, 2 (birch_autumn, grass_scan)
+GATE TREES: PASS
+[run_gates] 18/23 jobs done · running SHEDSHADOW 141 s, WATER 6 s
+[run_gates] 19/23 jobs done · running SHEDSHADOW 171 s, ENERGY 28 s
+[run_gates] 20/23 jobs done · running SHEDSHADOW 201 s
+[run_gates] 21/23 jobs done · running COVERBOOT 18 s
+[run_gates] 21/23 jobs done · running COVERBOOT 48 s
+[run_gates] 21/23 jobs done · running COVERBOOT 78 s
+[run_gates] 21/23 jobs done · running COVERBOOT 108 s
+[run_gates] 21/23 jobs done · running COVERBOOT 139 s
+[run_gates] 21/23 jobs done · running COVERBOOT 169 s
+[run_gates] 21/23 jobs done · running COVERBOOT 199 s
+[run_gates] 21/23 jobs done · running COVERBOOT 229 s
+[run_gates] 21/23 jobs done · running COVERBOOT 259 s
+[run_gates] 22/23 jobs done · running DMGLOOK 26 s
+=== DMGLOOK ===
+PASS cub trunk-0 (9 s, broken 74, 219 event frames, slots 14 max 14) a. off = master: 0 record-events differ
+PASS cub trunk-0 (9 s, broken 74, 219 event frames, slots 14 max 14) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS cub trunk-0 (9 s, broken 74, 219 event frames, slots 14 max 14) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.90 ms over 32 events (measure 10.3 ms once); stations {"whole":3,"unparted":6,"station":65}
+PASS cub trunk-0 (9 s, broken 74, 219 event frames, slots 14 max 14) d. the pose: 1 slots @82, 14 slots @191, 14 slots @300 - modes {"0":8,"crack1":7,"stub3":2,"stub1":12}
+PASS cub trunk-2.5 (5 s, broken 10, 219 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS cub trunk-2.5 (5 s, broken 10, 219 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS cub trunk-2.5 (5 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.12 ms over 7 events (measure 3.2 ms once); stations {"whole":2,"unparted":2,"station":6}
+PASS cub trunk-2.5 (5 s, broken 10, 219 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS cub noseover (6 s, broken 18, 299 event frames, slots 1 max 1) a. off = master: 0 record-events differ
+PASS cub noseover (6 s, broken 18, 299 event frames, slots 1 max 1) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS cub noseover (6 s, broken 18, 299 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.21 ms over 7 events (measure 2.0 ms once); stations {"whole":9,"unparted":0,"station":9}
+PASS cub noseover (6 s, broken 18, 299 event frames, slots 1 max 1) d. the pose: 1 slots @78, 1 slots @219, 1 slots @360 - modes {"stub1":3}
+PASS cub taxi (3 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+PASS jodel trunk-0 (9 s, broken 26, 222 event frames, slots 1 max 1) a. off = master: 0 record-events differ
+PASS jodel trunk-0 (9 s, broken 26, 222 event frames, slots 1 max 1) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS jodel trunk-0 (9 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.65 ms over 4 events (measure 1.2 ms once); stations {"whole":16,"unparted":6,"station":4}
+PASS jodel trunk-0 (9 s, broken 26, 222 event frames, slots 1 max 1) d. the pose: 1 slots @81, 1 slots @191, 1 slots @300 - modes {"stub3":3}
+PASS jodel trunk-2.5 (7 s, broken 17, 219 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS jodel trunk-2.5 (7 s, broken 17, 219 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS jodel trunk-2.5 (7 s, broken 17, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.94 ms over 2 events (measure 0.6 ms once); stations {"whole":16,"unparted":0,"station":1}
+PASS jodel trunk-2.5 (7 s, broken 17, 219 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS jodel noseover (8 s, broken 5, 301 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS jodel noseover (8 s, broken 5, 301 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS jodel noseover (8 s, broken 5, 301 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.11 ms over 1 events (measure 0.4 ms once); stations {"whole":4,"unparted":0,"station":1}
+PASS jodel noseover (8 s, broken 5, 301 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS jodel taxi (5 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+PASS metal trunk-0 (13 s, broken 91, 223 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS metal trunk-0 (13 s, broken 91, 223 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS metal trunk-0 (13 s, broken 91, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.75 ms over 19 events (measure 0.5 ms once); stations {"whole":34,"unparted":18,"station":39}
+PASS metal trunk-0 (13 s, broken 91, 223 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS metal trunk-2.5 (8 s, broken 29, 220 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS metal trunk-2.5 (8 s, broken 29, 220 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS metal trunk-2.5 (8 s, broken 29, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.16 ms over 9 events (measure 0.1 ms once); stations {"whole":10,"unparted":5,"station":14}
+PASS metal trunk-2.5 (8 s, broken 29, 220 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS metal noseover (9 s, broken 11, 305 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS metal noseover (9 s, broken 11, 305 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS metal noseover (9 s, broken 11, 305 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.15 ms over 2 events (measure 0.3 ms once); stations {"whole":9,"unparted":0,"station":2}
+PASS metal noseover (9 s, broken 11, 305 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS metal taxi (5 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+(42 s)
+GATE DMGLOOK: PASS
+=== STRIPWORKER ===
+GATE STRIPWORKER
+THE LOAD (?stripw=1) - the page booted in 311 s (build 1ed294b1e449)
+1. asked 27 (asked), stood from the worker 27, built on the page 0, missed 0; the worker 40316 ms; strips of the island 27
+2. compared 27 strips, 5359084 vertices: 27 equal byte for byte
+2b. the stand-in: aPav,aPavId,aPavT,normal,position | receiveShadow true | morph 0; the scene draws 49 meshes on its material: 49 x aPav,aPavId,aPavT,normal,position | receiveShadow true | morph 0
+2c. island-ring [island-ring:farl:norock] text 3d19d1f6f2a2 (127864 chars): normal,position,uv | receiveShadow true | morph 0; drawn 1: 1 x normal,position,uv | receiveShadow true | morph 0; their own attributes: - (the stand-in: -)
+2c. island-fine [island-fine:farl:norock] text 404d69650331 (128103 chars): normal,position,uv | receiveShadow true | morph 0; drawn 83: 83 x normal,position,uv | receiveShadow true | morph 0; their own attributes: aCoarse,aCoarseN (the stand-in: aCoarse,aCoarseN)
+2c. island-outer [island-outer:farl:norock] text 546fd579cd07 (109288 chars): normal,position,uv | receiveShadow true | morph 0; drawn 16: 16 x normal,position,uv | receiveShadow true | morph 0; their own attributes: - (the stand-in: -)
+2c. premises-patch [premises-patch-materials-s2|island-twin:farl:norock] text eaa37c445e07 (106947 chars): normal,position,uv | receiveShadow true | morph 0; drawn 291: 291 x normal,position,uv | receiveShadow true | morph 0; their own attributes: aPav (the stand-in: -)
+2c. drawn ground-family meshes whose key no stand-in carries: none
+3. the ground held soft (scales {"20":1.3,"21":1,"22":0.9}): 27 strips asked again, 5 differ from the boot's rung
+3. the ground held dry (scales {"20":0.85,"21":1,"22":1}): 27 strips asked again, 0 differ from the boot's rung
+   equal 54 of 54; weather strips with a worn relief on the island: 8
+4. the worker: {"strips":81,"stripMs":117621,"moved":8706,"kept":0,"mb":1612.4}
+CHILD load: PASS
+NEAR FIRST (?nearfirst=1, held) - the page booted in 259 s (build 1ed294b1e449)
+5. asked 27 (asked), stood coarse at the load 27, refined at the load 0 (the strip the aeroplane stands on, if any); at the end of the loading 27 landed, 0 still coarse
+6. landed 27, lost 0, asked again 0; compared 27 strips, 5359084 vertices: 27 equal byte for byte
+7b. the far rule (pavlod auto, lazy; auto 5000 m, far 5000 m): 22 strips held coarse past 4500 m with their refined forms kept; the nearest, HOME at 179 m, refined
+7. the end state: 27 strip meshes, 0 merged, 5 on their refined vertices; 27 landings, 943 ms in all, the longest 157.3 ms (w14) on this machine
+7c. the far strips set full (from auto): 27 of 27 on their refined vertices, 0 still coarse (1 world ticks, 22 swaps back, mode full, err -)
+CHILD near: PASS
+GATE STRIPWORKER: PASS
+=== WINGSMITH ===
+GATE WINGSMITH - the game's player-facing name from one string, the saves and the install untouched
+  PASS 1 GAME_NAMES.game is the game's name ("Wingsmith"), written once (01_names.js)
+  PASS 2 no player-facing "flyDiy" left; the 8 places read GAME_NAMES.game
+  PASS 3 the built pages' <title> and loading brand are the name (build.js fills them from GAME_NAMES.game)
+  PASS 4 the installed app: name and short_name are the name; id, start_url and scope stay "./" (the install and its data stay)
+  PASS 5 the saves untouched: flydiy.player, flydiy.build.*, the flydiy-build tag, the flydiy-media-v1 cache, the /^flydiy/ cache test
+SELFTEST (each break must go red)
+  caught the Back box says flyDiy again
+  caught the sticker's ring written by hand
+  caught the name emptied
+  caught the built page's title stale
+  caught the manifest id changed
+  caught the player's save key renamed
+  selftest: 6 of 6 caught
+GATE WINGSMITH: PASS
+=== LIVERYREACH ===
+cub: base #ffcd00 -> #2255cc over 59 sections: every section right
+jodel: base #f1ead8 -> #2255cc over 59 sections: every section right
+cessna: base #d2d6da -> #2255cc over 58 sections: every section right
+mosquito: waistband #262626 -> #2255cc, hand band -> #2255cc, hand wing -> #2255cc, rudder -> #2255cc, spinner #383838
+second plane: map + repaint (3 meshes moved, the swap alone left the copy)
+LIVERYREACH: 24 pass, 0 fail
+GATE LIVERYREACH: PASS
+=== LIVERYSTICKERS ===
+stol-river 0.09%; grizzly-range 0.12%; orca 0.14%; winged-prop 0.06%; midnight-valley 0.16%; northern-shield 0.23%; bear-paw 0.14%; true-north 0.09%; bull-moose 0.10%; lighthouse 0.12%; glassy-panorama 0.15%; alaska 0.08%; 76 builds held
+  153 / 153 checks
+GATE LIVERYSTICKERS: PASS
+=== SHEDSHADOW ===
+PASS the page has SHED_SHADOW
+  PASS 1 at rest: 30 frames, no bake  [bakes 2 -> 2, light bakes 0 -> 0, why joined]
+  PASS 1 at rest: the shed's casters baked, the movers live  [baked 644, live 5 (room:polish-out, room:polish-out, char:ch20:Ch20, liRotor_beacon, liRotor_beacon)]
+  PASS 1 at rest: a map takes the movers only  [most live draws into one map 5]
+  PASS 1 at rest: each map takes its static depth's copy  [180 copies over 30 frames, 0 lights]
+  PASS 2 release frees depth references while keeping copy shader materials
+  PASS 2 the full pass: retro's shed casts six maps (five lamps and the key)  [6 maps; casters 470/532/267/529/520/646]
+  PASS 2 the cache on again bakes within 60 frames
+  PASS 2 EXACT: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 2 returning to the cache reuses every copy material instead of relinking
+  PASS 3 a shed prop to move  [prop:jerrycan]
+  PASS 3 before: the prop is in the static depth
+  PASS 3 the prop moved: re-baked at once (moved)  [{"joined":3,"moved":1}]
+  PASS 3 the moved prop draws live  [prop:jerrycan, char:ch20:Ch20, liRotor_beacon, liRotor_beacon]
+  PASS 3 EXACT on the frame the prop moved: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 3 still again, the prop is in the static depth (joined)
+  PASS 3 moved twice, it joins after the doubled stillness  [16 frames]
+  PASS 4 a prop hidden: re-baked at once ('gone')  [{"joined":5,"moved":2,"gone":1}]
+  PASS 4 the hidden prop is drawn into no map  [0 draws]
+  PASS 4 shown again: it draws live at once  [6 live draws]
+  PASS 4 ...and joins the static depth
+  PASS 10 a full-screen scene rendered before the shed in every frame: the cache still bakes  [12 such renders]
+  PASS 10 EXACT with another scene drawn first: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 5 the shed's lamps cast  [5 spot lights]
+  PASS 5 a lamp moved: that light re-baked alone ('light')  [light bakes 0 -> 1, bakes 10 -> 10]
+  PASS 5 the lamp's map bound twice (bake, frame), every other map once  [lamp 2, others 1,1,1,1,1]
+  PASS 5 EXACT for the moved lamp: every light's bake + live pass == the full pass, each caster once (1 lights)
+  PASS 6 the day moved 2 s: the key's pose and static depth kept  [light bakes 1 -> 1]
+  PASS 6 the day moved 30 min: the key moved and its depth re-baked  [light bakes 1 -> 1, bakes 11 -> 12 {"joined":8,"moved":2,"gone":2,"light":1}]
+  PASS 7 off: the full pass every frame, the static depths released  [4256 shadow draws, 0 copies, held false]
+  PASS 9 the shed hands its room (its group)
+  PASS 9 the shed hands its window glass
+  PASS 9 retro's plain shed glass: nothing drawn into the transmission target  [transmission 0, 0 draws]
+  PASS 9 the glass pass: what no pane shows left out of the transmission target  [649 -> 33 draws (skipped 616, 19 panes, why "")]
+  PASS 9 no object left out lies behind a pane (rays from the eye through every pane triangle)  [0 behind: ]
+  PASS 9 the outdoors still drawn into the target (the sky, the field through the door)  [33 draws]
+  PASS 9 a pane in the room: what lies behind it drawn again, nothing behind any pane left out  [649 draws (was 33), 0 behind, why ""]
+  PASS 9 the eye on a pane: the full transmission pass  [why "eye in a pane's box: Mesh"]
+  PASS 8 retro's shed frame: the cache draws under 40 % of the full pass  [803 vs 4131 draws (19 %)]
+GATE SHEDSHADOW: PASS
+=== WINGSPLIT ===
+13 wings frozen, 8 groups each, 30914 skin vertices
+GATE WINGSPLIT: PASS
+=== CREWSYM ===
+GATE CREWSYM - the pilot sits symmetric: knees and hips mirror in the pilot's own frame
+  ok    metal Cessna as built: the knees mirror (within 1.6 cm) - knee 0.6 cm, feet 1.1 cm; L [0.1125,0.1476,0.3575] R [-0.1171,0.1481,0.3541]
+  ok    metal Cessna as built: the hips mirror (5 mm) - 2.5 mm
+  ok    metal Cessna turned (the shed): the knees mirror (within 1.0 cm) - knee 0.3 cm, feet 0.4 cm; L [0.1323,0.0582,0.3942] R [-0.1323,0.0575,0.3917]
+  ok    metal Cessna turned (the shed): the hips mirror (5 mm) - 2.5 mm
+  ok    metal Cessna: the knees stand where they stood when the aeroplane is turned (5 mm) - 0.3 mm
+  ok    Cub as built: the knees mirror (within 1.5 cm) - knee 0.5 cm, feet 1.0 cm; L [0.1137,0.1532,0.3677] R [-0.1183,0.1514,0.3653]
+  ok    Cub as built: the hips mirror (5 mm) - 2.5 mm
+  ok    Cub turned (the shed): the knees mirror (within 1.0 cm) - knee 0.3 cm, feet 0.4 cm; L [0.1332,0.0759,0.4014] R [-0.1332,0.0759,0.3986]
+  ok    Cub turned (the shed): the hips mirror (5 mm) - 2.5 mm
+  ok    Cub: the knees stand where they stood when the aeroplane is turned (5 mm) - 0.2 mm
+  ok    Chinook as built: the knees mirror (within 1.5 cm) - knee 0.7 cm, feet 1.0 cm; L [0.2015,0.1145,0.3686] R [-0.2066,0.1133,0.3647]
+  ok    Chinook as built: the hips mirror (5 mm) - 2.5 mm
+  ok    Chinook turned (the shed): the knees mirror (within 1.0 cm) - knee 0.3 cm, feet 0.4 cm; L [0.1818,0.0301,0.4028] R [-0.1814,0.0289,0.4005]
+  ok    Chinook turned (the shed): the hips mirror (5 mm) - 2.5 mm
+  ok    Chinook: the knees stand where they stood when the aeroplane is turned (5 mm) - 0.1 mm
+  ok    solveGripJob turns its pole offsets by the fig's own quaternion (no world-axis pole offsets)
+  selftest caught  the Cessna right knee moved 3 cm in, turned
+  selftest caught  the world-axis pole offsets back in the source
+GATE CREWSYM: PASS
+=== SAVE ===
+ok     every edited row really differs from the default aeroplane
+  ok     every edited row is a real parameter
+  ok     enough rows to be a real integrity test (20)
+  ok     the whole panel is under test (1179 rows of 1675)
+  ok     the save wrote a slot
+  ok     the SAVED FILE carries every edited row
+  ok     the WIP AUTOSAVE carries every edited row
+  ok     the EXPORTED FILE carries every edited row
+  ok     edit -> save -> load returns every edited row to the editor
+  ok     GARAGE_SPEC.json() reports the aeroplane on the stand, not the last one
+  ok     the SAVED FILE describes all 1179 moved rows
+  ok     save -> load returns all 1179 rows to the editor
+  ok     a row put BACK to its default is back in the SAVED FILE too
+  ok     save -> load of the aeroplane put home returns the DEFAULT for every row
+  ok     the file of an aeroplane put home IS the default aeroplane
+  ok     a side-by-side aeroplane with a central cowl opening saves as one (file says seatLayout 1, cw_apMode 1)
+  ok     the file describes ONE aeroplane — its derived half agrees with its own cage
+  ok     the file just saved describes ONE aeroplane — its derived half agrees with its own cage
+  ok     the autosave describes ONE aeroplane — its derived half agrees with its own cage
+  ok     save -> load -> save is a FIXED POINT over the whole spec
+  ok     the PLAQUE survives the round trip
+  ok     the LOGBOOK survives the round trip
+  ok     the registration, role and class survive the round trip
+  ok     the PAINT survives the round trip
+  ok     the per-section FINISH survives the round trip
+  ok     the fuel, cargo and systems survive the round trip
+  ok     the VESSELS survive the round trip (bay, capacity, station)
+  ok     the vessel SHAPE and the tank’s finish, hue and tint survive it too
+  ok     it asks the editor before writing the build down: const saveAs = name =>
+  ok     it asks the editor before writing the build down: function exportFile()
+  ok     it asks the editor before writing the build down: json: ()
+  ok     PREM-S2: a save tells the fleet ledger the slots, the slot written, and no repaint (a new slot)
+  ok     PREM-S2: the build envelope carries nothing of the fleet ledger
+  ok     PREM-S2: saved again unchanged - no repaint
+  ok     PREM-S2: saved with a new finish - a repaint (the wear resets)
+  ok     PREM-S2: save as - both slots handed over
+  ok     REF: a build with no reference writes no `ref` key (today's bytes)
+  ok     REF: the shelf has a `ref` door
+  ok     REF: a reference written is in the working build at once
+  ok     REF: the saved slot carries the reference, value for value
+  ok     REF: the exported file carries it
+  ok     REF: loading a build without one clears it (never the previous plane's)
+  ok     REF: loading the build brings its reference back
+  ok     REF: a reload restores the working build's reference
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1179 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+=== BLUEPRINT ===
+frames: worst round-trip 6.4e-14 px · fixture: 8.00 mm/px · length 6.984 m · span 10.757 m · ground 12.00 deg nose-up · 3 views
+  library: chinook2s 5.33 m long · 11.36 m span · 6.9 deg · NOT FOR RELEASE
+  library: 1 entry marked release: false (chinook2s) - delete the row, its image and its CREDITS line before a release
+GATE BLUEPRINT: PASS
+=== WATERRAMP ===
+1 THE ROW
+  ok   the catalogue has marine/seaplane ramp  (marine/trestle pier, marine/trestle pier, long, marine/landing float, marine/seaplane float, marine/boat harbour floats, marine/breakwater, marine/breakwater, light, marine/wharf deck, marine/wharf deck, small, marine/net pens, marine/net pens, large, marine/seaplane ramp)
+  ok   its ground is a slip (the world cut to its deck)
+  ok   its knobs reach the editor (width, platform, height, slope, toe, material)
+  ok   it takes no lot dressing (no fence round a ramp)
+  ok   the defaults: a 15 x 12 m platform 1.2 m over the water, 1 in 9 to 1.0 m under it  (slope 19.80 m)
+  ok   concrete: it builds, no NaN, a lamp list  (152 triangles in steel + slab)
+  ok   concrete: only the slab and the steel bollards draw  (steel, slab)
+  ok   concrete: two draws, a few hundred triangles at most  (2 draws, 152 tris)
+  ok   timber: it builds, no NaN, a lamp list  (384 triangles in steel + slab + planks)
+  ok   timber: only the slab, the planks and the steel bollards draw  (steel, slab, planks)
+  ok   the ramp's concrete (the house kit's scanned set) is as bright as the island's aprons, within 15 %  (luma: aprons 104, ramp 103, its flat stand-in 106 (the old flat 159))
+  ok   the deck's materials are the world's ground (hitGround) - and the pontoons' are not
+  ok   both obstacle rasters (shapeOf, packedShape) skip the world's ground
+  ok   the island (jolene) loads
+  ok   the island's record ships one seaplane ramp (site ws131_ramp)  (-2739.2, -2748.5)
+2 THE SURFACE
+  ok   the ramp is placed and its ground is cut  ()
+  ok   no issue (the toe is in the water)  ()
+  ok   the ramp reads the sea (level 0)  (0.000)
+  ok   the cut: the platform 1.2 m over the water, the toe 1.0 m under  (1.200 / -1.000)
+  ok   the ground under the deck IS the drawn deck (207 points on three lines; drawn 2 cm over it)  (worst 2.0 cm at u 16.9 v 5.5)
+  ok   the platform is level and the slope 1 in 9  (flat 0.0000000 m, slope 1 in 9.00)
+  ok   the deck is PAVED to the wheels  (207 of 207)
+  ok   the water stands over the toe and past it, the platform is dry  (water 0.00 at the toe, -Infinity on the platform)
+  ok   the solver's ceiling over the ramp is never under its ground (300 rectangles)  (least margin 0.0000 m)
+  ok   2c the island's ramp has room: nothing of the record within 40 m of its deck (the town on), a road within 60 m, no issue  (nearest 1281 m, road 58 m)
+2b THE DRAWN GROUND AND THE FIRST WORLD
+  ok   (a) the drawn ground (2 m and 0.5 m lattices, both phases) never stands over the deck: the cut is flat 3.0 m past it  (7280 points, 0 over; the highest -2.0 cm vs the deck at lattice 0.5 / 0 / 16.6 / 6.2)
+  ok   (b) composed with NO generator (the boot's first world, the lazy kit not in), the ground is the same cut  (largest difference 0.0000 mm)
+  ok   (b) ...and the item itself waits for its kit (nothing drawn without it)
+  ok   (b) the core's slipway profile and the kit's are twins (the preset and two wild ones)
+  ok   (d) with the island's own record round it (the stills' spot, town plots beside it), no plot stands on the deck or its apron  (2 plots within 80 m, 0 on it)
+  ok   (c) nothing grows on the deck: the cover is killed on every point of it (both of the query's laws)  (455 points, 0 where it may grow)
+3 INTO THE WATER
+  ok   the card is an amphibian: floats with four wheels (mains on the steps, one in each bow)
+  ok   the amphibian rolls from the platform down the slope and floats off past the toe  (afloat 12.0 m past the toe at 19.0 s)
+  ok   upright all the way, nothing broken  (roll 1.3 deg, pitch -7.5..1.9 deg, 2.87 m/s at most on the ramp)
+4 OUT OF THE WATER
+  ok   the amphibian taxis out of the water, up the slope, and stops braked on the platform, every wheel on the deck  (parked at u -8.9 at 21.3 s)
+  ok   upright all the way, nothing broken  (roll 1.6 deg)
+GATE WATERRAMP: PASS
+=== WATER ===
+1. PARITY - the shipped GLSL against world.waterH
+PASS the world exports sea / setSea
+PASS setSea made 32 trains (the uniform array holds 32)
+PASS a sea point found on the analytic world
+PASS 3000 samples, t up to 1e5 s: max |waterH - gerstnerJS| = 1.09e-11 m (at t 78517)
+PASS the Gerstner GLSL stays inside the transpiler's subset
+PASS the GLSL is the reduced-phase form (cos(k d - phase), phase = mod(om t - ph, 2 pi))
+PASS one wGerstnerH in water.js, spliced into both stages from the one string
+PASS 30_solver.js publishes its clock (get t)
+PASS app.js hands the solver's clock to WATER.setTime after the step (sim.t, or the drawn pose's time: G1100)
+PASS no trains: 0
+PASS the felt band: 8 trains felt (the swell band, L >= 0.75 L), 24 drawn as slope only
+PASS waterH is the felt band, not the sum of all 32 (the two differ)
+PASS the two-train sea is felt whole
+PASS the golden: setWind([3,0,4]) draws 32 trains, A 0.0900 L 10.000, FNV 63eccad3 (pinned 63eccad3)
+
+2. THE RULES
+PASS one onBeforeCompile assignment in water.js (1)
+PASS ATMO.inject(sh) is the hook's first statement
+PASS nothing interpolated into the hook's GLSL (the cache key is the hook's source)
+PASS the uniform arrays hold 32 trains
+PASS seaFrom at 30 m/s: 32 trains <= 32
+PASS render_world.js lifts the patch on the GPU (the CPU loop is the no-shader path only)
+PASS the far plane is at the level on every tier (the stock tier steps under the wavy patch only while it is up)
+PASS the buoys and the patch read the shader's clock (the solver's)
+PASS the sea, the patch and the lakes take the one material with their body attribute
+PASS the coast and lake fields reach the water
+PASS the wind reaches the water (setWindVis)
+PASS build.js lists water.js before render_world.js
+PASS dev.html carries water.js
+PASS five samplers of its own: uWSdf, uWCalm, uWDetail, uWInter, uWMirror
+PASS the interaction slot (setInteraction) exists and the shader reads it
+
+3. THE LAWS
+PASS preset sea: abs 0.46/0.36/1.28 opa 2.17 sct 0.010/0.014/0.004 wave 1 detail 1 depth 14 m
+PASS preset lake: abs 0.55/0.72/2.70 opa 1.56 sct 0.001/0.001/0.000 wave 0 detail 0.55 depth 4 m
+PASS preset river: abs 0.40/0.34/1.11 opa 1.71 sct 0.009/0.011/0.004 wave 0 detail 0.35 depth 1.5 m
+PASS preset premises: abs 0.46/0.36/1.28 opa 2.17 sct 0.010/0.014/0.004 wave 0 detail 0.7 depth 6 m
+PASS clear water is blue (0.0010/0.0063/0.0303)
+PASS a muskeg lake is near-black (0.0011/0.0011/0.0005)
+PASS a bloom is green (0.0022/0.0080/0.0033)
+PASS a silted river is milky (0.0696/0.1409/0.0944)
+PASS the sea upwells under 2 %, green over blue - no lagoon (0.0105/0.0138/0.0042)
+PASS every body is three constituents (cdom, chl, sed)
+PASS the mirror replaces the IBL only where the capture has something, its colour un-premultiplied (alphaToCoverage resolves to a partial alpha)
+PASS the capture is multisampled (its depth texture a resolve: the clouds' composite samples it while drawing into it)
+PASS the capture hides the water, reuses the shadow maps, restores the target and the background
+PASS the capture draws the sky dome at the mirrored eye first (and hands it back to its parent)
+PASS app.js hands the world's sky dome to the capture
+PASS the sky pass makes the dome VISIBLE for its own draw (opts.hide had already silenced it) and puts it back
+PASS Bruneton's mean Fresnel is applied AFTER the mirror's mix (the probe and the capture dim alike)
+PASS the mirror API, 'off' by default (the GRAPHICS row hands its own: G2830)
+PASS the mirror's clock is real seconds (never a count of calls)
+PASS the mirror is projected from the undisplaced position (never the faceted one)
+PASS the slope walks the POINT on the water (the mirrored eye's reflected ray back to the plane), never the capture's uv
+PASS the mirror's plane rides uWMirror4.w (the walk needs it) and the walk is capped at 15 % of the view distance
+PASS a 'periodic' mirror fades out with altitude (full to 500 m, gone by 900 m) - never a cliff; an ON (live) one has no ceiling, an AUTO one fades like master (G2830)
+PASS the re-capture distance scales with the eye's height (3 m at the dock, 5 % of the altitude above it)
+PASS the walk over 2000 eyes: flat water gives back the point (0 misses), it stays on the plane (0), it never exceeds the cap (0)
+PASS the eye re-captures at 3 m / 3 deg, a jump (15 m / 12 deg) at once
+PASS GRAPHICS has the reflections row and hands it to the water
+PASS the mirror is AUTO on current, gamer and ultra (the user's ladder, 4 Dec, 4f176f1f8), off on laptop, potato and retro ({"laptop":"off","potato":"off","retro":"off","current":"auto","gamer":"auto","ultra":"auto"})
+PASS the reflections row: sky only / auto / on (three ways, the menu's ON is 'live')
+PASS an unknown reflections value is 'off', never 'periodic' (periodic/off/live/auto)
+PASS AUTO is the ring: no switch over land (the plane kept, the inland dissolve), faded out from fadeFrom to maxAgl; ?wrefl=legacy = master's old AUTO; ON (live): the sticky sliding plane, no ceiling
+PASS app.js hands the water under the eye (null over land) every frame and never switches the mirror off at a shore
+PASS the plane: sea 0, over land 10 s later 0 (kept), a lake 22 m below slides 1.78 -> 24.1 -> 38.2 (never a jump), a pond 507 m below leaves it 38.2, an eye under the kept lake level takes the sea's 0, a cut snaps 5.5
+PASS a water body off the capture's plane keeps the probe (one plane, one body; the slide makes the hand-over a dissolve)
+PASS THE WATER SEEN: seen 1111, hidden 11000, out of view 0000, back 0011 (the answers land two polls late; the capture runs on 1); the queries are freed on leaving live
+PASS a live capture is skipped while the newest answered frame drew no water pixel (the last capture stays bound)
+PASS a context with no occlusion queries answers seen (the capture runs)
+PASS WS-395: the water's draws ask a query only while a capture reads them (a poll in the last second) and never past 512 pending - no pile-up for the first capture after a long stretch without one (asked in the gap 0 (pending 4), pending at most 512, after 3 polls 0, back 0011)
+PASS G2839 SHIPPED: without ?wrefl the ring, the hull's reflection and the shadow are the water (?wrefl=legacy / b / c / bc for the rigs); the hull's uniforms under #ifdef W_HULL
+PASS the hull's sampler and block live under #ifdef W_HULL, defined on the material with the hull (the default; not under ?wrefl=legacy / c) - nothing interpolated
+PASS the ring: full to 1000 m from land and 300 m up, gone by 1300 / 400 m (the fades outside the user's numbers); AUTO's, the default (?wrefl=legacy: none)
+PASS the ring keeps the sky and the clouds in its capture (MIR.ringSky, G2839 (b): one sky within the ring; false = the probe through alpha 0), weighted by height x distance to land
+PASS the lake's mirror is gone by 105 m from its shore, by 150 m with 'lake reflections: far'; the sea's 150 m stays, and ?mirlakein= is left alone
+PASS lakes keep today's full mirror: a plane over the sea's level is a lake - today's height fade and capture (grass and cover in it), the inland dissolve only
+PASS the aircraft's own reflection only while the mirror is not OFF (OFF = the sky; the shadow stays everywhere)
+PASS the ring's distances to land and water come from the coast and lake fields on the CPU (no terrain queries, no streaming)
+PASS one sky: under the mirror's weight the probe's lobe scales by MIR.skyK (1: today's lobe by default) and its level rises to the capture's (1 / the scene's environmentIntensity under the ring; 1 elsewhere)
+PASS the switch: the sea's mirror off (lakes kept), the hull capture under b, the sea receiving the shadow under c
+PASS perspBounds: no offset = the symmetric frustum, a whole-frame offset the same, the lower-right quarter [0, 0.513] x [0, -0.289]
+PASS the worker's snapshot carries each float's water level and the page takes it (the spray's y)
+PASS the spray never throws from a missing level (the drawn water under the keel)
+PASS the wake's foam (the field's) is drawn on every tier; the whitecaps and the shore's lap stay the full tier's
+PASS sigma^2 grows with the footprint
+PASS sigma^2 grows with the wind
+PASS sigma^2 inside Cox-Munk's total, roughness inside [0.05, 1]
+PASS at 7 m/s: the horizon's sigma^2 0.0388 (roughness 0.44), the dock's 0.00000 (roughness 0.06)
+
+4. THE TILE
+PASS deterministic (64x64, two bakes byte-equal), no NaN
+PASS the bake in steps is the one-task bake byte for byte (64 yields: every row)
+PASS periodic across the seam: mean step 5.56 at the wrap vs 6.32 inside
+PASS zero-mean slope (0.000, -0.000)
+
+5. THE FIELD
+PASS the field's API (stamp / fieldStep / fieldOn), 384^2 texels over 192 m
+PASS the kernel's response is never negative (min 0.0066 on the axis, 0.0260 on the diagonal)
+PASS the kernel sums to zero (-1.8e-9)
+PASS the response is |k| over the band: 0.50 |k| at lambda 31 texels, 1.00 at 12.6, 0.98 at 6.3
+PASS the fine level's highest mode: omega dt = 0.148 at the 1/30 s clamp (< 0.5)
+PASS two levels over 192 m (384 / 96: 0.50 / 2.0 m texels), viscosity 0.04
+PASS the derive pass sums both levels' slopes
+PASS damping per SECOND: a wave's e-fold 8 s, the foam's 2 s (never per frame)
+PASS a stamp displaces h and h_prev together (never a velocity)
+PASS the absorbing rim (0.04 of the box)
+PASS the derive pass writes the slot's encode (slope over [-2, 2]) and the shader decodes the same
+PASS the state is cleared to 0 on first use (not the scene's sky colour)
+PASS the slot is half float (a byte slot cannot hold a zero slope: 127.5 rounds to a tilt over the whole box)
+PASS fieldStep reads the caller's target before its clears and restores it after its passes
+PASS app.js stamps press / ring / foam from the hydro's own numbers
+PASS the wake ribbons are retired (the field carries the wake)
+PASS app.js steps the field at the CG (with its velocity) every frame while a floatplane is over water, on the frame's own dt (G586)
+PASS without hydro the field runs only when the dev panel forces it, something ASKS for it, or the wet body is in contact (each ask expires)
+PASS the ask EXPIRES (half a second) and is read off window.WATER (a bare WATER throws where the layer is absent - GATE UISMOKE caught exactly that)
+
+6. THE SPRAY
+PASS spray.js loads headless: make + the two kinds
+PASS the puff is a heavy drop (gravity 1, grow 1, 0.005-0.012 m), streaked, ringing the water where it lands; a faint mist beside
+PASS droplet: life 0.5-0.9 s, size 0.003-0.009 m, grow 1, drag 0.12, gravity 1
+PASS puff: life 0.7-1.3 s, size 0.005-0.012 m, grow 1, drag 0.15, gravity 1
+PASS mist: life 1-1.6 s, size 0.25-0.45 m, grow 1.3, drag 2.2, gravity 0.1
+PASS the sprite shader splices the log-depth chunks (both stages)
+PASS the sprite shader ends in three's tone-mapping and colour-space chunks
+PASS the sprite is stretched along its velocity
+PASS the sprite is lit by the sun and the sky, alpha-blended (never additive)
+PASS app.js draws the spray through spray.js (both kinds emitted, lit each frame)
+PASS build.js lists spray.js beside water.js
+PASS the bow wave: a press ahead of the stem while under way
+PASS spray.js makes the chine sheets (log-depth + tone-mapping chunks)
+PASS the spray, violent: drops 0.003-0.009 / 0.005-0.012 m held at ~1 px and streaked; the sheets gust, shake, tear in travelling holes and shed chunks
+PASS the chine sheets: three layers, a thin film (clear face-on, dense at grazing), soft at the waterline, torn into speckle, the sun through them
+PASS app.js builds two sheets per float off the wet chine stations and commits them each frame
+PASS the droplets peel off the sheet's far edge with its velocity (G2838b: a wider spread)
+PASS the join lists floatStrut among the truss kinds (its members exported for app.js's two-end follow)
+
+7. THE BAYS
+PASS the analytic world has no shelter (calmField null, calmAt 1): its sea is as it was
+PASS Jolene composes in node (the shelter is read on the shipped island)
+PASS the shelter: 310 x 392 cells of 100 m, built once on first use in 65 ms
+PASS the open sea untouched: 96.2 % of the sea's cells at calm 1 exactly
+PASS the south fjord, its head (-500, -5800): calm 0.000 (sheltered: under 0.05)
+PASS the south fjord, mid (300, -3600): calm 0.000 (sheltered: under 0.05)
+PASS Port Chester, its head (-1350, -8550): calm 0.000 (sheltered: under 0.05)
+PASS the south fjord, its mouth (2500, 1300): calm 1.000 (open: 1 exactly)
+PASS the open west sea (-10500, -9000): calm 1.000 (open: 1 exactly)
+PASS the far sea (20000, -10000): calm 1.000 (open: 1 exactly)
+PASS the fjord's mouth is a dissolve: the steepest step along the fjord 0.195 per ~98 m (<= 0.25)
+PASS the wind's ripple kept in a bay: waveK 0.25 at the fjord's head (the dial 0.25), 1 on the open sea
+PASS waterH(x, z, t) on 2914 sea points: 2791 open (the unscaled sum to the bit), 123 waveK x the sum (20 of them deep in a bay: the ripple)
+PASS the bay at the SEA base (300, -3600): 0.026 m of ripple at a 5 m/s sea, 0 in calm air (glassy only when the wind is)
+PASS one source: WATER.calmAt / waveK (the ring, the shader's bytes and ripple) against the world's at 3000 points each, worst 0.0e+0 / 0.0e+0
+PASS no field set: the water reads calm 1 everywhere (the analytic world, the flat field)
+PASS the shader: on the sea's body the shelter blends the swell's slopes and the ripple row toward the lake's and thins the whitecaps; a lake / river / premises row untouched
+PASS the near patch is lifted by the same factor the floats feel (waterH x waveK, the field's ripple dial) - the hull sits in the wave it is drawn in
+PASS render_world hands the world's own field to the water (no second shelter)
+PASS the ring over a bay takes the lake's rule by the bay's weight - after the 'off' return (the reflections off still pay nothing)
+
+GATE WATER: PASS
+=== COVERBOOT ===
+ok   1 nothing held till after the build threw (WORLD.afterBuildErrs() empty, no 'world: after the build' / 'cover ring:' line)  [0 recorded]
+ok   2 the cover ring's boot block ran to its end (the cliffs' api made) and the stand cards stay off by default (?stands=1 only)  [stand cards off, cliffs made]
+ok   3 the graphics menu reached the ring: GFX.reapply ran once the cover ring was made (G1460)  [1 call(s) after the ring]
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 25096 inst, 203 live cells; rocks' ring 1153 inst, 580 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== TREESHEETS ===
+GATE TREESHEETS - the far trees' sheets: every one a tree can be planted with, and no other
+  ok   T1  1380690 trees dealt over 27 mixes and plantings (115 species in them): every one has its sheet
+  ok   T2  made (full, stand, dead) at furnished 1: 101, 0.95: 111, 0: 111; at 0.5 1902 of 4002 trees are stand trees
+  ok   T3  the slider moved without its replant: 0 trees asking for a stand sheet never made
+  ok   T4  15 living models and 4 dead ones: 34 sheets at the most, every mix reached (363 MB at 1024, the pair)
+  ok   T6  maple - this map plants none: the mix 'borders' alone names it, the streets of Metlakatla (code 15), which the game cuts
+  ok   T5  render_world.js: made, dealt, reserved and counted by these rules (3 deals)
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:43265/flyDiy/index.html?gfx=potato
+  .    boot gone after 90 s
+  .    PAGE_RIG ok
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground under the premises"}
+  FAIL P0  the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+    at Timeout.<anonymous> (/workspace/wt/flyDiy/tools/page_rig.js:244:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+GATE TREESHEETS: FAIL
+(exit code 1)
+=== PODEDITOR ===
+cub:  belly pod fitted volume hold volume 120 L shape 0.61 nose fairing 22 % tail fairing 30 % position fore / aft auto 1.07 m door left side right side mounting bolted strapped dimensions length 2.00 m width 0.56 m depth 0.28 m what it does hold 120 L · floor 0.50 m² (73 kg rated) weight · price +9.9 kg empty · 2,901 cr cost take-off +5 m · climb −0.14 m/s · cruise −1.0 km/h drag 0.024 m² · cruise −1.0 km/h · range −3 km CG empty +27 mm (24.8 % MAC) CG full +167 mm with 73 kg · margin 0.06 level, tail up 0.46 m three-p
+  40 checks, 0 failed (17 s)
+GATE PODEDITOR: PASS
+=== MISSIONS ===
+MISSIONS: 962 checks, 3 pack(s)
+GATE MISSIONS: PASS
+=== ENERGY ===
+4 bodies swept, 88 sections measured, 87777 litres of interior
+GATE ENERGY: PASS
+
+──────── summary ────────
+BOOMBOX   PASS     0.8 s
+SOFTGROUND PASS   102.3 s
+LIGHTWING PASS   265.9 s
+DEFAULT   PASS     5.8 s
+GARAGERES PASS   182.8 s
+TREES     PASS    12.5 s
+DMGLOOK   PASS    42.0 s
+STRIPWORKER PASS   787.4 s
+WINGSMITH PASS     0.4 s
+LIVERYREACH PASS     0.1 s
+LIVERYSTICKERS PASS     5.8 s
+SHEDSHADOW PASS   212.4 s
+WINGSPLIT PASS     1.4 s
+CREWSYM   PASS    26.6 s
+SAVE      PASS     1.3 s
+BLUEPRINT PASS     0.1 s
+WATERRAMP PASS    58.2 s
+WATER     PASS     8.3 s
+COVERBOOT PASS   262.3 s
+TREESHEETS FAIL   598.8 s
+PODEDITOR PASS    16.8 s
+MISSIONS  PASS     8.4 s
+ENERGY    PASS    30.1 s
+total           2630.5 s
+wall            1487.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-23T18:22:22Z

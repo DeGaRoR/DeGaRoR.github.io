@@ -1,7 +1,7 @@
-RUNNING zones-full-1-d  PASS 21 / FAIL 2 / NO VERDICT 0
+RUNNING zones-full-1-d  PASS 43 / FAIL 3 / NO VERDICT 0
 zones-full-1-d (WORKER-2, a share of zones-full-1, * World's full run of world/zones): ref c383342fa7533b54d4aec1e674dc864f0fbd0a6d, built once in flyDiy (node tools/build.js, not committed); each line: timeout 6000 node tools/run_gates.js --no-build --jobs=2 --verbose --only=<line>, one line at a time; a gate with no GATE line (or [spawn error] ETIMEDOUT / exit code null) alone: --jobs=1, timeout 1900
 verdicts from each gate's own GATE line(s) only; every gate id checked on the ref first (none missing, so no ENV); DERIVED is not in this share (WORKER-2 runs it by shard)
-lines run: 1 of 10; not run yet: L14 L15 L16 L17 L18 L19 L20 L21 L22
+lines run: 2 of 10; not run yet: L15 L16 L17 L18 L19 L20 L21 L22
 
 L13 FLIGHTREC        PASS  GATE FLIGHTREC: PASS
 L13 STOL             PASS  GATE STOL: PASS
@@ -26,9 +26,34 @@ L13 STOREDRAW        PASS  GATE STOREDRAW: PASS
 L13 FREIGHT          PASS  GATE FREIGHT: PASS
 L13 ENERGYBASE       PASS  GATE ENERGYBASE: PASS
 L13 LAZY             FAIL  GATE LAZY: FAIL (1)
+L14 BOOMBOX          PASS  GATE BOOMBOX: PASS
+L14 SOFTGROUND       PASS  GATE SOFTGROUND: PASS
+L14 LIGHTWING        PASS  GATE LIGHTWING: PASS
+L14 DEFAULT          PASS  GATE DEFAULT: PASS
+L14 GARAGERES        PASS  GATE GARAGERES: PASS
+L14 TREES            PASS  GATE TREES: PASS
+L14 DMGLOOK          PASS  GATE DMGLOOK: PASS
+L14 STRIPWORKER      PASS  GATE STRIPWORKER: PASS
+L14 WINGSMITH        PASS  GATE WINGSMITH: PASS
+L14 LIVERYREACH      PASS  GATE LIVERYREACH: PASS
+L14 LIVERYSTICKERS   PASS  GATE LIVERYSTICKERS: PASS
+L14 SHEDSHADOW       PASS  GATE SHEDSHADOW: PASS
+L14 WINGSPLIT        PASS  GATE WINGSPLIT: PASS
+L14 CREWSYM          PASS  GATE CREWSYM: PASS
+L14 SAVE             PASS  GATE SAVE: PASS
+L14 BLUEPRINT        PASS  GATE BLUEPRINT: PASS
+L14 WATERRAMP        PASS  GATE WATERRAMP: PASS
+L14 WATER            PASS  GATE WATER: PASS
+L14 COVERBOOT        PASS  GATE COVERBOOT: PASS
+L14 TREESHEETS       FAIL  GATE TREESHEETS: FAIL
+L14 PODEDITOR        PASS  GATE PODEDITOR: PASS
+L14 MISSIONS         PASS  GATE MISSIONS: PASS
+L14 ENERGY           PASS  GATE ENERGY: PASS
 
 FAIL rows, word for word:
   L13 LAZY:
     FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+  L14 TREESHEETS:
+    FAIL P0  the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
 
 SKIPs: none

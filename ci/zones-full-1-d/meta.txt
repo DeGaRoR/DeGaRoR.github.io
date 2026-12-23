@@ -2,3 +2,7 @@ job: zones-full-1-d (WORKER-2); ref c383342fa7533b54d4aec1e674dc864f0fbd0a6d; /w
 L13 main: start 2026-12-23T16:55:04Z
 L13 main: end 2026-12-23T17:56:56Z ===== EXIT 1 2026-12-23T17:56:56Z
 L13: to rerun alone: none
+L13 main pushed: ab303a4e74 CI zones-full-1-d 17:57:22
+L14 main: start 2026-12-23T17:57:35Z
+L14 main: end 2026-12-23T18:22:22Z ===== EXIT 1 2026-12-23T18:22:22Z
+L14: to rerun alone: none
