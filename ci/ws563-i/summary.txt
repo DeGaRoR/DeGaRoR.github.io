@@ -3,7 +3,8 @@ G1 exit 0: cd flyDiy && node --max-old-space-size=4096 tools/_ws563_alone_probe.
    --bisect a:stearman exit 0
 G2 exit 0: cd flyDiy && node --max-old-space-size=4096 tools/_ws563_alone_probe.js --bisect a:chinook >> /workspace/worker6/ws563-i-files/bisect.txt; echo "--bisect a:chinook exit $?"
    --bisect a:chinook exit 0
-G3 (not run yet)
+G3 exit 0: cd flyDiy && node --max-old-space-size=4096 tools/_ws563_alone_probe.js --bisect f:floats >> /workspace/worker6/ws563-i-files/bisect.txt; echo "--bisect f:floats exit $?"
+   --bisect f:floats exit 0
 G4 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching  exit )
 files: ./ (9 files, from /workspace/worker6/ws563-i-files)
