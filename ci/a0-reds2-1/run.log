@@ -95,3 +95,19 @@ GATE INSTANTREL: PASS
 [stderr]
 SHARD 2/3: 1 of 3 heavy jobs
 [run_gates] 4/25 jobs done · running DERIVED/0 18 s, DERIVED/1 16 s
+[run_gates] 4/25 jobs done · running DERIVED/0 48 s, DERIVED/1 46 s
+[run_gates] 4/25 jobs done · running DERIVED/0 78 s, DERIVED/1 76 s
+[run_gates] 4/25 jobs done · running DERIVED/0 108 s, DERIVED/1 106 s
+[run_gates] 4/25 jobs done · running DERIVED/0 138 s, DERIVED/1 136 s
+[run_gates] 4/25 jobs done · running DERIVED/0 168 s, DERIVED/1 166 s
+[run_gates] 4/25 jobs done · running DERIVED/0 198 s, DERIVED/1 196 s
+[run_gates] 4/25 jobs done · running DERIVED/0 228 s, DERIVED/1 226 s
+[run_gates] 4/25 jobs done · running DERIVED/0 258 s, DERIVED/1 256 s
+[run_gates] 4/25 jobs done · running DERIVED/0 288 s, DERIVED/1 286 s
+[run_gates] 4/25 jobs done · running DERIVED/0 318 s, DERIVED/1 316 s
+[run_gates] 4/25 jobs done · running DERIVED/0 348 s, DERIVED/1 346 s
+[run_gates] 4/25 jobs done · running DERIVED/0 379 s, DERIVED/1 376 s
+[run_gates] 4/25 jobs done · running DERIVED/0 409 s, DERIVED/1 406 s
+[run_gates] 4/25 jobs done · running DERIVED/0 439 s, DERIVED/1 436 s
+[run_gates] 4/25 jobs done · running DERIVED/0 469 s, DERIVED/1 466 s
+[run_gates] 4/25 jobs done · running DERIVED/0 499 s, DERIVED/1 496 s

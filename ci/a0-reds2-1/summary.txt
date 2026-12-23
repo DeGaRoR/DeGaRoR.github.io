@@ -36,3 +36,5 @@ BOOTLIFT PENDING (not printed yet)
 
 totals: 1 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED, 16 PENDING (run still going) of 18
 GARAGEBUGS SKIPPED-BROWSER (spawns tools/plane_shot.js: headless Chrome)
+
+INSTANT (line 4): killed for memory (OOM) at ~06:2xZ beside INSTANTREL (--jobs=2 as the list says) - no GATE line; rerun alone --jobs=1 after the list (both shown).
