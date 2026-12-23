@@ -221,8 +221,10 @@ async function run(S) {
       ok(gens === 1 && mounted.includes('Cubby') && !A.waiting, 'WS-550 an out-of-date stored fiche opens as it is, never redrawn by an open (the 7 Nov rule: Update is the player\'s)');
       A.close(); sb.name = 'Other'; A.drawOpen('Pipit'); await settle(); A.close(); g = 0; while (timers.length && g++ < 10) await tick(); sb.name = 'Pipit'; g = 0; while (timers.length && g++ < 10) await tick();
       ok(gens === 1 && !store.Pipit && !A.waiting, 'WS-550 closed before the draw starts: nothing is drawn');
-      sb.cert = false; A.drawOpen('Pipit'); g = 0; while (timers.length && g++ < 30) { clock += 500; await tick(); }
-      ok(gens === 1 && !store.Pipit && /certificate does not hold/.test(msg()), 'WS-550 its certificate not holding on the stand: nothing drawn, the board says why (' + JSON.stringify(msg()) + ')');
+      // (settled first: the stored-fiche read answers before the step's timer is queued - without it the loop found no timer
+      // and the board still read its first line)
+      sb.cert = false; A.drawOpen('Pipit'); await settle(); g = 0; while (timers.length && g++ < 30) { clock += 500; await tick(); }
+      ok(gens === 1 && !store.Pipit && /certificate does not hold/.test(msg()), 'WS-550 its certificate not holding on the stand: nothing drawn, the board says why (' + JSON.stringify(msg()) + '; ' + g + ' ticks, waiting ' + JSON.stringify(A.waiting || null) + ')');
     } else if (A) fails.push('WS-550 FICHE_BOARD.drawOpen is missing');
   }
   // THE USER'S RULES, run: the board's helpers (the real baked index), the wing line on a known silhouette
