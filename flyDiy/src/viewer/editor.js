@@ -2872,15 +2872,17 @@ function editorInit(api) {
     // borrowed into their own fold, the map - each a fold, remembered with the flight rail's
     let rowsHost = body;
     if (t.k === 'night') {
-      const d = edSection(body, 'night', 'time & weather', 'the day, the hour, the wind, the air');
+      // WX-MENU (23 Dec): ONE weather fold (weather_ui.js: the presets, the time, the wind, the air, the clouds, the
+      // visibility, the front); the clouds' render look is its own fold at the bottom (the developer's dials)
+      const d = edSection(body, 'night', 'weather & time', 'presets, time, wind, air, clouds, visibility');
       if (d) buildDay(d);
-      const c = edSection(body, 'clouds', 'clouds', 'the decks, the veil, the look');
-      if (c) buildClouds(c);
       rowsHost = edSection(body, 'shed.light', 'the light in the shed', 'the lamps, the world\u2019s lights, the bounce');
       const m = edSection(body, 'ground', 'map', 'the map the game boots on');
       if (m && window.GFX && window.GFX.mountWorld && !window.GFX.mountWorld(m, railRows())) {
         const n = document.createElement('div'); n.className = 'note'; n.textContent = 'One map in this build.'; m.appendChild(n);
       }
+      const c = edSection(body, 'clouds', 'cloud look', 'the veil, the look, the cost');
+      if (c) buildClouds(c);
     }
     if (t.k === 'legend') buildLegend(body);
     const idx = labelIndex();
@@ -3013,9 +3015,8 @@ function editorInit(api) {
   // rail mounts - one panel, two rails), then a head for the shed's own light
   // rows openFly borrows under it
   function buildDay(body) {
-    if (!window.DAY_UI) return;
     const H = railRows();
-    window.DAY_UI.mount(body, H, dayCtx());
+    if (window.DAY_UI) window.DAY_UI.mount(body, H, dayCtx());   // (WX-MENU: the career's clock only; the sandbox's is the weather's)
     if (window.WEATHER_UI) window.WEATHER_UI.mount(body, H, dayCtx());
     // (G760: the shed's light rows have their own fold, `the light in the shed`, so no head here)
   }

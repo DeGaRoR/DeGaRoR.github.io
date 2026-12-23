@@ -1,78 +1,285 @@
 // ============================================================
-// THE WEATHER'S OWN PANEL (CLIMATE K2, 2026-09-22) — one panel on two rails,
-// beside the day's and the clouds'.
+// THE WEATHER MENU (WX-MENU, 23 Dec 2026) - one section, both rails (the flight's SKY & WORLD, the shed's sky).
 //
-// The weather used to be ONE SELECT. `#selCond` carried six hand-written
-// CONDITIONS presets straight into `world.setWeather`, and everything else the
-// air can be — a direction, a gust, a dew point, a mixed layer, a front — was
-// either a developer's F8 dial or did not exist. The climate (09_climate.js)
-// made all of it declarable on the DAY, so this is the panel that declares it:
+// THE USER (23 Dec ~03:00): "The weather menu needs a revamp too. Now it is very confusing, with lot of options seeming
+// to mean the same. ... 1. Preset version ... They set all parameters. 2. The fine sliders, which get the original
+// setting from the preset (they stay in sync). ... Clear groups, no more sliders than needed, clear labels and no
+// subtext." (~03:15) "use the existing ones such as drizzle on the hills (all this group), and add new ones ... several
+// nights ... a few calm wind days ... the perfect golden evening no wind showcase evening, that we will use for loading
+// ... Some proper dawn ... A few covered weather's too. And keep the ability to load individual story days." (~03:25)
+// "New sliders for what can't be set today". (~03:35) "add a weather import export in json please".
 //
-//   THE WIND      speed and the direction it blows FROM, the gust, and the
-//                 terrain's hand on it (the ridge lift and the lee's roughness)
-//   THE AIR       the temperature, the QNH, the dew point, the day's own swing
-//   THE COLUMN    the mixed layer's depth and the lid over it — the shape a
-//                 glider feels, and the thing that decides where the cumulus
-//                 sit (the base is DERIVED: 05_atmos's atmosWater finds it)
-//   THE FRONT     a storm on the clock: when it arrives and how hard
-//
-// #selCond IS STILL THE KEEPER and is not retired: its options became these
-// presets, its handler still the one place a preset is applied, and this panel
-// PRESSES it (the pattern DAY_UI already uses). One fact, one keeper.
-//
-// Every row writes through DAY_CLOCK.set, so the flight rail, the shed's rail,
-// the F8 fold, the URL and the saved pref all say the same thing.
+// It replaces three panels that each had presets (the day's conditions select, the weather's presets and the season's
+// moments, the clouds' sky pills, the clock's sun pills): 5 families, ~45 rows, several names for one thing. Now:
+//   THE PRESETS   whole days: each sets EVERY weather field below AND the hour (a clock hour or a sun height); it
+//                 keeps the date (one exception: the moonlit night goes to the next full moon), the clock's rate and
+//                 the sky's seed. The season's moments are here as presets: the crafted day's weather at that hour.
+//   THE SLIDERS   one row = one field of the day's declared spec (DAY.set), never a derived number; a MACRO only where
+//                 the climate ties fields together (the wind aloft: its speed factor and its turn; the mixing height:
+//                 the column's shape and depth). The climate derives the rest (the base from the dew point, the haze,
+//                 the fog's burn-off, the thermals' tops) and the "now" line says what it derived.
+//   IN SYNC       a preset moves the sliders (they read the day); a slider touched lights "custom". THE VALUES are
+//                 one format for the presets, the sliders, export and import (valuesOf / patchOf), so a preset
+//                 round-trips through the sliders by construction - GATE WXMENU holds it, with the hour.
+//   A STORY DAY   (the career's crafted days, played in the sandbox): the plan runs the weather hour by hour; the
+//                 sliders SHOW the plan's own values (day.eff()), and touching one takes the plan's current values
+//                 over as the sandbox's own (the plan goes off) - before, the sliders wrote the sandbox's hidden spec
+//                 under the plan and nothing changed (the user's "the influence is strange").
+// Every write goes through DAY_CLOCK.set, so both rails, the F8 fold, the URL and the saved day say the same thing.
+// What left this menu: the clouds' render and look dials (DEV > cloud look; GRAPHICS keeps the clouds' quality), the
+// low deck's base override (F8), the mud pills (DEV > overlays), the clock's sun pills (the hour and a preset do it).
 // ============================================================
 var WEATHER_UI = (function () {
   'use strict';
   const KT = 0.514444;
-  const CLIM = () => (typeof CLIMATE !== 'undefined' ? CLIMATE : null);
-  // ---- THE PRESETS: whole days, as the day's own fields ----------------------
-  // A pick is a SET, not a mode: every row below stays live afterwards, and a
-  // day that happens to match a preset lights its pill again.
-  const PRESETS = [
-    { k: 'showcase', label: 'Showcase evening', title: '17:00 in midsummer, scattered cumulus, 1 kt along runway 13/31',
-      day: DAY_CLOCK.GAME_DAY },
-    { k: 'calm', label: 'calm', title: 'Still air, a standard day',
+  const FORMAT = 'flydiy-weather', VERSION = 1;
+  const TYPES = ['st', 'sc', 'cuh', 'cu', 'cb', 'ac', 'as'];
+  const TYPE_WORD = { st: 'stratus', sc: 'stratocumulus', cuh: 'fair cumulus', cu: 'cumulus', cb: 'cumulonimbus', ac: 'altocumulus', as: 'altostratus' };
+  const TYPE_ALT = { st: 400, sc: 1500, cuh: 1200, cu: 1200, cb: 1000, ac: 3500, as: 4000 };   // CLOUD_FIELD.TYPES[t].alt, read live when loaded
+  const typeAlt = t => (typeof CLOUD_FIELD !== 'undefined' && CLOUD_FIELD.TYPES && CLOUD_FIELD.TYPES[t] ? CLOUD_FIELD.TYPES[t].alt : TYPE_ALT[t] || 3500);
+  const COMPASS = [['N', 0], ['NE', 45], ['E', 90], ['SE', 135], ['S', 180], ['SW', 225], ['W', 270], ['NW', 315]];
+  const deg = v => (((+v % 360) + 360) % 360);
+  const cardinal = d => COMPASS.reduce((b, c) => { let e = Math.abs(deg(d) - c[1]); e = Math.min(e, 360 - e); return e < b.e ? { e, s: c[0] } : b; }, { e: 999, s: '' }).s;
+  const hhmm = h => { const m = Math.round((((h % 24) + 24) % 24) * 60) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+  const pct = v => (v * 100).toFixed(0) + ' %';
+
+  // ---- THE SCRIPTS' CONDITIONS (#selCond, kept as they were): the rigs, the benches and the flight scripts press the
+  // hidden select with these keys (perf_bench and flight_script 'calm', a script's weather step 'gale'...), and each
+  // writes the wind and the air ONLY - the hour and the clouds untouched - so a bench measured last week measures the
+  // same sky today. The menu never presses it: its presets (below) are whole days. 'showcase' is the game's day.
+  const CONDS = [
+    { k: 'showcase', label: 'Showcase evening', day: typeof DAY_CLOCK !== 'undefined' ? DAY_CLOCK.GAME_DAY : null },
+    { k: 'calm', label: 'calm',
       day: { wind: null, oatC: null, qnhPa: null, dewC: null, diurnalC: null, lapse: null, mixH: null, inversion: null, storm: null } },
-    { k: 'breeze', label: 'light breeze', title: 'A steady 8 kt off the sea, the air standard',
+    { k: 'breeze', label: 'light breeze',
       day: { wind: { kts: 8, dirDeg: 250, gust: 0.15, refH: 10, breeze: 1 }, oatC: null, qnhPa: null, dewC: null,
              diurnalC: null, lapse: null, mixH: null, inversion: null, storm: null } },
-    { k: 'ridge', label: 'ridge day', title: 'A 20 kt wind on the hills — the lift is on the windward faces, the lee is rough',
+    { k: 'ridge', label: 'ridge day',
       day: { wind: { kts: 20, dirDeg: 270, gust: 0.3, refH: 10, terrain: 1, aloftK: 1.25, veerDeg: 15 },
              oatC: 12, qnhPa: 101800, dewC: 3, diurnalC: null, lapse: null, mixH: null, inversion: null, storm: null } },
-    { k: 'thermal', label: 'thermal day', title: 'A warm afternoon: a deep mixed layer under a lid, cumulus at its top',
+    { k: 'thermal', label: 'thermal day',
       day: { wind: { kts: 7, dirDeg: 200, gust: 0.25, refH: 10, terrain: 0.7, thermals: 1 },
              oatC: 24, qnhPa: 101600, dewC: 8, diurnalC: 11, lapse: 'mixed', mixH: 1900,
              inversion: { dT: 3, thick: 200 }, cloudCover: 0.35, cloudType: 'cu', storm: null } },
-    { k: 'hot', label: 'hot and high', title: 'A 35 °C afternoon — thin air, long take-off runs',
+    { k: 'hot', label: 'hot and high',
       day: { wind: { kts: 5, dirDeg: 210, gust: 0.35, refH: 10 }, oatC: 35, qnhPa: 100800, dewC: 12,
              diurnalC: null, lapse: null, mixH: null, inversion: null, storm: null } },
-    { k: 'front', label: 'a front', title: 'A cold front an hour out: the wind rises and veers, then it clears',
+    { k: 'front', label: 'a front',
       day: { wind: { kts: 12, dirDeg: 190, gust: 0.35, refH: 10, terrain: 0.6 }, oatC: 17, qnhPa: 101000, dewC: 13,
              diurnalC: null, lapse: null, mixH: null, inversion: null, stormIn: 3600 } },
-    { k: 'gale', label: 'gale', title: 'A 35 kt gale — a rough lee, a built sea',
+    { k: 'gale', label: 'gale',
       day: { wind: { kts: 35, dirDeg: 245, gust: 0.5, refH: 10, terrain: 1, aloftK: 1.3, veerDeg: 20 },
              oatC: 9, qnhPa: 99200, dewC: 7, diurnalC: null, lapse: null, mixH: null, inversion: null, storm: null } },
   ];
-  // THE SEASON'S DAYS AND ITS MOMENTS (FOREST-MIST, 10 Nov; the user: "presets in the weather settings allowing me to
-  // quickly reach typical weather or days, including the authored ones, so I can trigger them for screenshots"): the
-  // sandbox plays the career's plan (WEATHER-SEASON, 07d_weather_plan.js) on a chosen crafted day - the plan on, the
-  // date of that day in the clock's own year - and a MOMENT is a day and the hour that shows it best (the forest mist's
-  // season table, reports/evidence/FOREST-MIST/season_table.txt, says when each one carries its weather).
-  const MOMENTS = [
-    { k: 'vfog',   label: 'valley fog, dawn',      block: 'late',  id: 'valley-fog-autumn',  h: 6.5,  title: 'Valley fog, late summer, at 06:30: every valley full, the ridges standing out of it; gone by 11' },
-    { k: 'mfog',   label: 'morning fog',           block: 'high',  id: 'morning-fog',        h: 7,    title: 'Morning fog on the sound at 07:00: the sound and the valleys filled after the clear night' },
-    { k: 'sfog',   label: 'sea fog',               block: 'high',  id: 'sea-fog',            h: 8,    title: 'The sea fog bank at 08:00, lying on the water and the seaplane bases' },
-    { k: 'storm',  label: 'the storm',             block: 'high',  id: 'the-storm',          h: 14,   title: 'The storm at 14:00: the front through, the cloud down on the hills' },
-    { k: 'after',  label: 'after the storm',       block: 'late',  id: 'first-autumn-storm', h: 19,   title: 'The first autumn storm at 19:00: the rain gone, the wet forest steaming' },
-    { k: 'drizzle',label: 'drizzle on the hills',  block: 'late',  id: 'grey-drizzle',       h: 12,   title: 'Grey drizzle at noon: a low stratus ceiling, the hilltops in the cloud' },
-    { k: 'thermal',label: 'thermal day',           block: 'high',  id: 'thermal-day',        h: 14,   title: 'The thermal day at 14:00: a cumulus over every thermal under a 1900 m lid' },
-    { k: 'golden', label: 'golden evening',        block: 'high',  id: 'golden-evening',     h: 20.5, title: 'The golden evening at 20:30: the wind gone, the water glass, the sun setting gold' },
-    { k: 'aurora', label: 'aurora night',          block: 'late',  id: 'aurora-night',       h: 23,   title: 'Cold, clear, the aurora an hour after dusk' },
+
+  // ---- THE SLIDERS: one table, the panel and the gate read it ---------------------------------------------------------
+  // k: the values' key; g: the group; lo / hi / step: the range (every value lives on this grid); kind: range | pills | select
+  // off(v): the row is shown but has nothing to set (a deck with no cover, a front with none) - the gate skips it there
+  const SLIDERS = [
+    { k: 'speed',    g: 'wind',   label: 'speed',       lo: 0, hi: 45, step: 0.5, def: 0, fmt: v => (v > 0 ? v.toFixed(v % 1 ? 1 : 0) + ' kt' : 'calm') },
+    { k: 'from',     g: 'wind',   label: 'from',        lo: 0, hi: 359, step: 1, def: 250, fmt: v => String(deg(v)).padStart(3, '0') + '° ' + cardinal(v) },
+    { k: 'gusts',    g: 'wind',   label: 'gusts',       lo: 0, hi: 1, step: 0.05, def: 0, fmt: v => (v > 0 ? '±' + pct(v) : 'steady') },
+    { k: 'aloft',    g: 'wind',   label: 'aloft',       lo: 1, hi: 1.5, step: 0.05, def: 1, fmt: v => (v > 1 ? '×' + v.toFixed(2) + ', veers ' + aloftVeer(v) + '°' : 'as below') },
+    { k: 'hills',    g: 'wind',   label: 'hills',       lo: 0, hi: 1, step: 0.1, def: 0, fmt: v => (v > 0 ? pct(v) : 'off') },
+    { k: 'thermals', g: 'wind',   label: 'thermals',    lo: 0, hi: 1, step: 0.1, def: 0, fmt: v => (v > 0 ? pct(v) : 'off') },
+    { k: 'breeze',   g: 'wind',   label: 'sea breeze',  lo: 0, hi: 1, step: 0.1, def: 0, fmt: v => (v > 0 ? pct(v) : 'off') },
+    { k: 'temp',     g: 'air',    label: 'temperature', lo: -25, hi: 40, step: 1, def: 15, fmt: v => v.toFixed(0) + ' °C' },
+    { k: 'dew',      g: 'air',    label: 'dew point',   lo: -30, hi: 30, step: 1, def: 5, fmt: (v, V) => v.toFixed(0) + ' °C · base ' + baseOf(V) },
+    { k: 'qnh',      g: 'air',    label: 'pressure',    lo: 960, hi: 1045, step: 1, def: 1013, fmt: v => v.toFixed(0) + ' hPa' },
+    { k: 'swing',    g: 'air',    label: 'day swing',   lo: 0, hi: 18, step: 1, def: 0, fmt: v => (v > 0 ? '±' + (v / 2).toFixed(1) + ' °C' : 'steady') },
+    { k: 'mix',      g: 'air',    label: 'mixing height', lo: 0, hi: 3500, step: 100, def: 0, fmt: v => (v > 0 ? v.toFixed(0) + ' m' : 'standard air') },
+    { k: 'lid',      g: 'air',    label: 'lid',         lo: 0, hi: 8, step: 0.5, def: 0, off: V => !(V.mix > 0), fmt: v => (v > 0 ? '+' + v.toFixed(1) + ' °C' : 'none') },
+    { k: 'low',      g: 'clouds', label: 'low cloud',   lo: 0, hi: 1, step: 0.01, def: 0, fmt: v => (v > 0 ? pct(v) : 'clear') },
+    { k: 'lowType',  g: 'clouds', label: 'low type',    kind: 'select', opts: TYPES, def: 'cu', off: V => !(V.low > 0), fmt: v => TYPE_WORD[v] || v },
+    { k: 'high',     g: 'clouds', label: 'high cloud',  lo: 0, hi: 1, step: 0.01, def: 0, fmt: v => (v > 0 ? pct(v) : 'clear') },
+    { k: 'highType', g: 'clouds', label: 'high type',   kind: 'select', opts: TYPES, def: 'ac', off: V => !(V.high > 0), fmt: v => TYPE_WORD[v] || v },
+    { k: 'highBase', g: 'clouds', label: 'high base',   lo: 500, hi: 9000, step: 20, def: 0, off: V => !(V.high > 0), fmt: v => v.toFixed(0) + ' m' },
+    { k: 'vis',      g: 'visibility', label: 'visibility', lo: 1.6, hi: 10, step: 0.05, def: 2.5, fmt: v => visKm(v) },
+    { k: 'fog',      g: 'visibility', label: 'fog',     lo: 0, hi: 1, step: 0.05, def: 0, fmt: v => (v > 0 ? pct(v) : 'none') },
+    { k: 'fogWhere', g: 'visibility', label: 'fog lies', kind: 'pills', opts: ['low', 'sea'], def: 'low', off: V => !(V.fog > 0), fmt: v => (v === 'sea' ? 'on the sea' : 'in the valleys') },
+    { k: 'rain',     g: 'visibility', label: 'rain',    lo: 0, hi: 1, step: 0.05, def: 0, fmt: v => (v > 0 ? pct(v) : 'none') },
+    { k: 'aurora',   g: 'visibility', label: 'aurora',  lo: 0, hi: 9, step: 0.5, def: 0, fmt: v => (v > 0 ? 'Kp ' + v.toFixed(1) : 'none') },
+    { k: 'front',    g: 'front',  label: 'front',       kind: 'pills', opts: [0, 1], def: 0, fmt: v => (v ? 'a cold front' : 'none') },
+    { k: 'frontIn',  g: 'front',  label: 'arrives',     lo: -4, hi: 6, step: 0.5, def: 1, off: V => !V.front, fmt: v => (v > 0 ? 'in ' + v.toFixed(1) + ' h' : v < 0 ? (-v).toFixed(1) + ' h ago' : 'now') },
+    { k: 'strength', g: 'front',  label: 'strength',    lo: 0.2, hi: 1, step: 0.1, def: 1, off: V => !V.front, fmt: v => pct(v) },
   ];
+  const BY = {}; for (const s of SLIDERS) BY[s.k] = s;
+  const GROUPS = ['wind', 'air', 'clouds', 'visibility', 'front'];
+  const DEF = {}; for (const s of SLIDERS) DEF[s.k] = s.def;
+  const aloftVeer = v => Math.round(60 * (v - 1));
+  const visKm = t => { const km = 375 / (t * t); return km >= 60 ? '60+ km' : km >= 10 ? km.toFixed(0) + ' km' : km.toFixed(1) + ' km'; };
+  // the base the dew point gives (125 m per degree of spread, the climate's own law - 07_day.js), said beside the dew point
+  const baseOf = V => { const sp = Math.max(0, (V.temp != null ? V.temp : 15) - (V.dew != null ? V.dew : 5)); return Math.round(sp * 125 / 10) * 10 + ' m'; };
+  // a value onto its slider's grid (and its range); a select / pills value onto its options
+  function snap(k, v) {
+    const s = BY[k]; if (!s) return v;
+    if (s.kind === 'select' || s.kind === 'pills') { return s.opts.some(o => o === v) ? v : (k === 'front' ? (v ? 1 : 0) : s.def); }
+    let x = +v; if (!Number.isFinite(x)) x = s.def;
+    if (k === 'highBase' && !(x > 0)) return 0;                      // 0 = the type's own height
+    x = Math.min(s.hi, Math.max(s.lo, x));
+    return +(Math.round((x - s.lo) / s.step) * s.step + s.lo).toFixed(6);
+  }
+  const full = V => { const o = {}; for (const s of SLIDERS) o[s.k] = snap(s.k, V && V[s.k] != null ? V[s.k] : s.def); return o; };
+
+  // ---- VALUES <-> THE DAY ------------------------------------------------------------------------------------------
+  // patchOf(V, utc): the whole declared weather as ONE DAY.set patch (the plan off). Every field is named, so a preset
+  // leaves nothing of the previous day behind (before, the presets set wind and air only and the clouds stayed).
+  function patchOf(V0, utcNow) {
+    const V = full(V0);
+    const wind = { kts: V.speed, dirDeg: V.from, gust: V.gusts, refH: 10 };
+    if (V.hills > 0) wind.terrain = V.hills;
+    if (V.thermals > 0) wind.thermals = V.thermals;
+    if (V.breeze > 0) wind.breeze = V.breeze;
+    if (V.aloft > 1) { wind.aloftK = V.aloft; wind.veerDeg = aloftVeer(V.aloft); }
+    const up = V.high > 0 ? Object.assign({ cover: V.high, type: V.highType }, V.highBase > 0 ? { base: V.highBase } : {}) : null;
+    return {
+      plan: null, wind,
+      oatC: V.temp, dewC: V.dew, qnhPa: V.qnh * 100, diurnalC: V.swing > 0 ? V.swing : null,
+      lapse: V.mix > 0 ? 'mixed' : null, mixH: V.mix > 0 ? V.mix : null, inversion: V.lid > 0 ? { dT: V.lid, thick: 200 } : null,
+      cloudCover: V.low, cloudType: V.lowType, cloudUpper: up ? [up] : null,
+      turbidity: V.vis,
+      fogHold: V.fog > 0 ? V.fog : null, fogWhere: V.fog > 0 ? V.fogWhere : null,
+      rain: V.rain > 0 ? V.rain : null, auroraKp: V.aurora > 0 ? V.aurora : null,
+      storm: V.front ? { at: (utcNow || 0) + V.frontIn * 3600, intensity: V.strength } : null,
+    };
+  }
+  // valuesOf(day): what the sliders show - the EFFECTIVE spec (the plan's own values while a story day plays), on the grid
+  function valuesOf(day) {
+    if (!day) return full({});
+    const e = day.eff ? day.eff() : (day.spec ? day.spec() : {});
+    const w = e.wind || {};
+    const kts = w.kts != null ? +w.kts : w.mps != null ? +w.mps / KT : 0;
+    const up = Array.isArray(e.cloudUpper) && e.cloudUpper[0] && e.cloudUpper[0].cover > 0 ? e.cloudUpper[0] : null;
+    const st = e.storm || null;
+    return full({
+      speed: kts, from: deg(w.dirDeg || 0), gusts: w.gust || 0, aloft: w.aloftK || 1,
+      hills: w.terrain || 0, thermals: w.thermals || 0, breeze: w.breeze || 0,
+      temp: e.oatC != null ? e.oatC : (day.oatC != null ? day.oatC : 15),
+      dew: e.dewC != null ? e.dewC : (day.dewC != null ? day.dewC : 5),
+      qnh: (e.qnhPa != null ? e.qnhPa : 101325) / 100, swing: e.diurnalC || 0,
+      mix: e.lapse === 'mixed' ? (e.mixH != null ? e.mixH : 1200) : 0, lid: e.inversion ? (e.inversion.dT || 0) : 0,
+      low: e.cloudCover != null ? e.cloudCover : 0.2, lowType: e.cloudType || 'cu',
+      high: up ? up.cover : 0, highType: up ? up.type : 'ac', highBase: up && up.base != null ? up.base : 0,
+      vis: e.turbidity != null ? e.turbidity : 2.5,
+      fog: day.fogHold || 0, fogWhere: day.fogWhere === 'sea' ? 'sea' : 'low', rain: day.rain || 0, aurora: day.auroraKp || 0,
+      front: st ? 1 : 0, frontIn: st ? ((st.at || 0) - (day.utc || 0)) / 3600 : 1, strength: st && st.intensity != null ? st.intensity : 1,
+    });
+  }
+  const same = (A, B) => SLIDERS.every(s => (BY[s.k].off && BY[s.k].off(A) && BY[s.k].off(B)) || A[s.k] === B[s.k]);
+
+  // ---- THE PRESETS ---------------------------------------------------------------------------------------------------
+  // at: a local clock hour, or { sun: elevation°, rising } (the same light whatever the date). v: the values (the rest are
+  // the defaults above). THE SEASON'S MOMENTS (FOREST-MIST 10 Nov) are the crafted day's weather at that hour, read once
+  // off the plan (tools/wx_presets.js prints them) and kept here as values, so the sliders hold them exactly.
+  const PRESETS = [
+    // -- clear and calm. THE SHOWCASE EVENING (the user 23 Dec: "the perfect golden evening no wind showcase evening, that we
+    // will use for loading, based on the golden evening ... with no wind but maybe a few clouds"): the golden evening's
+    // air, the wind and the sea breeze gone, a few altocumulus high enough to keep the sun when the ground has lost it.
+    // DAY_CLOCK.GAME_DAY is this preset on the game's date (the first boot's day); GATE WXMENU holds the two together.
+    { k: 'showcase', g: 'clear', label: 'showcase evening', at: { sun: 6, rising: false },
+      v: { speed: 0, from: 131, temp: 16, dew: 7, qnh: 1021, mix: 100, lowType: 'cuh', high: 0.14, highType: 'ac', highBase: 4200, vis: 2.8 } },
+    // a proper dawn: the sun 1.5° under, the altocumulus at 4 km already in its light (red, then gold), the ground still blue
+    { k: 'dawn', g: 'clear', label: 'dawn', at: { sun: -1.5, rising: true },
+      v: { speed: 0, from: 90, temp: 8, dew: 5, qnh: 1020, mix: 100, lowType: 'cuh', high: 0.36, highType: 'ac', highBase: 4000, vis: 2.3 } },
+    { k: 'bright', g: 'clear', label: 'calm and bright', at: 9.5,
+      v: { speed: 0.5, from: 320, temp: 14, dew: 3, qnh: 1024, lowType: 'cuh', vis: 1.8 } },
+    { k: 'fair', g: 'clear', label: 'still and fair', at: 13,
+      v: { speed: 1.5, from: 200, thermals: 0.4, temp: 19, dew: 8, qnh: 1020, swing: 8, mix: 1300, lid: 2, low: 0.18, lowType: 'cuh', vis: 2.6 } },
+    { k: 'thermal', g: 'clear', label: 'thermal day', at: 14, from: 'thermal-day',
+      v: { speed: 6.5, from: 200, gusts: 0.25, hills: 0.7, thermals: 1, breeze: 0.8, temp: 22, dew: 8, qnh: 1018, mix: 1800, lid: 3, low: 0.36, vis: 3 } },
+    { k: 'golden', g: 'clear', label: 'golden evening', at: 20.5, from: 'golden-evening',
+      v: { speed: 0.5, hills: 0.4, thermals: 0.4, breeze: 0.8, temp: 16, dew: 7, qnh: 1021, mix: 100, lowType: 'cuh', aurora: 3 } },
+    // -- grey (covered days)
+    { k: 'overcast', g: 'grey', label: 'overcast calm', at: 11,
+      v: { speed: 1, from: 160, temp: 14, dew: 10, qnh: 1016, mix: 100, low: 0.9, lowType: 'sc', vis: 2.8 } },
+    { k: 'mild', g: 'grey', label: 'grey and mild', at: 15,
+      v: { speed: 6, from: 200, gusts: 0.15, hills: 0.5, temp: 16, dew: 11, qnh: 1012, mix: 100, low: 0.8, lowType: 'sc', high: 0.4, highType: 'as', vis: 3 } },
+    { k: 'ceiling', g: 'grey', label: 'low ceiling', at: 10,
+      v: { speed: 4, from: 140, gusts: 0.1, hills: 0.5, temp: 12, dew: 11, qnh: 1010, mix: 100, low: 0.96, lowType: 'st', vis: 3.4, rain: 0.05 } },
+    // -- fog and rain: the season's moments, its crafted days' weather at that hour (tools/wx_presets.js)
+    { k: 'vfog', g: 'wet', label: 'valley fog, dawn', at: 6.5, from: 'valley-fog-autumn',
+      v: { speed: 0.5, gusts: 0.05, hills: 0.5, thermals: 0.6, breeze: 0.9, temp: 13, dew: 12, qnh: 1019, mix: 100, low: 0.02, lowType: 'cuh', vis: 2.8, fog: 0.85 } },
+    { k: 'mfog', g: 'wet', label: 'morning fog', at: 7, from: 'morning-fog',
+      v: { speed: 0.5, from: 180, gusts: 0.05, hills: 0.4, thermals: 0.4, breeze: 1, temp: 13, dew: 10, qnh: 1022, mix: 100, low: 0.02, lowType: 'cuh', vis: 3, fog: 0.8, aurora: 1 } },
+    { k: 'sfog', g: 'wet', label: 'sea fog', at: 8, from: 'sea-fog',
+      v: { speed: 3.5, from: 225, gusts: 0.1, hills: 0.5, thermals: 0.4, breeze: 0.8, dew: 12, qnh: 1017, mix: 100, low: 0.4, lowType: 'st', vis: 3.2, fog: 1, fogWhere: 'sea' } },
+    { k: 'drizzle', g: 'wet', label: 'drizzle on the hills', at: 12, from: 'grey-drizzle',
+      v: { speed: 7, from: 145, gusts: 0.1, hills: 0.5, breeze: 0.1, dew: 11, qnh: 1014, mix: 100, low: 0.86, lowType: 'st', vis: 2.4, rain: 0.1 } },
+    { k: 'after', g: 'wet', label: 'after the storm', at: 19, from: 'first-autumn-storm',
+      v: { speed: 10.5, from: 270, gusts: 0.3, aloft: 1.3, hills: 1, thermals: 0.1, temp: 13, dew: 9, qnh: 1005, mix: 100, low: 0.42, lowType: 'sc', high: 0.2, highType: 'as', highBase: 3880, vis: 2.2, rain: 0.05, aurora: 2.5, front: 1, frontIn: -4 } },
+    // -- wind and air (the sandbox's days of CLIMATE K2, now with their clouds, and the season's storm)
+    { k: 'breeze', g: 'wind', label: 'light breeze', at: 15,
+      v: { speed: 8, from: 250, gusts: 0.15, breeze: 1, low: 0.25, lowType: 'cuh' } },
+    { k: 'ridge', g: 'wind', label: 'ridge day', at: 13,
+      v: { speed: 20, from: 270, gusts: 0.3, aloft: 1.25, hills: 1, temp: 12, dew: 3, qnh: 1018, low: 0.45, lowType: 'sc', vis: 2.2 } },
+    { k: 'hot', g: 'wind', label: 'hot and high', at: 15,
+      v: { speed: 5, from: 210, gusts: 0.35, temp: 35, dew: 12, qnh: 1008, mix: 2500, low: 0.12, lowType: 'cu', vis: 3.6 } },
+    { k: 'front', g: 'wind', label: 'a front coming', at: 15,
+      v: { speed: 12, from: 190, gusts: 0.35, hills: 0.6, temp: 17, dew: 13, qnh: 1010, low: 0.5, lowType: 'cu', high: 0.4, highType: 'as', vis: 2.8, front: 1, frontIn: 1 } },
+    { k: 'storm', g: 'wind', label: 'the storm', at: 14, from: 'the-storm',
+      v: { speed: 13, from: 185, gusts: 0.35, aloft: 1.3, hills: 1, dew: 15, qnh: 1002, mix: 100, low: 0.92, lowType: 'sc', high: 0.76, highType: 'as', highBase: 3180, vis: 2.2, rain: 0.95, aurora: 2.5, front: 1, frontIn: 0 } },
+    { k: 'gale', g: 'wind', label: 'gale', at: 12,
+      v: { speed: 35, from: 245, gusts: 0.5, aloft: 1.3, hills: 1, temp: 9, dew: 7, qnh: 992, low: 0.7, lowType: 'sc', vis: 2.8, rain: 0.3 } },
+    // -- night
+    { k: 'blue', g: 'night', label: 'blue hour', at: { sun: -4, rising: false },
+      v: { speed: 0, from: 131, temp: 13, dew: 7, qnh: 1021, mix: 100, lowType: 'cuh', vis: 2.2 } },
+    { k: 'moon', g: 'night', label: 'moonlit night', at: 23.5, date: 'fullmoon',
+      v: { speed: 1, from: 320, temp: 10, dew: 4, qnh: 1022, mix: 100, lowType: 'cuh', high: 0.12, highType: 'ac', vis: 1.9 } },
+    { k: 'stars', g: 'night', label: 'starry night', at: 1,
+      v: { speed: 0, from: 320, temp: 8, dew: 3, qnh: 1024, mix: 100, lowType: 'cuh', vis: 1.7 } },
+    { k: 'cloudnight', g: 'night', label: 'overcast night', at: 23.5,
+      v: { speed: 3, from: 160, temp: 11, dew: 9, qnh: 1013, mix: 100, low: 0.9, lowType: 'sc', vis: 2.8 } },
+    { k: 'fognight', g: 'night', label: 'foggy night', at: 2,
+      v: { speed: 0, from: 180, temp: 8, dew: 8, qnh: 1020, mix: 100, lowType: 'cuh', vis: 3, fog: 0.7 } },
+    { k: 'aurora', g: 'night', label: 'aurora night', at: 23, from: 'aurora-night',
+      v: { speed: 1.5, from: 295, gusts: 0.05, hills: 0.4, thermals: 0.4, breeze: 0.8, temp: 11, dew: 4, qnh: 1023, mix: 100, lowType: 'cuh', vis: 1.8, aurora: 6.5 } },
+  ];
+  const PRESET_GROUPS = [['clear', 'clear & calm'], ['grey', 'grey'], ['wet', 'fog & rain'], ['wind', 'wind & air'], ['night', 'night']];
+
+  // ---- THE HOUR A PRESET SETS -----------------------------------------------------------------------------------------
+  // on the day's own date, snapped to the hour slider's 5 minutes; a sun height that the date never reaches -> the nearest
+  function hourOf(p, day) {
+    if (typeof p.at === 'number') return p.at;
+    if (!day || !day.utcFor) return 12;
+    let u = day.utcFor(p.at.sun, !!p.at.rising);
+    if (u == null) u = p.at.rising ? day.sunriseUtc : day.sunsetUtc;
+    if (u == null) return 12;
+    const h = ((u / 3600 + (day.offsetH || 0)) % 24 + 24) % 24;
+    return Math.round(h * 12) / 12;
+  }
+  // apply(CK, p): THE preset - the time first (one jump), then every weather field (the front against the new clock)
+  function apply(CK, p) {
+    if (!CK || !p) return;
+    if (p.date === 'fullmoon' && CK.nextFullMoon) CK.nextFullMoon();
+    const d = CK.day();
+    const P = patchOf(p.v, d.utc); delete P.storm;
+    CK.set(Object.assign(P, { localHours: hourOf(p, d) }));
+    const V = full(p.v); CK.set({ storm: V.front ? { at: CK.day().utc + V.frontIn * 3600, intensity: V.strength } : null });
+  }
+  // presetOf(day): the preset this day IS (every value, and its hour within the slider's 5 minutes), else null = custom
+  function presetOf(day) {
+    if (!day || (day.plan && day.planSpec)) return null;
+    const V = valuesOf(day), h = day.localSeconds != null ? day.localSeconds / 3600 : null;
+    for (const p of PRESETS) {
+      if (!same(V, full(p.v))) continue;
+      if (h != null && Math.abs(((h - hourOf(p, day)) + 36) % 24 - 12) > 2.6 / 60) continue;
+      return p.k;
+    }
+    return null;
+  }
+  // dayOf(p, day): the preset as one day patch (app.js #selCond keeps its handler; ?preset links)
+  // a CONDS entry (the scripts' keeper) as it always was: its day, a front's stormIn turned into an instant on the clock
+  function dayOf(p, dayNow) {
+    if (p && p.day) {
+      const o = Object.assign({}, p.day);
+      if (o.stormIn != null) { o.storm = { at: (dayNow ? dayNow.utc : 0) + o.stormIn, intensity: 1 }; delete o.stormIn; }
+      return o;
+    }
+    return Object.assign(patchOf(p.v, dayNow ? dayNow.utc : 0), { localHours: hourOf(p, dayNow) });
+  }
+
+  // ---- A STORY DAY: the season's crafted days, played in the sandbox -------------------------------------------------
   const plan = () => (typeof WEATHER_PLAN !== 'undefined' && typeof SOLAR !== 'undefined' && WEATHER_PLAN.BLOCKS) ? WEATHER_PLAN : null;
-  // the crafted days, in the season's order: { block, idx, id, name, date } in the year y
   function seasonDays(y) {
     const P = plan(); if (!P) return [];
     const out = [];
@@ -83,230 +290,154 @@ var WEATHER_UI = (function () {
     }
     return out;
   }
-  // a crafted day (and an hour, or the clock's own) as one set: the plan on, the date, the local hour
+  // a crafted day as one set: the plan on, its date, the hour kept (or given)
   function playDay(CK, d, sd, h) {
     if (!CK || !sd) return;
     const hNow = d && d.localSeconds != null ? d.localSeconds / 3600 : 12;
     CK.set({ plan: { id: 'season' }, date: sd.date, localHours: h != null ? h : hNow, rate: 0 });
   }
-  // `stormIn` on a preset is "this many seconds from now" — resolved against
-  // the clock at the moment it is picked, never stored.
-  function dayOf(p, dayNow) {
-    const o = Object.assign({}, p.day);
-    if (o.stormIn != null) { o.storm = { at: (dayNow ? dayNow.utc : 0) + o.stormIn, intensity: 1 }; delete o.stormIn; }
+  // a slider touched: under a story day, the plan's current values become the sandbox's own first (the takeover)
+  function setValue(CK, k, v) {
+    const d = CK.day(), V = valuesOf(d); V[k] = snap(k, v);
+    CK.set(patchOf(V, d.utc));
+  }
+
+  // ---- EXPORT / IMPORT ---------------------------------------------------------------------------------------------
+  function exportOf(day) {
+    const o = { format: FORMAT, version: VERSION, date: day ? (day.localDate || day.date) : null,
+                hour: day && day.localSeconds != null ? Math.round(day.localSeconds / 300) / 12 : null, values: valuesOf(day) };
+    const p = presetOf(day); if (p) o.preset = p;
     return o;
   }
-  const near = (a, b, t) => Math.abs((a == null ? 0 : a) - (b == null ? 0 : b)) <= t;
-  function presetOf(day) {
-    if (!day) return null;
-    const w = day.wind || null;
-    const oatC = day.spec ? day.spec().oatC : day.oatC;
-    for (const p of PRESETS) {
-      const d = p.day, pw = d.wind || null;
-      if (!!w !== !!pw) continue;
-      if (w && !(near(w.kts, pw.kts, 0.6) && near(w.dirDeg, pw.dirDeg, 3) && near(w.gust, pw.gust, 0.03)
-                && near(w.terrain, pw.terrain, 0.05) && near(w.thermals, pw.thermals, 0.05)
-                && near(w.breeze, pw.breeze, 0.05))) continue;
-      if (d.oatC != null && !near(oatC, d.oatC, 0.6)) continue;
-      if ((d.storm != null || d.stormIn != null) !== !!day.stormSpec) continue;
-      return p.k;
-    }
-    return null;
+  // importOf(text) -> { ok, values, hour, date, why }: the format and version said, unknown keys ignored, every value
+  // clamped onto its slider's grid, a type or a place outside the lists back to the default
+  function importOf(text) {
+    let j = null;
+    try { j = typeof text === 'string' ? JSON.parse(text) : text; } catch (e) { return { ok: false, why: 'not JSON' }; }
+    if (!j || typeof j !== 'object' || j.format !== FORMAT) return { ok: false, why: 'not a weather file' };
+    if (!(+j.version >= 1) || +j.version > VERSION) return { ok: false, why: 'version ' + j.version + ' is not known' };
+    const V = {}; const src = j.values && typeof j.values === 'object' ? j.values : {};
+    for (const s of SLIDERS) if (Object.hasOwn(src, s.k)) V[s.k] = snap(s.k, src[s.k]);
+    const hour = Number.isFinite(+j.hour) && j.hour !== null ? Math.round(Math.min(24, Math.max(0, +j.hour)) * 12) / 12 : null;
+    const date = typeof j.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(j.date) ? j.date : null;
+    return { ok: true, values: full(V), hour, date };
   }
-  // ---- the rows' own vocabulary ---------------------------------------------
-  const COMPASS = [['N', 0], ['NE', 45], ['E', 90], ['SE', 135], ['S', 180], ['SW', 225], ['W', 270], ['NW', 315]];
-  const deg = v => (((+v % 360) + 360) % 360);
-  const cardinal = d => COMPASS.reduce((b, c) => {
-    let e = Math.abs(deg(d) - c[1]); e = Math.min(e, 360 - e);
-    return e < b.e ? { e, s: c[0] } : b; }, { e: 999, s: '' }).s;
-  const hhmm = s => { const t = ((s % 86400) + 86400) % 86400;
-    return String(Math.floor(t / 3600)).padStart(2, '0') + ':' + String(Math.floor(t / 60) % 60).padStart(2, '0'); };
-  const dur = s => { const m = Math.round(Math.abs(s) / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0'); };
-  const condSel = () => (typeof document !== 'undefined' ? document.getElementById('selCond') : null);
+  function applyImport(CK, r) {
+    if (!CK || !r || !r.ok) return;
+    const t = {}; if (r.date) t.date = r.date; if (r.hour != null) t.localHours = r.hour;
+    const d = CK.day(); const P = patchOf(r.values, d.utc); delete P.storm;
+    CK.set(Object.assign(P, t));
+    CK.set({ storm: r.values.front ? { at: CK.day().utc + r.values.frontIn * 3600, intensity: r.values.strength } : null });
+  }
 
-  // mount(host, H, ctx): H = { row, range, pills, note, select, field }; ctx = { day: DAY_CLOCK, refresh, open }
+  // ---- THE PANEL ---------------------------------------------------------------------------------------------------
+  // mount(host, H, ctx): H = { row, range, pills, note, select, field, live? }; ctx = { day: DAY_CLOCK, refresh }
   function mount(host, H, ctx) {
     const CK = ctx && ctx.day;
     const refresh = () => { if (ctx && ctx.refresh) ctx.refresh(); };
     const head = txt => { const r = H.row(host, txt); r.classList.add('fsec'); return r; };
     const d = CK && CK.day ? CK.day() : null;
     if (!d) { H.note(host, 'This build has no clock, so it has no weather either.'); return; }
-    // TIME-CONTROLS (A0 2 Nov): THE CAREER'S WEATHER IS TOLD, NOT SET - the day brings it (the weather plan, WEATHER-DAYS);
-    // this panel says it in DAY_UI's words and offers nothing to change. The sandbox keeps every row below
+    // the career's weather is TOLD, not set (TIME-CONTROLS, A0 2 Nov): the day brings it
     if (CK.isCareer && CK.isCareer()) {
-      head('the weather');
+      head('weather');
       const DU = typeof window !== 'undefined' ? window.DAY_UI : null;
       for (const l of (DU && DU.weatherWords ? DU.weatherWords(d) : [])) H.note(host, l);
-      H.note(host, 'The career\'s weather comes with the day: it is told here, not chosen.');
       return;
     }
-    // the wind, always read through the day's declared spec (the climate resolves it)
-    const wind = () => d.wind || {};
-    const setWind = patch => {
-      const w = Object.assign({ refH: 10 }, d.wind || {}, patch);
-      if (!(w.kts > 0)) { CK.set({ wind: null }); } else CK.set({ wind: w });
-      refresh();
+    const V = () => valuesOf(CK.day());
+    const cur = presetOf(d), playing = !!d.planSpec;
+    // SYNC IN PLACE (a slider is never rebuilt under the hand): after a slider's write, the preset lit (or custom), the rows
+    // a value turns off hidden, every other row's thumb and readout re-read from the day (a temperature moves the base)
+    const presetPills = [], rowsOf = [];
+    const sync = () => {
+      const day = CK.day(), now = valuesOf(day), p = presetOf(day);
+      for (const w of presetPills) if (w && w.querySelectorAll) for (const b of w.querySelectorAll('button')) b.classList.toggle('on', b.dataset.wx === (p || 'custom'));
+      for (const o of rowsOf) {
+        const r = o.el && (o.el.tagName === 'SELECT' ? o.el.parentNode : o.el);
+        if (!r || !r.style) continue;
+        const off = !!(o.s.off && o.s.off(now));
+        r.style.display = off ? 'none' : '';
+        if (o.lbl && o.lbl.style) o.lbl.style.display = off ? 'none' : '';
+        const act = typeof document !== 'undefined' ? document.activeElement : null;
+        const i = r.querySelector && r.querySelector('input[type=range]'), v = r.querySelector && r.querySelector('.v');
+        if (i && act !== i) i.value = now[o.s.k];
+        if (v && act !== v && o.s.fmt) v.textContent = o.s.fmt(now[o.s.k], now);
+        if (o.el.tagName === 'SELECT') o.el.value = now[o.s.k];
+      }
     };
-
-    // ---- the season's days and its moments (the plan, on a chosen day) ------------
+    // ---- the presets
+    head('presets');
+    for (const [g, word] of PRESET_GROUPS) {
+      const list = PRESETS.filter(p => p.g === g);
+      if (!list.length) continue;
+      H.row(host, word);
+      presetPills.push(tag(H.pills(host, list.map(p => ({ label: p.label, value: p.k })), o => o.value === cur,
+        o => { apply(CK, PRESETS.find(p => p.k === o.value)); refresh(); }), list.map(p => p.k)));
+    }
+    presetPills.push(tag(H.pills(host, [{ label: playing ? 'story day' : 'custom', value: 'custom' }], () => !cur, () => {}), ['custom']));
+    // ---- what the climate made of it, now
+    if (H.live) H.live(host, 'now', 'wxNow'); else H.note(host, nowLine(CK.day()));
+    // ---- a story day
     {
       const y = d.date ? +String(d.date).slice(0, 4) : 2026, days = seasonDays(y);
-      if (days.length) {
-        head('the season');
-        const cur = d.plan ? days.find(x => x.id === d.plan.id) : null;
-        H.pills(host, MOMENTS.map(m => ({ label: m.label, value: m.k, title: m.title })),
-          o => { const m = MOMENTS.find(x => x.k === o.value); return !!(cur && m && cur.id === m.id); },
-          o => { const m = MOMENTS.find(x => x.k === o.value); playDay(CK, d, days.find(x => x.id === m.id), m.h); refresh(); });
-        H.select(host, 'crafted day', [{ label: d.plan ? '(the plan: ' + (cur ? cur.name : d.plan.id) + ')' : '(the sandbox\'s own weather)', value: '' }]
-          .concat(days.map(x => ({ label: x.block + ' ' + String(x.idx + 1).padStart(2) + ' · ' + x.name + ' (' + x.date.slice(5) + ')', value: x.id }))),
-          () => '', v => { if (v) { playDay(CK, d, days.find(x => x.id === v), null); refresh(); } });
-        H.note(host, d.plan ? 'Playing the season\'s plan: the weather is the crafted day\'s, hour by hour. ' + (cur && cur.story ? cur.story : '') +
-                              ' A preset below leaves the plan.' :
-                              'A MOMENT plays one of the season\'s crafted days at the hour that shows it best (the plan takes the weather over); ' +
-                              'a CRAFTED DAY keeps your hour. The rows below set the sandbox\'s own weather instead.');
+      if (days.length && H.select) {
+        const pid = d.plan && d.plan.id;
+        H.select(host, 'story day', [{ label: playing ? (d.plan && d.plan.name) || 'playing' : 'none', value: '' }]
+          .concat(days.map(x => ({ label: x.name + ' (' + x.date.slice(5) + ')', value: x.id }))),
+          () => (playing && pid ? pid : ''), v => { if (v) { playDay(CK, CK.day(), days.find(x => x.id === v), null); refresh(); } });
       }
     }
-    // ---- the preset, through #selCond, which stays the keeper ------------------
-    head('the day');
-    const sel = condSel();
-    H.pills(host, PRESETS.map(p => ({ label: p.label, value: p.k, title: p.title })),
-      o => o.value === presetOf(d),
-      o => {
-        if (sel && Array.from(sel.options).some(x => x.value === o.value)) {
-          sel.value = o.value; sel.dispatchEvent(new Event('change'));      // the keeper applies it
-        } else CK.set(dayOf(PRESETS.find(p => p.k === o.value), d));
-        if (d.plan) CK.set({ plan: null });   // a preset is the sandbox's own weather: it leaves the plan
-        refresh();
-      });
-
-    // ---- the wind ------------------------------------------------------------
-    head('the wind');
-    H.range(host, 'speed', 0, 45, 1, () => (wind().kts || 0), v => setWind({ kts: v }),
-      v => (v > 0 ? v.toFixed(0) + ' kt' : 'calm'));
-    H.range(host, 'from', 0, 355, 5, () => deg(wind().dirDeg || 0), v => setWind({ dirDeg: v }),
-      v => deg(v).toFixed(0).padStart(3, '0') + '° ' + cardinal(v));
-    H.pills(host, COMPASS.map(c => ({ label: c[0], value: c[1], title: 'The wind from the ' + c[0] })),
-      o => Math.abs(deg(wind().dirDeg || 0) - o.value) < 23, o => setWind({ dirDeg: o.value }));
-    H.range(host, 'gusts', 0, 1, 0.05, () => (wind().gust || 0), v => setWind({ gust: v }),
-      v => (v > 0 ? '±' + (v * 100).toFixed(0) + ' %' : 'steady'));
-    H.range(host, 'the hills', 0, 1, 0.1, () => (wind().terrain != null ? wind().terrain : 0),
-      v => setWind({ terrain: v }), v => (v > 0 ? (v * 100).toFixed(0) + ' %' : 'flat'));
-    H.range(host, 'thermals', 0, 1, 0.1, () => (wind().thermals != null ? wind().thermals : 0),
-      v => setWind({ thermals: v }), v => (v > 0 ? (v * 100).toFixed(0) + ' %' : 'none'));
-    H.range(host, 'the sea breeze', 0, 1, 0.1, () => (wind().breeze != null ? wind().breeze : 0),
-      v => setWind({ breeze: v }), v => (v > 0 ? (v * 100).toFixed(0) + ' %' : 'none'));
-    H.note(host, 'The wind is reported at 10 m, as an anemometer reports it, and the column shears above it. ' +
-                 'THE HILLS turn it into a real wind over ground: the air follows the slope, so a windward face ' +
-                 'lifts and a lee sinks and is rough — that is the ridge lift a glider works. THERMALS put ' +
-                 'columns of rising air over the ground that heats (never over water), drifting with the wind and ' +
-                 'topped by the cloud base — the lift a glider circles in. THE SEA BREEZE is the coast’s own ' +
-                 'wind: it blows onshore through the afternoon, dies under cloud, and reverses overnight.');
-
-    // ---- the ground (SNOW-MUD LADDER, 15 Nov) -------------------------------------
-    // the weather strips' rung - dirt / firm mud / soft mud, grass and sand dry / wet - follows the soil's water (the rain of
-    // the last four days, the sun and the wind since); this holds every one of them on a rung for a test (world.setGround,
-    // the physics worker's world too). The fixed looks (dirt, mud, grass (wet) ...) never move
-    head('the ground');
-    { const w = worldNow(), cur = w && w.groundForce ? w.groundForce : '';
-      H.pills(host, [{ label: 'the weather', value: '', title: 'The weather strips follow the soil: rain makes mud, sun and wind dry it' },
-                     { label: 'dry', value: 'dry', title: 'Every weather strip dry: dirt, dry grass, dry sand' },
-                     { label: 'firm mud', value: 'firm', title: 'Every weather strip wet: firm mud, wet grass, wet sand' },
-                     { label: 'soft mud', value: 'soft', title: 'Every weather strip soaked: soft mud, wet grass, wet sand' }],
-        o => o.value === cur, o => { const w2 = worldNow(); if (w2 && w2.setGround) w2.setGround(o.value || null); refresh(); });
-      const R = w && w.soilNow ? w.soilNow() : null;
-      H.note(host, 'The strips drawn "(weather)" climb a ladder with the soil\'s water (' + (R ? (R.wet * 100).toFixed(0) + ' % now' : '—') +
-                   '): dirt, then firm mud, then soft mud - the ruts deeper, the ground darker, the wheels slower; grass and sand wet or dry (wet sand is firmer).');
+    // ---- export / import
+    H.pills(host, [{ label: 'export', value: 'export' }, { label: 'import', value: 'import' }], () => false,
+      o => { if (o.value === 'export') exportFile(CK.day()); else importFile(CK, refresh); });
+    // ---- the time
+    head('time');
+    H.range(host, 'hour', 0, 24, 1 / 12, () => CK.localHours(), v => { CK.set({ localHours: v }); refresh(); }, hhmm);
+    if (H.field && typeof document !== 'undefined') {
+      const i = document.createElement('input'); i.type = 'date'; i.value = CK.day().date;
+      i.onchange = () => { if (i.value) { CK.set({ date: i.value }); refresh(); } };
+      H.field(host, 'date', i);
     }
-
-    // ---- the air --------------------------------------------------------------
-    head('the air');
-    H.range(host, 'temperature', -25, 40, 1, () => (d.oatC != null ? d.oatC : 15),
-      v => { CK.set({ oatC: v }); refresh(); }, v => v.toFixed(0) + ' °C');
-    H.range(host, 'QNH', 960, 1045, 1, () => Math.round(d.qnhPa / 100),
-      v => { CK.set({ qnhPa: v * 100 }); refresh(); }, v => v.toFixed(0) + ' hPa');
-    H.range(host, 'dew point', -30, 30, 1, () => (d.dewC != null ? Math.round(d.dewC) : 5),
-      v => { CK.set({ dewC: v }); refresh(); }, v => v.toFixed(0) + ' °C');
-    H.range(host, 'the day’s swing', 0, 18, 1, () => d.diurnalC,
-      v => { CK.set({ diurnalC: v || null }); refresh(); }, v => (v > 0 ? '±' + (v / 2).toFixed(1) + ' °C' : 'steady'));
-    {
-      const w = wOf(d);
-      H.note(host, 'The dew point is the one fact; the humidity follows it (' + (w.rh == null ? '—' : (w.rh * 100).toFixed(0) + ' %') +
-                   ' at the surface) and so does the cloud base, at ' + (d.cloudBase > 0 ? d.cloudBase.toFixed(0) + ' m' : 'the ground') +
-                   '. The swing is peak-to-peak about the temperature above, warmest three hours after noon.');
-    }
-
-    // ---- the column ------------------------------------------------------------
-    head('the column');
-    const lapse = () => (d.spec && d.spec().lapse) || 'isa';
-    H.select(host, 'shape', [
-      { label: 'standard (6.5 °C/km)', value: 'isa' },
-      { label: 'mixed layer (a working day)', value: 'mixed' }],
-      () => lapse(), v => { CK.set(v === 'mixed' ? { lapse: 'mixed' } : { lapse: null, mixH: null, inversion: null }); refresh(); });
-    H.range(host, 'mixed to', 300, 3500, 100, () => { const s = d.spec(); return s.mixH != null ? s.mixH : 1200; },
-      v => { CK.set({ lapse: 'mixed', mixH: v }); refresh(); }, v => v.toFixed(0) + ' m');
-    H.range(host, 'the lid', 0, 8, 0.5, () => { const s = d.spec(); return s.inversion ? (s.inversion.dT || 0) : 0; },
-      v => { CK.set({ lapse: 'mixed', inversion: v > 0 ? { dT: v, thick: 200 } : null }); refresh(); },
-      v => (v > 0 ? '+' + v.toFixed(1) + ' °C' : 'none'));
-    {
-      const w = wOf(d), top = w.mixTop;
-      H.note(host, 'A working day is stirred by its own thermals to 9.8 °C/km and capped by a lid. The thermals stop at ' +
-                   (top == null ? '—' : top.toFixed(0) + ' m') + ' — the lower of the lid and the condensation level (' +
-                   (w.lcl == null ? 'none today' : w.lcl.toFixed(0) + ' m') + '), and where the base wins, every thermal wears a cumulus.');
-      // A LOW DECK IS SAID BEFORE IT IS FLOWN INTO. The condensation level is
-      // the day's own 125 m per degree of spread, so a nearly saturated day puts
-      // the base on the deck - at rh 0.98 it is 37 m, and everything above the
-      // valley floor is inside cloud. That is exact rather than a fault, and the
-      // answer to it is a BRIEFING, not a fudge: the panel says so here, where
-      // the player decides, rather than letting them find out in the climb.
-      if (d.cloudBase > 0 && d.cloudBase < 200 && d.cloudCover > 0.05) {
-        const r = H.row(host, 'the deck is on the deck');
-        r.classList.add('fnote');
-        r.textContent = 'The cloud base is at ' + d.cloudBase.toFixed(0) + ' m — below circuit height. '
-          + 'You will be in cloud from the climb-out; the dew point and the temperature are ' + (d.oatC - d.dewC).toFixed(1)
-          + ' °C apart, and every degree of that is 125 m of base.';
+    if (CK.RATES) H.pills(host, CK.RATES.map(r => ({ label: r === 0 ? 'stopped' : r + '×', value: r })),
+      o => o.value === CK.day().rate, o => { CK.rate(o.value); refresh(); });
+    // ---- the groups
+    for (const g of GROUPS) {
+      head(g);
+      for (const s of SLIDERS.filter(x => x.g === g)) {
+        const put = v => { setValue(CK, s.k, v); refresh(); sync(); };
+        if (s.kind === 'select') rowsOf.push({ s, el: H.select(host, s.label, s.opts.map(o => ({ label: s.fmt(o), value: o })), () => V()[s.k], put) });
+        else if (s.kind === 'pills') { const lbl = H.row(host, s.label); rowsOf.push({ s, lbl, el: H.pills(host, s.opts.map(o => ({ label: s.fmt(o), value: o })), o => o.value === V()[s.k], o => put(o.value)) }); }
+        else rowsOf.push({ s, el: H.range(host, s.label, s.lo, s.hi, s.step, () => V()[s.k], put, v => s.fmt(v, V())) });
       }
+      // the same weather, another arrangement of its clouds (the seed: kept by the presets, saved with the day)
+      if (g === 'clouds' && typeof CLOUD_FIELD !== 'undefined') H.pills(host, [{ label: 'another sky', value: 'seed' }], () => false,
+        () => { CK.set({ cloudSeed: 1 + Math.floor(Math.random() * 98) }); refresh(); });
     }
-
-    // ---- the front ---------------------------------------------------------------
-    head('the front');
-    const st = d.stormSpec;
-    H.pills(host, [
-      { label: 'none', value: 0, title: 'No front today' },
-      { label: 'in 1 h', value: 3600 }, { label: 'in 3 h', value: 10800 }, { label: 'now', value: 60 }]
-      .map(o => Object.assign({ title: o.title || 'A cold front arriving' }, o)),
-      o => (o.value === 0 ? !st : !!st && Math.abs((st.at - d.utc) - o.value) < 600),
-      o => { CK.set({ storm: o.value ? { at: d.utc + o.value, intensity: (st && st.intensity) || 1 } : null }); refresh(); });
-    H.range(host, 'how hard', 0.2, 1, 0.1, () => (st && st.intensity != null ? st.intensity : 1),
-      v => { if (st) { CK.set({ storm: Object.assign({}, st, { intensity: v }) }); refresh(); } },
-      v => (v * 100).toFixed(0) + ' %');
-    H.note(host, frontLine(d));
-
-    // ---- what the air is doing, live ------------------------------------------------
-    // The rows are LIVE (the rail's flLive): a front walks the clock and these
-    // walk with it without the panel being touched. A rail with no live row
-    // gets the same facts, once.
-    head('right now');
-    if (H.live) {
-      H.live(host, 'wind at 10 m', 'wxWind');
-      H.live(host, 'the column', 'wxCol');
-      H.live(host, 'visibility', 'wxVis');
-      H.live(host, 'the front', 'wxFront');
-    } else {
-      const L = lines(d);
-      H.note(host, L.wxWind + ' · ' + L.wxCol + ' · ' + L.wxVis + ' visibility');
-    }
-    // the clouds are next door (one fact, one keeper)
-    if (ctx && ctx.open) {
-      H.pills(host, [{ label: 'the clouds…', value: 'clouds', title: 'The decks, the veil, the look — the CLOUDS flyout' }],
-        () => false, () => ctx.open('clouds'));
-    }
+    if (typeof document !== 'undefined') sync();
+  }
+  // a pill row's buttons named by their keys (sync lights them in place)
+  function tag(w, keys) { try { const bs = w.querySelectorAll('button'); keys.forEach((k, i) => { if (bs[i]) bs[i].dataset.wx = k; }); } catch (e) {} return w; }
+  // the export: a small file (and the same text on the clipboard, for a phone)
+  function exportFile(day) {
+    const txt = JSON.stringify(exportOf(day), null, 1);
+    try { if (typeof navigator !== 'undefined' && navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {}); } catch (e) {}
+    try {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' }));
+      a.download = 'weather-' + String(day.localDate || day.date || 'day') + '-' + hhmm(day.localSeconds / 3600).replace(':', '') + '.json';
+      document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    } catch (e) {}
+  }
+  function importFile(CK, refresh) {
+    try {
+      const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
+      i.onchange = () => { const f = i.files && i.files[0]; if (!f) return; f.text().then(t => { const r = importOf(t); if (r.ok) { applyImport(CK, r); refresh(); } else if (typeof alert === 'function') alert('Weather not loaded: ' + r.why); }); };
+      i.click();
+    } catch (e) {}
   }
 
-  // wOf(day): the numbers the notes read, straight off the climate when there is
-  // one (never recomputed here — the day declares, the climate derives)
-  // THE WORLD, through the one handle the viewer publishes (app.js FLIGHT_PROBE,
-  // which the F8 panel and every rig already read): `world()` is the world that
-  // booted, island or analytic. In the shed there is none, and the notes say so.
+  // ---- THE LIVE WORDS (the "now" line, the time menu's weather, the career's told lines) --------------------------
   function worldNow() {
     const W = typeof window !== 'undefined' ? window : {};
     return (W.FLIGHT_PROBE && W.FLIGHT_PROBE.world) ? W.FLIGHT_PROBE.world() : null;
@@ -315,66 +446,65 @@ var WEATHER_UI = (function () {
     const w = worldNow(), c = w && w.climate ? w.climate : null;
     if (!c) return { rh: null, lcl: null, mixTop: null, vis: day ? day.visibilityKm : null, sfcVis: null, drawn: false };
     const p = c.profile ? c.profile(0) : null, hz = c.haze ? c.haze() : null;
-    // TWO VISIBILITIES, AND THE PLAYER IS TOLD THE ONE THEY FLY IN. `vis` is the
-    // COLUMN - the authored number, what the day was written with and what a front
-    // moves. `sfcVis` is what an eye on the ground can actually see horizontally,
-    // which on a fog morning is the fog's number and not the column's: the column
-    // would cheerfully say 37 km while the far end of the strip has gone. Preferring
-    // the renderer's own measurement (CLIMATE_LINK.pub.visM) when it exists means the
-    // panel quotes what was DRAWN; the weather's own surfaceVisM is the fallback.
     const L = (typeof window !== 'undefined') ? window.CLIMATE_LINK : null;
     const drawn = L && L.pub && L.pub.on && L.pub.visM != null ? L.pub.visM : null;
-    return { rh: p ? p.rh : null, lcl: p ? p.lcl : null,
-             mixTop: c.mixTop ? c.mixTop() : null,
+    return { rh: p ? p.rh : null, lcl: p ? p.lcl : null, mixTop: c.mixTop ? c.mixTop() : null,
              vis: hz ? hz.column.visibilityKm : (day ? day.visibilityKm : null),
-             sfcVis: drawn != null ? drawn : (hz ? hz.surfaceVisM : null),
-             drawn: drawn != null };
+             sfcVis: drawn != null ? drawn : (hz ? hz.surfaceVisM : null), drawn: drawn != null };
   }
-  // THE VISIBILITY ROW. The column first, because that is the day as authored; then
-  // the surface, but ONLY when it is meaningfully worse - on a clear day the two are
-  // the same number twice and a panel that says so is noise. Under a kilometre it is
-  // said in metres, as a METAR does, because that is the regime where the difference
-  // stops being interesting and starts being the flight.
   function visKmStr(km) { return km >= 60 ? '60+ km' : km >= 10 ? km.toFixed(0) + ' km' : km.toFixed(1) + ' km'; }
   function visLine(w) {
     if (w.vis == null) return '—';
     const col = visKmStr(w.vis);
     if (w.sfcVis == null || !isFinite(w.sfcVis)) return col;
     const sKm = w.sfcVis / 1000;
-    if (sKm > w.vis * 0.9) return col;                       // nothing on the deck worth saying
-    const sfc = sKm < 1 ? (Math.round(w.sfcVis / 100) * 100) + ' m' : visKmStr(sKm);
-    return col + ' · ' + sfc + ' on the deck' + (w.drawn ? '' : '*');
+    if (sKm > w.vis * 0.9) return col;
+    return col + ' · ' + (sKm < 1 ? (Math.round(w.sfcVis / 100) * 100) + ' m' : visKmStr(sKm)) + ' on the ground';
   }
-  // what the front is doing, said in a sentence
   function frontLine(day) {
     const s = day && day.storm;
-    if (!s) return 'A cold front is a whole day on the clock: the wind rises and veers ahead of it, the temperature and ' +
-                   'the pressure fall as it passes, the sky closes to cumulonimbus, and then it clears.';
-    if (s.phase === 'none') return 'The front is ' + dur(s.inS) + ' out, at ' + hhmm(s.at + day.offsetH * 3600) + ' local.';
-    if (s.phase === 'pre') return 'It is coming: the wind is up ' + ((s.windK - 1) * 100).toFixed(0) + ' % and still rising.';
-    if (s.phase === 'passage') return 'The front is over us — ' + ((s.windK - 1) * 100).toFixed(0) + ' % on the wind, veered ' +
-      s.veer.toFixed(0) + '°, the pressure ' + (s.dQnh / 100).toFixed(1) + ' hPa down.';
-    return 'It is clearing: ' + (s.I * 100).toFixed(0) + ' % of it left.';
+    if (!s) return 'no front';
+    const dur = x => { const m = Math.round(Math.abs(x) / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0'); };
+    if (s.phase === 'none') return 'the front in ' + dur(s.inS);
+    if (s.phase === 'pre') return 'the front coming, wind +' + ((s.windK - 1) * 100).toFixed(0) + ' %';
+    if (s.phase === 'passage') return 'the front over us';
+    return 'clearing, ' + (s.I * 100).toFixed(0) + ' % left';
   }
-  // the live lines, for whichever rail asked for them
   function lines(day) {
     const w = wOf(day), wd = worldNow();
     const cl = wd && wd.climate ? wd.climate : null;
     const sw = cl && cl.surfaceWind ? cl.surfaceWind() : null;
     const from = sw && sw.spd > 0.05 ? deg(Math.atan2(-sw.base[0], sw.base[2]) * 180 / Math.PI) : null;
     return {
-      wxWind: sw && sw.spd > 0.05
-        ? (sw.spd / KT).toFixed(0) + ' kt from ' + from.toFixed(0).padStart(3, '0') + '° ' + cardinal(from)
-        : 'calm',
+      wxWind: sw && sw.spd > 0.05 ? (sw.spd / KT).toFixed(0) + ' kt from ' + from.toFixed(0).padStart(3, '0') + '° ' + cardinal(from) : 'calm',
       wxCol: (day.oatC != null ? day.oatC.toFixed(0) : '—') + ' °C · ' + (day.qnhEff / 100).toFixed(0) + ' hPa'
              + (w.mixTop != null ? ' · thermals to ' + w.mixTop.toFixed(0) + ' m' : '')
-             + (day.cloudBase > 0 && day.cloudCover > 0.05 ? ' · base ' + day.cloudBase.toFixed(0) + ' m' : ''),
+             + (day.cloudBase > 0 && day.cloudCoverEff > 0.05 ? ' · base ' + day.cloudBase.toFixed(0) + ' m' : ''),
       wxVis: visLine(w),
-      wxFront: day.storm ? day.storm.phase + ' · ' + (day.storm.I * 100).toFixed(0) + ' %'
-               : (day.stormSpec ? 'in ' + dur(day.stormSpec.at - day.utc) : 'none'),
+      wxFront: day.storm ? day.storm.phase + ' · ' + (day.storm.I * 100).toFixed(0) + ' %' : (day.stormSpec ? 'coming' : 'none'),
+      wxNow: nowLine(day),
     };
   }
-  const API = { PRESETS, MOMENTS, seasonDays, playDay, presetOf, dayOf, mount, lines, frontLine, cardinal, wOf };
+  // the one live line: the wind the climate made, the air, the base, the sight, the front
+  function nowLine(day) {
+    const L = linesCore(day);
+    return L.join(' · ');
+  }
+  function linesCore(day) {
+    const w = wOf(day), wd = worldNow(), cl = wd && wd.climate ? wd.climate : null;
+    const sw = cl && cl.surfaceWind ? cl.surfaceWind() : null;
+    const from = sw && sw.spd > 0.05 ? deg(Math.atan2(-sw.base[0], sw.base[2]) * 180 / Math.PI) : null;
+    const out = [sw && sw.spd > 0.05 ? (sw.spd / KT).toFixed(0) + ' kt ' + String(from.toFixed(0)).padStart(3, '0') + '°' : 'calm',
+                 (day.oatC != null ? day.oatC.toFixed(0) : '—') + ' °C', (day.qnhEff / 100).toFixed(0) + ' hPa'];
+    if (day.cloudBase > 0 && day.cloudCoverEff > 0.05) out.push('base ' + day.cloudBase.toFixed(0) + ' m');
+    out.push(visLine(w));
+    if (day.storm || day.stormSpec) out.push(frontLine(day));
+    return out;
+  }
+
+  const API = { FORMAT, VERSION, CONDS, SLIDERS, GROUPS, PRESETS, PRESET_GROUPS, TYPES, DEF, snap, full, patchOf, valuesOf, same,
+                hourOf, apply, presetOf, dayOf, seasonDays, playDay, setValue, exportOf, importOf, applyImport, mount, lines,
+                nowLine, frontLine, cardinal, wOf };
   if (typeof window !== 'undefined') window.WEATHER_UI = API;
   return API;
 })();

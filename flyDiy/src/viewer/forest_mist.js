@@ -195,9 +195,11 @@ var FMIST = (function () {
     // pockets to the plan's hold whatever the humidity law says; a SEA fog day lends the lakes and the shore valleys a
     // little (the sea itself is the F2 layer's). The authored burn-off is the plan's: the law's own burn is not applied
     // on top of it.
+    // (WX-MENU 23 Dec: the day's own fogHold / fogWhere - the plan's when it plays, else the sandbox's; same numbers under a plan)
     const P = day.plan;
-    const hold = P && P.fogHold > 0 ? P.fogHold : 0;
-    const poolPlan = !hold ? 0 : (P.fogWhere === 'sea' ? 0.35 * hold : hold);
+    const hold = day.fogHold != null ? (day.fogHold > 0 ? day.fogHold : 0) : (P && P.fogHold > 0 ? P.fogHold : 0);
+    const where = day.fogHold != null ? day.fogWhere : (P ? P.fogWhere : null);
+    const poolPlan = !hold ? 0 : (where === 'sea' ? 0.35 * hold : hold);
     return [Math.max(pool, poolPlan), wisp, oro];
   }
   // ---- THE GPU SIDE: into the atlas, and the lanes -----------------------------------------------------------------

@@ -19779,7 +19779,7 @@
   $('selCond').onchange = e => {
     const P = window.WEATHER_UI;
     if (!P) return;
-    const p = P.PRESETS.find(x => x.k === e.target.value);
+    const p = (P.CONDS && P.CONDS.find(x => x.k === e.target.value)) || P.PRESETS.find(x => x.k === e.target.value);   // WX-MENU: the scripts' conditions first (wind and air only, as always), else a menu preset (a whole day)
     if (!p) return;
     if (typeof DAY_CLOCK !== 'undefined' && DAY_CLOCK.set) DAY_CLOCK.set(P.dayOf(p, world.day));
     else world.setDay(P.dayOf(p, world.day));
@@ -20647,13 +20647,13 @@
     { k: 'view', label: 'view', head: 'Looking', title: 'Looking: the camera, the instruments, the map, the trace, the screen',
       icon: 'M1.6 9S4.4 4.2 9 4.2 16.4 9 16.4 9 13.6 13.8 9 13.8 1.6 9 1.6 9Z|M9 11.1a2.1 2.1 0 1 0 0-4.2 2.1 2.1 0 0 0 0 4.2Z', secs: ['camera', 'instruments', 'map', 'trace', 'screen'] },
     { k: 'sky', label: 'sky & world', head: 'The sky and the world', title: 'The day and the night, the weather and the clouds, the ground',
-      icon: 'M5.4 12.2h7.4a2.7 2.7 0 0 0 .5-5.35 3.7 3.7 0 0 0-7.1-1 3 3 0 0 0-.8 5.9Z|M2.6 15.2h12.8', secs: ['night', 'weather', 'clouds', 'ground'] },
+      icon: 'M5.4 12.2h7.4a2.7 2.7 0 0 0 .5-5.35 3.7 3.7 0 0 0-7.1-1 3 3 0 0 0-.8 5.9Z|M2.6 15.2h12.8', secs: ['weather', 'night', 'ground'] },   // WX-MENU: the weather first; the clouds' look went to DEV
     // G286: GRAPHICS - the menu a PC game has (gfx_settings.js's, both rails host it); G760: in its seven groups
     { k: 'graphics', label: 'graphics', title: 'How much the card draws',
       icon: 'M3 5.2h12|M3 9h12|M3 12.8h12|M6.4 5.2a1.3 1.3 0 1 0 0-.1|M11.2 9a1.3 1.3 0 1 0 0-.1|M7.6 12.8a1.3 1.3 0 1 0 0-.1', secs: [] },
     { k: 'audio', label: 'sound', head: 'The sound', title: 'The sound: the volumes, the headset, the music in flight', icon: 'M2.8 7h2.8l4-3.4v10.8l-4-3.4H2.8Z|M12.4 6.4a3.6 3.6 0 0 1 0 5.2|M14.4 4.4a6.4 6.4 0 0 1 0 9.2', secs: ['sound'] },   // G1600 (audio.js AUDIO.mount)
     { k: 'dev', label: 'dev', dev: true, head: 'The developer’s tools', title: 'The developer’s tools: the scenery editor, the world editor, the test mode without physics, the flight log, the overlays',
-      icon: 'M6.4 5 2.8 9l3.6 4|M11.6 5l3.6 4-3.6 4|M10.2 3.6 7.8 14.4', secs: ['scenery', 'world', 'log', 'overlays'] },
+      icon: 'M6.4 5 2.8 9l3.6 4|M11.6 5l3.6 4-3.6 4|M10.2 3.6 7.8 14.4', secs: ['scenery', 'world', 'log', 'overlays', 'clouds'] },
   ];
   // THE SECTIONS - the old rail's items (their k / label / title kept as they were) and the four G760 added.
   // `head` is the fold's own name where the item's one word no longer says it; `sub` the line under it.
@@ -20676,13 +20676,13 @@
     // G760: THE SCREEN - the interface's own options: the frame rate, the G620 fps meter, the interface off
     { k: 'screen', label: 'screen', title: 'The interface: the frame rate, the fps meter, the screenshot', sub: 'the frame rate, the fps meter, the interface off' },
     // 2026-09-20 (G436.12): THE NIGHT - the day panel over the lights, as the shed's `night`
-    { k: 'night', label: 'night', title: 'The day, and the lights', head: 'time & night', sub: 'the day, the hour, the lights' },
+    { k: 'night', label: 'night', title: 'The night: the moon, the stars, the lights', head: 'night', sub: 'the moon, the stars, the lights' },
     // CLIMATE K2: THE WEATHER - the wind and its direction, the air, the front (weather_ui.js, both rails);
     // G760: the air's live readouts (the old `air` item) head it: what that weather does to the aeroplane now
-    { k: 'weather', label: 'weather', title: 'The wind, the air, the front', sub: 'the air now, the wind, the front' },
+    { k: 'weather', label: 'weather', title: 'The weather and the time: presets, wind, air, clouds, visibility', head: 'weather & time', sub: 'presets, time, wind, air, clouds, visibility' },
     { k: 'air', label: 'air', title: 'The air it is flying in', in: 'weather' },
     // 2026-09-20: THE CLOUDS - the decks, the veil, the look and the cost (clouds_ui.js)
-    { k: 'clouds', label: 'clouds', title: 'The clouds: decks, veil, look', sub: 'the decks, the veil, the look', setup: false },
+    { k: 'clouds', label: 'cloud look', title: 'How the clouds are drawn: the veil, the look, the cost', head: 'cloud look', sub: 'the veil, the look, the cost', setup: false },
     // L6: THE GROUND - what is under you, live; G760: and the map the game boots on (GFX.mountWorld)
     { k: 'ground', label: 'ground', title: 'What is under you: the ground, the biome, the canopy', head: 'ground & map', sub: 'what is under you, the map', setup: false, reload: true },
     // G760: THE TEST MODE WITHOUT PHYSICS - the scenery mode (SCENERY below, ?scenery=1), entered and left here
@@ -20993,7 +20993,7 @@
   // what a section mounts when it is more than its old item's builder
   const FL_SEC_BUILD = {
     route: b => FL_BUILD.slot_route(b),
-    weather: b => { FL_BUILD.air(b); FL_BUILD.weather(b); },
+    weather: b => { FL_BUILD.weather(b); FL_BUILD.air(b); },   // WX-MENU: the menu, then what that weather does to the aeroplane
     sound: b => (window.AUDIO ? window.AUDIO.mount(b, { row: flRow, range: flRange, toggle: flToggle, note: flNote }) : flNote(b, 'This build has no sound.')),   // G1600
   };
   // THE RAIL, for the gates and the rigs: the items and their sections, where an old item lives, open(k) (an
@@ -21712,6 +21712,7 @@
                    'header to put it back.');
     },
     air(body) {
+      flRow(body, 'the aeroplane').classList.add('fsec');
       flLive(body, 'outside air', 'flAirOat');
       flLive(body, 'density altitude', 'flAirDalt');
       flLive(body, 'wind', 'flAirWind');
@@ -21720,8 +21721,6 @@
       // which day it is, is the brief's; this is what it does to the aeroplane
       flLive(body, 'time of day', 'flAirTime');
       if (sim) flAirLive(sim.out);
-      flNote(body, 'Which day it is, is the brief’s. This is what that ' +
-                   'day is doing to the aeroplane right now.');
     },
   };
 
@@ -22060,7 +22059,7 @@
   // flyout, so they tick whether or not the air flyout is the open one - a
   // front walking the clock at 60x shows in them without a click.
   function flWeatherLive() {
-    if (!window.WEATHER_UI || !world || !world.day || !$('wxWind')) return;
+    if (!window.WEATHER_UI || !world || !world.day || (!$('wxWind') && !$('wxNow'))) return;
     const L = window.WEATHER_UI.lines(world.day);
     for (const k of Object.keys(L)) { const el = $(k); if (el) el.textContent = L[k]; }
   }
