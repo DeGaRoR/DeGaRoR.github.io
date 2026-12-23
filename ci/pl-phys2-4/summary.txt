@@ -6,3 +6,52 @@ DONE pl-phys2-4 (FORK-PHYS): profiles only, no gates. ref d43fc3898e4daef3ad1416
   step 5: node tools/perf/phys2_ident.js /tmp/coreA.js /tmp/hostA.js -> exit 0
   step 6: node tools/perf/phys2_prof.js ab /tmp/coreA.js,/tmp/hostA.js tools/flight_core.js,src/viewer/sim_host.js 6 -- --build builds/cub_2026-09-20_corrected.json --secs 150 -> exit 0
   step 7: node tools/perf/phys2_prof.js ab /tmp/coreA.js,/tmp/hostA.js tools/flight_core.js,src/viewer/sim_host.js 4 -- --build builds/candidates/dc3_2026-10.json --secs 150 -> exit 0
+
+A container restart at ~02:52Z cut step 5 at its start; it was RESUMED at 02:54Z in the same worktree (steps 1-4 kept; the base and /tmp/coreA.js, /tmp/hostA.js survived on disk). No child of phys2_ident ran past 25 min: nothing killed.
+
+== step 3 _snapsame_check.js: GATE line + FAIL rows
+  FAIL 2 the Cub's circuit: 9000 snapshots, 4308 differ (first at 4692 CROSSWIND); 4307 with a path: marker on 4306, 1 sent whole; bytes 40.54 MB against 373.86 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+  FAIL 3 the DC-3's circuit: 7200 snapshots, 4465 differ (first at 2735 CROSSWIND); 4464 with a path: marker on 4463, 1 sent whole; bytes 35.95 MB against 568.31 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+  FAIL 4 the Cub from HOME's stand (the taxi path): 2700 snapshots, 2700 differ (first at 0 TAXI); 2700 with a path: marker on 2699, 1 sent whole; bytes 10.13 MB against 38.15 MB; phases TAXI STOP HOLD ROLL
+  FAIL 5 a reset at 6000 (next: {"marks":0,"equal":true}) and a new view at 5700 (next: {"marks":0,"equal":false,"hasPath":true}): 6600 snapshots, 1308 differ (first at 4692 CROSSWIND); 1307 with a path: marker on 1305, 2 sent whole; bytes 27.62 MB against 128.64 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+  FAIL 6 FLYDIY_PHYS2 false: 6000 snapshots, 1308 differ (first at 4692 CROSSWIND); 1307 with a path: marker on 0, 1307 sent whole; bytes 126.53 MB against 126.53 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+  GATE SNAPSAME: FAIL (5)
+
+== step 4 --selftest:
+  ##### step 4: cd flyDiy && node tools/_snapsame_check.js --selftest (02:35:50)
+  PASS 1 the marker and the keys agree (host 'sim:same' [path,taxi], view 'sim:same' [path,taxi])
+  PASS selftest: a path changed in place is caught (1308 snapshots differ)
+  GATE SNAPSAME SELFTEST: PASS
+
+== step 5 phys2_ident:
+  IDENT TRACE cub    2512 chars
+  IDENT HOST  cub    A HASH 7f7bdb5c phase DOWNWIND cg -1534.255900,302.681495,555.151475 | B HASH 7f7bdb5c phase DOWNWIND cg -1534.255900,302.681495,555.151475
+  IDENT TRACE ls4    1001 chars
+  IDENT HOST  ls4    A HASH 1db27228 phase STOPPED cg 1.708585,0.521571,-0.049415 | B HASH 1db27228 phase STOPPED cg 1.708585,0.521571,-0.049415
+  IDENT TRACE dc3    2572 chars
+  IDENT HOST  dc3    A HASH 1bfb762a phase DOWNWIND cg -710.264261,305.695400,1799.682255 | B HASH 1bfb762a phase DOWNWIND cg -710.264261,305.695400,1799.682255
+  IDENT TRACE floats 1350 chars
+  IDENT HOST  floats A HASH b64d4c25 phase DOWNWIND cg 1605.997683,306.701176,3136.553060 | B HASH b64d4c25 phase DOWNWIND cg 1605.997683,306.701176,3136.553060
+  PHYS2 IDENT: ALL 8 SAME
+
+== step 6 A/B (A = base 2de4d8476, B = this branch):
+  ground.step  A 1.371 B 1.287 B vs A -6.2 %
+  ground.meta  A 0.078 B 0.075 B vs A -4.0 %
+  ground.clone A 0.053 B 0.052 B vs A -2.1 %
+  air.step     A 1.193 B 1.149 B vs A -3.7 %
+  air.meta     A 0.399 B 0.073 B vs A -81.6 %
+  air.clone    A 0.575 B 0.059 B vs A -89.7 %
+  all.step     A 1.203 B 1.163 B vs A -3.3 %
+  all.meta     A 0.372 B 0.073 B vs A -80.4 %
+  all.clone    A 0.529 B 0.058 B vs A -89.1 %
+
+== step 7 A/B (A = base 2de4d8476, B = this branch):
+  ground.step  A 3.502 B 3.577 B vs A 2.1 %
+  ground.meta  A 0.078 B 0.083 B vs A 7.6 %
+  ground.clone A 0.057 B 0.056 B vs A -1.9 %
+  air.step     A 2.839 B 2.731 B vs A -3.8 %
+  air.meta     A 0.603 B 0.086 B vs A -85.7 %
+  air.clone    A 0.953 B 0.066 B vs A -93.1 %
+  all.step     A 2.871 B 2.759 B vs A -3.9 %
+  all.meta     A 0.584 B 0.086 B vs A -85.3 %
+  all.clone    A 0.919 B 0.064 B vs A -93.0 %
