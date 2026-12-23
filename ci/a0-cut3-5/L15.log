@@ -1,0 +1,68 @@
+### L15 2026-12-23T03:18:29Z START: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGN,MOUNTMATCH
+[run_gates] 0/2 jobs done · running ENGN 30 s, MOUNTMATCH 30 s
+[run_gates] 0/2 jobs done · running ENGN 60 s, MOUNTMATCH 60 s
+[run_gates] 0/2 jobs done · running ENGN 90 s, MOUNTMATCH 90 s
+=== MOUNTMATCH ===
+ok   the Lazair on its spar: 8 legs drawn on the front spar, at most 11 mm fore or aft of it (20 allowed) and 66 mm above or below its middle (100 allowed)
+ok   the Lazair on its spar: the same fittings 54 mm ahead of the spar, or behind it, are refused
+ok   a wing pair on the spar: 8 legs drawn on the front spar, at most 11 mm fore or aft of it (20 allowed) and 83 mm above or below its middle (100 allowed)
+ok   a wing pair on the spar: the same fittings 54 mm ahead of the spar, or behind it, are refused
+ok   a wing pair pushing, on the rear spar: 8 legs drawn on the rear spar, at most 13 mm fore or aft of it (20 allowed) and 73 mm above or below its middle (100 allowed)
+ok   a wing pair pushing, on the rear spar: the same fittings 54 mm ahead of the spar, or behind it, are refused
+ok   two pylon legs on the wing: 4 legs drawn, the farthest end 70 mm from the structure that holds the engine (at most 200)
+ok   one pillar on the wing, tubes: 4 legs drawn, the farthest end 39 mm from the structure that holds the engine (at most 200)
+ok   two pylon legs on the fuselage: 4 legs drawn, the farthest end 101 mm from the structure that holds the engine (at most 200)
+ok   one pillar on the fuselage, tubes: 4 legs drawn, the farthest end 101 mm from the structure that holds the engine (at most 200)
+ok   a lifted wing pair: 8 legs drawn, the farthest end 141 mm from the structure that holds the engine (at most 200)
+ok   rear fuselage stubs, tubes: 8 legs drawn, the farthest end 177 mm from the structure that holds the engine (at most 200)
+
+GATE MOUNTMATCH: PASS
+[run_gates] 1/2 jobs done · running ENGN 120 s
+[run_gates] 1/2 jobs done · running ENGN 150 s
+[run_gates] 1/2 jobs done · running ENGN 180 s
+=== ENGN ===
+PASS 1 the linkage: 1 to 4 engines, 400 random steps each = the base to the bit, no drive more or less
+PASS 1 five engines: thrL / thrR are the throttle times their side's mean lever, a cut engine 0
+PASS 1 eight engines, no lever touched: both sides on the main throttle
+PASS 1 side levers: none up to four engines, none when a side has no engine, twenty engines have them
+PASS 1 engines are counted from the left: a pair's left one first, the others as they stand
+PASS 1 a nose engine added after others keeps the number the garage calls it by, and the order is the numbers turned round
+PASS 2 a twin, the engines menu never opened: the key of engine 2 moves the RIGHT engine's lever alone (the frame's first)
+PASS 2 ...and the base's did nothing there (the fault this row holds)
+PASS 2 no lever touched: no record made (the main throttle's, as before)
+PASS 2 a single engine: no record made
+PASS 2 seven engines: engine 1's key moves the left side, the right and the centre engine stay
+PASS 2 ...engine 2's key the right side
+PASS 2 one engine of a side moved by itself: it stays where it was put, the side's lever lets go
+PASS 2 the controls panel names the sides on an eight, and engine 1 again on a twin
+PASS 3 the sound: 1 to 4 engines, the parameter block = the base's to the bit, the eye moving
+PASS 3 eight engines, heard from the right: the four slots are the right wing's four, each with its own engine's numbers
+PASS 3 ...the eye crossing to 3 m off the left tip, they move over within two seconds
+PASS 3 ...then 40 m off the right: an engine only a tenth nearer takes no slot (engine 0 at 42 m keeps its own against engine 1 at 38 m)
+PASS 3 ...the eye on the centreline, trembling: two equal engines never trade places
+PASS 3 a new aeroplane: every slot its own engine again
+PASS 4 the cockpit is drawn in every case (crew and panel parts found)
+PASS 4 one to four engines: the levers, the panel and their every vertex = the base's (12 layouts)
+PASS 4 the tandem: two engines, two levers (one on the base)
+PASS 4 the levers stand as the engines do, from the left
+PASS 4 five engines: one lever a side, on the wall, the dash and the console
+PASS 4 five: the engine selector has 5 positions
+PASS 4 eight engines: one lever a side, on the wall, the dash and the console
+PASS 4 eight: the engine selector has 8 positions
+PASS 4 twenty engines: one lever a side, on the wall, the dash and the console
+PASS 4 twenty: the engine selector has 20 positions
+PASS 4 centre (six, none off the centreline): one lever, the main throttle's, on the wall, the dash and the console
+PASS 4 centre: the engine selector has 6 positions
+PASS 4 no selector up to four engines
+PASS 5 the dials read the selector's engine on an eight, held to the engines there are
+PASS 5 up to four engines: engine 1, as before
+GATE ENGN: PASS
+
+──────── summary ────────
+MOUNTMATCH PASS   114.2 s
+ENGN      PASS   202.2 s
+total            316.4 s
+wall             202.2 s  (jobs 2)
+
+BATTERY: PASS
+### L15 2026-12-23T03:21:51Z END rc=0
