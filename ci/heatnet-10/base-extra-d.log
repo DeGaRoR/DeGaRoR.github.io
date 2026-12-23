@@ -167,3 +167,23 @@ GATE DMGGEAR: FAIL
 (exit code 1)
 [run_gates] 1/6 jobs done · running DMGWALL 5 s
 [run_gates] 1/6 jobs done · running DMGWALL 35 s
+[run_gates] 1/6 jobs done · running DMGWALL 65 s
+[run_gates] 1/6 jobs done · running DMGWALL 95 s
+[run_gates] 1/6 jobs done · running DMGWALL 125 s
+[run_gates] 1/6 jobs done · running DMGWALL 155 s
+[run_gates] 1/6 jobs done · running DMGWALL 185 s
+[run_gates] 1/6 jobs done · running DMGWALL 215 s
+[run_gates] 1/6 jobs done · running DMGWALL 245 s
+[run_gates] 1/6 jobs done · running DMGWALL 275 s
+[run_gates] 1/6 jobs done · running DMGWALL 305 s
+[run_gates] 1/6 jobs done · running DMGWALL 335 s
+[run_gates] 1/6 jobs done · running DMGWALL 365 s
+[run_gates] 1/6 jobs done · running DMGWALL 395 s
+[run_gates] 1/6 jobs done · running DMGWALL 425 s
+[run_gates] 1/6 jobs done · running DMGWALL 455 s
+[run_gates] 1/6 jobs done · running DMGWALL 485 s
+[run_gates] 2/6 jobs done · running DMGCLUSTERS 0 s
+[run_gates] 2/6 jobs done · running DMGCLUSTERS 30 s
+[run_gates] 2/6 jobs done · running DMGCLUSTERS 60 s
+[run_gates] 2/6 jobs done · running DMGCLUSTERS 90 s
+[run_gates] 2/6 jobs done · running DMGCLUSTERS 120 s
