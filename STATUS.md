@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-23T18:58:31Z (UTC)
+- updated: 2026-12-23T20:06:47Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: ws563-c (* Garage, for * Engines · heat (WS-563); ref 3ff81d39c)
-- last progress: 2026-12-23T18:58:31Z ws563-c: batch 2 starts
+- running: stone-core-a (* World · rocks & ground (A0's order: stone core split across 6d + W3); ref 14d3da637)
+- last progress: 2026-12-23T20:06:47Z stone-core-a: started
 
 ## Queue (in order)
 
