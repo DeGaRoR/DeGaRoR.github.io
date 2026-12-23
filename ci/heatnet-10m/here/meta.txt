@@ -11,3 +11,5 @@ line 5 start 2026-12-23T21:35:03Z: GATES_CORE=1 node --max-old-space-size=4096 t
 line 5 end 2026-12-23T22:08:15Z
 HEAD 30bc6dbc9c454b9a806e1f44de43fb22984d394e start 2026-12-23T22:08:19Z; status: 0 changed files
 line 6 start 2026-12-23T22:08:19Z: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
+line 6 end 2026-12-23T22:43:59Z
+line 7 start 2026-12-23T22:43:59Z: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER

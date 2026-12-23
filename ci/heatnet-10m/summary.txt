@@ -7,7 +7,7 @@ heatnet-10's own branch-only reds on PATCHWORKER ("FAIL the inline child: exit n
 
 master: 32 FAIL, 6 PASS of 38 gates
 
-gates with branch-only reds: SKIS, ROUNDTRIP, PAVEXACT, PATCHWORKER, REALREFS, PARTS, ENGUNITS
+gates with branch-only reds: SKIS, PAVEXACT, PATCHWORKER, REALREFS, PARTS, ENGUNITS
 
 gate              master 30bc6dbc9          branch (heatnet-10, b14221be0)
 ------------------------------------------------------------------------------------
@@ -33,7 +33,7 @@ DMGDAMP           FAIL [FAIL (4)]             FAIL [FAIL (4)]
 DMGTYRE           FAIL [FAIL (5)]             FAIL [FAIL (5)]
 DMGSCAR           FAIL [FAIL (2 of 111)]      FAIL [FAIL (2 of 111)]
 FRAMECOST         FAIL [FAIL (15)]            FAIL [FAIL (15)]
-ROUNDTRIP         FAIL [FAIL (2)]             FAIL [FAIL (5)]
+ROUNDTRIP         FAIL [FAIL (5)]             FAIL [FAIL (5)]
 PAVEXACT          PASS [PASS]                 FAIL [FAIL]
 STRIPWORKER       FAIL [FAIL]                 FAIL [FAIL]
 PATCHWORKER       PASS [PASS]                 FAIL [FAIL]
@@ -212,16 +212,13 @@ INSTANT           FAIL [FAIL (4 row(s) differ)]  FAIL [FAIL (4 row(s) differ)]
     FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
     FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
-[ROUNDTRIP] master FAIL | branch FAIL -> BRANCH-ONLY ROWS
-  BRANCH-ONLY (5):
+[ROUNDTRIP] master FAIL | branch FAIL -> same rows as master (master's red)
+  word for word on both (5):
     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
-  only on master (2):
-    FAIL cub: the page booted and made its five trips  (exit null: )
-    FAIL cessna: the page booted and made its five trips  (exit null: )
 
 [PAVEXACT] master PASS | branch FAIL -> BRANCH-ONLY RED GATE
   BRANCH-ONLY (1):
