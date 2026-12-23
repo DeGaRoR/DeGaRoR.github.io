@@ -1,0 +1,7 @@
+ref: claude/a0-hp-test-3b
+sha: 55b941c153a8104c298f472ed7ebcbfd2de4dc59
+cmd: cd flyDiy && node tools/run_gates.js --only=GARAGEFIRST,PROGRAMS,BOOT,ROUNDTRIP,FRAMECOST,LIGHT,GFX,HWCOV,COMMITHYGIENE --jobs=2 --verbose
+ran: same with --jobs=1
+start: 2026-12-23T13:05:21Z
+end: 2026-12-23T13:24:44Z
+node: v22.24.0
