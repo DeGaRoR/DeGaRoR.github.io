@@ -4325,32 +4325,62 @@
  {
   "id": "MISSIONPROPS",
   "line": 66,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE MISSIONPROPS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "MISSIONLIVE",
   "line": 66,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE MISSIONLIVE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "STAGES",
   "line": 66,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STAGES: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "STORY",
   "line": 66,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STORY: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "TUTORLOCK",
   "line": 66,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE TUTORLOCK: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CANDIDATES",
   "line": 66,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CANDIDATES: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CERTGATES",
