@@ -1,4 +1,4 @@
-RUNNING ws553-a9: progress 11:34Z
+RUNNING ws553-a9: progress 11:42Z
 ref 00dc5732617f36e918927e2b32c95abb0868614a (claude/ws553-dash-a-r1, HEAD checked), built locally (never committed); master 30bc6dbc9 (committed build). ALONE on the container, --jobs=1.
 CARDS: SKIPPED-BROWSER (its part D spawns headless Chrome: _cards_check.js runDom); dropped from line 6's --only list, the rest of the line as written.
 
@@ -34,10 +34,13 @@ gates_branch.log (PANELRULES,GPSFACE,PANEL,DASH,COMMITHYGIENE):
 
 panelrules selftest:
     GATE PANELRULES selftest: PASS (7 broken layouts caught)
+    GATE PANELRULES selftest: PASS (7 broken layouts caught)
 
 OPENORDER branch (openorder_branch.log):
 
 OPENORDER master 30bc6dbc9 (openorder_master.log):
+
+NOTE PANELRULES (for the owner; nothing changed): the gate's own line is "GATE PANELRULES: PASS in 52.3 s" with exit 0 - every check green (0 FAIL rows). run_gates' table shows it FAIL because the runner requires the exact line /^GATE PANELRULES: PASS$/ (run_gates.js ~l.1860), and _panelrules_check.js:246 appends " in <s> s" to the verdict. So: the gate's verdict PASS, the battery's verdict FAIL - a format mismatch in the gate's last line (new on this branch: master 30bc6dbc9 has no PANELRULES), not a red check. Owner's fix; the gate was not edited here.
 
 apply diffstat (cards changed by --apply, NOT committed):
      36 files changed, 36 insertions(+), 21 deletions(-)
