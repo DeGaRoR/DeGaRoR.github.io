@@ -1,0 +1,10 @@
+  == dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+  PART 0/4 of dc3: 61 of 241 rows
+  pick rows: canopy(select) gearOn(check) cowlLoops(step) glazeMat(select) paxWinProj(check) skylight(check) paxSeatType(select) ctlPed(select) intDash(check) shoulderOn(check) ohConsoleOn(check) pilHandsApart(check) li_navFit(check) li_floodFit(check) li_taxi(check) li_baySide(select) doorPax(check) paxOpen1(check) taperOn(check) accFluids(check) pod_on(check) intFire(check) bhTwoTone(check) bhLamp(select) wgPanels(step) wgCamber(step) finOn(check) stCons(select) hgFamily(select) hgFair(check) engOn(check) engRotate(select) eng_airbox(check) eng_leads(check) eng_plumb(check) spinMat(select) cw_faceRing(check) cw_aftMode(check) cw_apMode(select) cw_gillOn(check) cw_blinkOn(check) cw_partOn(check) s1On(check) s1_oleoBrace(check) gearDoors(select) whRim(select) whBolts(step) s2On(check) s2_twLeaves(step) s2_twNode(check) skinOn(check) engAim(select) boomStyle(check) eng_screws(check) wgBrace(check) wgVG(check) gearSit(check) gearRetract(check) finRootGuard(check) stRootGuard(check) lever(lever)
+  canopy         select now: whole (the sheet moved)  objects 1137/1137  same as before  (223 s)
+  gearOn         check  now: whole (a pick that reaches the gear)  objects 1091/1091  same as before  (210 s)
+  cowlLoops      step   now: release plan [; floor ]   objects 1181/1181  same as before  (201 s)
+  glazeMat       select now: whole (the sheet moved)  objects 1181/1181  same as before  (180 s)
+  paxWinProj     check  now: whole (the sheet moved)  objects 1181/1181  same as before  (188 s)
+  skylight       check  now: whole (the sheet moved)  objects 1181/1181  same as before  (205 s)
+  paxSeatType    select now: release plan [crew(paxSeatType) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1169/1169  same as before  (209 s)
