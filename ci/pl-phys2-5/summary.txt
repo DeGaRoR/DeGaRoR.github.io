@@ -2,12 +2,8 @@ PARTIAL pl-phys2-5 (FORK-PHYS)
 
 ref 09ea2b5b2e55dd87cdc39280e0b65b0f39501396 (claude/perf-phys2-1), built here (step 1, node tools/build.js, uncommitted, never pushed; build d889244fdc37). Steps 2-4 from flyDiy/, full stdout in run.log. Each red gate then once on the base 2de4d8476d952ebd9cdc98c3dc8c2c682101adc9 (built in its own worktree), marked both sides / branch only.
 
-== step 2: step 2: cd flyDiy && node tools/_snapsame_check.js (04:06:52)
+== step 2: step 2: cd flyDiy && node tools/_snapsame_check.js (04:13:02)
   FAIL 2 the Cub's circuit: 9000 snapshots, 0 differ; 4307 with a path: marker on 4306, 1 sent whole; bytes 40.54 MB against 373.86 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
   FAIL 3 the DC-3's circuit: 7200 snapshots, 0 differ; 4464 with a path: marker on 4463, 1 sent whole; bytes 35.95 MB against 568.31 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
   GATE SNAPSAME: FAIL (2)
-  ##### step 2 exit 1 (04:08:43)
-
-== step 3: step 3: cd flyDiy && node tools/_snapsame_check.js --selftest (04:08:45)
-  GATE SNAPSAME SELFTEST: PASS
-  ##### step 3 exit 0 (04:08:57)
+  ##### step 2 exit 1 (04:14:56)
