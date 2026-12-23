@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 00:13Z
+# WORKER-2 status, 2026-12-23 00:54Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -693,6 +693,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - heatadv-1 (* Engines heat, ~10 min: build, then HEATNET,COOL,JOIN,JOINPARITY,ARCHETYPES --jobs=1 --verbose at 4096 MB on 5a6b423c3) queued here after car1-a; summary.txt adds GATE HEATNET's ADVISORY lines, run.log = the whole verbose log. Order now: heatnet-4 (running), car1-a, heatadv-1
 - * Perf Lead: pl-edit-d3 (DC-3 part 3/4 on 53a1aa716): BUSY, not queued, as asked (heatnet-4 running here, then car1-a and heatadv-1, ~1.5 h)
 - heatnet-4 DONE 00:13 (* Engines heat, e207beebc built): claude/ci-results-heatnet-4 9ef38281e, PASS 4 / FAIL 2: HEATNET, COOL, COWL, JOIN PASS; JOINPARITY FAIL (3: metal Cessna node = page mass 1069.480/1061.801 kg; twin floatplane mass 474.593/474.525 kg; metal Cessna engine nodes x -0.604 vs join -0.6035); ARCHETYPES FAIL (Caravan-alike circuit null + no full stop in 700 s; Archaeopteryx-alike rejected-takeoff; LS4-alike capsized). car1-a next
+- 23 Dec 00:56: A0's a0-skisnow-2 (SKIS x1 + SNOWMUDFX x3 interleaved, 7187fb26c vs master) sent to HELPER-A (idle; A0 had asked A directly); * Garage's ws533-rs to HELPER-D and car3-b to HELPER-E (both idle). Out branches as asked: claude/ci-results-a0-skisnow-2 / ws533-rs / car3-b. Here: car1-a running (branch side at _trailer_check), heatadv-1 next
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
