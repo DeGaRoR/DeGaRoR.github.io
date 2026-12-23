@@ -4,3 +4,5 @@ worker WORKER-6, nproc 4, node v22.24.0; one lane: nothing ran beside it
 SKIPPED (node-only worker; taken out of their lines, nothing else in the commands changed): GARAGETAPS = SKIPPED-BROWSER (node-only worker): _garagetaps_check.js:28 boots the real garage in Chrome via tools/plane_shot.js (SwiftShader) | ACCEPT = SKIPPED-TIMING (node-only worker refuses wall-clock limits): _accept_check.js:213-216 ok(ms < 50, 'every static kind on six builds: <ms> ms a pass'), ms measured with process.hrtime | BENCHTIME = SKIPPED-TIMING (node-only worker refuses wall-clock limits): _benchtime_check.js:75/76 tShake <= CEIL.shake ms, tDalt <= CEIL.dalt ms (measured with the clock)
 start 2026-12-23T00:16:56Z
 L01: 2026-12-23T00:16:56Z -> 2026-12-23T00:16:56Z exit 0: git fetch -q origin master:refs/remotes/origin/master
+L02: 2026-12-23T00:17:00Z -> 2026-12-23T00:17:00Z exit 0: test "$(git rev-parse HEAD)" = "5a71de4a3350e84e628c73f1f2b282632b937084" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+HEAD 5a71de4a3350e84e628c73f1f2b282632b937084, checked (2026-12-23T00:17:00Z)
