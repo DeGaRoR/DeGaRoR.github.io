@@ -3,3 +3,7 @@
 # (dir: /workspace/wt/card/flyDiy, start 2026-12-23T01:16:54Z)
 done builds/archaeopteryx_2026-11-10.json nb 713 cert 44813 ms destroy 6996 ms verdict BROKE AT 5.70 g unconv null tailJ 92
 # exit 0 (end 2026-12-23T01:17:46Z)
+### node --max-old-space-size=3000 /tmp/claude-0/s/107926742082/scratchpad/probe/probe.js $PWD builds/candidates/ls4_2026-11.json /tmp/claude-0/s/107926742082/scratchpad/out/card_L.json 
+# (dir: /workspace/wt/card/flyDiy, start 2026-12-23T01:17:48Z)
+done builds/candidates/ls4_2026-11.json nb 492 cert 84526 ms destroy 4170 ms verdict BROKE AT 3.37 g unconv null tailJ 87
+# exit 0 (end 2026-12-23T01:19:17Z)
