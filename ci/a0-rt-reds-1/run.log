@@ -1,0 +1,23 @@
+##### LINE 1/12 2026-12-23T01:37:49Z: git fetch -q origin master:refs/remotes/origin/master
+##### END LINE 1 exit 0 2026-12-23T01:37:49Z
+##### LINE 2/12 2026-12-23T01:37:49Z: test "$(git rev-parse HEAD)" = "a97a80985d2789ecd49b5af6e7c3c7a39b8c32f3" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+HEAD checked
+##### END LINE 2 exit 0 2026-12-23T01:37:49Z
+##### LINE 3/12 2026-12-23T01:37:49Z: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+##### END LINE 3 exit 0 2026-12-23T01:37:49Z
+##### LINE 4/12 2026-12-23T01:37:49Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE   # on the commit as pushed, BEFORE the local build
+=== COMMITHYGIENE ===
+note: 35 commit(s) since origin/master (merge-base 8dec759d6)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     1.9 s
+total              1.9 s
+
+BATTERY: PASS
+##### END LINE 4 exit 0 2026-12-23T01:37:51Z
+##### LINE 5/12 2026-12-23T01:37:51Z: node tools/build.js
+tools/flight_core.js (5229.6 KB), index.html (21239.2 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build d9640eb3ce37 (496 named inputs), 2538 ms
+##### END LINE 5 exit 0 2026-12-23T01:37:54Z
+##### LINE 6/12 2026-12-23T01:37:54Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP

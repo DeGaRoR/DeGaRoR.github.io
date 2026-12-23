@@ -1,0 +1,8 @@
+job: a0-rt-reds-1 (A0 Assist, LANDING; list a0-rt-reds-1.txt on claude/a0-hp3-jobs 1ddd6a597, 12 command lines; replaces a0-rt-fix-4)
+ref: a97a80985d2789ecd49b5af6e7c3c7a39b8c32f3 (claude/a0-reds-rt, UNBUILT; line 5 builds locally - never committed or pushed), a detached worktree; every list line run from its flyDiy/ with bash, in order (run.log: "##### LINE n/N")
+runner: WORKER-7 (cloud) itself, alone on the container
+node-only check: ROUNDTRIP, UISMOKE, GARAGEFIRST, FRAMECOST, LIGHT, BOOTLIFT, INSTANT, MICRO read with their requires: _page_node.js / virtual clocks, no page_rig/plane_shot/soft_still/playwright/chrome; FRAMECOST's rows are counters (its Date.now() only reports); nothing withheld
+utc start: 2026-12-23T01:37:49Z
+utc end: (running)
+nproc: 4
+node: v22.24.0

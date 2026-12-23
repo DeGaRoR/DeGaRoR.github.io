@@ -1,0 +1,21 @@
+RUNNING a0-rt-reds-1 (a97a80985, built locally after COMMITHYGIENE, HEAD checked) - verdicts from each gate's own GATE line
+
+per line (each gate's own GATE line(s) in that line; UISMOKE's three runs separately):
+  L1/12  exit exit | (no GATE line) | ##### LINE 1/12 2026-12-23T01:37:49Z: git fetch -q origin master:refs/remotes/origin/master
+  L2/12  exit exit | (no GATE line) | ##### LINE 2/12 2026-12-23T01:37:49Z: test "$(git rev-parse HEAD)" = "a97a80985d2789ecd49b5af6e7c3c7a39b8c32f3
+  L3/12  exit exit | (no GATE line) | ##### LINE 3/12 2026-12-23T01:37:49Z: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.j
+  L4/12  exit exit | GATE COMMITHYGIENE: PASS | ##### LINE 4/12 2026-12-23T01:37:49Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COMMIT
+  L5/12  exit exit | (no GATE line) | ##### LINE 5/12 2026-12-23T01:37:51Z: node tools/build.js
+
+per gate (summ.js over the whole log; for UISMOKE see the per-line rows):
+ROUNDTRIP PENDING (not printed yet)
+UISMOKE PENDING (not printed yet)
+GARAGEFIRST PENDING (not printed yet)
+FRAMECOST PENDING (not printed yet)
+LIGHT PENDING (not printed yet)
+COMMITHYGIENE PASS
+BOOTLIFT PENDING (not printed yet)
+INSTANT PENDING (not printed yet)
+MICRO PENDING (not printed yet)
+
+totals: 1 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 8 PENDING (run still going) of 9
