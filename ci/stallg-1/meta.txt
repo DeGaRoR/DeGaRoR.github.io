@@ -1,0 +1,9 @@
+side g: c4d2255c5ce1d9fd4e41c4ebe2ac1b2df56a48a0 (Game's ba36ee36e + * Pilot's stall guard); side m: ba36ee36e2fe4a1b69c72b48918da4e71dab2e4f (as is). Each a fresh worktree, HEAD checked, node tools/build.js (not committed).
+cmd (each side): cd flyDiy && mkdir -p ci/stallg-1 && for p in "archae self w23" "archae self HOME"; do node tools/glider_probe.js $p --trace --dt=1 ; done > ci/stallg-1/<side>.txt 2>&1
+g HEAD c4d2255c5ce1d9fd4e41c4ebe2ac1b2df56a48a0 start 2026-12-23T01:06:41Z
+g build exit 0 (build 30e4736453cb)
+g probes exit 0 end 2026-12-23T01:13:38Z
+m HEAD ba36ee36e2fe4a1b69c72b48918da4e71dab2e4f start 2026-12-23T01:13:54Z
+m build exit 0 (build 9a7796da3705)
+m probes exit 0 end 2026-12-23T01:21:01Z
+nproc 4, node v22.24.0; the box also ran planes-cabin-1-a4 (--jobs=2)

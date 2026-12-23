@@ -1,0 +1,7 @@
+DONE stallg-1 (from * Pilot): both sides built and probed, every probe run exit 0. g.txt / m.txt are the whole outputs. The END lines:
+-- side g:
+END archae self: phase CROSSWIND, outcome null; at w23 (639 m from its centre), surface 3, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND
+END archae self: phase CROSSWIND, outcome null; at HOME (635 m from its centre), surface 5, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND
+-- side m:
+END archae self: phase CROSSWIND, outcome null; at w23 (646 m from its centre), surface 0, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND
+END archae self: phase CROSSWIND, outcome null; at HOME (635 m from its centre), surface 5, wet ?; breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND
