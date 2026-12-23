@@ -414,6 +414,17 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
     row('CAR-VIEW', !!m && n >= 4 && !bad.length && measured && cyc && placed, 'the driver\'s eye: ' + n + ' stock cars, ' + (bad.length ? 'OUT of the body: ' + bad.join(' | ') : 'each inside its body, the driver\'s side, over the CG') +
       '; the Conquer\'s measured: ' + (measured ? 'yes' : 'NO') + '; the view key cycles chase/cockpit/orbit driving: ' + (cyc ? 'yes' : 'NO') + '; the head camera placed there: ' + (placed ? 'yes' : 'NO'));
   }
+  // B.1: THE DRIVE IN THE FLIGHT LOG - driving, the recorder's row is the car's (place, speed, heading, hands, 'drive:<phase>'),
+  // a drive's start a 'flight' event saying the car, the driver's phase changes 'drive' events: a bug mark reads the drive
+  {
+    const rec = /DM\.rec = \(\) => \{[^\n]*\n[^\n]*pos: car\.refPoint\(\), V: o\.V, hdg: o\.hdg, phase:/.test(driveSrc);
+    const ev = /FR\.event\('drive', null, \{ phase: D\.phase/.test(driveSrc);
+    const row_ = /R\.phase = 'drive:' \+ dr\.phase; R\.spd = \+dr\.V/.test(APP) && /R\.newFlight = true; \}/.test(APP);
+    const pos = /FR\.end\(true, frCg\(cg\)\)/.test(APP) && /const frCg = cg => \{ const DMr = driveOn\(\), dr = DMr && DMr\.rec \? DMr\.rec\(\) : null; return dr \? dr\.pos : cg; \}/.test(APP);
+    const fl = /drive: \(\(\) => \{ const DMr = driveOn\(\)[^\n]*car: dr\.car, from: dr\.from, to: dr\.to/.test(APP);
+    row('CAR-LOG', rec && ev && row_ && pos && fl, 'the drive in the flight log: the car\'s state (DM.rec) ' + (rec ? 'yes' : 'NO') + ', the row the car\'s while driving ' + (row_ ? 'yes' : 'NO') +
+      ', its place ' + (pos ? 'yes' : 'NO') + ', the start a flight event naming the car ' + (fl ? 'yes' : 'NO') + ', the phases as drive events ' + (ev ? 'yes' : 'NO'));
+  }
   row('CAR-LIVERY', /liveryRoot: ctx\.liverySpec \? ctx\.mesh/.test(driveSrc) &&
     /aeroSetCraft\(THREE, carRoot\.matrixWorld/.test(APP),
     'the normal decal projector uses the moving car mesh in the garage axes');
