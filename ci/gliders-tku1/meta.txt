@@ -1,0 +1,6 @@
+HEAD 13084c4f8c9293257d63952d64288cce900e5589
+start 2026-12-23T12:28:59Z
+build: build exit 0, never committed; build dd577b7d34f4
+end 2026-12-23T12:32:02Z
+nproc 4; node v22.23.5
+ref 13084c4f8 = 13084c4f8c9293257d63952d64288cce900e5589 (claude/gliders-full-trial2). Built in a throwaway worktree first (build.log), nothing committed; then from flyDiy: cmd.txt.

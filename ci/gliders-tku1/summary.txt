@@ -1,0 +1,52 @@
+DONE - gliders-tku1 (* Game, USER-ASKED, WS-524/557), 13084c4f8c9293257d63952d64288cce900e5589, built (build dd577b7d34f4, exit 0), never committed. Both rc=0; both logs whole (tie.log 150 TK lines, notie.log 150 TK lines).
+Neither log has a TAKEUP or LIFT-OFF line in the 15 s (V reaches 7.82 m/s at 14.90 s in both). The two sides' TK rows differ only in the third decimal of tipL/tipR and a few tenths of a degree of bank; the line force and V are the same to the digit.
+
+stdout (word for word):
+== tie rc=0
+CERT attached, limit 3.80 g, ult 5.70 g, 47129 ms
+TOW plan v 18.4 m/s, pull 1.00 x W, weak 6.0 kN, hook nodes 3
+TK 0.00 V 0.03 bank 0.4 pitch -7.8 roll 0.0 deg/s line 0.000 kN tipL 1.304 tipR 1.388 m
+TK 0.10 V 0.07 bank 0.4 pitch -7.6 roll 0.0 deg/s line 0.000 kN tipL 1.267 tipR 1.349 m
+TK 0.20 V 0.04 bank 0.3 pitch -7.9 roll 0.0 deg/s line 0.000 kN tipL 1.253 tipR 1.325 m
+TK 0.30 V 0.03 bank 0.3 pitch -8.3 roll 0.0 deg/s line 0.000 kN tipL 1.315 tipR 1.370 m
+TK 0.40 V 0.04 bank 0.2 pitch -8.3 roll 0.0 deg/s line 0.000 kN tipL 1.318 tipR 1.355 m
+TK 0.50 V 0.03 bank 0.1 pitch -7.9 roll 0.0 deg/s line 0.000 kN tipL 1.282 tipR 1.301 m
+TK 0.90 V 0.05 bank -0.1 pitch -8.2 roll 0.0 deg/s line 0.000 kN tipL 1.317 tipR 1.304 m
+TK 1.90 V 0.02 bank -0.6 pitch -8.0 roll 0.0 deg/s line 0.000 kN tipL 1.375 tipR 1.248 m
+TK 2.90 V 0.01 bank -0.6 pitch -8.0 roll 0.0 deg/s line 0.000 kN tipL 1.366 tipR 1.260 m
+TK 3.90 V 0.01 bank -0.3 pitch -7.9 roll 0.0 deg/s line 0.000 kN tipL 1.343 tipR 1.278 m
+TK 4.90 V 1.27 bank -0.9 pitch -8.0 roll 0.0 deg/s line 0.000 kN tipL 1.400 tipR 1.245 m
+TK 5.90 V 1.12 bank -0.3 pitch -8.1 roll 0.0 deg/s line 0.000 kN tipL 1.352 tipR 1.285 m
+TK 6.90 V 0.96 bank -0.5 pitch -8.0 roll 0.0 deg/s line 0.000 kN tipL 1.370 tipR 1.272 m
+TK 7.90 V 0.98 bank -0.5 pitch -7.8 roll 0.0 deg/s line 0.118 kN tipL 1.373 tipR 1.264 m
+TK 8.90 V 1.03 bank -0.5 pitch -7.9 roll 0.0 deg/s line 0.017 kN tipL 1.366 tipR 1.272 m
+TK 9.90 V 1.02 bank -0.5 pitch -7.9 roll 0.0 deg/s line 0.026 kN tipL 1.374 tipR 1.266 m
+TK 10.90 V 1.02 bank -0.5 pitch -7.9 roll 0.0 deg/s line 0.025 kN tipL 1.368 tipR 1.270 m
+TK 11.90 V 1.01 bank -0.5 pitch -7.9 roll 0.0 deg/s line 0.025 kN tipL 1.371 tipR 1.268 m
+TK 12.90 V 3.19 bank -0.5 pitch -7.5 roll 0.0 deg/s line 0.462 kN tipL 1.369 tipR 1.264 m
+TK 13.90 V 5.49 bank -0.4 pitch -7.5 roll 0.0 deg/s line 0.402 kN tipL 1.356 tipR 1.286 m
+TK 14.90 V 7.82 bank -0.3 pitch -7.5 roll 0.0 deg/s line 0.413 kN tipL 1.353 tipR 1.300 m
+== notie rc=0
+CERT attached, limit 3.80 g, ult 5.70 g, 43434 ms
+TOW plan v 18.4 m/s, pull 1.00 x W, weak 6.0 kN, hook nodes 3
+TK 0.00 V 0.03 bank 0.4 pitch -7.8 roll 0.0 deg/s line 0.000 kN tipL 1.302 tipR 1.390 m
+TK 0.10 V 0.08 bank 0.4 pitch -7.7 roll 0.0 deg/s line 0.000 kN tipL 1.268 tipR 1.352 m
+TK 0.20 V 0.04 bank 0.4 pitch -8.0 roll 0.0 deg/s line 0.000 kN tipL 1.251 tipR 1.328 m
+TK 0.30 V 0.03 bank 0.3 pitch -8.3 roll 0.0 deg/s line 0.000 kN tipL 1.307 tipR 1.372 m
+TK 0.40 V 0.03 bank 0.2 pitch -8.2 roll 0.0 deg/s line 0.000 kN tipL 1.312 tipR 1.357 m
+TK 0.50 V 0.03 bank 0.1 pitch -7.9 roll 0.0 deg/s line 0.000 kN tipL 1.281 tipR 1.303 m
+TK 0.90 V 0.05 bank -0.1 pitch -8.2 roll 0.0 deg/s line 0.000 kN tipL 1.310 tipR 1.306 m
+TK 1.90 V 0.03 bank -0.3 pitch -8.1 roll 0.0 deg/s line 0.000 kN tipL 1.343 tipR 1.275 m
+TK 2.90 V 0.02 bank -0.8 pitch -8.0 roll 0.0 deg/s line 0.000 kN tipL 1.384 tipR 1.242 m
+TK 3.90 V 0.02 bank -0.2 pitch -8.0 roll 0.0 deg/s line 0.000 kN tipL 1.336 tipR 1.284 m
+TK 4.90 V 1.27 bank -0.8 pitch -8.0 roll 0.0 deg/s line 0.000 kN tipL 1.393 tipR 1.251 m
+TK 5.90 V 1.12 bank -0.3 pitch -8.1 roll 0.0 deg/s line 0.000 kN tipL 1.356 tipR 1.281 m
+TK 6.90 V 0.96 bank -0.5 pitch -8.0 roll 0.0 deg/s line 0.000 kN tipL 1.363 tipR 1.278 m
+TK 7.90 V 0.99 bank -0.6 pitch -7.8 roll 0.0 deg/s line 0.117 kN tipL 1.377 tipR 1.263 m
+TK 8.90 V 1.03 bank -0.4 pitch -7.9 roll 0.0 deg/s line 0.017 kN tipL 1.364 tipR 1.274 m
+TK 9.90 V 1.02 bank -0.5 pitch -7.9 roll 0.0 deg/s line 0.026 kN tipL 1.372 tipR 1.268 m
+TK 10.90 V 1.02 bank -0.5 pitch -7.9 roll 0.0 deg/s line 0.025 kN tipL 1.369 tipR 1.270 m
+TK 11.90 V 1.01 bank -0.5 pitch -7.9 roll 0.0 deg/s line 0.025 kN tipL 1.369 tipR 1.270 m
+TK 12.90 V 3.19 bank -0.5 pitch -7.5 roll 0.0 deg/s line 0.462 kN tipL 1.375 tipR 1.265 m
+TK 13.90 V 5.49 bank -0.4 pitch -7.6 roll 0.0 deg/s line 0.402 kN tipL 1.361 tipR 1.287 m
+TK 14.90 V 7.82 bank -0.3 pitch -7.5 roll 0.0 deg/s line 0.412 kN tipL 1.358 tipR 1.300 m
