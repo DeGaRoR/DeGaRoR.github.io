@@ -1,99 +1,224 @@
-PARTIAL cards-a3: through batch 9 of 9
+DONE cards-a3: PASS 43 / FAIL 10 / NO VERDICT 0
 
-GATE lines:
-  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
-GATE ALTIPORT: FAIL (2)
-GATE ALTIPORT: FAIL (4)
-GATE ALTIPORT: PASS
-GATE ARCHETYPES: FAIL (1)
-GATE ARCHETYPES: FAIL (3)
-GATE ARCHETYPES: PASS
-GATE BENCH: PASS
-GATE BOATLAB: PASS
-GATE CANDIDATES - the pool: 25 planes offered, 25 read as builds; review/: 0 planes (not offered)
-GATE CANDIDATES: PASS
-GATE CARDS: PASS
-GATE CLIP — fittings against the drawn skin, at rest and posed
-GATE CLIP: PASS
-GATE CONTRACTS: PASS
-GATE COOL: PASS
-GATE CREWSEATS - the job's passengers seated by the crew layer, the chairs out of the flown mesh, the spec the build's
-GATE CREWSEATS: PASS
-GATE DERELICT: PASS
-GATE DERIVED [shard 0/18]: 43 aeroplanes, a process each
-GATE DERIVED [shard 1/18]: 43 aeroplanes, a process each
-GATE DERIVED [shard 10/18]: 43 aeroplanes, a process each
-GATE DERIVED [shard 11/18]: 43 aeroplanes, a process each
-GATE DERIVED [shard 12/18]: 43 aeroplanes, a process each
-GATE DERIVED [shard 13/18]: 43 aeroplanes, a process each
-GATE DERIVED [shard 14/18]: 43 aeroplanes, a process each
-GATE DERIVED [shard 15/18]: 43 aeroplanes, a process each
-GATE DERIVED [shard 16/18]: 43 aeroplanes, a process each
-GATE DERIVED [shard 17/18]: 43 aeroplanes, a process each
-GATE DERIVED [shard 2/18]: 43 aeroplanes, a process each
-GATE DERIVED [shard 3/18]: 43 aeroplanes, a process each
-GATE DERIVED [shard 4/18]: 43 aeroplanes, a process each
-GATE DERIVED [shard 5/18]: 43 aeroplanes, a process each
-GATE DERIVED [shard 6/18]: 43 aeroplanes, a process each
-GATE DERIVED [shard 7/18]: 43 aeroplanes, a process each
-GATE DERIVED [shard 8/18]: 43 aeroplanes, a process each
-GATE DERIVED [shard 9/18]: 43 aeroplanes, a process each
-GATE DERIVED: FAIL
-GATE DERIVED: PASS
-GATE DESIGNCHECK: FAIL
-GATE DMGPOD: PASS
-GATE ECON: PASS
-GATE ENGCONFIG: FAIL
-GATE ENGINEDIALS: PASS
-GATE ENGUNITS: PASS
-GATE FIN: PASS
-GATE FINALCLEAR: PASS
-GATE FLEX: PASS
-GATE FLOATSCLASSIC: PASS
-GATE FREIGHT: PASS
-GATE GEOPARITY: PASS
-GATE INSTANT: FAIL (4 row(s) differ)
-GATE INSTANTREL: PASS
-GATE JOIN: PASS
-GATE LEAVES: PASS
-GATE LIVERYFRAME: PASS
-GATE LIVERYSET: PASS
-GATE LIVERYSTICKERS: PASS
-GATE LOAD: PASS
-GATE MEDIA: PASS
-GATE MISSIONFEAS: FAIL (2)
-GATE MISSIONS: PASS
-GATE MUDCOAT: PASS
-GATE NAMES - 19 real names held out of 305 files (the source, the record, the built page), 11 text tables + the cards + the map, 33 fields read off an old save, 33 runways named, 84 texts read for ids, 351 radio takes
-GATE NAMES: PASS
-GATE NEWPLANE: PASS
-GATE OPENORDER [shard 0/4]: 36 rows
-GATE OPENORDER [shard 1/4]: 36 rows
-GATE OPENORDER [shard 2/4]: 36 rows
-GATE OPENORDER [shard 3/4]: 36 rows
-GATE OPENORDER: FAIL (1)
-GATE OPENORDER: FAIL (2)
-GATE OPENORDER: FAIL (3)
-GATE PILOTCANFLY: PASS
-GATE PLANEFICHE: PASS
-GATE PLANELISTS - 115 rows: reproduction 15, story 4, original 17, wip 9, next 3, legacy 53, boatlab 9, archive 5
-GATE PLANELISTS: PASS
-GATE PRICE: PASS
-GATE PROCURE: PASS
-GATE STICKERFIT: PASS
-GATE STOL: PASS
-GATE STORY: PASS
-GATE TAILSKIN: PASS
-GATE TAILWHEEL: FAIL (1)
-GATE TAXICLEAR: FAIL (1)
-GATE TAXICLEAR: FAIL (9)
-GATE TAXICLEAR: PASS
-GATE TECH: PASS
-GATE TIPROW
-GATE TIPROW: PASS
-GATE WS156: PASS
+Tested: claude/a0-dc3-v3 job sha 35d7e4823fe803224205721471e0ddb20a83c010 (HEAD checked; branch tip at fetch was 123b8cd79, which has 35d7e48 as an ancestor). Built with node tools/build.js in the working tree, never committed.
+Command: node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=<batch>, 9 batches of 6 (last 5).
+Notes: the first runner hit the 2h background limit during batch 2 (no GATE lines yet), so batch 2 was rerun from scratch; its partial progress lines remain in run.log at lines 371-558.
+  OPENORDER shard 0/4 ended '(exit code null)' (a kernel OOM kill of a node process was seen at ~09:20Z) = NO VERDICT for that shard. The gate is FAIL from shards 1-3.
 
-Red rows:
+Per gate (sharded gates judged by all shards):
+PLANELISTS: PASS  [1 GATE line(s)]
+NEWPLANE: PASS  [1 GATE line(s)]
+ALTIPORT: FAIL  [GATE ALTIPORT: FAIL (2);GATE ALTIPORT: FAIL (2);GATE ALTIPORT: FAIL (4);GATE ALTIPORT: PASS]
+BOATLAB: PASS  [1 GATE line(s)]
+CANDIDATES: PASS  [1 GATE line(s)]
+CONTRACTS: PASS  [1 GATE line(s)]
+CREWSEATS: PASS  [1 GATE line(s)]
+DERELICT: PASS  [1 GATE line(s)]
+DERIVED: FAIL  [GATE DERIVED: FAIL;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS]
+DMGPOD: PASS  [1 GATE line(s)]
+ECON: PASS  [1 GATE line(s)]
+ENGINEDIALS: PASS  [1 GATE line(s)]
+ENGUNITS: PASS  [1 GATE line(s)]
+ENGCONFIG: FAIL  [GATE ENGCONFIG: FAIL]
+FINALCLEAR: PASS  [1 GATE line(s)]
+FLOATSCLASSIC: PASS  [1 GATE line(s)]
+FREIGHT: PASS  [1 GATE line(s)]
+INSTANT: FAIL  [GATE INSTANT: FAIL (4 row(s) differ)]
+INSTANTREL: PASS  [3 GATE line(s)]
+JOIN: PASS  [1 GATE line(s)]
+LEAVES: PASS  [1 GATE line(s)]
+LIVERYFRAME: PASS  [1 GATE line(s)]
+MEDIA: PASS  [1 GATE line(s)]
+MISSIONFEAS: FAIL  [GATE MISSIONFEAS: FAIL (2)]
+OPENORDER: FAIL  [GATE OPENORDER: FAIL (3);GATE OPENORDER: FAIL (1);GATE OPENORDER: FAIL (2)]
+PLANEFICHE: PASS  [1 GATE line(s)]
+PRICE: PASS  [1 GATE line(s)]
+PROCURE: PASS  [1 GATE line(s)]
+STICKERFIT: PASS  [1 GATE line(s)]
+STORY: PASS  [1 GATE line(s)]
+TAILSKIN: PASS  [1 GATE line(s)]
+TECH: PASS  [1 GATE line(s)]
+TIPROW: PASS  [1 GATE line(s)]
+LIVERYSTICKERS: PASS  [1 GATE line(s)]
+LIVERYSET: PASS  [1 GATE line(s)]
+CLIP: PASS  [1 GATE line(s)]
+FIN: PASS  [1 GATE line(s)]
+GEOPARITY: PASS  [1 GATE line(s)]
+STOL: PASS  [1 GATE line(s)]
+DESIGNCHECK: FAIL  [GATE DESIGNCHECK: FAIL]
+LOAD: PASS  [1 GATE line(s)]
+FLEX: PASS  [3 GATE line(s)]
+BENCH: PASS  [1 GATE line(s)]
+CARDS: PASS  [1 GATE line(s)]
+NAMES: PASS  [1 GATE line(s)]
+MUDCOAT: PASS  [1 GATE line(s)]
+MISSIONS: PASS  [1 GATE line(s)]
+PILOTCANFLY: PASS  [1 GATE line(s)]
+TAXICLEAR: FAIL  [GATE TAXICLEAR: FAIL (9);GATE TAXICLEAR: FAIL (1);GATE TAXICLEAR: FAIL (1);GATE TAXICLEAR: PASS]
+ARCHETYPES: FAIL  [GATE ARCHETYPES: PASS;GATE ARCHETYPES: PASS;GATE ARCHETYPES: FAIL (3);GATE ARCHETYPES: FAIL (1)]
+TAILWHEEL: FAIL  [GATE TAILWHEEL: FAIL (1)]
+WS156: PASS  [1 GATE line(s)]
+COOL: PASS  [1 GATE line(s)]
+
+Every GATE line, word for word:
+61:GATE ALTIPORT: FAIL (2)
+71:GATE ALTIPORT: FAIL (2)
+83:GATE ALTIPORT: FAIL (4)
+91:GATE ALTIPORT: PASS
+95:GATE PLANELISTS - 115 rows: reproduction 15, story 4, original 17, wip 9, next 3, legacy 53, boatlab 9, archive 5
+131:GATE PLANELISTS: PASS
+223:GATE BOATLAB: PASS
+304:GATE NEWPLANE: PASS
+307:GATE CONTRACTS: PASS
+309:GATE CANDIDATES - the pool: 25 planes offered, 25 read as builds; review/: 0 planes (not offered)
+357:GATE CANDIDATES: PASS
+831:GATE DERIVED [shard 0/18]: 43 aeroplanes, a process each
+832:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+837:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+842:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+860:GATE DERIVED: FAIL
+865:GATE DERIVED [shard 1/18]: 43 aeroplanes, a process each
+866:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+871:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+876:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+888:GATE DERIVED: PASS
+892:GATE DERIVED [shard 2/18]: 43 aeroplanes, a process each
+893:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+904:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+909:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+915:GATE DERIVED: PASS
+919:GATE DERIVED [shard 3/18]: 43 aeroplanes, a process each
+920:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+925:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+930:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+936:GATE DERIVED: PASS
+940:GATE DERIVED [shard 4/18]: 43 aeroplanes, a process each
+941:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+946:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+951:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+957:GATE DERIVED: PASS
+961:GATE DERIVED [shard 5/18]: 43 aeroplanes, a process each
+962:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+967:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+972:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+983:GATE DERIVED: PASS
+987:GATE DERIVED [shard 6/18]: 43 aeroplanes, a process each
+988:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1001:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1006:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1012:GATE DERIVED: PASS
+1016:GATE DERIVED [shard 7/18]: 43 aeroplanes, a process each
+1017:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1022:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1028:GATE DERIVED: PASS
+1032:GATE DERIVED [shard 8/18]: 43 aeroplanes, a process each
+1033:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1047:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1053:GATE DERIVED: PASS
+1057:GATE DERIVED [shard 9/18]: 43 aeroplanes, a process each
+1058:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1063:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1075:GATE DERIVED: PASS
+1079:GATE DERIVED [shard 10/18]: 43 aeroplanes, a process each
+1080:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1085:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1091:GATE DERIVED: PASS
+1095:GATE DERIVED [shard 11/18]: 43 aeroplanes, a process each
+1096:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1101:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1107:GATE DERIVED: PASS
+1111:GATE DERIVED [shard 12/18]: 43 aeroplanes, a process each
+1112:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1117:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1123:GATE DERIVED: PASS
+1127:GATE DERIVED [shard 13/18]: 43 aeroplanes, a process each
+1128:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1133:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1143:GATE DERIVED: PASS
+1147:GATE DERIVED [shard 14/18]: 43 aeroplanes, a process each
+1148:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1153:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1159:GATE DERIVED: PASS
+1163:GATE DERIVED [shard 15/18]: 43 aeroplanes, a process each
+1164:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1169:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1181:GATE DERIVED: PASS
+1185:GATE DERIVED [shard 16/18]: 43 aeroplanes, a process each
+1186:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1191:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1197:GATE DERIVED: PASS
+1201:GATE DERIVED [shard 17/18]: 43 aeroplanes, a process each
+1202:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1207:  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+1213:GATE DERIVED: PASS
+1217:GATE CREWSEATS - the job's passengers seated by the crew layer, the chairs out of the flown mesh, the spec the build's
+1250:GATE CREWSEATS: PASS
+1355:GATE ENGINEDIALS: PASS
+1368:GATE DMGPOD: PASS
+1371:GATE ECON: PASS
+1376:GATE DERELICT: PASS
+1396:GATE FINALCLEAR: PASS
+1530:GATE INSTANT: FAIL (4 row(s) differ)
+1559:GATE ENGUNITS: PASS
+1592:GATE FLOATSCLASSIC: PASS
+1595:GATE FREIGHT: PASS
+1676:GATE ENGCONFIG: FAIL
+1725:GATE LEAVES: PASS
+2087:GATE MEDIA: PASS
+2094:GATE LIVERYFRAME: PASS
+2113:GATE INSTANTREL: PASS
+2126:GATE INSTANTREL: PASS
+2139:GATE INSTANTREL: PASS
+2414:GATE JOIN: PASS
+2419:GATE MISSIONFEAS: FAIL (2)
+2548:GATE STICKERFIT: PASS
+2551:GATE OPENORDER [shard 0/4]: 36 rows
+2567:GATE OPENORDER [shard 1/4]: 36 rows
+2597:GATE OPENORDER: FAIL (3)
+2602:GATE OPENORDER [shard 2/4]: 36 rows
+2627:GATE OPENORDER: FAIL (1)
+2632:GATE OPENORDER [shard 3/4]: 36 rows
+2661:GATE OPENORDER: FAIL (2)
+2668:GATE PLANEFICHE: PASS
+2959:GATE STORY: PASS
+3010:GATE PRICE: PASS
+3013:GATE PROCURE: PASS
+3079:GATE TAILSKIN: PASS
+3123:GATE LIVERYSET: PASS
+3127:GATE LIVERYSTICKERS: PASS
+3129:GATE CLIP — fittings against the drawn skin, at rest and posed
+3160:GATE CLIP: PASS
+3162:GATE TIPROW
+3179:GATE TIPROW: PASS
+3263:GATE TECH: PASS
+3476:GATE STOL: PASS
+3528:GATE FIN: PASS
+3584:GATE GEOPARITY: PASS
+3637:GATE DESIGNCHECK: FAIL
+3702:GATE FLEX: PASS
+3763:GATE FLEX: PASS
+3833:GATE FLEX: PASS
+3972:GATE LOAD: PASS
+4027:GATE PILOTCANFLY: PASS
+4030:GATE CARDS: PASS
+4207:GATE BENCH: PASS
+4210:GATE MUDCOAT: PASS
+4213:GATE MISSIONS: PASS
+4215:GATE NAMES - 19 real names held out of 305 files (the source, the record, the built page), 11 text tables + the cards + the map, 33 fields read off an old save, 33 runways named, 84 texts read for ids, 351 radio takes
+4249:GATE NAMES: PASS
+4396:GATE TAXICLEAR: FAIL (9)
+4406:GATE TAXICLEAR: FAIL (1)
+4418:GATE TAXICLEAR: FAIL (1)
+4430:GATE TAXICLEAR: PASS
+4535:GATE TAILWHEEL: FAIL (1)
+4632:GATE COOL: PASS
+4704:GATE ARCHETYPES: PASS
+4778:GATE ARCHETYPES: PASS
+4849:GATE ARCHETYPES: FAIL (3)
+4921:GATE ARCHETYPES: FAIL (1)
+4927:GATE WS156: PASS
+
+Red rows, word for word (FAIL | ✗ | '^ *! ' | '^ *X  ' | DIFFER | '^ *REGRESSED '):
 57:  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
 58:  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
 61:GATE ALTIPORT: FAIL (2)
