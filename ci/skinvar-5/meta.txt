@@ -5,3 +5,10 @@ server_B pid 3637
 census_B exit 0 2026-12-23T08:15:49Z
 server_B pid 3637 stopped
 census tool undone: 0 changes
+HEAD c8f3ac9bed293c43f4383be58282d3c758157d7b_A, checked (worktree used instead of checkout)
+census tool from 9d05baaaf3dfbec246b4d61eb46f23f64a1661dc put in the tree uncommitted
+build_A exit 0 (uncommitted, never pushed)
+server_A pid 3975
+census_A exit 0 2026-12-23T08:18:27Z
+server_A pid 3975 stopped
+census tool undone: 0 changes

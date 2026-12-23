@@ -1,1 +1,7 @@
-RUNNING skinvar-5 (B done)
+B (55b941c153a8104c298f472ed7ebcbfd2de4dc59):
+  boot 1: 371 links, 337 programs, 34 re-links; roll-out links by step {"world":6,"restore":9,"town":73,"ring":13,"settle":4,"upload":36,"worldCompile":15,"frames":5,"craft":10}
+  boot 1: 29 keyed apart, 2 released and made anew
+A (c8f3ac9bed293c43f4383be58282d3c758157d7b):
+  boot 1: 352 links, 334 programs, 18 re-links; roll-out links by step {"world":6,"restore":8,"town":60,"ring":13,"settle":4,"upload":36,"worldCompile":15,"frames":18,"craft":9}
+  boot 1: 16 keyed apart, 2 released and made anew
+SKINVAR5 DONE
