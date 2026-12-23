@@ -1,0 +1,5 @@
+job: stone-pair-9e63
+ref: 9e63cdf760aa0ff0d67409b2de09808b02f998e2
+sha: 9e63cdf760aa0ff0d67409b2de09808b02f998e2
+side run beside a0-boathull-d-b
+out: claude/ci-results-stone-pair-9e63 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
