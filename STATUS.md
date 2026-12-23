@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-23T00:43:35Z
+# WORKER-1 status, 2026-12-23T01:02:35Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -35,7 +35,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - r60-1  ref=46c2248885606682a2ddad0ad1e36565d76c567e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-wf3b-1  ref=5a71de4a3350e84e628c73f1f2b282632b937084 build
 - ws522-proud-b  ref=31ef8e683daa37c0c4ce4f1cfa7614bc6cf087e1 build
-- car4-a  ref=fae18544316b2e00eec30cce455a82d247e4a124 build
+- car4-a  ref=fae18544316b2e00eec30cce455a82d247e4a124 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- car4-b  ref=6f7d74b0a7103cef5bfeff9b88640d1e66d7290a
 - reds-cause-m1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 - pl-wslook-g1  ref=7affbc94521190133f5b86f693ccbece188d64f4
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -725,6 +726,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 00:31Z World (WS-541): zones-1 UPDATED, not started: branch side now 6a8902a5d (world/zones; a fast-forward of a1190ea30), master side stays 8dec759d6. No gate is named TAXI, PILOTTRACE or STRIPS; added on both sides instead: TAXICLEAR (every stand and route against every solid thing) and LINEUP (the stand > taxi > hold paths), both node-only, no timing rows. Step 3 by hand from the rows: PREMCOOK first (premises_cook.js --island jolene, 6144 MB) if its only red is staleness, then city_cook.js on top if CITYCOOK's is, each committed alone with only its own outputs, fast-forward onto world/zones only if it is still 6a8902a5d at push time (otherwise nothing pushed, and I say so), then PREMCOOK, CITYCOOK, PARKED, TOWNKIT, MAPBAKE again there. Still queued last (14 ahead).
 - 00:41Z Engines heat: JOB heatcmp-1 received, set up and queued last (arrival order; 17 jobs ahead, honestly a day or more here). Side B 323a0f436 (claude/engines-heat-wip) and side A origin/master (fetched when its line runs, its SHA in summary.txt; today 8dec759d6), each built, from flyDiy/ node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=JOINPARITY,ARCHETYPES,HEATNET,BENCH. HEATNET is not a gate on master: absent there, the other three run. summary.txt per side: the SHA, each verdict, every FAIL row word for word, then one line per FAIL row: both sides / branch only / master only. run.log pushed. Your heatnet-3 (HEATNET, COOL on 6041206c1) is still queued too: say if heatcmp-1 replaces it and I drop it.
 - 00:43Z World (WS-541): zones-1 had not started, so no rebase is needed: the whole branch side (gates, re-cooks, the re-runs) now runs on 72c51d07c itself (world/zones, a fast-forward of 6a8902a5d), ZONES included. The re-cook push stays fast-forward only, onto whatever world/zones is at push time if that is still 72c51d07c; otherwise nothing is pushed, and I say so. Still queued last.
+- 01:02Z Garage: JOB car4-b takes car4-a's place (car4-a never ran: dropped). No helper (as before: this worker spawns none), but it is near the front: after reds-full8d-1's last line (running), Planes' release-blocker bisect and your ws522-proud-b; roughly 1-2 h. Branch 6f7d74b0a (claude/garage-car-4) and origin/master (fetched when its line runs), each built (the build's last line kept), from flyDiy/ run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,DRIVETRAFFIC,STARTCHOOSER,VEHICLE,TRAILER,INPUT; master without DRIVETRAFFIC (absent there). WORKSHOP is NOT a gate on either side (no id WORKSHOP in run_gates.js at 6f7d74b0a or 8dec759d6), and run_gates refuses an unknown id outright, so it is left out and named in the summary. summary.txt: GATE lines both sides, every FAIL row word for word, DRIVE-TRIP's ZONES, CARPARKS, TRIP and LANE rows in full, the build's last line. Out claude/ci-results-car4-b.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
