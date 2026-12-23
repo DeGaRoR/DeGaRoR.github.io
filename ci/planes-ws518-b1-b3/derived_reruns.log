@@ -62,3 +62,10 @@ SHARD 6/18: 3 of 46 heavy jobs
 GATE DERIVED: PASS
 SHARD 8/18: 3 of 46 heavy jobs
 ######## DERIVED shard 8/18  exit 0  END 2026-12-23T12:36:29Z ########
+######## DERIVED shard 17/18  START 2026-12-23T12:36:32Z  cmd: node --max-old-space-size=6144 tools/_derived_check.js --shard=17/18 ########
+  GATE DERIVED [shard 17/18]: 46 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:6 Twin busher floats 4b  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (285 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:6 Twin busher floats 4b: ok
