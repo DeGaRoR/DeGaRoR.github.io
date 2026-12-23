@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, idle
-- updated: 2026-12-23T12:56:15Z (UTC)
+- updated: 2026-12-23T12:56:55Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: none here; helper: heatnet-10 on WORKER-7f
-- last progress: 12:56Z ws553-a9 DONE (OPENORDER FAIL (9) = master, same rows)
+- last progress: 12:56Z ws553-a9 DONE; relayed WORKER-7b's A0 Assist jobs (a0-hotfix1-1, a0-reds2-gb, a0-hotfix1-2) into the finished list
 - queue: planes-foldup-a1 + m1 (* Planes; a1 = claude/planes-foldup-1 15ed4f2a2, m1 = master 30bc6dbc9; ROUNDTRIP,FRAMECOST,DMGUPLOAD,COMMITHYGIENE --jobs=1 each side; one out claude/ci-results-planes-foldup-a1) - WAITING: claude/planes-foldup-1 / 15ed4f2a2 not on origin at 11:43Z; checked at each poll
 
 ## With helpers / alongside
@@ -60,6 +60,9 @@
 - gliders-ab3 (* Pilot, b15c056ba; WORKER-7b, done 10:53Z): DONE 3 runs rc 0 (build 9fabfd8083de); out claude/ci-results-gliders-ab3
 - gliders-ab4 (* Pilot, ecd422e6c; WORKER-7b, done 11:32Z): DONE 3 runs rc 0 (build abeacda387a8); out claude/ci-results-gliders-ab4
 - ws553-a9 (A0 Assist for * Garage, 00dc573261; HERE 11:10Z-13:05Z, master side on WORKER-7c): DONE; PANELRULES/GPSFACE/PANEL/DASH/COMMITHYGIENE own lines PASS (PANELRULES 'PASS in s' read FAIL by run_gates: format note); CARDS SKIPPED-BROWSER; OPENORDER FAIL (9) both sides, same rows (retry uncapped after a 1800 s cut); out claude/ci-results-ws553-a9
+- a0-hotfix1-1 (A0 Assist -> WORKER-7b directly, card b89159814; done ~09:53Z): DONE 12 PASS / 3 FAIL / 0 NV / 1 SKIPPED-BROWSER (GARAGEBUGS); reds JOINPARITY (2), DESIGNCHECK, ENGCONFIG - all red on base 1c9c5bc43 too, every card row word for word, no NEW row (base has 1 extra JOINPARITY row); out claude/ci-results-a0-hotfix1-1 [relayed for 7b]
+- a0-reds2-gb (A0 Assist add-on -> WORKER-7b): DONE GARAGEBUGS PASS on card 1c9c5bc43 and master 30bc6dbc9; out claude/ci-results-a0-reds2-gb [relayed for 7b]
+- a0-hotfix1-2 (A0 Assist -> WORKER-7b, card 9bd92afe0 vs base b89159814; done ~11:59Z): DONE 5 PASS / 1 FAIL / 0 NV; WINGFLEX (1) arch chinook 1.12 % = base row word for word (base FAIL (3), + skymaster/pushPull not on the card), 0 NEW; out claude/ci-results-a0-hotfix1-2 [relayed for 7b]
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
