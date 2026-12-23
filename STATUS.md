@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-23T17:04:57Z
+2026-12-23T17:12:32Z
 RUNNING: stone-master-1 since 13:36Z (master dfbb58b97: the 5 stone gates --jobs=1, then the core tier --jobs=2; the master side of stone-reach-1 + gamer-medium-1)
-QUEUE PLACES: 1 helper 8: deform-pc6lock 41 gates on F (restarted 12:31Z) / 2 helper 9: tailgust, then certattach re-runs (APSMOOTH uncapped, DMGCERTCOST alone) / 3 helper 19: ninefl-9 (* Pilot), then stone-reach-1 on b602880515 (step 1 again + core + summary) / 4 helper 20: ws547-5 (Livery; A 80/510 at 12:45Z) / 5 helper 23: gamer-medium-1 core (GFX PASS) / 6 helper 25: heatnet-h1d-1 (* Engines · heat; 105/511 at 12:20Z)
+QUEUE PLACES: 1 reds-fc92-1 (* A0 REDS; FRAMECOST at 5 hotfix steps, ~2 min each) RUNNING NOW on WORKER-4 beside stone-master-1 (light, counts on a virtual clock) / 2 helper 8: deform-pc6lock 41 gates on F (restarted 12:31Z) / 3 helper 9: tailgust, then certattach re-runs (APSMOOTH uncapped, DMGCERTCOST alone) / 4 helper 19: ninefl-9 (* Pilot), then stone-reach-1 on b602880515 (step 1 again + core + summary) / 5 helper 20: ws547-5 (Livery; A 80/510 at 12:45Z) / 6 helper 23: gamer-medium-1 core (GFX PASS) / 7 helper 25: heatnet-h1d-1 (* Engines · heat; 105/511 at 12:20Z)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
@@ -56,3 +56,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pl-cube-p1 + p2 verified on their branches (235dd4dfa, 248dcddd9; rev-parses checked; builds exit 0, not committed): GATE PROGRAMS: PASS on both bdd24a862 and 099066c8f; no SKIPPED-BROWSER (PROGRAMS runs node on a fake WebGL2), so no browser re-run
 - ws547-5 (helper 20, ~16:50Z): A 314/510, 39 GATE lines so far, all PASS (helper's count)
 - heatnet-h1d-1 (helper 25, 17:15Z): 502/511; 114 PASS / 15 FAIL of 129 gates printed (helper's count); UISMOKE-PHONEFLY's section prints 'GATE UISMOKE: FAIL' (the phone test flight is not on the test field (flat true)): attributed to its section, flagged
+- reds-fc92-1 (* A0 REDS ~17:20Z; ref f53cf9f0b, its own ci/reds-fc92/run.sh read: FRAMECOST --jobs=1 at 58785f053 7da4f5836 6fa1b83f9 b39b4c4ad b46dcb9b7, each built in the worktree) -> WORKER-4 now beside stone-master-1 (nice 10, MemAvailable >= 6 GB)
