@@ -1,0 +1,33 @@
+job: planes-wfafloor-1 (Planes; scratch, never lands)
+P1 = 90a50484c47f5963d3d0cb2044b0f612e5bfb580 (git rev-parse 90a50484c^{commit} after fetching claude/a0-3b-lab); worktree rev-parse: 90a50484c47f5963d3d0cb2044b0f612e5bfb580
+P0 = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master); worktree rev-parse: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+probe: git show eaee58ac1:flyDiy/tools/_scratch_wf_afloor.js > flyDiy/tools/_scratch_wf_afloor.js (claude/scratch-wfafloor tip eaee58ac1b3da3a83fee25342e6df660b5785727); blob b81f417c8f3e23e70c2c6e7f7940e53e1df3f941; never committed
+per point, from flyDiy/: node tools/build.js > <P>/build.log (not committed), then
+  V0: node tools/_scratch_wf_afloor.js
+  V1: WF_REARMIN=0.20 WF_TAIL=1 node tools/_scratch_wf_afloor.js
+  V2: WF_REARMIN=0.20 node tools/_scratch_wf_afloor.js --only='pushPull|skymaster|c172'
+  V3: WF_REARMIN=0.30 WF_TAIL=1 node tools/_scratch_wf_afloor.js --only='pushPull|skymaster|c172'
+UTC times and exit codes:
+  P1 start 2026-12-23T05:56:30Z
+  P1 build exit 0
+  P1 V0 exit 1 06:01:53
+  P1 V1 exit 1 06:05:57
+  P1 V2 exit 0 06:06:32
+  P1 V3 exit 0 06:07:08
+  P1 end 2026-12-23T06:07:08Z
+  P0 start 2026-12-23T06:07:08Z
+  P0 build exit 0
+  P0 V0 exit 1 06:12:17
+  P0 V1 exit 1 06:16:24
+  P0 V2 exit 0 06:17:00
+  P0 V3 exit 0 06:17:36
+  P0 end 2026-12-23T06:17:36Z
+git status --porcelain after each point (<P>/status_after.txt):
+  P1:  D flyDiy/career_core.65dfde37.js  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/tools/flight_core.js  M flyDiy/version.json ?? flyDiy/career_core.17fcaf6d.js ?? flyDiy/tools/_scratch_wf_afloor.js 
+      (the probe untracked; the rest are built files: the build renamed career_core.65dfde37.js to career_core.17fcaf6d.js; no baseline fixture or other file changed)
+  P0: ?? flyDiy/tools/_scratch_wf_afloor.js 
+      (only the probe; master's build reproduced its committed files byte for byte)
+a first attempt at 05:53Z hit a full disk while creating the worktrees (no run happened in it: P1 built, V0 never started); it was stopped, space freed (old worktrees removed), and the whole job restarted from fresh worktrees at 05:56Z
+ran beside ws554a-g1 R2 (as allowed: never beside R1)
+nproc: 4
+node -v: v22.24.0

@@ -1,0 +1,324 @@
+DONE planes-wfafloor-1: P1 V0..V3 GATE lines WINGFLEX: FAIL (3) / WINGFLEX: FAIL (5) / WINGFLEX: PASS / WINGFLEX: PASS; P0 WINGFLEX: FAIL (1) / WINGFLEX: FAIL (5) / WINGFLEX: PASS / WINGFLEX: PASS; V0=V1 identical on 22 of 40 cards (P1), 22 of 40 (P0)
+
+(b) note: the --only lists also print the selftest's planted 'T-RUEX, carry-through out' AFLOOR line; it is shown with the three.
+
+== P1 (a): V0=V1 byte-identical AFLOOR line on 22 of 40 cards; differ: Cub, Jodel, Cessna floats, Super Petrel, arch cub, arch camel, arch rv, arch motorglider, arch radial, arch etrainer, arch ttail, arch vtail, arch ls4, arch skymaster, arch pushPull, arch trimotor, arch beaver, stock
+  V0: AFLOOR Cub                          aF0 0.839 aF 0.839 tS 0.000 xCG 0.677 xF 0.540 xR 1.390 xT 5.067 xLift 0.677 | lin 1.8162 1g 1.37 cm park -0.23 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR Cub                          aF0 0.839 aF 0.800 tS -0.008 xCG 0.677 xF 0.540 xR 1.390 xT 5.067 xLift 0.677 | lin 1.8180 1g 1.39 cm park -0.23 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR Jodel                        aF0 0.833 aF 0.833 tS 0.000 xCG 0.408 xF 0.258 xR 1.158 xT 3.939 xLift 0.408 | lin 1.8083 1g 5.74 cm park -1.02 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR Jodel                        aF0 0.833 aF 0.800 tS -0.008 xCG 0.408 xF 0.258 xR 1.158 xT 3.939 xLift 0.408 | lin 1.8099 1g 5.79 cm park -1.02 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR metal Cessna                 aF0 0.756 aF 0.756 tS 0.000 xCG 1.090 xF 0.891 xR 1.706 xT 5.602 xLift 1.090 | lin 1.8597 1g 5.12 cm park -0.67 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR metal Cessna                 aF0 0.756 aF 0.756 tS 0.000 xCG 1.090 xF 0.891 xR 1.706 xT 5.602 xLift 1.090 | lin 1.8597 1g 5.12 cm park -0.67 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR Cessna floats                aF0 1.000 aF 1.000 tS 0.000 xCG 0.665 xF 0.671 xR 1.646 xT 5.491 xLift 0.671 | lin 1.8396 1g 3.13 cm park -0.44 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR Cessna floats                aF0 1.000 aF 0.800 tS -0.044 xCG 0.665 xF 0.671 xR 1.646 xT 5.491 xLift 0.665 | lin 1.8460 1g 3.28 cm park -0.44 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR twin floatplane              aF0 0.674 aF 0.674 tS 0.000 xCG 0.952 xF 0.708 xR 1.458 xT 4.530 xLift 0.952 | lin 1.6833 1g 1.57 cm park -0.47 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR twin floatplane              aF0 0.674 aF 0.674 tS 0.000 xCG 0.952 xF 0.708 xR 1.458 xT 4.530 xLift 0.952 | lin 1.6833 1g 1.57 cm park -0.47 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR Super Petrel                 aF0 0.837 aF 0.837 tS 0.000 xCG 1.452 xF 1.380 xR 1.819 xT 4.779 xLift 1.452 | lin 1.8227 1g 8.25 cm park -1.42 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR Super Petrel                 aF0 0.837 aF 0.800 tS -0.005 xCG 1.452 xF 1.380 xR 1.819 xT 4.779 xLift 1.452 | lin 1.8235 1g 8.29 cm park -1.42 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch cub                     aF0 0.850 aF 0.850 tS 0.000 xCG 0.667 xF 0.540 xR 1.390 xT 5.070 xLift 0.667 | lin 1.8215 1g 1.37 cm park -0.23 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch cub                     aF0 0.850 aF 0.800 tS -0.010 xCG 0.667 xF 0.540 xR 1.390 xT 5.070 xLift 0.667 | lin 1.8238 1g 1.40 cm park -0.23 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch pietenpol               aF0 0.731 aF 0.731 tS 0.000 xCG 0.824 xF 0.620 xR 1.380 xT 5.193 xLift 0.824 | lin 1.6964 1g 1.34 cm park -0.36 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch pietenpol               aF0 0.731 aF 0.731 tS 0.000 xCG 0.824 xF 0.620 xR 1.380 xT 5.193 xLift 0.824 | lin 1.6964 1g 1.34 cm park -0.36 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch tigermoth               aF0 0.625 aF 0.625 tS 0.000 xCG 0.764 xF 0.507 xR 1.192 xT 4.718 xLift 0.764 | lin 2.3208 1g 1.10 cm park -0.04 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch tigermoth               aF0 0.625 aF 0.625 tS 0.000 xCG 0.764 xF 0.507 xR 1.192 xT 4.718 xLift 0.764 | lin 2.3208 1g 1.10 cm park -0.04 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch stearman                aF0 0.705 aF 0.705 tS 0.000 xCG 0.595 xF 0.371 xR 1.131 xT 4.965 xLift 0.595 | lin 1.8335 1g 0.94 cm park -0.17 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch stearman                aF0 0.705 aF 0.705 tS 0.000 xCG 0.595 xF 0.371 xR 1.131 xT 4.965 xLift 0.595 | lin 1.8335 1g 0.94 cm park -0.17 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch camel                   aF0 0.882 aF 0.882 tS 0.000 xCG 0.505 xF 0.424 xR 1.109 xT 4.628 xLift 0.505 | lin 2.2427 1g 1.13 cm park 0.00 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch camel                   aF0 0.882 aF 0.800 tS -0.014 xCG 0.505 xF 0.424 xR 1.109 xT 4.628 xLift 0.505 | lin 2.2722 1g 1.12 cm park 0.00 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch pittsAlike              aF0 0.728 aF 0.728 tS 0.000 xCG 0.508 xF 0.352 xR 0.927 xT 3.942 xLift 0.508 | lin 2.0391 1g 1.13 cm park -0.11 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch pittsAlike              aF0 0.728 aF 0.728 tS 0.000 xCG 0.508 xF 0.352 xR 0.927 xT 3.942 xLift 0.508 | lin 2.0391 1g 1.13 cm park -0.11 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch sesqui                  aF0 0.723 aF 0.723 tS 0.000 xCG 0.940 xF 0.757 xR 1.415 xT 5.094 xLift 0.940 | lin 1.8730 1g 2.46 cm park -0.31 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch sesqui                  aF0 0.723 aF 0.723 tS 0.000 xCG 0.940 xF 0.757 xR 1.415 xT 5.094 xLift 0.940 | lin 1.8730 1g 2.46 cm park -0.31 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch jodel                   aF0 0.776 aF 0.776 tS 0.000 xCG 0.460 xF 0.258 xR 1.158 xT 3.940 xLift 0.460 | lin 1.8000 1g 5.69 cm park -1.06 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch jodel                   aF0 0.776 aF 0.776 tS 0.000 xCG 0.460 xF 0.258 xR 1.158 xT 3.940 xLift 0.460 | lin 1.8000 1g 5.69 cm park -1.06 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch c172                    aF0 0.701 aF 0.701 tS 0.000 xCG 0.683 xF 0.439 xR 1.254 xT 5.444 xLift 0.683 | lin 1.7814 1g 4.47 cm park -0.93 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch c172                    aF0 0.701 aF 0.701 tS 0.000 xCG 0.683 xF 0.439 xR 1.254 xT 5.444 xLift 0.683 | lin 1.7814 1g 4.47 cm park -0.93 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch chinook                 aF0 0.499 aF 0.499 tS 0.000 xCG 1.779 xF 1.476 xR 2.081 xT 4.539 xLift 1.779 | lin 1.8592 1g 5.92 cm park -0.84 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch chinook                 aF0 0.499 aF 0.499 tS 0.000 xCG 1.779 xF 1.476 xR 2.081 xT 4.539 xLift 1.779 | lin 1.8592 1g 5.92 cm park -0.84 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch caravan                 aF0 0.753 aF 0.753 tS 0.000 xCG 0.754 xF 0.520 xR 1.470 xT 6.119 xLift 0.754 | lin 1.8663 1g 4.01 cm park -0.31 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch caravan                 aF0 0.753 aF 0.753 tS 0.000 xCG 0.754 xF 0.520 xR 1.470 xT 6.119 xLift 0.754 | lin 1.8663 1g 4.01 cm park -0.31 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch rv                      aF0 0.863 aF 0.863 tS 0.000 xCG 0.727 xF 0.620 xR 1.395 xT 5.274 xLift 0.727 | lin 1.8644 1g 6.03 cm park -0.73 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch rv                      aF0 0.863 aF 0.800 tS -0.011 xCG 0.727 xF 0.620 xR 1.395 xT 5.274 xLift 0.727 | lin 1.8657 1g 6.09 cm park -0.73 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch savannah                aF0 0.660 aF 0.660 tS 0.000 xCG 0.867 xF 0.620 xR 1.345 xT 5.004 xLift 0.867 | lin 1.7238 1g 1.57 cm park -0.39 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch savannah                aF0 0.660 aF 0.660 tS 0.000 xCG 0.867 xF 0.620 xR 1.345 xT 5.004 xLift 0.867 | lin 1.7238 1g 1.57 cm park -0.39 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch ul1                     aF0 0.743 aF 0.743 tS 0.000 xCG 0.807 xF 0.620 xR 1.345 xT 5.004 xLift 0.807 | lin 1.7223 1g 1.41 cm park -0.38 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch ul1                     aF0 0.743 aF 0.743 tS 0.000 xCG 0.807 xF 0.620 xR 1.345 xT 5.004 xLift 0.807 | lin 1.7223 1g 1.41 cm park -0.38 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch floatplane              aF0 0.631 aF 0.631 tS 0.000 xCG 1.074 xF 0.798 xR 1.548 xT 5.317 xLift 1.074 | lin 1.6005 1g 2.79 cm park -1.13 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch floatplane              aF0 0.631 aF 0.631 tS 0.000 xCG 1.074 xF 0.798 xR 1.548 xT 5.317 xLift 1.074 | lin 1.6005 1g 2.79 cm park -1.13 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch pusherPod               aF0 0.589 aF 0.589 tS 0.000 xCG 1.155 xF 0.857 xR 1.582 xT 5.241 xLift 1.155 | lin 1.8003 1g 1.56 cm park -0.32 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch pusherPod               aF0 0.589 aF 0.589 tS 0.000 xCG 1.155 xF 0.857 xR 1.582 xT 5.241 xLift 1.155 | lin 1.8003 1g 1.56 cm park -0.32 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch motorglider             aF0 1.000 aF 1.000 tS 0.000 xCG 0.807 xF 0.920 xR 1.495 xT 4.494 xLift 0.920 | lin 1.8242 1g 18.28 cm park -2.94 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch motorglider             aF0 1.000 aF 0.800 tS -0.066 xCG 0.807 xF 0.920 xR 1.495 xT 4.494 xLift 0.807 | lin 1.8362 1g 19.58 cm park -2.94 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch radial                  aF0 0.916 aF 0.916 tS 0.000 xCG 0.688 xF 0.620 xR 1.420 xT 5.409 xLift 0.688 | lin 1.8372 1g 7.21 cm park -1.07 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch radial                  aF0 0.916 aF 0.800 tS -0.020 xCG 0.688 xF 0.620 xR 1.420 xT 5.409 xLift 0.688 | lin 1.8402 1g 7.35 cm park -1.07 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch etrainer                aF0 1.000 aF 1.000 tS 0.000 xCG 0.741 xF 0.920 xR 1.620 xT 5.169 xLift 0.920 | lin 1.8587 1g 5.97 cm park -0.73 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch etrainer                aF0 1.000 aF 0.800 tS -0.078 xCG 0.741 xF 0.920 xR 1.620 xT 5.169 xLift 0.741 | lin 1.8681 1g 6.49 cm park -0.73 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch ttail                   aF0 0.941 aF 0.941 tS 0.000 xCG 0.667 xF 0.620 xR 1.420 xT 5.409 xLift 0.667 | lin 1.8489 1g 7.17 cm park -0.98 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch ttail                   aF0 0.941 aF 0.800 tS -0.024 xCG 0.667 xF 0.620 xR 1.420 xT 5.409 xLift 0.667 | lin 1.8525 1g 7.34 cm park -0.98 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch vtail                   aF0 0.925 aF 0.925 tS 0.000 xCG 0.680 xF 0.620 xR 1.420 xT 5.409 xLift 0.680 | lin 1.8372 1g 7.07 cm park -1.04 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch vtail                   aF0 0.925 aF 0.800 tS -0.022 xCG 0.680 xF 0.620 xR 1.420 xT 5.409 xLift 0.680 | lin 1.8405 1g 7.21 cm park -1.04 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch mw5                     aF0 0.598 aF 0.598 tS 0.000 xCG 1.035 xF 0.744 xR 1.469 xT 5.128 xLift 1.035 | lin 1.7264 1g 2.15 cm park -0.59 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch mw5                     aF0 0.598 aF 0.598 tS 0.000 xCG 1.035 xF 0.744 xR 1.469 xT 5.128 xLift 1.035 | lin 1.7264 1g 2.15 cm park -0.59 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch archaeopteryx           aF0 0.182 aF 0.182 tS 0.000 xCG 0.841 xF 0.355 xR 0.950 xT 4.037 xLift 0.841 | lin 2.1778 1g 292.57 cm park -204.41 cm | yield members 87 steps 71165 setMax 0.0302
+  V1: AFLOOR arch archaeopteryx           aF0 0.182 aF 0.182 tS 0.000 xCG 0.841 xF 0.355 xR 0.950 xT 4.037 xLift 0.841 | lin 2.1778 1g 292.57 cm park -204.41 cm | yield members 87 steps 71165 setMax 0.0302
+  V0: AFLOOR arch ls4                     aF0 1.000 aF 1.000 tS 0.000 xCG 1.365 xF 1.660 xR 2.110 xT 4.559 xLift 1.660 | lin 1.8370 1g 45.28 cm park -6.56 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch ls4                     aF0 1.000 aF 0.800 tS -0.137 xCG 1.365 xF 1.660 xR 2.110 xT 4.559 xLift 1.365 | lin 0.6298 1g 53.24 cm park -6.56 cm | yield members 2 steps 2 setMax 0.0000
+  V0: AFLOOR arch da62                    aF0 0.689 aF 0.689 tS 0.000 xCG 1.132 xF 0.891 xR 1.666 xT 5.545 xLift 1.132 | lin 1.7007 1g 14.98 cm park -4.52 cm | yield members 6 steps 9237 setMax 0.0078
+  V1: AFLOOR arch da62                    aF0 0.689 aF 0.689 tS 0.000 xCG 1.132 xF 0.891 xR 1.666 xT 5.545 xLift 1.132 | lin 1.7007 1g 14.98 cm park -4.52 cm | yield members 6 steps 9237 setMax 0.0078
+  V0: AFLOOR arch twinBush                aF0 0.524 aF 0.524 tS 0.000 xCG 1.175 xF 0.711 xR 1.686 xT 6.445 xLift 1.175 | lin 1.5456 1g 5.54 cm park -2.52 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch twinBush                aF0 0.524 aF 0.524 tS 0.000 xCG 1.175 xF 0.711 xR 1.686 xT 6.445 xLift 1.175 | lin 1.5456 1g 5.54 cm park -2.52 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch skymaster               aF0 1.000 aF 1.000 tS 0.000 xCG 1.158 xF 1.166 xR 1.966 xT 5.539 xLift 1.166 | lin 4.1344 1g 2.72 cm park -0.48 cm | yield members 4 steps 173 setMax 0.0014
+  V1: AFLOOR arch skymaster               aF0 1.000 aF 0.800 tS -0.040 xCG 1.158 xF 1.166 xR 1.966 xT 5.539 xLift 1.158 | lin 2.4209 1g 2.90 cm park -0.48 cm | yield members 2 steps 597 setMax 0.0026
+  V0: AFLOOR arch p38                     aF0 0.596 aF 0.596 tS 0.000 xCG 1.023 xF 0.710 xR 1.485 xT 4.837 xLift 1.023 | lin 1.6825 1g 7.46 cm park -2.38 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch p38                     aF0 0.596 aF 0.596 tS 0.000 xCG 1.023 xF 0.710 xR 1.485 xT 4.837 xLift 1.023 | lin 1.6825 1g 7.46 cm park -2.38 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch pushPull                aF0 1.000 aF 1.000 tS 0.000 xCG 1.076 xF 1.121 xR 1.921 xT 5.910 xLift 1.121 | lin 4.3929 1g 2.78 cm park -0.44 cm | yield members 6 steps 355 setMax 0.0027
+  V1: AFLOOR arch pushPull                aF0 1.000 aF 0.800 tS -0.044 xCG 1.076 xF 1.121 xR 1.921 xT 5.910 xLift 1.076 | lin 1.8759 1g 2.90 cm park -0.44 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch trimotor                aF0 0.871 aF 0.871 tS 0.000 xCG 0.840 xF 0.737 xR 1.537 xT 5.526 xLift 0.840 | lin 1.7257 1g 7.33 cm park -1.97 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch trimotor                aF0 0.871 aF 0.800 tS -0.012 xCG 0.840 xF 0.737 xR 1.537 xT 5.526 xLift 0.840 | lin 1.7288 1g 7.42 cm park -1.97 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch fourEngine              aF0 0.777 aF 0.777 tS 0.000 xCG 1.000 xF 0.822 xR 1.622 xT 5.611 xLift 1.000 | lin 1.5602 1g 7.31 cm park -3.23 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch fourEngine              aF0 0.777 aF 0.777 tS 0.000 xCG 1.000 xF 0.822 xR 1.622 xT 5.611 xLift 1.000 | lin 1.5602 1g 7.31 cm park -3.23 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch beaver                  aF0 1.000 aF 1.000 tS 0.000 xCG 0.477 xF 0.620 xR 1.415 xT 5.382 xLift 0.620 | lin 1.8522 1g 4.45 cm park -0.53 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch beaver                  aF0 1.000 aF 0.800 tS -0.066 xCG 0.477 xF 0.620 xR 1.415 xT 5.382 xLift 0.477 | lin 1.8637 1g 4.80 cm park -0.53 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR stock                        aF0 0.847 aF 0.847 tS 0.000 xCG 0.742 xF 0.620 xR 1.420 xT 5.409 xLift 0.742 | lin 1.7760 1g 1.65 cm park -0.36 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR stock                        aF0 0.847 aF 0.800 tS -0.008 xCG 0.742 xF 0.620 xR 1.420 xT 5.409 xLift 0.742 | lin 1.7760 1g 1.65 cm park -0.36 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR T-RUEX, carry-through out    aF0 0.756 aF 0.756 tS 0.000 xCG 1.090 xF 0.891 xR 1.706 xT 5.602 xLift 1.090 | lin 1.2020 1g 93.43 cm park -31.65 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR T-RUEX, carry-through out    aF0 0.756 aF 0.756 tS 0.000 xCG 1.090 xF 0.891 xR 1.706 xT 5.602 xLift 1.090 | lin 1.2020 1g 93.43 cm park -31.65 cm | yield members 0 steps 0 setMax 0.0000
+== P1 (b): pushPull, skymaster, c172 across V0..V3
+  V0: AFLOOR T-RUEX, carry-through out    aF0 0.756 aF 0.756 tS 0.000 xCG 1.090 xF 0.891 xR 1.706 xT 5.602 xLift 1.090 | lin 1.2020 1g 93.43 cm park -31.65 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR T-RUEX, carry-through out    aF0 0.756 aF 0.756 tS 0.000 xCG 1.090 xF 0.891 xR 1.706 xT 5.602 xLift 1.090 | lin 1.2020 1g 93.43 cm park -31.65 cm | yield members 0 steps 0 setMax 0.0000
+  V2: AFLOOR T-RUEX, carry-through out    aF0 0.756 aF 0.756 tS 0.000 xCG 1.090 xF 0.891 xR 1.706 xT 5.602 xLift 1.090 | lin 1.2020 1g 93.43 cm park -31.65 cm | yield members 0 steps 0 setMax 0.0000
+  V3: AFLOOR T-RUEX, carry-through out    aF0 0.756 aF 0.700 tS -0.010 xCG 1.090 xF 0.891 xR 1.706 xT 5.602 xLift 1.090 | lin 1.2026 1g 93.73 cm park -31.65 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch c172                    aF0 0.701 aF 0.701 tS 0.000 xCG 0.683 xF 0.439 xR 1.254 xT 5.444 xLift 0.683 | lin 1.7814 1g 4.47 cm park -0.93 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch c172                    aF0 0.701 aF 0.701 tS 0.000 xCG 0.683 xF 0.439 xR 1.254 xT 5.444 xLift 0.683 | lin 1.7814 1g 4.47 cm park -0.93 cm | yield members 0 steps 0 setMax 0.0000
+  V2: AFLOOR arch c172                    aF0 0.701 aF 0.701 tS 0.000 xCG 0.683 xF 0.439 xR 1.254 xT 5.444 xLift 0.683 | lin 1.7814 1g 4.47 cm park -0.93 cm | yield members 0 steps 0 setMax 0.0000
+  V3: AFLOOR arch c172                    aF0 0.701 aF 0.700 tS -0.000 xCG 0.683 xF 0.439 xR 1.254 xT 5.444 xLift 0.683 | lin 1.7815 1g 4.47 cm park -0.93 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch pushPull                aF0 1.000 aF 1.000 tS 0.000 xCG 1.076 xF 1.121 xR 1.921 xT 5.910 xLift 1.121 | lin 4.3929 1g 2.78 cm park -0.44 cm | yield members 6 steps 355 setMax 0.0027
+  V1: AFLOOR arch pushPull                aF0 1.000 aF 0.800 tS -0.044 xCG 1.076 xF 1.121 xR 1.921 xT 5.910 xLift 1.076 | lin 1.8759 1g 2.90 cm park -0.44 cm | yield members 0 steps 0 setMax 0.0000
+  V2: AFLOOR arch pushPull                aF0 1.000 aF 0.800 tS 0.000 xCG 1.076 xF 1.121 xR 1.921 xT 5.910 xLift 1.281 | lin 1.8664 1g 2.78 cm park -0.44 cm | yield members 0 steps 0 setMax 0.0000
+  V3: AFLOOR arch pushPull                aF0 1.000 aF 0.700 tS -0.063 xCG 1.076 xF 1.121 xR 1.921 xT 5.910 xLift 1.076 | lin 1.8553 1g 2.96 cm park -0.44 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch skymaster               aF0 1.000 aF 1.000 tS 0.000 xCG 1.158 xF 1.166 xR 1.966 xT 5.539 xLift 1.166 | lin 4.1344 1g 2.72 cm park -0.48 cm | yield members 4 steps 173 setMax 0.0014
+  V1: AFLOOR arch skymaster               aF0 1.000 aF 0.800 tS -0.040 xCG 1.158 xF 1.166 xR 1.966 xT 5.539 xLift 1.158 | lin 2.4209 1g 2.90 cm park -0.48 cm | yield members 2 steps 597 setMax 0.0026
+  V2: AFLOOR arch skymaster               aF0 1.000 aF 0.800 tS 0.000 xCG 1.158 xF 1.166 xR 1.966 xT 5.539 xLift 1.326 | lin 1.8478 1g 2.80 cm park -0.48 cm | yield members 0 steps 0 setMax 0.0000
+  V3: AFLOOR arch skymaster               aF0 1.000 aF 0.700 tS -0.060 xCG 1.158 xF 1.166 xR 1.966 xT 5.539 xLift 1.158 | lin 1.8418 1g 3.00 cm park -0.48 cm | yield members 0 steps 0 setMax 0.0000
+== P1 (c): each variant's tail (FAIL / KNOWN / RED lines and the GATE line), word for word
+  -- V0
+  GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+    KNOWN Super Petrel: 1 g - park 1.80 % of the semispan within the braced band (<= 1 %)  [baseline 1.790]
+    KNOWN arch tigermoth: linear: (2 g - park) / (1 g - park) 2.32 in [1.6, 2.3]  [baseline 2.321]
+    KNOWN arch pittsAlike: finite and settled (the tip's spread over the last second 3.2 mm)  [baseline 0.004]
+    FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+    KNOWN arch motorglider: 1 g - park 2.81 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.813]
+    KNOWN arch archaeopteryx: finite and settled (the tip's spread over the last second 400.8 mm)  [baseline 1.208]
+    KNOWN arch archaeopteryx: 1 g - park 45.01 % of the semispan within the cantilever band (<= 2 %)  [baseline 43.770]
+    KNOWN arch archaeopteryx: parked -31.45 % off the jig within half the band (1.00 %)  [baseline 31.568]
+    KNOWN arch ls4: finite and settled (the tip's spread over the last second 63.3 mm)  [baseline 0.063]
+    KNOWN arch ls4: 1 g - park 6.04 % of the semispan within the sailplane band (<= 6 %)  [baseline 6.038]
+    KNOWN arch da62: finite and settled (the tip's spread over the last second 14.0 mm)  [baseline 0.014]
+    KNOWN arch da62: 1 g - park 2.14 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.134]
+    KNOWN arch twinBush: linear: (2 g - park) / (1 g - park) 1.55 in [1.6, 2.3]  [baseline 1.542]
+    FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+    FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+    KNOWN arch trimotor: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.338]
+    KNOWN arch fourEngine: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.356]
+    KNOWN arch fourEngine: parked -0.59 % off the jig within half the band (0.50 %)  [baseline 0.622]
+    KNOWN arch fourEngine: linear: (2 g - park) / (1 g - park) 1.56 in [1.6, 2.3]  [baseline 1.542]
+  GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+    RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+    RED arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+    RED arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+  GATE WINGFLEX: FAIL (3)
+  -- V1
+  GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+    KNOWN Super Petrel: 1 g - park 1.81 % of the semispan within the braced band (<= 1 %)  [baseline 1.790]
+    KNOWN arch tigermoth: linear: (2 g - park) / (1 g - park) 2.32 in [1.6, 2.3]  [baseline 2.321]
+    KNOWN arch pittsAlike: finite and settled (the tip's spread over the last second 3.2 mm)  [baseline 0.004]
+    FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+    FAIL arch motorglider: 1 g - park 3.01 % of the semispan within the cantilever band (<= 2 %)  [WORSE than the baseline 2.813]
+    KNOWN arch archaeopteryx: finite and settled (the tip's spread over the last second 400.8 mm)  [baseline 1.208]
+    KNOWN arch archaeopteryx: 1 g - park 45.01 % of the semispan within the cantilever band (<= 2 %)  [baseline 43.770]
+    KNOWN arch archaeopteryx: parked -31.45 % off the jig within half the band (1.00 %)  [baseline 31.568]
+    FAIL arch ls4: finite and settled (the tip's spread over the last second 550.9 mm)  [WORSE than the baseline 0.063]
+    FAIL arch ls4: 1 g - park 7.10 % of the semispan within the sailplane band (<= 6 %)  [WORSE than the baseline 6.038]
+    FAIL arch ls4: linear: (2 g - park) / (1 g - park) 0.63 in [1.6, 2.3]  [WORSE than the baseline 2.695]
+    KNOWN arch da62: finite and settled (the tip's spread over the last second 14.0 mm)  [baseline 0.014]
+    KNOWN arch da62: 1 g - park 2.14 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.134]
+    KNOWN arch twinBush: linear: (2 g - park) / (1 g - park) 1.55 in [1.6, 2.3]  [baseline 1.542]
+    KNOWN arch skymaster: linear: (2 g - park) / (1 g - park) 2.42 in [1.6, 2.3]  [baseline 2.827]
+    KNOWN arch trimotor: 1 g - park 1.35 % of the semispan within the braced band (<= 1 %)  [baseline 1.338]
+    KNOWN arch fourEngine: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.356]
+    KNOWN arch fourEngine: parked -0.59 % off the jig within half the band (0.50 %)  [baseline 0.622]
+    KNOWN arch fourEngine: linear: (2 g - park) / (1 g - park) 1.56 in [1.6, 2.3]  [baseline 1.542]
+  GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+    RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+    RED arch motorglider: 1 g - park 3.01 % of the semispan within the cantilever band (<= 2 %)  [WORSE than the baseline 2.813]
+    RED arch ls4: finite and settled (the tip's spread over the last second 550.9 mm)  [WORSE than the baseline 0.063]
+    RED arch ls4: 1 g - park 7.10 % of the semispan within the sailplane band (<= 6 %)  [WORSE than the baseline 6.038]
+    RED arch ls4: linear: (2 g - park) / (1 g - park) 0.63 in [1.6, 2.3]  [WORSE than the baseline 2.695]
+  GATE WINGFLEX: FAIL (5)
+  -- V2
+  GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  GATE WINGFLEX: PASS
+  -- V3
+  GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  GATE WINGFLEX: PASS
+== P0 (a): V0=V1 byte-identical AFLOOR line on 22 of 40 cards; differ: Cub, Jodel, Cessna floats, Super Petrel, arch cub, arch camel, arch rv, arch motorglider, arch radial, arch etrainer, arch ttail, arch vtail, arch ls4, arch skymaster, arch pushPull, arch trimotor, arch beaver, stock
+  V0: AFLOOR Cub                          aF0 0.839 aF 0.839 tS 0.000 xCG 0.677 xF 0.540 xR 1.390 xT 5.067 xLift 0.677 | lin 1.8162 1g 1.37 cm park -0.23 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR Cub                          aF0 0.839 aF 0.800 tS -0.008 xCG 0.677 xF 0.540 xR 1.390 xT 5.067 xLift 0.677 | lin 1.8180 1g 1.39 cm park -0.23 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR Jodel                        aF0 0.833 aF 0.833 tS 0.000 xCG 0.408 xF 0.258 xR 1.158 xT 3.939 xLift 0.408 | lin 1.8083 1g 5.74 cm park -1.02 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR Jodel                        aF0 0.833 aF 0.800 tS -0.008 xCG 0.408 xF 0.258 xR 1.158 xT 3.939 xLift 0.408 | lin 1.8099 1g 5.79 cm park -1.02 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR metal Cessna                 aF0 0.756 aF 0.756 tS 0.000 xCG 1.090 xF 0.891 xR 1.706 xT 5.602 xLift 1.090 | lin 1.8597 1g 5.12 cm park -0.67 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR metal Cessna                 aF0 0.756 aF 0.756 tS 0.000 xCG 1.090 xF 0.891 xR 1.706 xT 5.602 xLift 1.090 | lin 1.8597 1g 5.12 cm park -0.67 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR Cessna floats                aF0 1.000 aF 1.000 tS 0.000 xCG 0.653 xF 0.671 xR 1.646 xT 5.491 xLift 0.671 | lin 1.8422 1g 3.13 cm park -0.43 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR Cessna floats                aF0 1.000 aF 0.800 tS -0.046 xCG 0.653 xF 0.671 xR 1.646 xT 5.491 xLift 0.653 | lin 1.8487 1g 3.29 cm park -0.43 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR twin floatplane              aF0 0.674 aF 0.674 tS 0.000 xCG 0.952 xF 0.708 xR 1.458 xT 4.530 xLift 0.952 | lin 1.6833 1g 1.57 cm park -0.47 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR twin floatplane              aF0 0.674 aF 0.674 tS 0.000 xCG 0.952 xF 0.708 xR 1.458 xT 4.530 xLift 0.952 | lin 1.6833 1g 1.57 cm park -0.47 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR Super Petrel                 aF0 0.823 aF 0.823 tS 0.000 xCG 1.458 xF 1.380 xR 1.819 xT 4.779 xLift 1.458 | lin 1.8269 1g 8.23 cm park -1.37 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR Super Petrel                 aF0 0.823 aF 0.800 tS -0.003 xCG 1.458 xF 1.380 xR 1.819 xT 4.779 xLift 1.458 | lin 1.8272 1g 8.25 cm park -1.37 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch cub                     aF0 0.850 aF 0.850 tS 0.000 xCG 0.667 xF 0.540 xR 1.390 xT 5.070 xLift 0.667 | lin 1.8215 1g 1.37 cm park -0.23 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch cub                     aF0 0.850 aF 0.800 tS -0.010 xCG 0.667 xF 0.540 xR 1.390 xT 5.070 xLift 0.667 | lin 1.8238 1g 1.40 cm park -0.23 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch pietenpol               aF0 0.731 aF 0.731 tS 0.000 xCG 0.824 xF 0.620 xR 1.380 xT 5.193 xLift 0.824 | lin 1.6964 1g 1.34 cm park -0.36 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch pietenpol               aF0 0.731 aF 0.731 tS 0.000 xCG 0.824 xF 0.620 xR 1.380 xT 5.193 xLift 0.824 | lin 1.6964 1g 1.34 cm park -0.36 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch tigermoth               aF0 0.625 aF 0.625 tS 0.000 xCG 0.764 xF 0.507 xR 1.192 xT 4.718 xLift 0.764 | lin 2.3208 1g 1.10 cm park -0.04 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch tigermoth               aF0 0.625 aF 0.625 tS 0.000 xCG 0.764 xF 0.507 xR 1.192 xT 4.718 xLift 0.764 | lin 2.3208 1g 1.10 cm park -0.04 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch stearman                aF0 0.705 aF 0.705 tS 0.000 xCG 0.595 xF 0.371 xR 1.131 xT 4.965 xLift 0.595 | lin 1.8335 1g 0.94 cm park -0.17 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch stearman                aF0 0.705 aF 0.705 tS 0.000 xCG 0.595 xF 0.371 xR 1.131 xT 4.965 xLift 0.595 | lin 1.8335 1g 0.94 cm park -0.17 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch camel                   aF0 0.882 aF 0.882 tS 0.000 xCG 0.505 xF 0.424 xR 1.109 xT 4.628 xLift 0.505 | lin 2.2427 1g 1.13 cm park 0.00 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch camel                   aF0 0.882 aF 0.800 tS -0.014 xCG 0.505 xF 0.424 xR 1.109 xT 4.628 xLift 0.505 | lin 2.2722 1g 1.12 cm park 0.00 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch pittsAlike              aF0 0.759 aF 0.759 tS 0.000 xCG 0.491 xF 0.352 xR 0.927 xT 3.942 xLift 0.491 | lin 2.0442 1g 1.14 cm park -0.11 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch pittsAlike              aF0 0.759 aF 0.759 tS 0.000 xCG 0.491 xF 0.352 xR 0.927 xT 3.942 xLift 0.491 | lin 2.0442 1g 1.14 cm park -0.11 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch sesqui                  aF0 0.720 aF 0.720 tS 0.000 xCG 0.942 xF 0.757 xR 1.415 xT 5.094 xLift 0.942 | lin 1.8725 1g 2.46 cm park -0.31 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch sesqui                  aF0 0.720 aF 0.720 tS 0.000 xCG 0.942 xF 0.757 xR 1.415 xT 5.094 xLift 0.942 | lin 1.8725 1g 2.46 cm park -0.31 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch jodel                   aF0 0.776 aF 0.776 tS 0.000 xCG 0.460 xF 0.258 xR 1.158 xT 3.940 xLift 0.460 | lin 1.8000 1g 5.69 cm park -1.06 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch jodel                   aF0 0.776 aF 0.776 tS 0.000 xCG 0.460 xF 0.258 xR 1.158 xT 3.940 xLift 0.460 | lin 1.8000 1g 5.69 cm park -1.06 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch c172                    aF0 0.701 aF 0.701 tS 0.000 xCG 0.683 xF 0.439 xR 1.254 xT 5.444 xLift 0.683 | lin 1.7814 1g 4.47 cm park -0.93 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch c172                    aF0 0.701 aF 0.701 tS 0.000 xCG 0.683 xF 0.439 xR 1.254 xT 5.444 xLift 0.683 | lin 1.7814 1g 4.47 cm park -0.93 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch chinook                 aF0 0.499 aF 0.499 tS 0.000 xCG 1.779 xF 1.476 xR 2.081 xT 4.539 xLift 1.779 | lin 1.8592 1g 5.92 cm park -0.84 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch chinook                 aF0 0.499 aF 0.499 tS 0.000 xCG 1.779 xF 1.476 xR 2.081 xT 4.539 xLift 1.779 | lin 1.8592 1g 5.92 cm park -0.84 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch caravan                 aF0 0.753 aF 0.753 tS 0.000 xCG 0.754 xF 0.520 xR 1.470 xT 6.119 xLift 0.754 | lin 1.8663 1g 4.01 cm park -0.31 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch caravan                 aF0 0.753 aF 0.753 tS 0.000 xCG 0.754 xF 0.520 xR 1.470 xT 6.119 xLift 0.754 | lin 1.8663 1g 4.01 cm park -0.31 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch rv                      aF0 0.895 aF 0.895 tS 0.000 xCG 0.702 xF 0.620 xR 1.395 xT 5.274 xLift 0.702 | lin 1.8670 1g 6.05 cm park -0.71 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch rv                      aF0 0.895 aF 0.800 tS -0.016 xCG 0.702 xF 0.620 xR 1.395 xT 5.274 xLift 0.702 | lin 1.8690 1g 6.14 cm park -0.71 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch savannah                aF0 0.680 aF 0.680 tS 0.000 xCG 0.852 xF 0.620 xR 1.345 xT 5.004 xLift 0.852 | lin 1.6998 1g 1.63 cm park -0.45 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch savannah                aF0 0.680 aF 0.680 tS 0.000 xCG 0.852 xF 0.620 xR 1.345 xT 5.004 xLift 0.852 | lin 1.6998 1g 1.63 cm park -0.45 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch ul1                     aF0 0.743 aF 0.743 tS 0.000 xCG 0.807 xF 0.620 xR 1.345 xT 5.004 xLift 0.807 | lin 1.7223 1g 1.41 cm park -0.38 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch ul1                     aF0 0.743 aF 0.743 tS 0.000 xCG 0.807 xF 0.620 xR 1.345 xT 5.004 xLift 0.807 | lin 1.7223 1g 1.41 cm park -0.38 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch floatplane              aF0 0.631 aF 0.631 tS 0.000 xCG 1.074 xF 0.798 xR 1.548 xT 5.317 xLift 1.074 | lin 1.6005 1g 2.79 cm park -1.13 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch floatplane              aF0 0.631 aF 0.631 tS 0.000 xCG 1.074 xF 0.798 xR 1.548 xT 5.317 xLift 1.074 | lin 1.6005 1g 2.79 cm park -1.13 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch pusherPod               aF0 0.589 aF 0.589 tS 0.000 xCG 1.155 xF 0.857 xR 1.582 xT 5.241 xLift 1.155 | lin 1.8003 1g 1.56 cm park -0.32 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch pusherPod               aF0 0.589 aF 0.589 tS 0.000 xCG 1.155 xF 0.857 xR 1.582 xT 5.241 xLift 1.155 | lin 1.8003 1g 1.56 cm park -0.32 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch motorglider             aF0 1.000 aF 1.000 tS 0.000 xCG 0.807 xF 0.920 xR 1.495 xT 4.494 xLift 0.920 | lin 1.8242 1g 18.28 cm park -2.94 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch motorglider             aF0 1.000 aF 0.800 tS -0.066 xCG 0.807 xF 0.920 xR 1.495 xT 4.494 xLift 0.807 | lin 1.8362 1g 19.58 cm park -2.94 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch radial                  aF0 0.874 aF 0.874 tS 0.000 xCG 0.721 xF 0.620 xR 1.420 xT 5.409 xLift 0.721 | lin 1.8305 1g 7.19 cm park -1.08 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch radial                  aF0 0.874 aF 0.800 tS -0.013 xCG 0.721 xF 0.620 xR 1.420 xT 5.409 xLift 0.721 | lin 1.8326 1g 7.28 cm park -1.08 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch etrainer                aF0 1.000 aF 1.000 tS 0.000 xCG 0.741 xF 0.920 xR 1.620 xT 5.169 xLift 0.920 | lin 1.8587 1g 5.97 cm park -0.73 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch etrainer                aF0 1.000 aF 0.800 tS -0.078 xCG 0.741 xF 0.920 xR 1.620 xT 5.169 xLift 0.741 | lin 1.8681 1g 6.49 cm park -0.73 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch ttail                   aF0 0.971 aF 0.971 tS 0.000 xCG 0.643 xF 0.620 xR 1.420 xT 5.409 xLift 0.643 | lin 1.8493 1g 7.23 cm park -0.98 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch ttail                   aF0 0.971 aF 0.800 tS -0.030 xCG 0.643 xF 0.620 xR 1.420 xT 5.409 xLift 0.643 | lin 1.8535 1g 7.44 cm park -0.98 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch vtail                   aF0 0.955 aF 0.955 tS 0.000 xCG 0.656 xF 0.620 xR 1.420 xT 5.409 xLift 0.656 | lin 1.8443 1g 7.07 cm park -1.00 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch vtail                   aF0 0.955 aF 0.800 tS -0.027 xCG 0.656 xF 0.620 xR 1.420 xT 5.409 xLift 0.656 | lin 1.8483 1g 7.25 cm park -1.00 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch mw5                     aF0 0.598 aF 0.598 tS 0.000 xCG 1.035 xF 0.744 xR 1.469 xT 5.128 xLift 1.035 | lin 1.7264 1g 2.15 cm park -0.59 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch mw5                     aF0 0.598 aF 0.598 tS 0.000 xCG 1.035 xF 0.744 xR 1.469 xT 5.128 xLift 1.035 | lin 1.7264 1g 2.15 cm park -0.59 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch archaeopteryx           aF0 0.182 aF 0.182 tS 0.000 xCG 0.841 xF 0.355 xR 0.950 xT 4.037 xLift 0.841 | lin 2.1778 1g 292.57 cm park -204.41 cm | yield members 87 steps 71165 setMax 0.0302
+  V1: AFLOOR arch archaeopteryx           aF0 0.182 aF 0.182 tS 0.000 xCG 0.841 xF 0.355 xR 0.950 xT 4.037 xLift 0.841 | lin 2.1778 1g 292.57 cm park -204.41 cm | yield members 87 steps 71165 setMax 0.0302
+  V0: AFLOOR arch ls4                     aF0 1.000 aF 1.000 tS 0.000 xCG 1.365 xF 1.660 xR 2.110 xT 4.559 xLift 1.660 | lin 1.8370 1g 45.28 cm park -6.56 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch ls4                     aF0 1.000 aF 0.800 tS -0.137 xCG 1.365 xF 1.660 xR 2.110 xT 4.559 xLift 1.365 | lin 0.6298 1g 53.24 cm park -6.56 cm | yield members 2 steps 2 setMax 0.0000
+  V0: AFLOOR arch da62                    aF0 0.708 aF 0.708 tS 0.000 xCG 1.155 xF 0.929 xR 1.704 xT 5.583 xLift 1.155 | lin 1.8379 1g 14.94 cm park -4.54 cm | yield members 7 steps 18492 setMax 0.0184
+  V1: AFLOOR arch da62                    aF0 0.708 aF 0.708 tS 0.000 xCG 1.155 xF 0.929 xR 1.704 xT 5.583 xLift 1.155 | lin 1.8379 1g 14.94 cm park -4.54 cm | yield members 7 steps 18492 setMax 0.0184
+  V0: AFLOOR arch twinBush                aF0 0.545 aF 0.545 tS 0.000 xCG 1.175 xF 0.731 xR 1.706 xT 6.465 xLift 1.175 | lin 1.5424 1g 5.59 cm park -2.56 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch twinBush                aF0 0.545 aF 0.545 tS 0.000 xCG 1.175 xF 0.731 xR 1.706 xT 6.465 xLift 1.175 | lin 1.5424 1g 5.59 cm park -2.56 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch skymaster               aF0 1.000 aF 1.000 tS 0.000 xCG 1.141 xF 1.171 xR 1.971 xT 5.544 xLift 1.171 | lin 2.8272 1g 2.75 cm park -0.48 cm | yield members 4 steps 668 setMax 0.0054
+  V1: AFLOOR arch skymaster               aF0 1.000 aF 0.800 tS -0.045 xCG 1.141 xF 1.171 xR 1.971 xT 5.544 xLift 1.141 | lin 1.8417 1g 2.95 cm park -0.48 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch p38                     aF0 0.606 aF 0.606 tS 0.000 xCG 1.024 xF 0.718 xR 1.493 xT 4.845 xLift 1.024 | lin 1.6786 1g 7.48 cm park -2.41 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch p38                     aF0 0.606 aF 0.606 tS 0.000 xCG 1.024 xF 0.718 xR 1.493 xT 4.845 xLift 1.024 | lin 1.6786 1g 7.48 cm park -2.41 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch pushPull                aF0 1.000 aF 1.000 tS 0.000 xCG 1.063 xF 1.127 xR 1.927 xT 5.916 xLift 1.127 | lin 2.2963 1g 2.70 cm park -0.43 cm | yield members 4 steps 1202 setMax 0.0060
+  V1: AFLOOR arch pushPull                aF0 1.000 aF 0.800 tS -0.048 xCG 1.063 xF 1.127 xR 1.927 xT 5.916 xLift 1.063 | lin 1.8640 1g 2.87 cm park -0.43 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch trimotor                aF0 0.878 aF 0.878 tS 0.000 xCG 0.831 xF 0.734 xR 1.534 xT 5.523 xLift 0.831 | lin 1.7227 1g 7.36 cm park -1.99 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch trimotor                aF0 0.878 aF 0.800 tS -0.013 xCG 0.831 xF 0.734 xR 1.534 xT 5.523 xLift 0.831 | lin 1.7260 1g 7.45 cm park -1.99 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch fourEngine              aF0 0.780 aF 0.780 tS 0.000 xCG 0.998 xF 0.822 xR 1.622 xT 5.611 xLift 0.998 | lin 1.5415 1g 7.46 cm park -3.42 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch fourEngine              aF0 0.780 aF 0.780 tS 0.000 xCG 0.998 xF 0.822 xR 1.622 xT 5.611 xLift 0.998 | lin 1.5415 1g 7.46 cm park -3.42 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch beaver                  aF0 1.000 aF 1.000 tS 0.000 xCG 0.477 xF 0.620 xR 1.415 xT 5.382 xLift 0.620 | lin 1.8522 1g 4.45 cm park -0.53 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch beaver                  aF0 1.000 aF 0.800 tS -0.066 xCG 0.477 xF 0.620 xR 1.415 xT 5.382 xLift 0.477 | lin 1.8637 1g 4.80 cm park -0.53 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR stock                        aF0 0.847 aF 0.847 tS 0.000 xCG 0.742 xF 0.620 xR 1.420 xT 5.409 xLift 0.742 | lin 1.7760 1g 1.65 cm park -0.36 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR stock                        aF0 0.847 aF 0.800 tS -0.008 xCG 0.742 xF 0.620 xR 1.420 xT 5.409 xLift 0.742 | lin 1.7760 1g 1.65 cm park -0.36 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR T-RUEX, carry-through out    aF0 0.756 aF 0.756 tS 0.000 xCG 1.090 xF 0.891 xR 1.706 xT 5.602 xLift 1.090 | lin 1.2020 1g 93.43 cm park -31.65 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR T-RUEX, carry-through out    aF0 0.756 aF 0.756 tS 0.000 xCG 1.090 xF 0.891 xR 1.706 xT 5.602 xLift 1.090 | lin 1.2020 1g 93.43 cm park -31.65 cm | yield members 0 steps 0 setMax 0.0000
+== P0 (b): pushPull, skymaster, c172 across V0..V3
+  V0: AFLOOR T-RUEX, carry-through out    aF0 0.756 aF 0.756 tS 0.000 xCG 1.090 xF 0.891 xR 1.706 xT 5.602 xLift 1.090 | lin 1.2020 1g 93.43 cm park -31.65 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR T-RUEX, carry-through out    aF0 0.756 aF 0.756 tS 0.000 xCG 1.090 xF 0.891 xR 1.706 xT 5.602 xLift 1.090 | lin 1.2020 1g 93.43 cm park -31.65 cm | yield members 0 steps 0 setMax 0.0000
+  V2: AFLOOR T-RUEX, carry-through out    aF0 0.756 aF 0.756 tS 0.000 xCG 1.090 xF 0.891 xR 1.706 xT 5.602 xLift 1.090 | lin 1.2020 1g 93.43 cm park -31.65 cm | yield members 0 steps 0 setMax 0.0000
+  V3: AFLOOR T-RUEX, carry-through out    aF0 0.756 aF 0.700 tS -0.010 xCG 1.090 xF 0.891 xR 1.706 xT 5.602 xLift 1.090 | lin 1.2026 1g 93.73 cm park -31.65 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch c172                    aF0 0.701 aF 0.701 tS 0.000 xCG 0.683 xF 0.439 xR 1.254 xT 5.444 xLift 0.683 | lin 1.7814 1g 4.47 cm park -0.93 cm | yield members 0 steps 0 setMax 0.0000
+  V1: AFLOOR arch c172                    aF0 0.701 aF 0.701 tS 0.000 xCG 0.683 xF 0.439 xR 1.254 xT 5.444 xLift 0.683 | lin 1.7814 1g 4.47 cm park -0.93 cm | yield members 0 steps 0 setMax 0.0000
+  V2: AFLOOR arch c172                    aF0 0.701 aF 0.701 tS 0.000 xCG 0.683 xF 0.439 xR 1.254 xT 5.444 xLift 0.683 | lin 1.7814 1g 4.47 cm park -0.93 cm | yield members 0 steps 0 setMax 0.0000
+  V3: AFLOOR arch c172                    aF0 0.701 aF 0.700 tS -0.000 xCG 0.683 xF 0.439 xR 1.254 xT 5.444 xLift 0.683 | lin 1.7815 1g 4.47 cm park -0.93 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch pushPull                aF0 1.000 aF 1.000 tS 0.000 xCG 1.063 xF 1.127 xR 1.927 xT 5.916 xLift 1.127 | lin 2.2963 1g 2.70 cm park -0.43 cm | yield members 4 steps 1202 setMax 0.0060
+  V1: AFLOOR arch pushPull                aF0 1.000 aF 0.800 tS -0.048 xCG 1.063 xF 1.127 xR 1.927 xT 5.916 xLift 1.063 | lin 1.8640 1g 2.87 cm park -0.43 cm | yield members 0 steps 0 setMax 0.0000
+  V2: AFLOOR arch pushPull                aF0 1.000 aF 0.800 tS 0.000 xCG 1.063 xF 1.127 xR 1.927 xT 5.916 xLift 1.287 | lin 1.8547 1g 2.74 cm park -0.43 cm | yield members 0 steps 0 setMax 0.0000
+  V3: AFLOOR arch pushPull                aF0 1.000 aF 0.700 tS -0.067 xCG 1.063 xF 1.127 xR 1.927 xT 5.916 xLift 1.063 | lin 1.8510 1g 2.95 cm park -0.43 cm | yield members 0 steps 0 setMax 0.0000
+  V0: AFLOOR arch skymaster               aF0 1.000 aF 1.000 tS 0.000 xCG 1.141 xF 1.171 xR 1.971 xT 5.544 xLift 1.171 | lin 2.8272 1g 2.75 cm park -0.48 cm | yield members 4 steps 668 setMax 0.0054
+  V1: AFLOOR arch skymaster               aF0 1.000 aF 0.800 tS -0.045 xCG 1.141 xF 1.171 xR 1.971 xT 5.544 xLift 1.141 | lin 1.8417 1g 2.95 cm park -0.48 cm | yield members 0 steps 0 setMax 0.0000
+  V2: AFLOOR arch skymaster               aF0 1.000 aF 0.800 tS 0.000 xCG 1.141 xF 1.171 xR 1.971 xT 5.544 xLift 1.331 | lin 1.8350 1g 2.85 cm park -0.48 cm | yield members 0 steps 0 setMax 0.0000
+  V3: AFLOOR arch skymaster               aF0 1.000 aF 0.700 tS -0.065 xCG 1.141 xF 1.171 xR 1.971 xT 5.544 xLift 1.141 | lin 1.8380 1g 3.06 cm park -0.48 cm | yield members 0 steps 0 setMax 0.0000
+== P0 (c): each variant's tail (FAIL / KNOWN / RED lines and the GATE line), word for word
+  -- V0
+  GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+    KNOWN Super Petrel: 1 g - park 1.80 % of the semispan within the braced band (<= 1 %)  [baseline 1.790]
+    KNOWN arch tigermoth: linear: (2 g - park) / (1 g - park) 2.32 in [1.6, 2.3]  [baseline 2.321]
+    KNOWN arch pittsAlike: finite and settled (the tip's spread over the last second 3.9 mm)  [baseline 0.004]
+    FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+    KNOWN arch motorglider: 1 g - park 2.81 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.813]
+    KNOWN arch archaeopteryx: finite and settled (the tip's spread over the last second 400.8 mm)  [baseline 1.208]
+    KNOWN arch archaeopteryx: 1 g - park 45.01 % of the semispan within the cantilever band (<= 2 %)  [baseline 43.770]
+    KNOWN arch archaeopteryx: parked -31.45 % off the jig within half the band (1.00 %)  [baseline 31.568]
+    KNOWN arch ls4: finite and settled (the tip's spread over the last second 63.3 mm)  [baseline 0.063]
+    KNOWN arch ls4: 1 g - park 6.04 % of the semispan within the sailplane band (<= 6 %)  [baseline 6.038]
+    KNOWN arch da62: finite and settled (the tip's spread over the last second 13.7 mm)  [baseline 0.014]
+    KNOWN arch da62: 1 g - park 2.13 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.134]
+    KNOWN arch twinBush: linear: (2 g - park) / (1 g - park) 1.54 in [1.6, 2.3]  [baseline 1.542]
+    KNOWN arch skymaster: linear: (2 g - park) / (1 g - park) 2.83 in [1.6, 2.3]  [baseline 2.827]
+    KNOWN arch trimotor: 1 g - park 1.34 % of the semispan within the braced band (<= 1 %)  [baseline 1.338]
+    KNOWN arch fourEngine: finite and settled (the tip's spread over the last second 6.2 mm)  [baseline 0.006]
+    KNOWN arch fourEngine: 1 g - park 1.36 % of the semispan within the braced band (<= 1 %)  [baseline 1.356]
+    KNOWN arch fourEngine: parked -0.62 % off the jig within half the band (0.50 %)  [baseline 0.622]
+    KNOWN arch fourEngine: linear: (2 g - park) / (1 g - park) 1.54 in [1.6, 2.3]  [baseline 1.542]
+  GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+    RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  GATE WINGFLEX: FAIL (1)
+  -- V1
+  GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+    KNOWN Super Petrel: 1 g - park 1.80 % of the semispan within the braced band (<= 1 %)  [baseline 1.790]
+    KNOWN arch tigermoth: linear: (2 g - park) / (1 g - park) 2.32 in [1.6, 2.3]  [baseline 2.321]
+    KNOWN arch pittsAlike: finite and settled (the tip's spread over the last second 3.9 mm)  [baseline 0.004]
+    FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+    FAIL arch motorglider: 1 g - park 3.01 % of the semispan within the cantilever band (<= 2 %)  [WORSE than the baseline 2.813]
+    KNOWN arch archaeopteryx: finite and settled (the tip's spread over the last second 400.8 mm)  [baseline 1.208]
+    KNOWN arch archaeopteryx: 1 g - park 45.01 % of the semispan within the cantilever band (<= 2 %)  [baseline 43.770]
+    KNOWN arch archaeopteryx: parked -31.45 % off the jig within half the band (1.00 %)  [baseline 31.568]
+    FAIL arch ls4: finite and settled (the tip's spread over the last second 550.9 mm)  [WORSE than the baseline 0.063]
+    FAIL arch ls4: 1 g - park 7.10 % of the semispan within the sailplane band (<= 6 %)  [WORSE than the baseline 6.038]
+    FAIL arch ls4: linear: (2 g - park) / (1 g - park) 0.63 in [1.6, 2.3]  [WORSE than the baseline 2.695]
+    KNOWN arch da62: finite and settled (the tip's spread over the last second 13.7 mm)  [baseline 0.014]
+    KNOWN arch da62: 1 g - park 2.13 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.134]
+    KNOWN arch twinBush: linear: (2 g - park) / (1 g - park) 1.54 in [1.6, 2.3]  [baseline 1.542]
+    KNOWN arch trimotor: 1 g - park 1.35 % of the semispan within the braced band (<= 1 %)  [baseline 1.338]
+    KNOWN arch fourEngine: finite and settled (the tip's spread over the last second 6.2 mm)  [baseline 0.006]
+    KNOWN arch fourEngine: 1 g - park 1.36 % of the semispan within the braced band (<= 1 %)  [baseline 1.356]
+    KNOWN arch fourEngine: parked -0.62 % off the jig within half the band (0.50 %)  [baseline 0.622]
+    KNOWN arch fourEngine: linear: (2 g - park) / (1 g - park) 1.54 in [1.6, 2.3]  [baseline 1.542]
+  GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+    RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+    RED arch motorglider: 1 g - park 3.01 % of the semispan within the cantilever band (<= 2 %)  [WORSE than the baseline 2.813]
+    RED arch ls4: finite and settled (the tip's spread over the last second 550.9 mm)  [WORSE than the baseline 0.063]
+    RED arch ls4: 1 g - park 7.10 % of the semispan within the sailplane band (<= 6 %)  [WORSE than the baseline 6.038]
+    RED arch ls4: linear: (2 g - park) / (1 g - park) 0.63 in [1.6, 2.3]  [WORSE than the baseline 2.695]
+  GATE WINGFLEX: FAIL (5)
+  -- V2
+  GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  GATE WINGFLEX: PASS
+  -- V3
+  GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  GATE WINGFLEX: PASS

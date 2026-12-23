@@ -1,0 +1,14 @@
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  arch c172                      braced     semi 5.50 m | park-jig -0.17 % | 1 g-park 4.5 cm = 0.81 % (band <= 1) | linearity 1.78
+  AFLOOR arch c172                    aF0 0.701 aF 0.701 tS 0.000 xCG 0.683 xF 0.439 xR 1.254 xT 5.444 xLift 0.683 | lin 1.7814 1g 4.47 cm park -0.93 cm | yield members 0 steps 0 setMax 0.0000
+  arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.8 cm = 0.51 % (band <= 1) | linearity 1.85
+  AFLOOR arch skymaster               aF0 1.000 aF 0.800 tS 0.000 xCG 1.158 xF 1.166 xR 1.966 xT 5.539 xLift 1.326 | lin 1.8478 1g 2.80 cm park -0.48 cm | yield members 0 steps 0 setMax 0.0000
+  arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.8 cm = 0.50 % (band <= 1) | linearity 1.87
+  AFLOOR arch pushPull                aF0 1.000 aF 0.800 tS 0.000 xCG 1.076 xF 1.121 xR 1.921 xT 5.910 xLift 1.281 | lin 1.8664 1g 2.78 cm park -0.44 cm | yield members 0 steps 0 setMax 0.0000
+  3 wings measured, 0 findings: 0 known, 0 red
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  3 members switched off
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+  AFLOOR T-RUEX, carry-through out    aF0 0.756 aF 0.756 tS 0.000 xCG 1.090 xF 0.891 xR 1.706 xT 5.602 xLift 1.090 | lin 1.2020 1g 93.43 cm park -31.65 cm | yield members 0 steps 0 setMax 0.0000
+  ok   SELFTEST: the planted defect is red on its band, its linearity and the lint
+GATE WINGFLEX: PASS

@@ -1,0 +1,109 @@
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  Cub                            braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  AFLOOR Cub                          aF0 0.839 aF 0.839 tS 0.000 xCG 0.677 xF 0.540 xR 1.390 xT 5.067 xLift 0.677 | lin 1.8162 1g 1.37 cm park -0.23 cm | yield members 0 steps 0 setMax 0.0000
+  Jodel                          cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.38 % (band <= 2) | linearity 1.81
+  AFLOOR Jodel                        aF0 0.833 aF 0.833 tS 0.000 xCG 0.408 xF 0.258 xR 1.158 xT 3.939 xLift 0.408 | lin 1.8083 1g 5.74 cm park -1.02 cm | yield members 0 steps 0 setMax 0.0000
+  metal Cessna                   braced     semi 5.50 m | park-jig -0.12 % | 1 g-park 5.1 cm = 0.93 % (band <= 1) | linearity 1.86
+  AFLOOR metal Cessna                 aF0 0.756 aF 0.756 tS 0.000 xCG 1.090 xF 0.891 xR 1.706 xT 5.602 xLift 1.090 | lin 1.8597 1g 5.12 cm park -0.67 cm | yield members 0 steps 0 setMax 0.0000
+  Cessna floats                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 3.1 cm = 0.57 % (band <= 1) | linearity 1.84
+  AFLOOR Cessna floats                aF0 1.000 aF 1.000 tS 0.000 xCG 0.665 xF 0.671 xR 1.646 xT 5.491 xLift 0.671 | lin 1.8396 1g 3.13 cm park -0.44 cm | yield members 0 steps 0 setMax 0.0000
+  twin floatplane                braced     semi 5.90 m | park-jig -0.08 % | 1 g-park 1.6 cm = 0.27 % (band <= 1) | linearity 1.68
+  AFLOOR twin floatplane              aF0 0.674 aF 0.674 tS 0.000 xCG 0.952 xF 0.708 xR 1.458 xT 4.530 xLift 0.952 | lin 1.6833 1g 1.57 cm park -0.47 cm | yield members 0 steps 0 setMax 0.0000
+  Super Petrel                   braced     semi 4.58 m | park-jig -0.31 % | 1 g-park 8.3 cm = 1.80 % (band <= 1) | linearity 1.82
+  AFLOOR Super Petrel                 aF0 0.837 aF 0.837 tS 0.000 xCG 1.452 xF 1.380 xR 1.819 xT 4.779 xLift 1.452 | lin 1.8227 1g 8.25 cm park -1.42 cm | yield members 0 steps 0 setMax 0.0000
+  arch cub                       braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  AFLOOR arch cub                     aF0 0.850 aF 0.850 tS 0.000 xCG 0.667 xF 0.540 xR 1.390 xT 5.070 xLift 0.667 | lin 1.8215 1g 1.37 cm park -0.23 cm | yield members 0 steps 0 setMax 0.0000
+  arch pietenpol                 braced     semi 4.40 m | park-jig -0.08 % | 1 g-park 1.3 cm = 0.30 % (band <= 1) | linearity 1.70
+  AFLOOR arch pietenpol               aF0 0.731 aF 0.731 tS 0.000 xCG 0.824 xF 0.620 xR 1.380 xT 5.193 xLift 0.824 | lin 1.6964 1g 1.34 cm park -0.36 cm | yield members 0 steps 0 setMax 0.0000
+  arch tigermoth                 braced     semi 4.47 m | park-jig -0.01 % | 1 g-park 1.1 cm = 0.25 % (band <= 1) | linearity 2.32
+  AFLOOR arch tigermoth               aF0 0.625 aF 0.625 tS 0.000 xCG 0.764 xF 0.507 xR 1.192 xT 4.718 xLift 0.764 | lin 2.3208 1g 1.10 cm park -0.04 cm | yield members 0 steps 0 setMax 0.0000
+  arch stearman                  braced     semi 4.90 m | park-jig -0.03 % | 1 g-park 0.9 cm = 0.19 % (band <= 1) | linearity 1.83
+  AFLOOR arch stearman                aF0 0.705 aF 0.705 tS 0.000 xCG 0.595 xF 0.371 xR 1.131 xT 4.965 xLift 0.595 | lin 1.8335 1g 0.94 cm park -0.17 cm | yield members 0 steps 0 setMax 0.0000
+  arch camel                     braced     semi 4.26 m | park-jig 0.00 % | 1 g-park 1.1 cm = 0.26 % (band <= 1) | linearity 2.24
+  AFLOOR arch camel                   aF0 0.882 aF 0.882 tS 0.000 xCG 0.505 xF 0.424 xR 1.109 xT 4.628 xLift 0.505 | lin 2.2427 1g 1.13 cm park 0.00 cm | yield members 0 steps 0 setMax 0.0000
+  arch pittsAlike                braced     semi 3.25 m | park-jig -0.04 % | 1 g-park 1.1 cm = 0.35 % (band <= 1) | linearity 2.04
+  AFLOOR arch pittsAlike              aF0 0.728 aF 0.728 tS 0.000 xCG 0.508 xF 0.352 xR 0.927 xT 3.942 xLift 0.508 | lin 2.0391 1g 1.13 cm park -0.11 cm | yield members 0 steps 0 setMax 0.0000
+  arch sesqui                    braced     semi 5.00 m | park-jig -0.06 % | 1 g-park 2.5 cm = 0.49 % (band <= 1) | linearity 1.87
+  AFLOOR arch sesqui                  aF0 0.723 aF 0.723 tS 0.000 xCG 0.940 xF 0.757 xR 1.415 xT 5.094 xLift 0.940 | lin 1.8730 1g 2.46 cm park -0.31 cm | yield members 0 steps 0 setMax 0.0000
+  arch jodel                     cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.37 % (band <= 2) | linearity 1.80
+  AFLOOR arch jodel                   aF0 0.776 aF 0.776 tS 0.000 xCG 0.460 xF 0.258 xR 1.158 xT 3.940 xLift 0.460 | lin 1.8000 1g 5.69 cm park -1.06 cm | yield members 0 steps 0 setMax 0.0000
+  arch c172                      braced     semi 5.50 m | park-jig -0.17 % | 1 g-park 4.5 cm = 0.81 % (band <= 1) | linearity 1.78
+  AFLOOR arch c172                    aF0 0.701 aF 0.701 tS 0.000 xCG 0.683 xF 0.439 xR 1.254 xT 5.444 xLift 0.683 | lin 1.7814 1g 4.47 cm park -0.93 cm | yield members 0 steps 0 setMax 0.0000
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  AFLOOR arch chinook                 aF0 0.499 aF 0.499 tS 0.000 xCG 1.779 xF 1.476 xR 2.081 xT 4.539 xLift 1.779 | lin 1.8592 1g 5.92 cm park -0.84 cm | yield members 0 steps 0 setMax 0.0000
+  arch caravan                   braced     semi 7.00 m | park-jig -0.04 % | 1 g-park 4.0 cm = 0.57 % (band <= 1) | linearity 1.87
+  AFLOOR arch caravan                 aF0 0.753 aF 0.753 tS 0.000 xCG 0.754 xF 0.520 xR 1.470 xT 6.119 xLift 0.754 | lin 1.8663 1g 4.01 cm park -0.31 cm | yield members 0 steps 0 setMax 0.0000
+  arch rv                        cantilever semi 4.90 m | park-jig -0.15 % | 1 g-park 6.0 cm = 1.23 % (band <= 2) | linearity 1.86
+  AFLOOR arch rv                      aF0 0.863 aF 0.863 tS 0.000 xCG 0.727 xF 0.620 xR 1.395 xT 5.274 xLift 0.727 | lin 1.8644 1g 6.03 cm park -0.73 cm | yield members 0 steps 0 setMax 0.0000
+  arch savannah                  braced     semi 4.60 m | park-jig -0.09 % | 1 g-park 1.6 cm = 0.34 % (band <= 1) | linearity 1.72
+  AFLOOR arch savannah                aF0 0.660 aF 0.660 tS 0.000 xCG 0.867 xF 0.620 xR 1.345 xT 5.004 xLift 0.867 | lin 1.7238 1g 1.57 cm park -0.39 cm | yield members 0 steps 0 setMax 0.0000
+  arch ul1                       braced     semi 4.70 m | park-jig -0.08 % | 1 g-park 1.4 cm = 0.30 % (band <= 1) | linearity 1.72
+  AFLOOR arch ul1                     aF0 0.743 aF 0.743 tS 0.000 xCG 0.807 xF 0.620 xR 1.345 xT 5.004 xLift 0.807 | lin 1.7223 1g 1.41 cm park -0.38 cm | yield members 0 steps 0 setMax 0.0000
+  arch floatplane                braced     semi 5.90 m | park-jig -0.19 % | 1 g-park 2.8 cm = 0.47 % (band <= 1) | linearity 1.60
+  AFLOOR arch floatplane              aF0 0.631 aF 0.631 tS 0.000 xCG 1.074 xF 0.798 xR 1.548 xT 5.317 xLift 1.074 | lin 1.6005 1g 2.79 cm park -1.13 cm | yield members 0 steps 0 setMax 0.0000
+  arch pusherPod                 braced     semi 4.60 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.34 % (band <= 1) | linearity 1.80
+  AFLOOR arch pusherPod               aF0 0.589 aF 0.589 tS 0.000 xCG 1.155 xF 0.857 xR 1.582 xT 5.241 xLift 1.155 | lin 1.8003 1g 1.56 cm park -0.32 cm | yield members 0 steps 0 setMax 0.0000
+  arch motorglider               cantilever semi 6.50 m | park-jig -0.45 % | 1 g-park 18.3 cm = 2.81 % (band <= 2) | linearity 1.82
+  AFLOOR arch motorglider             aF0 1.000 aF 1.000 tS 0.000 xCG 0.807 xF 0.920 xR 1.495 xT 4.494 xLift 0.920 | lin 1.8242 1g 18.28 cm park -2.94 cm | yield members 0 steps 0 setMax 0.0000
+  arch radial                    cantilever semi 5.50 m | park-jig -0.19 % | 1 g-park 7.2 cm = 1.31 % (band <= 2) | linearity 1.84
+  AFLOOR arch radial                  aF0 0.916 aF 0.916 tS 0.000 xCG 0.688 xF 0.620 xR 1.420 xT 5.409 xLift 0.688 | lin 1.8372 1g 7.21 cm park -1.07 cm | yield members 0 steps 0 setMax 0.0000
+  arch etrainer                  cantilever semi 4.50 m | park-jig -0.16 % | 1 g-park 6.0 cm = 1.33 % (band <= 2) | linearity 1.86
+  AFLOOR arch etrainer                aF0 1.000 aF 1.000 tS 0.000 xCG 0.741 xF 0.920 xR 1.620 xT 5.169 xLift 0.920 | lin 1.8587 1g 5.97 cm park -0.73 cm | yield members 0 steps 0 setMax 0.0000
+  arch ttail                     cantilever semi 5.50 m | park-jig -0.18 % | 1 g-park 7.2 cm = 1.30 % (band <= 2) | linearity 1.85
+  AFLOOR arch ttail                   aF0 0.941 aF 0.941 tS 0.000 xCG 0.667 xF 0.620 xR 1.420 xT 5.409 xLift 0.667 | lin 1.8489 1g 7.17 cm park -0.98 cm | yield members 0 steps 0 setMax 0.0000
+  arch vtail                     cantilever semi 5.50 m | park-jig -0.19 % | 1 g-park 7.1 cm = 1.28 % (band <= 2) | linearity 1.84
+  AFLOOR arch vtail                   aF0 0.925 aF 0.925 tS 0.000 xCG 0.680 xF 0.620 xR 1.420 xT 5.409 xLift 0.680 | lin 1.8372 1g 7.07 cm park -1.04 cm | yield members 0 steps 0 setMax 0.0000
+  arch mw5                       braced     semi 4.70 m | park-jig -0.13 % | 1 g-park 2.1 cm = 0.46 % (band <= 1) | linearity 1.73
+  AFLOOR arch mw5                     aF0 0.598 aF 0.598 tS 0.000 xCG 1.035 xF 0.744 xR 1.469 xT 5.128 xLift 1.035 | lin 1.7264 1g 2.15 cm park -0.59 cm | yield members 0 steps 0 setMax 0.0000
+  arch archaeopteryx             cantilever semi 6.50 m | park-jig -31.45 % | 1 g-park 292.6 cm = 45.01 % (band <= 2) | linearity 2.18
+  AFLOOR arch archaeopteryx           aF0 0.182 aF 0.182 tS 0.000 xCG 0.841 xF 0.355 xR 0.950 xT 4.037 xLift 0.841 | lin 2.1778 1g 292.57 cm park -204.41 cm | yield members 87 steps 71165 setMax 0.0302
+  arch ls4                       sailplane  semi 7.50 m | park-jig -0.88 % | 1 g-park 45.3 cm = 6.04 % (band <= 6) | linearity 1.84
+  AFLOOR arch ls4                     aF0 1.000 aF 1.000 tS 0.000 xCG 1.365 xF 1.660 xR 2.110 xT 4.559 xLift 1.660 | lin 1.8370 1g 45.28 cm park -6.56 cm | yield members 0 steps 0 setMax 0.0000
+  arch da62                      cantilever semi 7.00 m | park-jig -0.65 % | 1 g-park 15.0 cm = 2.14 % (band <= 2) | linearity 1.70
+  AFLOOR arch da62                    aF0 0.689 aF 0.689 tS 0.000 xCG 1.132 xF 0.891 xR 1.666 xT 5.545 xLift 1.132 | lin 1.7007 1g 14.98 cm park -4.52 cm | yield members 6 steps 9237 setMax 0.0078
+  arch twinBush                  braced     semi 8.00 m | park-jig -0.32 % | 1 g-park 5.5 cm = 0.69 % (band <= 1) | linearity 1.55
+  AFLOOR arch twinBush                aF0 0.524 aF 0.524 tS 0.000 xCG 1.175 xF 0.711 xR 1.686 xT 6.445 xLift 1.175 | lin 1.5456 1g 5.54 cm park -2.52 cm | yield members 0 steps 0 setMax 0.0000
+  arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 4.13
+  AFLOOR arch skymaster               aF0 1.000 aF 1.000 tS 0.000 xCG 1.158 xF 1.166 xR 1.966 xT 5.539 xLift 1.166 | lin 4.1344 1g 2.72 cm park -0.48 cm | yield members 4 steps 173 setMax 0.0014
+  arch p38                       cantilever semi 5.50 m | park-jig -0.43 % | 1 g-park 7.5 cm = 1.36 % (band <= 2) | linearity 1.68
+  AFLOOR arch p38                     aF0 0.596 aF 0.596 tS 0.000 xCG 1.023 xF 0.710 xR 1.485 xT 4.837 xLift 1.023 | lin 1.6825 1g 7.46 cm park -2.38 cm | yield members 0 steps 0 setMax 0.0000
+  arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.8 cm = 0.51 % (band <= 1) | linearity 4.39
+  AFLOOR arch pushPull                aF0 1.000 aF 1.000 tS 0.000 xCG 1.076 xF 1.121 xR 1.921 xT 5.910 xLift 1.121 | lin 4.3929 1g 2.78 cm park -0.44 cm | yield members 6 steps 355 setMax 0.0027
+  arch trimotor                  braced     semi 5.50 m | park-jig -0.36 % | 1 g-park 7.3 cm = 1.33 % (band <= 1) | linearity 1.73
+  AFLOOR arch trimotor                aF0 0.871 aF 0.871 tS 0.000 xCG 0.840 xF 0.737 xR 1.537 xT 5.526 xLift 0.840 | lin 1.7257 1g 7.33 cm park -1.97 cm | yield members 0 steps 0 setMax 0.0000
+  arch fourEngine                braced     semi 5.50 m | park-jig -0.59 % | 1 g-park 7.3 cm = 1.33 % (band <= 1) | linearity 1.56
+  AFLOOR arch fourEngine              aF0 0.777 aF 0.777 tS 0.000 xCG 1.000 xF 0.822 xR 1.622 xT 5.611 xLift 1.000 | lin 1.5602 1g 7.31 cm park -3.23 cm | yield members 0 steps 0 setMax 0.0000
+  arch beaver                    braced     semi 7.30 m | park-jig -0.07 % | 1 g-park 4.5 cm = 0.61 % (band <= 1) | linearity 1.85
+  AFLOOR arch beaver                  aF0 1.000 aF 1.000 tS 0.000 xCG 0.477 xF 0.620 xR 1.415 xT 5.382 xLift 0.620 | lin 1.8522 1g 4.45 cm park -0.53 cm | yield members 0 steps 0 setMax 0.0000
+  stock                          braced     semi 5.00 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.33 % (band <= 1) | linearity 1.78
+  AFLOOR stock                        aF0 0.847 aF 0.847 tS 0.000 xCG 0.742 xF 0.620 xR 1.420 xT 5.409 xLift 0.742 | lin 1.7760 1g 1.65 cm park -0.36 cm | yield members 0 steps 0 setMax 0.0000
+  KNOWN Super Petrel: 1 g - park 1.80 % of the semispan within the braced band (<= 1 %)  [baseline 1.790]
+  KNOWN arch tigermoth: linear: (2 g - park) / (1 g - park) 2.32 in [1.6, 2.3]  [baseline 2.321]
+  KNOWN arch pittsAlike: finite and settled (the tip's spread over the last second 3.2 mm)  [baseline 0.004]
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  KNOWN arch motorglider: 1 g - park 2.81 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.813]
+  KNOWN arch archaeopteryx: finite and settled (the tip's spread over the last second 400.8 mm)  [baseline 1.208]
+  KNOWN arch archaeopteryx: 1 g - park 45.01 % of the semispan within the cantilever band (<= 2 %)  [baseline 43.770]
+  KNOWN arch archaeopteryx: parked -31.45 % off the jig within half the band (1.00 %)  [baseline 31.568]
+  KNOWN arch ls4: finite and settled (the tip's spread over the last second 63.3 mm)  [baseline 0.063]
+  KNOWN arch ls4: 1 g - park 6.04 % of the semispan within the sailplane band (<= 6 %)  [baseline 6.038]
+  KNOWN arch da62: finite and settled (the tip's spread over the last second 14.0 mm)  [baseline 0.014]
+  KNOWN arch da62: 1 g - park 2.14 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.134]
+  KNOWN arch twinBush: linear: (2 g - park) / (1 g - park) 1.55 in [1.6, 2.3]  [baseline 1.542]
+  FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+  FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+  KNOWN arch trimotor: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.338]
+  KNOWN arch fourEngine: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.356]
+  KNOWN arch fourEngine: parked -0.59 % off the jig within half the band (0.50 %)  [baseline 0.622]
+  KNOWN arch fourEngine: linear: (2 g - park) / (1 g - park) 1.56 in [1.6, 2.3]  [baseline 1.542]
+  CLEARED since the baseline (2): arch ls4|lin; arch fourEngine|settled - run --rebase to drop them
+  39 wings measured, 19 findings: 16 known, 3 red
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  3 members switched off
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+  AFLOOR T-RUEX, carry-through out    aF0 0.756 aF 0.756 tS 0.000 xCG 1.090 xF 0.891 xR 1.706 xT 5.602 xLift 1.090 | lin 1.2020 1g 93.43 cm park -31.65 cm | yield members 0 steps 0 setMax 0.0000
+  ok   SELFTEST: the planted defect is red on its band, its linearity and the lint
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+  RED arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+GATE WINGFLEX: FAIL (3)
