@@ -1,0 +1,7 @@
+job: skinvar-1 lines 1, 2 and 4 (* Livery, from HELPER-D's queue via WORKER-2); line 3 (core tier) deferred, not run
+A = 1b4240a5cfb7ce0033ad89aa358fdd1b1a572e5f in /workspace/wt; B = 5a71de4a3350e84e628c73f1f2b282632b937084 in /workspace/wtfix
+line 1 on A, line 2 on B, from flyDiy: node tools/run_gates.js --no-build --jobs=2 --verbose --only=LIGHT,SHADOWSKY,MEDIA,UILAYER,PARKED,ATMO,COMMITHYGIENE,SNAPSHOTS,SIMWORKER > <A|B>_line.log (capped at 110 min). SHADERWARM was asked for and does not exist on either ref: listed as missing, not run
+line 4, B first then A, from the repo root: node flyDiy/tools/_serve.js 8361 . > serve_<A|B>.log & (pid noted), node flyDiy/tools/program_census.js --url "http://localhost:8361/flyDiy/dev.html?world=jolene" --boots 1 --linkless --out census_<A|B>.json > census_<A|B>.txt, then the server killed and checked gone; 20 min cap per ref
+program_census.js picks /usr/bin/google-chrome on this box (a wrapper: exec /opt/pw-browsers/chromium, --no-sandbox as root)
+built A: syntax OK, build 2b4665c9788c
+line A: HEAD 1b4240a5cfb7ce0033ad89aa358fdd1b1a572e5f, checked; nproc 4, loadavg 0.52 1.78 2.22 3/152 8565; 2026-12-23T06:56:02Z

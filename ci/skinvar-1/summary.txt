@@ -1,0 +1,42 @@
+RUNNING skinvar-1: line(s) 1 done so far (of 1, 2, 4); line 3 (core tier) not run
+skinvar-1 (* Livery): A = 1b4240a5cfb7ce0033ad89aa358fdd1b1a572e5f, B = 5a71de4a3350e84e628c73f1f2b282632b937084; verdicts from each gate's own GATE line only
+
+== LINES 1 (A) and 2 (B): each gate's GATE line, word for word
+  gate           | A | B
+  LIGHT          | GATE LIGHT: PASS | not run yet
+  SHADOWSKY      | GATE SHADOWSKY: PASS | not run yet
+  MEDIA          | GATE MEDIA: PASS | not run yet
+  UILAYER        | GATE UILAYER: PASS | not run yet
+  PARKED         | GATE PARKED: PASS | not run yet
+  ATMO           | GATE ATMO: FAIL (1 of 121) | not run yet
+  COMMITHYGIENE  | GATE COMMITHYGIENE: PASS | not run yet
+  SNAPSHOTS      | GATE SNAPSHOTS: PASS | not run yet
+  SIMWORKER      | GATE SIMWORKER: PASS | not run yet
+  SHADERWARM     | missing on A (no such gate id) | missing on B (no such gate id)
+
+== A-only reds (red on A, not on B)
+  (both lines not run yet)
+
+== FAIL rows, word for word, per side
+  A ATMO:
+        FAIL the prototype hook is an accessor: every material's own hook comes back wrapped in inject (G432.2)
+
+run_gates' own table (A):
+  ──────── summary ────────
+  ATMO      FAIL     2.2 s
+  UILAYER   PASS     2.1 s
+  SHADOWSKY PASS     0.3 s
+  MEDIA     PASS     2.2 s
+  LIGHT     PASS    12.3 s
+  COMMITHYGIENE PASS     1.1 s
+  SIMWORKER PASS   130.4 s
+  PARKED    PASS   792.2 s
+  SNAPSHOTS PASS     0.0 s
+  total            942.8 s
+  wall             792.2 s  (jobs 2)
+
+== LINE 4: program_census (--boots 1 --linkless), per ref, word for word (census_<A|B>.txt)
+-- B:
+  not run yet
+-- A:
+  not run yet
