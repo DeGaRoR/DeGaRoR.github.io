@@ -21,6 +21,21 @@ function fp(id) { const BJ = require(path.join(T, '_bake_joined.js'));
 const a = process.argv.slice(2);
 if (a[0] === '--list') { console.log(ids().join('\n')); }
 else if (a[0] === '--one') { console.log(fp(a[1])); }
+else if (a[0] === '--why') {
+  // --why <id>: the baked spec alone (a fresh child) against the same card baked after every card before it in the list
+  // (one process, the probe's own order), and the paths that differ (at most 40), with both values
+  const id = a[1], self = __filename;
+  const alone = JSON.parse(cp.execFileSync(process.execPath, ['--max-old-space-size=4096', self, '--dump', id], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 << 20 }).trim().split('\n').pop());
+  const BJ = require(path.join(T, '_bake_joined.js')), L = ids();
+  for (const k of L) { if (k === id) break; try { BJ.bakeJoined(specOf(k)); } catch (e) {} }
+  const seq = JSON.parse(JSON.stringify(BJ.bakeJoined(specOf(id)).spec));
+  const out = [];
+  (function walk(x, y, at) { if (out.length >= 40) return;
+    if (x && y && typeof x === 'object' && typeof y === 'object') { for (const k of new Set(Object.keys(x).concat(Object.keys(y)))) walk(x[k], y[k], at + '.' + k); return; }
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push(at + '  alone ' + String(JSON.stringify(x)).slice(0, 90) + '  seq ' + String(JSON.stringify(y)).slice(0, 90)); })(alone, seq, id);
+  console.log('WHY ' + id + ': ' + out.length + (out.length >= 40 ? '+' : '') + ' paths differ' + (out.length ? '\n  ' + out.join('\n  ') : ''));
+}
+else if (a[0] === '--dump') { const BJ = require(path.join(T, '_bake_joined.js')); console.log(JSON.stringify(BJ.bakeJoined(specOf(a[1])).spec)); }
 else if (a[0] === '--seq') { for (const id of ids()) console.log(fp(id)); }
 else {
   const L = ids(), self = __filename, alone = {}, seq = {};
