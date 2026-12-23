@@ -210,13 +210,15 @@ async function run(S) {
       const board = () => body.children.find(c => c.id === 'pfBoard');
       const msg = () => { const b = board(); const m = b && b.querySelector('.pfBody .pfMsg'); return m ? m.textContent : ''; };
       A.drawOpen('Cubby'); await settle();
-      ok(board() && !board().hidden && gens === 0 && /Drawing the fiche of Cubby/.test(msg()), 'WS-550 the open: the board up at once on its "drawing" line, nothing drawn before the plane is on the stand (' + JSON.stringify(msg()) + ')');
+      ok(board() && !board().hidden && gens === 0 && /(Drawing|Opening) the fiche of Cubby/.test(msg()), 'WS-550 the open: the board up at once on its "drawing" line, nothing drawn before the plane is on the stand (' + JSON.stringify(msg()) + ')');
       await tick(); await tick();
       ok(gens === 0 && A.waiting === 'Cubby', 'WS-550 the open: still waiting while the stand holds another plane');
       sb.name = 'Cubby'; let g = 0; while (timers.length && gens === 0 && g++ < 10) await tick(); await settle();
       ok(gens === 1 && store.Cubby && mounted.includes('Cubby') && !A.waiting, 'WS-550 a certified plane with no stored fiche gets one on open: drawn once, stored, shown on the board (' + gens + ' draws, shown ' + JSON.stringify(mounted) + ')');
       A.close(); A.drawOpen('Cubby'); g = 0; while (timers.length && g++ < 10) await tick(); await settle();
       ok(gens === 1, 'WS-550 its next open shows the stored fiche: no second draw (' + gens + ')');
+      store.Cubby.hash = 'old'; store.Cubby.fp = 'old'; mounted.length = 0; A.close(); A.drawOpen('Cubby'); g = 0; while (timers.length && g++ < 10) await tick(); await settle();
+      ok(gens === 1 && mounted.includes('Cubby') && !A.waiting, 'WS-550 an out-of-date stored fiche opens as it is, never redrawn by an open (the 7 Nov rule: Update is the player\'s)');
       A.close(); sb.name = 'Other'; A.drawOpen('Pipit'); await settle(); A.close(); g = 0; while (timers.length && g++ < 10) await tick(); sb.name = 'Pipit'; g = 0; while (timers.length && g++ < 10) await tick();
       ok(gens === 1 && !store.Pipit && !A.waiting, 'WS-550 closed before the draw starts: nothing is drawn');
       sb.cert = false; A.drawOpen('Pipit'); g = 0; while (timers.length && g++ < 30) { clock += 500; await tick(); }

@@ -234,8 +234,17 @@ html.phone #pfBoard .pfSpecs { width:auto; }
   function drawOpen(name) {
     const P = F(); if (!P || !name) return false;
     if (waitTimer) { clearTimeout(waitTimer); waitTimer = null; }
-    waitFor = name; waitT0 = Date.now(); waitLine = 'Drawing the fiche of ' + titleOf(name, bakedIdx) + ' …';
+    waitFor = name; waitT0 = Date.now(); waitLine = 'Opening the fiche of ' + titleOf(name, bakedIdx) + ' …';
     show(name);
+    // ONE DOOR FOR "OPEN THIS PLANE'S FICHE": a stored one (current or out of date) is shown as it is - never redrawn here
+    // (the 7 Nov rule: its Update is the player's); only a plane with none waits for the stand and draws
+    const P0 = P;
+    Promise.resolve(P0.get(name)).catch(() => null).then(had => {
+      if (waitFor !== name) return;
+      if (had) { waitFor = null; if (board && !board.hidden && boardName === name) show(name, had); return; }
+      waitMsg(waitLine = 'Drawing the fiche of ' + titleOf(name, bakedIdx) + ' …');
+      waitTimer = setTimeout(step, 300);
+    });
     const step = () => {
       waitTimer = null;
       if (waitFor !== name) return;
@@ -249,7 +258,6 @@ html.phone #pfBoard .pfSpecs { width:auto; }
       if (t > WAIT_MAX) { waitFor = null; waitMsg('The stand did not come free to draw the fiche: open it again from the garage.'); return; }
       waitTimer = setTimeout(step, 400);
     };
-    waitTimer = setTimeout(step, 300);
     return true;
   }
   // ---- the fleet's door ----------------------------------------------------------------------------------------------
