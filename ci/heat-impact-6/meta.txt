@@ -1,0 +1,4 @@
+HEAD 9e2bc839c9a74c0cc55e7ebfef8f764c7de2684a
+start 2026-12-23T02:01:50Z
+nproc 4; node v22.23.5
+1st start 01:29Z killed at 01:53Z (restart); 2nd start 02:01Z: build + gates done 02:21:38Z; heat_impact.js cut by the 2nd restart ~02:27Z; heat_impact rerun alone (resume_q.sh).

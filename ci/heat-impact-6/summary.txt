@@ -1,0 +1,10 @@
+RUNNING (partial) - heat-impact-6, ref 9e2bc839c9a74c0cc55e7ebfef8f764c7de2684a, built, never committed
+Gates (from each GATE line):
+HEATNET	FAIL (6)
+COOL	PASS
+COWL	PASS
+JOIN	PASS
+
+HEATNET FAIL rows, word for word:
+
+heat_impact.js: being rerun (cut by the 2nd container restart).
