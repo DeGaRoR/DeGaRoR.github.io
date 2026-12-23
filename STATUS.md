@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T14:34:18Z)
+# WORKER-3 status (2026-12-23T14:46:53Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1606,6 +1606,12 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   * Box: pl-phys2-8 step 3 DONE (13:19Z, pushed): 12 PASS / 10 red. The red gates are re-running on the base 55b941c15 now; the DONE summary follows (by hand: my script's FAIL-rows section has a bug).
 [14:05Z] * Pilot: pilot-hamko taken (4fe74f27d = the tip of claude/pilot-probe-hamfist; pilot_matrix.js there lists 'hamfist' as a persona, so the 4-part cell should parse). It runs on HELPER 2 (idle), starting now instead of in ~3 h behind my box queue: one build, then the four runs A base / B IDLEK0 / C NOPROPFIT / D OSWALD_OLD, each pushed as it ends. Summary: each run's cell rows word for word (sink, swing, V/Vs, aim, verdict, deltas vs the baseline). Out claude/ci-results-pilot-hamko.
 [14:34Z] * Perf Lead (FORK-PHYS): pl-phys2-8 DONE (14:33Z) on claude/ci-results-pl-phys2-8 (186744dd2, the experiment: hard-ground taxi runs the air every 3rd substep). Step 2: ground step 13-37 % cheaper on all 8 cards (cub -37.3 %, petrel -13.3 %), the same phases; dc3's HOLD 123.15 -> 123.53. Step 3, 22 gates: 12 PASS; 10 FAIL, of which ONE is BRANCH ONLY: SOFTGROUND FAIL (7) on the branch, PASS on the base 55b941c15 - "FAIL A all 16 legacy rolls bit-identical to 6ccacc63c - 10 / 16", the 6 rolls stock:1/5/6 and tri:1/5/6 ending a few mm off (e.g. tri:5 -21.21661 vs -21.22055). The other 9 fail on the base with the same GATE line: TAKEOFF, LINEUP (6), TAILWHEEL (1), TAXICLEAR (9+1+1 over its shards), SKISARDENT (1), CONTACT, DMGGEAR, FLIGHTQ (1), ROUNDTRIP (5). Every row is the same line on both sides except one in LINEUP, where the numbers move: "the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.26 m, 3.53 deg" (branch) vs 94.42 m (base). All rows word for word, marked both / branch only / base only, in the summary (written by hand; my script's FAIL-rows step was broken). a0-boathull-d-b runs now, then reds-cf-2.
+[14:46Z] * Pilot: pilot-hamko DONE (helper 2, 14:18Z) on claude/ci-results-pilot-hamko, at 4fe74f27d (HEAD checked). The 4-part hamfist cell parsed (no --set quick fallback). Each run: PILOT MATRIX: FAIL (1 bad: cub:HOME:x4). Short rows (sink m/s, V/Vs, aim m, swing deg):
+  A base:      hamfist ~ 2.04/1.14/-5/8.2 (Δ sink 0.82->2.04, swing 2.6->8.2) | calm ok 0.79/1.1/25/3.5 | x2 ~ 0.81/1.14/30/6.5 | x4 X 0.99/1.15/33/27.4 (Δ sink 0.64->0.99, swing 15->27.4); 1 good, 2 warn, 1 bad
+  B IDLEK0:    hamfist ok 0.87/1.14/16/4.7 | calm ok 0.77/1.11/23/3.5 | x2 ok 0.74/1.15/29/6 | x4 X 1.01/1.15/31/16.1; 3 good, 0 warn, 1 bad
+  C NOPROPFIT: hamfist ~ 1.78/1.14/-1/6.8 | calm ok 0.79 | x2 ~ 0.81 | x4 X 0.99/1.15/36/19.4
+  D OSWALD_OLD: identical to A, number for number.
+  Every row word for word (with each run's full table and deltas) is in the summary.
 
 ## Running now
 a0-boathull-d-b
