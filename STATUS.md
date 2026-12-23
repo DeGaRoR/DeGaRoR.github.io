@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T21:11:30Z (UTC)
+- updated: 2026-12-23T21:11:34Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: dc3v3-pics (A0 Integration (the DC-3 v3 card branch with its pictures); ref a7ba2a271)
-- last progress: 2026-12-23T21:11:30Z dc3v3-pics: batch 1 done
+- last progress: 2026-12-23T21:11:34Z dc3v3-pics: DONE
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut4-1 (* A0 Assist; 4320f7a86; built), RESUMED from L08 at 15:54Z (paused 15:3xZ for pilot-bs-b).
