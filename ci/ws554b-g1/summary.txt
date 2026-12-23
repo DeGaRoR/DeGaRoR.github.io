@@ -1,4 +1,4 @@
-PARTIAL (2026-12-23T10:08:51Z) - B-2 run going; gates without a verdict yet show '-'
+PARTIAL (2026-12-23T10:32:13Z) - B-2 run going; gates without a verdict yet show '-'
 JOB ws554b-g1 (from * Planes · fleet fixes), re-pointed twice (e913e72d3 -> b59088e36 -> da5c7bae6); the earlier runs were stopped and are not reported.
 B-2:    da5c7bae631398ca02a6d410c431ff5c22e749f7 (claude/planes-ws554b-2), HEAD checked, built in my tree only (build ae6ba00cf845, not committed)
 REDS:   f9bb4cb185f53f97873b351a8aa7976ccdbd0bd5 (claude/reds-cowlframe-1), failing gates only, build 99edfaf4576f
