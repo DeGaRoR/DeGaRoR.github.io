@@ -1,0 +1,24 @@
+RUNNING a0-3b-lab-1: 4 lines done
+
+DONE a0-3b-lab-1: PASS 5 / FAIL 1 / NO VERDICT 4
+# per gate: the verdict from its own GATE line(s), its wall time from run_gates' table, every FAIL row word for word
+  PHONETRIP    PASS                                     395.9 s
+  TESTFIELD    PASS                                     181.8 s
+  PWA          PASS                                     0.2 s
+  EXPERIENCE   PASS                                     0.1 s
+  GFX          auto / 60 / 30 / uncapped, set by no pre 0.8 s
+  STORYPACK    PASS                                     18.7 s
+  UISMOKE      NO VERDICT                               (no time in the table)
+  GARAGEFIRST  NO VERDICT                               (no time in the table)
+  LIGHT        NO VERDICT                               (no time in the table)
+  BETA         NO VERDICT                               (no time in the table)
+
+# run_gates' own table, whole:
+PHONETRIP PASS   395.9 s
+TESTFIELD PASS   181.8 s
+EXPERIENCE PASS     0.1 s
+GFX       PASS     0.8 s
+PWA       PASS     0.2 s
+STORYPACK PASS    18.7 s  [1 row PARKED]
+total            597.5 s
+wall             395.9 s  (jobs 2)
