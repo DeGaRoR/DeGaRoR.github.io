@@ -24,3 +24,6 @@ GATE INSTANT: FAIL (4 row(s) differ)
 ### master_instant_lite exit 1 (04:06:39)
 GATE INSTANT: FAIL (4 row(s) differ)
 ### master_instant_held start 04:06:39: cd /workspace/wt/labdrag-master/flyDiy && timeout 1700 node --max-old-space-size=4096 tools/_instant_check.js --budget held
+### master_instant_held exit 1 (04:21:42)
+GATE INSTANT: FAIL (4 row(s) differ)
+### master_instant start 04:21:42: cd /workspace/wt/labdrag-master/flyDiy && timeout 1700 node --max-old-space-size=4096 tools/_instant_check.js
