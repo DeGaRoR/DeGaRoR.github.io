@@ -1552,25 +1552,57 @@ function garageInit(api) {
   // is said by the board). The plane is already on the stand: no unsaved-work question. Greyed, its reason in the title:
   // no save yet (a fiche is kept with a saved plane), or no certificate and no stored fiche; until WS-550 lands (master has
   // only the small FICHE_BOARD.show) it stays greyed with that reason. Read each time the menu opens (menuOpen)
+  // WS-551-2 (A0, 23 Dec: the grey the user already reported - "On the phone, all my fiches are greyed out"): an OFFICIAL
+  // aeroplane opened untouched from the plane list (listedRow, the row the fiche's ctx and RETAKE-PICTURE already use: only
+  // while the plane on the stand is the one opened) has no save, and its menu Fiche said "Save it first" while the Fleet's
+  // tile showed the game's baked fiche (media/fiches/index.json). It now opens that one (FICHE_BOARD.show(key), the same
+  // door as the tile); changed since it was opened, it is the player's build and the rule above holds. A saved plane whose
+  // certificate no longer holds says so in the Fleet's own words, not "no certificate". (A candidate from the pool is not
+  // a list row: it has no listedRow, and stays greyed until saved, as before.)
+  // ficheMenu is pure (GATE PLANEFICHE runs it on its own): door = drawOpen is there; slot = the save's name; passed = the
+  // bench's certificate holds now; stored = a fiche is kept for that save; plaque = the save carries a certificate;
+  // baked = the key of the game's fiche for the list row on the stand, or null
+  const ficheMenu = o => {
+    if (!o.door) return { off: 'The full-screen fiche lands with WS-550' };
+    if (o.slot) {
+      if (o.passed || o.stored) return { open: 'mine', name: o.slot, title: 'The fiche of ' + o.slot };
+      return { off: o.plaque ? 'Changed since its certificate: certify it again and its fiche is drawn' : 'No airworthiness certificate yet' };
+    }
+    if (o.baked) return { open: 'baked', key: o.baked, title: 'The fiche of this aeroplane' };
+    return { off: 'Save it first: a fiche is kept with a saved plane' };
+  };
+  let bakedIdxP = null, ficheAt = null;
+  const bakedIdx = () => bakedIdxP || (bakedIdxP = (typeof fetch === 'function' ? fetch('media/fiches/index.json').then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
+    .then(j => (j && j.fiches) || {}, () => { bakedIdxP = null; return {}; }));
+  // the baked fiche's key for the list row on the stand: its own key, or a newer bake that names its row (listRow), as the Fleet's bakedOf
+  const bakedKeyOf = (row, B, FB) => {
+    if (!row || !B || !FB || typeof FB.bakedRec !== 'function') return null;
+    if (FB.bakedRec(row, B)) return row;
+    for (const k in B) if (B[k] && B[k].listRow === row && FB.bakedRec(k, B)) return k;
+    return null;
+  };
   const ficheRefresh = () => {
     const b = $('gFiche'); if (!b) return;
-    const off = why => { b.disabled = true; b.title = why; };
     const FB = window.FICHE_BOARD, PF = window.PLANE_FICHE;
-    if (!FB || typeof FB.drawOpen !== 'function') return off('The full-screen fiche lands with WS-550');
-    if (!slotName) return off('Save it first: a fiche is kept with a saved plane');
+    const name = slotName, row = listedRow && listedRow.spec === spec ? listedRow.row : null;
     let passed = false;
     try { const st = typeof window.BENCH_STATE === 'function' ? window.BENCH_STATE() : null; passed = !!(st && st.passed); } catch (e) {}
-    if (passed) { b.disabled = false; b.title = 'The fiche of ' + slotName; return; }
-    if (!PF || typeof PF.get !== 'function') return off('No airworthiness certificate yet');
-    const name = slotName;
-    off('No airworthiness certificate yet');
-    Promise.resolve(PF.get(name)).then(rec => {
-      if (name !== slotName || !rec) return;
-      b.disabled = false; b.title = 'The fiche of ' + name;
-    }, () => {});
+    const base = { door: !!(FB && typeof FB.drawOpen === 'function'), slot: name, passed, stored: false, plaque: !!plaque, baked: null };
+    const put = o => { const r = ficheMenu(Object.assign({}, base, o)); ficheAt = r; b.disabled = !r.open; b.title = r.open ? r.title : r.off; };
+    put({});
+    if (!base.door || passed) return;
+    if (name && PF && typeof PF.get === 'function') {
+      Promise.resolve(PF.get(name)).then(rec => { if (name === slotName && rec) put({ stored: true }); }, () => {});
+    } else if (!name && row) {
+      bakedIdx().then(B => { const k = bakedKeyOf(row, B, FB); if (k && !slotName && listedRow && listedRow.spec === spec && listedRow.row === row) put({ baked: k }); }, () => {});
+    }
   };
   if ($('gFiche')) $('gFiche').addEventListener('click', () => {
-    try { const FB = window.FICHE_BOARD; if (slotName && FB && typeof FB.drawOpen === 'function') FB.drawOpen(slotName); } catch (e) {} });
+    try {
+      const FB = window.FICHE_BOARD, at = ficheAt; if (!FB || !at || !at.open) return;
+      if (at.open === 'mine' && at.name === slotName && typeof FB.drawOpen === 'function') FB.drawOpen(slotName);
+      else if (at.open === 'baked' && !slotName && typeof FB.show === 'function') FB.show(at.key);
+    } catch (e) {} });
   // PHONE IMPORT (the user, 11 Nov, three tries: "nothing happens when clicking on import", Chrome on the phone, the
   // picker never opens). On a touch device IMPORT opens a small card at the top edge with the browser's OWN visible
   // file control (no hidden input, no programmatic click, no type filter - Android files a .json under no MIME) and,
