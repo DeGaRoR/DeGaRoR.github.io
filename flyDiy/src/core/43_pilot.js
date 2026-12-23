@@ -3995,8 +3995,16 @@ function makePilot(sim, def, world, opts) {
       // taildragger (the taxi's own taxiDe - the pivot proper, slow, keeps its neutral stick), and the brakes eased the moment the tail comes
       // up. The tail's guard reads the attitude the pivot began from, on its wheels, until ROLL latches thRest (it was null before a first
       // take-off, so it never acted on a turn off a stand)
-      if (piv.th0 == null) piv.th0 = th;
-      const noseDown = th < (thRest != null ? thRest : piv.th0) - 0.10;      // the tail coming up: no power, no brake
+      // (...THE TAIL READ AGAINST THE GROUND, NOT THE HORIZON (A0 Assist's reds-2 WS109 red, 23 Dec: the student Jodel parked 99 m short
+      //  of w4's top on its 33 % grade and turned there - swung across the hill its pitch fell by far more than 0.10 rad with the tail on
+      //  the ground, the guard let the brakes off and it rolled down the hill and capsized; master kept 0.6 of brake). The pitch is taken
+      //  over the ground's own along the nose (4 m of it), and on a grade over 6 % the brakes stay on whatever the tail does
+      const nh0 = Math.hypot(nose[0], nose[1]) || 1, nx0 = nose[0] / nh0, nz0 = nose[1] / nh0;
+      const gpN = Math.atan((groundH(cg[0] + 2 * nx0, cg[2] + 2 * nz0) - groundH(cg[0] - 2 * nx0, cg[2] - 2 * nz0)) / 4);
+      const thG = th - (Number.isFinite(gpN) ? gpN : 0);
+      if (piv.th0 == null) piv.th0 = thG;
+      const graded = Number.isFinite(gpN) && Math.abs(Math.tan(gpN)) > 0.06;
+      const noseDown = !graded && thG < (thRest != null ? thRest : piv.th0) - 0.10;      // the tail coming up: no power, no brake
       const deP = trike || !slow ? (A.taxiDe ?? 0.30) : 0;
       // G1949: ON THE HEADING (within the 9 deg the end asks) the power stays off and the brakes stop it - a burst
       // there kept the Cub creeping at 1.2 m/s, never 'done', 6 m along a teardrop's diagonal (ISLAND-TOUR, Jumbo Mine)
