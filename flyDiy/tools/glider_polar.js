@@ -1,7 +1,10 @@
 // GLIDERS (WS-524) the glider's still-air polar from the game's own build, with the drag split: the axial rows (the
 // fuselage, the gear, the pod... params.gen.drag, CdA m^2) against the surfaces (the wing and tail strips: profile and
 // induced), and the induced share an elliptic wing would have (CL^2 / (pi AR e), e 0.9) - where a low L/D comes from.
-// node tools/glider_polar.js <ls4|archae> [--V=20,24,28,32,36] [--cage=key:value,..]
+// node tools/glider_polar.js <ls4|archae> [--V=20,24,28,32,36] [--cage=key:value,..] [--flap=<0..1|ldg>]
+// (--flap, * Pilot 23 Dec - the brakeless glider's short field: the polar with the flap down - sim.ctl.flap set before every
+//  probe; ldg = the card's landing setting, def.params.flaps.ldg - so the L/D and the sink at full flap are measured, not a
+//  0.6 of the clean ratio)
 'use strict';
 const path = require('path'), fs = require('fs');
 const T = __dirname + '/';
@@ -15,6 +18,8 @@ if (arg('cage')) { RS.cage = Object.assign({}, RS.cage); for (const kv of arg('c
 const lb = LB.loadBuild(RAW);
 const def = C.buildGen(C.genMigrateSpec(lb.spec));
 const sim = C.makeSim(def, null); sim.reset(0);
+const FLAP = arg('flap') == null ? 0 : arg('flap') === 'ldg' ? +((def.params.flaps && def.params.flaps.ldg) || 1) : +arg('flap');
+sim.ctl.flap = FLAP;
 const g = def.params.gen || {}, D = g.drag || {}, W = sim.totalM * 9.81, rho = C.RHO;
 const Sw = g.Sw || g.S || g.wingArea || (def.params.wing && def.params.wing.S) || 0, b = g.span || g.b || (def.params.wing && def.params.wing.span) || 0;
 const AR = Sw > 0 && b > 0 ? b * b / Sw : 0;
@@ -27,7 +32,8 @@ const alphaFor = V => { let a0 = 0.01, a1 = 0.09, f0 = probeAt(V, a0).Fy - W, f1
 console.log('PLANE ' + plane + ' mass ' + f(sim.totalM, 1) + ' kg, S ' + f(Sw) + ' m^2, span ' + f(b) + ' m, AR ' + f(AR, 1) + ', Vs ' + f(g.Vs) + ' m/s, stall AoA ' + f(C.genStallAngle(def) * 57.3, 1) + ' deg');
 const rows = Object.entries(D).filter(([k, v]) => typeof v === 'number' && v > 0).map(([k, v]) => k + ' ' + f(v, 4)).join(', ');
 console.log('AXIAL ROWS (CdA m^2): ' + rows);
-const sh = C.genShakedown(def, { corners: false });
+const sh = C.genShakedown(def, { corners: false }); sim.ctl.flap = FLAP;   // (the shakedown may leave the flap where it measured)
+console.log('FLAP ' + f(FLAP, 2) + (FLAP > 0 ? ' (the card\'s landing setting ' + f(def.params.flaps && def.params.flaps.ldg, 2) + ')' : ' (clean)'));
 console.log('SHAKEDOWN ' + JSON.stringify(Object.fromEntries(Object.entries(sh).filter(([k, v]) => typeof v === 'number' && /LD|sink|Vbest|Vmin|Vs|Vy|Vx/i.test(k)).map(([k, v]) => [k, +v.toFixed(2)]))));
 const Vs = (arg('V') || '18,20,22,24,26,28,30,33,36,40').split(',').map(Number);
 console.log('   V    CL     L/D   sink   CdA total  axial  surfaces  (elliptic induced e0.9)  surf-minus-induced (the profile)');
