@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T10:12:15Z)
+# WORKER-3 status (2026-12-23T10:36:10Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1574,6 +1574,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [10:05Z] * Perf Lead (FORK-FLY): pl-fly-15 taken (WS-566; 24b81cef3 on claude/perf-fetchquiet-1): build, timeout 900 _fetchquiet_check.js (full stdout in run.log), the 5 gates on the branch; the base column is pl-fly-13's (not re-run). Queued after pl-fly-14 (running) and skinvar-6. Out claude/ci-results-pl-fly-15.
 [10:06Z] * Perf Lead (FORK-FLY): pl-fly-16 taken (fbea258da on claude/perf-flyload-1): build, _flyhand_check.js with 8192 MB under a 30-min timeout (full stdout in run.log), then UISMOKE-PHONE, UISMOKE-PHONEFLY, COMMITHYGIENE at --jobs=2. Queued right after pl-fly-15. Out claude/ci-results-pl-fly-16.
 [10:12Z] * Perf Lead (FORK-FLY): pl-fly-17 taken (b264640e8 on claude/perf-flypose-1; _flypose_check.js, quickshot and the 7 gates exist on both sides): build, timeout 900 _flypose_check.js (full stdout in run.log), the two quickshot stills (pax_after / pax_before PNGs into ci/pl-fly-17/), the 7 gates; then the base 30bc6dbc9 built in its own worktree, the same 7 gates, side by side. Queued right after pl-fly-16. Out claude/ci-results-pl-fly-17.
+[10:36Z] * World: zones-cook2 taken (world/zones edc1cbb27; same as zones-cook: build uncommitted, premises_cook --island jolene, city_cook default args, commit ONLY the cook outputs as "WS-541: premises + city re-cooked (02/20's patch out of the pond)", push as a fast-forward of world/zones only if it is still edc1cbb27, never forced; then PREMCOOK,CITYCOOK,ZONES,PREMISES --jobs=1; summary with the re-cook SHA, cook exits/walls, the 'premises dress site' errors, PREMCOOK's FAIL rows). QUEUED LAST, in arrival order: ahead of it are Perf Lead's jobs (pl-fly-14..17, skinvar-6, pl-phys2-8), A0 REDS's two, and 9 older jobs, so it starts in roughly 8 h. The box has no RAM to cook beside the queue (15 GB, the page checks take 8+). If A0 wants it sooner, A0 can move it. Out claude/ci-results-zones-cook2.
 
 ## Running now
 pl-fly-14
@@ -1644,7 +1645,8 @@ pl-fly-14
 63. apprfly-1 - 61bb51ac3b7e00f7b9a70e8e4abfd92add0f45d8 (61bb51ac3), build
 64. wxmenu-full-1 - fccc4ed38fffcdd0b9c5f40709459ea2d4066de8 (fccc4ed38), build  **PAUSED** (until its owner asks again)
 65. ws553-dump - 47e347e2fa85368f668c22a2cdef81b067ffe432 (47e347e2f)
-66. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+66. zones-cook2 - edc1cbb27f3707c6a905172491cd00f371046efc (edc1cbb27), build
+67. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
