@@ -83,6 +83,13 @@ a1   stock                          braced     semi 5.00 m | park-jig -0.07 % | 
 m1   stock                          braced     semi 5.00 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.33 % (band <= 1) | linearity 1.78
 
 card lines that DIFFER a1 vs m1 (by name):
+  Cessna floats
+  arch motorglider
+  arch etrainer
+  arch ls4
+  arch skymaster
+  arch pushPull
+  arch beaver
   (lines only on one side: a1  m1 )
 
 (b) KNOWN / FAIL / RED / CLEARED lines and the GATE line, each side:
