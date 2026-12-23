@@ -1,0 +1,10 @@
+WORKER-5's check of this result (from the pushed logs; the helper ran it, WORKER-5 read it, 2026-12-23T01:44:56Z):
+- run.log ends 'END 0'; steps.txt has 13 steps; every probe_*.log is pushed; HEAD checked c3635acea; the branch holds only ci/reds-jp6-bis-1/.
+- the probe's own line at the turning commits (node vs page float station, page mass, page build):
+    a8cbe6b81 a8cbe6b81 exit 0 | node x 1.21939 y -0.45884 | page x 1.21939 y -0.45884 | page mass 474.52540711152074 build 23ed96589acd
+    6a769a019 6a769a019 exit 0 | node x 1.21939 y -0.45884 | page x 1.21939 y -0.45884 | page mass 474.52540711152074 build c135beea2fce
+    04d475f47 04d475f47 exit 1 | node x 1.21939 y -0.45884 | page x 1.29216 y -0.44603 | page mass 474.52540711152074 build c135beea2fce
+    bae984ff8 bae984ff8 exit 0 | node x 1.21968 y -0.45508 | page x 1.21968 y -0.45508 | page mass 474.57320310789953 build 2e571314ecd9
+    0b7b349fb 0b7b349fb exit 1 | node x 1.21968 y -0.45508 | page x 1.29226 y -0.44231 | page mass 474.57320310789953 build 2e571314ecd9
+    8dec759d6 8dec759d6 exit 1 | node x 1.21968 y -0.45508 | page x 1.29226 y -0.44231 | page mass 474.57320310789953 build f78a66a730ee
+- NOTE: stage 2's first bad commit 04d475f47 changes one file only: flyDiy/tools/audio/stall_rig.js (+29/-1, git show --stat). Its probe and its good parent 6a769a019's probe both report page build c135beea2fce and page mass 474.52540711152074, and node reads x 1.21939 on both; only the page's float station differs (1.21939 -> 1.29216). Likewise stage 1's pair bae984ff8 (good) / 0b7b349fb (bad) report the same page build 2e571314ecd9. So the page capture moved between two trees whose page build is the same: the named commit may not be the cause (a page capture that does not repeat at a given tree would also give this). One way to tell: run the probe twice more at 6a769a019 and at 04d475f47.
