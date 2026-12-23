@@ -1,0 +1,55 @@
+FAIL car4-f  PASS 13 / FAIL 4 / NO VERDICT 17 (ENV 0)
+car4-f (WORKER-2, from * Garage, asked by A0 Integration): B = garage-car-4 (B.2), M = origin/master; from flyDiy: node tools/build.js, then run_gates --no-build --verbose --jobs=2 (B.log, M.log); each side capped 110 min
+verdicts from each gate's own GATE lines only; a gate with no GATE line ran once more alone --jobs=1 (<side>_rerun_<GATE>.log); an unknown id or a GPU refusal = ENV
+
+Every GATE line:
+B DRIVE-TRIP    PASS       GATE DRIVE-TRIP: PASS
+B BENCH         FAIL       GATE BENCH: FAIL
+B BENCHREPORT   PASS       GATE BENCHREPORT: PASS
+B BENCHTIME     FAIL       GATE BENCHTIME: FAIL
+B AIDS          PASS       GATE AIDS: PASS
+B ACCEPT        PASS       GATE ACCEPT: PASS
+B DESIGNCHECK   FAIL       GATE DESIGNCHECK: FAIL
+B PLANEFICHE    PASS       GATE PLANEFICHE: PASS
+B PHONEBENCH    PASS       GATE PHONEBENCH: PASS
+B PHONETAP      FAIL       GATE PHONETAP: FAIL (2)
+B UISMOKE       PASS       GATE UISMOKE: PASS
+B CARDS         PASS       GATE CARDS: PASS
+B SHEETWORKER   PASS       GATE SHEETWORKER: PASS
+B STOL          PASS       GATE STOL: PASS
+B POD           PASS       GATE POD: PASS
+B VEHICLE       PASS       GATE VEHICLE: PASS
+B INPUT         PASS       GATE INPUT: PASS
+M DRIVE-TRIP    NO VERDICT (no GATE line in M.log: not run)
+M BENCH         NO VERDICT (no GATE line in M.log: not run)
+M BENCHREPORT   NO VERDICT (no GATE line in M.log: not run)
+M BENCHTIME     NO VERDICT (no GATE line in M.log: not run)
+M AIDS          NO VERDICT (no GATE line in M.log: not run)
+M ACCEPT        NO VERDICT (no GATE line in M.log: not run)
+M DESIGNCHECK   NO VERDICT (no GATE line in M.log: not run)
+M PLANEFICHE    NO VERDICT (no GATE line in M.log: not run)
+M PHONEBENCH    NO VERDICT (no GATE line in M.log: not run)
+M PHONETAP      NO VERDICT (no GATE line in M.log: not run)
+M UISMOKE       NO VERDICT (no GATE line in M.log: not run)
+M CARDS         NO VERDICT (no GATE line in M.log: not run)
+M SHEETWORKER   NO VERDICT (no GATE line in M.log: not run)
+M STOL          NO VERDICT (no GATE line in M.log: not run)
+M POD           NO VERDICT (no GATE line in M.log: not run)
+M VEHICLE       NO VERDICT (no GATE line in M.log: not run)
+M INPUT         NO VERDICT (no GATE line in M.log: not run)
+
+===== side B: 4491e7d3558205f146b5265b805783d7c60b6d8c (claude/garage-car-4)
+  BENCH FAIL rows, word for word:
+        FAIL every row has an explanation: missing chassis, engine, at the wheels, not carried
+  BENCHTIME FAIL rows, word for word:
+        FAIL   cessna172r_2026-11-08: the wing loading, computed, in 8426 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
+  DESIGNCHECK FAIL rows, word for word:
+        FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  CAR-CARD row in full (DRIVE-TRIP):
+      ok   CAR-CARD the roadster: 544.8 kg on the road (empty 389, chassis 120), left out wings 69.6 / bracing 26.8 / tail 22.9 kg; the drive sheet as before (the old loop): yes; the plaque the car's own (its weight, its drive, no wing / speeds / circuit verdict): yes; the bench runs no flight test on a car: yes; no core file reads the car rule (every aeroplane as built): yes
+  INPUT FAILED CHECKS block: none in B.log
+
+===== side M: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master)
+  (side not run)
+  CAR-CARD row: (no such row in M.log)
+  INPUT FAILED CHECKS block: none in M.log
