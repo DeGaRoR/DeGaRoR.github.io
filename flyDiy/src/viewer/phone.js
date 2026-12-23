@@ -185,7 +185,9 @@
   // THE DRAG: one at a time
   let drag = null;
   // G3903: the precision drag's gain from the finger's distance to the scale - and the hold-still fine on top
-  const gainOf = d => (d.fine ? FINE_GAIN : 1) * Math.max(V_MIN, Math.min(1, V_FREE / Math.max(V_FREE, Math.abs(d.y - d.yTrack))));
+  // WS-554 E (the user, 23 Dec: the PC's Shift "like the lab"): the Lab on a computer drags this knob with a mouse - Shift
+  // held is fine as the hold-still is (FINE_GAIN), pressed or let go mid-drag: the value integrates move by move, no jump
+  const gainOf = d => (d.fine || d.shift ? FINE_GAIN : 1) * Math.max(V_MIN, Math.min(1, V_FREE / Math.max(V_FREE, Math.abs(d.y - d.yTrack))));
   function tick() {   // R13: the pending value, at most once a frame
     if (!drag) return;
     drag.raf = 0;
@@ -247,6 +249,8 @@
       drag.acc = drag.vd; drag.xl = drag.xd;
     }
     drag.y = e.clientY;
+    if (!!e.shiftKey !== !!drag.shift) { drag.shift = !!e.shiftKey; const on = drag.fine || drag.shift;   // (WS-554 E: the cue follows)
+      drag.row.__ph.knob.classList.toggle('fine', on); drag.row.classList.toggle('phFine', on); }
     if (!drag.moved && Math.abs(e.clientX - drag.xd) > STILL_PX) drag.moved = true;
     const g = gainOf(drag);
     if (g < 0.999 && !drag.fine && !drag.prec) { drag.prec = true; buzz(); } else if (g >= 0.999) drag.prec = false;

@@ -613,6 +613,9 @@ body.mode-ws.info-off #edInfoTab { display:flex; }
 :is(#wsUI, #edView, #gmPage, #edPopCard) .r input[type=range]::-webkit-slider-thumb { -webkit-appearance:none;
   appearance:none; width:11px; height:11px; margin-top:-4px; border-radius:50%;
   background:var(--ed-acc); border:none; }
+/* WS-554 E: Shift held on a mouse drag = x0.1 - the knob amber, as the phone's fine knob (phone.css .phFine) */
+:is(#wsUI, #edView, #gmPage, #edPopCard) .r.edFine input[type=range]::-webkit-slider-thumb { background:#e6a15a; }
+:is(#wsUI, #edView, #gmPage, #edPopCard) .r.edFine input[type=range]::-moz-range-thumb { background:#e6a15a; }
 
 :is(#wsUI, #edView, #gmPage, #edPopCard) .r input[type=range]::-moz-range-track { height:3px; border-radius:2px;
   background:var(--ed-track); }
