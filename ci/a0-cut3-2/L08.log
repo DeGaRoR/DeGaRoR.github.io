@@ -1,7 +1,7 @@
 [run_gates] 0/12 jobs done · running SAILPLANE 30 s, TANKBAYS 30 s
-[run_gates] 3/12 jobs done · running WATERRAMP 14 s, LIVERYSET 10 s
-[run_gates] 3/12 jobs done · running WATERRAMP 44 s, LIVERYSET 40 s
-[run_gates] 5/12 jobs done · running SUBSTEP 23 s, COVER 14 s
+[run_gates] 3/12 jobs done · running WATERRAMP 8 s, LIVERYSET 3 s
+[run_gates] 3/12 jobs done · running WATERRAMP 38 s, LIVERYSET 33 s
+[run_gates] 4/12 jobs done · running LIVERYSET 63 s, SUBSTEP 4 s
 === SUBSTEP ===
 pietenpol                          79 -> 75 substeps, 1 dampers cut (zeta >= 3.59), network 2.76
   tigermoth                          the flight box: 200 -> 120 substeps, 166 wing springs softened (x0.36 at most), network 2.50
@@ -95,7 +95,8 @@ PASS 3 the log carries the device, the profile, the build and what was
 PASS 3 the card offers Share, Save and Close - ["Share","Save","Close"]
 PASS 4 a thrown phase: failed, and the scale, auto scale and cap put back - failed 0.85
 GATE PHONEBENCH: PASS
-[run_gates] 6/12 jobs done · running COVER 44 s, GREENGRASS 26 s
+[run_gates] 6/12 jobs done · running COVER 25 s, GREENGRASS 2 s
+[run_gates] 6/12 jobs done · running COVER 55 s, GREENGRASS 32 s
 === COVER ===
 GATE COVER
   ok   1 every rock, debris and shrub instance of the instanced path is in a batch, with its geometry, matrix, colour and threshold  (19776 instances; 19776 batched)
@@ -124,7 +125,7 @@ GATE COVER
   ok   8o GRASS-TRIO: the wide card shows its clumps at one scale across and up, the size of today's cards (0.17 .. 0.22 a pixel), in at most their 44 triangles  (across against up off by 0.0 %, 0.205 .. 0.205 a pixel, 36 triangles, 144 of 144 facing their normals)
   ok   8o GRASS-TRIO: the wide picture is made for the wide tufts alone, kept while they are drawn, and let go with the grass off, the full carpet or the other strip  (fine 0/0, three 0/0, off 1/0, on 1/0, seven 2/0, fine 3/1 (let go: three / seven); made 3,7)
   ok   GRASS-GAPS: none when the ring is whole, the cells not planted when the eye outruns it, planted but not drawn when their block waits, all of them after a jump  (44/0/0 at null, 44/8/0 at 49, 44/0/8 at 49, 44/0/0 at null, 44/44/0 at 8)
-  ok   GRASS-GAPS: the flight log's 'grass' event, at most one a second  (2 in 2.3 s, {"c":44,"m":44,"l":0,"d":8,"v":16.5,"h":2,"k":1,"w":1,"r":60})
+  ok   GRASS-GAPS: the flight log's 'grass' event, at most one a second  (2 in 2.3 s, {"c":44,"m":44,"l":0,"d":8,"v":41.6,"h":2,"k":1,"w":1,"r":60})
   ok   8o GRASS-TRIO: the menu ships it on every rung with tufts, three clumps a card (seven a pick), the distance untouched, the far row not on top of it; 'fine' is the carpet as before  (menu default 0.1, 3 clumps; rungs wrong: none)
   ok   8a the reed is cut into 2 tufts of 3 of its own cards, each card unbent, the tuft moved whole to its foot  (2 of 2 tufts)
   ok   8b cut where the premises say (0.3 m: cutH 0.08 floored at minH 0.3, uniform), the meadow about its 0.30 m  (964 cut, median 0.301; 945 wild, median 0.325)
@@ -156,7 +157,7 @@ alprocks: cells 0, instances 0, worst cell ms 0, obstacles 0 sets / 0 cylinders,
   ok   16d WS-127 volume normals: vol 1 (THE DEFAULT, the user 1 Dec) leans every shaped bush's normals out of its dome (side with side), vol 0 is the card's own - and back to the default exactly  (default vol 1; vol 1: corr at least 0.96; vol 0: |corr| at most 0.35, up at least 0.71; back to 1 the same true)
   ok   16e WS-127 the shaped cards light as the old bushes (the leaves' wrap and sun-through, the same TREE_LEAF dials) with NO specular, direct or the environment's (the user: "delete the specular")  (leaf terms in true, specular x uCardSpec true, look {"leaf":1,"spec":0})
   ok   17 WS-064 THE ROOT'S FLOOR: the root darkens a tuft down to the floor (0.05 albedo) and never under; a tuft already under it (the dead grass) is not darkened; the rest untouched; floor 0 = before  (dead 0.03 at root 0.2 -> 0.0300 (floor 0: 0.0060), green 0.2 at 0.1 -> 0.0500, at 0.5 -> 0.1000, no root -> 0.2000)
-  ok   19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a 0.05 ms budget the cover plants the very instances of the whole build (instanced 19776/19776, batched 19776/19776)  (192 cells over 1274 updates)
+  ok   19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a 0.05 ms budget the cover plants the very instances of the whole build (instanced 19776/19776, batched 19776/19776)  (192 cells over 1391 updates)
   ok   19b nothing is left in the making and the same cells live  (live 192 / 192)
   ok   18 density-1: one table per cover rung (full / lean / off: the ring and the field), the cuts under 1 on both rungs, gfx_settings reads it through KINDS (no inline copy)  (cut {"debris":0.35,"grass":0.7,"flowers":0.5}, field tufts 49 / 29)
   ok   18 density-1: the debris cut plants ~0.35 x the sticks (the rock stream's own count) and the same rocks  (sticks 11712 -> 4224 (x0.36), rocks 7872 -> 7872)
@@ -176,7 +177,7 @@ alprocks: cells 0, instances 0, worst cell ms 0, obstacles 0 sets / 0 cylinders,
   ok   20a cover lean -> full -> lean -> off -> full -> lean -> full: the ring that began there, and it draws  (the same)
   ok   20b cover lean -> full with a cell half planted  (cell 2147450879)
   ok   20b cover full -> lean with a cell half planted  (cell 2147450879)
-  ok   20c a crash scar, then lean -> full -> lean -> full, then the scar taken back  (under the scar 29 fewer; cut {"cut":42,"cells":2,"dropped":0,"ms":1.1957940000065719})
+  ok   20c a crash scar, then lean -> full -> lean -> full, then the scar taken back  (under the scar 29 fewer; cut {"cut":42,"cells":2,"dropped":0,"ms":0.9697670000023209})
   ok   20d ten changes leak nothing: the old batches freed, the memory of the second change  (132 made, 120 freed, 12 live; 16 geometries, 2 textures -> 16 geometries, 2 textures)
   ok   20e every preset's cover is a rung held above  (laptop off, potato off, retro off, current lean, gamer full, ultra full; a limit moves at once: current -> gamer, current -> ultra, gamer -> current, ultra -> current)
   ok   20f the dials castOf reads are the ones that remake the batches  (castMinDebris, castMinH, castMinShrub / castMinDebris, castMinH, castMinShrub)
@@ -237,8 +238,8 @@ GATE GREENGRASS
   ok   12g cover lean on plain: the imagery is green, more tufts  (60753 tufts, green / red 1.85)
   ok   12h off plain the two rungs read the same ground  (15220 tufts, green / red 0.83; green sets 60753 / 60753)
 GATE GREENGRASS: PASS
-[run_gates] 8/12 jobs done · running LIVERYFRAME 21 s, CABINLAMP 16 s
-[run_gates] 8/12 jobs done · running LIVERYFRAME 51 s, CABINLAMP 46 s
+[run_gates] 8/12 jobs done · running LIVERYFRAME 15 s, CABINLAMP 13 s
+[run_gates] 8/12 jobs done · running LIVERYFRAME 45 s, CABINLAMP 43 s
 === LIVERYFRAME ===
 the Chinook: the old flown frame put the livery up to 4 mm along and 158 mm up from the garage's - this card's side / plan livery MOVES with WS-105
   the Carbon Cub SS: the old flown frame put the livery up to 5 mm along and 170 mm up from the garage's - this card's side / plan livery MOVES with WS-105
@@ -289,7 +290,7 @@ ok     the donor's livery (the Carbon Cub SS) holds its kit layers and section t
   selftest remove takes the worn one: red (ok)
   selftest the door always writes the rows: red (ok)
 GATE LIVERYSET: PASS
-[run_gates] 9/12 jobs done · running CABINLAMP 76 s, TOWNKIT 26 s
+[run_gates] 9/12 jobs done · running CABINLAMP 73 s, TOWNKIT 4 s
 === CABINLAMP ===
 cub        flood:roof@cloth pax:roof@cloth
 jodel      flood:roof@plywood pax:roof@plywood
@@ -345,13 +346,14 @@ GATE CABINLAMP: PASS
   ok   the amphibian taxis out of the water, up the slope, and stops braked on the platform, every wheel on the deck  (parked at u -8.9 at 21.4 s)
   ok   upright all the way, nothing broken  (roll 1.6 deg)
 GATE WATERRAMP: PASS
+[run_gates] 10/12 jobs done · running TOWNKIT 34 s, CONTRACTS 5 s
 === TOWNKIT ===
-sown 427 plots + 69 outbuildings; 33 archetypes; pack 4.50 MB gz; table 496 x 32 B  (26.8 s)
+sown 427 plots + 69 outbuildings; 33 archetypes; pack 4.50 MB gz; table 496 x 32 B  (31.2 s)
   NOTE the committed pack 2e8c3968b3e6 is older than the generator (53a3205c174c): re-bake with tools/town_kit.js --media when the kit is next shipped
   Metlakatla 381 of 381 plots, the village 46 of 46, outbuildings 69 of 69; nudged 1, mirrored 250
-  32.3 s
+  38.1 s
 GATE TOWNKIT: PASS
-[run_gates] 11/12 jobs done · running CONTRACTS 26 s
+[run_gates] 11/12 jobs done · running CONTRACTS 35 s
 === CONTRACTS ===
 2677 checks
 GATE CONTRACTS: PASS
@@ -395,19 +397,19 @@ GATE CONTRACTS: PASS
 GATE TANKBAYS: PASS
 
 ──────── summary ────────
-SUBSTEP   PASS    26.8 s
-SAILPLANE PASS    45.6 s
+SUBSTEP   PASS    32.3 s
+SAILPLANE PASS    52.1 s
 PHONEBENCH PASS     2.1 s
-COVER     PASS    58.4 s
-GREENGRASS PASS    35.5 s
-LIVERYFRAME PASS    54.6 s
-LIVERYSET PASS    55.9 s
-CABINLAMP PASS    79.9 s
-WATERRAMP PASS    51.4 s
-TOWNKIT   PASS    32.7 s
-CONTRACTS PASS    30.6 s
-TANKBAYS  PASS    48.0 s
-total            521.5 s
-wall             275.0 s  (jobs 2)
+COVER     PASS    71.9 s
+GREENGRASS PASS    46.9 s
+LIVERYFRAME PASS    70.5 s
+LIVERYSET PASS    68.5 s
+CABINLAMP PASS    98.2 s
+WATERRAMP PASS    64.1 s
+TOWNKIT   PASS    38.6 s
+CONTRACTS PASS    44.3 s
+TANKBAYS  PASS    54.4 s
+total            643.9 s
+wall             339.5 s  (jobs 2)
 
 BATTERY: PASS

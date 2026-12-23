@@ -437,19 +437,19 @@ GATE LIFE: PASS
 ──────── summary ────────
 PACKINPUTS PASS     0.0 s
 COOKWAIT  PASS     0.0 s
-HYPOT     PASS     0.9 s
+HYPOT     PASS     1.1 s
 PACE      PASS     0.2 s
-CARS      PASS     0.2 s
-NAVAID    PASS     0.4 s
+CARS      PASS     0.3 s
+NAVAID    PASS     0.5 s
 CUTFOLD   PASS     0.1 s
 STAND     PASS     0.1 s
 CARDDRAG  PASS     0.2 s
 LIVERYTEXT PASS     0.2 s
-COWL      PASS     0.4 s
-ENGID     PASS     0.1 s
+COWL      PASS     0.5 s
+ENGID     PASS     0.2 s
 FLOWNBAKE PASS     0.2 s
 LIFE      PASS     0.2 s
-total              3.2 s
-wall               1.7 s  (jobs 2)
+total              3.8 s
+wall               2.1 s  (jobs 2)
 
 BATTERY: PASS

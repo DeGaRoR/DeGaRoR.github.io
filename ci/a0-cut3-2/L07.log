@@ -1,4 +1,4 @@
-[run_gates] 1/13 jobs done · running HUB 30 s, ASSETS 5 s
+[run_gates] 0/13 jobs done · running HUB 30 s, CREWSYM 30 s
 === FOG ===
 GATE FOG
   ok   both the GLSL closed form and its CPU mirror are present
@@ -231,6 +231,7 @@ PASS 8 ch22 stands 1.73 m (1.6-1.9)
 PASS 8 ch01 stands 1.73 m (1.6-1.9)
 PASS 8 ch20 stands 1.77 m (1.6-1.9)
 GATE CHARS: PASS
+[run_gates] 6/13 jobs done · running WINGROWS 18 s, GRASSSIDES 5 s
 === GRASSSIDES ===
 GATE GRASSSIDES
   ok   1 the default law is 'sides' (train 44, the user: grass on the sides and the grass runway); 'today' stays a dial
@@ -261,7 +262,7 @@ GATE GRASSSIDES
   ok   8 town plots: the lawn by default (townLawn 1); townLawn 0 none on 92 %), the street verge keeps its cut grass (1863 points), townLawn 1 the lawn back (99 %)  (22713 points on 120 plots)
 GATE GRASSSIDES: PASS
 === ASSETS ===
-1851 images under media/ (10 in assets/, not gated), census 18764 ms
+1851 images under media/ (10 in assets/, not gated), census 21886 ms
   FLAT      0 (allowed 0)
   DUPES     0 groups, 0 redundant files (allowed 0 / 0)
   HUGE      0 over 4096 px (allowed 0)
@@ -269,9 +270,9 @@ GATE GRASSSIDES: PASS
   MATS      170 'new THREE.*Material' sites in 34 files (allowed 172 in 34)
   WRITERS   writeMedia folds; write_media folds
   note: mats can tighten (run --baseline): src/viewer/pattern_vis.js 2/3, src/viewer/rock_map.js 1/2
-  (19.1 s)
+  (22.3 s)
 GATE ASSETS: PASS
-[run_gates] 11/13 jobs done · running LIVERY 3 s, ENERGY 1 s
+[run_gates] 11/13 jobs done · running LIVERY 20 s, ENERGY 18 s
 === LIVERY ===
 292 checks: A -> B and back, the boot, the pool key (11 dials both ways), the source, the struts on every build
 GATE LIVERY: PASS
@@ -390,19 +391,19 @@ GATE ENERGY: PASS
 
 ──────── summary ────────
 FOG       PASS     0.0 s
-HUB       PASS    33.1 s
+HUB       PASS    42.4 s
 CHARS     PASS     0.5 s
-GRASSSIDES PASS    13.7 s
-ASSETS    PASS    19.1 s
-LIVERY    PASS    28.6 s
-RAYINDEX  PASS     0.9 s
-WINGROWS  PASS    23.8 s
-CREWSYM   PASS    24.6 s
+GRASSSIDES PASS    15.2 s
+ASSETS    PASS    22.3 s
+LIVERY    PASS    33.8 s
+RAYINDEX  PASS     1.0 s
+WINGROWS  PASS    28.0 s
+CREWSYM   PASS    32.0 s
 VIEW      PASS     0.0 s
 PATCHFAR  PASS     0.1 s
-PROJECTS  PASS     0.5 s
-ENERGY    PASS    29.0 s
-total            173.9 s
-wall              88.4 s  (jobs 2)
+PROJECTS  PASS     0.6 s
+ENERGY    PASS    34.4 s
+total            210.3 s
+wall             106.2 s  (jobs 2)
 
 BATTERY: PASS

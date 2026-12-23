@@ -84,7 +84,7 @@ GATE PROGRAMS
   ok   6j ?reclaps=4: one short frame in four is kept for the steady census - the log's `laps` table, [work, then the laps] a row; no event, nothing allocated in the frame  (3 of 12 frames)
   ok   6j by default the census keeps one frame in 256 (none of three)
   ok   6g ?progid=0 leaves the page unhooked: the same links, keys and program switches on, off and lite  (11 links, 2000 switches)
-  ok   6g the registry's own cost: the hash of both sources a link, an owner look-up a compile that made programs  (0.219 ms a program (62 KB of GLSL, 3.5 ns a char); 2 owner look-ups; warm + 200 frames: on 78 ms, off 57 ms, lite 68 ms)
+  ok   6g the registry's own cost: the hash of both sources a link, an owner look-up a compile that made programs  (0.136 ms a program (62 KB of GLSL, 2.2 ns a char); 2 owner look-ups; warm + 200 frames: on 86 ms, off 81 ms, lite 97 ms)
   ok   6g ?progid=lite: no source hash, no defines; the sizes and the owners stay
   ok   7 the scan finds the game's material sites (src/ and the shipped generators)  (388 sites in 92 files)
   ok   7 every material site declares its owner (userData.progOwner, MATLIB's owner argument, or a declaration just after)  (379 declared, 9 tagged)
@@ -212,12 +212,12 @@ GATE DERELICT: PASS
 bank slope max 1.371 (bound 2.0)
 wet fraction 53.8%
 A0 sweep riverCells: 4824 >= 2924 >= 1953
-hydro: 528 reaches | 175.8 km | 365 lakes (28168 cells) | bake 434 ms | 14 checks, 0 failed
+hydro: 528 reaches | 175.8 km | 365 lakes (28168 cells) | bake 623 ms | 14 checks, 0 failed
 GATE HYDRO: PASS
 === SETTLE ===
 bridges: 1
 max road cross-height @4m: 3.13 m
-settle: 9 settlements | 10 road pieces (47.7 km) | 132 buildings | bake 283 ms | 14 checks, 0 failed
+settle: 9 settlements | 10 road pieces (47.7 km) | 132 buildings | bake 408 ms | 14 checks, 0 failed
 GATE SETTLE: PASS
 === AERO ===
 aerodromes: 12 total | 4 town fields | 3 backcountry
@@ -225,20 +225,20 @@ aero: 11 checks, 0 failed
 GATE AERO: PASS
 
 ──────── summary ────────
-SKIN      PASS     3.1 s
-PROGRAMS  PASS     4.8 s
+SKIN      PASS     3.8 s
+PROGRAMS  PASS     5.9 s
 LIVERYSTROKE PASS     3.4 s
-EDBUGS    PASS     2.8 s
-WINGSPLIT PASS     1.1 s
-STARTER   PASS     0.9 s
-SAVE      PASS     1.1 s
+EDBUGS    PASS     3.4 s
+WINGSPLIT PASS     1.4 s
+STARTER   PASS     1.2 s
+SAVE      PASS     1.4 s
 SNAPSHOTS PASS     0.0 s
-HANGAR    PASS     1.3 s
-DERELICT  PASS     6.0 s
-HYDRO     PASS     4.3 s
-SETTLE    PASS     4.3 s
-AERO      PASS     4.2 s
-total             37.3 s
-wall              19.3 s  (jobs 2)
+HANGAR    PASS     1.6 s
+DERELICT  PASS     7.4 s
+HYDRO     PASS     5.5 s
+SETTLE    PASS     5.9 s
+AERO      PASS     5.4 s
+total             46.3 s
+wall              23.6 s  (jobs 2)
 
 BATTERY: PASS

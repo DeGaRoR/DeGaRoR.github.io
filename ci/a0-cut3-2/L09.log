@@ -1,20 +1,26 @@
 [run_gates] 0/14 jobs done · running DMGFABRIC 30 s
 [run_gates] 0/14 jobs done · running DMGFABRIC 60 s
-[run_gates] 1/14 jobs done · running COOL 15 s, DMGDAMP 15 s
-[run_gates] 1/14 jobs done · running COOL 45 s, DMGDAMP 45 s
-[run_gates] 1/14 jobs done · running COOL 75 s, DMGDAMP 75 s
-[run_gates] 3/14 jobs done · running DESIGNSIM 14 s, STABILATOR 3 s
-[run_gates] 4/14 jobs done · running DESIGNSIM 44 s, WILGAGEAR 27 s
-[run_gates] 4/14 jobs done · running DESIGNSIM 74 s, WILGAGEAR 57 s
-[run_gates] 4/14 jobs done · running DESIGNSIM 104 s, WILGAGEAR 87 s
-[run_gates] 5/14 jobs done · running WILGAGEAR 117 s, STICKERFIT 22 s
-[run_gates] 5/14 jobs done · running WILGAGEAR 147 s, STICKERFIT 52 s
-[run_gates] 6/14 jobs done · running STICKERFIT 82 s, SIMWORKER 16 s
-[run_gates] 6/14 jobs done · running STICKERFIT 112 s, SIMWORKER 46 s
-[run_gates] 7/14 jobs done · running STICKERFIT 142 s, ONEWAYLAND 8 s
-[run_gates] 7/14 jobs done · running STICKERFIT 172 s, ONEWAYLAND 39 s
-[run_gates] 8/14 jobs done · running ONEWAYLAND 69 s, MICRO 11 s
-[run_gates] 8/14 jobs done · running ONEWAYLAND 99 s, MICRO 41 s
+[run_gates] 0/14 jobs done · running DMGFABRIC 90 s
+[run_gates] 1/14 jobs done · running COOL 16 s, DMGDAMP 16 s
+[run_gates] 1/14 jobs done · running COOL 46 s, DMGDAMP 46 s
+[run_gates] 1/14 jobs done · running COOL 76 s, DMGDAMP 76 s
+[run_gates] 1/14 jobs done · running COOL 106 s, DMGDAMP 106 s
+[run_gates] 2/14 jobs done · running DMGDAMP 136 s, DESIGNSIM 11 s
+[run_gates] 4/14 jobs done · running DESIGNSIM 41 s, WILGAGEAR 1 s
+[run_gates] 4/14 jobs done · running DESIGNSIM 71 s, WILGAGEAR 31 s
+[run_gates] 4/14 jobs done · running DESIGNSIM 101 s, WILGAGEAR 61 s
+[run_gates] 4/14 jobs done · running DESIGNSIM 131 s, WILGAGEAR 91 s
+[run_gates] 4/14 jobs done · running DESIGNSIM 161 s, WILGAGEAR 121 s
+[run_gates] 5/14 jobs done · running WILGAGEAR 151 s, STICKERFIT 15 s
+[run_gates] 5/14 jobs done · running WILGAGEAR 181 s, STICKERFIT 45 s
+[run_gates] 5/14 jobs done · running WILGAGEAR 211 s, STICKERFIT 75 s
+[run_gates] 6/14 jobs done · running STICKERFIT 105 s, SIMWORKER 12 s
+[run_gates] 6/14 jobs done · running STICKERFIT 135 s, SIMWORKER 42 s
+[run_gates] 6/14 jobs done · running STICKERFIT 165 s, SIMWORKER 72 s
+[run_gates] 7/14 jobs done · running STICKERFIT 195 s, ONEWAYLAND 12 s
+[run_gates] 7/14 jobs done · running STICKERFIT 225 s, ONEWAYLAND 42 s
+[run_gates] 8/14 jobs done · running ONEWAYLAND 72 s, MICRO 10 s
+[run_gates] 8/14 jobs done · running ONEWAYLAND 102 s, MICRO 40 s
 === ONEWAYLAND ===
 4680 of 4680 land the named way
   no way out on the record (the pilot chooses): xw_rough 0 back the way it came, 10 on ahead; w3 0 back the way it came, 10 on ahead; mn_strip 8 back the way it came, 2 on ahead; w12 10 back the way it came, 0 on ahead; w13 2 back the way it came, 8 on ahead; w14 6 back the way it came, 4 on ahead; w15 8 back the way it came, 2 on ahead; w23 8 back the way it came, 2 on ahead; w24 8 back the way it came, 2 on ahead
@@ -102,26 +108,29 @@ GATE STABILATOR: PASS
   ok    and its solver runs no oleo pass
 59 ok, 0 failed
 GATE WILGAGEAR: PASS
-[run_gates] 9/14 jobs done · running MICRO 71 s, PREMRASTER 22 s
-[run_gates] 9/14 jobs done · running MICRO 101 s, PREMRASTER 52 s
-[run_gates] 9/14 jobs done · running MICRO 131 s, PREMRASTER 82 s
-[run_gates] 10/14 jobs done · running PREMRASTER 112 s
-[run_gates] 10/14 jobs done · running PREMRASTER 142 s
-[run_gates] 10/14 jobs done · running PREMRASTER 172 s
-[run_gates] 10/14 jobs done · running PREMRASTER 202 s
-[run_gates] 10/14 jobs done · running PREMRASTER 232 s
-[run_gates] 10/14 jobs done · running PREMRASTER 263 s
-[run_gates] 10/14 jobs done · running PREMRASTER 293 s
-[run_gates] 11/14 jobs done · running DMGFPS 12 s
-[run_gates] 11/14 jobs done · running DMGFPS 42 s
-[run_gates] 11/14 jobs done · running DMGFPS 72 s
-[run_gates] 11/14 jobs done · running DMGFPS 102 s
-[run_gates] 11/14 jobs done · running DMGFPS 132 s
+[run_gates] 9/14 jobs done · running MICRO 70 s, PREMRASTER 4 s
+[run_gates] 9/14 jobs done · running MICRO 100 s, PREMRASTER 34 s
+[run_gates] 9/14 jobs done · running MICRO 130 s, PREMRASTER 64 s
+[run_gates] 9/14 jobs done · running MICRO 160 s, PREMRASTER 94 s
+[run_gates] 10/14 jobs done · running PREMRASTER 124 s
+[run_gates] 10/14 jobs done · running PREMRASTER 154 s
+[run_gates] 10/14 jobs done · running PREMRASTER 185 s
+[run_gates] 10/14 jobs done · running PREMRASTER 215 s
+[run_gates] 10/14 jobs done · running PREMRASTER 245 s
+[run_gates] 10/14 jobs done · running PREMRASTER 275 s
+[run_gates] 10/14 jobs done · running PREMRASTER 305 s
+[run_gates] 10/14 jobs done · running PREMRASTER 335 s
+[run_gates] 11/14 jobs done · running DMGFPS 8 s
+[run_gates] 11/14 jobs done · running DMGFPS 38 s
+[run_gates] 11/14 jobs done · running DMGFPS 68 s
+[run_gates] 11/14 jobs done · running DMGFPS 98 s
+[run_gates] 11/14 jobs done · running DMGFPS 128 s
+[run_gates] 11/14 jobs done · running DMGFPS 158 s
 === DMGFPS ===
-(138 s, 9 cases, damage on)
+(182 s, 9 cases, damage on)
   ok    the PACE block lifted out of app.js: page 30 fps, cap 30 2; page 30 fps, cap 30, 2x 4; page 10 fps, cap 30 4; page 10 fps, cap 30, 2x 8; page 5 fps, cap 30 4; page 5 fps, cap 30, 2x 8; page 2 fps, cap 30 2; page 2 fps, cap 30, 2x 4; page 30 fps, cap 60 2; page 30 fps, cap 60, 2x 4; page 10 fps, cap 60 4; page 10 fps, cap 60, 2x 8; page 5 fps, cap 60 4; page 5 fps, cap 60, 2x 8; page 2 fps, cap 60 1; page 2 fps, cap 60, 2x 2
 the Cub into a trunk at 30 m/s, the centreline:
-  the 60 fps run: 165 of 300 steps (over: the page ends it); CRASHED (a fus member broke at 1.32 s), 95 members set, 80 broken, 60266.0 J; the fastest node 25.86 m/s off the CG (46 s)
+  the 60 fps run: 165 of 300 steps (over: the page ends it); CRASHED (a fus member broke at 1.32 s), 95 members set, 80 broken, 60266.0 J; the fastest node 25.86 m/s off the CG (61 s)
   ok    the setup is TREE-CRASH's case to the bit (the lib's atTrunk 333dc95f20c2, here 333dc95f20c2)
   ok    at 60 fps it crashes and the flight is over
   ok    the velocity guard never trips (the fastest node 25.86 m/s off the CG, the guard 150)
@@ -140,7 +149,7 @@ the Cub into a trunk at 30 m/s, the centreline:
   ok    worker host, turns of 4, the page reading every 6: ends at step 168 (its first read at or after 165), the snapshot flagged at 168; bitwise the 60 fps run there, the same verdict (60360.1 J, 80 broken, 15763 yields; past the 60 fps end +94.121 J, +0 broken)
   ok    worker host, turns of 4, the page reading every 2: ends at step 168 (its first read at or after 165), the snapshot flagged at 168; bitwise the 60 fps run there, the same verdict (60360.1 J, 80 broken, 15763 yields; past the 60 fps end +94.121 J, +0 broken)
 the metal Cessna into a trunk at 30 m/s, the centreline:
-  the 60 fps run: 78 of 300 steps (over: the page ends it); CRASHED (broke up: the fuselage parted (TPB off the core) at 1.28 s), 35 members set, 49 broken, 22960.5 J; the fastest node 27.45 m/s off the CG (46 s)
+  the 60 fps run: 78 of 300 steps (over: the page ends it); CRASHED (broke up: the fuselage parted (TPB off the core) at 1.28 s), 35 members set, 49 broken, 22960.5 J; the fastest node 27.45 m/s off the CG (59 s)
   ok    the setup is TREE-CRASH's case to the bit (the lib's atTrunk cc1691c75459, here cc1691c75459)
   ok    at 60 fps it crashes and the flight is over
   ok    the velocity guard never trips (the fastest node 27.45 m/s off the CG, the guard 150)
@@ -159,7 +168,7 @@ the metal Cessna into a trunk at 30 m/s, the centreline:
   ok    worker host, turns of 4, the page reading every 6: ends at step 80 (its first read at or after 78), the snapshot flagged at 80; bitwise the 60 fps run there, the same verdict (33514.4 J, 57 broken, 1866 yields; past the 60 fps end +10553.887 J, +8 broken)
   ok    worker host, turns of 4, the page reading every 2: ends at step 80 (its first read at or after 78), the snapshot flagged at 80; bitwise the 60 fps run there, the same verdict (33514.4 J, 57 broken, 1866 yields; past the 60 fps end +10553.887 J, +8 broken)
 the Cub into a trunk at 30 m/s, the wing 2.5 m out:
-  the 60 fps run: 257 of 360 steps (over: the page ends it); CRASHED (a wing member broke at 1.37 s), 30 members set, 12 broken, 12599.6 J; the fastest node 23.73 m/s off the CG (53 s)
+  the 60 fps run: 257 of 360 steps (over: the page ends it); CRASHED (a wing member broke at 1.37 s), 30 members set, 12 broken, 12599.6 J; the fastest node 23.73 m/s off the CG (71 s)
   ok    the setup is TREE-CRASH's case to the bit (the lib's atTrunk 5d83a66f4601, here 5d83a66f4601)
   ok    at 60 fps it crashes and the flight is over
   ok    the velocity guard never trips (the fastest node 23.73 m/s off the CG, the guard 150)
@@ -178,7 +187,7 @@ the Cub into a trunk at 30 m/s, the wing 2.5 m out:
   ok    worker host, turns of 4, the page reading every 6: ends at step 260 (its first read at or after 257), the snapshot flagged at 260; bitwise the 60 fps run there, the same verdict (12599.6 J, 12 broken, 4571 yields; past the 60 fps end +0.000 J, +0 broken)
   ok    worker host, turns of 4, the page reading every 2: ends at step 260 (its first read at or after 257), the snapshot flagged at 260; bitwise the 60 fps run there, the same verdict (12599.6 J, 12 broken, 4571 yields; past the 60 fps end +0.000 J, +0 broken)
 the Cub dropped at FAR 23.473's limit sink:
-  the 60 fps run: 120 of 120 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 3.30 m/s off the CG (36 s)
+  the 60 fps run: 120 of 120 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 3.30 m/s off the CG (49 s)
   ok    at 60 fps nothing yields (0 yields, 0 J, nothing broken, no crash)
   ok    the velocity guard never trips (the fastest node 3.30 m/s off the CG, the guard 150)
   ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
@@ -196,7 +205,7 @@ the Cub dropped at FAR 23.473's limit sink:
   ok    worker host, turns of 4, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
   ok    worker host, turns of 4, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
 the metal Cessna dropped at FAR 23.473's limit sink:
-  the 60 fps run: 120 of 120 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 4.97 m/s off the CG (58 s)
+  the 60 fps run: 120 of 120 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 4.97 m/s off the CG (75 s)
   ok    at 60 fps nothing yields (0 yields, 0 J, nothing broken, no crash)
   ok    the velocity guard never trips (the fastest node 4.97 m/s off the CG, the guard 150)
   ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
@@ -214,7 +223,7 @@ the metal Cessna dropped at FAR 23.473's limit sink:
   ok    worker host, turns of 4, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
   ok    worker host, turns of 4, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
 the Cessna on floats dropped onto the water at FAR 23.473's limit sink:
-  the 60 fps run: 120 of 120 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 2.01 m/s off the CG (91 s)
+  the 60 fps run: 120 of 120 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 2.01 m/s off the CG (119 s)
   ok    at 60 fps nothing yields (0 yields, 0 J, nothing broken, no crash)
   ok    the velocity guard never trips (the fastest node 2.01 m/s off the CG, the guard 150)
   ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
@@ -232,7 +241,7 @@ the Cessna on floats dropped onto the water at FAR 23.473's limit sink:
   ok    worker host, turns of 4, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
   ok    worker host, turns of 4, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
 the Cub's 5 m/s level pancake on the water:
-  the 60 fps run: 240 of 240 steps; no crash, 7 members set, 0 broken, 225.5 J; the fastest node 8.26 m/s off the CG (42 s)
+  the 60 fps run: 240 of 240 steps; no crash, 7 members set, 0 broken, 225.5 J; the fastest node 8.26 m/s off the CG (57 s)
   ok    the velocity guard never trips (the fastest node 8.26 m/s off the CG, the guard 150)
   ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
   ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
@@ -249,7 +258,7 @@ the Cub's 5 m/s level pancake on the water:
   ok    worker host, turns of 4, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
   ok    worker host, turns of 4, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
 the Cessna on floats' 5 m/s level pancake on the water:
-  the 60 fps run: 240 of 240 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 4.06 m/s off the CG (72 s)
+  the 60 fps run: 240 of 240 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 4.06 m/s off the CG (92 s)
   ok    the velocity guard never trips (the fastest node 4.06 m/s off the CG, the guard 150)
   ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
   ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
@@ -266,7 +275,7 @@ the Cessna on floats' 5 m/s level pancake on the water:
   ok    worker host, turns of 4, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
   ok    worker host, turns of 4, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
 the twin's float nose-in (90 km/h, 5 m/s, 20 deg):
-  the 60 fps run: 240 of 240 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 16.84 m/s off the CG (49 s)
+  the 60 fps run: 240 of 240 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 16.84 m/s off the CG (63 s)
   ok    the velocity guard never trips (the fastest node 16.84 m/s off the CG, the guard 150)
   ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
   ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
@@ -284,19 +293,22 @@ the twin's float nose-in (90 km/h, 5 m/s, 20 deg):
   ok    worker host, turns of 4, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
   145/145 checks
 GATE DMGFPS: PASS
-[run_gates] 12/14 jobs done · running REALBAND 24 s
-[run_gates] 12/14 jobs done · running REALBAND 54 s
-[run_gates] 12/14 jobs done · running REALBAND 84 s
-[run_gates] 12/14 jobs done · running REALBAND 114 s
-[run_gates] 12/14 jobs done · running REALBAND 144 s
-[run_gates] 12/14 jobs done · running REALBAND 174 s
-[run_gates] 12/14 jobs done · running REALBAND 204 s
-[run_gates] 13/14 jobs done · running DMGINTEGRITY 16 s
-[run_gates] 13/14 jobs done · running DMGINTEGRITY 46 s
-[run_gates] 13/14 jobs done · running DMGINTEGRITY 76 s
-[run_gates] 13/14 jobs done · running DMGINTEGRITY 106 s
+[run_gates] 12/14 jobs done · running REALBAND 6 s
+[run_gates] 12/14 jobs done · running REALBAND 36 s
+[run_gates] 12/14 jobs done · running REALBAND 66 s
+[run_gates] 12/14 jobs done · running REALBAND 96 s
+[run_gates] 12/14 jobs done · running REALBAND 126 s
+[run_gates] 12/14 jobs done · running REALBAND 156 s
+[run_gates] 12/14 jobs done · running REALBAND 186 s
+[run_gates] 12/14 jobs done · running REALBAND 216 s
+[run_gates] 12/14 jobs done · running REALBAND 246 s
+[run_gates] 13/14 jobs done · running DMGINTEGRITY 2 s
+[run_gates] 13/14 jobs done · running DMGINTEGRITY 32 s
+[run_gates] 13/14 jobs done · running DMGINTEGRITY 62 s
+[run_gates] 13/14 jobs done · running DMGINTEGRITY 92 s
+[run_gates] 13/14 jobs done · running DMGINTEGRITY 122 s
 === DMGINTEGRITY ===
-(107 s, 6 builds + the V-tail Cub)
+(133 s, 6 builds + the V-tail Cub)
 Cub:
 1. the strip component test (G1820)
   ok    intact: one piece, all 28 strips live, none on two pieces
@@ -314,7 +326,7 @@ Cub:
   ok    slack in normal operations (the shortest over its closing length): the load test to 5.7 g 1.16 (HELD), a flown pull to 4.20 g 1.16, FAR 23.473's drop 1.16
   ok    THE ENGINE THROUGH THE FIREWALL, a severe nose-in on the ground: without the limiters CGE 0.35 m into bay 0, ENGR 0.34 m into bay 0, MNTBL 0.33 m into bay 0, MNTBR 0.31 m into bay 0, ENGL 0.23 m into bay 0, MNTTR 0.22 m into bay 0, MNTTL 0.22 m into bay 0; with them none (16 broken, CRASHED, finite)
 4. the cost
-  REPORT  a break event (12 members, the union-find over 404 beams / 97 nodes, 28 strips): 21.1 us
+  REPORT  a break event (12 members, the union-find over 404 beams / 97 nodes, 28 strips): 28.1 us
 Jodel:
 1. the strip component test (G1820)
   ok    intact: one piece, all 28 strips live, none on two pieces
@@ -332,7 +344,7 @@ Jodel:
   ok    slack in normal operations (the shortest over its closing length): the load test to 5.7 g 1.13 (HELD), a flown pull to 4.08 g 1.13, FAR 23.473's drop 1.13
   ok    THE ENGINE THROUGH THE FIREWALL, a severe nose-in on the ground: without the limiters MNTTR 0.41 m into bay 0, MNTBR 0.40 m into bay 0, MNTTL 0.27 m into bay 0, ENGL 0.26 m into bay 1, MNTBL 0.26 m into bay 0, CGE 0.24 m into bay 0, MNTTL 0.21 m into bay 1, ENGR 0.15 m into bay 0, ENGL 0.14 m into bay 0; with them none (30 broken, CRASHED, finite)
 4. the cost
-  REPORT  a break event (12 members, the union-find over 502 beams / 115 nodes, 28 strips): 25.1 us
+  REPORT  a break event (12 members, the union-find over 502 beams / 115 nodes, 28 strips): 47.5 us
 metal Cessna:
 1. the strip component test (G1820)
   ok    intact: one piece, all 33 strips live, none on two pieces
@@ -351,7 +363,7 @@ metal Cessna:
   ok    THE ENGINE THROUGH THE FIREWALL, a severe nose-in on the ground: without the limiters ENGL 0.41 m into bay 0, MNTBL 0.24 m into bay 0, MNTBR 0.24 m into bay 0, MNTBL 0.19 m into bay 4 (off its mount), MNTTL 0.15 m into bay 0, ENGR 0.13 m into bay 0, CGE 0.11 m into bay 0, CGE 0.11 m into bay 5 (off its mount), ENGL 0.10 m into bay 4 (off its mount), MNTBR 0.06 m into bay 5 (off its mount); with them none (46 broken, CRASHED, finite)
   REPORT  the probe elsewhere, with them (not a limiter's: a detached part or a folded panel, §8.2): tw:TW 0.12 m bay 5 off @0.30; wing0L:WF 0.10 m bay 4 off @1.50; stab:HB 0.06 m bay 5 @1.67; stab:HB 0.06 m bay 5 @1.42; wing0L:WR 0.05 m bay 4 off @1.57
 4. the cost
-  REPORT  a break event (12 members, the union-find over 495 beams / 117 nodes, 33 strips): 32.2 us
+  REPORT  a break event (12 members, the union-find over 495 beams / 117 nodes, 33 strips): 38.2 us
 Cessna floats:
 1. the strip component test (G1820)
   ok    intact: one piece, all 27 strips live, none on two pieces
@@ -366,7 +378,7 @@ Cessna floats:
   ok    28 limiters (engine-firewall) with the layer on, none off; the build's own 543 members either way (the limiters are no members)
   ok    slack in normal operations (the shortest over its closing length): the load test to 5.7 g 1.12 (HELD), a flown pull to 4.90 g 1.11, FAR 23.473's drop 1.11
 4. the cost
-  REPORT  a break event (12 members, the union-find over 543 beams / 134 nodes, 27 strips): 25.6 us
+  REPORT  a break event (12 members, the union-find over 543 beams / 134 nodes, 27 strips): 35.9 us
 twin floatplane:
 1. the strip component test (G1820)
   ok    intact: one piece, all 28 strips live, none on two pieces
@@ -380,7 +392,7 @@ twin floatplane:
 3. SUPPORT limiters (G1822)
   ok    0 limiters (none: no nose engine) with the layer on, none off; the build's own 500 members either way (the limiters are no members)
 4. the cost
-  REPORT  a break event (12 members, the union-find over 500 beams / 123 nodes, 28 strips): 27.5 us
+  REPORT  a break event (12 members, the union-find over 500 beams / 123 nodes, 28 strips): 27.4 us
 Super Petrel:
 1. the strip component test (G1820)
   ok    intact: one piece, all 42 strips live, none on two pieces
@@ -396,7 +408,7 @@ Super Petrel:
 3. SUPPORT limiters (G1822)
   ok    0 limiters (none: no nose engine) with the layer on, none off; the build's own 845 members either way (the limiters are no members)
 4. the cost
-  REPORT  a break event (22 members, the union-find over 845 beams / 184 nodes, 42 strips): 43.0 us
+  REPORT  a break event (22 members, the union-find over 845 beams / 184 nodes, 42 strips): 62.7 us
 The V-tail Cub (its tail strips read the body axes: the SPLIT path):
   ok    stab:attach + tw:gear broken: 2 tail strips split onto the core (they kept 75 %, 75 % of their weight; renormalised to 1.000, 1.000), 2 dropped (50 %, 50 % on the core: under 70 %); none on two pieces
 Broke up (the flight over at once): metal Cessna, a trunk at 30 m/s, the centreline: at 1.29 s (TPB); metal Cessna, a trunk at 30 m/s, the wing 2.5 m out: at 1.43 s (TPB); metal Cessna, a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): at 0.12 s (TPB); Cessna floats, a severe float nose-in (150 km/h, 10 m/s, 60 deg): at 0.15 s (TPB); twin floatplane, a severe float nose-in (150 km/h, 10 m/s, 60 deg): at 0.13 s (TPB)
@@ -410,7 +422,7 @@ FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damp
 GATE DMGDAMP: FAIL (4)
 (exit code 1)
 === DMGFABRIC ===
-(75 s)
+(104 s)
 1. the panels
   ok    cub: 41 covered panels, 50.42 m2, all fabric ({"fabric":41})
   ok    jodel: 41 covered panels, 45.32 m2, all fabric ({"fabric":41})
@@ -484,7 +496,7 @@ selftest red on a stall speed 2 % up: archaeo moved, build and core unchanged: m
   FAIL dc3r moved, the core changed (3fce445188586285 -> 3eacfe40ee1bbc6b): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
   FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
   FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
-  18 planes in 218 s
+  18 planes in 274 s
 GATE REALBAND: FAIL
 (exit code 1)
 === STICKERFIT ===
@@ -649,11 +661,11 @@ GATE COOL: PASS
   at the freeze: step 359, 2.064 m/s (60 s of that is 124 m); held after 15 steps, 0.525 m on; the page back: 58 steps in its first second (at most 1 a turn), stalls 1, 59.767 s let go
   ok   a 60 s page freeze: the host HOLDS 250 ms past the last beat (15 steps), the aeroplane 0.525 m from where the page last drew it (< 3; 124 m unheld)
   ok   the page back: the flight goes on from where it held at real time (58 steps in the first second, at most 1 a turn) - the 59.767 s lost not owed, no teleport
-the page's world (the whole boot): 7370 ms
+the page's world (the whole boot): 8513 ms
 2 LOCKSTEP (600 steps a build, Jolene + premises, HOME's stand)
-  the host: init 7157 ms, the trimmed boot 79.0 MiB
+  the host: init 8359 ms, the trimmed boot 79.0 MiB
   ok   stock: the host's aeroplane is the page's (97:cc32d81a, 97 nodes, 70 substeps)
-  ok   stock: every step's FNV(p, v) equal, 0..600 (final 5eae9614, page 4609 ms)
+  ok   stock: every step's FNV(p, v) equal, 0..600 (final 5eae9614, page 5360 ms)
   ok   stock: the view's p at the newest snapshot is the page's, bit for bit
   ok   stock: cgPos / cgVel / totalM are the solver's (-147.297, 31.592, 586.648; 497.25 kg)
   ok   stock: axes and bodyOrigin are the solver's
@@ -664,7 +676,7 @@ the page's world (the whole boot): 7370 ms
   ok   stock: the world-version counter moved with the day (0 -> 1), no command late, step index 600
   ok   the view interpolates at T less its delay (1.50 steps) in its ring of 5: alpha 0.500 halfway between the two newest, 0.750 between the 4th and 3rd newest 2.25 steps back, clamped to the ring's oldest and the newest snapshot
   ok   cessnaMetal: the host's aeroplane is the page's (117:5fa5f20c, 117 nodes, 135 substeps)
-  ok   cessnaMetal: every step's FNV(p, v) equal, 0..600 (final d46691bb, page 7537 ms)
+  ok   cessnaMetal: every step's FNV(p, v) equal, 0..600 (final d46691bb, page 9456 ms)
   ok   cessnaMetal: the view's p at the newest snapshot is the page's, bit for bit
   ok   cessnaMetal: cgPos / cgVel / totalM are the solver's (-147.787, 31.738, 589.334; 1069.44 kg)
   ok   cessnaMetal: axes and bodyOrigin are the solver's
@@ -674,7 +686,7 @@ the page's world (the whole boot): 7370 ms
   ok   cessnaMetal: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
   ok   cessnaMetal: the world-version counter moved with the day (1 -> 2), no command late, step index 600
   ok   cubPod: the host's aeroplane is the page's (101:d259ec85, 101 nodes, 76 substeps)
-  ok   cubPod: every step's FNV(p, v) equal, 0..600 (final 9664dba0, page 3953 ms)
+  ok   cubPod: every step's FNV(p, v) equal, 0..600 (final 9664dba0, page 5815 ms)
   ok   cubPod: the view's p at the newest snapshot is the page's, bit for bit
   ok   cubPod: cgPos / cgVel / totalM are the solver's (-152.094, 31.750, 617.510; 492.00 kg)
   ok   cubPod: axes and bodyOrigin are the solver's
@@ -690,19 +702,19 @@ the page's world (the whole boot): 7370 ms
   ok   cessnaMetal loaded, delivered at step 300: every step's FNV(p, v) equal, 0..600 (final 37c077d1)
   ok   cessnaMetal loaded, delivered at step 300: the view's cgPos and totalM are the solver's (1069.44 kg, nothing aboard)
 3 REAL TIME (3.5 s on the host's own clock, a 60 Hz render loop busy 8 ms a frame)
-  the page frozen 1.5 s: 14 steps while it was (held), 30 in the half second after; 1 stall, 1.270 s let go
-  ok   the worker thread holds through a 1.5 s page freeze (14 steps, <= 21) and goes on after it (30 steps in 0.5 s, 1.270 s let go)
-  transport: a 4.8 KB snapshot buffer there and back (transferred) p50 0.043 / p99 0.563 ms
-  a snapshot's one-way latency (published -> taken; the render loop is busy 8 ms of each frame) p50 2.723 / p90 8.977 / max 15.042 ms
-  the pose age at the render (now less when the host held the drawn state; interpolated at T - 1 step) p50 21.749 / p90 25.449 ms
-  the render thread's physics: take 0.051 / max 0.127 ms a snapshot, frame 0.058 / max 0.152 ms a frame
-  the host: 254 steps in 3.5 s + the freeze, step 6.707 ms (eased), dilation 0.996, dropped 0.000 s (0 turns), 255 snapshots, buffers allocated 0 (0 after the first second), 238 frames drawn
-  ok   the host's clock ran (254 steps, 255 snapshots)
+  the page frozen 1.5 s: 14 steps while it was (held), 30 in the half second after; 1 stall, 1.272 s let go
+  ok   the worker thread holds through a 1.5 s page freeze (14 steps, <= 21) and goes on after it (30 steps in 0.5 s, 1.272 s let go)
+  transport: a 4.8 KB snapshot buffer there and back (transferred) p50 0.043 / p99 1.417 ms
+  a snapshot's one-way latency (published -> taken; the render loop is busy 8 ms of each frame) p50 4.165 / p90 10.421 / max 16.218 ms
+  the pose age at the render (now less when the host held the drawn state; interpolated at T - 1 step) p50 49.837 / p90 55.923 ms
+  the render thread's physics: take 0.048 / max 2.901 ms a snapshot, frame 0.060 / max 0.249 ms a frame
+  the host: 254 steps in 3.5 s + the freeze, step 8.878 ms (eased), dilation 0.992, dropped 0.000 s (0 turns), 242 snapshots, buffers allocated 0 (0 after the first second), 238 frames drawn
+  ok   the host's clock ran (254 steps, 242 snapshots)
   ok   every action applied once and logged with its step (start@18, impulse@60, manual@90, hand@90, manual@138, setDay@168)
   ok   the view: no stray step, the same aeroplane, not diverged
-  ok   the host's log replayed inline reproduces all 255 published snapshots to the bit
+  ok   the host's log replayed inline reproduces all 242 published snapshots to the bit
 4 THE BOOT
-  ok   the page's fetch path (the manifest, gzip through DecompressionStream) gives island_node's bytes, key for key (639 ms)
+  ok   the page's fetch path (the manifest, gzip through DecompressionStream) gives island_node's bytes, key for key (664 ms)
   NB the page's own boot after its makeWorld: grid.ttype stamped in place (27_premises stampTtype) - never hand the host a boot a world was made on
   ok   the trimmed boot: the height tree + cover / canopy / coast / lake / ttype, no albedo, tint, ori1, ndvi or far tree
   decoded: trimmed 79.0 MiB of the whole boot's 180.9 MiB (ARCH §1.6 estimated 70-80 MB)
@@ -711,20 +723,20 @@ the page's world (the whole boot): 7370 ms
   ok   index.html publishes SIM_HOST (the starter, the Blob's source) and SIM_VIEW
   ok   the host's thread raised nothing
 
-52 checks, 0 failed, 67.1 s
+52 checks, 0 failed, 89.7 s
 GATE SIMWORKER: PASS
 === PREMRASTER ===
 PASS the raster is on when asked for (groundRaster)
 PASS and off by default (the analytic ground, the same bits)
 FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
 PASS the stand's pad reads its level (30.600 m): 0.0e+0 m at 400 points round it
-  the raster: 18891 tiles baked (0.25 m 4753, 1 m 9429, 0.5 m 1651, 0.2222222222222222 m 2586, 0.8888888888888888 m 420, 0.4444444444444444 m 52), 80850 tiles the ground itself, 50.3 MB, 16435 evicted, 2.37 ms a tile
+  the raster: 18891 tiles baked (0.25 m 4753, 1 m 9429, 0.5 m 1651, 0.2222222222222222 m 2586, 0.8888888888888888 m 420, 0.4444444444444444 m 52), 80850 tiles the ground itself, 50.3 MB, 16435 evicted, 2.65 ms a tile
 PASS the ceiling bounds the raster's ground: 284 rectangles, 517528 points, 0 above it
 PASS a composition takes its own cap (rasterCap 2097152 B)
 PASS the 2 MB cache answers as the 48 MB one, bit for bit: 66264 reads, 0 differ (24723 evicted, 2.09 MB held)
 PASS the cache is an LRU: the stand's tile, read between every two of a sweep's reads (7047 evictions), is made 0 time(s) - the sweep alone makes 7142 tiles, with the stand's reads 7142
 PASS the surface and exclude indexes answer as the scans on 1336025 points (0 surface, 0 exclude differ)
-  surfaceAt 266 -> 53 ms, excludeAt 813 -> 36 ms (90 k points, 4 m round the stand)
+  surfaceAt 263 -> 39 ms, excludeAt 636 -> 32 ms (90 k points, 4 m round the stand)
 GATE PREMRASTER: FAIL
 (exit code 1)
 === MICRO ===
@@ -779,21 +791,21 @@ GATE MICRO: FAIL
 (exit code 1)
 
 ──────── summary ────────
-ONEWAYLAND PASS   106.3 s
-STABILATOR PASS     6.1 s
-WILGAGEAR PASS   161.0 s
-DMGFPS    PASS   138.1 s
-DMGINTEGRITY PASS   107.0 s
-DMGDAMP   FAIL   102.3 s
-DMGFABRIC PASS    75.0 s
-REALBAND  FAIL   217.6 s
-STICKERFIT PASS   191.0 s
-DESIGNSIM FAIL   112.2 s
-COOL      PASS    91.3 s
-SIMWORKER PASS    67.4 s
-PREMRASTER FAIL   310.9 s
-MICRO     FAIL   146.1 s
-total           1832.3 s
-wall            1291.6 s  (jobs 2)
+ONEWAYLAND PASS   127.8 s
+STABILATOR PASS     9.7 s
+WILGAGEAR PASS   229.1 s
+DMGFPS    PASS   182.3 s
+DMGINTEGRITY PASS   133.0 s
+DMGDAMP   FAIL   155.4 s
+DMGFABRIC PASS   104.1 s
+REALBAND  FAIL   274.2 s
+STICKERFIT PASS   245.5 s
+DESIGNSIM FAIL   175.6 s
+COOL      PASS   125.6 s
+SIMWORKER PASS    90.0 s
+PREMRASTER FAIL   356.6 s
+MICRO     FAIL   168.0 s
+total           2376.9 s
+wall            1662.3 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
