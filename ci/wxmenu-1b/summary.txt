@@ -15,5 +15,13 @@ WXMENU FAIL   [GATE WXMENU: FAIL]
       FAIL SLIDERS: blue picked again reads as itself
       FAIL SLIDERS: blue picked again reads as itself
 FOG PASS   [GATE FOG: PASS]
+CLOUD FAIL   [GATE CLOUD: FAIL (3 of 257)]
+      FAIL the clouds panel carries the low deck's cover and type
+      FAIL the day slot no longer draws the cover itself; the day panel opens the clouds flyout
+      FAIL the weather menu carries the upper deck (cover, type, base) and writes it as the day's cloudUpper
+UISMOKE PASS   [GATE UISMOKE: PASS]
+MEDIA PASS   [GATE MEDIA: PASS]
+VIEW PASS   [GATE VIEW: PASS]
+HONESTY PASS   [GATE HONESTY: PASS]
 
-totals: 5 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+totals: 9 PASS, 2 FAIL, 0 NO VERDICT, 0 SKIP; DONE
