@@ -26,7 +26,7 @@
 
 const { makeWorld, makeSim, makePilot, placeAtAerodrome,
         buildGen, genDensityAlt, makeAtmos, GEN_DEFAULT,
-        GEN_FUELS } = require('./flight_core.js');
+        GEN_FUELS, POWERPLANTS } = require('./flight_core.js');
 const { runCircuit } = require('./circuit_harness.js');
 
 let fails = 0;
@@ -190,8 +190,11 @@ console.log('--- 3. electric against piston, in the same thin air ---');
   // ...AND THE SAME PROPELLER, stated (REDS, 19 Dec): since ENGINE-DIALS (75e9863bb, 11 Nov) a bare custom engine gets the
   // generic 1.80 m disc, no longer its type row's 1.73 m - the turbine left the ground in 155 m against the piston's 158 on
   // the bigger propeller alone. On the piston's own disc: 158 -> 159 m, the kerosene's metre
+  // ...AND THE SAME DRY MASS, read off the row (ENGINE ROWS, 22 Dec 2026): the Rotax row went 58 -> 52.7 kg when the rows
+  // turned dry (no starter, no alternator: the electrical ledger weighs those), and a fixed 58 made the "same aeroplane"
+  // 5.3 kg heavier on the turbine - +9.49 kg read against +2.95 expected. The premise is the same mass, so it is read here
   const tur = sheetOf('rotax912_warp', {
-    name: 'test turbine 60 kW', mass: 58, powerW: 59600, rpm: 2200,
+    name: 'test turbine 60 kW', mass: POWERPLANTS.rotax912_warp.engine.mass, powerW: 59600, rpm: 2200,
     aspiration: 'turbine', family: 'turbine', cooling: 'liquid', flatK: 1.3 }, pis && pis.def.params.prop.D);
   if (!pis || !ele) fail('no density-altitude sheet for one of the builds');
   else {

@@ -23,6 +23,11 @@
 //    1.8 - the row's numbers, which fly nothing: 00_registry's ENGINE-DIALS C note; the flown propeller is params.prop).
 //    Measured: those 4 fields are the def's only difference, and
 //    the 300 flown steps are the base's to the bit on all six builds (sim digests unchanged)
+//    RE-PINNED 23 Dec (REDS, on hp-test-3b 7187fb26c): the C172 on floats' def c3cf46f1:181090 -> eb71960f:180770 and its
+//    sheet eacab22e:9943 -> 7bf6359a:9942, nothing else. Why: engrows-1 (WS-425, the dry convention; the user keeps the
+//    engine sizes in the release) set its Lycoming O-540-B2C5 (o540_hartzell) 176 -> 168.7 kg dry, and 579fb232f's
+//    re-bless took the certificate/flown bytes only. Measured (JOB reds-pod3b-1): the O-540 put back to 176 kg gives
+//    the old def and sheet to the digit; the other five builds' def and sheet are unchanged either way
 // B. THE PART on each build (the default pod): its resolved shape inside the body's run, its cargo space (kind 'pod',
 //    box, floor limit, rated load = the limit x the floor, its station, a door that opens onto the box), its ledger
 //    rows (the shell empty weight at its centroid, the price, the load as payload at the hold's centroid), the shell

@@ -38,8 +38,28 @@ const SHOW = process.argv.includes('--show');
 const F = [], lines = [];
 const ok = (cond, label, info) => { lines.push((cond ? '  ok   ' : '  FAIL ') + label + (info ? ' - ' + info : '')); if (!cond) F.push(label); };
 
-const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8') });
-if (!W) { console.log('GATE SLOPE: FAIL (the island world did not load)'); process.exit(1); }
+// SLOPE-SMOOTH (A0, 22 Dec; GATE SLOPE 1, 2 and 3 red since the user's AFB39 map edits, 10 Dec: Skyline 280 -> 333.7 m and
+// a new profile put the stations, len / 2 - 180 and the 3 % one, on other ground - the steep one 11.4 % now, rolling into
+// 11 -> 7 %, the mild one on a bumpy patch). Measured on master 28eb53644 (D:/Dev/_tmp/a0-slope/probe.js), the same runs:
+//   the strip WITHOUT its micro (smooth): free roll +0.3 % of the law, push uphill 0.0 %, the hold 0.08 cm - the slope law
+//     is the solver's to the per cent;
+//   the strip WITH its micro (chaos 0.55, the tandem cam on): -7.8 %, +5.1 %, 3.22 cm - the energy method gives Crr paid
+//     0.0538 / 0.0542 against 0.050: the bumps' own rolling loss (the tandem cam, Schmeitz & Pacejka), and parked the
+//     wheels roll ~3 cm into a hollow during the settle and stop (0.1 cm/s by 7 s);
+//   the micro on, the cam off: -0.7 %, +3.4 %, 2.97 cm - the loss is the cam's, the settle is the bumps'.
+// So rows 1-3 (the SLOPE's law, g (sin -+ Crr cos), and the hold under Crr) are judged on the strip's own ground without
+// its micro - the law they state, at the same bounds (5 %, 2 cm) - and the real strip, micro and cam on, gets its own rows:
+// it rolls, and the bumps cost 0.001-0.006 of Crr on top (the energy over the roll; measured 0.0038 rolling down, 0.0042
+// pushed up - so a bump loss that grows past half again, or vanishes, reds), and parked it settles (6-10 s under row 3's
+// 2 cm; measured 0.87 cm in 6-10 s, 3.22 cm in 2-10 s;
+// a wheel rolling into a hollow whose wall beats Crr is physics, A0's ruling (a) of 24 Nov, row 5). Rows 4 and 5 stay on
+// the real strip, as before.
+const RAW = fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8');
+const WR = IN.islandWorld('jolene', { premises: RAW });
+const WS = (() => { const j = JSON.parse(RAW); let hit = 0; for (const r of (j.layers && j.layers.runways) || []) if (r.id === 'tw_ski' && r.micro) { delete r.micro; hit++; }
+  return hit ? IN.islandWorld('jolene', { premises: JSON.stringify(j) }) : null; })();
+if (!WR || !WS) { console.log('GATE SLOPE: FAIL (the island world did not load' + (WR && !WS ? ', or tw_ski has no micro to take off' : '') + ')'); process.exit(1); }
+let W = WS;
 const A = DS.ARCHETYPES.find(x => x.key === 'motorglider');
 const def = C.buildGen(DS.designBake(A.sel, A.over));
 const alt = W.aerodromes.find(a => a.id === 'tw_ski');
@@ -50,7 +70,7 @@ const gradeAt = (x, z, dx, dz) => (W.terrainH(x + dx * 2, z + dz * 2) - W.terrai
 const stationOf = want => { let best = null; for (let s = -alt.len / 2 + 20; s <= alt.len / 2 - 20; s += 1) {
   const g = gradeAt(alt.x + ux * s, alt.z + uz * s, ux, uz); if (!best || Math.abs(g - want) < Math.abs(best.g - want)) best = { s, g }; } return best; };
 const steep = { s: alt.len / 2 - 180, g: gradeAt(alt.x + ux * (alt.len / 2 - 180), alt.z + uz * (alt.len / 2 - 180), ux, uz) };
-const mild = stationOf(0.03);
+const mild = stationOf(0.03);   // (on the smooth ground: rows 1-3)
 
 // one run: placed at station s, nose along `hdg`, engine off; opt.brake, opt.push (m/s along the nose, at t = 0)
 function run(s, hdg, T_, opt) {
@@ -63,7 +83,7 @@ function run(s, hdg, T_, opt) {
   if (o.push) { const gr = gradeAt(sim.cgPos()[0], sim.cgPos()[2], fx, fz); for (let i = 0; i < sim.n; i++) { sim.v[i * 3] += fx * o.push; sim.v[i * 3 + 1] += gr * o.push; sim.v[i * 3 + 2] += fz * o.push; } }
   const rows = [], dt = 1 / 60;
   for (let fr = 0; fr <= T_ * 60; fr++) {
-    if (fr % 30 === 0) { const cg = sim.cgPos(), cv = sim.cgVel(); rows.push({ t: fr * dt, x: cg[0], z: cg[2], vAl: cv[0] * fx + cv[2] * fz, g: gradeAt(cg[0], cg[2], fx, fz), nan: !isFinite(cg[0] + cg[1] + cg[2]) }); }
+    if (fr % 30 === 0) { const cg = sim.cgPos(), cv = sim.cgVel(); rows.push({ t: fr * dt, x: cg[0], y: cg[1], z: cg[2], vAl: cv[0] * fx + cv[2] * fz, g: gradeAt(cg[0], cg[2], fx, fz), nan: !isFinite(cg[0] + cg[1] + cg[2]) }); }
     if (fr < T_ * 60) sim.step(dt);
   }
   if (SHOW) for (const r of rows) console.log('    t ' + r.t.toFixed(1) + ' vAlong ' + r.vAl.toFixed(3) + ' grade(nose +up) ' + (r.g * 100).toFixed(2) + ' %');
@@ -76,8 +96,11 @@ const lawOf = (rows, t0, t1, sgn) => { const rs = rows.filter(r => r.t >= t0 - 1
   const c = 1 / Math.sqrt(1 + gr * gr); return G * (gr * c + sgn * CRR * c); };
 const accel = (rows, t0, t1) => (at(rows, t1).vAl - at(rows, t0).vAl) / (t1 - t0);
 const pct = (a, b) => (100 * (a - b) / b).toFixed(1) + ' %';
+// the rolling coefficient the roll PAID over [t0, t1], by energy along the CG's own path: (g dh - d(v^2/2)) / (g ds)
+const crrPaid = (rows, t0, t1) => { const a = at(rows, t0), b = at(rows, t1), ds = Math.hypot(b.x - a.x, b.z - a.z);
+  return ds > 0 ? (G * (a.y - b.y) - 0.5 * (b.vAl * b.vAl - a.vAl * a.vAl)) / (G * ds) : NaN; };
 
-console.log('SLOPE: the motorglider (' + def.nodes.length + ' nodes) at ' + alt.id + ', grass Crr ' + CRR + '; steep station s ' + steep.s + ' grade ' + (steep.g * 100).toFixed(2) + ' %, mild station s ' + mild.s + ' grade ' + (mild.g * 100).toFixed(2) + ' %');
+console.log('SLOPE: the motorglider (' + def.nodes.length + ' nodes) at ' + alt.id + ' (rows 1-3 on its ground without the micro), grass Crr ' + CRR + '; steep station s ' + steep.s + ' grade ' + (steep.g * 100).toFixed(2) + ' %, mild station s ' + mild.s + ' grade ' + (mild.g * 100).toFixed(2) + ' %');
 ok(steep.g > 0.07 && mild.g > 0.02 && mild.g < CRR - 0.01, '0 the stations: a steep one over Crr and a mild one under it', 'steep ' + (steep.g * 100).toFixed(2) + ' %, mild ' + (mild.g * 100).toFixed(2) + ' %');
 
 // 1 THE FREE ROLL (the nose downhill: hdg + PI)
@@ -94,6 +117,20 @@ ok(steep.g > 0.07 && mild.g > 0.02 && mild.g < CRR - 0.01, '0 the stations: a st
 // 3 THE HOLD UNDER Crr (no brake, ~3 %, the nose downhill)
 { if (SHOW) console.log('  3 the hold under Crr'); const R = run(mild.s, alt.hdg + Math.PI, 10);
   const d = drift(R, 2, 10); ok(d < 0.02, '3 parked on ' + (mild.g * 100).toFixed(1) + ' % (under Crr), no brake: it stays', (d * 100).toFixed(2) + ' cm in 2-10 s (' + (drift(R, 6, 10) * 100).toFixed(2) + ' cm in 6-10 s)'); }
+// THE REAL STRIP (micro and the tandem cam on): from here on
+W = WR;
+{ const g0 = gradeAt(alt.x + ux * steep.s, alt.z + uz * steep.s, ux, uz), mR = stationOf(0.03);
+  if (SHOW) console.log('  1b the free roll on the real strip');
+  // (the bump loss over Crr: measured 22 Dec on 28eb53644 0.0038 down / 0.0042 up; pinned 0.001-0.006)
+  const BUMP_LO = 0.001, BUMP_HI = 0.006;
+  const R1 = run(steep.s, alt.hdg + Math.PI, 10), c1 = crrPaid(R1, 2, 10);
+  ok(!R1.some(r => r.nan) && drift(R1, 0, 10) > 10 && c1 - CRR >= BUMP_LO && c1 - CRR <= BUMP_HI, '1b the free roll on the real strip (its micro): it rolls, the bumps cost 0.001-0.006 of Crr on top (measured 0.0038)', 'Crr paid ' + c1.toFixed(4) + ' (grass ' + CRR + ', bumps +' + (c1 - CRR).toFixed(4) + '), ' + drift(R1, 0, 10).toFixed(1) + ' m in 10 s, the station ' + (g0 * 100).toFixed(2) + ' %');
+  if (SHOW) console.log('  2b the push uphill on the real strip');
+  const R2 = run(steep.s, alt.hdg, 8, { push: 4.4 }), c2 = crrPaid(R2, 0.5, 2.5);
+  ok(c2 - CRR >= BUMP_LO && c2 - CRR <= BUMP_HI && at(R2, 8).vAl < -0.3, '2b pushed uphill on the real strip: the bumps cost 0.001-0.006 of Crr on top (measured 0.0042), it rolls back', 'Crr paid ' + c2.toFixed(4) + ' (bumps +' + (c2 - CRR).toFixed(4) + '), vAlong at 8 s ' + at(R2, 8).vAl.toFixed(2) + ' m/s');
+  if (SHOW) console.log('  3b parked on the real strip');
+  const R3 = run(mR.s, alt.hdg + Math.PI, 10), dS3 = drift(R3, 6, 10);
+  ok(dS3 < 0.02, '3b parked on the real strip at ' + (mR.g * 100).toFixed(1) + ' % (under Crr), no brake: it settles (6-10 s under 2 cm; measured 0.87 cm, 3.22 cm in 2-10 s)', (dS3 * 100).toFixed(2) + ' cm in 6-10 s (' + (drift(R3, 2, 10) * 100).toFixed(2) + ' cm in 2-10 s: the settle into the bumps)'); }
 // 4 THE BRAKES (~9 %, the nose downhill)
 { if (SHOW) console.log('  4 the brakes'); const R = run(steep.s, alt.hdg + Math.PI, 10, { brake: 1 });
   const d = drift(R, 2, 10); ok(d < 0.03, '4 parked on ~9 % with the brakes on: it holds', (d * 100).toFixed(2) + ' cm in 2-10 s (' + (drift(R, 6, 10) * 100).toFixed(2) + ' cm in 6-10 s)'); }

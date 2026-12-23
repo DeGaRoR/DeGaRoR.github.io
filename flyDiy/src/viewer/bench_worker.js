@@ -301,6 +301,7 @@ function certStorePut(key, C, ver) {
 function benchWorkerBody(CORE, BW) {
   const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
   let cur = null;                       // the one job in flight
+  let held = false;                     // WS-453: the certificate waits between its cases while the page says the flight is behind
   const post = (m, tr) => { try { postMessage(m, tr || []); } catch (e) { postMessage(m); } };
   const loop = () => {
     const J = cur; if (!J) return;
@@ -336,6 +337,7 @@ function benchWorkerBody(CORE, BW) {
       }
       if (J.kind === 'cert') {
         // G1891: one case a turn (benchCertSteps), the event loop between them; the answer and done
+        if (held) { setTimeout(loop, 250); return; }   // WS-453: held between two cases while the flight is behind real time
         const r = J.it.next();
         if (!r.done) { setTimeout(loop, 0); return; }
         cur = null;
@@ -358,6 +360,7 @@ function benchWorkerBody(CORE, BW) {
   self.onmessage = e => {
     const job = e.data || {};
     if (job.kind === 'stop') { cur = null; return; }
+    if (job.kind === 'pace') { held = !!job.hold; return; }   // WS-453 (app.js certPace): the job in flight is kept, only paced
     try {
       if (job.kind === 'load') {
         const run = BW.benchLoadRun(CORE, job);
