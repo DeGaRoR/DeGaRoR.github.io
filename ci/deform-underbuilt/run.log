@@ -34,3 +34,21 @@ done builds/candidates/ruckus_2026-11-09.json nb 383 cert 16861 ms under 35 (t 1
 ### node --max-old-space-size=3000 under.js $PWD builds/candidates/carbon_cub_ss.json builds/candidates__carbon_cub_ss.json   (03:59:46)
 done builds/candidates/carbon_cub_ss.json nb 395 cert 31682 ms under 10 (t 1 c 9) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
 # exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/cessna172r_2026-11-08.json builds/cessna172r_2026-11-08.json   (04:00:20)
+done builds/cessna172r_2026-11-08.json nb 495 cert 28306 ms under 97 (t 41 c 89) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/candidates/electric_trainer.json builds/candidates__electric_trainer.json   (04:00:48)
+done builds/candidates/electric_trainer.json nb 508 cert 50755 ms under 89 (t 61 c 67) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD bugReports/cessnaFloatsWOrks.json builds/bugReports__cessnaFloatsWOrks.json   (04:01:39)
+done bugReports/cessnaFloatsWOrks.json nb 543 cert 33620 ms under 68 (t 20 c 61) tailJ 24 excl {"gear":106,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/rufus_2026-10-18_certified.json builds/rufus_2026-10-18_certified.json   (04:02:13)
+done builds/rufus_2026-10-18_certified.json nb 395 cert 17211 ms under 33 (t 16 c 22) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD builds/cub_2026-09-20.json builds/cub_2026-09-20.json   (04:02:31)
+done builds/cub_2026-09-20.json nb 404 cert 17101 ms under 20 (t 1 c 19) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
+### node --max-old-space-size=3000 under.js $PWD tools/fixtures/test_copies/cessnaMetal (1).json builds/tools__fixtures__test_copies__cessnaMetal__(1).json   (04:02:48)
+done tools/fixtures/test_copies/cessnaMetal (1).json nb 452 cert 23586 ms under 45 (t 12 c 42) tailJ 24 excl {"gear":15,"engine":3,"noPhysics":0}
+# exit 0
