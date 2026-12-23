@@ -1,0 +1,11 @@
+  == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  drag budget forced: held
+  wgSpan       budget: held 4, lite 0, rests 4 (+0 in the rest), owed 
+  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (7.8 s)
+  wgChord      budget: held 8, lite 0, rests 5 (+0 in the rest), owed 
+  wgChord      previews 1/4 (deformed 0)  objects 700/700  same  (noise 3)  []  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (6.7 s)
+  stSpan       budget: held 12, lite 0, rests 7 (+0 in the rest), owed 
+  stSpan       previews 2/4 (deformed 0)  objects 700/700  same  (noise 3)  []  release: partial [panel(always) cowlAft(always) stab(stSpan) ext(always); floor cut again] sliced [access light hinge] in 4 task(s)  (6.1 s)
+  s1X          budget: held 16, lite 0, rests 10 (+0 in the rest), owed 
+  s1X          previews 3/4 (deformed 0)  objects 700/700  same  (noise 3)  []  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (6.4 s)
+  seatH        budget: held 20, lite 0, rests 13 (+0 in the rest), owed 

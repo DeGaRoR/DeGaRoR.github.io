@@ -21,3 +21,6 @@ GATE INSTANT: FAIL (4 row(s) differ)
 ### master_labmouse_selftest start 03:50:58: cd /workspace/wt/labdrag-master/flyDiy && { [ -f tools/_labmouse_check.js ] || { echo NO SUCH FILE on this side; exit 0; }; node tools/_labmouse_check.js --selftest; }
 ### master_labmouse_selftest exit 0 (03:50:58)
 ### master_instant_lite start 03:50:58: cd /workspace/wt/labdrag-master/flyDiy && timeout 1700 node --max-old-space-size=4096 tools/_instant_check.js --budget lite
+### master_instant_lite exit 1 (04:06:39)
+GATE INSTANT: FAIL (4 row(s) differ)
+### master_instant_held start 04:06:39: cd /workspace/wt/labdrag-master/flyDiy && timeout 1700 node --max-old-space-size=4096 tools/_instant_check.js --budget held
