@@ -1,0 +1,25 @@
+DONE - exit codes: HEAD check 0, build 0, PANELRULES --show 1 (GATE PANELRULES: FAIL (2)), dump v1 0, dump --v2 0
+
+Exit code per line, as run from flyDiy/:
+rc=0 : test "$(git rev-parse HEAD | cut -c1-9)" = "45753b862" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+rc=0 : mkdir -p ci/ws553-a15; node tools/build.js > /dev/null 2>&1
+rc=1 : node tools/_panelrules_check.js --show > ci/ws553-a15/show.log 2>&1
+rc=0 : node tools/dash_layout_dump.js ci/ws553-a15 builds/candidates/dc3_2026-10.json > ci/ws553-a15/dump_v1.log 2>&1
+rc=0 : node tools/dash_layout_dump.js ci/ws553-a15 --v2 builds/candidates/dc3_2026-10.json > ci/ws553-a15/dump_v2.log 2>&1
+
+PANELRULES --show, the DC-3 (dc3_2026-10) board, alt/vsi rows (word for word):
+  dc3_2026-10: v1 18d/13s/0g lost []  v2 18d/13s/0g lost [] two-seat wide
+      dial alt x 0.225 y 0.454
+      dial vsi x 0.225 y 0.363
+      ctl  alt x 0.599 y 0.120
+  (block header and rows from show.log lines 142-163; the next block, cessna172r+engine selector, starts after)
+  FAIL dc3_2026-10: the alt inside the pilot's cluster
+  FAIL dc3_2026-10: the vsi inside the pilot's cluster
+GATE PANELRULES: FAIL (2)
+  observation (from dc3_2026-10.json, not a gate verdict): v2.zone.pilot = [0.225,0.775]; alt and vsi sit at x 0.225, exactly on the zone's inner edge.
+
+What each dump placed and what found no room (from the JSON):
+  dc3_2026-10.json: fit "custom"; placed 18 dials [asi alt turn dg vsi aiE gmeter clock tacho fuel oilP oilT volts hobbs com xpdr nav compass], 13 switches, 0 screens, 14 breakers; no room: overflow [], extraOverflow [], swLost [], dropped []
+  dc3_2026-10_v2.json: fit "custom"; placed 18 dials [asi alt turn dg vsi aiE gmeter clock tacho fuel oilP oilT volts hobbs com xpdr nav compass], 13 switches, 0 screens, 14 breakers; no room: overflow [], extraOverflow [], swLost [], dropped []
+  dump logs: dc3_2026-10: 18 dials, 13 switches, 0 screens, 14 breakers; overflow [] extra [] in 6689 ms | dc3_2026-10_v2: 18 dials, 13 switches, 0 screens, 14 breakers; overflow [] extra [] in 6563 ms
+  v1 and v2 place the same dials and switches (JSON dials/switches identical).

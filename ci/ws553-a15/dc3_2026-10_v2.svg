@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1492 604" font-family="sans-serif" font-size="11">
+<rect width="1492" height="604" fill="#1b1d21"/>
+<polygon points="1446,179 1436,169 1426,162 1416,158 1406,154 1396,150 1386,147 1376,145 1366,142 1356,139 1346,137 1336,135 1326,132 1316,130 1306,128 1296,125 1286,123 1276,121 1266,119 1256,116 1246,114 1236,112 1226,110 1216,108 1206,105 1196,103 1186,101 1176,99 1166,97 1156,95 1146,93 1136,91 1126,90 1116,88 1106,86 1096,84 1086,82 1076,81 1066,79 1056,77 1046,76 1036,74 1026,73 1016,71 1006,70 996,69 986,67 976,66 966,65 956,63 946,62 936,61 926,60 916,59 906,58 896,57 886,56 876,56 866,55 856,54 846,53 836,53 826,52 816,52 806,51 796,51 786,51 776,51 766,50 756,50 746,50 736,50 726,50 716,51 706,51 696,51 686,51 676,52 666,52 656,53 646,53 636,54 626,55 616,56 606,56 596,57 586,58 576,59 566,60 556,61 546,62 536,63 526,65 516,66 506,67 496,69 486,70 476,71 466,73 456,74 446,76 436,77 426,79 416,81 406,82 396,84 386,86 376,88 366,90 356,91 346,93 336,95 326,97 316,99 306,101 296,103 286,105 276,108 266,110 256,112 246,114 236,116 226,119 216,121 206,123 196,125 186,128 176,130 166,132 156,135 146,137 136,139 126,142 116,145 106,147 96,150 86,154 76,158 66,162 56,169 46,179 46,240 56,312 66,514 76,514 86,514 96,514 106,514 116,514 126,514 136,514 146,514 156,514 166,514 176,514 186,514 196,514 206,514 216,514 226,514 236,514 246,514 256,514 266,514 276,514 286,514 296,514 306,514 316,514 326,514 336,514 346,514 356,514 366,514 376,514 386,514 396,514 406,514 416,514 426,514 436,514 446,514 456,514 466,514 476,514 486,514 496,514 506,514 516,514 526,514 536,514 546,514 556,514 566,514 576,514 586,514 596,514 606,514 616,514 626,514 636,514 646,514 656,514 666,514 676,514 686,514 696,514 706,514 716,514 726,514 736,514 746,514 756,514 766,514 776,514 786,514 796,514 806,514 816,514 826,514 836,514 846,514 856,514 866,514 876,514 886,514 896,514 906,514 916,514 926,514 936,514 946,514 956,514 966,514 976,514 986,514 996,514 1006,514 1016,514 1026,514 1036,514 1046,514 1056,514 1066,514 1076,514 1086,514 1096,514 1106,514 1116,514 1126,514 1136,514 1146,514 1156,514 1166,514 1176,514 1186,514 1196,514 1206,514 1216,514 1226,514 1236,514 1246,514 1256,514 1266,514 1276,514 1286,514 1296,514 1306,514 1316,514 1326,514 1336,514 1346,514 1356,514 1366,514 1376,514 1386,514 1396,514 1406,514 1416,514 1426,514 1436,312 1446,240" fill="#2b2e34" stroke="#555"/>
+<rect x="198" y="238" width="96" height="96" fill="none" stroke="#a33" stroke-dasharray="4 3"/>
+<rect x="1198" y="238" width="96" height="96" fill="none" stroke="#a33" stroke-dasharray="4 3"/>
+<rect x="-29" y="2" width="550" height="560" fill="none" stroke="#4a7" stroke-opacity="0.35"/>
+<rect x="971" y="2" width="550" height="560" fill="none" stroke="#a7a" stroke-opacity="0.35"/>
+<line x1="246" y1="0" x2="246" y2="564" stroke="#4a7" stroke-dasharray="2 4"/><text x="249" y="12" fill="#4a7">pilot</text>
+<circle cx="338" cy="152" r="40" fill="#101214" stroke="#bbb"/><text x="338" y="156" fill="#eee" text-anchor="middle">asi</text>
+<circle cx="521" cy="152" r="40" fill="#101214" stroke="#bbb"/><text x="521" y="156" fill="#eee" text-anchor="middle">alt</text>
+<circle cx="338" cy="243" r="40" fill="#101214" stroke="#bbb"/><text x="338" y="247" fill="#eee" text-anchor="middle">turn</text>
+<circle cx="430" cy="243" r="40" fill="#101214" stroke="#bbb"/><text x="430" y="247" fill="#eee" text-anchor="middle">dg</text>
+<circle cx="521" cy="243" r="40" fill="#101214" stroke="#bbb"/><text x="521" y="247" fill="#eee" text-anchor="middle">vsi</text>
+<circle cx="430" cy="152" r="40" fill="#101214" stroke="#bbb"/><text x="430" y="156" fill="#eee" text-anchor="middle">aiE</text>
+<circle cx="245" cy="167" r="40" fill="#101214" stroke="#bbb"/><text x="245" y="171" fill="#eee" text-anchor="middle">gmeter</text>
+<circle cx="161" cy="176" r="29" fill="#101214" stroke="#bbb"/><text x="161" y="180" fill="#eee" text-anchor="middle">clock</text>
+<circle cx="1245" cy="167" r="40" fill="#101214" stroke="#bbb"/><text x="1245" y="171" fill="#eee" text-anchor="middle">tacho</text>
+<circle cx="1166" cy="141" r="29" fill="#101214" stroke="#bbb"/><text x="1166" y="145" fill="#eee" text-anchor="middle">fuel</text>
+<circle cx="1326" cy="176" r="29" fill="#101214" stroke="#bbb"/><text x="1326" y="180" fill="#eee" text-anchor="middle">oilP</text>
+<circle cx="1166" cy="211" r="29" fill="#101214" stroke="#bbb"/><text x="1166" y="215" fill="#eee" text-anchor="middle">oilT</text>
+<circle cx="1096" cy="126" r="29" fill="#101214" stroke="#bbb"/><text x="1096" y="130" fill="#eee" text-anchor="middle">volts</text>
+<circle cx="1326" cy="246" r="29" fill="#101214" stroke="#bbb"/><text x="1326" y="250" fill="#eee" text-anchor="middle">hobbs</text>
+<circle cx="1246" cy="366" r="29" fill="#101214" stroke="#bbb"/><text x="1246" y="370" fill="#eee" text-anchor="middle">com</text>
+<circle cx="1166" cy="281" r="29" fill="#101214" stroke="#bbb"/><text x="1166" y="285" fill="#eee" text-anchor="middle">xpdr</text>
+<circle cx="1326" cy="316" r="29" fill="#101214" stroke="#bbb"/><text x="1326" y="320" fill="#eee" text-anchor="middle">nav</text>
+<circle cx="746" cy="31" r="35" fill="#101214" stroke="#c90"/><text x="746" y="35" fill="#eee" text-anchor="middle">compass</text>
+<rect x="81" y="478" width="12" height="16" fill="#3a3e46" stroke="#999"/><text x="87" y="506" fill="#ccc" font-size="8" text-anchor="middle">key</text>
+<rect x="111" y="478" width="12" height="16" fill="#3a3e46" stroke="#999"/><text x="117" y="506" fill="#ccc" font-size="8" text-anchor="middle">master</text>
+<rect x="141" y="478" width="12" height="16" fill="#3a3e46" stroke="#999"/><text x="147" y="506" fill="#ccc" font-size="8" text-anchor="middle">alt</text>
+<rect x="171" y="478" width="12" height="16" fill="#3a3e46" stroke="#999"/><text x="177" y="506" fill="#ccc" font-size="8" text-anchor="middle">avionics</text>
+<rect x="391" y="470" width="12" height="16" fill="#3a3e46" stroke="#999"/><text x="397" y="498" fill="#ccc" font-size="8" text-anchor="middle">flap</text>
+<rect x="216" y="478" width="12" height="16" fill="#3a3e46" stroke="#999"/><text x="222" y="506" fill="#ccc" font-size="8" text-anchor="middle">taxi</text>
+<rect x="246" y="478" width="12" height="16" fill="#3a3e46" stroke="#999"/><text x="252" y="506" fill="#ccc" font-size="8" text-anchor="middle">beacon</text>
+<rect x="276" y="478" width="12" height="16" fill="#3a3e46" stroke="#999"/><text x="282" y="506" fill="#ccc" font-size="8" text-anchor="middle">land</text>
+<rect x="306" y="478" width="12" height="16" fill="#3a3e46" stroke="#999"/><text x="312" y="506" fill="#ccc" font-size="8" text-anchor="middle">nav</text>
+<rect x="696" y="478" width="12" height="16" fill="#3a3e46" stroke="#999"/><text x="702" y="506" fill="#ccc" font-size="8" text-anchor="middle">flood</text>
+<rect x="726" y="478" width="12" height="16" fill="#3a3e46" stroke="#999"/><text x="732" y="506" fill="#ccc" font-size="8" text-anchor="middle">instr</text>
+<rect x="756" y="478" width="12" height="16" fill="#3a3e46" stroke="#999"/><text x="762" y="506" fill="#ccc" font-size="8" text-anchor="middle">pedal</text>
+<rect x="786" y="478" width="12" height="16" fill="#3a3e46" stroke="#999"/><text x="792" y="506" fill="#ccc" font-size="8" text-anchor="middle">pax</text>
+<circle cx="1143" cy="491" r="4" fill="#222" stroke="#e8a"/>
+<circle cx="1159" cy="491" r="4" fill="#222" stroke="#e8a"/>
+<circle cx="1175" cy="491" r="4" fill="#222" stroke="#e8a"/>
+<circle cx="1191" cy="491" r="4" fill="#222" stroke="#e8a"/>
+<circle cx="1207" cy="491" r="4" fill="#222" stroke="#e8a"/>
+<circle cx="1223" cy="491" r="4" fill="#222" stroke="#e8a"/>
+<circle cx="1239" cy="491" r="4" fill="#222" stroke="#e8a"/>
+<circle cx="1255" cy="491" r="4" fill="#222" stroke="#e8a"/>
+<circle cx="1271" cy="491" r="4" fill="#222" stroke="#e8a"/>
+<circle cx="1287" cy="491" r="4" fill="#222" stroke="#e8a"/>
+<circle cx="1303" cy="491" r="4" fill="#222" stroke="#e8a"/>
+<circle cx="1319" cy="491" r="4" fill="#222" stroke="#e8a"/>
+<circle cx="1335" cy="491" r="4" fill="#222" stroke="#e8a"/>
+<circle cx="1351" cy="491" r="4" fill="#222" stroke="#e8a"/>
+<rect x="733" y="367" width="24" height="66" fill="none" stroke="#7d7"/><text x="745" y="400" fill="#7d7" text-anchor="middle">gear</text>
+<text x="6" y="580" fill="#ddd">dc3_2026-10_v2 · fit custom · 18 dials · 0 screens · 13 switches · 14 breakers</text>
+<text x="6" y="596" fill="#8a8">everything placed</text>
+</svg>

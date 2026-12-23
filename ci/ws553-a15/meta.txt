@@ -1,0 +1,11 @@
+JOB ws553-a15 (from * A0 Assist, via WORKER-9); script ws553-a15.txt on claude/a0-hp3-jobs at 3b6d3df49213 (branch head when read)
+SHA: 45753b8628381682e002f88caed178c359705b57 (claude/ws553-dash-a-r4b); "HEAD checked" printed by the script's own test
+a fresh worktree (a14's had already been removed when this job reached me), built by the script's own line, not committed
+UTC start: 2026-12-23T23:32:32Z   UTC end: 2026-12-23T23:34:41Z
+nproc 4, node v22.24.0
+commands, as written, from flyDiy/ (each line run in turn, exit code recorded):
+test "$(git rev-parse HEAD | cut -c1-9)" = "45753b862" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+mkdir -p ci/ws553-a15; node tools/build.js > /dev/null 2>&1
+node tools/_panelrules_check.js --show > ci/ws553-a15/show.log 2>&1
+node tools/dash_layout_dump.js ci/ws553-a15 builds/candidates/dc3_2026-10.json > ci/ws553-a15/dump_v1.log 2>&1
+node tools/dash_layout_dump.js ci/ws553-a15 --v2 builds/candidates/dc3_2026-10.json > ci/ws553-a15/dump_v2.log 2>&1
