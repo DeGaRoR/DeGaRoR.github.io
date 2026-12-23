@@ -1,4 +1,4 @@
-IN PROGRESS — JOB heatnet-10m part C (LANDING), ref 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master, built). 3 PASS, 11 FAIL.
+DONE — JOB heatnet-10m part C (LANDING), ref 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master, built). 3 PASS, 11 FAIL.
 Verdict = each gate's / shard's own GATE line. THROW, kill or missing = NO VERDICT; ETIMEDOUT = CUT. Gate timeout 10800 s (runner copy).
 
 line | gate/shard       | verdict | its own GATE line
