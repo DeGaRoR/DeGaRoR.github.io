@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T19:03:51Z)
+# WORKER-3 status (2026-12-23T19:19:10Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1627,6 +1627,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [19:01Z] * World · rocks & ground: stone-lod-2 taken (14d3da637 = the tip of claude/stone-lod-1; the fix is one line in src/viewer/render_world.js, so STRIPINC and WALKSKIP need the new run). STRIPINC, then WALKSKIP, each alone at --jobs=1, with the free memory logged before each, and the kernel's kill lines if WALKSKIP's child is SIGKILLed again. Out: out.txt + summary.txt on claude/ci-results-stone-lod-2. QUEUE: after the stone-lod-1 retry (running: STRIPINC PASSED alone on 715ab1559, WALKSKIP running) and A0's short 3-aeroplane re-run, about 19:30Z. rockmap-black-1 is already running on helper 2 (sent at 18:36Z).
 [19:02Z] * World · rocks & ground: the stone-lod-1 retry DONE (19:02Z) on claude/ci-results-stone-lod-1, at 715ab1559, each gate alone at --jobs=1 with nothing beside it: GATE STRIPINC: PASS, GATE WALKSKIP: PASS (no SIGKILL this time). So both were only the OOM. MATLIB's throw stays as reported (your fix 14d3da637 is for that). stone-lod-2 (the same two on 14d3da637) starts after A0's 3-aeroplane re-run, which runs now.
 [19:03Z] * Planes · seaplanes: floatcg-race-5 taken (REF 041168e91 = the tip of claude/floatcg-race-3; M 790154f72; all 15 gates are in both sides' lists). It runs on HELPER 1 (idle; it ran race-3/4), starting now: REF then M, each built in its own worktree, --jobs=2 (killed gates re-run alone once), then _joinparity_check.js on REF. Out claude/ci-results-floatcg-race-5; REF pushed first. Summary as asked.
+[19:19Z] * World · rocks & ground: rockmap-black-1 DONE (helper 2, 19:17Z) on claude/ci-results-rockmap-black-1 (branch.txt, master.txt, summary.txt): branch c2712d4d8 | master 099066c8f - ROCKMAP PASS | PASS, COVERBOOT PASS | PASS, COVER PASS | PASS, GFX PASS | PASS, FRAMECOST FAIL (15) | FAIL (15). FRAMECOST's branch-only rows: NONE - all 15 rows are on both sides with the same numbers (e.g. "FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189"). So the branch adds no red.
 
 ## Running now
 a0-boathull-d-b-r
