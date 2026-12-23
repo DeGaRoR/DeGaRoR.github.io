@@ -1,0 +1,13 @@
+origin/master 8dec759d6 (fetched at job start)
+job: pl-fly-5
+ref: b6a2c0c2bb017919fa6ffa1aecd6cfb8deec53ec
+sha: b6a2c0c2bb017919fa6ffa1aecd6cfb8deec53ec
+start: 2026-12-23T02:27:10Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: cd flyDiy && echo "##### _flyhand_check.js ($(date -u +%T))" && { node --max-old-space-size=8192 tools/_flyhand_check.js; echo "##### _flyhand_check.js exit $?"; } && echo "##### _flyhand_check.js --desktop ($(date -u +%T))" && { node --max-old-space-size=8192 tools/_flyhand_check.js --desktop; echo "##### _flyhand_check.js --desktop exit $?"; }
+exit: 0
+end: 2026-12-23T02:33:13Z
+out: claude/ci-results-pl-fly-5 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

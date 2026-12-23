@@ -1,0 +1,112 @@
+##### _flyhand_check.js (02:27:13)
+PASS the phone garage is the writer (role write, on true)
+PASS it keeps its snapshot (1 written, the last put 0 ms, error null, record true)
+  the record's parts: build fc868c104973|10, eye 3, census 697o267552v6c25e314, snap 21644 chars, flown 22891 chars
+  the garage page in 21797 ms wall; visuals set [["9f456d95c92596432ec7",103]]
+  garage trip boot 154 ms: snapshot(first), spec(first)
+  garage crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false,"fresh":true}
+  garage boot steps treeBins,aircraft,garage,editor,seed,snapshot,spec,restore,compile,firstFrame,recheck
+  the garage's seat wait {"waited":100,"timedOut":false,"fresh":true}
+PASS its Fly stores the intent and reloads after the record landed (reload 1, intent true)
+  the field page (both on) in 28943 ms wall; visuals set [["9f456d95c92596432ec7",103]]; the boot's recheck ran nothing; seat wait {"waited":100,"timedOut":false,"fresh":true}
+  both on trip boot 150 ms: world(no key), snapshot(first), spec(first), upload(first), worldCompile(first), frames(first), craft(first)
+  both on trip rollout 0 ms: nothing ran
+  both on crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false,"fresh":true}
+  both on boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
+PASS the field page reads the record (role read, read found)
+PASS (b) its boot snapshot is the garage's (hit 1, hit)
+PASS (c) one visual, the boot's recheck runs nothing (1 set, recheck nothing)
+  the field page (hand-over off) in 32665 ms wall; visuals set [["9f456d95c92596432ec7",103]]; the boot's recheck ran nothing; seat wait {"waited":100,"timedOut":false,"fresh":true}
+  hand-over off trip boot 150 ms: world(no key), snapshot(first), spec(first), upload(first), worldCompile(first), frames(first), craft(first)
+  hand-over off trip rollout 0 ms: nothing ran
+  hand-over off crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false,"fresh":true}
+  hand-over off boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
+PASS (b) the flag turns the hand-over off (on false, read null, hit 0)
+PASS (c) alone: one visual, the recheck runs nothing (1 set, recheck nothing, the export moved during the seat wait: true)
+  the field page (both off) in 35332 ms wall; visuals set [["4b8d03c52d37767f5c47",103],["12a65b76b5ab811c4f31",109]]; the boot's recheck ran snapshot,spec,craft; seat wait {"waited":100,"timedOut":false}
+  both off trip boot 150 ms: world(no key), snapshot(first), spec(first), upload(first), worldCompile(first), frames(first), craft(first)
+  both off trip recheck 1 ms: snapshot(key), spec(key), craft(key)
+    snapshot: the key moved at char 18159 of 21538 -> 21644: was "...avgas100LL","hue":0,"kind":"fuel","tint":null,"vessel":null,"vessels":[{"along":null,"bay":"nose","capacity":45,"dims":null,"finish":null,"form":"box","hue":null,"lv":0.9,"rot":0,"tint":null}]},"engin..." now "...avgas100LL","hue":0,"kind":"fuel","tint":null,"vessel":null,"vessels":[{"along":-0.17,"bay":"nose","capacity":45,"dims":{"H":0.354,"L":0.275,"W":0.606,"profile":[1,0.987,0.974,0.948,0.915,0.878,0.83,0..."
+    spec: the key moved at char 18159 of 21518 -> 21624: was "...avgas100LL","hue":0,"kind":"fuel","tint":null,"vessel":null,"vessels":[{"along":null,"bay":"nose","capacity":45,"dims":null,"finish":null,"form":"box","hue":null,"lv":0.9,"rot":0,"tint":null}]},"engin..." now "...avgas100LL","hue":0,"kind":"fuel","tint":null,"vessel":null,"vessels":[{"along":-0.17,"bay":"nose","capacity":45,"dims":{"H":0.354,"L":0.275,"W":0.606,"profile":[1,0.987,0.974,0.948,0.915,0.878,0.83,0..."
+    craft: the key moved at char 1 of 946 -> 946: was "...m1|w|{"build":"laptop","pv":20,"steady":"on","ground":"plain","scale":0.5,"cover":"off","scenery":"low","drawDist":"vis",..." now "...m2|w|{"build":"laptop","pv":20,"steady":"on","ground":"plain","scale":0.5,"cover":"off","scenery":"low","drawDist":"vis",..."
+  both off trip rollout 0 ms: nothing ran
+  both off crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false}
+  both off boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
+PASS the page of before (both flags off): 2 visual(s) set, its recheck ran snapshot,spec,craft
+  where the visual that flies differs, hand-over off -> both off (24+):
+    v.parts.23.pivot.0: -1.9412735328243615 -> -1.9412735328243613
+    v.parts.24.pivot.0: -2.362028056088357 -> -2.3620280560883575
+    v.parts.24.pivot.1: -0.33735275146072863 -> -0.33735275146072874
+    v.parts.24.groups.c6f7a86fsteelTubeIKU1.pos: Float32Array[4608] 44 values differ, first at 361 (-1.2248182468255209e-9 -> -1.2248181358032184e-9), largest step 1.1102230246251565e-16
+    v.parts.25.pivot.0: -2.3620280560883566 -> -2.362028056088357
+    v.parts.25.pivot.1: -0.33735275146072863 -> -0.33735275146072874
+    v.parts.25.groups.c6f7a86fsteelTubeIKU1.pos: Float32Array[4608] 44 values differ, first at 361 (-1.2248182468255209e-9 -> -1.2248181358032184e-9), largest step 1.1102230246251565e-16
+    v.parts.26.pivot.0: -1.8410938844281721 -> -1.841093884428172
+    v.parts.26.pivot.1: -0.04677637559078675 -> -0.04677637559078687
+    v.parts.26.groups.c6f7a86fsteelTubeIKU1.pos: Float32Array[144] 4 values differ, first at 73 (-1.073851785271529e-9 -> -1.0738516742492266e-9), largest step 1.1102230246251565e-16
+    v.parts.26.groups.cdfe5ecfbareAluIKU1.pos: Float32Array[864] 112 values differ, first at 295 (-1.073851785271529e-9 -> -1.0738516742492266e-9), largest step 1.1102230246251565e-16
+    v.parts.27.pivot.0: -1.9813453921828375 -> -1.9813453921828377
+    v.parts.27.pivot.1: -0.3949147552851242 -> -0.3949147552851241
+    v.parts.28.pivot.1: -0.02782947391034435 -> -0.02782947391034446
+    v.parts.29.pivot.1: -0.16035928862737395 -> -0.16035928862737384
+    v.parts.29.groups.cdfe5ecfbareAluIKU1.pos: Float32Array[864] 48 values differ, first at 583 (-4.595053226807977e-9 -> -4.595053670897187e-9), largest step 4.440892098500626e-16
+    v.parts.29.groups.c14171bfplasticIKU1.pos: Float32Array[792] 4 values differ, first at 73 (-4.595053226807977e-9 -> -4.595053670897187e-9), largest step 4.440892098500626e-16
+    v.parts.30.pivot.0: -1.6407345876357935 -> -1.6407345876357933
+    v.parts.30.pivot.1: -0.14080412962460234 -> -0.14080412962460248
+    v.parts.30.groups.c14171bfplasticIKU1.pos: Float32Array[7200] 120 values differ, first at 6487 (2.765891071732085e-9 -> 2.76589129377669e-9), largest step 2.220446049250313e-16
+    v.parts.31.pivot.0: -1.7350809710495134 -> -1.7350809710495132
+    v.parts.31.pivot.1: 0.19384254652706817 -> 0.19384254652706806
+    v.parts.31.groups.cdfe5ecfbareAluIKU1.pos: Float32Array[1656] 134 values differ, first at 0 (1.3636793916305123e-8 -> 1.3636793028126704e-8), largest step 8.881784197001252e-16
+    v.parts.32.pivot.0: -1.7350809710495136 -> -1.7350809710495134
+FAIL IDENTITY: the visual the field page flies is byte-identical, both on / (c) alone / the page of before (9f456d95c92596432ec7 / 9f456d95c92596432ec7 / 12a65b76b5ab811c4f31)
+PASS IDENTITY: the garage's record is the field page's own capture (9f456d95c92596432ec7 / 9f456d95c92596432ec7)
+PASS IDENTITY: spec the same (d999e7dbcfe7be1b9138 / d999e7dbcfe7be1b9138 / d999e7dbcfe7be1b9138)
+PASS IDENTITY: cg the same ([0.6767975977661469,0.5843553081751639] / [0.6767975977661469,0.5843553081751639] / [0.6767975977661469,0.5843553081751639])
+PASS IDENTITY: mass the same (477.2991557172329 / 477.2991557172329 / 477.2991557172329)
+PASS IDENTITY: bench the same (48a0497e2c0c6981932f / 48a0497e2c0c6981932f / 48a0497e2c0c6981932f)
+PASS IDENTITY: plaque the same (b51a60734da64be0e618 / b51a60734da64be0e618 / b51a60734da64be0e618)
+PASS IDENTITY: keys the same (cfd3ffd79ce42d725e4f / cfd3ffd79ce42d725e4f / cfd3ffd79ce42d725e4f)
+PASS IDENTITY: sim the same ({"n":97,"m":477.29276347272514,"beams":404} / {"n":97,"m":477.29276347272514,"beams":404} / {"n":97,"m":477.29276347272514,"beams":404})
+PASS a changed build rebuilds (hit 0, inputs differ, parts snap,flown)
+PASS its visual is its own capture, not the record (1 set, hit 0, own captures 1; digest 9f456d95c92596432ec7 / the record 9f456d95c92596432ec7)
+  field changed trip boot 150 ms: world(no key), snapshot(first), spec(first), upload(first), worldCompile(first), frames(first), craft(first)
+  field changed trip rollout 0 ms: nothing ran
+  field changed crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false,"fresh":true}
+  field changed boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
+GATE FLYHAND: FAIL (1)
+##### _flyhand_check.js exit 1
+##### _flyhand_check.js --desktop (02:29:48)
+  desktop (seatFresh on) booted in 56881 ms wall; visuals [["d4bebf493dfd95386bc8",730]]; recheck ran shedWarm; seat wait null
+  desktop seatFresh on (boot) trip boot 990 ms: world(no key), town(first), parking(first), trees(first), ring(no key), settle(first), snapshot(first), spec(first), images(first), upload(first), worldCompile(first), frames(first), craft(first)
+  desktop seatFresh on (boot) trip recheck 16 ms: shedWarm(first)
+  desktop seatFresh on (boot) crew bodies edCrew1:ch20, pending false, seat wait null
+  desktop seatFresh on (boot) boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,parked,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
+  desktop (seatFresh on) roll-out: aircraft steps run none, 16510 ms; visuals in all 1
+  desktop seatFresh on (after Go) trip boot 990 ms: world(no key), town(first), parking(first), trees(first), ring(no key), settle(first), snapshot(first), spec(first), images(first), upload(first), worldCompile(first), frames(first), craft(first)
+  desktop seatFresh on (after Go) trip recheck 16 ms: shedWarm(first)
+  desktop seatFresh on (after Go) trip rollout 16510 ms: restore(first)
+  desktop seatFresh on (after Go) crew bodies edCrew1:ch20, pending false, seat wait null
+  desktop seatFresh on (after Go) boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,parked,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck,restore
+  desktop (seatFresh off) booted in 57532 ms wall; visuals [["d4bebf493dfd95386bc8",730]]; recheck ran shedWarm; seat wait null
+  desktop seatFresh off (boot) trip boot 990 ms: world(no key), town(first), parking(first), trees(first), ring(no key), settle(first), snapshot(first), spec(first), images(first), upload(first), worldCompile(first), frames(first), craft(first)
+  desktop seatFresh off (boot) trip recheck 16 ms: shedWarm(first)
+  desktop seatFresh off (boot) crew bodies edCrew1:ch20, pending false, seat wait null
+  desktop seatFresh off (boot) boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,parked,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
+  desktop (seatFresh off) roll-out: aircraft steps run none, 16510 ms; visuals in all 1
+  desktop seatFresh off (after Go) trip boot 990 ms: world(no key), town(first), parking(first), trees(first), ring(no key), settle(first), snapshot(first), spec(first), images(first), upload(first), worldCompile(first), frames(first), craft(first)
+  desktop seatFresh off (after Go) trip recheck 16 ms: shedWarm(first)
+  desktop seatFresh off (after Go) trip rollout 16510 ms: restore(first)
+  desktop seatFresh off (after Go) crew bodies edCrew1:ch20, pending false, seat wait null
+  desktop seatFresh off (after Go) boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,parked,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck,restore
+PASS (c) full game: one snapshot at the boot, its recheck builds no aircraft step (1 visual(s), recheck shedWarm; before: 1, recheck shedWarm; seat wait null / null)
+PASS (c) full game: the first roll-out builds no aircraft step again (none; before: none)
+PASS IDENTITY (full game): the visual that flies after Go is byte-identical with and without seatFresh (d4bebf493dfd95386bc8 / d4bebf493dfd95386bc8)
+PASS IDENTITY (full game): spec the same (d999e7dbcfe7be1b9138 / d999e7dbcfe7be1b9138)
+PASS IDENTITY (full game): cg the same ([0.6767975977661469,0.5843553081751639] / [0.6767975977661469,0.5843553081751639])
+PASS IDENTITY (full game): mass the same (477.2991557172329 / 477.2991557172329)
+PASS IDENTITY (full game): bench the same (48a0497e2c0c6981932f / 48a0497e2c0c6981932f)
+PASS IDENTITY (full game): plaque the same (b51a60734da64be0e618 / b51a60734da64be0e618)
+PASS IDENTITY (full game): keys the same (cfd3ffd79ce42d725e4f / cfd3ffd79ce42d725e4f)
+PASS IDENTITY (full game): sim the same ({"n":97,"m":477.29467886765667,"beams":404} / {"n":97,"m":477.29467886765667,"beams":404})
+GATE FLYHAND-DESKTOP: PASS
+##### _flyhand_check.js --desktop exit 0
