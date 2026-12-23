@@ -6,6 +6,7 @@ per line (each gate's own GATE line(s) in that line; master side after the list)
   L3/7   exit 0 | (no GATE line) | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate
   L4/7   exit 1 | GATE INSTANTREL: PASS ; GATE INSTANTREL: PASS ; GATE INSTANTREL: PASS ; GATE DERIVED: PASS ; GATE DERIVED: PASS ; GATE DERIVED: PASS ; GATE DERIVED: PASS ; GATE DERIVED: PASS ; GATE DERIVED: PASS ; GATE DERIVED: PASS ; GATE DERIVED: PASS ; GATE DERIVED: PASS ; GATE DERIVED: PASS ; GATE DERIVED: PASS ; GATE DERIVED: PASS ; GATE DERIVED: PASS ; GATE DERIVED: PASS ; GATE DERIVED: PASS ; GATE DERIVED: PASS ; GATE DERIVED: PASS ; GATE DERIVED: PASS ; GATE COMMITHYGIENE: PASS ; GATE MICRO: PASS ; GATE BUILT: PASS | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE,INSTANT,INSTANTREL,MICRO
   L5/7   exit 1 | GATE PAVEXACT: PASS ; GATE ROADLOD: PASS ; GATE DESIGNCHECK: FAIL ; GATE DESIGNSIM: PASS ; GATE PAVEMENT: PASS ; GATE TANKTAIL: PASS | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROADLOD,PAVEMENT,PAVEXACT,DESIGNCHECK,DESIGN
+  L6/7   exit 0 | GATE UISMOKE: PASS ; GATE UISMOKE-PHONE: PASS ; GATE GARAGEFIRST: PASS ; GATE EDBUGS: 40 rows, 0 red ; GATE EDBUGS: PASS ; GATE ENERGY: PASS | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=EDBUGS,GARAGEFIRST,UISMOKE,UISMOKE-PHONE,ENE
 
 per gate (summ.js over the card log):
 BUILT PASS
@@ -32,14 +33,14 @@ DESIGNCHECK FAIL  ((exit code 1))
     DESIGNCHECK: 31/32 ok, 1 FAIL
 DESIGNSIM PASS
 TANKTAIL PASS
-EDBUGS PENDING (not printed yet)
-GARAGEFIRST PENDING (not printed yet)
-UISMOKE PENDING (not printed yet)
-UISMOKE-PHONE PENDING (not printed yet)
-ENERGY PENDING (not printed yet)
+EDBUGS PASS
+GARAGEFIRST PASS
+UISMOKE PASS
+UISMOKE-PHONE PASS
+ENERGY PASS
 BOOTLIFT PENDING (not printed yet)
 
-totals: 10 PASS, 1 FAIL, 1 NO VERDICT, 0 SKIPPED, 6 PENDING (run still going) of 18
+totals: 15 PASS, 1 FAIL, 1 NO VERDICT, 0 SKIPPED, 1 PENDING (run still going) of 18
 GARAGEBUGS SKIPPED-BROWSER (spawns tools/plane_shot.js: headless Chrome)
 
 INSTANT (line 4): killed for memory (OOM) at ~06:2xZ beside INSTANTREL (--jobs=2 as the list says) - no GATE line; rerun alone --jobs=1 after the list (both shown).
