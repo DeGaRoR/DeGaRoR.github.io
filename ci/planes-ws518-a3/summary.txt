@@ -530,4 +530,23 @@ OPENORDER: FAIL 21 pusherLight: the same after mosquito and after twinBoomFail -
 (none)
 
 
-==== a3 vs b1: to follow (b1 = planes-ws518-b1 here; its batch 3 runs after planes-cabin-1-a4) ====
+==== a3 vs b1 (WORKER-9, 2026-12-23 13:14Z; b1 = 212015fd8, run by WORKER-9 + heads-1, every gate with a verdict) ====
+Read from both run.logs, each gate's own GATE lines (every shard). The rows are named with every number stripped. b1: PASS 66, FAIL 11.
+gate verdicts that differ (a3 | b1):
+  ENGUNITS       a3 FAIL  [FAIL (1)] | b1 PASS  [PASS]
+  GPSFACE        a3 FAIL  [FAIL] | b1 PASS  [PASS]
+  PARTS          a3 FAIL  [FAIL] | b1 PASS  [PASS]
+same verdict, shard lines differ: DERIVED
+  (a3: DERIVED shards 6 and 8 CUT, 16 GATE lines; b1 has all 18)
+==== red rows only on a3 (by name, numbers stripped) ====
+ENGUNITS: FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 5 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike
+GPSFACE: FAIL   E G2812: the track-up map and the nav page repaint allocating nothing - 32.31 / 0.31 bytes
+PARTS: FAIL rows the editor renders that no part claims (they would vanish from the part tree) — cw_scoop2On cw_scoop2Rev cw_scoop2Z cw_scoop2Y cw_scoop2Depth cw_scoop2Len cw_scoop2W cw_scoop2H cw_scoop2Hold cw_scoop2TaperH cw_scoop2TaperW cw_scoop2Sq cw_scoop2Ap cw_scoop2Follow cw_scoop2Rake cw_scoop2LipH cw_scoop2LipDepth cw_scoop2Duct
+PARTS: FAIL selecting the root does not show every row the editor renders — 1695 vs 1713
+
+==== red rows only on b1 (by name) ====
+(none)
+
+==== same row on both, numbers differ (a3 then b1) ====
+(none)
+
