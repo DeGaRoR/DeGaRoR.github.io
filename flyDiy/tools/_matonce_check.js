@@ -97,5 +97,5 @@ ok(/const mw = scene\.matrixWorldAutoUpdate; scene\.matrixWorldAutoUpdate = fals
 const shed = fs.readFileSync(path.join(ROOT, 'src/viewer/shed_shadow.js'), 'utf8');
 ok(/scene\.updateMatrixWorld\(\);\n    casters\.length = 0;/.test(shed), '3c SHED_SHADOW.pre walks the room at its start (the shed hold\'s premise)');
 
-console.log(bad ? 'MATONCE: ' + bad + ' FAIL' : 'MATONCE: PASS');
+console.log('GATE MATONCE: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));   // the runner reads the GATE line (pl-matonce-5: no prefix = FAIL)
 process.exit(bad ? 1 : 0);
