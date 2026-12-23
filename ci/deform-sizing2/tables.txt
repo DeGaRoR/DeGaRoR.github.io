@@ -1,0 +1,108 @@
+==============================================================================================================
+pa28_cherokee_2026-12-04
+  sized members 66 (map), rounds [{'k': 0, 'under': 66}, {'k': 1, 'under': 23}, {'k': 2, 'under': 9}, {'k': 3, 'under': 5}]
+  unsized  BROKE AT 6.48 g    ult 5.70 (limit 3.8) | yieldAt 3.85 breakAt 6.41 brokeAt 6.48 brokeKey wing0R:root seam fitting | broken 36 | replica same
+      firstBreak: WF-WF [wing/-] beam 141 SIZED r 1.64 fu 85.90/92.94 kN stamped/phys, fc0 68.25/68.25, how kink
+      first 5 broken (order, t s): WF-WF wing/- r1.64 t7.52; WF-WF wing/- r1.64 t7.52; WR-S1TR wing/fitting t7.53; WF-WB wing/- t7.53; WR-S1TL wing/fitting t7.53
+  sized    BROKE UP           ult 5.70 (limit 3.8) | yieldAt 3.85 breakAt 6.44 brokeAt None brokeKey None seam None | broken 28 | replica same
+      firstBreak: WR-WB [wing/-] beam 167 unsized fu 9.29/92.94 kN stamped/phys, fc0 6.83/68.25, how kink
+      first 5 broken (order, t s): WR-WB wing/- t7.58; WR-WB wing/- t7.58; WF-WB wing/- t7.95; WF-WB wing/- t7.95; WB-WB wing/- t8.00
+  k unchanged: sized    BROKE AT 7.17 g    ult 5.70 (limit 3.8) | yieldAt 3.85 breakAt 7.08 brokeAt 7.17 brokeKey wing0R:root seam fitting | broken 54 | replica same
+      firstBreak: WR-WB [wing/-] beam 167 unsized fu 9.29/92.94 kN stamped/phys, fc0 8.03/68.25, how kink
+      first 5 broken (order, t s): WR-WB wing/- t8.92; WR-WB wing/- t8.92; WB-WB wing/- r1.04 t8.95; WB-WB wing/- r1.04 t8.95; WR-S1TR wing/fitting t8.97
+==============================================================================================================
+spitfire_wip_2026-12-04
+  sized members 159 (map), rounds [{'k': 0, 'under': 159}, {'k': 1, 'under': 79}, {'k': 2, 'under': 50}, {'k': 3, 'under': 37}]
+  unsized  BROKE AT 13.45 g   ult 9.00 (limit 6) | yieldAt 3.82 breakAt 5.41 brokeAt 13.45 brokeKey wing0R:root seam fitting | broken 38 | replica same
+      firstBreak: WB-WB [wing/-] beam 277 SIZED r 2.34 fu 184.79/184.79 kN stamped/phys, fc0 135.71/135.71, how tension
+      first 5 broken (order, t s): WB-WB wing/- r2.34 t5.82; WB-WB wing/- r2.36 t5.85; WR-S1BL wing/fitting t5.87; WR-S1BR wing/fitting t5.87; WB-WB wing/- t5.87
+  sized    BROKE AT 10.02 g   ult 9.00 (limit 6) | yieldAt 6.06 breakAt 9.51 brokeAt 10.02 brokeKey wing0R:root seam fitting | broken 82 | replica same
+      firstBreak: WF-WB [wing/-] beam 156 unsized fu 23.38/102.26 kN stamped/phys, fc0 28.14/75.10, how kink
+      first 5 broken (order, t s): WF-WB wing/- t14.03; WF-WB wing/- t14.03; WB-WB wing/- r2.36 t14.93; WF-WB wing/- t14.95; WF-WB wing/- t14.95
+  k unchanged: sized    BROKE AT 9.82 g    ult 9.00 (limit 6) | yieldAt 6.06 breakAt 9.27 brokeAt 9.82 brokeKey wing0R:root seam fitting | broken 76 | replica same
+      firstBreak: WF-WB [wing/-] beam 156 unsized fu 15.94/102.26 kN stamped/phys, fc0 21.50/75.10, how kink
+      first 5 broken (order, t s): WF-WB wing/- t13.53; WF-WB wing/- t13.53; WB-WB wing/- r2.36 t14.47; WF-WB wing/- t14.48; WF-WB wing/- t14.48
+==============================================================================================================
+dc3_2026-10
+  sized members 95 (map), rounds [{'k': 0, 'under': 95}, {'k': 1, 'under': 51}, {'k': 2, 'under': 34}, {'k': 3, 'under': 24}]
+  unsized  BROKE AT 13.71 g   ult 5.70 (limit 3.8) | yieldAt 3.85 breakAt 5.71 brokeAt 13.71 brokeKey wing0R:root seam fitting | broken 96 | replica same
+      firstBreak: WF-WB [wing/-] beam 191 unsized fu 86.20/438.98 kN stamped/phys, fc0 134.01/322.37, how kink
+      first 5 broken (order, t s): WF-WB wing/- t6.03; WF-WB wing/- t6.03; WR-WB wing/- t6.08; WR-WB wing/- t6.08; WB-WF wing/- t6.28
+  sized    BROKE AT 13.41 g   ult 5.70 (limit 3.8) | yieldAt 3.85 breakAt 5.72 brokeAt 13.41 brokeKey wing0R:root seam fitting | broken 98 | replica same
+      firstBreak: WF-WB [wing/-] beam 191 unsized fu 79.85/440.44 kN stamped/phys, fc0 134.15/323.45, how kink
+      first 5 broken (order, t s): WF-WB wing/- t6.05; WF-WB wing/- t6.05; WR-WB wing/- t6.10; WR-WB wing/- t6.10; WF-S3BR wing/fitting t6.12
+  k unchanged: sized    BROKE AT 13.93 g   ult 5.70 (limit 3.8) | yieldAt 3.85 breakAt 5.71 brokeAt 13.93 brokeKey wing0R:root seam fitting | broken 104 | replica same
+      firstBreak: WF-WB [wing/-] beam 191 unsized fu 83.63/440.44 kN stamped/phys, fc0 131.17/323.45, how kink
+      first 5 broken (order, t s): WF-WB wing/- t6.03; WF-WB wing/- t6.03; WR-WB wing/- t6.08; WR-WB wing/- t6.08; WB-WF wing/- t6.28
+==============================================================================================================
+camel_2026-10
+  sized members 69 (map), rounds [{'k': 0, 'under': 69}, {'k': 1, 'under': 4}, {'k': 2, 'under': 0}]
+  unsized  BROKE AT 6.59 g    ult 5.70 (limit 3.8) | yieldAt 6.55 breakAt 6.55 brokeAt 6.59 brokeKey wing0R:root seam fitting | broken 99 | replica same
+      firstBreak: WF-WF [wire/fitting] beam 473 SIZED r 1.49 fu 15.68/15.68 kN stamped/phys, fc0 10.77/10.77, how tension
+      first 5 broken (order, t s): WF-WF wire/fitting r1.49 t7.82; WF-WF wire/fitting r1.49 t7.82; WB-WB wing/bond t7.83; WF-WR wing/bond t7.83; WB-WB wing/- r1.41 t7.83
+  sized    BROKE AT 6.36 g    ult 5.70 (limit 3.8) | yieldAt 6.17 breakAt 6.17 brokeAt 6.36 brokeKey wing1R:interplane seam fitting | broken 73 | replica same
+      firstBreak: WF-WF [wire/fitting] beam 473 SIZED r 1.49 fu 15.82/23.64 kN stamped/phys, fc0 16.23/16.23, how tension
+      first 5 broken (order, t s): WB-WB wing/bond t7.02; WB-WB wing/bond t7.02; WF-WF wire/fitting r1.49 t7.02; WR-WR wire/fitting r1.70 t7.02; WF-WF wire/fitting r1.49 t7.02
+  k unchanged: sized    BROKE AT 6.31 g    ult 5.70 (limit 3.8) | yieldAt 6.17 breakAt 6.17 brokeAt 6.31 brokeKey wing1R:interplane seam fitting | broken 102 | replica same
+      firstBreak: WF-WF [wire/fitting] beam 473 SIZED r 1.49 fu 15.26/23.64 kN stamped/phys, fc0 16.23/16.23, how tension
+      first 5 broken (order, t s): WB-WB wing/bond t7.02; WB-WF wing/bond t7.02; WB-WB wing/bond t7.02; WB-WF wing/bond t7.02; WB-WB wing/bond t7.02
+==============================================================================================================
+archaeopteryx_2026-11-10
+  sized members 76 (map), rounds [{'k': 0, 'under': 68}, {'k': 1, 'under': 48}, {'k': 2, 'under': 21}, {'k': 3, 'under': 13}]
+  unsized  BROKE AT 6.17 g    ult 5.70 (limit 3.8) | yieldAt 6.02 breakAt 6.02 brokeAt 6.17 brokeKey wing0R:strut seam fitting | broken 93 | replica same
+      firstBreak: WB-WB [wing/bond] beam 243 unsized fu 5.14/51.21 kN stamped/phys, fc0 4.64/46.45, how tension
+      first 5 broken (order, t s): WB-WB wing/bond t6.68; WF-WF wing/- t6.70; WR-WR wing/- t6.70; WF-WR wing/bond t6.70; WF-WF wing/- t6.70
+  sized    BROKE AT 6.08 g    ult 5.70 (limit 3.8) | yieldAt 6.02 breakAt 6.02 brokeAt 6.08 brokeKey wing0R:strut seam fitting | broken 138 | replica same
+      firstBreak: WB-WB [wing/bond] beam 243 unsized fu 5.19/51.21 kN stamped/phys, fc0 4.81/46.45, how tension
+      first 5 broken (order, t s): WF-WF wing/- t6.68; WF-WR wing/bond t6.68; WB-WB wing/bond t6.68; WB-WF wing/bond t6.68; WR-WB wing/bond t6.68
+  k unchanged: sized    BROKE AT 6.08 g    ult 5.70 (limit 3.8) | yieldAt 6.02 breakAt 6.02 brokeAt 6.08 brokeKey wing0R:strut seam fitting | broken 138 | replica same
+      firstBreak: WB-WB [wing/bond] beam 243 unsized fu 5.19/51.21 kN stamped/phys, fc0 4.64/46.45, how tension
+      first 5 broken (order, t s): WF-WF wing/- t6.68; WF-WR wing/bond t6.68; WB-WB wing/bond t6.68; WB-WF wing/bond t6.68; WR-WB wing/bond t6.68
+==============================================================================================================
+lazair_2026-12-04
+  sized members 6 (map), rounds [{'k': 0, 'under': 6}, {'k': 1, 'under': 6}, {'k': 2, 'under': 4}, {'k': 3, 'under': 8}]
+  unsized  BROKE AT 9.79 g    ult 4.50 (limit 3) | yieldAt 3.89 breakAt 5.2 brokeAt 9.79 brokeKey wing0R:strut seam fitting | broken 92 | replica same
+      firstBreak: S1BR-WB [wing/fitting] beam 172 unsized fu 9.80/52.92 kN stamped/phys, fc0 12.42/36.33, how tension
+      first 5 broken (order, t s): S1BR-WB wing/fitting t5.67; S1BL-WB wing/fitting t5.67; WF-WB wing/- t5.83; WF-WB wing/- t5.83; WR-WR wing/- t14.45
+  sized    BROKE AT 9.05 g    ult 4.50 (limit 3) | yieldAt 3.89 breakAt 5.2 brokeAt 9.05 brokeKey wing0R:strut seam fitting | broken 96 | replica same
+      firstBreak: S1BR-WB [wing/fitting] beam 172 unsized fu 9.82/52.92 kN stamped/phys, fc0 12.38/36.33, how tension
+      first 5 broken (order, t s): S1BR-WB wing/fitting t5.67; S1BL-WB wing/fitting t5.67; WF-WB wing/- t5.83; WF-WB wing/- t5.83; JS-WR wing/fitting t12.97
+  k unchanged: sized    BROKE AT 9.72 g    ult 4.50 (limit 3) | yieldAt 3.89 breakAt 5.2 brokeAt 9.72 brokeKey wing0R:strut seam fitting | broken 96 | replica same
+      firstBreak: S1BR-WB [wing/fitting] beam 172 unsized fu 9.82/52.92 kN stamped/phys, fc0 12.38/36.33, how tension
+      first 5 broken (order, t s): S1BR-WB wing/fitting t5.67; S1BL-WB wing/fitting t5.67; WF-WB wing/- t5.82; WF-WB wing/- t5.82; JS-WR wing/fitting t14.38
+==============================================================================================================
+chinook_stol_2026-12-04
+  sized members 23 (map), rounds [{'k': 0, 'under': 20}, {'k': 1, 'under': 22}, {'k': 2, 'under': 15}, {'k': 3, 'under': 17}]
+  unsized  BROKE AT 6.14 g    ult 5.70 (limit 3.8) | yieldAt 6.14 breakAt 6.14 brokeAt 6.14 brokeKey wing0R:strut seam fitting | broken 38 | replica same
+      firstBreak: S1BR-WF [wing/fitting] beam 143 unsized fu 5.64/56.43 kN stamped/phys, fc0 4.10/40.89, how tension
+      first 5 broken (order, t s): JS-WF wing/fitting t6.93; JS-WF wing/fitting t6.93; JS-WR wing/fitting t6.93; JS-WR wing/fitting t6.93; JS-WR wing/fitting t6.93
+  sized    BROKE AT 6.12 g    ult 5.70 (limit 3.8) | yieldAt 6.12 breakAt 6.12 brokeAt 6.12 brokeKey wing0R:strut seam fitting | broken 38 | replica same
+      firstBreak: S1BR-WF [wing/fitting] beam 143 unsized fu 5.64/56.43 kN stamped/phys, fc0 4.09/40.89, how tension
+      first 5 broken (order, t s): JS-WF wing/fitting t6.90; JS-WF wing/fitting t6.90; JS-WR wing/fitting t6.90; JS-WR wing/fitting t6.90; JS-WR wing/fitting t6.90
+  k unchanged: sized    BROKE AT 6.12 g    ult 5.70 (limit 3.8) | yieldAt 6.12 breakAt 6.12 brokeAt 6.12 brokeKey wing0R:strut seam fitting | broken 38 | replica same
+      firstBreak: S1BR-WF [wing/fitting] beam 143 unsized fu 5.64/56.43 kN stamped/phys, fc0 4.10/40.89, how tension
+      first 5 broken (order, t s): JS-WF wing/fitting t6.90; JS-WF wing/fitting t6.90; JS-WR wing/fitting t6.90; JS-WR wing/fitting t6.90; JS-WR wing/fitting t6.90
+==============================================================================================================
+cub (CONTROL)
+  sized members 16 (map), rounds [{'k': 0, 'under': 16}, {'k': 1, 'under': 6}, {'k': 2, 'under': 0}]
+  unsized  BROKE AT 6.01 g    ult 5.70 (limit 3.8) | yieldAt 6.01 breakAt 6.01 brokeAt 6.01 brokeKey wing0R:strut seam fitting | broken 47 | replica same
+      firstBreak: S1BR-WF [wing/fitting] beam 156 unsized fu 10.59/53.27 kN stamped/phys, fc0 8.24/36.57, how tension
+      first 5 broken (order, t s): S1BR-WF wing/fitting t6.67; S1BR-WR wing/fitting t6.67; S1BR-WF wing/fitting t6.67; S1BR-WR wing/fitting t6.67; S1BR-WF wing/fitting t6.67
+  sized    BROKE AT 6.01 g    ult 5.70 (limit 3.8) | yieldAt 6.01 breakAt 6.01 brokeAt 6.01 brokeKey wing0R:strut seam fitting | broken 47 | replica same
+      firstBreak: S1BR-WF [wing/fitting] beam 156 unsized fu 10.61/53.30 kN stamped/phys, fc0 8.25/36.59, how tension
+      first 5 broken (order, t s): S1BR-WF wing/fitting t6.67; S1BR-WR wing/fitting t6.67; S1BR-WF wing/fitting t6.67; S1BR-WR wing/fitting t6.67; S1BR-WF wing/fitting t6.67
+  k unchanged: sized    BROKE AT 6.01 g    ult 5.70 (limit 3.8) | yieldAt 6.01 breakAt 6.01 brokeAt 6.01 brokeKey wing0R:strut seam fitting | broken 47 | replica same
+      firstBreak: S1BR-WF [wing/fitting] beam 156 unsized fu 10.61/53.30 kN stamped/phys, fc0 8.26/36.59, how tension
+      first 5 broken (order, t s): S1BR-WF wing/fitting t6.67; S1BR-WR wing/fitting t6.67; S1BR-WF wing/fitting t6.67; S1BR-WR wing/fitting t6.67; S1BR-WF wing/fitting t6.67
+==============================================================================================================
+BELOW cert.ult: none
+first break of the sized side (7, vs the unsized side): sized 0, unsized 2, same member 5
+destroy g: build | unsized | sized | sized, k unchanged
+  pa28_cherokee_2026-12-04       6.48   6.44   7.17
+  spitfire_wip_2026-12-04       13.45  10.02   9.82
+  dc3_2026-10                   13.71  13.41  13.93
+  camel_2026-10                  6.59   6.36   6.31
+  archaeopteryx_2026-11-10       6.17   6.08   6.08
+  lazair_2026-12-04              9.79   9.05   9.72
+  chinook_stol_2026-12-04        6.14   6.12   6.12
+  cub                            6.01   6.01   6.01

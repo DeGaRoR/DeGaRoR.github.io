@@ -1,0 +1,4 @@
+47497c47497
+<       if (rS > 1) opt = Object.assign({}, opt, { kMul: ((opt && opt.kMul) || 1) * rS, aMul: ((opt && opt.aMul > 1) ? opt.aMul : 1) * rS,
+---
+>       if (rS > 1) opt = Object.assign({}, opt, { kMul: ((opt && opt.kMul) || 1) /* deform-sizing2 LOCAL: k unchanged (was x rS) */, aMul: ((opt && opt.aMul > 1) ? opt.aMul : 1) * rS,

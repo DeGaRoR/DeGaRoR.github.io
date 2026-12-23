@@ -1,0 +1,48 @@
+DONE deform-sizing2: below ult none; first break moved to unsized members on 2/7 (PA-28, Spitfire; the same member on the other 5: unsized on 4, sized r 1.49 on the Camel); k-unchanged variant destroy better on 3/7 (PA-28 7.17, DC-3 13.93, Lazair 9.72: back to or above unsized), same on 2 (Archaeopteryx, Chinook STOL), slightly worse on 2 (Spitfire 9.82 vs 10.02 sized, Camel 6.31 vs 6.36).
+
+ANSWER: it is load moving round FAR ABOVE the certified ultimate. No unsized or sized verdict, and no first member break of a sized aeroplane, is below cert.ult:
+  build            ult   | unsized: firstBreak g -> verdict      | sized: firstBreak g -> verdict      | sized, k unchanged
+  PA-28            5.70  | 6.41 -> BROKE AT 6.48                 | 6.44 -> BROKE UP (members break, no part lets go: no brokeAt) | 7.08 -> 7.17
+  Spitfire WIP     9.00  | 5.41 (!) -> 13.45                     | 9.51 -> 10.02                       | 9.27 -> 9.82
+  DC-3             5.70  | 5.71 -> 13.71                         | 5.72 -> 13.41                       | 5.71 -> 13.93
+  Camel            5.70  | 6.55 -> 6.59                          | 6.17 -> 6.36                        | 6.17 -> 6.31
+  Archaeopteryx    5.70  | 6.02 -> 6.17                          | 6.02 -> 6.08                        | 6.02 -> 6.08
+  Lazair           4.50  | 5.20 -> 9.79                          | 5.20 -> 9.05                        | 5.20 -> 9.72
+  Chinook STOL     5.70  | 6.14 -> 6.14                          | 6.12 -> 6.12                        | 6.12 -> 6.12
+  Cub (control)    5.70  | 6.01 -> 6.01                          | 6.01 -> 6.01                        | 6.01 -> 6.01
+  (firstBreak g = breakAt, the first member to break; verdict g = brokeAt, a part lets go.)
+  - The PA-28 "worse" is not worse at all: sizing RAISES its first break (6.41 -> 6.44 g). The wing then kinks without a part detaching, which the verdict calls "BROKE UP".
+  - The Spitfire "worse" is the opposite of worse in first-break terms. UNSIZED, its first member (WB-WB beam 277, which sizing grows x2.34) breaks at 5.41 g, BELOW its ult 9.0, and the wing then holds parts on to 13.45 g. SIZED, nothing breaks until 9.51 g (above ult), and a part lets go at 10.02.
+  - DC-3: the first break sits AT the ultimate on both sides (5.71 / 5.72 vs 5.70); the part only lets go at ~13.5 g. Only the post-ultimate tail moves: 13.71 -> 13.41 (k unchanged 13.93).
+  - Camel: sized, the first break comes earlier, 6.55 -> 6.17 g (still above ult 5.70), and the failing part moves from wing0R:root to wing1R:interplane.
+  - The yieldAt rises on the Spitfire (3.82 -> 6.06); elsewhere it is unchanged.
+
+FIRST-BROKEN MEMBER, sized side (stamped = the certified sim's fu; phys = makeSim without the certificate, the probe's ceiling):
+  PA-28     WR-WB wing beam 167, unsized, fu 9.29 / 92.94 kN (fc0 6.83 / 68.25), kink. Unsized side: WF-WF beam 141 (sized r 1.64, fu 85.90 / 92.94).
+  Spitfire  WF-WB wing beam 156, unsized, fu 23.38 / 102.26 kN (fc0 28.14 / 75.10), kink. Unsized side: WB-WB beam 277 (sized r 2.34, 184.79 / 184.79), tension.
+  DC-3      WF-WB wing beam 191, unsized, 79.85 / 440.44 (unsized side 86.20 / 438.98): the same member, its stamp LOWER sized (79.85 vs 86.20).
+  Camel     WF-WF wire/fitting beam 473, SIZED r 1.49, 15.82 / 23.64 kN, tension (the same member as unsized, which was 15.68 / 15.68).
+  Archaeo   WB-WB wing/bond beam 243, unsized, 5.19 / 51.21, tension (same member).
+  Lazair    S1BR-WB wing/fitting beam 172, unsized, 9.82 / 52.92, tension (same member).
+  Chinook S S1BR-WF wing/fitting beam 143, unsized, 5.64 / 56.43, tension (same member).
+  Cub       S1BR-WF wing/fitting beam 156, unsized, 10.61 / 53.30, tension (same member).
+  What I read from this: almost every first-broken member's STAMPED fu is 2-10x below its physics ceiling. The certificate stamps each member at what IT asks of
+  it (x the margin), and a destroy past ult breaks whichever stamp the load path overruns first. Sizing changes the load path, so the members that overrun their
+  stamps change. That is why destroy moves by a few % either way while first breaks stay at or above ult.
+
+K UNCHANGED (section + mass only): the same round-3 map, rebuilt on a local copy of the core whose GEN_SIZE_MAP line keeps kMul (k_core.diff, one line;
+  tools/flight_core_k1.js in the side's worktree, untracked, never committed).
+  - Better than sized on PA-28 (+0.73 g, above unsized), DC-3 (+0.52, above unsized) and Lazair (+0.67, about unsized).
+  - Same on the Archaeopteryx and the Chinook STOL.
+  - Worse on the Spitfire (-0.20) and the Camel (-0.05).
+  So the added stiffness pulling load onto unsized neighbours explains PA-28, DC-3 and Lazair, but not the Spitfire or the Camel. On those two the drop stays
+  with section + mass alone, i.e. from the changed stamps and masses, not from k.
+
+METHOD: sz2.js, from /workspace/wt/sz/flyDiy (68ffa3a9a6, built), one process per build (run2.sh, 3 at a time).
+  - The map: _size_probe.js's loop restated verbatim (3 rounds, cap 4; the same sized-member counts as deform-sizing: PA-28 66, Spitfire 159, DC-3 95, Camel 69,
+    Archaeo 76, Lazair 6, Chinook STOL 23, Cub 16). Each map is saved in out/map_*.json.
+  - Each side: genCertAttach -> cert.ult; then C.genFicheDestroy(def, {cert}) for the verdict, plus a replica of its loop to record the break ORDER.
+    The replica's verdict matched the official one on all 23 sides.
+  - The "first 5 broken" are in break order with their t in s; pairs at the same t are the two sides of the aeroplane.
+  - tables.txt has every field (verdict, yieldAt, breakAt, brokeAt, brokeKey, brokeSeam, firstBreak + how, first 5, n broken, cert.ult and limit).
+  - out/*.json are the raw records; out/k1_*.json the k-unchanged runs.
