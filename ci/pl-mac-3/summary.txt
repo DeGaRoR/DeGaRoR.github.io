@@ -1,0 +1,8 @@
+DONE pl-mac-3: TOTALS: 3 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED (of 4)
+BETA SKIPPED-BROWSER (_beta_check.js drives a real browser page; this worker is node only).
+GFX PASS
+BETA NO VERDICT (no section in the log: not run or cut)
+EXPERIENCE PASS
+COMMITHYGIENE PASS
+
+TOTALS: 3 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED (of 4)
